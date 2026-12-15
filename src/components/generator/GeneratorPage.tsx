@@ -1305,7 +1305,7 @@ export function GeneratorPage({
                 evalMode={evalMode}
                 livePhrase={activeProfile === 'phrase'}
                 liveAcm={activeProfile === 'activite-manuelle'}
-                liveSante={activeProfile === 'activite-sante' && activeBlock.santeListeningTrack !== 'phrases'}
+                liveSante={activeProfile === 'activite-sante'}
                 liveSociete={activeProfile === 'activite-societe'}
                 liveTcfInformation={activeProfile === 'informations-tcf'}
                 grammarWordVocab={activeProfile === 'vocabulaire-illustre' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}

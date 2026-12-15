@@ -5,6 +5,44 @@ import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import { createServer } from 'vite'
 
+test('les compétences TCF regroupent les barèmes et distinguent zéro et résultat manquant', async () => {
+  const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+  try {
+    const { competenceScores, exerciseCompetence, exercisesFor, groupScores, validResults } = await vite.ssrLoadModule('/src/results/model.ts')
+    const candidates = ['Camille', 'Nora'].map(givenName => ({
+      id: randomUUID(), givenName, familyName: 'Test', className: '1C', level: 'CSC',
+    }))
+    const exercises = [
+      { id: randomUUID(), label: 'CO · Dialogues', max: 10, semester: 1 },
+      { id: randomUUID(), label: 'Autre dialogue', max: 20, semester: 2, competence: 'CO' },
+      { id: randomUUID(), label: 'Compréhension écrite', max: 10, semester: null },
+      { id: randomUUID(), label: 'PO · Sujet à vérifier', max: 10, semester: null, competence: null },
+    ]
+    const test = { id: randomUUID(), title: 'TCF', kind: 'TCF', date: '', threshold: 60, exercises }
+    const groups = [{ id: 'classe:1C', label: 'Classe 1C', candidates }]
+    const marks = {
+      [candidates[0].id]: { grade: '', points: { [exercises[0].id]: 0, [exercises[1].id]: 15, [exercises[2].id]: 0 } },
+      [candidates[1].id]: { grade: '', points: { [exercises[0].id]: 10 } },
+    }
+    const data = { year: '2026–2027', candidates, tests: [test], marks: { [test.id]: marks } }
+    assert(validResults(data))
+    assert.equal(exerciseCompetence(exercises[3]), undefined)
+    assert.deepEqual(exercisesFor(test, 'CO'), exercises.slice(0, 2))
+    const scores = competenceScores(groups, test, marks)
+    assert.deepEqual(scores.map(({ competence, hasExercises, rows }) =>
+      [competence, hasExercises, rows[0].entered, rows[0].mean]), [
+      ['CO', true, 1, 50], ['CE', true, 1, 0], ['PO', false, 0, null], ['PE', false, 0, null],
+    ])
+    const { createResultsPdf } = await vite.ssrLoadModule('/src/results/pdf.ts')
+    const doc = createResultsPdf({ data, test, semester: 1, roster: candidates, global: groupScores(groups, test, 'global', marks),
+      term: [], competences: scores, skills: [], options: { totals: true, points: true, charts: true, format: 'both' } }).output()
+    for (const label of ['Compréhension orale', 'Compréhension écrite', 'Production orale', 'Production écrite']) assert(doc.includes(label))
+    assert.doesNotMatch(doc, /[Ss]emestre/)
+  } finally {
+    await vite.close()
+  }
+})
+
 test('les dossiers de résultats sont privés, révisés et réinitialisés séparément', async () => {
   const schema = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql', '0007_exam_results.sql', '0008_logistique_online.sql']
   const database = new DatabaseSync(':memory:')

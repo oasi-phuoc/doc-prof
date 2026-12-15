@@ -6,6 +6,8 @@ import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { realMapGrid, realMapPlan } from './real-map-catalog'
 import { mapPracticeItem } from './real-map-practice'
+import { editQuadrantMark, geometryPractice } from './geometry-curriculum-practice'
+import { reperageExercises } from './reperage-practice'
 import {
   cameraLetters, editLandmarkRoute, getSpatialMap, mapCellCode,
 } from './spatial-practice'
@@ -29,6 +31,7 @@ const TYPES = new Set([
   TOWN_MAP,
   PARK_PERIMETER,
   'reperage-grille-carree', 'reperage-grille-rectangulaire', 'reperage-grille-oblique', 'reperage-grille-circulaire',
+  geometryPractice.coordinates, reperageExercises.quadrants,
   'transformations-translation-guidee', 'transformations-rotation-guidee', 'transformations-axiale-guidee',
   'transformations-centrale-guidee',
 ])
@@ -40,6 +43,18 @@ const choice = (label: string, value: number, options: readonly string[]) =>
 
 export function spatialExerciseEditor(item: MathItem, type: string): MathEditorModel | undefined {
   const model = numericQuestionModel(item, true)
+  const scene = item.coordScene
+  if (scene?.variant === 'axes' && item.coordQuestions && (type === geometryPractice.coordinates || type === reperageExercises.quadrants)) {
+    const xMin = -(scene.originCol ?? 0), yMin = -(scene.originRow ?? 0)
+    const controls = scene.marks.flatMap(({ x, y }) => [
+      control('Abscisse', x, xMin + 1, xMin + scene.cols - 1),
+      control('Ordonnée', y, yMin + 1, yMin + scene.rows - 1),
+    ])
+    return model(controls, (values, position) => {
+      const index = Math.floor(position / 2)
+      return editQuadrantMark(item, index, values[index * 2]!, values[index * 2 + 1]!, type === reperageExercises.quadrants)
+    }, mathObjects('Point', 'Coordonnées des points', scene.marks.length, 2))
+  }
   if (item.townMap) {
     const { questions, sceneId, presentation, reliefOrder } = item.townMap
     const names = townLandmarkIds.map(id => townLandmarks[id].name)

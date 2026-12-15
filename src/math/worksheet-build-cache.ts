@@ -58,7 +58,7 @@ export function sameWorksheetData<T>(left: T, right: T): boolean {
 const presentationOnlyFields = new Set<keyof PageConfig>([
   'contentSeed', 'contentSeedTwin', 'exerciseNo', 'a5RightLibre',
   'inlineBlankPx', 'questionGapPx', 'columnGapPx', 'answerLineHeightPx',
-  'correctionInstruction', 'oralAnswerModes', 'problemDraftGrids',
+  'correctionInstruction', 'oralAnswerModes', 'problemDraftGrids', 'realMapSeparatePages',
 ])
 
 // The math generator applies these overrides to the drawn questions afterwards.

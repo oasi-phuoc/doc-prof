@@ -15,20 +15,20 @@ import type {
   PageConfig,
 } from './types'
 
-export const AXES_DEFAULT_COLS = 32
+export const AXES_DEFAULT_COLS = 26
 export const AXES_DEFAULT_ROWS = 18
-export const DEFAULT_CELL_MM: CoordAxesCellMm = 5
+export const DEFAULT_CELL_MM = 6
 export const DEFAULT_FORMES_CELL_MM: CoordFormesCellMm = 8
 export const CASE_BOARD_SHAPES = 10
 export const DEFAULT_CASE_BOARD_SHAPES = 8
 export const CASE_BOARD_COLORS = ['#174eae', '#b52335', '#23723b', '#873e9c', '#aa5811', '#087d87', '#a1376a'] as const
 export const DEFAULT_COORD_BOARD_LAYOUT: CoordBoardLayout = { columnLabels: 'bottom', rowLabels: 'right', listSide: 'left' }
 export const DEFAULT_UNIT_SQUARES: CoordUnitSquares = 1
-export const CELL_MM_OPTIONS: CoordAxesCellMm[] = [3, 4, 5]
+export const CELL_MM_OPTIONS = [6, 10, 14] as const
 export const FORMES_CELL_MM_OPTIONS: CoordFormesCellMm[] = [6, 8, 10]
 export const AXES_MAX_COLS = 56
 export const AXES_MAX_ROWS = 36
-const AXES_MAX_COLS_BY_MM: Record<CoordAxesCellMm, number> = { 3: 56, 4: 42, 5: 34 }
+const AXES_MAX_COLS_BY_MM: Record<CoordAxesCellMm, number> = { 3: 56, 4: 42, 5: 34, 6: 26, 10: 14, 14: 10 }
 
 export type AxesGrid = {
   cols: number
@@ -95,7 +95,7 @@ function evenBetween(n: number, min: number, max: number): number {
 }
 
 export function clampCellMm(n: number | undefined): CoordAxesCellMm {
-  if (n === 3 || n === 4 || n === 5) return n
+  if (n === 3 || n === 4 || n === 5 || n === 6 || n === 10 || n === 14) return n
   return DEFAULT_CELL_MM
 }
 
@@ -112,14 +112,11 @@ export function clampUnitSquares(n: number | undefined): CoordUnitSquares {
 }
 
 export function maxAxesColsForCell(cellMm: CoordCellMm): number {
-  const axesMm = cellMm === 3 || cellMm === 4 || cellMm === 5 ? cellMm : DEFAULT_CELL_MM
-  return AXES_MAX_COLS_BY_MM[axesMm]
+  return AXES_MAX_COLS_BY_MM[clampCellMm(cellMm)]
 }
 
 export function maxAxesRowsForCell(cellMm: CoordCellMm): number {
-  const axesMm = cellMm === 3 || cellMm === 4 || cellMm === 5 ? cellMm : DEFAULT_CELL_MM
-  const max = evenBetween(Math.floor(190 / axesMm), 2, AXES_MAX_ROWS)
-  return max
+  return evenBetween(Math.floor(190 / clampCellMm(cellMm)), 2, AXES_MAX_ROWS)
 }
 
 export function clampAxesCols(n: number, cellMm: CoordCellMm = DEFAULT_CELL_MM): number {
@@ -140,7 +137,7 @@ export function axesExtent(cols: number, rows: number, unitSquares: CoordUnitSqu
   }
 }
 
-export function resolveAxesGrid(config: Pick<PageConfig, 'coordCols' | 'coordRows' | 'coordRange' | 'coordCellMm' | 'coordUnitSquares' | 'difficulty'>, difficulty?: Difficulty): AxesGrid {
+export function resolveAxesGrid(config: Pick<PageConfig, 'coordCols' | 'coordRows' | 'coordRange' | 'coordCellMm' | 'coordUnitSquares' | 'difficulty' | 'worksheetPaper'>, difficulty?: Difficulty): AxesGrid {
   const level = difficulty ?? config.difficulty ?? 'moyen'
   const cellMm = clampCellMm(config.coordCellMm)
   const unitSquares = clampUnitSquares(config.coordUnitSquares)
@@ -148,8 +145,13 @@ export function resolveAxesGrid(config: Pick<PageConfig, 'coordCols' | 'coordRow
     config.coordRange != null ? clampCoordRange(config.coordRange) * 2 * unitSquares : undefined
   const fallbackCols = fallbackFromRange ?? AXES_DEFAULT_COLS
   const fallbackRows = fallbackFromRange ?? AXES_DEFAULT_ROWS
-  const cols = clampAxesCols(config.coordCols ?? fallbackCols, cellMm)
-  const rows = clampAxesRows(config.coordRows ?? fallbackRows, cellMm)
+  const paper = config.worksheetPaper
+  const cols = paper === 'a5'
+    ? evenBetween(config.coordCols ?? fallbackCols, 2, 2 * Math.floor(118 / (2 * cellMm)))
+    : clampAxesCols(config.coordCols ?? fallbackCols, cellMm)
+  const rows = paper === 'a5'
+    ? evenBetween(config.coordRows ?? fallbackRows, 2, 2 * Math.floor(123 / (2 * cellMm)))
+    : clampAxesRows(config.coordRows ?? fallbackRows, cellMm)
   const { rangeX, rangeY } = axesExtent(cols, rows, unitSquares)
   return {
     cols,
@@ -281,6 +283,16 @@ export function coordSizeFor(difficulty: Difficulty): { cols: number; rows: numb
 }
 
 export const COORD_LETTER_MAX = 26
+export const COMPOSER_INSTRUCTION = 'Repérez l’origine à l’aide des coordonnées données. Écrivez les coordonnées des autres points.'
+
+export function composerPointCapacity({ cols, rows }: AxesGrid): number {
+  return Math.min(COORD_LETTER_MAX, (cols + 1) * (rows + 1) - 1)
+}
+
+export function composerGivenCount(config: Pick<PageConfig, 'coordGivenCount' | 'coordMarks' | 'coordLibre'>, capacity: number): number {
+  const count = config.coordLibre ? config.coordMarks?.filter(({ given }) => given).length : config.coordGivenCount
+  return Math.min(capacity - 1, Math.max(1, Math.round(count ?? 1) || 1))
+}
 
 export function clampCoordSize(n: number): number {
   return clampFormesCols(n, 6)
@@ -441,10 +453,11 @@ export function sceneFromLibre(config: PageConfig): CoordScene {
 }
 
 export function resizeReperageMarks(scene: CoordScene, count: number, composer: boolean): CoordMark[] | undefined {
-  const given = composer ? scene.marks.find((mark) => mark.given) : undefined
-  const marks = scene.marks.filter((mark) => mark !== given).slice(0, count)
-  const next = given ? [given, ...marks] : marks
-  const target = count + Number(composer)
+  const marks = composer ? ensureGivenMark(scene.marks) : scene.marks
+  const given = composer ? marks.filter((mark) => mark.given) : []
+  const next = [...given, ...marks.filter((mark) => !composer || !mark.given).slice(0, count)]
+  const target = count + (composer ? Math.max(1, given.length) : 0)
+  if (target > COORD_LETTER_MAX) return undefined
   if (next.length === target) return next
   const cells = scene.variant === 'cells'
   const kinds = cells ? COORD_SHAPES.filter((kind) => !next.some((mark) => mark.kind === kind)) : []
@@ -525,6 +538,7 @@ function generateComposerPoints(
   origin: { col: number; row: number },
   unit: number,
   count: number,
+  givenCount: number,
 ): CoordMark[] {
   const pool: Array<{ x: number; y: number }> = []
   for (let c = 0; c <= cols; c++) {
@@ -536,15 +550,10 @@ function generateComposerPoints(
       })
     }
   }
-  const picked = shuffle(rng, pool).slice(0, Math.min(count, pool.length, COORD_LETTER_MAX))
-  return ensureGivenMark(
-    picked.map((pt, i) => ({
-      x: pt.x,
-      y: pt.y,
-      kind: 'point' as const,
-      label: String.fromCharCode(65 + i),
-    })),
-  )
+  return shuffle(rng, pool).slice(0, count).map(({ x, y }, index) => ({
+    x, y, kind: 'point', label: String.fromCharCode(65 + index),
+    ...(index < givenCount ? { given: true, showCoord: true } : {}),
+  }))
 }
 
 export function sceneFromAxesLibre(config: PageConfig, difficulty: Difficulty): CoordScene {
@@ -596,8 +605,10 @@ export function tryGenerateReperage(
     if (composer && !config.coordLibre) {
       const grid = resolveAxesGrid(config, difficulty)
       const origin = pickRandomOrigin(rng, grid.cols, grid.rows)
-      const findCount = Math.max(1, Math.min(config.count || 5, COORD_LETTER_MAX - 1))
-      const marks = generateComposerPoints(rng, grid.cols, grid.rows, origin, grid.unitSquares, findCount + 1)
+      const capacity = composerPointCapacity(grid)
+      const givenCount = composerGivenCount(config, capacity)
+      const findCount = Math.max(1, Math.min(config.count || 5, capacity - givenCount))
+      const marks = generateComposerPoints(rng, grid.cols, grid.rows, origin, grid.unitSquares, findCount + givenCount, givenCount)
       const questions = questionsFromAxes(marks.filter((mark) => !mark.given))
       const scene: CoordScene = {
         variant: 'axes',
@@ -617,9 +628,8 @@ export function tryGenerateReperage(
         marks,
       }
       return {
-        instruction:
-          'Un point est donné avec ses coordonnées. Trouvez l’origine du repère, puis écrivez les coordonnées des autres points.',
-        items: [itemFromScene(scene, questions, scene.marks[0] ? `Point ${scene.marks[0].label}` : instruction, 'read')],
+        instruction: COMPOSER_INSTRUCTION,
+        items: [itemFromScene(scene, questions, COMPOSER_INSTRUCTION, 'read')],
       }
     }
     if (config.coordLibre) {
@@ -630,9 +640,7 @@ export function tryGenerateReperage(
       const limited = { ...scene, marks: visible, hideAxes: composer, showOrigin: false }
       const questions = questionsFromAxes(composer ? limited.marks.filter((mark) => !mark.given) : limited.marks)
       return {
-        instruction: composer
-          ? 'Un point est donné avec ses coordonnées. Trouvez l’origine du repère, puis écrivez les coordonnées des autres points.'
-          : instruction,
+        instruction: composer ? COMPOSER_INSTRUCTION : instruction,
         items: [itemFromScene(limited, questions, instruction, composer ? 'read' : task)],
       }
     }

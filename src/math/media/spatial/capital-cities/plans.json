@@ -1,0 +1,6231 @@
+[
+  {
+    "id": "capitale-ae-abudhabi",
+    "label": "Abou Dabi",
+    "country": "Émirats arabes unis",
+    "places": [
+      {
+        "name": "Abou Dabi",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Abu Dhabi",
+        "x": 0.862098,
+        "y": 0.75349
+      },
+      {
+        "name": "Abu Dhabi",
+        "x": 0.617889,
+        "y": 0.59919
+      }
+    ]
+  },
+  {
+    "id": "capitale-ng-abuja",
+    "label": "Abuja",
+    "country": "Nigéria",
+    "places": [
+      {
+        "name": "Abuja",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Mosquée nationale",
+        "x": 0.501191,
+        "y": 0.429683
+      },
+      {
+        "name": "Stade national",
+        "x": 0.281325,
+        "y": 0.659744
+      }
+    ]
+  },
+  {
+    "id": "capitale-gh-accra",
+    "label": "Accra",
+    "country": "Ghana",
+    "places": [
+      {
+        "name": "Accra",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Osu",
+        "x": 0.698587,
+        "y": 0.450834
+      },
+      {
+        "name": "Awoshi",
+        "x": 0.135549,
+        "y": 0.204353
+      }
+    ]
+  },
+  {
+    "id": "capitale-tm-ashgabat",
+    "label": "Achgabat",
+    "country": "Turkménistan",
+    "places": [
+      {
+        "name": "Achgabat",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Ashgabat",
+        "x": 0.391254,
+        "y": 0.158563
+      },
+      {
+        "name": "Gämi",
+        "x": 0.924719,
+        "y": 0.895603
+      }
+    ]
+  },
+  {
+    "id": "capitale-et-addisababa",
+    "label": "Addis-Abeba",
+    "country": "Éthiopie",
+    "places": [
+      {
+        "name": "Addis-Abeba",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Addis Ababa",
+        "x": 0.667589,
+        "y": 0.792874
+      },
+      {
+        "name": "Burayu",
+        "x": 0.272616,
+        "y": 0.499777
+      },
+      {
+        "name": "Addis Ababa",
+        "x": 0.798245,
+        "y": 0.59542
+      }
+    ]
+  },
+  {
+    "id": "capitale-dz-algiers",
+    "label": "Alger",
+    "country": "Algérie",
+    "places": [
+      {
+        "name": "Alger",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Chéraga",
+        "x": 0.089278,
+        "y": 0.415621
+      },
+      {
+        "name": "Algiers",
+        "x": 0.632752,
+        "y": 0.709595
+      },
+      {
+        "name": "Birkhadem",
+        "x": 0.504828,
+        "y": 0.820019
+      },
+      {
+        "name": "Rais Hamidou",
+        "x": 0.377313,
+        "y": 0.168158
+      },
+      {
+        "name": "Saoula",
+        "x": 0.418042,
+        "y": 0.886747
+      },
+      {
+        "name": "Cheraga",
+        "x": 0.194652,
+        "y": 0.482477
+      }
+    ]
+  },
+  {
+    "id": "capitale-jo-amman",
+    "label": "Amman",
+    "country": "Jordanie",
+    "places": [
+      {
+        "name": "Amman",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Amman",
+        "x": 0.816138,
+        "y": 0.307704
+      },
+      {
+        "name": "Al ‘Abdallī",
+        "x": 0.378553,
+        "y": 0.379042
+      },
+      {
+        "name": "Ḩayy al Quwaysimah",
+        "x": 0.596532,
+        "y": 0.885919
+      }
+    ]
+  },
+  {
+    "id": "capitale-nl-amsterdam",
+    "label": "Amsterdam",
+    "country": "Pays-Bas",
+    "places": [
+      {
+        "name": "Amsterdam",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Amsterdam-Oost",
+        "x": 0.571153,
+        "y": 0.498646
+      },
+      {
+        "name": "Dapperbuurt",
+        "x": 0.550188,
+        "y": 0.404395
+      },
+      {
+        "name": "Utrechtsebuurt-Zuid",
+        "x": 0.441849,
+        "y": 0.410888
+      },
+      {
+        "name": "Nieuwmarkt/Lastage",
+        "x": 0.459339,
+        "y": 0.3261
+      },
+      {
+        "name": "Amsterdam-Zuid",
+        "x": 0.356968,
+        "y": 0.54642
+      },
+      {
+        "name": "Felix Meritisbuurt",
+        "x": 0.391155,
+        "y": 0.318771
+      }
+    ]
+  },
+  {
+    "id": "capitale-ad-andorralavella",
+    "label": "Andorre-la-Vieille",
+    "country": "Andorre",
+    "places": [
+      {
+        "name": "Andorre-la-Vieille",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "les Escaldes",
+        "x": 0.556293,
+        "y": 0.552568
+      },
+      {
+        "name": "Anyós",
+        "x": 0.488855,
+        "y": 0.137244
+      },
+      {
+        "name": "Santa Coloma",
+        "x": 0.293926,
+        "y": 0.746113
+      },
+      {
+        "name": "Vila",
+        "x": 0.797996,
+        "y": 0.181114
+      },
+      {
+        "name": "Encamp",
+        "x": 0.899451,
+        "y": 0.135877
+      }
+    ]
+  },
+  {
+    "id": "capitale-tr-ankara",
+    "label": "Ankara",
+    "country": "Turquie",
+    "places": [
+      {
+        "name": "Ankara",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Çankaya",
+        "x": 0.50111,
+        "y": 0.604678
+      },
+      {
+        "name": "Kızılay",
+        "x": 0.443584,
+        "y": 0.573323
+      },
+      {
+        "name": "Mebusevleri",
+        "x": 0.361918,
+        "y": 0.461539
+      },
+      {
+        "name": "Bahçelievler",
+        "x": 0.322414,
+        "y": 0.540762
+      },
+      {
+        "name": "Gaziosmanpaşa",
+        "x": 0.519321,
+        "y": 0.806074
+      },
+      {
+        "name": "Mamak",
+        "x": 0.726092,
+        "y": 0.395582
+      }
+    ]
+  },
+  {
+    "id": "capitale-mg-antananarivo",
+    "label": "Antananarivo",
+    "country": "Madagascar",
+    "places": [
+      {
+        "name": "Antananarivo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Palais de la Reine",
+        "x": 0.602512,
+        "y": 0.582646
+      },
+      {
+        "name": "Parc de Tsimbazaza",
+        "x": 0.570335,
+        "y": 0.661497
+      }
+    ]
+  },
+  {
+    "id": "capitale-ws-apia",
+    "label": "Apia",
+    "country": "Samoa",
+    "places": [
+      {
+        "name": "Apia",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Apia",
+        "x": 0.782341,
+        "y": 0.704201
+      },
+      {
+        "name": "Vaimoso",
+        "x": 0.416171,
+        "y": 0.512675
+      },
+      {
+        "name": "Moata‘a",
+        "x": 0.699662,
+        "y": 0.526337
+      },
+      {
+        "name": "Vaiusu",
+        "x": 0.256984,
+        "y": 0.364367
+      },
+      {
+        "name": "Vaitele",
+        "x": 0.132091,
+        "y": 0.403076
+      }
+    ]
+  },
+  {
+    "id": "capitale-er-asmara",
+    "label": "Asmara",
+    "country": "Érythrée",
+    "places": [
+      {
+        "name": "Asmara",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Asmara",
+        "x": 0.365076,
+        "y": 0.884416
+      }
+    ]
+  },
+  {
+    "id": "capitale-kz-astana",
+    "label": "Astana",
+    "country": "Kazakhstan",
+    "places": [
+      {
+        "name": "Astana",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Tour Bayterek",
+        "x": 0.508647,
+        "y": 0.900183
+      },
+      {
+        "name": "Khan Shatyr",
+        "x": 0.423957,
+        "y": 0.871341
+      }
+    ]
+  },
+  {
+    "id": "capitale-py-asuncion",
+    "label": "Asuncion",
+    "country": "Paraguay",
+    "places": [
+      {
+        "name": "Asuncion",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "San Lorenzo",
+        "x": 0.907977,
+        "y": 0.815707
+      },
+      {
+        "name": "Aéroport de Luque",
+        "x": 0.861114,
+        "y": 0.390689
+      },
+      {
+        "name": "Aéroport de Asunción",
+        "x": 0.911112,
+        "y": 0.17682
+      },
+      {
+        "name": "Lambaré",
+        "x": 0.574674,
+        "y": 0.859225
+      },
+      {
+        "name": "Nanawa",
+        "x": 0.202152,
+        "y": 0.427252
+      }
+    ]
+  },
+  {
+    "id": "capitale-gr-athens",
+    "label": "Athènes",
+    "country": "Grèce",
+    "places": [
+      {
+        "name": "Athènes",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Le Pirée",
+        "x": 0.347017,
+        "y": 0.827012
+      },
+      {
+        "name": "Kipséli",
+        "x": 0.530099,
+        "y": 0.336656
+      },
+      {
+        "name": "Výronas",
+        "x": 0.605409,
+        "y": 0.724699
+      },
+      {
+        "name": "Zográfos",
+        "x": 0.683935,
+        "y": 0.588425
+      },
+      {
+        "name": "Galátsi",
+        "x": 0.590785,
+        "y": 0.208731
+      },
+      {
+        "name": "Ymittos",
+        "x": 0.585765,
+        "y": 0.79548
+      }
+    ]
+  },
+  {
+    "id": "capitale-iq-baghdad",
+    "label": "Bagdad",
+    "country": "Irak",
+    "places": [
+      {
+        "name": "Bagdad",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Baghdad",
+        "x": 0.86267,
+        "y": 0.891968
+      },
+      {
+        "name": "Sadr City",
+        "x": 0.736513,
+        "y": 0.190953
+      }
+    ]
+  },
+  {
+    "id": "capitale-az-baku",
+    "label": "Bakou",
+    "country": "Azerbaïdjan",
+    "places": [
+      {
+        "name": "Bakou",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Baku",
+        "x": 0.649487,
+        "y": 0.68134
+      },
+      {
+        "name": "Khojasan",
+        "x": 0.070312,
+        "y": 0.354245
+      }
+    ]
+  },
+  {
+    "id": "capitale-ml-bamako",
+    "label": "Bamako",
+    "country": "Mali",
+    "places": [
+      {
+        "name": "Bamako",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Dialakorodji",
+        "x": 0.655455,
+        "y": 0.170007
+      },
+      {
+        "name": "Sangarébougou",
+        "x": 0.913265,
+        "y": 0.155484
+      }
+    ]
+  },
+  {
+    "id": "capitale-bn-bandarseribegawan",
+    "label": "Bandar Seri Begawan",
+    "country": "Brunei",
+    "places": [
+      {
+        "name": "Bandar Seri Begawan",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Kampong Ayer",
+        "x": 0.616825,
+        "y": 0.510338
+      },
+      {
+        "name": "Kampong Kiajong",
+        "x": 0.357181,
+        "y": 0.414552
+      },
+      {
+        "name": "Subok",
+        "x": 0.828674,
+        "y": 0.351555
+      },
+      {
+        "name": "Kampung Beribi",
+        "x": 0.11246,
+        "y": 0.498194
+      },
+      {
+        "name": "Kampung Mata-Mata",
+        "x": 0.125871,
+        "y": 0.194897
+      }
+    ]
+  },
+  {
+    "id": "capitale-th-bangkok",
+    "label": "Bangkok",
+    "country": "Thaïlande",
+    "places": [
+      {
+        "name": "Bangkok",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Samphantawong",
+        "x": 0.46132,
+        "y": 0.614892
+      },
+      {
+        "name": "Pathum Wan",
+        "x": 0.551608,
+        "y": 0.638825
+      },
+      {
+        "name": "Ratchathewi",
+        "x": 0.613421,
+        "y": 0.434553
+      },
+      {
+        "name": "Phra Nakhon",
+        "x": 0.403531,
+        "y": 0.37778
+      },
+      {
+        "name": "Khlong San",
+        "x": 0.464203,
+        "y": 0.702834
+      },
+      {
+        "name": "Dusit",
+        "x": 0.529321,
+        "y": 0.267017
+      }
+    ]
+  },
+  {
+    "id": "capitale-cf-bangui",
+    "label": "Bangui",
+    "country": "République centrafricaine",
+    "places": [
+      {
+        "name": "Bangui",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Bangui",
+        "x": 0.378252,
+        "y": 0.352334
+      },
+      {
+        "name": "Bégoua",
+        "x": 0.427427,
+        "y": 0.093098
+      }
+    ]
+  },
+  {
+    "id": "capitale-gm-banjul",
+    "label": "Banjul",
+    "country": "Gambie",
+    "places": [
+      {
+        "name": "Banjul",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Barra",
+        "x": 0.813195,
+        "y": 0.197405
+      },
+      {
+        "name": "Essau",
+        "x": 0.886775,
+        "y": 0.185784
+      }
+    ]
+  },
+  {
+    "id": "capitale-kn-basseterre",
+    "label": "Basseterre",
+    "country": "Saint-Christophe-et-Niévès",
+    "places": [
+      {
+        "name": "Basseterre",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Basseterre",
+        "x": 0.479632,
+        "y": 0.366203
+      },
+      {
+        "name": "Monkey Hill",
+        "x": 0.382789,
+        "y": 0.177592
+      }
+    ]
+  },
+  {
+    "id": "capitale-rs-belgrade",
+    "label": "Belgrade",
+    "country": "Serbie",
+    "places": [
+      {
+        "name": "Belgrade",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Vračar",
+        "x": 0.538888,
+        "y": 0.760034
+      },
+      {
+        "name": "Novi Beograd",
+        "x": 0.316305,
+        "y": 0.639438
+      },
+      {
+        "name": "Palilula",
+        "x": 0.719622,
+        "y": 0.582757
+      },
+      {
+        "name": "Savski Venac",
+        "x": 0.446679,
+        "y": 0.884249
+      },
+      {
+        "name": "Voždovac",
+        "x": 0.542924,
+        "y": 0.892041
+      },
+      {
+        "name": "Čukarica",
+        "x": 0.299241,
+        "y": 0.853358
+      }
+    ]
+  },
+  {
+    "id": "capitale-bz-belmopan",
+    "label": "Belmopan",
+    "country": "Belize",
+    "places": [
+      {
+        "name": "Belmopan",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Belmopan",
+        "x": 0.40893,
+        "y": 0.233287
+      },
+      {
+        "name": "Roaring Creek",
+        "x": 0.218786,
+        "y": 0.387106
+      }
+    ]
+  },
+  {
+    "id": "capitale-de-berlin",
+    "label": "Berlin",
+    "country": "Allemagne",
+    "places": [
+      {
+        "name": "Berlin",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Tiergarten",
+        "x": 0.376079,
+        "y": 0.565809
+      },
+      {
+        "name": "Prenzlauer Berg",
+        "x": 0.593419,
+        "y": 0.360702
+      },
+      {
+        "name": "Kreuzberg",
+        "x": 0.514212,
+        "y": 0.722955
+      },
+      {
+        "name": "Gesundbrunnen",
+        "x": 0.469096,
+        "y": 0.253371
+      },
+      {
+        "name": "Friedrichshain",
+        "x": 0.707771,
+        "y": 0.575827
+      },
+      {
+        "name": "Wedding",
+        "x": 0.335704,
+        "y": 0.281293
+      }
+    ]
+  },
+  {
+    "id": "capitale-ch-bern",
+    "label": "Berne",
+    "country": "Suisse",
+    "places": [
+      {
+        "name": "Berne",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Bern",
+        "x": 0.720117,
+        "y": 0.559915
+      },
+      {
+        "name": "Kehrsatz",
+        "x": 0.52754,
+        "y": 0.596135
+      },
+      {
+        "name": "Belp",
+        "x": 0.716184,
+        "y": 0.885466
+      },
+      {
+        "name": "Köniz",
+        "x": 0.137739,
+        "y": 0.383463
+      }
+    ]
+  },
+  {
+    "id": "capitale-lb-beirut",
+    "label": "Beyrouth",
+    "country": "Liban",
+    "places": [
+      {
+        "name": "Beyrouth",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Baabda",
+        "x": 0.63111,
+        "y": 0.87679
+      },
+      {
+        "name": "Beirut",
+        "x": 0.468206,
+        "y": 0.320042
+      },
+      {
+        "name": "Ra’s Bayrūt",
+        "x": 0.374548,
+        "y": 0.258074
+      },
+      {
+        "name": "Jdaidet el Matn",
+        "x": 0.801039,
+        "y": 0.345646
+      }
+    ]
+  },
+  {
+    "id": "capitale-kg-bishkek",
+    "label": "Bichkek",
+    "country": "Kirghizistan",
+    "places": [
+      {
+        "name": "Bichkek",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Mayevka",
+        "x": 0.433114,
+        "y": 0.182321
+      },
+      {
+        "name": "Lebedinovka",
+        "x": 0.930251,
+        "y": 0.411733
+      }
+    ]
+  },
+  {
+    "id": "capitale-gw-bissau",
+    "label": "Bissau",
+    "country": "Guinée-Bissau",
+    "places": [
+      {
+        "name": "Bissau",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Pefiné",
+        "x": 0.538239,
+        "y": 0.387425
+      },
+      {
+        "name": "Missira",
+        "x": 0.416521,
+        "y": 0.554253
+      },
+      {
+        "name": "Belem",
+        "x": 0.454353,
+        "y": 0.67706
+      },
+      {
+        "name": "Luanda",
+        "x": 0.479113,
+        "y": 0.292398
+      },
+      {
+        "name": "Ajuda",
+        "x": 0.349968,
+        "y": 0.570951
+      },
+      {
+        "name": "Bairro Militar",
+        "x": 0.327288,
+        "y": 0.354636
+      }
+    ]
+  },
+  {
+    "id": "capitale-za-bloemfontein",
+    "label": "Bloemfontein",
+    "country": "Afrique du Sud",
+    "places": [
+      {
+        "name": "Bloemfontein",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Bloemfontein",
+        "x": 0.820428,
+        "y": 0.292831
+      }
+    ]
+  },
+  {
+    "id": "capitale-co-bogota",
+    "label": "Bogota",
+    "country": "Colombie",
+    "places": [
+      {
+        "name": "Bogota",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Kennedy",
+        "x": 0.312968,
+        "y": 0.415902
+      },
+      {
+        "name": "Barrio San Luis",
+        "x": 0.696618,
+        "y": 0.178002
+      },
+      {
+        "name": "Soacha",
+        "x": 0.094589,
+        "y": 0.588124
+      }
+    ]
+  },
+  {
+    "id": "capitale-br-brasilia",
+    "label": "Brasilia",
+    "country": "Brésil",
+    "places": [
+      {
+        "name": "Brasilia",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Sudoeste/Octagonal",
+        "x": 0.446069,
+        "y": 0.686702
+      },
+      {
+        "name": "Plano Piloto",
+        "x": 0.71126,
+        "y": 0.617962
+      },
+      {
+        "name": "Setor de Indústria e Abastecimiento",
+        "x": 0.262411,
+        "y": 0.736054
+      },
+      {
+        "name": "Setor Complementar de Indústria e Abastecimento",
+        "x": 0.082264,
+        "y": 0.507291
+      },
+      {
+        "name": "Lago Norte",
+        "x": 0.863852,
+        "y": 0.111178
+      }
+    ]
+  },
+  {
+    "id": "capitale-sk-bratislava",
+    "label": "Bratislava",
+    "country": "Slovaquie",
+    "places": [
+      {
+        "name": "Bratislava",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Staré Mesto",
+        "x": 0.317962,
+        "y": 0.494353
+      },
+      {
+        "name": "Petržalka",
+        "x": 0.578855,
+        "y": 0.905427
+      },
+      {
+        "name": "Karlova Ves",
+        "x": 0.082997,
+        "y": 0.448054
+      }
+    ]
+  },
+  {
+    "id": "capitale-cg-brazzaville",
+    "label": "Brazzaville",
+    "country": "Congo",
+    "places": [
+      {
+        "name": "Brazzaville",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Basilique Sainte-Anne",
+        "x": 0.465191,
+        "y": 0.61466
+      },
+      {
+        "name": "Aéroport de Brazzaville",
+        "x": 0.316557,
+        "y": 0.448607
+      }
+    ]
+  },
+  {
+    "id": "capitale-bb-bridgetown",
+    "label": "Bridgetown",
+    "country": "Barbade",
+    "places": [
+      {
+        "name": "Bridgetown",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Hastings",
+        "x": 0.596826,
+        "y": 0.703966
+      },
+      {
+        "name": "Oistins",
+        "x": 0.845753,
+        "y": 0.737817
+      }
+    ]
+  },
+  {
+    "id": "capitale-be-brussels",
+    "label": "Bruxelles",
+    "country": "Belgique",
+    "places": [
+      {
+        "name": "Bruxelles",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Anderlecht",
+        "x": 0.434261,
+        "y": 0.491401
+      },
+      {
+        "name": "Saint-Gilles",
+        "x": 0.548897,
+        "y": 0.570809
+      },
+      {
+        "name": "Forest",
+        "x": 0.485857,
+        "y": 0.671461
+      },
+      {
+        "name": "Brussels",
+        "x": 0.567996,
+        "y": 0.359115
+      },
+      {
+        "name": "Molenbeek-Saint-Jean",
+        "x": 0.426216,
+        "y": 0.364217
+      },
+      {
+        "name": "Ixelles",
+        "x": 0.637871,
+        "y": 0.517932
+      }
+    ]
+  },
+  {
+    "id": "capitale-ro-bucharest",
+    "label": "Bucarest",
+    "country": "Roumanie",
+    "places": [
+      {
+        "name": "Bucarest",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Sector 2",
+        "x": 0.655481,
+        "y": 0.337825
+      },
+      {
+        "name": "Sector 3",
+        "x": 0.81238,
+        "y": 0.610559
+      },
+      {
+        "name": "Sector 6",
+        "x": 0.140052,
+        "y": 0.495621
+      },
+      {
+        "name": "Odăi",
+        "x": 0.223425,
+        "y": 0.895167
+      },
+      {
+        "name": "Dobroeşti",
+        "x": 0.876808,
+        "y": 0.3638
+      },
+      {
+        "name": "Roșu",
+        "x": 0.11678,
+        "y": 0.361481
+      }
+    ]
+  },
+  {
+    "id": "capitale-hu-budapest",
+    "label": "Budapest",
+    "country": "Hongrie",
+    "places": [
+      {
+        "name": "Budapest",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Magdolnanegyed",
+        "x": 0.50775,
+        "y": 0.58323
+      },
+      {
+        "name": "Budapest VI. kerület",
+        "x": 0.435053,
+        "y": 0.483877
+      },
+      {
+        "name": "Palotanegyed",
+        "x": 0.432504,
+        "y": 0.58592
+      },
+      {
+        "name": "Orczynegyed",
+        "x": 0.529643,
+        "y": 0.653455
+      },
+      {
+        "name": "Századosnegyed",
+        "x": 0.606058,
+        "y": 0.581282
+      },
+      {
+        "name": "Belső-Ferencváros",
+        "x": 0.430332,
+        "y": 0.654661
+      }
+    ]
+  },
+  {
+    "id": "capitale-ar-buenosaires",
+    "label": "Buenos Aires",
+    "country": "Argentine",
+    "places": [
+      {
+        "name": "Buenos Aires",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Palermo",
+        "x": 0.510093,
+        "y": 0.294475
+      },
+      {
+        "name": "Boedo",
+        "x": 0.580641,
+        "y": 0.709792
+      },
+      {
+        "name": "Balvanera",
+        "x": 0.677401,
+        "y": 0.496336
+      },
+      {
+        "name": "Colegiales",
+        "x": 0.41486,
+        "y": 0.15616
+      },
+      {
+        "name": "Villa Santa Rita",
+        "x": 0.253202,
+        "y": 0.500974
+      },
+      {
+        "name": "Villa Ortúzar",
+        "x": 0.317896,
+        "y": 0.212562
+      }
+    ]
+  },
+  {
+    "id": "capitale-au-canberra",
+    "label": "Canberra",
+    "country": "Australie",
+    "places": [
+      {
+        "name": "Canberra",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Reid",
+        "x": 0.582809,
+        "y": 0.54176
+      },
+      {
+        "name": "Acton",
+        "x": 0.411309,
+        "y": 0.41865
+      },
+      {
+        "name": "Braddon",
+        "x": 0.555052,
+        "y": 0.31406
+      },
+      {
+        "name": "Turner",
+        "x": 0.46385,
+        "y": 0.284156
+      },
+      {
+        "name": "Campbell",
+        "x": 0.704824,
+        "y": 0.591702
+      },
+      {
+        "name": "Ainslie",
+        "x": 0.621223,
+        "y": 0.189129
+      }
+    ]
+  },
+  {
+    "id": "capitale-ve-caracas",
+    "label": "Caracas",
+    "country": "Venezuela",
+    "places": [
+      {
+        "name": "Caracas",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Caracas",
+        "x": 0.816497,
+        "y": 0.614589
+      },
+      {
+        "name": "Chacao",
+        "x": 0.773901,
+        "y": 0.545641
+      },
+      {
+        "name": "Los Dos Caminos",
+        "x": 0.878911,
+        "y": 0.557925
+      },
+      {
+        "name": "El Cafetal",
+        "x": 0.875221,
+        "y": 0.740131
+      }
+    ]
+  },
+  {
+    "id": "capitale-lc-castries",
+    "label": "Castries",
+    "country": "Sainte-Lucie",
+    "places": [
+      {
+        "name": "Castries",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Castries",
+        "x": 0.499745,
+        "y": 0.312906
+      },
+      {
+        "name": "Bagatelle",
+        "x": 0.615914,
+        "y": 0.607702
+      },
+      {
+        "name": "La Clery",
+        "x": 0.636534,
+        "y": 0.364063
+      },
+      {
+        "name": "Morne Doudon",
+        "x": 0.700947,
+        "y": 0.469564
+      },
+      {
+        "name": "Ciceron",
+        "x": 0.350898,
+        "y": 0.769976
+      },
+      {
+        "name": "Bisee",
+        "x": 0.680916,
+        "y": 0.25082
+      }
+    ]
+  },
+  {
+    "id": "capitale-md-chisinau",
+    "label": "Chișinău",
+    "country": "Moldavie",
+    "places": [
+      {
+        "name": "Chișinău",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Codru",
+        "x": 0.336741,
+        "y": 0.764793
+      },
+      {
+        "name": "Bubuieci",
+        "x": 0.846749,
+        "y": 0.671099
+      },
+      {
+        "name": "Durleşti",
+        "x": 0.100694,
+        "y": 0.346601
+      },
+      {
+        "name": "Bîc",
+        "x": 0.835531,
+        "y": 0.871289
+      },
+      {
+        "name": "Coloniţa",
+        "x": 0.917306,
+        "y": 0.153461
+      }
+    ]
+  },
+  {
+    "id": "capitale-va-vaticancity",
+    "label": "Cité du Vatican",
+    "country": "Cité du Vatican",
+    "places": [
+      {
+        "name": "Cité du Vatican",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Basilique Saint-Pierre",
+        "x": 0.528336,
+        "y": 0.620448
+      },
+      {
+        "name": "Musées du Vatican",
+        "x": 0.511765,
+        "y": 0.141772
+      },
+      {
+        "name": "Place Saint-Pierre",
+        "x": 0.705088,
+        "y": 0.620448
+      },
+      {
+        "name": "Héliport du Vatican",
+        "x": 0.097503,
+        "y": 0.653844
+      }
+    ]
+  },
+  {
+    "id": "capitale-gq-ciudaddelapaz",
+    "label": "Ciudad de la Paz",
+    "country": "Guinée équatoriale",
+    "places": [
+      {
+        "name": "Ciudad de la Paz",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Mengomeyén",
+        "x": 0.907262,
+        "y": 0.245167
+      },
+      {
+        "name": "Abaamang",
+        "x": 0.109762,
+        "y": 0.247769
+      }
+    ]
+  },
+  {
+    "id": "capitale-lk-colombo",
+    "label": "Colombo",
+    "country": "Sri Lanka",
+    "places": [
+      {
+        "name": "Colombo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Kolonnawa",
+        "x": 0.687403,
+        "y": 0.490222
+      },
+      {
+        "name": "Peliyagoda",
+        "x": 0.679089,
+        "y": 0.117527
+      },
+      {
+        "name": "Kotikawatta",
+        "x": 0.858532,
+        "y": 0.553036
+      },
+      {
+        "name": "Battaramulla South",
+        "x": 0.918116,
+        "y": 0.872339
+      }
+    ]
+  },
+  {
+    "id": "capitale-gn-conakry",
+    "label": "Conakry",
+    "country": "Guinée",
+    "places": [
+      {
+        "name": "Conakry",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Conakry",
+        "x": 0.928036,
+        "y": 0.097198
+      },
+      {
+        "name": "Dixinn",
+        "x": 0.555629,
+        "y": 0.33635
+      }
+    ]
+  },
+  {
+    "id": "capitale-dk-copenhagen",
+    "label": "Copenhague",
+    "country": "Danemark",
+    "places": [
+      {
+        "name": "Copenhague",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Frederiksberg",
+        "x": 0.406169,
+        "y": 0.510483
+      },
+      {
+        "name": "Christianshavn",
+        "x": 0.618099,
+        "y": 0.561968
+      },
+      {
+        "name": "Valby",
+        "x": 0.333818,
+        "y": 0.633398
+      },
+      {
+        "name": "Vanløse",
+        "x": 0.240545,
+        "y": 0.471242
+      },
+      {
+        "name": "Vigerslev",
+        "x": 0.228132,
+        "y": 0.663548
+      },
+      {
+        "name": "Hvidovre",
+        "x": 0.205502,
+        "y": 0.848246
+      }
+    ]
+  },
+  {
+    "id": "capitale-bd-dhaka",
+    "label": "Dacca",
+    "country": "Bangladesh",
+    "places": [
+      {
+        "name": "Dacca",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Ramna Maidan",
+        "x": 0.46244,
+        "y": 0.422781
+      },
+      {
+        "name": "Motijheel",
+        "x": 0.571089,
+        "y": 0.474823
+      },
+      {
+        "name": "Paltan",
+        "x": 0.543177,
+        "y": 0.395693
+      },
+      {
+        "name": "Dhaka",
+        "x": 0.504563,
+        "y": 0.635495
+      },
+      {
+        "name": "Azimpur",
+        "x": 0.379778,
+        "y": 0.455528
+      },
+      {
+        "name": "Dukuria",
+        "x": 0.316026,
+        "y": 0.630393
+      }
+    ]
+  },
+  {
+    "id": "capitale-sn-dakar",
+    "label": "Dakar",
+    "country": "Sénégal",
+    "places": [
+      {
+        "name": "Dakar",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Dakar",
+        "x": 0.475201,
+        "y": 0.272174
+      },
+      {
+        "name": "Mermoz Boabab",
+        "x": 0.49561,
+        "y": 0.604715
+      },
+      {
+        "name": "Yoff",
+        "x": 0.410552,
+        "y": 0.231607
+      }
+    ]
+  },
+  {
+    "id": "capitale-sy-damascus",
+    "label": "Damas",
+    "country": "Syrie",
+    "places": [
+      {
+        "name": "Damas",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Mezzeh",
+        "x": 0.11503,
+        "y": 0.727093
+      },
+      {
+        "name": "Damascus",
+        "x": 0.465087,
+        "y": 0.423746
+      },
+      {
+        "name": "al-Yarmūk",
+        "x": 0.519339,
+        "y": 0.797595
+      },
+      {
+        "name": "Babīlā",
+        "x": 0.668686,
+        "y": 0.787298
+      },
+      {
+        "name": "Jaramānā",
+        "x": 0.748,
+        "y": 0.646386
+      },
+      {
+        "name": "Al Ḩajar al Aswad",
+        "x": 0.531664,
+        "y": 0.911791
+      }
+    ]
+  },
+  {
+    "id": "capitale-tl-dili",
+    "label": "Dili",
+    "country": "Timor oriental",
+    "places": [
+      {
+        "name": "Dili",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Dili",
+        "x": 0.120765,
+        "y": 0.365725
+      },
+      {
+        "name": "Dare",
+        "x": 0.44164,
+        "y": 0.849056
+      }
+    ]
+  },
+  {
+    "id": "capitale-dj-djibouti",
+    "label": "Djibouti",
+    "country": "Djibouti",
+    "places": [
+      {
+        "name": "Djibouti",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Djibouti City",
+        "x": 0.54804,
+        "y": 0.80526
+      },
+      {
+        "name": "Balbala",
+        "x": 0.327269,
+        "y": 0.711598
+      }
+    ]
+  },
+  {
+    "id": "capitale-ss-juba",
+    "label": "Djouba",
+    "country": "Soudan du Sud",
+    "places": [
+      {
+        "name": "Djouba",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Juba",
+        "x": 0.606261,
+        "y": 0.180954
+      },
+      {
+        "name": "Juba",
+        "x": 0.512323,
+        "y": 0.335487
+      }
+    ]
+  },
+  {
+    "id": "capitale-tz-dodoma",
+    "label": "Dodoma",
+    "country": "Tanzanie",
+    "places": [
+      {
+        "name": "Dodoma",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Dodoma",
+        "x": 0.560689,
+        "y": 0.306501
+      },
+      {
+        "name": "Kisasa",
+        "x": 0.929167,
+        "y": 0.377862
+      }
+    ]
+  },
+  {
+    "id": "capitale-qa-doha",
+    "label": "Doha",
+    "country": "Qatar",
+    "places": [
+      {
+        "name": "Doha",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Doha",
+        "x": 0.682071,
+        "y": 0.75163
+      },
+      {
+        "name": "Al Ghānim",
+        "x": 0.541391,
+        "y": 0.562024
+      },
+      {
+        "name": "Al Manşūrah",
+        "x": 0.49565,
+        "y": 0.671488
+      },
+      {
+        "name": "Al Hilāl al Gharbīyah",
+        "x": 0.488883,
+        "y": 0.759338
+      },
+      {
+        "name": "Al Hilāl ash Sharqīyah",
+        "x": 0.574663,
+        "y": 0.742455
+      },
+      {
+        "name": "As Sadd",
+        "x": 0.319785,
+        "y": 0.503581
+      }
+    ]
+  },
+  {
+    "id": "capitale-tj-dushanbe",
+    "label": "Douchanbé",
+    "country": "Tadjikistan",
+    "places": [
+      {
+        "name": "Douchanbé",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Dushanbe",
+        "x": 0.737436,
+        "y": 0.651108
+      },
+      {
+        "name": "Dushanbe",
+        "x": 0.525007,
+        "y": 0.725284
+      }
+    ]
+  },
+  {
+    "id": "capitale-ie-dublin",
+    "label": "Dublin",
+    "country": "Irlande",
+    "places": [
+      {
+        "name": "Dublin",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Ringsend",
+        "x": 0.612936,
+        "y": 0.544445
+      },
+      {
+        "name": "Fairview",
+        "x": 0.563243,
+        "y": 0.321526
+      },
+      {
+        "name": "Rialto",
+        "x": 0.351584,
+        "y": 0.597229
+      },
+      {
+        "name": "Rathmines",
+        "x": 0.476556,
+        "y": 0.745377
+      },
+      {
+        "name": "Sandymount",
+        "x": 0.628258,
+        "y": 0.67237
+      },
+      {
+        "name": "Cabra",
+        "x": 0.3617,
+        "y": 0.312528
+      }
+    ]
+  },
+  {
+    "id": "capitale-am-yerevan",
+    "label": "Erevan",
+    "country": "Arménie",
+    "places": [
+      {
+        "name": "Erevan",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Arabkir",
+        "x": 0.462409,
+        "y": 0.28531
+      },
+      {
+        "name": "Nork-Marash",
+        "x": 0.638078,
+        "y": 0.582813
+      },
+      {
+        "name": "Ajapnyak",
+        "x": 0.306065,
+        "y": 0.350896
+      },
+      {
+        "name": "Shengavit",
+        "x": 0.340745,
+        "y": 0.754153
+      },
+      {
+        "name": "Davtashen",
+        "x": 0.354825,
+        "y": 0.190874
+      },
+      {
+        "name": "Kanaker-Zeytun",
+        "x": 0.626266,
+        "y": 0.157663
+      }
+    ]
+  },
+  {
+    "id": "capitale-sl-freetown",
+    "label": "Freetown",
+    "country": "Sierra Leone",
+    "places": [
+      {
+        "name": "Freetown",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Freetown",
+        "x": 0.828086,
+        "y": 0.859976
+      },
+      {
+        "name": "Goderich",
+        "x": 0.347633,
+        "y": 0.705928
+      }
+    ]
+  },
+  {
+    "id": "capitale-tv-funafuti",
+    "label": "Funafuti",
+    "country": "Tuvalu",
+    "places": [
+      {
+        "name": "Funafuti",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Funafuti",
+        "x": 0.303125,
+        "y": 0.609797
+      },
+      {
+        "name": "Fakaifou Village",
+        "x": 0.342798,
+        "y": 0.514087
+      }
+    ]
+  },
+  {
+    "id": "capitale-bw-gaborone",
+    "label": "Gaborone",
+    "country": "Botswana",
+    "places": [
+      {
+        "name": "Gaborone",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Mogoditshane",
+        "x": 0.205738,
+        "y": 0.297174
+      },
+      {
+        "name": "Tlokweng",
+        "x": 0.875294,
+        "y": 0.733416
+      }
+    ]
+  },
+  {
+    "id": "capitale-gy-georgetown",
+    "label": "Georgetown",
+    "country": "Guyana",
+    "places": [
+      {
+        "name": "Georgetown",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Ogle",
+        "x": 0.911459,
+        "y": 0.459098
+      },
+      {
+        "name": "Vreed-en-Hoop",
+        "x": 0.314819,
+        "y": 0.406554
+      }
+    ]
+  },
+  {
+    "id": "capitale-bi-gitega",
+    "label": "Gitega",
+    "country": "Burundi",
+    "places": [
+      {
+        "name": "Gitega",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Gitega",
+        "x": 0.84202,
+        "y": 0.433223
+      }
+    ]
+  },
+  {
+    "id": "capitale-gt-guatemalacity",
+    "label": "Guatemala-Ville",
+    "country": "Guatemala",
+    "places": [
+      {
+        "name": "Guatemala-Ville",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Guatemala City",
+        "x": 0.508354,
+        "y": 0.872783
+      },
+      {
+        "name": "Guatemala City",
+        "x": 0.593598,
+        "y": 0.336369
+      }
+    ]
+  },
+  {
+    "id": "capitale-vn-hanoi",
+    "label": "Hanoï",
+    "country": "Viêt Nam",
+    "places": [
+      {
+        "name": "Hanoï",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Hanoi  (Long Bien)",
+        "x": 0.718967,
+        "y": 0.451502
+      },
+      {
+        "name": "Yên Phụ",
+        "x": 0.414928,
+        "y": 0.518025
+      },
+      {
+        "name": "Cửa Nam",
+        "x": 0.524486,
+        "y": 0.631014
+      },
+      {
+        "name": "Hai Bà Trưng",
+        "x": 0.497991,
+        "y": 0.702816
+      },
+      {
+        "name": "Hoang Cau",
+        "x": 0.414928,
+        "y": 0.672574
+      },
+      {
+        "name": "Ô Chợ Dừa",
+        "x": 0.364766,
+        "y": 0.628139
+      }
+    ]
+  },
+  {
+    "id": "capitale-zw-harare",
+    "label": "Harare",
+    "country": "Zimbabwe",
+    "places": [
+      {
+        "name": "Harare",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Harare",
+        "x": 0.152427,
+        "y": 0.202015
+      },
+      {
+        "name": "Epworth",
+        "x": 0.808336,
+        "y": 0.84396
+      }
+    ]
+  },
+  {
+    "id": "capitale-fi-helsinki",
+    "label": "Helsinki",
+    "country": "Finlande",
+    "places": [
+      {
+        "name": "Helsinki",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Eira",
+        "x": 0.514101,
+        "y": 0.568128
+      },
+      {
+        "name": "Etu-Töölö",
+        "x": 0.477517,
+        "y": 0.414877
+      },
+      {
+        "name": "Länsisatama",
+        "x": 0.445456,
+        "y": 0.579353
+      },
+      {
+        "name": "Kruununhaka",
+        "x": 0.574286,
+        "y": 0.42638
+      },
+      {
+        "name": "Katajanokka",
+        "x": 0.619608,
+        "y": 0.480834
+      },
+      {
+        "name": "Linjat",
+        "x": 0.543209,
+        "y": 0.319049
+      }
+    ]
+  },
+  {
+    "id": "capitale-sb-honiara",
+    "label": "Honiara",
+    "country": "Îles Salomon",
+    "places": [
+      {
+        "name": "Honiara",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Vavaea",
+        "x": 0.572417,
+        "y": 0.471401
+      },
+      {
+        "name": "Tandai",
+        "x": 0.457313,
+        "y": 0.63155
+      },
+      {
+        "name": "Rove - Lengakiki",
+        "x": 0.421573,
+        "y": 0.371668
+      },
+      {
+        "name": "Mataniko",
+        "x": 0.627822,
+        "y": 0.525593
+      },
+      {
+        "name": "Mbumburu",
+        "x": 0.335919,
+        "y": 0.4292
+      },
+      {
+        "name": "Kola'a",
+        "x": 0.702196,
+        "y": 0.547453
+      }
+    ]
+  },
+  {
+    "id": "capitale-pk-islamabad",
+    "label": "Islamabad",
+    "country": "Pakistan",
+    "places": [
+      {
+        "name": "Islamabad",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Saidpur",
+        "x": 0.463908,
+        "y": 0.164044
+      },
+      {
+        "name": "Alipur",
+        "x": 0.845089,
+        "y": 0.758646
+      }
+    ]
+  },
+  {
+    "id": "capitale-id-jakarta",
+    "label": "Jakarta",
+    "country": "Indonésie",
+    "places": [
+      {
+        "name": "Jakarta",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Ciputat",
+        "x": 0.094402,
+        "y": 0.801622
+      }
+    ]
+  },
+  {
+    "id": "capitale-il-jerusalem",
+    "label": "Jérusalem",
+    "country": "Israël",
+    "places": [
+      {
+        "name": "Jérusalem",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "West Jerusalem",
+        "x": 0.568261,
+        "y": 0.466771
+      },
+      {
+        "name": "Giv`at H̱ananya",
+        "x": 0.640392,
+        "y": 0.60889
+      },
+      {
+        "name": "Qiryat HaYovel",
+        "x": 0.289938,
+        "y": 0.60889
+      },
+      {
+        "name": "Bet Zayit",
+        "x": 0.263335,
+        "y": 0.463617
+      },
+      {
+        "name": "Motsa ‘Illit",
+        "x": 0.243095,
+        "y": 0.359347
+      },
+      {
+        "name": "Ora",
+        "x": 0.234525,
+        "y": 0.715386
+      }
+    ]
+  },
+  {
+    "id": "capitale-af-kabul",
+    "label": "Kaboul",
+    "country": "Afghanistan",
+    "places": [
+      {
+        "name": "Kaboul",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Kabul",
+        "x": 0.608902,
+        "y": 0.197625
+      },
+      {
+        "name": "Kabul",
+        "x": 0.468428,
+        "y": 0.43926
+      },
+      {
+        "name": "Bagrāmī",
+        "x": 0.826668,
+        "y": 0.659149
+      }
+    ]
+  },
+  {
+    "id": "capitale-ug-kampala",
+    "label": "Kampala",
+    "country": "Ouganda",
+    "places": [
+      {
+        "name": "Kampala",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Kampala Central Division",
+        "x": 0.458701,
+        "y": 0.443737
+      },
+      {
+        "name": "Kireka",
+        "x": 0.919249,
+        "y": 0.231951
+      }
+    ]
+  },
+  {
+    "id": "capitale-np-kathmandu",
+    "label": "Katmandou",
+    "country": "Népal",
+    "places": [
+      {
+        "name": "Katmandou",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Kathmandu",
+        "x": 0.7431,
+        "y": 0.704439
+      },
+      {
+        "name": "Kathmandu",
+        "x": 0.532323,
+        "y": 0.657221
+      },
+      {
+        "name": "Pātan",
+        "x": 0.49712,
+        "y": 0.890158
+      },
+      {
+        "name": "Ki̇̄rtipur",
+        "x": 0.286726,
+        "y": 0.872254
+      },
+      {
+        "name": "Madhyapur Thimi",
+        "x": 0.898582,
+        "y": 0.853237
+      }
+    ]
+  },
+  {
+    "id": "capitale-sd-khartoum",
+    "label": "Khartoum",
+    "country": "Soudan",
+    "places": [
+      {
+        "name": "Khartoum",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Omdourman",
+        "x": 0.188984,
+        "y": 0.252712
+      },
+      {
+        "name": "Aéroport de Khartoum",
+        "x": 0.624899,
+        "y": 0.504861
+      },
+      {
+        "name": "Burri Al Mahas",
+        "x": 0.663619,
+        "y": 0.350868
+      },
+      {
+        "name": "Nasir Extension",
+        "x": 0.693403,
+        "y": 0.464044
+      },
+      {
+        "name": "Riyadh",
+        "x": 0.711274,
+        "y": 0.561449
+      },
+      {
+        "name": "Burri Al Lamab",
+        "x": 0.755593,
+        "y": 0.396231
+      }
+    ]
+  },
+  {
+    "id": "capitale-ua-kyiv",
+    "label": "Kiev",
+    "country": "Ukraine",
+    "places": [
+      {
+        "name": "Kiev",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Kyiv",
+        "x": 0.252848,
+        "y": 0.80959
+      },
+      {
+        "name": "Nova Zabudova",
+        "x": 0.502434,
+        "y": 0.56682
+      },
+      {
+        "name": "Pechersk",
+        "x": 0.534657,
+        "y": 0.41561
+      },
+      {
+        "name": "Batyieva Hora",
+        "x": 0.432553,
+        "y": 0.538619
+      },
+      {
+        "name": "Klov",
+        "x": 0.592129,
+        "y": 0.503831
+      },
+      {
+        "name": "Yamky",
+        "x": 0.415694,
+        "y": 0.411343
+      }
+    ]
+  },
+  {
+    "id": "capitale-rw-kigali",
+    "label": "Kigali",
+    "country": "Rwanda",
+    "places": [
+      {
+        "name": "Kigali",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Kigali",
+        "x": 0.844909,
+        "y": 0.608671
+      },
+      {
+        "name": "Kamuhanda / Ruyenzi",
+        "x": 0.184708,
+        "y": 0.58999
+      }
+    ]
+  },
+  {
+    "id": "capitale-jm-kingston",
+    "label": "Kingston",
+    "country": "Jamaïque",
+    "places": [
+      {
+        "name": "Kingston",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Kingston",
+        "x": 0.38197,
+        "y": 0.883846
+      },
+      {
+        "name": "Aéroport de Tinson Pen",
+        "x": 0.168431,
+        "y": 0.393107
+      },
+      {
+        "name": "Mountain View Gardens",
+        "x": 0.501729,
+        "y": 0.421028
+      },
+      {
+        "name": "Torrington Park",
+        "x": 0.342196,
+        "y": 0.391435
+      },
+      {
+        "name": "New Kingston",
+        "x": 0.407315,
+        "y": 0.218054
+      },
+      {
+        "name": "Mona Heights",
+        "x": 0.591614,
+        "y": 0.159797
+      }
+    ]
+  },
+  {
+    "id": "capitale-vc-kingstown",
+    "label": "Kingstown",
+    "country": "Saint-Vincent-et-les-Grenadines",
+    "places": [
+      {
+        "name": "Kingstown",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Redemption",
+        "x": 0.4093,
+        "y": 0.368177
+      },
+      {
+        "name": "Questelles",
+        "x": 0.217238,
+        "y": 0.189812
+      },
+      {
+        "name": "Calliaqua",
+        "x": 0.780417,
+        "y": 0.911165
+      }
+    ]
+  },
+  {
+    "id": "capitale-cd-kinshasa",
+    "label": "Kinshasa",
+    "country": "Congo (Rép. dém.)",
+    "places": [
+      {
+        "name": "Kinshasa",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Kinshasa",
+        "x": 0.905696,
+        "y": 0.768893
+      },
+      {
+        "name": "Masina",
+        "x": 0.741628,
+        "y": 0.758967
+      }
+    ]
+  },
+  {
+    "id": "capitale-kw-kuwaitcity",
+    "label": "Koweït",
+    "country": "Koweït",
+    "places": [
+      {
+        "name": "Koweït",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Hawally",
+        "x": 0.627423,
+        "y": 0.855519
+      },
+      {
+        "name": "Ad Dasmah",
+        "x": 0.634925,
+        "y": 0.56182
+      },
+      {
+        "name": "Ash Shāmīyah",
+        "x": 0.420856,
+        "y": 0.726759
+      },
+      {
+        "name": "Ḩawallī",
+        "x": 0.781627,
+        "y": 0.860714
+      }
+    ]
+  },
+  {
+    "id": "capitale-my-kualalumpur",
+    "label": "Kuala Lumpur",
+    "country": "Malaisie",
+    "places": [
+      {
+        "name": "Kuala Lumpur",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Kuala Lumpur",
+        "x": 0.588329,
+        "y": 0.755544
+      },
+      {
+        "name": "Brickfields",
+        "x": 0.472465,
+        "y": 0.594038
+      },
+      {
+        "name": "Bangsar",
+        "x": 0.384778,
+        "y": 0.595986
+      },
+      {
+        "name": "Bukit Bintang",
+        "x": 0.632957,
+        "y": 0.437169
+      },
+      {
+        "name": "Seputeh",
+        "x": 0.466846,
+        "y": 0.714541
+      },
+      {
+        "name": "Pudu",
+        "x": 0.672725,
+        "y": 0.559992
+      }
+    ]
+  },
+  {
+    "id": "capitale-cu-havana",
+    "label": "La Havane",
+    "country": "Cuba",
+    "places": [
+      {
+        "name": "La Havane",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Havana",
+        "x": 0.090668,
+        "y": 0.871104
+      },
+      {
+        "name": "La Habana Vieja",
+        "x": 0.57432,
+        "y": 0.533628
+      },
+      {
+        "name": "Havana",
+        "x": 0.403819,
+        "y": 0.50821
+      },
+      {
+        "name": "Vedado",
+        "x": 0.344957,
+        "y": 0.465073
+      },
+      {
+        "name": "Casablanca",
+        "x": 0.649163,
+        "y": 0.416371
+      },
+      {
+        "name": "Plaza de la Revolución",
+        "x": 0.353033,
+        "y": 0.634929
+      }
+    ]
+  },
+  {
+    "id": "capitale-bo-lapaz",
+    "label": "La Paz",
+    "country": "Bolivie",
+    "places": [
+      {
+        "name": "La Paz",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de La Paz / El Alto",
+        "x": 0.388859,
+        "y": 0.566068
+      },
+      {
+        "name": "Achocalla",
+        "x": 0.502405,
+        "y": 0.861011
+      }
+    ]
+  },
+  {
+    "id": "capitale-mt-valletta",
+    "label": "La Valette",
+    "country": "Malte",
+    "places": [
+      {
+        "name": "La Valette",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Floriana",
+        "x": 0.447691,
+        "y": 0.559232
+      },
+      {
+        "name": "Vittoriosa",
+        "x": 0.524093,
+        "y": 0.623899
+      },
+      {
+        "name": "Ta’ Xbiex",
+        "x": 0.334809,
+        "y": 0.510049
+      },
+      {
+        "name": "Sliema",
+        "x": 0.39375,
+        "y": 0.306637
+      },
+      {
+        "name": "Cospicua",
+        "x": 0.60484,
+        "y": 0.715131
+      },
+      {
+        "name": "Kalkara",
+        "x": 0.648123,
+        "y": 0.660331
+      }
+    ]
+  },
+  {
+    "id": "capitale-eg-cairo",
+    "label": "Le Caire",
+    "country": "Égypte",
+    "places": [
+      {
+        "name": "Le Caire",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Gizeh",
+        "x": 0.189532,
+        "y": 0.88885
+      },
+      {
+        "name": "Cairo",
+        "x": 0.508822,
+        "y": 0.400517
+      },
+      {
+        "name": "Būlāq Abū al ‘Ilā",
+        "x": 0.411396,
+        "y": 0.421111
+      },
+      {
+        "name": "Masākin Shirkat Abū al Wafā lil Muqāwalāt wa al Istithmār al ‘Aqārī",
+        "x": 0.758168,
+        "y": 0.679745
+      },
+      {
+        "name": "Madīnat an Naşr",
+        "x": 0.778243,
+        "y": 0.363039
+      },
+      {
+        "name": "Ḩadā’iq al Qubbah",
+        "x": 0.68997,
+        "y": 0.161179
+      }
+    ]
+  },
+  {
+    "id": "capitale-za-capetown",
+    "label": "Le Cap",
+    "country": "Afrique du Sud",
+    "places": [
+      {
+        "name": "Le Cap",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Cape Town",
+        "x": 0.834812,
+        "y": 0.35329
+      },
+      {
+        "name": "Cape Town",
+        "x": 0.449593,
+        "y": 0.572126
+      },
+      {
+        "name": "Rosebank",
+        "x": 0.711072,
+        "y": 0.847829
+      },
+      {
+        "name": "Rondebosch",
+        "x": 0.722465,
+        "y": 0.919908
+      },
+      {
+        "name": "Century City",
+        "x": 0.909016,
+        "y": 0.250319
+      }
+    ]
+  },
+  {
+    "id": "capitale-ga-libreville",
+    "label": "Libreville",
+    "country": "Gabon",
+    "places": [
+      {
+        "name": "Libreville",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Libreville",
+        "x": 0.358302,
+        "y": 0.158795
+      }
+    ]
+  },
+  {
+    "id": "capitale-mw-lilongwe",
+    "label": "Lilongwe",
+    "country": "Malawi",
+    "places": [
+      {
+        "name": "Lilongwe",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Lilongwe",
+        "x": 0.162688,
+        "y": 0.389352
+      }
+    ]
+  },
+  {
+    "id": "capitale-pe-lima",
+    "label": "Lima",
+    "country": "Pérou",
+    "places": [
+      {
+        "name": "Lima",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Lima",
+        "x": 0.123211,
+        "y": 0.275811
+      },
+      {
+        "name": "Breña",
+        "x": 0.494303,
+        "y": 0.592609
+      },
+      {
+        "name": "Jesus Maria",
+        "x": 0.542689,
+        "y": 0.720349
+      },
+      {
+        "name": "Carmen De La Legua Reynoso",
+        "x": 0.221707,
+        "y": 0.569325
+      },
+      {
+        "name": "San Francisco De Borja",
+        "x": 0.822058,
+        "y": 0.899296
+      }
+    ]
+  },
+  {
+    "id": "capitale-pt-lisbon",
+    "label": "Lisbonne",
+    "country": "Portugal",
+    "places": [
+      {
+        "name": "Lisbonne",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "São Sebastião da Pedreira",
+        "x": 0.46585,
+        "y": 0.409729
+      },
+      {
+        "name": "São Mamede",
+        "x": 0.518103,
+        "y": 0.612888
+      },
+      {
+        "name": "Campolide",
+        "x": 0.412921,
+        "y": 0.455555
+      },
+      {
+        "name": "Graça",
+        "x": 0.583576,
+        "y": 0.565762
+      },
+      {
+        "name": "Campo De Ourique",
+        "x": 0.400762,
+        "y": 0.530882
+      },
+      {
+        "name": "Areeiro",
+        "x": 0.542517,
+        "y": 0.348503
+      }
+    ]
+  },
+  {
+    "id": "capitale-si-ljubljana",
+    "label": "Ljubljana",
+    "country": "Slovénie",
+    "places": [
+      {
+        "name": "Ljubljana",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Dobrunje",
+        "x": 0.852336,
+        "y": 0.592127
+      },
+      {
+        "name": "Lavrica",
+        "x": 0.648644,
+        "y": 0.919484
+      },
+      {
+        "name": "Dol pri Ljubljani",
+        "x": 0.800971,
+        "y": 0.247238
+      },
+      {
+        "name": "Brezovica pri Ljubljani",
+        "x": 0.148928,
+        "y": 0.742789
+      },
+      {
+        "name": "Vnanje Gorice",
+        "x": 0.173333,
+        "y": 0.864836
+      },
+      {
+        "name": "Dobrova",
+        "x": 0.067708,
+        "y": 0.572014
+      }
+    ]
+  },
+  {
+    "id": "capitale-sz-lobamba",
+    "label": "Lobamba",
+    "country": "Eswatini",
+    "places": [
+      {
+        "name": "Lobamba",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Manzini",
+        "x": 0.848074,
+        "y": 0.837495
+      },
+      {
+        "name": "Malkerns",
+        "x": 0.473899,
+        "y": 0.836416
+      },
+      {
+        "name": "Ezulwini",
+        "x": 0.392171,
+        "y": 0.13857
+      },
+      {
+        "name": "Kwaluseni",
+        "x": 0.929488,
+        "y": 0.554664
+      }
+    ]
+  },
+  {
+    "id": "capitale-tg-lome",
+    "label": "Lomé",
+    "country": "Togo",
+    "places": [
+      {
+        "name": "Lomé",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Lomé",
+        "x": 0.707216,
+        "y": 0.205679
+      }
+    ]
+  },
+  {
+    "id": "capitale-gb-london",
+    "label": "Londres",
+    "country": "Royaume-Uni",
+    "places": [
+      {
+        "name": "Londres",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Tour de Londres",
+        "x": 0.664261,
+        "y": 0.442865
+      },
+      {
+        "name": "Gare de Paddington",
+        "x": 0.280826,
+        "y": 0.371435
+      },
+      {
+        "name": "London",
+        "x": 0.472775,
+        "y": 0.438876
+      },
+      {
+        "name": "City of Westminster",
+        "x": 0.434431,
+        "y": 0.541198
+      },
+      {
+        "name": "Holborn",
+        "x": 0.49314,
+        "y": 0.355386
+      },
+      {
+        "name": "Pimlico",
+        "x": 0.429465,
+        "y": 0.620328
+      }
+    ]
+  },
+  {
+    "id": "capitale-ao-luanda",
+    "label": "Luanda",
+    "country": "Angola",
+    "places": [
+      {
+        "name": "Luanda",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Luanda",
+        "x": 0.492172,
+        "y": 0.704365
+      },
+      {
+        "name": "Maianga",
+        "x": 0.527494,
+        "y": 0.59824
+      },
+      {
+        "name": "Ingombota",
+        "x": 0.478055,
+        "y": 0.330423
+      },
+      {
+        "name": "Rangel",
+        "x": 0.685586,
+        "y": 0.408161
+      },
+      {
+        "name": "Golfe",
+        "x": 0.678742,
+        "y": 0.778764
+      },
+      {
+        "name": "Kilamba",
+        "x": 0.759835,
+        "y": 0.613825
+      }
+    ]
+  },
+  {
+    "id": "capitale-zm-lusaka",
+    "label": "Lusaka",
+    "country": "Zambie",
+    "places": [
+      {
+        "name": "Lusaka",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Lusaka",
+        "x": 0.702781,
+        "y": 0.494255
+      },
+      {
+        "name": "Namalombwe",
+        "x": 0.123688,
+        "y": 0.34538
+      },
+      {
+        "name": "Madido",
+        "x": 0.881476,
+        "y": 0.115127
+      }
+    ]
+  },
+  {
+    "id": "capitale-lu-luxembourg",
+    "label": "Luxembourg",
+    "country": "Luxembourg",
+    "places": [
+      {
+        "name": "Luxembourg",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Pfaffenthal",
+        "x": 0.521816,
+        "y": 0.423948
+      },
+      {
+        "name": "Clausen",
+        "x": 0.583784,
+        "y": 0.477685
+      },
+      {
+        "name": "Gare",
+        "x": 0.498079,
+        "y": 0.650434
+      },
+      {
+        "name": "Bonnevoie-Nord-Verlorenkost",
+        "x": 0.577817,
+        "y": 0.611573
+      },
+      {
+        "name": "Limpertsberg",
+        "x": 0.445357,
+        "y": 0.360799
+      },
+      {
+        "name": "Hollerich",
+        "x": 0.39657,
+        "y": 0.629334
+      }
+    ]
+  },
+  {
+    "id": "capitale-es-madrid",
+    "label": "Madrid",
+    "country": "Espagne",
+    "places": [
+      {
+        "name": "Madrid",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Adelfas",
+        "x": 0.567474,
+        "y": 0.507904
+      },
+      {
+        "name": "Retiro",
+        "x": 0.510488,
+        "y": 0.39612
+      },
+      {
+        "name": "Chopera",
+        "x": 0.435135,
+        "y": 0.566903
+      },
+      {
+        "name": "Lavapiés",
+        "x": 0.424586,
+        "y": 0.443709
+      },
+      {
+        "name": "Las Cortes",
+        "x": 0.446109,
+        "y": 0.368661
+      },
+      {
+        "name": "Acacias",
+        "x": 0.396564,
+        "y": 0.508368
+      }
+    ]
+  },
+  {
+    "id": "capitale-mh-majuro",
+    "label": "Majuro",
+    "country": "Îles Marshall",
+    "places": [
+      {
+        "name": "Majuro",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Dalap-Uliga-Dorrit",
+        "x": 0.469873,
+        "y": 0.742941
+      }
+    ]
+  },
+  {
+    "id": "capitale-mv-male",
+    "label": "Malé",
+    "country": "Maldives",
+    "places": [
+      {
+        "name": "Malé",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Malé",
+        "x": 0.640595,
+        "y": 0.292788
+      },
+      {
+        "name": "Hulhumale",
+        "x": 0.717031,
+        "y": 0.084874
+      }
+    ]
+  },
+  {
+    "id": "capitale-ni-managua",
+    "label": "Managua",
+    "country": "Nicaragua",
+    "places": [
+      {
+        "name": "Managua",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Los Brasiles",
+        "x": 0.152012,
+        "y": 0.275837
+      },
+      {
+        "name": "Aéroport de Managua",
+        "x": 0.926287,
+        "y": 0.586126
+      },
+      {
+        "name": "Ciudad Sandino",
+        "x": 0.192569,
+        "y": 0.47487
+      }
+    ]
+  },
+  {
+    "id": "capitale-bh-manama",
+    "label": "Manama",
+    "country": "Bahreïn",
+    "places": [
+      {
+        "name": "Manama",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Manama",
+        "x": 0.802817,
+        "y": 0.210948
+      },
+      {
+        "name": "Sanābis",
+        "x": 0.321254,
+        "y": 0.582711
+      },
+      {
+        "name": "Al Muharraq",
+        "x": 0.660251,
+        "y": 0.304411
+      },
+      {
+        "name": "Jidd Ḩafş",
+        "x": 0.304335,
+        "y": 0.662583
+      },
+      {
+        "name": "Al Ḩadd",
+        "x": 0.894514,
+        "y": 0.412577
+      }
+    ]
+  },
+  {
+    "id": "capitale-ph-manila",
+    "label": "Manille",
+    "country": "Philippines",
+    "places": [
+      {
+        "name": "Manille",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Quezon City",
+        "x": 0.797404,
+        "y": 0.088765
+      },
+      {
+        "name": "Port Area",
+        "x": 0.420459,
+        "y": 0.654503
+      },
+      {
+        "name": "Paco",
+        "x": 0.576178,
+        "y": 0.667954
+      },
+      {
+        "name": "Caloocan",
+        "x": 0.425845,
+        "y": 0.097161
+      },
+      {
+        "name": "Namayan",
+        "x": 0.753321,
+        "y": 0.757938
+      },
+      {
+        "name": "Del Monte",
+        "x": 0.723997,
+        "y": 0.168869
+      }
+    ]
+  },
+  {
+    "id": "capitale-mz-maputo",
+    "label": "Maputo",
+    "country": "Mozambique",
+    "places": [
+      {
+        "name": "Maputo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Maputo",
+        "x": 0.443948,
+        "y": 0.291864
+      },
+      {
+        "name": "Bairro 25 de Junho B",
+        "x": 0.462735,
+        "y": 0.165899
+      },
+      {
+        "name": "Bairro 25 de Junho A",
+        "x": 0.378595,
+        "y": 0.160589
+      }
+    ]
+  },
+  {
+    "id": "capitale-om-muscat",
+    "label": "Mascate",
+    "country": "Oman",
+    "places": [
+      {
+        "name": "Mascate",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Bawshar",
+        "x": 0.621909,
+        "y": 0.569473
+      },
+      {
+        "name": "Muscat",
+        "x": 0.667025,
+        "y": 0.509731
+      }
+    ]
+  },
+  {
+    "id": "capitale-ls-maseru",
+    "label": "Maseru",
+    "country": "Lesotho",
+    "places": [
+      {
+        "name": "Maseru",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Foso",
+        "x": 0.619609,
+        "y": 0.354743
+      },
+      {
+        "name": "Mabote",
+        "x": 0.748877,
+        "y": 0.101509
+      }
+    ]
+  },
+  {
+    "id": "capitale-sz-mbabane",
+    "label": "Mbabane",
+    "country": "Eswatini",
+    "places": [
+      {
+        "name": "Mbabane",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Ezulwini",
+        "x": 0.583996,
+        "y": 0.851455
+      },
+      {
+        "name": "Darkton",
+        "x": 0.248011,
+        "y": 0.148663
+      }
+    ]
+  },
+  {
+    "id": "capitale-mx-mexicocity",
+    "label": "Mexico",
+    "country": "Mexique",
+    "places": [
+      {
+        "name": "Mexico",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Mexico City",
+        "x": 0.831288,
+        "y": 0.682648
+      },
+      {
+        "name": "Mexico City",
+        "x": 0.530756,
+        "y": 0.647666
+      },
+      {
+        "name": "Polanco",
+        "x": 0.113614,
+        "y": 0.602674
+      },
+      {
+        "name": "Azcapotzalco",
+        "x": 0.190884,
+        "y": 0.104888
+      }
+    ]
+  },
+  {
+    "id": "capitale-by-minsk",
+    "label": "Minsk",
+    "country": "Biélorussie",
+    "places": [
+      {
+        "name": "Minsk",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Uschod",
+        "x": 0.703591,
+        "y": 0.27047
+      },
+      {
+        "name": "Kamiennaja Horka",
+        "x": 0.158019,
+        "y": 0.369442
+      },
+      {
+        "name": "Zhdanovichy",
+        "x": 0.148998,
+        "y": 0.235922
+      },
+      {
+        "name": "Vyaliki Trastsyanets",
+        "x": 0.87497,
+        "y": 0.82579
+      },
+      {
+        "name": "Azyartso",
+        "x": 0.065318,
+        "y": 0.898084
+      }
+    ]
+  },
+  {
+    "id": "capitale-so-mogadishu",
+    "label": "Mogadiscio",
+    "country": "Somalie",
+    "places": [
+      {
+        "name": "Mogadiscio",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Mogadishu",
+        "x": 0.244118,
+        "y": 0.846672
+      },
+      {
+        "name": "Mogadishu",
+        "x": 0.410567,
+        "y": 0.701636
+      }
+    ]
+  },
+  {
+    "id": "capitale-mc-monaco",
+    "label": "Monaco",
+    "country": "Monaco",
+    "places": [
+      {
+        "name": "Monaco",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Les Révoires",
+        "x": 0.544944,
+        "y": 0.582367
+      },
+      {
+        "name": "Monaco-Ville",
+        "x": 0.608116,
+        "y": 0.624112
+      },
+      {
+        "name": "Monte-Carlo",
+        "x": 0.649208,
+        "y": 0.498269
+      },
+      {
+        "name": "Fontvieille",
+        "x": 0.578578,
+        "y": 0.69394
+      },
+      {
+        "name": "Larvotto",
+        "x": 0.679843,
+        "y": 0.439826
+      },
+      {
+        "name": "Saint-Roman",
+        "x": 0.699731,
+        "y": 0.359524
+      }
+    ]
+  },
+  {
+    "id": "capitale-lr-monrovia",
+    "label": "Monrovia",
+    "country": "Liberia",
+    "places": [
+      {
+        "name": "Monrovia",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Monrovia",
+        "x": 0.751778,
+        "y": 0.736759
+      }
+    ]
+  },
+  {
+    "id": "capitale-uy-montevideo",
+    "label": "Montevideo",
+    "country": "Uruguay",
+    "places": [
+      {
+        "name": "Montevideo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Ciudad de la Costa",
+        "x": 0.906575,
+        "y": 0.176574
+      },
+      {
+        "name": "Paso de Carrasco",
+        "x": 0.841343,
+        "y": 0.29083
+      },
+      {
+        "name": "Barra de Carrasco",
+        "x": 0.898402,
+        "y": 0.369403
+      },
+      {
+        "name": "Colonia Nicolich",
+        "x": 0.912019,
+        "y": 0.081548
+      }
+    ]
+  },
+  {
+    "id": "capitale-km-moroni",
+    "label": "Moroni",
+    "country": "Comores",
+    "places": [
+      {
+        "name": "Moroni",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Mavingouni",
+        "x": 0.718863,
+        "y": 0.733347
+      },
+      {
+        "name": "Tsidjé",
+        "x": 0.800518,
+        "y": 0.457678
+      },
+      {
+        "name": "Mvouni",
+        "x": 0.846399,
+        "y": 0.735169
+      }
+    ]
+  },
+  {
+    "id": "capitale-ru-moscow",
+    "label": "Moscou",
+    "country": "Russie",
+    "places": [
+      {
+        "name": "Moscou",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Zamoskvorech’ye",
+        "x": 0.568746,
+        "y": 0.692769
+      },
+      {
+        "name": "Presnenskiy",
+        "x": 0.307134,
+        "y": 0.455194
+      },
+      {
+        "name": "Taganskiy",
+        "x": 0.684778,
+        "y": 0.692769
+      },
+      {
+        "name": "Dorogomilovo",
+        "x": 0.268503,
+        "y": 0.614196
+      },
+      {
+        "name": "Lefortovo",
+        "x": 0.800775,
+        "y": 0.383485
+      },
+      {
+        "name": "Luzhniki",
+        "x": 0.291821,
+        "y": 0.853627
+      }
+    ]
+  },
+  {
+    "id": "capitale-ke-nairobi",
+    "label": "Nairobi",
+    "country": "Kenya",
+    "places": [
+      {
+        "name": "Nairobi",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Nairobi",
+        "x": 0.50055,
+        "y": 0.874026
+      },
+      {
+        "name": "Pumwani",
+        "x": 0.701185,
+        "y": 0.516318
+      },
+      {
+        "name": "Imara Daima Estate",
+        "x": 0.904974,
+        "y": 0.888034
+      }
+    ]
+  },
+  {
+    "id": "capitale-bs-nassau",
+    "label": "Nassau",
+    "country": "Bahamas",
+    "places": [
+      {
+        "name": "Nassau",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Killarney",
+        "x": 0.07885,
+        "y": 0.849559
+      }
+    ]
+  },
+  {
+    "id": "capitale-mm-naypyidaw",
+    "label": "Naypyidaw",
+    "country": "Birmanie",
+    "places": [
+      {
+        "name": "Naypyidaw",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Nay Pyi Taw",
+        "x": 0.552368,
+        "y": 0.650365
+      },
+      {
+        "name": "Pyinmana",
+        "x": 0.864238,
+        "y": 0.694509
+      }
+    ]
+  },
+  {
+    "id": "capitale-td-ndjamena",
+    "label": "N'Djaména",
+    "country": "Tchad",
+    "places": [
+      {
+        "name": "N'Djaména",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de N’Djaména",
+        "x": 0.420171,
+        "y": 0.326916
+      },
+      {
+        "name": "Stade Idriss-Mahamat-Ouya",
+        "x": 0.634225,
+        "y": 0.574603
+      }
+    ]
+  },
+  {
+    "id": "capitale-in-newdelhi",
+    "label": "New Delhi",
+    "country": "Inde",
+    "places": [
+      {
+        "name": "New Delhi",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de New Delhi",
+        "x": 0.521956,
+        "y": 0.652533
+      },
+      {
+        "name": "Defence Colony",
+        "x": 0.700621,
+        "y": 0.799234
+      },
+      {
+        "name": "Shahdara",
+        "x": 0.131724,
+        "y": 0.467682
+      },
+      {
+        "name": "Murādābād Pahāri",
+        "x": 0.201458,
+        "y": 0.871261
+      }
+    ]
+  },
+  {
+    "id": "capitale-pw-ngerulmud",
+    "label": "Ngerulmud",
+    "country": "Palaos (Palau)",
+    "places": [
+      {
+        "name": "Ngerulmud",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Melekeok",
+        "x": 0.523568,
+        "y": 0.697401
+      },
+      {
+        "name": "Melekeok Village",
+        "x": 0.625518,
+        "y": 0.571801
+      }
+    ]
+  },
+  {
+    "id": "capitale-ne-niamey",
+    "label": "Niamey",
+    "country": "Niger",
+    "places": [
+      {
+        "name": "Niamey",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Niamey",
+        "x": 0.914302,
+        "y": 0.844647
+      }
+    ]
+  },
+  {
+    "id": "capitale-cy-nicosia",
+    "label": "Nicosie",
+    "country": "Chypre",
+    "places": [
+      {
+        "name": "Nicosie",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Nicosia",
+        "x": 0.395224,
+        "y": 0.406446
+      },
+      {
+        "name": "Ágios Dométios",
+        "x": 0.283374,
+        "y": 0.397034
+      },
+      {
+        "name": "Aglantziá",
+        "x": 0.746491,
+        "y": 0.689097
+      },
+      {
+        "name": "Stróvolos",
+        "x": 0.22869,
+        "y": 0.773346
+      }
+    ]
+  },
+  {
+    "id": "capitale-mr-nouakchott",
+    "label": "Nouakchott",
+    "country": "Mauritanie",
+    "places": [
+      {
+        "name": "Nouakchott",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Tevragh Zeina",
+        "x": 0.422752,
+        "y": 0.383921
+      },
+      {
+        "name": "Ksar",
+        "x": 0.605467,
+        "y": 0.378726
+      },
+      {
+        "name": "Arafat",
+        "x": 0.519988,
+        "y": 0.87141
+      },
+      {
+        "name": "Dar Naim",
+        "x": 0.786183,
+        "y": 0.299132
+      }
+    ]
+  },
+  {
+    "id": "capitale-to-nukualofa",
+    "label": "Nukuʻalofa",
+    "country": "Tonga",
+    "places": [
+      {
+        "name": "Nukuʻalofa",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Hōfoa",
+        "x": 0.436135,
+        "y": 0.391281
+      },
+      {
+        "name": "Haveluloto",
+        "x": 0.568282,
+        "y": 0.707177
+      },
+      {
+        "name": "Tofoa-Koloua",
+        "x": 0.418296,
+        "y": 0.758637
+      },
+      {
+        "name": "Popua",
+        "x": 0.893268,
+        "y": 0.722964
+      }
+    ]
+  },
+  {
+    "id": "capitale-no-oslo",
+    "label": "Oslo",
+    "country": "Norvège",
+    "places": [
+      {
+        "name": "Oslo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Ensjø",
+        "x": 0.622217,
+        "y": 0.540502
+      },
+      {
+        "name": "Frydenberg",
+        "x": 0.626216,
+        "y": 0.405805
+      },
+      {
+        "name": "Sjølyststranda",
+        "x": 0.289637,
+        "y": 0.477606
+      },
+      {
+        "name": "Lysaker",
+        "x": 0.151012,
+        "y": 0.58067
+      },
+      {
+        "name": "Jar",
+        "x": 0.092798,
+        "y": 0.518238
+      }
+    ]
+  },
+  {
+    "id": "capitale-ca-ottawa",
+    "label": "Ottawa",
+    "country": "Canada",
+    "places": [
+      {
+        "name": "Ottawa",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Ottawa",
+        "x": 0.751604,
+        "y": 0.111744
+      },
+      {
+        "name": "Hull",
+        "x": 0.462672,
+        "y": 0.416816
+      },
+      {
+        "name": "ByWard Market",
+        "x": 0.541765,
+        "y": 0.421547
+      },
+      {
+        "name": "The Glebe",
+        "x": 0.551706,
+        "y": 0.636488
+      },
+      {
+        "name": "Hintonburg",
+        "x": 0.385663,
+        "y": 0.637786
+      },
+      {
+        "name": "New Edinburgh",
+        "x": 0.56156,
+        "y": 0.288984
+      }
+    ]
+  },
+  {
+    "id": "capitale-bf-ouagadougou",
+    "label": "Ouagadougou",
+    "country": "Burkina Faso",
+    "places": [
+      {
+        "name": "Ouagadougou",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Ouagadougou",
+        "x": 0.559367,
+        "y": 0.621953
+      },
+      {
+        "name": "Nioko I",
+        "x": 0.866865,
+        "y": 0.354465
+      }
+    ]
+  },
+  {
+    "id": "capitale-mn-ulanbator",
+    "label": "Oulan-Bator",
+    "country": "Mongolie",
+    "places": [
+      {
+        "name": "Oulan-Bator",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Ulaanbaatar",
+        "x": 0.218374,
+        "y": 0.850268
+      }
+    ]
+  },
+  {
+    "id": "capitale-fm-palikir",
+    "label": "Palikir",
+    "country": "Micronésie",
+    "places": [
+      {
+        "name": "Palikir",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Kolonia Town",
+        "x": 0.781428,
+        "y": 0.140568
+      }
+    ]
+  },
+  {
+    "id": "capitale-pa-panamacity",
+    "label": "Panama",
+    "country": "Panama",
+    "places": [
+      {
+        "name": "Panama",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Balboa",
+        "x": 0.306534,
+        "y": 0.685357
+      },
+      {
+        "name": "Aéroport de Albrook",
+        "x": 0.374036,
+        "y": 0.468673
+      },
+      {
+        "name": "Bella Vista",
+        "x": 0.558663,
+        "y": 0.362826
+      },
+      {
+        "name": "San Felipe",
+        "x": 0.48609,
+        "y": 0.674244
+      },
+      {
+        "name": "Ancón",
+        "x": 0.399712,
+        "y": 0.591032
+      },
+      {
+        "name": "Panama City",
+        "x": 0.593178,
+        "y": 0.280727
+      }
+    ]
+  },
+  {
+    "id": "capitale-sr-paramaribo",
+    "label": "Paramaribo",
+    "country": "Surinam",
+    "places": [
+      {
+        "name": "Paramaribo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Paramaribo",
+        "x": 0.245613,
+        "y": 0.861572
+      },
+      {
+        "name": "Munder Buiten",
+        "x": 0.344567,
+        "y": 0.406947
+      },
+      {
+        "name": "Rainville",
+        "x": 0.795392,
+        "y": 0.510171
+      },
+      {
+        "name": "Tammenga",
+        "x": 0.147947,
+        "y": 0.592598
+      },
+      {
+        "name": "Meerzorg",
+        "x": 0.764082,
+        "y": 0.911985
+      }
+    ]
+  },
+  {
+    "id": "capitale-fr-paris",
+    "label": "Paris",
+    "country": "France",
+    "places": [
+      {
+        "name": "Paris",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Tour Eiffel",
+        "x": 0.262001,
+        "y": 0.497143
+      },
+      {
+        "name": "Musée du Louvre",
+        "x": 0.437371,
+        "y": 0.476734
+      },
+      {
+        "name": "Gare du Nord",
+        "x": 0.509391,
+        "y": 0.288418
+      },
+      {
+        "name": "Paris 10 Entrepôt",
+        "x": 0.512646,
+        "y": 0.381184
+      },
+      {
+        "name": "Paris 05 Panthéon",
+        "x": 0.476026,
+        "y": 0.623305
+      },
+      {
+        "name": "Folie Méricourt",
+        "x": 0.574982,
+        "y": 0.424321
+      }
+    ]
+  },
+  {
+    "id": "capitale-cn-beijing",
+    "label": "Pékin",
+    "country": "Chine",
+    "places": [
+      {
+        "name": "Pékin",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Jingshan",
+        "x": 0.547012,
+        "y": 0.281442
+      },
+      {
+        "name": "Jinrongjie",
+        "x": 0.319472,
+        "y": 0.402595
+      },
+      {
+        "name": "Chaowai",
+        "x": 0.681325,
+        "y": 0.347863
+      }
+    ]
+  },
+  {
+    "id": "capitale-kh-phnompenh",
+    "label": "Phnom Penh",
+    "country": "Cambodge",
+    "places": [
+      {
+        "name": "Phnom Penh",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Phnom Penh (Pou Senchey)",
+        "x": 0.075919,
+        "y": 0.544723
+      },
+      {
+        "name": "Tœ̆k L’ák",
+        "x": 0.439596,
+        "y": 0.35905
+      },
+      {
+        "name": "Mean Chey",
+        "x": 0.632884,
+        "y": 0.679374
+      },
+      {
+        "name": "Boeng Kak Pir",
+        "x": 0.351738,
+        "y": 0.307843
+      },
+      {
+        "name": "Boeng Kak Muoy",
+        "x": 0.399909,
+        "y": 0.246246
+      },
+      {
+        "name": "Dangkao",
+        "x": 0.35913,
+        "y": 0.900437
+      }
+    ]
+  },
+  {
+    "id": "capitale-me-podgorica",
+    "label": "Podgorica",
+    "country": "Monténégro",
+    "places": [
+      {
+        "name": "Podgorica",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Podgorica",
+        "x": 0.592238,
+        "y": 0.831425
+      },
+      {
+        "name": "Spuž",
+        "x": 0.233836,
+        "y": 0.127877
+      }
+    ]
+  },
+  {
+    "id": "capitale-ht-portauprince",
+    "label": "Port-au-Prince",
+    "country": "Haïti",
+    "places": [
+      {
+        "name": "Port-au-Prince",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Port-au-Prince",
+        "x": 0.766104,
+        "y": 0.156272
+      },
+      {
+        "name": "Delmas",
+        "x": 0.72058,
+        "y": 0.483209
+      },
+      {
+        "name": "Cité Soleil",
+        "x": 0.499531,
+        "y": 0.153888
+      },
+      {
+        "name": "Pétionville",
+        "x": 0.809,
+        "y": 0.78266
+      },
+      {
+        "name": "Carrefour",
+        "x": 0.136353,
+        "y": 0.589427
+      }
+    ]
+  },
+  {
+    "id": "capitale-tt-portofspain",
+    "label": "Port-d'Espagne",
+    "country": "Trinité-et-Tobago",
+    "places": [
+      {
+        "name": "Port-d'Espagne",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Port of Spain",
+        "x": 0.481511,
+        "y": 0.277112
+      },
+      {
+        "name": "Laventille",
+        "x": 0.680423,
+        "y": 0.542914
+      },
+      {
+        "name": "Mucurapo",
+        "x": 0.301694,
+        "y": 0.340109
+      }
+    ]
+  },
+  {
+    "id": "capitale-mu-portlouis",
+    "label": "Port-Louis",
+    "country": "Île Maurice",
+    "places": [
+      {
+        "name": "Port-Louis",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Pailles",
+        "x": 0.431881,
+        "y": 0.741852
+      },
+      {
+        "name": "Le Hochet",
+        "x": 0.674949,
+        "y": 0.239799
+      },
+      {
+        "name": "Richelieu",
+        "x": 0.265036,
+        "y": 0.746769
+      },
+      {
+        "name": "Terre Rouge",
+        "x": 0.680928,
+        "y": 0.144342
+      },
+      {
+        "name": "Petite Rivière",
+        "x": 0.186084,
+        "y": 0.767827
+      },
+      {
+        "name": "Notre Dame",
+        "x": 0.846553,
+        "y": 0.280523
+      }
+    ]
+  },
+  {
+    "id": "capitale-pg-portmoresby",
+    "label": "Port Moresby",
+    "country": "Papouasie-Nouvelle-Guinée",
+    "places": [
+      {
+        "name": "Port Moresby",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Port Moresby",
+        "x": 0.774484,
+        "y": 0.176246
+      }
+    ]
+  },
+  {
+    "id": "capitale-bj-portonovo",
+    "label": "Porto-Novo",
+    "country": "Bénin",
+    "places": [
+      {
+        "name": "Porto-Novo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Adjarra",
+        "x": 0.759949,
+        "y": 0.111855
+      }
+    ]
+  },
+  {
+    "id": "capitale-vu-portvila",
+    "label": "Port-Vila",
+    "country": "Vanuatu",
+    "places": [
+      {
+        "name": "Port-Vila",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Port Vila",
+        "x": 0.516223,
+        "y": 0.241568
+      },
+      {
+        "name": "Pango",
+        "x": 0.339455,
+        "y": 0.879348
+      }
+    ]
+  },
+  {
+    "id": "capitale-cz-prague",
+    "label": "Prague",
+    "country": "Tchéquie",
+    "places": [
+      {
+        "name": "Prague",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Letňany",
+        "x": 0.907368,
+        "y": 0.087801
+      },
+      {
+        "name": "Nové Město",
+        "x": 0.491869,
+        "y": 0.580494
+      },
+      {
+        "name": "Malá Strana",
+        "x": 0.426793,
+        "y": 0.492829
+      },
+      {
+        "name": "Karlín",
+        "x": 0.595913,
+        "y": 0.446631
+      },
+      {
+        "name": "Žižkov",
+        "x": 0.60738,
+        "y": 0.533739
+      },
+      {
+        "name": "Královské Vinohrady",
+        "x": 0.582262,
+        "y": 0.616765
+      }
+    ]
+  },
+  {
+    "id": "capitale-cv-praia",
+    "label": "Praia",
+    "country": "Îles du Cap-Vert",
+    "places": [
+      {
+        "name": "Praia",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Praia",
+        "x": 0.812546,
+        "y": 0.129183
+      },
+      {
+        "name": "Achada Santo Antonio",
+        "x": 0.492167,
+        "y": 0.596514
+      },
+      {
+        "name": "Tira Chapeu",
+        "x": 0.440436,
+        "y": 0.542625
+      },
+      {
+        "name": "Terra Branca",
+        "x": 0.442392,
+        "y": 0.439401
+      },
+      {
+        "name": "Bairro Craveiro Lopes",
+        "x": 0.544973,
+        "y": 0.415569
+      },
+      {
+        "name": "Platô",
+        "x": 0.586534,
+        "y": 0.473708
+      }
+    ]
+  },
+  {
+    "id": "capitale-za-pretoria",
+    "label": "Pretoria",
+    "country": "Afrique du Sud",
+    "places": [
+      {
+        "name": "Pretoria",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Pretoria",
+        "x": 0.487379,
+        "y": 0.173237
+      }
+    ]
+  },
+  {
+    "id": "capitale-xk-pristina",
+    "label": "Pristina",
+    "country": "Kosovo",
+    "places": [
+      {
+        "name": "Pristina",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Kosovo Polje",
+        "x": 0.240023,
+        "y": 0.521024
+      },
+      {
+        "name": "Obiliq",
+        "x": 0.143918,
+        "y": 0.346454
+      }
+    ]
+  },
+  {
+    "id": "capitale-kp-pyongyang",
+    "label": "Pyongyang",
+    "country": "Corée du Nord",
+    "places": [
+      {
+        "name": "Pyongyang",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Pyongyang (Sadong)",
+        "x": 0.814142,
+        "y": 0.576964
+      },
+      {
+        "name": "Twimoraet’ŏ",
+        "x": 0.292948,
+        "y": 0.664517
+      },
+      {
+        "name": "Man’gyŏngdae-ri",
+        "x": 0.188403,
+        "y": 0.689148
+      }
+    ]
+  },
+  {
+    "id": "capitale-ec-quito",
+    "label": "Quito",
+    "country": "Équateur",
+    "places": [
+      {
+        "name": "Quito",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Cumbayá",
+        "x": 0.80652,
+        "y": 0.4085
+      },
+      {
+        "name": "Nayón",
+        "x": 0.767708,
+        "y": 0.148945
+      },
+      {
+        "name": "Tumbaco",
+        "x": 0.93217,
+        "y": 0.511055
+      }
+    ]
+  },
+  {
+    "id": "capitale-ma-rabat",
+    "label": "Rabat",
+    "country": "Maroc",
+    "places": [
+      {
+        "name": "Rabat",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Rabat",
+        "x": 0.935103,
+        "y": 0.257035
+      },
+      {
+        "name": "Touarga",
+        "x": 0.524131,
+        "y": 0.640978
+      },
+      {
+        "name": "Salé",
+        "x": 0.694507,
+        "y": 0.242174
+      }
+    ]
+  },
+  {
+    "id": "capitale-ps-ramallah",
+    "label": "Ramallah",
+    "country": "Palestine",
+    "places": [
+      {
+        "name": "Ramallah",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Al Bīrah",
+        "x": 0.587984,
+        "y": 0.392753
+      },
+      {
+        "name": "Pesagot",
+        "x": 0.654309,
+        "y": 0.559278
+      },
+      {
+        "name": "Baytūnyā",
+        "x": 0.193041,
+        "y": 0.596317
+      },
+      {
+        "name": "Baytīn",
+        "x": 0.798729,
+        "y": 0.138792
+      },
+      {
+        "name": "Kokhav Ya‘aqov",
+        "x": 0.8233,
+        "y": 0.832821
+      }
+    ]
+  },
+  {
+    "id": "capitale-is-reykjavik",
+    "label": "Reykjavik",
+    "country": "Islande",
+    "places": [
+      {
+        "name": "Reykjavik",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Reykjavík",
+        "x": 0.495392,
+        "y": 0.723556
+      },
+      {
+        "name": "Seltjarnarnes",
+        "x": 0.242056,
+        "y": 0.353801
+      }
+    ]
+  },
+  {
+    "id": "capitale-lv-riga",
+    "label": "Riga",
+    "country": "Lettonie",
+    "places": [
+      {
+        "name": "Riga",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Riga",
+        "x": 0.415801,
+        "y": 0.118952
+      },
+      {
+        "name": "Dārzciems",
+        "x": 0.751696,
+        "y": 0.540762
+      },
+      {
+        "name": "Mārupe",
+        "x": 0.335289,
+        "y": 0.913591
+      },
+      {
+        "name": "Čiekurkalns",
+        "x": 0.744816,
+        "y": 0.181013
+      }
+    ]
+  },
+  {
+    "id": "capitale-sa-riyadh",
+    "label": "Riyad",
+    "country": "Arabie Saoudite",
+    "places": [
+      {
+        "name": "Riyad",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Riyadh",
+        "x": 0.505284,
+        "y": 0.159431
+      },
+      {
+        "name": "‘Irqah",
+        "x": 0.075874,
+        "y": 0.20703
+      }
+    ]
+  },
+  {
+    "id": "capitale-it-rome",
+    "label": "Rome",
+    "country": "Italie",
+    "places": [
+      {
+        "name": "Rome",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Ludovisi",
+        "x": 0.54473,
+        "y": 0.40818
+      },
+      {
+        "name": "Campo Marzio",
+        "x": 0.468269,
+        "y": 0.377381
+      },
+      {
+        "name": "Borgo",
+        "x": 0.409992,
+        "y": 0.461799
+      },
+      {
+        "name": "Ripa",
+        "x": 0.497316,
+        "y": 0.659763
+      },
+      {
+        "name": "Celio",
+        "x": 0.581465,
+        "y": 0.606979
+      },
+      {
+        "name": "Trastevere",
+        "x": 0.432594,
+        "y": 0.63518
+      }
+    ]
+  },
+  {
+    "id": "capitale-dm-roseau",
+    "label": "Roseau",
+    "country": "Dominique",
+    "places": [
+      {
+        "name": "Roseau",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Canefield",
+        "x": 0.475133,
+        "y": 0.229212
+      },
+      {
+        "name": "Pointe Michel",
+        "x": 0.560974,
+        "y": 0.813133
+      },
+      {
+        "name": "Massacre",
+        "x": 0.477613,
+        "y": 0.15212
+      }
+    ]
+  },
+  {
+    "id": "capitale-do-santodomingo",
+    "label": "Saint-Domingue",
+    "country": "République dominicaine",
+    "places": [
+      {
+        "name": "Saint-Domingue",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Bella Vista",
+        "x": 0.408152,
+        "y": 0.642443
+      },
+      {
+        "name": "La Agustina",
+        "x": 0.478953,
+        "y": 0.228611
+      },
+      {
+        "name": "Villa Consuelo",
+        "x": 0.674462,
+        "y": 0.383253
+      },
+      {
+        "name": "San Carlos",
+        "x": 0.70913,
+        "y": 0.444386
+      },
+      {
+        "name": "Ciudad Nueva",
+        "x": 0.713236,
+        "y": 0.534092
+      },
+      {
+        "name": "Ensanche Luperón",
+        "x": 0.674462,
+        "y": 0.228611
+      }
+    ]
+  },
+  {
+    "id": "capitale-gd-stgeorges",
+    "label": "Saint-Georges",
+    "country": "Grenade",
+    "places": [
+      {
+        "name": "Saint-Georges",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Saint George's",
+        "x": 0.283955,
+        "y": 0.869155
+      },
+      {
+        "name": "Saint David’s",
+        "x": 0.860708,
+        "y": 0.527347
+      }
+    ]
+  },
+  {
+    "id": "capitale-ag-saintjohns",
+    "label": "Saint John's",
+    "country": "Antigua-et-Barbuda",
+    "places": [
+      {
+        "name": "Saint John's",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Jacks Hill",
+        "x": 0.371889,
+        "y": 0.632764
+      },
+      {
+        "name": "Potters Village",
+        "x": 0.794155,
+        "y": 0.57083
+      }
+    ]
+  },
+  {
+    "id": "capitale-sm-cityofsanmarino",
+    "label": "Saint-Marin",
+    "country": "Saint-Marin",
+    "places": [
+      {
+        "name": "Saint-Marin",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Borgo Maggiore",
+        "x": 0.540883,
+        "y": 0.41144
+      },
+      {
+        "name": "Valdragone",
+        "x": 0.605305,
+        "y": 0.437549
+      },
+      {
+        "name": "Murata",
+        "x": 0.570616,
+        "y": 0.74206
+      },
+      {
+        "name": "Cailungo",
+        "x": 0.586212,
+        "y": 0.260702
+      },
+      {
+        "name": "Acquaviva",
+        "x": 0.330419,
+        "y": 0.35072
+      },
+      {
+        "name": "Domagnano",
+        "x": 0.693193,
+        "y": 0.294857
+      }
+    ]
+  },
+  {
+    "id": "capitale-ye-sanaa",
+    "label": "Sanaa",
+    "country": "Yémen",
+    "places": [
+      {
+        "name": "Sanaa",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Ar Rawḑah",
+        "x": 0.557674,
+        "y": 0.148271
+      },
+      {
+        "name": "Saḩar",
+        "x": 0.810562,
+        "y": 0.686967
+      }
+    ]
+  },
+  {
+    "id": "capitale-cr-sanjose",
+    "label": "San José",
+    "country": "Costa Rica",
+    "places": [
+      {
+        "name": "San José",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de San Jose",
+        "x": 0.12848,
+        "y": 0.252508
+      },
+      {
+        "name": "Calle Blancos",
+        "x": 0.572578,
+        "y": 0.361509
+      },
+      {
+        "name": "Colima",
+        "x": 0.478459,
+        "y": 0.268556
+      },
+      {
+        "name": "San Pedro",
+        "x": 0.671021,
+        "y": 0.519305
+      },
+      {
+        "name": "Guadalupe",
+        "x": 0.635018,
+        "y": 0.335998
+      },
+      {
+        "name": "Alajuelita",
+        "x": 0.368685,
+        "y": 0.754468
+      }
+    ]
+  },
+  {
+    "id": "capitale-sv-sansalvador",
+    "label": "San Salvador",
+    "country": "Salvador",
+    "places": [
+      {
+        "name": "San Salvador",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Mejicanos",
+        "x": 0.665688,
+        "y": 0.308066
+      },
+      {
+        "name": "Ayutuxtepeque",
+        "x": 0.580308,
+        "y": 0.202219
+      },
+      {
+        "name": "Delgado",
+        "x": 0.78141,
+        "y": 0.329031
+      },
+      {
+        "name": "Antiguo Cuscatlán",
+        "x": 0.274,
+        "y": 0.855853
+      },
+      {
+        "name": "San Marcos",
+        "x": 0.698614,
+        "y": 0.891475
+      },
+      {
+        "name": "Santa Tecla",
+        "x": 0.092786,
+        "y": 0.739987
+      }
+    ]
+  },
+  {
+    "id": "capitale-cl-santiago",
+    "label": "Santiago",
+    "country": "Chili",
+    "places": [
+      {
+        "name": "Santiago",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Providencia",
+        "x": 0.737205,
+        "y": 0.415258
+      },
+      {
+        "name": "Ñuñoa",
+        "x": 0.84945,
+        "y": 0.566282
+      },
+      {
+        "name": "Renca",
+        "x": 0.212622,
+        "y": 0.144657
+      },
+      {
+        "name": "Villa Presidente Frei",
+        "x": 0.86261,
+        "y": 0.690033
+      },
+      {
+        "name": "Lo Prado",
+        "x": 0.112866,
+        "y": 0.537988
+      }
+    ]
+  },
+  {
+    "id": "capitale-st-saotome",
+    "label": "São Tomé",
+    "country": "São Tomé et Príncipe",
+    "places": [
+      {
+        "name": "São Tomé",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Riboque",
+        "x": 0.434525,
+        "y": 0.533639
+      },
+      {
+        "name": "São Marçal",
+        "x": 0.463872,
+        "y": 0.777733
+      },
+      {
+        "name": "Agua Porca",
+        "x": 0.307015,
+        "y": 0.600279
+      },
+      {
+        "name": "Cova Barro",
+        "x": 0.587536,
+        "y": 0.841186
+      },
+      {
+        "name": "Almeirim",
+        "x": 0.368543,
+        "y": 0.815835
+      },
+      {
+        "name": "Bombom",
+        "x": 0.484921,
+        "y": 0.905549
+      }
+    ]
+  },
+  {
+    "id": "capitale-ba-sarajevo",
+    "label": "Sarajevo",
+    "country": "Bosnie-Herzégovine",
+    "places": [
+      {
+        "name": "Sarajevo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Sarajevo",
+        "x": 0.270299,
+        "y": 0.735831
+      },
+      {
+        "name": "Kobilja Glava",
+        "x": 0.525145,
+        "y": 0.204464
+      },
+      {
+        "name": "Hotonj",
+        "x": 0.475506,
+        "y": 0.097504
+      },
+      {
+        "name": "Ilidža",
+        "x": 0.160901,
+        "y": 0.672008
+      }
+    ]
+  },
+  {
+    "id": "capitale-kr-seoul",
+    "label": "Séoul",
+    "country": "Corée du Sud",
+    "places": [
+      {
+        "name": "Séoul",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Goyang",
+        "x": 0.066366,
+        "y": 0.293713
+      },
+      {
+        "name": "Yongsan-dong",
+        "x": 0.452383,
+        "y": 0.652233
+      }
+    ]
+  },
+  {
+    "id": "capitale-sg-singapore",
+    "label": "Singapour",
+    "country": "Singapour",
+    "places": [
+      {
+        "name": "Singapour",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Rochor",
+        "x": 0.490818,
+        "y": 0.414924
+      },
+      {
+        "name": "Oxley",
+        "x": 0.420519,
+        "y": 0.473274
+      },
+      {
+        "name": "Marina Bay",
+        "x": 0.536139,
+        "y": 0.629215
+      },
+      {
+        "name": "Lavender",
+        "x": 0.55648,
+        "y": 0.386908
+      },
+      {
+        "name": "Farrer Park",
+        "x": 0.498856,
+        "y": 0.332454
+      },
+      {
+        "name": "Outram Park",
+        "x": 0.402218,
+        "y": 0.615764
+      }
+    ]
+  },
+  {
+    "id": "capitale-mk-skopje",
+    "label": "Skopje",
+    "country": "Macédoine du Nord",
+    "places": [
+      {
+        "name": "Skopje",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Čair",
+        "x": 0.539673,
+        "y": 0.340097
+      },
+      {
+        "name": "Butel",
+        "x": 0.56851,
+        "y": 0.177305
+      },
+      {
+        "name": "Šuto Orizare",
+        "x": 0.456116,
+        "y": 0.081304
+      },
+      {
+        "name": "Vizbegovo",
+        "x": 0.375412,
+        "y": 0.119097
+      },
+      {
+        "name": "Gjorče Petro",
+        "x": 0.082989,
+        "y": 0.418614
+      }
+    ]
+  },
+  {
+    "id": "capitale-bg-sofia",
+    "label": "Sofia",
+    "country": "Bulgarie",
+    "places": [
+      {
+        "name": "Sofia",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Sofia",
+        "x": 0.734041,
+        "y": 0.448691
+      },
+      {
+        "name": "Negovan",
+        "x": 0.703875,
+        "y": 0.108501
+      },
+      {
+        "name": "Chepintsi",
+        "x": 0.753041,
+        "y": 0.162863
+      },
+      {
+        "name": "Bozhurishte",
+        "x": 0.233193,
+        "y": 0.139346
+      },
+      {
+        "name": "Chelopechene",
+        "x": 0.861784,
+        "y": 0.281326
+      },
+      {
+        "name": "Lozen",
+        "x": 0.866376,
+        "y": 0.883103
+      }
+    ]
+  },
+  {
+    "id": "capitale-lk-srijayawardenepurakotte",
+    "label": "Sri Jayawardenepura Kotte",
+    "country": "Sri Lanka",
+    "places": [
+      {
+        "name": "Sri Jayawardenepura Kotte",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Parlement",
+        "x": 0.377673,
+        "y": 0.582321
+      },
+      {
+        "name": "Colombo",
+        "x": 0.135928,
+        "y": 0.309392
+      },
+      {
+        "name": "Mulleriyawa",
+        "x": 0.419905,
+        "y": 0.303226
+      },
+      {
+        "name": "Kotikawatta",
+        "x": 0.340177,
+        "y": 0.339604
+      },
+      {
+        "name": "Pita Kotte",
+        "x": 0.308602,
+        "y": 0.556678
+      },
+      {
+        "name": "Maharagama",
+        "x": 0.407275,
+        "y": 0.81013
+      }
+    ]
+  },
+  {
+    "id": "capitale-se-stockholm",
+    "label": "Stockholm",
+    "country": "Suède",
+    "places": [
+      {
+        "name": "Stockholm",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Stockholm",
+        "x": 0.106864,
+        "y": 0.219158
+      },
+      {
+        "name": "Södermalm",
+        "x": 0.52988,
+        "y": 0.605262
+      },
+      {
+        "name": "Kungsholmen",
+        "x": 0.420742,
+        "y": 0.428542
+      },
+      {
+        "name": "Östermalm",
+        "x": 0.558592,
+        "y": 0.363976
+      },
+      {
+        "name": "Årsta",
+        "x": 0.452988,
+        "y": 0.744227
+      },
+      {
+        "name": "Vasastaden",
+        "x": 0.395974,
+        "y": 0.259985
+      }
+    ]
+  },
+  {
+    "id": "capitale-bo-sucre",
+    "label": "Sucre",
+    "country": "Bolivie",
+    "places": [
+      {
+        "name": "Sucre",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Sucre",
+        "x": 0.307487,
+        "y": 0.145395
+      }
+    ]
+  },
+  {
+    "id": "capitale-fj-suva",
+    "label": "Suva",
+    "country": "Fidji",
+    "places": [
+      {
+        "name": "Suva",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Lami",
+        "x": 0.189579,
+        "y": 0.164886
+      }
+    ]
+  },
+  {
+    "id": "capitale-uz-tashkent",
+    "label": "Tachkent",
+    "country": "Ouzbékistan",
+    "places": [
+      {
+        "name": "Tachkent",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Tashkent",
+        "x": 0.255845,
+        "y": 0.863441
+      },
+      {
+        "name": "Chilanzar",
+        "x": 0.092496,
+        "y": 0.703048
+      }
+    ]
+  },
+  {
+    "id": "capitale-tw-taipei",
+    "label": "Taipei",
+    "country": "Taïwan",
+    "places": [
+      {
+        "name": "Taipei",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Nouveau Taipei",
+        "x": 0.10068,
+        "y": 0.647499
+      },
+      {
+        "name": "Aéroport de Taipei (Songshan)",
+        "x": 0.440059,
+        "y": 0.299042
+      },
+      {
+        "name": "Neihu",
+        "x": 0.576349,
+        "y": 0.207836
+      },
+      {
+        "name": "Xizhi",
+        "x": 0.853658,
+        "y": 0.306041
+      },
+      {
+        "name": "Shiding",
+        "x": 0.836693,
+        "y": 0.773969
+      },
+      {
+        "name": "New Taipei City",
+        "x": 0.069881,
+        "y": 0.332655
+      }
+    ]
+  },
+  {
+    "id": "capitale-ee-tallinn",
+    "label": "Tallinn",
+    "country": "Estonie",
+    "places": [
+      {
+        "name": "Tallinn",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Kesklinn",
+        "x": 0.651503,
+        "y": 0.475363
+      },
+      {
+        "name": "Kristiine",
+        "x": 0.40278,
+        "y": 0.786553
+      },
+      {
+        "name": "Põhja-Tallinn",
+        "x": 0.346016,
+        "y": 0.270281
+      },
+      {
+        "name": "Haabersti",
+        "x": 0.080568,
+        "y": 0.659952
+      }
+    ]
+  },
+  {
+    "id": "capitale-ki-southtarawa",
+    "label": "Tarawa-Sud",
+    "country": "Kiribati",
+    "places": [
+      {
+        "name": "Tarawa-Sud",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Teaoraereke Village",
+        "x": 0.439792,
+        "y": 0.577388
+      },
+      {
+        "name": "Banraeaba Village",
+        "x": 0.672691,
+        "y": 0.390522
+      },
+      {
+        "name": "Ambo Village",
+        "x": 0.753123,
+        "y": 0.272573
+      },
+      {
+        "name": "Tarawa",
+        "x": 0.089129,
+        "y": 0.65769
+      }
+    ]
+  },
+  {
+    "id": "capitale-ge-tbilisi",
+    "label": "Tbilissi",
+    "country": "Géorgie",
+    "places": [
+      {
+        "name": "Tbilissi",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Okroq’ana",
+        "x": 0.429381,
+        "y": 0.867133
+      },
+      {
+        "name": "Tbilisi",
+        "x": 0.708948,
+        "y": 0.829563
+      },
+      {
+        "name": "Tsqnet’i",
+        "x": 0.083488,
+        "y": 0.799043
+      },
+      {
+        "name": "Vark’etili",
+        "x": 0.929159,
+        "y": 0.761008
+      }
+    ]
+  },
+  {
+    "id": "capitale-hn-tegucigalpa",
+    "label": "Tegucigalpa",
+    "country": "Honduras",
+    "places": [
+      {
+        "name": "Tegucigalpa",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Tegucigalpa",
+        "x": 0.513639,
+        "y": 0.899741
+      },
+      {
+        "name": "El Lolo",
+        "x": 0.28992,
+        "y": 0.216978
+      }
+    ]
+  },
+  {
+    "id": "capitale-ir-tehran",
+    "label": "Téhéran",
+    "country": "Iran",
+    "places": [
+      {
+        "name": "Téhéran",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Tehran",
+        "x": 0.764776,
+        "y": 0.229956
+      },
+      {
+        "name": "Tehran",
+        "x": 0.495539,
+        "y": 0.309819
+      },
+      {
+        "name": "Vaḩīdīyeh",
+        "x": 0.74347,
+        "y": 0.123729
+      }
+    ]
+  },
+  {
+    "id": "capitale-bt-thimphu",
+    "label": "Thimphou",
+    "country": "Bhoutan",
+    "places": [
+      {
+        "name": "Thimphou",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Tashichho Dzong",
+        "x": 0.462164,
+        "y": 0.252353
+      },
+      {
+        "name": "Lungtenzampa",
+        "x": 0.548449,
+        "y": 0.5725
+      }
+    ]
+  },
+  {
+    "id": "capitale-al-tirana",
+    "label": "Tirana",
+    "country": "Albanie",
+    "places": [
+      {
+        "name": "Tirana",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Paskuqan",
+        "x": 0.443281,
+        "y": 0.255569
+      },
+      {
+        "name": "Farka e Madhe",
+        "x": 0.740741,
+        "y": 0.645004
+      },
+      {
+        "name": "Vaqarr",
+        "x": 0.153019,
+        "y": 0.763188
+      }
+    ]
+  },
+  {
+    "id": "capitale-jp-tokyo",
+    "label": "Tokyo",
+    "country": "Japon",
+    "places": [
+      {
+        "name": "Tokyo",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Gare de Tokyo",
+        "x": 0.588598,
+        "y": 0.553461
+      },
+      {
+        "name": "Tour de Tokyo",
+        "x": 0.479596,
+        "y": 0.763114
+      },
+      {
+        "name": "Parc de Ueno",
+        "x": 0.623759,
+        "y": 0.245476
+      },
+      {
+        "name": "Kanda-jinbōchō",
+        "x": 0.534951,
+        "y": 0.41997
+      },
+      {
+        "name": "Kagurazaka",
+        "x": 0.453476,
+        "y": 0.371917
+      },
+      {
+        "name": "Ichigaya-honmurachō",
+        "x": 0.395057,
+        "y": 0.431288
+      }
+    ]
+  },
+  {
+    "id": "capitale-ly-tripoli",
+    "label": "Tripoli",
+    "country": "Libye",
+    "places": [
+      {
+        "name": "Tripoli",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Tripoli",
+        "x": 0.780075,
+        "y": 0.503386
+      },
+      {
+        "name": "Janzūr",
+        "x": 0.077439,
+        "y": 0.842402
+      }
+    ]
+  },
+  {
+    "id": "capitale-tn-tunis",
+    "label": "Tunis",
+    "country": "Tunisie",
+    "places": [
+      {
+        "name": "Tunis",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Le Bardo",
+        "x": 0.277818,
+        "y": 0.427623
+      },
+      {
+        "name": "Den Den",
+        "x": 0.157982,
+        "y": 0.455917
+      },
+      {
+        "name": "Mégrine",
+        "x": 0.780832,
+        "y": 0.81177
+      },
+      {
+        "name": "Ettadhamen",
+        "x": 0.154714,
+        "y": 0.22465
+      },
+      {
+        "name": "Manouba",
+        "x": 0.083506,
+        "y": 0.432447
+      },
+      {
+        "name": "Mnihla",
+        "x": 0.159072,
+        "y": 0.082903
+      }
+    ]
+  },
+  {
+    "id": "capitale-li-vaduz",
+    "label": "Vaduz",
+    "country": "Liechtenstein",
+    "places": [
+      {
+        "name": "Vaduz",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Triesenberg",
+        "x": 0.674179,
+        "y": 0.736413
+      },
+      {
+        "name": "Triesen",
+        "x": 0.579034,
+        "y": 0.897777
+      }
+    ]
+  },
+  {
+    "id": "capitale-pl-warsaw",
+    "label": "Varsovie",
+    "country": "Pologne",
+    "places": [
+      {
+        "name": "Varsovie",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Warsaw",
+        "x": 0.128245,
+        "y": 0.144453
+      },
+      {
+        "name": "Ochota",
+        "x": 0.423913,
+        "y": 0.59195
+      },
+      {
+        "name": "Wola",
+        "x": 0.328384,
+        "y": 0.46384
+      },
+      {
+        "name": "Praga Północ",
+        "x": 0.611261,
+        "y": 0.28146
+      },
+      {
+        "name": "Żoliborz",
+        "x": 0.428383,
+        "y": 0.14667
+      },
+      {
+        "name": "Mokotów",
+        "x": 0.611829,
+        "y": 0.847615
+      }
+    ]
+  },
+  {
+    "id": "capitale-sc-victoria",
+    "label": "Victoria",
+    "country": "Seychelles",
+    "places": [
+      {
+        "name": "Victoria",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "English River",
+        "x": 0.548015,
+        "y": 0.454733
+      },
+      {
+        "name": "Saint Louis",
+        "x": 0.443714,
+        "y": 0.620499
+      },
+      {
+        "name": "Mont Fleuri",
+        "x": 0.543173,
+        "y": 0.656627
+      },
+      {
+        "name": "Bel Air",
+        "x": 0.454406,
+        "y": 0.694881
+      },
+      {
+        "name": "Perseverance",
+        "x": 0.644146,
+        "y": 0.315077
+      },
+      {
+        "name": "Beau Vallon",
+        "x": 0.299871,
+        "y": 0.56494
+      }
+    ]
+  },
+  {
+    "id": "capitale-at-vienna",
+    "label": "Vienne",
+    "country": "Autriche",
+    "places": [
+      {
+        "name": "Vienne",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Vienna",
+        "x": 0.530449,
+        "y": 0.439433
+      },
+      {
+        "name": "Mariahilf",
+        "x": 0.448298,
+        "y": 0.557988
+      },
+      {
+        "name": "Landstraße",
+        "x": 0.595741,
+        "y": 0.500566
+      },
+      {
+        "name": "Josefstadt",
+        "x": 0.420846,
+        "y": 0.402883
+      },
+      {
+        "name": "Margareten",
+        "x": 0.454811,
+        "y": 0.652703
+      },
+      {
+        "name": "Alsergrund",
+        "x": 0.460293,
+        "y": 0.30288
+      }
+    ]
+  },
+  {
+    "id": "capitale-la-vientiane",
+    "label": "Vientiane",
+    "country": "Laos",
+    "places": [
+      {
+        "name": "Vientiane",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Vientiane",
+        "x": 0.304171,
+        "y": 0.32969
+      }
+    ]
+  },
+  {
+    "id": "capitale-lt-vilnius",
+    "label": "Vilnius",
+    "country": "Lituanie",
+    "places": [
+      {
+        "name": "Vilnius",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Antakalnis",
+        "x": 0.501519,
+        "y": 0.273241
+      },
+      {
+        "name": "Naujininkai",
+        "x": 0.383967,
+        "y": 0.677333
+      },
+      {
+        "name": "Naujamiestis",
+        "x": 0.328087,
+        "y": 0.535771
+      },
+      {
+        "name": "Vilkpėdė",
+        "x": 0.253544,
+        "y": 0.626868
+      },
+      {
+        "name": "Šeškinė",
+        "x": 0.263662,
+        "y": 0.255523
+      },
+      {
+        "name": "Karoliniškės",
+        "x": 0.151043,
+        "y": 0.435305
+      }
+    ]
+  },
+  {
+    "id": "capitale-us-washingtondc",
+    "label": "Washington",
+    "country": "États-Unis",
+    "places": [
+      {
+        "name": "Washington",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Downtown DC",
+        "x": 0.458869,
+        "y": 0.574167
+      },
+      {
+        "name": "H Street NE",
+        "x": 0.574571,
+        "y": 0.512477
+      },
+      {
+        "name": "Union Market",
+        "x": 0.563405,
+        "y": 0.434368
+      },
+      {
+        "name": "Shaw",
+        "x": 0.451842,
+        "y": 0.401992
+      },
+      {
+        "name": "Capitol Hill",
+        "x": 0.553491,
+        "y": 0.615912
+      },
+      {
+        "name": "Bloomingdale",
+        "x": 0.499971,
+        "y": 0.358206
+      }
+    ]
+  },
+  {
+    "id": "capitale-nz-wellington",
+    "label": "Wellington",
+    "country": "Nouvelle-Zélande",
+    "places": [
+      {
+        "name": "Wellington",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Wellington Central",
+        "x": 0.485013,
+        "y": 0.431417
+      },
+      {
+        "name": "Mount Cook",
+        "x": 0.481439,
+        "y": 0.64333
+      },
+      {
+        "name": "Kelburn",
+        "x": 0.419925,
+        "y": 0.367357
+      },
+      {
+        "name": "Aro Valley",
+        "x": 0.375976,
+        "y": 0.531149
+      },
+      {
+        "name": "Oriental Bay",
+        "x": 0.626594,
+        "y": 0.495021
+      },
+      {
+        "name": "Mount Victoria",
+        "x": 0.624693,
+        "y": 0.574261
+      }
+    ]
+  },
+  {
+    "id": "capitale-na-windhoek",
+    "label": "Windhoek",
+    "country": "Namibie",
+    "places": [
+      {
+        "name": "Windhoek",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Windhoek",
+        "x": 0.478768,
+        "y": 0.764997
+      },
+      {
+        "name": "Katutura",
+        "x": 0.391291,
+        "y": 0.14368
+      }
+    ]
+  },
+  {
+    "id": "capitale-ci-yamoussoukro",
+    "label": "Yamoussoukro",
+    "country": "Côte d'Ivoire",
+    "places": [
+      {
+        "name": "Yamoussoukro",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Abouakouassikro",
+        "x": 0.228607,
+        "y": 0.4509
+      },
+      {
+        "name": "Dougounoukouadiokro",
+        "x": 0.14616,
+        "y": 0.383122
+      }
+    ]
+  },
+  {
+    "id": "capitale-cm-yaounde",
+    "label": "Yaoundé",
+    "country": "Cameroun",
+    "places": [
+      {
+        "name": "Yaoundé",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Yaoundé",
+        "x": 0.527134,
+        "y": 0.651242
+      },
+      {
+        "name": "Mbankomo",
+        "x": 0.094685,
+        "y": 0.895729
+      }
+    ]
+  },
+  {
+    "id": "capitale-nr-yaren",
+    "label": "Yaren",
+    "country": "Nauru",
+    "places": [
+      {
+        "name": "Yaren",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Aéroport de Yaren",
+        "x": 0.442572,
+        "y": 0.455113
+      },
+      {
+        "name": "Yangor",
+        "x": 0.35104,
+        "y": 0.264862
+      },
+      {
+        "name": "Menen",
+        "x": 0.73791,
+        "y": 0.417117
+      },
+      {
+        "name": "Denigomodu",
+        "x": 0.372393,
+        "y": 0.11883
+      },
+      {
+        "name": "Anibare",
+        "x": 0.776162,
+        "y": 0.151923
+      }
+    ]
+  },
+  {
+    "id": "capitale-hr-zagreb",
+    "label": "Zagreb",
+    "country": "Croatie",
+    "places": [
+      {
+        "name": "Zagreb",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "name": "Novi Zagreb",
+        "x": 0.428148,
+        "y": 0.654707
+      },
+      {
+        "name": "Centar",
+        "x": 0.40314,
+        "y": 0.378262
+      },
+      {
+        "name": "Dubrava",
+        "x": 0.774281,
+        "y": 0.188276
+      },
+      {
+        "name": "Jankomir",
+        "x": 0.068864,
+        "y": 0.57734
+      }
+    ]
+  }
+]

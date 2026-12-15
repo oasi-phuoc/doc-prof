@@ -139,7 +139,9 @@ export function ProgressPanel({ data, initialKind }: { data: Results; initialKin
         </div>}
         <details className="results-import" open>
           <summary>Compétences communes aux deux derniers tests</summary>
-          <p className="results-hint">Les exercices portant le même nom sont comparés pour les élèves qui ont des points aux deux tests.</p>
+          <p className="results-hint">{tests.at(-1)?.kind === 'TCF'
+            ? 'La comparaison d’une compétence utilise les saisies complètes aux deux tests.'
+            : 'Les exercices portant le même nom sont comparés pour les élèves qui ont des points aux deux tests.'}</p>
           {skills.length ? <div className="results-table-scroll"><table className="results-table" aria-label="Écarts par compétence">
             <thead><tr><th scope="col">Compétence</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Écart</th><th scope="col">Élèves comparés</th></tr></thead>
             <tbody>{skills.map(skill => <tr key={skill.label}><th scope="row">{skill.label}</th>

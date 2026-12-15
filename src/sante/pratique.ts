@@ -431,6 +431,38 @@ export function santeListeningExercise(topic: AnatomyTopic, count: number, rng: 
     competence: 'CO', type_exercice: 'complet', support: { audios, transcription }, questions }
 }
 
+export function resizeSanteListeningExercise(previous: TcfCoComplet, topic: AnatomyTopic, count: number, rng: Rng): TcfCoComplet | undefined {
+  if (count === previous.questions.length) return previous
+  const removeCount = Math.max(0, previous.questions.length - count)
+  const removable = previous.questions.map((question, index) => question.libreLocked ? -1 : index).filter(index => index >= 0)
+  if (removable.length < removeCount) return undefined
+  const removed = new Set(removable.slice(removable.length - removeCount))
+  const questions = previous.questions.filter((_, index) => !removed.has(index))
+  const support = previous.support
+  const audios = [...(support.audios ?? (support.audio ? [support.audio] : []))]
+  const transcription = typeof support.transcription === 'string' ? [support.transcription] : [...support.transcription]
+  if (questions.length < count) {
+    const bank = santeListeningExercise(topic, anatomyVocabulary[topic].length, rng)
+    for (const question of bank.questions) {
+      const index = (question.audio ?? 1) - 1
+      const audio = bank.support.audios?.[index]
+      if (!audio || audios.includes(audio)) continue
+      audios.push(audio)
+      transcription[audios.length - 1] = bank.support.transcription[index] ?? ''
+      questions.push({ ...question, audio: audios.length })
+      if (questions.length === count) break
+    }
+  }
+  if (questions.length !== count) return undefined
+  const keep = [...new Set(questions.map(question => (question.audio ?? 1) - 1))].sort((a, b) => a - b)
+  return { ...previous, questions: questions.map(question => ({ ...question, audio: keep.indexOf((question.audio ?? 1) - 1) + 1 })),
+    support: { ...support, audio: undefined, audios: keep.map(i => audios[i] ?? ''), transcription: keep.map(i => transcription[i] ?? ''),
+      images: support.images && keep.map(i => support.images?.[i] ?? ''),
+      images_descriptions: support.images_descriptions && keep.map(i => support.images_descriptions?.[i] ?? ''),
+    },
+  }
+}
+
 export function generateSantePractice(activity: SantePracticeActivity, count: number, rng: Rng,
   matchEdits?: Record<string, SanteMatchEdit>,
 ): MathItem[] {

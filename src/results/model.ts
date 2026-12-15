@@ -1,17 +1,25 @@
 export const LEVELS = ['CSC', 'CFR', 'EPL', 'APL'] as const
 export const TEST_TYPES = ['TCF', 'TCM'] as const
+export const TCF_COMPETENCES = ['CO', 'CE', 'PO', 'PE'] as const
+export const TCF_COMPETENCE_DETAILS = {
+  CO: { label: 'Compréhension orale', color: '#2463b6' },
+  CE: { label: 'Compréhension écrite', color: '#147562' },
+  PO: { label: 'Production orale', color: '#b55218' },
+  PE: { label: 'Production écrite', color: '#963b81' },
+} as const
 export const MAX_RESULTS_BYTES = 1_600_000
 
 export type Level = typeof LEVELS[number]
 export type TestType = typeof TEST_TYPES[number]
 export type Semester = 1 | 2
+export type TcfCompetence = typeof TCF_COMPETENCES[number]
 export type Candidate = { id: string; givenName: string; familyName: string; className: string; level: Level }
-export type Exercise = { id: string; label: string; max: number; semester: Semester | null }
+export type Exercise = { id: string; label: string; max: number; semester: Semester | null; competence?: TcfCompetence | null }
 export type Test = { id: string; title: string; kind: TestType; date: string; threshold: number; exercises: Exercise[] }
 export type Mark = { points: Record<string, number>; grade: string }
 export type Results = { year: string; candidates: Candidate[]; tests: Test[]; marks: Record<string, Record<string, Mark>> }
 export type ResultsSnapshot = { revision: number; data: Results | null }
-export type Period = 'global' | Semester
+export type Period = 'global' | Semester | TcfCompetence
 export type Group = { id: string; label: string; candidates: Candidate[] }
 
 const fr = new Intl.Collator('fr-CH', { numeric: true, sensitivity: 'base' })
@@ -33,8 +41,28 @@ export function emptyResults(year: string): Results {
   return { year, candidates: [], tests: [], marks: {} }
 }
 
+export function isTcfCompetence(value: unknown): value is TcfCompetence {
+  return TCF_COMPETENCES.some(competence => competence === value)
+}
+
+export function exerciseCompetence(item: Exercise): TcfCompetence | undefined {
+  if (item.competence !== undefined) return item.competence ?? undefined
+  const words: readonly string[] = item.label.match(/[\p{L}\p{N}]+/gu) ?? []
+  const label = words.join(' ').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  const matched = TCF_COMPETENCES.filter(competence => words.includes(competence) ||
+    label.includes(TCF_COMPETENCE_DETAILS[competence].label.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()))
+  return matched.length === 1 ? matched[0] : undefined
+}
+
 export function exercisesFor(test: Test, period: Period) {
-  return period === 'global' ? test.exercises : test.exercises.filter(item => item.semester === period)
+  if (period === 'global') return test.exercises
+  return test.exercises.filter(item => typeof period === 'number' ? item.semester === period : exerciseCompetence(item) === period)
+}
+
+export function exercisesInDisplayOrder(test: Test) {
+  if (test.kind !== 'TCF') return test.exercises
+  return [...TCF_COMPETENCES.flatMap(competence => exercisesFor(test, competence)),
+    ...test.exercises.filter(item => !exerciseCompetence(item))]
 }
 
 export function scoreFor(exercises: Exercise[], mark?: Mark) {
@@ -86,6 +114,13 @@ export function groupScores(groups: Group[], test: Test, period: Period, marks: 
   })
 }
 
+export function competenceScores(groups: Group[], test: Test, marks: Record<string, Mark>) {
+  return TCF_COMPETENCES.map(competence => ({
+    competence, hasExercises: exercisesFor(test, competence).length > 0,
+    rows: groupScores(groups, test, competence, marks),
+  }))
+}
+
 export function exerciseScores(test: Test, period: Period, marks: Record<string, Mark>, candidates: Candidate[]) {
   return exercisesFor(test, period).map(item => {
     let entered = 0
@@ -124,7 +159,8 @@ function candidate(value: unknown): value is Candidate {
 }
 function exercise(value: unknown): value is Exercise {
   return object(value) && id(value.id) && named(value.label, 80) && numeric(value.max, 0.01, 999) &&
-    (value.semester === null || value.semester === 1 || value.semester === 2)
+    (value.semester === null || value.semester === 1 || value.semester === 2) &&
+    (value.competence == null || isTcfCompetence(value.competence))
 }
 function test(value: unknown): value is Test {
   return object(value) && id(value.id) && named(value.title, 100) &&

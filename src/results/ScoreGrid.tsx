@@ -1,5 +1,6 @@
 import { useEffect, useState, type KeyboardEvent } from 'react'
-import { classesOf, formatNumber, fullName, gradeFor, readPoints, scoreFor, sortedCandidates, type Mark, type Results, type Test } from './model'
+import { classesOf, exerciseCompetence, exercisesInDisplayOrder, formatNumber, fullName, gradeFor, readPoints,
+  scoreFor, sortedCandidates, TCF_COMPETENCE_DETAILS, type Mark, type Results, type Test } from './model'
 import { Filters } from './Roster'
 
 type Draft = Record<string, Record<string, string>>
@@ -26,6 +27,7 @@ export function ScoreGrid({ data, test, busy, save, onDirty }: { data: Results; 
   const [remaining, setRemaining] = useState(false)
   const [search, setSearch] = useState('')
   const existing = data.marks[test.id] ?? {}
+  const exercises = exercisesInDisplayOrder(test)
   const shown = sortedCandidates(data.candidates.filter(c => (!className || c.className === className) && (!level || c.level === level) &&
     (!search.trim() || [fullName(c), `${c.givenName} ${c.familyName}`].some(name => name.toLocaleLowerCase('fr-CH').includes(search.trim().toLocaleLowerCase('fr-CH'))))))
   const changed = Object.keys(draft).length > 0
@@ -97,7 +99,12 @@ export function ScoreGrid({ data, test, busy, save, onDirty }: { data: Results; 
     {feedback && <p role="status">{feedback}</p>}
     <div className="results-table-scroll"><table className="results-table results-marks">
       <thead><tr><th scope="col">Candidat</th><th scope="col">Classe · niveau</th><th scope="col">État</th><th scope="col">Total</th><th scope="col">Note sur 6</th>
-        {test.exercises.map(item => <th scope="col" key={item.id} title={item.label}>{item.label}<small>/ {formatNumber(item.max)} pt</small></th>)}
+        {exercises.map(item => {
+          const competence = test.kind === 'TCF' ? exerciseCompetence(item) : undefined
+          return <th scope="col" key={item.id} title={item.label}>{item.label}
+            {test.kind === 'TCF' && <small>{competence ? TCF_COMPETENCE_DETAILS[competence].label : 'À classer'}</small>}
+            <small>/ {formatNumber(item.max)} pt</small></th>
+        })}
       </tr></thead>
       <tbody>{visible.map(({ person, mark, total, dirty }) => {
         const state = !mark ? 'error' : total.percentage === null ? 'pending' : dirty ? 'ready' : 'saved'
@@ -110,7 +117,7 @@ export function ScoreGrid({ data, test, busy, save, onDirty }: { data: Results; 
           <td>{mark && total.entered ? formatNumber(total.earned) + ' / ' + formatNumber(total.max) : '—'}
             {mark && total.entered > 0 && total.percentage === null && <small>{total.entered}/{total.total} saisis</small>}</td>
           <td><output aria-label={'Note · ' + fullName(person)}>{mark?.grade || '—'}</output></td>
-          {test.exercises.map(item => {
+          {exercises.map(item => {
             const saved = existing[person.id]?.points[item.id]
             const value = draft[person.id]?.[item.id] ?? (saved === undefined ? '' : String(saved).replace('.', ','))
             const invalid = readPoints(value, item.max) === null

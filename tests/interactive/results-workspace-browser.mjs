@@ -21,11 +21,14 @@ const candidates = [
   { id: 'camille', familyName: 'Martin', givenName: 'Camille', className: '1C', level: 'CSC' },
   { id: 'nora', familyName: 'Meyer', givenName: 'Nora', className: '1C', level: 'CSC' },
 ]
-let data = { year: '2026–2027', tests: [...tests].reverse(), candidates, marks: {
+const tcf = { id: 'tcf', title: 'TCF de décembre', date: '2026-12-12', kind: 'TCF', threshold: 60,
+  exercises: ['CO', 'CE', 'PO', 'PE'].map(id => ({ id, label: 'Exercice ' + id, max: 10, semester: 1, competence: id })) }
+let data = { year: '2026–2027', tests: [...tests].reverse().concat(tcf), candidates, marks: {
   'test-0': { camille: { grade: '6', points: { A: 1, B: 3 } }, nora: { grade: '', points: { A: 2, B: 2 } } },
   'test-1': { camille: { grade: '', points: { A: 3, B: 3 } }, nora: { grade: '', points: { A: 3, B: 1 } } },
   'test-2': { camille: { grade: '', points: { A: 2, B: 3.5 } }, nora: { grade: '', points: { B: 3 } } },
   'test-3': { camille: { grade: '', points: { A: 4, B: 4 } }, nora: { grade: '', points: { A: 4, B: 4 } } },
+  tcf: { camille: { grade: '', points: { CO: 9, CE: 5, PO: 7, PE: 3 } }, nora: { grade: '', points: { CO: 5, CE: 9, PO: 7 } } },
 } }
 let browser
 try {
@@ -80,6 +83,22 @@ try {
   await page.getByRole('button', { name: 'Enregistrer les points' }).click()
   await page.getByText('Points enregistrés.', { exact: true }).waitFor()
   assert.equal(data.marks['test-0'].camille.grade, '5')
+
+  await page.getByRole('button', { name: 'Graphiques', exact: true }).click()
+  await page.getByLabel('Test sélectionné').selectOption('tcf')
+  const skills = page.getByLabel('Résultats par compétence TCF')
+  await skills.waitFor()
+  assert.equal(await page.getByLabel('Graphique du semestre').count(), 0)
+  const classRates = skills.locator('.results-competence-bars .results-bar-label > span')
+  assert.deepEqual(await classRates.allTextContents(), ['70 %', '70 %', '70 %', '30 %'])
+  assert.equal(new Set(await skills.locator('.results-competence-bars .results-track > span')
+    .evaluateAll(bars => bars.map(bar => getComputedStyle(bar).backgroundColor))).size, 4)
+  await page.getByLabel('Comparer par').selectOption('candidats')
+  await page.getByLabel('Fiche élève').selectOption('candidat:camille')
+  assert.deepEqual(await classRates.allTextContents(), ['90 %', '50 %', '70 %', '30 %'])
+  await page.getByRole('button', { name: 'Tests et barèmes', exact: true }).click()
+  assert.equal(await page.getByLabel('Compétence de l’exercice 1', { exact: true }).inputValue(), 'CO')
+  assert.equal(await page.getByLabel('Semestre de l’exercice 1', { exact: true }).count(), 0)
 
   await page.getByRole('button', { name: 'Candidats', exact: true }).click()
   await page.getByText('Importer une liste CSV ou Excel', { exact: true }).click()

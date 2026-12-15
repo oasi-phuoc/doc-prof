@@ -41,7 +41,7 @@ import { patchBlockSeedForHalf } from '@/components/generator/sheet-format'
 import { isTpmFamilyExercise, recalcTpmLibreItems } from '@/tpm/libre-recalc'
 import { redrawLogistiqueEvaluation, retainLogistiqueQuestions } from '@/logistique/libre'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
-import { generateGrammarSelection, grammarCutIds, keepRegeneratedGrammarCuts, rerollGrammarSelection } from '@/grammaire/curriculum/generate'
+import { canRerollGrammarSelection, generateGrammarSelection, grammarCutIds, keepRegeneratedGrammarCuts, rerollGrammarSelection } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
 import type { StartWorksheetGeneration } from './useWorksheetGeneration'
 
@@ -209,9 +209,12 @@ export function useGenerateActions({
       return !half && isTpfFamilyDomain(page.domain) && !tpfPlacementTask(block.exerciseType) &&
         frenchAssessmentFormat(pages, evalMode)?.custom !== false && canRerollTcfExercise(block.tcfExercise, true)
     }
-    if (!hasLockedItems(block)) return true
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
-    if (profile === 'grammaire-graduee') return true
+    if (profile === 'grammaire-graduee' && block.grammarSnapshot) {
+      const locked = new Set(block.grammarSnapshot.libreLockedQuestionIds)
+      return block.grammarSnapshot.questions.some(({ id }) => !locked.has(id)) && canRerollGrammarSelection(block.grammarSnapshot, block)
+    }
+    if (!hasLockedItems(block)) return true
     if (!hasFlatRegeneration(profile)) return false
     const items = half === 'right' ? block.a5RightLibre?.items : block.libreItems
     return !items?.length || items.some(({ libreLocked }) => !libreLocked)

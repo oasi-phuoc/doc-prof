@@ -123,6 +123,13 @@
 .results-track::after { content: ''; position: absolute; inset-block: -2px; left: var(--threshold); width: 1px; background: #3c3545; }
 .results-bars small, .results-legend { font-size: .77rem; color: #60586a; }
 .results-legend { margin: 12px 0 0; }
+.results-competence-key, .results-competence-bars { list-style: none; margin: 0; padding: 0; }
+.results-competence-key { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 10px; font-size: .8rem; }
+.results-competence-key li { display: flex; align-items: center; gap: 5px; }
+.results-competence-key i { width: .75em; height: .75em; flex: none; border-radius: 2px; }
+.results-competence-group { padding: 8px 0 4px; border-top: 1px solid #e8e0f3; }
+.results-competence-group h4 { margin: 0 0 8px; font-size: .92rem; overflow-wrap: anywhere; }
+.results-competence-bars { display: grid; gap: 7px; }
 .results-export { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 19px; margin: 18px 0 0; border: 1px solid var(--line); border-radius: 9px; padding: 12px; }
 .results-export legend { font-weight: 650; }
 .results-export .button { margin-inline-start: auto; }

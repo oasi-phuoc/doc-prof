@@ -24,6 +24,12 @@ export const SANTE_PAIN_COMPREHENSION_TYPE = 'sante-douleurs-mal-comprendre-a1'
 export const SANTE_PAIN_LISTENING_TYPE = 'sante-douleurs-mal-ecouter-a1'
 export const SANTE_PAIN_SITUATION_LISTENING_TYPE = 'sante-douleurs-mal-ecouter-situations-a1'
 
+export function santeAnatomyListeningTopic(block: Pick<ExerciseBlock, 'exerciseType' | 'santeListeningTrack'>): AnatomyTopic | undefined {
+  if (block.exerciseType === SANTE_BODY_LISTEN_TYPE && block.santeListeningTrack === 'phrases') return 'corps'
+  const practice = santePracticeForType(block.exerciseType)
+  return practice?.kind === 'ecouter' ? practice.anatomy : undefined
+}
+
 export function santePainChoiceFormat(block: Pick<ExerciseBlock, 'exerciseType' | 'santePainComprehensionFormat'>) {
   return block.santePainComprehensionFormat ?? (block.exerciseType === SANTE_PAIN_COMPREHENSION_TYPE ? 'images' : 'texte')
 }

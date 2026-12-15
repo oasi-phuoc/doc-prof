@@ -8,7 +8,7 @@ function typeChoices(domain, topic, refs, modules) {
 }
 
 function selectedTypes(domain, modules) {
-  const { topicsForDomain } = modules.catalogue
+  const { topicsForDomain } = modules.definitions
   const { allAlphaBankDefs } = modules.alpha
   const { allSoutienBankDefs } = modules.soutien
   const { GRAM_EXERCISE_KINDS, gramExerciseTypeId, subthemesForTopicAll } = modules.grammar
@@ -46,6 +46,22 @@ function selectedTypes(domain, modules) {
 }
 
 function* variants(domain, typeId, modules) {
+  if (typeId === modules.guided.REAL_MAP_TYPE) {
+    for (const { id } of modules.maps.selectableRealMapPlans) {
+      for (const notation of ['cases', 'coordinates']) {
+        yield { dimensions: { plan: id, notation }, patch: { realMapId: id, realMapNotation: notation } }
+      }
+    }
+    return
+  }
+  if (typeId === modules.collections.COUNT_COLLECTIONS) {
+    for (const { id } of modules.collections.COUNTING_CASES) {
+      yield { dimensions: { collection: id }, patch: {
+        countingCollectionTemplate: id, count: modules.collections.countingCollectionDefaultCount(id),
+      } }
+    }
+    return
+  }
   const { grammarBanksForType } = modules.grammarBanks
   const { isTpfFamilyDomain, tpfNiveauxForDomain, tcfDifficultyFromNiveau, tcfSlotByTypeId, tcfSlotShownInMenu } = modules.tcf
   const grammarBanks = domain === 'grammaire' ? grammarBanksForType(typeId) : []
@@ -132,7 +148,9 @@ function measurePage({ items, instruction }) {
 
 function measureGeneration(config, modules, seed) {
   try {
-    return measurePage(modules.generation.buildPage(config, seed))
+    const result = measurePage(modules.generation.buildPage(config, seed))
+    return !result.count && config.domain === 'logistique-pq' && modules.interviews.logistiquePqWorkDetails.has(config.exerciseType)
+      ? { ...result, status: 'support sans questions' } : result
   } catch (error) {
     return { status: 'échec de génération', reason: error.message }
   }
@@ -146,6 +164,10 @@ export async function auditTypes(server, profile, seed) {
     pageHelpers: 'components/generator/page-helpers.ts',
     editors: 'components/generator/libre/profiles.ts',
     generation: 'math/generate.ts',
+    collections: 'math/counting-collections.ts',
+    guided: 'math/guided-practice.ts',
+    maps: 'math/real-map-catalog.ts',
+    interviews: 'logistique-pq/catalog.ts',
     alpha: 'alphabetisation/themes.ts',
     alphaKinds: 'alphabetisation/kinds.ts',
     soutien: 'francais/soutien/themes.ts',
@@ -198,20 +220,21 @@ export async function auditTypes(server, profile, seed) {
         const key = JSON.stringify([domain, topic, type.id, selection, dimensions])
         if (keys.has(key)) continue
         keys.add(key)
+        const config = { ...defaults, ...applyType(type, defaults), ...patch, domain, topic }
         let result
         if (excluded) result = { status: 'masqué', reason: excluded }
         else if (!roles.length) result = { status: 'non autorisé', reason: 'aucun rôle de la fixture' }
         else if (type.id.endsWith('-placeholder')) result = { status: 'placeholder' }
         else {
-          result = measureGeneration({ ...defaults, ...applyType(type, defaults), ...patch, domain, topic }, modules, seed)
+          result = measureGeneration(config, modules, seed)
           if (result.status === 'générable' && pilot) result.status = 'générable en aperçu pilote'
         }
         const editorProfiles = Object.fromEntries(formats.map((format) =>
-          [format, format === 'a4-portrait' ? modules.editors.liveEditorProfile(domain, type.id, format, patch?.grammarPresentation) : null],
+          [format, modules.editors.liveEditorProfile(domain, type.id, format, config.grammarPresentation)],
         ))
         if (result.status.startsWith('générable')) {
           for (const format of formats) {
-            const key = format === 'a4-portrait' ? editorProfiles[format] ?? 'à raccorder' : 'hors périmètre du mode Libre'
+            const key = editorProfiles[format] ?? (format === 'a4-portrait' ? 'sans profil dédié' : 'sans éditeur A5')
             const counts = liveProfilesByFormat[format]
             counts[key] = (counts[key] ?? 0) + 1
           }

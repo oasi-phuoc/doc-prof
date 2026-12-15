@@ -18,6 +18,7 @@ import { BALANCE_WEIGHTS } from '@/math/measurement-workshop'
 import { BEACH, drawBeach } from '@/math/beach'
 import { drawPetanque, PETANQUE } from '@/math/petanque'
 import { createTrailItem } from '@/math/reperage-games'
+import { isQuadrantBoard } from '@/math/reperage-practice'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
@@ -98,8 +99,8 @@ export function rerollFlatActivity(
     ...block, count: rightLibre?.count ?? block.count, contentSeed: localSeed,
     libreItems: currentItems, libreInstruction: instruction,
   }), pageSeed, 1, seed).blocks[0]!)
-  const singleMeasurement = isSingleMeasurementScene(block.exerciseType)
-  const items = identifyItems(singleMeasurement || [POINTS_ON_LINES, FLOORBOARD_PUZZLE, BROKEN_LINES].includes(block.exerciseType)
+  const singleBoard = isSingleMeasurementScene(block.exerciseType) || isQuadrantBoard(block.exerciseType)
+  const items = identifyItems(singleBoard || [POINTS_ON_LINES, FLOORBOARD_PUZZLE, BROKEN_LINES].includes(block.exerciseType)
     ? previous().items : currentItems ?? previous().items, activityId)
   const targeted = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : null
   const eligible = (item: MathItem) => !item.libreLocked && (targeted
@@ -125,7 +126,7 @@ export function rerollFlatActivity(
 
   const groupedProblem = isCfrProblemExercise(block.exerciseType)
   const countingPuzzle = items[0]?.counting
-  const wholePuzzle = groupedProblem || block.exerciseType === countingTypes.matching || block.exerciseType === countingTypes.french || singleMeasurement
+  const wholePuzzle = groupedProblem || block.exerciseType === countingTypes.matching || block.exerciseType === countingTypes.french || singleBoard
   const template = pageAsConfig(context, {
     ...block, ...rendered?.soutienSourceWords,
     count: wholePuzzle ? rightLibre?.count ?? block.count : Math.max(items.length * 2, 6),

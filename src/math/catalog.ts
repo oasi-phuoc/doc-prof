@@ -1,4 +1,4 @@
-import { CASE_BOARD_SHAPES, DEFAULT_CASE_BOARD_SHAPES } from './coord-reperage'
+import { CASE_BOARD_SHAPES, COMPOSER_INSTRUCTION, DEFAULT_CASE_BOARD_SHAPES } from './coord-reperage'
 import { REAL_MAP_INSTRUCTION } from './real-map-practice'
 import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, schoolColumnVariants } from './column-arith'
 import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
@@ -358,6 +358,7 @@ const archivedMathPractices = [
   t(SUBTRACTION_EXCHANGE_TYPE, 'soustraction', 'Soustraction avec échange', 'Calculer une différence en échangeant une dizaine ou une centaine.', 'Calculez chaque soustraction.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(TRANSLATION_PRACTICE_TYPE, 'transformations', 'Translation', 'Déplacer les sommets d’un triangle sur un quadrillage.', 'Faites glisser le triangle.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...CFR_GUIDED_TYPES.map((type) => ({ ...type, label: type.label.replace(/, pas à pas$/u, '') })),
+  ...reperagePracticeTypes.filter(({ id }) => id === reperageExercises.alignment),
 ]
 
 export function isArchivedMathPractice(typeId: string) {
@@ -1087,7 +1088,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Écrivez le code de la case de chaque forme.', 'geo', { preferredColumns: 1, preferredCount: DEFAULT_CASE_BOARD_SHAPES, maxCount: CASE_BOARD_SHAPES }),
   t('reperage-cadrans-lire', 'reperage', 'Lire les 4 cadrans', 'Lire les coordonnées de points dans le plan (axes et cadrans).', 'Écrivez les coordonnées de chaque point.', 'geo', { preferredColumns: 1 }),
   t('reperage-cadrans-placer', 'reperage', 'Placer dans les 4 cadrans', 'Placer des points sur un repère vide à partir des coordonnées.', 'Placez chaque point à l’emplacement indiqué.', 'geo', { preferredColumns: 1 }),
-  t('reperage-cadrans-libre', 'reperage', 'Composer les points', 'Grille sans axes : un point est donné, l’origine est à trouver, les autres points se lisent comme dans les cadrans.', 'Un point est donné avec ses coordonnées. Trouvez l’origine du repère, puis écrivez les coordonnées des autres points.', 'geo', { preferredColumns: 1 }),
+  t('reperage-cadrans-libre', 'reperage', 'Composer les points', 'Trouvez l’origine du repère à partir des points donnés, puis lisez les coordonnées des autres points.', COMPOSER_INSTRUCTION, 'geo', { preferredColumns: 1 }),
   t(
     'reperage-droites',
     'reperage',
@@ -1095,7 +1096,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Lire intersections, intercepts et positions de droites colorées sur un repère.',
     'Observez les droites du repère. Répondez aux questions.',
     'geo',
-    { preferredColumns: 2 },
+    { preferredColumns: 1 },
   ),
   t(
     'reperage-construire',
@@ -1104,7 +1105,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Grille vide avec deux points donnés : tracer droites, parallèles, figures et symétries.',
     'Placez les points demandés. Tracez les droites et les figures.',
     'geo',
-    { preferredColumns: 2 },
+    { preferredColumns: 1 },
   ),
 
   t(
@@ -1149,10 +1150,10 @@ export const exerciseTypes: ExerciseType[] = [
   t('transformations-translation', 'transformations', 'Construire l’image par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux et tracer un trajet sur un plan quadrillé.', REAL_MAP_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t(TOWN_MAP, 'reperage', 'Se repérer sur le plan de la vallée', 'Trouvez les lieux, utilisez les points cardinaux et comparez les trajets sur un plan illustré.', 'Observez le plan et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(TOWN_MAP, 'reperage', 'Plan de la vallée', 'Trouvez les lieux, utilisez les points cardinaux et comparez les trajets sur un plan illustré.', 'Observez le plan et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   geometryWorkshopType(GRID_TRAILS, 'reperage', 'Parcours avec des flèches', 'Suivre un trajet sur un quadrillage ou retrouver le départ sur un damier.', 1, 12),
   geometryWorkshopType(SNACK_TABLE, 'reperage', 'Le goûter', 'Retrouver les prénoms autour de la table à l’aide des indices.', 1, 1),
-  ...reperagePracticeTypes.filter(({ id }) => id !== reperageExercises.positiveAxes),
+  ...reperagePracticeTypes.filter(({ id }) => id !== reperageExercises.positiveAxes && id !== reperageExercises.alignment),
   t(geometryPractice.coordinates, 'reperage', 'Lire et placer dans un repère', 'Retrouver les coordonnées de points dans un cadran.',
     QUADRANT_INSTRUCTION, 'geo', { preferredColumns: 1, preferredCount: QUADRANT_DEFAULT_POINTS, maxCount: QUADRANT_MAX_POINTS, supportsNumberRange: false }),
   t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', GRID_COORDINATE_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),

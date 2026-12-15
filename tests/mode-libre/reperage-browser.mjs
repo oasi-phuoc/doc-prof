@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
-const server = process.env.BASE_URL ? null : await createServer({ server: { host: '127.0.0.1', port: 0 } })
+const server = process.env.BASE_URL ? null : await createServer({ server: { host: '127.0.0.1', port: 0, hmr: false, watch: null } })
 const button = (scope, name) => generatorButton(scope, name)
 let browser
 
@@ -19,6 +19,7 @@ try {
   for (const { exerciseType, domain } of fixtures) {
     const shapes = !exerciseType.includes('cadrans')
     const page = await context.newPage()
+    page.setDefaultTimeout(75000)
     await page.addInitScript(({ exerciseType, domain }) => history.replaceState({
       ...history.state,
       clairfleFiche: {
@@ -62,17 +63,21 @@ try {
       const target = preview.locator(`g[data-coord-cell="${cell}"]`)
       await target.locator('.coord-hit').click()
       assert.equal(await target.locator(`[data-coord-shape="${available[1]}"]`).count(), 1)
+      await printed.locator('[data-coord-shape]').nth(2).waitFor({ state: 'attached' })
       assert.equal((await marks(printed)).length, 3)
       await target.locator('.coord-hit').click()
+      await printed.locator('[data-coord-shape]').nth(2).waitFor({ state: 'detached' })
       assert.deepEqual(await marks(printed), original)
     }
     if (exerciseType === 'reperage-cadrans-lire') {
       const quantity = panel.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
       await quantity.fill('3')
+      await printed.locator('.point-label').nth(2).waitFor({ state: 'attached' })
       const grown = await marks(printed)
       assert.equal(grown.length, 3)
       assert.deepEqual(grown.slice(0, 2), original)
       await button(page, 'Annuler').click()
+      await printed.locator('.point-label').nth(2).waitFor({ state: 'detached' })
       assert.deepEqual(await marks(printed), original)
     }
     if (exerciseType === 'reperage-cadrans-libre') {
@@ -81,13 +86,129 @@ try {
       await panel.locator('.coord-axes-editor circle.coord-hit').first().click()
       assert.equal((await marks(printed)).length, original.length)
       await button(page, 'Annuler').click()
+      await printed.getByText(original[0][0], { exact: true }).waitFor({ state: 'attached' })
       assert.deepEqual(await marks(printed), original)
     }
     assert.equal(await printed.locator('.coord-hit').count(), 0)
     await page.close()
   }
+  async function openActivity(exerciseType, patch = {}) {
+    const page = await context.newPage()
+    page.setDefaultTimeout(75000)
+    await page.addInitScript(({ exerciseType, patch }) => history.replaceState({
+      ...history.state,
+      clairfleFiche: { id: 'geometrie-a4', name: 'Repérage et plans', recipe: {
+        version: 1, seed: 20261127, institutional: {}, evalMode: false, pointsPerQuestion: 1,
+        libreMode: false, libreSnapshot: null, printCorrections: true,
+        pages: [{ domain: 'géométrie', topic: 'reperage', exerciseType, difficulty: 'moyen', count: 4, columns: 2, ...patch }],
+      } },
+    }, ''), { exerciseType, patch })
+    await page.goto('/generateur')
+    await page.locator('.a4-frame [data-exercise-type]').first().waitFor()
+    return page
+  }
+
+  for (const type of ['reperage-premier-quadrant', 'reperage-identifier-cadran']) {
+    const page = await openActivity(type)
+    const qcm = page.locator('.a4-frame .coord-point-qcm').first()
+    const checkCenter = async () => {
+      await qcm.locator('img.coord-grid').waitFor()
+      const qs = await qcm.locator('.coord-point-questions').boundingBox()
+      const grid = await qcm.locator('.coord-axes-wrap').boundingBox()
+      assert(qs.x >= grid.x + grid.width)
+      assert(Math.abs(qs.y + qs.height / 2 - (grid.y + grid.height / 2)) < 2)
+      const bounds = await qcm.locator('.coord-point-questions > li').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()))
+      assert.equal(bounds.length, 4)
+      assert(bounds.every(({ x, y }, i) => Math.abs(x - bounds[0].x) < 1 && (i === 0 || y > bounds[i - 1].y)))
+    }
+    await checkCenter()
+    const panel = page.locator('#activity-editor')
+    if (type === 'reperage-premier-quadrant') {
+      const rows = qcm.locator('.coord-point-questions > li')
+      const others = (await rows.allTextContents()).slice(1)
+      await panel.getByRole('button', { name: 'Point 1', exact: true }).click()
+      const x = page.getByRole('spinbutton', { name: 'Abscisse', exact: true })
+      const y = await page.getByRole('spinbutton', { name: 'Ordonnée', exact: true }).inputValue()
+      const nextX = await x.inputValue() === '4' ? '5' : '4'
+      await x.fill(nextX)
+      await x.press('Tab')
+      await rows.first().getByText(`(${nextX} ; ${y})`, { exact: true }).waitFor()
+      assert.deepEqual((await rows.allTextContents()).slice(1), others)
+      assert.equal(await panel.getByRole('spinbutton', { name: 'Nombre de points' }).inputValue(), '4')
+      await checkCenter()
+    }
+    if (type === 'reperage-identifier-cadran') {
+      await panel.getByRole('button', { name: 'Côté du carré · 6 mm', exact: true }).click()
+      assert.deepEqual(await page.getByRole('listbox', { name: 'Côté du carré' }).getByRole('option').allTextContents(), ['6 mm', '10 mm', '14 mm'])
+      await page.getByRole('option', { name: '14 mm', exact: true }).click()
+      await checkCenter()
+      const svg = page.locator('.print-only-sheets .coord-point-qcm svg.coord-grid').first()
+      const spacing = await svg.locator('line.grid-line').evaluateAll(lines => {
+        const xs = lines.filter(line => line.getAttribute('x1') === line.getAttribute('x2')).map(line => Number(line.getAttribute('x1')))
+        return xs[1] - xs[0]
+      })
+      assert.equal(spacing, 14)
+    }
+    await page.close()
+  }
+
+  for (const type of ['reperage-droites', 'reperage-construire']) {
+    const page = await openActivity(type)
+    const questions = page.locator('.a4-frame .coord-questions.is-lines').first()
+    const layout = await questions.evaluate(node => {
+      const sample = document.createElement('span')
+      sample.style.color = 'var(--purple)'
+      node.append(sample)
+      const theme = getComputedStyle(sample).color
+      sample.remove()
+      return { columns: getComputedStyle(node).gridTemplateColumns,
+        numbers: Array.from(node.querySelectorAll('.coord-question-num'), n => getComputedStyle(n).color), theme }
+    })
+    assert.match(layout.columns, /^[\d.]+px$/)
+    assert(layout.numbers.length > 1 && layout.numbers.every(color => color === layout.theme))
+    await page.close()
+  }
+
+  const composer = await openActivity('reperage-cadrans-libre', { coordGivenCount: 3 })
+  const grid = composer.locator('.print-only-sheets .worksheet-sheet').first().locator('svg.coord-grid').first()
+  const givenLabels = async () => (await grid.locator('.point-label').allTextContents()).filter(label => label.includes(';'))
+  assert.equal((await givenLabels()).length, 3)
+  await composer.locator('#activity-editor').getByRole('spinbutton', { name: 'Points donnés', exact: true }).fill('2')
+  await grid.locator('.point-label').filter({ hasText: ';' }).nth(2).waitFor({ state: 'detached' })
+  assert.equal((await givenLabels()).length, 2)
+  const questions = composer.locator('.a4-frame .coord-questions').first()
+  assert.equal(await questions.locator('.coord-question').count(), 4)
+  assert.match(await questions.evaluate(node => getComputedStyle(node).gridTemplateColumns), /^[\d.]+px [\d.]+px$/)
+  await composer.close()
+
+  const maps = await openActivity('reperage-plan-sion', { columns: 1, count: 1 })
+  const mapSettings = maps.locator('#activity-editor')
+  await mapSettings.getByRole('button', { name: /^Série de plans/ }).click()
+  assert.deepEqual(await maps.getByRole('listbox', { name: 'Série de plans' }).getByRole('option').allTextContents(), ['Villes de Suisse', 'Capitales du monde'])
+  await maps.getByRole('option', { name: 'Capitales du monde', exact: true }).click()
+  await mapSettings.getByRole('button', { name: /^Lieu du plan/ }).click()
+  const cities = maps.getByRole('listbox', { name: 'Lieu du plan' }).getByRole('option')
+  assert.equal(await cities.count(), 202)
+  assert((await cities.allTextContents()).every(city => !city.includes('·')))
+  await maps.getByRole('option', { name: 'Paris', exact: true }).click()
+  await mapSettings.getByRole('button', { name: /^Mise en page du plan/ }).click()
+  await maps.getByRole('option', { name: 'Saut de page après le plan', exact: true }).click()
+  const picture = maps.locator('.a4-frame [data-real-map-part="map"]').first()
+  await picture.locator('img.math-sion-background[src*="capitale-fr-paris"]').waitFor()
+  assert.equal(await picture.locator('.real-map-questions').count(), 0)
+  const bounds = await picture.evaluate(section => {
+    const sheet = section.closest('.worksheet-sheet')
+    const figure = section.querySelector('.real-map-rotated')
+    const rotationSpace = section.querySelector('.real-map-rotation-space')
+    return [sheet, figure, rotationSpace].map(element => element.getBoundingClientRect().toJSON())
+  })
+  assert(bounds[0].height > bounds[0].width && bounds[1].height > bounds[1].width)
+  assert(bounds[1].height / bounds[2].height > .85 && bounds[1].height <= bounds[2].height + 1)
+  assert.equal(await maps.locator('.print-only-sheets [data-real-map-part="questions"] img.math-sion-background').count(), 0)
+  assert(await maps.locator('.print-only-sheets [data-real-map-part="questions"] .real-map-question-list > li').count() >= 4)
+  await maps.close()
   await context.close()
-  console.log('Repérages de Géométrie et TPM vérifiés en A4 avec maintien du tirage, quantité et annulation.')
+  console.log('Repérages et plans de Géométrie et TPM vérifiés en A4, y compris tailles, alignement et saut de page.')
 } finally {
   await browser?.close()
   await server?.close()

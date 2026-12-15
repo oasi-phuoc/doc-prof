@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from 'react'
 import { Filters } from './Roster'
-import { classesOf, exerciseScores, formatNumber, fullName, groupScores, LEVELS, sortedCandidates,
-  type Candidate, type Group, type Period, type Results, type Semester, type Test } from './model'
+import { classesOf, competenceScores, exerciseCompetence, exerciseScores, exercisesInDisplayOrder, formatNumber, fullName,
+  groupScores, isTcfCompetence, LEVELS, sortedCandidates, TCF_COMPETENCES, TCF_COMPETENCE_DETAILS,
+  type Candidate, type Group, type Period, type Results, type Semester, type TcfCompetence, type Test } from './model'
 
 export type ChartRow = ReturnType<typeof groupScores>[number]
 export type ExerciseRow = ReturnType<typeof exerciseScores>[number]
@@ -48,6 +49,42 @@ function BarChart({ title, rows, references, threshold, period, hasExercises }: 
   </figure>
 }
 
+function CompetenceChart({ groups, scores, references, threshold }: {
+  groups: Group[]; scores: ReturnType<typeof competenceScores>; references: Set<string>; threshold: number
+}) {
+  return <figure className="results-chart results-competences" aria-label="Résultats par compétence TCF">
+    <figcaption><h3>Résultats par compétence TCF</h3></figcaption>
+    <ul className="results-competence-key" aria-label="Couleurs des compétences">
+      {TCF_COMPETENCES.map(competence => {
+        const { color, label } = TCF_COMPETENCE_DETAILS[competence]
+        return <li key={competence}><i style={{ background: color }} aria-hidden="true" />{label}</li>
+      })}
+    </ul>
+    {groups.length === 0 ? <p>Choisissez un élève, une classe ou un autre groupe.</p> : <>
+      <div className="results-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
+      <ul className="results-bars">{groups.map((group, index) => <li key={group.id} className="results-competence-group">
+        <h4>{group.label}{references.has(group.id) && <small> · Repère</small>}</h4>
+        <ul className="results-competence-bars">{scores.map(({ competence, hasExercises, rows }) => {
+          const { color, label } = TCF_COMPETENCE_DETAILS[competence]
+          const row = rows[index]!
+          return <li key={competence} data-competence={competence} aria-label={label}>
+            <div className="results-bar-label">
+              <strong>{label}</strong>
+              <span>{row.mean !== null ? formatNumber(row.mean) + ' %' : hasExercises ? 'Sans résultat complet' : 'Aucun exercice'}</span>
+            </div>
+            <div className="results-track" aria-hidden="true" style={{ '--bar': color, '--threshold': threshold + '%' } as CSSProperties}>
+              {row.mean !== null && <span style={{ width: row.mean + '%' }} />}
+            </div>
+            {hasExercises && <small>{row.entered}/{row.candidates} saisies complètes{row.entered > 0 &&
+              ' · ' + row.acquired + '/' + row.entered + ' acquis'}</small>}
+          </li>
+        })}</ul>
+      </li>)}</ul>
+      <p className="results-legend">Seuil d’acquisition · {formatNumber(threshold)} %</p>
+    </>}
+  </figure>
+}
+
 export function Charts({ data, test }: { data: Results; test: Test }) {
   const [scope, setScope] = useState<Scope>('classes')
   const [className, setClassName] = useState('')
@@ -58,7 +95,7 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
   const [nextReference, setNextReference] = useState('')
   const [school, setSchool] = useState(false)
   const [semester, setSemester] = useState<Semester>(1)
-  const [detail, setDetail] = useState<'global' | 'semester'>('global')
+  const [detail, setDetail] = useState<'global' | 'semester' | TcfCompetence>('global')
   const [options, setOptions] = useState<PrintOptions>({ totals: true, points: true, charts: true, format: 'synthesis' })
   const [exporting, setExporting] = useState(false)
   const [message, setMessage] = useState('')
@@ -78,10 +115,14 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
   const ids = new Set(selected.flatMap(group => group.candidates.map(person => person.id)))
   const roster = sortedCandidates(data.candidates.filter(person => ids.has(person.id)))
   const marks = data.marks[test.id] ?? {}
+  const isTcf = test.kind === 'TCF'
   const global = groupScores(comparison, test, 'global', marks)
-  const term = groupScores(comparison, test, semester, marks)
-  const skills = exerciseScores(test, semester, marks, roster)
-  const breakdown = detail === 'semester' ? skills : exerciseScores(test, 'global', marks, roster)
+  const term = isTcf ? [] : groupScores(comparison, test, semester, marks)
+  const competences = isTcf ? competenceScores(comparison, test, marks) : undefined
+  const skills = exerciseScores(test, isTcf ? 'global' : semester, marks, roster)
+  const detailPeriod = isTcf ? (isTcfCompetence(detail) ? detail : 'global') : detail === 'semester' ? semester : 'global'
+  const breakdown = exerciseScores({ ...test, exercises: exercisesInDisplayOrder(test) }, detailPeriod, marks, roster)
+  const competenceById = isTcf ? new Map(test.exercises.map(item => [item.id, exerciseCompetence(item)])) : undefined
   const focus = selected.length === 1 ? selected[0] : undefined
   const format = options.format ?? 'synthesis'
   const canExport = format === 'synthesis'
@@ -93,7 +134,7 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
     setMessage('')
     try {
       const { downloadResults } = await import('./pdf')
-      await downloadResults({ data, test, semester, roster, global, term, skills, options, referenceIds: [...benchmarkIds] })
+      await downloadResults({ data, test, semester, roster, global, term, competences, skills, options, referenceIds: [...benchmarkIds] })
       setMessage('Rapport PDF exporté.')
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Le rapport PDF est indisponible.')
@@ -116,9 +157,9 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
         <option value="">Choisir un élève…</option>
         {groups.map(group => <option key={group.id} value={group.id}>{group.label}</option>)}
       </select></label>}
-      <label>Graphique du semestre<select aria-label="Graphique du semestre" value={semester} onChange={event => setSemester(event.target.value === '2' ? 2 : 1)}>
+      {!isTcf && <label>Graphique du semestre<select aria-label="Graphique du semestre" value={semester} onChange={event => setSemester(event.target.value === '2' ? 2 : 1)}>
         <option value={1}>Semestre 1</option><option value={2}>Semestre 2</option>
-      </select></label>
+      </select></label>}
     </div>
     {scope !== 'ecole' && <details className="results-import">
       <summary>Sélectionner les groupes · {selected.length}/{groups.length}</summary>
@@ -167,26 +208,37 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
         setReferenceIds(ids => ids.includes(focus.id) ? ids : [...ids, focus.id])
       }}>Comparer les élèves de cette classe</button>}
     </div>}
-    <p className="results-hint">Chaque moyenne utilise les saisies complètes du test ou du semestre affiché.</p>
+    <p className="results-hint">{isTcf ? 'Chaque moyenne de compétence utilise les élèves dont tous les points de cette compétence sont saisis.'
+      : 'Chaque moyenne utilise les saisies complètes du test ou du semestre affiché.'}</p>
     <div className="results-chart-grid">
       <BarChart title="Résultat global du test" rows={global} references={benchmarkIds} threshold={test.threshold} period="global" hasExercises={test.exercises.length > 0} />
-      <BarChart title={'Résultat du semestre ' + semester} rows={term} references={benchmarkIds} threshold={test.threshold} period={semester} hasExercises={skills.length > 0} />
+      {competences ? <CompetenceChart groups={comparison} scores={competences} references={benchmarkIds} threshold={test.threshold} />
+        : <BarChart title={'Résultat du semestre ' + semester} rows={term} references={benchmarkIds} threshold={test.threshold} period={semester} hasExercises={skills.length > 0} />}
     </div>
     {roster.length > 0 && <section className="results-breakdown">
       <div className="results-heading">
         <h3>Résultats par exercice</h3>
-        <label>Périmètre du détail<select aria-label="Périmètre du détail" value={detail} onChange={event => setDetail(event.target.value === 'semester' ? 'semester' : 'global')}>
-          <option value="global">Tout le test</option><option value="semester">Semestre {semester}</option>
+        <label>Périmètre du détail<select aria-label="Périmètre du détail" value={detail} onChange={event => {
+          const { value } = event.target
+          setDetail(value === 'semester' || isTcfCompetence(value) ? value : 'global')
+        }}>
+          <option value="global">Tout le test</option>
+          {isTcf ? TCF_COMPETENCES.map(competence =>
+            <option key={competence} value={competence}>{TCF_COMPETENCE_DETAILS[competence].label}</option>)
+            : <option value="semester">Semestre {semester}</option>}
         </select></label>
       </div>
-      {!breakdown.length ? <p>Aucun exercice attribué à ce semestre.</p> : <div className="results-table-scroll">
+      {!breakdown.length ? <p>Aucun exercice attribué à {isTcf ? 'cette compétence' : 'ce semestre'}.</p> : <div className="results-table-scroll">
         <table className="results-table results-skill-table" aria-label="Détail par exercice de la sélection">
           <thead><tr><th scope="col">Exercice</th><th scope="col">{roster.length === 1 ? 'Points' : 'Moyenne'}</th><th scope="col">Acquis</th><th scope="col">Non acquis</th><th scope="col">Sans pointage</th></tr></thead>
-          <tbody>{breakdown.map(row => <tr key={row.id}><th scope="row">{row.label}</th>
+          <tbody>{breakdown.map(row => {
+            const competence = competenceById?.get(row.id)
+            const skill = competence ? TCF_COMPETENCE_DETAILS[competence] : undefined
+            return <tr key={row.id}><th scope="row">{row.label}{isTcf && <small>{skill?.label ?? 'À classer'}</small>}</th>
             <td>{row.mean === null ? '—' : formatNumber(row.mean) + ' / ' + formatNumber(row.max)}
-              {row.mean !== null && <div className="results-track" aria-hidden="true" style={{ '--threshold': test.threshold + '%' } as CSSProperties}><span style={{ width: row.mean / row.max * 100 + '%' }} /></div>}</td>
+              {row.mean !== null && <div className="results-track" aria-hidden="true" style={{ '--threshold': test.threshold + '%', '--bar': skill?.color } as CSSProperties}><span style={{ width: row.mean / row.max * 100 + '%' }} /></div>}</td>
             <td>{row.acquired}</td><td>{row.entered - row.acquired}</td><td>{row.total - row.entered}</td>
-          </tr>)}</tbody>
+          </tr>})}</tbody>
         </table>
       </div>}
     </section>}
