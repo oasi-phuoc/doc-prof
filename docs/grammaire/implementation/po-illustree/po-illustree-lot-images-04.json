@@ -2,8 +2,8 @@
   "date": "2026-12-14",
   "lot": 4,
   "objectif": 100,
-  "imagesValidées": 84,
-  "imagesRestantes": 16,
+  "imagesValidées": 100,
+  "imagesRestantes": 0,
   "sujetsComplets": [
     "gram-po-c2-08",
     "gram-po-c2-09",
@@ -21,7 +21,15 @@
     "gram-po-c4-02",
     "gram-po-c4-03",
     "gram-po-c4-04",
-    "gram-po-c4-05"
+    "gram-po-c4-05",
+    "gram-po-d1-01",
+    "gram-po-d1-02",
+    "gram-po-d1-03",
+    "gram-po-d1-04",
+    "gram-po-d1-05",
+    "gram-po-d1-07",
+    "gram-po-d1-08",
+    "gram-po-d1-09"
   ],
   "sujets": [
     {
@@ -761,11 +769,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "1e6b4ea8997b4e212253efb40e5efb429911782bc6a83b68d07ce216b2073825"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-01-03.webp",
+          "alt": "Les deux amis échangent un volant par-dessus le filet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "69c2ce5ff469bbc35fd0529c008da3c98b97363e702ef0af75226f9b729695bf"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-01-04.webp",
+          "alt": "Ils rangent leurs raquettes dans le gymnase.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5bf9e6211358365d2682a78bb710bd8773603eb0f347dec1dfc76905e9520a13"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -786,21 +806,28 @@
         },
         {
           "ordre": 2,
-          "src": "/lib/images/grammaire/po/a1/gram-po-d1-02-02.webp",
-          "alt": "Elle accorde sa guitare.",
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-02-02-corrige.webp",
+          "alt": "La musicienne accorde sa guitare.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "d205dfd43973852d05028ccd88a99b31324f481b6989b02a38ac401a452f4247",
-          "retouche": {
-            "etat": "À modifier",
-            "motif": "La musicienne a trois bras. Elle tient le manche, tourne une mécanique et garde encore un bras devant la caisse.",
-            "modification": "Garder une main qui tourne la mécanique et l’autre près des cordes. Effacer l’avant-bras supplémentaire sous le manche."
-          }
+          "sha256": "47ae520e22b8445d8e3ffed8a5967e2b6cfe2c9d75f68a4a32859a5f306dee04"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-02-03.webp",
+          "alt": "Elle joue de la guitare devant son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0e080420113a65cb94624a824f0c405fa06b5376e71384c93a743f55203e80c4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-02-04.webp",
+          "alt": "Elle range sa guitare dans l’étui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ea6d0d8134b8ba13a75a79fc668f7d3e33b6f7715e2b52ea387240af491e8abb"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -826,11 +853,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "a26d108862ebb1cc7d890dea3df9c609f8424843401295bbee1b941cb7eda04e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-03-03.webp",
+          "alt": "Ils chaussent leurs patins sur le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "46a3704c3fa400da2077d8f65b6e1c658eaecc44aadbbe70861b6cb8fa530b2c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-03-04.webp",
+          "alt": "Ils entrent sur la glace.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "40a5f8bfa8011d1700ac61c92abe29f255e7369ccb54161f37246f2ae7bad6ad"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -856,11 +895,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "792577d193ebc94bf4205ff47cdaa434dc813117d344f9225fc72893085809b0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-04-03.webp",
+          "alt": "Un collègue déplace un cavalier sur l’échiquier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c41e5b44ddfeacd334bf37770aed6ae5ee71e7e57fa24e2ef464e7953558fc34"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-04-04.webp",
+          "alt": "Les collègues rangent les pièces.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "66ad9912d6d9d37649c30443f346a94d29ce4b74ee8f550c14bdc40d35836c80"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -886,11 +937,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "4bf7eb3706975062c0cb108078f08b91283713c0cd1a7a2859bca3d5e889d51e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-05-03.webp",
+          "alt": "Les deux amis roulent dans le parc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "20002041344e3ef4b8259197764e372cef86cf51da83e37070f61a3f2f534ce3"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-05-04.webp",
+          "alt": "Ils posent leurs vélos près d’un banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9c43d642b2070cc2eadd9e7fc5366bc84ec722f3f7855d40b8d3044ae9852d44"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -916,11 +979,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "e5953751ca4ac899faac13f1ff99ad92310cef896cad752f82f6a572504a52c3"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-07-03.webp",
+          "alt": "Les participants jouent leur scène.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a58cec321a5c444e245a6a579ad06a4010e352416ced0c0a2af49f8b2bbda507"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-07-04.webp",
+          "alt": "Le groupe applaudit les deux participants.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b940db7e38a66a2fbac861d94ed466582835189fac5c431ed65a65a4089fa359"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -946,11 +1021,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "3ff1937ccb8da092aec924ac4558b05f80e24d1aff1324dcad5042b6b5c2770c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-08-03.webp",
+          "alt": "Une amie lance une boule vers le cochonnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3ad5dbd04305e5d4037bfc6a3f50b8143e9ca02878dbcc5163a32ca2bde7418e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-08-04.webp",
+          "alt": "Les deux amies comparent la position des boules.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "09de99ba72d81b0e8598713b1d3380505b2646d29a761bd979c8d9d5d3d4c9f5"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -976,11 +1063,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "efb50a78e9bbecedb7eb69cde0e658453ca5779cadaeeabe4ca9a45b6edbc75e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-09-03.webp",
+          "alt": "Il peint sur la toile devant le chevalet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9d002143cb8b5fa00525a058fe92937314c5138fc2c24ff8f03d545bc80a3367"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-09-04.webp",
+          "alt": "Il présente sa toile terminée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3a5cd9487f725a3b7d79709691fb6a3f4f529a3e12226b6f674604a8ea39dbca"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     }
   ],
@@ -1002,6 +1101,14 @@
     "gram-po-c4-02",
     "gram-po-c4-03",
     "gram-po-c4-04",
-    "gram-po-c4-05"
+    "gram-po-c4-05",
+    "gram-po-d1-01",
+    "gram-po-d1-02",
+    "gram-po-d1-03",
+    "gram-po-d1-04",
+    "gram-po-d1-05",
+    "gram-po-d1-07",
+    "gram-po-d1-08",
+    "gram-po-d1-09"
   ]
 }

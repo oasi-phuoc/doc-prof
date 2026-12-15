@@ -48,11 +48,11 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Troisième lot terminé.** 100 nouvelles illustrations pour 25 sujets A1 sur les verbes pronominaux, les questions fermées et les questions ouvertes. [Registre du troisième lot](po-illustree-lot-images-03.json)
 
-**Quatrième lot en cours.** 84 illustrations vérifiées sur 100. Il reste 16 scènes pour compléter huit séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
+**Quatrième lot terminé.** 100 illustrations vérifiées pour 25 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
 
-**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et dix-sept séries reconstituées à partir des plans publiés portent le total accessible à 168. Parmi les 164 sujets qui restent à intégrer dans cette copie, 29 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
+**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et vingt-cinq séries reconstituées à partir des plans publiés portent le total accessible à 176. Parmi les 156 sujets qui restent à intégrer dans cette copie, 21 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
 
-**Revue des bras et des mains.** Deux scènes sont marquées « À modifier ». [Détail des retouches](audit-mains-lots-01-04.md)
+**Revue des bras et des mains.** Le plan de l’accord de guitare a été corrigé. Il reste une scène à modifier. [Détail des retouches](audit-mains-lots-01-04.md)
 
 ### [Entrer en contact](entrer-contact.md)
 
@@ -97,7 +97,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Faire une activité](activite.md#d1) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | Intégré 1/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Geste du loisir et emploi de faire de ou jouer à ou de | [Sujets réemployés](po-illustree-reemplois.json) |
+| [Faire une activité](activite.md#d1) | P2 | 10 / 0 / 0 | Illustrer et vérifier le dernier sujet | Intégré 9/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Geste du loisir et emploi de faire de ou jouer à ou de | [Sujets réemployés](po-illustree-reemplois.json) |
 | [Les pronoms toniques](activite.md#d3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Référent des pronoms toniques | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 | [Les verbes pronominaux](activite.md#d2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Étapes et actions pronominales | — |
 

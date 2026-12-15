@@ -7480,5 +7480,735 @@
         }
       ]
     }
+  ],
+  "gram-ex-d1-communication-po": [
+    {
+      "id": "gram-po-d1-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Essayer le badminton\nDeux amis se retrouvent dans un gymnase.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites qu’ils jouent au badminton et demandez quand votre partenaire joue.",
+      "answers": [
+        "Les deux amis prennent des raquettes et se placent de part et d’autre du filet. Ils échangent un volant puis rangent les raquettes.",
+        "« On joue au badminton le mercredi. Et toi, quand est-ce que tu joues ? »\n« Je joue le samedi matin. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 17,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7f9605193e9690889dc6d1ee75629c635030771918441fe48e6181b1f3a9ba6d.webp",
+          "sha256": "7f9605193e9690889dc6d1ee75629c635030771918441fe48e6181b1f3a9ba6d",
+          "alt": "Deux amis prennent des raquettes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/1e6b4ea8997b4e212253efb40e5efb429911782bc6a83b68d07ce216b2073825.webp",
+          "sha256": "1e6b4ea8997b4e212253efb40e5efb429911782bc6a83b68d07ce216b2073825",
+          "alt": "Ils se placent de part et d’autre du filet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/69c2ce5ff469bbc35fd0529c008da3c98b97363e702ef0af75226f9b729695bf.webp",
+          "sha256": "69c2ce5ff469bbc35fd0529c008da3c98b97363e702ef0af75226f9b729695bf",
+          "alt": "Les deux amis échangent un volant par-dessus le filet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/5bf9e6211358365d2682a78bb710bd8773603eb0f347dec1dfc76905e9520a13.webp",
+          "sha256": "5bf9e6211358365d2682a78bb710bd8773603eb0f347dec1dfc76905e9520a13",
+          "alt": "Ils rangent leurs raquettes dans le gymnase.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d1-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une première répétition à la guitare\nUne musicienne répète en présence d’une amie.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Présentez l’activité avec « jouer de ».",
+      "answers": [
+        "La musicienne ouvre son étui, accorde son instrument et joue devant son amie. Elle range ensuite sa guitare.",
+        "« Elle joue de la guitare. »\n« Elle joue tous les jours ? »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 18,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/24b0c428de8c9df443b1d252c461af9e01bd2c916b7052c62e022bdc7dbcbc6e.webp",
+          "sha256": "24b0c428de8c9df443b1d252c461af9e01bd2c916b7052c62e022bdc7dbcbc6e",
+          "alt": "Une musicienne ouvre son étui.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/47ae520e22b8445d8e3ffed8a5967e2b6cfe2c9d75f68a4a32859a5f306dee04.webp",
+          "sha256": "47ae520e22b8445d8e3ffed8a5967e2b6cfe2c9d75f68a4a32859a5f306dee04",
+          "alt": "La musicienne accorde sa guitare.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-02-02-corrige.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0e080420113a65cb94624a824f0c405fa06b5376e71384c93a743f55203e80c4.webp",
+          "sha256": "0e080420113a65cb94624a824f0c405fa06b5376e71384c93a743f55203e80c4",
+          "alt": "Elle joue de la guitare devant son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ea6d0d8134b8ba13a75a79fc668f7d3e33b6f7715e2b52ea387240af491e8abb.webp",
+          "sha256": "ea6d0d8134b8ba13a75a79fc668f7d3e33b6f7715e2b52ea387240af491e8abb",
+          "alt": "Elle range sa guitare dans l’étui.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d1-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Choisir une activité d’hiver\nDeux amis choisissent une activité d’hiver à la patinoire.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites qu’ils font du patin ou du patinage.",
+      "answers": [
+        "Ils regardent des skis et des patins. Ils choisissent les patins, les chaussent, puis entrent sur la glace.",
+        "« On fait du patin cet après-midi ? »\n« Oui, allons sur la glace. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/90893e94469ecf486dfe2a400f0afe09b7e83e149004cde045378f4f3589d962.webp",
+          "sha256": "90893e94469ecf486dfe2a400f0afe09b7e83e149004cde045378f4f3589d962",
+          "alt": "Deux personnes regardent des patins et des skis.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a26d108862ebb1cc7d890dea3df9c609f8424843401295bbee1b941cb7eda04e.webp",
+          "sha256": "a26d108862ebb1cc7d890dea3df9c609f8424843401295bbee1b941cb7eda04e",
+          "alt": "Elles examinent les patins.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/46a3704c3fa400da2077d8f65b6e1c658eaecc44aadbbe70861b6cb8fa530b2c.webp",
+          "sha256": "46a3704c3fa400da2077d8f65b6e1c658eaecc44aadbbe70861b6cb8fa530b2c",
+          "alt": "Ils chaussent leurs patins sur le banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/40a5f8bfa8011d1700ac61c92abe29f255e7369ccb54161f37246f2ae7bad6ad.webp",
+          "sha256": "40a5f8bfa8011d1700ac61c92abe29f255e7369ccb54161f37246f2ae7bad6ad",
+          "alt": "Ils entrent sur la glace.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d1-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une pause aux échecs\nDeux collègues se retrouvent à la pause.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites à quoi ils jouent et quand.",
+      "answers": [
+        "Ils s’installent, posent l’échiquier et jouent quelques coups. Ils rangent les pièces à la fin de la pause.",
+        "« Ils jouent aux échecs à midi. »\n« Et toi, tu joues aux échecs ? »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a7d7f629fad715866069cd7d62226f43377e367462eb616c79eb16c7989e9ead.webp",
+          "sha256": "a7d7f629fad715866069cd7d62226f43377e367462eb616c79eb16c7989e9ead",
+          "alt": "Deux collègues s’installent à une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/792577d193ebc94bf4205ff47cdaa434dc813117d344f9225fc72893085809b0.webp",
+          "sha256": "792577d193ebc94bf4205ff47cdaa434dc813117d344f9225fc72893085809b0",
+          "alt": "Ils posent le plateau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/c41e5b44ddfeacd334bf37770aed6ae5ee71e7e57fa24e2ef464e7953558fc34.webp",
+          "sha256": "c41e5b44ddfeacd334bf37770aed6ae5ee71e7e57fa24e2ef464e7953558fc34",
+          "alt": "Un collègue déplace un cavalier sur l’échiquier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/66ad9912d6d9d37649c30443f346a94d29ce4b74ee8f550c14bdc40d35836c80.webp",
+          "sha256": "66ad9912d6d9d37649c30443f346a94d29ce4b74ee8f550c14bdc40d35836c80",
+          "alt": "Les collègues rangent les pièces.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d1-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une sortie vélo le dimanche\nDeux amis ont rendez-vous pour leur sortie du dimanche.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Parlez de leur habitude avec « faire du vélo ».",
+      "answers": [
+        "Une personne gonfle un pneu et retrouve son ami. Ils font du vélo dans le parc et s’arrêtent près d’un banc.",
+        "« Nous faisons du vélo le dimanche. »\n« Vous roulez dans quel parc ? »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 21,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/318a2289b14780e6dc4f6fe3a8c19ede6929360c777e838788cb206a4eaad2fa.webp",
+          "sha256": "318a2289b14780e6dc4f6fe3a8c19ede6929360c777e838788cb206a4eaad2fa",
+          "alt": "Une personne gonfle un pneu.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4bf7eb3706975062c0cb108078f08b91283713c0cd1a7a2859bca3d5e889d51e.webp",
+          "sha256": "4bf7eb3706975062c0cb108078f08b91283713c0cd1a7a2859bca3d5e889d51e",
+          "alt": "Les deux cyclistes marchent à côté de leur vélo avant de partir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/20002041344e3ef4b8259197764e372cef86cf51da83e37070f61a3f2f534ce3.webp",
+          "sha256": "20002041344e3ef4b8259197764e372cef86cf51da83e37070f61a3f2f534ce3",
+          "alt": "Les deux amis roulent dans le parc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/9c43d642b2070cc2eadd9e7fc5366bc84ec722f3f7855d40b8d3044ae9852d44.webp",
+          "sha256": "9c43d642b2070cc2eadd9e7fc5366bc84ec722f3f7855d40b8d3044ae9852d44",
+          "alt": "Ils posent leurs vélos près d’un banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d1-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un petit groupe de théâtre\nDeux personnes découvrent un atelier de théâtre.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites qu’elles font du théâtre et présentez un participant.",
+      "answers": [
+        "L’animatrice distribue les feuilles. Les deux participants essaient un geste puis jouent leur scène. Le groupe applaudit.",
+        "« Elle s’appelle Ana et elle fait du théâtre. »\n« C’est sa première séance. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 23,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/95305fe0cd447ebd9cbb2d58b7d09ff04fea46e9ab58d771addac45f821d9aad.webp",
+          "sha256": "95305fe0cd447ebd9cbb2d58b7d09ff04fea46e9ab58d771addac45f821d9aad",
+          "alt": "Une animatrice distribue des feuilles.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/e5953751ca4ac899faac13f1ff99ad92310cef896cad752f82f6a572504a52c3.webp",
+          "sha256": "e5953751ca4ac899faac13f1ff99ad92310cef896cad752f82f6a572504a52c3",
+          "alt": "Deux participants essaient un geste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a58cec321a5c444e245a6a579ad06a4010e352416ced0c0a2af49f8b2bbda507.webp",
+          "sha256": "a58cec321a5c444e245a6a579ad06a4010e352416ced0c0a2af49f8b2bbda507",
+          "alt": "Les participants jouent leur scène.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b940db7e38a66a2fbac861d94ed466582835189fac5c431ed65a65a4089fa359.webp",
+          "sha256": "b940db7e38a66a2fbac861d94ed466582835189fac5c431ed65a65a4089fa359",
+          "alt": "Le groupe applaudit les deux participants.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d1-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer une partie de pétanque\nDeux amies préparent une partie au parc.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites qu’elles jouent à la pétanque et décrivez le lieu.",
+      "answers": [
+        "Elles arrivent avec leurs boules. Une amie place le cochonnet, l’autre lance sa boule. Elles regardent où elle s’est arrêtée.",
+        "« Elles jouent à la pétanque dans le parc, à côté d’un banc. »\n« À qui le tour ? »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 24,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/65df8d95a3075b627b2caefb9bfca7aa5041ea1f493da579ffa81820fc86c3b0.webp",
+          "sha256": "65df8d95a3075b627b2caefb9bfca7aa5041ea1f493da579ffa81820fc86c3b0",
+          "alt": "Deux amies arrivent avec des boules.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3ff1937ccb8da092aec924ac4558b05f80e24d1aff1324dcad5042b6b5c2770c.webp",
+          "sha256": "3ff1937ccb8da092aec924ac4558b05f80e24d1aff1324dcad5042b6b5c2770c",
+          "alt": "L’aînée s’accroupit pour placer le cochonnet rouge.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/3ad5dbd04305e5d4037bfc6a3f50b8143e9ca02878dbcc5163a32ca2bde7418e.webp",
+          "sha256": "3ad5dbd04305e5d4037bfc6a3f50b8143e9ca02878dbcc5163a32ca2bde7418e",
+          "alt": "Une amie lance une boule vers le cochonnet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/09de99ba72d81b0e8598713b1d3380505b2646d29a761bd979c8d9d5d3d4c9f5.webp",
+          "sha256": "09de99ba72d81b0e8598713b1d3380505b2646d29a761bd979c8d9d5d3d4c9f5",
+          "alt": "Les deux amies comparent la position des boules.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d1-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une initiation à la peinture\nUn adulte participe à un atelier de peinture.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quel loisir il pratique et posez une question à votre partenaire.",
+      "answers": [
+        "Il choisit ses pinceaux, prépare ses couleurs et peint sur un chevalet. À la fin, il montre sa toile.",
+        "« Il fait de la peinture. Et toi, qu’est-ce que tu fais le week-end ? »\n« Je fais de la photo. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de ou jouer à/de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 25,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/3ca15293d5ebfb6056c4cc109fa701bdf60d3e58ed5339b96d04c04784ff13a0.webp",
+          "sha256": "3ca15293d5ebfb6056c4cc109fa701bdf60d3e58ed5339b96d04c04784ff13a0",
+          "alt": "Il choisit des pinceaux dans l’atelier de peinture.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/efb50a78e9bbecedb7eb69cde0e658453ca5779cadaeeabe4ca9a45b6edbc75e.webp",
+          "sha256": "efb50a78e9bbecedb7eb69cde0e658453ca5779cadaeeabe4ca9a45b6edbc75e",
+          "alt": "Il prépare ses couleurs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/9d002143cb8b5fa00525a058fe92937314c5138fc2c24ff8f03d545bc80a3367.webp",
+          "sha256": "9d002143cb8b5fa00525a058fe92937314c5138fc2c24ff8f03d545bc80a3367",
+          "alt": "Il peint sur la toile devant le chevalet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3a5cd9487f725a3b7d79709691fb6a3f4f529a3e12226b6f674604a8ea39dbca.webp",
+          "sha256": "3a5cd9487f725a3b7d79709691fb6a3f4f529a3e12226b6f674604a8ea39dbca",
+          "alt": "Il présente sa toile terminée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
