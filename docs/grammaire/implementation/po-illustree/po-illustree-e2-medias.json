@@ -168,6 +168,90 @@
           "sha256": "90de736cf4c07095fdf09dc7656a35a6541cdeacdcf2a48557051b0540906c1d"
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-05",
+      "niveau": "A1",
+      "titre": "La livraison à midi",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-05-01.webp",
+          "alt": "L’employé regarde l’horloge de l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f2cc397658c6b43a761e95f6cd96836b9ab18d05d34b47c63b62890572a68c66"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-05-02.webp",
+          "alt": "Il répond au téléphone près de la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "06da84a6c24210c0c0df79d8f40de15780d36e22733e47cff9fa34b7ff46a6fa"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-05-03.webp",
+          "alt": "Il ouvre la porte à la livreuse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ce765b127b2271169c813d20008bf0a0b4fb7e5892df4476a75dd28ab17086e7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-05-04.webp",
+          "alt": "La livreuse pose le carton sur la table à midi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ada2f82fc000f2d0a057a92b83bbf8d599fc1645f2ebc596cc2fcf86ef4c4a09"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-06",
+      "niveau": "A1",
+      "titre": "Le cours du soir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-06-01.webp",
+          "alt": "L’employée travaille dans son bureau pendant la journée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "194d7760c077fa4ffde8d546c5a14e8613f62f3aefca0f8abe1a1ed95b61850b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-06-02.webp",
+          "alt": "Elle ferme la porte du bureau en quittant le travail.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2444b2250de9e70f6ad7b36095264f200811105e8e28f4b6a20c187fac6c3c5e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-06-03.webp",
+          "alt": "Elle arrive au centre de formation à la nuit tombée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "81810263d61d2592a57b0befa058a2943449175d1175a5fda12f7afc28947225"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-06-04.webp",
+          "alt": "Elle s’assoit en salle pour le cours du soir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "34f0e144dfcf839a81b080e782b87241985e3bda099ba903b94343bb8de925fd"
+        }
+      ]
     }
   ]
 }

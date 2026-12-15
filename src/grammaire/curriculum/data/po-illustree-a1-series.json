@@ -10490,6 +10490,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La livraison à midi\nUn employé attend une livraison à l’accueil.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites à quel moment la livraison arrive.",
+      "answers": [
+        "Il regarde l’horloge. Il répond au téléphone de l’accueil. Il ouvre la porte au livreur. Le carton arrive sur la table à midi.",
+        "— À quel moment arrive la livraison ?\n— Elle arrive à midi."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 21,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f2cc397658c6b43a761e95f6cd96836b9ab18d05d34b47c63b62890572a68c66.webp",
+          "sha256": "f2cc397658c6b43a761e95f6cd96836b9ab18d05d34b47c63b62890572a68c66",
+          "alt": "L’employé regarde l’horloge de l’accueil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/06da84a6c24210c0c0df79d8f40de15780d36e22733e47cff9fa34b7ff46a6fa.webp",
+          "sha256": "06da84a6c24210c0c0df79d8f40de15780d36e22733e47cff9fa34b7ff46a6fa",
+          "alt": "Il répond au téléphone près de la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/ce765b127b2271169c813d20008bf0a0b4fb7e5892df4476a75dd28ab17086e7.webp",
+          "sha256": "ce765b127b2271169c813d20008bf0a0b4fb7e5892df4476a75dd28ab17086e7",
+          "alt": "Il ouvre la porte à la livreuse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ada2f82fc000f2d0a057a92b83bbf8d599fc1645f2ebc596cc2fcf86ef4c4a09.webp",
+          "sha256": "ada2f82fc000f2d0a057a92b83bbf8d599fc1645f2ebc596cc2fcf86ef4c4a09",
+          "alt": "La livreuse pose le carton sur la table à midi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le cours du soir\nUne employée va suivre un cours après le travail.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Distinguez le moment du cours et celui du travail.",
+      "answers": [
+        "Elle travaille pendant la journée. Elle ferme son bureau. Elle arrive au centre quand il fait nuit. Elle s’assoit pour le cours du soir.",
+        "— Quand travaillez-vous ?\n— Pendant la journée. Je vais au cours le soir."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 22,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/194d7760c077fa4ffde8d546c5a14e8613f62f3aefca0f8abe1a1ed95b61850b.webp",
+          "sha256": "194d7760c077fa4ffde8d546c5a14e8613f62f3aefca0f8abe1a1ed95b61850b",
+          "alt": "L’employée travaille dans son bureau pendant la journée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/2444b2250de9e70f6ad7b36095264f200811105e8e28f4b6a20c187fac6c3c5e.webp",
+          "sha256": "2444b2250de9e70f6ad7b36095264f200811105e8e28f4b6a20c187fac6c3c5e",
+          "alt": "Elle ferme la porte du bureau en quittant le travail.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/81810263d61d2592a57b0befa058a2943449175d1175a5fda12f7afc28947225.webp",
+          "sha256": "81810263d61d2592a57b0befa058a2943449175d1175a5fda12f7afc28947225",
+          "alt": "Elle arrive au centre de formation à la nuit tombée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/34f0e144dfcf839a81b080e782b87241985e3bda099ba903b94343bb8de925fd.webp",
+          "sha256": "34f0e144dfcf839a81b080e782b87241985e3bda099ba903b94343bb8de925fd",
+          "alt": "Elle s’assoit en salle pour le cours du soir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
