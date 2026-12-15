@@ -1,4 +1,4 @@
-import { pickSymmetryTemplate } from '@/tcm-cfr/symetrie'
+import { isometryItems } from './isometry'
 import { fmt } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { CoordPath, MathItem } from './types'
@@ -64,19 +64,6 @@ export function geometryImageChoices(type: string): MathItem[] {
   return []
 }
 
-function generateTranslation(rng: Rng): MathItem {
-  const dx = int(rng, 4, 6) * (rng() < 0.5 ? -1 : 1)
-  const dy = pick(rng, [-2, -1, 1, 2])
-  const startX = dx > 0 ? -5 : 2
-  const startY = int(rng, -2, 0)
-  const points = [
-    { x: startX, y: startY },
-    { x: startX + int(rng, 2, 3), y: startY },
-    { x: startX + int(rng, 0, 1), y: startY + int(rng, 2, 3) },
-  ]
-  return buildTranslationConstruction(points, dx, dy)
-}
-
 export function buildTranslationConstruction(points: { x: number; y: number }[], dx: number, dy: number): MathItem {
   const image = points.map(({ x, y }) => ({ x: x + dx, y: y + dy }))
   const paths: CoordPath[] = [
@@ -107,6 +94,8 @@ export function buildTranslationConstruction(points: { x: number; y: number }[],
 }
 
 export function tryGenerateGeometryPractice(typeId: string, rng: Rng, count: number): MathItem[] | null {
+  const isometry = isometryItems(typeId, count, rng)
+  if (isometry) return isometry.items
   if (typeId === 'figures-angles') {
     const angles = shuffle(rng, [...ANGLES])
     return Array.from({ length: count }, (_, i) => {
@@ -125,9 +114,6 @@ export function tryGenerateGeometryPractice(typeId: string, rng: Rng, count: num
       }
     })
   }
-  if (typeId === 'transformations-translation') {
-    return Array.from({ length: count }, () => generateTranslation(rng))
-  }
   if (typeId === 'mesures-segments') {
     const segments = generateRulerSegments(rng)
     const lengths = segments.map(({ mm }) => mm)
@@ -138,33 +124,6 @@ export function tryGenerateGeometryPractice(typeId: string, rng: Rng, count: num
       options: RULER_QUESTIONS,
       answer: `${letter(Math.max(...lengths))} ; ${letter(Math.min(...lengths))}`,
     }]
-  }
-  if (typeId === 'transformations-symetrie-quadrillage') {
-    return Array.from({ length: count }, () => {
-      const figure = pickSymmetryTemplate(rng)
-      return { layout: 'symmetry-grid', symmetryFigure: figure, answer: 'Silhouette réfléchie par rapport à l’axe.' }
-    })
-  }
-  if (typeId === 'figures-reproduire' || typeId === 'figures-agrandir') {
-    const scale = typeId === 'figures-agrandir' ? 2 : 1
-    return Array.from({ length: count }, () => ({
-      layout: 'symmetry-grid',
-      symmetryFigure: pickSymmetryTemplate(rng),
-      cscTask: { kind: 'copy', scale },
-      answer: scale === 2 ? 'Silhouette agrandie au double.' : 'Silhouette reproduite à l’identique.',
-    }))
-  }
-  if (typeId === 'transformations-quart-tour') {
-    return Array.from({ length: count }, () => {
-      const clockwise = rng() < 0.5
-      return {
-        layout: 'symmetry-grid',
-        symmetryFigure: pickSymmetryTemplate(rng),
-        gridRotation: clockwise ? 'clockwise' : 'counterclockwise',
-        prompt: clockwise ? 'Tournez de 90° dans le sens des aiguilles d’une montre.' : 'Tournez de 90° dans le sens inverse des aiguilles d’une montre.',
-        answer: clockwise ? 'Silhouette tournée de 90° dans le sens horaire.' : 'Silhouette tournée de 90° dans le sens antihoraire.',
-      }
-    })
   }
   return null
 }

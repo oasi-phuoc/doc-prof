@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { sameWorksheetData } from '@/math/worksheet-build-cache'
 import { SoundMemoView } from './item-view/sound-memo'
+import { IsometryBlock } from './item-view/isometry'
 import { renderActivityPrompt, renderMathInstruction } from '@/components/sheet-copy'
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
 import { AliciaVocaView } from './item-view/alicia-voca'
@@ -603,7 +604,9 @@ export const ItemView = memo(function ItemView({
         {item.layout === 'logique' && (seriesNumber===undefined ? <LogiqueBlock item={item} mode={mode} /> : <ExerciseFrame title={numberedSeries ? String(seriesNumber) : `Série ${seriesNumber}`} className="csc-logic-series"><LogiqueBlock item={item} mode={mode}/></ExerciseFrame>)}
         {item.societeSupport && <SocieteSupportView support={item.societeSupport} mode={mode} />}
         {item.layout === 'audio-dictation' && <AudioDictationBlock item={item} mode={mode} />}
-        {item.layout === 'symmetry-grid' && <SymmetryGridBlock item={item} mode={mode} />}
+        {item.layout === 'symmetry-grid' && (item.isometry
+          ? <IsometryBlock practice={item.isometry} showAnswer={mode === 'answers'} />
+          : <SymmetryGridBlock item={item} mode={mode} />)}
         {item.layout === 'segment-measure' && <SegmentMeasureBlock item={item} mode={mode} />}
         {item.layout === 'metro-map' && <MetroMapBlock item={item} mode={mode} />}
         {item.menuPrices && <MenuPriceTable prices={item.menuPrices} />}

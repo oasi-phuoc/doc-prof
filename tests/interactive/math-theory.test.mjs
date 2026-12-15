@@ -388,6 +388,7 @@ try {
 
   await test('every geometry topic has a diagram-based workshop with reproducible questions and answers', async () => {
     const { geometryPractice } = await server.ssrLoadModule('/src/math/geometry-curriculum-practice.ts')
+    const { isometryDrawing } = await server.ssrLoadModule('/src/math/isometry.ts')
     const { isPythagorasPractice, pythagorasAnswer } = await server.ssrLoadModule('/src/math/pythagoras.ts')
     const { pythagorasDrawing } = await server.ssrLoadModule('/src/math/pythagoras-drawings.ts')
     const exercises = new Set(Object.values(geometryPractice))
@@ -399,7 +400,13 @@ try {
       assert.deepEqual(build(41), build(41), topic)
       const signatures = new Set()
       for (let seed = 1; seed <= 16; seed++) {
-        const { measurementWorkshop: workshop, worksheetPractice, answer } = build(seed)
+        const { isometry, measurementWorkshop: workshop, worksheetPractice, answer } = build(seed)
+        if (isometry) {
+          const drawing = isometryDrawing(isometry)
+          assert(drawing.original.length && drawing.solution.length)
+          signatures.add(isometry.modelId)
+          continue
+        }
         const pythagoras = worksheetPractice?.pythagoras
         if (pythagoras) {
           const diagram = pythagorasDrawing(pythagoras)
@@ -417,6 +424,67 @@ try {
         signatures.add(JSON.stringify(workshop))
       }
       assert(signatures.size > 1, topic)
+    }
+  })
+
+  await test('Isométrie shares selected figures, keeps each transformation exact and hides student solutions', async () => {
+    const { topicsForDomain, exerciseTypeById } = await server.ssrLoadModule('/src/math/catalog.ts')
+    const { isometryDrawing, isometryFigures, isometryVariants, projectGridPoint } = await server.ssrLoadModule('/src/math/isometry.ts')
+    const { IsometryBlock } = await server.ssrLoadModule('/src/components/item-view/isometry.tsx')
+    const { createElement } = await import('react')
+    const { renderToStaticMarkup } = await import('react-dom/server')
+    const topics = topicsForDomain('géométrie')
+    const position = topics.findIndex(({ id }) => id === 'reperage')
+    assert.deepEqual(topics.slice(position + 1, position + 3).map(({ label }) => label), ['Isométrie', 'Vues solides'])
+    assert.equal(topics.at(-1).label, 'Pythagore')
+    assert(!topics.some(({ label }) => label === 'Heures et durées'))
+    assert.equal(new Set(isometryFigures.map(({ id }) => id)).size, isometryFigures.length)
+    assert(isometryFigures.length > 50)
+    const types = ['figures-reproduire', 'figures-agrandir', 'transformations-reduire', 'transformations-translation',
+      'transformations-quart-tour', 'transformations-symetrie-quadrillage', 'transformations-demi-tour-quadrillage']
+    for (const exerciseType of types) {
+      assert.equal(exerciseTypeById[exerciseType].topic, 'transformations')
+      for (const variant of Object.keys(isometryVariants(exerciseType))) {
+        const config = { ...defaultPage('géométrie'), topic: 'transformations', exerciseType, count: 2, columns: 1,
+          geometryWorkshopVariant: variant }
+        const worksheet = buildWorksheets([config], 41)
+        const items = worksheet.flatMap(({ items }) => items)
+        assert.equal(new Set(items.map(({ isometry }) => isometry.modelId)).size, 2)
+        for (const { id: modelId } of isometryFigures) {
+          const practice = { ...items[0].isometry, modelId }
+          for (const reverse of practice.operation === 'rotate' ? [false, true] : [false]) {
+            const { panels, original, solution, starter } = isometryDrawing({ ...practice, reverse })
+            const ratio = practice.operation === 'enlarge' ? 2 : practice.operation === 'reduce' ? .5 : 1
+            assert.equal(Boolean(starter), variant === 'amorce')
+            for (const [paths, panel] of [[original, panels[0]], [solution, panels.at(-1)]]) {
+              const points = [[0, 0], [panel.columns, 0], [panel.columns, panel.rows], [0, panel.rows]]
+                .map(point => projectGridPoint(panel, point))
+              const [u, v] = panel.basis
+              const det = u[0] * v[1] - u[1] * v[0]
+              for (const [x, y] of paths.flatMap(path => path.points)) {
+                const a = x - points[0][0]
+                const b = y - points[0][1]
+                const column = (a * v[1] - b * v[0]) / det
+                const row = (b * u[0] - a * u[1]) / det
+                assert(column >= -1e-6 && column <= panel.columns + 1e-6, `${exerciseType}/${variant}/${modelId} column ${column}`)
+                assert(row >= -1e-6 && row <= panel.rows + 1e-6, `${exerciseType}/${variant}/${modelId} row ${row}`)
+              }
+            }
+            for (const [index, { points }] of original.entries()) {
+              const distance = ([x, y], [a, b]) => Math.hypot(x - a, y - b)
+              const [a, b] = points
+              const [c, d] = solution[index].points
+              assert(Math.abs(distance(a, b) * ratio - distance(c, d)) < 1e-6)
+            }
+          }
+        }
+        const practice = items[0].isometry
+        const student = renderToStaticMarkup(createElement(IsometryBlock, { practice, showAnswer: false }))
+        const correction = renderToStaticMarkup(createElement(IsometryBlock, { practice, showAnswer: true }))
+        assert.doesNotMatch(student, /data-isometry-tracing="answer"/)
+        assert.equal(Boolean(student.includes('data-isometry-starter')), variant === 'amorce')
+        assert.match(correction, /data-isometry-tracing="answer"/)
+      }
     }
   })
 

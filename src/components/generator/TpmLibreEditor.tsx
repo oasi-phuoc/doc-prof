@@ -1,3 +1,4 @@
+import { isometryFigures, isometryItems } from '@/math/isometry'
 import { DECIMAL_PLACE_VALUE, FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
@@ -679,6 +680,14 @@ export function TpmLibreEditor({
       return
     }
     const seed = randomSeed()
+    const practice = items[index]?.isometry
+    if (practice) {
+      const used = new Set(items.map(item => item.isometry?.modelId))
+      const next = isometryItems(exerciseType, items.length + 1, createRng(seed), practice.variant)
+        ?.items.find(item => !used.has(item.isometry?.modelId))
+      if (next) patch(index, { ...next, points: items[index]?.points })
+      return
+    }
     if (isGroupedProblem(exerciseType)) {
       const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile', undefined, problemDecimalPlaces, problemBounds)
       if (next) patch(index, { ...next, points: items[index]?.points })
@@ -2675,6 +2684,24 @@ function renderFields(
           <CorrigeBox value={item.answer ?? ''} ariaLabel={`Corrigé ${index + 1}`} />
         </Field>
       </div>
+    )
+  }
+
+  if (item.isometry) {
+    const practice = item.isometry
+    return (
+      <>
+        <Field label="Figure">
+          <LineSelect value={practice.modelId} ariaLabel={`Figure ${index + 1}`}
+            options={isometryFigures.map(({ id, label }) => ({ value: id, label }))}
+            onChange={modelId => patch(index, { ...item, isometry: { ...practice, modelId } })} />
+        </Field>
+        {practice.operation === 'rotate' && <Field label="Sens du quart de tour">
+          <LineSelect value={practice.reverse ? 'antihoraire' : 'horaire'} ariaLabel="Sens du quart de tour"
+            options={[{ value: 'horaire', label: 'Horaire' }, { value: 'antihoraire', label: 'Antihoraire' }]}
+            onChange={value => patch(index, { ...item, isometry: { ...practice, reverse: value === 'antihoraire' } })} />
+        </Field>}
+      </>
     )
   }
 

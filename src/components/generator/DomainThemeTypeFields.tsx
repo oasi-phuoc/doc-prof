@@ -1,3 +1,4 @@
+import { isometryVariants } from '@/math/isometry'
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { NumberEntry } from '@/components/generator/NumberEntry'
@@ -233,7 +234,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const compareOperations = comparisonOperations(activeBlock.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(activeBlock.exerciseType)
-  const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType]
+  const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType] ?? isometryVariants(activeBlock.exerciseType)
   const shapeCounts = shapeSearchCounts(activeBlock.geometryWorkshopFigureCount,
     activeBlock.geometryWorkshopCorrectCount, activeBlock.geometryWorkshopDecoyCount)
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
@@ -585,7 +586,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {workshopVariants && (
-                <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant ?? Object.keys(workshopVariants)[0]}
+                <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant && Object.hasOwn(workshopVariants, activeBlock.geometryWorkshopVariant)
+                  ? activeBlock.geometryWorkshopVariant : Object.keys(workshopVariants)[0]}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value })}>
                   {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>

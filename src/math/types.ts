@@ -758,6 +758,7 @@ export type MathItem = {
   /** Playlist audio (dictée de nombres / multiplications) — téléchargeable. */
   audioParts?: string[]
   /** Figure de symétrie axiale (TCM CFR). */
+  isometry?: import('./isometry').IsometryPractice
   symmetryFigure?: {
     id: string
     cols: number

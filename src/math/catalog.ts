@@ -104,6 +104,7 @@ import { ALICIA_VOCA_TOPIC, ALICIA_VOCA_TYPE } from '@/alicia/voca'
 const legacyAlgebraGlossaryTopic: Topic = { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' }
 const legacyGeometryGlossaryTopic: Topic = { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' }
 const legacyPrioritiesTopic: Topic = { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' }
+const legacyTimeMeasurementTopic: Topic = { id: TIME_MEASUREMENT_TOPIC, label: 'Heures et durées', domain: 'géométrie' }
 
 export const topics: Topic[] = [
   ALICIA_VOCA_TOPIC,
@@ -135,15 +136,14 @@ export const topics: Topic[] = [
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
   { id: MEASUREMENT_TOPIC, label: 'Grandeurs et mesures', domain: 'géométrie' },
   { id: 'reperage', label: 'Repérage dans le plan', domain: 'géométrie' },
-  { id: TIME_MEASUREMENT_TOPIC, label: 'Heures et durées', domain: 'géométrie' },
-  { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
-  { id: PYTHAGORAS_TOPIC, label: 'Triangles rectangles et théorème de Pythagore', domain: 'géométrie' },
+  { id: 'transformations', label: 'Isométrie', domain: 'géométrie' },
   { id: 'vues-solides', label: 'Vues solides', domain: 'géométrie' },
+  { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
   { id: 'conversions', label: 'Conversions d’unités', domain: 'géométrie' },
   { id: 'perimetres', label: 'Périmètres', domain: 'géométrie' },
   { id: 'aires', label: 'Aires', domain: 'géométrie' },
   { id: 'volumes', label: 'Volumes', domain: 'géométrie' },
-  { id: 'transformations', label: 'Transformations géométriques', domain: 'géométrie' },
+  { id: PYTHAGORAS_TOPIC, label: 'Pythagore', domain: 'géométrie' },
   ...ALPHABETISATION_TOPICS,
   { id: 'soutien-voyelles', label: 'Voyelles', domain: 'soutien-fr' },
   { id: 'soutien-consonnes-i', label: 'Consonnes I', domain: 'soutien-fr' },
@@ -173,7 +173,7 @@ export const topics: Topic[] = [
 ]
 
 export const topicById = Object.fromEntries(
-  [...topics, legacyAlgebraGlossaryTopic, legacyGeometryGlossaryTopic].map((topic) => [topic.id, topic]),
+  [...topics, legacyAlgebraGlossaryTopic, legacyGeometryGlossaryTopic, legacyTimeMeasurementTopic].map((topic) => [topic.id, topic]),
 ) as Record<string, Topic>
 export const algebraTopics = topics.filter((topic) => topic.domain === 'algèbre')
 export const geometryTopics = topics.filter((topic) => topic.domain === 'géométrie')
@@ -204,6 +204,9 @@ export const tpmTopics = [
 /** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
 export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
   if (isTpfFamilyDomain(domain)) return tcfTopics
+  if ((domain === 'géométrie' || domain === 'tpm') && currentType && exerciseTypeById[currentType]?.topic === TIME_MEASUREMENT_TOPIC) {
+    return [...(domain === 'tpm' ? tpmTopics : geometryTopics), legacyTimeMeasurementTopic]
+  }
   if (domain === 'tpm') return currentType && exerciseTypeById[currentType]?.topic === PRIORITIES_TOPIC
     ? [...tpmTopics, legacyPrioritiesTopic] : tpmTopics
   if (domain === 'français') return algebraTopics
@@ -1165,6 +1168,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('transformations-symetrie-quadrillage', 'transformations', 'Compléter une silhouette par symétrie', 'Tracer le reflet d’une silhouette sur un quadrillage.', 'Dessinez le reflet de la silhouette de l’autre côté de l’axe.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-translation', 'transformations', 'Construire l’image par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('transformations-demi-tour-quadrillage', 'transformations', 'Faire pivoter une figure d’un demi-tour', 'Construire le symétrique d’un modèle par rapport à un point.', 'Faites tourner la figure d’un demi-tour autour du point O.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux et tracer un trajet sur un plan quadrillé.', REAL_MAP_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(TOWN_MAP, 'reperage', 'Plan de la vallée', 'Trouvez les lieux, utilisez les points cardinaux et comparez les trajets sur un plan illustré.', 'Observez le plan et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   geometryWorkshopType(GRID_TRAILS, 'reperage', 'Parcours avec des flèches', 'Suivre un trajet sur un quadrillage ou retrouver le départ sur un damier.', 1, 12),
@@ -1309,7 +1313,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...TCM_CFR_EXERCISE_TYPES,
 ]
 
-for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics]) {
+for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics, legacyTimeMeasurementTopic]) {
   const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
   const bank = mathGlossaryBank(id)
   if (!bank) continue

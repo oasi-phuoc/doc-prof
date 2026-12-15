@@ -156,6 +156,7 @@ import { arithmeticVariantExerciseType, COLUMN_DIVIDEND_GRID_DIGITS, COLUMN_DIVI
   resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, shuffle } from './rng'
+import { isometryItems } from './isometry'
 import type {
   AlgebraGiven,
   ExerciseBlock,
@@ -588,6 +589,8 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
     config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty, values, config.decimalLineKnownCount)
   if (numbers) return { title: fallbackTitle, ...numbers }
+  const isometry = isometryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant)
+  if (isometry) return { title: fallbackTitle, ...isometry }
   const searchCounts = config.exerciseType === CIRCLE_SHAPE_WORKSHOP
     ? shapeSearchCounts(config.geometryWorkshopFigureCount, config.geometryWorkshopCorrectCount, config.geometryWorkshopDecoyCount) : undefined
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant,
