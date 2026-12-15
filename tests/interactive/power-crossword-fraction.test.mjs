@@ -13,7 +13,7 @@ test('les séries de nombres croisés, les gabarits de puissances et les calculs
     const topics = topicsForDomain('algèbre').map(topic => topic.id)
     assert.deepEqual(topics.slice(topics.indexOf(NUMBER_CROSSWORDS_TOPIC), topics.indexOf(NUMBER_CROSSWORDS_TOPIC) + 3),
       [NUMBER_CROSSWORDS_TOPIC, 'puissances', 'racines'])
-    assert(!topics.includes('priorites-operatoires'))
+    assert(topics.includes('priorites-operatoires'))
     assert(topicsForDomain('algèbre', 'puissances-priorite').some(topic => topic.id === 'priorites-operatoires'))
     assert(typesForTopic('racines').some(type => type.id === 'puissances-racine'))
     assert(!typesForTopic('puissances').some(type => type.id === 'puissances-racine'))

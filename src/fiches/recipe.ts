@@ -124,12 +124,15 @@ export function migrateTpmToken(value: string): string {
 
 function migrateArithmeticSettings<T extends import('@/math/types').ExerciseBlock>(block: T): T {
   const migrated = normalizeLegacyOperationTable(normalizeLegacyArithmeticVariant(normalizeLegacyMentalBlock(normalizeLegacyPyramidBlock(block))))
-  if (migrated.exerciseType === POWER_SQUARES && migrated.numeracyVariant === 'racine') {
+  if (migrated.exerciseType === 'racines-carres-images' || (migrated.exerciseType === POWER_SQUARES && migrated.numeracyVariant === 'racine')) {
     return { ...migrated, topic: ROOTS_TOPIC, exerciseType: ROOT_SQUARES, numeracyVariant: undefined }
   }
   if (migrated.exerciseType === 'puissances-racine' || migrated.exerciseType === POWER_ROOT_BOUNDS) return { ...migrated, topic: ROOTS_TOPIC }
   if (migrated.exerciseType === PRIORITIES_EXERCISE || migrated.exerciseType === PRIORITIES_THEORY) {
     return { ...migrated, topic: PRIORITIES_TOPIC }
+  }
+  if (migrated.exerciseType === 'equations-systeme-add') {
+    return { ...migrated, exerciseType: 'equations-systeme', numeracyVariant: 'combinaison' }
   }
   if (migrated.exerciseType === LEGACY_COMPARISON_HUNDREDS_BOUNDS) {
     return { ...migrated, exerciseType: COMPARISON_BOUNDS, numeracyVariant: 'encadrer-100' }

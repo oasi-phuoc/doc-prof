@@ -88,6 +88,11 @@ import { tpfPlacementTask } from '@/tcf/tpf-placement'
  * Tirage maths purs → `./generate-items` ; colonnes → `./column-arith`.
  */
 import { tryGenerateAlgebraBatch } from './algebra'
+import { tryGenerateRootPractice } from './root-practice'
+import { tryGeneratePriorityPractice } from './priority-practice'
+import { tryGenerateAlgebraWorksheet } from './algebra-worksheet'
+import { tryGenerateProportionWorksheet } from './proportion-worksheet'
+import { tryGenerateEquationWorksheet } from './equation-worksheet'
 import { exerciseTypeById, topicById } from './catalog'
 import { normalizeSavedRelativeItem } from './relative-practice'
 import { noWorksheetValues, numberRangeFrom } from './difficulty'
@@ -515,6 +520,16 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       bankQuestionCap: libre ? undefined : phrase.bankQuestionCap,
     }
   }
+  const roots = tryGenerateRootPractice(config.exerciseType, config.count, rng, config.numeracyVariant)
+  if (roots) return { title: fallbackTitle, ...roots }
+  const priorities = tryGeneratePriorityPractice(config.exerciseType, config.count, rng, Boolean(config.numberLibre), config.numeracyVariant)
+  if (priorities) return { title: fallbackTitle, ...priorities }
+  const proportions = tryGenerateProportionWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant, config.numberLibre)
+  if (proportions) return { title: fallbackTitle, items: proportions, instruction: type?.instruction ?? '' }
+  const equations = tryGenerateEquationWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
+  if (equations) return { title: fallbackTitle, items: equations, instruction: type?.instruction ?? '' }
+  const algebraWorksheet = tryGenerateAlgebraWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
+  if (algebraWorksheet) return { title: fallbackTitle, ...algebraWorksheet, instruction: algebraWorksheet.instruction ?? type?.instruction ?? 'Calculez.' }
   const algebra = tryGenerateAlgebraBatch(config.exerciseType, config.count, rng, difficulty, range)
   if (algebra) {
     return {

@@ -12,6 +12,11 @@ import { PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
 import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOTS_TOPIC } from './power-practice'
 import { NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
+import { rootPracticeTypes } from './root-practice'
+import { priorityPracticeTypes } from './priority-practice'
+import { algebraWorksheetTypes } from './algebra-worksheet'
+import { proportionWorksheetTypes } from './proportion-worksheet'
+import { equationWorksheetTypes } from './equation-worksheet'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -121,6 +126,7 @@ export const topics: Topic[] = [
   { id: NUMBER_CROSSWORDS_TOPIC, label: 'Nombres croisés', domain: 'algèbre' },
   { id: 'puissances', label: 'Puissances', domain: 'algèbre' },
   { id: ROOTS_TOPIC, label: 'Racines', domain: 'algèbre' },
+  { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' },
   { id: OPERATION_PROPERTIES_TOPIC, label: 'Propriétés des opérations', domain: 'algèbre' },
   { id: 'expressions', label: 'Expressions algébriques', domain: 'algèbre' },
   { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
@@ -202,7 +208,6 @@ export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
     ? [...tpmTopics, legacyPrioritiesTopic] : tpmTopics
   if (domain === 'français') return algebraTopics
   if (domain === 'algèbre' && currentType === LEGACY_ALGEBRA_GLOSSARY) return [...algebraTopics, legacyAlgebraGlossaryTopic]
-  if (domain === 'algèbre' && currentType && exerciseTypeById[currentType]?.topic === PRIORITIES_TOPIC) return [...algebraTopics, legacyPrioritiesTopic]
   if (domain === 'géométrie' && currentType === LEGACY_GEOMETRY_GLOSSARY) return [...geometryTopics, legacyGeometryGlossaryTopic]
   const topicDomain = domain === LOGISTIQUE_EVALUATION_DOMAIN
     ? logistiqueTypeForDomain(currentType ?? '', domain)?.domain ?? 'logistique-afp'
@@ -271,6 +276,7 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 })
 
 const archivedMathPractices = [
+  t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
   ...reperagePracticeTypes.filter(({ id }) => id === reperageExercises.positiveAxes),
   ...measurementSkills.filter(({ id }) => id === READ_MASS_SCALE || id === READ_CAPACITY_SCALE),
   ...measurementPractices.filter(({ id }) => id === measurementTypes.liquid),
@@ -895,6 +901,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('proportion-de', 'proportionnalite', 'Pourcentage d’un nombre', 'Calculer 20 % de 80.', 'Calculez.', 'ligne'),
   t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne'),
   t('proportion-problemes', 'proportionnalite', 'Problèmes', 'Situations de proportionnalité.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
+  ...proportionWorksheetTypes,
 
   t('relatifs-droite', 'relatifs', 'Lire sur une droite graduée', 'Trouver le nombre indiqué par une flèche.', 'Écrivez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-temperature', 'relatifs', 'Lire un thermomètre', 'Lire des températures au-dessus et en dessous de zéro.', 'Lisez chaque thermomètre. Écrivez la température en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
@@ -911,7 +918,9 @@ export const exerciseTypes: ExerciseType[] = [
   t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
   t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
   t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
+  ...rootPracticeTypes,
   t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer 3 + 2 × 4.', 'Calculez en respectant les priorités.', 'ligne'),
+  ...priorityPracticeTypes,
 
   t('expressions-lire-dessin', 'expressions', 'Écrire une expression d’après un dessin', 'Traduire des sachets et des jetons en expression.', 'Chaque sachet contient x jetons. Écrivez une expression pour le nombre total de jetons.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('expressions-traduire', 'expressions', 'Écrire une expression d’après une consigne', 'Traduire une suite d’opérations et placer les parenthèses.', 'Écrivez une expression avec la lettre x pour chaque consigne.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
@@ -932,12 +941,13 @@ export const exerciseTypes: ExerciseType[] = [
   t('expressions-factoriser-litteral', 'expressions', 'Factoriser avec une lettre commune', 'Faire apparaître un facteur commun comme 3x.', 'Factorisez en mettant le plus grand facteur commun, nombre et lettre, devant la parenthèse.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
   t('expressions-identites', 'expressions', 'Développer avec les identités remarquables', 'Développer un carré ou le produit de deux expressions conjuguées.', 'Choisissez l’identité qui convient. Développez et réduisez.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
   t('expressions-equivalentes', 'expressions', 'Vérifier des expressions équivalentes', 'Développer ou trouver un contre-exemple.', 'Comparez les deux expressions et justifiez votre réponse.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
+  ...algebraWorksheetTypes,
 
   t('equations-simple', 'equations', 'Équations simples', 'Résoudre x + 7 = 15.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-deux-cotes', 'equations', 'Inconnue des deux côtés', 'Résoudre 3x + 2 = x + 10.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-fractions', 'equations', 'Avec fractions', 'Résoudre x/2 + 3 = 7.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
-  t('equations-systeme', 'equations', 'Systèmes (substitution)', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
-  t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
+  t('equations-systeme', 'equations', 'Systèmes à deux inconnues', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
+  ...equationWorksheetTypes,
 
   t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de différentes tailles et orientations.', 'Écrivez le nom de chaque figure.', 'geo',
     { preferredColumns: 2, preferredCount: SCHOOL_NAMING_COUNT, maxCount: SCHOOL_NAMING_COUNT }),
@@ -964,9 +974,10 @@ export const exerciseTypes: ExerciseType[] = [
   t('fonctions-antecedents-carre', 'fonctions', 'Trouver les antécédents avec un carré', 'Distinguer zéro, un ou deux antécédents réels.', 'Isolez x² dans chaque équation. Vérifiez combien d’antécédents existent.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('fonctions-completer-tableau', 'fonctions', 'Compléter un tableau à partir d’une formule', 'Calculer f(x) pour plusieurs valeurs de x.', 'Appliquez la formule donnée. Écrivez chaque image dans la ligne f(x).', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('fonctions-lire-courbe', 'fonctions', 'Lire des images et des antécédents sur un graphique', 'Se déplacer entre les deux axes et la courbe.', 'Utilisez les graduations du graphique pour répondre à chaque question.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
-  t('fonctions-tracer-droite', 'fonctions', 'Tracer le graphique d’une fonction affine', 'Calculer des points puis tracer la droite qui les contient.', 'Complétez le tableau. Placez les points et tracez la droite.', 'texte', { preferredColumns: 2, preferredCount: 2, supportsNumberRange: false }),
+  t('fonctions-tracer-droite', 'fonctions', 'Tracer le graphique d’une fonction', 'Tracer une droite ou une parabole.', 'Placez les points nécessaires et tracez le graphique.', 'texte', { preferredColumns: 2, preferredCount: 2, supportsNumberRange: false }),
   t('fonctions-coefficients-droite', 'fonctions', 'Retrouver la formule d’une droite', 'Lire l’ordonnée à l’origine et calculer la pente entre deux points.', 'Lisez les coordonnées des deux points marqués. Calculez a et lisez b, puis écrivez f(x) = ax + b.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('fonctions-comparer-tarifs', 'fonctions', 'Comparer deux tarifs', 'Trouver à quelle durée deux prix deviennent égaux.', 'Écrivez une formule pour chaque tarif, puis comparez-les.', 'texte', { preferredColumns: 1, preferredCount: 4, supportsNumberRange: false }),
+  t('fonctions-type', 'fonctions', 'Reconnaître le type de fonction', 'Identifier une fonction constante, linéaire, affine ou une parabole.', 'Observez chaque support, puis justifiez votre choix.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('figures-patrons-cube', 'figures', 'Reconnaître un patron de cube', 'Décider si six carrés peuvent être pliés en cube sans recouvrement.', 'Indiquez si chaque figure peut être pliée pour former un cube.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-tracer-droites', SHAPE_PROPERTIES_TOPIC, 'Tracer des droites à l’équerre', 'Construire une parallèle ou une perpendiculaire passant par un point donné.', 'Tracez chaque droite avec une règle et une équerre.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('figures-vues-solide', 'vues-solides', 'Vues d’un solide en cubes', 'Associer trois dessins aux vues de face, du côté droit et du dessus.', 'Regardez le solide. Suivez les deux flèches. Écrivez une lettre pour chaque vue.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),

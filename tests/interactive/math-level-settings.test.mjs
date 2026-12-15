@@ -107,21 +107,23 @@ test('percentage practice variants are in the theme and keep their answers consi
   }
 })
 
-test('power and root practice includes visual and calculation variants, and priorities have their own theme', () => {
+test('power, root and priority practice are available in their respective themes', () => {
   const powers = typesForTopic('puissances').map(({ id }) => id)
+  const roots = typesForTopic('racines').map(({ id }) => id)
   const themes = topicsForDomain('algèbre').map(({ id }) => id)
-  assert.equal(themes[themes.indexOf('puissances') + 1], 'priorites-operatoires')
+  assert.deepEqual(themes.slice(themes.indexOf('puissances'), themes.indexOf('puissances') + 3), ['puissances', 'racines', 'priorites-operatoires'])
   assert(!powers.includes('puissances-priorite'))
   assert(!powers.includes('math-theorie-puissances-priorites'))
-  assert.deepEqual(typesForTopic('priorites-operatoires').map(({ id }) => id),
+  assert.deepEqual(typesForTopic('priorites-operatoires').slice(0, 2).map(({ id }) => id),
     ['math-theorie-puissances-priorites', 'puissances-priorite'])
 
   for (const [exerciseType, numeracyVariant, count] of [
-    ['puissances-carres-images', 'carre', 6], ['puissances-carres-images', 'racine', 6], ['puissances-cubes-images', undefined, 4],
+    ['puissances-carres-images', undefined, 6], ['racines-carrees-images', undefined, 6], ['puissances-cubes-images', undefined, 4],
     ['puissances-produit-puissance', 'puissance', 6], ['puissances-produit-puissance', 'produit', 6],
     ['puissances-completer', 'base', 6], ['puissances-completer', 'exposant', 6], ['puissances-encadrer-racine', undefined, 6],
   ]) {
-    assert(powers.includes(exerciseType))
+    const isRoot = exerciseType === 'racines-carrees-images' || exerciseType === 'puissances-encadrer-racine'
+    assert((isRoot ? roots : powers).includes(exerciseType))
     const type = exerciseTypeById[exerciseType]
     assert.equal(type.preferredCount, count)
     assert.equal(type.preferredColumns, 2)
@@ -132,7 +134,7 @@ test('power and root practice includes visual and calculation variants, and prio
       const editor = worksheetPracticeValueEditor(item, exerciseType)
       switch (power.kind) {
         case 'square':
-          assert.equal(power.root, numeracyVariant === 'racine')
+          assert.equal(power.root, isRoot)
           assert.equal(editor.change(0, 4).answer, power.root ? '√16 = 4' : '4² = 16')
           break
         case 'cube':

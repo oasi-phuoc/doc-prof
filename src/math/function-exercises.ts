@@ -1,14 +1,15 @@
 import { polynomialText } from './algebra'
-import { fmt } from './column-arith'
+import { fmt, gcd } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import { int, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
-export type FunctionRule = { a: number; b: number; square?: true }
+export type FunctionRule = { a: number; b: number; square?: true; shift?: number; slopeDenominator?: number }
 export type FunctionExercise =
   | { kind: 'image' | 'inverse' | 'graph-image' | 'graph-inverse'; rule: FunctionRule; input: number }
   | { kind: 'square-inverse'; offset: number; target: number }
-  | { kind: 'table' | 'draw'; rule: FunctionRule; first: number }
+  | { kind: 'table' | 'draw'; rule: FunctionRule; first: number; fromSlope?: true }
+  | { kind: 'classify'; rule: FunctionRule; form: 'graph' | 'formula' | 'table' }
   | { kind: 'slope'; rule: FunctionRule }
   | { kind: 'prices'; rate: number; gap: number; crossing: number }
 
@@ -16,14 +17,45 @@ export const functionExerciseTypes = [
   'fonctions-calculer-images', 'fonctions-chercher-antecedent', 'fonctions-antecedents-carre',
   'fonctions-completer-tableau', 'fonctions-lire-courbe', 'fonctions-tracer-droite', 'fonctions-coefficients-droite',
   'fonctions-comparer-tarifs',
+  'fonctions-type',
 ]
 
-export const functionValue = (rule: FunctionRule, x: number) => rule.a * (rule.square ? x * x : x) + rule.b
-export const functionFormula = (rule: FunctionRule) =>
-  polynomialText([{ coefficient: rule.a, literal: rule.square ? 'x²' : 'x' }, { coefficient: rule.b, literal: '' }])
+export const functionExerciseVariants = {
+  'fonctions-tracer-droite': { tableau: 'Droite avec un tableau', pente: 'Droite avec la pente', parabole: 'Parabole', fraction: 'Droite à pente fractionnaire' },
+  'fonctions-coefficients-droite': { classique: 'Pente entière', fraction: 'Pente fractionnaire' },
+  'fonctions-type': { melange: 'Supports mélangés', formule: 'À partir de la formule', graphique: 'À partir du graphique', tableau: 'À partir du tableau' },
+  'fonctions-graphe-tableau': { temperature: 'Lire et tracer', situation: 'Construire à partir d’une situation', comparaison: 'Construire et comparer deux tarifs' },
+  'fonctions-lire-courbe': { melange: 'Images et antécédents', droite: 'Droites', parabole: 'Paraboles', tarifs: 'Lire et comparer deux tarifs' },
+  'fonctions-regle': { classique: 'Retrouver la règle', lineaire: 'Boîte noire linéaire', affine: 'Boîte noire affine', carree: 'Boîte noire carrée', puissances: 'Cubes et racines', melange: 'Boîtes noires mélangées' },
+} as const
+
+export const functionValue = (rule: FunctionRule, x: number) =>
+  rule.a * (rule.square ? (x - (rule.shift ?? 0)) ** 2 : x) / (rule.slopeDenominator ?? 1) + rule.b
+
+export function functionFormula(rule: FunctionRule): string {
+  if (rule.square && rule.shift) {
+    return polynomialText([
+      { coefficient: rule.a, literal: 'x²' },
+      { coefficient: -2 * rule.a * rule.shift, literal: 'x' },
+      { coefficient: rule.a * rule.shift ** 2 + rule.b, literal: '' },
+    ])
+  }
+  if (rule.slopeDenominator) {
+    const slope = functionSlopeText(rule)
+    return `(${slope})x${rule.b ? ` ${rule.b < 0 ? '−' : '+'} ${fmt(Math.abs(rule.b))}` : ''}`
+  }
+  return polynomialText([{ coefficient: rule.a, literal: rule.square ? 'x²' : 'x' }, { coefficient: rule.b, literal: '' }])
+}
+
+export function functionSlopeText({ a, slopeDenominator }: FunctionRule): string {
+  if (!slopeDenominator) return signedText(a)
+  const factor = gcd(Math.abs(a), slopeDenominator)
+  return factor === slopeDenominator ? signedText(a / slopeDenominator) : `${signedText(a / factor)}/${slopeDenominator / factor}`
+}
 export const functionInputs = (first: number) => Array.from({ length: 5 }, (_, i) => first + i)
 export const graphLimit = (rule: FunctionRule) => rule.square ? 3 : 4
 export const slopePoints = [-2, 1] as const
+export const slopeInputs = (rule: FunctionRule) => rule.slopeDenominator ? [0, rule.slopeDenominator] as const : slopePoints
 
 function signedText(value: number): string {
   return fmt(value).replace('-', '−')
@@ -36,7 +68,8 @@ function substitutions(rule: FunctionRule, x: number): string {
 }
 
 export function graphAntecedents(rule: FunctionRule, input: number): number[] {
-  return rule.square && input !== 0 ? [-Math.abs(input), Math.abs(input)] : [input]
+  const reflected = 2 * (rule.shift ?? 0) - input
+  return rule.square && input !== reflected ? [input, reflected].sort((a, b) => a - b) : [input]
 }
 
 export function functionExerciseItem(exercise: FunctionExercise): MathItem {
@@ -61,7 +94,7 @@ export function functionExerciseItem(exercise: FunctionExercise): MathItem {
       const isolated = `${functionFormula({ a: rule.a, b: 0 })} = ${signedText(target - rule.b)}`
       const answer = exercise.kind === 'inverse'
         ? `${functionFormula(rule)} = ${signedText(target)}. ${rule.b ? `On obtient ${isolated}. ` : ''}Donc x = ${signedText(input)}.`
-        : `Antécédent${rule.square && input !== 0 ? 's' : ''} de ${signedText(target)} : ${inverse}.`
+        : `Antécédent${rule.square && graphAntecedents(rule, input).length > 1 ? 's' : ''} de ${signedText(target)} : ${inverse}.`
       return { ...item, prompt, answer }
     }
     case 'square-inverse': {
@@ -78,11 +111,17 @@ export function functionExerciseItem(exercise: FunctionExercise): MathItem {
     case 'draw':
       return { ...item, answer: functionInputs(exercise.first).map(x =>
         `f(${signedText(x)}) = ${signedText(functionValue(exercise.rule, x))}`).join(' · ') }
+    case 'classify': {
+      const { rule, form } = exercise
+      const description = rule.square ? 'Parabole. La formule contient x².' : rule.a === 0 ? 'Fonction constante. La valeur de f(x) est fixe.'
+        : rule.b === 0 ? 'Fonction linéaire. Sa droite passe par l’origine.' : 'Fonction affine non linéaire. Sa droite ne passe pas par l’origine.'
+      return { ...item, prompt: `${form === 'formula' ? `f(x) = ${functionFormula(rule)}. ` : ''}Identifiez le type de fonction et justifiez.`, answer: description }
+    }
     case 'slope': {
       const { rule } = exercise
-      const [x1, x2] = slopePoints
+      const [x1, x2] = slopeInputs(rule)
       const rise = functionValue(rule, x2) - functionValue(rule, x1)
-      return { ...item, answer: `a = ${signedText(rise)} ÷ ${x2 - x1} = ${signedText(rule.a)}. b = ${signedText(rule.b)}. f(x) = ${functionFormula(rule)}.` }
+      return { ...item, answer: `a = ${signedText(rise)} ÷ ${x2 - x1} = ${functionSlopeText(rule)}. b = ${signedText(rule.b)}. f(x) = ${functionFormula(rule)}.` }
     }
     case 'prices': {
       const { rate, gap, crossing } = exercise
@@ -95,8 +134,9 @@ export function functionExerciseItem(exercise: FunctionExercise): MathItem {
   }
 }
 
-export function tryGenerateFunctionExercises(type: string, rng: Rng, count: number, difficulty: Difficulty): MathItem[] | undefined {
-  if (!functionExerciseTypes.includes(type)) return
+export function tryGenerateFunctionExercises(type: string, rng: Rng, count: number, difficulty: Difficulty, variant?: string): MathItem[] | undefined {
+  const blackBox = type === 'fonctions-regle' && ['lineaire', 'affine', 'carree', 'puissances', 'melange'].includes(variant ?? '')
+  if (!blackBox && !functionExerciseTypes.includes(type)) return
   const easy = difficulty === 'facile'
   const advanced = difficulty === 'avance'
   const parity = int(rng, 0, 1)
@@ -107,9 +147,16 @@ export function tryGenerateFunctionExercises(type: string, rng: Rng, count: numb
     const index = i + parity
     const graph = type === 'fonctions-lire-courbe' || type === 'fonctions-tracer-droite' || type === 'fonctions-coefficients-droite'
     const allowSquare = type === 'fonctions-lire-courbe' || type === 'fonctions-calculer-images' || type === 'fonctions-completer-tableau'
-    const square = allowSquare && advanced && i % 3 !== 0
-    const sign = easy || rng() < .5 ? 1 : -1
-    const rule: FunctionRule = { a: sign * (square ? 1 : int(rng, 1, graph ? 2 : 5)), b: int(rng, easy ? 0 : -4, 4), ...(square && { square: true }) }
+    const square = variant === 'parabole' || (variant !== 'droite' && allowSquare && advanced && i % 3 !== 0)
+    const sign = easy && variant !== 'parabole' && variant !== 'fraction' || rng() < .5 ? 1 : -1
+    const shiftedParabola = type === 'fonctions-tracer-droite' && variant === 'parabole' && index % 3 !== 0
+    const rule: FunctionRule = {
+      a: sign * (square ? shiftedParabola ? int(rng, 1, 2) : 1 : int(rng, 1, graph ? 2 : 5)),
+      b: int(rng, easy && variant !== 'parabole' ? 0 : -4, 4),
+      ...(square && { square: true }),
+      ...(shiftedParabola && { shift: (index % 2 ? 1 : -1) * int(rng, 1, 2) }),
+      ...(variant === 'fraction' && { slopeDenominator: int(rng, 3, 4) }),
+    }
     const input = int(rng, easy ? 0 : graph ? -2 : -6, graph ? 2 : 6)
     let exercise: FunctionExercise
     switch (type) {
@@ -130,8 +177,40 @@ export function tryGenerateFunctionExercises(type: string, rng: Rng, count: numb
         exercise = { kind: 'table', rule, first: easy ? 0 : -2 }
         break
       case 'fonctions-tracer-droite':
-        exercise = { kind: 'draw', rule, first: -2 }
+        exercise = { kind: 'draw', rule, first: -2, ...(variant === 'pente' || variant === 'fraction' ? { fromSlope: true } : {}) }
         break
+      case 'fonctions-type': {
+        const form = variant === 'formule' ? 'formula' : variant === 'graphique' ? 'graph' : variant === 'tableau' ? 'table' : (['formula', 'graph', 'table'] as const)[index % 3]!
+        const mode = index % 4
+        const shift = int(rng, 1, 4) * sign
+        exercise = { kind: 'classify', form, rule: mode === 0 ? { a: 0, b: shift }
+          : mode === 1 ? { a: sign * int(rng, 1, 2), b: 0 }
+            : mode === 2 ? { a: sign * int(rng, 1, 2), b: shift } : { a: sign, b: shift, square: true } }
+        break
+      }
+      case 'fonctions-regle': {
+        const mode = variant === 'lineaire' ? 0 : variant === 'affine' ? 1 + index % 2 : variant === 'carree' ? 3
+          : variant === 'puissances' ? 4 + index % 3 : index % 7
+        if (mode >= 4) {
+          const square = mode === 4, cube = mode === 5, dimension = square ? 2 : 3
+          const values = [0, 1, int(rng, 2, 4), int(rng, 5, 7)]
+          const pairs = values.map((value, position) => ({ x: cube ? value : value ** dimension,
+            y: cube ? value ** dimension : value, hidden: position === 3, hiddenX: position === 2 }))
+          return { layout: 'text', functionPairs: pairs,
+            prompt: 'La boîte applique une puissance ou une racine. Trouvez la règle et complétez les cases vides.',
+            answer: `f(x) = ${square ? '√x' : cube ? 'x³' : '∛x'}. x manquant : ${pairs[2]!.x}. y manquant : ${pairs[3]!.y}.` }
+        }
+        const boxRule: FunctionRule = mode === 3 ? { a: 1, b: int(rng, 0, 5), square: true }
+          : mode === 0 ? { a: rule.a, b: 0 } : mode === 1 ? { a: 1, b: int(rng, 1, 8) * sign } : { a: rule.a, b: int(rng, 1, 7) * sign }
+        const xs = mode === 3 ? [0, 1, 2, int(rng, 3, 7)] : [-int(rng, 1, 4), 0, 2, int(rng, 3, 7)]
+        const hidden = index % 2 === 0 ? 2 : 3
+        const hiddenX = 5 - hidden
+        const pairs = xs.map((x, position) => ({ x, y: functionValue(boxRule, x), hidden: position === hidden, hiddenX: position === hiddenX }))
+        return { layout: 'text', functionPairs: pairs,
+          prompt: mode === 3 ? 'La boîte élève chaque nombre au carré puis ajoute une constante. Trouvez la règle et complétez la case vide.'
+            : 'La boîte applique la même règle affine à chaque nombre. Trouvez la règle et complétez la case vide.',
+          answer: `f(x) = ${functionFormula(boxRule)}. x manquant : ${signedText(pairs[hiddenX]!.x)}. y manquant : ${signedText(pairs[hidden]!.y)}.` }
+      }
       case 'fonctions-lire-courbe':
         exercise = { kind: index % 2 === 0 ? 'graph-image' : 'graph-inverse', rule, input }
         break
@@ -159,7 +238,7 @@ export function functionExerciseEditor(item: MathItem) {
     ([rate, gap, crossing]) => functionExerciseItem({ ...exercise, rate: rate!, gap: gap!, crossing: crossing! }))
   }
   const { rule, kind } = exercise
-  const graph = ['graph-image', 'graph-inverse', 'draw', 'slope'].includes(kind)
+  const graph = ['graph-image', 'graph-inverse', 'draw', 'slope', 'classify'].includes(kind)
   const coefficientBound = graph ? (rule.square ? 1 : 2) : 20
   const inputs = [control(rule.square ? 'Coefficient de x²' : 'Coefficient de x', rule.a, -coefficientBound, coefficientBound),
     control('Constante', rule.b, graph ? -4 : -30, graph ? 4 : 30)]

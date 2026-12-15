@@ -299,6 +299,16 @@ export function tokenIsFrac(token: string): boolean {
   return /^[-−]?(?:[A-Za-z]|\d+)\/[-−]?\d+$/.test(token)
 }
 
+export function AlgebraEvaluationTable({ table, show }: { table: NonNullable<MathItem['algebraEvaluationTable']>; show: boolean }) {
+  return <table className="math-function-values math-function-fill-table" aria-label="Tableau de valeurs de l’expression">
+    <tbody>
+      <tr><th scope="row">x</th>{table.inputs.map(input => <td key={input}>{input.replace('-', '−')}</td>)}</tr>
+      <tr><th scope="row">{tokenizeAlgebra(table.expression).map((token, index) => <AlgebraToken key={index} token={token} />)}</th>
+        {table.values.map((value, index) => <td key={index}>{show ? <FractionView value={value} /> : '\u00a0'}</td>)}</tr>
+    </tbody>
+  </table>
+}
+
 /** Lignes utiles par colonne dans la grille courte (aligné sur --grid-rows short × 1 col). */
 const ALGEBRA_DEV_ROWS_PER_COL = 3
 
@@ -347,7 +357,7 @@ export function AlgebraRow({
       </div>
       {!hasEquals && <span className="alg-token alg-eq">=</span>}
       <span className={`answer-line-field algebra-answer ${show ? 'filled' : ''}`}>
-        {show ? answerLabel : '\u00a0'}
+        {show ? answerLabel.includes('/') ? renderMathText(answerLabel) : answerLabel : '\u00a0'}
       </span>
     </div>
     <div

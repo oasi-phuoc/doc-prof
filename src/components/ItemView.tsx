@@ -30,7 +30,7 @@ import { TcfItemView } from './tcf/TcfItemView'
 import { WorksheetSettings } from './generator/WorksheetSettings'
 import { GrammarQuestionView } from './item-view/grammar'
 import { isGrammarQuestion } from '@/grammaire/curriculum/validation'
-import { AlgebraRow } from './item-view/algebra'
+import { AlgebraEvaluationTable, AlgebraRow } from './item-view/algebra'
 import { ColumnOp, DivisionColumn } from './item-view/columns'
 import { DecomposeBlock } from './item-view/decompose'
 import { CscTaskBlock, CscProblemBlock } from './item-view/tcm-csc'
@@ -645,8 +645,9 @@ export const ItemView = memo(function ItemView({
         {item.commonNumberLists && item.a != null && item.b != null &&
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
-        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
+        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} show={mode === 'answers'} />}
+        {item.algebraEvaluationTable && <AlgebraEvaluationTable table={item.algebraEvaluationTable} show={mode === 'answers'} />}
+        {isStackedText && !item.algebraEvaluationTable && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
           item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
           item.conversionPractice?.kind !== 'table' &&
           !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&

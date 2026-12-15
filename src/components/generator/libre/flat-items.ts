@@ -7,6 +7,7 @@ import { isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
+import { hasNumericWorksheetBank, worksheetItemNumbers } from '@/math/worksheet-renewal'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
 import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } from '@/math/grouped-problems'
 import { BLOCK_SEED_STEP, createRng, PAGE_SEED_STEP } from '@/math/rng'
@@ -148,12 +149,14 @@ export function rerollFlatActivity(
     const givens = previous().givens ?? []
     const nextGivens = raw?.blocks[0]?.givens ?? []
     if (givens.length !== nextGivens.length) return page
-    const letters = new Map(nextGivens.map(({ letter }, index) => [letter, givens[index]!.letter]))
-    generated = generated.flatMap((item) => {
-      const prompt = (item.prompt ?? '').replace(/[a-z]/g, (letter) => letters.get(letter) ?? letter)
-      const next = updateSchoolAlgebra(item, block.exerciseType, prompt, givens)
-      return typeof next === 'string' ? [] : [next]
-    })
+    if (givens.length) {
+      const letters = new Map(nextGivens.map(({ letter }, index) => [letter, givens[index]!.letter]))
+      generated = generated.flatMap((item) => {
+        const prompt = (item.prompt ?? '').replace(/[a-z]/g, (letter) => letters.get(letter) ?? letter)
+        const next = updateSchoolAlgebra(item, block.exerciseType, prompt, givens)
+        return typeof next === 'string' ? [] : [next]
+      })
+    }
   }
   if (groupedProblem) {
     if (targeted || items.some(({ libreLocked }) => libreLocked) || !generated.length) return page
@@ -168,7 +171,7 @@ export function rerollFlatActivity(
     baseTen, numberLine, functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage,
     spatialReasoning, spatial, sionMap, townMap, parkPerimeter, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures,
     translationPractice, numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, mentalPractice, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice,
-    geometryWorkshop, figureConstruction, figureAppearance, propertyLines, reperageVisual, trail, snackTable, glossary,
+    geometryWorkshop, figureConstruction, figureAppearance, propertyLines, reperageVisual, trail, snackTable, glossary, functionExercise, algebraEvaluationTable,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
@@ -176,7 +179,7 @@ export function rerollFlatActivity(
     functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage, spatialReasoning, spatial,
     sionMap, townMap && [townMap.sceneId, townMap.questions, townMap.reliefOrder], parkPerimeter, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice,
     numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, mentalPractice, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice,
-    geometryWorkshop, figureConstruction, figureAppearance, propertyLines, reperageVisual, trail, snackTable, glossary])
+    geometryWorkshop, figureConstruction, figureAppearance, propertyLines, reperageVisual, trail, snackTable, glossary, functionExercise, algebraEvaluationTable])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||
@@ -189,7 +192,9 @@ export function rerollFlatActivity(
   const problemTemplates = isGroupedProblem(block.exerciseType) ? new Set(items.map(({ problemTemplateId }) => problemTemplateId)) : undefined
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
+  const variesNumbers = page.domain === 'algèbre' && hasNumericWorksheetBank(block.exerciseType) && !block.numberLibre
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
+    if (variesNumbers && JSON.stringify(worksheetItemNumbers(item)) === JSON.stringify(worksheetItemNumbers(candidate))) return false
     if (block.exerciseType === BALANCE_WEIGHTS && item.measurementWorkshop?.balanceMasses) {
       return (candidate.measurementWorkshop?.balanceMasses?.missing === 3) === (item.measurementWorkshop.balanceMasses.missing === 3)
     }

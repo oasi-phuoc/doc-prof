@@ -33,12 +33,12 @@ export function NumberLinePractice({ line, reference = false }: { line: NonNulla
   )
 }
 
-export function FunctionValueTable({ pairs }: { pairs: NonNullable<MathItem['functionPairs']> }) {
+export function FunctionValueTable({ pairs, show }: { pairs: NonNullable<MathItem['functionPairs']>; show?: boolean }) {
   return (
     <table className="math-function-values" aria-label="Tableau de valeurs">
       <tbody>
-        <tr><th scope="row">x</th>{pairs.map(({ x }) => <td key={x}>{fmt(x)}</td>)}</tr>
-        <tr><th scope="row">y</th>{pairs.map(({ x, y }) => <td key={x}>{fmt(y)}</td>)}</tr>
+        <tr><th scope="row">x</th>{pairs.map(({ x, hiddenX }) => <td key={x}>{hiddenX && !show ? '\u00a0' : fmt(x)}</td>)}</tr>
+        <tr><th scope="row">y</th>{pairs.map(({ x, y, hidden }) => <td key={x}>{hidden && !show ? '\u00a0' : fmt(y)}</td>)}</tr>
       </tbody>
     </table>
   )
