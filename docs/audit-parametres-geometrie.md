@@ -401,7 +401,7 @@ La colonne Valeurs reprend le menu de bornes et de précision lorsqu’il est pr
 | Parcours avec des flèches | 3 | — | Données du modèle et corrigé |
 | Suivre et décrire un trajet | 1 | — | Données du modèle et corrigé |
 | Lire les courbes de niveau | 1 | — | Contenu de référence |
-| Se repérer sur le plan de la vallée | 316 | — | Données du modèle et corrigé |
+| Plan de la vallée | 316 | — | Données du modèle et corrigé |
 | Placer un point dans un repère | 1 | — | Contenu de référence |
 | Lire un repère à axes positifs | 1 | — | Données du modèle et corrigé |
 | Lire et placer dans un repère | 1 | — | Données du modèle et corrigé |
@@ -411,7 +411,6 @@ La colonne Valeurs reprend le menu de bornes et de précision lorsqu’il est pr
 | Placer dans les 4 cadrans | 1 | — | Coordonnées et construction dans le panneau de repérage |
 | Composer les points | 1 | — | Coordonnées et construction dans le panneau de repérage |
 | Lire ou tracer des droites sur un repère | 1 | — | Contenu de référence |
-| Repérer les points alignés | 1 | — | Données du modèle et corrigé |
 | Lire les droites | 1 | — | Coordonnées et construction dans le panneau de repérage |
 | Construire sur le repère | 1 | — | Coordonnées et construction dans le panneau de repérage |
 | Glossaire | 1 | — | Contenu de référence |

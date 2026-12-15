@@ -45,12 +45,15 @@ import { resolveAlphaSelection } from '@/alphabetisation/themes'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { resolveSoutienSelection } from '@/francais/soutien/themes'
 import {
+  composerGivenCount,
+  composerPointCapacity,
   isReperageCadrans,
   isReperageComposer,
   isReperageConstruire,
   isReperageDroites,
   isReperageFormes,
   isReperagePage,
+  resolveAxesGrid,
 } from '@/math/coord-reperage'
 import {
   isTransformationCentrale,
@@ -270,13 +273,14 @@ const isDroites = isReperageDroites(activeBlock.exerciseType)
 const isConstruire = isReperageConstruire(activeBlock.exerciseType)
 const isTransform = isTransformationExercise(activeBlock.exerciseType)
 const isTransformCentrale = isTransformationCentrale(activeBlock.exerciseType)
-const baseMaxQuestions = maxQuestionsFor({
+const composerCapacity = isComposer ? composerPointCapacity(resolveAxesGrid(activeBlock)) : undefined
+const baseMaxQuestions = composerCapacity === undefined ? maxQuestionsFor({
   isComposer,
   isFormes,
   isTransform,
   isReperage,
   soutienKind,
-})
+}) : composerCapacity - composerGivenCount(activeBlock, composerCapacity)
 const activeSheetBlock = activeSheet?.blocks[safeBlockIndex]
 const logistics = logistiqueType(activeBlock.exerciseType)
 const logisticsCap = logistics && !isLogistiqueReferenceType(logistics.id) ?

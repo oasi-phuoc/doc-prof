@@ -534,7 +534,9 @@ const WorksheetExercise = memo(function WorksheetExercise({
             {block.realMapPart !== 'map' && <p className="exercise-instruction">{renderMathInstruction(block.instruction)}</p>}
           </div>
         </header>
-        {block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
+        {block.realMapRotated ? <div className="real-map-rotation-space">
+          <div className="real-map-rotated"><RealMapFigure data={map} mode={mode} /></div>
+        </div> : block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
         {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} />}
       </section>
     )

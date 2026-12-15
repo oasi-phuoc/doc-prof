@@ -5,7 +5,7 @@ import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, buildUnitStrip, isMeasurementWorkshop, MEASURE_UNIT_STRIP, measurementWorkshopItems,
   BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, quadrantCoordinateItem, quadrantRecognitionItem, QUADRANT_INSTRUCTION,
-  QUADRANT_RECOGNITION_INSTRUCTION, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
+  QUADRANT_RECOGNITION_INSTRUCTION, restoreQuadrantBoard, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildMeasuredSegments, MEASURE_SEGMENTS, MEASURED_SEGMENT_DRAWING_HEIGHT, measuredSegmentLengths, measuredSegmentWidth,
   MEASURED_SEGMENT_ANSWER_PADDING, SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
 import { buildDrawnSegments, restoreDrawnSegments, traceDrawingWidth, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET } from './trace-segments'
@@ -969,7 +969,8 @@ export function buildPage(
     const sharedUnitLengths = block.exerciseType === geometryPractice.units && firstWorkshop
       ? twoUnitWorkshopData(firstWorkshop)?.lengths : undefined
     const coordinateChoiceBoard = block.exerciseType === geometryPractice.coordinates || block.exerciseType === reperageExercises.quadrants
-    const items = (coordinateChoiceBoard ? result.items : [SNACK_TABLE, reperageExercises.positions].includes(block.exerciseType)
+    const items = (coordinateChoiceBoard ? result.items.map((generated, index) => restoreQuadrantBoard(generated, displayedItems[index]))
+      : [SNACK_TABLE, reperageExercises.positions].includes(block.exerciseType)
       ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
       if (block.exerciseType === reperageExercises.missingArrow && originalItem.reperageVisual?.kind === 'arrows') {
         if (originalItem.reperageVisual.steps.length !== 8) return result.items[index] ?? originalItem
@@ -1718,8 +1719,9 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         preceding = []
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {
           const { family } = realMapPlan(block.items[0].sionMap.planId)
-          if (family === 'europe' || family === 'world') {
-            append([{ ...block, sourceBlockIndex, realMapPart: 'map' }])
+          const separatePages = pageBlocks(page)[sourceBlockIndex]?.realMapSeparatePages
+          if (separatePages ?? (family === 'europe' || family === 'world')) {
+            append([{ ...block, sourceBlockIndex, realMapPart: 'map', realMapRotated: separatePages === true }])
             append([{ ...block, sourceBlockIndex, realMapPart: 'questions' }])
           } else append([{ ...block, sourceBlockIndex, realMapPart: 'combined' }])
           return

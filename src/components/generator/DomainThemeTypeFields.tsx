@@ -67,7 +67,7 @@ import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
 import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
-import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType, santeThemeDisplayLevels } from '@/sante/catalog'
+import { isSanteTheoryType, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeAnatomyListeningTopic, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType, santeThemeDisplayLevels } from '@/sante/catalog'
 import { SANTE_DISEASES_THEORY, santeDiseases, selectedSanteDiseases } from '@/sante/maladies'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
@@ -257,10 +257,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     activePage.domain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe') ||
     activePage.domain === 'société' && activeBlock.exerciseType.endsWith('-pe'))
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find(item => item.tcf?.kind === 'ecriture')?.tcf : undefined
-  const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
-  const listeningTrack = activeBlock.santeListeningTrack ?? 'echauffement'
-  const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
-    : santePractice?.kind === 'ecouter' ? santePractice.anatomy : undefined
+  const listeningTopic = santeAnatomyListeningTopic(activeBlock)
   const showTcfBank = isTcf && frenchAssessment !== 'standard'
   const isReglement = activeBlock.exerciseType === TCF_REGLEMENT_TYPE
   const tcfAudioSlotCount = tcfCoAudioSlotCount(activeBlock.exerciseType)
@@ -800,9 +797,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {listeningTopic && (
                 <SelectBox label="Pistes à inclure (facultatif)" multipleValues={activeBlock.santeListeningPhrases ?? []}
                   onChange={(id) => {
+                    if (!canReplaceActivitySupport(activeBlock)) return
                     const selected = activeBlock.santeListeningPhrases ?? []
                     const pistes = selected.includes(id) ? selected.filter((entry) => entry !== id) : [...selected, id]
-                    updatePage({ santeListeningPhrases: pistes.length ? pistes : undefined, tcfFormModes: undefined,
+                    updatePage({ santeListeningPhrases: pistes.length ? pistes : undefined, tcfExercise: undefined, tcfFormModes: undefined,
                       count: pistes.length || Math.min(5, anatomyVocabulary[listeningTopic].filter(({ audio }) => audio).length),
                     })
                   }}>

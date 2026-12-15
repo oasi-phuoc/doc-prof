@@ -2,7 +2,7 @@ import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
 import { drawContours, FIGURE_CONTOURS } from './geometry-contours'
 import { lcm } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
-import { formatAxesCoord } from './coord-reperage'
+import { CELL_MM_OPTIONS, DEFAULT_CELL_MM, formatAxesCoord } from './coord-reperage'
 import type { CoordMark, CoordQuestion, CoordScene, MathItem, PageConfig } from './types'
 
 type Point = readonly [number, number]
@@ -264,6 +264,49 @@ function coordinateQuestionBoard(coordScene: CoordScene, coordQuestions: CoordQu
     answer: coordQuestions.map(({ prompt, answer }) => `${prompt} ${answer}`).join(' · ') }
 }
 
+export function quadrantMarksFit(scene: CoordScene, marks: CoordMark[]): boolean {
+  const xMin = -(scene.originCol ?? 0), yMin = -(scene.originRow ?? 0)
+  return marks.every(({ x, y }) => x !== 0 && y !== 0 && x > xMin && y > yMin &&
+    x < scene.cols + xMin && y < scene.rows + yMin)
+}
+
+export function restoreQuadrantBoard(generated: MathItem, saved?: MathItem): MathItem {
+  const scene = generated.coordScene
+  if (!scene || !saved?.coordScene || !saved.coordQuestions || saved === generated) return generated
+  const next = saved.coordScene.marks.flatMap((mark, position) => {
+    const question = saved.coordQuestions?.[position]
+    return question?.choices?.length && quadrantMarksFit(scene, [mark]) ? [{ mark, question }] : []
+  }).slice(0, scene.marks.length)
+  if (!next.length) return generated
+  scene.marks.forEach((mark, index) => {
+    const question = generated.coordQuestions?.[index]
+    if (!question || next.length >= scene.marks.length || next.some(entry => entry.mark.x === mark.x && entry.mark.y === mark.y)) return
+    next.push({ mark, question })
+  })
+  const marks = next.map(({ mark }, index) => ({ ...mark, label: String.fromCharCode(65 + index) }))
+  const questions = next.map(({ question }, index) => ({ ...question, prompt: `Point ${marks[index]!.label}` }))
+  return { ...saved, ...coordinateQuestionBoard({ ...scene, marks }, questions) }
+}
+
+export function editQuadrantMark(item: MathItem, index: number, x: number, y: number, recognition: boolean): Partial<MathItem> | string {
+  const scene = item.coordScene!
+  const marks = scene.marks.map((mark, position) => position === index ? { ...mark, x, y } : mark)
+  if (!quadrantMarksFit(scene, marks)) return 'Placez le point à l’intérieur d’un cadran.'
+  if (new Set(marks.map(mark => `${mark.x};${mark.y}`)).size !== marks.length) return 'Choisissez une intersection libre.'
+  const quadrants = ['I', 'II', 'III', 'IV']
+  const answer = recognition ? quadrants[y > 0 ? Number(x < 0) : x < 0 ? 2 : 3]! : formatAxesCoord(x, y)
+  const distractors = [[x + 1, y], [x, y + 1], [x - 1, y], [x, y - 1]]
+    .filter(([nx, ny]) => quadrantMarksFit(scene, [{ x: nx!, y: ny!, kind: 'point' }]))
+    .slice(0, 2).map(([nx, ny]) => formatAxesCoord(nx!, ny!))
+  const questions = item.coordQuestions!.map((question, position) => {
+    if (index !== position) return question
+    const choices = recognition ? quadrants : [...distractors]
+    if (!recognition) choices.splice(Math.max(0, question.choices?.indexOf(question.answer) ?? 0), 0, answer)
+    return { ...question, answer, choices }
+  })
+  return coordinateQuestionBoard({ ...scene, marks }, questions)
+}
+
 export function quadrantCoordinateItem(config: PageConfig, rng: Rng): MathItem {
   const { variant, cols, rows } = quadrantSettings(config)
   const signs = quadrantVariants[variant]
@@ -286,10 +329,15 @@ export function quadrantCoordinateItem(config: PageConfig, rng: Rng): MathItem {
 }
 
 export function quadrantRecognitionItem(config: PageConfig, rng: Rng): MathItem {
+  const cellMm = CELL_MM_OPTIONS.find(size => size === config.coordCellMm) ?? DEFAULT_CELL_MM
+  const extent = cellMm === 6 ? 6 : cellMm === 10 ? 4 : 3
+  const pointLimit = extent - 1
   const choices = ['I', 'II', 'III', 'IV']
   const quadrants = shuffle(rng, Object.values(quadrantVariants).map(({ x, y }, index) => ({
     answer: choices[index]!,
-    points: shuffle(rng, Array.from({ length: 25 }, (_, i) => ({ x: x * (i % 5 + 1), y: y * (Math.floor(i / 5) + 1) }))),
+    points: shuffle(rng, Array.from({ length: pointLimit ** 2 }, (_, i) => ({
+      x: x * (i % pointLimit + 1), y: y * (Math.floor(i / pointLimit) + 1),
+    }))),
   })))
   const points = Array.from({ length: quadrantPointCount(config.count) }, (_, index) => {
     const quadrant = quadrants[index % quadrants.length]!
@@ -297,8 +345,8 @@ export function quadrantRecognitionItem(config: PageConfig, rng: Rng): MathItem 
   })
   const marks = points.map(({ x, y, label }): CoordMark => ({ x, y, kind: 'point', label }))
   const questions = points.map(({ label, answer }) => ({ prompt: `Point ${label}`, answer, choices }))
-  return coordinateQuestionBoard({ variant: 'axes', axis: 'numeric', cols: 12, rows: 12, marks,
-    originCol: 6, originRow: 6, step: 1, unitSquares: 1, showOrigin: true, axisArrows: true, gridSizeMm: 76 }, questions)
+  return coordinateQuestionBoard({ variant: 'axes', axis: 'numeric', cols: extent * 2, rows: extent * 2, marks,
+    originCol: extent, originRow: extent, step: 1, unitSquares: 1, showOrigin: true, axisArrows: true, cellMm }, questions)
 }
 
 export function reduceOnGrid(divisor: number, direction: number): MeasurementWorkshop {

@@ -70,7 +70,7 @@ export function isTestColumnType(exerciseType: string): boolean {
 }
 
 function structuredMathProfile(domain: Domain, type: string) {
-  if (domain === 'algèbre' && type === COUNT_COLLECTIONS) return 'quantites-collection'
+  if ((domain === 'algèbre' || domain === 'tpm') && type === COUNT_COLLECTIONS) return 'quantites-collection'
   if ((domain === 'algèbre' || domain === 'tpm') && isGuidedColumnType(type) || isTestColumnType(type)) return 'calcul-en-colonnes'
   if (domain === 'tpm' && (type === 'tpm-operations' || type === 'tpm-quatre-ops')) return 'calcul-en-ligne'
   if (domain === 'tpm' && type === 'tpm-conversions-mixte') return 'conversion'
@@ -111,7 +111,7 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'relier')) return 'association-sante'
   if (domain === 'santé') {
     const practice = santePracticeForType(exerciseType)
-    if (practice && practice.kind !== 'ecouter') return 'question-simple'
+    if (practice) return practice.kind === 'ecouter' ? 'activite-sante' : 'question-simple'
     if (isSanteExerciseType(exerciseType)) return 'activite-sante'
   }
   if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'lexique')) return 'vocabulaire-illustre'
@@ -148,7 +148,8 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   const logistics = logistiqueTypeForDomain(exerciseType, domain)
   if (domain === 'grammaire' && isGrammaireTheoryType(exerciseType) ||
     domain === 'français' && isGrammarTheoryType(exerciseType) ||
-    domain === 'santé' && (isSanteTheoryType(exerciseType) || exerciseType === 'sante-soins-vocabulaire-a1' && format === 'a4-portrait') ||
+    domain === 'santé' && (isSanteTheoryType(exerciseType) || exerciseType === 'sante-pharmacie-vocabulaire-a1' ||
+      exerciseType === 'sante-soins-vocabulaire-a1' && format === 'a4-portrait') ||
     (domain === 'algèbre' || geometry) && isMathReferenceType(exerciseType) ||
     domain === 'société' && isSocieteTheoryType(exerciseType) ||
     domain === 'vie-scolaire' && isVieScolaireTheoryType(exerciseType) ||

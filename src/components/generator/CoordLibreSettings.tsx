@@ -1,5 +1,6 @@
 import { CIRCULAR_GRID, resolveCircularGrid } from '@/math/spatial-reasoning'
 import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
+import { reperageExercises } from '@/math/reperage-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CoordGrid } from '@/components/math/CoordGrid'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -11,9 +12,13 @@ import {
 } from '@/math/CoordQuestionsLibreEditor'
 import {
   CASE_BOARD_SHAPES,
+  CELL_MM_OPTIONS,
   DEFAULT_COORD_BOARD_LAYOUT,
+  DEFAULT_CELL_MM,
   FORMES_CELL_MM_OPTIONS,
   clampFormesCellMm,
+  composerGivenCount,
+  composerPointCapacity,
   isReperageFormes,
   resolveCaseBoardGrid,
   resolveAxesGrid,
@@ -69,6 +74,8 @@ export function CoordLibreSettings({
   const composed = Boolean(activeBlock.coordLibre && !activeBlock.libreItems?.length)
   const oblique = activeBlock.exerciseType === 'reperage-grille-oblique'
   const quadrant = activeBlock.exerciseType === geometryPractice.coordinates ? quadrantSettings(activeBlock) : undefined
+  const recognition = activeBlock.exerciseType === reperageExercises.quadrants
+  const givenCapacity = composerPointCapacity(axesGrid)
   const circular = resolveCircularGrid(activeAsPage)
   const formConfig = { ...activeAsPage, worksheetPaper: activeSheet?.worksheetPaper }
   const formGrid = resolveCaseBoardGrid(formConfig)
@@ -129,6 +136,10 @@ export function CoordLibreSettings({
             onChange={event => { if (event.currentTarget.value) updatePage({ coordRows: event.currentTarget.valueAsNumber }) }} /></label>
         </div>
       </div>}
+      {recognition && <SelectBox label="Côté du carré" value={String(CELL_MM_OPTIONS.find(size => size === activeBlock.coordCellMm) ?? DEFAULT_CELL_MM)}
+        onChange={value => updatePage({ coordCellMm: CELL_MM_OPTIONS.find(size => String(size) === value) ?? DEFAULT_CELL_MM })}>
+        {CELL_MM_OPTIONS.map(size => <option key={size} value={size}>{size} mm</option>)}
+      </SelectBox>}
       {(isReperageFormes(activeBlock.exerciseType) || oblique) && (
         <div className="coord-libre-panel">
           {oblique && <SelectBox label="Inclinaison du quadrillage" value={boardLayout.slant ?? 'right'} onChange={value =>
@@ -252,12 +263,20 @@ export function CoordLibreSettings({
                     </button>
                   </div>
                   <ReperageAxesFields
-                    cols={activeBlock.coordCols ?? axesGrid.cols}
-                    rows={activeBlock.coordRows ?? axesGrid.rows}
+                    cols={axesGrid.cols}
+                    rows={axesGrid.rows}
                     cellMm={axesGrid.cellMm}
                     unitSquares={axesGrid.unitSquares}
                     onChange={updateAxesGrid}
                   />
+                  {isComposer && !composed && <label className="coord-param-label">
+                    Points donnés
+                    <NumberEntry className="pill-input" min={1} max={Math.max(1, givenCapacity - activeBlock.count)}
+                      value={composerGivenCount(activeBlock, givenCapacity)} onChange={event => {
+                        const value = event.currentTarget.valueAsNumber
+                        if (Number.isFinite(value)) updatePage({ coordGivenCount: Math.min(Math.max(1, givenCapacity - activeBlock.count), Math.max(1, Math.round(value))) })
+                      }} />
+                  </label>}
                   {composed ? (
                     <>
                       {isComposer ? (
@@ -274,7 +293,7 @@ export function CoordLibreSettings({
                             className={coordTool === 'given' ? 'active' : ''}
                             onClick={() => setCoordTool('given')}
                           >
-                            Point donné
+                            Points donnés
                           </button>
                           <button
                             type="button"
@@ -297,12 +316,12 @@ export function CoordLibreSettings({
                       </div>
                       <p className="type-hint muted">
                         {isComposer
-                          ? 'Placez l’origine (invisible sur la fiche), un point donné avec ses coordonnées, puis les autres points à lire. Le champ Questions limite les points à compléter (26 lettres au plus).'
+                          ? 'Placez l’origine, les points donnés et les points à trouver. Les coordonnées des points donnés apparaissent sur la fiche.'
                           : 'Cliquez une intersection pour poser A, B, C… Le champ Questions limite le nombre de points. Cliquez un point pour le retirer. Colonnes et lignes restent paires.'}
                       </p>
                       <p className="type-hint muted">
                         {isComposer
-                          ? `${(activeBlock.coordMarks ?? []).filter((mark) => !mark.given).length} / ${activeBlock.count} point${activeBlock.count > 1 ? 's' : ''} à lire`
+                          ? `${(activeBlock.coordMarks ?? []).filter((mark) => mark.given).length} avec coordonnées · ${(activeBlock.coordMarks ?? []).filter((mark) => !mark.given).length} à trouver`
                           : `${activeBlock.coordMarks?.length ?? 0} / ${activeBlock.count} point${activeBlock.count > 1 ? 's' : ''}`}
                       </p>
                       {(activeBlock.coordMarks?.length ?? 0) > 0 ? (
@@ -318,8 +337,8 @@ export function CoordLibreSettings({
                   ) : (
                     <p className="type-hint muted">
                       {isComposer
-                        ? 'Une grille sans axes x / y. L’origine est placée au hasard. Un point est donné avec ses coordonnées ; les autres se complètent comme pour lire les cadrans.'
-                        : 'Une seule grille à 4 cadrans, centrée. Colonnes et lignes (nombres pairs) font grandir le tableau ; les carrés restent à 3, 4 ou 5 mm (56, 42 ou 34 colonnes au plus). Les colonnes 1 / 2 / 3 séparent les questions, pas le tableau.'}
+                        ? 'L’origine est placée au hasard. Les points à trouver sont sous le repère.'
+                        : 'Le nombre de colonnes et de lignes du quadrillage doit être pair.'}
                     </p>
                   )}
                 </div>
@@ -357,8 +376,8 @@ export function CoordLibreSettings({
                     </button>
                   </div>
                   <ReperageAxesFields
-                    cols={activeBlock.coordCols ?? axesGrid.cols}
-                    rows={activeBlock.coordRows ?? axesGrid.rows}
+                    cols={axesGrid.cols}
+                    rows={axesGrid.rows}
                     cellMm={axesGrid.cellMm}
                     unitSquares={axesGrid.unitSquares}
                     onChange={updateAxesGrid}
@@ -392,10 +411,10 @@ export function CoordLibreSettings({
                     {isDroites
                       ? activeBlock.coordLibre
                         ? 'Mode libre : le repère (droites) reste généré ; vous rédigez ou modifiez les questions et les réponses du corrigé.'
-                        : 'Une seule grille centrée. Colonnes et lignes (nombres pairs) font grandir le tableau ; les carrés restent à 3, 4 ou 5 mm (56, 42 ou 34 colonnes au plus). Chaque droite a une couleur et un tracé distinct, lisible en noir et blanc.'
+                        : 'Chaque droite a une couleur et un tracé distinct, lisible en noir et blanc.'
                       : activeBlock.coordLibre
                           ? 'Mode libre : la figure du repère reste générée ; vous rédigez ou modifiez les questions et les réponses du corrigé.'
-                          : 'Une grille vide centrée, avec deux points donnés. Colonnes et lignes (nombres pairs) font grandir le tableau ; les carrés restent à 3, 4 ou 5 mm (56, 42 ou 34 colonnes au plus). Le corrigé montre les tracés.'}
+                          : 'Le corrigé montre les tracés.'}
                   </p>
                 </div>
               ) : null}

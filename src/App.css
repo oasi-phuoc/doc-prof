@@ -1909,7 +1909,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   column-gap:8px;row-gap:7px;justify-content:center;align-items:center
 }
 .coord-questions.is-shapes .coord-question{display:contents}
-.coord-point-qcm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:4mm;width:100%}
+.coord-point-qcm{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4mm;width:100%}
 .coord-point-qcm .coord-axes-wrap{align-items:flex-start}
 .coord-point-qcm .coord-grid.scene-axes{max-width:100%;height:auto}
 .coord-point-questions{display:grid;gap:var(--question-gap,3mm);list-style:none;margin:0;padding:0}
@@ -1923,6 +1923,9 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .coord-block.is-case-board .coord-question-icon{flex:none;align-self:center}
 .coord-block.is-case-board .coord-grid.is-fixed-mm .axis-label{font-size:calc(4.5px * var(--app-font-scale, 1));font-weight:800;fill:var(--purple)}
 .coord-question{display:flex;align-items:baseline;gap:8px;min-width:0}
+.exercise-block:is([data-exercise-type='reperage-droites'],[data-exercise-type='reperage-construire']) .coord-questions.is-lines{grid-template-columns:minmax(0,1fr)}
+.exercise-block:is([data-exercise-type='reperage-droites'],[data-exercise-type='reperage-construire']) .coord-question-num{color:var(--purple)}
+.exercise-block[data-exercise-type='reperage-cadrans-libre'] .coord-questions{grid-template-columns:repeat(2,minmax(0,1fr))}
 .coord-question-icon{display:inline-flex;align-items:center;justify-content:center;width:1.6em}
 .coord-question-label{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:calc(13px * var(--app-font-scale, 1));font-weight:600}
 .coord-question-label svg{flex:0 0 auto;color:var(--ink)}
@@ -8041,6 +8044,14 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-sion-border-key::before { border-top: 1px solid currentColor; }
 .math-sion-path-key::before { border-top: 1.5px dashed currentColor; }
 .real-map-sheet { margin-top: 0; }
+.real-map-sheet:has(.real-map-rotation-space) { display:flex; flex:1 1 0; min-height:0; flex-direction:column; }
+.real-map-rotation-space { position:relative; flex:1 1 0; min-height:0; container-type:size; }
+.real-map-rotated {
+  position:absolute; inset:50% auto auto 50%;
+  width:min(100cqh, calc((100cqw - 9mm) * 1.46));
+  transform:translate(-50%,-50%) rotate(-90deg);
+}
+.real-map-rotated .math-sion-map figure { margin:0; }
 .real-map-questions { line-height: 1.3; }
 .math-sion-map + .real-map-questions { padding-block-start: 25px; }
 .math-sion-map:has(+ .real-map-questions) figure { margin-block-end: 0; }

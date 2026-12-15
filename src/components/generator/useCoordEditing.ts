@@ -60,10 +60,9 @@ export function useCoordEditing({
     const next = { ...activeBlock, ...patch }
     const grid = resolveAxesGrid({ ...activeAsPage, ...next }, next.difficulty)
     const marks = next.coordMarks ?? []
-    if (isCadrans && next.coordLibre && marks.some((mark) => !markOnGrid(mark, {
-      col: next.coordOriginCol ?? grid.cols / 2,
-      row: next.coordOriginRow ?? grid.rows / 2,
-    }, grid.cols, grid.rows, grid.unitSquares))) {
+    const origin = isComposer ? clampOrigin(next.coordOriginCol ?? grid.cols / 2, next.coordOriginRow ?? grid.rows / 2, grid.cols, grid.rows)
+      : { col: grid.cols / 2, row: grid.rows / 2 }
+    if (isCadrans && next.coordLibre && marks.some((mark) => !markOnGrid(mark, origin, grid.cols, grid.rows, grid.unitSquares))) {
       window.alert('Gardez suffisamment de place pour les points déjà placés.')
       return
     }
@@ -73,6 +72,7 @@ export function useCoordEditing({
       coordRows: grid.rows,
       coordCellMm: grid.cellMm,
       coordUnitSquares: grid.unitSquares,
+      ...(isComposer && next.coordLibre ? { coordOriginCol: origin.col, coordOriginRow: origin.row } : {}),
       coordMarks: next.coordMarks,
     })
   }
@@ -137,12 +137,10 @@ export function useCoordEditing({
       if (x === 0 && y === 0 && isComposer) return
       const without = (activeBlock.coordMarks ?? []).filter((mark) => !(mark.x === x && mark.y === y))
       const current = (activeBlock.coordMarks ?? []).find((mark) => mark.x === x && mark.y === y)
-      const others = without.filter((mark) => !mark.given)
       const asGiven = isComposer && (coordTool === 'given' || !without.some((mark) => mark.given))
-      if (!current && !asGiven && others.length >= COORD_LETTER_MAX - Number(isComposer)) return
-      if (!current && asGiven && without.length + 1 > COORD_LETTER_MAX) return
+      if (!current && without.length >= COORD_LETTER_MAX) return
       const nextMarks = [
-        ...without.map((mark) => (asGiven ? { ...mark, given: false, showCoord: false } : mark)),
+        ...without,
         {
           x,
           y,

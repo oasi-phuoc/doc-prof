@@ -11,6 +11,9 @@ import sionSimplifiedMap from '@/math/media/spatial/sion-plan-simplifie.png'
 const mapImages = import.meta.glob<string>('../../math/media/spatial/{swiss,world,imaginary}/*-simplified.png', {
   eager: true, import: 'default', query: '?url',
 })
+const capitalCityImages = import.meta.glob<string>('../../math/media/spatial/capital-cities/*-simplified.webp', {
+  eager: true, import: 'default', query: '?url',
+})
 
 type MapPalette = Record<number, readonly [number, number, number]>
 const building = [229, 191, 167] as const
@@ -22,6 +25,7 @@ const palettes = {
   imaginary: { 122: [140, 96, 76], 139: [154, 184, 141], 153: [209, 156, 123], 166: [183, 140, 116],
     182: [219, 234, 207], 196: building, 226: water },
   world: { 224: [238, 235, 218], 255: water },
+  'capital-cities': { 113: [151, 121, 98], 185: water, 224: [235, 216, 197], 250: [245, 245, 232] },
 } satisfies Record<string, MapPalette>
 
 function mapPaletteValues(palette: MapPalette) {
@@ -57,6 +61,7 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
   const geneva = plan.id === GENEVA_MAP_ID
   const historic = plan.id === DEFAULT_REAL_MAP_ID
   const capitalMap = plan.family === 'europe' || plan.family === 'world'
+  const capitalCity = plan.family === 'capital-cities'
   const illustrated = plan.family === 'imaginary'
   const imageFolder = capitalMap ? 'world' : plan.family
   const variant = data.background === 'colored' ? 'colored' : 'simplified'
@@ -64,7 +69,8 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
   const id = useId()
   const palette = variant === 'colored' ? mapPalettes[historic ? 'sion' : geneva ? 'geneva' : imageFolder] : undefined
   const image = historic ? sionSimplifiedMap
-    : mapImages[`../../math/media/spatial/${imageFolder}/${plan.id}-simplified.png`]
+    : capitalCity ? capitalCityImages[`../../math/media/spatial/capital-cities/${plan.id}-simplified.webp`]
+      : mapImages[`../../math/media/spatial/${imageFolder}/${plan.id}-simplified.png`]
   const w = 432, h = 288, left = 23, top = axes ? 8 : 22, bottom = axes ? 23 : 0, right = axes ? 12 : 0
   const width = w + left + right, height = h + top + bottom
   const xAt = (index: number) => index * w / columns
@@ -122,14 +128,16 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
         </div>
         <figcaption>
           <span className="math-sion-legend">
-            {capitalMap ? <><span className="math-sion-border-key">Frontière</span>{palette && <span className="math-sion-water-key">Eau</span>}</>
+            {capitalCity ? <><span className="math-sion-road-key">Routes principales</span>{palette && <span className="math-sion-water-key">Eau</span>}</>
+              : capitalMap ? <><span className="math-sion-border-key">Frontière</span>{palette && <span className="math-sion-water-key">Eau</span>}</>
               : geneva ? <><span className="math-sion-green-key">Espaces verts</span><span className="math-sion-building-key">Bâtiments</span><span className="math-sion-water-key">Eau</span></>
                 : <><span className="math-sion-road-key">Route</span><span className="math-sion-path-key">Chemin à pied</span>
                   {palette && <><span className="math-sion-building-key">Bâtiments</span>{illustrated && <span className="math-sion-green-key">Espaces verts</span>}
                     {!historic && <span className="math-sion-water-key">Eau</span>}</>}
                 </>}
           </span>
-          {capitalMap ? <span>Natural Earth</span>
+          {capitalCity ? <span>{plan.label} · {plan.country} · Natural Earth, GeoNames, OurAirports</span>
+            : capitalMap ? <span>Natural Earth</span>
             : illustrated ? <span>Lieu imaginaire · Dessin original</span>
               : <>
                 {historic && <span>Dessin d’après © swisstopo</span>}

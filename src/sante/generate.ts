@@ -8,7 +8,7 @@ import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
-import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
+import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType, santeAnatomyListeningTopic } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
 import { santeIllustratedTheory } from './illustrated-theory'
 import { studyLessonItems, studyParagraph, studyWords } from '@/francais/study-lesson'
@@ -80,11 +80,12 @@ export function tryGenerateSanteBlock(
   const activity = santeActivityByType.get(selected.exerciseType)
   if (!activity) return null
   const bodyListening = selected.exerciseType === SANTE_BODY_LISTEN_TYPE
-  const listeningTopic = bodyListening && selected.santeListeningTrack === 'phrases' ? 'corps'
-    : activity.practice?.kind === 'ecouter' ? activity.practice.anatomy : undefined
+  const listeningTopic = santeAnatomyListeningTopic(selected)
   if (listeningTopic) {
-    const exercise = santeListeningExercise(listeningTopic, selected.count, rng, selected.santeListeningPhrases)
-    return { instruction: 'Écoutez chaque piste. Identifiez la partie du corps.',
+    const saved = selected.tcfExercise
+    const exercise = saved?.id === `sante-${listeningTopic}-pistes-anatomie` && saved.competence === 'CO' && saved.type_exercice === 'complet'
+      ? saved : santeListeningExercise(listeningTopic, selected.count, rng, selected.santeListeningPhrases)
+    return { instruction: exercise.consigne ?? 'Écoutez chaque piste. Identifiez la partie du corps.',
       items: listeningItems(exercise, rng, selected, true),
     }
   }

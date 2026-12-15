@@ -27,7 +27,7 @@ import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
-import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, realMapPlans } from '@/math/real-map-catalog'
+import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
 import { PARK_PERIMETER } from '@/math/park-perimeter'
 import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
@@ -437,6 +437,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     })
   }
   const mapPlan = activeBlock.exerciseType === REAL_MAP_TYPE ? realMapPlan(activeBlock.realMapId) : undefined
+  const mapSeries = realMapFamilies.find(({ id }) => id === mapPlan?.family)
+  const mapSeparatePages = activeBlock.realMapSeparatePages ?? (mapPlan?.family === 'europe' || mapPlan?.family === 'world')
   const parkPlans = activeBlock.exerciseType === PARK_PERIMETER ? parkScenesForVariant(activeBlock.numeracyVariant) : undefined
   const selectedParkPlan = parkPlans?.find(({ id }) => id === activeBlock.parkPerimeterScene)
   return (
@@ -749,15 +751,22 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               {activeBlock.exerciseType === TOWN_MAP && <TownMapFields block={activeBlock} updatePage={updatePage} />}
               {mapPlan && (
                 <>
-                  <SelectBox label="Série de plans" value={mapPlan.family} onChange={(family) => {
-                    const first = realMapPlans.find(plan => plan.family === family)
+                  <SelectBox label="Série de plans" value={mapSeries?.id ?? 'legacy'} onChange={(family) => {
+                    const first = selectableRealMapPlans.find(plan => plan.family === family)
                     if (first) updatePage({ realMapId: first.id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })
                   }}>
+                    {!mapSeries && <option value="legacy">Plan enregistré</option>}
                     {realMapFamilies.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>
                   <SelectBox label="Lieu du plan" value={mapPlan.id}
                     onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })}>
-                    {realMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                    {!selectableRealMapPlans.some(plan => plan.id === mapPlan.id) && <option value={mapPlan.id}>{mapPlan.label}</option>}
+                    {selectableRealMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                  </SelectBox>
+                  <SelectBox label="Mise en page du plan" value={mapSeparatePages ? 'separate' : 'combined'}
+                    onChange={value => updatePage({ realMapSeparatePages: value === 'separate' })}>
+                    <option value="combined">Plan et questions sur la même page</option>
+                    <option value="separate">Saut de page après le plan</option>
                   </SelectBox>
                   <div className="activity-settings-pair">
                     <SelectBox label="Fond du plan" value={activeBlock.sionMapBackground === 'colored' ? 'colored' : 'simplified'}

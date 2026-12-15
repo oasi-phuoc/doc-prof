@@ -1,6 +1,6 @@
 import { COUNT_PICTURES } from './counting-collections'
 import { formatAxesCoord } from './coord-reperage'
-import { QUADRANT_DEFAULT_POINTS, QUADRANT_MAX_POINTS, QUADRANT_RECOGNITION_INSTRUCTION } from './geometry-curriculum-practice'
+import { geometryPractice, QUADRANT_DEFAULT_POINTS, QUADRANT_MAX_POINTS, QUADRANT_RECOGNITION_INSTRUCTION } from './geometry-curriculum-practice'
 import { arrows } from './reperage-games'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { CoordScene, Difficulty, ExerciseType, MathItem } from './types'
@@ -13,6 +13,10 @@ export const reperageExercises = {
   quadrants: 'reperage-identifier-cadran',
   alignment: 'reperage-points-alignes',
 } as const
+
+export function isQuadrantBoard(type: string) {
+  return type === geometryPractice.coordinates || type === reperageExercises.quadrants
+}
 
 const type = (id: string, label: string, instruction: string, preferredCount: number, preferredColumns = 2): ExerciseType => ({
   id, topic: 'reperage', label, instruction, description: instruction, visual: 'geo',

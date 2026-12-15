@@ -1,6 +1,7 @@
 import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
 import { worksheetOperandOperation, worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { isQuadrantBoard } from '@/math/reperage-practice'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
@@ -72,7 +73,8 @@ import {
 } from '@/math/page-model'
 import { isTpmDomain } from '@/tpm/test'
 import { isTcmCfrDomain } from '@/tcm-cfr/test'
-import { santePracticeForType } from '@/sante/catalog'
+import { santeAnatomyListeningTopic, santePracticeForType } from '@/sante/catalog'
+import { resizeSanteListeningExercise } from '@/sante/pratique'
 import { santeReadingBank } from '@/sante/reading'
 import { keepTcfQuestionSettings } from '@/tcf/assessment'
 import { unusedTcfBankQuestions } from '@/tcf/ce-questions'
@@ -240,6 +242,20 @@ export function usePageConfig({
       if (!window.confirm('Remplacer cette activité et ses questions verrouillées ?')) return
     }
     const count = patch.count
+    const listening = count !== undefined && !patch.exerciseType && !Object.hasOwn(patch, 'tcfExercise')
+      ? santeAnatomyListeningTopic(activeBlock) : undefined
+    const currentListening = activeBlock.tcfExercise
+    if (count !== undefined && listening && currentListening?.competence === 'CO' && currentListening.type_exercice === 'complet' &&
+        currentListening.id === `sante-${listening}-pistes-anatomie`) {
+      const previous = { ...currentListening, questions: identifyTcfQuestions(currentListening).questions }
+      const resized = resizeSanteListeningExercise(previous, listening, count, createRng(seed + count))
+      if (!resized) {
+        window.alert('Cette quantité dépasse les pistes disponibles ou la limite des questions verrouillées.')
+        return
+      }
+      const exercise = identifyTcfQuestions(resized)
+      patch = { ...patch, ...keepTcfQuestionSettings(previous, exercise, activeBlock), tcfExercise: exercise, libreItems: undefined }
+    }
     const readingBank = count !== undefined && !patch.exerciseType && !Object.hasOwn(patch, 'tcfExercise')
       ? santeReadingBank(activeBlock.exerciseType) : undefined
     const currentReading = activeBlock.tcfExercise
@@ -460,11 +476,11 @@ export function usePageConfig({
     const fractionChoice = activeBlock.exerciseType === FRACTION_CHOICE_TRACK
     const replacesPqQuestions = patch.logistiquePqInterviewSubject !== undefined &&
       patch.logistiquePqInterviewSubject !== activeBlock.logistiquePqInterviewSubject
-    const singleMeasurement = isSingleMeasurementScene(activeBlock.exerciseType)
-    if (singleMeasurement && count !== undefined && activeBlock.a5RightLibre && !patch.exerciseType) {
+    const singleBoard = isSingleMeasurementScene(activeBlock.exerciseType) || isQuadrantBoard(activeBlock.exerciseType)
+    if (singleBoard && count !== undefined && activeBlock.a5RightLibre && !patch.exerciseType) {
       patch = { ...patch, a5RightLibre: { ...activeBlock.a5RightLibre, count } }
     }
-    const resizesAppliedItems = !singleMeasurement && !replacesPqQuestions && (fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
+    const resizesAppliedItems = !singleBoard && !replacesPqQuestions && (fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
       inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||

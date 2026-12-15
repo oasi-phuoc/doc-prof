@@ -1,24 +1,24 @@
 import genevaLandmarks from './media/spatial/swiss/geneve-reperes.json'
 import towns from './media/spatial/swiss/towns.json'
 import historicSion from './media/spatial/swiss/sion-historique-reperes.json'
-import capitalPlans from './media/spatial/world/plans.json'
+import capitalCities from './media/spatial/capital-cities/plans.json'
+import continentalPlans from './media/spatial/world/plans.json'
 import imaginaryPlans from './media/spatial/imaginary/plans.json'
 
 export type MapPoint = { name: string; x: number; y: number; country?: string }
 export type GridPoint = MapPoint & { column: number; row: number; code: string }
 export type RealMapGrid = { columns: number; rows: number }
 export const realMapFamilies = [
-  { id: 'swiss', label: 'Suisse · villes et villages' },
-  { id: 'europe', label: 'Europe · capitales' },
-  { id: 'world', label: 'Monde · capitales' },
-  { id: 'imaginary', label: 'Plans imaginaires' },
+  { id: 'swiss', label: 'Villes de Suisse' },
+  { id: 'capital-cities', label: 'Capitales du monde' },
 ] as const
-export type RealMapFamily = (typeof realMapFamilies)[number]['id']
+export type RealMapFamily = (typeof realMapFamilies)[number]['id'] | 'europe' | 'world' | 'imaginary'
 
 export type RealMapPlan = {
   id: string
   label: string
   family: RealMapFamily
+  country?: string
   grid: RealMapGrid
   places: GridPoint[]
 }
@@ -53,14 +53,14 @@ export const SION_PLACES = historicSion.map(place => withGrid(place, SION_GRID))
 
 const sion: RealMapPlan = {
   id: DEFAULT_REAL_MAP_ID,
-  label: 'Sion · centre historique',
+  label: 'Sion',
   family: 'swiss',
   grid: SION_GRID,
   places: SION_PLACES,
 }
 
-function cataloguePlans(entries: Array<{ id: string; label: string; places: MapPoint[] }>, family: RealMapFamily): RealMapPlan[] {
-  return entries.map(({ id, label, places }) => ({ id, label, family, grid: SION_GRID, places: places.map(place => withGrid(place, SION_GRID)) }))
+function cataloguePlans(entries: Array<{ id: string; label: string; country?: string; places: MapPoint[] }>, family: RealMapFamily): RealMapPlan[] {
+  return entries.map(({ id, label, country, places }) => ({ id, label, family, country, grid: SION_GRID, places: places.map(place => withGrid(place, SION_GRID)) }))
 }
 
 const geneva: RealMapPlan = {
@@ -72,10 +72,18 @@ export const realMapPlans: RealMapPlan[] = [
   sion,
   geneva,
   ...cataloguePlans(towns.filter(town => town.id !== 'geneve'), 'swiss'),
-  ...cataloguePlans(capitalPlans.filter(plan => plan.family === 'europe'), 'europe'),
-  ...cataloguePlans(capitalPlans.filter(plan => plan.family === 'world'), 'world'),
+  ...cataloguePlans(capitalCities, 'capital-cities'),
+  ...cataloguePlans(continentalPlans.filter(plan => plan.family === 'europe'), 'europe'),
+  ...cataloguePlans(continentalPlans.filter(plan => plan.family === 'world'), 'world'),
   ...cataloguePlans(imaginaryPlans, 'imaginary'),
 ]
+
+const swissCityIds = new Set([
+  DEFAULT_REAL_MAP_ID, GENEVA_MAP_ID, 'bale', 'berne', 'bienne', 'brigue', 'fribourg', 'lausanne', 'lucerne',
+  'martigny', 'monthey', 'neuchatel', 'sierre', 'viege', 'zurich',
+])
+
+export const selectableRealMapPlans = realMapPlans.filter(({ id, family }) => family === 'capital-cities' || swissCityIds.has(id))
 
 export function realMapPlan(id?: string, grid?: RealMapGrid): RealMapPlan {
   const plan = realMapPlans.find((plan) => plan.id === (id === 'geneve' ? GENEVA_MAP_ID : id)) ?? sion

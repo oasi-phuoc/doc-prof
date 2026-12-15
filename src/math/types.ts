@@ -220,9 +220,9 @@ export type CoordShape =
 export type CoordVariant = 'cells' | 'polygon' | 'polar' | 'axes'
 export type CoordAxis = 'letters' | 'letters-y' | 'numeric'
 /** Côté physique d’un carré du tableau, en millimètres. */
-export type CoordCellMm = 3 | 4 | 5 | 6 | 8 | 10
+export type CoordCellMm = CoordAxesCellMm | CoordFormesCellMm
 /** Carrés des repères à cadrans / droites / construction. */
-export type CoordAxesCellMm = 3 | 4 | 5
+export type CoordAxesCellMm = 3 | 4 | 5 | 6 | 10 | 14
 /** Carrés des tableaux de formes (lire / placer). */
 export type CoordFormesCellMm = 6 | 8 | 10
 /** Nombre de carrés pour une unité de graduation. */
@@ -1243,6 +1243,7 @@ export type ExerciseBlock = {
   realMapRows?: number
   realMapNotation?: RealMapSettings['notation']
   realMapQuestionCount?: number
+  realMapSeparatePages?: boolean
   realMapQuestionSelection?: RealMapSettings['questionSelection']
   parkPerimeterScene?: string
   townMapScene?: string
@@ -1309,9 +1310,11 @@ export type ExerciseBlock = {
   coordBoardLayout?: CoordBoardLayout
   coordSymmetryAxis?: 'x' | 'y'
   coordMarks?: CoordMark[]
+  /** Nombre de points dont les coordonnées sont données en composition automatique. */
+  coordGivenCount?: number
   /** Étendue à 4 cadrans (−n à +n) ; maximum positif de chaque axe pour le TCM CFR 28. */
   coordRange?: number
-  /** Côté du carré (3/4/5 mm cadrans, 6/8/10 mm formes). */
+  /** Côté du carré en millimètres. */
   coordCellMm?: CoordCellMm
   /** Graduation : 1 ou 2 carrés pour une unité. */
   coordUnitSquares?: CoordUnitSquares
@@ -1544,6 +1547,7 @@ export type WorksheetDocument = {
 export type WorksheetBlock = {
   geometryWorkshopPart?: 'figures' | 'clues'
   realMapPart?: 'map' | 'questions' | 'combined'
+  realMapRotated?: boolean
   /** Original block index when manual page breaks distribute exercises across sheets. */
   sourceBlockIndex?: number
   /** Index du document si un exercice CE a été découpé en plusieurs supports. */
