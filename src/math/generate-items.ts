@@ -39,7 +39,8 @@ import { generateLengthConversionBatch, tryGenerateConversion } from './conversi
 import { tryGenerateConversionPractice } from './conversion-practice'
 import { tryGenerateTpmItems } from '@/tpm/items'
 import { figureConstructionItems, type FigureCompletionVariant, type TargetShape } from './figure-construction'
-import { schoolNamingFigures, tryGenerateFigure } from './figures-school'
+import { powerNotation } from './power-practice'
+import { FIGURE_PROPERTIES, schoolFigureChoices, schoolNamingFigures, tryGenerateFigure } from './figures-school'
 import { tryGenerateShapeProperties } from './shape-properties'
 import { generateFractionDecimals, generateFractionFigures } from './fraction-shapes'
 import { tryGenerateGeometryPractice } from './geometry-practice'
@@ -148,6 +149,26 @@ export function generateItems(
   if (illustratedArithmetic) return illustratedArithmetic
   const constructionsForShape = figureConstructionItems(typeId, count, rng, coordOptions?.targetShape, coordOptions?.figureCompletionVariant)
   if (constructionsForShape) return constructionsForShape
+  if (typeId === FIGURE_PROPERTIES) {
+    const choices = shuffle(rng, schoolFigureChoices(typeId))
+    return Array.from({ length: count }, (_, index) => ({ ...choices[index % choices.length]!.item }))
+  }
+  if (typeId === 'puissances-calcul') {
+    const options: MathItem[] = []
+    const limit = Math.min(Number.MAX_SAFE_INTEGER, range?.resultMax ?? Infinity)
+    const baseMax = Math.min(999, range?.max ?? 10)
+    const exponentMax = Math.min(15, range?.secondMax ?? 4)
+    for (let exponent = Math.max(1, Math.ceil(range?.secondMin ?? 1)); exponent <= exponentMax; exponent++) {
+      for (let base = Math.max(1, Math.ceil(range?.min ?? 1)); base <= baseMax; base++) {
+        const result = base ** exponent
+        if (result > limit) break
+        options.push({ layout: 'inline', prompt: `${powerNotation(base, exponent)} =`, answer: String(result) })
+      }
+    }
+    if (!options.length) return [noWorksheetValues()]
+    const series = shuffle(rng, options)
+    return Array.from({ length: count }, (_, index) => ({ ...series[index % series.length]! }))
+  }
   if (typeId === 'figures-nommer') return schoolNamingFigures(count, rng)
   if (typeId === CONNECT_NUMBERS) return numberDrawingItems(count, rng, coordOptions?.numberDrawingMode, coordOptions?.numberDrawingTemplateId, range)
   if (typeId === COUNT_COLLECTIONS) {
@@ -189,7 +210,7 @@ export function generateItems(
   const arithmeticRange = range ?? decimalDefaults
   const freeArithmetic = arithmeticRange?.decimals && usesRandomColumnDecimals(typeId)
     ? generateRandomDecimalColumns(typeId, rng, count, arithmeticRange)
-    : arithmeticRange && (arithmeticRange.decimals || arithmeticRange.resultMax !== undefined || decimalDefaults) &&
+    : arithmeticRange &&
       tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
   if (typeId === TOWN_MAP) return townMapItems(rng, difficulty, coordOptions?.townMapScene, coordOptions?.townMapQuestionCount, coordOptions?.townMapQuestionTypes)
@@ -261,7 +282,7 @@ function generateOne(
   if (routed) return routed
   const max = upperBound(difficulty, range)
   const nMax = range ? range.max : nombreBound(difficulty)
-  if (range?.resultMax !== undefined && (typeId === 'addition-comparer' || typeId === 'soustraction-comparer')) {
+  if (range && (typeId === 'addition-comparer' || typeId === 'soustraction-comparer')) {
     const arithmetic = typeId === 'addition-comparer' ? 'addition-ligne' : 'soustraction-ligne'
     const [first, second] = tryGenerateFreeArithmetic(arithmetic, rng, 2, range) ?? []
     if (first?.result === undefined || second?.result === undefined) return noWorksheetValues()
@@ -771,14 +792,6 @@ function generateOne(
         return relativeCalculation('÷', aa, bb, aa / bb)
       }
       return relativeCalculation(mul ? '×' : '÷', a, b, result)
-    }
-    case 'puissances-calcul': {
-      const exponents = [2, 3].filter(p => range?.resultMax == null || Math.ceil(range.min) ** p <= range.resultMax)
-      if (!exponents.length) return noWorksheetValues()
-      const p = pick(rng, exponents)
-      const a = range ? pickInRange(rng, { ...range, max: Math.min(range.max, (range.resultMax ?? Infinity) ** (1 / p)) }) : int(rng, 2, 9)
-      const result = roundToPlaces(a ** p, 6)
-      return { layout: 'inline', prompt: `${fmt(a)}${p === 2 ? '²' : '³'} =`, answer: fmt(result) }
     }
     case 'puissances-10': {
       const min = range ? Math.ceil(range.min) : 1

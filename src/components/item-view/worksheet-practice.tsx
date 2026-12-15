@@ -10,6 +10,7 @@ import { VisualShapesView } from './visual-shapes'
 import { PythagorasView } from './pythagoras'
 import { OperationPropertiesView } from './operation-properties'
 import { powerNotation, powerProduct, type PowerPractice } from '@/math/power-practice'
+import { POWER_CALCULATE, POWER_OPERATIONS, POWER_SIMPLIFY } from '@/math/power-templates'
 import { NumberCrosswordsView } from './number-crosswords'
 import cubePicture from '@/math/media/base-ten/cube.png'
 import { PictureAnswer, TileGrid } from './picture-elements'
@@ -484,7 +485,7 @@ function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: 
   }
 }
 
-export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+export function WorksheetPracticeView({ activity, show, powerColumnSample }: { activity: WorksheetPractice; show: boolean; powerColumnSample?: string }) {
   if (activity.numberCrossword) return <NumberCrosswordsView series={activity.numberCrossword} show={show} />
   if (activity.fractionPriority) {
     const { expression, development } = activity.fractionPriority
@@ -497,10 +498,26 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
   }
   if (activity.powerQuestion) {
     const { template, prompt, lines, explanation } = activity.powerQuestion
-    return <div className="practice-math-card power-template-question" data-power-template={template}>
-      {prompt && <p>{renderMathInstruction(prompt)}</p>}
+    const [expression, response] = lines[0] ?? []
+    if (typeof expression === 'string' && response && typeof response !== 'string') {
+      const formula = expression.replace(/\s*=\s*$/, '')
+      if (template.startsWith(POWER_OPERATIONS + '-')) return <div className="power-development" data-power-template={template}>
+        <strong>{renderMathText(formula)}</strong>
+        <div className="draft-pad with-grid" aria-label="Grille de développement" />
+        <div className="power-result">Résultat : <span>{show && response.answer}</span></div>
+      </div>
+      if (template.startsWith(POWER_SIMPLIFY + '-')) return <div className="power-simplify" data-power-template={template}>
+        <span className="power-simplify-expression" data-column-sample={powerColumnSample}>{formula}</span><span>=</span>
+        <span className="power-simplify-answer" aria-label="Réponse">{show && renderMathText(response.answer)}</span>
+      </div>
+    }
+    const calculation = template.startsWith(POWER_CALCULATE + '-')
+    return <div className={calculation ? 'power-template-question' : 'practice-math-card power-template-question'} data-power-template={template}>
+      {!calculation && prompt && <p>{renderMathInstruction(prompt)}</p>}
       {lines.map((parts, index) => <div className="power-template-line" key={index}>
         {parts.map((part, i) => typeof part === 'string' ? <span key={i}>{renderMathText(part)}</span>
+          : calculation && part.label === 'Exposant' ? <sup className="power-template-exponent" key={i}>
+            <PictureAnswer label={part.label} value={show ? part.answer : undefined} /></sup>
           : <PictureAnswer key={i} label={part.label} className={['Ordre des expressions', 'Phrase réponse', 'Calcul avec une puissance'].includes(part.label) ? 'power-template-wide' : ''}
             value={show ? renderMathText(part.answer) : undefined} />)}
       </div>)}

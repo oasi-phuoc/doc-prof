@@ -11,7 +11,8 @@ import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
-import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOTS_TOPIC } from './power-practice'
+import { POWER_CHAINS, POWER_PROBLEMS } from './power-templates'
+import { POWER_CUBES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOTS_TOPIC } from './power-practice'
 import { NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
 import { rootPracticeTypes } from './root-practice'
 import { archivedPriorityPracticeTypes, priorityPracticeTypes } from './priority-practice'
@@ -29,7 +30,7 @@ import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './m
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_EXPRESSION_THEORIES, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_EXPRESSION_THEORIES, ARCHIVED_POWER_THEORIES, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -265,6 +266,7 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedWorksheetPracticeIds = new Set([
+  POWER_CUBES, POWER_CHAINS, POWER_PROBLEMS,
   'nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant', LEGACY_HEXAGON_ADDITION,
   'estimation-remplacer-nombres-ronds', 'estimation-placer-resultats', 'estimation-nombres-cibles',
   'decimaux-placer-droite', 'decimaux-correspondances', 'decimaux-monnaie-rendue',
@@ -288,6 +290,8 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 
 const archivedMathPractices = [
   ...archivedPriorityPracticeTypes,
+  ...ARCHIVED_POWER_THEORIES.map(id => theoryType(id, 'puissances', mathTheoryUnitForType(id)!.label)),
+  t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
   t('expressions-developper', 'expressions', 'Développement', 'Développer 3(x + 4).', 'Développez, puis réduisez si besoin.', 'ligne', { preferredColumns: 2 }),
   t('expressions-equivalentes', 'expressions', 'Vérifier des expressions équivalentes', 'Développer ou trouver un contre-exemple.', 'Comparez les deux expressions et justifiez votre réponse.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('expressions-evaluer-avances', 'expressions', 'Évaluer (puissances)', 'Évaluer avec des carrés et des cubes.', 'Évaluez les expressions avec des puissances. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),
@@ -941,8 +945,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Compléter une multiplication ou une division de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.',
     'ligne', { preferredColumns: 2, preferredCount: 8 }),
 
-  t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
-  t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
+  t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne', { preferredCount: 12, preferredColumns: 3 }),
   t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
   ...rootPracticeTypes,
   t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer une expression avec des signes de groupement.',

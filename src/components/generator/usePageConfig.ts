@@ -1,5 +1,6 @@
 import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
 import { worksheetOperandOperation, worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
+import { drawPowerSquares, POWER_SQUARES } from '@/math/power-practice'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { isQuadrantBoard } from '@/math/reperage-practice'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
@@ -473,6 +474,7 @@ export function usePageConfig({
     }
     const resizePictureComparison = isPortraitComparison(activeBlock.exerciseType) || activeBlock.exerciseType === comparisonTypes.parcels
     const problemLimit = groupedProblemQuestionLimit(activeBlock.exerciseType, activeBlock.problemSelection)
+    const powerSquares = activeBlock.exerciseType === POWER_SQUARES && activeBlock.numeracyVariant !== 'racine'
     const fractionChoice = activeBlock.exerciseType === FRACTION_CHOICE_TRACK
     const replacesPqQuestions = patch.logistiquePqInterviewSubject !== undefined &&
       patch.logistiquePqInterviewSubject !== activeBlock.logistiquePqInterviewSubject
@@ -480,7 +482,7 @@ export function usePageConfig({
     if (singleBoard && count !== undefined && activeBlock.a5RightLibre && !patch.exerciseType) {
       patch = { ...patch, a5RightLibre: { ...activeBlock.a5RightLibre, count } }
     }
-    const resizesAppliedItems = !singleBoard && !replacesPqQuestions && (fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
+    const resizesAppliedItems = !singleBoard && !replacesPqQuestions && (powerSquares || fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
       inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
@@ -568,7 +570,9 @@ export function usePageConfig({
           const config = pageAsConfig(page, { ...fixed, libreItems: undefined })
           function resize(items: MathItem[], localSeed: number, id?: string) {
             const kept = trimUnlockedItems(items, fixed.count)
-            if (fractionChoice) {
+            if (powerSquares && kept.length < fixed.count) {
+              kept.push(...drawPowerSquares(fixed.count - kept.length, createRng(baseSeed + localSeed), kept))
+            } else if (fractionChoice) {
               const lines = kept.flatMap(({ worksheetPractice }) => worksheetPractice?.fractionChoice && worksheetPractice.track
                 ? [worksheetPractice.track] : [])
               if (lines.length !== kept.length) return buildPage(config, baseSeed + localSeed, 1, seed).items

@@ -10,7 +10,7 @@ import { isOperationPropertyPractice, operationPropertyItems, operationPropertyT
 import { isVisualShapesPractice, visualShapesItems, visualShapesTypes, type VisualShapesPractice } from './visual-shapes'
 import { isPythagorasPractice, pythagorasItems, pythagorasTypes, type PythagorasPractice } from './pythagoras'
 import { isPowerPractice, powerPracticeItems, powerPracticeTypes, type PowerPractice } from './power-practice'
-import { isPowerTemplate, powerTemplateItems, powerTemplateTypes, type PowerQuestion } from './power-templates'
+import { isPowerTemplate, POWER_COMPARE, powerTemplateItems, powerTemplateTypes, type PowerQuestion } from './power-templates'
 import { FRACTION_PRIORITIES, fractionPrioritiesType, fractionPriorityItems, type FractionPriorityQuestion } from './fraction-priorities'
 import { NUMBER_CROSSWORDS, drawNumberCrossword, numberCrosswordAnswers, numberCrosswordExercise, type NumberCrosswordSeries } from './number-crosswords'
 
@@ -807,7 +807,14 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
   if (isVisualShapesPractice(type)) return visualShapesItems(type, count, rng)
   if (isPythagorasPractice(type)) return pythagorasItems(type, count, rng, level, variant, range)
   if (isPowerPractice(type)) return powerPracticeItems(type, count, rng, level, variant)
-  if (isPowerTemplate(type)) return powerTemplateItems(type, count, rng, level)
+  if (isPowerTemplate(type)) {
+    const items = powerTemplateItems(type, count, rng, level)
+    if (type !== POWER_COMPARE) return items
+    return items.map(({ worksheetPractice, answer }) => {
+      const parts = worksheetPractice!.powerQuestion!.lines[0]!
+      return { layout: 'compare', left: String(parts[0]), right: String(parts.at(-1)), answer }
+    })
+  }
   if (type === FRACTION_PRIORITIES) return fractionPriorityItems(count, rng, level, templateRng)
   if (type === NUMBER_CROSSWORDS) {
     const series = drawNumberCrossword(rng)

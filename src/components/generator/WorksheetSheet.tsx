@@ -39,6 +39,7 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
 import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
+import { POWER_SIMPLIFY } from '@/math/power-templates'
 import { PRIORITIES_EXERCISE } from '@/math/power-practice'
 import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
@@ -626,7 +627,14 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const commonArgumentsWidth = commonNumberEquations
     ? Math.max(0, ...block.items.map(item => COMMON_NUMBER_EQUATION.exec(item.prompt ?? '')?.[2]?.length ?? 0))
     : 0
-  const columnGap = blockColumns > 1 ? block.columnGapPx ??
+  // Chaque colonne partage la largeur de son calcul le plus long, dans la police de la fiche.
+  const powerSamples = block.exerciseType === POWER_SIMPLIFY
+    ? Array.from({ length: blockColumns }, (_, column) => block.items.flatMap((item, index) => {
+      const expression = item.worksheetPractice?.powerQuestion?.lines[0]?.[0]
+      return index % blockColumns === column && typeof expression === 'string' ? [expression.replace(/\s*=\s*$/, '')] : []
+    }).join('\n')) : undefined
+  const columnGap = block.exerciseType === POWER_SIMPLIFY && blockColumns > 1
+    ? Math.max(25, block.columnGapPx ?? 0) : blockColumns > 1 ? block.columnGapPx ??
     (block.exerciseType === 'figures-nommer' ? (asHalf ? 25 : 40)
       : commonNumberEquations ? (asHalf ? 24 : 32)
       : block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
@@ -845,7 +853,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
           {
             rowGap: priorityGrid ? 50 : isIntegerTrackPractice(block.exerciseType)
               ? `calc(${block.questionGapPx == null ? 'var(--ex-grid-row-gap)' : `${block.questionGapPx}px`} + ${TRACK_QUESTION_EXTRA_GAP}px)`
-              : block.questionGapPx,
+              : block.questionGapPx ?? (powerSamples ? 22 : undefined),
             columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
             '--sheet-columns': blockColumns,
             '--common-number-arguments-width': commonArgumentsWidth ? `${commonArgumentsWidth}ch` : undefined,
@@ -933,6 +941,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
             ? item.pictureMath : undefined
           return (
             <ItemView
+              powerColumnSample={powerSamples?.[index % blockColumns]}
               grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
               letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
               santeVocabulary={domain === 'santé'}

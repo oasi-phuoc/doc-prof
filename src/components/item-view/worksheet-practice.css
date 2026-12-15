@@ -592,10 +592,37 @@
   background: repeating-linear-gradient(to right, transparent 0 calc(var(--tile-side) - 1px), var(--purple) calc(var(--tile-side) - 1px) var(--tile-side)),
     repeating-linear-gradient(to bottom, var(--lavender) 0 calc(var(--tile-side) - 1px), var(--purple) calc(var(--tile-side) - 1px) var(--tile-side));
 }
+[data-exercise-type="puissances-carres-images"] .practice-power-square {
+  --square-space: 112px;
+  width: 100%;
+  grid-template-columns: var(--square-space) minmax(0, 1fr);
+  grid-template-rows: minmax(var(--square-space), auto);
+}
+[data-exercise-type="puissances-carres-images"] .practice-power-square .picture-tile-grid {
+  justify-self: center;
+  --tile-side: min(11px, round(down, calc((var(--square-space) - 2px) / var(--tile-columns)), 1px));
+}
+.a5-half [data-exercise-type="puissances-carres-images"] .practice-power-square {
+  --square-space: 72px;
+  padding: .35em;
+}
 .practice-power-square-values { display: grid; justify-items: center; text-align: center; gap: .2em; }
 .practice-power-equation { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .45em; }
 .practice-power-expression { font-weight: 700; }
-.practice-power-expression sup .picture-answer { min-width: 1.75em; min-height: 1.05em; padding-inline: .1em; }
+.power-template-exponent { align-self: flex-start; margin-inline-start: -.35em; }
+.power-template-line:has(.power-template-exponent) { align-items: flex-end; }
+.power-template-line .power-template-exponent .picture-answer,
+.practice-power-expression sup .picture-answer {
+  width: 4mm;
+  height: 4mm;
+  font-size: 10pt;
+  line-height: 1;
+  min-width: 0;
+  min-height: 0;
+  margin-inline-start: .15em;
+  padding: 0;
+  border: 1px solid var(--math-response-line, currentColor);
+}
 .practice-power-layers {
   display: grid;
   grid-template-columns: repeat(var(--cube-layers), minmax(0, 1fr));
@@ -655,6 +682,24 @@
 .a5-half .number-crossword { --crossword-side: 2.05em; font-size: .85em; }
 .a5-half .number-crossword-clues { gap: .55em; }
 .a5-half .number-crossword-table tbody td { width: var(--crossword-side, 2.65em); height: var(--crossword-side, 2.65em); }
+[data-exercise-type="puissances-effectuer-calculs"] .exercise-grid > .exercise-item,
+[data-exercise-type="puissances-carres-images"] .exercise-grid > .exercise-item { padding-block: 0; }
+.power-development { display: grid; gap: 5px; }
+.power-development .draft-pad.with-grid { --grid-rows: 4; --grid-cols: 34; margin: 0; }
+.a5-half .power-development .draft-pad.with-grid { --grid-cols: 26; }
+.power-result { display: flex; gap: .5em; align-items: baseline; }
+.power-result > span, .power-simplify-answer {
+  flex: 1; min-height: 1.35em; border-bottom: 1px solid; color: var(--math-answer-color, var(--purple));
+}
+.power-simplify {
+  display: flex; align-items: baseline; line-height: 1.55; overflow-wrap: anywhere;
+}
+[data-exercise-type="puissances-simplifier"] .exercise-item > .item-number { flex-basis: 1.55em; }
+.power-simplify-expression { width: max-content; max-width: 65%; margin-inline-end: 15px; }
+.power-simplify-expression::after {
+  content: attr(data-column-sample); display: block; white-space: pre; height: 0; overflow: hidden; visibility: hidden;
+}
+.power-simplify-answer { margin-inline-start: .25em; text-align: center; max-width: 4.5em; }
 .power-template-question p { margin: 0; }
 .power-template-line { display: flex; column-gap: .35em; row-gap: .38em; flex-wrap: wrap; align-items: center; min-width: 0; }
 .power-template-line + .power-template-line { margin-top: .5em; }

@@ -1,3 +1,4 @@
+import { powerNotation } from './power-practice'
 import { FRACTION_OPERATIONS, fractionOperation } from './fraction-exercises'
 import { inlineOp, fmt, frac, gcd, lcm, roundTo, simplify } from './column-arith'
 import { roundToPlaces } from './difficulty'
@@ -240,13 +241,14 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
     case 'puissances-calcul':
     case 'puissances-10': {
       const exponents = '⁰¹²³⁴⁵⁶⁷⁸⁹'
-      const exponent = exponents.indexOf(prompt.match(/[¹²³⁴⁵⁶⁷⁸⁹]/)?.[0] ?? '²')
+      const exponent = Number([...(prompt.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/)?.[0] ?? '²')].map(digit => exponents.indexOf(digit)).join(''))
       const isTen = type === 'puissances-10'
-      return editor(isTen ? [field('Exposant', exponent, 1, 9)] :
-        [field('Base', a!, 0, 999), field('Exposant', exponent, 1, 4)], ([x, y]) => {
+      return editor(isTen ? [field('Exposant', exponent, 1, 15)] :
+        [field('Base', a!, 0, 999), field('Exposant', exponent, 1, 15)], ([x, y]) => {
         const base = isTen ? 10 : x!
         const power = isTen ? x! : y!
-        return withCode(`${base}${exponents[power]} =`, fmt(base ** power))
+        if (!Number.isSafeInteger(base ** power)) return 'Réduisez la base ou l’exposant pour obtenir un résultat exact.'
+        return withCode(`${powerNotation(base, power)} =`, String(base ** power))
       })
     }
     case 'puissances-racine':

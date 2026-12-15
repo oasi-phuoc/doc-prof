@@ -36,7 +36,7 @@ test('les séries de nombres croisés, les gabarits de puissances et les calculs
 
     for (const [type, count] of Object.entries(powerTemplateCounts)) {
       assert(count >= 100, type)
-      assert(typesForTopic('puissances').some(entry => entry.id === type))
+      assert.equal(typesForTopic('puissances').some(entry => entry.id === type), !['puissances-chaines', 'puissances-problemes'].includes(type))
       const drawn = new Set()
       for (let seed = 1; seed <= 280; seed++) {
         const items = powerTemplateItems(type, 12, createRng(seed * 1_000_003), 'avance')

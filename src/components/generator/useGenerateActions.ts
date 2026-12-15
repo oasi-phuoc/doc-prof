@@ -36,7 +36,7 @@ import { hasFlatRegeneration, isIndependentListProfile, liveEditorProfile } from
 import { arithmeticActivityId, hasLockedItems, identifyItems, rerollFlatActivity, worksheetActivityIds } from '@/components/generator/libre/flat-items'
 import { clearLibreContentFreeze } from '@/components/generator/page-helpers'
 import { sameActivityInput } from '@/math/worksheet-build-cache'
-import { hasNumericWorksheetBank, renewedWorksheetSeed } from '@/math/worksheet-renewal'
+import { renewedWorksheetSeed } from '@/math/worksheet-renewal'
 import { blockItemsForConfig, tcfExerciseOnConfig, type SheetBlockItems } from '@/components/generator/sheet-items'
 import { patchBlockSeedForHalf } from '@/components/generator/sheet-format'
 import { isTpmFamilyExercise, recalcTpmLibreItems } from '@/tpm/libre-recalc'
@@ -349,12 +349,13 @@ export function useGenerateActions({
       rerollFlatActivity(entry, index, targetBlock, seed, nextSeed, reserved ?? worksheetActivityIds(current),
         selection, editedHalf, renderedActivity(page, index, targetBlock, editedHalf))
     const drawSeed = wholeSheet ? nextSeed + index * 7919 + targetBlock * 10007 : nextSeed
+    const math = page.domain === 'algèbre' || page.domain === 'géométrie'
     const variedSeed = () => {
-      if (page.domain !== 'algèbre' || !hasNumericWorksheetBank(block.exerciseType) || block.numberLibre) return nextSeed
+      if (!math || profile === 'theorie') return nextSeed
       const previous = renderedActivity(page, index, targetBlock, half)
       if (!previous) return nextSeed
       const context = half ? { ...page, worksheetPaper: 'a5' as const } : page
-      return renewedWorksheetSeed(pageAsConfig(context, block), seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP, seed, nextSeed, previous)
+      return renewedWorksheetSeed(pageAsConfig(context, { ...block, coordLibre: false }), seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP, seed, nextSeed, previous)
     }
     if (template && template.difficulty === block.difficulty) {
       if (hasLockedItems(block)) return page
@@ -445,7 +446,7 @@ export function useGenerateActions({
         return contentSeed === undefined ? page : setPageBlock(page, targetBlock, patchBlockSeedForHalf(block, half, contentSeed))
       }
       const protectedLeft = half !== 'right' && block.libreItems?.some(({ libreLocked }) => libreLocked)
-      if (libreMode || (customizedArithmetic || protectedLeft) && half !== 'right' || half === 'right' && block.a5RightLibre) {
+      if (libreMode && (!math || target) || (customizedArithmetic || protectedLeft) && half !== 'right' || half === 'right' && block.a5RightLibre) {
         return rerollFlat(page, half)
       }
       if (half === 'left' && block.a5RightLibre) {

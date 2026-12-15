@@ -108,6 +108,8 @@ export const ARCHIVED_OBJECT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-objet
 export const ARCHIVED_CAPACITY_THEORY = `${MATH_THEORY_PREFIX}${MEASUREMENT_TOPIC}-contenance`
 export const ARCHIVED_RELIEF_THEORY = `${MATH_THEORY_PREFIX}reperage-courbes-niveau`
 const archivedExpressionUnits = new Set(['lire-et-ecrire', 'puissances', 'double-distributivite', 'equivalence'])
+const archivedPowerUnits = new Set(['dix', 'chaines', 'situations'])
+export const ARCHIVED_POWER_THEORIES = [...archivedPowerUnits].map(id => `${MATH_THEORY_PREFIX}puissances-${id}`)
 export const ARCHIVED_EXPRESSION_THEORIES = [...archivedExpressionUnits].map(id => `${MATH_THEORY_PREFIX}expressions-${id}`)
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
 export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
@@ -901,7 +903,8 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
     // La planche de vocabulaire occupe la place de la théorie II des figures.
-    const earlierArchived = topic === 'expressions' ? plan.slice(0, index).filter(unit => archivedExpressionUnits.has(unit.id)).length : 0
+    const archived = topic === 'expressions' ? archivedExpressionUnits : topic === 'puissances' ? archivedPowerUnits : undefined
+    const earlierArchived = archived ? plan.slice(0, index).filter(unit => archived.has(unit.id)).length : 0
     const lessonIndex = topic === 'figures' && index > 0 ? index + 1 : index - earlierArchived
     const numeral = targetTopic === PRIORITIES_TOPIC ? 'I' : theoryNumerals[lessonIndex] ?? String(lessonIndex + 1)
     const numberStudy = topic === 'nombres' && (id === 'numeration' || id === 'pair') ? id === 'numeration' ? 'place-value' : 'parity' : undefined
@@ -931,7 +934,7 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
 const archivedTheoryIds = new Set([
   ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY,
   ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_RELIEF_THEORY,
-  ...ARCHIVED_EXPRESSION_THEORIES, ...ARCHIVED_CONVERSION_THEORIES,
+  ...ARCHIVED_POWER_THEORIES, ...ARCHIVED_EXPRESSION_THEORIES, ...ARCHIVED_CONVERSION_THEORIES,
   ...[...archivedFigureUnits].map(id => `${MATH_THEORY_PREFIX}figures-${id}`),
 ])
 const archivedTheoryUnits: MathTheoryUnit[] = [

@@ -33,7 +33,7 @@ import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_
 import { OBJECT_SHAPES, SHAPE_ASSEMBLY, SHAPE_VOCABULARY_PRACTICE } from './visual-shapes'
 import { PYTHAGORAS_CHECK, PYTHAGORAS_CONTEXT, PYTHAGORAS_EQUATION, PYTHAGORAS_GRID, PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_IDENTIFY, PYTHAGORAS_LEG, PYTHAGORAS_SQUARES, PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
-import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
+import { POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
 import { POWER_CALCULATE, POWER_CHAINS, POWER_COMPARE, POWER_OPERATIONS, POWER_PROBLEMS, POWER_SIMPLIFY } from './power-templates'
 import { NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
 import { FRACTION_PRIORITIES } from './fraction-priorities'
@@ -181,7 +181,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Le chiffre inscrit dans une case doit convenir à la ligne et à la colonne.'),
   ],
   puissances: [
-    unit('carres-racines', ['puissances', 'puissances-signes-theorie'], [POWER_SQUARES, POWER_CUBES, POWER_NOTATION, 'puissances-calcul', POWER_MISSING],
+    unit('carres-racines', ['puissances', 'puissances-signes-theorie'], [POWER_SQUARES, POWER_NOTATION, 'puissances-calcul', POWER_MISSING],
       '3² signifie 3 × 3.', 'La base est le nombre qui se répète. L’exposant indique combien de fois il apparaît comme facteur.'),
     unit('dix', ['puissances-dix-theorie'], ['puissances-10'],
       '10³ contient trois facteurs 10.', 'Une puissance de 10 à exposant entier positif s’écrit 1 suivi du nombre de zéros indiqué.'),

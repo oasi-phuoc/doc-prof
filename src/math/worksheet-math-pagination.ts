@@ -1,4 +1,5 @@
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
+import { POWER_OPERATIONS } from './power-templates'
 import { headingForSlice } from './page-break-heading'
 import { MEASUREMENT_UNITS_PER_A4 } from './measurement-practice'
 import { boundsSteps, INSERT_NUMBER } from './number-intervals'
@@ -71,10 +72,11 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       default: return a5 ? 85 : 96
     }
   }
+  if (block.exerciseType === POWER_OPERATIONS) return a5 ? 117 : 143
   const power = item.worksheetPractice?.power
   if (power) {
     switch (power.kind) {
-      case 'square': return a5 ? 125 : 150
+      case 'square': return a5 ? 125 : 140
       case 'cube': return a5 ? 225 : 260
       case 'notation': return a5 ? 104 : 118
       case 'missing':

@@ -855,6 +855,17 @@ function drawAlgebraBatch(
 // Les bornes portent sur les valeurs absolues des nombres visibles dans les expressions.
 const algebraNumbers = (text = '') => (text.match(/\d+(?:[,.]\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 
+// Les variantes de banque (racines, équations, identités) fournissent déjà leur corrigé.
+export function limitBankResults(items: MathItem[], limit: number | undefined, redraw: () => MathItem[]): MathItem[] {
+  if (limit == null) return items
+  const valid = (item: MathItem) => algebraNumbers(item.answer).every(value => value <= limit)
+  const accepted = items.filter(valid)
+  for (let attempt = 0; accepted.length < items.length && attempt < 64; attempt++) {
+    accepted.push(...redraw().filter(valid))
+  }
+  return accepted.length >= items.length ? accepted.slice(0, items.length) : [noWorksheetValues()]
+}
+
 export function tryGenerateAlgebraBatch(
   exerciseType: string, count: number, rng: Rng, difficulty: Difficulty = 'moyen', range?: NumberRange, variant?: string,
 ): AlgebraBatch | null {

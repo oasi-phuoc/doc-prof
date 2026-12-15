@@ -1,4 +1,5 @@
 import type { MathItem, WorksheetBlock } from './types'
+import { hasThreePowerColumns } from './power-templates'
 import { isGuidedColumnType, isSingleColumnPractice } from './guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from './fundamental-practice'
 import { BASE_TEN_EXCHANGES, isComparisonWorkshop, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, SORT_NUMBERS } from './numeracy-workshop'
@@ -35,6 +36,7 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
   if (exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
     isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions ||
     exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES) return 1
+  if (hasThreePowerColumns(exerciseType)) return columns ?? 3
   if (isMathCardPractice(exerciseType)) return Math.min(columns ?? 2, 2)
   if (exerciseType === DECIMAL_EQUAL_RESULTS || isDecimalSurfaceCalculation(exerciseType)) return 1
   if ([FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS, 'multiples-reconnaitre', 'decimaux-droite-graduee', 'decimaux-bonne-place'].includes(exerciseType) || isIntegerTrackPractice(exerciseType)) return 1

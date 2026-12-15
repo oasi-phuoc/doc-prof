@@ -26,11 +26,11 @@ export type PowerPractice =
   | { kind: 'cube-root'; result: number }
 
 const exercises = {
-  [POWER_SQUARES]: { label: 'Carrés en images', count: 6, columns: 2 },
+  [POWER_SQUARES]: { label: 'Carrés en images', count: 8, columns: 2 },
   [ROOT_SQUARES]: { label: 'Racines carrées en images', count: 6, columns: 2 },
   [ROOT_CUBES]: { label: 'Calculer une racine cubique', count: 8, columns: 2 },
   [POWER_CUBES]: { label: 'Cubes en couches', count: 4, columns: 2 },
-  [POWER_NOTATION]: { label: 'Du produit à la puissance', count: 6, columns: 2 },
+  [POWER_NOTATION]: { label: 'Du produit à la puissance', count: 8, columns: 2 },
   [POWER_MISSING]: { label: 'Compléter une puissance', count: 6, columns: 2 },
   [POWER_ROOT_BOUNDS]: { label: 'Encadrer une racine carrée', count: 6, columns: 2 },
 } as const
@@ -96,9 +96,30 @@ export function powerPracticeAnswer(exercise: PowerPractice): string {
   }
 }
 
+export function drawPowerSquares(count: number, rng: Rng, kept: MathItem[] = [], previous: MathItem[] = []): MathItem[] {
+  const used = new Set(kept.map(({ worksheetPractice }) => worksheetPractice?.power)
+    .flatMap(power => power?.kind === 'square' ? [power.side] : []))
+  // Les séries personnalisées de plus de neuf questions peuvent aller jusqu’à 13².
+  const sides = Array.from({ length: Math.max(9, count + kept.length) }, (_, i) => i + 2)
+  const available = shuffle(rng, sides.filter(side => !used.has(side)))
+  previous.forEach(({ worksheetPractice }, index) => {
+    const old = worksheetPractice?.power
+    if (old?.kind !== 'square' || available[index] !== old.side || available.length < 2) return
+    const other = (index + 1) % available.length
+    ;[available[index], available[other]] = [available[other]!, available[index]!]
+  })
+  return available.slice(0, count).map(side => {
+    const power = { kind: 'square', side, root: false } as const
+    return { layout: 'picture-math', hideItemNumber: true, worksheetPractice: { power }, answer: powerPracticeAnswer(power) }
+  })
+}
+
 export function powerPracticeItems(type: keyof typeof exercises, count: number, rng: Rng, level: Difficulty, variant?: string): MathItem[] {
+  if (type === POWER_SQUARES && variant !== 'racine') return drawPowerSquares(Math.min(count, 12), rng)
   const squareSides = shuffle(rng, Array.from({ length: level === 'facile' ? 7 : 9 }, (_, i) => i + 2))
   const cubeSides = shuffle(rng, [2, 3, 4, 5])
+  const powers = type === POWER_NOTATION ? shuffle(rng, Array.from({ length: level === 'facile' ? 5 : 8 }, (_, i) =>
+    Array.from({ length: level === 'facile' ? 3 : 4 }, (_, j) => ({ base: i + 2, exponent: j + 2 }))).flat()) : []
   const cubeRoots = type === ROOT_CUBES ? shuffle(rng, Array.from({ length: level === 'avance' ? 25 : 13 }, (_, i) => level === 'avance' ? i - 12 : i)) : []
   return Array.from({ length: Math.min(count, 12) }, (_, index): MathItem => {
     let power: PowerPractice
@@ -111,8 +132,7 @@ export function powerPracticeItems(type: keyof typeof exercises, count: number, 
         power = { kind: 'cube', side: cubeSides[index % cubeSides.length]! }
         break
       case POWER_NOTATION:
-        power = { kind: 'notation', base: int(rng, 2, level === 'facile' ? 6 : 9),
-          exponent: int(rng, 2, level === 'facile' ? 4 : 5), expand: variant === 'produit' }
+        power = { kind: 'notation', ...powers[index]!, expand: variant === 'produit' }
         break
       case POWER_MISSING:
         power = { kind: 'missing', base: int(rng, 2, 7), exponent: int(rng, 2, level === 'facile' ? 4 : 5),

@@ -239,19 +239,112 @@ test('percentage notation gives one conversion direction and the matching instru
   }
 })
 
+test('le catalogue des puissances garde quatre théories et les formats de calcul demandés', () => {
+  const { mathTheoryUnitForType } = load(root + '/src/math/theory-lessons.ts')
+  const types = typesForTopic('puissances')
+  const numerals = types.flatMap(({ id }) => mathTheoryUnitForType(id)?.parts[0].guide?.numeral ?? [])
+  assert.deepEqual(numerals, ['I', 'II', 'III', 'IV'])
+  for (const id of ['puissances-chaines', 'puissances-problemes', 'puissances-10', 'puissances-cubes-images']) {
+    assert(!types.some(type => type.id === id))
+    assert(exerciseTypeById[id])
+  }
+  for (const id of ['calcul', 'calculer-completer', 'comparer-ordonner', 'simplifier', 'effectuer-calculs']) {
+    const exerciseType = 'puissances-' + id
+    const { preferredCount: count, preferredColumns: columns } = exerciseTypeById[exerciseType]
+    assert.deepEqual([count, columns], id === 'effectuer-calculs' ? [4, 1] : [12, 3])
+    const page = { domain: 'algèbre', topic: 'puissances', exerciseType, count, columns }
+    const pages = buildWorksheets([page], 153)
+    assert.equal(pages.length, 1)
+    assert.equal(pages[0].items.length, count)
+    assert.equal(worksheetBlockColumns(pages[0].blocks[0]), columns)
+    if (id === 'comparer-ordonner') assert(pages[0].items.every(item => item.layout === 'compare' && ['<', '=', '>'].includes(item.answer)))
+    if (id === 'calculer-completer') assert(pages[0].items.every(item => !item.worksheetPractice.powerQuestion.prompt))
+  }
+})
+
+test('le maximum du résultat est facultatif et indépendant des bornes des nombres', () => {
+  const { worksheetHasResultMax } = load(root + '/src/math/worksheet-values.ts')
+  for (const domain of ['algèbre', 'géométrie']) for (const topic of topicsForDomain(domain)) {
+    for (const { id: exerciseType } of typesForTopic(topic.id)) {
+      if (!worksheetHasResultMax(worksheetValueKind({ exerciseType }))) continue
+      assert.equal(worksheetValueRange({ exerciseType }).resultMax, undefined, exerciseType)
+      assert.equal(worksheetValueRange({ exerciseType, numberResultMax: 22 }).resultMax, 22, exerciseType)
+    }
+  }
+  const bounds = { numberLibre: true, numberMin: 9, numberMax: 9 }
+  assert(worksheet('algèbre', 'addition-ligne', undefined, 42, bounds).every(item => item.result === 18))
+  assert(worksheet('géométrie', 'aires-carre', undefined, 42, bounds).every(item => readNumbers(item.answer)[0] === 81))
+  const exerciseType = 'puissances-calcul'
+  assert.deepEqual(worksheetValueRange({ exerciseType }), {
+    min: 1, max: 10, secondMin: 1, secondMax: 4, decimals: false, resultMax: undefined,
+  })
+  const draw = extra => worksheet('algèbre', exerciseType, undefined, 616, { count: 12, ...extra })
+  assert(draw({ numberResultMax: 25 }).every(item => Number(item.answer) <= 25))
+  const fixed = { ...bounds, numberSecondMin: 2, numberSecondMax: 3 }
+  assert.deepEqual(new Set(draw(fixed).map(item => item.answer)), new Set(['81', '729']))
+  assert(draw({ ...fixed, numberResultMax: 90 }).every(item => item.prompt === '9² =' && item.answer === '81'))
+  assert(worksheetValueError({ exerciseType, ...fixed, numberResultMax: 80 }))
+})
+
+test('le nouveau tirage du produit à la puissance renouvelle chaque position déverrouillée', () => {
+  const config = { domain: 'algèbre', topic: 'puissances', exerciseType: 'puissances-produit-puissance', count: 8, columns: 2 }
+  const items = buildPage(config, 42).items.map((item, i) => ({ ...item, libreId: 'q' + i, libreLocked: i === 0 }))
+  for (let index = 1; index <= 20; index++) {
+    const next = rerollFlatActivity({ ...config, libreItems: items }, 0, 0, 42, 527 * index, new Set()).libreItems
+    assert.equal(new Set(next.map(item => item.answer)).size, 8)
+    assert.deepEqual(next[0], items[0])
+    for (let i = 1; i < 8; i++) assert.notEqual(next[i].answer, items[i].answer)
+  }
+})
+
+test('les carrés en images proposent huit côtés distincts sans numéro, même après un nouveau tirage', () => {
+  const exerciseType = 'puissances-carres-images'
+  const config = { domain: 'algèbre', topic: 'puissances', exerciseType, count: 8, columns: 2, difficulty: 'facile' }
+  const sides = items => items.map(item => item.worksheetPractice.power.side)
+  for (const difficulty of ['facile', 'moyen', 'avance']) {
+    const draws = new Set()
+    for (let seed = 1; seed <= 20; seed++) {
+      const pages = buildWorksheets([{ ...config, difficulty }], seed)
+      assert.equal(pages.length, 1)
+      const items = pages[0].items
+      assert.equal(items.length, 8)
+      assert.equal(new Set(sides(items)).size, 8)
+      draws.add(sides(items).join(','))
+      for (const item of items) {
+        const { side } = item.worksheetPractice.power
+        assert(side >= 2 && side <= 10)
+        assert.equal(item.hideItemNumber, true)
+        assert.equal(item.answer, `${side}² = ${side ** 2}`)
+      }
+    }
+    assert(draws.size > 1)
+  }
+  const items = buildPage(config, 42, 1, 42).items.map((item, i) => ({ ...item, libreId: 'q' + i, libreLocked: i === 0 }))
+  const page = { ...config, libreItems: items }
+  for (const target of ['q3', undefined]) {
+    const next = rerollFlatActivity(page, 0, 0, 42, 527, new Set(), target).libreItems
+    assert.equal(new Set(sides(next)).size, 8)
+    assert.notDeepEqual(sides(next), sides(items))
+    assert.deepEqual(next[0], items[0])
+    if (target) assert.deepEqual(next.filter((_, i) => i !== 3), items.filter((_, i) => i !== 3))
+  }
+})
+
 test('power, root and priority practice are available in their respective themes', () => {
   const powers = typesForTopic('puissances').map(({ id }) => id)
   const roots = typesForTopic('racines').map(({ id }) => id)
   const themes = topicsForDomain('algèbre').map(({ id }) => id)
   assert.deepEqual(themes.slice(themes.indexOf('puissances'), themes.indexOf('puissances') + 3), ['puissances', 'racines', 'priorites-operatoires'])
   assert(!powers.includes('puissances-priorite'))
+  assert(!powers.includes('puissances-cubes-images'))
+  assert.equal(worksheet('algèbre', 'puissances-cubes-images', 'facile', 42, { count: 4 }).length, 4)
   assert(!powers.includes('math-theorie-puissances-priorites'))
   assert.deepEqual(typesForTopic('priorites-operatoires').slice(0, 2).map(({ id }) => id),
     ['math-theorie-puissances-priorites', 'puissances-priorite'])
 
   for (const [exerciseType, numeracyVariant, count] of [
-    ['puissances-carres-images', undefined, 6], ['racines-carrees-images', undefined, 6], ['puissances-cubes-images', undefined, 4],
-    ['puissances-produit-puissance', 'puissance', 6], ['puissances-produit-puissance', 'produit', 6],
+    ['puissances-carres-images', undefined, 8], ['racines-carrees-images', undefined, 6],
+    ['puissances-produit-puissance', 'puissance', 8], ['puissances-produit-puissance', 'produit', 8],
     ['puissances-completer', 'base', 6], ['puissances-completer', 'exposant', 6], ['puissances-encadrer-racine', undefined, 6],
   ]) {
     const isRoot = exerciseType === 'racines-carrees-images' || exerciseType === 'puissances-encadrer-racine'
@@ -889,7 +982,7 @@ test('algebra and geometry use the worksheet values regardless of the legacy lev
   ]
   for (const [domain, type, numbers, extra] of families) {
     const draw = difficulty => Array.from({ length: 10 }, (_, index) => 42 + index * 197)
-      .flatMap(seed => worksheet(domain, type, difficulty, seed, extra).flatMap(numbers))
+      .flatMap(seed => worksheet(domain, type, difficulty, seed, { numberResultMax: 100, ...extra }).flatMap(numbers))
     const values = draw('facile')
     assert.ok(values.length > 0 && values.every(value => value >= 0 && value <= 100), type)
     assert.deepEqual(draw('avance'), values, type)
@@ -941,7 +1034,7 @@ test('posed operations share the setting for grid width and keep a minimum gap i
 
 test('decimal column sums and differences have a six-digit grid and independent precision bounds', () => {
   for (const type of ['decimaux-add-colonne', 'decimaux-add-colonne-poser', 'decimaux-sub-colonne', 'decimaux-sub-colonne-poser']) {
-    assert.equal(worksheetValueRange({ exerciseType: type }).resultMax, 200)
+    assert.equal(worksheetValueRange({ exerciseType: type }).resultMax, undefined)
     const items = worksheet('algèbre', type, 'facile', 1025, { count: 40 })
     assert.equal(items.length, 40)
     assert(items.every(item => item.result >= 0 && item.result <= 200 && item.digitsA.length === 6))
@@ -1028,7 +1121,7 @@ test('decimal column divisions use an integer divisor of 1 to 9 and reopen witho
 })
 
 test('bounds and precision constrain the operands and computed totals', () => {
-  const custom = { numberLibre: true, numberMin: 2.5, numberMax: 12, numberDecimals: true, numberDecimalPlaces: 1,
+  const custom = { numberLibre: true, numberMin: 2.5, numberMax: 12, numberResultMax: 12, numberDecimals: true, numberDecimalPlaces: 1,
     numberSecondDecimalPlaces: 2 }
   for (const type of ['addition-ligne', 'addition-colonne', 'multiplication-ligne']) {
     const items = worksheet('algèbre', type, 'avance', 246, { ...custom, lineRoundPair: false })
@@ -1040,7 +1133,7 @@ test('bounds and precision constrain the operands and computed totals', () => {
   }
   const geometry = worksheet('géométrie', 'perimetres-carre', undefined, 42, { ...custom, numberMin: 2.1 })
   assert(geometry.every(({ dims, answer }) => dims.side >= 2.1 && dims.side <= 3 && readNumbers(answer)[0] <= 12))
-  const tables = worksheet('algèbre', 'addition-tableau', undefined, 42)
+  const tables = worksheet('algèbre', 'addition-tableau', undefined, 42, { numberResultMax: 100 })
   assert(tables.every(({ opTable }) => opTable.rows.every(row => opTable.cols.every(col => row >= 1 && col >= 1 && row + col <= 100))))
   const suites = worksheet('algèbre', NUMBER_SEQUENCE, undefined, 42, { ...custom,
     numberMax: 2.55, numberDecimalPlaces: 2, count: 2 })

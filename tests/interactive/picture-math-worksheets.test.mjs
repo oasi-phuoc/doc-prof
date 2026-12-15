@@ -115,7 +115,7 @@ test('une addition répétée tire entre une carte et le maximum choisi', () => 
 
 test('les tables par défaut vont de 1 à 12 avec un produit maximal de 144', () => {
   for (const id of ['multiplication-ligne', 'multiplication-trou']) {
-    assert.deepEqual(worksheetValueRange({ exerciseType: id }), { min: 1, max: 12, decimals: false, resultMax: 144 })
+    assert.deepEqual(worksheetValueRange({ exerciseType: id }), { min: 1, max: 12, decimals: false, resultMax: undefined })
   }
   assert.equal(worksheetValueRange({ exerciseType: 'multiplication-colonne' }).max, 999)
   const rng = createRng(57)

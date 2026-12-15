@@ -137,6 +137,7 @@ export const ItemView = memo(function ItemView({
   item,
   mode,
   index,
+  powerColumnSample,
   settingsLabel = `Question ${index + 1}`,
   assessmentPoints,
   itemLabel,
@@ -194,6 +195,7 @@ export const ItemView = memo(function ItemView({
   item: MathItem
   mode: PreviewMode
   index: number
+  powerColumnSample?: string
   settingsLabel?: string
   assessmentPoints?: string
   itemLabel?: string
@@ -364,6 +366,7 @@ export const ItemView = memo(function ItemView({
     Boolean(item.spatialReasoning) ||
     Boolean(item.hideItemNumber) ||
     item.worksheetPractice?.percentage?.kind === 'collection' ||
+    (item.worksheetPractice?.power?.kind === 'square' && !item.worksheetPractice.power.root) ||
     Boolean(item.relativeTemperature) ||
     Boolean(item.problemStudy) ||
     item.cscTask?.kind === 'large-count' ||
@@ -479,7 +482,7 @@ export const ItemView = memo(function ItemView({
         {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={mathInstructions && item.prompt ? renderMathInstruction(item.prompt) : renderActivityPrompt(item.prompt)} answer={item.answer} show={mode === 'answers'} />}
         {item.counting && <CountingActivityView activity={item.counting} show={mode === 'answers'} />}
         {item.measurementWorkshop && <MeasurementWorkshopView activity={item.measurementWorkshop} show={mode === 'answers'} draftGrid={draftGrid} />}
-        {item.worksheetPractice && <WorksheetPracticeView activity={item.worksheetPractice} show={mode === 'answers'} />}
+        {item.worksheetPractice && <WorksheetPracticeView powerColumnSample={powerColumnSample} activity={item.worksheetPractice} show={mode === 'answers'} />}
         {item.readingChart && <ReadingChartView chart={item.readingChart} show={mode === 'answers'} />}
         {item.mentalPractice && <MentalPracticeView activity={item.mentalPractice} show={mode === 'answers'} />}
         {item.pictureMath && <ArithmeticPictureView activity={item.pictureMath} answer={item.answer} show={mode === 'answers'} />}

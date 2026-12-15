@@ -1,3 +1,4 @@
+import { hasThreePowerColumns } from '@/math/power-templates'
 import { PositionSceneSettings } from './PositionSceneSettings'
 import { positionSceneDetails } from '@/math/position-scenes'
 import { NumberEntry } from '@/components/generator/NumberEntry'
@@ -339,7 +340,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
       pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, pictureMathTypes.chocolateDivision,
       ILLUSTRATED_DIVISION, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||
     hasSelectionGrid || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
-    isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
+    (isWorksheetPractice(activeBlock.exerciseType) && !hasThreePowerColumns(activeBlock.exerciseType)) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
   const isMathGlossary = Boolean(mathGlossaryBank(activeBlock.exerciseType))
@@ -352,7 +353,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
   const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
   const painFormColumns = activeBlock.exerciseType === SANTE_PAIN_FORM_TYPE
-  const mathCardColumns = isMathCardPractice(activeBlock.exerciseType)
+  const mathCardColumns = isMathCardPractice(activeBlock.exerciseType) && !hasThreePowerColumns(activeBlock.exerciseType)
   const columnOptions = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
     ? [1, 2] : [1, 2, 3]
   const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1)

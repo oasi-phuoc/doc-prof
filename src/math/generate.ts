@@ -89,7 +89,7 @@ import { tpfPlacementTask } from '@/tcf/tpf-placement'
  * Orchestrateur de fiches : buildPage / buildWorksheets.
  * Tirage maths purs → `./generate-items` ; colonnes → `./column-arith`.
  */
-import { tryGenerateAlgebraBatch } from './algebra'
+import { limitBankResults, tryGenerateAlgebraBatch } from './algebra'
 import { tryGenerateRootPractice } from './root-practice'
 import { tryGeneratePriorityPractice } from './priority-practice'
 import { tryGenerateAlgebraWorksheet } from './algebra-worksheet'
@@ -530,17 +530,23 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       bankQuestionCap: libre ? undefined : phrase.bankQuestionCap,
     }
   }
-  const roots = tryGenerateRootPractice(config.exerciseType, config.count, rng, config.numeracyVariant)
-  if (roots) return { title: fallbackTitle, ...roots }
+  const drawRoots = () => tryGenerateRootPractice(config.exerciseType, config.count, rng, config.numeracyVariant)
+  const roots = drawRoots()
+  if (roots) return { title: fallbackTitle, ...roots,
+    items: limitBankResults(roots.items, values?.resultMax, () => drawRoots()!.items) }
   const priorities = tryGeneratePriorityPractice(config.exerciseType, config.count, rng, config.numeracyVariant, range)
   if (priorities) return { title: fallbackTitle, ...priorities }
   const proportions = tryGenerateProportionWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant, config.numberLibre)
   if (proportions) return { title: fallbackTitle, items: proportions,
     instruction: config.exerciseType === PROPORTION_TABLE ? proportionTableInstruction(config.numeracyVariant) : type?.instruction ?? '' }
-  const equations = tryGenerateEquationWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
-  if (equations) return { title: fallbackTitle, items: equations, instruction: type?.instruction ?? '' }
-  const algebraWorksheet = tryGenerateAlgebraWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
-  if (algebraWorksheet) return { title: fallbackTitle, ...algebraWorksheet, instruction: algebraWorksheet.instruction ?? type?.instruction ?? 'Calculez.' }
+  const drawEquations = () => tryGenerateEquationWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
+  const equations = drawEquations()
+  if (equations) return { title: fallbackTitle, instruction: type?.instruction ?? '',
+    items: limitBankResults(equations, values?.resultMax, () => drawEquations()!) }
+  const drawAlgebra = () => tryGenerateAlgebraWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
+  const algebraWorksheet = drawAlgebra()
+  if (algebraWorksheet) return { title: fallbackTitle, instruction: algebraWorksheet.instruction ?? type?.instruction ?? 'Calculez.',
+    items: limitBankResults(algebraWorksheet.items, values?.resultMax, () => drawAlgebra()!.items) }
   const algebra = tryGenerateAlgebraBatch(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant)
   if (algebra) {
     return {

@@ -183,9 +183,9 @@ export function generateOpTableItem(
 ): MathItem {
   let cols: number[]
   let rows: number[]
-  if (range?.resultMax !== undefined) {
+  if (range) {
     const places = range.decimals ? range.places ?? 1 : 0
-    const max = range.resultMax
+    const max = range.resultMax ?? Infinity
     const scale = 10 ** places
     const first = Math.ceil(range.min * scale - 1e-9) / scale
     const colHi = Math.min(range.max, op === '+' ? max / 2 : first + max)

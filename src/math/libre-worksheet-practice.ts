@@ -259,7 +259,7 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
     switch (power.kind) {
       case 'square':
       case 'cube':
-        return model([control('Cases sur un côté', power.side, 2, power.kind === 'cube' ? 5 : 10)],
+        return model([control('Cases sur un côté', power.side, 2, power.kind === 'cube' ? 5 : power.root ? 10 : Math.max(10, power.side))],
           ([side]) => update({ power: { ...power, side: side! } }))
       case 'notation':
       case 'missing':

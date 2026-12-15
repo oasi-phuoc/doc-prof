@@ -121,7 +121,7 @@ export function tryGenerateFreeArithmetic(
   if (hiA < firstMin || hiB < loB || !Number.isSafeInteger(hiA) || !Number.isSafeInteger(hiB) ||
       (op === '×' && !Number.isSafeInteger(Math.min(hiA * hiB, limit * sa * sb)))) return [noWorksheetValues()]
 
-  if (range.resultMax !== undefined && op === '÷' && pa === 0 && pb === 0) {
+  if (op === '÷' && pa === 0 && pb === 0) {
     return integerDivisions(typeId, rng, count, loA, hiA, loB, hiB, Math.floor(limit), inColumns)
   }
 

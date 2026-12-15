@@ -295,7 +295,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     problemSelection: prev?.exerciseType === type.id ? prev.problemSelection : undefined,
     problemHelp: prev?.exerciseType === type.id ? prev.problemHelp : undefined,
     problemTextLevel: prev?.exerciseType === type.id ? prev.problemTextLevel : undefined,
-    ...(type.id === ILLUSTRATED_DIVISION && prev?.exerciseType !== type.id && {
+    ...((type.id === ILLUSTRATED_DIVISION || type.id === 'puissances-calcul' || prev?.exerciseType === 'puissances-calcul') && prev?.exerciseType !== type.id && {
       numberLibre: undefined, numberMin: undefined, numberMax: undefined, numberResultMax: undefined,
     }),
     numberSecondMin: prev?.exerciseType === type.id ? prev.numberSecondMin : undefined,

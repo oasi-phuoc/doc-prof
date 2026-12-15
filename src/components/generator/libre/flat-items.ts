@@ -7,6 +7,7 @@ import { isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
+import { drawPowerSquares, POWER_SQUARES } from '@/math/power-practice'
 import { FRACTION_PRIORITIES, redrawFractionPriority } from '@/math/fraction-priorities'
 import { hasNumericWorksheetBank, worksheetItemNumbers } from '@/math/worksheet-renewal'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
@@ -105,10 +106,22 @@ export function rerollFlatActivity(
   const items = identifyItems(singleBoard || [POINTS_ON_LINES, FLOORBOARD_PUZZLE, BROKEN_LINES].includes(block.exerciseType)
     ? previous().items : currentItems ?? previous().items, activityId)
   const targeted = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : null
-  const eligible = (item: MathItem) => !item.libreLocked && (targeted
+  const example = (item: MathItem) => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example
+  const eligible = (item: MathItem) => !item.libreLocked && !example(item) && (targeted
     ? Boolean(item.libreId && targeted.has(item.libreId))
     : !item.logistiqueRetained)
   if (!items.some(eligible)) return page
+
+  if (block.exerciseType === POWER_SQUARES && block.numeracyVariant !== 'racine') {
+    const kept = items.filter(item => !eligible(item))
+    const fresh = drawPowerSquares(items.length - kept.length, createRng(pageSeed + newSeed), kept, items.filter(eligible))
+    let position = 0
+    const next = items.map(item => eligible(item) ? { ...item, ...fresh[position++] } : item)
+    const previousInstruction = instruction ?? previous().instruction
+    return setPageBlock(page, blockIndex, right
+      ? { a5RightLibre: { id: activityId, items: next, instruction: previousInstruction, count: next.length } }
+      : { libreId: activityId, libreItems: next, libreInstruction: previousInstruction })
+  }
 
   if (block.exerciseType === FRACTION_PRIORITIES) {
     const rng = createRng(pageSeed + newSeed)
@@ -192,6 +205,8 @@ export function rerollFlatActivity(
     numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, mentalPractice, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice,
     geometryWorkshop, figureConstruction, figureAppearance, propertyLines, reperageVisual, trail, snackTable, glossary, functionExercise, algebraEvaluationTable])
   const signatures = new Set(items.map(signature))
+  const math = page.domain === 'algèbre' || page.domain === 'géométrie'
+  const reservedQuestions = new Set(items.filter(item => !eligible(item)).map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||
     Boolean(item.logistiqueSource && sources.has(item.logistiqueSource.id))
@@ -205,7 +220,11 @@ export function rerollFlatActivity(
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const variesNumbers = page.domain === 'algèbre' && hasNumericWorksheetBank(block.exerciseType) && !block.numberLibre
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
-    if (variesNumbers && JSON.stringify(worksheetItemNumbers(item)) === JSON.stringify(worksheetItemNumbers(candidate))) return false
+    if (example(candidate)) return false
+    if (variesNumbers) {
+      const numbers = worksheetItemNumbers(item)
+      if (numbers.length && JSON.stringify(numbers) === JSON.stringify(worksheetItemNumbers(candidate))) return false
+    }
     if (block.exerciseType === BALANCE_WEIGHTS && item.measurementWorkshop?.balanceMasses) {
       return (candidate.measurementWorkshop?.balanceMasses?.missing === 3) === (item.measurementWorkshop.balanceMasses.missing === 3)
     }
@@ -239,11 +258,26 @@ export function rerollFlatActivity(
   const next = items.map((item, index): MathItem => {
     if (!eligible(item)) return item
     const previousTrail = item.trail
-    const replacement = previousTrail ? createTrailItem(previousTrail.variant, createRng(pageSeed + newSeed + index * PAGE_SEED_STEP), {
+    let replacement = previousTrail ? createTrailItem(previousTrail.variant, createRng(pageSeed + newSeed + index * PAGE_SEED_STEP), {
       width: previousTrail.width, height: previousTrail.height, length: previousTrail.steps.length,
     }) : fixedSeries ? generated[index]
       : generated.find((candidate) => !alreadyPresent(candidate) && matchingExercise(item, candidate))
-    if (!replacement || alreadyPresent(replacement)) return item
+    // Une petite banque peut être entièrement présente sur la fiche. Dans ce cas,
+    // réutiliser une valeur à une autre position, sans doubler une question conservée.
+    if (math && !replacement && !problemTemplates && !freshScene && !isSharedExpression(block.exerciseType)) {
+      const different = (candidate: MathItem) => signature(candidate) !== signature(item) &&
+        !reservedQuestions.has(signature(candidate)) && matchingExercise(item, candidate)
+      replacement = generated.find(different)
+      for (let attempt = 1; !replacement && attempt <= 4; attempt++) {
+        const extra = buildPage(template, pageSeed + newSeed + attempt * PAGE_SEED_STEP, 1, seed).items
+        replacement = extra.find(different)
+      }
+    } else if (replacement && alreadyPresent(replacement)) return item
+    if (!replacement) {
+      reservedQuestions.add(signature(item))
+      return item
+    }
+    reservedQuestions.add(signature(replacement))
     signatures.add(signature(replacement))
     if (replacement.logistiqueSource) sources.add(replacement.logistiqueSource.id)
     problemTemplates?.add(replacement.problemTemplateId)

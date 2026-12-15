@@ -115,7 +115,7 @@ export function relativePractice(type: string, rng: Rng, index: number, difficul
     }
     case READ_TEMPERATURE:
       if (range) return readTemperature(magnitude() * (index % 2 === 0 ? -1 : 1))
-      return readTemperature(index % 5 === 4 ? 0 : int(rng, 1, limit) * (index % 2 === 0 ? -1 : 1))
+      return readTemperature(int(rng, index % 5 === 4 ? 0 : 1, limit) * (index % 2 === 0 ? -1 : 1))
     case RELATIVE_ADD_LINE:
     case RELATIVE_SUBTRACT_LINE: {
       const op = type === RELATIVE_ADD_LINE ? '+' : '−'

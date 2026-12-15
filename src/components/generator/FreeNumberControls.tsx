@@ -33,14 +33,15 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const form = divisionPictureForm(block.numeracyVariant)
   const capacity = divisionPicture ? divisionPictureStyle(form)
     : chocolateDivision ? { capacityMin: 1, capacityMax: CHOCOLATE_PORTION_MAX } : undefined
-  const operands = divisionPicture ? {
+  const operands = operation === '^' ? ['Base', 'Exposant'] : divisionPicture ? {
     crayons: ['Crayons', 'Places'], glaces: ['Boules', 'Par plateau'], billes: ['Billes', 'Par lettre'],
   }[form] : chocolateDivision ? ['Carrés', 'Par fois']
     : operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
   const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
   const collection = block.exerciseType === COUNT_COLLECTIONS
   const dotDrawing = block.exerciseType === CONNECT_NUMBERS
-  const inputBounds = collection || divisionPicture || dotDrawing ? {
+  const inputBounds = operation === '^' ? { min: 1, max: 999, step: 1, inputMode: 'numeric' as const }
+    : collection || divisionPicture || dotDrawing ? {
     min: 1, max: collection ? COUNTING_COLLECTION_MAX : dotDrawing ? 100 : DIVISION_PICTURE_MAX_TOTAL, step: 1, inputMode: 'numeric' as const,
   }
     : kind === 'priority' ? { min: PRIORITY_VALUE_MIN, max: PRIORITY_VALUE_MAX, step: 'any', inputMode: 'decimal' as const }
@@ -60,7 +61,7 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const fields = {
     numberMin: problem ? block.numberMin : range.min, numberMax: problem ? block.numberMax : range.max,
     numberSecondMin: range.secondMin ?? range.min, numberSecondMax: range.secondMax ?? range.max,
-    numberResultMax: block.numberResultMax ?? (kind !== 'column-multiplication' && !block.numberLibre && range.resultMax !== range.max ? range.resultMax : undefined),
+    numberResultMax: block.numberResultMax,
     numberDecimals: range.decimals, numberDecimalPlaces: range.places, numberSecondDecimalPlaces: range.secondPlaces,
     numberDecimalPlacesMin: range.minPlaces, numberSecondDecimalPlacesMin: range.secondMinPlaces,
     ...edits,
@@ -96,7 +97,8 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
     ? [boundSummary, precisionSummary].filter(Boolean).join(' · ')
     : `${display(range.min)} à ${display(range.max)}`
   return <details className="phrase-settings activity-math-values">
-    <summary><span>Valeurs</span><small>{operation
+    <summary><span>Valeurs</span><small>{operation === '^'
+      ? `Base ${summary} · Exposant ${fields.numberSecondMin} à ${fields.numberSecondMax}` : operation
       ? `(${summary}) ${operation} (${display(range.secondMin ?? range.min)} à ${display(range.secondMax ?? range.max)})` : summary}</small></summary>
     <form noValidate onSubmit={event => {
       event.preventDefault()
@@ -132,14 +134,14 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           <label className="select-shell">
             <span>{operands[1]} min</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={integerDivisor ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
+              min={integerDivisor || operation === '^' ? 1 : capacity?.capacityMin ?? 0} max={operation === '^' ? 15 : decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMin}
               onChange={event => change({ numberSecondMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
             <span>{operands[1]} max</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={integerDivisor ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
+              min={integerDivisor || operation === '^' ? 1 : capacity?.capacityMin ?? 0} max={operation === '^' ? 15 : decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMax}
               onChange={event => change({ numberSecondMax: event.currentTarget.valueAsNumber })} />
           </label>
@@ -147,7 +149,6 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
         {worksheetHasResultMax(kind) && <label className="select-shell worksheet-result-max">
           <span>Résultat max</span>
           <input className="pill-input" type="number" inputMode="decimal" min={0} step="any"
-            placeholder={String(worksheetValueRange({ ...block, ...fields, numberLibre: true })?.resultMax ?? '')}
             value={fields.numberResultMax ?? ''}
             onChange={event => change({ numberResultMax: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
         </label>}
