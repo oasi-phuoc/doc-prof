@@ -395,6 +395,9 @@ export const ItemView = memo(function ItemView({
     item.layout === 'audio-dictation' ||
     item.layout === 'societe-support'
     || item.layout === 'csc-task' && item.cscTask?.kind !== 'operator'
+  const itemNumber = item.coordScene || santeNumberInside || (hideNumber && itemLabel === undefined) || seriesNumber !== undefined
+    ? null
+    : <div className="item-number">{itemLabel ?? (grammarPart?.kind === 'question' ? grammarPart.number : index + 1)}.</div>
   const hasFalcWording = (item.logistiqueWording && item.logistiqueWording.falc === item.prompt) ||
     item.logistiqueTable?.questions?.some(({ wording, prompt }) => wording?.falc === prompt && wording.falc !== wording.normal)
   return (
@@ -456,7 +459,7 @@ export const ItemView = memo(function ItemView({
       </WorksheetSettings>
       {pageBreakInPreview && pageBreakChip}
       {tcfFormsOnSheet && tcfFormIcons}
-      {item.coordScene || santeNumberInside || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
+      {item.priorityResponse !== 'rewrite' && itemNumber}
       <div className="item-content">
         {item.aliciaVoca && <AliciaVocaView word={item.aliciaVoca} />}
         {item.logistiqueNarrative && <p className="logistique-narrative-passage">{item.logistiqueNarrative}</p>}
@@ -660,7 +663,7 @@ export const ItemView = memo(function ItemView({
         {!isProblem &&
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&
-          (item.priorityResponse ? <PriorityResponseRow item={item} mode={mode} />
+          (item.priorityResponse ? <PriorityResponseRow item={item} mode={mode} number={item.priorityResponse === 'rewrite' ? itemNumber : undefined} />
             : item.convert ? <ConvertRow item={item} mode={mode} /> : <InlinePrompt item={item} mode={mode} />)}
         {isInlineDraft ? (
           <div

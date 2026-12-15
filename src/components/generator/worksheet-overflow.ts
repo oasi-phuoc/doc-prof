@@ -56,14 +56,15 @@ export function measureAlgebraPages(panels: readonly HTMLElement[], configIndex:
       const heading = offset === 0 ? 'first' : 'continued'
       block[heading] = Math.max(block[heading] ?? 0, section.offsetHeight - grid.offsetHeight + blockGap)
       const gap = Number.parseFloat(getComputedStyle(grid).rowGap) || 0
-      let top = -Infinity
-      let rowStart = offset
+      const rows: Array<{ index: number; top: number }> = []
       items.forEach((item, index) => {
-        if (item.offsetTop !== top) {
-          top = item.offsetTop
-          rowStart = offset + index
-        }
-        block.rows[rowStart] = Math.max(block.rows[rowStart] ?? 0, item.offsetHeight + gap)
+        if (item.offsetTop !== rows.at(-1)?.top) rows.push({ index: offset + index, top: item.offsetTop })
+      })
+      // Les positions des lignes incluent aussi les marges des questions.
+      const bottom = rows[0]!.top + grid.offsetHeight + gap
+      rows.forEach(({ index, top }, row) => {
+        const height = (rows[row + 1]?.top ?? bottom) - top
+        block.rows[index] = Math.max(block.rows[index] ?? 0, height)
       })
     }
   }

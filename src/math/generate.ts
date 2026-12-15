@@ -22,7 +22,7 @@ import { defaultShapeAnswerFormat, isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_A
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { isPercentagePractice, percentagePracticeInstruction } from './percentage-practice'
 import { isOperationPropertyPractice, operationPropertyInstruction } from './operation-properties'
-import { isPowerPractice, powerPracticeInstruction } from './power-practice'
+import { isPowerPractice, powerPracticeInstruction, PRIORITIES_EXERCISE } from './power-practice'
 import { FRACTION_PRIORITIES } from './fraction-priorities'
 import { CLASSIFY_ANGLES } from './geometry-practice'
 import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_EQUAL_RESULTS, LEGACY_EQUAL_RESULTS_INSTRUCTION, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, DECIMAL_SURFACE_CALCULATION_CAPACITY, decimalSurfaceInstruction, isDecimalSurfaceCalculation, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isMathCardPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
@@ -214,6 +214,7 @@ function pageActivityParts(page: PageConfig, seed: number, cache?: ActivityPageC
 }
 
 const algebraAnswerBelowTypes = new Set([
+  PRIORITIES_EXERCISE,
   'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var', 'expressions-produits', 'expressions-reduire',
   'expressions-distribuer', 'expressions-double-distribuer', 'expressions-factoriser', 'expressions-factoriser-litteral',
   'expressions-identites',

@@ -1414,7 +1414,7 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
 /* Barre de fraction = couleur du thème (pas de trait de réponse séparé). */
 .fraction-bar{
   display:block;width:100%;min-width:1.6em;height:0;flex:0 0 auto;
-  border-top:2px solid var(--purple);margin:0.1em 0
+  border-top:2px solid var(--fraction-ink,var(--purple));margin:0.1em 0
 }
 /* Case d’écriture num/den : pas de souligné — la barre centrale suffit. */
 .frac-write-slot{
@@ -2080,7 +2080,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .algebra-row.has-answer-below .algebra-expr{display:flex;flex-wrap:wrap;gap:.12em}
 .algebra-response-below{display:flex;align-items:baseline;gap:.6em;margin-top:.3em}
 .algebra-response-below>span:first-child{white-space:nowrap;font-weight:600}
-.algebra-response-below .answer-line-field{flex:1;min-width:0;margin:0}
+.algebra-response-below .answer-line-field{flex:1;min-width:0;margin:0;font-weight:400}
 .math-function-values .algebra-table-value[data-value-column="0"]{background:#eee7fb}
 .math-function-values .algebra-table-value[data-value-column="1"]{background:#e2effa}
 .math-function-values .algebra-table-value[data-value-column="2"]{background:#e4f2e8}
@@ -2100,7 +2100,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .alg-token{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 .alg-pad{min-width:1.1ch}
-.alg-num{text-align:center;padding-inline:0}
+.alg-num{text-align:center;padding-inline:0;font-weight:400}
 .alg-letter{color:var(--purple);font-style:italic;font-family:'DM Sans',sans-serif;font-weight:700}
 .alg-frac{align-self:center;padding-inline:2px}
 .alg-frac .fraction-stack{top:0}
@@ -2110,6 +2110,15 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   flex-wrap:nowrap;gap:0.12em;white-space:nowrap
 }
 .alg-frac-compound .alg-token{padding-inline:0}
+:is(.alg-frac, .layout-algebra, .algebra-response-below, .exercise-block[data-exercise-type^="expressions-"], .exercise-block[data-exercise-type^="equations-"]) .fraction-stack{
+  --fraction-ink:#000;
+  color:var(--fraction-ink)
+}
+:is(.alg-frac, .layout-algebra, .algebra-response-below, .exercise-block[data-exercise-type^="expressions-"], .exercise-block[data-exercise-type^="equations-"]) .fraction-stack :is(.fraction-num,.fraction-den){
+  font-weight:400
+}
+.alg-frac .alg-letter{color:var(--fraction-ink,inherit)}
+.exercise-block[data-exercise-type="puissances-priorite"] .algebra-dev-eq{font-weight:400}
 .eq-corr-lhs .fraction-stack,.eq-corr-rhs .fraction-stack,.eq-corr-body .fraction-stack{vertical-align:middle}
 /* Anciens trous compact dans une fraction : plus de souligné (barre thème). */
 .fraction-stack .answer-line-field.compact{
@@ -2119,9 +2128,8 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .alg-letter sup{font-style:normal;font-size:0.7em}
 .alg-op,.alg-eq{font-weight:700;min-width:1.2ch}
 .alg-paren{font-weight:700}
-.priority-rewrite{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.1em;min-height:2.1em
-}
+.priority-rewrite{width:100%;min-width:0}
+.priority-rewrite-prompt{display:flex;align-items:center;gap:var(--ex-num-gap);min-height:2.1em}
 .priority-expression{
   display:inline-flex;align-items:center;flex-wrap:wrap;gap:.12em
 }
@@ -2131,8 +2139,6 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .priority-group-box{
   background:#f3f3f5;border:1px solid #e0dfe4;border-radius:3px;min-width:.9em;min-height:1.38em
 }
-.priority-rewrite .priority-rewrite-answer{margin:0;min-width:0;min-height:1.5em}
-.priority-rewrite-answer .priority-expression{justify-content:flex-start}
 .priority-insert .priority-expression{gap:.36em;min-height:1.9em}
 .priority-operator-box{
   width:1.05em;height:1.05em;border:1px solid var(--purple);border-radius:3px;flex-shrink:0
@@ -2215,7 +2221,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   .answer-line-field.filled .fraction-stack,
   .filled-answer .fraction-stack,
   .frac-write-slot .fraction-stack,
-  .frac-write-slot.filled{color:var(--purple)!important}
+  .frac-write-slot.filled{color:var(--fraction-ink,var(--purple))!important}
   .geometry-figure,.coord-grid{color:#000}
   .item-number{background:transparent!important;border:0!important;color:var(--purple)!important}
   /* Gattegno : fonds colorés des bulles / pastilles (sinon seuls les contours restent). */

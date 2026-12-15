@@ -28,7 +28,7 @@ function practiceType(id: string, label: string, instruction: string, range = fa
 export const priorityPracticeTypes = [
   { ...practiceType(PRIORITY_REWRITE, 'Repérer les parenthèses inutiles', rewriteInstruction, true), maxCount: 100 },
   practiceType(PRIORITY_PLACE_GROUPS, 'Placer des parenthèses', placeGroupInstructions.parentheses, true),
-  practiceType(PRIORITY_PLACE_OPERATORS, 'Placer des signes opératoires', placeOperatorInstruction),
+  { ...practiceType(PRIORITY_PLACE_OPERATORS, 'Placer des signes opératoires', placeOperatorInstruction), preferredCount: 12, preferredColumns: 2 },
 ]
 
 const operators: readonly Template[] = [

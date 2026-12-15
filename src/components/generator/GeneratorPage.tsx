@@ -309,8 +309,14 @@ export function GeneratorPage({
       const entries = current?.key === mathLayoutKey ? current.pages : {}
       const entry = entries[index]
       const previous = entry && (entry.config === config || sameMathPaginationInputs(entry.config, config)) ? entry.value : undefined
-      // Preserve a measured opening or continuation if only the other is currently displayed.
-      const value = { ...previous, ...measured }
+      // Préserver les rangées déjà mesurées quand elles passent sur une autre feuille.
+      const blocks = { ...previous?.blocks }
+      for (const [id, block] of Object.entries(measured.blocks)) {
+        const index = Number(id)
+        const prior = blocks[index]
+        blocks[index] = { ...prior, ...block, rows: { ...prior?.rows, ...block.rows } }
+      }
+      const value = { ...previous, ...measured, blocks }
       return entry?.config === config && sameWorksheetData(previous, value) ? current
         : { key: mathLayoutKey, pages: { ...entries, [index]: { config, value } } }
     })

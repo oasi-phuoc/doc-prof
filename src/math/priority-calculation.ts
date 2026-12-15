@@ -179,7 +179,7 @@ function makeItem(pattern: string, rng: Rng, range: NumberRange, mode: PriorityC
       }
       const solved = solveCalculation(node, format)
       if (mode === 'calculate') return {
-        layout: 'algebra', prompt: `${expression} =`, answer: solved.answer, development: solved.steps,
+        layout: 'algebra', prompt: expression, answer: solved.answer, development: solved.steps, algebraAnswerBelow: true,
       }
       const ungrouped = pattern.replace(/[()[\]{}]/g, '')
       const ordinary = solveCalculation(parseCalculation(ungrouped, values), format)

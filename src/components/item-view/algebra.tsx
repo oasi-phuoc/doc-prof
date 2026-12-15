@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { fmt, fmtOperand } from '@/math/column-arith'
 import type { MathItem, PreviewMode } from '@/math/types'
 import {
@@ -295,7 +296,7 @@ export function AlgebraToken({ token }: { token: string }) {
   return <span className="alg-token alg-num">{token}</span>
 }
 
-export function PriorityResponseRow({ item, mode }: { item: MathItem; mode: PreviewMode }) {
+export function PriorityResponseRow({ item, mode, number }: { item: MathItem; mode: PreviewMode; number?: ReactNode }) {
   const answered = mode === 'answers'
   const rewrite = item.priorityResponse === 'rewrite'
   const tokenLine = (expression: string, markGroups: boolean, operatorBoxes = false) => (
@@ -308,10 +309,11 @@ export function PriorityResponseRow({ item, mode }: { item: MathItem; mode: Prev
     </span>
   )
   if (rewrite) return <div className="priority-rewrite">
-    {tokenLine(item.prompt ?? '', true)}
-    <span className={`answer-line-field priority-rewrite-answer${answered ? ' filled' : ''}`} aria-label="Expression réécrite">
-      {answered ? tokenLine(item.answer, false) : '\u00a0'}
-    </span>
+    <div className="priority-rewrite-prompt">
+      {number}
+      {tokenLine(item.prompt ?? '', true)}
+    </div>
+    <AlgebraResponseBelow answer={item.answer} mode={mode} label="Expression :" />
   </div>
   return <div className={`priority-insert${answered ? ' filled-answer' : ''}`}>
     {tokenLine(answered ? item.answer : item.prompt ?? '', false, !answered && item.priorityResponse === 'insert-operators')}
@@ -403,10 +405,10 @@ export function AlgebraRow({
   )
 }
 
-export function AlgebraResponseBelow({ answer, mode }: { answer: string; mode: PreviewMode }) {
+export function AlgebraResponseBelow({ answer, mode, label = 'Réponse :' }: { answer: string; mode: PreviewMode; label?: string }) {
   const show = mode === 'answers'
   return <div className="algebra-response-below">
-    <span>Réponse :</span>
+    <span>{label}</span>
     <span className={`answer-line-field${show ? ' filled' : ''}`}>
       {show ? renderMathText(answer) : '\u00a0'}
     </span>
