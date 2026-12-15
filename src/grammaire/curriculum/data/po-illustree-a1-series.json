@@ -11037,5 +11037,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-e4-curriculum-p": [
+    {
+      "id": "gram-po-e4-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le trajet habituel à pied\nUn homme explique comment il se rend habituellement au centre.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites combien de jours la personne fait le trajet à pied.",
+      "answers": [
+        "Il met ses chaussures. Il passe à pied le long du parc et arrive au centre. Il montre les jours cochés à son amie. Il fait le trajet à pied cinq jours par semaine.",
+        "— Combien de jours marches-tu jusqu’au centre ?\n— Cinq jours par semaine, du lundi au vendredi."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 59,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/27ff94bd4dcb9a89917730941f2fd5b525f8b497e1e6de368c1435f15dbd53c1.webp",
+          "sha256": "27ff94bd4dcb9a89917730941f2fd5b525f8b497e1e6de368c1435f15dbd53c1",
+          "alt": "Il enfile ses chaussures de marche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c9b1ba8ce218812850cf40e205611a9d8a3be081635344c7d7e7a4292a34f0a5.webp",
+          "sha256": "c9b1ba8ce218812850cf40e205611a9d8a3be081635344c7d7e7a4292a34f0a5",
+          "alt": "Il longe le parc à pied.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/9f18ff052616438d33f732b343417215c1a68fd102e13a50897f6e30ed66abe0.webp",
+          "sha256": "9f18ff052616438d33f732b343417215c1a68fd102e13a50897f6e30ed66abe0",
+          "alt": "Il arrive au centre de formation.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/708eb31ced78a7105973af123b119fdd182a50449274b7f89730a2fd338ff455.webp",
+          "sha256": "708eb31ced78a7105973af123b119fdd182a50449274b7f89730a2fd338ff455",
+          "alt": "Il montre une fiche avec les cinq jours où il marche jusqu’au centre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le marché du samedi\nUne femme va au marché chaque semaine.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Parlez d’une habitude hebdomadaire.",
+      "answers": [
+        "Elle prend son panier. Au marché, elle salue le vendeur et achète des fruits. De retour à la maison, elle range son panier. Elle va au marché tous les samedis.",
+        "— À quelle fréquence allez-vous au marché ?\n— Une fois par semaine, le samedi."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 60,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b704b95d81d03e6c6f5aebb3235fb0b44a75f3cef7d8c62d6f2269c4ffffea3b.webp",
+          "sha256": "b704b95d81d03e6c6f5aebb3235fb0b44a75f3cef7d8c62d6f2269c4ffffea3b",
+          "alt": "Elle prépare son panier avant d’aller au marché.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/27e703cf5d9a0f99c78ff209de08d39f318c08caf0dbc8836378ee528aabc466.webp",
+          "sha256": "27e703cf5d9a0f99c78ff209de08d39f318c08caf0dbc8836378ee528aabc466",
+          "alt": "Elle salue le vendeur au marché du samedi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/b9117867c5543c4a676cdb40554f738cf1fcf4e885b892bb1a0ee0d76ff0bb36.webp",
+          "sha256": "b9117867c5543c4a676cdb40554f738cf1fcf4e885b892bb1a0ee0d76ff0bb36",
+          "alt": "Elle achète des pommes et des poires.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/933dd1a33294240f0f33558c8707aea031b4d75485e750df18df64160bf0998a.webp",
+          "sha256": "933dd1a33294240f0f33558c8707aea031b4d75485e750df18df64160bf0998a",
+          "alt": "Elle range son panier en attendant le samedi suivant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
