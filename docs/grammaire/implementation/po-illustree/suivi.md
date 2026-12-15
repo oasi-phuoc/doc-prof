@@ -50,7 +50,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Quatrième lot terminé.** 100 illustrations vérifiées pour 25 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
 
-**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et quarante-six séries reconstituées portent le total accessible à 197. Les 46 séries de l’ancienne copie temporaire ont été reconstituées. Il reste 133 sujets à illustrer après intégration de 2 séries sur le moment. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
+**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et quarante-six séries reconstituées portent le total accessible à 197. Les 46 séries de l’ancienne copie temporaire ont été reconstituées. Il reste 131 sujets à illustrer après intégration de 4 séries sur le moment. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
 
 **Revue des bras et des mains.** Le plan de l’accord de guitare a été corrigé. Il reste une scène à modifier. [Détail des retouches](audit-mains-lots-01-04.md)
 
@@ -112,7 +112,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Le moment](temps.md#e2) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 8 sujets restants | Intégré 2/10 · [Registre des images](po-illustree-e2-medias.json) | Heure ou jour sur la fiche | — |
+| [Le moment](temps.md#e2) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 6 sujets restants | Intégré 4/10 · [Registre des images](po-illustree-e2-medias.json) | Heure ou jour sur la fiche | — |
 | [La durée](temps.md#e3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Durée et point de départ | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 | [La fréquence](temps.md#e4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Fréquence donnée par la carte | — |
 | [La succession](temps.md#e5) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 4 sujets restants | [Médias contrôlés 6/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 6/10 | Ordre des actions | [Registre des réemplois](po-illustree-reemplois.json) |

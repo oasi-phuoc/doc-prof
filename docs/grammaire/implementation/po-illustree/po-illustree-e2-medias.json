@@ -84,6 +84,90 @@
           "sha256": "7cd0f162eaeba6860256dedeb363c3d1b7c921bb3fa76c54984c06378df8b5a0"
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-03",
+      "niveau": "A1",
+      "titre": "Deux événements sur le même agenda",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-03-01.webp",
+          "alt": "Elle note le cours du lundi à neuf heures.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "045089e06109044598a666afd7cff3e843cecf670b3bca874f3b4f6c17b697d6"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-03-02.webp",
+          "alt": "Il ajoute le repas de jeudi à midi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "aa3715227c75f52554a56b52aa8b2c79f464cebb80fb8db65f95992e4c6e4cdc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-03-03.webp",
+          "alt": "Ils comparent les deux horaires sur l’agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "04120a5d3e12e5ccfe06bac2d5e723073bc6d8b618c3b491ade6a05c448abba3"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-03-04.webp",
+          "alt": "Ils rangent le cahier et la trousse pour le cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "11dac92e76be8743e74875ad5c54b52b53ecc91614c1fdb18749a3671ec06588"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-04",
+      "niveau": "A1",
+      "titre": "Un rendez-vous demain matin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-04-01.webp",
+          "alt": "La femme répond au téléphone.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "49c7dec412ee1eaf7dad3d979c95116d3005afa8a23463b0de393cead65c76f1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-04-02.webp",
+          "alt": "Elle ouvre l’agenda sur lundi et mardi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "186392023079846a1fc34a6c8aa4e1362c787938e27677c821713f2ee1dff8b9"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-04-03.webp",
+          "alt": "Elle écrit neuf heures dans la case de demain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "51bd9d933e790b54e684cf29d48a328b46510bf16654259c341c67e9772d5f57"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-04-04.webp",
+          "alt": "Elle prépare la pochette pour le rendez-vous de demain matin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "90de736cf4c07095fdf09dc7656a35a6541cdeacdcf2a48557051b0540906c1d"
+        }
+      ]
     }
   ]
 }

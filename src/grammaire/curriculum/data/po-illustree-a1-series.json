@@ -10308,6 +10308,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux événements sur le même agenda\nDeux amis comparent les horaires dans leur agenda.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez quand se déroule chaque événement.",
+      "answers": [
+        "Ils notent le cours le lundi à neuf heures et le repas le jeudi à midi. Ils préparent le cahier et la trousse pour le cours, qui vient en premier.",
+        "— Quand est le cours ?\n— Lundi à neuf heures. Le repas, c’est jeudi à midi."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/045089e06109044598a666afd7cff3e843cecf670b3bca874f3b4f6c17b697d6.webp",
+          "sha256": "045089e06109044598a666afd7cff3e843cecf670b3bca874f3b4f6c17b697d6",
+          "alt": "Elle note le cours du lundi à neuf heures.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/aa3715227c75f52554a56b52aa8b2c79f464cebb80fb8db65f95992e4c6e4cdc.webp",
+          "sha256": "aa3715227c75f52554a56b52aa8b2c79f464cebb80fb8db65f95992e4c6e4cdc",
+          "alt": "Il ajoute le repas de jeudi à midi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/04120a5d3e12e5ccfe06bac2d5e723073bc6d8b618c3b491ade6a05c448abba3.webp",
+          "sha256": "04120a5d3e12e5ccfe06bac2d5e723073bc6d8b618c3b491ade6a05c448abba3",
+          "alt": "Ils comparent les deux horaires sur l’agenda.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/11dac92e76be8743e74875ad5c54b52b53ecc91614c1fdb18749a3671ec06588.webp",
+          "sha256": "11dac92e76be8743e74875ad5c54b52b53ecc91614c1fdb18749a3671ec06588",
+          "alt": "Ils rangent le cahier et la trousse pour le cours.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un rendez-vous demain matin\nUne personne reçoit un appel pour fixer un rendez-vous.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Confirmez le moment de la journée.",
+      "answers": [
+        "Elle répond au téléphone et ouvre son agenda. Aujourd’hui, c’est lundi. Elle note le rendez-vous demain à neuf heures. Elle prépare sa pochette.",
+        "— Le rendez-vous est pour quand ?\n— Demain matin à neuf heures."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/49c7dec412ee1eaf7dad3d979c95116d3005afa8a23463b0de393cead65c76f1.webp",
+          "sha256": "49c7dec412ee1eaf7dad3d979c95116d3005afa8a23463b0de393cead65c76f1",
+          "alt": "La femme répond au téléphone.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/186392023079846a1fc34a6c8aa4e1362c787938e27677c821713f2ee1dff8b9.webp",
+          "sha256": "186392023079846a1fc34a6c8aa4e1362c787938e27677c821713f2ee1dff8b9",
+          "alt": "Elle ouvre l’agenda sur lundi et mardi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/51bd9d933e790b54e684cf29d48a328b46510bf16654259c341c67e9772d5f57.webp",
+          "sha256": "51bd9d933e790b54e684cf29d48a328b46510bf16654259c341c67e9772d5f57",
+          "alt": "Elle écrit neuf heures dans la case de demain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/90de736cf4c07095fdf09dc7656a35a6541cdeacdcf2a48557051b0540906c1d.webp",
+          "sha256": "90de736cf4c07095fdf09dc7656a35a6541cdeacdcf2a48557051b0540906c1d",
+          "alt": "Elle prépare la pochette pour le rendez-vous de demain matin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
