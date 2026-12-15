@@ -5472,5 +5472,462 @@
         }
       ]
     }
+  ],
+  "gram-ex-e6-curriculum-p": [
+    {
+      "id": "gram-po-e6-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "De l’entrée au vestiaire\nDeux amis cherchent le vestiaire du gymnase.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Indiquez le chemin en deux phrases.",
+      "answers": [
+        "Ils arrivent, regardent le couloir et demandent le chemin. Ils tournent à droite et entrent au vestiaire.",
+        "« Où est le vestiaire ? »\n« Suivez le couloir. Tournez à droite. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique un repère ou donne une direction adaptée à la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e6-curriculum-p",
+        "position": 38,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e6-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/45dc6066b5228a5512d956ea22c91724788ec9e84bbcbd0ca36bc60eac7c00c7.webp",
+          "sha256": "45dc6066b5228a5512d956ea22c91724788ec9e84bbcbd0ca36bc60eac7c00c7",
+          "alt": "Deux amis entrent dans le gymnase.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/e3f12411d653fbcacc996a33ae34b01c4b60b7f691893e90df120b865472b72b.webp",
+          "sha256": "e3f12411d653fbcacc996a33ae34b01c4b60b7f691893e90df120b865472b72b",
+          "alt": "Elle montre le couloir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/8ec8405592c15a78fbafb593b38c7d4a80e2f5e5f36c5f940b60e0464df2852b.webp",
+          "sha256": "8ec8405592c15a78fbafb593b38c7d4a80e2f5e5f36c5f940b60e0464df2852b",
+          "alt": "L’agente indique le passage à droite.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/9bcdb63f05e9b5f05acb6ad36737c72322fdac8f6dc035bfbf0bbb789dece3d5.webp",
+          "sha256": "9bcdb63f05e9b5f05acb6ad36737c72322fdac8f6dc035bfbf0bbb789dece3d5",
+          "alt": "Les deux amis entrent au vestiaire.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e6-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le kiosque en face de l’arrêt\nUne personne cherche le kiosque près de son arrêt.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Situez le kiosque par rapport à l’arrêt.",
+      "answers": [
+        "Le bus s’arrête. Elle descend, regarde de l’autre côté de la rue et rejoint le kiosque.",
+        "« Où est le kiosque ? »\n« Il est en face de l’arrêt, de l’autre côté de la rue. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique un repère ou donne une direction adaptée à la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e6-curriculum-p",
+        "position": 39,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e6-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c4386f3530a0a53c14151d312dfcab5b56ba011bad08ef98df8eba308bef2431.webp",
+          "sha256": "c4386f3530a0a53c14151d312dfcab5b56ba011bad08ef98df8eba308bef2431",
+          "alt": "Le bus s’arrête près du passage piéton.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a0576fb3de2f22dc807ac4cbdb23ca16ebd9cf03cda8348f71955dda53484160.webp",
+          "sha256": "a0576fb3de2f22dc807ac4cbdb23ca16ebd9cf03cda8348f71955dda53484160",
+          "alt": "Une personne descend du bus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6a63c5be0112f390d1212f79c94aa94211be08c7a5b7f3dc3b40d388992cbb2e.webp",
+          "sha256": "6a63c5be0112f390d1212f79c94aa94211be08c7a5b7f3dc3b40d388992cbb2e",
+          "alt": "Elle regarde le kiosque en face de l’arrêt.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/99589e469fc806a8a25d1aa0a52e2e890308d92eef9018af92c5417c847599d8.webp",
+          "sha256": "99589e469fc806a8a25d1aa0a52e2e890308d92eef9018af92c5417c847599d8",
+          "alt": "Elle rejoint le kiosque.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e6-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le comptoir au fond de la salle\nDeux personnes cherchent le comptoir dans le hall.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où se trouve le comptoir avec « au fond ».",
+      "answers": [
+        "Ils entrent puis s’arrêtent près de l’entrée. Une agente leur montre le comptoir et ils le rejoignent.",
+        "« Où est le comptoir ? »\n« Il est au fond du hall. Continuez tout droit. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique un repère ou donne une direction adaptée à la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e6-curriculum-p",
+        "position": 40,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e6-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/df70d30fa485f785280bcb32ad94fa6e8745d44df54d5702120b32ccc77f75b8.webp",
+          "sha256": "df70d30fa485f785280bcb32ad94fa6e8745d44df54d5702120b32ccc77f75b8",
+          "alt": "Deux personnes entrent dans le hall.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/51a40b24dd6587041f67d67b931ec0969c282e2ad506382cf18f7f5da63691ad.webp",
+          "sha256": "51a40b24dd6587041f67d67b931ec0969c282e2ad506382cf18f7f5da63691ad",
+          "alt": "Elles s’arrêtent près de l’entrée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/40058caee4ca1dae5d6cc4c0cff7200f4e1c826d4a36bb312530cc44318306c3.webp",
+          "sha256": "40058caee4ca1dae5d6cc4c0cff7200f4e1c826d4a36bb312530cc44318306c3",
+          "alt": "Une agente montre le comptoir au fond.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/192edf5a020b41927860979cabb8d0295452ea27e6bde72eb02095d9bce40130.webp",
+          "sha256": "192edf5a020b41927860979cabb8d0295452ea27e6bde72eb02095d9bce40130",
+          "alt": "Elles arrivent au comptoir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e6-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Tourner après la boulangerie\nDeux amis cherchent le parc.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où tourner et quel repère chercher.",
+      "answers": [
+        "Ils regardent un plan, passent devant la boulangerie puis prennent la rue à gauche. Ils arrivent au parc.",
+        "« Où est-ce qu’on tourne ? »\n« Après la boulangerie, à gauche. Le parc est au bout de la rue. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique un repère ou donne une direction adaptée à la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e6-curriculum-p",
+        "position": 41,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e6-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/321eef19fea12275cd63adfb80ddd9f4a8363906a5d3e969cc6376302908ba84.webp",
+          "sha256": "321eef19fea12275cd63adfb80ddd9f4a8363906a5d3e969cc6376302908ba84",
+          "alt": "Deux amis consultent un plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f816a5c6ce278863e81e40912a7e67fa59c1c802794632fa3229598e721d01fc.webp",
+          "sha256": "f816a5c6ce278863e81e40912a7e67fa59c1c802794632fa3229598e721d01fc",
+          "alt": "Ils passent devant la boulangerie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/559028a4bf0361c9c329b164589e41e06f90ecf45c1381990214672d9a0250e5.webp",
+          "sha256": "559028a4bf0361c9c329b164589e41e06f90ecf45c1381990214672d9a0250e5",
+          "alt": "L’un indique la rue de gauche après la boulangerie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3f0b201167646aa3a973919b8b33cda8b8ef6e9b378f9f1d85b7fa159f34109b.webp",
+          "sha256": "3f0b201167646aa3a973919b8b33cda8b8ef6e9b378f9f1d85b7fa159f34109b",
+          "alt": "Les amis rejoignent l’entrée du parc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e6-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Aller jusqu’au banc près de la fontaine\nUne personne doit retrouver une amie dans un parc.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez le trajet avec « jusqu’à » et « près de ».",
+      "answers": [
+        "Elle entre dans le parc, suit l’allée et arrive à la fontaine. Elle rejoint le banc près de la fontaine.",
+        "« Où est le rendez-vous ? »\n« Suivez l’allée jusqu’à la fontaine. Le banc est juste à côté. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique un repère ou donne une direction adaptée à la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e6-curriculum-p",
+        "position": 42,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e6-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9749e5d7e93f8480624e468c55ad7834d5f2b4c572c2e8c6f5310441678b5ada.webp",
+          "sha256": "9749e5d7e93f8480624e468c55ad7834d5f2b4c572c2e8c6f5310441678b5ada",
+          "alt": "Elle entre dans le parc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/45e8aba08fb8accce431984c9b39e9f67a43992e69ce767c0c83dc131b2eef24.webp",
+          "sha256": "45e8aba08fb8accce431984c9b39e9f67a43992e69ce767c0c83dc131b2eef24",
+          "alt": "Elle suit l’allée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/8cfb4cc5d0e40026225c9a3a21a08e254a1084afbc8d40aa3f0ff3bf328193bd.webp",
+          "sha256": "8cfb4cc5d0e40026225c9a3a21a08e254a1084afbc8d40aa3f0ff3bf328193bd",
+          "alt": "Elle aperçoit la fontaine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e6-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e5ea66449c9e7a1e947641c9c4850fa337d5037befaa1d945befd7ae52ac2c6d.webp",
+          "sha256": "e5ea66449c9e7a1e947641c9c4850fa337d5037befaa1d945befd7ae52ac2c6d",
+          "alt": "Elle rejoint le banc près de la fontaine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e6-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
