@@ -1,7 +1,10 @@
+import { hasThreeRootColumns } from '@/math/root-practice'
+import { hasThreePowerColumns } from '@/math/power-templates'
 import { PositionSceneSettings } from './PositionSceneSettings'
 import { positionSceneDetails } from '@/math/position-scenes'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CHOOSE_MEASUREMENT_UNIT } from '@/math/measurement-practice'
+import { CIRCULAR_GRID, OBLIQUE_GRID, gridTaskCounts, MAX_GRID_TASK_SHAPES } from '@/math/spatial-reasoning'
 import { isReperageFormes } from '@/math/coord-reperage'
 import { geometryPractice } from '@/math/geometry-curriculum-practice'
 import { reperageExercises } from '@/math/reperage-practice'
@@ -26,6 +29,7 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
+import { COPY_GRID_EXERCISE } from '@/math/isometry'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
@@ -339,7 +343,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
       pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, pictureMathTypes.chocolateDivision,
       ILLUSTRATED_DIVISION, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||
     hasSelectionGrid || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
-    isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
+    (isWorksheetPractice(activeBlock.exerciseType) && !hasThreePowerColumns(activeBlock.exerciseType) && !hasThreeRootColumns(activeBlock.exerciseType)) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
   const isMathGlossary = Boolean(mathGlossaryBank(activeBlock.exerciseType))
@@ -347,12 +351,24 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const isAlphaWordGrid = soutienKind === 'lire-grille' || soutienKind === 'lire-cursive' || soutienKind === 'entourer'
   const sheetBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
   const sheetItems = sheetBlock?.items ?? []
+  const gridTasks = activeBlock.exerciseType === OBLIQUE_GRID || activeBlock.exerciseType === CIRCULAR_GRID
+  const grid = sheetItems[0]?.spatialReasoning
+  const gridCounts = grid?.kind === 'grid' ? { read: grid.read.length, place: grid.place.length }
+    : gridTaskCounts(activeBlock, MAX_GRID_TASK_SHAPES * 2)
+  function updateGridCounts(read: number, place: number) {
+    const counts = gridTaskCounts({ coordReadCount: read, coordPlaceCount: place }, MAX_GRID_TASK_SHAPES * 2)
+    const minRows = grid?.kind === 'grid' ? Math.ceil((counts.read + counts.place) / grid.columns) : 0
+    updatePage({
+      coordReadCount: counts.read, coordPlaceCount: counts.place,
+      ...(grid?.kind === 'grid' && minRows > grid.rows ? { coordRows: minRows } : {}),
+    })
+  }
   const canChooseGrammarStatements = activeSheet?.domain === 'grammaire' && sheetItems.some((item) => item.grammarCoTrueFalse)
   const hasOuterColumns = sheetItems.length > 1 &&
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
   const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
   const painFormColumns = activeBlock.exerciseType === SANTE_PAIN_FORM_TYPE
-  const mathCardColumns = isMathCardPractice(activeBlock.exerciseType)
+  const mathCardColumns = isMathCardPractice(activeBlock.exerciseType) && !hasThreePowerColumns(activeBlock.exerciseType) && !hasThreeRootColumns(activeBlock.exerciseType)
   const columnOptions = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
     ? [1, 2] : [1, 2, 3]
   const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1)
@@ -450,7 +466,17 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   value={closestGroupCount(activeBlock.closestGroupCount, activeBlock.exerciseType)}
                   onChange={event => updatePage({ closestGroupCount: closestGroupCount(event.currentTarget.valueAsNumber, activeBlock.exerciseType) })} />
               </label>}
-              {countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
+              {gridTasks && <>
+                <label className="select-shell"><span>Formes à trouver</span>
+                  <NumberEntry className="pill-input" min={1} max={MAX_GRID_TASK_SHAPES} value={gridCounts.read}
+                    onChange={event => updateGridCounts(event.currentTarget.valueAsNumber, gridCounts.place)} />
+                </label>
+                <label className="select-shell"><span>Formes à dessiner</span>
+                  <NumberEntry className="pill-input" min={1} max={MAX_GRID_TASK_SHAPES} value={gridCounts.place}
+                    onChange={event => updateGridCounts(gridCounts.read, event.currentTarget.valueAsNumber)} />
+                </label>
+              </>}
+              {gridTasks || countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
@@ -694,6 +720,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||
               hasFixedMathColumns ||
+              activeBlock.exerciseType === COPY_GRID_EXERCISE ||
               isSingleColumnPractice(activeBlock.exerciseType) ||
               (isFundamentalPractice(activeBlock.exerciseType) && activeBlock.exerciseType !== SHAPE_PRACTICE) ||
               isGrammaireDomain ||
@@ -753,13 +780,15 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <>
                   <SelectBox label="Série de plans" value={mapSeries?.id ?? 'legacy'} onChange={(family) => {
                     const first = selectableRealMapPlans.find(plan => plan.family === family)
-                    if (first) updatePage({ realMapId: first.id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })
+                    if (first) updatePage({ realMapId: first.id, realMapQuestionSelection: undefined, realMapTwin: undefined,
+                      libreItems: undefined, libreInstruction: undefined })
                   }}>
                     {!mapSeries && <option value="legacy">Plan enregistré</option>}
                     {realMapFamilies.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>
                   <SelectBox label="Lieu du plan" value={mapPlan.id}
-                    onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })}>
+                    onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, realMapQuestionSelection: undefined, realMapTwin: undefined,
+                      libreItems: undefined, libreInstruction: undefined })}>
                     {!selectableRealMapPlans.some(plan => plan.id === mapPlan.id) && <option value={mapPlan.id}>{mapPlan.label}</option>}
                     {selectableRealMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>

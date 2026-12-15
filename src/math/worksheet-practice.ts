@@ -1,3 +1,4 @@
+import { isRootCardPractice } from './root-practice'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { fmt, fmtOperand, gcd } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
@@ -10,9 +11,9 @@ import { isOperationPropertyPractice, operationPropertyItems, operationPropertyT
 import { isVisualShapesPractice, visualShapesItems, visualShapesTypes, type VisualShapesPractice } from './visual-shapes'
 import { isPythagorasPractice, pythagorasItems, pythagorasTypes, type PythagorasPractice } from './pythagoras'
 import { isPowerPractice, powerPracticeItems, powerPracticeTypes, type PowerPractice } from './power-practice'
-import { isPowerTemplate, powerTemplateItems, powerTemplateTypes, type PowerQuestion } from './power-templates'
+import { isPowerTemplate, POWER_COMPARE, powerTemplateItems, powerTemplateTypes, type PowerQuestion } from './power-templates'
 import { FRACTION_PRIORITIES, fractionPrioritiesType, fractionPriorityItems, type FractionPriorityQuestion } from './fraction-priorities'
-import { NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_COUNT, numberCrosswordAnswers, numberCrosswordExercise, numberCrosswordSeries, type NumberCrosswordSeries } from './number-crosswords'
+import { NUMBER_CROSSWORDS, drawNumberCrossword, numberCrosswordAnswers, numberCrosswordExercise, type NumberCrosswordSeries } from './number-crosswords'
 
 export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
 export const ESTIMATE_PRODUCTS_ON_TRACK = 'multiplication-placer-produits'
@@ -778,7 +779,7 @@ const definitions = {
 } satisfies Record<string, Definition>
 
 export function isMathCardPractice(type: string): boolean {
-  return isPercentagePractice(type) || isPowerPractice(type) || isPowerTemplate(type) || isOperationPropertyPractice(type) || isPythagorasPractice(type) || isVisualShapesPractice(type)
+  return isPercentagePractice(type) || isPowerPractice(type) || isPowerTemplate(type) || isRootCardPractice(type) || isOperationPropertyPractice(type) || isPythagorasPractice(type) || isVisualShapesPractice(type)
 }
 
 export function isWorksheetPractice(type: string): boolean {
@@ -801,16 +802,23 @@ const otherWorksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).
 export const worksheetPracticeTypes = [...otherWorksheetPracticeTypes, numberCrosswordExercise, fractionPrioritiesType,
   ...percentagePracticeTypes, ...powerTemplateTypes, ...powerPracticeTypes, ...operationPropertyTypes, ...pythagorasTypes, ...visualShapesTypes]
 
-export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange, variant?: string): MathItem[] | undefined {
+export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange, variant?: string, templateRng?: Rng): MathItem[] | undefined {
   if (isPercentagePractice(type)) return percentagePracticeItems(type, count, rng, level, variant)
   if (isOperationPropertyPractice(type)) return operationPropertyItems(type, count, rng, level, variant)
   if (isVisualShapesPractice(type)) return visualShapesItems(type, count, rng)
   if (isPythagorasPractice(type)) return pythagorasItems(type, count, rng, level, variant, range)
   if (isPowerPractice(type)) return powerPracticeItems(type, count, rng, level, variant)
-  if (isPowerTemplate(type)) return powerTemplateItems(type, count, rng, level)
-  if (type === FRACTION_PRIORITIES) return fractionPriorityItems(count, rng, level, variant ?? '1')
+  if (isPowerTemplate(type)) {
+    const items = powerTemplateItems(type, count, rng, level)
+    if (type !== POWER_COMPARE) return items
+    return items.map(({ worksheetPractice, answer }) => {
+      const parts = worksheetPractice!.powerQuestion!.lines[0]!
+      return { layout: 'compare', left: String(parts[0]), right: String(parts.at(-1)), answer }
+    })
+  }
+  if (type === FRACTION_PRIORITIES) return fractionPriorityItems(count, rng, level, templateRng)
   if (type === NUMBER_CROSSWORDS) {
-    const series = numberCrosswordSeries(variant === 'aleatoire' ? int(rng, 1, NUMBER_CROSSWORDS_COUNT) : Number(variant ?? '1'))
+    const series = drawNumberCrossword(rng)
     return [{ layout: 'picture-math', hideItemNumber: true, worksheetPractice: { numberCrossword: series }, answer: numberCrosswordAnswers(series) }]
   }
   if (isArithmeticMosaic(type)) {

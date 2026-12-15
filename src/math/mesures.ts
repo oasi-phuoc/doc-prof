@@ -196,7 +196,7 @@ function periSquare(rng: Rng, difficulty: Difficulty, missing: boolean, range?: 
 function periRectangle(rng: Rng, difficulty: Difficulty, missing: boolean, range?: NumberRange): MathItem {
   const length = val(rng, difficulty, range)
   let width = val(rng, difficulty, range)
-  if (width === length && range?.resultMax === undefined) width = round2(width + (difficulty === 'avance' ? 0.5 : 1))
+  if (width === length && !range) width = round2(width + (difficulty === 'avance' ? 0.5 : 1))
   return perimeterItem('rectangle', { length, width }, missing)
 }
 

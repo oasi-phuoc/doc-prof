@@ -2,18 +2,24 @@ import { fmt } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { ExerciseType, MathItem } from './types'
 
-const TABLE = 'proportion-tableaux'
+export const PROPORTION_TABLE = 'proportion-tableaux'
 const SITUATION = 'proportion-reconnaitre'
 export const proportionWorksheetVariants = {
-  [TABLE]: { completer: 'Compléter le tableau', facteur: 'Trouver le facteur', verifier: 'Vérifier la proportionnalité' },
+  [PROPORTION_TABLE]: { completer: 'Compléter le tableau', facteur: 'Trouver le facteur' },
   'proportion-problemes': { melange: 'Problèmes mélangés', proportion: 'Proportions', pourcentage: 'Pourcentages' },
 } as const
 
+export function proportionTableInstruction(variant?: string): string {
+  return variant === 'facteur'
+    ? 'Quel est le coefficient de proportionnalité de x vers y dans chaque tableau ?'
+    : 'Complétez les cases vides de chaque tableau en respectant la proportionnalité.'
+}
+
 export const proportionWorksheetTypes: ExerciseType[] = [{
-  id: TABLE, topic: 'proportionnalite', label: 'Tableaux de proportionnalité', visual: 'texte',
-  description: 'Compléter des cases, calculer le coefficient et vérifier une relation.',
-  instruction: 'Lisez chaque tableau et répondez à la question.',
-  preferredCount: 4, preferredColumns: 2, supportsNumberRange: false,
+  id: PROPORTION_TABLE, topic: 'proportionnalite', label: 'Tableaux de proportionnalité', visual: 'texte',
+  description: 'Compléter des cases ou trouver le coefficient de proportionnalité.',
+  instruction: proportionTableInstruction(),
+  preferredCount: 4, preferredColumns: 1, supportsNumberRange: false,
 }, {
   id: SITUATION, topic: 'proportionnalite', label: 'Reconnaître une situation proportionnelle', visual: 'texte',
   description: 'Chercher un facteur constant ou donner un contre-exemple.',
@@ -61,17 +67,14 @@ const situations: readonly Template[] = [
 ]
 
 export function tryGenerateProportionWorksheet(type: string, count: number, rng: Rng, variant?: string, customRange?: boolean): MathItem[] | undefined {
-  if (type === TABLE) return Array.from({ length: count }, (_, i) => {
-    const coefficient = pick(rng, [0.5, 1.5, 2, 2.5, 3, 4, 5])
+  if (type === PROPORTION_TABLE) return Array.from({ length: count }, (): MathItem => {
+    const coefficient = pick(rng, [0.5, 0.75, 1.25, 1.5, 2, 2.5, 3, 4, 5])
     const inputs = [1, 3, 5, 8].map((value, j) => value + int(rng, 0, j === 0 ? 0 : 1))
-    const error = variant === 'verifier' && i % 2 === 1
-    const hidden = variant === 'facteur' || variant === 'verifier' ? [] : shuffle(rng, [0, 1, 2, 3]).slice(0, 2)
-    const pairs = inputs.map((x, j) => ({ x, y: x * coefficient + (error && j === 2 ? 1 : 0), hidden: hidden[0] === j, hiddenX: hidden[1] === j }))
-    const prompt = variant === 'verifier' ? 'Ce tableau est-il proportionnel ? Justifiez.'
-      : variant === 'facteur' ? 'Quel est le coefficient de proportionnalité de x vers y ?' : 'Complétez les cases vides puis indiquez le coefficient.'
-    const answer = error ? `Non. Pour x = ${inputs[2]}, il faudrait y = ${fmt(inputs[2]! * coefficient)}.`
-      : `${variant === 'verifier' ? 'Oui. ' : ''}Coefficient : ${fmt(coefficient)}.`
-    return { layout: 'text', prompt, answer, functionPairs: pairs }
+    const factor = variant === 'facteur'
+    const hidden = factor ? [] : shuffle(rng, [0, 1, 2, 3]).slice(0, 2)
+    const pairs = inputs.map((x, j) => ({ x, y: x * coefficient, hidden: hidden[0] === j, hiddenX: hidden[1] === j }))
+    const answer = factor ? fmt(coefficient) : `${fmt(pairs[hidden[0]!]!.y)} · ${fmt(pairs[hidden[1]!]!.x)}`
+    return { layout: 'text', answer, functionPairs: pairs, proportionTable: factor ? { coefficient } : {} }
   })
   const templates = type === SITUATION ? situations : type === 'proportion-problemes' && !customRange
     ? variant === 'proportion' ? proportions : variant === 'pourcentage' ? percentages : [...proportions, ...percentages] : undefined

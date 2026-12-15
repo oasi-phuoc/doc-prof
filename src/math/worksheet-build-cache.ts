@@ -57,7 +57,8 @@ export function sameWorksheetData<T>(left: T, right: T): boolean {
 // The effective seed is checked separately, and these options are applied after the draw.
 const presentationOnlyFields = new Set<keyof PageConfig>([
   'contentSeed', 'contentSeedTwin', 'exerciseNo', 'a5RightLibre',
-  'inlineBlankPx', 'questionGapPx', 'columnGapPx', 'answerLineHeightPx',
+  'inlineBlankPx', 'questionGapPx', 'columnGapPx', 'questionPaddingPx',
+  'answerLineHeightPx', 'answerLineWidthPx', 'answerLineAutoWidth',
   'correctionInstruction', 'oralAnswerModes', 'problemDraftGrids', 'realMapSeparatePages',
 ])
 

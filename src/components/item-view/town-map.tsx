@@ -1,4 +1,4 @@
-import { renderActivityPrompt } from '@/components/sheet-copy'
+import { MapPrompt } from './map-prompt'
 import { CoordinateResponse } from '@/components/math/CoordinateResponse'
 import type { CSSProperties } from 'react'
 import { mapCellCode } from '@/math/spatial-practice'
@@ -74,9 +74,10 @@ export function TownMapView({ practice, mode }: { practice: TownMapPractice; mod
       Avancez d’une case à la fois par les côtés. Passez par un pont pour franchir l’eau et évitez les cases hachurées.
     </p>}
     <ol className="town-map-questions">
-      {tasks.map(({ prompt, answer, path, coordinate, directions: expected }, index) => <li key={index}>
+      {tasks.map(({ prompt, answer, coordinate, directions: expected }, index) => <li key={index}>
+        <span className="map-question-number">{index + 1}.</span>
         <div className={expected ? 'has-directions' : coordinate ? 'has-coordinate' : undefined}>
-          <span>{renderActivityPrompt(path ? `Tracez le trajet. ${prompt}` : prompt)}</span>
+          <MapPrompt text={prompt} />
           {expected ? <ul className="town-map-directions" aria-label="Points cardinaux">
             {directions.map(([direction, letter]) => <li key={direction} data-correct={show && expected.includes(direction) || undefined}>
               {letter}

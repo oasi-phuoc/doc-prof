@@ -1,4 +1,4 @@
-import { isometryFigures, isometryItems } from '@/math/isometry'
+import { isometryItems, isometryModelsFor } from '@/math/isometry'
 import { DECIMAL_PLACE_VALUE, FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
@@ -2693,7 +2693,7 @@ function renderFields(
       <>
         <Field label="Figure">
           <LineSelect value={practice.modelId} ariaLabel={`Figure ${index + 1}`}
-            options={isometryFigures.map(({ id, label }) => ({ value: id, label }))}
+            options={isometryModelsFor(practice.operation).map(({ id, label }) => ({ value: id, label }))}
             onChange={modelId => patch(index, { ...item, isometry: { ...practice, modelId } })} />
         </Field>
         {practice.operation === 'rotate' && <Field label="Sens du quart de tour">

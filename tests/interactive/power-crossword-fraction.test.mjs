@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 test('les séries de nombres croisés, les gabarits de puissances et les calculs de fractions passent par le catalogue', async () => {
   const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
-    const { numberCrosswordSeries, NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_TOPIC } = await vite.ssrLoadModule('/src/math/number-crosswords.ts')
+    const { numberCrosswordSeries, NUMBER_CROSSWORD_COLORS, NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_TOPIC } = await vite.ssrLoadModule('/src/math/number-crosswords.ts')
     const { powerTemplateCounts, powerTemplateItems } = await vite.ssrLoadModule('/src/math/power-templates.ts')
     const { fractionPriorityItems, FRACTION_PRIORITIES } = await vite.ssrLoadModule('/src/math/fraction-priorities.ts')
     const { createRng } = await vite.ssrLoadModule('/src/math/rng.ts')
@@ -36,7 +36,7 @@ test('les séries de nombres croisés, les gabarits de puissances et les calculs
 
     for (const [type, count] of Object.entries(powerTemplateCounts)) {
       assert(count >= 100, type)
-      assert(typesForTopic('puissances').some(entry => entry.id === type))
+      assert.equal(typesForTopic('puissances').some(entry => entry.id === type), !['puissances-chaines', 'puissances-problemes'].includes(type))
       const drawn = new Set()
       for (let seed = 1; seed <= 280; seed++) {
         const items = powerTemplateItems(type, 12, createRng(seed * 1_000_003), 'avance')
@@ -51,9 +51,9 @@ test('les séries de nombres croisés, les gabarits de puissances et les calculs
     }
 
     const { gcd } = await vite.ssrLoadModule('/src/math/column-arith.ts')
-    for (const variant of ['1', '2', '3', '4', 'aleatoire']) {
+    for (const templateSeed of [1, 2, 3, 4, 5]) {
       for (let seed = 0; seed < 60; seed++) {
-        const items = fractionPriorityItems(10, createRng(seed * 761 + 616), 'avance', variant)
+        const items = fractionPriorityItems(10, createRng(seed * 761 + 616), 'avance', createRng(templateSeed * 7919 + seed))
         assert.equal(items.length, 10)
         for (const item of items) {
           const { answer, development, expression } = item.worksheetPractice.fractionPriority
@@ -65,11 +65,23 @@ test('les séries de nombres croisés, les gabarits de puissances et les calculs
       }
     }
 
-    const { buildWorksheets } = await vite.ssrLoadModule('/src/math/generate.ts')
+    const { buildPage, buildWorksheets } = await vite.ssrLoadModule('/src/math/generate.ts')
+    const { renewedWorksheetSeed } = await vite.ssrLoadModule('/src/math/worksheet-renewal.ts')
     const field = { domain: 'algèbre', difficulty: 'moyen', count: 10, columns: 1 }
-    const pages = buildWorksheets([{ ...field, topic: NUMBER_CROSSWORDS_TOPIC, exerciseType: NUMBER_CROSSWORDS, numeracyVariant: '50' },
-      { ...field, topic: 'fractions', exerciseType: FRACTION_PRIORITIES, numeracyVariant: '4' }], 744)
-    assert.equal(pages.flatMap(page => page.items).find(item => item.worksheetPractice?.numberCrossword).worksheetPractice.numberCrossword.number, 50)
+    const crosswordConfig = { ...field, topic: NUMBER_CROSSWORDS_TOPIC, exerciseType: NUMBER_CROSSWORDS }
+    const pages = buildWorksheets([crosswordConfig, { ...field, topic: 'fractions', exerciseType: FRACTION_PRIORITIES }], 744)
+    const [block] = pages[0].blocks
+    assert.equal(block.items.length, 1)
+    const [item] = block.items
+    const crossword = item.worksheetPractice.numberCrossword
+    assert.equal(crossword.grids.length, 1)
+    assert(grids.has(JSON.stringify(crossword.grids[0].cells)))
+    assert(NUMBER_CROSSWORD_COLORS.includes(crossword.color))
+    assert(block.instruction.includes(crossword.color))
+    const seed = renewedWorksheetSeed(crosswordConfig, 744, 744, 1, block)
+    assert.notEqual(seed, undefined)
+    const next = buildPage({ ...crosswordConfig, contentSeed: seed }, 744, 1, 744).blocks[0]
+    assert.notDeepEqual(next.items[0].worksheetPractice.numberCrossword.grids, crossword.grids)
     assert.equal(pages.flatMap(page => page.items).filter(item => item.worksheetPractice?.fractionPriority).length, 10)
     assert(pages.some(page => page.items.filter(item => item.worksheetPractice?.fractionPriority).length > 1))
   } finally {

@@ -8,7 +8,7 @@ const server = await createServer({
   configFile: false,
   resolve: { alias: { '@': resolve('src') } },
   optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false },
+  server: { middlewareMode: true, watch: null, hmr: false, ws: false },
   appType: 'custom',
 })
 
@@ -19,8 +19,8 @@ try {
   const practice = await server.ssrLoadModule('/src/math/guided-practice.ts')
   const fundamentals = await server.ssrLoadModule('/src/math/fundamental-practice.ts')
   const shortProblems = await server.ssrLoadModule('/src/math/short-problems.ts')
-  const { realMapPlans } = await server.ssrLoadModule('/src/math/real-map-catalog.ts')
-  const { realMapPractice } = await server.ssrLoadModule('/src/math/real-map-practice.ts')
+  const { realMapPlans, selectableRealMapPlans } = await server.ssrLoadModule('/src/math/real-map-catalog.ts')
+  const { realMapPractice, realMapQuestionChoices } = await server.ssrLoadModule('/src/math/real-map-practice.ts')
   const spatial = await server.ssrLoadModule('/src/math/spatial-reasoning.ts')
   const itemsFor = (exerciseType, topic, domain, difficulty, seed) => buildPage({
     ...defaultPage(domain), exerciseType, topic, difficulty, count: 2,
@@ -122,7 +122,7 @@ try {
     }
   })
 
-  await test('all four grids retain unique reading and drawing positions and the illustrated theory paginates', () => {
+  await test('all four grids retain unique reading and drawing positions with independently adjustable tasks', () => {
     for (const [type, grid] of Object.entries(spatial.spatialGrids)) {
       for (const difficulty of ['facile', 'avance']) {
         const [item] = itemsFor(type, 'reperage', 'géométrie', difficulty, 29)
@@ -131,9 +131,30 @@ try {
         const marks = [...practice.read, ...practice.place]
         assert.equal(new Set(marks.map(spatial.gridCode)).size, marks.length)
         assert(marks.every(({ x, y }) => x >= 0 && x < practice.columns && y >= 0 && y < practice.rows))
-        assert.equal(practice.place.length, difficulty === 'avance' ? 3 : 2)
+        const dualTask = grid === 'oblique' || grid === 'circle'
+        assert.equal(practice.read.length, dualTask ? 4 : 2)
+        assert.equal(practice.place.length, dualTask ? 4 : 2)
       }
     }
+    for (const exerciseType of [spatial.OBLIQUE_GRID, spatial.CIRCULAR_GRID]) {
+      for (const [coordReadCount, coordPlaceCount] of [[6, 6], [1, 5], [4, 2]]) {
+        const config = { ...defaultPage('géométrie'), topic: 'reperage', exerciseType, coordReadCount, coordPlaceCount }
+        const { read, place } = buildPage(config, 29).items[0].spatialReasoning
+        assert.deepEqual([read.length, place.length], [coordReadCount, coordPlaceCount])
+        assert.equal(new Set([...read, ...place].map(spatial.gridCode)).size, coordReadCount + coordPlaceCount)
+      }
+    }
+  })
+
+  await test('reading grids default to fourteen 10 mm cells per axis', () => {
+    for (const exerciseType of ['reperage-premier-quadrant', 'reperage-identifier-cadran', 'reperage-cadrans-lire']) {
+      const config = { ...defaultPage('géométrie'), topic: 'reperage', exerciseType, count: 4 }
+      const { cols, rows, cellMm } = buildPage(config, 29).items[0].coordScene
+      assert.deepEqual([cols, rows, cellMm], [14, 14, 10], exerciseType)
+    }
+  })
+
+  await test('the illustrated theory paginates', () => {
     const theory = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: 'math-theorie-vues-solides', count: 1 }
     assert.deepEqual(buildWorksheets([theory], 29).map(page => page.items[0].mathTheory.illustration), ['vues-solides-cote', 'vues-solides-dessus', 'vues-solides-fleches'])
     const mixed = { ...theory, exerciseType: spatial.CAMERA_VIEWS, extraBlocks: [{ ...theory, topic: 'reperage', exerciseType: 'reperage-grille-circulaire' }] }
@@ -267,44 +288,51 @@ try {
   await test('map and numbered questions use separate sheets and respect settings on legacy saved items', () => {
     const page = { ...defaultPage('géométrie'), topic: 'reperage', exerciseType: practice.REAL_MAP_TYPE, count: 1,
       libreItems: [{ layout: 'text', prompt: 'Ancienne question', answer: 'C3', sionMap: { target: 2 } }],
-      realMapColumns: 12, realMapRows: 9, realMapNotation: 'coordinates', sionMapBackground: 'annotated', realMapQuestionCount: 4,
+      realMapSeparatePages: true, realMapColumns: 12, realMapRows: 9, realMapNotation: 'coordinates', sionMapBackground: 'annotated', realMapQuestionCount: 4,
     }
     const following = { ...defaultPage('géométrie'), topic: 'aires', exerciseType: practice.RECTANGLE_MEASURES_TYPE }
     const [map, questions, next] = buildWorksheets([page, following], 41)
     assert.deepEqual([map.blocks[0].realMapPart, questions.blocks[0].realMapPart], ['map', 'questions'])
+    assert.equal(map.blocks[0].realMapRotated, true)
     assert.equal(map.blocks[0].items[0], questions.blocks[0].items[0])
-    assert.equal(map.blocks[0].exerciseIndex, 0)
-    assert.equal(next.blocks[0].exerciseIndex, 1)
+    assert.equal(map.blocks[0].exerciseIndex, 1)
+    assert.equal(questions.blocks[0].exerciseIndex, 1)
+    assert.equal(next.blocks[0].exerciseIndex, 2)
     const { sionMap, prompt } = map.items[0]
     assert(prompt.startsWith('Placez D'))
-    assert.deepEqual({ ...sionMap }, { planId: undefined, columns: 12, rows: 9, notation: 'coordinates', background: 'annotated', target: 2, questionCount: 4 })
+    assert.deepEqual({ ...sionMap }, { planId: undefined, questionSelection: undefined, questionSeed: undefined, columns: 12, rows: 9, notation: 'coordinates', background: 'annotated', target: 2, questionCount: 4 })
     assert.equal(realMapPractice(sionMap).questions.length, 4)
     assert.equal(realMapPractice(sionMap).plan.places.length, 10)
     const resized = buildPage({ ...page, realMapColumns: 50, realMapRows: 2 }, 41).items[0]
     assert.deepEqual(realMapPractice(resized.sionMap).plan.grid, { columns: 12, rows: 3 })
   })
 
-  await test('each map has three aligned assets, consistent answers and a shorter question set', async () => {
+  await test('each map has aligned assets and all landmarks in each question bank', async () => {
     assert.deepEqual(Object.fromEntries(['swiss', 'imaginary', 'europe', 'world'].map(family =>
       [family, realMapPlans.filter(plan => plan.family === family).length])), { swiss: 25, imaginary: 25, europe: 8, world: 9 })
-    assert.equal(new Set(realMapPlans.map(({ id }) => id)).size, 67)
+    assert.equal(new Set(realMapPlans.map(({ id }) => id)).size, realMapPlans.length)
+    assert.equal(selectableRealMapPlans.length, 217)
+    assert(selectableRealMapPlans.every(plan => ['swiss', 'capital-cities'].includes(plan.family)))
     const europeanCountries = new Set(realMapPlans.filter(plan => plan.family === 'europe').flatMap(plan => plan.places.map(place => place.country)))
     assert.equal(europeanCountries.size, 50)
     assert(!europeanCountries.has(undefined))
     assert(['sion-ensemble', 'zermatt', 'martigny', 'ardon', 'vetroz', 'lausanne', 'berne', 'zurich', 'bale'].every(
       id => realMapPlans.some(plan => plan.id === id),
     ))
-    const linkColors = new Set()
     for (const { id, places, grid, family } of realMapPlans) {
       assert(places.length >= 2)
-      if (family === 'swiss' || family === 'imaginary') assert.equal(places.length, 10, id)
+      if ((family === 'swiss' && id !== 'geneve-reperes') || family === 'imaginary') assert.equal(places.length, 10, id)
       assert.equal(new Set(places.map(({ name }) => name)).size, places.length, id)
       for (const place of places) {
         assert(place.x > 0 && place.x < 1 && place.y > 0 && place.y < 1)
         assert.equal(Math.floor(place.x * grid.columns), place.column)
         assert.equal(Math.floor(place.y * grid.rows), place.row)
       }
-      if (id !== 'sion-historique') {
+      if (family === 'capital-cities') {
+        await access(resolve(`src/math/media/spatial/capital-cities/${id}-simplified.webp`))
+      } else if (id === 'geneve-reperes') {
+        await access(resolve('src/math/media/spatial/swiss/geneve-reperes-simplified.png'))
+      } else if (id !== 'sion-historique') {
         const folder = family === 'europe' ? 'world' : family
         for (const variant of ['photo.webp', 'annotated.webp', 'simplified.png']) {
           await access(resolve(`src/math/media/spatial/${folder}/${id}-${variant}`))
@@ -313,27 +341,27 @@ try {
       for (const [columns, rows] of [[4, 3], [8, 5], [12, 9]]) {
         for (let target = 0; target < places.length; target++) {
           const options = { planId: id, columns, rows, target }
-          const { plan, questions, route } = realMapPractice(options)
-          const place = plan.places[target]
+          const { plan, selected, bank } = realMapQuestionChoices(options)
           assert.deepEqual(plan.grid, { columns, rows })
-          assert.deepEqual([place.x, place.y], [places[target].x, places[target].y])
-          assert.equal(questions[0].answer, `Dans la case ${place.code}.`)
-          const checked = questions[1].choices.filter(choice => choice.correct).map(choice => choice.label).sort()
-          assert.deepEqual(checked, plan.places.filter(other => other.code === place.code).map(other => other.name).sort())
-          const draw = questions.find(question => question.kind === 'draw')
-          assert(draw && draw.prompt.includes(route.color.name) && draw.answer.includes(route.color.name))
-          linkColors.add(route.color.name)
-          const distance = Math.abs(route.from.column - route.to.column) + Math.abs(route.from.row - route.to.row)
-          assert.equal(Number.parseInt(questions[5].answer), distance)
-          const last = questions.at(-1)
-          for (const { label, correct } of last.choices) {
-            assert.equal(correct, last.prompt.includes('sans repère nommé') !== plan.places.some(other => other.code === label), id)
+          assert.deepEqual(selected.map(entry => entry.id.split('-')[1]), ['0', '1', '3', '5'])
+          assert.equal(selected[0].question.answer, `Dans la case ${plan.places[target].code}.`)
+          if (target === 0) {
+            assert.equal(new Set(bank.map(entry => entry.id)).size, bank.length)
+            const group = template => bank.filter(entry => entry.id.split('-')[1] === template)
+            for (const template of ['0', '1', '2', '7']) assert.equal(group(template).length, places.length)
+            for (const template of ['3', '5']) assert.equal(group(template).length, places.length * (places.length - 1))
+            group('1').forEach(({ question }, i) => {
+              const checked = question.choices.filter(choice => choice.correct).map(choice => choice.label).sort()
+              assert.deepEqual(checked, plan.places.filter(p => p.code === plan.places[i].code).map(p => p.name).sort())
+            })
+            const distances = new Map(group('5').map(entry => [entry.id, entry.question.answer]))
+            for (const { id: key, question, route: { from, to, color } } of group('3')) {
+              assert(question.prompt.includes(color.name))
+              assert(question.answer.startsWith(from.code) && question.answer.endsWith(to.code))
+              const distance = Math.abs(from.column - to.column) + Math.abs(from.row - to.row)
+              assert.equal(parseInt(distances.get(key.replace('-3', '-5'))), distance)
+            }
           }
-          const short = realMapPractice({ ...options, questionCount: 4 })
-          assert.equal(short.questions.length, 4)
-          assert.deepEqual(short.plan.places, plan.places)
-          assert.deepEqual(short.route, route)
-
           const { posts, questions: axes } = realMapPractice({ ...options, notation: 'coordinates' })
           assert.equal(posts.length, 10)
           assert.equal(new Set(posts.map(post => `${post.column},${post.row}`)).size, 10)
@@ -343,7 +371,22 @@ try {
         }
       }
     }
-    assert.equal(linkColors.size, 5)
+  })
+
+  await test('valley maps cover every landmark and every directed route', async () => {
+    const { townMapBank, townPlan, townMapTask, townLandmarkIds } = await server.ssrLoadModule('/src/math/town-map.ts')
+    const { originalTownMap, townMapScenes } = await server.ssrLoadModule('/src/math/town-map-scenes.ts')
+    const bank = townMapBank()
+    const n = townLandmarkIds.length
+    assert.deepEqual(Object.values(bank).map(group => group.length), [n, n, n * (n - 1), n * (n - 1)])
+    for (const { id } of [originalTownMap, ...townMapScenes]) {
+      const plan = townPlan(id)
+      for (const trip of bank.trajet) {
+        const { path } = townMapTask(trip, plan)
+        assert(path?.length > 1, id)
+        assert(path.every(({ x, y }) => !plan.water.has(String.fromCharCode(65 + x) + (y + 1))))
+      }
+    }
   })
 
   await test('fundamental practice has a guided item and a consistent second answer', () => {

@@ -1,6 +1,7 @@
 import { CASE_BOARD_SHAPES, COMPOSER_INSTRUCTION, DEFAULT_CASE_BOARD_SHAPES } from './coord-reperage'
 import { REAL_MAP_INSTRUCTION } from './real-map-practice'
 import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, schoolColumnVariants } from './column-arith'
+import { PERCENTAGE_NOTION, percentageNotionInstruction } from './percentage-practice'
 import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
@@ -10,13 +11,14 @@ import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
-import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOTS_TOPIC } from './power-practice'
+import { POWER_CHAINS, POWER_PROBLEMS } from './power-templates'
+import { POWER_CUBES, POWER_ROOT_BOUNDS, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
 import { NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
-import { rootPracticeTypes } from './root-practice'
-import { priorityPracticeTypes } from './priority-practice'
-import { algebraWorksheetTypes } from './algebra-worksheet'
+import { ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED, rootPracticeTypes } from './root-practice'
+import { archivedPriorityPracticeTypes, priorityPracticeTypes } from './priority-practice'
+import { algebraWorksheetTypes, algebraSituationType } from './algebra-worksheet'
 import { proportionWorksheetTypes } from './proportion-worksheet'
-import { equationWorksheetTypes } from './equation-worksheet'
+import { EQUATION_GRAPHS, equationWorksheetTypes } from './equation-worksheet'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -28,7 +30,7 @@ import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './m
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_EQUATION_ADDITION_THEORY, ARCHIVED_ROOT_CUBIC_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_EXPRESSION_THEORIES, ARCHIVED_POWER_THEORIES, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -102,9 +104,10 @@ import { TCM_CSC_EXERCISE_TYPES, TCM_CSC_TOPICS } from '@/tcm-csc/catalog'
 import { VOCABULAIRE_EXERCISE_TYPES, VOCABULAIRE_TOPICS } from '@/vocabulaire/catalog'
 import { ALICIA_VOCA_TOPIC, ALICIA_VOCA_TYPE } from '@/alicia/voca'
 
-// Thèmes des anciennes fiches, disponibles uniquement quand le glossaire correspondant est actif.
+// Thèmes proposés uniquement lors de l’ouverture des fiches qui les utilisent.
 const legacyAlgebraGlossaryTopic: Topic = { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' }
 const legacyGeometryGlossaryTopic: Topic = { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' }
+const legacyOperationPropertiesTopic: Topic = { id: OPERATION_PROPERTIES_TOPIC, label: 'Propriétés des opérations', domain: 'algèbre' }
 const legacyPrioritiesTopic: Topic = { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' }
 const legacyTimeMeasurementTopic: Topic = { id: TIME_MEASUREMENT_TOPIC, label: 'Heures et durées', domain: 'géométrie' }
 
@@ -130,11 +133,10 @@ export const topics: Topic[] = [
   { id: 'puissances', label: 'Puissances', domain: 'algèbre' },
   { id: ROOTS_TOPIC, label: 'Racines', domain: 'algèbre' },
   { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' },
-  { id: OPERATION_PROPERTIES_TOPIC, label: 'Propriétés des opérations', domain: 'algèbre' },
   { id: 'expressions', label: 'Expressions algébriques', domain: 'algèbre' },
-  { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
-  { id: 'fonctions', label: 'Fonctions', domain: 'algèbre' },
   { id: 'equations', label: 'Équations', domain: 'algèbre' },
+  { id: 'fonctions', label: 'Fonctions', domain: 'algèbre' },
+  { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
   { id: MEASUREMENT_TOPIC, label: 'Grandeurs et mesures', domain: 'géométrie' },
   { id: 'reperage', label: 'Repérage dans le plan', domain: 'géométrie' },
@@ -175,7 +177,8 @@ export const topics: Topic[] = [
 ]
 
 export const topicById = Object.fromEntries(
-  [...topics, legacyAlgebraGlossaryTopic, legacyGeometryGlossaryTopic, legacyTimeMeasurementTopic].map((topic) => [topic.id, topic]),
+  [...topics, legacyAlgebraGlossaryTopic, legacyGeometryGlossaryTopic, legacyOperationPropertiesTopic, legacyTimeMeasurementTopic]
+    .map((topic) => [topic.id, topic]),
 ) as Record<string, Topic>
 export const algebraTopics = topics.filter((topic) => topic.domain === 'algèbre')
 export const geometryTopics = topics.filter((topic) => topic.domain === 'géométrie')
@@ -206,10 +209,14 @@ export const tpmTopics = [
 /** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
 export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
   if (isTpfFamilyDomain(domain)) return tcfTopics
-  if ((domain === 'géométrie' || domain === 'tpm') && currentType && exerciseTypeById[currentType]?.topic === TIME_MEASUREMENT_TOPIC) {
+  const currentTopic = currentType ? exerciseTypeById[currentType]?.topic : undefined
+  if ((domain === 'algèbre' || domain === 'tpm') && currentTopic === OPERATION_PROPERTIES_TOPIC) {
+    return [...(domain === 'tpm' ? tpmTopics : algebraTopics), legacyOperationPropertiesTopic]
+  }
+  if ((domain === 'géométrie' || domain === 'tpm') && currentTopic === TIME_MEASUREMENT_TOPIC) {
     return [...(domain === 'tpm' ? tpmTopics : geometryTopics), legacyTimeMeasurementTopic]
   }
-  if (domain === 'tpm') return currentType && exerciseTypeById[currentType]?.topic === PRIORITIES_TOPIC
+  if (domain === 'tpm') return currentTopic === PRIORITIES_TOPIC
     ? [...tpmTopics, legacyPrioritiesTopic] : tpmTopics
   if (domain === 'français') return algebraTopics
   if (domain === 'algèbre' && currentType === LEGACY_ALGEBRA_GLOSSARY) return [...algebraTopics, legacyAlgebraGlossaryTopic]
@@ -259,6 +266,7 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedWorksheetPracticeIds = new Set([
+  POWER_CUBES, POWER_CHAINS, POWER_PROBLEMS, ROOT_CUBES, POWER_ROOT_BOUNDS,
   'nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant', LEGACY_HEXAGON_ADDITION,
   'estimation-remplacer-nombres-ronds', 'estimation-placer-resultats', 'estimation-nombres-cibles',
   'decimaux-placer-droite', 'decimaux-correspondances', 'decimaux-monnaie-rendue',
@@ -280,7 +288,26 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
   return bounds || between ? { ...type, preferredColumns: 2 } : type
 })
 
+const retiredRootExercises = new Set([ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED])
+
 const archivedMathPractices = [
+  ...rootPracticeTypes.filter(({ id }) => retiredRootExercises.has(id)),
+  ...equationWorksheetTypes.filter(({ id }) => id === EQUATION_GRAPHS),
+  theoryType(ARCHIVED_EQUATION_ADDITION_THEORY, 'equations', mathTheoryUnitForType(ARCHIVED_EQUATION_ADDITION_THEORY)!.label),
+  theoryType(ARCHIVED_ROOT_CUBIC_THEORY, ROOTS_TOPIC, mathTheoryUnitForType(ARCHIVED_ROOT_CUBIC_THEORY)!.label),
+  ...archivedPriorityPracticeTypes,
+  ...ARCHIVED_POWER_THEORIES.map(id => theoryType(id, 'puissances', mathTheoryUnitForType(id)!.label)),
+  t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
+  t('expressions-developper', 'expressions', 'Développement', 'Développer 3(x + 4).', 'Développez, puis réduisez si besoin.', 'ligne', { preferredColumns: 2 }),
+  t('expressions-equivalentes', 'expressions', 'Vérifier des expressions équivalentes', 'Développer ou trouver un contre-exemple.', 'Comparez les deux expressions et justifiez votre réponse.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
+  t('expressions-evaluer-avances', 'expressions', 'Évaluer (puissances)', 'Évaluer avec des carrés et des cubes.', 'Évaluez les expressions avec des puissances. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),
+  t('expressions-tuiles', 'expressions', 'Réduire à l’aide de tuiles algébriques', 'Rassembler les tuiles du même type et annuler les opposés.', 'Réunissez les deux groupes. Écrivez l’expression réduite qui représente les tuiles.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
+  algebraSituationType,
+  t('expressions-lire-dessin', 'expressions', 'Écrire une expression d’après un dessin', 'Traduire des sachets et des jetons en expression.', 'Chaque sachet contient x jetons. Écrivez une expression pour le nombre total de jetons.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
+  t('expressions-traduire', 'expressions', 'Écrire une expression d’après une consigne', 'Traduire une suite d’opérations et placer les parenthèses.', 'Écrivez une expression avec la lettre x pour chaque consigne.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
+  t('expressions-coefficients', 'expressions', 'Repérer le coefficient', 'Repérer le nombre qui multiplie x ou x².', 'Indiquez le coefficient demandé, avec son signe.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
+  t('expressions-programme', 'expressions', 'Suivre un programme de calcul', 'Lire une machine de calcul et évaluer son expression.', 'Suivez les flèches. Écrivez l’expression de sortie, puis calculez sa valeur pour le nombre donné.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
+  ...ARCHIVED_EXPRESSION_THEORIES.map(id => theoryType(id, 'expressions', mathTheoryUnitForType(id)!.label)),
   t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
   ...reperagePracticeTypes.filter(({ id }) => id === reperageExercises.positiveAxes),
   ...measurementSkills.filter(({ id }) => id === READ_MASS_SCALE || id === READ_CAPACITY_SCALE),
@@ -880,8 +907,8 @@ export const exerciseTypes: ExerciseType[] = [
   t('fractions-colorier', 'fractions', 'Colorier une fraction', 'Représenter une fraction en coloriant des parts égales.', 'Coloriez la fraction indiquée.', 'geo', { preferredColumns: 2, preferredCount: 10, maxCount: 10 }),
   t('fractions-lire-figure', 'fractions', 'Lire une fraction sur une figure', 'Écrire la fraction représentée par les parts coloriées.', 'Écrivez la fraction représentée.', 'geo', { preferredColumns: 2, preferredCount: 10, maxCount: 10 }),
   t('fractions-vers-decimal', 'fractions', 'Passer à l’écriture décimale', 'Passer de l’écriture fractionnaire à l’écriture décimale exacte.', 'Écrivez chaque fraction sous forme décimale.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
-  t('fractions-equivalentes', 'fractions', 'Fractions équivalentes', 'Amplifier ou réduire : 2/5 = ?/10 ou 6/15 = ?/5.', 'Complétez la fraction équivalente.', 'ligne'),
-  t('fractions-simplifier', 'fractions', 'Simplifier', 'Réduire une fraction.', 'Simplifiez chaque fraction.', 'ligne'),
+  t('fractions-equivalentes', 'fractions', 'Fractions équivalentes', 'Amplifier ou réduire : 2/5 = ?/10 ou 6/15 = ?/5.', 'Complétez la fraction équivalente.', 'ligne', { preferredColumns: 3, preferredCount: 12 }),
+  t('fractions-simplifier', 'fractions', 'Simplifier', 'Réduire une fraction.', 'Simplifiez chaque fraction.', 'ligne', { preferredColumns: 3, preferredCount: 12 }),
   t('fractions-comparer', 'fractions', 'Comparer', 'Comparer deux fractions.', 'Écrivez <, = ou > sur le trait.', 'ligne', { preferredColumns: 2 }),
   t('fractions-add', 'fractions', 'Additionner', 'Additionner deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
   t('fractions-sub', 'fractions', 'Soustraire', 'Soustraire deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
@@ -902,57 +929,54 @@ export const exerciseTypes: ExerciseType[] = [
   t('decimaux-mul-ligne', 'decimaux', 'Multiplication en ligne (facteurs)', 'Astuces × 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
   t('decimaux-div-ligne', 'decimaux', 'Division en ligne (facteurs)', 'Astuces ÷ 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
 
-  t('proportion-notion', 'proportionnalite', 'Notion de pourcentage', 'Écrire 1/4 = 25 %.', 'Complétez.', 'ligne'),
-  t('proportion-de', 'proportionnalite', 'Pourcentage d’un nombre', 'Calculer 20 % de 80.', 'Calculez.', 'ligne'),
-  t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne'),
+  t(PERCENTAGE_NOTION, 'proportionnalite', 'Notion de pourcentage', 'Convertir entre un pourcentage et une fraction.', percentageNotionInstruction(), 'ligne'),
+  t('proportion-de', 'proportionnalite', 'Pourcentage d’un nombre', 'Calculer 20 % de 80.', 'Calculez.', 'ligne', { preferredCount: 10 }),
+  t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne', { preferredCount: 10 }),
   t('proportion-problemes', 'proportionnalite', 'Problèmes', 'Situations de proportionnalité.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   ...proportionWorksheetTypes,
 
-  t('relatifs-droite', 'relatifs', 'Lire sur une droite graduée', 'Trouver le nombre indiqué par une flèche.', 'Écrivez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
-  t('relatifs-temperature', 'relatifs', 'Lire un thermomètre', 'Lire des températures au-dessus et en dessous de zéro.', 'Lisez chaque thermomètre. Écrivez la température en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
+  t('relatifs-droite', 'relatifs', 'Lire sur une droite graduée', 'Trouver les nombres indiqués par les flèches.', 'Écrivez dans chaque case le nombre indiqué par la flèche.', 'texte', { preferredColumns: 1, preferredCount: 6 }),
+  t('relatifs-temperature', 'relatifs', 'Lire un thermomètre', 'Lire des températures au-dessus et en dessous de zéro.', 'Écrivez dans chaque case la température indiquée, en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-comparer', 'relatifs', 'Comparer', 'Comparer (−7) et (−3).', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
-  t('relatifs-oppose', 'relatifs', 'Trouver l’opposé', 'Trouver le nombre à la même distance de zéro de l’autre côté.', 'Écrivez l’opposé de chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   t('relatifs-deplacements', 'relatifs', 'Additionner sur une droite graduée', 'Suivre le déplacement indiqué sur la droite.', 'Repérez le départ. Suivez le déplacement pour trouver la somme.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-addition', 'relatifs', 'Additionner', 'Calculer (−8) + (+5).', 'Calculez les sommes.', 'ligne'),
+  t('relatifs-soustraction-droite', 'relatifs', 'Soustraire sur une droite graduée', 'Suivre le déplacement pour trouver la différence.',
+    'Repérez le départ. Suivez le déplacement pour trouver la différence.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-soustraction', 'relatifs', 'Soustraire', 'Calculer (+3) − (−2).', 'Calculez les différences.', 'ligne'),
-  t('relatifs-variation-temperature', 'relatifs', 'Calculer une variation de température', 'Soustraire la température du matin à celle de l’après-midi.', 'Lisez les deux thermomètres. Soustrayez la température du matin à celle de l’après-midi. Écrivez le calcul et la variation en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
-  t('relatifs-terme-manquant', 'relatifs', 'Trouver le nombre manquant', 'Compléter une addition ou une soustraction de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
+  t('relatifs-variation-temperature', 'relatifs', 'Variation de température', 'Soustraire la température du matin à celle de l’après-midi.', 'Soustrayez la température du matin à celle de l’après-midi. Écrivez le calcul et la variation en degrés Celsius.', 'texte', { preferredColumns: 1, preferredCount: 3 }),
+  t('relatifs-terme-manquant', 'relatifs', 'Trouver le nombre manquant', 'Compléter une addition ou une soustraction de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   t('relatifs-add', 'relatifs', 'Additions et soustractions mélangées', 'Réviser les deux opérations avec des nombres relatifs.', 'Calculez.', 'ligne'),
   t('relatifs-mul', 'relatifs', 'Multiplication et division', 'Calculer (−6) × (+3).', 'Calculez.', 'ligne'),
+  t('relatifs-facteur-diviseur-manquant', 'relatifs', 'Trouver le facteur ou le diviseur manquant',
+    'Compléter une multiplication ou une division de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.',
+    'ligne', { preferredColumns: 2, preferredCount: 8 }),
 
-  t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
-  t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
-  t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
-  ...rootPracticeTypes,
-  t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer 3 + 2 × 4.', 'Calculez en respectant les priorités.', 'ligne'),
+  t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne', { preferredCount: 12, preferredColumns: 3 }),
+  t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne', { preferredCount: 12, preferredColumns: 3 }),
+  ...rootPracticeTypes.filter(({ id }) => !retiredRootExercises.has(id)),
+  t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer une expression avec des signes de groupement.',
+    'Calculez en respectant les priorités. Écrivez les étapes de votre calcul.', 'ligne', { preferredColumns: 1, preferredCount: 5, maxCount: 100 }),
   ...priorityPracticeTypes,
 
-  t('expressions-lire-dessin', 'expressions', 'Écrire une expression d’après un dessin', 'Traduire des sachets et des jetons en expression.', 'Chaque sachet contient x jetons. Écrivez une expression pour le nombre total de jetons.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
-  t('expressions-traduire', 'expressions', 'Écrire une expression d’après une consigne', 'Traduire une suite d’opérations et placer les parenthèses.', 'Écrivez une expression avec la lettre x pour chaque consigne.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
-  t('expressions-coefficients', 'expressions', 'Repérer le coefficient', 'Repérer le nombre qui multiplie x ou x².', 'Indiquez le coefficient demandé, avec son signe.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
-  t('expressions-programme', 'expressions', 'Suivre un programme de calcul', 'Lire une machine de calcul et évaluer son expression.', 'Suivez les flèches. Écrivez l’expression de sortie, puis calculez sa valeur pour le nombre donné.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
-  t('expressions-substituer', 'expressions', 'Évaluer (1 variable)', 'Calculer des expressions pour une même valeur, ex. t = 3.', 'Calculez le résultat.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-evaluer-2var', 'expressions', 'Évaluer (2 variables)', 'Évaluer cinq expressions avec les mêmes valeurs de deux lettres.', 'Évaluez les expressions avec deux variables. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-evaluer-3var', 'expressions', 'Évaluer (3 variables)', 'Évaluer cinq expressions avec les mêmes valeurs de trois lettres.', 'Évaluez les expressions avec trois variables. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-evaluer-avances', 'expressions', 'Évaluer (puissances et racines)', 'Évaluer avec carrés, cubes et racines carrées.', 'Évaluez les expressions avec puissances et racines. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-produits', 'expressions', 'Simplifier les produits', 'Simplifier m² · 4 · n · 2.', 'Simplifiez les produits.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-tuiles', 'expressions', 'Réduire à l’aide de tuiles algébriques', 'Rassembler les tuiles du même type et annuler les opposés.', 'Réunissez les deux groupes. Écrivez l’expression réduite qui représente les tuiles.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
-  t('expressions-reduire', 'expressions', 'Réduction', 'Réduire 3x + 5x − 2.', 'Réduisez chaque expression.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-distribuer', 'expressions', 'Distribuer un facteur', 'Développer un produit avec un seul facteur devant la parenthèse.', 'Multipliez chaque terme de la parenthèse par le facteur et écrivez l’expression développée.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
-  t('expressions-rectangle', 'expressions', 'Développer avec l’aire d’un rectangle', 'Utiliser quatre sous-rectangles pour développer un produit de deux sommes.', 'Écrivez l’aire de chaque partie dans le rectangle, puis écrivez l’aire totale sous forme développée et réduite.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
-  t('expressions-double-distribuer', 'expressions', 'Distribuer deux parenthèses', 'Développer un produit de deux expressions avec des sommes ou des différences.', 'Écrivez les quatre produits. Additionnez-les, puis réduisez l’expression.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
-  t('expressions-developper', 'expressions', 'Développement', 'Développer 3(x + 4).', 'Développez, puis réduisez si besoin.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-factoriser', 'expressions', 'Factorisation', 'Factoriser 6x + 9.', 'Factorisez.', 'ligne', { preferredColumns: 2 }),
-  t('expressions-factoriser-litteral', 'expressions', 'Factoriser avec une lettre commune', 'Faire apparaître un facteur commun comme 3x.', 'Factorisez en mettant le plus grand facteur commun, nombre et lettre, devant la parenthèse.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
-  t('expressions-identites', 'expressions', 'Développer avec les identités remarquables', 'Développer un carré ou le produit de deux expressions conjuguées.', 'Choisissez l’identité qui convient. Développez et réduisez.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
-  t('expressions-equivalentes', 'expressions', 'Vérifier des expressions équivalentes', 'Développer ou trouver un contre-exemple.', 'Comparez les deux expressions et justifiez votre réponse.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
+  t('expressions-substituer', 'expressions', 'Évaluer (1 variable)', 'Calculer des expressions pour une même valeur, ex. t = 3.', 'Calculez le résultat.', 'ligne', { preferredColumns: 1, preferredCount: 5, maxCount: 100 }),
+  t('expressions-evaluer-2var', 'expressions', 'Évaluer (2 variables)', 'Évaluer cinq expressions avec les mêmes valeurs de deux lettres.', 'Évaluez les expressions avec deux variables. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 1, preferredCount: 5, maxCount: 100 }),
+  t('expressions-evaluer-3var', 'expressions', 'Évaluer (3 variables)', 'Évaluer cinq expressions avec les mêmes valeurs de trois lettres.', 'Évaluez les expressions avec trois variables. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 1, preferredCount: 5, maxCount: 100 }),
+  t('expressions-produits', 'expressions', 'Simplifier les produits', 'Simplifier les produits et regrouper les termes semblables.',
+    'Simplifiez chaque produit, puis regroupez les termes semblables.', 'ligne', { preferredColumns: 1, preferredCount: 5 }),
+  t('expressions-reduire', 'expressions', 'Réduction', 'Réduire 3x + 5x − 2.', 'Réduisez chaque expression.', 'ligne', { preferredColumns: 1, preferredCount: 5 }),
+  t('expressions-distribuer', 'expressions', 'Distribuer un facteur', 'Développer un produit avec un seul facteur devant la parenthèse.', 'Multipliez chaque terme de la parenthèse par le facteur et écrivez l’expression développée.', 'ligne', { preferredColumns: 1, preferredCount: 4 }),
+  t('expressions-rectangle', 'expressions', 'Développer avec l’aire d’un rectangle', 'Utiliser quatre sous-rectangles pour développer un produit de deux sommes.', 'Écrivez l’aire de chaque partie dans le rectangle, puis écrivez l’aire totale sous forme développée et réduite.', 'texte', { preferredColumns: 1, preferredCount: 4, supportsNumberRange: false }),
+  t('expressions-double-distribuer', 'expressions', 'Distribuer deux parenthèses', 'Développer un produit de deux expressions avec des sommes ou des différences.', 'Écrivez les quatre produits. Additionnez-les, puis réduisez l’expression.', 'ligne', { preferredColumns: 1, preferredCount: 4 }),
+  t('expressions-factoriser', 'expressions', 'Factorisation', 'Factoriser 6x + 9.', 'Factorisez.', 'ligne', { preferredColumns: 1 }),
+  t('expressions-factoriser-litteral', 'expressions', 'Factoriser avec une lettre commune', 'Faire apparaître un facteur commun comme 3x.', 'Factorisez en mettant le plus grand facteur commun, nombre et lettre, devant la parenthèse.', 'ligne', { preferredColumns: 1, preferredCount: 6 }),
+  t('expressions-identites', 'expressions', 'Identités remarquables', 'Développer des produits, des carrés et des cubes.', 'Développez et réduisez chaque expression.', 'ligne', { preferredColumns: 1, preferredCount: 6 }),
   ...algebraWorksheetTypes,
 
   t('equations-simple', 'equations', 'Équations simples', 'Résoudre x + 7 = 15.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-deux-cotes', 'equations', 'Inconnue des deux côtés', 'Résoudre 3x + 2 = x + 10.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-fractions', 'equations', 'Avec fractions', 'Résoudre x/2 + 3 = 7.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-systeme', 'equations', 'Systèmes à deux inconnues', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
-  ...equationWorksheetTypes,
+  ...equationWorksheetTypes.filter(({ id }) => id !== EQUATION_GRAPHS),
 
   t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de différentes tailles et orientations.', 'Écrivez le nom de chaque figure.', 'geo',
     { preferredColumns: 2, preferredCount: SCHOOL_NAMING_COUNT, maxCount: SCHOOL_NAMING_COUNT }),
@@ -1000,7 +1024,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues d’un solide', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(ASSEMBLE_SOLID, 'vues-solides', 'Dessiner un solide à partir des trois vues', 'Construire un assemblage de cubes sur un quadrillage isométrique.', 'Lisez les trois vues. Dessinez les piles sur le quadrillage. Chaque pile a une seule couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
-  t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une figure en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures',
     'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 2, 4),
@@ -1326,7 +1350,9 @@ for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics, legacy
     exerciseTypes.push(t(FORMES_VOCABULARY, topic, 'Vocabulaire des formes', 'Les formes planes et leurs noms sur une page.',
       '', 'texte', { preferredColumns: 1, preferredCount: vocabularyCount, maxCount: vocabularyCount, supportsNumberRange: false }))
   }
-  exerciseTypes.push(t(id, topic, 'Glossaire', 'Notions du thème avec des définitions et des illustrations.',
+  const description = domain === 'algèbre' ? 'Notions du thème avec des définitions et des exemples.'
+    : 'Notions du thème avec des définitions et des illustrations.'
+  exerciseTypes.push(t(id, topic, 'Glossaire', description,
     '', 'texte', { preferredColumns: 1, preferredCount: bank.length, maxCount: bank.length, supportsNumberRange: false }))
   if (domain === 'géométrie') {
     archivedMathPractices.push(t(mathGlossaryCompletionType(topic), topic, 'Compléter le glossaire', 'Retrouver les termes du thème à partir de leurs définitions.',

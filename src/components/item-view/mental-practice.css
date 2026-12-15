@@ -15,7 +15,10 @@
 .mental-truth-table :is(.is-example, tbody th > b) { color: var(--purple); }
 .mental-truth-table .mental-true-choice { width: 12mm; text-align: center; }
 .mental-true-choice strong { color: var(--purple); font-size: 1.2em; line-height: .9; }
-.mental-closest { display: grid; gap: max(3mm, var(--question-gap, 3mm)); width: 100%; }
+.mental-truth-table tbody:not(:first-of-type) tr:first-child > * {
+  padding-top: calc(max(1.1mm, var(--question-gap, 4px) / 3) + var(--worksheet-question-padding, 0px));
+}
+.mental-closest { display: grid; gap: calc(max(3mm, var(--question-gap, 3mm)) + var(--worksheet-question-padding, 0px)); width: 100%; }
 .mental-closest-question { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2mm; border: 1px solid var(--purple); border-radius: 2mm; padding: 2mm; break-inside: avoid; }
 .mental-closest-question > .item-number { align-self: center; }
 .mental-closest-question > .mental-choice-row { grid-column: 2; }

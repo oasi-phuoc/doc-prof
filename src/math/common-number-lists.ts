@@ -4,6 +4,7 @@ import { shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
 export const COMMON_NUMBER_LISTS = 'multiples-listes-communes'
+export const COMMON_NUMBER_EQUATION = /^(PGDC|PPMC)\s*(\(.+\))\s*=\s*$/u
 export const COMMON_NUMBER_MAX = 100
 export const COMMON_MULTIPLE_MAX_BOXES = 12
 export type CommonNumberListKind = 'multiples' | 'diviseurs'

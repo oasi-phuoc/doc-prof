@@ -1,4 +1,4 @@
-import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
+import { renderActivityPrompt, renderSheetCopy, renderWorksheetNumerals } from '@/components/sheet-copy'
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
 import { butterflyFlowerProducts, closestResultGroups, ORGANISED_CALCULATION_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
@@ -23,7 +23,7 @@ export function MentalTable({ items, offset, show, evaluation, organisedCalculat
   const first = items[0]?.mentalPractice
   if (first?.kind === 'closest') {
     return <div className={`mental-closest${organisedCalculation ? ' is-unnumbered' : ''}`}
-      style={organisedCalculation ? { rowGap: `calc(max(3mm, var(--question-gap, 3mm)) + ${ORGANISED_CALCULATION_EXTRA_GAP}px)` } : undefined}>
+      style={organisedCalculation ? { rowGap: `calc(max(3mm, var(--question-gap, 3mm)) + ${ORGANISED_CALCULATION_EXTRA_GAP}px + var(--worksheet-question-padding, 0px))` } : undefined}>
       {[...closestResultGroups(items)].map(([group, entries]) => {
       const choices = entries.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
       const distractors = choices[0]?.distractors ?? [choices[0]!.distractor]
@@ -120,11 +120,11 @@ function MovingView({ activity, show }: { activity: Extract<MentalPractice, { ki
   return <div className="problem-block complex-problem" data-math-problem>
     <div className="mental-move-intro">
       <Illustration name="voiture" alt="Une voiture au coffre ouvert" />
-      <p>Inès et Sami doivent transporter ces {activity.weights.length} caisses.<br />La voiture peut porter au maximum <b>{activity.limit} kg</b> par trajet.</p>
+      <p>Inès et Sami doivent transporter ces {renderWorksheetNumerals(String(activity.weights.length))} caisses.<br />La voiture peut porter au maximum <b>{activity.limit} kg</b> par trajet.</p>
     </div>
     <div className="mental-crates">
       {activity.weights.map((weight, index) => <figure className="mental-crate" key={index}>
-        <Illustration name="caisse" /><figcaption><strong>{markers[index]}</strong> · {weight} kg</figcaption>
+        <Illustration name="caisse" /><figcaption><strong>{markers[index]}</strong> · {renderWorksheetNumerals(String(weight))} kg</figcaption>
       </figure>)}
     </div>
     <p className="problem-prompt"><strong className="problem-question">{renderSheetCopy("Combien de trajets faut-il au minimum ? Montrez la répartition des caisses.", true)}</strong></p>

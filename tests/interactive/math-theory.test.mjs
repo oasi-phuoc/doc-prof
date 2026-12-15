@@ -429,7 +429,7 @@ try {
 
   await test('Isométrie shares selected figures, keeps each transformation exact and hides student solutions', async () => {
     const { topicsForDomain, exerciseTypeById } = await server.ssrLoadModule('/src/math/catalog.ts')
-    const { isometryDrawing, isometryFigures, isometryVariants, projectGridPoint } = await server.ssrLoadModule('/src/math/isometry.ts')
+    const { isometryDrawing, isometryFigures, isometryModelsFor, isometryVariants, projectGridPoint } = await server.ssrLoadModule('/src/math/isometry.ts')
     const { IsometryBlock } = await server.ssrLoadModule('/src/components/item-view/isometry.tsx')
     const { createElement } = await import('react')
     const { renderToStaticMarkup } = await import('react-dom/server')
@@ -440,6 +440,19 @@ try {
     assert(!topics.some(({ label }) => label === 'Heures et durées'))
     assert.equal(new Set(isometryFigures.map(({ id }) => id)).size, isometryFigures.length)
     assert(isometryFigures.length > 50)
+    for (const modelId of ['triangle-rectangle', 'fleche-en-zigzag', 'fleche-concave', 'navette-a-ailette',
+      'rectangle-vertical', 'losange-vertical', 'losange-horizontal', 'triangle-oblique',
+      'trapeze-rectangle', 'triangle-renverse', 'polygone-a-encoche', 'pentagone-a-pointe-laterale',
+      'frise-a-segments-inclines', 'pentagone-irregulier', 'lettre-t-sur-quadrillage']) {
+      assert(!isometryFigures.some(({ id }) => id === modelId), modelId)
+    }
+    for (const [exerciseType, operation] of [
+      ['figures-reproduire', 'copy'], ['figures-agrandir', 'enlarge'], ['transformations-reduire', 'reduce'],
+    ]) {
+      assert(!Object.hasOwn(isometryVariants(exerciseType), 'original'))
+      const legacy = { operation, modelId: 'tete-dours-sur-un-quadrillage-en-biais', variant: 'original' }
+      assert.deepEqual(isometryDrawing(legacy), isometryDrawing({ ...legacy, variant: 'grille' }))
+    }
     const types = ['figures-reproduire', 'figures-agrandir', 'transformations-reduire', 'transformations-translation',
       'transformations-quart-tour', 'transformations-symetrie-quadrillage', 'transformations-demi-tour-quadrillage']
     for (const exerciseType of types) {
@@ -450,24 +463,57 @@ try {
         const worksheet = buildWorksheets([config], 41)
         const items = worksheet.flatMap(({ items }) => items)
         assert.equal(new Set(items.map(({ isometry }) => isometry.modelId)).size, 2)
-        for (const { id: modelId } of isometryFigures) {
+        const operation = items[0].isometry.operation
+        const models = isometryModelsFor(operation)
+        if (operation === 'copy') {
+          assert.deepEqual(worksheet.map(({ items }) => items.length), [1, 1])
+          assert(items.every(({ isometry }) => models.some(({ id }) => id === isometry.modelId)))
+          for (const id of ['tete-de-chat-geometrique', 'bateau-a-quatre-hublots', 'papillon-a-points-sur-les-ailes',
+            'deux-tours-a-losanges', 'petite-voiture', 'vaisseau-a-hublot-octogonal', 'cerises',
+            'champignons-a-damier', 'parapluie-dentele', 'fusee-quadrillee', 'chien-de-profil', 'oiseaux-et-montagnes',
+            'voilier-devant-la-ville', 'maison-a-trois-fenetres', 'baleine',
+            'montgolfiere-a-motifs', 'fusee-a-hublots-carres', 'rosace-a-sept-hexagones',
+            'polygone-a-angles-coupes', 'frise-a-pointes-et-encoche', 'silhouette-crenelee', 'frise-de-triangles',
+            'animal-de-profil-sur-grille-oblique', 'maison-au-soleil-et-palissade', 'maison-a-losange-et-frise',
+            'patin-a-glace', 'fusee-a-hublot-rond',
+            'tortue-a-carapace-octogonale', 'robot-en-cases-grises', 'sapin-a-branches-etagees', 'escargot-en-escaliers']) {
+            assert(models.some(model => model.id === id), id)
+          }
+        }
+        for (const { id: modelId } of models) {
           const practice = { ...items[0].isometry, modelId }
           for (const reverse of practice.operation === 'rotate' ? [false, true] : [false]) {
             const { panels, original, solution, starter } = isometryDrawing({ ...practice, reverse })
+            if (operation === 'copy') {
+              const [model, answer] = panels
+              assert.deepEqual(panels.map(({ columns, rows }) => [columns, rows]), [[14, 14], [14, 14]])
+              assert.equal(model.x, answer.x)
+              assert(answer.y > model.y + model.rows)
+            }
             const ratio = practice.operation === 'enlarge' ? 2 : practice.operation === 'reduce' ? .5 : 1
             assert.equal(Boolean(starter), variant === 'amorce')
             for (const [paths, panel] of [[original, panels[0]], [solution, panels.at(-1)]]) {
+              const vertices = paths.flatMap(({ points, holes = [] }) => [...points, ...holes.flat()])
               const points = [[0, 0], [panel.columns, 0], [panel.columns, panel.rows], [0, panel.rows]]
                 .map(point => projectGridPoint(panel, point))
+              assert.deepEqual(panel.basis, [[1, 0], [0, 1]])
               const [u, v] = panel.basis
               const det = u[0] * v[1] - u[1] * v[0]
-              for (const [x, y] of paths.flatMap(path => path.points)) {
+              for (const [x, y] of vertices) {
                 const a = x - points[0][0]
                 const b = y - points[0][1]
                 const column = (a * v[1] - b * v[0]) / det
                 const row = (b * u[0] - a * u[1]) / det
                 assert(column >= -1e-6 && column <= panel.columns + 1e-6, `${exerciseType}/${variant}/${modelId} column ${column}`)
                 assert(row >= -1e-6 && row <= panel.rows + 1e-6, `${exerciseType}/${variant}/${modelId} row ${row}`)
+                assert(Math.abs(column - Math.round(column)) < 1e-6, `${modelId} column ${column}`)
+                assert(Math.abs(row - Math.round(row)) < 1e-6, `${modelId} row ${row}`)
+              }
+              if (operation === 'copy') {
+                for (const [axis, origin] of [[0, panel.x], [1, panel.y]]) {
+                  const coords = vertices.map(point => point[axis] - origin)
+                  assert(Math.abs(Math.min(...coords) + Math.max(...coords) - 14) <= 1, modelId)
+                }
               }
             }
             for (const [index, { points }] of original.entries()) {

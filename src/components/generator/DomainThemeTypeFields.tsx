@@ -1,3 +1,5 @@
+import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
+import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { isometryVariants } from '@/math/isometry'
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
@@ -28,8 +30,6 @@ import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isDecimalClueLine, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
-import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
-import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
 import { COMPARE_ANGLES, COMPARE_ANGLE_MAX, comparisonAngleCount } from '@/math/measurement-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_MAX, RIGHT_ANGLE_WORKSHOP, rightAngleFigureCount, SHAPE_SEARCH_CAPACITY, shapeSearchCounts, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { defaultShapeAnswerFormat, isShapeAnswerExercise, SHAPE_ANSWER_FORMATS, SHAPE_VOCABULARY_PRACTICE,
@@ -82,7 +82,7 @@ import {
   isReperageComposer,
   isReperageFormes,
   remapMarksToOrigin,
-  resolveAxesGrid,
+  resolveAxesGrid, READING_GRID_SIZE, READING_GRID_CELL_MM,
 } from '@/math/coord-reperage'
 import { QUAD_SHAPE_LABELS } from '@/math/mesures'
 import { TcfCoAudioSlotsPicker, tcfCoAudioSlotCount } from '@/tcf/co-audio-slots'
@@ -243,7 +243,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
   const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants ||
     comparisonFormat || workshopVariants || isReperageFormes(activeBlock.exerciseType) ||
-    [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
+    [geometryPractice.coordinates, CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const isPq = activePage.domain === LOGISTIQUE_PQ_DOMAIN
   const currentExercise = isPq ? logistiquePqExerciseType(activeBlock.exerciseType)
@@ -454,6 +454,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     (isReperageFormes(value) && isReperageFormes(activeBlock.exerciseType)) ||
                     (isReperageCadrans(value) && isReperageCadrans(activeBlock.exerciseType))
                   ) {
+                    const readingDefaults = value === 'reperage-cadrans-lire' && !activeBlock.coordLibre
+                      ? { coordCols: READING_GRID_SIZE, coordRows: READING_GRID_SIZE, coordCellMm: READING_GRID_CELL_MM } as const
+                      : {}
                     const fromComposer = isReperageComposer(activeBlock.exerciseType)
                     const toComposer = isReperageComposer(value)
                     if (fromComposer !== toComposer && isReperageCadrans(value)) {
@@ -473,6 +476,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                         topic: type.topic,
                         track: type.track,
                         coordLibre: activeBlock.coordLibre,
+                        ...readingDefaults,
                         coordMarks: remapped,
                         coordOriginCol: toComposer ? center.col : undefined,
                         coordOriginRow: toComposer ? center.row : undefined,
@@ -485,6 +489,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                       topic: type.topic,
                       track: type.track,
                       coordLibre: activeBlock.coordLibre,
+                      ...readingDefaults,
                     })
                     return
                   }
@@ -526,9 +531,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {numeracyVariants && (
-                <SelectBox label={[NUMBER_CROSSWORDS, FRACTION_PRIORITIES].includes(activeBlock.exerciseType) ? 'Série' : 'Variante'} value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
+                <SelectBox label="Variante" value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
                   ? 'blocs' : activeBlock.numeracyVariant ?? (isNumberLineWorkshop(activeBlock.exerciseType) ? 'fleches' : Object.keys(numeracyVariants)[0])}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value,
+                    ...(activeBlock.exerciseType === PRIORITY_PLACE_GROUPS && priorityPlacementDefaults(value)),
                     ...(activeBlock.exerciseType === ILLUSTRATED_DIVISION && { numberSecondMin: undefined, numberSecondMax: undefined }),
                     ...(activeBlock.exerciseType === PARK_PERIMETER &&
                       !parkScenesForVariant(value).some(({ id }) => id === activeBlock.parkPerimeterScene) && { parkPerimeterScene: undefined }),
@@ -577,6 +583,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value, count: 1 })}>
                   <option value="filles">Filles</option>
                   <option value="garcons">Garçons</option>
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === geometryPractice.coordinates && (
+                <SelectBox label="Variante" value={quadrantSettings(activeBlock).variant}
+                  onChange={reperageVariant => updatePage({ reperageVariant })}>
+                  {Object.entries(quadrantVariants).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
               {isReperageFormes(activeBlock.exerciseType) && (

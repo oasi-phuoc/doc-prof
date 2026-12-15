@@ -46,7 +46,7 @@ export const LEGACY_REPLACEMENT_DIGITS_INSTRUCTION =
 export const compareSign = (left: number, right: number) => left < right ? '<' : left > right ? '>' : '='
 
 const comparisonAnswerTypes = new Set([
-  comparisonTypes.symbol, 'nombres-comparer', 'addition-comparer', 'soustraction-comparer',
+  comparisonTypes.symbol, 'puissances-comparer-ordonner', 'nombres-comparer', 'addition-comparer', 'soustraction-comparer',
   'decimaux-comparer', 'fractions-comparer', 'relatifs-comparer', 'mesures-comparer-grandeurs',
   'tpm-comparer', 'tcm-csc-ex07', 'tcm-cfr-ex04',
 ])

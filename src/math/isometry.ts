@@ -17,11 +17,28 @@ type FigureModel = {
   basis?: readonly [Point, Point]
 }
 
-export const isometryFigures = figures as unknown as readonly FigureModel[]
-const figuresById = new Map(isometryFigures.map(figure => [figure.id, figure]))
+const savedFigureModels = figures as unknown as readonly FigureModel[]
+const retiredFigureIds = new Set([
+  'triangle-rectangle', 'fleche-en-zigzag', 'fleche-concave', 'navette-a-ailette',
+  'rectangle-vertical', 'losange-vertical', 'losange-horizontal', 'triangle-oblique',
+  'trapeze-rectangle', 'triangle-renverse', 'polygone-a-encoche', 'pentagone-a-pointe-laterale',
+  'frise-a-segments-inclines', 'pentagone-irregulier', 'lettre-t-sur-quadrillage',
+])
+const modelVertices = ({ paths }: FigureModel) => paths.flatMap(({ points, holes = [] }) =>
+  [...points, ...holes.flat()])
+export const isometryFigures = savedFigureModels.filter(figure =>
+  !retiredFigureIds.has(figure.id) && figure.paths.some(({ fill }) => fill == null) &&
+  modelVertices(figure).every(point => point.every(coordinate => Number.isInteger(coordinate) && coordinate >= 0)))
+const figuresById = new Map(savedFigureModels.map(figure => [figure.id, figure]))
+const copyGridSize = 14
+const copyFigures = isometryFigures.filter(figure => modelVertices(figure).every(point =>
+  point.every(coordinate => coordinate < copyGridSize)))
+const copyFigureIds = new Set(copyFigures.map(({ id }) => id))
+
 type Operation = 'copy' | 'enlarge' | 'reduce' | 'translate' | 'rotate' | 'reflect' | 'half-turn'
+export const COPY_GRID_EXERCISE = 'figures-reproduire'
 const operations = new Map<string, Operation>([
-  ['figures-reproduire', 'copy'],
+  [COPY_GRID_EXERCISE, 'copy'],
   ['figures-agrandir', 'enlarge'],
   ['transformations-reduire', 'reduce'],
   ['transformations-translation', 'translate'],
@@ -40,13 +57,15 @@ export type IsometryPractice = {
   reverse?: boolean
 }
 
+export const isometryModelsFor = (operation: Operation) => operation === 'copy' ? copyFigures : isometryFigures
+
 const gridVariants = { grille: 'Quadrillage', amorce: 'Avec un premier trait', points: 'Quadrillage à points', repere: 'Repère gradué' }
 export function isometryVariants(type: string): Record<string, string> | undefined {
   switch (operationFor(type)) {
+    case 'reflect': return { ...gridVariants, horizontal: 'Axe horizontal' }
     case 'copy':
     case 'enlarge':
-    case 'reduce': return { ...gridVariants, original: 'Quadrillage du modèle' }
-    case 'reflect': return { ...gridVariants, horizontal: 'Axe horizontal' }
+    case 'reduce':
     case 'rotate':
     case 'translate':
     case 'half-turn': return gridVariants
@@ -68,8 +87,7 @@ export function isometryItems(type: string, count: number, rng: Rng, requestedVa
   const variants = isometryVariants(type)
   if (!operation || !variants) return
   const variant = requestedVariant && Object.hasOwn(variants, requestedVariant) ? requestedVariant : 'grille'
-  const models = shuffle(rng, isometryFigures)
-  if (variant === 'original') models.sort((a, b) => Number(Boolean(b.basis)) - Number(Boolean(a.basis)))
+  const models = shuffle(rng, isometryModelsFor(operation))
   return {
     instruction: variant === 'amorce' ? `${instructions[operation]}\nAidez-vous du trait déjà tracé.` : instructions[operation],
     items: models.slice(0, count).map((model): MathItem => ({
@@ -105,10 +123,11 @@ export function isometryDrawing(practice: IsometryPractice) {
   const model = figuresById.get(practice.modelId)
   if (!model) return
   const { operation, variant, reverse } = practice
-  const basis = variant === 'original' ? model.basis ?? squareBasis : squareBasis
+  const uniformCopyGrid = operation === 'copy' && copyFigureIds.has(model.id)
+  const basis = squareBasis
   const modelBasis = model.basis
   let modelPaths = model.paths
-  if (variant !== 'original' && modelBasis) {
+  if (modelBasis && !uniformCopyGrid) {
     const [u, v] = modelBasis
     const skew = u[0] * v[0] + u[1] * v[1]
     if (Math.abs(skew) > .05) {
@@ -134,17 +153,22 @@ export function isometryDrawing(practice: IsometryPractice) {
   let center: Point | undefined
   let slide: [Point, Point] | undefined
 
-  if (operation === 'copy' || operation === 'reduce' || operation === 'enlarge') {
+  if (uniformCopyGrid) {
+    panels.push(
+      { x: 0, y: 0, columns: copyGridSize, rows: copyGridSize, basis, label: 'Modèle' },
+      { x: 0, y: copyGridSize + 2.2, columns: copyGridSize, rows: copyGridSize, basis, label: 'À tracer' },
+    )
+    source = target = offset(Math.floor((copyGridSize - w) / 2), Math.floor((copyGridSize - h) / 2))
+  } else if (operation === 'copy' || operation === 'reduce' || operation === 'enlarge') {
     const cols = (scale: number) => Math.ceil(width * scale) + 2
     const rows = (scale: number) => Math.ceil(height * scale) + 2
     const tall = Math.max(rows(sourceScale), rows(answerScale))
     const sideWidth = cols(sourceScale) + cols(answerScale) + 2
-    const stacked = sideWidth > Math.max(34, 2.2 * tall)
-    const horizontalWidth = cols(sourceScale) * basis[0][0] + rows(sourceScale) * Math.abs(basis[1][0])
+    const stacked = operation === 'copy' || sideWidth > Math.max(34, 2.2 * tall)
     panels.push(
       { x: 0, y: 0, columns: cols(sourceScale), rows: rows(sourceScale), basis, label: 'Modèle' },
-      { x: stacked ? 0 : horizontalWidth + 1.5,
-        y: stacked ? rows(sourceScale) * basis[1][1] + cols(sourceScale) * Math.abs(basis[0][1]) + 2.2 : 0,
+      { x: stacked ? 0 : cols(sourceScale) + 1.5,
+        y: stacked ? rows(sourceScale) + 2.2 : 0,
         columns: cols(answerScale), rows: rows(answerScale), basis, label: 'À tracer' },
     )
   } else {

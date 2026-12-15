@@ -1,5 +1,5 @@
-import { renderActivityPrompt } from '@/components/sheet-copy'
-import { useId } from 'react'
+import { renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { ReadingChart } from '@/math/reading-charts'
 import './reading-chart.css'
 
@@ -51,8 +51,25 @@ function ConstructionTable({ chart, show }: { chart: Extract<ReadingChart, { kin
   </table>
 }
 
-function CartesianPlot({ chart, title, show }: { chart: Exclude<ReadingChart, { kind: 'pie' }>; title: string; show: boolean }) {
-  const width = 620, height = 275
+function CartesianPlot({ chart, title, show, expand }: {
+  chart: Exclude<ReadingChart, { kind: 'pie' }>; title: string; show: boolean; expand: boolean
+}) {
+  const width = 620
+  const svg = useRef<SVGSVGElement>(null)
+  const [height, setHeight] = useState(275)
+  useLayoutEffect(() => {
+    const element = svg.current
+    if (!expand || !element) return
+    const update = () => {
+      if (element.clientWidth && element.clientHeight) {
+        setHeight(Math.max(100, Math.round(width * element.clientHeight / element.clientWidth)))
+      }
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(element)
+    update()
+    return () => observer.disconnect()
+  }, [expand])
   const horizontal = chart.kind === 'horizontal'
   const left = horizontal ? 133 : 58
   const right = width - 33, top = 16, bottom = height - 47
@@ -74,7 +91,7 @@ function CartesianPlot({ chart, title, show }: { chart: Exclude<ReadingChart, { 
   const lineX = (value: number) => left + plotWidth * (value - startX) / Math.max(1, maxX - startX)
   const drawData = show || !chart.construction
   return <>
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={title}>
+    <svg ref={svg} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={title}>
       {minorTicks.map(value => <path key={value} className="chart-grid" opacity=".5"
         d={horizontal ? `M${x(value)} ${top}V${bottom}` : `M${left} ${y(value)}H${right}`} />)}
       {ticks.map(value => horizontal
@@ -131,14 +148,16 @@ function CartesianPlot({ chart, title, show }: { chart: Exclude<ReadingChart, { 
   </>
 }
 
-export function ReadingChartView({ chart, show }: { chart: ReadingChart; show: boolean }) {
+export function ReadingChartView({ chart, show, expand = false }: { chart: ReadingChart; show: boolean; expand?: boolean }) {
   const title = useId()
-  return <div className="reading-chart">
+  return <div className={`reading-chart${expand ? ' is-page-filling' : ''}`}>
     <h4 id={title}>{chart.title}</h4>
-    {chart.context && <p>{chart.context}</p>}
+    {chart.context && <p>{renderWorksheetNumerals(chart.context)}</p>}
     {chart.construction && (chart.kind === 'bars' || chart.kind === 'lines') && <ConstructionTable chart={chart} show={show} />}
-    {chart.kind === 'pie' ? <PiePlot chart={chart} show={show} title={title} />
-      : <CartesianPlot chart={chart} show={show} title={title} />}
+    <div className="chart-plot">
+      {chart.kind === 'pie' ? <PiePlot chart={chart} show={show} title={title} />
+        : <CartesianPlot chart={chart} show={show} title={title} expand={expand} />}
+    </div>
     {chart.questions.length > 0 && <ol className="chart-questions">
       {chart.questions.map(({ prompt, answer }) => <li key={prompt}>
         <div className="chart-question-row">

@@ -572,6 +572,8 @@ export type MathItem = {
   shapeReasonTarget?: import('./figure-construction').TargetShape
   figureAppearance?: import('./figures-school').FigureAppearance
   lineOperands?: number[]
+  algebraAnswerBelow?: true
+  priorityResponse?: 'rewrite' | 'insert-groups' | 'insert-operators'
   repeatedAdditionCards?: true
   commonNumberLists?: import('./common-number-lists').CommonNumberListKind
   additionObject?: import('./addition-theory-content').AdditionObject
@@ -703,6 +705,7 @@ export type MathItem = {
   /** Inconnues à afficher sur les lignes de réponse (équations). */
   unknowns?: string[]
   equationPositiveOnly?: boolean
+  equationIsolate?: true
   /** Lignes de développement (corrigé équations, style soutien-scolaire). */
   development?: string[]
   /** Opérations en marge gauche, alignées sur development. */
@@ -799,6 +802,7 @@ export type MathItem = {
   sionMap?: RealMapSettings & { target: number; background?: SionMapBackground }
   lengthUnits?: { a: number; b: number }
   functionPairs?: { x: number; y: number; hidden?: boolean; hiddenX?: boolean }[]
+  proportionTable?: { coefficient?: number }
   graphPractice?: { pairs: { x: number; y: number }[]; task: 'read' | 'plot'; yStep: number }
   expressionPractice?: import('./expression-practice').ExpressionPractice
   functionExercise?: import('./function-exercises').FunctionExercise
@@ -1088,6 +1092,7 @@ export type RealMapSettings = {
   rows?: number
   notation?: 'cases' | 'coordinates'
   questionCount?: number
+  questionSeed?: number
   questionSelection?: import('./real-map-practice').MapQuestionSelection
 }
 
@@ -1129,6 +1134,8 @@ export type ExerciseBlock = {
   sheetTitle?: string
   /** Hauteur imprimée d’une ligne de réponse écrite. */
   answerLineHeightPx?: number
+  answerLineWidthPx?: number
+  answerLineAutoWidth?: boolean
   /** TCM CFR exercice 3 : sens imposé. Absent = les deux sens dans le même exercice. */
   orderAscending?: boolean
   /** TCM CFR exercices 26 et 27 : afficher la forme comme aide. Absent = affichée. */
@@ -1247,6 +1254,7 @@ export type ExerciseBlock = {
   realMapQuestionCount?: number
   realMapSeparatePages?: boolean
   realMapQuestionSelection?: RealMapSettings['questionSelection']
+  realMapTwin?: Pick<RealMapSettings, 'planId' | 'questionSelection'>
   parkPerimeterScene?: string
   townMapScene?: string
   townMapQuestionCount?: number
@@ -1310,6 +1318,8 @@ export type ExerciseBlock = {
   coordRows?: number
   coordAxis?: CoordAxis
   coordBoardLayout?: CoordBoardLayout
+  coordReadCount?: number
+  coordPlaceCount?: number
   coordSymmetryAxis?: 'x' | 'y'
   coordMarks?: CoordMark[]
   /** Nombre de points dont les coordonnées sont données en composition automatique. */
@@ -1496,6 +1506,8 @@ export type ExerciseBlock = {
   libreInstruction?: string
   /** Espacements de la grille de l’activité, en pixels CSS. */
   questionGapPx?: number
+  /** Espace vertical ajouté entre les rangées de questions, en pixels CSS. */
+  questionPaddingPx?: number
   columnGapPx?: number
   santeMatchEdits?: Record<string, import('@/sante/pratique-types').SanteMatchEdit>
   santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
@@ -1560,9 +1572,12 @@ export type WorksheetBlock = {
   title: string
   instruction: string
   answerLineHeightPx?: number
+  answerLineWidthPx?: number
+  answerLineAutoWidth?: boolean
   items: MathItem[]
   columns: number
   questionGapPx?: number
+  questionPaddingPx?: number
   columnGapPx?: number
   exerciseType: string
   intervalStep?: number

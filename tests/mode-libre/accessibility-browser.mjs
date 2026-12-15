@@ -29,7 +29,7 @@ try {
   await audit('Paramètres de deux pages et deux exercices')
   await button(panel, 'Mise en page de la fiche').click()
   const layout = page.locator('#activity-options-panel')
-  await layout.getByText('Espacement de l’activité', { exact: true }).click()
+  await panel.getByText('Options spéciales', { exact: true }).click()
   await audit('Éditeur Libre sur ordinateur')
   await button(layout, 'Fermer les réglages').click()
 

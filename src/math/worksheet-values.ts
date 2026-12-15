@@ -19,6 +19,11 @@ import { COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX } from './common-number-lists'
 import { CONNECT_NUMBERS } from './number-reading'
 import { hasPythagorasValues, PYTHAGORAS_CHECK, PYTHAGORAS_GRID } from './pythagoras'
 import { hasConversionPracticeValues } from './conversion-practice'
+import { REDUCTION_EXERCISE } from './reduction-practice'
+import { isExpressionEvaluation } from './evaluate-expressions'
+import { PRIORITIES_EXERCISE } from './power-practice'
+import { PRIORITY_PLACE_GROUPS, PRIORITY_REWRITE, PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN } from './priority-calculation'
+import { READ_TEMPERATURE, RELATIVE_ADD_LINE, RELATIVE_AXIS_LIMIT, RELATIVE_LINE, RELATIVE_MISSING_PRODUCT, RELATIVE_SUBTRACT_LINE } from './relative-practice'
 import type { ExerciseBlock } from './types'
 
 const integerTypes = new Set<string>([
@@ -30,6 +35,12 @@ const integerTypes = new Set<string>([
   countingTypes.matching, countingTypes.write, countingTypes.choice, countingTypes.tiles,
   countingTypes.bubbles, countingTypes.arrow, countingTypes.interval, 'nombres-intercaler',
 ])
+
+const relativeCalculationValues = new Set([
+  RELATIVE_ADD_LINE, RELATIVE_SUBTRACT_LINE, RELATIVE_MISSING_PRODUCT, 'relatifs-add', 'relatifs-addition', 'relatifs-soustraction',
+  'relatifs-mul', 'relatifs-comparer', 'relatifs-terme-manquant',
+])
+const relativeReadingValues = new Set([RELATIVE_LINE, READ_TEMPERATURE, 'relatifs-variation-temperature'])
 
 const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>>> = {
   'estimation-dizaine': [1, 100], 'estimation-centaine': [1, 100],
@@ -55,10 +66,9 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   [COMMON_NUMBER_LISTS]: [1, COMMON_NUMBER_MAX],
   'multiples-pgcd': [2, 100], 'multiples-ppcm': [2, 100],
   'proportion-problemes': [1, 120], 'proportion-de': [1, 120], 'proportion-var': [1, 120],
-  'puissances-calcul': [2, 9], 'puissances-10': [1, 4], 'puissances-racine': [4, 144], 'puissances-priorite': [2, 6],
-  'relatifs-add': [0, 15], 'relatifs-addition': [0, 15], 'relatifs-soustraction': [0, 15], 'relatifs-mul': [1, 9],
-  'expressions-substituer': [0, 20], 'expressions-evaluer-2var': [0, 20], 'expressions-evaluer-3var': [0, 20],
-  'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20], 'expressions-reduire': [0, 20],
+  'puissances-calcul': [1, 10], 'puissances-10': [1, 4], 'puissances-racine': [4, 144],
+  ...Object.fromEntries([...relativeCalculationValues, ...relativeReadingValues].map(type => [type, [1, 10] as const])),
+  'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20],
   'expressions-developper': [0, 20], 'expressions-factoriser': [0, 100],
   'expressions-distribuer': [0, 20], 'expressions-double-distribuer': [0, 20],
   'expressions-identites': [0, 20], 'expressions-factoriser-litteral': [0, 100],
@@ -75,7 +85,8 @@ const binaryProductActivities = new Set<string>([pictureMathTypes.multiplication
   pictureMathTypes.dessertTrays, FISHING_MULTIPLICATION, PRODUCT_MOSAIC, mentalTypes.butterfly,
   mentalTypes.closestProducts, MISSING_NUMBER_TYPES.multiplication])
 
-export function worksheetOperandOperation(type: string): '×' | '÷' | undefined {
+export function worksheetOperandOperation(type: string): '×' | '÷' | '^' | undefined {
+  if (type === 'puissances-calcul') return '^'
   const op = freeArithmeticType(type)
   if (op === '×' || binaryProductActivities.has(type)) return '×'
   if (op === '÷' || type === MISSING_NUMBER_TYPES.division || type === ILLUSTRATED_DIVISION ||
@@ -86,8 +97,12 @@ export function worksheetOperandOperation(type: string): '×' | '÷' | undefined
 export function worksheetValueKind(config: ValueConfig) {
   const { exerciseType: type } = config
   if (isGroupedProblem(type) && type !== 'problemes-horaires') return 'problem'
+  if (type === PRIORITIES_EXERCISE || type === PRIORITY_REWRITE || type === PRIORITY_PLACE_GROUPS) return 'priority'
+  if (type === REDUCTION_EXERCISE) return 'reduction'
+  if (isExpressionEvaluation(type)) return 'evaluation'
   if (Object.hasOwn(INTEGER_TRACK_RANGES, type)) return 'integer'
   if (isColumnMultiplication(type)) return 'column-multiplication'
+  if (relativeReadingValues.has(type) || type === 'relatifs-comparer') return 'integer'
   if (type === ILLUSTRATED_DIVISION || Object.hasOwn(activityBounds, type)) return 'bounded-activity'
   if (freeArithmeticType(type) || /^(?:addition|soustraction)-comparer$/.test(type)) return 'operands'
   if (isOperationTable(type)) return 'table'
@@ -113,7 +128,7 @@ function columnMultiplicationRange(config: ValueConfig) {
   return {
     min, max, secondMin, secondMax, decimals: Boolean(config.numberDecimals),
     places: 3, secondPlaces: limitedDecimals ? 2 : 3,
-    resultMax: config.numberResultMax ?? max * secondMax,
+    resultMax: config.numberResultMax,
   }
 }
 
@@ -136,13 +151,30 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
     if (!includeActivityDefaults && !config.numberLibre) return undefined
     return { min: config.numberMin ?? 0, max: config.numberMax ?? 100, decimals: config.numberDecimals ?? true, places: freeDecimalPlaces(config.numberDecimalPlaces ?? 2) }
   }
+  if (kind === 'priority') return {
+    min: config.numberMin ?? PRIORITY_VALUE_MIN, max: config.numberMax ?? PRIORITY_VALUE_MAX,
+    decimals: config.numberDecimals ?? config.numeracyVariant === 'decimaux',
+    places: freeDecimalPlaces(config.numberDecimalPlaces),
+  }
+  if (kind === 'evaluation' || kind === 'reduction') return {
+    min: config.numberMin ?? 1, max: config.numberMax ?? (kind === 'reduction' ? 20 : 10),
+    decimals: config.numberDecimals ?? config.numeracyVariant === 'decimaux', places: freeDecimalPlaces(config.numberDecimalPlaces),
+  }
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
   const type = config.exerciseType
+  if (type === 'puissances-calcul') return {
+    min: config.numberMin ?? 1, max: config.numberMax ?? 10, decimals: false,
+    secondMin: config.numberSecondMin ?? 1, secondMax: config.numberSecondMax ?? 4, resultMax: config.numberResultMax,
+  }
+  if (relativeReadingValues.has(type) || relativeCalculationValues.has(type)) {
+    if (!config.numberLibre && !includeActivityDefaults && relativeReadingValues.has(type)) return undefined
+    return { min: config.numberMin ?? 1, max: config.numberMax ?? 10, decimals: false, resultMax: config.numberResultMax }
+  }
   if (isDecimalColumnDivision(type)) {
     const defaults = DECIMAL_DIVISION_COLUMN_RANGE
     return {
       min: config.numberMin ?? defaults.min, max: config.numberMax ?? defaults.max,
-      decimals: config.numberDecimals ?? defaults.decimals, resultMax: config.numberResultMax ?? config.numberMax ?? defaults.resultMax,
+      decimals: config.numberDecimals ?? defaults.decimals, resultMax: config.numberResultMax,
       places: freeDecimalPlaces(config.numberDecimalPlaces ?? defaults.places), secondPlaces: 0,
       secondMin: isDecimalColumnDivisor(config.numberSecondMin) ? config.numberSecondMin : defaults.secondMin,
       secondMax: isDecimalColumnDivisor(config.numberSecondMax) ? config.numberSecondMax : defaults.secondMax,
@@ -157,18 +189,18 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
       ...columnDefaults,
       min: config.numberMin ?? columnDefaults.min, max: config.numberMax ?? columnDefaults.max,
       secondMin: config.numberSecondMin ?? columnDefaults.secondMin, secondMax: config.numberSecondMax ?? columnDefaults.secondMax,
-      decimals: config.numberDecimals ?? columnDefaults.decimals, resultMax: config.numberResultMax ?? columnDefaults.resultMax,
+      decimals: config.numberDecimals ?? columnDefaults.decimals, resultMax: config.numberResultMax,
       minPlaces: config.numberDecimalPlacesMin ?? columnDefaults.minPlaces, places: firstMax ?? columnDefaults.places,
       secondMinPlaces: config.numberSecondDecimalPlacesMin ?? columnDefaults.secondMinPlaces,
       secondPlaces: secondMax ?? columnDefaults.secondPlaces,
     }
   }
-  if (!includeActivityDefaults && !config.numberLibre &&
+  if (!includeActivityDefaults && !config.numberLibre && config.numberResultMax == null &&
       (type === DECIMAL_NUMBER_LINE || type === countingTypes.decimalArrow ||
         hasPythagorasValues(type) || hasConversionPracticeValues(type) ||
         [countingTypes.matching, countingTypes.write, countingTypes.choice, countingTypes.tiles].some(id => id === type) ||
         /^decimaux-(?:mul|div)-ligne$/.test(type))) return undefined
-  if (type === ILLUSTRATED_DIVISION) return divisionPictureRange(config.numberLibre ? config : {
+  if (type === ILLUSTRATED_DIVISION) return divisionPictureRange(config.numberLibre || config.numberResultMax != null ? config : {
     exerciseType: type, numeracyVariant: config.numeracyVariant,
   })
   if (type === COUNT_COLLECTIONS) return config.numberLibre ? {
@@ -179,7 +211,7 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   const operation = worksheetOperandOperation(type)
   const independent = config.numberSecondMin != null || config.numberSecondMax != null
   if (kind === 'bounded-activity') {
-    if (!config.numberLibre && !includeActivityDefaults) return undefined
+    if (!config.numberLibre && !includeActivityDefaults && config.numberResultMax == null) return undefined
     const [defaultMin, defaultMax] = activityBounds[type]!
     const min = config.numberMin ?? defaultMin
     const max = config.numberMax ?? defaultMax
@@ -197,7 +229,7 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   const saved = numberRangeFrom(decimalValues ? {
     ...config, numberDecimals: config.numberDecimals ?? true, numberDecimalPlaces: config.numberDecimalPlaces ?? 2,
   } : config)
-  if (!saved && isTableMultiplication(config.exerciseType)) return MULTIPLICATION_TABLE_RANGE
+  if (!saved && isTableMultiplication(config.exerciseType)) return { ...MULTIPLICATION_TABLE_RANGE, resultMax: config.numberResultMax }
   const defaults = INTEGER_TRACK_RANGES[config.exerciseType]
   const min = saved?.min ?? defaults?.min ?? 1
   const max = saved?.max ?? defaults?.max ?? 100
@@ -206,9 +238,7 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   const integerDivisor = isColumnDivision(type)
   const secondMin = config.numberSecondMin ?? (integerDivisor ? 2 : min)
   const secondMax = config.numberSecondMax ?? (integerDivisor ? 12 : operation === '÷' && !saved ? 12 : max)
-  const defaultResultMax = operation === '×' && independent ? max * secondMax
-    : operation === '÷' && independent ? max / (secondMin || 10 ** -(decimals ? saved?.secondPlaces ?? 1 : 0)) : max
-  const resultMax = config.numberLibre && worksheetHasResultMax(kind) ? config.numberResultMax ?? defaultResultMax : max
+  const resultMax = worksheetHasResultMax(kind) ? config.numberResultMax : max
   return { min, max, decimals, places: hasPythagorasValues(type) ? Math.min(1, saved?.places ?? 1)
     : columnDecimals ? 3 : saved?.places ?? (decimalValues ? 2 : 1),
     secondPlaces: integerDivisor ? 0 : columnDecimals ? 3 : saved?.secondPlaces ?? 1, resultMax,
@@ -218,6 +248,17 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
 export function worksheetValueError(config: ValueConfig): string | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
+  if (kind === 'priority') {
+    const { min, max, decimals, places } = worksheetValueRange(config)!
+    if (!Number.isFinite(min) || !Number.isFinite(max) || min < PRIORITY_VALUE_MIN || max > PRIORITY_VALUE_MAX || min > max) {
+      return 'Choisissez des bornes entre 1 et 10, du minimum au maximum.'
+    }
+    const scale = 10 ** (decimals ? places ?? 1 : 0)
+    if (Math.ceil(min * scale - 1e-9) > Math.floor(max * scale + 1e-9)) {
+      return 'La plage ne contient aucune valeur utilisable avec cette précision.'
+    }
+    return undefined
+  }
   if (kind === 'problem') {
     const { numberMin = 0, numberMax = Number.MAX_SAFE_INTEGER / 1000 } = config
     if (!Number.isFinite(numberMin) || !Number.isFinite(numberMax) || numberMin < 0 || numberMax < numberMin) {
@@ -246,6 +287,10 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
     if (!valid(secondMin, secondMax, capacityMin, capacityMax)) return `Choisissez une capacité entre ${capacityMin} et ${capacityMax} et des bornes dans l’ordre.`
     if (resultMax != null && (!Number.isInteger(resultMax) || resultMax < 0)) return 'Choisissez un résultat maximal entier et positif ou nul.'
     return undefined
+  }
+  if ([RELATIVE_ADD_LINE, RELATIVE_SUBTRACT_LINE, READ_TEMPERATURE, 'relatifs-variation-temperature', RELATIVE_LINE].includes(config.exerciseType) &&
+      (config.numberMax ?? 10) > RELATIVE_AXIS_LIMIT) {
+    return `Choisissez un maximum de ${RELATIVE_AXIS_LIMIT} pour que les graduations restent lisibles.`
   }
   if (config.exerciseType === COUNT_COLLECTIONS) {
     const low = config.numberMin ?? COUNTING_COLLECTION_RANGE.min
@@ -281,13 +326,16 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   const columnRange = kind === 'column-multiplication' ? columnMultiplicationRange(config) : undefined
   const activityRange = activityBounds[config.exerciseType]
   const min = columnRange?.min ?? config.numberMin ?? activityRange?.[0] ?? defaults?.min ?? 1
-  const max = columnRange?.max ?? config.numberMax ?? activityRange?.[1] ?? defaults?.max ?? 100
+  const max = columnRange?.max ?? config.numberMax ?? activityRange?.[1] ?? defaults?.max ?? (kind === 'evaluation' ? 10 : kind === 'reduction' ? 20 : 100)
   const decimals = variableRange?.decimals ?? (kind !== 'integer' && kind !== 'bounded-activity' && (config.numberDecimals ?? decimalDivision))
   if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || max < min) {
     return 'Choisissez des bornes positives ou nulles, avec un minimum inférieur ou égal au maximum.'
   }
   if (defaults && Math.floor(max) - Math.ceil(min) < 2) {
     return 'Choisissez une plage d’au moins trois entiers pour tracer la droite.'
+  }
+  if (kind === 'reduction' && max < 10 ** -(decimals ? freeDecimalPlaces(config.numberDecimalPlaces) : 0)) {
+    return 'Choisissez une plage qui contient au moins un coefficient positif.'
   }
   const resultMax = config.numberResultMax
   if (worksheetHasResultMax(kind) && resultMax != null && (!Number.isFinite(resultMax) || resultMax < 0)) {
@@ -312,7 +360,7 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
     }
     const digits = second || places ? MAX_DECIMAL_COLUMN_DIGITS : COLUMN_MULTIPLICATION_GRID_DIGITS
     const largestScaled = Math.max(max * 10 ** places, secondMax * 10 ** second,
-      Math.min(columnRange.resultMax, max * secondMax) * 10 ** (places + second))
+      Math.min(columnRange.resultMax ?? Infinity, max * secondMax) * 10 ** (places + second))
     if (largestScaled >= 10 ** digits) {
       return `Le calcul dépasse la grille de ${digits} chiffres.`
     }
@@ -321,6 +369,14 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   const range = operation && worksheetValueRange({ ...config, numberLibre: true })
   const secondMin = (variableRange ?? range)?.secondMin ?? min
   const secondMax = (variableRange ?? range)?.secondMax ?? max
+  if (operation === '^') {
+    if (![min, max, secondMin, secondMax].every(Number.isSafeInteger) || min < 1 || max > 999) {
+      return 'Choisissez des bases entières entre 1 et 999 et des exposants entiers.'
+    }
+    if (secondMin < 1 || secondMax > 15 || secondMin > secondMax) return 'Choisissez des exposants de 1 à 15, du minimum au maximum.'
+    if (!Number.isSafeInteger(max ** secondMax) && resultMax == null) return 'Réduisez la base ou l’exposant pour obtenir des résultats exacts.'
+    if (resultMax != null && min ** secondMin > resultMax) return 'Le résultat maximal est trop petit pour ces puissances.'
+  }
   if (operation && !columnRange && (!Number.isFinite(secondMin) || !Number.isFinite(secondMax) || secondMin < 0 || secondMax < secondMin)) {
     return `Choisissez des bornes positives ou nulles et dans l’ordre pour ${operation === '÷' ? 'le diviseur' : 'le deuxième facteur'}.`
   }

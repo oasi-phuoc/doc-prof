@@ -1,12 +1,13 @@
-import { fmt } from './column-arith'
-import { generateSystemAddition, generateSystemSubstitution } from './algebra'
+import { expandedQuadraticItems } from './quadratic-equation-bank'
+import { linearEquationItems, systemEquationItems } from './linear-equation-bank'
+import type { NumberRange } from './difficulty'
 import { int, shuffle, type Rng } from './rng'
 import type { ExerciseType, MathItem } from './types'
 
 const PROBLEMS = 'equations-problemes'
 const QUADRATICS = 'equations-second-degre'
-const FORMULAS = 'equations-isoler-formule'
-const GRAPHS = 'equations-graphiques'
+export const FORMULA_ISOLATION = 'equations-isoler-formule'
+export const EQUATION_GRAPHS = 'equations-graphiques'
 
 export const equationWorksheetVariants = {
   'equations-simple': { classique: 'Équations classiques', variees: 'Opérations inverses' },
@@ -15,60 +16,22 @@ export const equationWorksheetVariants = {
   'equations-systeme': { substitution: 'Substitution', combinaison: 'Combinaison linéaire', choix: 'Choisir la méthode' },
   [PROBLEMS]: { classique: 'À une inconnue', comparaison: 'Comparer deux quantités', fractions: 'Avec des fractions', deux: 'À deux inconnues', surfaces: 'Surfaces' },
   [QUADRATICS]: { simples: 'Racines et produit nul', viete: 'Somme et produit des racines' },
-  [GRAPHS]: { lire: 'Repérer la solution', tracer: 'Tracer puis résoudre', systeme: 'Système par graphique', intersections: 'Plusieurs intersections ou aucune' },
+  [EQUATION_GRAPHS]: { lire: 'Repérer la solution', tracer: 'Tracer puis résoudre', systeme: 'Système par graphique', intersections: 'Plusieurs intersections ou aucune' },
 } as const
 
 export const equationWorksheetTypes: ExerciseType[] = [
   { id: PROBLEMS, label: 'Résoudre des problèmes par une équation', instruction: 'Définissez les inconnues, écrivez une équation ou un système, puis résolvez.' },
   { id: QUADRATICS, label: 'Équations du deuxième degré', instruction: 'Résolvez chaque équation dans les nombres réels. Indiquez toutes les solutions.' },
-  { id: FORMULAS, label: 'Isoler une inconnue dans une formule', instruction: 'Exprimez la grandeur indiquée en fonction des autres grandeurs.' },
-  { id: GRAPHS, label: 'Résoudre graphiquement', instruction: 'Utilisez l’intersection des courbes pour résoudre.', maxCount: 4 },
+  { id: FORMULA_ISOLATION, label: 'Isoler une inconnue', instruction: 'Exprimez la grandeur indiquée en fonction des autres grandeurs.' },
+  { id: EQUATION_GRAPHS, label: 'Résoudre graphiquement', instruction: 'Utilisez l’intersection des courbes pour résoudre.', maxCount: 4 },
 ].map(entry => ({ ...entry, topic: 'equations', description: entry.instruction, visual: 'texte',
-  preferredCount: entry.id === GRAPHS ? 1 : 4, preferredColumns: 1, supportsNumberRange: false,
+  preferredCount: entry.id === EQUATION_GRAPHS ? 1 : 4, preferredColumns: 1, supportsNumberRange: false,
 }))
 
 type Values = { x: number; y: number; a: number; b: number; c: number }
 type Template = (values: Values) => MathItem
-const signed = (n: number) => fmt(n).replace('-', '−')
-const eq = (prompt: string, x: number, ...steps: string[]): MathItem => {
-  const answer = `x = ${signed(x)}`
-  return { layout: 'equation', prompt, unknowns: ['x'], development: [prompt, ...steps, answer], answer, responseAnswer: answer }
-}
-const frac = (numerator: string, denominator: number) => `(${numerator})/(${denominator})`
 const problem = (prompt: string, calcAnswer: string, answer: string): MathItem => ({ layout: 'text', prompt, calcAnswer, answer, responseAnswer: answer })
 const symbolic = (prompt: string, answer: string): MathItem => ({ layout: 'algebra', prompt, answer, development: [answer] })
-
-const inverse: readonly Template[] = [
-  ({ x, a }) => eq(`x + ${a} = ${x + a}`, x),
-  ({ x, a }) => eq(`${a} − x = ${a - x}`, x, `−x = ${-x}`),
-  ({ x, a }) => eq(`−${a}x = ${-a * x}`, x),
-  ({ x, a, b }) => eq(`${a} = ${a + b * x} − ${b}x`, x, `${b}x = ${b * x}`),
-  ({ x, a, b }) => eq(`x − ${a} + ${b} = ${x - a + b}`, x, `x − ${a} = ${x - a}`),
-  ({ x, a, b }) => eq(`${a}x ÷ ${b} = ${a * x}`, x * b, `${a}x = ${a * x * b}`),
-  ({ x, a }) => eq(`${a * x} ÷ x = ${a}   (x ≠ 0)`, x, `${a}x = ${a * x}`),
-]
-
-const parentheses: readonly Template[] = [
-  ({ x, a, b, c }) => eq(`${a}(x + ${b}) = ${c}x + ${(a - c) * x + a * b}`, x,
-    `${a}x + ${a * b} = ${c}x + ${(a - c) * x + a * b}`, `${a - c}x = ${(a - c) * x}`),
-  ({ x, a, b, c }) => eq(`${a} − (${b}x + ${c}) = ${a - b * x - c}`, x, `−${b}x = ${-b * x}`),
-  ({ x, a, b, c }) => eq(`${a}(x − ${b}) − ${c}(x + ${a}) = ${(a - c) * x - a * (b + c)}`, x, `${a - c}x = ${(a - c) * x}`),
-  ({ x, a, b, c }) => eq(`${a}[x − (${b} − x)] + ${c} = ${a * (2 * x - b) + c}`, x, `${a}(2x − ${b}) = ${a * (2 * x - b)}`, `${2 * a}x = ${2 * a * x}`),
-  ({ x, a, b }) => eq(`${a}(x + ${b}) = ${a + 1}(x − ${b}) + ${(2 * a + 1) * b - x}`, x, `−x = ${-x}`),
-  ({ x, a, b, c }) => eq(`${a}(x + ${b}) + ${c}x = ${b}(x − ${a}) + ${(a + c - b) * x + 2 * a * b}`, x, `${a + c - b}x = ${(a + c - b) * x}`),
-]
-
-const fractions: readonly Template[] = [
-  ({ x, a, b }) => eq(`${frac(`x + ${b}`, a)} = ${x}`, a * x - b, `x + ${b} = ${a * x}`),
-  ({ x, a, b }) => eq(`x/${a} + x/${b} = ${(a + b) * x}`, a * b * x, `${a + b}x = ${a * b * (a + b) * x}`),
-  ({ a, b, c }) => eq(`${frac(`x − ${c}`, a)} = ${frac(`x + ${b}`, a + 1)}`, a * b + (a + 1) * c,
-    `${a + 1}(x − ${c}) = ${a}(x + ${b})`),
-  ({ x, a, b }) => eq(`${frac(`x + ${b}`, a)} − ${b} = ${x - b}`, a * x - b, `x + ${b} = ${a * x}`),
-  ({ x, a, b }) => eq(`x/${a} − ${b}/${a} = ${x}`, a * x + b, `x − ${b} = ${a * x}`),
-  ({ x, a, b }) => eq(`${frac(`x + ${a}`, b)} + ${frac(`x − ${a}`, b)} = ${2 * x}`, b * x, `2x = ${2 * b * x}`),
-  ({ x, a, b, c }) => eq(`${a} × ${frac(`x − ${b}`, a * c)} = ${x}`, c * x + b, `x − ${b} = ${c * x}`),
-  ({ x, a, b }) => eq(`${a * x}/${a} = x/${b}`, b * x, `x/${b} = ${x}`),
-]
 
 const basicProblems: readonly Template[] = [
   ({ x, a }) => problem(`Je pense à un nombre. J’y ajoute ${a} et j’obtiens ${x + a}. Quel est ce nombre ?`, `x + ${a} = ${x + a}`, `${x}`),
@@ -76,6 +39,13 @@ const basicProblems: readonly Template[] = [
   ({ x, a }) => problem(`On range des livres en ${a} piles de même taille. Il reste 2 livres sur la table. Il y a ${a * x + 2} livres en tout. Combien y a-t-il de livres dans une pile ?`, `${a}x + 2 = ${a * x + 2}`, `${x} livres`),
   ({ x, a }) => problem(`La somme de ${a} entiers consécutifs est ${a * x + a * (a - 1) / 2}. Quel est le premier ?`, `${a}x + ${a * (a - 1) / 2} = ${a * x + a * (a - 1) / 2}`, `${x}`),
   ({ x, a, b }) => problem(`Un billet donne droit à ${a} activités à x francs chacune et à une collation à ${b} CHF. Il reste ${x} CHF sur les ${(a + 1) * x + b} CHF de départ. Quel est le prix d’une activité ?`, `${a}x + ${b} = ${(a + 1) * x + b} − ${x}`, `${x} CHF`),
+  ({ x, a, b }) => problem(`Un club disposait d’une réserve d’eau. Il utilise ${a} bouteilles par jour pendant ${b} jours. Il en reste ${x}. Combien y en avait-il au départ ?`, `x − ${a} × ${b} = ${x}`, `${x + a * b} bouteilles`),
+  ({ x, a }) => problem(`Un article coûte ${a * x} CHF. Ce montant comprend déjà une livraison qui représente ${a - 1} fois le prix de l’article. Quel est le prix de l’article seul ?`,
+    `x + ${a - 1}x = ${a * x}`, `${x} CHF`),
+  ({ x, a }) => problem(`Pour réussir un défi, la moyenne des points de trois parties doit être de ${x + a}. Les deux premiers scores sont ${x} et ${x + 2 * a}. Combien de points faut-il à la troisième partie ?`,
+    `(${x} + ${x + 2 * a} + n) ÷ 3 = ${x + a}`, `${x + a}`),
+  ({ x }) => problem(`Le nombre cherché est la longueur d’un côté d’un triangle équilatéral. Le périmètre dépasse la longueur du côté de ${2 * x} cm. Quel est ce côté ?`,
+    `3x − x = ${2 * x}`, `${x} cm`),
 ]
 
 const comparisons: readonly Template[] = [
@@ -83,6 +53,12 @@ const comparisons: readonly Template[] = [
   ({ x, a }) => problem(`Un adulte a ${a} fois l’âge d’un enfant. À eux deux, ils ont ${(a + 1) * x} ans. Quels sont leurs âges ?`, `x + ${a}x = ${(a + 1) * x}`, `${a * x} ans et ${x} ans.`),
   ({ x, a, b }) => problem(`Le tarif A coûte ${a + b} CHF par séance. Le tarif B coûte ${a} CHF par séance plus ${b * x} CHF d’inscription. À partir de combien de séances B coûte-t-il strictement moins cher ?`, `${a + b}x = ${a}x + ${b * x} au seuil.`, `À partir de ${x + 1} séances.`),
   ({ x, a }) => problem(`Un côté d’un rectangle dépasse l’autre de ${a} m. Son périmètre est ${4 * x + 2 * a} m. Quelles sont ses dimensions ?`, `2x + 2(x + ${a}) = ${4 * x + 2 * a}`, `${x} m et ${x + a} m.`),
+  ({ x, a, b }) => problem(`Un cycliste A a déjà parcouru ${b * x} km et roule à ${a} km/h. B part du même endroit et roule à ${a + b} km/h. Après combien d’heures B rejoint-il A ?`,
+    `${b * x} + ${a}t = ${a + b}t`, `${x} h`),
+  ({ x, a, b }) => problem(`Dans ${b} ans, l’âge de Léa sera ${a} fois l’âge actuel de Léa, diminué de ${(a - 1) * x * 5 - b} ans. Quel âge a-t-elle aujourd’hui ?`,
+    `x + ${b} = ${a}x − ${(a - 1) * x * 5 - b}`, `${x * 5} ans`),
+  ({ a, b }) => problem(`Deux abonnements coûtent respectivement ${a} CHF et ${a + b} CHF de frais fixes. Leur prix à la séance est respectivement ${b + 1} CHF et ${b} CHF. Quand ont-ils le même prix ?`,
+    `${a} + ${b + 1}x = ${a + b} + ${b}x`, `${b} séances`),
 ]
 
 const partProblems: readonly Template[] = [
@@ -90,6 +66,14 @@ const partProblems: readonly Template[] = [
   ({ x }) => problem(`Un réservoir est rempli à moitié. On ajoute ${x} litres et il est rempli aux trois quarts. Quelle est sa capacité ?`, `x ÷ 2 + ${x} = 3 × x ÷ 4`, `${4 * x} litres.`),
   ({ x, a, b }) => problem(`Un lecteur a déjà lu un quart d’un livre. Il lit encore ${a * b * x} pages et arrive à la moitié. Combien de pages a le livre ?`, `x ÷ 4 + ${a * b * x} = x ÷ 2`, `${4 * a * b * x} pages.`),
   ({ x, a }) => problem(`Une somme est répartie en trois parts. La première vaut la moitié du total, la deuxième le tiers. La troisième vaut ${a * x} CHF. Quelle est la somme ?`, `x ÷ 2 + x ÷ 3 + ${a * x} = x`, `${6 * a * x} CHF.`),
+  ({ x, a }) => problem(`Un jardinier plante un tiers de ses plants, puis la moitié de ceux qui restent. Il lui reste ${a * x} plants. Combien en avait-il ?`,
+    `(x − x ÷ 3) ÷ 2 = ${a * x}`, `${3 * a * x} plants`),
+  ({ x, a }) => problem(`Après une hausse d’un quart, un prix vaut ${5 * a * x} CHF. Quel était le prix initial ?`,
+    `x + x ÷ 4 = ${5 * a * x}`, `${4 * a * x} CHF`),
+  ({ x, a }) => problem(`Un atelier utilise deux cinquièmes d’un rouleau, puis un quart du rouleau entier. Il reste ${7 * a * x} m. Quelle était sa longueur ?`,
+    `x − 2x ÷ 5 − x ÷ 4 = ${7 * a * x}`, `${20 * a * x} m`),
+  ({ x }) => problem(`On transfère ${x} L du premier bac au second. Le premier contenait le triple du second. Après le transfert, les volumes sont identiques. Combien contenait le second bac au départ ?`,
+    `3x − ${x} = x + ${x}`, `${x} L`),
 ]
 
 const systems: readonly Template[] = [
@@ -97,12 +81,22 @@ const systems: readonly Template[] = [
   ({ x, y }) => problem(`Il y a ${x + y} vélos et tricycles dans un local, soit ${2 * x + 3 * y} roues. Combien y a-t-il de vélos et de tricycles ?`, `x + y = ${x + y} ; 2x + 3y = ${2 * x + 3 * y}`, `${x} vélos et ${y} tricycles.`),
   ({ x, y, a, b }) => problem(`Deux achats combinent des stylos et des cahiers. ${a} stylos et 1 cahier coûtent ${a * x + y} CHF. 1 stylo et ${b} cahiers coûtent ${x + b * y} CHF. Quels sont leurs prix ?`, `${a}x + y = ${a * x + y} ; x + ${b}y = ${x + b * y}`, `Stylo : ${x} CHF. Cahier : ${y} CHF.`),
   ({ x, y, a }) => problem(`Un premier groupe compte ${a * y + x} élèves. Répartis en ${a} équipes, il reste x élèves hors équipe. Un deuxième groupe compte ${x + y} élèves, soit une équipe et les mêmes élèves hors équipe. Combien d’élèves compte une équipe et combien restent hors équipe ?`, `x + ${a}y = ${a * y + x} ; x + y = ${x + y}`, `${y} par équipe et ${x} hors équipe.`),
+  ({ x, y, a }) => problem(`Deux colis pèsent ensemble ${x + y + a} kg. Après retrait de ${a} kg du premier colis, le premier a ${Math.abs(x - y)} kg ${x >= y ? 'de plus' : 'de moins'} que le second. Quelles étaient leurs masses ?`,
+    `u + v = ${x + y + a} ; (u − ${a}) − v = ${x - y}`, `${x + a} kg et ${y} kg`),
+  ({ x, y, a, b }) => problem(`Deux robinets remplissent ensemble ${x + y} L en une minute. Le premier coule ${a} min et le second ${a + b} min. Le volume total est alors ${a * x + (a + b) * y} L. Quels sont leurs débits ?`,
+    `u + v = ${x + y} ; ${a}u + ${a + b}v = ${a * x + (a + b) * y}`, `${x} L/min et ${y} L/min`),
+  ({ x, y, a }) => problem(`Aujourd’hui, les âges de deux personnes totalisent ${x + y + 40} ans. Dans ${a} ans, l’âge de la première sera ${Math.abs(x - y)} ans ${x >= y ? 'plus élevé' : 'moins élevé'} que celui de la seconde. Quels sont leurs âges actuels ?`,
+    `u + v = ${x + y + 40} ; (u + ${a}) − (v + ${a}) = ${x - y}`, `${x + 20} ans et ${y + 20} ans`),
 ]
 
 const surfaces: readonly Template[] = [
   ({ x, y, a }) => problem(`Deux rectangles ont pour largeurs ${a} m et ${a + 1} m. Leurs longueurs ont une somme de ${x + y} m. Ensemble, leurs aires valent ${a * x + (a + 1) * y} m². Quelles sont leurs longueurs ?`, `x + y = ${x + y} ; ${a}x + ${a + 1}y = ${a * x + (a + 1) * y}`, `${x} m et ${y} m.`),
   ({ x, y, a }) => problem(`Un rectangle et un triangle ont la même hauteur de ${2 * a} cm. Leurs bases totalisent ${x + y} cm et leurs aires totalisent ${2 * a * x + a * y} cm². Quelles sont les bases ?`, `x + y = ${x + y} ; ${2 * a}x + ${a}y = ${2 * a * x + a * y}`, `Rectangle : ${x} cm. Triangle : ${y} cm.`),
   ({ x, y, a }) => problem(`Deux bandes rectangulaires ont une largeur de ${a} m. L’aire de la première dépasse celle de la seconde de ${a * x} m². Leur longueur totale est ${x + 2 * y} m. Quelles sont leurs longueurs ?`, `x + y = ${x + 2 * y} ; ${a}x − ${a}y = ${a * x}`, `${x + y} m et ${y} m.`),
+  ({ x, y }) => problem(`Un rectangle a une longueur et une largeur dont la somme est ${x + y + 5} m. En doublant la largeur, le périmètre passe à ${2 * (x + 5 + 2 * y)} m. Quelle était la longueur et quelle était la largeur ?`,
+    `L + l = ${x + y + 5} ; 2L + 4l = ${2 * (x + 5 + 2 * y)}`, `${x + 5} m et ${y} m`),
+  ({ x, y, a }) => problem(`Un carré et un rectangle ont la même hauteur de ${a} m. Leurs aires totalisent ${a * (a + x)} m². Un deuxième rectangle, de même largeur que le premier mais plus haut de ${y} m, a une aire de ${x * (a + y)} m². Quelle est la largeur des rectangles et la hauteur du deuxième ?`,
+    `${a}² + ${a}l = ${a * (a + x)} ; lh = ${x * (a + y)}`, `${x} m et ${a + y} m`),
 ]
 
 const quadratics: readonly Template[] = [
@@ -114,28 +108,56 @@ const quadratics: readonly Template[] = [
   ({ a, b }) => symbolic(`${a}x² − ${a * b}x = 0`, `S = {0 ; ${b}}`),
   ({ a, b }) => symbolic(`x² + ${a * a} = ${a * a + b * b}`, `S = {−${b} ; ${b}}`),
 ]
-const viete: readonly Template[] = [
-  ({ a, b }) => symbolic(`x² − ${a + b}x + ${a * b} = 0`, `Somme ${a + b}, produit ${a * b}. S = {${[...new Set([a, b])].sort((x, y) => x - y).join(' ; ')}}`),
-  ({ a, b }) => symbolic(`x² + ${a + b}x + ${a * b} = 0`, `Somme −${a + b}, produit ${a * b}. S = {${[...new Set([-a, -b])].sort((x, y) => x - y).join(' ; ')}}`),
-  ({ a, b }) => symbolic(`x² + (${a - b})x − ${a * b} = 0`, `Somme ${b - a}, produit −${a * b}. S = {−${a} ; ${b}}`),
-  ({ a, b, c }) => symbolic(`${c}x² − ${c * (a + b)}x + ${c * a * b} = 0`, `Après division par ${c}, somme ${a + b} et produit ${a * b}. S = {${[...new Set([a, b])].sort((x, y) => x - y).join(' ; ')}}`),
-]
+function isolation(prompt: string, target: string, answer: string): MathItem {
+  return { layout: 'equation', prompt, unknowns: [target], equationIsolate: true, development: [answer], answer }
+}
+
+export function normalizeFormulaIsolation(item: MathItem): MathItem {
+  const previous = (item.prompt ?? '').match(/^(.*?)\s+Isoler (\p{L})$/u)
+  if (!previous) return item
+  const updated = isolation(previous[1]!, previous[2]!, item.answer)
+  return { ...item, ...updated, development: item.development ?? updated.development }
+}
 
 const formulas: readonly Template[] = [
-  () => symbolic('P = 2(L + l)   Isoler L', 'L = P/2 − l'),
-  () => symbolic('A = (b × h)/(2)   Isoler h', 'h = (2A)/(b), avec b > 0'),
-  () => symbolic('V = L × l × h   Isoler l', 'l = (V)/(L × h), avec L > 0 et h > 0'),
-  () => symbolic('A = π × r²   Isoler r', 'r = √(A ÷ π)'),
-  () => symbolic('A = [(B + b) × h] ÷ 2   Isoler B', 'B = (2A)/(h) − b, avec h > 0'),
-  () => symbolic('d = v × t   Isoler t', 't = (d)/(v), avec v > 0'),
-  ({ a }) => symbolic(`P = ${a}c   Isoler c`, `c = P/${a}`),
-  () => symbolic('A = a × b   Isoler b', 'b = (A)/(a), avec a > 0'),
-  () => symbolic('A = (D × d)/(2)   Isoler d', 'd = (2A)/(D), avec D > 0'),
-  () => symbolic('V = π × r² × h   Isoler h', 'h = (V)/(π × r²), avec r > 0'),
-  () => symbolic('V = (c² × h)/(3)   Isoler c', 'c = √(3V ÷ h), avec h > 0'),
-  () => symbolic('V = (a × b × h)/(2)   Isoler a', 'a = (2V)/(b × h), avec b > 0 et h > 0'),
-  () => symbolic('V = (4π × r³)/(3)   Isoler r', 'r = ∛(3V ÷ (4π))'),
-  () => symbolic('L = (2π × r × α)/(360)   Isoler α', 'α = (360L)/(2π × r), avec r > 0'),
+  () => isolation('P = 2(L + l)', 'L', 'L = P/2 − l'),
+  () => isolation('A = (b × h)/(2)', 'h', 'h = (2A)/(b), avec b > 0'),
+  () => isolation('V = L × l × h', 'l', 'l = (V)/(L × h), avec L > 0 et h > 0'),
+  () => isolation('A = π × r²', 'r', 'r = √(A ÷ π)'),
+  () => isolation('A = [(B + b) × h] ÷ 2', 'B', 'B = (2A)/(h) − b, avec h > 0'),
+  () => isolation('d = v × t', 't', 't = (d)/(v), avec v > 0'),
+  ({ a }) => isolation(`P = ${a}c`, 'c', `c = P/${a}`),
+  () => isolation('A = a × b', 'b', 'b = (A)/(a), avec a > 0'),
+  () => isolation('A = (D × d)/(2)', 'd', 'd = (2A)/(D), avec D > 0'),
+  () => isolation('V = π × r² × h', 'h', 'h = (V)/(π × r²), avec r > 0'),
+  () => isolation('V = (c² × h)/(3)', 'c', 'c = √(3V ÷ h), avec h > 0'),
+  () => isolation('V = (a × b × h)/(2)', 'a', 'a = (2V)/(b × h), avec b > 0 et h > 0'),
+  () => isolation('V = (4π × r³)/(3)', 'r', 'r = ∛(3V ÷ (4π))'),
+  () => isolation('L = (2π × r × α)/(360)', 'α', 'α = (360L)/(2π × r), avec r > 0'),
+  () => isolation('P = 2L + 2l', 'l', 'l = (P − 2L)/(2)'),
+  () => isolation('P = a + b + c', 'c', 'c = P − a − b'),
+  () => isolation('C = 2π × r', 'r', 'r = (C)/(2π)'),
+  () => isolation('C = π × d', 'd', 'd = C/π'),
+  () => isolation('A = c²', 'c', 'c = √A'),
+  () => isolation('V = a³', 'a', 'a = ∛V'),
+  () => isolation('d² = a² + b²', 'b', 'b = √(d² − a²), avec d ≥ a'),
+  () => isolation('D² = L² + l² + h²', 'h', 'h = √(D² − L² − l²), avec D² ≥ L² + l²'),
+  () => isolation('A = (π × d²)/(4)', 'd', 'd = √(4A ÷ π)'),
+  () => isolation('V = π × r² × h', 'r', 'r = √(V ÷ (π × h)), avec h > 0'),
+  () => isolation('A = 2π × r × h + 2π × r²', 'h', 'h = (A − 2π × r²)/(2π × r), avec r > 0'),
+  () => isolation('A = π × (R² − r²)', 'R', 'R = √(A ÷ π + r²)'),
+  () => isolation('A = π × (R² − r²)', 'r', 'r = √(R² − A ÷ π), avec π × R² ≥ A'),
+  () => isolation('V = (π × h × (R² + Rr + r²))/(3)', 'h', 'h = (3V)/(π × (R² + Rr + r²)), avec R > 0'),
+  () => isolation('A = (α × π × r²)/(360)', 'α', 'α = (360A)/(π × r²), avec r > 0'),
+  () => isolation('A = (α × π × r²)/(360)', 'r', 'r = √(360A ÷ (α × π)), avec α > 0'),
+  () => isolation('V = A × h', 'A', 'A = V/h, avec h > 0'),
+  () => isolation('A = a × h', 'h', 'h = A/a, avec a > 0'),
+  () => isolation('P = 2(a + b) + 2c', 'c', 'c = (P − 2(a + b))/(2)'),
+  () => isolation('V = S × (H − h)', 'H', 'H = h + V/S, avec S > 0'),
+  () => isolation('A = 2(Ll + Lh + lh)', 'L', 'L = (A − 2lh)/(2(l + h)), avec l + h > 0'),
+  () => isolation('A = a² + 4ah', 'h', 'h = (A − a²)/(4a), avec a > 0'),
+  () => isolation('L = ℓ₀ × (1 + p/100)', 'p', 'p = 100(L/ℓ₀ − 1), avec ℓ₀ > 0'),
+  () => isolation('A = S − n × a²', 'a', 'a = √((S − A) ÷ n), avec S ≥ A et n > 0'),
 ]
 
 function graph(rng: Rng, variant?: string): MathItem {
@@ -166,19 +188,25 @@ function graph(rng: Rng, variant?: string): MathItem {
     startAt: Math.min(0, Math.floor(intercept / 2) * 2), ...(construction ? { construction: true } : {}), series, questions: [{ prompt, answer }] } }
 }
 
-export function tryGenerateEquationWorksheet(type: string, count: number, rng: Rng, variant?: string) {
-  if (type === GRAPHS) return Array.from({ length: count }, () => graph(rng, variant))
-  if (type === 'equations-systeme' && (variant === 'combinaison' || variant === 'choix')) {
-    const methods = variant === 'combinaison' ? [generateSystemAddition] : shuffle(rng, [generateSystemSubstitution, generateSystemAddition])
-    return Array.from({ length: count }, (_, i) => methods[i % methods.length]!(rng))
+export function tryGenerateEquationWorksheet(type: string, count: number, rng: Rng, variant?: string, range?: NumberRange) {
+  const linear = linearEquationItems(type, variant, count, rng, range)
+  if (linear) return linear
+  if (type === EQUATION_GRAPHS) return Array.from({ length: count }, () => graph(rng, variant))
+  if (type === 'equations-systeme' || type === 'equations-systeme-add') {
+    return systemEquationItems(count, rng, type === 'equations-systeme-add' ? 'combinaison' : variant)
+  }
+  if (type === QUADRATICS && variant === 'viete') return expandedQuadraticItems(count, rng, true)
+  if (type === QUADRATICS) {
+    const direct = shuffle(rng, quadratics)
+    const expandedCount = count === 1 ? int(rng, 0, 1) : Math.ceil(count / 2)
+    const expanded = expandedQuadraticItems(expandedCount, rng, false)
+    return shuffle(rng, [...expanded, ...Array.from({ length: count - expandedCount }, (_, i) => direct[i % direct.length]!({
+      x: int(rng, 2, 10), y: int(rng, 2, 10), a: int(rng, 2, 6), b: int(rng, 2, 6), c: int(rng, 2, 6),
+    }))])
   }
   const banks: Record<string, readonly Template[] | undefined> = {
     [PROBLEMS]: variant === 'comparaison' ? comparisons : variant === 'fractions' ? partProblems : variant === 'deux' ? systems : variant === 'surfaces' ? surfaces : basicProblems,
-    [QUADRATICS]: variant === 'viete' ? viete : quadratics,
-    [FORMULAS]: formulas,
-    'equations-simple': variant === 'variees' ? inverse : undefined,
-    'equations-deux-cotes': variant === 'parentheses' ? parentheses : variant === 'revisions' ? [...inverse, ...parentheses, ...fractions] : undefined,
-    'equations-fractions': variant === 'denoms' ? fractions : variant === 'revisions' ? [...fractions, ...parentheses] : undefined,
+    [FORMULA_ISOLATION]: formulas,
   }
   const templates = banks[type]
   if (!templates) return undefined

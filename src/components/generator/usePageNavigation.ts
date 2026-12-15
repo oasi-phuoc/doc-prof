@@ -1,3 +1,4 @@
+import { PRIORITY_PLACE_GROUPS } from '@/math/priority-calculation'
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
 import { ADDITION_THEORY, isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
@@ -299,9 +300,10 @@ export function usePageNavigation({
         ?? nextChoice
       : nextChoice
     const fields = applyType(nextType, activeBlock)
-    const enteringIllustratedDivision = nextType.id === ILLUSTRATED_DIVISION && activeBlock.exerciseType !== nextType.id
+    const resetBounds = activeBlock.exerciseType !== nextType.id &&
+      (nextType.id === ILLUSTRATED_DIVISION || nextType.id === 'puissances-calcul' || activeBlock.exerciseType === 'puissances-calcul')
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
+    const count = nextType.id === PRIORITY_PLACE_GROUPS || nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
       isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id) || isProblemStudyType(nextType.id)
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
@@ -392,6 +394,8 @@ export function usePageNavigation({
       coordRows: fields.coordRows,
       coordAxis: fields.coordAxis,
       coordBoardLayout: fields.coordBoardLayout,
+      coordReadCount: fields.coordReadCount,
+      coordPlaceCount: fields.coordPlaceCount,
       coordMarks: fields.coordMarks,
       coordGivenCount: fields.coordGivenCount,
       coordRange: fields.coordRange,
@@ -399,7 +403,8 @@ export function usePageNavigation({
       coordUnitSquares: fields.coordUnitSquares,
       coordOriginCol: fields.coordOriginCol,
       coordOriginRow: fields.coordOriginRow,
-      ...(enteringIllustratedDivision ? {
+      numberSecondMin: fields.numberSecondMin, numberSecondMax: fields.numberSecondMax,
+      ...(resetBounds ? {
         numberLibre: fields.numberLibre, numberMin: fields.numberMin, numberMax: fields.numberMax, numberResultMax: fields.numberResultMax,
       } : {
         numberLibre: activeBlock.numberLibre, numberMin: activeBlock.numberMin, numberMax: activeBlock.numberMax,

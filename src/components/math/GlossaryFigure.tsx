@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 import { mathGlossaryFigureDescription, mathGlossaryFigureSource } from '@/math/glossary-banks'
+import { glossaryTextExample } from '@/math/glossary-text-examples'
+import { TheoryRichText } from '@/components/item-view/theory-marks'
 
 import { MeasurementDrawing } from '@/components/item-view/measurement-workshop'
 import { pythagorasGlossaryDiagrams } from '@/math/pythagoras-drawings'
@@ -29,7 +31,9 @@ const figureHeightWithoutCaption: Readonly<Record<string, number>> = {
   'volumes/unite-cubique': 393, 'vues-solides/vue-cote': 371, 'vues-solides/vue-dessus': 315, 'vues-solides/vue-face': 371,
 }
 
-export function GlossaryFigure({ id }: { id: string }) {
+export function GlossaryFigure({ id, legacyId }: { id: string; legacyId?: string }) {
+  const example = glossaryTextExample(id, legacyId)
+  if (example) return <div className="glossary-text-example"><TheoryRichText text={example} /></div>
   const source = mathGlossaryFigureSource(id)
   const alt = mathGlossaryFigureDescription(id)
   const diagram = volumeGlossaryDiagrams[source] ?? pythagorasGlossaryDiagrams[source]

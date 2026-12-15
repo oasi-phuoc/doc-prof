@@ -5,20 +5,21 @@ import { ARITHMETIC_COLUMN_VARIANTS, ARITHMETIC_LINE_VARIANTS, fmt } from './col
 import { countingItems, countingTypes, NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_VARIANTS } from './counting'
 import { doughVariants, measurementTypes } from './measurement-pictures'
 import { DECIMAL_UNIT_BOUNDS } from './number-intervals'
-import { PERCENTAGE_GRID, PERCENTAGE_GRID_VARIANTS, PERCENTAGE_MISSING, PERCENTAGE_MISSING_VARIANTS } from './percentage-practice'
+import { PERCENTAGE_GRID, PERCENTAGE_GRID_VARIANTS, PERCENTAGE_MISSING, PERCENTAGE_MISSING_VARIANTS, PERCENTAGE_NOTION, PERCENTAGE_NOTION_VARIANTS } from './percentage-practice'
 import { CHART_DRAW, CHART_DRAW_VARIANTS } from './reading-chart-practice'
 import { PROPERTY_COMPENSATION, PROPERTY_COMPENSATION_VARIANTS, PROPERTY_DISTRIBUTION, PROPERTY_DISTRIBUTION_VARIANTS, PROPERTY_GROUPING, PROPERTY_GROUPING_VARIANTS, PROPERTY_GRID_VARIANTS, PROPERTY_IDENTITIES, PROPERTY_IDENTITIES_VARIANTS, PROPERTY_SPLIT_GRID } from './operation-properties'
 import { PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_LEG, PYTHAGORAS_LENGTH_VARIANTS } from './pythagoras'
 import { POWER_MISSING, POWER_MISSING_VARIANTS, POWER_NOTATION, POWER_NOTATION_VARIANTS, POWER_ROOT_BOUNDS, PRIORITIES_EXERCISE } from './power-practice'
-import { PRIORITY_CALCULATION_VARIANTS, priorityExerciseVariants } from './priority-practice'
-import { ROOT_BOUNDS_VARIANTS, ROOT_CALCULATE, ROOT_CALCULATE_VARIANTS } from './root-practice'
+import { PRIORITY_CALCULATION_VARIANTS } from './priority-calculation-templates'
+import { PRIORITY_PLACE_GROUPS, PRIORITY_REWRITE } from './priority-calculation'
+import { ROOT_BOUNDS_VARIANTS, ROOT_CALCULATE, ROOT_CALCULATE_VARIANTS, ROOT_NOTATION, ROOT_NOTATION_VARIANTS } from './root-practice'
+import { REDUCTION_EXERCISE, reductionVariants } from './reduction-practice'
+import { expressionEvaluationVariants } from './evaluate-expressions'
 import { algebraWorksheetVariants } from './algebra-worksheet'
 import { proportionWorksheetVariants } from './proportion-worksheet'
 import { equationWorksheetVariants } from './equation-worksheet'
 import { chartSituationVariants } from './chart-situations'
 import { functionExerciseVariants } from './function-exercises'
-import { NUMBER_CROSSWORDS, numberCrosswordVariants } from './number-crosswords'
-import { FRACTION_PRIORITIES, fractionPrioritiesVariants } from './fraction-priorities'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -106,16 +107,21 @@ export const NUMERACY_VARIANTS = {
   [DECIMAL_UNIT_BOUNDS]: { unite: 'À l’unité', dixieme: 'Au dixième' },
   [DECIMAL_SURFACES]: DECIMAL_SURFACE_VARIANTS,
   [PERCENTAGE_GRID]: PERCENTAGE_GRID_VARIANTS,
+  [PERCENTAGE_NOTION]: PERCENTAGE_NOTION_VARIANTS,
   [PERCENTAGE_MISSING]: PERCENTAGE_MISSING_VARIANTS,
-  [NUMBER_CROSSWORDS]: { ...numberCrosswordVariants, aleatoire: 'Série au hasard' },
-  [FRACTION_PRIORITIES]: { ...fractionPrioritiesVariants, aleatoire: 'Mélanger les séries' },
   [POWER_NOTATION]: POWER_NOTATION_VARIANTS,
   [POWER_MISSING]: POWER_MISSING_VARIANTS,
   [ROOT_CALCULATE]: ROOT_CALCULATE_VARIANTS,
+  [ROOT_NOTATION]: ROOT_NOTATION_VARIANTS,
   [POWER_ROOT_BOUNDS]: ROOT_BOUNDS_VARIANTS,
   [PRIORITIES_EXERCISE]: PRIORITY_CALCULATION_VARIANTS,
-  ...priorityExerciseVariants,
+  [PRIORITY_REWRITE]: PRIORITY_CALCULATION_VARIANTS,
+  [PRIORITY_PLACE_GROUPS]: PRIORITY_CALCULATION_VARIANTS,
   ...algebraWorksheetVariants,
+  [REDUCTION_EXERCISE]: reductionVariants,
+  'expressions-substituer': expressionEvaluationVariants,
+  'expressions-evaluer-2var': expressionEvaluationVariants,
+  'expressions-evaluer-3var': expressionEvaluationVariants,
   ...proportionWorksheetVariants,
   ...equationWorksheetVariants,
   ...chartSituationVariants,

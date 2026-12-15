@@ -137,14 +137,10 @@ function gridShapeColor(index: number) {
   return CASE_BOARD_COLORS[index % CASE_BOARD_COLORS.length]
 }
 
-function GridFigure({ practice, answers }: { practice: GridPractice; answers: boolean }) {
-  const { grid, columns, rows, read, place } = practice
-  const marks = answers ? [...read, ...place] : read
-  const seed = Array.from({ length: columns }, (_, i) => i)
-  const bands = Array.from({ length: rows }, (_, i) => i)
+function gridGeometry(practice: GridPractice) {
+  const { grid, columns, rows, boardLayout } = practice
   const circular = grid === 'circle'
   const oblique = grid === 'oblique'
-  const { boardLayout, caseMm } = practice
   const pitch = 23
   const shear = oblique ? (boardLayout?.slant === 'left' ? -8 : 8) : 0
   const originX = 23 + Math.max(0, -shear) * rows
@@ -158,6 +154,28 @@ function GridFigure({ practice, answers }: { practice: GridPractice; answers: bo
   }
   const width = circular ? 2 * center : (labelsOnRight ? 46 : 33) + columns * pitch + rows * Math.abs(shear)
   const h = circular ? width : (labelsOnBottom ? 31 : 30) + rows * pitch
+  return { width, h, pitch, labelsOnBottom, labelsOnRight, maximum, center, point, circular, oblique }
+}
+
+// La grille et les symboles des questions partagent la même échelle sur la feuille.
+function coordinateGridStyle(practice: GridPractice): CSSProperties {
+  const { width, h, pitch } = gridGeometry(practice)
+  const rows = Math.ceil(practice.read.length / 2) + Math.ceil(practice.place.length / 2)
+  // Réserver la place des deux consignes et des lignes de réponses sur la première page.
+  const heightMm = Math.min(142 - 10 * rows, 142 * h / (h + 18 * rows))
+  const unitMm = Math.min(heightMm / h, practice.caseMm ? practice.caseMm / pitch : Infinity)
+  return {
+    '--grid-unit': `min(${unitMm}mm, 100cqi / ${width})`,
+    '--grid-width': width,
+  } as CSSProperties
+}
+
+function GridFigure({ practice, answers }: { practice: GridPractice; answers: boolean }) {
+  const { columns, rows, read, place, boardLayout, caseMm } = practice
+  const { width, h, pitch, labelsOnBottom, labelsOnRight, maximum, center, point, circular, oblique } = gridGeometry(practice)
+  const marks = answers ? [...read, ...place] : read
+  const seed = Array.from({ length: columns }, (_, i) => i)
+  const bands = Array.from({ length: rows }, (_, i) => i)
   const line = (from: Point, to: Point, key: string) => <line key={key} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} />
   const tag = ([x, y]: Point, value: string | number, key: string) => <text key={key} x={x} y={y + 4} textAnchor="middle">{value}</text>
   return <RasterDiagram className={`spatial-grid-figure${boardLayout ? ' is-adjustable' : ''}${circular ? ' is-circular' : ''}`}
@@ -174,7 +192,7 @@ function GridFigure({ practice, answers }: { practice: GridPractice; answers: bo
         {[...bands, rows].map(i => line(point(0, i * pitch), point(columns, i * pitch), `row-${i}`))}
       </>}
     </g>
-    <g fill={boardLayout ? 'var(--purple)' : '#222a38'} stroke="#fff" strokeWidth="3" paintOrder="stroke" fontWeight="700" fontSize="12">
+    <g fill={oblique || circular ? 'var(--purple)' : '#222a38'} stroke="#fff" strokeWidth="3" paintOrder="stroke" fontWeight="700" fontSize="12">
       {seed.map(i => tag(circular ? point(i, maximum + 18) :
         [point(i + .5, labelsOnBottom ? maximum : 0)[0], labelsOnBottom ? maximum + 20 : 9], choiceLetter(i), `letter-${i}`))}
       {bands.map(i => {
@@ -369,11 +387,11 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
       {view === 'top' && <small>Face en bas</small>}
     </figure>)}</div>
   </div>
-  if (practice.kind === 'grid' && (practice.grid === 'oblique' || practice.grid === 'circle')) return <div className="spatial-reasoning">
+  if (practice.kind === 'grid' && (practice.grid === 'oblique' || practice.grid === 'circle')) return <div className="spatial-reasoning spatial-coordinate-grid" style={coordinateGridStyle(practice)}>
     <GridFigure practice={practice} answers={answers} />
     <ol className="spatial-coordinate-tasks">
       <li>
-        <p>Trouvez où se trouvent les formes suivantes.</p>
+        <p><strong>Trouvez</strong> où se trouvent les formes suivantes.</p>
         <ul className="spatial-coordinate-shapes">
           {practice.read.map((mark, index) => <li key={mark.symbol}>
             <GridQuestionSymbol symbol={mark.symbol} index={index} />
@@ -382,7 +400,7 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
         </ul>
       </li>
       <li>
-        <p>Dessinez les formes sur le quadrillage.</p>
+        <p><strong>Dessinez</strong> les formes sur le quadrillage.</p>
         <ul className="spatial-coordinate-shapes">
           {practice.place.map((mark, index) => <li key={mark.symbol}>
             <GridQuestionSymbol symbol={mark.symbol} index={practice.read.length + index} />

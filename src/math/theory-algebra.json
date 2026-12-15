@@ -1004,31 +1004,39 @@
     {
       "id": "puissances-priorites-theorie",
       "title": "Respecter la priorité des opérations",
-      "question": "Quel calcul faut-il faire en premier ?",
-      "goal": "Je calcule par étapes, une opération à la fois.",
+      "question": "Quel calcul faut-il faire en premier dans 2 + 3 × {4 − [3 − (1 + 1)]}² ?",
+      "goal": "Je calcule par étapes, du groupe le plus intérieur vers l’extérieur.",
       "word": [
-        "Parenthèses",
-        "Les signes ( ) entourent un calcul à faire d’abord."
+        "Signes de groupement",
+        "Les parenthèses ( ), les crochets [ ] et les accolades { } délimitent des calculs."
       ],
       "steps": [
-        "Je calcule les parenthèses.",
+        "Je calcule d’abord les groupes les plus intérieurs. Dans { [ ( ) ] }, je traite les parenthèses, puis les crochets, puis les accolades.",
         "Je calcule les puissances.",
         "Je fais les multiplications et les divisions de gauche à droite.",
         "Je fais les additions et les soustractions de gauche à droite."
       ],
-      "answer": "2 + 3 × (4 − 2)² = 2 + 3 × 4 = 14. 18 ÷ 3 × 2 = 6 × 2 = 12.",
+      "answer": "2 + 3 × {4 − [3 − (1 + 1)]}² = 29. 18 ÷ 3 × 2 = 6 × 2 = 12.",
       "diagram": [
         [
-          "Parenthèses",
-          "2 + 3 × 2²"
+          "Parenthèses ( )",
+          "2 + 3 × {4 − [3 − 2]}²"
+        ],
+        [
+          "Crochets [ ]",
+          "2 + 3 × {4 − 1}²"
+        ],
+        [
+          "Accolades { }",
+          "2 + 3 × 3²"
         ],
         [
           "Puissance",
-          "2 + 3 × 4"
+          "2 + 3 × 9"
         ],
         [
           "Produit puis somme",
-          "2 + 12 = 14"
+          "2 + 27 = 29"
         ]
       ]
     }
@@ -1131,33 +1139,36 @@
     },
     {
       "id": "expressions-reduction-theorie",
-      "title": "Réduire une somme avec des lettres",
-      "question": "Quels termes puis-je réunir ?",
-      "goal": "Je peux réunir les termes qui ont la même partie littérale.",
+      "title": "Réduire une expression algébrique",
+      "question": "Quels termes peut-on réunir après avoir simplifié les calculs ?",
+      "goal": "Je simplifie les calculs, puis je regroupe les termes semblables.",
       "word": [
         "Termes semblables",
         "Termes qui ont les mêmes lettres avec les mêmes exposants."
       ],
       "steps": [
-        "Je repère chaque terme avec son signe.",
-        "Je groupe les termes en x, les termes en x² et les nombres seuls.",
-        "Dans un groupe, j’additionne les coefficients. La partie littérale reste la même.",
-        "Deux termes opposés s’annulent. Par exemple, 2x − 2x = 0.",
-        "Je garde x et x² dans des groupes différents."
+        "Je calcule les puissances numériques. Par exemple, 2² = 4.",
+        "Je simplifie les produits et les quotients. Par exemple, 2x × 3x = 6x².",
+        "Je repère chaque terme avec son signe. Je garde les termes en x et en x² dans des groupes différents.",
+        "Pour réunir les termes semblables, j’additionne ou je soustrais les coefficients. La partie littérale reste la même."
       ],
-      "answer": "3x + 5x − 2 = 8x − 2. 2x² − 3x + 4 + x − 1 = 2x² − 2x + 3.",
+      "answer": "3x² + 2x × 3x − 2² × x² + 4x − x = 5x² + 3x. Deux termes opposés, comme 2x − 2x, s’annulent.",
       "diagram": [
         [
-          "Termes en x",
-          "3x + 5x = 8x"
+          "Puissance",
+          "2² = 4"
         ],
         [
-          "Terme constant",
-          "−2"
+          "Produit",
+          "2x × 3x = 6x²"
+        ],
+        [
+          "Termes semblables",
+          "3x² + 6x² − 4x² + 4x − x"
         ],
         [
           "Résultat",
-          "8x − 2"
+          "5x² + 3x"
         ]
       ]
     },
@@ -1331,8 +1342,8 @@
     },
     {
       "id": "expressions-puissances-theorie",
-      "title": "Évaluer avec des puissances et des racines",
-      "question": "Comment calculer x² + √16 quand x vaut −3 ?",
+      "title": "Évaluer avec des puissances",
+      "question": "Comment calculer x² + 2² quand x vaut −3 ?",
       "goal": "J’écris la substitution avant de calculer.",
       "word": [
         "Carré d’un nombre",
@@ -1340,19 +1351,19 @@
       ],
       "steps": [
         "Je remplace x par (−3). Les parenthèses indiquent que le carré porte sur tout le nombre.",
-        "Je calcule (−3)² = 9 et √16 = 4.",
+        "Je calcule (−3)² = 9 et 2² = 4.",
         "J’additionne 9 et 4. Je trouve 13.",
         "Sans les parenthèses, −3² signifie −(3²), soit −9.",
-        "Dans un calcul avec une racine carrée, le nombre sous la racine doit être positif ou nul."
+        "Le cube d’un nombre négatif est négatif."
       ],
-      "answer": "Pour x = −3, x² + √16 = (−3)² + 4 = 13. Par contre, x³ = (−3)³ = −27.",
+      "answer": "Pour x = −3, x² + 2² = (−3)² + 4 = 13. Par contre, x³ = (−3)³ = −27.",
       "diagram": [
         [
           "Substitution",
-          "(−3)² + √16"
+          "(−3)² + 2²"
         ],
         [
-          "Puissances et racines",
+          "Puissances",
           "9 + 4"
         ],
         [

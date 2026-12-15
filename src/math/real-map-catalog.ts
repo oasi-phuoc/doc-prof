@@ -4,6 +4,7 @@ import historicSion from './media/spatial/swiss/sion-historique-reperes.json'
 import capitalCities from './media/spatial/capital-cities/plans.json'
 import continentalPlans from './media/spatial/world/plans.json'
 import imaginaryPlans from './media/spatial/imaginary/plans.json'
+import { pick, type Rng } from './rng'
 
 export type MapPoint = { name: string; x: number; y: number; country?: string }
 export type GridPoint = MapPoint & { column: number; row: number; code: string }
@@ -84,6 +85,13 @@ const swissCityIds = new Set([
 ])
 
 export const selectableRealMapPlans = realMapPlans.filter(({ id, family }) => family === 'capital-cities' || swissCityIds.has(id))
+
+export function pickOtherRealMap(currentId: string | undefined, rng: Rng): RealMapPlan {
+  const current = realMapPlan(currentId)
+  const bank = realMapFamilies.some(({ id }) => id === current.family) ? selectableRealMapPlans : realMapPlans
+  const alternatives = bank.filter(({ id, family }) => id !== current.id && family === current.family)
+  return pick(rng, alternatives.length ? alternatives : selectableRealMapPlans.filter(({ id }) => id !== current.id))
+}
 
 export function realMapPlan(id?: string, grid?: RealMapGrid): RealMapPlan {
   const plan = realMapPlans.find((plan) => plan.id === (id === 'geneve' ? GENEVA_MAP_ID : id)) ?? sion

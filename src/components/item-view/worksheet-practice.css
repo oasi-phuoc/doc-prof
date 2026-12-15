@@ -516,14 +516,26 @@
   align-items: center;
   gap: .15em .3em;
 }
+.practice-percentage-equivalence .fraction-num .picture-answer { border-bottom: 0; }
 .practice-percentage-number { white-space: nowrap; }
-.practice-percentage-apples {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 32px));
-  justify-content: center;
-  gap: .2em;
+.practice-percentage-collection {
+  width: 100%;
+  grid-template-rows: auto auto;
 }
-.practice-percentage-apples img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.practice-percentage-fruits {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  height: 152px;
+  width: min(100%, 222px);
+  margin-inline: auto;
+  gap: 2px;
+}
+.practice-percentage-fruits img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.practice-percentage-collection .practice-math-fields { grid-template-columns: minmax(0, 1fr) 5em; }
+.practice-percentage-collection .picture-answer { width: 3.5em; }
 .practice-math-fields {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -555,9 +567,7 @@
   text-align: center;
   gap: .5em;
 }
-.practice-percentage-sale figure { margin: 0; }
 .practice-percentage-sale img { display: block; height: 65px; width: 100%; object-fit: contain; }
-.practice-percentage-sale figure figcaption { line-height: 1.15; }
 .practice-percentage-sale > div { display: grid; justify-items: center; gap: .25em; line-height: 1.3; }
 .practice-percentage-discount {
   color: var(--purple);
@@ -567,7 +577,7 @@
   font-weight: 700;
   print-color-adjust: exact;
 }
-.a5-half .practice-percentage-apples { grid-template-columns: repeat(5, minmax(0, 25px)); }
+.a5-half .practice-percentage-fruits { height: 120px; width: min(100%, 176px); }
 .a5-half .practice-percentage-grid { grid-template-columns: minmax(0, 85px) minmax(0, 1fr); }
 .a5-half .practice-percentage-sale img { height: 50px; }
 
@@ -582,10 +592,37 @@
   background: repeating-linear-gradient(to right, transparent 0 calc(var(--tile-side) - 1px), var(--purple) calc(var(--tile-side) - 1px) var(--tile-side)),
     repeating-linear-gradient(to bottom, var(--lavender) 0 calc(var(--tile-side) - 1px), var(--purple) calc(var(--tile-side) - 1px) var(--tile-side));
 }
+:is([data-exercise-type="puissances-carres-images"], [data-exercise-type="racines-carrees-images"]) .practice-power-square {
+  --square-space: 112px;
+  width: 100%;
+  grid-template-columns: var(--square-space) minmax(0, 1fr);
+  grid-template-rows: minmax(var(--square-space), auto);
+}
+:is([data-exercise-type="puissances-carres-images"], [data-exercise-type="racines-carrees-images"]) .practice-power-square .picture-tile-grid {
+  justify-self: center;
+  --tile-side: min(11px, round(down, calc((var(--square-space) - 2px) / var(--tile-columns)), 1px));
+}
+.a5-half :is([data-exercise-type="puissances-carres-images"], [data-exercise-type="racines-carrees-images"]) .practice-power-square {
+  --square-space: 72px;
+  padding: .35em;
+}
 .practice-power-square-values { display: grid; justify-items: center; text-align: center; gap: .2em; }
 .practice-power-equation { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .45em; }
 .practice-power-expression { font-weight: 700; }
-.practice-power-expression sup .picture-answer { min-width: 1.75em; min-height: 1.05em; padding-inline: .1em; }
+.power-template-exponent { align-self: flex-start; margin-inline-start: -.35em; }
+.power-template-line:has(.power-template-exponent) { align-items: flex-end; }
+.power-template-line .power-template-exponent .picture-answer,
+.practice-power-expression sup .picture-answer {
+  width: 4mm;
+  height: 4mm;
+  font-size: 10pt;
+  line-height: 1;
+  min-width: 0;
+  min-height: 0;
+  margin-inline-start: .15em;
+  padding: 0;
+  border: 1px solid var(--math-response-line, currentColor);
+}
 .practice-power-layers {
   display: grid;
   grid-template-columns: repeat(var(--cube-layers), minmax(0, 1fr));
@@ -607,25 +644,61 @@
 .practice-power-printed { justify-self: center; }
 .a5-half .practice-power-square .picture-tile-grid { --tile-side: 8px; }
 .a5-half .practice-power-layer { grid-template-columns: repeat(var(--cube-side), minmax(0, 13px)); }
-.number-crosswords { display: grid; gap: .75em; width: 100%; line-height: 1.25; }
-.number-crosswords h3, .number-crosswords h4 { margin: 0; }
-.number-crossword { break-inside: avoid; border: 1px solid #d7d7dc; border-radius: 10px; padding: .6em; }
-.number-crossword h4 { margin-bottom: .4em; }
-.number-crossword-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8em; align-items: center; }
-.number-crossword-clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .8em; font-size: .94em; }
-.number-crossword-clues dl { margin: .16em 0 0; }
+.number-crossword {
+  --crossword-side: 3.42em;
+  display: grid;
+  row-gap: 25px;
+  width: 100%;
+  line-height: 1.25;
+  --crossword-cell: #e0f3e5;
+}
+.number-crossword[data-crossword-color="roses"] { --crossword-cell: #f9e3eb; }
+.number-crossword[data-crossword-color="bleues"] { --crossword-cell: #e0effa; }
+.number-crossword[data-crossword-color="jaunes"] { --crossword-cell: #fbefcf; }
+.number-crossword-clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(.8em + 15px); font-size: .94em; }
+.number-crossword-clues > div {
+  border: 1px solid #d4d2da;
+  border-radius: 4px;
+  padding: .4em .85em;
+  break-inside: avoid;
+}
+.number-crossword-clues > div > strong { color: var(--theme-color, var(--purple)); }
+.number-crossword-clues dl { display: grid; row-gap: 10px; margin: .3em 0 0; }
 .number-crossword-clues dl > div { display: grid; grid-template-columns: 1.45em 1fr; gap: .2em; align-items: baseline; }
-.number-crossword-clues dt { font-weight: 700; }
+.number-crossword-clues dt, .number-crossword-table th { color: var(--theme-color, var(--purple)); font-weight: 700; }
 .number-crossword-clues dd { margin: 0; }
-.number-crossword-table { border-collapse: collapse; text-align: center; }
-.number-crossword-table th { width: 1.35em; height: 1.35em; font-weight: 700; }
-.number-crossword-table tbody td { border: 1px solid #343039; box-sizing: border-box; width: 2.2em; height: 2.2em; }
-.number-crossword-table [data-blocked] { background: #c5c5c9; print-color-adjust: exact; }
+.number-crossword-table { border-collapse: collapse; text-align: center; justify-self: center; }
+.number-crossword-table th { width: 1.62em; height: 1.62em; }
+.number-crossword-table tbody td {
+  border: 1px solid #bcb9c2;
+  box-sizing: border-box;
+  width: var(--crossword-side);
+  height: var(--crossword-side);
+  background: var(--crossword-cell);
+  print-color-adjust: exact;
+}
+.number-crossword-table [data-blocked] { background: #c5c5c9; }
 .number-crossword-table td strong, .power-template-explanation, .fraction-priority-working { color: var(--theme-color, var(--purple)); }
-.a5-half .number-crosswords { font-size: .85em; gap: .55em; }
-.a5-half .number-crossword { padding: .45em; }
-.a5-half .number-crossword-content, .a5-half .number-crossword-clues { column-gap: .45em; }
-.a5-half .number-crossword-table tbody td { width: 1.8em; height: 1.8em; }
+.a5-half .number-crossword { --crossword-side: 2.46em; font-size: .85em; }
+.a5-half .number-crossword-clues { gap: calc(.55em + 15px); }
+:is([data-exercise-type="puissances-effectuer-calculs"], [data-exercise-type="racines-operations"]) .exercise-grid > .exercise-item,
+:is([data-exercise-type="puissances-carres-images"], [data-exercise-type="racines-carrees-images"]) .exercise-grid > .exercise-item { padding-block: 0; }
+.power-development { display: grid; gap: 5px; }
+.power-development .draft-pad.with-grid { --grid-rows: 4; --grid-cols: 34; margin: 0; }
+.a5-half .power-development .draft-pad.with-grid { --grid-cols: 26; }
+.power-result { display: flex; gap: .5em; align-items: baseline; }
+.power-result > span, .power-simplify-answer {
+  flex: 1; min-height: 1.35em; border-bottom: 1px solid; color: var(--math-answer-color, var(--purple));
+}
+.power-simplify {
+  display: flex; align-items: baseline; line-height: 1.55; overflow-wrap: anywhere;
+}
+:is([data-exercise-type="puissances-simplifier"], [data-exercise-type="racines-extraire"]) .exercise-item > .item-number { flex-basis: 1.55em; }
+.power-simplify-expression { width: max-content; max-width: 65%; margin-inline-end: 15px; }
+.power-simplify-expression::after {
+  content: attr(data-column-sample); display: block; white-space: pre; height: 0; overflow: hidden; visibility: hidden;
+}
+.power-simplify-answer { margin-inline-start: .25em; text-align: center; max-width: 4.5em; }
 .power-template-question p { margin: 0; }
 .power-template-line { display: flex; column-gap: .35em; row-gap: .38em; flex-wrap: wrap; align-items: center; min-width: 0; }
 .power-template-line + .power-template-line { margin-top: .5em; }
@@ -656,3 +729,19 @@
 .algebra-square-example { display: flex; justify-content: center; align-items: center; gap: 1.5em; flex-wrap: wrap; }
 .algebra-step-examples { display: grid; gap: .4em; justify-items: center; text-align: center; }
 .algebra-step-examples > div { padding: .24em .65em; background: #f5f2fa; border-radius: .35em; font-weight: 600; }
+
+/* The left labels and optional coefficient box leave equal space for all values. */
+[data-exercise-type="proportion-tableaux"] .math-function-values {
+  table-layout: fixed;
+  margin-bottom: 0;
+  print-color-adjust: exact;
+}
+[data-exercise-type="proportion-tableaux"] .math-function-values tr:nth-child(1) { background: #e7f1fb; }
+[data-exercise-type="proportion-tableaux"] .math-function-values tr:nth-child(2) { background: #e5f3e8; }
+[data-exercise-type="proportion-tableaux"] .math-function-values :is(th, td) { padding: .35em; }
+[data-exercise-type="proportion-tableaux"] .math-function-values th { width: 12%; }
+[data-exercise-type="proportion-tableaux"] .math-function-values .proportion-factor-cell {
+  width: 20%;
+  background: #fff;
+  color: var(--math-answer-color, var(--purple));
+}

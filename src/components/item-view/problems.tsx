@@ -1,4 +1,5 @@
-import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
+import { DraftCorrection } from './draft-correction'
+import { renderMathInstruction, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
@@ -22,6 +23,7 @@ import {
   theoryTableColumns,
 } from './theory-marks'
 import { problemAid } from '@/math/problem-help'
+import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
 import { GroupedProblemActionSequence, GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
@@ -1014,7 +1016,7 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     item.labels?.some((l) => l.startsWith('frac-')) ||
     /[-−]?\d+\s*\/\s*[-−]?\d+/.test(prompt)
   const isRelatif = item.labels?.includes('relatif')
-  if (item.op && item.a != null && item.b != null && !isFracItem && !isRelatif) {
+  if (item.op && item.a != null && item.b != null && !isFracItem && (!isRelatif || item.missing === 'b')) {
     return <EquationRow item={item} mode={mode} />
   }
 
@@ -1034,9 +1036,11 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     )
   }
 
-  const common = /^(PGDC|PPMC)\s*(\(.+\))\s*=\s*$/u.exec(prompt)
+  const common = COMMON_NUMBER_EQUATION.exec(prompt)
   if (common) return <div className="common-number-equation">
-    <strong>{common[1]}</strong><span>{common[2]}</span><span>=</span>
+    <strong>{common[1]}</strong>
+    <span className="common-number-arguments">{renderWorksheetNumerals(common[2]!)}</span>
+    <span className="common-number-equals">=</span>
     <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : '\u00a0'}</span>
   </div>
 
@@ -1169,18 +1173,18 @@ function ProblemHelp({ item }: { item: MathItem }) {
   )
 }
 
-export function ProblemResponseFields({ item, show, draftGrid = true }: {
+export function ProblemResponseFields({ item, show, draftGrid = true, overlay = false }: {
   item: Pick<MathItem, 'calcAnswer' | 'responseAnswer' | 'answer' | 'shortProblem'>
   show: boolean
   draftGrid?: boolean
+  overlay?: boolean
 }) {
+  const calculation = show && item.calcAnswer ? <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong> : null
   return <>
       <div className="problem-field">
         <span className="field-label">Calcul</span>
         <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
-          {show && item.calcAnswer ? (
-            <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong>
-          ) : null}
+          {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
         </div>
       </div>
       <div className="problem-response-line">
@@ -1226,15 +1230,15 @@ export function ProblemBlock({
         {cards.map(({ label, lines }) => crateLabels
           ? <figure className="mental-crate" key={label}>
             <img src="/lib/images/maths/parcours/caisse.webp" alt="" />
-            <figcaption><strong>{label}</strong> · {lines[0]}</figcaption>
+            <figcaption><strong>{label}</strong> · {renderWorksheetNumerals(lines[0] ?? '')}</figcaption>
           </figure>
           : <div key={label} className="complex-problem-card">
             <strong>{label}</strong>
-            {lines.map((line, index) => <span key={index}>{line}</span>)}
+            {lines.map((line, index) => <span key={index}>{renderWorksheetNumerals(line)}</span>)}
           </div>)}
       </div>
       <p className="problem-prompt"><strong className="problem-question">{renderActivityPrompt(question)}</strong></p>
-      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} />
+      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} overlay />
     </div>
   }
   const originalPrompt = item.prompt ?? ''
@@ -1272,7 +1276,7 @@ export function ProblemBlock({
       {!grouped && showHelp && item.labels?.includes('sketch-change') ? (
         <MoneyChangeBoard parts={item.changeParts ?? []} mode={mode} />
       ) : null}
-      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} />
+      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} overlay={mathInstructions} />
     </div>
   )
 }
@@ -1350,18 +1354,20 @@ export function EquationBlock({
   item,
   mode,
   draftGrid = true,
+  number,
 }: {
   item: MathItem
   mode: PreviewMode
   draftGrid?: boolean
+  number?: ReactNode
 }) {
   const show = mode === 'answers'
   const unknowns = item.unknowns ?? ['x']
   const values = new Map<string, string>()
   const raw = item.responseAnswer ?? item.answer ?? ''
   for (const part of raw.split(';')) {
-    const m = part.trim().match(/^([a-z])\s*=\s*(.+)$/i)
-    if (m) values.set(m[1]!.toLowerCase(), m[2]!.trim())
+    const m = part.trim().match(/^(\p{L})\s*=\s*(.+)$/u)
+    if (m) values.set(m[1]!, m[2]!.trim())
   }
 
   const promptLines = (item.prompt ?? '').split('\n').filter(Boolean)
@@ -1369,7 +1375,8 @@ export function EquationBlock({
   const operations = item.operations ?? []
 
   return (
-    <div className="equation-block">
+    <div className={`equation-block${number ? ' has-expression-number' : ''}${item.equationIsolate ? ' is-isolation' : ''}`}>
+      {number}
       {item.systemBrace && promptLines.length >= 2 ? (
         <div className="equation-system" aria-label="Système d’équations">
           <div className="equation-system-labels">
@@ -1400,7 +1407,8 @@ export function EquationBlock({
           </div>
         </div>
       ) : (
-        <div className="equation-prompt" aria-label="Équation">
+        <div className="equation-prompt" aria-label={item.equationIsolate ? 'Formule' : 'Équation'}>
+          {item.equationIsolate && <p className="equation-isolate-instruction">Isolez {unknowns[0]}.</p>}
           {promptLines.map((line, i) => {
             const tokens = tokenizeAlgebra(line)
             const hasFrac = tokens.some(tokenIsFrac)
@@ -1421,25 +1429,22 @@ export function EquationBlock({
         </div>
       )}
       {item.equationPositiveOnly && <p className="equation-positive-only">Cherchez la solution positive.</p>}
-      <div className="problem-field">
-        <span className="field-label">{show ? 'Correction' : 'Développement'}</span>
-        <div
-          className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}${show ? ' has-correction' : ''}`}
-          aria-label="Zone de développement"
-        >
-          {show && development.length > 0 ? (
-            <EquationCorrectionLines lines={development} operations={operations} />
-          ) : null}
-        </div>
+      <div
+        className={`draft-pad${item.equationIsolate ? ' draft-pad-short' : ''} ${draftGrid ? 'with-grid' : 'plain'}`}
+        aria-label="Zone de développement"
+      >
+        {show && development.length > 0 ? (
+          <DraftCorrection><EquationCorrectionLines lines={development} operations={operations} /></DraftCorrection>
+        ) : null}
       </div>
       <div className="equation-answer-lines">
         {unknowns.map((u) => (
           <div className="equation-answer-line" key={u}>
-            <span className="response-label">{u} =</span>
+            <span className="response-label"><span className="alg-letter">{u}</span> =</span>
             {show ? (
-              <strong className="filled-answer response-value">{values.get(u) ?? '\u00a0'}</strong>
+              <strong className="filled-answer response-value">{renderMathText(values.get(u) ?? '\u00a0')}</strong>
             ) : (
-              <span className="answer-line-field">{'\u00a0'}</span>
+              <span className="answer-line-field" />
             )}
           </div>
         ))}

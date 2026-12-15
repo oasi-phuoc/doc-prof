@@ -135,6 +135,10 @@ export const MATH_GLOSSARY_TOPICS = {
   racines: [
     ["racine", "Racine carrée", "Nombre positif ou nul dont le carré donne la valeur demandée. Par exemple √16 = 4.", "Le côté du carré de seize cases mesure quatre unités."],
     ["racine-cubique", "Racine cubique", "Nombre dont le cube donne la valeur demandée. Par exemple ∛27 = 3.", "Trois couches de neuf cubes permettent de construire un cube d’arête 3."],
+    ["radicande", "Radicande", "Nombre ou expression sous le radical. Dans √25, le radicande est 25.", "Dans √(8 + 1), le radicande vaut 9."],
+    ["indice-racine", "Indice d’une racine", "Nombre indiquant la puissance inverse. Pour √, l’indice 2 est implicite. Le signe ∛ indique l’indice 3.", "∜16 = 2, car 2⁴ = 16."],
+    ["carre-parfait", "Carré parfait", "Carré d’un entier. Par exemple, 36 est un carré parfait parce que 6² = 36.", "Deux carrés parfaits consécutifs permettent d’encadrer une racine carrée."],
+    ["racines-semblables", "Racines semblables", "Racines de même indice et de même radicande après simplification.", "Dans 2√3 + 5√3, les coefficients s’additionnent pour donner 7√3."],
   ],
   expressions: [
     ["expression", "Expression algébrique", "Calcul écrit avec des nombres, des lettres et des opérations.", "3x + 4 représente trois groupes de x objets et quatre objets en plus."],

@@ -2,11 +2,13 @@ import { useId } from 'react'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 import { renderMathInstruction } from '@/components/sheet-copy'
 import { isometryDrawing, projectGridPoint, type FigurePath, type GridPanel, type IsometryPractice } from '@/math/isometry'
+import './isometry.css'
 
 const accent = 'var(--purple)'
 const cell = 18
 const corners = ({ columns, rows }: GridPanel) => [[0, 0], [columns, 0], [columns, rows], [0, rows]] as const
 const diagramStyle = { display: 'block', width: '100%', height: 'auto', maxHeight: '94mm', marginInline: 'auto', objectFit: 'contain' } as const
+const copyDiagramStyle = { ...diagramStyle, maxHeight: 'var(--isometry-copy-height, 160mm)' }
 const pathD = (paths: readonly (readonly (readonly [number, number])[])[]) => paths.map(points =>
   `M${points.map(point => point.join(' ')).join('L')}`).join('')
 
@@ -72,14 +74,14 @@ export function IsometryBlock({ practice, showAnswer }: { practice: IsometryPrac
   const width = Math.max(...outline.map(point => point[0])) - x + .5
   const height = Math.max(...outline.map(point => point[1])) - y + (axes ? 1.1 : .5)
   return (
-    <div style={{ width: '100%' }}>
+    <div style={{ width: '100%' }} className={practice.operation === 'copy' ? 'isometry-copy' : undefined}>
       {practice.operation === 'rotate' && <div className="exercise-prompt">
         {renderMathInstruction(practice.reverse ? 'Tournez dans le sens inverse des aiguilles d’une montre.'
           : 'Tournez dans le sens des aiguilles d’une montre.')}
       </div>}
       <RasterDiagram
         viewBox={[x, y, width, height].map(value => value * cell).join(' ')}
-        style={diagramStyle} role="img" aria-label={`${label} sur quadrillage`}>
+        style={practice.operation === 'copy' ? copyDiagramStyle : diagramStyle} role="img" aria-label={`${label} sur quadrillage`}>
         <g transform={`scale(${cell})`}>
           {panels.map((panel, index) => <Grid panel={panel} dots={dots} axes={axes} key={index} />)}
           {axis && <path d={pathD([axis])} fill="none" stroke={accent} strokeWidth=".105" strokeDasharray=".36 .22" />}

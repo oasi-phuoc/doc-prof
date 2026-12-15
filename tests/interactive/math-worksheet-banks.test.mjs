@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 
 const server = await createServer({
   cacheDir: '/tmp/clairfle-math-worksheet-banks',
-  server: { middlewareMode: true, hmr: false, ws: false },
+  server: { watch: null, middlewareMode: true, hmr: false, ws: false },
   appType: 'custom',
 })
 
@@ -19,6 +19,7 @@ try {
   const { AlgebraEvaluationTable } = await server.ssrLoadModule('/src/components/item-view/algebra.tsx')
   const { EquationBlock } = await server.ssrLoadModule('/src/components/item-view/problems.tsx')
   const { hasRenewedNumbers, renewedWorksheetSeed } = await server.ssrLoadModule('/src/math/worksheet-renewal.ts')
+  const { linearEquationTemplates } = await server.ssrLoadModule('/src/math/linear-equation-bank.ts')
 
   function draw(id, numeracyVariant, seed, count = 3) {
     const { topic } = exerciseTypeById[id]
@@ -32,6 +33,32 @@ try {
     assert(!typesForTopic('puissances').some(({ id }) => ['puissances-racine', 'puissances-encadrer-racine'].includes(id)))
     assert(!typesForTopic('equations').some(({ id }) => id === 'equations-systeme-add'))
     assert.deepEqual(Object.keys(NUMERACY_VARIANTS['equations-systeme']), ['substitution', 'combinaison', 'choix'])
+  })
+
+  await test('equation banks vary algebraic structure independently of the numbers', () => {
+    const equations = typesForTopic('equations').map(({ id }) => id)
+    assert(!equations.includes('math-theorie-equations-addition-membres'))
+    assert(!equations.includes('equations-graphiques'))
+    assert(exerciseTypeById['equations-graphiques'])
+    const simple = ['classique', 'variees'].flatMap(variant => linearEquationTemplates('equations-simple', variant))
+    assert(new Set(simple.map(template => template.join('='))).size >= 100)
+    for (const [type, variants] of [
+      ['equations-deux-cotes', ['classique', 'parentheses', 'revisions']],
+      ['equations-fractions', ['classique', 'denoms', 'revisions']],
+      ['equations-systeme', ['substitution', 'combinaison', 'choix']],
+    ]) for (const variant of variants) {
+      const drawn = new Set()
+      for (let seed = 1; seed <= 30; seed++) {
+        const items = draw(type, variant, seed * 7919, 12)
+        assert.equal(items.length, 12)
+        for (const { prompt, answer } of items) {
+          assert(answer, `${type}: ${variant}`)
+          assert(!/NaN|Infinity/.test(prompt))
+          drawn.add(prompt.replace(/[−-]?\d+(?:,\d+)?/g, '#'))
+        }
+      }
+      assert(drawn.size >= 100, `${type}: ${variant} (${drawn.size})`)
+    }
   })
 
   await test('worksheet variants generate corrected, reproducible items and renew the numerical draw', () => {
@@ -59,18 +86,33 @@ try {
   })
 
   await test('priority corrections evaluate to the requested targets across refreshed draws', () => {
+    // Les cibles peuvent être des fractions signées, y compris après une division.
+    function checkCalculation(expression, target) {
+      const number = /^([−-]?\d+(?:,\d+)?)(?:\/(\d+))?$/.exec(target.trim())
+      assert(number, target)
+      const expected = Number(number[1].replace('−', '-').replace(',', '.')) / Number(number[2] ?? 1)
+      const normalized = expression.replace(/\[|\{/g, '(').replace(/\]|\}/g, ')')
+        .replace(/\)([²³])/g, (_, power) => power === '²' ? ')**2' : ')**3')
+      const actual = evalPrioriteExpression(normalized)
+      assert(Number.isFinite(expected), target)
+      assert(Math.abs(actual - expected) < 1e-8, `${expression} → ${target} (valeur calculée : ${actual})`)
+    }
+
     for (let seed = 100; seed < 145; seed++) {
-      for (const { prompt, answer } of draw('puissances-priorite', undefined, seed, 8)) {
-        const expected = evalPrioriteExpression(prompt.replace(/\s*=\s*$/, ''))
-        const [top, bottom] = answer.replace('−', '-').replace(',', '.').split('/').map(Number)
-        const actual = bottom ? top / bottom : top
-        assert(Math.abs(expected - actual) <= .001, prompt)
+      for (const variant of ['parentheses', 'crochets', 'accolades']) {
+        for (const { prompt, answer } of draw('puissances-priorite', variant, seed, 8)) {
+          checkCalculation(prompt.replace(/\s*=\s*$/, ''), answer)
+        }
+        for (const { prompt, answer } of draw('priorites-placer-parentheses', variant, seed, 8)) {
+          const [expression, target] = answer.split(' = ')
+          assert.equal(target, prompt.split(' = ')[1], prompt)
+          checkCalculation(expression, target)
+        }
       }
-      for (const type of ['priorites-placer-parentheses', 'priorites-placer-signes', 'priorites-egalite', 'priorites-nombre-cible']) {
+      for (const type of ['priorites-placer-signes', 'priorites-egalite', 'priorites-nombre-cible']) {
         for (const { prompt, answer } of draw(type, undefined, seed, 8)) {
-          const [expr, result] = answer.includes('=') ? answer.split('=') : [answer, prompt.split('=').at(-1)]
-          const value = evalPrioriteExpression(expr.replace(/\(([^()]*)\)²/g, '(($1) × ($1))'))
-          assert.equal(value, Number(result), `${prompt} → ${answer}`)
+          const [expression, target = prompt.split('=').at(-1)] = answer.split('=')
+          checkCalculation(expression, target)
         }
       }
     }

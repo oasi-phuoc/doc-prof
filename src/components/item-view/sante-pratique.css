@@ -13,7 +13,7 @@
 .layout-sante-practice .item-content { min-width: 0; width: 100%; }
 .layout-sante-practice p { margin: 0 0 4px; }
 .sante-match { display: grid; row-gap: var(--question-gap, 0px); }
-.sante-match.has-images { row-gap: var(--question-gap, 25px); }
+.sante-match.has-images { row-gap: calc(var(--question-gap, 25px) + var(--worksheet-question-padding, 0px)); }
 .sante-match-row { display: grid; grid-template-columns: 37% 1fr 1fr 42%; gap: 6px; align-items: center; }
 .sante-match.has-images .sante-match-row { grid-template-columns: max-content 1fr 1fr 42%; }
 .sante-match-left, .sante-match-right { display: flex; align-items: center; gap: 8px; min-height: 33px; }
@@ -40,7 +40,7 @@
   print-color-adjust: exact; -webkit-print-color-adjust: exact;
 }
 .sante-classification-table td {
-  height: 22px; padding-block: calc(3px + var(--question-gap, 25px) / 2); vertical-align: middle;
+  height: 22px; padding-block: calc(3px + (var(--question-gap, 25px) + var(--worksheet-question-padding, 0px)) / 2); vertical-align: middle;
 }
 .sante-number-table { table-layout: auto; }
 .sante-number-table :is(td, th):first-child { width: 1%; white-space: nowrap; }
@@ -50,7 +50,7 @@
 .sante-reading-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .sante-reading-table td { padding: 4px 8px; vertical-align: middle; }
 .sante-reading-table td:first-child { width: 33%; }
-.sante-reading-table tr + tr td { padding-top: calc(4px + var(--question-gap, 0px)); }
+.sante-reading-table tr + tr td { padding-top: calc(4px + var(--question-gap, 0px) + var(--worksheet-question-padding, 0px)); }
 .sante-reading-table .sante-gaps { line-height: 1.6; }
 .sante-reading-scene { display: flex; gap: 6px; align-items: center; }
 .sante-reading-scene img { width: min(145px, calc(100% - 24px)); aspect-ratio: 4 / 3; object-fit: contain; }
@@ -68,7 +68,7 @@
 .sante-anatomy-index { width: 2em; }
 .sante-anatomy-answers :is(td, th) { padding: 2px 3px; vertical-align: middle; }
 .sante-anatomy-answers th { text-align: left; }
-.sante-anatomy-answers tr + tr :is(th, td) { padding-top: calc(2px + var(--question-gap, 25px)); }
+.sante-anatomy-answers tr + tr :is(th, td) { padding-top: calc(2px + var(--question-gap, 25px) + var(--worksheet-question-padding, 0px)); }
 .sante-anatomy-answers .answer-line-field { display: block; width: 100%; }
 .sante-gaps p { line-height: 1.65; }
 .sante-gaps .sante-reading-text { line-height: max(1.2em, var(--question-gap, 25px)); }
@@ -125,8 +125,8 @@
 .sante-pain-listening .sante-choice .oral-qcm-box { margin-top: 4px; }
 .sante-listening-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .sante-listening-choice img { display: block; width: 100%; max-width: 98px; height: 62px; object-fit: contain; }
-.sante-listening-tables { display: grid; gap: var(--question-gap, 25px); }
-.exercise-grid:not(.has-question-gap):has(.sante-listening-tables) { row-gap: 25px; }
+.sante-listening-tables { display: grid; gap: calc(var(--question-gap, 25px) + var(--worksheet-question-padding, 0px)); }
+.exercise-grid:not(.has-question-gap):has(.sante-listening-tables) { --exercise-default-row-gap: 25px; }
 .exercise-item.layout-tcf:has(.sante-listening-tables) { padding-block: 0; }
 .sante-listening-question .sante-listening-number-col { width: 2.1em; }
 .sante-listening-question .sante-listening-qr-col { width: 14mm; }
@@ -141,7 +141,7 @@
 .sante-listening-player { width: min(240px, 100%); height: 27px; }
 .sante-listening-tables .sante-listening-player { justify-self: start; }
 .a5-half .sante-listening-choice img { height: 48px; }
-.exercise-grid:not(.has-question-gap):has(.is-short-listening) { row-gap: 6px; }
+.exercise-grid:not(.has-question-gap):has(.is-short-listening) { --exercise-default-row-gap: 6px; }
 .exercise-item.layout-tcf:has(.is-short-listening) { padding-block: 0; }
 .is-short-listening {
   --tcf-audio-frame-gap: 0px;
@@ -167,7 +167,7 @@
   &.is-fill .tcf-lignes { gap: 0; padding-bottom: 4px; }
 }
 .a5-half .exercise-item.layout-sante-practice { padding-block: 3px; }
-.a5-half .exercise-grid:has(.layout-sante-practice) { row-gap: 6px; }
+.a5-half .exercise-grid:has(.layout-sante-practice) { --exercise-default-row-gap: 6px; }
 .a5-half .layout-sante-practice .item-content { font-size: calc(11pt * var(--app-font-scale, 1)); line-height: 1.3; }
 .a5-half :is(.sante-match-left, .sante-match-right) { min-height: 25px; }
 .a5-half .sante-match-left img { height: 34px; width: 72px; }
@@ -185,7 +185,7 @@
 .a5-half .sante-line-image { grid-template-columns: 64px minmax(0, 1fr); }
 .a5-half .sante-line-image img { height: 58px; }
 .a5-half .sante-draw { --sante-draw-height: max(58px, calc(92px - var(--question-gap, 0px) * 1.2)); }
-[data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) { row-gap: 0; }
+[data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) { --exercise-default-row-gap: 0px; }
 [data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) .layout-sante-practice {
   padding-block: max(0px, calc(var(--ex-pad-y, 8px) - 2.5px));
 }

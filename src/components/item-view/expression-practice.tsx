@@ -1,3 +1,4 @@
+import { AlgebraResponseBelow, AlgebraToken, tokenizeAlgebra } from './algebra'
 import type { ExpressionPractice, TileGroup } from '@/math/expression-practice'
 import type { PreviewMode } from '@/math/types'
 
@@ -31,7 +32,7 @@ export function CalculationProgram({ factor, change, input, additionFirst, outpu
   )
 }
 
-export function ExpressionIllustration({ practice, mode }: { practice: ExpressionPractice; mode: PreviewMode }) {
+export function ExpressionIllustration({ practice, mode, answer }: { practice: ExpressionPractice; mode: PreviewMode; answer?: string }) {
   switch (practice.kind) {
     case 'bags':
       return (
@@ -59,14 +60,21 @@ export function ExpressionIllustration({ practice, mode }: { practice: Expressio
     case 'rectangle': {
       const { width, height, double } = practice
       const show = mode === 'answers'
+      const expression = `(x + ${width}) × ${double ? `(x + ${height})` : height}`
       return (
-        <table className="math-expression-area" aria-label="Rectangle partagé. Le haut et la gauche indiquent les longueurs des côtés.">
-          <thead><tr><td /><th scope="col">x</th><th scope="col">{width}</th></tr></thead>
-          <tbody>
-            {double && <tr><th scope="row">x</th><td>{show ? 'x²' : ''}</td><td>{show ? `${width === 1 ? '' : width}x` : ''}</td></tr>}
-            <tr><th scope="row">{height}</th><td>{show ? `${height === 1 ? '' : height}x` : ''}</td><td>{show ? width * height : ''}</td></tr>
-          </tbody>
-        </table>
+        <div className="math-expression-rectangle">
+          {answer !== undefined && <div className="priority-expression" aria-label="Expression à développer">
+            {tokenizeAlgebra(expression).map((token, index) => <AlgebraToken key={index} token={token} />)}
+          </div>}
+          <table className="math-expression-area" aria-label="Rectangle partagé. Le haut et la gauche indiquent les longueurs des côtés.">
+            <thead><tr><td /><th scope="col">x</th><th scope="col">{width}</th></tr></thead>
+            <tbody>
+              {double && <tr><th scope="row">x</th><td>{show ? 'x²' : ''}</td><td>{show ? `${width === 1 ? '' : width}x` : ''}</td></tr>}
+              <tr><th scope="row">{height}</th><td>{show ? `${height === 1 ? '' : height}x` : ''}</td><td>{show ? width * height : ''}</td></tr>
+            </tbody>
+          </table>
+          {answer !== undefined && <AlgebraResponseBelow answer={answer} mode={mode} />}
+        </div>
       )
     }
     default:

@@ -5,18 +5,23 @@ import type { ExerciseType } from './types'
 export const NUMBER_CROSSWORDS_TOPIC = 'nombres-croises'
 export const NUMBER_CROSSWORDS = 'nombres-croises-series'
 export const NUMBER_CROSSWORDS_COUNT = 50
-export const numberCrosswordVariants = Object.fromEntries(Array.from({ length: NUMBER_CROSSWORDS_COUNT }, (_, index) => [String(index + 1), `Série ${index + 1}`]))
+export const NUMBER_CROSSWORD_COLORS = ['vertes', 'roses', 'bleues', 'jaunes'] as const
+type CrosswordColor = typeof NUMBER_CROSSWORD_COLORS[number]
+
+export function numberCrosswordInstruction(color: CrosswordColor = NUMBER_CROSSWORD_COLORS[0]): string {
+  return `Lisez les indices. Inscrivez un seul chiffre dans chacune des cases ${color}. Les cases grises séparent les nombres.`
+}
 export const numberCrosswordExercise: ExerciseType = {
-  id: NUMBER_CROSSWORDS, topic: NUMBER_CROSSWORDS_TOPIC, label: 'Compléter deux grilles',
-  instruction: 'Lisez les indices. Écrivez un chiffre par case blanche. Une case grise sépare deux nombres.',
-  description: 'Deux grilles de nombres croisés dans chaque série. Cherchez les nombres à l’aide des indices.',
+  id: NUMBER_CROSSWORDS, topic: NUMBER_CROSSWORDS_TOPIC, label: 'Compléter une grille',
+  instruction: numberCrosswordInstruction(),
+  description: 'Compléter une grille de nombres croisés à l’aide des indices.',
   visual: 'texte', preferredCount: 1, maxCount: 1, preferredColumns: 1, supportsNumberRange: false,
 }
 
 type Entry = { label: string; cells: number[] }
 type Clue = { text: string; candidates: string[] }
 export type NumberCrossword = { cells: (number | null)[]; horizontal: { label: string; text: string }[]; vertical: { label: string; text: string }[] }
-export type NumberCrosswordSeries = { number: number; grids: NumberCrossword[] }
+export type NumberCrosswordSeries = { number: number; grids: NumberCrossword[]; color?: CrosswordColor }
 
 // Les grilles sont regroupées par deux, comme dans les quatre fiches de référence.
 const masks = [
@@ -148,6 +153,11 @@ export function numberCrosswordSeries(number: number): NumberCrosswordSeries {
   const seed = Math.max(1, Math.min(NUMBER_CROSSWORDS_COUNT, Math.trunc(number) || 1))
   const rng = createRng(0x41329 + seed * 62591)
   return { number: seed, grids: masks[(seed - 1) % masks.length].map(mask => generateGrid(mask, rng)) }
+}
+
+export function drawNumberCrossword(rng: Rng): NumberCrosswordSeries {
+  const series = numberCrosswordSeries(int(rng, 1, NUMBER_CROSSWORDS_COUNT))
+  return { ...series, grids: [pick(rng, series.grids)], color: pick(rng, NUMBER_CROSSWORD_COLORS) }
 }
 
 export function numberCrosswordAnswers(series: NumberCrosswordSeries): string {

@@ -33,11 +33,11 @@ import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_
 import { OBJECT_SHAPES, SHAPE_ASSEMBLY, SHAPE_VOCABULARY_PRACTICE } from './visual-shapes'
 import { PYTHAGORAS_CHECK, PYTHAGORAS_CONTEXT, PYTHAGORAS_EQUATION, PYTHAGORAS_GRID, PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_IDENTIFY, PYTHAGORAS_LEG, PYTHAGORAS_SQUARES, PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
-import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
+import { POWER_MISSING, POWER_NOTATION, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOTS_TOPIC } from './power-practice'
 import { POWER_CALCULATE, POWER_CHAINS, POWER_COMPARE, POWER_OPERATIONS, POWER_PROBLEMS, POWER_SIMPLIFY } from './power-templates'
 import { NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
 import { FRACTION_PRIORITIES } from './fraction-priorities'
-import { ROOT_CALCULATE, ROOT_COMBINE, ROOT_COMPLETE, ROOT_ESTIMATE, ROOT_OPERATIONS, ROOT_SIGNED, ROOT_SIMPLIFY } from './root-practice'
+import { ROOT_CALCULATE, ROOT_CALCULATE_COMPLETE, ROOT_COMPARE, ROOT_COMPLETE, ROOT_NOTATION, ROOT_OPERATIONS, ROOT_SIMPLIFY } from './root-practice'
 import { priorityPracticeTypes } from './priority-practice'
 
 type TheoryUnitPlan = {
@@ -167,21 +167,21 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'La remise ou la hausse est une partie du prix de départ.', 'Je soustrais la remise ou j’ajoute la hausse au montant de départ.'),
   ],
   relatifs: [
-    unit('lire', ['relatifs'], ['relatifs-droite', 'relatifs-temperature', 'relatifs-comparer', 'relatifs-oppose'],
+    unit('lire', ['relatifs'], ['relatifs-droite', 'relatifs-temperature', 'relatifs-comparer'],
       'Sur la droite, (−3) est à gauche de (−1).', 'Un nombre placé à gauche d’un autre est plus petit.'),
     unit('addition', ['relatifs-addition-theorie'], ['relatifs-deplacements', 'relatifs-addition'],
       'Je regarde le signe du nombre que j’ajoute.', 'Ajouter un nombre positif me fait avancer à droite. Ajouter un nombre négatif me fait avancer à gauche.'),
-    unit('soustraction', ['relatifs-soustraction-theorie'], ['relatifs-soustraction', 'relatifs-variation-temperature', 'relatifs-terme-manquant', 'relatifs-add'],
+    unit('soustraction', ['relatifs-soustraction-theorie'], ['relatifs-soustraction-droite', 'relatifs-soustraction', 'relatifs-variation-temperature', 'relatifs-terme-manquant', 'relatifs-add'],
       'Soustraire (−2) revient à ajouter (+2).', 'Je transforme la soustraction en addition. Je garde le premier nombre et je prends l’opposé du deuxième.'),
-    unit('produits-quotients', ['relatifs-signes-theorie'], ['relatifs-mul'],
+    unit('produits-quotients', ['relatifs-signes-theorie'], ['relatifs-mul', 'relatifs-facteur-diviseur-manquant'],
       'Les règles des signes du produit s’appliquent aussi au quotient de deux nombres non nuls.', 'Deux signes identiques donnent un résultat positif. Deux signes différents donnent un résultat négatif.'),
   ],
   [NUMBER_CROSSWORDS_TOPIC]: [
-    unit('lire', ['nombres-croises'], [NUMBER_CROSSWORDS], 'Écrivez un seul chiffre dans chaque case blanche.',
-      'Le chiffre dans une case blanche doit convenir à la ligne et à la colonne.'),
+    unit('lire', ['nombres-croises'], [NUMBER_CROSSWORDS], 'Écrivez un seul chiffre dans chaque case à remplir.',
+      'Le chiffre inscrit dans une case doit convenir à la ligne et à la colonne.'),
   ],
   puissances: [
-    unit('carres-racines', ['puissances', 'puissances-signes-theorie'], [POWER_CALCULATE, POWER_SQUARES, POWER_CUBES, POWER_NOTATION, 'puissances-calcul', POWER_MISSING],
+    unit('carres-racines', ['puissances', 'puissances-signes-theorie'], [POWER_SQUARES, POWER_NOTATION, 'puissances-calcul', POWER_MISSING],
       '3² signifie 3 × 3.', 'La base est le nombre qui se répète. L’exposant indique combien de fois il apparaît comme facteur.'),
     unit('dix', ['puissances-dix-theorie'], ['puissances-10'],
       '10³ contient trois facteurs 10.', 'Une puissance de 10 à exposant entier positif s’écrit 1 suivi du nombre de zéros indiqué.'),
@@ -189,22 +189,25 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Chaque résultat devient le nombre de départ de l’étape suivante.'),
     unit('comparaison', ['puissances-comparer-theorie'], [POWER_COMPARE], 'Repérez les parenthèses autour d’une base négative.',
       'Pour comparer des puissances, je peux d’abord calculer leurs valeurs.'),
-    unit('calculs', ['puissances-calculs-theorie'], [POWER_OPERATIONS], 'Calculez les puissances avant les produits et les sommes.',
+    unit('calculs', ['puissances-calculs-theorie'], [POWER_CALCULATE, POWER_OPERATIONS], 'Calculez les puissances avant les produits et les sommes.',
       'Les parenthèses indiquent le calcul à faire en premier.'),
     unit('situations', ['puissances-situations-theorie'], [POWER_PROBLEMS], 'Repérez combien de fois la même quantité est utilisée comme facteur.',
       'Je relie chaque niveau de rangement à un facteur et je donne le résultat avec son unité.'),
     unit('simplifier', ['puissances-simplifier-theorie'], [POWER_SIMPLIFY], 'Additionnez les exposants d’un produit seulement si les bases sont identiques.',
       'Pour une puissance de puissance, je multiplie les exposants.'),
     unit('priorites', ['puissances-priorites-theorie'], [PRIORITIES_EXERCISE, ...priorityPracticeTypes.map(({ id }) => id)],
-      'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les parenthèses, puis les puissances, les produits et quotients, et enfin les sommes et différences.', PRIORITIES_TOPIC),
+      'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les groupes de l’intérieur vers l’extérieur, puis les puissances, les produits et quotients, et enfin les sommes et différences.', PRIORITIES_TOPIC),
   ],
   [ROOTS_TOPIC]: [
-    unit('carrees', ['racines'], [ROOT_SQUARES, ROOT_CALCULATE, ROOT_COMPLETE, ROOT_SIGNED, ROOT_COMBINE, ROOT_SIMPLIFY, ROOT_OPERATIONS], 'La racine carrée donne un nombre positif ou nul.',
-      'Je retrouve le côté du carré quand je connais son aire.'),
-    unit('encadrer', ['racines-encadrer-theorie'], [POWER_ROOT_BOUNDS, ROOT_ESTIMATE], 'Choisissez deux carrés parfaits qui se suivent.',
-      'Si 4² < 20 < 5², alors 4 < √20 < 5.'),
-    unit('cubiques', ['racines-cubiques-theorie'], [ROOT_CUBES], 'Une racine cubique peut être négative.',
-      'Je cherche le nombre dont le cube donne le nombre sous la racine.'),
+    unit('carrees', ['racines', 'racines-cubiques-theorie'], [ROOT_SQUARES, ROOT_NOTATION, ROOT_CALCULATE, ROOT_COMPLETE],
+      'La racine carrée est positive ou nulle. Une racine d’indice impair peut être négative.',
+      'Je cherche le nombre dont la puissance indiquée donne le radicande.'),
+    unit('encadrer', ['racines-encadrer-theorie'], [ROOT_COMPARE], 'À indice égal, plus le radicande est grand, plus la racine est grande.',
+      'Je calcule, je compare les radicandes ou j’encadre chaque racine entre des nombres connus.'),
+    unit('calculs', ['racines-calculs-theorie'], [ROOT_CALCULATE_COMPLETE, ROOT_OPERATIONS], 'Calculez d’abord le nombre sous le radical.',
+      'Je calcule les racines, puis les produits et les quotients, puis les sommes et les différences.'),
+    unit('simplifier', ['racines-simplifier-theorie'], [ROOT_SIMPLIFY], 'On peut regrouper des racines carrées dans un produit, mais pas dans une somme.',
+      'J’extrais les facteurs carrés avant d’additionner les racines semblables.'),
   ],
   [OPERATION_PROPERTIES_TOPIC]: [
     unit('commutativite', ['proprietes-commutativite'], [PROPERTY_ARRAYS],
@@ -225,21 +228,23 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   expressions: [
     unit('lire-et-ecrire', ['expressions-ecriture-theorie'], ['expressions-lire-dessin', 'expressions-traduire', 'expressions-coefficients', 'expressions-situations'],
       'Dans 3x, le signe de multiplication est sous-entendu.', 'Une lettre représente un nombre. Les parenthèses indiquent les calculs à faire en premier.'),
-    unit('substitution', ['expressions', 'expressions-plusieurs-lettres'], ['expressions-programme', 'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var', 'expressions-tableaux'],
-      'Écris un nombre négatif entre parenthèses quand il remplace une lettre dans un produit.', 'Je remplace chaque lettre par sa valeur puis je respecte les priorités.'),
+    unit('substitution', ['expressions', 'expressions-plusieurs-lettres'], ['expressions-tableaux', 'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var'],
+      'Écris un nombre négatif entre parenthèses quand il remplace une lettre dans un produit.', 'Je remplace chaque lettre par sa valeur, puis je calcule les puissances avant les produits et les sommes.'),
     unit('puissances', ['expressions-puissances-theorie'], ['expressions-evaluer-avances'],
-      'Pour x = −3, x² se calcule en écrivant (−3)².', 'Je remplace les lettres, puis je calcule les parenthèses, les puissances et les racines avant les produits et les sommes.'),
+      'Pour x = −3, x² se calcule en écrivant (−3)².', 'Je remplace les lettres, puis je calcule les parenthèses et les puissances avant les produits et les sommes.'),
     unit('produits', ['expressions-produits-theorie'], ['expressions-produits'],
       'x × x donne x².', 'Dans un produit, je multiplie les nombres puis les lettres.'),
-    unit('reduire', ['expressions-reduction-theorie'], ['expressions-tuiles', 'expressions-reduire'],
-      '3x et 2x² sont des termes différents.', 'Je réunis les termes qui ont la même partie avec des lettres.'),
-    unit('developper', ['expressions-developpement-theorie'], ['expressions-distribuer'],
-      'Le facteur devant les parenthèses multiplie chaque terme à l’intérieur.', 'Je passe d’un produit à une somme en distribuant le facteur.'),
+    unit('reduire', ['expressions-reduction-theorie'], ['expressions-reduire'],
+      '3x et 2x² sont des termes différents.', 'Je simplifie d’abord les calculs, puis je réunis les termes semblables.'),
+    unit('developper', ['expressions-developpement-theorie', 'expressions-double-distributivite-theorie'],
+      ['expressions-distribuer', 'expressions-rectangle', 'expressions-double-distribuer'],
+      'Je multiplie chaque terme d’un facteur par chaque terme de l’autre.',
+      'Je distribue un facteur ou deux parenthèses, puis je réunis les termes semblables.'),
     unit('double-distributivite', ['expressions-double-distributivite-theorie'], ['expressions-rectangle', 'expressions-double-distribuer'],
       'Deux termes dans chaque parenthèse donnent quatre produits.', 'Je multiplie chaque terme de la première parenthèse par chaque terme de la seconde.'),
     unit('factoriser', ['expressions-factorisation-theorie'], ['expressions-factoriser', 'expressions-factoriser-litteral'],
       'Vérifie que le facteur choisi divise tous les termes.', 'Je fais apparaître le facteur commun devant les parenthèses.'),
-    unit('identites', ['expressions-identites-theorie'], ['expressions-identites', 'expressions-developper'],
+    unit('identites', ['expressions-identites-theorie'], ['expressions-identites'],
       'Dans le carré d’une somme, le terme 2ab vient de deux produits identiques.', 'Je peux vérifier une identité avec la double distributivité.'),
     unit('equivalence', ['expressions-equivalence-theorie'], ['expressions-equivalentes'],
       'Le même résultat pour x = 0 peut être une coïncidence.', 'Je réduis les deux expressions pour vérifier leur égalité. Une seule valeur qui donne des résultats différents suffit pour les distinguer.'),

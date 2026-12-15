@@ -1,15 +1,17 @@
+import { ROOT_CALCULATE_COMPLETE, ROOT_OPERATIONS, ROOT_SIMPLIFY } from '@/math/root-practice'
 import { FractionAnswerBlank, FractionStack, FractionView, renderMathText } from '@/components/math/FractionView'
 import { fmt } from '@/math/column-arith'
-import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt } from '@/components/sheet-copy'
+import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageDiscount, type PercentagePractice } from '@/math/percentage-practice'
+import { PERCENTAGE_FRUITS, PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageCollectionDetails, percentageDiscount, percentageProductIndex, type PercentagePractice } from '@/math/percentage-practice'
 import redApple from '@/math/media/theory/elements/pomme.png'
 import greenApple from '@/math/media/theory/elements/pomme-verte.png'
 import { VisualShapesView } from './visual-shapes'
 import { PythagorasView } from './pythagoras'
 import { OperationPropertiesView } from './operation-properties'
 import { powerNotation, powerProduct, type PowerPractice } from '@/math/power-practice'
+import { POWER_CALCULATE, POWER_OPERATIONS, POWER_SIMPLIFY } from '@/math/power-templates'
 import { NumberCrosswordsView } from './number-crosswords'
 import cubePicture from '@/math/media/base-ten/cube.png'
 import { PictureAnswer, TileGrid } from './picture-elements'
@@ -209,7 +211,7 @@ function FractionTrackView({ track, rows, show }: { track: PracticeTrack; rows: 
         <span className="fraction-track-entry" key={point.label}>
           <b className="fraction-letter" data-fraction-color={track.points.indexOf(point)}>{point.label}</b>
           <span>=</span>
-          {show || !given ? <FractionView value={point.at + '/' + track.labelEvery} /> : <FractionAnswerBlank />}
+          {show || !given ? <FractionView value={point.at + '/' + track.labelEvery} className={given ? 'fraction-answer' : undefined} /> : <FractionAnswerBlank />}
         </span>)}</div>
     </div>)}
     <PracticeNumberTrack track={track} show={show} fractionLetters />
@@ -242,13 +244,13 @@ function FractionStripView({ strip, show }: { strip: NonNullable<WorksheetPracti
       </div>)}
     </div>
     <div className="fraction-strip-equation">
-      {show || !precolored ? <FractionView value={`${numerator}/${parts}`} /> : <FractionAnswerBlank />}
+      {show || !precolored ? <FractionView value={`${numerator}/${parts}`} className={precolored ? 'fraction-answer' : undefined} /> : <FractionAnswerBlank />}
       <span>=</span>
       <span className="fraction-strip-whole" aria-label={show ? `${Math.floor(numerator / parts)} unités entières` : 'Nombre d’unités entières à compléter'}>
         {show ? Math.floor(numerator / parts) : null}
       </span>
       <span>+</span>
-      {show ? <FractionView value={`${numerator % parts}/${parts}`} /> : <FractionAnswerBlank />}
+      {show ? <FractionView value={`${numerator % parts}/${parts}`} className="fraction-answer" /> : <FractionAnswerBlank />}
     </div>
   </div>
 }
@@ -329,20 +331,23 @@ function PercentagePracticeView({ exercise, show }: { exercise: PercentagePracti
       </div>
     }
     case 'collection': {
-      const total = exercise.apples.length
-      const red = exercise.apples.filter(Boolean).length
-      return <div className="practice-math-card">
-        <div className="practice-percentage-apples" role="group" aria-label="Pommes à compter">
-          {exercise.apples.map((isRed, index) => <img src={isRed ? redApple : greenApple}
-            alt={isRed ? 'Pomme rouge' : 'Pomme verte'} key={index} />)}
+      const { target, contents, count, total } = percentageCollectionDetails(exercise)
+      const { plural } = PERCENTAGE_FRUITS[target]
+      return <div className="practice-math-card practice-percentage-collection">
+        <div className="practice-percentage-fruits" role="group" aria-label="Fruits à compter">
+          {contents.map((fruit, index) => {
+            const { name, image } = PERCENTAGE_FRUITS[fruit]
+            const src = image ? `/lib/images/maths/collections/${image}` : fruit === 'redApple' ? redApple : greenApple
+            return <img src={src} alt={name} key={index} />
+          })}
         </div>
         <dl className="practice-math-fields">
-          <dt>{renderMathInstructionWords('Pommes rouges')}</dt>
-          <dd><PictureAnswer label="Nombre de pommes rouges" value={show ? red : undefined} /></dd>
-          <dt>Total de pommes</dt>
-          <dd><PictureAnswer label="Nombre total de pommes" value={show ? total : undefined} /></dd>
-          <dt>Pourcentage de {renderMathInstructionWords('pommes rouges')}</dt>
-          <dd><PictureAnswer label="Pourcentage de pommes rouges" value={show ? fmt(red * 100 / total) : undefined} /> %</dd>
+          <dt>{plural[0]!.toUpperCase() + plural.slice(1)}</dt>
+          <dd><PictureAnswer label={`Nombre de ${plural}`} value={show ? count : undefined} /></dd>
+          <dt>Total de fruits</dt>
+          <dd><PictureAnswer label="Nombre total de fruits" value={show ? total : undefined} /></dd>
+          <dt>Pourcentage</dt>
+          <dd><PictureAnswer label={`Pourcentage de ${plural}`} value={show ? fmt(count * 100 / total) : undefined} /> %</dd>
         </dl>
       </div>
     }
@@ -383,11 +388,11 @@ function PercentagePracticeView({ exercise, show }: { exercise: PercentagePracti
     }
     case 'discount': {
       const { product, initial, rate } = exercise
-      const article = PERCENTAGE_PRODUCTS[product]!
+      const article = PERCENTAGE_PRODUCTS[percentageProductIndex(product)]!
       const { discount, final } = percentageDiscount(initial, rate)
       return <div className="practice-math-card">
         <div className="practice-percentage-sale">
-          <figure><img src={article.image} alt="" /><figcaption>{article.name}</figcaption></figure>
+          <img src={article.image} alt={article.name} />
           <div>
             <span>Prix initial</span>
             <strong>{fmt(initial)} CHF</strong>
@@ -413,7 +418,7 @@ function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: 
       return <div className="practice-math-card practice-power-square">
         <TileGrid rows={side} columns={side} />
         <div className="practice-power-square-values">
-          <span>{root ? `${cells} cases en tout` : `${side} cases de côté`}</span>
+          <span>{renderWorksheetNumerals(root ? `${cells} cases en tout` : `${side} cases de côté`)}</span>
           <div className="practice-power-equation">
             <strong>{root ? `√${cells}` : powerNotation(side, 2)}</strong>
             <span>=</span>
@@ -481,7 +486,7 @@ function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: 
   }
 }
 
-export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+export function WorksheetPracticeView({ activity, show, powerColumnSample }: { activity: WorksheetPractice; show: boolean; powerColumnSample?: string }) {
   if (activity.numberCrossword) return <NumberCrosswordsView series={activity.numberCrossword} show={show} />
   if (activity.fractionPriority) {
     const { expression, development } = activity.fractionPriority
@@ -494,11 +499,27 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
   }
   if (activity.powerQuestion) {
     const { template, prompt, lines, explanation } = activity.powerQuestion
-    return <div className="practice-math-card power-template-question" data-power-template={template}>
-      {prompt && <p>{renderMathInstruction(prompt)}</p>}
+    const [expression, response] = lines[0] ?? []
+    if (typeof expression === 'string' && response && typeof response !== 'string') {
+      const formula = expression.replace(/\s*=\s*$/, '')
+      if ((template.startsWith(POWER_OPERATIONS + '-') || template.startsWith(ROOT_OPERATIONS + '-'))) return <div className="power-development" data-power-template={template}>
+        <strong>{renderMathText(formula)}</strong>
+        <div className="draft-pad with-grid" aria-label="Grille de développement" />
+        <div className="power-result">Résultat : <span>{show && renderMathText(response.answer)}</span></div>
+      </div>
+      if ((template.startsWith(POWER_SIMPLIFY + '-') || template.startsWith(ROOT_SIMPLIFY + '-'))) return <div className="power-simplify" data-power-template={template}>
+        <span className="power-simplify-expression" data-column-sample={powerColumnSample}>{formula}</span><span>=</span>
+        <span className="power-simplify-answer" aria-label="Réponse">{show && renderMathText(response.answer)}</span>
+      </div>
+    }
+    const calculation = template.startsWith(POWER_CALCULATE + '-') || template.startsWith(ROOT_CALCULATE_COMPLETE + '-')
+    return <div className={calculation ? 'power-template-question' : 'practice-math-card power-template-question'} data-power-template={template}>
+      {!calculation && prompt && <p>{renderMathInstruction(prompt)}</p>}
       {lines.map((parts, index) => <div className="power-template-line" key={index}>
         {parts.map((part, i) => typeof part === 'string' ? <span key={i}>{renderMathText(part)}</span>
-          : <PictureAnswer key={i} label={part.label} className={['Ordre des expressions', 'Phrase réponse', 'Calcul avec une puissance'].includes(part.label) ? 'power-template-wide' : ''}
+          : calculation && part.label === 'Exposant' ? <sup className="power-template-exponent" key={i}>
+            <PictureAnswer label={part.label} value={show ? part.answer : undefined} /></sup>
+          : <PictureAnswer key={i} label={part.label} className={['Ordre des expressions', 'Phrase réponse', 'Calcul avec une puissance', 'Égalité correspondante'].includes(part.label) ? 'power-template-wide' : ''}
             value={show ? renderMathText(part.answer) : undefined} />)}
       </div>)}
       {show && explanation && <p className="power-template-explanation">{renderMathText(explanation)}</p>}
@@ -565,7 +586,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
       }
       if (response === 'fraction') return <div className="practice-row practice-fraction-response" key={index}>
         <p>{renderMathInstruction(question)}</p>
-        {show ? <FractionView value={answer} /> : <FractionAnswerBlank />}
+        {show ? <FractionView value={answer} className="fraction-answer" /> : <FractionAnswerBlank />}
       </div>
       const comma = response === 'decimal-comma' ? decimalCommaParts(answer) : undefined
       if (comma) return <div className="practice-row practice-comma-response" key={index}>
@@ -614,7 +635,7 @@ function Mosaic({ mosaic, show }: { mosaic: NonNullable<WorksheetPractice['mosai
       <ul className="practice-mosaic-legend" aria-label="Couleurs à utiliser">
         {mosaic.legend.map(({ name, color, rule }) => <li key={name}>
           <span className="practice-mosaic-swatch" style={{ backgroundColor: color }} aria-hidden />
-          <span><strong>{name}</strong> · {rule}</span>
+          <span><strong>{name}</strong> · {renderWorksheetNumerals(rule)}</span>
         </li>)}
       </ul>
       <table className="practice-mosaic is-three-color" aria-label={show ? mosaic.name : 'Motif à colorier'}><tbody>

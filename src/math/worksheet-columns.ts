@@ -1,4 +1,6 @@
+import { hasThreeRootColumns } from './root-practice'
 import type { MathItem, WorksheetBlock } from './types'
+import { hasThreePowerColumns } from './power-templates'
 import { isGuidedColumnType, isSingleColumnPractice } from './guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from './fundamental-practice'
 import { BASE_TEN_EXCHANGES, isComparisonWorkshop, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, SORT_NUMBERS } from './numeracy-workshop'
@@ -18,9 +20,12 @@ import { CLASSIFY_ANGLES } from './geometry-practice'
 import { FIGURE_PROPERTIES } from './figures-school'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { PERCENTAGE_BENCHMARKS } from './percentage-practice'
+import { PROPORTION_TABLE } from './proportion-worksheet'
+import { READ_TEMPERATURE, RELATIVE_LINE, TEMPERATURE_VARIATION } from './relative-practice'
 import { isShapeAnswerExercise } from './visual-shapes'
 import { CHOOSE_MEASUREMENT_UNIT } from './measurement-practice'
 import { reperageExercises } from './reperage-practice'
+import { COPY_GRID_EXERCISE } from './isometry'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
@@ -29,9 +34,11 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 ])
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
-  if (exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
+  if (exerciseType === READ_TEMPERATURE) return 2
+  if (exerciseType === COPY_GRID_EXERCISE || exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
     isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions ||
     exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES) return 1
+  if (hasThreePowerColumns(exerciseType) || hasThreeRootColumns(exerciseType)) return columns ?? 3
   if (isMathCardPractice(exerciseType)) return Math.min(columns ?? 2, 2)
   if (exerciseType === DECIMAL_EQUAL_RESULTS || isDecimalSurfaceCalculation(exerciseType)) return 1
   if ([FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS, 'multiples-reconnaitre', 'decimaux-droite-graduee', 'decimaux-bonne-place'].includes(exerciseType) || isIntegerTrackPractice(exerciseType)) return 1

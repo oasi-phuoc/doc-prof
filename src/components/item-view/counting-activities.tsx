@@ -1,7 +1,7 @@
 import { fmt } from '@/math/column-arith'
 import type { CSSProperties } from 'react'
 import { numberToFrench } from '@/francais/french-numbers'
-import { countingDotPattern, type CountingActivity } from '@/math/counting'
+import { countingDotPattern, countingLineLabel, type CountingActivity } from '@/math/counting'
 import { BaseTenPieces } from './base-ten'
 import { ChoiceNumber, PictureAnswer, TileGrid } from './picture-elements'
 
@@ -9,20 +9,23 @@ type NumberLineActivity = Extract<CountingActivity, { kind: 'line' }>
 type FrenchActivity = Extract<CountingActivity, { kind: 'french' }>
 
 function NumberLine({ activity, show }: { activity: NumberLineActivity; show: boolean }) {
-  const { form, start, step, graduations, known, blanks, slope, angle, decimalScale = 1 } = activity
+  const { form, start, step, graduations, known, blanks, slope, slopePercent, angle, decimalScale = 1 } = activity
   const decimalClues = angle !== undefined
-  const label = (i: number) => fmt((start + i * step) / decimalScale)
-  const halfWidth = decimalScale > 1 ? 19 : 13
+  const signed = slopePercent != null
+  const label = (i: number) => countingLineLabel((start + i * step) / decimalScale, signed)
+  const halfWidth = signed ? 13 : decimalScale > 1 ? 19 : 13
   const first = form === 'interval' ? 42 : 20, last = 412
   const width = last - first
-  const rise = decimalClues ? -width * Math.tan(angle * Math.PI / 180) : slope
+  const rise = signed ? -width * slopePercent / 100
+    : decimalClues ? -width * Math.tan(angle * Math.PI / 180) : slope
   const x = (i: number) => first + width * i / (graduations - 1)
   const y = (i: number) => 47 + rise * i / (graduations - 1)
-  const railStart = decimalClues ? 47 - rise * 7 / width : 47
-  const railEnd = decimalClues ? y(graduations - 1) + rise * 7 / width : 47 + slope
-  const viewBox = decimalClues ? `0 ${Math.min(railStart, railEnd) - 36} 432 ${72 + Math.abs(railEnd - railStart)}` : '0 -4 432 77'
+  const railStart = signed || decimalClues ? 47 - rise * 7 / width : 47
+  const railEnd = signed || decimalClues ? y(graduations - 1) + rise * 7 / width : 47 + slope
+  const viewBox = signed ? `0 ${Math.min(railStart, railEnd) - 50} 432 ${70 + Math.abs(railEnd - railStart)}`
+    : decimalClues ? `0 ${Math.min(railStart, railEnd) - 36} 432 ${72 + Math.abs(railEnd - railStart)}` : '0 -4 432 77'
   const below = new Set(decimalClues ? [...known, ...blanks].sort((a, b) => a - b).filter((_, i) => i % 2) : [])
-  return <div className="picture-number-line-frame"><svg className="picture-number-line" viewBox={viewBox} data-angle={angle} role="img"
+  return <div className="picture-number-line-frame"><svg className="picture-number-line" viewBox={viewBox} data-angle={angle} data-slope-percent={slopePercent} role="img"
     aria-label={`Droite graduée : repères ${known.map(label).join(' · ')}`}>
     {form === 'interval' && <g className="picture-number-line-step">
       {decimalClues ? <ellipse cx="18" cy="47" rx="15" ry="12" /> : <circle cx="18" cy="47" r="12" />}
@@ -39,7 +42,7 @@ function NumberLine({ activity, show }: { activity: NumberLineActivity; show: bo
       let response
       if (blank && form === 'arrow') {
         response = <>
-          <rect x={tickX - halfWidth} y={tickY - 38} width={halfWidth * 2} height="18" rx="3" />
+          <rect x={tickX - halfWidth} y={tickY - (signed ? 46 : 38)} width={halfWidth * 2} height={signed ? 26 : 18} rx="3" />
           <path d={`M${tickX} ${tickY - 20}v13m-2 -3 2 3 2-3`} />
         </>
       } else if (blank && decimalClues) {
@@ -56,7 +59,7 @@ function NumberLine({ activity, show }: { activity: NumberLineActivity; show: bo
           y2={tickY + (given && positionBelow ? 8 : 4)} />
         {response}
         {(given || show && blank) && <text x={tickX}
-          y={form === 'arrow' ? tickY - (blank ? 29 : 15) : labelCenterY}
+          y={form === 'arrow' ? (signed ? tickY + (blank ? -33 : 13) : tickY - (blank ? 29 : 15)) : labelCenterY}
           className={given ? undefined : 'picture-svg-solution'}>{label(i)}</text>}
       </g>
     })}

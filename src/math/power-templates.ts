@@ -11,6 +11,7 @@ export const POWER_COMPARE = 'puissances-comparer-ordonner'
 export const POWER_OPERATIONS = 'puissances-effectuer-calculs'
 export const POWER_PROBLEMS = 'puissances-problemes'
 export const POWER_SIMPLIFY = 'puissances-simplifier'
+export const hasThreePowerColumns = (type: string) => type === POWER_COMPARE || type === POWER_CALCULATE || type === POWER_SIMPLIFY
 
 const power = (base: string, exponent: number) => `${base}${exponentText(exponent)}`
 
@@ -65,11 +66,11 @@ const calculate = withAtoms([
 calculate.push(
   { difficulty: 0, build(rng, level) {
     const { a, e } = draw(rng, level)
-    return { prompt: 'Trouvez la base positive.', lines: [['(', field(a, 'Base'), `)${exponentText(e)} = ${fmt(a ** e)}`]] }
+    return { lines: [['(', field(a, 'Base'), `)${exponentText(e)} = ${fmt(a ** e)}`]] }
   } },
   { difficulty: 0, build(rng, level) {
     const { a, e } = draw(rng, level)
-    return { prompt: 'Trouvez l’exposant.', lines: [[`${a} à la puissance `, field(e, 'Exposant'), ` donne ${fmt(a ** e)}.`]] }
+    return { lines: [[String(a), field(e, 'Exposant'), ` = ${fmt(a ** e)}`]] }
   } },
 )
 
@@ -104,23 +105,10 @@ const compares: Template[] = atoms.flatMap((left, index) => atoms.slice(index + 
     const a = left.make(draw(rng, level)), b = right.make(draw(rng, level))
     const relation = compare(a.value, b.value)
     const symbol = relation < 0 ? '<' : relation > 0 ? '>' : '='
-    return { prompt: 'Écrivez <, > ou =.', lines: [[a.text, ' ', field(symbol, 'Signe'), ' ', b.text]],
+    return { lines: [[a.text, ' ', field(symbol, 'Signe'), ' ', b.text]],
       explanation: `${written(a.value)} ${symbol} ${written(b.value)}` }
   },
 })))
-compares.push(...atoms.flatMap((first, index) => [2, 3].map(offset => ({
-  difficulty: Math.max(first.difficulty, atoms[(index + offset) % atoms.length].difficulty, offset - 2),
-  build(rng: Rng, level: Difficulty) {
-    const values = draw(rng, level)
-    const expressions = shuffle(rng, [first.make(values), atoms[(index + offset) % atoms.length].make(draw(rng, level)),
-      { text: String(values.k), value: fraction(values.k) }, ...(offset === 3 ? [{ text: '−1', value: fraction(-1) }] : [])])
-    const sorted = [...expressions].sort((a, b) => compare(a.value, b.value))
-    const answer = sorted.map((part, i) => i === 0 ? part.text : `${compare(sorted[i - 1].value, part.value) === 0 ? '=' : '<'} ${part.text}`).join(' ')
-    return { prompt: 'Rangez du plus petit au plus grand. Écrivez = si deux valeurs sont égales.',
-      lines: [[expressions.map(item => item.text).join('   ;   ')], [field(answer, 'Ordre des expressions')]] }
-  },
-}))))
-
 const operationTemplates = withAtoms([
   (f, { a, b, k }) => line(`${f.text} + ${k} × ${power(String(a), 2)} − ${b}`, minus(add(f.value, fraction(k * a ** 2)), fraction(b))),
   (f, { a, b, k }) => line(`${k} × (${f.text} − ${power(String(a), 2)}) + ${b}`, add(times(fraction(k), minus(f.value, fraction(a ** 2))), fraction(b))),
@@ -195,12 +183,12 @@ simplifyTemplates.push(...bases.flatMap((left, index) => ['×', '÷'].map(op => 
 }))))
 
 const groups = {
-  [POWER_CALCULATE]: { label: 'Calculer et compléter', instruction: 'Calculez ou complétez chaque égalité.', templates: calculate, count: 8, columns: 2 },
   [POWER_CHAINS]: { label: 'Compléter des chaînes de calcul', instruction: 'Calculez. Suivez ensuite les flèches dans l’ordre.', templates: chainTemplates, count: 6, columns: 1 },
-  [POWER_COMPARE]: { label: 'Comparer et ordonner', instruction: 'Calculez les valeurs pour comparer ou ranger les expressions.', templates: compares, count: 6, columns: 1 },
-  [POWER_OPERATIONS]: { label: 'Effectuer des calculs', instruction: 'Calculez en respectant les priorités des opérations. Réduisez la fraction si nécessaire.', templates: operationTemplates, count: 6, columns: 1 },
+  [POWER_COMPARE]: { label: 'Comparer', instruction: 'Comparez les puissances. Écrivez <, = ou >.', templates: compares, count: 12, columns: 3 },
+  [POWER_CALCULATE]: { label: 'Calculer et compléter', instruction: 'Calculez ou complétez chaque égalité. Choisissez une base positive quand elle manque.', templates: calculate, count: 12, columns: 3 },
+  [POWER_OPERATIONS]: { label: 'Effectuer des calculs', instruction: 'Calculez en respectant les priorités des opérations. Réduisez la fraction si nécessaire.', templates: operationTemplates, count: 4, columns: 1 },
   [POWER_PROBLEMS]: { label: 'Problèmes de puissances', instruction: 'Lisez le problème. Écrivez une puissance dans votre calcul et donnez la réponse.', templates: problemTemplates, count: 4, columns: 1 },
-  [POWER_SIMPLIFY]: { label: 'Simplifier des puissances', instruction: 'Écrivez une seule puissance ou simplifiez. Les bases sont supposées non nulles.', templates: simplifyTemplates, count: 8, columns: 2 },
+  [POWER_SIMPLIFY]: { label: 'Simplifier des puissances', instruction: 'Écrivez une seule puissance ou simplifiez. Les bases sont supposées non nulles.', templates: simplifyTemplates, count: 12, columns: 3 },
 } as const
 
 type PowerTemplateType = keyof typeof groups
@@ -214,8 +202,17 @@ export const powerTemplateTypes: ExerciseType[] = Object.entries(groups).map(([i
 export function powerTemplateItems(type: PowerTemplateType, count: number, rng: Rng, level: Difficulty): MathItem[] {
   const limit = level === 'facile' ? 0 : level === 'moyen' ? 1 : 2
   const choices = groups[type].templates.map((template, index) => ({ template, index })).filter(({ template }) => template.difficulty <= limit)
-  return shuffle(rng, choices).slice(0, Math.min(count, 12)).map(({ template, index }) => {
+  // Au niveau facile, les 9 modèles de simplification peuvent servir avec d’autres exposants.
+  const selected = shuffle(rng, choices)
+  const size = Math.min(count, 12)
+  if (selected.length < size) selected.push(...shuffle(rng, choices))
+  const seen = new Set<string>()
+  return selected.slice(0, size).map(({ template, index }) => {
     const powerQuestion: PowerQuestion = { ...template.build(rng, level), template: `${type}-${index + 1}` }
+    for (let retry = 0; retry < 12 && seen.has(JSON.stringify(powerQuestion.lines)); retry++) {
+      Object.assign(powerQuestion, template.build(rng, level))
+    }
+    seen.add(JSON.stringify(powerQuestion.lines))
     return { layout: 'picture-math', worksheetPractice: { powerQuestion }, answer: powerQuestionAnswer(powerQuestion) }
   })
 }

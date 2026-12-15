@@ -336,7 +336,7 @@ try {
 
   const teacher = await openSpacingFixture(context, 'alice', 'preferences-source')
   const fieldName = 'Entre les lignes de questions'
-  const openSpacing = (tab) => tab.getByText('Espacement de l’activité', { exact: true }).click()
+  const openSpacing = (tab) => tab.getByText('Options spéciales', { exact: true }).click()
   const gap = (tab) => tab.getByRole('slider', { name: fieldName, exact: true })
   const addExercise = (tab) => tab.getByRole('button', { name: '+ Exercice', exact: true }).click()
   await openSpacing(teacher)

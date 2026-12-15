@@ -31,7 +31,7 @@ import { TcfItemView } from './tcf/TcfItemView'
 import { WorksheetSettings } from './generator/WorksheetSettings'
 import { GrammarQuestionView } from './item-view/grammar'
 import { isGrammarQuestion } from '@/grammaire/curriculum/validation'
-import { AlgebraEvaluationTable, AlgebraRow } from './item-view/algebra'
+import { AlgebraEvaluationTable, AlgebraRow, EquationRow, PriorityResponseRow } from './item-view/algebra'
 import { ColumnOp, DivisionColumn } from './item-view/columns'
 import { DecomposeBlock } from './item-view/decompose'
 import { CscTaskBlock, CscProblemBlock } from './item-view/tcm-csc'
@@ -137,6 +137,7 @@ export const ItemView = memo(function ItemView({
   item,
   mode,
   index,
+  powerColumnSample,
   settingsLabel = `Question ${index + 1}`,
   assessmentPoints,
   itemLabel,
@@ -150,12 +151,15 @@ export const ItemView = memo(function ItemView({
   santeVocabulary = false,
   schoolVocabulary = false,
   mathInstructions = false,
+  coordQuestionPadding,
+  expandReadingChart = false,
   mathAnswerColor,
   mathStudyLayout = false,
   studyTheory = false,
   mathStudyPage,
   compactMathStudy = false,
   algebraPadLeft = 0,
+  centerAlgebraNumber = false,
   draftGrid = true,
   problemHelp = false,
   problemTextLevel,
@@ -193,6 +197,7 @@ export const ItemView = memo(function ItemView({
   item: MathItem
   mode: PreviewMode
   index: number
+  powerColumnSample?: string
   settingsLabel?: string
   assessmentPoints?: string
   itemLabel?: string
@@ -207,6 +212,7 @@ export const ItemView = memo(function ItemView({
   santeVocabulary?: boolean
   schoolVocabulary?: boolean
   mathInstructions?: boolean
+  expandReadingChart?: boolean
   mathAnswerColor?: string
   mathStudyLayout?: boolean
   studyTheory?: boolean
@@ -214,6 +220,8 @@ export const ItemView = memo(function ItemView({
   compactMathStudy?: boolean
   /** Cases vides à gauche pour aligner verticalement les atomes entre questions. */
   algebraPadLeft?: number
+  coordQuestionPadding?: number
+  centerAlgebraNumber?: boolean
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
   draftGrid?: boolean
   problemHelp?: boolean
@@ -268,7 +276,7 @@ export const ItemView = memo(function ItemView({
   const isGeoCalc = item.layout === 'geo' && Boolean(item.calcAnswer || item.responseAnswer)
   const isAlgebraDraft = item.layout === 'algebra'
   /** Inline (ex. substitution) : brouillon seulement si le chip grille est branché. */
-  const isInlineDraft = item.layout === 'inline' && Boolean(onToggleDraftGrid)
+  const isInlineDraft = item.layout === 'inline' && !item.priorityResponse && Boolean(onToggleDraftGrid)
   const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft || item.measurementWorkshop?.calculationDraft
   const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided && !item.commonNumberLists && !item.rulerSegment?.unit
   const isOralSelect = item.layout === 'select' && item.selectVariant === 'oral'
@@ -361,6 +369,9 @@ export const ItemView = memo(function ItemView({
     hideNumberOverride || centerColumnCalculation && isColumnCalculation ||
     Boolean(item.spatialReasoning) ||
     Boolean(item.hideItemNumber) ||
+    item.worksheetPractice?.percentage?.kind === 'collection' ||
+    item.worksheetPractice?.power?.kind === 'square' ||
+    Boolean(item.relativeTemperature) ||
     Boolean(item.problemStudy) ||
     item.cscTask?.kind === 'large-count' ||
     item.cscTask?.kind === 'number-grid' ||
@@ -395,6 +406,10 @@ export const ItemView = memo(function ItemView({
     item.layout === 'audio-dictation' ||
     item.layout === 'societe-support'
     || item.layout === 'csc-task' && item.cscTask?.kind !== 'operator'
+  const itemNumber = item.coordScene || santeNumberInside || (hideNumber && itemLabel === undefined) || seriesNumber !== undefined
+    ? null
+    : <div className="item-number">{itemLabel ?? (grammarPart?.kind === 'question' ? grammarPart.number : index + 1)}.</div>
+  const numberBesideAlgebra = centerAlgebraNumber && item.layout === 'algebra' && item.cscTask?.kind !== 'problem'
   const hasFalcWording = (item.logistiqueWording && item.logistiqueWording.falc === item.prompt) ||
     item.logistiqueTable?.questions?.some(({ wording, prompt }) => wording?.falc === prompt && wording.falc !== wording.normal)
   return (
@@ -456,7 +471,7 @@ export const ItemView = memo(function ItemView({
       </WorksheetSettings>
       {pageBreakInPreview && pageBreakChip}
       {tcfFormsOnSheet && tcfFormIcons}
-      {item.coordScene || santeNumberInside || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
+      {item.priorityResponse !== 'rewrite' && item.layout !== 'equation' && !numberBesideAlgebra && itemNumber}
       <div className="item-content">
         {item.aliciaVoca && <AliciaVocaView word={item.aliciaVoca} />}
         {item.logistiqueNarrative && <p className="logistique-narrative-passage">{item.logistiqueNarrative}</p>}
@@ -471,8 +486,8 @@ export const ItemView = memo(function ItemView({
         {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={mathInstructions && item.prompt ? renderMathInstruction(item.prompt) : renderActivityPrompt(item.prompt)} answer={item.answer} show={mode === 'answers'} />}
         {item.counting && <CountingActivityView activity={item.counting} show={mode === 'answers'} />}
         {item.measurementWorkshop && <MeasurementWorkshopView activity={item.measurementWorkshop} show={mode === 'answers'} draftGrid={draftGrid} />}
-        {item.worksheetPractice && <WorksheetPracticeView activity={item.worksheetPractice} show={mode === 'answers'} />}
-        {item.readingChart && <ReadingChartView chart={item.readingChart} show={mode === 'answers'} />}
+        {item.worksheetPractice && <WorksheetPracticeView powerColumnSample={powerColumnSample} activity={item.worksheetPractice} show={mode === 'answers'} />}
+        {item.readingChart && <ReadingChartView chart={item.readingChart} show={mode === 'answers'} expand={expandReadingChart} />}
         {item.mentalPractice && <MentalPracticeView activity={item.mentalPractice} show={mode === 'answers'} />}
         {item.pictureMath && <ArithmeticPictureView activity={item.pictureMath} answer={item.answer} show={mode === 'answers'} />}
         {item.measurement && <MeasurementPictureView activity={item.measurement} answer={item.answer} show={mode === 'answers'} />}
@@ -503,7 +518,7 @@ export const ItemView = memo(function ItemView({
           <div className={`glossary-card${item.glossary.figure ? '' : ' without-figure'}${item.glossary.completeTerm ? ' is-completion' : ''}`}>
             {item.glossary.figure && (
               <div className="glossary-figure-wrap">
-                <GlossaryFigure id={item.glossary.figure} />
+                <GlossaryFigure id={item.glossary.figure} legacyId={item.glossary.sourceId} />
               </div>
             )}
             <div className="glossary-text">
@@ -528,12 +543,13 @@ export const ItemView = memo(function ItemView({
         ) : (
           <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} mathInstructions={mathInstructions} />
         ))}
-        {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} />}
+        {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} questionPadding={coordQuestionPadding} />}
         {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} marking={cscProblemMarking} />}
         {item.layout === 'algebra' && item.cscTask?.kind !== 'problem' && (
-          <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid} />
+          <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid}
+            number={numberBesideAlgebra ? itemNumber : undefined} />
         )}
-        {item.layout === 'equation' && <EquationBlock item={item} mode={mode} draftGrid={draftGrid} />}
+        {item.layout === 'equation' && <EquationBlock item={item} mode={mode} draftGrid={draftGrid} number={itemNumber} />}
         {item.layout === 'place-value' && <PlaceValueRow item={item} mode={mode} />}
         {item.layout === 'phrase-svc' && <PhraseSvcBlock item={item} mode={mode} />}
         {item.layout === 'phrase-color' && <PhraseColorBlock item={item} mode={mode} />}
@@ -642,24 +658,32 @@ export const ItemView = memo(function ItemView({
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
         {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
-        {item.numberLine && <NumberLinePractice line={item.numberLine} />}
-        {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} />}
-        {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} />}
+        {item.numberLine && (item.numberLine.from != null
+          ? <div className="relative-movement-exercise">
+            <EquationRow item={item.op ? item : { ...item, op: '+' }} mode={mode} />
+            <NumberLinePractice line={item.numberLine} show={mode === 'answers'} />
+          </div>
+          : <NumberLinePractice line={item.numberLine} />)}
+        {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} show={mode === 'answers'} />}
+        {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} answer={item.answer} />}
         {item.functionExercise && <FunctionExerciseVisual exercise={item.functionExercise} mode={mode} />}
         {item.commonNumberLists && item.a != null && item.b != null &&
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
-        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} show={mode === 'answers'} />}
+        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} show={mode === 'answers'}
+          proportionTable={item.proportionTable} />}
         {item.algebraEvaluationTable && <AlgebraEvaluationTable table={item.algebraEvaluationTable} show={mode === 'answers'} />}
-        {isStackedText && !item.algebraEvaluationTable && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
+        {isStackedText && item.numberLine?.from == null && !item.relativeTemperature && !item.proportionTable && !item.algebraEvaluationTable && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
           item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
+          item.expressionPractice?.kind !== 'rectangle' &&
           item.conversionPractice?.kind !== 'table' &&
           !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&
           <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&
-          (item.convert ? <ConvertRow item={item} mode={mode} /> : <InlinePrompt item={item} mode={mode} />)}
+          (item.priorityResponse ? <PriorityResponseRow item={item} mode={mode} number={item.priorityResponse === 'rewrite' ? itemNumber : undefined} />
+            : item.convert ? <ConvertRow item={item} mode={mode} /> : <InlinePrompt item={item} mode={mode} />)}
         {isInlineDraft ? (
           <div
             className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`}

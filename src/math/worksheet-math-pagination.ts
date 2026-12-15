@@ -1,4 +1,6 @@
+import { ROOT_OPERATIONS } from './root-practice'
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
+import { POWER_OPERATIONS } from './power-templates'
 import { headingForSlice } from './page-break-heading'
 import { MEASUREMENT_UNITS_PER_A4 } from './measurement-practice'
 import { boundsSteps, INSERT_NUMBER } from './number-intervals'
@@ -55,7 +57,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (percentage) {
     switch (percentage.kind) {
       case 'grid': return a5 ? 130 : 160
-      case 'collection': return (a5 ? 96 : 108) + Math.ceil(percentage.apples.length / 5) * (a5 ? 27 : 33)
+      case 'collection': return a5 ? 201 : 235
       case 'benchmarks': return a5 ? 116 : 132
       case 'missing': return a5 ? 145 : 170
       case 'discount': return a5 ? 170 : 195
@@ -71,10 +73,11 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       default: return a5 ? 85 : 96
     }
   }
+  if (block.exerciseType === POWER_OPERATIONS || block.exerciseType === ROOT_OPERATIONS) return a5 ? 117 : 143
   const power = item.worksheetPractice?.power
   if (power) {
     switch (power.kind) {
-      case 'square': return a5 ? 125 : 150
+      case 'square': return a5 ? 125 : 140
       case 'cube': return a5 ? 225 : 260
       case 'notation': return a5 ? 104 : 118
       case 'missing':
@@ -136,6 +139,9 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.numberWorkshop?.kind === 'sort') return 100
   if (item.numberWorkshop?.kind === 'extreme') return 62
   if (item.numberWorkshop?.kind === 'axis' && item.numberWorkshop.decimalScale) return a5 ? 77 : 106
+  if (item.counting?.kind === 'line' && item.counting.slopePercent != null) {
+    return Math.ceil((70 + item.counting.slopePercent * 4.06) * (a5 ? .92 : 1.3)) + 12
+  }
   if (item.counting?.kind === 'line' && item.counting.decimalScale) {
     return item.counting.angle ? (a5 ? 151 : 216) : (a5 ? 102 : 124)
   }
@@ -166,7 +172,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'count-icons') return 350
   if (item.coordScene || item.layout === 'coord' || item.spatialReasoning) return 320
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
-  if (item.relativeTemperature) return 216
+  if (item.relativeTemperature) return item.relativeTemperature.end == null ? (a5 ? 126 : 174) : 216
   if (item.numberLine?.signed) return 104
   if (item.conversionPractice) {
     const { kind } = item.conversionPractice
@@ -174,7 +180,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
     if (kind === 'ruler' || kind === 'timeline' || kind === 'table') return 134
   }
   if (item.expressionPractice) {
-    if (item.expressionPractice.kind === 'rectangle') return 155
+    if (item.expressionPractice.kind === 'rectangle') return 200
     if (item.expressionPractice.kind === 'tiles' || item.expressionPractice.kind === 'bags') return 145
     if (item.expressionPractice.kind === 'program') return 132
   }
@@ -195,7 +201,9 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
     return 117 + (partials ? 10 + partials * 28 : 0) + (item.prompt ? 24 : 0)
   }
   if (item.layout === 'division-column') return Math.max(175, 55 + (item.digitsPartials?.length ?? 0) * 30)
-  if (item.layout === 'equation') return 265
+  if (item.priorityResponse === 'rewrite') return item.prompt?.includes('/') ? 106 : 82
+  if (item.layout === 'equation') return item.equationIsolate ? 200 : 265
+  if (item.algebraAnswerBelow) return 205 + (item.prompt?.includes('/') ? 38 : 0)
   if (item.layout === 'algebra' || block.problemDraftGrids?.length) return 180
   if (item.layout === 'text' && (item.prompt?.length ?? 0) > 95) return 125
   if (item.layout === 'text') return 78
@@ -231,7 +239,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     const fullWidth = block.exerciseType !== 'transformations-tracer-axes' && block.items.some(item => item.layout === 'coord')
     const columns = fullWidth ? 1 : Math.max(1, Math.min(worksheetBlockColumns(block), paper.maxItems ?? Infinity))
     const metrics = block.sourceBlockIndex == null ? undefined : paper.metrics?.blocks[block.sourceBlockIndex]
-    const gap = Math.max(8, block.questionGapPx ?? 0) +
+    const gap = Math.max(8, block.questionGapPx ?? 0) + (block.questionPaddingPx ?? 0) +
       (isIntegerTrackPractice(block.exerciseType) ? TRACK_QUESTION_EXTRA_GAP : 0)
     const answerExtra = Math.max(0, (block.answerLineHeightPx ?? 0) - 28)
     let start = 0
@@ -241,7 +249,11 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
       const exampleHeight = workshop?.kind === 'bounds' || workshop?.kind === 'between' ||
         boundsSteps[block.exerciseType] || block.exerciseType === INSERT_NUMBER ? 164 * Math.max(1, paper.fontScale)
         : workshop?.kind === 'group' && workshop.consecutiveNumbers ? 36 * Math.max(1, paper.fontScale) : 0
-      let sliceHeight = start === 0 ? metrics?.first ?? headingHeight + exampleHeight : metrics?.continued ?? 16
+      const hasSharedValues = block.givens?.length && block.items[0]?.algebraAnswerBelow
+      const valuesHeight = hasSharedValues ? 42 * Math.max(1, paper.fontScale) : 0
+      const answerClearance = block.items[0]?.algebraAnswerBelow ? 26 : 0
+      let sliceHeight = (start === 0 ? metrics?.first ?? headingHeight + exampleHeight + valuesHeight
+        : metrics?.continued ?? 16 + valuesHeight) + answerClearance
       while (end < block.items.length) {
         const item = block.items[end]
         const example = item?.pictureMath?.kind === 'pyramid' && item.pictureMath.example

@@ -38,7 +38,7 @@ Les résultats calculés suivent les données de la question. Certaines saisies 
 | Nombres décimaux | 28 | 58 |
 | Proportionnalité | 13 | 17 |
 | Nombres relatifs | 16 | 18 |
-| Puissances | 11 | 17 |
+| Puissances | 13 | 16 |
 | Priorités opératoires | 2 | 2 |
 | Propriétés des opérations | 15 | 27 |
 | Expressions algébriques | 30 | 30 |
@@ -354,18 +354,24 @@ Les résultats calculés suivent les données de la question. Certaines saisies 
 
 ### Puissances
 
+Les théories visibles vont de I à IV. Les anciens identifiants restent disponibles pour rouvrir les fiches enregistrées. Dans « Simplifier des puissances », chaque colonne aligne le signe égal à 15 px du calcul le plus long. Un espace de 25 px au minimum sépare les colonnes. Pour les exposants manquants, la case mesure 4 mm de côté.
+
+Le champ « Résultat max » reste vide tant que l’enseignant ne fixe aucun plafond. Pour vérifier le renouvellement des questions en algèbre et en géométrie, lancer `node scripts/audit-regeneration-maths.cjs`. Le contrôle compare chaque position, y compris sur les pages suivantes. Il exclut les théories et les exemples résolus.
+
 | Type | Configurations | Valeurs d’activité | Éditeur de question |
 | --- | ---: | --- | --- |
-| Lire un carré et une racine | 1 | — | Texte de référence |
-| Carrés et racines en images | 3 | — | Données de la question |
-| Cubes en couches | 1 | — | Données de la question |
-| Du produit à la puissance | 3 | — | Données de la question |
-| Calculer une puissance | 1 | Valeurs du tirage propre à l’activité | Champs numériques |
-| Compléter une puissance | 3 | — | Données de la question |
-| Racine carrée | 1 | Valeurs du tirage propre à l’activité | Champs numériques |
-| Encadrer une racine carrée | 1 | — | Données de la question |
-| Calculer les puissances de 10 | 1 | — | Texte de référence |
-| Puissances de 10 | 1 | Valeurs du tirage propre à l’activité | Champs numériques |
+| Lire, écrire et calculer une puissance | 1 | — | Texte de référence |
+| Carrés en images | 1 | 8 côtés distincts par défaut | Cases sur un côté |
+| Du produit à la puissance | 2 | 8 questions | Données de la question |
+| Calculer une puissance | 1 | 12 questions sur 3 colonnes, base de 1 à 10 et exposant de 1 à 4 | Champs numériques |
+| Compléter une puissance | 2 | Base ou exposant à trouver | Données de la question |
+| Comparer et ranger des puissances | 1 | — | Texte de référence |
+| Comparer | 2 | 12 questions sur 3 colonnes, ligne ou pastilles | Comparaison |
+| Calculer une expression avec des puissances | 1 | — | Texte de référence |
+| Calculer et compléter | 1 | 12 questions sur 3 colonnes | Égalité à compléter |
+| Effectuer des calculs | 1 | 4 calculs sur une colonne | Grille et ligne de résultat |
+| Simplifier des puissances de même base | 1 | — | Texte de référence |
+| Simplifier des puissances | 1 | 12 questions sur 3 colonnes | Signes égaux alignés par colonne |
 | Glossaire | 1 | — | Texte de référence |
 
 ### Priorités opératoires

@@ -309,8 +309,14 @@ export function GeneratorPage({
       const entries = current?.key === mathLayoutKey ? current.pages : {}
       const entry = entries[index]
       const previous = entry && (entry.config === config || sameMathPaginationInputs(entry.config, config)) ? entry.value : undefined
-      // Preserve a measured opening or continuation if only the other is currently displayed.
-      const value = { ...previous, ...measured }
+      // Préserver les rangées déjà mesurées quand elles passent sur une autre feuille.
+      const blocks = { ...previous?.blocks }
+      for (const [id, block] of Object.entries(measured.blocks)) {
+        const index = Number(id)
+        const prior = blocks[index]
+        blocks[index] = { ...prior, ...block, rows: { ...prior?.rows, ...block.rows } }
+      }
+      const value = { ...previous, ...measured, blocks }
       return entry?.config === config && sameWorksheetData(previous, value) ? current
         : { key: mathLayoutKey, pages: { ...entries, [index]: { config, value } } }
     })
@@ -441,10 +447,12 @@ export function GeneratorPage({
         if ((live.domain === 'algèbre' || live.domain === 'géométrie') && previous.difficulty !== block.difficulty) {
           return applied
         }
-        const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
+        const { inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx,
+          answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds } = block
         const displayed = { ...previous,
-          inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
+          inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx,
+          answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds }
         if (sameActivityInput(pageAsConfig(live, block), pageAsConfig(live, displayed))) return applied
         return replacePageBlock(applied, index, displayed)
@@ -530,7 +538,8 @@ export function GeneratorPage({
   const [countLimit, setCountLimit] = useState('')
   const countLimitKey = JSON.stringify([
     pageIndex, safeBlockIndex, activeBlock.exerciseType, activeBlock.count,
-    activeBlock.questionGapPx, activeBlock.columns, sheetFormat, fontSize, hideChrome,
+    activeBlock.questionGapPx, activeBlock.questionPaddingPx, activeBlock.answerLineWidthPx, activeBlock.answerLineAutoWidth,
+    activeBlock.columns, sheetFormat, fontSize, hideChrome,
   ])
 
   const ctx = useMemo(

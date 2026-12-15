@@ -1,3 +1,6 @@
+import { isReadingChartExercise } from '@/math/reading-charts'
+import { isExpressionEvaluation } from '@/math/evaluate-expressions'
+import { READ_TEMPERATURE, TEMPERATURE_VARIATION } from '@/math/relative-practice'
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
 import { FractionChoiceTracks } from '@/components/item-view/worksheet-practice'
 import { TraceSegmentExample, TwoUnitReferences } from '@/components/item-view/measurement-workshop'
@@ -37,11 +40,16 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
 import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
+import { ROOT_SIMPLIFY } from '@/math/root-practice'
+import { POWER_SIMPLIFY } from '@/math/power-templates'
+import { PRIORITIES_EXERCISE } from '@/math/power-practice'
 import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
-import { minimumColumnGap } from '@/math/activity-spacing'
+import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap } from '@/math/activity-spacing'
+import { isReperageFormes } from '@/math/coord-reperage'
+import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
 import { WorksheetSettings, WorksheetSettingsScope } from './WorksheetSettings'
@@ -174,7 +182,11 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       formulaireLetterGrid: page.formulaireLetterGrid,
       inlineBlankPx: page.inlineBlankPx,
       questionGapPx: page.questionGapPx,
+      questionPaddingPx: page.questionPaddingPx,
       columnGapPx: page.columnGapPx,
+      answerLineHeightPx: page.answerLineHeightPx,
+      answerLineWidthPx: page.answerLineWidthPx,
+      answerLineAutoWidth: page.answerLineAutoWidth,
       oralAnswerModes: page.oralAnswerModes,
     },
   ]
@@ -319,7 +331,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     (hasStudyTheory || modeledMath ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
-  const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
+  const largePlan = page.domain === 'géométrie' && (realMapPart === 'combined' || page.blocks.some(({ exerciseType }) =>
+    [geometryPractice.coordinates, 'reperage-identifier-cadran', 'reperage-cadrans-lire', 'reperage-plan-vallee'].includes(exerciseType)))
+  const compactMathHeader = largePlan || Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
         MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES,
@@ -508,10 +522,20 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const peBlank = tcfPeSlotDefaults(block.exerciseType)?.inlineBlankPx
   const inlineBlankClass = blankPx == null ? '' : ' has-inline-blank-width'
   const answerLineClass = block.answerLineHeightPx == null ? '' : ' has-answer-line-height'
+  const answerLineSizing = block.answerLineAutoWidth ? 'auto' : block.answerLineWidthPx != null ? 'fixed' : undefined
+  const caseBoardExtra = isReperageFormes(block.exerciseType) ? CASE_BOARD_EXTRA_ROW_GAP : 0
+  const spacingAttributes = {
+    'data-answer-line-sizing': answerLineSizing,
+    'data-question-padding': block.questionPaddingPx || undefined,
+  }
   const activityStyle = {
     '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
     '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
     '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
+    '--worksheet-question-padding': block.questionPaddingPx ? `${block.questionPaddingPx}px` : undefined,
+    '--case-board-row-extra': caseBoardExtra ? `${caseBoardExtra}px` : undefined,
+    '--worksheet-answer-line-width': answerLineSizing === 'auto' ? '100%' : block.answerLineWidthPx == null
+      ? undefined : `${block.answerLineWidthPx}px`,
     '--activity-answer-line-height': block.answerLineHeightPx == null ? undefined : `${block.answerLineHeightPx}px`,
   } as CSSProperties
   const refreshLabel = asHalf === 'left' ? 'Régénérer la mini-fiche de gauche'
@@ -528,7 +552,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const map = block.items[0]?.sionMap
   if (block.realMapPart && map) {
     return (
-      <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}`}
+      <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}${answerLineClass}`}
+        {...spacingAttributes}
         data-exercise-type={block.exerciseType}
         data-real-map-part={block.realMapPart}
         data-source-block-index={blockIndex} style={activityStyle}>
@@ -551,7 +576,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
   if (block.items.length && block.items.every((item) => item.logistiqueGlossaryEntry)) {
     return (
       <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
-        <section className="exercise-block" data-exercise-type={block.exerciseType}>
+        <section className={`exercise-block${answerLineClass}`} {...spacingAttributes} data-exercise-type={block.exerciseType}
+          data-source-block-index={blockIndex} style={activityStyle}>
           <LogistiqueGlossaryTable block={block}
             onBreakAfter={interactiveTcfPageBreaks && onToggleTcfPageBreak
               ? (index) => onToggleTcfPageBreak(index + 1, blockIndex, undefined) : undefined} />
@@ -564,7 +590,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
       headerTitle === block.title
     return (
       <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
-        <section className="exercise-block" data-exercise-type={block.exerciseType}
+        <section className={`exercise-block${answerLineClass}`} {...spacingAttributes} data-exercise-type={block.exerciseType}
           data-source-block-index={blockIndex} style={activityStyle}>
           <MathGlossaryTable block={block} caption={titleInHeader ? undefined : block.title} />
         </section>
@@ -611,6 +637,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const shortProblem = groupedProblem ? undefined : block.items[0]?.shortProblem
   const studyTheory = isStudyTheoryBlock(block)
   const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
+  const chartPage = isReadingChartExercise(block.exerciseType) && block.items.length === 1 && Boolean(block.items[0]?.readingChart)
   const blockColumns = worksheetBlockColumns(block)
   const angleCards = block.exerciseType === RIGHT_ANGLE_WORKSHOP && block.items.length === 1 && block.items[0]?.geometryWorkshop?.angleCards
   const fractionChoices = block.exerciseType === FRACTION_CHOICE_TRACK
@@ -618,8 +645,21 @@ const WorksheetExercise = memo(function WorksheetExercise({
     : []
   const priorityGrid = block.items.some(item => item.worksheetPractice?.priority)
   const intervalColumnGap = minimumColumnGap(blockColumns, block.items)
-  const columnGap = blockColumns > 1 ? block.columnGapPx ??
+  const commonNumberEquations = block.exerciseType === 'multiples-pgcd' || block.exerciseType === 'multiples-ppcm'
+  const commonArgumentsWidth = commonNumberEquations
+    ? Math.max(0, ...block.items.map(item => COMMON_NUMBER_EQUATION.exec(item.prompt ?? '')?.[2]?.length ?? 0))
+    : 0
+  // Chaque colonne partage la largeur de son calcul le plus long, dans la police de la fiche.
+  const alignsSimplifications = block.exerciseType === POWER_SIMPLIFY || block.exerciseType === ROOT_SIMPLIFY
+  const powerSamples = alignsSimplifications
+    ? Array.from({ length: blockColumns }, (_, column) => block.items.flatMap((item, index) => {
+      const expression = item.worksheetPractice?.powerQuestion?.lines[0]?.[0]
+      return index % blockColumns === column && typeof expression === 'string' ? [expression.replace(/\s*=\s*$/, '')] : []
+    }).join('\n')) : undefined
+  const columnGap = alignsSimplifications && blockColumns > 1
+    ? Math.max(25, block.columnGapPx ?? 0) : blockColumns > 1 ? block.columnGapPx ??
     (block.exerciseType === 'figures-nommer' ? (asHalf ? 25 : 40)
+      : commonNumberEquations ? (asHalf ? 24 : 32)
       : block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
   const perQ = block.pointsPerQuestion ?? pointsPerQuestion
   const blockPts = block.pointsWeights
@@ -635,6 +675,18 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
   const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
     !(block.document && block.logistiqueDetachedNarratives?.length)
+  const variableValues = block.givens?.length ? (
+    <p className={`sheet-givens${isExpressionEvaluation(block.exerciseType) ? ' is-expression-values' : ''}`} aria-label="Valeurs des variables">
+      {block.givens.map((given, index) => (
+        <span key={given.letter}>
+          {index > 0 ? <span className="given-sep"> · </span> : null}
+          <span className="given-letter">{given.letter}</span>
+          {' = '}
+          <span className="given-value">{String(given.value).replace('.', ',')}</span>
+        </span>
+      ))}
+    </p>
+  ) : null
   const dualForm = isGramDualFormExercise(block.exerciseType)
   const marginForm = isGramMarginFormExercise(block.exerciseType)
   const firstQuestion = block.items.find(
@@ -666,8 +718,10 @@ const WorksheetExercise = memo(function WorksheetExercise({
     <WorksheetSettingsScope target={activitySettingsTarget} key={`${block.exerciseType}-${block.exerciseIndex}`}>
     <section
       className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
+      {...spacingAttributes}
       data-exercise-type={block.exerciseType}
-      data-fill-picture-page={angleCards || fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-chart-page={chartPage || undefined}
+      data-fill-picture-page={chartPage || angleCards || block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
       data-collection-grid={collectionGrid ? collection?.id : undefined}
       data-source-block-index={blockIndex}
@@ -740,22 +794,12 @@ const WorksheetExercise = memo(function WorksheetExercise({
           {isMentalArithmetic(block.exerciseType) && (mentalExample
             ? <DecomposeFormulaExample calculation={mentalExample} />
             : <DecomposeExample op={block.exerciseType === SUBTRACTION_MENTAL ? '−' : '+'} />)}
-          {block.givens && block.givens.length > 0 ? (
-            <p className="sheet-givens" aria-label="Valeurs des variables">
-              {block.givens.map((given, index) => (
-                <span key={given.letter}>
-                  {index > 0 ? <span className="given-sep"> · </span> : null}
-                  <span className="given-letter">{given.letter}</span>
-                  {' = '}
-                  <span className="given-value">{String(given.value).replace('.', ',')}</span>
-                </span>
-              ))}
-            </p>
-          ) : null}
+          {variableValues}
         </div>
       </header>
       )}
       {continuedSlice && sharedCollectionInstructions}
+      {continuedSlice && isExpressionEvaluation(block.exerciseType) && variableValues}
       {continuedSlice && [MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS, GRID_TRAILS].includes(block.exerciseType) && instructionText &&
         <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
       {block.exerciseType === TRACE_SEGMENTS && !continuedSlice && <TraceSegmentExample />}
@@ -832,11 +876,12 @@ const WorksheetExercise = memo(function WorksheetExercise({
         }`}
         style={
           {
-            rowGap: priorityGrid ? 50 : isIntegerTrackPractice(block.exerciseType)
-              ? `calc(${block.questionGapPx == null ? 'var(--ex-grid-row-gap)' : `${block.questionGapPx}px`} + ${TRACK_QUESTION_EXTRA_GAP}px)`
-              : block.questionGapPx,
+            '--exercise-row-gap': priorityGrid ? '50px' : isIntegerTrackPractice(block.exerciseType)
+              ? `calc(var(--question-gap, var(--ex-grid-row-gap)) + ${TRACK_QUESTION_EXTRA_GAP}px)`
+              : block.questionGapPx != null ? `${block.questionGapPx}px` : powerSamples ? '22px' : undefined,
             columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
             '--sheet-columns': blockColumns,
+            '--common-number-arguments-width': commonArgumentsWidth ? `${commonArgumentsWidth}ch` : undefined,
           } as CSSProperties
         }
       >
@@ -848,7 +893,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
         {wrapLogistiqueFigures(block.logistiqueWrappedFigures, block.items.map((item, index) => {
           const controls = questionActionsAt(index)
           const padLeft =
-            item.layout === 'algebra' ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0
+            item.layout === 'algebra' && !item.algebraAnswerBelow
+              ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0
           const draftGrid = isLogistiqueDomain(domain) ||
             (block.problemDraftGrids?.[index] ?? pageDraftGrids?.[index] ?? true)
           const oralAnswerMode =
@@ -920,6 +966,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
             ? item.pictureMath : undefined
           return (
             <ItemView
+              powerColumnSample={powerSamples?.[index % blockColumns]}
+              expandReadingChart={chartPage}
               grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
               letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
               santeVocabulary={domain === 'santé'}
@@ -953,6 +1001,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(domain) || interview || domain === 'grammaire' ||
                 domain === 'santé' || domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
               algebraPadLeft={padLeft}
+              centerAlgebraNumber={block.exerciseType === PRIORITIES_EXERCISE || exerciseTypeById[block.exerciseType]?.topic === 'equations'}
               draftGrid={draftGrid}
               cscProblemMarking={markingInDraft ? tcmMarking ?? undefined : undefined}
               problemHelp={block.problemHelp ?? false}
@@ -960,6 +1009,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               groupedProblem={groupedProblem}
               problemChoiceFormat={block.problemChoiceFormat}
               geometryWorkshopPart={block.geometryWorkshopPart}
+              coordQuestionPadding={caseBoardExtra + (block.questionPaddingPx ?? 0)}
               frisePalette={block.frisePalette}
               stackGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType) || block.exerciseType.includes('peri-aire')}
               readableGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType)}

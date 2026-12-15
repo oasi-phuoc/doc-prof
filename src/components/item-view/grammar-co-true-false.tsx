@@ -3,6 +3,7 @@ import type { GrammarCoStatement } from '../../grammaire/exercises/co-true-false
 import type { PreviewMode } from '../../math/types'
 import { sameWorksheetData } from '@/math/worksheet-build-cache'
 import { QuestionPageBreak } from '@/components/tcf/QuestionPageBreak'
+import { renderWorksheetNumerals } from '@/components/sheet-copy'
 
 export function GrammarCoTrueFalse({ statements, mode, offset = 0, breaks, onBreak, heading }: {
   heading?: string; statements: GrammarCoStatement[]; mode: PreviewMode; offset?: number; breaks?: number[]; onBreak?: (number: number) => void
@@ -36,7 +37,7 @@ const TrueFalseRow = memo(function TrueFalseRow({ statement, number, show, onBre
     <tr>
       <th scope="row">
         {onBreak && <QuestionPageBreak question={number} active={pageBreakActive} onClick={() => onBreak(number)} />}
-        <span>{number}. {statement.text}</span>
+        <span><span className="true-false-number">{number}.</span>{' '}{renderWorksheetNumerals(statement.text)}</span>
         {statement.proposedAnswer && <div><strong>Réponse proposée</strong> · {statement.proposedAnswer}</div>}
         {show && <small>{statement.evidence}</small>}
       </th>

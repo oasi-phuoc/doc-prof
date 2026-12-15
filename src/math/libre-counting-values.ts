@@ -42,6 +42,7 @@ export function countingValueEditor(item: MathItem) {
       const axis = readLineFields(adjusted, scale)
       if (typeof axis === 'string') return axis
       const { start, step, intervals, targets } = axis
+      if (data.slopePercent != null && intervals > 12) return 'Gardez au maximum 12 intervalles pour que la droite reste lisible.'
       const blanks = targets.map(n => (n - start) / step).sort((a, b) => a - b)
       if (new Set(blanks).size !== blanks.length || blanks.some(index => !Number.isInteger(index) || index < 0 || index > intervals)) {
         return 'Choisissez des nombres distincts qui tombent sur une graduation.'

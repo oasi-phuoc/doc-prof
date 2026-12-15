@@ -1,3 +1,4 @@
+import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { ADDITION_COLUMN, SUBTRACTION_COLUMN } from '@/math/column-arith'
 import { ADDITION_TABLE, SUBTRACTION_TABLE } from '@/math/op-table'
@@ -19,7 +20,10 @@ import type { ExerciseBlock } from '@/math/types'
 export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
   if (supportsComparisonAnswerFormat(type)) return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
   const numeracy = NUMERACY_VARIANTS[type as NumeracyVariantType]
-  if (numeracy) return Object.keys(numeracy).map(numeracyVariant => ({ numeracyVariant }))
+  if (numeracy) return Object.keys(numeracy).map(numeracyVariant => ({
+    numeracyVariant,
+    ...(type === PRIORITY_PLACE_GROUPS && priorityPlacementDefaults(numeracyVariant)),
+  }))
   const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType] ?? isometryVariants(type)
   if (workshop) return Object.keys(workshop).map(geometryWorkshopVariant => ({
     geometryWorkshopVariant,

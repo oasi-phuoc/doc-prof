@@ -1,3 +1,5 @@
+import { DraftCorrection } from './draft-correction'
+import type { CSSProperties } from 'react'
 import { CASE_BOARD_COLORS, DEFAULT_COORD_BOARD_LAYOUT } from '@/math/coord-reperage'
 import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
@@ -65,13 +67,11 @@ export function GeoBlock({
           <div className="geo-dual-pad">
             {stack ? <span className="field-label">Calcul</span> : null}
             <div
-              className={`draft-pad ${stack ? '' : 'draft-pad-geo '}${draftGrid ? 'with-grid' : 'plain'}${
-                padCorrection ? ' has-correction' : ''
-              }`}
+              className={`draft-pad ${stack ? '' : 'draft-pad-geo '}${draftGrid ? 'with-grid' : 'plain'}`}
               aria-label="Zone de brouillon"
             >
               {padCorrection ? (
-                <strong className="filled-answer draft-pad-answer">{padCorrection}</strong>
+                <DraftCorrection><strong className="filled-answer draft-pad-answer">{padCorrection}</strong></DraftCorrection>
               ) : null}
             </div>
           </div>
@@ -146,7 +146,7 @@ export function GeoBlock({
       {(item.calcAnswer || item.responseAnswer) && !item.propertyLines ? (
         <div className={`draft-pad draft-pad-geo ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
           {show && item.calcAnswer ? (
-            <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong>
+            <DraftCorrection><strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong></DraftCorrection>
           ) : null}
         </div>
       ) : null}
@@ -194,9 +194,11 @@ export function CoordBlock({
   item,
   mode,
   coordEdit,
+  questionPadding = 0,
 }: {
   item: MathItem
   mode: PreviewMode
+  questionPadding?: number
   coordEdit?: {
     selectedKind: CoordShape | null
     placingOrigin?: boolean
@@ -212,13 +214,14 @@ export function CoordBlock({
   const columns = item.coordColumns
   const scene = item.coordScene
   if (scene && questions.some(question => question.choices?.length)) {
-    return <div className="coord-point-qcm">
+    const rows = Math.ceil(questions.length / 2)
+    return <div className="coord-point-qcm" data-rows={rows} style={{ '--coord-question-interspaces': rows - 1 } as CSSProperties}>
       <CoordGrid scene={scene} />
       <ul className="coord-point-questions">
         {questions.map(({ prompt, answer, choices }) => <li key={prompt}>
           <strong>{prompt}</strong>
           <div className="coord-point-options">
-            {choices?.map(choice => <span key={choice} className={`select-pill${show && choice === answer ? ' selected' : ''}`}>{choice}</span>)}
+            {choices?.map(choice => <span key={choice} className={`coord-choice${show && choice === answer ? ' selected' : ''}`}>{choice}</span>)}
           </div>
         </li>)}
       </ul>
@@ -227,6 +230,13 @@ export function CoordBlock({
   const csc = item.cscTask?.kind === 'coordinates-left'
   const caseLayout = !csc && scene?.variant === 'cells' ? scene.boardLayout ?? DEFAULT_COORD_BOARD_LAYOUT : undefined
   const hasColoredShapes = csc || Boolean(caseLayout)
+  const cellMm = scene?.cellMm ?? 8
+  const questionRows = Math.ceil(questions.length / 2)
+  // Réserver de la place aux graduations et aux lignes de questions.
+  const availableMm = 168 - 14 - (25 + (4 + questionPadding) * Math.max(0, questionRows - 1)) * 25.4 / 96
+  const shapeCellMm = caseLayout && scene
+    ? Math.max(3, Math.min(2 * cellMm, availableMm / (scene.rows + questionRows * 0.32 * 1.8), (availableMm - 7 * questionRows) / scene.rows))
+    : csc ? 2 * cellMm : undefined
   const shapeColors = hasColoredShapes ? Object.fromEntries((scene?.marks ?? []).map((mark, index) =>
     [mark.kind, CASE_BOARD_COLORS[index % (csc ? 6 : CASE_BOARD_COLORS.length)]])) : undefined
   const hasLines = Boolean(scene?.lines?.length)
@@ -320,7 +330,7 @@ export function CoordBlock({
       ) : null}
       {isConstruct && scene?.hideAxes && item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <CoordGrid
-        cellScale={hasColoredShapes ? 2 : 1}
+        cellScale={shapeCellMm ? shapeCellMm / cellMm : 1}
         paddedLabels={hasColoredShapes}
         rowLabelsRight={csc || caseLayout?.rowLabels === 'right'}
         columnLabelsTop={caseLayout?.columnLabels === 'top'}
@@ -409,13 +419,15 @@ export function CoordBlock({
                 <div
                   className={`coord-question${isDraw ? ' is-draw' : ''}`}
                   key={`${question.prompt}-${index}`}
+                  style={isPlace && scene?.variant === 'axes'
+                    ? { '--coord-card-hue': (index * 137.5 + 215) % 360 } as CSSProperties : undefined}
                 >
                   {numbered || caseLayout ? <span className="coord-question-num">{index + 1}.</span> : null}
                   {showShape ? (
                     <span className="coord-question-icon" data-coord-shape={hasColoredShapes ? question.kind : undefined}
                       role={hasColoredShapes ? 'img' : undefined} aria-label={hasColoredShapes ? question.prompt : undefined}
                       style={{ color: shapeColors?.[question.kind!] }}>
-                      <CoordShapeButton kind={question.kind!} size={16} cellMm={csc ? (scene?.cellMm ?? 8) * 2 : undefined} />
+                      <CoordShapeButton kind={question.kind!} size={16} cellMm={shapeCellMm} />
                     </span>
                   ) : null}
                   {!csc && (!caseLayout || !showShape) && <span className="coord-question-label">
