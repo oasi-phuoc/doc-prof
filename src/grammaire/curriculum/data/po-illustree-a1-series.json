@@ -10672,6 +10672,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Se retrouver à la pause\nDeux élèves prennent rendez-vous pendant la pause.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Donnez l’heure et annoncez un rendez-vous.",
+      "answers": [
+        "Ils prévoient de se retrouver à dix heures et demie. L’horloge indique l’heure de la pause. Elle attend près du banc et il la rejoint.",
+        "— On se retrouve à quelle heure ?\n— À dix heures et demie, près du banc."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 23,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1339b329fb37bbc10e164f1f54d8ab03c9d89c04483709afa137601cb2e20cad.webp",
+          "sha256": "1339b329fb37bbc10e164f1f54d8ab03c9d89c04483709afa137601cb2e20cad",
+          "alt": "Deux élèves écrivent l’heure de la pause.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd66d18b5d0b91a7a963f40af94082b84e0d6456400e3b0dfa269de2ad079509.webp",
+          "sha256": "dd66d18b5d0b91a7a963f40af94082b84e0d6456400e3b0dfa269de2ad079509",
+          "alt": "L’horloge indique dix heures et demie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/30181b4570a4852230d79e090c2b535d2ae5c3eb2a1ee91ac6b534c25a8a1ad5.webp",
+          "sha256": "30181b4570a4852230d79e090c2b535d2ae5c3eb2a1ee91ac6b534c25a8a1ad5",
+          "alt": "Une élève attend devant le banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/774b9c0443c3cde36abd125039f7c58af7b051048713e5835d7d9d0345f44790.webp",
+          "sha256": "774b9c0443c3cde36abd125039f7c58af7b051048713e5835d7d9d0345f44790",
+          "alt": "Son camarade la rejoint près du banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le premier jour de l’exposition\nUne équipe prépare l’ouverture d’une exposition.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Donnez la date d’ouverture.",
+      "answers": [
+        "L’équipe accroche les tableaux et installe l’affiche. L’exposition ouvre le samedi 21 juin. Les portes s’ouvrent et les premiers visiteurs entrent.",
+        "— Quand l’exposition ouvre-t-elle ?\n— Le samedi 21 juin."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 24,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/fcaed849c8379505c0e20bdbe976d2451962d74a25355c697d5d86b8146fcc37.webp",
+          "sha256": "fcaed849c8379505c0e20bdbe976d2451962d74a25355c697d5d86b8146fcc37",
+          "alt": "Une femme et un homme accrochent les tableaux de l’exposition.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/8c29751c0b707f1bdf1774d244d4f1f2d4bdfcdc92861457bb477672828c4899.webp",
+          "sha256": "8c29751c0b707f1bdf1774d244d4f1f2d4bdfcdc92861457bb477672828c4899",
+          "alt": "Ils montrent l’affiche du samedi 21 juin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0672b9560678a3f4be352e306ea4704000174b5bee2ba49b4592fda951aa9c10.webp",
+          "sha256": "0672b9560678a3f4be352e306ea4704000174b5bee2ba49b4592fda951aa9c10",
+          "alt": "Ils ouvrent les portes de la galerie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/253fed90821608877375ee1287dc202825f6dca4366d9ea1bfa19a129cf62405.webp",
+          "sha256": "253fed90821608877375ee1287dc202825f6dca4366d9ea1bfa19a129cf62405",
+          "alt": "Les premiers visiteurs entrent dans la galerie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

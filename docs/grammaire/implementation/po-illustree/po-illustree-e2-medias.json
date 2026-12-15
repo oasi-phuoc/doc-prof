@@ -252,6 +252,90 @@
           "sha256": "34f0e144dfcf839a81b080e782b87241985e3bda099ba903b94343bb8de925fd"
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-07",
+      "niveau": "A1",
+      "titre": "Se retrouver à la pause",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-07-01.webp",
+          "alt": "Deux élèves écrivent l’heure de la pause.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1339b329fb37bbc10e164f1f54d8ab03c9d89c04483709afa137601cb2e20cad"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-07-02.webp",
+          "alt": "L’horloge indique dix heures et demie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dd66d18b5d0b91a7a963f40af94082b84e0d6456400e3b0dfa269de2ad079509"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-07-03.webp",
+          "alt": "Une élève attend devant le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "30181b4570a4852230d79e090c2b535d2ae5c3eb2a1ee91ac6b534c25a8a1ad5"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-07-04.webp",
+          "alt": "Son camarade la rejoint près du banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "774b9c0443c3cde36abd125039f7c58af7b051048713e5835d7d9d0345f44790"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-08",
+      "niveau": "A1",
+      "titre": "Le premier jour de l’exposition",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-08-01.webp",
+          "alt": "Une femme et un homme accrochent les tableaux de l’exposition.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fcaed849c8379505c0e20bdbe976d2451962d74a25355c697d5d86b8146fcc37"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-08-02.webp",
+          "alt": "Ils montrent l’affiche du samedi 21 juin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8c29751c0b707f1bdf1774d244d4f1f2d4bdfcdc92861457bb477672828c4899"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-08-03.webp",
+          "alt": "Ils ouvrent les portes de la galerie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0672b9560678a3f4be352e306ea4704000174b5bee2ba49b4592fda951aa9c10"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-08-04.webp",
+          "alt": "Les premiers visiteurs entrent dans la galerie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "253fed90821608877375ee1287dc202825f6dca4366d9ea1bfa19a129cf62405"
+        }
+      ]
     }
   ]
 }
