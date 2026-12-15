@@ -55,7 +55,7 @@ import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
 import { entriesToText } from '@/jeux/parse'
 import { isJeuxType } from '@/jeux/templates'
 import {
-  AXES_DEFAULT_COLS,
+  AXES_DEFAULT_COLS, READING_GRID_CELL_MM, READING_GRID_SIZE,
   AXES_DEFAULT_ROWS,
   DEFAULT_CELL_MM,
   DEFAULT_FORMES_CELL_MM,
@@ -239,6 +239,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     numberDrawingMode: prev?.exerciseType === type.id ? prev.numberDrawingMode : undefined,
     numberDrawingTemplateId: prev?.exerciseType === type.id ? prev.numberDrawingTemplateId : undefined,
     exerciseType: type.id,
+    coordReadCount: prev?.exerciseType === type.id ? prev.coordReadCount : undefined,
+    coordPlaceCount: prev?.exerciseType === type.id ? prev.coordPlaceCount : undefined,
     mathTheoryStepNumbering: prev?.exerciseType === type.id ? prev.mathTheoryStepNumbering : undefined,
     sheetTitle: prev?.exerciseType === type.id ? prev.sheetTitle : undefined,
     answerLineHeightPx: prev?.exerciseType === type.id ? prev.answerLineHeightPx : undefined,
@@ -641,13 +643,13 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
             coordLibre:
               isCadrans || isTransform || isDroites || isConstruire ? false : undefined,
             coordQuestionsLibre: undefined,
-            coordCols: AXES_DEFAULT_COLS,
-            coordRows: AXES_DEFAULT_ROWS,
+            coordCols: type.id === 'reperage-cadrans-lire' ? READING_GRID_SIZE : AXES_DEFAULT_COLS,
+            coordRows: type.id === 'reperage-cadrans-lire' ? READING_GRID_SIZE : AXES_DEFAULT_ROWS,
             coordAxis: undefined,
             coordMarks: isCadrans || isTransform ? [] : undefined,
             coordGivenCount: undefined,
             coordRange: undefined,
-            coordCellMm: DEFAULT_CELL_MM,
+            coordCellMm: type.id === 'reperage-cadrans-lire' ? READING_GRID_CELL_MM : DEFAULT_CELL_MM,
             coordUnitSquares: DEFAULT_UNIT_SQUARES,
             coordOriginCol: undefined,
             coordOriginRow: undefined,

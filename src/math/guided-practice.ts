@@ -173,7 +173,7 @@ export function tryGenerateGuidedPractice(
   if (typeId === REAL_MAP_TYPE) {
     const grid = realMapGrid(realMap?.columns, realMap?.rows, realMapPlan(realMap?.planId).grid)
     const plan = realMapPlan(realMap?.planId, grid)
-    return [mapPracticeItem({ ...realMap, ...grid, planId: plan.id, target: int(rng, 0, plan.places.length - 1) })]
+    return [mapPracticeItem({ ...realMap, ...grid, planId: plan.id, target: int(rng, 0, plan.places.length - 1), questionSeed: int(rng, 1, 1_000_000_000) })]
   }
   return tryGenerateCfrGuided(typeId, rng, count, difficulty)
 }

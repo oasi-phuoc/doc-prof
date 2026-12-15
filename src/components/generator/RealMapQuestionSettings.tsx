@@ -34,7 +34,10 @@ export function RealMapQuestionSettings({ data, update }: {
       const choices = bank.filter(entry => entry.id === id || !chosenIds.has(entry.id))
       const kinds = [...new Set(choices.map(choice => choice.question.kind))]
       const sameType = choices.filter(choice => choice.question.kind === question.kind)
-      const distinct = [...new Map(sameType.map(entry => [entry.id === id ? id : plain(entry.question.prompt), entry])).values()]
+      const byPrompt = new Map(sameType.map(entry => [plain(entry.question.prompt), entry]))
+      const current = sameType.find(entry => entry.id === id)
+      if (current) byPrompt.set(plain(current.question.prompt), current)
+      const distinct = [...byPrompt.values()]
       return <div>
         <SelectBox label={`Type de la question ${slot + 1}`} value={question.kind} onChange={kind => {
           const next = choices.find(choice => choice.question.kind === kind)

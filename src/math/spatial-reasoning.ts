@@ -376,33 +376,44 @@ export function resolveCircularGrid(config: Pick<PageConfig, 'coordCols' | 'coor
   }
 }
 
+export const MAX_GRID_TASK_SHAPES = 6
+
+export function gridTaskCounts(config: Pick<PageConfig, 'coordReadCount' | 'coordPlaceCount'>, capacity: number) {
+  const count = (value = 4) => Math.min(MAX_GRID_TASK_SHAPES, Math.max(1, Math.round(value)))
+  const read = Math.min(count(config.coordReadCount), capacity - 1)
+  const place = Math.min(count(config.coordPlaceCount), capacity - read)
+  return { read, place }
+}
+
 function readGrid(grid: GridKind, rng: Rng, difficulty: Difficulty, custom?: {
   columns: number; rows: number; caseMm?: number; boardLayout?: CoordBoardLayout
-}): MathItem {
+}, config: Pick<PageConfig, 'coordReadCount' | 'coordPlaceCount'> = {}): MathItem {
   const size = difficulty === 'avance' ? 6 : 5
   const columns = custom?.columns ?? (grid === 'circle' ? size + 2 : grid === 'rectangle' ? size + 1 : size)
   const rows = custom?.rows ?? (grid === 'circle' ? size - 1 : grid === 'rectangle' ? size - 1 : size)
   const spots = shuffle(rng, Array.from({ length: columns * rows }, (_, index) => ({ x: index % columns, y: Math.floor(index / columns) })))
   const coordinateGrid = grid === 'circle' || grid === 'oblique'
   const symbols = coordinateGrid ? COORD_SHAPES : simpleGridSymbols
-  const markCount = !coordinateGrid && difficulty === 'avance' ? 5 : 4
+  const counts = coordinateGrid ? gridTaskCounts(config, spots.length)
+    : { read: 2, place: difficulty === 'avance' ? 3 : 2 }
+  const markCount = counts.read + counts.place
   const marks = shuffle<GridSymbol>(rng, symbols).slice(0, Math.min(markCount, spots.length))
     .map((symbol, i) => ({ ...spots[i]!, symbol }))
-  const place = marks.slice(2)
-  const read = marks.slice(0, 2)
+  const place = marks.slice(counts.read)
+  const read = marks.slice(0, counts.read)
   return { layout: 'text', spatialReasoning: { kind: 'grid', grid, columns, rows, read, place, ...custom },
     answer: gridMarksAnswer([...read, ...place]) }
 }
 
 export function circularGridItem(config: PageConfig, rng: Rng): MathItem {
   const { branches, circles } = resolveCircularGrid(config)
-  return readGrid('circle', rng, config.difficulty ?? 'moyen', { columns: branches, rows: circles })
+  return readGrid('circle', rng, config.difficulty ?? 'moyen', { columns: branches, rows: circles }, config)
 }
 
 export function obliqueGridItem(config: PageConfig, rng: Rng): MathItem {
   const { cols, rows, cellMm } = resolveCaseBoardGrid(config)
   const boardLayout = config.coordBoardLayout ?? { ...DEFAULT_COORD_BOARD_LAYOUT, columnLabels: 'top', rowLabels: 'left' }
-  return readGrid('oblique', rng, config.difficulty ?? 'moyen', { columns: cols, rows, caseMm: cellMm * 2, boardLayout })
+  return readGrid('oblique', rng, config.difficulty ?? 'moyen', { columns: cols, rows, caseMm: cellMm * 2, boardLayout }, config)
 }
 
 export function tryGenerateSpatialReasoning(type: string, rng: Rng, count: number, difficulty: Difficulty): MathItem[] | undefined {

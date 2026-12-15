@@ -326,7 +326,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     (hasStudyTheory || modeledMath ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
-  const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
+  const largePlan = page.domain === 'géométrie' && (realMapPart === 'combined' || page.blocks.some(({ exerciseType }) =>
+    [geometryPractice.coordinates, 'reperage-identifier-cadran', 'reperage-cadrans-lire', 'reperage-plan-vallee'].includes(exerciseType)))
+  const compactMathHeader = largePlan || Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
         MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES,

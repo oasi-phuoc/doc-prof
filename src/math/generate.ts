@@ -1033,7 +1033,11 @@ export function buildPage(
         const current = originalItem.spatialReasoning
         const fresh = result.items[index]?.spatialReasoning
         if (current?.kind === 'grid' && fresh?.kind === 'grid') {
-          const { read } = current
+          if ((block.coordReadCount !== undefined || block.coordPlaceCount !== undefined) &&
+            (current.read.length < fresh.read.length || current.place.length < fresh.place.length)) {
+            return { ...originalItem, ...result.items[index]! }
+          }
+          const read = current.read.slice(0, fresh.read.length)
           const place = current.place.slice(0, fresh.place.length)
           const marks = [...read, ...place]
           if (marks.some(mark => mark.x >= fresh.columns || mark.y >= fresh.rows)) {
@@ -1370,7 +1374,7 @@ export function buildPage(
         return { ...clean, ...mapPracticeItem({
           planId: block.realMapId ?? planId, columns: block.realMapColumns ?? (legacyGenevaGrid ? undefined : columns),
           rows: block.realMapRows ?? (legacyGenevaGrid ? undefined : rows), notation: block.realMapNotation ?? notation,
-          background: block.sionMapBackground ?? background, target,
+          background: block.sionMapBackground ?? background, target, questionSeed: clean.sionMap.questionSeed,
           questionCount: block.realMapQuestionCount ?? questionCount, questionSelection: block.realMapQuestionSelection,
         }) }
       }

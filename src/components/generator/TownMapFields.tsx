@@ -1,5 +1,5 @@
 import { ActivityQuestions } from './ActivityQuestions'
-import { isTownMapReliefQuestion, townMapPresentationFor, townMapLayerLabels, townMapLayers, townMapQuestionCount,
+import { townMapBank, townMapItem, isTownMapReliefQuestion, townMapPresentationFor, townMapLayerLabels, townMapLayers, townMapQuestionCount,
   townMapQuestionLabels, townMapTask, townPlan, TOWN_MAP_MAX_QUESTIONS, type TownMapLayer,
   type TownMapPractice, type TownMapQuestionKind } from '@/math/town-map'
 import { originalTownMap, townMapScenes } from '@/math/town-map-scenes'
@@ -57,6 +57,7 @@ export function TownMapQuestionSettings({ practice, block, updatePage }: {
 }) {
   const plan = townPlan(practice.sceneId)
   const questions = practice.questions.filter(question => !isTownMapReliefQuestion(question))
+  const bank = townMapBank()
   const kinds = Object.keys(townMapQuestionLabels) as TownMapQuestionKind[]
   return <ActivityQuestions items={questions} question={(_, index) => ({ id: index })} as="div" className="real-map-question-settings">
     {(question, index) => <div>
@@ -66,10 +67,21 @@ export function TownMapQuestionSettings({ practice, block, updatePage }: {
           types[index] = kinds.find(kind => kind === value) ?? null
           updatePage({ townMapQuestionTypes: Array.from(types, kind => kind ?? null) })
         }}>
-        <option value="">Mélange automatique</option>
+        <option value="">Type par défaut</option>
         {kinds.map(kind => <option key={kind} value={kind}>{townMapQuestionLabels[kind]}</option>)}
       </SelectBox>
-      <p>{townMapTask(question, plan).prompt}</p>
+      <SelectBox label="Banque de la carte" value={townMapTask(question, plan).prompt}
+        onChange={value => {
+          const choice = bank[question.kind].find(entry => townMapTask(entry, plan).prompt === value)
+          if (!choice) return
+          const next = questions.map((entry, slot) => slot === index ? choice : entry)
+          updatePage({ libreItems: [townMapItem(next, practice.sceneId, practice.presentation)] })
+        }}>
+        {bank[question.kind].map(entry => {
+          const prompt = townMapTask(entry, plan).prompt
+          return <option key={prompt} value={prompt}>{prompt}</option>
+        })}
+      </SelectBox>
     </div>}
   </ActivityQuestions>
 }

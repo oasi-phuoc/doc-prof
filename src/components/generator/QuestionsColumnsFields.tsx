@@ -4,6 +4,7 @@ import { PositionSceneSettings } from './PositionSceneSettings'
 import { positionSceneDetails } from '@/math/position-scenes'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CHOOSE_MEASUREMENT_UNIT } from '@/math/measurement-practice'
+import { CIRCULAR_GRID, OBLIQUE_GRID, gridTaskCounts, MAX_GRID_TASK_SHAPES } from '@/math/spatial-reasoning'
 import { isReperageFormes } from '@/math/coord-reperage'
 import { geometryPractice } from '@/math/geometry-curriculum-practice'
 import { reperageExercises } from '@/math/reperage-practice'
@@ -349,6 +350,18 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const isAlphaWordGrid = soutienKind === 'lire-grille' || soutienKind === 'lire-cursive' || soutienKind === 'entourer'
   const sheetBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
   const sheetItems = sheetBlock?.items ?? []
+  const gridTasks = activeBlock.exerciseType === OBLIQUE_GRID || activeBlock.exerciseType === CIRCULAR_GRID
+  const grid = sheetItems[0]?.spatialReasoning
+  const gridCounts = grid?.kind === 'grid' ? { read: grid.read.length, place: grid.place.length }
+    : gridTaskCounts(activeBlock, MAX_GRID_TASK_SHAPES * 2)
+  function updateGridCounts(read: number, place: number) {
+    const counts = gridTaskCounts({ coordReadCount: read, coordPlaceCount: place }, MAX_GRID_TASK_SHAPES * 2)
+    const minRows = grid?.kind === 'grid' ? Math.ceil((counts.read + counts.place) / grid.columns) : 0
+    updatePage({
+      coordReadCount: counts.read, coordPlaceCount: counts.place,
+      ...(grid?.kind === 'grid' && minRows > grid.rows ? { coordRows: minRows } : {}),
+    })
+  }
   const canChooseGrammarStatements = activeSheet?.domain === 'grammaire' && sheetItems.some((item) => item.grammarCoTrueFalse)
   const hasOuterColumns = sheetItems.length > 1 &&
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
@@ -452,7 +465,17 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   value={closestGroupCount(activeBlock.closestGroupCount, activeBlock.exerciseType)}
                   onChange={event => updatePage({ closestGroupCount: closestGroupCount(event.currentTarget.valueAsNumber, activeBlock.exerciseType) })} />
               </label>}
-              {countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
+              {gridTasks && <>
+                <label className="select-shell"><span>Formes à trouver</span>
+                  <NumberEntry className="pill-input" min={1} max={MAX_GRID_TASK_SHAPES} value={gridCounts.read}
+                    onChange={event => updateGridCounts(event.currentTarget.valueAsNumber, gridCounts.place)} />
+                </label>
+                <label className="select-shell"><span>Formes à dessiner</span>
+                  <NumberEntry className="pill-input" min={1} max={MAX_GRID_TASK_SHAPES} value={gridCounts.place}
+                    onChange={event => updateGridCounts(gridCounts.read, event.currentTarget.valueAsNumber)} />
+                </label>
+              </>}
+              {gridTasks || countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||

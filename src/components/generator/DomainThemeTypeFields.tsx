@@ -1,3 +1,4 @@
+import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { isometryVariants } from '@/math/isometry'
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
@@ -81,7 +82,7 @@ import {
   isReperageComposer,
   isReperageFormes,
   remapMarksToOrigin,
-  resolveAxesGrid,
+  resolveAxesGrid, READING_GRID_SIZE, READING_GRID_CELL_MM,
 } from '@/math/coord-reperage'
 import { QUAD_SHAPE_LABELS } from '@/math/mesures'
 import { TcfCoAudioSlotsPicker, tcfCoAudioSlotCount } from '@/tcf/co-audio-slots'
@@ -242,7 +243,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
   const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants ||
     comparisonFormat || workshopVariants || isReperageFormes(activeBlock.exerciseType) ||
-    [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
+    [geometryPractice.coordinates, CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const isPq = activePage.domain === LOGISTIQUE_PQ_DOMAIN
   const currentExercise = isPq ? logistiquePqExerciseType(activeBlock.exerciseType)
@@ -453,6 +454,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     (isReperageFormes(value) && isReperageFormes(activeBlock.exerciseType)) ||
                     (isReperageCadrans(value) && isReperageCadrans(activeBlock.exerciseType))
                   ) {
+                    const readingDefaults = value === 'reperage-cadrans-lire' && !activeBlock.coordLibre
+                      ? { coordCols: READING_GRID_SIZE, coordRows: READING_GRID_SIZE, coordCellMm: READING_GRID_CELL_MM } as const
+                      : {}
                     const fromComposer = isReperageComposer(activeBlock.exerciseType)
                     const toComposer = isReperageComposer(value)
                     if (fromComposer !== toComposer && isReperageCadrans(value)) {
@@ -472,6 +476,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                         topic: type.topic,
                         track: type.track,
                         coordLibre: activeBlock.coordLibre,
+                        ...readingDefaults,
                         coordMarks: remapped,
                         coordOriginCol: toComposer ? center.col : undefined,
                         coordOriginRow: toComposer ? center.row : undefined,
@@ -484,6 +489,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                       topic: type.topic,
                       track: type.track,
                       coordLibre: activeBlock.coordLibre,
+                      ...readingDefaults,
                     })
                     return
                   }
@@ -577,6 +583,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value, count: 1 })}>
                   <option value="filles">Filles</option>
                   <option value="garcons">Garçons</option>
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === geometryPractice.coordinates && (
+                <SelectBox label="Variante" value={quadrantSettings(activeBlock).variant}
+                  onChange={reperageVariant => updatePage({ reperageVariant })}>
+                  {Object.entries(quadrantVariants).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
               {isReperageFormes(activeBlock.exerciseType) && (

@@ -115,11 +115,18 @@ try {
       await qcm.locator('img.coord-grid').waitFor()
       const qs = await qcm.locator('.coord-point-questions').boundingBox()
       const grid = await qcm.locator('.coord-axes-wrap').boundingBox()
-      assert(qs.x >= grid.x + grid.width)
-      assert(Math.abs(qs.y + qs.height / 2 - (grid.y + grid.height / 2)) < 2)
+      assert(qs.y >= grid.y + grid.height)
+      assert(Math.abs(qs.x + qs.width / 2 - (grid.x + grid.width / 2)) < 2)
       const bounds = await qcm.locator('.coord-point-questions > li').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()))
       assert.equal(bounds.length, 4)
-      assert(bounds.every(({ x, y }, i) => Math.abs(x - bounds[0].x) < 1 && (i === 0 || y > bounds[i - 1].y)))
+      assert(bounds[1].x > bounds[0].x && bounds[2].y > bounds[0].y)
+      assert(bounds.every(({ x, y }, i) => Math.abs(x - bounds[i % 2].x) < 1 && Math.abs(y - bounds[i - i % 2].y) < 1))
+      const choices = await qcm.locator('.coord-point-options').first().locator('.coord-choice').evaluateAll(nodes =>
+        nodes.map(node => ({ wide: node.offsetWidth > node.offsetHeight, rounded: parseFloat(getComputedStyle(node).borderRadius) > 0,
+          color: getComputedStyle(node).borderColor })))
+      assert.equal(choices.length, type === 'reperage-premier-quadrant' ? 3 : 4)
+      assert(choices.every(choice => choice.wide && choice.rounded))
+      assert.equal(new Set(choices.map(choice => choice.color)).size, choices.length)
     }
     await checkCenter()
     const panel = page.locator('#activity-editor')
@@ -138,7 +145,7 @@ try {
       await checkCenter()
     }
     if (type === 'reperage-identifier-cadran') {
-      await panel.getByRole('button', { name: 'Côté du carré · 6 mm', exact: true }).click()
+      await panel.getByRole('button', { name: 'Côté du carré · 10 mm', exact: true }).click()
       assert.deepEqual(await page.getByRole('listbox', { name: 'Côté du carré' }).getByRole('option').allTextContents(), ['6 mm', '10 mm', '14 mm'])
       await page.getByRole('option', { name: '14 mm', exact: true }).click()
       await checkCenter()

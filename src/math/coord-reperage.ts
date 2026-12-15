@@ -15,6 +15,8 @@ import type {
   PageConfig,
 } from './types'
 
+export const READING_GRID_SIZE = 14
+export const READING_GRID_CELL_MM = 10
 export const AXES_DEFAULT_COLS = 26
 export const AXES_DEFAULT_ROWS = 18
 export const DEFAULT_CELL_MM = 6
@@ -137,14 +139,15 @@ export function axesExtent(cols: number, rows: number, unitSquares: CoordUnitSqu
   }
 }
 
-export function resolveAxesGrid(config: Pick<PageConfig, 'coordCols' | 'coordRows' | 'coordRange' | 'coordCellMm' | 'coordUnitSquares' | 'difficulty' | 'worksheetPaper'>, difficulty?: Difficulty): AxesGrid {
+export function resolveAxesGrid(config: { exerciseType?: string } & Pick<PageConfig, 'coordCols' | 'coordRows' | 'coordRange' | 'coordCellMm' | 'coordUnitSquares' | 'difficulty' | 'worksheetPaper'>, difficulty?: Difficulty): AxesGrid {
   const level = difficulty ?? config.difficulty ?? 'moyen'
-  const cellMm = clampCellMm(config.coordCellMm)
+  const reading = config.exerciseType === 'reperage-cadrans-lire'
+  const cellMm = clampCellMm(config.coordCellMm ?? (reading ? READING_GRID_CELL_MM : undefined))
   const unitSquares = clampUnitSquares(config.coordUnitSquares)
   const fallbackFromRange =
     config.coordRange != null ? clampCoordRange(config.coordRange) * 2 * unitSquares : undefined
-  const fallbackCols = fallbackFromRange ?? AXES_DEFAULT_COLS
-  const fallbackRows = fallbackFromRange ?? AXES_DEFAULT_ROWS
+  const fallbackCols = fallbackFromRange ?? (reading ? READING_GRID_SIZE : AXES_DEFAULT_COLS)
+  const fallbackRows = fallbackFromRange ?? (reading ? READING_GRID_SIZE : AXES_DEFAULT_ROWS)
   const paper = config.worksheetPaper
   const cols = paper === 'a5'
     ? evenBetween(config.coordCols ?? fallbackCols, 2, 2 * Math.floor(118 / (2 * cellMm)))

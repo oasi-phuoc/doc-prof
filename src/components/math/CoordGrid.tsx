@@ -115,8 +115,12 @@ export function CoordShapeGlyph({
   }
 }
 
+function cellGlyphSize(cellMm: number) {
+  return Math.max(1.4, cellMm * 0.32)
+}
+
 export function CoordShapeButton({ kind, size = 22, cellMm }: { kind: CoordShape; size?: number; cellMm?: number }) {
-  const glyph=cellMm===undefined?8:Math.max(1.4,cellMm*.32)
+  const glyph = cellMm === undefined ? 8 : cellGlyphSize(cellMm)
   const extent=cellMm===undefined?22:glyph*1.8
   return (
     <svg viewBox={`0 0 ${extent} ${extent}`} width={cellMm===undefined?size:`${extent}mm`} height={cellMm===undefined?size:`${extent}mm`} aria-hidden>
@@ -173,7 +177,7 @@ function CellsScene({
   const svgW = padL + gridW + padR
   const svgH = padT + gridH + padB
   const markAt = (x: number, y: number) => scene.marks.find((m) => m.x === x && m.y === y)
-  const glyph = Math.max(1.4, cellMm * 0.32)
+  const glyph = cellGlyphSize(cellMm)
   const Diagram = editable ? 'svg' : RasterDiagram
 
   return (
@@ -395,7 +399,7 @@ function AxesScene({
   const showOrigin = Boolean(scene.showOrigin)
   const step = scene.step ?? 1
   const basePads = mmPads('axes')
-  const padL = basePads.padL
+  const padL = scene.gridSizeMm ? 9 : basePads.padL
   const padR = basePads.padR + (axisArrows ? 3 : 0)
   const padT = basePads.padT + (axisArrows ? 3 : 0)
   const padB = basePads.padB
@@ -428,7 +432,7 @@ function AxesScene({
   const arrowLen = Math.max(2.2, decorationCellMm * 0.45)
   const arrowHalf = Math.max(1.1, decorationCellMm * 0.22)
   // Cadran I (marge −1) : flèches un peu au-delà de la dernière case, sans case ni graduation supplémentaires.
-  const axisOvershoot = scene.originZeroInNegCell ? Math.max(arrowLen + 0.4, decorationCellMm * 0.55) : 0
+  const axisOvershoot = scene.gridSizeMm ? 3 : scene.originZeroInNegCell ? Math.max(arrowLen + 0.4, decorationCellMm * 0.55) : 0
   const axisTipX = colX(cols) + axisOvershoot
   const axisTipY = rowY(rows) - axisOvershoot
   const Diagram = editable || placingOrigin ? 'svg' : RasterDiagram
@@ -627,7 +631,7 @@ function AxesScene({
         ? tickX.map((v) => {
             const onX = to(v, 0)
             return (
-              <text key={`lx-${v}`} x={onX.cx} y={onX.cy + 3.2} className="axis-label" textAnchor="middle" fontSize={3.4}>
+              <text key={`lx-${v}`} x={onX.cx} y={onX.cy + (!scene.gridSizeMm ? 3.2 : originRow === rows ? -2 : 3.6)} className="axis-label" textAnchor="middle" fontSize={3.4}>
                 {formatAxesNum(v)}
               </text>
             )
@@ -637,19 +641,20 @@ function AxesScene({
         ? tickY.map((v) => {
             const onY = to(0, v)
             return (
-              <text key={`ly-${v}`} x={onY.cx - 1.2} y={onY.cy + 0.8} className="axis-label" textAnchor="end" fontSize={3.4}>
+              <text key={`ly-${v}`} x={onY.cx + (!scene.gridSizeMm ? -1.2 : originCol === cols ? 1.8 : -1.8)} y={onY.cy + (scene.gridSizeMm ? 1.05 : 0.8)}
+                className="axis-label" textAnchor={scene.gridSizeMm && originCol === cols ? 'start' : 'end'} fontSize={3.4}>
                 {formatAxesNum(v)}
               </text>
             )
           })
         : null}
       {showAxisLabels ? (
-        <text x={padL + gridW + 0.8} y={to(0, 0).cy - 1.2} className="axis-label" fontSize={3.4}>
+        <text x={(scene.gridSizeMm ? axisTipX : padL + gridW) + 0.8} y={to(0, 0).cy - 1.2} className="axis-label" fontSize={3.4}>
           x
         </text>
       ) : null}
       {showAxisLabels ? (
-        <text x={to(0, 0).cx + 1.4} y={padT - 0.6} className="axis-label" fontSize={3.4}>
+        <text x={to(0, 0).cx + 1.4} y={(scene.gridSizeMm ? axisTipY : padT) - 0.6} className="axis-label" fontSize={3.4}>
           y
         </text>
       ) : null}
@@ -681,7 +686,8 @@ function AxesScene({
                 y2={to(0, 0).cy + decorationCellMm * 0.45}
                 className="origin-mark"
               />
-              <text x={to(0, 0).cx + 1.5} y={to(0, 0).cy - 1.4} className="origin-label" fontSize={3.4}>
+              <text x={to(0, 0).cx + (scene.gridSizeMm && originCol === cols ? -5 : 1.5)}
+                y={to(0, 0).cy + (scene.gridSizeMm && originRow === rows ? 4 : -1.4)} className="origin-label" fontSize={3.4}>
                 O
               </text>
             </>

@@ -1092,6 +1092,7 @@ export type RealMapSettings = {
   rows?: number
   notation?: 'cases' | 'coordinates'
   questionCount?: number
+  questionSeed?: number
   questionSelection?: import('./real-map-practice').MapQuestionSelection
 }
 
@@ -1314,6 +1315,8 @@ export type ExerciseBlock = {
   coordRows?: number
   coordAxis?: CoordAxis
   coordBoardLayout?: CoordBoardLayout
+  coordReadCount?: number
+  coordPlaceCount?: number
   coordSymmetryAxis?: 'x' | 'y'
   coordMarks?: CoordMark[]
   /** Nombre de points dont les coordonnées sont données en composition automatique. */

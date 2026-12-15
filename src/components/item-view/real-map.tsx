@@ -1,6 +1,5 @@
-import { Fragment, useId } from 'react'
-import { formalActivityWording } from '@/lib/activity-wording'
-import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
+import { useId } from 'react'
+import { MapPrompt } from './map-prompt'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 import { CoordinateResponse } from '@/components/math/CoordinateResponse'
 import { DEFAULT_REAL_MAP_ID, GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_COLUMNS, type MapPoint } from '@/math/real-map-catalog'
@@ -160,10 +159,9 @@ export function RealMapQuestions({ data, mode }: { data: RealMapItem; mode: Prev
       <ol className="real-map-question-list">
         {questions.map((question, index) => (
           <li key={index}>
-            <p>{formalActivityWording(question.prompt).split('**').map((part, i) => i % 2
-              ? <strong key={i} style={question.kind === 'draw' && (part === question.color.name || part === `en ${question.color.name}`)
-                ? { color: question.color.ink } : undefined}>{part}</strong> : <Fragment key={i}>{renderSheetCopy(part, true)}</Fragment>)}</p>
-            {'hint' in question && question.hint && <small>{renderActivityPrompt(question.hint)}</small>}
+            <span className="map-question-number">{index + 1}.</span>
+            <p><MapPrompt text={question.prompt} /></p>
+            {'hint' in question && question.hint && <small><MapPrompt text={question.hint} /></small>}
             {question.kind === 'text' && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
               {question.coordinate ? <CoordinateResponse value={show ? question.coordinate : undefined} />
                 : show ? question.answer : <><span>Phrase</span><span className="answer-line-field" aria-hidden="true" /></>}
@@ -180,7 +178,7 @@ export function RealMapQuestions({ data, mode }: { data: RealMapItem; mode: Prev
             </ul>}
             {(question.kind === 'place' || question.kind === 'read') && <ul className="real-map-posts">
               {question.posts.map(({ name, column, row }) => <li key={name}>
-                <strong>{name}</strong>{' '}<CoordinateResponse value={question.kind === 'place' || show ? [column, row] : undefined} />
+                {name}{' '}<CoordinateResponse value={question.kind === 'place' || show ? [column, row] : undefined} />
               </li>)}
             </ul>}
           </li>

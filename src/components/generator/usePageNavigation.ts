@@ -394,6 +394,8 @@ export function usePageNavigation({
       coordRows: fields.coordRows,
       coordAxis: fields.coordAxis,
       coordBoardLayout: fields.coordBoardLayout,
+      coordReadCount: fields.coordReadCount,
+      coordPlaceCount: fields.coordPlaceCount,
       coordMarks: fields.coordMarks,
       coordGivenCount: fields.coordGivenCount,
       coordRange: fields.coordRange,
