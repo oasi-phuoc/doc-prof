@@ -2,9 +2,15 @@
   "date": "2026-12-14",
   "lot": 4,
   "objectif": 100,
-  "imagesValidées": 61,
-  "imagesRestantes": 39,
-  "sujetsComplets": [],
+  "imagesValidées": 67,
+  "imagesRestantes": 33,
+  "sujetsComplets": [
+    "gram-po-c2-08",
+    "gram-po-c2-09",
+    "gram-po-c2-10",
+    "gram-po-c3-02",
+    "gram-po-c3-03"
+  ],
   "sujets": [
     {
       "id": "gram-po-c2-08",
@@ -37,10 +43,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "a34949f1efc329f039fd09f85ee453b6350d67887a3d90fbafd8215a7a8a5d5b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-08-04.webp",
+          "alt": "Elle trouve l’ascenseur au bout du couloir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a8437d0a08cf0e421055f053e14d65e7fa128d0fa548e52f8847c40bc7fda201"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -66,11 +77,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "9572929ddd80b58a7d74ba93dc30fcbe98ed45d4fa43f547e8ccef8c32e81812"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-09-03.webp",
+          "alt": "L’agente indique le bâtiment des objets trouvés.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a694fa8d4db9fc990038d861e31dea386e53c0756d6113fe40ad7a5fb5410af7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-09-04.webp",
+          "alt": "La voyageuse se dirige vers le bâtiment.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ada80556f5a9531bd58288584e84fdca3ce3d1f4d3195d34909adb3e64272409"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -104,10 +127,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "bb56822e233a77e0cac695b39ce3478834667c399de728385dfb4b0411245ac9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-10-04.webp",
+          "alt": "Elle attend devant l’entrée de la piscine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ca58db1262b20bfdc7f900789e5081444a917fc05987154068b4155e155184a0"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -171,10 +199,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "6a58227fae1c5be3a42559531f944c58da81f93488e48159278efc11d81d5a1e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-02-04.webp",
+          "alt": "Le client prend la veste jaune.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "77dbecfdbcf804e5dd9c0b1569fa38940e277706490e43b1d454390663bab2f1"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -208,10 +241,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "6850401216b6425e6c5ad2e84c4783259af4a556602b4993dacfedf58e4c9776"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-03-04.webp",
+          "alt": "L’apprenant pose les deux livres choisis sur son bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "350881a1da9c62cdc87246b52324aad0d5862c06eccddacded5b12515f48d464"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -840,5 +878,11 @@
     }
   ],
   "sujetsDejaPublies": [],
-  "sujetsAjoutesAuGenerateur": []
+  "sujetsAjoutesAuGenerateur": [
+    "gram-po-c2-08",
+    "gram-po-c2-09",
+    "gram-po-c2-10",
+    "gram-po-c3-02",
+    "gram-po-c3-03"
+  ]
 }

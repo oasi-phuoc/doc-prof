@@ -48,9 +48,9 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Troisième lot terminé.** 100 nouvelles illustrations pour 25 sujets A1 sur les verbes pronominaux, les questions fermées et les questions ouvertes. [Registre du troisième lot](po-illustree-lot-images-03.json)
 
-**Quatrième lot en cours.** 61 illustrations vérifiées sur 100. Il reste 39 scènes pour compléter les 25 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
+**Quatrième lot en cours.** 67 illustrations vérifiées sur 100. Il reste 33 scènes pour compléter 20 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
 
-**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Les cinq séries A1 sur les autres prépositions et adverbes de lieu portent ce total à 151 dans la copie accessible. Sur les 181 sujets qui restent à intégrer dans cette copie, 46 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
+**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et cinq séries reconstituées à partir des plans publiés portent le total accessible à 156. Parmi les 176 sujets qui restent à intégrer dans cette copie, 41 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
 
 **Revue des bras et des mains.** Deux scènes sont marquées « À modifier ». [Détail des retouches](audit-mains-lots-01-04.md)
 
@@ -84,8 +84,8 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Questions fermées](questions.md#c1) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre du lot](po-illustree-lot-images-03.json) | Question fermée et réponse développée | [Banque illustrée](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) |
-| [Questions ouvertes](questions.md#c2) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 3 sujets restants | Intégré 7/10 · [Lot terminé](po-illustree-lot-images-03.json) · [Lot en cours](po-illustree-lot-images-04.json) | Mot interrogatif et réponse audible | [Sujets réemployés](po-illustree-reemplois.json) |
-| [Questions avec quel](questions.md#c3) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | Intégré 1/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Accord avec le nom et choix lisible | [Sujets réemployés](po-illustree-reemplois.json) |
+| [Questions ouvertes](questions.md#c2) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Lot terminé](po-illustree-lot-images-03.json) · [Registre des dernières séries](po-illustree-lot-images-04.json) | Mot interrogatif et réponse audible | [Sujets réemployés](po-illustree-reemplois.json) |
+| [Questions avec quel](questions.md#c3) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 7 sujets restants | Intégré 3/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Accord avec le nom et choix lisible | [Sujets réemployés](po-illustree-reemplois.json) |
 
 ### [La phrase exclamative](exclamation.md)
 

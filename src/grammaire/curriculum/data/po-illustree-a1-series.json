@@ -5471,6 +5471,279 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-c2-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "L’ascenseur est de l’autre côté\nVous êtes au centre avec une poussette et vous cherchez l’ascenseur.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez où est l’ascenseur.",
+      "answers": [
+        "Elle regarde l’escalier, demande de l’aide et suit le couloir. Elle trouve l’ascenseur.",
+        "« Où est l’ascenseur, s’il vous plaît ? »\n« Au bout du couloir, de l’autre côté. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un mot interrogatif adapté à l’information demandée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/questions.md",
+        "typeId": "gram-ex-c2-curriculum-p",
+        "position": 45,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c2-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/eae4b95ad6611bdc2c8f7946656d9d29e5b3e611a4ec4bd1571dd4b9f62d4057.webp",
+          "sha256": "eae4b95ad6611bdc2c8f7946656d9d29e5b3e611a4ec4bd1571dd4b9f62d4057",
+          "alt": "Une personne regarde un escalier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/eeb7e9254594305a92fb3feb090af194a38d69d6d0d4bbcc3b72869d77b2ee0b.webp",
+          "sha256": "eeb7e9254594305a92fb3feb090af194a38d69d6d0d4bbcc3b72869d77b2ee0b",
+          "alt": "Elle interpelle un agent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a34949f1efc329f039fd09f85ee453b6350d67887a3d90fbafd8215a7a8a5d5b.webp",
+          "sha256": "a34949f1efc329f039fd09f85ee453b6350d67887a3d90fbafd8215a7a8a5d5b",
+          "alt": "L’agent pointe un autre couloir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a8437d0a08cf0e421055f053e14d65e7fa128d0fa548e52f8847c40bc7fda201.webp",
+          "sha256": "a8437d0a08cf0e421055f053e14d65e7fa128d0fa548e52f8847c40bc7fda201",
+          "alt": "Elle trouve l’ascenseur au bout du couloir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le chemin des objets trouvés\nVous avez perdu un parapluie bleu dans le bus.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez comment aller au bureau des objets trouvés.",
+      "answers": [
+        "Elle sort du bus et montre une carte à l’agente. L’agente indique un bâtiment. Elle y va.",
+        "« Comment aller au bureau des objets trouvés ? »\n« Continuez jusqu’au bâtiment à la porte verte. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un mot interrogatif adapté à l’information demandée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/questions.md",
+        "typeId": "gram-ex-c2-curriculum-p",
+        "position": 46,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c2-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2276130914b86815f3aee58e6271401d2d411acd79dcb9fbf8bc0a6bf415af33.webp",
+          "sha256": "2276130914b86815f3aee58e6271401d2d411acd79dcb9fbf8bc0a6bf415af33",
+          "alt": "Une personne sort d’un bus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9572929ddd80b58a7d74ba93dc30fcbe98ed45d4fa43f547e8ccef8c32e81812.webp",
+          "sha256": "9572929ddd80b58a7d74ba93dc30fcbe98ed45d4fa43f547e8ccef8c32e81812",
+          "alt": "La voyageuse montre à l’agente une carte avec un parapluie bleu.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a694fa8d4db9fc990038d861e31dea386e53c0756d6113fe40ad7a5fb5410af7.webp",
+          "sha256": "a694fa8d4db9fc990038d861e31dea386e53c0756d6113fe40ad7a5fb5410af7",
+          "alt": "L’agente indique le bâtiment des objets trouvés.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ada80556f5a9531bd58288584e84fdca3ce3d1f4d3195d34909adb3e64272409.webp",
+          "sha256": "ada80556f5a9531bd58288584e84fdca3ce3d1f4d3195d34909adb3e64272409",
+          "alt": "La voyageuse se dirige vers le bâtiment.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un rendez-vous à la piscine\nVous cherchez l’accès à la piscine pour retrouver un groupe.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez à quelle heure le groupe arrive.",
+      "answers": [
+        "Elle regarde les entrées et consulte le planning. Elle demande l’heure et attend devant la bonne porte.",
+        "« À quelle heure arrive le groupe ? »\n« À quinze heures. Attendez devant la porte de la piscine. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un mot interrogatif adapté à l’information demandée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/questions.md",
+        "typeId": "gram-ex-c2-curriculum-p",
+        "position": 47,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c2-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9b00b6e97a37a9393f045e90c63ac1a83f459a812adb83d1874aaf19bfcd565a.webp",
+          "sha256": "9b00b6e97a37a9393f045e90c63ac1a83f459a812adb83d1874aaf19bfcd565a",
+          "alt": "Une personne arrive près de deux entrées.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/1f5d549032c926df54d49ae2efc07169040732285032930e147c20420d298ef2.webp",
+          "sha256": "1f5d549032c926df54d49ae2efc07169040732285032930e147c20420d298ef2",
+          "alt": "Elle consulte le planning du rôle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/bb56822e233a77e0cac695b39ce3478834667c399de728385dfb4b0411245ac9.webp",
+          "sha256": "bb56822e233a77e0cac695b39ce3478834667c399de728385dfb4b0411245ac9",
+          "alt": "Elle demande un horaire à l’accueil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ca58db1262b20bfdc7f900789e5081444a917fc05987154068b4155e155184a0.webp",
+          "sha256": "ca58db1262b20bfdc7f900789e5081444a917fc05987154068b4155e155184a0",
+          "alt": "Elle attend devant l’entrée de la piscine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c2-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ],
   "gram-ex-e6-curriculum-p": [
@@ -5923,6 +6196,190 @@
           "source": {
             "path": "/lib/images/grammaire/po/a1/gram-po-e6-05-04.webp",
             "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
+  ],
+  "gram-ex-c3-curriculum-p": [
+    {
+      "id": "gram-po-c3-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Quelle couleur pour la veste ?\nVous choisissez une veste dans un magasin.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Posez une question avec « quelle couleur ».",
+      "answers": [
+        "On lui montre plusieurs vestes. Il regarde la veste jaune et la prend.",
+        "« Quelle couleur me conseillez-vous ? »\n« Cette veste jaune vous ira bien. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève pose sa question avec une forme correcte de « quel »."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/questions.md",
+        "typeId": "gram-ex-c3-curriculum-p",
+        "position": 60,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a9c6a67e5ac34b7705502d8bb7d453e1484d595abb22f5fbf8639af7bc826841.webp",
+          "sha256": "a9c6a67e5ac34b7705502d8bb7d453e1484d595abb22f5fbf8639af7bc826841",
+          "alt": "Une personne montre deux vestes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/5b9ed8ff5e46dae0a40610532203360bf10c24ca33d2afb3300098eaaede45c0.webp",
+          "sha256": "5b9ed8ff5e46dae0a40610532203360bf10c24ca33d2afb3300098eaaede45c0",
+          "alt": "Une vendeuse présente un autre coloris.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6a58227fae1c5be3a42559531f944c58da81f93488e48159278efc11d81d5a1e.webp",
+          "sha256": "6a58227fae1c5be3a42559531f944c58da81f93488e48159278efc11d81d5a1e",
+          "alt": "Le client désigne une veste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/77dbecfdbcf804e5dd9c0b1569fa38940e277706490e43b1d454390663bab2f1.webp",
+          "sha256": "77dbecfdbcf804e5dd9c0b1569fa38940e277706490e43b1d454390663bab2f1",
+          "alt": "Le client prend la veste jaune.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c3-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Quels livres prendre au cours ?\nVous devez prendre deux livres pour un cours.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez quels livres il faut prendre.",
+      "answers": [
+        "Il examine les livres et montre ses cahiers. L’enseignante choisit deux livres. Il les pose sur son bureau.",
+        "« Quels livres faut-il prendre ? »\n« Le rouge et le bleu, s’il vous plaît. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève pose sa question avec une forme correcte de « quel »."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/questions.md",
+        "typeId": "gram-ex-c3-curriculum-p",
+        "position": 61,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c3-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd70c852cee8aad5d686a8a9ed07b0df093d6498224d76cf6c5e4854b66ffb39.webp",
+          "sha256": "dd70c852cee8aad5d686a8a9ed07b0df093d6498224d76cf6c5e4854b66ffb39",
+          "alt": "Un apprenant examine plusieurs livres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/03bae479766a4c0d6522da7158367ddb4cde7cff71874db6d3963b57cf4376a5.webp",
+          "sha256": "03bae479766a4c0d6522da7158367ddb4cde7cff71874db6d3963b57cf4376a5",
+          "alt": "Il montre ses cahiers à l’enseignante.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6850401216b6425e6c5ad2e84c4783259af4a556602b4993dacfedf58e4c9776.webp",
+          "sha256": "6850401216b6425e6c5ad2e84c4783259af4a556602b4993dacfedf58e4c9776",
+          "alt": "Elle sélectionne deux ouvrages.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/350881a1da9c62cdc87246b52324aad0d5862c06eccddacded5b12515f48d464.webp",
+          "sha256": "350881a1da9c62cdc87246b52324aad0d5862c06eccddacded5b12515f48d464",
+          "alt": "L’apprenant pose les deux livres choisis sur son bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c3-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
             "rights": "project-generated",
             "note": "Illustration créée pour ce sujet de production orale."
           }
