@@ -1588,8 +1588,13 @@ test('problem families keep selectable sources and cover four operations in each
 
   const animalProblem = rebuildAlgebraProblem('wp-pattes', { a: 2, b: 2, c: 0 })
   assert.equal(animalProblem.answer, '12')
-  assert.deepEqual(problemIllustrations(animalProblem).map(({ count, label }) => [count, label]),
-    [[2, 'vaches'], [2, 'poules'], [0, 'cheval']])
+  const scenes = problemIllustrations(animalProblem)
+  assert.deepEqual(scenes.map(({ label }) => label), [
+    'Dans un pré, il y a 2 vaches, 2 poules et aucun cheval.',
+    'Une vache ou un cheval a 4 pattes, une poule en a 2.',
+  ])
+  assert(scenes.every(({ scene, image }) => scene && image.endsWith('.webp')))
+  assert.notEqual(scenes[0].image, scenes[1].image)
 
   assert(groupedProblemOptions('problemes-argent').some(({ id }) => id === 'wp-billets'))
   assert.equal(groupedProblemOptions('problemes-horaires').filter(({ id }) => id.startsWith('problemes-courts-horaires-')).length, 9)
@@ -1677,7 +1682,13 @@ test('problem numbers rebuild the statements, illustrations and corrections', ()
   const updated = change(change(change(animals, 0, 3), 1, 2), 2, 0)
   assert.match(updated.prompt, /3 vaches, 2 poules et aucun cheval/u)
   assert.equal(updated.responseAnswer, 'Il y a 16 pattes.')
-  assert.deepEqual(problemIllustrations(updated).map(({ count }) => count), [3, 2, 0])
+  const originalScenes = problemIllustrations(animals)
+  const updatedScenes = problemIllustrations(updated)
+  assert.deepEqual(updatedScenes.map(({ image }) => image), originalScenes.map(({ image }) => image))
+  assert.equal(updatedScenes[0].label, 'Dans un pré, il y a 3 vaches, 2 poules et aucun cheval.')
+  const withHorse = change(updated, 2, 1)
+  assert.equal(problemIllustrations(withHorse)[0].label, 'Dans un pré, il y a 3 vaches, 2 poules et 1 cheval.')
+  assert.equal(withHorse.responseAnswer, 'Il y a 20 pattes.')
   assert.equal(typeof textExerciseEditor(updated, family).change(0, 3.5), 'string')
 
   const addition = 'problemes-additions-soustractions'
@@ -1791,12 +1802,17 @@ test('operation properties generate balanced judgments, valid shortcuts and alig
 })
 
 test('chart activities compute values from their data and keep construction variants editable', () => {
-  const { OPERATION_PROPERTIES_TOPIC } = load(root + '/src/math/operation-properties.ts')
+  const { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS } = load(root + '/src/math/operation-properties.ts')
   const { CHART_TOPIC, CHART_DRAW, CHART_PIE, CHART_GROUPED, CHART_SCALE, CHART_CHANGE } = load(root + '/src/math/reading-chart-practice.ts')
   const themes = topicsForDomain('algèbre').map(({ id }) => id)
-  assert.equal(themes[themes.indexOf('priorites-operatoires') + 1], OPERATION_PROPERTIES_TOPIC)
-  assert.equal(typesForTopic(CHART_TOPIC).filter(({ id }) => id.startsWith('math-theorie-')).length, 5)
-  assert(exerciseTypeById['math-theorie-lecture-graphiques'])
+  assert.equal(themes[themes.indexOf('priorites-operatoires') + 1], 'expressions')
+  assert.equal(themes[themes.indexOf('fonctions') + 1], CHART_TOPIC)
+  assert(!themes.includes(OPERATION_PROPERTIES_TOPIC))
+  // Une ancienne fiche permet toujours de retrouver les propriétés des opérations.
+  assert(topicsForDomain('algèbre', PROPERTY_ARRAYS).some(({ id }) => id === OPERATION_PROPERTIES_TOPIC))
+  assert.equal(exerciseTypeById['math-theorie-lecture-graphiques'].topic, CHART_TOPIC)
+  const theories = typesForTopic(CHART_TOPIC).map(({ id }) => id).filter(id => id.startsWith('math-theorie-'))
+  assert.deepEqual(theories, ['axes', 'barres', 'courbes', 'secteurs', 'construire'].map(unit => `math-theorie-${CHART_TOPIC}-${unit}`))
   for (const [exerciseType, numeracyVariant] of [[CHART_SCALE], [CHART_GROUPED], [CHART_CHANGE], [CHART_PIE], [CHART_DRAW, 'barres'], [CHART_DRAW, 'courbe']]) {
     const [page] = buildWorksheets([{ domain: 'algèbre', topic: CHART_TOPIC, exerciseType, numeracyVariant, count: 1, columns: 1 }], 57, 1)
     const item = page.items[0]

@@ -6,8 +6,13 @@ const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-lo
 const { exerciseTypeById, topics, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { comparisonTypes, COMPARISON_THEORY, compareSign, comparisonItems } = load(root + '/src/math/comparison.ts')
-const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, DECIMAL_NUMBER_LINE, NUMBER_LINE, NUMERACY_VARIANTS, numeracyItems } = load(root + '/src/math/numeracy-workshop.ts')
+const {
+  COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, COMPARISON_BOUNDS,
+  DECIMAL_NUMBER_LINE, NUMBER_LINE, NUMERACY_VARIANTS, numeracyItems, beamConnections,
+} = load(root + '/src/math/numeracy-workshop.ts')
 const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingLineAnswer, countingDotPattern, DOT_COUNTING_CASES, resizeCountingPairs } = load(root + '/src/math/counting.ts')
+const { beachSwimmers } = load(root + '/src/math/beach.ts')
+const { petanqueBalls } = load(root + '/src/math/petanque.ts')
 const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '/src/math/measurement-pictures.ts')
 const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
@@ -30,8 +35,16 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
     const { instruction, preferredCount } = exerciseTypeById[type]
     assert(instruction.endsWith('.') || instruction.endsWith('?'), type)
     const items = read(type, 63)
-    assert.equal(items.filter(item => !(item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)).length,
-      type === countingTypes.matching ? 1 : preferredCount, type)
+    const sceneElements = type === measurementTypes.petanque ? petanqueBalls(items[0].measurement)
+      : type === measurementTypes.beach ? beachSwimmers(items[0].measurement)
+      : type === countingTypes.matching ? items[0].counting.left : undefined
+    if (sceneElements) {
+      assert.equal(items.length, 1, type)
+      assert.equal(sceneElements.length, preferredCount, type)
+    } else {
+      const questions = items.filter(item => !(item.pictureMath?.kind === 'pyramid' && item.pictureMath.example))
+      assert.equal(questions.length, preferredCount, type)
+    }
     assert(items.every((item) => item.answer), type)
   }
 })
@@ -208,7 +221,11 @@ test('les thèmes et les activités sont placés dans les rubriques demandées',
     assert.equal(exerciseTypeById[id].topic, 'suites-nombres')
   }
   assert.equal(geometry[geometry.findIndex(({ id }) => id === 'figures') + 1].id, 'grandeurs-mesures')
-  assert.equal(exerciseTypeById[measurementTypes.paper].topic, 'comparaison')
+  for (const type of [measurementTypes.paper, measurementTypes.paint]) {
+    assert.equal(exerciseTypeById[type].topic, 'aires')
+    assert(typesForTopic('aires').some(({ id }) => id === type))
+    assert(!typesForTopic('comparaison').some(({ id }) => id === type))
+  }
 })
 
 test('les exercices de comparaison restent accessibles après le retrait de Ranger les nombres', () => {
@@ -216,25 +233,45 @@ test('les exercices de comparaison restent accessibles après le retrait de Rang
   assert(!visible.has(comparisonTypes.symbol))
   assert(!visible.has(COMPARISON_WORKSHOP))
   for (const variant of Object.keys(COMPARISON_WORKSHOP_EXERCISES)) {
-    assert.equal(visible.has(comparisonWorkshopExercise(variant)), variant !== 'ranger')
+    const id = comparisonWorkshopExercise(variant)
+    assert.equal(visible.has(id), !['ranger', 'encadrer-100'].includes(variant), variant)
+    assert(exerciseTypeById[id], id)
+  }
+  assert.deepEqual(Object.keys(NUMERACY_VARIANTS[COMPARISON_BOUNDS]), ['encadrer-10', 'encadrer-100'])
+  for (const step of [10, 100]) {
+    const { items } = numeracyItems(COMPARISON_BOUNDS, 4, createRng(42), 'encadrer-' + step)
+    assert.equal(items.length, 4)
+    assert(items.every(({ numberWorkshop }) => numberWorkshop.kind === 'bounds' && numberWorkshop.step === step))
   }
   assert.equal(exerciseTypeById[comparisonTypes.parcels].maxCount, 18)
 })
 
-test('les faisceaux partagent leurs couleurs', () => {
+test('les faisceaux partagent leurs couleurs et relient toutes les paires correspondant aux écarts', () => {
+  const colors = { Vert: '#15916a', Rouge: '#dd4153', Bleu: '#1879be', Orange: '#d79408', Violet: '#8a57b4' }
   const result = numeracyItems(comparisonWorkshopExercise('faisceaux'), 12, createRng(63))
-  assert.match(result.instruction, /^Relie deux nombres\. .+100.+10.+1 d’écart\.$/)
+  assert.match(result.instruction, /Un nombre peut avoir plusieurs traits\./)
+  const legend = [...result.instruction.matchAll(/(\w+) pour (\d+) d’écart\./g)]
+  assert.deepEqual(legend.map(match => Number(match[2])), [100, 10, 1])
+  const byGap = new Map(legend.map(([, name, gap]) => [Number(gap), colors[name]]))
+  assert.equal(new Set(byGap.values()).size, 3)
   assert.equal(result.items.length, 4)
-  for (const { numberWorkshop: disc, hideItemNumber } of result.items) {
+  for (const { numberWorkshop: disc, hideItemNumber, answer } of result.items) {
     assert(hideItemNumber && disc.circle)
     assert.equal(disc.prompt, undefined)
-    assert.equal(disc.options.length, 8)
-    for (const [pair, gap] of [100, 10, 1].entries()) {
-      const [first, second] = disc.options.filter(option => option.pair === pair)
-      assert.equal(Math.abs(Number(first.text) - Number(second.text)), gap)
-      assert.equal(first.color, second.color)
-      assert.equal(first.color, result.items[0].numberWorkshop.options.find(option => option.pair === pair).color)
+    assert.deepEqual(disc.beamPalette, [...byGap.values()])
+    const numbers = disc.options.map(({ text }) => Number(text))
+    assert.equal(numbers.length, 12)
+    assert.equal(new Set(numbers).size, 12)
+    const expected = []
+    for (let from = 0; from < numbers.length; from++) {
+      for (let to = from + 1; to < numbers.length; to++) {
+        const color = byGap.get(Math.abs(numbers[from] - numbers[to]))
+        if (color) expected.push({ from, to, color })
+      }
     }
+    assert(expected.length >= 12)
+    assert.deepEqual(beamConnections(disc), expected)
+    assert.equal(answer, expected.map(({ from, to }) => numbers[from] + ' – ' + numbers[to]).join(' · '))
   }
 })
 
@@ -289,7 +326,7 @@ test('les exercices déplacés sont accessibles dans leur nouveau thème', () =>
     { topic: 'denombrement', exerciseType: countingTypes.choice },
   ] }
   assert.deepEqual(pageBlocks(previous).map(({ topic }) => topic), ['suites-nombres', 'nombres'])
-  assert.deepEqual(Object.keys(NUMERACY_VARIANTS[NUMBER_LINE]).slice(0, 3), ['bulles', 'ecart', 'fleches'])
+  assert.deepEqual(Object.keys(NUMERACY_VARIANTS[NUMBER_LINE]), ['fleches', 'bulles', 'ecart', 'intervalles', 'traits'])
   for (const [variant, form] of [['bulles', 'bubbles'], ['ecart', 'interval']]) {
     const { items } = numeracyItems(NUMBER_LINE, 4, createRng(87), variant, undefined, undefined, undefined, undefined,
       'facile', { min: 10, max: 100, decimals: false })
@@ -432,8 +469,13 @@ test('modifier les données des exercices illustrés recalcule leur corrigé', (
   const beachType = measurementTypes.beach
   const beach = read(beachType, 63, undefined, 1)[0]
   const beachModel = workshopValueEditor(beach, beachType)
-  const closer = beachModel.change(0, 8)
-  assert.equal(closer.measurement.order[0], 'A')
-  assert.equal(closer.answer, closer.measurement.order.join(' · '))
-  assert.equal(typeof beachModel.change(0, beachModel.controls[1].value), 'string')
+  const distances = beachModel.controls.flatMap(({ label }, index) => label === 'Distance au rivage (%)' ? [index] : [])
+  assert.equal(distances.length, beach.measurement.swimmerCount)
+  const closer = beachModel.change(distances[0], 8)
+  const ranked = beachSwimmers(closer.measurement).sort((a, b) => a.distance - b.distance).map(person => person.label)
+  assert.equal(ranked[0], 'A')
+  assert.equal(closer.answer, ranked.join(' < '))
+  const reverse = workshopValueEditor(closer, beachType).change(0, 1)
+  assert.equal(reverse.answer, ranked.toReversed().join(' > '))
+  assert.equal(typeof beachModel.change(distances[0], beachModel.controls[distances[1]].value), 'string')
 })
