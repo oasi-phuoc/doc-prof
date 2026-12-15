@@ -336,6 +336,90 @@
           "sha256": "253fed90821608877375ee1287dc202825f6dca4366d9ea1bfa19a129cf62405"
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-09",
+      "niveau": "A1",
+      "titre": "Une émission l’après-midi",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-09-01.webp",
+          "alt": "Elle lit l’horaire de l’émission dans son carnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5d6b40628d26b207e58549e6624af482e3b8e31125bf455a63fe3fd46c6e7ace"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-09-02.webp",
+          "alt": "Elle prépare une boisson chaude.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cf88937d35f4ebd8ea9b1e1b454ca07da2006dc253f157d5efb4828d046419e5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-09-03.webp",
+          "alt": "Elle allume la radio à quinze heures trente.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ccdf7a9daa8e2c73c1b639bd2ec40de2db24f9d95a34b6fd3291d9f649bdbe35"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-09-04.webp",
+          "alt": "Elle écoute l’émission près de la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ab5bd376558697412a954d5f9a89f6c106708896a4b8b7983a59dbbbba892187"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-10",
+      "niveau": "A1",
+      "titre": "Distinguer aujourd’hui et demain",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-10-01.webp",
+          "alt": "Deux personnes regardent le calendrier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d66b7f3e0ab2d984edadf0845acfd246face279d0dc47df79bda928fdcd0127c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-10-02.webp",
+          "alt": "Elle montre la case de mercredi, aujourd’hui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "577de6a2b329bd6a5d6a26d288ee626d8b7ac04945ed14598467ae434e44b13d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-10-03.webp",
+          "alt": "Il indique la case de jeudi, demain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0bff642f9cbea4c2fb0a92fe63ff664b32507dce3924a8049a9c8ac2e7744dde"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-10-04.webp",
+          "alt": "La fiche de l’atelier est déplacée à jeudi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b14fdd9166757622bf932b5e2a3d18ff8da9bc0d55ca55822e1e6278ae622dad"
+        }
+      ]
     }
   ]
 }

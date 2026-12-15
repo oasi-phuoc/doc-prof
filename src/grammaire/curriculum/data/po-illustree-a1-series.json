@@ -10854,6 +10854,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e2-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une émission l’après-midi\nUne personne attend son émission de radio.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quand l’émission commence.",
+      "answers": [
+        "Elle lit l’horaire dans son carnet. Elle prépare du thé. À quinze heures trente, elle allume la radio. Elle écoute l’émission près de la fenêtre.",
+        "— Quand commence l’émission ?\n— Elle commence l’après-midi, à quinze heures trente."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 25,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5d6b40628d26b207e58549e6624af482e3b8e31125bf455a63fe3fd46c6e7ace.webp",
+          "sha256": "5d6b40628d26b207e58549e6624af482e3b8e31125bf455a63fe3fd46c6e7ace",
+          "alt": "Elle lit l’horaire de l’émission dans son carnet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/cf88937d35f4ebd8ea9b1e1b454ca07da2006dc253f157d5efb4828d046419e5.webp",
+          "sha256": "cf88937d35f4ebd8ea9b1e1b454ca07da2006dc253f157d5efb4828d046419e5",
+          "alt": "Elle prépare une boisson chaude.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/ccdf7a9daa8e2c73c1b639bd2ec40de2db24f9d95a34b6fd3291d9f649bdbe35.webp",
+          "sha256": "ccdf7a9daa8e2c73c1b639bd2ec40de2db24f9d95a34b6fd3291d9f649bdbe35",
+          "alt": "Elle allume la radio à quinze heures trente.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ab5bd376558697412a954d5f9a89f6c106708896a4b8b7983a59dbbbba892187.webp",
+          "sha256": "ab5bd376558697412a954d5f9a89f6c106708896a4b8b7983a59dbbbba892187",
+          "alt": "Elle écoute l’émission près de la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Distinguer aujourd’hui et demain\nDeux personnes changent la date d’un atelier.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Expliquez si l’événement a lieu aujourd’hui ou demain.",
+      "answers": [
+        "Ils regardent le calendrier. Aujourd’hui, c’est mercredi. Demain, c’est jeudi. Ils déplacent la fiche de l’atelier dans la case de jeudi. L’atelier est demain.",
+        "— Est-ce que l’atelier a lieu aujourd’hui ?\n— C’est demain, jeudi."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève situe les événements dans le temps en donnant le jour ou l’heure."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e2-communication-po",
+        "position": 26,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e2-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d66b7f3e0ab2d984edadf0845acfd246face279d0dc47df79bda928fdcd0127c.webp",
+          "sha256": "d66b7f3e0ab2d984edadf0845acfd246face279d0dc47df79bda928fdcd0127c",
+          "alt": "Deux personnes regardent le calendrier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/577de6a2b329bd6a5d6a26d288ee626d8b7ac04945ed14598467ae434e44b13d.webp",
+          "sha256": "577de6a2b329bd6a5d6a26d288ee626d8b7ac04945ed14598467ae434e44b13d",
+          "alt": "Elle montre la case de mercredi, aujourd’hui.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0bff642f9cbea4c2fb0a92fe63ff664b32507dce3924a8049a9c8ac2e7744dde.webp",
+          "sha256": "0bff642f9cbea4c2fb0a92fe63ff664b32507dce3924a8049a9c8ac2e7744dde",
+          "alt": "Il indique la case de jeudi, demain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e2-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b14fdd9166757622bf932b5e2a3d18ff8da9bc0d55ca55822e1e6278ae622dad.webp",
+          "sha256": "b14fdd9166757622bf932b5e2a3d18ff8da9bc0d55ca55822e1e6278ae622dad",
+          "alt": "La fiche de l’atelier est déplacée à jeudi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e2-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
