@@ -19,6 +19,7 @@ try {
   const { AlgebraEvaluationTable } = await server.ssrLoadModule('/src/components/item-view/algebra.tsx')
   const { EquationBlock } = await server.ssrLoadModule('/src/components/item-view/problems.tsx')
   const { hasRenewedNumbers, renewedWorksheetSeed } = await server.ssrLoadModule('/src/math/worksheet-renewal.ts')
+  const { linearEquationTemplates } = await server.ssrLoadModule('/src/math/linear-equation-bank.ts')
 
   function draw(id, numeracyVariant, seed, count = 3) {
     const { topic } = exerciseTypeById[id]
@@ -32,6 +33,32 @@ try {
     assert(!typesForTopic('puissances').some(({ id }) => ['puissances-racine', 'puissances-encadrer-racine'].includes(id)))
     assert(!typesForTopic('equations').some(({ id }) => id === 'equations-systeme-add'))
     assert.deepEqual(Object.keys(NUMERACY_VARIANTS['equations-systeme']), ['substitution', 'combinaison', 'choix'])
+  })
+
+  await test('equation banks vary algebraic structure independently of the numbers', () => {
+    const equations = typesForTopic('equations').map(({ id }) => id)
+    assert(!equations.includes('math-theorie-equations-addition-membres'))
+    assert(!equations.includes('equations-graphiques'))
+    assert(exerciseTypeById['equations-graphiques'])
+    const simple = ['classique', 'variees'].flatMap(variant => linearEquationTemplates('equations-simple', variant))
+    assert(new Set(simple.map(template => template.join('='))).size >= 100)
+    for (const [type, variants] of [
+      ['equations-deux-cotes', ['classique', 'parentheses', 'revisions']],
+      ['equations-fractions', ['classique', 'denoms', 'revisions']],
+      ['equations-systeme', ['substitution', 'combinaison', 'choix']],
+    ]) for (const variant of variants) {
+      const drawn = new Set()
+      for (let seed = 1; seed <= 30; seed++) {
+        const items = draw(type, variant, seed * 7919, 12)
+        assert.equal(items.length, 12)
+        for (const { prompt, answer } of items) {
+          assert(answer, `${type}: ${variant}`)
+          assert(!/NaN|Infinity/.test(prompt))
+          drawn.add(prompt.replace(/[−-]?\d+(?:,\d+)?/g, '#'))
+        }
+      }
+      assert(drawn.size >= 100, `${type}: ${variant} (${drawn.size})`)
+    }
   })
 
   await test('worksheet variants generate corrected, reproducible items and renew the numerical draw', () => {

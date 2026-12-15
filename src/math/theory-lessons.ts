@@ -113,6 +113,8 @@ export const ARCHIVED_POWER_THEORIES = [...archivedPowerUnits].map(id => `${MATH
 export const ARCHIVED_EXPRESSION_THEORIES = [...archivedExpressionUnits].map(id => `${MATH_THEORY_PREFIX}expressions-${id}`)
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
 export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
+export const ARCHIVED_EQUATION_ADDITION_THEORY = `${MATH_THEORY_PREFIX}equations-addition-membres`
+export const ARCHIVED_ROOT_CUBIC_THEORY = `${MATH_THEORY_PREFIX}racines-cubiques`
 export const ARCHIVED_RELATIVE_OPERATIONS_THEORY = `${MATH_THEORY_PREFIX}relatifs-deplacements`
 export const ARCHIVED_CONVERSION_THEORIES = [
   `${MATH_THEORY_PREFIX}conversions-aires-volumes`, `${MATH_THEORY_PREFIX}conversions-masses-capacites`,
@@ -419,13 +421,28 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     steps: ['Je lis le nombre sous le signe √. Dans √9, c’est 9.', 'Je cherche un nombre positif ou nul dont le carré vaut 9.', 'Je vérifie 3 × 3 = 9. Donc √9 = 3.'],
     example: '√9 = 3. La racine carrée de 0 est 0.', visualAlt: 'Neuf carreaux forment un carré de côté 3.', illustration: 'racines',
     continuation: [
-      { title: 'Encadrer une racine carrée', goal: 'Je trouve deux entiers qui entourent la racine.',
-        words: [['Encadrer', 'Placer une valeur entre deux nombres.']], steps: ['Je repère 20.', 'Je trouve deux carrés qui entourent 20. Ce sont 16 et 25.', 'Comme 4² = 16 et 5² = 25, √20 est entre 4 et 5.'],
+      { title: 'Comparer et encadrer des racines', goal: 'Je compare les valeurs des racines.',
+        words: [['Encadrer', 'Placer une valeur entre deux nombres.'], ['Radicande', 'Nombre écrit sous le signe radical.']],
+        steps: ['Pour des racines carrées, je compare les radicandes. Comme 7 < 10, alors √7 < √10.',
+          'Pour comparer √20 à un entier, je repère les carrés parfaits qui encadrent 20. Ce sont 16 et 25.',
+          'Comme 4² = 16 et 5² = 25, je place √20 entre 4 et 5.', 'Pour deux racines d’indices différents, je peux d’abord calculer leurs valeurs si elles sont exactes.'],
         example: '16 < 20 < 25. Donc 4 < √20 < 5.', visualAlt: 'La racine de 20 est entre 4 et 5.', illustration: 'racines-encadrer-theorie' },
       { title: 'Calculer une racine cubique', goal: 'Je retrouve la longueur de l’arête d’un cube.',
         words: [['∛', 'Le signe de la racine cubique.'], ['Cube', 'Un nombre utilisé trois fois comme facteur.']],
         steps: ['Je lis 27 sous le signe ∛.', 'Je cherche le nombre qui donne 27 avec trois facteurs égaux.', '3 × 3 × 3 = 27. Donc ∛27 = 3.'],
         example: '∛27 = 3. Pour un nombre négatif, ∛(−8) = −2.', visualAlt: 'Trois couches de neuf cubes donnent vingt-sept cubes.', illustration: 'racines-cubiques-theorie' },
+      { title: 'Effectuer des calculs avec des racines', goal: 'Je respecte l’ordre des opérations.',
+        words: [['Radical', 'Signe qui indique la racine à calculer.'], ['Indice', 'Le petit nombre qui indique la puissance inverse.']],
+        steps: ['Je calcule d’abord l’expression sous chaque radical. Dans √(10 − 1), je trouve 9 sous le radical.',
+          'Je cherche la racine de 9. Comme 3² = 9, la racine vaut 3.', 'Je fais ensuite les produits et les quotients, puis les additions et les soustractions.',
+          'Si je dois retrouver un radicande, j’élève le résultat à la puissance indiquée par l’indice.'],
+        example: '2 + 3 × √(10 − 1) = 2 + 3 × 3 = 11.', visualAlt: '', illustration: 'racines-calculs-theorie' },
+      { title: 'Simplifier des racines', goal: 'J’extrais les facteurs carrés et je réduis les racines semblables.',
+        words: [['Facteur carré', 'Facteur égal au carré d’un entier.'], ['Racines semblables', 'Racines de même indice et de même radicande après simplification.']],
+        steps: ['Je décompose 12 en 4 × 3. Comme √4 = 2, j’écris √12 = 2√3.',
+          'De même, √27 = 3√3. Je peux alors additionner les coefficients devant √3.',
+          'Pour un quotient de racines carrées, le dénominateur doit être strictement positif.'],
+        example: '√12 + √27 = 2√3 + 3√3 = 5√3.', visualAlt: '', illustration: 'racines-simplifier-theorie' },
     ],
   },
   expressions: {
@@ -903,7 +920,8 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
     // La planche de vocabulaire occupe la place de la théorie II des figures.
-    const archived = topic === 'expressions' ? archivedExpressionUnits : topic === 'puissances' ? archivedPowerUnits : undefined
+    const archived = topic === 'expressions' ? archivedExpressionUnits : topic === 'puissances' ? archivedPowerUnits
+      : topic === 'equations' ? new Set(['addition-membres']) : undefined
     const earlierArchived = archived ? plan.slice(0, index).filter(unit => archived.has(unit.id)).length : 0
     const lessonIndex = topic === 'figures' && index > 0 ? index + 1 : index - earlierArchived
     const numeral = targetTopic === PRIORITIES_TOPIC ? 'I' : theoryNumerals[lessonIndex] ?? String(lessonIndex + 1)
@@ -934,10 +952,13 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
 const archivedTheoryIds = new Set([
   ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY,
   ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_RELIEF_THEORY,
+  ARCHIVED_EQUATION_ADDITION_THEORY,
   ...ARCHIVED_POWER_THEORIES, ...ARCHIVED_EXPRESSION_THEORIES, ...ARCHIVED_CONVERSION_THEORIES,
   ...[...archivedFigureUnits].map(id => `${MATH_THEORY_PREFIX}figures-${id}`),
 ])
 const archivedTheoryUnits: MathTheoryUnit[] = [
+  { id: ARCHIVED_ROOT_CUBIC_THEORY, topic: 'racines', label: 'Calculer une racine cubique', exercises: [],
+    parts: [lessonsByIllustration.get('racines-cubiques-theorie')!] },
   ...Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id)),
   {
     id: ARCHIVED_ROUNDING_HUNDRED_THEORY, topic: 'estimation', label: extra.roundHundred.title, exercises: [],

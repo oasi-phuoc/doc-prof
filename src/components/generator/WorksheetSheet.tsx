@@ -1,3 +1,4 @@
+import { isReadingChartExercise } from '@/math/reading-charts'
 import { isExpressionEvaluation } from '@/math/evaluate-expressions'
 import { READ_TEMPERATURE, TEMPERATURE_VARIATION } from '@/math/relative-practice'
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
@@ -39,6 +40,7 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
 import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
+import { ROOT_SIMPLIFY } from '@/math/root-practice'
 import { POWER_SIMPLIFY } from '@/math/power-templates'
 import { PRIORITIES_EXERCISE } from '@/math/power-practice'
 import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
@@ -616,6 +618,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const shortProblem = groupedProblem ? undefined : block.items[0]?.shortProblem
   const studyTheory = isStudyTheoryBlock(block)
   const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
+  const chartPage = isReadingChartExercise(block.exerciseType) && block.items.length === 1 && Boolean(block.items[0]?.readingChart)
   const blockColumns = worksheetBlockColumns(block)
   const angleCards = block.exerciseType === RIGHT_ANGLE_WORKSHOP && block.items.length === 1 && block.items[0]?.geometryWorkshop?.angleCards
   const fractionChoices = block.exerciseType === FRACTION_CHOICE_TRACK
@@ -628,12 +631,13 @@ const WorksheetExercise = memo(function WorksheetExercise({
     ? Math.max(0, ...block.items.map(item => COMMON_NUMBER_EQUATION.exec(item.prompt ?? '')?.[2]?.length ?? 0))
     : 0
   // Chaque colonne partage la largeur de son calcul le plus long, dans la police de la fiche.
-  const powerSamples = block.exerciseType === POWER_SIMPLIFY
+  const alignsSimplifications = block.exerciseType === POWER_SIMPLIFY || block.exerciseType === ROOT_SIMPLIFY
+  const powerSamples = alignsSimplifications
     ? Array.from({ length: blockColumns }, (_, column) => block.items.flatMap((item, index) => {
       const expression = item.worksheetPractice?.powerQuestion?.lines[0]?.[0]
       return index % blockColumns === column && typeof expression === 'string' ? [expression.replace(/\s*=\s*$/, '')] : []
     }).join('\n')) : undefined
-  const columnGap = block.exerciseType === POWER_SIMPLIFY && blockColumns > 1
+  const columnGap = alignsSimplifications && blockColumns > 1
     ? Math.max(25, block.columnGapPx ?? 0) : blockColumns > 1 ? block.columnGapPx ??
     (block.exerciseType === 'figures-nommer' ? (asHalf ? 25 : 40)
       : commonNumberEquations ? (asHalf ? 24 : 32)
@@ -696,7 +700,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
     <section
       className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
       data-exercise-type={block.exerciseType}
-      data-fill-picture-page={angleCards || block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION || fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-chart-page={chartPage || undefined}
+      data-fill-picture-page={chartPage || angleCards || block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
       data-collection-grid={collectionGrid ? collection?.id : undefined}
       data-source-block-index={blockIndex}
@@ -942,6 +947,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
           return (
             <ItemView
               powerColumnSample={powerSamples?.[index % blockColumns]}
+              expandReadingChart={chartPage}
               grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
               letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
               santeVocabulary={domain === 'santé'}

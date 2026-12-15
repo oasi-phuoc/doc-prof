@@ -1,3 +1,4 @@
+import { PRIORITY_PLACE_GROUPS } from '@/math/priority-calculation'
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
 import { ADDITION_THEORY, isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
@@ -302,7 +303,7 @@ export function usePageNavigation({
     const resetBounds = activeBlock.exerciseType !== nextType.id &&
       (nextType.id === ILLUSTRATED_DIVISION || nextType.id === 'puissances-calcul' || activeBlock.exerciseType === 'puissances-calcul')
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
+    const count = nextType.id === PRIORITY_PLACE_GROUPS || nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
       isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id) || isProblemStudyType(nextType.id)
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)

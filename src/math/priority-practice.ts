@@ -3,7 +3,7 @@ import { fmt } from './column-arith'
 import { int, shuffle, type Rng } from './rng'
 import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
 import {
-  PRIORITY_PLACE_GROUPS, PRIORITY_PLACE_OPERATORS, PRIORITY_REWRITE, PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN, priorityCalculationItems,
+  PRIORITY_PLACE_GROUPS, PRIORITY_PLACE_OPERATORS, PRIORITY_REWRITE, PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN, priorityCalculationItems, priorityPlacementDefaults,
 } from './priority-calculation'
 import { priorityCalculationVariant } from './priority-calculation-templates'
 import type { ExerciseType, MathItem } from './types'
@@ -27,7 +27,8 @@ function practiceType(id: string, label: string, instruction: string, range = fa
 
 export const priorityPracticeTypes = [
   { ...practiceType(PRIORITY_REWRITE, 'Repérer les parenthèses inutiles', rewriteInstruction, true), maxCount: 100 },
-  practiceType(PRIORITY_PLACE_GROUPS, 'Placer des parenthèses', placeGroupInstructions.parentheses, true),
+  { ...practiceType(PRIORITY_PLACE_GROUPS, 'Placer des parenthèses', placeGroupInstructions.parentheses, true),
+    preferredCount: priorityPlacementDefaults().count, preferredColumns: priorityPlacementDefaults().columns },
   { ...practiceType(PRIORITY_PLACE_OPERATORS, 'Placer des signes opératoires', placeOperatorInstruction), preferredCount: 12, preferredColumns: 2 },
 ]
 

@@ -11,6 +11,10 @@ export const PRIORITY_REWRITE = 'priorites-parentheses-inutiles'
 export const PRIORITY_PLACE_GROUPS = 'priorites-placer-parentheses'
 export const PRIORITY_PLACE_OPERATORS = 'priorites-placer-signes'
 
+export function priorityPlacementDefaults(variant?: string) {
+  return variant === 'accolades' ? { count: 6, columns: 1 } : { count: 8, columns: 2 }
+}
+
 export type PriorityCalculationMode = 'calculate' | 'rewrite' | 'place-groups'
 
 const operations = {

@@ -1,3 +1,4 @@
+import { ROOT_OPERATIONS } from './root-practice'
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
 import { POWER_OPERATIONS } from './power-templates'
 import { headingForSlice } from './page-break-heading'
@@ -72,7 +73,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       default: return a5 ? 85 : 96
     }
   }
-  if (block.exerciseType === POWER_OPERATIONS) return a5 ? 117 : 143
+  if (block.exerciseType === POWER_OPERATIONS || block.exerciseType === ROOT_OPERATIONS) return a5 ? 117 : 143
   const power = item.worksheetPractice?.power
   if (power) {
     switch (power.kind) {

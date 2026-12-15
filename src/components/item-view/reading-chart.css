@@ -34,7 +34,55 @@
 .chart-data :is(th, td) { border: 1px solid #bbb8c2; padding: .24em .35em; text-align: center; }
 .chart-data th { text-align: left; background: var(--lavender); print-color-adjust: exact; }
 .a5-half .chart-pie { grid-template-columns: minmax(0, 46mm) auto; }
-.a5-half .reading-chart:has(.chart-questions) > svg { max-height: 46mm; font-size: 15px; }
+.a5-half .reading-chart:has(.chart-questions) > .chart-plot > svg { max-height: 46mm; font-size: 15px; }
 .a5-half .reading-chart:has(.chart-questions) .chart-bar-value { font-size: 13px; }
 .a5-half .chart-question-row { line-height: 1.22; }
-.a5-half .math-study-discovery .reading-chart > svg { max-height: 47mm; font-size: 15px; }
+.a5-half .math-study-discovery .reading-chart > .chart-plot > svg { max-height: 47mm; font-size: 15px; }
+
+.sheet-body > [data-chart-page] .exercise-item {
+  flex: 1 1 0;
+  align-self: stretch;
+  align-items: stretch;
+  min-height: 0;
+}
+.reading-chart.is-page-filling { display: flex; flex-direction: column; min-height: 0; }
+.reading-chart.is-page-filling .chart-plot {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-block: 30px;
+}
+.reading-chart.is-page-filling .chart-plot > svg,
+.a5-half .reading-chart.is-page-filling .chart-plot > svg {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+}
+.reading-chart.is-page-filling .chart-pie {
+  grid-template-columns: minmax(0, 1fr) auto;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.reading-chart.is-page-filling .chart-pie svg { height: 100%; min-height: 0; max-height: none; }
+.reading-chart.is-page-filling .chart-questions {
+  flex: none;
+  gap: calc(var(--question-gap, 2.5mm) + 10px);
+  margin-block: 0;
+}
+.reading-chart.is-page-filling .chart-questions li::marker {
+  color: var(--theme-color, var(--purple));
+  font-weight: 700;
+}
+.a5-half .reading-chart.is-page-filling .chart-questions {
+  gap: calc(min(var(--question-gap, 1.5mm), 6mm) + 10px);
+}
+.a5-half .reading-chart.is-page-filling .chart-questions:has(> li:nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5mm;
+  font-size: .88em;
+}
+.a5-half .reading-chart.is-page-filling .chart-questions:has(> li:nth-child(4)) .chart-question-row {
+  grid-template-columns: minmax(0, 1fr) minmax(3em, 26%);
+}

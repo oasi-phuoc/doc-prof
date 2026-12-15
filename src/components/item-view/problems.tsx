@@ -1,3 +1,4 @@
+import { DraftCorrection } from './draft-correction'
 import { renderMathInstruction, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
@@ -1172,18 +1173,18 @@ function ProblemHelp({ item }: { item: MathItem }) {
   )
 }
 
-export function ProblemResponseFields({ item, show, draftGrid = true }: {
+export function ProblemResponseFields({ item, show, draftGrid = true, overlay = false }: {
   item: Pick<MathItem, 'calcAnswer' | 'responseAnswer' | 'answer' | 'shortProblem'>
   show: boolean
   draftGrid?: boolean
+  overlay?: boolean
 }) {
+  const calculation = show && item.calcAnswer ? <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong> : null
   return <>
       <div className="problem-field">
         <span className="field-label">Calcul</span>
         <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
-          {show && item.calcAnswer ? (
-            <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong>
-          ) : null}
+          {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
         </div>
       </div>
       <div className="problem-response-line">
@@ -1237,7 +1238,7 @@ export function ProblemBlock({
           </div>)}
       </div>
       <p className="problem-prompt"><strong className="problem-question">{renderActivityPrompt(question)}</strong></p>
-      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} />
+      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} overlay />
     </div>
   }
   const originalPrompt = item.prompt ?? ''
@@ -1275,7 +1276,7 @@ export function ProblemBlock({
       {!grouped && showHelp && item.labels?.includes('sketch-change') ? (
         <MoneyChangeBoard parts={item.changeParts ?? []} mode={mode} />
       ) : null}
-      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} />
+      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} overlay={mathInstructions} />
     </div>
   )
 }
@@ -1429,11 +1430,11 @@ export function EquationBlock({
       )}
       {item.equationPositiveOnly && <p className="equation-positive-only">Cherchez la solution positive.</p>}
       <div
-        className={`draft-pad${item.equationIsolate ? ' draft-pad-short' : ''} ${draftGrid ? 'with-grid' : 'plain'}${show ? ' has-correction' : ''}`}
+        className={`draft-pad${item.equationIsolate ? ' draft-pad-short' : ''} ${draftGrid ? 'with-grid' : 'plain'}`}
         aria-label="Zone de développement"
       >
         {show && development.length > 0 ? (
-          <EquationCorrectionLines lines={development} operations={operations} />
+          <DraftCorrection><EquationCorrectionLines lines={development} operations={operations} /></DraftCorrection>
         ) : null}
       </div>
       <div className="equation-answer-lines">
@@ -1443,7 +1444,7 @@ export function EquationBlock({
             {show ? (
               <strong className="filled-answer response-value">{renderMathText(values.get(u) ?? '\u00a0')}</strong>
             ) : (
-              <span className="answer-line-field">{'\u00a0'}</span>
+              <span className="answer-line-field" />
             )}
           </div>
         ))}

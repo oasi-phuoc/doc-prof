@@ -1,3 +1,4 @@
+import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { isometryVariants } from '@/math/isometry'
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
@@ -527,6 +528,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <SelectBox label="Variante" value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
                   ? 'blocs' : activeBlock.numeracyVariant ?? (isNumberLineWorkshop(activeBlock.exerciseType) ? 'fleches' : Object.keys(numeracyVariants)[0])}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value,
+                    ...(activeBlock.exerciseType === PRIORITY_PLACE_GROUPS && priorityPlacementDefaults(value)),
                     ...(activeBlock.exerciseType === ILLUSTRATED_DIVISION && { numberSecondMin: undefined, numberSecondMax: undefined }),
                     ...(activeBlock.exerciseType === PARK_PERIMETER &&
                       !parkScenesForVariant(value).some(({ id }) => id === activeBlock.parkPerimeterScene) && { parkPerimeterScene: undefined }),

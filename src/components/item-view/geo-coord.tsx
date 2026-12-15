@@ -1,3 +1,4 @@
+import { DraftCorrection } from './draft-correction'
 import { CASE_BOARD_COLORS, DEFAULT_COORD_BOARD_LAYOUT } from '@/math/coord-reperage'
 import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
@@ -65,13 +66,11 @@ export function GeoBlock({
           <div className="geo-dual-pad">
             {stack ? <span className="field-label">Calcul</span> : null}
             <div
-              className={`draft-pad ${stack ? '' : 'draft-pad-geo '}${draftGrid ? 'with-grid' : 'plain'}${
-                padCorrection ? ' has-correction' : ''
-              }`}
+              className={`draft-pad ${stack ? '' : 'draft-pad-geo '}${draftGrid ? 'with-grid' : 'plain'}`}
               aria-label="Zone de brouillon"
             >
               {padCorrection ? (
-                <strong className="filled-answer draft-pad-answer">{padCorrection}</strong>
+                <DraftCorrection><strong className="filled-answer draft-pad-answer">{padCorrection}</strong></DraftCorrection>
               ) : null}
             </div>
           </div>
@@ -146,7 +145,7 @@ export function GeoBlock({
       {(item.calcAnswer || item.responseAnswer) && !item.propertyLines ? (
         <div className={`draft-pad draft-pad-geo ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
           {show && item.calcAnswer ? (
-            <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong>
+            <DraftCorrection><strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong></DraftCorrection>
           ) : null}
         </div>
       ) : null}
