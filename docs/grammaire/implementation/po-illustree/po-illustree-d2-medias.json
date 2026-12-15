@@ -126,6 +126,48 @@
           "sha256": "351e87f457a4948c0b799e7b17125d7df9f112b3b2c27ae0eb13fb53dfe384e6"
         }
       ]
+    },
+    {
+      "id": "gram-po-d2-02",
+      "niveau": "A1",
+      "titre": "Se concentrer avant de jouer",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-02-01.webp",
+          "alt": "Elle observe l’échiquier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c12e4c86e37e56bbce8557d222dc7e8e99acc864636ac1175f44aaf6fb071c6d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-02-02.webp",
+          "alt": "Elle s’assoit en face de son adversaire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "462818685f06c12ae7ad6634e65d5ea7d17c81b091827e7363975a56f8c7e415"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-02-03.webp",
+          "alt": "Elle se concentre avant de jouer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "37d2d795872b7964b4cb71647eff36b501747c986c02f2a771d4760ade0b2b9e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-02-04.webp",
+          "alt": "Elle avance un pion.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a94fa828a60d973391fdd2654b85db7bd102e544cc4d0b3facea6f271fe93921"
+        }
+      ]
     }
   ]
 }

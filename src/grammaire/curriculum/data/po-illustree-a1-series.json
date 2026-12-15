@@ -8575,6 +8575,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-d2-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Se concentrer avant de jouer\nDeux joueuses se retrouvent devant un échiquier.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Racontez les gestes de la joueuse avec « elle se ».",
+      "answers": [
+        "Elle observe l’échiquier, s’assoit et se concentre. Puis elle joue son premier coup.",
+        "« Elle s’assoit et elle se concentre. Ensuite, elle avance un pion. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise des verbes pronominaux pour raconter les gestes dans l’ordre."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d2-curriculum-p",
+        "position": 60,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d2-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c12e4c86e37e56bbce8557d222dc7e8e99acc864636ac1175f44aaf6fb071c6d.webp",
+          "sha256": "c12e4c86e37e56bbce8557d222dc7e8e99acc864636ac1175f44aaf6fb071c6d",
+          "alt": "Elle observe l’échiquier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/462818685f06c12ae7ad6634e65d5ea7d17c81b091827e7363975a56f8c7e415.webp",
+          "sha256": "462818685f06c12ae7ad6634e65d5ea7d17c81b091827e7363975a56f8c7e415",
+          "alt": "Elle s’assoit en face de son adversaire.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/37d2d795872b7964b4cb71647eff36b501747c986c02f2a771d4760ade0b2b9e.webp",
+          "sha256": "37d2d795872b7964b4cb71647eff36b501747c986c02f2a771d4760ade0b2b9e",
+          "alt": "Elle se concentre avant de jouer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a94fa828a60d973391fdd2654b85db7bd102e544cc4d0b3facea6f271fe93921.webp",
+          "sha256": "a94fa828a60d973391fdd2654b85db7bd102e544cc4d0b3facea6f271fe93921",
+          "alt": "Elle avance un pion.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
