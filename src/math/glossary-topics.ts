@@ -131,7 +131,10 @@ export const MATH_GLOSSARY_TOPICS = {
     ["base", "Base", "Nombre que l’on multiplie par lui-même dans une puissance.", "La base de 3² est 3."],
     ["exposant", "Exposant", "Petit nombre qui indique combien de fois la base figure comme facteur quand l’exposant est entier et positif.", "Le 3 de 2³ annonce trois facteurs 2."],
     ["carre", "Carré d’un nombre", "Ce nombre multiplié par lui-même. On écrit par exemple 4².", "Un carré de quatre cases de côté contient seize cases."],
+  ],
+  racines: [
     ["racine", "Racine carrée", "Nombre positif ou nul dont le carré donne la valeur demandée. Par exemple √16 = 4.", "Le côté du carré de seize cases mesure quatre unités."],
+    ["racine-cubique", "Racine cubique", "Nombre dont le cube donne la valeur demandée. Par exemple ∛27 = 3.", "Trois couches de neuf cubes permettent de construire un cube d’arête 3."],
   ],
   expressions: [
     ["expression", "Expression algébrique", "Calcul écrit avec des nombres, des lettres et des opérations.", "3x + 4 représente trois groupes de x objets et quatre objets en plus."],

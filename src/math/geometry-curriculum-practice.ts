@@ -130,7 +130,7 @@ export function readProtractor(degrees: number, fromRight: boolean): Measurement
   const base = at(fromRight ? 0 : 180, 58)
   const ray = at(fromRight ? degrees : 180 - degrees, 60)
   return {
-    values: [degrees, Number(fromRight)], width: 146, height: 69, marks: [
+    values: [degrees, Number(fromRight)], protractor: true, width: 146, height: 69, marks: [
     arc(46), arc(42), ...ticks, ...numbers, line([at(0, 55), at(180, 55)]),
     { kind: 'line', points: [base, [x, y], ray], emphasis: true }, dot(x, y),
   ], questions: [

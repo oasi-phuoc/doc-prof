@@ -1,3 +1,4 @@
+import { isometryFigures, isometryItems } from '@/math/isometry'
 import { DECIMAL_PLACE_VALUE, FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
@@ -58,7 +59,7 @@ import { problemNumberSource } from '@/math/problem-number-source'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
 import { clampFracShapeCfr } from '@/math/fraction-shapes'
-import { schoolFigureChoices } from '@/math/figures-school'
+import { FIGURE_PROPERTIES, schoolFigureChoices } from '@/math/figures-school'
 import { numericExerciseFields } from '@/math/libre-numeric-exercises'
 import { constructionEditor, type MathEditorModel } from '@/math/libre-constructions'
 import { problemNumberEditor, textExerciseEditor } from '@/math/libre-text-exercises'
@@ -679,6 +680,14 @@ export function TpmLibreEditor({
       return
     }
     const seed = randomSeed()
+    const practice = items[index]?.isometry
+    if (practice) {
+      const used = new Set(items.map(item => item.isometry?.modelId))
+      const next = isometryItems(exerciseType, items.length + 1, createRng(seed), practice.variant)
+        ?.items.find(item => !used.has(item.isometry?.modelId))
+      if (next) patch(index, { ...next, points: items[index]?.points })
+      return
+    }
     if (isGroupedProblem(exerciseType)) {
       const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile', undefined, problemDecimalPlaces, problemBounds)
       if (next) patch(index, { ...next, points: items[index]?.points })
@@ -2678,6 +2687,24 @@ function renderFields(
     )
   }
 
+  if (item.isometry) {
+    const practice = item.isometry
+    return (
+      <>
+        <Field label="Figure">
+          <LineSelect value={practice.modelId} ariaLabel={`Figure ${index + 1}`}
+            options={isometryFigures.map(({ id, label }) => ({ value: id, label }))}
+            onChange={modelId => patch(index, { ...item, isometry: { ...practice, modelId } })} />
+        </Field>
+        {practice.operation === 'rotate' && <Field label="Sens du quart de tour">
+          <LineSelect value={practice.reverse ? 'antihoraire' : 'horaire'} ariaLabel="Sens du quart de tour"
+            options={[{ value: 'horaire', label: 'Horaire' }, { value: 'antihoraire', label: 'Antihoraire' }]}
+            onChange={value => patch(index, { ...item, isometry: { ...practice, reverse: value === 'antihoraire' } })} />
+        </Field>}
+      </>
+    )
+  }
+
   if (item.layout === 'symmetry-grid' && item.symmetryFigure) {
     const tpl = item.symmetryFigure
     const baseId = tpl.id.replace(/-droite$/, '')
@@ -3213,7 +3240,9 @@ function renderFields(
   if (item.layout === 'geo' && item.figure && !item.geoDualPads && !item.geoNameCard) {
     const choices = liveArithmetic ? schoolFigureChoices(exerciseType) : []
     if (choices.length) {
-      const choice = choices.find(({ item: option }) => option.answer === item.answer)
+      const choice = choices.find(({ item: option }) => exerciseType === FIGURE_PROPERTIES
+        ? option.figure === item.figure && option.dims?.triangleKind === item.dims?.triangleKind && option.dims?.trapezoidKind === item.dims?.trapezoidKind
+        : option.answer === item.answer)
       return (
         <>
           <Field label="Forme">

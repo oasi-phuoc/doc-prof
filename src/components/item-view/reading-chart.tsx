@@ -32,8 +32,17 @@ function PiePlot({ chart, show, title }: { chart: Extract<ReadingChart, { kind: 
   </div>
 }
 
-function ConstructionTable({ chart }: { chart: Extract<ReadingChart, { kind: 'lines' }> | Extract<ReadingChart, { bars: unknown }> }) {
-  const data = chart.kind === 'lines' ? chart.series[0]!.points.map(({ x, y }) => ({ label: `${x} h`, value: y })) : chart.bars
+function ConstructionTable({ chart, show }: { chart: Extract<ReadingChart, { kind: 'lines' }> | Extract<ReadingChart, { bars: unknown }>; show: boolean }) {
+  if (chart.kind === 'lines') return <table className="chart-data">
+    <tbody>
+      <tr><th scope="row">{chart.xTitle}</th>{chart.series[0]!.points.map(({ x }) => <td key={x}>{x}</td>)}</tr>
+      {chart.series.map(({ label, points }) => <tr key={label}>
+        <th scope="row">{chart.series.length > 1 ? `${label} · ${chart.yTitle}` : chart.yTitle}</th>
+        {points.map(({ x, y }) => <td key={x}>{chart.completeTable && !show ? '\u00a0' : y}</td>)}
+      </tr>)}
+    </tbody>
+  </table>
+  const data = chart.bars
   return <table className="chart-data">
     <tbody>
       <tr><th scope="row">{chart.xTitle}</th>{data.map(({ label }) => <td key={label}>{label}</td>)}</tr>
@@ -72,7 +81,7 @@ function CartesianPlot({ chart, title, show }: { chart: Exclude<ReadingChart, { 
         ? <g key={value}><path className="chart-grid" d={`M${x(value)} ${top}V${bottom}`} /><text x={x(value)} y={bottom + 17} textAnchor="middle">{swissNumber.format(value)}</text></g>
         : <g key={value}><path className="chart-grid" d={`M${left} ${y(value)}H${right}`} /><text x={left - 8} y={y(value)} textAnchor="end" dominantBaseline="central">{swissNumber.format(value)}</text></g>)}
       <path className="chart-axes" d={`M${left} ${top}V${bottom}H${right}`} />
-      {!horizontal && min !== 0 && <path className="chart-axis-break" d={`M${left - 4} ${bottom - 3}l8 -4m-8 8l8 -4`} />}
+      {!horizontal && min > 0 && <path className="chart-axis-break" d={`M${left - 4} ${bottom - 3}l8 -4m-8 8l8 -4`} />}
       {chart.kind === 'lines' ? <>
         {Array.from({ length: Math.floor((maxX - startX) / chart.stepX) + 1 }, (_, i) => startX + i * chart.stepX).map(value =>
           <g key={value}><path className="chart-grid" d={`M${lineX(value)} ${top}V${bottom}`} /><text x={lineX(value)} y={bottom + 17} textAnchor="middle">{value}</text></g>)}
@@ -80,7 +89,8 @@ function CartesianPlot({ chart, title, show }: { chart: Exclude<ReadingChart, { 
           <polyline className={`chart-line series-${index}`} points={points.map(({ x: distance, y: value }) => `${lineX(distance)},${y(value)}`).join(' ')} />
           {points.map(({ x: distance, y: value, name }) => <g key={distance}>
             {index === 0 ? <circle cx={lineX(distance)} cy={y(value)} r="4" fill="currentColor" />
-              : <rect x={lineX(distance) - 3.5} y={y(value) - 3.5} width="7" height="7" fill="currentColor" />}
+              : index === 1 ? <rect x={lineX(distance) - 3.5} y={y(value) - 3.5} width="7" height="7" fill="currentColor" />
+                : <rect x={lineX(distance) - 3} y={y(value) - 3} width="6" height="6" fill="currentColor" transform={`rotate(45 ${lineX(distance)} ${y(value)})`} />}
             {name && <text x={lineX(distance)} y={y(value) - 9} textAnchor="middle">{name}</text>}
           </g>)}
         </g>)}
@@ -111,11 +121,11 @@ function CartesianPlot({ chart, title, show }: { chart: Exclude<ReadingChart, { 
       {!horizontal && <text className="chart-axis-label" transform={`translate(14 ${(top + bottom) / 2}) rotate(-90)`} textAnchor="middle">{chart.yTitle}</text>}
     </svg>
     {chart.kind === 'lines' && chart.series.length > 1 && <p className="chart-legend">
-      {chart.series.map(({ label }, index) => <span key={label} style={{ color: chartColors[index] }}>{index ? '■' : '●'} {label}</span>)}
+      {chart.series.map(({ label }, index) => <span key={label} style={{ color: chartColors[index] }}>{['●', '■', '◆'][index % 3]} {label}</span>)}
     </p>}
     {chart.kind === 'grouped' && <p className="chart-legend">{chart.groups.map(({ label }, index) =>
       <span key={label}><i className="chart-legend-swatch" data-series={index} style={{ background: chartColors[index] }} />
-        {label} <small>({index === 0 ? 'à gauche' : 'à droite'})</small>
+        {label} <small>({index === 0 ? 'à gauche' : index === chart.groups.length - 1 ? 'à droite' : 'au milieu'})</small>
       </span>
     )}</p>}
   </>
@@ -126,7 +136,7 @@ export function ReadingChartView({ chart, show }: { chart: ReadingChart; show: b
   return <div className="reading-chart">
     <h4 id={title}>{chart.title}</h4>
     {chart.context && <p>{chart.context}</p>}
-    {chart.construction && (chart.kind === 'bars' || chart.kind === 'lines') && <ConstructionTable chart={chart} />}
+    {chart.construction && (chart.kind === 'bars' || chart.kind === 'lines') && <ConstructionTable chart={chart} show={show} />}
     {chart.kind === 'pie' ? <PiePlot chart={chart} show={show} title={title} />
       : <CartesianPlot chart={chart} show={show} title={title} />}
     {chart.questions.length > 0 && <ol className="chart-questions">

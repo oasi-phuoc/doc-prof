@@ -504,6 +504,7 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
+  algebraEvaluationTable?: { expression: string; inputs: string[]; values: string[] }
   aliciaVoca?: import('@/alicia/voca').AliciaVoca
   comparison?: import('./comparison').ComparisonActivity
   counting?: import('./counting').CountingActivity
@@ -757,6 +758,7 @@ export type MathItem = {
   /** Playlist audio (dictée de nombres / multiplications) — téléchargeable. */
   audioParts?: string[]
   /** Figure de symétrie axiale (TCM CFR). */
+  isometry?: import('./isometry').IsometryPractice
   symmetryFigure?: {
     id: string
     cols: number
@@ -796,7 +798,7 @@ export type MathItem = {
   translationPractice?: { figure: Array<readonly [number, number]>; vector: readonly [number, number]; guided: boolean }
   sionMap?: RealMapSettings & { target: number; background?: SionMapBackground }
   lengthUnits?: { a: number; b: number }
-  functionPairs?: { x: number; y: number }[]
+  functionPairs?: { x: number; y: number; hidden?: boolean; hiddenX?: boolean }[]
   graphPractice?: { pairs: { x: number; y: number }[]; task: 'read' | 'plot'; yStep: number }
   expressionPractice?: import('./expression-practice').ExpressionPractice
   functionExercise?: import('./function-exercises').FunctionExercise

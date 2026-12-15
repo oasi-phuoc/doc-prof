@@ -9,7 +9,16 @@ import { PERCENTAGE_GRID, PERCENTAGE_GRID_VARIANTS, PERCENTAGE_MISSING, PERCENTA
 import { CHART_DRAW, CHART_DRAW_VARIANTS } from './reading-chart-practice'
 import { PROPERTY_COMPENSATION, PROPERTY_COMPENSATION_VARIANTS, PROPERTY_DISTRIBUTION, PROPERTY_DISTRIBUTION_VARIANTS, PROPERTY_GROUPING, PROPERTY_GROUPING_VARIANTS, PROPERTY_GRID_VARIANTS, PROPERTY_IDENTITIES, PROPERTY_IDENTITIES_VARIANTS, PROPERTY_SPLIT_GRID } from './operation-properties'
 import { PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_LEG, PYTHAGORAS_LENGTH_VARIANTS } from './pythagoras'
-import { POWER_MISSING, POWER_MISSING_VARIANTS, POWER_NOTATION, POWER_NOTATION_VARIANTS, POWER_SQUARES, POWER_SQUARE_VARIANTS } from './power-practice'
+import { POWER_MISSING, POWER_MISSING_VARIANTS, POWER_NOTATION, POWER_NOTATION_VARIANTS, POWER_ROOT_BOUNDS, PRIORITIES_EXERCISE } from './power-practice'
+import { PRIORITY_CALCULATION_VARIANTS, priorityExerciseVariants } from './priority-practice'
+import { ROOT_BOUNDS_VARIANTS, ROOT_CALCULATE, ROOT_CALCULATE_VARIANTS } from './root-practice'
+import { algebraWorksheetVariants } from './algebra-worksheet'
+import { proportionWorksheetVariants } from './proportion-worksheet'
+import { equationWorksheetVariants } from './equation-worksheet'
+import { chartSituationVariants } from './chart-situations'
+import { functionExerciseVariants } from './function-exercises'
+import { NUMBER_CROSSWORDS, numberCrosswordVariants } from './number-crosswords'
+import { FRACTION_PRIORITIES, fractionPrioritiesVariants } from './fraction-priorities'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -98,9 +107,19 @@ export const NUMERACY_VARIANTS = {
   [DECIMAL_SURFACES]: DECIMAL_SURFACE_VARIANTS,
   [PERCENTAGE_GRID]: PERCENTAGE_GRID_VARIANTS,
   [PERCENTAGE_MISSING]: PERCENTAGE_MISSING_VARIANTS,
-  [POWER_SQUARES]: POWER_SQUARE_VARIANTS,
+  [NUMBER_CROSSWORDS]: { ...numberCrosswordVariants, aleatoire: 'Série au hasard' },
+  [FRACTION_PRIORITIES]: { ...fractionPrioritiesVariants, aleatoire: 'Mélanger les séries' },
   [POWER_NOTATION]: POWER_NOTATION_VARIANTS,
   [POWER_MISSING]: POWER_MISSING_VARIANTS,
+  [ROOT_CALCULATE]: ROOT_CALCULATE_VARIANTS,
+  [POWER_ROOT_BOUNDS]: ROOT_BOUNDS_VARIANTS,
+  [PRIORITIES_EXERCISE]: PRIORITY_CALCULATION_VARIANTS,
+  ...priorityExerciseVariants,
+  ...algebraWorksheetVariants,
+  ...proportionWorksheetVariants,
+  ...equationWorksheetVariants,
+  ...chartSituationVariants,
+  ...functionExerciseVariants,
   [PYTHAGORAS_HYPOTENUSE]: PYTHAGORAS_LENGTH_VARIANTS,
   [PYTHAGORAS_LEG]: PYTHAGORAS_LENGTH_VARIANTS,
   [CHART_DRAW]: CHART_DRAW_VARIANTS,

@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction, renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import { PictureAnswer } from './picture-elements'
+import { AngleDrawing } from './classify-angles'
 import './worksheet-practice.css'
 
 function Mark({ mark }: { mark: DrawingMark }) {
@@ -180,6 +181,29 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   show: boolean
   draftGrid: boolean
 }) {
+  if (activity.angleComparison) {
+    const { figures, order, descending } = activity.angleComparison
+    const first = descending ? 'Plus grand' : 'Plus petit'
+    const last = descending ? 'Plus petit' : 'Plus grand'
+    return <div className="angle-comparison">
+      <div className="angle-comparison-figures" style={{ '--angle-columns': Math.ceil(figures.length / 2) } as CSSProperties}>
+        {figures.map(figure => <figure key={figure.label}>
+          <figcaption style={{ color: figure.color }}>{figure.label}</figcaption>
+          <AngleDrawing drawing={figure} />
+        </figure>)}
+      </div>
+      <p>{renderMathInstruction(activity.questions[0]!.prompt)}</p>
+      <div className="angle-comparison-ranking" aria-label={`${first} à gauche, ${last.toLowerCase()} à droite`}>
+        <div className="angle-comparison-extremes"><span>{first}</span><span>{last}</span></div>
+        <div className="angle-comparison-sequence">
+          {order.map((letter, index) => <span className="angle-ranking-part" key={letter}>
+            {index > 0 && <span aria-hidden="true">{descending ? '>' : '<'}</span>}
+            <span className="angle-ranking-box" aria-label={`Lettre ${index + 1}`}>{show && letter}</span>
+          </span>)}
+        </div>
+      </div>
+    </div>
+  }
   if (activity.measuredSegments) return <MeasuredSegmentsView activity={activity} show={show} />
   if (activity.drawnSegments) return <DrawnSegmentsView activity={activity} show={show} />
   if (activity.pointDistances) return <PointsOnLinesView activity={activity} show={show} />
@@ -216,6 +240,10 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
         </li>)}
       </ul> : <span className="practice-answer">{show && <b className="practice-correct">{solution}</b>}</span>}
     </div>)
+  if (activity.protractor) return <div className="protractor-practice-card">
+    <MeasurementDrawing activity={activity} show={show} alt="Rapporteur avec deux graduations et un angle à mesurer" />
+    <div className="protractor-practice-questions">{questions}</div>
+  </div>
   return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}${stripExercise ? ' unit-strip-practice' : ''}`}
     data-two-units={Boolean(twoUnits) || undefined}>
     {unitStrip && <p className="unit-strip-instruction">{renderMathInstruction(

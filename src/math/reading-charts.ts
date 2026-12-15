@@ -1,6 +1,7 @@
 import { int, shuffle, type Rng } from './rng'
 import type { ExerciseType, MathItem } from './types'
 import { CHART_TOPIC, chartPracticeTypes, isChartPractice, randomChartPractice } from './reading-chart-practice'
+import { buildChartSituation, chartSituationTypes } from './chart-situations'
 
 export { CHART_TOPIC }
 const chartTopics = {
@@ -22,6 +23,7 @@ export type ReadingChart = {
   minorStep?: number
   endAt?: number
   construction?: true
+  completeTable?: true
 } & (
   | { kind: 'horizontal' | 'bars'; bars: { label: string; value: number }[] }
   | { kind: 'lines'; series: { label: string; points: { x: number; y: number; name?: string }[] }[]; stepX: number; startX?: number }
@@ -35,7 +37,7 @@ const legacyChartTypes: ExerciseType[] = Object.entries(chartTopics).map(([id, l
   visual: 'texte', preferredColumns: 1, preferredCount: 1, maxCount: 5, supportsNumberRange: false,
 }))
 
-export const chartExerciseTypes = [...chartPracticeTypes, ...legacyChartTypes]
+export const chartExerciseTypes = [...chartPracticeTypes, ...legacyChartTypes, ...chartSituationTypes]
 
 const format = (value: number) => value.toLocaleString('fr-CH').replace(/[’']/g, ' ')
 const question = (prompt: string, answer: string) => ({ prompt, answer })
@@ -166,7 +168,8 @@ export function readingChartItems(type: string, count: number, rng: Rng, variant
     'graphiques-train-altitudes': railway, 'graphiques-nuitees': hotel,
   } as const
   const build = isChartPractice(type) ? () => randomChartPractice(type, rng, variant) :
-    Object.hasOwn(builders, type) ? () => builders[type as keyof typeof builders](rng) : undefined
+    Object.hasOwn(builders, type) ? () => builders[type as keyof typeof builders](rng) :
+      chartSituationTypes.some(({ id }) => id === type) ? () => buildChartSituation(type, rng, variant)! : undefined
   if (!build) return undefined
   return Array.from({ length: Math.min(5, count) }, () => {
     const readingChart = build()

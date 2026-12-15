@@ -607,3 +607,52 @@
 .practice-power-printed { justify-self: center; }
 .a5-half .practice-power-square .picture-tile-grid { --tile-side: 8px; }
 .a5-half .practice-power-layer { grid-template-columns: repeat(var(--cube-side), minmax(0, 13px)); }
+.number-crosswords { display: grid; gap: .75em; width: 100%; line-height: 1.25; }
+.number-crosswords h3, .number-crosswords h4 { margin: 0; }
+.number-crossword { break-inside: avoid; border: 1px solid #d7d7dc; border-radius: 10px; padding: .6em; }
+.number-crossword h4 { margin-bottom: .4em; }
+.number-crossword-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8em; align-items: center; }
+.number-crossword-clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .8em; font-size: .94em; }
+.number-crossword-clues dl { margin: .16em 0 0; }
+.number-crossword-clues dl > div { display: grid; grid-template-columns: 1.45em 1fr; gap: .2em; align-items: baseline; }
+.number-crossword-clues dt { font-weight: 700; }
+.number-crossword-clues dd { margin: 0; }
+.number-crossword-table { border-collapse: collapse; text-align: center; }
+.number-crossword-table th { width: 1.35em; height: 1.35em; font-weight: 700; }
+.number-crossword-table tbody td { border: 1px solid #343039; box-sizing: border-box; width: 2.2em; height: 2.2em; }
+.number-crossword-table [data-blocked] { background: #c5c5c9; print-color-adjust: exact; }
+.number-crossword-table td strong, .power-template-explanation, .fraction-priority-working { color: var(--theme-color, var(--purple)); }
+.a5-half .number-crosswords { font-size: .85em; gap: .55em; }
+.a5-half .number-crossword { padding: .45em; }
+.a5-half .number-crossword-content, .a5-half .number-crossword-clues { column-gap: .45em; }
+.a5-half .number-crossword-table tbody td { width: 1.8em; height: 1.8em; }
+.power-template-question p { margin: 0; }
+.power-template-line { display: flex; column-gap: .35em; row-gap: .38em; flex-wrap: wrap; align-items: center; min-width: 0; }
+.power-template-line + .power-template-line { margin-top: .5em; }
+.power-template-line .power-template-wide { min-width: min(100%, 16em); }
+.fraction-priority-question { display: flex; align-items: center; column-gap: .65em; row-gap: .35em; flex-wrap: wrap; width: 100%; }
+.fraction-priority-expression, .fraction-priority-working > span { display: inline-flex; align-items: center; gap: .15em; white-space: pre; }
+.fraction-priority-line { flex: 1 1 7ch; border-bottom: 1px solid var(--theme-color, var(--purple)); min-height: 1.6em; align-self: center; }
+.fraction-priority-working { display: flex; flex: 1 1 16em; flex-wrap: wrap; align-items: center; gap: .28em .55em; }
+.fraction-priority-working .is-final { font-weight: 750; }
+
+.angle-comparison { display: grid; gap: .8em; width: 100%; }
+.angle-comparison p { margin: 0; }
+.angle-comparison-figures { display: grid; grid-template-columns: repeat(var(--angle-columns), minmax(0, 1fr)); gap: .4em; }
+.angle-comparison-figures figure { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; margin: 0; padding: .35em; }
+.angle-comparison-figures figcaption { font-weight: 700; }
+.angle-comparison-figures svg { width: 100%; height: 34mm; }
+.a5-half .angle-comparison-figures svg { height: 24mm; }
+.angle-comparison-ranking { width: max-content; max-width: 100%; margin: 0 auto; }
+.angle-comparison-extremes, .angle-comparison-sequence, .angle-ranking-part { display: flex; align-items: center; }
+.angle-comparison-extremes { justify-content: space-between; gap: 1em; margin-bottom: .35em; font-size: .85em; }
+.angle-comparison-sequence, .angle-ranking-part { gap: .32em; }
+.angle-ranking-box { display: grid; place-items: center; width: 1.55em; aspect-ratio: 1; border: 1px solid var(--theme-color, var(--purple)); border-radius: 3px; color: var(--theme-color, var(--purple)); font-weight: 700; }
+.protractor-practice-card { display: grid; grid-template-columns: 58% minmax(0, 1fr); align-items: center; width: 100%; gap: .7em; padding: .65em; border: 1px solid #ccd1d8; border-radius: .5em; }
+.protractor-practice-card .measurement-drawing { width: 100%; max-width: none; }
+.protractor-practice-questions { display: grid; gap: .35em; }
+.protractor-practice-questions p { margin: 0; }
+.a5-half .protractor-practice-card { padding: .45em; grid-template-columns: 51% minmax(0, 1fr); font-size: .86em; }
+.algebra-square-example { display: flex; justify-content: center; align-items: center; gap: 1.5em; flex-wrap: wrap; }
+.algebra-step-examples { display: grid; gap: .4em; justify-items: center; text-align: center; }
+.algebra-step-examples > div { padding: .24em .65em; background: #f5f2fa; border-radius: .35em; font-weight: 600; }

@@ -69,9 +69,14 @@ export function renderMathText(
   text: string,
   blankContent?: ReactNode,
 ): ReactNode[] {
-  const parts = text.split(/(□\/\d+|[-−]?\d+\/□|[-−]?[A-Za-z]\/\d+|[-−]?\d+\/[-−]?\d+|□)/g)
+  const parts = text.split(/(\([^()]+\)\s*\/\s*\([^()]+\)|□\/\d+|[-−]?\d+\/□|[-−]?[A-Za-z]\/\d+|[-−]?\d+\/[-−]?\d+|□)/g)
   return parts.map((part, index) => {
     if (!part) return null
+    const compound = /^\(([^()]+)\)\s*\/\s*\(([^()]+)\)$/.exec(part)
+    if (compound) {
+      const num = displaySigned(compound[1]!), den = displaySigned(compound[2]!)
+      return <FractionStack key={index} ariaLabel={`${num} sur ${den}`} num={num} den={den} />
+    }
     if (part === '□') {
       return (
         <span className="frac-write-slot frac-write-slot-inline" key={index}>

@@ -10,7 +10,13 @@ import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
-import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
+import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOTS_TOPIC } from './power-practice'
+import { NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
+import { rootPracticeTypes } from './root-practice'
+import { priorityPracticeTypes } from './priority-practice'
+import { algebraWorksheetTypes } from './algebra-worksheet'
+import { proportionWorksheetTypes } from './proportion-worksheet'
+import { equationWorksheetTypes } from './equation-worksheet'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -33,6 +39,8 @@ import { reperageExercises, reperagePracticeTypes } from './reperage-practice'
 import { geometryPractice, QUADRANT_DEFAULT_POINTS, QUADRANT_INSTRUCTION, QUADRANT_MAX_POINTS } from './geometry-curriculum-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, LEGACY_COMPARISON_HUNDREDS_BOUNDS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { CLASSIFY_ANGLES } from './geometry-practice'
+import { FIGURE_PROPERTIES } from './figures-school'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
@@ -97,6 +105,8 @@ import { ALICIA_VOCA_TOPIC, ALICIA_VOCA_TYPE } from '@/alicia/voca'
 // Thèmes des anciennes fiches, disponibles uniquement quand le glossaire correspondant est actif.
 const legacyAlgebraGlossaryTopic: Topic = { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' }
 const legacyGeometryGlossaryTopic: Topic = { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' }
+const legacyPrioritiesTopic: Topic = { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' }
+const legacyTimeMeasurementTopic: Topic = { id: TIME_MEASUREMENT_TOPIC, label: 'Heures et durées', domain: 'géométrie' }
 
 export const topics: Topic[] = [
   ALICIA_VOCA_TOPIC,
@@ -116,7 +126,9 @@ export const topics: Topic[] = [
   { id: 'decimaux', label: 'Nombres décimaux', domain: 'algèbre' },
   { id: 'proportionnalite', label: 'Pourcentages et proportions', domain: 'algèbre' },
   { id: 'relatifs', label: 'Nombres relatifs', domain: 'algèbre' },
-  { id: 'puissances', label: 'Puissances et racines', domain: 'algèbre' },
+  { id: NUMBER_CROSSWORDS_TOPIC, label: 'Nombres croisés', domain: 'algèbre' },
+  { id: 'puissances', label: 'Puissances', domain: 'algèbre' },
+  { id: ROOTS_TOPIC, label: 'Racines', domain: 'algèbre' },
   { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' },
   { id: OPERATION_PROPERTIES_TOPIC, label: 'Propriétés des opérations', domain: 'algèbre' },
   { id: 'expressions', label: 'Expressions algébriques', domain: 'algèbre' },
@@ -126,15 +138,14 @@ export const topics: Topic[] = [
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
   { id: MEASUREMENT_TOPIC, label: 'Grandeurs et mesures', domain: 'géométrie' },
   { id: 'reperage', label: 'Repérage dans le plan', domain: 'géométrie' },
-  { id: TIME_MEASUREMENT_TOPIC, label: 'Heures et durées', domain: 'géométrie' },
-  { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
-  { id: PYTHAGORAS_TOPIC, label: 'Triangles rectangles et théorème de Pythagore', domain: 'géométrie' },
+  { id: 'transformations', label: 'Isométrie', domain: 'géométrie' },
   { id: 'vues-solides', label: 'Vues solides', domain: 'géométrie' },
+  { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
   { id: 'conversions', label: 'Conversions d’unités', domain: 'géométrie' },
   { id: 'perimetres', label: 'Périmètres', domain: 'géométrie' },
   { id: 'aires', label: 'Aires', domain: 'géométrie' },
   { id: 'volumes', label: 'Volumes', domain: 'géométrie' },
-  { id: 'transformations', label: 'Transformations géométriques', domain: 'géométrie' },
+  { id: PYTHAGORAS_TOPIC, label: 'Pythagore', domain: 'géométrie' },
   ...ALPHABETISATION_TOPICS,
   { id: 'soutien-voyelles', label: 'Voyelles', domain: 'soutien-fr' },
   { id: 'soutien-consonnes-i', label: 'Consonnes I', domain: 'soutien-fr' },
@@ -164,7 +175,7 @@ export const topics: Topic[] = [
 ]
 
 export const topicById = Object.fromEntries(
-  [...topics, legacyAlgebraGlossaryTopic, legacyGeometryGlossaryTopic].map((topic) => [topic.id, topic]),
+  [...topics, legacyAlgebraGlossaryTopic, legacyGeometryGlossaryTopic, legacyTimeMeasurementTopic].map((topic) => [topic.id, topic]),
 ) as Record<string, Topic>
 export const algebraTopics = topics.filter((topic) => topic.domain === 'algèbre')
 export const geometryTopics = topics.filter((topic) => topic.domain === 'géométrie')
@@ -195,7 +206,11 @@ export const tpmTopics = [
 /** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
 export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
   if (isTpfFamilyDomain(domain)) return tcfTopics
-  if (domain === 'tpm') return tpmTopics
+  if ((domain === 'géométrie' || domain === 'tpm') && currentType && exerciseTypeById[currentType]?.topic === TIME_MEASUREMENT_TOPIC) {
+    return [...(domain === 'tpm' ? tpmTopics : geometryTopics), legacyTimeMeasurementTopic]
+  }
+  if (domain === 'tpm') return currentType && exerciseTypeById[currentType]?.topic === PRIORITIES_TOPIC
+    ? [...tpmTopics, legacyPrioritiesTopic] : tpmTopics
   if (domain === 'français') return algebraTopics
   if (domain === 'algèbre' && currentType === LEGACY_ALGEBRA_GLOSSARY) return [...algebraTopics, legacyAlgebraGlossaryTopic]
   if (domain === 'géométrie' && currentType === LEGACY_GEOMETRY_GLOSSARY) return [...geometryTopics, legacyGeometryGlossaryTopic]
@@ -266,6 +281,7 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 })
 
 const archivedMathPractices = [
+  t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
   ...reperagePracticeTypes.filter(({ id }) => id === reperageExercises.positiveAxes),
   ...measurementSkills.filter(({ id }) => id === READ_MASS_SCALE || id === READ_CAPACITY_SCALE),
   ...measurementPractices.filter(({ id }) => id === measurementTypes.liquid),
@@ -890,6 +906,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('proportion-de', 'proportionnalite', 'Pourcentage d’un nombre', 'Calculer 20 % de 80.', 'Calculez.', 'ligne'),
   t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne'),
   t('proportion-problemes', 'proportionnalite', 'Problèmes', 'Situations de proportionnalité.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
+  ...proportionWorksheetTypes,
 
   t('relatifs-droite', 'relatifs', 'Lire sur une droite graduée', 'Trouver le nombre indiqué par une flèche.', 'Écrivez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-temperature', 'relatifs', 'Lire un thermomètre', 'Lire des températures au-dessus et en dessous de zéro.', 'Lisez chaque thermomètre. Écrivez la température en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
@@ -905,8 +922,10 @@ export const exerciseTypes: ExerciseType[] = [
 
   t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
   t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
-  t('puissances-racine', 'puissances', 'Racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
+  t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
+  ...rootPracticeTypes,
   t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer 3 + 2 × 4.', 'Calculez en respectant les priorités.', 'ligne'),
+  ...priorityPracticeTypes,
 
   t('expressions-lire-dessin', 'expressions', 'Écrire une expression d’après un dessin', 'Traduire des sachets et des jetons en expression.', 'Chaque sachet contient x jetons. Écrivez une expression pour le nombre total de jetons.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('expressions-traduire', 'expressions', 'Écrire une expression d’après une consigne', 'Traduire une suite d’opérations et placer les parenthèses.', 'Écrivez une expression avec la lettre x pour chaque consigne.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
@@ -927,12 +946,13 @@ export const exerciseTypes: ExerciseType[] = [
   t('expressions-factoriser-litteral', 'expressions', 'Factoriser avec une lettre commune', 'Faire apparaître un facteur commun comme 3x.', 'Factorisez en mettant le plus grand facteur commun, nombre et lettre, devant la parenthèse.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
   t('expressions-identites', 'expressions', 'Développer avec les identités remarquables', 'Développer un carré ou le produit de deux expressions conjuguées.', 'Choisissez l’identité qui convient. Développez et réduisez.', 'ligne', { preferredColumns: 2, preferredCount: 6 }),
   t('expressions-equivalentes', 'expressions', 'Vérifier des expressions équivalentes', 'Développer ou trouver un contre-exemple.', 'Comparez les deux expressions et justifiez votre réponse.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
+  ...algebraWorksheetTypes,
 
   t('equations-simple', 'equations', 'Équations simples', 'Résoudre x + 7 = 15.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-deux-cotes', 'equations', 'Inconnue des deux côtés', 'Résoudre 3x + 2 = x + 10.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-fractions', 'equations', 'Avec fractions', 'Résoudre x/2 + 3 = 7.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
-  t('equations-systeme', 'equations', 'Systèmes (substitution)', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
-  t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
+  t('equations-systeme', 'equations', 'Systèmes à deux inconnues', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
+  ...equationWorksheetTypes,
 
   t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de différentes tailles et orientations.', 'Écrivez le nom de chaque figure.', 'geo',
     { preferredColumns: 2, preferredCount: SCHOOL_NAMING_COUNT, maxCount: SCHOOL_NAMING_COUNT }),
@@ -949,7 +969,9 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(DESCRIPTION_WORKSHOP, SHAPE_PROPERTIES_TOPIC, 'Associer une figure à sa description', 'Retrouver dix figures à partir de leurs propriétés.'),
   geometryWorkshopType(POINT_CLOUD_WORKSHOP, 'figures', 'Figures dans les nuages de points', 'Relier des points pour dessiner des carrés et des rectangles.'),
   geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'transformations', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
-  t('figures-proprietes', SHAPE_PROPERTIES_TOPIC, 'Propriétés', 'Côtés, angles droits et symétries, y compris les triangles et les trapèzes.', 'Complétez les propriétés.', 'geo', { preferredColumns: 1 }),
+  t(FIGURE_PROPERTIES, SHAPE_PROPERTIES_TOPIC, 'Propriétés', 'Compter les angles, les côtés, les paires de côtés parallèles, les axes de symétrie et les sommets.',
+    'Observez chaque figure. Écrivez le nombre demandé dans chaque colonne. Écrivez 0 s’il n’y en a pas.', 'geo',
+    { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
 
   t('fonctions-regle', 'fonctions', 'Retrouver la règle de calcul', 'Déduire une règle à partir de valeurs d’entrée et de sortie.', 'Écrivez la règle qui donne y à partir de x. Elle est de la forme y = ax + b.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('fonctions-graphe-tableau', 'fonctions', 'Passer du graphique au tableau', 'Lire les valeurs sur un graphique ou tracer le graphique à partir du tableau.', 'Suivez la consigne pour chaque tableau et graphique.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
@@ -959,9 +981,10 @@ export const exerciseTypes: ExerciseType[] = [
   t('fonctions-antecedents-carre', 'fonctions', 'Trouver les antécédents avec un carré', 'Distinguer zéro, un ou deux antécédents réels.', 'Isolez x² dans chaque équation. Vérifiez combien d’antécédents existent.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('fonctions-completer-tableau', 'fonctions', 'Compléter un tableau à partir d’une formule', 'Calculer f(x) pour plusieurs valeurs de x.', 'Appliquez la formule donnée. Écrivez chaque image dans la ligne f(x).', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('fonctions-lire-courbe', 'fonctions', 'Lire des images et des antécédents sur un graphique', 'Se déplacer entre les deux axes et la courbe.', 'Utilisez les graduations du graphique pour répondre à chaque question.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
-  t('fonctions-tracer-droite', 'fonctions', 'Tracer le graphique d’une fonction affine', 'Calculer des points puis tracer la droite qui les contient.', 'Complétez le tableau. Placez les points et tracez la droite.', 'texte', { preferredColumns: 2, preferredCount: 2, supportsNumberRange: false }),
+  t('fonctions-tracer-droite', 'fonctions', 'Tracer le graphique d’une fonction', 'Tracer une droite ou une parabole.', 'Placez les points nécessaires et tracez le graphique.', 'texte', { preferredColumns: 2, preferredCount: 2, supportsNumberRange: false }),
   t('fonctions-coefficients-droite', 'fonctions', 'Retrouver la formule d’une droite', 'Lire l’ordonnée à l’origine et calculer la pente entre deux points.', 'Lisez les coordonnées des deux points marqués. Calculez a et lisez b, puis écrivez f(x) = ax + b.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('fonctions-comparer-tarifs', 'fonctions', 'Comparer deux tarifs', 'Trouver à quelle durée deux prix deviennent égaux.', 'Écrivez une formule pour chaque tarif, puis comparez-les.', 'texte', { preferredColumns: 1, preferredCount: 4, supportsNumberRange: false }),
+  t('fonctions-type', 'fonctions', 'Reconnaître le type de fonction', 'Identifier une fonction constante, linéaire, affine ou une parabole.', 'Observez chaque support, puis justifiez votre choix.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('figures-patrons-cube', 'figures', 'Reconnaître un patron de cube', 'Décider si six carrés peuvent être pliés en cube sans recouvrement.', 'Indiquez si chaque figure peut être pliée pour former un cube.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-tracer-droites', SHAPE_PROPERTIES_TOPIC, 'Tracer des droites à l’équerre', 'Construire une parallèle ou une perpendiculaire passant par un point donné.', 'Tracez chaque droite avec une règle et une équerre.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('figures-vues-solide', 'vues-solides', 'Vues d’un solide en cubes', 'Associer trois dessins aux vues de face, du côté droit et du dessus.', 'Regardez le solide. Suivez les deux flèches. Écrivez une lettre pour chaque vue.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
@@ -976,7 +999,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues d’un solide', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(ASSEMBLE_SOLID, 'vues-solides', 'Dessiner un solide à partir des trois vues', 'Construire un assemblage de cubes sur un quadrillage isométrique.', 'Lisez les trois vues. Dessinez les piles sur le quadrillage. Chaque pile a une seule couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
-  t('figures-angles', SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
+  t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures',
@@ -1149,6 +1172,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('transformations-symetrie-quadrillage', 'transformations', 'Compléter une silhouette par symétrie', 'Tracer le reflet d’une silhouette sur un quadrillage.', 'Dessinez le reflet de la silhouette de l’autre côté de l’axe.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-translation', 'transformations', 'Construire l’image par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('transformations-demi-tour-quadrillage', 'transformations', 'Faire pivoter une figure d’un demi-tour', 'Construire le symétrique d’un modèle par rapport à un point.', 'Faites tourner la figure d’un demi-tour autour du point O.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux et tracer un trajet sur un plan quadrillé.', REAL_MAP_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(TOWN_MAP, 'reperage', 'Plan de la vallée', 'Trouvez les lieux, utilisez les points cardinaux et comparez les trajets sur un plan illustré.', 'Observez le plan et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   geometryWorkshopType(GRID_TRAILS, 'reperage', 'Parcours avec des flèches', 'Suivre un trajet sur un quadrillage ou retrouver le départ sur un damier.', 1, 12),
@@ -1293,7 +1317,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...TCM_CFR_EXERCISE_TYPES,
 ]
 
-for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics]) {
+for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics, legacyTimeMeasurementTopic]) {
   const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
   const bank = mathGlossaryBank(id)
   if (!bank) continue

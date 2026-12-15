@@ -33,7 +33,12 @@ import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_
 import { OBJECT_SHAPES, SHAPE_ASSEMBLY, SHAPE_VOCABULARY_PRACTICE } from './visual-shapes'
 import { PYTHAGORAS_CHECK, PYTHAGORAS_CONTEXT, PYTHAGORAS_EQUATION, PYTHAGORAS_GRID, PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_IDENTIFY, PYTHAGORAS_LEG, PYTHAGORAS_SQUARES, PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
-import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
+import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
+import { POWER_CALCULATE, POWER_CHAINS, POWER_COMPARE, POWER_OPERATIONS, POWER_PROBLEMS, POWER_SIMPLIFY } from './power-templates'
+import { NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
+import { FRACTION_PRIORITIES } from './fraction-priorities'
+import { ROOT_CALCULATE, ROOT_COMBINE, ROOT_COMPLETE, ROOT_ESTIMATE, ROOT_OPERATIONS, ROOT_SIGNED, ROOT_SIMPLIFY } from './root-practice'
+import { priorityPracticeTypes } from './priority-practice'
 
 type TheoryUnitPlan = {
   id: string
@@ -134,6 +139,8 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les dénominateurs se multiplient aussi.', 'Je multiplie les numérateurs entre eux et les dénominateurs entre eux.'),
     unit('divisions', ['fractions-division-theorie'], ['fractions-div'],
       'Retourne seulement la fraction après le signe ÷.', 'Je divise par une fraction en multipliant par son inverse.'),
+    unit('priorites', ['fractions-priorites-theorie'], [FRACTION_PRIORITIES],
+      'Vérifiez le résultat des parenthèses avant de multiplier ou de diviser.', 'Je calcule les parenthèses, les puissances, les produits et les quotients, puis les sommes et les différences.'),
   ],
   decimaux: [
     unit('droite', ['decimaux-droite'], ['decimaux-droite-graduee', DECIMAL_UNIT_BOUNDS, DECIMAL_PLACE_VALUE, DECIMAL_EQUAL_RESULTS],
@@ -152,7 +159,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Estime d’abord le résultat. Cela aide à repérer une virgule mal placée.', 'La multiplication et la division sont des opérations inverses. Je peux passer de l’une à l’autre pour vérifier mon résultat.'),
   ],
   proportionnalite: [
-    unit('proportion', ['proportionnalite'], [PERCENTAGE_GRID, 'proportion-notion', PERCENTAGE_COLLECTION],
+    unit('proportion', ['proportionnalite'], [PERCENTAGE_GRID, 'proportion-notion', PERCENTAGE_COLLECTION, 'proportion-tableaux', 'proportion-reconnaitre'],
       'Vérifie que le prix pour une unité reste le même.', 'Dans une situation proportionnelle, multiplier une quantité multiplie le prix par le même facteur.'),
     unit('quantite', ['pourcentage', 'pourcentage-quantite'], [PERCENTAGE_BENCHMARKS, 'proportion-de', PERCENTAGE_MISSING],
       '25 % représente 25 sur 100, soit un quart.', 'Je divise le pourcentage par 100, puis je multiplie par la quantité de départ.'),
@@ -169,14 +176,35 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('produits-quotients', ['relatifs-signes-theorie'], ['relatifs-mul'],
       'Les règles des signes du produit s’appliquent aussi au quotient de deux nombres non nuls.', 'Deux signes identiques donnent un résultat positif. Deux signes différents donnent un résultat négatif.'),
   ],
+  [NUMBER_CROSSWORDS_TOPIC]: [
+    unit('lire', ['nombres-croises'], [NUMBER_CROSSWORDS], 'Écrivez un seul chiffre dans chaque case blanche.',
+      'Le chiffre dans une case blanche doit convenir à la ligne et à la colonne.'),
+  ],
   puissances: [
-    unit('carres-racines', ['puissances'], [POWER_SQUARES, POWER_CUBES, POWER_NOTATION, 'puissances-calcul',
-      POWER_MISSING, 'puissances-racine', POWER_ROOT_BOUNDS],
-      '3² signifie 3 × 3.', 'La racine carrée de 9 est 3, car 3² vaut 9.'),
+    unit('carres-racines', ['puissances', 'puissances-signes-theorie'], [POWER_CALCULATE, POWER_SQUARES, POWER_CUBES, POWER_NOTATION, 'puissances-calcul', POWER_MISSING],
+      '3² signifie 3 × 3.', 'La base est le nombre qui se répète. L’exposant indique combien de fois il apparaît comme facteur.'),
     unit('dix', ['puissances-dix-theorie'], ['puissances-10'],
       '10³ contient trois facteurs 10.', 'Une puissance de 10 à exposant entier positif s’écrit 1 suivi du nombre de zéros indiqué.'),
-    unit('priorites', ['puissances-priorites-theorie'], [PRIORITIES_EXERCISE],
+    unit('chaines', ['puissances-chaines-theorie'], [POWER_CHAINS], 'Calculez chaque étape avant de suivre la flèche suivante.',
+      'Chaque résultat devient le nombre de départ de l’étape suivante.'),
+    unit('comparaison', ['puissances-comparer-theorie'], [POWER_COMPARE], 'Repérez les parenthèses autour d’une base négative.',
+      'Pour comparer des puissances, je peux d’abord calculer leurs valeurs.'),
+    unit('calculs', ['puissances-calculs-theorie'], [POWER_OPERATIONS], 'Calculez les puissances avant les produits et les sommes.',
+      'Les parenthèses indiquent le calcul à faire en premier.'),
+    unit('situations', ['puissances-situations-theorie'], [POWER_PROBLEMS], 'Repérez combien de fois la même quantité est utilisée comme facteur.',
+      'Je relie chaque niveau de rangement à un facteur et je donne le résultat avec son unité.'),
+    unit('simplifier', ['puissances-simplifier-theorie'], [POWER_SIMPLIFY], 'Additionnez les exposants d’un produit seulement si les bases sont identiques.',
+      'Pour une puissance de puissance, je multiplie les exposants.'),
+    unit('priorites', ['puissances-priorites-theorie'], [PRIORITIES_EXERCISE, ...priorityPracticeTypes.map(({ id }) => id)],
       'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les parenthèses, puis les puissances, les produits et quotients, et enfin les sommes et différences.', PRIORITIES_TOPIC),
+  ],
+  [ROOTS_TOPIC]: [
+    unit('carrees', ['racines'], [ROOT_SQUARES, ROOT_CALCULATE, ROOT_COMPLETE, ROOT_SIGNED, ROOT_COMBINE, ROOT_SIMPLIFY, ROOT_OPERATIONS], 'La racine carrée donne un nombre positif ou nul.',
+      'Je retrouve le côté du carré quand je connais son aire.'),
+    unit('encadrer', ['racines-encadrer-theorie'], [POWER_ROOT_BOUNDS, ROOT_ESTIMATE], 'Choisissez deux carrés parfaits qui se suivent.',
+      'Si 4² < 20 < 5², alors 4 < √20 < 5.'),
+    unit('cubiques', ['racines-cubiques-theorie'], [ROOT_CUBES], 'Une racine cubique peut être négative.',
+      'Je cherche le nombre dont le cube donne le nombre sous la racine.'),
   ],
   [OPERATION_PROPERTIES_TOPIC]: [
     unit('commutativite', ['proprietes-commutativite'], [PROPERTY_ARRAYS],
@@ -195,9 +223,9 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Une égalité vraie pour un exemple ne prouve pas une règle générale.', 'Je choisis une transformation qui conserve le résultat, puis je vérifie avec un calcul ou un contre-exemple.'),
   ],
   expressions: [
-    unit('lire-et-ecrire', ['expressions-ecriture-theorie'], ['expressions-lire-dessin', 'expressions-traduire', 'expressions-coefficients'],
+    unit('lire-et-ecrire', ['expressions-ecriture-theorie'], ['expressions-lire-dessin', 'expressions-traduire', 'expressions-coefficients', 'expressions-situations'],
       'Dans 3x, le signe de multiplication est sous-entendu.', 'Une lettre représente un nombre. Les parenthèses indiquent les calculs à faire en premier.'),
-    unit('substitution', ['expressions', 'expressions-plusieurs-lettres'], ['expressions-programme', 'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var'],
+    unit('substitution', ['expressions', 'expressions-plusieurs-lettres'], ['expressions-programme', 'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var', 'expressions-tableaux'],
       'Écris un nombre négatif entre parenthèses quand il remplace une lettre dans un produit.', 'Je remplace chaque lettre par sa valeur puis je respecte les priorités.'),
     unit('puissances', ['expressions-puissances-theorie'], ['expressions-evaluer-avances'],
       'Pour x = −3, x² se calcule en écrivant (−3)².', 'Je remplace les lettres, puis je calcule les parenthèses, les puissances et les racines avant les produits et les sommes.'),
@@ -219,13 +247,13 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   [CHART_TOPIC]: [
     unit('axes', ['graphiques-axes-theorie'], [CHART_SCALE, 'graphiques-stations-ski', 'graphiques-precipitations'],
       'Comptez les intervalles entre deux repères. Dix unités peuvent correspondre à plusieurs petits intervalles.', 'Je lis le titre, les axes, les unités et le pas avant de lire une valeur.'),
-    unit('barres', ['graphiques-barres-theorie'], [CHART_GROUPED, 'graphiques-nuitees'],
+    unit('barres', ['graphiques-barres-theorie'], [CHART_GROUPED, 'graphiques-nuitees', 'graphiques-comparer-groupes'],
       'Si l’axe des valeurs ne part pas de zéro, la hauteur d’une barre ne suffit pas pour comparer les quantités. Lisez les valeurs sur l’axe.', 'J’utilise la légende, je lis les nombres utiles, puis je choisis le calcul demandé.'),
-    unit('courbes', ['graphiques-courbe-theorie'], [CHART_CHANGE, 'graphiques-salaires', 'graphiques-train-altitudes'],
+    unit('courbes', ['graphiques-courbe-theorie'], [CHART_CHANGE, 'graphiques-salaires', 'graphiques-train-altitudes', 'graphiques-deplacements', 'graphiques-mesures', 'graphiques-volume'],
       'L’axe vertical peut commencer au-dessus de zéro. Une variation entre deux points se calcule avec leurs valeurs.', 'Je lis les deux points. Pour la variation, je calcule la valeur d’arrivée moins celle du départ.'),
     unit('secteurs', ['graphiques-secteurs-theorie'], [CHART_PIE],
       '40 % représente 40 personnes seulement si le total est de 100 personnes.', 'La somme des pourcentages vaut 100 %. Pour retrouver un nombre de personnes, j’applique le pourcentage au total.'),
-    unit('construire', ['graphiques-construction-theorie'], [CHART_DRAW],
+    unit('construire', ['graphiques-construction-theorie'], [CHART_DRAW, 'graphiques-tracer-situation'],
       'Respectez l’échelle et l’ordre des données. Des intervalles égaux sur un même axe représentent des écarts égaux.', 'Je prépare les axes, je reporte chaque donnée et je vérifie le résultat avec le tableau.'),
   ],
   fonctions: [
@@ -239,7 +267,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Lis les graduations des deux axes et vérifie dans quel sens tu dois partir.', 'Je pars de l’axe de x pour trouver une image. Je pars de l’axe de f(x) pour chercher des antécédents.'),
     unit('tableau', ['fonction-retrouver-regle'], ['fonctions-regle'],
       'Pour une fonction affine, vérifie que le quotient des écarts reste le même.', 'Dans f(x) = ax + b, a mesure la variation de f(x) quand x augmente de 1. La valeur b est f(0).'),
-    unit('droite', ['fonction-droite-affine'], ['fonctions-tracer-droite', 'fonctions-coefficients-droite'],
+    unit('droite', ['fonction-droite-affine'], ['fonctions-tracer-droite', 'fonctions-coefficients-droite', 'fonctions-type'],
       'Dans le calcul de a, prends les écarts dans le même ordre.', 'Deux points distincts suffisent pour tracer une droite et déterminer la règle affine qui lui correspond.'),
     unit('prix', ['fonction-prix-fixes'], ['fonctions-proportion-affine', 'fonctions-comparer-tarifs'],
       'Les frais fixes correspondent au prix pour une quantité nulle.', 'Je distingue le prix par unité des frais fixes. Pour comparer deux tarifs, je peux chercher quand leurs formules donnent le même prix.'),
@@ -247,7 +275,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Deux nombres opposés ont le même carré.', 'Selon la valeur à atteindre, l’équation x² = k a zéro, une ou deux solutions réelles.'),
   ],
   equations: [
-    unit('isoler', ['equations', 'equation-isoler'], ['equations-simple'],
+    unit('isoler', ['equations', 'equation-isoler'], ['equations-simple', 'equations-isoler-formule', 'equations-problemes'],
       'Chaque transformation est appliquée aux deux membres.', 'J’isole l’inconnue, puis je vérifie sa valeur dans l’équation de départ.'),
     unit('deux-cotes', ['equation-deux-cotes'], ['equations-deux-cotes'],
       'Regroupe les termes avec l’inconnue d’un côté en conservant l’égalité.', 'La valeur trouvée doit donner le même résultat dans les deux membres.'),
@@ -255,9 +283,9 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Quand tu multiplies un membre, pense à chacun de ses termes.', 'Je peux multiplier les deux membres par le dénominateur pour simplifier.'),
     unit('substitution', ['systeme-verifier', 'systeme-substitution'], ['equations-systeme'],
       'Un couple doit vérifier les deux égalités du système.', 'Je remplace une inconnue par son expression pour n’en garder qu’une.'),
-    unit('addition-membres', ['systeme-addition', 'systeme-addition-preparer'], ['equations-systeme-add'],
+    unit('addition-membres', ['systeme-addition', 'systeme-addition-preparer'], ['equations-graphiques'],
       'Prépare les coefficients pour qu’une inconnue disparaisse en additionnant les lignes.', 'J’élimine une inconnue, puis je trouve et vérifie les deux valeurs.'),
-    unit('carres-racines', ['equation-racine', 'equation-carre'], [],
+    unit('carres-racines', ['equation-racine', 'equation-carre'], ['equations-second-degre'],
       'Si le problème demande une longueur, elle doit être positive. Une équation au carré peut avoir deux solutions.', 'Je distingue la valeur d’une racine carrée et les solutions d’une équation au carré.'),
   ],
   figures: [
@@ -276,20 +304,16 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les longueurs et les angles restent les mêmes quand je tourne une figure.', 'Je compte les côtés et je vérifie leurs longueurs et les angles.'),
     unit('proprietes', ['figures'], ['figures-proprietes'],
       'Deux figures à quatre côtés peuvent avoir des propriétés différentes.', 'Je repère les côtés, les sommets et les angles pour décrire une figure.', SHAPE_PROPERTIES_TOPIC),
-    unit('angles', ['figures-angles'], ['figures-angles', RIGHT_ANGLE_WORKSHOP, 'figures-comparer-angles'],
-      'Compare l’ouverture, même quand les côtés de l’angle sont longs ou courts.', 'Je compare l’angle à 90° pour savoir s’il est aigu, droit ou obtus.', SHAPE_PROPERTIES_TOPIC),
     unit('rapporteur', ['proprietes-rapporteur'], [geometryPractice.protractor],
       'Choisissez la série de nombres qui commence à 0° sur le côté aligné.', 'Je lis la mesure en degrés sur la bonne graduation.', SHAPE_PROPERTIES_TOPIC),
+    unit('angles', ['figures-angles'], ['figures-angles', RIGHT_ANGLE_WORKSHOP, 'figures-comparer-angles'],
+      'Compare l’ouverture, même quand les côtés de l’angle sont longs ou courts.', 'Je compare l’angle à 90° et à 180° pour le classer.', SHAPE_PROPERTIES_TOPIC),
     unit('droites', ['droites', 'figures-tracer-parallele'], ['figures-tracer-droites', 'figures-droites-a-comparer', 'figures-points-et-intersection'],
       'Vérifie que l’équerre n’a pas glissé avant de tracer.', 'Les parallèles restent à la même distance. Les perpendiculaires forment un angle droit.', SHAPE_PROPERTIES_TOPIC),
     unit('patrons', ['figures-patron-theorie'], ['figures-patrons-cube'],
       'Le cube a six faces. Essaie de repérer si deux cases se superposent au pliage.', 'Un patron doit couvrir chaque face exactement une fois.'),
     unit('point-de-vue', ['figures-points-vue-theorie'], ['figures-points-de-vue'],
       'Commence du côté indiqué par la flèche.', 'La position d’observation détermine les faces ou objets visibles.'),
-    unit('copier-agrandir', ['figures-copier-theorie'], ['figures-reproduire', COPY_FIGURES_WORKSHOP],
-      'Vérifie la longueur de chaque déplacement.', 'Pour copier, je reporte les mêmes déplacements sur le quadrillage.', 'transformations'),
-    unit('agrandir', ['agrandissement'], ['figures-agrandir'],
-      'Pour agrandir, multiplie les déplacements horizontaux et verticaux par le même facteur.', 'Le facteur d’agrandissement s’applique à toutes les longueurs.', 'transformations'),
   ],
   [MEASUREMENT_TOPIC]: [
     unit('identifier', ['grandeurs-identifier'], [CHOOSE_MEASUREMENT_UNIT],
@@ -485,6 +509,10 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie que plusieurs points respectent la même règle.', 'Je peux tracer une droite à partir de deux points distincts.'),
   ],
   transformations: [
+    unit('copier-agrandir', ['figures-copier-theorie'], ['figures-reproduire', COPY_FIGURES_WORKSHOP],
+      'Vérifiez la longueur de chaque déplacement.', 'Pour copier, je reporte les mêmes déplacements sur le quadrillage.'),
+    unit('agrandir', ['agrandissement'], ['figures-agrandir'],
+      'Multipliez les déplacements horizontaux et verticaux par le même facteur.', 'Le facteur d’agrandissement s’applique à toutes les longueurs.'),
     unit('reduction', ['transformations-reduction'], [geometryPractice.reduction],
       'Réduisez toutes les longueurs dans la même proportion.', 'Je divise les déplacements par le même nombre.'),
     unit('translation', ['translation'], ['transformations-translation'],
@@ -495,7 +523,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'La distance à l’axe se mesure perpendiculairement.', 'Un point et son image sont à égale distance de l’axe, chacun de son côté.'),
     unit('axiale-coordonnees', ['transformations-coordonnees-theorie'], ['transformations-axiale-figure', 'transformations-axiale-placer'],
       'Vérifie l’axe demandé avant de changer un signe.', 'Le miroir horizontal change le signe de y. Le miroir vertical change le signe de x.'),
-    unit('centrale', ['symetrie-centrale'], ['transformations-centrale-figure', 'transformations-centrale-placer'],
+    unit('centrale', ['symetrie-centrale'], ['transformations-demi-tour-quadrillage', 'transformations-centrale-figure', 'transformations-centrale-placer'],
       'Vérifie que le centre est le milieu de chaque segment reliant un point à son image.', 'La symétrie centrale correspond à un demi-tour autour du centre.'),
     unit('axes', ['transformations-axes-theorie'], [SYMMETRY_WORKSHOP, 'transformations-tracer-axes'],
       'Vérifie que chaque point de la figure a un point qui lui correspond de l’autre côté.', 'Une figure se superpose à elle-même quand on la replie sur un axe de symétrie.'),

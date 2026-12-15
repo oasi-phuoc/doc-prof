@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { sameWorksheetData } from '@/math/worksheet-build-cache'
 import { SoundMemoView } from './item-view/sound-memo'
+import { IsometryBlock } from './item-view/isometry'
 import { renderActivityPrompt, renderMathInstruction } from '@/components/sheet-copy'
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
 import { AliciaVocaView } from './item-view/alicia-voca'
@@ -30,7 +31,7 @@ import { TcfItemView } from './tcf/TcfItemView'
 import { WorksheetSettings } from './generator/WorksheetSettings'
 import { GrammarQuestionView } from './item-view/grammar'
 import { isGrammarQuestion } from '@/grammaire/curriculum/validation'
-import { AlgebraRow } from './item-view/algebra'
+import { AlgebraEvaluationTable, AlgebraRow } from './item-view/algebra'
 import { ColumnOp, DivisionColumn } from './item-view/columns'
 import { DecomposeBlock } from './item-view/decompose'
 import { CscTaskBlock, CscProblemBlock } from './item-view/tcm-csc'
@@ -58,6 +59,7 @@ import {
 import { GridTrailView, SnackTableView } from './item-view/reperage-games'
 import { NumberWorkshopView } from './item-view/numeracy-workshop'
 import { GeometryWorkshopView } from './item-view/geometry-workshop'
+import { ClassificationAngleImage } from './item-view/classify-angles'
 import { GridFriezeView } from './item-view/grid-frieze'
 import { FigureConstructionView } from './item-view/figure-construction'
 import { ConnectNumberDrawing } from './item-view/number-reading'
@@ -122,7 +124,7 @@ import { ExpressionIllustration } from './item-view/expression-practice'
 import { FunctionExerciseVisual } from './item-view/function-exercises'
 import { ConversionPracticeVisual } from './item-view/conversion-practice'
 
-const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '../math/media/cube-nets/*.png'], {
+const exerciseImages = import.meta.glob<string>('../math/media/cube-nets/*.png', {
   eager: true,
   import: 'default',
   query: '?url',
@@ -603,16 +605,18 @@ export const ItemView = memo(function ItemView({
         {item.layout === 'logique' && (seriesNumber===undefined ? <LogiqueBlock item={item} mode={mode} /> : <ExerciseFrame title={numberedSeries ? String(seriesNumber) : `Série ${seriesNumber}`} className="csc-logic-series"><LogiqueBlock item={item} mode={mode}/></ExerciseFrame>)}
         {item.societeSupport && <SocieteSupportView support={item.societeSupport} mode={mode} />}
         {item.layout === 'audio-dictation' && <AudioDictationBlock item={item} mode={mode} />}
-        {item.layout === 'symmetry-grid' && <SymmetryGridBlock item={item} mode={mode} />}
+        {item.layout === 'symmetry-grid' && (item.isometry
+          ? <IsometryBlock practice={item.isometry} showAnswer={mode === 'answers'} />
+          : <SymmetryGridBlock item={item} mode={mode} />)}
         {item.layout === 'segment-measure' && <SegmentMeasureBlock item={item} mode={mode} />}
         {item.layout === 'metro-map' && <MetroMapBlock item={item} mode={mode} />}
         {item.menuPrices && <MenuPriceTable prices={item.menuPrices} />}
         {isProblem && <ProblemBlock mathInstructions={mathInstructions} item={item} mode={mode} draftGrid={draftGrid} showHelp={problemHelp} grouped={groupedProblem} textLevel={problemTextLevel} />}
-        {item.exerciseImage && (
+        {item.exerciseImage?.kind === 'angles' ? <ClassificationAngleImage id={item.exerciseImage.id} /> : item.exerciseImage && (
           <img
             className="math-exercise-image"
             src={exerciseImages[`../math/media/${item.exerciseImage.kind}/${item.exerciseImage.id}.png`]}
-            alt={item.exerciseImage.kind === 'angles' ? 'Angle à classer' : 'Assemblage de six carrés'}
+            alt="Assemblage de six carrés"
           />
         )}
         {item.baseTen && (mixedBaseTen ? <MixedBaseTenCollection collection={item.baseTen} mode={mode} />
@@ -645,8 +649,9 @@ export const ItemView = memo(function ItemView({
         {item.commonNumberLists && item.a != null && item.b != null &&
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
-        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
+        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} show={mode === 'answers'} />}
+        {item.algebraEvaluationTable && <AlgebraEvaluationTable table={item.algebraEvaluationTable} show={mode === 'answers'} />}
+        {isStackedText && !item.algebraEvaluationTable && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
           item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
           item.conversionPractice?.kind !== 'table' &&
           !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&

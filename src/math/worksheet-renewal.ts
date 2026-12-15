@@ -1,0 +1,45 @@
+import { buildPage } from './generate'
+import { PAGE_SEED_STEP } from './rng'
+import type { AlgebraGiven, MathItem, PageConfig } from './types'
+
+export function hasNumericWorksheetBank(type: string): boolean {
+  return /^(?:racines-|puissances-|priorites-|expressions-|equations-|proportion-|fonctions-|graphiques-)/.test(type)
+}
+
+export function worksheetItemNumbers(item: MathItem): number[] {
+  const chart = item.readingChart
+  const visible = [item.prompt, item.a, item.b, item.left, item.right, item.worksheetPractice,
+    item.functionExercise, item.functionPairs, item.graphPractice, item.expressionPractice,
+    item.algebraEvaluationTable?.inputs, item.algebraEvaluationTable?.expression,
+    chart?.context, chart?.kind === 'lines' ? chart.series.map(({ points }) => points)
+      : chart?.kind === 'grouped' ? chart.groups : chart?.kind === 'pie' ? [chart.sectors, chart.total] : chart?.bars,
+  ]
+  const numbers = (value: unknown): number[] => {
+    if (typeof value === 'number') return [value]
+    if (typeof value === 'string') return (value.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, digits =>
+      ' ' + [...digits].map(digit => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(digit)).join('')).match(/[+−-]?\d+(?:[,.]\d+)?/g) ?? [])
+      .map(part => Number(part.replace('−', '-').replace(',', '.')))
+    return value && typeof value === 'object' ? Object.values(value).flatMap(numbers) : []
+  }
+  return visible.flatMap(numbers).sort((a, b) => a - b)
+}
+
+type Draw = { items: readonly MathItem[]; givens?: readonly AlgebraGiven[] }
+
+export function hasRenewedNumbers(previous: Draw, next: Draw): boolean {
+  if (previous.items.length !== next.items.length) return false
+  const signature = ({ items, givens }: Draw) => JSON.stringify([
+    givens?.map(({ value }) => value) ?? [],
+    items.map(worksheetItemNumbers),
+  ])
+  return signature(previous) !== signature(next)
+}
+
+export function renewedWorksheetSeed(config: PageConfig, seed: number, worksheetSeed: number, candidate: number, previous: Draw): number | undefined {
+  const fresh = { ...config, extraBlocks: undefined, contentSeedTwin: undefined, libreItems: undefined, libreInstruction: undefined, a5RightLibre: undefined }
+  for (let attempt = 0; attempt < 16; attempt++) {
+    const contentSeed = candidate + attempt * PAGE_SEED_STEP
+    const draw = buildPage({ ...fresh, contentSeed }, seed, 1, worksheetSeed).blocks[0]
+    if (draw && hasRenewedNumbers(previous, draw)) return contentSeed
+  }
+}

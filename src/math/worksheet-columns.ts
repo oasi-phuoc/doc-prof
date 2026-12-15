@@ -12,6 +12,10 @@ import { measurementTypes } from './measurement-pictures'
 import { REPEATED_ADDITION } from './number-representations'
 import { FRACTION_STRIPS } from './fraction-exercises'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, isDecimalSurfaceCalculation, isIntegerTrackPractice } from './worksheet-practice'
+import { FRACTION_PRIORITIES } from './fraction-priorities'
+import { NUMBER_CROSSWORDS } from './number-crosswords'
+import { CLASSIFY_ANGLES } from './geometry-practice'
+import { FIGURE_PROPERTIES } from './figures-school'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { PERCENTAGE_BENCHMARKS } from './percentage-practice'
 import { isShapeAnswerExercise } from './visual-shapes'
@@ -26,7 +30,8 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
   if (exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
-    isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions) return 1
+    isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions ||
+    exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES) return 1
   if (isMathCardPractice(exerciseType)) return Math.min(columns ?? 2, 2)
   if (exerciseType === DECIMAL_EQUAL_RESULTS || isDecimalSurfaceCalculation(exerciseType)) return 1
   if ([FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS, 'multiples-reconnaitre', 'decimaux-droite-graduee', 'decimaux-bonne-place'].includes(exerciseType) || isIntegerTrackPractice(exerciseType)) return 1

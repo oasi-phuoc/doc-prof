@@ -203,7 +203,7 @@ export function generateItems(
   const spatial = reperagePracticeItems(typeId, count, rng, difficulty) ??
     tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial
-  const functionPractice = tryGenerateFunctionPractice(typeId, rng, count, difficulty)
+  const functionPractice = tryGenerateFunctionPractice(typeId, rng, count, difficulty, coordOptions?.numeracyVariant)
   if (functionPractice) return functionPractice
   const expressions = tryGenerateExpressionPractice(typeId, count, rng, difficulty)
   if (expressions) return expressions

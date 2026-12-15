@@ -1,3 +1,4 @@
+import { isIsometryExercise } from '@/math/isometry'
 import { isSanteOrderType } from '@/sante/phrases'
 import { isCalligraphieType } from '@/calligraphie/generate'
 import { getAcmActivity } from '@/acm/catalog'
@@ -83,8 +84,7 @@ function structuredMathProfile(domain: Domain, type: string) {
     domain === 'tpm' && type === 'tpm-proportion-kg') return 'calcul-structure'
   if ((domain === 'algèbre' || domain === 'géométrie' || domain === 'tpm' || domain === 'tcm-cfr') &&
     hasNumericExerciseFields(type) ||
-    (domain === 'géométrie' || domain === 'tpm') && (isConstructionExercise(type) ||
-      ['figures-reproduire', 'figures-agrandir', 'transformations-symetrie-quadrillage', 'transformations-quart-tour'].includes(type)) ||
+    (domain === 'géométrie' || domain === 'tpm') && (isConstructionExercise(type) || isIsometryExercise(type)) ||
     domain === 'tpm' && ['tpm-ops-decimales', 'tpm-puissances-mixte', 'tpm-relatifs-ops', 'tpm-fractions-mixte'].includes(type) ||
     domain === 'tcm-csc' && /^tcm-csc-ex(?:0[1-3]|09|1[235-79]|20)$/.test(type) ||
     domain === 'tcm-cfr' && /^tcm-cfr-ex(?:0[126]|11|18|20|27|28)$/.test(type)) return 'calcul-structure'

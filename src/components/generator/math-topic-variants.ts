@@ -6,6 +6,7 @@ import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount } fro
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { FRISE_TYPE } from '@/logique/frise'
 import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
+import { isometryVariants } from '@/math/isometry'
 import { DICE_TOTALS } from '@/math/illustrated-arithmetic'
 import { numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
@@ -19,7 +20,7 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
   if (supportsComparisonAnswerFormat(type)) return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
   const numeracy = NUMERACY_VARIANTS[type as NumeracyVariantType]
   if (numeracy) return Object.keys(numeracy).map(numeracyVariant => ({ numeracyVariant }))
-  const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType]
+  const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType] ?? isometryVariants(type)
   if (workshop) return Object.keys(workshop).map(geometryWorkshopVariant => ({
     geometryWorkshopVariant,
     ...(type === SUPERPOSITION_WORKSHOP ? { count: 2 } : {}),

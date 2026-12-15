@@ -1,4 +1,6 @@
-import { functionFormula, functionInputs, functionValue, graphAntecedents, graphLimit, slopePoints, type FunctionExercise, type FunctionRule } from '@/math/function-exercises'
+import { functionFormula, functionInputs, functionValue, graphAntecedents, graphLimit, functionSlopeText, slopeInputs, type FunctionExercise, type FunctionRule } from '@/math/function-exercises'
+import { renderMathText } from '@/components/math/FractionView'
+import { fmt } from '@/math/column-arith'
 import type { PreviewMode } from '@/math/types'
 
 type Guides = { inputs: number[]; output: number }
@@ -7,7 +9,7 @@ function integerRange(min: number, max: number) {
   return Array.from({ length: max - min + 1 }, (_, index) => min + index)
 }
 
-const axisLabel = (value: number) => String(value).replace('-', '−')
+const axisLabel = (value: number) => fmt(value).replace('-', '−')
 
 export function FunctionGraph({ rule, visible = true, guides, markedInputs = [] }: {
   rule: FunctionRule; visible?: boolean; guides?: Guides; markedInputs?: readonly number[]
@@ -15,8 +17,8 @@ export function FunctionGraph({ rule, visible = true, guides, markedInputs = [] 
   const limit = graphLimit(rule)
   const inputs = integerRange(-limit, limit)
   const outputs = inputs.map(input => functionValue(rule, input))
-  const min = Math.min(0, ...outputs) - 1
-  const max = Math.max(0, ...outputs) + 1
+  const min = Math.floor(Math.min(0, ...outputs, functionValue(rule, rule.shift ?? 0))) - 1
+  const max = Math.ceil(Math.max(0, ...outputs, functionValue(rule, rule.shift ?? 0))) + 1
   const span = max - min
   const left = 29, right = 205, top = 14, bottom = 164
   const px = (input: number) => left + (right - left) * (input + limit) / (2 * limit)
@@ -24,7 +26,7 @@ export function FunctionGraph({ rule, visible = true, guides, markedInputs = [] 
   const originX = px(0), originY = py(0)
   const start = functionValue(rule, -limit), end = functionValue(rule, limit)
   const curve = rule.square
-    ? `M${left} ${py(start)}Q${originX} ${py(rule.b - rule.a * limit ** 2)} ${right} ${py(end)}`
+    ? `M${left} ${py(start)}Q${originX} ${py(2 * functionValue(rule, 0) - (start + end) / 2)} ${right} ${py(end)}`
     : `M${left} ${py(start)}L${right} ${py(end)}`
   const coordinate = (x: number, y: number) => `(${axisLabel(x)} ; ${axisLabel(y)})`
   const marks = markedInputs.length ? ` Points marqués ${markedInputs.map(x => coordinate(x, functionValue(rule, x))).join(' et ')}.` : ''
@@ -77,8 +79,9 @@ export function FunctionExerciseVisual({ exercise, mode }: { exercise: FunctionE
     case 'table':
     case 'draw':
       return <>
-        <p className="prompt-stack-text">f(x) = {functionFormula(exercise.rule)}</p>
-        <ValueTable rule={exercise.rule} first={exercise.first} show={show} />
+        <p className="prompt-stack-text">f(x) = {renderMathText(functionFormula(exercise.rule))}</p>
+        {exercise.fromSlope ? <p>Utilisez la pente {renderMathText(functionSlopeText(exercise.rule))} et l’ordonnée à l’origine {axisLabel(exercise.rule.b)}.</p>
+          : <ValueTable rule={exercise.rule} first={exercise.first} show={show} />}
         {exercise.kind === 'draw' && <FunctionGraph rule={exercise.rule} visible={show} />}
       </>
     case 'graph-image':
@@ -88,7 +91,11 @@ export function FunctionExerciseVisual({ exercise, mode }: { exercise: FunctionE
       return <FunctionGraph rule={exercise.rule} guides={show ? { inputs, output } : undefined} />
     }
     case 'slope':
-      return <FunctionGraph rule={exercise.rule} markedInputs={slopePoints} />
+      return <FunctionGraph rule={exercise.rule} markedInputs={slopeInputs(exercise.rule)} />
+    case 'classify':
+      if (exercise.form === 'graph') return <FunctionGraph rule={exercise.rule} />
+      if (exercise.form === 'table') return <ValueTable rule={exercise.rule} first={-2} show />
+      return null
     default:
       return null
   }

@@ -1,6 +1,6 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import { fmt } from './column-arith'
-import { geometryPractice, geometryPracticeDefinitions, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
+import { geometryPractice, geometryPracticeDefinitions, readProtractor, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
 import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
@@ -22,6 +22,10 @@ export const BALANCE_WEIGHTS = 'grandeurs-masses-equilibre'
 export const BALANCE_QUESTIONS_PER_SHEET = 2
 export const MEASURE_UNIT_STRIP = 'grandeurs-petits-traits'
 export const UNIT_STRIPS_PER_SHEET = 2
+export const COMPARE_ANGLES = 'figures-comparer-angles'
+export const COMPARE_ANGLE_MAX = 10
+const angleComparisonColors = ['#245895', '#922651', '#216a55', '#8d451c', '#583888', '#185d72', '#9e3b2f', '#496628', '#3d4c91', '#70334e']
+export const comparisonAngleCount = (count = 5) => Math.min(COMPARE_ANGLE_MAX, Math.max(2, Math.round(count) || 5))
 const splitProductColors = [
   { name: 'Rouge', plural: 'rouges', fill: '#f3b6ac' },
   { name: 'Bleu', plural: 'bleues', fill: '#a8cee8' },
@@ -56,6 +60,12 @@ export type MeasurementWorkshop = {
   floorboardPuzzle?: FloorboardPuzzle
   brokenLines?: BrokenLines
   balanceMasses?: { weights: number[]; objectOnLeft: boolean; missing: number; appearance: number }
+  angleComparison?: {
+    figures: { label: string; degrees: number; rotation: number; lengths: number[]; color: string }[]
+    descending: boolean
+    order: string[]
+  }
+  protractor?: true
 }
 
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
@@ -234,31 +244,34 @@ export function buildSplitProducts(rows: number, tens: number, rest: number,
   }
 }
 
-function angles(rng: Rng): MeasurementWorkshop {
-  const angles = shuffle(rng, [25, 45, 70, 105])
-  const rays = angles.map(() => ({ rotation: pick(rng, [-35, -20, 5, 20]), size: int(rng, 17, 27) }))
-  return buildAngleComparison(angles, rays)
+function angles(rng: Rng, count?: number): MeasurementWorkshop {
+  const angles = shuffle(rng, Array.from({ length: 15 }, (_, index) => 18 + index * 10)).slice(0, comparisonAngleCount(count))
+  const rays = angles.map(() => ({ rotation: pick(rng, [-35, 10, 45, 90, 165]), size: int(rng, 22, 36) }))
+  return buildAngleComparison(angles, rays, rng() < .5)
 }
 
-export function buildAngleComparison(angles: readonly number[], rays: readonly { rotation: number; size: number }[]): MeasurementWorkshop {
-  const marks = angles.flatMap((angle, i) => {
-    const center: Point = [22 + (i % 2) * 60, 25 + Math.floor(i / 2) * 35]
+export function buildAngleComparison(angles: readonly number[], rays: readonly { rotation: number; size: number }[], descending = false): MeasurementWorkshop {
+  const figures = angles.map((degrees, i) => {
     const { rotation, size } = rays[i]!
-    const point = (phi: number, length: number): Point => {
-      const rad = phi * Math.PI / 180
-      return [center[0] + length * Math.cos(rad), center[1] - length * Math.sin(rad)]
-    }
-    return [
-      polygon([center, ...Array.from({ length: 19 }, (_, i) => point(rotation + angle * i / 18, 9))], colors[i]),
-      line([point(rotation, size), center, point(rotation + angle, 41 - size)]),
-      text(center[0] - 5, center[1] + 5, ['A', 'B', 'C', 'D'][i]!),
-    ]
+    return { label: String.fromCharCode(65 + i), degrees, rotation, lengths: [size, 60 - size], color: angleComparisonColors[i]! }
   })
-  const labels = ['A', 'B', 'C', 'D']
-  return { width: 119, height: 72, marks, questions: [
-    question('Quel angle est le plus petit entre A et B ? Entre C et D ?', `${angles[0]! < angles[1]! ? 'A' : 'B'} et ${angles[2]! < angles[3]! ? 'C' : 'D'}`),
-    question('Range les quatre angles du plus petit au plus grand. Vérifie avec un gabarit.', labels.slice().sort((a, b) => angles[labels.indexOf(a)]! - angles[labels.indexOf(b)]!).join(' < ')),
+  const order = figures.toSorted((a, b) => descending ? b.degrees - a.degrees : a.degrees - b.degrees).map(({ label }) => label)
+  return { width: 119, height: 72, marks: [], angleComparison: { figures, descending, order }, questions: [
+    question(`Rangez les ${figures.length} angles du plus ${descending ? 'grand au plus petit' : 'petit au plus grand'}. Écrivez les lettres.`,
+      order.join(descending ? ' > ' : ' < ')),
   ] }
+}
+
+export function restoreAngleComparison(activity: MeasurementWorkshop) {
+  if (activity.angleComparison) return activity
+  const rays = activity.marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 3 ? [mark.points] : [])
+  if (rays.length < 2 || rays.length > COMPARE_ANGLE_MAX) return activity
+  const figures = rays.map(([start, center, end]) => {
+    const direction = ([x, y]: Point) => Math.atan2(center![1] - y, x - center![0]) * 180 / Math.PI
+    const rotation = direction(start!)
+    return { degrees: Math.round((direction(end!) - rotation + 360) % 360), rotation: -rotation - Math.round((direction(end!) - rotation + 360) % 360), size: 30 }
+  })
+  return buildAngleComparison(figures.map(({ degrees }) => degrees), figures)
 }
 
 export const lineRelationshipNames = ['parallèles', 'perpendiculaires', 'sécantes sans angle droit'] as const
@@ -496,7 +509,7 @@ const definitions = {
   [MEASURE_ELAPSED_TIME]: [TIME_MEASUREMENT_TOPIC, 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
   [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre',
     'Quelle est la masse de chaque objet en kilogrammes ?', balanceWeights],
-  'figures-comparer-angles': [SHAPE_PROPERTIES_TOPIC, 'Comparer des angles', 'Compare l’ouverture des angles. Vérifie avec un gabarit ou du papier calque.', angles],
+  [COMPARE_ANGLES]: [SHAPE_PROPERTIES_TOPIC, 'Comparer les angles', 'Observez l’ouverture des angles.', rng => angles(rng)],
   'figures-droites-a-comparer': [SHAPE_PROPERTIES_TOPIC, 'Parallèles, perpendiculaires ou sécantes', 'Observe les paires de droites. Aide-toi de l’équerre.', lineRelationships],
   'figures-points-et-intersection': [SHAPE_PROPERTIES_TOPIC, 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],
   'figures-familles-quadrilateres': [SHAPE_PROPERTIES_TOPIC, 'Classer les quadrilatères', 'Observe les longueurs des côtés, les angles et les côtés parallèles.', classifyFigures],
@@ -513,24 +526,27 @@ export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitio
     : id === MEASURE_SEGMENTS ? 'Mesurez et comparez quatre segments à la règle.' : instruction,
   instruction, visual: 'geo', supportsNumberRange: false, preferredColumns: 1,
   preferredCount: id === BALANCE_WEIGHTS ? BALANCE_QUESTIONS_PER_SHEET : id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
-    : id === geometryPractice.units ? TWO_UNITS_PER_SHEET
+    : id === geometryPractice.units ? TWO_UNITS_PER_SHEET : id === geometryPractice.protractor ? 2
       : id === MEASURE_UNIT_STRIP ? UNIT_STRIPS_PER_SHEET
       : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET
         : id === TRACE_SEGMENTS ? TRACE_FIGURES_PER_SHEET
           : id === POINTS_ON_LINES ? POINT_FIGURES_PER_SHEET : 1,
-  maxCount: id === FLOORBOARD_PUZZLE ? 1 : 8,
+  maxCount: id === FLOORBOARD_PUZZLE || id === COMPARE_ANGLES ? 1 : 8,
 }))
 
 export function isMeasurementWorkshop(type: string): boolean {
   return Object.hasOwn(definitions, type)
 }
 
-export function measurementWorkshopItems(type: string, count: number, rng: Rng, level: Difficulty, compact = false): MathItem[] | undefined {
+export function measurementWorkshopItems(type: string, count: number, rng: Rng, level: Difficulty, compact = false, figureCount?: number): MathItem[] | undefined {
   if (!isMeasurementWorkshop(type)) return undefined
   const [, , , build] = definitions[type as keyof typeof definitions]
   const variants = shuffle(rng, [0, 1, 2, 3])
   const size = type === FLOORBOARD_PUZZLE ? 1 : Math.min(count, 8)
-  const workshops = type === geometryPractice.units ? twoUnitMeasurements(rng, size)
+  const workshops = type === COMPARE_ANGLES ? [angles(rng, figureCount)]
+    : type === geometryPractice.protractor ? shuffle(rng, Array.from({ length: 13 }, (_, i) => 30 + 10 * i)).slice(0, size)
+      .map((degrees, index) => readProtractor(degrees, index % 2 === variants[0]! % 2))
+    : type === geometryPractice.units ? twoUnitMeasurements(rng, size)
     : type === MEASURE_UNIT_STRIP ? shuffle(rng, [...availableStripUnits]).slice(0, size).map((unit, index) => unitStrip(rng, index, unit))
     : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size, compact)
       : Array.from({ length: size }, (_, index) => type === 'mesures-aires-metamorphoses'
