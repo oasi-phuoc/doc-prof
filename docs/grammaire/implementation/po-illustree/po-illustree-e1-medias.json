@@ -1,0 +1,47 @@
+{
+  "lot": "Les prépositions de lieu",
+  "sujets": [
+    {
+      "id": "gram-po-e1-02",
+      "niveau": "A1",
+      "titre": "Poser les sacs avant le cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-01.webp",
+          "alt": "Deux élèves arrivent avec leurs sacs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c00017d9731d66dc20dc8dd93e68e11c64dba464d56c21ec927b8e1736ffce37"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-02.webp",
+          "alt": "L’enseignant leur montre une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c6faeb0dbbc0f31ab89bdebb7c518d8871bb46431b96d7734bec44d603ab6b1f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-03.webp",
+          "alt": "Elle pose son sac sous la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5cc40553ea230298e8f15d77057ca5a00371845ddb73a7915ec127e1a4e98b59"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-04.webp",
+          "alt": "Il pose son sac près de la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225"
+        }
+      ]
+    }
+  ]
+}
