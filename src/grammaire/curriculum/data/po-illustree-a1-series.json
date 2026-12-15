@@ -8301,5 +8301,280 @@
         }
       ]
     }
+  ],
+  "gram-ex-d2-curriculum-p": [
+    {
+      "id": "gram-po-d2-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Se changer au gymnase\nUne personne se prépare pour jouer dans un gymnase.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qu’elle fait avant de jouer.",
+      "answers": [
+        "Il arrive en manteau, ouvre son casier et se change derrière le paravent. Il rejoint le gymnase.",
+        "« Il ouvre son casier. Il se change et il rejoint la salle. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise des verbes pronominaux pour raconter les gestes dans l’ordre."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d2-curriculum-p",
+        "position": 61,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d2-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b25dc689044f49f18e3263d9fb2693ed264329c08611ac3162365316ce021364.webp",
+          "sha256": "b25dc689044f49f18e3263d9fb2693ed264329c08611ac3162365316ce021364",
+          "alt": "Il arrive en manteau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f6ee0a7930f1f985ef87b6cd898205f4d103368659287fd43e4f06e8bc01f27d.webp",
+          "sha256": "f6ee0a7930f1f985ef87b6cd898205f4d103368659287fd43e4f06e8bc01f27d",
+          "alt": "Il ouvre le casier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d57a70df3ce6284869f6e87f4c590ed73fa593db79a02978fc1f471dcbf0ba87.webp",
+          "sha256": "d57a70df3ce6284869f6e87f4c590ed73fa593db79a02978fc1f471dcbf0ba87",
+          "alt": "Il se change derrière un paravent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/5fa248a4d42042627fa7184755048a74ef16c7f61b8d51e5adbdbe38d610462d.webp",
+          "sha256": "5fa248a4d42042627fa7184755048a74ef16c7f61b8d51e5adbdbe38d610462d",
+          "alt": "Il entre dans la salle en tenue de sport.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "S’inscrire à l’atelier chant\nUne personne arrive pour s’inscrire à un atelier de chant.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Utilisez « s’inscrire » puis « s’asseoir ».",
+      "answers": [
+        "Elle arrive, parle à l’animateur et s’inscrit sur la fiche. Ensuite, elle s’assoit avec les autres.",
+        "« Elle s’inscrit à l’atelier de chant. Puis elle s’assoit avec les autres. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise des verbes pronominaux pour raconter les gestes dans l’ordre."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d2-curriculum-p",
+        "position": 62,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d2-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7eb99a785cd105d02e8a09a707e2683b62d2846e5107bcce25cc33aa390d0109.webp",
+          "sha256": "7eb99a785cd105d02e8a09a707e2683b62d2846e5107bcce25cc33aa390d0109",
+          "alt": "Elle arrive à l’atelier de chant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4709dc508e1f01bbfee36676d75032f954c2eb537f5062c31209da7b621bf1c0.webp",
+          "sha256": "4709dc508e1f01bbfee36676d75032f954c2eb537f5062c31209da7b621bf1c0",
+          "alt": "Elle parle à l’animateur.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/85047a539abfa539201395f78f2c42bd6114873a587a648e2636ffc0be8cbbd7.webp",
+          "sha256": "85047a539abfa539201395f78f2c42bd6114873a587a648e2636ffc0be8cbbd7",
+          "alt": "Elle s’inscrit sur la fiche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3ecf4d98037c354d5daf2b3a19a0e22273ad035fc9b5a569a8905c600117904d.webp",
+          "sha256": "3ecf4d98037c354d5daf2b3a19a0e22273ad035fc9b5a569a8905c600117904d",
+          "alt": "Elle s’assoit avec les autres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Se placer pour la danse\nUn groupe se prépare à danser.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez deux étapes avec des verbes pronominaux.",
+      "answers": [
+        "Le groupe entre. Les élèves se mettent par deux, se placent face à face et se déplacent au rythme montré.",
+        "« Ils se mettent par deux. Ils se placent face à face et ils se déplacent ensemble. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise des verbes pronominaux pour raconter les gestes dans l’ordre."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d2-curriculum-p",
+        "position": 63,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d2-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b0fc924e957c3c97f025cfb7150e1a099300c322ea5e6977f70894cc2d33f284.webp",
+          "sha256": "b0fc924e957c3c97f025cfb7150e1a099300c322ea5e6977f70894cc2d33f284",
+          "alt": "Les élèves entrent dans la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/7b8faac3449b8f50f16f6695987a597bde500585ea70dbd2014303ef0d03cd58.webp",
+          "sha256": "7b8faac3449b8f50f16f6695987a597bde500585ea70dbd2014303ef0d03cd58",
+          "alt": "Les élèves se mettent par deux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/61067859a3c56c2672a9cab9c1e97048bd0c78d6592624db28ab73dd6e3c3148.webp",
+          "sha256": "61067859a3c56c2672a9cab9c1e97048bd0c78d6592624db28ab73dd6e3c3148",
+          "alt": "Ils se placent face à face.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d2-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/351e87f457a4948c0b799e7b17125d7df9f112b3b2c27ae0eb13fb53dfe384e6.webp",
+          "sha256": "351e87f457a4948c0b799e7b17125d7df9f112b3b2c27ae0eb13fb53dfe384e6",
+          "alt": "Ils se déplacent au rythme montré.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d2-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }

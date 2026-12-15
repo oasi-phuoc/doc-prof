@@ -1,0 +1,131 @@
+{
+  "lot": "Les verbes pronominaux",
+  "sujets": [
+    {
+      "id": "gram-po-d2-03",
+      "niveau": "A1",
+      "titre": "Se changer au gymnase",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-03-01.webp",
+          "alt": "Il arrive en manteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b25dc689044f49f18e3263d9fb2693ed264329c08611ac3162365316ce021364"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-03-02.webp",
+          "alt": "Il ouvre le casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f6ee0a7930f1f985ef87b6cd898205f4d103368659287fd43e4f06e8bc01f27d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-03-03.webp",
+          "alt": "Il se change derrière un paravent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d57a70df3ce6284869f6e87f4c590ed73fa593db79a02978fc1f471dcbf0ba87"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-03-04.webp",
+          "alt": "Il entre dans la salle en tenue de sport.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5fa248a4d42042627fa7184755048a74ef16c7f61b8d51e5adbdbe38d610462d"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-04",
+      "niveau": "A1",
+      "titre": "S’inscrire à l’atelier chant",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-04-01.webp",
+          "alt": "Elle arrive à l’atelier de chant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7eb99a785cd105d02e8a09a707e2683b62d2846e5107bcce25cc33aa390d0109"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-04-02.webp",
+          "alt": "Elle parle à l’animateur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4709dc508e1f01bbfee36676d75032f954c2eb537f5062c31209da7b621bf1c0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-04-03.webp",
+          "alt": "Elle s’inscrit sur la fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "85047a539abfa539201395f78f2c42bd6114873a587a648e2636ffc0be8cbbd7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-04-04.webp",
+          "alt": "Elle s’assoit avec les autres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3ecf4d98037c354d5daf2b3a19a0e22273ad035fc9b5a569a8905c600117904d"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-05",
+      "niveau": "A1",
+      "titre": "Se placer pour la danse",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-05-01.webp",
+          "alt": "Les élèves entrent dans la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0fc924e957c3c97f025cfb7150e1a099300c322ea5e6977f70894cc2d33f284"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-05-02.webp",
+          "alt": "Les élèves se mettent par deux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7b8faac3449b8f50f16f6695987a597bde500585ea70dbd2014303ef0d03cd58"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-05-03.webp",
+          "alt": "Ils se placent face à face.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "61067859a3c56c2672a9cab9c1e97048bd0c78d6592624db28ab73dd6e3c3148"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-05-04.webp",
+          "alt": "Ils se déplacent au rythme montré.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "351e87f457a4948c0b799e7b17125d7df9f112b3b2c27ae0eb13fb53dfe384e6"
+        }
+      ]
+    }
+  ]
+}

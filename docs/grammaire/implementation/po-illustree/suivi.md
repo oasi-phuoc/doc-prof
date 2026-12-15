@@ -50,7 +50,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Quatrième lot terminé.** 100 illustrations vérifiées pour 25 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
 
-**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et vingt-six séries reconstituées portent le total accessible à 177. Parmi les 155 sujets qui restent à intégrer dans cette copie, 20 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
+**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et vingt-neuf séries reconstituées portent le total accessible à 180. Parmi les 152 sujets qui restent à intégrer dans cette copie, 17 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
 
 **Revue des bras et des mains.** Le plan de l’accord de guitare a été corrigé. Il reste une scène à modifier. [Détail des retouches](audit-mains-lots-01-04.md)
 
@@ -99,7 +99,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Faire une activité](activite.md#d1) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) · [Natation](po-illustree-d1-medias.json) | Geste du loisir et emploi de faire de ou jouer à ou de | [Sujets réemployés](po-illustree-reemplois.json) |
 | [Les pronoms toniques](activite.md#d3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Référent des pronoms toniques | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
-| [Les verbes pronominaux](activite.md#d2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Étapes et actions pronominales | — |
+| [Les verbes pronominaux](activite.md#d2) | P2 | 10 / 0 / 0 | Illustrer et vérifier les sept sujets restants | Intégré 3/10 · [Registre des images](po-illustree-d2-medias.json) | Étapes et actions pronominales | — |
 
 ### [Se situer dans l’espace](espace.md)
 
