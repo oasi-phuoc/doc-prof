@@ -84,6 +84,90 @@
           "sha256": "5fe963f65dbe7b4fa387a11e0dffbd9654ee587b42d8f44564c7f71708fc9e11"
         }
       ]
+    },
+    {
+      "id": "gram-po-f11-03",
+      "niveau": "A1",
+      "titre": "Accueillir quelqu’un pour son rendez-vous",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-03-01.webp",
+          "alt": "Il arrive avec sa fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dc3927a765eb94b1e1b3c80980d7090a09224684f1059386483adebfa66c8512"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-03-02.webp",
+          "alt": "L’agent montre où la remettre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c37b23043f72c7024039dbbb1123e924e64cddd6b79ae4c3b6909311bfe991be"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-03-03.webp",
+          "alt": "Il indique les chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7acc8b483a9d47bae1a028a876138ee6f1637e9e988411bfe979ae9115ba32d3"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-03-04.webp",
+          "alt": "L’usager s’assoit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "474b64ba7b0eb080d4ccd278ce6a25b388ea46c541f282c37c749d1a59168807"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f11-04",
+      "niveau": "A1",
+      "titre": "Se placer pour la photo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-04-01.webp",
+          "alt": "Elle montre l’espace.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "97005bf32700d80101f627e98d6df5a2e356ed442132f5b658bc096d28335ca6"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-04-02.webp",
+          "alt": "Deux personnes s’écartent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "812c3f3ee7566aff079cd82ebb53d3ad2702167d3ef5865a87111122f43170dc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-04-03.webp",
+          "alt": "Une personne se rapproche de la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e0571044016905431c66252556704b5afc7935be2c9a8922b2e545b89b3a37ac"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-04-04.webp",
+          "alt": "Le groupe regarde l’appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eaba1e1e25142464a05dca42e5b0530e5016d5e1d3da05c0f603aaea093ad4a7"
+        }
+      ]
     }
   ]
 }

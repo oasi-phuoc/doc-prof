@@ -18793,6 +18793,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f11-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Accueillir quelqu’un pour son rendez-vous\nUn usager arrive au cabinet pour un rendez-vous.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Jouez l’accueil avec « Donnez-moi » et « Asseyez-vous » dans le bon ordre.",
+      "answers": [
+        "L’usager arrive avec sa fiche. L’agent lui montre où la remettre et indique les chaises. L’usager s’assoit.",
+        "— Bonjour. Donnez-moi votre fiche, s’il vous plaît.\n— Tenez.\n— Asseyez-vous, s’il vous plaît."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une consigne à l’impératif en lien avec la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+        "typeId": "gram-ex-f11-curriculum-p",
+        "position": 40,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f11-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/dc3927a765eb94b1e1b3c80980d7090a09224684f1059386483adebfa66c8512.webp",
+          "sha256": "dc3927a765eb94b1e1b3c80980d7090a09224684f1059386483adebfa66c8512",
+          "alt": "Il arrive avec sa fiche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c37b23043f72c7024039dbbb1123e924e64cddd6b79ae4c3b6909311bfe991be.webp",
+          "sha256": "c37b23043f72c7024039dbbb1123e924e64cddd6b79ae4c3b6909311bfe991be",
+          "alt": "L’agent montre où la remettre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/7acc8b483a9d47bae1a028a876138ee6f1637e9e988411bfe979ae9115ba32d3.webp",
+          "sha256": "7acc8b483a9d47bae1a028a876138ee6f1637e9e988411bfe979ae9115ba32d3",
+          "alt": "Il indique les chaises.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/474b64ba7b0eb080d4ccd278ce6a25b388ea46c541f282c37c749d1a59168807.webp",
+          "sha256": "474b64ba7b0eb080d4ccd278ce6a25b388ea46c541f282c37c749d1a59168807",
+          "alt": "L’usager s’assoit.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f11-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Se placer pour la photo\nUne photographe prend une photo de groupe.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Donnez deux consignes au groupe à l’impératif.",
+      "answers": [
+        "Elle montre l’espace. Deux personnes s’écartent. Une personne se rapproche de la fenêtre. Tout le monde regarde l’appareil.",
+        "— Écartez-vous un peu, s’il vous plaît. Rapprochez-vous de la fenêtre. Regardez l’appareil."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une consigne à l’impératif en lien avec la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+        "typeId": "gram-ex-f11-curriculum-p",
+        "position": 41,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f11-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/97005bf32700d80101f627e98d6df5a2e356ed442132f5b658bc096d28335ca6.webp",
+          "sha256": "97005bf32700d80101f627e98d6df5a2e356ed442132f5b658bc096d28335ca6",
+          "alt": "Elle montre l’espace.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/812c3f3ee7566aff079cd82ebb53d3ad2702167d3ef5865a87111122f43170dc.webp",
+          "sha256": "812c3f3ee7566aff079cd82ebb53d3ad2702167d3ef5865a87111122f43170dc",
+          "alt": "Deux personnes s’écartent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/e0571044016905431c66252556704b5afc7935be2c9a8922b2e545b89b3a37ac.webp",
+          "sha256": "e0571044016905431c66252556704b5afc7935be2c9a8922b2e545b89b3a37ac",
+          "alt": "Une personne se rapproche de la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/eaba1e1e25142464a05dca42e5b0530e5016d5e1d3da05c0f603aaea093ad4a7.webp",
+          "sha256": "eaba1e1e25142464a05dca42e5b0530e5016d5e1d3da05c0f603aaea093ad4a7",
+          "alt": "Le groupe regarde l’appareil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
