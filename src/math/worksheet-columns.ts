@@ -25,7 +25,7 @@ import { READ_TEMPERATURE, RELATIVE_LINE, TEMPERATURE_VARIATION } from './relati
 import { isShapeAnswerExercise } from './visual-shapes'
 import { CHOOSE_MEASUREMENT_UNIT } from './measurement-practice'
 import { reperageExercises } from './reperage-practice'
-import { COPY_GRID_EXERCISE } from './isometry'
+import { isIsometryExercise } from './isometry'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
@@ -35,7 +35,7 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
   if (exerciseType === READ_TEMPERATURE) return 2
-  if (exerciseType === COPY_GRID_EXERCISE || exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
+  if (isIsometryExercise(exerciseType) || exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
     isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions ||
     exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES) return 1
   if (hasThreePowerColumns(exerciseType) || hasThreeRootColumns(exerciseType)) return columns ?? 3

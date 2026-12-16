@@ -10,7 +10,7 @@ import { MeasurementScale } from './measurement-practice'
 import { PictureBalance } from './measurement-pictures'
 import { MeasurementDrawing } from './measurement-workshop'
 import { AssembledShapesExample, ShapesInObjectsExamples } from './visual-shapes'
-import { SolidHeightPlan, SolidPlanComparison } from './spatial-reasoning'
+import { CameraViewsExample, SolidHeightPlan, SolidPlanComparison } from './spatial-reasoning'
 import { TownMapReliefExample } from './town-map-layers'
 
 function drawing(activity: MeasurementWorkshop, label: string) {
@@ -84,6 +84,7 @@ function SuperpositionDiscovery() {
 }
 
 export const geometryFoundationsVisuals: Record<string, ReactNode> = {
+  'vues-solides-fleches': <CameraViewsExample />,
   [townReliefIllustration]: <TownMapReliefExample />,
   'formes-objets-quotidiens': <ShapesInObjectsExamples />,
   'formes-assembler-contours': <AssembledShapesExample />,

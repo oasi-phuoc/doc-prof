@@ -4,7 +4,7 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, buildUnitStrip, COMPARE_ANGLES, isMeasurementWorkshop, MEASURE_UNIT_STRIP, measurementWorkshopItems, restoreAngleComparison,
-  BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
+  BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, buildHiddenSides, HIDDEN_PERIMETERS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, quadrantCoordinateItem, quadrantRecognitionItem, QUADRANT_INSTRUCTION,
   QUADRANT_RECOGNITION_INSTRUCTION, restoreQuadrantBoard, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildMeasuredSegments, MEASURE_SEGMENTS, MEASURED_SEGMENT_DRAWING_HEIGHT, measuredSegmentLengths, measuredSegmentWidth,
@@ -58,7 +58,8 @@ import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISO
 import { angleCardLayout, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, RIGHT_ANGLE_WORKSHOP,
   isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
 import { TOWN_MAP, isTownMapReliefQuestion, townMapItem, townMapPresentationFor } from './town-map'
-import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
+import { ASSEMBLE_SOLID_PLAN, COMPLETE_SOLID_PLAN, expandSolidPlanGrid, SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
+import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
@@ -158,7 +159,7 @@ import { arithmeticVariantExerciseType, COLUMN_DIVIDEND_GRID_DIGITS, COLUMN_DIVI
   resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, shuffle } from './rng'
-import { COPY_GRID_EXERCISE, isometryItems } from './isometry'
+import { isIsometryExercise, isometryItems } from './isometry'
 import type {
   AlgebraGiven,
   ExerciseBlock,
@@ -518,7 +519,6 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   )
   if (phrase) {
     const libre =
-      config.verbGroup === 'libre' &&
       Array.isArray(config.phraseItems) &&
       config.phraseItems.length > 0
     return {
@@ -612,7 +612,8 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant,
     config.geometryWorkshopFigureCount, searchCounts)
   if (workshop) return { title: fallbackTitle, ...workshop }
-  const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty, config.worksheetPaper === 'a5', config.geometryWorkshopFigureCount)
+  const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty,
+    config.worksheetPaper === 'a5', config.geometryWorkshopFigureCount, range)
   if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
   if (isShapeAnswerExercise(config.exerciseType)) return { title: fallbackTitle,
     instruction: shapeAnswerInstruction(config.exerciseType, config.shapeAnswerFormat),
@@ -665,6 +666,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
       additionMentalVariant: config.additionMentalVariant,
       numeracyVariant: config.numeracyVariant,
+      solidPlanPiles: config.solidPlanPiles,
       parkPerimeterScene: config.parkPerimeterScene,
       townMapScene: config.townMapScene,
       townMapQuestionCount: config.townMapQuestionCount,
@@ -679,6 +681,10 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount, questionSelection: config.realMapQuestionSelection } },
   )
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
+  const instructionType = config.exerciseType === SIDE_VIEW && config.numeracyVariant === 'dessus' ? TOP_VIEW
+    : config.exerciseType === COMPLETE_SOLID_PLAN && config.numeracyVariant === 'dessiner' ? ASSEMBLE_SOLID_PLAN
+      : config.exerciseType === PERIMETER_CIRCLE && config.numeracyVariant === 'rayon' ? PERIMETER_CIRCLE_RADIUS
+      : config.exerciseType
   const compareOperations = comparisonOperations(config.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(config.exerciseType)
   const compareLine = comparisonFormat && config.numeracyVariant !== 'pastilles'
@@ -699,9 +705,13 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       ? compareLine ? type?.instruction
         : `Comparez les ${config.exerciseType === 'addition-comparer' ? 'sommes' : 'différences'}. Entourez le bon symbole.`
       : undefined
+  const perimeterMarks = (config.exerciseType === PERIMETER_FIGURES || config.exerciseType === PERIMETER_MISSING) &&
+    (config.numeracyVariant === 'polygone' || config.numeracyVariant === 'mixte')
+  const defaultInstruction = exerciseTypeById[instructionType]?.instruction
   return {
     title: fallbackTitle,
-    instruction: arithmeticInstruction ?? (config.exerciseType === SUM_BUBBLES
+    instruction: perimeterMarks ? `${defaultInstruction}\nLes côtés qui portent les mêmes marques ont la même longueur.`
+      : arithmeticInstruction ?? (config.exerciseType === SUM_BUBBLES
       ? `Colorie toutes les bulles qui font ${bubbleTarget(config.bubbleTarget)}.`
       : isMentalArithmetic(config.exerciseType)
         ? mentalArithmeticSettings(config.exerciseType, config.additionMentalVariant).instruction
@@ -716,7 +726,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
         : config.exerciseType === SHAPE_REASONS
           ? `Cherche les propriétés d’un ${TARGET_SHAPES[config.targetShape ?? 'square']}. Pour chaque figure, écris une propriété qui manque.`
           : plainDecomposition ? 'Décompose chaque nombre.\nExemple : 2 345 = 2 000 + 300 + 40 + 5.'
-          : cfrOrder ?? type?.instruction ?? 'Calculez, complète ou simplifiez chaque expression.'),
+          : cfrOrder ?? defaultInstruction ?? 'Calculez, complète ou simplifiez chaque expression.'),
     items: compareLine
       ? generated.map((item) => ({ ...item, cscTask: { kind: 'compare-line' as const } }))
       : plainDecomposition ? generated.map(item => ({ ...item, cscTask: { kind: 'place-plain' as const } }))
@@ -1072,6 +1082,10 @@ export function buildPage(
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
       }
       const workshop = originalItem.measurementWorkshop
+      if (block.exerciseType === HIDDEN_PERIMETERS && workshop?.marks[3]?.kind === 'polygon' && workshop.values?.length === 4) {
+        const [square, length, width, green] = workshop.values as [number, number, number, number]
+        originalItem = { ...originalItem, measurementWorkshop: buildHiddenSides(square, length, width, green) }
+      }
       if (workshop && block.exerciseType === COMPARE_ANGLES && !workshop.angleComparison) {
         const measurementWorkshop = restoreAngleComparison(workshop)
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
@@ -1380,6 +1394,11 @@ export function buildPage(
       }
       const upgradedSolid = upgradeLegacySolid(clean, block.exerciseType)
       if (upgradedSolid) return upgradedSolid
+      if (block.exerciseType === COMPLETE_SOLID_PLAN &&
+          (clean.spatialReasoning?.kind === 'complete-plan' || clean.spatialReasoning?.kind === 'assemble-plan')) {
+        const board = expandSolidPlanGrid(clean.spatialReasoning)
+        if (board) return { ...clean, spatialReasoning: { ...clean.spatialReasoning, board } }
+      }
       if (logistics?.kind === 'glossaire' && !clean.logistiqueGlossaryEntry) return completeLogistiqueGlossaryItem(clean, logistics.module)
       if (glossaryBank && clean.glossary) {
         const entry = clean.glossary
@@ -1461,6 +1480,7 @@ export function buildPage(
       answerLineWidthPx: block.answerLineWidthPx,
       answerLineAutoWidth: block.answerLineAutoWidth,
       questionPaddingPx: block.questionPaddingPx,
+      solidViewDoublePerspective: block.solidViewDoublePerspective,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
@@ -1597,8 +1617,8 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 export function worksheetActivityCanContinue(type: string): boolean {
   return isWorksheetPractice(type) || isMeasurementWorkshop(type) || isReadingChartExercise(type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
-    isGeometryWorkshop(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
-    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, geometryPractice.coordinates, reperageExercises.quadrants, SIDE_VIEW, TOP_VIEW, COPY_GRID_EXERCISE,
+    isGeometryWorkshop(type) || isIsometryExercise(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
+    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, geometryPractice.coordinates, reperageExercises.quadrants, SIDE_VIEW, TOP_VIEW,
       'nombres-groupements', 'figures-nommer'].includes(type)
 }
 
@@ -1608,10 +1628,9 @@ function activityNumberSpan(type: string, items: readonly MathItem[]) {
   return 1
 }
 
-function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
-  noHeader: boolean, soutienOrder: boolean): number {
+function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
-  if (type === COPY_GRID_EXERCISE) return 1
+  if (isIsometryExercise(type)) return 1
   if (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) return 1
   if (type === READ_TEMPERATURE) return 6
   if (type === TEMPERATURE_VARIATION) return 3
@@ -1656,7 +1675,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case UNDERSTAND_PROBLEM: return a5 ? 3 : largeText ? 5 : 6
     case FRISE_TYPE: return block.items[0]?.gridFrieze ? 1 : a5 ? 4 : 7
     case SIDE_VIEW:
-    case TOP_VIEW: return noHeader && !largeText ? 2 : 1
+    case TOP_VIEW: return a5 ? 2 : 4
     case NUMBER_SEQUENCE: return a5 ? 5 : 12
     case NUMBER_LINE:
     case CALCULATION_CHAIN: return a5 ? 2 : 4
@@ -1745,7 +1764,8 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             hasSoutienOrderFilters(block)) soutienOrders.add(worksheetBlock)
       })
     }
-    const flowsWithMath = (block: WorksheetBlock) => isShapeAnswerExercise(block.exerciseType) || block.exerciseType === FRACTION_PRIORITIES ||
+    const isViewChoice = (block: WorksheetBlock) => mathPagination && (block.exerciseType === SIDE_VIEW || block.exerciseType === TOP_VIEW)
+    const flowsWithMath = (block: WorksheetBlock) => isViewChoice(block) || isShapeAnswerExercise(block.exerciseType) || block.exerciseType === FRACTION_PRIORITIES ||
       isMathCardPractice(block.exerciseType) || page.domain === 'algèbre' &&
       ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES].includes(block.exerciseType) &&
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
@@ -1760,7 +1780,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
       (block.problemHelp && !isGroupedProblem(block.exerciseType)) || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
-      block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning || item.soundMemo) ||
+      block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning && !isViewChoice(block) || item.soundMemo) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     const mathPagination = usesMathAutoPagination(page.domain)
     const mathMaxItems = mathPagination ? logisticsLayout?.mathMaxItemsByConfig?.[index] : undefined
@@ -1869,10 +1889,9 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             return
           }
         }
-        const noHeader = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)
         const capacity = block.exerciseType === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX
           : block.exerciseType === SHEEP_PEN_SUBTRACTION ? 2 : Math.min(mathMaxItems ?? Infinity,
-          worksheetActivityCapacity(block, a5, largeText, noHeader, soutienOrders.has(block)))
+          worksheetActivityCapacity(block, a5, largeText, soutienOrders.has(block)))
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
           const expanded = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)

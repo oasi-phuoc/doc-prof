@@ -1,4 +1,6 @@
 import { fmt } from './column-arith'
+import { noWorksheetValues, pickInRange, type NumberRange } from './difficulty'
+import { PERIMETER_DEFAULT_RANGE } from './mesures'
 import { int, pick, type Rng } from './rng'
 import { parkScene, parkScenesForVariant } from './park-perimeter-scenes'
 import type { Difficulty, MathItem } from './types'
@@ -180,32 +182,54 @@ export function parkPerimeterItem(practice: ParkPerimeter): MathItem {
   return { layout: 'text', hideItemNumber: true, parkPerimeter: practice, answer }
 }
 
-export function parkPerimeterItems(rng: Rng, difficulty: Difficulty, variant: string | undefined, planId?: string): MathItem[] {
-  const measured = (min: number, max: number) => int(rng, min, max) + (difficulty === 'avance' ? int(rng, 0, 1) / 2 : 0)
+export function parkPerimeterItems(rng: Rng, difficulty: Difficulty, variant: string | undefined, planId?: string,
+  bounds: NumberRange = PERIMETER_DEFAULT_RANGE): MathItem[] {
+  const precision = 10 ** (bounds.decimals ? bounds.places ?? 1 : 0)
+  const range = { ...bounds, min: Math.max(bounds.min, 1 / precision) }
+  const draw = () => pickInRange(rng, range)
+  const pickScale = (factors: number[]) => {
+    const min = Math.ceil(range.min * precision / Math.min(...factors) - 1e-9)
+    const max = Math.floor(range.max * precision / Math.max(...factors) + 1e-9)
+    return min <= max ? int(rng, min, max) / precision : undefined
+  }
   const choices = parkScenesForVariant(variant)
   const scene = choices.find(option => option.id === planId) ?? pick(rng, choices)
   const sceneId = scene.id
-  const length = measured(38, 62)
-  const terrain = { length, width: scene.kind === 'carre' ? length : measured(19, 31) }
+  const [width, length] = [draw(), draw()].sort((a, b) => a - b) as [number, number]
+  const terrain = { length, width: scene.kind === 'carre' ? length : width }
   switch (variant) {
-    case 'cloture': return [parkPerimeterItem({ kind: 'cloture', sceneId, ...terrain, entrance: measured(2, 6) })]
+    case 'cloture': {
+      const first = Math.ceil(range.min * precision - 1e-9)
+      const last = Math.floor(range.max * precision + 1e-9)
+      if (last <= first) return [noWorksheetValues()]
+      const entrance = pickInRange(rng, { ...range, max: (last - 1) / precision })
+      const fenceLength = Math.max(terrain.length, entrance + 1 / precision)
+      return [parkPerimeterItem({ kind: 'cloture', sceneId, length: fenceLength,
+        width: scene.kind === 'carre' ? fenceLength : terrain.width, entrance })]
+    }
     case 'bassin': {
       const known = difficulty === 'avance' || difficulty === 'moyen' && int(rng, 0, 1) ? 'rayon' : 'diametre'
-      return [parkPerimeterItem({ kind: 'bassin', sceneId, known, measure: known === 'rayon' ? measured(5, 12) : measured(10, 24) })]
+      return [parkPerimeterItem({ kind: 'bassin', sceneId, known, measure: draw() })]
     }
     case 'largeur':
       return [parkPerimeterItem({ kind: 'largeur', sceneId, length: terrain.length, perimeter: rectanglePerimeter(terrain) })]
-    case 'jardin':
-      return [parkPerimeterItem({ kind: 'compose', sceneId, horizontal: measured(3, 7), vertical: measured(3, 6) })]
+    case 'jardin': {
+      const { sides } = parkCompositeSides({ kind: 'compose', sceneId, horizontal: 1, vertical: 1 })
+      const horizontal = pickScale(sides.filter(side => side.horizontal).map(side => side.length))
+      const vertical = pickScale(sides.filter(side => !side.horizontal).map(side => side.length))
+      return horizontal === undefined || vertical === undefined ? [noWorksheetValues()]
+        : [parkPerimeterItem({ kind: 'compose', sceneId, horizontal, vertical })]
+    }
     case 'polygone': {
       if (scene.kind !== 'polygone') return []
-      const scale = measured(3, 7)
-      return [parkPerimeterItem({ kind: 'polygone', sceneId, measures: scene.measures.map(value => value * scale) })]
+      const scale = pickScale(scene.measures)
+      return scale === undefined ? [noWorksheetValues()]
+        : [parkPerimeterItem({ kind: 'polygone', sceneId, measures: scene.measures.map(value => value * scale) })]
     }
     case 'partage':
-      return [parkPerimeterItem({ kind: 'partage', sceneId, lengthA: measured(13, 26), lengthB: measured(14, 30), width: measured(18, 28) })]
+      return [parkPerimeterItem({ kind: 'partage', sceneId, lengthA: draw(), lengthB: draw(), width: draw() })]
     case 'demi-cercle':
-      return [parkPerimeterItem({ kind: 'demi-cercle', sceneId, diameter: measured(12, 25) })]
+      return [parkPerimeterItem({ kind: 'demi-cercle', sceneId, diameter: draw() })]
     default: return [parkPerimeterItem({ kind: 'terrain', sceneId, ...terrain })]
   }
 }

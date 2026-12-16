@@ -290,7 +290,7 @@ export function LibreActivityEditor({
   const mapItem = renderedBlock?.items[0] ?? activeItems[0]
   const townMap = activeBlock.exerciseType === TOWN_MAP ? mapItem?.townMap : undefined
   const realMap = activeBlock.exerciseType === REAL_MAP_TYPE ? mapItem?.sionMap : undefined
-  const phraseItems = activeBlock.phraseItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
+  const phraseItems = gattegnoContent?.items ?? activeBlock.phraseItems ?? []
   const rightHalf = halfEditor?.value === 'right'
   const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
   const vocabContent = grammarWordVocab && (schoolVocabulary ? halfEditor?.content ?? grammarWordVocab : grammarWordVocab)
@@ -476,7 +476,7 @@ export function LibreActivityEditor({
         }} />
       ) : null}
       {measuredFigures?.items.length ? (
-        <FigureMeasureEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} difficulty={activeBlock.difficulty}
+        <FigureMeasureEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} variant={activeBlock.numeracyVariant} difficulty={activeBlock.difficulty}
           items={identifyItems(measuredFigures.items, editedActivityId)} instruction={measuredFigures.instruction}
           fields={transientFields} writeField={onTransientField}
           onInstruction={(instruction) => editActivityItems(identifyItems(measuredFigures.items, editedActivityId), instruction)}
@@ -510,11 +510,11 @@ export function LibreActivityEditor({
           items={identifyItems(alphaQuestions.items, editedActivityId)} fields={transientFields} writeField={onTransientField}
           onChange={editActivityItems} onRegenerate={(id) => onRegenerateBlock?.(safeBlockIndex, undefined, id)} />
       ) : null}
-      {gattegnoContent?.items.length ? (
+      {gattegnoContent?.items.some(({ layout }) => layout === 'phrase-svc' || layout === 'gattegno-chart') ? (
         <GattegnoLibreEditor maxQuestions={maxQuestions} key={`${editedActivityId}:${activeBlock.exerciseType}`} instruction={gattegnoContent.instruction}
           items={identifyItems(gattegnoContent.items, editedActivityId)} fields={transientFields} writeField={onTransientField}
           onChange={editActivityItems} onRegenerate={gattegnoContent.items.some(({ layout }) => layout === 'phrase-svc')
-            ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined} />
+            ? (id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id) : undefined} />
       ) : null}
       {syllables && syllableBank && syllables.items.map((item, index) => (
         <SyllableEditor key={`${editedActivityId}:${index}`} item={item} bank={syllableBank}
@@ -623,15 +623,16 @@ export function LibreActivityEditor({
           items={identifyItems(phraseItems, editedActivityId)}
           maxQuestions={maxQuestions}
           instruction={
+            gattegnoContent?.instruction ??
             activeBlock.phraseInstruction ??
-            activeSheet?.blocks[safeBlockIndex]?.instruction ??
             ''
           }
+          onRegenerate={onRegenerateBlock && (() => onRegenerateBlock(safeBlockIndex))}
           onChangeItems={(items) => updatePage(livePhrase
-            ? { verbGroup: 'libre', phraseItems: items, count: items.length || activeBlock.count }
+            ? { phraseItems: items, count: items.length || activeBlock.count }
             : { phraseItems: items })}
           onChangeInstruction={(phraseInstruction) => updatePage(livePhrase
-            ? { verbGroup: 'libre', phraseInstruction, phraseItems }
+            ? { phraseInstruction, phraseItems }
             : { phraseInstruction })}
         />
       ) : null}

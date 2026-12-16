@@ -8,7 +8,10 @@ try {
   const { exactDecimal, scaledDecimal } = await server.ssrLoadModule('/src/interactive/domain/exact-math.ts')
   const { convertRecipe } = await server.ssrLoadModule('/src/interactive/domain/convert.ts')
   const { buildPage, buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
-  const { defaultPage, exerciseTypes } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { defaultPage, exerciseTypeById, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
+  const { PERIMETER_FIGURES, PERIMETER_MISSING, perimeterFigureItems, perimeterWorksheetItem } =
+    await server.ssrLoadModule('/src/math/mesures.ts')
   const { demoRecipe } = await server.ssrLoadModule('/src/interactive/demo.ts')
   const { prepareGame } = await server.ssrLoadModule('/src/interactive/domain/plan.ts')
   const { applyPlanOptions, DEFAULT_PLAN_OPTIONS } = await server.ssrLoadModule('/src/interactive/domain/plan-options.ts')
@@ -19,6 +22,26 @@ try {
   const { competitionQuiz, parseCompetitionQuiz, createCompetition, competitionStep, competitionView } = await server.ssrLoadModule('/src/interactive/competition/core.ts')
   const base = demoRecipe()
   const families = ['perimetres-carre', 'perimetres-rectangle', 'aires-carre', 'aires-rectangle', 'perimetres-carre-manquant', 'perimetres-rectangle-manquant', 'aires-carre-manquant', 'aires-rectangle-manquant']
+  await test('perimeter variants group the figures and offer 100 different irregular contours', () => {
+    const menu = typesForTopic('perimetres').map(type => type.id)
+    assert(menu.includes(PERIMETER_FIGURES) && menu.includes(PERIMETER_MISSING))
+    assert(!menu.includes('perimetres-carre') && !menu.includes('perimetres-carre-manquant'))
+    const polygons = perimeterFigureItems(createRng(29), 100, 'facile', 'polygone')
+    assert.equal(new Set(polygons.map(item => JSON.stringify(item.dims.polygon.vertices))).size, 100)
+    for (const { dims: { polygon } } of polygons) {
+      assert(polygon.vertices.length >= 5)
+      assert(polygon.sides.every(side => side >= 1 && side <= 10))
+    }
+    assert(polygons.some(({ dims }) => new Set(dims.polygon.sides).size < dims.polygon.sides.length))
+    for (const exerciseType of [PERIMETER_FIGURES, PERIMETER_MISSING]) {
+      const { items } = buildPage({ ...defaultPage('géométrie'), topic: 'perimetres', exerciseType, numeracyVariant: 'mixte', count: 7 }, 29)
+      assert.equal(new Set(items.map(item => item.figure)).size, 7)
+      assert(items.every(item => {
+        const printed = perimeterWorksheetItem(item)
+        return printed.hideItemNumber && !printed.prompt?.includes('Calculez')
+      }))
+    }
+  })
   const source = (figure, dims, prompt, answer, other = {}) => ({ layout: 'geo', figure, dims, prompt, answer, responseAnswer: answer, ...other })
   const unitOf = text => /\s(mm|cm|dm|m|km)(²|2)?$/.exec(text)
   const numberOf = text => exactDecimal(text.replace(/\s*(?:mm|cm|dm|m|km)(?:²|2)?$/, ''))
@@ -39,7 +62,7 @@ try {
 
   await test('eight real square and rectangle types retain exact keys across 100 seeds and the three actual difficulty levels', () => {
     for (const type of families) for (const difficulty of ['facile', 'moyen', 'avance']) for (let seed = 1; seed <= 100; seed++) {
-      const config = { ...defaultPage('géométrie'), topic: exerciseTypes.find(entry => entry.id === type).topic, exerciseType: type, difficulty, count: 2, libreItems: undefined }
+      const config = { ...defaultPage('géométrie'), topic: exerciseTypeById[type].topic, exerciseType: type, difficulty, count: 2, libreItems: undefined }
       const recipe = { ...base, pages: [config], seed, libreMode: false }, original = structuredClone(recipe)
       const items = buildPage(config, seed).blocks.flatMap(block => block.items)
       const paper = seed === 1 ? structuredClone(buildWorksheets(recipe.pages, seed)) : undefined
@@ -176,7 +199,7 @@ try {
 
   await test('relaunching each geometry template changes the visible measures and preserves its saved source', () => {
     for (const type of families) {
-      const page = { ...defaultPage('géométrie'), topic: exerciseTypes.find(entry => entry.id === type).topic, exerciseType: type, count: 2, libreItems: undefined }
+      const page = { ...defaultPage('géométrie'), topic: exerciseTypeById[type].topic, exerciseType: type, count: 2, libreItems: undefined }
       const recipe = { ...base, pages: [page], libreMode: false }, original = structuredClone(recipe)
       let source = createGameSource({ recipe, name: type }, 'saved', type)
       const signatures = new Set()

@@ -64,8 +64,9 @@ export function TestsPanel({ data, activeId, onOpen, save, busy }: {
     const next = { ...form, title: form.title.trim(), exercises: form.exercises.map(item => ({
       ...item, label: item.label.trim(), ...(isTcf && { competence: exerciseCompetence(item) ?? null }),
     })) }
-    if (next.exercises.some(item => !item.label || marks.some(mark => (mark.points[item.id] ?? 0) > item.max))) {
-      setMessage('Vérifiez les libellés et gardez un maximum au moins égal aux points déjà saisis.')
+    if (next.exercises.some(item => !item.label || marks.some(mark =>
+      (mark.points[item.id] ?? 0) > item.max && mark.confirmedOverMax?.[item.id] !== mark.points[item.id]))) {
+      setMessage('Vérifiez les libellés et le barème des points déjà saisis.')
       return
     }
     const tests = editing ? data.tests.map(item => item.id === form.id ? next : item) : [...data.tests, next]

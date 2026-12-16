@@ -79,6 +79,10 @@ curl -fsS https://clairfle-fiches.phuoc-van.workers.dev/health
 
 La commande `npm run db:apply:resultats` applique la migration `0007_exam_results.sql` à la base D1 distante `clairfle-fiches`. Une relance conserve le dossier existant. Après le déploiement, vérifiez que `checks.examResultsSchemaReady` vaut `true`, puis ouvrez [Résultats](https://doc-prof.vercel.app/resultats) et connectez-vous avec un compte enseignant ou administrateur.
 
+Le compte Full personnel retrouve le dossier Admin existant dans **Catalogue → Résultats**. Connectez-vous depuis **Mon compte** avec l’adresse professionnelle associée au rôle Full. Les comptes enseignants Partial retrouvent leur dossier personnel.
+
+Dans **Saisie des points**, cliquez sur **À corriger** pour un élève ou sur **Confirmer les dépassements** pour plusieurs lignes. Vérifiez les valeurs, cliquez sur **Confirmer les points**, puis enregistrez. Le total conserve les points confirmés et la note reste sur 6.
+
 ### Contrôler la configuration du Worker
 
 Après un déploiement réussi, ouvrir `https://clairfle-fiches.phuoc-van.workers.dev/health`. Ce contrôle public ne renvoie que des indicateurs et vérifie les colonnes par des requêtes `SELECT … LIMIT 0`, sans lire de données personnelles ni modifier de fiches.

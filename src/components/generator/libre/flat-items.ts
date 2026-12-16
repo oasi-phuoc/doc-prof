@@ -88,12 +88,13 @@ export function rerollFlatActivity(
   const block = pageBlocks(page)[blockIndex]
   if (!block) return page
   const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait')
-  if (!hasFlatRegeneration(profile)) return page
+  const phrase = profile === 'phrase'
+  if (!phrase && !hasFlatRegeneration(profile)) return page
   const right = half === 'right'
   const rightLibre = right ? block.a5RightLibre : undefined
   const activityId = arithmeticActivityId(block, seed, pageIndex, blockIndex, reserved, half)
-  const currentItems = right ? rightLibre?.items : block.libreItems
-  const instruction = right ? rightLibre?.instruction : block.libreInstruction
+  const currentItems = right ? rightLibre?.items : block.libreItems ?? (phrase ? block.phraseItems : undefined)
+  const instruction = right ? rightLibre?.instruction : block.libreInstruction ?? (phrase ? block.phraseInstruction : undefined)
   const pageSeed = seed + pageIndex * PAGE_SEED_STEP + blockIndex * BLOCK_SEED_STEP
   const localSeed = right ? block.contentSeedTwin ?? block.contentSeed ?? 0 : block.contentSeed ?? 0
   const context = half ? { ...page, worksheetPaper: 'a5' as const } : page
@@ -158,6 +159,7 @@ export function rerollFlatActivity(
     countingFrenchCase: countingPuzzle?.kind === 'french'
       ? nextFrenchCountingCase(createRng(pageSeed + newSeed), countingPuzzle.caseIndex) : block.countingFrenchCase,
     libreItems: undefined, libreInstruction: undefined,
+    ...(phrase && { phraseItems: undefined, phraseInstruction: undefined }),
   })
   const vocab = profile === 'vocabulaire-illustre'
   const previousScene = items[0]?.measurement
@@ -189,7 +191,7 @@ export function rerollFlatActivity(
     })
   }
   const signature = ({
-    layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
+    layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer, tokens,
     logique, figure, dims, grammarWordVocab, fracShape, opTable, countIcons, segments, coordScene,
     isometry, symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions, compositeScene,
     baseTen, numberLine, functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage,
@@ -197,6 +199,7 @@ export function rerollFlatActivity(
     translationPractice, numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, mentalPractice, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice,
     geometryWorkshop, figureConstruction, figureAppearance, propertyLines, reperageVisual, trail, snackTable, glossary, functionExercise, algebraEvaluationTable,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
+    layout === 'phrase-color' ? tokens?.map(({ text }) => text) : undefined,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, isometry, symmetryFigure, gridRotation, cscTask,
     audioSrc, audioParts, metroMap?.id, metroQuestions, compositeScene, baseTen, numberLine,
@@ -310,6 +313,10 @@ export function rerollFlatActivity(
   const nextInstruction = previousInstruction === LEGACY_EQUAL_RESULTS_INSTRUCTION &&
     next.some(item => item.worksheetPractice?.equalResults)
     ? raw?.instruction ?? previousInstruction : previousInstruction
+  if (phrase) return setPageBlock(page, blockIndex, {
+    libreId: activityId, phraseItems: next, phraseInstruction: nextInstruction,
+    libreItems: undefined, libreInstruction: undefined,
+  })
   if (right) return setPageBlock(page, blockIndex, {
     a5RightLibre: { id: activityId, items: next, instruction: nextInstruction, count: rightLibre?.count },
   })

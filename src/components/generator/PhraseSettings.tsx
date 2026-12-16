@@ -1,94 +1,80 @@
-import type { ExerciseBlock, PhraseVerbGroup } from '@/math/types'
-import { isNegativePhraseTheme, isPhraseThemeId } from '@/francais/phrase-themes'
-import { phraseSelection } from '@/francais/phrase-options'
-import { parseSoutienType } from '@/francais/soutien/kinds'
-import { grammarBankFor } from '@/grammaire/curriculum/registry'
-import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
-import { grammarOrderHasSentenceFilters } from '@/grammaire/curriculum/types'
-import { isSanteOrderType, SIMPLE_SANTE_PHRASE_CATEGORIES } from '@/sante/phrases'
-import { clearLibreContentFreeze } from './page-helpers'
+import { useState } from 'react'
+import { isNegativePhraseTheme } from '@/francais/phrase-themes'
+import type { Domain, ExerciseBlock } from '@/math/types'
+import { SIMPLE_SANTE_PHRASE_CATEGORIES } from '@/sante/phrases'
 import { PhrasePolarityControl } from './PhrasePolarityControl'
 import { PhraseFormControls } from './PhraseFormControls'
 import { PhraseCategoryControls } from './PhraseCategoryControls'
+import { phraseSettingsKind, type ApplyPhraseSettings, type PhraseFilters } from './phrase-settings'
 
-export function PhraseSettings({ activeBlock, updatePage, isPhraseDomain, isPhraseChart, isSoutienFr, isGrammaireDomain, setVerbGroup }: {
+export function PhraseSettings({ domain, activeBlock, onApply }: {
+  domain: Domain
   activeBlock: ExerciseBlock
-  updatePage: (patch: Partial<ExerciseBlock>) => void
-  isPhraseDomain: boolean
-  isPhraseChart: boolean
-  isSoutienFr: boolean
-  isGrammaireDomain: boolean
-  setVerbGroup: (next: PhraseVerbGroup) => void
+  onApply: ApplyPhraseSettings
 }) {
-  const isSanteOrder = isSanteOrderType(activeBlock.exerciseType)
-  const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
-  const showVerbAndFormControls = isPhraseDomain && !isPhraseChart || isSoutienOrder || isSanteOrder
-  const grammarOrderBank = isGrammaireDomain && activeBlock.grammarPresentation === 'order' && activeBlock.grammarLevel
-    ? grammarBankFor(activeBlock.exerciseType, activeBlock.grammarLevel) : undefined
-  const isGrammarOrder = isGrammaireDomain && activeBlock.grammarPresentation === 'order' &&
-    (!grammarOrderBank || grammarOrderHasSentenceFilters(grammarOrderBank.units))
-  if (!showVerbAndFormControls && !isGrammarOrder) return null
+  const [edits, setEdits] = useState<PhraseFilters>({})
+  const [feedback, setFeedback] = useState('')
+  const kind = phraseSettingsKind(domain, activeBlock)
+  if (!kind) return null
 
-  const keepSyntax = isPhraseDomain && activeBlock.exerciseType.endsWith('-svc') && Boolean(activeBlock.libreItems?.length)
-  const verbGroup = activeBlock.verbGroup && activeBlock.verbGroup !== 'libre'
-    ? activeBlock.verbGroup : isSoutienOrder || isSanteOrder ? 'mixte' : 'er'
-  const confirmReplacement = () => !activeBlock.grammarLevel || !activeBlock.libreItems?.length ||
-    window.confirm('Ces filtres remplaceront les modifications manuelles de cet exercice. Continuer ?')
-  const grammarChange = activeBlock.grammarLevel ? { grammarSnapshot: undefined } : {}
-  const phraseChange = isPhraseDomain ? { phraseItems: undefined, phraseInstruction: undefined } : {}
-  const freezeChange = keepSyntax ? {} : clearLibreContentFreeze()
-  const formChange = {
-    ...clearLibreContentFreeze(),
-    verbGroup: activeBlock.verbGroup === 'libre' ? 'er' as const : activeBlock.verbGroup,
-    ...phraseChange,
+  const forms = kind !== 'grammaire'
+  const savedGroup = activeBlock.verbGroup === 'libre' ? undefined : activeBlock.verbGroup
+  const filters: PhraseFilters = {
+    ...(forms && {
+      verbGroup: savedGroup ?? (kind === 'gattegno' ? 'er' : 'mixte'),
+      phraseSentenceType: activeBlock.phraseSentenceType ?? 'declarative',
+      phraseVoice: activeBlock.phraseVoice ?? 'active',
+    }),
+    phrasePolarity: activeBlock.phrasePolarity ?? (kind === 'gattegno' && isNegativePhraseTheme(activeBlock.topic) ? 'negative' : 'positive'),
+    phraseCategories: {
+      ...(kind === 'sante' && SIMPLE_SANTE_PHRASE_CATEGORIES),
+      ...activeBlock.phraseCategories,
+    },
+    ...edits,
   }
-  const controls = <>
-    {showVerbAndFormControls && <div className="mode-toggle-block">
-      <b>{keepSyntax ? 'Verbes du prochain tirage' : 'Verbes'}</b>
-      <div className="mode-toggle is-4" role="group" aria-label="Groupe de verbes">
-        {([['er', '1er'], ['ir', '2e'], ['autres', '3e'], ['mixte', 'Mixte']] as const).map(([group, label]) =>
-          <button key={group} type="button" aria-pressed={verbGroup === group} className={verbGroup === group ? 'active' : ''}
-            onClick={() => isSoutienOrder || isSanteOrder
-              ? updatePage({ ...clearLibreContentFreeze(), verbGroup: group }) : setVerbGroup(group)}>{label}</button>,
-        )}
-      </div>
-    </div>}
-    <PhrasePolarityControl
-      value={activeBlock.phrasePolarity ?? (isPhraseDomain && isNegativePhraseTheme(activeBlock.topic) ? 'negative' : 'positive')}
-      canSelect={isGrammarOrder ? phrasePolarity => grammarEligibleCount({ ...activeBlock, phrasePolarity }) > 0 : undefined}
-      onChange={phrasePolarity => {
-        if (!confirmReplacement()) return
-        const count = isGrammarOrder
-          ? Math.max(1, Math.min(activeBlock.count, grammarEligibleCount({ ...activeBlock, phrasePolarity })))
-          : activeBlock.count
-        updatePage({ ...freezeChange, ...grammarChange, ...phraseChange, phrasePolarity, count })
-      }}
-    />
-    {showVerbAndFormControls && <PhraseFormControls
-      sentenceType={activeBlock.phraseSentenceType ?? 'declarative'}
-      voice={activeBlock.phraseVoice ?? 'active'}
-      onSentenceType={phraseSentenceType => updatePage({ ...(keepSyntax ? {} : formChange), phraseSentenceType })}
-      onVoice={phraseVoice => updatePage({ ...(keepSyntax ? {} : formChange), phraseVoice })}
-    />}
-    <PhraseCategoryControls
-      value={isSanteOrder ? { ...SIMPLE_SANTE_PHRASE_CATEGORIES, ...activeBlock.phraseCategories } : activeBlock.phraseCategories}
-      onChange={phraseCategories => {
-        if (!confirmReplacement()) return
-        const cap = isPhraseThemeId(activeBlock.topic)
-          ? phraseSelection(activeBlock.topic, activeBlock.verbGroup ?? 'er', phraseCategories).frames.length
-          : isGrammarOrder ? grammarEligibleCount({ ...activeBlock, phraseCategories }) : activeBlock.count
-        updatePage({
-          ...freezeChange, ...grammarChange, ...phraseChange, phraseCategories,
-          ...(keepSyntax ? {} : { count: Math.max(1, Math.min(activeBlock.count, cap)) }),
-        })
-      }}
-    />
-  </>
+  function change(next: PhraseFilters) {
+    setEdits((previous) => ({ ...previous, ...next }))
+    setFeedback('')
+  }
+  function apply(all: boolean) {
+    const result = onApply(filters, all)
+    setFeedback(result.message)
+    if (result.applied) setEdits({})
+  }
 
   return (
-    <details className="phrase-settings" key={activeBlock.exerciseType}>
+    <details className="phrase-settings">
       <summary>Réglages des phrases</summary>
-      <div className="phrase-settings-fields">{controls}</div>
+      <div className="phrase-settings-fields">
+        {forms && <div className="mode-toggle-block">
+          <b>Verbes</b>
+          <div className="mode-toggle is-4" role="group" aria-label="Groupe de verbes">
+            {([['er', '1er'], ['ir', '2e'], ['autres', '3e'], ['mixte', 'Mixte']] as const).map(([group, label]) =>
+              <button key={group} type="button" aria-pressed={filters.verbGroup === group}
+                className={filters.verbGroup === group ? 'active' : ''}
+                onClick={() => change({ verbGroup: group })}>{label}</button>,
+            )}
+          </div>
+        </div>}
+        <PhrasePolarityControl value={filters.phrasePolarity ?? 'positive'}
+          onChange={(phrasePolarity) => change({ phrasePolarity })} />
+        {forms && <PhraseFormControls
+          sentenceType={filters.phraseSentenceType ?? 'declarative'}
+          voice={filters.phraseVoice ?? 'active'}
+          onSentenceType={(phraseSentenceType) => change({ phraseSentenceType })}
+          onVoice={(phraseVoice) => change({ phraseVoice })} />}
+        <PhraseCategoryControls value={filters.phraseCategories}
+          onChange={(phraseCategories) => change({ phraseCategories })} />
+      </div>
+      <div className="worksheet-draw-actions" role="group" aria-label="Appliquer les réglages des phrases">
+        <button type="button" className="button small secondary" onClick={() => apply(false)}>
+          Appliquer à cet exercice
+        </button>
+        <button type="button" className="button small secondary" onClick={() => apply(true)}>
+          Appliquer à toute la fiche
+        </button>
+      </div>
+      {feedback && <p className="muted" role="status">{feedback}</p>}
     </details>
   )
 }

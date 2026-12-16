@@ -6,13 +6,12 @@ import './isometry.css'
 
 const accent = 'var(--purple)'
 const cell = 18
+const betweenLines = (value: number) => Math.abs(value - Math.round(value)) > 1e-6
 const corners = ({ columns, rows }: GridPanel) => [[0, 0], [columns, 0], [columns, rows], [0, rows]] as const
-const diagramStyle = { display: 'block', width: '100%', height: 'auto', maxHeight: '94mm', marginInline: 'auto', objectFit: 'contain' } as const
-const copyDiagramStyle = { ...diagramStyle, maxHeight: 'var(--isometry-copy-height, 160mm)' }
 const pathD = (paths: readonly (readonly (readonly [number, number])[])[]) => paths.map(points =>
   `M${points.map(point => point.join(' ')).join('L')}`).join('')
 
-function Grid({ panel, dots, axes }: { panel: GridPanel; dots: boolean; axes: boolean }) {
+function Grid({ panel, dots, axes, halves }: { panel: GridPanel; dots: boolean; axes: boolean; halves: boolean }) {
   const { columns, rows, label } = panel
   const line = (a: readonly [number, number], b: readonly [number, number]) =>
     pathD([[projectGridPoint(panel, a), projectGridPoint(panel, b)]])
@@ -21,9 +20,10 @@ function Grid({ panel, dots, axes }: { panel: GridPanel; dots: boolean; axes: bo
   const outline = corners(panel).map(point => projectGridPoint(panel, point))
   const labelX = outline.reduce((sum, [x]) => sum + x, 0) / 4
   const labelY = Math.min(...outline.map(([, y]) => y)) - 0.4
-  const tickStep = Math.max(1, Math.ceil(Math.max(columns, rows) / 14))
+  const ticks = Array.from({ length: columns + 1 }, (_, index) => index)
+  const signed = (n: number) => n < 0 ? `−${-n}` : n
   return (
-    <g>
+    <g data-grid-columns={columns} data-grid-rows={rows}>
       {label && <text x={labelX} y={labelY} textAnchor="middle" fontSize=".76" fontWeight="600" fill="var(--ink)">{label}</text>}
       {dots
         ? <path fill="none" stroke="#8e8b97" strokeWidth=".095" strokeLinecap="round" d={
@@ -33,29 +33,27 @@ function Grid({ panel, dots, axes }: { panel: GridPanel; dots: boolean; axes: bo
           }).join('')).join('')
         } />
         : <path d={grid} fill="none" stroke="#a6a3af" strokeWidth=".036" />}
+      {halves && <path fill="none" stroke="#aaa7b0" strokeWidth=".052" strokeLinecap="round" d={
+        Array.from({ length: 2 * columns + 1 }, (_, i) => Array.from({ length: 2 * rows + 1 }, (_, j) =>
+          i % 2 || j % 2 ? `M${panel.x + i / 2} ${panel.y + j / 2}h.002` : '').join('')).join('')
+      } />}
       <polygon points={outline.map(point => point.join(',')).join(' ')} fill="none" stroke="#8e8b97" strokeWidth=".055" />
       {axes && <g transform={`translate(${panel.x} ${panel.y})`}>
-        <path d={`M0 0V${rows}H${columns}`} stroke="var(--ink)" strokeWidth=".08" fill="none" />
-        <g fill="var(--ink)" fontSize=".55">
-          {Array.from({ length: 1 + Math.floor(columns / tickStep) }, (_, index) => {
-            const value = index * tickStep
-            return <text key={value} x={value} y={rows + .72} textAnchor="middle">{value}</text>
-          })}
-          {Array.from({ length: Math.floor(rows / tickStep) }, (_, index) => {
-            const value = (index + 1) * tickStep
-            return <text key={value} x={-.22} y={rows - value + .18} textAnchor="end">{value}</text>
-          })}
+        <path d={`M${columns / 2} 0V${rows}M0 ${rows / 2}H${columns}`} stroke="var(--ink)" strokeWidth=".055" fill="none" />
+        <g fill="var(--ink)" fontSize={label ? .64 : .4}>
+          {ticks.map(i => <text key={i} x={i} y={rows + .8} textAnchor="middle">{signed(i - columns / 2)}</text>)}
+          {ticks.map(i => <text key={i} x={-.2} y={i} dominantBaseline="middle" textAnchor="end">{signed(rows / 2 - i)}</text>)}
         </g>
       </g>}
     </g>
   )
 }
 
-function Tracing({ paths, correction }: { paths: readonly FigurePath[]; correction?: boolean }) {
+function Tracing({ paths, correction, weight }: { paths: readonly FigurePath[]; correction?: boolean; weight: number }) {
   return <g data-isometry-tracing={correction ? 'answer' : 'model'}>
     {paths.map(({ points, holes, fill, stroke }, index) => (
       <path key={index} d={pathD([points, ...(holes ?? [])])} fillRule="evenodd"
-        stroke={stroke === false ? 'none' : correction ? accent : 'var(--ink)'} strokeWidth=".095"
+        stroke={stroke === false ? 'none' : correction ? accent : 'var(--ink)'} strokeWidth={weight}
         strokeLinejoin="round" strokeLinecap="round"
         fill={fill == null ? 'none' : correction ? accent : `rgb(${Math.round(fill * 255)} ${Math.round(fill * 255)} ${Math.round(fill * 255)})`}
         fillOpacity={correction && fill != null ? stroke === false && fill < .2 ? 1 : Math.max(.28, 1 - fill) : undefined} />
@@ -68,26 +66,34 @@ export function IsometryBlock({ practice, showAnswer }: { practice: IsometryPrac
   const drawing = isometryDrawing(practice)
   if (!drawing) return null
   const { label, panels, original, solution, axis, center, slide, starter, dots, axes } = drawing
+  const paired = panels.length === 2
+  const mm = paired ? 5 : 10
+  const weight = paired ? .083 : .054
   const outline = panels.flatMap(panel => corners(panel).map(point => projectGridPoint(panel, point)))
-  const x = Math.min(...outline.map(point => point[0])) - (axes ? 1.2 : .5)
-  const y = Math.min(...outline.map(point => point[1])) - (panels.length > 1 ? 1.4 : .5)
-  const width = Math.max(...outline.map(point => point[0])) - x + .5
+  const x = Math.min(...outline.map(point => point[0])) - (axes ? 1.3 : .28)
+  const y = Math.min(...outline.map(point => point[1])) - (paired ? 1.4 : .45)
+  const width = Math.max(...outline.map(point => point[0])) - x + (axes ? .45 : .28)
   const height = Math.max(...outline.map(point => point[1])) - y + (axes ? 1.1 : .5)
   return (
-    <div style={{ width: '100%' }} className={practice.operation === 'copy' ? 'isometry-copy' : undefined}>
+    <div className={paired ? 'isometry-drawing isometry-pair' : 'isometry-drawing'}>
       {practice.operation === 'rotate' && <div className="exercise-prompt">
         {renderMathInstruction(practice.reverse ? 'Tournez dans le sens inverse des aiguilles d’une montre.'
           : 'Tournez dans le sens des aiguilles d’une montre.')}
       </div>}
       <RasterDiagram
         viewBox={[x, y, width, height].map(value => value * cell).join(' ')}
-        style={practice.operation === 'copy' ? copyDiagramStyle : diagramStyle} role="img" aria-label={`${label} sur quadrillage`}>
+        fit className="isometry-grid" width={`${width * mm}mm`} height={`${height * mm}mm`} role="img" aria-label={`${label} sur quadrillage`}>
         <g transform={`scale(${cell})`}>
-          {panels.map((panel, index) => <Grid panel={panel} dots={dots} axes={axes} key={index} />)}
+          {panels.map((panel, index) => {
+            const paths = !paired ? [...original, ...solution] : index ? solution : original
+            const halves = paths.some(path => path.points.some(([x, y]) =>
+              betweenLines(x - panel.x) || betweenLines(y - panel.y)))
+            return <Grid panel={panel} dots={dots} axes={axes} halves={halves} key={index} />
+          })}
           {axis && <path d={pathD([axis])} fill="none" stroke={accent} strokeWidth=".105" strokeDasharray=".36 .22" />}
           {center && <g fill={accent}>
             <circle cx={center[0]} cy={center[1]} r=".14" />
-            <text x={center[0] + .26} y={center[1] + .65} fontSize=".72" fontWeight="600">O</text>
+            <text x={center[0] + .26} y={center[1] + .65} fontSize=".48" fontWeight="600">O</text>
           </g>}
           {slide && <g>
             <defs><marker id={arrowId} markerWidth="5" markerHeight="6" refX="4" refY="3" orient="auto">
@@ -95,8 +101,8 @@ export function IsometryBlock({ practice, showAnswer }: { practice: IsometryPrac
             </marker></defs>
             <path d={pathD([slide])} fill="none" stroke={accent} strokeWidth=".14" markerEnd={`url(#${arrowId})`} />
           </g>}
-          <Tracing paths={original} />
-          {showAnswer ? <Tracing paths={solution} correction /> : starter && <path data-isometry-starter
+          <Tracing paths={original} weight={weight} />
+          {showAnswer ? <Tracing paths={solution} correction weight={weight} /> : starter && <path data-isometry-starter
             d={pathD([[starter.start, starter.end]])} fill="none" stroke={accent} strokeWidth=".11" strokeLinecap="round" />}
         </g>
       </RasterDiagram>

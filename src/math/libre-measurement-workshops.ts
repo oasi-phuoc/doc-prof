@@ -6,7 +6,7 @@ import { areaHalfCells, buildMissingPile, cubeLayers,
 import { buildContours, contourBank, contourValues } from './geometry-contours'
 import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights,
   buildHiddenSides, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
-  elapsedTime, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, restoreBalanceWeights, squareUnits,
+  elapsedTime, HIDDEN_PERIMETERS, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, restoreBalanceWeights, squareUnits,
   type DrawingMark, type MeasurementWorkshop } from './measurement-workshop'
 import { aquariumCapacity, compareBalls, comparePyramid, cubicUnits, cylindricalTank, notchedSolid,
   steppedSolid, triangularPrism, volumeWorkshops, waterDisplacement } from './volume-workshops'
@@ -22,7 +22,7 @@ type Field =
   | { label: string; options: readonly string[] }
 type Setup = {
   fields: Field[]
-  build: (values: number[], position: number) => MeasurementWorkshop | string
+  build: (values: number[], position: number, saved: MeasurementWorkshop) => MeasurementWorkshop | string
   recover?: (saved: MeasurementWorkshop) => number[]
 }
 const field = (label: string, min = 1, max = 999, integer = true): Field => ({ label, min, max, integer })
@@ -146,11 +146,14 @@ const setups: Partial<Record<string, Setup>> = {
       return [...shapes, ...polygons(saved).map((mark, i) => Math.round((angleOf(mark) - angleOf(base[i]!) + 540) % 360 - 180))]
     },
   },
-  'mesures-perimetres-caches': {
+  [HIDDEN_PERIMETERS]: {
     fields: [length('Côté du carré orange'), length('Longueur du rectangle violet'),
       length('Largeur du rectangle violet'), length('Longueur du rectangle vert')],
-    build: ([side, a, b, c]) => c! < a! + b! ? buildHiddenSides(side!, a!, b!, c!)
-      : 'Le rectangle vert doit avoir une largeur supérieure à zéro.',
+    build: ([side, a, b, c], _position, saved) => {
+      if (c! >= a! + b!) return 'Le rectangle vert doit avoir une largeur supérieure à zéro.'
+      const cloud = saved.marks.find(mark => mark.kind === 'perimeter-cloud')
+      return buildHiddenSides(side!, a!, b!, c!, cloud?.variant)
+    },
     recover: saved => {
       const [length, width, side, green] = labels(saved, 'cm')
       return [side!, length!, width!, green!]
@@ -323,7 +326,7 @@ export function measurementWorkshopGeometryEditor(item: MathItem, type: string) 
     : control(field.label, previous[i]!, field.min, field.max, field.integer)), (next, position) => {
     const inputs = type === 'figures-familles-quadrilateres' && position < 8
       ? [...replaceChoice(next.slice(0, 8), position, previous), ...next.slice(8)] : next
-    const workshop = setup.build(inputs, position)
+    const workshop = setup.build(inputs, position, activity)
     if (typeof workshop === 'string') return workshop
     return { measurementWorkshop: workshop, answer: workshop.questions.map(({ solution }) => solution).join(' · ') }
   })

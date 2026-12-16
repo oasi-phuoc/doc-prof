@@ -1,6 +1,6 @@
 import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
 import { drawContours, FIGURE_CONTOURS } from './geometry-contours'
-import { lcm } from './column-arith'
+import { fmt, lcm } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import { CELL_MM_OPTIONS, READING_GRID_CELL_MM, READING_GRID_SIZE, formatAxesCoord } from './coord-reperage'
 import type { CoordMark, CoordQuestion, CoordScene, MathItem, PageConfig } from './types'
@@ -190,13 +190,13 @@ export function sharedPerimeter(a: number, b: number, h: number): MeasurementWor
   return {
     values: [a, b, h], width: 146, height: 56, marks: [
     rectangle(left, top, a * scale, h * scale, green), rectangle(shared, top, b * scale, h * scale, blue),
-    label((left + shared) / 2, 10, a + ' m'), label((shared + right) / 2, 10, b + ' m'),
-    label(left - 2, (top + bottom) / 2 + 1, h + ' m', 'end'),
+    label((left + shared) / 2, 10, fmt(a) + ' m'), label((shared + right) / 2, 10, fmt(b) + ' m'),
+    label(left - 2, (top + bottom) / 2 + 1, fmt(h) + ' m', 'end'),
     label((left + shared) / 2, (top + bottom) / 2 + 1, 'A'),
     label((shared + right) / 2, (top + bottom) / 2 + 1, 'B'),
   ], questions: [
-    answer('Quel est le périmètre de chaque enclos ?', 'A : ' + 2 * (a + h) + ' m · B : ' + 2 * (b + h) + ' m'),
-    answer('On enlève la séparation. Quelle longueur de clôture reste-t-il ?', '2 × (' + (a + b) + ' + ' + h + ') = ' + 2 * (a + b + h) + ' m'),
+    answer('Quel est le périmètre de chaque enclos ?', `A : ${fmt(2 * (a + h))} m · B : ${fmt(2 * (b + h))} m`),
+    answer('On enlève la séparation. Quelle longueur de clôture reste-t-il ?', `2 × (${fmt(a + b)} + ${fmt(h)}) = ${fmt(2 * (a + b + h))} m`),
     answer('Pourquoi la somme des deux périmètres est-elle plus grande ?', 'La séparation y est comptée deux fois.'),
   ] }
 }

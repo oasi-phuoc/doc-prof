@@ -4,7 +4,7 @@ import { PositionSceneSettings } from './PositionSceneSettings'
 import { positionSceneDetails } from '@/math/position-scenes'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CHOOSE_MEASUREMENT_UNIT } from '@/math/measurement-practice'
-import { CIRCULAR_GRID, OBLIQUE_GRID, gridTaskCounts, MAX_GRID_TASK_SHAPES } from '@/math/spatial-reasoning'
+import { CIRCULAR_GRID, COMPLETE_SOLID_PLAN, OBLIQUE_GRID, gridTaskCounts, MAX_GRID_TASK_SHAPES, MAX_SOLID_PLAN_PILES, SIDE_VIEW, solidPlanPileCount } from '@/math/spatial-reasoning'
 import { isReperageFormes } from '@/math/coord-reperage'
 import { geometryPractice } from '@/math/geometry-curriculum-practice'
 import { reperageExercises } from '@/math/reperage-practice'
@@ -29,7 +29,7 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
-import { COPY_GRID_EXERCISE } from '@/math/isometry'
+import { isIsometryExercise } from '@/math/isometry'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
@@ -476,6 +476,12 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     onChange={event => updateGridCounts(gridCounts.read, event.currentTarget.valueAsNumber)} />
                 </label>
               </>}
+              {activeBlock.exerciseType === COMPLETE_SOLID_PLAN && <label className="select-shell">
+                <span>Nombre de piles</span>
+                <NumberEntry className="pill-input" min={1} max={MAX_SOLID_PLAN_PILES} step={1}
+                  value={solidPlanPileCount(activeBlock.solidPlanPiles)}
+                  onChange={event => updatePage({ ...clearLibreContentFreeze(), solidPlanPiles: solidPlanPileCount(event.currentTarget.valueAsNumber) })} />
+              </label>}
               {gridTasks || countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
@@ -720,7 +726,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||
               hasFixedMathColumns ||
-              activeBlock.exerciseType === COPY_GRID_EXERCISE ||
+              isIsometryExercise(activeBlock.exerciseType) ||
               isSingleColumnPractice(activeBlock.exerciseType) ||
               (isFundamentalPractice(activeBlock.exerciseType) && activeBlock.exerciseType !== SHAPE_PRACTICE) ||
               isGrammaireDomain ||
@@ -756,6 +762,12 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               </div>
               )}
               </div>
+              {activeBlock.exerciseType === SIDE_VIEW && <SelectBox label="Perspectives"
+                value={activeBlock.solidViewDoublePerspective ? 'deux' : 'une'}
+                onChange={value => updatePage({ solidViewDoublePerspective: value === 'deux' })}>
+                <option value="une">Une perspective</option>
+                <option value="deux">Deux perspectives</option>
+              </SelectBox>}
               {activeBlock.exerciseType === CONNECT_NUMBERS && (
                 <>
                 <SelectBox label="Suite de nombres" value={activeBlock.numberDrawingMode ?? 'consecutive'}

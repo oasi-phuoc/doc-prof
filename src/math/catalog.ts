@@ -37,6 +37,7 @@ import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { TOWN_MAP } from './town-map'
 import { PARK_PERIMETER } from './park-perimeter'
+import { PERIMETER_CIRCLE, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
 import { reperageExercises, reperagePracticeTypes } from './reperage-practice'
 import { geometryPractice, QUADRANT_DEFAULT_POINTS, QUADRANT_INSTRUCTION, QUADRANT_MAX_POINTS } from './geometry-curriculum-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, LEGACY_COMPARISON_HUNDREDS_BOUNDS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
@@ -58,6 +59,7 @@ import { SCHOOL_NAMING_COUNT } from './figures-school'
 import { SHAPE_ASSEMBLY } from './visual-shapes'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
 import { ASSEMBLE_SOLID, ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, GRID_COORDINATE_INSTRUCTION, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
+import { ARCHIVED_ASSEMBLE_SOLID_THEORY, ARCHIVED_HIDDEN_CUBES_THEORY, ARCHIVED_SOLID_TOP_THEORY, ARCHIVED_THREE_SOLID_VIEWS_THEORY } from './theory-lessons'
 import {
   ADDITION_CARRY_TYPE,
   MEASUREMENT_RULER,
@@ -290,7 +292,33 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 
 const retiredRootExercises = new Set([ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED])
 
+const archivedMeasurementWorkshopIds = new Set([geometryPractice.piles, 'mesures-perimetres-segments'])
+
 const archivedMathPractices = [
+  t('perimetres-carre', 'perimetres', 'Carré', 'Périmètre d’un carré.', 'Calculez le périmètre.', 'geo', { figure: 'square', preferredColumns: 2 }),
+  t('perimetres-rectangle', 'perimetres', 'Rectangle', 'Périmètre d’un rectangle.', 'Calculez le périmètre.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
+  t('perimetres-triangle', 'perimetres', 'Triangle', 'Périmètre d’un triangle (tous types).', 'Calculez le périmètre.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
+  t('perimetres-parallelogramme', 'perimetres', 'Parallélogramme', 'Périmètre d’un parallélogramme.', 'Calculez le périmètre.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
+  t('perimetres-losange', 'perimetres', 'Losange', 'Périmètre d’un losange.', 'Calculez le périmètre.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
+  t('perimetres-trapeze', 'perimetres', 'Trapèze', 'Périmètre d’un trapèze.', 'Calculez le périmètre.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
+  t('perimetres-quadrilatere', 'perimetres', 'Quadrilatère', 'Périmètre des quadrilatères (sauf le cercle). Hasard ou choix des formes.', 'Calculez le périmètre.', 'geo', { preferredColumns: 2 }),
+  t('perimetres-carre-manquant', 'perimetres', 'Côté du carré', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'square', preferredColumns: 2 }),
+  t('perimetres-rectangle-manquant', 'perimetres', 'Largeur du rectangle', 'Retrouver une dimension à partir du périmètre.', 'Calculez la largeur.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
+  t('perimetres-triangle-manquant', 'perimetres', 'Côté du triangle', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
+  t('perimetres-parallelogramme-manquant', 'perimetres', 'Côté du parallélogramme', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
+  t('perimetres-losange-manquant', 'perimetres', 'Côté du losange', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
+  t('perimetres-trapeze-manquant', 'perimetres', 'Côté du trapèze', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
+  t('perimetres-quadrilatere-manquant', 'perimetres', 'Côté de quadrilatère', 'Retrouver un côté d’un quadrilatère à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { preferredColumns: 2 }),
+  t('perimetres-cercle-manquant', 'perimetres', 'Rayon du cercle', 'Retrouver le rayon à partir du périmètre.', 'Calculez le rayon. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
+  t(
+    'perimetres-melange',
+    'perimetres',
+    'Tout mélanger',
+    'Toutes les formes, au hasard : périmètre ou côté manquant.',
+    'Calculez le périmètre ou la mesure demandée.',
+    'geo',
+    { preferredColumns: 2 },
+  ),
   ...rootPracticeTypes.filter(({ id }) => retiredRootExercises.has(id)),
   ...equationWorksheetTypes.filter(({ id }) => id === EQUATION_GRAPHS),
   theoryType(ARCHIVED_EQUATION_ADDITION_THEORY, 'equations', mathTheoryUnitForType(ARCHIVED_EQUATION_ADDITION_THEORY)!.label),
@@ -402,6 +430,13 @@ const archivedMathPractices = [
   t(TRANSLATION_PRACTICE_TYPE, 'transformations', 'Translation', 'Déplacer les sommets d’un triangle sur un quadrillage.', 'Faites glisser le triangle.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...CFR_GUIDED_TYPES.map((type) => ({ ...type, label: type.label.replace(/, pas à pas$/u, '') })),
   ...reperagePracticeTypes.filter(({ id }) => id === reperageExercises.alignment),
+  ...measurementWorkshopTypes.filter(({ id }) => archivedMeasurementWorkshopIds.has(id)),
+  ...[ARCHIVED_SOLID_TOP_THEORY, ARCHIVED_THREE_SOLID_VIEWS_THEORY, ARCHIVED_ASSEMBLE_SOLID_THEORY, ARCHIVED_HIDDEN_CUBES_THEORY]
+    .map(id => theoryType(id, 'vues-solides', mathTheoryUnitForType(id)!.label)),
+  t('figures-plan-piles', 'vues-solides', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
+  t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
+  t(ASSEMBLE_SOLID_PLAN, 'vues-solides', 'Dessiner un solide à partir de son plan', 'Construire les piles en lisant leurs hauteurs.', 'Lisez la hauteur de chaque pile sur le plan. Dessinez les piles sur le quadrillage. Suivez les couleurs du plan.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
+  t(COMPARE_SOLID_PLANS, 'vues-solides', 'Comparer les vues de deux solides', 'Déduire les vues à partir des hauteurs et comparer le nombre de cubes.', 'Lisez les deux plans. Pour chaque direction, écrivez « même vue » ou « vue différente ». Comptez les cubes de chaque solide.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
 ]
 
 export function isArchivedMathPractice(typeId: string) {
@@ -830,7 +865,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...measurementSkills.filter(({ id }) => id !== READ_MASS_SCALE && id !== READ_CAPACITY_SCALE),
   ...worksheetPracticeTypes.filter(({ id }) => id !== ESTIMATE_QUOTIENTS_ON_TRACK && !archivedWorksheetPracticeIds.has(id)),
   closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),
-  ...measurementWorkshopTypes,
+  ...measurementWorkshopTypes.filter(({ id }) => !archivedMeasurementWorkshopIds.has(id)),
   ...chartExerciseTypes,
 
   t('estimation-dizaine', 'estimation', 'Arrondir à la dizaine', 'Arrondir 47 à la dizaine la plus proche.', 'Arrondissez à la dizaine la plus proche.', 'ligne',
@@ -1011,18 +1046,14 @@ export const exerciseTypes: ExerciseType[] = [
   t('fonctions-type', 'fonctions', 'Reconnaître le type de fonction', 'Identifier une fonction constante, linéaire, affine ou une parabole.', 'Observez chaque support, puis justifiez votre choix.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('figures-patrons-cube', 'figures', 'Reconnaître un patron de cube', 'Décider si six carrés peuvent être pliés en cube sans recouvrement.', 'Indiquez si chaque figure peut être pliée pour former un cube.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-tracer-droites', SHAPE_PROPERTIES_TOPIC, 'Tracer des droites à l’équerre', 'Construire une parallèle ou une perpendiculaire passant par un point donné.', 'Tracez chaque droite avec une règle et une équerre.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t('figures-vues-solide', 'vues-solides', 'Vues d’un solide en cubes', 'Associer trois dessins aux vues de face, du côté droit et du dessus.', 'Regardez le solide. Suivez les deux flèches. Écrivez une lettre pour chaque vue.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
-  t('figures-plan-piles', 'vues-solides', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
-  t(COMPLETE_SOLID_PLAN, 'vues-solides', 'Compléter le plan d’un solide', 'Noter la hauteur de chaque pile et compter tous les cubes.', 'Observez le solide. Écrivez le nombre de cubes de chaque pile dans la case correspondante.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
-  t(ASSEMBLE_SOLID_PLAN, 'vues-solides', 'Dessiner un solide à partir de son plan', 'Construire les piles en lisant leurs hauteurs.', 'Lisez la hauteur de chaque pile sur le plan. Dessinez les piles sur le quadrillage. Suivez les couleurs du plan.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
-  t(COMPARE_SOLID_PLANS, 'vues-solides', 'Comparer les vues de deux solides', 'Déduire les vues à partir des hauteurs et comparer le nombre de cubes.', 'Lisez les deux plans. Pour chaque direction, écrivez « même vue » ou « vue différente ». Comptez les cubes de chaque solide.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
-  t('figures-solide-depuis-vues', 'vues-solides', 'Retrouver le solide à partir des vues', 'Identifier un solide parmi trois modèles grâce à ses vues.', 'Comparez la place et la couleur des cubes. Cochez le solide qui correspond aux vues.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
+  t('figures-vues-solide', 'vues-solides', 'Associer les trois vues', 'Associer trois dessins aux vues de face, du côté droit et du dessus.', 'Regardez le solide. Suivez les deux flèches. Écrivez une lettre pour chaque vue.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
+  t(COMPLETE_SOLID_PLAN, 'vues-solides', 'Plan d’un solide', 'Compléter le plan à partir du solide ou dessiner le solide à partir du plan.', 'Observez le solide. Écrivez le nombre de cubes de chaque pile dans la case correspondante.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t('figures-solide-depuis-vues', 'vues-solides', 'Retrouver le solide', 'Identifier un solide parmi trois modèles grâce à ses vues.', 'Comparez la place et la couleur des cubes. Cochez le solide qui correspond aux vues.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t('figures-points-de-vue', 'figures', 'Associer une image à un point de vue', 'Reconnaître ce qu’on voit en regardant un lieu depuis différents côtés.', 'Sur le plan, les flèches indiquent dans quel sens on regarde.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t(SIDE_VIEW, 'vues-solides', 'Choisir la vue de côté', 'Comparer quatre vues d’un plateau de cubes colorés.', 'Placez-vous au départ de la flèche. Regardez dans son sens. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
-  t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
+  t(SIDE_VIEW, 'vues-solides', 'Choisir la vue', 'Comparer les vues de côté ou de dessus d’un plateau de cubes colorés.', 'Placez-vous au départ de la flèche. Regardez dans son sens. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues d’un solide', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
-  t(ASSEMBLE_SOLID, 'vues-solides', 'Dessiner un solide à partir des trois vues', 'Construire un assemblage de cubes sur un quadrillage isométrique.', 'Lisez les trois vues. Dessinez les piles sur le quadrillage. Chaque pile a une seule couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
+  t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
+  t(ASSEMBLE_SOLID, 'vues-solides', 'Dessiner le solide d’après ses vues', 'Construire un assemblage de cubes sur un quadrillage isométrique.', 'Lisez les trois vues. Dessinez les piles sur le quadrillage. Chaque pile a une seule couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une figure en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
@@ -1059,34 +1090,12 @@ export const exerciseTypes: ExerciseType[] = [
   t('conversions-vitesse', 'conversions', 'Convertir une vitesse', 'Passer des mètres par seconde aux kilomètres par heure et inversement.', 'Convertissez les vitesses. Si nécessaire, arrondissez au millième.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('conversions-problemes', 'conversions', 'Résoudre des problèmes de conversion', 'Convertir les unités avant ou après un calcul dans une situation concrète.', 'Écrivez le calcul et la réponse dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 3, supportsNumberRange: false }),
 
-  t('perimetres-carre', 'perimetres', 'Carré', 'Périmètre d’un carré.', 'Calculez le périmètre.', 'geo', { figure: 'square', preferredColumns: 2 }),
-  t('perimetres-rectangle', 'perimetres', 'Rectangle', 'Périmètre d’un rectangle.', 'Calculez le périmètre.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
-  t('perimetres-triangle', 'perimetres', 'Triangle', 'Périmètre d’un triangle (tous types).', 'Calculez le périmètre.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
-  t('perimetres-parallelogramme', 'perimetres', 'Parallélogramme', 'Périmètre d’un parallélogramme.', 'Calculez le périmètre.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
-  t('perimetres-losange', 'perimetres', 'Losange', 'Périmètre d’un losange.', 'Calculez le périmètre.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
-  t('perimetres-trapeze', 'perimetres', 'Trapèze', 'Périmètre d’un trapèze.', 'Calculez le périmètre.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
-  t('perimetres-quadrilatere', 'perimetres', 'Quadrilatère', 'Périmètre des quadrilatères (sauf le cercle). Hasard ou choix des formes.', 'Calculez le périmètre.', 'geo', { preferredColumns: 2 }),
-  t('perimetres-cercle', 'perimetres', 'Cercle', 'Périmètre = 2πr. Prenez π = 3,14.', 'Calculez le périmètre. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
+  t(PERIMETER_FIGURES, 'perimetres', 'Périmètre des figures', 'Calculez le périmètre de la forme choisie ou d’un mélange de figures.', 'Calculez le périmètre de chaque figure.', 'geo', { preferredColumns: 2 }),
+  t(PERIMETER_CIRCLE, 'perimetres', 'Cercle', 'Périmètre = 2πr. Prenez π = 3,14.', 'Calculez le périmètre. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
   t(PARK_PERIMETER, 'perimetres', 'Calculer les périmètres dans le parc', 'Calculez des longueurs de contour sur le plan d’un parc.',
     'Observez le contour indiqué sur le plan. Utilisez les mesures données et écrivez vos calculs.', 'geo',
     { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t('perimetres-carre-manquant', 'perimetres', 'Côté du carré', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'square', preferredColumns: 2 }),
-  t('perimetres-rectangle-manquant', 'perimetres', 'Largeur du rectangle', 'Retrouver une dimension à partir du périmètre.', 'Calculez la largeur.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
-  t('perimetres-triangle-manquant', 'perimetres', 'Côté du triangle', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
-  t('perimetres-parallelogramme-manquant', 'perimetres', 'Côté du parallélogramme', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
-  t('perimetres-losange-manquant', 'perimetres', 'Côté du losange', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
-  t('perimetres-trapeze-manquant', 'perimetres', 'Côté du trapèze', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
-  t('perimetres-quadrilatere-manquant', 'perimetres', 'Côté de quadrilatère', 'Retrouver un côté d’un quadrilatère à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { preferredColumns: 2 }),
-  t('perimetres-cercle-manquant', 'perimetres', 'Rayon du cercle', 'Retrouver le rayon à partir du périmètre.', 'Calculez le rayon. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
-  t(
-    'perimetres-melange',
-    'perimetres',
-    'Tout mélanger',
-    'Toutes les formes, au hasard : périmètre ou côté manquant.',
-    'Calculez le périmètre ou la mesure demandée.',
-    'geo',
-    { preferredColumns: 2 },
-  ),
+  t(PERIMETER_MISSING, 'perimetres', 'Côté manquant', 'Retrouvez la longueur d’un côté à partir du périmètre.', 'Calculez la longueur de chaque côté demandé.', 'geo', { preferredColumns: 2 }),
   t(
     'perimetres-composees',
     'perimetres',

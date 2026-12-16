@@ -82,13 +82,12 @@ import { usePageNavigation } from '@/components/generator/usePageNavigation'
 import { readingSeries } from '@/components/generator/reading-series'
 import {
   DEFAULT_INSTITUTIONAL,
+  currentSheetDate,
   type InstitutionalHeader,
 } from '@/components/math/PrintDocumentChrome'
 import { defaultPage, exerciseTypeById, topicsForDomain } from '@/math/catalog'
 import { isAdditionActivity } from '@/fiches/full-access'
 import { joinCalliLines } from '@/calligraphie/defaults'
-import { phraseSelection } from '@/francais/phrase-options'
-import { isPhraseThemeId } from '@/francais/phrase-themes'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
 import { createFiche, updateFiche } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
@@ -114,7 +113,6 @@ import type {
   ExerciseBlock,
   PageConfig,
   WorksheetPage,
-  PhraseVerbGroup,
   PreviewMode,
 } from '@/math/types'
 
@@ -143,13 +141,12 @@ export function GeneratorPage({
   const [blockIndex, setBlockIndex] = useState(() => openedFiche?.activity?.blockIndex ?? 0)
   const [editableHalf, setEditableHalf] = useState<'left' | 'right'>('left')
   const [mode, setMode] = useState<PreviewMode>('student')
-  const [institutional, setInstitutional] = useState<InstitutionalHeader>(() =>
-    openedFiche
-      ? { ...DEFAULT_INSTITUTIONAL, ...openedFiche.recipe.institutional }
-      : initialSeries
-        ? { ...DEFAULT_INSTITUTIONAL, course: 'Français', documentTitle: initialSeries.title }
-        : DEFAULT_INSTITUTIONAL,
-  )
+  const [institutional, setInstitutional] = useState<InstitutionalHeader>(() => {
+    const defaults = { ...DEFAULT_INSTITUTIONAL, sheetDate: currentSheetDate() }
+    if (openedFiche) return { ...defaults, ...openedFiche.recipe.institutional }
+    if (initialSeries) return { ...defaults, course: 'Français', documentTitle: initialSeries.title }
+    return defaults
+  })
   const [evalMode, setEvalMode] = useState(() => openedFiche?.recipe.evalMode ?? (initialDomain === LOGISTIQUE_EVALUATION_DOMAIN))
   const mathAssessment = useMemo(() => mathAssessmentFormat(pages, evalMode), [pages, evalMode])
   const fixedMathAssessment = mathAssessment?.custom === false
@@ -549,6 +546,7 @@ export function GeneratorPage({
 
 
   const {
+    applyPhraseSettings,
     applyMathValues,
     updatePage,
     toggleDraftGrid,
@@ -733,34 +731,6 @@ export function GeneratorPage({
     isTcf: ctx.isTcf,
     isGrammaireExercise: ctx.isGrammaireExercise,
   })
-
-  function setVerbGroup(next: PhraseVerbGroup) {
-    const current = activeBlock.verbGroup ?? 'er'
-    if (current === next) return
-    if (activeProfile === 'syntaxe-gattegno' && activeBlock.libreItems?.length) {
-      updatePage({ verbGroup: next })
-      return
-    }
-    if (next === 'libre') {
-      const block = activeSheet?.blocks[safeBlockIndex]
-      updatePage({
-        verbGroup: 'libre',
-        phraseItems: block?.items,
-        phraseInstruction: block?.instruction,
-      })
-      return
-    }
-    const cap = isPhraseThemeId(activeBlock.topic)
-      ? phraseSelection(activeBlock.topic, next, activeBlock.phraseCategories).frames.length
-      : activeBlock.count
-    updatePage({
-      verbGroup: next,
-      count: Math.max(1, Math.min(activeBlock.count, cap)),
-      phraseItems: undefined,
-      phraseInstruction: undefined,
-      contentSeed: randomSeed(),
-    })
-  }
 
   function setCalliFieldAt(index: number, value: string) {
     const next = [...ctx.calliFields]
@@ -993,7 +963,7 @@ export function GeneratorPage({
     changeGramSubtheme,
     isAlphabetisation: ctx.isAlphabetisation,
     libreMode: true,
-    setVerbGroup,
+    applyPhraseSettings,
     updatePage,
     applyMathValues,
     typeChoices,
@@ -1333,8 +1303,8 @@ export function GeneratorPage({
                 logic={activeProfile === 'logique-visuelle' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 phraseOrder={activeProfile === 'mots-dans-l-ordre' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 alphaQuestions={activeProfile === 'questions-alphabetisation' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
-                gattegnoContent={activeProfile === 'syntaxe-gattegno' || activeProfile === 'tableau-gattegno'
-                  ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
+                gattegnoContent={activeProfile === 'phrase' || activeProfile === 'syntaxe-gattegno' || activeProfile === 'tableau-gattegno'
+                  ? blockItemsForConfig(selectedWorksheets, pageIndex, safeBlockIndex) : null}
                 syllableContent={activeProfile === 'syllabes-audio' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 listenContent={activeProfile === 'ecoute-de-mots' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 syllableMatchContent={activeProfile === 'syllabes-a-relier' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}

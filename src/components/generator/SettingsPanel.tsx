@@ -2,6 +2,7 @@ import { MathValuesSettings, type ApplyMathValues } from './FreeNumberControls'
 import { worksheetValueKind } from '@/math/worksheet-values'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { PhraseSettings } from './PhraseSettings'
+import type { ApplyPhraseSettings } from './phrase-settings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
 import { ActivityQuestionsContext } from './ActivityQuestions'
@@ -44,7 +45,6 @@ import type {
   ExerciseBlock,
   Figure,
   PageConfig,
-  PhraseVerbGroup,
   PreviewMode,
   WorksheetPage,
 } from '@/math/types'
@@ -120,7 +120,7 @@ export type SettingsPanelProps = {
   isPhraseDomain: boolean
   isPhraseChart: boolean
   libreMode: boolean
-  setVerbGroup: (next: PhraseVerbGroup) => void
+  applyPhraseSettings: ApplyPhraseSettings
   updatePage: (patch: Partial<ExerciseBlock>) => void
   applyMathValues: ApplyMathValues
   typeChoices: Array<{ id: string; label: string }>
@@ -484,9 +484,8 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
           vocabSelectedIds={p.vocabSelectedIds}
           vocabCustomWords={p.vocabCustomWords}
         />
-        <PhraseSettings activeBlock={p.activeBlock} updatePage={p.updatePage} isPhraseDomain={p.isPhraseDomain}
-          isPhraseChart={p.isPhraseChart} isSoutienFr={p.isSoutienFr} isGrammaireDomain={p.isGrammaireDomain}
-          setVerbGroup={p.setVerbGroup} />
+        <PhraseSettings key={`${p.activeAsPage.domain}:${p.pageIndex}:${p.safeBlockIndex}:${p.activeBlock.exerciseType}`}
+          domain={p.activeAsPage.domain} activeBlock={p.activeBlock} onApply={p.applyPhraseSettings} />
         <CoordLibreSettings
           liveCoordQuestions={p.liveCoordQuestions}
           activeBlock={p.activeBlock}

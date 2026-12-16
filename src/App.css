@@ -1898,6 +1898,17 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;width:100%;
   font-size:calc(13px * var(--app-font-scale, 1));line-height:1.45
 }
+.coord-block[data-symmetry-points] .coord-grid.scene-axes{
+  max-height:142mm;object-fit:contain
+}
+.coord-block[data-symmetry-points]:has(.coord-transform-col li:nth-child(6)) .coord-grid.scene-axes{
+  max-height:125mm
+}
+.coord-block[data-symmetry-points]:has(.coord-transform-col li:nth-child(6)) .coord-transform-col ul{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px
+}
+.a5-half .exercise-block[data-exercise-type^="transformations-"] .coord-block .coord-grid.scene-axes{max-height:98mm}
+.a5-half .exercise-block[data-exercise-type^="transformations-"] .coord-block[data-symmetry-points] .coord-grid.scene-axes{max-height:76mm}
 .coord-transform-col{min-width:0}
 .coord-transform-col>b{
   display:block;margin:0 0 6px;font-size:calc(12px * var(--app-font-scale, 1));font-weight:800;letter-spacing:-.01em;color:var(--ink)
@@ -2332,6 +2343,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .doc-student-block{display:flex;gap:16px;align-items:stretch;margin-top:14px;padding:8px 0}
 .doc-student-fields{flex:1;display:grid;grid-template-rows:repeat(3,1fr);gap:8px}
 .doc-student-row{display:flex;align-items:flex-end;margin:0;font-size:calc(14px * var(--app-font-scale, 1));font-weight:600}
+.doc-student-row time{white-space:nowrap}
 .doc-student-label{width:4.2em;flex-shrink:0}
 .doc-student-colon{padding-right:6px}
 .doc-student-line{flex:1;border-bottom:1.5px solid #111;min-height:1em}
@@ -3838,8 +3850,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .coord-questions-libre{margin:0}
 .phrase-libre-tokens,.phrase-libre-pastilles{display:flex;flex-direction:column;gap:8px}
 .phrase-libre-token{
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(7em,0.9fr) auto;gap:6px;align-items:center
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) auto;gap:6px;align-items:center
 }
+.activity-options-panel .phrase-libre-token{grid-template-columns:repeat(2,minmax(0,1fr))}
+.activity-options-panel .phrase-libre-token>.phrase-libre-actions{grid-column:1 / -1;justify-self:end}
 .phrase-libre-pastille-row{
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center
 }
@@ -6067,6 +6081,7 @@ textarea.pill-input,
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px
 }
 .phrase-settings-fields{margin-top:8px}
+.phrase-settings .worksheet-draw-actions{margin-top:12px}
 .phrase-settings-fields .mode-toggle-block{min-width:0;padding-top:0;gap:6px}
 .side-tool-panel.is-libre .phrase-settings-fields .mode-toggle-block>.mode-toggle{align-self:stretch;width:100%}
 .side-tool-panel.is-libre .phrase-settings-fields .mode-toggle-block>.mode-toggle>button{min-height:36px;padding-inline:4px}
@@ -7898,7 +7913,7 @@ textarea.pill-input,
 }
 .has-compact-math-header .doc-student-block { gap: 6px; margin-top: 5px; padding: 0; }
 .has-compact-math-header .doc-student-fields {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(min-content, 1fr);
   grid-template-rows: auto;
   gap: 6px;
   align-items: end;

@@ -10,9 +10,12 @@
   max-height: none;
 }
 .spatial-camera-support { text-align: center; }
-.spatial-camera-plan { width: min(100%, 78mm); }
+.spatial-camera-plan { width: min(100%, 98mm); max-height: 65mm; object-fit: contain; }
+.spatial-camera-example { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: center; gap: 2mm; text-align: center; }
+.spatial-camera-example figure { margin: 0; }
+.spatial-camera-example .spatial-camera-plan { max-height: 42mm; }
+.spatial-camera-example .spatial-flat-view { width: min(100%, 37mm); }
 .spatial-view-options, .spatial-camera-options, .spatial-three-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5mm; align-items: end; }
-.spatial-camera-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .spatial-view-options figure, .spatial-camera-options figure, .spatial-three-options figure { display: grid; justify-items: center; text-align: center; gap: 1mm; }
 .spatial-view-options :is(svg, img) { width: min(100%, 36mm); }
 .spatial-camera-options :is(svg, img) { width: min(100%, 49mm); max-height: 26mm; object-fit: contain; }
@@ -79,8 +82,8 @@
 .a5-half .spatial-answer-note { font-size: 11pt; line-height: 1.25; }
 .a5-half .spatial-reasoning:not(.spatial-coordinate-grid) > .spatial-grid-figure { max-height: 62mm; }
 .a5-half .spatial-grid-questions li + li { margin-top: 1.5mm; }
-.a5-half .spatial-camera-plan { width: min(100%, 59mm); }
-.a5-half .spatial-camera-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.a5-half .spatial-camera-plan { width: min(100%, 59mm); max-height: 45mm; }
+.a5-half .spatial-camera-example .spatial-camera-plan { max-height: 32mm; }
 .a5-half .spatial-camera-options :is(svg, img) { max-height: 25mm; }
 .a5-half .spatial-camera-options figcaption { font-size: 10pt; }
 .a5-half .spatial-camera-options .spatial-short-answer { min-width: 7mm; }
@@ -106,12 +109,30 @@
 .a5-half .spatial-assembly-example ol { font-size: 9pt; }
 .a5-half .spatial-assembly-example .spatial-isometric-grid { max-height: 28mm; }
 .a5-half [data-exercise-type="math-theorie-vues-solides"] .math-theory-lesson figure img { max-height: 29mm; }
-.spatial-match-view { gap: 1.2mm; }
-.spatial-match-view > .spatial-cube-scene { width: min(100%, 84mm); max-height: 40mm; object-fit: contain; }
+.spatial-reasoning.spatial-match-view {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 1mm 3mm;
+  border: .25mm solid #d5dde5;
+  border-radius: 2mm;
+  padding: 2mm;
+}
+.spatial-match-models { display: grid; gap: 1mm; align-items: center; }
+.spatial-match-models.has-two-perspectives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spatial-match-models .spatial-cube-scene { max-height: 28mm; object-fit: contain; }
+.spatial-match-view .spatial-view-options { gap: 1mm; }
+.spatial-match-view .spatial-view-options :is(svg, img) { max-height: 22mm; object-fit: contain; }
+.spatial-match-view .spatial-answer-note { grid-column: 1 / -1; font-size: .84em; line-height: 1.2; }
 .exercise-block:has(.spatial-match-view) .exercise-heading { margin-block-end: 2mm; }
 .exercise-block:has(.spatial-match-view) .exercise-item { padding-block-start: 0; }
-.a5-half .spatial-match-view > .spatial-cube-scene { max-height: 33mm; }
-.a5-half .spatial-match-view .spatial-view-options img { max-height: 21mm; object-fit: contain; }
+.a5-half .spatial-match-models .spatial-cube-scene { max-height: 25mm; }
+.a5-half .spatial-match-view .spatial-view-options :is(svg, img) { max-height: 18mm; }
+.spatial-plan-drawing { justify-items: center; text-align: center; }
+.spatial-plan-drawing figcaption { font-weight: 700; margin-block-end: 1mm; }
+.spatial-plan-drawing .spatial-flat-view { width: min(100%, 38mm); }
+.spatial-plan-drawing .spatial-isometric-grid { max-height: 95mm; }
+.a5-half .spatial-plan-drawing .spatial-flat-view { width: min(100%, 29mm); }
+.a5-half .spatial-plan-drawing .spatial-isometric-grid { max-height: 58mm; }
 .spatial-solid-plans {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,4 +1,5 @@
 import { pickInRange, type NumberRange } from './difficulty'
+import { PERIMETER_DEFAULT_RANGE } from './mesures'
 import { int, pick, type Rng } from './rng'
 import type { CompositeLabel, CompositeRight, CompositeScene, CompositeTick, Difficulty, MathItem } from './types'
 
@@ -21,7 +22,10 @@ let activeRange: NumberRange | undefined
 
 function nLen(rng: Rng, difficulty: Difficulty, min: number, max: number): number {
   if (activeRange) {
-    const n = pickInRange(rng, activeRange)
+    const range = activeRange === PERIMETER_DEFAULT_RANGE
+      ? { ...activeRange, min: Math.min(min, activeRange.max), max: Math.min(max, activeRange.max) }
+      : activeRange
+    const n = pickInRange(rng, range)
     return n > 0 ? n : activeRange.decimals ? 0.1 : 1
   }
   if (difficulty === 'avance' && rng() < 0.35) {
@@ -902,7 +906,8 @@ const MAKERS: Array<(rng: Rng, difficulty: Difficulty) => Draft> = [
 export function generatePerimetreCompose(rng: Rng, difficulty: Difficulty, range?: NumberRange): MathItem {
   activeRange = range
   try {
-    return itemOf(pick(rng, MAKERS)(rng, difficulty))
+    const draft = pick(rng, MAKERS)(rng, difficulty)
+    return { ...itemOf(draft), prompt: draft.hasX ? 'Calculez x.' : undefined }
   } finally {
     activeRange = undefined
   }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { readAccessAccount } from '@/access'
 import { Header } from '@/components/generator/Header'
 import { FichesApiError, request } from '@/fiches/api'
 import { canManageResults } from './access'
@@ -169,7 +170,9 @@ export function ResultsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: ()
       afterBrand={<a className="button small topbar-play" href="/generateur">Générateur</a>} />
     {canManageResults() ? <ResultsWorkspace /> : <main className="access-main"><section className="access-card">
       <h1>Résultats TCF et TCM</h1>
-      <p>Connectez-vous avec votre compte enseignant ou administrateur.</p>
+      <p>{readAccessAccount() === 'full'
+        ? 'Connectez-vous avec votre compte Full personnel pour ouvrir le dossier partagé avec Admin.'
+        : 'Connectez-vous avec votre compte enseignant ou administrateur.'}</p>
       <a className="button" href="/acces?reconnexion=login&amp;retour=resultats">Se connecter</a>
     </section></main>}
   </>

@@ -4,6 +4,7 @@ import {
   CLASS_NUMBERS,
   COURSES,
   DEFAULT_INSTITUTIONAL_LOGO,
+  currentSheetDate,
   type InstitutionalHeader,
 } from '@/components/math/PrintDocumentChrome'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -39,6 +40,17 @@ export function FooterFields({
             const sheetNumber = event.currentTarget.value
             if (/^\d*$/.test(sheetNumber)) setInstitutional({ ...institutional, sheetNumber })
           }}
+        />
+      </label>
+      <label>
+        Date de la fiche
+        <input
+          className="pill-input"
+          type="date"
+          value={institutional.sheetDate ?? currentSheetDate()}
+          onChange={(event) =>
+            setInstitutional({ ...institutional, sheetDate: event.currentTarget.value })
+          }
         />
       </label>
       <label>

@@ -9,6 +9,7 @@ import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { TOWN_MAP } from './town-map'
 import { townReliefIllustration } from './town-map-relief'
 import { PARK_PERIMETER } from './park-perimeter'
+import { PERIMETER_CIRCLE, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
 import { reperageExercises } from './reperage-practice'
 import { BASE_TEN_EXCHANGES, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
@@ -22,7 +23,7 @@ import { BALANCE_WEIGHTS, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, SPLIT_PROD
 import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './measurement-pictures'
 import { CHOOSE_MEASUREMENT_UNIT, READ_DURATION_SCALE } from './measurement-practice'
 import { MEASUREMENT_RULER } from './guided-practice'
-import { ASSEMBLE_SOLID, ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, CHOOSE_SOLID, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
+import { ASSEMBLE_SOLID, CAMERA_VIEWS, CHOOSE_SOLID, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, SIDE_VIEW } from './spatial-reasoning'
 import { FRACTION_STRIPS } from './fraction-exercises'
 import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, DECIMAL_EQUAL_RESULTS, DECIMAL_PLACE_VALUE, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
@@ -342,20 +343,13 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Pour passer à l’heure suivante, comptez jusqu’à 60 min.', 'Je peux couper le trajet à une heure entière, puis additionner les deux durées.', TIME_MEASUREMENT_TOPIC),
   ],
   'vues-solides': [
-    unit('cote', ['vues-solides-cote'], [SIDE_VIEW],
-      'Depuis un côté, une pile peut en cacher une autre.', 'Je regarde dans le sens de la flèche et je repère les cubes visibles.'),
-    unit('dessus', ['vues-solides-dessus'], [TOP_VIEW],
-      'Chaque pile occupe une seule case dans la vue de dessus.', 'Je repère les cases occupées et je garde la face en bas du plan.'),
-    unit('plan', ['vues-solides-plan-chiffre'], ['figures-plan-piles', geometryPractice.piles, COMPLETE_SOLID_PLAN, ASSEMBLE_SOLID_PLAN],
+    unit('cote', ['vues-solides-deux-vues'], [LABEL_SOLID_VIEWS, DRAW_SOLID_VIEWS, SIDE_VIEW, CHOOSE_SOLID, ASSEMBLE_SOLID],
+      '',
+      'De côté, je suis la flèche. De dessus, je repère les cases occupées et la couleur de chaque cube du haut.'),
+    unit('plan', ['vues-solides-plan-chiffre'], [COMPLETE_SOLID_PLAN],
       'Le nombre de cases occupées donne le nombre de piles.', 'J’additionne les hauteurs pour trouver le nombre total de cubes.'),
     unit('fleches', ['vues-solides-fleches'], [CAMERA_VIEWS],
       'Partez du début de la flèche et regardez vers sa pointe.', 'Depuis un coin, je peux voir deux côtés.'),
-    unit('trois-vues', ['figures-vues-cubes'], [LABEL_SOLID_VIEWS, DRAW_SOLID_VIEWS],
-      'Garde les directions indiquées sur le plateau.', 'Je dessine chaque vue séparément.'),
-    unit('assembler', ['figures-reconstruire-vues'], [CHOOSE_SOLID, ASSEMBLE_SOLID],
-      'Plusieurs solides peuvent avoir la même vue de face.', 'Je vérifie la construction avec toutes les vues données.'),
-    unit('cubes-caches', ['vues-solides-cubes-caches'], [COMPARE_SOLID_PLANS],
-      'Un cube caché compte aussi dans le total.', 'Le plan chiffré permet de vérifier chaque hauteur.'),
   ],
   conversions: [
     unit('methode', ['conversions-methode'], [],
@@ -419,18 +413,14 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Je repère l’angle droit, j’identifie la longueur cherchée et je donne la réponse avec son unité.'),
   ],
   perimetres: [
-    unit('tour', ['perimetres'], ['perimetres-triangle', 'perimetres-trapeze', 'perimetres-quadrilatere', 'mesures-perimetres-segments'],
+    unit('tour', ['perimetres'], [],
       'Compte chaque côté une seule fois.', 'J’additionne tous les côtés du contour dans la même unité.'),
-    unit('cotes-egaux', ['perimetres-cotes-egaux'], [
-      'perimetres-carre', 'perimetres-rectangle', 'perimetres-parallelogramme', 'perimetres-losange',
-    ], 'Vérifie les longueurs égales avant d’utiliser une formule plus courte.', 'Je peux multiplier quand plusieurs côtés ont la même longueur.'),
-    unit('cercle', ['perimetres-cercle-theorie'], ['perimetres-cercle', 'perimetres-cercle-manquant'],
+    unit('cotes-egaux', ['perimetres-cotes-egaux'], [PERIMETER_FIGURES],
+      'Vérifie les longueurs égales avant d’utiliser une formule plus courte.', 'Je peux multiplier quand plusieurs côtés ont la même longueur.'),
+    unit('cercle', ['perimetres-cercle-theorie'], [PERIMETER_CIRCLE],
       'Le diamètre vaut deux fois le rayon.', 'Le tour du cercle vaut π fois le diamètre.'),
-    unit('cotes-manquants', ['perimetres-cotes-manquants'], [
-      'perimetres-carre-manquant', 'perimetres-rectangle-manquant', 'perimetres-triangle-manquant',
-      'perimetres-parallelogramme-manquant', 'perimetres-losange-manquant', 'perimetres-trapeze-manquant',
-      'perimetres-quadrilatere-manquant', 'perimetres-melange', 'mesures-perimetres-caches',
-    ], 'Une même longueur peut apparaître plusieurs fois sur le contour.', 'Je pars du périmètre et je retrouve la mesure par une opération inverse.'),
+    unit('cotes-manquants', ['perimetres-cotes-manquants'], [PERIMETER_MISSING, 'mesures-perimetres-caches'],
+      'Une même longueur peut apparaître plusieurs fois sur le contour.', 'Je pars du périmètre et je retrouve la mesure par une opération inverse.'),
     unit('contours-composes', ['perimetres-figure-composee'], ['perimetres-composees'],
       'Un trait de découpage à l’intérieur ne fait pas partie du tour.', 'Je suis le bord extérieur et je retrouve les côtés non indiqués.'),
     unit('bords-communs', ['perimetres-partage'], [geometryPractice.sharedPerimeter, PARK_PERIMETER],

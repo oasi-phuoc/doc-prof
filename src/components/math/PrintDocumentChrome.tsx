@@ -14,6 +14,8 @@ export type InstitutionalHeader = {
   course: string
   documentTitle: string
   sheetNumber?: string
+  /** Date locale au format AAAA-MM-JJ. Une chaîne vide laisse la ligne à compléter. */
+  sheetDate?: string
   /** Pied de page : vide = rien ; sinon « Référence : … ». */
   reference: string
   /** Chemin, URL ou data URL du logo. Vide = emplacement sans image. */
@@ -71,7 +73,13 @@ export const COURSES = [
   'Sport',
 ]
 
-function formatPrintDate(date = new Date()): string {
+export function currentSheetDate(date = new Date()): string {
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}
+
+function formatDocumentDate(date = new Date()): string {
   return new Intl.DateTimeFormat('fr-CH', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date)
 }
 
@@ -88,6 +96,9 @@ export function InstitutionalDocumentHeader({
 }) {
   const title = config.documentTitle.trim() || fallbackTitle || ''
   const sheetNumber = typeof config.sheetNumber === 'string' && /^\d+$/.test(config.sheetNumber) ? config.sheetNumber : ''
+  const sheetDate = config.sheetDate ?? currentSheetDate()
+  const date = sheetDate ? new Date(`${sheetDate}T00:00:00`) : undefined
+  const dateLabel = date && Number.isFinite(date.getTime()) ? formatDocumentDate(date) : ''
   const numberCell = <div className={`doc-eval-cell${sheetNumber ? ' doc-sheet-number' : ''}`}>
     {sheetNumber && <strong style={{ fontSize: `${Math.min(1.5, 5 / sheetNumber.length)}em` }}>{sheetNumber}</strong>}
   </div>
@@ -127,7 +138,9 @@ export function InstitutionalDocumentHeader({
             <p key={label} className="doc-student-row">
               <span className="doc-student-label">{label}</span>
               <span className="doc-student-colon">:</span>
-              <span className="doc-student-line" />
+              {label === 'Date' && dateLabel
+                ? <time dateTime={sheetDate}>{dateLabel}</time>
+                : <span className="doc-student-line" />}
             </p>
           ))}
         </div>
@@ -181,7 +194,7 @@ export function DocumentFooter({
         {ref ? <span>Référence : {ref}</span> : null}
       </div>
       <div className="doc-footer-printed">
-        <span>Imprimé le {formatPrintDate()}</span>
+        <span>Imprimé le {formatDocumentDate()}</span>
       </div>
     </footer>
   )

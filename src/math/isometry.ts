@@ -1,4 +1,5 @@
 import figures from './isometry-figures.json'
+import { ISOMETRY_GRID_SIZE } from './coord-reperage'
 import { shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
@@ -18,22 +19,26 @@ type FigureModel = {
 }
 
 const savedFigureModels = figures as unknown as readonly FigureModel[]
-const retiredFigureIds = new Set([
-  'triangle-rectangle', 'fleche-en-zigzag', 'fleche-concave', 'navette-a-ailette',
-  'rectangle-vertical', 'losange-vertical', 'losange-horizontal', 'triangle-oblique',
-  'trapeze-rectangle', 'triangle-renverse', 'polygone-a-encoche', 'pentagone-a-pointe-laterale',
-  'frise-a-segments-inclines', 'pentagone-irregulier', 'lettre-t-sur-quadrillage',
+// La sélection du catalogue est indépendante de la taille et de la précision
+// des tracés source. Conserver les autres modèles pour les fiches enregistrées.
+const selection = new Set([
+  'voilier-devant-la-ville', 'maison-a-trois-fenetres', 'sapin-a-branches-etagees',
+  'chien-de-profil', 'montgolfiere-a-motifs', 'baleine',
+  'fusee-quadrillee', 'cerises', 'fusee-a-hublots-carres',
+  'champignons-a-damier', 'escargot-en-escaliers', 'tete-dours-sur-un-quadrillage-en-biais',
+  'oiseaux-et-montagnes', 'escalier-dans-un-carre', 'eventail-a-chevrons', 'insecte-allonge',
+  'papillon-anguleux', 'petite-voiture', 'animal-a-sabots-carres',
+  'maison-a-deux-fenetres', 'parapluie-dentele', 'araignee-a-corps-octogonal',
+  'pendentif-octogonal', 'maison-avec-cheminee', 'poisson-a-il-carre',
+  'tortue-a-carapace-octogonale', 'raquette-octogonale', 'robot-en-cases-grises',
+  'fleur-a-petales-octogonaux', 'maison-a-toit-trapezoidal', 'animal-de-profil-sur-grille-oblique',
+  'maison-au-soleil-et-palissade',
+  'deux-tours-a-losanges', 'maison-a-losange-et-frise', 'patin-a-glace',
+  'fusee-a-hublot-rond', 'bateau-a-quatre-hublots', 'tete-de-chat-geometrique',
+  'papillon-a-points-sur-les-ailes', 'vaisseau-a-hublot-octogonal',
 ])
-const modelVertices = ({ paths }: FigureModel) => paths.flatMap(({ points, holes = [] }) =>
-  [...points, ...holes.flat()])
-export const isometryFigures = savedFigureModels.filter(figure =>
-  !retiredFigureIds.has(figure.id) && figure.paths.some(({ fill }) => fill == null) &&
-  modelVertices(figure).every(point => point.every(coordinate => Number.isInteger(coordinate) && coordinate >= 0)))
+export const isometryFigures = savedFigureModels.filter(({ id }) => selection.has(id))
 const figuresById = new Map(savedFigureModels.map(figure => [figure.id, figure]))
-const copyGridSize = 14
-const copyFigures = isometryFigures.filter(figure => modelVertices(figure).every(point =>
-  point.every(coordinate => coordinate < copyGridSize)))
-const copyFigureIds = new Set(copyFigures.map(({ id }) => id))
 
 type Operation = 'copy' | 'enlarge' | 'reduce' | 'translate' | 'rotate' | 'reflect' | 'half-turn'
 export const COPY_GRID_EXERCISE = 'figures-reproduire'
@@ -57,6 +62,7 @@ export type IsometryPractice = {
   reverse?: boolean
 }
 
+const copyFigures = isometryFigures.filter(({ id }) => id !== 'insecte-allonge')
 export const isometryModelsFor = (operation: Operation) => operation === 'copy' ? copyFigures : isometryFigures
 
 const gridVariants = { grille: 'Quadrillage', amorce: 'Avec un premier trait', points: 'Quadrillage à points', repere: 'Repère gradué' }
@@ -123,112 +129,91 @@ export function isometryDrawing(practice: IsometryPractice) {
   const model = figuresById.get(practice.modelId)
   if (!model) return
   const { operation, variant, reverse } = practice
-  const uniformCopyGrid = operation === 'copy' && copyFigureIds.has(model.id)
-  const basis = squareBasis
-  const modelBasis = model.basis
-  let modelPaths = model.paths
-  if (modelBasis && !uniformCopyGrid) {
-    const [u, v] = modelBasis
-    const skew = u[0] * v[0] + u[1] * v[1]
-    if (Math.abs(skew) > .05) {
-      const lattice = { x: 0, y: 0, columns: 0, rows: 0, basis: modelBasis }
-      const projected = movePaths(modelPaths, point => projectGridPoint(lattice, point))
-      const vertices = projected.flatMap(path => path.points)
-      const left = Math.min(...vertices.map(([x]) => x))
-      const top = Math.min(...vertices.map(([, y]) => y))
-      modelPaths = movePaths(projected, offset(-left, -top))
-    }
-  }
-  const vertices = modelPaths.flatMap(path => path.points)
-  const width = Math.max(...vertices.map(([x]) => x))
-  const height = Math.max(...vertices.map(([, y]) => y))
-  const w = Math.ceil(width)
-  const h = Math.ceil(height)
-  const sourceScale = operation === 'reduce' ? 2 : 1
-  const answerScale = operation === 'enlarge' ? 2 : 1
-  const panels: GridPanel[] = []
-  let source = offset(1, 1, sourceScale)
-  let target = offset(1, 1, answerScale)
+  const size = ISOMETRY_GRID_SIZE
+  const middle = size / 2
+  const panel = (y = 0, label?: string): GridPanel =>
+    ({ x: 0, y, columns: size, rows: size, basis: squareBasis, label })
+  const pair = operation === 'copy' || operation === 'reduce' || operation === 'enlarge'
+  const panels = pair ? [panel(0, 'Modèle'), panel(size + 2.6, 'À tracer')] : [panel()]
+
+  // Reconstituer les silhouettes issues d’une grille oblique dans le plan
+  // avant de les centrer. Les contours et leurs évidements restent solidaires.
+  const lattice = { ...panel(), basis: model.basis ?? squareBasis }
+  const paths = movePaths(model.paths, point => projectGridPoint(lattice, point))
+  const vertices = paths.flatMap(({ points, holes = [] }) => [...points, ...holes.flat()])
+  const xs = vertices.map(([x]) => x)
+  const ys = vertices.map(([, y]) => y)
+  const left = Math.min(...xs), top = Math.min(...ys)
+  const width = Math.max(...xs) - left, height = Math.max(...ys) - top
+  const horizontal = operation === 'reflect' && variant === 'horizontal'
+  const quarter = operation === 'rotate'
+  // Le même facteur s’applique aux deux dimensions. Les transformations
+  // partagent une grille, avec une case libre entre les deux silhouettes.
+  const stacked = horizontal || (operation === 'translate' || operation === 'half-turn') && width > height
+  const span = stacked ? height : width
+  const across = stacked ? width : height
+  const limit = pair ? Math.max(width, height)
+    : quarter ? width + height : Math.max(2 * span, across + (operation === 'translate' ? 5 : 0))
+  const available = pair ? size : size - 1
+  const scale = limit <= available ? 1 : limit <= 2 * available ? .5 : available / limit
+  const mainScale = operation === 'enlarge' ? scale / 2 : scale
+  const answerScale = operation === 'reduce' ? scale / 2 : scale
+  // Aligner le déplacement entier sur les demi-carreaux. Arrondir les
+  // sommets séparément modifierait les angles et les longueurs.
+  const snap = (value: number) => Math.round(value * 2) / 2
+  const centered = (x: number, y: number, k: number) =>
+    offset(snap(x - width * k / 2) - left * k, snap(y - height * k / 2) - top * k, k)
+  let source = centered(middle, middle, mainScale)
+  let target = centered(middle, middle, answerScale)
   let axis: [Point, Point] | undefined
   let center: Point | undefined
   let slide: [Point, Point] | undefined
 
-  if (uniformCopyGrid) {
-    panels.push(
-      { x: 0, y: 0, columns: copyGridSize, rows: copyGridSize, basis, label: 'Modèle' },
-      { x: 0, y: copyGridSize + 2.2, columns: copyGridSize, rows: copyGridSize, basis, label: 'À tracer' },
-    )
-    source = target = offset(Math.floor((copyGridSize - w) / 2), Math.floor((copyGridSize - h) / 2))
-  } else if (operation === 'copy' || operation === 'reduce' || operation === 'enlarge') {
-    const cols = (scale: number) => Math.ceil(width * scale) + 2
-    const rows = (scale: number) => Math.ceil(height * scale) + 2
-    const tall = Math.max(rows(sourceScale), rows(answerScale))
-    const sideWidth = cols(sourceScale) + cols(answerScale) + 2
-    const stacked = operation === 'copy' || sideWidth > Math.max(34, 2.2 * tall)
-    panels.push(
-      { x: 0, y: 0, columns: cols(sourceScale), rows: rows(sourceScale), basis, label: 'Modèle' },
-      { x: stacked ? 0 : cols(sourceScale) + 1.5,
-        y: stacked ? rows(sourceScale) + 2.2 : 0,
-        columns: cols(answerScale), rows: rows(answerScale), basis, label: 'À tracer' },
-    )
-  } else {
-    const x = w + 2
-    const y = h + 2
-    let columns = 2 * x
-    let rows = 2 * y
-    if (operation === 'reflect') {
-      if (variant === 'horizontal') {
-        columns = w + 2
-        axis = [[0, y], [columns, y]]
-        target = ([px, py]) => [px + 1, 2 * y - 1 - py]
-      } else {
-        rows = h + 2
-        axis = [[x, 0], [x, rows]]
-        target = ([px, py]) => [2 * x - 1 - px, py + 1]
+  if (quarter) {
+    const w = width * scale, h = height * scale
+    const gap = Math.min(2, size - w - h)
+    const firstX = snap((size - gap - w - h) / 2) + w / 2
+    const firstY = snap(middle - h / 2) + h / 2
+    const lastX = Math.min(size - h, snap((size + gap + w - h) / 2)) + h / 2
+    const lastY = snap(middle - w / 2) + w / 2
+    const direction = reverse ? -1 : 1
+    const pivotX = (firstX + lastX - direction * (lastY - firstY)) / 2
+    const pivotY = (firstY + lastY + direction * (lastX - firstX)) / 2
+    center = [pivotX, pivotY]
+    source = centered(firstX, firstY, scale)
+    target = point => {
+      const [x, y] = source(point)
+      return [pivotX - direction * (y - pivotY), pivotY + direction * (x - pivotX)]
+    }
+  } else if (!pair) {
+    const delta = Math.min(middle, Math.ceil(span * scale) + 1)
+    const shift = operation === 'translate' ? Math.min(2, Math.floor(size - across * scale)) : 0
+    const dx = stacked ? shift : delta, dy = stacked ? delta : shift
+    source = centered(middle - dx / 2, middle - dy / 2, scale)
+    if (operation === 'translate') {
+      target = point => {
+        const [x, y] = source(point)
+        return [x + dx, y + dy]
       }
-    } else if (operation === 'translate') {
-      const dx = w + 2
-      const dy = 2
-      rows = h + dy + 4
-      slide = [[1, rows - dy - 1], [1 + dx, rows - 1]]
-      target = offset(1 + dx, 1 + dy)
+      const a = stacked ? .5 : middle - dx / 2
+      const b = stacked ? middle - dy / 2 : .5
+      slide = [[a, b], [a + dx, b + dy]]
     } else if (operation === 'half-turn') {
-      center = [x, y]
-      target = ([px, py]) => [2 * x - 1 - px, 2 * y - 1 - py]
+      center = [middle, middle]
+      target = point => {
+        const [x, y] = source(point)
+        return [size - x, size - y]
+      }
     } else {
-      center = [x, y]
-      target = reverse
-        ? ([px, py]) => [x - y + 1 + py, y + x - 1 - px]
-        : ([px, py]) => [x + y - 1 - py, y - x + 1 + px]
-      columns = reverse ? Math.max(w, h) + 4 : w + h + 4
-      rows = reverse ? h + w + 4 : Math.max(w, h) + 4
-      if (reverse && h > w) {
-        const shift = h - w
-        center = [x + shift, y]
-        source = offset(1 + shift, 1)
-        const rotate = target
-        target = point => {
-          const [rx, ry] = rotate(point)
-          return [rx + shift, ry]
-        }
-      } else if (!reverse && w > h) {
-        const shift = w - h
-        center = [x, y + shift]
-        source = offset(1, 1 + shift)
-        const rotate = target
-        target = point => {
-          const [rx, ry] = rotate(point)
-          return [rx, ry + shift]
-        }
+      axis = horizontal ? [[0, middle], [size, middle]] : [[middle, 0], [middle, size]]
+      target = point => {
+        const [x, y] = source(point)
+        return horizontal ? [x, size - y] : [size - x, y]
       }
     }
-    panels.push({ x: 0, y: 0, columns, rows, basis })
   }
-
-  const sourcePanel = panels[0]!
-  const targetPanel = panels[1] ?? sourcePanel
-  const original = movePaths(modelPaths, point => projectGridPoint(sourcePanel, source(point)))
-  const solution = movePaths(modelPaths, point => projectGridPoint(targetPanel, target(point)))
+  const original = movePaths(paths, source)
+  const solution = movePaths(paths, point => projectGridPoint(panels.at(-1)!, target(point)))
   const lines = solution.filter(path => path.stroke !== false)
   const segments = (lines.length ? lines : solution).flatMap(({ points }) =>
     points.slice(1).map((end, index) => ({ start: points[index]!, end })))

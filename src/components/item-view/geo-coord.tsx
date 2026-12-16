@@ -276,6 +276,7 @@ export function CoordBlock({
   const useCfrPlan = promptAbove && (placeList.length > 0 || readList.length > 0)
   return (
     <div
+      data-symmetry-points={columns?.right.length}
       className={`coord-block${scene ? ' has-scene' : ''}${hasLines || isConstruct ? ' has-lines' : ''}${
         (hasLines || isConstruct) && questions.length >= 7 ? ' is-dense' : ''
       }${scene ? ' is-centered' : ''}${useCfrPlan ? ' is-cfr-plan' : ''}${csc ? ' is-csc-left' : ''}${caseLayout ? ' is-case-board' : ''}`}

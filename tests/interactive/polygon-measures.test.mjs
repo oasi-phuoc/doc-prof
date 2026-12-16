@@ -8,7 +8,7 @@ try {
   const { exactDecimal, exactExpression, compareExact, scaledDecimal } = await server.ssrLoadModule('/src/interactive/domain/exact-math.ts')
   const { convertRecipe } = await server.ssrLoadModule('/src/interactive/domain/convert.ts')
   const { buildPage, buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
-  const { defaultPage, exerciseTypes } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { defaultPage, exerciseTypeById } = await server.ssrLoadModule('/src/math/catalog.ts')
   const { demoRecipe } = await server.ssrLoadModule('/src/interactive/demo.ts')
   const { prepareGame } = await server.ssrLoadModule('/src/interactive/domain/plan.ts')
   const { applyPlanOptions, DEFAULT_PLAN_OPTIONS } = await server.ssrLoadModule('/src/interactive/domain/plan-options.ts')
@@ -55,7 +55,7 @@ try {
   await test('eight polygon families across 2,400 configurations accept exact sources and report rounded or degenerate sources', () => {
     let accepted = 0, rejected = 0
     for (const type of families) for (const difficulty of ['facile','moyen','avance']) for (let seed = 1; seed <= 100; seed++) {
-      const config = { ...defaultPage('géométrie'), topic: exerciseTypes.find(entry => entry.id === type).topic, exerciseType: type, difficulty, count: 2, libreItems: undefined }
+      const config = { ...defaultPage('géométrie'), topic: exerciseTypeById[type].topic, exerciseType: type, difficulty, count: 2, libreItems: undefined }
       const recipe = { ...base, pages: [config], seed, libreMode: false }, original = structuredClone(recipe)
       const items = buildPage(config, seed).blocks.flatMap(block => block.items)
       const paper = seed === 1 ? structuredClone(buildWorksheets(recipe.pages, seed)) : undefined
@@ -165,7 +165,7 @@ try {
 
   await test('new polygon draws preserve the saved template and the printed worksheet', () => {
     for (const type of families) {
-      const page = { ...defaultPage('géométrie'), topic: exerciseTypes.find(entry => entry.id === type).topic, exerciseType: type, difficulty: 'moyen', count: 2, libreItems: undefined }
+      const page = { ...defaultPage('géométrie'), topic: exerciseTypeById[type].topic, exerciseType: type, difficulty: 'moyen', count: 2, libreItems: undefined }
       const recipe = { ...base, pages: [page], libreMode: false }, original = structuredClone(recipe)
       let source = createGameSource({recipe,name:type},'saved',type)
       const signatures = new Set()

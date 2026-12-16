@@ -60,6 +60,7 @@ const presentationOnlyFields = new Set<keyof PageConfig>([
   'inlineBlankPx', 'questionGapPx', 'columnGapPx', 'questionPaddingPx',
   'answerLineHeightPx', 'answerLineWidthPx', 'answerLineAutoWidth',
   'correctionInstruction', 'oralAnswerModes', 'problemDraftGrids', 'realMapSeparatePages',
+  'solidViewDoublePerspective',
 ])
 
 // The math generator applies these overrides to the drawn questions afterwards.

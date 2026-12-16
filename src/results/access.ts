@@ -2,7 +2,10 @@ import { readAccessAccount } from '@/access'
 import { readSessionUser } from '@/fiches/session'
 
 export function canManageResults() {
-  if (readAccessAccount() === 'admin') return true
-  const user = readSessionUser()
-  return user?.account === 'full' || user?.account === 'partial' || user?.account === 'admin'
+  const account = readSessionUser()?.account
+  return account === 'full' || account === 'partial' || account === 'admin' || readAccessAccount() === 'admin'
+}
+
+export function canOpenResults() {
+  return canManageResults() || readAccessAccount() === 'full'
 }

@@ -43,7 +43,7 @@ test('les compétences TCF regroupent les barèmes et distinguent zéro et résu
   }
 })
 
-test('les dossiers de résultats sont privés, révisés et réinitialisés séparément', async () => {
+test('Admin et Full personnel partagent un dossier révisé et les enseignants Partial gardent leur dossier privé', async () => {
   const schema = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql', '0007_exam_results.sql', '0008_logistique_online.sql']
   const database = new DatabaseSync(':memory:')
   for (const file of schema) database.exec(await readFile('api/fiches/migrations/' + file, 'utf8'))
@@ -71,8 +71,8 @@ test('les dossiers de résultats sont privés, révisés et réinitialisés sép
       }), env)
       return { status: result.status, cache: result.headers.get('cache-control'), body: await result.json() }
     }
-    async function teacher(name) {
-      const account = { email: name + '@admin.vs.ch', givenName: name, familyName: 'Test', password: 'Resultats!2026' }
+    async function teacher(name, role = 'partial') {
+      const account = { email: name + '@admin.vs.ch', givenName: name, familyName: 'Test', password: 'Resultats!2026', account: role }
       assert.equal((await request('POST', '/users', admin, account)).status, 201)
       const login = await request('POST', '/auth/login', undefined, account)
       assert.equal(login.status, 200)
@@ -80,6 +80,7 @@ test('les dossiers de résultats sont privés, révisés et réinitialisés sép
     }
     const first = await teacher('prof.a')
     const second = await teacher('prof.b')
+    const full = await teacher('prof.full', 'full')
     const path = '/exam-results'
     assert.equal((await request('GET', '/health')).body.checks.examResultsSchemaReady, true)
     const { emptyResults } = await vite.ssrLoadModule('/src/results/model.ts')
@@ -99,11 +100,28 @@ test('les dossiers de résultats sont privés, révisés et réinitialisés sép
     assert.equal(saved.body.data.marks[exam.id][candidate.id].grade, '1')
     assert.deepEqual((await request('GET', path, first)).body, { revision: 1, data: saved.body.data })
     assert.deepEqual((await request('GET', path, admin)).body, { revision: 0, data: null })
+    assert.deepEqual((await request('GET', path, full)).body, { revision: 0, data: null })
     assert.deepEqual((await request('GET', path, second)).body, { revision: 0, data: null })
+    const shared = await request('PUT', path, admin, { revision: 0, data })
+    assert.equal(shared.status, 200)
+    assert.deepEqual((await request('GET', path, full)).body, shared.body)
+    assert.deepEqual((await request('GET', path, first)).body, saved.body)
     assert.equal((await request('PUT', path, first, { revision: 0, data })).status, 409)
     const invalid = structuredClone(data)
     invalid.marks[exam.id][candidate.id].points[item.id] = 4
     assert.equal((await request('PUT', path, first, { revision: 1, data: invalid })).status, 400)
+    assert.equal((await request('PUT', path, full, { revision: 1, data: invalid })).status, 400)
+    invalid.marks[exam.id][candidate.id].confirmedOverMax = { [item.id]: 3.5 }
+    assert.equal((await request('PUT', path, full, { revision: 1, data: invalid })).status, 400)
+    invalid.marks[exam.id][candidate.id].confirmedOverMax[item.id] = 4
+    const confirmed = await request('PUT', path, full, { revision: 1, data: invalid })
+    assert.equal(confirmed.status, 200)
+    assert.deepEqual(confirmed.body.data.marks[exam.id][candidate.id], {
+      grade: '6', points: { [item.id]: 4 }, confirmedOverMax: { [item.id]: 4 },
+    })
+    assert.deepEqual((await request('GET', path, admin)).body, confirmed.body)
+    assert.equal((await request('PUT', path, admin, { revision: 1, data })).status, 409)
+    assert.equal((await request('PUT', path, env.ACCESS_FULL, { revision: 2, data })).status, 403)
     assert.equal((await request('PUT', path, second, { revision: 0, data: emptyResults('Autre année') })).status, 200)
     assert.equal((await request('DELETE', path, first, { revision: 1, year: '2027–2028' })).status, 400)
     assert.deepEqual((await request('DELETE', path, first, { revision: 1, year: '2027–2028', confirm: 'VIDER' })).body,

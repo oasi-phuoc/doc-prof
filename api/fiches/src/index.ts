@@ -511,9 +511,12 @@ export default {
 
     try {
       if (parts[0] === 'exam-results' && parts.length === 1) {
-        const owner = account === 'admin' ? 'admin' : user && ['partial', 'full'].includes(user.account) ? 'teacher:' + user.id : null
+        const sharesAdminResults = account === 'admin' || user?.account === 'full'
+        const owner = sharesAdminResults ? 'admin' : user?.account === 'partial' ? 'teacher:' + user.id : null
         const reply = (status: number, body: unknown) => privateJson(request, status, body)
-        if (!owner) return reply(403, { error: 'Connectez-vous avec votre compte enseignant pour accéder aux résultats.' })
+        if (!owner) return reply(403, { error: account === 'full'
+          ? 'Connectez-vous avec votre compte Full personnel pour ouvrir les résultats partagés.'
+          : 'Connectez-vous avec votre compte enseignant pour accéder aux résultats.' })
         try { return await examResults(request, env.DB, owner, reply) }
         catch (error) {
           const missing = error instanceof Error && /no such table.*exam_results/i.test(error.message)

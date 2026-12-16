@@ -2,6 +2,7 @@ import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } fro
 import { NumberEntry } from '../NumberEntry'
 import {
   areaChoices, areaInputs, editArea, editPerimeter, editVolume,
+  isGroupedPerimeterExercise,
   perimeterChoices, perimeterInputs, volumeChoices, volumeInputs,
   withAreaFigure, withPerimeterFigure, withVolumeFigure, type FigureMeasureValues,
 } from '@/math/mesures'
@@ -14,8 +15,9 @@ const editors = {
   volumes: { title: 'Volumes', choices: volumeChoices, inputs: volumeInputs, edit: editVolume, choose: withVolumeFigure },
 }
 
-export function FigureMeasureEditor({ type, difficulty, items, instruction, fields, writeField, onInstruction, onChange, onRegenerate, maxQuestions }: {
+export function FigureMeasureEditor({ type, variant, difficulty, items, instruction, fields, writeField, onInstruction, onChange, onRegenerate, maxQuestions }: {
   type: string
+  variant?: string
   difficulty: Difficulty
   maxQuestions?: number
   items: MathItem[]
@@ -28,7 +30,7 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
 }) {
   const family = type.startsWith('aires-') ? 'aires' : type.startsWith('volumes-') ? 'volumes' : 'perimetres'
   const { title, choices, inputs: readInputs, edit, choose: chooseFigure } = editors[family]
-  const figures = choices(type)
+  const figures = !isGroupedPerimeterExercise(type) || variant === 'mixte' ? choices(type) : []
   function update(index: number, item: MathItem) {
     onChange(items.map((current, position) => position === index ? item : current))
   }
@@ -85,7 +87,8 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
                 for (const { key: name } of inputs) {
                   const candidate = (name === key ? text : fields[`${id}:${name}`])?.trim()
                   if (candidate === undefined) continue
-                  const pattern = name.endsWith('Pi') ? /^\d{1,7}(?:[.,]\d{1,6})?$/ : /^\d{1,12}(?:[.,]\d{1,2})?$/
+                  const pattern = name.endsWith('Pi') ? /^\d{1,7}(?:[.,]\d{1,6})?$/
+                    : item.dims?.polygon ? /^\d{1,12}(?:[.,]\d{1,3})?$/ : /^\d{1,12}(?:[.,]\d{1,2})?$/
                   if (pattern.test(candidate)) values[name] = Number(candidate.replace(',', '.'))
                 }
                 const edited = values[key] === undefined ? undefined : edit(item, values)
