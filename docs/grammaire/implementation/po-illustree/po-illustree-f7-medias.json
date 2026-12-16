@@ -252,6 +252,90 @@
           "sha256": "ecf00948228484d7c71258603fccdebcd8dd6a14e98919ddb8620cc417d7f0c5"
         }
       ]
+    },
+    {
+      "id": "gram-po-f7-07",
+      "niveau": "A1",
+      "titre": "Une chaise basse pour l’enfant",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-07-01.webp",
+          "alt": "L’adulte place deux chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5310f9203bc893a026e6c84c3c04c7a1643081a3b33bfdd9e2aec5bbb222caa2"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-07-02.webp",
+          "alt": "Elle montre la chaise basse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "96f9959c3fa9efd7790c7a5a35da7b2fa7d90d63613f76a3c1d8429a8c24aeb2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-07-03.webp",
+          "alt": "L’enfant s’assied sur la chaise basse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "adfa127dc40aa863503ec2041a3eeac972b858efebfe48c28839704de8a474cd"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-07-04.webp",
+          "alt": "L’adulte prend l’autre chaise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d246702029d55738aeb0f0e8bc4a4c5169d8de17eed5aa166fe9ca9518e10b7b"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-08",
+      "niveau": "A1",
+      "titre": "Les grandes boîtes du déménagement",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-08-01.webp",
+          "alt": "Ils trient les boîtes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e29beb38db3592c2284a5cfe622949d19ce0790c9322670a7a60b02dca3b55eb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-08-02.webp",
+          "alt": "Il regroupe les grandes boîtes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c1f18a22d375780ed314af341d2dbced5892f12bba6188ab77789235ef98d8bc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-08-03.webp",
+          "alt": "Elle empile les petites boîtes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5de86779d50a9be6c229e30c9620d905d0508049468cab10c6e27c3537302131"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-08-04.webp",
+          "alt": "Ils chargent les grandes boîtes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c112fd54b969dbbcce87152304cbb4e5089b61fe809e63f9e8874f88ef0277f2"
+        }
+      ]
     }
   ]
 }
