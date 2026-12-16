@@ -13410,6 +13410,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f2-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Emprunter un petit chariot\nUne femme veut déplacer deux cartons dans une réserve.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Expliquez ce que vous voulez faire et demandez si vous pouvez prendre le chariot.",
+      "answers": [
+        "Elle apporte deux cartons et remarque le petit chariot. Elle demande à la responsable si elle peut l’utiliser. La responsable accepte. Elle charge ses cartons.",
+        "— Je voudrais déplacer ces cartons. Est-ce que je peux emprunter le chariot ?\n— Oui, bien sûr.\n— Merci, je vous le rapporte ensuite."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 41,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7ab340842896152f46b6b297ee0567d4699951bfdd0febc9e8d8313aebaee1f3.webp",
+          "sha256": "7ab340842896152f46b6b297ee0567d4699951bfdd0febc9e8d8313aebaee1f3",
+          "alt": "Elle apporte deux cartons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/87e2183e98ec73563ccf177fc1e4330d7189c3c3a742a63e8815fe09a8f4fc26.webp",
+          "sha256": "87e2183e98ec73563ccf177fc1e4330d7189c3c3a742a63e8815fe09a8f4fc26",
+          "alt": "Elle remarque le chariot.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6d7eed9ef7ece2fc75166e0e7952344c9a89a5dcbc2e186f241839453e77c220.webp",
+          "sha256": "6d7eed9ef7ece2fc75166e0e7952344c9a89a5dcbc2e186f241839453e77c220",
+          "alt": "Elle demande la permission de prendre le chariot.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e6925c30d926712aa8c2c4941676054ab718b299109ef784d74544f20f27ff4f.webp",
+          "sha256": "e6925c30d926712aa8c2c4941676054ab718b299109ef784d74544f20f27ff4f",
+          "alt": "Elle pose les cartons sur le chariot.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f2-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Aider à installer des chaises\nDeux bénévoles préparent une salle de réunion.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Proposez votre aide avec « Je peux vous aider ? » et confirmez ce que vous faites.",
+      "answers": [
+        "Ils entrent dans la salle. Elle montre les chaises à installer. Il propose de l’aider. Ils mettent les chaises en rangées.",
+        "— Je peux vous aider ?\n— Oui, merci. Il faut installer les chaises.\n— D’accord, je m’occupe de cette rangée."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 42,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b2422ccf2ab0ba432627145b7901aa640a7f9cfb784429a512d7fa2b33c8678f.webp",
+          "sha256": "b2422ccf2ab0ba432627145b7901aa640a7f9cfb784429a512d7fa2b33c8678f",
+          "alt": "Ils arrivent dans la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3d5b7ddb74c776d5030c7b2a35939e8a3ed87bd875922fdeedf295fd30999c7a.webp",
+          "sha256": "3d5b7ddb74c776d5030c7b2a35939e8a3ed87bd875922fdeedf295fd30999c7a",
+          "alt": "Elle montre les chaises empilées.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0b60d190e4bb4e67f3a767889f0a59b26fd2b7ee7f4207f35a631116b2a0c1e4.webp",
+          "sha256": "0b60d190e4bb4e67f3a767889f0a59b26fd2b7ee7f4207f35a631116b2a0c1e4",
+          "alt": "Il propose son aide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/5b889ddcfccd156eda3346fdb652b0860cc7abc03cb914588e37adfb5a284bfe.webp",
+          "sha256": "5b889ddcfccd156eda3346fdb652b0860cc7abc03cb914588e37adfb5a284bfe",
+          "alt": "Ils installent les chaises en rangées.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

@@ -84,6 +84,90 @@
           "sha256": "996dd72b18aad1c384b9ba082a6cb60280950fbee8a18cc3359b1f5b34523b9b"
         }
       ]
+    },
+    {
+      "id": "gram-po-f2-04",
+      "niveau": "A1",
+      "titre": "Emprunter un petit chariot",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-04-01.webp",
+          "alt": "Elle apporte deux cartons.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7ab340842896152f46b6b297ee0567d4699951bfdd0febc9e8d8313aebaee1f3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-04-02.webp",
+          "alt": "Elle remarque le chariot.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "87e2183e98ec73563ccf177fc1e4330d7189c3c3a742a63e8815fe09a8f4fc26"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-04-03.webp",
+          "alt": "Elle demande la permission de prendre le chariot.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6d7eed9ef7ece2fc75166e0e7952344c9a89a5dcbc2e186f241839453e77c220"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-04-04.webp",
+          "alt": "Elle pose les cartons sur le chariot.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e6925c30d926712aa8c2c4941676054ab718b299109ef784d74544f20f27ff4f"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f2-05",
+      "niveau": "A1",
+      "titre": "Aider à installer des chaises",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-05-01.webp",
+          "alt": "Ils arrivent dans la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b2422ccf2ab0ba432627145b7901aa640a7f9cfb784429a512d7fa2b33c8678f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-05-02.webp",
+          "alt": "Elle montre les chaises empilées.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d5b7ddb74c776d5030c7b2a35939e8a3ed87bd875922fdeedf295fd30999c7a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-05-03.webp",
+          "alt": "Il propose son aide.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0b60d190e4bb4e67f3a767889f0a59b26fd2b7ee7f4207f35a631116b2a0c1e4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-05-04.webp",
+          "alt": "Ils installent les chaises en rangées.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b889ddcfccd156eda3346fdb652b0860cc7abc03cb914588e37adfb5a284bfe"
+        }
+      ]
     }
   ]
 }
