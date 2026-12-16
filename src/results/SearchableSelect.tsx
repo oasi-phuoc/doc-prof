@@ -60,7 +60,7 @@ export function SearchableSelect({ label, value, onChange, children, disabled, a
   useLayoutEffect(() => {
     const focused = activeId ? document.getElementById(activeId) : null
     if (presented && focused && menu.current) scrollSelectOption(focused, menu.current)
-  }, [presented, activeId])
+  }, [presented, activeId, visible])
 
   function openMenu(direction?: 'up' | 'down') {
     if (open) return
