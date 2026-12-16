@@ -734,7 +734,7 @@
 [data-exercise-type="figures-lire-rapporteur"] .exercise-grid > .exercise-item { padding: 0; }
 .protractor-practice-card {
   display: grid;
-  grid-template: minmax(0, 1fr) / 58% minmax(0, 1fr);
+  grid-template: minmax(0, 1fr) / 48% minmax(0, 1fr);
   align-items: center;
   width: 100%;
   gap: .7em;
@@ -743,11 +743,15 @@
   border-radius: .5em;
 }
 .protractor-practice-card .measurement-drawing { width: 100%; height: 100%; max-width: none; margin: 0; }
-.protractor-practice-card .measurement-drawing polyline { stroke: var(--theme-color, var(--purple)); }
-.protractor-practice-card .measurement-drawing circle { fill: var(--theme-color, var(--purple)); }
-.protractor-practice-questions { display: grid; gap: .35em; }
-.protractor-practice-questions p { margin: 0; }
-.a5-half .protractor-practice-card { padding: .45em; grid-template-columns: 51% minmax(0, 1fr); font-size: .86em; }
+.protractor-practice-card .measurement-drawing polyline { stroke: #000; }
+.protractor-practice-card .measurement-drawing .measurement-emphasis polyline { stroke: var(--theme-color, var(--purple)); }
+.protractor-practice-card .measurement-drawing :is(circle, text) { fill: #000; }
+.protractor-practice-questions { display: grid; gap: 12px; font-size: .86em; line-height: 1.2; }
+.protractor-practice-questions p { margin: 0; font-size: inherit; line-height: inherit; }
+.protractor-practice-questions .practice-place-options { gap: 3px 10px; }
+.protractor-practice-questions .practice-answer { min-height: 1.3em; padding-block: 0; }
+.a5-half .protractor-practice-card { padding: .45em; grid-template-columns: 43% minmax(0, 1fr); font-size: .86em; }
+.a5-half .protractor-practice-questions { gap: 8px; }
 .algebra-square-example { display: flex; justify-content: center; align-items: center; gap: 1.5em; flex-wrap: wrap; }
 .algebra-step-examples { display: grid; gap: .4em; justify-items: center; text-align: center; }
 .algebra-step-examples > div { padding: .24em .65em; background: #f5f2fa; border-radius: .35em; font-weight: 600; }

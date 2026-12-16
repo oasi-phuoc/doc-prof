@@ -429,7 +429,8 @@ try {
 
   await test('Isométrie shares selected figures, keeps each transformation exact and hides student solutions', async () => {
     const { topicsForDomain, exerciseTypeById } = await server.ssrLoadModule('/src/math/catalog.ts')
-    const { isometryDrawing, isometryFigures, isometryModelsFor, isometryVariants, projectGridPoint } = await server.ssrLoadModule('/src/math/isometry.ts')
+    const { isometryDrawing, isometryFigures, isometryModelsFor, isometryVariants, projectGridPoint, REFLECTION_GRID_EXERCISE } = await server.ssrLoadModule('/src/math/isometry.ts')
+    const { worksheetBlockColumns } = await server.ssrLoadModule('/src/math/worksheet-columns.ts')
     const { IsometryBlock } = await server.ssrLoadModule('/src/components/item-view/isometry.tsx')
     const { createElement } = await import('react')
     const { renderToStaticMarkup } = await import('react-dom/server')
@@ -483,18 +484,31 @@ try {
       'transformations-quart-tour', 'transformations-symetrie-quadrillage', 'transformations-demi-tour-quadrillage']
     assert.deepEqual(Object.keys(isometryVariants('figures-reproduire')), ['amorce', 'repere', 'grille', 'points'])
     assert.deepEqual(Object.entries(isometryVariants('figures-agrandir')), Object.entries(isometryVariants('figures-reproduire')))
+    assert.deepEqual(Object.entries(isometryVariants('transformations-reduire')), Object.entries(isometryVariants('figures-agrandir')))
+    assert.deepEqual(Object.entries(isometryVariants(REFLECTION_GRID_EXERCISE)), Object.entries(isometryVariants('figures-reproduire')))
+    assert.deepEqual(Object.entries(isometryVariants('transformations-translation')), Object.entries(isometryVariants('figures-reproduire')))
+    assert.deepEqual(Object.entries(isometryVariants('transformations-quart-tour')), Object.entries(isometryVariants('figures-reproduire')))
+    assert.deepEqual(Object.entries(isometryVariants('transformations-demi-tour-quadrillage')), Object.entries(isometryVariants('figures-reproduire')))
+    assert.equal(exerciseTypeById[REFLECTION_GRID_EXERCISE].preferredCount, 2)
+    const legacyReflection = { operation: 'reflect', modelId: isometryFigures[0].id, variant: 'horizontal' }
+    assert.deepEqual(isometryDrawing(legacyReflection), isometryDrawing({ ...legacyReflection, variant: 'grille', reflectionAxis: 'x' }))
     for (const exerciseType of types) {
       assert.equal(exerciseTypeById[exerciseType].topic, 'transformations')
-      for (const variant of Object.keys(isometryVariants(exerciseType))) {
+      const reflection = exerciseType === REFLECTION_GRID_EXERCISE
+      const cases = Object.keys(isometryVariants(exerciseType)).flatMap(variant =>
+        (reflection ? ['x', 'y'] : [undefined]).map(coordSymmetryAxis => ({ variant, coordSymmetryAxis })))
+      for (const { variant, coordSymmetryAxis } of cases) {
         const config = { ...defaultPage('géométrie'), topic: 'transformations', exerciseType, count: 2, columns: 1,
-          geometryWorkshopVariant: variant }
+          geometryWorkshopVariant: variant, coordSymmetryAxis }
         const worksheet = buildWorksheets([config], 41)
         const items = worksheet.flatMap(({ items }) => items)
         assert.equal(new Set(items.map(({ isometry }) => isometry.modelId)).size, 2)
-        assert.deepEqual(worksheet.map(({ items }) => items.length), [1, 1])
+        assert.deepEqual(worksheet.map(({ items }) => items.length), reflection ? [2] : [1, 1])
+        assert.equal(worksheetBlockColumns(worksheet[0].blocks[0]), coordSymmetryAxis === 'x' ? 2 : 1)
         const operation = items[0].isometry.operation
         const models = isometryModelsFor(operation)
-        assert.equal(models.length, isometryFigures.length)
+        if (reflection) assert(models.length > 0 && models.length <= isometryFigures.length)
+        else assert.equal(models.length, isometryFigures.length)
         if (operation === 'copy') {
           assert(items.every(({ isometry }) => models.some(({ id }) => id === isometry.modelId)))
           for (const id of ['tete-de-chat-geometrique', 'bateau-a-quatre-hublots', 'papillon-a-points-sur-les-ailes',
@@ -511,14 +525,19 @@ try {
         for (const { id: modelId } of models) {
           const practice = { ...items[0].isometry, modelId }
           for (const reverse of practice.operation === 'rotate' ? [false, true] : [false]) {
-            const { panels, original, solution, starter, center, axis, slide } = isometryDrawing({ ...practice, reverse })
+            const { panels, original, solution, starter, center, axis, slide, guide } = isometryDrawing({ ...practice, reverse })
             const paired = ['copy', 'reduce', 'enlarge'].includes(operation)
             assert.equal(panels.length, paired ? 2 : 1)
-            assert(panels.every(({ columns, rows }) => columns === 16 && rows === 16))
+            const horizontal = coordSymmetryAxis === 'x'
+            const dimensions = reflection ? horizontal ? [15, 30] : [30, 15] : [16, 16]
+            assert(panels.every(({ columns, rows }) => columns === dimensions[0] && rows === dimensions[1]))
+            if (reflection) assert.deepEqual(axis, horizontal ? [[0, 15], [15, 15]] : [[15, 0], [15, 15]])
             for (const k of [0, 1]) {
               for (const paths of paired ? [original, solution] : [[...original, ...solution]]) {
-                const values = paths.flatMap(({ points, radius = 0 }) =>
-                  points.flatMap(point => [point[k] - radius, point[k] + radius]))
+                const values = paths.flatMap(({ points, radius = 0 }) => {
+                  const reach = reflection ? Math.ceil(radius) : radius
+                  return points.flatMap(point => [point[k] - reach, point[k] + reach])
+                })
                 const panel = paths === solution ? panels.at(-1) : panels[0]
                 const middle = projectGridPoint(panel, [panel.columns / 2, panel.rows / 2])[k]
                 const step = panel.basis[k][k]
@@ -533,17 +552,31 @@ try {
               assert.equal(model.x, answer.x)
               assert(answer.y > model.y + model.rows)
             }
-            if (operation === 'enlarge') {
+            if (operation === 'enlarge' || operation === 'reduce') {
               const [model, answer] = panels
               assert.equal(model.y, answer.y)
-              assert(answer.x > model.x + model.columns)
-              assert.deepEqual(original, isometryDrawing({ ...practice, operation: 'copy' }).original)
+              assert(answer.x > model.x + model.columns * model.basis[0][0])
+              if (operation === 'enlarge') assert.deepEqual(original, isometryDrawing({ ...practice, operation: 'copy' }).original)
             }
             const ratio = practice.operation === 'enlarge' ? 2 : practice.operation === 'reduce' ? .5 : 1
             assert.equal(Boolean(starter), variant === 'amorce')
-            if (center) assert(center.every(n => Number.isInteger(2 * n)), modelId)
+            if (center) {
+              assert(center.every(n => Number.isInteger(2 * n)), modelId)
+              assert(guide && original.some(({ points }, path) => points.some((point, i) =>
+                point === guide.start && solution[path].points[i] === guide.end)), modelId)
+              if (operation === 'rotate') {
+                assert.equal(guide.arc.clockwise, !reverse)
+                for (const [x, y] of [guide.start, guide.end]) {
+                  assert(Math.abs(Math.hypot(x - center[0], y - center[1]) - guide.arc.radius) < 1e-6, modelId)
+                }
+              } else {
+                assert.equal(guide.arc, undefined)
+                assert.deepEqual(guide.start.map((n, k) => (n + guide.end[k]) / 2), center)
+              }
+            }
+            if (slide) assert(slide.every(point => point.every(Number.isInteger)), modelId)
             for (const [paths, panel] of [[original, panels[0]], [solution, panels.at(-1)]]) {
-              const step = operation === 'enlarge' && paths === solution ? 2 : 1
+              const step = operation === 'enlarge' && paths === solution || operation === 'reduce' && paths === original ? 2 : 1
               assert.deepEqual(panel.basis, [[step, 0], [0, step]])
               for (const { points, radius = 0 } of paths) {
                 if (!radius) continue
@@ -552,8 +585,10 @@ try {
                 assert(y - panel.y >= radius - 1e-6 && y - panel.y <= panel.rows * step - radius + 1e-6, modelId)
               }
               const vertices = paths.flatMap(({ points, holes = [] }) => [...points, ...holes.flat()])
-              const fullSize = operation === 'copy' || operation === 'enlarge'
-                || (operation === 'reduce' && paths === original)
+              if (reflection) assert(paths.every(({ points, holes = [], radius = 0 }) =>
+                [...points, ...holes.flat()].every(point => paths === original
+                  ? point[horizontal ? 1 : 0] + radius <= 15 : point[horizontal ? 1 : 0] - radius >= 15)), modelId)
+              const fullSize = paired || reflection
               const divisions = fullSize ? 1 : 2
               const points = [[0, 0], [panel.columns, 0], [panel.columns, panel.rows], [0, panel.rows]]
                 .map(point => projectGridPoint(panel, point))
@@ -582,7 +617,7 @@ try {
                 let expected
                 if (paired) expected = [finish[0] + ratio * (x - start[0]), finish[1] + ratio * (y - start[1])]
                 else if (slide) expected = [x + slide[1][0] - slide[0][0], y + slide[1][1] - slide[0][1]]
-                else if (axis) expected = variant === 'horizontal' ? [x, 16 - y] : [16 - x, y]
+                else if (axis) expected = horizontal ? [x, 30 - y] : [30 - x, y]
                 else if (operation === 'half-turn') expected = [16 - x, 16 - y]
                 else {
                   const sign = reverse ? -1 : 1
@@ -598,6 +633,12 @@ try {
         const correction = renderToStaticMarkup(createElement(IsometryBlock, { practice, showAnswer: true }))
         assert.doesNotMatch(student, /data-isometry-tracing="answer"/)
         assert.equal(Boolean(student.includes('data-isometry-starter')), variant === 'amorce')
+        if (operation === 'translate') assert.match(student, /refX="5" refY="3"/)
+        if (operation === 'rotate') assert.match(student, /data-isometry-guide="rotation"[^>]+stroke-width="0.065"[^>]+marker-end=/)
+        if (operation === 'half-turn') {
+          assert.match(student, /data-isometry-guide="central-symmetry"[^>]+stroke-width="0.065"/)
+          assert.doesNotMatch(student, /marker-end=/)
+        }
         assert.match(correction, /data-isometry-tracing="answer"/)
       }
     }
@@ -636,8 +677,34 @@ try {
   })
 
   await test('Isométrie centres 16 × 16 coordinate grids and preserves manually placed points', async () => {
-    const { generateTransformations, transformationPoints } = await server.ssrLoadModule('/src/math/coord-transformations.ts')
+    const { AXIAL_SYMMETRY_ON_AXES, AXIAL_SYMMETRY_VARIANTS, CENTRAL_SYMMETRY_ON_AXES, CENTRAL_SYMMETRY_VARIANTS, generateTransformations, transformationPoints } =
+      await server.ssrLoadModule('/src/math/coord-transformations.ts')
     const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
+    assert.deepEqual(Object.values(CENTRAL_SYMMETRY_VARIANTS), ['Figure donnée', 'Points à placer'])
+    const types = typesForTopic('transformations')
+    assert.equal(types.find(({ id }) => id === CENTRAL_SYMMETRY_ON_AXES).label, 'Symétrie centrale sur des axes')
+    assert(!types.some(({ id }) => id === 'transformations-centrale-placer'))
+    const central = { ...defaultPage('géométrie'), topic: 'transformations', exerciseType: CENTRAL_SYMMETRY_ON_AXES, count: 5 }
+    const legacy = generateTransformations({ ...central, exerciseType: 'transformations-centrale-placer' }, createRng(42))
+    const points = buildWorksheets([{ ...central, geometryWorkshopVariant: 'placer' }], 42)[0].items[0]
+    assert(points.coordColumns)
+    assert.deepEqual(generateTransformations({ ...central, geometryWorkshopVariant: 'placer' }, createRng(42)), legacy)
+    assert.equal(buildWorksheets([central], 42)[0].items[0].coordColumns, undefined)
+    assert.deepEqual(Object.values(AXIAL_SYMMETRY_VARIANTS), ['Symétrie Ox', 'Symétrie Oy', 'Points à placer Ox', 'Points à placer Oy'])
+    assert.equal(types.find(({ id }) => id === AXIAL_SYMMETRY_ON_AXES).label, 'Symétrie axiale')
+    assert(!types.some(({ id }) => id === 'transformations-axiale-placer'))
+    const axial = { ...central, exerciseType: AXIAL_SYMMETRY_ON_AXES }
+    const { transformations } = mathTheoryUnitsByTopic
+    assert(transformations[2].exercises.includes('transformations-reduire'))
+    assert.equal(transformations[2].parts[0].guide.numeral, 'III')
+    assert(transformations[5].exercises.includes(AXIAL_SYMMETRY_ON_AXES))
+    assert.equal(transformations[6].parts[0].guide.numeral, 'VII')
+    for (const [variant, axis, placer] of [['ox', 'x', false], ['oy', 'y', false], ['placer-ox', 'x', true], ['placer-oy', 'y', true]]) {
+      const [question] = buildWorksheets([{ ...axial, geometryWorkshopVariant: variant }], 42)[0].items
+      assert.equal(question.coordScene.symmetryAxis, axis)
+      assert.equal(Boolean(question.coordColumns), placer)
+      assert.equal(question.coordScene.marks.filter(mark => mark.reveal === 'always').length, placer ? 1 : 5)
+    }
     for (const exerciseType of ['transformations-axiale-figure', 'transformations-centrale-figure',
       'transformations-axiale-placer', 'transformations-centrale-placer']) {
       const config = { ...defaultPage('géométrie'), topic: 'transformations', exerciseType, count: 10 }

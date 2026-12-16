@@ -42,6 +42,8 @@ import { reperageExercises, reperagePracticeTypes } from './reperage-practice'
 import { geometryPractice, QUADRANT_DEFAULT_POINTS, QUADRANT_INSTRUCTION, QUADRANT_MAX_POINTS } from './geometry-curriculum-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, LEGACY_COMPARISON_HUNDREDS_BOUNDS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_QUESTIONS_PER_SHEET, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { REFLECTION_GRID_EXERCISE, REFLECTION_QUESTIONS_PER_SHEET } from './isometry'
+import { AXIAL_SYMMETRY_ON_AXES, CENTRAL_SYMMETRY_ON_AXES } from './coord-transformations'
 import { CLASSIFY_ANGLES } from './geometry-practice'
 import { FIGURE_PROPERTIES } from './figures-school'
 import { geometryStoryTypes } from './geometry-story-problems'
@@ -299,6 +301,12 @@ const archivedMeasurementWorkshopIds = new Set([geometryPractice.piles, 'mesures
 
 const archivedMathPractices = [
   t('transformations-tracer-axes', 'transformations', 'Trouver les axes de symétrie', 'Tracer tous les axes d’une figure, si elle en a.', 'Tracez les axes et écrivez leur nombre.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
+  t('transformations-axiale-placer', 'transformations', 'Type 3 — Placer puis symétrie axiale',
+    'Un seul point est placé : colonne 1 = points à placer, colonne 2 = coordonnées des images (jusqu’à 10 points).',
+    'Colonne 1 : placez les points et formez la figure. Colonne 2 : écrivez les coordonnées des nouveaux points.', 'geo', { preferredColumns: 1 }),
+  t('transformations-centrale-placer', 'transformations', 'Type 4 — Placer puis symétrie centrale',
+    'Un seul point est placé : colonne 1 = points à placer, colonne 2 = coordonnées des images (jusqu’à 10 points).',
+    'Colonne 1 : placez les points et formez la figure. Colonne 2 : écrivez les coordonnées des nouveaux points.', 'geo', { preferredColumns: 1 }),
   t('conversions-lire-doseur', 'conversions', 'Lire un verre doseur et convertir', 'Lire une contenance en millilitres et l’exprimer en litres.', 'Lisez le niveau du liquide, puis convertissez la quantité en litres.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('mesures-etalon', 'conversions', 'Comparer avec un étalon', 'Reporter un étalon de longueur et comparer les mesures obtenues.', 'Reportez le modèle le long des bandes A et B, par exemple avec une bande de papier.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('conversions-lire-balance', 'conversions', 'Lire une balance et convertir', 'Lire une masse en kilogrammes et l’exprimer en grammes.', 'Lisez la masse sur le cadran, puis convertissez-la en grammes.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
@@ -1066,7 +1074,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 4, maxCount: 8, supportsNumberRange: false }),
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
-  t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 8, maxCount: 8, supportsNumberRange: false }),
+  t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats, obtus et rentrants.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 8, maxCount: 8, supportsNumberRange: false }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une figure en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette sur un quadrillage aux carreaux deux fois plus grands.', 'Reproduisez le modèle sur le grand quadrillage. Comptez le même nombre de carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures',
@@ -1170,46 +1178,28 @@ export const exerciseTypes: ExerciseType[] = [
   ),
 
   t(
-    'transformations-axiale-figure',
+    AXIAL_SYMMETRY_ON_AXES,
     'transformations',
-    'Type 1 — Symétrie axiale (figure)',
-    'Figure fermée sur le repère : symétrie axiale par rapport à Ox ou Oy.',
+    'Symétrie axiale',
+    'Construire le symétrique d’une figure donnée ou de points à placer par rapport à Ox ou Oy.',
     'La figure fermée est donnée. Construisez son image par la symétrie axiale demandée.',
     'geo',
     { preferredColumns: 1 },
   ),
   t(
-    'transformations-centrale-figure',
+    CENTRAL_SYMMETRY_ON_AXES,
     'transformations',
-    'Type 2 — Symétrie centrale (figure)',
-    'Figure fermée sur le repère : symétrie centrale par rapport à un point Ω.',
+    'Symétrie centrale sur des axes',
+    'Construire le symétrique d’une figure donnée ou de points à placer par rapport à Ω.',
     'La figure fermée est donnée. Construisez son image par la symétrie centrale de centre Ω.',
     'geo',
     { preferredColumns: 1 },
   ),
-  t(
-    'transformations-axiale-placer',
-    'transformations',
-    'Type 3 — Placer puis symétrie axiale',
-    'Un seul point est placé : colonne 1 = points à placer, colonne 2 = coordonnées des images (jusqu’à 10 points).',
-    'Colonne 1 : placez les points et formez la figure. Colonne 2 : écrivez les coordonnées des nouveaux points.',
-    'geo',
-    { preferredColumns: 1 },
-  ),
-  t(
-    'transformations-centrale-placer',
-    'transformations',
-    'Type 4 — Placer puis symétrie centrale',
-    'Un seul point est placé : colonne 1 = points à placer, colonne 2 = coordonnées des images (jusqu’à 10 points).',
-    'Colonne 1 : placez les points et formez la figure. Colonne 2 : écrivez les coordonnées des nouveaux points.',
-    'geo',
-    { preferredColumns: 1 },
-  ),
   geometryWorkshopType(SYMMETRY_WORKSHOP, 'transformations', 'Axes de symétrie', 'Repérer les figures symétriques ou tracer leurs axes sur un quadrillage.', SYMMETRY_QUESTIONS_PER_SHEET, 2 * SYMMETRY_QUESTIONS_PER_SHEET),
-  t('transformations-symetrie-quadrillage', 'transformations', 'Compléter une silhouette par symétrie', 'Tracer le reflet d’une silhouette sur un quadrillage.', 'Dessinez le reflet de la silhouette de l’autre côté de l’axe.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  t('transformations-translation', 'transformations', 'Construire l’image par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  t('transformations-demi-tour-quadrillage', 'transformations', 'Faire pivoter une figure d’un demi-tour', 'Construire le symétrique d’un modèle par rapport à un point.', 'Faites tourner la figure d’un demi-tour autour du point O.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
+  t(REFLECTION_GRID_EXERCISE, 'transformations', 'Reproduit par symétrie', 'Tracer le reflet d’une silhouette sur un quadrillage.', 'Dessinez le reflet de la silhouette de l’autre côté de l’axe.', 'geo', { preferredColumns: 1, preferredCount: REFLECTION_QUESTIONS_PER_SHEET, maxCount: REFLECTION_QUESTIONS_PER_SHEET }),
+  t('transformations-translation', 'transformations', 'Reproduit par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('transformations-quart-tour', 'transformations', 'Reproduire par rotation', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('transformations-demi-tour-quadrillage', 'transformations', 'Reproduit par symétrie centrale', 'Construire le symétrique d’un modèle par rapport à un point.', 'Faites tourner la figure d’un demi-tour autour du point O.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux et tracer un trajet sur un plan quadrillé.', REAL_MAP_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(TOWN_MAP, 'reperage', 'Plan de la vallée', 'Trouvez les lieux, utilisez les points cardinaux et comparez les trajets sur un plan illustré.', 'Observez le plan et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   geometryWorkshopType(GRID_TRAILS, 'reperage', 'Parcours avec des flèches', 'Suivre un trajet sur un quadrillage ou retrouver le départ sur un damier.', 1, 12),

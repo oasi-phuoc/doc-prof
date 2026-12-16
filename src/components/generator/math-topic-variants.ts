@@ -8,6 +8,7 @@ import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from
 import { FRISE_TYPE } from '@/logique/frise'
 import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { isometryVariants } from '@/math/isometry'
+import { AXIAL_SYMMETRY_ON_AXES, AXIAL_SYMMETRY_VARIANTS, CENTRAL_SYMMETRY_ON_AXES, CENTRAL_SYMMETRY_VARIANTS } from '@/math/coord-transformations'
 import { solidViewVariants } from '@/math/solid-view-models'
 import { DICE_TOTALS } from '@/math/illustrated-arithmetic'
 import { numberDrawingTemplates } from '@/math/number-drawing-templates'
@@ -25,7 +26,9 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     numeracyVariant,
     ...(type === PRIORITY_PLACE_GROUPS && priorityPlacementDefaults(numeracyVariant)),
   }))
-  const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType] ?? isometryVariants(type) ?? solidViewVariants(type)
+  const workshop = type === AXIAL_SYMMETRY_ON_AXES ? AXIAL_SYMMETRY_VARIANTS
+    : type === CENTRAL_SYMMETRY_ON_AXES ? CENTRAL_SYMMETRY_VARIANTS
+    : WORKSHOP_VARIANTS[type as GeometryWorkshopType] ?? isometryVariants(type) ?? solidViewVariants(type)
   if (workshop) return Object.keys(workshop).map(geometryWorkshopVariant => ({
     geometryWorkshopVariant,
     ...(type === SUPERPOSITION_WORKSHOP ? { count: 2 } : {}),

@@ -162,7 +162,7 @@ import { arithmeticVariantExerciseType, COLUMN_DIVIDEND_GRID_DIGITS, COLUMN_DIVI
   resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, shuffle } from './rng'
-import { isIsometryExercise, isometryItems } from './isometry'
+import { isIsometryExercise, isometryItems, REFLECTION_GRID_EXERCISE, REFLECTION_QUESTIONS_PER_SHEET } from './isometry'
 import type {
   AlgebraGiven,
   ExerciseBlock,
@@ -612,7 +612,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
     config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty, values, config.decimalLineKnownCount)
   if (numbers) return { title: fallbackTitle, ...numbers }
-  const isometry = isometryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant)
+  const isometry = isometryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.coordSymmetryAxis)
   if (isometry) return { title: fallbackTitle, ...isometry }
   const searchCounts = config.exerciseType === CIRCLE_SHAPE_WORKSHOP
     ? shapeSearchCounts(config.geometryWorkshopFigureCount, config.geometryWorkshopCorrectCount, config.geometryWorkshopDecoyCount) : undefined
@@ -1211,6 +1211,9 @@ export function buildPage(
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === FORMULA_ISOLATION) return normalizeFormulaIsolation(sanitized)
+      if (block.exerciseType === REFLECTION_GRID_EXERCISE && sanitized.isometry && block.coordSymmetryAxis) {
+        return { ...sanitized, isometry: { ...sanitized.isometry, reflectionAxis: block.coordSymmetryAxis } }
+      }
       if (sanitized.layout === 'algebra' && (algebraAnswerBelowTypes.has(block.exerciseType) || exerciseTypeById[block.exerciseType]?.topic === 'equations')) {
         return { ...sanitized, algebraAnswerBelow: true as const }
       }
@@ -1643,6 +1646,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const type = block.exerciseType
   // La variante aléatoire peut mélanger les énoncés courts et les situations à trois questions.
   if (isGeometryStoryProblem(type)) return 1
+  if (type === REFLECTION_GRID_EXERCISE) return REFLECTION_QUESTIONS_PER_SHEET
   if (isIsometryExercise(type)) return 1
   if (type === DRAW_SOLID_VIEWS || type === LABEL_SOLID_VIEWS || type === CHOOSE_SOLID || type === CAMERA_VIEWS) return 2
   if (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) return 1

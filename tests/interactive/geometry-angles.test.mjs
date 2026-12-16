@@ -12,11 +12,13 @@ test('les fiches d’angles et de propriétés utilisent les bons nombres de fig
     const { geometryPractice } = await vite.ssrLoadModule('/src/math/geometry-curriculum-practice.ts')
     const { FIGURE_PROPERTIES, FIGURE_PROPERTY_LABELS, schoolFigureChoices } = await vite.ssrLoadModule('/src/math/figures-school.ts')
 
-    assert.deepEqual(Array.from(ANGLE_CLASSES), ['aigu', 'droit', 'plat', 'obtus'])
+    assert.deepEqual(Array.from(ANGLE_CLASSES), ['aigu', 'droit', 'plat', 'obtus', 'rentrant'])
     const angles = tryGenerateGeometryPractice(CLASSIFY_ANGLES, createRng(54), 8)
     assert.equal(new Set(angles.map(({ exerciseImage }) => exerciseImage.id)).size, 8)
     for (const angle of angles) assert.equal(angle.answer, classificationAngleDrawing(angle.exerciseImage.id).answer)
     assert.deepEqual([...new Set(angles.map(({ answer }) => answer))].sort(), [...ANGLE_CLASSES].sort())
+    const rentrant = classificationAngleDrawing(angles.find(({ answer }) => answer === 'rentrant').exerciseImage.id)
+    assert(rentrant.degrees > 180 && rentrant.degrees < 360)
 
     assert(robotTurnRoutes.length >= 50)
     for (const [variant, count] of [['voir', 12], ['reperer', 12], ['robot', 9], ['tracer', 4]]) {
@@ -65,6 +67,13 @@ test('les fiches d’angles et de propriétés utilisent les bons nombres de fig
       { ...base, exerciseType: CLASSIFY_ANGLES, count: 8 }, { ...base, exerciseType: FIGURE_PROPERTIES, count: 8 }], 461)
     assert.deepEqual(pages.map(({ items }) => items.length), [3, 3, 2, 8, 8])
     assert(pages.slice(0, 3).flatMap(({ items }) => items).every(item => item.measurementWorkshop.protractor && item.measurementWorkshop.questions.length === 3))
+    const { worksheetColumnChoices } = await vite.ssrLoadModule('/src/math/worksheet-columns.ts')
+    const editable = { exerciseType: 'addition-ligne', items: Array.from({ length: 4 }, () => ({ layout: 'inline' })) }
+    assert.deepEqual(worksheetColumnChoices(editable, 'algèbre', [1, 2, 3]), [1, 2, 3])
+    assert.deepEqual(worksheetColumnChoices({ ...editable, items: editable.items.slice(0, 2) }, 'algèbre', [1, 2, 3]), [1, 2])
+    assert.deepEqual(worksheetColumnChoices(pages[3].blocks[0], 'géométrie', [1, 2, 3]), [1])
+    assert.deepEqual(worksheetColumnChoices({ ...editable, exerciseType: 'conversions-longueur' }, 'tpm', [1, 2]), [])
+    assert.deepEqual(worksheetColumnChoices({ ...editable, exerciseType: 'conversions-longueur' }, 'géométrie', [1, 2]), [1, 2])
   } finally {
     await vite.close()
   }

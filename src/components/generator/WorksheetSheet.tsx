@@ -50,6 +50,7 @@ import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { isGeometryStoryProblem } from '@/math/geometry-story-problems'
 import { problemTextLevelFor } from '@/math/problem-statement'
 import { RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
+import { REFLECTION_GRID_EXERCISE } from '@/math/isometry'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
 import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap } from '@/math/activity-spacing'
 import { isReperageFormes } from '@/math/coord-reperage'
@@ -730,7 +731,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
       data-perimeter-outline={!isTheoryBlock && exerciseTypeById[block.exerciseType]?.topic === 'perimetres'
         ? block.perimeterOutlineColor ?? 'default' : undefined}
       data-chart-page={chartPage || undefined}
-      data-fill-picture-page={chartPage || angleCards || symmetryCards || [CLASSIFY_ANGLES, FIGURE_PROPERTIES, geometryPractice.protractor, READ_TEMPERATURE, TEMPERATURE_VARIATION].includes(block.exerciseType) || fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-fill-picture-page={chartPage || angleCards || symmetryCards || [CLASSIFY_ANGLES, FIGURE_PROPERTIES, REFLECTION_GRID_EXERCISE, geometryPractice.protractor, READ_TEMPERATURE, TEMPERATURE_VARIATION].includes(block.exerciseType) || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
       data-collection-grid={collectionGrid ? collection?.id : undefined}
       data-source-block-index={blockIndex}
@@ -888,7 +889,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
             '--exercise-row-gap': priorityGrid ? '50px' : isIntegerTrackPractice(block.exerciseType)
               ? `calc(var(--question-gap, var(--ex-grid-row-gap)) + ${TRACK_QUESTION_EXTRA_GAP}px)`
               : block.questionGapPx != null ? `${block.questionGapPx}px` : powerSamples ? '22px' : undefined,
-            columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
+            columnGap: priorityGrid ? block.columnGapPx ?? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
             '--sheet-columns': blockColumns,
             '--common-number-arguments-width': commonArgumentsWidth ? `${commonArgumentsWidth}ch` : undefined,
           } as CSSProperties

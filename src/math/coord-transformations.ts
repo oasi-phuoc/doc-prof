@@ -22,16 +22,29 @@ import type {
 
 export { isTransformationExercise } from './coord-reperage'
 
+export const AXIAL_SYMMETRY_ON_AXES = 'transformations-axiale-figure'
+export const AXIAL_SYMMETRY_VARIANTS = {
+  ox: 'Symétrie Ox', oy: 'Symétrie Oy', 'placer-ox': 'Points à placer Ox', 'placer-oy': 'Points à placer Oy',
+}
+export const CENTRAL_SYMMETRY_ON_AXES = 'transformations-centrale-figure'
+export const CENTRAL_SYMMETRY_VARIANTS = { figure: 'Figure donnée', placer: 'Points à placer' }
+
+export function axialSymmetryVariant(variant?: string, axis?: PageConfig['coordSymmetryAxis']) {
+  return variant && Object.hasOwn(AXIAL_SYMMETRY_VARIANTS, variant) ? variant : axis === 'y' ? 'oy' : 'ox'
+}
+
 export function isTransformationAxiale(typeId: string): boolean {
-  return typeId === 'transformations-axiale-figure' || typeId === 'transformations-axiale-placer'
+  return typeId === AXIAL_SYMMETRY_ON_AXES || typeId === 'transformations-axiale-placer'
 }
 
 export function isTransformationCentrale(typeId: string): boolean {
-  return typeId === 'transformations-centrale-figure' || typeId === 'transformations-centrale-placer'
+  return typeId === CENTRAL_SYMMETRY_ON_AXES || typeId === 'transformations-centrale-placer'
 }
 
-export function isTransformationPlacer(typeId: string): boolean {
-  return typeId === 'transformations-axiale-placer' || typeId === 'transformations-centrale-placer'
+export function isTransformationPlacer(typeId: string, variant?: string): boolean {
+  return typeId === 'transformations-axiale-placer' || typeId === 'transformations-centrale-placer' ||
+    typeId === CENTRAL_SYMMETRY_ON_AXES && variant === 'placer' ||
+    typeId === AXIAL_SYMMETRY_ON_AXES && (variant === 'placer-ox' || variant === 'placer-oy')
 }
 
 type Pt = { x: number; y: number }
@@ -225,12 +238,14 @@ export function generateTransformations(
   const range = Math.min(grid.rangeX, grid.rangeY)
   const typeId = config.exerciseType
   const axiale = isTransformationAxiale(typeId)
-  const placer = isTransformationPlacer(typeId)
+  const placer = isTransformationPlacer(typeId, config.geometryWorkshopVariant)
   const n = pointCountFor(config, difficulty, placer)
 
   const drawnAxis: 'x' | 'y' = pick(rng, ['x', 'y'])
-  const configuredAxis = config.coordSymmetryAxis
-  const axis = config.coordLibre && (configuredAxis === 'x' || configuredAxis === 'y') ? configuredAxis : drawnAxis
+  const configuredAxis = config.coordLibre ? config.coordSymmetryAxis : undefined
+  const axis = typeId === AXIAL_SYMMETRY_ON_AXES
+    ? axialSymmetryVariant(config.geometryWorkshopVariant, configuredAxis).endsWith('oy') ? 'y' : 'x'
+    : configuredAxis ?? drawnAxis
   const libreCenter = libreCenterFromConfig(config)
   const center = libreCenter && inside(libreCenter, grid.rangeX, grid.rangeY) ? libreCenter : pickCenter(rng, range)
   const map = imageThrough(axiale ? axis : undefined, center)

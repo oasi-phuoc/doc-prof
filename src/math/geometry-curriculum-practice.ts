@@ -407,6 +407,6 @@ export const geometryPracticeDefinitions = {
       const middle = int(rng, 7, rows * 4 - 2)
       return cubeLayers(rows, middle, int(rng, 2, middle - 2))
     }],
-  [geometryPractice.reduction]: ['transformations', 'Réduire une figure sur quadrillage', 'Observez les déplacements entre les sommets. Dessinez à partir du point donné.',
+  [geometryPractice.reduction]: ['transformations', 'Réduire une figure sur quadrillage', 'Reproduisez le modèle sur le petit quadrillage. Comptez le même nombre de carreaux.',
     (rng: Rng) => reduceOnGrid(int(rng, 2, 3), pick(rng, [-1, 1]))],
 } as const
