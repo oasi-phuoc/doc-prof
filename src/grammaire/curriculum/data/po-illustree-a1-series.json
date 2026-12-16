@@ -18610,5 +18610,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-f11-curriculum-p": [
+    {
+      "id": "gram-po-f11-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Installer le matériel de dessin\nUne animatrice prépare un atelier de dessin.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Donnez deux consignes à l’impératif avec « Prenez » et « Posez ».",
+      "answers": [
+        "L’animatrice montre les crayons. Une élève les pose sur les deux tables. L’animatrice désigne les feuilles. Le groupe s’installe.",
+        "— Quelles consignes donnez-vous ?\n— Prenez des crayons. Posez une feuille devant vous."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une consigne à l’impératif en lien avec la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+        "typeId": "gram-ex-f11-curriculum-p",
+        "position": 38,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f11-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/0dcf7e9c16e1042ded5fab138883a23bee3ab3da24b891f040b04365e4997b4f.webp",
+          "sha256": "0dcf7e9c16e1042ded5fab138883a23bee3ab3da24b891f040b04365e4997b4f",
+          "alt": "L’animatrice montre les crayons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/7419e0e9de4a24eb13ff74f5a70ddf795dc4b888bda106ab88ac7a47cd072bbb.webp",
+          "sha256": "7419e0e9de4a24eb13ff74f5a70ddf795dc4b888bda106ab88ac7a47cd072bbb",
+          "alt": "Une élève pose les crayons sur les tables.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/17e667c2cabffecf23fd7dd3c833e73640525f2b8c253589fd836fd472eb72c8.webp",
+          "sha256": "17e667c2cabffecf23fd7dd3c833e73640525f2b8c253589fd836fd472eb72c8",
+          "alt": "L’animatrice désigne les feuilles.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/22889deeaae2ca1fedd774990b42a995b71eae9266b176c7e0f2677d72bfa351.webp",
+          "sha256": "22889deeaae2ca1fedd774990b42a995b71eae9266b176c7e0f2677d72bfa351",
+          "alt": "Le groupe s’installe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f11-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Ranger la salle après un cours\nUn groupe range la salle après le cours.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Donnez deux consignes à l’impératif dans l’ordre des images.",
+      "answers": [
+        "Le groupe se lève. Une personne empile les cahiers, une autre rapproche les chaises, puis la lumière est éteinte.",
+        "— Que fait-on avant de partir ?\n— Empilez les cahiers. Rapprochez les chaises."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une consigne à l’impératif en lien avec la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+        "typeId": "gram-ex-f11-curriculum-p",
+        "position": 39,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f11-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1953aa5b6db3ddc0e5cc4dcf4ce0ce1a0732217f1a600921712b226f1d18edea.webp",
+          "sha256": "1953aa5b6db3ddc0e5cc4dcf4ce0ce1a0732217f1a600921712b226f1d18edea",
+          "alt": "Le groupe se lève après le cours.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/0ee14c732aaa70b2f2ed4713c73ba6c4e5b34018d2364058918c267472c8b8f3.webp",
+          "sha256": "0ee14c732aaa70b2f2ed4713c73ba6c4e5b34018d2364058918c267472c8b8f3",
+          "alt": "Une personne empile les cahiers.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0b5da3837976e5a95c7d999b14c9c894d383c4623c05b0443ac0b039764de9f9.webp",
+          "sha256": "0b5da3837976e5a95c7d999b14c9c894d383c4623c05b0443ac0b039764de9f9",
+          "alt": "Une autre rapproche les chaises.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/5fe963f65dbe7b4fa387a11e0dffbd9654ee587b42d8f44564c7f71708fc9e11.webp",
+          "sha256": "5fe963f65dbe7b4fa387a11e0dffbd9654ee587b42d8f44564c7f71708fc9e11",
+          "alt": "La lumière est éteinte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }

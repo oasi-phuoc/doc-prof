@@ -1,0 +1,89 @@
+{
+  "lot": "L’impératif",
+  "sujets": [
+    {
+      "id": "gram-po-f11-01",
+      "niveau": "A1",
+      "titre": "Installer le matériel de dessin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-01-01.webp",
+          "alt": "L’animatrice montre les crayons.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0dcf7e9c16e1042ded5fab138883a23bee3ab3da24b891f040b04365e4997b4f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-01-02.webp",
+          "alt": "Une élève pose les crayons sur les tables.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7419e0e9de4a24eb13ff74f5a70ddf795dc4b888bda106ab88ac7a47cd072bbb"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-01-03.webp",
+          "alt": "L’animatrice désigne les feuilles.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "17e667c2cabffecf23fd7dd3c833e73640525f2b8c253589fd836fd472eb72c8"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-01-04.webp",
+          "alt": "Le groupe s’installe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "22889deeaae2ca1fedd774990b42a995b71eae9266b176c7e0f2677d72bfa351"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f11-02",
+      "niveau": "A1",
+      "titre": "Ranger la salle après un cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-02-01.webp",
+          "alt": "Le groupe se lève après le cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1953aa5b6db3ddc0e5cc4dcf4ce0ce1a0732217f1a600921712b226f1d18edea"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-02-02.webp",
+          "alt": "Une personne empile les cahiers.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0ee14c732aaa70b2f2ed4713c73ba6c4e5b34018d2364058918c267472c8b8f3"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-02-03.webp",
+          "alt": "Une autre rapproche les chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0b5da3837976e5a95c7d999b14c9c894d383c4623c05b0443ac0b039764de9f9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-02-04.webp",
+          "alt": "La lumière est éteinte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5fe963f65dbe7b4fa387a11e0dffbd9654ee587b42d8f44564c7f71708fc9e11"
+        }
+      ]
+    }
+  ]
+}
