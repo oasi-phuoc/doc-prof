@@ -59,7 +59,7 @@ import { listFalcProblems, withoutWrittenProblemTitle } from '@/math/falc-proble
 import { COMPLEX_PROBLEMS, complexProblemItems, complexProblemOptions } from '@/math/complex-problems'
 import { redrawShortProblem, shortProblemOptions } from '@/math/short-problems'
 import { isWrittenProblem } from '@/math/problem-help'
-import { problemTextLevelFor } from '@/math/problem-statement'
+import { problemReadingText, problemTextLevelFor } from '@/math/problem-statement'
 import { problemNumberSource } from '@/math/problem-number-source'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
@@ -2835,9 +2835,11 @@ function renderFields(
       fixedOptions.find(({ item: source }) => source.prompt === item.prompt)?.id
     const calculated = liveArithmetic && isWrittenProblem(item)
     const isStory = item.geometryStory
-    const level = problemTextLevelFor('géométrie', exerciseType, problemSettings?.problemTextLevel)
+    const level = problemTextLevelFor(isStory ? 'géométrie' : 'algèbre', exerciseType, problemSettings?.problemTextLevel)
+    const reading = level === 'a2' && (groupedOptions || item.shortProblem) ? problemReadingText(item, level) : undefined
     const prompt = isStory ? [level === 'a2' ? isStory.a2 : isStory.falc.join('\n'), ...isStory.parts.map(({ question }) => question)].join('\n')
-      : exerciseType.startsWith('problemes-') ? withoutWrittenProblemTitle(item.prompt ?? '') : item.prompt ?? ''
+      : reading ? [reading.text, reading.question].filter(Boolean).join('\n')
+        : exerciseType.startsWith('problemes-') ? withoutWrittenProblemTitle(item.prompt ?? '') : item.prompt ?? ''
     const replaceProblem = (next: MathItem) => {
       numberEditor?.controls.forEach((_, position) => transientInput(transient, item, 'tracé-' + position)?.write(null))
       patch(index, { ...next, points: item.points })

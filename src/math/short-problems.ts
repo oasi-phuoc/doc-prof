@@ -29,6 +29,7 @@ type ShortProblemContext = Omit<ShortProblem, 'diagram'>
 type Values = Record<string, number>
 type ProblemDetails = {
   prompt: string[]
+  normalText?: string
   calculation: string
   response: string
   diagram: ShortProblemDiagram
@@ -156,6 +157,7 @@ function distances({ difficulty, variant }: ShortProblemContext, { first, second
     const shortest = Math.min(total, otherTotal)
     return {
       prompt: [`${route.start} → ${route.end}`, `Trajet A — ${firstLabel}, puis ${metres(second!)}.`, `Trajet B — ${metres(third!)}, puis ${metres(fourth!)}.`, 'Quel trajet est le plus court ?'],
+      normalText: `Entre les points « ${route.start} » et « ${route.end} », deux trajets sont possibles. Sur le trajet A, on parcourt d’abord ${firstLabel}, puis ${metres(second!)}. Sur le trajet B, on parcourt d’abord ${metres(third!)}, puis ${metres(fourth!)}.`,
       calculation: `A — ${sum}\nB — ${metres(third!)} + ${metres(fourth!)} = ${metres(otherTotal)}.`,
       response: total === otherTotal ? `Les deux trajets mesurent ${metres(total)}.` : `Le trajet ${shorter} est plus court avec ${metres(shortest)}.`,
       diagram: { connector: '→', rows: [
@@ -169,6 +171,7 @@ function distances({ difficulty, variant }: ShortProblemContext, { first, second
   const lastLeg = `${route.stop} → ${route.end}`
   return {
     prompt: [route.context, `${firstLeg} — ${firstLabel}.`, `${lastLeg} — ${metres(second!)}.`, route.question],
+    normalText: `${route.context} La première partie du trajet mesure ${firstLabel}. La deuxième mesure ${metres(second!)}.`,
     calculation: mixed ? `${firstLabel} = ${metres(firstMetres)}.\n${sum}` : sum,
     response: `Le trajet mesure ${metres(total)}.`,
     diagram: { connector: '→', rows: [{ facts: [{ label: firstLeg, value: firstLabel }, { label: lastLeg, value: metres(second!) }] }] },
@@ -177,6 +180,11 @@ function distances({ difficulty, variant }: ShortProblemContext, { first, second
 }
 
 const builders = { [SHORT_PROBLEM_HOURS]: hours, [SHORT_PROBLEM_PRICES]: prices, [SHORT_PROBLEM_DISTANCES]: distances }
+
+export function shortProblemNormalText({ shortProblem, problemVars }: MathItem) {
+  return shortProblem?.type === SHORT_PROBLEM_DISTANCES && problemVars
+    ? distances(shortProblem, problemVars)?.normalText : undefined
+}
 
 export function rebuildShortProblem(context: ShortProblemContext, values: Values): MathItem | undefined {
   const details = builders[context.type](context, values)

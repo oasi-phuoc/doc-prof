@@ -48,6 +48,7 @@ import { PRIORITIES_EXERCISE } from '@/math/power-practice'
 import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { isGeometryStoryProblem } from '@/math/geometry-story-problems'
+import { problemTextLevelFor } from '@/math/problem-statement'
 import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
 import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap } from '@/math/activity-spacing'
@@ -181,7 +182,7 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       givens: page.givens,
       problemDraftGrids: page.problemDraftGrids,
       problemHelp: page.problemHelp,
-      problemTextLevel: page.problemTextLevel,
+      problemTextLevel: problemTextLevelFor(page.domain, page.exerciseType, page.problemTextLevel),
       formulaireLetterGrid: page.formulaireLetterGrid,
       inlineBlankPx: page.inlineBlankPx,
       questionGapPx: page.questionGapPx,

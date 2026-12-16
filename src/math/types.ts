@@ -59,6 +59,7 @@ export type PhraseImageClue = {category:PhraseCategory;label:string;imageSrc?:st
 
 export type PreviewMode = 'student' | 'answers'
 export type ProblemTextLevel = 'a1' | 'a2'
+export type ProblemTextPreference = ProblemTextLevel | 'falc'
 
 export type Difficulty = 'facile' | 'moyen' | 'avance'
 export type Figure =
@@ -1191,7 +1192,7 @@ export type ExerciseBlock = {
    */
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
-  problemTextLevel?: ProblemTextLevel
+  problemTextLevel?: ProblemTextPreference
   problemSelection?: string
   numeracyVariant?: string
   decimalLineKnownCount?: number

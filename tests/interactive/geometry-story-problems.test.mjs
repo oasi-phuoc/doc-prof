@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readdir } from 'node:fs/promises'
+import { access, readdir } from 'node:fs/promises'
 import test from 'node:test'
 import { createServer } from 'vite'
 
@@ -10,7 +10,7 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
     const { AREA_STORIES, PERIMETER_STORIES, areaStoryIllustration, areaStoryMaterial, geometryStoryItems, geometryStoryNumberSource, geometryStoryOptions, geometryStoryQuestionLimit,
       geometryStoryVariants, reviseSavedGeometryStory } = await vite.ssrLoadModule('/src/math/geometry-story-problems.ts')
 
-    for (const [type, total] of [[PERIMETER_STORIES, 750], [AREA_STORIES, 675]]) {
+    for (const [type, total] of [[PERIMETER_STORIES, 1000], [AREA_STORIES, 900]]) {
       const variants = Object.keys(geometryStoryVariants(type)).filter(variant => variant !== 'mixte')
       const count = geometryStoryQuestionLimit(type)
       assert.equal(count, total)
@@ -18,14 +18,15 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
       const all = geometryStoryItems(type, total, createRng(47))
       assert.equal(all.length, total)
       assert.equal(new Set(all.map(item => item.problemTemplateId)).size, total)
+      const images = new Set(all.map(({ geometryStory }) => geometryStory.illustration))
+      assert.equal(images.size, 100)
+      await Promise.all([...images].map(image => access(new URL(`../../public${image}`, import.meta.url))))
       if (type === AREA_STORIES) {
-        const images = await readdir(new URL('../../public/lib/images/maths/aires/problemes-actions/', import.meta.url))
         const materials = await readdir(new URL('../../src/math/media/area-materials/', import.meta.url))
-        assert.equal(new Set(all.map(({ geometryStory }) => geometryStory.illustration)).size, 75)
         for (const { geometryStory: story } of all) {
           assert.equal(story.illustration, areaStoryIllustration(story.source.index))
-          assert(images.includes(story.illustration.split('/').at(-1)))
-          assert(materials.includes(`${areaStoryMaterial(story.source.index, story.source.variant)}.webp`))
+          const material = areaStoryMaterial(story.source.index, story.source.variant)
+          if (material) assert(materials.includes(`${material}.webp`))
           assert(story.plan.dimensions.length > 0)
           assert(!story.a2.includes('\n'))
         }
@@ -43,10 +44,10 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
       }
       assert.equal(new Set(all.slice(0, variants.length).map(item => item.geometryStory.source.variant)).size, variants.length)
       for (const variant of variants) {
-        const bank = geometryStoryItems(type, 80, createRng(37), variant)
-        assert.equal(geometryStoryQuestionLimit(type, variant), 75)
-        assert.equal(bank.length, 75)
-        assert.equal(new Set(bank.map(item => item.geometryStory.title)).size, 75)
+        const bank = geometryStoryItems(type, 110, createRng(37), variant)
+        assert.equal(geometryStoryQuestionLimit(type, variant), 100)
+        assert.equal(bank.length, 100)
+        assert.equal(new Set(bank.map(item => item.geometryStory.title)).size, 100)
         for (const { geometryStory: story } of bank) {
           assert.equal(story.source.variant, variant)
           assert(story.falc[0].length > 0 && story.a2.length > story.falc[0].length)

@@ -1,9 +1,12 @@
 import { withoutWrittenProblemTitle } from './falc-problems'
 import { isGeometryStoryProblem } from './geometry-story-problems'
-import type { MathItem, ProblemTextLevel } from './types'
+import { shortProblemNormalText } from './short-problems'
+import type { MathItem, ProblemTextLevel, ProblemTextPreference } from './types'
 
-export function problemTextLevelFor(domain: string, exerciseType: string, selected?: ProblemTextLevel): ProblemTextLevel {
-  return selected ?? (domain === 'algèbre' || isGeometryStoryProblem(exerciseType) ? 'a2' : 'a1')
+export function problemTextLevelFor(domain: string, exerciseType: string, selected?: ProblemTextPreference): ProblemTextLevel {
+  if (selected === 'falc') return 'a1'
+  if (domain === 'algèbre' || isGeometryStoryProblem(exerciseType)) return 'a2'
+  return selected ?? 'a1'
 }
 
 export function splitWrittenProblem(prompt: string) {
@@ -68,6 +71,14 @@ function contextFor(item: MathItem, facts: string[]) {
 export function problemReadingText(item: MathItem, level: ProblemTextLevel) {
   const { facts, questions } = splitWrittenProblem(item.prompt ?? '')
   if (level === 'a1' || !facts.length) return { text: facts.join('\n'), question: questions.join('\n') }
+  if (item.shortProblem) return { text: shortProblemNormalText(item) ?? facts.join(' '), question: questions.join(' ') }
+  const order = item.menuPrices && /^Commande de Camille\s*:\s*(.+) × (\d+) et (.+) × (\d+)\.$/u.exec(facts[0] ?? '')
+  if (order) {
+    const [, first, firstCount, second, secondCount] = order
+    const text = [`Camille choisit deux articles du menu. Pour « ${first} », elle en prend ${firstCount}. Pour « ${second} », elle en prend ${secondCount}.`,
+      ...facts.slice(1)].join(' ')
+    return { text, question: questions.join(' ') }
+  }
   const { introduction, detail } = contextFor(item, facts)
   const text = [introduction, ...facts, detail].filter(Boolean).join(' ')
   return { text, question: questions.join(' ') }

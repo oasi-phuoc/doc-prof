@@ -1,4 +1,4 @@
-import { geometryProblemSituations } from './geometry-problem-situations'
+import { geometryProblemAreaSceneCount, geometryProblemSituations } from './geometry-problem-situations'
 import { int, shuffle, type Rng } from './rng'
 import type { ProblemNumber } from './fixed-problem-values'
 import type { ExerciseType, MathItem } from './types'
@@ -6,7 +6,7 @@ import type { ExerciseType, MathItem } from './types'
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
 const STORIES_PER_VARIANT = geometryProblemSituations.length
-const WORDING_REVISION = 3
+const WORDING_REVISION = 4
 const PI = 3.14
 const commonShapes = {
   carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
@@ -102,11 +102,15 @@ const measured = (facts: Fact[], value: number, expression: string, missing?: nu
 })
 
 export function areaStoryIllustration(index: number) {
+  if (index >= geometryProblemAreaSceneCount && geometryProblemSituations[index]?.[4]) return perimeterStoryIllustration(index)!
   return `/lib/images/maths/aires/problemes-actions/scene-${String(index + 1).padStart(2, '0')}.webp`
 }
 
 export function areaStoryMaterial(index: number, variant?: StoryVariant) {
-  return index === 42 && variant === 'combine' ? 'toit' : geometryProblemSituations[index]?.[5].areaSurface
+  const situation = geometryProblemSituations[index]
+  if (situation?.[4] === 'jardin-de-la-maison' && variant === 'combine') return 'toit'
+  const appearance = situation?.[5]
+  return appearance && 'areaSurface' in appearance ? appearance.areaSurface : undefined
 }
 
 function areaDimension(unit: Unit, value: number | undefined, along: [Point, Point], options?: Omit<Dimension, 'along' | 'text'>): Dimension {
@@ -280,9 +284,11 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
   const facts = measure.facts.flatMap(([label, value], i) => inverse?.index === i ? [] : [`${label} mesure ${n(value)} ${unit}.`])
   const shapeName = (area && shape !== 'polygone' ? commonShapes[shape] : perimeterVariants[shape]).toLowerCase()
   const subject = geometryProblemSituations[index]![5].subject
-  const description = shape === 'polygone' && 'points' in model.plan.shapes[0]!
-    ? `${subject} a ${model.plan.shapes[0].points.length} côtés${measure.facts.length === 1 ? ' de même longueur' : ''}.`
-    : `${subject} a la forme d’un ${shapeName}.`
+  let description = `${subject} a la forme d’un ${shapeName}.`
+  if (shape === 'disque' && !area) description = `${subject} a un contour circulaire.`
+  if (shape === 'polygone' && 'points' in model.plan.shapes[0]!) {
+    description = `${subject} a ${model.plan.shapes[0].points.length} côtés${measure.facts.length === 1 ? ' de même longueur' : ''}.`
+  }
   const rules = shape === 'disque' || shape === 'demi-disque' ? [piText] : []
   const base = [...facts, ...rules]
   if (inverse) {
@@ -323,6 +329,7 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
 
 function combinedStory(type: StoryType, index: number, unit: Unit, scale: number, span: number, measurements: StoryMeasurements): StoryContent {
   const area = type === AREA_STORIES
+  const { subject } = geometryProblemSituations[index]![5]
   const dimension = (from: Point, to: Point, value: number, guide = false) => measureOnPlan(from, to, value, unit, false, guide)
   const dimensions = (measurements: StoryMeasure[], seams?: StorySketch['seams']) =>
     area ? undefined : { measurements, seams }
@@ -442,7 +449,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
           dimension([length + a, b], [length, 0], c),
         ], [[[length, 0], [length, b]]]) },
       cote(length, [0, 0], [length, 0]), cote(b, [0, b], [0, 0]), cote(a, [length + a, b], [length, b])),
-      facts: [`Le plan a deux parties. Le rectangle A mesure ${length} ${unit} sur ${b} ${unit}.`,
+      facts: [`${subject} comporte deux parties. Le rectangle A mesure ${length} ${unit} sur ${b} ${unit}.`,
         `Le triangle rectangle B touche toute la largeur de A. Sa base commune mesure ${b} ${unit}. ${area ? `Sa hauteur est de ${a} ${unit}.` : `Ses deux autres côtés mesurent ${a} ${unit} et ${c} ${unit}.`}`],
       parts: area ? [
         answer('Calculez l’aire du rectangle A.', `${length} × ${b}`, rectArea, resultUnit, 'L’aire du rectangle'),
@@ -467,7 +474,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
           dimension([0, length], [width, length], width),
         ], [[[0, 0], [width, 0]]]) },
       cote(length, [0, length], [0, 0]), cote(width, [width, length], [0, length])),
-      facts: [`La partie A est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
+      facts: [`${subject} comporte deux parties. La partie A est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
         'La partie B est un demi-disque. Son diamètre correspond à la largeur du rectangle.', piText],
       parts: [answer('Retrouvez le rayon de la partie B.', `${width} ÷ 2`, radius, unit, 'Le rayon'), ...(area ? [
         answer('Calculez l’aire de la partie B.', `3,14 × ${radius} × ${radius} ÷ 2`, halfArea, resultUnit, 'L’aire du demi-disque'),
@@ -520,8 +527,8 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
         ]) },
       cote(length, [0, 0], [length, 0]), cote(width, [0, width], [0, 0]),
         cote(radius, [length / 2, width / 2], [length / 2 + radius, width / 2], { guide: true, offset: -9 })),
-      facts: [`Le plan est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
-        `Le disque au milieu reste vide. Il a un rayon de ${radius} ${unit}.`, piText],
+      facts: [`Le contour extérieur forme un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
+        `Il y a une ouverture ronde au milieu. Son rayon mesure ${radius} ${unit}.`, piText],
       parts: area ? [
         answer('Calculez l’aire du rectangle entier.', `${length} × ${width}`, rectArea, resultUnit, 'L’aire du rectangle'),
         answer('Calculez l’aire de la partie vide.', `3,14 × ${radius} × ${radius}`, circleArea, resultUnit, 'L’aire de la partie vide'),

@@ -1295,7 +1295,7 @@ export function ProblemBlock({
   const statement = prompt.slice(0, questionOffset).trimEnd()
   const question = prompt.slice(questionOffset)
   const sequence = grouped && showHelp ? problemActionSequence(item) : undefined
-  const reading = grouped && (paragraph || !sequence) ? problemReadingText(item, textLevel) : undefined
+  const reading = (grouped && (paragraph || !sequence) || paragraph && item.shortProblem) ? problemReadingText(item, textLevel) : undefined
   return (
     <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
       data-math-problem={mathInstructions || undefined}>

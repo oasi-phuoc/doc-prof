@@ -1167,7 +1167,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <div className="mode-toggle" role="group" aria-label="Texte du problème">
                   {([['a2', 'Normal'], ['a1', 'FALC']] as const).map(([level, label]) => (
                     <button key={level} type="button" className={problemTextLevel === level ? 'active' : ''}
-                      aria-pressed={problemTextLevel === level} onClick={() => updatePage({ problemTextLevel: level })}>{label}</button>
+                      aria-pressed={problemTextLevel === level} onClick={() => updatePage({ problemTextLevel: level === 'a1' ? 'falc' : 'a2' })}>{label}</button>
                   ))}
                 </div>
               </div>}
