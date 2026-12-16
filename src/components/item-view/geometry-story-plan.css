@@ -34,3 +34,6 @@
 .a5-half .geometry-story .problem-response-line { margin-top: 2px; padding: 0; }
 .a5-half .geometry-story[data-story-multiple] .problem-response-line:has(.response-value) .response-label { display: none; }
 .a5-half .geometry-story[data-story-multiple] .response-value { font-size: .94em; line-height: 1.2; }
+
+[data-perimeter-outline] .geometry-story .draft-pad { height: auto; min-height: 0; }
+.a5-half [data-perimeter-outline] .geometry-story[data-story-multiple] .geometry-story-work { grid-template-columns: minmax(0, 1fr); }

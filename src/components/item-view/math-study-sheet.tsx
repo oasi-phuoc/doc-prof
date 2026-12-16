@@ -127,7 +127,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
     )),
   })
   if (examples.length) sections.push({
-    title: 'J’utilise',
+    title: geometry?.examplesTitle ?? 'J’utilise',
     content: (
       <div className="addition-theory-examples math-study-examples" data-ruler-examples={examples.some(example => example.ruler) || undefined}>
         {examples.map((example) => (

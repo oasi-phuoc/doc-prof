@@ -12,13 +12,14 @@ type GeometryChapterContent = {
 function chapter(
   source: string,
   [recall, context, warning]: readonly [string, string, string],
-  examples: readonly [Example, Example],
+  examples: readonly Example[],
   changes?: Partial<MathTheoryLesson>,
+  examplesTitle?: string,
 ): GeometryChapterContent {
   return {
     source, warning, changes,
     geometry: {
-      recall, context,
+      recall, context, examplesTitle,
       examples: examples.map(([label, text, calculation]) => ({ label, text, calculation })),
     },
   }
@@ -135,10 +136,14 @@ const geometryTheoryContent: Readonly<Record<string, readonly GeometryChapterCon
   ],
   perimetres: [
     chapter('perimetres',
-      ['Le périmètre est une longueur. Tous les côtés doivent être exprimés dans la même unité avant de les additionner.',
-        'Je cherche la longueur d’une bordure qui fait le tour d’un terrain.', 'Faites le tour complet et comptez chaque côté une fois.'],
-      [['Mettre dans la même unité', 'Les côtés d’un triangle mesurent 3 cm, 40 mm et 5 cm. Je transforme 40 mm en 4 cm.', '3 + 4 + 5 = 12 cm.'],
-        ['Prévoir une clôture', 'Le tour d’un terrain mesure 26 m. L’ouverture de l’entrée mesure 1 m.', '26 − 1 = 25 m de clôture.']]),
+        ['Le périmètre est la longueur du contour. Je compte chaque côté une fois, dans la même unité.',
+          'Je cherche la longueur d’une bordure qui fait le tour d’un terrain.', 'Convertis les mesures dans la même unité avant de calculer.'],
+        [
+          ['Carré ou losange', 'P = 4 × côté', 'Côté de 4 cm → 4 × 4 = 16 cm'],
+          ['Rectangle ou parallélogramme', 'P = 2 × (un côté + le côté voisin)', 'Côtés de 5 cm et 3 cm → 2 × (5 + 3) = 16 cm'],
+          ['Triangle', 'P = côté 1 + côté 2 + côté 3', '3 cm, 40 mm et 5 cm → 3 + 4 + 5 = 12 cm'],
+          ['Trapèze', 'P = somme des quatre côtés', '4 cm, 5 cm, 6 cm et 5 cm → 4 + 5 + 6 + 5 = 20 cm'],
+        ], undefined, 'J’utilise la formule'),
     chapter('perimetres-cotes-egaux',
       ['Le carré et le losange ont quatre côtés égaux. Le rectangle et le parallélogramme ont leurs côtés opposés de même longueur.',
         'Je calcule la longueur d’un cadre en regroupant les côtés égaux.', 'Pour le rectangle, additionnez une longueur et une largeur, puis doublez. Pour quatre côtés égaux, multipliez un côté par 4.'],

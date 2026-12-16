@@ -940,14 +940,18 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
   )
 }
 
-export function ConvertRow({ item, mode }: { item: MathItem; mode: PreviewMode }) {
+export function ConvertRow({ item, mode, aligned = false }: { item: MathItem; mode: PreviewMode; aligned?: boolean }) {
   const show = mode === 'answers'
   const convert = item.convert!
   const answer = item.answer.replace(new RegExp(`\\s*${convert.to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '')
   return (
-    <div className="convert-row" aria-label="Conversion">
-      <span className="convert-value">{convert.value}</span>
-      <span className="convert-unit">{convert.from}</span>
+    <div className={`convert-row${aligned ? ' is-aligned' : ''}`} aria-label="Conversion">
+      {aligned
+        ? <span className="convert-given">{convert.value}{'\u00a0'}{convert.from}</span>
+        : <>
+          <span className="convert-value">{convert.value}</span>
+          <span className="convert-unit">{convert.from}</span>
+        </>}
       <span className="convert-eq">=</span>
       <span className={`answer-line-field ${show ? 'filled' : ''}`}>{show ? answer : '\u00a0'}</span>
       <span className="convert-unit">{convert.to}</span>

@@ -35,7 +35,7 @@ import {
 import { numberToFrench } from '@/francais/french-numbers'
 import { generateDecomposeItem } from './decompose'
 import { SUBTRACTION_TABLE, isOperationTable, additionTableVariant, generateOpTableItem } from './op-table'
-import { generatePerimetreCompose } from './perimetre-compose'
+import { generatePerimetreComposeItems } from './perimetre-compose'
 import { generateLengthConversionBatch, tryGenerateConversion } from './conversions'
 import { tryGenerateConversionPractice } from './conversion-practice'
 import { tryGenerateTpmItems } from '@/tpm/items'
@@ -141,6 +141,7 @@ export function generateItems(
   if (typeId === PERIMETER_FIGURES || typeId === PERIMETER_MISSING) {
     return perimeterFigureItems(rng, count, difficulty, coordOptions?.numeracyVariant, range, typeId === PERIMETER_MISSING)
   }
+  if (typeId === 'perimetres-composees') return generatePerimetreComposeItems(rng, count, difficulty, range)
   if (typeId === PERIMETER_CIRCLE) {
     const missing = coordOptions?.numeracyVariant === 'rayon'
     const source = missing ? PERIMETER_CIRCLE_RADIUS : PERIMETER_CIRCLE
@@ -877,9 +878,6 @@ function generateOne(
       return generateSystemSubstitution(rng)
     case 'equations-systeme-add':
       return generateSystemAddition(rng)
-    case 'perimetres-composees': {
-      return generatePerimetreCompose(rng, difficulty, range)
-    }
     case 'reperage-lire': {
       const x = int(rng, -4, 5)
       const y = int(rng, -4, 5)

@@ -12,6 +12,8 @@ try {
   const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
   const { PERIMETER_FIGURES, PERIMETER_MISSING, perimeterFigureItems, perimeterWorksheetItem } =
     await server.ssrLoadModule('/src/math/mesures.ts')
+  const { compositeTemplateCount, compositeTemplateItem } = await server.ssrLoadModule('/src/math/perimetre-compose.ts')
+  const { HIDDEN_PERIMETERS, measurementWorkshopItems } = await server.ssrLoadModule('/src/math/measurement-workshop.ts')
   const { demoRecipe } = await server.ssrLoadModule('/src/interactive/demo.ts')
   const { prepareGame } = await server.ssrLoadModule('/src/interactive/domain/plan.ts')
   const { applyPlanOptions, DEFAULT_PLAN_OPTIONS } = await server.ssrLoadModule('/src/interactive/domain/plan-options.ts')
@@ -22,11 +24,11 @@ try {
   const { competitionQuiz, parseCompetitionQuiz, createCompetition, competitionStep, competitionView } = await server.ssrLoadModule('/src/interactive/competition/core.ts')
   const base = demoRecipe()
   const families = ['perimetres-carre', 'perimetres-rectangle', 'aires-carre', 'aires-rectangle', 'perimetres-carre-manquant', 'perimetres-rectangle-manquant', 'aires-carre-manquant', 'aires-rectangle-manquant']
-  await test('perimeter variants group the figures and offer 100 different irregular contours', () => {
+  await test('regular figures and missing-side polygons retain distinct perimeter variants', () => {
     const menu = typesForTopic('perimetres').map(type => type.id)
     assert(menu.includes(PERIMETER_FIGURES) && menu.includes(PERIMETER_MISSING))
     assert(!menu.includes('perimetres-carre') && !menu.includes('perimetres-carre-manquant'))
-    const polygons = perimeterFigureItems(createRng(29), 100, 'facile', 'polygone')
+    const polygons = perimeterFigureItems(createRng(29), 100, 'facile', 'polygone', undefined, true)
     assert.equal(new Set(polygons.map(item => JSON.stringify(item.dims.polygon.vertices))).size, 100)
     for (const { dims: { polygon } } of polygons) {
       assert(polygon.vertices.length >= 5)
@@ -35,12 +37,28 @@ try {
     assert(polygons.some(({ dims }) => new Set(dims.polygon.sides).size < dims.polygon.sides.length))
     for (const exerciseType of [PERIMETER_FIGURES, PERIMETER_MISSING]) {
       const { items } = buildPage({ ...defaultPage('géométrie'), topic: 'perimetres', exerciseType, numeracyVariant: 'mixte', count: 7 }, 29)
-      assert.equal(new Set(items.map(item => item.figure)).size, 7)
+      assert.equal(new Set(items.map(item => item.figure)).size, exerciseType === PERIMETER_FIGURES ? 6 : 7)
       assert(items.every(item => {
         const printed = perimeterWorksheetItem(item)
         return printed.hideItemNumber && !printed.prompt?.includes('Calculez')
       }))
     }
+  })
+  await test('perimeter banks provide 150 distinct outlines and 100 distinct cloud scenarios', () => {
+    assert.equal(compositeTemplateCount(), 150)
+    const drawings = Array.from({ length: 150 }, (_, index) => compositeTemplateItem(index, createRng(18), 'moyen'))
+    assert.equal(new Set(drawings.map(item => item.compositeScene.outline)).size, 150)
+    assert(drawings.every(item => Number(item.answer.replace(' cm', '').replace(',', '.')) > 0))
+    const cases = new Map()
+    for (let seed = 1; seed <= 300; seed++) {
+      for (const { measurementWorkshop: workshop } of measurementWorkshopItems(HIDDEN_PERIMETERS, 8, createRng(seed), 'moyen')) {
+        cases.set(workshop.hiddenPerimeter.scenario, workshop.questions.map(question => question.prompt).join(' '))
+        assert(workshop.marks.filter(mark => mark.kind === 'polygon').every(mark => mark.fill === 'none'))
+        assert(Number(workshop.questions[2].solution.split(' = ').at(-1).replace(' cm', '').replace(',', '.')) > 0)
+      }
+    }
+    assert.equal(cases.size, 100)
+    assert.equal(new Set(cases.values()).size, 100)
   })
   const source = (figure, dims, prompt, answer, other = {}) => ({ layout: 'geo', figure, dims, prompt, answer, responseAnswer: answer, ...other })
   const unitOf = text => /\s(mm|cm|dm|m|km)(²|2)?$/.exec(text)

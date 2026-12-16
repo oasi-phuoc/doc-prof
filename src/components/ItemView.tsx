@@ -151,6 +151,7 @@ export const ItemView = memo(function ItemView({
   santeVocabulary = false,
   schoolVocabulary = false,
   mathInstructions = false,
+  alignLengthConversion = false,
   coordQuestionPadding,
   expandReadingChart = false,
   mathAnswerColor,
@@ -213,6 +214,7 @@ export const ItemView = memo(function ItemView({
   santeVocabulary?: boolean
   schoolVocabulary?: boolean
   mathInstructions?: boolean
+  alignLengthConversion?: boolean
   expandReadingChart?: boolean
   mathAnswerColor?: string
   mathStudyLayout?: boolean
@@ -686,7 +688,7 @@ export const ItemView = memo(function ItemView({
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&
           (item.priorityResponse ? <PriorityResponseRow item={item} mode={mode} number={item.priorityResponse === 'rewrite' ? itemNumber : undefined} />
-            : item.convert ? <ConvertRow item={item} mode={mode} /> : <InlinePrompt item={item} mode={mode} />)}
+            : item.convert ? <ConvertRow item={item} mode={mode} aligned={alignLengthConversion} /> : <InlinePrompt item={item} mode={mode} />)}
         {isInlineDraft ? (
           <div
             className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`}

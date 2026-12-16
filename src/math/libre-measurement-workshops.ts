@@ -5,7 +5,7 @@ import { areaHalfCells, buildMissingPile, cubeLayers,
   TWO_UNITS_MAX_LENGTH, TWO_UNITS_MAX_REFERENCE_LENGTH, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildContours, contourBank, contourValues } from './geometry-contours'
 import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights,
-  buildHiddenSides, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
+  buildHiddenSides, hiddenRectangleWidth, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
   elapsedTime, HIDDEN_PERIMETERS, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, restoreBalanceWeights, squareUnits,
   type DrawingMark, type MeasurementWorkshop } from './measurement-workshop'
 import { aquariumCapacity, compareBalls, comparePyramid, cubicUnits, cylindricalTank, notchedSolid,
@@ -147,16 +147,16 @@ const setups: Partial<Record<string, Setup>> = {
     },
   },
   [HIDDEN_PERIMETERS]: {
-    fields: [length('Côté du carré orange'), length('Longueur du rectangle violet'),
-      length('Largeur du rectangle violet'), length('Longueur du rectangle vert')],
-    build: ([side, a, b, c], _position, saved) => {
-      if (c! >= a! + b!) return 'Le rectangle vert doit avoir une largeur supérieure à zéro.'
-      const cloud = saved.marks.find(mark => mark.kind === 'perimeter-cloud')
-      return buildHiddenSides(side!, a!, b!, c!, cloud?.variant)
+    fields: [length('Premier côté de A'), length('Premier côté de B'), length('Autre côté de B'),
+      length('Côté visible de C'), length('Autre côté de A')],
+    build: ([a, b, otherB, c, otherA], _position, saved) => {
+      if (hiddenRectangleWidth(a!, b!, otherB!, c!, saved.hiddenPerimeter?.scenario, otherA) <= 0)
+        return 'Le côté caché de C doit avoir une longueur supérieure à zéro.'
+      return buildHiddenSides(a!, b!, otherB!, c!, saved.hiddenPerimeter, otherA)
     },
     recover: saved => {
       const [length, width, side, green] = labels(saved, 'cm')
-      return [side!, length!, width!, green!]
+      return [side!, length!, width!, green!, side!]
     },
   },
   'mesures-perimetres-segments': {
@@ -314,7 +314,8 @@ export function measurementWorkshopGeometryEditor(item: MathItem, type: string) 
   }
   const setup = setups[type]
   if (!setup) return
-  const values = activity.values ?? setup.recover?.(activity)
+  const values = type === HIDDEN_PERIMETERS && activity.values?.length === 4
+    ? [...activity.values, activity.values[0]!] : activity.values ?? setup.recover?.(activity)
   if (!values || values.length < setup.fields.length || values.some(value => !Number.isFinite(value))) return
   let previous = values.slice(0, setup.fields.length)
   if (type === geometryPractice.reduction || type === 'figures-points-et-intersection') {

@@ -282,64 +282,62 @@
     {
       "id": "conversions-masses-theorie",
       "title": "Convertir des masses",
-      "question": "Comment écrire en grammes une masse lue en kilogrammes ?",
-      "goal": "Je trouve la relation entre l’unité de départ et l’unité demandée.",
+      "question": "Comment passer des kilogrammes aux grammes avec le tableau des masses ?",
+      "goal": "J’utilise le tableau t – kg – g – mg pour changer d’unité.",
       "word": [
         "Masse",
-        "Grandeur mesurée avec une balance. On peut l’exprimer en grammes ou en kilogrammes."
+        "Grandeur que l’on mesure avec une balance. Les unités du tableau sont la tonne, le kilogramme, le gramme et le milligramme."
       ],
       "steps": [
-        "Une tonne vaut 1 000 kg. Un kilogramme vaut 1 000 g. Un gramme vaut 1 000 mg.",
-        "Je lis 1,75 kg sur la balance. Je repère le kilogramme comme unité de départ.",
-        "Pour exprimer cette masse en grammes, je multiplie 1,75 par 1 000.",
-        "Dans l’autre sens, je divise les grammes par 1 000 pour obtenir des kilogrammes.",
-        "Dans le tableau, trois rangs de chiffres séparent la tonne du kilogramme, comme le kilogramme du gramme."
+        "Je retiens les équivalences : 1 t = 1 000 kg, 1 kg = 1 000 g et 1 g = 1 000 mg.",
+        "Le tableau a une case sous t et trois sous chacune des autres unités. Pour écrire 1,075 kg, je place le 1 dans la dernière case du groupe kg, puis 0, 7 et 5 dans les cases du groupe g.",
+        "Pour lire en grammes, je place la virgule après la dernière case du groupe g. Sans chiffre après la virgule, je lis 1 075 g.",
+        "Vers l’unité voisine plus petite, je multiplie par 1 000. Vers l’unité voisine plus grande, je divise par 1 000. Je répète l’opération s’il y a plusieurs passages."
       ],
-      "answer": "1,75 kg = 1 750 g. 325 g = 0,325 kg. 2,4 t = 2 400 kg.",
+      "answer": "1,075 kg = 1 075 g. 325 g = 0,325 kg. 2,4 t = 2 400 kg. 750 mg = 0,75 g.",
       "diagram": [
         [
-          "Lecture de la balance",
-          "1,75 kg"
+          "Je pars de",
+          "1,075 kg"
         ],
         [
-          "Relation",
+          "Je multiplie par 1 000",
           "1 kg = 1 000 g"
         ],
         [
-          "Masse en grammes",
-          "1 750 g"
+          "Je lis en grammes",
+          "1 075 g"
         ]
       ]
     },
     {
       "id": "conversions-capacites-theorie",
       "title": "Convertir des capacités",
-      "question": "Quelle quantité de liquide contient le verre doseur ?",
-      "goal": "Je repère l’unité de l’instrument, puis j’exprime la quantité en litres ou dans un sous-multiple.",
+      "question": "Comment exprimer 1,25 litre en centilitres ?",
+      "goal": "J’utilise le tableau des capacités pour convertir une quantité de liquide.",
       "word": [
         "Capacité",
-        "Volume maximal que peut contenir un récipient. Une quantité de liquide peut aussi s’exprimer en litres."
+        "Quantité de liquide qu’un récipient peut contenir. Le litre est l’unité de référence."
       ],
       "steps": [
-        "Je lis l’unité de graduation. Le verre doseur indique des millilitres.",
-        "Je repère le niveau du liquide. Ici, il correspond à 500 mL.",
-        "Un litre vaut 10 dL, 100 cL ou 1 000 mL. De mL à L, je divise donc par 1 000.",
-        "Je peux aussi utiliser le tableau de kL, hL, daL, L, dL, cL et mL.",
-        "Pour passer de 0,75 L à cL, je multiplie par 100. J’obtiens 75 cL."
+        "Je lis les unités du tableau de gauche à droite : kL, hL, daL, L, dL, cL, mL. Chaque colonne contient un chiffre.",
+        "Pour placer 1,25 L, j’écris 1 dans la colonne L, 2 dans la colonne dL et 5 dans la colonne cL.",
+        "Du litre au centilitre, j’avance de deux colonnes vers la droite : je multiplie par 10 deux fois et je lis 125 cL.",
+        "Vers la gauche, je divise par 10 à chaque colonne. Si une case manque entre les chiffres et l’unité d’arrivée, j’écris un zéro."
       ],
-      "answer": "500 mL = 0,5 L. 75 cL = 0,75 L. 3 dL = 30 cL = 300 mL.",
+      "answer": "1,25 L = 125 cL = 1 250 mL. 500 mL = 0,5 L. 3 dL = 0,3 L.",
       "diagram": [
         [
-          "Niveau",
-          "500 mL"
+          "Je pars de",
+          "1,25 L"
         ],
         [
-          "Relation",
-          "1 000 mL = 1 L"
+          "Je me déplace de deux colonnes",
+          "L → dL → cL"
         ],
         [
-          "En litres",
-          "0,5 L"
+          "Je lis en centilitres",
+          "125 cL"
         ]
       ]
     },

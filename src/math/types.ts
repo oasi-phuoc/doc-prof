@@ -1099,6 +1099,8 @@ export type RealMapSettings = {
   questionSelection?: import('./real-map-practice').MapQuestionSelection
 }
 
+export type PerimeterOutlineColor = 'black' | 'blue' | 'green' | 'purple' | 'varied'
+
 export type ExerciseBlock = {
   countingFrenchCase?: number
   countingChoiceCount?: number
@@ -1513,6 +1515,7 @@ export type ExerciseBlock = {
   questionGapPx?: number
   /** Espace vertical ajouté entre les rangées de questions, en pixels CSS. */
   questionPaddingPx?: number
+  perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
   santeMatchEdits?: Record<string, import('@/sante/pratique-types').SanteMatchEdit>
   santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
@@ -1584,6 +1587,7 @@ export type WorksheetBlock = {
   columns: number
   questionGapPx?: number
   questionPaddingPx?: number
+  perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
   exerciseType: string
   intervalStep?: number

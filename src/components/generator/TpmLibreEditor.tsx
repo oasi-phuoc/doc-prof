@@ -67,6 +67,7 @@ import { problemNumberEditor, textExerciseEditor } from '@/math/libre-text-exerc
 import { spatialExerciseEditor } from '@/math/libre-spatial-exercises'
 import { isSchoolAlgebraExercise, isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { geometryImageChoices } from '@/math/geometry-practice'
+import { MASS_CONVERSION_UNITS } from '@/math/conversions'
 import { compositeTemplateItem, compositeTemplateLabels } from '@/math/perimetre-compose'
 import { COORD_SHAPE_LABEL, COORD_SHAPES, formatCellCoord } from '@/math/coord-reperage'
 import {
@@ -3089,19 +3090,21 @@ function renderFields(
   }
 
   if (item.convert) {
-    const family: ConvertFamily =
+    const massConversion = exerciseType === 'conversions-masse'
+    const cfrLengthConversion = exerciseType === 'tcm-cfr-ex20'
+    const family: ConvertFamily = massConversion ? 'poids' :
       item.convert.family ?? inferConvertFamily(item.convert.from, item.convert.to)
-    // Toutes les unités de la famille (poids : tonne…mg ; longueur : km…mm ; etc.).
-    const fixedLengthUnits = exerciseType === 'tcm-cfr-ex20' ? ['m', 'dm', 'cm', 'mm'] : undefined
-    const unitOpts = unitSelectOptions(family).filter(({ value }) => !fixedLengthUnits || fixedLengthUnits.includes(value))
+    const fixedUnits: readonly string[] | undefined = massConversion ? MASS_CONVERSION_UNITS :
+      cfrLengthConversion ? ['m', 'dm', 'cm', 'mm'] : undefined
+    const unitOpts = unitSelectOptions(family).filter(({ value }) => !fixedUnits || fixedUnits.includes(value))
     const applyConvert = (next: {
       value?: string
       from?: string
       to?: string
       family?: ConvertFamily
     }) => {
-      const nextFamily = next.family ?? family
-      const units = fixedLengthUnits ?? unitsForFamily(nextFamily)
+      const nextFamily = massConversion ? 'poids' : next.family ?? family
+      const units = fixedUnits ?? unitsForFamily(nextFamily)
       let from = next.from ?? item.convert!.from
       let to = next.to ?? item.convert!.to
       if (!units.includes(from)) from = units[Math.min(3, units.length - 1)] ?? units[0]!
@@ -3118,7 +3121,7 @@ function renderFields(
         },
       }
       const recalculated = liveArithmetic ? recalcTpmLibreItem(changed, exerciseType) : changed
-      patch(index, fixedLengthUnits && liveArithmetic
+      patch(index, cfrLengthConversion && liveArithmetic
         ? { ...recalculated, answer: recalculated.answer.replace(' ' + to, ''), prompt: recalculated.prompt + ' □ ' + to }
         : recalculated)
     }
@@ -3140,7 +3143,7 @@ function renderFields(
               onCommit={(value) => applyConvert({ value })}
             />
           </Field>
-          {!liveArithmetic && <Field label="Unité">
+          {!liveArithmetic && !massConversion && <Field label="Unité">
             <LineSelect
               value={family}
               ariaLabel={`Famille d’unités ${index + 1}`}

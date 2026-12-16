@@ -13,7 +13,8 @@ const namedPerimeterFigureLabels = {
   triangle: 'Triangle', trapeze: 'Trapèze', carre: 'Carré', rectangle: 'Rectangle',
   parallelogramme: 'Parallélogramme', losange: 'Losange',
 } as const
-export const PERIMETER_FIGURE_VARIANTS = { ...namedPerimeterFigureLabels, polygone: 'Polygone', mixte: 'Mixte' }
+export const PERIMETER_FIGURE_VARIANTS = { ...namedPerimeterFigureLabels, mixte: 'Mixte' }
+export const PERIMETER_MISSING_VARIANTS = { ...namedPerimeterFigureLabels, polygone: 'Polygone', mixte: 'Mixte' }
 export const PERIMETER_CIRCLE_VARIANTS = { perimetre: 'Périmètre', rayon: 'Rayon' }
 
 export const legacyNamedPerimeterVariants = new Map(Object.keys(namedPerimeterFigureLabels).map(variant =>
@@ -624,7 +625,8 @@ type MeasureFn = (rng: Rng, d: Difficulty, missing: boolean, range?: NumberRange
 
 export function perimeterChoices(type: string): { figure: Figure; label: string }[] {
   const figures = type === 'perimetres-melange' ? Object.keys(perimeterGenerators) as PlanarMeasureFigure[]
-    : type === PERIMETER_FIGURES || type === PERIMETER_MISSING ? ['triangle', ...PERI_QUAD_FIGURES, 'polygon'] as Figure[]
+    : type === PERIMETER_FIGURES ? ['triangle', ...PERI_QUAD_FIGURES] as Figure[]
+      : type === PERIMETER_MISSING ? ['triangle', ...PERI_QUAD_FIGURES, 'polygon'] as Figure[]
     : type.startsWith('perimetres-quadrilatere') ? PERI_QUAD_FIGURES : []
   return figures.map(figure => ({ figure, label: QUAD_SHAPE_LABELS[figure] ??
     (figure === 'triangle' ? 'Triangle' : figure === 'polygon' ? 'Polygone' : 'Cercle') }))
@@ -716,7 +718,7 @@ function boundedMeasureRange(range: NumberRange, factor: number, power = 1, prec
 export function perimeterFigureItems(
   rng: Rng, count: number, difficulty: Difficulty, variant?: string, range: NumberRange = PERIMETER_DEFAULT_RANGE, missing = false,
 ): MathItem[] {
-  const names = variant === 'mixte' ? Object.keys(namedPerimeterFigureLabels)
+  const names = variant === 'mixte' || (!missing && variant === 'polygone') ? Object.keys(namedPerimeterFigureLabels)
     : variant === 'polygone' ? []
       : [variant && Object.hasOwn(namedPerimeterFigureLabels, variant) ? variant : 'triangle']
   const generators = names.flatMap(name => {
@@ -724,7 +726,7 @@ export function perimeterFigureItems(
     const dimensions = boundedDimensions('perimeter', figure, range)
     return dimensions ? [() => perimeterGenerators[figure](rng, difficulty, missing, dimensions)] : []
   })
-  if (variant === 'polygone' || variant === 'mixte') {
+  if (missing && (variant === 'polygone' || variant === 'mixte')) {
     const templates = shuffle(rng, perimeterPolygonBank.flatMap(vertices => {
       const dimensions = boundedMeasureRange(range, vertices.length, 1, 1000)
       return dimensions ? [{ vertices, dimensions }] : []

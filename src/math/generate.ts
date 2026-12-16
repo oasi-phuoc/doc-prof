@@ -61,7 +61,7 @@ import { angleCardLayout, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPT
   isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
 import { TOWN_MAP, isTownMapReliefQuestion, townMapItem, townMapPresentationFor } from './town-map'
 import { ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, CHOOSE_SOLID, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, expandSolidPlanGrid, SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
-import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
+import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_MISSING } from './mesures'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
@@ -711,7 +711,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       ? compareLine ? type?.instruction
         : `Comparez les ${config.exerciseType === 'addition-comparer' ? 'sommes' : 'différences'}. Entourez le bon symbole.`
       : undefined
-  const perimeterMarks = (config.exerciseType === PERIMETER_FIGURES || config.exerciseType === PERIMETER_MISSING) &&
+  const perimeterMarks = config.exerciseType === PERIMETER_MISSING &&
     (config.numeracyVariant === 'polygone' || config.numeracyVariant === 'mixte')
   const defaultInstruction = exerciseTypeById[instructionType]?.instruction
   return {
@@ -1486,6 +1486,7 @@ export function buildPage(
       answerLineWidthPx: block.answerLineWidthPx,
       answerLineAutoWidth: block.answerLineAutoWidth,
       questionPaddingPx: block.questionPaddingPx,
+      perimeterOutlineColor: block.perimeterOutlineColor,
       solidViewDoublePerspective: block.solidViewDoublePerspective,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,

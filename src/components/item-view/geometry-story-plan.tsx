@@ -1,11 +1,11 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
-import type { GeometryStoryProblem, StoryShape, StorySketch } from '@/math/geometry-story-problems'
+import { PERIMETER_STORIES, type GeometryStoryProblem, type StoryShape, type StorySketch } from '@/math/geometry-story-problems'
 import './geometry-story-plan.css'
 
 const colors = ['#b7dce5', '#f5ccab', '#d3def3']
 
-function paintPlan({ shapes, guides, labels }: StorySketch) {
+function paintPlan({ shapes, guides, labels }: StorySketch, outline?: string) {
   if (typeof document === 'undefined' || !shapes.length) return
   const points = shapes.flatMap(shape => 'points' in shape ? shape.points : [
     [shape.center[0] - shape.radius, shape.center[1] - shape.radius] as const,
@@ -41,16 +41,16 @@ function paintPlan({ shapes, guides, labels }: StorySketch) {
   shapes.forEach((shape, index) => {
     ctx.beginPath()
     path(ctx, shape)
-    if (shape.hole) {
+    if (!outline && shape.hole) {
       ctx.save()
       ctx.globalCompositeOperation = 'destination-out'
       ctx.fill()
       ctx.restore()
-    } else {
+    } else if (!outline) {
       ctx.fillStyle = colors[index % colors.length]!
       ctx.fill()
     }
-    ctx.strokeStyle = '#294454'
+    ctx.strokeStyle = outline || '#294454'
     ctx.lineWidth = 1.7
     ctx.lineJoin = 'round'
     ctx.stroke()
@@ -76,8 +76,17 @@ function paintPlan({ shapes, guides, labels }: StorySketch) {
 }
 
 export function GeometryStoryPlan({ story }: { story: GeometryStoryProblem }) {
-  const source = useMemo(() => paintPlan(story.plan), [story.plan])
-  return <figure className="geometry-story-plan">
+  const perimeter = story.source.type === PERIMETER_STORIES
+  const figure = useRef<HTMLElement>(null)
+  const [stroke, setStroke] = useState('#252832')
+  useLayoutEffect(() => {
+    if (perimeter && figure.current) {
+      const color = getComputedStyle(figure.current).getPropertyValue('--perimeter-ink').trim()
+      setStroke(color || '#252832')
+    }
+  })
+  const source = useMemo(() => paintPlan(story.plan, perimeter ? stroke : undefined), [story.plan, perimeter, stroke])
+  return <figure className="geometry-story-plan" ref={figure}>
     <WorksheetImage src={story.illustration} alt="" editable={false} applyOverrides={false} />
     {source && <img src={source} alt={`Plan des formes pour ${story.title.toLocaleLowerCase('fr')}`} />}
   </figure>

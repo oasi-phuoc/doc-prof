@@ -5,13 +5,13 @@
 .park-perimeter-plan{position:relative;isolation:isolate;aspect-ratio:3/2;outline:1px solid var(--line);container-type:inline-size}
 .park-perimeter-plan>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .park-contour-segment,.park-contour-circle{
-  position:absolute;z-index:1;background:var(--purple);box-shadow:0 0 0 1px #fff;
+  position:absolute;z-index:1;background:var(--perimeter-ink, var(--purple));box-shadow:0 0 0 1px #fff;
 }
 .park-contour-segment{height:3px;transform-origin:0 50%;border-radius:1px}
 .park-contour-segment.is-dashed{
   background:none;border-block-start:2px dashed #222;box-shadow:0 -1px 0 #fff;height:0;
 }
-.park-contour-circle{background:none;border:3px solid var(--purple);border-radius:50%;box-sizing:border-box}
+.park-contour-circle{background:none;border:3px solid var(--perimeter-ink, var(--purple));border-radius:50%;box-sizing:border-box}
 .park-contour-circle.is-haut{border-radius:50% 50% 0 0 / 100% 100% 0 0}
 .park-contour-circle.is-bas{border-radius:0 0 50% 50% / 0 0 100% 100%}
 .park-map-measure,.park-map-vertex,.park-circle-center{position:absolute;z-index:2;transform:translate(-50%,-50%)}
@@ -21,7 +21,7 @@
   box-shadow:0 1px 2px #1228;font-variant-numeric:tabular-nums;
 }
 .park-map-measure.is-corrected{color:var(--purple)}
-.park-map-vertex,.park-circle-center{background:var(--purple);color:#fff;border:1px solid #fff;border-radius:50%}
+.park-map-vertex,.park-circle-center{background:var(--perimeter-ink, var(--purple));color:#fff;border:1px solid #fff;border-radius:50%}
 .park-map-vertex{display:grid;place-items:center;width:1.3em;height:1.3em;font-size:clamp(7px,2.2cqi,12px);font-weight:750}
 .park-circle-center{width:5px;height:5px}
 .park-perimeter-questions{display:grid;gap:.65em 1.3em;font-size:.93em}

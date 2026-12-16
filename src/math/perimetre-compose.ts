@@ -1,6 +1,7 @@
+import { buildCompositeContour, compositeContourBank } from './composite-contours'
 import { pickInRange, type NumberRange } from './difficulty'
 import { PERIMETER_DEFAULT_RANGE } from './mesures'
-import { int, pick, type Rng } from './rng'
+import { int, shuffle, type Rng } from './rng'
 import type { CompositeLabel, CompositeRight, CompositeScene, CompositeTick, Difficulty, MathItem } from './types'
 
 const PI = 3.14
@@ -227,15 +228,15 @@ function cushion(rng: Rng, difficulty: Difficulty): Draft {
 /** Grande arche moins deux petites encoches. */
 function archBites(rng: Rng, difficulty: Difficulty): Draft {
   const R = nLen(rng, difficulty, 4, 7)
-  const r = r2(R / 2)
+  const r = R / 2
   return {
     scene: {
       outline: `M 36 150 A 94 94 0 0 1 224 150 A 47 47 0 0 1 130 150 A 47 47 0 0 1 36 150 Z`,
       helpers: [{ d: 'M 36 150 H 224', dashed: true }],
-      labels: [lab(83, 194, cm(R))],
+      labels: [lab(83, 194, `d = ${cm(R)}`)],
       ticks: [tick(36, 150, 130, 150, 1), tick(130, 150, 224, 150, 1)],
     },
-    calc: `3,14 × ${fmt(R)} + 3,14 × ${fmt(r)} + 3,14 × ${fmt(r)}`,
+    calc: `3,14 × ${fmt(R)} + 2 × (3,14 × ${fmt(R)} ÷ 2)`,
     value: r2(PI * R + 2 * PI * r),
     usesPi: true,
   }
@@ -357,7 +358,7 @@ function threeQuarter(rng: Rng, difficulty: Difficulty): Draft {
 function cutCorner(rng: Rng, difficulty: Difficulty): Draft {
   const L = nLen(rng, difficulty, 8, 12)
   const H = nLen(rng, difficulty, 5, 8)
-  const cut = nLen(rng, difficulty, 2, 3)
+  const cut = Math.min(nLen(rng, difficulty, 2, 3), L * .8, H * .8)
   const x0 = 40
   const y0 = 40
   const w = 180
@@ -379,29 +380,31 @@ function cutCorner(rng: Rng, difficulty: Difficulty): Draft {
         right(x0, y0 + h, 1, 0, 0, -1),
       ],
     },
-    calc: `x = ${fmt(cut)} ; ${fmt(L - cut)} + ${fmt(H)} + ${fmt(L)} + ${fmt(H - cut)} + ${fmt(cut)} + ${fmt(cut)}`,
-    value: r2(L - cut + H + L + H - cut + 2 * cut),
+    calc: `x = √(${fmt(cut)}² + ${fmt(cut)}²) ; P = ${fmt(L - cut)} + ${fmt(H)} + ${fmt(L)} + ${fmt(H - cut)} + x`,
+    value: r2(2 * (L + H - cut) + Math.SQRT2 * cut),
     hasX: true,
   }
 }
 
 /** Carré à deux encoches opposées, x = côté (traits). */
 function notchedSquare(rng: Rng, difficulty: Difficulty): Draft {
-  const s = nLen(rng, difficulty, 5, 8)
-  const n = nLen(rng, difficulty, 1, 2)
-  const outline = `M 80 40 L 150 40 L 180 70 L 180 95 L 155 95 L 155 115 L 180 115 L 180 140 L 150 170 L 80 170 L 50 140 L 50 115 L 75 115 L 75 95 L 50 95 L 50 70 Z`
+  const side = nLen(rng, difficulty, 5, 8)
+  const depth = Math.min(nLen(rng, difficulty, 1, 2), side / 3)
+  const inset = 130 * depth / side
   return {
     scene: {
-      outline,
-      labels: [
-        lab(188, 82, cm(s), 'start'),
-        lab(220, 135, cm(n), 'start'),
-        lab(36, 70, 'x', 'end'),
+      outline: `M 65 30 H 195 V 76 H ${195 - inset} V 114 H 195 V 160 H 65 V 114 H ${65 + inset} V 76 H 65 Z`,
+      labels: [lab(130, 23, 'x'), lab(130, 173, cm(side)), lab(204, 60, cm(depth), 'start')],
+      ticks: [
+        tick(65, 30, 195, 30, 1), tick(65, 160, 195, 160, 1),
+        tick(195 - inset, 76, 195, 76, 2), tick(195 - inset, 114, 195, 114, 2),
+        tick(65, 76, 65 + inset, 76, 2), tick(65, 114, 65 + inset, 114, 2),
       ],
-      ticks: [tick(50, 70, 80, 40, 1), tick(150, 40, 180, 70, 1)],
+      rights: [right(65, 30, 1, 0, 0, 1), right(195, 30, -1, 0, 0, 1),
+        right(65, 160, 1, 0, 0, -1), right(195, 160, -1, 0, 0, -1)],
     },
-    calc: `x = ${fmt(s)} ; 4 × ${fmt(s)} + 4 × ${fmt(n)}`,
-    value: r2(4 * s + 4 * n),
+    calc: `x = ${fmt(side)} cm ; P = 4 × ${fmt(side)} + 4 × ${fmt(depth)}`,
+    value: r2(4 * side + 4 * depth),
     hasX: true,
   }
 }
@@ -453,31 +456,25 @@ function trapX(rng: Rng, difficulty: Difficulty): Draft {
   }
 }
 
-/** L, x = grande hauteur. */
+/** Figure en L : je reconstitue la hauteur totale. */
 function ellX(rng: Rng, difficulty: Difficulty): Draft {
-  const a = nLen(rng, difficulty, 6, 9)
-  const b = nLen(rng, difficulty, 3, 4)
-  const t = nLen(rng, difficulty, 2, 3)
-  const outline = `M 50 40 H 200 V 90 H 110 V 150 H 50 Z`
+  const width = nLen(rng, difficulty, 6, 9)
+  const upper = nLen(rng, difficulty, 3, 4)
+  const lower = nLen(rng, difficulty, 2, 3)
+  const height = upper + lower
   return {
     scene: {
-      outline,
+      outline: 'M 50 40 H 200 V 90 H 110 V 150 H 50 Z',
       labels: [
-        lab(125, 30, cm(a)),
-        lab(210, 68, cm(b), 'start'),
-        lab(156, 104, cm(t), 'start'),
+        lab(125, 30, cm(width)),
+        lab(210, 68, cm(upper), 'start'),
+        lab(120, 124, cm(lower), 'start'),
         lab(36, 95, 'x', 'end'),
       ],
-      ticks: [tick(50, 40, 50, 150, 1), tick(50, 40, 200, 40, 1)],
-      rights: [
-        right(50, 40, 1, 0, 0, 1),
-        right(200, 40, -1, 0, 0, 1),
-        right(200, 90, -1, 0, 0, -1),
-        right(50, 150, 1, 0, 0, -1),
-      ],
+      rights: [right(50, 40, 1, 0, 0, 1), right(200, 40, -1, 0, 0, 1), right(50, 150, 1, 0, 0, -1)],
     },
-    calc: `x = ${fmt(a)} ; 4 × ${fmt(a)}`,
-    value: r2(4 * a),
+    calc: `x = ${fmt(upper)} + ${fmt(lower)} = ${fmt(height)} cm. P = 2 × (${fmt(width)} + ${fmt(height)})`,
+    value: r2(2 * (width + height)),
     hasX: true,
   }
 }
@@ -485,30 +482,32 @@ function ellX(rng: Rng, difficulty: Difficulty): Draft {
 function uShape(rng: Rng, difficulty: Difficulty): Draft {
   const L = nLen(rng, difficulty, 7, 11)
   const H = nLen(rng, difficulty, 5, 8)
-  const g = nLen(rng, difficulty, 2, 4)
+  const depth = Math.min(nLen(rng, difficulty, 2, 4), H * .8)
+  const g = Math.min(nLen(rng, difficulty, 2, 4), L * .8)
   const outline = `M 40 40 H 90 V 120 H 170 V 40 H 220 V 150 H 40 Z`
-  const top = r2((L - g) / 2)
+  const top = (L - g) / 2
   return {
     scene: {
       outline,
       labels: [
         lab(130, 168, cm(L)),
         lab(28, 95, cm(H), 'end'),
-        lab(130, -15, `Ouverture : ${cm(g)}`),
+        lab(130, 19, `Ouverture : ${cm(g)}`),
+        { x: 99, y: 81, text: cm(depth), anchor: 'start' },
         lab(65, 30, cm(top)),
       ],
       ticks: [
         tick(40, 40, 40, 150, 1),
         tick(220, 40, 220, 150, 1),
-        tick(90, 40, 90, 120, 1),
-        tick(170, 40, 170, 120, 1),
-        tick(40, 40, 90, 40, 2),
-        tick(170, 40, 220, 40, 2),
+        tick(90, 40, 90, 120, 2),
+        tick(170, 40, 170, 120, 2),
+        tick(40, 40, 90, 40, 3),
+        tick(170, 40, 220, 40, 3),
       ],
       rights: [right(40, 150, 1, 0, 0, -1), right(220, 150, -1, 0, 0, -1)],
     },
-    calc: `${fmt(L)} + 2 × ${fmt(H)} + ${fmt(g)} + 2 × ${fmt(H)} + 2 × ${fmt(top)}`,
-    value: r2(2 * L + 4 * H),
+    calc: `2 × (${fmt(L)} + ${fmt(H)}) + 2 × ${fmt(depth)}`,
+    value: r2(2 * (L + H + depth)),
   }
 }
 
@@ -588,10 +587,11 @@ function frameRect(rng: Rng, difficulty: Difficulty): Draft {
 
 function halfRing(rng: Rng, difficulty: Difficulty): Draft {
   const R = nLen(rng, difficulty, 5, 7)
-  const r = nLen(rng, difficulty, 2, 3)
+  const r = Math.min(nLen(rng, difficulty, 2, 3), R * .75)
+  const inner = 80 * r / R
   return {
     scene: {
-      outline: `M 50 140 A 80 80 0 0 1 210 140 H 176 A 46 46 0 0 0 84 140 Z`,
+      outline: `M 50 140 A 80 80 0 0 1 210 140 H ${130 + inner} A ${inner} ${inner} 0 0 0 ${130 - inner} 140 Z`,
       helpers: [{ d: 'M 50 140 H 210', dashed: true }],
       labels: [lab(130, 28, `R = ${cm(R)}`), lab(130, 150, `r = ${cm(r)}`)],
     },
@@ -846,6 +846,7 @@ function cutHex(rng: Rng, difficulty: Difficulty): Draft {
   const B = nLen(rng, difficulty, 7, 10)
   const h = nLen(rng, difficulty, 4, 6)
   const s = nLen(rng, difficulty, 3, 5)
+  const shortSide = Math.min(nLen(rng, difficulty, 2, 3), h * .8)
   return {
     scene: {
       outline: `M 50 70 L 90 36 H 200 V 150 H 50 Z`,
@@ -854,11 +855,12 @@ function cutHex(rng: Rng, difficulty: Difficulty): Draft {
         lab(222, 95, cm(h), 'start'),
         lab(145, 26, cm(s)),
         lab(60, 46, 'x'),
+        lab(42, 111, cm(shortSide), 'end'),
       ],
       ticks: [tick(50, 70, 90, 36, 1), tick(90, 36, 200, 36, 1)],
     },
-    calc: `x = ${fmt(s)} ; ${fmt(B)} + ${fmt(h)} + ${fmt(B - s)} + ${fmt(s)} + ${fmt(h)} + ${fmt(s)}`,
-    value: r2(B + h + B - s + s + h + s),
+    calc: `x = ${fmt(s)} ; ${fmt(B)} + ${fmt(h)} + ${fmt(shortSide)} + 2 × ${fmt(s)}`,
+    value: r2(B + h + shortSide + 2 * s),
     hasX: true,
   }
 }
@@ -903,31 +905,39 @@ const MAKERS: Array<(rng: Rng, difficulty: Difficulty) => Draft> = [
   doubleEll,
 ]
 
-export function generatePerimetreCompose(rng: Rng, difficulty: Difficulty, range?: NumberRange): MathItem {
-  activeRange = range
-  try {
-    const draft = pick(rng, MAKERS)(rng, difficulty)
-    return { ...itemOf(draft), prompt: draft.hasX ? 'Calculez x.' : undefined }
-  } finally {
-    activeRange = undefined
-  }
+export function generatePerimetreComposeItems(rng: Rng, count: number, difficulty: Difficulty, range?: NumberRange): MathItem[] {
+  const indices = shuffle(rng, compositeTemplateLabels.map((_, index) => index))
+  return Array.from({ length: count }, (_, index) => compositeTemplateItem(indices[index % indices.length]!, rng, difficulty, range)!)
 }
 
 export function compositeTemplateCount(): number {
-  return MAKERS.length
+  return compositeTemplateLabels.length
 }
 
 export const compositeTemplateLabels = [
   'Maison avec annexe', 'Drapeau rectangulaire', 'Cerf-volant découpé', 'Coussin', 'Arc découpé', 'Chapelle',
   'Bac arrondi', 'Stade', 'Trois quarts de cercle', 'Coin coupé', 'Carré avec encoche', 'Maison avec longueur à trouver',
-  'Trapèze avec longueur à trouver', 'Figure en L', 'Hexagone tronqué', 'Figure en U', 'Figure en T', 'Croix',
+  'Trapèze avec longueur à trouver', 'Figure en L', 'Pentagone avec côtés égaux', 'Figure en U', 'Figure en T', 'Croix',
   'Escalier à deux marches', 'Escalier à trois marches', 'Cadre rectangulaire', 'Demi-anneau', 'Éventail',
   'Cornet de glace', 'Flèche', 'Hexagone', 'Fenêtre cintrée', 'Pont', 'Figure en Z', 'Figure en H',
   'Drapeau triangulaire', 'Cerf-volant avec queue', 'Secteur de cercle', 'Rectangle et quarts de cercle',
   'Coin plié', 'Losange découpé', 'Double L',
+  ...compositeContourBank.map(({ name }) => name),
 ] as const
 
-export function compositeTemplateItem(index: number, rng: Rng, difficulty: Difficulty): MathItem | undefined {
-  const maker = MAKERS[index]
-  return maker ? { ...itemOf(maker(rng, difficulty)), compositeTemplate: index } : undefined
+export function compositeTemplateItem(index: number, rng: Rng, difficulty: Difficulty, range?: NumberRange): MathItem | undefined {
+  activeRange = range
+  try {
+    const maker = MAKERS[index]
+    if (maker) {
+      const draft = maker(rng, difficulty)
+      return { ...itemOf(draft), prompt: draft.hasX ? 'Calculez x.' : undefined, compositeTemplate: index }
+    }
+    const contour = index - MAKERS.length
+    if (!compositeContourBank[contour]) return undefined
+    const draft = buildCompositeContour(contour, nLen(rng, difficulty, 2, 8), nLen(rng, difficulty, 1, 6))
+    return { ...itemOf(draft), prompt: draft.prompt, compositeTemplate: index }
+  } finally {
+    activeRange = undefined
+  }
 }

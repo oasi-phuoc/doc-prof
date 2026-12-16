@@ -39,6 +39,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     columns: page.columns,
     questionGapPx: page.questionGapPx,
     questionPaddingPx: page.questionPaddingPx,
+    perimeterOutlineColor: page.perimeterOutlineColor,
     columnGapPx: page.columnGapPx,
     santeMatchEdits: page.santeMatchEdits,
     santeDefinitionFormat: page.santeDefinitionFormat,

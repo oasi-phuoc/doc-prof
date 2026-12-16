@@ -186,6 +186,7 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       inlineBlankPx: page.inlineBlankPx,
       questionGapPx: page.questionGapPx,
       questionPaddingPx: page.questionPaddingPx,
+      perimeterOutlineColor: page.perimeterOutlineColor,
       columnGapPx: page.columnGapPx,
       answerLineHeightPx: page.answerLineHeightPx,
       answerLineWidthPx: page.answerLineWidthPx,
@@ -724,6 +725,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
       className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
       {...spacingAttributes}
       data-exercise-type={block.exerciseType}
+      data-perimeter-outline={!isTheoryBlock && exerciseTypeById[block.exerciseType]?.topic === 'perimetres'
+        ? block.perimeterOutlineColor ?? 'default' : undefined}
       data-chart-page={chartPage || undefined}
       data-fill-picture-page={chartPage || angleCards || [CLASSIFY_ANGLES, FIGURE_PROPERTIES, geometryPractice.protractor, READ_TEMPERATURE, TEMPERATURE_VARIATION].includes(block.exerciseType) || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
@@ -983,6 +986,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${itemKey ?? ''}-${tcfFormMode ?? ''}`}
               item={isGroupedPerimeterExercise(block.exerciseType) ? perimeterWorksheetItem(printableItem) : printableItem}
               mathInstructions={mathInstruction}
+              alignLengthConversion={domain === 'géométrie' && block.exerciseType === 'conversions-longueur'}
               mathAnswerColor={mathInstruction ? themeColor : undefined}
               assessmentPoints={isLogistiqueDomain(domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0
                 ? formatPointsLabel(item.points ?? perQ) : undefined}

@@ -9,8 +9,8 @@ function solvedTable(practice: ConversionTableData) {
 
 export const conversionTheoryVisuals: Readonly<Record<string, ReactNode>> = {
   conversions: solvedTable({ kind: 'table', family: 'longueur', value: 1.5, from: 'm', to: 'cm' }),
-  'conversions-masses-theorie': <MeasurementScale scale={{ kind: 'mass', unit: 'kg', step: 0.25, tick: 7 }} />,
-  'conversions-capacites-theorie': <MeasurementScale scale={{ kind: 'capacity', unit: 'mL', step: 100, tick: 5 }} />,
+  'conversions-masses-theorie': solvedTable({ kind: 'table', family: 'poids', value: 1.075, from: 'kg', to: 'g' }),
+  'conversions-capacites-theorie': solvedTable({ kind: 'table', family: 'litre', value: 1.25, from: 'L', to: 'cL' }),
   'conversions-aires-theorie': <ConversionShapeDiagram shape={{ kind: 'area', sides: [1, 1, 1], unit: 'm' }} />,
   'conversions-volumes-theorie': <ConversionShapeDiagram shape={{ kind: 'volume', sides: [1, 1, 1], unit: 'dm' }} />,
   'conversions-volume-capacite-theorie': <div className="math-study-side-illustrations">

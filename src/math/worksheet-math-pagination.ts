@@ -1,3 +1,4 @@
+import { PERIMETER_STORIES } from './geometry-story-problems'
 import { ROOT_OPERATIONS } from './root-practice'
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
 import { POWER_OPERATIONS } from './power-templates'
@@ -32,6 +33,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 85
   if (item.townMap) return a5 ? 365 : 530
   if (item.parkPerimeter) return a5 ? 375 : 550
+  if (item.geometryStory?.source.type === PERIMETER_STORIES) return a5 ? 335 : 425
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
   if (item.glossary?.completeTerm) return a5 ? 101 : 85
   const visualShapes = item.worksheetPractice?.visualShapes
@@ -172,6 +174,10 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'count-icons') return 350
   if (item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top') return a5 ? 138 : 153
   if (item.coordScene || item.layout === 'coord' || item.spatialReasoning) return 320
+  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 360 : 525
+  if (item.compositeScene && block.exerciseType === 'perimetres-composees') {
+    return a5 ? 330 : item.compositeScene.labels.length ? 435 : 365
+  }
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
   if (item.relativeTemperature) return item.relativeTemperature.end == null ? (a5 ? 126 : 174) : 216
   if (item.numberLine?.signed) return 104
