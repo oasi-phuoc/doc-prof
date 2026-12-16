@@ -168,6 +168,90 @@
           "sha256": "5b889ddcfccd156eda3346fdb652b0860cc7abc03cb914588e37adfb5a284bfe"
         }
       ]
+    },
+    {
+      "id": "gram-po-f2-06",
+      "niveau": "A1",
+      "titre": "Remplacer une personne à l’accueil",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-06-01.webp",
+          "alt": "Ils comparent leurs horaires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5ad318481e6733ad72606f88f3c00032cc7c7537bc103da4037820e6a836dda9"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-06-02.webp",
+          "alt": "Il montre l’heure où personne ne tient l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cdc94027a93828b6f8a49791eb106d48af62cb99f0a0fa80f1dd7298ca6d99dc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-06-03.webp",
+          "alt": "Elle regarde si elle peut assurer le relais.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e2989df773d7dcf241b5f32af68e9714e581c3ae178e6f501c1da637612fdff9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-06-04.webp",
+          "alt": "Ils notent le relais de 13 h à 14 h.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "de88b2354926f15ac451973d1b0836d87a52845fc42e43f9c88cf65a4e824571"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f2-07",
+      "niveau": "A1",
+      "titre": "Utiliser l’entrée latérale",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-07-01.webp",
+          "alt": "Il découvre que l’entrée principale est fermée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f866729f64f224407fb5cb2d4ca30dc16f25e58d2cb912a121aa9ce5af3a70d2"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-07-02.webp",
+          "alt": "L’employée lui montre un autre accès.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c7b6bb05388f6342331da4b602c3f83b8ed3bc0ab0a3e668c5feed71615eb9ad"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-07-03.webp",
+          "alt": "Il demande où il peut passer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d523c213f2491766d8f38e2831cc1926eb3c621a3389a38ac57e27e030c31a1"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-07-04.webp",
+          "alt": "Il se dirige vers l’entrée latérale.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "76a2cf9dd91a8ce331d7d823d3563d0805aa7d0e15bd33d46aaa20f437be5564"
+        }
+      ]
     }
   ]
 }

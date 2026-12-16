@@ -13592,6 +13592,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f2-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Remplacer une personne à l’accueil\nDeux collègues doivent organiser un relais à l’accueil.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Proposez de remplacer votre collègue et dites à quel moment vous pouvez venir.",
+      "answers": [
+        "Ils comparent leurs horaires. L’un montre qu’il manque une personne de 13 h à 14 h. Sa collègue réfléchit et propose de venir. Ils notent le relais.",
+        "— Il manque quelqu’un à l’accueil de 13 h à 14 h.\n— Je peux vous remplacer pendant cette heure.\n— Merci, je note le relais."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 43,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5ad318481e6733ad72606f88f3c00032cc7c7537bc103da4037820e6a836dda9.webp",
+          "sha256": "5ad318481e6733ad72606f88f3c00032cc7c7537bc103da4037820e6a836dda9",
+          "alt": "Ils comparent leurs horaires.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/cdc94027a93828b6f8a49791eb106d48af62cb99f0a0fa80f1dd7298ca6d99dc.webp",
+          "sha256": "cdc94027a93828b6f8a49791eb106d48af62cb99f0a0fa80f1dd7298ca6d99dc",
+          "alt": "Il montre l’heure où personne ne tient l’accueil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/e2989df773d7dcf241b5f32af68e9714e581c3ae178e6f501c1da637612fdff9.webp",
+          "sha256": "e2989df773d7dcf241b5f32af68e9714e581c3ae178e6f501c1da637612fdff9",
+          "alt": "Elle regarde si elle peut assurer le relais.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/de88b2354926f15ac451973d1b0836d87a52845fc42e43f9c88cf65a4e824571.webp",
+          "sha256": "de88b2354926f15ac451973d1b0836d87a52845fc42e43f9c88cf65a4e824571",
+          "alt": "Ils notent le relais de 13 h à 14 h.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f2-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Utiliser l’entrée latérale\nL’entrée principale du centre est fermée.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez où vous pouvez passer et reformulez l’indication donnée.",
+      "answers": [
+        "Il trouve la porte principale fermée. Une employée indique un autre accès. Il lui demande où il peut passer. Puis il marche vers l’entrée latérale.",
+        "— Où est-ce que je peux entrer ?\n— Vous pouvez passer par l’entrée latérale, à droite.\n— D’accord. L’entrée principale est fermée, je prends l’entrée latérale."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 44,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f866729f64f224407fb5cb2d4ca30dc16f25e58d2cb912a121aa9ce5af3a70d2.webp",
+          "sha256": "f866729f64f224407fb5cb2d4ca30dc16f25e58d2cb912a121aa9ce5af3a70d2",
+          "alt": "Il découvre que l’entrée principale est fermée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c7b6bb05388f6342331da4b602c3f83b8ed3bc0ab0a3e668c5feed71615eb9ad.webp",
+          "sha256": "c7b6bb05388f6342331da4b602c3f83b8ed3bc0ab0a3e668c5feed71615eb9ad",
+          "alt": "L’employée lui montre un autre accès.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/3d523c213f2491766d8f38e2831cc1926eb3c621a3389a38ac57e27e030c31a1.webp",
+          "sha256": "3d523c213f2491766d8f38e2831cc1926eb3c621a3389a38ac57e27e030c31a1",
+          "alt": "Il demande où il peut passer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/76a2cf9dd91a8ce331d7d823d3563d0805aa7d0e15bd33d46aaa20f437be5564.webp",
+          "sha256": "76a2cf9dd91a8ce331d7d823d3563d0805aa7d0e15bd33d46aaa20f437be5564",
+          "alt": "Il se dirige vers l’entrée latérale.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
