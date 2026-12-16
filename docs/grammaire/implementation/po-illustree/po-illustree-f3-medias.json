@@ -168,6 +168,90 @@
           "sha256": "53fd0294ca357b68212461dc364325a14fd90ca2a330ee4415f46d094f2869df"
         }
       ]
+    },
+    {
+      "id": "gram-po-f3-05",
+      "niveau": "A1",
+      "titre": "Changer l’heure de la répétition",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-05-01.webp",
+          "alt": "Ils regardent l’horloge de la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fc9bce3402662fb61ba2bc70ecf6d339b0afecaf9c2a37b32365637cc0f7c80b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-05-02.webp",
+          "alt": "Elle propose 16 h.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c7dd45ccb219940e742bdd4083f0f10230edac772c801b9d667477b18674111a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-05-03.webp",
+          "alt": "Il montre son horaire de cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9d004c1fb5733a1f358111ba3966cedc98c899dc37040bf8765c0c20071e7f3c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-05-04.webp",
+          "alt": "Ils choisissent 18 h.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "625de2ded75b3826e76a97cf0f4ab9e58443d610d36080a4f4e2618060ebc99d"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-06",
+      "niveau": "A1",
+      "titre": "Choisir une boisson différente",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-06-01.webp",
+          "alt": "Il lui propose une tasse de thé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7befb09a46654f360838f60e88cc0ccef192b0b41b17d98c1a013ae7a0ce60d2"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-06-02.webp",
+          "alt": "Elle refuse le thé d’un geste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "60ddeba8eec78195e93a2757a9eb7844c7f1a0bc62891d3fbca9b1f35bf1b6a7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-06-03.webp",
+          "alt": "Elle montre la carafe d’eau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ad36c7b96b7f8ce22417ac60c46280f835402c3b5aa196be2c15104909627a3d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-06-04.webp",
+          "alt": "Il lui sert un verre d’eau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2bdf613d4cb17e74f9697ebc0519d73cb5b59d16b7b8376dfc1b5af4c93cb291"
+        }
+      ]
     }
   ]
 }
