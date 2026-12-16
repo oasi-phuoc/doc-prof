@@ -4,17 +4,24 @@ import {
   AREA_STORIES, areaStoryIllustration, perimeterStoryIllustration,
   type GeometryStoryProblem, type StoryShape, type StorySketch,
 } from '@/math/geometry-story-problems'
+import { geometryProblemSituations } from '@/math/geometry-problem-situations'
 import type { PreviewMode } from '@/math/types'
 import './geometry-story-plan.css'
 
 const colors = ['#b7dce5', '#f5ccab', '#d3def3']
+const surfaceUrls = import.meta.glob<string>('../../math/media/perimeter-materials/*.webp', { eager: true, import: 'default', query: '?url' })
 
-function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: StorySketch, ink: string, perimeter: boolean) {
-  if (typeof document === 'undefined' || !shapes.length) return
-  const points = shapes.flatMap(shape => 'points' in shape ? shape.points : [
+function shapeBounds(shape: StoryShape) {
+  return 'points' in shape ? shape.points : [
     [shape.center[0] - shape.radius, shape.center[1] - shape.radius] as const,
     [shape.center[0] + shape.radius, shape.center[1] + (shape.half ? 0 : shape.radius)] as const,
-  ])
+  ]
+}
+
+function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: StorySketch, ink: string, perimeter: boolean,
+  primary?: HTMLImageElement, secondary?: HTMLImageElement) {
+  if (typeof document === 'undefined' || !shapes.length) return
+  const points = shapes.flatMap(shapeBounds)
   points.push(...(labels ?? []).map(({ at }) => at))
   const left = Math.min(...points.map(([x]) => x)), right = Math.max(...points.map(([x]) => x))
   const top = Math.min(...points.map(([, y]) => y)), bottom = Math.max(...points.map(([, y]) => y))
@@ -61,8 +68,21 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
       ctx.fill()
       ctx.restore()
     } else {
+      const surface = index === 0 ? primary : secondary ?? primary
       ctx.fillStyle = colors[index % colors.length]!
       ctx.fill()
+      if (surface) {
+        ctx.save()
+        ctx.clip()
+        const [x0, y0] = project([left, top])
+        const [x1, y1] = project([right, bottom])
+        const size = Math.max(x1 - x0, y1 - y0)
+        ctx.drawImage(surface, (x0 + x1 - size) / 2, (y0 + y1 - size) / 2, size, size)
+        ctx.strokeStyle = '#36271038'
+        ctx.lineWidth = 9
+        ctx.stroke()
+        ctx.restore()
+      }
     }
     const outline = edge ?? ctx
     outline.lineJoin = 'round'
@@ -111,8 +131,19 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   labels?.forEach(({ at, text }) => {
-    ctx.fillStyle = '#162c37'
-    ctx.fillText(text, ...project(at))
+    const [x, y] = project(at)
+    if (perimeter) {
+      const labelWidth = ctx.measureText(text).width + 12
+      ctx.fillStyle = '#202b35'
+      ctx.beginPath()
+      ctx.roundRect(x - labelWidth / 2, y - 12, labelWidth, 24, 12)
+      ctx.fill()
+      ctx.strokeStyle = '#fff'
+      ctx.lineWidth = 1.25
+      ctx.stroke()
+    }
+    ctx.fillStyle = perimeter ? '#fff' : '#162c37'
+    ctx.fillText(text, x, y)
   })
   if (dimensions?.length) ctx.font = '650 15px system-ui, sans-serif'
   dimensions?.forEach(({ along: [a, b], text, offset, at = .5, guide }) => {
@@ -145,7 +176,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
   })
   const occupied = (labels ?? []).map(({ at, text }) => {
     const [x, y] = project(at)
-    return { x, y, halfWidth: ctx.measureText(text).width / 2, halfHeight: 11 }
+    return { x, y, halfWidth: ctx.measureText(text).width / 2 + 6, halfHeight: 12 }
   })
   ctx.font = '750 20px system-ui, sans-serif'
   const tags = measurements?.map(({ from, to, text, corrected, guide }) => {
@@ -176,6 +207,10 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
   const area = story.source.type === AREA_STORIES
   const figure = useRef<HTMLElement>(null)
   const [stroke, setStroke] = useState('#6938cc')
+  const [loadedSurfaces, setLoadedSurfaces] = useState<Record<string, HTMLImageElement>>({})
+  const surfaces = area ? undefined : geometryProblemSituations[story.source.index]?.[5].surfaces
+  const primary = surfaces && loadedSurfaces[surfaces[0]]
+  const secondary = story.plan.shapes.length > 1 && surfaces?.[1] ? loadedSurfaces[surfaces[1]] : undefined
   useLayoutEffect(() => {
     if (figure.current) {
       const styles = getComputedStyle(figure.current)
@@ -183,13 +218,18 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
       setStroke(color || (area ? '#252832' : '#6938cc'))
     }
   })
-  const view = useMemo(() => paintPlan(story.plan, stroke, !area), [story.plan, stroke, area])
+  const view = useMemo(() => paintPlan(story.plan, stroke, !area, primary, secondary), [story.plan, stroke, area, primary, secondary])
   const illustration = area ? areaStoryIllustration(story.source.index) : perimeterStoryIllustration(story.source.index) ?? story.illustration
   return <figure className="geometry-story-plan" data-perimeter-scene={!area || undefined} ref={figure}>
     <WorksheetImage className="geometry-story-scene" src={illustration} alt="" editable={false} applyOverrides={false} />
     {view && (!area ? (
       <div className="geometry-story-perimeter">
         <img src={view.src} alt={`Contour à mesurer pour ${story.title.toLocaleLowerCase('fr')}`} />
+        {surfaces?.slice(0, story.plan.shapes.length).map(surface => (
+          <img key={surface} className="geometry-story-surface" hidden alt=""
+            src={surfaceUrls[`../../math/media/perimeter-materials/${surface}.webp`]}
+            onLoad={({ currentTarget }) => setLoadedSurfaces(previous => ({ ...previous, [surface]: currentTarget }))} />
+        ))}
         {view.tags.map(({ text, corrected, x, y }, index) => (
           <span key={index} className="geometry-story-measure" data-corrected={Boolean(mode === 'answers' && corrected) || undefined}
             style={{ left: `${x}%`, top: `${y}%` }}>{mode === 'answers' ? corrected ?? text : text}</span>

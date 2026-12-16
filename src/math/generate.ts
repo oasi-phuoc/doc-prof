@@ -46,7 +46,8 @@ import { logistiquePqInterviewDocuments, logistiquePqInterviewSubject, logistiqu
 import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
-import { geometryStoryItems, isGeometryStoryProblem } from './geometry-story-problems'
+import { problemTextLevelFor } from './problem-statement'
+import { geometryStoryItems, isGeometryStoryProblem, reviseSavedGeometryStory } from './geometry-story-problems'
 import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
 import { groupedProblemItems, isGroupedProblem, problemFamilyMinimumCount } from './grouped-problems'
 import { reviseSavedProblemWording } from './problem-number-source'
@@ -1177,6 +1178,7 @@ export function buildPage(
         originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points) }
       }
       if (libre && isGroupedProblem(block.exerciseType)) originalItem = reviseSavedProblemWording(originalItem)
+      if (libre && isGeometryStoryProblem(block.exerciseType)) originalItem = reviseSavedGeometryStory(originalItem)
       if (libre && block.exerciseType.startsWith('relatifs-')) originalItem = normalizeSavedRelativeItem(originalItem, block.exerciseType)
       if (block.exerciseType === SPLIT_PRODUCTS && originalItem.measurementWorkshop && !originalItem.measurementWorkshop.splitProducts) {
         const size = splitProductSize(originalItem.measurementWorkshop)
@@ -1513,7 +1515,8 @@ export function buildPage(
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
-      problemTextLevel: isGroupedProblem(block.exerciseType) || isGeometryStoryProblem(block.exerciseType) ? block.problemTextLevel : undefined,
+      problemTextLevel: page.domain === 'algèbre' || isGroupedProblem(block.exerciseType) || isGeometryStoryProblem(block.exerciseType)
+        ? problemTextLevelFor(page.domain, block.exerciseType, block.problemTextLevel) : undefined,
       additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(activitySeed) : undefined,

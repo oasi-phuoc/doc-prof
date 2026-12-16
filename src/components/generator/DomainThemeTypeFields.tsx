@@ -20,7 +20,8 @@ import { selectedSchoolAudio } from '@/vie-scolaire/listening'
 import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
-import { isMathProblemHelpType } from '@/math/problem-help'
+import { isMathProblemHelpType, isWrittenProblem } from '@/math/problem-help'
+import { problemTextLevelFor } from '@/math/problem-statement'
 import { geometryStoryOptions, geometryStoryQuestionLimit, geometryStoryVariants } from '@/math/geometry-story-problems'
 import { COMPLEX_PROBLEMS, complexProblemOptions } from '@/math/complex-problems'
 import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, groupedProblemQuestionLimit, isGroupedProblemSource,
@@ -212,6 +213,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const storyVariants = geometryStoryVariants(activeBlock.exerciseType)
   const problemOperation = groupedProblemOperationFilter(activeBlock.exerciseType, activeBlock.problemSelection)
   const problemOptions = geometryStoryOptions(activeBlock.exerciseType, activeBlock.geometryWorkshopVariant) ?? groupedProblemOptions(activeBlock.exerciseType, problemOperation)
+  const writtenMathProblem = Boolean(problemOptions) || activePage.domain === 'algèbre' &&
+    Boolean(blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.some(isWrittenProblem))
+  const problemTextLevel = problemTextLevelFor(activePage.domain, activeBlock.exerciseType, activeBlock.problemTextLevel)
   const problemOperations = groupedProblemOperations(activeBlock.exerciseType)
   const selectedProblem = problemOptions?.some(({ id }) => id === activeBlock.problemSelection)
     ? activeBlock.problemSelection : ''
@@ -1163,18 +1167,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                         aria-pressed={Boolean(activeBlock.problemHelp)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
                     </div>
                   </div>
-                  {!activeBlock.problemHelp && (
-                    <div className="mode-toggle-block">
-                      <b>Niveau du texte</b>
-                      <div className="mode-toggle" role="group" aria-label="Niveau du texte">
-                        {(['a1', 'a2'] as const).map(level => {
-                          const active = (activeBlock.problemTextLevel ?? 'a1') === level
-                          return <button key={level} type="button" className={active ? 'active' : ''}
-                            aria-pressed={active} onClick={() => updatePage({ problemTextLevel: level })}>{storyVariants && level === 'a1' ? 'FALC' : level.toUpperCase()}</button>
-                        })}
-                      </div>
-                    </div>
-                  )}
                 </div>
               </> : isNumberLibreDomain && isMathProblemHelpType(activeBlock.exerciseType) && (
                 <button
@@ -1186,6 +1178,15 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {activeBlock.problemHelp ? 'Masquer l’aide illustrée' : 'Afficher l’aide illustrée'}
                 </button>
               )}
+              {writtenMathProblem && <div className="mode-toggle-block">
+                <b>Texte du problème</b>
+                <div className="mode-toggle" role="group" aria-label="Texte du problème">
+                  {([['a2', 'Normal'], ['a1', 'FALC']] as const).map(([level, label]) => (
+                    <button key={level} type="button" className={problemTextLevel === level ? 'active' : ''}
+                      aria-pressed={problemTextLevel === level} onClick={() => updatePage({ problemTextLevel: level })}>{label}</button>
+                  ))}
+                </div>
+              </div>}
               {isQuadType ? (
                 <div className="quad-libre-block">
                   <div className="mode-toggle-block">

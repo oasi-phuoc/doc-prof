@@ -154,18 +154,20 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.baseTen) return 220
   if (isGroupedProblem(block.exerciseType)) {
     const lineWidth = a5 ? 56 : 82
+    const level = block.problemTextLevel ?? 'a2'
+    const reading = problemReadingText(item, level)
+    const paragraphs = [reading.text, reading.question].filter(Boolean).join('\n').split('\n')
+    const prompts = paragraphs.reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / lineWidth)), 0)
     const sequence = block.problemHelp && problemActionSequence(item)
     if (sequence) {
+      const sceneHeight = a5 ? 112 : 172
+      if (level === 'a2') return 127 + sceneHeight + prompts * 24
       const captionWidth = Math.floor((lineWidth - sequence.scenes.length + 1) / sequence.scenes.length)
       const captionLines = Math.max(...sequence.scenes.map(({ label }) => Math.ceil(label.length / captionWidth)))
       const questionLines = Math.ceil(sequence.question.length / lineWidth)
       const statementLines = sequence.statement ? Math.ceil(sequence.statement.length / lineWidth) : 0
-      return 127 + (a5 ? 112 : 172) + captionLines * 22 + (statementLines + questionLines) * 24
+      return 127 + sceneHeight + captionLines * 22 + (statementLines + questionLines) * 24
     }
-    const level = block.problemHelp ? 'a1' : block.problemTextLevel ?? 'a1'
-    const reading = problemReadingText(item, level)
-    const paragraphs = [reading.text, reading.question].filter(Boolean).join('\n').split('\n')
-    const prompts = paragraphs.reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / lineWidth)), 0)
     const pictureHeight = !block.problemHelp ? 0 : problemNetDimensions(item.prompt) ? 118
       : problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84
     return 127 + prompts * 22 + (item.menuPrices ? 144 : 0) + pictureHeight

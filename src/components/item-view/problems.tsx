@@ -1227,20 +1227,20 @@ export function ProblemBlock({
   textLevel?: import('@/math/types').ProblemTextLevel
 }) {
   const show = mode === 'answers'
+  const paragraph = textLevel === 'a2'
   if (item.geometryStory) {
     const story = item.geometryStory
     const area = story.source.type === AREA_STORIES
     const hasDimensions = area ? story.plan.dimensions : story.plan.measurements
     const savedNumbers = showHelp && !hasDimensions && geometryStoryNumberSource(item)
     const illustratedStory = savedNumbers ? savedNumbers.build(savedNumbers.values)?.geometryStory ?? story : story
-    const paragraph = textLevel === 'a2' && !showHelp
     const multiple = story.parts.length > 1
     return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined}
       data-area-story={area || undefined} data-story-perimeter={!area || undefined}>
       <h4 className="geometry-story-title">{story.title}</h4>
       <div className="geometry-story-intro" data-with-plan={showHelp || undefined}>
-        <p className="problem-prompt" data-problem-presentation={showHelp ? 'images' : textLevel}>
-          {paragraph ? renderMathInstruction(story.a2) : story.falc.map((line, index) => (
+        <p className="problem-prompt" data-problem-presentation={textLevel}>
+          {paragraph ? <GroupedProblemPrompt text={story.a2} paragraph /> : story.falc.map((line, index) => (
             <Fragment key={index}>{index > 0 && <br />}{renderMathInstruction(line)}</Fragment>
           ))}
         </p>
@@ -1268,7 +1268,9 @@ export function ProblemBlock({
         <img src={image} alt="" />
         <div>
           <b>{title}</b>
-          <p className="problem-prompt">{renderActivityPrompt(item.prompt)}</p>
+          <p className="problem-prompt" data-problem-presentation={textLevel}>
+            <GroupedProblemPrompt text={item.prompt ?? ''} paragraph={paragraph} />
+          </p>
         </div>
       </div>
       <div className={crateLabels ? 'mental-crates' : 'complex-problem-data'}>
@@ -1294,21 +1296,17 @@ export function ProblemBlock({
   const statement = prompt.slice(0, questionOffset).trimEnd()
   const question = prompt.slice(questionOffset)
   const sequence = grouped && showHelp ? problemActionSequence(item) : undefined
-  const paragraph = !showHelp && textLevel === 'a2'
-  const reading = grouped && !sequence ? problemReadingText(item, paragraph ? 'a2' : 'a1') : undefined
+  const reading = grouped && (paragraph || !sequence) ? problemReadingText(item, textLevel) : undefined
   return (
     <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
       data-math-problem={mathInstructions || undefined}>
       {grouped && showHelp && !sequence && <GroupedProblemIllustrations item={item} />}
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        {sequence ? <GroupedProblemActionSequence sequence={sequence} /> : <p className="problem-prompt"
-          data-problem-presentation={grouped ? (showHelp ? 'images' : textLevel) : undefined}>
+        {sequence ? <GroupedProblemActionSequence sequence={sequence} normalReading={paragraph ? reading : undefined} /> : <p className="problem-prompt"
+          data-problem-presentation={grouped || paragraph ? textLevel : undefined}>
           {reading ? <GroupedProblemPrompt {...reading} paragraph={paragraph} illustrated={showHelp} />
-            : mathInstructions ? <>
-              {statement && renderMathInstruction(statement)}
-              {statement && question && <br />}
-              {question && <strong className="problem-question">{renderMathInstruction(question)}</strong>}
-            </> : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
+            : mathInstructions ? <GroupedProblemPrompt text={statement} question={question} paragraph={paragraph} />
+              : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
         </p>}
       </LogistiqueIllustratedPrompt>
       {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}

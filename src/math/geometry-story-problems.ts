@@ -6,6 +6,7 @@ import type { ExerciseType, MathItem } from './types'
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
 const STORIES_PER_VARIANT = geometryProblemSituations.length
+const WORDING_REVISION = 1
 const PI = 3.14
 const commonShapes = {
   carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
@@ -39,6 +40,7 @@ type Answer = { question: string; calcAnswer: string; responseAnswer: string; an
 type StoryContent = { plan: StorySketch; facts: string[]; parts: Answer[] }
 export type GeometryStoryProblem = {
   source: { type: StoryType; variant: StoryVariant; index: number }
+  wordingRevision?: number
   title: string
   falc: string[]
   a2: string
@@ -269,9 +271,10 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
     : labelSimplePerimeter(model.plan, shape, measure.facts, unit, inverse?.index)
   const facts = measure.facts.flatMap(([label, value], i) => inverse?.index === i ? [] : [`${label} mesure ${n(value)} ${unit}.`])
   const shapeName = (area && shape !== 'polygone' ? commonShapes[shape] : perimeterVariants[shape]).toLowerCase()
+  const subject = area ? 'Le dessin' : geometryProblemSituations[index]![5].subject
   const description = shape === 'polygone' && 'points' in model.plan.shapes[0]!
-    ? `Le dessin a ${model.plan.shapes[0].points.length} côtés${measure.facts.length === 1 ? ' de même longueur' : ''}.`
-    : `Le dessin a la forme d’un ${shapeName}.`
+    ? `${subject} a ${model.plan.shapes[0].points.length} côtés${measure.facts.length === 1 ? ' de même longueur' : ''}.`
+    : `${subject} a la forme d’un ${shapeName}.`
   const rules = shape === 'disque' || shape === 'demi-disque' ? [piText] : []
   const base = [...facts, ...rules]
   if (inverse) {
@@ -318,7 +321,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
   const resultUnit = area ? `${unit}²` : unit
   const side = 5 * scale
   const extra = 2 + span
-  const depth = Math.min(side - 1, extra)
+  const depth = Math.min(side - 1, extra - 1)
   const length = side + extra
   const width = 2 * (scale + 1)
   const cote = (value: number | undefined, a: Point, b: Point, options?: Omit<Dimension, 'along' | 'text'>) =>
@@ -484,7 +487,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
         cote(cutWidth, [corner, 0], [corner + cutWidth, 0], { guide: true }),
         cote(cutDepth, [corner + cutWidth, 0], [corner + cutWidth, cutDepth])),
       facts: [`Le modèle de départ est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
-        `On découpe une encoche rectangulaire au milieu d’un des grands côtés. L’ouverture mesure ${cutWidth} ${unit}. La découpe entre de ${cutDepth} ${unit}.`],
+        `On fait une encoche ${cutWidth === cutDepth ? 'carrée' : 'rectangulaire'} au milieu d’un des grands côtés. Elle mesure ${cutWidth} ${unit} de large et ${cutDepth} ${unit} de profondeur.`],
       parts: area ? [
         answer('Calculez l’aire du rectangle de départ.', `${length} × ${width}`, rectArea, resultUnit, 'L’aire de départ'),
         answer('Calculez l’aire enlevée.', `${cutWidth} × ${cutDepth}`, cutWidth * cutDepth, resultUnit, 'L’aire enlevée'),
@@ -535,8 +538,10 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
       ], [[[side, side - depth], [side, side]]]) },
       cote(undefined, [0, 0], [side, 0]), cote(extra, [side + extra, side], [side, side]),
     cote(depth, [side + extra, side - depth], [side + extra, side])),
-    facts: [`Le carré A a ${area ? 'une aire' : 'un périmètre'} de ${area ? squareArea : squarePerimeter} ${resultUnit}.`,
-      `Le rectangle B mesure ${extra} ${unit} sur ${depth} ${unit}. Son côté de ${depth} ${unit} touche le carré A.`],
+    facts: [...(geometryProblemSituations[index]![4] === 'motif-de-la-carte' ? ['Il assemble deux pièces de papier.'] : []),
+      `Le carré A a ${area ? 'une aire' : 'un périmètre'} de ${area ? squareArea : squarePerimeter} ${resultUnit}.`,
+      `Le rectangle B mesure ${extra} ${unit} de long et ${depth} ${unit} de large.`,
+      `Le petit côté de B, qui mesure ${depth} ${unit}, est accolé au carré A.`],
     parts: [
       answer('Retrouvez la longueur du côté du carré A.', area ? `√${squareArea}` : `${squarePerimeter} ÷ 4`, side, unit, 'La longueur du côté'),
       ...(area ? [
@@ -559,7 +564,8 @@ function buildStory(type: StoryType, key: StoryVariant, index: number, scale: nu
   const [title, introduction, context, unit] = geometryProblemSituations[index]!
   const { plan, facts, parts } = key === 'combine' ? combinedStory(type, index, unit, scale, span) : simpleStory(type, key, index, unit, scale, span)
   const geometryStory: GeometryStoryProblem = {
-    source: { type, variant: key, index }, title, falc: [introduction, ...facts], a2: `${context} ${facts.join(' ')}`,
+    source: { type, variant: key, index }, wordingRevision: WORDING_REVISION,
+    title, falc: [introduction, ...facts], a2: `${context} ${facts.join(' ')}`,
     illustration: type === AREA_STORIES ? areaStoryIllustration(index) : perimeterStoryIllustration(index)!, plan, parts,
   }
   return {
@@ -582,6 +588,13 @@ export function geometryStoryNumberSource(item: MathItem) {
     if (scale === undefined || span === undefined || !Number.isInteger(scale) || !Number.isInteger(span) || scale < 1 || scale > 30 || span < 3 || span > 30) return
     return buildStory(type, variant, index, scale, span)
   } }
+}
+
+export function reviseSavedGeometryStory(item: MathItem): MathItem {
+  if (!item.geometryStory || item.geometryStory.wordingRevision === WORDING_REVISION) return item
+  const numberSource = geometryStoryNumberSource(item)
+  const revised = numberSource?.build(numberSource.values)
+  return revised ? { ...item, ...revised } : item
 }
 
 export function geometryStoryItems(type: StoryType, count: number, rng: Rng, variant?: string, selection?: string): MathItem[] {
