@@ -336,6 +336,90 @@
           "sha256": "beecdf01e3454f1ce5eaa2680ac7c26c4b61613ca9a418394f618f393947d31d"
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-09",
+      "niveau": "A1",
+      "titre": "Un ciel qui s’éclaircit",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-09-01.webp",
+          "alt": "Elles regardent le ciel gris.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cd73e52653bd9950699d7df30bcaa1a0481bb614b25430743e5b42edf7757354"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-09-02.webp",
+          "alt": "Les nuages s’écartent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "271122c705606b5b066c5e58881f7ab73280392aa8bb6842c2a4b57157238323"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-09-03.webp",
+          "alt": "Elles replient le parapluie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8e157d1c18c1b3f43ac9e9867839454de823df90601e4dded9517ccc25238177"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-09-04.webp",
+          "alt": "Elles reprennent leur promenade.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b156efb1b4e0e911e6c675a09d486f8d273cda25d30528f0bbdefbcf51670441"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-10",
+      "niveau": "A1",
+      "titre": "Un orage vu depuis la salle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-10-01.webp",
+          "alt": "Elle ferme la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6af3516e59bcef4d58e5f6d8315c3d6438db109f26373a85eeaf68896fd51d43"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-10-02.webp",
+          "alt": "Un éclair apparaît au loin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "90c53f8557f667d06eab672411400edcf8de3c961ea48aaaa9b66a3daeae2568"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-10-03.webp",
+          "alt": "Elle s’écarte de la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "00b89a55bf7c7d7d1c474a3b21ff238588518d9c61d35d2a7a27efded69c28ff"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-10-04.webp",
+          "alt": "Elle décrit l’orage à son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7540e09c257e2a128baab0b4836eb4d4c02a131c06bc7981688875ac148defa9"
+        }
+      ]
     }
   ]
 }

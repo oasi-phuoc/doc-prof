@@ -15689,6 +15689,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un ciel qui s’éclaircit\nDeux personnes font une promenade après la pluie.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Comparez le temps au début et à la fin.",
+      "answers": [
+        "Elles regardent le ciel gris. Les nuages s’écartent. Elles replient le parapluie et reprennent leur promenade.",
+        "— Comment est le ciel au début ?\n— Il est gris. À la fin, on voit du ciel bleu et il ne pleut plus."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 46,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/cd73e52653bd9950699d7df30bcaa1a0481bb614b25430743e5b42edf7757354.webp",
+          "sha256": "cd73e52653bd9950699d7df30bcaa1a0481bb614b25430743e5b42edf7757354",
+          "alt": "Elles regardent le ciel gris.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/271122c705606b5b066c5e58881f7ab73280392aa8bb6842c2a4b57157238323.webp",
+          "sha256": "271122c705606b5b066c5e58881f7ab73280392aa8bb6842c2a4b57157238323",
+          "alt": "Les nuages s’écartent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/8e157d1c18c1b3f43ac9e9867839454de823df90601e4dded9517ccc25238177.webp",
+          "sha256": "8e157d1c18c1b3f43ac9e9867839454de823df90601e4dded9517ccc25238177",
+          "alt": "Elles replient le parapluie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b156efb1b4e0e911e6c675a09d486f8d273cda25d30528f0bbdefbcf51670441.webp",
+          "sha256": "b156efb1b4e0e911e6c675a09d486f8d273cda25d30528f0bbdefbcf51670441",
+          "alt": "Elles reprennent leur promenade.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un orage vu depuis la salle\nDeux amies voient un orage depuis la salle.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Nommez le phénomène et dites ce qui est visible dans le ciel.",
+      "answers": [
+        "Une femme ferme la fenêtre. Un éclair apparaît au loin. Elle s’écarte de la fenêtre et parle de l’orage à son amie.",
+        "— Qu’est-ce que tu vois dans le ciel ?\n— Je vois un éclair au loin. Il y a de l’orage."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 47,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6af3516e59bcef4d58e5f6d8315c3d6438db109f26373a85eeaf68896fd51d43.webp",
+          "sha256": "6af3516e59bcef4d58e5f6d8315c3d6438db109f26373a85eeaf68896fd51d43",
+          "alt": "Elle ferme la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/90c53f8557f667d06eab672411400edcf8de3c961ea48aaaa9b66a3daeae2568.webp",
+          "sha256": "90c53f8557f667d06eab672411400edcf8de3c961ea48aaaa9b66a3daeae2568",
+          "alt": "Un éclair apparaît au loin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/00b89a55bf7c7d7d1c474a3b21ff238588518d9c61d35d2a7a27efded69c28ff.webp",
+          "sha256": "00b89a55bf7c7d7d1c474a3b21ff238588518d9c61d35d2a7a27efded69c28ff",
+          "alt": "Elle s’écarte de la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7540e09c257e2a128baab0b4836eb4d4c02a131c06bc7981688875ac148defa9.webp",
+          "sha256": "7540e09c257e2a128baab0b4836eb4d4c02a131c06bc7981688875ac148defa9",
+          "alt": "Elle décrit l’orage à son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
