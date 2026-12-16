@@ -18153,5 +18153,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-f13-curriculum-p": [
+    {
+      "id": "gram-po-f13-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le plus petit pot\nUne personne choisit un pot pour son crayon.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Identifiez le plus petit pot parmi les trois.",
+      "answers": [
+        "Les trois pots sont sur une étagère. Elle les met en ligne et désigne le plus petit. Elle y met un crayon.",
+        "— Quel pot est le plus petit ?\n— Le pot jaune est le plus petit des trois."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie le superlatif avec un critère et un ensemble."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f13-curriculum-p",
+        "position": 122,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f13-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/10a2189f3f5218c92d674388c4347d3d829270fc9a094aa217a317fe1b9fefaf.webp",
+          "sha256": "10a2189f3f5218c92d674388c4347d3d829270fc9a094aa217a317fe1b9fefaf",
+          "alt": "Les trois pots sont sur l’étagère.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/ea995b3021e4456689b9bdd6289ef7fb080f3ba6290caf9585a40bd44281a37c.webp",
+          "sha256": "ea995b3021e4456689b9bdd6289ef7fb080f3ba6290caf9585a40bd44281a37c",
+          "alt": "Elle met les pots en ligne.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/7bebd12d6381f31610292b438064d70aeb9c1a6fc9728611d1536431ca1f583b.webp",
+          "sha256": "7bebd12d6381f31610292b438064d70aeb9c1a6fc9728611d1536431ca1f583b",
+          "alt": "Elle désigne le plus petit pot.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/dba806b5de4df6b0d47efdbaaee14dbf0d855a2d6787bc907d5cee8ca340cf55.webp",
+          "sha256": "dba806b5de4df6b0d47efdbaaee14dbf0d855a2d6787bc907d5cee8ca340cf55",
+          "alt": "Elle y pose un crayon.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f13-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La valise la plus grande\nUne personne choisit une valise à la gare.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quelle valise est la plus grande des trois.",
+      "answers": [
+        "Les valises sont près du banc. Elle compare leur hauteur, montre la plus grande et l’amène près du groupe.",
+        "— Quelle valise est la plus grande ?\n— La valise violette est la plus grande des trois."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie le superlatif avec un critère et un ensemble."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f13-curriculum-p",
+        "position": 123,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f13-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8ec27993426ceb3acf137f4da55c5a224ebf467392cf3c4a2172a3e2d8e1f370.webp",
+          "sha256": "8ec27993426ceb3acf137f4da55c5a224ebf467392cf3c4a2172a3e2d8e1f370",
+          "alt": "Les valises sont près du banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/6110540450a94eda90730fcdeba44f7c7a9782166bce0abfbd974c77f314febc.webp",
+          "sha256": "6110540450a94eda90730fcdeba44f7c7a9782166bce0abfbd974c77f314febc",
+          "alt": "Elle compare la hauteur des valises.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/41291d4982cb843714b2d989b87245f8322ce534f56a9f67e862265f8eb78184.webp",
+          "sha256": "41291d4982cb843714b2d989b87245f8322ce534f56a9f67e862265f8eb78184",
+          "alt": "Elle montre la plus grande.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/eeb90ac5f0a3bad2895b55da53a96dbbc09e0f48bd799a0e6e12f03aef214044.webp",
+          "sha256": "eeb90ac5f0a3bad2895b55da53a96dbbc09e0f48bd799a0e6e12f03aef214044",
+          "alt": "Elle rapproche cette valise du groupe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }

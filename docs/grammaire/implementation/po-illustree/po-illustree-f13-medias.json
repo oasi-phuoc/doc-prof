@@ -1,0 +1,89 @@
+{
+  "lot": "Le superlatif",
+  "sujets": [
+    {
+      "id": "gram-po-f13-01",
+      "niveau": "A1",
+      "titre": "Le plus petit pot",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-01-01.webp",
+          "alt": "Les trois pots sont sur l’étagère.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "10a2189f3f5218c92d674388c4347d3d829270fc9a094aa217a317fe1b9fefaf"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-01-02.webp",
+          "alt": "Elle met les pots en ligne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ea995b3021e4456689b9bdd6289ef7fb080f3ba6290caf9585a40bd44281a37c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-01-03.webp",
+          "alt": "Elle désigne le plus petit pot.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7bebd12d6381f31610292b438064d70aeb9c1a6fc9728611d1536431ca1f583b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-01-04.webp",
+          "alt": "Elle y pose un crayon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dba806b5de4df6b0d47efdbaaee14dbf0d855a2d6787bc907d5cee8ca340cf55"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f13-02",
+      "niveau": "A1",
+      "titre": "La valise la plus grande",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-02-01.webp",
+          "alt": "Les valises sont près du banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8ec27993426ceb3acf137f4da55c5a224ebf467392cf3c4a2172a3e2d8e1f370"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-02-02.webp",
+          "alt": "Elle compare la hauteur des valises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6110540450a94eda90730fcdeba44f7c7a9782166bce0abfbd974c77f314febc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-02-03.webp",
+          "alt": "Elle montre la plus grande.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "41291d4982cb843714b2d989b87245f8322ce534f56a9f67e862265f8eb78184"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-02-04.webp",
+          "alt": "Elle rapproche cette valise du groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eeb90ac5f0a3bad2895b55da53a96dbbc09e0f48bd799a0e6e12f03aef214044"
+        }
+      ]
+    }
+  ]
+}
