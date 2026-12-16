@@ -11402,6 +11402,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Toujours son carnet au bureau\nUne employée garde une habitude pour aller au bureau.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Expliquez quel objet elle emporte toujours.",
+      "answers": [
+        "Elle prépare son sac et met son carnet rouge dedans. Au bureau, elle sort le carnet pour écrire. En fin de journée, elle le remet dans son sac. Elle emporte toujours son carnet.",
+        "— Qu’est-ce que vous emportez toujours au bureau ?\n— J’emporte toujours mon carnet rouge."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 63,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1a72d78ba150928bb7db87a15ed0e22773da3da19132b7aa331a67788efa0030.webp",
+          "sha256": "1a72d78ba150928bb7db87a15ed0e22773da3da19132b7aa331a67788efa0030",
+          "alt": "Elle prépare son sac de travail.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d52a01aa648830a9a81ad594b7c4f5e1a2b4bb40c5286f19399d3fda309e61fc.webp",
+          "sha256": "d52a01aa648830a9a81ad594b7c4f5e1a2b4bb40c5286f19399d3fda309e61fc",
+          "alt": "Elle met son carnet rouge dans son sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/4ddc6699a2c85dd3995dd9826b7abc3bbda4500867f7515fd92aeb4a61cfe422.webp",
+          "sha256": "4ddc6699a2c85dd3995dd9826b7abc3bbda4500867f7515fd92aeb4a61cfe422",
+          "alt": "Elle utilise le carnet rouge au bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/6ef38c5743a97c9fef154ae0bd5fccec338fe505763f6eacc46a3c14ae934b95.webp",
+          "sha256": "6ef38c5743a97c9fef154ae0bd5fccec338fe505763f6eacc46a3c14ae934b95",
+          "alt": "Elle remet le carnet dans son sac à la fin de la journée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un sport qu’on ne pratique jamais\nDeux amis choisissent une activité près du centre sportif.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites une activité habituelle et une activité qu’il ne fait jamais.",
+      "answers": [
+        "Son amie montre la piscine. Il montre sa carte : il joue souvent au tennis et ne pratique jamais la natation. Ils passent devant le court. Il choisit le tennis.",
+        "— Tu nages à la piscine ?\n— Non, je ne nage jamais. Je joue souvent au tennis."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 64,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/db9eed4952b384ed27f84a3dbb0abe653d73b2e149cb355b7047bacbee2e723d.webp",
+          "sha256": "db9eed4952b384ed27f84a3dbb0abe653d73b2e149cb355b7047bacbee2e723d",
+          "alt": "Elle montre la piscine à son ami.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9701448a5f1917c297da68f157e0fbc8d937410e33e291f559f0b4404a9a1338.webp",
+          "sha256": "9701448a5f1917c297da68f157e0fbc8d937410e33e291f559f0b4404a9a1338",
+          "alt": "Il montre sa carte d’habitudes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/934d83748ba4f06af9ead7b2e42d0a4c0a7a6ce9ad95c6d8158ad815c8a04008.webp",
+          "sha256": "934d83748ba4f06af9ead7b2e42d0a4c0a7a6ce9ad95c6d8158ad815c8a04008",
+          "alt": "Ils passent devant le court de tennis.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/f42ca2ec748f57223c9ab06974e66053e84731771069fb6c6934dd6f0672e786.webp",
+          "sha256": "f42ca2ec748f57223c9ab06974e66053e84731771069fb6c6934dd6f0672e786",
+          "alt": "Il prend sa raquette et entre sur le court.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

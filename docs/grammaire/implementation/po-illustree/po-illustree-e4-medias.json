@@ -168,6 +168,90 @@
           "sha256": "fef05846abe5364eda8add4723c22c44d07f60d61e08c3d26b7db0080ec36396"
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-05",
+      "niveau": "A1",
+      "titre": "Toujours son carnet au bureau",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-05-01.webp",
+          "alt": "Elle prépare son sac de travail.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1a72d78ba150928bb7db87a15ed0e22773da3da19132b7aa331a67788efa0030"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-05-02.webp",
+          "alt": "Elle met son carnet rouge dans son sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d52a01aa648830a9a81ad594b7c4f5e1a2b4bb40c5286f19399d3fda309e61fc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-05-03.webp",
+          "alt": "Elle utilise le carnet rouge au bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4ddc6699a2c85dd3995dd9826b7abc3bbda4500867f7515fd92aeb4a61cfe422"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-05-04.webp",
+          "alt": "Elle remet le carnet dans son sac à la fin de la journée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6ef38c5743a97c9fef154ae0bd5fccec338fe505763f6eacc46a3c14ae934b95"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-06",
+      "niveau": "A1",
+      "titre": "Un sport qu’on ne pratique jamais",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-06-01.webp",
+          "alt": "Elle montre la piscine à son ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "db9eed4952b384ed27f84a3dbb0abe653d73b2e149cb355b7047bacbee2e723d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-06-02.webp",
+          "alt": "Il montre sa carte d’habitudes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9701448a5f1917c297da68f157e0fbc8d937410e33e291f559f0b4404a9a1338"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-06-03.webp",
+          "alt": "Ils passent devant le court de tennis.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "934d83748ba4f06af9ead7b2e42d0a4c0a7a6ce9ad95c6d8158ad815c8a04008"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-06-04.webp",
+          "alt": "Il prend sa raquette et entre sur le court.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f42ca2ec748f57223c9ab06974e66053e84731771069fb6c6934dd6f0672e786"
+        }
+      ]
     }
   ]
 }
