@@ -1,0 +1,89 @@
+{
+  "lot": "Description physique",
+  "sujets": [
+    {
+      "id": "gram-po-description-physique-01",
+      "niveau": "A1",
+      "titre": "Retrouver un ami dans le hall",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-01-01.webp",
+          "alt": "Elle arrive dans le hall.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7cfd754a8cc51401e10f425979c2b3ac87eb78c164da2ebeb885b59921c94a1d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-01-02.webp",
+          "alt": "Elle regarde le portrait de son ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b31a6d20eb5f218e91a67aa25885a349634703437a9580c8f36a05394dbde51a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-01-03.webp",
+          "alt": "Elle décrit le manteau à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cd03da4b486df5810c56f70984ba17901b6666979020628ef94ab6261ec9feab"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-01-04.webp",
+          "alt": "Son ami la rejoint.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "53af48cde7fcc62a26a6f9b6b44670b7cf14bcdf70d2a4c988b64ff26be4ae8d"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-description-physique-02",
+      "niveau": "A1",
+      "titre": "Décrire la personne au chapeau",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-02-01.webp",
+          "alt": "Les amis attendent au portail.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f9ff0cea760dc3ebbc4358ac759505705f1ed5788b631c26063ebc6a2448084a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-02-02.webp",
+          "alt": "Une femme met son chapeau vert.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c6b85fee70b6b72cbc1ce388832981720f42885b8f85ffcceace685eecf80f17"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-02-03.webp",
+          "alt": "Son amie la montre du geste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6938d9bf7d86c88081a5f48c362a2a4acd59ceeb8647213101397ce0c85a469d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-02-04.webp",
+          "alt": "Les deux femmes se saluent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "381997191c5f46a17face45c01050a58c6e3f532c3ac65d2639381dbe18f00a7"
+        }
+      ]
+    }
+  ]
+}
