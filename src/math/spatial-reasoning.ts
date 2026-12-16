@@ -1,5 +1,6 @@
 import { createRng, int, shuffle, type Rng } from './rng'
 import solidModels from './media/solid-views/models.json'
+import { sampleSolidModels, solidViewVariants } from './solid-view-models'
 import { solidProjections } from './geometry-measurement'
 import { COORD_SHAPES, DEFAULT_COORD_BOARD_LAYOUT, resolveCaseBoardGrid } from './coord-reperage'
 import type { CoordBoardLayout, CoordShape, Difficulty, MathItem, PageConfig, SpatialPoint } from './types'
@@ -118,25 +119,19 @@ function colorModel(heights: number[][], colorAt = (x: number, y: number) => sta
   return heights.map((row, y) => row.map((height, x) => Array<CubeColor>(height).fill(colorAt(x, y))))
 }
 
+const solidColors: readonly CubeColor[] = [...stackColors, 'orange', 'cream']
+
+function paintSolid(heights: number[][], rng: Rng): Board {
+  const palette = shuffle(rng, solidColors.slice(0, 5))
+  return colorModel(heights, (x, y) => palette[(x + y) % palette.length]!)
+}
+
 const introductoryDrawingModels = [
   [[2, 0, 1], [1, 2, 0]],
   [[1, 1, 0], [2, 0, 2]],
   [[0, 2, 1], [1, 1, 0]],
   [[1, 0, 2], [0, 2, 1]],
 ]
-
-function drawSolidViews(rng: Rng, count: number, difficulty: Difficulty): MathItem[] {
-  const models = shuffle(rng, difficulty === 'facile' ? introductoryDrawingModels : solidModels)
-  return Array.from({ length: count }, (_, index) => {
-    const model = models[index % models.length]!
-    const heights = difficulty === 'avance' ? model.map((row, y) => [...row, y === 0 ? 4 : int(rng, 1, 3)]) : model
-    const board = colorModel(heights)
-    return {
-      layout: 'text', spatialReasoning: { kind: 'draw-solid', board },
-      answer: solidViews.map(view => `${solidViewNames[view]} : ${cubeView(board, view).flat().filter(Boolean).length} cases coloriées`).join(' · '),
-    }
-  })
-}
 
 const assemblyModels: Record<Difficulty, number[][][]> = {
   facile: [...introductoryDrawingModels, [[2, 1, 0], [1, 0, 2]]],
@@ -260,17 +255,11 @@ export function upgradeLegacySolid(item: MathItem, type: string): MathItem | und
   return undefined
 }
 
-function existingSolidPractice(type: string, rng: Rng, count: number, difficulty: Difficulty): MathItem[] {
-  const boards = shuffle(rng, solidModels.map(heights => colorModel(heights)))
-  if (type === LABEL_SOLID_VIEWS) {
-    const distinct = boards.filter(board => new Set(solidViews.map(view => viewKey(board, [view]))).size === solidViews.length)
-    return Array.from({ length: count }, (_, i) => labelSolid(distinct[i % distinct.length]!, shuffle(rng, solidViews)))
-  }
-  const shown = difficulty === 'facile' ? solidViews.slice(1) : [...solidViews]
-  return Array.from({ length: count }, (_, i) => {
-    const target = boards[i % boards.length]!
+function chooseFromViews(boards: Board[], count: number, rng: Rng): MathItem[] {
+  const shown: SolidView[] = ['right', 'top']
+  return boards.slice(0, count).map(target => {
     const used = new Set([viewKey(target, shown)])
-    const alternatives = boards.filter(board => {
+    const alternatives = shuffle(rng, boards).filter(board => {
       const key = viewKey(board, shown)
       if (used.has(key)) return false
       used.add(key)
@@ -281,32 +270,13 @@ function existingSolidPractice(type: string, rng: Rng, count: number, difficulty
   })
 }
 
-function stackBoard(rng: Rng, side: ViewingSide, size: number, height: number): Board {
-  const aligned = Array.from({ length: size }, () => Array.from({ length: size }, (): CubeColor[] => []))
-  const [shared, c2, c3] = shuffle(rng, Array.from({ length: size }, (_, i) => i))
-  const [far, near] = [int(rng, 0, 1), int(rng, size - 2, size - 1)]
-  const colors = shuffle(rng, stackColors)
-  aligned[far]![shared!] = Array<CubeColor>(height).fill(colors[0]!)
-  aligned[near]![shared!] = Array<CubeColor>(height - 2).fill(colors[1]!)
-  aligned[int(rng, 0, size - 1)]![c2!] = Array<CubeColor>(height - 1).fill(colors[2]!)
-  aligned[int(rng, 0, size - 1)]![c3!] = [colors[3]!]
-  return rotateGrid(aligned, (4 - sideTurns(side)) % 4)
-}
-
-function matchView(kind: 'side' | 'top', rng: Rng, difficulty: Difficulty): MathItem {
-  const side = viewingSides[int(rng, difficulty === 'facile' ? 1 : 0, viewingSides.length - 1)]!
-  const size = difficulty === 'avance' ? 6 : 5
-  const board = stackBoard(rng, side, size, difficulty === 'facile' ? 3 : 4)
-  return viewChoices(kind, board, side, rng)
-}
-
 function viewChoices(kind: 'side' | 'top', board: Board, side: ViewingSide, rng: Rng): MathItem {
   const exact = kind === 'top' ? topView(board) : sideView(board, side)
   const candidates = kind === 'top' ? [1, 2, 3].map(turn => rotateGrid(exact, turn)) : [
     ...shuffle(rng, viewingSides.filter(other => other !== side)).map(other => sideView(board, other)),
     exact.map(row => [...row].reverse()),
     ...[1, 2, 3].map(shift => exact.map(row => row.map(color =>
-      color ? stackColors[(stackColors.indexOf(color) + shift) % stackColors.length]! : null))),
+      color ? solidColors[(solidColors.indexOf(color) + shift) % solidColors.length]! : null))),
   ]
   const seen = new Set([JSON.stringify(exact)])
   const distractors = candidates.filter(candidate => {
@@ -318,6 +288,12 @@ function viewChoices(kind: 'side' | 'top', board: Board, side: ViewingSide, rng:
   const choices = shuffle(rng, [exact, ...distractors])
   const correct = choices.indexOf(exact)
   return { layout: 'text', spatialReasoning: { kind, side, board, choices, correct }, answer: choiceLetter(correct) }
+}
+
+function drawSolidItem(board: Board): MathItem {
+  return { layout: 'text', spatialReasoning: { kind: 'draw-solid', board },
+    answer: solidViews.map(view =>
+      `${solidViewNames[view]} : ${cubeView(board, view).flat().filter(Boolean).length} cases coloriées`).join(' · ') }
 }
 
 export function spatialQuestionWithPayload(question: Exclude<SpatialReasoning, GridPractice>): MathItem | string {
@@ -337,8 +313,7 @@ export function spatialQuestionWithPayload(question: Exclude<SpatialReasoning, G
     case 'choose-solid':
       return chooseSolid(question.boards, question.shown, question.correct)
     case 'draw-solid':
-      return item(solidViews.map((view) =>
-        `${solidViewNames[view]} : ${cubeView(question.board, view).flat().filter(Boolean).length} cases coloriées`).join(' · '))
+      return drawSolidItem(question.board)
     case 'assemble-solid': {
       const heights = question.board.map((row) => row.map((pile) => pile.length))
       return readableAssembly(heights)
@@ -352,21 +327,20 @@ export function spatialQuestionWithPayload(question: Exclude<SpatialReasoning, G
   }
 }
 
-export function cameraBoard(colors: readonly CubeColor[]): Board {
-  return Array.from({ length: 4 }, (_, y) => Array.from({ length: 5 }, (_, x) => {
-    const edge = y === 0 ? colors[0]! : y === 3 ? colors[1]! : x === 0 ? colors[2]! : x === 4 ? colors[3]! : 'cream'
-    return [edge, 'orange', edge]
-  }))
-}
-
-function matchCameras(rng: Rng, difficulty: Difficulty): MathItem {
-  const board = cameraBoard(shuffle(rng, stackColors))
+function matchCameras(board: Board, rng: Rng, difficulty: Difficulty): MathItem {
   const sides = shuffle(rng, viewingSides)
   const corners = shuffle<Camera>(rng, [1, 3, 5, 7])
   const cameras = difficulty === 'facile' ? sides
     : shuffle(rng, [...sides.slice(0, 2), ...corners.slice(0, 2)])
   return { layout: 'text', spatialReasoning: { kind: 'cameras', board, cameras },
     answer: cameras.map((camera, i) => `${choiceLetter(i)} : ${camera}`).join(' · ') }
+}
+
+export function cameraBoard(colors: readonly CubeColor[]): Board {
+  return Array.from({ length: 4 }, (_, y) => Array.from({ length: 5 }, (_, x) => {
+    const edge = y === 0 ? colors[0]! : y === 3 ? colors[1]! : x === 0 ? colors[2]! : x === 4 ? colors[3]! : 'cream'
+    return [edge, 'orange', edge]
+  }))
 }
 
 export function choiceLetter(index: number) {
@@ -431,14 +405,11 @@ export function obliqueGridItem(config: PageConfig, rng: Rng): MathItem {
   return readGrid('oblique', rng, config.difficulty ?? 'moyen', { columns: cols, rows, caseMm: cellMm * 2, boardLayout }, config)
 }
 
-export function tryGenerateSpatialReasoning(
-  type: string, rng: Rng, count: number, difficulty: Difficulty, variant?: string, piles?: number,
-): MathItem[] | undefined {
-  if (type === LABEL_SOLID_VIEWS || type === CHOOSE_SOLID) return existingSolidPractice(type, rng, count, difficulty)
-  if (type === DRAW_SOLID_VIEWS) return drawSolidViews(rng, count, difficulty)
+export function tryGenerateSpatialReasoning(type: string, rng: Rng, count: number, difficulty: Difficulty, variant?: string, legacyVariant?: string, piles?: number): MathItem[] | undefined {
+  if (Object.hasOwn(spatialGrids, type)) return [readGrid(spatialGrids[type as keyof typeof spatialGrids], rng, difficulty)]
   if (type === ASSEMBLE_SOLID) return assembleSolid(rng, count, difficulty)
   if (type === COMPLETE_SOLID_PLAN) {
-    const kind = variant === 'dessiner' ? 'assemble-plan' : 'complete-plan'
+    const kind = legacyVariant === 'dessiner' ? 'assemble-plan' : 'complete-plan'
     const positions = shuffle(rng, Array.from({ length: MAX_SOLID_PLAN_PILES }, (_, i) => i))
     const heights = Array.from({ length: SOLID_PLAN_SIZE }, () => Array<number>(SOLID_PLAN_SIZE).fill(0))
     for (const cell of positions.slice(0, solidPlanPileCount(piles))) {
@@ -446,15 +417,26 @@ export function tryGenerateSpatialReasoning(
     }
     return [solidPlanItem({ kind, board: colorModel(heights) })]
   }
-  if (type === ASSEMBLE_SOLID_PLAN) return shuffle(rng, difficulty === 'facile' ? heightPlanModels : assemblyModels[difficulty]).slice(0, count).map(heights =>
-    solidPlanItem({ kind: 'assemble-plan', board: colorModel(heights) }))
   if (type === COMPARE_SOLID_PLANS) return shuffle(rng, comparingPlanModels).slice(0, count).map(([a, b]) =>
     solidPlanItem({ kind: 'compare-plans', boards: [colorModel(a, () => 'cream'), colorModel(b, () => 'cream')] }))
-  if (type === SIDE_VIEW || type === TOP_VIEW) {
-    const kind = type === TOP_VIEW || variant === 'dessus' ? 'top' : 'side'
-    return Array.from({ length: count }, () => matchView(kind, rng, difficulty))
+  if (!solidViewVariants(type)) return undefined
+  if (type === CHOOSE_SOLID) {
+    const boards = sampleSolidModels(rng, variant, 50).map(heights => paintSolid(heights, rng))
+    return chooseFromViews(boards, count, rng)
   }
-  if (type === CAMERA_VIEWS) return [matchCameras(rng, difficulty)]
-  if (Object.hasOwn(spatialGrids, type)) return [readGrid(spatialGrids[type as keyof typeof spatialGrids], rng, difficulty)]
-  return undefined
+  return sampleSolidModels(rng, variant, count).map(heights => {
+    const board = paintSolid(heights, rng)
+    switch (type) {
+      case LABEL_SOLID_VIEWS: return labelSolid(board, shuffle(rng, solidViews))
+      case DRAW_SOLID_VIEWS: return drawSolidItem(board)
+      case ASSEMBLE_SOLID_PLAN: return solidPlanItem({ kind: 'assemble-plan', board })
+      case CAMERA_VIEWS: return matchCameras(board, rng, difficulty)
+      case SIDE_VIEW:
+      case TOP_VIEW:
+      default: {
+        const side = viewingSides[int(rng, difficulty === 'facile' ? 1 : 0, viewingSides.length - 1)]!
+        return viewChoices(type === TOP_VIEW || legacyVariant === 'dessus' ? 'top' : 'side', board, side, rng)
+      }
+    }
+  })
 }

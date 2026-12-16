@@ -8,7 +8,7 @@ import './spatial-reasoning.css'
 import {
   cameraBoard, cameraCorner, choiceLetter, cubeCount, cubeView, gridCode, heightOf, plansShareView, sideView, solidViewNames, solidViews, symbolNames, topView,
   type Board, type CubeColor, type FlatView, type GridPractice, type GridSymbol,
-  type SolidView, type SpatialReasoning, type ViewingSide,
+  type SpatialReasoning, type ViewingSide,
 } from '@/math/spatial-reasoning'
 import type { PreviewMode } from '@/math/types'
 
@@ -48,7 +48,7 @@ function CubeScene({ board, arrow, corner = false, oriented = false, compact = f
   const width = 125 + cols * 24 + rows * 13
   const heightBox = 96 + height * 22 + rows * depth
   const box = cameras ? `0 0 ${width} ${heightBox + 20}`
-    : corner ? '57 20 179 119'
+    : corner ? `57 20 ${10 + cols * 21 + rows * 15} ${12 + height * 23 + cols * 2.8 + rows * 4.8}`
     : compact && oriented ? `36 46 ${width - 47} ${heightBox - 50}`
     : compact && arrow ? `18 42 ${width - 27} ${heightBox - 49}`
     : compact ? `51 43 ${width - 101} ${heightBox - 77}` : `0 0 ${width} ${heightBox}`
@@ -283,27 +283,6 @@ export function SolidPlanComparison({ boards, show, reference = false }: { board
   </div>
 }
 
-const workedDrawingBoard: Board = [[['yellow'], ['blue', 'blue']], [['green'], ['red']]]
-const drawingSteps: Record<SolidView, string> = {
-  face: 'Le rouge cache le bleu du bas.',
-  right: 'Le rouge cache le vert.',
-  top: 'Je vois aussi le jaune.',
-}
-
-function SolidDrawingExample() {
-  return <aside className="spatial-drawing-example">
-    <h4>Exemple</h4>
-    <div>
-      <figure><figcaption>Le modèle</figcaption><CubeScene board={workedDrawingBoard} oriented compact /></figure>
-      {solidViews.map(view => <figure key={view}>
-        <figcaption>{solidViewNames[view]}</figcaption>
-        <FlatDiagram cells={cubeView(workedDrawingBoard, view)} top={view === 'top'} drawing="filled" />
-        <p>{drawingSteps[view]}</p>
-      </figure>)}
-    </div>
-  </aside>
-}
-
 function IsometricAssembly({ board, show }: { board: Board; show: boolean }) {
   const columns = board[0]!.length, rows = board.length, levels = heightOf(board)
   const halfRise = 9, halfWidth = Math.sqrt(3) * halfRise
@@ -399,14 +378,8 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
       </div>
     </div>
   </div>
-  if (practice.kind === 'draw-solid') return <div className="spatial-reasoning spatial-draw-exercise">
-    <div className={`spatial-draw-support${showDrawingExample ? ' has-example' : ''}`}>
-      {showDrawingExample && <SolidDrawingExample />}
-      <figure className="spatial-draw-model">
-        {showDrawingExample && <figcaption>Le solide à dessiner</figcaption>}
-        <CubeScene board={practice.board} oriented compact />
-      </figure>
-    </div>
+  if (practice.kind === 'draw-solid') return <div className="spatial-reasoning spatial-solid-view-card spatial-draw-exercise">
+    <CubeScene board={practice.board} oriented compact />
     <div className="spatial-draw-grids">{solidViews.map(view => <figure key={view}>
       <figcaption>{solidViewNames[view]}</figcaption>
       <FlatDiagram cells={cubeView(practice.board, view)} top={view === 'top'} drawing={answers ? 'filled' : 'blank'} />
@@ -448,7 +421,7 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
       </div></li>)}
     </ol>
   </div>
-  if (practice.kind === 'cameras') return <div className="spatial-reasoning">
+  if (practice.kind === 'cameras') return <div className="spatial-reasoning spatial-solid-view-card spatial-match-cameras">
     <figure className="spatial-camera-support"><CubeScene board={practice.board} cameras /></figure>
     <div className="spatial-camera-options">{practice.cameras.map((camera, index) => <figure key={camera}>
       <b>{choiceLetter(index)}</b>
@@ -457,8 +430,8 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
       <figcaption>Flèche <ShortAnswer>{answers ? camera : undefined}</ShortAnswer></figcaption>
     </figure>)}</div>
   </div>
-  if (practice.kind === 'label-solid') return <div className="spatial-reasoning">
-    <CubeScene board={practice.board} oriented />
+  if (practice.kind === 'label-solid') return <div className="spatial-reasoning spatial-solid-view-card spatial-label-exercise">
+    <CubeScene board={practice.board} oriented compact />
     <div className="spatial-three-options">{practice.order.map((view, index) => <figure key={view}>
       <FlatDiagram cells={cubeView(practice.board, view)} top={view === 'top'} />
       <figcaption>{choiceLetter(index)}</figcaption>
@@ -469,8 +442,8 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
   </div>
   if (practice.kind === 'choose-solid') {
     const model = practice.boards[practice.correct]!
-    return <div className="spatial-reasoning">
-      <div className="spatial-three-options">{practice.shown.map(view => <figure key={view}>
+    return <div className="spatial-reasoning spatial-solid-view-card spatial-find-solid">
+      <div className="spatial-three-options spatial-target-views">{practice.shown.map(view => <figure key={view}>
         <FlatDiagram cells={cubeView(model, view)} top={view === 'top'} />
         <figcaption>{solidViewNames[view]}</figcaption>
       </figure>)}</div>
@@ -482,7 +455,7 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
     </div>
   }
   const arrow = practice.kind === 'side' ? practice.side : undefined
-  return <div className="spatial-reasoning spatial-match-view">
+  return <div className="spatial-reasoning spatial-solid-view-card spatial-match-view">
     <div className={`spatial-match-models${doublePerspective ? ' has-two-perspectives' : ''}`}>
       <CubeScene compact board={practice.board} arrow={arrow} />
       {doublePerspective && <CubeScene compact board={practice.board} arrow={arrow} elevated />}
