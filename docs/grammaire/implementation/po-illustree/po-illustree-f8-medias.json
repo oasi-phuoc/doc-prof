@@ -252,6 +252,90 @@
           "sha256": "6d23f8b8945cbb3ec0da5472b401d62131163e8df22af1de9a5dc23fbb5d5d43"
         }
       ]
+    },
+    {
+      "id": "gram-po-f8-07",
+      "niveau": "A1",
+      "titre": "Deux métiers sur le même chantier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-07-01.webp",
+          "alt": "La menuisière apporte ses outils.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ab933a045d0d926afd4273216d2d7a517cfb9baad34e01cc3484c571914d55ff"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-07-02.webp",
+          "alt": "Le technicien regarde le plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2f41e2e6e74f1e94044fd2d7d8c52efae397e42ab3fa41ea57aff495091a771e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-07-03.webp",
+          "alt": "Elle fixe l’étagère.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2393b0beb651222b8331433d35b8244d55caf4824e668fd4986ee46753f777f9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-07-04.webp",
+          "alt": "Il vérifie une mesure.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2eb1f16a55bf9b16b4e9de248e4c19769741902e54ac02b54c9f8dc12aa3171a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f8-08",
+      "niveau": "A1",
+      "titre": "À la table d’un informaticien",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-08-01.webp",
+          "alt": "Il examine l’ordinateur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9971f591faad6a7bf2d286e5053de43284b57f2cac3242ca22749b411f3d558b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-08-02.webp",
+          "alt": "Il vérifie le câble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9ec2d3cc9a9a30d67fb56f382b4e7dbc1ea108d5782fe5bb6ede880cafbd2b18"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-08-03.webp",
+          "alt": "Il parle avec l’utilisatrice.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "68198ec5c3302c0a2a36fde4347373dea4e2f75a34f5fb754f45dfed385f8f9f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-08-04.webp",
+          "alt": "Il lui rend l’ordinateur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "04728c9adfc5ed3d52b0c0a8761c64a218380375c76c5bbe11c9c698076ef908"
+        }
+      ]
     }
   ]
 }

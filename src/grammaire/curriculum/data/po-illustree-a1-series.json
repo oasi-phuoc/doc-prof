@@ -17331,6 +17331,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f8-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux métiers sur le même chantier\nUne menuisière et un technicien du bâtiment travaillent dans la même salle.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Présentez les deux métiers et décrivez un geste pour chacun.",
+      "answers": [
+        "La menuisière apporte sa caisse d’outils. Le technicien regarde le plan. Elle fixe l’étagère, puis il vérifie une mesure.",
+        "— Qui fait quoi ?\n— La menuisière fixe l’étagère. Le technicien du bâtiment vérifie la mesure."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève nomme le métier et décrit une action visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f8-curriculum-p",
+        "position": 86,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f8-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/ab933a045d0d926afd4273216d2d7a517cfb9baad34e01cc3484c571914d55ff.webp",
+          "sha256": "ab933a045d0d926afd4273216d2d7a517cfb9baad34e01cc3484c571914d55ff",
+          "alt": "La menuisière apporte ses outils.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/2f41e2e6e74f1e94044fd2d7d8c52efae397e42ab3fa41ea57aff495091a771e.webp",
+          "sha256": "2f41e2e6e74f1e94044fd2d7d8c52efae397e42ab3fa41ea57aff495091a771e",
+          "alt": "Le technicien regarde le plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/2393b0beb651222b8331433d35b8244d55caf4824e668fd4986ee46753f777f9.webp",
+          "sha256": "2393b0beb651222b8331433d35b8244d55caf4824e668fd4986ee46753f777f9",
+          "alt": "Elle fixe l’étagère.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/2eb1f16a55bf9b16b4e9de248e4c19769741902e54ac02b54c9f8dc12aa3171a.webp",
+          "sha256": "2eb1f16a55bf9b16b4e9de248e4c19769741902e54ac02b54c9f8dc12aa3171a",
+          "alt": "Il vérifie une mesure.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f8-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "À la table d’un informaticien\nUne cliente apporte son ordinateur à un atelier.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Nommez le métier et décrivez l’aide apportée.",
+      "answers": [
+        "Le technicien examine l’ordinateur et vérifie le câble. Il parle à la cliente, puis il lui rend son ordinateur.",
+        "— Quel est son métier ?\n— Il est technicien informatique. Il vérifie le câble et aide la cliente à utiliser son ordinateur."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève nomme le métier et décrit une action visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f8-curriculum-p",
+        "position": 87,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f8-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9971f591faad6a7bf2d286e5053de43284b57f2cac3242ca22749b411f3d558b.webp",
+          "sha256": "9971f591faad6a7bf2d286e5053de43284b57f2cac3242ca22749b411f3d558b",
+          "alt": "Il examine l’ordinateur.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9ec2d3cc9a9a30d67fb56f382b4e7dbc1ea108d5782fe5bb6ede880cafbd2b18.webp",
+          "sha256": "9ec2d3cc9a9a30d67fb56f382b4e7dbc1ea108d5782fe5bb6ede880cafbd2b18",
+          "alt": "Il vérifie le câble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/68198ec5c3302c0a2a36fde4347373dea4e2f75a34f5fb754f45dfed385f8f9f.webp",
+          "sha256": "68198ec5c3302c0a2a36fde4347373dea4e2f75a34f5fb754f45dfed385f8f9f",
+          "alt": "Il parle avec l’utilisatrice.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/04728c9adfc5ed3d52b0c0a8761c64a218380375c76c5bbe11c9c698076ef908.webp",
+          "sha256": "04728c9adfc5ed3d52b0c0a8761c64a218380375c76c5bbe11c9c698076ef908",
+          "alt": "Il lui rend l’ordinateur.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
