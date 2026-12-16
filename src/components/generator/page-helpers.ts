@@ -55,7 +55,7 @@ import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
 import { entriesToText } from '@/jeux/parse'
 import { isJeuxType } from '@/jeux/templates'
 import {
-  AXES_DEFAULT_COLS, READING_GRID_CELL_MM, READING_GRID_SIZE,
+  AXES_DEFAULT_COLS, ISOMETRY_GRID_SIZE, READING_GRID_CELL_MM, READING_GRID_SIZE,
   AXES_DEFAULT_ROWS,
   DEFAULT_CELL_MM,
   DEFAULT_FORMES_CELL_MM,
@@ -125,6 +125,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
   const isDroites = isReperageDroites(type.id)
   const isConstruire = isReperageConstruire(type.id)
   const isTransform = isTransformationExercise(type.id)
+  const gridSize = isTransform ? ISOMETRY_GRID_SIZE : type.id === 'reperage-cadrans-lire' ? READING_GRID_SIZE : undefined
   const isGeoCalc = isDraftPadExercise(type.id) && !isProblem && !isEquation
   const isFrenchCom = type.track === 'com'
   const isComQcm =
@@ -643,13 +644,13 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
             coordLibre:
               isCadrans || isTransform || isDroites || isConstruire ? false : undefined,
             coordQuestionsLibre: undefined,
-            coordCols: type.id === 'reperage-cadrans-lire' ? READING_GRID_SIZE : AXES_DEFAULT_COLS,
-            coordRows: type.id === 'reperage-cadrans-lire' ? READING_GRID_SIZE : AXES_DEFAULT_ROWS,
+            coordCols: gridSize ?? AXES_DEFAULT_COLS,
+            coordRows: gridSize ?? AXES_DEFAULT_ROWS,
             coordAxis: undefined,
             coordMarks: isCadrans || isTransform ? [] : undefined,
             coordGivenCount: undefined,
             coordRange: undefined,
-            coordCellMm: type.id === 'reperage-cadrans-lire' ? READING_GRID_CELL_MM : DEFAULT_CELL_MM,
+            coordCellMm: gridSize ? READING_GRID_CELL_MM : DEFAULT_CELL_MM,
             coordUnitSquares: DEFAULT_UNIT_SQUARES,
             coordOriginCol: undefined,
             coordOriginRow: undefined,

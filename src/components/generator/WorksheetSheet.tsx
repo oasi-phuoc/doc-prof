@@ -10,6 +10,7 @@ import { PETANQUE } from '@/math/petanque'
 import { BROKEN_LINES } from '@/math/broken-lines'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { BALANCE_WEIGHTS, MEASURE_UNIT_STRIP } from '@/math/measurement-workshop'
+import { isTransformationExercise } from '@/math/coord-transformations'
 import { geometryPractice } from '@/math/geometry-curriculum-practice'
 import { MEASURE_SEGMENTS } from '@/math/measured-segments'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
@@ -331,7 +332,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     (hasStudyTheory || modeledMath ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
-  const largePlan = page.domain === 'géométrie' && (realMapPart === 'combined' || page.blocks.some(({ exerciseType }) =>
+  const largePlan = page.domain === 'géométrie' && (realMapPart === 'combined' || page.items.some(item => item.isometry) || page.blocks.some(({ exerciseType }) =>
+    isTransformationExercise(exerciseType) ||
     [geometryPractice.coordinates, 'reperage-identifier-cadran', 'reperage-cadrans-lire', 'reperage-plan-vallee'].includes(exerciseType)))
   const compactMathHeader = largePlan || Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>

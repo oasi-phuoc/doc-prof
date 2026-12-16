@@ -60,6 +60,7 @@ export function ReperageAxesFields({
   cellMm,
   unitSquares,
   onChange,
+  isometry = false,
   onLiveCols,
   onLiveRows,
 }: {
@@ -68,10 +69,11 @@ export function ReperageAxesFields({
   cellMm: CoordCellMm
   unitSquares: CoordUnitSquares
   onChange: (patch: Partial<ExerciseBlock>) => void
+  isometry?: boolean
   onLiveCols?: (n: number) => void
   onLiveRows?: (n: number) => void
 }) {
-  const maxCols = maxAxesColsForCell(cellMm)
+  const maxCols = maxAxesColsForCell(cellMm, isometry)
   const maxRows = maxAxesRowsForCell(cellMm)
   return (
     <>
@@ -92,7 +94,7 @@ export function ReperageAxesFields({
               if (onLiveCols) onLiveCols(next)
               else onChange({ coordCols: next })
             }}
-            onBlur={event => onChange({ coordCols: clampAxesCols(event.currentTarget.valueAsNumber || cols, cellMm) })}
+            onBlur={event => onChange({ coordCols: clampAxesCols(event.currentTarget.valueAsNumber || cols, cellMm, isometry) })}
           />
         </label>
         <label>
@@ -144,7 +146,7 @@ export function ReperageAxesFields({
               onClick={() =>
                 onChange({
                   coordCellMm: mm,
-                  coordCols: clampAxesCols(cols, mm),
+                  coordCols: clampAxesCols(cols, mm, isometry),
                   coordRows: clampAxesRows(rows, mm),
                 })
               }

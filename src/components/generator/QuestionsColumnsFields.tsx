@@ -29,7 +29,7 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
-import { COPY_GRID_EXERCISE } from '@/math/isometry'
+import { isIsometryExercise } from '@/math/isometry'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
@@ -720,7 +720,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||
               hasFixedMathColumns ||
-              activeBlock.exerciseType === COPY_GRID_EXERCISE ||
+              isIsometryExercise(activeBlock.exerciseType) ||
               isSingleColumnPractice(activeBlock.exerciseType) ||
               (isFundamentalPractice(activeBlock.exerciseType) && activeBlock.exerciseType !== SHAPE_PRACTICE) ||
               isGrammaireDomain ||

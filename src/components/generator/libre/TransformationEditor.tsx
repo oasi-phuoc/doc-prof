@@ -77,7 +77,7 @@ export function TransformationEditor({ config, item, tool, onTool, update, id, f
       ))}
       <details className="libre-theory-block">
         <summary>Dimensions et graduation du repère</summary>
-        <ReperageAxesFields cols={grid.cols} rows={grid.rows} cellMm={grid.cellMm} unitSquares={grid.unitSquares}
+        <ReperageAxesFields isometry cols={grid.cols} rows={grid.rows} cellMm={grid.cellMm} unitSquares={grid.unitSquares}
           onChange={(patch) => {
             const next = resolveAxesGrid({ ...config, ...patch })
             if (next.cols === grid.cols && next.rows === grid.rows &&

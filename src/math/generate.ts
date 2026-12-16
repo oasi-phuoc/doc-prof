@@ -158,7 +158,7 @@ import { arithmeticVariantExerciseType, COLUMN_DIVIDEND_GRID_DIGITS, COLUMN_DIVI
   resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, shuffle } from './rng'
-import { COPY_GRID_EXERCISE, isometryItems } from './isometry'
+import { isIsometryExercise, isometryItems } from './isometry'
 import type {
   AlgebraGiven,
   ExerciseBlock,
@@ -1597,8 +1597,8 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 export function worksheetActivityCanContinue(type: string): boolean {
   return isWorksheetPractice(type) || isMeasurementWorkshop(type) || isReadingChartExercise(type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
-    isGeometryWorkshop(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
-    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, geometryPractice.coordinates, reperageExercises.quadrants, SIDE_VIEW, TOP_VIEW, COPY_GRID_EXERCISE,
+    isGeometryWorkshop(type) || isIsometryExercise(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
+    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, geometryPractice.coordinates, reperageExercises.quadrants, SIDE_VIEW, TOP_VIEW,
       'nombres-groupements', 'figures-nommer'].includes(type)
 }
 
@@ -1611,7 +1611,7 @@ function activityNumberSpan(type: string, items: readonly MathItem[]) {
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
-  if (type === COPY_GRID_EXERCISE) return 1
+  if (isIsometryExercise(type)) return 1
   if (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) return 1
   if (type === READ_TEMPERATURE) return 6
   if (type === TEMPERATURE_VARIATION) return 3

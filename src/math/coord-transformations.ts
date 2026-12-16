@@ -20,14 +20,7 @@ import type {
   PageConfig,
 } from './types'
 
-export function isTransformationExercise(typeId: string): boolean {
-  return (
-    typeId === 'transformations-axiale-figure' ||
-    typeId === 'transformations-centrale-figure' ||
-    typeId === 'transformations-axiale-placer' ||
-    typeId === 'transformations-centrale-placer'
-  )
-}
+export { isTransformationExercise } from './coord-reperage'
 
 export function isTransformationAxiale(typeId: string): boolean {
   return typeId === 'transformations-axiale-figure' || typeId === 'transformations-axiale-placer'
@@ -141,14 +134,15 @@ function closedEdges(pts: Pt[], prefix: string, reveal: 'always' | 'answer'): Co
   })
 }
 
-function randomPolygon(rng: Rng, range: number, n: number, avoid: Pt[] = []): Pt[] | null {
+function randomPolygon(rng: Rng, range: number, n: number, avoid: Pt[], map: (p: Pt) => Pt): Pt[] | null {
   const margin = 1
   const pool: Pt[] = []
   for (let x = -range + margin; x <= range - margin; x++) {
     for (let y = -range + margin; y <= range - margin; y++) {
       if (x === 0 && y === 0) continue
       const p = { x, y }
-      if (avoid.some((u) => same(u, p))) continue
+      const image = map(p)
+      if (same(p, image) || !inside(image, range) || avoid.some((u) => same(u, p))) continue
       pool.push(p)
     }
   }
@@ -159,10 +153,17 @@ function randomPolygon(rng: Rng, range: number, n: number, avoid: Pt[] = []): Pt
     for (let i = 0; i < n; i++) {
       if (!left.length) break
       const idx = int(rng, 0, left.length - 1)
-      chosen.push(left.splice(idx, 1)[0]!)
+      const point = left.splice(idx, 1)[0]!
+      chosen.push(point)
+      const partner = left.findIndex(p => same(p, map(point)))
+      if (partner >= 0) left.splice(partner, 1)
     }
     if (chosen.length !== n) continue
     if (new Set(chosen.map(keyOf)).size !== n) continue
+    // Suivre le contour, sans croiser les côtés du polygone.
+    const mx = chosen.reduce((sum, point) => sum + point.x, 0) / n
+    const my = chosen.reduce((sum, point) => sum + point.y, 0) / n
+    chosen.sort((a, b) => Math.atan2(a.y - my, a.x - mx) - Math.atan2(b.y - my, b.x - mx))
     let area = 0
     for (let i = 0; i < n; i++) {
       const a = chosen[i]!
@@ -173,10 +174,6 @@ function randomPolygon(rng: Rng, range: number, n: number, avoid: Pt[] = []): Pt
     return chosen
   }
   return null
-}
-
-function ensureImagesInside(pts: Pt[], map: (p: Pt) => Pt, range: number): boolean {
-  return pts.every((p) => inside(map(p), range))
 }
 
 function pickCenter(rng: Rng, range: number): Pt {
@@ -238,27 +235,8 @@ export function generateTransformations(
   const center = libreCenter && inside(libreCenter, grid.rangeX, grid.rangeY) ? libreCenter : pickCenter(rng, range)
   const map = imageThrough(axiale ? axis : undefined, center)
 
-  const librePts = libreFigureFromConfig(config)
-  let pts: Pt[] | null = librePts
-  if (!pts) {
-    for (let i = 0; i < 40; i++) {
-      const cand = randomPolygon(rng, range, n, axiale ? [] : [center])
-      if (!cand) continue
-      if (!ensureImagesInside(cand, map, range)) continue
-      const imgs = cand.map(map)
-      if (imgs.some((ip, idx) => cand.some((op, j) => idx !== j && same(ip, op)))) continue
-      if (imgs.some((ip) => cand.some((op) => same(ip, op)))) continue
-      pts = cand
-      break
-    }
-  }
-  if (!pts) {
-    pts = [
-      { x: 2, y: 3 },
-      { x: 5, y: 2 },
-      { x: 4, y: -1 },
-    ]
-  }
+  const pts = libreFigureFromConfig(config) ?? randomPolygon(rng, range, n, axiale ? [] : [center], map)
+    ?? [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }]
 
   const images = pts.map(map)
   const givenIndex = placer ? 0 : -1
@@ -308,8 +286,8 @@ export function generateTransformations(
   let instruction: string
   if (placer) {
     instruction = axiale
-      ? `Colonne 1 : placez les points aux coordonnées indiquées et formez une figure fermée. Colonne 2 : écrivez les coordonnées des nouveaux points (images) après la symétrie axiale par rapport à ${axisLabel}.`
-      : `Colonne 1 : placez les points aux coordonnées indiquées et formez une figure fermée. Colonne 2 : écrivez les coordonnées des nouveaux points (images) après la symétrie centrale de centre ${centerLabel}.`
+      ? `Placez les points et reliez-les. Écrivez les coordonnées de leurs images par symétrie par rapport à ${axisLabel}.`
+      : `Placez les points et reliez-les. Écrivez les coordonnées de leurs images par symétrie de centre ${centerLabel}.`
   } else {
     instruction = axiale
       ? `La figure fermée est donnée. Construisez son image par la symétrie axiale par rapport à ${axisLabel}.`

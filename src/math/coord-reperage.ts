@@ -15,6 +15,7 @@ import type {
   PageConfig,
 } from './types'
 
+export const ISOMETRY_GRID_SIZE = 16
 export const READING_GRID_SIZE = 14
 export const READING_GRID_CELL_MM = 10
 export const AXES_DEFAULT_COLS = 26
@@ -40,6 +41,15 @@ export type AxesGrid = {
   rangeX: number
   rangeY: number
   step: number
+}
+
+export function isTransformationExercise(typeId: string): boolean {
+  return (
+    typeId === 'transformations-axiale-figure' ||
+    typeId === 'transformations-centrale-figure' ||
+    typeId === 'transformations-axiale-placer' ||
+    typeId === 'transformations-centrale-placer'
+  )
 }
 
 export function isReperageFormes(typeId: string): boolean {
@@ -113,7 +123,8 @@ export function clampUnitSquares(n: number | undefined): CoordUnitSquares {
   return n === 2 ? 2 : 1
 }
 
-export function maxAxesColsForCell(cellMm: CoordCellMm): number {
+export function maxAxesColsForCell(cellMm: CoordCellMm, isometry = false): number {
+  if (isometry && cellMm === 10) return ISOMETRY_GRID_SIZE
   return AXES_MAX_COLS_BY_MM[clampCellMm(cellMm)]
 }
 
@@ -121,8 +132,8 @@ export function maxAxesRowsForCell(cellMm: CoordCellMm): number {
   return evenBetween(Math.floor(190 / clampCellMm(cellMm)), 2, AXES_MAX_ROWS)
 }
 
-export function clampAxesCols(n: number, cellMm: CoordCellMm = DEFAULT_CELL_MM): number {
-  return evenBetween(n, 2, maxAxesColsForCell(cellMm))
+export function clampAxesCols(n: number, cellMm: CoordCellMm = DEFAULT_CELL_MM, isometry = false): number {
+  return evenBetween(n, 2, maxAxesColsForCell(cellMm, isometry))
 }
 
 export function clampAxesRows(n: number, cellMm: CoordCellMm = DEFAULT_CELL_MM): number {
@@ -141,18 +152,20 @@ export function axesExtent(cols: number, rows: number, unitSquares: CoordUnitSqu
 
 export function resolveAxesGrid(config: { exerciseType?: string } & Pick<PageConfig, 'coordCols' | 'coordRows' | 'coordRange' | 'coordCellMm' | 'coordUnitSquares' | 'difficulty' | 'worksheetPaper'>, difficulty?: Difficulty): AxesGrid {
   const level = difficulty ?? config.difficulty ?? 'moyen'
-  const reading = config.exerciseType === 'reperage-cadrans-lire'
+  const isometry = isTransformationExercise(config.exerciseType ?? '')
+  const reading = config.exerciseType === 'reperage-cadrans-lire' || isometry
+  const size = isometry ? ISOMETRY_GRID_SIZE : READING_GRID_SIZE
   const cellMm = clampCellMm(config.coordCellMm ?? (reading ? READING_GRID_CELL_MM : undefined))
   const unitSquares = clampUnitSquares(config.coordUnitSquares)
   const fallbackFromRange =
     config.coordRange != null ? clampCoordRange(config.coordRange) * 2 * unitSquares : undefined
-  const fallbackCols = fallbackFromRange ?? (reading ? READING_GRID_SIZE : AXES_DEFAULT_COLS)
-  const fallbackRows = fallbackFromRange ?? (reading ? READING_GRID_SIZE : AXES_DEFAULT_ROWS)
+  const fallbackCols = fallbackFromRange ?? (reading ? size : AXES_DEFAULT_COLS)
+  const fallbackRows = fallbackFromRange ?? (reading ? size : AXES_DEFAULT_ROWS)
   const paper = config.worksheetPaper
-  const cols = paper === 'a5'
+  const cols = paper === 'a5' && !isometry
     ? evenBetween(config.coordCols ?? fallbackCols, 2, 2 * Math.floor(118 / (2 * cellMm)))
-    : clampAxesCols(config.coordCols ?? fallbackCols, cellMm)
-  const rows = paper === 'a5'
+    : clampAxesCols(config.coordCols ?? fallbackCols, cellMm, isometry)
+  const rows = paper === 'a5' && !isometry
     ? evenBetween(config.coordRows ?? fallbackRows, 2, 2 * Math.floor(123 / (2 * cellMm)))
     : clampAxesRows(config.coordRows ?? fallbackRows, cellMm)
   const { rangeX, rangeY } = axesExtent(cols, rows, unitSquares)
