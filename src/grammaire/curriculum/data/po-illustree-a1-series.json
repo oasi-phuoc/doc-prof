@@ -13956,6 +13956,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f2-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer le matériel du cours\nDeux adultes préparent le matériel pour leur cours.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez quel matériel il faut prendre et ce que vous pouvez partager.",
+      "answers": [
+        "Ils ouvrent le meuble et lisent la liste avec l’enseignante. Ils posent les feuilles et les feutres sur la table. Ils constatent qu’il manque des ciseaux. Ils demandent s’ils peuvent en partager une paire.",
+        "— Qu’est-ce qu’il faut prendre pour le cours ?\n— Il faut des feuilles, des feutres et des ciseaux.\n— Il n’y a pas de ciseaux ici. Est-ce qu’on peut partager une paire ?"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 47,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8633b1775629063a20d5a7cc773aefcfd110f7a8d002cbed9eb96a62322d5732.webp",
+          "sha256": "8633b1775629063a20d5a7cc773aefcfd110f7a8d002cbed9eb96a62322d5732",
+          "alt": "Ils ouvrent le meuble de rangement.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/86cb82baf283de0053e3b81748550dc874f631b44bb11b0c3a51bf0a2029e612.webp",
+          "sha256": "86cb82baf283de0053e3b81748550dc874f631b44bb11b0c3a51bf0a2029e612",
+          "alt": "L’enseignante montre la liste du matériel.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/872a861f05cfb22e58b1f69df25601dfc5a38e51f5b3499dafc70642a4b983fa.webp",
+          "sha256": "872a861f05cfb22e58b1f69df25601dfc5a38e51f5b3499dafc70642a4b983fa",
+          "alt": "Ils posent les feuilles et les feutres sur la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/303df65f5aebaae8524c1a4b5f53418a1bfd3550aeadbd1d7213900768b31f44.webp",
+          "sha256": "303df65f5aebaae8524c1a4b5f53418a1bfd3550aeadbd1d7213900768b31f44",
+          "alt": "Ils remarquent qu’il manque des ciseaux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

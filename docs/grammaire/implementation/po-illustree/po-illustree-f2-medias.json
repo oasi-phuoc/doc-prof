@@ -336,6 +336,48 @@
           "sha256": "4c966194ad1460a4c40b794d7332a74d3b0dc05d09e448d140bc8b04ebd48005"
         }
       ]
+    },
+    {
+      "id": "gram-po-f2-10",
+      "niveau": "A1",
+      "titre": "Préparer le matériel du cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-10-01.webp",
+          "alt": "Ils ouvrent le meuble de rangement.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8633b1775629063a20d5a7cc773aefcfd110f7a8d002cbed9eb96a62322d5732"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-10-02.webp",
+          "alt": "L’enseignante montre la liste du matériel.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "86cb82baf283de0053e3b81748550dc874f631b44bb11b0c3a51bf0a2029e612"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-10-03.webp",
+          "alt": "Ils posent les feuilles et les feutres sur la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "872a861f05cfb22e58b1f69df25601dfc5a38e51f5b3499dafc70642a4b983fa"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-10-04.webp",
+          "alt": "Ils remarquent qu’il manque des ciseaux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "303df65f5aebaae8524c1a4b5f53418a1bfd3550aeadbd1d7213900768b31f44"
+        }
+      ]
     }
   ]
 }
