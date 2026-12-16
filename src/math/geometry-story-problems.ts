@@ -107,21 +107,6 @@ export function areaStoryIllustration(index: number): string {
   return `/lib/images/maths/aires/problemes-actions/scene-${String(index + 1).padStart(2, '0')}.webp`
 }
 
-export function areaStoryMaterial(index: number, variant?: StoryVariant) {
-  const situation = geometryProblemSituations[index]
-  if (situation?.[4] === 'jardin-de-la-maison' && variant === 'combine') return 'toit'
-  const appearance = situation?.[5]
-  return appearance && 'areaSurface' in appearance ? appearance.areaSurface : undefined
-}
-
-export function geometryStoryObject(index: number, variant?: StoryVariant) {
-  const situation = geometryProblemSituations[index]
-  const material = areaStoryMaterial(index, variant)
-  if (!situation || material === 'pizza' || material === 'piscine' || material === 'toit' ||
-      (!material && situation[5].surfaces[0] === 'pool')) return
-  return `object-${String(index + 1).padStart(2, '0')}`
-}
-
 function areaDimension(unit: Unit, value: number | undefined, along: [Point, Point], options?: Omit<Dimension, 'along' | 'text'>): Dimension {
   return { along, text: value === undefined ? '?' : `${n(value)} ${unit}`, ...options }
 }
