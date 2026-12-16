@@ -12,6 +12,7 @@ export const POINT_CLOUD_WORKSHOP = 'figures-constellations'
 export const COPY_FIGURES_WORKSHOP = 'figures-six-sur-quadrillage'
 export const SUPERPOSITION_WORKSHOP = 'mesures-superposables'
 export const SYMMETRY_WORKSHOP = 'transformations-atelier-symetrie'
+export const SYMMETRY_QUESTIONS_PER_SHEET = 12
 export const RIGHT_ANGLE_MAX = 20
 
 export function rightAngleFigureCount(variant?: string, count?: number) {
@@ -64,6 +65,7 @@ export type Workshop = {
   superposition?: true
   mosaic?: true
   angleCards?: true
+  symmetryCard?: true
   variant?: string
 }
 
@@ -227,8 +229,8 @@ function instruction(type: string, variant?: string): string {
       return variant === 'retourner' ? 'Cochez les figures à retourner pour les superposer au modèle.\nAlignez les croix de même forme.' :
         'Cochez les figures de la même forme et de la même taille que le modèle.\nVous pouvez les tourner ou les retourner.'
     case SYMMETRY_WORKSHOP:
-      return variant === 'tracer' ? 'Trace à la règle les axes de symétrie des figures qui en ont. Utilise un miroir pour vérifier.' :
-        'À vue d’œil, est-ce que la figure a un axe de symétrie ? Coche « oui » ou « non ».'
+      return variant === 'tracer' ? 'Tracez à la règle les axes de symétrie des figures qui en ont. Vérifiez avec un miroir.' :
+        'La figure a-t-elle un axe de symétrie ? Cochez « oui » ou « non ».'
     default: return ''
   }
 }
@@ -272,21 +274,52 @@ function workshop(type: string, variant: string | undefined, rng: Rng, figureCou
       label, paths: [transform(shape,int(rng,-65,65))], closed: true,
     })), clues: shuffle(rng,labelled).map(({ clue, label }) => ({ text: clue, answer: label })) }
   }
+  return { columns: 1, panels: [] }
+}
+
+function symmetryItem(panel: WorkshopPanel, variant?: string): MathItem {
+  const axisCount = panel.solution?.length ?? 0
+  return {
+    layout: 'text', hideItemNumber: true,
+    geometryWorkshop: { columns: 1, panels: [panel], symmetryCard: true, variant },
+    answer: panel.choice === undefined ? `${axisCount} axe${axisCount === 1 ? '' : 's'} de symétrie` : panel.choice ? 'Oui' : 'Non',
+  }
+}
+
+export function expandSavedSymmetryCards(items: MathItem[]): MathItem[] {
+  return items.flatMap(item => {
+    const workshop = item.geometryWorkshop
+    if (!workshop || workshop.symmetryCard) return [item]
+    return workshop.panels.map((panel, i) => ({
+      ...item, ...symmetryItem(panel, workshop.variant),
+      libreId: i > 0 && item.libreId ? `${item.libreId}-${i + 1}` : item.libreId,
+    }))
+  })
+}
+
+function symmetryCards(count: number, variant: string | undefined, rng: Rng) {
+  const tracing = variant === 'tracer'
   const symmetricArrow: WorkshopPath = [[0,-32],[28,23],[0,8],[-28,23]]
-  const data: { path: WorkshopPath; axes: WorkshopPath[] }[] = [
+  const figures: { path: WorkshopPath; axes: WorkshopPath[] }[] = [
     { path: square, axes: [[[-30,0],[30,0]],[[0,-30],[0,30]],[[-30,-30],[30,30]],[[-30,30],[30,-30]]] },
     { path: rectangle, axes: [[[-36,0],[36,0]],[[0,-25],[0,25]]] },
     { path: parallelogram, axes: [] }, { path: symmetricArrow, axes: [[[0,-37],[0,32]]] },
     { path: trapezoid, axes: [[[0,-28],[0,26]]] }, { path: irregular, axes: [] },
     { path: triangle, axes: [] }, { path: rhombus, axes: [[[-28,0],[28,0]],[[0,-34],[0,34]]] },
     { path: right, axes: [] },
+    { path: rightIso, axes: [[[-30,30],[30,-30]]] },
+    { path: [[-28,23],[28,23],[0,-29]], axes: [[[0,-36],[0,33]]] },
+    { path: [[-26,-22],[10,-28],[29,-6],[23,24],[-13,29],[-32,4]], axes: [] },
   ]
-  return { columns: 3, panels: shuffle(rng,data).map(({path, axes}, i) => {
-    const angle = variant === 'tracer' ? [0, 90, 180, 270][i%4] : int(rng,-50,50)
-    return { label: String(i+1), paths: [transform(path,angle)], grid: variant === 'tracer' ? 10 : undefined,
-      closed: true, fill: variant === 'tracer' ? undefined : blue, choice: variant === 'tracer' ? undefined : axes.length > 0,
-      solution: axes.map(axis => transform(axis,angle)) }
-  }) }
+  const ordered = shuffle(rng, figures)
+  return Array.from({ length: count }, (_, i) => {
+    const { path, axes } = ordered[i % ordered.length]!
+    const angle = tracing ? int(rng, 0, 3) * 90 : int(rng, -50, 50)
+    const scale = i < ordered.length ? 1 : .82
+    return symmetryItem({ paths: [transform(path, angle, scale)], grid: tracing ? 10 : undefined,
+      closed: true, fill: tracing ? undefined : blue, choice: tracing ? undefined : axes.length > 0,
+      solution: axes.map(axis => transform(axis, angle, scale)) }, variant)
+  })
 }
 
 export function workshopFigureCount(type: string, count?: number) {
@@ -484,6 +517,7 @@ export function geometryWorkshopItems(type: string, count: number, rng: Rng, var
   if (!isGeometryWorkshop(type)) return undefined
   if (type === MOSAIC_WORKSHOP) return coloringMosaics(rng)
   if (type === COPY_FIGURES_WORKSHOP) return { instruction: instruction(type, variant), items: [copyOnGrid(rng)] }
+  if (type === SYMMETRY_WORKSHOP) return { instruction: instruction(type, variant), items: symmetryCards(count, variant, rng) }
   if (type === POINT_CLOUD_WORKSHOP) return {
     instruction: instruction(type, variant), items: [constellationSheet(workshopFigureCount(type, figureCount), rng)],
   }

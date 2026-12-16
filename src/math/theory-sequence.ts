@@ -520,7 +520,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie l’axe demandé avant de changer un signe.', 'Le miroir horizontal change le signe de y. Le miroir vertical change le signe de x.'),
     unit('centrale', ['symetrie-centrale'], ['transformations-demi-tour-quadrillage', 'transformations-centrale-figure', 'transformations-centrale-placer'],
       'Vérifie que le centre est le milieu de chaque segment reliant un point à son image.', 'La symétrie centrale correspond à un demi-tour autour du centre.'),
-    unit('axes', ['transformations-axes-theorie'], [SYMMETRY_WORKSHOP, 'transformations-tracer-axes'],
+    unit('axes', ['transformations-axes-theorie'], [SYMMETRY_WORKSHOP],
       'Vérifie que chaque point de la figure a un point qui lui correspond de l’autre côté.', 'Une figure se superpose à elle-même quand on la replie sur un axe de symétrie.'),
   ],
 }

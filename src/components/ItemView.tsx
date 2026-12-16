@@ -500,7 +500,8 @@ export const ItemView = memo(function ItemView({
         {item.trail && <GridTrailView exercise={item.trail} mode={mode} />}
         {item.snackTable && <SnackTableView snack={item.snackTable} mode={mode} />}
         {item.numberWorkshop && <NumberWorkshopView data={item.numberWorkshop} mode={mode} />}
-        {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} part={geometryWorkshopPart} answerColor={mathAnswerColor} />}
+        {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} part={geometryWorkshopPart}
+          answerColor={mathAnswerColor} questionNumber={item.geometryWorkshop.symmetryCard ? index + 1 : undefined} />}
         {item.gridFrieze && <GridFriezeView patterns={item.gridFrieze} mode={mode} />}
         {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
         {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} themeColor={mathAnswerColor} />}

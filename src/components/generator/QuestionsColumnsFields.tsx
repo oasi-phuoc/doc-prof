@@ -30,6 +30,7 @@ import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
 import { isIsometryExercise } from '@/math/isometry'
+import { SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
@@ -283,6 +284,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsBeach = activeBlock.exerciseType === BEACH
   const isClosest = isClosestResultPractice(activeBlock.exerciseType)
   const isPositionScene = activeBlock.exerciseType === reperageExercises.positions
+  const isSymmetry = activeBlock.exerciseType === SYMMETRY_WORKSHOP
+  const savedSymmetryCount = isSymmetry && activeBlock.libreItems?.reduce((total, item) =>
+    total + (item.geometryWorkshop?.panels.length ?? 1), 0)
   const displayedBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
   const positionVisual = displayedBlock?.items[0]?.reperageVisual
   const positionScene = positionVisual?.kind === 'position-scene' ? positionVisual : undefined
@@ -540,14 +544,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   min={questionMin}
                   max={maxQuestions}
                   step={1}
-                  value={countsPetanque ? petanqueBallCount(activeBlock.count) : countsBeach ? beachSwimmerCount(activeBlock.count) : isClosest ? closestQuestionCount(activeBlock.count)
+                  value={savedSymmetryCount || (countsPetanque ? petanqueBallCount(activeBlock.count) : countsBeach ? beachSwimmerCount(activeBlock.count) : isClosest ? closestQuestionCount(activeBlock.count)
                     : countsPairs ? matchingPairCount(activeBlock.count) : santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
                     : countsBowls ? countingCollectionBowlCount(activeBlock.count)
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)
                       : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || limitsPlacementQuestions ||
                         isMultiplicationPicturePractice(activeBlock.exerciseType) || isGroupedProblem(activeBlock.exerciseType) ||
                         [THROWING_GAME, NUMBER_RIDDLES].includes(activeBlock.exerciseType)
-                        ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : Math.max(questionMin, activeBlock.count)}
+                        ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : Math.max(questionMin, activeBlock.count))}
                   onChange={(event) => {
                     const next = Math.max(
                       questionMin,
@@ -725,7 +729,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isVocabPool ||
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||
-              hasFixedMathColumns ||
+              hasFixedMathColumns || isSymmetry ||
               isIsometryExercise(activeBlock.exerciseType) ||
               isSingleColumnPractice(activeBlock.exerciseType) ||
               (isFundamentalPractice(activeBlock.exerciseType) && activeBlock.exerciseType !== SHAPE_PRACTICE) ||

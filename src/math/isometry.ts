@@ -161,14 +161,14 @@ export const DEFAULT_ISOMETRY_VARIANT = 'grille'
 
 export function isometryVariants(type: string): Record<string, string> | undefined {
   switch (operationFor(type)) {
-    case 'copy': return {
+    case 'copy':
+    case 'enlarge': return {
       amorce: gridVariants.amorce,
       repere: gridVariants.repere,
       grille: gridVariants.grille,
       points: gridVariants.points,
     }
     case 'reflect': return { ...gridVariants, horizontal: 'Axe horizontal' }
-    case 'enlarge':
     case 'reduce':
     case 'rotate':
     case 'translate':
@@ -178,7 +178,7 @@ export function isometryVariants(type: string): Record<string, string> | undefin
 
 const instructions: Record<Operation, string> = {
   copy: 'Reproduisez le modèle sur le quadrillage de réponse.',
-  enlarge: 'Reproduisez le modèle en doublant toutes les longueurs.',
+  enlarge: 'Reproduisez le modèle sur le grand quadrillage. Comptez le même nombre de carreaux.',
   reduce: 'Reproduisez le modèle en divisant toutes les longueurs par deux.',
   translate: 'Déplacez chaque point de la figure selon la flèche.\nTracez la figure obtenue.',
   rotate: 'Faites tourner la figure d’un quart de tour autour du point O.\nSuivez le sens indiqué.',
@@ -233,7 +233,10 @@ export function isometryDrawing(practice: IsometryPractice) {
   const panel = (y = 0, label?: string): GridPanel =>
     ({ x: 0, y, columns: size, rows: size, basis: squareBasis, label })
   const pair = operation === 'copy' || operation === 'reduce' || operation === 'enlarge'
-  const panels = pair ? [panel(0, 'Modèle'), panel(size + 2.6, 'À tracer')] : [panel()]
+  const enlargement = operation === 'enlarge' ? 2 : 1
+  const panels = operation === 'enlarge'
+    ? [panel(0, 'Modèle'), { ...panel(0, 'Reproduction agrandie'), x: size + 4, basis: [[enlargement, 0], [0, enlargement]] as const }]
+    : pair ? [panel(0, 'Modèle'), panel(size + 2.6, 'À tracer')] : [panel()]
 
   // Reconstituer les silhouettes issues d’une grille oblique dans le plan
   // avant de les centrer. Les contours et leurs évidements restent solidaires.
@@ -261,14 +264,13 @@ export function isometryDrawing(practice: IsometryPractice) {
     : quarter ? width + height : Math.max(2 * span, across + (operation === 'translate' ? 5 : 0))
   const available = pair ? size : size - 1
   const scale = limit <= available ? 1 : limit <= 2 * size ? .5 : available / limit
-  const mainScale = operation === 'enlarge' ? scale / 2 : scale
   const answerScale = operation === 'reduce' ? scale / 2 : scale
   // Déplacer toute la figure d’un seul bloc. Une largeur impaire exige
   // une case de marge de plus d’un côté pour rester sur les intersections.
   const snap = (value: number, k = scale) => Math.round(value / k) * k
   const centered = (x: number, y: number, k: number) =>
     offset(snap(x - width * k / 2, k) - left * k, snap(y - height * k / 2, k) - top * k, k)
-  let source = centered(middle, middle, mainScale)
+  let source = centered(middle, middle, scale)
   let target = centered(middle, middle, answerScale)
   let axis: [Point, Point] | undefined
   let center: Point | undefined
@@ -323,8 +325,8 @@ export function isometryDrawing(practice: IsometryPractice) {
       }
     }
   }
-  const original = movePaths(paths, source, mainScale)
-  const solution = movePaths(paths, point => projectGridPoint(panels.at(-1)!, target(point)), answerScale)
+  const original = movePaths(paths, source, scale)
+  const solution = movePaths(paths, point => projectGridPoint(panels.at(-1)!, target(point)), answerScale * enlargement)
   const lines = solution.filter(path => path.stroke !== false)
   const segments = (lines.length ? lines : solution).flatMap(({ points }) =>
     points.slice(1).map((end, index) => ({ start: points[index]!, end })))

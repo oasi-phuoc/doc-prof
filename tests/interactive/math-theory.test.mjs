@@ -481,6 +481,8 @@ try {
     }
     const types = ['figures-reproduire', 'figures-agrandir', 'transformations-reduire', 'transformations-translation',
       'transformations-quart-tour', 'transformations-symetrie-quadrillage', 'transformations-demi-tour-quadrillage']
+    assert.deepEqual(Object.keys(isometryVariants('figures-reproduire')), ['amorce', 'repere', 'grille', 'points'])
+    assert.deepEqual(Object.entries(isometryVariants('figures-agrandir')), Object.entries(isometryVariants('figures-reproduire')))
     for (const exerciseType of types) {
       assert.equal(exerciseTypeById[exerciseType].topic, 'transformations')
       for (const variant of Object.keys(isometryVariants(exerciseType))) {
@@ -517,9 +519,11 @@ try {
               for (const paths of paired ? [original, solution] : [[...original, ...solution]]) {
                 const values = paths.flatMap(({ points, radius = 0 }) =>
                   points.flatMap(point => [point[k] - radius, point[k] + radius]))
-                const origin = paths === solution && k === 1 ? panels[1].y : 0
+                const panel = paths === solution ? panels.at(-1) : panels[0]
+                const middle = projectGridPoint(panel, [panel.columns / 2, panel.rows / 2])[k]
+                const step = panel.basis[k][k]
                 // Odd-sized figures need a one-cell difference between opposite margins.
-                assert(Math.abs((Math.min(...values) + Math.max(...values)) / 2 - origin - 8) <= .500001,
+                assert(Math.abs((Math.min(...values) + Math.max(...values)) / 2 - middle) <= .500001 * step,
                   `${operation} ${modelId} centering ${k}`)
               }
             }
@@ -529,23 +533,30 @@ try {
               assert.equal(model.x, answer.x)
               assert(answer.y > model.y + model.rows)
             }
+            if (operation === 'enlarge') {
+              const [model, answer] = panels
+              assert.equal(model.y, answer.y)
+              assert(answer.x > model.x + model.columns)
+              assert.deepEqual(original, isometryDrawing({ ...practice, operation: 'copy' }).original)
+            }
             const ratio = practice.operation === 'enlarge' ? 2 : practice.operation === 'reduce' ? .5 : 1
             assert.equal(Boolean(starter), variant === 'amorce')
             if (center) assert(center.every(n => Number.isInteger(2 * n)), modelId)
             for (const [paths, panel] of [[original, panels[0]], [solution, panels.at(-1)]]) {
+              const step = operation === 'enlarge' && paths === solution ? 2 : 1
+              assert.deepEqual(panel.basis, [[step, 0], [0, step]])
               for (const { points, radius = 0 } of paths) {
                 if (!radius) continue
                 const [[x, y]] = points
-                assert(x - panel.x >= radius - 1e-6 && x - panel.x <= panel.columns - radius + 1e-6, modelId)
-                assert(y - panel.y >= radius - 1e-6 && y - panel.y <= panel.rows - radius + 1e-6, modelId)
+                assert(x - panel.x >= radius - 1e-6 && x - panel.x <= panel.columns * step - radius + 1e-6, modelId)
+                assert(y - panel.y >= radius - 1e-6 && y - panel.y <= panel.rows * step - radius + 1e-6, modelId)
               }
               const vertices = paths.flatMap(({ points, holes = [] }) => [...points, ...holes.flat()])
-              const fullSize = operation === 'copy' || (operation === 'enlarge' && paths === solution)
+              const fullSize = operation === 'copy' || operation === 'enlarge'
                 || (operation === 'reduce' && paths === original)
               const divisions = fullSize ? 1 : 2
               const points = [[0, 0], [panel.columns, 0], [panel.columns, panel.rows], [0, panel.rows]]
                 .map(point => projectGridPoint(panel, point))
-              assert.deepEqual(panel.basis, [[1, 0], [0, 1]])
               const [u, v] = panel.basis
               const det = u[0] * v[1] - u[1] * v[0]
               for (const [x, y] of vertices) {
@@ -589,6 +600,38 @@ try {
         assert.equal(Boolean(student.includes('data-isometry-starter')), variant === 'amorce')
         assert.match(correction, /data-isometry-tracing="answer"/)
       }
+    }
+  })
+
+  await test('Les axes de symétrie donnent une question par figure et douze figures par page', async () => {
+    const { exerciseTypeById, isArchivedMathPractice } = await server.ssrLoadModule('/src/math/catalog.ts')
+    const { SYMMETRY_WORKSHOP } = await server.ssrLoadModule('/src/math/geometry-workshop.ts')
+    const type = exerciseTypeById[SYMMETRY_WORKSHOP]
+    const former = 'transformations-tracer-axes'
+    assert(isArchivedMathPractice(former))
+    assert(!typesForTopic('transformations').some(({ id }) => id === former))
+    assert.equal(type.preferredCount, 12)
+
+    for (const variant of ['voir', 'tracer']) {
+      const config = { ...defaultPage('géométrie'), topic: 'transformations', exerciseType: SYMMETRY_WORKSHOP,
+        count: type.preferredCount, columns: 1, geometryWorkshopVariant: variant }
+      const [sheet, ...overflow] = buildWorksheets([config], 41)
+      assert.equal(overflow.length, 0)
+      assert.equal(sheet.items.length, 12)
+      assert(sheet.items.every(({ geometryWorkshop, hideItemNumber, answer }) =>
+        hideItemNumber && answer && geometryWorkshop.symmetryCard && geometryWorkshop.panels.length === 1))
+      const figures = sheet.items.map(({ geometryWorkshop }) => geometryWorkshop.panels[0])
+      assert.equal(new Set(figures.map(({ paths }) => JSON.stringify(paths))).size, 12)
+      assert(figures.some(({ solution }) => solution.length > 0) && figures.some(({ solution }) => solution.length === 0))
+      assert(figures.every(({ grid, choice }) => variant === 'tracer' ? grid === 10 && choice === undefined : typeof choice === 'boolean'))
+
+      const withOverflow = buildWorksheets([{ ...config, count: 14 }], 41)
+      assert.deepEqual(withOverflow.map(({ items }) => items.length), [12, 2])
+      assert.equal(withOverflow[1].blocks[0].itemOffset, 12)
+
+      const oldItem = { layout: 'text', answer: 'Ancien corrigé', geometryWorkshop: { columns: 3, panels: figures.slice(0, 9), variant } }
+      const [restored] = buildWorksheets([{ ...config, count: 1, libreItems: [oldItem] }], 41)
+      assert.deepEqual(restored.items.map(({ geometryWorkshop }) => geometryWorkshop.panels[0]), oldItem.geometryWorkshop.panels)
     }
   })
 

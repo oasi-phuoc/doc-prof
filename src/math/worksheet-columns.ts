@@ -26,6 +26,7 @@ import { isShapeAnswerExercise } from './visual-shapes'
 import { CHOOSE_MEASUREMENT_UNIT } from './measurement-practice'
 import { reperageExercises } from './reperage-practice'
 import { isIsometryExercise } from './isometry'
+import { SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { isGeometryStoryProblem } from './geometry-story-problems'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
@@ -35,6 +36,7 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 ])
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
+  if (exerciseType === SYMMETRY_WORKSHOP) return Math.max(1, Math.min(items.length, 3))
   if (isGeometryStoryProblem(exerciseType)) return 1
   if (exerciseType === READ_TEMPERATURE) return 2
   if (isIsometryExercise(exerciseType) || exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||

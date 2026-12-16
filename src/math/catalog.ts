@@ -41,7 +41,7 @@ import { PERIMETER_CIRCLE, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesure
 import { reperageExercises, reperagePracticeTypes } from './reperage-practice'
 import { geometryPractice, QUADRANT_DEFAULT_POINTS, QUADRANT_INSTRUCTION, QUADRANT_MAX_POINTS } from './geometry-curriculum-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, LEGACY_COMPARISON_HUNDREDS_BOUNDS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
-import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_QUESTIONS_PER_SHEET, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { CLASSIFY_ANGLES } from './geometry-practice'
 import { FIGURE_PROPERTIES } from './figures-school'
 import { geometryStoryTypes } from './geometry-story-problems'
@@ -298,6 +298,7 @@ const retiredRootExercises = new Set([ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED])
 const archivedMeasurementWorkshopIds = new Set([geometryPractice.piles, 'mesures-perimetres-segments'])
 
 const archivedMathPractices = [
+  t('transformations-tracer-axes', 'transformations', 'Trouver les axes de symétrie', 'Tracer tous les axes d’une figure, si elle en a.', 'Tracez les axes et écrivez leur nombre.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('conversions-lire-doseur', 'conversions', 'Lire un verre doseur et convertir', 'Lire une contenance en millilitres et l’exprimer en litres.', 'Lisez le niveau du liquide, puis convertissez la quantité en litres.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('mesures-etalon', 'conversions', 'Comparer avec un étalon', 'Reporter un étalon de longueur et comparer les mesures obtenues.', 'Reportez le modèle le long des bandes A et B, par exemple avec une bande de papier.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('conversions-lire-balance', 'conversions', 'Lire une balance et convertir', 'Lire une masse en kilogrammes et l’exprimer en grammes.', 'Lisez la masse sur le cadran, puis convertissez-la en grammes.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
@@ -1067,7 +1068,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 8, maxCount: 8, supportsNumberRange: false }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une figure en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette sur un quadrillage aux carreaux deux fois plus grands.', 'Reproduisez le modèle sur le grand quadrillage. Comptez le même nombre de carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures',
     'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 2, 4),
   t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les graduations', 'Lisez la longueur en mm, cm ou dm sur une règle de 10, 20 ou 30 cm.', 'Écrivez la longueur de chaque segment dans l’unité indiquée.', 'geo', {
@@ -1204,8 +1205,7 @@ export const exerciseTypes: ExerciseType[] = [
     'geo',
     { preferredColumns: 1 },
   ),
-  geometryWorkshopType(SYMMETRY_WORKSHOP, 'transformations', 'Axes de symétrie', 'Repérer les figures symétriques ou tracer leurs axes sur un quadrillage.'),
-  t('transformations-tracer-axes', 'transformations', 'Trouver les axes de symétrie', 'Tracer tous les axes d’une figure, si elle en a.', 'Tracez les axes et écrivez leur nombre.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
+  geometryWorkshopType(SYMMETRY_WORKSHOP, 'transformations', 'Axes de symétrie', 'Repérer les figures symétriques ou tracer leurs axes sur un quadrillage.', SYMMETRY_QUESTIONS_PER_SHEET, 2 * SYMMETRY_QUESTIONS_PER_SHEET),
   t('transformations-symetrie-quadrillage', 'transformations', 'Compléter une silhouette par symétrie', 'Tracer le reflet d’une silhouette sur un quadrillage.', 'Dessinez le reflet de la silhouette de l’autre côté de l’axe.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-translation', 'transformations', 'Construire l’image par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),

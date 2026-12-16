@@ -112,14 +112,15 @@ function plot(panel: WorkshopPanel, solved: boolean, answerColor: string | undef
   return canvas.toDataURL()
 }
 
-function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCard = false }: {
-  panel: WorkshopPanel; solved: boolean; answerColor?: string; superpositionSize?: number; angleCard?: boolean
+function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCard = false, questionNumber }: {
+  panel: WorkshopPanel; solved: boolean; answerColor?: string; superpositionSize?: number; angleCard?: boolean; questionNumber?: number
 }) {
   const src = useMemo(() => plot(panel,solved,answerColor,superpositionSize,angleCard), [panel,solved,answerColor,superpositionSize,angleCard])
   const candidate = superpositionSize !== undefined && panel.selected !== undefined
+  const caption = questionNumber ?? panel.label
   return <figure data-selected={solved && panel.selected || undefined} data-square-cloud={panel.background ? true : undefined}
     style={panel.background ? { backgroundColor: panel.background } : undefined}>
-    {panel.label && !candidate && <figcaption>{panel.label}</figcaption>}
+    {caption && !candidate && <figcaption>{caption}</figcaption>}
     {src && <img src={src} alt={panel.points
       ? superpositionSize ? 'Figure avec deux croix' : 'Points à relier ou à suivre'
       : 'Figure à observer'} />}
@@ -134,7 +135,9 @@ function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCar
   </figure>
 }
 
-export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { workshop: Workshop; mode: PreviewMode; answerColor?: string; part?: 'figures' | 'clues' }) {
+export function GeometryWorkshopView({ workshop, mode, part, answerColor, questionNumber }: {
+  workshop: Workshop; mode: PreviewMode; answerColor?: string; part?: 'figures' | 'clues'; questionNumber?: number
+}) {
   const solved = mode === 'answers'
   const superposition = workshop.superposition || workshop.panels[0]?.label === 'Modèle' && workshop.panels[1]?.selected !== undefined
   const superpositionSize = superposition ? Math.max(70, ...workshop.panels.flatMap(({ paths }) =>
@@ -175,6 +178,7 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { wo
   }
   return <div className="geometry-workshop" data-size={workshop.plotSize}
     data-angle-cards={workshop.angleCards || undefined}
+    data-symmetry-card={workshop.symmetryCard || undefined}
     data-robot-routes={workshop.angleCards && workshop.panels.some(panel => panel.mark?.kind === 'turn') || undefined}
     data-fill-page={workshop.fillPage || undefined}
     data-superposition={superposition || undefined}
@@ -182,7 +186,7 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { wo
       '--workshop-rows': Math.ceil(workshop.panels.length / workshop.columns) } as CSSProperties}>
     {part !== 'clues' && <div className="geometry-workshop-panels">
       {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} angleCard={workshop.angleCards}
-        superpositionSize={superpositionSize}
+        superpositionSize={superpositionSize} questionNumber={questionNumber}
         answerColor={workshop.mosaic ? undefined : answerColor} />)}
     </div>}
     {part !== 'figures' && workshop.clues && <table>
