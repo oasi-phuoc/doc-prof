@@ -6,7 +6,7 @@ import type { ExerciseType, MathItem } from './types'
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
 const STORIES_PER_VARIANT = geometryProblemSituations.length
-const WORDING_REVISION = 6
+const WORDING_REVISION = 7
 const PI = 3.14
 const commonShapes = {
   carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
@@ -21,7 +21,7 @@ type StoryVariant = keyof typeof perimeterVariants
 type SimpleShape = Exclude<StoryVariant, 'combine'>
 type Point = readonly [number, number]
 type Dimension = { along: [Point, Point]; text: string; corrected?: string; offset?: number; at?: number; guide?: boolean }
-export type StoryShape = { points: Point[]; hole?: boolean } | { center: Point; radius: number; half?: boolean; hole?: boolean }
+export type StoryShape = { points: Point[]; hole?: boolean } | { center: Point; radius: number; half?: boolean | 'right'; hole?: boolean }
 export type StoryMeasure = { from: Point; to: Point; text: string; corrected?: string; guide?: boolean }
 export type StorySketch = {
   shapes: StoryShape[]
@@ -38,7 +38,7 @@ type Measurement = { facts: Fact[]; value: number; expression: string; inverse?:
 type Case = { plan: StorySketch; perimeter: Measurement; area: Measurement }
 type Answer = { question: string; calcAnswer: string; responseAnswer: string; answer: string }
 type StoryContent = { plan: StorySketch; facts: string[]; parts: Answer[] }
-type StoryMeasurements = { size?: number; length?: number; shared?: number }
+type StoryMeasurements = { size?: number; length?: number; shared?: number; cutDepth?: number }
 export type GeometryStoryProblem = {
   source: { type: StoryType; variant: StoryVariant; index: number }
   wordingRevision?: number
@@ -339,6 +339,31 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
   return { plan, facts: [description, ...base], parts: [answer(`Calculez ${article} de la figure.`, measure.expression, measure.value, measureUnit)] }
 }
 
+// The original banks alternate five constructions, with four illustrated exceptions.
+export function combinedStoryKind(index: number) {
+  if (index === 1) return 'pizzas'
+  if (index === 9) return 'track'
+  if (index === 2 || index === 42) return 'house'
+  return (['triangle', 'half', 'notch', 'hole', 'attached'] as const)[index % 5]!
+}
+
+type CombinedKind = ReturnType<typeof combinedStoryKind>
+
+function combinedDefaults(kind: CombinedKind, scale: number, span: number) {
+  const side = 5 * scale, extra = 2 + span
+  const length = side + extra, size = 2 * (scale + 1)
+  switch (kind) {
+    case 'pizzas': return { size: 2 * (scale + 5), length: 2 * (scale + 7) }
+    case 'track': return { size: 2 * (scale + 3), length: 3 * (scale + 3) + span }
+    case 'triangle': return { size: 4 * scale, length, shared: 3 * scale }
+    case 'half': return { size, length }
+    case 'notch': return { size, length, shared: span, cutDepth: scale }
+    case 'hole': return { size, length, shared: scale }
+    case 'attached':
+    case 'house': return { size: side, length: extra, shared: Math.min(side - 1, extra - 1) }
+  }
+}
+
 function combinedStory(type: StoryType, index: number, unit: Unit, scale: number, span: number, measurements: StoryMeasurements): StoryContent {
   const area = type === AREA_STORIES
   const { subject } = geometryProblemSituations[index]![5]
@@ -346,27 +371,28 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
   const dimensions = (measurements: StoryMeasure[], seams?: StorySketch['seams']) =>
     area ? { seams } : { measurements, seams }
   const resultUnit = area ? `${unit}²` : unit
-  const side = measurements.size ?? 5 * scale
-  const extra = measurements.length ?? 2 + span
-  const depth = measurements.shared ?? Math.min(side - 1, extra - 1)
-  const length = side + extra
-  const width = 2 * (scale + 1)
+  const kind = combinedStoryKind(index)
+  const values = { ...combinedDefaults(kind, scale, span), ...measurements }
+  const { length, size: width } = values
   const cote = (value: number | undefined, a: Point, b: Point, options?: Omit<Dimension, 'along' | 'text'>) =>
     areaDimension(unit, value, [a, b], options)
   const planWith = (plan: StorySketch, ...dimensions: Dimension[]): StorySketch => area ? { ...plan, dimensions } : plan
 
-  if (index === 1) {
-    const small = scale + 5, large = small + 2
+  if (kind === 'pizzas') {
+    const small = width / 2, large = length / 2
     const second = small + large + 3
     const smallValue = area ? PI * small ** 2 : 2 * PI * small
     const largeHalf = area ? PI * large ** 2 / 2 : (PI + 2) * large
     const largeValue = area ? PI * large ** 2 : 2 * PI * large
-    const formula = (radius: number) => area ? `3,14 × ${radius} × ${radius}` : `2 × 3,14 × ${radius}`
-    const halfFormula = area ? `${formula(large)} ÷ 2` : `3,14 × ${large} + ${2 * large}`
+    const formula = (radius: number) => area ? `3,14 × ${n(radius)} × ${n(radius)}` : `2 × 3,14 × ${n(radius)}`
+    const halfFormula = area ? `${formula(large)} ÷ 2` : `3,14 × ${n(large)} + ${2 * large}`
     const difference = smallValue >= largeHalf ? `(${formula(small)}) − (${halfFormula})` : `(${halfFormula}) − (${formula(small)})`
     return {
       plan: planWith({ shapes: [{ center: [0, 0], radius: small }, { center: [second, 0], radius: large, half: true }],
-        labels: [{ at: [0, area ? 0 : small / 2], text: 'Petite' }, { at: [second, -large / 2], text: 'Moitié' }],
+        labels: [
+          { at: [0, -small], preferred: [0, -1.32 * small], text: 'Petite' },
+          { at: [second, -large], preferred: [second, -1.32 * large], text: 'Moitié' },
+        ],
         ...dimensions([
           dimension([-small, 0], [small, 0], 2 * small, true),
           dimension([second - large, 0], [second + large, 0], 2 * large),
@@ -382,8 +408,8 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     }
   }
 
-  if (index === 9) {
-    const radius = scale + 3, straight = 3 * radius + span
+  if (kind === 'track') {
+    const radius = width / 2, straight = length
     const cap = (left: boolean): StoryShape => ({ points: Array.from({ length: 33 }, (_, i): Point => {
       const angle = -Math.PI / 2 + i * Math.PI / 32
       return [left ? -radius * Math.cos(angle) : straight + radius * Math.cos(angle), radius + radius * Math.sin(angle)]
@@ -401,15 +427,16 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
         `Les virages sont deux demi-cercles. Leur diamètre mesure ${2 * radius} ${unit}.`, piText],
       parts: [
         answer('Retrouvez le rayon d’un virage.', `${2 * radius} ÷ 2`, radius, unit, 'Le rayon'),
-        ...(area ? [answer('Calculez l’aire des deux demi-disques réunis.', `3,14 × ${radius} × ${radius}`, disk, resultUnit, 'L’aire des deux demi-disques'),
+        ...(area ? [answer('Calculez l’aire des deux demi-disques réunis.', `3,14 × ${n(radius)} × ${n(radius)}`, disk, resultUnit, 'L’aire des deux demi-disques'),
           answer('Calculez l’aire à l’intérieur de la piste.', `${straight} × ${2 * radius} + ${n(disk)}`, straight * 2 * radius + disk, resultUnit, 'L’aire à l’intérieur de la piste')]
-          : [answer('Calculez la longueur des deux virages réunis.', `2 × 3,14 × ${radius}`, curve, resultUnit, 'La longueur des virages'),
+          : [answer('Calculez la longueur des deux virages réunis.', `2 × 3,14 × ${n(radius)}`, curve, resultUnit, 'La longueur des virages'),
             answer('Calculez la distance parcourue en deux tours.', `2 × (2 × ${straight} + ${n(curve)})`, 2 * (2 * straight + curve), resultUnit, 'La distance parcourue')]),
       ],
     }
   }
 
-  if (index === 2 || index === 42) {
+  if (kind === 'house') {
+    const side = width, extra = length, depth = values.shared!
     const gableLeft = 3 * side / 5, gableRight = 4 * side / 5
     const gableHeight = 12 * side / 25, gableApex = 9 * side / 25
     const gableBottom = -2 * side / 5, gableTop = gableBottom - gableHeight
@@ -454,12 +481,16 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     }
   }
 
-  if (index % 5 === 0) {
-    const a = 3 * scale, b = 4 * scale, c = 5 * scale
+  if (kind === 'triangle') {
+    // For perimeter the attached triangle stays a scaled 3-4-5 right triangle.
+    const b = width, a = area ? values.shared! : 3 * b / 4, c = 5 * b / 4
     const rectArea = length * b, rectPerimeter = 2 * (length + b), triangleArea = a * b / 2, trianglePerimeter = a + b + c
     return {
       plan: planWith({ shapes: [rectangle(0, 0, length, b), { points: [[length, 0], [length + a, b], [length, b]] }],
-        labels: [{ at: [length / 2, b / 2], text: 'A' }, { at: [length + a / 3, 2 * b / 3], text: 'B' }],
+        labels: [
+          { at: [length * .3, b], preferred: [length * .3, b * 1.23], text: 'A' },
+          { at: [length + a * .75, b * .75], preferred: [length + 1.2 * a, b * .75], text: 'B' },
+        ],
         ...dimensions([
           dimension([0, 0], [length, 0], length),
           dimension([0, b], [0, 0], b),
@@ -468,45 +499,48 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
         ], [[[length, 0], [length, b]]]) },
       cote(length, [0, 0], [length, 0]), cote(b, [0, b], [0, 0]), cote(a, [length + a, b], [length, b])),
       facts: [`${subject} comporte deux parties. Le rectangle A mesure ${length} ${unit} sur ${b} ${unit}.`,
-        `Le triangle rectangle B touche toute la largeur de A. Sa base commune mesure ${b} ${unit}. ${area ? `Sa hauteur est de ${a} ${unit}.` : `Ses deux autres côtés mesurent ${a} ${unit} et ${c} ${unit}.`}`],
+        `Le triangle rectangle B touche toute la largeur de A. Sa base commune mesure ${b} ${unit}. ${area ? `Sa hauteur est de ${n(a)} ${unit}.` : `Ses deux autres côtés mesurent ${n(a)} ${unit} et ${n(c)} ${unit}.`}`],
       parts: area ? [
         answer('Calculez l’aire du rectangle A.', `${length} × ${b}`, rectArea, resultUnit, 'L’aire du rectangle'),
-        answer('Calculez l’aire du triangle B.', `${b} × ${a} ÷ 2`, triangleArea, resultUnit, 'L’aire du triangle'),
-        answer('Calculez l’aire de tout le plan.', `${rectArea} + ${triangleArea}`, rectArea + triangleArea, resultUnit, 'L’aire totale'),
+        answer('Calculez l’aire du triangle B.', `${b} × ${n(a)} ÷ 2`, triangleArea, resultUnit, 'L’aire du triangle'),
+        answer('Calculez l’aire de tout le plan.', `${rectArea} + ${n(triangleArea)}`, rectArea + triangleArea, resultUnit, 'L’aire totale'),
       ] : [
         answer('Calculez le périmètre du rectangle A.', `2 × (${length} + ${b})`, rectPerimeter, resultUnit, 'Le périmètre du rectangle'),
-        answer('Calculez le périmètre du triangle B.', `${b} + ${a} + ${c}`, trianglePerimeter, resultUnit, 'Le périmètre du triangle'),
-        answer('Calculez la longueur du contour extérieur.', `${rectPerimeter} + ${trianglePerimeter} − 2 × ${b}`, rectPerimeter + trianglePerimeter - 2 * b, resultUnit, 'La longueur du contour'),
+        answer('Calculez le périmètre du triangle B.', `${b} + ${n(a)} + ${n(c)}`, trianglePerimeter, resultUnit, 'Le périmètre du triangle'),
+        answer('Calculez la longueur du contour extérieur.', `${rectPerimeter} + ${n(trianglePerimeter)} − 2 × ${b}`, rectPerimeter + trianglePerimeter - 2 * b, resultUnit, 'La longueur du contour'),
       ],
     }
   }
 
-  if (index % 5 === 1) {
+  if (kind === 'half') {
     const radius = width / 2
     const curve = PI * radius, halfArea = PI * radius ** 2 / 2, rectArea = length * width
     return {
-      plan: planWith({ shapes: [rectangle(0, 0, width, length), { center: [radius, 0], radius, half: true }],
-        labels: [{ at: [radius, length / 2], text: 'A' }, { at: [radius, -radius / 2], text: 'B' }],
+      plan: planWith({ shapes: [rectangle(0, 0, length, width), { center: [length, radius], radius, half: 'right' }],
+        labels: [
+          { at: [length / 2, width], preferred: [length / 2, width * 1.3], text: 'A' },
+          { at: [length + radius, radius], preferred: [length + 1.65 * radius, radius], text: 'B' },
+        ],
         ...dimensions([
-          dimension([width, 0], [width, length], length),
-          dimension([0, length], [width, length], width),
-        ], [[[0, 0], [width, 0]]]) },
-      cote(length, [0, length], [0, 0]), cote(width, [width, length], [0, length])),
+          dimension([0, 0], [length, 0], length),
+          dimension([0, width], [0, 0], width),
+        ], [[[length, 0], [length, width]]]) },
+      cote(length, [0, 0], [length, 0]), cote(width, [0, width], [0, 0])),
       facts: [`${subject} comporte deux parties. La partie A est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
         'La partie B est un demi-disque. Son diamètre correspond à la largeur du rectangle.', piText],
       parts: [answer('Retrouvez le rayon de la partie B.', `${width} ÷ 2`, radius, unit, 'Le rayon'), ...(area ? [
-        answer('Calculez l’aire de la partie B.', `3,14 × ${radius} × ${radius} ÷ 2`, halfArea, resultUnit, 'L’aire du demi-disque'),
+        answer('Calculez l’aire de la partie B.', `3,14 × ${n(radius)} × ${n(radius)} ÷ 2`, halfArea, resultUnit, 'L’aire du demi-disque'),
         answer('Calculez l’aire des deux parties réunies.', `${rectArea} + ${n(halfArea)}`, rectArea + halfArea, resultUnit, 'L’aire totale'),
       ] : [
-        answer('Calculez la longueur du bord arrondi de B.', `3,14 × ${radius}`, curve, resultUnit, 'La longueur du bord arrondi'),
+        answer('Calculez la longueur du bord arrondi de B.', `3,14 × ${n(radius)}`, curve, resultUnit, 'La longueur du bord arrondi'),
         answer('Calculez la longueur du contour extérieur.', `2 × ${length} + ${width} + ${n(curve)}`, 2 * length + width + curve, resultUnit, 'La longueur du contour'),
       ])],
     }
   }
 
-  if (index % 5 === 2) {
+  if (kind === 'notch') {
     const rectArea = length * width, rectPerimeter = 2 * (length + width)
-    const cutWidth = Math.min(span, length - 3), cutDepth = Math.min(scale, width - 1)
+    const cutWidth = values.shared!, cutDepth = values.cutDepth!
     const corner = (length - cutWidth) / 2
     return {
       plan: planWith({ ...polygon([0, 0], [corner, 0], [corner, cutDepth], [corner + cutWidth, cutDepth], [corner + cutWidth, 0], [length, 0], [length, width], [0, width]),
@@ -533,8 +567,8 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     }
   }
 
-  if (index % 5 === 3) {
-    const radius = scale, rectArea = length * width, rectPerimeter = 2 * (length + width)
+  if (kind === 'hole') {
+    const radius = values.shared!, rectArea = length * width, rectPerimeter = 2 * (length + width)
     const circleArea = PI * radius ** 2, circlePerimeter = 2 * PI * radius
     return {
       plan: planWith({ shapes: [rectangle(0, 0, length, width), { center: [length / 2, width / 2], radius, hole: true }],
@@ -546,24 +580,28 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
       cote(length, [0, 0], [length, 0]), cote(width, [0, width], [0, 0]),
         cote(radius, [length / 2, width / 2], [length / 2 + radius, width / 2], { guide: true, offset: -9 })),
       facts: [`Le contour extérieur forme un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
-        `Il y a une ouverture ronde au milieu. Son rayon mesure ${radius} ${unit}.`, piText],
+        `Il y a une ouverture ronde au milieu. Son rayon mesure ${n(radius)} ${unit}.`, piText],
       parts: area ? [
         answer('Calculez l’aire du rectangle entier.', `${length} × ${width}`, rectArea, resultUnit, 'L’aire du rectangle'),
-        answer('Calculez l’aire de la partie vide.', `3,14 × ${radius} × ${radius}`, circleArea, resultUnit, 'L’aire de la partie vide'),
+        answer('Calculez l’aire de la partie vide.', `3,14 × ${n(radius)} × ${n(radius)}`, circleArea, resultUnit, 'L’aire de la partie vide'),
         answer('Calculez l’aire qui reste autour du disque.', `${rectArea} − ${n(circleArea)}`, rectArea - circleArea, resultUnit, 'L’aire restante'),
       ] : [
         answer('Calculez la longueur du bord extérieur.', `2 × (${length} + ${width})`, rectPerimeter, resultUnit, 'La longueur du bord extérieur'),
-        answer('Calculez le tour de l’ouverture ronde.', `2 × 3,14 × ${radius}`, circlePerimeter, resultUnit, 'Le tour de l’ouverture'),
+        answer('Calculez le tour de l’ouverture ronde.', `2 × 3,14 × ${n(radius)}`, circlePerimeter, resultUnit, 'Le tour de l’ouverture'),
         answer('Calculez la longueur de bordure pour les deux contours.', `${rectPerimeter} + ${n(circlePerimeter)}`, rectPerimeter + circlePerimeter, resultUnit, 'La longueur totale'),
       ],
     }
   }
 
+  const side = width, extra = length, depth = values.shared!
   const squareArea = side ** 2, squarePerimeter = 4 * side
   const rectangleArea = extra * depth, rectanglePerimeter = 2 * (extra + depth)
   return {
     plan: planWith({ shapes: [rectangle(0, 0, side, side), rectangle(side, side - depth, extra, depth)],
-      labels: [{ at: [side / 2, side / 2], text: 'A' }, { at: [side + extra / 2, side - depth / 2], text: 'B' }],
+      labels: [
+        { at: [0, side / 2], preferred: [-.3 * side, side / 2], text: 'A' },
+        { at: [side + extra / 2, side - depth], preferred: [side + extra / 2, side - depth - .28 * side], text: 'B' },
+      ],
       ...dimensions([
         measureOnPlan([0, 0], [side, 0], side, unit, true),
         dimension([side, side], [side + extra, side], extra),
@@ -628,6 +666,35 @@ const areaShapeFields = {
   losange: ['size', 'length'], trapeze: ['size', 'length', 'shared'],
 } as const
 
+function combinedFields(kind: CombinedKind, area: boolean): [keyof StoryMeasurements, string][] {
+  switch (kind) {
+    case 'pizzas': return [['size', 'Diamètre de la petite pizza'], ['length', 'Diamètre de la grande pizza']]
+    case 'track': return [['size', 'Diamètre des virages'], ['length', 'Longueur de la ligne droite']]
+    case 'triangle': {
+      const fields: [keyof StoryMeasurements, string][] = [['size', 'Largeur commune'], ['length', 'Longueur du rectangle A']]
+      if (area) fields.push(['shared', 'Hauteur du triangle B'])
+      return fields
+    }
+    case 'half': return [['size', 'Diamètre du demi-disque B'], ['length', 'Longueur du rectangle A']]
+    case 'notch': return [
+      ['size', 'Largeur du rectangle'], ['length', 'Longueur du rectangle'],
+      ['shared', 'Largeur de l’encoche'], ['cutDepth', 'Profondeur de l’encoche'],
+    ]
+    case 'hole': return [['size', 'Largeur du rectangle'], ['length', 'Longueur du rectangle'], ['shared', 'Rayon de l’ouverture']]
+    case 'house': return [['size', 'Côté de la maison'], ['length', 'Longueur du garage'], ['shared', 'Largeur du garage']]
+    case 'attached': return [['size', 'Côté du carré A'], ['length', 'Longueur du rectangle B'], ['shared', 'Largeur du rectangle B']]
+  }
+}
+
+function validCombinedSizes(kind: CombinedKind, { size, length, shared, cutDepth }: Record<string, number>) {
+  if (kind === 'house' || kind === 'attached') return shared! < Math.min(size!, length!)
+  if (kind === 'track') return true
+  if (size! >= length!) return false
+  if (kind === 'notch') return shared! < length! && cutDepth! < size!
+  if (kind === 'hole') return 2 * shared! < size!
+  return true
+}
+
 export function geometryStoryNumberSource(item: MathItem) {
   if (!item.geometryStory || !item.problemVars) return
   const { type, variant, index } = item.geometryStory.source
@@ -654,30 +721,37 @@ export function geometryStoryNumberSource(item: MathItem) {
       return buildStory(type, variant, index, factor, offset, Object.fromEntries(fields.map(field => [field, next[field]!])))
     } }
   }
-  const attachedRectangle = variant === 'combine' && index % 5 === 4 && index !== 9
-  const house = variant === 'combine' && (index === 2 || index === 42)
-  const hasAttachedPart = attachedRectangle || house
+  if (variant === 'combine') {
+    const kind = combinedStoryKind(index)
+    const fields = combinedFields(kind, type === AREA_STORIES)
+    const defaults = combinedDefaults(kind, factor, offset)
+    const controls = fields.map(([key, label]) => ({
+      key, label: `${label} en ${unit}`, places: 0,
+      min: (kind === 'house' || kind === 'attached') && key !== 'shared' ? 2 : 1, max: 999,
+    }))
+    const values = Object.fromEntries(fields.map(([key]) => [key, item.problemVars![key] ?? defaults[key]!]))
+    return { controls, values, build: (next: Record<string, number>) => {
+      if (next.size === undefined && next.scale !== undefined) return rebuildBase(next)
+      if (!controls.every(({ key, min, max }) => Number.isInteger(next[key]) && next[key]! >= min && next[key]! <= max)) return
+      if (!validCombinedSizes(kind, next)) return
+      const measurements = Object.fromEntries(fields.map(([key]) => [key, next[key]!]))
+      return buildStory(type, variant, index, factor, offset, measurements)
+    } }
+  }
   const editableSize = { carre: 'Côté', rectangle: 'Largeur', disque: 'Rayon', 'demi-disque': 'Rayon' } as const
-  const sizeLabel = house ? 'Côté de la maison' : attachedRectangle ? 'Côté du carré A' : editableSize[variant as keyof typeof editableSize]
+  const sizeLabel = editableSize[variant as keyof typeof editableSize]
   if (sizeLabel) {
-    const { size = hasAttachedPart ? 5 * factor : 3 * factor + offset,
-      length = hasAttachedPart ? 2 + offset : size + offset + 3,
-      shared = Math.min(size - 1, length - 1) } = item.problemVars
-    const controls: ProblemNumber[] = [{ key: 'size', label: `${sizeLabel} en ${unit}`, places: 0, min: hasAttachedPart ? 2 : 1, max: 999 }]
+    const { size = 3 * factor + offset, length = size + offset + 3 } = item.problemVars
+    const controls: ProblemNumber[] = [{ key: 'size', label: `${sizeLabel} en ${unit}`, places: 0, min: 1, max: 999 }]
     const values: Record<string, number> = { size }
-    if (variant === 'rectangle' || hasAttachedPart) {
-      const lengthLabel = house ? 'Longueur du garage' : attachedRectangle ? 'Longueur du rectangle B' : 'Longueur'
-      controls.push({ key: 'length', label: `${lengthLabel} en ${unit}`, places: 0, min: hasAttachedPart ? 2 : 1, max: 999 })
+    if (variant === 'rectangle') {
+      controls.push({ key: 'length', label: `Longueur en ${unit}`, places: 0, min: 1, max: 999 })
       values.length = length
-    }
-    if (hasAttachedPart) {
-      controls.push({ key: 'shared', label: `Largeur du ${house ? 'garage' : 'rectangle B'} en ${unit}`, places: 0, min: 1, max: 999 })
-      values.shared = shared
     }
     return { controls, values, build: (next: Record<string, number>) => {
       if (next.size === undefined && next.scale !== undefined) return rebuildBase(next)
       if (!controls.every(({ key, min, max }) => Number.isInteger(next[key]) && next[key]! >= min! && next[key]! <= max!)) return
-      if (variant === 'rectangle' && next.length! <= next.size! || hasAttachedPart && next.shared! >= Math.min(next.length!, next.size!)) return
+      if (variant === 'rectangle' && next.length! <= next.size!) return
       const measurements = Object.fromEntries(controls.map(({ key }) => [key, next[key]!]))
       return buildStory(type, variant, index, factor, offset, measurements)
     } }
