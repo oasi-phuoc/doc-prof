@@ -84,6 +84,90 @@
           "sha256": "0ad95b28ddc8ca7fa664b26662de9990e69685b070f0e14355192e63771ade5f"
         }
       ]
+    },
+    {
+      "id": "gram-po-f9-03",
+      "niveau": "A1",
+      "titre": "Deux tables plus ou moins longues",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-03-01.webp",
+          "alt": "Elles observent les deux tables.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9c89feb069b54be605a1f8f15116e234f4137bced9e5f7496decad7d69b8a9c7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-03-02.webp",
+          "alt": "Elles comparent les bords des tables.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7c42e5f4875bef2f81453a399a7908659b91c2d383dd15adbab71b284ada927f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-03-03.webp",
+          "alt": "Elles déplacent la table la plus longue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8443f3a6213b5ddaec1502363a55e54700c910941bff107d1f43df1aba2e852a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-03-04.webp",
+          "alt": "Elles installent les chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3f0646eb43e22587ca7a4d4e987f899d52cb66fe1d49aa66429b8c8345377549"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f9-04",
+      "niveau": "A1",
+      "titre": "Une écharpe plus épaisse",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-04-01.webp",
+          "alt": "Elle touche les deux écharpes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "624043c50053203c24031a1437bd3de4536218cf030a86ba169d12494e7adcf8"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-04-02.webp",
+          "alt": "Elle plie l’écharpe rouge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1ec3ab36e2f1e421c22156d78ff3055820ef75ad63e4d67ff7b4538f82c1bc78"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-04-03.webp",
+          "alt": "Elle montre l’épaisseur de l’écharpe verte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "567b9f5e74246e3f74d33862c57ccc75a2cbc8f8e4e3822008cdf871aec80126"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-04-04.webp",
+          "alt": "Elle choisit l’écharpe verte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6e0e863219b1189ddb3a7c70d7f8b7de282d7a9cb048576b3a499f2ce26e2c51"
+        }
+      ]
     }
   ]
 }
