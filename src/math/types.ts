@@ -1202,6 +1202,8 @@ export type ExerciseBlock = {
   reperageVariant?: string
   geometryWorkshopVariant?: string
   geometryWorkshopFigureCount?: number
+  solidPlanPiles?: number
+  solidViewDoublePerspective?: boolean
   geometryWorkshopCorrectCount?: number
   geometryWorkshopDecoyCount?: number
   shapeAnswerFormat?: import('./visual-shapes').ShapeAnswerFormat
@@ -1562,6 +1564,7 @@ export type WorksheetBlock = {
   geometryWorkshopPart?: 'figures' | 'clues'
   realMapPart?: 'map' | 'questions' | 'combined'
   realMapRotated?: boolean
+  solidViewDoublePerspective?: boolean
   /** Original block index when manual page breaks distribute exercises across sheets. */
   sourceBlockIndex?: number
   /** Index du document si un exercice CE a été découpé en plusieurs supports. */

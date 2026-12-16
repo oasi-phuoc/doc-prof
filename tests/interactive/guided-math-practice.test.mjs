@@ -146,6 +146,53 @@ try {
     }
   })
 
+  await test('solid view variants share a page and changing the perspective preserves the questions', () => {
+    const config = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: spatial.SIDE_VIEW, count: 4 }
+    for (const numeracyVariant of ['cote', 'dessus']) {
+      const page = { ...config, numeracyVariant }
+      const [sheet, ...overflow] = buildWorksheets([page], 29)
+      assert.equal(sheet.items.length, 4)
+      assert.equal(overflow.length, 0)
+      assert.match(sheet.blocks[0].instruction, numeracyVariant === 'cote' ? /flèche/ : /d’en haut/)
+      assert(sheet.items.every(item => item.spatialReasoning.kind === (numeracyVariant === 'cote' ? 'side' : 'top')))
+      const [withPerspective] = buildWorksheets([{ ...page, solidViewDoublePerspective: true }], 29)
+      assert.equal(withPerspective.blocks[0].solidViewDoublePerspective, true)
+      assert.deepEqual(withPerspective.items, sheet.items)
+    }
+  })
+
+  await test('the solid plan variants use one 5 by 5 board with an adjustable number of piles', () => {
+    const config = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: spatial.COMPLETE_SOLID_PLAN, count: 4 }
+    for (const solidPlanPiles of [1, 4, 25]) {
+      const [complete] = buildWorksheets([{ ...config, solidPlanPiles }], 29)
+      const [draw] = buildWorksheets([{ ...config, solidPlanPiles, numeracyVariant: 'dessiner' }], 29)
+      const plan = complete.items[0].spatialReasoning
+      assert.equal(complete.items.length, 1)
+      assert.equal(draw.items.length, 1)
+      assert.equal(plan.kind, 'complete-plan')
+      assert.deepEqual(draw.items[0].spatialReasoning, { ...plan, kind: 'assemble-plan' })
+      assert.match(draw.blocks[0].instruction, /Dessinez les piles/)
+      assert.equal(plan.board.length, 5)
+      assert(plan.board.every(row => row.length === 5))
+      assert.equal(plan.board.flat().filter(pile => pile.length > 0).length, solidPlanPiles)
+    }
+  })
+
+  await test('the solid views menu groups the theories and places practice before the plan', () => {
+    const units = mathTheoryUnitsByTopic['vues-solides']
+    assert.deepEqual(units.map(unit => unit.id), [
+      'math-theorie-vues-solides-cote', 'math-theorie-vues-solides-plan', 'math-theorie-vues-solides-fleches',
+    ])
+    const first = units[0].parts[0]
+    assert.deepEqual(first.illustrations.map(figure => figure.title), ['De côté', 'De dessus'])
+    const [theory] = buildWorksheets([{ ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: units[0].id }], 29)
+    assert.equal(theory.items[0].mathTheory.singleStudyPage, true)
+    const types = typesForTopic('vues-solides').map(type => type.id)
+    const exercises = [spatial.LABEL_SOLID_VIEWS, spatial.DRAW_SOLID_VIEWS, spatial.SIDE_VIEW, spatial.CHOOSE_SOLID,
+      spatial.ASSEMBLE_SOLID, spatial.COMPLETE_SOLID_PLAN, spatial.CAMERA_VIEWS]
+    assert.deepEqual(types.filter(type => !type.startsWith(MATH_THEORY_PREFIX) && !type.startsWith('math-glossaire')), exercises)
+  })
+
   await test('reading grids default to fourteen 10 mm cells per axis', () => {
     for (const exerciseType of ['reperage-premier-quadrant', 'reperage-identifier-cadran', 'reperage-cadrans-lire']) {
       const config = { ...defaultPage('géométrie'), topic: 'reperage', exerciseType, count: 4 }

@@ -252,6 +252,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     realMapNotation: prev?.exerciseType === type.id ? prev.realMapNotation : undefined,
     realMapQuestionCount: prev?.exerciseType === type.id ? prev.realMapQuestionCount : undefined,
     realMapSeparatePages: prev?.exerciseType === type.id ? prev.realMapSeparatePages : undefined,
+    solidPlanPiles: prev?.exerciseType === type.id ? prev.solidPlanPiles : undefined,
+    solidViewDoublePerspective: prev?.exerciseType === type.id ? prev.solidViewDoublePerspective : undefined,
     realMapQuestionSelection: prev?.exerciseType === type.id ? prev.realMapQuestionSelection : undefined,
     positionSceneSelection: prev?.exerciseType === type.id ? prev.positionSceneSelection : undefined,
     parkPerimeterScene: prev?.exerciseType === type.id ? prev.parkPerimeterScene : undefined,

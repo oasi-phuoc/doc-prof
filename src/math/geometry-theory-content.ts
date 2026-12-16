@@ -81,7 +81,7 @@ const geometryTheoryContent: Readonly<Record<string, readonly GeometryChapterCon
       ['Une vue dépend de l’endroit où je me place.', 'Des flèches sont numérotées autour du plateau.', 'Une vue en biais peut montrer deux côtés à la fois.'],
       [['Au milieu du bord', 'La flèche arrive de face.', 'Je compare d’abord la façade.'], ['Au coin du plateau', 'Je regarde entre deux bords.', 'Je peux voir deux façades.']],
       { steps: [
-        'Je pars d’une flèche sur le plan.',
+        'Je me place au départ d’une flèche autour du plateau.',
         'Si je suis au milieu d’un bord, je regarde le solide bien en face de ce bord.',
         'En biais, je vois deux côtés et le dessus.',
         'Je compare les couleurs. J’écris le numéro de la flèche.',

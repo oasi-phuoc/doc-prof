@@ -78,7 +78,8 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
     : undefined
   const shapeImage = archivedShape && visuals[`../../math/media/theory/falc/propriete-${archivedShape.id}.png`]
   const image = lesson.visualSrc || shapeImage || (lesson.illustration || !lesson.subtraction ? defaultImage : undefined)
-  const stepsKey = archivedShape ? `propriete-${archivedShape.id}`
+  const stepsKey = lesson.illustration === 'vues-solides-fleches' ? undefined
+    : archivedShape ? `propriete-${archivedShape.id}`
     : lesson.topic === SHAPE_PROPERTIES_TOPIC && lesson.illustration === 'figures-familles' ? 'proprietes-comparer'
       : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
   const relativeLine = lesson.visualSrc ? undefined : relativeTheoryLines[lesson.illustration ?? '']

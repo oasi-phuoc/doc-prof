@@ -131,7 +131,7 @@ export function generateItems(
   worksheetSeed?: number,
   orderAscending?: boolean,
   coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; fishingRodCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
-    Pick<ExerciseBlock, 'chainLoopCount' | 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant' | 'repeatedAdditionCardCount' | 'parkPerimeterScene' | 'townMapScene' | 'townMapQuestionCount' | 'townMapQuestionTypes'> & LineArithmeticSettings & PictureMathSettings,
+    Pick<ExerciseBlock, 'chainLoopCount' | 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant' | 'repeatedAdditionCardCount' | 'parkPerimeterScene' | 'townMapScene' | 'townMapQuestionCount' | 'townMapQuestionTypes' | 'solidPlanPiles'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
   const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
     ? configuredType === ADDITION_COLUMN ? LEGACY_ADDITION_COLUMN : LEGACY_SUBTRACTION_COLUMN
@@ -222,7 +222,8 @@ export function generateItems(
     }))
   }
   const spatial = reperagePracticeItems(typeId, count, rng, difficulty) ??
-    tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
+    tryGenerateSpatialReasoning(typeId, rng, count, difficulty, coordOptions?.numeracyVariant, coordOptions?.solidPlanPiles) ??
+    tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial
   const functionPractice = tryGenerateFunctionPractice(typeId, rng, count, difficulty, coordOptions?.numeracyVariant)
   if (functionPractice) return functionPractice

@@ -991,6 +991,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
                 : pyramid ? pyramid.example ? 'Exemple' : `Question ${sourceIndex}` : `Question ${sourceIndex + 1}`}
               mode={mode}
               showSolidDrawingExample={!evalMode && sourceIndex === 0}
+              solidViewDoublePerspective={block.solidViewDoublePerspective}
               centerColumnCalculation={domain === 'algèbre'}
               itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
               seriesNumber={/^tcm-(?:csc|cfr)-ex16$/.test(block.exerciseType) ? index + itemOffset + 1 : undefined}
@@ -1001,7 +1002,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
                 /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
               mixedBaseTen={block.exerciseType === 'nombres-groupements'}
               index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(domain) || interview || domain === 'grammaire' ||
-                domain === 'santé' || domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
+                domain === 'santé' || domain === 'algèbre' || item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top' ||
+                /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
               algebraPadLeft={padLeft}
               centerAlgebraNumber={block.exerciseType === PRIORITIES_EXERCISE || exerciseTypeById[block.exerciseType]?.topic === 'equations'}
               draftGrid={draftGrid}

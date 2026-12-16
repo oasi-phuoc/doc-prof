@@ -186,6 +186,7 @@ export const ItemView = memo(function ItemView({
   readableGeo = false,
   showGeoFigure = true,
   showSolidDrawingExample = false,
+  solidViewDoublePerspective = false,
   onToggleFormulaireLetterGrid,
   hideMotsBanque = false,
   problemChoiceFormat,
@@ -232,6 +233,7 @@ export const ItemView = memo(function ItemView({
   problemChoiceFormat?: ProblemChoiceFormat
   frisePalette?: FrisePalette
   showSolidDrawingExample?: boolean
+  solidViewDoublePerspective?: boolean
   onToggleDraftGrid?: () => void
   oralAnswerMode?: 'qcm' | 'text' | 'images'
   onCycleOralAnswerMode?: () => void
@@ -367,7 +369,7 @@ export const ItemView = memo(function ItemView({
   const isColumnCalculation = item.layout === 'column' || item.layout === 'column-empty' || item.layout === 'division-column'
   const hideNumber =
     hideNumberOverride || centerColumnCalculation && isColumnCalculation ||
-    Boolean(item.spatialReasoning) ||
+    Boolean(item.spatialReasoning && item.spatialReasoning.kind !== 'side' && item.spatialReasoning.kind !== 'top') ||
     Boolean(item.hideItemNumber) ||
     item.worksheetPractice?.percentage?.kind === 'collection' ||
     item.worksheetPractice?.power?.kind === 'square' ||
@@ -649,7 +651,8 @@ export const ItemView = memo(function ItemView({
         {item.spatial && <SpatialPracticeView practice={item.spatial} mode={mode} />}
         {item.townMap && <TownMapView practice={item.townMap} mode={mode} />}
         {item.parkPerimeter && <ParkPerimeterView practice={item.parkPerimeter} mode={mode} />}
-        {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}
+        {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode}
+          showDrawingExample={showSolidDrawingExample} doublePerspective={solidViewDoublePerspective} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}
         {item.rulerSegment && (item.rulerSegment.unit
           ? <RulerMeasurementRow segment={item.rulerSegment} prompt={item.prompt} mode={mode} />

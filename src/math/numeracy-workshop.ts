@@ -28,6 +28,7 @@ import { ILLUSTRATED_DIVISION, ILLUSTRATED_DIVISION_VARIANTS } from './illustrat
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { PARK_PERIMETER, PARK_PERIMETER_VARIANTS } from './park-perimeter'
 import { MEASUREMENT_RULER, RULER_START_VARIANTS } from './guided-practice'
+import { COMPLETE_SOLID_PLAN, SIDE_VIEW } from './spatial-reasoning'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
@@ -85,6 +86,8 @@ export const COMPARISON_WORKSHOP_EXERCISES = {
   classer: 'Nombres à classer', ranger: 'Ranger les nombres', extremes: 'Plus petit ou plus grand',
 } as const
 export const NUMERACY_VARIANTS = {
+  [SIDE_VIEW]: { cote: 'De côté', dessus: 'De dessus' },
+  [COMPLETE_SOLID_PLAN]: { completer: 'Compléter le plan', dessiner: 'Dessiner le solide' },
   [MEASUREMENT_RULER]: RULER_START_VARIANTS,
   'addition-ligne': ARITHMETIC_LINE_VARIANTS,
   'soustraction-ligne': ARITHMETIC_LINE_VARIANTS,

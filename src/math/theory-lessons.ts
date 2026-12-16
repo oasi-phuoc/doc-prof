@@ -112,6 +112,10 @@ const archivedPowerUnits = new Set(['dix', 'chaines', 'situations'])
 export const ARCHIVED_POWER_THEORIES = [...archivedPowerUnits].map(id => `${MATH_THEORY_PREFIX}puissances-${id}`)
 export const ARCHIVED_EXPRESSION_THEORIES = [...archivedExpressionUnits].map(id => `${MATH_THEORY_PREFIX}expressions-${id}`)
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
+export const ARCHIVED_SOLID_TOP_THEORY = `${MATH_THEORY_PREFIX}vues-solides-dessus`
+export const ARCHIVED_THREE_SOLID_VIEWS_THEORY = `${MATH_THEORY_PREFIX}vues-solides-trois-vues`
+export const ARCHIVED_ASSEMBLE_SOLID_THEORY = `${MATH_THEORY_PREFIX}vues-solides-assembler`
+export const ARCHIVED_HIDDEN_CUBES_THEORY = `${MATH_THEORY_PREFIX}vues-solides-cubes-caches`
 export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
 export const ARCHIVED_EQUATION_ADDITION_THEORY = `${MATH_THEORY_PREFIX}equations-addition-membres`
 export const ARCHIVED_ROOT_CUBIC_THEORY = `${MATH_THEORY_PREFIX}racines-cubiques`
@@ -591,7 +595,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
         words: [['Point de vue', 'L’endroit d’où je regarde.', 'given'], ['Coin', 'L’endroit où deux côtés se rencontrent.', 'step']],
         steps: ['Je pars d’une flèche sur le plan.', 'En biais, je vois deux côtés et le dessus.', 'Je compare les couleurs. J’écris le numéro de la flèche.'],
         example: 'La flèche 6 arrive par le bord vert. Je vois le côté vert avec une bande orange.',
-        visualAlt: 'Le plan de l’assemblage montre huit flèches. À droite, la vue depuis la flèche 6 montre la façade verte et sa bande orange.',
+        visualAlt: 'Huit flèches entourent l’assemblage en volume. La vue depuis la flèche 6 montre la façade verte et sa bande orange.',
         illustration: 'vues-solides-fleches',
       },
     ],
@@ -914,6 +918,24 @@ lessonsByIllustration.set('arrondir-dizaine-centaine', {
   singleStudyPage: true,
 })
 
+lessonsByIllustration.set('vues-solides-deux-vues', {
+  title: 'Voir de côté et de dessus',
+  goal: '',
+  words: [],
+  steps: [
+    'De côté, placez-vous au départ de la flèche. Regardez dans son sens. Dessinez les cubes visibles et ceux qui dépassent derrière.',
+    'De dessus, gardez le fond du plateau en haut. Pour chaque pile, dessinez une case de la couleur du cube du haut.',
+  ],
+  example: 'De côté, le cube vert cache le cube bleu du bas. De dessus, une pile de trois cubes bleus apparaît comme une seule case bleue.',
+  exampleInDiscovery: true,
+  visualAlt: '',
+  illustrations: [
+    { key: 'vues-solides-cote', title: 'De côté', alt: 'Une flèche indique le côté à observer. La vue montre les cubes visibles depuis ce bord.' },
+    { key: 'vues-solides-dessus', title: 'De dessus', alt: 'Le plan montre une case coloriée par pile.' },
+  ],
+  singleStudyPage: true,
+})
+
 const archivedFigureUnits = new Set(['silhouettes', 'patrons', 'point-de-vue'])
 
 const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
@@ -957,6 +979,34 @@ const archivedTheoryIds = new Set([
   ...[...archivedFigureUnits].map(id => `${MATH_THEORY_PREFIX}figures-${id}`),
 ])
 const archivedTheoryUnits: MathTheoryUnit[] = [
+  {
+    id: ARCHIVED_ASSEMBLE_SOLID_THEORY, topic: 'vues-solides', label: 'Retrouver un solide à partir de ses vues', exercises: [],
+    parts: [geometryTheoryPart(lessonsByIllustration.get('figures-reconstruire-vues')!, {
+      numeral: 'VI', warning: 'Plusieurs solides peuvent avoir la même vue de face.',
+      takeaway: 'Je vérifie la construction avec toutes les vues données.',
+    })],
+  },
+  {
+    id: ARCHIVED_HIDDEN_CUBES_THEORY, topic: 'vues-solides', label: 'Repérer les cubes cachés', exercises: [],
+    parts: [geometryTheoryPart(lessonsByIllustration.get('vues-solides-cubes-caches')!, {
+      numeral: 'VII', warning: 'Un cube caché compte aussi dans le total.',
+      takeaway: 'Le plan chiffré permet de vérifier chaque hauteur.',
+    })],
+  },
+  {
+    id: ARCHIVED_THREE_SOLID_VIEWS_THEORY, topic: 'vues-solides', label: 'Dessiner les vues d’un assemblage', exercises: [],
+    parts: [geometryTheoryPart(lessonsByIllustration.get('figures-vues-cubes')!, {
+      numeral: 'V', warning: 'Gardez les directions indiquées sur le plateau.',
+      takeaway: 'Je dessine chaque vue séparément.',
+    })],
+  },
+  {
+    id: ARCHIVED_SOLID_TOP_THEORY, topic: 'vues-solides', label: 'Regarder des cubes de dessus', exercises: [],
+    parts: [geometryTheoryPart(lessonsByIllustration.get('vues-solides-dessus')!, {
+      numeral: 'II', warning: 'Gardez le fond du plateau en haut du dessin.',
+      takeaway: 'Chaque pile occupe une seule case dans la vue de dessus.',
+    })],
+  },
   { id: ARCHIVED_ROOT_CUBIC_THEORY, topic: 'racines', label: 'Calculer une racine cubique', exercises: [],
     parts: [lessonsByIllustration.get('racines-cubiques-theorie')!] },
   ...Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id)),
