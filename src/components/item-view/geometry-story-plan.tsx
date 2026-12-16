@@ -86,7 +86,7 @@ function fitStoryObject(ctx: CanvasRenderingContext2D, regions: PlanRegion[], im
 }
 
 function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: StorySketch, ink: string, perimeter: boolean,
-  mode: PreviewMode, primary?: Surface, secondary?: Surface, object?: HTMLImageElement) {
+  mode: PreviewMode, surfaces: readonly (Surface | undefined)[], object?: HTMLImageElement) {
   if (typeof document === 'undefined' || !shapes.length) return
   const points = shapes.flatMap(shapeBounds)
   points.push(...(labels ?? []).map(({ at }) => at))
@@ -129,7 +129,8 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     return { path: region, hole: shape.hole, bounds: [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]] } satisfies PlanRegion
   }) : []
   const placement = object && fitStoryObject(ctx, regions, object)
-  const illustrated = Boolean(primary || secondary)
+  const [primary, secondary] = surfaces
+  const illustrated = surfaces.some(Boolean)
   const contour = perimeter || illustrated ? document.createElement('canvas') : undefined
   if (contour) {
     contour.width = canvas.width
@@ -147,7 +148,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
       ctx.fill()
       ctx.restore()
     } else {
-      const surface = index === 0 ? primary : secondary ?? primary
+      const surface = index === 0 ? primary : surfaces[index] ?? secondary ?? primary
       ctx.fillStyle = colors[index % colors.length]!
       ctx.fill()
       if (surface) {
@@ -162,7 +163,18 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
         const { image, name, painted } = surface
         const rectangle = 'points' in shape && bounds.length === 4 &&
           bounds.every(([x, y]) => (x === x0 || x === x1) && (y === y0 || y === y1))
-        if (painted) {
+        if (name === 'cabin-gable' && 'points' in shape) {
+          // Align the painted apex with the measured apex while keeping the base fixed.
+          const [apex] = project(shape.points[2]!)
+          const shift = apex - (x0 + w * .443)
+          ctx.save()
+          ctx.translate(x0 + shift, y0)
+          ctx.transform(1, 0, -shift / h, 1, 0, 0)
+          ctx.drawImage(image, 0, 0, w, h)
+          ctx.restore()
+        } else if (name === 'cabin-garage') {
+          ctx.drawImage(image, x0, y0, w, h)
+        } else if (painted) {
           // On garde la texture des marches même quand la margelle suit une courbe ou un côté oblique.
           const inset = name === 'pool' && (sharedSurface || !rectangle) ? Math.round(image.naturalWidth * .055) : 0
           const [cx, cy] = sharedSurface ? [(x0 + x1) / 2, (y0 + y1) / 2] as const : project(shapeCenter(shape))
@@ -258,7 +270,13 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   type Box = { x: number; y: number; halfWidth: number; halfHeight: number }
-  const occupied: Box[] = []
+  const occupied: Box[] = shapes.filter(shape => shape.hole).map(shape => {
+    const bounds = shapeBounds(shape).map(project)
+    const xs = bounds.map(([x]) => x), ys = bounds.map(([, y]) => y)
+    const left = Math.min(...xs), right = Math.max(...xs)
+    const top = Math.min(...ys), bottom = Math.max(...ys)
+    return { x: (left + right) / 2, y: (top + bottom) / 2, halfWidth: (right - left) / 2, halfHeight: (bottom - top) / 2 }
+  })
   if (placement) occupied.push({ x: placement.x, y: placement.y,
     halfWidth: placement.width * objectScale / 2, halfHeight: placement.height * objectScale / 2 })
   function placeBox(anchor: readonly [number, number], halfWidth: number, halfHeight: number,
@@ -287,9 +305,8 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     occupied.push(box)
     return { ...box, anchorX: anchor[0], anchorY: anchor[1] }
   }
-  const partLabels = labels?.map(({ at, text }) => {
-    const [x, y] = project(at)
-    return { ...placeBox([x, y], ctx.measureText(text).width / 2 + 6, perimeter ? 12 : 9, [[x, y]]), text }
+  const partLabels = labels?.map(({ at, text, preferred = at }) => {
+    return { ...placeBox(project(at), ctx.measureText(text).width / 2 + 6, perimeter ? 12 : 9, [project(preferred)]), text }
   }) ?? []
   ctx.font = perimeter ? '750 20px system-ui, sans-serif' : '700 15px system-ui, sans-serif'
   const tags = annotations.map(({ from, to, text, corrected, guide, offset, at }) => {
@@ -387,19 +404,22 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
   const sources = objectUrl && objectView ? [{ name: objectView, src: objectUrl, painted: true }]
     : areaUrl && areaMaterial ? [{ name: areaMaterial, src: areaUrl, painted: false }] : materialSources
   const [primary, secondary] = sources
+  const house = story.source.variant === 'combine' && (situation?.[4] === 'cabane-noe' || situation?.[4] === 'jardin-de-la-maison')
+  const garageSrc = house ? surfaceUrls['../../math/media/perimeter-materials/view-cabin-garage.webp'] : undefined
+  const gableSrc = house ? surfaceUrls['../../math/media/perimeter-materials/view-cabin-gable.webp'] : undefined
   const isolatedObject = dedicatedView && objectUrl ? undefined : geometryStoryObject(story.source.index, story.source.variant)
   const overlaySrc = isolatedObject ? objectUrls[`../../math/media/geometry-objects/${isolatedObject}.webp`] : undefined
-  const primarySrc = primary?.src, secondarySrc = secondary?.src
-  const key = [primarySrc, secondarySrc, overlaySrc].join('\n')
+  const primarySrc = primary?.src, secondarySrc = garageSrc ?? secondary?.src
+  const key = [primarySrc, secondarySrc, gableSrc, overlaySrc].join('\n')
   const [loaded, setLoaded] = useState<{ key: string; images: (HTMLImageElement | undefined)[] }>()
-  const [primaryImage, secondaryImage, overlay] = loaded?.key === key ? loaded.images : []
+  const [primaryImage, secondaryImage, gableImage, overlay] = loaded?.key === key ? loaded.images : []
   const pending = loaded?.key !== key
   useEffect(() => {
     let active = true
-    void Promise.all([primarySrc, secondarySrc, overlaySrc].map(src => src ? loadPlanImage(src).catch(() => undefined) : undefined))
+    void Promise.all([primarySrc, secondarySrc, gableSrc, overlaySrc].map(src => src ? loadPlanImage(src).catch(() => undefined) : undefined))
       .then(images => { if (active) setLoaded({ key, images }) })
     return () => { active = false }
-  }, [key, primarySrc, secondarySrc, overlaySrc])
+  }, [key, primarySrc, secondarySrc, gableSrc, overlaySrc])
   useLayoutEffect(() => {
     if (figure.current) {
       const styles = getComputedStyle(figure.current)
@@ -407,12 +427,13 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
       setStroke(color || (area ? '#252832' : '#6938cc'))
     }
   })
-  const primaryName = primary?.name, secondaryName = secondary?.name
-  const primaryPainted = primary?.painted ?? false, secondaryPainted = secondary?.painted ?? false
-  const view = useMemo(() => pending ? undefined : paintPlan(story.plan, stroke, !area, mode,
+  const primaryName = primary?.name, secondaryName = garageSrc ? 'cabin-garage' : secondary?.name
+  const primaryPainted = primary?.painted ?? false, secondaryPainted = Boolean(garageSrc || secondary?.painted)
+  const view = useMemo(() => pending ? undefined : paintPlan(story.plan, stroke, !area, mode, [
     primaryName && primaryImage ? { name: primaryName, image: primaryImage, painted: primaryPainted } : undefined,
     secondaryName && secondaryImage ? { name: secondaryName, image: secondaryImage, painted: secondaryPainted } : undefined,
-    overlay), [story.plan, stroke, area, mode, pending, primaryName, primaryImage, primaryPainted, secondaryName, secondaryImage, secondaryPainted, overlay])
+    gableImage ? { name: 'cabin-gable', image: gableImage, painted: true } : undefined,
+  ], overlay), [story.plan, stroke, area, mode, pending, primaryName, primaryImage, primaryPainted, secondaryName, secondaryImage, secondaryPainted, gableImage, overlay])
   const illustration = area ? areaStoryIllustration(story.source.index) : perimeterStoryIllustration(story.source.index) ?? story.illustration
   return <figure className="geometry-story-plan" data-perimeter-scene={!area || undefined} ref={figure}
     data-diagram-source={pending ? 'pending' : 'ready'}>

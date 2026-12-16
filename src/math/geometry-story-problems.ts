@@ -6,7 +6,7 @@ import type { ExerciseType, MathItem } from './types'
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
 const STORIES_PER_VARIANT = geometryProblemSituations.length
-const WORDING_REVISION = 5
+const WORDING_REVISION = 6
 const PI = 3.14
 const commonShapes = {
   carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
@@ -26,7 +26,7 @@ export type StoryMeasure = { from: Point; to: Point; text: string; corrected?: s
 export type StorySketch = {
   shapes: StoryShape[]
   guides?: [Point, Point][]
-  labels?: { at: Point; text: string }[]
+  labels?: { at: Point; text: string; preferred?: Point }[]
   dimensions?: Dimension[]
   measurements?: StoryMeasure[]
   seams?: [Point, Point][]
@@ -410,18 +410,24 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
   }
 
   if (index === 2 || index === 42) {
+    const gableLeft = 3 * side / 5, gableRight = 4 * side / 5
+    const gableHeight = 12 * side / 25, gableApex = 9 * side / 25
+    const gableBottom = -2 * side / 5, gableTop = gableBottom - gableHeight
     const house: StorySketch = {
       shapes: [rectangle(0, 0, side, side), rectangle(side, side - depth, extra, depth),
-        { points: [[0, -2 * scale], [side, -2 * scale], [1.8 * scale, -4.4 * scale]] }],
+        { points: [[0, gableBottom], [side, gableBottom], [gableApex, gableTop]] }],
       seams: [[[side, side - depth], [side, side]]],
-      labels: [{ at: [side / 2, side / 2], text: 'Maison' }, { at: [side + extra / 2, side - depth / 2], text: 'Garage' },
-        { at: [side / 2, -4.7 * scale], text: 'Pignon' }],
+      labels: [
+        { at: [0, side / 2], preferred: [-.34 * side, side / 2], text: 'Maison' },
+        { at: [side + extra / 2, side - depth], preferred: [side + extra / 2, side - depth - .28 * side], text: 'Garage' },
+        { at: [gableApex, gableTop], preferred: [gableApex, gableTop - .32 * side], text: 'Pignon' },
+      ],
     }
     if (!area) {
       house.measurements = [
         measureOnPlan([0, 0], [side, 0], side, unit, true),
-        dimension([1.8 * scale, -4.4 * scale], [0, -2 * scale], 3 * scale),
-        dimension([side, -2 * scale], [1.8 * scale, -4.4 * scale], 4 * scale),
+        dimension([gableApex, gableTop], [0, gableBottom], gableLeft),
+        dimension([side, gableBottom], [gableApex, gableTop], gableRight),
         dimension([side, side], [side + extra, side], extra),
         dimension([side + extra, side - depth], [side + extra, side], depth),
       ]
@@ -430,18 +436,18 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     return {
       plan: planWith(house,
         cote(undefined, [side, side], [0, side], { corrected: `${n(side)} ${unit}` }),
-        cote(2.4 * scale, [1.8 * scale, -4.4 * scale], [1.8 * scale, -2 * scale], { guide: true, offset: 10 }),
+        cote(gableHeight, [gableApex, gableTop], [gableApex, gableBottom], { guide: true, offset: 54 }),
         cote(extra, [side + extra, side], [side, side]),
         cote(depth, [side + extra, side - depth], [side + extra, side])),
       facts: [
         `La maison est carrée. ${area ? 'Son aire au sol' : 'Son périmètre'} est de ${other} ${resultUnit}.`,
-        `Le pignon du toit est un triangle. Sa base est un côté de la maison. ${area ? `Sa hauteur est de ${n(2.4 * scale)} ${unit}.` : `Les autres côtés mesurent ${3 * scale} ${unit} et ${4 * scale} ${unit}.`}`,
+        `Le pignon du toit est un triangle. Sa base est un côté de la maison. ${area ? `Sa hauteur est de ${n(gableHeight)} ${unit}.` : `Les autres côtés mesurent ${n(gableLeft)} ${unit} et ${n(gableRight)} ${unit}.`}`,
         `Le garage au sol mesure ${extra} ${unit} sur ${depth} ${unit}. Il touche la maison sur ${depth} ${unit}.`,
       ],
       parts: [
         answer('Retrouvez la longueur d’un côté de la maison.', area ? `√${other}` : `${other} ÷ 4`, side, unit, 'La longueur du côté'),
-        area ? answer('Calculez l’aire du pignon.', `${side} × ${n(2.4 * scale)} ÷ 2`, 6 * scale ** 2, resultUnit, 'L’aire du pignon')
-          : answer('Calculez le périmètre du pignon.', `${side} + ${3 * scale} + ${4 * scale}`, 12 * scale, resultUnit, 'Le périmètre du pignon'),
+        area ? answer('Calculez l’aire du pignon.', `${side} × ${n(gableHeight)} ÷ 2`, side * gableHeight / 2, resultUnit, 'L’aire du pignon')
+          : answer('Calculez le périmètre du pignon.', `${side} + ${n(gableLeft)} + ${n(gableRight)}`, side + gableLeft + gableRight, resultUnit, 'Le périmètre du pignon'),
         area ? answer('Calculez l’aire au sol de la maison avec le garage.', `${other} + ${extra} × ${depth}`, other + extra * depth, resultUnit, 'L’aire au sol')
           : answer('Calculez le tour du plan au sol avec le garage.', `${other} + 2 × (${extra} + ${depth}) − 2 × ${depth}`, other + 2 * extra, resultUnit, 'Le périmètre au sol'),
       ],
@@ -649,26 +655,29 @@ export function geometryStoryNumberSource(item: MathItem) {
     } }
   }
   const attachedRectangle = variant === 'combine' && index % 5 === 4 && index !== 9
+  const house = variant === 'combine' && (index === 2 || index === 42)
+  const hasAttachedPart = attachedRectangle || house
   const editableSize = { carre: 'Côté', rectangle: 'Largeur', disque: 'Rayon', 'demi-disque': 'Rayon' } as const
-  const sizeLabel = attachedRectangle ? 'Côté du carré A' : editableSize[variant as keyof typeof editableSize]
+  const sizeLabel = house ? 'Côté de la maison' : attachedRectangle ? 'Côté du carré A' : editableSize[variant as keyof typeof editableSize]
   if (sizeLabel) {
-    const { size = attachedRectangle ? 5 * factor : 3 * factor + offset,
-      length = attachedRectangle ? 2 + offset : size + offset + 3,
+    const { size = hasAttachedPart ? 5 * factor : 3 * factor + offset,
+      length = hasAttachedPart ? 2 + offset : size + offset + 3,
       shared = Math.min(size - 1, length - 1) } = item.problemVars
-    const controls: ProblemNumber[] = [{ key: 'size', label: `${sizeLabel} en ${unit}`, places: 0, min: 1, max: 999 }]
+    const controls: ProblemNumber[] = [{ key: 'size', label: `${sizeLabel} en ${unit}`, places: 0, min: hasAttachedPart ? 2 : 1, max: 999 }]
     const values: Record<string, number> = { size }
-    if (variant === 'rectangle' || attachedRectangle) {
-      controls.push({ key: 'length', label: `${attachedRectangle ? 'Longueur du rectangle B' : 'Longueur'} en ${unit}`, places: 0, min: 1, max: 999 })
+    if (variant === 'rectangle' || hasAttachedPart) {
+      const lengthLabel = house ? 'Longueur du garage' : attachedRectangle ? 'Longueur du rectangle B' : 'Longueur'
+      controls.push({ key: 'length', label: `${lengthLabel} en ${unit}`, places: 0, min: hasAttachedPart ? 2 : 1, max: 999 })
       values.length = length
     }
-    if (attachedRectangle) {
-      controls.push({ key: 'shared', label: `Largeur du rectangle B en ${unit}`, places: 0, min: 1, max: 999 })
+    if (hasAttachedPart) {
+      controls.push({ key: 'shared', label: `Largeur du ${house ? 'garage' : 'rectangle B'} en ${unit}`, places: 0, min: 1, max: 999 })
       values.shared = shared
     }
     return { controls, values, build: (next: Record<string, number>) => {
       if (next.size === undefined && next.scale !== undefined) return rebuildBase(next)
-      if (!controls.every(({ key }) => Number.isInteger(next[key]) && next[key]! >= 1 && next[key]! <= 999)) return
-      if (variant === 'rectangle' && next.length! <= next.size! || attachedRectangle && next.shared! >= Math.min(next.length!, next.size!)) return
+      if (!controls.every(({ key, min, max }) => Number.isInteger(next[key]) && next[key]! >= min! && next[key]! <= max!)) return
+      if (variant === 'rectangle' && next.length! <= next.size! || hasAttachedPart && next.shared! >= Math.min(next.length!, next.size!)) return
       const measurements = Object.fromEntries(controls.map(({ key }) => [key, next[key]!]))
       return buildStory(type, variant, index, factor, offset, measurements)
     } }
