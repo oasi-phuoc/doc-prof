@@ -84,6 +84,90 @@
           "sha256": "82fa3c593f2a49a29b4ef1b4aab0f470e05d69b1b36c7ef63ef42e0d694f3239"
         }
       ]
+    },
+    {
+      "id": "gram-po-f8-03",
+      "niveau": "A1",
+      "titre": "Qui organise la salle de lecture ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-03-01.webp",
+          "alt": "Elle reçoit un livre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e0d1a655cf38e0813bcb4750d568c56f7cf3365f32940c095b53b53d7a41de12"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-03-02.webp",
+          "alt": "Elle scanne le livre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c5117845e194cff4fe14a0f1a8657c86942df8b882880048c4207e821839e9ad"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-03-03.webp",
+          "alt": "Elle range le livre dans un rayon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "17f8554f92f346d69f5873b3a18fdbe986d9a03beaadad12144769bc15e56502"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-03-04.webp",
+          "alt": "Elle aide une lectrice.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5c5ad1427fc0f70252b9747ce029429acd70e32131a144edfb6fad6d747ac722"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f8-04",
+      "niveau": "A1",
+      "titre": "Un horticulteur à la pépinière",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-04-01.webp",
+          "alt": "Il prépare les pots.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d4a7efded02d849c8c1c98707c7c0d5862ee1a181ea4261edbfe01134163ac10"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-04-02.webp",
+          "alt": "Il arrose les plants.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "39c74c4856026d7498ed96f0c5fdb060506f0fa3e54942b8344c0a5ad596b610"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-04-03.webp",
+          "alt": "Il conseille la visiteuse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "553cdcd33b7567f6d2b8d51e2c1b2da6a75099d672748c64a29d2b04a8fe2c61"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-04-04.webp",
+          "alt": "Il lui remet une plante.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "058e4802cd86c4981e1f7f9fcad1a5ca0b03f298ae4192208e0bdd8c39814d16"
+        }
+      ]
     }
   ]
 }
