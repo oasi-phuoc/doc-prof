@@ -15143,6 +15143,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Choisir une veste par temps froid\nUne personne s’habille pour aller à l’arrêt de bus.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Expliquez son choix en utilisant « il fait froid ».",
+      "answers": [
+        "Elle regarde dehors et prend une veste chaude. Elle ferme la porte et rejoint l’arrêt de bus.",
+        "— Pourquoi prend-elle cette veste ?\n— Il fait froid. Elle met une veste chaude pour aller à l’arrêt de bus."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 40,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/84885846dc9be4a1b01a70e7d9fe83f7d099d32d65c3e5f0eb76550df1c48241.webp",
+          "sha256": "84885846dc9be4a1b01a70e7d9fe83f7d099d32d65c3e5f0eb76550df1c48241",
+          "alt": "Elle regarde dehors.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d33362dbc2b8cfc4182f40d375c3bf70984767ffbd6ca9f7d4c6202c2df0e443.webp",
+          "sha256": "d33362dbc2b8cfc4182f40d375c3bf70984767ffbd6ca9f7d4c6202c2df0e443",
+          "alt": "Elle prend une veste chaude.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/84dd8b47b51e48361a881c9e0049a3bbeb4952db1f0e9b3cbaa09960d3e939c7.webp",
+          "sha256": "84dd8b47b51e48361a881c9e0049a3bbeb4952db1f0e9b3cbaa09960d3e939c7",
+          "alt": "Elle ferme la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/099b68c351f6e4f259d3b01ab434544f5e8f385e6796ca20dea16a0e8f913d81.webp",
+          "sha256": "099b68c351f6e4f259d3b01ab434544f5e8f385e6796ca20dea16a0e8f913d81",
+          "alt": "Elle rejoint l’arrêt de bus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Brouillard sur le chemin\nDeux amis se retrouvent sur un chemin.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez le brouillard et le lieu.",
+      "answers": [
+        "Un homme sort. Il y a du brouillard et il voit à peine les arbres. Il rejoint une amie et ils suivent le chemin.",
+        "— Quel temps fait-il ?\n— Il y a du brouillard. On voit à peine les arbres le long du chemin."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 41,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/987791618d32879bf055aed68ddcd70df2474655d8056e95e6ac7b186aabd520.webp",
+          "sha256": "987791618d32879bf055aed68ddcd70df2474655d8056e95e6ac7b186aabd520",
+          "alt": "Il sort de la maison dans le brouillard.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/ab973a856fc78534176c3b563304fae29456e66dc453ff5fc91684eb33b0dc62.webp",
+          "sha256": "ab973a856fc78534176c3b563304fae29456e66dc453ff5fc91684eb33b0dc62",
+          "alt": "Il regarde les arbres à peine visibles.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/78d37571e6ae94625014885bbad54e4ba9093084daae58f4480e363b4e173c4f.webp",
+          "sha256": "78d37571e6ae94625014885bbad54e4ba9093084daae58f4480e363b4e173c4f",
+          "alt": "Il retrouve son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e75ede2fafa3fea8bcf7f05072ee1634e8f774df29eeea070b74aa8db1442b29.webp",
+          "sha256": "e75ede2fafa3fea8bcf7f05072ee1634e8f774df29eeea070b74aa8db1442b29",
+          "alt": "Les deux amis suivent le chemin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

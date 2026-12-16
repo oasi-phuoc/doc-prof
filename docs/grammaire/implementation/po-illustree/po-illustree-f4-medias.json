@@ -84,6 +84,90 @@
           "sha256": "b6eba7cd0f9f4d9a85b977506c26df0f4b41128b0842967512bbe42a63f11707"
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-03",
+      "niveau": "A1",
+      "titre": "Choisir une veste par temps froid",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-03-01.webp",
+          "alt": "Elle regarde dehors.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "84885846dc9be4a1b01a70e7d9fe83f7d099d32d65c3e5f0eb76550df1c48241"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-03-02.webp",
+          "alt": "Elle prend une veste chaude.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d33362dbc2b8cfc4182f40d375c3bf70984767ffbd6ca9f7d4c6202c2df0e443"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-03-03.webp",
+          "alt": "Elle ferme la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "84dd8b47b51e48361a881c9e0049a3bbeb4952db1f0e9b3cbaa09960d3e939c7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-03-04.webp",
+          "alt": "Elle rejoint l’arrêt de bus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "099b68c351f6e4f259d3b01ab434544f5e8f385e6796ca20dea16a0e8f913d81"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-04",
+      "niveau": "A1",
+      "titre": "Brouillard sur le chemin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-04-01.webp",
+          "alt": "Il sort de la maison dans le brouillard.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "987791618d32879bf055aed68ddcd70df2474655d8056e95e6ac7b186aabd520"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-04-02.webp",
+          "alt": "Il regarde les arbres à peine visibles.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ab973a856fc78534176c3b563304fae29456e66dc453ff5fc91684eb33b0dc62"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-04-03.webp",
+          "alt": "Il retrouve son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "78d37571e6ae94625014885bbad54e4ba9093084daae58f4480e363b4e173c4f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-04-04.webp",
+          "alt": "Les deux amis suivent le chemin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e75ede2fafa3fea8bcf7f05072ee1634e8f774df29eeea070b74aa8db1442b29"
+        }
+      ]
     }
   ]
 }
