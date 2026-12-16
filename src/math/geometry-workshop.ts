@@ -15,7 +15,7 @@ export const SYMMETRY_WORKSHOP = 'transformations-atelier-symetrie'
 export const RIGHT_ANGLE_MAX = 20
 
 export function rightAngleFigureCount(variant?: string, count?: number) {
-  const initial = variant === 'robot' ? 8 : variant === 'tracer' ? 4 : 12
+  const initial = variant === 'robot' ? 9 : variant === 'tracer' ? 4 : 12
   return Math.min(RIGHT_ANGLE_MAX, Math.max(1, count != null && Number.isFinite(count) ? Math.round(count) : initial))
 }
 
@@ -121,7 +121,7 @@ export const robotTurnRoutes = (() => {
     }
     const turns = headings.slice(1).map((heading, i) => heading - headings[i]!)
     const rightCount = turns.filter(turn => Math.abs(turn) === 90).length
-    if (!rightCount || rightCount === turns.length) return
+    if (rightCount < 2 || rightCount === turns.length) return
     const reflected = turns.map(turn => -turn)
     const key = [turns, reflected, turns.toReversed(), reflected.toReversed()].map(list => list.join(',')).sort()[0]!
     if (!routes.has(key)) routes.set(key, headings)

@@ -1030,7 +1030,7 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'transformations', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
   t(FIGURE_PROPERTIES, SHAPE_PROPERTIES_TOPIC, 'Propriétés', 'Compter les angles, les côtés, les paires de côtés parallèles, les axes de symétrie et les sommets.',
     'Observez chaque figure. Écrivez le nombre demandé dans chaque colonne. Écrivez 0 s’il n’y en a pas.', 'geo',
-    { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
+    { preferredColumns: 1, preferredCount: 8, maxCount: 8, supportsNumberRange: false }),
 
   t('fonctions-regle', 'fonctions', 'Retrouver la règle de calcul', 'Déduire une règle à partir de valeurs d’entrée et de sortie.', 'Écrivez la règle qui donne y à partir de x. Elle est de la forme y = ax + b.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('fonctions-graphe-tableau', 'fonctions', 'Passer du graphique au tableau', 'Lire les valeurs sur un graphique ou tracer le graphique à partir du tableau.', 'Suivez la consigne pour chaque tableau et graphique.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
@@ -1054,7 +1054,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 4, maxCount: 8, supportsNumberRange: false }),
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
-  t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
+  t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 8, maxCount: 8, supportsNumberRange: false }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une figure en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures',

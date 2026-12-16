@@ -19,7 +19,7 @@ test('les fiches d’angles et de propriétés utilisent les bons nombres de fig
     assert.deepEqual([...new Set(angles.map(({ answer }) => answer))].sort(), [...ANGLE_CLASSES].sort())
 
     assert(robotTurnRoutes.length >= 50)
-    for (const [variant, count] of [['voir', 12], ['reperer', 12], ['robot', 8], ['tracer', 4]]) {
+    for (const [variant, count] of [['voir', 12], ['reperer', 12], ['robot', 9], ['tracer', 4]]) {
       const build = size => geometryWorkshopItems(RIGHT_ANGLE_WORKSHOP, 1, createRng(384), variant, size).items[0]
       assert.equal(rightAngleFigureCount(variant), count)
       assert.equal(build().geometryWorkshop.panels.length, count)
@@ -27,7 +27,9 @@ test('les fiches d’angles et de propriétés utilisent les bons nombres de fig
       assert.equal(extended.hideItemNumber, true)
       assert.deepEqual(extended.geometryWorkshop.panels.map(panel => panel.label), Array.from({ length: 19 }, (_, i) => String(i + 1)))
       if (variant === 'reperer') assert(extended.geometryWorkshop.panels.some(panel => !panel.mark.indices.length))
-      if (variant === 'robot') for (const { mark } of extended.geometryWorkshop.panels) assert(mark.indices.length > 0 && mark.indices.length < 5)
+      if (variant === 'robot') for (const { mark } of extended.geometryWorkshop.panels) {
+        assert(mark.indices.length > 0 && mark.path.length - 2 - mark.indices.length >= 2)
+      }
       if (variant === 'tracer') assert(extended.geometryWorkshop.panels.every(panel => panel.mark.indices[0] === 1 && panel.target))
     }
 
@@ -53,17 +55,16 @@ test('les fiches d’angles et de propriétés utilisent les bons nombres de fig
     const { typesForTopic, exerciseTypeById } = await vite.ssrLoadModule('/src/math/catalog.ts')
     const types = typesForTopic('proprietes-formes').map(type => type.id)
     assert(types.indexOf(geometryPractice.protractor) < types.indexOf(CLASSIFY_ANGLES))
-    assert.equal(exerciseTypeById[geometryPractice.protractor].preferredCount, 2)
+    assert.equal(exerciseTypeById[geometryPractice.protractor].preferredCount, 3)
+    assert.equal(exerciseTypeById[CLASSIFY_ANGLES].preferredCount, 8)
+    assert.equal(exerciseTypeById[FIGURE_PROPERTIES].preferredCount, 8)
 
     const { buildWorksheets } = await vite.ssrLoadModule('/src/math/generate.ts')
     const base = { domain: 'géométrie', topic: 'proprietes-formes', difficulty: 'moyen', columns: 1 }
-    const pages = buildWorksheets([{ ...base, exerciseType: geometryPractice.protractor, count: 2 },
-      { ...base, exerciseType: CLASSIFY_ANGLES, count: 8 }, { ...base, exerciseType: FIGURE_PROPERTIES, count: 6 }], 461)
-    assert.equal(pages.length, 3)
-    assert.equal(pages[0].items.length, 2)
-    assert(pages[0].items.every(item => item.measurementWorkshop.protractor && item.measurementWorkshop.questions.length === 3))
-    assert.equal(pages[1].items.length, 8)
-    assert.equal(pages[2].items.length, 6)
+    const pages = buildWorksheets([{ ...base, exerciseType: geometryPractice.protractor, count: 8 },
+      { ...base, exerciseType: CLASSIFY_ANGLES, count: 8 }, { ...base, exerciseType: FIGURE_PROPERTIES, count: 8 }], 461)
+    assert.deepEqual(pages.map(({ items }) => items.length), [3, 3, 2, 8, 8])
+    assert(pages.slice(0, 3).flatMap(({ items }) => items).every(item => item.measurementWorkshop.protractor && item.measurementWorkshop.questions.length === 3))
   } finally {
     await vite.close()
   }

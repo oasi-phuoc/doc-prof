@@ -1,6 +1,6 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import { fmt } from './column-arith'
-import { geometryPractice, geometryPracticeDefinitions, readProtractor, sharedPerimeter, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
+import { geometryPractice, geometryPracticeDefinitions, PROTRACTOR_QUESTIONS_PER_SHEET, readProtractor, sharedPerimeter, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
 import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
@@ -529,7 +529,7 @@ export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitio
     : id === MEASURE_SEGMENTS ? 'Mesurez et comparez quatre segments à la règle.' : instruction,
   instruction, visual: 'geo', supportsNumberRange: false, preferredColumns: 1,
   preferredCount: id === BALANCE_WEIGHTS ? BALANCE_QUESTIONS_PER_SHEET : id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
-    : id === geometryPractice.units ? TWO_UNITS_PER_SHEET : id === geometryPractice.protractor ? 2
+    : id === geometryPractice.units ? TWO_UNITS_PER_SHEET : id === geometryPractice.protractor ? PROTRACTOR_QUESTIONS_PER_SHEET
       : id === MEASURE_UNIT_STRIP ? UNIT_STRIPS_PER_SHEET
       : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET
         : id === TRACE_SEGMENTS ? TRACE_FIGURES_PER_SHEET

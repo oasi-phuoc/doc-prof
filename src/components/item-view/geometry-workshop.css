@@ -70,6 +70,10 @@
   justify-content: center;
   align-content: start;
 }
+.geometry-workshop[data-angle-cards][data-robot-routes] .geometry-workshop-panels {
+  grid-template-columns: repeat(var(--workshop-columns), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
 .geometry-workshop[data-angle-cards] figure {
   min-height: 0;
   min-width: 0;

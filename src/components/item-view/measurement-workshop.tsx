@@ -1,7 +1,7 @@
 import { balanceKilograms, type DrawingMark, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
 import { MEASURED_SEGMENT_ANSWER_PADDING, MEASURED_SEGMENT_DIFFERENCE_PROMPT, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
-import type { CSSProperties } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction, renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import { PictureAnswer } from './picture-elements'
@@ -201,12 +201,12 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
       </div>
       <p>{renderMathInstruction(activity.questions[0]!.prompt)}</p>
       <div className="angle-comparison-ranking" aria-label={`${first} à gauche, ${last.toLowerCase()} à droite`}>
-        <div className="angle-comparison-extremes"><span>{first}</span><span>{last}</span></div>
-        <div className="angle-comparison-sequence">
-          {order.map((letter, index) => <span className="angle-ranking-part" key={letter}>
+        <div className="angle-comparison-extremes"><strong>{first}</strong><strong>{last}</strong></div>
+        <div className="angle-comparison-sequence" style={{ '--angle-ranking-signs': order.length - 1 } as CSSProperties}>
+          {order.map((letter, index) => <Fragment key={letter}>
             {index > 0 && <span aria-hidden="true">{descending ? '>' : '<'}</span>}
             <span className="angle-ranking-box" aria-label={`Lettre ${index + 1}`}>{show && letter}</span>
-          </span>)}
+          </Fragment>)}
         </div>
       </div>
     </div>

@@ -9,6 +9,7 @@ import { RulerSegmentFigure } from './guided-practice'
 import { MeasurementScale } from './measurement-practice'
 import { PictureBalance } from './measurement-pictures'
 import { MeasurementDrawing } from './measurement-workshop'
+import { AngleDrawing } from './classify-angles'
 import { AssembledShapesExample, ShapesInObjectsExamples } from './visual-shapes'
 import { CameraViewsExample, SolidHeightPlan, SolidPlanComparison } from './spatial-reasoning'
 import { TownMapReliefExample } from './town-map-layers'
@@ -83,7 +84,25 @@ function SuperpositionDiscovery() {
   </div>
 }
 
+const angleExamples = [
+  { name: 'Aigu', degrees: 45, color: '#285d99' },
+  { name: 'Droit', degrees: 90, color: '#25624e' },
+  { name: 'Obtus', degrees: 120, color: '#9b4a25' },
+  { name: 'Plat', degrees: 180, color: '#63459b' },
+  { name: 'Rentrant', degrees: 240, color: '#923555' },
+]
+
+function AngleTypesOverview() {
+  return <ul className="math-study-angle-types">
+    {angleExamples.map(({ name, degrees, color }) => <li key={name}>
+      <AngleDrawing drawing={{ degrees, rotation: -degrees / 2, lengths: [35, 35], color }} />
+      <strong>{name}</strong> <span>{degrees}°</span>
+    </li>)}
+  </ul>
+}
+
 export const geometryFoundationsVisuals: Record<string, ReactNode> = {
+  'figures-angles': <AngleTypesOverview />,
   'vues-solides-fleches': <CameraViewsExample />,
   [townReliefIllustration]: <TownMapReliefExample />,
   'formes-objets-quotidiens': <ShapesInObjectsExamples />,
