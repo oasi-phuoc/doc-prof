@@ -11949,5 +11949,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-e5-curriculum-p": [
+    {
+      "id": "gram-po-e5-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer une table pour deux\nUne femme prépare une table pour deux avant l’arrivée de son amie.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Racontez les quatre étapes avec « d’abord », « ensuite », « puis » et « enfin ».",
+      "answers": [
+        "D’abord, elle sort une nappe. Ensuite, elle pose les deux assiettes. Puis, elle ajoute les deux verres. Enfin, elle invite son amie à s’asseoir.",
+        "— Que fait-elle d’abord ?\n— Elle sort la nappe.\n— Et après les assiettes ?\n— Elle met les verres et elle invite son amie à s’asseoir."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève raconte les étapes dans l’ordre avec des connecteurs temporels."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e5-curriculum-p",
+        "position": 80,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e5-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9fc0558a9f38e8783eb175545731d482f8fc47293c0ed86ad2e1dc4612772546.webp",
+          "sha256": "9fc0558a9f38e8783eb175545731d482f8fc47293c0ed86ad2e1dc4612772546",
+          "alt": "Elle prend la nappe dans le tiroir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/020da600ee279a63c47c184c5e9e8eaee1fc7a6cd08c33481dab68e6808359c8.webp",
+          "sha256": "020da600ee279a63c47c184c5e9e8eaee1fc7a6cd08c33481dab68e6808359c8",
+          "alt": "Elle pose les deux assiettes sur la nappe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/852445c8cf2aa7d08f1d8d6f9b3daeef9c6664e5c21981ae1c577c6e32064446.webp",
+          "sha256": "852445c8cf2aa7d08f1d8d6f9b3daeef9c6664e5c21981ae1c577c6e32064446",
+          "alt": "Elle ajoute un verre à chaque place.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/399e7a217112b7f8d9c5e3cb30057b62c385f66dee848f73fb5039b385375927.webp",
+          "sha256": "399e7a217112b7f8d9c5e3cb30057b62c385f66dee848f73fb5039b385375927",
+          "alt": "Elle tire une chaise pour son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e5-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Envoyer une enveloppe\nUn homme prépare sa lettre avant d’aller la poster.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Racontez les quatre actions dans l’ordre.",
+      "answers": [
+        "D’abord, il plie sa lettre. Ensuite, il la glisse dans l’enveloppe. Puis, il ferme l’enveloppe. Enfin, il la dépose dans la boîte aux lettres.",
+        "— Que fait-il avant de fermer l’enveloppe ?\n— Il glisse la lettre dedans.\n— Et enfin ?\n— Il la met dans la boîte aux lettres."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève raconte les étapes dans l’ordre avec des connecteurs temporels."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e5-curriculum-p",
+        "position": 82,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e5-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9a74897d8ad7371c12c49588d37810990a519c4c96739794adee3e91a2c16e59.webp",
+          "sha256": "9a74897d8ad7371c12c49588d37810990a519c4c96739794adee3e91a2c16e59",
+          "alt": "Il plie sa lettre en trois.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/185aa6635c19de21d42848a0df26674efad066f5f0c035c2890707c8d9c8d78a.webp",
+          "sha256": "185aa6635c19de21d42848a0df26674efad066f5f0c035c2890707c8d9c8d78a",
+          "alt": "Il glisse la lettre dans l’enveloppe bleue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/951319ebe4c2794b6efb4596096319bbe41416332dddca22becb0289307a03b8.webp",
+          "sha256": "951319ebe4c2794b6efb4596096319bbe41416332dddca22becb0289307a03b8",
+          "alt": "Il ferme l’enveloppe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b278f991459fe40f1cc5a096f367ab7e1ce4d465dd6445926b19b46da28dee83.webp",
+          "sha256": "b278f991459fe40f1cc5a096f367ab7e1ce4d465dd6445926b19b46da28dee83",
+          "alt": "Il poste l’enveloppe dans la boîte aux lettres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
