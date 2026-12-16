@@ -1,0 +1,89 @@
+{
+  "lot": "Accepter et refuser",
+  "sujets": [
+    {
+      "id": "gram-po-f3-01",
+      "niveau": "A1",
+      "titre": "Un café après le cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-01-01.webp",
+          "alt": "Elle ferme son cahier à la fin du cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a1da666284750563b603856063e3f3038563fd1e5b73d9f77d203ca4a6e5e73a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-01-02.webp",
+          "alt": "Il lui montre la terrasse du café.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f2dff4c4d61d618a7d89b684ab3e91f2f7f26280b1ecb690ddb9160ce540eb0c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-01-03.webp",
+          "alt": "Elle vérifie si elle est disponible dans son agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "335d61d84beb7fcd8cb53c827b942870215f38bd0a1f075029c587320b60d218"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-01-04.webp",
+          "alt": "Ils retiennent le lendemain pour prendre un café.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0185ee086137cd545164fa9d1745b7904df99c13a48d512ba5ae97abef6bbbe8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-02",
+      "niveau": "A1",
+      "titre": "Car ou train pour la sortie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-02-01.webp",
+          "alt": "Ils consultent le plan des transports.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "82cd11144ca440bb8baab5aa70383b468afc029cb950ef806ec3da882cb2fc1b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-02-02.webp",
+          "alt": "Elle désigne le car.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "58da751dc72b14362d9a8ce3a4f0149d34dd01d2317e449d8a7fbe078acefd00"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-02-03.webp",
+          "alt": "Il propose de prendre le train.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8fda3e20c51a7bac1219192e4f027c147a78dd4631ba629356b3089dead54a07"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-02-04.webp",
+          "alt": "Ils vont vers la porte du train.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "221a1da1ec017c37b4d52136f5d501ef221adc7ed9431e55ccb5d297e6c326c7"
+        }
+      ]
+    }
+  ]
+}

@@ -12315,5 +12315,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-f3-communication-po": [
+    {
+      "id": "gram-po-f3-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un café après le cours\nDeux amis terminent leur cours. L’un propose un café sur la terrasse.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Refusez l’invitation pour aujourd’hui et proposez demain.",
+      "answers": [
+        "Elle ferme son cahier. Son ami lui montre la terrasse et l’invite à prendre un café. Elle regarde son agenda. Elle ne peut pas aujourd’hui, mais ils se donnent rendez-vous demain.",
+        "— Ça te dit de prendre un café sur la terrasse aujourd’hui ?\n— Merci, aujourd’hui je ne peux pas. Et demain ?\n— D’accord, à demain !"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève répond à la proposition en fonction de la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f3-communication-po",
+        "position": 17,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f3-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a1da666284750563b603856063e3f3038563fd1e5b73d9f77d203ca4a6e5e73a.webp",
+          "sha256": "a1da666284750563b603856063e3f3038563fd1e5b73d9f77d203ca4a6e5e73a",
+          "alt": "Elle ferme son cahier à la fin du cours.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f2dff4c4d61d618a7d89b684ab3e91f2f7f26280b1ecb690ddb9160ce540eb0c.webp",
+          "sha256": "f2dff4c4d61d618a7d89b684ab3e91f2f7f26280b1ecb690ddb9160ce540eb0c",
+          "alt": "Il lui montre la terrasse du café.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/335d61d84beb7fcd8cb53c827b942870215f38bd0a1f075029c587320b60d218.webp",
+          "sha256": "335d61d84beb7fcd8cb53c827b942870215f38bd0a1f075029c587320b60d218",
+          "alt": "Elle vérifie si elle est disponible dans son agenda.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/0185ee086137cd545164fa9d1745b7904df99c13a48d512ba5ae97abef6bbbe8.webp",
+          "sha256": "0185ee086137cd545164fa9d1745b7904df99c13a48d512ba5ae97abef6bbbe8",
+          "alt": "Ils retiennent le lendemain pour prendre un café.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Car ou train pour la sortie\nDeux personnes choisissent un moyen de transport pour leur sortie.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Acceptez une proposition ou proposez une autre solution.",
+      "answers": [
+        "Ils regardent le plan. Elle propose de prendre le car. Il lui montre le train et propose cette autre possibilité. Elle accepte et ils vont vers le train.",
+        "— On prend le car pour la sortie ?\n— Je préfère prendre le train. Ça te va ?\n— Oui, d’accord."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève répond à la proposition en fonction de la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f3-communication-po",
+        "position": 18,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/82cd11144ca440bb8baab5aa70383b468afc029cb950ef806ec3da882cb2fc1b.webp",
+          "sha256": "82cd11144ca440bb8baab5aa70383b468afc029cb950ef806ec3da882cb2fc1b",
+          "alt": "Ils consultent le plan des transports.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/58da751dc72b14362d9a8ce3a4f0149d34dd01d2317e449d8a7fbe078acefd00.webp",
+          "sha256": "58da751dc72b14362d9a8ce3a4f0149d34dd01d2317e449d8a7fbe078acefd00",
+          "alt": "Elle désigne le car.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/8fda3e20c51a7bac1219192e4f027c147a78dd4631ba629356b3089dead54a07.webp",
+          "sha256": "8fda3e20c51a7bac1219192e4f027c147a78dd4631ba629356b3089dead54a07",
+          "alt": "Il propose de prendre le train.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/221a1da1ec017c37b4d52136f5d501ef221adc7ed9431e55ccb5d297e6c326c7.webp",
+          "sha256": "221a1da1ec017c37b4d52136f5d501ef221adc7ed9431e55ccb5d297e6c326c7",
+          "alt": "Ils vont vers la porte du train.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
