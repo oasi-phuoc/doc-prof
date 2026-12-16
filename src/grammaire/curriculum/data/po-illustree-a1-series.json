@@ -16237,6 +16237,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f7-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Reconnaître la salle lumineuse\nDeux collègues comparent deux salles.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez la salle sombre et la salle lumineuse.",
+      "answers": [
+        "Ils ouvrent une porte sombre. Dans la pièce voisine, ils voient de grandes fenêtres. Ils s’installent dans la salle lumineuse.",
+        "— Comment sont les deux salles ?\n— La première est sombre. La deuxième est lumineuse et a de grandes fenêtres."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève accorde les adjectifs quand il décrit ce qu’il voit."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f7-curriculum-p",
+        "position": 63,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f7-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7962baa7ae81fca885b7d249b40ea818ea4bbe54d4fcd2dd051f83d1e9166540.webp",
+          "sha256": "7962baa7ae81fca885b7d249b40ea818ea4bbe54d4fcd2dd051f83d1e9166540",
+          "alt": "Ils ouvrent la porte sombre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/65bbbbd27bda3211b2bb65a17afe5b5cf4b8db80564fbd8377ae574ba082c613.webp",
+          "sha256": "65bbbbd27bda3211b2bb65a17afe5b5cf4b8db80564fbd8377ae574ba082c613",
+          "alt": "Ils regardent la pièce voisine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/8efbdd6852c1398ef6ec5f2367c55bbdc623f2c3ab80b339c1fdaef3500b0619.webp",
+          "sha256": "8efbdd6852c1398ef6ec5f2367c55bbdc623f2c3ab80b339c1fdaef3500b0619",
+          "alt": "Ils voient de grandes fenêtres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b6d09fab65032903920f66f16dd0a0347072c5171253fb61a8a95efb346388b9.webp",
+          "sha256": "b6d09fab65032903920f66f16dd0a0347072c5171253fb61a8a95efb346388b9",
+          "alt": "Ils s’installent dans la salle lumineuse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Donner les objets propres\nUn adulte prépare des plateaux pour le service.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quels plateaux il emporte en employant « propres ».",
+      "answers": [
+        "Il voit les plateaux. Il sépare les plateaux propres de ceux qui sont à laver. Il emporte la pile propre et la dépose au service.",
+        "— Quels plateaux apporte-t-il ?\n— Il apporte les plateaux propres."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève accorde les adjectifs quand il décrit ce qu’il voit."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f7-curriculum-p",
+        "position": 64,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f7-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/df1677b123cc5c7021e33f3490c84f97506d9a10f9c53b57d8a72956cf86be55.webp",
+          "sha256": "df1677b123cc5c7021e33f3490c84f97506d9a10f9c53b57d8a72956cf86be55",
+          "alt": "Il trouve les plateaux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/76f95e728f0f18c284bc87a01bae9579768849799101c3f86af37b2acddcb5bd.webp",
+          "sha256": "76f95e728f0f18c284bc87a01bae9579768849799101c3f86af37b2acddcb5bd",
+          "alt": "Il distingue les plateaux propres des plateaux à laver.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/37bb5ca12ef5da9340a3a45e745d5cc9c0fc1a2651f9fbbccae6d8af6da83438.webp",
+          "sha256": "37bb5ca12ef5da9340a3a45e745d5cc9c0fc1a2651f9fbbccae6d8af6da83438",
+          "alt": "Il porte la pile de plateaux propres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ecf00948228484d7c71258603fccdebcd8dd6a14e98919ddb8620cc417d7f0c5.webp",
+          "sha256": "ecf00948228484d7c71258603fccdebcd8dd6a14e98919ddb8620cc417d7f0c5",
+          "alt": "Il pose la pile au service.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

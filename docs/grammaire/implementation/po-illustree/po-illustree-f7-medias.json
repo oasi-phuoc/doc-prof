@@ -168,6 +168,90 @@
           "sha256": "08ec0e3a442dfcd3368107d1831848f1147c94ad5d9b23e695f492a1dae42d4c"
         }
       ]
+    },
+    {
+      "id": "gram-po-f7-05",
+      "niveau": "A1",
+      "titre": "Reconnaître la salle lumineuse",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-05-01.webp",
+          "alt": "Ils ouvrent la porte sombre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7962baa7ae81fca885b7d249b40ea818ea4bbe54d4fcd2dd051f83d1e9166540"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-05-02.webp",
+          "alt": "Ils regardent la pièce voisine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "65bbbbd27bda3211b2bb65a17afe5b5cf4b8db80564fbd8377ae574ba082c613"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-05-03.webp",
+          "alt": "Ils voient de grandes fenêtres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8efbdd6852c1398ef6ec5f2367c55bbdc623f2c3ab80b339c1fdaef3500b0619"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-05-04.webp",
+          "alt": "Ils s’installent dans la salle lumineuse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b6d09fab65032903920f66f16dd0a0347072c5171253fb61a8a95efb346388b9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-06",
+      "niveau": "A1",
+      "titre": "Donner les objets propres",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-06-01.webp",
+          "alt": "Il trouve les plateaux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "df1677b123cc5c7021e33f3490c84f97506d9a10f9c53b57d8a72956cf86be55"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-06-02.webp",
+          "alt": "Il distingue les plateaux propres des plateaux à laver.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "76f95e728f0f18c284bc87a01bae9579768849799101c3f86af37b2acddcb5bd"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-06-03.webp",
+          "alt": "Il porte la pile de plateaux propres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "37bb5ca12ef5da9340a3a45e745d5cc9c0fc1a2651f9fbbccae6d8af6da83438"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-06-04.webp",
+          "alt": "Il pose la pile au service.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ecf00948228484d7c71258603fccdebcd8dd6a14e98919ddb8620cc417d7f0c5"
+        }
+      ]
     }
   ]
 }
