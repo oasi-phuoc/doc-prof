@@ -16784,5 +16784,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-f8-curriculum-p": [
+    {
+      "id": "gram-po-f8-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Présenter la boulangère\nUne boulangère prépare du pain et accueille un client.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Nommez sa profession et décrivez une de ses actions.",
+      "answers": [
+        "Elle prépare des pâtons et les met au four. Elle montre les pains cuits. Puis elle sert un client.",
+        "— Quelle est sa profession ?\n— Elle est boulangère. Elle prépare et vend du pain."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève nomme le métier et décrit une action visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f8-curriculum-p",
+        "position": 80,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f8-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a36bb194a306debabd03f0a6961d5e230ea8df185de23184861f25c4a2dbd596.webp",
+          "sha256": "a36bb194a306debabd03f0a6961d5e230ea8df185de23184861f25c4a2dbd596",
+          "alt": "Elle prépare les pâtons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b76830daf75b74cd216a5b940e4d7eadad03b4a499c8204f4ec48ea6e1946cb7.webp",
+          "sha256": "b76830daf75b74cd216a5b940e4d7eadad03b4a499c8204f4ec48ea6e1946cb7",
+          "alt": "Elle place les pâtons au four.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/299c04cdf632e5a38a6a43b48dab77c6d6f5c6c66d7f592315149aa35760ad20.webp",
+          "sha256": "299c04cdf632e5a38a6a43b48dab77c6d6f5c6c66d7f592315149aa35760ad20",
+          "alt": "Elle montre les pains cuits.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b5985ea8fbc04bdcf748b43c87c5bac83147382dbafa501ce8c0983ddba3710a.webp",
+          "sha256": "b5985ea8fbc04bdcf748b43c87c5bac83147382dbafa501ce8c0983ddba3710a",
+          "alt": "Elle sert un client.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f8-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Découvrir un métier au garage\nUn apprenti rejoint une professionnelle au garage.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites « Elle est mécanicienne » et décrivez un geste du métier.",
+      "answers": [
+        "L’apprenti la rejoint. Elle lui montre la roue et utilise un outil. Elle parle ensuite avec une cliente.",
+        "— Quel métier fait-elle ?\n— Elle est mécanicienne. Elle travaille sur la roue de la voiture."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève nomme le métier et décrit une action visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f8-curriculum-p",
+        "position": 81,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f8-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5525d89cfca76874d3ddcecece823ce7eba0d7595f0b2a0c962622890464b2a9.webp",
+          "sha256": "5525d89cfca76874d3ddcecece823ce7eba0d7595f0b2a0c962622890464b2a9",
+          "alt": "L’apprenti rejoint la mécanicienne.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/7e96b93c285a25c83801c808263e4991b2e32dbb2e4003a0a1d244e66411f9bf.webp",
+          "sha256": "7e96b93c285a25c83801c808263e4991b2e32dbb2e4003a0a1d244e66411f9bf",
+          "alt": "Elle montre la roue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/48621f4271b59effbfe566ee2820d9956759059187686645a7c60ef0243fea43.webp",
+          "sha256": "48621f4271b59effbfe566ee2820d9956759059187686645a7c60ef0243fea43",
+          "alt": "Elle utilise un outil sur la roue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/82fa3c593f2a49a29b4ef1b4aab0f470e05d69b1b36c7ef63ef42e0d694f3239.webp",
+          "sha256": "82fa3c593f2a49a29b4ef1b4aab0f470e05d69b1b36c7ef63ef42e0d694f3239",
+          "alt": "Elle parle avec la cliente.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
