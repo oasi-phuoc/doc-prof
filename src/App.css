@@ -2343,6 +2343,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .doc-student-block{display:flex;gap:16px;align-items:stretch;margin-top:14px;padding:8px 0}
 .doc-student-fields{flex:1;display:grid;grid-template-rows:repeat(3,1fr);gap:8px}
 .doc-student-row{display:flex;align-items:flex-end;margin:0;font-size:calc(14px * var(--app-font-scale, 1));font-weight:600}
+.doc-student-row time{white-space:nowrap}
 .doc-student-label{width:4.2em;flex-shrink:0}
 .doc-student-colon{padding-right:6px}
 .doc-student-line{flex:1;border-bottom:1.5px solid #111;min-height:1em}
@@ -7909,7 +7910,7 @@ textarea.pill-input,
 }
 .has-compact-math-header .doc-student-block { gap: 6px; margin-top: 5px; padding: 0; }
 .has-compact-math-header .doc-student-fields {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(min-content, 1fr);
   grid-template-rows: auto;
   gap: 6px;
   align-items: end;

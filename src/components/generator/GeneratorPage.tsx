@@ -82,6 +82,7 @@ import { usePageNavigation } from '@/components/generator/usePageNavigation'
 import { readingSeries } from '@/components/generator/reading-series'
 import {
   DEFAULT_INSTITUTIONAL,
+  currentSheetDate,
   type InstitutionalHeader,
 } from '@/components/math/PrintDocumentChrome'
 import { defaultPage, exerciseTypeById, topicsForDomain } from '@/math/catalog'
@@ -143,13 +144,12 @@ export function GeneratorPage({
   const [blockIndex, setBlockIndex] = useState(() => openedFiche?.activity?.blockIndex ?? 0)
   const [editableHalf, setEditableHalf] = useState<'left' | 'right'>('left')
   const [mode, setMode] = useState<PreviewMode>('student')
-  const [institutional, setInstitutional] = useState<InstitutionalHeader>(() =>
-    openedFiche
-      ? { ...DEFAULT_INSTITUTIONAL, ...openedFiche.recipe.institutional }
-      : initialSeries
-        ? { ...DEFAULT_INSTITUTIONAL, course: 'Français', documentTitle: initialSeries.title }
-        : DEFAULT_INSTITUTIONAL,
-  )
+  const [institutional, setInstitutional] = useState<InstitutionalHeader>(() => {
+    const defaults = { ...DEFAULT_INSTITUTIONAL, sheetDate: currentSheetDate() }
+    if (openedFiche) return { ...defaults, ...openedFiche.recipe.institutional }
+    if (initialSeries) return { ...defaults, course: 'Français', documentTitle: initialSeries.title }
+    return defaults
+  })
   const [evalMode, setEvalMode] = useState(() => openedFiche?.recipe.evalMode ?? (initialDomain === LOGISTIQUE_EVALUATION_DOMAIN))
   const mathAssessment = useMemo(() => mathAssessmentFormat(pages, evalMode), [pages, evalMode])
   const fixedMathAssessment = mathAssessment?.custom === false
