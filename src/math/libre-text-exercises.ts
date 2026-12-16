@@ -17,6 +17,8 @@ import { conversionPracticeEditor, conversionPracticeTypes } from './conversion-
 import { CONNECT_NUMBERS, drawingItem, drawingOutline } from './number-reading'
 import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from './number-drawing-templates'
 import { COMPLEX_PROBLEMS, complexProblemValueEditor } from './complex-problems'
+import { isGeometryStoryProblem } from './geometry-story-problems'
+import { isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { geometryValueEditor, hasGeometryValueEditor } from './libre-geometry-values'
 import { CHOOSE_MEASUREMENT_UNIT, COMPARE_MEASURES, measurementUnitEditor } from './measurement-practice'
 
@@ -33,7 +35,8 @@ const TYPES = new Set([
 ])
 
 export function hasEditableTextExercise(type: string): boolean {
-  return TYPES.has(type) || hasEditableWorkshop(type) || hasGeometryValueEditor(type) || isProblemStudyType(type) || isGroupedProblem(type)
+  return TYPES.has(type) || hasEditableWorkshop(type) || hasGeometryValueEditor(type) || isProblemStudyType(type) ||
+    isGroupedProblem(type) || isGeometryStoryProblem(type) || isFalcProblem(type) && !isOperationWordProblem(type)
 }
 
 const choice = (label: string, value: number, options: readonly string[]) =>
@@ -48,7 +51,7 @@ export function problemNumberEditor(item: MathItem, numbers: NonNullable<ReturnT
     : { ...numbers, controls: numbers.controls.map(field => ({ ...field, places: field.money && decimalPlaces > 0 ? field.places : Math.min(field.places, decimalPlaces) })) }
   return numericQuestionModel(item, true)(
     source.controls.map(field => ({
-      ...control(field.label, numbers.values[field.key]!, 0, Number.MAX_SAFE_INTEGER / 10 ** field.places, field.places === 0),
+      ...control(field.label, numbers.values[field.key]!, field.min ?? 0, field.max ?? Number.MAX_SAFE_INTEGER / 10 ** field.places, field.places === 0),
       step: problemNumberStep(field, field.places, numbers.values[field.key]),
     })),
     (values, position) => {

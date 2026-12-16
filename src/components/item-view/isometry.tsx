@@ -33,7 +33,11 @@ function Grid({ panel, dots, axes, halves }: { panel: GridPanel; dots: boolean; 
           }).join('')).join('')
         } />
         : <path d={grid} fill="none" stroke="#a6a3af" strokeWidth=".036" />}
-      {halves && <path fill="none" stroke="#aaa7b0" strokeWidth=".052" strokeLinecap="round" d={
+      {halves && !dots && <path fill="none" stroke="#ceccd4" strokeWidth=".023" d={
+        Array.from({ length: columns }, (_, i) => line([i + .5, 0], [i + .5, rows])).join('') +
+        Array.from({ length: rows }, (_, i) => line([0, i + .5], [columns, i + .5])).join('')
+      } />}
+      {halves && dots && <path fill="none" stroke="#aaa7b0" strokeWidth=".06" strokeLinecap="round" d={
         Array.from({ length: 2 * columns + 1 }, (_, i) => Array.from({ length: 2 * rows + 1 }, (_, j) =>
           i % 2 || j % 2 ? `M${panel.x + i / 2} ${panel.y + j / 2}h.002` : '').join('')).join('')
       } />}
@@ -51,13 +55,18 @@ function Grid({ panel, dots, axes, halves }: { panel: GridPanel; dots: boolean; 
 
 function Tracing({ paths, correction, weight }: { paths: readonly FigurePath[]; correction?: boolean; weight: number }) {
   return <g data-isometry-tracing={correction ? 'answer' : 'model'}>
-    {paths.map(({ points, holes, fill, stroke }, index) => (
-      <path key={index} d={pathD([points, ...(holes ?? [])])} fillRule="evenodd"
-        stroke={stroke === false ? 'none' : correction ? accent : 'var(--ink)'} strokeWidth={weight}
-        strokeLinejoin="round" strokeLinecap="round"
-        fill={fill == null ? 'none' : correction ? accent : `rgb(${Math.round(fill * 255)} ${Math.round(fill * 255)} ${Math.round(fill * 255)})`}
-        fillOpacity={correction && fill != null ? stroke === false && fill < .2 ? 1 : Math.max(.28, 1 - fill) : undefined} />
-    ))}
+    {paths.map(({ points, holes, radius, fill, stroke }, index) => {
+      const paint = {
+        stroke: stroke === false ? 'none' : correction ? accent : 'var(--ink)',
+        strokeWidth: weight,
+        fill: fill == null ? 'none' : correction ? accent : `rgb(${Math.round(fill * 255)} ${Math.round(fill * 255)} ${Math.round(fill * 255)})`,
+        fillOpacity: correction && fill != null ? stroke === false && fill < .2 ? 1 : Math.max(.28, 1 - fill) : undefined,
+      }
+      return radius
+        ? <circle key={index} cx={points[0]![0]} cy={points[0]![1]} r={radius} {...paint} />
+        : <path key={index} d={pathD([points, ...(holes ?? [])])} fillRule="evenodd"
+            strokeLinejoin="round" strokeLinecap="round" {...paint} />
+    })}
   </g>
 }
 

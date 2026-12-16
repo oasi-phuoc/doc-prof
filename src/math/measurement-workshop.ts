@@ -50,6 +50,7 @@ export type MeasurementWorkshop = {
   height: number
   physical?: boolean
   calculationDraft?: true
+  hiddenPerimeter?: { scenario: number; cloud: number; colors: [string, string, string] }
   values?: number[]
   areaPractice?: AreaPracticeValues
   grid?: { step: number; x: number; y: number }
@@ -75,10 +76,9 @@ export type MeasurementWorkshop = {
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
   ({ kind: 'line', points, ...options })
 const polygon = (points: Point[], fill = 'none', solution = false): DrawingMark => ({ kind: 'polygon', points, fill, solution })
-const text = (x: number, y: number, label: string, solution = false): DrawingMark => ({ kind: 'text', at: [x, y], text: label, solution })
+const text = (x: number, y: number, label: string, solution = false, align?: 'start' | 'end'): DrawingMark => ({ kind: 'text', at: [x, y], text: label, solution, align })
 const circle = (x: number, y: number, radius: number, fill: string, solution = false): DrawingMark => ({ kind: 'circle', at: [x, y], radius, fill, solution })
 const question = (prompt: string, solution: string) => ({ prompt, solution })
-const format = (n: number) => String(Number(n.toFixed(2))).replace('.', ',')
 const colors = ['#c9dcea', '#f4cdb6', '#d7e4b7', '#dcd1e9', '#edccd7', '#bce2d9']
 
 function rectangle(x: number, y: number, width: number, height: number): Point[] {
@@ -337,27 +337,89 @@ export function buildAlignedPoints(slope: number, points: number[]): Measurement
   ] }
 }
 
-function hiddenSides(rng: Rng, variant: number, range: NumberRange): MeasurementWorkshop {
-  const [width, length] = [pickInRange(rng, range), pickInRange(rng, range)].sort((a, b) => a - b) as [number, number]
-  const square = pickInRange(rng, range)
-  const green = pickInRange(rng, { ...range, min: Math.max(range.min, length + width - range.max),
-    max: Math.min(range.max, length + width - range.min) })
-  return buildHiddenSides(square, length, width, green, variant)
+type HiddenShape = {
+  name: string
+  points: Point[]
+  sides: number
+  separateSide?: boolean
 }
 
-export function buildHiddenSides(square: number, length: number, width: number, green: number, variant = 0): MeasurementWorkshop {
-  return { values: [square, length, width, green], width: 120, height: 57, marks: [
-    polygon(rectangle(70, 8, 33, 33), colors[1]),
-    polygon(rectangle(9, 8, 49, 27), colors[3]),
-    polygon(rectangle(28, 35, 61, 15), colors[2]),
-    { kind: 'perimeter-cloud', at: [23, 5], variant },
-    text(16, 5, `${format(length)} cm`), text(16, 20, `${format(width)} cm`),
-    text(111, 24, `${format(square)} cm`),
-    text(59, 55, `${format(green)} cm`),
+const hiddenShapes = {
+  square: { name: 'carré', points: rectangle(1, 0, 34, 34), sides: 4 },
+  rectangle: { name: 'rectangle', points: rectangle(0, 0, 38, 29), sides: 4, separateSide: true },
+  triangle: { name: 'triangle équilatéral', points: [[19, 0], [38, 33], [0, 33]], sides: 3 },
+  rhombus: { name: 'losange', points: [[19, 0], [38, 17], [19, 34], [0, 17]], sides: 4 },
+  hexagon: { name: 'hexagone régulier', points: [[9, 0], [29, 0], [38, 17], [29, 34], [9, 34], [0, 17]], sides: 6 },
+  parallelogram: { name: 'parallélogramme', points: [[7, 0], [38, 0], [31, 30], [0, 30]], sides: 4, separateSide: true },
+  pentagon: { name: 'pentagone régulier', points: [[19, 0], [37, 13], [30, 35], [8, 35], [1, 13]], sides: 5 },
+} satisfies Record<string, HiddenShape>
+
+const hiddenLeft: HiddenShape[] = [hiddenShapes.square, hiddenShapes.triangle, hiddenShapes.rhombus, hiddenShapes.hexagon, hiddenShapes.rectangle]
+const hiddenRight: HiddenShape[] = [hiddenShapes.rectangle, hiddenShapes.parallelogram, hiddenShapes.triangle, hiddenShapes.pentagon, hiddenShapes.hexagon]
+const hiddenRelations = [
+  { text: 'le même périmètre que A', half: (a: number) => a / 2, calculation: 'P(A) ÷ 2' },
+  { text: 'le même périmètre que B', half: (_a: number, b: number) => b / 2, calculation: 'P(B) ÷ 2' },
+  { text: 'un périmètre égal à la somme de ceux de A et B', half: (a: number, b: number) => (a + b) / 2, calculation: '(P(A) + P(B)) ÷ 2' },
+  { text: 'un périmètre égal au double de celui de A', half: (a: number) => a, calculation: 'P(A)' },
+] as const
+const hiddenScenarios = hiddenLeft.flatMap(left => hiddenRight.flatMap(right =>
+  hiddenRelations.map(relation => ({ left, right, relation }))))
+const hiddenOutlineColors = ['#255997', '#903054', '#24684d', '#71439b', '#a64412', '#126978', '#935f13', '#a5363a']
+
+const formatHidden = (n: number) => String(Number(n.toFixed(5))).replace('.', ',')
+
+function hiddenPerimeter(shape: HiddenShape, side: number, other: number) {
+  return shape.separateSide ? 2 * (side + other) : shape.sides * side
+}
+
+function hiddenSides(rng: Rng, scenarioIndex: number, range: NumberRange): MeasurementWorkshop {
+  const { left, right, relation } = hiddenScenarios[scenarioIndex]!
+  const a = pickInRange(rng, range), b = pickInRange(rng, range)
+  const otherA = pickInRange(rng, range), otherB = pickInRange(rng, range)
+  const half = relation.half(hiddenPerimeter(left, a, otherA), hiddenPerimeter(right, b, otherB))
+  const maxLength = Math.min(range.max, half - Math.max(range.min, range.decimals ? .1 : 1))
+  const c = maxLength >= range.min ? pickInRange(rng, { ...range, max: maxLength })
+    : half / 2
+  const palette = shuffle(rng, hiddenOutlineColors)
+  return buildHiddenSides(a, b, otherB, c,
+    { scenario: scenarioIndex, cloud: int(rng, 0, 2), colors: [palette[0]!, palette[1]!, palette[2]!] }, otherA)
+}
+
+export function hiddenRectangleWidth(a: number, b: number, otherB: number, c: number, scenario = 1, otherA = a) {
+  const { left, right, relation } = hiddenScenarios[scenario]!
+  return relation.half(hiddenPerimeter(left, a, otherA), hiddenPerimeter(right, b, otherB)) - c
+}
+
+export function buildHiddenSides(a: number, b: number, otherB: number, c: number,
+  appearance: NonNullable<MeasurementWorkshop['hiddenPerimeter']> = {
+    scenario: 1, cloud: 0, colors: ['#a64412', '#71439b', '#24684d'],
+  }, otherA = a,
+): MeasurementWorkshop {
+  const { left, right, relation } = hiddenScenarios[appearance.scenario]!
+  const perimeterA = hiddenPerimeter(left, a, otherA)
+  const perimeterB = hiddenPerimeter(right, b, otherB)
+  const half = relation.half(perimeterA, perimeterB)
+  const outline = (points: Point[], stroke: string): DrawingMark => ({ kind: 'polygon', points, fill: 'none', stroke })
+  const labeledShape = (shape: HiddenShape, offset: number, color: string) =>
+    outline(shape.points.map(([x, y]) => [x + offset, y + 13]), color)
+  const calculation = (shape: HiddenShape, side: number, other: number, total: number) =>
+    `${shape.separateSide ? `2 × (${formatHidden(side)} + ${formatHidden(other)})` : `${shape.sides} × ${formatHidden(side)}`} = ${formatHidden(total)} cm`
+  const [colorA, colorB, colorC] = appearance.colors
+  return { hiddenPerimeter: appearance, values: [a, b, otherB, c, otherA], width: 148, height: 76, calculationDraft: true, marks: [
+    labeledShape(left, 23, colorA),
+    labeledShape(right, 88, colorB),
+    outline(rectangle(45, 45, 58, 20), colorC),
+    { kind: 'perimeter-cloud', at: [37, 17], variant: appearance.cloud },
+    text(42, 6, `A · ${left.separateSide ? '' : 'côté '}${formatHidden(a)} cm`),
+    text(107, 6, `B · ${right.separateSide ? '' : 'côté '}${formatHidden(b)} cm`),
+    ...(left.separateSide ? [text(20, 27, `${formatHidden(otherA)} cm`, false, 'end')] : []),
+    ...(right.separateSide ? [text(129, 27, `${formatHidden(otherB)} cm`, false, 'start')] : []),
+    text(74, 72, `C · ${formatHidden(c)} cm`),
   ], questions: [
-    question('Quel est le périmètre du carré orange ?', `4 × ${format(square)} = ${format(4 * square)} cm`),
-    question('Quel est le périmètre du rectangle violet ?', `2 × (${format(length)} + ${format(width)}) = ${format(2 * (length + width))} cm`),
-    question('Le rectangle vert a le même périmètre que le violet. Quelle est sa largeur ?', `${format(length + width)} − ${format(green)} = ${format(length + width - green)} cm`),
+    question(`Quel est le périmètre du ${left.name} A ?`, calculation(left, a, otherA, perimeterA)),
+    question(`Quel est le périmètre du ${right.name} B ?`, calculation(right, b, otherB, perimeterB)),
+    question(`Le rectangle C a ${relation.text}. Quelle est la mesure de son côté vertical ?`,
+      `${relation.calculation} − ${formatHidden(c)} = ${formatHidden(half)} − ${formatHidden(c)} = ${formatHidden(half - c)} cm`),
   ] }
 }
 
@@ -516,7 +578,7 @@ const definitions = {
   'figures-points-et-intersection': [SHAPE_PROPERTIES_TOPIC, 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],
   'figures-familles-quadrilateres': [SHAPE_PROPERTIES_TOPIC, 'Classer les quadrilatères', 'Observe les longueurs des côtés, les angles et les côtés parallèles.', classifyFigures],
   [HIDDEN_PERIMETERS]: ['perimetres', 'Périmètres sous le nuage', 'Utilisez les longueurs données pour répondre.',
-    rng => hiddenSides(rng, int(rng, 0, 2), PERIMETER_DEFAULT_RANGE)],
+    rng => hiddenSides(rng, int(rng, 0, hiddenScenarios.length - 1), PERIMETER_DEFAULT_RANGE)],
   'mesures-perimetres-segments': ['perimetres', 'Mesurer le périmètre à la règle', 'Mesure le contour de chaque figure.', polygonMeasures],
   'mesures-aires-decompositions': ['aires', 'Décompositions', 'Tous les angles de la figure sont droits.', cutout],
   'mesures-aires-papiers-a-trier': ['aires', 'Papiers à trier', 'Les figures sont des rectangles.', areasToSort],
@@ -552,8 +614,8 @@ export function measurementWorkshopItems(type: string, count: number, rng: Rng, 
     : type === geometryPractice.units ? twoUnitMeasurements(rng, size)
     : type === MEASURE_UNIT_STRIP ? shuffle(rng, [...availableStripUnits]).slice(0, size).map((unit, index) => unitStrip(rng, index, unit))
     : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size, compact)
-    : type === HIDDEN_PERIMETERS ? Array.from({ length: size }, (_, i) => hiddenSides(rng,
-      ((variants[0] ?? 0) + i) % 3, range ?? PERIMETER_DEFAULT_RANGE))
+    : type === HIDDEN_PERIMETERS ? shuffle(rng, hiddenScenarios.map((_, index) => index)).slice(0, size)
+      .map(scenario => hiddenSides(rng, scenario, range ?? PERIMETER_DEFAULT_RANGE))
     : type === geometryPractice.sharedPerimeter && range ? Array.from({ length: size }, () =>
       sharedPerimeter(pickInRange(rng, range), pickInRange(rng, range), pickInRange(rng, range)))
       : Array.from({ length: size }, (_, index) => type === 'mesures-aires-metamorphoses'

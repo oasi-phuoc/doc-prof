@@ -1,5 +1,6 @@
-import { convertFamilyDef, unitsForFamily } from '@/tpm/convert-units'
+import { convertFamilyDef } from '@/tpm/convert-units'
 import { fmt } from './column-arith'
+import { MASS_CONVERSION_UNITS } from './conversions'
 import { control, numericQuestionModel } from './libre-question-values'
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -41,7 +42,7 @@ export const hasConversionPracticeValues = (type: string) => Object.hasOwn(table
 
 const pairs = {
   longueur: [['m', 'dm'], ['cm', 'mm'], ['m', 'cm'], ['km', 'm'], ['dm', 'mm']],
-  poids: [['kg', 'g'], ['g', 'mg'], ['t', 'kg'], ['dag', 'g'], ['hg', 'g']],
+  poids: [['kg', 'g'], ['g', 'mg'], ['t', 'kg'], ['kg', 'mg'], ['t', 'g'], ['t', 'mg']],
   litre: [['L', 'dL'], ['cL', 'mL'], ['L', 'mL'], ['L', 'cL'], ['dL', 'mL']],
   aire: [['m²', 'dm²'], ['cm²', 'mm²'], ['dm²', 'cm²'], ['m²', 'cm²'], ['hm²', 'm²']],
   volume: [['m³', 'dm³'], ['dm³', 'cm³'], ['cm³', 'mm³'], ['m³', 'cm³']],
@@ -68,8 +69,17 @@ function scaleDecimal(value: number, shift: number): string {
   return right ? `${left},${right}` : left
 }
 
-export function conversionTableColumns({ family }: ConversionTableData) {
-  const { units, factor } = convertFamilyDef(family)
+function conversionTableUnits({ family, from, to }: ConversionTableData): readonly string[] {
+  const massUnits: readonly string[] = MASS_CONVERSION_UNITS
+  // Une fiche enregistrée peut encore utiliser une unité intermédiaire.
+  return family === 'poids' && massUnits.includes(from) && massUnits.includes(to)
+    ? massUnits : convertFamilyDef(family).units
+}
+
+export function conversionTableColumns(practice: ConversionTableData) {
+  const { family } = practice
+  const { factor } = convertFamilyDef(family)
+  const units = conversionTableUnits(practice)
   const firstWidth = family === 'volume' ? 3 : family === 'aire' ? 2 : 1
   let last = -1
   return units.map((unit, i) => {
@@ -312,7 +322,7 @@ export function conversionPracticeEditor(item: MathItem) {
   const model = numericQuestionModel(item)
   switch (practice.kind) {
     case 'table': {
-      const units = unitsForFamily(practice.family)
+      const units = conversionTableUnits(practice)
       const { max, step, places } = tableBounds(practice)
       const choice = (label: string, unit: string) =>
         ({ ...control(label, units.indexOf(unit), 0, units.length - 1), options: units })

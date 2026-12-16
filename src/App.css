@@ -1592,6 +1592,12 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   display:grid;grid-template-columns:6.2ch 4.2ch auto minmax(3.2em,1fr) 4.6ch;
   align-items:baseline;column-gap:6px;width:100%;font-variant-numeric:tabular-nums;font-weight:600
 }
+.convert-row.is-aligned{
+  grid-template-columns:minmax(0,8.5ch) max-content 100px 4ch;
+  justify-content:start
+}
+.convert-row.is-aligned .convert-given{justify-self:end;white-space:nowrap}
+.convert-row.is-aligned .answer-line-field.filled{overflow-wrap:anywhere}
 .convert-eq{font-weight:700}
 .convert-unit{font-weight:600}
 /* TCM CFR ex. 6 — signe d’opération encadré, trait de réponse sur la même ligne. */
@@ -1703,6 +1709,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .problem-fields{display:flex;flex-direction:column;gap:var(--ex-pad-y)}
 .problem-fields.compact{gap:var(--ex-prompt-gap)}
 .problem-field{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0}
+[data-worksheet-domain="algèbre"] .problem-block > .problem-field{padding-block-start:25px}
 .problem-response-line{
   display:flex;align-items:baseline;gap:8px;width:100%;min-width:0;
   margin-top:6px;padding-bottom:4px;box-sizing:border-box
@@ -8385,4 +8392,33 @@ svg[data-diagram-source='ready'] { display: none !important; }
 }
 [data-exercise-type="reperage-cadrans-placer"] .coord-questions :is(.coord-question-label, .coord-given) {
   color: var(--coord-card-color);
+}
+
+[data-perimeter-outline] :is(.draft-pad-geo, .draft-pad-short) {
+  --grid-cols:24;
+  --grid-rows:calc(5 * var(--sheet-columns, 1));
+}
+[data-perimeter-outline] .geo-block:not(.geo-dual) > .geometry-figure { align-self:center }
+.worksheet-sheet [data-perimeter-outline] .geometry-figure.composite-figure.has-positioned-measures {
+  width:min(100%, 96mm);
+  padding:0 2.4em;
+}
+[data-perimeter-outline] { --perimeter-ink:#252832; print-color-adjust:exact }
+[data-perimeter-outline="black"] { --perimeter-ink:#171717 }
+[data-perimeter-outline="blue"] { --perimeter-ink:#255997 }
+[data-perimeter-outline="green"] { --perimeter-ink:#24684d }
+[data-perimeter-outline="purple"] { --perimeter-ink:#71439b }
+[data-perimeter-outline="varied"] .exercise-item:nth-child(4n+1) { --perimeter-ink:#255997 }
+[data-perimeter-outline="varied"] .exercise-item:nth-child(4n+2) { --perimeter-ink:#a64412 }
+[data-perimeter-outline="varied"] .exercise-item:nth-child(4n+3) { --perimeter-ink:#24684d }
+[data-perimeter-outline="varied"] .exercise-item:nth-child(4n+4) { --perimeter-ink:#71439b }
+[data-perimeter-outline] [data-perimeter-edge] { fill:none; stroke:var(--perimeter-ink) }
+[data-perimeter-outline] g[data-perimeter-edge] circle[stroke="none"] { fill:var(--perimeter-ink) }
+[data-perimeter-outline] .measurement-drawing polygon { fill:none }
+[data-perimeter-outline] .measurement-drawing polygon:not([style]),
+[data-perimeter-outline]:not([data-perimeter-outline="default"]) .measurement-drawing polygon {
+  stroke:var(--perimeter-ink) !important;
+}
+.a5-half [data-perimeter-outline] .geometry-figure.composite-figure.has-positioned-measures {
+  width:min(100%, 75mm);
 }

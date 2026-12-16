@@ -37,8 +37,9 @@ export function GroupedProblemPrompt({ text, question, paragraph = false, illust
 
 const repeatLimit = 6
 
-export function GroupedProblemActionSequence({ sequence }: {
+export function GroupedProblemActionSequence({ sequence, normalReading }: {
   sequence: ProblemActionSequence
+  normalReading?: { text: string; question: string }
 }) {
   const { scenes, statement, question } = sequence
   return <>
@@ -46,13 +47,17 @@ export function GroupedProblemActionSequence({ sequence }: {
       style={{ '--problem-action-columns': scenes.length } as CSSProperties}>
       {scenes.map(({ image, label }) => <figure key={image}>
         <img src={image} alt="" width={480} height={360} />
-        {label && <figcaption>{label}</figcaption>}
+        {!normalReading && label && <figcaption>{label}</figcaption>}
       </figure>)}
     </div>
-    {statement && <p className="problem-prompt problem-action-statement" data-problem-presentation="images">{renderMathInstructionWords(statement)}</p>}
-    <p className="problem-prompt problem-action-question" data-problem-presentation="images">
-      <strong className="problem-question">{renderMathInstruction(question)}</strong>
-    </p>
+    {normalReading ? <p className="problem-prompt" data-problem-presentation="a2">
+      <GroupedProblemPrompt {...normalReading} paragraph />
+    </p> : <>
+      {statement && <p className="problem-prompt problem-action-statement" data-problem-presentation="images">{renderMathInstructionWords(statement)}</p>}
+      <p className="problem-prompt problem-action-question" data-problem-presentation="images">
+        <strong className="problem-question">{renderMathInstruction(question)}</strong>
+      </p>
+    </>}
   </>
 }
 

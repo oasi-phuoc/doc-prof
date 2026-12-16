@@ -6,6 +6,8 @@ import type { MathItem } from './types'
 type Point = readonly [number, number]
 export type FigurePath = {
   points: readonly Point[]
+  /** Pour un cercle, le seul point est son centre sur le quadrillage. */
+  radius?: number
   holes?: readonly (readonly Point[])[]
   fill?: number
   stroke?: boolean
@@ -36,6 +38,61 @@ const selection = new Set([
   'deux-tours-a-losanges', 'maison-a-losange-et-frise', 'patin-a-glace',
   'fusee-a-hublot-rond', 'bateau-a-quatre-hublots', 'tete-de-chat-geometrique',
   'papillon-a-points-sur-les-ailes', 'vaisseau-a-hublot-octogonal',
+  'modele-elephant', 'modele-girafe', 'modele-lapin',
+  'modele-renard', 'modele-hibou', 'modele-pingouin',
+  'modele-canard', 'modele-crabe', 'modele-pieuvre',
+  'modele-meduse', 'modele-abeille', 'modele-coccinelle',
+  'modele-crocodile', 'modele-cygne', 'modele-chauve-souris',
+  'modele-avion-de-ligne', 'modele-helicoptere', 'modele-locomotive-a-vapeur',
+  'modele-bus', 'modele-tracteur', 'modele-camion-benne',
+  'modele-velo', 'modele-trottinette', 'modele-sous-marin',
+  'modele-cabine-de-telepherique', 'modele-moulin-a-vent', 'modele-phare-marin',
+  'modele-chateau-fort', 'modele-pont-suspendu', 'modele-pyramides',
+  'modele-tasse-fumante', 'modele-theiere', 'modele-reveil-a-deux-cloches',
+  'modele-lampe-de-chevet', 'modele-cle', 'modele-cadenas',
+  'modele-appareil-photo', 'modele-manette-de-jeu', 'modele-sac-a-dos',
+  'modele-crayon', 'modele-livre-ouvert', 'modele-enveloppe',
+  'modele-tee-shirt', 'modele-lunettes', 'modele-chaise',
+  'modele-pomme-avec-feuille', 'modele-poire', 'modele-ananas',
+  'modele-tranche-de-pasteque', 'modele-cornet-de-glace', 'modele-gateau-anniversaire',
+  'modele-cactus-en-pot', 'modele-palmier-sur-un-ilot', 'modele-feuille-erable',
+  'modele-bonhomme-de-neige', 'modele-cadeau-avec-ruban', 'modele-cerf-volant-a-noeuds',
+  'modele-guitare', 'modele-coupe', 'modele-tente-de-camping',
+  'modele-lion', 'modele-panda', 'modele-cochon',
+  'modele-cerf', 'modele-souris', 'modele-herisson',
+  'modele-ecureuil', 'modele-dromadaire', 'modele-lama',
+  'modele-rhinoceros', 'modele-zebre', 'modele-koala',
+  'modele-paon', 'modele-perroquet', 'modele-flamant',
+  'modele-poussin', 'modele-grenouille', 'modele-serpent',
+  'modele-etoile-de-mer', 'modele-dauphin',
+  'modele-camion-de-pompiers', 'modele-depanneuse', 'modele-pelleteuse',
+  'modele-camion-toupie', 'modele-grue-de-chantier', 'modele-ambulance',
+  'modele-voiture-de-course', 'modele-tramway', 'modele-camion-de-glaces',
+  'modele-caravane', 'modele-canoe', 'modele-bateau-pirate',
+  'modele-bouee-de-sauvetage', 'modele-ancre-marine', 'modele-grande-roue',
+  'modele-eolienne', 'modele-igloo', 'modele-tipi',
+  'modele-pagode', 'modele-arc-de-triomphe',
+  'modele-television-a-antennes', 'modele-ordinateur-portable', 'modele-casque-audio',
+  'modele-telephone-a-cadran', 'modele-radio-portative', 'modele-montre-bracelet',
+  'modele-ventilateur-sur-pied', 'modele-fer-a-repasser', 'modele-lave-linge',
+  'modele-refrigerateur', 'modele-canape', 'modele-lit-avec-oreiller',
+  'modele-baignoire', 'modele-arrosoir', 'modele-marteau',
+  'modele-pinceau', 'modele-seau-de-peinture', 'modele-paire-de-ciseaux',
+  'modele-equerre', 'modele-chariot-de-supermarche',
+  'modele-fraise', 'modele-banane', 'modele-grappe-de-raisin',
+  'modele-rondelle-de-citron', 'modele-carotte', 'modele-potiron',
+  'modele-glace-sur-batonnet', 'modele-tablette-de-chocolat', 'modele-muffin',
+  'modele-part-de-pizza', 'modele-fromage-a-trous', 'modele-hamburger',
+  'modele-oeuf-au-plat', 'modele-verre-a-paille', 'modele-casserole',
+  'modele-fourchette-et-couteau', 'modele-rouleau-a-patisserie', 'modele-bouteille-de-lait',
+  'modele-grille-pain', 'modele-bol-de-cereales',
+  'modele-couronne', 'modele-haut-de-forme', 'modele-bonnet-a-pompon',
+  'modele-moufle', 'modele-echarpe', 'modele-noeud-papillon',
+  'modele-short', 'modele-robe', 'modele-botte-de-pluie',
+  'modele-sac-a-main', 'modele-planche-a-roulettes', 'modele-haltere',
+  'modele-panier-de-basket', 'modele-volant-de-badminton', 'modele-ballon-de-football-americain',
+  'modele-tambour', 'modele-clavier-de-piano', 'modele-notes-de-musique',
+  'modele-clap-de-cinema', 'modele-chapiteau-de-cirque',
 ])
 export const isometryFigures = savedFigureModels.filter(({ id }) => selection.has(id))
 const figuresById = new Map(savedFigureModels.map(figure => [figure.id, figure]))
@@ -62,8 +119,7 @@ export type IsometryPractice = {
   reverse?: boolean
 }
 
-const copyFigures = isometryFigures.filter(({ id }) => id !== 'insecte-allonge')
-export const isometryModelsFor = (operation: Operation) => operation === 'copy' ? copyFigures : isometryFigures
+export const isometryModelsFor = (_operation: Operation) => isometryFigures
 
 const gridVariants = { grille: 'Quadrillage', amorce: 'Avec un premier trait', points: 'Quadrillage à points', repere: 'Repère gradué' }
 export function isometryVariants(type: string): Record<string, string> | undefined {
@@ -119,8 +175,9 @@ const offset = (x: number, y: number, scale = 1): Transform => ([px, py]) => [x 
 export const projectGridPoint = ({ x, y, basis: [u, v] }: GridPanel, [px, py]: Point): Point =>
   [x + px * u[0] + py * v[0], y + px * u[1] + py * v[1]]
 
-const movePaths = (paths: readonly FigurePath[], transform: Transform) => paths.map(path => ({
+const movePaths = (paths: readonly FigurePath[], transform: Transform, scale = 1) => paths.map(path => ({
   ...path,
+  radius: path.radius == null ? undefined : path.radius * scale,
   points: path.points.map(transform),
   holes: path.holes?.map(hole => hole.map(transform)),
 }))
@@ -140,29 +197,35 @@ export function isometryDrawing(practice: IsometryPractice) {
   // avant de les centrer. Les contours et leurs évidements restent solidaires.
   const lattice = { ...panel(), basis: model.basis ?? squareBasis }
   const paths = movePaths(model.paths, point => projectGridPoint(lattice, point))
-  const vertices = paths.flatMap(({ points, holes = [] }) => [...points, ...holes.flat()])
+  const vertices = paths.flatMap(({ points, holes = [], radius }) => {
+    if (!radius) return [...points, ...holes.flat()]
+    const [x, y] = points[0]!
+    // Les bords arrondis ne doivent pas décaler les sommets du contour.
+    const reach = Math.ceil(radius)
+    return [[x - reach, y - reach], [x + reach, y + reach]] as Point[]
+  })
   const xs = vertices.map(([x]) => x)
   const ys = vertices.map(([, y]) => y)
   const left = Math.min(...xs), top = Math.min(...ys)
   const width = Math.max(...xs) - left, height = Math.max(...ys) - top
   const horizontal = operation === 'reflect' && variant === 'horizontal'
   const quarter = operation === 'rotate'
-  // Le même facteur s’applique aux deux dimensions. Les transformations
-  // partagent une grille, avec une case libre entre les deux silhouettes.
+  // Garder le même facteur sur les deux axes. Les très grandes silhouettes
+  // peuvent toucher l’axe de symétrie, sans empiéter sur l’autre moitié.
   const stacked = horizontal || (operation === 'translate' || operation === 'half-turn') && width > height
   const span = stacked ? height : width
   const across = stacked ? width : height
   const limit = pair ? Math.max(width, height)
     : quarter ? width + height : Math.max(2 * span, across + (operation === 'translate' ? 5 : 0))
   const available = pair ? size : size - 1
-  const scale = limit <= available ? 1 : limit <= 2 * available ? .5 : available / limit
+  const scale = limit <= available ? 1 : limit <= 2 * size ? .5 : available / limit
   const mainScale = operation === 'enlarge' ? scale / 2 : scale
   const answerScale = operation === 'reduce' ? scale / 2 : scale
-  // Aligner le déplacement entier sur les demi-carreaux. Arrondir les
-  // sommets séparément modifierait les angles et les longueurs.
-  const snap = (value: number) => Math.round(value * 2) / 2
+  // Déplacer toute la figure d’un seul bloc. Une largeur impaire exige
+  // une case de marge de plus d’un côté pour rester sur les intersections.
+  const snap = (value: number, k = scale) => Math.round(value / k) * k
   const centered = (x: number, y: number, k: number) =>
-    offset(snap(x - width * k / 2) - left * k, snap(y - height * k / 2) - top * k, k)
+    offset(snap(x - width * k / 2, k) - left * k, snap(y - height * k / 2, k) - top * k, k)
   let source = centered(middle, middle, mainScale)
   let target = centered(middle, middle, answerScale)
   let axis: [Point, Point] | undefined
@@ -174,9 +237,15 @@ export function isometryDrawing(practice: IsometryPractice) {
     const gap = Math.min(2, size - w - h)
     const firstX = snap((size - gap - w - h) / 2) + w / 2
     const firstY = snap(middle - h / 2) + h / 2
-    const lastX = Math.min(size - h, snap((size + gap + w - h) / 2)) + h / 2
-    const lastY = snap(middle - w / 2) + w / 2
+    let lastX = Math.min(size - h, snap((size + gap + w - h) / 2)) + h / 2
+    let lastY = snap(middle - w / 2) + w / 2
     const direction = reverse ? -1 : 1
+    // Les deux coordonnées du pivot ont la même parité sur le quadrillage.
+    // Ajuster la place de la réponse d'un pas si O tombe entre deux nœuds.
+    if (!Number.isInteger((firstX + lastX - direction * (lastY - firstY)) / (2 * scale))) {
+      if (gap > scale) lastX -= scale
+      else lastY += lastY > middle ? -scale : scale
+    }
     const pivotX = (firstX + lastX - direction * (lastY - firstY)) / 2
     const pivotY = (firstY + lastY + direction * (lastX - firstX)) / 2
     center = [pivotX, pivotY]
@@ -186,7 +255,7 @@ export function isometryDrawing(practice: IsometryPractice) {
       return [pivotX - direction * (y - pivotY), pivotY + direction * (x - pivotX)]
     }
   } else if (!pair) {
-    const delta = Math.min(middle, Math.ceil(span * scale) + 1)
+    const delta = Math.min(middle, Math.ceil(span * scale) + (operation === 'translate' ? 1 : 2 * scale))
     const shift = operation === 'translate' ? Math.min(2, Math.floor(size - across * scale)) : 0
     const dx = stacked ? shift : delta, dy = stacked ? delta : shift
     source = centered(middle - dx / 2, middle - dy / 2, scale)
@@ -195,8 +264,8 @@ export function isometryDrawing(practice: IsometryPractice) {
         const [x, y] = source(point)
         return [x + dx, y + dy]
       }
-      const a = stacked ? .5 : middle - dx / 2
-      const b = stacked ? middle - dy / 2 : .5
+      const a = stacked ? 1 : Math.round(middle - dx / 2)
+      const b = stacked ? Math.round(middle - dy / 2) : 1
       slide = [[a, b], [a + dx, b + dy]]
     } else if (operation === 'half-turn') {
       center = [middle, middle]
@@ -212,8 +281,8 @@ export function isometryDrawing(practice: IsometryPractice) {
       }
     }
   }
-  const original = movePaths(paths, source)
-  const solution = movePaths(paths, point => projectGridPoint(panels.at(-1)!, target(point)))
+  const original = movePaths(paths, source, mainScale)
+  const solution = movePaths(paths, point => projectGridPoint(panels.at(-1)!, target(point)), answerScale)
   const lines = solution.filter(path => path.stroke !== false)
   const segments = (lines.length ? lines : solution).flatMap(({ points }) =>
     points.slice(1).map((end, index) => ({ start: points[index]!, end })))

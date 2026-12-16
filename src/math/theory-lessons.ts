@@ -38,6 +38,7 @@ export type MathTheoryExplanationTable = {
 }
 
 export type MathTheoryGeometryGuide = {
+  examplesTitle?: string
   objectives: readonly string[]
   recall: string
   context: string
@@ -120,9 +121,8 @@ export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-
 export const ARCHIVED_EQUATION_ADDITION_THEORY = `${MATH_THEORY_PREFIX}equations-addition-membres`
 export const ARCHIVED_ROOT_CUBIC_THEORY = `${MATH_THEORY_PREFIX}racines-cubiques`
 export const ARCHIVED_RELATIVE_OPERATIONS_THEORY = `${MATH_THEORY_PREFIX}relatifs-deplacements`
-export const ARCHIVED_CONVERSION_THEORIES = [
-  `${MATH_THEORY_PREFIX}conversions-aires-volumes`, `${MATH_THEORY_PREFIX}conversions-masses-capacites`,
-]
+const archivedConversionUnits = new Set(['regle', 'instruments', 'comparer', 'aires-volumes', 'masses-capacites'])
+export const ARCHIVED_CONVERSION_THEORIES = [...archivedConversionUnits].map(id => `${MATH_THEORY_PREFIX}conversions-${id}`)
 
 export const ADDITION_THEORY = {
   introduction: { id: `${MATH_THEORY_PREFIX}addition`, content: additionIntroduction },
@@ -549,12 +549,13 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     }, extra.mixedLengths, extra.readTime],
   },
   perimetres: {
-    title: 'Mesurer le tour',
+    title: 'Calculer le périmètre',
     heading: 'Comment trouver le périmètre ?',
     goal: 'Le périmètre est la longueur du tour.',
     words: [['Côtés', 'Les traits du bord. Ici, ils mesurent 5 cm et 3 cm.', 'given'], ['Périmètre', 'La longueur de tout le contour.', 'step'], ['cm', 'Centimètres. C’est une unité de longueur.', 'result']],
     steps: ['Je suis le bord du doigt.', 'Je lis les longueurs des quatre côtés.', 'J’additionne ces longueurs en centimètres.'],
     example: '5 + 3 + 5 + 3 = 16 cm.',
+    exampleInDiscovery: true,
     visualAlt: 'Le contour épais fait le tour d’un rectangle de 5 cm sur 3 cm.',
     illustration: 'perimetres',
   },
@@ -936,6 +937,7 @@ lessonsByIllustration.set('vues-solides-deux-vues', {
   singleStudyPage: true,
 })
 
+const archivedPerimeterUnits = new Set(['cotes-egaux'])
 const archivedFigureUnits = new Set(['silhouettes', 'patrons', 'point-de-vue'])
 
 const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
@@ -943,8 +945,9 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
     // La planche de vocabulaire occupe la place de la théorie II des figures.
     const archived = topic === 'expressions' ? archivedExpressionUnits : topic === 'puissances' ? archivedPowerUnits
-      : topic === 'equations' ? new Set(['addition-membres']) : undefined
-    const earlierArchived = archived ? plan.slice(0, index).filter(unit => archived.has(unit.id)).length : 0
+      : topic === 'equations' ? new Set(['addition-membres']) : topic === 'conversions' ? archivedConversionUnits : topic === 'perimetres' ? archivedPerimeterUnits : undefined
+    const earlierArchived = archived && (topic !== 'conversions' || !archivedConversionUnits.has(id))
+      ? plan.slice(0, index).filter(unit => archived.has(unit.id)).length : 0
     const lessonIndex = topic === 'figures' && index > 0 ? index + 1 : index - earlierArchived
     const numeral = targetTopic === PRIORITIES_TOPIC ? 'I' : theoryNumerals[lessonIndex] ?? String(lessonIndex + 1)
     const numberStudy = topic === 'nombres' && (id === 'numeration' || id === 'pair') ? id === 'numeration' ? 'place-value' : 'parity' : undefined
@@ -976,6 +979,7 @@ const archivedTheoryIds = new Set([
   ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_RELIEF_THEORY,
   ARCHIVED_EQUATION_ADDITION_THEORY,
   ...ARCHIVED_POWER_THEORIES, ...ARCHIVED_EXPRESSION_THEORIES, ...ARCHIVED_CONVERSION_THEORIES,
+  ...[...archivedPerimeterUnits].map(id => `${MATH_THEORY_PREFIX}perimetres-${id}`),
   ...[...archivedFigureUnits].map(id => `${MATH_THEORY_PREFIX}figures-${id}`),
 ])
 const archivedTheoryUnits: MathTheoryUnit[] = [

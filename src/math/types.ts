@@ -59,6 +59,7 @@ export type PhraseImageClue = {category:PhraseCategory;label:string;imageSrc?:st
 
 export type PreviewMode = 'student' | 'answers'
 export type ProblemTextLevel = 'a1' | 'a2'
+export type ProblemTextPreference = ProblemTextLevel | 'falc'
 
 export type Difficulty = 'facile' | 'moyen' | 'avance'
 export type Figure =
@@ -685,6 +686,7 @@ export type MathItem = {
   orderCompact?: boolean
   calcAnswer?: string
   shortProblem?: import('./short-problems').ShortProblem
+  geometryStory?: import('./geometry-story-problems').GeometryStoryProblem
   numberDrawing?: import('./number-reading').NumberDrawing
   countingCase?: import('./counting-collections').CountingCase
   illustratedArithmetic?: import('./illustrated-arithmetic').IllustratedArithmetic
@@ -1098,6 +1100,8 @@ export type RealMapSettings = {
   questionSelection?: import('./real-map-practice').MapQuestionSelection
 }
 
+export type PerimeterOutlineColor = 'black' | 'blue' | 'green' | 'purple' | 'varied'
+
 export type ExerciseBlock = {
   countingFrenchCase?: number
   countingChoiceCount?: number
@@ -1188,7 +1192,7 @@ export type ExerciseBlock = {
    */
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
-  problemTextLevel?: ProblemTextLevel
+  problemTextLevel?: ProblemTextPreference
   problemSelection?: string
   numeracyVariant?: string
   decimalLineKnownCount?: number
@@ -1512,6 +1516,7 @@ export type ExerciseBlock = {
   questionGapPx?: number
   /** Espace vertical ajouté entre les rangées de questions, en pixels CSS. */
   questionPaddingPx?: number
+  perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
   santeMatchEdits?: Record<string, import('@/sante/pratique-types').SanteMatchEdit>
   santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
@@ -1583,6 +1588,7 @@ export type WorksheetBlock = {
   columns: number
   questionGapPx?: number
   questionPaddingPx?: number
+  perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
   exerciseType: string
   intervalStep?: number

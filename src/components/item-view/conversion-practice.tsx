@@ -33,7 +33,7 @@ export function ConversionTable({ practice, item, mode }: {
         </tr>
       </tbody>
     </table>
-    <ConvertRow item={{ ...item, convert: { value: fmt(value), from, to, family } }} mode={mode} />
+    <ConvertRow item={{ ...item, convert: { value: fmt(value), from, to, family } }} mode={mode} aligned />
   </>
 }
 

@@ -34,7 +34,7 @@ function PerimeterPolygon({ polygon, unit }: { polygon: NonNullable<FigureDims['
   const points = vertices.map(([x, y]) => [174 + x * 108, 105 + y * 75] as const)
   return <MeasuredDiagram className="geometry-figure cotee perimeter-polygon" viewBox="0 0 348 210"
     label={`Polygone à ${sides.length} côtés`} overlay>
-    <polygon points={points.map(point => point.join(',')).join(' ')}
+    <polygon data-perimeter-edge="" points={points.map(point => point.join(',')).join(' ')}
       fill="#a7c9da" fillOpacity=".28" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
     {points.map(([x, y], index) => {
       const next = (index + 1) % points.length
@@ -161,7 +161,7 @@ export function GeometryFigure({ type, dims, fill }: { type?: Figure; dims?: Fig
       viewBox={viewBox}
       label="Figure géométrique"
     >
-      <g fill={fill ?? "#a7c9da"} fillOpacity={fill ? ".9" : ".28"} stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+      <g data-perimeter-edge="" fill={fill ?? "#a7c9da"} fillOpacity={fill ? ".9" : ".28"} stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
         {type === 'square' && (
           <>
             <rect x="75" y="42" width="110" height="110" />

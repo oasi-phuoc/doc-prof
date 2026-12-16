@@ -1,3 +1,4 @@
+import { AREA_STORIES, PERIMETER_STORIES } from './geometry-story-problems'
 import { ROOT_OPERATIONS } from './root-practice'
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
 import { POWER_OPERATIONS } from './power-templates'
@@ -26,12 +27,17 @@ export type AlgebraPageMetrics = {
   blocks: Record<number, { first?: number; continued?: number; rows: Record<number, number> }>
 }
 
-type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
+type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics; algebra?: boolean }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
   if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 85
   if (item.townMap) return a5 ? 365 : 530
   if (item.parkPerimeter) return a5 ? 375 : 550
+  if (item.geometryStory?.source.type === PERIMETER_STORIES) return a5 ? 335 : 425
+  if (item.geometryStory?.source.type === AREA_STORIES) {
+    const textAndWork = item.geometryStory.parts.length > 1 ? (a5 ? 223 : 285) : (a5 ? 164 : 207)
+    return textAndWork + (block.problemHelp ? (a5 ? 119 : 166) : 0)
+  }
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
   if (item.glossary?.completeTerm) return a5 ? 101 : 85
   const visualShapes = item.worksheetPractice?.visualShapes
@@ -152,18 +158,20 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.baseTen) return 220
   if (isGroupedProblem(block.exerciseType)) {
     const lineWidth = a5 ? 56 : 82
+    const level = block.problemTextLevel ?? 'a2'
+    const reading = problemReadingText(item, level)
+    const paragraphs = [reading.text, reading.question].filter(Boolean).join('\n').split('\n')
+    const prompts = paragraphs.reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / lineWidth)), 0)
     const sequence = block.problemHelp && problemActionSequence(item)
     if (sequence) {
+      const sceneHeight = a5 ? 112 : 172
+      if (level === 'a2') return 127 + sceneHeight + prompts * 24
       const captionWidth = Math.floor((lineWidth - sequence.scenes.length + 1) / sequence.scenes.length)
       const captionLines = Math.max(...sequence.scenes.map(({ label }) => Math.ceil(label.length / captionWidth)))
       const questionLines = Math.ceil(sequence.question.length / lineWidth)
       const statementLines = sequence.statement ? Math.ceil(sequence.statement.length / lineWidth) : 0
-      return 127 + (a5 ? 112 : 172) + captionLines * 22 + (statementLines + questionLines) * 24
+      return 127 + sceneHeight + captionLines * 22 + (statementLines + questionLines) * 24
     }
-    const level = block.problemHelp ? 'a1' : block.problemTextLevel ?? 'a1'
-    const reading = problemReadingText(item, level)
-    const paragraphs = [reading.text, reading.question].filter(Boolean).join('\n').split('\n')
-    const prompts = paragraphs.reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / lineWidth)), 0)
     const pictureHeight = !block.problemHelp ? 0 : problemNetDimensions(item.prompt) ? 118
       : problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84
     return 127 + prompts * 22 + (item.menuPrices ? 144 : 0) + pictureHeight
@@ -172,6 +180,10 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'count-icons') return 350
   if (item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top') return a5 ? 138 : 153
   if (item.coordScene || item.layout === 'coord' || item.spatialReasoning) return 320
+  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 360 : 525
+  if (item.compositeScene && block.exerciseType === 'perimetres-composees') {
+    return a5 ? 330 : item.compositeScene.labels.length ? 435 : 365
+  }
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
   if (item.relativeTemperature) return item.relativeTemperature.end == null ? (a5 ? 126 : 174) : 216
   if (item.numberLine?.signed) return 104
@@ -263,8 +275,10 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
         if (portraits && pendingPortraits + end - start + row.length > COMPARISON_PORTRAIT_LIMIT) break
         if (fractionTracks && pendingFractionTracks + end - start + row.length > FRACTION_TRACK_PAGE_CAPACITY) break
+        const calculationClearance = paper.algebra && row.some(isWrittenProblem) ? 25
+          : row.some(item => item.geometryStory) ? 8 : 0
         const height = metrics?.rows[end] ?? (Math.max(...row.map(item => questionHeight(item, block, paper.a5))) *
-          Math.max(1, paper.fontScale) + gap + answerExtra)
+          Math.max(1, paper.fontScale) + gap + answerExtra + calculationClearance)
         if ((end > start || pending.length) && used + sliceHeight + height > pageHeight()) break
         sliceHeight += height
         end += row.length

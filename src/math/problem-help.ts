@@ -1,5 +1,6 @@
 import { fmt } from './column-arith'
 import { isShortProblemType } from './short-problems'
+import { isGeometryStoryProblem } from './geometry-story-problems'
 import { isProblemStudyType } from './problem-study'
 import type { MathItem } from './types'
 
@@ -160,5 +161,5 @@ export function problemAid(item: MathItem): ProblemAid {
 }
 
 export function isMathProblemHelpType(typeId: string): boolean {
-  return (typeId.startsWith('problemes-') && !isShortProblemType(typeId) && !isProblemStudyType(typeId)) || typeId === 'proportion-problemes'
+  return isGeometryStoryProblem(typeId) || (typeId.startsWith('problemes-') && !isShortProblemType(typeId) && !isProblemStudyType(typeId)) || typeId === 'proportion-problemes'
 }

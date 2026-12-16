@@ -211,7 +211,7 @@ function writtenProblem([title, facts, question, calcAnswer, responseAnswer]: Pr
 
 const writtenProblems = Object.entries(banks).flatMap(([source, { rows }]) => rows.map((row, index) => {
   const id = `${source}-${index + 1}`
-  const item = writtenProblem(row)
+  const item = { ...writtenProblem(row), problemTemplateId: id }
   const model = compileFixedProblem(item, id)
   return { source, id, label: row[0], item: model?.original ?? item, model }
 }))

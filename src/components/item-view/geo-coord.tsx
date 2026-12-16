@@ -138,6 +138,7 @@ export function GeoBlock({
   }
   return (
     <div className="geo-block">
+      {item.compositeScene && item.prompt && <p className="column-prompt">{renderMathInstruction(item.prompt)}</p>}
       {item.compositeScene ? (
         <CompositeFigure scene={item.compositeScene} />
       ) : (
@@ -151,7 +152,7 @@ export function GeoBlock({
         </div>
       ) : null}
       <div className="geo-side">
-        {item.prompt && <p className="column-prompt">{mathInstructions ? renderMathInstruction(item.prompt) : item.prompt}</p>}
+        {!item.compositeScene && item.prompt && <p className="column-prompt">{mathInstructions ? renderMathInstruction(item.prompt) : item.prompt}</p>}
         {item.propertyLines ? (
           <div className="property-lines">
             {item.propertyLines.map((line) => (

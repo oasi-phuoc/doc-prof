@@ -11,7 +11,7 @@ import { updateColumnCalculation } from '@/components/generator/libre/column-cal
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TcmCscFields } from './TcmCscFields'
 import { hasCscFields } from '@/tcm-csc/recalculate'
-import type { AlgebraGiven, ArithOp, Figure, FigureDims, MathItem, MissingPos } from '@/math/types'
+import type { AlgebraGiven, ArithOp, ExerciseBlock, Figure, FigureDims, MathItem, MissingPos } from '@/math/types'
 import { fmt } from '@/math/column-arith'
 import { matchingArithmeticTotal } from '@/math/illustrated-arithmetic'
 import { isScoredItem } from '@/tpm/test'
@@ -39,7 +39,7 @@ import {
   countIconMeta,
   rebuildCountIconsItem,
 } from '@/math/count-icons'
-import { createRng, randomSeed } from '@/math/rng'
+import { createRng, int, randomSeed } from '@/math/rng'
 import { generateItems } from '@/math/generate-items'
 import type { CountIconKind } from '@/math/types'
 import { RefreshIcon } from '@/components/generator/WorksheetSheet'
@@ -53,8 +53,13 @@ import { DIVISION_MOSAIC, editMosaicCalculation } from '@/math/product-mosaic'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rollAlgebraProblem } from '@/math/word-problems'
 import type { ProblemValueBounds } from '@/math/problem-number-source'
-import { groupedProblemItems, groupedProblemOptions, isGroupedProblem } from '@/math/grouped-problems'
-import { withoutWrittenProblemTitle } from '@/math/falc-problems'
+import { groupedProblemItems, groupedProblemOperationFilter, groupedProblemOptions, isGroupedProblem } from '@/math/grouped-problems'
+import { geometryStoryItems, geometryStoryOptions, isGeometryStoryProblem } from '@/math/geometry-story-problems'
+import { listFalcProblems, withoutWrittenProblemTitle } from '@/math/falc-problems'
+import { COMPLEX_PROBLEMS, complexProblemItems, complexProblemOptions } from '@/math/complex-problems'
+import { redrawShortProblem, shortProblemOptions } from '@/math/short-problems'
+import { isWrittenProblem } from '@/math/problem-help'
+import { problemReadingText, problemTextLevelFor } from '@/math/problem-statement'
 import { problemNumberSource } from '@/math/problem-number-source'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
@@ -66,6 +71,7 @@ import { problemNumberEditor, textExerciseEditor } from '@/math/libre-text-exerc
 import { spatialExerciseEditor } from '@/math/libre-spatial-exercises'
 import { isSchoolAlgebraExercise, isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { geometryImageChoices } from '@/math/geometry-practice'
+import { MASS_CONVERSION_UNITS } from '@/math/conversions'
 import { compositeTemplateItem, compositeTemplateLabels } from '@/math/perimetre-compose'
 import { COORD_SHAPE_LABEL, COORD_SHAPES, formatCellCoord } from '@/math/coord-reperage'
 import {
@@ -624,11 +630,14 @@ function isInlineOperation(item: MathItem, exerciseType: string): item is MathIt
     !/\/\s*\d/.test(item.prompt ?? '')
 }
 
+type ProblemSettings = Pick<ExerciseBlock, 'geometryWorkshopVariant' | 'problemSelection' | 'difficulty' | 'problemTextLevel'>
+
 export function TpmLibreEditor({
   instruction,
   items,
   givens,
   exerciseType,
+  problemSettings,
   problemDecimalPlaces,
   problemBounds,
   liveArithmetic = false,
@@ -645,6 +654,7 @@ export function TpmLibreEditor({
   items: MathItem[]
   givens?: AlgebraGiven[]
   exerciseType: string
+  problemSettings?: ProblemSettings
   problemDecimalPlaces?: number
   problemBounds?: ProblemValueBounds
   liveArithmetic?: boolean
@@ -690,6 +700,14 @@ export function TpmLibreEditor({
     }
     if (isGroupedProblem(exerciseType)) {
       const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile', undefined, problemDecimalPlaces, problemBounds)
+      if (next) patch(index, { ...next, points: items[index]?.points })
+      return
+    }
+    if (isGeometryStoryProblem(exerciseType)) {
+      const used = new Set(items.map(item => item.problemTemplateId))
+      const variant = items[index]?.geometryStory?.source.variant
+      const next = geometryStoryItems(exerciseType, items.length + 1, createRng(seed), variant)
+        .find(item => !used.has(item.problemTemplateId))
       if (next) patch(index, { ...next, points: items[index]?.points })
       return
     }
@@ -923,7 +941,7 @@ export function TpmLibreEditor({
                   </Field>
                 ))}
                 <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} /></Field>
-              </> : renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens, problemDecimalPlaces, problemBounds)}
+              </> : renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens, problemDecimalPlaces, problemBounds, problemSettings)}
               {questionPoints(item, index)}
             </div>
           </li>
@@ -1040,6 +1058,24 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
     })}
   </div>
 }
+
+function redrawProblemValues(model: MathEditorModel, bounds?: ProblemValueBounds): MathItem | undefined {
+  const rng = createRng(randomSeed())
+  const ranges = model.controls.map(({ value, min, max, step = 1 }) => ({
+    value, step,
+    low: Math.ceil(Math.max(min ?? 0, bounds?.min ?? 0, value * .65 - step) / step - 1e-8),
+    high: Math.floor(Math.min(max ?? Infinity, bounds?.max ?? Infinity, value * 1.35 + step) / step + 1e-8),
+  }))
+  for (let attempt = 0; attempt < 48; attempt++) {
+    const values = ranges.map(({ value, step, low, high }) => low < high ? Number((int(rng, low, high) * step).toFixed(6)) : value)
+    const changed = values.map((value, i) => Math.abs(value - ranges[i]!.value) > 1e-8 ? i : -1).filter(i => i >= 0)
+    if (!changed.length) continue
+    const position = changed[0]!
+    const rebuilt = model.change(position, values[position]!, attempt < 32 ? values : undefined)
+    if (typeof rebuilt !== 'string' && !/NaN|Infinity/u.test(rebuilt.calcAnswer ?? '')) return rebuilt
+  }
+}
+
 function renderFields(
   item: MathItem,
   index: number,
@@ -1054,6 +1090,7 @@ function renderFields(
   givens?: AlgebraGiven[],
   problemDecimalPlaces?: number,
   problemBounds?: ProblemValueBounds,
+  problemSettings?: ProblemSettings,
 ) {
   const notation = liveArithmetic ? numberQuestion(item, exerciseType) : undefined
   const numeric = liveArithmetic ? numericExerciseFields(item, exerciseType) : undefined
@@ -1175,7 +1212,7 @@ function renderFields(
       </>}
     </>
   }
-  if (construction) return <>
+  if (construction && !isWrittenProblem(item)) return <>
     <MathValueFields model={construction} item={item} transient={transient}
       positions={item.numberDrawing ? [0, 1, 2] : undefined} onChange={next => patch(index, next)} />
     {item.numberDrawing && <details className="phrase-settings">
@@ -1183,7 +1220,6 @@ function renderFields(
       <MathValueFields model={construction} item={item} transient={transient}
         positions={construction.controls.slice(3).map((_, i) => i + 3)} onChange={next => patch(index, next)} />
     </details>}
-    {item.complexProblem && item.calcAnswer && <Field label="Calculs"><CorrigeBox value={item.calcAnswer} wide ariaLabel={`Calculs ${index + 1}`} /></Field>}
     <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
   </>
   if (liveArithmetic && isSchoolAlgebraExercise(exerciseType)) {
@@ -2777,14 +2813,37 @@ function renderFields(
   }
 
   if (item.layout === 'text') {
-    const numberEditor = problemNumbers && problemNumberEditor(item, problemNumbers, problemDecimalPlaces)
+    const numberEditor = item.complexProblem ? construction
+      : problemNumbers ? problemNumberEditor(item, problemNumbers, problemDecimalPlaces)
+      : liveArithmetic && isWrittenProblem(item) ? textExerciseEditor(item, exerciseType) : undefined
     const defs = item.problemVarDefs ?? []
     const part = item.problemPart ?? 0
     const editDefs = defs.filter((d) => d.editOn === 'both' || d.editOn === part)
     const vars = item.problemVars ?? {}
     const algebraOptions = algebraProblemOptions(exerciseType)
-    const groupedOptions = groupedProblemOptions(exerciseType)
-    const problemOptions = groupedOptions ?? algebraOptions ?? problemOptionsForExercise(exerciseType)
+    const operation = groupedProblemOperationFilter(exerciseType, problemSettings?.problemSelection)
+    const groupedOptions = groupedProblemOptions(exerciseType, operation)
+    const storyVariant = problemSettings?.geometryWorkshopVariant
+    const storyOptions = geometryStoryOptions(exerciseType, storyVariant)
+    const complexOptions = exerciseType === COMPLEX_PROBLEMS ? complexProblemOptions : undefined
+    const short = !groupedOptions ? item.shortProblem : undefined
+    const shortOptions = short && shortProblemOptions(short)
+    const fixedOptions = listFalcProblems().filter(({ source }) => source === exerciseType)
+    const problemOptions = storyOptions ?? groupedOptions ?? complexOptions ?? shortOptions ?? algebraOptions ??
+      (fixedOptions.length ? fixedOptions : problemOptionsForExercise(exerciseType))
+    const selectedId = shortOptions?.find(({ variant }) => variant === short?.variant)?.id ?? item.problemTemplateId ??
+      fixedOptions.find(({ item: source }) => source.prompt === item.prompt)?.id
+    const calculated = liveArithmetic && isWrittenProblem(item)
+    const isStory = item.geometryStory
+    const level = problemTextLevelFor(isStory ? 'géométrie' : 'algèbre', exerciseType, problemSettings?.problemTextLevel)
+    const reading = level === 'a2' && (groupedOptions || item.shortProblem) ? problemReadingText(item, level) : undefined
+    const prompt = isStory ? [level === 'a2' ? isStory.a2 : isStory.falc.join('\n'), ...isStory.parts.map(({ question }) => question)].join('\n')
+      : reading ? [reading.text, reading.question].filter(Boolean).join('\n')
+        : exerciseType.startsWith('problemes-') ? withoutWrittenProblemTitle(item.prompt ?? '') : item.prompt ?? ''
+    const replaceProblem = (next: MathItem) => {
+      numberEditor?.controls.forEach((_, position) => transientInput(transient, item, 'tracé-' + position)?.write(null))
+      patch(index, { ...next, points: item.points })
+    }
     const commitVar = (key: string, raw: string) => {
       const n = parseFrNumber(raw)
       if (n == null) return
@@ -2798,28 +2857,38 @@ function renderFields(
     return (
       <>
         {problemOptions && part === 0 ? (
-          <Field label="Problème disponible">
+          <Field label="Problème dans la banque">
             <LineSelect
-              value={item.problemTemplateId ?? problemOptions[0]?.id ?? ''}
+              value={problemOptions.some(({ id }) => id === selectedId) ? selectedId! : ''}
               ariaLabel={`Choisir le problème ${index + 1}`}
               options={[
-                ...(groupedOptions ? [{ value: '', label: 'Aléatoire' }] : []),
+                { value: '', label: 'Aléatoire' },
                 ...problemOptions.map((o) => ({ value: o.id, label: o.label })),
               ]}
               onChange={(id) => {
-                libreProblemRoll = (libreProblemRoll + 1) >>> 0
-                const rng = createRng((id.length * 997 + libreProblemRoll * 2654435761) >>> 0)
+                const rng = createRng(randomSeed())
+                const selection = id || problemOptions[int(rng, 0, problemOptions.length - 1)]?.id
+                if (!selection) return
+                const difficulty = problemSettings?.difficulty ?? 'moyen'
+                if (isGeometryStoryProblem(exerciseType)) {
+                  const [one] = geometryStoryItems(exerciseType, 1, rng, storyVariant, selection)
+                  if (one) replaceProblem(one)
+                  return
+                }
                 if (isGroupedProblem(exerciseType)) {
-                  const [one] = groupedProblemItems(exerciseType, 1, rng, 'facile', id, problemDecimalPlaces, problemBounds)
-                  if (one) patch(index, { ...one, points: item.points })
+                  const [one] = groupedProblemItems(exerciseType, 1, rng, difficulty, selection, problemDecimalPlaces, problemBounds)
+                  if (one) replaceProblem(one)
                   return
                 }
-                const one = rollAlgebraProblem(id, rng)
+                const shortVariant = shortOptions?.find(option => option.id === selection)?.variant
+                const one = complexOptions ? complexProblemItems(1, difficulty, rng, selection)[0]
+                  : short && shortVariant !== undefined ? redrawShortProblem(short, rng, shortVariant)
+                  : fixedOptions.find(({ id }) => id === selection)?.item ?? rollAlgebraProblem(selection, rng)
                 if (one) {
-                  patch(index, { ...one, points: item.points })
+                  replaceProblem(one)
                   return
                 }
-                const rolled = rollProblemItems(id, rng)
+                const rolled = rollProblemItems(selection, rng)
                 if (rolled) onChangeItems(rolled.map((part, i) => ({
                   ...part, libreId: items[i]?.libreId, libreLocked: items[i]?.libreLocked,
                 })))
@@ -2828,7 +2897,13 @@ function renderFields(
           </Field>
         ) : null}
         {numberEditor
-          ? <MathValueFields model={numberEditor} item={item} transient={transient} onChange={next => patch(index, next)} />
+          ? <>
+            <MathValueFields model={numberEditor} item={item} transient={transient} onChange={next => patch(index, next)} />
+            {calculated && <button type="button" className="button small secondary" onClick={() => {
+              const next = redrawProblemValues(numberEditor, problemBounds)
+              if (next) replaceProblem(next)
+            }}>Tirer de nouvelles valeurs</button>}
+          </>
           : editDefs.length > 0 ? (
           <div className="libre-inline-triple is-op">
             {editDefs.map((d) => (
@@ -2847,11 +2922,11 @@ function renderFields(
           <textarea
             className="libre-line-input is-textarea"
             rows={3}
-            value={exerciseType.startsWith('problemes-') ? withoutWrittenProblemTitle(item.prompt ?? '') : item.prompt ?? ''}
+            value={prompt}
             aria-label={`Problème ${index + 1}`}
-            readOnly={Boolean(numberEditor || editDefs.length)}
+            readOnly={Boolean(calculated || numberEditor || editDefs.length)}
             onChange={(e) => {
-              if (numberEditor || editDefs.length) return
+              if (calculated || numberEditor || editDefs.length) return
               patch(index, { ...item, prompt: e.target.value })
             }}
           />
@@ -2863,7 +2938,7 @@ function renderFields(
           <CorrigeBox value={item.responseAnswer ?? ''} ariaLabel={`Phrase ${index + 1}`} wide />
         </Field>}
         <Field label="Réponse">
-          {liveArithmetic && !numberEditor && !editDefs.length && !item.problemTemplateId && !item.shortProblem ? (
+          {liveArithmetic && !calculated && !numberEditor && !editDefs.length && !item.problemTemplateId && !item.shortProblem ? (
             <LineInput value={item.answer} wide ariaLabel={`Réponse ${index + 1}`}
               onChange={(answer) => patch(index, { ...item, answer })} />
           ) : <CorrigeBox value={item.answer ?? ''} ariaLabel={'Réponse ' + (index + 1)} />}
@@ -3074,19 +3149,21 @@ function renderFields(
   }
 
   if (item.convert) {
-    const family: ConvertFamily =
+    const massConversion = exerciseType === 'conversions-masse'
+    const cfrLengthConversion = exerciseType === 'tcm-cfr-ex20'
+    const family: ConvertFamily = massConversion ? 'poids' :
       item.convert.family ?? inferConvertFamily(item.convert.from, item.convert.to)
-    // Toutes les unités de la famille (poids : tonne…mg ; longueur : km…mm ; etc.).
-    const fixedLengthUnits = exerciseType === 'tcm-cfr-ex20' ? ['m', 'dm', 'cm', 'mm'] : undefined
-    const unitOpts = unitSelectOptions(family).filter(({ value }) => !fixedLengthUnits || fixedLengthUnits.includes(value))
+    const fixedUnits: readonly string[] | undefined = massConversion ? MASS_CONVERSION_UNITS :
+      cfrLengthConversion ? ['m', 'dm', 'cm', 'mm'] : undefined
+    const unitOpts = unitSelectOptions(family).filter(({ value }) => !fixedUnits || fixedUnits.includes(value))
     const applyConvert = (next: {
       value?: string
       from?: string
       to?: string
       family?: ConvertFamily
     }) => {
-      const nextFamily = next.family ?? family
-      const units = fixedLengthUnits ?? unitsForFamily(nextFamily)
+      const nextFamily = massConversion ? 'poids' : next.family ?? family
+      const units = fixedUnits ?? unitsForFamily(nextFamily)
       let from = next.from ?? item.convert!.from
       let to = next.to ?? item.convert!.to
       if (!units.includes(from)) from = units[Math.min(3, units.length - 1)] ?? units[0]!
@@ -3103,7 +3180,7 @@ function renderFields(
         },
       }
       const recalculated = liveArithmetic ? recalcTpmLibreItem(changed, exerciseType) : changed
-      patch(index, fixedLengthUnits && liveArithmetic
+      patch(index, cfrLengthConversion && liveArithmetic
         ? { ...recalculated, answer: recalculated.answer.replace(' ' + to, ''), prompt: recalculated.prompt + ' □ ' + to }
         : recalculated)
     }
@@ -3125,7 +3202,7 @@ function renderFields(
               onCommit={(value) => applyConvert({ value })}
             />
           </Field>
-          {!liveArithmetic && <Field label="Unité">
+          {!liveArithmetic && !massConversion && <Field label="Unité">
             <LineSelect
               value={family}
               ariaLabel={`Famille d’unités ${index + 1}`}

@@ -47,6 +47,8 @@ import { POWER_SIMPLIFY } from '@/math/power-templates'
 import { PRIORITIES_EXERCISE } from '@/math/power-practice'
 import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
+import { isGeometryStoryProblem } from '@/math/geometry-story-problems'
+import { problemTextLevelFor } from '@/math/problem-statement'
 import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
 import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap } from '@/math/activity-spacing'
@@ -180,11 +182,12 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       givens: page.givens,
       problemDraftGrids: page.problemDraftGrids,
       problemHelp: page.problemHelp,
-      problemTextLevel: page.problemTextLevel,
+      problemTextLevel: problemTextLevelFor(page.domain, page.exerciseType, page.problemTextLevel),
       formulaireLetterGrid: page.formulaireLetterGrid,
       inlineBlankPx: page.inlineBlankPx,
       questionGapPx: page.questionGapPx,
       questionPaddingPx: page.questionPaddingPx,
+      perimeterOutlineColor: page.perimeterOutlineColor,
       columnGapPx: page.columnGapPx,
       answerLineHeightPx: page.answerLineHeightPx,
       answerLineWidthPx: page.answerLineWidthPx,
@@ -341,7 +344,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
         MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES,
         CLASSIFY_ANGLES, FIGURE_PROPERTIES, RIGHT_ANGLE_WORKSHOP, geometryPractice.protractor].includes(exerciseType) ||
-      isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
+      isGeometryStoryProblem(exerciseType) || isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
     (item) =>
@@ -723,6 +726,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
       className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
       {...spacingAttributes}
       data-exercise-type={block.exerciseType}
+      data-perimeter-outline={!isTheoryBlock && exerciseTypeById[block.exerciseType]?.topic === 'perimetres'
+        ? block.perimeterOutlineColor ?? 'default' : undefined}
       data-chart-page={chartPage || undefined}
       data-fill-picture-page={chartPage || angleCards || [CLASSIFY_ANGLES, FIGURE_PROPERTIES, geometryPractice.protractor, READ_TEMPERATURE, TEMPERATURE_VARIATION].includes(block.exerciseType) || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
@@ -982,6 +987,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${itemKey ?? ''}-${tcfFormMode ?? ''}`}
               item={isGroupedPerimeterExercise(block.exerciseType) ? perimeterWorksheetItem(printableItem) : printableItem}
               mathInstructions={mathInstruction}
+              alignLengthConversion={domain === 'géométrie' && block.exerciseType === 'conversions-longueur'}
               mathAnswerColor={mathInstruction ? themeColor : undefined}
               assessmentPoints={isLogistiqueDomain(domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0
                 ? formatPointsLabel(item.points ?? perQ) : undefined}

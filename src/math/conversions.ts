@@ -6,7 +6,8 @@ const LENGTH = ['mm', 'cm', 'dm', 'm', 'dam', 'hm', 'km']
 const AREA = ['mm²', 'cm²', 'dm²', 'm²', 'dam²', 'hm²', 'km²']
 const VOLUME = ['mm³', 'cm³', 'dm³', 'm³', 'dam³', 'hm³', 'km³']
 const CAPACITY = ['mL', 'cL', 'dL', 'L']
-const MASS = ['mg', 'g', 'kg']
+export const MASS_CONVERSION_UNITS = ['t', 'kg', 'g', 'mg'] as const
+const MASS = [...MASS_CONVERSION_UNITS].reverse()
 const TIME = ['s', 'min', 'h']
 
 function fmt(n: number): string {

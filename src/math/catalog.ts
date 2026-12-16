@@ -44,6 +44,7 @@ import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { CLASSIFY_ANGLES } from './geometry-practice'
 import { FIGURE_PROPERTIES } from './figures-school'
+import { geometryStoryTypes } from './geometry-story-problems'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
@@ -237,7 +238,9 @@ const t = (
   instruction: string,
   visual: ExerciseType['visual'],
   extra: Partial<ExerciseType> = {},
-): ExerciseType => ({ id, topic, label, description, instruction, visual, ...extra })
+): ExerciseType => ({ id, topic, label, description, instruction, visual, ...extra,
+  ...(topic === 'perimetres' && { preferredColumns: 1 }),
+})
 
 const theoryType = (id: string, topic: string, title: string) =>
   t(id, topic, title, '', '', 'texte', {
@@ -295,6 +298,14 @@ const retiredRootExercises = new Set([ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED])
 const archivedMeasurementWorkshopIds = new Set([geometryPractice.piles, 'mesures-perimetres-segments'])
 
 const archivedMathPractices = [
+  t('conversions-lire-doseur', 'conversions', 'Lire un verre doseur et convertir', 'Lire une contenance en millilitres et l’exprimer en litres.', 'Lisez le niveau du liquide, puis convertissez la quantité en litres.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
+  t('mesures-etalon', 'conversions', 'Comparer avec un étalon', 'Reporter un étalon de longueur et comparer les mesures obtenues.', 'Reportez le modèle le long des bandes A et B, par exemple avec une bande de papier.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
+  t('conversions-lire-balance', 'conversions', 'Lire une balance et convertir', 'Lire une masse en kilogrammes et l’exprimer en grammes.', 'Lisez la masse sur le cadran, puis convertissez-la en grammes.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
+  t('mesures-lire-instrument', 'conversions', 'Lire un instrument gradué', 'Lire une balance, un verre doseur ou un minuteur.', 'Lisez la mesure. Écrivez le nombre et son unité.', 'geo', { preferredColumns: 2, preferredCount: 3, maxCount: 4, supportsNumberRange: false }),
+  t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
+  t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t(LENGTH_PRACTICE, 'conversions', 'Additionner des cm et des mm', 'Convertir en millimètres puis additionner deux longueurs.', 'Calculez chaque longueur totale en mm.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t('conversions-lire-regle', 'conversions', 'Lire une longueur et la convertir', 'Lire un segment sur une règle dessinée en cm, puis changer d’unité.', 'Soustrayez les deux lectures. Convertissez la longueur dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 4, supportsNumberRange: false }),
   t('perimetres-carre', 'perimetres', 'Carré', 'Périmètre d’un carré.', 'Calculez le périmètre.', 'geo', { figure: 'square', preferredColumns: 2 }),
   t('perimetres-rectangle', 'perimetres', 'Rectangle', 'Périmètre d’un rectangle.', 'Calculez le périmètre.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
   t('perimetres-triangle', 'perimetres', 'Triangle', 'Périmètre d’un triangle (tous types).', 'Calculez le périmètre.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
@@ -1062,26 +1073,18 @@ export const exerciseTypes: ExerciseType[] = [
   t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les graduations', 'Lisez la longueur en mm, cm ou dm sur une règle de 10, 20 ou 30 cm.', 'Écrivez la longueur de chaque segment dans l’unité indiquée.', 'geo', {
     preferredColumns: 1, preferredCount: RULER_QUESTIONS_PER_SHEET, maxCount: RULER_QUESTIONS_PER_SHEET, supportsNumberRange: false,
   }),
-  t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
-  t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t(LENGTH_PRACTICE, 'conversions', 'Additionner des cm et des mm', 'Convertir en millimètres puis additionner deux longueurs.', 'Calculez chaque longueur totale en mm.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('conversions-longueur', 'conversions', 'Longueurs', 'km, hm, dam, m, dm, cm, mm.', 'Convertissez.', 'ligne', { preferredColumns: 2 }),
-  t('mesures-lire-instrument', 'conversions', 'Lire un instrument gradué', 'Lire une balance, un verre doseur ou un minuteur.', 'Lisez la mesure. Écrivez le nombre et son unité.', 'geo', { preferredColumns: 2, preferredCount: 3, maxCount: 4, supportsNumberRange: false }),
   t('mesures-comparer-grandeurs', 'conversions', 'Comparer des mesures', 'Comparer des masses, des capacités ou des durées exprimées dans deux unités.', 'Comparez les mesures avec <, = ou >.', 'ligne', { preferredColumns: 2, preferredCount: 9, maxCount: 12, supportsNumberRange: false }),
-  t('mesures-etalon', 'conversions', 'Comparer avec un étalon', 'Reporter un étalon de longueur et comparer les mesures obtenues.', 'Reportez le modèle le long des bandes A et B, par exemple avec une bande de papier.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('conversions-aire', 'conversions', 'Aires', 'km², hm², dam², m², dm², cm², mm².', 'Convertissez.', 'ligne', { preferredColumns: 2 }),
   t('conversions-volume', 'conversions', 'Volumes', 'km³, hm³, dam³, m³, dm³, cm³, mm³.', 'Convertissez.', 'ligne', { preferredColumns: 2 }),
   t('conversions-capacite', 'conversions', 'Capacités', 'L, dL, cL, mL.', 'Convertissez.', 'ligne', { preferredColumns: 2 }),
-  t('conversions-masse', 'conversions', 'Masses', 'kg, g, mg.', 'Convertissez.', 'ligne', { preferredColumns: 2 }),
+  t('conversions-masse', 'conversions', 'Masses', 't, kg, g, mg.', 'Convertissez.', 'ligne', { preferredColumns: 2 }),
   t('conversions-temps', 'conversions', 'Temps', 'h, min, s.', 'Convertissez.', 'ligne', { preferredColumns: 2 }),
   t('conversions-tableau-longueur', 'conversions', 'Tableau des longueurs', 'Placer les chiffres du kilomètre au millimètre.', 'Placez les chiffres dans le tableau, puis écrivez la mesure dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 5, supportsNumberRange: false }),
   t('conversions-tableau-masse', 'conversions', 'Tableau des masses', 'Convertir entre tonnes, kilogrammes, grammes et milligrammes.', 'Placez les chiffres dans le tableau, puis écrivez la mesure dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 5, supportsNumberRange: false }),
   t('conversions-tableau-capacite', 'conversions', 'Tableau des capacités', 'Convertir du kilolitre au millilitre.', 'Placez les chiffres dans le tableau, puis écrivez la mesure dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 5, supportsNumberRange: false }),
   t('conversions-tableau-aire', 'conversions', 'Tableau des aires', 'Utiliser deux cases par unité d’aire.', 'Placez les chiffres dans le tableau, puis écrivez l’aire dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 5, supportsNumberRange: false }),
   t('conversions-tableau-volume', 'conversions', 'Tableau des volumes', 'Utiliser trois cases par unité de volume.', 'Placez les chiffres dans le tableau, puis écrivez le volume dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 5, supportsNumberRange: false }),
-  t('conversions-lire-regle', 'conversions', 'Lire une longueur et la convertir', 'Lire un segment sur une règle dessinée en cm, puis changer d’unité.', 'Soustrayez les deux lectures. Convertissez la longueur dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 4, supportsNumberRange: false }),
-  t('conversions-lire-balance', 'conversions', 'Lire une balance et convertir', 'Lire une masse en kilogrammes et l’exprimer en grammes.', 'Lisez la masse sur le cadran, puis convertissez-la en grammes.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
-  t('conversions-lire-doseur', 'conversions', 'Lire un verre doseur et convertir', 'Lire une contenance en millilitres et l’exprimer en litres.', 'Lisez le niveau du liquide, puis convertissez la quantité en litres.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('conversions-carres-quadrilles', 'conversions', 'Convertir l’aire d’un rectangle', 'Utiliser les côtés indiqués pour calculer une aire dans une unité plus petite.', 'Convertissez les deux longueurs, puis calculez l’aire dans l’unité demandée.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('conversions-cubes', 'conversions', 'Convertir le volume d’un pavé droit', 'Calculer un volume à partir de trois dimensions.', 'Convertissez les trois longueurs, puis calculez le volume dans l’unité demandée.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('conversions-volume-capacite', 'conversions', 'Passer des unités cubes aux litres', 'Relier des volumes exprimés en m³, dm³ ou cm³ aux mesures de capacité.', 'Utilisez les équivalences entre volumes et capacités pour convertir chaque quantité.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
@@ -1101,7 +1104,7 @@ export const exerciseTypes: ExerciseType[] = [
     'perimetres',
     'Figures composées',
     'Périmètre de figures assemblées (polygones, encoches, arcs). Traits égaux et côtés à déduire.',
-    'Calculez le périmètre. Les petits traits marquent des longueurs égales. Prenez π = 3,14 si besoin.',
+    'Calculez le périmètre de chaque figure. Pour les contours à pas, les petits traits séparent les pas. Sur les autres figures, les mêmes marques indiquent des longueurs égales. Prenez π = 3,14 si besoin.',
     'geo',
     { preferredColumns: 2 },
   ),
@@ -1127,6 +1130,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('aires-composees-quadrillage', 'aires', 'Aire d’une figure composée', 'Trouver une aire en découpant ou en complétant une figure.', 'Écrivez le calcul de l’aire de chaque figure.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('aires-perimetres-comparer', 'aires', 'Comparer les aires et les périmètres', 'Comparer des figures de même aire ou de même périmètre.', 'Comparez l’aire et le périmètre des figures.', 'geo', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
 
+  ...geometryStoryTypes,
   t('volumes-cube', 'volumes', 'Cube', 'Volume d’un cube.', 'Calculez le volume.', 'geo', { figure: 'cube', preferredColumns: 2 }),
   t('volumes-pave', 'volumes', 'Pavé droit', 'Volume L × l × h.', 'Calculez le volume.', 'geo', { figure: 'cuboid', preferredColumns: 2 }),
   t('volumes-quadrilatere', 'volumes', 'Cube ou pavé droit', 'Calculer le volume d’un cube ou d’un pavé droit.', 'Calculez le volume.', 'geo', { preferredColumns: 2 }),

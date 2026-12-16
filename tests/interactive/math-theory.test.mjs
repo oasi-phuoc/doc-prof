@@ -439,7 +439,30 @@ try {
     assert.equal(topics.at(-1).label, 'Pythagore')
     assert(!topics.some(({ label }) => label === 'Heures et durées'))
     assert.equal(new Set(isometryFigures.map(({ id }) => id)).size, isometryFigures.length)
-    assert.equal(isometryFigures.length, 40)
+    assert.equal(isometryFigures.length, 200)
+    assert.equal(new Set(isometryFigures.map(model => model.label)).size, isometryFigures.length)
+    assert.equal(new Set(isometryFigures.map(model => JSON.stringify(model.paths))).size, isometryFigures.length)
+    // Les numéros des planches suivent l'ordre du sélecteur de figures.
+    assert.deepEqual([100, 101, 121, 141, 161, 181, 200].map(n => isometryFigures[n - 1].label), [
+      'Tente de camping', 'Tête de lion', 'Camion de pompiers', 'Télévision à antennes',
+      'Fraise', 'Couronne', 'Chapiteau de cirque',
+    ])
+    for (const { id, paths } of isometryFigures) {
+      for (const { points, radius } of paths) {
+        if (radius != null) {
+          assert(radius > 0 && points.length === 1, id)
+        } else {
+          assert(points.length >= 2, id)
+        }
+        assert(points.every(point => point.every(Number.isInteger)), id)
+      }
+    }
+    const mushrooms = isometryFigures.find(model => model.id === 'champignons-a-damier')
+    const cap = mushrooms.paths.find(({ points }) => points.some(([x, y]) => x === 10 && y === 4))
+    assert.deepEqual(cap.points[0], cap.points.at(-1))
+    assert(cap.points.some(([x, y]) => x === 3 && y === 4))
+    const robot = isometryFigures.find(model => model.id === 'robot-en-cases-grises')
+    assert.deepEqual(robot.paths.flatMap(({ fill }) => fill == null ? [] : [fill]), [0, 0])
     assert(!isometryFigures.some(({ id }) => /^(frise-|polygone-|hexagone-|quadrilatere-|silhouette-crenelee)/.test(id)))
     assert(isometryDrawing({ operation: 'copy', modelId: 'frise-de-triangles', variant: 'grille' }))
     for (const modelId of ['triangle-rectangle', 'fleche-en-zigzag', 'fleche-concave', 'navette-a-ailette',
@@ -468,8 +491,8 @@ try {
         assert.deepEqual(worksheet.map(({ items }) => items.length), [1, 1])
         const operation = items[0].isometry.operation
         const models = isometryModelsFor(operation)
+        assert.equal(models.length, isometryFigures.length)
         if (operation === 'copy') {
-          assert.equal(models.length, 39)
           assert(items.every(({ isometry }) => models.some(({ id }) => id === isometry.modelId)))
           for (const id of ['tete-de-chat-geometrique', 'bateau-a-quatre-hublots', 'papillon-a-points-sur-les-ailes',
             'deux-tours-a-losanges', 'petite-voiture', 'vaisseau-a-hublot-octogonal', 'cerises',
@@ -491,9 +514,11 @@ try {
             assert(panels.every(({ columns, rows }) => columns === 16 && rows === 16))
             for (const k of [0, 1]) {
               for (const paths of paired ? [original, solution] : [[...original, ...solution]]) {
-                const values = paths.flatMap(path => path.points.map(point => point[k]))
+                const values = paths.flatMap(({ points, radius = 0 }) =>
+                  points.flatMap(point => [point[k] - radius, point[k] + radius]))
                 const origin = paths === solution && k === 1 ? panels[1].y : 0
-                assert(Math.abs((Math.min(...values) + Math.max(...values)) / 2 - origin - 8) <= .251,
+                // Odd-sized figures need a one-cell difference between opposite margins.
+                assert(Math.abs((Math.min(...values) + Math.max(...values)) / 2 - origin - 8) <= .500001,
                   `${operation} ${modelId} centering ${k}`)
               }
             }
@@ -505,8 +530,18 @@ try {
             }
             const ratio = practice.operation === 'enlarge' ? 2 : practice.operation === 'reduce' ? .5 : 1
             assert.equal(Boolean(starter), variant === 'amorce')
+            if (center) assert(center.every(n => Number.isInteger(2 * n)), modelId)
             for (const [paths, panel] of [[original, panels[0]], [solution, panels.at(-1)]]) {
+              for (const { points, radius = 0 } of paths) {
+                if (!radius) continue
+                const [[x, y]] = points
+                assert(x - panel.x >= radius - 1e-6 && x - panel.x <= panel.columns - radius + 1e-6, modelId)
+                assert(y - panel.y >= radius - 1e-6 && y - panel.y <= panel.rows - radius + 1e-6, modelId)
+              }
               const vertices = paths.flatMap(({ points, holes = [] }) => [...points, ...holes.flat()])
+              const fullSize = operation === 'copy' || (operation === 'enlarge' && paths === solution)
+                || (operation === 'reduce' && paths === original)
+              const divisions = fullSize ? 1 : 2
               const points = [[0, 0], [panel.columns, 0], [panel.columns, panel.rows], [0, panel.rows]]
                 .map(point => projectGridPoint(panel, point))
               assert.deepEqual(panel.basis, [[1, 0], [0, 1]])
@@ -517,6 +552,10 @@ try {
                 const b = y - points[0][1]
                 const column = (a * v[1] - b * v[0]) / det
                 const row = (b * u[0] - a * u[1]) / det
+                for (const value of [column, row]) {
+                  assert(Math.abs(value * divisions - Math.round(value * divisions)) < 1e-6,
+                    `${operation} ${modelId} off grid: ${column}, ${row}`)
+                }
                 assert(column >= -1e-6 && column <= panel.columns + 1e-6, `${exerciseType}/${variant}/${modelId} column ${column}`)
                 assert(row >= -1e-6 && row <= panel.rows + 1e-6, `${exerciseType}/${variant}/${modelId} row ${row}`)
               }
@@ -524,7 +563,8 @@ try {
             // Compare every vertex, including small details in the original drawings.
             const start = original[0].points[0]
             const finish = solution[0].points[0]
-            for (const [index, { points }] of original.entries()) {
+            for (const [index, { points, radius }] of original.entries()) {
+              if (radius) assert.equal(solution[index].radius, radius * ratio)
               for (const [i, [x, y]] of points.entries()) {
                 const [a, b] = solution[index].points[i]
                 let expected

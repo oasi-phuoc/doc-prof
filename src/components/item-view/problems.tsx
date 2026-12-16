@@ -26,6 +26,8 @@ import { problemAid } from '@/math/problem-help'
 import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
+import { GeometryStoryPlan } from './geometry-story-plan'
+import { AREA_STORIES, geometryStoryNumberSource } from '@/math/geometry-story-problems'
 import { GroupedProblemActionSequence, GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
 import { problemActionSequence } from '@/math/problem-action-sequences'
 import { problemReadingText } from '@/math/problem-statement'
@@ -939,14 +941,18 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
   )
 }
 
-export function ConvertRow({ item, mode }: { item: MathItem; mode: PreviewMode }) {
+export function ConvertRow({ item, mode, aligned = false }: { item: MathItem; mode: PreviewMode; aligned?: boolean }) {
   const show = mode === 'answers'
   const convert = item.convert!
   const answer = item.answer.replace(new RegExp(`\\s*${convert.to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '')
   return (
-    <div className="convert-row" aria-label="Conversion">
-      <span className="convert-value">{convert.value}</span>
-      <span className="convert-unit">{convert.from}</span>
+    <div className={`convert-row${aligned ? ' is-aligned' : ''}`} aria-label="Conversion">
+      {aligned
+        ? <span className="convert-given">{convert.value}{'\u00a0'}{convert.from}</span>
+        : <>
+          <span className="convert-value">{convert.value}</span>
+          <span className="convert-unit">{convert.from}</span>
+        </>}
       <span className="convert-eq">=</span>
       <span className={`answer-line-field ${show ? 'filled' : ''}`}>{show ? answer : '\u00a0'}</span>
       <span className="convert-unit">{convert.to}</span>
@@ -1179,23 +1185,28 @@ export function ProblemResponseFields({ item, show, draftGrid = true, overlay = 
   draftGrid?: boolean
   overlay?: boolean
 }) {
-  const calculation = show && item.calcAnswer ? <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong> : null
   return <>
-      <div className="problem-field">
-        <span className="field-label">Calcul</span>
-        <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
-          {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
-        </div>
-      </div>
-      <div className="problem-response-line">
-        <span className="response-label">{item.shortProblem ? 'Réponse' : 'Phrase réponse :'}</span>
-        {show ? (
-          <strong className="filled-answer response-value">{item.responseAnswer ?? item.answer}</strong>
-        ) : (
-          <span className="answer-line-field">{'\u00a0'}</span>
-        )}
-      </div>
+    <ProblemCalculationField draftGrid={draftGrid} overlay={overlay} solution={show ? item.calcAnswer : undefined} />
+    <ProblemReplyField short={Boolean(item.shortProblem)} solution={show ? item.responseAnswer ?? item.answer : undefined} />
   </>
+}
+
+function ProblemCalculationField({ draftGrid, overlay, solution }: { draftGrid: boolean; overlay: boolean; solution?: string }) {
+  const calculation = solution ? <strong className="filled-answer draft-pad-answer">{solution}</strong> : null
+  return <div className="problem-field">
+    <span className="field-label">Calcul</span>
+    <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
+      {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
+    </div>
+  </div>
+}
+
+function ProblemReplyField({ short, solution }: { short: boolean; solution?: string }) {
+  return <div className="problem-response-line">
+    <span className="response-label">{short ? 'Réponse' : 'Phrase réponse :'}</span>
+    {solution !== undefined ? <strong className="filled-answer response-value">{solution}</strong>
+      : <span className="answer-line-field">{'\u00a0'}</span>}
+  </div>
 }
 
 export function ProblemBlock({
@@ -1216,6 +1227,39 @@ export function ProblemBlock({
   textLevel?: import('@/math/types').ProblemTextLevel
 }) {
   const show = mode === 'answers'
+  const paragraph = textLevel === 'a2'
+  if (item.geometryStory) {
+    const story = item.geometryStory
+    const area = story.source.type === AREA_STORIES
+    const hasDimensions = area ? story.plan.dimensions : story.plan.measurements
+    const savedNumbers = showHelp && !hasDimensions && geometryStoryNumberSource(item)
+    const illustratedStory = savedNumbers ? savedNumbers.build(savedNumbers.values)?.geometryStory ?? story : story
+    const multiple = story.parts.length > 1
+    return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined}
+      data-area-story={area || undefined} data-story-perimeter={!area || undefined}>
+      <div className="geometry-story-intro" data-with-plan={showHelp || undefined}>
+        <p className="problem-prompt" data-problem-presentation={textLevel}>
+          {paragraph ? <GroupedProblemPrompt text={story.a2} paragraph /> : story.falc.map((line, index) => (
+            <Fragment key={index}>{index > 0 && <br />}{renderMathInstruction(line)}</Fragment>
+          ))}
+        </p>
+        {showHelp && <GeometryStoryPlan story={illustratedStory} mode={mode} />}
+      </div>
+      <div className="geometry-story-work">
+        {multiple && <ProblemCalculationField draftGrid={draftGrid} overlay
+          solution={show ? story.parts.map((part, i) => `${i + 1}. ${part.calcAnswer}`).join('\n') : undefined} />}
+        <div className="geometry-story-parts">
+          {story.parts.map((part, index) => <section className="geometry-story-part" key={index}>
+            <p className="problem-prompt"><strong className="problem-question">
+              {multiple && `${index + 1}. `}{renderMathInstruction(part.question)}
+            </strong></p>
+            {multiple ? <ProblemReplyField short solution={show ? part.responseAnswer : undefined} />
+              : <ProblemResponseFields item={part} show={show} draftGrid={draftGrid} overlay />}
+          </section>)}
+        </div>
+      </div>
+    </div>
+  }
   if (item.complexProblem) {
     const { title, image, cards, question, crateLabels } = item.complexProblem
     return <div className="problem-block complex-problem" data-math-problem>
@@ -1223,7 +1267,9 @@ export function ProblemBlock({
         <img src={image} alt="" />
         <div>
           <b>{title}</b>
-          <p className="problem-prompt">{renderActivityPrompt(item.prompt)}</p>
+          <p className="problem-prompt" data-problem-presentation={textLevel}>
+            <GroupedProblemPrompt text={item.prompt ?? ''} paragraph={paragraph} />
+          </p>
         </div>
       </div>
       <div className={crateLabels ? 'mental-crates' : 'complex-problem-data'}>
@@ -1249,21 +1295,17 @@ export function ProblemBlock({
   const statement = prompt.slice(0, questionOffset).trimEnd()
   const question = prompt.slice(questionOffset)
   const sequence = grouped && showHelp ? problemActionSequence(item) : undefined
-  const paragraph = !showHelp && textLevel === 'a2'
-  const reading = grouped && !sequence ? problemReadingText(item, paragraph ? 'a2' : 'a1') : undefined
+  const reading = (grouped && (paragraph || !sequence) || paragraph && item.shortProblem) ? problemReadingText(item, textLevel) : undefined
   return (
     <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
       data-math-problem={mathInstructions || undefined}>
       {grouped && showHelp && !sequence && <GroupedProblemIllustrations item={item} />}
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        {sequence ? <GroupedProblemActionSequence sequence={sequence} /> : <p className="problem-prompt"
-          data-problem-presentation={grouped ? (showHelp ? 'images' : textLevel) : undefined}>
+        {sequence ? <GroupedProblemActionSequence sequence={sequence} normalReading={paragraph ? reading : undefined} /> : <p className="problem-prompt"
+          data-problem-presentation={grouped || paragraph ? textLevel : undefined}>
           {reading ? <GroupedProblemPrompt {...reading} paragraph={paragraph} illustrated={showHelp} />
-            : mathInstructions ? <>
-              {statement && renderMathInstruction(statement)}
-              {statement && question && <br />}
-              {question && <strong className="problem-question">{renderMathInstruction(question)}</strong>}
-            </> : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
+            : mathInstructions ? <GroupedProblemPrompt text={statement} question={question} paragraph={paragraph} />
+              : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
         </p>}
       </LogistiqueIllustratedPrompt>
       {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}

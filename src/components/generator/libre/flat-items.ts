@@ -12,6 +12,7 @@ import { FRACTION_PRIORITIES, redrawFractionPriority } from '@/math/fraction-pri
 import { hasNumericWorksheetBank, worksheetItemNumbers } from '@/math/worksheet-renewal'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
 import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } from '@/math/grouped-problems'
+import { isGeometryStoryProblem } from '@/math/geometry-story-problems'
 import { BLOCK_SEED_STEP, createRng, PAGE_SEED_STEP } from '@/math/rng'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
@@ -218,7 +219,8 @@ export function rerollFlatActivity(
   const guided = isGuidedColumnType(block.exerciseType)
   const mixedOperations = ['tpm-operations', 'tpm-quatre-ops'].includes(block.exerciseType)
   const mixedProblems = block.exerciseType === ALL_OPERATIONS_PROBLEMS && !block.problemSelection
-  const problemTemplates = isGroupedProblem(block.exerciseType) ? new Set(items.map(({ problemTemplateId }) => problemTemplateId)) : undefined
+  const problemTemplates = isGroupedProblem(block.exerciseType) || isGeometryStoryProblem(block.exerciseType)
+    ? new Set(items.map(({ problemTemplateId }) => problemTemplateId)) : undefined
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const variesNumbers = page.domain === 'algèbre' && hasNumericWorksheetBank(block.exerciseType) && !block.numberLibre

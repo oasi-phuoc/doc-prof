@@ -1,4 +1,5 @@
 import { illustratedProblemNumberSource } from './illustrated-problems'
+import { geometryStoryNumberSource } from './geometry-story-problems'
 import { fixedProblemModel } from './falc-problems'
 import { validProblemNumber, type ProblemNumber } from './fixed-problem-values'
 import { menuProblemFromOrder } from './foundations-practice'
@@ -47,6 +48,7 @@ function menuNumbers(item: MathItem): ProblemNumbers | undefined {
 }
 
 export function problemNumberSource(item: MathItem): ProblemNumbers | undefined {
+  if (item.geometryStory) return geometryStoryNumberSource(item)
   const illustrated = illustratedProblemNumberSource(item)
   if (illustrated) return illustrated
   const fixed = fixedProblemModel(item)

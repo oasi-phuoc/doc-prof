@@ -46,6 +46,8 @@ import { logistiquePqInterviewDocuments, logistiquePqInterviewSubject, logistiqu
 import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
+import { problemTextLevelFor } from './problem-statement'
+import { geometryStoryItems, isGeometryStoryProblem, reviseSavedGeometryStory } from './geometry-story-problems'
 import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
 import { groupedProblemItems, isGroupedProblem, problemFamilyMinimumCount } from './grouped-problems'
 import { reviseSavedProblemWording } from './problem-number-source'
@@ -60,7 +62,7 @@ import { angleCardLayout, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPT
   isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
 import { TOWN_MAP, isTownMapReliefQuestion, townMapItem, townMapPresentationFor } from './town-map'
 import { ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, CHOOSE_SOLID, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, expandSolidPlanGrid, SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
-import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
+import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_MISSING } from './mesures'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
@@ -234,6 +236,10 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const values = math ? worksheetValueRange(config, false) : undefined
   const range = values ?? numberRangeFrom(config)
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
+  if (isGeometryStoryProblem(config.exerciseType)) return {
+    title: fallbackTitle, instruction: type?.instruction ?? '',
+    items: geometryStoryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.problemSelection),
+  }
   if (config.exerciseType === COMPLEX_PROBLEMS) return {
     title: fallbackTitle, instruction: type?.instruction ?? '',
     items: complexProblemItems(config.count, difficulty, rng, config.problemSelection),
@@ -706,7 +712,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       ? compareLine ? type?.instruction
         : `Comparez les ${config.exerciseType === 'addition-comparer' ? 'sommes' : 'différences'}. Entourez le bon symbole.`
       : undefined
-  const perimeterMarks = (config.exerciseType === PERIMETER_FIGURES || config.exerciseType === PERIMETER_MISSING) &&
+  const perimeterMarks = config.exerciseType === PERIMETER_MISSING &&
     (config.numeracyVariant === 'polygone' || config.numeracyVariant === 'mixte')
   const defaultInstruction = exerciseTypeById[instructionType]?.instruction
   return {
@@ -1172,6 +1178,7 @@ export function buildPage(
         originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points) }
       }
       if (libre && isGroupedProblem(block.exerciseType)) originalItem = reviseSavedProblemWording(originalItem)
+      if (libre && isGeometryStoryProblem(block.exerciseType)) originalItem = reviseSavedGeometryStory(originalItem)
       if (libre && block.exerciseType.startsWith('relatifs-')) originalItem = normalizeSavedRelativeItem(originalItem, block.exerciseType)
       if (block.exerciseType === SPLIT_PRODUCTS && originalItem.measurementWorkshop && !originalItem.measurementWorkshop.splitProducts) {
         const size = splitProductSize(originalItem.measurementWorkshop)
@@ -1481,6 +1488,7 @@ export function buildPage(
       answerLineWidthPx: block.answerLineWidthPx,
       answerLineAutoWidth: block.answerLineAutoWidth,
       questionPaddingPx: block.questionPaddingPx,
+      perimeterOutlineColor: block.perimeterOutlineColor,
       solidViewDoublePerspective: block.solidViewDoublePerspective,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
@@ -1507,7 +1515,8 @@ export function buildPage(
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
-      problemTextLevel: isGroupedProblem(block.exerciseType) ? block.problemTextLevel : undefined,
+      problemTextLevel: page.domain === 'algèbre' || isGroupedProblem(block.exerciseType) || isGeometryStoryProblem(block.exerciseType)
+        ? problemTextLevelFor(page.domain, block.exerciseType, block.problemTextLevel) : undefined,
       additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(activitySeed) : undefined,
@@ -1616,7 +1625,7 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 }
 
 export function worksheetActivityCanContinue(type: string): boolean {
-  return isWorksheetPractice(type) || isMeasurementWorkshop(type) || isReadingChartExercise(type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
+  return isGeometryStoryProblem(type) || isWorksheetPractice(type) || isMeasurementWorkshop(type) || isReadingChartExercise(type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
     isGeometryWorkshop(type) || isIsometryExercise(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
     [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, geometryPractice.coordinates, reperageExercises.quadrants, SIDE_VIEW, TOP_VIEW, CAMERA_VIEWS, CHOOSE_SOLID, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS,
@@ -1631,6 +1640,8 @@ function activityNumberSpan(type: string, items: readonly MathItem[]) {
 
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
+  // La variante aléatoire peut mélanger les énoncés courts et les situations à trois questions.
+  if (isGeometryStoryProblem(type)) return 1
   if (isIsometryExercise(type)) return 1
   if (type === DRAW_SOLID_VIEWS || type === LABEL_SOLID_VIEWS || type === CHOOSE_SOLID || type === CAMERA_VIEWS) return 2
   if (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) return 1
@@ -1804,7 +1815,8 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
       const appendOrdinary = (blocks: WorksheetBlock[]) => {
         if (mathPagination) appendMathExercisePages(blocks, {
-          a5, hideChrome: Boolean(logisticsLayout?.hideChrome), fontScale: logisticsLayout?.fontScale ?? 1, maxItems: mathMaxItems,
+          a5, algebra: page.domain === 'algèbre', hideChrome: Boolean(logisticsLayout?.hideChrome),
+          fontScale: logisticsLayout?.fontScale ?? 1, maxItems: mathMaxItems,
           metrics: logisticsLayout?.algebraMetricsByConfig?.[index],
         }, () => index > 0 || continuation, slices => append(slices, page.domain === 'algèbre'))
         else append(blocks)

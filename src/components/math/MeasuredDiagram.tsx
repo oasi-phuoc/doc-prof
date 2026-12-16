@@ -24,13 +24,13 @@ export function MeasuredDiagram({ children, viewBox, className = 'geometry-figur
   }
   const drawing = extract(children)
   if (!measures.length) return <RasterDiagram className={className} viewBox={viewBox} role="img" aria-label={label}>{drawing}</RasterDiagram>
-  const [, , width, height] = viewBox.split(/\s+/).map(Number)
+  const [x, y, width, height] = viewBox.split(/\s+/).map(Number)
   const side = (m: MeasureProps) => m.y < 45 ? 'top' : m.y >= 145 ? 'bottom' : m.x < 130 ? 'left' : 'right'
   return (
     <div className={`${className} measured-diagram${overlay ? ' has-positioned-measures' : ''}`}>
       {overlay ? <div className="positioned-measures-plot" style={{aspectRatio:`${width} / ${height}`}}>
         <RasterDiagram className="measured-diagram-shape" viewBox={viewBox} role="img" aria-label={label}>{drawing}</RasterDiagram>
-        {measures.map((m, i) => <span key={i} className="dim-label geometry-measure-label" style={{ left: `${m.x / width * 100}%`, top: `${m.y / height * 100}%`, transform: `translate(${m.anchor === 'start' ? '0' : m.anchor === 'end' ? '-100%' : '-50%'}, -50%)` }}>{m.children}</span>)}
+        {measures.map((m, i) => <span key={i} className="dim-label geometry-measure-label" style={{ left: `${(m.x - x) / width * 100}%`, top: `${(m.y - y) / height * 100}%`, transform: `translate(${m.anchor === 'start' ? '0' : m.anchor === 'end' ? '-100%' : '-50%'}, -50%)` }}>{m.children}</span>)}
       </div> : <>
         <RasterDiagram crop className="measured-diagram-shape" viewBox={viewBox} role="img" aria-label={label}>{drawing}</RasterDiagram>
         {(['top', 'left', 'right', 'bottom'] as const).map(s => <div key={s} className={`geometry-measures is-${s}`}>{measures.filter(m => side(m) === s).map((m, i) => <span key={i} className="dim-label geometry-measure-label">{m.children}</span>)}</div>)}

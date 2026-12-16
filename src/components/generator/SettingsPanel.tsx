@@ -1,3 +1,6 @@
+import { exerciseTypeById } from '@/math/catalog'
+import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
+import type { PerimeterOutlineColor } from '@/math/types'
 import { MathValuesSettings, type ApplyMathValues } from './FreeNumberControls'
 import { worksheetValueKind } from '@/math/worksheet-values'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
@@ -574,6 +577,19 @@ function ActivitySpecialOptions({ settings: p, showInstructionColors }: { settin
       rememberSpacingSection(spacingPreferenceKey, next)
     }}>
       <summary>Options spéciales</summary>
+      {exerciseTypeById[activeBlock.exerciseType]?.topic === 'perimetres' && !activeBlock.exerciseType.startsWith(MATH_THEORY_PREFIX) &&
+        <label className="libre-field is-line">
+          <span>Couleur des contours</span>
+          <select className="libre-line-input" value={activeBlock.perimeterOutlineColor ?? ''}
+            onChange={event => updatePage({ perimeterOutlineColor: (event.currentTarget.value || undefined) as PerimeterOutlineColor | undefined })}>
+            <option value="">Par défaut</option>
+            <option value="black">Noir</option>
+            <option value="blue">Bleu</option>
+            <option value="green">Vert</option>
+            <option value="purple">Violet</option>
+            <option value="varied">Couleurs variées</option>
+          </select>
+        </label>}
       {showInstructionColors && <label className="activity-option-check">
         <input type="checkbox" checked={!activeBlock.plainInstructionColors}
           onChange={event => updatePage({ plainInstructionColors: !event.currentTarget.checked })} />
