@@ -4,7 +4,7 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, buildUnitStrip, COMPARE_ANGLES, isMeasurementWorkshop, MEASURE_UNIT_STRIP, measurementWorkshopItems, restoreAngleComparison,
-  BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
+  BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, buildHiddenSides, HIDDEN_PERIMETERS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, quadrantCoordinateItem, quadrantRecognitionItem, QUADRANT_INSTRUCTION,
   QUADRANT_RECOGNITION_INSTRUCTION, restoreQuadrantBoard, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildMeasuredSegments, MEASURE_SEGMENTS, MEASURED_SEGMENT_DRAWING_HEIGHT, measuredSegmentLengths, measuredSegmentWidth,
@@ -59,6 +59,7 @@ import { angleCardLayout, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPT
   isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
 import { TOWN_MAP, isTownMapReliefQuestion, townMapItem, townMapPresentationFor } from './town-map'
 import { ASSEMBLE_SOLID_PLAN, COMPLETE_SOLID_PLAN, expandSolidPlanGrid, SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
+import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
@@ -611,7 +612,8 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant,
     config.geometryWorkshopFigureCount, searchCounts)
   if (workshop) return { title: fallbackTitle, ...workshop }
-  const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty, config.worksheetPaper === 'a5', config.geometryWorkshopFigureCount)
+  const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty,
+    config.worksheetPaper === 'a5', config.geometryWorkshopFigureCount, range)
   if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
   if (isShapeAnswerExercise(config.exerciseType)) return { title: fallbackTitle,
     instruction: shapeAnswerInstruction(config.exerciseType, config.shapeAnswerFormat),
@@ -681,6 +683,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
   const instructionType = config.exerciseType === SIDE_VIEW && config.numeracyVariant === 'dessus' ? TOP_VIEW
     : config.exerciseType === COMPLETE_SOLID_PLAN && config.numeracyVariant === 'dessiner' ? ASSEMBLE_SOLID_PLAN
+      : config.exerciseType === PERIMETER_CIRCLE && config.numeracyVariant === 'rayon' ? PERIMETER_CIRCLE_RADIUS
       : config.exerciseType
   const compareOperations = comparisonOperations(config.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(config.exerciseType)
@@ -702,9 +705,13 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       ? compareLine ? type?.instruction
         : `Comparez les ${config.exerciseType === 'addition-comparer' ? 'sommes' : 'différences'}. Entourez le bon symbole.`
       : undefined
+  const perimeterMarks = (config.exerciseType === PERIMETER_FIGURES || config.exerciseType === PERIMETER_MISSING) &&
+    (config.numeracyVariant === 'polygone' || config.numeracyVariant === 'mixte')
+  const defaultInstruction = exerciseTypeById[instructionType]?.instruction
   return {
     title: fallbackTitle,
-    instruction: arithmeticInstruction ?? (config.exerciseType === SUM_BUBBLES
+    instruction: perimeterMarks ? `${defaultInstruction}\nLes côtés qui portent les mêmes marques ont la même longueur.`
+      : arithmeticInstruction ?? (config.exerciseType === SUM_BUBBLES
       ? `Colorie toutes les bulles qui font ${bubbleTarget(config.bubbleTarget)}.`
       : isMentalArithmetic(config.exerciseType)
         ? mentalArithmeticSettings(config.exerciseType, config.additionMentalVariant).instruction
@@ -719,7 +726,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
         : config.exerciseType === SHAPE_REASONS
           ? `Cherche les propriétés d’un ${TARGET_SHAPES[config.targetShape ?? 'square']}. Pour chaque figure, écris une propriété qui manque.`
           : plainDecomposition ? 'Décompose chaque nombre.\nExemple : 2 345 = 2 000 + 300 + 40 + 5.'
-          : cfrOrder ?? exerciseTypeById[instructionType]?.instruction ?? 'Calculez, complète ou simplifiez chaque expression.'),
+          : cfrOrder ?? defaultInstruction ?? 'Calculez, complète ou simplifiez chaque expression.'),
     items: compareLine
       ? generated.map((item) => ({ ...item, cscTask: { kind: 'compare-line' as const } }))
       : plainDecomposition ? generated.map(item => ({ ...item, cscTask: { kind: 'place-plain' as const } }))
@@ -1075,6 +1082,10 @@ export function buildPage(
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
       }
       const workshop = originalItem.measurementWorkshop
+      if (block.exerciseType === HIDDEN_PERIMETERS && workshop?.marks[3]?.kind === 'polygon' && workshop.values?.length === 4) {
+        const [square, length, width, green] = workshop.values as [number, number, number, number]
+        originalItem = { ...originalItem, measurementWorkshop: buildHiddenSides(square, length, width, green) }
+      }
       if (workshop && block.exerciseType === COMPARE_ANGLES && !workshop.angleComparison) {
         const measurementWorkshop = restoreAngleComparison(workshop)
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }

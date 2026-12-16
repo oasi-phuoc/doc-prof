@@ -1,4 +1,5 @@
 import { isReadingChartExercise } from '@/math/reading-charts'
+import { isGroupedPerimeterExercise, perimeterWorksheetItem } from '@/math/mesures'
 import { isExpressionEvaluation } from '@/math/evaluate-expressions'
 import { READ_TEMPERATURE, TEMPERATURE_VARIATION } from '@/math/relative-practice'
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
@@ -979,7 +980,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               mathStudyPage={block.mathStudyPage}
               compactMathStudy={Boolean(asHalf)}
               key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${itemKey ?? ''}-${tcfFormMode ?? ''}`}
-              item={printableItem}
+              item={isGroupedPerimeterExercise(block.exerciseType) ? perimeterWorksheetItem(printableItem) : printableItem}
               mathInstructions={mathInstruction}
               mathAnswerColor={mathInstruction ? themeColor : undefined}
               assessmentPoints={isLogistiqueDomain(domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0

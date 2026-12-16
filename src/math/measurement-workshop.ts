@@ -1,6 +1,6 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import { fmt } from './column-arith'
-import { geometryPractice, geometryPracticeDefinitions, readProtractor, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
+import { geometryPractice, geometryPracticeDefinitions, readProtractor, sharedPerimeter, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
 import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
@@ -9,7 +9,8 @@ import { drawSegments, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET, type DrawnSegmen
 import { pointsAtDistance, POINTS_ON_LINES, POINT_FIGURES_PER_SHEET, type PointsOnLines } from './points-on-lines'
 import { FLOORBOARD_INSTRUCTION, FLOORBOARD_PUZZLE, floorboardPuzzle, type FloorboardPuzzle } from './floorboard-puzzle'
 import { BROKEN_LINES, BROKEN_LINES_INSTRUCTION, drawBrokenLines, type BrokenLines } from './broken-lines'
-import { calcBound } from './difficulty'
+import { calcBound, pickInRange, type NumberRange } from './difficulty'
+import { PERIMETER_DEFAULT_RANGE } from './mesures'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import { TIME_MEASUREMENT_TOPIC } from './measurement-pictures'
 import type { Difficulty, ExerciseType, MathItem } from './types'
@@ -40,6 +41,9 @@ export type DrawingMark =
   | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; fill?: string; solution?: boolean }
   | { kind: 'circle'; at: Point; radius: number; fill?: string; solution?: boolean; outline?: boolean }
   | { kind: 'path'; at: Point; d: string; solution?: boolean }
+  | { kind: 'perimeter-cloud'; at: Point; variant: number; solution?: boolean }
+
+export const HIDDEN_PERIMETERS = 'mesures-perimetres-caches'
 
 export type MeasurementWorkshop = {
   width: number
@@ -333,25 +337,23 @@ export function buildAlignedPoints(slope: number, points: number[]): Measurement
   ] }
 }
 
-function hiddenSides(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
-  const square = pick(rng, [3, 4, 5])
-  const width = int(rng, 2, 3), length = width + 2
-  const green = length + 1
-  const unit = difficulty === 'facile' ? 1 : difficulty === 'moyen' ? 10 : 100
-  return buildHiddenSides(square * unit, length * unit, width * unit, green * unit)
+function hiddenSides(rng: Rng, variant: number, range: NumberRange): MeasurementWorkshop {
+  const [width, length] = [pickInRange(rng, range), pickInRange(rng, range)].sort((a, b) => a - b) as [number, number]
+  const square = pickInRange(rng, range)
+  const green = pickInRange(rng, { ...range, min: Math.max(range.min, length + width - range.max),
+    max: Math.min(range.max, length + width - range.min) })
+  return buildHiddenSides(square, length, width, green, variant)
 }
 
-export function buildHiddenSides(square: number, length: number, width: number, green: number): MeasurementWorkshop {
-  const redX = 70, redY = 8
-  const scale = Math.min(7, 39 / Math.max(square, length, width, green))
+export function buildHiddenSides(square: number, length: number, width: number, green: number, variant = 0): MeasurementWorkshop {
   return { values: [square, length, width, green], width: 120, height: 57, marks: [
-    polygon(rectangle(redX, redY, square * scale, square * scale), colors[1]),
-    polygon(rectangle(9, 8, length * scale, width * scale), colors[3]),
-    polygon(rectangle(28, 36, green * scale, Math.min(14, (length + width - green) * scale)), colors[2]),
-    polygon([[35, 12], [43, 8], [54, 9], [66, 5], [77, 10], [82, 18], [85, 29], [80, 39], [74, 43], [59, 44], [53, 50], [42, 45], [33, 47], [25, 41], [25, 27], [30, 19]], '#c5e5f1'),
+    polygon(rectangle(70, 8, 33, 33), colors[1]),
+    polygon(rectangle(9, 8, 49, 27), colors[3]),
+    polygon(rectangle(28, 35, 61, 15), colors[2]),
+    { kind: 'perimeter-cloud', at: [23, 5], variant },
     text(16, 5, `${format(length)} cm`), text(16, 20, `${format(width)} cm`),
-    text(redX + square * scale + 6, redY + square * scale / 2, `${format(square)} cm`),
-    text(28 + green * scale / 2, 55, `${format(green)} cm`),
+    text(111, 24, `${format(square)} cm`),
+    text(59, 55, `${format(green)} cm`),
   ], questions: [
     question('Quel est le périmètre du carré orange ?', `4 × ${format(square)} = ${format(4 * square)} cm`),
     question('Quel est le périmètre du rectangle violet ?', `2 × (${format(length)} + ${format(width)}) = ${format(2 * (length + width))} cm`),
@@ -513,7 +515,8 @@ const definitions = {
   'figures-droites-a-comparer': [SHAPE_PROPERTIES_TOPIC, 'Parallèles, perpendiculaires ou sécantes', 'Observe les paires de droites. Aide-toi de l’équerre.', lineRelationships],
   'figures-points-et-intersection': [SHAPE_PROPERTIES_TOPIC, 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],
   'figures-familles-quadrilateres': [SHAPE_PROPERTIES_TOPIC, 'Classer les quadrilatères', 'Observe les longueurs des côtés, les angles et les côtés parallèles.', classifyFigures],
-  'mesures-perimetres-caches': ['perimetres', 'Périmètres sous le nuage', 'Utilise les longueurs données pour répondre.', hiddenSides],
+  [HIDDEN_PERIMETERS]: ['perimetres', 'Périmètres sous le nuage', 'Utilisez les longueurs données pour répondre.',
+    rng => hiddenSides(rng, int(rng, 0, 2), PERIMETER_DEFAULT_RANGE)],
   'mesures-perimetres-segments': ['perimetres', 'Mesurer le périmètre à la règle', 'Mesure le contour de chaque figure.', polygonMeasures],
   'mesures-aires-decompositions': ['aires', 'Décompositions', 'Tous les angles de la figure sont droits.', cutout],
   'mesures-aires-papiers-a-trier': ['aires', 'Papiers à trier', 'Les figures sont des rectangles.', areasToSort],
@@ -538,7 +541,7 @@ export function isMeasurementWorkshop(type: string): boolean {
   return Object.hasOwn(definitions, type)
 }
 
-export function measurementWorkshopItems(type: string, count: number, rng: Rng, level: Difficulty, compact = false, figureCount?: number): MathItem[] | undefined {
+export function measurementWorkshopItems(type: string, count: number, rng: Rng, level: Difficulty, compact = false, figureCount?: number, range?: NumberRange): MathItem[] | undefined {
   if (!isMeasurementWorkshop(type)) return undefined
   const [, , , build] = definitions[type as keyof typeof definitions]
   const variants = shuffle(rng, [0, 1, 2, 3])
@@ -549,6 +552,10 @@ export function measurementWorkshopItems(type: string, count: number, rng: Rng, 
     : type === geometryPractice.units ? twoUnitMeasurements(rng, size)
     : type === MEASURE_UNIT_STRIP ? shuffle(rng, [...availableStripUnits]).slice(0, size).map((unit, index) => unitStrip(rng, index, unit))
     : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size, compact)
+    : type === HIDDEN_PERIMETERS ? Array.from({ length: size }, (_, i) => hiddenSides(rng,
+      ((variants[0] ?? 0) + i) % 3, range ?? PERIMETER_DEFAULT_RANGE))
+    : type === geometryPractice.sharedPerimeter && range ? Array.from({ length: size }, () =>
+      sharedPerimeter(pickInRange(rng, range), pickInRange(rng, range), pickInRange(rng, range)))
       : Array.from({ length: size }, (_, index) => type === 'mesures-aires-metamorphoses'
         ? metamorphosis(rng, level, variants[index % variants.length]) : build(rng, level, index, compact))
   return workshops.map(measurementWorkshop => {

@@ -5,7 +5,7 @@ import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { isQuadrantBoard } from '@/math/reperage-practice'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
-import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
+import { generateGrammarSelection, grammarCutIds, grammarEligibleCount, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
 import { useEffect, type Dispatch, type SetStateAction } from 'react'
 import {

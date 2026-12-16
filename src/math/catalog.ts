@@ -37,6 +37,7 @@ import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { TOWN_MAP } from './town-map'
 import { PARK_PERIMETER } from './park-perimeter'
+import { PERIMETER_CIRCLE, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
 import { reperageExercises, reperagePracticeTypes } from './reperage-practice'
 import { geometryPractice, QUADRANT_DEFAULT_POINTS, QUADRANT_INSTRUCTION, QUADRANT_MAX_POINTS } from './geometry-curriculum-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, LEGACY_COMPARISON_HUNDREDS_BOUNDS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
@@ -291,7 +292,33 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 
 const retiredRootExercises = new Set([ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED])
 
+const archivedMeasurementWorkshopIds = new Set([geometryPractice.piles, 'mesures-perimetres-segments'])
+
 const archivedMathPractices = [
+  t('perimetres-carre', 'perimetres', 'Carré', 'Périmètre d’un carré.', 'Calculez le périmètre.', 'geo', { figure: 'square', preferredColumns: 2 }),
+  t('perimetres-rectangle', 'perimetres', 'Rectangle', 'Périmètre d’un rectangle.', 'Calculez le périmètre.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
+  t('perimetres-triangle', 'perimetres', 'Triangle', 'Périmètre d’un triangle (tous types).', 'Calculez le périmètre.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
+  t('perimetres-parallelogramme', 'perimetres', 'Parallélogramme', 'Périmètre d’un parallélogramme.', 'Calculez le périmètre.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
+  t('perimetres-losange', 'perimetres', 'Losange', 'Périmètre d’un losange.', 'Calculez le périmètre.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
+  t('perimetres-trapeze', 'perimetres', 'Trapèze', 'Périmètre d’un trapèze.', 'Calculez le périmètre.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
+  t('perimetres-quadrilatere', 'perimetres', 'Quadrilatère', 'Périmètre des quadrilatères (sauf le cercle). Hasard ou choix des formes.', 'Calculez le périmètre.', 'geo', { preferredColumns: 2 }),
+  t('perimetres-carre-manquant', 'perimetres', 'Côté du carré', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'square', preferredColumns: 2 }),
+  t('perimetres-rectangle-manquant', 'perimetres', 'Largeur du rectangle', 'Retrouver une dimension à partir du périmètre.', 'Calculez la largeur.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
+  t('perimetres-triangle-manquant', 'perimetres', 'Côté du triangle', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
+  t('perimetres-parallelogramme-manquant', 'perimetres', 'Côté du parallélogramme', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
+  t('perimetres-losange-manquant', 'perimetres', 'Côté du losange', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
+  t('perimetres-trapeze-manquant', 'perimetres', 'Côté du trapèze', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
+  t('perimetres-quadrilatere-manquant', 'perimetres', 'Côté de quadrilatère', 'Retrouver un côté d’un quadrilatère à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { preferredColumns: 2 }),
+  t('perimetres-cercle-manquant', 'perimetres', 'Rayon du cercle', 'Retrouver le rayon à partir du périmètre.', 'Calculez le rayon. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
+  t(
+    'perimetres-melange',
+    'perimetres',
+    'Tout mélanger',
+    'Toutes les formes, au hasard : périmètre ou côté manquant.',
+    'Calculez le périmètre ou la mesure demandée.',
+    'geo',
+    { preferredColumns: 2 },
+  ),
   ...rootPracticeTypes.filter(({ id }) => retiredRootExercises.has(id)),
   ...equationWorksheetTypes.filter(({ id }) => id === EQUATION_GRAPHS),
   theoryType(ARCHIVED_EQUATION_ADDITION_THEORY, 'equations', mathTheoryUnitForType(ARCHIVED_EQUATION_ADDITION_THEORY)!.label),
@@ -403,7 +430,7 @@ const archivedMathPractices = [
   t(TRANSLATION_PRACTICE_TYPE, 'transformations', 'Translation', 'Déplacer les sommets d’un triangle sur un quadrillage.', 'Faites glisser le triangle.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...CFR_GUIDED_TYPES.map((type) => ({ ...type, label: type.label.replace(/, pas à pas$/u, '') })),
   ...reperagePracticeTypes.filter(({ id }) => id === reperageExercises.alignment),
-  ...measurementWorkshopTypes.filter(({ id }) => id === geometryPractice.piles),
+  ...measurementWorkshopTypes.filter(({ id }) => archivedMeasurementWorkshopIds.has(id)),
   ...[ARCHIVED_SOLID_TOP_THEORY, ARCHIVED_THREE_SOLID_VIEWS_THEORY, ARCHIVED_ASSEMBLE_SOLID_THEORY, ARCHIVED_HIDDEN_CUBES_THEORY]
     .map(id => theoryType(id, 'vues-solides', mathTheoryUnitForType(id)!.label)),
   t('figures-plan-piles', 'vues-solides', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
@@ -838,7 +865,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...measurementSkills.filter(({ id }) => id !== READ_MASS_SCALE && id !== READ_CAPACITY_SCALE),
   ...worksheetPracticeTypes.filter(({ id }) => id !== ESTIMATE_QUOTIENTS_ON_TRACK && !archivedWorksheetPracticeIds.has(id)),
   closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),
-  ...measurementWorkshopTypes.filter(({ id }) => id !== geometryPractice.piles),
+  ...measurementWorkshopTypes.filter(({ id }) => !archivedMeasurementWorkshopIds.has(id)),
   ...chartExerciseTypes,
 
   t('estimation-dizaine', 'estimation', 'Arrondir à la dizaine', 'Arrondir 47 à la dizaine la plus proche.', 'Arrondissez à la dizaine la plus proche.', 'ligne',
@@ -1063,34 +1090,12 @@ export const exerciseTypes: ExerciseType[] = [
   t('conversions-vitesse', 'conversions', 'Convertir une vitesse', 'Passer des mètres par seconde aux kilomètres par heure et inversement.', 'Convertissez les vitesses. Si nécessaire, arrondissez au millième.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('conversions-problemes', 'conversions', 'Résoudre des problèmes de conversion', 'Convertir les unités avant ou après un calcul dans une situation concrète.', 'Écrivez le calcul et la réponse dans l’unité demandée.', 'texte', { preferredColumns: 1, preferredCount: 3, supportsNumberRange: false }),
 
-  t('perimetres-carre', 'perimetres', 'Carré', 'Périmètre d’un carré.', 'Calculez le périmètre.', 'geo', { figure: 'square', preferredColumns: 2 }),
-  t('perimetres-rectangle', 'perimetres', 'Rectangle', 'Périmètre d’un rectangle.', 'Calculez le périmètre.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
-  t('perimetres-triangle', 'perimetres', 'Triangle', 'Périmètre d’un triangle (tous types).', 'Calculez le périmètre.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
-  t('perimetres-parallelogramme', 'perimetres', 'Parallélogramme', 'Périmètre d’un parallélogramme.', 'Calculez le périmètre.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
-  t('perimetres-losange', 'perimetres', 'Losange', 'Périmètre d’un losange.', 'Calculez le périmètre.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
-  t('perimetres-trapeze', 'perimetres', 'Trapèze', 'Périmètre d’un trapèze.', 'Calculez le périmètre.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
-  t('perimetres-quadrilatere', 'perimetres', 'Quadrilatère', 'Périmètre des quadrilatères (sauf le cercle). Hasard ou choix des formes.', 'Calculez le périmètre.', 'geo', { preferredColumns: 2 }),
-  t('perimetres-cercle', 'perimetres', 'Cercle', 'Périmètre = 2πr. Prenez π = 3,14.', 'Calculez le périmètre. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
+  t(PERIMETER_FIGURES, 'perimetres', 'Périmètre des figures', 'Calculez le périmètre de la forme choisie ou d’un mélange de figures.', 'Calculez le périmètre de chaque figure.', 'geo', { preferredColumns: 2 }),
+  t(PERIMETER_CIRCLE, 'perimetres', 'Cercle', 'Périmètre = 2πr. Prenez π = 3,14.', 'Calculez le périmètre. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
   t(PARK_PERIMETER, 'perimetres', 'Calculer les périmètres dans le parc', 'Calculez des longueurs de contour sur le plan d’un parc.',
     'Observez le contour indiqué sur le plan. Utilisez les mesures données et écrivez vos calculs.', 'geo',
     { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t('perimetres-carre-manquant', 'perimetres', 'Côté du carré', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'square', preferredColumns: 2 }),
-  t('perimetres-rectangle-manquant', 'perimetres', 'Largeur du rectangle', 'Retrouver une dimension à partir du périmètre.', 'Calculez la largeur.', 'geo', { figure: 'rectangle', preferredColumns: 2 }),
-  t('perimetres-triangle-manquant', 'perimetres', 'Côté du triangle', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'triangle', preferredColumns: 2 }),
-  t('perimetres-parallelogramme-manquant', 'perimetres', 'Côté du parallélogramme', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'parallelogram', preferredColumns: 2 }),
-  t('perimetres-losange-manquant', 'perimetres', 'Côté du losange', 'Retrouver le côté à partir du périmètre.', 'Calculez le côté.', 'geo', { figure: 'rhombus', preferredColumns: 2 }),
-  t('perimetres-trapeze-manquant', 'perimetres', 'Côté du trapèze', 'Retrouver un côté à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { figure: 'trapezoid', preferredColumns: 2 }),
-  t('perimetres-quadrilatere-manquant', 'perimetres', 'Côté de quadrilatère', 'Retrouver un côté d’un quadrilatère à partir du périmètre.', 'Calculez le côté demandé.', 'geo', { preferredColumns: 2 }),
-  t('perimetres-cercle-manquant', 'perimetres', 'Rayon du cercle', 'Retrouver le rayon à partir du périmètre.', 'Calculez le rayon. Prenez π = 3,14.', 'geo', { figure: 'circle', preferredColumns: 2 }),
-  t(
-    'perimetres-melange',
-    'perimetres',
-    'Tout mélanger',
-    'Toutes les formes, au hasard : périmètre ou côté manquant.',
-    'Calculez le périmètre ou la mesure demandée.',
-    'geo',
-    { preferredColumns: 2 },
-  ),
+  t(PERIMETER_MISSING, 'perimetres', 'Côté manquant', 'Retrouvez la longueur d’un côté à partir du périmètre.', 'Calculez la longueur de chaque côté demandé.', 'geo', { preferredColumns: 2 }),
   t(
     'perimetres-composees',
     'perimetres',

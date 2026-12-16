@@ -1,12 +1,30 @@
 import { calcBound, noWorksheetValues, pickInRange, type NumberRange } from './difficulty'
-import { int, pick, type Rng } from './rng'
+import { createRng, int, pick, shuffle, type Rng } from './rng'
+import { fmt as preciseMeasure } from './column-arith'
 import type { Difficulty, Figure, FigureDims, MathItem } from './types'
 
 const PI = 3.14
+export const PERIMETER_FIGURES = 'perimetres-figures'
+export const PERIMETER_MISSING = 'perimetres-cotes-manquants'
+export const PERIMETER_CIRCLE = 'perimetres-cercle'
+export const PERIMETER_CIRCLE_RADIUS = 'perimetres-cercle-manquant'
+export const PERIMETER_DEFAULT_RANGE = { min: 1, max: 10, decimals: true, places: 1 } satisfies NumberRange
+const namedPerimeterFigureLabels = {
+  triangle: 'Triangle', trapeze: 'Trapèze', carre: 'Carré', rectangle: 'Rectangle',
+  parallelogramme: 'Parallélogramme', losange: 'Losange',
+} as const
+export const PERIMETER_FIGURE_VARIANTS = { ...namedPerimeterFigureLabels, polygone: 'Polygone', mixte: 'Mixte' }
+export const PERIMETER_CIRCLE_VARIANTS = { perimetre: 'Périmètre', rayon: 'Rayon' }
+
+export const legacyNamedPerimeterVariants = new Map(Object.keys(namedPerimeterFigureLabels).map(variant =>
+  [`perimetres-${variant}`, variant]))
+export const legacyMissingPerimeterVariants = new Map(Object.keys(namedPerimeterFigureLabels).map(variant =>
+  [`perimetres-${variant}-manquant`, variant]))
 
 function measureDimensions(difficulty: Difficulty, kind: 'perimeter' | 'area' | 'volume'): NumberRange {
+  if (kind === 'perimeter') return PERIMETER_DEFAULT_RANGE
   const limit = calcBound(difficulty)
-  const max = kind === 'perimeter' ? limit / (2 * PI) : kind === 'area' ? Math.sqrt(limit / PI) : Math.cbrt(limit / (4 * PI / 3))
+  const max = kind === 'area' ? Math.sqrt(limit / PI) : Math.cbrt(limit / (4 * PI / 3))
   return { min: 1, max: Math.floor(max), decimals: difficulty === 'avance', places: 1 }
 }
 
@@ -85,8 +103,11 @@ const perimeterTools = {
 
 type PlanarMeasureFigure = keyof typeof perimeterTools
 type PerimeterDimension = (typeof perimeterTools)[PlanarMeasureFigure]['keys'][number]
+type PolygonSideKey = `polygonSide${number}`
 type PerimeterKey = PerimeterDimension | 'perimeter' | 'perimeterPi'
 type PerimeterValues = Partial<Record<PerimeterKey, number>> & { unit?: string }
+type PolygonValues = Partial<Record<PolygonSideKey, number>>
+const polygonSideKey = (index: number): PolygonSideKey => `polygonSide${index}`
 const perimeterNames: Record<PerimeterKey, string> = {
   side: 'Côté', length: 'Longueur', width: 'Largeur', a: 'Côté A', b: 'Côté B', c: 'Côté C',
   base: 'Base', top: 'Base supérieure', bottom: 'Base inférieure', radius: 'Rayon',
@@ -95,7 +116,11 @@ const perimeterNames: Record<PerimeterKey, string> = {
 
 export function isPerimeterExercise(type: string): boolean {
   return /^perimetres-(?:carre|rectangle|triangle|parallelogramme|losange|trapeze|quadrilatere|cercle)(?:-manquant)?$/.test(type) ||
-    type === 'perimetres-melange'
+    type === 'perimetres-melange' || type === PERIMETER_FIGURES || type === PERIMETER_MISSING
+}
+
+export function isGroupedPerimeterExercise(type: string) {
+  return type === PERIMETER_FIGURES || type === PERIMETER_MISSING || type === PERIMETER_CIRCLE
 }
 
 function planarMeasureFigure(item: MathItem): PlanarMeasureFigure | undefined {
@@ -108,7 +133,14 @@ function perimeterGiven(item: MathItem): number {
   return item.dims?.perimeter ?? Number(match?.[1]?.replace(',', '.'))
 }
 
-export function perimeterInputs(item: MathItem): { key: PerimeterKey; label: string; value: number }[] {
+export function perimeterInputs(item: MathItem): { key: PerimeterKey | PolygonSideKey; label: string; value: number }[] {
+  if (item.dims?.polygon) {
+    const { sides, missing } = item.dims.polygon
+    return [
+      ...(missing === undefined ? [] : [{ key: 'perimeter' as const, label: perimeterNames.perimeter, value: perimeterGiven(item) }]),
+      ...sides.flatMap((value, i) => i === missing ? [] : [{ key: polygonSideKey(i), label: `Côté ${i + 1}`, value }]),
+    ]
+  }
   const figure = planarMeasureFigure(item)
   const dims = item.dims
   if (!figure || !dims) return []
@@ -132,7 +164,9 @@ function perimeterItem(figure: PlanarMeasureFigure, dims: FigureDims, missing: b
   const sum = (dimensions: PerimeterDimension[]) => dimensions.map((key) => fmt(dims[key]!)).join(' + ')
   const fixed = known.reduce((total, key) => total + (dims[key] ?? 0), 0)
   const size = given === undefined ? dims[unknown]! : given / coefficient - fixed
-  const total = given ?? round2((fixed + size) * coefficient)
+  const product = (fixed + size) * coefficient
+  const total = given ?? (circle && missing ? product : round2(product))
+  const totalLabel = circle && missing ? preciseMeasure(total) : fmt(total)
   const piText = circle ? ` Prenez π = ${piLabel}.` : ''
   const result = missing ? size : total
   const labeled: FigureDims = { ...dims, unit }
@@ -142,14 +176,14 @@ function perimeterItem(figure: PlanarMeasureFigure, dims: FigureDims, missing: b
   if (missing) {
     delete labeled[unknown]
     labeled.ask = unknown
-    const base = coefficient === 1 ? fmt(total) : `${fmt(total)} ÷ ${circle ? `(2 × ${piLabel})` : factor}`
+    const base = coefficient === 1 ? totalLabel : `${totalLabel} ÷ ${circle ? `(2 × ${piLabel})` : factor}`
     calculation = [base, ...known.map((key) => fmt(dims[key]!))].join(' − ')
     const directive = figure === 'rectangle' ? `La longueur mesure ${fmt(dims.length!)} ${unit}. Calculez la largeur.`
       : figure === 'parallelogram' ? `La base mesure ${fmt(dims.base!)} ${unit}. Calculez l’autre côté.`
       : circle ? 'Calculez le rayon.'
       : known.length ? 'Calculez le côté marqué ?.'
       : 'Calculez le côté.'
-    prompt = `Le périmètre mesure ${fmt(total)} ${unit}. ${directive}${piText}`
+    prompt = `Le périmètre mesure ${totalLabel} ${unit}. ${directive}${piText}`
   } else {
     const parts = sum(keys)
     calculation = circle ? `2 × ${piLabel} × ${parts}`
@@ -165,7 +199,17 @@ function validTrapezoidSides(top: number, bottom: number, left: number, right: n
     difference < 1e-9 && Math.abs(left - right) < 1e-9)
 }
 
-export function editPerimeter(item: MathItem, values: PerimeterValues): MathItem | undefined {
+export function editPerimeter(item: MathItem, values: PerimeterValues & PolygonValues): MathItem | undefined {
+  const polygon = item.dims?.polygon
+  if (polygon) {
+    const sides = polygon.sides.map((side, i) => values[polygonSideKey(i)] ?? side)
+    if (polygon.missing !== undefined) {
+      const known = sides.reduce((sum, side, i) => i === polygon.missing ? sum : sum + side, 0)
+      sides[polygon.missing] = Math.round(((values.perimeter ?? perimeterGiven(item)) - known) * 1000) / 1000
+    }
+    if (!validPolygonSides(sides)) return undefined
+    return { ...item, ...polygonPerimeterItem(polygon.vertices, sides, values.unit ?? item.dims?.unit, polygon.missing) }
+  }
   const figure = planarMeasureFigure(item)
   if (!figure || !item.dims) return undefined
   const { keys, unknown, factor } = perimeterTools[figure]
@@ -234,6 +278,52 @@ function periCircle(rng: Rng, difficulty: Difficulty, missing: boolean, range?: 
   return perimeterItem('circle', { radius: val(rng, difficulty, range) }, missing)
 }
 
+const perimeterPolygonBank = Array.from({ length: 100 }, (_, index) => {
+  const rng = createRng((index + 1) * 7919)
+  const count = 5 + index % 4
+  const step = 2 * Math.PI / count
+  const start = 2 * Math.PI * rng()
+  while (true) {
+    // Des sommets rangés autour du centre donnent un contour fermé sans croisement.
+    const vertices = Array.from({ length: count }, (_, i): [number, number] => {
+      const angle = start + step * (i + (rng() - .5) * .24)
+      const radius = .64 + rng() * .36
+      return [Math.cos(angle) * radius, Math.sin(angle) * radius]
+    })
+    if (vertices.every(([x, y], i) => {
+      const [a, b] = vertices[(i + count - 1) % count]!
+      const [c, d] = vertices[(i + 1) % count]!
+      const turn = Math.abs((x - a) * (d - y) - (y - b) * (c - x))
+      return turn > .17 * Math.hypot(x - a, y - b) * Math.hypot(c - x, d - y)
+    })) return vertices
+  }
+})
+
+function validPolygonSides(sides: number[]) {
+  return sides.every(side => Number.isFinite(side) && side >= .001) &&
+    2 * Math.max(...sides) < sides.reduce((sum, side) => sum + side, 0) - 1e-9
+}
+
+function polygonPerimeterItem(vertices: [number, number][], sides: number[], unit = 'cm', missing?: number): MathItem {
+  const total = fmt(sides.reduce((sum, side) => sum + side, 0))
+  const visible = sides.filter((_, index) => index !== missing).map(fmt).join(' + ')
+  return geo({ prompt: missing === undefined ? 'Calculez le périmètre.' : `Le périmètre mesure ${total} ${unit}. Calculez le côté marqué ?.`,
+    figure: 'polygon', dims: { polygon: { vertices, sides, missing }, unit, perimeter: missing === undefined ? undefined : Number(total.replace(',', '.')) },
+    calc: missing === undefined ? visible : `${total} − (${visible})`,
+    response: `${missing === undefined ? total : fmt(sides[missing]!)} ${unit}` })
+}
+
+function drawPerimeterPolygon(vertices: [number, number][], dimensions: NumberRange, rng: Rng, difficulty: Difficulty, missing = false) {
+  const count = vertices.length
+  const sides = Array.from({ length: count }, () => val(rng, difficulty, dimensions))
+  if (rng() < .6) {
+    const first = int(rng, 0, count - 1)
+    sides[(first + int(rng, 2, count - 2)) % count] = sides[first]!
+  }
+  return polygonPerimeterItem(vertices, validPolygonSides(sides) ? sides : sides.fill(Math.min(...sides)),
+    undefined, missing ? int(rng, 0, count - 1) : undefined)
+}
+
 const areaTools = {
   square: { keys: ['side'], unknown: 'side' },
   rectangle: { keys: ['length', 'width'], unknown: 'width' },
@@ -246,7 +336,7 @@ const areaTools = {
 
 type AreaKey = (typeof areaTools)[PlanarMeasureFigure]['keys'][number] | 'area' | 'areaPi'
 type AreaValues = Partial<Record<AreaKey, number>> & { unit?: string }
-export type FigureMeasureValues = PerimeterValues & AreaValues & VolumeValues
+export type FigureMeasureValues = PerimeterValues & AreaValues & VolumeValues & PolygonValues
 
 const areaNames: Record<AreaKey, string> = {
   side: 'Côté', length: 'Longueur', width: 'Largeur', base: 'Base', height: 'Hauteur',
@@ -534,13 +624,21 @@ type MeasureFn = (rng: Rng, d: Difficulty, missing: boolean, range?: NumberRange
 
 export function perimeterChoices(type: string): { figure: Figure; label: string }[] {
   const figures = type === 'perimetres-melange' ? Object.keys(perimeterGenerators) as PlanarMeasureFigure[]
+    : type === PERIMETER_FIGURES || type === PERIMETER_MISSING ? ['triangle', ...PERI_QUAD_FIGURES, 'polygon'] as Figure[]
     : type.startsWith('perimetres-quadrilatere') ? PERI_QUAD_FIGURES : []
-  return figures.map((figure) => ({ figure, label: QUAD_SHAPE_LABELS[figure] ?? (figure === 'triangle' ? 'Triangle' : 'Cercle') }))
+  return figures.map(figure => ({ figure, label: QUAD_SHAPE_LABELS[figure] ??
+    (figure === 'triangle' ? 'Triangle' : figure === 'polygon' ? 'Polygone' : 'Cercle') }))
 }
 
 export function withPerimeterFigure(item: MathItem, figure: Figure, rng: Rng, difficulty: Difficulty): MathItem {
-  if (!Object.hasOwn(perimeterGenerators, figure) || figure === item.figure) return item
-  const next = perimeterGenerators[figure as PlanarMeasureFigure](rng, difficulty, Boolean(item.dims?.ask), measureDimensions(difficulty, 'perimeter'))
+  if (figure === item.figure) return item
+  const missing = Boolean(item.dims?.ask || item.dims?.polygon?.missing !== undefined)
+  if (figure === 'polygon') {
+    const polygon = drawPerimeterPolygon(pick(rng, perimeterPolygonBank), PERIMETER_DEFAULT_RANGE, rng, difficulty, missing)
+    return { ...item, ...(editPerimeter(polygon, { unit: item.dims?.unit ?? 'cm' }) ?? polygon) }
+  }
+  if (!Object.hasOwn(perimeterGenerators, figure)) return item
+  const next = perimeterGenerators[figure as PlanarMeasureFigure](rng, difficulty, missing, PERIMETER_DEFAULT_RANGE)
   return { ...item, ...(editPerimeter(next, { unit: item.dims?.unit ?? 'cm' }) ?? next) }
 }
 
@@ -600,15 +698,52 @@ const measureFactors = {
 } satisfies Record<string, Partial<Record<Figure, number>>>
 
 function boundedDimensions(kind: keyof typeof measureFactors, figure: Figure, range: NumberRange): NumberRange | undefined {
-  if (range.resultMax === undefined) return range
   const power = kind === 'area' ? 2 : kind === 'volume' ? 3 : 1
-  const scale = 10 ** (range.decimals ? range.places ?? 1 : 0)
   const factors: Partial<Record<Figure, number>> = measureFactors[kind]
-  const resultMax = Math.floor(range.resultMax * 100 + 1e-9) / 100
-  const max = Math.min(range.max, (resultMax / factors[figure]!) ** (1 / power))
+  return boundedMeasureRange(range, factors[figure]!, power)
+}
+
+function boundedMeasureRange(range: NumberRange, factor: number, power = 1, precision = 100): NumberRange | undefined {
+  if (range.resultMax === undefined) return range
+  const scale = 10 ** (range.decimals ? range.places ?? 1 : 0)
+  const resultMax = Math.floor(range.resultMax * precision + 1e-9) / precision
+  const max = Math.min(range.max, (resultMax / factor) ** (1 / power))
   const min = Math.max(1 / scale, range.min)
   if (Math.ceil(min * scale - 1e-9) > Math.floor(max * scale + 1e-9)) return undefined
   return { ...range, min, max }
+}
+
+export function perimeterFigureItems(
+  rng: Rng, count: number, difficulty: Difficulty, variant?: string, range: NumberRange = PERIMETER_DEFAULT_RANGE, missing = false,
+): MathItem[] {
+  const names = variant === 'mixte' ? Object.keys(namedPerimeterFigureLabels)
+    : variant === 'polygone' ? []
+      : [variant && Object.hasOwn(namedPerimeterFigureLabels, variant) ? variant : 'triangle']
+  const generators = names.flatMap(name => {
+    const figure = measureFigures[name] as PlanarMeasureFigure
+    const dimensions = boundedDimensions('perimeter', figure, range)
+    return dimensions ? [() => perimeterGenerators[figure](rng, difficulty, missing, dimensions)] : []
+  })
+  if (variant === 'polygone' || variant === 'mixte') {
+    const templates = shuffle(rng, perimeterPolygonBank.flatMap(vertices => {
+      const dimensions = boundedMeasureRange(range, vertices.length, 1, 1000)
+      return dimensions ? [{ vertices, dimensions }] : []
+    }))
+    if (templates.length) {
+      let index = 0
+      generators.push(() => {
+        const { vertices, dimensions } = templates[index++ % templates.length]!
+        return drawPerimeterPolygon(vertices, dimensions, rng, difficulty, missing)
+      })
+    }
+  }
+  const pool = generators.length ? shuffle(rng, generators) : [noWorksheetValues]
+  return Array.from({ length: count }, (_, index) => pool[index % pool.length]!())
+}
+
+export function perimeterWorksheetItem(item: MathItem): MathItem {
+  const prompt = item.prompt?.replace(/(?:^| )Calculez (?:le périmètre|le côté marqué \?|le côté|le rayon|la largeur|l’autre côté)\.(?: Prenez π = [\d,]+\.)?$/u, '')
+  return { ...item, hideItemNumber: true, prompt }
 }
 
 export function tryGenerateMesure(

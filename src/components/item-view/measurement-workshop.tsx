@@ -6,7 +6,12 @@ import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction, renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import { PictureAnswer } from './picture-elements'
 import { AngleDrawing } from './classify-angles'
+import cloud1 from '@/math/media/perimeter-clouds/nuage-01.webp?inline'
+import cloud2 from '@/math/media/perimeter-clouds/nuage-02.webp?inline'
+import cloud3 from '@/math/media/perimeter-clouds/nuage-03.webp?inline'
 import './worksheet-practice.css'
+
+const perimeterClouds = [cloud1, cloud2, cloud3]
 
 function Mark({ mark }: { mark: DrawingMark }) {
   const className = mark.solution ? 'measurement-solution'
@@ -16,6 +21,8 @@ function Mark({ mark }: { mark: DrawingMark }) {
     style={mark.fill ? { fill: mark.fill } : undefined}>{mark.text}</text>
   if (mark.kind === 'circle') return <circle className={className} cx={mark.at[0]} cy={mark.at[1]} r={mark.radius} fill={mark.fill} />
   if (mark.kind === 'path') return <path className={className} d={mark.d} transform={`translate(${mark.at.join(' ')})`} fill="none" />
+  if (mark.kind === 'perimeter-cloud') return <image href={perimeterClouds[mark.variant] ?? cloud1}
+    x={mark.at[0]} y={mark.at[1]} width="73" height="45" aria-hidden="true" />
   const points = mark.points.map(([x, y]) => `${x},${y}`).join(' ')
   if (mark.kind === 'polygon') return <polygon className={className} points={points} fill={mark.fill}
     style={mark.stroke ? { stroke: mark.stroke } : undefined} />

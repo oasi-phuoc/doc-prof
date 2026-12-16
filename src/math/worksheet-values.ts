@@ -9,7 +9,10 @@ import { countingTypes } from './counting'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX, COUNTING_COLLECTION_RANGE } from './counting-collections'
 import { DIVISION_PICTURE_DEFAULT_MIN, DIVISION_PICTURE_MAX_TOTAL, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { CROSSED_DIVISIONS, CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
-import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
+import { isAreaExercise, isPerimeterExercise, isVolumeExercise, PERIMETER_DEFAULT_RANGE } from './mesures'
+import { PARK_PERIMETER } from './park-perimeter'
+import { HIDDEN_PERIMETERS } from './measurement-workshop'
+import { geometryPractice } from './geometry-curriculum-practice'
 import { CHOCOLATE_BAR_MIN_SIDE, CHOCOLATE_PORTION_MAX, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
 import { FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, HUNT_DIVIDEND_MAX, HUNT_DIVISOR_MAX, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
@@ -41,6 +44,7 @@ const relativeCalculationValues = new Set([
   'relatifs-mul', 'relatifs-comparer', 'relatifs-terme-manquant',
 ])
 const relativeReadingValues = new Set([RELATIVE_LINE, READ_TEMPERATURE, 'relatifs-variation-temperature'])
+const perimeterLengthActivities = new Set([PARK_PERIMETER, HIDDEN_PERIMETERS, geometryPractice.sharedPerimeter, 'perimetres-composees'])
 
 const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>>> = {
   'estimation-dizaine': [1, 100], 'estimation-centaine': [1, 100],
@@ -107,6 +111,7 @@ export function worksheetValueKind(config: ValueConfig) {
   if (freeArithmeticType(type) || /^(?:addition|soustraction)-comparer$/.test(type)) return 'operands'
   if (isOperationTable(type)) return 'table'
   if (type === PYTHAGORAS_CHECK) return 'number'
+  if (perimeterLengthActivities.has(type)) return 'perimeter-lengths'
   if (isPerimeterExercise(type) || isAreaExercise(type) || isVolumeExercise(type) || hasPythagorasValues(type)) return 'measure'
   if (/^conversions-(?:longueur|masse|aire|volume|capacite|temps)$/.test(type) || hasConversionPracticeValues(type)) return 'conversion'
   if (integerTypes.has(type) || /^(?:ranger|extremes|encadrer-10|encadrer-100)$/.test(comparisonWorkshopVariant(type, config.numeracyVariant) ?? '')) return 'integer'
@@ -162,6 +167,15 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   }
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
   const type = config.exerciseType
+  if (kind === 'perimeter-lengths' || isPerimeterExercise(type)) return !config.numberLibre && config.numberMin == null &&
+    config.numberMax == null && config.numberDecimals == null && config.numberDecimalPlaces == null && config.numberResultMax == null
+    ? PERIMETER_DEFAULT_RANGE : {
+    min: config.numberMin ?? PERIMETER_DEFAULT_RANGE.min,
+    max: config.numberMax ?? PERIMETER_DEFAULT_RANGE.max,
+    decimals: config.numberDecimals ?? PERIMETER_DEFAULT_RANGE.decimals,
+    places: freeDecimalPlaces(config.numberDecimalPlaces ?? PERIMETER_DEFAULT_RANGE.places),
+    resultMax: kind === 'measure' ? config.numberResultMax : undefined,
+  }
   if (type === 'puissances-calcul') return {
     min: config.numberMin ?? 1, max: config.numberMax ?? 10, decimals: false,
     secondMin: config.numberSecondMin ?? 1, secondMax: config.numberSecondMax ?? 4, resultMax: config.numberResultMax,
@@ -383,7 +397,7 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   if (integerDivisor && (!Number.isInteger(secondMin) || !Number.isInteger(secondMax) || secondMin < 1)) {
     return 'Choisissez des bornes entières et positives pour le diviseur.'
   }
-  const checkedRanges: [number, number, number, number][] = [[min, max, places, kind === 'measure' ? 1 : minimumForType]]
+  const checkedRanges: [number, number, number, number][] = [[min, max, places, kind === 'measure' || kind === 'perimeter-lengths' ? 1 : minimumForType]]
   if (operation || variableRange || second !== places) checkedRanges.push([secondMin, secondMax, second, operation === '÷' ? 1 : minimumForType])
   for (const [low, high, precision, minimum] of checkedRanges) {
     const scale = 10 ** precision

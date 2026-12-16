@@ -476,7 +476,7 @@ export function LibreActivityEditor({
         }} />
       ) : null}
       {measuredFigures?.items.length ? (
-        <FigureMeasureEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} difficulty={activeBlock.difficulty}
+        <FigureMeasureEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} variant={activeBlock.numeracyVariant} difficulty={activeBlock.difficulty}
           items={identifyItems(measuredFigures.items, editedActivityId)} instruction={measuredFigures.instruction}
           fields={transientFields} writeField={onTransientField}
           onInstruction={(instruction) => editActivityItems(identifyItems(measuredFigures.items, editedActivityId), instruction)}

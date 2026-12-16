@@ -27,6 +27,47 @@ function u(dims?: FigureDims) {
   return dims?.unit ?? 'cm'
 }
 
+function PerimeterPolygon({ polygon, unit }: { polygon: NonNullable<FigureDims['polygon']>; unit: string }) {
+  const { vertices, sides, missing } = polygon
+  const known = sides.filter((_, i) => i !== missing)
+  const repeats = [...new Set(known)].filter(side => known.indexOf(side) !== known.lastIndexOf(side))
+  const points = vertices.map(([x, y]) => [174 + x * 108, 105 + y * 75] as const)
+  return <MeasuredDiagram className="geometry-figure cotee perimeter-polygon" viewBox="0 0 348 210"
+    label={`Polygone à ${sides.length} côtés`} overlay>
+    <polygon points={points.map(point => point.join(',')).join(' ')}
+      fill="#a7c9da" fillOpacity=".28" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+    {points.map(([x, y], index) => {
+      const next = (index + 1) % points.length
+      const [a, b] = points[next]!
+      const midX = (x + a) / 2, midY = (y + b) / 2
+      const distance = Math.hypot(a - x, b - y)
+      const dx = (a - x) / distance, dy = (b - y) / distance
+      const side = sides[index]!
+      const marks = index === missing ? 0 : repeats.indexOf(side) + 1
+      const firstOfGroup = sides.findIndex((length, i) => length === side && i !== missing) === index
+      const withLabel = index === missing || !marks || firstOfGroup
+      const [ux, uy] = vertices[index]!
+      const [vx, vy] = vertices[next]!
+      const angle = Math.atan2(uy + vy, ux + vx)
+      const labelX = 174 + 131 * Math.cos(angle), labelY = 105 + 88 * Math.sin(angle)
+      return <g key={index}>
+        {marks > 0 && <g stroke="currentColor" strokeWidth="2.5" data-equal-side-marks={marks}>
+          {Array.from({ length: marks }, (_, mark) => {
+            const offset = (mark - (marks - 1) / 2) * 5
+            const tx = midX + offset * dx, ty = midY + offset * dy
+            return <line key={mark} x1={tx - 5 * dy} y1={ty + 5 * dx} x2={tx + 5 * dy} y2={ty - 5 * dx} />
+          })}
+        </g>}
+        {withLabel && <>
+          <line x1={midX + 6 * dy} y1={midY - 6 * dx} x2={midX + (labelX - midX) * .72}
+            y2={midY + (labelY - midY) * .72} stroke="currentColor" strokeWidth="1" strokeOpacity=".45" />
+          <L x={labelX} y={labelY}>{index === missing ? '?' : `${fmt(side)} ${unit}`}</L>
+        </>}
+      </g>
+    })}
+  </MeasuredDiagram>
+}
+
 /** Crochet de hauteur à droite (style placement soutien-scolaire). */
 function HeightBracket({
   shapeRightX,
@@ -75,6 +116,7 @@ function HeightBracket({
  * (placement Ex. 25–27 / 37–38 + G2/G3), lisibles en N&B.
  */
 export function GeometryFigure({ type, dims, fill }: { type?: Figure; dims?: FigureDims; fill?: string }) {
+  if (type === 'polygon' && dims?.polygon) return <PerimeterPolygon polygon={dims.polygon} unit={u(dims)} />
   if (!type || !ALL.includes(type)) return null
   const d = dims ?? {}
   const bare = Boolean(d.bare)

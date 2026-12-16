@@ -6,6 +6,7 @@ import { LARGE_COLLECTIONS, numberWorkshopAnswer, squareCollection } from './num
 import { FORMES_VOCABULARY, LEGACY_SHAPE_FAMILY_THEORY, mathGlossaryBank } from './glossary-banks'
 import { POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { ASSEMBLE_SOLID_PLAN, COMPLETE_SOLID_PLAN, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
+import { legacyMissingPerimeterVariants, legacyNamedPerimeterVariants, PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { normalizeLogistiquePqBlock } from '@/logistique-pq/catalog'
 import type { ExerciseBlock, MathItem, PageConfig } from './types'
@@ -291,6 +292,11 @@ function normalizePageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
   if (page.domain === LOGISTIQUE_PQ_DOMAIN) return blocks.map(normalizeLogistiquePqBlock)
   if (page.domain === 'géométrie') return blocks.map(block => {
+    const perimeterVariant = legacyNamedPerimeterVariants.get(block.exerciseType)
+    if (perimeterVariant) return { ...block, exerciseType: PERIMETER_FIGURES, numeracyVariant: perimeterVariant }
+    const missingVariant = legacyMissingPerimeterVariants.get(block.exerciseType)
+    if (missingVariant) return { ...block, exerciseType: PERIMETER_MISSING, numeracyVariant: missingVariant }
+    if (block.exerciseType === PERIMETER_CIRCLE_RADIUS) return { ...block, exerciseType: PERIMETER_CIRCLE, numeracyVariant: 'rayon' }
     if (block.exerciseType === TOP_VIEW) return { ...block, exerciseType: SIDE_VIEW, numeracyVariant: 'dessus' }
     if (block.exerciseType === ASSEMBLE_SOLID_PLAN && block.count === 1) return {
       ...block, exerciseType: COMPLETE_SOLID_PLAN, numeracyVariant: 'dessiner',

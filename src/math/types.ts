@@ -77,6 +77,7 @@ export type Figure =
   | 'oval'
   | 'pentagon'
   | 'hexagon'
+  | 'polygon'
   | 'dart'
   | 'kite'
 
@@ -421,6 +422,7 @@ export type ExerciseType = {
 }
 
 export type FigureDims = {
+  polygon?: { vertices: [number, number][]; sides: number[]; missing?: number }
   side?: number
   length?: number
   width?: number

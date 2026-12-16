@@ -44,7 +44,7 @@ import { FIGURE_PROPERTIES, schoolFigureChoices, schoolNamingFigures, tryGenerat
 import { tryGenerateShapeProperties } from './shape-properties'
 import { generateFractionDecimals, generateFractionFigures } from './fraction-shapes'
 import { tryGenerateGeometryPractice } from './geometry-practice'
-import { tryGenerateMesure } from './mesures'
+import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_FIGURES, PERIMETER_MISSING, perimeterFigureItems, tryGenerateMesure } from './mesures'
 import { makeWordProblem } from './problems'
 import { CONNECT_NUMBERS, numberDrawingItems } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionItems, type CountingCollectionTemplate } from './counting-collections'
@@ -136,6 +136,14 @@ export function generateItems(
   const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
     ? configuredType === ADDITION_COLUMN ? LEGACY_ADDITION_COLUMN : LEGACY_SUBTRACTION_COLUMN
     : configuredType
+  if (typeId === PERIMETER_FIGURES || typeId === PERIMETER_MISSING) {
+    return perimeterFigureItems(rng, count, difficulty, coordOptions?.numeracyVariant, range, typeId === PERIMETER_MISSING)
+  }
+  if (typeId === PERIMETER_CIRCLE) {
+    const missing = coordOptions?.numeracyVariant === 'rayon'
+    const source = missing ? PERIMETER_CIRCLE_RADIUS : PERIMETER_CIRCLE
+    return Array.from({ length: count }, () => tryGenerateMesure(source, rng, difficulty, range)!)
+  }
   if (typeId === COMMON_NUMBER_LISTS) return commonNumberListItems(coordOptions?.numeracyVariant, count, rng, range)
   if (isOperationTable(typeId)) {
     const op = typeId === SUBTRACTION_TABLE ? '−' : '+'
@@ -214,7 +222,7 @@ export function generateItems(
       tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
   if (typeId === TOWN_MAP) return townMapItems(rng, difficulty, coordOptions?.townMapScene, coordOptions?.townMapQuestionCount, coordOptions?.townMapQuestionTypes)
-  if (typeId === PARK_PERIMETER) return parkPerimeterItems(rng, difficulty, coordOptions?.numeracyVariant, coordOptions?.parkPerimeterScene)
+  if (typeId === PARK_PERIMETER) return parkPerimeterItems(rng, difficulty, coordOptions?.numeracyVariant, coordOptions?.parkPerimeterScene, range)
   const definitions = mathGlossaryCompletionBank(typeId)
   if (definitions) {
     return shuffle(rng, [...definitions]).slice(0, count).map(({ id, term, definition }) => ({
