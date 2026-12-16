@@ -1142,7 +1142,7 @@ html.has-page-border .worksheet-sheet::before{
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  padding:8mm 9mm 7mm;
+  padding:var(--worksheet-margin-top,8mm) var(--worksheet-margin-right,9mm) var(--worksheet-margin-bottom,7mm) var(--worksheet-margin-left,9mm);
   background:#fff;
 }
 .a5-cut-guide{
@@ -1169,10 +1169,10 @@ html.has-page-border .worksheet-sheet::before{
   font-size:calc(9px * var(--app-font-scale, 1));
 }
 /* Vis-à-vis : 3 cm côté reliure, 1 cm à l’extérieur. Aperçu et impression. */
-.worksheet-sheet.sheet-odd{padding:12mm 1cm 10mm 3cm}
-.worksheet-sheet.sheet-even{padding:12mm 3cm 10mm 1cm}
+.worksheet-sheet.sheet-odd{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,1cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,3cm)}
+.worksheet-sheet.sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,3cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,1cm)}
 html.is-margin-symmetric .worksheet-sheet.sheet-odd,
-html.is-margin-symmetric .worksheet-sheet.sheet-even{padding:12mm 2cm 10mm 2cm}
+html.is-margin-symmetric .worksheet-sheet.sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,2cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,2cm)}
 /* Jeux : marges propres, hors du réglage vis-à-vis / 2 cm. */
 .worksheet-sheet.is-jeux,
 .worksheet-sheet.is-jeux.sheet-odd,
@@ -1180,7 +1180,7 @@ html.is-margin-symmetric .worksheet-sheet.sheet-even{padding:12mm 2cm 10mm 2cm}
 html.is-margin-symmetric .worksheet-sheet.is-jeux.sheet-odd,
 html.is-margin-symmetric .worksheet-sheet.is-jeux.sheet-even,
 html.is-margin-facing .worksheet-sheet.is-jeux.sheet-odd,
-html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
+html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:var(--worksheet-margin-top,10mm) var(--worksheet-margin-right,12mm) var(--worksheet-margin-bottom,8mm) var(--worksheet-margin-left,12mm)}
 .sheet-body{
   flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;
   font-size:calc(13pt * var(--app-font-scale, 1));
@@ -2291,10 +2291,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   .print-only-sheets .worksheet-sheet.is-ce-poster-landscape{page:ce-poster-landscape}
   .print-only-sheets .worksheet-sheet:last-child{break-after:auto;page-break-after:auto}
   /* Impression : vis-à-vis 3 cm / 1 cm, ou 2 cm des deux côtés. */
-  .print-only-sheets .worksheet-sheet.sheet-odd{padding:12mm 1cm 10mm 3cm!important}
-  .print-only-sheets .worksheet-sheet.sheet-even{padding:12mm 3cm 10mm 1cm!important}
+  .print-only-sheets .worksheet-sheet.sheet-odd{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,1cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,3cm)!important}
+  .print-only-sheets .worksheet-sheet.sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,3cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,1cm)!important}
   html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-odd,
-  html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even{padding:12mm 2cm 10mm 2cm!important}
+  html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,2cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,2cm)!important}
   .print-only-sheets .worksheet-sheet.is-a5-double.sheet-odd,
   .print-only-sheets .worksheet-sheet.is-a5-double.sheet-even,
   html.is-margin-symmetric .print-only-sheets .worksheet-sheet.is-a5-double.sheet-odd,
@@ -2310,7 +2310,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   html.is-margin-symmetric .print-only-sheets .worksheet-sheet.is-jeux.sheet-even,
   html.is-margin-facing .print-only-sheets .worksheet-sheet.is-jeux.sheet-odd,
   html.is-margin-facing .print-only-sheets .worksheet-sheet.is-jeux.sheet-even{
-    padding:10mm 12mm 8mm!important
+    padding:var(--worksheet-margin-top,10mm) var(--worksheet-margin-right,12mm) var(--worksheet-margin-bottom,8mm) var(--worksheet-margin-left,12mm)!important
   }
   .print-only-sheets .worksheet-sheet.is-a5-double.is-jeux,
   .print-only-sheets .worksheet-sheet.is-a5-double.is-jeux.sheet-odd,
@@ -8422,3 +8422,24 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .a5-half [data-perimeter-outline] .geometry-figure.composite-figure.has-positioned-measures {
   width:min(100%, 75mm);
 }
+
+/* Presentation options apply to the shared preview and print sheet. */
+:is(.worksheet-sheet,.a5-half)[data-custom-exercise-gap] > .sheet-body > .exercise-block + .exercise-block {
+  margin-block-start: var(--worksheet-exercise-gap);
+}
+.sheet-body .exercise-grid[data-column-padding] > .exercise-item {
+  padding-inline: calc(var(--ex-pad-x, 0px) + var(--worksheet-column-padding, 0px));
+}
+.activity-layout-shortcut { margin-block: 12px; }
+.activity-special-options h4 { margin-block: 0 10px; }
+.worksheet-page-layout { margin-block: 12px; }
+.worksheet-value-help { grid-column: 1 / -1; }
+.worksheet-settings-apply { display: grid; gap: 8px; margin-block: 12px; }
+.worksheet-settings-apply .pill-input,
+.activity-special-options .pill-input,
+.worksheet-page-layout .pill-input { width: 100%; min-height: 44px; }
+.worksheet-inline-actions { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.worksheet-inline-actions .exercise-refresh-btn { font-size: 14px; }
+.activity-layout-shortcut:focus-visible,
+.worksheet-settings-apply button:focus-visible,
+.worksheet-page-layout summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }

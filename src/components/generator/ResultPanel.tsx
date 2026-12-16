@@ -1,3 +1,4 @@
+import type { WorksheetSheetProps } from './WorksheetSheet'
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefCallback, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
@@ -82,7 +83,7 @@ export type ResultPanelProps = {
   seed: number
   previewWorksheets: WorksheetPage[]
   printWorksheets: WorksheetPage[]
-  sheetProps: {
+  sheetProps: Pick<WorksheetSheetProps, 'onOpenExerciseLayout' | 'onMoveExercise' | 'exerciseMoveOptions'> & {
     mode: PreviewMode
     institutional: InstitutionalHeader
     evalMode: boolean

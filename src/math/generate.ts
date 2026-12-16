@@ -238,7 +238,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
   if (isGeometryStoryProblem(config.exerciseType)) return {
     title: fallbackTitle, instruction: type?.instruction ?? '',
-    items: geometryStoryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.problemSelection),
+    items: geometryStoryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.problemSelection, values),
   }
   if (config.exerciseType === COMPLEX_PROBLEMS) return {
     title: fallbackTitle, instruction: type?.instruction ?? '',
@@ -1492,6 +1492,8 @@ export function buildPage(
       answerLineWidthPx: block.answerLineWidthPx,
       answerLineAutoWidth: block.answerLineAutoWidth,
       questionPaddingPx: block.questionPaddingPx,
+      columnPaddingPx: block.columnPaddingPx,
+      compactColumns: page.worksheetPaper === 'a5' || undefined,
       perimeterOutlineColor: block.perimeterOutlineColor,
       solidViewDoublePerspective: block.solidViewDoublePerspective,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
@@ -1823,7 +1825,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         if (mathPagination) appendMathExercisePages(blocks, {
           a5, algebra: page.domain === 'algèbre', hideChrome: Boolean(logisticsLayout?.hideChrome),
           fontScale: logisticsLayout?.fontScale ?? 1, maxItems: mathMaxItems,
-          metrics: logisticsLayout?.algebraMetricsByConfig?.[index],
+          metrics: logisticsLayout?.algebraMetricsByConfig?.[index], margins: page.worksheetMargins, blockGap: page.exerciseGapPx,
         }, () => index > 0 || continuation, slices => append(slices, page.domain === 'algèbre'))
         else append(blocks)
       }

@@ -1,5 +1,6 @@
+import type { ApplyMathValues } from './FreeNumberControls'
 import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
-import { worksheetOperandOperation, worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
+import { compatibleWorksheetValues, worksheetValueError } from '@/math/worksheet-values'
 import { drawPowerSquares, POWER_SQUARES } from '@/math/power-practice'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { isQuadrantBoard } from '@/math/reperage-practice'
@@ -192,22 +193,23 @@ export function usePageConfig({
     return { applied, message: summary + unavailable }
   }
 
-  function applyMathValues(fields: WorksheetValueFields, all: boolean) {
-    const operation = fields.numberSecondMin !== undefined || fields.numberSecondMax !== undefined
-      ? worksheetOperandOperation(activeBlock.exerciseType) : undefined
-    const problemPrecision = worksheetValueKind(activeBlock) === 'problem'
+  const applyMathValues: ApplyMathValues = (fields, scope) => {
+    const defaults = {
+      numberMin: undefined, numberMax: undefined, numberSecondMin: undefined, numberSecondMax: undefined,
+      numberResultMax: undefined, numberDecimals: undefined, numberDecimalPlacesMin: undefined,
+      numberDecimalPlaces: undefined, numberSecondDecimalPlacesMin: undefined, numberSecondDecimalPlaces: undefined,
+    }
     let applied = 0
     let skipped = 0
     let firstError: string | undefined
     const updated = pages.map((page, index) => {
-      if ((!all && index !== pageIndex) || (page.domain !== 'algèbre' && page.domain !== 'géométrie')) return page
+      if ((scope !== 'document' && index !== pageIndex) || page.domain !== pages[pageIndex]?.domain) return page
       let changed = false
       const blocks = pageBlocks(page).map((block, blockIndex) => {
-        const kind = worksheetValueKind(block)
-        if (!kind || (kind === 'problem') !== problemPrecision || (operation && worksheetOperandOperation(block.exerciseType) !== operation)) return block
-        const next: ExerciseBlock = { ...block, ...fields, numberLibre: true,
+        if ((scope === 'exercise' && blockIndex !== safeBlockIndex) || !compatibleWorksheetValues(activeBlock, block)) return block
+        const next: ExerciseBlock = { ...block, ...(fields ?? defaults), numberLibre: fields ? true : undefined,
           ...(block.exerciseType === COUNT_COLLECTIONS && { countingCollectionQuantities: undefined }) }
-        const problem = worksheetValueError(next)
+        const problem = fields && worksheetValueError(next)
         if (problem) {
           skipped++
           firstError ??= problem
@@ -595,7 +597,7 @@ export function usePageConfig({
             ...(patch.exerciseType != null ? {
               ...clearLibreContentFreeze(), libreId: undefined, questionGapPx: undefined, columnGapPx: undefined, inlineBlankPx: undefined,
               ...(patch.exerciseType !== activeBlock.exerciseType && {
-                questionPaddingPx: undefined, answerLineWidthPx: undefined, answerLineAutoWidth: undefined,
+                questionPaddingPx: undefined, columnPaddingPx: undefined, answerLineWidthPx: undefined, answerLineAutoWidth: undefined,
               }),
               coordSymmetryAxis: undefined,
               ...spacingForType(patch.exerciseType, patch.domain),

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
 import { ColumnsToggle } from './QuestionsColumnsFields'
@@ -8,12 +8,13 @@ import { CHOCOLATE_PORTION_MAX, pictureMathTypes } from '@/math/arithmetic-pictu
 import { columnGridColumns, COLUMN_GRID_MAX, COLUMN_GRID_MIN, decimalColumnDefaults, hasAdjustableColumnGrid, isColumnDivision, isDecimalColumnDivision, isDecimalColumnMultiplication, MAX_DECIMAL_COLUMN_DIVISOR, usesRandomColumnDecimals } from '@/math/column-arith'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
-import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
+import { worksheetAllowsDecimals, worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN } from '@/math/priority-calculation'
 import { hasPythagorasValues } from '@/math/pythagoras'
 
-export type ApplyMathValues = (fields: WorksheetValueFields, all: boolean) => { applied: number; message: string }
+export type WorksheetSettingsScope = 'exercise' | 'page' | 'document'
+export type ApplyMathValues = (fields: WorksheetValueFields | undefined, scope: WorksheetSettingsScope) => { applied: number; message: string }
 
 const decimalPlaceOptions = Array.from({ length: MAX_FREE_DECIMAL_PLACES + 1 }, (_, i) => <option key={i} value={i}>{i}</option>)
 const columnGridChoices = Array.from({ length: COLUMN_GRID_MAX - COLUMN_GRID_MIN + 1 }, (_, i) => i + COLUMN_GRID_MIN)
@@ -33,14 +34,18 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const form = divisionPictureForm(block.numeracyVariant)
   const capacity = divisionPicture ? divisionPictureStyle(form)
     : chocolateDivision ? { capacityMin: 1, capacityMax: CHOCOLATE_PORTION_MAX } : undefined
-  const operands = operation === '^' ? ['Base', 'Exposant'] : divisionPicture ? {
+  const fractions = kind === 'fractions'
+  const hasTwoBounds = fractions || Boolean(operation)
+  const operands = fractions ? ['Numérateur', 'Dénominateur'] : operation === '^' ? ['Base', 'Exposant'] : divisionPicture ? {
     crayons: ['Crayons', 'Places'], glaces: ['Boules', 'Par plateau'], billes: ['Billes', 'Par lettre'],
   }[form] : chocolateDivision ? ['Carrés', 'Par fois']
-    : operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
-  const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
+    : operation === '÷' ? ['Dividende', 'Diviseur']
+    : operation === '×' ? ['Premier facteur', 'Deuxième facteur']
+    : ['Premier nombre', (block.lineTermCount ?? 2) > 2 ? 'Autres nombres' : 'Deuxième nombre']
+  const allowsDecimals = worksheetAllowsDecimals(block)
   const collection = block.exerciseType === COUNT_COLLECTIONS
   const dotDrawing = block.exerciseType === CONNECT_NUMBERS
-  const inputBounds = operation === '^' ? { min: 1, max: 999, step: 1, inputMode: 'numeric' as const }
+  const inputBounds = fractions ? { min: 1, max: 11, step: 1, inputMode: 'numeric' as const } : operation === '^' ? { min: 1, max: 999, step: 1, inputMode: 'numeric' as const }
     : collection || divisionPicture || dotDrawing ? {
     min: 1, max: collection ? COUNTING_COLLECTION_MAX : dotDrawing ? 100 : DIVISION_PICTURE_MAX_TOTAL, step: 1, inputMode: 'numeric' as const,
   }
@@ -56,6 +61,8 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const decimalDivision = isDecimalColumnDivision(block.exerciseType)
   const integerDivisor = isColumnDivision(block.exerciseType) || decimalDivision
   const separatePrecision = !columnDecimals && (kind === 'operands' || kind === 'column-multiplication')
+  const scopeId = useId()
+  const [scope, setScope] = useState<WorksheetSettingsScope>('exercise')
   const [edits, setEdits] = useState<WorksheetValueFields>({})
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
   const fields = {
@@ -72,17 +79,17 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
     setEdits(current => ({ ...current, ...patch }))
     setFeedback(undefined)
   }
-  function apply(all: boolean) {
+  function apply() {
     if (error) return
     const { numberMin, numberMax, numberSecondMin, numberSecondMax, numberResultMax, numberDecimals,
       numberDecimalPlacesMin, numberDecimalPlaces, numberSecondDecimalPlacesMin, numberSecondDecimalPlaces } = fields
     const result = onApply({ numberMin, numberMax,
-      ...(operation && { numberSecondMin, numberSecondMax }),
+      ...(hasTwoBounds && { numberSecondMin, numberSecondMax }),
       ...(worksheetHasResultMax(kind) && { numberResultMax }),
       ...(allowsDecimals && { numberDecimals, numberDecimalPlaces: swissMoney ? 2 : numberDecimalPlaces }),
       ...((separatePrecision || decimalBounds) && { numberSecondDecimalPlaces: integerDivisor ? 0 : numberSecondDecimalPlaces }),
       ...(decimalBounds && { numberDecimalPlacesMin, numberSecondDecimalPlacesMin }),
-    }, all)
+    }, scope)
     setFeedback(result)
     if (result.applied) setEdits({})
   }
@@ -102,9 +109,10 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
       ? `(${summary}) ${operation} (${display(range.secondMin ?? range.min)} à ${display(range.secondMax ?? range.max)})` : summary}</small></summary>
     <form noValidate onSubmit={event => {
       event.preventDefault()
-      apply(false)
+      apply()
     }}>
       <div className="number-libre-fields">
+        {kind === 'geometry-story' && <p className="worksheet-value-help">Bornes communes aux valeurs tirées. Les mesures de chaque problème se règlent aussi dans la question.</p>}
         {problem ? <div className="worksheet-value-bounds">
           <label className="select-shell">
             <span>Min</span>
@@ -120,35 +128,35 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           </label>
         </div> : <div className="worksheet-value-bounds">
           <label className="select-shell">
-            <span>{operation ? `${operands[0]} min` : 'Min'}</span>
+            <span>{hasTwoBounds ? `${operands[0]} min` : 'Min'}</span>
             <NumberEntry className="pill-input" {...inputBounds} value={fields.numberMin}
               onChange={event => change({ numberMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
-            <span>{operation ? `${operands[0]} max` : 'Max'}</span>
+            <span>{hasTwoBounds ? `${operands[0]} max` : 'Max'}</span>
             <NumberEntry className="pill-input" {...inputBounds} value={fields.numberMax}
               onChange={event => change({ numberMax: event.currentTarget.valueAsNumber })} />
           </label>
         </div>}
-        {operation && <div className="worksheet-value-bounds">
+        {hasTwoBounds && <div className="worksheet-value-bounds">
           <label className="select-shell">
             <span>{operands[1]} min</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={integerDivisor || operation === '^' ? 1 : capacity?.capacityMin ?? 0} max={operation === '^' ? 15 : decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
+              min={fractions ? 2 : integerDivisor || operation === '^' ? 1 : capacity?.capacityMin ?? 0} max={fractions ? 12 : operation === '^' ? 15 : decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMin}
               onChange={event => change({ numberSecondMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
             <span>{operands[1]} max</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={integerDivisor || operation === '^' ? 1 : capacity?.capacityMin ?? 0} max={operation === '^' ? 15 : decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
+              min={fractions ? 2 : integerDivisor || operation === '^' ? 1 : capacity?.capacityMin ?? 0} max={fractions ? 12 : operation === '^' ? 15 : decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMax}
               onChange={event => change({ numberSecondMax: event.currentTarget.valueAsNumber })} />
           </label>
         </div>}
         {worksheetHasResultMax(kind) && <label className="select-shell worksheet-result-max">
           <span>Résultat max</span>
-          <input className="pill-input" type="number" inputMode="decimal" min={0} step="any"
+          <input className="pill-input" type="number" inputMode={allowsDecimals ? "decimal" : "numeric"} min={0} step={allowsDecimals ? "any" : 1}
             value={fields.numberResultMax ?? ''}
             onChange={event => change({ numberResultMax: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
         </label>}
@@ -164,20 +172,6 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
                 onClick={() => change({ numberDecimals: true })}>Avec</button>
             </div>
           </div>}
-          <div className="worksheet-value-actions">
-            <button type="submit" className="print-chip is-icon" title="Appliquer les valeurs à la fiche"
-              aria-label="Appliquer les valeurs à la fiche" disabled={Boolean(error)}>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 3h8l4 4v14H6zm8 0v4h4M9 14l2 2 4-4" />
-              </svg>
-            </button>
-            <button type="button" className="print-chip is-icon" title="Appliquer les valeurs à toutes les fiches"
-              aria-label="Appliquer les valeurs à toutes les fiches" disabled={Boolean(error)} onClick={() => apply(true)}>
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 9v12h12M6 6v12h12M9 3h8l4 4v8H9zm8 0v4h4" />
-              </svg>
-            </button>
-          </div>
         </div>
         {swissMoney && fields.numberDecimals && <small>Montants par pas de 0,05 CHF</small>}
         {columnDecimals && !decimalBounds && fields.numberDecimals && <small>{integerDivisor
@@ -213,6 +207,23 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
             {decimalPlaceOptions}
           </SelectBox>}
         </>}
+      </div>
+      <div className="worksheet-settings-apply">
+        <label htmlFor={scopeId} className="select-shell">
+          <span>Appliquer les valeurs à</span>
+          <select id={scopeId} className="pill-input" value={scope}
+            onChange={event => setScope(event.currentTarget.value as WorksheetSettingsScope)}>
+            <option value="exercise">Cet exercice</option>
+            <option value="page">Cette page · exercices compatibles</option>
+            <option value="document">Toute la fiche · exercices compatibles</option>
+          </select>
+        </label>
+        <button type="submit" className="button small secondary" disabled={Boolean(error)}>Appliquer les valeurs</button>
+        {block.numberLibre && <button type="button" className="button small secondary" onClick={() => {
+          const result = onApply(undefined, scope)
+          setFeedback(result)
+          if (result.applied) setEdits({})
+        }}>Rétablir les valeurs par défaut</button>}
       </div>
       {error && <p role="alert" className="libre-field-error">{error}</p>}
       {feedback && <small role="status">{feedback.message}</small>}

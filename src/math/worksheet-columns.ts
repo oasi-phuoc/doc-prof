@@ -35,6 +35,11 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'determinant-fill', 'dictee-grid', 'count-sound', 'read-phrases', 'audio-match', 'audio-order', 'word-search',
 ])
 
+const fullWidthLayouts = new Set<MathItem['layout']>([
+  'acm', 'card-grid', 'calligraphy', 'count-icons', 'equation', 'gattegno-chart',
+  'glossary', 'metro-map', 'societe-support', 'symmetry-grid', 'theory',
+])
+
 const fixedWorksheetGrids = new Set([
   'nombres-compter-jusqua-100', 'nombres-denombrer-collections', 'grandeurs-sur-la-ligne',
   'figures-completer-carres-quadrillage', 'figures-entourer', 'figures-colorier-mosaique',
@@ -53,7 +58,8 @@ export function worksheetColumnChoices(block: WorksheetBlock, domain: Domain, ch
   return choices.filter(columns => columns <= largestGroup && worksheetBlockColumns({ ...block, columns }) === columns)
 }
 
-export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
+export function worksheetBlockColumns({ columns, exerciseType, items, compactColumns }: WorksheetBlock): number {
+  const count = Math.max(1, Math.min(columns ?? 1, compactColumns ? 2 : 3))
   if (exerciseType === SYMMETRY_WORKSHOP) return Math.max(1, Math.min(items.length, 3))
   if (exerciseType === REFLECTION_GRID_EXERCISE) return items.length > 1 && items.every(({ isometry }) =>
     isometryReflectionAxis(isometry?.variant, isometry?.reflectionAxis) === 'x') ? 2 : 1
@@ -62,7 +68,12 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
   if (isIsometryExercise(exerciseType) || exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
     isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions ||
     exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES) return 1
-  if (hasThreePowerColumns(exerciseType) || hasThreeRootColumns(exerciseType)) return columns ?? 3
+  if (items.some(item => fullWidthLayouts.has(item.layout) ||
+    item.layout === 'coord' && exerciseType !== 'transformations-tracer-axes' ||
+    (item.layout === 'text' || item.layout === 'geo') && (item.calcAnswer || item.responseAnswer || item.prompt?.includes('\n')) ||
+    item.logistiqueTable || item.logistiqueNarrative)) return 1
+
+  if (hasThreePowerColumns(exerciseType) || hasThreeRootColumns(exerciseType)) return Math.min(columns ?? 3, compactColumns ? 2 : 3)
   if (isMathCardPractice(exerciseType)) return Math.min(columns ?? 2, 2)
   if (exerciseType === DECIMAL_EQUAL_RESULTS || isDecimalSurfaceCalculation(exerciseType)) return 1
   if ([FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS, 'multiples-reconnaitre', 'decimaux-droite-graduee', 'decimaux-bonne-place'].includes(exerciseType) || isIntegerTrackPractice(exerciseType)) return 1
@@ -87,5 +98,8 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
     (isFundamentalPractice(exerciseType) && exerciseType !== SHAPE_PRACTICE) ||
     items.some(({ layout }) => internalGridLayouts.has(layout))) return 1
   if (isGuidedColumnType(exerciseType) || exerciseType === SHAPE_PRACTICE) return Math.min(columns ?? 2, 2)
-  return columns ?? 1
+  // Limite les formats qui doivent garder le calcul, le signe et les retenues côte à côte.
+  if (compactColumns && items.some(({ layout, digitsA }) =>
+    layout === 'division-column' || layout === 'op-table' || (layout === 'column' || layout === 'column-empty') && (digitsA?.length ?? 0) > 5)) return 1
+  return count
 }

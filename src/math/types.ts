@@ -1518,6 +1518,7 @@ export type ExerciseBlock = {
   questionPaddingPx?: number
   perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
+  columnPaddingPx?: number
   santeMatchEdits?: Record<string, import('@/sante/pratique-types').SanteMatchEdit>
   santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
   santeDiagramFormat?: import('@/sante/pratique-types').SanteDiagramFormat
@@ -1542,7 +1543,10 @@ export type ExerciseBlock = {
   countIconTotal?: number
 }
 
+export type WorksheetMargins = Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>
+
 export type PageConfig = ExerciseBlock & {
+  worksheetMargins?: WorksheetMargins
   domain: Domain
   /** Indique que la page de consignes ouvre une copie personnalisée du TPM ou du TCM. */
   customMathAssessment?: true
@@ -1585,11 +1589,13 @@ export type WorksheetBlock = {
   answerLineWidthPx?: number
   answerLineAutoWidth?: boolean
   items: MathItem[]
+  compactColumns?: boolean
   columns: number
   questionGapPx?: number
   questionPaddingPx?: number
   perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
+  columnPaddingPx?: number
   exerciseType: string
   intervalStep?: number
   soutienSourceWords?: Pick<ExerciseBlock, 'soutienExcludeWords' | 'soutienType1Words' | 'soutienType5Words' | 'soutienType5Articles'>

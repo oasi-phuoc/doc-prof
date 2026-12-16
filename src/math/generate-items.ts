@@ -101,9 +101,13 @@ import {
 const PICTURE_ADDITION_PAIRS = Array.from({ length: PICTURE_ADDITION_MAX_TOTAL - 1 }, (_, a) =>
   Array.from({ length: PICTURE_ADDITION_MAX_TOTAL - a - 1 }, (_, b) => [a + 1, b + 1] as const)).flat()
 
-function generatePictureAdditions(count: number, rng: Rng): MathItem[] {
+function generatePictureAdditions(count: number, rng: Rng, range?: NumberRange): MathItem[] {
   const objects = shuffle(rng, ['apple', 'cup', 'book'] as const)
-  return shuffle(rng, PICTURE_ADDITION_PAIRS).slice(0, count).map(([a, b], index) => ({
+  const pairs = range ? PICTURE_ADDITION_PAIRS.filter(([a, b]) => a >= range.min && a <= range.max &&
+    b >= (range.secondMin ?? range.min) && b <= (range.secondMax ?? range.max) &&
+    a + b <= (range.resultMax ?? Infinity)) : PICTURE_ADDITION_PAIRS
+  if (!pairs.length) return [noWorksheetValues()]
+  return shuffle(rng, pairs).slice(0, count).map(([a, b], index) => ({
     ...inlineOp('+', a, b, a + b),
     additionObject: objects[index % objects.length]!,
   }))
@@ -201,7 +205,7 @@ export function generateItems(
   const comparison = comparisonItems(typeId, count, rng, undefined, undefined, undefined, difficulty, range?.resultMax === undefined ? undefined : range)
   if (comparison) return comparison
   if (typeId === SUBTRACTION_IMAGES) return subtractionObjectItems(rng, count)
-  if (typeId === PICTURE_ADDITIONS) return generatePictureAdditions(count, rng)
+  if (typeId === PICTURE_ADDITIONS) return generatePictureAdditions(count, rng, range)
   const tpm = tryGenerateTpmItems(typeId, count, rng)
   if (tpm) return tpm
   const tcmCsc = tryGenerateTcmCscItems(typeId, count, rng, worksheetSeed)
@@ -212,9 +216,9 @@ export function generateItems(
     return generateFractionFigures(rng, count, typeId === 'fractions-colorier' ? 'color' : 'read')
   }
   if (typeId === 'fractions-vers-decimal') return generateFractionDecimals(rng, count)
-  if (typeId === 'fractions-comparer') return fractionComparisonItems(count, rng)
+  if (typeId === 'fractions-comparer') return fractionComparisonItems(count, rng, range)
   if (Object.hasOwn(FRACTION_OPERATIONS, typeId)) {
-    return fractionOperationItems(FRACTION_OPERATIONS[typeId as keyof typeof FRACTION_OPERATIONS], count, rng, coordOptions?.numeracyVariant)
+    return fractionOperationItems(FRACTION_OPERATIONS[typeId as keyof typeof FRACTION_OPERATIONS], count, rng, coordOptions?.numeracyVariant, range)
   }
   if (typeId === 'decimaux-comparer') return decimalComparisonItems(count, rng, range)
   const decimalDefaults = isDecimalColumnDivision(typeId) ? DECIMAL_DIVISION_COLUMN_RANGE : decimalColumnDefaults(typeId)

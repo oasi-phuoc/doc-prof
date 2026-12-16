@@ -68,7 +68,6 @@ import {
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isDraftPadExercise } from '@/math/catalog'
 import { COUNT_COLLECTIONS, DEFAULT_COUNTING_COLLECTION_TEMPLATE } from '@/math/counting-collections'
-import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock, ExerciseType } from '@/math/types'
 import { tcfPeSlotDefaults } from '@/tcf/pe-defaults'
 import { tcfNiveauFromDifficulty } from '@/tcf/catalog'
@@ -301,13 +300,12 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     problemSelection: prev?.exerciseType === type.id ? prev.problemSelection : undefined,
     problemHelp: prev?.exerciseType === type.id ? prev.problemHelp : undefined,
     problemTextLevel: prev?.exerciseType === type.id ? prev.problemTextLevel : undefined,
-    ...((type.id === ILLUSTRATED_DIVISION || type.id === 'puissances-calcul' || prev?.exerciseType === 'puissances-calcul') && prev?.exerciseType !== type.id && {
+    ...(prev?.exerciseType !== type.id && {
       numberLibre: undefined, numberMin: undefined, numberMax: undefined, numberResultMax: undefined,
+      numberSecondMin: undefined, numberSecondMax: undefined, numberDecimals: undefined,
+      numberDecimalPlaces: undefined, numberSecondDecimalPlaces: undefined,
+      numberDecimalPlacesMin: undefined, numberSecondDecimalPlacesMin: undefined,
     }),
-    numberSecondMin: prev?.exerciseType === type.id ? prev.numberSecondMin : undefined,
-    numberSecondMax: prev?.exerciseType === type.id ? prev.numberSecondMax : undefined,
-    numberDecimalPlacesMin: prev?.exerciseType === type.id ? prev.numberDecimalPlacesMin : undefined,
-    numberSecondDecimalPlacesMin: prev?.exerciseType === type.id ? prev.numberSecondDecimalPlacesMin : undefined,
     ...clearLibreContentFreeze(),
     santeDefinitionFormat: undefined,
     santeDiagramFormat: undefined,

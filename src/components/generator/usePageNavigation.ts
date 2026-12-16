@@ -36,12 +36,11 @@ import {
 import { buildTpfFamilyTestPages, tcfConsignesPage } from '@/tcf/generate'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { randomSeed } from '@/math/rng'
-import { worksheetOperandOperation, worksheetValueError, worksheetValueKind } from '@/math/worksheet-values'
+import { compatibleWorksheetValues, worksheetValueError } from '@/math/worksheet-values'
 import { isColumnMultiplication } from '@/math/column-arith'
 import { CROSSED_NUMBERS } from '@/math/worksheet-practice'
 import { isProblemStudyType } from '@/math/problem-study'
 import { isPicturePyramid } from '@/math/arithmetic-pictures'
-import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import {
   buildTpmTestPages,
   isTpmDomain,
@@ -147,20 +146,15 @@ export function buildTopicWorksheetPages(
     for (const [id, type] of types) if (!ordered.has(id)) ordered.set(id, type)
   }
   const expandVariants = domain === 'algèbre' || domain === 'géométrie'
-  const problemPrecision = worksheetValueKind(block) === 'problem'
-  const sourceOperation = block.numberSecondMin !== undefined || block.numberSecondMax !== undefined
-    ? worksheetOperandOperation(block.exerciseType) : undefined
   return [...ordered.values()].flatMap(type => {
     const config = { ...defaults, ...applyType(type, block), ...spacingForType(type.id, domain), difficulty: block.difficulty }
     if (!expandVariants) return [config]
     return mathTopicVariants(type.id).map(variant => {
       const page = { ...config, ...variant }
-      const kind = worksheetValueKind(page)
-      const operation = worksheetOperandOperation(page.exerciseType)
-      if (!block.numberLibre || !kind || (kind === 'problem') !== problemPrecision || (sourceOperation && operation !== sourceOperation)) return page
+      if (!block.numberLibre || !compatibleWorksheetValues(block, page)) return page
       const withValues = { ...page, numberLibre: true, numberMin: block.numberMin, numberMax: block.numberMax,
-        numberSecondMin: operation ? block.numberSecondMin : undefined,
-        numberSecondMax: operation ? block.numberSecondMax : undefined,
+        numberSecondMin: block.numberSecondMin,
+        numberSecondMax: block.numberSecondMax,
         numberResultMax: block.numberResultMax,
         numberDecimals: block.numberDecimals, numberDecimalPlaces: block.numberDecimalPlaces,
         numberSecondDecimalPlaces: block.numberSecondDecimalPlaces,
@@ -300,8 +294,6 @@ export function usePageNavigation({
         ?? nextChoice
       : nextChoice
     const fields = applyType(nextType, activeBlock)
-    const resetBounds = activeBlock.exerciseType !== nextType.id &&
-      (nextType.id === ILLUSTRATED_DIVISION || nextType.id === 'puissances-calcul' || activeBlock.exerciseType === 'puissances-calcul')
     const isSoutienNext = nextType.topic.startsWith('soutien-')
     const count = nextType.id === PRIORITY_PLACE_GROUPS || nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
       isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id) || isProblemStudyType(nextType.id)
@@ -403,18 +395,6 @@ export function usePageNavigation({
       coordUnitSquares: fields.coordUnitSquares,
       coordOriginCol: fields.coordOriginCol,
       coordOriginRow: fields.coordOriginRow,
-      numberSecondMin: fields.numberSecondMin, numberSecondMax: fields.numberSecondMax,
-      ...(resetBounds ? {
-        numberLibre: fields.numberLibre, numberMin: fields.numberMin, numberMax: fields.numberMax, numberResultMax: fields.numberResultMax,
-      } : {
-        numberLibre: activeBlock.numberLibre, numberMin: activeBlock.numberMin, numberMax: activeBlock.numberMax,
-        numberResultMax: activeBlock.numberResultMax,
-      }),
-      numberDecimals: activeBlock.numberDecimals,
-      numberDecimalPlacesMin: fields.numberDecimalPlacesMin,
-      numberDecimalPlaces: activeBlock.numberDecimalPlaces,
-      numberSecondDecimalPlacesMin: fields.numberSecondDecimalPlacesMin,
-      numberSecondDecimalPlaces: activeBlock.numberSecondDecimalPlaces,
       quadLibre: isQuadExercise(nextType.id) ? activeBlock.quadLibre : undefined,
       quadShapes: isQuadExercise(nextType.id) ? activeBlock.quadShapes : undefined,
     }

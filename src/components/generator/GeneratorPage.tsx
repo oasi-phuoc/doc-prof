@@ -1,3 +1,5 @@
+import { WorksheetMarginsFields } from './WorksheetMarginsFields'
+import type { WorksheetSettingsScope } from './FreeNumberControls'
 import { GeneratorMobileToolbar, useGeneratorMobile } from './GeneratorMobileToolbar'
 import { GeneratorWorkspace } from './GeneratorWorkspace'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -105,6 +107,7 @@ import {
   pageAsConfig,
   pageBlocks,
   replacePageBlock,
+  swapPageExercises,
   setPageBlock,
 } from '@/math/page-model'
 import { createRng, randomSeed } from '@/math/rng'
@@ -113,6 +116,7 @@ import type {
   ExerciseBlock,
   PageConfig,
   WorksheetPage,
+  WorksheetMargins,
   PreviewMode,
 } from '@/math/types'
 
@@ -193,9 +197,12 @@ export function GeneratorPage({
   const [documentActionsTarget, setDocumentActionsTarget] = useState<HTMLDivElement | null>(null)
   const [pdfFeedbackTarget, setPdfFeedbackTarget] = useState<HTMLDivElement | null>(null)
   const [activityOptionsMenu, setActivityOptionsMenu] = useState<ActivityOptionsMenu | null>(null)
+  const layoutTriggerRef = useRef<HTMLElement | null>(null)
+  const [exerciseNotice, setExerciseNotice] = useState('')
   const editorFocusRef = useRef<HTMLElement | null>(null)
   const changeLibreView = (view: 'editor' | 'preview') => {
     if (view === libreView && !activityOptionsMenu) return
+    layoutTriggerRef.current = null
     setActivityOptionsMenu(null)
     setLibreView(view)
     requestAnimationFrame(() => {
@@ -211,6 +218,13 @@ export function GeneratorPage({
   function changeActivityOptions(next: ActivityOptionsMenu | null) {
     if (isMobile && next) setLibreView('editor')
     setActivityOptionsMenu(next)
+    if (next === null && layoutTriggerRef.current) {
+      const trigger = layoutTriggerRef.current
+      layoutTriggerRef.current = null
+      if (isMobile) setLibreView('preview')
+      requestAnimationFrame(() => { if (trigger.isConnected) trigger.focus({ preventScroll: true }) })
+      return
+    }
     if (isMobile && next === null && activityOptionsMenu) {
       requestAnimationFrame(() => {
         const field = editorFocusRef.current
@@ -247,17 +261,6 @@ export function GeneratorPage({
     const value=applyBaseFontSize(size,true,activePage.domain)
     setFontSizes(current=>({...current,[activePage.domain==='tcm-csc'?'csc':activePage.domain==='tcm-cfr'?'cfr':'default']:value}))
   }
-  const changeExerciseGap = (value: number) => {
-    if (!Number.isInteger(value) || value < 0 || value > 80) return
-    setPages((current) => current.map((page) => {
-      if (page.domain !== 'tcm-csc') return page
-      const extraBlocks = page.extraBlocks?.some((block) => block.exerciseGapPx != null)
-        ? page.extraBlocks.map((block) => (block.exerciseGapPx == null ? block : { ...block, exerciseGapPx: undefined }))
-        : page.extraBlocks
-      return page.exerciseGapPx === value && extraBlocks === page.extraBlocks ? page : { ...page, exerciseGapPx: value, extraBlocks }
-    }))
-  }
-
   const mathLayoutKey = useMemo(() => ({}), [
     seed, sheetFormat, hideChrome, fontSizes, sheetFont, sheetMargin, pageBorder, institutional, mode, evalMode,
   ])
@@ -420,7 +423,6 @@ export function GeneratorPage({
   const editCoordinates = activeProfile === 'points-de-reperage' || activeProfile === 'symetrie'
   const placeCoordinates = activeProfile === 'symetrie' ||
     (activeProfile === 'points-de-reperage' && Boolean(activeBlock.coordLibre) && !activeBlock.libreItems?.length)
-  const spacingKey = spacingPreferenceKey(draftOwner, activePage.domain, activeBlock.exerciseType, sheetFormat)
   const spacingForType = (type: string, domain = activePage.domain) =>
     readSpacingPreferences(spacingPreferenceKey(draftOwner, domain, type, sheetFormat))
   const arithmetic = isCalculationProfile(activeProfile)
@@ -444,11 +446,11 @@ export function GeneratorPage({
         if ((live.domain === 'algèbre' || live.domain === 'géométrie') && previous.difficulty !== block.difficulty) {
           return applied
         }
-        const { inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx,
+        const { columns, inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx, columnPaddingPx, plainInstructionColors, perimeterOutlineColor,
           answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds } = block
         const displayed = { ...previous,
-          inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx,
+          columns, inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx, columnPaddingPx, plainInstructionColors, perimeterOutlineColor,
           answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds }
         if (sameActivityInput(pageAsConfig(live, block), pageAsConfig(live, displayed))) return applied
@@ -535,7 +537,8 @@ export function GeneratorPage({
   const [countLimit, setCountLimit] = useState('')
   const countLimitKey = JSON.stringify([
     pageIndex, safeBlockIndex, activeBlock.exerciseType, activeBlock.count,
-    activeBlock.questionGapPx, activeBlock.questionPaddingPx, activeBlock.answerLineWidthPx, activeBlock.answerLineAutoWidth,
+    activeBlock.questionGapPx, activeBlock.questionPaddingPx, activeBlock.columnGapPx, activeBlock.columnPaddingPx,
+    activeBlock.answerLineWidthPx, activeBlock.answerLineAutoWidth, activePage.exerciseGapPx, activePage.worksheetMargins,
     activeBlock.columns, sheetFormat, fontSize, hideChrome,
   ])
 
@@ -700,6 +703,7 @@ export function GeneratorPage({
     regenerateBlock,
     canRegenerateBlock,
     logistiqueDrawUnavailable,
+    regenerationNotice,
   } = useGenerateActions({
     pages,
     worksheets,
@@ -878,6 +882,54 @@ export function GeneratorPage({
     selectConfigPage(pageIndex)
   }
 
+  function canSwapExercise(configIndex: number, blockIndex: number, delta: -1 | 1) {
+    const page = pages[configIndex]
+    if (!page || assessment) return false
+    const blocks = pageBlocks(page)
+    return Boolean(blocks[blockIndex] && blocks[blockIndex + delta])
+  }
+
+  function swapExercise(configIndex: number, blockIndex: number, delta: -1 | 1) {
+    if (!canSwapExercise(configIndex, blockIndex, delta)) return
+    const target = blockIndex + delta
+    const swap = (current: PageConfig[]) => current.map((page, index) =>
+      index === configIndex ? swapPageExercises(page, blockIndex, target) : page)
+    setPages(swap)
+    setLibreSnapshot(current => current && swap(current))
+    if (configIndex !== pageIndex) selectConfigPage(configIndex)
+    setBlockIndex(target)
+    setExerciseNotice(delta < 0 ? 'Exercice déplacé vers le haut.' : 'Exercice déplacé vers le bas.')
+  }
+
+  function applyActivityLayout(patch: Partial<ExerciseBlock>, scope: WorksheetSettingsScope) {
+    setPages(current => current.map((page, index) => {
+      if (scope !== 'document' && index !== pageIndex) return page
+      return pageBlocks(page).reduce<PageConfig>((result, block, position) => {
+        if (scope === 'exercise' && position !== safeBlockIndex || block.exerciseType !== activeBlock.exerciseType) return result
+        return setPageBlock(result, position, patch)
+      }, page)
+    }))
+  }
+
+  function changeWorksheetMargins(patch: WorksheetMargins, all: boolean) {
+    setPages(current => current.map((page, index) => all || index === pageIndex
+      ? { ...page, worksheetMargins: { ...page.worksheetMargins, ...patch } } : page))
+  }
+
+  function changeExerciseGap(value: number | undefined, all: boolean) {
+    setPages(current => current.map((page, index) => all || index === pageIndex
+      ? { ...page, exerciseGapPx: value } : page))
+  }
+
+  function openExerciseLayout(index: number, half: 'left' | 'right' | undefined, sheet: WorksheetPage, trigger: HTMLElement) {
+    const configIndex = sheet.configIndex ?? pageIndex
+    if (configIndex !== pageIndex) selectConfigPage(configIndex)
+    setBlockIndex(index)
+    if (half) setEditableHalf(half)
+    layoutTriggerRef.current = trigger
+    changeActivityOptions('layout')
+  }
+
   const documentDomain = pages[0]?.domain ?? activePage.domain
   const automaticLogistiqueTitle = useMemo(() => isLogistiqueDomain(documentDomain)
     ? logistiqueDocumentTitle(previewSource ?? pages, evalMode, evalMode) : undefined,
@@ -901,6 +953,13 @@ export function GeneratorPage({
     mode,
     ...chromeProps,
     hideChrome,
+    onOpenExerciseLayout: openExerciseLayout,
+    exerciseMoveOptions: (index: number, sheet: WorksheetPage) => {
+      const configIndex = sheet.configIndex ?? pageIndex
+      return [canSwapExercise(configIndex, index, -1), canSwapExercise(configIndex, index, 1)] as const
+    },
+    onMoveExercise: (index: number, delta: -1 | 1, sheet: WorksheetPage) =>
+      swapExercise(sheet.configIndex ?? pageIndex, index, delta),
     onRegenerateBlock: (index: number, half: 'left' | 'right' | undefined, page: WorksheetPage) =>
       regenerateBlock(index, half, undefined, true, page.configIndex ?? pageIndex),
     canRegenerateBlock: (index: number, half: 'left' | 'right' | undefined, page: WorksheetPage) =>
@@ -921,7 +980,10 @@ export function GeneratorPage({
     onChooseAssessmentActivity: frenchAssessmentStatus === 'standard' ? copyAssessment : undefined,
     liveCoordQuestions: activeProfile === 'questions-de-reperage',
     editCoordinates,
-    spacingPreferenceKey: spacingKey,
+    applyActivityLayout,
+    compactColumns: doubleA5,
+    moveActivity: !assessment && pageExerciseBlocks.length > 1
+      ? (delta: -1 | 1) => swapExercise(pageIndex, safeBlockIndex, delta) : undefined,
     recovery: draftOwner ? (
       <DraftRecovery
         drafts={libreDraft.available}
@@ -1013,8 +1075,6 @@ export function GeneratorPage({
     onPrintCorrectionsChange: setPrintCorrections,
     hideChrome,
     onHideChromeChange: setHideChrome,
-    exerciseGap: activePage.domain === 'tcm-csc' ? activePage.exerciseGapPx ?? 50 : undefined,
-    onExerciseGapChange: changeExerciseGap,
     pageBorder,
     onPageBorderChange: (on) => {
       setPageBorder(on)
@@ -1026,6 +1086,12 @@ export function GeneratorPage({
       storeSheetMargin(margin, activePage.domain)
     },
   }
+
+  const oddPage = (previewSheetIndex + 1) % 2 === 1
+  const marginDefaults = doubleA5 ? { top: 8, right: 9, bottom: 7, left: 9 }
+    : activePage.domain === 'jeux' ? { top: 10, right: 12, bottom: 8, left: 12 }
+    : { top: 12, bottom: 10, left: sheetMargin === 'symmetric' ? 20 : oddPage ? 30 : 10,
+      right: sheetMargin === 'symmetric' ? 20 : oddPage ? 10 : 30 }
 
   const showCorrectionToggle = !(ctx.isCalliDomain || ctx.isJeuxDomain || activePage.domain === 'acm')
   const documentMode = showModeSwitch && (
@@ -1171,6 +1237,10 @@ export function GeneratorPage({
         {openedFiche?.notice && <p role="status" className="no-print">{openedFiche.notice}</p>}
         {isLogistiqueDomain(activePage.domain) && logistiqueDrawUnavailable &&
           <p role="status" className="no-print">Le tirage ne peut pas être renouvelé avec les places et les questions disponibles.</p>}
+        <span className="visually-hidden no-print" role="status">{exerciseNotice}</span>
+        {regenerationNotice && <p className="worksheet-action-feedback no-print" role="status">
+          {regenerationNotice.message}
+        </p>}
         <WorksheetImageProvider enabled overrides={imageOverrides} onChange={setImageOverrides}>
         <GeneratorWorkspace
           data-libre-view={libreView}
@@ -1205,7 +1275,12 @@ export function GeneratorPage({
             onOptionsMenu={changeActivityOptions}
             mobileStructureTarget={isMobile ? mobileStructureTarget : undefined}
             questionScope={`${activePage.domain}:${pageIndex}:${safeBlockIndex}:${activeBlock.exerciseType}:${editableHalf}`}
-            sheetLayout={<SheetSettings {...sheetSettings} showChromeControls={false} />}
+            sheetLayout={<>
+              <WorksheetMarginsFields values={activePage.worksheetMargins} defaults={marginDefaults}
+                gap={activePage.exerciseGapPx} defaultGap={activePage.domain === 'tcm-csc' ? 50 : 0}
+                showGap={pageExerciseBlocks.length > 1} onMargins={changeWorksheetMargins} onGap={changeExerciseGap} />
+              <SheetSettings {...sheetSettings} showChromeControls={false} />
+            </>}
             sheetChrome={<>
               <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false} />
               <FooterFields {...footerFields} />

@@ -52,7 +52,7 @@ import { problemTextLevelFor } from '@/math/problem-statement'
 import { RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { REFLECTION_GRID_EXERCISE } from '@/math/isometry'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
-import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap } from '@/math/activity-spacing'
+import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap, paperMargin } from '@/math/activity-spacing'
 import { isReperageFormes } from '@/math/coord-reperage'
 import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
@@ -239,6 +239,9 @@ export type WorksheetSheetProps = {
   onToggleFormulaireLetterGrid?: (blockIndex: number) => void
   settingsTarget?: HTMLElement | null
   settingsBlockIndex?: number
+  onOpenExerciseLayout?: (block: number, half: WorksheetSheetProps['asHalf'], page: WorksheetPage, trigger: HTMLElement) => void
+  onMoveExercise?: (block: number, delta: -1 | 1, page: WorksheetPage) => void
+  exerciseMoveOptions?: (block: number, page: WorksheetPage) => readonly [boolean, boolean]
   /** Bouton refresh : régénère uniquement cet exercice (et éventuellement une moitié A5). */
   onRegenerateBlock?: (blockIndex: number, half: 'left' | 'right' | undefined, page: WorksheetPage) => void
   canRegenerateBlock?: (blockIndex: number, half: 'left' | 'right' | undefined, page: WorksheetPage) => boolean
@@ -267,6 +270,8 @@ function useWorksheetExerciseActions(props: WorksheetSheetProps) {
   const current = useRef(props)
   useLayoutEffect(() => { current.current = props }, [props])
   const hasRefresh = Boolean(props.onRegenerateBlock)
+  const hasLayout = Boolean(props.onOpenExerciseLayout)
+  const hasMove = Boolean(props.onMoveExercise)
   const hasDraftGrid = Boolean(props.onToggleDraftGrid)
   const hasOralMode = Boolean(props.onCycleOralAnswerMode)
   const hasForm = Boolean(props.onSelectTcfForm)
@@ -274,6 +279,10 @@ function useWorksheetExerciseActions(props: WorksheetSheetProps) {
   const hasBreak = Boolean(props.onToggleTcfPageBreak)
   const hasFormGrid = Boolean(props.onToggleFormulaireLetterGrid)
   return useMemo(() => ({
+    onOpenExerciseLayout: hasLayout ? (block: number, half: WorksheetSheetProps['asHalf'], trigger: HTMLElement) =>
+      current.current.onOpenExerciseLayout?.(block, half, current.current.page, trigger) : undefined,
+    onMoveExercise: hasMove ? (block: number, delta: -1 | 1) =>
+      current.current.onMoveExercise?.(block, delta, current.current.page) : undefined,
     onRegenerateBlock: hasRefresh ? (block: number, half: WorksheetSheetProps['asHalf']) =>
       current.current.onRegenerateBlock?.(block, half, current.current.page) : undefined,
     onToggleDraftGrid: hasDraftGrid ? (index: number, block: number) =>
@@ -288,7 +297,7 @@ function useWorksheetExerciseActions(props: WorksheetSheetProps) {
       current.current.onToggleTcfPageBreak?.(index, block, question, current.current.page) : undefined,
     onToggleFormulaireLetterGrid: hasFormGrid ? (block: number) =>
       current.current.onToggleFormulaireLetterGrid?.(block) : undefined,
-  }), [hasRefresh, hasDraftGrid, hasOralMode, hasForm, hasExerciseForm, hasBreak, hasFormGrid])
+  }), [hasRefresh, hasLayout, hasMove, hasDraftGrid, hasOralMode, hasForm, hasExerciseForm, hasBreak, hasFormGrid])
 }
 
 function sameSheetProps<T extends { canRegenerateBlock?: WorksheetSheetProps['canRegenerateBlock'] }>(previous: T, next: T) {
@@ -400,17 +409,28 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     ? `a5-half is-${asHalf}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
     : `worksheet-sheet ${parity}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
   const occurrences = new Map<string, number>()
+  const margins = page.worksheetMargins
+  const customStyles = Object.fromEntries((['top', 'right', 'bottom', 'left'] as const).flatMap(side => {
+    const value = paperMargin(margins?.[side])
+    return value == null ? [] : [[`--worksheet-margin-${side}`, `${value}mm`]]
+  }))
   const sheet = (
     <Root
       data-math-correction={mode === 'answers' && (page.domain === 'algèbre' || page.domain === 'géométrie') || undefined}
       data-worksheet-domain={page.domain}
+      data-custom-exercise-gap={page.exerciseGapPx != null || undefined}
       data-worksheet-config={page.configIndex}
       data-worksheet-questions={page.items.length}
       data-algebra-flow={page.measureMathRows || undefined}
       data-worksheet-continuation={page.isContinuation || undefined}
       className={rootClass + domainClass + posterClass + (compactMathHeader ? ' has-compact-math-header' : compactHeader ? ' has-compact-header' : '') +
         (hasLogistiqueStory ? ' has-logistique-story' : '') + (hasCompactLogistiqueActivity ? ' has-compact-logistique-activity' : '')}
-      style={{ '--sheet-columns': sheetColumns, ...(page.domain === 'tcm-csc' ? { '--csc-exercise-gap': `${page.exerciseGapPx ?? 50}px` } : {}) } as CSSProperties}
+      style={{
+        ...customStyles,
+        '--sheet-columns': sheetColumns,
+        '--worksheet-exercise-gap': page.exerciseGapPx == null ? undefined : `${page.exerciseGapPx}px`,
+        '--csc-exercise-gap': page.domain === 'tcm-csc' ? `${page.exerciseGapPx ?? 50}px` : undefined,
+      } as CSSProperties}
     >
       {showHeader ? (
         <InstitutionalDocumentHeader
@@ -434,6 +454,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           const identity = `${blockIndex}:${block.sourceDocumentIndex ?? 0}:${block.itemOffset ?? 0}`
           const occurrence = occurrences.get(identity) ?? 0
           occurrences.set(identity, occurrence + 1)
+          const [canMoveUp, canMoveDown] = props.exerciseMoveOptions?.(blockIndex, page) ?? []
           return <WorksheetExercise key={`${identity}:${occurrence}`}
             block={block} blockIndex={blockIndex} domain={page.domain} pageTitle={page.title}
             headerTitle={institutional.documentTitle.trim() || page.title} showHeader={showHeader}
@@ -447,7 +468,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
             interactiveTcfOptions={interactiveTcfOptions} interactiveTcfPageBreaks={interactiveTcfPageBreaks}
             showExerciseRefresh={showExerciseRefresh} refreshDisabled={canRegenerateBlock?.(blockIndex, asHalf, page) === false}
             coordEdit={settingsBlockIndex === undefined || blockIndex === settingsBlockIndex ? coordEdit : undefined}
-            actions={actions} />
+            canMoveUp={canMoveUp} canMoveDown={canMoveDown} actions={actions} />
         })}
       </SheetBody>
       {showFooter ? (
@@ -481,6 +502,8 @@ type WorksheetExerciseProps = Pick<WorksheetSheetProps,
   pageOralModes: WorksheetPage['oralAnswerModes']
   pageTcfForms: WorksheetPage['tcfFormModes']
   refreshDisabled: boolean
+  canMoveUp?: boolean
+  canMoveDown?: boolean
   pointsPerQuestion: number
   isDraftPadPage: boolean
   activitySettingsTarget: HTMLElement | null | undefined
@@ -488,11 +511,11 @@ type WorksheetExerciseProps = Pick<WorksheetSheetProps,
 
 const WorksheetExercise = memo(function WorksheetExercise({
   block, blockIndex, domain, pageTitle, headerTitle, showHeader, measureMathRows,
-  pageDraftGrids, pageOralModes, pageTcfForms, activitySettingsTarget, refreshDisabled,
+  pageDraftGrids, pageOralModes, pageTcfForms, activitySettingsTarget, refreshDisabled, canMoveUp, canMoveDown,
   mode, asHalf, evalMode, pointsPerQuestion, isDraftPadPage, showExerciseRefresh, themeColor,
   interactiveDraftGrids, interactiveOralModes, interactiveTcfOptions, interactiveTcfPageBreaks, actions, coordEdit,
 }: WorksheetExerciseProps) {
-  const { onRegenerateBlock, onToggleDraftGrid, onCycleOralAnswerMode, onSelectTcfForm,
+  const { onRegenerateBlock, onOpenExerciseLayout, onMoveExercise, onToggleDraftGrid, onCycleOralAnswerMode, onSelectTcfForm,
     onSelectTcfFormForExercise, onToggleTcfPageBreak, onToggleFormulaireLetterGrid } = actions
   const itemOffset = block.itemOffset ?? 0
   const questionActionsAt = useMemo(() => {
@@ -545,8 +568,9 @@ const WorksheetExercise = memo(function WorksheetExercise({
       ? undefined : `${block.answerLineWidthPx}px`,
     '--activity-answer-line-height': block.answerLineHeightPx == null ? undefined : `${block.answerLineHeightPx}px`,
   } as CSSProperties
-  const refreshLabel = asHalf === 'left' ? 'Régénérer la mini-fiche de gauche'
-    : asHalf === 'right' ? 'Régénérer la mini-fiche de droite' : 'Régénérer cet exercice'
+  const exerciseName = block.exerciseIndex > 0 ? `l’exercice ${block.exerciseIndex}` : 'cet exercice'
+  const sideName = asHalf === 'left' ? ' de gauche' : asHalf === 'right' ? ' de droite' : ''
+  const refreshLabel = `Régénérer ${exerciseName}${sideName}`
   const documentOnly = block.document && block.items.length === 0
   const refresh = onRegenerateBlock && showExerciseRefresh && !documentOnly && !isTcfConsignesType(block.exerciseType) ? (
     <button type="button" className="no-print exercise-refresh-btn"
@@ -556,6 +580,25 @@ const WorksheetExercise = memo(function WorksheetExercise({
       <RefreshIcon />
     </button>
   ) : null
+  const layoutActions = onOpenExerciseLayout && (
+    <span className="worksheet-inline-actions no-print">
+      <button type="button" className="exercise-refresh-btn" title={`Mise en page · ${exerciseName}`}
+        aria-label={`Mise en page · ${exerciseName}${sideName}`} aria-controls="activity-options-panel"
+        onClick={event => onOpenExerciseLayout(blockIndex, asHalf, event.currentTarget)}>
+        <span aria-hidden="true">⚙</span>
+      </button>
+      {onMoveExercise && (canMoveUp || canMoveDown) && itemOffset === 0 && <>
+        <button type="button" className="exercise-refresh-btn" disabled={!canMoveUp} title="Monter l’exercice"
+          aria-label={`Monter ${exerciseName}`} onClick={() => onMoveExercise(blockIndex, -1)}>
+          <span aria-hidden="true">↑</span>
+        </button>
+        <button type="button" className="exercise-refresh-btn" disabled={!canMoveDown} title="Descendre l’exercice"
+          aria-label={`Descendre ${exerciseName}`} onClick={() => onMoveExercise(blockIndex, 1)}>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </>}
+    </span>
+  )
   const map = block.items[0]?.sionMap
   if (block.realMapPart && map) {
     return (
@@ -569,6 +612,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
             <div className="exercise-heading-title-row">
               <h3>{block.realMapPart === 'questions' ? 'Questions sur le plan' : block.title}</h3>
               {block.realMapPart !== 'questions' && refresh}
+              {layoutActions}
             </div>
             {block.realMapPart !== 'map' && <p className="exercise-instruction">{renderMathInstruction(block.instruction)}</p>}
           </div>
@@ -746,8 +790,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
           </div>
         </header>
       ) : null}
-      {(isJeuxSheet || continuedSlice) && !isTheoryBlock && refresh && (
-        <div className="no-print exercise-refresh-floating">{refresh}</div>
+      {(isJeuxSheet || isTheoryBlock || continuedSlice) && (layoutActions || !isTheoryBlock && refresh) && (
+        <div className="no-print exercise-refresh-floating">{!isTheoryBlock && refresh}{layoutActions}</div>
       )}
       {isJeuxSheet || isTheoryBlock || continuedSlice ? null : (
       <header className="exercise-heading">
@@ -756,6 +800,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
             {showBlockTitle ? <h3>{blockHeading}</h3> : null}
             {tcmMarking && !markingInDraft && <span className="tcm-marking-rule">{tcmMarking}</span>}
             {refresh}
+            {layoutActions}
             <WorksheetSettings label="Toute l’activité">
             {dualForm &&
             dualFormSelect &&
@@ -870,6 +915,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
         : isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
         show={mode === 'answers'} evaluation={evalMode} organisedCalculation={isOrganisedCalculation(block.exerciseType)} /> : <WorksheetItems
         data-columns={blockColumns}
+        data-column-padding={blockColumns > 1 && block.columnPaddingPx || undefined}
         data-priority-grid={priorityGrid || undefined}
         data-interval-columns={intervalColumnGap > 0 || undefined}
         groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
@@ -891,6 +937,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               : block.questionGapPx != null ? `${block.questionGapPx}px` : powerSamples ? '22px' : undefined,
             columnGap: priorityGrid ? block.columnGapPx ?? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
             '--sheet-columns': blockColumns,
+            '--worksheet-column-padding': blockColumns > 1 && block.columnPaddingPx ? `${block.columnPaddingPx}px` : undefined,
             '--common-number-arguments-width': commonArgumentsWidth ? `${commonArgumentsWidth}ch` : undefined,
           } as CSSProperties
         }

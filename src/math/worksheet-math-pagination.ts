@@ -5,6 +5,7 @@ import { POWER_OPERATIONS } from './power-templates'
 import { headingForSlice } from './page-break-heading'
 import { MEASUREMENT_UNITS_PER_A4 } from './measurement-practice'
 import { boundsSteps, INSERT_NUMBER } from './number-intervals'
+import { paperMargin } from './activity-spacing'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { problemIllustrations, problemNetDimensions } from './problem-illustrations'
 import { problemActionSequence } from './problem-action-sequences'
@@ -15,7 +16,7 @@ import { commonNumberRows } from './common-number-lists'
 import { calculationChainColumns } from './illustrated-arithmetic'
 import { comparisonSelectionLayout, COMPARISON_PORTRAIT_LIMIT, isPortraitComparison } from './comparison'
 import { FRACTION_NUMBER_LINE, FRACTION_TRACK_PAGE_CAPACITY, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from './worksheet-practice'
-import type { MathItem, WorksheetBlock } from './types'
+import type { MathItem, WorksheetBlock, WorksheetMargins } from './types'
 
 export function usesMathAutoPagination(domain: string | undefined): boolean {
   return domain === 'algèbre' || domain === 'géométrie'
@@ -27,7 +28,7 @@ export type AlgebraPageMetrics = {
   blocks: Record<number, { first?: number; continued?: number; rows: Record<number, number> }>
 }
 
-type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics; algebra?: boolean }
+type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics; algebra?: boolean; margins?: WorksheetMargins; blockGap?: number }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
   if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 85
@@ -235,8 +236,12 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
   const pageHeight = () => {
     const measured = hasEarlierPage() ? paper.metrics?.laterBody : paper.metrics?.firstBody
     if (measured !== undefined) return measured - 2
-    if (paper.a5) return paper.hideChrome ? 640 : 382
-    return paper.hideChrome || hasEarlierPage() ? 925 : 735
+    const top = paper.a5 ? 8 : 12
+    const bottom = paper.a5 ? 7 : 10
+    const marginDelta = ((paperMargin(paper.margins?.top) ?? top) - top +
+      (paperMargin(paper.margins?.bottom) ?? bottom) - bottom) * 96 / 25.4
+    const estimated = paper.a5 ? (paper.hideChrome ? 640 : 382) : (paper.hideChrome || hasEarlierPage() ? 925 : 735)
+    return estimated - marginDelta
   }
   const flush = () => {
     if (pending.length) append(pending)
@@ -267,6 +272,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
       const answerClearance = block.items[0]?.algebraAnswerBelow ? 26 : 0
       let sliceHeight = (start === 0 ? metrics?.first ?? headingHeight + exampleHeight + valuesHeight
         : metrics?.continued ?? 16 + valuesHeight) + answerClearance
+      if (pending.length) sliceHeight += paper.blockGap ?? 0
       while (end < block.items.length) {
         const item = block.items[end]
         const example = item?.pictureMath?.kind === 'pyramid' && item.pictureMath.example

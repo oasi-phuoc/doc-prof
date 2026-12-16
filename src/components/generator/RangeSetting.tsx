@@ -5,7 +5,7 @@ export function RangeSetting({ label, min, max, value, unit = 'px', onChange, on
   min: number
   max: number
   value: number
-  unit?: 'px' | '%'
+  unit?: 'px' | '%' | 'mm'
   onChange: (value: number) => void
   onReset?: () => void
 }) {

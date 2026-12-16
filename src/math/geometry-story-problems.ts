@@ -1,3 +1,4 @@
+import { noWorksheetValues, type NumberRange } from './difficulty'
 import { geometryProblemAreaSceneCount, geometryProblemSituations } from './geometry-problem-situations'
 import { int, shuffle, type Rng } from './rng'
 import type { ProblemNumber } from './fixed-problem-values'
@@ -766,15 +767,36 @@ export function reviseSavedGeometryStory(item: MathItem): MathItem {
   return revised ? { ...item, ...revised } : item
 }
 
-export function geometryStoryItems(type: StoryType, count: number, rng: Rng, variant?: string, selection?: string): MathItem[] {
+export function geometryStoryItems(type: StoryType, count: number, rng: Rng, variant?: string, selection?: string, range?: NumberRange): MathItem[] {
+  const draw = (key: StoryVariant, index: number) => {
+    const item = buildStory(type, key, index, int(rng, 1, 4), int(rng, 3, 8))
+    if (!range) return item
+    const source = geometryStoryNumberSource(item)
+    if (!source) return noWorksheetValues()
+    const bounds = source.controls.map(({ key: name, min, max }) => ({
+      name, min: Math.max(min ?? 1, Math.ceil(range.min)), max: Math.min(max ?? 999, Math.floor(range.max)),
+    }))
+    if (bounds.some(({ min, max }) => min > max)) return noWorksheetValues()
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const values = Object.fromEntries(bounds.map(({ name, min, max }, position) => [
+        name, attempt === 0 && min <= source.values[name]! && source.values[name]! <= max
+          ? source.values[name]
+          : attempt === 39 ? position === 1 ? max : min : int(rng, min, max),
+      ]))
+      const rebuilt = source.build(values)
+      if (rebuilt) return rebuilt
+    }
+    return noWorksheetValues()
+  }
+
   const candidates = catalogue(type, variant)
   const selected = candidates.find(({ id }) => id === selection)
-  if (selected) return [buildStory(type, selected.key, selected.index, int(rng, 1, 4), int(rng, 3, 8))]
+  if (selected) return [draw(selected.key, selected.index)]
   // Le premier tour inclut un problème de chaque variante avant d’y revenir.
   const order = shuffle(rng, [...new Set(candidates.map(({ key }) => key))])
   const banks = order.map(key => shuffle(rng, candidates.filter(candidate => candidate.key === key)))
   return Array.from({ length: Math.min(count, candidates.length) }, (_, i) => {
     const { key, index } = banks[i % banks.length]![Math.floor(i / banks.length)]!
-    return buildStory(type, key, index, int(rng, 1, 4), int(rng, 3, 8))
+    return draw(key, index)
   })
 }

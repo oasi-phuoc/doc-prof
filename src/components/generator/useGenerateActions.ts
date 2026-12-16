@@ -99,6 +99,7 @@ export function useGenerateActions({
   isTcf,
   isGrammaireExercise,
 }: UseGenerateActionsParams) {
+  const [regenerationNotice, setRegenerationNotice] = useState<{ page: number; block: number; message: string }>()
   const [logistiqueDrawWarning, setLogistiqueDrawWarning] = useState<{ page: number; block: number; type: string }>()
   /** Applique les changements manuels (mode libre / réglages) à la fiche. */
   function validateManual() {
@@ -213,6 +214,7 @@ export function useGenerateActions({
         frenchAssessmentFormat(pages, evalMode)?.custom !== false && canRerollTcfExercise(block.tcfExercise, true)
     }
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
+    if (profile === 'theorie' || profile === 'informations-tcf') return false
     if (profile === 'grammaire-graduee' && block.grammarSnapshot) {
       const locked = new Set(block.grammarSnapshot.libreLockedQuestionIds)
       return block.grammarSnapshot.questions.some(({ id }) => !locked.has(id)) && canRerollGrammarSelection(block.grammarSnapshot, block)
@@ -221,12 +223,14 @@ export function useGenerateActions({
     if (profile === 'phrase') return Boolean((block.libreItems ?? block.phraseItems)?.some(({ libreLocked }) => !libreLocked))
     if (!hasFlatRegeneration(profile)) return false
     const items = half === 'right' ? block.a5RightLibre?.items : block.libreItems
-    return !items?.length || items.some(({ libreLocked }) => !libreLocked)
+    if (items?.length && items.every(({ libreLocked }) => libreLocked)) return false
+    return true
   }
 
   /** Régénère uniquement l’exercice ciblé (les autres blocs / pages restent inchangés). */
   function regenerateBlock(targetBlock: number, half?: 'left' | 'right', target?: string | readonly string[], fromPreview = false, configIndex = pageIndex) {
     if (!canRegenerateBlock(targetBlock, half, configIndex)) return
+    setRegenerationNotice(undefined)
     const nextSeed = randomSeed()
     if (!Array.isArray(target) && redrawEvaluationBlock(targetBlock, nextSeed, half, typeof target === 'string' ? target : undefined, configIndex)) return
     if (!libreMode) setMode('student')
@@ -234,6 +238,10 @@ export function useGenerateActions({
     const page = pages[configIndex]
     if (!page) return
     const updated = redrawBlock(page, pages, configIndex, targetBlock, nextSeed, { half, target })
+    if (updated === page && !target) {
+      setRegenerationNotice({ page: configIndex, block: targetBlock,
+        message: 'Aucun autre tirage avec ces réglages. Vous pouvez élargir les valeurs ou choisir une autre question.' })
+    }
     if (updated !== page) {
       setPages(current => current.map((entry, index) => {
         if (index !== configIndex) return entry
@@ -382,7 +390,7 @@ export function useGenerateActions({
     }
     if (hasTcfLockedQuestions(block.tcfExercise)) return page
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
-    if (hasLockedItems(block) && profile !== 'grammaire-graduee' && !hasFlatRegeneration(profile)) return page
+    if (hasLockedItems(block) && profile !== 'grammaire-graduee' && profile !== 'phrase' && !hasFlatRegeneration(profile)) return page
     if (wholeSheet && block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked)) return page
     if (!target && block.exerciseType === REAL_MAP_TYPE) {
       const redrawMap = (entry: PageConfig, side?: 'left' | 'right') => {
@@ -591,6 +599,7 @@ export function useGenerateActions({
     refreshSheet,
     regenerateBlock,
     canRegenerateBlock,
+    regenerationNotice,
     logistiqueDrawUnavailable: logistiqueDrawWarning?.page === pageIndex && logistiqueDrawWarning.block === safeBlockIndex &&
       logistiqueDrawWarning.type === activeBlock.exerciseType,
   }
