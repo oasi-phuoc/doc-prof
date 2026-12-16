@@ -113,6 +113,8 @@ export function twoUnitWorkshopData(workshop: MeasurementWorkshop) {
   return { lengths: [unitA, unitA * ratio] as [number, number], multiple, index: 0 }
 }
 
+export const PROTRACTOR_QUESTIONS_PER_SHEET = 3
+
 export function readProtractor(degrees: number, fromRight: boolean): MeasurementWorkshop {
   const x = 73, y = 62
   const at = (angle: number, radius: number): Point => [

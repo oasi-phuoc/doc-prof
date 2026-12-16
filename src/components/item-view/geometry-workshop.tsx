@@ -175,6 +175,7 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { wo
   }
   return <div className="geometry-workshop" data-size={workshop.plotSize}
     data-angle-cards={workshop.angleCards || undefined}
+    data-robot-routes={workshop.angleCards && workshop.panels.some(panel => panel.mark?.kind === 'turn') || undefined}
     data-fill-page={workshop.fillPage || undefined}
     data-superposition={superposition || undefined}
     style={{ '--workshop-columns': workshop.columns,

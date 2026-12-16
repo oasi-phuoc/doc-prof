@@ -5,6 +5,10 @@ import { GeometryFigure } from '@/components/math/GeometryFigure'
 import './classify-angles.css'
 
 const savedAngles = import.meta.glob<string>('../../math/media/angles/*.png', { eager: true, query: '?url', import: 'default' })
+const propertyHeadings: Partial<Record<(typeof FIGURE_PROPERTY_LABELS)[number], string>> = {
+  'Paires de côtés parallèles': 'Parallèles',
+  'Axes de symétrie': 'Symétrie',
+}
 
 export function ClassificationAngleImage({ id }: { id: string }) {
   const drawing = classificationAngleDrawing(id)
@@ -21,16 +25,17 @@ export function AngleDrawing({ drawing: { degrees, rotation, lengths, color } }:
   }
   const a = point(rotation, lengths[0]!), b = point(rotation + degrees, lengths[1]!)
   const start = point(rotation, 13), end = point(rotation + degrees, 13)
+  const arc = `M ${start.join(' ')} A 13 13 0 ${degrees > 180 ? 1 : 0} 1 ${end.join(' ')}`
   return <svg className="classification-angle-image" viewBox="-43 -43 86 86" role="img" aria-label="Angle à observer">
-    <path d={`M 0 0 L ${start.join(' ')} A 13 13 0 0 1 ${end.join(' ')} Z`} fill={color} fillOpacity=".16" />
-    <path d={`M ${start.join(' ')} A 13 13 0 0 1 ${end.join(' ')}`} stroke={color} strokeWidth="1.5" fill="none" />
-    <path d={`M ${a.join(' ')} L 0 0 L ${b.join(' ')}`} stroke={color} strokeWidth="2.8" strokeLinecap="round" fill="none" />
-    <circle r="2" fill={color} />
+    <path d={`${arc} L 0 0 Z`} fill={color} fillOpacity=".16" />
+    <path d={arc} stroke={color} strokeWidth="1.35" vectorEffect="non-scaling-stroke" fill="none" />
+    <path className="angle-sides" d={`M ${a.join(' ')} L 0 0 L ${b.join(' ')}`} stroke={color}
+      strokeLinecap="round" strokeLinejoin="round" fill="none" />
   </svg>
 }
 
 export function ClassifyAnglesTable({ items, show, offset }: { items: readonly MathItem[]; show: boolean; offset: number }) {
-  return <table className="classify-angles-table" aria-label="Classement des angles">
+  return <div className="geometry-question-table"><table className="classify-angles-table" aria-label="Classement des angles">
     <thead><tr>
       <th scope="col">Angle</th>
       {ANGLE_CLASSES.map(label => <th scope="col" key={label}>{label[0]!.toUpperCase() + label.slice(1)}</th>)}
@@ -45,13 +50,15 @@ export function ClassifyAnglesTable({ items, show, offset }: { items: readonly M
           aria-label={checked ? 'Case cochée' : 'Case vide'} data-worksheet-checked={checked || undefined} /></td>
       })}
     </tr>)}</tbody>
-  </table>
+  </table></div>
 }
 
 export function FigurePropertiesTable({ items, show, offset }: { items: readonly MathItem[]; show: boolean; offset: number }) {
-  return <table className="classify-angles-table figure-properties-table" aria-label="Propriétés des figures">
+  return <div className="geometry-question-table"><table className="classify-angles-table figure-properties-table" aria-label="Propriétés des figures">
     <thead><tr><th scope="col">Figure</th>
-      {FIGURE_PROPERTY_LABELS.map(label => <th scope="col" key={label}>{label}</th>)}
+      {FIGURE_PROPERTY_LABELS.map(label => <th scope="col" key={label} title={propertyHeadings[label] ? label : undefined}>
+        {propertyHeadings[label] ?? label}
+      </th>)}
     </tr></thead>
     <tbody>{items.map((item, index) => <tr key={index}>
       <th scope="row"><span className="classify-angles-number">{offset + index + 1}.</span>
@@ -62,5 +69,5 @@ export function FigurePropertiesTable({ items, show, offset }: { items: readonly
           : <span className="figure-properties-line" aria-label={`${label} de la figure ${offset + index + 1}`} />}
       </td>)}
     </tr>)}</tbody>
-  </table>
+  </table></div>
 }

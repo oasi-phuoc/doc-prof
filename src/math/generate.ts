@@ -7,7 +7,7 @@ import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, buildUnitStrip, COMPARE_ANGLES, isMeasurementWorkshop, MEASURE_UNIT_STRIP, measurementWorkshopItems, restoreAngleComparison,
   BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, buildHiddenSides, HIDDEN_PERIMETERS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, quadrantCoordinateItem, quadrantRecognitionItem, QUADRANT_INSTRUCTION,
-  QUADRANT_RECOGNITION_INSTRUCTION, restoreQuadrantBoard, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
+  QUADRANT_RECOGNITION_INSTRUCTION, restoreQuadrantBoard, PROTRACTOR_QUESTIONS_PER_SHEET, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildMeasuredSegments, MEASURE_SEGMENTS, MEASURED_SEGMENT_DRAWING_HEIGHT, measuredSegmentLengths, measuredSegmentWidth,
   MEASURED_SEGMENT_ANSWER_PADDING, SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
 import { buildDrawnSegments, restoreDrawnSegments, traceDrawingWidth, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET } from './trace-segments'
@@ -1637,7 +1637,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   if (type === READ_TEMPERATURE) return 6
   if (type === TEMPERATURE_VARIATION) return 3
   if (type === CLASSIFY_ANGLES || type === FIGURE_PROPERTIES) return 8
-  if (type === geometryPractice.protractor) return 2
+  if (type === geometryPractice.protractor) return PROTRACTOR_QUESTIONS_PER_SHEET
   if (type === RIGHT_ANGLE_WORKSHOP) return 1
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (type === reperageExercises.positions) return 1

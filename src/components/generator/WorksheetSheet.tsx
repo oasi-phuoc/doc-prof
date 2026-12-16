@@ -724,7 +724,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
       {...spacingAttributes}
       data-exercise-type={block.exerciseType}
       data-chart-page={chartPage || undefined}
-      data-fill-picture-page={chartPage || angleCards || block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION || fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-fill-picture-page={chartPage || angleCards || [CLASSIFY_ANGLES, FIGURE_PROPERTIES, geometryPractice.protractor, READ_TEMPERATURE, TEMPERATURE_VARIATION].includes(block.exerciseType) || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
       data-collection-grid={collectionGrid ? collection?.id : undefined}
       data-source-block-index={blockIndex}
