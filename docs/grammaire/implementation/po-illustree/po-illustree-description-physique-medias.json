@@ -168,6 +168,90 @@
           "sha256": "c7cbf2ff424a030c36bdd6210850a138c8a5d0e664586c43001e5baa2476cb66"
         }
       ]
+    },
+    {
+      "id": "gram-po-description-physique-05",
+      "niveau": "A1",
+      "titre": "Un bénévole qu’on cherche près du stand",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-05-01.webp",
+          "alt": "L’homme de l’accueil montre deux portraits.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b14a6de6c78f9d740b95ec4b855621b05767a76d5fc5e82965c954cfce02e7f1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-05-02.webp",
+          "alt": "La visiteuse regarde les bénévoles.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3e7b44bbf4d3e37128398a3054bdf5c6845e6e1a2a4198f0785b82fb721a6ad3"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-05-03.webp",
+          "alt": "Elle reconnaît la bénévole au gilet jaune.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b88fce54b8284c53b228c5b8dfbf938eed08a4b98bd7c33d7b04fc7fe43ed017"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-05-04.webp",
+          "alt": "Elle s’approche de la bénévole et la salue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c79223eae8d51860a6145b5272ac0ed67a81702bdb192c2cc7bbca5eefbed1cc"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-description-physique-06",
+      "niveau": "A1",
+      "titre": "Deux coiffures dans un atelier photo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-06-01.webp",
+          "alt": "La femme avec la tresse arrive à l’atelier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "be58341b6ec0595486a97578b654d633e8ddd3ed283e66e4a73586779db1108a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-06-02.webp",
+          "alt": "L’homme aux cheveux courts arrive.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "efd9b9ebf2733003f2812ddd498f67e40f220a7de906a5fda653cbf3862d3b44"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-06-03.webp",
+          "alt": "La photographe place les deux personnes côte à côte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9bf67d87c245d1f68331cc8688811f132ccd34127e5ed7684fbe28a3535d50d1"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-06-04.webp",
+          "alt": "La photographe cadre le portrait avec son appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4976eb902613eaa39461ebff0e906997a1d9df101abaeb6b0867c5c14190ad7e"
+        }
+      ]
     }
   ]
 }
