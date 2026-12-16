@@ -6,7 +6,7 @@ import type { ExerciseType, MathItem } from './types'
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
 const STORIES_PER_VARIANT = geometryProblemSituations.length
-const WORDING_REVISION = 2
+const WORDING_REVISION = 3
 const PI = 3.14
 const commonShapes = {
   carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
@@ -105,6 +105,10 @@ export function areaStoryIllustration(index: number) {
   return `/lib/images/maths/aires/problemes-actions/scene-${String(index + 1).padStart(2, '0')}.webp`
 }
 
+export function areaStoryMaterial(index: number, variant?: StoryVariant) {
+  return index === 42 && variant === 'combine' ? 'toit' : geometryProblemSituations[index]?.[5].areaSurface
+}
+
 function areaDimension(unit: Unit, value: number | undefined, along: [Point, Point], options?: Omit<Dimension, 'along' | 'text'>): Dimension {
   return { along, text: value === undefined ? '?' : `${n(value)} ${unit}`, ...options }
 }
@@ -180,7 +184,7 @@ function shapeCase(shape: SimpleShape, scale: number, span: number, measurements
         area: measured([['La longueur', long], ['La largeur', side]], long * side, `${long} × ${side}`, 1, `${long * side} ÷ ${long}`),
       }
     case 'triangle': {
-      const a = 4 * scale, b = 3 * scale, c = 5 * scale
+      const a = measurements.length ?? 4 * scale, b = measurements.size ?? 3 * scale, c = 5 * scale
       return {
         plan: polygon([0, 0], [a, 0], [0, b]),
         perimeter: measured([['La base', a], ['Le côté vertical', b], ['Le côté oblique', c]], a + b + c, `${a} + ${b} + ${c}`, 2, `${a + b + c} − ${a} − ${b}`),
@@ -188,7 +192,9 @@ function shapeCase(shape: SimpleShape, scale: number, span: number, measurements
       }
     }
     case 'parallelogramme': {
-      const skew = 3 * scale, h = 4 * scale, slant = 5 * scale
+      const offset = measurements.length === undefined ? 3 * scale : Math.min(3 * scale, long / 2)
+      const h = measurements.size ?? 4 * scale, slant = 5 * scale
+      const skew = measurements.length !== undefined && offset ** 2 + h ** 2 === long ** 2 ? offset / 2 : offset
       return {
         plan: { ...polygon([0, h], [long, h], [long + skew, 0], [skew, 0]), guides: [[[skew, 0], [skew, h]]] },
         perimeter: measured([['La base', long], ['Le côté oblique', slant]], 2 * (long + slant), `2 × (${long} + ${slant})`, 1, `${2 * (long + slant)} ÷ 2 − ${long}`),
@@ -196,7 +202,7 @@ function shapeCase(shape: SimpleShape, scale: number, span: number, measurements
       }
     }
     case 'losange': {
-      const a = 3 * scale, b = 4 * scale, edge = 5 * scale
+      const a = (measurements.size ?? 6 * scale) / 2, b = (measurements.length ?? 8 * scale) / 2, edge = 5 * scale
       return {
         plan: { ...polygon([-a, 0], [0, -b], [a, 0], [0, b]), guides: [[[-a, 0], [a, 0]], [[0, -b], [0, b]]] },
         perimeter: measured([['Le côté', edge]], 4 * edge, `4 × ${edge}`, 0, `${4 * edge} ÷ 4`),
@@ -204,10 +210,11 @@ function shapeCase(shape: SimpleShape, scale: number, span: number, measurements
       }
     }
     case 'trapeze': {
-      const small = side, large = small + 6 * scale, h = 4 * scale, slant = 5 * scale
+      const small = side, large = measurements.length ?? small + 6 * scale
+      const h = measurements.shared ?? 4 * scale, slant = 5 * scale, inset = (large - small) / 2
       const perimeter = small + large + 2 * slant, area = (small + large) * h / 2
       return {
-        plan: { ...polygon([0, h], [large, h], [large - 3 * scale, 0], [3 * scale, 0]), guides: [[[3 * scale, 0], [3 * scale, h]]] },
+        plan: { ...polygon([0, h], [large, h], [large - inset, 0], [inset, 0]), guides: [[[inset, 0], [inset, h]]] },
         perimeter: measured([['La petite base', small], ['La grande base', large], ['Chaque côté oblique', slant]], perimeter, `${small} + ${large} + 2 × ${slant}`, 1, `${perimeter} − ${small} − 2 × ${slant}`),
         area: measured([['La petite base', small], ['La grande base', large], ['La hauteur', h]], area, `(${small} + ${large}) × ${h} ÷ 2`, 2, `${area} × 2 ÷ (${small} + ${large})`),
       }
@@ -272,7 +279,7 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
     : labelSimplePerimeter(model.plan, shape, measure.facts, unit, inverse?.index)
   const facts = measure.facts.flatMap(([label, value], i) => inverse?.index === i ? [] : [`${label} mesure ${n(value)} ${unit}.`])
   const shapeName = (area && shape !== 'polygone' ? commonShapes[shape] : perimeterVariants[shape]).toLowerCase()
-  const subject = area ? 'Le dessin' : geometryProblemSituations[index]![5].subject
+  const subject = geometryProblemSituations[index]![5].subject
   const description = shape === 'polygone' && 'points' in model.plan.shapes[0]!
     ? `${subject} a ${model.plan.shapes[0].points.length} côtés${measure.facts.length === 1 ? ' de même longueur' : ''}.`
     : `${subject} a la forme d’un ${shapeName}.`
@@ -558,16 +565,25 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
 
 export function perimeterStoryIllustration(index: number) {
   const scene = geometryProblemSituations[index]?.[4]
-  return scene && `/lib/images/maths/perimetres/scenes/${scene}.webp`
+  return scene ? `/lib/images/maths/perimetres/scenes/${scene}.webp`
+    : scene === '' ? areaStoryIllustration(index) : undefined
+}
+
+const combinedContexts: Partial<Record<number, [string, string]>> = {
+  1: ['Samir prépare deux pizzas.', 'Samir prépare deux pizzas de tailles différentes à partager avec ses amis.'],
+  2: ['Noé dessine sa cabane et son garage.', 'Noé dessine le plan de sa cabane et du petit garage qui sera construit contre elle.'],
+  9: ['Idris mesure la piste autour du terrain.', 'Idris relève les dimensions de la piste qui entoure le terrain où il va jouer au ballon.'],
+  42: ['Rami dessine la maison et le garage.', 'Rami reporte les dimensions de la maison et du garage sur le plan de sa propriété.'],
 }
 
 function buildStory(type: StoryType, key: StoryVariant, index: number, scale: number, span: number, measurements: StoryMeasurements = {}): MathItem {
   const [title, introduction, context, unit] = geometryProblemSituations[index]!
   const { plan, facts, parts } = key === 'combine' ? combinedStory(type, index, unit, scale, span, measurements)
     : simpleStory(type, key, index, unit, scale, span, measurements)
+  const combinedContext = key === 'combine' ? combinedContexts[index] : undefined
   const geometryStory: GeometryStoryProblem = {
     source: { type, variant: key, index }, wordingRevision: WORDING_REVISION,
-    title, falc: [introduction, ...facts], a2: `${context} ${facts.join(' ')}`,
+    title, falc: [combinedContext?.[0] ?? introduction, ...facts], a2: [combinedContext?.[1] ?? context, ...facts].join(' '),
     illustration: type === AREA_STORIES ? areaStoryIllustration(index) : perimeterStoryIllustration(index)!, plan, parts,
   }
   return {
@@ -582,6 +598,10 @@ const storyControls: ProblemNumber[] = [
   { key: 'scale', label: 'Facteur des longueurs de base', places: 0, min: 1, max: 30 },
   { key: 'span', label: 'Longueur supplémentaire', places: 0, min: 3, max: 30 },
 ]
+const areaShapeFields = {
+  triangle: ['length', 'size'], parallelogramme: ['length', 'size'],
+  losange: ['size', 'length'], trapeze: ['size', 'length', 'shared'],
+} as const
 
 export function geometryStoryNumberSource(item: MathItem) {
   if (!item.geometryStory || !item.problemVars) return
@@ -592,6 +612,22 @@ export function geometryStoryNumberSource(item: MathItem) {
   const rebuildBase = ({ scale, span }: Record<string, number>) => {
     if (scale === undefined || span === undefined || !Number.isInteger(scale) || !Number.isInteger(span) || scale < 1 || scale > 30 || span < 3 || span > 30) return
     return buildStory(type, variant, index, scale, span)
+  }
+  if (type === AREA_STORIES && Object.hasOwn(areaShapeFields, variant)) {
+    const shape = variant as keyof typeof areaShapeFields
+    const fields = areaShapeFields[shape]
+    const facts = shapeCase(shape, factor, offset, item.problemVars).area.facts
+    const controls: ProblemNumber[] = facts.map(([label], i) => ({
+      key: fields[i]!, label: `${label.replace(/^(?:Le|La) (.)/u, (_, initial: string) => initial.toUpperCase())} en ${unit}`,
+      places: 0, min: 1, max: 250,
+    }))
+    const values = Object.fromEntries(fields.map((field, i) => [field, facts[i]![1]]))
+    return { controls, values, build: (next: Record<string, number>) => {
+      if (next.size === undefined && next.scale !== undefined) return rebuildBase(next)
+      if (fields.some(field => !Number.isInteger(next[field]) || next[field]! < 1 || next[field]! > 250)) return
+      if ((shape === 'losange' || shape === 'trapeze') && next.size! >= next.length!) return
+      return buildStory(type, variant, index, factor, offset, Object.fromEntries(fields.map(field => [field, next[field]!])))
+    } }
   }
   const attachedRectangle = variant === 'combine' && index % 5 === 4 && index !== 9
   const editableSize = { carre: 'Côté', rectangle: 'Largeur', disque: 'Rayon', 'demi-disque': 'Rayon' } as const

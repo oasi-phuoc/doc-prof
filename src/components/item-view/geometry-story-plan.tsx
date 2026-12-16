@@ -1,7 +1,7 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import {
-  AREA_STORIES, areaStoryIllustration, perimeterStoryIllustration,
+  AREA_STORIES, areaStoryIllustration, areaStoryMaterial, perimeterStoryIllustration,
   type GeometryStoryProblem, type StoryShape, type StorySketch,
 } from '@/math/geometry-story-problems'
 import { geometryProblemSituations } from '@/math/geometry-problem-situations'
@@ -10,6 +10,12 @@ import './geometry-story-plan.css'
 
 const colors = ['#b7dce5', '#f5ccab', '#d3def3']
 const surfaceUrls = import.meta.glob<string>('../../math/media/perimeter-materials/*.webp', { eager: true, import: 'default', query: '?url' })
+const contextualUrls = import.meta.glob<string>('../../math/media/area-materials/*.webp', { eager: true, import: 'default', query: '?url' })
+const surfaceEdges: Record<string, readonly [string, number][]> = {
+  pizza: [['#bb6b36', 17], ['#f1b457', 13], ['#cf8440', 5]],
+  piscine: [['#70b8cd', 17], ['#f0f7f4', 12], ['#c8b89c', 6]],
+  toit: [['#b76c4f', 12], ['#5e3827', 6]],
+}
 
 function shapeBounds(shape: StoryShape) {
   return 'points' in shape ? shape.points : [
@@ -19,7 +25,7 @@ function shapeBounds(shape: StoryShape) {
 }
 
 function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: StorySketch, ink: string, perimeter: boolean,
-  primary?: HTMLImageElement, secondary?: HTMLImageElement) {
+  primary?: HTMLImageElement, secondary?: HTMLImageElement, edges?: readonly [string, number][]) {
   if (typeof document === 'undefined' || !shapes.length) return
   const points = shapes.flatMap(shapeBounds)
   points.push(...(labels ?? []).map(({ at }) => at))
@@ -76,11 +82,18 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
         ctx.clip()
         const [x0, y0] = project([left, top])
         const [x1, y1] = project([right, bottom])
-        const size = Math.max(x1 - x0, y1 - y0)
-        ctx.drawImage(surface, (x0 + x1 - size) / 2, (y0 + y1 - size) / 2, size, size)
-        ctx.strokeStyle = '#36271038'
-        ctx.lineWidth = 9
-        ctx.stroke()
+        const zoom = Math.max((x1 - x0) / surface.naturalWidth, (y1 - y0) / surface.naturalHeight)
+        const surfaceWidth = surface.naturalWidth * zoom, surfaceHeight = surface.naturalHeight * zoom
+        ctx.drawImage(surface, (x0 + x1 - surfaceWidth) / 2, (y0 + y1 - surfaceHeight) / 2, surfaceWidth, surfaceHeight)
+        if (!perimeter && index % 2) {
+          ctx.fillStyle = '#ffffff30'
+          ctx.fill()
+        }
+        for (const [color, lineWidth] of edges ?? [['#36271038', 9] as const]) {
+          ctx.strokeStyle = color
+          ctx.lineWidth = lineWidth
+          ctx.stroke()
+        }
         ctx.restore()
       }
     }
@@ -132,7 +145,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
   ctx.textBaseline = 'middle'
   labels?.forEach(({ at, text }) => {
     const [x, y] = project(at)
-    if (perimeter) {
+    if (perimeter || primary) {
       const labelWidth = ctx.measureText(text).width + 12
       ctx.fillStyle = '#202b35'
       ctx.beginPath()
@@ -142,7 +155,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
       ctx.lineWidth = 1.25
       ctx.stroke()
     }
-    ctx.fillStyle = perimeter ? '#fff' : '#162c37'
+    ctx.fillStyle = perimeter || primary ? '#fff' : '#162c37'
     ctx.fillText(text, x, y)
   })
   if (dimensions?.length) ctx.font = '650 15px system-ui, sans-serif'
@@ -156,6 +169,14 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
       ctx.beginPath()
       ctx.moveTo(x1, y1)
       ctx.lineTo(x2, y2)
+      ctx.save()
+      ctx.setLineDash([])
+      ctx.strokeStyle = '#fff'
+      ctx.lineWidth = 2.7
+      ctx.stroke()
+      ctx.restore()
+      ctx.strokeStyle = '#46677b'
+      ctx.lineWidth = 1.15
       ctx.stroke()
       ctx.setLineDash([])
     }
@@ -205,12 +226,28 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
 
 export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem; mode: PreviewMode }) {
   const area = story.source.type === AREA_STORIES
+  const perimeterIllustration = !area && perimeterStoryIllustration(story.source.index)
+  const materialName = areaStoryMaterial(story.source.index, story.source.variant)
+  const edges = materialName && surfaceEdges[materialName]
+  const usesContextualMaterial = area || edges || (perimeterIllustration && perimeterIllustration.includes('/aires/'))
+  const materialSrc = usesContextualMaterial ? contextualUrls[`../../math/media/area-materials/${materialName}.webp`] : undefined
   const figure = useRef<HTMLElement>(null)
   const [stroke, setStroke] = useState('#6938cc')
   const [loadedSurfaces, setLoadedSurfaces] = useState<Record<string, HTMLImageElement>>({})
+  const [loadedMaterial, setLoadedMaterial] = useState<{ src: string; image: HTMLImageElement | null }>()
+  const material = loadedMaterial?.src === materialSrc ? loadedMaterial?.image : undefined
+  const pending = !!materialSrc && material === undefined
   const surfaces = area ? undefined : geometryProblemSituations[story.source.index]?.[5].surfaces
-  const primary = surfaces && loadedSurfaces[surfaces[0]]
-  const secondary = story.plan.shapes.length > 1 && surfaces?.[1] ? loadedSurfaces[surfaces[1]] : undefined
+  const primary = material ?? (surfaces && loadedSurfaces[surfaces[0]])
+  const secondary = !materialSrc && story.plan.shapes.length > 1 && surfaces?.[1] ? loadedSurfaces[surfaces[1]] : undefined
+  useEffect(() => {
+    if (!materialSrc) return
+    const image = new Image()
+    image.onload = () => setLoadedMaterial({ src: materialSrc, image })
+    image.onerror = () => setLoadedMaterial({ src: materialSrc, image: null })
+    image.src = materialSrc
+    return () => { image.onload = image.onerror = null }
+  }, [materialSrc])
   useLayoutEffect(() => {
     if (figure.current) {
       const styles = getComputedStyle(figure.current)
@@ -218,13 +255,17 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
       setStroke(color || (area ? '#252832' : '#6938cc'))
     }
   })
-  const view = useMemo(() => paintPlan(story.plan, stroke, !area, primary, secondary), [story.plan, stroke, area, primary, secondary])
-  const illustration = area ? areaStoryIllustration(story.source.index) : perimeterStoryIllustration(story.source.index) ?? story.illustration
-  return <figure className="geometry-story-plan" data-perimeter-scene={!area || undefined} ref={figure}>
-    <WorksheetImage className="geometry-story-scene" src={illustration} alt="" editable={false} applyOverrides={false} />
+  const view = useMemo(() => pending ? undefined : paintPlan(story.plan, stroke, !area, primary, secondary, edges),
+    [story.plan, stroke, area, primary, secondary, edges, pending])
+  const illustration = area ? areaStoryIllustration(story.source.index) : perimeterIllustration || story.illustration
+  const waitForDiagram = area || Boolean(materialSrc)
+  return <figure className="geometry-story-plan" data-perimeter-scene={!area || undefined} ref={figure}
+    data-diagram-source={waitForDiagram ? (pending ? 'pending' : 'ready') : undefined}>
+    <WorksheetImage className={waitForDiagram ? 'geometry-story-scene worksheet-diagram-png' : 'geometry-story-scene'}
+      src={illustration} alt="" editable={false} applyOverrides={false} />
     {view && (!area ? (
       <div className="geometry-story-perimeter">
-        <img src={view.src} alt={`Contour à mesurer pour ${story.title.toLocaleLowerCase('fr')}`} />
+        <img className={waitForDiagram ? 'worksheet-diagram-png' : undefined} src={view.src} alt={`Contour à mesurer pour ${story.title.toLocaleLowerCase('fr')}`} />
         {surfaces?.slice(0, story.plan.shapes.length).map(surface => (
           <img key={surface} className="geometry-story-surface" hidden alt=""
             src={surfaceUrls[`../../math/media/perimeter-materials/${surface}.webp`]}
@@ -235,6 +276,6 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
             style={{ left: `${x}%`, top: `${y}%` }}>{mode === 'answers' ? corrected ?? text : text}</span>
         ))}
       </div>
-    ) : <img src={view.src} alt={`Figure cotée pour ${story.title.toLocaleLowerCase('fr')}`} />)}
+    ) : <img className="worksheet-diagram-png" src={view.src} alt={`Figure cotée pour ${story.title.toLocaleLowerCase('fr')}`} />)}
   </figure>
 }

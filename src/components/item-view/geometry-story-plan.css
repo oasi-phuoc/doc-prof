@@ -73,12 +73,15 @@
 .a5-half [data-perimeter-outline] .geometry-story[data-story-multiple] .geometry-story-work { grid-template-columns: minmax(0, 1fr); }
 
 .geometry-story[data-area-story] .geometry-story-intro[data-with-plan] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 .geometry-story[data-area-story] .geometry-story-plan {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: .35em;
+  gap: .8em;
+  min-height: 42mm;
 }
-.geometry-story[data-area-story] .geometry-story-plan img { height: 30mm; }
+.geometry-story[data-area-story] .geometry-story-plan img { height: 34mm; }
+.geometry-story[data-area-story] .geometry-story-plan img:last-child { height: 42mm; }
+.a5-half .geometry-story[data-area-story] .geometry-story-plan { min-height: 29mm; }
 .a5-half .geometry-story[data-area-story] .geometry-story-plan img { height: 24mm; }
+.a5-half .geometry-story[data-area-story] .geometry-story-plan img:last-child { height: 29mm; }

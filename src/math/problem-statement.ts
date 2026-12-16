@@ -1,9 +1,9 @@
 import { withoutWrittenProblemTitle } from './falc-problems'
-import { PERIMETER_STORIES } from './geometry-story-problems'
+import { isGeometryStoryProblem } from './geometry-story-problems'
 import type { MathItem, ProblemTextLevel } from './types'
 
 export function problemTextLevelFor(domain: string, exerciseType: string, selected?: ProblemTextLevel): ProblemTextLevel {
-  return selected ?? (domain === 'algèbre' || exerciseType === PERIMETER_STORIES ? 'a2' : 'a1')
+  return selected ?? (domain === 'algèbre' || isGeometryStoryProblem(exerciseType) ? 'a2' : 'a1')
 }
 
 export function splitWrittenProblem(prompt: string) {
