@@ -336,6 +336,90 @@
           "sha256": "d7cbfa901778d34dc92e6b97b15abe2c4847368b91175af9449c69e95b49183b"
         }
       ]
+    },
+    {
+      "id": "gram-po-description-physique-09",
+      "niveau": "A1",
+      "titre": "Reconnaître la personne près de la porte",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-01.webp",
+          "alt": "Le groupe regarde le plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "84a0e3a3c3b3e03f4d1f8ee5d1b701d96aca97db4d33d05bd5c0ae9c3b88f63f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-02.webp",
+          "alt": "La personne en veste rayée attend près de la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fe45995e1911e2eba272fa20b9030e7f346587eeb82f32b7e6f167d3854b85ab"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-03.webp",
+          "alt": "Une collègue montre la personne en veste rayée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dbf8f445c084e65d289ecd009bfbdc2ae7f599bdabf1c9bb6afd4b10d6ea0a45"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-04.webp",
+          "alt": "La personne rejoint le groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0f2295435e86374359c8286e464b7ff9302f7d3ec742d7cc524b2e314f8c3182"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-description-physique-10",
+      "niveau": "A1",
+      "titre": "Présenter son binôme à partir d’un portrait",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-01.webp",
+          "alt": "Les deux apprenantes choisissent des cartes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1dcc2eb126a7ca839d5af4bedb2b63863517972bff32fe13ddeb55474e8032e9"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-02.webp",
+          "alt": "L’une montre la carte de sa partenaire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "00063038a48a2fab493fba0a0474ebf134f08e17d0a76b6d4a1df5d107eff166"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-03.webp",
+          "alt": "Elle décrit la personne du portrait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "388ee1595367cb663bd90a9ef80cbd8413c4b1e29f46e1311be4230f8505b74f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-04.webp",
+          "alt": "Les deux apprenantes échangent les cartes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "82b75f74c5b9b3e382555302fa97e90ff62baa6853e865d32a07b1aea69a64d4"
+        }
+      ]
     }
   ]
 }

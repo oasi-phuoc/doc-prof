@@ -14777,6 +14777,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-description-physique-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Reconnaître la personne près de la porte\nLe groupe cherche une personne dans le hall.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez la personne et dites où elle se trouve.",
+      "answers": [
+        "Trois personnes regardent le plan. Une femme en veste rayée attend près de la porte. Une collègue la montre du geste. La femme rejoint le groupe.",
+        "— Où est la personne que vous cherchez ?\n— Elle est près de la porte. Elle a les cheveux blancs et porte une veste rayée."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit des indices visibles avec être, avoir ou porter."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-description-physique-communication-po",
+        "position": 25,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-description-physique-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/84a0e3a3c3b3e03f4d1f8ee5d1b701d96aca97db4d33d05bd5c0ae9c3b88f63f.webp",
+          "sha256": "84a0e3a3c3b3e03f4d1f8ee5d1b701d96aca97db4d33d05bd5c0ae9c3b88f63f",
+          "alt": "Le groupe regarde le plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/fe45995e1911e2eba272fa20b9030e7f346587eeb82f32b7e6f167d3854b85ab.webp",
+          "sha256": "fe45995e1911e2eba272fa20b9030e7f346587eeb82f32b7e6f167d3854b85ab",
+          "alt": "La personne en veste rayée attend près de la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/dbf8f445c084e65d289ecd009bfbdc2ae7f599bdabf1c9bb6afd4b10d6ea0a45.webp",
+          "sha256": "dbf8f445c084e65d289ecd009bfbdc2ae7f599bdabf1c9bb6afd4b10d6ea0a45",
+          "alt": "Une collègue montre la personne en veste rayée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/0f2295435e86374359c8286e464b7ff9302f7d3ec742d7cc524b2e314f8c3182.webp",
+          "sha256": "0f2295435e86374359c8286e464b7ff9302f7d3ec742d7cc524b2e314f8c3182",
+          "alt": "La personne rejoint le groupe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-description-physique-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Présenter son binôme à partir d’un portrait\nDeux apprenantes ont des cartes avec des portraits fictifs.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez une personne à partir des détails visibles de son portrait.",
+      "answers": [
+        "Elles choisissent leurs cartes. L’une montre la carte de sa partenaire et décrit le portrait. Puis elles échangent les cartes.",
+        "— Qui est sur la carte de ta partenaire ?\n— C’est une femme aux cheveux roux et bouclés. Elle porte un chemisier vert."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit des indices visibles avec être, avoir ou porter."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-description-physique-communication-po",
+        "position": 26,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-description-physique-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1dcc2eb126a7ca839d5af4bedb2b63863517972bff32fe13ddeb55474e8032e9.webp",
+          "sha256": "1dcc2eb126a7ca839d5af4bedb2b63863517972bff32fe13ddeb55474e8032e9",
+          "alt": "Les deux apprenantes choisissent des cartes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/00063038a48a2fab493fba0a0474ebf134f08e17d0a76b6d4a1df5d107eff166.webp",
+          "sha256": "00063038a48a2fab493fba0a0474ebf134f08e17d0a76b6d4a1df5d107eff166",
+          "alt": "L’une montre la carte de sa partenaire.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/388ee1595367cb663bd90a9ef80cbd8413c4b1e29f46e1311be4230f8505b74f.webp",
+          "sha256": "388ee1595367cb663bd90a9ef80cbd8413c4b1e29f46e1311be4230f8505b74f",
+          "alt": "Elle décrit la personne du portrait.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/82b75f74c5b9b3e382555302fa97e90ff62baa6853e865d32a07b1aea69a64d4.webp",
+          "sha256": "82b75f74c5b9b3e382555302fa97e90ff62baa6853e865d32a07b1aea69a64d4",
+          "alt": "Les deux apprenantes échangent les cartes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
