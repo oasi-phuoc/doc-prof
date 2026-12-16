@@ -168,6 +168,90 @@
           "sha256": "058e4802cd86c4981e1f7f9fcad1a5ca0b03f298ae4192208e0bdd8c39814d16"
         }
       ]
+    },
+    {
+      "id": "gram-po-f8-05",
+      "niveau": "A1",
+      "titre": "Présenter un costumier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-05-01.webp",
+          "alt": "Il étale le tissu.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a8556c83e290d805ddf7bbf5bff60e5fc6493590535b13728ce529f0e612c518"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-05-02.webp",
+          "alt": "Il mesure le vêtement.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a979f88d7b1c6d1e79e14163e2988be8e8c71a8560bd0a63c7723759f797eebe"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-05-03.webp",
+          "alt": "Il ajuste le vêtement sur le mannequin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a114e9436e9e6384f4983c80f4972063670bd1800914c111a09a81b6f0614273"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-05-04.webp",
+          "alt": "Il le montre à une actrice.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eabe501777d65b0477facb9caa5d6db089e6f7e41163937e157d418e636d5586"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f8-06",
+      "niveau": "A1",
+      "titre": "Une conductrice au terminus",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-06-01.webp",
+          "alt": "Elle rejoint le bus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "85ee8247cadb343b4009d18b7739084b16f6b8f416e96b169796b564ecd56cb8"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-06-02.webp",
+          "alt": "Elle vérifie le poste de conduite.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "72d63a0063cdc91a40a577fb5487d3d14397d46a4693c8e13f7e436b0b7dc63d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-06-03.webp",
+          "alt": "Elle accueille les voyageurs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e1b38857fb34154fba9f7ba29d7633a8076762f770f92c406330a3f934d32a69"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-06-04.webp",
+          "alt": "Elle ferme les portes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6d23f8b8945cbb3ec0da5472b401d62131163e8df22af1de9a5dc23fbb5d5d43"
+        }
+      ]
     }
   ]
 }
