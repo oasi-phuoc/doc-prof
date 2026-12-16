@@ -18975,6 +18975,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f11-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer une salade pour l’atelier\nDeux personnes préparent une salade à l’atelier.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Donnez deux consignes courtes à l’impératif.",
+      "answers": [
+        "Elle pose le saladier. Elle dispose les légumes déjà préparés. Elle les ajoute dans le saladier, puis elle mélange.",
+        "— Ajoutez les légumes dans le saladier. Mélangez la salade."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une consigne à l’impératif en lien avec la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+        "typeId": "gram-ex-f11-curriculum-p",
+        "position": 42,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f11-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c48738849039828f6e1405b6e874799d377f3ce67147fba6cb49b3c523eb3299.webp",
+          "sha256": "c48738849039828f6e1405b6e874799d377f3ce67147fba6cb49b3c523eb3299",
+          "alt": "Elle pose le saladier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/75e795f10abfec33d774d9509e95934ab3b84168017d29ca06fc07a31c84ce8f.webp",
+          "sha256": "75e795f10abfec33d774d9509e95934ab3b84168017d29ca06fc07a31c84ce8f",
+          "alt": "Elle dispose les légumes déjà préparés.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/4a33cb093a0949eaac90dbfac62036a1b27c43f15c77bda2b7b00a7e949c8fb7.webp",
+          "sha256": "4a33cb093a0949eaac90dbfac62036a1b27c43f15c77bda2b7b00a7e949c8fb7",
+          "alt": "Elle ajoute les légumes dans le saladier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f11-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/20212d5686451aa1f17e7c55e0b46a4dd1644c3c11f672a2c3b4fd10e00a3b53.webp",
+          "sha256": "20212d5686451aa1f17e7c55e0b46a4dd1644c3c11f672a2c3b4fd10e00a3b53",
+          "alt": "Elle mélange la salade.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f11-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f11-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

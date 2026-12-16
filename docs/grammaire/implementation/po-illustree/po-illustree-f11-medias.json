@@ -168,6 +168,48 @@
           "sha256": "eaba1e1e25142464a05dca42e5b0530e5016d5e1d3da05c0f603aaea093ad4a7"
         }
       ]
+    },
+    {
+      "id": "gram-po-f11-05",
+      "niveau": "A1",
+      "titre": "Préparer une salade pour l’atelier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-05-01.webp",
+          "alt": "Elle pose le saladier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c48738849039828f6e1405b6e874799d377f3ce67147fba6cb49b3c523eb3299"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-05-02.webp",
+          "alt": "Elle dispose les légumes déjà préparés.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "75e795f10abfec33d774d9509e95934ab3b84168017d29ca06fc07a31c84ce8f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-05-03.webp",
+          "alt": "Elle ajoute les légumes dans le saladier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4a33cb093a0949eaac90dbfac62036a1b27c43f15c77bda2b7b00a7e949c8fb7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f11-05-04.webp",
+          "alt": "Elle mélange la salade.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "20212d5686451aa1f17e7c55e0b46a4dd1644c3c11f672a2c3b4fd10e00a3b53"
+        }
+      ]
     }
   ]
 }
