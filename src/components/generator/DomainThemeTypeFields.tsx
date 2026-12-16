@@ -1,6 +1,7 @@
 import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { isometryVariants } from '@/math/isometry'
+import { solidViewVariants } from '@/math/solid-view-models'
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { NumberEntry } from '@/components/generator/NumberEntry'
@@ -235,7 +236,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const compareOperations = comparisonOperations(activeBlock.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(activeBlock.exerciseType)
-  const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType] ?? isometryVariants(activeBlock.exerciseType)
+  const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType] ?? isometryVariants(activeBlock.exerciseType) ?? solidViewVariants(activeBlock.exerciseType)
   const shapeCounts = shapeSearchCounts(activeBlock.geometryWorkshopFigureCount,
     activeBlock.geometryWorkshopCorrectCount, activeBlock.geometryWorkshopDecoyCount)
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)

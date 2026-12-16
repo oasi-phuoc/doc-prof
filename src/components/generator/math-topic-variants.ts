@@ -8,6 +8,7 @@ import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from
 import { FRISE_TYPE } from '@/logique/frise'
 import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { isometryVariants } from '@/math/isometry'
+import { solidViewVariants } from '@/math/solid-view-models'
 import { DICE_TOTALS } from '@/math/illustrated-arithmetic'
 import { numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
@@ -24,7 +25,7 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     numeracyVariant,
     ...(type === PRIORITY_PLACE_GROUPS && priorityPlacementDefaults(numeracyVariant)),
   }))
-  const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType] ?? isometryVariants(type)
+  const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType] ?? isometryVariants(type) ?? solidViewVariants(type)
   if (workshop) return Object.keys(workshop).map(geometryWorkshopVariant => ({
     geometryWorkshopVariant,
     ...(type === SUPERPOSITION_WORKSHOP ? { count: 2 } : {}),

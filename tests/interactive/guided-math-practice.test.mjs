@@ -188,8 +188,8 @@ try {
     const [theory] = buildWorksheets([{ ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: units[0].id }], 29)
     assert.equal(theory.items[0].mathTheory.singleStudyPage, true)
     const types = typesForTopic('vues-solides').map(type => type.id)
-    const exercises = [spatial.LABEL_SOLID_VIEWS, spatial.DRAW_SOLID_VIEWS, spatial.SIDE_VIEW, spatial.CHOOSE_SOLID,
-      spatial.ASSEMBLE_SOLID, spatial.COMPLETE_SOLID_PLAN, spatial.CAMERA_VIEWS]
+    const exercises = [spatial.LABEL_SOLID_VIEWS, spatial.DRAW_SOLID_VIEWS, spatial.SIDE_VIEW, spatial.TOP_VIEW, spatial.CHOOSE_SOLID,
+      spatial.ASSEMBLE_SOLID_PLAN, spatial.CAMERA_VIEWS]
     assert.deepEqual(types.filter(type => !type.startsWith(MATH_THEORY_PREFIX) && !type.startsWith('math-glossaire')), exercises)
   })
 
@@ -203,30 +203,73 @@ try {
 
   await test('the illustrated theory paginates', () => {
     const theory = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: 'math-theorie-vues-solides', count: 1 }
-    assert.deepEqual(buildWorksheets([theory], 29).map(page => page.items[0].mathTheory.illustration), ['vues-solides-cote', 'vues-solides-dessus', 'vues-solides-fleches'])
+    assert.deepEqual([...new Set(buildWorksheets([theory], 29).map(page => page.items[0].mathTheory.illustration))], ['vues-solides-cote', 'vues-solides-dessus', 'vues-solides-fleches'])
     const mixed = { ...theory, exerciseType: spatial.CAMERA_VIEWS, extraBlocks: [{ ...theory, topic: 'reperage', exerciseType: 'reperage-grille-circulaire' }] }
     assert.deepEqual(buildWorksheets([mixed], 29).map(page => page.items[0].spatialReasoning.kind), ['cameras', 'grid'])
   })
 
-  await test('drawing solid views uses one exercise per page and keeps a full grid for each direction', () => {
-    const config = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: spatial.DRAW_SOLID_VIEWS, count: 4 }
-    for (const [difficulty, rows, columns] of [['facile', 2, 3], ['moyen', 3, 3], ['avance', 3, 4]]) {
-      const pages = buildWorksheets([{ ...config, difficulty }], 29)
-      assert.equal(pages.length, config.count)
-      assert.deepEqual(pages.map(page => page.blocks[0].itemOffset), [0, 1, 2, 3])
-      const boards = pages.map(page => {
-        const { kind, board } = page.items[0].spatialReasoning
-        assert.equal(kind, 'draw-solid')
-        const projections = spatial.solidViews.map(view => spatial.cubeView(board, view))
-        const height = spatial.heightOf(board)
-        assert.deepEqual(projections.map(view => [view.length, view[0].length]), [[height, columns], [height, rows], [rows, columns]])
-        if (difficulty === 'avance') {
-          assert.equal(projections[0][0][columns - 1], board[0][columns - 1][height - 1])
-          assert.equal(projections[0].at(-1)[columns - 1], board.at(-1)[columns - 1][0])
+  await test('solid views use the requested square banks and page capacities', async () => {
+    const { sampleSolidModels, solidViewVariants } = await server.ssrLoadModule('/src/math/solid-view-models.ts')
+    const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
+    const topic = 'vues-solides'
+    const menu = typesForTopic(topic).filter(exercise => !exercise.id.startsWith(MATH_THEORY_PREFIX) && !exercise.id.startsWith('math-glossaire'))
+    assert(!menu.some(({ id }) => id === spatial.ASSEMBLE_SOLID || id === spatial.COMPLETE_SOLID_PLAN))
+    for (const size of [3, 4, 5]) {
+      const variant = `${size}x${size}`
+      const bank = sampleSolidModels(createRng(29), variant, 51)
+      assert.equal(bank.length, 50)
+      assert.equal(new Set(bank.map(board => JSON.stringify(board))).size, 50)
+      for (const heights of bank) {
+        assert.equal(heights.length, size)
+        assert(heights.every(row => row.length === size))
+      }
+      for (const exercise of menu) {
+        assert.deepEqual(Object.keys(solidViewVariants(exercise.id)), ['3x3', '4x4', '5x5'], exercise.id)
+        const allQuestions = spatial.tryGenerateSpatialReasoning(exercise.id, createRng(17), 50, 'facile', variant)
+        const signatures = allQuestions.map(({ spatialReasoning: question }) => {
+          const board = question.boards?.[question.correct] ?? question.board
+          if (question.kind === 'cameras') assert.equal(new Set(question.cameras.map(camera =>
+            JSON.stringify(spatial.sideView(board, camera)))).size, 4)
+          return JSON.stringify(board.map(row => row.map(pile => pile.length)))
+        })
+        assert.equal(allQuestions.length, 50, exercise.id)
+        assert.equal(new Set(signatures).size, 50, exercise.id)
+        const config = { ...defaultPage('géométrie'), topic, exerciseType: exercise.id,
+          count: exercise.preferredCount, geometryWorkshopVariant: variant }
+        const worksheets = buildWorksheets([config], 29)
+        const items = worksheets.flatMap(page => page.items)
+        assert.equal(items.length, exercise.preferredCount, exercise.id)
+        for (const item of items) {
+          const question = item.spatialReasoning
+          if (question) {
+            const boards = question.boards ?? [question.board]
+            assert(boards.every(board => board.length === size && board.every(row => row.length === size)), exercise.id)
+            if (question.kind === 'draw-solid') {
+              const projections = spatial.solidViews.map(view => spatial.cubeView(question.board, view))
+              const height = spatial.heightOf(question.board)
+              assert.deepEqual(projections.map(view => [view.length, view[0].length]), [[height, size], [height, size], [size, size]])
+            }
+            if (question.kind === 'choose-solid') {
+              assert.deepEqual(question.shown, ['right', 'top'])
+              assert.equal(question.boards.length, 3)
+            }
+          } else if (item.spatial?.stacks) {
+            assert(item.spatial.stacks.length === size && item.spatial.stacks.every(row => row.length === size))
+          } else {
+            assert.equal(item.measurementWorkshop.values.length, size * size + 1, exercise.id)
+          }
         }
-        return JSON.stringify(board)
-      })
-      assert.equal(new Set(boards).size, pages.length)
+        if ([spatial.DRAW_SOLID_VIEWS, spatial.LABEL_SOLID_VIEWS, spatial.CHOOSE_SOLID, spatial.CAMERA_VIEWS].includes(exercise.id)) {
+          assert.equal(exercise.preferredCount, 2)
+          assert.deepEqual(worksheets.map(page => page.items.length), [2])
+          assert.deepEqual(buildWorksheets([{ ...config, count: 4 }], 29).map(page => page.items.length), [2, 2])
+        }
+        if ([spatial.SIDE_VIEW, spatial.TOP_VIEW].includes(exercise.id)) {
+          assert.equal(exercise.preferredCount, 4)
+          assert.deepEqual(worksheets.map(page => page.items.length), [4])
+          assert.deepEqual(buildWorksheets([{ ...config, count: 8 }], 29).map(page => page.items.length), [4, 4])
+        }
+      }
     }
   })
 
