@@ -1230,11 +1230,13 @@ export function ProblemBlock({
   if (item.geometryStory) {
     const story = item.geometryStory
     const area = story.source.type === AREA_STORIES
-    const savedNumbers = showHelp && area && !story.plan.dimensions && geometryStoryNumberSource(item)
+    const hasDimensions = area ? story.plan.dimensions : story.plan.measurements
+    const savedNumbers = showHelp && !hasDimensions && geometryStoryNumberSource(item)
     const illustratedStory = savedNumbers ? savedNumbers.build(savedNumbers.values)?.geometryStory ?? story : story
     const paragraph = textLevel === 'a2' && !showHelp
     const multiple = story.parts.length > 1
-    return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined} data-area-story={area || undefined}>
+    return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined}
+      data-area-story={area || undefined} data-story-perimeter={!area || undefined}>
       <h4 className="geometry-story-title">{story.title}</h4>
       <div className="geometry-story-intro" data-with-plan={showHelp || undefined}>
         <p className="problem-prompt" data-problem-presentation={showHelp ? 'images' : textLevel}>
@@ -1242,7 +1244,7 @@ export function ProblemBlock({
             <Fragment key={index}>{index > 0 && <br />}{renderMathInstruction(line)}</Fragment>
           ))}
         </p>
-        {showHelp && <GeometryStoryPlan story={illustratedStory} />}
+        {showHelp && <GeometryStoryPlan story={illustratedStory} mode={mode} />}
       </div>
       <div className="geometry-story-work">
         {multiple && <ProblemCalculationField draftGrid={draftGrid} overlay

@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 13993,
-    "visually_reviewed": 10451,
+    "total": 14043,
+    "visually_reviewed": 10501,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 2542,
+      "Identité visuelle": 2592,
       "Gattegno": 268,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -246659,6 +246659,998 @@
       "provenance": {
         "method": "Scène originale générée individuellement sur fond transparent",
         "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/potager-ecole.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "60606f4255d3ff545095ee140242c8253712a1c46a990cc3e8b4eb20c1d6ba38",
+      "visual_label": "Une jardinière plante un piquet au potager",
+      "visual_keywords": [
+        "piquet",
+        "potager",
+        "semis",
+        "plants",
+        "terre",
+        "arrosoir"
+      ],
+      "current_label": "Une jardinière plante un piquet au potager",
+      "current_keywords": "piquet potager semis plants terre arrosoir",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/pizza-a-partager.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5bb809ac1db8c61f37465b16c40dbcf56b57dd73b6fd806c1b5f8456122da493",
+      "visual_label": "Un cuisinier coupe une pâte à pizza",
+      "visual_keywords": [
+        "pizza",
+        "pâte",
+        "roulette à pizza",
+        "rouleau",
+        "tomates",
+        "tablier"
+      ],
+      "current_label": "Un cuisinier coupe une pâte à pizza",
+      "current_keywords": "pizza pâte roulette à pizza rouleau tomates tablier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/cabane-noe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e41678b2caa4cceb647f20a445a6be688b9eff4d8eb68e3be6ce786f8c7e30d0",
+      "visual_label": "Un homme mesure entre deux piquets",
+      "visual_keywords": [
+        "mètre ruban",
+        "piquets",
+        "planches de bois",
+        "bottes",
+        "mesurer"
+      ],
+      "current_label": "Un homme mesure entre deux piquets",
+      "current_keywords": "mètre ruban piquets planches de bois bottes mesurer",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/coin-lecture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cd349c12d0e34ae1f9001e64a7c08b9a1089b6adc95d42c179706c75724bf4a6",
+      "visual_label": "Une femme déroule un tapis de lecture",
+      "visual_keywords": [
+        "tapis",
+        "dérouler",
+        "fauteuil en rotin",
+        "livres"
+      ],
+      "current_label": "Une femme déroule un tapis de lecture",
+      "current_keywords": "tapis dérouler fauteuil en rotin livres",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/enveloppe-decoree.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ad748ef83e2075a34db64afe78c29a2ed6e3eb485c4eae4d833bd090984e03bd",
+      "visual_label": "Une élève découpe une décoration pour une enveloppe",
+      "visual_keywords": [
+        "ciseaux",
+        "enveloppe",
+        "papier",
+        "décoration"
+      ],
+      "current_label": "Une élève découpe une décoration pour une enveloppe",
+      "current_keywords": "ciseaux enveloppe papier décoration",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/poules-de-la-ferme.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2f61fa8cc187f0c63aaa9066ca43ddb357c4e825117186a5d262ffedce221fed",
+      "visual_label": "Une femme note ses mesures près du poulailler",
+      "visual_keywords": [
+        "poules",
+        "poulailler",
+        "planchette",
+        "poulailler en bois"
+      ],
+      "current_label": "Une femme note ses mesures près du poulailler",
+      "current_keywords": "poules poulailler planchette poulailler en bois",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/stand-du-marche.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f74af1d33d762b18c5d42e47920880f13c3288e5bb40c4677d8b9e1e3c0e6bb2",
+      "visual_label": "Une marchande mesure un stand de tomates",
+      "visual_keywords": [
+        "tomates",
+        "caisses",
+        "étal",
+        "marché",
+        "mètre ruban",
+        "tablier"
+      ],
+      "current_label": "Une marchande mesure un stand de tomates",
+      "current_keywords": "tomates caisses étal marché mètre ruban tablier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/photo-souvenir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c8fd574fdf2975ab23b9e1280ef2adc522d44f67624d0c4af14ab208abd2e151",
+      "visual_label": "Un jeune découpe un cadre photo en carton",
+      "visual_keywords": [
+        "cadre photo",
+        "photographie",
+        "carton",
+        "ciseaux"
+      ],
+      "current_label": "Un jeune découpe un cadre photo en carton",
+      "current_keywords": "cadre photo photographie carton ciseaux",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/jardin-de-fleurs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "045d248c144f5c95c97d78ce1794440accb6c1f02dd3141d8eb45b499da66eb8",
+      "visual_label": "Une jardinière place un piquet près des fleurs",
+      "visual_keywords": [
+        "massif",
+        "fleurs",
+        "piquet",
+        "plan de jardin",
+        "jardinage"
+      ],
+      "current_label": "Une jardinière place un piquet près des fleurs",
+      "current_keywords": "massif fleurs piquet plan de jardin jardinage",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/jeu-de-ballon.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "546d5f8d8a48a597b9c541000250bdd61a41571f71ee6421f12f5b324af96a3f",
+      "visual_label": "Un joueur trace une ligne à la craie",
+      "visual_keywords": [
+        "ballon",
+        "craie",
+        "marquage",
+        "terrain",
+        "football"
+      ],
+      "current_label": "Un joueur trace une ligne à la craie",
+      "current_keywords": "ballon craie marquage terrain football",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/emplacement-de-la-tente.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4eb337204931931edd9f4cbae3b25884412ab13b14803758199913046210dc48",
+      "visual_label": "Un campeur mesure l’emplacement d’une tente",
+      "visual_keywords": [
+        "tente",
+        "camping",
+        "mètre ruban",
+        "piquets",
+        "herbe"
+      ],
+      "current_label": "Un campeur mesure l’emplacement d’une tente",
+      "current_keywords": "tente camping mètre ruban piquets herbe",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/dessous-assiette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8d80381daa42bab462ad7964f3657e1bb433ab71492844ac69fe27e46688731d",
+      "visual_label": "Une couturière découpe un set pour une assiette",
+      "visual_keywords": [
+        "set de table",
+        "assiette",
+        "tissu",
+        "découper",
+        "ciseaux"
+      ],
+      "current_label": "Une couturière découpe un set pour une assiette",
+      "current_keywords": "set de table assiette tissu découper ciseaux",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/cahier-de-voyage.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e8442b63f5abfcd7eb53747bf4ab753659cb014d6b212e1a5e8a8340d0ade651",
+      "visual_label": "Une jeune décore un carnet avec du papier découpé",
+      "visual_keywords": [
+        "carnet",
+        "cahier",
+        "papier coloré",
+        "ciseaux",
+        "décoration florale"
+      ],
+      "current_label": "Une jeune décore un carnet avec du papier découpé",
+      "current_keywords": "carnet cahier papier coloré ciseaux décoration florale",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/enclos-des-lapins.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e9232b0af74d7440aa47fe41b2aacee178582a6310aee351dbf15507cc3de7d4",
+      "visual_label": "Un jeune dessine près de deux lapins",
+      "visual_keywords": [
+        "lapins",
+        "clapier",
+        "plan",
+        "crayon",
+        "mètre ruban"
+      ],
+      "current_label": "Un jeune dessine près de deux lapins",
+      "current_keywords": "lapins clapier plan crayon mètre ruban",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/arbre-de-la-place.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b10aad393894a846d9e4b71dffd5e8a7cf128806d07a55dda20805345fdc1ad6",
+      "visual_label": "Une femme place un piquet autour d’un arbre",
+      "visual_keywords": [
+        "arbre",
+        "piquets",
+        "corde",
+        "maillet",
+        "protéger"
+      ],
+      "current_label": "Une femme place un piquet autour d’un arbre",
+      "current_keywords": "arbre piquets corde maillet protéger",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/tarte-de-la-fete.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c1edca37ecdfc8ed7a72cc105ddcdd063be64c7f437d6ed47206ae73e9d46a86",
+      "visual_label": "Une pâtissière prépare un fond de tarte",
+      "visual_keywords": [
+        "moule",
+        "pâte à tarte",
+        "pâtisserie",
+        "rouleau",
+        "tablier"
+      ],
+      "current_label": "Une pâtissière prépare un fond de tarte",
+      "current_keywords": "moule pâte à tarte pâtisserie rouleau tablier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/panneau-de-la-kermesse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f5563a75a1c1c40e6212b61c3e901094f41422b0d7f1415bb86fa385453b15aa",
+      "visual_label": "Un jeune fabrique un panneau en carton",
+      "visual_keywords": [
+        "panneau",
+        "carton",
+        "ciseaux",
+        "découper"
+      ],
+      "current_label": "Un jeune fabrique un panneau en carton",
+      "current_keywords": "panneau carton ciseaux découper",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/parking-a-velos.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5bc0c39db5b741f6a3d229f8786ba9e8d0c405be3736da2efc586fa0bee4e5f2",
+      "visual_label": "Une cycliste marque une place près d’un vélo",
+      "visual_keywords": [
+        "vélo",
+        "parking",
+        "support",
+        "craie",
+        "marquage au sol"
+      ],
+      "current_label": "Une cycliste marque une place près d’un vélo",
+      "current_keywords": "vélo parking support craie marquage au sol",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/couverture-du-livre.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f5f2fd8275ea61649588e6eb229e97f9db4b49d4a3a621c354745b115fae93f4",
+      "visual_label": "Une jeune découpe un motif pour la couverture d’un livre",
+      "visual_keywords": [
+        "livre",
+        "couverture",
+        "fleur en papier",
+        "motif",
+        "ciseaux"
+      ],
+      "current_label": "Une jeune découpe un motif pour la couverture d’un livre",
+      "current_keywords": "livre couverture fleur en papier motif ciseaux",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/place-pour-le-banc.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b2bd6bd8c7ab0dfdb3f6ffe197efd271ba30400e9a66d7657ca56ec4cbdabda8",
+      "visual_label": "Une femme mesure la place d’un banc",
+      "visual_keywords": [
+        "banc",
+        "parc",
+        "mètre ruban",
+        "gravier"
+      ],
+      "current_label": "Une femme mesure la place d’un banc",
+      "current_keywords": "banc parc mètre ruban gravier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/cadeau-eli.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "45c9e54e95dad33059adcdce9158b8f3f16f04a5e3c37d4a23f097864830799b",
+      "visual_label": "Un jeune prépare le papier d’un cadeau",
+      "visual_keywords": [
+        "cadeau",
+        "paquet",
+        "rouleau de papier cadeau",
+        "ciseaux",
+        "ruban"
+      ],
+      "current_label": "Un jeune prépare le papier d’un cadeau",
+      "current_keywords": "cadeau paquet rouleau de papier cadeau ciseaux ruban",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/coin-des-tournesols.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e260821e8122b9dba22c2ff575f49db84e090b5feb7a69c090e5fc2db5749dd3",
+      "visual_label": "Une jardinière prépare un coin de tournesols",
+      "visual_keywords": [
+        "tournesols",
+        "potager",
+        "râteau",
+        "terre",
+        "arrosoir"
+      ],
+      "current_label": "Une jardinière prépare un coin de tournesols",
+      "current_keywords": "tournesols potager râteau terre arrosoir",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/zone-de-baignade.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "711a7b0bd60c05ce0a9e71873b8e1e5a2246ae2d71b4e8dc0e3cbfc58574853e",
+      "visual_label": "Une personne mesure une zone au bord de la piscine",
+      "visual_keywords": [
+        "piscine",
+        "toboggan",
+        "bouée",
+        "bassin",
+        "mètre ruban"
+      ],
+      "current_label": "Une personne mesure une zone au bord de la piscine",
+      "current_keywords": "piscine toboggan bouée bassin mètre ruban",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/napperon-du-gouter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "768062a65d095324e4b3db9e0c8fb77e0cd2eb5d5bf8f882334240ac6aaf0321",
+      "visual_label": "Une femme découpe un napperon pour le goûter",
+      "visual_keywords": [
+        "napperon",
+        "tissu",
+        "tasse",
+        "biscuits",
+        "ciseaux",
+        "goûter"
+      ],
+      "current_label": "Une femme découpe un napperon pour le goûter",
+      "current_keywords": "napperon tissu tasse biscuits ciseaux goûter",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/au-bord-du-lac.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c5c70e920350df54d2b2bec9e490bdbc8ec7f8d5146c805ccd8e7734d93a8af9",
+      "visual_label": "Une personne prend des notes près de deux bateaux",
+      "visual_keywords": [
+        "petits bateaux",
+        "quai",
+        "amarrage",
+        "eau",
+        "planchette"
+      ],
+      "current_label": "Une personne prend des notes près de deux bateaux",
+      "current_keywords": "petits bateaux quai amarrage eau planchette",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/fond-du-panier.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8a71737443ca9e14060ebf0cc02fd18e24b91a4031e21f5a232c225a8cfda6f6",
+      "visual_label": "Un jeune découpe du carton pour un panier",
+      "visual_keywords": [
+        "panier",
+        "osier",
+        "carton",
+        "découper",
+        "ciseaux"
+      ],
+      "current_label": "Un jeune découpe du carton pour un panier",
+      "current_keywords": "panier osier carton découper ciseaux",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/place-de-stationnement.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "86b5c2b20ebbc4493de75bfdab88d89287feb72dc2ab90e9249a186661f5abf2",
+      "visual_label": "Une femme mesure une place devant une voiture",
+      "visual_keywords": [
+        "voiture bleue",
+        "place de stationnement",
+        "mètre ruban",
+        "marquage au sol"
+      ],
+      "current_label": "Une femme mesure une place devant une voiture",
+      "current_keywords": "voiture bleue place de stationnement mètre ruban marquage au sol",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/rideau-de-theatre.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "931f7841c9c6cb07ca7692b8c62d3a0991c241970b5b897fc8daf21799b3906c",
+      "visual_label": "Un jeune découpe du tissu pour un rideau",
+      "visual_keywords": [
+        "rideau",
+        "tissu",
+        "ciseaux",
+        "découpe"
+      ],
+      "current_label": "Un jeune découpe du tissu pour un rideau",
+      "current_keywords": "rideau tissu ciseaux découpe",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/fete-au-parc.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "221d7a265eb80d3b6298351be702d13ac11433cec97f30f9ea399c587792243b",
+      "visual_label": "Une femme prépare une fête sur une table de pique-nique",
+      "visual_keywords": [
+        "guirlande",
+        "pique-nique",
+        "plan",
+        "fleurs",
+        "cadeau"
+      ],
+      "current_label": "Une femme prépare une fête sur une table de pique-nique",
+      "current_keywords": "guirlande pique-nique plan fleurs cadeau",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/bouton-decoratif.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bd7baa5d0946480aae12eb880575c088f684ee702908bf3b978cdd771812b0b4",
+      "visual_label": "Une couturière décore un coussin avec un bouton",
+      "visual_keywords": [
+        "coussin",
+        "bouton",
+        "couture",
+        "tissu",
+        "pelotes de fil"
+      ],
+      "current_label": "Une couturière décore un coussin avec un bouton",
+      "current_keywords": "coussin bouton couture tissu pelotes de fil",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/rang-de-carottes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e3c2aaf096ff8f17c5e888a984f53df6503d328edaffddf0659051927dbd6c37",
+      "visual_label": "Un jardinier prépare une parcelle de carottes",
+      "visual_keywords": [
+        "carottes",
+        "potager",
+        "terre",
+        "préparation",
+        "parcelle"
+      ],
+      "current_label": "Un jardinier prépare une parcelle de carottes",
+      "current_keywords": "carottes potager terre préparation parcelle",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/porte-de-la-classe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "08f1702ba471f35038c9d8d9f07941d845db938dd04ad13c209ff19d1d9ab8b8",
+      "visual_label": "Une élève découpe un autocollant pour une porte",
+      "visual_keywords": [
+        "porte",
+        "autocollant",
+        "ciseaux",
+        "soleil",
+        "papier coloré"
+      ],
+      "current_label": "Une élève découpe un autocollant pour une porte",
+      "current_keywords": "porte autocollant ciseaux soleil papier coloré",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/sentier-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a75c342039b68cd3a98b0bc35acea403933b076b2e132fe6b4a0be2331bc373f",
+      "visual_label": "Un jeune pose un piquet à côté des fougères",
+      "visual_keywords": [
+        "sentier",
+        "fougères",
+        "piquet",
+        "corde",
+        "maillet"
+      ],
+      "current_label": "Un jeune pose un piquet à côté des fougères",
+      "current_keywords": "sentier fougères piquet corde maillet",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/atelier-de-couture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d86b5498e5cd12b2b1969779d49f602a8ce4a3fff7ed37f8380645ed1b3e0e02",
+      "visual_label": "Une couturière découpe du tissu près d’une machine",
+      "visual_keywords": [
+        "machine à coudre",
+        "tissu",
+        "ciseaux",
+        "fil"
+      ],
+      "current_label": "Une couturière découpe du tissu près d’une machine",
+      "current_keywords": "machine à coudre tissu ciseaux fil",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/terrain-de-la-cabane.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f9882cc150474d534c75a9b812c481ffe754ae6074423c850d6900beed06a7c7",
+      "visual_label": "Une jeune dessine une zone devant une cabane",
+      "visual_keywords": [
+        "cabane",
+        "plan",
+        "piquet",
+        "bois",
+        "pelouse"
+      ],
+      "current_label": "Une jeune dessine une zone devant une cabane",
+      "current_keywords": "cabane plan piquet bois pelouse",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/plateau-du-boulanger.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f3fe18643a444275fe93b8a1a273b07678a80dbdaef5b05b1d7c17b26e327556",
+      "visual_label": "Un boulanger prépare du papier pour son plateau",
+      "visual_keywords": [
+        "boulanger",
+        "pain",
+        "papier cuisson",
+        "plateau",
+        "ciseaux"
+      ],
+      "current_label": "Un boulanger prépare du papier pour son plateau",
+      "current_keywords": "boulanger pain papier cuisson plateau ciseaux",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/reserve-du-jardin.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b1584e92c757c0bc68a2149c5ae6092cf4795485a5f7ddab0abade11d8a537a",
+      "visual_label": "Un jardinier mesure un coin de salades",
+      "visual_keywords": [
+        "salades",
+        "laitues",
+        "semis",
+        "terre",
+        "jardinage"
+      ],
+      "current_label": "Un jardinier mesure un coin de salades",
+      "current_keywords": "salades laitues semis terre jardinage",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/cabane-miniature.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2de3787bfd332f00bf54201ddf69590ca5d3416a1f0196430dc3fb31ef3ab2d7",
+      "visual_label": "Une jeune construit une cabane miniature en carton",
+      "visual_keywords": [
+        "cabane en carton",
+        "maquette",
+        "ciseaux",
+        "carton"
+      ],
+      "current_label": "Une jeune construit une cabane miniature en carton",
+      "current_keywords": "cabane en carton maquette ciseaux carton",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/aire-de-jeux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc7ca0d88653408ed9642025f007601dcf0be8892de510894e863aa9d2e3187e",
+      "visual_label": "Une femme marque le sol devant un jeu de plein air",
+      "visual_keywords": [
+        "aire de jeux",
+        "toboggan",
+        "craie",
+        "planchette",
+        "marquage"
+      ],
+      "current_label": "Une femme marque le sol devant un jeu de plein air",
+      "current_keywords": "aire de jeux toboggan craie planchette marquage",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/etiquette-du-panier.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e281f6ccabf97bcf05307ef7d35f4ca4f6b8431684e985762021ad6bc00ac8bc",
+      "visual_label": "Un jeune découpe une étiquette pour un panier",
+      "visual_keywords": [
+        "panier en osier",
+        "étiquette",
+        "carton",
+        "ficelle",
+        "ciseaux"
+      ],
+      "current_label": "Un jeune découpe une étiquette pour un panier",
+      "current_keywords": "panier en osier étiquette carton ficelle ciseaux",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/bacs-de-la-serre.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f2a978f67a101f2090ef334f20aa739ce3ab25916b4b7f6d38f49f1cfc2040d6",
+      "visual_label": "Une jardinière prépare un bac dans une serre",
+      "visual_keywords": [
+        "serre",
+        "bac",
+        "semis",
+        "jardinage",
+        "transplantoir"
+      ],
+      "current_label": "Une jardinière prépare un bac dans une serre",
+      "current_keywords": "serre bac semis jardinage transplantoir",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/pochette-a-stylos.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dcb1ed4b3daecca2c2445fed25e2bd7624ef1bcf4c48098de99ff50553dfe09a",
+      "visual_label": "Une femme découpe du tissu pour une pochette à stylos",
+      "visual_keywords": [
+        "pochette",
+        "tissu",
+        "ciseaux",
+        "fermeture à glissière",
+        "crayons"
+      ],
+      "current_label": "Une femme découpe du tissu pour une pochette à stylos",
+      "current_keywords": "pochette tissu ciseaux fermeture à glissière crayons",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/jardin-de-la-maison.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "66b4e51a50bd1bcb19be168db915766fb0486b348185fda1de290bc45ab0b6ac",
+      "visual_label": "Un homme dessine une nouvelle zone de jardin",
+      "visual_keywords": [
+        "jardin",
+        "plan",
+        "planchette",
+        "terrasse",
+        "plantes"
+      ],
+      "current_label": "Un homme dessine une nouvelle zone de jardin",
+      "current_keywords": "jardin plan planchette terrasse plantes",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/jeu-de-ficelle.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b526c860138e872accfc2a7393941f8dcf6774b0cb995e9d4706bd2ba54b4c57",
+      "visual_label": "Une jeune pose de la ficelle sur un motif",
+      "visual_keywords": [
+        "ficelle",
+        "bobine",
+        "planche",
+        "motif",
+        "tracer"
+      ],
+      "current_label": "Une jeune pose de la ficelle sur un motif",
+      "current_keywords": "ficelle bobine planche motif tracer",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/plan-du-club.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "074795f42a7493f79427fcbc3c4b412855d2efa8902432c9b00c4ec552a83308",
+      "visual_label": "Un jeune prépare le plan d’une animation",
+      "visual_keywords": [
+        "table pliante",
+        "plan",
+        "chasubles",
+        "anneaux",
+        "cônes"
+      ],
+      "current_label": "Un jeune prépare le plan d’une animation",
+      "current_keywords": "table pliante plan chasubles anneaux cônes",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/decor-de-la-vitrine.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "df43397c6138745f8ade449b2cfd5080082c61e7d94be73197e20a4b4b08cff2",
+      "visual_label": "Une décoratrice mesure une pièce destinée à une vitrine",
+      "visual_keywords": [
+        "vitrine",
+        "décoration",
+        "mesurer",
+        "papier"
+      ],
+      "current_label": "Une décoratrice mesure une pièce destinée à une vitrine",
+      "current_keywords": "vitrine décoration mesurer papier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/bassin-essai.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d280d844d95156b250056e936663f13b2dbe395418791c9bb67de4fa49b0357",
+      "visual_label": "Une femme mesure l’emplacement d’un bassin",
+      "visual_keywords": [
+        "tuyau d’arrosage",
+        "bassin",
+        "mètre ruban",
+        "terre",
+        "plantes"
+      ],
+      "current_label": "Une femme mesure l’emplacement d’un bassin",
+      "current_keywords": "tuyau d’arrosage bassin mètre ruban terre plantes",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/jeu-de-construction.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4852c9c1dc22d74876eacbf4725319427487b63f0e513d7d8289427321f746a3",
+      "visual_label": "Un jeune dessine une pièce de jeu sur une plaque",
+      "visual_keywords": [
+        "construction",
+        "blocs",
+        "crayon",
+        "planche de bois"
+      ],
+      "current_label": "Un jeune dessine une pièce de jeu sur une plaque",
+      "current_keywords": "construction blocs crayon planche de bois",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/cour-du-refuge.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "97c811f4459977ef4b9c1a07b6788c336a955d2f53fa520c341bfdab6d8d96ee",
+      "visual_label": "Une femme dessine un enclos près de deux chiens",
+      "visual_keywords": [
+        "chiens",
+        "clôture",
+        "plan dessiné",
+        "gamelle",
+        "mètre ruban"
+      ],
+      "current_label": "Une femme dessine un enclos près de deux chiens",
+      "current_keywords": "chiens clôture plan dessiné gamelle mètre ruban",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
+      }
+    },
+    {
+      "path": "/lib/images/maths/perimetres/scenes/motif-de-la-carte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f759ec43573e7403f9bb692f7b470d91b24bb4f7e9c92b46faa43c8c840f098a",
+      "visual_label": "Un homme découpe une décoration pour une carte d’anniversaire",
+      "visual_keywords": [
+        "carte d’anniversaire",
+        "gâteau illustré",
+        "motif en papier",
+        "ciseaux",
+        "étoile"
+      ],
+      "current_label": "Un homme découpe une décoration pour une carte d’anniversaire",
+      "current_keywords": "carte d’anniversaire gâteau illustré motif en papier ciseaux étoile",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
       }
     }
   ]

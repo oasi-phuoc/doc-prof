@@ -17,15 +17,47 @@
   margin: 0;
 }
 .geometry-story-plan img { display: block; width: 100%; height: 25mm; object-fit: contain; }
+.geometry-story[data-story-perimeter] .geometry-story-intro[data-with-plan] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .45em;
+}
+.geometry-story-plan[data-perimeter-scene] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65em;
+}
+.geometry-story-plan[data-perimeter-scene] .geometry-story-scene { height: 52mm; }
+.geometry-story-perimeter {
+  position: relative;
+  container-type: inline-size;
+  print-color-adjust: exact;
+}
+.geometry-story-perimeter img { height: auto; }
+.geometry-story-measure {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fffdf1;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: .3em;
+  box-shadow: 0 1px 2px #1122;
+  padding: .09em .28em;
+  white-space: nowrap;
+  font-size: clamp(8px, 4.8cqi, 17px);
+  font-weight: 750;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.geometry-story-measure[data-corrected] { color: var(--purple); }
 .geometry-story-work, .geometry-story-parts { display: grid; gap: .35em; }
 .geometry-story[data-story-multiple] .draft-pad { height: 26mm; min-height: 26mm; }
 .geometry-story .draft-pad-answer { white-space: pre-line; }
 .geometry-story-part { break-inside: avoid; }
 .a5-half .geometry-story { font-size: .92em; line-height: 1.25; }
 .a5-half .geometry-story-intro[data-with-plan] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.a5-half .geometry-story-plan { grid-template-columns: minmax(0, 1fr); }
-.a5-half .geometry-story-plan img { height: 10mm; }
-.a5-half .geometry-story-plan img:last-child { height: 16mm; }
+.a5-half .geometry-story-plan:not([data-perimeter-scene]) { grid-template-columns: minmax(0, 1fr); }
+.a5-half .geometry-story-plan:not([data-perimeter-scene]) img { height: 10mm; }
+.a5-half .geometry-story-plan:not([data-perimeter-scene]) img:last-child { height: 16mm; }
+.a5-half .geometry-story-plan[data-perimeter-scene] .geometry-story-scene { height: 34mm; }
 .a5-half .geometry-story[data-story-multiple] .geometry-story-work {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: .75em;
