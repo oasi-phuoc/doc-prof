@@ -84,6 +84,90 @@
           "sha256": "51c1fe88eab5d880b53a336603cceb3a625cfd2b050d6e3fdd8b97e27e876948"
         }
       ]
+    },
+    {
+      "id": "gram-po-f7-03",
+      "niveau": "A1",
+      "titre": "Deux grands panneaux et une petite affiche",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-03-01.webp",
+          "alt": "L’équipe prépare l’exposition.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "52805ec99b3f11bad8f859383b23da8de682bff51fa742f5bd6dbbb8fc7c22b4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-03-02.webp",
+          "alt": "Elle porte deux grands panneaux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e350787321a2dfae1304bff53362c2316bcee2e38ddd22c99a19e5c52046996a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-03-03.webp",
+          "alt": "Elle accroche une petite affiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b23e7b226ff35ca9f8a31288e53f52ed937557ecea1a01cb264c18ee5536973"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-03-04.webp",
+          "alt": "Les visiteurs observent les panneaux et l’affiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3dc09313131cb5095d3e07a73a7830002caf27ef600e09a8145317886c74837a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-04",
+      "niveau": "A1",
+      "titre": "Les chaussures neuves",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-04-01.webp",
+          "alt": "Elle déballe les chaussures bleues.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1d72f4391cf1628dc13c84671a152fba65c9ba6114c47dd278e40a0935d4851a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-04-02.webp",
+          "alt": "Elle montre une semelle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "18780537d23034a692c3f75dba408808fe03953a37dc54b3d13d8ea0f6cf1fad"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-04-03.webp",
+          "alt": "Elle essaie la nouvelle paire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "82d3b1179bf49cfa358c0751fc4e2026149c954e2fff40a9b472eaa861850058"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-04-04.webp",
+          "alt": "Elle range son ancienne paire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "08ec0e3a442dfcd3368107d1831848f1147c94ad5d9b23e695f492a1dae42d4c"
+        }
+      ]
     }
   ]
 }

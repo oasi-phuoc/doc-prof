@@ -16055,6 +16055,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f7-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux grands panneaux et une petite affiche\nUne équipe prépare une exposition.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez les panneaux et l’affiche en accordant les adjectifs.",
+      "answers": [
+        "L’équipe prépare la salle. Elle porte deux grands panneaux et accroche une petite affiche. Les visiteurs regardent le mur.",
+        "— Qu’est-ce qu’il y a sur le mur ?\n— Il y a deux grands panneaux et une petite affiche."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève accorde les adjectifs quand il décrit ce qu’il voit."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f7-curriculum-p",
+        "position": 61,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f7-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/52805ec99b3f11bad8f859383b23da8de682bff51fa742f5bd6dbbb8fc7c22b4.webp",
+          "sha256": "52805ec99b3f11bad8f859383b23da8de682bff51fa742f5bd6dbbb8fc7c22b4",
+          "alt": "L’équipe prépare l’exposition.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/e350787321a2dfae1304bff53362c2316bcee2e38ddd22c99a19e5c52046996a.webp",
+          "sha256": "e350787321a2dfae1304bff53362c2316bcee2e38ddd22c99a19e5c52046996a",
+          "alt": "Elle porte deux grands panneaux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/5b23e7b226ff35ca9f8a31288e53f52ed937557ecea1a01cb264c18ee5536973.webp",
+          "sha256": "5b23e7b226ff35ca9f8a31288e53f52ed937557ecea1a01cb264c18ee5536973",
+          "alt": "Elle accroche une petite affiche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3dc09313131cb5095d3e07a73a7830002caf27ef600e09a8145317886c74837a.webp",
+          "sha256": "3dc09313131cb5095d3e07a73a7830002caf27ef600e09a8145317886c74837a",
+          "alt": "Les visiteurs observent les panneaux et l’affiche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Les chaussures neuves\nUne femme déballe des chaussures.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quelles chaussures sont neuves en donnant un indice visible.",
+      "answers": [
+        "Elle déballe des chaussures bleues. Elle montre la semelle propre, essaie la paire et range ses anciennes chaussures.",
+        "— Quelles chaussures sont neuves ?\n— Les chaussures bleues sont neuves. Leurs semelles sont propres."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève accorde les adjectifs quand il décrit ce qu’il voit."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f7-curriculum-p",
+        "position": 62,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f7-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1d72f4391cf1628dc13c84671a152fba65c9ba6114c47dd278e40a0935d4851a.webp",
+          "sha256": "1d72f4391cf1628dc13c84671a152fba65c9ba6114c47dd278e40a0935d4851a",
+          "alt": "Elle déballe les chaussures bleues.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/18780537d23034a692c3f75dba408808fe03953a37dc54b3d13d8ea0f6cf1fad.webp",
+          "sha256": "18780537d23034a692c3f75dba408808fe03953a37dc54b3d13d8ea0f6cf1fad",
+          "alt": "Elle montre une semelle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/82d3b1179bf49cfa358c0751fc4e2026149c954e2fff40a9b472eaa861850058.webp",
+          "sha256": "82d3b1179bf49cfa358c0751fc4e2026149c954e2fff40a9b472eaa861850058",
+          "alt": "Elle essaie la nouvelle paire.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/08ec0e3a442dfcd3368107d1831848f1147c94ad5d9b23e695f492a1dae42d4c.webp",
+          "sha256": "08ec0e3a442dfcd3368107d1831848f1147c94ad5d9b23e695f492a1dae42d4c",
+          "alt": "Elle range son ancienne paire.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
