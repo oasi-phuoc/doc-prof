@@ -1,7 +1,8 @@
 import type { MathItem } from './types'
-import { int, pick, shuffle, type Rng } from './rng'
+import { createRng, int, pick, shuffle, type Rng } from './rng'
 import { squareConstellations } from './square-constellations'
 import { geometryMosaics } from './geometry-mosaics'
+import { symmetryGridPanels } from './symmetry-grid'
 import { schoolNamedPolygons } from './figures-school'
 
 export const RIGHT_ANGLE_WORKSHOP = 'figures-atelier-angles-droits'
@@ -229,7 +230,7 @@ function instruction(type: string, variant?: string): string {
       return variant === 'retourner' ? 'Cochez les figures à retourner pour les superposer au modèle.\nAlignez les croix de même forme.' :
         'Cochez les figures de la même forme et de la même taille que le modèle.\nVous pouvez les tourner ou les retourner.'
     case SYMMETRY_WORKSHOP:
-      return variant === 'tracer' ? 'Tracez à la règle les axes de symétrie des figures qui en ont. Vérifiez avec un miroir.' :
+      return variant === 'tracer' ? 'Tracez à la règle tous les axes de symétrie. Certaines figures n’en ont pas.' :
         'La figure a-t-elle un axe de symétrie ? Cochez « oui » ou « non ».'
     default: return ''
   }
@@ -277,28 +278,30 @@ function workshop(type: string, variant: string | undefined, rng: Rng, figureCou
   return { columns: 1, panels: [] }
 }
 
-function symmetryItem(panel: WorkshopPanel, variant?: string): MathItem {
-  const axisCount = panel.solution?.length ?? 0
+export function symmetryItem(panel: WorkshopPanel, variant?: string): MathItem {
   return {
     layout: 'text', hideItemNumber: true,
     geometryWorkshop: { columns: 1, panels: [panel], symmetryCard: true, variant },
-    answer: panel.choice === undefined ? `${axisCount} axe${axisCount === 1 ? '' : 's'} de symétrie` : panel.choice ? 'Oui' : 'Non',
+    answer: panel.choice === undefined ? panel.solutionLabel + ' de symétrie' : panel.choice ? 'Oui' : 'Non',
   }
 }
 
 export function expandSavedSymmetryCards(items: MathItem[]): MathItem[] {
+  // Les anciennes cartes sur 10 cases utilisaient des sommets hors du quadrillage.
+  const legacyCount = items.reduce((n, item) => n + (item.geometryWorkshop?.panels.filter(p => p.grid === 10).length ?? 0), 0)
+  const replacements = legacyCount ? symmetryGridPanels(legacyCount, createRng(16)) : []
   return items.flatMap(item => {
     const workshop = item.geometryWorkshop
-    if (!workshop || workshop.symmetryCard) return [item]
+    if (!workshop || (workshop.symmetryCard && workshop.panels[0]?.grid !== 10)) return [item]
     return workshop.panels.map((panel, i) => ({
-      ...item, ...symmetryItem(panel, workshop.variant),
+      ...item, ...symmetryItem(panel.grid === 10 ? replacements.shift()! : panel, workshop.variant),
       libreId: i > 0 && item.libreId ? `${item.libreId}-${i + 1}` : item.libreId,
     }))
   })
 }
 
 function symmetryCards(count: number, variant: string | undefined, rng: Rng) {
-  const tracing = variant === 'tracer'
+  if (variant === 'tracer') return symmetryGridPanels(count, rng).map(panel => symmetryItem(panel, variant))
   const symmetricArrow: WorkshopPath = [[0,-32],[28,23],[0,8],[-28,23]]
   const figures: { path: WorkshopPath; axes: WorkshopPath[] }[] = [
     { path: square, axes: [[[-30,0],[30,0]],[[0,-30],[0,30]],[[-30,-30],[30,30]],[[-30,30],[30,-30]]] },
@@ -314,10 +317,10 @@ function symmetryCards(count: number, variant: string | undefined, rng: Rng) {
   const ordered = shuffle(rng, figures)
   return Array.from({ length: count }, (_, i) => {
     const { path, axes } = ordered[i % ordered.length]!
-    const angle = tracing ? int(rng, 0, 3) * 90 : int(rng, -50, 50)
+    const angle = int(rng, -50, 50)
     const scale = i < ordered.length ? 1 : .82
-    return symmetryItem({ paths: [transform(path, angle, scale)], grid: tracing ? 10 : undefined,
-      closed: true, fill: tracing ? undefined : blue, choice: tracing ? undefined : axes.length > 0,
+    return symmetryItem({ paths: [transform(path, angle, scale)],
+      closed: true, fill: blue, choice: axes.length > 0,
       solution: axes.map(axis => transform(axis, angle, scale)) }, variant)
   })
 }

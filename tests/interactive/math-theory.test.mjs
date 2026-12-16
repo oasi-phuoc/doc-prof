@@ -664,7 +664,7 @@ try {
       const figures = sheet.items.map(({ geometryWorkshop }) => geometryWorkshop.panels[0])
       assert.equal(new Set(figures.map(({ paths }) => JSON.stringify(paths))).size, 12)
       assert(figures.some(({ solution }) => solution.length > 0) && figures.some(({ solution }) => solution.length === 0))
-      assert(figures.every(({ grid, choice }) => variant === 'tracer' ? grid === 10 && choice === undefined : typeof choice === 'boolean'))
+      assert(figures.every(({ grid, choice }) => variant === 'tracer' ? grid === 16 && choice === undefined : typeof choice === 'boolean'))
 
       const withOverflow = buildWorksheets([{ ...config, count: 14 }], 41)
       assert.deepEqual(withOverflow.map(({ items }) => items.length), [12, 2])
