@@ -336,6 +336,90 @@
           "sha256": "c112fd54b969dbbcce87152304cbb4e5089b61fe809e63f9e8874f88ef0277f2"
         }
       ]
+    },
+    {
+      "id": "gram-po-f7-09",
+      "niveau": "A1",
+      "titre": "Reconnaître une rue calme",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-09-01.webp",
+          "alt": "Ils s’arrêtent près de l’avenue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "277281edb98ac23a1a3ef7f2bc32485e7ad816f268fa1cb9d68606fde2bd282d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-09-02.webp",
+          "alt": "Ils prennent une ruelle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4c48e77d58a45c7cbbba3a311519b2cee335befc38d04f3b0250cea3ccf3045a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-09-03.webp",
+          "alt": "Ils traversent une rue calme.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "227b1a2457dfdfe348df42a3ddf7504536d91ba4401994303a96868989e247e4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-09-04.webp",
+          "alt": "Ils s’arrêtent près du banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4033aed9fa9c8a31435721e474babcdabfed316b1bb71016bd47198dcd827382"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-10",
+      "niveau": "A1",
+      "titre": "Un manteau chaud pour la sortie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-10-01.webp",
+          "alt": "Elle regarde les deux manteaux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "08b209f09fdf729680fb97ca9714efdc98e7ac3b0ff1905d6f909617742f5045"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-10-02.webp",
+          "alt": "Elle touche le tissu épais.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9e404f0fa2e524487a88bda9a96f5eede312c4834ae7209abf35278806300948"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-10-03.webp",
+          "alt": "Elle enfile le manteau choisi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4b81c3c964ce2849d4be339bd446bed5c54dcff5769fe168e08981e4ef69cf76"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-10-04.webp",
+          "alt": "Elle part avec son manteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "50ccd98da470f5eb77a09778990ee633f549b4a827120642519ef4ff2f800789"
+        }
+      ]
     }
   ]
 }

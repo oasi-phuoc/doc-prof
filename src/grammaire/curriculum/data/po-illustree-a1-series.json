@@ -16601,6 +16601,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f7-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Reconnaître une rue calme\nDeux amis cherchent un endroit plus tranquille.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez l’avenue et la ruelle avec un adjectif pour chacune.",
+      "answers": [
+        "Ils s’arrêtent près d’une avenue animée. Ils prennent une ruelle et la traversent. Ils s’arrêtent près d’un banc dans la rue calme.",
+        "— Comment sont les deux rues ?\n— L’avenue est animée. La petite rue est calme."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève accorde les adjectifs quand il décrit ce qu’il voit."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f7-curriculum-p",
+        "position": 67,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f7-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/277281edb98ac23a1a3ef7f2bc32485e7ad816f268fa1cb9d68606fde2bd282d.webp",
+          "sha256": "277281edb98ac23a1a3ef7f2bc32485e7ad816f268fa1cb9d68606fde2bd282d",
+          "alt": "Ils s’arrêtent près de l’avenue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4c48e77d58a45c7cbbba3a311519b2cee335befc38d04f3b0250cea3ccf3045a.webp",
+          "sha256": "4c48e77d58a45c7cbbba3a311519b2cee335befc38d04f3b0250cea3ccf3045a",
+          "alt": "Ils prennent une ruelle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/227b1a2457dfdfe348df42a3ddf7504536d91ba4401994303a96868989e247e4.webp",
+          "sha256": "227b1a2457dfdfe348df42a3ddf7504536d91ba4401994303a96868989e247e4",
+          "alt": "Ils traversent une rue calme.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/4033aed9fa9c8a31435721e474babcdabfed316b1bb71016bd47198dcd827382.webp",
+          "sha256": "4033aed9fa9c8a31435721e474babcdabfed316b1bb71016bd47198dcd827382",
+          "alt": "Ils s’arrêtent près du banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un manteau chaud pour la sortie\nUne personne choisit son manteau avant de sortir.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez le manteau choisi avec deux adjectifs.",
+      "answers": [
+        "Elle regarde les deux manteaux. Elle touche le tissu épais. Elle enfile le manteau et sort.",
+        "— Comment est son manteau ?\n— Il est épais et chaud."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève accorde les adjectifs quand il décrit ce qu’il voit."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f7-curriculum-p",
+        "position": 68,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f7-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/08b209f09fdf729680fb97ca9714efdc98e7ac3b0ff1905d6f909617742f5045.webp",
+          "sha256": "08b209f09fdf729680fb97ca9714efdc98e7ac3b0ff1905d6f909617742f5045",
+          "alt": "Elle regarde les deux manteaux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9e404f0fa2e524487a88bda9a96f5eede312c4834ae7209abf35278806300948.webp",
+          "sha256": "9e404f0fa2e524487a88bda9a96f5eede312c4834ae7209abf35278806300948",
+          "alt": "Elle touche le tissu épais.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/4b81c3c964ce2849d4be339bd446bed5c54dcff5769fe168e08981e4ef69cf76.webp",
+          "sha256": "4b81c3c964ce2849d4be339bd446bed5c54dcff5769fe168e08981e4ef69cf76",
+          "alt": "Elle enfile le manteau choisi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f7-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/50ccd98da470f5eb77a09778990ee633f549b4a827120642519ef4ff2f800789.webp",
+          "sha256": "50ccd98da470f5eb77a09778990ee633f549b4a827120642519ef4ff2f800789",
+          "alt": "Elle part avec son manteau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f7-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f7-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
