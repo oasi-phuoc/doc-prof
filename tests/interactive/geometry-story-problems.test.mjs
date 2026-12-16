@@ -7,23 +7,20 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
   const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { createRng } = await vite.ssrLoadModule('/src/math/rng.ts')
-    const { AREA_STORIES, PERIMETER_STORIES, areaStoryIllustration, areaStoryMaterial, geometryStoryItems, geometryStoryNumberSource, geometryStoryObject, geometryStoryOptions, geometryStoryQuestionLimit,
+    const { AREA_STORIES, PERIMETER_STORIES, areaStoryIllustration, geometryStoryItems, geometryStoryNumberSource, geometryStoryOptions, geometryStoryQuestionLimit,
       geometryStoryVariants, reviseSavedGeometryStory, combinedStoryKind } = await vite.ssrLoadModule('/src/math/geometry-story-problems.ts')
     const { geometryProblemSituations } = await vite.ssrLoadModule('/src/math/geometry-problem-situations.ts')
-    const objects = new Set(await readdir(new URL('../../src/math/media/geometry-objects/', import.meta.url)))
-    assert.equal(objects.size, 93)
-    const objectArt = new Set(geometryProblemSituations.flatMap(([, , , , , appearance]) =>
-      appearance.objectArt ? [appearance.objectArt] : []))
-    await Promise.all([...objectArt].map(name =>
-      access(new URL(`../../src/math/media/perimeter-materials/view-${name}.webp`, import.meta.url))))
-    const details = new Set(['pizza-basilic', 'pizza-olives'])
-    for (const [index, [title, , , , , appearance]] of geometryProblemSituations.entries()) {
-      if (['house', 'track', 'pizzas'].includes(combinedStoryKind(index))) continue
-      assert(appearance.detail, title)
-      details.add(appearance.detail)
+    const faces = new Set(await readdir(new URL('../../src/math/media/perimeter-materials/', import.meta.url)))
+    assert.equal(geometryProblemSituations.length, 100)
+    assert.equal(new Set(geometryProblemSituations.map(entry => entry[5].objectArt)).size, 100)
+    for (const [title, , , , , appearance] of geometryProblemSituations) {
+      assert(appearance.objectArt && appearance.edge, title)
+      assert(faces.has(`view-${appearance.objectArt}.webp`), title)
     }
-    await Promise.all([...details].map(name => access(new URL(
-      name.startsWith('/') ? `../../public${name}` : `../../src/math/media/geometry-details/${name}.webp`, import.meta.url))))
+    for (const name of ['roof', 'cabin-garage', 'cabin-gable']) assert(faces.has(`view-${name}.webp`))
+    for (const name of ['basilic', 'olives']) {
+      await access(new URL(`../../src/math/media/geometry-details/pizza-${name}.webp`, import.meta.url))
+    }
 
     for (const [type, total] of [[PERIMETER_STORIES, 1000], [AREA_STORIES, 900]]) {
       const variants = Object.keys(geometryStoryVariants(type)).filter(variant => variant !== 'mixte')
@@ -36,24 +33,13 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
       const images = new Set(all.map(({ geometryStory }) => geometryStory.illustration))
       assert.equal(images.size, 100)
       await Promise.all([...images].map(image => access(new URL(`../../public${image}`, import.meta.url))))
-      const usedObjects = new Set()
-      for (const { geometryStory: { source } } of all) {
-        const object = geometryStoryObject(source.index, source.variant)
-        if (object) {
-          usedObjects.add(`${object}.webp`)
-        } else {
-          const material = areaStoryMaterial(source.index, source.variant)
-          assert(['pizza', 'piscine', 'toit'].includes(material)
-            || (!material && geometryProblemSituations[source.index][5].surfaces[0] === 'pool'))
-        }
+      for (const variant of variants) {
+        const entries = all.filter(({ geometryStory: { source } }) => source.variant === variant)
+        assert.equal(new Set(entries.map(({ geometryStory: { source } }) => source.index)).size, 100)
       }
-      assert.deepEqual(usedObjects, objects)
       if (type === AREA_STORIES) {
-        const materials = await readdir(new URL('../../src/math/media/area-materials/', import.meta.url))
         for (const { geometryStory: story } of all) {
           assert.equal(story.illustration, areaStoryIllustration(story.source.index))
-          const material = areaStoryMaterial(story.source.index, story.source.variant)
-          if (material) assert(materials.includes(`${material}.webp`))
           assert(story.plan.dimensions.length > 0)
           assert(!story.a2.includes('\n'))
         }
