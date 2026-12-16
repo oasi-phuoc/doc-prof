@@ -168,6 +168,48 @@
           "sha256": "6e0e863219b1189ddb3a7c70d7f8b7de282d7a9cb048576b3a499f2ce26e2c51"
         }
       ]
+    },
+    {
+      "id": "gram-po-f9-05",
+      "niveau": "A1",
+      "titre": "Deux chemins de longueurs différentes",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-05-01.webp",
+          "alt": "Ils montrent les deux chemins sur le plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4005688b9c17747480d72f1f98b50a91d8d47df5c2f5200599b705143b8dbc84"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-05-02.webp",
+          "alt": "Ils repèrent le raccourci.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bd6600dc4c6af3361e5d70c9bc9ddbf5b7aa0c92f311024d9cd0435c30b57f41"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-05-03.webp",
+          "alt": "Ils suivent le chemin le plus direct.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "225decc40314f3170cbaa5d3b0b6a41c9d24067330405694b8c205b660447895"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-05-04.webp",
+          "alt": "Ils arrivent au portail.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5962794244d7685228c628fefb6b487931b44311ed3b2c49ddad91b48401b725"
+        }
+      ]
     }
   ]
 }

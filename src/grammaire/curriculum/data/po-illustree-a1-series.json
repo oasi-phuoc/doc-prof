@@ -18061,6 +18061,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f9-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux chemins de longueurs différentes\nDeux amis cherchent un chemin pour rejoindre le portail.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Comparez les deux chemins et dites lequel les deux amis prennent.",
+      "answers": [
+        "Ils montrent les deux trajets sur un plan puis repèrent le raccourci. Ils prennent le chemin le plus direct et arrivent au portail.",
+        "— Quel trajet choisissent-ils ?\n— Le chemin bleu est plus court que le chemin rouge. Ils prennent le raccourci."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève compare deux éléments selon le critère visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f9-curriculum-p",
+        "position": 105,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f9-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4005688b9c17747480d72f1f98b50a91d8d47df5c2f5200599b705143b8dbc84.webp",
+          "sha256": "4005688b9c17747480d72f1f98b50a91d8d47df5c2f5200599b705143b8dbc84",
+          "alt": "Ils montrent les deux chemins sur le plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/bd6600dc4c6af3361e5d70c9bc9ddbf5b7aa0c92f311024d9cd0435c30b57f41.webp",
+          "sha256": "bd6600dc4c6af3361e5d70c9bc9ddbf5b7aa0c92f311024d9cd0435c30b57f41",
+          "alt": "Ils repèrent le raccourci.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/225decc40314f3170cbaa5d3b0b6a41c9d24067330405694b8c205b660447895.webp",
+          "sha256": "225decc40314f3170cbaa5d3b0b6a41c9d24067330405694b8c205b660447895",
+          "alt": "Ils suivent le chemin le plus direct.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/5962794244d7685228c628fefb6b487931b44311ed3b2c49ddad91b48401b725.webp",
+          "sha256": "5962794244d7685228c628fefb6b487931b44311ed3b2c49ddad91b48401b725",
+          "alt": "Ils arrivent au portail.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
