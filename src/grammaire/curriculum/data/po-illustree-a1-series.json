@@ -18518,6 +18518,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f13-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La salle la moins bruyante\nDeux personnes cherchent une salle tranquille.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Nommez la salle la moins bruyante des trois et dites pourquoi.",
+      "answers": [
+        "Elles regardent les trois salles. Dans la première, des personnes font des travaux. Elles s’arrêtent devant la salle de lecture et y entrent.",
+        "— Quelle salle choisissez-vous ?\n— La salle de lecture est la moins bruyante des trois. Une personne lit tranquillement."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie le superlatif avec un critère et un ensemble."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f13-curriculum-p",
+        "position": 126,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f13-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f4692f86cfb9db1e8e262939edcf3f54ff95ea308e47d0ed8b2a74d038f3fcbf.webp",
+          "sha256": "f4692f86cfb9db1e8e262939edcf3f54ff95ea308e47d0ed8b2a74d038f3fcbf",
+          "alt": "Elles regardent les trois salles.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f7654a5cee23a3dd9b2bbe5fb11ba67b170f73806dd77ac57864bcbd6c290d56.webp",
+          "sha256": "f7654a5cee23a3dd9b2bbe5fb11ba67b170f73806dd77ac57864bcbd6c290d56",
+          "alt": "Elles voient des travaux dans la première salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/831c68455f8892de2e8cc3ee51c1418ef4ce05a613dbda2cf3f0441aef5dd41e.webp",
+          "sha256": "831c68455f8892de2e8cc3ee51c1418ef4ce05a613dbda2cf3f0441aef5dd41e",
+          "alt": "Elles s’arrêtent devant la salle calme.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1564104eced8a100e6aa82d0684b48751bbe778be7b775ee435bc699b735d229.webp",
+          "sha256": "1564104eced8a100e6aa82d0684b48751bbe778be7b775ee435bc699b735d229",
+          "alt": "Elles entrent dans la salle de lecture.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

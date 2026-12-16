@@ -168,6 +168,48 @@
           "sha256": "415bcca64483952c0f895ca0d7d8841449f4622aaefa729ac08424943fafedc3"
         }
       ]
+    },
+    {
+      "id": "gram-po-f13-05",
+      "niveau": "A1",
+      "titre": "La salle la moins bruyante",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-05-01.webp",
+          "alt": "Elles regardent les trois salles.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f4692f86cfb9db1e8e262939edcf3f54ff95ea308e47d0ed8b2a74d038f3fcbf"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-05-02.webp",
+          "alt": "Elles voient des travaux dans la première salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f7654a5cee23a3dd9b2bbe5fb11ba67b170f73806dd77ac57864bcbd6c290d56"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-05-03.webp",
+          "alt": "Elles s’arrêtent devant la salle calme.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "831c68455f8892de2e8cc3ee51c1418ef4ce05a613dbda2cf3f0441aef5dd41e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f13-05-04.webp",
+          "alt": "Elles entrent dans la salle de lecture.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1564104eced8a100e6aa82d0684b48751bbe778be7b775ee435bc699b735d229"
+        }
+      ]
     }
   ]
 }
