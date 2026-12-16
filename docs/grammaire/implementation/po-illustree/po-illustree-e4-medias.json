@@ -252,6 +252,90 @@
           "sha256": "f42ca2ec748f57223c9ab06974e66053e84731771069fb6c6934dd6f0672e786"
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-07",
+      "niveau": "A1",
+      "titre": "Deux appels par semaine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-07-01.webp",
+          "alt": "Elle coche le lundi sur le calendrier de la semaine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f8805f765095918092d5e4a31bd758eaa4e156f136e8806580155133755985dd"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-07-02.webp",
+          "alt": "Elle appelle son proche une première fois.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "760398693ae314d408653ea03c0c77247d26b5dbfdf1e018f69ff04d98388ddc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-07-03.webp",
+          "alt": "Elle ajoute une coche le jeudi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ef202a091393e57e4a4631196842af3ea341b7fc67e6beeff1dee67fee08f615"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-07-04.webp",
+          "alt": "Elle passe son deuxième appel de la semaine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1e85029aab226162047b140713cc73024e1e5447ed927a708d373ca38b83c7b8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-08",
+      "niveau": "A1",
+      "titre": "Lire le soir de temps en temps",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-08-01.webp",
+          "alt": "Elle prend le livre bleu sur la table de chevet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7d105b59024f2446da78287e3651ea5b86b7a731beaf0f83b35a6a292db62c41"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-08-02.webp",
+          "alt": "Un autre soir, elle règle la radio.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "47fc9d8c38b95370a23c5813e91eefd03cf37adaaea9a2789e22138f6d00781e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-08-03.webp",
+          "alt": "Elle rouvre son livre le troisième soir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "aa5b5de8073c247acd557b93b7d65a9554105022e4de300eee8c49badab4271d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-08-04.webp",
+          "alt": "Elle parle de ses habitudes à son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2aee70a7315ed86711940f42e14f9febea350639cae39cb76eee4fc26d450e01"
+        }
+      ]
     }
   ]
 }

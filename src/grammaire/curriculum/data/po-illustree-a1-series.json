@@ -11584,6 +11584,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux appels par semaine\nUne femme note ses appels de la semaine sur un calendrier.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Précisez combien de fois elle appelle dans la semaine.",
+      "answers": [
+        "Elle coche le lundi et téléphone à un proche. Elle coche ensuite le jeudi et l’appelle de nouveau. Elle l’appelle deux fois par semaine.",
+        "— Quand appelles-tu ton proche ?\n— Le lundi et le jeudi. Je l’appelle deux fois par semaine."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 65,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f8805f765095918092d5e4a31bd758eaa4e156f136e8806580155133755985dd.webp",
+          "sha256": "f8805f765095918092d5e4a31bd758eaa4e156f136e8806580155133755985dd",
+          "alt": "Elle coche le lundi sur le calendrier de la semaine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/760398693ae314d408653ea03c0c77247d26b5dbfdf1e018f69ff04d98388ddc.webp",
+          "sha256": "760398693ae314d408653ea03c0c77247d26b5dbfdf1e018f69ff04d98388ddc",
+          "alt": "Elle appelle son proche une première fois.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/ef202a091393e57e4a4631196842af3ea341b7fc67e6beeff1dee67fee08f615.webp",
+          "sha256": "ef202a091393e57e4a4631196842af3ea341b7fc67e6beeff1dee67fee08f615",
+          "alt": "Elle ajoute une coche le jeudi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1e85029aab226162047b140713cc73024e1e5447ed927a708d373ca38b83c7b8.webp",
+          "sha256": "1e85029aab226162047b140713cc73024e1e5447ed927a708d373ca38b83c7b8",
+          "alt": "Elle passe son deuxième appel de la semaine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Lire le soir de temps en temps\nUne femme choisit une activité le soir.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Employez « parfois » pour décrire son habitude.",
+      "answers": [
+        "Un soir, elle prend un livre près du lit. Le soir suivant, elle écoute la radio. Un autre soir, elle lit de nouveau. Elle dit à son amie qu’elle lit parfois le soir.",
+        "— Est-ce que tu lis tous les soirs ?\n— Je lis parfois le soir. D’autres soirs, j’écoute la radio."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 66,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7d105b59024f2446da78287e3651ea5b86b7a731beaf0f83b35a6a292db62c41.webp",
+          "sha256": "7d105b59024f2446da78287e3651ea5b86b7a731beaf0f83b35a6a292db62c41",
+          "alt": "Elle prend le livre bleu sur la table de chevet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/47fc9d8c38b95370a23c5813e91eefd03cf37adaaea9a2789e22138f6d00781e.webp",
+          "sha256": "47fc9d8c38b95370a23c5813e91eefd03cf37adaaea9a2789e22138f6d00781e",
+          "alt": "Un autre soir, elle règle la radio.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/aa5b5de8073c247acd557b93b7d65a9554105022e4de300eee8c49badab4271d.webp",
+          "sha256": "aa5b5de8073c247acd557b93b7d65a9554105022e4de300eee8c49badab4271d",
+          "alt": "Elle rouvre son livre le troisième soir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/2aee70a7315ed86711940f42e14f9febea350639cae39cb76eee4fc26d450e01.webp",
+          "sha256": "2aee70a7315ed86711940f42e14f9febea350639cae39cb76eee4fc26d450e01",
+          "alt": "Elle parle de ses habitudes à son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
