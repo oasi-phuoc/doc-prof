@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { Filters } from './Roster'
+import { SearchableSelect } from './SearchableSelect'
 import { classesOf, competenceScores, exerciseCompetence, exerciseScores, exercisesInDisplayOrder, formatNumber, fullName,
   groupScores, isTcfCompetence, LEVELS, sortedCandidates, TCF_COMPETENCES, TCF_COMPETENCE_DETAILS,
   type Candidate, type Group, type Period, type Results, type Semester, type TcfCompetence, type Test } from './model'
@@ -146,20 +147,20 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
   return <section className="results-panel">
     <div className="results-heading"><h2>Graphiques et comparaisons</h2></div>
     <div className="results-filters results-report-filters">
-      <label>Comparer par<select aria-label="Comparer par" value={scope} onChange={event => { setScope(event.target.value as Scope); setChosen(null) }}>
+      <label>Comparer par<SearchableSelect label="Comparer par" value={scope} onChange={value => { setScope(value as Scope); setChosen(null) }}>
         <option value="candidats">Élève</option><option value="classes">Classe</option>
         <option value="niveaux">Niveau</option><option value="ecole">École</option>
-      </select></label>
+      </SearchableSelect></label>
       {scope !== 'ecole' && <Filters candidates={data.candidates} {...{ className, level, onClass: setClassName, onLevel: setLevel }} />}
-      {scope === 'candidats' && <label>Fiche élève<select aria-label="Fiche élève"
+      {scope === 'candidats' && <label>Fiche élève<SearchableSelect label="Fiche élève"
         value={chosen?.length === 1 && selected.length === 1 ? chosen[0] : ''}
-        onChange={event => setChosen(event.target.value ? [event.target.value] : null)}>
+        onChange={value => setChosen(value ? [value] : null)}>
         <option value="">Choisir un élève…</option>
         {groups.map(group => <option key={group.id} value={group.id}>{group.label}</option>)}
-      </select></label>}
-      {!isTcf && <label>Graphique du semestre<select aria-label="Graphique du semestre" value={semester} onChange={event => setSemester(event.target.value === '2' ? 2 : 1)}>
+      </SearchableSelect></label>}
+      {!isTcf && <label>Graphique du semestre<SearchableSelect label="Graphique du semestre" value={semester} onChange={value => setSemester(value === '2' ? 2 : 1)}>
         <option value={1}>Semestre 1</option><option value={2}>Semestre 2</option>
-      </select></label>}
+      </SearchableSelect></label>}
     </div>
     {scope !== 'ecole' && <details className="results-import">
       <summary>Sélectionner les groupes · {selected.length}/{groups.length}</summary>
@@ -177,15 +178,15 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
     <details className="results-import">
       <summary>Ajouter des repères de comparaison{benchmarkIds.size > 0 && ' · ' + benchmarkIds.size}</summary>
       <div className="results-filters">
-        <label>Type de repère<select aria-label="Type de repère" value={referenceScope} onChange={event => {
-          setReferenceScope(event.target.value as Exclude<Scope, 'ecole'>)
+        <label>Type de repère<SearchableSelect label="Type de repère" value={referenceScope} onChange={value => {
+          setReferenceScope(value as Exclude<Scope, 'ecole'>)
           setNextReference('')
         }}>
           <option value="candidats">Élève</option><option value="classes">Classe</option><option value="niveaux">Niveau</option>
-        </select></label>
-        <label>Repère<select aria-label="Repère" value={nextReference} onChange={event => setNextReference(event.target.value)}>
+        </SearchableSelect></label>
+        <label>Repère<SearchableSelect label="Repère" value={nextReference} onChange={setNextReference}>
           <option value="">Choisir…</option>{potential.map(group => <option key={group.id} value={group.id}>{group.label}</option>)}
-        </select></label>
+        </SearchableSelect></label>
         <button type="button" className="button small" disabled={!potential.some(group => group.id === nextReference)} onClick={() => {
           setReferenceIds(ids => [...ids, nextReference])
           setNextReference('')
@@ -218,15 +219,14 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
     {roster.length > 0 && <section className="results-breakdown">
       <div className="results-heading">
         <h3>Résultats par exercice</h3>
-        <label>Périmètre du détail<select aria-label="Périmètre du détail" value={detail} onChange={event => {
-          const { value } = event.target
+        <label>Périmètre du détail<SearchableSelect label="Périmètre du détail" value={detail} onChange={value => {
           setDetail(value === 'semester' || isTcfCompetence(value) ? value : 'global')
         }}>
           <option value="global">Tout le test</option>
           {isTcf ? TCF_COMPETENCES.map(competence =>
             <option key={competence} value={competence}>{TCF_COMPETENCE_DETAILS[competence].label}</option>)
             : <option value="semester">Semestre {semester}</option>}
-        </select></label>
+        </SearchableSelect></label>
       </div>
       {!breakdown.length ? <p>Aucun exercice attribué à {isTcf ? 'cette compétence' : 'ce semestre'}.</p> : <div className="results-table-scroll">
         <table className="results-table results-skill-table" aria-label="Détail par exercice de la sélection">
@@ -244,10 +244,10 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
     </section>}
     <fieldset className="results-export">
       <legend>Contenu du PDF</legend>
-      <label>Format du rapport<select aria-label="Format du rapport" value={format} onChange={event => setOptions({ ...options, format: event.target.value as PrintOptions['format'] })}>
+      <label>Format du rapport<SearchableSelect label="Format du rapport" value={format} onChange={value => setOptions({ ...options, format: value as PrintOptions['format'] })}>
         <option value="synthesis">Synthèse de la sélection</option><option value="individual">Fiches individuelles</option>
         <option value="both">Synthèse et fiches individuelles</option>
-      </select></label>
+      </SearchableSelect></label>
       <label className="results-check"><input type="checkbox" checked={options.totals} onChange={event => setOptions({ ...options, totals: event.target.checked })} /> Totaux et notes</label>
       <label className="results-check"><input type="checkbox" checked={options.points} onChange={event => setOptions({ ...options, points: event.target.checked })} /> Points par exercice</label>
       <label className="results-check"><input type="checkbox" checked={options.charts} onChange={event => setOptions({ ...options, charts: event.target.checked })} /> Graphiques et comparaisons</label>

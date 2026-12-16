@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { formatNumber, fullName, sortedCandidates, TEST_TYPES, type Results, type TestType } from './model'
 import { chronologicalTests, compareCompetences, groupProgress, sessionDate } from './progress'
 import { Filters } from './Roster'
+import { SearchableSelect } from './SearchableSelect'
 
 const dateFormat = new Intl.DateTimeFormat('fr-CH', { dateStyle: 'medium', timeZone: 'UTC' })
 const showDate = (date: string) => { const value = sessionDate(date); return value ? dateFormat.format(value) : 'Sans date' }
@@ -66,15 +67,15 @@ export function ProgressPanel({ data, initialKind }: { data: Results; initialKin
   return <section className="results-panel">
     <h2>Progression entre les tests</h2>
     <div className="results-filters">
-      <label>Famille du test<select value={kind} onChange={event => { setKind(event.target.value as TestType); setChosen(null); setPage(0) }}>
+      <label>Famille du test<SearchableSelect label="Famille du test" value={kind} onChange={value => { setKind(value as TestType); setChosen(null); setPage(0) }}>
         {TEST_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
-      </select></label>
+      </SearchableSelect></label>
       <Filters candidates={data.candidates} className={className} level={level}
         onClass={value => { setClassName(value); setCandidateId(''); setPage(0) }} onLevel={value => { setLevel(value); setCandidateId(''); setPage(0) }} />
-      <label>Élève<select value={candidateId} onChange={event => { setCandidateId(event.target.value); setPage(0) }}>
+      <label>Élève<SearchableSelect label="Élève" value={candidateId} onChange={value => { setCandidateId(value); setPage(0) }}>
         <option value="">Tous les élèves</option>
         {candidates.map(person => <option key={person.id} value={person.id}>{fullName(person)} · {person.className}</option>)}
-      </select></label>
+      </SearchableSelect></label>
     </div>
     {options.length > 0 && <details className="results-import">
       <summary>Choisir les sessions · {tests.length}/{options.length}</summary>
@@ -150,10 +151,10 @@ export function ProgressPanel({ data, initialKind }: { data: Results; initialKin
           </table></div> : <p>Aucun exercice commun à comparer.</p>}
         </details>
         <div className="results-actions">
-          <label>Exporter la progression<select value={exportFormat} onChange={event => setExportFormat(event.target.value as typeof exportFormat)}>
+          <label>Exporter la progression<SearchableSelect label="Exporter la progression" value={exportFormat} onChange={value => setExportFormat(value as typeof exportFormat)}>
             <option value="summary">PDF · Synthèse de la sélection</option><option value="individual">PDF · Fiches individuelles</option>
             <option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option>
-          </select></label>
+          </SearchableSelect></label>
           <button className="button small" type="button" disabled={exporting} onClick={() => void exportProgress()}>Exporter</button>
           {feedback && <p role="status">{feedback}</p>}
         </div>

@@ -28,13 +28,38 @@ export function optionsFromChildren(children: ReactNode): SelectOption[] {
   })
 }
 
-function focusOption(option: HTMLButtonElement | undefined, menu: HTMLUListElement | null) {
-  if (!option || !menu) return
-  option.focus({ preventScroll: true })
+export function scrollSelectOption(option: HTMLElement, menu: HTMLElement) {
   const bounds = option.getBoundingClientRect()
   const viewport = menu.getBoundingClientRect()
   if (bounds.top < viewport.top) menu.scrollTop -= viewport.top - bounds.top
   if (bounds.bottom > viewport.bottom) menu.scrollTop += bounds.bottom - viewport.bottom
+}
+
+function focusOption(option: HTMLButtonElement | undefined, menu: HTMLUListElement | null) {
+  if (!option || !menu) return
+  option.focus({ preventScroll: true })
+  scrollSelectOption(option, menu)
+}
+
+export function positionSelectMenu(anchor: HTMLElement, list: HTMLElement, viewport?: VisualViewport | null) {
+  const bounds = anchor.getBoundingClientRect()
+  const gap = 6
+  const margin = 8
+  const top = viewport?.offsetTop ?? 0
+  const start = viewport?.offsetLeft ?? 0
+  const viewportWidth = viewport?.width ?? window.innerWidth
+  const above = bounds.top - top - gap - margin
+  const below = top + (viewport?.height ?? window.innerHeight) - bounds.bottom - gap - margin
+  const width = Math.min(bounds.width, viewportWidth - 2 * margin)
+  const left = Math.max(start + margin, Math.min(bounds.left, start + viewportWidth - width - margin))
+  list.style.width = `${width}px`
+  list.style.left = `${left}px`
+  list.style.setProperty('--app-font-scale', getComputedStyle(anchor).getPropertyValue('--app-font-scale').trim() || '1')
+  const height = Math.min(260, list.scrollHeight + 2)
+  const opensAbove = below < height && above > below
+  list.style.top = opensAbove ? 'auto' : `${bounds.bottom + gap}px`
+  list.style.bottom = opensAbove ? `${window.innerHeight - bounds.top + gap}px` : 'auto'
+  list.style.maxHeight = `${Math.max(0, Math.min(260, opensAbove ? above : below))}px`
 }
 
 export function SelectBox({
@@ -71,23 +96,7 @@ export function SelectBox({
     const button = trigger.current
     const list = menu.current
     if (!button || !list) return
-    const placeMenu = () => {
-      const bounds = button.getBoundingClientRect()
-      const gap = 6
-      const margin = 8
-      const above = bounds.top - gap - margin
-      const below = window.innerHeight - bounds.bottom - gap - margin
-      const width = Math.min(bounds.width, window.innerWidth - 2 * margin)
-      const left = Math.max(margin, Math.min(bounds.left, window.innerWidth - width - margin))
-      list.style.width = `${width}px`
-      list.style.left = `${left}px`
-      list.style.setProperty('--app-font-scale', getComputedStyle(button).getPropertyValue('--app-font-scale').trim() || '1')
-      const height = Math.min(260, list.scrollHeight + 2)
-      const opensAbove = below < height && above > below
-      list.style.top = opensAbove ? 'auto' : `${bounds.bottom + gap}px`
-      list.style.bottom = opensAbove ? `${window.innerHeight - bounds.top + gap}px` : 'auto'
-      list.style.maxHeight = `${Math.max(0, Math.min(260, opensAbove ? above : below))}px`
-    }
+    const placeMenu = () => positionSelectMenu(button, list)
     placeMenu()
     const available = Array.from(list.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
     const active = available.find((option) => option.getAttribute('aria-selected') === 'true')

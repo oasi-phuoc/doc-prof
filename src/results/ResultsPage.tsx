@@ -8,6 +8,7 @@ import { Charts } from './Charts'
 import { ProgressPanel } from './ProgressPanel'
 import { Roster } from './Roster'
 import { ScoreGrid } from './ScoreGrid'
+import { SearchableSelect } from './SearchableSelect'
 import { TestsPanel } from './TestsPanel'
 import './results.css'
 
@@ -127,9 +128,9 @@ function ResultsWorkspace() {
         onClick={() => setTab(key)}>{title}</button>)}
     </nav>
     {(tab !== 'candidates' && tab !== 'progress' && data.tests.length > 0) && <div className="results-test-picker">
-      <label>Test sélectionné<select aria-label="Test sélectionné" value={test?.id ?? ''} disabled={busy} onChange={event => changeTest(event.target.value)}>
+      <label>Test sélectionné<SearchableSelect label="Test sélectionné" value={test?.id ?? ''} disabled={busy} onChange={changeTest}>
         {data.tests.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-      </select></label>
+      </SearchableSelect></label>
     </div>}
     {message && <p role="status">{message}</p>}
     {error && <div className="results-error">
