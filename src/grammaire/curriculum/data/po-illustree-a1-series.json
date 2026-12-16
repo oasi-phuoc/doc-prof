@@ -12498,6 +12498,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f3-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Dîner chez une amie\nDeux amies se téléphonent pour organiser un dîner.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Acceptez l’invitation et confirmez le jour convenu.",
+      "answers": [
+        "Elle appelle son amie, qui lui propose de dîner chez elle. Elle accepte pour samedi et le note. Le samedi, elle arrive avec une tarte.",
+        "— Tu veux dîner chez moi samedi ?\n— Oui, avec plaisir. Je note samedi. Je peux apporter une tarte ?\n— Merci, à samedi !"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève répond à la proposition en fonction de la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f3-communication-po",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f3-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/64418da11b91deb53bde6a8597929fe40fa21dedced24bc64e2c0639ec3755e7.webp",
+          "sha256": "64418da11b91deb53bde6a8597929fe40fa21dedced24bc64e2c0639ec3755e7",
+          "alt": "Elle appelle son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/1b97f1bee1c879af707940b48a62ec9179e5af8dbb108004cb6c275799d15698.webp",
+          "sha256": "1b97f1bee1c879af707940b48a62ec9179e5af8dbb108004cb6c275799d15698",
+          "alt": "Son amie lui propose de dîner chez elle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/afa5394e94dc857eccefef902f4f0be4439d940798c78ef7ab26e4f1259379f1.webp",
+          "sha256": "afa5394e94dc857eccefef902f4f0be4439d940798c78ef7ab26e4f1259379f1",
+          "alt": "Elle note samedi dans son agenda.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7cca91e73a30b12d5347f78939fa88bb5a863db069063bf6f05b5458ba19c01b.webp",
+          "sha256": "7cca91e73a30b12d5347f78939fa88bb5a863db069063bf6f05b5458ba19c01b",
+          "alt": "Elle arrive chez son amie avec une tarte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Partager un siège au parc\nDeux personnes veulent s’asseoir sur un banc du parc.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez si la place est libre puis accordez-la poliment.",
+      "answers": [
+        "Un homme est assis et son sac occupe l’autre place. Une femme lui demande si elle peut s’asseoir. Il accepte et déplace son sac. Ils s’assoient ensemble.",
+        "— Est-ce que je peux m’asseoir ici ?\n— Oui, bien sûr. Je déplace mon sac.\n— Merci beaucoup."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève répond à la proposition en fonction de la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f3-communication-po",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/e7132ca2a3fa2138b1f9af7c75ca59b8feede073914601a6361193ee78f4ce41.webp",
+          "sha256": "e7132ca2a3fa2138b1f9af7c75ca59b8feede073914601a6361193ee78f4ce41",
+          "alt": "Il lit sur un banc, son sac à côté de lui.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4a5ee044a5ffd4aca4c9b78d258b05a1a5a624faa8635f86642304ecb25b2eda.webp",
+          "sha256": "4a5ee044a5ffd4aca4c9b78d258b05a1a5a624faa8635f86642304ecb25b2eda",
+          "alt": "Elle lui demande la place.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/7ef5f1f06e96d5e114c5bc47615cf11239c2fd0d10e129706d4d7e89dbbfa183.webp",
+          "sha256": "7ef5f1f06e96d5e114c5bc47615cf11239c2fd0d10e129706d4d7e89dbbfa183",
+          "alt": "Il prend le sac sur ses genoux pour libérer la place.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/53fd0294ca357b68212461dc364325a14fd90ca2a330ee4415f46d094f2869df.webp",
+          "sha256": "53fd0294ca357b68212461dc364325a14fd90ca2a330ee4415f46d094f2869df",
+          "alt": "Ils sont assis sur le même banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

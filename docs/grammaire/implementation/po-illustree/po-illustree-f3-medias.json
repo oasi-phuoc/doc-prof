@@ -84,6 +84,90 @@
           "sha256": "221a1da1ec017c37b4d52136f5d501ef221adc7ed9431e55ccb5d297e6c326c7"
         }
       ]
+    },
+    {
+      "id": "gram-po-f3-03",
+      "niveau": "A1",
+      "titre": "Dîner chez une amie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-03-01.webp",
+          "alt": "Elle appelle son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "64418da11b91deb53bde6a8597929fe40fa21dedced24bc64e2c0639ec3755e7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-03-02.webp",
+          "alt": "Son amie lui propose de dîner chez elle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1b97f1bee1c879af707940b48a62ec9179e5af8dbb108004cb6c275799d15698"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-03-03.webp",
+          "alt": "Elle note samedi dans son agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "afa5394e94dc857eccefef902f4f0be4439d940798c78ef7ab26e4f1259379f1"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-03-04.webp",
+          "alt": "Elle arrive chez son amie avec une tarte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7cca91e73a30b12d5347f78939fa88bb5a863db069063bf6f05b5458ba19c01b"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-04",
+      "niveau": "A1",
+      "titre": "Partager un siège au parc",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-04-01.webp",
+          "alt": "Il lit sur un banc, son sac à côté de lui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e7132ca2a3fa2138b1f9af7c75ca59b8feede073914601a6361193ee78f4ce41"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-04-02.webp",
+          "alt": "Elle lui demande la place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4a5ee044a5ffd4aca4c9b78d258b05a1a5a624faa8635f86642304ecb25b2eda"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-04-03.webp",
+          "alt": "Il prend le sac sur ses genoux pour libérer la place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7ef5f1f06e96d5e114c5bc47615cf11239c2fd0d10e129706d4d7e89dbbfa183"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-04-04.webp",
+          "alt": "Ils sont assis sur le même banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "53fd0294ca357b68212461dc364325a14fd90ca2a330ee4415f46d094f2869df"
+        }
+      ]
     }
   ]
 }
