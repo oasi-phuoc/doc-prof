@@ -13044,6 +13044,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f3-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Prêter un vélo déjà réservé\nDeux voisins parlent d’emprunter un vélo dans la cour.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Refusez de prêter le vélo et proposez une autre solution.",
+      "answers": [
+        "Il demande à prendre le vélo. Elle montre que le vélo est réservé à 15 h. Elle refuse, mais propose sa trottinette.",
+        "— Est-ce que je peux emprunter ton vélo ?\n— Désolée, il est réservé à 15 h. Tu peux prendre la trottinette si tu veux."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève répond à la proposition en fonction de la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f3-communication-po",
+        "position": 25,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f3-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/29fa3ea97ab185f597a410d0b5de718aed05ac5e343063870f70dcdc55901856.webp",
+          "sha256": "29fa3ea97ab185f597a410d0b5de718aed05ac5e343063870f70dcdc55901856",
+          "alt": "Il regarde le vélo de sa voisine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a1cb699afd629c6d423695ed30a5039ee667f11e84da1134f3786f7559c463a0.webp",
+          "sha256": "a1cb699afd629c6d423695ed30a5039ee667f11e84da1134f3786f7559c463a0",
+          "alt": "Il demande s’il peut emprunter le vélo.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/fffef13e09593ec2c246142af1c6972156cb046897fe5f3fbca2258b4fae7a7c.webp",
+          "sha256": "fffef13e09593ec2c246142af1c6972156cb046897fe5f3fbca2258b4fae7a7c",
+          "alt": "Elle montre la réservation à 15 h.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/958a44efbce685b942e750e89afea7d075a49f421790d9bfc547d54545a1283c.webp",
+          "sha256": "958a44efbce685b942e750e89afea7d075a49f421790d9bfc547d54545a1283c",
+          "alt": "Elle lui propose la trottinette.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Participer à une partie courte\nDeux amis veulent jouer ensemble, mais l’un doit bientôt partir.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Acceptez une courte partie et indiquez votre limite de temps.",
+      "answers": [
+        "Elle propose un jeu. Il regarde sa montre. Il ne peut rester que quinze minutes. Elle accepte et ils commencent à jouer.",
+        "— On joue une partie ?\n— D’accord, mais j’ai seulement quinze minutes.\n— Très bien, on joue une partie courte."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève répond à la proposition en fonction de la situation."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f3-communication-po",
+        "position": 26,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f3-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/86077fecb66c26ec15e988274ac002adec0ca7e38edcb91d36f0b573227e1dac.webp",
+          "sha256": "86077fecb66c26ec15e988274ac002adec0ca7e38edcb91d36f0b573227e1dac",
+          "alt": "Elle propose de jouer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/2163d8deb00f58168aca88708be6fc621d7e7ae2028684541c91c31d22a35334.webp",
+          "sha256": "2163d8deb00f58168aca88708be6fc621d7e7ae2028684541c91c31d22a35334",
+          "alt": "Il regarde sa montre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a7a5acf2e19303eee27cacc1e23db457836d4dc66d574a6d529fe7f3a892852c.webp",
+          "sha256": "a7a5acf2e19303eee27cacc1e23db457836d4dc66d574a6d529fe7f3a892852c",
+          "alt": "Il précise qu’il a quinze minutes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f3-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/92a733d915bc059f9c3f45b1ec604cadf33b2790fc7ba9eee2f889d0225fa252.webp",
+          "sha256": "92a733d915bc059f9c3f45b1ec604cadf33b2790fc7ba9eee2f889d0225fa252",
+          "alt": "Ils commencent la partie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f3-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

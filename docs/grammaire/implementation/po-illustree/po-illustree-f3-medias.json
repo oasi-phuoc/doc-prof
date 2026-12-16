@@ -336,6 +336,90 @@
           "sha256": "c81a862736def4572f51788502b60a6459f5012276d94a6746c939603e86a95b"
         }
       ]
+    },
+    {
+      "id": "gram-po-f3-09",
+      "niveau": "A1",
+      "titre": "Prêter un vélo déjà réservé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-09-01.webp",
+          "alt": "Il regarde le vélo de sa voisine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "29fa3ea97ab185f597a410d0b5de718aed05ac5e343063870f70dcdc55901856"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-09-02.webp",
+          "alt": "Il demande s’il peut emprunter le vélo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a1cb699afd629c6d423695ed30a5039ee667f11e84da1134f3786f7559c463a0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-09-03.webp",
+          "alt": "Elle montre la réservation à 15 h.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fffef13e09593ec2c246142af1c6972156cb046897fe5f3fbca2258b4fae7a7c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-09-04.webp",
+          "alt": "Elle lui propose la trottinette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "958a44efbce685b942e750e89afea7d075a49f421790d9bfc547d54545a1283c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-10",
+      "niveau": "A1",
+      "titre": "Participer à une partie courte",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-10-01.webp",
+          "alt": "Elle propose de jouer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "86077fecb66c26ec15e988274ac002adec0ca7e38edcb91d36f0b573227e1dac"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-10-02.webp",
+          "alt": "Il regarde sa montre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2163d8deb00f58168aca88708be6fc621d7e7ae2028684541c91c31d22a35334"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-10-03.webp",
+          "alt": "Il précise qu’il a quinze minutes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a7a5acf2e19303eee27cacc1e23db457836d4dc66d574a6d529fe7f3a892852c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-10-04.webp",
+          "alt": "Ils commencent la partie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "92a733d915bc059f9c3f45b1ec604cadf33b2790fc7ba9eee2f889d0225fa252"
+        }
+      ]
     }
   ]
 }
