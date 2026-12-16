@@ -37,3 +37,14 @@
 
 [data-perimeter-outline] .geometry-story .draft-pad { height: auto; min-height: 0; }
 .a5-half [data-perimeter-outline] .geometry-story[data-story-multiple] .geometry-story-work { grid-template-columns: minmax(0, 1fr); }
+
+.geometry-story[data-area-story] .geometry-story-intro[data-with-plan] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  align-items: center;
+}
+.geometry-story[data-area-story] .geometry-story-plan {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: .35em;
+}
+.geometry-story[data-area-story] .geometry-story-plan img { height: 30mm; }
+.a5-half .geometry-story[data-area-story] .geometry-story-plan img { height: 24mm; }

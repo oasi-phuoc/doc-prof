@@ -27,6 +27,7 @@ import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
 import { GeometryStoryPlan } from './geometry-story-plan'
+import { AREA_STORIES, geometryStoryNumberSource } from '@/math/geometry-story-problems'
 import { GroupedProblemActionSequence, GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
 import { problemActionSequence } from '@/math/problem-action-sequences'
 import { problemReadingText } from '@/math/problem-statement'
@@ -1228,9 +1229,12 @@ export function ProblemBlock({
   const show = mode === 'answers'
   if (item.geometryStory) {
     const story = item.geometryStory
+    const area = story.source.type === AREA_STORIES
+    const savedNumbers = showHelp && area && !story.plan.dimensions && geometryStoryNumberSource(item)
+    const illustratedStory = savedNumbers ? savedNumbers.build(savedNumbers.values)?.geometryStory ?? story : story
     const paragraph = textLevel === 'a2' && !showHelp
     const multiple = story.parts.length > 1
-    return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined}>
+    return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined} data-area-story={area || undefined}>
       <h4 className="geometry-story-title">{story.title}</h4>
       <div className="geometry-story-intro" data-with-plan={showHelp || undefined}>
         <p className="problem-prompt" data-problem-presentation={showHelp ? 'images' : textLevel}>
@@ -1238,7 +1242,7 @@ export function ProblemBlock({
             <Fragment key={index}>{index > 0 && <br />}{renderMathInstruction(line)}</Fragment>
           ))}
         </p>
-        {showHelp && <GeometryStoryPlan story={story} />}
+        {showHelp && <GeometryStoryPlan story={illustratedStory} />}
       </div>
       <div className="geometry-story-work">
         {multiple && <ProblemCalculationField draftGrid={draftGrid} overlay

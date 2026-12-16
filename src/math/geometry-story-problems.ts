@@ -19,11 +19,13 @@ type StoryType = keyof typeof variantLabels
 type StoryVariant = keyof typeof perimeterVariants
 type SimpleShape = Exclude<StoryVariant, 'combine'>
 type Point = readonly [number, number]
+type Dimension = { along: [Point, Point]; text: string; offset?: number; at?: number; guide?: boolean }
 export type StoryShape = { points: Point[]; hole?: boolean } | { center: Point; radius: number; half?: boolean; hole?: boolean }
 export type StorySketch = {
   shapes: StoryShape[]
   guides?: [Point, Point][]
   labels?: { at: Point; text: string }[]
+  dimensions?: Dimension[]
 }
 type Unit = 'm' | 'cm'
 type Fact = readonly [name: string, value: number]
@@ -92,6 +94,39 @@ const polygon = (...points: Point[]): StorySketch => ({ shapes: [{ points }] })
 const measured = (facts: Fact[], value: number, expression: string, missing?: number, inverse?: string): Measurement => ({
   facts, value, expression, inverse: missing !== undefined && inverse ? { index: missing, expression: inverse } : undefined,
 })
+
+export function areaStoryIllustration(index: number) {
+  return `/lib/images/maths/aires/problemes-actions/scene-${String(index + 1).padStart(2, '0')}.webp`
+}
+
+function dimension(unit: Unit, value: number | undefined, along: [Point, Point], options?: Omit<Dimension, 'along' | 'text'>): Dimension {
+  return { along, text: value === undefined ? '?' : `${n(value)} ${unit}`, ...options }
+}
+
+function withAreaDimensions(plan: StorySketch, shape: SimpleShape, unit: Unit, facts: Fact[], missing?: number): StorySketch {
+  const figure = plan.shapes[0]!
+  const measure = (index: number, a: Point, b: Point, options?: Omit<Dimension, 'along' | 'text'>) =>
+    dimension(unit, index === missing ? undefined : facts[index]![1], [a, b], options)
+  if (!('points' in figure)) {
+    const [x, y] = figure.center
+    const left: Point = [x - figure.radius, y], right: Point = [x + figure.radius, y]
+    const dimensions = figure.half ? [measure(0, right, left)] : [measure(0, figure.center, right, { guide: true })]
+    return { ...plan, guides: undefined, dimensions }
+  }
+
+  const [a, b, c, d] = figure.points as [Point, Point, Point, Point]
+  let dimensions: Dimension[]
+  switch (shape) {
+    case 'carre': dimensions = [measure(0, a, b)]; break
+    case 'rectangle': dimensions = [measure(0, a, b), measure(1, d, a)]; break
+    case 'triangle': dimensions = [measure(0, a, b), measure(1, c, a)]; break
+    case 'parallelogramme': dimensions = [measure(0, b, a), measure(1, d, [d[0], a[1]], { guide: true, offset: 9 })]; break
+    case 'losange': dimensions = [measure(0, a, c, { guide: true, at: .35 }), measure(1, b, d, { guide: true, at: .72 })]; break
+    case 'trapeze': dimensions = [measure(0, d, c), measure(1, b, a), measure(2, d, [d[0], a[1]], { guide: true, offset: 9 })]; break
+    default: return plan
+  }
+  return { ...plan, guides: undefined, dimensions }
+}
 
 function shapeCase(shape: SimpleShape, scale: number, span: number): Case {
   const side = 3 * scale + span
@@ -198,6 +233,7 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
   const measureUnit = area ? `${unit}²` : unit
   const task = index % 6
   const inverse = task === 1 ? measure.inverse : undefined
+  const plan = area ? withAreaDimensions(model.plan, shape, unit, measure.facts, inverse?.index) : model.plan
   const facts = measure.facts.flatMap(([label, value], i) => inverse?.index === i ? [] : [`${label} mesure ${n(value)} ${unit}.`])
   const shapeName = (area && shape !== 'polygone' ? commonShapes[shape] : perimeterVariants[shape]).toLowerCase()
   const description = shape === 'polygone' && 'points' in model.plan.shapes[0]!
@@ -207,13 +243,13 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
   const base = [...facts, ...rules]
   if (inverse) {
     const [label, value] = measure.facts[inverse.index]!
-    return { plan: model.plan, facts: [description, `La figure a ${area ? 'une aire' : 'un périmètre'} de ${n(measure.value)} ${measureUnit}.`, ...base],
+    return { plan, facts: [description, `La figure a ${area ? 'une aire' : 'un périmètre'} de ${n(measure.value)} ${measureUnit}.`, ...base],
       parts: [answer(`Retrouvez la mesure indiquée par « ${label.toLowerCase()} ».`, inverse.expression, value, unit)] }
   }
   if (task === 2) {
     const factor = span % 2 + 2
     const multiplier = area ? factor ** 2 : factor
-    return { plan: model.plan, facts: [description, ...base, `Sur le grand modèle, chaque longueur est multipliée par ${factor}.`],
+    return { plan, facts: [description, ...base, `Sur le grand modèle, chaque longueur est multipliée par ${factor}.`],
       parts: [answer(`Calculez ${article} du grand modèle.`, `(${measure.expression}) × ${multiplier}`, measure.value * multiplier, measureUnit)] }
   }
   if (task === 3) {
@@ -221,24 +257,24 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
     const output = area ? `${outputUnit}²` : outputUnit
     const factor = unit === 'cm' ? area ? 100 : 10 : area ? 10000 : 100
     const operation = unit === 'cm' ? '÷' : '×'
-    return { plan: model.plan, facts: [description, ...base],
+    return { plan, facts: [description, ...base],
       parts: [answer(`Calculez ${article} de la figure. Donnez la mesure en ${output}.`, `(${measure.expression}) ${operation} ${factor}`,
         unit === 'cm' ? measure.value / factor : measure.value * factor, output)] }
   }
   if (task === 4) {
     const copies = 2 + span % 3
     const word = area ? 'surface totale' : 'longueur totale de bordure'
-    return { plan: model.plan, facts: [description, ...base, `Il faut préparer ${copies} modèles identiques. Les modèles restent séparés.`],
+    return { plan, facts: [description, ...base, `Il faut préparer ${copies} modèles identiques. Les modèles restent séparés.`],
       parts: [answer(`Calculez la ${word} pour les ${copies} modèles.`, `(${measure.expression}) × ${copies}`, measure.value * copies, measureUnit, `La ${word}`)] }
   }
   if (task === 5) {
     const difference = 2 + span
     const other = measure.value + (index % 2 ? difference : -difference)
-    if (other > 0) return { plan: model.plan, facts: [description, ...base, `Sur un autre modèle, ${article} mesure ${n(other)} ${measureUnit}.`],
+    if (other > 0) return { plan, facts: [description, ...base, `Sur un autre modèle, ${article} mesure ${n(other)} ${measureUnit}.`],
       parts: [answer(`Calculez la différence de ${name} entre les deux modèles.`, index % 2 ? `${n(other)} − (${measure.expression})` : `(${measure.expression}) − ${n(other)}`,
         difference, measureUnit, 'La différence')] }
   }
-  return { plan: model.plan, facts: [description, ...base], parts: [answer(`Calculez ${article} de la figure.`, measure.expression, measure.value, measureUnit)] }
+  return { plan, facts: [description, ...base], parts: [answer(`Calculez ${article} de la figure.`, measure.expression, measure.value, measureUnit)] }
 }
 
 function combinedStory(type: StoryType, index: number, unit: Unit, scale: number, span: number): StoryContent {
@@ -249,9 +285,13 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
   const depth = Math.min(side - 1, extra)
   const length = side + extra
   const width = 2 * (scale + 1)
+  const cote = (value: number | undefined, a: Point, b: Point, options?: Omit<Dimension, 'along' | 'text'>) =>
+    dimension(unit, value, [a, b], options)
+  const planWith = (plan: StorySketch, ...dimensions: Dimension[]): StorySketch => area ? { ...plan, dimensions } : plan
 
   if (index === 1) {
     const small = scale + 5, large = small + 2
+    const second = small + large + 3
     const smallValue = area ? PI * small ** 2 : 2 * PI * small
     const largeHalf = area ? PI * large ** 2 / 2 : (PI + 2) * large
     const largeValue = area ? PI * large ** 2 : 2 * PI * large
@@ -259,8 +299,10 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     const halfFormula = area ? `${formula(large)} ÷ 2` : `3,14 × ${large} + ${2 * large}`
     const difference = smallValue >= largeHalf ? `(${formula(small)}) − (${halfFormula})` : `(${halfFormula}) − (${formula(small)})`
     return {
-      plan: { shapes: [{ center: [0, 0] as const, radius: small }, { center: [small + large + 3, 0] as const, radius: large, half: true }],
-        labels: [{ at: [0, 0] as const, text: 'Petite' }, { at: [small + large + 3, -large / 2] as const, text: 'Moitié' }] },
+      plan: planWith({ shapes: [{ center: [0, 0], radius: small }, { center: [second, 0], radius: large, half: true }],
+        labels: [{ at: [0, 0], text: 'Petite' }, { at: [second, -large / 2], text: 'Moitié' }] },
+      cote(2 * small, [small, 0], [-small, 0], { guide: true, offset: 16 }),
+      cote(2 * large, [second + large, 0], [second - large, 0])),
       facts: [`La petite pizza a un diamètre de ${2 * small} ${unit}. La grande a un diamètre de ${2 * large} ${unit}.`,
         'Samir coupe la grande pizza en deux parts de même taille. Il en garde une moitié.', piText],
       parts: [answer('Retrouvez le rayon de la grande pizza.', `${2 * large} ÷ 2`, large, unit, 'Le rayon'),
@@ -278,7 +320,8 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     }) })
     const curve = 2 * PI * radius, disk = PI * radius ** 2
     return {
-      plan: { shapes: [rectangle(0, 0, straight, 2 * radius), cap(true), cap(false)] },
+      plan: planWith({ shapes: [rectangle(0, 0, straight, 2 * radius), cap(true), cap(false)] },
+        cote(straight, [0, 0], [straight, 0]), cote(2 * radius, [0, 0], [0, 2 * radius], { offset: 18, guide: true })),
       facts: [`Le terrain a une piste autour. Les deux lignes droites mesurent chacune ${straight} ${unit}.`,
         `Les virages sont deux demi-cercles. Leur diamètre mesure ${2 * radius} ${unit}.`, piText],
       parts: [
@@ -300,7 +343,11 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     }
     const other = area ? side ** 2 : 4 * side
     return {
-      plan: house,
+      plan: planWith(house,
+        cote(undefined, [side, side], [0, side]),
+        cote(2.4 * scale, [1.8 * scale, -4.4 * scale], [1.8 * scale, -2 * scale], { guide: true, offset: 10 }),
+        cote(extra, [side + extra, side], [side, side]),
+        cote(depth, [side + extra, side - depth], [side + extra, side])),
       facts: [
         `La maison est carrée. ${area ? 'Son aire au sol' : 'Son périmètre'} est de ${other} ${resultUnit}.`,
         `Le pignon du toit est un triangle. Sa base est un côté de la maison. ${area ? `Sa hauteur est de ${n(2.4 * scale)} ${unit}.` : `Les autres côtés mesurent ${3 * scale} ${unit} et ${4 * scale} ${unit}.`}`,
@@ -320,8 +367,9 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     const a = 3 * scale, b = 4 * scale, c = 5 * scale
     const rectArea = length * b, rectPerimeter = 2 * (length + b), triangleArea = a * b / 2, trianglePerimeter = a + b + c
     return {
-      plan: { shapes: [rectangle(0, 0, length, b), { points: [[length, 0], [length + a, b], [length, b]] }],
+      plan: planWith({ shapes: [rectangle(0, 0, length, b), { points: [[length, 0], [length + a, b], [length, b]] }],
         labels: [{ at: [length / 2, b / 2], text: 'A' }, { at: [length + a / 3, 2 * b / 3], text: 'B' }] },
+      cote(length, [0, 0], [length, 0]), cote(b, [0, b], [0, 0]), cote(a, [length + a, b], [length, b])),
       facts: [`Le plan a deux parties. Le rectangle A mesure ${length} ${unit} sur ${b} ${unit}.`,
         `Le triangle rectangle B touche toute la largeur de A. Sa base commune mesure ${b} ${unit}. ${area ? `Sa hauteur est de ${a} ${unit}.` : `Ses deux autres côtés mesurent ${a} ${unit} et ${c} ${unit}.`}`],
       parts: area ? [
@@ -340,8 +388,9 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     const radius = width / 2
     const curve = PI * radius, halfArea = PI * radius ** 2 / 2, rectArea = length * width
     return {
-      plan: { shapes: [rectangle(0, 0, width, length), { center: [radius, 0], radius, half: true }],
+      plan: planWith({ shapes: [rectangle(0, 0, width, length), { center: [radius, 0], radius, half: true }],
         labels: [{ at: [radius, length / 2], text: 'A' }, { at: [radius, -radius / 2], text: 'B' }] },
+      cote(length, [0, length], [0, 0]), cote(width, [width, length], [0, length])),
       facts: [`La partie A est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
         'La partie B est un demi-disque. Son diamètre correspond à la largeur du rectangle.', piText],
       parts: [answer('Retrouvez le rayon de la partie B.', `${width} ÷ 2`, radius, unit, 'Le rayon'), ...(area ? [
@@ -359,7 +408,10 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     const cutWidth = Math.min(span, length - 3), cutDepth = Math.min(scale, width - 1)
     const corner = (length - cutWidth) / 2
     return {
-      plan: polygon([0, 0], [corner, 0], [corner, cutDepth], [corner + cutWidth, cutDepth], [corner + cutWidth, 0], [length, 0], [length, width], [0, width]),
+      plan: planWith(polygon([0, 0], [corner, 0], [corner, cutDepth], [corner + cutWidth, cutDepth], [corner + cutWidth, 0], [length, 0], [length, width], [0, width]),
+        cote(length, [length, width], [0, width]), cote(width, [0, width], [0, 0]),
+        cote(cutWidth, [corner, 0], [corner + cutWidth, 0], { guide: true }),
+        cote(cutDepth, [corner + cutWidth, 0], [corner + cutWidth, cutDepth])),
       facts: [`Le modèle de départ est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
         `On découpe une encoche rectangulaire au milieu d’un des grands côtés. L’ouverture mesure ${cutWidth} ${unit}. La découpe entre de ${cutDepth} ${unit}.`],
       parts: area ? [
@@ -378,7 +430,9 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     const radius = scale, rectArea = length * width, rectPerimeter = 2 * (length + width)
     const circleArea = PI * radius ** 2, circlePerimeter = 2 * PI * radius
     return {
-      plan: { shapes: [rectangle(0, 0, length, width), { center: [length / 2, width / 2], radius, hole: true }] },
+      plan: planWith({ shapes: [rectangle(0, 0, length, width), { center: [length / 2, width / 2], radius, hole: true }] },
+        cote(length, [0, 0], [length, 0]), cote(width, [0, width], [0, 0]),
+        cote(radius, [length / 2, width / 2], [length / 2 + radius, width / 2], { guide: true, offset: -9 })),
       facts: [`Le plan est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
         `Le disque au milieu reste vide. Il a un rayon de ${radius} ${unit}.`, piText],
       parts: area ? [
@@ -396,8 +450,10 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
   const squareArea = side ** 2, squarePerimeter = 4 * side
   const rectangleArea = extra * depth, rectanglePerimeter = 2 * (extra + depth)
   return {
-    plan: { shapes: [rectangle(0, 0, side, side), rectangle(side, side - depth, extra, depth)],
+    plan: planWith({ shapes: [rectangle(0, 0, side, side), rectangle(side, side - depth, extra, depth)],
       labels: [{ at: [side / 2, side / 2], text: 'A' }, { at: [side + extra / 2, side - depth / 2], text: 'B' }] },
+    cote(undefined, [0, 0], [side, 0]), cote(extra, [side + extra, side], [side, side]),
+    cote(depth, [side + extra, side - depth], [side + extra, side])),
     facts: [`Le carré A a ${area ? 'une aire' : 'un périmètre'} de ${area ? squareArea : squarePerimeter} ${resultUnit}.`,
       `Le rectangle B mesure ${extra} ${unit} sur ${depth} ${unit}. Son côté de ${depth} ${unit} touche le carré A.`],
     parts: [
@@ -418,7 +474,7 @@ function buildStory(type: StoryType, key: StoryVariant, index: number, scale: nu
   const { plan, facts, parts } = key === 'combine' ? combinedStory(type, index, unit, scale, span) : simpleStory(type, key, index, unit, scale, span)
   const geometryStory: GeometryStoryProblem = {
     source: { type, variant: key, index }, title, falc: [introduction, ...facts], a2: `${context} ${facts.join(' ')}`,
-    illustration: `/lib/images/${image}`, plan, parts,
+    illustration: type === AREA_STORIES ? areaStoryIllustration(index) : `/lib/images/${image}`, plan, parts,
   }
   return {
     layout: 'text', problemTemplateId: storyId(type, key, index), geometryStory, problemVars: { scale, span },
