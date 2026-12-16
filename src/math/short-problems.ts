@@ -223,6 +223,17 @@ export function rollShortProblem(type: ShortProblemType, variant: number, diffic
   return rebuildShortProblem({ type, variant, difficulty, guided: false, hourQuestion }, generateValues(type, difficulty, rng))!
 }
 
+export function shortProblemOptions(short: ShortProblem) {
+  const labels = short.type === SHORT_PROBLEM_HOURS ? ['Bus', 'Train', 'Tram']
+    : short.type === SHORT_PROBLEM_PRICES ? purchases.map(({ first, second }) => `${first} et ${second.toLowerCase()}`)
+    : routes.map(({ start, end }) => `${start} → ${end}`)
+  return labels.map((label, variant) => ({ id: `${short.type}-variante-${variant + 1}`, label, variant }))
+}
+
+export function redrawShortProblem(short: ShortProblem, rng: Rng, variant = short.variant) {
+  return rebuildShortProblem({ ...short, variant }, generateValues(short.type, short.difficulty, rng))
+}
+
 const examples = {
   [SHORT_PROBLEM_HOURS]: {
     facile: { hour: 8, minute: 10, duration: 15 },

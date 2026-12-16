@@ -27,7 +27,7 @@ export type AlgebraPageMetrics = {
   blocks: Record<number, { first?: number; continued?: number; rows: Record<number, number> }>
 }
 
-type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
+type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics; algebra?: boolean }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
   if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 85
@@ -271,8 +271,10 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
         if (portraits && pendingPortraits + end - start + row.length > COMPARISON_PORTRAIT_LIMIT) break
         if (fractionTracks && pendingFractionTracks + end - start + row.length > FRACTION_TRACK_PAGE_CAPACITY) break
+        const calculationClearance = paper.algebra && row.some(isWrittenProblem) ? 25
+          : row.some(item => item.geometryStory) ? 8 : 0
         const height = metrics?.rows[end] ?? (Math.max(...row.map(item => questionHeight(item, block, paper.a5))) *
-          Math.max(1, paper.fontScale) + gap + answerExtra)
+          Math.max(1, paper.fontScale) + gap + answerExtra + calculationClearance)
         if ((end > start || pending.length) && used + sliceHeight + height > pageHeight()) break
         sliceHeight += height
         end += row.length

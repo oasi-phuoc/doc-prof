@@ -1815,7 +1815,8 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
       const appendOrdinary = (blocks: WorksheetBlock[]) => {
         if (mathPagination) appendMathExercisePages(blocks, {
-          a5, hideChrome: Boolean(logisticsLayout?.hideChrome), fontScale: logisticsLayout?.fontScale ?? 1, maxItems: mathMaxItems,
+          a5, algebra: page.domain === 'algèbre', hideChrome: Boolean(logisticsLayout?.hideChrome),
+          fontScale: logisticsLayout?.fontScale ?? 1, maxItems: mathMaxItems,
           metrics: logisticsLayout?.algebraMetricsByConfig?.[index],
         }, () => index > 0 || continuation, slices => append(slices, page.domain === 'algèbre'))
         else append(blocks)

@@ -19,7 +19,7 @@ const numeric = (text: string) => {
   return word >= 0 ? word : Number(text.replace(/\s/gu, '').replace(',', '.'))
 }
 
-export type ProblemNumber = { key: string; label: string; places: number; money?: boolean }
+export type ProblemNumber = { key: string; label: string; places: number; money?: boolean; min?: number; max?: number }
 
 export function calculateProblemFormula(formula: string, values: Record<string, number>): number {
   const tokens = formula.match(/r\d+|[a-z]+|[+−×÷(),]/gu) ?? []

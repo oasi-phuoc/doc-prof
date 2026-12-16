@@ -6,7 +6,7 @@ import type { ExerciseType, MathItem } from './types'
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
 const STORIES_PER_VARIANT = geometryProblemSituations.length
-const WORDING_REVISION = 1
+const WORDING_REVISION = 2
 const PI = 3.14
 const commonShapes = {
   carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
@@ -38,6 +38,7 @@ type Measurement = { facts: Fact[]; value: number; expression: string; inverse?:
 type Case = { plan: StorySketch; perimeter: Measurement; area: Measurement }
 type Answer = { question: string; calcAnswer: string; responseAnswer: string; answer: string }
 type StoryContent = { plan: StorySketch; facts: string[]; parts: Answer[] }
+type StoryMeasurements = { size?: number; length?: number; shared?: number }
 export type GeometryStoryProblem = {
   source: { type: StoryType; variant: StoryVariant; index: number }
   wordingRevision?: number
@@ -162,9 +163,9 @@ function labelSimplePerimeter(plan: StorySketch, shape: SimpleShape, facts: Fact
   return plan
 }
 
-function shapeCase(shape: SimpleShape, scale: number, span: number): Case {
-  const side = 3 * scale + span
-  const long = side + span + 3
+function shapeCase(shape: SimpleShape, scale: number, span: number, measurements: StoryMeasurements): Case {
+  const side = measurements.size ?? 3 * scale + span
+  const long = measurements.length ?? side + span + 3
   switch (shape) {
     case 'carre':
       return {
@@ -258,9 +259,9 @@ function answer(question: string, expression: string, value: number, unit: strin
   return { question, calcAnswer: `${expression} = ${result}`, responseAnswer: `${subject ?? 'La mesure demandée'} est de ${result}.`, answer: result }
 }
 
-function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: Unit, scale: number, span: number): StoryContent {
+function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: Unit, scale: number, span: number, measurements: StoryMeasurements): StoryContent {
   const area = type === AREA_STORIES
-  const model = shapeCase(shape, scale, span)
+  const model = shapeCase(shape, scale, span, measurements)
   const measure = area ? model.area : model.perimeter
   const name = area ? 'aire' : 'périmètre'
   const article = area ? 'l’aire' : 'le périmètre'
@@ -313,15 +314,15 @@ function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: U
   return { plan, facts: [description, ...base], parts: [answer(`Calculez ${article} de la figure.`, measure.expression, measure.value, measureUnit)] }
 }
 
-function combinedStory(type: StoryType, index: number, unit: Unit, scale: number, span: number): StoryContent {
+function combinedStory(type: StoryType, index: number, unit: Unit, scale: number, span: number, measurements: StoryMeasurements): StoryContent {
   const area = type === AREA_STORIES
   const dimension = (from: Point, to: Point, value: number, guide = false) => measureOnPlan(from, to, value, unit, false, guide)
   const dimensions = (measurements: StoryMeasure[], seams?: StorySketch['seams']) =>
     area ? undefined : { measurements, seams }
   const resultUnit = area ? `${unit}²` : unit
-  const side = 5 * scale
-  const extra = 2 + span
-  const depth = Math.min(side - 1, extra - 1)
+  const side = measurements.size ?? 5 * scale
+  const extra = measurements.length ?? 2 + span
+  const depth = measurements.shared ?? Math.min(side - 1, extra - 1)
   const length = side + extra
   const width = 2 * (scale + 1)
   const cote = (value: number | undefined, a: Point, b: Point, options?: Omit<Dimension, 'along' | 'text'>) =>
@@ -560,16 +561,17 @@ export function perimeterStoryIllustration(index: number) {
   return scene && `/lib/images/maths/perimetres/scenes/${scene}.webp`
 }
 
-function buildStory(type: StoryType, key: StoryVariant, index: number, scale: number, span: number): MathItem {
+function buildStory(type: StoryType, key: StoryVariant, index: number, scale: number, span: number, measurements: StoryMeasurements = {}): MathItem {
   const [title, introduction, context, unit] = geometryProblemSituations[index]!
-  const { plan, facts, parts } = key === 'combine' ? combinedStory(type, index, unit, scale, span) : simpleStory(type, key, index, unit, scale, span)
+  const { plan, facts, parts } = key === 'combine' ? combinedStory(type, index, unit, scale, span, measurements)
+    : simpleStory(type, key, index, unit, scale, span, measurements)
   const geometryStory: GeometryStoryProblem = {
     source: { type, variant: key, index }, wordingRevision: WORDING_REVISION,
     title, falc: [introduction, ...facts], a2: `${context} ${facts.join(' ')}`,
     illustration: type === AREA_STORIES ? areaStoryIllustration(index) : perimeterStoryIllustration(index)!, plan, parts,
   }
   return {
-    layout: 'text', problemTemplateId: storyId(type, key, index), geometryStory, problemVars: { scale, span },
+    layout: 'text', problemTemplateId: storyId(type, key, index), geometryStory, problemVars: { scale, span, ...measurements },
     prompt: [title, ...geometryStory.falc, ...parts.map(({ question }) => question)].join('\n'),
     calcAnswer: parts.map(part => part.calcAnswer).join('\n'), responseAnswer: parts.map(part => part.responseAnswer).join('\n'),
     answer: parts.map(part => part.answer).join(' ; '),
@@ -577,17 +579,46 @@ function buildStory(type: StoryType, key: StoryVariant, index: number, scale: nu
 }
 
 const storyControls: ProblemNumber[] = [
-  { key: 'scale', label: 'Facteur des longueurs de base', places: 0 },
-  { key: 'span', label: 'Longueur supplémentaire', places: 0 },
+  { key: 'scale', label: 'Facteur des longueurs de base', places: 0, min: 1, max: 30 },
+  { key: 'span', label: 'Longueur supplémentaire', places: 0, min: 3, max: 30 },
 ]
 
 export function geometryStoryNumberSource(item: MathItem) {
   if (!item.geometryStory || !item.problemVars) return
   const { type, variant, index } = item.geometryStory.source
-  return { controls: storyControls, values: item.problemVars, build: ({ scale, span }: Record<string, number>) => {
+  const { scale: factor, span: offset } = item.problemVars
+  const unit = geometryProblemSituations[index]?.[3]
+  if (factor === undefined || offset === undefined || !unit) return
+  const rebuildBase = ({ scale, span }: Record<string, number>) => {
     if (scale === undefined || span === undefined || !Number.isInteger(scale) || !Number.isInteger(span) || scale < 1 || scale > 30 || span < 3 || span > 30) return
     return buildStory(type, variant, index, scale, span)
-  } }
+  }
+  const attachedRectangle = variant === 'combine' && index % 5 === 4 && index !== 9
+  const editableSize = { carre: 'Côté', rectangle: 'Largeur', disque: 'Rayon', 'demi-disque': 'Rayon' } as const
+  const sizeLabel = attachedRectangle ? 'Côté du carré A' : editableSize[variant as keyof typeof editableSize]
+  if (sizeLabel) {
+    const { size = attachedRectangle ? 5 * factor : 3 * factor + offset,
+      length = attachedRectangle ? 2 + offset : size + offset + 3,
+      shared = Math.min(size - 1, length - 1) } = item.problemVars
+    const controls: ProblemNumber[] = [{ key: 'size', label: `${sizeLabel} en ${unit}`, places: 0, min: 1, max: 999 }]
+    const values: Record<string, number> = { size }
+    if (variant === 'rectangle' || attachedRectangle) {
+      controls.push({ key: 'length', label: `${attachedRectangle ? 'Longueur du rectangle B' : 'Longueur'} en ${unit}`, places: 0, min: 1, max: 999 })
+      values.length = length
+    }
+    if (attachedRectangle) {
+      controls.push({ key: 'shared', label: `Largeur du rectangle B en ${unit}`, places: 0, min: 1, max: 999 })
+      values.shared = shared
+    }
+    return { controls, values, build: (next: Record<string, number>) => {
+      if (next.size === undefined && next.scale !== undefined) return rebuildBase(next)
+      if (!controls.every(({ key }) => Number.isInteger(next[key]) && next[key]! >= 1 && next[key]! <= 999)) return
+      if (variant === 'rectangle' && next.length! <= next.size! || attachedRectangle && next.shared! >= Math.min(next.length!, next.size!)) return
+      const measurements = Object.fromEntries(controls.map(({ key }) => [key, next[key]!]))
+      return buildStory(type, variant, index, factor, offset, measurements)
+    } }
+  }
+  return { controls: storyControls, values: item.problemVars, build: rebuildBase }
 }
 
 export function reviseSavedGeometryStory(item: MathItem): MathItem {

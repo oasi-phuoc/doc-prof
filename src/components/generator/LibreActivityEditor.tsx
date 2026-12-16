@@ -2,7 +2,9 @@ import { mathInstructionLines, removePrintScaleInstruction } from '@/math/instru
 import { isFishingPractice, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { decimalBoundsExerciseType } from '@/math/number-intervals'
 import { freeDecimalPlaces } from '@/math/difficulty'
-import { isGroupedProblem } from '@/math/grouped-problems'
+import { groupedProblemOperationFilter, isGroupedProblem, problemSelectionForOperations } from '@/math/grouped-problems'
+import { isGeometryStoryProblem } from '@/math/geometry-story-problems'
+import { COMPLEX_PROBLEMS } from '@/math/complex-problems'
 import { changeCountingCollection, COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { BROKEN_LINES } from '@/math/broken-lines'
@@ -305,7 +307,7 @@ export function LibreActivityEditor({
   const legacyBrokenLines = activeBlock.exerciseType === BROKEN_LINES &&
     activeBlock.libreItems?.some(item => !item.measurementWorkshop?.brokenLines)
   const singleBoard = isSingleMeasurementScene(activeBlock.exerciseType) || isQuadrantBoard(activeBlock.exerciseType)
-  const useRenderedBoard = legacyFloorboard || legacyBrokenLines || singleBoard
+  const useRenderedBoard = legacyFloorboard || legacyBrokenLines || singleBoard || isGeometryStoryProblem(activeBlock.exerciseType)
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??
     renderedQuantities ?? (useRenderedBoard ? arithmeticContent?.items : activeBlock.libreItems) ?? arithmeticContent?.items ?? activeItems, editedActivityId)
     : countCollections ? identifyItems(halfEditor?.content?.items ?? genericContent?.items ?? activeItems, editedActivityId) : activeItems
@@ -371,8 +373,15 @@ export function LibreActivityEditor({
       id: twin.id, instruction: twin.content.instruction, items: identifyItems(twin.content.items, twin.id),
     } : undefined
     const quantityPatch = legacyQuantities ? { countingCollectionQuantities: undefined } : {}
+    const { problemSelection, exerciseType } = activeBlock
+    const operationSelection = problemSelectionForOperations(groupedProblemOperationFilter(exerciseType, problemSelection))
+    const fixedProblem = problemSelection && problemSelection !== operationSelection &&
+      (isGroupedProblem(exerciseType) || isGeometryStoryProblem(exerciseType) || exerciseType === COMPLEX_PROBLEMS)
+    const selectionPatch = fixedProblem && items.some(({ problemTemplateId }) => problemTemplateId && problemTemplateId !== problemSelection)
+      ? { problemSelection: operationSelection } : {}
     if (rightHalf) {
       updatePage({ ...quantityPatch,
+        ...selectionPatch,
         ...(previousQuantities && { libreId: previousQuantities.id, libreItems: previousQuantities.items, libreInstruction: previousQuantities.instruction }),
         a5RightLibre: { id: editedActivityId, items, instruction, count: newCount ?? activeBlock.a5RightLibre?.count },
       })
@@ -387,6 +396,7 @@ export function LibreActivityEditor({
     const patch: Partial<ExerciseBlock> = {
       libreId: editedActivityId, libreItems: items, libreInstruction: instruction,
       ...quantityPatch,
+      ...selectionPatch,
       ...(previousQuantities ? { a5RightLibre: { ...previousQuantities, count: activeBlock.a5RightLibre?.count } }
         : composeLogistique && !activeBlock.a5RightLibre && twin?.content ? { a5RightLibre: {
         id: twin.id, instruction: twin.content.instruction, count: activeBlock.count,
@@ -652,6 +662,7 @@ export function LibreActivityEditor({
           fixedTest={isTpmLike && mathAssessment !== 'custom'}
           assessmentPoints={mathAssessment === 'custom' ? activeBlock.pointsPerQuestion ?? assessmentDefaultPoints : undefined}
           exerciseType={decimalBoundsExerciseType(activeBlock.exerciseType, activeBlock.numeracyVariant)}
+          problemSettings={activeBlock}
           problemDecimalPlaces={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType)
             ? activeBlock.numberDecimals ? freeDecimalPlaces(activeBlock.numberDecimalPlaces ?? 2) : 0 : undefined}
           problemBounds={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType) &&

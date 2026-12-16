@@ -1237,7 +1237,6 @@ export function ProblemBlock({
     const multiple = story.parts.length > 1
     return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined}
       data-area-story={area || undefined} data-story-perimeter={!area || undefined}>
-      <h4 className="geometry-story-title">{story.title}</h4>
       <div className="geometry-story-intro" data-with-plan={showHelp || undefined}>
         <p className="problem-prompt" data-problem-presentation={textLevel}>
           {paragraph ? <GroupedProblemPrompt text={story.a2} paragraph /> : story.falc.map((line, index) => (
