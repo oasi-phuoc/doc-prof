@@ -504,7 +504,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie que plusieurs points respectent la même règle.', 'Je peux tracer une droite à partir de deux points distincts.'),
   ],
   transformations: [
-    unit('copier-agrandir', ['figures-copier-theorie'], ['figures-reproduire', COPY_FIGURES_WORKSHOP],
+    unit('copier-agrandir', ['figures-copier-theorie'], [COPY_FIGURES_WORKSHOP, 'figures-reproduire'],
       'Vérifiez la longueur de chaque déplacement.', 'Pour copier, je reporte les mêmes déplacements sur le quadrillage.'),
     unit('agrandir', ['agrandissement'], ['figures-agrandir'],
       'Multipliez les déplacements horizontaux et verticaux par le même facteur.', 'Le facteur d’agrandissement s’applique à toutes les longueurs.'),

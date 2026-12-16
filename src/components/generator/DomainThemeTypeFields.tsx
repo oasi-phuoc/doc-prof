@@ -1,6 +1,6 @@
 import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
-import { isometryVariants } from '@/math/isometry'
+import { DEFAULT_ISOMETRY_VARIANT, isometryVariants } from '@/math/isometry'
 import { solidViewVariants } from '@/math/solid-view-models'
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
@@ -233,7 +233,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const compareOperations = comparisonOperations(activeBlock.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(activeBlock.exerciseType)
-  const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType] ?? isometryVariants(activeBlock.exerciseType) ?? solidViewVariants(activeBlock.exerciseType)
+  const isometryOptions = isometryVariants(activeBlock.exerciseType)
+  const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType] ?? isometryOptions ?? solidViewVariants(activeBlock.exerciseType)
   const shapeCounts = shapeSearchCounts(activeBlock.geometryWorkshopFigureCount,
     activeBlock.geometryWorkshopCorrectCount, activeBlock.geometryWorkshopDecoyCount)
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
@@ -614,7 +615,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               {workshopVariants && (
                 <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant && Object.hasOwn(workshopVariants, activeBlock.geometryWorkshopVariant)
-                  ? activeBlock.geometryWorkshopVariant : Object.keys(workshopVariants)[0]}
+                  ? activeBlock.geometryWorkshopVariant : isometryOptions ? DEFAULT_ISOMETRY_VARIANT : Object.keys(workshopVariants)[0]}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value,
                     ...(activeBlock.exerciseType === RIGHT_ANGLE_WORKSHOP && { geometryWorkshopFigureCount: undefined }) })}>
                   {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}

@@ -157,10 +157,17 @@ export type IsometryPractice = {
 export const isometryModelsFor = (_operation: Operation) => isometryFigures
 
 const gridVariants = { grille: 'Quadrillage', amorce: 'Avec un premier trait', points: 'Quadrillage à points', repere: 'Repère gradué' }
+export const DEFAULT_ISOMETRY_VARIANT = 'grille'
+
 export function isometryVariants(type: string): Record<string, string> | undefined {
   switch (operationFor(type)) {
+    case 'copy': return {
+      amorce: gridVariants.amorce,
+      repere: gridVariants.repere,
+      grille: gridVariants.grille,
+      points: gridVariants.points,
+    }
     case 'reflect': return { ...gridVariants, horizontal: 'Axe horizontal' }
-    case 'copy':
     case 'enlarge':
     case 'reduce':
     case 'rotate':
@@ -183,7 +190,7 @@ export function isometryItems(type: string, count: number, rng: Rng, requestedVa
   const operation = operationFor(type)
   const variants = isometryVariants(type)
   if (!operation || !variants) return
-  const variant = requestedVariant && Object.hasOwn(variants, requestedVariant) ? requestedVariant : 'grille'
+  const variant = requestedVariant && Object.hasOwn(variants, requestedVariant) ? requestedVariant : DEFAULT_ISOMETRY_VARIANT
   const models = shuffle(rng, isometryModelsFor(operation))
   return {
     instruction: variant === 'amorce' ? `${instructions[operation]}\nAidez-vous du trait déjà tracé.` : instructions[operation],
