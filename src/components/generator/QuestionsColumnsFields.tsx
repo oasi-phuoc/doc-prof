@@ -29,7 +29,8 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
-import { isIsometryExercise } from '@/math/isometry'
+import { worksheetColumnChoices } from '@/math/worksheet-columns'
+import { SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
@@ -283,6 +284,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsBeach = activeBlock.exerciseType === BEACH
   const isClosest = isClosestResultPractice(activeBlock.exerciseType)
   const isPositionScene = activeBlock.exerciseType === reperageExercises.positions
+  const isSymmetry = activeBlock.exerciseType === SYMMETRY_WORKSHOP
+  const savedSymmetryCount = isSymmetry && activeBlock.libreItems?.reduce((total, item) =>
+    total + (item.geometryWorkshop?.panels.length ?? 1), 0)
   const displayedBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
   const positionVisual = displayedBlock?.items[0]?.reperageVisual
   const positionScene = positionVisual?.kind === 'position-scene' ? positionVisual : undefined
@@ -364,13 +368,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     })
   }
   const canChooseGrammarStatements = activeSheet?.domain === 'grammaire' && sheetItems.some((item) => item.grammarCoTrueFalse)
-  const hasOuterColumns = sheetItems.length > 1 &&
-    (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
-  const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
+  const tcfQuestions = sheetItems.filter(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
   const painFormColumns = activeBlock.exerciseType === SANTE_PAIN_FORM_TYPE
   const mathCardColumns = isMathCardPractice(activeBlock.exerciseType) && !hasThreePowerColumns(activeBlock.exerciseType) && !hasThreeRootColumns(activeBlock.exerciseType)
-  const columnOptions = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
+  const candidateColumns = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
     ? [1, 2] : [1, 2, 3]
+  const columnOptions = painFormColumns ? [1, 2] : sheetBlock && activeSheet ? worksheetColumnChoices(sheetBlock, activeSheet.domain, candidateColumns) : []
+  const tcfColumnOptions = sheetBlock && activeSheet && tcfQuestions.length > 1
+    ? worksheetColumnChoices({ ...sheetBlock, items: tcfQuestions }, activeSheet.domain, [1, 2]) : []
   const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1)
     : mathCardColumns ? Math.min(activeBlock.columns ?? 2, 2) : activeBlock.columns
   const logistics = logistiqueType(activeBlock.exerciseType)
@@ -540,14 +545,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   min={questionMin}
                   max={maxQuestions}
                   step={1}
-                  value={countsPetanque ? petanqueBallCount(activeBlock.count) : countsBeach ? beachSwimmerCount(activeBlock.count) : isClosest ? closestQuestionCount(activeBlock.count)
+                  value={savedSymmetryCount || (countsPetanque ? petanqueBallCount(activeBlock.count) : countsBeach ? beachSwimmerCount(activeBlock.count) : isClosest ? closestQuestionCount(activeBlock.count)
                     : countsPairs ? matchingPairCount(activeBlock.count) : santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
                     : countsBowls ? countingCollectionBowlCount(activeBlock.count)
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)
                       : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || limitsPlacementQuestions ||
                         isMultiplicationPicturePractice(activeBlock.exerciseType) || isGroupedProblem(activeBlock.exerciseType) ||
                         [THROWING_GAME, NUMBER_RIDDLES].includes(activeBlock.exerciseType)
-                        ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : Math.max(questionMin, activeBlock.count)}
+                        ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : Math.max(questionMin, activeBlock.count))}
                   onChange={(event) => {
                     const next = Math.max(
                       questionMin,
@@ -576,7 +581,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               </div>
               )}
               {isPositionScene && <PositionSceneSettings block={activeBlock} visual={positionScene} update={updatePage} />}
-              {isSoutienRelier ? (
+              {isSoutienRelier && sheetItems.some(item => (item.vocabPairs?.length ?? 0) > 1) ? (
                 <div className="mode-toggle-block activity-columns-field" data-control-help>
                   <b>Colonnes <FieldHelp label="les colonnes">Chaque colonne mélange ses propres mots.</FieldHelp></b>
                   <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
@@ -702,11 +707,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {isGrammaireExercise && !isGramTheory && !hideColumnsOption && hasOuterColumns && hasTcfQuestionColumns ? (
+              {isGrammaireExercise && !isGramTheory && !hideColumnsOption && tcfColumnOptions.length > 1 ? (
                 <div className="mode-toggle-block activity-columns-field">
                   <b>Colonnes</b>
                   <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
-                    {[1, 2].map((value) => (
+                    {tcfColumnOptions.map((value) => (
                       <button
                         key={value}
                         type="button"
@@ -719,14 +724,13 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {(!hasOuterColumns && !painFormColumns) || isLogistiqueTheory || activeBlock.exerciseType.startsWith('logistique-pq-') ||
+              {columnOptions.length < 2 || isLogistiqueTheory || activeBlock.exerciseType.startsWith('logistique-pq-') ||
               isPhraseChart ||
               isVocabLearn ||
               isVocabPool ||
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||
               hasFixedMathColumns ||
-              isIsometryExercise(activeBlock.exerciseType) ||
               isSingleColumnPractice(activeBlock.exerciseType) ||
               (isFundamentalPractice(activeBlock.exerciseType) && activeBlock.exerciseType !== SHAPE_PRACTICE) ||
               isGrammaireDomain ||
@@ -746,7 +750,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isAlphaPrononcerCols ? null : (
               <div className="mode-toggle-block activity-columns-field">
                 <b>Colonnes</b>
-                <div className={`mode-toggle ${painFormColumns || mathCardColumns ? 'is-2' : 'is-3'}`} role="group" aria-label="Nombre de colonnes">
+                <div className={`mode-toggle is-${columnOptions.length}`} role="group" aria-label="Nombre de colonnes">
                   {columnOptions.map((value) => (
                     <button
                       key={value}

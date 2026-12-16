@@ -1,8 +1,10 @@
+import { symmetryGridPanel } from './symmetry-grid'
+import { symmetryGridFigures } from './symmetry-grid-figures'
 import { arrows, createTrailItem, GRID_TRAILS, SNACK_TABLE, trailLimits, updateTrail } from './reperage-games'
 import { positionSceneDetails, positionSceneIds, positionSceneItem } from './position-scenes'
 import { createRng } from './rng'
 import { isGeometryWorkshop, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, POINT_CLOUD_WORKSHOP,
-  RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, isSquareCloud, searchShapes, squaresOrRectangles, transformWorkshopPath,
+  RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, symmetryItem, isSquareCloud, searchShapes, squaresOrRectangles, transformWorkshopPath,
   type Workshop, type WorkshopPanel, type WorkshopPath, type WorkshopPoint } from './geometry-workshop'
 import { pictureDirections, positionPictures, missingArrowBoard, reperageExercises, updatedReperageVisual } from './reperage-practice'
 import { mathGlossaryCompletionBank } from './glossary-banks'
@@ -30,6 +32,14 @@ function workshopEditor(item: MathItem, activity: Workshop, type: string) {
     ({ geometryWorkshop: { ...activity, panels, clues }, answer })
   const { panels } = activity
   const n = panels.length
+  if (activity.symmetryCard && panels[0]?.shape != null && panels[0].grid) {
+    const panel = panels[0]
+    const names = symmetryGridFigures.map(({ label }, i) => `${i + 1}. ${label}`)
+    return model([
+      choice('Silhouette', panel.shape!, names),
+      choice('Orientation', (panel.angle ?? 0) / 90, ['Départ', 'Quart de tour', 'Demi-tour', 'Trois quarts de tour']),
+    ], ([shape, turns]) => symmetryItem(symmetryGridPanel(shape!, turns), 'tracer'))
+  }
   if (type === POINT_CLOUD_WORKSHOP) {
     const controls = panels.flatMap((panel, index) => panel.points?.flatMap(([x, y], i) => [
       control(`Constellation ${index + 1} · point ${i + 1} · X`, x, 3, 97),

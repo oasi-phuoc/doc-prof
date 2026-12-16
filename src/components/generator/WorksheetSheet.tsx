@@ -49,7 +49,8 @@ import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { isGeometryStoryProblem } from '@/math/geometry-story-problems'
 import { problemTextLevelFor } from '@/math/problem-statement'
-import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
+import { RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
+import { REFLECTION_GRID_EXERCISE } from '@/math/isometry'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
 import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap } from '@/math/activity-spacing'
 import { isReperageFormes } from '@/math/coord-reperage'
@@ -343,7 +344,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
         MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES,
-        CLASSIFY_ANGLES, FIGURE_PROPERTIES, RIGHT_ANGLE_WORKSHOP, geometryPractice.protractor].includes(exerciseType) ||
+        CLASSIFY_ANGLES, FIGURE_PROPERTIES, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP, geometryPractice.protractor].includes(exerciseType) ||
       isGeometryStoryProblem(exerciseType) || isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
@@ -646,6 +647,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const chartPage = isReadingChartExercise(block.exerciseType) && block.items.length === 1 && Boolean(block.items[0]?.readingChart)
   const blockColumns = worksheetBlockColumns(block)
   const angleCards = block.exerciseType === RIGHT_ANGLE_WORKSHOP && block.items.length === 1 && block.items[0]?.geometryWorkshop?.angleCards
+  const symmetryCards = block.exerciseType === SYMMETRY_WORKSHOP
   const fractionChoices = block.exerciseType === FRACTION_CHOICE_TRACK
     ? block.items.flatMap(({ worksheetPractice: practice }) => practice?.fractionChoice && practice.track ? [practice.track] : [])
     : []
@@ -729,7 +731,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
       data-perimeter-outline={!isTheoryBlock && exerciseTypeById[block.exerciseType]?.topic === 'perimetres'
         ? block.perimeterOutlineColor ?? 'default' : undefined}
       data-chart-page={chartPage || undefined}
-      data-fill-picture-page={chartPage || angleCards || [CLASSIFY_ANGLES, FIGURE_PROPERTIES, geometryPractice.protractor, READ_TEMPERATURE, TEMPERATURE_VARIATION].includes(block.exerciseType) || fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-fill-picture-page={chartPage || angleCards || symmetryCards || [CLASSIFY_ANGLES, FIGURE_PROPERTIES, REFLECTION_GRID_EXERCISE, geometryPractice.protractor, READ_TEMPERATURE, TEMPERATURE_VARIATION].includes(block.exerciseType) || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
       data-collection-grid={collectionGrid ? collection?.id : undefined}
       data-source-block-index={blockIndex}
@@ -887,7 +889,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
             '--exercise-row-gap': priorityGrid ? '50px' : isIntegerTrackPractice(block.exerciseType)
               ? `calc(var(--question-gap, var(--ex-grid-row-gap)) + ${TRACK_QUESTION_EXTRA_GAP}px)`
               : block.questionGapPx != null ? `${block.questionGapPx}px` : powerSamples ? '22px' : undefined,
-            columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
+            columnGap: priorityGrid ? block.columnGapPx ?? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
             '--sheet-columns': blockColumns,
             '--common-number-arguments-width': commonArgumentsWidth ? `${commonArgumentsWidth}ch` : undefined,
           } as CSSProperties
@@ -1009,7 +1011,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
                 /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
               mixedBaseTen={block.exerciseType === 'nombres-groupements'}
               index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(domain) || interview || domain === 'grammaire' ||
-                domain === 'santé' || domain === 'algèbre' || item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top' ||
+                domain === 'santé' || domain === 'algèbre' || symmetryCards || item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top' ||
                 /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
               algebraPadLeft={padLeft}
               centerAlgebraNumber={block.exerciseType === PRIORITIES_EXERCISE || exerciseTypeById[block.exerciseType]?.topic === 'equations'}

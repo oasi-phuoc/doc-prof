@@ -1,5 +1,5 @@
 import { hasThreeRootColumns } from './root-practice'
-import type { MathItem, WorksheetBlock } from './types'
+import type { Domain, MathItem, WorksheetBlock } from './types'
 import { hasThreePowerColumns } from './power-templates'
 import { isGuidedColumnType, isSingleColumnPractice } from './guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from './fundamental-practice'
@@ -25,7 +25,8 @@ import { READ_TEMPERATURE, RELATIVE_LINE, TEMPERATURE_VARIATION } from './relati
 import { isShapeAnswerExercise } from './visual-shapes'
 import { CHOOSE_MEASUREMENT_UNIT } from './measurement-practice'
 import { reperageExercises } from './reperage-practice'
-import { isIsometryExercise } from './isometry'
+import { isIsometryExercise, isometryReflectionAxis, REFLECTION_GRID_EXERCISE } from './isometry'
+import { SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { isGeometryStoryProblem } from './geometry-story-problems'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
@@ -34,7 +35,28 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'determinant-fill', 'dictee-grid', 'count-sound', 'read-phrases', 'audio-match', 'audio-order', 'word-search',
 ])
 
+const fixedWorksheetGrids = new Set([
+  'nombres-compter-jusqua-100', 'nombres-denombrer-collections', 'grandeurs-sur-la-ligne',
+  'figures-completer-carres-quadrillage', 'figures-entourer', 'figures-colorier-mosaique',
+  'figures-constellations', 'figures-six-sur-quadrillage', 'tcm-cfr-ex09', 'tcm-cfr-ex10', 'tcm-cfr-ex20',
+])
+
+// Les grilles fixes, tableaux et dispositions propres à une question ignorent le nombre de colonnes de la fiche.
+export function worksheetColumnChoices(block: WorksheetBlock, domain: Domain, choices: readonly number[]): number[] {
+  const { exerciseType, items } = block
+  const fixedTpmGrid = domain === 'tpm' && ['tpm-mul-div-col', 'tpm-div-mixte', 'tpm-conversions-mixte', 'conversions-longueur'].includes(exerciseType)
+  if (fixedWorksheetGrids.has(exerciseType) || fixedTpmGrid || items.some(({ layout }) =>
+    layout === 'card-grid' || layout === 'calligraphy' || layout === 'coord' && exerciseType !== 'transformations-tracer-axes')) return []
+  const groupedOperations = /^tcm-csc-ex(?:10|11)$/.test(exerciseType) && items.every(({ op }) => op === '+' || op === '−')
+  const additions = groupedOperations ? items.filter(({ op }) => op === '+').length : 0
+  const largestGroup = groupedOperations ? Math.max(additions, items.length - additions) : items.length
+  return choices.filter(columns => columns <= largestGroup && worksheetBlockColumns({ ...block, columns }) === columns)
+}
+
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
+  if (exerciseType === SYMMETRY_WORKSHOP) return Math.max(1, Math.min(items.length, 3))
+  if (exerciseType === REFLECTION_GRID_EXERCISE) return items.length > 1 && items.every(({ isometry }) =>
+    isometryReflectionAxis(isometry?.variant, isometry?.reflectionAxis) === 'x') ? 2 : 1
   if (isGeometryStoryProblem(exerciseType)) return 1
   if (exerciseType === READ_TEMPERATURE) return 2
   if (isIsometryExercise(exerciseType) || exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||

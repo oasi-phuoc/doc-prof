@@ -4,6 +4,7 @@ import { drawPowerSquares, POWER_SQUARES } from '@/math/power-practice'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { isQuadrantBoard } from '@/math/reperage-practice'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
+import { expandSavedSymmetryCards, SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarEligibleCount, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -542,16 +543,18 @@ export function usePageConfig({
     const replacesPqQuestions = patch.logistiquePqInterviewSubject !== undefined &&
       patch.logistiquePqInterviewSubject !== activeBlock.logistiquePqInterviewSubject
     const singleBoard = isSingleMeasurementScene(activeBlock.exerciseType) || isQuadrantBoard(activeBlock.exerciseType)
+    const symmetryCards = activeBlock.exerciseType === SYMMETRY_WORKSHOP && !patch.exerciseType
     if (singleBoard && count !== undefined && activeBlock.a5RightLibre && !patch.exerciseType) {
       patch = { ...patch, a5RightLibre: { ...activeBlock.a5RightLibre, count } }
     }
-    const resizesAppliedItems = !singleBoard && !replacesPqQuestions && (powerSquares || fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
+    const resizesAppliedItems = !singleBoard && !replacesPqQuestions && (symmetryCards || powerSquares || fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
       inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
       resizeMathAssessment && activeBlock.libreItems?.length === activeBlock.count)
     if (resizesAppliedItems && count != null && patch.libreItems === undefined) {
-      const lists = [activeBlock.libreItems ?? [], (doubleA5 ? activeBlock.a5RightLibre?.items : undefined) ?? []]
+      const saved = [activeBlock.libreItems ?? [], (doubleA5 ? activeBlock.a5RightLibre?.items : undefined) ?? []]
+      const lists = symmetryCards ? saved.map(expandSavedSymmetryCards) : saved
       const locked = Math.max(...lists.map((items) => items.filter(({ libreLocked }) => libreLocked).length))
       if (count < locked) {
         window.alert(`Il reste ${locked} questions verrouillées. Choisissez au moins ${locked} questions ou déverrouillez-en.`)
@@ -635,7 +638,7 @@ export function usePageConfig({
           const baseSeed = seed + pageIndex * 7919 + safeBlockIndex * 10007
           const config = pageAsConfig(page, { ...fixed, libreItems: undefined })
           function resize(items: MathItem[], localSeed: number, id?: string) {
-            const kept = trimUnlockedItems(items, fixed.count)
+            const kept = trimUnlockedItems(symmetryCards ? expandSavedSymmetryCards(items) : items, fixed.count)
             if (powerSquares && kept.length < fixed.count) {
               kept.push(...drawPowerSquares(fixed.count - kept.length, createRng(baseSeed + localSeed), kept))
             } else if (fractionChoice) {
@@ -682,7 +685,7 @@ export function usePageConfig({
           const right = fixed.a5RightLibre
           if (doubleA5 && right?.items.length) {
             fixed = { ...fixed, a5RightLibre: { ...right,
-              ...(problemLimit !== undefined && { count: fixed.count }),
+              ...((symmetryCards || problemLimit !== undefined) && { count: fixed.count }),
               items: resize(right.items, fixed.contentSeedTwin ?? fixed.contentSeed ?? 0, right.id),
             } }
           }

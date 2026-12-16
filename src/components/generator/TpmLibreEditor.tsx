@@ -693,7 +693,7 @@ export function TpmLibreEditor({
     const practice = items[index]?.isometry
     if (practice) {
       const used = new Set(items.map(item => item.isometry?.modelId))
-      const next = isometryItems(exerciseType, items.length + 1, createRng(seed), practice.variant)
+      const next = isometryItems(exerciseType, items.length + 1, createRng(seed), practice.variant, practice.reflectionAxis)
         ?.items.find(item => !used.has(item.isometry?.modelId))
       if (next) patch(index, { ...next, points: items[index]?.points })
       return

@@ -35,6 +35,8 @@ import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, ANSWER_LINE_WIDTH
   ANSWER_LINE_WIDTH_PX_MIN, COLUMN_GAP_PX_MAX, COLUMN_GRID_GAP, minimumColumnGap, QUESTION_GAP_PX_DEFAULT,
   QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN, QUESTION_PADDING_PX_MAX } from '@/math/activity-spacing'
 import { hasAdjustableColumnGrid } from '@/math/column-arith'
+import { POWER_SIMPLIFY } from '@/math/power-templates'
+import { ROOT_SIMPLIFY } from '@/math/root-practice'
 import { INLINE_BLANK_PX_DEFAULT, INLINE_BLANK_PX_MAX, INLINE_BLANK_PX_MIN } from '@/tcf/inline-blank'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
@@ -538,7 +540,9 @@ function ActivitySpecialOptions({ settings: p, showInstructionColors }: { settin
   const columns = rendered ? worksheetBlockColumns(rendered) : 1
   const columnGrid = hasAdjustableColumnGrid(p.activeBlock.exerciseType)
   const gridGap = columnGrid ? COLUMN_GRID_GAP : 0
-  const columnGapMinimum = gridGap || minimumColumnGap(columns, items)
+  const columnGapOffset = gridGap || minimumColumnGap(columns, items)
+  const alignSimplifications = activeBlock.exerciseType === POWER_SIMPLIFY || activeBlock.exerciseType === ROOT_SIMPLIFY
+  const columnGapMinimum = Math.max(columnGapOffset, alignSimplifications ? 25 : 0)
   const questionCount = rendered?.sourceQuestionCount ?? items.length
   const hasRowSpacing = questionCount > columns || items.some(({ layout }) => layout !== 'inline')
   const hasColumnSpacing = columns > 1 && questionCount > 1
@@ -547,9 +551,11 @@ function ActivitySpecialOptions({ settings: p, showInstructionColors }: { settin
   const [inlineBlankWidth, setInlineBlankWidth] = useState<number>()
   const [answerLineWidth, setAnswerLineWidth] = useState<number>()
   const [answerLineHeight, setAnswerLineHeight] = useState<number>()
+  const [columnGapDefault, setColumnGapDefault] = useState<number>()
   useEffect(() => {
-    const stage = p.previewFrameRef.current?.closest('.sheet-stage')
-    const active = stage?.querySelector(`[data-source-block-index="${p.safeBlockIndex}"]`)
+    const frame = p.previewFrameRef.current
+    const selector = `[data-source-block-index="${p.safeBlockIndex}"]`
+    const active = frame?.querySelector(selector) ?? frame?.closest('.sheet-stage')?.querySelector(selector)
     const blank = libre ? active?.querySelector<HTMLElement>('.inline-answer-line') : undefined
     const line = libre && !standard ? active?.querySelector<HTMLElement>(
       '.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field',
@@ -562,12 +568,22 @@ function ActivitySpecialOptions({ settings: p, showInstructionColors }: { settin
     setInlineBlankWidth(blank ? blank.offsetWidth || INLINE_BLANK_PX_DEFAULT : undefined)
     // Sur téléphone, la feuille est masquée pendant l’édition.
     setAnswerLineHeight(line ? line.offsetHeight || Number.parseFloat(getComputedStyle(line).height) || undefined : undefined)
-  }, [libre, standard, activeBlock.answerLineAutoWidth, activeBlock.answerLineWidthPx,
+    if (activeBlock.columnGapPx == null) {
+      const grid = active?.querySelector('.exercise-grid')
+      const gap = grid ? Number.parseFloat(getComputedStyle(grid).columnGap) : NaN
+      setColumnGapDefault(Number.isFinite(gap) ? gap : undefined)
+    }
+  }, [libre, standard, activeBlock.answerLineAutoWidth, activeBlock.answerLineWidthPx, activeBlock.columnGapPx,
     p.previewFrameRef, p.previewWorksheets, p.previewMode, p.safeSheetIndex, p.safeBlockIndex])
 
   function updateQuestionGap(questionGapPx: number | undefined) {
     updatePage({ questionGapPx })
     rememberSpacingPreferences(spacingPreferenceKey, { questionGapPx })
+  }
+
+  function updateColumnGap(columnGapPx: number | undefined) {
+    updatePage({ columnGapPx })
+    rememberSpacingPreferences(spacingPreferenceKey, { columnGapPx })
   }
 
   return (
@@ -631,11 +647,13 @@ function ActivitySpecialOptions({ settings: p, showInstructionColors }: { settin
           onChange={value => updateQuestionGap(value - gridGap)}
           onReset={activeBlock.questionGapPx == null ? undefined : () => updateQuestionGap(undefined)} />
       </div>}
-      {hasColumnSpacing && <SpacingField name="Entre les colonnes" value={activeBlock.columnGapPx} minimum={columnGapMinimum}
-        onChange={columnGapPx => {
-          updatePage({ columnGapPx })
-          rememberSpacingPreferences(spacingPreferenceKey, { columnGapPx })
-        }} />}
+      {hasColumnSpacing && <div className="settings-section">
+        <RangeSetting label="Entre les colonnes" min={columnGapMinimum} max={columnGapOffset + COLUMN_GAP_PX_MAX}
+          value={Math.max(columnGapMinimum, activeBlock.columnGapPx == null
+            ? columnGapDefault ?? (columnGapMinimum || 15) : columnGapOffset + activeBlock.columnGapPx)}
+          onChange={value => updateColumnGap(value - columnGapOffset)}
+          onReset={activeBlock.columnGapPx == null ? undefined : () => updateColumnGap(undefined)} />
+      </div>}
     </details>
   )
 }
@@ -689,27 +707,6 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
     </aside>
   )
 
-}
-
-function SpacingField({ name, value, minimum, onChange }: {
-  name: string
-  value?: number
-  minimum: number
-  onChange: (value: number | undefined) => void
-}) {
-  const values = Array.from({ length: COLUMN_GAP_PX_MAX + 1 }, (_, pixels) => pixels)
-  return (
-    <label className="libre-field is-line">
-      <span>{name}</span>
-      <select className="libre-line-input" value={value ?? ''} onChange={(event) => {
-        const selected = event.target.value
-        onChange(selected === '' ? undefined : Number(selected))
-      }}>
-        <option value="">{minimum ? `Par défaut (${minimum} px)` : 'Par défaut'}</option>
-        {values.map((distance) => <option key={distance} value={distance}>{minimum + distance} px</option>)}
-      </select>
-    </label>
-  )
 }
 
 function ActivityToolbarGroup({ label, caption, children, buttonsRef }: {

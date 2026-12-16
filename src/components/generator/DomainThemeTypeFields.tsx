@@ -1,6 +1,7 @@
 import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
-import { isometryVariants } from '@/math/isometry'
+import { DEFAULT_ISOMETRY_VARIANT, isometryReflectionAxis, isometryVariants, REFLECTION_GRID_EXERCISE } from '@/math/isometry'
+import { AXIAL_SYMMETRY_ON_AXES, AXIAL_SYMMETRY_VARIANTS, axialSymmetryVariant, CENTRAL_SYMMETRY_ON_AXES, CENTRAL_SYMMETRY_VARIANTS } from '@/math/coord-transformations'
 import { solidViewVariants } from '@/math/solid-view-models'
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
@@ -233,7 +234,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const compareOperations = comparisonOperations(activeBlock.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(activeBlock.exerciseType)
-  const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType] ?? isometryVariants(activeBlock.exerciseType) ?? solidViewVariants(activeBlock.exerciseType)
+  const isometryOptions = isometryVariants(activeBlock.exerciseType)
+  const reflectionExercise = activeBlock.exerciseType === REFLECTION_GRID_EXERCISE
+  const reflectionAxis = isometryReflectionAxis(activeBlock.geometryWorkshopVariant, activeBlock.coordSymmetryAxis)
+  const axialSymmetry = activeBlock.exerciseType === AXIAL_SYMMETRY_ON_AXES
+  const workshopVariants = axialSymmetry ? AXIAL_SYMMETRY_VARIANTS
+    : activeBlock.exerciseType === CENTRAL_SYMMETRY_ON_AXES ? CENTRAL_SYMMETRY_VARIANTS
+    : WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType] ?? isometryOptions ?? solidViewVariants(activeBlock.exerciseType)
+  const workshopVariant = axialSymmetry ? axialSymmetryVariant(activeBlock.geometryWorkshopVariant, activeBlock.coordLibre ? activeBlock.coordSymmetryAxis : undefined)
+    : workshopVariants && activeBlock.geometryWorkshopVariant && Object.hasOwn(workshopVariants, activeBlock.geometryWorkshopVariant)
+      ? activeBlock.geometryWorkshopVariant : isometryOptions ? DEFAULT_ISOMETRY_VARIANT : workshopVariants && Object.keys(workshopVariants)[0]
   const shapeCounts = shapeSearchCounts(activeBlock.geometryWorkshopFigureCount,
     activeBlock.geometryWorkshopCorrectCount, activeBlock.geometryWorkshopDecoyCount)
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
@@ -613,13 +623,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {workshopVariants && (
-                <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant && Object.hasOwn(workshopVariants, activeBlock.geometryWorkshopVariant)
-                  ? activeBlock.geometryWorkshopVariant : Object.keys(workshopVariants)[0]}
+                <SelectBox label="Variante" value={workshopVariant}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value,
+                    ...(reflectionExercise && { coordSymmetryAxis: reflectionAxis }),
                     ...(activeBlock.exerciseType === RIGHT_ANGLE_WORKSHOP && { geometryWorkshopFigureCount: undefined }) })}>
                   {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
+              {reflectionExercise && <SelectBox label="Axe de symétrie" value={reflectionAxis}
+                onChange={value => updatePage({ coordSymmetryAxis: value === 'x' ? 'x' : 'y' })}>
+                <option value="y">Axe vertical</option>
+                <option value="x">Axe horizontal</option>
+              </SelectBox>}
               {activeBlock.exerciseType === RIGHT_ANGLE_WORKSHOP && (
                 <SelectBox label={activeBlock.geometryWorkshopVariant === 'robot' ? 'Nombre de parcours' : activeBlock.geometryWorkshopVariant === 'reperer' ? 'Nombre de figures' : 'Nombre d’angles'}
                   value={String(rightAngleFigureCount(activeBlock.geometryWorkshopVariant, activeBlock.geometryWorkshopFigureCount))}

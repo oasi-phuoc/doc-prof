@@ -1,7 +1,7 @@
 import figures from './isometry-figures.json'
 import { ISOMETRY_GRID_SIZE } from './coord-reperage'
 import { shuffle, type Rng } from './rng'
-import type { MathItem } from './types'
+import type { ExerciseBlock, MathItem } from './types'
 
 type Point = readonly [number, number]
 export type FigurePath = {
@@ -134,13 +134,16 @@ const figuresById = new Map(savedFigureModels.map(figure => [figure.id, figure])
 
 type Operation = 'copy' | 'enlarge' | 'reduce' | 'translate' | 'rotate' | 'reflect' | 'half-turn'
 export const COPY_GRID_EXERCISE = 'figures-reproduire'
+export const REFLECTION_GRID_EXERCISE = 'transformations-symetrie-quadrillage'
+export const REFLECTION_QUESTIONS_PER_SHEET = 2
+const reflectionSide = 15
 const operations = new Map<string, Operation>([
   [COPY_GRID_EXERCISE, 'copy'],
   ['figures-agrandir', 'enlarge'],
   ['transformations-reduire', 'reduce'],
   ['transformations-translation', 'translate'],
   ['transformations-quart-tour', 'rotate'],
-  ['transformations-symetrie-quadrillage', 'reflect'],
+  [REFLECTION_GRID_EXERCISE, 'reflect'],
   ['transformations-demi-tour-quadrillage', 'half-turn'],
 ])
 
@@ -152,45 +155,43 @@ export type IsometryPractice = {
   operation: Operation
   variant: string
   reverse?: boolean
+  reflectionAxis?: ExerciseBlock['coordSymmetryAxis']
 }
 
-export const isometryModelsFor = (_operation: Operation) => isometryFigures
+export const isometryModelsFor = (operation: Operation) => operation === 'reflect' ? reflectionFigures : isometryFigures
+export const isometryReflectionAxis = (variant?: string, axis?: ExerciseBlock['coordSymmetryAxis']) =>
+  axis ?? (variant === 'horizontal' ? 'x' : 'y')
 
-const gridVariants = { grille: 'Quadrillage', amorce: 'Avec un premier trait', points: 'Quadrillage à points', repere: 'Repère gradué' }
+const gridVariants = { amorce: 'Avec un premier trait', repere: 'Repère gradué', grille: 'Quadrillage', points: 'Quadrillage à points' }
+export const DEFAULT_ISOMETRY_VARIANT = 'grille'
+
 export function isometryVariants(type: string): Record<string, string> | undefined {
-  switch (operationFor(type)) {
-    case 'reflect': return { ...gridVariants, horizontal: 'Axe horizontal' }
-    case 'copy':
-    case 'enlarge':
-    case 'reduce':
-    case 'rotate':
-    case 'translate':
-    case 'half-turn': return gridVariants
-  }
+  return isIsometryExercise(type) ? gridVariants : undefined
 }
 
 const instructions: Record<Operation, string> = {
   copy: 'Reproduisez le modèle sur le quadrillage de réponse.',
-  enlarge: 'Reproduisez le modèle en doublant toutes les longueurs.',
-  reduce: 'Reproduisez le modèle en divisant toutes les longueurs par deux.',
+  enlarge: 'Reproduisez le modèle sur le grand quadrillage. Comptez le même nombre de carreaux.',
+  reduce: 'Reproduisez le modèle sur le petit quadrillage. Comptez le même nombre de carreaux.',
   translate: 'Déplacez chaque point de la figure selon la flèche.\nTracez la figure obtenue.',
   rotate: 'Faites tourner la figure d’un quart de tour autour du point O.\nSuivez le sens indiqué.',
   reflect: 'Dessinez le reflet de la figure de l’autre côté de l’axe.',
   'half-turn': 'Faites tourner la figure d’un demi-tour autour du point O.\nTracez la figure obtenue.',
 }
 
-export function isometryItems(type: string, count: number, rng: Rng, requestedVariant?: string) {
+export function isometryItems(type: string, count: number, rng: Rng, requestedVariant?: string, axis?: ExerciseBlock['coordSymmetryAxis']) {
   const operation = operationFor(type)
   const variants = isometryVariants(type)
   if (!operation || !variants) return
-  const variant = requestedVariant && Object.hasOwn(variants, requestedVariant) ? requestedVariant : 'grille'
+  const variant = requestedVariant && Object.hasOwn(variants, requestedVariant) ? requestedVariant : DEFAULT_ISOMETRY_VARIANT
   const models = shuffle(rng, isometryModelsFor(operation))
   return {
     instruction: variant === 'amorce' ? `${instructions[operation]}\nAidez-vous du trait déjà tracé.` : instructions[operation],
     items: models.slice(0, count).map((model): MathItem => ({
       layout: 'symmetry-grid',
       answer: '',
-      isometry: { modelId: model.id, operation, variant, reverse: operation === 'rotate' && rng() < 0.5 },
+      isometry: { modelId: model.id, operation, variant, reverse: operation === 'rotate' && rng() < 0.5,
+        ...(operation === 'reflect' && { reflectionAxis: isometryReflectionAxis(requestedVariant, axis) }) },
     })),
   }
 }
@@ -217,6 +218,59 @@ const movePaths = (paths: readonly FigurePath[], transform: Transform, scale = 1
   holes: path.holes?.map(hole => hole.map(transform)),
 }))
 
+// Reconstituer les silhouettes issues d’une grille oblique dans le plan avant de les centrer.
+function modelPaths(model: FigureModel) {
+  const [u, v] = model.basis ?? squareBasis
+  return movePaths(model.paths, ([x, y]) => [x * u[0] + y * v[0], x * u[1] + y * v[1]])
+}
+
+function drawingBounds(paths: readonly FigurePath[]) {
+  const vertices = paths.flatMap(({ points, holes = [], radius }) => {
+    if (!radius) return [...points, ...holes.flat()]
+    const [x, y] = points[0]!
+    const reach = Math.ceil(radius)
+    return [[x - reach, y - reach], [x + reach, y + reach]] as Point[]
+  })
+  const xs = vertices.map(([x]) => x), ys = vertices.map(([, y]) => y)
+  const left = Math.min(...xs), top = Math.min(...ys)
+  return { left, top, width: Math.max(...xs) - left, height: Math.max(...ys) - top }
+}
+
+type TurnGuide = { start: Point; end: Point; arc?: { radius: number; clockwise: boolean } }
+
+function turnGuide(original: readonly FigurePath[], solution: readonly FigurePath[], pivot: Point,
+  quarter: boolean, reverse: boolean, size: number): TurnGuide | undefined {
+  const direction = reverse ? -1 : 1
+  const revolution = 2 * Math.PI
+  let first: TurnGuide | undefined
+  for (const [pathIndex, path] of original.entries()) {
+    if (path.stroke === false) continue
+    for (const [pointIndex, start] of path.points.entries()) {
+      const end = solution[pathIndex]!.points[pointIndex]!
+      const dx = start[0] - pivot[0], dy = start[1] - pivot[1]
+      const radius = Math.hypot(dx, dy)
+      if (radius < .5) continue
+      if (!quarter) return { start, end }
+      const guide = { start, end, arc: { radius, clockwise: !reverse } }
+      first ??= guide
+      const angle = Math.atan2(dy, dx)
+      const staysInside = [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2].every(cardinal => {
+        const sweep = (direction * (cardinal - angle) + 2 * revolution) % revolution
+        if (sweep > Math.PI / 2) return true
+        const x = pivot[0] + radius * Math.cos(cardinal), y = pivot[1] + radius * Math.sin(cardinal)
+        return x >= 0 && x <= size && y >= 0 && y <= size
+      })
+      if (staysInside) return guide
+    }
+  }
+  return first
+}
+
+const reflectionFigures = isometryFigures.filter(model => {
+  const { width, height } = drawingBounds(modelPaths(model))
+  return Math.max(width, height) <= reflectionSide
+})
+
 export function isometryDrawing(practice: IsometryPractice) {
   const model = figuresById.get(practice.modelId)
   if (!model) return
@@ -226,48 +280,51 @@ export function isometryDrawing(practice: IsometryPractice) {
   const panel = (y = 0, label?: string): GridPanel =>
     ({ x: 0, y, columns: size, rows: size, basis: squareBasis, label })
   const pair = operation === 'copy' || operation === 'reduce' || operation === 'enlarge'
-  const panels = pair ? [panel(0, 'Modèle'), panel(size + 2.6, 'À tracer')] : [panel()]
+  const reflection = operation === 'reflect'
+  const horizontal = reflection && isometryReflectionAxis(variant, practice.reflectionAxis) === 'x'
+  const resizing = operation === 'enlarge' || operation === 'reduce'
+  const modelStep = operation === 'reduce' ? 2 : 1
+  const answerStep = operation === 'enlarge' ? 2 : 1
+  const panels = reflection
+    ? [{ ...panel(), columns: reflectionSide * (horizontal ? 1 : 2), rows: reflectionSide * (horizontal ? 2 : 1) }]
+    : resizing
+    ? [{ ...panel(0, 'Modèle'), basis: [[modelStep, 0], [0, modelStep]] as const },
+      { ...panel(0, operation === 'reduce' ? 'Reproduction réduite' : 'Reproduction agrandie'),
+        x: size * modelStep + 4, basis: [[answerStep, 0], [0, answerStep]] as const }]
+    : pair ? [panel(0, 'Modèle'), panel(size + 2.6, 'À tracer')] : [panel()]
 
-  // Reconstituer les silhouettes issues d’une grille oblique dans le plan
-  // avant de les centrer. Les contours et leurs évidements restent solidaires.
-  const lattice = { ...panel(), basis: model.basis ?? squareBasis }
-  const paths = movePaths(model.paths, point => projectGridPoint(lattice, point))
-  const vertices = paths.flatMap(({ points, holes = [], radius }) => {
-    if (!radius) return [...points, ...holes.flat()]
-    const [x, y] = points[0]!
-    // Les bords arrondis ne doivent pas décaler les sommets du contour.
-    const reach = Math.ceil(radius)
-    return [[x - reach, y - reach], [x + reach, y + reach]] as Point[]
-  })
-  const xs = vertices.map(([x]) => x)
-  const ys = vertices.map(([, y]) => y)
-  const left = Math.min(...xs), top = Math.min(...ys)
-  const width = Math.max(...xs) - left, height = Math.max(...ys) - top
-  const horizontal = operation === 'reflect' && variant === 'horizontal'
+  const paths = modelPaths(model)
+  const { left, top, width, height } = drawingBounds(paths)
   const quarter = operation === 'rotate'
   // Garder le même facteur sur les deux axes. Les très grandes silhouettes
   // peuvent toucher l’axe de symétrie, sans empiéter sur l’autre moitié.
-  const stacked = horizontal || (operation === 'translate' || operation === 'half-turn') && width > height
+  const stacked = (operation === 'translate' || operation === 'half-turn') && width > height
   const span = stacked ? height : width
   const across = stacked ? width : height
-  const limit = pair ? Math.max(width, height)
+  const limit = pair || reflection ? Math.max(width, height)
     : quarter ? width + height : Math.max(2 * span, across + (operation === 'translate' ? 5 : 0))
-  const available = pair ? size : size - 1
-  const scale = limit <= available ? 1 : limit <= 2 * size ? .5 : available / limit
-  const mainScale = operation === 'enlarge' ? scale / 2 : scale
-  const answerScale = operation === 'reduce' ? scale / 2 : scale
+  const available = reflection ? reflectionSide : pair ? size : size - 1
+  const scale = limit <= available ? 1 : limit <= 2 * (reflection ? reflectionSide : size) ? .5 : available / limit
   // Déplacer toute la figure d’un seul bloc. Une largeur impaire exige
   // une case de marge de plus d’un côté pour rester sur les intersections.
   const snap = (value: number, k = scale) => Math.round(value / k) * k
   const centered = (x: number, y: number, k: number) =>
     offset(snap(x - width * k / 2, k) - left * k, snap(y - height * k / 2, k) - top * k, k)
-  let source = centered(middle, middle, mainScale)
-  let target = centered(middle, middle, answerScale)
+  let source = centered(middle, middle, scale)
+  let target = centered(middle, middle, scale)
   let axis: [Point, Point] | undefined
   let center: Point | undefined
   let slide: [Point, Point] | undefined
 
-  if (quarter) {
+  if (reflection) {
+    axis = horizontal ? [[0, reflectionSide], [reflectionSide, reflectionSide]]
+      : [[reflectionSide, 0], [reflectionSide, reflectionSide]]
+    source = centered(reflectionSide / 2, reflectionSide / 2, scale)
+    target = point => {
+      const [x, y] = source(point)
+      return horizontal ? [x, 2 * reflectionSide - y] : [2 * reflectionSide - x, y]
+    }
+  } else if (quarter) {
     const w = width * scale, h = height * scale
     const gap = Math.min(2, size - w - h)
     const firstX = snap((size - gap - w - h) / 2) + w / 2
@@ -302,22 +359,17 @@ export function isometryDrawing(practice: IsometryPractice) {
       const a = stacked ? 1 : Math.round(middle - dx / 2)
       const b = stacked ? Math.round(middle - dy / 2) : 1
       slide = [[a, b], [a + dx, b + dy]]
-    } else if (operation === 'half-turn') {
+    } else {
       center = [middle, middle]
       target = point => {
         const [x, y] = source(point)
         return [size - x, size - y]
       }
-    } else {
-      axis = horizontal ? [[0, middle], [size, middle]] : [[middle, 0], [middle, size]]
-      target = point => {
-        const [x, y] = source(point)
-        return horizontal ? [x, size - y] : [size - x, y]
-      }
     }
   }
-  const original = movePaths(paths, source, mainScale)
-  const solution = movePaths(paths, point => projectGridPoint(panels.at(-1)!, target(point)), answerScale)
+  const original = movePaths(paths, point => projectGridPoint(panels[0]!, source(point)), scale * modelStep)
+  const solution = movePaths(paths, point => projectGridPoint(panels.at(-1)!, target(point)), scale * answerStep)
+  const guide = center && turnGuide(original, solution, center, quarter, Boolean(reverse), size)
   const lines = solution.filter(path => path.stroke !== false)
   const segments = (lines.length ? lines : solution).flatMap(({ points }) =>
     points.slice(1).map((end, index) => ({ start: points[index]!, end })))
@@ -325,6 +377,6 @@ export function isometryDrawing(practice: IsometryPractice) {
     const length = ({ start, end }: typeof segment) => Math.hypot(end[0] - start[0], end[1] - start[1])
     return !best || length(segment) > length(best) ? segment : best
   }, undefined)
-  return { label: model.label, panels, original, solution, axis, center, slide,
+  return { label: model.label, panels, original, solution, axis, center, slide, guide,
     starter: variant === 'amorce' ? longest : undefined, dots: variant === 'points', axes: variant === 'repere' }
 }

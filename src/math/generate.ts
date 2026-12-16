@@ -58,8 +58,8 @@ import { reperageExercises } from './reperage-practice'
 import { positionSceneInstruction, positionSceneItem } from './position-scenes'
 import { CIRCULAR_GRID, GRID_COORDINATE_INSTRUCTION, OBLIQUE_GRID, circularGridItem, gridMarksAnswer, obliqueGridItem } from './spatial-reasoning'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, DECIMAL_SURFACES, isComparisonWorkshop, isNumberLineWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
-import { angleCardLayout, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, RIGHT_ANGLE_WORKSHOP,
-  isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
+import { angleCardLayout, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, expandSavedSymmetryCards, geometryWorkshopItems, isGeometryWorkshop, RIGHT_ANGLE_WORKSHOP,
+  isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP, SYMMETRY_QUESTIONS_PER_SHEET, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { TOWN_MAP, isTownMapReliefQuestion, townMapItem, townMapPresentationFor } from './town-map'
 import { ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, CHOOSE_SOLID, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, expandSolidPlanGrid, SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_MISSING } from './mesures'
@@ -162,7 +162,7 @@ import { arithmeticVariantExerciseType, COLUMN_DIVIDEND_GRID_DIGITS, COLUMN_DIVI
   resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, shuffle } from './rng'
-import { isIsometryExercise, isometryItems } from './isometry'
+import { isIsometryExercise, isometryItems, REFLECTION_GRID_EXERCISE, REFLECTION_QUESTIONS_PER_SHEET } from './isometry'
 import type {
   AlgebraGiven,
   ExerciseBlock,
@@ -612,7 +612,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
     config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty, values, config.decimalLineKnownCount)
   if (numbers) return { title: fallbackTitle, ...numbers }
-  const isometry = isometryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant)
+  const isometry = isometryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.coordSymmetryAxis)
   if (isometry) return { title: fallbackTitle, ...isometry }
   const searchCounts = config.exerciseType === CIRCLE_SHAPE_WORKSHOP
     ? shapeSearchCounts(config.geometryWorkshopFigureCount, config.geometryWorkshopCorrectCount, config.geometryWorkshopDecoyCount) : undefined
@@ -968,6 +968,7 @@ export function buildPage(
     const colorIntervals = isNumberLineWorkshop(block.exerciseType) && block.numeracyVariant === 'intervalles'
     const rawItems = isSingleMeasurementScene(block.exerciseType) && result.items[0]
       ? [measurementSceneItem(selectedItems[0], result.items[0], block.count)]
+      : block.exerciseType === SYMMETRY_WORKSHOP && libre ? expandSavedSymmetryCards(selectedItems)
       : columnGrid ? resizeColumnGrids(selectedItems, columnGridColumns(block.additionColumnDigits, block.exerciseType))
       : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS, COLUMN_DIVIDEND_GRID_DIGITS)
       : isDecimalColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(libre ? selectedItems.map((item, index) =>
@@ -1210,6 +1211,9 @@ export function buildPage(
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === FORMULA_ISOLATION) return normalizeFormulaIsolation(sanitized)
+      if (block.exerciseType === REFLECTION_GRID_EXERCISE && sanitized.isometry && block.coordSymmetryAxis) {
+        return { ...sanitized, isometry: { ...sanitized.isometry, reflectionAxis: block.coordSymmetryAxis } }
+      }
       if (sanitized.layout === 'algebra' && (algebraAnswerBelowTypes.has(block.exerciseType) || exerciseTypeById[block.exerciseType]?.topic === 'equations')) {
         return { ...sanitized, algebraAnswerBelow: true as const }
       }
@@ -1642,6 +1646,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const type = block.exerciseType
   // La variante aléatoire peut mélanger les énoncés courts et les situations à trois questions.
   if (isGeometryStoryProblem(type)) return 1
+  if (type === REFLECTION_GRID_EXERCISE) return REFLECTION_QUESTIONS_PER_SHEET
   if (isIsometryExercise(type)) return 1
   if (type === DRAW_SOLID_VIEWS || type === LABEL_SOLID_VIEWS || type === CHOOSE_SOLID || type === CAMERA_VIEWS) return 2
   if (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) return 1
@@ -1650,6 +1655,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   if (type === CLASSIFY_ANGLES || type === FIGURE_PROPERTIES) return 8
   if (type === geometryPractice.protractor) return PROTRACTOR_QUESTIONS_PER_SHEET
   if (type === RIGHT_ANGLE_WORKSHOP) return 1
+  if (type === SYMMETRY_WORKSHOP) return SYMMETRY_QUESTIONS_PER_SHEET
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (type === reperageExercises.positions) return 1
   if (type === reperageExercises.missingArrow) return a5 ? 3 : 4

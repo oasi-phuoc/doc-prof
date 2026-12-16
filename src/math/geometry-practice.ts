@@ -4,7 +4,7 @@ import { int, pick, shuffle, type Rng } from './rng'
 import type { CoordPath, MathItem } from './types'
 
 export const CLASSIFY_ANGLES = 'figures-angles'
-export const ANGLE_CLASSES = ['aigu', 'droit', 'plat', 'obtus'] as const
+export const ANGLE_CLASSES = ['aigu', 'droit', 'plat', 'obtus', 'rentrant'] as const
 
 const ANGLES = [
   { image: '01', answer: 'aigu' },
@@ -21,7 +21,10 @@ const ANGLES = [
   { image: '12', answer: 'obtus' },
 ] as const
 
-const angleOpenings = { aigu: [32, 45, 58, 71], droit: [90, 90, 90, 90], plat: [180, 180, 180, 180], obtus: [112, 126, 140, 154] } as const
+const angleOpenings = {
+  aigu: [32, 45, 58, 71], droit: [90, 90, 90, 90], plat: [180, 180, 180, 180],
+  obtus: [112, 126, 140, 154], rentrant: [205, 225, 252, 305],
+} as const
 
 const drawnAngles = ANGLE_CLASSES.map((answer, group) => angleOpenings[answer].map((degrees, index) => {
   const style = (index + group) % 4

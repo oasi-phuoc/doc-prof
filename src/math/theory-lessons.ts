@@ -1070,14 +1070,15 @@ mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
     SHAPE_PROPERTIES_REVIEW, 'figures-familles-quadrilateres', SHAPE_REASONS, COMPLETE_FIGURES, DESCRIPTION_WORKSHOP,
   ]),
 ]
-// Les deux leçons déplacées depuis Formes conservent les identifiants des fiches enregistrées.
 const transformationsOrder = [
-  'figures-copier-agrandir', 'transformations-axes', 'transformations-axiale', 'transformations-translation',
-  'transformations-rotation', 'transformations-centrale', 'transformations-axiale-coordonnees',
-  'figures-agrandir', 'transformations-reduction',
+  'transformations-copier-agrandir', 'transformations-agrandir', 'transformations-reduction',
+  'transformations-axes', 'transformations-axiale', 'transformations-axiale-coordonnees',
+  'transformations-translation', 'transformations-rotation', 'transformations-centrale',
 ]
-mathTheoryUnitsByTopic.transformations.sort((a, b) =>
-  transformationsOrder.indexOf(a.id.slice(MATH_THEORY_PREFIX.length)) - transformationsOrder.indexOf(b.id.slice(MATH_THEORY_PREFIX.length)))
+mathTheoryUnitsByTopic.transformations = mathTheoryUnitsByTopic.transformations
+  .sort((a, b) => transformationsOrder.indexOf(a.id.slice(MATH_THEORY_PREFIX.length)) - transformationsOrder.indexOf(b.id.slice(MATH_THEORY_PREFIX.length)))
+  .map((unit, index) => ({ ...unit, parts: unit.parts.map(part => part.guide
+    ? { ...part, guide: { ...part.guide, numeral: theoryNumerals[index] ?? String(index + 1) } } : part) }))
 
 const mathTheoryUnitById = new Map(
   [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, ...archivedTheoryUnits].map(unit => [unit.id, unit]),

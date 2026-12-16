@@ -112,14 +112,40 @@ function plot(panel: WorkshopPanel, solved: boolean, answerColor: string | undef
   return canvas.toDataURL()
 }
 
-function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCard = false }: {
-  panel: WorkshopPanel; solved: boolean; answerColor?: string; superpositionSize?: number; angleCard?: boolean
+function SymmetryGridPanel({ panel, solved, answerColor, questionNumber }: {
+  panel: WorkshopPanel; solved: boolean; answerColor?: string; questionNumber?: number
+}) {
+  const size = panel.grid!
+  const grid = Array.from({ length: size - 1 }, (_, i) => {
+    const v = (i + 1) * 100 / size
+    return `M${v} 0V100M0 ${v}H100`
+  }).join('')
+  const color = answerColor ?? 'var(--math-answer-color, #176649)'
+  const number = questionNumber ?? panel.label
+  return <figure className="symmetry-grid">
+    <figcaption>
+      <span>{number}</span>
+      {solved && <strong style={{ color }}>{panel.solutionLabel}</strong>}
+    </figcaption>
+    <svg viewBox="-1 -1 102 102" role="img" aria-label={`Figure ${number} sur un quadrillage de ${size} cases sur ${size}`}>
+      <path d={grid} fill="none" stroke="#b5b4bf" strokeWidth=".25" />
+      <rect width="100" height="100" fill="none" stroke="#868492" strokeWidth=".38" />
+      <polygon points={panel.paths![0]!.join(' ')} fill="none" stroke="var(--ink, #20232b)" strokeWidth=".95" strokeLinejoin="round" />
+      {solved && panel.solution?.map((axis, i) => <polyline key={i} points={axis.join(' ')}
+        fill="none" stroke={color} strokeWidth="1.12" strokeDasharray="3.2 1.6" />)}
+    </svg>
+  </figure>
+}
+
+function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCard = false, questionNumber }: {
+  panel: WorkshopPanel; solved: boolean; answerColor?: string; superpositionSize?: number; angleCard?: boolean; questionNumber?: number
 }) {
   const src = useMemo(() => plot(panel,solved,answerColor,superpositionSize,angleCard), [panel,solved,answerColor,superpositionSize,angleCard])
   const candidate = superpositionSize !== undefined && panel.selected !== undefined
+  const caption = questionNumber ?? panel.label
   return <figure data-selected={solved && panel.selected || undefined} data-square-cloud={panel.background ? true : undefined}
     style={panel.background ? { backgroundColor: panel.background } : undefined}>
-    {panel.label && !candidate && <figcaption>{panel.label}</figcaption>}
+    {caption && !candidate && <figcaption>{caption}</figcaption>}
     {src && <img src={src} alt={panel.points
       ? superpositionSize ? 'Figure avec deux croix' : 'Points à relier ou à suivre'
       : 'Figure à observer'} />}
@@ -134,7 +160,9 @@ function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCar
   </figure>
 }
 
-export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { workshop: Workshop; mode: PreviewMode; answerColor?: string; part?: 'figures' | 'clues' }) {
+export function GeometryWorkshopView({ workshop, mode, part, answerColor, questionNumber }: {
+  workshop: Workshop; mode: PreviewMode; answerColor?: string; part?: 'figures' | 'clues'; questionNumber?: number
+}) {
   const solved = mode === 'answers'
   const superposition = workshop.superposition || workshop.panels[0]?.label === 'Modèle' && workshop.panels[1]?.selected !== undefined
   const superpositionSize = superposition ? Math.max(70, ...workshop.panels.flatMap(({ paths }) =>
@@ -175,15 +203,18 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { wo
   }
   return <div className="geometry-workshop" data-size={workshop.plotSize}
     data-angle-cards={workshop.angleCards || undefined}
+    data-symmetry-card={workshop.symmetryCard || undefined}
     data-robot-routes={workshop.angleCards && workshop.panels.some(panel => panel.mark?.kind === 'turn') || undefined}
     data-fill-page={workshop.fillPage || undefined}
     data-superposition={superposition || undefined}
     style={{ '--workshop-columns': workshop.columns,
       '--workshop-rows': Math.ceil(workshop.panels.length / workshop.columns) } as CSSProperties}>
     {part !== 'clues' && <div className="geometry-workshop-panels">
-      {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} angleCard={workshop.angleCards}
-        superpositionSize={superpositionSize}
-        answerColor={workshop.mosaic ? undefined : answerColor} />)}
+      {workshop.panels.map((panel,i) => workshop.symmetryCard && panel.grid && panel.shape != null
+        ? <SymmetryGridPanel key={i} panel={panel} solved={solved} questionNumber={questionNumber} answerColor={answerColor} />
+        : <GeometryPanel key={i} panel={panel} solved={solved} angleCard={workshop.angleCards}
+          superpositionSize={superpositionSize} questionNumber={questionNumber}
+          answerColor={workshop.mosaic ? undefined : answerColor} />)}
     </div>}
     {part !== 'figures' && workshop.clues && <table>
       <thead><tr><th scope="col">Description</th><th scope="col">Lettre</th></tr></thead>
