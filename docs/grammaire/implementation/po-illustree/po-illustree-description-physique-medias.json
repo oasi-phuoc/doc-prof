@@ -252,6 +252,90 @@
           "sha256": "4976eb902613eaa39461ebff0e906997a1d9df101abaeb6b0867c5c14190ad7e"
         }
       ]
+    },
+    {
+      "id": "gram-po-description-physique-07",
+      "niveau": "A1",
+      "titre": "Un manteau et un sac bien visibles",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-01.webp",
+          "alt": "Il accroche son manteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b90b1b68d96f5435eb968fa0b1d42651754da0f3931f6a38d5490c6f4034f89"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-02.webp",
+          "alt": "Il pose son sac près du banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b2b9c27887c332bafff0aeb0673ce5e265b7eb74c2be9bf2d5d355a827e62e2f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-03.webp",
+          "alt": "Sa collègue lui parle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7d665ded94e7092ad8c395ed369f5cf91bf011f10325ae64de8c34401df312d9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-04.webp",
+          "alt": "Il reprend ses affaires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8b1e3560c66a9d398e11e17637fb9fe34c2aa76009f25770390b5cd59c6cb910"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-description-physique-08",
+      "niveau": "A1",
+      "titre": "L’accessoire qui change le portrait",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-01.webp",
+          "alt": "Elle s’assoit avec son bonnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1aa4204882c7d5dde30529076ade0523ebfe9276c27d7fcd97e38f955ef87ce3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-02.webp",
+          "alt": "Elle met ses lunettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "661bc3695a00230ee50699770d809594861f10b39ccb200f7032b2371e6c323c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-03.webp",
+          "alt": "Elle enlève son bonnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c1a8dada389e9916303669e82f0c347fdd320d0694e1ee19b5a590c2ac8f9510"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-04.webp",
+          "alt": "Elle se tourne vers le photographe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d7cbfa901778d34dc92e6b97b15abe2c4847368b91175af9449c69e95b49183b"
+        }
+      ]
     }
   ]
 }

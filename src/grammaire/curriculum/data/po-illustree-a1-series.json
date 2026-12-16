@@ -14595,6 +14595,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-description-physique-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un manteau et un sac bien visibles\nAu travail, un homme laisse ses affaires près du banc.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Indiquez deux éléments qui permettent de reconnaître la personne.",
+      "answers": [
+        "Il accroche son manteau bleu. Il pose son sac ocre près du banc. Une collègue lui parle. Il reprend son manteau et son sac.",
+        "— Quel homme cherchez-vous ?\n— Celui qui porte un manteau bleu et un sac ocre."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit des indices visibles avec être, avoir ou porter."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-description-physique-communication-po",
+        "position": 23,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-description-physique-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5b90b1b68d96f5435eb968fa0b1d42651754da0f3931f6a38d5490c6f4034f89.webp",
+          "sha256": "5b90b1b68d96f5435eb968fa0b1d42651754da0f3931f6a38d5490c6f4034f89",
+          "alt": "Il accroche son manteau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b2b9c27887c332bafff0aeb0673ce5e265b7eb74c2be9bf2d5d355a827e62e2f.webp",
+          "sha256": "b2b9c27887c332bafff0aeb0673ce5e265b7eb74c2be9bf2d5d355a827e62e2f",
+          "alt": "Il pose son sac près du banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/7d665ded94e7092ad8c395ed369f5cf91bf011f10325ae64de8c34401df312d9.webp",
+          "sha256": "7d665ded94e7092ad8c395ed369f5cf91bf011f10325ae64de8c34401df312d9",
+          "alt": "Sa collègue lui parle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/8b1e3560c66a9d398e11e17637fb9fe34c2aa76009f25770390b5cd59c6cb910.webp",
+          "sha256": "8b1e3560c66a9d398e11e17637fb9fe34c2aa76009f25770390b5cd59c6cb910",
+          "alt": "Il reprend ses affaires.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-description-physique-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "L’accessoire qui change le portrait\nUne femme se prépare pour un portrait.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qui change d’une image à l’autre.",
+      "answers": [
+        "Elle s’assoit avec un bonnet vert. Elle met des lunettes rouges. Elle enlève son bonnet, puis elle se tourne vers le photographe.",
+        "— Qu’est-ce qui change ?\n— Elle met ses lunettes et enlève son bonnet. On voit ses cheveux courts."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit des indices visibles avec être, avoir ou porter."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-description-physique-communication-po",
+        "position": 24,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-description-physique-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1aa4204882c7d5dde30529076ade0523ebfe9276c27d7fcd97e38f955ef87ce3.webp",
+          "sha256": "1aa4204882c7d5dde30529076ade0523ebfe9276c27d7fcd97e38f955ef87ce3",
+          "alt": "Elle s’assoit avec son bonnet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/661bc3695a00230ee50699770d809594861f10b39ccb200f7032b2371e6c323c.webp",
+          "sha256": "661bc3695a00230ee50699770d809594861f10b39ccb200f7032b2371e6c323c",
+          "alt": "Elle met ses lunettes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/c1a8dada389e9916303669e82f0c347fdd320d0694e1ee19b5a590c2ac8f9510.webp",
+          "sha256": "c1a8dada389e9916303669e82f0c347fdd320d0694e1ee19b5a590c2ac8f9510",
+          "alt": "Elle enlève son bonnet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-description-physique-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/d7cbfa901778d34dc92e6b97b15abe2c4847368b91175af9449c69e95b49183b.webp",
+          "sha256": "d7cbfa901778d34dc92e6b97b15abe2c4847368b91175af9449c69e95b49183b",
+          "alt": "Elle se tourne vers le photographe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-description-physique-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-description-physique-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
