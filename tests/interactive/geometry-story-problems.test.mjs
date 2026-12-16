@@ -86,6 +86,17 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
       assert.deepEqual(rebuilt.geometryStory.parts.map(part => part.answer), type === PERIMETER_STORIES
         ? ['5 m', '12 m', '30 m'] : ['5 m', '6 m²', '45 m²'])
       assert.equal(source.build({ scale: 0, span: 3 }), undefined)
+      assert.deepEqual(source.controls.map(({ label }) => label),
+        ['Côté de la maison en m', 'Longueur du garage en m', 'Largeur du garage en m'])
+      const customHouse = source.build({ size: 13, length: 8, shared: 4 }).geometryStory
+      const gable = customHouse.plan.shapes[2].points
+      assert.equal(gable[1][0] - gable[0][0], 13)
+      assert(Math.abs(gable[0][1] - gable[2][1] - 6.24) < 1e-9)
+      assert.deepEqual(customHouse.parts.map(part => part.answer), type === PERIMETER_STORIES
+        ? ['13 m', '31,2 m', '68 m'] : ['13 m', '40,56 m²', '201 m²'])
+      const measures = customHouse.plan.dimensions ?? customHouse.plan.measurements
+      assert.equal(measures.find(({ text }) => text.startsWith('?')).corrected, '13 m')
+      assert.equal(source.build({ size: 13, length: 4, shared: 4 }), undefined)
 
       const rafaelId = geometryStoryOptions(type, 'combine').find(problem => problem.label === 'Le motif de la carte').id
       const [rafael] = geometryStoryItems(type, 1, createRng(56), 'combine', rafaelId)
