@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Header } from '@/components/generator/Header'
 import { FichesApiError, request } from '@/fiches/api'
-import { canManageResults } from './access'
+import { resultsAccess } from './access'
+import { browserResults } from './local'
 import { academicYear, emptyResults, isYear, type Results, type ResultsSnapshot } from './model'
 import { Charts } from './Charts'
 import { ProgressPanel } from './ProgressPanel'
@@ -21,7 +22,7 @@ const nextYear = (year: string) => {
   return start >= 1900 && start < 3000 ? (start + 1) + '–' + (start + 2) : academicYear()
 }
 
-function ResultsWorkspace() {
+function ResultsWorkspace({ local }: { local: boolean }) {
   const [snapshot, setSnapshot] = useState<ResultsSnapshot>()
   const [tab, setTab] = useState<Tab>('candidates')
   const [testId, setTestId] = useState('')
@@ -41,7 +42,8 @@ function ResultsWorkspace() {
     let alive = true
     setError('')
     setExpired(false)
-    void request(path, { signal: AbortSignal.timeout(15_000) }).then(value => {
+    const load = local ? browserResults() : request(path, { signal: AbortSignal.timeout(15_000) })
+    void load.then(value => {
       if (!alive) return
       setSnapshot(value as ResultsSnapshot)
     }).catch(error => {
@@ -50,7 +52,7 @@ function ResultsWorkspace() {
       setError(error instanceof Error ? error.message : 'Le dossier est indisponible.')
     })
     return () => { alive = false }
-  }, [reload])
+  }, [local, reload])
 
   async function commit(method: 'PUT' | 'DELETE', body: { data: Results } | { year: string; confirm: string }) {
     if (!snapshot || operation.current) return false
@@ -60,9 +62,11 @@ function ResultsWorkspace() {
     setError('')
     setResetError('')
     try {
-      const updated = await request(path, {
-        method, signal: AbortSignal.timeout(20_000), body: JSON.stringify({ revision: snapshot.revision, ...body }),
-      }) as ResultsSnapshot
+      const updated = local
+        ? await browserResults({ revision: snapshot.revision, data: 'data' in body ? body.data : emptyResults(body.year) })
+        : await request(path, {
+          method, signal: AbortSignal.timeout(20_000), body: JSON.stringify({ revision: snapshot.revision, ...body }),
+        }) as ResultsSnapshot
       setSnapshot(updated)
       if (method === 'DELETE') {
         setTestId('')
@@ -112,6 +116,7 @@ function ResultsWorkspace() {
       <div>
         <p className="results-year">Année scolaire {data.year}</p>
         <h1>Résultats TCF et TCM</h1>
+        {local && <p>Dossier enregistré dans ce navigateur.</p>}
         <p>{countLabel(data.candidates.length, 'candidat', 'candidats')} · {countLabel(new Set(data.candidates.map(item => item.className)).size, 'classe', 'classes')} · {countLabel(data.tests.length, 'test', 'tests')}</p>
       </div>
       <button type="button" className="topbar-text-btn results-reset" disabled={busy} onClick={() => {
@@ -164,13 +169,15 @@ function ResultsWorkspace() {
 }
 
 export function ResultsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: () => void; onLogout: () => void }) {
+  const access = resultsAccess()
   return <>
     <Header generator onCreate={onOpenGenerator} onLogout={onLogout}
       afterBrand={<a className="button small topbar-play" href="/generateur">Générateur</a>} />
-    {canManageResults() ? <ResultsWorkspace /> : <main className="access-main"><section className="access-card">
+    {access ? <ResultsWorkspace key={access} local={access === 'browser'} /> : <main className="access-main"><section className="access-card">
       <h1>Résultats TCF et TCM</h1>
-      <p>Connectez-vous avec votre compte enseignant ou administrateur.</p>
+      <p>Connectez-vous avec votre compte enseignant, administrateur ou Full.</p>
       <a className="button" href="/acces?reconnexion=login&amp;retour=resultats">Se connecter</a>
+      <a className="text-link" href="/acces?reconnexion=legacy&amp;retour=resultats">Utiliser le compte Full</a>
     </section></main>}
   </>
 }
