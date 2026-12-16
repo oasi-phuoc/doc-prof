@@ -439,13 +439,14 @@ try {
     assert.equal(topics.at(-1).label, 'Pythagore')
     assert(!topics.some(({ label }) => label === 'Heures et durées'))
     assert.equal(new Set(isometryFigures.map(({ id }) => id)).size, isometryFigures.length)
-    assert.equal(isometryFigures.length, 200)
+    assert.equal(isometryFigures.length, 300)
     assert.equal(new Set(isometryFigures.map(model => model.label)).size, isometryFigures.length)
     assert.equal(new Set(isometryFigures.map(model => JSON.stringify(model.paths))).size, isometryFigures.length)
     // Les numéros des planches suivent l'ordre du sélecteur de figures.
-    assert.deepEqual([100, 101, 121, 141, 161, 181, 200].map(n => isometryFigures[n - 1].label), [
+    assert.deepEqual([100, 101, 121, 141, 161, 181, 200, 201, 221, 241, 261, 281, 300].map(n => isometryFigures[n - 1].label), [
       'Tente de camping', 'Tête de lion', 'Camion de pompiers', 'Télévision à antennes',
       'Fraise', 'Couronne', 'Chapiteau de cirque',
+      'Tête de tigre', 'Tour Eiffel', 'Tournevis', 'Tulipe', 'Dé à jouer', 'Coffre au trésor',
     ])
     for (const { id, paths } of isometryFigures) {
       for (const { points, radius } of paths) {
