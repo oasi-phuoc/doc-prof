@@ -8,7 +8,7 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
   try {
     const { createRng } = await vite.ssrLoadModule('/src/math/rng.ts')
     const { AREA_STORIES, PERIMETER_STORIES, areaStoryIllustration, areaStoryMaterial, geometryStoryItems, geometryStoryNumberSource, geometryStoryObject, geometryStoryOptions, geometryStoryQuestionLimit,
-      geometryStoryVariants, reviseSavedGeometryStory } = await vite.ssrLoadModule('/src/math/geometry-story-problems.ts')
+      geometryStoryVariants, reviseSavedGeometryStory, combinedStoryKind } = await vite.ssrLoadModule('/src/math/geometry-story-problems.ts')
     const { geometryProblemSituations } = await vite.ssrLoadModule('/src/math/geometry-problem-situations.ts')
     const objects = new Set(await readdir(new URL('../../src/math/media/geometry-objects/', import.meta.url)))
     assert.equal(objects.size, 93)
@@ -16,6 +16,14 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
       appearance.objectArt ? [appearance.objectArt] : []))
     await Promise.all([...objectArt].map(name =>
       access(new URL(`../../src/math/media/perimeter-materials/view-${name}.webp`, import.meta.url))))
+    const details = new Set(['pizza-basilic', 'pizza-olives'])
+    for (const [index, [title, , , , , appearance]] of geometryProblemSituations.entries()) {
+      if (['house', 'track', 'pizzas'].includes(combinedStoryKind(index))) continue
+      assert(appearance.detail, title)
+      details.add(appearance.detail)
+    }
+    await Promise.all([...details].map(name => access(new URL(
+      name.startsWith('/') ? `../../public${name}` : `../../src/math/media/geometry-details/${name}.webp`, import.meta.url))))
 
     for (const [type, total] of [[PERIMETER_STORIES, 1000], [AREA_STORIES, 900]]) {
       const variants = Object.keys(geometryStoryVariants(type)).filter(variant => variant !== 'mixte')
@@ -97,6 +105,36 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
       const measures = customHouse.plan.dimensions ?? customHouse.plan.measurements
       assert.equal(measures.find(({ text }) => text.startsWith('?')).corrected, '13 m')
       assert.equal(source.build({ size: 13, length: 4, shared: 4 }), undefined)
+
+      const combined = geometryStoryItems(type, 100, createRng(17), 'combine')
+      for (const item of combined) {
+        const edited = geometryStoryNumberSource(item)
+        assert(edited.controls.every(({ key }) => key !== 'scale' && key !== 'span'))
+        assert.deepEqual(edited.build(edited.values).geometryStory, item.geometryStory)
+        const changed = edited.build({ ...edited.values, length: edited.values.length + 3 })
+        assert.notDeepEqual(changed.geometryStory.plan, item.geometryStory.plan)
+        assert.notEqual(changed.answer, item.answer)
+        assert.notEqual(changed.geometryStory.a2, item.geometryStory.a2)
+        const reopened = geometryStoryNumberSource(changed)
+        assert.deepEqual(reopened.build(reopened.values).geometryStory, changed.geometryStory)
+        assert.equal(edited.build({ ...edited.values, length: 0 }), undefined)
+      }
+      const rebuild = (kind, values) => geometryStoryNumberSource(combined.find(item =>
+        combinedStoryKind(item.geometryStory.source.index) === kind)).build(values)
+      const area = type === AREA_STORIES
+      assert.equal(rebuild('hole', { length: 20, size: 8, shared: 4 }), undefined)
+      assert.equal(rebuild('notch', { length: 20, size: 8, shared: 4, cutDepth: 8 }), undefined)
+      assert.equal(rebuild('pizzas', { length: 18, size: 18 }), undefined)
+      for (const [kind, values, expected] of [
+        ['triangle', { length: 20, size: 6, shared: 5 }, area ? 135 : 58],
+        ['half', { length: 20, size: 5 }, area ? 109.8125 : 52.85],
+        ['hole', { length: 20, size: 8, shared: 3 }, area ? 131.74 : 74.84],
+        ['notch', { length: 20, size: 8, shared: 4, cutDepth: 3 }, area ? 148 : 62],
+        ['track', { length: 20, size: 10 }, area ? 278.5 : 142.8],
+      ]) {
+        const result = rebuild(kind, values)
+        assert.equal(parseFloat(result.geometryStory.parts[2].answer.replace(',', '.')), expected, kind)
+      }
 
       const rafaelId = geometryStoryOptions(type, 'combine').find(problem => problem.label === 'Le motif de la carte').id
       const [rafael] = geometryStoryItems(type, 1, createRng(56), 'combine', rafaelId)
