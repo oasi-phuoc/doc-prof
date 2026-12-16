@@ -13774,6 +13774,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f2-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Acheter des enveloppes\nUne cliente cherche une enveloppe pour une grande feuille.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Formulez votre demande avec « Je voudrais… » et choisissez la taille adaptée.",
+      "answers": [
+        "La cliente montre sa feuille au vendeur. Il lui propose deux tailles d’enveloppes. Elle choisit le paquet d’enveloppes les plus grandes.",
+        "— Bonjour, je voudrais des enveloppes pour cette grande feuille, s’il vous plaît.\n— Vous pouvez choisir ce grand modèle, ou bien le petit.\n— Je prends les grandes, merci."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 45,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/20d8337dd2b902137683655dab02b4b2cf66c27c9c6ffa6c564b58d9d86f46f4.webp",
+          "sha256": "20d8337dd2b902137683655dab02b4b2cf66c27c9c6ffa6c564b58d9d86f46f4",
+          "alt": "Elle arrive au comptoir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f9a502cb94ea2df54ce9e2802f1428deeb157ec118b6212bf21163224351e118.webp",
+          "sha256": "f9a502cb94ea2df54ce9e2802f1428deeb157ec118b6212bf21163224351e118",
+          "alt": "Elle montre sa grande feuille.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/85fa105a2122012a5e98bf454d7a348d93f0e988810c80606b648c801f6c3dd8.webp",
+          "sha256": "85fa105a2122012a5e98bf454d7a348d93f0e988810c80606b648c801f6c3dd8",
+          "alt": "Le vendeur lui propose deux tailles d’enveloppes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/45faefc8be7651fce8f083f87397f7949a53284d6cc2cb6d8b2c55a6da3ae907.webp",
+          "sha256": "45faefc8be7651fce8f083f87397f7949a53284d6cc2cb6d8b2c55a6da3ae907",
+          "alt": "Elle choisit le paquet le plus grand.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f2-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Vérifier les règles de photo\nUn visiteur se demande s’il peut photographier un objet au musée.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez si vous pouvez prendre des photos et précisez dans quel espace.",
+      "answers": [
+        "Il sort son appareil et s’adresse à l’agente. Elle lui montre l’espace où les photos sont autorisées. Il prend une photo dans cet espace.",
+        "— Est-ce que je peux prendre une photo ici ?\n— Vous pouvez photographier dans cet espace, près de cette sculpture.\n— Merci, je vais prendre ma photo là-bas."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 46,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8a8ab0523b8688a6acddcb2aff4ef73f808a46c71d7e87126e9aba19a4f4fe18.webp",
+          "sha256": "8a8ab0523b8688a6acddcb2aff4ef73f808a46c71d7e87126e9aba19a4f4fe18",
+          "alt": "Il sort son appareil photo.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b9c73d890dbc4bb07caec947636f6a2a03e7d7e05dca1bf1d34666aa2feeae82.webp",
+          "sha256": "b9c73d890dbc4bb07caec947636f6a2a03e7d7e05dca1bf1d34666aa2feeae82",
+          "alt": "Il demande la permission à l’agente du musée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/23a04cbda91a0f7eb65b74d5de89e459f48188f96f9a92a49c30cae1ca5a726b.webp",
+          "sha256": "23a04cbda91a0f7eb65b74d5de89e459f48188f96f9a92a49c30cae1ca5a726b",
+          "alt": "Elle indique l’espace où les photos sont autorisées.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/4c966194ad1460a4c40b794d7332a74d3b0dc05d09e448d140bc8b04ebd48005.webp",
+          "sha256": "4c966194ad1460a4c40b794d7332a74d3b0dc05d09e448d140bc8b04ebd48005",
+          "alt": "Il photographie la sculpture dans l’espace indiqué.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
