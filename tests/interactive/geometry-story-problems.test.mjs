@@ -7,8 +7,11 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
   const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { createRng } = await vite.ssrLoadModule('/src/math/rng.ts')
-    const { AREA_STORIES, PERIMETER_STORIES, areaStoryIllustration, areaStoryMaterial, geometryStoryItems, geometryStoryNumberSource, geometryStoryOptions, geometryStoryQuestionLimit,
+    const { AREA_STORIES, PERIMETER_STORIES, areaStoryIllustration, areaStoryMaterial, geometryStoryItems, geometryStoryNumberSource, geometryStoryObject, geometryStoryOptions, geometryStoryQuestionLimit,
       geometryStoryVariants, reviseSavedGeometryStory } = await vite.ssrLoadModule('/src/math/geometry-story-problems.ts')
+    const { geometryProblemSituations } = await vite.ssrLoadModule('/src/math/geometry-problem-situations.ts')
+    const objects = new Set(await readdir(new URL('../../src/math/media/geometry-objects/', import.meta.url)))
+    assert.equal(objects.size, 93)
 
     for (const [type, total] of [[PERIMETER_STORIES, 1000], [AREA_STORIES, 900]]) {
       const variants = Object.keys(geometryStoryVariants(type)).filter(variant => variant !== 'mixte')
@@ -21,6 +24,18 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
       const images = new Set(all.map(({ geometryStory }) => geometryStory.illustration))
       assert.equal(images.size, 100)
       await Promise.all([...images].map(image => access(new URL(`../../public${image}`, import.meta.url))))
+      const usedObjects = new Set()
+      for (const { geometryStory: { source } } of all) {
+        const object = geometryStoryObject(source.index, source.variant)
+        if (object) {
+          usedObjects.add(`${object}.webp`)
+        } else {
+          const material = areaStoryMaterial(source.index, source.variant)
+          assert(['pizza', 'piscine', 'toit'].includes(material)
+            || (!material && geometryProblemSituations[source.index][5].surfaces[0] === 'pool'))
+        }
+      }
+      assert.deepEqual(usedObjects, objects)
       if (type === AREA_STORIES) {
         const materials = await readdir(new URL('../../src/math/media/area-materials/', import.meta.url))
         for (const { geometryStory: story } of all) {

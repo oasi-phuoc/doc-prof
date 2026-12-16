@@ -33,7 +33,6 @@
   print-color-adjust: exact;
 }
 .geometry-story-perimeter img { height: auto; }
-.geometry-story-plan .geometry-story-surface { display: none; }
 .geometry-story-measure {
   position: absolute;
   transform: translate(-50%, -50%);

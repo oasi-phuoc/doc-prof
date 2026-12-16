@@ -101,7 +101,7 @@ const measured = (facts: Fact[], value: number, expression: string, missing?: nu
   facts, value, expression, inverse: missing !== undefined && inverse ? { index: missing, expression: inverse } : undefined,
 })
 
-export function areaStoryIllustration(index: number) {
+export function areaStoryIllustration(index: number): string {
   if (index >= geometryProblemAreaSceneCount && geometryProblemSituations[index]?.[4]) return perimeterStoryIllustration(index)!
   return `/lib/images/maths/aires/problemes-actions/scene-${String(index + 1).padStart(2, '0')}.webp`
 }
@@ -111,6 +111,14 @@ export function areaStoryMaterial(index: number, variant?: StoryVariant) {
   if (situation?.[4] === 'jardin-de-la-maison' && variant === 'combine') return 'toit'
   const appearance = situation?.[5]
   return appearance && 'areaSurface' in appearance ? appearance.areaSurface : undefined
+}
+
+export function geometryStoryObject(index: number, variant?: StoryVariant) {
+  const situation = geometryProblemSituations[index]
+  const material = areaStoryMaterial(index, variant)
+  if (!situation || material === 'pizza' || material === 'piscine' || material === 'toit' ||
+      (!material && situation[5].surfaces[0] === 'pool')) return
+  return `object-${String(index + 1).padStart(2, '0')}`
 }
 
 function areaDimension(unit: Unit, value: number | undefined, along: [Point, Point], options?: Omit<Dimension, 'along' | 'text'>): Dimension {
@@ -570,7 +578,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
   }
 }
 
-export function perimeterStoryIllustration(index: number) {
+export function perimeterStoryIllustration(index: number): string | undefined {
   const scene = geometryProblemSituations[index]?.[4]
   return scene ? `/lib/images/maths/perimetres/scenes/${scene}.webp`
     : scene === '' ? areaStoryIllustration(index) : undefined

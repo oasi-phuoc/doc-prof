@@ -1,7 +1,7 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import {
-  AREA_STORIES, areaStoryIllustration, areaStoryMaterial, perimeterStoryIllustration,
+  AREA_STORIES, areaStoryIllustration, areaStoryMaterial, geometryStoryObject, perimeterStoryIllustration,
   type GeometryStoryProblem, type StoryShape, type StorySketch,
 } from '@/math/geometry-story-problems'
 import { geometryProblemSituations } from '@/math/geometry-problem-situations'
@@ -10,17 +10,26 @@ import './geometry-story-plan.css'
 
 const colors = ['#b7dce5', '#f5ccab', '#d3def3']
 const surfaceUrls = import.meta.glob<string>('../../math/media/perimeter-materials/*.webp', { eager: true, import: 'default', query: '?url' })
-const areaSurfaceUrls = import.meta.glob<string>('../../math/media/area-materials/*.webp', { eager: true, import: 'default', query: '?url' })
+const contextualUrls = import.meta.glob<string>('../../math/media/area-materials/*.webp', { eager: true, import: 'default', query: '?url' })
+const objectUrls = import.meta.glob<string>('../../math/media/geometry-objects/*.webp', { eager: true, import: 'default', query: '?url' })
 const illustratedSurfaces: Readonly<Record<string, string>> = {
   pool: 'view-pool', roof: 'view-roof', pizza: 'view-pizza', garden: 'view-garden',
   rug: 'view-rug', 'craft-paper': 'view-craft-paper', table: 'view-table', paving: 'view-courtyard',
   dough: 'view-pastry', linen: 'view-linen', gravel: 'view-path', asphalt: 'view-parking',
 }
-type Surface = { image: HTMLImageElement; name: string }
-const objectViews: Readonly<Record<string, string>> = { piscine: 'pool', pizza: 'pizza', toit: 'roof', bitume: 'asphalt' }
-const illustratedRims: Readonly<Record<string, readonly [string, string]>> = {
-  pizza: ['#b76a2e', '#e7ac5a'], pool: ['#ba9c76', '#ead8b8'],
-  argile: ['#9a4934', '#dc966c'], miroir: ['#8c735d', '#e4d5bd'],
+const materialViews: Readonly<Record<string, string>> = { piscine: 'pool', toit: 'roof' }
+const surfaceEdges: Record<string, readonly [string, number][]> = {
+  pizza: [['#bb6b36', 17], ['#f1b457', 13], ['#cf8440', 5]],
+  pool: [['#70b8cd', 17], ['#f0f7f4', 12], ['#c8b89c', 6]],
+  roof: [['#b76c4f', 12], ['#5e3827', 6]],
+  argile: [['#9a4934', 14], ['#dc966c', 9]],
+  miroir: [['#8c735d', 14], ['#e4d5bd', 9]],
+}
+
+function surfaceUrl(name: string, illustrated = false) {
+  const url = (file: string) => surfaceUrls[`../../math/media/perimeter-materials/${file}.webp`]
+  const view = url(illustratedSurfaces[name] ?? name)
+  return illustrated ? view : url(name) ?? view
 }
 
 function shapeBounds(shape: StoryShape) {
@@ -30,8 +39,65 @@ function shapeBounds(shape: StoryShape) {
   ]
 }
 
+type Point = readonly [number, number]
+type ObjectBox = { x: number; y: number; width: number; height: number }
+type PlanRegion = { path: Path2D; bounds: [Point, Point]; hole?: boolean }
+type PlanLabel = { x: number; y: number; halfWidth: number; halfHeight: number }
+const objectScale = .94
+
+function placeLabel(positions: readonly Point[], halfWidth: number, halfHeight: number,
+  width: number, height: number, occupied: PlanLabel[]) {
+  const candidates = positions.map(([x, y]) => ({
+    x: Math.max(halfWidth + 2, Math.min(width - halfWidth - 2, x)),
+    y: Math.max(halfHeight + 2, Math.min(height - halfHeight - 2, y)),
+    halfWidth, halfHeight,
+  }))
+  const position = candidates.find(candidate => occupied.every(other =>
+    Math.abs(other.x - candidate.x) >= other.halfWidth + candidate.halfWidth + 3 ||
+    Math.abs(other.y - candidate.y) >= other.halfHeight + candidate.halfHeight + 3
+  )) ?? candidates[0]!
+  occupied.push(position)
+  return position
+}
+
+function fitStoryObject(ctx: CanvasRenderingContext2D, regions: PlanRegion[], image: HTMLImageElement) {
+  const aspect = image.naturalWidth / image.naturalHeight
+  const cuts = regions.filter(region => region.hole)
+  const offsets = [-.49, 0, .49]
+  let best: { box: ObjectBox; region: PlanRegion } | undefined
+  ctx.save()
+  ctx.resetTransform()
+  for (const region of regions) {
+    if (region.hole) continue
+    const [[left, top], [right, bottom]] = region.bounds
+    const width = right - left, height = bottom - top
+    const limit = Math.min(width, height * aspect)
+    if (best && limit <= best.box.width) continue
+    const inRegion = (x: number, y: number) =>
+      ctx.isPointInPath(region.path, x, y) && !cuts.some(hole => ctx.isPointInPath(hole.path, x, y))
+    // Search outwards from the centre. Narrow triangles, notches and holes can need an off-centre object.
+    for (const col of [.5, .35, .65, .2, .8, .08, .92]) {
+      for (const row of [.5, .35, .65, .2, .8, .08, .92]) {
+        const x = left + width * col, y = top + height * row
+        if (!inRegion(x, y)) continue
+        let low = best?.box.width ?? 0
+        let high = limit
+        for (let step = 0; step < 7; step++) {
+          const w = (low + high) / 2, h = w / aspect
+          if (offsets.every(dx => offsets.every(dy => inRegion(x + dx * w, y + dy * h)))) low = w
+          else high = w
+        }
+        if (low <= (best?.box.width ?? 0)) continue
+        best = { region, box: { x, y, width: low, height: low / aspect } }
+      }
+    }
+  }
+  ctx.restore()
+  return best
+}
+
 function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: StorySketch, ink: string, perimeter: boolean,
-  primary?: Surface, secondary?: Surface) {
+  primary: HTMLImageElement, secondary?: HTMLImageElement, object?: HTMLImageElement, viewName?: string, materialName?: string) {
   if (typeof document === 'undefined' || !shapes.length) return
   const points = shapes.flatMap(shapeBounds)
   points.push(...(labels ?? []).map(({ at }) => at))
@@ -53,93 +119,85 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     width / 2 + scale * (x - (left + right) / 2), height / 2 + scale * (y - (top + bottom) / 2),
   ] as const
 
-  function path(context: CanvasRenderingContext2D, shape: StoryShape) {
+  function shapePath(shape: StoryShape) {
+    const path = new Path2D()
     if ('points' in shape) {
       const [first, ...rest] = shape.points.map(project)
-      context.moveTo(...first!)
-      rest.forEach(point => context.lineTo(...point))
+      path.moveTo(...first!)
+      rest.forEach(point => path.lineTo(...point))
     } else {
-      context.arc(...project(shape.center), shape.radius * scale, shape.half ? Math.PI : 0, 2 * Math.PI)
+      path.arc(...project(shape.center), shape.radius * scale, shape.half ? Math.PI : 0, 2 * Math.PI)
     }
-    context.closePath()
+    path.closePath()
+    return path
   }
 
-  const illustrated = Boolean(primary || secondary)
-  const contour = perimeter || illustrated ? document.createElement('canvas') : undefined
-  if (contour) {
-    contour.width = canvas.width
-    contour.height = canvas.height
-  }
-  const edge = contour?.getContext('2d')
+  const regions: PlanRegion[] = shapes.map(shape => {
+    const points = shapeBounds(shape).map(project)
+    const xs = points.map(([x]) => x), ys = points.map(([, y]) => y)
+    return { path: shapePath(shape), hole: shape.hole, bounds: [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]] }
+  })
+  const placement = object && fitStoryObject(ctx, regions, object)
+  const contour = document.createElement('canvas')
+  contour.width = canvas.width
+  contour.height = canvas.height
+  const edge = contour.getContext('2d')
   edge?.scale(3, 3)
   const sharedSurface = Boolean(seams?.length && !secondary)
-  shapes.forEach((shape, index) => {
-    ctx.beginPath()
-    path(ctx, shape)
-    if (shape.hole) {
+  regions.forEach((region, index) => {
+    const { path, hole } = region
+    if (hole) {
       ctx.save()
       ctx.globalCompositeOperation = 'destination-out'
-      ctx.fill()
+      ctx.fill(path)
       ctx.restore()
     } else {
       const surface = index === 0 ? primary : secondary ?? primary
       ctx.fillStyle = colors[index % colors.length]!
-      ctx.fill()
-      if (surface) {
-        ctx.save()
-        ctx.clip()
-        const bounds = shapeBounds(shape).map(project)
-        const [x0, y0] = sharedSurface ? project([left, top])
-          : [Math.min(...bounds.map(([x]) => x)), Math.min(...bounds.map(([, y]) => y))] as const
-        const [x1, y1] = sharedSurface ? project([right, bottom])
-          : [Math.max(...bounds.map(([x]) => x)), Math.max(...bounds.map(([, y]) => y))] as const
-        const w = x1 - x0, h = y1 - y0
-        const { image, name } = surface
-        const rectangle = 'points' in shape && bounds.length === 4 &&
-          bounds.every(([x, y]) => (x === x0 || x === x1) && (y === y0 || y === y1))
-        if (Object.hasOwn(illustratedSurfaces, name)) {
-          // On garde la texture des marches même quand la margelle suit une courbe ou un côté oblique.
-          const inset = name === 'pool' && (sharedSurface || !rectangle) ? Math.round(image.naturalWidth * .055) : 0
-          ctx.drawImage(image, inset, inset, image.naturalWidth - 2 * inset, image.naturalHeight - 2 * inset, x0, y0, w, h)
-        } else {
-          const zoom = Math.max(w / image.naturalWidth, h / image.naturalHeight)
-          const width = image.naturalWidth * zoom, height = image.naturalHeight * zoom
-          ctx.drawImage(image, (x0 + x1 - width) / 2, (y0 + y1 - height) / 2, width, height)
-        }
-        const rim = name === 'pool' && rectangle ? undefined : illustratedRims[name]
-        if (rim && !sharedSurface) {
-          ctx.lineJoin = 'round'
-          ctx.strokeStyle = rim[0]
-          ctx.lineWidth = Math.min(perimeter ? 24 : 14, Math.min(w, h) * .17)
-          ctx.stroke()
-          ctx.strokeStyle = rim[1]
-          ctx.lineWidth *= .68
-          ctx.stroke()
-        }
-        if (!perimeter && index % 2 === 1 && !secondary) {
-          ctx.fillStyle = '#ffffff30'
-          ctx.fill()
-        }
-        if (!sharedSurface) {
-          ctx.strokeStyle = '#36271030'
-          ctx.lineWidth = perimeter ? 9 : 5
-          ctx.stroke()
-        }
-        ctx.restore()
+      ctx.fill(path)
+      ctx.save()
+      ctx.clip(path)
+      const [[x0, y0], [x1, y1]] = sharedSurface ? [project([left, top]), project([right, bottom])] : region.bounds
+      const w = x1 - x0, h = y1 - y0
+      const shape = shapes[index]!
+      const rectangle = !sharedSurface && 'points' in shape && shape.points.length === 4 &&
+        shape.points.map(project).every(([x, y]) => (x === x0 || x === x1) && (y === y0 || y === y1))
+      if (viewName) {
+        const inset = viewName === 'pool' && !rectangle ? Math.round(surface.naturalWidth * .055) : 0
+        ctx.drawImage(surface, inset, inset, surface.naturalWidth - 2 * inset, surface.naturalHeight - 2 * inset, x0, y0, w, h)
+      } else {
+        const zoom = Math.max(w / surface.naturalWidth, h / surface.naturalHeight)
+        const surfaceWidth = surface.naturalWidth * zoom, surfaceHeight = surface.naturalHeight * zoom
+        ctx.drawImage(surface, (x0 + x1 - surfaceWidth) / 2, (y0 + y1 - surfaceHeight) / 2, surfaceWidth, surfaceHeight)
       }
+      if (object || (!perimeter && index % 2)) {
+        ctx.fillStyle = object ? (index % 2 ? '#ffffff95' : '#ffffff68') : '#ffffff30'
+        ctx.fill(path)
+      }
+      if (!sharedSurface) {
+        const rim = viewName === 'pool' && rectangle ? [] : surfaceEdges[viewName ?? materialName ?? '']
+        for (const [color, lineWidth] of rim ?? [['#36271038', 9] as const]) {
+          ctx.strokeStyle = color
+          ctx.lineWidth = Math.min(lineWidth, Math.min(w, h) * .18)
+          ctx.stroke(path)
+        }
+      }
+      if (object && placement?.region === region) {
+        const { x, y, width, height } = placement.box
+        ctx.drawImage(object, x - width * objectScale / 2, y - height * objectScale / 2, width * objectScale, height * objectScale)
+      }
+      ctx.restore()
     }
     const outline = edge ?? ctx
     outline.lineJoin = 'round'
     if (edge) {
-      outline.beginPath()
-      path(outline, shape)
       outline.strokeStyle = '#fff'
       outline.lineWidth = perimeter ? 6 : 3.8
-      outline.stroke()
+      outline.stroke(path)
     }
     outline.strokeStyle = ink
     outline.lineWidth = perimeter ? 3.8 : 2.3
-    outline.stroke()
+    outline.stroke(path)
   })
   function line(context: CanvasRenderingContext2D, a: readonly [number, number], b: readonly [number, number]) {
     context.beginPath()
@@ -147,7 +205,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     context.lineTo(...project(b))
     context.stroke()
   }
-  if (edge && contour) {
+  if (edge) {
     // Remove the solid stroke at joins so only the outside contour and any holes stay highlighted.
     edge.globalCompositeOperation = 'destination-out'
     edge.strokeStyle = '#000'
@@ -174,21 +232,27 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
   ctx.font = `650 ${perimeter ? 18 : 13}px system-ui, sans-serif`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
+  const occupied: PlanLabel[] = regions.filter(region => region.hole).map(({ bounds: [[left, top], [right, bottom]] }) => ({
+    x: (left + right) / 2, y: (top + bottom) / 2, halfWidth: (right - left) / 2, halfHeight: (bottom - top) / 2,
+  }))
+  if (placement) {
+    const { x, y, width, height } = placement.box
+    occupied.push({ x, y, halfWidth: width * objectScale / 2, halfHeight: height * objectScale / 2 })
+  }
   labels?.forEach(({ at, text }) => {
     const [x, y] = project(at)
-    if (perimeter || illustrated) {
-      const labelWidth = ctx.measureText(text).width + 12
-      ctx.fillStyle = '#202b35'
-      ctx.beginPath()
-      const labelHeight = perimeter ? 24 : 17
-      ctx.roundRect(x - labelWidth / 2, y - labelHeight / 2, labelWidth, labelHeight, labelHeight / 2)
-      ctx.fill()
-      ctx.strokeStyle = '#fff'
-      ctx.lineWidth = 1.25
-      ctx.stroke()
-    }
-    ctx.fillStyle = perimeter || illustrated ? '#fff' : '#162c37'
+    const labelWidth = ctx.measureText(text).width + 12
+    const labelHeight = perimeter ? 24 : 17
+    ctx.fillStyle = '#202b35'
+    ctx.beginPath()
+    ctx.roundRect(x - labelWidth / 2, y - labelHeight / 2, labelWidth, labelHeight, labelHeight / 2)
+    ctx.fill()
+    ctx.strokeStyle = '#fff'
+    ctx.lineWidth = 1.25
+    ctx.stroke()
+    ctx.fillStyle = '#fff'
     ctx.fillText(text, x, y)
+    occupied.push({ x, y, halfWidth: labelWidth / 2, halfHeight: labelHeight / 2 })
   })
   if (dimensions?.length) ctx.font = '650 15px system-ui, sans-serif'
   dimensions?.forEach(({ along: [a, b], text, offset, at = .5, guide }) => {
@@ -204,7 +268,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
       ctx.save()
       ctx.setLineDash([])
       ctx.strokeStyle = '#fff'
-      ctx.lineWidth = 2.7
+      ctx.lineWidth = placement ? 1.9 : 2.7
       ctx.stroke()
       ctx.restore()
       ctx.strokeStyle = '#46677b'
@@ -214,7 +278,26 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     }
     const boxWidth = ctx.measureText(text).width + 10
     const distance = offset ?? (Math.abs(nx) * (boxWidth / 2 + 3) + Math.abs(ny) * 14)
-    const x = x1 + at * dx + nx * distance, y = y1 + at * dy + ny * distance
+    const positions: Point[] = [[x1 + at * dx + nx * distance, y1 + at * dy + ny * distance]]
+    if (placement) {
+      for (const shift of [0, .25, -.25, .5, -.5]) {
+        for (const gap of [14, 28, -14, -28]) {
+          const along = Math.max(0, Math.min(1, at + shift))
+          const normal = distance + Math.sign(distance || 1) * gap
+          positions.push([x1 + along * dx + nx * normal, y1 + along * dy + ny * normal])
+        }
+      }
+    }
+    const { x, y } = placeLabel(positions, boxWidth / 2, 10, width, height, occupied)
+    if (placement && Math.hypot(x - positions[0]![0], y - positions[0]![1]) > 5) {
+      const along = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (length * length)))
+      ctx.beginPath()
+      ctx.moveTo(x1 + along * dx, y1 + along * dy)
+      ctx.lineTo(x, y)
+      ctx.strokeStyle = '#536173'
+      ctx.lineWidth = .8
+      ctx.stroke()
+    }
     ctx.fillStyle = '#fffdf5'
     ctx.beginPath()
     ctx.roundRect(x - boxWidth / 2, y - 10, boxWidth, 20, 4)
@@ -227,10 +310,6 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     ctx.lineWidth = 1.15
     ctx.strokeStyle = '#46677b'
   })
-  const occupied = (labels ?? []).map(({ at, text }) => {
-    const [x, y] = project(at)
-    return { x, y, halfWidth: ctx.measureText(text).width / 2 + 6, halfHeight: 12 }
-  })
   ctx.font = '750 20px system-ui, sans-serif'
   const tags = measurements?.map(({ from, to, text, corrected, guide }) => {
     const [x1, y1] = project(from), [x2, y2] = project(to)
@@ -241,40 +320,63 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     const direction = inward ? -1 : 1
     const halfWidth = Math.max(ctx.measureText(text).width, ctx.measureText(corrected ?? '').width) / 2 + 6
     const halfHeight = 13
-    const offsets = [[23, 0], [29, 15], [29, -15], [43, 0], [43, 26], [43, -26], [-23, 0]] as const
-    const candidates = offsets.map(([offset, along]) => ({
-      x: Math.max(halfWidth + 2, Math.min(width - halfWidth - 2, x + nx * direction * offset + dx / length * along)),
-      y: Math.max(halfHeight + 2, Math.min(height - halfHeight - 2, y + ny * direction * offset + dy / length * along)),
-      halfWidth, halfHeight,
-    }))
-    const position = candidates.find((candidate) => occupied.every((other) =>
-      Math.abs(other.x - candidate.x) >= other.halfWidth + candidate.halfWidth + 4 ||
-      Math.abs(other.y - candidate.y) >= other.halfHeight + candidate.halfHeight + 4)) ?? candidates[0]!
-    occupied.push(position)
+    const offsets = [[23, 0], [29, 15], [29, -15], [43, 0], [43, 26], [43, -26], [-23, 0], [59, 0], [-48, 0]] as const
+    const candidates: Point[] = offsets.map(([offset, along]) => [
+      x + nx * direction * offset + dx / length * along,
+      y + ny * direction * offset + dy / length * along,
+    ])
+    const position = placeLabel(candidates, halfWidth, halfHeight, width, height, occupied)
     return { text, corrected, x: 100 * position.x / width, y: 100 * position.y / height }
   }) ?? []
   return { src: canvas.toDataURL('image/png'), tags }
 }
 
+const imageCache = new Map<string, Promise<HTMLImageElement>>()
+
+function loadPlanImage(src: string): Promise<HTMLImageElement> {
+  const cached = imageCache.get(src)
+  if (cached) return cached
+  const image = new Image()
+  image.src = src
+  const promise = image.decode().then(() => image, (error: unknown) => {
+    imageCache.delete(src)
+    throw error
+  })
+  imageCache.set(src, promise)
+  return promise
+}
+
 export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem; mode: PreviewMode }) {
-  const area = story.source.type === AREA_STORIES
+  const { type, index, variant } = story.source
+  const area = type === AREA_STORIES
+  const materialName = areaStoryMaterial(index, variant)
+  const objectName = geometryStoryObject(index, variant)
+  const [firstSurface, secondSurface] = geometryProblemSituations[index]?.[5].surfaces ?? []
+  const viewName = objectName ? undefined : materialViews[materialName ?? ''] ?? materialName ?? firstSurface
+  const materialSrc = viewName ? surfaceUrl(viewName, true)
+    : contextualUrls[`../../math/media/area-materials/${materialName}.webp`] ?? (firstSurface && surfaceUrl(firstSurface))
+  const objectSrc = objectName && objectUrls[`../../math/media/geometry-objects/${objectName}.webp`]
+  const secondarySrc = (!area || !materialName) && objectName && story.plan.shapes.length > 1 && secondSurface
+    ? surfaceUrl(secondSurface) : undefined
+  const missing = !materialSrc || Boolean(objectName && !objectSrc)
+  const key = [materialSrc, objectSrc, secondarySrc].join('\n')
   const figure = useRef<HTMLElement>(null)
   const [stroke, setStroke] = useState('#6938cc')
-  const [loadedSurfaces, setLoadedSurfaces] = useState<Record<string, HTMLImageElement | null>>({})
-  const situation = geometryProblemSituations[story.source.index]
-  const areaMaterial = areaStoryMaterial(story.source.index, story.source.variant)
-  const objectView = areaMaterial ? objectViews[areaMaterial] : undefined
-  const areaUrl = areaMaterial && (area || situation?.[4] === '' || areaMaterial === 'lavande') && !objectView
-    ? areaSurfaceUrls[`../../math/media/area-materials/${areaMaterial}.webp`] : undefined
-  const surfaceNames = objectView ? [objectView] : situation?.[5].surfaces ?? []
-  const sources = areaUrl && areaMaterial ? [{ name: areaMaterial, src: areaUrl }] : surfaceNames.slice(0, story.plan.shapes.length).flatMap(name => {
-    const src = surfaceUrls[`../../math/media/perimeter-materials/${illustratedSurfaces[name] ?? name}.webp`]
-    return src ? [{ name, src }] : []
-  })
-  const [primary, secondary] = sources
-  const primaryImage = primary ? loadedSurfaces[primary.src] : undefined
-  const secondaryImage = secondary ? loadedSurfaces[secondary.src] : undefined
-  const pending = sources.some(({ src }) => !Object.hasOwn(loadedSurfaces, src))
+  const [loaded, setLoaded] = useState<{ key: string; images?: [HTMLImageElement, HTMLImageElement | undefined, HTMLImageElement | undefined] }>()
+  const images = loaded?.key === key ? loaded.images : undefined
+  useEffect(() => {
+    if (missing || !materialSrc) return
+    let active = true
+    void Promise.all([
+      loadPlanImage(materialSrc),
+      secondarySrc ? loadPlanImage(secondarySrc) : undefined,
+      objectSrc ? loadPlanImage(objectSrc) : undefined,
+    ]).then(
+      images => { if (active) setLoaded({ key, images }) },
+      () => { if (active) setLoaded({ key }) },
+    )
+    return () => { active = false }
+  }, [key, materialSrc, missing, objectSrc, secondarySrc])
   useLayoutEffect(() => {
     if (figure.current) {
       const styles = getComputedStyle(figure.current)
@@ -282,20 +384,15 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
       setStroke(color || (area ? '#252832' : '#6938cc'))
     }
   })
-  const primaryName = primary?.name, secondaryName = secondary?.name
-  const view = useMemo(() => pending ? undefined : paintPlan(story.plan, stroke, !area,
-    primaryName && primaryImage ? { name: primaryName, image: primaryImage } : undefined,
-    secondaryName && secondaryImage ? { name: secondaryName, image: secondaryImage } : undefined),
-  [story.plan, stroke, area, pending, primaryName, primaryImage, secondaryName, secondaryImage])
-  const illustration = area ? areaStoryIllustration(story.source.index) : perimeterStoryIllustration(story.source.index) ?? story.illustration
+  const view = useMemo(() => images && paintPlan(story.plan, stroke, !area, ...images, viewName, materialName),
+    [story.plan, stroke, area, images, viewName, materialName])
+  const illustration = (area ? areaStoryIllustration(index) : perimeterStoryIllustration(index)) ?? story.illustration
+  const status = view ? 'ready' : missing || loaded?.key === key ? 'failed' : 'pending'
   return <figure className="geometry-story-plan" data-perimeter-scene={!area || undefined} ref={figure}
-    data-diagram-source={pending ? 'pending' : 'ready'}>
-    <WorksheetImage className="geometry-story-scene worksheet-diagram-png" src={illustration} alt="" editable={false} applyOverrides={false} />
-    {sources.map(({ src }) => (
-      <img key={src} className="geometry-story-surface" hidden alt="" src={src}
-        onLoad={({ currentTarget }) => setLoadedSurfaces(previous => ({ ...previous, [src]: currentTarget }))}
-        onError={() => setLoadedSurfaces(previous => ({ ...previous, [src]: null }))} />
-    ))}
+    data-diagram-source={status}>
+    <WorksheetImage className="geometry-story-scene worksheet-diagram-png"
+      src={illustration} alt="" editable={false} applyOverrides={false} />
+    {status === 'failed' && <figcaption>Figure cotée indisponible.</figcaption>}
     {view && (!area ? (
       <div className="geometry-story-perimeter">
         <img className="worksheet-diagram-png" src={view.src} alt={`Contour à mesurer pour ${story.title.toLocaleLowerCase('fr')}`} />
