@@ -11766,6 +11766,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une répétition chaque mercredi\nTrois musiciens amateurs préparent leur répétition.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quel jour ils se retrouvent habituellement.",
+      "answers": [
+        "Ils posent leurs étuis et jouent ensemble. Après la répétition, ils notent le prochain rendez-vous. Ils se retrouvent la semaine suivante. Ils répètent tous les mercredis.",
+        "— Vous répétez quel jour ?\n— Nous répétons tous les mercredis."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 67,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b991479d6075e3a742152569a687786227bbad287b16a77316596409ac00ab8e.webp",
+          "sha256": "b991479d6075e3a742152569a687786227bbad287b16a77316596409ac00ab8e",
+          "alt": "Ils posent leurs étuis dans la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/5931d3701ecdafced79bb3c978a3e9e182eb9477084d718aac317312960756ec.webp",
+          "sha256": "5931d3701ecdafced79bb3c978a3e9e182eb9477084d718aac317312960756ec",
+          "alt": "Ils répètent ensemble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/55c1b75525fade6536f6d43584d967d210c3398cb55842b2072a66927fa25c6d.webp",
+          "sha256": "55c1b75525fade6536f6d43584d967d210c3398cb55842b2072a66927fa25c6d",
+          "alt": "Ils notent le jour de répétition.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e5300d148e2f4df4aca70a6c83295f8aca6ce3ee45aeba634a8874c4de3b0ca0.webp",
+          "sha256": "e5300d148e2f4df4aca70a6c83295f8aca6ce3ee45aeba634a8874c4de3b0ca0",
+          "alt": "Ils se retrouvent le mercredi suivant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un repas pris deux fois au foyer\nDeux amis comparent leurs habitudes au foyer.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez « Combien de fois… ? » puis répondez.",
+      "answers": [
+        "L’homme mange au foyer le lundi et le mercredi, donc deux fois par semaine. Son amie y mange le mercredi, une fois par semaine. Ils déjeunent ensemble au foyer.",
+        "— Combien de fois par semaine manges-tu au foyer ?\n— Deux fois, le lundi et le mercredi. Et toi ?\n— Une fois, le mercredi."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 68,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/e1666ec929d3e9761727389dbe91a5c8f0b13db18a7b23f2f99b6efcd0dc4459.webp",
+          "sha256": "e1666ec929d3e9761727389dbe91a5c8f0b13db18a7b23f2f99b6efcd0dc4459",
+          "alt": "Ils comparent leurs cartes de repas.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/54b2d2a25a5066319c2a286208e814c9d8ef08f3d483ba3d0c5aea9c0431187c.webp",
+          "sha256": "54b2d2a25a5066319c2a286208e814c9d8ef08f3d483ba3d0c5aea9c0431187c",
+          "alt": "Il montre les deux jours où il déjeune au foyer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/e5a7b5c9870fbb3e78b811948ae637728d0802db21349dea53dcda9121400b6c.webp",
+          "sha256": "e5a7b5c9870fbb3e78b811948ae637728d0802db21349dea53dcda9121400b6c",
+          "alt": "Elle montre le seul jour où elle y déjeune.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7b93e81b6586c5fb6ac36520bcea77e922667c43d68accac6ba28d7b6e78af2a.webp",
+          "sha256": "7b93e81b6586c5fb6ac36520bcea77e922667c43d68accac6ba28d7b6e78af2a",
+          "alt": "Ils s’installent à table au foyer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

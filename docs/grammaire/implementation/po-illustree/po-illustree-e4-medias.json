@@ -336,6 +336,90 @@
           "sha256": "2aee70a7315ed86711940f42e14f9febea350639cae39cb76eee4fc26d450e01"
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-09",
+      "niveau": "A1",
+      "titre": "Une répétition chaque mercredi",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-09-01.webp",
+          "alt": "Ils posent leurs étuis dans la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b991479d6075e3a742152569a687786227bbad287b16a77316596409ac00ab8e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-09-02.webp",
+          "alt": "Ils répètent ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5931d3701ecdafced79bb3c978a3e9e182eb9477084d718aac317312960756ec"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-09-03.webp",
+          "alt": "Ils notent le jour de répétition.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "55c1b75525fade6536f6d43584d967d210c3398cb55842b2072a66927fa25c6d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-09-04.webp",
+          "alt": "Ils se retrouvent le mercredi suivant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e5300d148e2f4df4aca70a6c83295f8aca6ce3ee45aeba634a8874c4de3b0ca0"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-10",
+      "niveau": "A1",
+      "titre": "Un repas pris deux fois au foyer",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-10-01.webp",
+          "alt": "Ils comparent leurs cartes de repas.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e1666ec929d3e9761727389dbe91a5c8f0b13db18a7b23f2f99b6efcd0dc4459"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-10-02.webp",
+          "alt": "Il montre les deux jours où il déjeune au foyer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "54b2d2a25a5066319c2a286208e814c9d8ef08f3d483ba3d0c5aea9c0431187c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-10-03.webp",
+          "alt": "Elle montre le seul jour où elle y déjeune.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e5a7b5c9870fbb3e78b811948ae637728d0802db21349dea53dcda9121400b6c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-10-04.webp",
+          "alt": "Ils s’installent à table au foyer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7b93e81b6586c5fb6ac36520bcea77e922667c43d68accac6ba28d7b6e78af2a"
+        }
+      ]
     }
   ]
 }
