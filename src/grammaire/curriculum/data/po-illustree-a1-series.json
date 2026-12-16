@@ -14960,5 +14960,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-f4-curriculum-p": [
+    {
+      "id": "gram-po-f4-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer la sortie sous la pluie\nUn homme se prépare à sortir.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites le temps qu’il fait et ce qu’il prend.",
+      "answers": [
+        "Il regarde les gouttes à la fenêtre. Il prend un parapluie, puis il sort. Il ouvre le parapluie dehors.",
+        "— Quel temps fait-il ?\n— Il pleut. Il prend son parapluie pour sortir."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 38,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/219fa8bae53391465fbec4c033f2478de9bccd87965ba1f597d467352e8ecebf.webp",
+          "sha256": "219fa8bae53391465fbec4c033f2478de9bccd87965ba1f597d467352e8ecebf",
+          "alt": "Il observe la pluie par la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9ff94db62766a7ff63aa1b96b5432b5e1ea8046280b737b017dc4bc1d0b014c5.webp",
+          "sha256": "9ff94db62766a7ff63aa1b96b5432b5e1ea8046280b737b017dc4bc1d0b014c5",
+          "alt": "Il prend le parapluie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/5bdbe895a48cc58fbfeadd99daf71677d9bf201118159be587a3cac41e8d0829.webp",
+          "sha256": "5bdbe895a48cc58fbfeadd99daf71677d9bf201118159be587a3cac41e8d0829",
+          "alt": "Il sort avec le parapluie fermé.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7d9cec2f38bc9482e4884379defa1ab0b6d8e716d54661cde07da9bc41f4858c.webp",
+          "sha256": "7d9cec2f38bc9482e4884379defa1ab0b6d8e716d54661cde07da9bc41f4858c",
+          "alt": "Il ouvre le parapluie sous la pluie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Du vent au bord du lac\nDeux personnes préparent un pique-nique au bord du lac.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites « Il y a du vent » et expliquez ce qu’elles font ensuite.",
+      "answers": [
+        "Elles déplient une nappe. Le vent soulève la nappe. Elles la tiennent par les coins, puis elles se déplacent vers l’abri.",
+        "— Quel temps fait-il au bord du lac ?\n— Il y a du vent. La nappe se soulève. On va sous l’abri."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 39,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/db434b162ad409cb613058c2a8091751b500d0e2c318966c526193bef4819706.webp",
+          "sha256": "db434b162ad409cb613058c2a8091751b500d0e2c318966c526193bef4819706",
+          "alt": "Elles déplient la nappe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/80d859644f906da33e1642f49faf26f5e6b4b563e7904b717e0e1d643d6a075d.webp",
+          "sha256": "80d859644f906da33e1642f49faf26f5e6b4b563e7904b717e0e1d643d6a075d",
+          "alt": "Le vent soulève la nappe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/28f6bf892b911df55480d61014daaf8d6bb0b87b538392adbbf1e1e9136ff8ed.webp",
+          "sha256": "28f6bf892b911df55480d61014daaf8d6bb0b87b538392adbbf1e1e9136ff8ed",
+          "alt": "Elles tiennent les coins de la nappe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b6eba7cd0f9f4d9a85b977506c26df0f4b41128b0842967512bbe42a63f11707.webp",
+          "sha256": "b6eba7cd0f9f4d9a85b977506c26df0f4b41128b0842967512bbe42a63f11707",
+          "alt": "Elles vont sous l’abri.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
