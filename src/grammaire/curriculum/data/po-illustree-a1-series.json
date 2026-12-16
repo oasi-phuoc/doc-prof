@@ -13227,5 +13227,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-f2-curriculum-p": [
+    {
+      "id": "gram-po-f2-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Imprimer un document avant midi\nUn homme doit imprimer un document avant midi, mais l’imprimante est utilisée.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez à votre collègue si vous pouvez imprimer avant midi.",
+      "answers": [
+        "Il arrive devant l’imprimante. Sa collègue l’utilise encore. Il lui demande à quel moment il peut imprimer. Quand elle a fini, elle lui fait signe.",
+        "— Est-ce que je peux imprimer mon document avant midi ?\n— Oui, j’ai presque fini. Je vous fais signe.\n— Merci, j’attends ici."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 39,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/51d0847c7e96f89d1bf584f8bb5a739f6757339506d8648ff7ab105a90505830.webp",
+          "sha256": "51d0847c7e96f89d1bf584f8bb5a739f6757339506d8648ff7ab105a90505830",
+          "alt": "Il arrive devant l’imprimante.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/806266a26a543bef6533bed46bf1124529a5ed457048dad45a2b1ddaffe64132.webp",
+          "sha256": "806266a26a543bef6533bed46bf1124529a5ed457048dad45a2b1ddaffe64132",
+          "alt": "Sa collègue lui montre qu’elle l’utilise.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/db3949dd008393ef1ba0f3d8af5032fc7e97c5816968bf51e544031627244249.webp",
+          "sha256": "db3949dd008393ef1ba0f3d8af5032fc7e97c5816968bf51e544031627244249",
+          "alt": "Il lui demande de pouvoir imprimer avant midi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/97c4592edbcdb55d4c9c39c4810718a8daf1bdee44f6d07d2d99537ddd58e4e9.webp",
+          "sha256": "97c4592edbcdb55d4c9c39c4810718a8daf1bdee44f6d07d2d99537ddd58e4e9",
+          "alt": "Quand elle a terminé, elle lui fait signe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f2-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Ouvrir la fenêtre pour le groupe\nIl fait chaud dans la salle de cours.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez la permission d’ouvrir la fenêtre et dites pourquoi.",
+      "answers": [
+        "Les adultes sont assis dans la salle. Une femme montre la fenêtre et demande si elle peut l’ouvrir. Son collègue accepte. Elle ouvre la fenêtre.",
+        "— Est-ce que je peux ouvrir la fenêtre ? Il fait chaud ici.\n— Oui, bien sûr.\n— Merci, un peu d’air nous fera du bien."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande adaptée avec un verbe modal."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 40,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4a3f1b9c98d9ccceba375dc6edfee2ea7833c671b22e46e9b490c6a32cdf1daf.webp",
+          "sha256": "4a3f1b9c98d9ccceba375dc6edfee2ea7833c671b22e46e9b490c6a32cdf1daf",
+          "alt": "Les adultes sont dans la salle de cours.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9ae3d64658eb87cbb10d383938abc6bc225e78926d3bf888c0f7ddf4435527cc.webp",
+          "sha256": "9ae3d64658eb87cbb10d383938abc6bc225e78926d3bf888c0f7ddf4435527cc",
+          "alt": "Elle montre la fenêtre fermée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/3b69b682203930c35879edb9dea6914cba48743288bd7e214a92aebadc192696.webp",
+          "sha256": "3b69b682203930c35879edb9dea6914cba48743288bd7e214a92aebadc192696",
+          "alt": "Son collègue accepte qu’elle ouvre la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/996dd72b18aad1c384b9ba082a6cb60280950fbee8a18cc3359b1f5b34523b9b.webp",
+          "sha256": "996dd72b18aad1c384b9ba082a6cb60280950fbee8a18cc3359b1f5b34523b9b",
+          "alt": "Elle ouvre la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f2-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }

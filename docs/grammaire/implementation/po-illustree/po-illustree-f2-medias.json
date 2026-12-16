@@ -1,0 +1,89 @@
+{
+  "lot": "Pouvoir, devoir, vouloir",
+  "sujets": [
+    {
+      "id": "gram-po-f2-02",
+      "niveau": "A1",
+      "titre": "Imprimer un document avant midi",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-02-01.webp",
+          "alt": "Il arrive devant l’imprimante.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "51d0847c7e96f89d1bf584f8bb5a739f6757339506d8648ff7ab105a90505830"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-02-02.webp",
+          "alt": "Sa collègue lui montre qu’elle l’utilise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "806266a26a543bef6533bed46bf1124529a5ed457048dad45a2b1ddaffe64132"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-02-03.webp",
+          "alt": "Il lui demande de pouvoir imprimer avant midi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "db3949dd008393ef1ba0f3d8af5032fc7e97c5816968bf51e544031627244249"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-02-04.webp",
+          "alt": "Quand elle a terminé, elle lui fait signe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "97c4592edbcdb55d4c9c39c4810718a8daf1bdee44f6d07d2d99537ddd58e4e9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f2-03",
+      "niveau": "A1",
+      "titre": "Ouvrir la fenêtre pour le groupe",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-03-01.webp",
+          "alt": "Les adultes sont dans la salle de cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4a3f1b9c98d9ccceba375dc6edfee2ea7833c671b22e46e9b490c6a32cdf1daf"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-03-02.webp",
+          "alt": "Elle montre la fenêtre fermée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9ae3d64658eb87cbb10d383938abc6bc225e78926d3bf888c0f7ddf4435527cc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-03-03.webp",
+          "alt": "Son collègue accepte qu’elle ouvre la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3b69b682203930c35879edb9dea6914cba48743288bd7e214a92aebadc192696"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f2-03-04.webp",
+          "alt": "Elle ouvre la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "996dd72b18aad1c384b9ba082a6cb60280950fbee8a18cc3359b1f5b34523b9b"
+        }
+      ]
+    }
+  ]
+}
