@@ -1,7 +1,5 @@
-import { exerciseTypeById } from '@/math/catalog'
-import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
-import type { PerimeterOutlineColor } from '@/math/types'
-import { MathValuesSettings, type ApplyMathValues } from './FreeNumberControls'
+import { ActivityLayoutSettings } from './ActivityLayoutSettings'
+import { MathValuesSettings, type ApplyMathValues, type WorksheetSettingsScope } from './FreeNumberControls'
 import { worksheetValueKind } from '@/math/worksheet-values'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { PhraseSettings } from './PhraseSettings'
@@ -23,21 +21,12 @@ import { SoutienVocabFields } from '@/components/generator/SoutienVocabFields'
 import { QuestionsColumnsFields } from '@/components/generator/QuestionsColumnsFields'
 import { CoordLibreSettings } from '@/components/generator/CoordLibreSettings'
 import { DraftGridControls } from '@/components/generator/DraftGridControls'
-import { blockItemsForConfig, worksheetBlockColumns, worksheetSheetsAtConfig } from '@/components/generator/sheet-items'
-import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
-import { RangeSetting } from './RangeSetting'
+import { blockItemsForConfig, worksheetSheetsAtConfig } from '@/components/generator/sheet-items'
 import { EtreTheorySettings } from './EtreTheorySettings'
 import { StudyTheoryTableSettings, studyTheoryTables } from './StudyTheoryTableSettings'
 import { ETRE_THEORY_TYPE } from '@/grammaire/theory/etre-layout'
 import { RefreshIcon } from './WorksheetSheet'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
-import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, ANSWER_LINE_WIDTH_PX_DEFAULT, ANSWER_LINE_WIDTH_PX_MAX,
-  ANSWER_LINE_WIDTH_PX_MIN, COLUMN_GAP_PX_MAX, COLUMN_GRID_GAP, minimumColumnGap, QUESTION_GAP_PX_DEFAULT,
-  QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN, QUESTION_PADDING_PX_MAX } from '@/math/activity-spacing'
-import { hasAdjustableColumnGrid } from '@/math/column-arith'
-import { POWER_SIMPLIFY } from '@/math/power-templates'
-import { ROOT_SIMPLIFY } from '@/math/root-practice'
-import { INLINE_BLANK_PX_DEFAULT, INLINE_BLANK_PX_MAX, INLINE_BLANK_PX_MIN } from '@/tcf/inline-blank'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
 import type { SoutienComplete } from '@/francais/soutien/banks'
@@ -72,7 +61,9 @@ export type SettingsPanelProps = {
   previewWorksheets: WorksheetPage[]
   previewMode: PreviewMode
   onWorksheetSettingsTarget: (target: HTMLDivElement | null) => void
-  spacingPreferenceKey?: string
+  compactColumns: boolean
+  applyActivityLayout: (patch: Partial<ExerciseBlock>, scope: WorksheetSettingsScope) => void
+  moveActivity?: (delta: -1 | 1) => void
   liveCoordQuestions?: boolean
   editCoordinates: boolean
   worksheets: WorksheetPage[]
@@ -283,13 +274,19 @@ export function SettingsPanel({
             <summary>Audio de l’exercice complet</summary>
             <MathExerciseAudio block={mathAudioBlock} fullOnly />
           </details> : <ActivityRecordings sources={activityRecordings} label="Audios de l’activité" />}
-          <ActivitySpecialOptions key={settings.spacingPreferenceKey} settings={settings}
-            showInstructionColors={math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType)} />
+          <button type="button" className="button small secondary activity-layout-shortcut"
+            aria-expanded={menu === 'layout'} aria-controls="activity-options-panel"
+            onClick={() => onOptionsMenu(menu === 'layout' ? null : 'layout')}>
+            Mise en page et espacements
+          </button>
         </div>
       </aside>
       {menu && optionsSeparator}
       <ActivityOptionsPanel settings={settings} menu={menu} onClose={() => onOptionsMenu(null)}
-        sheetLayout={sheetLayout} sheetChrome={sheetChrome} questionTarget={setTarget} focusQuestions={Boolean(mobileStructureTarget)} />
+        sheetLayout={sheetLayout} sheetChrome={sheetChrome}
+        activityLayout={menu === 'layout' && <ActivityLayoutSettings key={questionScope} settings={settings}
+          showInstructionColors={math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType)} />}
+        questionTarget={setTarget} focusQuestions={Boolean(mobileStructureTarget)} />
     </>
   )
 }
@@ -418,6 +415,7 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
           <QuestionsColumnsFields
             libreMode={p.libreMode}
             activeBlock={p.activeBlock}
+            compactColumns={p.compactColumns}
             updatePage={p.updatePage}
             isTransform={p.isTransform}
             isReperage={p.isReperage}
@@ -528,142 +526,13 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
   )
 }
 
-function ActivitySpecialOptions({ settings: p, showInstructionColors }: { settings: SettingsPanelProps; showInstructionColors: boolean }) {
-  const libre = p.libreMode
-  const { activeBlock, spacingPreferenceKey, updatePage } = p
-  const isActiveBlock = (block: WorksheetPage['blocks'][number], index: number) =>
-    (block.sourceBlockIndex ?? index) === p.safeBlockIndex
-  const rendered = p.activeSheet?.blocks.find(isActiveBlock) ?? p.previewWorksheets
-    .filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
-    .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))[0]
-  const items = rendered?.items ?? []
-  const columns = rendered ? worksheetBlockColumns(rendered) : 1
-  const columnGrid = hasAdjustableColumnGrid(p.activeBlock.exerciseType)
-  const gridGap = columnGrid ? COLUMN_GRID_GAP : 0
-  const columnGapOffset = gridGap || minimumColumnGap(columns, items)
-  const alignSimplifications = activeBlock.exerciseType === POWER_SIMPLIFY || activeBlock.exerciseType === ROOT_SIMPLIFY
-  const columnGapMinimum = Math.max(columnGapOffset, alignSimplifications ? 25 : 0)
-  const questionCount = rendered?.sourceQuestionCount ?? items.length
-  const hasRowSpacing = questionCount > columns || items.some(({ layout }) => layout !== 'inline')
-  const hasColumnSpacing = columns > 1 && questionCount > 1
-  const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
-  const [open, setOpen] = useState(() => spacingSectionOpen(spacingPreferenceKey))
-  const [inlineBlankWidth, setInlineBlankWidth] = useState<number>()
-  const [answerLineWidth, setAnswerLineWidth] = useState<number>()
-  const [answerLineHeight, setAnswerLineHeight] = useState<number>()
-  const [columnGapDefault, setColumnGapDefault] = useState<number>()
-  useEffect(() => {
-    const frame = p.previewFrameRef.current
-    const selector = `[data-source-block-index="${p.safeBlockIndex}"]`
-    const active = frame?.querySelector(selector) ?? frame?.closest('.sheet-stage')?.querySelector(selector)
-    const blank = libre ? active?.querySelector<HTMLElement>('.inline-answer-line') : undefined
-    const line = libre && !standard ? active?.querySelector<HTMLElement>(
-      '.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field',
-    ) : undefined
-    const firstAnswer = active?.querySelector<HTMLElement>('.exercise-item :is(.answer-line-field, .write-line, .inline-answer-line)') ?? line
-    if (!activeBlock.answerLineAutoWidth && activeBlock.answerLineWidthPx == null) {
-      setAnswerLineWidth(firstAnswer?.offsetWidth ? Math.min(ANSWER_LINE_WIDTH_PX_MAX,
-        Math.max(ANSWER_LINE_WIDTH_PX_MIN, firstAnswer.offsetWidth)) : undefined)
-    }
-    setInlineBlankWidth(blank ? blank.offsetWidth || INLINE_BLANK_PX_DEFAULT : undefined)
-    // Sur téléphone, la feuille est masquée pendant l’édition.
-    setAnswerLineHeight(line ? line.offsetHeight || Number.parseFloat(getComputedStyle(line).height) || undefined : undefined)
-    if (activeBlock.columnGapPx == null) {
-      const grid = active?.querySelector('.exercise-grid')
-      const gap = grid ? Number.parseFloat(getComputedStyle(grid).columnGap) : NaN
-      setColumnGapDefault(Number.isFinite(gap) ? gap : undefined)
-    }
-  }, [libre, standard, activeBlock.answerLineAutoWidth, activeBlock.answerLineWidthPx, activeBlock.columnGapPx,
-    p.previewFrameRef, p.previewWorksheets, p.previewMode, p.safeSheetIndex, p.safeBlockIndex])
-
-  function updateQuestionGap(questionGapPx: number | undefined) {
-    updatePage({ questionGapPx })
-    rememberSpacingPreferences(spacingPreferenceKey, { questionGapPx })
-  }
-
-  function updateColumnGap(columnGapPx: number | undefined) {
-    updatePage({ columnGapPx })
-    rememberSpacingPreferences(spacingPreferenceKey, { columnGapPx })
-  }
-
-  return (
-    <details className="phrase-settings activity-special-options" open={open} onToggle={event => {
-      const next = event.currentTarget.open
-      setOpen(next)
-      rememberSpacingSection(spacingPreferenceKey, next)
-    }}>
-      <summary>Options spéciales</summary>
-      {exerciseTypeById[activeBlock.exerciseType]?.topic === 'perimetres' && !activeBlock.exerciseType.startsWith(MATH_THEORY_PREFIX) &&
-        <label className="libre-field is-line">
-          <span>Couleur des contours</span>
-          <select className="libre-line-input" value={activeBlock.perimeterOutlineColor ?? ''}
-            onChange={event => updatePage({ perimeterOutlineColor: (event.currentTarget.value || undefined) as PerimeterOutlineColor | undefined })}>
-            <option value="">Par défaut</option>
-            <option value="black">Noir</option>
-            <option value="blue">Bleu</option>
-            <option value="green">Vert</option>
-            <option value="purple">Violet</option>
-            <option value="varied">Couleurs variées</option>
-          </select>
-        </label>}
-      {showInstructionColors && <label className="activity-option-check">
-        <input type="checkbox" checked={!activeBlock.plainInstructionColors}
-          onChange={event => updatePage({ plainInstructionColors: !event.currentTarget.checked })} />
-        <span>Couleurs dans la consigne</span>
-      </label>}
-      <div className="settings-section">
-        <RangeSetting label="Espacement vertical supplémentaire" min={0} max={QUESTION_PADDING_PX_MAX}
-          value={activeBlock.questionPaddingPx ?? 0}
-          onChange={questionPaddingPx => updatePage({ questionPaddingPx: questionPaddingPx || undefined })}
-          onReset={activeBlock.questionPaddingPx ? () => updatePage({ questionPaddingPx: undefined }) : undefined} />
-      </div>
-      <div className="settings-section">
-        <label className="activity-option-check">
-          <input type="checkbox" checked={Boolean(activeBlock.answerLineAutoWidth)}
-            onChange={event => updatePage({ answerLineAutoWidth: event.currentTarget.checked || undefined })} />
-          <span>Traits de réponse sur la largeur disponible</span>
-        </label>
-        {!activeBlock.answerLineAutoWidth && <RangeSetting label="Longueur des traits de réponse"
-          min={ANSWER_LINE_WIDTH_PX_MIN} max={ANSWER_LINE_WIDTH_PX_MAX}
-          value={activeBlock.answerLineWidthPx ?? answerLineWidth ?? ANSWER_LINE_WIDTH_PX_DEFAULT}
-          onChange={answerLineWidthPx => updatePage({ answerLineWidthPx })}
-          onReset={activeBlock.answerLineWidthPx == null ? undefined : () => updatePage({ answerLineWidthPx: undefined })} />}
-      </div>
-      {!activeBlock.answerLineAutoWidth && activeBlock.answerLineWidthPx == null && inlineBlankWidth != null && <div className="settings-section">
-        <RangeSetting label="Longueur du trait dans le texte" min={INLINE_BLANK_PX_MIN} max={INLINE_BLANK_PX_MAX}
-          value={activeBlock.inlineBlankPx ?? inlineBlankWidth}
-          onChange={inlineBlankPx => updatePage({ inlineBlankPx })}
-          onReset={activeBlock.inlineBlankPx == null ? undefined : () => updatePage({ inlineBlankPx: undefined })} />
-      </div>}
-      {(answerLineHeight != null || activeBlock.answerLineHeightPx != null) && <div className="settings-section">
-        <RangeSetting label="Hauteur des lignes de réponse" min={ANSWER_LINE_HEIGHT_PX_MIN} max={ANSWER_LINE_HEIGHT_PX_MAX}
-          value={activeBlock.answerLineHeightPx ?? answerLineHeight ?? ANSWER_LINE_HEIGHT_PX_MIN}
-          onChange={answerLineHeightPx => updatePage({ answerLineHeightPx })}
-          onReset={activeBlock.answerLineHeightPx == null ? undefined : () => updatePage({ answerLineHeightPx: undefined })} />
-      </div>}
-      {hasRowSpacing && <div className="settings-section">
-        <RangeSetting label="Entre les lignes de questions" min={gridGap || QUESTION_GAP_PX_MIN} max={QUESTION_GAP_PX_MAX + gridGap}
-          value={gridGap + (activeBlock.questionGapPx ?? (columnGrid ? 0 : QUESTION_GAP_PX_DEFAULT))}
-          onChange={value => updateQuestionGap(value - gridGap)}
-          onReset={activeBlock.questionGapPx == null ? undefined : () => updateQuestionGap(undefined)} />
-      </div>}
-      {hasColumnSpacing && <div className="settings-section">
-        <RangeSetting label="Entre les colonnes" min={columnGapMinimum} max={columnGapOffset + COLUMN_GAP_PX_MAX}
-          value={Math.max(columnGapMinimum, activeBlock.columnGapPx == null
-            ? columnGapDefault ?? (columnGapMinimum || 15) : columnGapOffset + activeBlock.columnGapPx)}
-          onChange={value => updateColumnGap(value - columnGapOffset)}
-          onReset={activeBlock.columnGapPx == null ? undefined : () => updateColumnGap(undefined)} />
-      </div>}
-    </details>
-  )
-}
-
-function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetChrome, questionTarget, focusQuestions }: {
+function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, activityLayout, sheetChrome, questionTarget, focusQuestions }: {
   settings: SettingsPanelProps
   menu: ActivityOptionsMenu | null
   onClose: () => void
   sheetLayout: ReactNode
   sheetChrome: ReactNode
+  activityLayout: ReactNode
   questionTarget: (target: HTMLDivElement | null) => void
   focusQuestions: boolean
 }) {
@@ -699,7 +568,11 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
       </div>
       <div className="side-tool-panel-body" ref={body}>
         <div hidden={menu !== 'layout'} className="activity-layout-settings">
-          <div className="libre-page-controls">{sheetLayout}</div>
+          {activityLayout}
+          <details className="phrase-settings worksheet-page-layout" open>
+            <summary>Présentation de la fiche</summary>
+            <div className="libre-page-controls">{sheetLayout}</div>
+          </details>
         </div>
         <div hidden={menu !== 'chrome'} className="activity-chrome-settings">{sheetChrome}</div>
         <div hidden={menu !== 'questions'} className="activity-question-editors" ref={questionTarget} />

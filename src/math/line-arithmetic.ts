@@ -39,8 +39,10 @@ export function lineArithmeticItems(type: string, count: number, rng: Rng, diffi
     : undefined
   const scale = 10 ** Math.max(...(places ?? [0]))
   const steps = Array.from({ length: size }, (_, i) => scale / 10 ** (places?.[i] ?? 0))
-  const mins = steps.map(step => Math.max(0, Math.ceil((range?.min ?? 1) * scale / step - 1e-9)) * step)
-  const maxes = steps.map(step => Math.floor((range?.max ?? calcBound(difficulty)) * scale / step + 1e-9) * step)
+  const firstMin = range?.min ?? 1
+  const firstMax = range?.max ?? calcBound(difficulty)
+  const mins = steps.map((step, i) => Math.max(0, Math.ceil((i ? range?.secondMin ?? firstMin : firstMin) * scale / step - 1e-9)) * step)
+  const maxes = steps.map((step, i) => Math.floor((i ? range?.secondMax ?? firstMax : firstMax) * scale / step + 1e-9) * step)
   const tailMin = mins.slice(2).reduce((sum, min) => sum + min, 0)
   const sumLimit = (range?.resultMax ?? (range ? Infinity : calcBound(difficulty))) * scale
   if (maxes.some((max, i) => !Number.isSafeInteger(max) || max < mins[i]!) ||

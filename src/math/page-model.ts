@@ -41,6 +41,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     questionPaddingPx: page.questionPaddingPx,
     perimeterOutlineColor: page.perimeterOutlineColor,
     columnGapPx: page.columnGapPx,
+    columnPaddingPx: page.columnPaddingPx,
     santeMatchEdits: page.santeMatchEdits,
     santeDefinitionFormat: page.santeDefinitionFormat,
     santeDiagramFormat: page.santeDiagramFormat,
@@ -377,6 +378,17 @@ function offsetExerciseDraw(block: ExerciseBlock, offset: number): ExerciseBlock
     contentSeed: (block.contentSeed ?? 0) + offset,
     contentSeedTwin: block.contentSeedTwin == null ? undefined : block.contentSeedTwin + offset,
   }
+}
+
+export function swapPageExercises(page: PageConfig, from: number, to: number): PageConfig {
+  const blocks = [...pageBlocks(page)]
+  const first = blocks[from]
+  const second = blocks[to]
+  if (!first || !second || from === to) return page
+  const offset = (from - to) * BLOCK_SEED_STEP
+  blocks[to] = { ...offsetExerciseDraw(first, offset), exerciseNo: first.exerciseNo === 0 ? 0 : undefined }
+  blocks[from] = { ...offsetExerciseDraw(second, -offset), exerciseNo: second.exerciseNo === 0 ? 0 : undefined }
+  return replacePageBlocks(page, blocks)
 }
 
 function offsetPageDraw(page: PageConfig, offset: number): PageConfig {

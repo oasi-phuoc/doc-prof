@@ -29,7 +29,7 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
-import { worksheetColumnChoices } from '@/math/worksheet-columns'
+import { worksheetBlockColumns, worksheetColumnChoices } from '@/math/worksheet-columns'
 import { SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
@@ -173,6 +173,7 @@ function parsePointsInput(raw: string): number | undefined {
 export type QuestionsColumnsFieldsProps = {
   libreMode: boolean
   activeBlock: ExerciseBlock
+  compactColumns: boolean
   updatePage: (patch: Partial<ExerciseBlock>) => void
   isTransform: boolean
   isReperage: boolean
@@ -224,6 +225,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const {
     libreMode,
     activeBlock,
+    compactColumns,
     updatePage,
     isTransform,
     isReperage,
@@ -373,11 +375,12 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const mathCardColumns = isMathCardPractice(activeBlock.exerciseType) && !hasThreePowerColumns(activeBlock.exerciseType) && !hasThreeRootColumns(activeBlock.exerciseType)
   const candidateColumns = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
     ? [1, 2] : [1, 2, 3]
-  const columnOptions = painFormColumns ? [1, 2] : sheetBlock && activeSheet ? worksheetColumnChoices(sheetBlock, activeSheet.domain, candidateColumns) : []
-  const tcfColumnOptions = sheetBlock && activeSheet && tcfQuestions.length > 1
-    ? worksheetColumnChoices({ ...sheetBlock, items: tcfQuestions }, activeSheet.domain, [1, 2]) : []
+  const printable = sheetBlock && { ...sheetBlock, compactColumns }
+  const columnOptions = painFormColumns ? [1, 2] : printable && activeSheet ? worksheetColumnChoices(printable, activeSheet.domain, candidateColumns) : []
+  const tcfColumnOptions = printable && activeSheet && tcfQuestions.length > 1
+    ? worksheetColumnChoices({ ...printable, items: tcfQuestions }, activeSheet.domain, [1, 2]) : []
   const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1)
-    : mathCardColumns ? Math.min(activeBlock.columns ?? 2, 2) : activeBlock.columns
+    : printable ? worksheetBlockColumns(printable) : activeBlock.columns
   const logistics = logistiqueType(activeBlock.exerciseType)
   const isLogistiqueTheory = logistics?.kind === 'theorie'
   const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
