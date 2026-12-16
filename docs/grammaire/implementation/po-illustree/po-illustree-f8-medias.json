@@ -336,6 +336,90 @@
           "sha256": "04728c9adfc5ed3d52b0c0a8761c64a218380375c76c5bbe11c9c698076ef908"
         }
       ]
+    },
+    {
+      "id": "gram-po-f8-09",
+      "niveau": "A1",
+      "titre": "Une éducatrice anime le groupe",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-09-01.webp",
+          "alt": "Elle prépare un cercle de chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5f9ab38f3fe92a5732b378bb974571133be412ccd167c1cef8b62c7d81192543"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-09-02.webp",
+          "alt": "Elle montre un jeu.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "da4108d0e39d1bf90d778c6a10244106b4a917bda4593832cb1ed749bbc01abc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-09-03.webp",
+          "alt": "Elle accompagne deux participants.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "011e9e46c8d4795325e1743c9faa2427364c398632cd717762de3c5ef7e81c75"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-09-04.webp",
+          "alt": "Elle aide au rangement.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5ebece27dfddfcee56a3801e396ea4223f8d0d18434f3ee6439e27de245ec961"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f8-10",
+      "niveau": "A1",
+      "titre": "La photographe au travail",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-10-01.webp",
+          "alt": "Elle prépare son appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b4d07c34fa3293ef81d99b55511345fe736efbfb4d200e3076b7e46eeeec882e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-10-02.webp",
+          "alt": "Elle place une personne près de la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3a8c4299a083b49431ba23b837b9b95f9666c68157ae5a7ba825019ab16c1999"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-10-03.webp",
+          "alt": "Elle prend la photo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8e2fb6b2d8df018aa81abcd902ca1a095820b439671774c2ea99fb1ce22854ee"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f8-10-04.webp",
+          "alt": "Elle montre l’écran.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ebe548e04f6e6467a7cf62fa5c7531c0954de6929ad2c9ee4fc69a99944b8577"
+        }
+      ]
     }
   ]
 }

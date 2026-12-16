@@ -17513,6 +17513,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f8-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une éducatrice anime le groupe\nUne éducatrice anime un jeu en groupe.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Nommez sa profession et décrivez une action visible.",
+      "answers": [
+        "Elle prépare un cercle de chaises. Elle montre le jeu et aide deux participants. Ensuite, elle aide le groupe à ranger.",
+        "— Qui aide le groupe ?\n— C’est l’éducatrice. Elle montre le jeu et aide les participants à jouer."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève nomme le métier et décrit une action visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f8-curriculum-p",
+        "position": 88,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f8-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5f9ab38f3fe92a5732b378bb974571133be412ccd167c1cef8b62c7d81192543.webp",
+          "sha256": "5f9ab38f3fe92a5732b378bb974571133be412ccd167c1cef8b62c7d81192543",
+          "alt": "Elle prépare un cercle de chaises.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/da4108d0e39d1bf90d778c6a10244106b4a917bda4593832cb1ed749bbc01abc.webp",
+          "sha256": "da4108d0e39d1bf90d778c6a10244106b4a917bda4593832cb1ed749bbc01abc",
+          "alt": "Elle montre un jeu.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/011e9e46c8d4795325e1743c9faa2427364c398632cd717762de3c5ef7e81c75.webp",
+          "sha256": "011e9e46c8d4795325e1743c9faa2427364c398632cd717762de3c5ef7e81c75",
+          "alt": "Elle accompagne deux participants.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/5ebece27dfddfcee56a3801e396ea4223f8d0d18434f3ee6439e27de245ec961.webp",
+          "sha256": "5ebece27dfddfcee56a3801e396ea4223f8d0d18434f3ee6439e27de245ec961",
+          "alt": "Elle aide au rangement.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f8-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La photographe au travail\nUne photographe réalise un portrait.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Employez « C’est la photographe » et « Elle est photographe » pour parler de son métier.",
+      "answers": [
+        "Elle prépare l’appareil. Elle place une personne près de la fenêtre, prend la photo et lui montre l’écran.",
+        "— Qui est cette personne ?\n— C’est la photographe. Elle est photographe et elle fait un portrait."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève nomme le métier et décrit une action visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f8-curriculum-p",
+        "position": 89,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f8-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b4d07c34fa3293ef81d99b55511345fe736efbfb4d200e3076b7e46eeeec882e.webp",
+          "sha256": "b4d07c34fa3293ef81d99b55511345fe736efbfb4d200e3076b7e46eeeec882e",
+          "alt": "Elle prépare son appareil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3a8c4299a083b49431ba23b837b9b95f9666c68157ae5a7ba825019ab16c1999.webp",
+          "sha256": "3a8c4299a083b49431ba23b837b9b95f9666c68157ae5a7ba825019ab16c1999",
+          "alt": "Elle place une personne près de la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/8e2fb6b2d8df018aa81abcd902ca1a095820b439671774c2ea99fb1ce22854ee.webp",
+          "sha256": "8e2fb6b2d8df018aa81abcd902ca1a095820b439671774c2ea99fb1ce22854ee",
+          "alt": "Elle prend la photo.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f8-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ebe548e04f6e6467a7cf62fa5c7531c0954de6929ad2c9ee4fc69a99944b8577.webp",
+          "sha256": "ebe548e04f6e6467a7cf62fa5c7531c0954de6929ad2c9ee4fc69a99944b8577",
+          "alt": "Elle montre l’écran.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f8-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f8-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
