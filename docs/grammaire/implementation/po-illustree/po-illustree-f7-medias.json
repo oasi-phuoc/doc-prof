@@ -1,0 +1,89 @@
+{
+  "lot": "Les adjectifs qualificatifs",
+  "sujets": [
+    {
+      "id": "gram-po-f7-01",
+      "niveau": "A1",
+      "titre": "La tasse bleue et les bols blancs",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-01-01.webp",
+          "alt": "Elle ouvre le placard.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fa7f22926b25c58471ef69ffdf0370688089a95bc8baaa28624f2cb09bd022e7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-01-02.webp",
+          "alt": "Elle montre la tasse bleue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "568c4e4438671d96304fae8b440b9df82ed2571c188b7c2f4028db5df3d7aa89"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-01-03.webp",
+          "alt": "Elle pose deux bols blancs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a7b27048ffcb28424ad363349e164749b51fffb04c3b8321bb60f8b33c0d838e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-01-04.webp",
+          "alt": "Les deux amis choisissent un récipient.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f5b33ee15baa78de2d763b7acee80533c98b5a9f1ae988ef96e42c23dcf56f45"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f7-02",
+      "niveau": "A1",
+      "titre": "Le sac lourd et la boîte légère",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-02-01.webp",
+          "alt": "Ils se partagent les affaires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2e568a044f7c0b40ca39374fccd86682d4c30538bc52289494204c876529ecd4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-02-02.webp",
+          "alt": "Il soulève le sac lourd.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9e41c6328fd25d783b7b708dfb98387099446342f33d66691e617336c74cf383"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-02-03.webp",
+          "alt": "Elle transporte la boîte légère.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c6129029a8d3dc75842616ddb93b0c4e092f3e70362843fe7299e85cc7971185"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f7-02-04.webp",
+          "alt": "Ils posent le sac et la boîte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "51c1fe88eab5d880b53a336603cceb3a625cfd2b050d6e3fdd8b97e27e876948"
+        }
+      ]
+    }
+  ]
+}
