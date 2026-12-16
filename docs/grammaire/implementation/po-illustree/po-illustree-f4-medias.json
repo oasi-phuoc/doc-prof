@@ -168,6 +168,90 @@
           "sha256": "e75ede2fafa3fea8bcf7f05072ee1634e8f774df29eeea070b74aa8db1442b29"
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-05",
+      "niveau": "A1",
+      "titre": "Du soleil pour la pause",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-05-01.webp",
+          "alt": "Ils ouvrent la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "181304f3e870e9715b604a674142e58279ff93eb62f4459be4824351383c734d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-05-02.webp",
+          "alt": "Le soleil éclaire la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a376c110b0ab3dd8a41ade80cabc34926036cd9b5a3b0f8683252c7e6c1ef019"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-05-03.webp",
+          "alt": "Ils prennent leurs tasses.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7b1d6f2fc054c5584714f1cf487264f690494c55db10ccf88c9519551690bf1c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-05-04.webp",
+          "alt": "Ils s’installent dehors.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4ec087a88285f9144abeb810d063c3f5192d0f359cc51140c7204e2c4bcef5f5"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-06",
+      "niveau": "A1",
+      "titre": "Une cour enneigée",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-06-01.webp",
+          "alt": "Elle regarde la cour enneigée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a22ab6d6701cb31601e07c6ae9381d4e999d9a7b7210712fcfad7b5ac835bec0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-06-02.webp",
+          "alt": "Elle met ses bottes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8bb4dc236e2df85636f4eaa831dd08002fa235b9624a469bb0833f578aec80de"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-06-03.webp",
+          "alt": "Elle marche dans la neige.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b4d07ae2d9aad4b0193833704bfccc5f695856f43037c9a2709860d01140bc9d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-06-04.webp",
+          "alt": "Elle montre ses traces.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4bbd5436193adebbb9f7a55b6167d15da6f61e330d30ca6cc5097f658b53e97f"
+        }
+      ]
     }
   ]
 }

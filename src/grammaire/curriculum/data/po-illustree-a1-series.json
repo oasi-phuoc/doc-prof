@@ -15325,6 +15325,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Du soleil pour la pause\nDeux collègues font une pause au travail.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quel temps il fait et où les collègues prennent leur pause.",
+      "answers": [
+        "Ils ouvrent la fenêtre. Le soleil éclaire la table. Ils prennent leurs tasses et vont s’asseoir dehors.",
+        "— Quel temps fait-il ?\n— Il y a du soleil. On prend nos tasses et on s’assoit dehors."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 42,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/181304f3e870e9715b604a674142e58279ff93eb62f4459be4824351383c734d.webp",
+          "sha256": "181304f3e870e9715b604a674142e58279ff93eb62f4459be4824351383c734d",
+          "alt": "Ils ouvrent la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a376c110b0ab3dd8a41ade80cabc34926036cd9b5a3b0f8683252c7e6c1ef019.webp",
+          "sha256": "a376c110b0ab3dd8a41ade80cabc34926036cd9b5a3b0f8683252c7e6c1ef019",
+          "alt": "Le soleil éclaire la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/7b1d6f2fc054c5584714f1cf487264f690494c55db10ccf88c9519551690bf1c.webp",
+          "sha256": "7b1d6f2fc054c5584714f1cf487264f690494c55db10ccf88c9519551690bf1c",
+          "alt": "Ils prennent leurs tasses.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/4ec087a88285f9144abeb810d063c3f5192d0f359cc51140c7204e2c4bcef5f5.webp",
+          "sha256": "4ec087a88285f9144abeb810d063c3f5192d0f359cc51140c7204e2c4bcef5f5",
+          "alt": "Ils s’installent dehors.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une cour enneigée\nUne élève regarde la cour de son école.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez ce que vous voyez avec « il neige » ou « il y a de la neige ».",
+      "answers": [
+        "Elle voit la cour blanche. Elle met ses bottes et marche dans la neige. Elle montre les traces laissées par ses bottes.",
+        "— Qu’est-ce qu’on voit dans la cour ?\n— Il y a de la neige. Il neige encore et on voit les traces de ses bottes."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 43,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a22ab6d6701cb31601e07c6ae9381d4e999d9a7b7210712fcfad7b5ac835bec0.webp",
+          "sha256": "a22ab6d6701cb31601e07c6ae9381d4e999d9a7b7210712fcfad7b5ac835bec0",
+          "alt": "Elle regarde la cour enneigée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/8bb4dc236e2df85636f4eaa831dd08002fa235b9624a469bb0833f578aec80de.webp",
+          "sha256": "8bb4dc236e2df85636f4eaa831dd08002fa235b9624a469bb0833f578aec80de",
+          "alt": "Elle met ses bottes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/b4d07ae2d9aad4b0193833704bfccc5f695856f43037c9a2709860d01140bc9d.webp",
+          "sha256": "b4d07ae2d9aad4b0193833704bfccc5f695856f43037c9a2709860d01140bc9d",
+          "alt": "Elle marche dans la neige.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/4bbd5436193adebbb9f7a55b6167d15da6f61e330d30ca6cc5097f658b53e97f.webp",
+          "sha256": "4bbd5436193adebbb9f7a55b6167d15da6f61e330d30ca6cc5097f658b53e97f",
+          "alt": "Elle montre ses traces.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
