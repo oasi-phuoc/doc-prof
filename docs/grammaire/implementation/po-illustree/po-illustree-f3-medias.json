@@ -252,6 +252,90 @@
           "sha256": "2bdf613d4cb17e74f9697ebc0519d73cb5b59d16b7b8376dfc1b5af4c93cb291"
         }
       ]
+    },
+    {
+      "id": "gram-po-f3-07",
+      "niveau": "A1",
+      "titre": "Un samedi au musée",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-07-01.webp",
+          "alt": "Elles lisent l’affiche du musée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1599df5b3f0edc058379d28de8e8ac86115e2916300dc39939d8fa0c29205f96"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-07-02.webp",
+          "alt": "Elle montre le jour proposé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4e0ba88cb035542908a9cb7048d9b33c3d8a2f3c02e2b52192dadcb175c16f34"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-07-03.webp",
+          "alt": "Son amie accepte la visite.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "777b34cfa57996fdc13be0172cfaafb3d9c9519cf69d16bd06ef42a2baf41b44"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-07-04.webp",
+          "alt": "Elles réservent deux places.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4ed0f03e7c1db625bc8705660756ea92a57a8b77fd456d433037b047b60ddc5a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f3-08",
+      "niveau": "A1",
+      "titre": "Aider au rangement",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-08-01.webp",
+          "alt": "Elle montre les cartons à ranger.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e4bb0e161e1f124163e36af27cc6b604ffdd3e9a2a3faa3cb7df9c88bb20ce1e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-08-02.webp",
+          "alt": "Son amie tient déjà deux cadres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c945a09d86b3642b0aa9c97beca1a83898b6763322b58b684888fbe3cde7dc39"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-08-03.webp",
+          "alt": "Elle propose de revenir après.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4ebf6b5cda4416dec74264bf8241dbde0f20818d58d52a23ad90f248e1434f26"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f3-08-04.webp",
+          "alt": "Elles rangent les cartons ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c81a862736def4572f51788502b60a6459f5012276d94a6746c939603e86a95b"
+        }
+      ]
     }
   ]
 }
