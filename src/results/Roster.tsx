@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { classesOf, fullName, LEVELS, parseRoster, sortedCandidates, type Candidate, type Level, type Results } from './model'
+import { SearchableSelect } from './SearchableSelect'
 import type { SpreadsheetFormat } from './spreadsheet'
 
 const blank = () => ({ givenName: '', familyName: '', className: '', level: 'CSC' as Level })
@@ -10,12 +11,12 @@ export function Filters({ candidates, className, level, onClass, onLevel }: {
   candidates: Candidate[]; className: string; level: string; onClass: (value: string) => void; onLevel: (value: string) => void
 }) {
   return <>
-    <label>Classe<select aria-label="Classe" value={className} onChange={event => onClass(event.target.value)}>
-      <option value="">Toutes les classes</option>{classesOf(candidates).map(name => <option key={name}>{name}</option>)}
-    </select></label>
-    <label>Niveau<select aria-label="Niveau" value={level} onChange={event => onLevel(event.target.value)}>
-      <option value="">Tous les niveaux</option>{LEVELS.map(name => <option key={name}>{name}</option>)}
-    </select></label>
+    <label>Classe<SearchableSelect label="Classe" value={className} onChange={onClass}>
+      <option value="">Toutes les classes</option>{classesOf(candidates).map(name => <option key={name} value={name}>{name}</option>)}
+    </SearchableSelect></label>
+    <label>Niveau<SearchableSelect label="Niveau" value={level} onChange={onLevel}>
+      <option value="">Tous les niveaux</option>{LEVELS.map(name => <option key={name} value={name}>{name}</option>)}
+    </SearchableSelect></label>
   </>
 }
 
@@ -87,11 +88,13 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
     <form className="results-form" onSubmit={event => void saveCandidate(event)}>
       <label>Prénom<input required maxLength={60} value={person.givenName} onChange={event => setPerson({ ...person, givenName: event.target.value })} /></label>
       <label>Nom<input required maxLength={60} value={person.familyName} onChange={event => setPerson({ ...person, familyName: event.target.value })} /></label>
-      <label>Classe<input required maxLength={50} list="results-classes" value={person.className} onChange={event => setPerson({ ...person, className: event.target.value })} /></label>
-      <label>Niveau<select aria-label="Niveau" value={person.level} onChange={event => setPerson({ ...person, level: event.target.value as Level })}>
-        {LEVELS.map(name => <option key={name}>{name}</option>)}
-      </select></label>
-      <datalist id="results-classes">{classesOf(data.candidates).map(name => <option key={name} value={name} />)}</datalist>
+      <label>Classe<SearchableSelect label="Classe" allowCustom required maxLength={50} value={person.className}
+        onChange={className => setPerson({ ...person, className })}>
+        {classesOf(data.candidates).map(name => <option key={name} value={name}>{name}</option>)}
+      </SearchableSelect></label>
+      <label>Niveau<SearchableSelect label="Niveau" value={person.level} onChange={value => setPerson({ ...person, level: value as Level })}>
+        {LEVELS.map(name => <option key={name} value={name}>{name}</option>)}
+      </SearchableSelect></label>
       <div className="results-actions">
         <button className="button small" disabled={busy}>{editing ? 'Enregistrer le candidat' : 'Ajouter le candidat'}</button>
         {editing && <button type="button" className="topbar-text-btn" onClick={() => { setEditing(''); setPerson(blank()) }}>Annuler</button>}
@@ -119,9 +122,9 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
     {feedback && <p role="status">{feedback}</p>}
     <div className="results-filters"><Filters candidates={data.candidates} {...{ className, level, onClass: setClassName, onLevel: setLevel }} /></div>
     <div className="results-actions">
-      <label>Format d’export<select value={format} onChange={event => setFormat(event.target.value === 'csv' ? 'csv' : 'xlsx')}>
+      <label>Format d’export<SearchableSelect label="Format d’export" value={format} onChange={value => setFormat(value === 'csv' ? 'csv' : 'xlsx')}>
         <option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option>
-      </select></label>
+      </SearchableSelect></label>
       <button type="button" className="button small" disabled={fileBusy || !shown.length} onClick={() => void exportRoster()}>Exporter les candidats affichés</button>
     </div>
     <div className="results-table-scroll"><table className="results-table">

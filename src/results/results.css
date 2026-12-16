@@ -80,6 +80,12 @@
   outline-offset: 2px;
 }
 .results-main [aria-invalid=true] { border-color: #b32043 !important; background: #fff1f3 !important; }
+.results-select { display: block; min-width: 0; }
+.results-main .results-select-input { width: 100%; min-height: 44px; padding-inline-end: 2rem; }
+.results-select .select-caret { pointer-events: none; }
+.results-select-menu .select-option[aria-selected=true] { background: var(--lavender, #eee6ff); color: var(--ink); }
+.results-select-menu[data-empty] { pointer-events: none; }
+.results-select-menu .results-select-empty { padding: .65rem .8rem; color: var(--muted); }
 .results-filters { margin: 14px 0; }
 .results-filters > label { min-width: 135px; }
 .results-table-scroll { max-width: 100%; overflow-x: auto; margin: 12px 0; }
@@ -100,6 +106,7 @@
 .results-marks thead th:not(:first-child) { min-width: 6.5rem; max-width: 13rem; white-space: normal; }
 .results-marks input { width: 5.7rem; }
 .results-exercises input:not([type=number]) { min-width: min(15rem, 65vw); width: 100%; }
+.results-exercises .results-select-input:not([type=number]) { min-width: min(11rem, 55vw); }
 .results-exercises input[type=number] { width: 7rem; }
 .results-import { border: 1px solid var(--line); border-radius: 9px; margin: 12px 0; padding: 11px 14px; }
 .results-import summary { cursor: pointer; color: #562d8f; font-weight: 690; }

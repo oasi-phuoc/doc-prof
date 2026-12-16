@@ -39,6 +39,15 @@ try {
   await context.addInitScript(() => localStorage.setItem('clairfle-fiche-sync', 'fixture-results-admin'))
   const page = await context.newPage()
   page.setDefaultTimeout(90_000)
+  async function selectResultOption(label, query, expected) {
+    const input = page.getByRole('combobox', { name: label, exact: true })
+    await input.fill(query)
+    const option = page.getByRole('option', { name: expected, exact: true })
+    await option.waitFor()
+    assert.equal(await input.getAttribute('aria-activedescendant'), await option.getAttribute('id'))
+    await input.press('Enter')
+    assert.equal(await input.inputValue(), expected)
+  }
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   let revision = 1
@@ -58,7 +67,7 @@ try {
   assert.match(await page.getByRole('table', { name: 'Écarts par compétence' }).innerText(), /Calcul/)
 
   await page.getByRole('button', { name: 'Saisie des points' }).click()
-  await page.getByLabel('Test sélectionné').selectOption('test-0')
+  await selectResultOption('Test sélectionné', 'sept', 'Septembre')
   const camilleA = page.getByRole('textbox', { name: 'Martin Camille · Calcul · sur 5' })
   const camilleB = page.getByRole('textbox', { name: 'Martin Camille · Mesure · sur 5' })
   const noraB = page.getByRole('textbox', { name: 'Meyer Nora · Mesure · sur 5' })
@@ -105,7 +114,7 @@ try {
   assert.deepEqual(data.marks['test-0'].nora.confirmedOverMax, { B: 7 })
 
   await page.getByRole('button', { name: 'Graphiques', exact: true }).click()
-  await page.getByLabel('Test sélectionné').selectOption('tcf')
+  await selectResultOption('Test sélectionné', 'tcf de decembre', 'TCF de décembre')
   const skills = page.getByLabel('Résultats par compétence TCF')
   await skills.waitFor()
   assert.equal(await page.getByLabel('Graphique du semestre').count(), 0)
@@ -113,11 +122,20 @@ try {
   assert.deepEqual(await classRates.allTextContents(), ['70 %', '70 %', '70 %', '30 %'])
   assert.equal(new Set(await skills.locator('.results-competence-bars .results-track > span')
     .evaluateAll(bars => bars.map(bar => getComputedStyle(bar).backgroundColor))).size, 4)
-  await page.getByLabel('Comparer par').selectOption('candidats')
-  await page.getByLabel('Fiche élève').selectOption('candidat:camille')
+  const comparison = page.getByRole('combobox', { name: 'Comparer par', exact: true })
+  await comparison.click()
+  await comparison.press('ArrowUp')
+  assert.equal(await page.getByRole('option', { name: 'Élève', exact: true }).getAttribute('aria-selected'), 'true')
+  await comparison.press('Enter')
+  assert.equal(await comparison.inputValue(), 'Élève')
+  await selectResultOption('Fiche élève', 'camille', 'Martin Camille · 1C · CSC')
+  await comparison.fill('sans correspondance')
+  await page.getByText('Aucun choix correspondant', { exact: true }).waitFor()
+  await comparison.press('Escape')
+  assert.equal(await comparison.inputValue(), 'Élève')
   assert.deepEqual(await classRates.allTextContents(), ['90 %', '50 %', '70 %', '30 %'])
   await page.getByRole('button', { name: 'Tests et barèmes', exact: true }).click()
-  assert.equal(await page.getByLabel('Compétence de l’exercice 1', { exact: true }).inputValue(), 'CO')
+  assert.equal(await page.getByLabel('Compétence de l’exercice 1', { exact: true }).inputValue(), 'Compréhension orale')
   assert.equal(await page.getByLabel('Semestre de l’exercice 1', { exact: true }).count(), 0)
 
   await page.getByRole('button', { name: 'Candidats', exact: true }).click()
@@ -133,7 +151,7 @@ try {
   await page.getByRole('button', { name: 'Importer la liste' }).click()
   await page.getByText('Gómez Maya', { exact: true }).waitFor()
   for (const format of ['xlsx', 'csv']) {
-    await page.getByLabel('Format d’export').selectOption(format)
+    await selectResultOption('Format d’export', format, format === 'csv' ? 'CSV (.csv)' : 'Excel (.xlsx)')
     const download = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Exporter les candidats affichés' }).click()
     assert.equal((await download).suggestedFilename(), `candidats.${format}`)
