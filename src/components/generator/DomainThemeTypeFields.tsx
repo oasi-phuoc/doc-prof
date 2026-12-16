@@ -21,6 +21,7 @@ import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/m
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
+import { geometryStoryOptions, geometryStoryQuestionLimit, geometryStoryVariants } from '@/math/geometry-story-problems'
 import { COMPLEX_PROBLEMS, complexProblemOptions } from '@/math/complex-problems'
 import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, groupedProblemQuestionLimit, isGroupedProblemSource,
   problemFamilyDefaultCount, problemSelectionForOperations } from '@/math/grouped-problems'
@@ -208,15 +209,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     quadPool,
   } = p
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
+  const storyVariants = geometryStoryVariants(activeBlock.exerciseType)
   const problemOperation = groupedProblemOperationFilter(activeBlock.exerciseType, activeBlock.problemSelection)
-  const problemOptions = groupedProblemOptions(activeBlock.exerciseType, problemOperation)
+  const problemOptions = geometryStoryOptions(activeBlock.exerciseType, activeBlock.geometryWorkshopVariant) ?? groupedProblemOptions(activeBlock.exerciseType, problemOperation)
   const problemOperations = groupedProblemOperations(activeBlock.exerciseType)
   const selectedProblem = problemOptions?.some(({ id }) => id === activeBlock.problemSelection)
     ? activeBlock.problemSelection : ''
   const selectProblem = (problemSelection?: string) => {
     const type = activeBlock.exerciseType
-    const count = problemFamilyDefaultCount(type)
-    const limit = groupedProblemQuestionLimit(type, problemSelection) ?? count
+    const count = storyVariants ? exerciseTypeById[type]?.preferredCount ?? 3 : problemFamilyDefaultCount(type)
+    const limit = geometryStoryQuestionLimit(type, activeBlock.geometryWorkshopVariant, problemSelection) ?? groupedProblemQuestionLimit(type, problemSelection) ?? count
     updatePage({ ...clearLibreContentFreeze(), problemSelection, count: Math.min(count, limit) })
   }
   const sequenceMax = activeBlock.exerciseType === NUMBER_SEQUENCE ? sequenceStepLimit(activeBlock.difficulty ?? 'moyen',
@@ -243,7 +245,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const operationTable = isOperationTable(activeBlock.exerciseType)
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
   const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants ||
-    comparisonFormat || workshopVariants || isReperageFormes(activeBlock.exerciseType) ||
+    comparisonFormat || workshopVariants || storyVariants || isReperageFormes(activeBlock.exerciseType) ||
     [geometryPractice.coordinates, CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const isPq = activePage.domain === LOGISTIQUE_PQ_DOMAIN
@@ -1134,6 +1136,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 {complexProblemOptions.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
               </SelectBox>}
               {problemOptions ? <>
+                {storyVariants && <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant ?? 'mixte'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value, problemSelection: undefined,
+                    count: Math.min(activeBlock.count, geometryStoryQuestionLimit(activeBlock.exerciseType, value) ?? activeBlock.count) })}>
+                  {Object.entries(storyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>}
                 {problemOperations.length > 1 && <SelectBox label="Opération du problème" value={problemOperation}
                   onChange={operation => selectProblem(problemSelectionForOperations(operation))}>
                   <option value="">Toutes</option>
@@ -1163,7 +1170,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                         {(['a1', 'a2'] as const).map(level => {
                           const active = (activeBlock.problemTextLevel ?? 'a1') === level
                           return <button key={level} type="button" className={active ? 'active' : ''}
-                            aria-pressed={active} onClick={() => updatePage({ problemTextLevel: level })}>{level.toUpperCase()}</button>
+                            aria-pressed={active} onClick={() => updatePage({ problemTextLevel: level })}>{storyVariants && level === 'a1' ? 'FALC' : level.toUpperCase()}</button>
                         })}
                       </div>
                     </div>

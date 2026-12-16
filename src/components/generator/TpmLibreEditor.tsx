@@ -54,6 +54,7 @@ import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompos
 import { algebraProblemOptions, rollAlgebraProblem } from '@/math/word-problems'
 import type { ProblemValueBounds } from '@/math/problem-number-source'
 import { groupedProblemItems, groupedProblemOptions, isGroupedProblem } from '@/math/grouped-problems'
+import { geometryStoryItems, geometryStoryOptions, isGeometryStoryProblem } from '@/math/geometry-story-problems'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { problemNumberSource } from '@/math/problem-number-source'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
@@ -690,6 +691,14 @@ export function TpmLibreEditor({
     }
     if (isGroupedProblem(exerciseType)) {
       const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile', undefined, problemDecimalPlaces, problemBounds)
+      if (next) patch(index, { ...next, points: items[index]?.points })
+      return
+    }
+    if (isGeometryStoryProblem(exerciseType)) {
+      const used = new Set(items.map(item => item.problemTemplateId))
+      const variant = items[index]?.geometryStory?.source.variant
+      const next = geometryStoryItems(exerciseType, items.length + 1, createRng(seed), variant)
+        .find(item => !used.has(item.problemTemplateId))
       if (next) patch(index, { ...next, points: items[index]?.points })
       return
     }
@@ -2784,7 +2793,8 @@ function renderFields(
     const vars = item.problemVars ?? {}
     const algebraOptions = algebraProblemOptions(exerciseType)
     const groupedOptions = groupedProblemOptions(exerciseType)
-    const problemOptions = groupedOptions ?? algebraOptions ?? problemOptionsForExercise(exerciseType)
+    const storyOptions = item.geometryStory && geometryStoryOptions(exerciseType, item.geometryStory.source.variant)
+    const problemOptions = storyOptions ?? groupedOptions ?? algebraOptions ?? problemOptionsForExercise(exerciseType)
     const commitVar = (key: string, raw: string) => {
       const n = parseFrNumber(raw)
       if (n == null) return
@@ -2803,12 +2813,17 @@ function renderFields(
               value={item.problemTemplateId ?? problemOptions[0]?.id ?? ''}
               ariaLabel={`Choisir le problème ${index + 1}`}
               options={[
-                ...(groupedOptions ? [{ value: '', label: 'Aléatoire' }] : []),
+                ...(groupedOptions || storyOptions ? [{ value: '', label: 'Aléatoire' }] : []),
                 ...problemOptions.map((o) => ({ value: o.id, label: o.label })),
               ]}
               onChange={(id) => {
                 libreProblemRoll = (libreProblemRoll + 1) >>> 0
                 const rng = createRng((id.length * 997 + libreProblemRoll * 2654435761) >>> 0)
+                if (isGeometryStoryProblem(exerciseType)) {
+                  const [one] = geometryStoryItems(exerciseType, 1, rng, item.geometryStory?.source.variant, id)
+                  if (one) patch(index, { ...one, points: item.points })
+                  return
+                }
                 if (isGroupedProblem(exerciseType)) {
                   const [one] = groupedProblemItems(exerciseType, 1, rng, 'facile', id, problemDecimalPlaces, problemBounds)
                   if (one) patch(index, { ...one, points: item.points })

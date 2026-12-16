@@ -44,6 +44,7 @@ import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { CLASSIFY_ANGLES } from './geometry-practice'
 import { FIGURE_PROPERTIES } from './figures-school'
+import { geometryStoryTypes } from './geometry-story-problems'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
@@ -1127,6 +1128,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('aires-composees-quadrillage', 'aires', 'Aire d’une figure composée', 'Trouver une aire en découpant ou en complétant une figure.', 'Écrivez le calcul de l’aire de chaque figure.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('aires-perimetres-comparer', 'aires', 'Comparer les aires et les périmètres', 'Comparer des figures de même aire ou de même périmètre.', 'Comparez l’aire et le périmètre des figures.', 'geo', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
 
+  ...geometryStoryTypes,
   t('volumes-cube', 'volumes', 'Cube', 'Volume d’un cube.', 'Calculez le volume.', 'geo', { figure: 'cube', preferredColumns: 2 }),
   t('volumes-pave', 'volumes', 'Pavé droit', 'Volume L × l × h.', 'Calculez le volume.', 'geo', { figure: 'cuboid', preferredColumns: 2 }),
   t('volumes-quadrilatere', 'volumes', 'Cube ou pavé droit', 'Calculer le volume d’un cube ou d’un pavé droit.', 'Calculez le volume.', 'geo', { preferredColumns: 2 }),

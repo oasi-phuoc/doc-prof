@@ -19,6 +19,7 @@ import { isProtectedGrammarCo, type GrammarPresentation } from '@/grammaire/curr
 import { isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isFalcProblem } from '@/math/falc-problems'
+import { isGeometryStoryProblem } from '@/math/geometry-story-problems'
 import { isVieScolaireTheoryType, isVieScolaireType } from '@/vie-scolaire/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { isSocieteTheoryType, isSocieteType, isSocieteVocabType } from '@/societe/types'
@@ -175,7 +176,7 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if (wordKind === 'syllabe-son' || wordKind === 'syllabe-son-qr' || wordKind === 'syllabes-prononcer') return 'syllabes-audio'
   if (wordKind === 'ecouter' || wordKind === 'ecouter-image') return 'ecoute-de-mots'
   if (logistics || domain === LOGISTIQUE_PQ_DOMAIN || domain === 'alicia' && exerciseType === 'alicia-voca-phrase' ||
-    domain === 'algèbre' && isFalcProblem(exerciseType) || domain === 'société' && isSocieteType(exerciseType) ||
+    domain === 'algèbre' && isFalcProblem(exerciseType) || geometry && isGeometryStoryProblem(exerciseType) || domain === 'société' && isSocieteType(exerciseType) ||
     domain === 'vie-scolaire' && isVieScolaireType(exerciseType)) return 'question-simple'
   if (domain === 'grammaire' && isGrammaireExerciseType(exerciseType)) {
     if (isProtectedGrammarCo(exerciseType)) return 'audio-grammaire'

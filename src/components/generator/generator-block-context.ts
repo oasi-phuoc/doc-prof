@@ -1,5 +1,6 @@
 import { FRACTION_STRIPS } from '@/math/fraction-exercises'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
+import { geometryStoryQuestionLimit, isGeometryStoryProblem } from '@/math/geometry-story-problems'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { PERCENTAGE_BENCHMARKS } from '@/math/percentage-practice'
 import { PROPORTION_TABLE } from '@/math/proportion-worksheet'
@@ -188,6 +189,7 @@ const isAlphaSyllabeTableCols =
 const isAlphaPrononcerCols = isAlphabetisation && soutienKind === 'syllabes-prononcer'
 /** Types sans option colonnes. */
 const hideColumnsOption =
+  isGeometryStoryProblem(activeBlock.exerciseType) ||
   [DECIMAL_EQUAL_RESULTS, FIGURE_PROPERTIES, PERCENTAGE_BENCHMARKS, PROPORTION_TABLE, READ_TEMPERATURE, RELATIVE_LINE, TEMPERATURE_VARIATION].includes(activeBlock.exerciseType) || isDecimalSurfaceCalculation(activeBlock.exerciseType) ||
   isSingleMeasurementScene(activeBlock.exerciseType) ||
   [FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS].includes(activeBlock.exerciseType) ||
@@ -320,6 +322,7 @@ const maxQuestions = pqMaxQuestions ?? (logisticsCap === undefined ? undefined :
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS ? countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) : undefined)
   ?? (colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) ? COLOR_BEAMS_MAX_DISCS : undefined)
   ?? (comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : undefined)
+  ?? geometryStoryQuestionLimit(activeBlock.exerciseType, activeBlock.geometryWorkshopVariant, activeBlock.problemSelection)
   ?? groupedProblemQuestionLimit(activeBlock.exerciseType, activeBlock.problemSelection)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)

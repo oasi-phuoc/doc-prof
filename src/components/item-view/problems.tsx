@@ -26,6 +26,7 @@ import { problemAid } from '@/math/problem-help'
 import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
+import { GeometryStoryPlan } from './geometry-story-plan'
 import { GroupedProblemActionSequence, GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
 import { problemActionSequence } from '@/math/problem-action-sequences'
 import { problemReadingText } from '@/math/problem-statement'
@@ -1179,23 +1180,28 @@ export function ProblemResponseFields({ item, show, draftGrid = true, overlay = 
   draftGrid?: boolean
   overlay?: boolean
 }) {
-  const calculation = show && item.calcAnswer ? <strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong> : null
   return <>
-      <div className="problem-field">
-        <span className="field-label">Calcul</span>
-        <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
-          {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
-        </div>
-      </div>
-      <div className="problem-response-line">
-        <span className="response-label">{item.shortProblem ? 'Réponse' : 'Phrase réponse :'}</span>
-        {show ? (
-          <strong className="filled-answer response-value">{item.responseAnswer ?? item.answer}</strong>
-        ) : (
-          <span className="answer-line-field">{'\u00a0'}</span>
-        )}
-      </div>
+    <ProblemCalculationField draftGrid={draftGrid} overlay={overlay} solution={show ? item.calcAnswer : undefined} />
+    <ProblemReplyField short={Boolean(item.shortProblem)} solution={show ? item.responseAnswer ?? item.answer : undefined} />
   </>
+}
+
+function ProblemCalculationField({ draftGrid, overlay, solution }: { draftGrid: boolean; overlay: boolean; solution?: string }) {
+  const calculation = solution ? <strong className="filled-answer draft-pad-answer">{solution}</strong> : null
+  return <div className="problem-field">
+    <span className="field-label">Calcul</span>
+    <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
+      {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
+    </div>
+  </div>
+}
+
+function ProblemReplyField({ short, solution }: { short: boolean; solution?: string }) {
+  return <div className="problem-response-line">
+    <span className="response-label">{short ? 'Réponse' : 'Phrase réponse :'}</span>
+    {solution !== undefined ? <strong className="filled-answer response-value">{solution}</strong>
+      : <span className="answer-line-field">{'\u00a0'}</span>}
+  </div>
 }
 
 export function ProblemBlock({
@@ -1216,6 +1222,35 @@ export function ProblemBlock({
   textLevel?: import('@/math/types').ProblemTextLevel
 }) {
   const show = mode === 'answers'
+  if (item.geometryStory) {
+    const story = item.geometryStory
+    const paragraph = textLevel === 'a2' && !showHelp
+    const multiple = story.parts.length > 1
+    return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined}>
+      <h4 className="geometry-story-title">{story.title}</h4>
+      <div className="geometry-story-intro" data-with-plan={showHelp || undefined}>
+        <p className="problem-prompt" data-problem-presentation={showHelp ? 'images' : textLevel}>
+          {paragraph ? renderMathInstruction(story.a2) : story.falc.map((line, index) => (
+            <Fragment key={index}>{index > 0 && <br />}{renderMathInstruction(line)}</Fragment>
+          ))}
+        </p>
+        {showHelp && <GeometryStoryPlan story={story} />}
+      </div>
+      <div className="geometry-story-work">
+        {multiple && <ProblemCalculationField draftGrid={draftGrid} overlay
+          solution={show ? story.parts.map((part, i) => `${i + 1}. ${part.calcAnswer}`).join('\n') : undefined} />}
+        <div className="geometry-story-parts">
+          {story.parts.map((part, index) => <section className="geometry-story-part" key={index}>
+            <p className="problem-prompt"><strong className="problem-question">
+              {multiple && `${index + 1}. `}{renderMathInstruction(part.question)}
+            </strong></p>
+            {multiple ? <ProblemReplyField short solution={show ? part.responseAnswer : undefined} />
+              : <ProblemResponseFields item={part} show={show} draftGrid={draftGrid} overlay />}
+          </section>)}
+        </div>
+      </div>
+    </div>
+  }
   if (item.complexProblem) {
     const { title, image, cards, question, crateLabels } = item.complexProblem
     return <div className="problem-block complex-problem" data-math-problem>

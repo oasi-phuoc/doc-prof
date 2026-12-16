@@ -1,4 +1,5 @@
 import { mathGlossaryCompletionBank } from './glossary-banks'
+import { geometryStoryItems, isGeometryStoryProblem } from './geometry-story-problems'
 import { FRACTION_OPERATIONS, fractionComparisonItems, fractionOperationItems } from './fraction-exercises'
 import { measurementPictures } from './measurement-pictures'
 import { isMentalArithmetic, mentalArithmeticSettings, SUBTRACTION_MENTAL, pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
@@ -136,6 +137,7 @@ export function generateItems(
   const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
     ? configuredType === ADDITION_COLUMN ? LEGACY_ADDITION_COLUMN : LEGACY_SUBTRACTION_COLUMN
     : configuredType
+  if (isGeometryStoryProblem(typeId)) return geometryStoryItems(typeId, count, rng, coordOptions?.geometryWorkshopVariant)
   if (typeId === PERIMETER_FIGURES || typeId === PERIMETER_MISSING) {
     return perimeterFigureItems(rng, count, difficulty, coordOptions?.numeracyVariant, range, typeId === PERIMETER_MISSING)
   }

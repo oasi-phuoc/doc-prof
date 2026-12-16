@@ -1,0 +1,36 @@
+.sheet-body:has(> :is([data-exercise-type="perimetres-problemes"], [data-exercise-type="aires-problemes"])):has(+ .doc-footer) {
+  padding-block-end: 25px;
+}
+.problem-block.geometry-story { gap: .45em; }
+.geometry-story .geometry-story-title { margin: 0; color: var(--theme-color, var(--purple)); }
+.problem-block.geometry-story[data-math-problem] .problem-prompt { font-size: .94em; line-height: 1.23; margin: 0; }
+.geometry-story-intro[data-with-plan] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: .8em;
+  align-items: start;
+}
+.geometry-story-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  margin: 0;
+}
+.geometry-story-plan img { display: block; width: 100%; height: 25mm; object-fit: contain; }
+.geometry-story-work, .geometry-story-parts { display: grid; gap: .35em; }
+.geometry-story[data-story-multiple] .draft-pad { height: 26mm; min-height: 26mm; }
+.geometry-story .draft-pad-answer { white-space: pre-line; }
+.geometry-story-part { break-inside: avoid; }
+.a5-half .geometry-story { font-size: .92em; line-height: 1.25; }
+.a5-half .geometry-story-intro[data-with-plan] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.a5-half .geometry-story-plan { grid-template-columns: minmax(0, 1fr); }
+.a5-half .geometry-story-plan img { height: 10mm; }
+.a5-half .geometry-story-plan img:last-child { height: 16mm; }
+.a5-half .geometry-story[data-story-multiple] .geometry-story-work {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: .75em;
+}
+.a5-half .geometry-story .draft-pad { height: 27mm; min-height: 27mm; }
+.a5-half .geometry-story .problem-response-line { margin-top: 2px; padding: 0; }
+.a5-half .geometry-story[data-story-multiple] .problem-response-line:has(.response-value) .response-label { display: none; }
+.a5-half .geometry-story[data-story-multiple] .response-value { font-size: .94em; line-height: 1.2; }

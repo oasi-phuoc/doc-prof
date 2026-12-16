@@ -685,6 +685,7 @@ export type MathItem = {
   orderCompact?: boolean
   calcAnswer?: string
   shortProblem?: import('./short-problems').ShortProblem
+  geometryStory?: import('./geometry-story-problems').GeometryStoryProblem
   numberDrawing?: import('./number-reading').NumberDrawing
   countingCase?: import('./counting-collections').CountingCase
   illustratedArithmetic?: import('./illustrated-arithmetic').IllustratedArithmetic

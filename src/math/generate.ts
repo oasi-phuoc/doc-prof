@@ -46,6 +46,7 @@ import { logistiquePqInterviewDocuments, logistiquePqInterviewSubject, logistiqu
 import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
+import { geometryStoryItems, isGeometryStoryProblem } from './geometry-story-problems'
 import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
 import { groupedProblemItems, isGroupedProblem, problemFamilyMinimumCount } from './grouped-problems'
 import { reviseSavedProblemWording } from './problem-number-source'
@@ -234,6 +235,10 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const values = math ? worksheetValueRange(config, false) : undefined
   const range = values ?? numberRangeFrom(config)
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
+  if (isGeometryStoryProblem(config.exerciseType)) return {
+    title: fallbackTitle, instruction: type?.instruction ?? '',
+    items: geometryStoryItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.problemSelection),
+  }
   if (config.exerciseType === COMPLEX_PROBLEMS) return {
     title: fallbackTitle, instruction: type?.instruction ?? '',
     items: complexProblemItems(config.count, difficulty, rng, config.problemSelection),
@@ -1507,7 +1512,7 @@ export function buildPage(
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
-      problemTextLevel: isGroupedProblem(block.exerciseType) ? block.problemTextLevel : undefined,
+      problemTextLevel: isGroupedProblem(block.exerciseType) || isGeometryStoryProblem(block.exerciseType) ? block.problemTextLevel : undefined,
       additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(activitySeed) : undefined,
@@ -1616,7 +1621,7 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 }
 
 export function worksheetActivityCanContinue(type: string): boolean {
-  return isWorksheetPractice(type) || isMeasurementWorkshop(type) || isReadingChartExercise(type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
+  return isGeometryStoryProblem(type) || isWorksheetPractice(type) || isMeasurementWorkshop(type) || isReadingChartExercise(type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
     isGeometryWorkshop(type) || isIsometryExercise(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
     [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, geometryPractice.coordinates, reperageExercises.quadrants, SIDE_VIEW, TOP_VIEW, CAMERA_VIEWS, CHOOSE_SOLID, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS,
@@ -1631,6 +1636,8 @@ function activityNumberSpan(type: string, items: readonly MathItem[]) {
 
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
+  // La variante aléatoire peut mélanger les énoncés courts et les situations à trois questions.
+  if (isGeometryStoryProblem(type)) return 1
   if (isIsometryExercise(type)) return 1
   if (type === DRAW_SOLID_VIEWS || type === LABEL_SOLID_VIEWS || type === CHOOSE_SOLID || type === CAMERA_VIEWS) return 2
   if (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) return 1

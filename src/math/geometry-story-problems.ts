@@ -1,0 +1,456 @@
+import { geometryProblemSituations } from './geometry-problem-situations'
+import { int, shuffle, type Rng } from './rng'
+import type { ProblemNumber } from './fixed-problem-values'
+import type { ExerciseType, MathItem } from './types'
+
+export const PERIMETER_STORIES = 'perimetres-problemes'
+export const AREA_STORIES = 'aires-problemes'
+const STORIES_PER_VARIANT = geometryProblemSituations.length
+const PI = 3.14
+const commonShapes = {
+  carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
+  losange: 'Losange', trapeze: 'Trapèze', disque: 'Disque', 'demi-disque': 'Demi-disque',
+} as const
+const areaVariants = { ...commonShapes, combine: 'Formes combinées' } as const
+const perimeterVariants = { ...commonShapes, disque: 'Cercle', polygone: 'Polygone', combine: 'Formes combinées' } as const
+const variantLabels = { [PERIMETER_STORIES]: perimeterVariants, [AREA_STORIES]: areaVariants }
+
+type StoryType = keyof typeof variantLabels
+type StoryVariant = keyof typeof perimeterVariants
+type SimpleShape = Exclude<StoryVariant, 'combine'>
+type Point = readonly [number, number]
+export type StoryShape = { points: Point[]; hole?: boolean } | { center: Point; radius: number; half?: boolean; hole?: boolean }
+export type StorySketch = {
+  shapes: StoryShape[]
+  guides?: [Point, Point][]
+  labels?: { at: Point; text: string }[]
+}
+type Unit = 'm' | 'cm'
+type Fact = readonly [name: string, value: number]
+type Inverse = { index: number; expression: string }
+type Measurement = { facts: Fact[]; value: number; expression: string; inverse?: Inverse }
+type Case = { plan: StorySketch; perimeter: Measurement; area: Measurement }
+type Answer = { question: string; calcAnswer: string; responseAnswer: string; answer: string }
+type StoryContent = { plan: StorySketch; facts: string[]; parts: Answer[] }
+export type GeometryStoryProblem = {
+  source: { type: StoryType; variant: StoryVariant; index: number }
+  title: string
+  falc: string[]
+  a2: string
+  illustration: string
+  plan: StorySketch
+  parts: Answer[]
+}
+
+export function isGeometryStoryProblem(type: string): type is StoryType {
+  return Object.hasOwn(variantLabels, type)
+}
+
+export function geometryStoryVariants(type: string): Readonly<Partial<Record<StoryVariant | 'mixte', string>>> | undefined {
+  if (isGeometryStoryProblem(type)) return { mixte: 'Toutes les variantes · aléatoire', ...variantLabels[type] }
+}
+
+function variantsFor(type: StoryType): StoryVariant[] {
+  return Object.keys(variantLabels[type]) as StoryVariant[]
+}
+
+function storyId(type: StoryType, variant: StoryVariant, index: number) {
+  return `${type}-${variant}-${index + 1}`
+}
+
+function catalogue(type: StoryType, variant?: string) {
+  return variantsFor(type).filter(key => !variant || variant === 'mixte' || !Object.hasOwn(variantLabels[type], variant) || key === variant)
+    .flatMap(key => geometryProblemSituations.map(([title], index) => ({ id: storyId(type, key, index), key, title, index })))
+}
+
+export function geometryStoryOptions(type: string, variant?: string) {
+  if (!isGeometryStoryProblem(type)) return
+  const mix = !variant || variant === 'mixte'
+  const labels: Partial<Record<StoryVariant, string>> = variantLabels[type]
+  return catalogue(type, variant).map(({ id, key, title }) => ({ id, label: mix ? `${title} · ${labels[key]}` : title }))
+}
+
+export function geometryStoryQuestionLimit(type: string, variant?: string, selection?: string) {
+  if (!isGeometryStoryProblem(type)) return
+  if (selection && catalogue(type, variant).some(({ id }) => id === selection)) return 1
+  return variant && Object.hasOwn(variantLabels[type], variant) ? STORIES_PER_VARIANT : variantsFor(type).length * STORIES_PER_VARIANT
+}
+
+export const geometryStoryTypes: ExerciseType[] = ([PERIMETER_STORIES, AREA_STORIES] as const).map(id => ({
+  id, topic: id === PERIMETER_STORIES ? 'perimetres' : 'aires', label: 'Problèmes', visual: 'texte',
+  description: id === PERIMETER_STORIES ? 'Résoudre des problèmes de périmètre dans des situations concrètes.'
+    : 'Résoudre des problèmes d’aire dans des situations concrètes.',
+  instruction: 'Lisez la situation. Écrivez vos calculs et répondez à chaque question.',
+  preferredColumns: 1, preferredCount: 3, maxCount: variantsFor(id).length * STORIES_PER_VARIANT, supportsNumberRange: false,
+}))
+
+const format = new Intl.NumberFormat('fr-CH', { maximumFractionDigits: 6, useGrouping: false })
+const n = (value: number) => format.format(value).replace('.', ',')
+const piText = 'Prenez π = 3,14.'
+const rectangle = (x: number, y: number, w: number, h: number): StoryShape => ({ points: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] })
+const polygon = (...points: Point[]): StorySketch => ({ shapes: [{ points }] })
+const measured = (facts: Fact[], value: number, expression: string, missing?: number, inverse?: string): Measurement => ({
+  facts, value, expression, inverse: missing !== undefined && inverse ? { index: missing, expression: inverse } : undefined,
+})
+
+function shapeCase(shape: SimpleShape, scale: number, span: number): Case {
+  const side = 3 * scale + span
+  const long = side + span + 3
+  switch (shape) {
+    case 'carre':
+      return {
+        plan: { shapes: [rectangle(0, 0, side, side)] },
+        perimeter: measured([['Le côté', side]], 4 * side, `4 × ${side}`, 0, `${4 * side} ÷ 4`),
+        area: measured([['Le côté', side]], side ** 2, `${side} × ${side}`),
+      }
+    case 'rectangle':
+      return {
+        plan: { shapes: [rectangle(0, 0, long, side)] },
+        perimeter: measured([['La longueur', long], ['La largeur', side]], 2 * (long + side), `2 × (${long} + ${side})`, 1, `${2 * (long + side)} ÷ 2 − ${long}`),
+        area: measured([['La longueur', long], ['La largeur', side]], long * side, `${long} × ${side}`, 1, `${long * side} ÷ ${long}`),
+      }
+    case 'triangle': {
+      const a = 4 * scale, b = 3 * scale, c = 5 * scale
+      return {
+        plan: polygon([0, 0], [a, 0], [0, b]),
+        perimeter: measured([['La base', a], ['Le côté vertical', b], ['Le côté oblique', c]], a + b + c, `${a} + ${b} + ${c}`, 2, `${a + b + c} − ${a} − ${b}`),
+        area: measured([['La base', a], ['La hauteur', b]], a * b / 2, `${a} × ${b} ÷ 2`, 1, `${a * b / 2} × 2 ÷ ${a}`),
+      }
+    }
+    case 'parallelogramme': {
+      const skew = 3 * scale, h = 4 * scale, slant = 5 * scale
+      return {
+        plan: { ...polygon([0, h], [long, h], [long + skew, 0], [skew, 0]), guides: [[[skew, 0], [skew, h]]] },
+        perimeter: measured([['La base', long], ['Le côté oblique', slant]], 2 * (long + slant), `2 × (${long} + ${slant})`, 1, `${2 * (long + slant)} ÷ 2 − ${long}`),
+        area: measured([['La base', long], ['La hauteur', h]], long * h, `${long} × ${h}`, 1, `${long * h} ÷ ${long}`),
+      }
+    }
+    case 'losange': {
+      const a = 3 * scale, b = 4 * scale, edge = 5 * scale
+      return {
+        plan: { ...polygon([-a, 0], [0, -b], [a, 0], [0, b]), guides: [[[-a, 0], [a, 0]], [[0, -b], [0, b]]] },
+        perimeter: measured([['Le côté', edge]], 4 * edge, `4 × ${edge}`, 0, `${4 * edge} ÷ 4`),
+        area: measured([['La petite diagonale', 2 * a], ['La grande diagonale', 2 * b]], 2 * a * b, `${2 * a} × ${2 * b} ÷ 2`, 1, `${2 * a * b} × 2 ÷ ${2 * a}`),
+      }
+    }
+    case 'trapeze': {
+      const small = side, large = small + 6 * scale, h = 4 * scale, slant = 5 * scale
+      const perimeter = small + large + 2 * slant, area = (small + large) * h / 2
+      return {
+        plan: { ...polygon([0, h], [large, h], [large - 3 * scale, 0], [3 * scale, 0]), guides: [[[3 * scale, 0], [3 * scale, h]]] },
+        perimeter: measured([['La petite base', small], ['La grande base', large], ['Chaque côté oblique', slant]], perimeter, `${small} + ${large} + 2 × ${slant}`, 1, `${perimeter} − ${small} − 2 × ${slant}`),
+        area: measured([['La petite base', small], ['La grande base', large], ['La hauteur', h]], area, `(${small} + ${large}) × ${h} ÷ 2`, 2, `${area} × 2 ÷ (${small} + ${large})`),
+      }
+    }
+    case 'disque':
+      return {
+        plan: { shapes: [{ center: [0, 0], radius: side }], guides: [[[0, 0], [side, 0]]] },
+        perimeter: measured([['Le rayon', side]], 2 * PI * side, `2 × 3,14 × ${side}`, 0, `${n(2 * PI * side)} ÷ (2 × 3,14)`),
+        area: measured([['Le rayon', side]], PI * side ** 2, `3,14 × ${side} × ${side}`),
+      }
+    case 'demi-disque':
+      return {
+        plan: { shapes: [{ center: [0, 0], radius: side, half: true }] },
+        perimeter: measured([['Le diamètre', 2 * side]], (PI + 2) * side, `3,14 × ${side} + ${2 * side}`),
+        area: measured([['Le diamètre', 2 * side]], PI * side ** 2 / 2, `3,14 × ${side} × ${side} ÷ 2`),
+      }
+    case 'polygone': {
+      if (span % 2 === 0) {
+        const horizontal = 3 * scale, vertical = 4 * scale, diagonal = 5 * scale
+        const height = vertical + span
+        const sides = [long - horizontal, diagonal, span, long, height]
+        const perimeter = sides.reduce((sum, length) => sum + length, 0)
+        return {
+          plan: polygon([0, 0], [long - horizontal, 0], [long, vertical], [long, height], [0, height]),
+          perimeter: measured([
+            ['Le côté du haut', sides[0]!], ['Le côté oblique', diagonal], ['Le côté droit', span],
+            ['Le côté du bas', long], ['Le côté gauche', height],
+          ], perimeter, sides.join(' + '), 1, `${perimeter} − (${sides[0]} + ${span} + ${long} + ${height})`),
+          area: measured([], long * height - horizontal * vertical / 2, `${long} × ${height} − ${horizontal} × ${vertical} ÷ 2`),
+        }
+      }
+      const sides = 5 + span % 4
+      const radius = side / (2 * Math.sin(Math.PI / sides))
+      const points = Array.from({ length: sides }, (_, i): Point => {
+        const angle = i * 2 * Math.PI / sides - Math.PI / 2
+        return [radius * Math.cos(angle), radius * Math.sin(angle)]
+      })
+      return {
+        plan: { shapes: [{ points }] },
+        perimeter: measured([['Chaque côté', side]], sides * side, `${sides} × ${side}`, 0, `${sides * side} ÷ ${sides}`),
+        area: measured([], sides * side * radius * Math.cos(Math.PI / sides) / 2, ''),
+      }
+    }
+  }
+}
+
+function answer(question: string, expression: string, value: number, unit: string, subject?: string): Answer {
+  const result = `${n(value)} ${unit}`
+  return { question, calcAnswer: `${expression} = ${result}`, responseAnswer: `${subject ?? 'La mesure demandée'} est de ${result}.`, answer: result }
+}
+
+function simpleStory(type: StoryType, shape: SimpleShape, index: number, unit: Unit, scale: number, span: number): StoryContent {
+  const area = type === AREA_STORIES
+  const model = shapeCase(shape, scale, span)
+  const measure = area ? model.area : model.perimeter
+  const name = area ? 'aire' : 'périmètre'
+  const article = area ? 'l’aire' : 'le périmètre'
+  const measureUnit = area ? `${unit}²` : unit
+  const task = index % 6
+  const inverse = task === 1 ? measure.inverse : undefined
+  const facts = measure.facts.flatMap(([label, value], i) => inverse?.index === i ? [] : [`${label} mesure ${n(value)} ${unit}.`])
+  const shapeName = (area && shape !== 'polygone' ? commonShapes[shape] : perimeterVariants[shape]).toLowerCase()
+  const description = shape === 'polygone' && 'points' in model.plan.shapes[0]!
+    ? `Le dessin a ${model.plan.shapes[0].points.length} côtés${measure.facts.length === 1 ? ' de même longueur' : ''}.`
+    : `Le dessin a la forme d’un ${shapeName}.`
+  const rules = shape === 'disque' || shape === 'demi-disque' ? [piText] : []
+  const base = [...facts, ...rules]
+  if (inverse) {
+    const [label, value] = measure.facts[inverse.index]!
+    return { plan: model.plan, facts: [description, `La figure a ${area ? 'une aire' : 'un périmètre'} de ${n(measure.value)} ${measureUnit}.`, ...base],
+      parts: [answer(`Retrouvez la mesure indiquée par « ${label.toLowerCase()} ».`, inverse.expression, value, unit)] }
+  }
+  if (task === 2) {
+    const factor = span % 2 + 2
+    const multiplier = area ? factor ** 2 : factor
+    return { plan: model.plan, facts: [description, ...base, `Sur le grand modèle, chaque longueur est multipliée par ${factor}.`],
+      parts: [answer(`Calculez ${article} du grand modèle.`, `(${measure.expression}) × ${multiplier}`, measure.value * multiplier, measureUnit)] }
+  }
+  if (task === 3) {
+    const outputUnit = unit === 'cm' ? 'dm' : 'cm'
+    const output = area ? `${outputUnit}²` : outputUnit
+    const factor = unit === 'cm' ? area ? 100 : 10 : area ? 10000 : 100
+    const operation = unit === 'cm' ? '÷' : '×'
+    return { plan: model.plan, facts: [description, ...base],
+      parts: [answer(`Calculez ${article} de la figure. Donnez la mesure en ${output}.`, `(${measure.expression}) ${operation} ${factor}`,
+        unit === 'cm' ? measure.value / factor : measure.value * factor, output)] }
+  }
+  if (task === 4) {
+    const copies = 2 + span % 3
+    const word = area ? 'surface totale' : 'longueur totale de bordure'
+    return { plan: model.plan, facts: [description, ...base, `Il faut préparer ${copies} modèles identiques. Les modèles restent séparés.`],
+      parts: [answer(`Calculez la ${word} pour les ${copies} modèles.`, `(${measure.expression}) × ${copies}`, measure.value * copies, measureUnit, `La ${word}`)] }
+  }
+  if (task === 5) {
+    const difference = 2 + span
+    const other = measure.value + (index % 2 ? difference : -difference)
+    if (other > 0) return { plan: model.plan, facts: [description, ...base, `Sur un autre modèle, ${article} mesure ${n(other)} ${measureUnit}.`],
+      parts: [answer(`Calculez la différence de ${name} entre les deux modèles.`, index % 2 ? `${n(other)} − (${measure.expression})` : `(${measure.expression}) − ${n(other)}`,
+        difference, measureUnit, 'La différence')] }
+  }
+  return { plan: model.plan, facts: [description, ...base], parts: [answer(`Calculez ${article} de la figure.`, measure.expression, measure.value, measureUnit)] }
+}
+
+function combinedStory(type: StoryType, index: number, unit: Unit, scale: number, span: number): StoryContent {
+  const area = type === AREA_STORIES
+  const resultUnit = area ? `${unit}²` : unit
+  const side = 5 * scale
+  const extra = 2 + span
+  const depth = Math.min(side - 1, extra)
+  const length = side + extra
+  const width = 2 * (scale + 1)
+
+  if (index === 1) {
+    const small = scale + 5, large = small + 2
+    const smallValue = area ? PI * small ** 2 : 2 * PI * small
+    const largeHalf = area ? PI * large ** 2 / 2 : (PI + 2) * large
+    const largeValue = area ? PI * large ** 2 : 2 * PI * large
+    const formula = (radius: number) => area ? `3,14 × ${radius} × ${radius}` : `2 × 3,14 × ${radius}`
+    const halfFormula = area ? `${formula(large)} ÷ 2` : `3,14 × ${large} + ${2 * large}`
+    const difference = smallValue >= largeHalf ? `(${formula(small)}) − (${halfFormula})` : `(${halfFormula}) − (${formula(small)})`
+    return {
+      plan: { shapes: [{ center: [0, 0] as const, radius: small }, { center: [small + large + 3, 0] as const, radius: large, half: true }],
+        labels: [{ at: [0, 0] as const, text: 'Petite' }, { at: [small + large + 3, -large / 2] as const, text: 'Moitié' }] },
+      facts: [`La petite pizza a un diamètre de ${2 * small} ${unit}. La grande a un diamètre de ${2 * large} ${unit}.`,
+        'Samir coupe la grande pizza en deux parts de même taille. Il en garde une moitié.', piText],
+      parts: [answer('Retrouvez le rayon de la grande pizza.', `${2 * large} ÷ 2`, large, unit, 'Le rayon'),
+        answer(`Calculez ${area ? 'l’aire' : 'le tour'} de la grande pizza entière.`, formula(large), largeValue, resultUnit),
+        answer(`Calculez ${area ? 'la différence d’aire' : 'la différence de périmètre'} entre la petite pizza et la moitié de la grande.`,
+          difference, Math.abs(smallValue - largeHalf), resultUnit, 'La différence')],
+    }
+  }
+
+  if (index === 9) {
+    const radius = scale + 3, straight = 3 * radius + span
+    const cap = (left: boolean): StoryShape => ({ points: Array.from({ length: 33 }, (_, i): Point => {
+      const angle = -Math.PI / 2 + i * Math.PI / 32
+      return [left ? -radius * Math.cos(angle) : straight + radius * Math.cos(angle), radius + radius * Math.sin(angle)]
+    }) })
+    const curve = 2 * PI * radius, disk = PI * radius ** 2
+    return {
+      plan: { shapes: [rectangle(0, 0, straight, 2 * radius), cap(true), cap(false)] },
+      facts: [`Le terrain a une piste autour. Les deux lignes droites mesurent chacune ${straight} ${unit}.`,
+        `Les virages sont deux demi-cercles. Leur diamètre mesure ${2 * radius} ${unit}.`, piText],
+      parts: [
+        answer('Retrouvez le rayon d’un virage.', `${2 * radius} ÷ 2`, radius, unit, 'Le rayon'),
+        ...(area ? [answer('Calculez l’aire des deux demi-disques réunis.', `3,14 × ${radius} × ${radius}`, disk, resultUnit, 'L’aire des deux demi-disques'),
+          answer('Calculez l’aire à l’intérieur de la piste.', `${straight} × ${2 * radius} + ${n(disk)}`, straight * 2 * radius + disk, resultUnit, 'L’aire à l’intérieur de la piste')]
+          : [answer('Calculez la longueur des deux virages réunis.', `2 × 3,14 × ${radius}`, curve, resultUnit, 'La longueur des virages'),
+            answer('Calculez la distance parcourue en deux tours.', `2 × (2 × ${straight} + ${n(curve)})`, 2 * (2 * straight + curve), resultUnit, 'La distance parcourue')]),
+      ],
+    }
+  }
+
+  if (index === 2 || index === 42) {
+    const house: StorySketch = {
+      shapes: [rectangle(0, 0, side, side), rectangle(side, side - depth, extra, depth),
+        { points: [[0, -2 * scale], [side, -2 * scale], [1.8 * scale, -4.4 * scale]] }],
+      labels: [{ at: [side / 2, side / 2], text: 'Maison' }, { at: [side + extra / 2, side - depth / 2], text: 'Garage' },
+        { at: [side / 2, -4.7 * scale], text: 'Pignon' }],
+    }
+    const other = area ? side ** 2 : 4 * side
+    return {
+      plan: house,
+      facts: [
+        `La maison est carrée. ${area ? 'Son aire au sol' : 'Son périmètre'} est de ${other} ${resultUnit}.`,
+        `Le pignon du toit est un triangle. Sa base est un côté de la maison. ${area ? `Sa hauteur est de ${n(2.4 * scale)} ${unit}.` : `Les autres côtés mesurent ${3 * scale} ${unit} et ${4 * scale} ${unit}.`}`,
+        `Le garage au sol mesure ${extra} ${unit} sur ${depth} ${unit}. Il touche la maison sur ${depth} ${unit}.`,
+      ],
+      parts: [
+        answer('Retrouvez la longueur d’un côté de la maison.', area ? `√${other}` : `${other} ÷ 4`, side, unit, 'La longueur du côté'),
+        area ? answer('Calculez l’aire du pignon.', `${side} × ${n(2.4 * scale)} ÷ 2`, 6 * scale ** 2, resultUnit, 'L’aire du pignon')
+          : answer('Calculez le périmètre du pignon.', `${side} + ${3 * scale} + ${4 * scale}`, 12 * scale, resultUnit, 'Le périmètre du pignon'),
+        area ? answer('Calculez l’aire au sol de la maison avec le garage.', `${other} + ${extra} × ${depth}`, other + extra * depth, resultUnit, 'L’aire au sol')
+          : answer('Calculez le tour du plan au sol avec le garage.', `${other} + 2 × (${extra} + ${depth}) − 2 × ${depth}`, other + 2 * extra, resultUnit, 'Le périmètre au sol'),
+      ],
+    }
+  }
+
+  if (index % 5 === 0) {
+    const a = 3 * scale, b = 4 * scale, c = 5 * scale
+    const rectArea = length * b, rectPerimeter = 2 * (length + b), triangleArea = a * b / 2, trianglePerimeter = a + b + c
+    return {
+      plan: { shapes: [rectangle(0, 0, length, b), { points: [[length, 0], [length + a, b], [length, b]] }],
+        labels: [{ at: [length / 2, b / 2], text: 'A' }, { at: [length + a / 3, 2 * b / 3], text: 'B' }] },
+      facts: [`Le plan a deux parties. Le rectangle A mesure ${length} ${unit} sur ${b} ${unit}.`,
+        `Le triangle rectangle B touche toute la largeur de A. Sa base commune mesure ${b} ${unit}. ${area ? `Sa hauteur est de ${a} ${unit}.` : `Ses deux autres côtés mesurent ${a} ${unit} et ${c} ${unit}.`}`],
+      parts: area ? [
+        answer('Calculez l’aire du rectangle A.', `${length} × ${b}`, rectArea, resultUnit, 'L’aire du rectangle'),
+        answer('Calculez l’aire du triangle B.', `${b} × ${a} ÷ 2`, triangleArea, resultUnit, 'L’aire du triangle'),
+        answer('Calculez l’aire de tout le plan.', `${rectArea} + ${triangleArea}`, rectArea + triangleArea, resultUnit, 'L’aire totale'),
+      ] : [
+        answer('Calculez le périmètre du rectangle A.', `2 × (${length} + ${b})`, rectPerimeter, resultUnit, 'Le périmètre du rectangle'),
+        answer('Calculez le périmètre du triangle B.', `${b} + ${a} + ${c}`, trianglePerimeter, resultUnit, 'Le périmètre du triangle'),
+        answer('Calculez la longueur du contour extérieur.', `${rectPerimeter} + ${trianglePerimeter} − 2 × ${b}`, rectPerimeter + trianglePerimeter - 2 * b, resultUnit, 'La longueur du contour'),
+      ],
+    }
+  }
+
+  if (index % 5 === 1) {
+    const radius = width / 2
+    const curve = PI * radius, halfArea = PI * radius ** 2 / 2, rectArea = length * width
+    return {
+      plan: { shapes: [rectangle(0, 0, width, length), { center: [radius, 0], radius, half: true }],
+        labels: [{ at: [radius, length / 2], text: 'A' }, { at: [radius, -radius / 2], text: 'B' }] },
+      facts: [`La partie A est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
+        'La partie B est un demi-disque. Son diamètre correspond à la largeur du rectangle.', piText],
+      parts: [answer('Retrouvez le rayon de la partie B.', `${width} ÷ 2`, radius, unit, 'Le rayon'), ...(area ? [
+        answer('Calculez l’aire de la partie B.', `3,14 × ${radius} × ${radius} ÷ 2`, halfArea, resultUnit, 'L’aire du demi-disque'),
+        answer('Calculez l’aire des deux parties réunies.', `${rectArea} + ${n(halfArea)}`, rectArea + halfArea, resultUnit, 'L’aire totale'),
+      ] : [
+        answer('Calculez la longueur du bord arrondi de B.', `3,14 × ${radius}`, curve, resultUnit, 'La longueur du bord arrondi'),
+        answer('Calculez la longueur du contour extérieur.', `2 × ${length} + ${width} + ${n(curve)}`, 2 * length + width + curve, resultUnit, 'La longueur du contour'),
+      ])],
+    }
+  }
+
+  if (index % 5 === 2) {
+    const rectArea = length * width, rectPerimeter = 2 * (length + width)
+    const cutWidth = Math.min(span, length - 3), cutDepth = Math.min(scale, width - 1)
+    const corner = (length - cutWidth) / 2
+    return {
+      plan: polygon([0, 0], [corner, 0], [corner, cutDepth], [corner + cutWidth, cutDepth], [corner + cutWidth, 0], [length, 0], [length, width], [0, width]),
+      facts: [`Le modèle de départ est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
+        `On découpe une encoche rectangulaire au milieu d’un des grands côtés. L’ouverture mesure ${cutWidth} ${unit}. La découpe entre de ${cutDepth} ${unit}.`],
+      parts: area ? [
+        answer('Calculez l’aire du rectangle de départ.', `${length} × ${width}`, rectArea, resultUnit, 'L’aire de départ'),
+        answer('Calculez l’aire enlevée.', `${cutWidth} × ${cutDepth}`, cutWidth * cutDepth, resultUnit, 'L’aire enlevée'),
+        answer('Calculez l’aire qui reste.', `${rectArea} − ${cutWidth * cutDepth}`, rectArea - cutWidth * cutDepth, resultUnit, 'L’aire qui reste'),
+      ] : [
+        answer('Calculez le périmètre du rectangle de départ.', `2 × (${length} + ${width})`, rectPerimeter, resultUnit, 'Le périmètre de départ'),
+        answer('Calculez la longueur des trois nouveaux bords.', `${cutWidth} + 2 × ${cutDepth}`, cutWidth + 2 * cutDepth, resultUnit, 'La longueur des nouveaux bords'),
+        answer('Calculez le périmètre après la découpe.', `${rectPerimeter} − ${cutWidth} + ${cutWidth + 2 * cutDepth}`, rectPerimeter + 2 * cutDepth, resultUnit, 'Le nouveau périmètre'),
+      ],
+    }
+  }
+
+  if (index % 5 === 3) {
+    const radius = scale, rectArea = length * width, rectPerimeter = 2 * (length + width)
+    const circleArea = PI * radius ** 2, circlePerimeter = 2 * PI * radius
+    return {
+      plan: { shapes: [rectangle(0, 0, length, width), { center: [length / 2, width / 2], radius, hole: true }] },
+      facts: [`Le plan est un rectangle de ${length} ${unit} sur ${width} ${unit}.`,
+        `Le disque au milieu reste vide. Il a un rayon de ${radius} ${unit}.`, piText],
+      parts: area ? [
+        answer('Calculez l’aire du rectangle entier.', `${length} × ${width}`, rectArea, resultUnit, 'L’aire du rectangle'),
+        answer('Calculez l’aire de la partie vide.', `3,14 × ${radius} × ${radius}`, circleArea, resultUnit, 'L’aire de la partie vide'),
+        answer('Calculez l’aire qui reste autour du disque.', `${rectArea} − ${n(circleArea)}`, rectArea - circleArea, resultUnit, 'L’aire restante'),
+      ] : [
+        answer('Calculez la longueur du bord extérieur.', `2 × (${length} + ${width})`, rectPerimeter, resultUnit, 'La longueur du bord extérieur'),
+        answer('Calculez le tour de l’ouverture ronde.', `2 × 3,14 × ${radius}`, circlePerimeter, resultUnit, 'Le tour de l’ouverture'),
+        answer('Calculez la longueur de bordure pour les deux contours.', `${rectPerimeter} + ${n(circlePerimeter)}`, rectPerimeter + circlePerimeter, resultUnit, 'La longueur totale'),
+      ],
+    }
+  }
+
+  const squareArea = side ** 2, squarePerimeter = 4 * side
+  const rectangleArea = extra * depth, rectanglePerimeter = 2 * (extra + depth)
+  return {
+    plan: { shapes: [rectangle(0, 0, side, side), rectangle(side, side - depth, extra, depth)],
+      labels: [{ at: [side / 2, side / 2], text: 'A' }, { at: [side + extra / 2, side - depth / 2], text: 'B' }] },
+    facts: [`Le carré A a ${area ? 'une aire' : 'un périmètre'} de ${area ? squareArea : squarePerimeter} ${resultUnit}.`,
+      `Le rectangle B mesure ${extra} ${unit} sur ${depth} ${unit}. Son côté de ${depth} ${unit} touche le carré A.`],
+    parts: [
+      answer('Retrouvez la longueur du côté du carré A.', area ? `√${squareArea}` : `${squarePerimeter} ÷ 4`, side, unit, 'La longueur du côté'),
+      ...(area ? [
+        answer('Calculez l’aire du rectangle B.', `${extra} × ${depth}`, rectangleArea, resultUnit, 'L’aire du rectangle'),
+        answer('Calculez l’aire de la figure entière.', `${squareArea} + ${rectangleArea}`, squareArea + rectangleArea, resultUnit, 'L’aire totale'),
+      ] : [
+        answer('Calculez le périmètre du rectangle B.', `2 × (${extra} + ${depth})`, rectanglePerimeter, resultUnit, 'Le périmètre du rectangle'),
+        answer('Calculez la longueur du tour extérieur.', `${squarePerimeter} + ${rectanglePerimeter} − 2 × ${depth}`, squarePerimeter + 2 * extra, resultUnit, 'La longueur du tour extérieur'),
+      ]),
+    ],
+  }
+}
+
+function buildStory(type: StoryType, key: StoryVariant, index: number, scale: number, span: number): MathItem {
+  const [title, introduction, context, image, unit] = geometryProblemSituations[index]!
+  const { plan, facts, parts } = key === 'combine' ? combinedStory(type, index, unit, scale, span) : simpleStory(type, key, index, unit, scale, span)
+  const geometryStory: GeometryStoryProblem = {
+    source: { type, variant: key, index }, title, falc: [introduction, ...facts], a2: `${context} ${facts.join(' ')}`,
+    illustration: `/lib/images/${image}`, plan, parts,
+  }
+  return {
+    layout: 'text', problemTemplateId: storyId(type, key, index), geometryStory, problemVars: { scale, span },
+    prompt: [title, ...geometryStory.falc, ...parts.map(({ question }) => question)].join('\n'),
+    calcAnswer: parts.map(part => part.calcAnswer).join('\n'), responseAnswer: parts.map(part => part.responseAnswer).join('\n'),
+    answer: parts.map(part => part.answer).join(' ; '),
+  }
+}
+
+const storyControls: ProblemNumber[] = [
+  { key: 'scale', label: 'Facteur des longueurs de base', places: 0 },
+  { key: 'span', label: 'Longueur supplémentaire', places: 0 },
+]
+
+export function geometryStoryNumberSource(item: MathItem) {
+  if (!item.geometryStory || !item.problemVars) return
+  const { type, variant, index } = item.geometryStory.source
+  return { controls: storyControls, values: item.problemVars, build: ({ scale, span }: Record<string, number>) => {
+    if (scale === undefined || span === undefined || !Number.isInteger(scale) || !Number.isInteger(span) || scale < 1 || scale > 30 || span < 3 || span > 30) return
+    return buildStory(type, variant, index, scale, span)
+  } }
+}
+
+export function geometryStoryItems(type: StoryType, count: number, rng: Rng, variant?: string, selection?: string): MathItem[] {
+  const candidates = catalogue(type, variant)
+  const selected = candidates.find(({ id }) => id === selection)
+  if (selected) return [buildStory(type, selected.key, selected.index, int(rng, 1, 4), int(rng, 3, 8))]
+  // Le premier tour inclut un problème de chaque variante avant d’y revenir.
+  const order = shuffle(rng, [...new Set(candidates.map(({ key }) => key))])
+  const banks = order.map(key => shuffle(rng, candidates.filter(candidate => candidate.key === key)))
+  return Array.from({ length: Math.min(count, candidates.length) }, (_, i) => {
+    const { key, index } = banks[i % banks.length]![Math.floor(i / banks.length)]!
+    return buildStory(type, key, index, int(rng, 1, 4), int(rng, 3, 8))
+  })
+}
