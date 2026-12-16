@@ -18336,6 +18336,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f13-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le couloir le plus court\nDeux personnes cherchent le couloir qui mène à une porte.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Indiquez le couloir le plus court parmi les trois trajets.",
+      "answers": [
+        "Elles ouvrent un plan, montrent la porte et comparent les trois trajets. Puis elles empruntent le plus court.",
+        "— Quel trajet prenez-vous ?\n— Le trajet bleu-vert est le plus court des trois."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie le superlatif avec un critère et un ensemble."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f13-curriculum-p",
+        "position": 124,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f13-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4185c595fb82f26496bb7283dcf083141cb30ec00a7ee1b458596d48ab82affc.webp",
+          "sha256": "4185c595fb82f26496bb7283dcf083141cb30ec00a7ee1b458596d48ab82affc",
+          "alt": "Elles ouvrent le plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/31f1180de91bdda99fac1b3a4cdbe44f88d332cb1545628c6b2015b95d7643ec.webp",
+          "sha256": "31f1180de91bdda99fac1b3a4cdbe44f88d332cb1545628c6b2015b95d7643ec",
+          "alt": "Elles montrent la porte d’arrivée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/49b23c87c48d5822bcd4804ef86b9d18df13603d3cbce5d2d6f48a5e3f519ecb.webp",
+          "sha256": "49b23c87c48d5822bcd4804ef86b9d18df13603d3cbce5d2d6f48a5e3f519ecb",
+          "alt": "Elles comparent les trois chemins.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7ffdb3c9fa189510ee30402a90ea39d087db93fa617b4b927762897cd3dd008e.webp",
+          "sha256": "7ffdb3c9fa189510ee30402a90ea39d087db93fa617b4b927762897cd3dd008e",
+          "alt": "Elles empruntent le couloir le plus court.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f13-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Les cartons les plus légers\nUne personne choisit des cartons à transporter.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quels cartons sont les plus légers en vous aidant de ce qu’ils contiennent.",
+      "answers": [
+        "Elle voit trois groupes de cartons. Elle essaie de les soulever, regroupe les plus légers et les porte.",
+        "— Quels cartons sont les plus légers ?\n— Les cartons bleu-vert. Ils contiennent seulement du papier."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie le superlatif avec un critère et un ensemble."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f13-curriculum-p",
+        "position": 125,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f13-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/03c390cdaa206562182ce8480dbfce1c63a0499452eabc8baa481e273b3f80c2.webp",
+          "sha256": "03c390cdaa206562182ce8480dbfce1c63a0499452eabc8baa481e273b3f80c2",
+          "alt": "Elle arrive devant trois groupes de cartons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/fb2d1f146a781cf237635a2a6020d6efe0b636dd031560a7d2be07b6c8ed965f.webp",
+          "sha256": "fb2d1f146a781cf237635a2a6020d6efe0b636dd031560a7d2be07b6c8ed965f",
+          "alt": "Elle essaie de soulever un carton.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/581b2301de68be1e7ca3214159cec9633d086be11666dc6592912fdd6f0043a4.webp",
+          "sha256": "581b2301de68be1e7ca3214159cec9633d086be11666dc6592912fdd6f0043a4",
+          "alt": "Elle rassemble les plus légers.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f13-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/415bcca64483952c0f895ca0d7d8841449f4622aaefa729ac08424943fafedc3.webp",
+          "sha256": "415bcca64483952c0f895ca0d7d8841449f4622aaefa729ac08424943fafedc3",
+          "alt": "Elle porte les cartons les plus légers.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f13-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f13-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
