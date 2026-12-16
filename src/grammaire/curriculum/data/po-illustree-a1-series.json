@@ -15507,6 +15507,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Nuages avant la sortie\nUn groupe prépare une sortie.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez le ciel et dites ce que le groupe prépare.",
+      "answers": [
+        "Le groupe regarde le ciel couvert. Une personne montre les vestes. Les autres préparent les sacs, puis ils vont vers l’entrée.",
+        "— Comment est le ciel ?\n— Il est couvert. On prépare les sacs et les vestes avant de sortir."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 44,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6222e578b442ce0fa186928bc7fbb51c821b58591298c41ad45a37b2275b0e67.webp",
+          "sha256": "6222e578b442ce0fa186928bc7fbb51c821b58591298c41ad45a37b2275b0e67",
+          "alt": "Le groupe regarde le ciel couvert.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/643cc7454891d0ddefafdb71ad89c4c6c2c9a41ecaecc686c5ca86aa3588676f.webp",
+          "sha256": "643cc7454891d0ddefafdb71ad89c4c6c2c9a41ecaecc686c5ca86aa3588676f",
+          "alt": "Une personne montre les vestes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/3d1d9457559b88f62ccf7e7035e9777b20c7a949a5e9f8eb4072fb88993b1f3f.webp",
+          "sha256": "3d1d9457559b88f62ccf7e7035e9777b20c7a949a5e9f8eb4072fb88993b1f3f",
+          "alt": "Le groupe prépare les sacs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ed77500206e3de725772736c921f0f91f32c510b46207dfd1502c20ab872997b.webp",
+          "sha256": "ed77500206e3de725772736c921f0f91f32c510b46207dfd1502c20ab872997b",
+          "alt": "Le groupe va vers l’entrée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un après-midi de chaleur\nDeux amis se retrouvent sur une place par une journée chaude.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Expliquez pourquoi elle choisit l’ombre.",
+      "answers": [
+        "Elle regarde la place en plein soleil. Elle prend une bouteille et un chapeau. Elle va sous un arbre et invite son ami à la rejoindre.",
+        "— Pourquoi va-t-elle sous l’arbre ?\n— Il fait chaud en plein soleil. Elle préfère l’ombre."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève décrit le temps et les actions visibles."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f4-curriculum-p",
+        "position": 45,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f4-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c90fece0c909474d1444e27bec7b6795b697fb41b0abe5a4d7dac4fdfc9a059a.webp",
+          "sha256": "c90fece0c909474d1444e27bec7b6795b697fb41b0abe5a4d7dac4fdfc9a059a",
+          "alt": "Elle regarde la place en plein soleil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4ba3e0dcdd3f3f8112ff607c965833a727add45bae9bb98f1740a69557cedc4e.webp",
+          "sha256": "4ba3e0dcdd3f3f8112ff607c965833a727add45bae9bb98f1740a69557cedc4e",
+          "alt": "Elle prend une bouteille et un chapeau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/40b2d100bbfd752672fcbbe40a58f10001632d8f1322edef1d4ad3fb459850cb.webp",
+          "sha256": "40b2d100bbfd752672fcbbe40a58f10001632d8f1322edef1d4ad3fb459850cb",
+          "alt": "Elle va sous l’arbre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f4-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/beecdf01e3454f1ce5eaa2680ac7c26c4b61613ca9a418394f618f393947d31d.webp",
+          "sha256": "beecdf01e3454f1ce5eaa2680ac7c26c4b61613ca9a418394f618f393947d31d",
+          "alt": "Elle invite son ami à la rejoindre à l’ombre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f4-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

@@ -252,6 +252,90 @@
           "sha256": "4bbd5436193adebbb9f7a55b6167d15da6f61e330d30ca6cc5097f658b53e97f"
         }
       ]
+    },
+    {
+      "id": "gram-po-f4-07",
+      "niveau": "A1",
+      "titre": "Nuages avant la sortie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-07-01.webp",
+          "alt": "Le groupe regarde le ciel couvert.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6222e578b442ce0fa186928bc7fbb51c821b58591298c41ad45a37b2275b0e67"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-07-02.webp",
+          "alt": "Une personne montre les vestes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "643cc7454891d0ddefafdb71ad89c4c6c2c9a41ecaecc686c5ca86aa3588676f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-07-03.webp",
+          "alt": "Le groupe prépare les sacs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d1d9457559b88f62ccf7e7035e9777b20c7a949a5e9f8eb4072fb88993b1f3f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-07-04.webp",
+          "alt": "Le groupe va vers l’entrée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ed77500206e3de725772736c921f0f91f32c510b46207dfd1502c20ab872997b"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f4-08",
+      "niveau": "A1",
+      "titre": "Un après-midi de chaleur",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-08-01.webp",
+          "alt": "Elle regarde la place en plein soleil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c90fece0c909474d1444e27bec7b6795b697fb41b0abe5a4d7dac4fdfc9a059a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-08-02.webp",
+          "alt": "Elle prend une bouteille et un chapeau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4ba3e0dcdd3f3f8112ff607c965833a727add45bae9bb98f1740a69557cedc4e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-08-03.webp",
+          "alt": "Elle va sous l’arbre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "40b2d100bbfd752672fcbbe40a58f10001632d8f1322edef1d4ad3fb459850cb"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f4-08-04.webp",
+          "alt": "Elle invite son ami à la rejoindre à l’ombre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "beecdf01e3454f1ce5eaa2680ac7c26c4b61613ca9a418394f618f393947d31d"
+        }
+      ]
     }
   ]
 }
