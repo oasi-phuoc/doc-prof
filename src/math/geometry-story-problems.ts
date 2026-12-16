@@ -6,7 +6,7 @@ import type { ExerciseType, MathItem } from './types'
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
 const STORIES_PER_VARIANT = geometryProblemSituations.length
-const WORDING_REVISION = 4
+const WORDING_REVISION = 5
 const PI = 3.14
 const commonShapes = {
   carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', parallelogramme: 'Parallélogramme',
@@ -20,7 +20,7 @@ type StoryType = keyof typeof variantLabels
 type StoryVariant = keyof typeof perimeterVariants
 type SimpleShape = Exclude<StoryVariant, 'combine'>
 type Point = readonly [number, number]
-type Dimension = { along: [Point, Point]; text: string; offset?: number; at?: number; guide?: boolean }
+type Dimension = { along: [Point, Point]; text: string; corrected?: string; offset?: number; at?: number; guide?: boolean }
 export type StoryShape = { points: Point[]; hole?: boolean } | { center: Point; radius: number; half?: boolean; hole?: boolean }
 export type StoryMeasure = { from: Point; to: Point; text: string; corrected?: string; guide?: boolean }
 export type StorySketch = {
@@ -127,8 +127,12 @@ function areaDimension(unit: Unit, value: number | undefined, along: [Point, Poi
 
 function withAreaDimensions(plan: StorySketch, shape: SimpleShape, unit: Unit, facts: Fact[], missing?: number): StorySketch {
   const figure = plan.shapes[0]!
-  const measure = (index: number, a: Point, b: Point, options?: Omit<Dimension, 'along' | 'text'>) =>
-    areaDimension(unit, index === missing ? undefined : facts[index]![1], [a, b], options)
+  const measure = (index: number, a: Point, b: Point, options?: Omit<Dimension, 'along' | 'text'>) => {
+    const value = facts[index]![1]
+    return index === missing
+      ? areaDimension(unit, undefined, [a, b], { ...options, corrected: `${n(value)} ${unit}` })
+      : areaDimension(unit, value, [a, b], options)
+  }
   if (!('points' in figure)) {
     const [x, y] = figure.center
     const left: Point = [x - figure.radius, y], right: Point = [x + figure.radius, y]
@@ -340,7 +344,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
   const { subject } = geometryProblemSituations[index]![5]
   const dimension = (from: Point, to: Point, value: number, guide = false) => measureOnPlan(from, to, value, unit, false, guide)
   const dimensions = (measurements: StoryMeasure[], seams?: StorySketch['seams']) =>
-    area ? undefined : { measurements, seams }
+    area ? { seams } : { measurements, seams }
   const resultUnit = area ? `${unit}²` : unit
   const side = measurements.size ?? 5 * scale
   const extra = measurements.length ?? 2 + span
@@ -409,11 +413,11 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     const house: StorySketch = {
       shapes: [rectangle(0, 0, side, side), rectangle(side, side - depth, extra, depth),
         { points: [[0, -2 * scale], [side, -2 * scale], [1.8 * scale, -4.4 * scale]] }],
+      seams: [[[side, side - depth], [side, side]]],
       labels: [{ at: [side / 2, side / 2], text: 'Maison' }, { at: [side + extra / 2, side - depth / 2], text: 'Garage' },
         { at: [side / 2, -4.7 * scale], text: 'Pignon' }],
     }
     if (!area) {
-      house.seams = [[[side, side - depth], [side, side]]]
       house.measurements = [
         measureOnPlan([0, 0], [side, 0], side, unit, true),
         dimension([1.8 * scale, -4.4 * scale], [0, -2 * scale], 3 * scale),
@@ -425,7 +429,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
     const other = area ? side ** 2 : 4 * side
     return {
       plan: planWith(house,
-        cote(undefined, [side, side], [0, side]),
+        cote(undefined, [side, side], [0, side], { corrected: `${n(side)} ${unit}` }),
         cote(2.4 * scale, [1.8 * scale, -4.4 * scale], [1.8 * scale, -2 * scale], { guide: true, offset: 10 }),
         cote(extra, [side + extra, side], [side, side]),
         cote(depth, [side + extra, side - depth], [side + extra, side])),
@@ -559,7 +563,7 @@ function combinedStory(type: StoryType, index: number, unit: Unit, scale: number
         dimension([side, side], [side + extra, side], extra),
         dimension([side + extra, side - depth], [side + extra, side], depth),
       ], [[[side, side - depth], [side, side]]]) },
-      cote(undefined, [0, 0], [side, 0]), cote(extra, [side + extra, side], [side, side]),
+      cote(undefined, [0, 0], [side, 0], { corrected: `${n(side)} ${unit}` }), cote(extra, [side + extra, side], [side, side]),
     cote(depth, [side + extra, side - depth], [side + extra, side])),
     facts: [...(geometryProblemSituations[index]![4] === 'motif-de-la-carte' ? ['Il assemble deux pièces de papier.'] : []),
       `Le carré A a ${area ? 'une aire' : 'un périmètre'} de ${area ? squareArea : squarePerimeter} ${resultUnit}.`,

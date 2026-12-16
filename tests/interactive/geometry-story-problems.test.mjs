@@ -12,6 +12,10 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
     const { geometryProblemSituations } = await vite.ssrLoadModule('/src/math/geometry-problem-situations.ts')
     const objects = new Set(await readdir(new URL('../../src/math/media/geometry-objects/', import.meta.url)))
     assert.equal(objects.size, 93)
+    const objectArt = new Set(geometryProblemSituations.flatMap(([, , , , , appearance]) =>
+      appearance.objectArt ? [appearance.objectArt] : []))
+    await Promise.all([...objectArt].map(name =>
+      access(new URL(`../../src/math/media/perimeter-materials/view-${name}.webp`, import.meta.url))))
 
     for (const [type, total] of [[PERIMETER_STORIES, 1000], [AREA_STORIES, 900]]) {
       const variants = Object.keys(geometryStoryVariants(type)).filter(variant => variant !== 'mixte')
@@ -55,6 +59,7 @@ test('les problèmes de périmètre et d’aire couvrent toutes les variantes sa
         const custom = pizzaSource.build({ ...pizzaSource.values, length: 32, size: 11 }).geometryStory
         assert.match(custom.a2, /aire de 352 cm²/)
         assert.equal(custom.parts[0].answer, '11 cm')
+        assert.equal(custom.plan.dimensions.find(({ text }) => text === '?').corrected, '11 cm')
         assert.equal(pizzaSource.build({ ...pizzaSource.values, length: 11, size: 11 }), undefined)
       }
       assert.equal(new Set(all.slice(0, variants.length).map(item => item.geometryStory.source.variant)).size, variants.length)

@@ -27,28 +27,7 @@
   gap: .65em;
 }
 .geometry-story-plan[data-perimeter-scene] .geometry-story-scene { height: 52mm; }
-.geometry-story-perimeter {
-  position: relative;
-  container-type: inline-size;
-  print-color-adjust: exact;
-}
-.geometry-story-perimeter img { height: auto; }
-.geometry-story-measure {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  background: #fffdf1;
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: .3em;
-  box-shadow: 0 1px 2px #1122;
-  padding: .09em .28em;
-  white-space: nowrap;
-  font-size: clamp(8px, 4.8cqi, 17px);
-  font-weight: 750;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-.geometry-story-measure[data-corrected] { color: var(--purple); }
+.geometry-story-plan[data-perimeter-scene] .geometry-story-diagram { height: auto; }
 .geometry-story-work, .geometry-story-parts { display: grid; gap: .35em; }
 .geometry-story[data-story-multiple] .draft-pad { height: 26mm; min-height: 26mm; }
 .geometry-story .draft-pad-answer { white-space: pre-line; }
