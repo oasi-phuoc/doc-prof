@@ -1,0 +1,89 @@
+{
+  "lot": "La comparaison",
+  "sujets": [
+    {
+      "id": "gram-po-f9-01",
+      "niveau": "A1",
+      "titre": "Deux sacs de tailles différentes",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-01-01.webp",
+          "alt": "Elle pose deux sacs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a18806c3ced453cad47257100f40f2523de79eb8c1fb603a49ff6a33d93e96fb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-01-02.webp",
+          "alt": "Elle compare leur hauteur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "77e8585062f69ea6b16536844a88c678c676551e3218609755893916c13552cf"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-01-03.webp",
+          "alt": "Elle met le cahier dans le grand sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1b3614df5b1c4cd9ae52929dc8d2c00134e1bf5a8ad3b7e5bcd1e0d16368c396"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-01-04.webp",
+          "alt": "Elle montre le sac choisi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c4d5441789d664bfedce8e496a5d6b8d577146cb16913d606155e828031d1dcf"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f9-02",
+      "niveau": "A1",
+      "titre": "Deux gourdes aussi grandes",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-02-01.webp",
+          "alt": "Elle met deux gourdes côte à côte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5ed853b1a55240a3ed6e14088d1f0501a1e0726967d6d49be04fb58648b973f1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-02-02.webp",
+          "alt": "Elle aligne les bases.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9430b851b551775c1b5ae68cdc053d191302ef4521f5eb2a75fd346e23b60ff6"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-02-03.webp",
+          "alt": "Son amie montre le haut des gourdes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "538ff807d62278efd68e47ebe1dbd6411b789a4958775a0457c6f5ff8eda20ef"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-f9-02-04.webp",
+          "alt": "Chacune prend sa gourde.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0ad95b28ddc8ca7fa664b26662de9990e69685b070f0e14355192e63771ade5f"
+        }
+      ]
+    }
+  ]
+}

@@ -17696,5 +17696,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-f9-curriculum-p": [
+    {
+      "id": "gram-po-f9-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux sacs de tailles différentes\nUne personne choisit un sac pour son cahier.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Comparez la taille des deux sacs.",
+      "answers": [
+        "Elle pose deux sacs côte à côte et compare leur hauteur. Elle met son cahier dans le grand sac. Puis elle montre le sac qu’elle choisit.",
+        "— Quel sac choisit-elle ?\n— Le sac bleu-vert. Il est plus grand que le sac ocre."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève compare deux éléments selon le critère visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f9-curriculum-p",
+        "position": 101,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f9-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a18806c3ced453cad47257100f40f2523de79eb8c1fb603a49ff6a33d93e96fb.webp",
+          "sha256": "a18806c3ced453cad47257100f40f2523de79eb8c1fb603a49ff6a33d93e96fb",
+          "alt": "Elle pose deux sacs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/77e8585062f69ea6b16536844a88c678c676551e3218609755893916c13552cf.webp",
+          "sha256": "77e8585062f69ea6b16536844a88c678c676551e3218609755893916c13552cf",
+          "alt": "Elle compare leur hauteur.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/1b3614df5b1c4cd9ae52929dc8d2c00134e1bf5a8ad3b7e5bcd1e0d16368c396.webp",
+          "sha256": "1b3614df5b1c4cd9ae52929dc8d2c00134e1bf5a8ad3b7e5bcd1e0d16368c396",
+          "alt": "Elle met le cahier dans le grand sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/c4d5441789d664bfedce8e496a5d6b8d577146cb16913d606155e828031d1dcf.webp",
+          "sha256": "c4d5441789d664bfedce8e496a5d6b8d577146cb16913d606155e828031d1dcf",
+          "alt": "Elle montre le sac choisi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f9-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux gourdes aussi grandes\nDeux amies comparent leurs gourdes.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Comparez les gourdes en utilisant « aussi grande que ».",
+      "answers": [
+        "Elles placent les gourdes côte à côte. Les bases sont au même niveau et les bouchons sont à la même hauteur. Chaque personne prend sa gourde.",
+        "— Quelle gourde est la plus grande ?\n— La gourde rouge est aussi grande que la gourde bleu-vert."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève compare deux éléments selon le critère visible."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+        "typeId": "gram-ex-f9-curriculum-p",
+        "position": 102,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-f9-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5ed853b1a55240a3ed6e14088d1f0501a1e0726967d6d49be04fb58648b973f1.webp",
+          "sha256": "5ed853b1a55240a3ed6e14088d1f0501a1e0726967d6d49be04fb58648b973f1",
+          "alt": "Elle met deux gourdes côte à côte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9430b851b551775c1b5ae68cdc053d191302ef4521f5eb2a75fd346e23b60ff6.webp",
+          "sha256": "9430b851b551775c1b5ae68cdc053d191302ef4521f5eb2a75fd346e23b60ff6",
+          "alt": "Elle aligne les bases.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/538ff807d62278efd68e47ebe1dbd6411b789a4958775a0457c6f5ff8eda20ef.webp",
+          "sha256": "538ff807d62278efd68e47ebe1dbd6411b789a4958775a0457c6f5ff8eda20ef",
+          "alt": "Son amie montre le haut des gourdes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f9-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/0ad95b28ddc8ca7fa664b26662de9990e69685b070f0e14355192e63771ade5f.webp",
+          "sha256": "0ad95b28ddc8ca7fa664b26662de9990e69685b070f0e14355192e63771ade5f",
+          "alt": "Chacune prend sa gourde.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-f9-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-f9-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
