@@ -8,6 +8,8 @@ export const TCF_COMPETENCE_DETAILS = {
   PE: { label: 'Production écrite', color: '#963b81' },
 } as const
 export const MAX_RESULTS_BYTES = 1_600_000
+export const MAX_POINT_LENGTH = 8
+const maxPointValue = 10 ** MAX_POINT_LENGTH - 1
 
 export type Level = typeof LEVELS[number]
 export type TestType = typeof TEST_TYPES[number]
@@ -16,7 +18,7 @@ export type TcfCompetence = typeof TCF_COMPETENCES[number]
 export type Candidate = { id: string; givenName: string; familyName: string; className: string; level: Level }
 export type Exercise = { id: string; label: string; max: number; semester: Semester | null; competence?: TcfCompetence | null }
 export type Test = { id: string; title: string; kind: TestType; date: string; threshold: number; exercises: Exercise[] }
-export type Mark = { points: Record<string, number>; grade: string }
+export type Mark = { points: Record<string, number>; grade: string; confirmedOverMax?: Record<string, number> }
 export type Results = { year: string; candidates: Candidate[]; tests: Test[]; marks: Record<string, Record<string, Mark>> }
 export type ResultsSnapshot = { revision: number; data: Results | null }
 export type Period = 'global' | Semester | TcfCompetence
@@ -81,7 +83,7 @@ export function scoreFor(exercises: Exercise[], mark?: Mark) {
   return { earned, max, entered, total: exercises.length, percentage }
 }
 
-export const gradeOnSix = (earned: number, max: number) => 1 + 5 * earned / max
+export const gradeOnSix = (earned: number, max: number) => 1 + 5 * Math.min(earned / max, 1)
 
 export function gradeFor(score: ReturnType<typeof scoreFor>) {
   return score.percentage === null ? '' : formatNumber(gradeOnSix(score.earned, score.max))
@@ -170,8 +172,15 @@ function test(value: unknown): value is Test {
     value.exercises.length <= 160 && value.exercises.every(exercise) && unique(value.exercises.map(item => item.id))
 }
 function validMark(value: unknown, maximums: Map<string, number>): value is Mark {
-  return object(value) && text(value.grade, 20) && object(value.points) &&
-    Object.entries(value.points).every(([key, point]) => numeric(point, 0, maximums.get(key) ?? -1))
+  if (!object(value) || !text(value.grade, 20) || !object(value.points)) return false
+  const { points, confirmedOverMax } = value
+  if (confirmedOverMax !== undefined && (!object(confirmedOverMax) ||
+    !Object.entries(confirmedOverMax).every(([key, point]) => Object.hasOwn(points, key) && points[key] === point))) return false
+  return Object.entries(points).every(([key, point]) => {
+    const max = maximums.get(key)
+    return max !== undefined && (numeric(point, 0, max) ||
+      numeric(point, 0, maxPointValue) && confirmedOverMax?.[key] === point)
+  })
 }
 
 export function validResults(value: unknown): value is Results {
@@ -188,12 +197,17 @@ export function validResults(value: unknown): value is Results {
     })
 }
 
-export function readPoints(raw: string, max: number) {
+export function readPointValue(raw: string) {
   const trimmed = raw.trim()
   if (!trimmed) return undefined
   if (!/^\d+(?:[.,]\d{1,2})?$/.test(trimmed)) return null
   const value = Number(trimmed.replace(',', '.'))
-  return value <= max ? value : null
+  return value <= maxPointValue ? value : null
+}
+
+export function readPoints(raw: string, max: number, confirmed?: number) {
+  const value = readPointValue(raw)
+  return typeof value === 'number' && value > max && confirmed !== value ? null : value
 }
 
 export function parseRoster(source: string): { rows: Omit<Candidate, 'id'>[]; invalid: number[] } {

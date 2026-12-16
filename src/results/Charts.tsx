@@ -39,7 +39,7 @@ function BarChart({ title, rows, references, threshold, period, hasExercises }: 
             <span>{row.mean === null ? 'Sans résultat complet' : formatNumber(row.mean) + ' %'}</span>
           </div>
           <div className="results-track" aria-hidden="true" style={{ '--threshold': threshold + '%' } as CSSProperties}>
-            {row.mean !== null && <span style={{ width: row.mean + '%' }} />}
+            {row.mean !== null && <span style={{ width: Math.min(row.mean, 100) + '%' }} />}
           </div>
           <small>{row.entered}/{row.candidates} saisies complètes{period !== 'global' && row.entered > 0 && ' · ' + row.acquired + '/' + row.entered + ' acquis'}</small>
         </li>)}
@@ -73,7 +73,7 @@ function CompetenceChart({ groups, scores, references, threshold }: {
               <span>{row.mean !== null ? formatNumber(row.mean) + ' %' : hasExercises ? 'Sans résultat complet' : 'Aucun exercice'}</span>
             </div>
             <div className="results-track" aria-hidden="true" style={{ '--bar': color, '--threshold': threshold + '%' } as CSSProperties}>
-              {row.mean !== null && <span style={{ width: row.mean + '%' }} />}
+              {row.mean !== null && <span style={{ width: Math.min(row.mean, 100) + '%' }} />}
             </div>
             {hasExercises && <small>{row.entered}/{row.candidates} saisies complètes{row.entered > 0 &&
               ' · ' + row.acquired + '/' + row.entered + ' acquis'}</small>}
@@ -236,7 +236,7 @@ export function Charts({ data, test }: { data: Results; test: Test }) {
             const skill = competence ? TCF_COMPETENCE_DETAILS[competence] : undefined
             return <tr key={row.id}><th scope="row">{row.label}{isTcf && <small>{skill?.label ?? 'À classer'}</small>}</th>
             <td>{row.mean === null ? '—' : formatNumber(row.mean) + ' / ' + formatNumber(row.max)}
-              {row.mean !== null && <div className="results-track" aria-hidden="true" style={{ '--threshold': test.threshold + '%', '--bar': skill?.color } as CSSProperties}><span style={{ width: row.mean / row.max * 100 + '%' }} /></div>}</td>
+              {row.mean !== null && <div className="results-track" aria-hidden="true" style={{ '--threshold': test.threshold + '%', '--bar': skill?.color } as CSSProperties}><span style={{ width: Math.min(row.mean / row.max * 100, 100) + '%' }} /></div>}</td>
             <td>{row.acquired}</td><td>{row.entered - row.acquired}</td><td>{row.total - row.entered}</td>
           </tr>})}</tbody>
         </table>

@@ -200,6 +200,8 @@
 .results-score-state { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: .8rem; font-weight: 650; }
 .results-score-state[data-state='pending'] { background: #fff3db; color: #634614; }
 .results-score-state[data-state='error'] { background: #fce7eb; color: #8b2442; }
+button.results-score-state { border: 1px solid currentColor; cursor: pointer; }
+.results-overages { max-height: 35vh; overflow-y: auto; padding-inline-start: 1.35em; }
 .results-score-state[data-state='ready'] { background: #e9e4fc; color: #50307d; }
 .results-score-state[data-state='saved'] { background: #e3f2ea; color: #1a5a3e; }
 .results-marks td { vertical-align: top; }

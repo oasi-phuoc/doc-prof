@@ -98,7 +98,7 @@ export function ProgressPanel({ data, initialKind }: { data: Results; initialKin
             <ul className="results-bars">{tests.map((test, index) => <li key={test.id}>
               <div className="results-bar-label"><strong>{test.title}</strong><span>{percent(progress.averages[index])}</span></div>
               <small>{showDate(test.date)}</small>
-              <div className="results-track" aria-hidden="true"><span style={{ width: `${progress.averages[index] ?? 0}%` }} /></div>
+              <div className="results-track" aria-hidden="true"><span style={{ width: `${Math.min(progress.averages[index] ?? 0, 100)}%` }} /></div>
             </li>)}</ul>
           </section>
           <section className="results-chart results-chart-semester">

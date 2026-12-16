@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { readAccessAccount } from '@/access'
-import { canManageResults } from '@/results/access'
+import { canOpenResults } from '@/results/access'
 import { readSessionUser } from '@/fiches/session'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { onlineLogistiquePath } from '@/logistique-online/model'
@@ -64,7 +64,7 @@ const catalogues = [
 
 export function CatalogNavigationLinks({ menu = false, onNavigate }: { menu?: boolean; onNavigate?: () => void }) {
   const links = [...catalogues]
-  if (canManageResults()) {
+  if (canOpenResults()) {
     links.push({ href: '/resultats', label: 'Résultats', icon: <><path d="M3 3v18h18M7 17v-4h3v4m3 0V9h3v8m3 0V6h3v11" /></> })
   }
   const user = readSessionUser()

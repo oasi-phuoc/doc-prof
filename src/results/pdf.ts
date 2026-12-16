@@ -135,7 +135,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
   const dateLabel = (entry: Test) => entry.date ? entry.date.split('-').reverse().join('.') : 'Sans date'
   function bar(value: number | null, x: number, at: number, available: number, color: string, threshold?: number) {
     doc.setFillColor('#ede9f2').roundedRect(x, at, available, 2.1, .8, .8, 'F')
-    if (value !== null && value > 0) doc.setFillColor(color).rect(x, at, available * value / 100, 2.1, 'F')
+    if (value !== null && value > 0) doc.setFillColor(color).rect(x, at, available * Math.min(value / 100, 1), 2.1, 'F')
     if (threshold !== undefined) {
       const mark = x + available * threshold / 100
       doc.setDrawColor('#584c65').line(mark, at - .65, mark, at + 2.75)
