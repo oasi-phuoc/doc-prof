@@ -439,9 +439,14 @@ try {
     assert.equal(topics.at(-1).label, 'Pythagore')
     assert(!topics.some(({ label }) => label === 'Heures et durées'))
     assert.equal(new Set(isometryFigures.map(({ id }) => id)).size, isometryFigures.length)
-    assert.equal(isometryFigures.length, 100)
-    assert.equal(new Set(isometryFigures.map(model => model.label)).size, 100)
-    assert.equal(new Set(isometryFigures.map(model => JSON.stringify(model.paths))).size, 100)
+    assert.equal(isometryFigures.length, 200)
+    assert.equal(new Set(isometryFigures.map(model => model.label)).size, isometryFigures.length)
+    assert.equal(new Set(isometryFigures.map(model => JSON.stringify(model.paths))).size, isometryFigures.length)
+    // Les numéros des planches suivent l'ordre du sélecteur de figures.
+    assert.deepEqual([100, 101, 121, 141, 161, 181, 200].map(n => isometryFigures[n - 1].label), [
+      'Tente de camping', 'Tête de lion', 'Camion de pompiers', 'Télévision à antennes',
+      'Fraise', 'Couronne', 'Chapiteau de cirque',
+    ])
     for (const { id, paths } of isometryFigures) {
       for (const { points, radius } of paths) {
         if (radius != null) {
@@ -486,8 +491,8 @@ try {
         assert.deepEqual(worksheet.map(({ items }) => items.length), [1, 1])
         const operation = items[0].isometry.operation
         const models = isometryModelsFor(operation)
+        assert.equal(models.length, isometryFigures.length)
         if (operation === 'copy') {
-          assert.equal(models.length, 100)
           assert(items.every(({ isometry }) => models.some(({ id }) => id === isometry.modelId)))
           for (const id of ['tete-de-chat-geometrique', 'bateau-a-quatre-hublots', 'papillon-a-points-sur-les-ailes',
             'deux-tours-a-losanges', 'petite-voiture', 'vaisseau-a-hublot-octogonal', 'cerises',
