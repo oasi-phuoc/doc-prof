@@ -12132,6 +12132,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e5-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un petit montage photo\nUne femme prépare un montage avec trois photos.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Racontez ce qu’elle fait en employant « puis ».",
+      "answers": [
+        "D’abord, elle trie trois photos. Ensuite, elle choisit un carton. Puis, elle colle les photos sur le carton. Enfin, elle accroche le montage au mur.",
+        "— Que fait-elle après avoir choisi son carton ?\n— Puis, elle y colle les trois photos. Ensuite, elle accroche le montage."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève raconte les étapes dans l’ordre avec des connecteurs temporels."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e5-curriculum-p",
+        "position": 83,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e5-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd49ae8b27bc0ac265c3f1db3f052893d94db31c0b87a894e710d1c7efaef843.webp",
+          "sha256": "dd49ae8b27bc0ac265c3f1db3f052893d94db31c0b87a894e710d1c7efaef843",
+          "alt": "Elle trie trois photos.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/87d65886f3d763dc63d7ec9a208dfa243d918b30d185a25fdd53190b3f4b3330.webp",
+          "sha256": "87d65886f3d763dc63d7ec9a208dfa243d918b30d185a25fdd53190b3f4b3330",
+          "alt": "Elle choisit un carton pour les fixer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/21f4602a4807957d4c79060c09b8f6e4ee2bb77c79e75384fcaf66220d77c8cd.webp",
+          "sha256": "21f4602a4807957d4c79060c09b8f6e4ee2bb77c79e75384fcaf66220d77c8cd",
+          "alt": "Elle colle les trois photos sur le carton.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/bef46def16619f151386c1dfdd54345dc07029b86d157bb8c4c8a77a348b029e.webp",
+          "sha256": "bef46def16619f151386c1dfdd54345dc07029b86d157bb8c4c8a77a348b029e",
+          "alt": "Elle accroche le montage au mur.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e5-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Entrer au théâtre\nDeux amis vont au théâtre.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Racontez ce qui se passe après le contrôle des billets.",
+      "answers": [
+        "D’abord, ils arrivent au théâtre. Puis, ils montrent leurs billets. Ils trouvent ensuite la rangée C. Enfin, ils s’assoient.",
+        "— Qu’est-ce qu’ils font après le contrôle ?\n— Ils trouvent leur rangée. Enfin, ils s’assoient."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève raconte les étapes dans l’ordre avec des connecteurs temporels."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e5-curriculum-p",
+        "position": 84,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e5-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/86ff99774d6ddfb6131e88e45c0c553ff3ae2cca1b89d1fa16d415310e8658cb.webp",
+          "sha256": "86ff99774d6ddfb6131e88e45c0c553ff3ae2cca1b89d1fa16d415310e8658cb",
+          "alt": "Les deux amis arrivent au théâtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4cc77d55da1d2699dd5e19f72543b8c0a7ae0215774695dbf4bb4901b2dfc7e6.webp",
+          "sha256": "4cc77d55da1d2699dd5e19f72543b8c0a7ae0215774695dbf4bb4901b2dfc7e6",
+          "alt": "Ils montrent leurs billets au contrôle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/e41f0964ef9ed93a1ae97d5115bd41dac294a4762f0025c1c30c78fd73091b47.webp",
+          "sha256": "e41f0964ef9ed93a1ae97d5115bd41dac294a4762f0025c1c30c78fd73091b47",
+          "alt": "Ils trouvent la rangée C.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1a3e718964a154b90297a1948d2dcb28b5699dcfe8d0e086f8f369c507722d74.webp",
+          "sha256": "1a3e718964a154b90297a1948d2dcb28b5699dcfe8d0e086f8f369c507722d74",
+          "alt": "Ils s’assoient dans la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e5-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e5-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

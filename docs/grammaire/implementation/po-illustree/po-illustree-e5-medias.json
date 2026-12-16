@@ -84,6 +84,90 @@
           "sha256": "b278f991459fe40f1cc5a096f367ab7e1ce4d465dd6445926b19b46da28dee83"
         }
       ]
+    },
+    {
+      "id": "gram-po-e5-04",
+      "niveau": "A1",
+      "titre": "Un petit montage photo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-04-01.webp",
+          "alt": "Elle trie trois photos.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dd49ae8b27bc0ac265c3f1db3f052893d94db31c0b87a894e710d1c7efaef843"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-04-02.webp",
+          "alt": "Elle choisit un carton pour les fixer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "87d65886f3d763dc63d7ec9a208dfa243d918b30d185a25fdd53190b3f4b3330"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-04-03.webp",
+          "alt": "Elle colle les trois photos sur le carton.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "21f4602a4807957d4c79060c09b8f6e4ee2bb77c79e75384fcaf66220d77c8cd"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-04-04.webp",
+          "alt": "Elle accroche le montage au mur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bef46def16619f151386c1dfdd54345dc07029b86d157bb8c4c8a77a348b029e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e5-05",
+      "niveau": "A1",
+      "titre": "Entrer au théâtre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-05-01.webp",
+          "alt": "Les deux amis arrivent au théâtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "86ff99774d6ddfb6131e88e45c0c553ff3ae2cca1b89d1fa16d415310e8658cb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-05-02.webp",
+          "alt": "Ils montrent leurs billets au contrôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4cc77d55da1d2699dd5e19f72543b8c0a7ae0215774695dbf4bb4901b2dfc7e6"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-05-03.webp",
+          "alt": "Ils trouvent la rangée C.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e41f0964ef9ed93a1ae97d5115bd41dac294a4762f0025c1c30c78fd73091b47"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e5-05-04.webp",
+          "alt": "Ils s’assoient dans la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1a3e718964a154b90297a1948d2dcb28b5699dcfe8d0e086f8f369c507722d74"
+        }
+      ]
     }
   ]
 }
