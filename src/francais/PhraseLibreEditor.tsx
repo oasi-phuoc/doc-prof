@@ -136,8 +136,11 @@ export function PhraseLibreEditor({
 }) {
   const kind = reviewOrder ? 'ordre' : parsePhraseKind(exerciseType)
   if (!kind) return null
+  const refresh = onRegenerate && items.some(({ libreLocked }) => !libreLocked)
+    ? <UnlockedQuestionsRefresh onClick={onRegenerate} label="Régénérer les phrases déverrouillées" />
+    : undefined
   if (kind === 'images') return <PhraseImageEditor items={items} instruction={instruction} maxQuestions={maxQuestions}
-    onChangeItems={onChangeItems} onChangeInstruction={onChangeInstruction} />
+    onChangeItems={onChangeItems} onChangeInstruction={onChangeInstruction} refresh={refresh} />
 
   function updateItem(index: number, next: MathItem) {
     const copy = [...items]
@@ -148,7 +151,7 @@ export function PhraseLibreEditor({
   if (kind === 'ecrire') {
     return (
       <div className="phrase-libre-editor">
-        <b>Consigne et phrases exemples (mode libre)</b>
+        <div className="activity-content-heading"><b>Questions</b>{refresh}</div>
         <label className="phrase-libre-field">
           <span>Texte de la consigne</span>
           <textarea
@@ -244,7 +247,8 @@ export function PhraseLibreEditor({
   function moveToken(itemIndex: number, tokenIndex: number, delta: number) {
     const item = items[itemIndex]
     if (!item?.tokens) return
-    setTokens(itemIndex, moveIndex(item.tokens, tokenIndex, tokenIndex + delta))
+    const tokens = moveIndex(item.tokens, tokenIndex, tokenIndex + delta)
+    updateItem(itemIndex, kind === 'ordre' ? { ...item, tokens } : rebuildColorItem(item, tokens))
   }
 
   function setPastilles(itemIndex: number, pastilles: PhraseCategory[]) {
@@ -257,7 +261,7 @@ export function PhraseLibreEditor({
     <div className="phrase-libre-editor">
       <div className="activity-content-heading">
         <b>Questions</b>
-        {onRegenerate && items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={onRegenerate} />}
+        {refresh}
       </div>
       <label className="phrase-libre-field">
         <span>Consigne</span>
@@ -313,7 +317,7 @@ export function PhraseLibreEditor({
                         <button
                           type="button"
                           className="phrase-libre-icon-btn"
-                          aria-label="Monter la pastille"
+                          aria-label={`Monter la pastille ${pastilleIndex + 1}`}
                           disabled={pastilleIndex === 0}
                           onClick={() =>
                             setPastilles(
@@ -327,7 +331,7 @@ export function PhraseLibreEditor({
                         <button
                           type="button"
                           className="phrase-libre-icon-btn"
-                          aria-label="Descendre la pastille"
+                          aria-label={`Descendre la pastille ${pastilleIndex + 1}`}
                           disabled={pastilleIndex >= (item.pastilles?.length ?? 0) - 1}
                           onClick={() =>
                             setPastilles(
@@ -410,28 +414,24 @@ export function PhraseLibreEditor({
                         }
                       />}
                       <div className="phrase-libre-actions">
-                        {kind === 'ordre' ? (
-                          <>
-                            <button
-                              type="button"
-                              className="phrase-libre-icon-btn"
-                              aria-label="Monter le mot"
-                              disabled={tokenIndex === 0}
-                              onClick={() => moveToken(itemIndex, tokenIndex, -1)}
-                            >
-                              ↑
-                            </button>
-                            <button
-                              type="button"
-                              className="phrase-libre-icon-btn"
-                              aria-label="Descendre le mot"
-                              disabled={tokenIndex >= (item.tokens?.length ?? 0) - 1}
-                              onClick={() => moveToken(itemIndex, tokenIndex, 1)}
-                            >
-                              ↓
-                            </button>
-                          </>
-                        ) : null}
+                        <button
+                          type="button"
+                          className="phrase-libre-icon-btn"
+                          aria-label={`Monter le mot ${tokenIndex + 1}`}
+                          disabled={tokenIndex === 0}
+                          onClick={() => moveToken(itemIndex, tokenIndex, -1)}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          className="phrase-libre-icon-btn"
+                          aria-label={`Descendre le mot ${tokenIndex + 1}`}
+                          disabled={tokenIndex === (item.tokens?.length ?? 0) - 1}
+                          onClick={() => moveToken(itemIndex, tokenIndex, 1)}
+                        >
+                          ↓
+                        </button>
                         <button
                           type="button"
                           className="phrase-libre-icon-btn is-danger"

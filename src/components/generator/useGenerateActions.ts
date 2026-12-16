@@ -218,6 +218,7 @@ export function useGenerateActions({
       return block.grammarSnapshot.questions.some(({ id }) => !locked.has(id)) && canRerollGrammarSelection(block.grammarSnapshot, block)
     }
     if (!hasLockedItems(block)) return true
+    if (profile === 'phrase') return Boolean((block.libreItems ?? block.phraseItems)?.some(({ libreLocked }) => !libreLocked))
     if (!hasFlatRegeneration(profile)) return false
     const items = half === 'right' ? block.a5RightLibre?.items : block.libreItems
     return !items?.length || items.some(({ libreLocked }) => !libreLocked)
@@ -457,6 +458,9 @@ export function useGenerateActions({
         ...patchBlockSeedForHalf(block, half, nextSeed),
         ...(half === 'right' ? { a5RightLibre: undefined } : { libreItems: undefined, libreInstruction: undefined }),
       })
+    }
+    if (profile === 'phrase' && (!a5Worksheets || block.phraseItems?.length || block.libreItems?.length)) {
+      return rerollFlat(page)
     }
     if (hasFlatRegeneration(profile)) {
       if (wholeSheet && a5Worksheets &&

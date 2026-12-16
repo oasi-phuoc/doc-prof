@@ -518,7 +518,6 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   )
   if (phrase) {
     const libre =
-      config.verbGroup === 'libre' &&
       Array.isArray(config.phraseItems) &&
       config.phraseItems.length > 0
     return {

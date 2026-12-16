@@ -57,7 +57,8 @@ import {
 import { buildPage } from '@/math/generate'
 import { groupedProblemQuestionLimit } from '@/math/grouped-problems'
 import { mathGlossaryBank } from '@/math/glossary-banks'
-import { BLOCK_SEED_STEP, createRng } from '@/math/rng'
+import { BLOCK_SEED_STEP, createRng, PAGE_SEED_STEP } from '@/math/rng'
+import { phraseSettingsKind, type ApplyPhraseSettings } from './phrase-settings'
 import { parseAlphaType } from '@/alphabetisation/kinds'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { soutienBankById } from '@/francais/soutien/banks'
@@ -128,6 +129,68 @@ export function usePageConfig({
   resizeMathAssessment = false,
   spacingForType,
 }: UsePageConfigParams) {
+  const applyPhraseSettings: ApplyPhraseSettings = (filters, all) => {
+    let applied = 0
+    let skipped = 0
+    const updated = pages.map((page, index) => {
+      if (!all && index !== pageIndex) return page
+      const blocks = pageBlocks(page)
+      const nextBlocks = blocks.map((block, position) => {
+        if (!all && position !== safeBlockIndex) return block
+        const kind = phraseSettingsKind(page.domain, block)
+        if (!kind) return block
+        const { phrasePolarity, phraseCategories } = filters
+        const settings = kind === 'grammaire' ? { phrasePolarity, phraseCategories } : filters
+        const next = { ...block, ...settings }
+        if (kind === 'grammaire') {
+          const count = Math.min(block.count, grammarEligibleCount(next))
+          if (hasLockedItems(block) || count < 1) {
+            skipped++
+            return block
+          }
+          applied++
+          return { ...next, count, grammarSnapshot: undefined, grammarPageBreakAfterQuestionIds: undefined,
+            libreItems: undefined, libreInstruction: undefined }
+        }
+        const clean = { ...next, phraseItems: undefined, phraseInstruction: undefined,
+          libreItems: undefined, libreInstruction: undefined, a5RightLibre: undefined }
+        const baseSeed = seed + index * PAGE_SEED_STEP + position * BLOCK_SEED_STEP
+        const soutienSource = kind === 'soutien' ? blockItemsForConfig(worksheets, index, position)?.soutienSourceWords : undefined
+        const right = block.a5RightLibre
+        const leftItems = block.libreItems ?? block.phraseItems
+        const draw = (count: number, contentSeed: number | undefined) => buildPage(pageAsConfig(page, {
+          ...clean, ...soutienSource, count, contentSeed,
+        }), baseSeed, 1, seed).items
+        const leftDraw = draw(block.count, block.contentSeed)
+        const rightDraw = right && draw(right.count ?? block.count, block.contentSeedTwin ?? block.contentSeed)
+        if (!leftDraw.length || (leftItems && leftItems.some((item, i) => !item.libreLocked && !leftDraw[i])) ||
+            (right && rightDraw && right.items.some((item, i) => !item.libreLocked && !rightDraw[i]))) {
+          skipped++
+          return block
+        }
+        const redraw = (items: MathItem[], generated: MathItem[]) => items.map((item, i) => item.libreLocked ? item : {
+          ...generated[i]!, libreId: item.libreId, points: item.points, showPhraseComplements: item.showPhraseComplements,
+        })
+        applied++
+        return {
+          ...clean,
+          ...(block.libreItems && { libreItems: redraw(block.libreItems, leftDraw), libreInstruction: block.libreInstruction }),
+          ...(block.phraseItems && !block.libreItems && {
+            phraseItems: redraw(block.phraseItems, leftDraw), phraseInstruction: block.phraseInstruction,
+          }),
+          ...(right && rightDraw && { a5RightLibre: { ...right, items: redraw(right.items, rightDraw) } }),
+        }
+      })
+      return nextBlocks.some((block, position) => block !== blocks[position]) ? replacePageBlocks(page, nextBlocks) : page
+    })
+    if (applied) setPages(updated)
+    const summary = applied === 1 ? 'Réglages appliqués à un exercice.'
+      : applied ? `Réglages appliqués à ${applied} exercices.` : 'Aucun exercice n’a pu appliquer ces réglages.'
+    const unavailable = skipped === 1 ? ' Un exercice a été ignoré.'
+      : skipped ? ` ${skipped} exercices ont été ignorés.` : ''
+    return { applied, message: summary + unavailable }
+  }
+
   function applyMathValues(fields: WorksheetValueFields, all: boolean) {
     const operation = fields.numberSecondMin !== undefined || fields.numberSecondMax !== undefined
       ? worksheetOperandOperation(activeBlock.exerciseType) : undefined
@@ -839,6 +902,7 @@ export function usePageConfig({
   }
 
   return {
+    applyPhraseSettings,
     applyMathValues,
     updatePage,
     toggleDraftGrid,

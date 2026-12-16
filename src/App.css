@@ -3850,8 +3850,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .coord-questions-libre{margin:0}
 .phrase-libre-tokens,.phrase-libre-pastilles{display:flex;flex-direction:column;gap:8px}
 .phrase-libre-token{
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(7em,0.9fr) auto;gap:6px;align-items:center
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) auto;gap:6px;align-items:center
 }
+.activity-options-panel .phrase-libre-token{grid-template-columns:repeat(2,minmax(0,1fr))}
+.activity-options-panel .phrase-libre-token>.phrase-libre-actions{grid-column:1 / -1;justify-self:end}
 .phrase-libre-pastille-row{
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center
 }
@@ -6079,6 +6081,7 @@ textarea.pill-input,
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px
 }
 .phrase-settings-fields{margin-top:8px}
+.phrase-settings .worksheet-draw-actions{margin-top:12px}
 .phrase-settings-fields .mode-toggle-block{min-width:0;padding-top:0;gap:6px}
 .side-tool-panel.is-libre .phrase-settings-fields .mode-toggle-block>.mode-toggle{align-self:stretch;width:100%}
 .side-tool-panel.is-libre .phrase-settings-fields .mode-toggle-block>.mode-toggle>button{min-height:36px;padding-inline:4px}

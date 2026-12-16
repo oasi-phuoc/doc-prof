@@ -74,7 +74,7 @@ export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageCon
     const independent = usesIndependentHalves(profile)
     /** Une référence a le même contenu dans les deux exemplaires. */
     const sharedReference = profile === 'theorie'
-    const sharedPhrase = profile === 'phrase' && block.verbGroup === 'libre'
+    const sharedPhrase = profile === 'phrase' && Boolean(block.phraseItems?.length)
     const sharedLegacyQuestions = logistics && !block.libreId
     const rightLibre = independent && half === 'right' ? block.a5RightLibre : undefined
     const sharedEvaluation = independent && page.domain === LOGISTIQUE_EVALUATION_DOMAIN
