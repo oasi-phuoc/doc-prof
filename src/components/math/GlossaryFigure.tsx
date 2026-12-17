@@ -1,4 +1,4 @@
-import { mathGlossaryFigureDescription, mathGlossaryFigureSource } from '@/math/glossary-banks'
+import { mathGlossaryFigureDescription } from '@/math/glossary-banks'
 import { glossaryTextExample } from '@/math/glossary-text-examples'
 import { TheoryRichText } from '@/components/item-view/theory-marks'
 
@@ -23,8 +23,8 @@ export function GlossaryFigure({ id, legacyId }: { id: string; legacyId?: string
         <TheoryRichText text={example} />
       </div>
     )
-  const source = mathGlossaryFigureSource(id)
-  const src = figures.get(source.split('/').at(-1) + '.webp')
+  if (!id.startsWith('vocabulaire-formes/')) return null
+  const src = figures.get(id.split('/').at(-1) + '.webp')
   return (
     src && (
       <img className="glossary-figure" src={src} alt={mathGlossaryFigureDescription(id)} width={640} height={480} />

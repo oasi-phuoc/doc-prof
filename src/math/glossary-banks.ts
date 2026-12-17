@@ -24,18 +24,14 @@ const topicBanks = new Map<string, readonly GlossaryEntry[]>(
   ]),
 )
 
-const figureMetadata = new Map<string, { alt: string; image?: string }>(
+const figureMetadata = new Map<string, string>(
   topicEntries.flatMap(([topic, entries]) =>
-    entries.map(([id, , , alt, image]) => [`${topic}/${id}`, { alt, image }] as const),
+    entries.map(([id, , , alt]) => [`${topic}/${id}`, alt] as const),
   ),
 )
 
 export function mathGlossaryFigureDescription(figure: string): string {
-  return figureMetadata.get(figure)?.alt ?? ''
-}
-
-export function mathGlossaryFigureSource(figure: string): string {
-  return figureMetadata.get(figure)?.image ?? figure
+  return figureMetadata.get(figure) ?? ''
 }
 
 export function isMathTopicGlossary(typeId: string): boolean {

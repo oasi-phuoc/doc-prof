@@ -68,7 +68,7 @@ function vessel(x: number, level: number) {
 function stack() {
   return (
     <>
-      {box(33, 28, 23, 23, 12)}
+      {box(33, 41, 23, 23, 12)}
       {box(21, 49, 23, 23, 12)}
       {box(44, 49, 23, 23, 12)}
       {box(21, 26, 23, 23, 12)}
