@@ -13,8 +13,8 @@
     ],
     "situation": "Sara et Karim arrivent en classe.",
     "scene": ["Bonjour, je [suis] Sara. Et toi ?", "Je [suis] Karim. Tu [es] en A1 ?", "Oui, je [suis] dans ta classe."],
-    "image": "/lib/images/grammaire/fle/etre-rencontre.webp",
-    "alt": "Sara se présente, la main sur la poitrine. Karim lui sourit.",
+    "image": "/lib/images/grammaire/fle/a1-l01-1-decouverte.webp",
+    "alt": "Sara se présente à Karim devant une table de classe. Karim tient son cahier.",
     "methode": [
       ["Sara parle d’elle.", "{Sara} → {Je}"],
       ["Avec « je », je choisis [suis].", "{Je} → {Je} [suis]"],
@@ -38,21 +38,21 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/fle/sara-couturiere.webp",
-        "alt": "Sara, couturière, guide le tissu sous l’aiguille de sa machine.",
+        "image": "/lib/images/grammaire/fle/a1-l01-1-usage-1.webp",
+        "alt": "Sara, couturière, guide un tissu rouge sous l’aiguille de sa machine.",
         "quantite": 1,
         "question": "Tu fais quel métier ?",
         "reponse": "Je [suis] couturière."
       },
       {
-        "image": "/lib/images/grammaire/fle/gare-train-quai.webp",
-        "alt": "Un voyageur attend sur le quai, entre le train et la gare.",
+        "image": "/lib/images/grammaire/fle/a1-l01-1-usage-2.webp",
+        "alt": "Karim attend sur le quai, entre le train rouge et le bâtiment de la gare.",
         "quantite": 1,
         "question": "Tu es où ?",
         "reponse": "Je [suis] à la gare."
       },
       {
-        "image": "/lib/images/grammaire/fle/sara-contente.webp",
+        "image": "/lib/images/grammaire/fle/a1-l01-1-usage-3.webp",
         "alt": "Sara sourit, les mains sur le cœur.",
         "quantite": 1,
         "question": "Comment ça va ?",
@@ -85,8 +85,8 @@
     ],
     "situation": "Sara écrit son prénom sur son badge.",
     "scene": ["J’[ai] un badge. Vous [avez] un stylo ?", "Oui, j’[ai] un stylo. Tenez !"],
-    "image": "/lib/images/grammaire/fle/avoir-badge.webp",
-    "alt": "Sara montre son badge vide. Karim lui tend un stylo.",
+    "image": "/lib/images/grammaire/fle/a1-l01-2-decouverte.webp",
+    "alt": "Sara porte un badge. Karim lui tend un stylo bleu.",
     "methode": [
       ["Je nomme l’objet.", "{un badge}"],
       ["Je parle de moi.", "je + ai → [j’ai]"],
@@ -110,16 +110,16 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/stylo.webp",
-        "alt": "stylo",
+        "image": "/lib/images/grammaire/fle/a1-l01-2-usage-1.webp",
+        "alt": "Karim montre le stylo qu’il a dans la main.",
         "quantite": 1,
         "question": "Tu as un stylo ?",
         "reponse": "Oui, j’[ai] un stylo."
       },
       {
-        "image": "/lib/images/vocabulaire/objets/badge.webp",
-        "alt": "badge",
-        "quantite": 2,
+        "image": "/lib/images/grammaire/fle/a1-l01-2-usage-2.webp",
+        "alt": "Chaque personne montre son badge. Il y a 2 badges.",
+        "quantite": 1,
         "question": "Vous avez combien de badges ?",
         "reponse": "Nous [avons] 2 badges."
       }
@@ -150,8 +150,8 @@
     ],
     "situation": "Noé montre sa famille sur une photo.",
     "scene": ["Qui est sur la photo, Noé ?", "Voici [ma] sœur Lina et [mon] frère Luc."],
-    "image": "/lib/images/grammaire/theorie/montrer-un-portrait-de-famille.webp",
-    "alt": "Une personne montre une photo de famille.",
+    "image": "/lib/images/grammaire/fle/a1-l02-1-decouverte.webp",
+    "alt": "Noé montre une photo de sa sœur Lina et de son frère Luc.",
     "methode": [
       ["Noé parle de sa famille.", "{moi} → [mon], [ma], [mes]"],
       ["Il parle de Lina.", "{une sœur} → [ma] sœur"],
@@ -175,15 +175,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/famille-personnes/grand-pere.webp",
-        "alt": "le grand-père",
+        "image": "/lib/images/grammaire/fle/a1-l02-1-usage-1.webp",
+        "alt": "Noé passe son bras autour des épaules de son grand-père.",
         "quantite": 1,
         "question": "Qui est cet homme ?",
         "reponse": "C’est [mon] grand-père."
       },
       {
-        "image": "/lib/images/vocabulaire/famille-personnes/grand-mere.webp",
-        "alt": "la grand-mère",
+        "image": "/lib/images/grammaire/fle/a1-l02-1-usage-2.webp",
+        "alt": "Noé sourit à sa grand-mère et la serre dans ses bras.",
         "quantite": 1,
         "question": "Qui est cette femme ?",
         "reponse": "C’est [ma] grand-mère."
@@ -215,8 +215,8 @@
     ],
     "situation": "Deux voisins préparent le repas de quartier.",
     "scene": ["J’invit[e] les voisins au repas.", "J’apport[e] du pain pour le buffet."],
-    "image": "/lib/images/grammaire/communication/e2-02-un-homme-remet-une-invitation-dans-une-salle-de-quartier.webp",
-    "alt": "Un homme remet une invitation.",
+    "image": "/lib/images/grammaire/fle/a1-l03-1-decouverte.webp",
+    "alt": "Une voisine tend une invitation. Son voisin apporte une baguette pour le repas.",
     "methode": [
       ["Je pars du mot « apporter ».", "apport{er}"],
       ["J’enlève « er ».", "apport{er} → apport"],
@@ -240,15 +240,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/aliments/pain.webp",
-        "alt": "pain",
+        "image": "/lib/images/grammaire/fle/a1-l03-1-usage-1.webp",
+        "alt": "Un homme apporte du pain dans un sac en papier.",
         "quantite": 1,
         "question": "Tu apportes quoi ?",
         "reponse": "J’apport[e] du pain."
       },
       {
-        "image": "/lib/images/vocabulaire/temps-calendrier/anniversaire.webp",
-        "alt": "le gâteau d’anniversaire",
+        "image": "/lib/images/grammaire/fle/a1-l03-1-usage-2.webp",
+        "alt": "Deux femmes apportent ensemble un gâteau aux fruits.",
         "quantite": 1,
         "question": "Et vous, vous apportez quoi ?",
         "reponse": "Nous apport[ons] un gâteau."
@@ -280,8 +280,8 @@
     ],
     "situation": "Lina travaille ce soir. Elle refuse le repas.",
     "scene": ["Tu viens au repas à 18 h ?", "Merci, mais je [ne] peux [pas] venir."],
-    "image": "/lib/images/grammaire/theorie/decliner-linvitation-au-repas.webp",
-    "alt": "Une personne refuse une invitation à un repas.",
+    "image": "/lib/images/grammaire/fle/a1-l03-2-decouverte.webp",
+    "alt": "Lina lève la main pour refuser le repas qu’on lui propose.",
     "methode": [
       ["Je repère l’action.", "Je {peux} venir."],
       ["Je place « ne » avant « peux ».", "[ne] → {peux}"],
@@ -303,15 +303,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/temps-calendrier/soir.webp",
-        "alt": "soir",
+        "image": "/lib/images/grammaire/fle/a1-l03-2-usage-1.webp",
+        "alt": "Lina travaille à la caisse. Dehors, il fait nuit.",
         "quantite": 1,
         "question": "Tu viens ce soir ?",
         "reponse": "Je [ne] viens [pas] ce soir."
       },
       {
-        "image": "/lib/images/vocabulaire/aliments/pain.webp",
-        "alt": "pain",
+        "image": "/lib/images/grammaire/fle/a1-l03-2-usage-2.webp",
+        "alt": "Lina fait non de la main devant le pain qu’on lui propose.",
         "quantite": 1,
         "question": "Tu apportes le pain ?",
         "reponse": "Je [n’]apporte [pas] le pain."
@@ -343,8 +343,8 @@
     ],
     "situation": "Un livreur cherche l’ascenseur de l’immeuble.",
     "scene": ["Il y a [un] ascenseur dans l’entrée.", "[L’]ascenseur est à droite."],
-    "image": "/lib/images/vocabulaire/maison/ascenseur.webp",
-    "alt": "Un ascenseur.",
+    "image": "/lib/images/grammaire/fle/a1-l04-1-decouverte.webp",
+    "alt": "Une femme montre au livreur l’ascenseur à droite de l’entrée.",
     "methode": [
       ["Je présente une chose.", "Il y a [un] ascenseur."],
       ["Le livreur sait de quoi je parle.", "le + {ascenseur} → [l’]ascenseur"],
@@ -368,15 +368,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/maison/balcon.webp",
-        "alt": "le balcon",
+        "image": "/lib/images/grammaire/fle/a1-l04-1-usage-1.webp",
+        "alt": "Une femme montre son balcon fleuri.",
         "quantite": 1,
         "question": "Il y a un balcon ?",
         "reponse": "Oui, [le] balcon est ici."
       },
       {
-        "image": "/lib/images/vocabulaire/maison/cuisine.webp",
-        "alt": "la cuisine",
+        "image": "/lib/images/grammaire/fle/a1-l04-1-usage-2.webp",
+        "alt": "Une femme présente la cuisine avec l’évier et les plaques de cuisson.",
         "quantite": 1,
         "question": "Il y a une cuisine ?",
         "reponse": "Oui, [la] cuisine est là."
@@ -408,8 +408,8 @@
     ],
     "situation": "Au téléphone, le serrurier annonce son arrivée.",
     "scene": ["Vous [venez] à quelle heure ?", "Je [viens] à 14 h."],
-    "image": "/lib/images/grammaire/theorie/source/action-telephoner.webp",
-    "alt": "Une personne téléphone.",
+    "image": "/lib/images/grammaire/fle/a1-l05-1-decouverte.webp",
+    "alt": "Le serrurier téléphone. Il porte des clés et une caisse à outils.",
     "methode": [
       ["Je parle au serrurier.", "{vous} → [venez]"],
       ["Il parle de lui.", "{je} → [viens]"],
@@ -433,15 +433,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/heure-horloge/quatorze-heures.webp",
-        "alt": "14 h",
+        "image": "/lib/images/grammaire/fle/a1-l05-1-usage-1.webp",
+        "alt": "Le serrurier arrive avec ses outils. Le client lui ouvre la porte.",
         "quantite": 1,
         "question": "Vous venez à quelle heure ?",
         "reponse": "Je [viens] à 14 h."
       },
       {
-        "image": "/lib/images/grammaire/theorie/detourees/prendre-le-bus.webp",
-        "alt": "Un voyageur monte dans le bus.",
+        "image": "/lib/images/grammaire/fle/a1-l05-1-usage-2.webp",
+        "alt": "Un voyageur descend du bus à l’arrêt.",
         "quantite": 1,
         "question": "Tu viens comment ?",
         "reponse": "Je [viens] en bus."
