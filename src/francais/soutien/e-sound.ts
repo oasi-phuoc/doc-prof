@@ -1,6 +1,6 @@
 import { tokenizeAlpha } from '@/jeux/alpha-phonics'
 
-export const E_SOUND_GRAPHEMES = ['e', 'eu', 'œu', 'oeu'] as const
+export const E_SOUND_GRAPHEMES = ['e', 'eu', 'œu', 'oeu', 'œ', 'oe'] as const
 
 /** Noms concrets retenus pour les exercices de mots, avec leur déterminant. */
 export const E_NOUN_ARTICLES: Readonly<Record<string, 'Un' | 'Une'>> = {

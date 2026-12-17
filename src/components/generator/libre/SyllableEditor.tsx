@@ -2,7 +2,7 @@ import { displayVocabLabel } from '@/francais/display-vocab-label'
 import { soutienAudioFor } from '@/francais/soutien/audio'
 import type { SoutienVowelBank } from '@/francais/soutien/banks'
 import { soutienImageFor } from '@/francais/soutien/images'
-import { wordHasLessonLetter } from '@/francais/soutien/phoneme'
+import { lessonSyllableHits } from '@/francais/soutien/phoneme'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
 import { resolveGameImageSrc } from '@/jeux/image-resolve'
 import type { MathItem } from '@/math/types'
@@ -21,7 +21,7 @@ export function SyllableEditor({ item, bank, activityId, fields, writeField, onC
   const rows = syllableRows(item)
   const sound = item.layout === 'syllable-sound'
   function update(index: number, row: SyllableRow) {
-    const hits = sound ? row.parts.flatMap((part, i) => wordHasLessonLetter(part, bank) ? [i] : []) : undefined
+    const hits = sound ? lessonSyllableHits(row.parts, bank) : undefined
     const next = { ...row, hitIndex: hits?.[0] ?? -1, hitIndices: hits }
     onChange(replaceSyllableRows(item, rows.map((current, i) => i === index ? next : current)))
   }

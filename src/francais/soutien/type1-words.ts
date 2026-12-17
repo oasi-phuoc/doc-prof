@@ -2,8 +2,10 @@ import { displayVocabLabel, isCompoundVocabLabel } from '@/francais/display-voca
 import { resolveGameImageSrc } from '@/jeux/image-resolve'
 import { shuffle, type Rng } from '@/math/rng'
 import type { SoutienVowelBank } from './banks'
+import { soutienAudioFor } from './audio'
 import { soutienImageFor } from './images'
 import { lessonWordsByLetter } from './phoneme'
+import { syllabifyFr } from './syllabify-fr'
 
 /**
  * Mot type 1 / 5 / 7 / 9 / 16 : pas de composé, image vocabulaire réelle (fichier).
@@ -62,4 +64,53 @@ export function type1EntriesWithImages(
       imageSrc,
     }
   })
+}
+
+/** Mots concrets du quotidien pour les premières fiches. Les leçons rares
+ * disposent aussi de tout le vocabulaire illustré, dans le même ordre de longueur. */
+const everyday = new Set(`
+  abeille abricot album ami animal armoire assiette autobus avion baignoire balai balance baleine
+  ballon banane baskets bateau bébé beignet biberon bicyclette bijou biscuit blouson bonbon bonnet
+  bouquet bouteille brosse bureau cadeau café cahier camion canapé canard carotte cartable casier
+  casquette ceinture cerise chaise chambre chameau chapeau chargeur chaton chaussettes chaussons
+  chaussures chemise chenille cheval cheveux chocolat cinéma ciseaux citron clavier cochon coiffeur
+  coiffeuse collier couleur courgette cousin cousine couteau crayon cuillère cuisine danseuse
+  dauphin dessin domino douche dragon drapeau écharpe échelle école écureuil éléphant épaule étoile
+  facteur famille farine fenêtre fourchette fourmi fromage garage garçon gâteau genou girafe gomme
+  grenouille guitare haricot hibou hiver horloge hôtel image infirmière jambe jardin jouet jupe
+  kayak képi kiwi lapin lézard livre lunettes maillot main maison manteau matin melon métro miroir
+  montagne moto moulin mouton musique nez oignon oiseau orange oreille oreiller panier pantalon
+  papier papillon parapluie parent peinture pélican petit photo piscine pizza poisson pomme poulet
+  poupée poussette pyjama radio raisin renard repas réveil rideau robot salade savon secours serpent
+  soleil stylo tableau tapis taxi téléphone tomate tortue train trousse vélo village voiture zéro
+`.trim().split(/\s+/u))
+
+/** Deux mots de deux syllabes pour un de trois, à disponibilité égale.
+ * Le tirage est stable pour une même graine, y compris dans les exercices liés. */
+export function introductoryWords(bank: SoutienVowelBank, rng: Rng, count: number): string[] {
+  const byLength = new Map<number, string[]>()
+  const images = new Set<string>()
+  const pool = shuffle(rng, type1WordPool(bank))
+  const score = (word: string) => (soutienAudioFor(word) ? 2 : 0) + Number(everyday.has(word))
+  const priority = new Map(pool.map(word => [word, score(word)]))
+  pool.sort((a, b) => priority.get(b)! - priority.get(a)!)
+  for (const word of pool) {
+    const image = resolveGameImageSrc(word)!
+    if (images.has(image)) continue
+    images.add(image)
+    const length = syllabifyFr(word).length
+    const bucket = byLength.get(length) ?? []
+    bucket.push(word)
+    byLength.set(length, bucket)
+  }
+  const two = byLength.get(2) ?? [], three = byLength.get(3) ?? []
+  const basicTwos = two.filter(word => everyday.has(word)).length
+  const basicThrees = three.filter(word => everyday.has(word)).length
+  const first = Math.max(Math.ceil(count * 2 / 3), count - three.length, Math.min(basicTwos, count - basicThrees))
+  const longer = [...byLength.keys()].filter(n => n > 3).sort((a, b) => a - b)
+  const selected = [
+    ...two.slice(0, first), ...three, ...longer.flatMap(n => byLength.get(n)!),
+    ...(byLength.get(1) ?? []),
+  ]
+  return shuffle(rng, selected.slice(0, count))
 }

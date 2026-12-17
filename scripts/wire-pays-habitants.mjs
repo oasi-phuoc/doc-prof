@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Ajoute pays + habitants m/f dans lecture-word-items-extra.ts,
+ * Signale les pays et habitants dont il manque la transcription,
  * met à jour imageSrc nationalités dans fr-presenter.ts,
  * régénère l’index vocab-images.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { PAYS_NATIONALITES, PHONEMES, inhabitantJobs } from './pays-nationalites-data.mjs'
+import { PAYS_NATIONALITES, inhabitantJobs } from './pays-nationalites-data.mjs'
 
 const ROOT = process.cwd()
 const EXTRA = join(ROOT, 'src/francais/soutien/lecture-word-items-extra.ts')
@@ -15,17 +15,6 @@ const PRESENTER = join(ROOT, 'src/francais/vocab-banks/fr-presenter.ts')
 
 function slugFile(label) {
   return label.trim().toLowerCase().replace(/\s+/g, '-')
-}
-
-function phonemeLine(label) {
-  const key = label.trim().toLowerCase()
-  const ph = PHONEMES[key] ?? PHONEMES[slugFile(label)]
-  if (!ph) {
-    console.warn('Missing phonemes for', label)
-    return null
-  }
-  const arr = ph.map((p) => `"${p}"`).join(', ')
-  return `  { label: ${JSON.stringify(label)}, phonemes: [${arr}] },`
 }
 
 /** Labels pays = stems fichiers (lookup image). */
@@ -58,35 +47,14 @@ function collectLabels() {
   return labels
 }
 
-function updateLectureExtra() {
-  const labels = collectLabels()
-  const lines = labels.map(phonemeLine).filter(Boolean)
-  const markerStart = '// --- pays + habitants (auto) ---'
-  const markerEnd = '// --- fin pays + habitants ---'
-  const block = [markerStart, ...lines, markerEnd].join('\n')
-
-  let src = readFileSync(EXTRA, 'utf8')
-  // Retirer l’ancien bloc auto (indent optionnelle)
-  src = src.replace(
-    /\n?\s*\/\/ --- pays \+ habitants \(auto\) ---[\s\S]*?\/\/ --- fin pays \+ habitants ---\n?/,
-    '\n',
-  )
-  // Retirer les doublons hors bloc (nationalités déjà présentes, etc.)
-  const drop = new Set(labels.map((l) => l.toLowerCase()))
-  src = src
-    .split('\n')
-    .filter((line) => {
-      const m = line.match(/\{\s*label:\s*"([^"]+)"/)
-      if (!m) return true
-      return !drop.has(m[1].toLowerCase())
-    })
-    .join('\n')
-
-  const idx = src.lastIndexOf(']')
-  if (idx < 0) throw new Error('lecture-word-items-extra: ] not found')
-  src = src.slice(0, idx) + `  ${block}\n` + src.slice(idx)
-  writeFileSync(EXTRA, src)
-  console.log('Updated', EXTRA, 'with', lines.length, 'pays/habitants entries')
+function checkLectureExtra() {
+  // Les noms de fichiers sont sans accents. Ne jamais remplacer la graphie ou
+  // les syllabes vérifiées par une approximation issue du nom de fichier.
+  const key = label => slugFile(label.normalize('NFD').replace(/\p{M}/gu, ''))
+  const existing = new Set([...readFileSync(EXTRA, 'utf8').matchAll(/label: "([^"]+)"/g)].map(m => key(m[1])))
+  for (const label of collectLabels()) {
+    if (!existing.has(key(label))) console.warn('Transcription manquante', label)
+  }
 }
 
 function updatePresenterImageSrc() {
@@ -143,7 +111,7 @@ function listMissingImages() {
 }
 
 const cmd = process.argv[2] || 'all'
-if (cmd === 'lecture' || cmd === 'all') updateLectureExtra()
+if (cmd === 'lecture' || cmd === 'all') checkLectureExtra()
 if (cmd === 'presenter' || cmd === 'all') updatePresenterImageSrc()
 if (cmd === 'index' || cmd === 'all') rebuildIndex()
 if (cmd === 'missing') {
