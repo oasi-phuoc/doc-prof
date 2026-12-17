@@ -3815,7 +3815,11 @@ test('le cours illustré conserve les notions et les schémas des cours par dipl
       if (module === '101') continue
       const lessons = current.map(item => item.logistiqueLesson)
       const source = originalCourse(archived.map(item => item.theoryBlock))
-      assert.deepEqual(lessons.flatMap(page => page.paragraphs), source.flatMap(block => block.items ?? []), id)
+      // La deuxième explication de la v152 approfondit la notion sur quatre modules.
+      const supplements = archived.map(item => item.theoryBlock)
+        .filter(block => block.logistiqueGuide === 'explanation').slice(1)
+      assert.deepEqual(lessons.flatMap(page => page.paragraphs),
+        [...source, ...supplements].flatMap(block => block.items ?? []), id)
       for (const block of source.filter(block => block.kind === 'image')) {
         assert(lessons.some(page => page.pictures.some(photo => photo.src === block.src)), id + ' ' + block.src)
       }

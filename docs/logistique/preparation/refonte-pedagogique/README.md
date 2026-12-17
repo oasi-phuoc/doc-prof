@@ -4,12 +4,25 @@ La [banque active](../../../../src/logistique/approved-banks.ts) conserve les an
 
 ## Théorie FALC et questions de vérification
 
-La version 152 complète les 91 cours CFC et les 63 cours AFP. Dans **Théorie** en mode **FALC**, chaque cours présente un objectif, deux mots expliqués et une situation de travail. Les chapitres et les schémas déjà présents restent disponibles. Après le point de vigilance, **J’utilise** propose un essai avec un espace de réponse. **Je vérifie** donne une réponse directement dans le cours pour permettre une autocorrection. **Je retiens** reprend le geste essentiel. Le cours complet et le résumé gardent leur contenu.
+La version 153 reprend la présentation du module 101 pour les 91 cours CFC, les 63 cours AFP et les 11 compléments **FALC Stockage**. Choisissez **Théorie → FALC** pour créer une nouvelle fiche. Le haut de la page indique le module et le diplôme. Chaque page présente une notion du métier, une illustration ou un schéma, un exemple sur fond vert et un point de vigilance sur fond orange. Les mots expliqués figurent près du texte qui les utilise.
+
+Dans le module 101, le schéma et les six photos du tableau **Avant / Maintenant** restent sur la même page. Les pages suivantes montrent des trajets, des dates et des gestes du métier. Dans les autres modules, les schémas montrent notamment l’ordre des opérations, les quantités à comparer et le choix des lots.
+
+Le cours complet et le résumé gardent leur contenu. Les fiches de théorie enregistrées avec une version antérieure gardent leur présentation. Créez une nouvelle fiche pour utiliser la version 153.
+
+- [Les sept pages du module 101](../../../../src/logistique/banks/falc/histoire-v153.json)
+- [Les exemples, les points de vigilance et les schémas par notion](../../../../src/logistique/banks/falc/pratique-v153.json)
 
 La version 151 reformule en langage courant et en FALC 166 questions de vérification des modules 307, 308, 406 et 801. Chaque question garde son identifiant et renvoie à un titre précis du cours. Cherchez un mot du titre dans la banque pour retrouver les questions liées. Ces modifications ne valent pas validation pédagogique de la banque entière. Sur les 10 574 entrées d’exercice, 10 408 restent à relire individuellement.
 
 - [Objectifs, mots et mises en pratique par module](../../../../src/logistique/banks/theorie-pratique-v152.json)
 - [Situations de vérification, réponses et titres du cours](../../../../src/logistique/banks/verifications-pilotes-v151.json)
+
+## Logistique PQ
+
+Choisissez une des quatre situations de travail du CFC Stockage. Les 13 tâches pratiques présentent les étapes dans l’ordre, avec une photo par action. La dernière page de la tâche donne un exemple, les notions à connaître et les points que les experts observent. Le petit bloc gris **Références** indique où retrouver ces notions dans le plan de formation.
+
+Choisissez **Entretien professionnel** pour obtenir le déroulement, la liste des thèmes, le guide de l’expert et les questions du sujet choisi. La feuille de corrigé propose des pistes de réponse. Adaptez-les au travail réellement fait et aux règles du lieu de formation.
 
 ## Dans le générateur
 
