@@ -44,8 +44,7 @@ test('Les scènes FLE ont chacune un fichier individuel, une source distincte et
   const hashes = new Set()
   for (const sheet of fleSheets) {
     const visuals = [sheet, ...sheet.exemples]
-    const required = sheet.level === 'A1' && sheet.n <= 10
-    if (!required && !visuals.some(v => v.image.startsWith(directory + sheet.id + '-'))) continue
+    if (sheet.level !== 'A1' && !visuals.some(v => v.image.startsWith(directory + sheet.id + '-'))) continue
     for (const [i, { image, alt }] of visuals.entries()) {
       const name = sheet.id + (i ? '-usage-' + i : '-decouverte')
       assert.equal(image, directory + name + '.webp')

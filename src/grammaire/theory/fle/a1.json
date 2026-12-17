@@ -924,8 +924,8 @@
     ],
     "situation": "À la cantine, Karim choisit son repas.",
     "scene": ["Vous voulez [du] riz ?", "Oui, et [de la] salade, s’il vous plaît."],
-    "image": "/lib/images/grammaire/communication/g4-09-une-petite-salade-au-comptoir.webp",
-    "alt": "Une salade au comptoir.",
+    "image": "/lib/images/grammaire/fle/a1-l11-1-decouverte.webp",
+    "alt": "À la cantine, Karim montre la salade pour accompagner son riz.",
     "methode": [
       ["Je nomme l’aliment.", "{la} salade"],
       ["Je prends une partie.", "{la} → [de la]"],
@@ -947,15 +947,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/aliments/pain.webp",
-        "alt": "pain",
+        "image": "/lib/images/grammaire/fle/a1-l11-1-usage-1.webp",
+        "alt": "Karim prend une tranche de pain.",
         "quantite": 1,
         "question": "Vous voulez du pain ?",
         "reponse": "Je prends [du] pain."
       },
       {
-        "image": "/lib/images/vocabulaire/aliments/soupe.webp",
-        "alt": "la soupe",
+        "image": "/lib/images/grammaire/fle/a1-l11-1-usage-2.webp",
+        "alt": "Karim tient un bol de soupe.",
         "quantite": 1,
         "question": "Et de la soupe ?",
         "reponse": "Je prends [de la] soupe."
@@ -987,8 +987,8 @@
     ],
     "situation": "Karim explique son choix à la cantine.",
     "scene": ["Vous voulez du poulet ?", "Non merci, je [ne] mange [pas de] viande."],
-    "image": "/lib/images/grammaire/communication/g4-08-deux-filets-de-poulet-au-comptoir.webp",
-    "alt": "Deux filets de poulet.",
+    "image": "/lib/images/grammaire/fle/a1-l11-2-decouverte.webp",
+    "alt": "Karim lève la main pour refuser le poulet.",
     "methode": [
       ["Je pars de la phrase positive.", "Je mange {de la} viande."],
       ["Je place « ne » et « pas ».", "[ne] → mange → [pas]"],
@@ -1010,15 +1010,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/boissons/lait.webp",
-        "alt": "lait",
+        "image": "/lib/images/grammaire/fle/a1-l11-2-usage-1.webp",
+        "alt": "Karim refuse le verre de lait qu’on lui propose.",
         "quantite": 1,
         "question": "Tu bois du lait ?",
         "reponse": "Je ne bois [pas de] lait."
       },
       {
-        "image": "/lib/images/vocabulaire/aliments/soupe.webp",
-        "alt": "la soupe",
+        "image": "/lib/images/grammaire/fle/a1-l11-2-usage-2.webp",
+        "alt": "Karim fait non de la main devant le bol de soupe.",
         "quantite": 1,
         "question": "Tu veux de la soupe ?",
         "reponse": "Je ne veux [pas de] soupe."
@@ -1050,8 +1050,8 @@
     ],
     "situation": "Lina commande pour 5 personnes à la boulangerie.",
     "scene": ["Vous voulez combien de parts ?", "Je voudrais [5 parts de] tarte."],
-    "image": "/lib/images/grammaire/communication/g4-07-une-part-de-gateau-a-la-patisserie.webp",
-    "alt": "Une part de gâteau à la pâtisserie.",
+    "image": "/lib/images/grammaire/fle/a1-l12-1-decouverte.webp",
+    "alt": "Lina montre cinq doigts à la boulangère. Elle demande cinq parts de tarte.",
     "methode": [
       ["Je compte les personnes.", "{5 personnes} → 5 parts"],
       ["Je relie la quantité à l’aliment.", "{5 parts} + [de] + tarte"],
@@ -1074,15 +1074,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/aliments/pain.webp",
-        "alt": "pain",
+        "image": "/lib/images/grammaire/fle/a1-l12-1-usage-1.webp",
+        "alt": "Le pain est sur la balance. Il pèse un kilo.",
         "quantite": 1,
         "question": "Combien de pain ?",
         "reponse": "Je voudrais un kilo [de] pain."
       },
       {
-        "image": "/lib/images/vocabulaire/desserts/tarte.webp",
-        "alt": "la tarte",
+        "image": "/lib/images/grammaire/fle/a1-l12-1-usage-2.webp",
+        "alt": "Lina montre une seule part de tarte aux pommes.",
         "quantite": 1,
         "question": "Combien de parts ?",
         "reponse": "Je prends une part [de] tarte."
@@ -1114,8 +1114,8 @@
     ],
     "situation": "Karim montre son genou au médecin.",
     "scene": ["Vous avez mal où ?", "J’ai mal [au] genou depuis hier."],
-    "image": "/lib/images/sante/anatomie/douleur-genou.webp",
-    "alt": "Une personne a mal au genou.",
+    "image": "/lib/images/grammaire/fle/a1-l13-1-decouverte.webp",
+    "alt": "Karim montre à la médecin où il a mal au genou.",
     "methode": [
       ["Je regarde le premier mot.", "{le} genou"],
       ["Je réunis « à » et « le ».", "à + {le} → [au]"],
@@ -1137,15 +1137,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/tcf/catalogue/maladies/mal-a-l-oreille.webp",
-        "alt": "Une femme tient son oreille douloureuse.",
+        "image": "/lib/images/grammaire/fle/a1-l13-1-usage-1.webp",
+        "alt": "Lina pose la main sur son oreille douloureuse.",
         "quantite": 1,
         "question": "Tu as mal où ?",
         "reponse": "J’ai mal [à l’]oreille."
       },
       {
-        "image": "/lib/images/tcf/catalogue/maladies/mal-a-la-main.webp",
-        "alt": "Le médecin examine la main de sa patiente.",
+        "image": "/lib/images/grammaire/fle/a1-l13-1-usage-2.webp",
+        "alt": "La médecin examine la main de Sara.",
         "quantite": 1,
         "question": "Et toi ?",
         "reponse": "J’ai mal [à la] main."
@@ -1177,8 +1177,8 @@
     ],
     "situation": "À la pharmacie, Lina demande les papiers nécessaires.",
     "scene": ["Qu’est-ce que je [dois] apporter ?", "[Il faut] apporter le ticket bleu et l’ordonnance."],
-    "image": "/lib/images/grammaire/communication/ordonnance-a-la-pharmacie.webp",
-    "alt": "Une ordonnance à la pharmacie.",
+    "image": "/lib/images/grammaire/fle/a1-l14-1-decouverte.webp",
+    "alt": "La pharmacienne montre à Lina un ticket bleu et une ordonnance.",
     "methode": [
       ["Je nomme l’action.", "{apporter l’ordonnance}"],
       ["Je donne la règle.", "[Il faut] apporter l’ordonnance."],
@@ -1202,15 +1202,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/communication/k3-03-une-patiente-presente-une-ordonnance-dans-un-centre-de-sante.webp",
-        "alt": "Une patiente présente une ordonnance.",
+        "image": "/lib/images/grammaire/fle/a1-l14-1-usage-1.webp",
+        "alt": "Lina présente son ordonnance.",
         "quantite": 1,
         "question": "Quel papier apporter ?",
         "reponse": "[Il faut] apporter l’ordonnance."
       },
       {
-        "image": "/lib/images/vocabulaire/argent-administration/carte-didentite.webp",
-        "alt": "Une carte d’identité.",
+        "image": "/lib/images/grammaire/fle/a1-l14-1-usage-2.webp",
+        "alt": "Lina montre sa carte d’identité avec sa photo.",
         "quantite": 1,
         "question": "Et pour mon identité ?",
         "reponse": "Je [dois] montrer ma carte."
@@ -1242,8 +1242,8 @@
     ],
     "situation": "À l’arrêt, Lina cherche le bon bus.",
     "scene": ["Quel bus [va] à la mairie ?", "Le bus 7 [va] à la mairie."],
-    "image": "/lib/images/grammaire/theorie/indiquer-le-bus-que-je-prends.webp",
-    "alt": "Une personne montre le bus.",
+    "image": "/lib/images/grammaire/fle/a1-l15-1-decouverte.webp",
+    "alt": "À l’arrêt, un homme montre à Lina le bus numéro 7.",
     "methode": [
       ["Je repère ce qui se déplace.", "{le bus} → il"],
       ["Je choisis la forme du verbe.", "{il} → [va]"],
@@ -1267,15 +1267,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ville/mairie.webp",
-        "alt": "la mairie",
+        "image": "/lib/images/grammaire/fle/a1-l15-1-usage-1.webp",
+        "alt": "Lina se dirige vers la mairie.",
         "quantite": 1,
         "question": "Tu vas où ?",
         "reponse": "Je [vais] à la mairie."
       },
       {
-        "image": "/lib/images/grammaire/fle/gare-train-quai.webp",
-        "alt": "Un voyageur attend sur le quai, entre le train et la gare.",
+        "image": "/lib/images/grammaire/fle/a1-l15-1-usage-2.webp",
+        "alt": "Deux voyageurs vont à la gare avec leurs bagages.",
         "quantite": 1,
         "question": "Et vous ?",
         "reponse": "Nous [allons] à la gare."
@@ -1307,8 +1307,8 @@
     ],
     "situation": "Sur le quai, deux amies parlent du trajet.",
     "scene": ["Tu prends [quel] train ?", "Je prends le train de 10 h."],
-    "image": "/lib/images/grammaire/communication/f10-03-deux-femmes-parlent-dun-billet-sur-un-quai.webp",
-    "alt": "Deux femmes parlent sur un quai.",
+    "image": "/lib/images/grammaire/fle/a1-l16-1-decouverte.webp",
+    "alt": "Deux amies parlent sur le quai, près du train.",
     "methode": [
       ["Je regarde le mot « train ».", "{un} train"],
       ["Je choisis le mot qui va avec.", "{un} → [quel]"],
@@ -1330,15 +1330,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/transports/voiture.webp",
-        "alt": "la voiture",
+        "image": "/lib/images/grammaire/fle/a1-l16-1-usage-1.webp",
+        "alt": "Une femme montre la voiture rouge.",
         "quantite": 1,
         "question": "Tu prends [quelle] voiture ?",
         "reponse": "Je prends cette voiture."
       },
       {
-        "image": "/lib/images/vocabulaire/transports/autocar.webp",
-        "alt": "l’autocar",
+        "image": "/lib/images/grammaire/fle/a1-l16-1-usage-2.webp",
+        "alt": "Une voyageuse attend près de l’autocar de 10 h.",
         "quantite": 1,
         "question": "Tu prends [quel] autocar ?",
         "reponse": "Celui de 10 h."
@@ -1370,8 +1370,8 @@
     ],
     "situation": "Au départ, Lina annonce son pays de destination.",
     "scene": ["Vous allez où ?", "Nous allons [en] Italie, à Rome."],
-    "image": "/lib/images/grammaire/theorie/montrer-une-valise-au-comptoir.webp",
-    "alt": "Une valise au comptoir.",
+    "image": "/lib/images/grammaire/fle/a1-l17-1-decouverte.webp",
+    "alt": "Lina et son ami sont au guichet de l’aéroport. Un drapeau indique l’Italie.",
     "methode": [
       ["Je repère le pays.", "{l’Italie}"],
       ["Je regarde le début du nom.", "{I}talie → [en] Italie"],
@@ -1394,15 +1394,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/pays/canada.webp",
-        "alt": "le Canada",
+        "image": "/lib/images/grammaire/fle/a1-l17-1-usage-1.webp",
+        "alt": "Karim tient le drapeau du Canada avec sa feuille d’érable.",
         "quantite": 1,
         "question": "Tu vas où ?",
         "reponse": "Je vais [au] Canada."
       },
       {
-        "image": "/lib/images/vocabulaire/pays/suisse.webp",
-        "alt": "la Suisse",
+        "image": "/lib/images/grammaire/fle/a1-l17-1-usage-2.webp",
+        "alt": "Lina tient le drapeau suisse avec sa croix blanche.",
         "quantite": 1,
         "question": "Tu rentres où ?",
         "reponse": "Je rentre [en] Suisse."
@@ -1434,8 +1434,8 @@
     ],
     "situation": "À l’hôtel, Karim cherche sa chambre.",
     "scene": ["Ma chambre est où ?", "Elle est [à côté de] l’ascenseur."],
-    "image": "/lib/images/vocabulaire/maison/ascenseur.webp",
-    "alt": "L’ascenseur de l’hôtel.",
+    "image": "/lib/images/grammaire/fle/a1-l18-1-decouverte.webp",
+    "alt": "À l’hôtel, on montre à Karim la porte de sa chambre, juste à côté de l’ascenseur.",
     "methode": [
       ["Je nomme ce que je cherche.", "{ma chambre}"],
       ["Je choisis un repère.", "{l’ascenseur}"],
@@ -1459,15 +1459,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/theorie/remarquer-un-homme-devant-la-porte.webp",
-        "alt": "Un homme attend devant une porte.",
+        "image": "/lib/images/grammaire/fle/a1-l18-1-usage-1.webp",
+        "alt": "Karim attend devant la porte fermée.",
         "quantite": 1,
         "question": "Où attendre ?",
         "reponse": "Attends [devant] la porte."
       },
       {
-        "image": "/lib/images/vocabulaire/maison/lit.webp",
-        "alt": "lit",
+        "image": "/lib/images/grammaire/fle/a1-l18-1-usage-2.webp",
+        "alt": "Le sac rouge est posé par terre, à côté du lit.",
         "quantite": 1,
         "question": "Où poser le sac ?",
         "reponse": "[À côté du] lit."
@@ -1499,8 +1499,8 @@
     ],
     "situation": "Deux amis parlent du sport prévu ce matin.",
     "scene": ["Vous [faites] du vélo ce matin ?", "Non, il pleut. On [fait] de la gymnastique."],
-    "image": "/lib/images/grammaire/theorie/source/faire-du-velo.webp",
-    "alt": "Une personne fait du vélo.",
+    "image": "/lib/images/grammaire/fle/a1-l19-1-decouverte.webp",
+    "alt": "Il pleut dehors. Deux amis font de la gymnastique à l’intérieur.",
     "methode": [
       ["Je cherche qui parle.", "{mes amis et moi} → on"],
       ["Je choisis la forme de « faire ».", "{on} → [fait]"],
@@ -1524,15 +1524,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/sports/cycliste.webp",
-        "alt": "Un cycliste roule à vélo.",
+        "image": "/lib/images/grammaire/fle/a1-l19-1-usage-1.webp",
+        "alt": "Karim fait du vélo avec un casque.",
         "quantite": 1,
         "question": "Tu fais quel sport ?",
         "reponse": "Je [fais] du vélo."
       },
       {
-        "image": "/lib/images/vocabulaire/actions/nager-a-la-piscine.webp",
-        "alt": "Des personnes nagent à la piscine.",
+        "image": "/lib/images/grammaire/fle/a1-l19-1-usage-2.webp",
+        "alt": "Deux amis nagent à la piscine.",
         "quantite": 1,
         "question": "Et tes amis ?",
         "reponse": "Ils [font] de la natation."
@@ -1564,8 +1564,8 @@
     ],
     "situation": "Il pleut. Lina choisit un sport en salle.",
     "scene": ["Tu fais [du] vélo quand il pleut ?", "Non, je fais [de la] gym en salle."],
-    "image": "/lib/images/vocabulaire/sports/gymnastique.webp",
-    "alt": "Une personne fait de la gymnastique.",
+    "image": "/lib/images/grammaire/fle/a1-l19-2-decouverte.webp",
+    "alt": "Lina fait de la gymnastique en salle. Il pleut dehors.",
     "methode": [
       ["Je nomme le sport.", "{la} gym"],
       ["Je regarde le mot avant « gym ».", "{la} → [de la]"],
@@ -1586,15 +1586,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/theorie/detourees/venir-a-velo.webp",
-        "alt": "Une femme fait du vélo.",
+        "image": "/lib/images/grammaire/fle/a1-l19-2-usage-1.webp",
+        "alt": "Lina fait du vélo avec un casque.",
         "quantite": 1,
         "question": "Tu fais quel sport ?",
         "reponse": "Je fais [du] vélo."
       },
       {
-        "image": "/lib/images/vocabulaire/sports/natation.webp",
-        "alt": "natation",
+        "image": "/lib/images/grammaire/fle/a1-l19-2-usage-2.webp",
+        "alt": "Lina nage dans une piscine.",
         "quantite": 1,
         "question": "Et à la piscine ?",
         "reponse": "Je fais [de la] natation."
@@ -1626,8 +1626,8 @@
     ],
     "situation": "Devant la salle, deux amis choisissent un spectacle.",
     "scene": ["On va voir [ce] spectacle ?", "Oui, je prends [ces] 2 places."],
-    "image": "/lib/images/grammaire/communication/description-physique-08-deux-hommes-se-serrent-la-main-devant-la-salle-de-concert.webp",
-    "alt": "Deux personnes devant la salle de spectacle.",
+    "image": "/lib/images/grammaire/fle/a1-l20-1-decouverte.webp",
+    "alt": "Sara montre l’affiche du spectacle. Karim tient deux billets.",
     "methode": [
       ["Je montre un spectacle.", "{un} spectacle → [ce] spectacle"],
       ["Je montre une place.", "{une} place → [cette] place"],
@@ -1651,15 +1651,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/metiers/chanteuse.webp",
-        "alt": "la chanteuse",
+        "image": "/lib/images/grammaire/fle/a1-l20-1-usage-1.webp",
+        "alt": "Une chanteuse chante dans un micro.",
         "quantite": 1,
         "question": "Qui chante ce soir ?",
         "reponse": "[Cette] chanteuse."
       },
       {
-        "image": "/lib/images/vocabulaire/loisirs/billets-de-spectacle.webp",
-        "alt": "billets de spectacle",
+        "image": "/lib/images/grammaire/fle/a1-l20-1-usage-2.webp",
+        "alt": "Une main montre deux billets de spectacle.",
         "quantite": 1,
         "question": "Tu prends quels billets ?",
         "reponse": "Je prends [ces] billets."

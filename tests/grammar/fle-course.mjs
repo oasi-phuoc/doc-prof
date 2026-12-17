@@ -1,5 +1,6 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import a1 from '../../src/grammaire/theory/fle/a1.json' with { type: 'json' }
 import { generatorButton } from '../generator-controls.mjs'
 
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
@@ -89,6 +90,18 @@ try {
   })
   await click('Imprimer le dossier élève')
   await dialog.locator('[data-pages="19"][data-clean="true"]').waitFor()
+  // Vérifier les deux faces de chaque notion avec les images réellement chargées.
+  for (const [course, sheets] of Object.entries(Object.groupBy(a1, sheet => sheet.course))) {
+    await choose('Leçon', course)
+    await click('Grammaire')
+    for (const sheet of sheets) {
+      if (sheets.length > 1) await choose('Notion', sheet.id)
+      await assertTwoPages()
+      const images = await dialog.locator('.fle-theory-sheet img').evaluateAll(nodes =>
+        nodes.map(img => [img.getAttribute('src'), img.alt, getComputedStyle(img).objectFit]))
+      assert.deepEqual(images, [sheet, ...sheet.exemples].map(v => [v.image, v.alt, 'contain']), sheet.id)
+    }
+  }
   await click('FLE A2')
   await choose('Leçon', 'a2-l24')
   await click('Communication')

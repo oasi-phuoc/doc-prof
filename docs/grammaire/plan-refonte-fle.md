@@ -66,17 +66,29 @@ Dans **Guide et dossier de la leçon**, choisir **Grammaire**, puis **Présenter
 | A1 · 8 · Les verbes pronominaux | Décrire le matin de Lina avec « elle se… ». Faire raconter son propre matin avec « je me… ». | 23–24 |
 | A1 · 9 · Les adjectifs au féminin | Comparer deux personnes qui rangent des dossiers. À l’écrit, montrer le « e » de « organisée ». | 25–26 |
 | A1 · 10 · La demande polie | Jouer la scène du magasin avec la veste. Reprendre « je voudrais » avec la robe et le pantalon. | 27–28 |
+| A1 · 11 · Du, de la, de l’ | Montrer le riz et la salade. Jouer la commande à la cantine. Ajouter une boisson pour faire dire « de l’eau ». | 29–30 |
+| A1 · 11 · Pas de, pas d’ | Comparer les gestes de Karim quand il accepte puis refuse la soupe. Transformer « je prends de la soupe » en « je ne prends pas de soupe ». | 31–32 |
+| A1 · 12 · Les quantités | Faire compter les parts de tarte. Jouer la commande en changeant la quantité. Lire le poids du pain sur la balance. | 33–34 |
+| A1 · 13 · La douleur | Montrer le genou, l’oreille et la main. Jouer une consultation et demander à l’autre personne de montrer où elle a mal. | 35–36 |
+| A1 · 14 · Il faut et devoir | Faire distinguer le ticket bleu, l’ordonnance et la carte d’identité. À deux, dire ce qu’il faut apporter puis ce que je dois montrer. | 37–38 |
+| A1 · 15 · Aller | Repérer le numéro du bus. Choisir une destination et répondre à « Tu vas où ? ». Faire parler deux voyageurs avec « nous ». | 39–40 |
+| A1 · 16 · Quel, quelle, quels, quelles | Nommer le train, la voiture et l’autocar. Poser une question pour chaque véhicule. Passer ensuite au pluriel avec « les places ». | 41–42 |
+| A1 · 17 · Les pays | Nommer les trois pays à partir des drapeaux. Jouer le départ au guichet avec « en Italie », « au Canada » puis « en Suisse ». | 43–44 |
+| A1 · 18 · Situer un objet | Situer la porte par rapport à l’ascenseur. Faire placer un sac devant une porte puis à côté d’une chaise. | 45–46 |
+| A1 · 19 · Le verbe faire | Nommer le sport de chaque personne. Poser la même question à une personne puis à un groupe. Écouter la différence entre « je fais » et « ils font ». | 47–48 |
+| A1 · 19 · Les sports | Choisir une activité selon la météo. Répondre avec « du vélo », « de la gym » ou « de la natation ». | 49–50 |
+| A1 · 20 · Ce, cet, cette, ces | Montrer le spectacle, la chanteuse et les billets. Demander deux places au guichet. Faire désigner les deux billets avec « ces ». | 51–52 |
 | A2 · 7 · Y | Je vais à la médiathèque → J’y vais. | 65–66 |
 | A2 · 11 · Les repères de temps | À midi, situer 11 h 55 et 12 h 20 sur la ligne du temps. | 73–74 |
 | A2 · 18 · Comparer | Lire les durées de deux trajets. Inverser leur ordre. Comparer deux durées identiques. | 87–88 |
 
 ### Suivi des illustrations de théorie
 
-Les leçons A1 de 1 à 10 couvrent 14 notions sur 28 pages. Leurs **43 illustrations** ont été créées séparément. Les 22 premières ont été refaites et les 21 suivantes remplacent des images de la banque. Chaque illustration conserve son propre cadre et son fond transparent. Les répliques restent dans la fiche.
+Les **20 leçons A1** couvrent 26 notions sur 52 pages. Chaque notion présente une situation dans « Je découvre » puis deux ou trois exemples dans « J’utilise ». Les **79 illustrations** ont été créées séparément, avec un fond transparent. Les répliques restent dans la fiche. Pour faire parler le groupe, masquer les réponses lors de la présentation et demander quel détail de l’image aide à choisir les mots.
 
 Le [registre des originaux](illustrations-fle.json) conserve une empreinte SHA-256 par PNG. Le nom du fichier commence par l’identifiant de la notion. Le suffixe `-decouverte` correspond à **Je découvre** et `-usage-1`, `-usage-2` ou `-usage-3` indique l’ordre des exemples de **J’utilise**. Le [contenu des fiches A1](../../src/grammaire/theory/fle/a1.json) associe chaque WebP à sa description et à la phrase étudiée.
 
-Il reste à revoir 36 emplacements en A1 à partir de la leçon 11 et 72 en A2. Vérifier si chaque image existante représente la bonne personne et la bonne action. Pour toute création, appliquer la [règle de génération individuelle](cahier-des-charges-theorie-falc.md#4-illustrations-utiles-et-personnages-variés). La validation en classe avec des lecteurs débutants reste à faire.
+Il reste à revoir les 72 emplacements des 24 notions A2. Vérifier si chaque image existante représente la bonne personne et la bonne action. Pour toute création, appliquer la [règle de génération individuelle](cahier-des-charges-theorie-falc.md#4-illustrations-utiles-et-personnages-variés). La validation en classe avec des lecteurs débutants reste à faire.
 
 ## Progression des exercices
 
