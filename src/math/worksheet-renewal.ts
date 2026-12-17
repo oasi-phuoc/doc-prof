@@ -75,6 +75,9 @@ export function renewedWorksheetSeed(config: PageConfig, seed: number, worksheet
       return percentage?.kind === 'discount' && previousProducts.has(percentageProductIndex(percentage.product))
     })) continue
     const score = draw.items.reduce((n, item, index) => {
+      if (item.propertyShape && !config.propertyShapes?.[index]) {
+        return n + Number(item.propertyShape !== previous.items[index]?.propertyShape)
+      }
       const picture = item.pictureMath
       const example = picture?.kind === 'pyramid' && picture.example
       return n + Number(example || key(item) !== before[index])

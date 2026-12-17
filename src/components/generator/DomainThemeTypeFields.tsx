@@ -1,3 +1,5 @@
+import { createRng, randomSeed } from '@/math/rng'
+import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, redrawMixedProperties, shapeStudies } from '@/math/shape-properties'
 import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { DEFAULT_ISOMETRY_VARIANT, isometryReflectionAxis, isometryVariants, REFLECTION_GRID_EXERCISE } from '@/math/isometry'
@@ -100,6 +102,7 @@ import type {
   Domain,
   ExerciseBlock,
   Figure,
+  MathItem,
   PageConfig,
   WorksheetPage,
 } from '@/math/types'
@@ -263,7 +266,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
   const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants ||
     comparisonFormat || workshopVariants || storyVariants || problemOperations.length > 1 || isReperageFormes(activeBlock.exerciseType) ||
-    [geometryPractice.coordinates, CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
+    [geometryPractice.coordinates, CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS, MIXED_PROPERTIES, ALL_PROPERTIES_THEORY,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const isPq = activePage.domain === LOGISTIQUE_PQ_DOMAIN
   const currentExercise = isPq ? logistiquePqExerciseType(activeBlock.exerciseType)
@@ -666,6 +669,42 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="classique">Figures à compléter</option>
                   <option value="nuages">Figures dans les nuages</option>
                 </SelectBox>
+              )}
+              {activeBlock.exerciseType === ALL_PROPERTIES_THEORY && (
+                <SelectBox label="Présentation" value={activeBlock.shapeTheoryDetailed ? 'detail' : 'ensemble'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), shapeTheoryDetailed: value === 'detail' })}>
+                  <option value="ensemble">Synthèse des {shapeStudies.length} formes</option>
+                  <option value="detail">Cours détaillé des {shapeStudies.length} formes</option>
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === MIXED_PROPERTIES && (
+                <fieldset className="mixed-shape-settings">
+                  <legend>Forme par question</legend>
+                  <SelectBox label="Propriétés par forme" value={activeBlock.difficulty ?? 'moyen'}
+                    onChange={value => updatePage({ ...clearLibreContentFreeze(), difficulty: value as Difficulty })}>
+                    <option value="facile">3 propriétés</option>
+                    <option value="moyen">4 propriétés</option>
+                    <option value="avance">Toutes</option>
+                  </SelectBox>
+                  {Array.from({ length: activeBlock.count }, (_, i) => (
+                    <SelectBox key={i} label={`Question ${i + 1}`} value={activeBlock.propertyShapes?.[i] || 'auto'}
+                      onChange={value => {
+                        const propertyShapes = Array.from({ length: activeBlock.count }, (_, n) => activeBlock.propertyShapes?.[n] ?? '')
+                        propertyShapes[i] = value === 'auto' ? '' : value
+                        const refresh = (items: MathItem[]) => redrawMixedProperties(items, propertyShapes, activeBlock.difficulty,
+                          createRng(randomSeed()), (item, index) => index === i ||
+                            (!item.libreLocked && !propertyShapes[index] && item.propertyShape === value))
+                        const right = activeBlock.a5RightLibre
+                        updatePage({ propertyShapes,
+                          libreItems: activeBlock.libreItems && refresh(activeBlock.libreItems),
+                          a5RightLibre: right && { ...right, items: refresh(right.items) },
+                        })
+                      }}>
+                      <option value="auto">Au hasard</option>
+                      {shapeStudies.map(study => <option key={study.id} value={study.id}>{study.name}</option>)}
+                    </SelectBox>
+                  ))}
+                </fieldset>
               )}
               {activeBlock.exerciseType === SHAPE_REASONS && (
                 <SelectBox label="Variante" value={activeBlock.targetShape ?? 'square'}

@@ -1024,7 +1024,7 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
     drafts?.forEach(draft => { if (draft?.value !== undefined) draft.write(null) })
     onChange(next)
   }
-  return <div className="libre-inline-triple">
+  return <div className="libre-inline-triple" data-property-shape={item.propertyShape}>
     {positions.map(position => {
       const { label, value, min, max, integer, options, step } = model.controls[position]!
       const pending = drafts?.[position]

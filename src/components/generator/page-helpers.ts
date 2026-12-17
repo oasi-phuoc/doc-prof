@@ -329,6 +329,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     vocabularyShape: prev?.exerciseType === type.id ? prev.vocabularyShape : undefined,
     figureCompletionVariant: prev?.exerciseType === type.id ? prev.figureCompletionVariant : undefined,
     friseMode: prev?.exerciseType === type.id ? prev.friseMode : undefined,
+    propertyShapes: prev?.exerciseType === type.id ? prev.propertyShapes : undefined,
+    shapeTheoryDetailed: prev?.exerciseType === type.id ? prev.shapeTheoryDetailed : undefined,
     targetShape: prev?.exerciseType === type.id ? prev.targetShape : undefined,
     diceOutcome: prev?.exerciseType === type.id ? prev.diceOutcome : undefined,
     chainLoopCount: prev?.exerciseType === type.id ? prev.chainLoopCount : undefined,

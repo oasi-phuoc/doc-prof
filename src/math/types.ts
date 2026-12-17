@@ -572,6 +572,8 @@ export type MathItem = {
   gridFrieze?: import('@/logique/frise').GridFrieze[]
   geometryWorkshop?: import('./geometry-workshop').Workshop
   figureConstruction?: import('./figure-construction').FigureConstruction
+  propertyShape?: string
+  propertyLimit?: number
   shapeReasonTarget?: import('./figure-construction').TargetShape
   figureAppearance?: import('./figures-school').FigureAppearance
   lineOperands?: number[]
@@ -1217,6 +1219,8 @@ export type ExerciseBlock = {
   vocabularyShape?: import('./visual-shapes').VocabularyShape
   figureCompletionVariant?: import('./figure-construction').FigureCompletionVariant
   friseMode?: import('@/logique/frise').FriseMode
+  propertyShapes?: string[]
+  shapeTheoryDetailed?: boolean
   targetShape?: import('./figure-construction').TargetShape
   diceOutcome?: import('./illustrated-arithmetic').DiceOutcome
   chainLoopCount?: number

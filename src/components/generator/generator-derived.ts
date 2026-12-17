@@ -2,7 +2,7 @@ import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
 import { isMathTopicGlossary, mathGlossaryCompletionType } from '@/math/glossary-banks'
-import { SHAPE_PROPERTIES_TOPIC } from '@/math/shape-properties'
+import { ALL_PROPERTIES_THEORY, SHAPE_PROPERTIES_TOPIC } from '@/math/shape-properties'
 import { isTpfFamilyDomain, TCF_CSC_DOMAIN } from '@/tcf/catalog'
 import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
@@ -143,7 +143,7 @@ export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBloc
   const types = typeChoicesForBlock(domain, block)
   const menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
   let theoryIndex = 0
-  return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}` } : type)
+  return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}${type.id === ALL_PROPERTIES_THEORY ? ' · Toutes les formes' : ''}` } : type)
 }
 
 export function isTheoryMenuType(id: string): boolean {

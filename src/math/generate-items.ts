@@ -135,7 +135,7 @@ export function generateItems(
   shapes?: Figure[],
   worksheetSeed?: number,
   orderAscending?: boolean,
-  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; fishingRodCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
+  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; fishingRodCount?: number; propertyShapes?: string[]; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
     Pick<ExerciseBlock, 'geometryWorkshopVariant' | 'chainLoopCount' | 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant' | 'repeatedAdditionCardCount' | 'parkPerimeterScene' | 'townMapScene' | 'townMapQuestionCount' | 'townMapQuestionTypes' | 'solidPlanPiles'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
   const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
@@ -260,7 +260,7 @@ export function generateItems(
   if (foundations) return foundations
   const geometryPractice = tryGenerateGeometryPractice(typeId, rng, count)
   if (geometryPractice) return geometryPractice
-  const shapeProperties = tryGenerateShapeProperties(typeId, rng, count, difficulty)
+  const shapeProperties = tryGenerateShapeProperties(typeId, rng, count, difficulty, coordOptions?.propertyShapes)
   if (shapeProperties) return shapeProperties
   const numberRepresentations = tryGenerateNumberRepresentations(typeId, rng, count, difficulty, range, coordOptions?.repeatedAdditionCardCount)
   if (numberRepresentations) return numberRepresentations

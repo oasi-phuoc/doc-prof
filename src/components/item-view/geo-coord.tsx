@@ -1,3 +1,5 @@
+import { ShapeIllustration } from './illustrated/shape-summary'
+import { shapeStudyById } from '@/math/shape-properties'
 import { DraftCorrection } from './draft-correction'
 import type { CSSProperties } from 'react'
 import { CASE_BOARD_COLORS, DEFAULT_COORD_BOARD_LAYOUT } from '@/math/coord-reperage'
@@ -104,7 +106,8 @@ export function GeoBlock({
     )
   }
   if (item.figure && item.figureAppearance && !item.propertyLines) return <NamingFigure item={item} mode={mode} />
-  const geometry = <GeometryFigure type={item.figure} dims={item.dims} />
+  const geometry = item.propertyShape ? <ShapeIllustration id={item.propertyShape} />
+    : <GeometryFigure type={item.figure} dims={item.dims} />
   const figure = item.figureAppearance ? <div style={{
     transform: `rotate(${item.figureAppearance.angle}deg) scale(${item.figureAppearance.scale})`,
   }}>{geometry}</div> : geometry
@@ -137,10 +140,15 @@ export function GeoBlock({
     )
   }
   return (
-    <div className="geo-block">
+    <div className="geo-block" data-property-shape={item.propertyShape}>
       {item.compositeScene && item.prompt && <p className="column-prompt">{renderMathInstruction(item.prompt)}</p>}
       {item.compositeScene ? (
         <CompositeFigure scene={item.compositeScene} />
+      ) : item.propertyShape ? (
+        <div className="property-observation">
+          <strong>{shapeStudyById.get(item.propertyShape)?.name}</strong>
+          {figure}
+        </div>
       ) : (
         figure
       )}
@@ -157,7 +165,7 @@ export function GeoBlock({
           <div className="property-lines">
             {item.propertyLines.map((line) => (
               <div className="property-line" key={line.label}>
-                <span className="property-label">{line.label} :</span>
+                <span className="property-label">{item.propertyShape ? line.label.replace(/ (?:de ce(?:tte)? [^ ]+|sur ce dessin)$/, '') : line.label}{'\u00a0:'}</span>
                 {show ? (
                   <strong className="filled-answer property-answer">{line.answer}</strong>
                 ) : (

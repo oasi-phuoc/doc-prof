@@ -85,7 +85,7 @@ const polygons: Record<string, number[][]> = {
   ]),
 }
 
-function shape(mode: string) {
+export function shape(mode: string, legend = true) {
   if (mode === 'cercle' || mode === 'ovale')
     return (
       <>
@@ -135,7 +135,7 @@ function shape(mode: string) {
           </>
         )
       })}
-      {equal.length > 0 && (
+      {legend && equal.length > 0 && (
         <>
           {line(19, 80, 115, 80, blue, 3)}
           {line(67, 72, 67, 88, amber, 3)}

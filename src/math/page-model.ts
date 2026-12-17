@@ -106,6 +106,8 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     vocabularyShape: page.vocabularyShape,
     figureCompletionVariant: page.figureCompletionVariant,
     friseMode: page.friseMode,
+    propertyShapes: page.propertyShapes,
+    shapeTheoryDetailed: page.shapeTheoryDetailed,
     targetShape: page.targetShape,
     diceOutcome: page.diceOutcome,
     chainLoopCount: page.chainLoopCount,

@@ -11,7 +11,7 @@ import { mathGlossaryCompletionBank } from './glossary-banks'
 import { isFigureConstructionType, shapeReasonChoices, SHAPE_REASONS, squareFromSide, type FigureConstruction } from './figure-construction'
 import { schoolFigureChoices } from './figures-school'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
-import { shapePropertyType, shapeStudies, SHAPE_PROPERTIES_REVIEW } from './shape-properties'
+import { MIXED_PROPERTIES, shapePropertyItem, shapeStudyById, shapePropertyType, shapeStudies, SHAPE_PROPERTIES_REVIEW } from './shape-properties'
 import type { MathItem } from './types'
 
 const choice = (label: string, value: number, options: readonly string[]) =>
@@ -20,7 +20,7 @@ const choice = (label: string, value: number, options: readonly string[]) =>
 const shapePropertyTypes = new Set(shapeStudies.map(shapePropertyType))
 const editableTypes = new Set<string>([
   ...Object.values(reperageExercises).filter(type => type !== reperageExercises.quadrants),
-  GRID_TRAILS, SNACK_TABLE, 'figures-nommer', 'figures-proprietes', SHAPE_PROPERTIES_REVIEW,
+  GRID_TRAILS, SNACK_TABLE, 'figures-nommer', 'figures-proprietes', MIXED_PROPERTIES, SHAPE_PROPERTIES_REVIEW,
 ])
 
 export const hasGeometryValueEditor = (type: string) => editableTypes.has(type) || shapePropertyTypes.has(type) ||
@@ -305,8 +305,9 @@ export function geometryValueEditor(item: MathItem, type: string) {
       ([index]) => ({ prompt: shapeStudies[index!]!.clue, answer: shapeStudies[index!]!.name }))
   }
   const figureChoices = schoolFigureChoices(type)
-  const study = shapeStudies.find(study => shapePropertyType(study) === type)
-  const appearance = item.figureAppearance ?? { angle: 0, scale: .85, color: '#303b45', proportion: .7 }
+  const mixed = type === MIXED_PROPERTIES
+  const study = mixed ? shapeStudyById.get(item.propertyShape ?? '') : shapeStudies.find(study => shapePropertyType(study) === type)
+  const appearance = item.figureAppearance ?? { angle: 0, scale: mixed ? 1 : .85, color: '#303b45', proportion: .7 }
   if (type === SHAPE_REASONS && item.figure) {
     const target = item.shapeReasonTarget ?? 'square'
     const options = shapeReasonChoices(target)
@@ -321,12 +322,18 @@ export function geometryValueEditor(item: MathItem, type: string) {
   }
   if (item.figure && (figureChoices.length || study)) {
     const active = figureChoices.findIndex(({ item: option }) => option.answer === item.answer)
-    const options = active < 0 ? [] : [choice('Forme', active, figureChoices.map(option => option.label))]
+    const options = mixed && study ? [choice('Forme', shapeStudies.indexOf(study), shapeStudies.map(option => option.name))]
+      : active < 0 ? [] : [choice('Forme', active, figureChoices.map(option => option.label))]
     const facts = study && item.propertyLines?.map(line => choice('Propriété à demander', study.facts.findIndex(([label]) => label === line.label),
       study.facts.map(([label]) => label))) || []
     return model([...options, control('Orientation (°)', appearance.angle, -180, 180),
       control('Taille (%)', Math.round(appearance.scale * 100), 35, 100), ...facts], (values, position) => {
-      const next = options.length ? figureChoices[values[0]!]!.item : item
+      if (mixed && position === 0) {
+        const selected = shapeStudies[values[0]!]!
+        if (selected === study) return item
+        return shapePropertyItem(selected, item.propertyLimit ?? item.propertyLines?.length ?? 4)
+      }
+      const next = !mixed && options.length ? figureChoices[values[0]!]!.item : item
       const keys = values.slice(options.length + 2)
       if (study && new Set(keys).size !== keys.length) return 'Choisissez des propriétés différentes.'
       const propertyLines = study ? keys.map(i => {

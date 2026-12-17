@@ -17,6 +17,7 @@ import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, FRACT
 import { FRACTION_PRIORITIES } from './fraction-priorities'
 import { NUMBER_CROSSWORDS } from './number-crosswords'
 import { CLASSIFY_ANGLES } from './geometry-practice'
+import { MIXED_PROPERTIES } from './shape-properties'
 import { FIGURE_PROPERTIES } from './figures-school'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { PERCENTAGE_BENCHMARKS } from './percentage-practice'
@@ -41,6 +42,7 @@ const fullWidthLayouts = new Set<MathItem['layout']>([
 ])
 
 const fixedWorksheetGrids = new Set([
+  MIXED_PROPERTIES,
   'nombres-compter-jusqua-100', 'nombres-denombrer-collections', 'grandeurs-sur-la-ligne',
   'figures-completer-carres-quadrillage', 'figures-entourer', 'figures-colorier-mosaique',
   'figures-constellations', 'figures-six-sur-quadrillage', 'tcm-cfr-ex09', 'tcm-cfr-ex10', 'tcm-cfr-ex20',
@@ -67,7 +69,7 @@ export function worksheetBlockColumns({ columns, exerciseType, items, compactCol
   if (exerciseType === READ_TEMPERATURE) return 2
   if (isIsometryExercise(exerciseType) || exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
     isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions ||
-    exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES) return 1
+    exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES || exerciseType === MIXED_PROPERTIES) return 1
   if (items.some(item => fullWidthLayouts.has(item.layout) ||
     item.layout === 'coord' && exerciseType !== 'transformations-tracer-axes' ||
     (item.layout === 'text' || item.layout === 'geo') && (item.calcAnswer || item.responseAnswer || item.prompt?.includes('\n')) ||

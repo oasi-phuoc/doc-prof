@@ -1049,7 +1049,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
               showSolidDrawingExample={!evalMode && sourceIndex === 0}
               solidViewDoublePerspective={block.solidViewDoublePerspective}
               centerColumnCalculation={domain === 'algèbre'}
-              itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
+              itemLabel={item.propertyShape ? String(sourceIndex + 1)
+                : /^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType) ? String.fromCharCode(65 + index + itemOffset) : undefined}
               seriesNumber={/^tcm-(?:csc|cfr)-ex16$/.test(block.exerciseType) ? index + itemOffset + 1 : undefined}
               numberedSeries={block.exerciseType === 'tcm-csc-ex16'}
               hideNumber={block.exerciseType === RIGHT_ANGLE_WORKSHOP || block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
