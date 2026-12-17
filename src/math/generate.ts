@@ -43,7 +43,7 @@ import { isMultiplicationPicturePractice, MULTIPLICATION_PICTURE_QUESTION_LIMIT,
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType, updateSavedSubtractionTheory } from './subtraction-theory'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
-import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
+import { generateLogistiquePq, interviewPages } from '@/logistique-pq/generate'
 import { logistiquePqInterviewDocuments, logistiquePqInterviewSubject, logistiquePqWorkDetails } from '@/logistique-pq/catalog'
 import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
@@ -2159,23 +2159,27 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           })
         })
         if (workDetails) return
-        const questionTitle = interviewDocuments
-          ? configs[sourceBlockIndex]?.sheetTitle?.trim() || `Questions · ${logistiquePqInterviewSubject(block.exerciseType, configs[sourceBlockIndex]?.logistiquePqInterviewSubject).label}`
-          : block.title
-        const contentCount = block.items.length || (block.document ? 1 : 0)
-        for (let offset = 0; offset < contentCount; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
-          const items = block.items.slice(offset, offset + LOGISTIQUE_PQ_QUESTIONS_PER_PAGE)
+        const config = configs[sourceBlockIndex]
+        const pages = interviewPages(block.items)
+        if (!pages.length && block.document) pages.push({ items: [], offset: 0 })
+        for (const { items, offset } of pages) {
+          const step = items[0]?.logistiquePqStep
+          const heading = config?.sheetTitle?.trim() || 'Questions'
+          const questionTitle = interviewDocuments
+            ? `${heading} · ${step?.task ?? logistiquePqInterviewSubject(block.exerciseType, config?.logistiquePqInterviewSubject).label}`
+            : block.title
+          const continued = offset > 0 && block.items[offset - 1]?.logistiquePqStep?.taskId === step?.taskId
           out.push({
             ...worksheet,
             columns: 1,
             blocks: [{
               ...block,
-              title: offset === 0 ? questionTitle : `${questionTitle} (suite)`,
+              title: continued ? `${questionTitle} (suite)` : questionTitle,
               document: offset === 0 ? block.document : undefined,
               sourceBlockIndex,
               itemOffset: offset,
               columns: 1,
-              questionGapPx: block.questionGapPx ?? 4,
+              questionGapPx: block.questionGapPx ?? 9,
               items,
             }],
             items,

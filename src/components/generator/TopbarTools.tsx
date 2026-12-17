@@ -363,7 +363,11 @@ export function SheetChromeSettings({
   hideChrome,
   onChange,
   heading = true,
+  pqHeader,
+  onPqHeaderChange,
 }: {
+  pqHeader?: boolean
+  onPqHeaderChange?: (show: boolean) => void
   hideChrome: boolean
   onChange: (hide: boolean) => void
   heading?: boolean
@@ -371,12 +375,24 @@ export function SheetChromeSettings({
   return (
     <div className="settings-section" role="group" aria-label="En-tête et pied de page">
       {heading && <p className="settings-section-title">En-tête et pied de page</p>}
+      {pqHeader !== undefined && <button type="button" role="switch" aria-checked={!hideChrome && !pqHeader}
+        className={`settings-format-option${!hideChrome && !pqHeader ? ' active' : ''}`}
+        onClick={() => { onChange(false); onPqHeaderChange?.(false) }}>
+        <span className="settings-format-radio" aria-hidden="true" />
+        <span className="settings-format-copy">
+          <strong>Pied de page seulement</strong>
+          <span>Sans en-tête, avec les numéros de page</span>
+        </span>
+      </button>}
       <button
         type="button"
         role="switch"
-        aria-checked={!hideChrome}
-        className={`settings-format-option${!hideChrome ? ' active' : ''}`}
-        onClick={() => onChange(false)}
+        aria-checked={!hideChrome && pqHeader !== false}
+        className={`settings-format-option${!hideChrome && pqHeader !== false ? ' active' : ''}`}
+        onClick={() => {
+          onChange(false)
+          if (pqHeader !== undefined) onPqHeaderChange?.(true)
+        }}
       >
         <span className="settings-format-radio" aria-hidden="true" />
         <span className="settings-format-copy">

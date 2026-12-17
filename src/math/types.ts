@@ -509,6 +509,7 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
+  logistiquePqStep?: import('@/logistique-pq/types').InterviewStep
   flePage?: { typeId: string; variant: number; face?: 1 | 2 }
   algebraEvaluationTable?: { expression: string; inputs: string[]; values: string[] }
   aliciaVoca?: import('@/alicia/voca').AliciaVoca

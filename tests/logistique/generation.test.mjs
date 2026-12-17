@@ -3864,7 +3864,7 @@ test('le cours illustré conserve les notions et les schémas des cours par dipl
 test('les quatre situations PQ conservent les actions, les références et les questions de chaque entretien', () => {
   const { workSituationTasks, workTaskDocuments } = load(root + '/src/logistique-pq/work-situations.ts')
   const { logistiquePqInterviewDocuments, logistiquePqInterviewSubjects } = load(root + '/src/logistique-pq/catalog.ts')
-  const { generateLogistiquePq } = load(root + '/src/logistique-pq/generate.ts')
+  const { generateLogistiquePq, interviewPages } = load(root + '/src/logistique-pq/generate.ts')
   const tasks = Object.values(workSituationTasks).flat()
   assert.equal(tasks.length, 13)
   assert.equal(tasks.flatMap(t => t.actions).length, 58)
@@ -3888,15 +3888,51 @@ test('les quatre situations PQ conservent les actions, les références et les q
   for (const [exerciseType, documents] of logistiquePqInterviewDocuments) {
     assert.deepEqual(documents.map(doc => doc.title), ['Déroulement de l’entretien', 'Thèmes principaux', 'Guide de l’expert'])
     assert.match(documents[2].text, /7 minutes et 30 secondes/)
-    for (const subject of logistiquePqInterviewSubjects(exerciseType)) {
+    const choices = logistiquePqInterviewSubjects(exerciseType)
+    const number = exerciseType.split('-')[3].toUpperCase()
+    const stationTasks = workSituationTasks[number]
+    assert.equal(choices[0].id, 'toutes')
+    assert.deepEqual(choices.filter(subject => subject.practical).map(s => s.id), stationTasks.map(t => t.id))
+    const complete = generateLogistiquePq({ exerciseType }, 42).items
+    assert.deepEqual(complete.map(item => item.logistiquePqStep.taskId),
+      stationTasks.flatMap(task => Array(task.actions.length * 5).fill(task.id)))
+    for (const subject of choices) {
       subjects.add(subject.id)
-      const { items } = generateLogistiquePq({ exerciseType, count: 34, logistiquePqInterviewSubject: subject.id }, 42)
-      assert.equal(items.length, subject.id === 'methode' ? 13 : 34)
+      const config = { exerciseType, count: subject.questions.length, logistiquePqInterviewSubject: subject.id }
+      const { items } = generateLogistiquePq(config, 42)
+      assert.equal(items.length, subject.questions.length)
       assert.equal(new Set(items.map(x => x.prompt)).size, items.length)
-      assert(items.every(item => item.answer && item.prompt.includes('?') && !/\b(tu|toi)\b/i.test(item.prompt)))
+      assert(items.every(item => item.answer && item.prompt.includes('?') && !/(tu|toi)/i.test(item.prompt)))
+      const pages = interviewPages(items)
+      assert.deepEqual(pages.flatMap(page => page.items), items)
+      for (const page of pages) {
+        assert.equal(page.items[0], items[page.offset])
+        assert.equal(new Set(page.items.map(item => item.logistiquePqStep.taskId)).size, 1)
+        assert([5, 10].includes(page.items.length))
+        for (let index = 0; index < page.items.length; index += 5) {
+          const step = page.items[index].logistiquePqStep
+          assert(step.title && step.example)
+          assert(page.items.slice(index, index + 5).every(item => item.logistiquePqStep === step))
+          if (index) assert.equal(step.number, page.items[0].logistiquePqStep.number + 1)
+          if (!subject.practical && subject.id !== 'toutes') continue
+          const task = stationTasks.find(task => task.id === step.taskId)
+          assert.equal(step.total, task.actions.length)
+          assert.equal(step.task, task.title)
+          const action = task.actions[step.number - 1]
+          assert(action.text.startsWith('**' + step.title + '.**'))
+          assert.deepEqual(step.image, action.image)
+        }
+      }
+      const short = generateLogistiquePq({ ...config, count: 7 }, 42).items
+      assert.equal(short.length, 7)
+      assert(short.slice(0, 5).every(item => item.logistiquePqStep === short[0].logistiquePqStep))
+      assert.deepEqual(short, items.filter(item => short.some(chosen => chosen.prompt === item.prompt)))
     }
   }
-  assert.equal(subjects.size, 17)
+  assert.equal(subjects.size, 20)
+  const previous = generateLogistiquePq({ exerciseType: 'logistique-pq-entretien-identification-dechargement' }, 42)
+  assert.equal(previous.items.length, 50)
+  assert.equal(interviewPages(previous.items).length, 5)
 })
 
 test('les 148 vérifications des modules 100 et 101 gardent leurs formats, leurs points et leur lien au cours', () => {

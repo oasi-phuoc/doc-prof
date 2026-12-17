@@ -141,3 +141,24 @@
   print-color-adjust: exact;
 }
 .pq-reference strong { display: block; margin-bottom: 2px; }
+
+.pq-oral-step {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: .6em .8em;
+  font-size: 11.5pt;
+  line-height: 1.35;
+  text-align: left;
+  border-left: 4px solid #145b8e;
+  border-radius: 6px;
+  background: #eef6fc;
+  break-after: avoid;
+  print-color-adjust: exact;
+}
+.pq-oral-step:not(:first-child) { margin-top: 1em; }
+.pq-oral-step img { width: 8.4em; height: 5.6em; object-fit: contain; }
+.pq-oral-step h4 { margin: 0 0 .4em; font-size: 1.1em; color: #145b8e; }
+.pq-oral-step p { margin: 0; }
+.pq-oral-step strong { color: #08604f; }

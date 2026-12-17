@@ -1345,7 +1345,9 @@ export function GeneratorPage({
               <SheetSettings {...sheetSettings} showChromeControls={false} />
             </>}
             sheetChrome={<>
-              <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false} />
+              <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false}
+                pqHeader={activePage.domain === LOGISTIQUE_PQ_DOMAIN ? institutional.showPqHeader === true : undefined}
+                onPqHeaderChange={showPqHeader => setInstitutional(current => ({ ...current, showPqHeader }))} />
               <FooterFields {...footerFields} />
             </>}
             activityActions={canInsertTheory && (

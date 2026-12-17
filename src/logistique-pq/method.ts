@@ -1,0 +1,25 @@
+import { supplement } from './interviews'
+
+export const method = supplement('methode', 'Méthode et questions communes', 'Décrire une action. Montrer une preuve. Proposer une amélioration.', [
+  ['Présentez votre travail', 'J’ai préparé une commande de cahiers. J’ai commencé par lire la liste.',
+    ['Quelle tâche avez-vous faite ?', 'J’ai préparé les articles demandés par un client.'],
+    ['Quel matériel avez-vous choisi ?', 'J’ai pris un chariot, un bac et un lecteur.'],
+    ['Par quel geste avez-vous commencé ?', 'J’ai vérifié le numéro de commande.'],
+    ['Pourquoi avez-vous fait ce geste en premier ?', 'Je voulais préparer le bon bac pour le bon client.'],
+    ['Que fait le collègue après votre travail ?', 'Il contrôle le bac avant de fermer le colis.'],
+  ],
+  ['Montrez une preuve', 'J’ai montré le bulletin. J’y avais noté deux colis abîmés.',
+    ['Quel document avez-vous utilisé pendant votre travail ?', 'J’ai utilisé le bulletin de livraison.'],
+    ['Quelle différence avez-vous remarquée ?', 'Deux cartons avaient un coin écrasé.'],
+    ['Comment avez-vous vérifié le nombre de cartons touchés ?', 'J’ai regardé chaque carton et compté les dégâts.'],
+    ['Quelle preuve pouvez-vous montrer à l’expert ?', 'Je peux montrer la remarque sur le bulletin signé.'],
+    ['Quel résultat avez-vous obtenu après le signalement ?', 'Le responsable a fait isoler les cartons concernés.'],
+  ],
+  ['Proposez une amélioration', 'J’ai perdu du temps à chercher des étiquettes. J’ai proposé un rangement.',
+    ['Quelle difficulté avez-vous rencontrée ?', 'Les étiquettes se trouvaient à plusieurs endroits.'],
+    ['Que feriez-vous autrement la prochaine fois ?', 'Je préparerais les étiquettes avant de commencer.'],
+    ['Quelle autre solution pourriez-vous proposer ?', 'Je proposerais une place fixe pour chaque format.'],
+    ['Quel avantage votre solution apporte-t-elle à l’équipe ?', 'Chaque collègue peut trouver le bon format plus vite.'],
+    ['Comment vérifieriez-vous cette amélioration ?', 'Je comparerais le temps de préparation avant et après.'],
+  ],
+])

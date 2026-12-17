@@ -37,7 +37,7 @@ import { isGrammaireTheoryType } from '@/grammaire/types'
 import { isSocieteTheoryType } from '@/societe/types'
 import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isSanteTheoryType } from '@/sante/catalog'
-import { Children, memo, useLayoutEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, type ReactElement } from 'react'
+import { Children, Fragment, memo, useLayoutEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, type ReactElement } from 'react'
 import './worksheet-typography.css'
 import { StudyTheoryLayout } from './StudyTheoryLayout'
 import '@/logistique-pq/worksheet.css'
@@ -371,6 +371,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
   const workshopFace = page.items[0]?.logistiqueWorkshopPage?.face
   const showHeader =
+    (page.domain !== LOGISTIQUE_PQ_DOMAIN || institutional.showPqHeader === true) &&
     !page.items[0]?.logistiqueLesson && workshopFace !== 'verso' && !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
     (hasStudyTheory || modeledMath ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
@@ -1101,7 +1102,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
           const isFormulaireItem = item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
           const pyramid = isPicturePyramid(block.exerciseType) && item.pictureMath?.kind === 'pyramid'
             ? item.pictureMath : undefined
-          return (
+          const question = (
             <ItemView
               powerColumnSample={powerSamples?.[index % blockColumns]}
               expandReadingChart={chartPage}
@@ -1197,6 +1198,20 @@ const WorksheetExercise = memo(function WorksheetExercise({
               hideMotsBanque={hideBanque}
               coordEdit={item.layout === 'coord' ? coordEdit : undefined}
             />
+          )
+          const step = interview && item.logistiquePqStep
+          if (!step || block.items[index - 1]?.logistiquePqStep?.number === step.number) return question
+          return (
+            <Fragment key={question.key}>
+              <div className="pq-oral-step">
+                {step.image && <WorksheetImage src={step.image.src} alt={step.image.alt} />}
+                <div>
+                  <h4>Étape {step.number} sur {step.total} · {step.title}</h4>
+                  <p><strong>Exemple</strong> « {step.example} »</p>
+                </div>
+              </div>
+              {question}
+            </Fragment>
           )
         }))}
       </WorksheetItems>}

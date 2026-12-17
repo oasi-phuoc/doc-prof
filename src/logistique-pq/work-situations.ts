@@ -33,7 +33,7 @@ const inventoryGap = '700/701/commun/log-701-ecart-inventaire-photo-v014'
 const orderPicking = '600/611/commun/log-611-batch-picking-photo-v014'
 const orderCheck = '100/103/commun/log-103-controle-commande-photo-v078'
 const packing = '600/602/commun/log-602-conditionnement-photo-v002'
-const label = '600/605/commun/log-605-etiquette-colis-quatre-reperes-photo-v097'
+const label = 'pq/etiquette-colis'
 const customer = '200/201/commun/log-201-client-photo-v002'
 const straps = '600/603/commun/log-603-sangles-photo-v002'
 const waste = '100/106/commun/log-106-tri-photo-v002'
@@ -100,7 +100,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       actions: [
         action(receive, 'Regroupement des unités contrôlées avant leur transfert.',
           '**Triez les marchandises acceptées.** Séparez-les selon leur destination, leur état et les conditions de conservation. Gardez les références, les lots et les dates visibles. Laissez les articles bloqués dans leur zone.'),
-        action('600/602/commun/log-602-empilage-croise-photo-v089', 'Répartition des colis sur un support de charge.',
+        action('pq/palette-stable', 'Cartons alignés sur une palette en bois.',
           '**Préparez une charge stable.** Vérifiez le support, le poids et les dimensions. Répartissez le poids. Calez la charge ou posez le film prévu. Laissez l’étiquette visible.'),
         action(shelves, 'Emplacements et rayonnages à contrôler avant le transfert.',
           '**Vérifiez la place de stockage.** Contrôlez la destination, le mode de stockage et le poids permis. Suivez l’ordre prévu selon l’arrivée ou la date limite. Séparez les produits qui ne peuvent pas rester ensemble.'),
@@ -118,7 +118,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       summary: 'Étiquetez et enregistrez les marchandises.',
       steps: [['Données', 'Étiquette', 'Lecture du code', 'Enregistrement']],
       actions: [
-        action(label, 'Repères d’une étiquette logistique lisible.',
+        action(label, 'Lecture du code-barres sur l’étiquette du carton.',
           '**Préparez l’étiquette.** Vérifiez la référence, le lot, les dates et l’unité. Contrôlez le numéro qui identifie le colis ou la palette avant d’imprimer.'),
         action(scan, 'Lecture du code-barres d’un colis.',
           '**Collez l’étiquette au bon endroit.** Choisissez une face visible. Évitez deux codes qui se contredisent. Scannez le code. Comparez le résultat à l’écran avec l’article.'),
@@ -290,7 +290,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
           '**Répartissez les charges.** Suivez le plan de chargement. Vérifiez les destinations et l’ordre de déchargement. Respectez les limites de poids. Gardez les charges stables et séparez les produits incompatibles.'),
         action(straps, 'Sangles de maintien appliquées aux unités de charge.',
           '**Fixez les charges.** C’est l’arrimage. Suivez le plan prévu. Contrôlez les sangles, les points de fixation, les cales et les protections des angles. Écartez tout matériel abîmé.'),
-        action('600/617/commun/log-617-controle-depart-schema-v144', 'Repères pour le dernier contrôle avant départ.',
+        action('pq/controle-depart', 'Une personne vérifie les palettes arrimées dans le camion.',
           '**Contrôlez avant le départ.** Avec la personne responsable, vérifiez que les charges tiennent et que le camion est fermé. Signalez et faites corriger tout défaut. Attendez que toutes les conditions de départ soient remplies.'),
       ],
       knowledge: ['Le film maintient les cartons sur la palette. L’arrimage maintient la charge dans le camion.', 'Le plan indique la place des charges et les moyens de fixation à utiliser.'],

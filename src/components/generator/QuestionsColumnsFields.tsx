@@ -320,8 +320,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     : activeBlock.exerciseType === 'tcm-csc-ex19' ? 'Formes dont on écrit les coordonnées.'
     : activeBlock.exerciseType === 'tcm-csc-ex20' ? 'Formes à placer, 1 point chacune.'
     : null
-  const quantityHelp = activeBlock.exerciseType.startsWith('logistique-pq-')
-    ? `Choisissez ${maxQuestions} pour afficher toutes les questions de ce sujet.`
+  const quantityHelp = activeBlock.exerciseType.startsWith('logistique-pq-') && activeBlock.exerciseType.endsWith('-entretien')
+    ? `5 questions par étape. Choisissez ${maxQuestions} pour toutes les afficher.`
     : cscQuestionHint ?? (isSoutienRelier ? 'Les mots proviennent du type 1 de la banque.'
     : soutienKind && (!isSoutienCompleter || !activeBlock.soutienCompleterLibre) ? SOUTIEN_COUNT_HELP[soutienKind] : undefined)
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
