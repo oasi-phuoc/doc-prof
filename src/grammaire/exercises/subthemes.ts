@@ -8,6 +8,8 @@ export type GramSubtheme = {
   topic: string
   /** Types théorie liés (affichés dans le menu Type avec les exercices). */
   theoryTypeIds: string[]
+  /** Sous-thème introduit par une banque d’exercices sans fiche théorie. */
+  practiceOnly?: boolean
 }
 
 export const GRAM_SUBTHEMES: GramSubtheme[] = [
@@ -186,12 +188,14 @@ export const GRAM_SUBTHEMES: GramSubtheme[] = [
     id: 'adverbes-maniere',
     label: 'Les adverbes de manière',
     topic: 'gram-decrire',
+    practiceOnly: true,
     theoryTypeIds: [],
   },
   {
     id: 'faire-infinitif',
     label: 'Faire faire une action',
     topic: 'gram-action',
+    practiceOnly: true,
     theoryTypeIds: [],
   },
 ]

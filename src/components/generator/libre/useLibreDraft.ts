@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Domain } from '@/math/types'
-import { parseFicheRecipe } from '@/fiches/recipe'
+import { inspectFicheRecipe, UNAVAILABLE_GRAMMAR_NOTICE } from '@/fiches/recipe'
 import { readAccessAccount } from '@/access'
 import { fullRecipeAllowed } from '@/fiches/full-access'
 import { ALICIA_DOMAIN, ficheUsesAlicia } from '@/alicia/access'
@@ -32,7 +32,8 @@ function usableSnapshot(draft: LibreDraft, owner: string | undefined, allowed: r
   if (draft.version !== 1 || draft.owner !== owner || !draft.snapshot || !draft.snapshot.revision) return
   try {
     const { snapshot } = draft
-    const recipe = parseFicheRecipe({ version: 1, ...snapshot.revision, libreMode: snapshot.libreMode })
+    const recipe = inspectFicheRecipe({ version: 1, ...snapshot.revision, libreMode: snapshot.libreMode })
+    if (recipe === 'unavailable-grammar') return recipe
     if (!recipe || !recipe.pages.every(({ domain }) => allowed.includes(domain)) ||
       (recipe.libreSnapshot && !recipe.libreSnapshot.every(({ domain }) => allowed.includes(domain))) ||
       (!allowed.includes(ALICIA_DOMAIN) && ficheUsesAlicia(recipe)) ||
@@ -96,6 +97,10 @@ export function useLibreDraft({
     const stored = usableSnapshot(draft, owner, allowedDomains)
     if (!owner || readSessionUser()?.id !== owner || !stored) {
       setError('Ce brouillon est illisible ou le compte ne dispose plus des droits nécessaires.')
+      return
+    }
+    if (stored === 'unavailable-grammar') {
+      setError(UNAVAILABLE_GRAMMAR_NOTICE)
       return
     }
     const images = draft.snapshot.revision.imageOverrides

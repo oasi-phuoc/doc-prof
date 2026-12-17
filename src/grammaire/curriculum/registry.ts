@@ -148,20 +148,20 @@ const priorAdditionalBanks = previousIllustratedBanks.map(bank => {
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-2`, units: [...bank.units, ...units] } : bank
 })
 const newOralA2Units = newIllustratedOralA2.existing as Partial<Record<string, GrammarBank['units']>>
-const previousOralBanks = [
-  ...priorAdditionalBanks.map(bank => {
-    const units = bank.level === 'A2' ? newOralA2Units[bank.activityId] : undefined
-    return units ? { ...bank, revision: `${bank.revision}-po-illustree-3`, units: [...bank.units, ...units] } : bank
-  }),
-  ...newIllustratedOralA2.additional as GrammarBank[],
-]
+const previousOralBanks = priorAdditionalBanks.map(bank => {
+  const units = bank.level === 'A2' ? newOralA2Units[bank.activityId] : undefined
+  return units ? { ...bank, revision: `${bank.revision}-po-illustree-3`, units: [...bank.units, ...units] } : bank
+})
 const illustratedOralA1SeriesUnits = illustratedOralA1Series as Partial<Record<string, GrammarBank['units']>>
 export const GRAMMAR_PILOT_BANKS = previousOralBanks.map(bank => {
   const units = bank.level === 'A1' ? illustratedOralA1SeriesUnits[bank.activityId] : undefined
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-4`, units: [...bank.units, ...units] } : bank
 })
 export const GRAMMAR_ACTIVE_BANKS = [
-  ...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks,
+  ...GRAMMAR_PILOT_BANKS,
+  // Ces quatre séries illustrées A2 complètent les 601 offres du programme pilote.
+  ...newIllustratedOralA2.additional as GrammarBank[],
+  ...pdfExerciseBanks,
   ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
   ...foundationDecks, ...practiceDecks, ...bonjourDecks,
   ...progressiveA1, ...progressiveA2Forms, ...progressiveA2Sentences, ...progressiveB1,

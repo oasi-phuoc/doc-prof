@@ -93,7 +93,7 @@ import { joinCalliLines } from '@/calligraphie/defaults'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
 import { createFiche, updateFiche } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
-import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory, stageFicheNavigation } from '@/fiches/recipe'
+import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory, stageFicheNavigation, UNAVAILABLE_GRAMMAR_NOTICE } from '@/fiches/recipe'
 import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat, moveAssessmentPages, moveMathAssessmentBlock, moveMathAssessmentPage } from '@/tpm/assessment'
 import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessment'
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
@@ -129,7 +129,8 @@ export function GeneratorPage({
   const draftOwner = readSessionUser()?.id
   const allowedDomains = useMemo(() => domainsForAccount(accessAccount), [accessAccount])
   const firstAllowedDomain = allowedDomains[0] ?? 'algèbre'
-  const [openedFiche] = useState(readStagedFiche)
+  const [stagedFiche] = useState(readStagedFiche)
+  const openedFiche = stagedFiche === 'unavailable-grammar' ? null : stagedFiche
   const [initial] = useState(() => defaultPage(
     accountCanAccessDomain(accessAccount, 'algèbre') ? 'algèbre' : firstAllowedDomain,
   ))
@@ -1234,6 +1235,7 @@ export function GeneratorPage({
           </h1>
           <p className="hero-text">Chaque génération crée une nouvelle série d’exercices aléatoires.</p>
         </div>
+        {stagedFiche === 'unavailable-grammar' && <p role="alert" className="no-print access-error">{UNAVAILABLE_GRAMMAR_NOTICE}</p>}
         {openedFiche?.notice && <p role="status" className="no-print">{openedFiche.notice}</p>}
         {isLogistiqueDomain(activePage.domain) && logistiqueDrawUnavailable &&
           <p role="status" className="no-print">Le tirage ne peut pas être renouvelé avec les places et les questions disponibles.</p>}
