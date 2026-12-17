@@ -221,11 +221,11 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
       ? `Plancher avec une ouverture noire. ${activity.questions[0]?.solution}`
       : 'Plancher avec une ouverture noire. Les planches proposées sont en dessous, dans différentes orientations.'} />
   </div>
-  const { splitProducts, unitStrip, twoUnits } = activity
+  const { splitProducts, unitStrip, twoUnits, hiddenPerimeter } = activity
   const letterTables = activity.questions.some(({ choiceTable }) => choiceTable)
   const stripExercise = unitStrip || twoUnits
   const questions = activity.questions.map(({ prompt, solution, choices, choiceTable }, index) => <div className="practice-row" key={prompt}>
-      <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{renderMathInstruction(prompt)}</p>
+      <p>{(splitProducts || hiddenPerimeter) && <b className="practice-question-number">{index + 1}. </b>}{renderMathInstruction(prompt)}</p>
       {splitProducts && index === 0 ? <table className="practice-split-product-table">
         <thead><tr>{splitProducts.colors.map(({ name, fill }) => <th scope="col" key={name} style={{ backgroundColor: fill }}>{name}</th>)}</tr></thead>
         <tbody><tr>{splitProducts.expressions.map((expression, i) => <td key={splitProducts.colors[i]!.name}>
@@ -251,14 +251,15 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
     <MeasurementDrawing activity={activity} show={show} alt="Rapporteur avec deux graduations et un angle à mesurer" />
     <div className="protractor-practice-questions">{questions}</div>
   </div>
+  const draft = activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />
   return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}${stripExercise ? ' unit-strip-practice' : ''}`}
-    data-two-units={Boolean(twoUnits) || undefined}>
+    data-two-units={Boolean(twoUnits) || undefined} data-hidden-perimeter={Boolean(hiddenPerimeter) || undefined}>
     {unitStrip && <p className="unit-strip-instruction">{renderMathInstruction(
       `Reportez la longueur de la bande colorée sur les segments ${unitStrip.labels[0]} et ${unitStrip.labels[1]}.`,
     )}</p>}
     <MeasurementDrawing activity={activity} show={show} alt={twoUnits ? 'Bande à mesurer' : unitStrip
       ? `Bande unité et segments ${unitStrip.labels.join(' et ')}` : 'Figure de l’exercice'} />
-    {activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />}
+    {hiddenPerimeter && draft ? <div className="measurement-draft">{draft}</div> : draft}
     {stripExercise ? <div className="unit-strip-questions">{questions}</div> : questions}
   </div>
 }

@@ -722,10 +722,11 @@ const WorksheetExercise = memo(function WorksheetExercise({
     : blockPointsTotal(block.items, perQ)
   const pointsBadge = formatPointsLabel(blockPts)
   const markingInDraft = domain === 'tcm-csc' && /^tcm-csc-ex2[234]$/.test(block.exerciseType)
-  const tcmMarking = mode === 'answers' && (showBlockTitle || markingInDraft) && blockPts > 0 &&
-    (domain === 'tcm-csc' || domain === 'tcm-cfr' || domain === 'tpm')
-    ? block.correctionInstruction?.trim() || mathCorrectionInstruction(block.exerciseType, perQ)
-    : null
+  const mathTest = domain === 'tcm-csc' || domain === 'tcm-cfr' || domain === 'tpm'
+  const correctionInstruction = mode === 'answers' && (showBlockTitle || markingInDraft) &&
+    (mathTest || isTpfFamilyDomain(domain))
+    ? block.correctionInstruction?.trim() || (mathTest && blockPts > 0 ? mathCorrectionInstruction(block.exerciseType, perQ) : undefined)
+    : undefined
   const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
   const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
   const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
@@ -801,7 +802,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
         <div className="exercise-heading-main">
           <div className="exercise-heading-title-row">
             {showBlockTitle ? <h3>{blockHeading}</h3> : null}
-            {tcmMarking && !markingInDraft && <span className="tcm-marking-rule">{tcmMarking}</span>}
+            {correctionInstruction && !markingInDraft && <span className="tcm-marking-rule">{correctionInstruction}</span>}
             {refresh}
             {layoutActions}
             <WorksheetSettings label="Toute l’activité">
@@ -1070,7 +1071,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               algebraPadLeft={padLeft}
               centerAlgebraNumber={block.exerciseType === PRIORITIES_EXERCISE || exerciseTypeById[block.exerciseType]?.topic === 'equations'}
               draftGrid={draftGrid}
-              cscProblemMarking={markingInDraft ? tcmMarking ?? undefined : undefined}
+              cscProblemMarking={markingInDraft ? correctionInstruction : undefined}
               problemHelp={block.problemHelp ?? false}
               problemTextLevel={block.problemTextLevel}
               groupedProblem={groupedProblem}

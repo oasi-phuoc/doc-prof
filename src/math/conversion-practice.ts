@@ -156,8 +156,9 @@ export function conversionPracticeItem(practice: ConversionPractice): MathItem {
     }
     case 'bridge': {
       const { from, to, value } = practice
-      return { ...item, prompt: `Un réservoir contient ${fmt(value)} ${from} de liquide. Exprimez cette quantité en ${to}.`,
-        answer: `${fmt(value)} ${from} = ${scaleDecimal(value, decimalShift(volumeCapacityFactors, from, to))} ${to}` }
+      return { ...item, layout: 'inline', prompt: `${fmt(value)} ${from} =`,
+        convert: { value: fmt(value), from, to },
+        answer: `${scaleDecimal(value, decimalShift(volumeCapacityFactors, from, to))} ${to}` }
     }
     case 'duration': {
       const { large, small, factor } = timePairs[practice.pair]

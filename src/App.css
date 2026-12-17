@@ -1709,7 +1709,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .problem-fields{display:flex;flex-direction:column;gap:var(--ex-pad-y)}
 .problem-fields.compact{gap:var(--ex-prompt-gap)}
 .problem-field{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0}
-[data-worksheet-domain="algèbre"] .problem-block > .problem-field{padding-block-start:25px}
+:is([data-worksheet-domain="algèbre"], [data-exercise-type="conversions-problemes"]) .problem-block > .problem-field{padding-block-start:25px}
 .problem-response-line{
   display:flex;align-items:baseline;gap:8px;width:100%;min-width:0;
   margin-top:6px;padding-bottom:4px;box-sizing:border-box
@@ -6670,13 +6670,11 @@ textarea.pill-input,
 .side-tool-panel.is-libre .tcf-editor{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 12px;align-items:start
 }
-.side-tool-panel.is-libre .tcf-editor.is-six-courts>.select-shell,
-.side-tool-panel.is-libre .tcf-editor.is-six-courts>.tcf-six-courts-consigne{
-  grid-column:1 / -1
+.side-tool-panel.is-libre .tcf-exercise-instructions{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0
 }
-.side-tool-panel.is-libre .tcf-six-courts-consigne{width:100%}
-.side-tool-panel.is-libre .tcf-six-courts-consigne .tcf-field,
-.side-tool-panel.is-libre .tcf-six-courts-consigne .tcf-textarea{
+.side-tool-panel.is-libre .tcf-exercise-instructions .tcf-field,
+.side-tool-panel.is-libre .tcf-exercise-instructions .tcf-textarea{
   width:100%;max-width:none
 }
 .side-tool-panel.is-libre .tcf-editor>:not(.tcf-question-editor){grid-column:1 / -1}
@@ -6804,7 +6802,16 @@ textarea.pill-input,
 }
 .math-conversion-table :is(th, td) { border: 1px solid currentColor; }
 .math-conversion-table th { font-size: .85em; font-weight: 500; padding: .12em; }
-.math-conversion-table th[data-conversion-target] { border-bottom: 2px solid currentColor; font-weight: 700; }
+.math-conversion-table th:is([data-conversion-source], [data-conversion-target]) {
+  font-weight: 700;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.math-conversion-table th[data-conversion-source] { background-color: #cfe8ff; }
+.math-conversion-table th[data-conversion-target] {
+  background-color: #ffdfb5;
+  border-bottom: 2px solid currentColor;
+}
 .math-conversion-table td { position: relative; height: 1.7em; }
 .math-conversion-table td[data-unit-start] { border-left-width: 1.5px; }
 .math-conversion-comma { position: absolute; right: .06em; bottom: .05em; }
@@ -8407,8 +8414,8 @@ svg[data-diagram-source='ready'] { display: none !important; }
 }
 [data-perimeter-outline] .geo-block:not(.geo-dual) > .geometry-figure { align-self:center }
 .worksheet-sheet [data-perimeter-outline] .geometry-figure.composite-figure.has-positioned-measures {
-  width:min(100%, 96mm);
-  padding:0 2.4em;
+  width:min(100%, 110mm);
+  padding:0;
 }
 [data-perimeter-outline] { --perimeter-ink:#252832; print-color-adjust:exact }
 [data-perimeter-outline="black"] { --perimeter-ink:#171717 }
@@ -8427,7 +8434,7 @@ svg[data-diagram-source='ready'] { display: none !important; }
   stroke:var(--perimeter-ink) !important;
 }
 .a5-half [data-perimeter-outline] .geometry-figure.composite-figure.has-positioned-measures {
-  width:min(100%, 75mm);
+  width:min(100%, 89mm);
 }
 
 /* Presentation options apply to the shared preview and print sheet. */

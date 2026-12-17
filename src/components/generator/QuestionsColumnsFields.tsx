@@ -35,8 +35,6 @@ import { SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
-import { PARK_PERIMETER } from '@/math/park-perimeter'
-import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { TOWN_MAP } from '@/math/town-map'
 import { TownMapFields } from './TownMapFields'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresentationLabels,
@@ -60,8 +58,6 @@ import {
 import { isAudioOnlyGrammarCo } from '@/grammaire/exercises/co-bank'
 import { isTcmCfrConsignesType } from '@/tcm-cfr/test'
 import { isTcmCscConsignesType } from '@/tcm-csc/test'
-import { mathCorrectionInstruction } from '@/tpm/correction'
-import { TextField } from '@/tcf/fields'
 import { logiqueBankOptions } from '@/logique/generate'
 import {
   isTcfConsignesType,
@@ -464,8 +460,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const mapPlan = activeBlock.exerciseType === REAL_MAP_TYPE ? realMapPlan(activeBlock.realMapId) : undefined
   const mapSeries = realMapFamilies.find(({ id }) => id === mapPlan?.family)
   const mapSeparatePages = activeBlock.realMapSeparatePages ?? (mapPlan?.family === 'europe' || mapPlan?.family === 'world')
-  const parkPlans = activeBlock.exerciseType === PARK_PERIMETER ? parkScenesForVariant(activeBlock.numeracyVariant) : undefined
-  const selectedParkPlan = parkPlans?.find(({ id }) => id === activeBlock.parkPerimeterScene)
+
   return (
     <>
               <div className="activity-settings-pair activity-quantity-fields">
@@ -654,11 +649,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </SelectBox>
                 </>
               )}
-              {parkPlans && <SelectBox label="Plan" value={selectedParkPlan?.id ?? ''}
-                onChange={value => updatePage({ ...clearLibreContentFreeze(), parkPerimeterScene: value || undefined })}>
-                <option value="">Aléatoire</option>
-                {parkPlans.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-              </SelectBox>}
               {activeBlock.exerciseType === TOWN_MAP && <TownMapFields block={activeBlock} updatePage={updatePage} />}
               {mapPlan && (
                 <>
@@ -962,14 +952,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </small>
                 </label>
               ) : null}
-              {isTpmLike && !isTpmConsignesType(activeBlock.exerciseType) &&
-                !isTcmCfrConsignesType(activeBlock.exerciseType) && !isTcmCscConsignesType(activeBlock.exerciseType) &&
-                blockPointsTotal(sheetItems, activeBlock.pointsPerQuestion ?? 1) > 0 && (
-                  <TextField label="Consigne de correction" multiline rows={3}
-                    value={activeBlock.correctionInstruction ?? ''}
-                    placeholder={mathCorrectionInstruction(activeBlock.exerciseType, activeBlock.pointsPerQuestion ?? 1)}
-                    onChange={(correctionInstruction) => updatePage({ correctionInstruction: correctionInstruction || undefined })} />
-              )}
               {activeBlock.exerciseType === 'tcm-cfr-ex25' || activeBlock.exerciseType === 'tcm-cfr-ex26' ? (
                 <div className="mode-toggle-block">
                   <b>Forme</b>

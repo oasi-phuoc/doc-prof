@@ -404,6 +404,8 @@ export function buildHiddenSides(a: number, b: number, otherB: number, c: number
     outline(shape.points.map(([x, y]) => [x + offset, y + 13]), color)
   const calculation = (shape: HiddenShape, side: number, other: number, total: number) =>
     `${shape.separateSide ? `2 × (${formatHidden(side)} + ${formatHidden(other)})` : `${shape.sides} × ${formatHidden(side)}`} = ${formatHidden(total)} cm`
+  const askPerimeter = (shape: HiddenShape, letter: string) =>
+    `Quel est le périmètre ${shape === hiddenShapes.hexagon ? 'de l’' : 'du '}${shape.name} ${letter} ?`
   const [colorA, colorB, colorC] = appearance.colors
   return { hiddenPerimeter: appearance, values: [a, b, otherB, c, otherA], width: 148, height: 76, calculationDraft: true, marks: [
     labeledShape(left, 23, colorA),
@@ -416,9 +418,9 @@ export function buildHiddenSides(a: number, b: number, otherB: number, c: number
     ...(right.separateSide ? [text(129, 27, `${formatHidden(otherB)} cm`, false, 'start')] : []),
     text(74, 72, `C · ${formatHidden(c)} cm`),
   ], questions: [
-    question(`Quel est le périmètre du ${left.name} A ?`, calculation(left, a, otherA, perimeterA)),
-    question(`Quel est le périmètre du ${right.name} B ?`, calculation(right, b, otherB, perimeterB)),
-    question(`Le rectangle C a ${relation.text}. Quelle est la mesure de son côté vertical ?`,
+    question(askPerimeter(left, 'A'), calculation(left, a, otherA, perimeterA)),
+    question(askPerimeter(right, 'B'), calculation(right, b, otherB, perimeterB)),
+    question(`Le rectangle C a ${relation.text}.\nQuelle est la mesure de son côté vertical ?`,
       `${relation.calculation} − ${formatHidden(c)} = ${formatHidden(half)} − ${formatHidden(c)} = ${formatHidden(half - c)} cm`),
   ] }
 }

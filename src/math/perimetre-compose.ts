@@ -50,7 +50,8 @@ function right(x: number, y: number, ax: number, ay: number, bx: number, by: num
 
 function lab(x: number, y: number, text: string, anchor: CompositeLabel['anchor'] = 'middle'): CompositeLabel {
   // Écarter les cotes du contour : leur corps HTML ne rétrécit plus avec le SVG.
-  return { x: 130 + (x - 130) * 1.35, y: 100 + (y - 100) * 1.35, text, anchor }
+  return { x: Math.max(16, Math.min(244, 130 + (x - 130) * 1.25)),
+    y: Math.max(-16, Math.min(209, 100 + (y - 100) * 1.27)), text, anchor }
 }
 
 type Draft = {
@@ -83,12 +84,12 @@ function itemOf(d: Draft): MathItem {
 function houseAnnex(rng: Rng, difficulty: Difficulty): Draft {
   const a = nLen(rng, difficulty, 5, 8)
   const s = nLen(rng, difficulty, 3, 5)
-  const c = nLen(rng, difficulty, 2, 4)
-  const slant = nLen(rng, difficulty, 5, 8)
+  const c = 3 * s / 4
+  const slant = r2(5 * s / 4)
   const x0 = 28
   const y0 = 48
   const bw = 150
-  const bh = 90
+  const bh = 61
   const ww = 48
   const wh = 48
   const tw = 44
@@ -101,7 +102,7 @@ function houseAnnex(rng: Rng, difficulty: Difficulty): Draft {
       labels: [
         lab(x0 + (bw - ww) / 2, y0 + wh - 28, cm(a)),
         lab(x0 + bw - ww / 2, y0 - 22, cm(s)),
-        lab(x0 + bw + 8, y0 + 22, cm(c), 'start'),
+        lab(x0 + (bw + tw) / 2, y0 + wh + bh + 16, cm(bottom)),
         lab(x0 + bw + tw + 8, y0 + wh + bh / 2, cm(slant), 'start'),
       ],
       ticks: [
@@ -117,8 +118,8 @@ function houseAnnex(rng: Rng, difficulty: Difficulty): Draft {
         right(x0 + bw, y0, -1, 0, 0, 1),
       ],
     },
-    calc: `${fmt(a)} + 3 × ${fmt(s)} + ${fmt(c)} + ${fmt(slant)} + (${fmt(a)} + ${fmt(s)} + ${fmt(c)}) + ${fmt(s)}`,
-    value: r2(a + 3 * s + c + slant + bottom + s),
+    calc: `${fmt(a)} + 3 × ${fmt(s)} + ${fmt(slant)} + ${fmt(bottom)} + ${fmt(s)}`,
+    value: r2(a + 4 * s + slant + bottom),
   }
 }
 
@@ -166,21 +167,21 @@ function kiteBites(rng: Rng, difficulty: Difficulty): Draft {
   const r = nLen(rng, difficulty, 1, 2)
   const cx = 130
   const cy = 95
-  const outline = `M 40 ${cy} L ${cx} 28 A 28 28 0 0 0 ${cx} 72 L 220 ${cy} L ${cx} 162 A 28 28 0 0 1 ${cx} 118 Z`
-  const arc = r2(PI * r)
+  const outline = `M 40 ${cy} L ${cx} 28 A 22 22 0 0 0 ${cx} 72 L 220 ${cy} L ${cx} 162 A 22 22 0 0 0 ${cx} 118 Z`
+  const arc = PI * r
   return {
     scene: {
       outline,
-      helpers: [{ d: `M 40 ${cy} H 220`, dashed: true }],
+      helpers: [{ d: 'M 130 28 V 72 M 130 118 V 162', dashed: true }],
       labels: [
         lab(70, 52, cm(a)),
         lab(190, 52, cm(b)),
-        lab(70, 150, cm(a)),
-        lab(190, 150, cm(b)),
+        lab(70, 136, cm(b)),
+        lab(190, 150, cm(a)),
         lab(cx, -10, `r = ${cm(r)}`),
         lab(cx, 200, `r = ${cm(r)}`),
       ],
-      ticks: [tick(40, cy, cx, 28, 1), tick(40, cy, cx, 162, 1)],
+      ticks: [tick(40, cy, cx, 28, 1), tick(220, cy, cx, 162, 1)],
     },
     calc: `${fmt(a)} + ${fmt(b)} + ${fmt(a)} + ${fmt(b)} + 3,14 × ${fmt(r)} + 3,14 × ${fmt(r)}`,
     value: r2(2 * a + 2 * b + 2 * arc),
@@ -192,7 +193,7 @@ function kiteBites(rng: Rng, difficulty: Difficulty): Draft {
 function cushion(rng: Rng, difficulty: Difficulty): Draft {
   const L = nLen(rng, difficulty, 8, 12)
   const H = nLen(rng, difficulty, 4, 7)
-  const r = nLen(rng, difficulty, 2, 3)
+  const r = Math.min(nLen(rng, difficulty, 1, 2), H * .4, L * .4)
   const x = 40
   const y = 40
   const w = 180
@@ -206,11 +207,12 @@ function cushion(rng: Rng, difficulty: Difficulty): Draft {
       outline,
       helpers: [
         { d: `M ${x} ${y} H ${x + w} V ${y + h} H ${x} Z`, dashed: true },
-        { d: `M ${x} ${y + h + 16} H ${x + w}`, dashed: false },
+        { d: `M ${x} ${y + rr} V ${y}`, dashed: true },
       ],
       labels: [
         lab(130, 22, cm(L)),
         lab(232, 95, cm(H), 'start'),
+        lab(32, 58, cm(r), 'end'),
       ],
       ticks: [
         tick(x, y, x + w, y, 2),
@@ -279,12 +281,13 @@ function chapel(rng: Rng, difficulty: Difficulty): Draft {
 function tub(rng: Rng, difficulty: Difficulty): Draft {
   const L = nLen(rng, difficulty, 6, 10)
   const H = nLen(rng, difficulty, 4, 6)
-  const r = nLen(rng, difficulty, 2, 3)
+  const rest = Math.min(nLen(rng, difficulty, 2, 4), L * .6)
+  const r = (L - rest) / 2
   const x = 40
   const y = 36
   const w = 180
   const h = 88
-  const outline = `M ${x} ${y} H ${x + w} V ${y + h} H ${x + w * 0.55} A ${40} ${40} 0 0 1 ${x} ${y + h} Z`
+  const outline = `M ${x} ${y} H ${x + w} V ${y + h} H ${x + w * 0.55} A ${w * .275} ${w * .275} 0 0 1 ${x} ${y + h} Z`
   return {
     scene: {
       outline,
@@ -292,7 +295,7 @@ function tub(rng: Rng, difficulty: Difficulty): Draft {
       labels: [
         lab(x + w / 2, y - 8, cm(L)),
         lab(x + w + 10, y + h / 2, cm(H), 'start'),
-        lab(x + w * 0.78, y + h + 14, cm(r)),
+        lab(x + w * 0.78, y + h + 14, cm(rest)),
       ],
       rights: [
         right(x, y, 1, 0, 0, 1),
@@ -389,7 +392,7 @@ function cutCorner(rng: Rng, difficulty: Difficulty): Draft {
 /** Carré à deux encoches opposées, x = côté (traits). */
 function notchedSquare(rng: Rng, difficulty: Difficulty): Draft {
   const side = nLen(rng, difficulty, 5, 8)
-  const depth = Math.min(nLen(rng, difficulty, 1, 2), side / 3)
+  const depth = r2(Math.min(nLen(rng, difficulty, 1, 2), side / 3))
   const inset = 130 * depth / side
   return {
     scene: {
@@ -436,7 +439,7 @@ function trapX(rng: Rng, difficulty: Difficulty): Draft {
   const B = nLen(rng, difficulty, 8, 12)
   const h = nLen(rng, difficulty, 4, 7)
   const side = nLen(rng, difficulty, 5, 8)
-  const b = nLen(rng, difficulty, 5, 7)
+  const b = Math.min(nLen(rng, difficulty, 5, 7), B * .8)
   const outline = `M 50 150 H 210 L 180 50 H 50 Z`
   return {
     scene: {
@@ -492,9 +495,9 @@ function uShape(rng: Rng, difficulty: Difficulty): Draft {
       labels: [
         lab(130, 168, cm(L)),
         lab(28, 95, cm(H), 'end'),
-        lab(130, 19, `Ouverture : ${cm(g)}`),
+        lab(130, 7, cm(g)),
         { x: 99, y: 81, text: cm(depth), anchor: 'start' },
-        lab(65, 30, cm(top)),
+        lab(65, 28, cm(top)),
       ],
       ticks: [
         tick(40, 40, 40, 150, 1),
@@ -513,72 +516,57 @@ function uShape(rng: Rng, difficulty: Difficulty): Draft {
 
 function tShape(rng: Rng, difficulty: Difficulty): Draft {
   const top = nLen(rng, difficulty, 8, 12)
-  const stem = nLen(rng, difficulty, 3, 5)
   const h = nLen(rng, difficulty, 6, 9)
+  const stem = Math.min(nLen(rng, difficulty, 3, 5), h * .8)
   const outline = `M 40 40 H 220 V 85 H 155 V 155 H 105 V 85 H 40 Z`
   return {
     scene: {
       outline,
-      labels: [lab(130, 30, cm(top)), lab(28, 62, cm(stem), 'end'), lab(96, 120, cm(h), 'end')],
+      labels: [lab(130, 30, cm(top)), lab(28, 62, cm(stem), 'end'), lab(96, 120, cm(h - stem), 'end')],
       rights: [right(40, 40, 1, 0, 0, 1), right(220, 40, -1, 0, 0, 1)],
     },
-    calc: `${fmt(top)} + 2 × ${fmt(stem)} + 2 × ${fmt((top - stem) / 2)} + 2 × ${fmt(h - stem)} + ${fmt(stem)}`,
+    calc: `2 × (${fmt(top)} + ${fmt(stem)} + ${fmt(h - stem)})`,
     value: r2(2 * top + 2 * h),
   }
 }
 
 function plusShape(rng: Rng, difficulty: Difficulty): Draft {
   const a = nLen(rng, difficulty, 6, 9)
-  const t = nLen(rng, difficulty, 2, 3)
+  const t = Math.min(nLen(rng, difficulty, 2, 3), a * .5)
   const outline = `M 100 30 H 160 V 70 H 200 V 120 H 160 V 160 H 100 V 120 H 60 V 70 H 100 Z`
   return {
     scene: {
       outline,
-      labels: [lab(130, 20, cm(t)), lab(48, 95, cm(a), 'end')],
-      ticks: [tick(100, 30, 160, 30, 1), tick(60, 70, 60, 120, 1)],
+      labels: [lab(130, 20, cm(t)), lab(45, 95, cm(t), 'end'), lab(85, 50, cm((a - t) / 2), 'end')],
+      ticks: [tick(100, 30, 160, 30, 1), tick(60, 70, 60, 120, 1), tick(100, 160, 160, 160, 1), tick(200, 70, 200, 120, 1),
+        tick(100, 30, 100, 70, 2), tick(160, 30, 160, 70, 2), tick(100, 120, 100, 160, 2), tick(160, 120, 160, 160, 2),
+        tick(60, 70, 100, 70, 2), tick(160, 70, 200, 70, 2), tick(60, 120, 100, 120, 2), tick(160, 120, 200, 120, 2)],
     },
-    calc: `4 × ${fmt(a)}`,
+    calc: `4 × ${fmt(t)} + 8 × ${fmt((a - t) / 2)}`,
     value: r2(4 * a),
   }
 }
 
 function stairs2(rng: Rng, difficulty: Difficulty): Draft {
-  const s = nLen(rng, difficulty, 3, 5)
-  const outline = `M 40 150 H 220 V 100 H 150 V 50 H 40 Z`
-  return {
-    scene: {
-      outline,
-      labels: [lab(28, 100, cm(s), 'end'), lab(95, 40, cm(s)), lab(185, 75, cm(s))],
-      ticks: [tick(40, 50, 40, 150, 2), tick(40, 150, 220, 150, 2)],
-      rights: [right(40, 150, 1, 0, 0, -1), right(220, 150, -1, 0, 0, -1), right(40, 50, 1, 0, 0, 1)],
-    },
-    calc: `6 × ${fmt(s)}`,
-    value: r2(6 * s),
-  }
+  const width = nLen(rng, difficulty, 7, 10)
+  const height = nLen(rng, difficulty, 4, 6)
+  return buildCompositeContour(7, width, height)
 }
 
 function stairs3(rng: Rng, difficulty: Difficulty): Draft {
-  const s = nLen(rng, difficulty, 2, 4)
-  const outline = `M 36 155 H 224 V 120 H 170 V 85 H 116 V 50 H 36 Z`
-  return {
-    scene: {
-      outline,
-      labels: [lab(24, 102, cm(s), 'end'), lab(200, 168, cm(s))],
-      ticks: [tick(36, 50, 36, 155, 1), tick(36, 155, 224, 155, 1)],
-    },
-    calc: `8 × ${fmt(s)}`,
-    value: r2(8 * s),
-  }
+  const width = nLen(rng, difficulty, 7, 10)
+  const height = nLen(rng, difficulty, 4, 6)
+  return buildCompositeContour(35, width, height)
 }
 
 function frameRect(rng: Rng, difficulty: Difficulty): Draft {
   const L = nLen(rng, difficulty, 8, 12)
   const H = nLen(rng, difficulty, 5, 8)
-  const t = nLen(rng, difficulty, 1, 2)
+  const t = Math.min(nLen(rng, difficulty, 1, 2), Math.min(H, L) * .4)
   return {
     scene: {
       outline: `M 40 36 H 220 V 154 H 40 Z M 68 60 H 192 V 130 H 68 Z`,
-      labels: [lab(130, 26, cm(L)), lab(230, 95, cm(H), 'start'), lab(130, 95, cm(t))],
+      labels: [lab(130, 26, cm(L)), lab(230, 95, cm(H), 'start'), { x: 130, y: 81, text: cm(L - 2 * t) }, { x: 130, y: 112, text: cm(H - 2 * t) }],
     },
     calc: `2 × (${fmt(L)} + ${fmt(H)}) + 2 × (${fmt(L - 2 * t)} + ${fmt(H - 2 * t)})`,
     value: r2(2 * (L + H) + 2 * (L - 2 * t + H - 2 * t)),
@@ -639,6 +627,7 @@ function arrowUp(rng: Rng, difficulty: Difficulty): Draft {
     scene: {
       outline: `M 90 80 L 130 28 L 170 80 V 155 H 90 Z`,
       labels: [lab(80, 118, cm(h), 'end'), lab(130, 168, cm(w)), lab(168, 46, cm(roof))],
+      ticks: [tick(90, 80, 130, 28, 1), tick(130, 28, 170, 80, 1)],
       rights: [right(90, 155, 1, 0, 0, -1), right(170, 155, -1, 0, 0, -1)],
     },
     calc: `${fmt(w)} + ${fmt(h)} + ${fmt(h)} + ${fmt(roof)} + ${fmt(roof)}`,
@@ -686,10 +675,10 @@ function windowArch(rng: Rng, difficulty: Difficulty): Draft {
 function bridge(rng: Rng, difficulty: Difficulty): Draft {
   const L = nLen(rng, difficulty, 8, 12)
   const H = nLen(rng, difficulty, 3, 5)
-  const r = nLen(rng, difficulty, 2, 3)
+  const r = Math.min(nLen(rng, difficulty, 2, 3), H * .8, L * .4)
   return {
     scene: {
-      outline: `M 36 60 H 224 V 130 H 176 A 28 28 0 0 0 84 130 H 36 Z`,
+      outline: `M 36 60 H 224 V 130 H 176 A 46 46 0 0 0 84 130 H 36 Z`,
       helpers: [{ d: 'M 84 130 H 176', dashed: true }],
       labels: [lab(130, 50, cm(L)), lab(28, 95, cm(H), 'end'), lab(130, 150, cm(2 * r))],
     },
@@ -704,12 +693,15 @@ function zBar(rng: Rng, difficulty: Difficulty): Draft {
   const t = nLen(rng, difficulty, 2, 3)
   return {
     scene: {
-      outline: `M 40 40 H 200 V 80 H 110 V 110 H 220 V 150 H 60 V 110 H 150 V 80 H 40 Z`,
-      labels: [lab(120, 30, cm(a)), lab(28, 60, cm(t), 'end')],
-      ticks: [tick(40, 40, 200, 40, 1), tick(60, 150, 220, 150, 1)],
+      outline: `M 40 40 H 200 V 80 H 150 V 110 H 220 V 150 H 60 V 110 H 110 V 80 H 40 Z`,
+      labels: [lab(120, 30, cm(a)), lab(28, 60, cm(t), 'end'), { x: 130, y: 58, text: cm(t) }],
+      ticks: [tick(40, 40, 200, 40, 1), tick(60, 150, 220, 150, 1),
+        tick(40, 40, 40, 80, 2), tick(200, 40, 200, 80, 2), tick(110, 80, 110, 110, 2), tick(150, 80, 150, 110, 2),
+        tick(60, 110, 60, 150, 2), tick(220, 110, 220, 150, 2)],
+      helpers: [{ d: 'M 110 80 H 150 M 110 110 H 150', dashed: true }],
     },
-    calc: `2 × ${fmt(a)} + 6 × ${fmt(t)}`,
-    value: r2(2 * a + 6 * t),
+    calc: `2 × ${fmt(a)} + 2 × (${fmt(a)} − ${fmt(t)}) + 6 × ${fmt(t)}`,
+    value: r2(4 * a + 4 * t),
   }
 }
 
@@ -720,7 +712,9 @@ function hShape(rng: Rng, difficulty: Difficulty): Draft {
   return {
     scene: {
       outline: `M 50 36 H 95 V 78 H 165 V 36 H 210 V 154 H 165 V 112 H 95 V 154 H 50 Z`,
-      labels: [lab(36, 95, cm(H), 'end'), lab(130, -10, cm(g)), lab(72, 26, cm(t))],
+      labels: [lab(36, 95, cm(H), 'end'), lab(130, 6, cm(g)), lab(72, 26, cm(t)), { x: 130, y: 96, text: cm(t) }],
+      helpers: [{ d: 'M 95 36 H 165 M 95 154 H 165', dashed: true }],
+      ticks: [tick(50, 36, 95, 36, 1), tick(165, 36, 210, 36, 1), tick(50, 154, 95, 154, 1), tick(165, 154, 210, 154, 1)],
     },
     calc: `4 × ${fmt(H)} + 2 × ${fmt(g)} + 2 × ${fmt(t)}`,
     value: r2(4 * H + 2 * g + 2 * t),
@@ -750,11 +744,12 @@ function kiteTail(rng: Rng, difficulty: Difficulty): Draft {
   return {
     scene: {
       outline: `M 130 24 L 190 80 L 150 80 L 150 155 H 110 V 80 L 70 80 Z`,
-      labels: [lab(88, 44, cm(s), 'end'), lab(100, 168, cm(t))],
-      ticks: [tick(130, 24, 70, 80, 1), tick(130, 24, 190, 80, 1)],
+      labels: [lab(88, 44, cm(s), 'end'), lab(130, 168, cm(t)), lab(162, 120, cm(s), 'start')],
+      ticks: [tick(130, 24, 70, 80, 1), tick(130, 24, 190, 80, 1), tick(110, 80, 110, 155, 1), tick(150, 80, 150, 155, 1),
+        tick(70, 80, 110, 80, 2), tick(150, 80, 190, 80, 2), tick(110, 155, 150, 155, 2)],
     },
-    calc: `4 × ${fmt(s)} + 2 × ${fmt(t)}`,
-    value: r2(4 * s + 2 * t),
+    calc: `4 × ${fmt(s)} + 3 × ${fmt(t)}`,
+    value: r2(4 * s + 3 * t),
   }
 }
 
@@ -762,8 +757,8 @@ function sectorThird(rng: Rng, difficulty: Difficulty): Draft {
   const r = nLen(rng, difficulty, 5, 8)
   return {
     scene: {
-      outline: `M 130 110 L 210 70 A 90 90 0 0 0 50 70 Z`,
-      labels: [lab(176, 100, cm(r), 'start'), lab(84, 100, cm(r), 'end')],
+      outline: `M 130 144 L 216.603 94 A 100 100 0 0 0 43.397 94 Z`,
+      labels: [lab(176, 134, cm(r), 'start'), lab(84, 134, cm(r), 'end'), lab(130, 100, '120°')],
     },
     calc: `(1/3) × 2 × 3,14 × ${fmt(r)} + ${fmt(r)} + ${fmt(r)}`,
     value: r2((2 * PI * r) / 3 + 2 * r),
@@ -778,7 +773,8 @@ function rectQuarters(rng: Rng, difficulty: Difficulty): Draft {
   return {
     scene: {
       outline: `M 70 50 H 190 A 40 40 0 0 1 190 130 H 70 A 40 40 0 0 1 70 50 Z`,
-      labels: [lab(130, 40, cm(L)), lab(40, 90, cm(H), 'end')],
+      labels: [lab(130, 34, cm(L)), lab(40, 90, cm(H), 'end')],
+      helpers: [{ d: 'M 70 50 V 130 M 190 50 V 130', dashed: true }],
     },
     calc: `${fmt(L)} + ${fmt(L)} + 3,14 × ${fmt(r)} + 3,14 × ${fmt(r)}`,
     value: r2(2 * L + 2 * PI * r),
@@ -789,21 +785,22 @@ function rectQuarters(rng: Rng, difficulty: Difficulty): Draft {
 function foldedCorner(rng: Rng, difficulty: Difficulty): Draft {
   const L = nLen(rng, difficulty, 8, 11)
   const H = nLen(rng, difficulty, 5, 8)
-  const c = nLen(rng, difficulty, 2, 3)
+  const c = Math.min(nLen(rng, difficulty, 2, 3), Math.min(L, H) * .75)
+  const cut = r2(c * Math.SQRT2)
   return {
     scene: {
       outline: `M 50 40 H 180 L 210 70 V 150 H 50 Z`,
       labels: [
         lab(115, 30, cm(L - c)),
-        lab(204, 52, cm(c), 'start'),
+        lab(204, 52, cm(cut), 'start'),
         lab(222, 110, cm(H - c), 'start'),
         lab(130, 168, cm(L)),
         lab(38, 95, cm(H), 'end'),
       ],
       rights: [right(50, 40, 1, 0, 0, 1), right(50, 150, 1, 0, 0, -1), right(210, 150, -1, 0, 0, -1)],
     },
-    calc: `${fmt(L - c)} + ${fmt(c)} + ${fmt(H - c)} + ${fmt(L)} + ${fmt(H)}`,
-    value: r2(L - c + c + H - c + L + H),
+    calc: `${fmt(L - c)} + ${fmt(cut)} + ${fmt(H - c)} + ${fmt(L)} + ${fmt(H)}`,
+    value: r2(L - c + cut + H - c + L + H),
   }
 }
 
@@ -814,7 +811,7 @@ function diamondCut(rng: Rng, difficulty: Difficulty): Draft {
     scene: {
       outline: `M 130 28 L 200 80 L 170 110 L 130 162 L 60 95 Z`,
       labels: [lab(86, 52, cm(s), 'end'), lab(196, 102, cm(c), 'start')],
-      ticks: [tick(130, 28, 60, 95, 1), tick(60, 95, 130, 162, 1), tick(130, 162, 170, 110, 1)],
+      ticks: [tick(130, 28, 60, 95, 1), tick(60, 95, 130, 162, 1), tick(130, 162, 170, 110, 2), tick(170, 110, 200, 80, 2), tick(130, 28, 200, 80, 1)],
     },
     calc: `3 × ${fmt(s)} + ${fmt(c)} + ${fmt(c)}`,
     value: r2(3 * s + 2 * c),
@@ -935,8 +932,8 @@ export function compositeTemplateItem(index: number, rng: Rng, difficulty: Diffi
     }
     const contour = index - MAKERS.length
     if (!compositeContourBank[contour]) return undefined
-    const draft = buildCompositeContour(contour, nLen(rng, difficulty, 2, 8), nLen(rng, difficulty, 1, 6))
-    return { ...itemOf(draft), prompt: draft.prompt, compositeTemplate: index }
+    const draft = buildCompositeContour(contour, nLen(rng, difficulty, 7, 10), nLen(rng, difficulty, 4, 7))
+    return { ...itemOf(draft), prompt: undefined, compositeTemplate: index }
   } finally {
     activeRange = undefined
   }

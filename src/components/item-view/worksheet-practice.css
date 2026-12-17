@@ -374,6 +374,12 @@
 :is(.a5-half, .a5-preview-half) .practice-mosaic.is-three-color { font-size: min(.7em, 1.85cqi); }
 :is(.a5-half, .a5-preview-half) .practice-mosaic.is-three-color td { height: 5mm; }
 .measurement-drawing { display: block; width: 100%; max-width: 30rem; margin: .4em auto; }
+.worksheet-practice[data-hidden-perimeter] { row-gap: 0; }
+[data-hidden-perimeter] > .measurement-drawing { max-width: 100%; margin-block: 0; }
+[data-hidden-perimeter] > .measurement-draft { padding-block: 25px; }
+[data-hidden-perimeter] > .practice-row + .practice-row { margin-top: .5em; }
+[data-hidden-perimeter] .practice-row p { padding-inline-start: 1.5em; }
+[data-hidden-perimeter] .practice-question-number { display: inline-block; width: 1.5em; margin-inline-start: -1.5em; }
 .measurement-drawing.is-split-products { max-width: 100%; margin-inline: 0; print-color-adjust: exact; }
 .measurement-drawing.is-split-products :is(polyline, polygon) { vector-effect: non-scaling-stroke; stroke-width: 1px; }
 .practice-question-number { color: var(--purple); }

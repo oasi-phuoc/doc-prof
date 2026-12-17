@@ -1,3 +1,5 @@
+import { PARK_PERIMETER, PARK_PERIMETER_VARIANTS } from '@/math/park-perimeter'
+import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { isometryItems, isometryModelsFor } from '@/math/isometry'
 import { DECIMAL_PLACE_VALUE, FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
@@ -630,10 +632,32 @@ function isInlineOperation(item: MathItem, exerciseType: string): item is MathIt
     !/\/\s*\d/.test(item.prompt ?? '')
 }
 
-type ProblemSettings = Pick<ExerciseBlock, 'geometryWorkshopVariant' | 'problemSelection' | 'difficulty' | 'problemTextLevel'>
+type ParkSelection = Pick<ExerciseBlock, 'numeracyVariant' | 'parkPerimeterScene'>
+
+function ParkQuestionFields({ settings, change }: { settings: ParkSelection; change: (selection: ParkSelection) => void }) {
+  const variant = settings.numeracyVariant ?? 'terrain'
+  const plans = parkScenesForVariant(variant)
+  const plan = plans.find(({ id }) => id === settings.parkPerimeterScene)
+  return <>
+    <Field label="Question">
+      <LineSelect ariaLabel="Question sur le parc" value={variant}
+        options={Object.entries(PARK_PERIMETER_VARIANTS).map(([value, label]) => ({ value, label }))}
+        onChange={value => change({ numeracyVariant: value,
+          parkPerimeterScene: parkScenesForVariant(value).find(({ id }) => id === plan?.id)?.id })} />
+    </Field>
+    <Field label="Plan">
+      <LineSelect ariaLabel="Plan du parc" value={plan?.id ?? ''}
+        options={[{ value: '', label: 'Aléatoire' }, ...plans.map(({ id, label }) => ({ value: id, label }))]}
+        onChange={value => change({ numeracyVariant: variant, parkPerimeterScene: value || undefined })} />
+    </Field>
+  </>
+}
+
+type ProblemSettings = ParkSelection & Pick<ExerciseBlock, 'geometryWorkshopVariant' | 'problemSelection' | 'difficulty' | 'problemTextLevel'>
 
 export function TpmLibreEditor({
   instruction,
+  correctionField,
   items,
   givens,
   exerciseType,
@@ -644,6 +668,7 @@ export function TpmLibreEditor({
   fixedTest = false,
   assessmentPoints,
   onChangeQuantity,
+  onChangeParkQuestion,
   onRegenerate,
   maxQuestions,
   transient,
@@ -651,6 +676,7 @@ export function TpmLibreEditor({
   onChangeItems,
 }: {
   instruction: string
+  correctionField?: ReactNode
   items: MathItem[]
   givens?: AlgebraGiven[]
   exerciseType: string
@@ -660,6 +686,7 @@ export function TpmLibreEditor({
   liveArithmetic?: boolean
   fixedTest?: boolean
   assessmentPoints?: number
+  onChangeParkQuestion?: (selection: ParkSelection) => void
   onChangeQuantity?: (index: number, key: string, value: number) => void
   onRegenerate?: (target?: string | readonly string[]) => void
   maxQuestions?: number
@@ -848,6 +875,7 @@ export function TpmLibreEditor({
           onChange={(e) => onChangeInstruction(e.target.value)}
         />
       </label>
+      {correctionField}
       {liveArithmetic && isSharedExpression(exerciseType) && givens?.length ? (
         <fieldset>
           <legend>Valeurs communes des lettres</legend>
@@ -929,6 +957,8 @@ export function TpmLibreEditor({
               </button>}
             </div>
             <div className="libre-item-body">
+              {exerciseType === PARK_PERIMETER && problemSettings && onChangeParkQuestion &&
+                <ParkQuestionFields settings={problemSettings} change={onChangeParkQuestion} />}
               {item.countingCase && onChangeQuantity ? <>
                 {item.countingCase.quantityFields?.map(({ key, label, value, min, max, step, choices }) => (
                   <Field key={key} label={label}>

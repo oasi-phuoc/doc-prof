@@ -31,13 +31,15 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics; algebra?: boolean; margins?: WorksheetMargins; blockGap?: number }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 410 : 675
+  if (item.compositeScene && block.exerciseType === 'perimetres-composees') return a5 ? 385 : 493
   if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 85
   if (item.townMap) return a5 ? 365 : 530
   if (item.parkPerimeter) return a5 ? 375 : 550
-  if (item.geometryStory?.source.type === PERIMETER_STORIES) return a5 ? 335 : 425
+  if (item.geometryStory?.source.type === PERIMETER_STORIES) return a5 ? 370 : 488
   if (item.geometryStory?.source.type === AREA_STORIES) {
     const textAndWork = item.geometryStory.parts.length > 1 ? (a5 ? 223 : 285) : (a5 ? 164 : 207)
-    return textAndWork + (block.problemHelp ? (a5 ? 119 : 166) : 0)
+    return textAndWork + (block.problemHelp ? (a5 ? 183 : 265) : 0)
   }
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
   if (item.glossary?.completeTerm) return a5 ? 101 : 85
@@ -177,14 +179,11 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       : problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84
     return 127 + prompts * 22 + (item.menuPrices ? 144 : 0) + pictureHeight
   }
+  if (item.conversionPractice?.kind === 'problem') return 235 + 25
   if (item.problemStudy || block.problemHelp || isWrittenProblem(item)) return 235
   if (item.layout === 'count-icons') return 350
   if (item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top') return a5 ? 138 : 153
   if (item.coordScene || item.layout === 'coord' || item.spatialReasoning) return 320
-  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 360 : 525
-  if (item.compositeScene && block.exerciseType === 'perimetres-composees') {
-    return a5 ? 330 : item.compositeScene.labels.length ? 435 : 365
-  }
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
   if (item.relativeTemperature) return item.relativeTemperature.end == null ? (a5 ? 126 : 174) : 216
   if (item.numberLine?.signed) return 104

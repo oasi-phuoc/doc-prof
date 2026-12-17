@@ -24,6 +24,7 @@ import { AudioField, ImageField, TextField as ContentField } from '@/tcf/fields'
  */
 export function GenericLibreEditor({
   instruction,
+  correctionField,
   items,
   editableCalculation,
   logistique,
@@ -39,6 +40,7 @@ export function GenericLibreEditor({
   maxQuestions,
 }: {
   instruction: string
+  correctionField?: React.ReactNode
   items: MathItem[]
   editableCalculation?: boolean
   logistique?: {
@@ -145,6 +147,7 @@ export function GenericLibreEditor({
           onChange={(event) => onChangeInstruction(event.target.value)}
         />
       </label>
+      {correctionField}
       </>}
       {(!logistiqueEditView || logistiqueEditView.questionId) && <ActivityQuestions items={items} className="libre-item-list" numbered={!logistiqueEditView}
         question={(item, index) => ({
