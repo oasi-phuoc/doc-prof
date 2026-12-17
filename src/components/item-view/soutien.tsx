@@ -390,7 +390,8 @@ export function MarkLetterBlock({ item, mode }: { item: MathItem; mode: PreviewM
       {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <div className="mark-letter-grid">
         {words.map((word, index) => (
-          <div className="mark-letter-cell" key={`ml-${index}-${word}`}>
+          <div className="mark-letter-cell" key={`ml-${index}-${word}`}
+            style={{ '--word-length': Math.max(1, word.length) } as CSSProperties}>
             {show && graphemes.length ? highlightThemeLetters(word, graphemes, item.themeSound) : word}
           </div>
         ))}

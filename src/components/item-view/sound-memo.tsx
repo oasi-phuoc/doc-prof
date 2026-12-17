@@ -12,7 +12,7 @@ function MarkedWord({ row }: { row: Row }) {
 
 function Puzzle({ row }: { row: Row }) {
   return <div className="sound-memo-puzzle" aria-label={row.left + ' et ' + row.right}>
-    <svg viewBox="0 0 104 40" aria-hidden="true">
+    <svg viewBox="0 0 104 40" preserveAspectRatio="none" aria-hidden="true">
       <path d="M2 3 H49 V13 C59 11 62 28 49 27 V37 H2 Z" />
       <path d="M53 3 H102 V37 H53 V30 C65 27 64 12 53 10 Z" />
     </svg>

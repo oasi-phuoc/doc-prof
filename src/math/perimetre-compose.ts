@@ -450,9 +450,9 @@ function trapX(rng: Rng, difficulty: Difficulty): Draft {
         lab(36, 100, cm(h), 'end'),
         lab(208, 96, cm(side), 'start'),
         lab(118, 40, 'x'),
-        { x: 195, y: 166, text: cm(B - b) },
+        { x: 170, y: 166, text: cm(B - b), anchor: 'end' },
       ],
-      helpers: [{ d: 'M 180 50 V 150', dashed: true }],
+      helpers: [{ d: 'M 180 50 V 150', dashed: true }, { d: 'M 195 153 L 185 166 H 174' }],
     },
     calc: `x = ${fmt(B)} − ${fmt(B - b)} = ${fmt(b)} ; ${fmt(b)} + ${fmt(h)} + ${fmt(B)} + ${fmt(side)}`,
     value: r2(b + h + B + side),
@@ -551,13 +551,13 @@ function plusShape(rng: Rng, difficulty: Difficulty): Draft {
 function stairs2(rng: Rng, difficulty: Difficulty): Draft {
   const width = nLen(rng, difficulty, 7, 10)
   const height = nLen(rng, difficulty, 4, 6)
-  return buildCompositeContour(7, width, height)
+  return buildCompositeContour(7, width, height, [.35, 1])
 }
 
 function stairs3(rng: Rng, difficulty: Difficulty): Draft {
   const width = nLen(rng, difficulty, 7, 10)
   const height = nLen(rng, difficulty, 4, 6)
-  return buildCompositeContour(35, width, height)
+  return buildCompositeContour(35, width, height, [.2, .7, 1])
 }
 
 function frameRect(rng: Rng, difficulty: Difficulty): Draft {

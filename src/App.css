@@ -2920,7 +2920,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .exercise-item.layout-vocab-table .item-content{
   width:100%;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden
 }
-/* Type 1 Soutien : 4×4 cartes sur A4 (en-tête + pied inclus). */
+/* Cartes illustrées avec, le cas échéant, le QR audio du mot. */
 .vocab-table{
   --vocab-card-w:42mm;
   --vocab-card-h:46mm;
@@ -7112,7 +7112,6 @@ textarea.pill-input,
 .worksheet-sheet.is-alphabetisation .syllable-table--script .syllable-table-cell,
 .worksheet-sheet.is-alphabetisation .listen-check-line,
 .worksheet-sheet.is-alphabetisation .listen-check-caption,
-.worksheet-sheet.is-alphabetisation .mark-letter-cell,
 .worksheet-sheet.is-alphabetisation .syllable-pronounce-cell,
 .worksheet-sheet.is-alphabetisation .audio-order-slot-word{
   font-size:calc(16pt * var(--app-font-scale, 1))
@@ -7176,6 +7175,14 @@ textarea.pill-input,
   margin:0;line-height:1.25;overflow:visible;
   white-space:normal;overflow-wrap:anywhere
 }
+/* Sur une demi-feuille, partager la rangée entre le QR et l’image. */
+.a5-half:is(.is-alphabetisation,.is-soutien-fr) .vocab-card{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;padding:3px 4px 4px
+}
+.a5-half:is(.is-alphabetisation,.is-soutien-fr) .vocab-card-word{
+  grid-column:1 / -1;font-size:calc(10pt * var(--app-font-scale,1))
+}
 /* Types 10–11 Alpha : +2 pt, cadre par syllabe */
 .worksheet-sheet.is-alphabetisation .syllable-table-block--cell-frames .syllable-table--script .syllable-table-cell{
   font-size:calc(18pt * var(--app-font-scale, 1))
@@ -7204,11 +7211,12 @@ textarea.pill-input,
   padding-block-end:50px
 }
 .is-alphabetisation .exercise-block:has(.mark-letter-grid){
-  display:flex;flex-direction:column;flex:1 1 auto;min-height:0
+  display:flex;flex-direction:column;flex:var(--mark-letter-rows,1) 1 auto;min-height:0
 }
 .is-alphabetisation .exercise-grid:has(.mark-letter-grid){
   flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)
 }
+.is-alphabetisation .layout-mark-letter{padding-bottom:0}
 .is-alphabetisation .layout-mark-letter,
 .is-alphabetisation .layout-mark-letter .item-content,
 .is-alphabetisation .mark-letter-block{
@@ -7216,14 +7224,22 @@ textarea.pill-input,
 }
 .is-alphabetisation .mark-letter-grid{
   flex:1 1 auto;min-height:0;align-content:space-between;
+  grid-template-columns:repeat(var(--mark-letter-columns,2),minmax(0,1fr));
   row-gap:var(--worksheet-question-padding,0px);
   container-type:size
 }
 .is-alphabetisation .mark-letter-cell{
-  display:flex;justify-content:center;align-items:center;
-  padding:clamp(3px,2cqh,3mm) 4px;
-  letter-spacing:min(10px,1.4cqw)
+  --row-height:calc(100cqh / var(--mark-letter-rows,4));
+  --word-width:calc(100cqw / var(--mark-letter-columns,2) - 26px);
+  font-size:min(1em,calc((var(--row-height) - 4px) / 1.25),calc(var(--word-width) / var(--word-length) / .8));
+  white-space:nowrap;
+  padding:clamp(0px,calc((var(--row-height) - 1.25em - 9px) / 2),3mm) 4px;
+  letter-spacing:clamp(0px,calc(var(--word-width) / var(--word-length) - .84em),10px)
 }
+.a5-half.is-alphabetisation .exercise-block:has(.mark-letter-grid) .exercise-heading{
+  margin-block-end:0
+}
+.a5-half.is-alphabetisation .mark-letter-grid{column-gap:10px}
 /* Types 4–5 : lettres soulignées et en gras dans le corrigé. */
 .worksheet-sheet.is-alphabetisation .mark-letter-cell{
   font-weight:400

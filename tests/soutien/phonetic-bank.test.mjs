@@ -273,3 +273,25 @@ test('Une syllabe isolée utilise sa propre piste et garde le son de la leçon',
   }
   assert(!audioOrderChoices(soutienBankById('s-z'), 'associer-syllabe').some(c => c.word === 'si'))
 })
+
+
+test('Les 40 sons proposent cinq cartes mémo et douze autres mots avec images et audios', () => {
+  const { soundMemoBatch } = get('soutien/sound-memo')
+  for (const bank of banks) {
+    const { rows } = soundMemoBatch(bank).items[0].soundMemo
+    const memo = new Set(rows.map(row => row.word.toLowerCase()))
+    assert.equal(memo.size, 5, bank.id)
+    assert(rows.every(row => row.imageSrc && row.wordStart >= 0), bank.id)
+    for (const seed of [1, 42, 123]) {
+      for (const generate of [genKind, generateAlphaLetterKind]) {
+        const cards = generate('mots', bank, 12, createRng(seed), 'facile').items[0].vocabEntries
+        assert.equal(cards.length, 12, bank.id)
+        assert.equal(new Set(cards.map(card => card.imageSrc)).size, 12, bank.id)
+        assert.equal(new Set(cards.map(card => card.label)).size, 12, bank.id)
+        for (const { label, imageSrc, audioSrc } of cards) {
+          assert(imageSrc && audioSrc && !memo.has(label.toLowerCase()), bank.id + ' · ' + label)
+        }
+      }
+    }
+  }
+})

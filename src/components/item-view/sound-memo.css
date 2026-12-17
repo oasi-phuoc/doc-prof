@@ -132,4 +132,5 @@
 .sound-memo-picture { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .a5-half .sound-memo { font-size: inherit; gap: .25em; }
 .a5-half .sound-memo-banner { font-size: .85em; }
-.a5-half .sound-memo-row { gap: 1.5%; }
+.a5-half .sound-memo-rows { gap: 6px; }
+.a5-half .sound-memo-row { gap: 1.5%; padding-block: 5px; }

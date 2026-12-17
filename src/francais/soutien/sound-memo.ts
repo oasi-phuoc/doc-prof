@@ -25,7 +25,7 @@ const rightHandSounds = new Set(['a', 'o', 'i', 'u', 'e', 'y', 'ou', 'oi', 'an',
 // Le son /gz/ a peu de mots enregistrés. Ces exemples restent réservés au mémo.
 function memoIllustration(word: string) {
   if (word === 'Xavier') return resolveGameImageSrc('garçon')
-  if (word === 'examiner') return '/lib/images/societe/theorie/scene-consultation.webp'
+  if (word === 'examiner') return resolveGameImageSrc('médecin')
   if (word === 'exotique') return resolveGameImageSrc('ananas')
   if (word === 'exact' || word === 'inexact') {
     const exact = word === 'exact'

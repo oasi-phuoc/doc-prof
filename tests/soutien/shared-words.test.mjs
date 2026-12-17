@@ -23,7 +23,13 @@ const assertDependencies = (worksheets, prefix, markLetters = false) => {
   const related = item('relier').vocabPairs.map(({ left, right }) => lower(left + right))
   assert(related.length > 0)
   assert(related.every((word) => vocabulary.has(word)), prefix)
-  if (markLetters) assert(item('souligner-maj').markLetterWords.every((word) => vocabulary.has(lower(word))))
+  if (markLetters) {
+    // Si l’on augmente le nombre de mots au-delà du jeu de cartes, les nouveaux viennent après.
+    const marked = item('souligner-maj').markLetterWords.map(lower)
+    assert.equal(new Set(marked).size, 12)
+    assert.deepEqual(new Set(marked.slice(0, vocabulary.size)), vocabulary)
+    assert(marked.every(word => wordHasLessonSound(word, soutienBankById('y'))))
+  }
 
   const completion = new Set(item('completer').syllableCompletes.map(({ word }) => lower(word)))
   const rows = item('determinants').determinantFills
@@ -220,4 +226,25 @@ test('les réglages mixtes proposent les deux formes et les anciennes fiches gar
     assert(items.some((item) => !condition(item)))
   }
   assert(buildPage(page, 27).items.every(({ tokens }) => tokens.every(({ verbPart }) => verbPart === undefined)))
+})
+
+
+test('Les deux séries commencent par le mémo, puis 12 mots illustrés dans l’exercice 1', () => {
+  const { buildAlphaLetterSeriesPages } = load(root + '/src/alphabetisation/series.ts')
+  for (const pages of [buildAlphaLetterSeriesPages('a', 'alpha-voyelles'), buildSoutienSeriesPages('a', 'soutien-voyelles')]) {
+    const [memo, first] = buildWorksheets(pages.slice(0, 2), 42)
+    assert.equal(memo.title, 'Lettre A et le son /a/')
+    assert.equal(memo.items[0].soundMemo.rows.length, 5)
+    assert.equal(first.blocks[0].exerciseIndex, 1)
+    assert.equal(first.items[0].vocabEntries.length, 12)
+  }
+})
+
+test('Les deux exercices de soulignement peuvent dépasser le nombre de cartes, indépendamment', () => {
+  const { buildAlphaLetterSeriesPages } = load(root + '/src/alphabetisation/series.ts')
+  const pages = buildAlphaLetterSeriesPages('a', 'alpha-voyelles').slice(0, 4)
+  const lengths = () => buildWorksheets(pages, 42).at(-1).items.map(item => item.markLetterWords.length)
+  assert.deepEqual(lengths(), [8, 8])
+  pages[3] = { ...pages[3], count: 16, extraBlocks: [{ ...pages[3].extraBlocks[0], count: 11 }] }
+  assert.deepEqual(lengths(), [16, 11])
 })

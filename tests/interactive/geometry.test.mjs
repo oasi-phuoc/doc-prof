@@ -24,20 +24,23 @@ try {
   const { competitionQuiz, parseCompetitionQuiz, createCompetition, competitionStep, competitionView } = await server.ssrLoadModule('/src/interactive/competition/core.ts')
   const base = demoRecipe()
   const families = ['perimetres-carre', 'perimetres-rectangle', 'aires-carre', 'aires-rectangle', 'perimetres-carre-manquant', 'perimetres-rectangle-manquant', 'aires-carre-manquant', 'aires-rectangle-manquant']
-  await test('regular figures and missing-side polygons retain distinct perimeter variants', () => {
+  await test('both perimeter exercises use the six named shapes, including old polygon selections', () => {
     const menu = typesForTopic('perimetres').map(type => type.id)
     assert(menu.includes(PERIMETER_FIGURES) && menu.includes(PERIMETER_MISSING))
     assert(!menu.includes('perimetres-carre') && !menu.includes('perimetres-carre-manquant'))
-    const polygons = perimeterFigureItems(createRng(29), 100, 'facile', 'polygone', undefined, true)
-    assert.equal(new Set(polygons.map(item => JSON.stringify(item.dims.polygon.vertices))).size, 100)
-    for (const { dims: { polygon } } of polygons) {
-      assert(polygon.vertices.length >= 5)
-      assert(polygon.sides.every(side => side >= 1 && side <= 10))
+    const shapes = new Set(['square', 'rectangle', 'triangle', 'trapezoid', 'rhombus', 'parallelogram'])
+    for (const missing of [false, true]) {
+      const legacy = perimeterFigureItems(createRng(29), 100, 'facile', 'polygone', undefined, missing)
+      assert.deepEqual(legacy, perimeterFigureItems(createRng(29), 100, 'facile', 'mixte', undefined, missing))
+      assert.deepEqual(new Set(legacy.map(item => item.figure)), shapes)
+      for (const { dims } of legacy) {
+        assert.equal(Boolean(dims.ask), missing)
+        if (missing) assert.equal(dims[dims.ask], undefined)
+      }
     }
-    assert(polygons.some(({ dims }) => new Set(dims.polygon.sides).size < dims.polygon.sides.length))
     for (const exerciseType of [PERIMETER_FIGURES, PERIMETER_MISSING]) {
       const { items } = buildPage({ ...defaultPage('géométrie'), topic: 'perimetres', exerciseType, numeracyVariant: 'mixte', count: 7 }, 29)
-      assert.equal(new Set(items.map(item => item.figure)).size, exerciseType === PERIMETER_FIGURES ? 6 : 7)
+      assert.deepEqual(new Set(items.map(item => item.figure)), shapes)
       assert(items.every(item => {
         const printed = perimeterWorksheetItem(item)
         return printed.hideItemNumber && !printed.prompt?.includes('Calculez')

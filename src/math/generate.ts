@@ -1067,9 +1067,9 @@ export function buildPage(
           if (replacement && !scene.labels.length) return { ...originalItem, ...replacement }
           // Reprendre uniquement les positions des cotes, en conservant les valeurs de la fiche enregistrée.
           const model = replacement?.compositeScene
-          if (model?.outline === scene.outline && model.labels.length === scene.labels.length) {
-            const labels = scene.labels.map((label, i) => model.labels[i]?.dimension ? { ...model.labels[i], text: label.text } : label)
-            originalItem = { ...originalItem, compositeScene: { ...scene, labels } }
+          if (model?.outline === scene.outline && model.labels.length === scene.labels.length && model.labels.some(l => l.dimension)) {
+            const labels = model.labels.map((label, i) => ({ ...label, text: scene.labels[i]!.text }))
+            originalItem = { ...originalItem, compositeScene: { ...scene, labels, helpers: model.helpers } }
           }
         }
         originalItem = { ...originalItem, hideItemNumber: true }

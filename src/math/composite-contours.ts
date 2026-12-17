@@ -18,7 +18,7 @@ export function widthLabel(text: string, left: number, right: number, edge: numb
     dimension: { left, right, edge, line } }
 }
 
-export function buildCompositeContour(index: number, width: number, height: number) {
+export function buildCompositeContour(index: number, width: number, height: number, stepEnds?: readonly number[]) {
   const { mode, version } = compositeContourBank[index]!
   const mirror = Boolean(version & 1), flip = Boolean(version & 2)
   const style = Math.floor(version / 4)
@@ -59,12 +59,13 @@ export function buildCompositeContour(index: number, width: number, height: numb
   if (mode === 0) {
     // Along any descending staircase the horizontal lengths add up to the
     // full width and the vertical ones to the full height.
-    const count = style + 2
+    const count = stepEnds?.length ?? style + 2
+    const stepX = (i: number) => right - span * (stepEnds?.[i - 1] ?? i / count)
     label(left - 14, half, height, -1)
     for (let i = 1; i <= count; i++) {
-      const x = right - span * (i - 1) / count
+      const x = stepX(i - 1)
       const y = top + (bottom - top) * i / count
-      outline += line(x, y) + line(right - span * i / count, y)
+      outline += line(x, y) + line(stepX(i), y)
       corner(x, y, -1, -1)
     }
     corner(left, bottom, 1, -1)

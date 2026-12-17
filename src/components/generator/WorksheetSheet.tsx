@@ -597,12 +597,16 @@ const WorksheetExercise = memo(function WorksheetExercise({
     'data-answer-line-sizing': answerLineSizing,
     'data-question-padding': block.questionPaddingPx || undefined,
   }
+  const markWords = block.items[0]?.markLetterWords?.length
+  const markColumns = asHalf && markWords && markWords > 10 ? 3 : 2
   const activityStyle = {
     ...activityLayoutStyle(block.activityLayout),
     '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
     '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
     '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
     '--worksheet-question-padding': block.questionPaddingPx ? `${block.questionPaddingPx}px` : undefined,
+    '--mark-letter-rows': markWords ? Math.ceil(markWords / markColumns) : undefined,
+    '--mark-letter-columns': markWords ? markColumns : undefined,
     '--case-board-row-extra': caseBoardExtra ? `${caseBoardExtra}px` : undefined,
     '--worksheet-answer-line-width': answerLineSizing === 'auto' ? '100%' : block.answerLineWidthPx == null
       ? undefined : `${block.answerLineWidthPx}px`,

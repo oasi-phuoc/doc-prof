@@ -70,8 +70,8 @@ try {
   }
 
   for (const [domain, pages, expected] of [
-    ['soutien-fr', buildSoutienSeriesPages('a', 'soutien-voyelles'), 212],
-    ['alphabetisation', buildAlphaLetterSeriesPages('a', 'alpha-voyelles'), 276],
+    ['soutien-fr', buildSoutienSeriesPages('a', 'soutien-voyelles'), 196],
+    ['alphabetisation', buildAlphaLetterSeriesPages('a', 'alpha-voyelles'), 288],
   ]) {
     const page = await context.newPage()
     await page.addInitScript((pages) => {
