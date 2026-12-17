@@ -3726,7 +3726,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-bibliotheque-q2",
-            "prompt": "Est-ce que L’inscription est gratuite ?",
+            "prompt": "Est-ce que l’inscription est gratuite ?",
             "answers": [
               "Oui, l’inscription est gratuite."
             ],
@@ -3750,7 +3750,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-bibliotheque-q4",
-            "prompt": "Est-ce que Les livres sont prêtés pendant une semaine ?",
+            "prompt": "Est-ce que les livres sont prêtés pendant une semaine ?",
             "answers": [
               "Non, ils ne sont pas prêtés pendant une semaine."
             ],
@@ -3802,7 +3802,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-dentiste-q2",
-            "prompt": "Est-ce que Le rendez- vous est à dix heures ?",
+            "prompt": "Est-ce que le rendez-vous est à dix heures ?",
             "answers": [
               "Non, le rendez-vous n’est pas à dix heures."
             ],
@@ -3826,7 +3826,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-dentiste-q4",
-            "prompt": "Est-ce que Le cabinet est au rez-de-chaussée ?",
+            "prompt": "Est-ce que le cabinet est au rez-de-chaussée ?",
             "answers": [
               "Non, il n’est pas au rez-de-chaussée."
             ],
@@ -3878,7 +3878,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-natation-q2",
-            "prompt": "Est-ce que Le cours a lieu le mercredi ?",
+            "prompt": "Est-ce que le cours a lieu le mercredi ?",
             "answers": [
               "Oui, le cours a lieu le mercredi."
             ],
@@ -3954,7 +3954,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-marche-q2",
-            "prompt": "Est-ce que Les sœurs achètent du fromage ?",
+            "prompt": "Est-ce que les sœurs achètent du fromage ?",
             "answers": [
               "Non, elles n’achètent pas de fromage."
             ],
@@ -4130,7 +4130,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-anniversaire-q4",
-            "prompt": "Est-ce que Les invités doivent apporter un gâteau ?",
+            "prompt": "Est-ce que les invités doivent apporter un gâteau ?",
             "answers": [
               "Non, ils ne doivent pas apporter de gâteau."
             ],
@@ -4206,7 +4206,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-logement-q4",
-            "prompt": "Est-ce que Les animaux sont acceptés ?",
+            "prompt": "Est-ce que les animaux sont acceptés ?",
             "answers": [
               "Oui, les animaux sont acceptés."
             ],
@@ -4258,7 +4258,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-cafe-q2",
-            "prompt": "Est-ce que Le petit-déjeuner coûte huit francs ?",
+            "prompt": "Est-ce que le petit-déjeuner coûte huit francs ?",
             "answers": [
               "Oui, il coûte huit francs."
             ],
@@ -4282,7 +4282,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-cafe-q4",
-            "prompt": "Est-ce que Le café sert des repas le soir ?",
+            "prompt": "Est-ce que le café sert des repas le soir ?",
             "answers": [
               "Non, il ne sert pas de repas le soir."
             ],
@@ -4334,7 +4334,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-ecole-q2",
-            "prompt": "Est-ce que Les enfants partent à dix heures ?",
+            "prompt": "Est-ce que les enfants partent à dix heures ?",
             "answers": [
               "Non, ils ne partent pas à dix heures."
             ],
@@ -4410,7 +4410,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-weekend-q2",
-            "prompt": "Est-ce que La maison est loin du lac ?",
+            "prompt": "Est-ce que la maison est loin du lac ?",
             "answers": [
               "Non, elle n’est pas loin du lac."
             ],
@@ -4434,7 +4434,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-weekend-q4",
-            "prompt": "Est-ce que Le cousin prépare le dîner ?",
+            "prompt": "Est-ce que le cousin prépare le dîner ?",
             "answers": [
               "Oui, le cousin prépare le dîner."
             ],
@@ -4486,7 +4486,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-pharmacie-q2",
-            "prompt": "Est-ce que Le médicament est pour sa fille ?",
+            "prompt": "Est-ce que le médicament est pour sa fille ?",
             "answers": [
               "Non, le médicament n’est pas pour sa fille."
             ],
@@ -4510,7 +4510,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-pharmacie-q4",
-            "prompt": "Est-ce que L’enfant doit boire beaucoup d’eau ?",
+            "prompt": "Est-ce que l’enfant doit boire beaucoup d’eau ?",
             "answers": [
               "Oui, il doit boire beaucoup d’eau."
             ],
@@ -4562,7 +4562,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-sport-q2",
-            "prompt": "Est-ce que Le rendez- vous est devant la gare ?",
+            "prompt": "Est-ce que le rendez-vous est devant la gare ?",
             "answers": [
               "Non, le rendez-vous n’est pas devant la gare."
             ],
@@ -4586,7 +4586,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-sport-q4",
-            "prompt": "Est-ce que Les débutants peuvent participer ?",
+            "prompt": "Est-ce que les débutants peuvent participer ?",
             "answers": [
               "Oui, les débutants peuvent participer."
             ],
@@ -4714,7 +4714,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-voisin-q2",
-            "prompt": "Est-ce que Le nouvel appartement est au troisième étage ?",
+            "prompt": "Est-ce que le nouvel appartement est au troisième étage ?",
             "answers": [
               "Non, il n’est pas au troisième étage."
             ],
@@ -4814,7 +4814,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-boulangerie-q4",
-            "prompt": "Est-ce que La boulangerie livre à domicile ?",
+            "prompt": "Est-ce que la boulangerie livre à domicile ?",
             "answers": [
               "Non, elle ne livre pas à domicile."
             ],
@@ -4866,7 +4866,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-jardin-q2",
-            "prompt": "Est-ce que Le jardin ouvre en décembre ?",
+            "prompt": "Est-ce que le jardin ouvre en décembre ?",
             "answers": [
               "Non, il n’ouvre pas en décembre."
             ],
@@ -5018,7 +5018,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-train-q2",
-            "prompt": "Est-ce que Le train est à l’heure ?",
+            "prompt": "Est-ce que le train est à l’heure ?",
             "answers": [
               "Non, le train n’est pas à l’heure."
             ],
@@ -5042,7 +5042,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-train-q4",
-            "prompt": "Est-ce que Le train s’arrêtera à Lausanne ?",
+            "prompt": "Est-ce que le train s’arrêtera à Lausanne ?",
             "answers": [
               "Oui, il s’arrêtera à Lausanne."
             ],
@@ -5094,7 +5094,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-repas-q2",
-            "prompt": "Est-ce que L’association prépare tous les plats ?",
+            "prompt": "Est-ce que l’association prépare tous les plats ?",
             "answers": [
               "Non, elle ne prépare pas tous les plats."
             ],
@@ -5118,7 +5118,7 @@
           },
           {
             "id": "gram-ex-c1-question-reading-ce-a1-repas-q4",
-            "prompt": "Est-ce que Le repas est payant ?",
+            "prompt": "Est-ce que le repas est payant ?",
             "answers": [
               "Non, le repas n’est pas payant."
             ],

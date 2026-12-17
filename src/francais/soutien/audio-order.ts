@@ -6,7 +6,7 @@ import type { SoutienVowelBank } from './banks'
 import type { SoutienGenerateOptions } from './generate-options'
 import { soutienImageFor } from './images'
 import { lessonSyllableHits, lessonWordsBySound, lessonWordsForText, wordHasLessonLetter } from './phoneme'
-import { syllabifyFr } from './syllabify-fr'
+import { wordReading } from './word-reading'
 import { type1WordPool } from './type1-words'
 import { AUDIO_ORDER_CLIPS } from './gen-kind-helpers'
 
@@ -22,13 +22,29 @@ export function audioOrderLetterKey(word: string) {
   return displayVocabLabel(word).normalize('NFC').trim().toLocaleLowerCase('fr')
 }
 
-export function shortAudioSyllable(word: string, bank: SoutienVowelBank): AudioOrderChoice | undefined {
-  const parts = syllabifyFr(displayVocabLabel(word))
-  const index = lessonSyllableHits(parts, bank).find((i) => parts[i]!.length <= 3)
-  const syllable = index != null ? parts[index] : undefined
-  if (!syllable) return undefined
-  const audioSrc = soutienAudioFor(syllable) ?? soutienAudioFor(word)
-  return audioSrc ? { word: syllable, audioSrc } : undefined
+/** Ne pas lire le mot entier à la place d’une syllabe. Une même graphie
+ * peut changer de son en isolation, par exemple « si » dans « basilic ». */
+function syllableChoices(bank: SoutienVowelBank): AudioOrderChoice[] {
+  const choices: AudioOrderChoice[] = []
+  const tracks = new Set<string>()
+  const sounds = new Set<string>()
+  for (const raw of type1WordPool(bank)) {
+    const reading = wordReading(raw)
+    if (!reading) continue
+    for (const index of lessonSyllableHits(reading.parts, bank)) {
+      const word = reading.parts[index]!
+      const audioSrc = soutienAudioFor(word)
+      if (!audioSrc || tracks.has(audioSrc) || !wordHasLessonLetter(word, bank)) continue
+      const expected = reading.groups.filter(g => g.syllable === index).map(g => g.sound).join('')
+      const isolated = wordReading(word)
+      if (isolated && isolated.item.phonemes.join('') !== expected) continue
+      if (sounds.has(expected)) continue
+      tracks.add(audioSrc)
+      sounds.add(expected)
+      choices.push({ word, audioSrc })
+    }
+  }
+  return choices
 }
 
 /** Garder l’ordre des banques afin de préserver les tirages des recettes antérieures. */
@@ -48,7 +64,7 @@ export function audioOrderWordPool(
   for (const word of source) {
     const key = word.toLowerCase()
     if (seen.has(key) || !soutienAudioFor(word) || (mode === 'images' && !soutienImageFor(word))) continue
-    if ((bank.id === 'e' || bank.id === 'ou' || bank.sound === '/i/') && !wordHasLessonLetter(word, bank)) continue
+    if (!wordHasLessonLetter(word, bank)) continue
     seen.add(key)
     words.push(word)
   }
@@ -57,12 +73,13 @@ export function audioOrderWordPool(
 
 export function audioOrderChoices(bank: SoutienVowelBank, kind: AudioOrderKind,
   options?: Pick<SoutienGenerateOptions, 'type1Words' | 'excludeWords'>): AudioOrderChoice[] {
+  if (kind === 'associer-syllabe') return syllableChoices(bank)
   const choices = new Map<string, AudioOrderChoice>()
   const mode = kind === 'associer-image' ? 'images' : 'words'
-  const words = kind === 'associer-syllabe' ? type1WordPool(bank) : audioOrderWordPool(bank, mode, options)
+  const words = audioOrderWordPool(bank, mode, options)
   for (const raw of words) {
     const audioSrc = soutienAudioFor(raw)
-    const choice = kind === 'associer-syllabe' ? shortAudioSyllable(raw, bank) : audioSrc ? {
+    const choice = audioSrc ? {
       word: displayVocabLabel(raw), audioSrc, imageSrc: mode === 'images' ? soutienImageFor(raw) : undefined,
     } : undefined
     if (!choice) continue

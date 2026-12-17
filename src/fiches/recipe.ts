@@ -7,7 +7,9 @@ import { fullRecipeAllowed } from '@/fiches/full-access'
 import { normalizeLegacyAcmBlock } from '@/acm/catalog'
 import { normalizeLegacySanteBlock } from '@/sante/catalog'
 import { freezeLogistiquePages, validLogistiquePages } from '@/logistique/recipe'
-import {hasRetiredGrammarRecipe} from '@/grammaire/curriculum/retirement'
+import { GRAMMAIRE_EXERCISE_TYPES } from '@/grammaire/catalog'
+import { theoryDocByTypeId } from '@/grammaire/theory'
+import { isRetiredGrammarType } from '@/grammaire/curriculum/retirement'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { isSheetFontId, type SheetFontId } from '@/typography/font-ids'
 import type { SheetFormat } from '@/components/generator/sheet-format'
@@ -191,8 +193,25 @@ function migratePage(page: PageConfig): PageConfig {
     : migrated.domain === 'société' ? normalizeSocieteBlock(migrated) : migrated
 }
 
+export const UNAVAILABLE_GRAMMAR_NOTICE = 'Cette ancienne fiche n’est plus utilisable car un exercice de grammaire n’est plus disponible. Elle doit être supprimée.'
+const grammarTypes = new Set(GRAMMAIRE_EXERCISE_TYPES.map(type => type.id))
+
+/** Une sélection figée reste lisible sans sa banque. Sa validité est vérifiée séparément. */
+function hasUnavailableGrammar(page: PageConfig): boolean {
+  return page.domain === 'grammaire' && [page, ...(page.extraBlocks ?? [])].some(block => {
+    const id = normalizeGrammarCoBlock(block).exerciseType
+    if (!block.grammarLevel && isRetiredGrammarType(id)) return true
+    return !block.grammarSnapshot && !grammarTypes.has(id) && !Object.hasOwn(theoryDocByTypeId, id)
+  })
+}
+
 export function parseFicheRecipe(value: unknown): FicheRecipe | null {
-  if (!isRecord(value) || value.version !== 1 || hasRetiredGrammarRecipe(value)) return null
+  const result = inspectFicheRecipe(value)
+  return result === 'unavailable-grammar' ? null : result
+}
+
+export function inspectFicheRecipe(value: unknown): FicheRecipe | 'unavailable-grammar' | null {
+  if (!isRecord(value) || value.version !== 1) return null
   if (!Array.isArray(value.pages) || value.pages.length === 0 || value.pages.length > 60) return null
   if (!value.pages.every(isPage) || !validLibreMetadata(value.pages)) return null
   if (typeof value.seed !== 'number' || !Number.isFinite(value.seed)) return null
@@ -206,10 +225,11 @@ export function parseFicheRecipe(value: unknown): FicheRecipe | null {
     if (!Array.isArray(value.libreSnapshot) || value.libreSnapshot.length > 60 ||
         !value.libreSnapshot.every(isPage) || !validLibreMetadata(value.libreSnapshot)) return null
   }
+  const snapshot = (value.libreSnapshot as PageConfig[] | null) ?? null
+  if (value.pages.some(hasUnavailableGrammar) || snapshot?.some(hasUnavailableGrammar)) return 'unavailable-grammar'
   const pages = (value.pages as PageConfig[]).map(migratePage)
   if (!validGrammarRecipePages(pages,value.seed) || !validLogistiquePages(pages)) return null
   if (!value.evalMode && pages.some(({ domain }) => domain === LOGISTIQUE_EVALUATION_DOMAIN)) return null
-  const snapshot = (value.libreSnapshot as PageConfig[] | null) ?? null
   if (snapshot && (!validGrammarRecipePages(snapshot,value.seed) || !validLogistiquePages(snapshot) ||
       (!value.evalMode && snapshot.some(({ domain }) => domain === LOGISTIQUE_EVALUATION_DOMAIN)))) return null
   const sheetFormat =
@@ -241,16 +261,17 @@ export function parseFicheRecipe(value: unknown): FicheRecipe | null {
   }
 }
 
-export function parseStagedFiche(value: unknown): StagedFiche | null {
+export function parseStagedFiche(value: unknown): StagedFiche | 'unavailable-grammar' | null {
   if (!isRecord(value)) return null
   if ((value.id !== null && typeof value.id !== 'string') || typeof value.name !== 'string') return null
   const user = readSessionUser()
   if (user ? value.sessionOwner !== user.id : typeof value.sessionOwner === 'string') return null
-  const recipe = parseFicheRecipe(value.recipe)
+  const recipe = inspectFicheRecipe(value.recipe)
   const account = readAccessAccount()
   if (!recipe || (!canAccessLogistiquePq(account) && ficheUsesLogistiquePq(value.recipe)) ||
     (!canAccessAlicia(account) && ficheUsesAlicia(value.recipe)) ||
     (account === 'full' && !fullRecipeAllowed(value.recipe))) return null
+  if (recipe === 'unavailable-grammar') return recipe
   const activity = value.activity
   const pageIndex = isRecord(activity) ? activity.pageIndex : undefined
   const blockIndex = isRecord(activity) ? activity.blockIndex : undefined
@@ -299,7 +320,7 @@ export function stageFicheNavigation(fiche: StagedFiche) {
   window.history.pushState({ [HISTORY_KEY]: { ...fiche, sessionOwner: readSessionUser()?.id ?? null } }, '', '/generateur')
 }
 
-export function readStagedFiche(): StagedFiche | null {
+export function readStagedFiche(): StagedFiche | 'unavailable-grammar' | null {
   if (typeof window === 'undefined') return null
   const state = window.history.state
   if (!isRecord(state)) return null

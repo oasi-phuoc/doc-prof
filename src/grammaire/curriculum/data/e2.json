@@ -5665,7 +5665,7 @@
           },
           {
             "id": "rdv-q4",
-            "prompt": "Combien de minutes avant le rendez- est-ce qu’il vous faut arriver ?",
+            "prompt": "Vous devez arriver combien de minutes avant le rendez-vous ?",
             "answers": [
               "Dix minutes."
             ],
@@ -6437,7 +6437,7 @@
         "questions": [
           {
             "id": "approximation-q1",
-            "prompt": "Est-ce que L’heure d’arrivée annoncée est exacte ?",
+            "prompt": "Est-ce que l’heure d’arrivée annoncée est exacte ?",
             "answers": [
               "Non, elle est approximative."
             ],

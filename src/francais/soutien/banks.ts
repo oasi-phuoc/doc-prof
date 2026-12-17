@@ -2,7 +2,7 @@
 import { buildAutoSoutienBank } from './auto-banks'
 import { E_NOUN_ARTICLES, E_SOUND_GRAPHEMES } from './e-sound'
 import { buildScrambleBank } from './phrase-scramble-build'
-import { wordHasLessonLetter } from './phoneme'
+import { hasLessonSpelling, wordsForLesson } from './grapheme-word-pools'
 import { syllableItemFr } from './syllabify-fr'
 import { allSoutienBankDefs, findSoutienByBankId } from './themes'
 
@@ -58,7 +58,7 @@ export type SoutienVowelBank = {
   wordSearchWords: readonly string[]
 }
 
-export const SOUTIEN_VOWEL_BANKS: readonly SoutienVowelBank[] = [
+const VOWEL_SOURCES: readonly SoutienVowelBank[] = [
   {
     id: 'a',
     topic: 'soutien-a',
@@ -2246,19 +2246,17 @@ export const SOUTIEN_VOWEL_BANKS: readonly SoutienVowelBank[] = [
 const BANK_CACHE = new Map<string, SoutienVowelBank>()
 
 /** Recalcule type 8 (syllabes) + type 9 (phrases illustratives). */
-function withFixedSyllableItems(bank: SoutienVowelBank): SoutienVowelBank {
-  if (bank.id === 'e' || bank.id === 'ou' || bank.sound === '/i/') {
-    const keep = (word: string) => wordHasLessonLetter(word, bank)
-    bank = {
-      ...bank,
-      words: bank.words.filter(keep),
-      compounds: bank.compounds.filter(({ word }) => keep(word)),
-      completes: bank.completes.filter(({ word }) => keep(word)),
-      scrambles: bank.scrambles.filter(({ word }) => keep(word)),
-      syllableItems: bank.syllableItems.filter(({ word }) => keep(word)),
-      wordSearchWords: bank.wordSearchWords.filter(keep),
-      audioPairs: bank.audioPairs.filter(({ word }) => keep(word)),
-    }
+function checkedBank(bank: SoutienVowelBank): SoutienVowelBank {
+  const keep = (word: string) => hasLessonSpelling(word, bank)
+  bank = {
+    ...bank,
+    words: bank.words.filter(keep),
+    compounds: bank.compounds.filter(({ word }) => keep(word)),
+    completes: bank.completes.filter(({ word }) => keep(word)),
+    scrambles: bank.scrambles.filter(({ word }) => keep(word)),
+    syllableItems: bank.syllableItems.filter(({ word }) => keep(word)),
+    wordSearchWords: bank.wordSearchWords.filter(keep),
+    audioPairs: bank.audioPairs.filter(({ word }) => keep(word)),
   }
   const seen = new Set<string>()
   const out: SoutienSyllableItem[] = []
@@ -2273,6 +2271,7 @@ function withFixedSyllableItems(bank: SoutienVowelBank): SoutienVowelBank {
   for (const w of bank.words) push(w)
   for (const row of bank.syllableItems) push(row.word)
   for (const c of bank.completes) push(c.word)
+  for (const word of wordsForLesson(bank).written) push(word)
   const scrambleWords = [
     ...bank.words,
     ...bank.scrambles.map((s) => s.word),
@@ -2286,6 +2285,8 @@ function withFixedSyllableItems(bank: SoutienVowelBank): SoutienVowelBank {
   }
 }
 
+export const SOUTIEN_VOWEL_BANKS = VOWEL_SOURCES.map(checkedBank)
+
 /** Banque par identifiant (`a`, `c-k`, `ch`…). Voyelles = CSC ; autres = auto. */
 export function soutienBankById(bankId: string): SoutienVowelBank | undefined {
   const cached = BANK_CACHE.get(bankId)
@@ -2293,13 +2294,13 @@ export function soutienBankById(bankId: string): SoutienVowelBank | undefined {
   const vowel = SOUTIEN_VOWEL_BANKS.find((b) => b.id === bankId)
   if (vowel) {
     // Topic catalogue = thème voyelles (rétrocompat topic soutien-a accepté ailleurs).
-    const bank = withFixedSyllableItems({ ...vowel, topic: 'soutien-voyelles' })
+    const bank = { ...vowel, topic: 'soutien-voyelles' }
     BANK_CACHE.set(bankId, bank)
     return bank
   }
   const found = findSoutienByBankId(bankId)
   if (!found) return undefined
-  const bank = withFixedSyllableItems(
+  const bank = checkedBank(
     buildAutoSoutienBank(found.theme.id, found.letter, found.sound),
   )
   BANK_CACHE.set(bankId, bank)

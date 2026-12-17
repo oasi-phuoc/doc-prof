@@ -1,0 +1,2114 @@
+{
+  "math-theorie-nombres-francais:0": {
+    "title": "Lire les nombres en français",
+    "diagram": "francais",
+    "explanation": "Zéro s’écrit 0. De 1 à 16, j’apprends chaque nom. Ensuite, je peux assembler une dizaine et une unité.",
+    "question": "Quels mots entends-tu dans vingt-trois ?",
+    "solution": "Vingt et trois. Deux dizaines et trois unités donnent 23."
+  },
+  "math-theorie-nombres-francais:1": {
+    "diagram": "flow",
+    "value": "quatre centaines~400|sept unités~7|ensemble~407",
+    "explanation": "Je sépare les groupes que j’entends. Si aucun mot ne dit les dizaines dans « quatre cent sept », je laisse un zéro à leur place.",
+    "question": "Écris cinq cent huit.",
+    "solution": "508. Le zéro indique qu’il n’y a aucune dizaine isolée."
+  },
+  "math-theorie-nombres-numeration:0": {
+    "diagram": "place",
+    "value": "243",
+    "explanation": "Dix unités forment une dizaine. Dix dizaines forment une centaine. La place d’un chiffre indique donc la valeur qu’il représente.",
+    "question": "Que vaut le 4 dans 243 ?",
+    "solution": "Il représente quatre dizaines, soit 40 unités."
+  },
+  "math-theorie-nombres-numeration:1": {
+    "diagram": "place",
+    "value": "406",
+    "explanation": "Le zéro tient une place. Dans 406, je trouve quatre centaines, aucune dizaine et six unités. Si j’enlève ce zéro, je lis 46.",
+    "question": "Comment écrire 7 centaines et 2 unités ?",
+    "solution": "702. Il faut réserver la place des dizaines."
+  },
+  "math-theorie-nombres-pair:0": {
+    "diagram": "pairs",
+    "value": "8,9",
+    "explanation": "Je rapproche les objets deux par deux. Si chaque objet a un partenaire, le nombre est pair. Sinon, il en reste un seul.",
+    "question": "Peut-on former uniquement des paires avec 11 jetons ?",
+    "solution": "Non. 5 paires utilisent 10 jetons. Un jeton reste seul."
+  },
+  "math-theorie-nombres-pair:1": {
+    "diagram": "flow",
+    "value": "32 unités~30 + 2|par paires~15 + 1|total~16 paires",
+    "explanation": "Dans chaque dizaine je peux faire cinq paires. Il suffit donc de regarder les unités. Un nombre pair se termine par 0, 2, 4, 6 ou 8.",
+    "question": "Le nombre 107 est-il pair ?",
+    "solution": "Non. Les 100 premières unités forment des paires, mais il reste 7 unités."
+  },
+  "math-theorie-comparaison:0": {
+    "diagram": "compare",
+    "explanation": "Pour comparer, je peux faire correspondre les objets un par un. Le groupe qui a un objet de plus est le plus grand. La pointe du signe regarde le plus petit nombre.",
+    "question": "Complète 8 □ 12 avec le signe correct.",
+    "solution": "8 < 12. Je lis « huit est plus petit que douze ».",
+    "help": {
+      "diagram": "dots",
+      "value": "8,12",
+      "text": "Associe un point bleu à un point vert. De quel côté reste-t-il des points ?"
+    }
+  },
+  "math-theorie-nombres-ranger:0": {
+    "diagram": "line",
+    "value": "40,50,47",
+    "explanation": "Encadrer un nombre, c’est le placer entre deux bornes. Pour des dizaines consécutives, je repère les deux multiples de 10 qui l’entourent.",
+    "question": "Encadre 63 entre deux dizaines consécutives.",
+    "solution": "60 < 63 < 70. Les deux bornes sont espacées de 10.",
+    "help": {
+      "diagram": "line",
+      "value": "60,70,63",
+      "text": "Lis les deux bornes de la droite. Où se place 63 ?"
+    }
+  },
+  "math-theorie-nombres-suites:0": {
+    "diagram": "sequence",
+    "explanation": "Dans une suite régulière, le pas est le changement d’un terme au suivant. Je vérifie la même règle sur plusieurs passages avant de poursuivre.",
+    "question": "Continue la suite 31, 27, 23, … avec le même pas.",
+    "solution": "Je retire 4 à chaque fois. 23 − 4 = 19.",
+    "help": {
+      "diagram": "steps",
+      "value": "31|27|23|?",
+      "text": "Lis de gauche à droite. Le pas est négatif."
+    }
+  },
+  "math-theorie-nombres-droite:0": {
+    "diagram": "line",
+    "value": "10,50,20,30,5",
+    "explanation": "Deux graduations délimitent un intervalle. Pour connaître le pas, je divise l’écart des valeurs connues par le nombre d’intervalles qui les séparent.",
+    "question": "Entre 20 et 40, je compte 4 intervalles égaux. Quel est le pas ?",
+    "solution": "(40 − 20) ÷ 4 = 5. Les graduations sont 20, 25, 30, 35 et 40.",
+    "help": {
+      "diagram": "line",
+      "value": "20,40,20,40,5",
+      "text": "Pars de 20. Le grand saut se partage en quatre sauts égaux."
+    }
+  },
+  "math-theorie-addition:0": {
+    "diagram": "dots",
+    "value": "2,1",
+    "explanation": "Additionner, c’est réunir deux quantités. Le signe + indique que je les réunis. Le signe = indique que les deux côtés ont la même valeur.",
+    "question": "J’ai deux billes. On m’en donne encore deux. Combien en ai-je ?",
+    "solution": "2 + 2 = 4 billes."
+  },
+  "math-theorie-addition:1": {
+    "title": "Additionner en comptant",
+    "diagram": "dots",
+    "value": "4,5",
+    "explanation": "Je garde le plus grand nombre en tête. Pour ajouter 4 à 5, je compte quatre pas après 5. J’arrive à 6, puis 7, puis 8, puis 9.",
+    "question": "Pourquoi 5 + 4 et 4 + 5 donnent-ils le même résultat ?",
+    "solution": "Les deux groupes contiennent toujours les mêmes objets. Seul leur ordre change."
+  },
+  "math-theorie-addition-dizaine-suivante:0": {
+    "diagram": "flow",
+    "value": "départ~48|ajouter 2~50|ajouter 25~75",
+    "explanation": "Je coupe 27 en deux morceaux. Il faut seulement 2 pour arriver de 48 à 50. Il reste donc 25 à ajouter. Le total ajouté est bien 27.",
+    "question": "Calcule 58 + 17 en passant par 60.",
+    "solution": "Je décompose 17 en 2 et 15. 58 + 2 = 60 puis 60 + 15 = 75."
+  },
+  "math-theorie-addition-trou:0": {
+    "diagram": "dots",
+    "value": "2,3",
+    "explanation": "Dans 2 + □ = 5, je connais le total et une partie. Je cherche ce qui manque pour compléter le groupe de cinq.",
+    "question": "Que vaut le trou dans 3 + □ = 5 ?",
+    "solution": "Il manque 2. Je vérifie avec 3 + 2 = 5."
+  },
+  "math-theorie-addition-trou:1": {
+    "diagram": "flow",
+    "value": "total~5|partie connue~5 − 2|reste~3",
+    "explanation": "La soustraction défait une addition. Quand le total est connu, je retire la partie connue pour retrouver l’autre.",
+    "question": "Complète □ + 6 = 14.",
+    "solution": "14 − 6 = 8. Je replace 8 dans le trou et je vérifie que 8 + 6 = 14."
+  },
+  "math-theorie-addition-colonne:0": {
+    "diagram": "column",
+    "value": "27,+15,42,1",
+    "explanation": "Je place les chiffres de même valeur dans la même colonne. La somme de 7 et 5 donne 12 unités. Je peux échanger 10 de ces unités contre 1 dizaine.",
+    "question": "Pourquoi écrit-on 2 dans la colonne des unités ?",
+    "solution": "Dans 12 unités, il y a 1 dizaine à reporter et 2 unités à garder."
+  },
+  "math-theorie-addition-colonne:1": {
+    "diagram": "flow",
+    "value": "unités~7 + 5 = 12|dizaines~2 + 1 + 1 = 4|total~42",
+    "explanation": "Une retenue de 1 dans la colonne des dizaines vaut 10 unités. Pour vérifier le résultat, je peux ajouter séparément les dizaines et les unités.",
+    "question": "Pose 38 + 24.",
+    "solution": "8 + 4 = 12. Je garde 2 unités. Avec la retenue, 3 + 2 + 1 = 6 dizaines. Total 62."
+  },
+  "math-theorie-soustraction:0": {
+    "diagram": "remove",
+    "value": "5,2",
+    "explanation": "Soustraire peut signifier enlever une quantité ou chercher un écart. Ici, je pars de cinq objets. Après avoir enlevé deux objets, je compte ceux qui restent.",
+    "question": "Tu as 9 billes et tu en donnes 4. Combien en reste-t-il ?",
+    "solution": "9 − 4 = 5. Pour vérifier, 5 + 4 = 9.",
+    "help": {
+      "diagram": "remove",
+      "value": "9,4",
+      "text": "Compte uniquement les billes qui ne sont pas barrées."
+    }
+  },
+  "math-theorie-soustraction-decomposition:0": {
+    "diagram": "flow",
+    "value": "dizaines~50 − 20 = 30|unités~4 − 3 = 1|recomposer~30 + 1 = 31",
+    "explanation": "Dans 54 − 23, je peux enlever 20 puis 3. Je peux aussi retirer séparément les dizaines et les unités, car 4 est plus grand que 3.",
+    "question": "Décompose 76 − 42.",
+    "solution": "70 − 40 = 30 et 6 − 2 = 4. La différence vaut 34.",
+    "help": {
+      "diagram": "steps",
+      "value": "70 − 40|6 − 2|réunir",
+      "text": "Commence par les dizaines, puis traite les unités."
+    }
+  },
+  "math-theorie-soustraction-trous:0": {
+    "diagram": "remove",
+    "value": "8,3",
+    "explanation": "Le nombre inconnu peut être la quantité de départ, la quantité retirée ou le reste. Avant de calculer, je nomme ce que représente le trou.",
+    "question": "Quel nombre complète □ − 4 = 9 ?",
+    "solution": "Je retrouve le départ en réunissant le reste et ce qui a été enlevé. 9 + 4 = 13.",
+    "help": {
+      "diagram": "steps",
+      "value": "?|retirer 4|9",
+      "text": "Remonte le chemin. Quelle opération annule la soustraction ?"
+    }
+  },
+  "math-theorie-soustraction-colonnes:0": {
+    "diagram": "flow",
+    "value": "42~4 D + 2 U|échanger~3 D + 12 U|retirer 17~2 D + 5 U",
+    "explanation": "Pour 42 − 17, je ne peux pas retirer 7 unités de 2 unités. J’échange 1 dizaine contre 10 unités. Le nombre de départ garde la même valeur.",
+    "question": "Pourquoi 3 dizaines et 12 unités valent-elles encore 42 ?",
+    "solution": "30 + 12 = 42. Après le retrait de 17, il reste 25.",
+    "help": {
+      "diagram": "steps",
+      "value": "40 + 2|30 + 10 + 2|30 + 12",
+      "text": "Une dizaine s’échange contre dix unités."
+    }
+  },
+  "math-theorie-estimation-dizaine:0": {
+    "diagram": "line",
+    "value": "40,50,47",
+    "explanation": "Arrondir, c’est choisir le multiple le plus proche. 47 est à 7 unités de 40 et à 3 unités de 50. Au milieu, pour les nombres positifs, je choisis la dizaine supérieure.",
+    "question": "Arrondis 65 à la dizaine la plus proche.",
+    "solution": "65 est exactement au milieu. Avec cette règle, 65 s’arrondit à 70.",
+    "help": {
+      "diagram": "line",
+      "value": "60,70,65",
+      "text": "À mi-chemin entre deux dizaines, choisis ici la dizaine supérieure."
+    }
+  },
+  "math-theorie-estimation-calculs:0": {
+    "diagram": "flow",
+    "value": "calcul~48 + 33|arrondir~50 + 30|estimation~80",
+    "explanation": "J’estime un résultat pour contrôler son ordre de grandeur. Le signe ≈ se lit « est environ égal à ». Le résultat exact peut être légèrement différent.",
+    "question": "Peut-on accepter 790 pour 48 + 33 ?",
+    "solution": "Non. Le total attendu est proche de 80. Le calcul exact donne 81.",
+    "help": {
+      "diagram": "steps",
+      "value": "48 ≈ 50|33 ≈ 30|50 + 30",
+      "text": "Compare seulement les ordres de grandeur."
+    }
+  },
+  "math-theorie-multiplication-groupes:0": {
+    "diagram": "groups",
+    "value": "2,3",
+    "explanation": "Une multiplication compte des groupes égaux. Dans 2 × 3, je réunis deux groupes de trois. Je peux aussi lire trois colonnes de deux.",
+    "question": "Combien de points vois-tu dans 4 rangées de 3 ?",
+    "solution": "4 × 3 = 12. On peut aussi compter 3 + 3 + 3 + 3.",
+    "help": {
+      "diagram": "rows",
+      "value": "3,4",
+      "text": "Repère le nombre de points sur une ligne, puis le nombre de lignes."
+    }
+  },
+  "math-theorie-multiplication-groupes:1": {
+    "diagram": "products",
+    "explanation": "Je choisis la ligne de 7 et la colonne de 8. La case où elles se croisent donne 56. En échangeant la ligne et la colonne, je trouve le même produit.",
+    "question": "Comment retrouver 7 × 8 si tu connais 7 × 7 ?",
+    "solution": "J’ajoute encore un groupe de 7. 49 + 7 = 56."
+  },
+  "math-theorie-multiplication-trous:0": {
+    "diagram": "groups",
+    "value": "3,4",
+    "explanation": "Dans 3 × □ = 12, je partage les douze points en trois rangées égales. Le nombre de points dans une rangée est le facteur cherché.",
+    "question": "Complète 6 × □ = 42.",
+    "solution": "42 ÷ 6 = 7. Je contrôle avec 6 × 7 = 42.",
+    "help": {
+      "diagram": "rows",
+      "value": "7,6",
+      "text": "Les 42 points sont partagés en 6 rangées de même taille."
+    }
+  },
+  "math-theorie-multiplication-colonnes:0": {
+    "diagram": "column",
+    "value": "27,×4,108,2",
+    "explanation": "Dans 27 × 4, je multiplie aussi les dizaines. Les 28 unités de 7 × 4 donnent 8 unités et 2 dizaines à reporter.",
+    "question": "Pourquoi la retenue vaut-elle 2 dizaines ?",
+    "solution": "28 = 20 + 8. Avec les 8 dizaines de 20 × 4, on obtient 10 dizaines et 8 unités.",
+    "help": {
+      "diagram": "steps",
+      "value": "7 × 4|28 unités|20 + 8",
+      "text": "Combien de dizaines complètes peux-tu former avec 28 unités ?"
+    }
+  },
+  "math-theorie-multiplication-deux-chiffres:0": {
+    "diagram": "flow",
+    "value": "14 = 10 + 4~23 × 4 = 92|dizaines~23 × 10 = 230|addition~92 + 230 = 322",
+    "explanation": "Le 1 de 14 représente une dizaine. Le deuxième produit commence donc dans la colonne des dizaines. Ce décalage revient à multiplier par 10.",
+    "question": "Décompose 32 × 12 en deux produits.",
+    "solution": "32 × 10 + 32 × 2 = 320 + 64 = 384.",
+    "help": {
+      "diagram": "steps",
+      "value": "12 = 10 + 2|32 × 10|32 × 2",
+      "text": "Additionne les deux produits partiels."
+    }
+  },
+  "math-theorie-division-partager:0": {
+    "diagram": "groups",
+    "value": "2,3",
+    "explanation": "Une division répond à deux questions. Avec 6 objets pour 2 personnes, chacune reçoit 3 objets. Avec des paquets de 2, je peux former 3 paquets.",
+    "question": "Répartis 20 cartes entre 4 personnes.",
+    "solution": "20 ÷ 4 = 5 cartes par personne. Chacune reçoit la même quantité.",
+    "help": {
+      "diagram": "rows",
+      "value": "5,4",
+      "text": "Chaque rangée représente les cartes d’une personne."
+    }
+  },
+  "math-theorie-division-partager:1": {
+    "diagram": "groups",
+    "value": "4,3,2",
+    "explanation": "Quand le partage en nombres entiers n’est pas exact, il reste des objets. Le reste doit être plus petit que le diviseur, sinon je peux encore partager.",
+    "question": "Répartis 23 jetons entre 5 joueurs.",
+    "solution": "Chaque joueur reçoit 4 jetons et il reste 3 jetons. 5 × 4 + 3 = 23.",
+    "help": {
+      "diagram": "rows",
+      "value": "4,5,3",
+      "text": "Les joueurs reçoivent les rangées complètes. Que reste-t-il ?"
+    }
+  },
+  "math-theorie-division-trous:0": {
+    "diagram": "groups",
+    "value": "4,3",
+    "explanation": "Dans 12 ÷ □ = 3, je cherche combien de groupes égaux donnent trois objets chacun. Je connais déjà le total et la taille du groupe.",
+    "question": "Complète 28 ÷ □ = 7.",
+    "solution": "28 ÷ 7 = 4 groupes. Je vérifie que 28 ÷ 4 = 7.",
+    "help": {
+      "diagram": "rows",
+      "value": "7,4",
+      "text": "Il y a 7 objets par ligne. Compte les lignes."
+    }
+  },
+  "math-theorie-division-trous:1": {
+    "diagram": "groups",
+    "value": "2,3",
+    "explanation": "Dans □ ÷ 2 = 3, je cherche la quantité avant le partage. Je rassemble les deux groupes de trois objets.",
+    "question": "Complète □ ÷ 5 = 6.",
+    "solution": "Il faut 5 × 6 = 30 objets au départ. 30 ÷ 5 = 6.",
+    "help": {
+      "diagram": "rows",
+      "value": "6,5",
+      "text": "Pour retrouver le total, compte toutes les rangées."
+    }
+  },
+  "math-theorie-division-colonnes:0": {
+    "diagram": "division",
+    "value": "85",
+    "explanation": "Dans 85 ÷ 4, je partage les huit dizaines, puis les cinq unités. Chaque groupe reçoit deux dizaines et une unité. Une unité reste à part.",
+    "question": "Quel est le quotient entier de 67 ÷ 3 et quel est le reste ?",
+    "solution": "3 × 22 = 66. Il reste 1. Comme 1 < 3, le partage est terminé.",
+    "help": {
+      "diagram": "steps",
+      "value": "3 × 20|3 × 22|3 × 23",
+      "text": "Cherche le plus grand multiple de 3 qui ne dépasse pas 67."
+    }
+  },
+  "math-theorie-division-colonnes:1": {
+    "diagram": "division",
+    "value": "816",
+    "explanation": "Dans 816 ÷ 4, il reste une seule dizaine à partager entre quatre groupes. Chaque groupe reçoit zéro dizaine. J’écris ce zéro avant de partager les 16 unités.",
+    "question": "Pourquoi le quotient ne peut-il pas être 24 ?",
+    "solution": "24 × 4 = 96. Il manquerait les centaines. En revanche 204 × 4 = 816.",
+    "help": {
+      "diagram": "steps",
+      "value": "24 × 4|204 × 4|816",
+      "text": "Compare les deux produits au nombre que l’on partage."
+    }
+  },
+  "math-theorie-multiples-diviseurs:0": {
+    "diagram": "lists",
+    "value": "4,6",
+    "explanation": "Un multiple commun apparaît dans les deux tables. Un diviseur commun partage les deux nombres sans reste. Je choisis le plus petit multiple commun positif ou le plus grand diviseur commun selon le problème.",
+    "question": "Deux sonneries retentissent ensemble. La première sonne toutes les 4 minutes et la seconde toutes les 6 minutes. Quand sonneront-elles à nouveau ensemble ?",
+    "solution": "Après 12 minutes. 12 est le premier multiple positif commun aux deux listes.",
+    "help": {
+      "diagram": "cycles",
+      "text": "Cherche le premier instant commun après le départ."
+    }
+  },
+  "math-theorie-multiples-diviseurs:1": {
+    "diagram": "factors",
+    "explanation": "Je cherche les paires de facteurs qui donnent 12. Dès que les mêmes paires reviennent dans l’autre sens, je peux arrêter.",
+    "question": "Le nombre 5 est-il un diviseur de 12 ?",
+    "solution": "Non. 12 = 5 × 2 + 2. Le reste vaut 2.",
+    "help": {
+      "diagram": "rows",
+      "value": "5,2,2",
+      "text": "Pour être un diviseur, 5 doit permettre de tout partager."
+    }
+  },
+  "math-theorie-fractions-lecture:0": {
+    "diagram": "bars",
+    "value": "3/4",
+    "explanation": "La fraction décrit une partie d’un tout. Le dénominateur indique le nombre de parts égales du tout. Le numérateur compte les parts choisies.",
+    "question": "Sur 8 parts égales, j’en prends 3. Quelle fraction reste-t-il ?",
+    "solution": "Il reste 5 parts sur 8, donc 5/8 du tout.",
+    "help": {
+      "diagram": "bars",
+      "value": "3/8",
+      "text": "Les parts colorées sont prises. Compte les parts blanches."
+    }
+  },
+  "math-theorie-fractions-equivalence:0": {
+    "diagram": "bars",
+    "value": "1/2,2/4,3/6",
+    "explanation": "Je découpe chaque part en morceaux plus petits sans changer la quantité coloriée. Pour garder la valeur, je multiplie ou divise les deux nombres par un même nombre non nul.",
+    "question": "Complète 3/5 = □/20.",
+    "solution": "Le dénominateur est multiplié par 4. Je multiplie aussi 3 par 4. La réponse est 12/20.",
+    "help": {
+      "diagram": "bars",
+      "value": "3/5,12/20",
+      "text": "Chaque cinquième est partagé en quatre."
+    }
+  },
+  "math-theorie-fractions-decimale:0": {
+    "diagram": "bars",
+    "value": "3/4,75/100",
+    "explanation": "Le trait de fraction signifie aussi « divisé par ». Pour exprimer des quarts en centièmes, je divise chacun des quatre quarts en 25 morceaux.",
+    "question": "Quelle écriture décimale correspond à 7/20 ?",
+    "solution": "7/20 = 35/100 = 0,35. Chaque vingtième vaut cinq centièmes.",
+    "help": {
+      "diagram": "steps",
+      "value": "20 × 5|7 × 5|? centièmes",
+      "text": "Cherche le nombre de centièmes équivalent."
+    }
+  },
+  "math-theorie-fractions-comparaison:0": {
+    "diagram": "bars",
+    "value": "3/6,4/6",
+    "explanation": "Je compare des parts du même tout. Un demi occupe trois sixièmes. Deux tiers occupent quatre sixièmes. Le second dessin dépasse le premier d’un sixième.",
+    "question": "Lequel est le plus grand, 3/4 ou 5/8 ?",
+    "solution": "3/4 = 6/8. Comme 6 > 5, la première fraction est plus grande.",
+    "help": {
+      "diagram": "bars",
+      "value": "3/4,5/8",
+      "text": "Compare les deux longueurs colorées."
+    }
+  },
+  "math-theorie-fractions-sommes-differences:0": {
+    "diagram": "bars",
+    "value": "3/6,2/6,5/6",
+    "explanation": "On peut compter ensemble des morceaux de même taille. Je découpe chaque moitié en trois et chaque tiers en deux. Les morceaux sont maintenant tous des sixièmes.",
+    "question": "Calcule 3/4 − 1/2.",
+    "solution": "1/2 = 2/4. Il reste 3/4 − 2/4 = 1/4.",
+    "help": {
+      "diagram": "bars",
+      "value": "3/4,2/4",
+      "text": "Retire la longueur verte de la longueur bleue."
+    }
+  },
+  "math-theorie-fractions-produits:0": {
+    "diagram": "product",
+    "explanation": "Pour prendre la moitié de trois quarts, je partage les quatre colonnes en deux rangées. Le rectangle contient huit cases égales. Trois cases appartiennent à la moitié choisie.",
+    "question": "Que vaut le tiers de 2/5 ?",
+    "solution": "1/3 × 2/5 = 2/15. Le tout est partagé en quinze parts égales.",
+    "help": {
+      "diagram": "third",
+      "text": "Prends les deux premières colonnes, puis une seule ligne de ces colonnes."
+    }
+  },
+  "math-theorie-fractions-divisions:0": {
+    "diagram": "bars",
+    "value": "1/2,2/4",
+    "explanation": "Diviser par un quart revient à compter combien de quarts tiennent dans la quantité de départ. La moitié contient deux quarts. Le diviseur doit être non nul.",
+    "question": "Combien de huitièmes contient 3/4 ?",
+    "solution": "3/4 = 6/8. Donc 3/4 ÷ 1/8 = 6.",
+    "help": {
+      "diagram": "bars",
+      "value": "3/4,6/8",
+      "text": "Le tout a la même longueur sur les deux bandes."
+    }
+  },
+  "math-theorie-fractions-priorites:0": {
+    "diagram": "bars",
+    "value": "1/2,1/4,3/4",
+    "explanation": "Dans une somme avec un produit, je calcule le produit d’abord. Ici, le tiers de trois quarts est un quart. Je peux alors l’ajouter à la moitié.",
+    "question": "Calcule (1/2 + 1/4) × 2.",
+    "solution": "Les parenthèses passent avant le produit. 3/4 × 2 = 6/4 = 3/2.",
+    "help": {
+      "diagram": "bars",
+      "value": "1/2,1/4",
+      "text": "Réunis les deux parties avant de doubler le résultat."
+    }
+  },
+  "math-theorie-decimaux-droite:0": {
+    "diagram": "line",
+    "value": "2,3,2.4,2.4,0.1",
+    "explanation": "Entre deux entiers voisins, dix intervalles égaux représentent dix dixièmes. Le quatrième trait après 2 correspond à 2 unités et 4 dixièmes.",
+    "question": "Quel nombre est trois dixièmes avant 3 ?",
+    "solution": "3 − 0,3 = 2,7. On peut aussi compter sept dixièmes après 2.",
+    "help": {
+      "diagram": "line",
+      "value": "2,3,3,2.7,0.1",
+      "text": "Recule d’une graduation par dixième."
+    }
+  },
+  "math-theorie-decimaux-comparaison:0": {
+    "diagram": "decimal",
+    "value": "3.80,3.75",
+    "explanation": "À droite de la virgule, un chiffre prend dix fois moins de valeur à chaque rang. Écrire un zéro à la fin de la partie décimale ne change pas la valeur.",
+    "question": "Compare 5,09 et 5,1.",
+    "solution": "5,1 = 5,10. Dix centièmes dépassent neuf centièmes, donc 5,09 < 5,1.",
+    "help": {
+      "diagram": "decimal",
+      "value": "5.09,5.10",
+      "text": "Compare d’abord les unités, puis les dixièmes."
+    }
+  },
+  "math-theorie-decimaux-addition:0": {
+    "diagram": "column",
+    "value": "1.20,+0.35,1.55",
+    "explanation": "Je peux additionner des dixièmes avec des dixièmes et des centièmes avec des centièmes. J’aligne les virgules pour que les rangs correspondent.",
+    "question": "Calcule 3,8 + 0,46.",
+    "solution": "J’écris 3,80 + 0,46. Le résultat vaut 4,26.",
+    "help": {
+      "diagram": "column",
+      "value": "3.80,+0.46,4.26",
+      "text": "Place un zéro à droite du 8 pour aligner les centièmes."
+    }
+  },
+  "math-theorie-decimaux-soustraction:0": {
+    "diagram": "column",
+    "value": "4.80,−1.25,3.55",
+    "explanation": "Pour enlever cinq centièmes à 4,80, j’échange un dixième contre dix centièmes. La valeur de départ reste la même.",
+    "question": "Combien reste-t-il après avoir payé 2,35 CHF avec 5 CHF ?",
+    "solution": "5,00 − 2,35 = 2,65 CHF. La somme 2,65 + 2,35 redonne 5.",
+    "help": {
+      "diagram": "column",
+      "value": "5.00,−2.35,2.65",
+      "text": "Écris les deux montants avec leurs centimes."
+    }
+  },
+  "math-theorie-decimaux-multiplication:0": {
+    "diagram": "flow",
+    "value": "sans virgules~24 × 15|produit~360|deux rangs~3,60",
+    "explanation": "Multiplier deux dixièmes donne un centième. Dans 2,4 × 1,5, j’ai multiplié chacun des facteurs par 10 pour enlever la virgule. Je dois donc diviser le produit par 100.",
+    "question": "Calcule 0,6 × 0,4.",
+    "solution": "6 × 4 = 24. Je lis 24 centièmes, soit 0,24.",
+    "help": {
+      "diagram": "hundred",
+      "value": "24",
+      "text": "Sur une grille de dix par dix, prends six colonnes sur quatre lignes."
+    }
+  },
+  "math-theorie-decimaux-division:0": {
+    "diagram": "division",
+    "value": "7.5",
+    "explanation": "Après avoir partagé 6 unités en trois, il reste 1 unité et 5 dixièmes. Je transforme l’unité en 10 dixièmes. J’ai donc encore 15 dixièmes à partager.",
+    "question": "Partage 6,4 L entre quatre récipients.",
+    "solution": "64 dixièmes divisés par 4 donnent 16 dixièmes, soit 1,6 L chacun.",
+    "help": {
+      "diagram": "steps",
+      "value": "6 L et 4 dL|64 dL|64 ÷ 4",
+      "text": "Exprime le contenu en décilitres avant de le répartir."
+    }
+  },
+  "math-theorie-decimaux-division:1": {
+    "diagram": "flow",
+    "value": "division~7,5 ÷ 0,3|les deux × 10~75 ÷ 3|quotient~25",
+    "explanation": "Je change d’unité des deux côtés. Chercher combien de fois 0,3 L tient dans 7,5 L revient à compter des portions de 3 dL dans 75 dL.",
+    "question": "Calcule 4,8 ÷ 0,06.",
+    "solution": "En multipliant les deux nombres par 100, je trouve 480 ÷ 6 = 80.",
+    "help": {
+      "diagram": "steps",
+      "value": "4,8 × 100|0,06 × 100|480 ÷ 6",
+      "text": "Multiplie les deux nombres par 100 pour avoir un diviseur entier."
+    }
+  },
+  "math-theorie-decimaux-calcul-en-ligne:0": {
+    "diagram": "flow",
+    "value": "départ~2,4|multiplier par 3~7,2|diviser par 3~2,4",
+    "explanation": "Une multiplication et une division par le même nombre non nul se défont. Je peux ainsi contrôler un résultat sans refaire le même calcul.",
+    "question": "Quel calcul vérifie 5,6 ÷ 8 = 0,7 ?",
+    "solution": "0,7 × 8 = 5,6. Je retrouve bien le nombre de départ."
+  },
+  "math-theorie-proportionnalite-proportion:0": {
+    "diagram": "prices",
+    "explanation": "Quand chaque jus coûte le même prix, doubler la quantité double le prix. Pour passer d’une ligne du tableau à l’autre, je multiplie toujours par le même nombre. C’est le coefficient de proportionnalité.",
+    "question": "Combien coûtent 7 jus si 2 jus coûtent 6 CHF ?",
+    "solution": "Un jus coûte 6 ÷ 2 = 3 CHF. Les 7 jus coûtent 7 × 3 = 21 CHF.",
+    "help": {
+      "diagram": "steps",
+      "value": "2 jus|1 jus|7 jus",
+      "text": "Combien coûte un seul jus ? Multiplie ce prix par 7."
+    }
+  },
+  "math-theorie-proportionnalite-quantite:0": {
+    "diagram": "hundred",
+    "explanation": "Pourcentage signifie « pour cent ». La grille contient 100 cases égales. Chaque case représente un centième du total. Un quart de la grille contient 25 cases.",
+    "question": "Si 37 cases sont coloriées, quel pourcentage reste blanc ?",
+    "solution": "Il reste 100 − 37 = 63 cases blanches, soit 63 % du total.",
+    "help": {
+      "diagram": "hundred",
+      "value": "37",
+      "text": "Chaque case blanche représente 1 %."
+    }
+  },
+  "math-theorie-proportionnalite-quantite:1": {
+    "diagram": "bars",
+    "value": "1/4",
+    "explanation": "Le total de départ représente 100 %. Pour prendre 25 % de 80 CHF, je partage le montant en quatre parts égales. Chaque part représente un quart du prix.",
+    "question": "Combien représentent 15 % de 60 CHF ?",
+    "solution": "10 % valent 6 CHF. Pour 5 %, je prends la moitié, soit 3 CHF. Le total est de 9 CHF.",
+    "help": {
+      "diagram": "steps",
+      "value": "10 %|5 %|15 %",
+      "text": "Calcule un dixième du prix puis la moitié de ce dixième. Additionne les deux parts."
+    }
+  },
+  "math-theorie-proportionnalite-variation:0": {
+    "diagram": "priceshift",
+    "explanation": "Une variation se calcule sur la valeur de départ. Pour une baisse de 25 %, il reste 75 % du prix. Pour une hausse de 25 %, le prix atteint 125 % du départ.",
+    "question": "Une remise de 20 % s’applique à 50 CHF. Quel montant paies-tu ?",
+    "solution": "La remise est de 10 CHF. Le prix payé est de 50 − 10 = 40 CHF.",
+    "help": {
+      "diagram": "bars",
+      "value": "1/5",
+      "text": "Une part représente la remise. Les quatre autres représentent le prix à payer."
+    }
+  },
+  "math-theorie-relatifs-lire:0": {
+    "diagram": "line",
+    "value": "-4,4,-3,3",
+    "explanation": "Zéro est le point de référence. Plus un nombre est à droite, plus il est grand. Deux nombres opposés se trouvent à la même distance de zéro, de part et d’autre.",
+    "question": "Quelle température est la plus basse, −7 °C ou −2 °C ?",
+    "solution": "−7 °C est plus bas. Sur la droite, −7 se place à gauche de −2.",
+    "help": {
+      "diagram": "line",
+      "value": "-8,0,-7,-2",
+      "text": "Le plus petit des deux nombres est le plus à gauche."
+    }
+  },
+  "math-theorie-relatifs-addition:0": {
+    "diagram": "line",
+    "value": "-4,5,-2,3",
+    "explanation": "Dans (−2) + (+5), le premier nombre fixe le départ. Ajouter un nombre positif déplace vers la droite. Ajouter un nombre négatif déplace vers la gauche.",
+    "question": "On part de +2 et on ajoute −6. Où arrive-t-on ?",
+    "solution": "Je recule de 6 unités. 2 − 6 = −4.",
+    "help": {
+      "diagram": "line",
+      "value": "-5,3,2,-4",
+      "text": "Pour ajouter un nombre négatif, déplace-toi vers la gauche."
+    }
+  },
+  "math-theorie-relatifs-soustraction:0": {
+    "diagram": "line",
+    "value": "-1,6,3,5",
+    "explanation": "Soustraire un nombre revient à ajouter son opposé. Pour soustraire −2 à 3, j’annule un déplacement de deux pas vers la gauche. Je vais donc deux pas vers la droite.",
+    "question": "Calcule (−4) − (−3).",
+    "solution": "L’opposé de −3 est +3. Je calcule (−4) + (+3) = −1.",
+    "help": {
+      "diagram": "line",
+      "value": "-5,3,-4,-1",
+      "text": "Soustraire −3 revient à ajouter 3."
+    }
+  },
+  "math-theorie-relatifs-produits-quotients:0": {
+    "diagram": "signs",
+    "explanation": "Je sépare le signe du calcul et le signe des nombres. Dans un produit de facteurs non nuls, deux signes négatifs donnent un signe positif. Un nombre impair de facteurs négatifs donne un produit négatif.",
+    "question": "Quel est le signe de (−2) × (−3) × (−4) ?",
+    "solution": "Trois facteurs sont négatifs. Le produit est négatif et vaut −24.",
+    "help": {
+      "diagram": "steps",
+      "value": "− × −|positif|+ × −",
+      "text": "Détermine le signe des deux premiers facteurs, puis celui du produit final."
+    }
+  },
+  "math-theorie-nombres-croises-lire:0": {
+    "diagram": "cross",
+    "explanation": "Une case commune appartient à deux nombres. Par exemple, le premier chiffre de 12 peut aussi être le premier chiffre de 13. Une seule écriture doit convenir aux deux indices.",
+    "question": "La ligne vaut 24 et la colonne vaut 47. Quel chiffre commun peut former leur croisement ?",
+    "solution": "Le 4 termine la ligne et commence la colonne. Le même chiffre satisfait les deux indices.",
+    "help": {
+      "diagram": "cross",
+      "value": "24,47",
+      "text": "La dernière case de la ligne est la première de la colonne."
+    }
+  },
+  "math-theorie-puissances-carres-racines:0": {
+    "diagram": "square",
+    "value": "3",
+    "explanation": "Une puissance décrit une multiplication répétée. La base dit quel nombre est répété. L’exposant compte le nombre de facteurs. Un carré de côté 3 rend visible le produit 3 × 3.",
+    "question": "Quelle différence entre 4² et 2 × 4 ?",
+    "solution": "4² = 4 × 4 = 16. En revanche 2 × 4 = 8. L’exposant compte les facteurs.",
+    "help": {
+      "diagram": "arrays",
+      "value": "4",
+      "text": "Compte les carreaux. Une figure est carrée, l’autre est un rectangle de deux lignes."
+    }
+  },
+  "math-theorie-puissances-carres-racines:1": {
+    "diagram": "flow",
+    "value": "base négative~(−3)²|produit~(−3) × (−3)|résultat~9",
+    "explanation": "Les parenthèses précisent si le signe fait partie de la base. Un exposant négatif indique un inverse. Pour toute base non nulle, la puissance d’exposant zéro vaut 1.",
+    "question": "Calcule −5² et (−5)².",
+    "solution": "Dans −5², le carré passe avant le signe. On obtient −25. Avec (−5)², les deux facteurs sont négatifs et le produit vaut 25.",
+    "help": {
+      "diagram": "steps",
+      "value": "−(5 × 5)|(−5) × (−5)",
+      "text": "Entoure la base dans chaque expression avant de calculer."
+    }
+  },
+  "math-theorie-puissances-comparaison:0": {
+    "diagram": "arrays",
+    "explanation": "Comparer des exposants seuls ne suffit pas quand les bases changent. Je cherche des valeurs que je peux comparer sur la même échelle.",
+    "question": "Lequel est le plus grand, 3³ ou 5² ?",
+    "solution": "3³ = 27 et 5² = 25. Le premier dépasse le second de 2.",
+    "help": {
+      "diagram": "steps",
+      "value": "3 × 3 × 3|5 × 5",
+      "text": "Compare les produits obtenus."
+    }
+  },
+  "math-theorie-puissances-calculs:0": {
+    "diagram": "flow",
+    "value": "parenthèses~4 − 2 = 2|carré~2² = 4|fin~1 + 3 × 4 = 13",
+    "explanation": "Dans 1 + 3 × (4 − 2)², les parenthèses forment un seul nombre. Le carré porte sur ce résultat. Le 3 qui multiplie reste en dehors du carré.",
+    "question": "Calcule 2 × (5 − 2)².",
+    "solution": "5 − 2 = 3, puis 3² = 9. Le double de 9 est 18.",
+    "help": {
+      "diagram": "steps",
+      "value": "5 − 2|au carré|fois 2",
+      "text": "Suis les étapes dans cet ordre."
+    }
+  },
+  "math-theorie-puissances-simplifier:0": {
+    "diagram": "factorsX",
+    "explanation": "Dans un produit de puissances de même base, je rassemble tous les facteurs. Dans un quotient, je simplifie les facteurs communs quand la base est non nulle.",
+    "question": "Peut-on simplifier x² + x³ en x⁵ ?",
+    "solution": "Non. Pour x = 2, on obtient 4 + 8 = 12 alors que 2⁵ = 32. La règle d’addition des exposants concerne un produit.",
+    "help": {
+      "diagram": "steps",
+      "value": "x = 2|4 + 8|2 × 2 × 2 × 2 × 2",
+      "text": "Une seule valeur qui ne convient pas suffit à écarter la règle proposée."
+    }
+  },
+  "math-theorie-racines-carrees:0": {
+    "diagram": "square",
+    "value": "3",
+    "explanation": "La racine carrée donne le côté d’un carré dont on connaît l’aire. Pour un nombre positif, le symbole √ désigne le résultat positif. Il n’existe pas de carré réel négatif.",
+    "question": "Pourquoi √36 vaut-il 6 alors que (−6)² vaut aussi 36 ?",
+    "solution": "La racine carrée est le nombre positif ou nul dont le carré est 36. L’équation x² = 36 a, elle, deux solutions.",
+    "help": {
+      "diagram": "square",
+      "value": "6",
+      "text": "Le côté du carré est une longueur. Sa mesure est positive."
+    }
+  },
+  "math-theorie-racines-carrees:1": {
+    "diagram": "blocks",
+    "value": "3,3,3",
+    "explanation": "La racine cubique retrouve la longueur d’une arête à partir du volume d’un cube. En calcul, trois facteurs négatifs donnent un résultat négatif.",
+    "question": "Quel nombre donne −125 au cube ?",
+    "solution": "(−5) × (−5) × (−5) = −125. La racine cubique de −125 est −5.",
+    "help": {
+      "diagram": "steps",
+      "value": "5 × 5 × 5|(−5) × (−5) × (−5)",
+      "text": "Compare les signes de ces deux produits."
+    }
+  },
+  "math-theorie-racines-encadrer:0": {
+    "diagram": "flow",
+    "value": "carré inférieur~4² = 16|nombre étudié~16 < 20 < 25|carré supérieur~5² = 25",
+    "explanation": "Pour situer √20 sans calculatrice, je cherche les deux carrés parfaits les plus proches de 20. Comme les côtés sont positifs, le plus grand carré a le plus grand côté.",
+    "question": "Entre quels entiers consécutifs se trouve √45 ?",
+    "solution": "36 < 45 < 49, donc 6 < √45 < 7.",
+    "help": {
+      "diagram": "steps",
+      "value": "6²|45|7²",
+      "text": "Place 45 entre les deux carrés parfaits."
+    }
+  },
+  "math-theorie-racines-calculs:0": {
+    "diagram": "flow",
+    "value": "sous la racine~10 − 1 = 9|racine~√9 = 3|calcul~2 + 3 × 3 = 11",
+    "explanation": "Je commence par tout ce qui se trouve sous la racine. Je calcule ensuite la racine. Le reste de l’expression garde ses propres priorités.",
+    "question": "Calcule 15 − 2 × √16.",
+    "solution": "√16 = 4. Puis 2 × 4 = 8. Il reste 15 − 8 = 7.",
+    "help": {
+      "diagram": "steps",
+      "value": "√16|2 × 4|15 − 8",
+      "text": "La racine est calculée avant la multiplication."
+    }
+  },
+  "math-theorie-racines-simplifier:0": {
+    "diagram": "flow",
+    "value": "décomposer~√(4 × 3)|séparer~√4 × √3|simplifier~2√3",
+    "explanation": "Pour sortir un facteur d’une racine, je cherche un carré parfait dans le produit. Une fois les racines simplifiées, je peux additionner les termes qui ont la même racine.",
+    "question": "Simplifie √18 + √8.",
+    "solution": "√18 = 3√2 et √8 = 2√2. Il y a donc cinq fois √2, soit 5√2.",
+    "help": {
+      "diagram": "steps",
+      "value": "18 = 9 × 2|8 = 4 × 2",
+      "text": "Fais sortir les racines des carrés parfaits. Regroupe les termes en √2."
+    }
+  },
+  "math-theorie-puissances-priorites:0": {
+    "diagram": "flow",
+    "value": "intérieur~(1 + 1) = 2|crochets~[3 − 2] = 1|accolades~{4 − 1} = 3",
+    "explanation": "Je traite d’abord le groupe le plus intérieur. Viennent ensuite puissances et racines, puis multiplications et divisions, enfin additions et soustractions. À priorité égale, je vais de gauche à droite.",
+    "question": "Calcule 18 ÷ 3 × 2 + 1.",
+    "solution": "18 ÷ 3 = 6, puis 6 × 2 = 12. Avec 1 de plus, le résultat est 13.",
+    "help": {
+      "diagram": "steps",
+      "value": "18 ÷ 3|fois 2|plus 1",
+      "text": "La division vient ici avant la multiplication car elle est à gauche."
+    }
+  },
+  "math-theorie-expressions-substitution:0": {
+    "diagram": "flow",
+    "value": "expression~2x + 3|remplacer x~2 × 4 + 3|résultat~11",
+    "explanation": "La lettre tient la place d’un nombre. Deux signes placés côte à côte, comme 2 et x dans 2x, indiquent ici un produit. Je mets une valeur négative entre parenthèses.",
+    "question": "Calcule 3x − 1 pour x = −2.",
+    "solution": "3 × (−2) − 1 = −6 − 1 = −7.",
+    "help": {
+      "diagram": "steps",
+      "value": "x = −2|3 × (−2)|retirer 1",
+      "text": "Les parenthèses protègent le signe du nombre remplacé."
+    }
+  },
+  "math-theorie-expressions-substitution:1": {
+    "diagram": "flow",
+    "value": "valeurs~a = 2 • b = 3 • c = 4|remplacer~2 × (3 + 4)|calculer~2 × 7 = 14",
+    "explanation": "Je remplace chaque lettre partout où elle apparaît. Dans ab + c, seules a et b sont multipliées. Dans a(b + c), le facteur a multiplie toute la somme.",
+    "question": "Pour a = 3 et b = 5, calcule a² + ab.",
+    "solution": "3² + 3 × 5 = 9 + 15 = 24.",
+    "help": {
+      "diagram": "steps",
+      "value": "3²|3 × 5|addition",
+      "text": "Le groupe ab signifie a multiplié par b."
+    }
+  },
+  "math-theorie-expressions-produits:0": {
+    "diagram": "tiles",
+    "value": "product",
+    "explanation": "La multiplication permet de changer l’ordre des facteurs. Je multiplie les coefficients ensemble et je compte combien de fois chaque lettre apparaît.",
+    "question": "Simplifie (−3a) × 2ab.",
+    "solution": "Le coefficient vaut −6. Les deux a donnent a². Il reste un seul b, donc −6a²b.",
+    "help": {
+      "diagram": "steps",
+      "value": "(−3) × 2|a × a|b",
+      "text": "Regroupe séparément les nombres et les facteurs littéraux."
+    }
+  },
+  "math-theorie-expressions-reduire:0": {
+    "diagram": "tiles",
+    "value": "reduce",
+    "explanation": "Je peux réunir trois longueurs x et deux longueurs x. Une longueur x et une surface x² représentent des termes différents. Seuls les termes de même partie littérale se regroupent.",
+    "question": "Réduis 4x² + 3x − x² + x.",
+    "solution": "Je regroupe les carrés puis les termes en x. Il reste 3x² + 4x.",
+    "help": {
+      "diagram": "steps",
+      "value": "4x² − x²|3x + x",
+      "text": "Rassemble les termes qui portent la même puissance de x."
+    }
+  },
+  "math-theorie-expressions-developper:0": {
+    "diagram": "tiles",
+    "value": "expand",
+    "explanation": "Développer transforme un produit en somme ou en différence. Chaque morceau du rectangle a la même hauteur. Le facteur devant la parenthèse multiplie chaque terme, avec son signe.",
+    "question": "Développe −3(x − 2).",
+    "solution": "Je calcule (−3) × x et (−3) × (−2). La réponse est −3x + 6.",
+    "help": {
+      "diagram": "steps",
+      "value": "(−3) × x|(−3) × (−2)",
+      "text": "Multiplie les deux termes avec leur signe."
+    }
+  },
+  "math-theorie-expressions-developper:1": {
+    "diagram": "tiles",
+    "value": "double",
+    "explanation": "Chacun des deux termes du premier facteur multiplie chacun des deux termes du second. Les quatre zones du rectangle montrent les quatre produits avant réduction.",
+    "question": "Développe (x + 1)(x + 4).",
+    "solution": "x² + 4x + x + 4 = x² + 5x + 4. Les deux produits en x se regroupent.",
+    "help": {
+      "diagram": "double",
+      "text": "Lis le produit de chaque ligne par chaque colonne. Puis additionne les quatre aires."
+    }
+  },
+  "math-theorie-expressions-factoriser:0": {
+    "diagram": "tiles",
+    "value": "factor",
+    "explanation": "Factoriser est l’opération inverse de développer. Je cherche ce qui multiplie chaque terme. Le facteur commun correspond à la hauteur partagée par les deux rectangles.",
+    "question": "Factorise 8x + 12.",
+    "solution": "Je mets 4 en facteur. 4(2x + 3) redonne 8x + 12 en développant.",
+    "help": {
+      "diagram": "steps",
+      "value": "8x = 4 × 2x|12 = 4 × 3",
+      "text": "Mets le facteur commun devant la parenthèse."
+    }
+  },
+  "math-theorie-expressions-identites:0": {
+    "diagram": "tiles",
+    "value": "identity",
+    "explanation": "Le carré d’une somme est le produit de cette somme par elle-même. Les deux rectangles de côtés x et 3 donnent ensemble 6x. C’est le terme du milieu.",
+    "question": "Développe (x − 5)².",
+    "solution": "x² − 5x − 5x + 25 = x² − 10x + 25. Le dernier terme est positif.",
+    "help": {
+      "diagram": "steps",
+      "value": "x × x|−5x − 5x|(−5) × (−5)",
+      "text": "Le produit du milieu apparaît deux fois."
+    }
+  },
+  "math-theorie-equations-isoler:0": {
+    "diagram": "scale",
+    "explanation": "La boîte bleue et trois jetons équilibrent huit jetons. Je retire trois jetons de chaque côté. La balance reste en équilibre. La boîte pèse autant que les cinq jetons restants.",
+    "question": "Résous x − 7 = 12.",
+    "solution": "En ajoutant 7 de chaque côté, je trouve x = 19. Je vérifie que 19 − 7 = 12.",
+    "help": {
+      "diagram": "steps",
+      "value": "x − 7 = 12|ajouter 7|12 + 7",
+      "text": "Ajoute sept aux deux membres pour retrouver la valeur de x."
+    }
+  },
+  "math-theorie-equations-isoler:1": {
+    "diagram": "balance",
+    "value": "3x − 2=10;3x=12;x=4",
+    "explanation": "Pour isoler x, je défais les opérations dans l’ordre inverse. J’annule d’abord le retrait de 2. Je partage ensuite les deux membres par 3. Je ne divise jamais par zéro.",
+    "question": "Résous 5x + 1 = 16.",
+    "solution": "Je soustrais 1 et j’obtiens 5x = 15. Je divise par 5. La solution est x = 3.",
+    "help": {
+      "diagram": "steps",
+      "value": "5x + 1 = 16|retirer 1|diviser par 5",
+      "text": "Effectue chaque opération à gauche et à droite du signe égal."
+    }
+  },
+  "math-theorie-equations-deux-cotes:0": {
+    "diagram": "balance",
+    "value": "3x + 2=x + 10;2x + 2=10;2x=8;x=4",
+    "explanation": "Je pars de 3x + 2 = x + 10. Les deux membres contiennent au moins un terme x. En retirant x à chacun, je n’ai plus d’inconnue à droite.",
+    "question": "Résous 5x + 1 = 2x + 10.",
+    "solution": "En retirant 2x puis 1, il reste 3x = 9. Donc x = 3. Les deux membres valent 16.",
+    "help": {
+      "diagram": "steps",
+      "value": "retirer 2x|retirer 1|diviser par 3",
+      "text": "Applique les trois opérations aux deux membres dans cet ordre."
+    }
+  },
+  "math-theorie-equations-fractions:0": {
+    "diagram": "balance",
+    "value": "x/2 + 3=7;x/2=4;x=8",
+    "explanation": "La barre de fraction indique une division. Une fois la fraction isolée, je multiplie les deux membres par son dénominateur. Si je multiplie dès le départ, tous les termes doivent être multipliés.",
+    "question": "Résous x/3 − 2 = 4.",
+    "solution": "J’ajoute 2 aux deux membres puis je multiplie par 3. J’obtiens x = 18.",
+    "help": {
+      "diagram": "steps",
+      "value": "ajouter 2|multiplier par 3",
+      "text": "Annule les opérations en remontant le calcul."
+    }
+  },
+  "math-theorie-equations-substitution:0": {
+    "diagram": "balance",
+    "value": "x + y=7;x − y=1;4 + 3=7;4 − 3=1",
+    "explanation": "Dans un système, les deux égalités doivent être vraies ensemble. Dans le couple (4 ; 3), le premier nombre remplace x et le second remplace y.",
+    "question": "Le couple (5 ; 2) vérifie-t-il x + y = 7 et x − y = 1 ?",
+    "solution": "La somme vaut 7 mais la différence vaut 3. La seconde équation n’est pas vérifiée.",
+    "help": {
+      "diagram": "steps",
+      "value": "5 + 2|5 − 2",
+      "text": "Pour accepter ce couple, les deux égalités doivent être vraies."
+    }
+  },
+  "math-theorie-equations-substitution:1": {
+    "diagram": "balance",
+    "value": "x + y=7;2x − y=2;2x − (7 − x)=2;3x=9",
+    "explanation": "La substitution remplace une lettre par une expression de même valeur. Ici y vaut 7 − x. Les parenthèses montrent que le signe moins agit sur toute cette différence.",
+    "question": "Si x + y = 9 et x = 2y, quelles sont les valeurs de x et de y ?",
+    "solution": "2y + y = 9 donne 3y = 9. Donc y = 3 et x = 6. Le couple est (6 ; 3).",
+    "help": {
+      "diagram": "rows",
+      "value": "3,3",
+      "text": "Deux parts identiques pour x, une pour y. Les trois parts ensemble valent 9."
+    }
+  },
+  "math-theorie-equations-carres-racines:0": {
+    "diagram": "balance",
+    "value": "2x + √9=11;2x + 3=11;2x=8;x=4",
+    "explanation": "Je repère les parties que je peux calculer sans connaître x. La racine de 9 est une valeur connue. Après ce calcul, l’équation se résout comme une équation du premier degré.",
+    "question": "Résous 3x + √16 = 19.",
+    "solution": "√16 = 4. En retirant 4, il reste 3x = 15. Donc x = 5.",
+    "help": {
+      "diagram": "steps",
+      "value": "√16 = 4|3x + 4 = 19|3x = 15",
+      "text": "Calcule la racine avant d’isoler l’inconnue."
+    }
+  },
+  "math-theorie-equations-carres-racines:1": {
+    "diagram": "curve",
+    "value": "16",
+    "explanation": "Deux nombres opposés ont le même carré. Pour x² = 16, les solutions sont 4 et −4. Pour x² = 0, seul 0 convient. Le carré d’un nombre réel ne peut jamais être négatif.",
+    "question": "Résous x² = 49.",
+    "solution": "Les solutions sont 7 et −7. Si x mesure une longueur, seule la valeur 7 convient.",
+    "help": {
+      "diagram": "steps",
+      "value": "7 × 7|(−7) × (−7)",
+      "text": "Teste les deux nombres opposés."
+    }
+  },
+  "math-theorie-fonctions-regle:0": {
+    "diagram": "flow",
+    "value": "entrée x~3|doubler~3 × 2 = 6|ajouter 1~f(3) = 7",
+    "explanation": "Une fonction donne une seule image à chaque valeur admise. Le nombre placé entre parenthèses est l’entrée. Ici la règle double l’entrée puis ajoute 1.",
+    "question": "Quelle est l’image de 5 par f(x) = 2x + 1 ?",
+    "solution": "f(5) = 2 × 5 + 1 = 11.",
+    "help": {
+      "diagram": "steps",
+      "value": "5|multiplier par 2|ajouter 1",
+      "text": "Lis le programme de calcul de gauche à droite."
+    }
+  },
+  "math-theorie-fonctions-antecedent:0": {
+    "diagram": "flow",
+    "value": "image~7|retirer 1~6|diviser par 2~3",
+    "explanation": "Chercher un antécédent, c’est retrouver une entrée à partir de sa sortie. Avec f(x) = 2x + 1, je défais l’ajout de 1 avant de diviser par 2.",
+    "question": "Quel antécédent donne 15 avec cette règle ?",
+    "solution": "15 − 1 = 14 puis 14 ÷ 2 = 7. L’entrée cherchée est 7.",
+    "help": {
+      "diagram": "steps",
+      "value": "15|retirer 1|diviser par 2",
+      "text": "Remonte le programme de calcul depuis le résultat."
+    }
+  },
+  "math-theorie-fonctions-tableau-valeurs:0": {
+    "diagram": "values",
+    "explanation": "Chaque colonne rassemble deux nombres qui vont ensemble. Je peux les lire comme un couple de coordonnées, avec l’entrée sur la première ligne et son image sur la seconde.",
+    "question": "Quel point du graphique correspond à l’entrée 2 ?",
+    "solution": "f(2) = 2 × 2 + 1 = 5. Je place le point (2 ; 5).",
+    "help": {
+      "diagram": "steps",
+      "value": "x = 2,2 × 2 + 1,(2 | ?)",
+      "text": "Inscris l’image en deuxième position."
+    }
+  },
+  "math-theorie-fonctions-graphique:0": {
+    "diagram": "graph",
+    "value": "affine",
+    "explanation": "Pour lire une image, je pars de l’axe horizontal et je rejoins la courbe verticalement. Pour retrouver une entrée, je pars de la hauteur demandée. Une horizontale peut rencontrer plusieurs points.",
+    "question": "Sur la droite représentée, quelle entrée donne 5 ?",
+    "solution": "L’horizontale de hauteur 5 rencontre la droite au point (2 ; 5). L’antécédent est 2.",
+    "help": {
+      "diagram": "steps",
+      "value": "2x + 1 = 5|2x = 4|x = ?",
+      "text": "Retrouve par le calcul ce que tu as lu sur le graphique."
+    }
+  },
+  "math-theorie-fonctions-tableau:0": {
+    "diagram": "values",
+    "explanation": "Pour une fonction affine, des pas égaux de x produisent des variations égales de l’image. La pente est le rapport entre la variation verticale et la variation horizontale. En x = 0, je lis le terme constant.",
+    "question": "Quand x augmente de 3, de combien augmente f(x) = 2x + 1 ?",
+    "solution": "La variation est 2 × 3 = 6. Le terme constant reste le même.",
+    "help": {
+      "diagram": "steps",
+      "value": "+ 1 donne + 2|+ 3 donne ?",
+      "text": "Le terme constant disparaît quand je calcule la variation."
+    }
+  },
+  "math-theorie-fonctions-droite:0": {
+    "diagram": "graph",
+    "value": "linear",
+    "explanation": "Dans f(x) = ax + b, b donne la hauteur au passage de l’axe vertical. Quand j’avance d’une unité, l’image varie de a. Deux points distincts suffisent pour tracer la droite.",
+    "question": "Où la droite de f(x) = −2x + 3 coupe-t-elle l’axe vertical ?",
+    "solution": "Pour x = 0, f(0) = 3. Le point est (0 ; 3). La pente négative indique une droite descendante.",
+    "help": {
+      "diagram": "steps",
+      "value": "x = 0,−2 × 0 + 3,(0 | ?)",
+      "text": "Sur l’axe vertical, l’abscisse est toujours nulle."
+    }
+  },
+  "math-theorie-fonctions-prix:0": {
+    "diagram": "graph",
+    "value": "tariff",
+    "explanation": "Le premier tarif coûte 5 CHF par unité. Le second coûte 6 CHF au départ, puis 3 CHF par unité. Au croisement, les deux prix sont égaux. Ailleurs, le tarif le plus bas est le moins cher.",
+    "question": "Quel tarif choisir pour 5 unités ?",
+    "solution": "5 × 5 = 25 CHF. Le second tarif coûte 3 × 5 + 6 = 21 CHF. Il économise 4 CHF.",
+    "help": {
+      "diagram": "steps",
+      "value": "5 × 5|3 × 5 + 6",
+      "text": "Compare les deux prix pour la même quantité."
+    }
+  },
+  "math-theorie-fonctions-carre:0": {
+    "diagram": "curve",
+    "value": "4",
+    "explanation": "Dans la fonction carré, des entrées opposées donnent la même image. La courbe est symétrique par rapport à l’axe vertical. Ajouter 3 à chaque image déplace toute la courbe de trois unités vers le haut.",
+    "question": "Quels sont les antécédents de 9 par la fonction carré ?",
+    "solution": "Les nombres −3 et 3 ont tous deux pour carré 9.",
+    "help": {
+      "diagram": "steps",
+      "value": "3²|(−3)²",
+      "text": "Cherche de chaque côté de zéro."
+    }
+  },
+  "math-theorie-lecture-graphiques-axes:0": {
+    "diagram": "chart",
+    "explanation": "Le titre indique ce qui est observé. Les graduations donnent la valeur d’un intervalle, qui peut être différente de 1. Je lis le nom du jour sous la barre et le nombre de livres à sa hauteur.",
+    "question": "Si cinq intervalles couvrent 10 livres, que représentent huit intervalles depuis zéro ?",
+    "solution": "Chaque intervalle vaut 2 livres. Huit intervalles représentent 16 livres."
+  },
+  "math-theorie-lecture-graphiques-barres:0": {
+    "diagram": "chart",
+    "explanation": "La légende permet de comparer les mêmes activités d’un mois à l’autre. Un total se trouve en réunissant les effectifs. Un écart se trouve en comparant deux hauteurs par soustraction.",
+    "question": "Que représente la différence entre les deux barres d’avril ?",
+    "solution": "Il y a 6 inscriptions de plus en musique qu’en dessin. L’écart ne donne pas le total des inscriptions."
+  },
+  "math-theorie-lecture-graphiques-courbes:0": {
+    "diagram": "chart",
+    "explanation": "Une courbe relie les mesures prises au fil du temps. Elle monte quand la valeur augmente. Un segment horizontal indique que les deux mesures sont égales.",
+    "question": "Comment varie la température entre midi et 14 h ?",
+    "solution": "Les deux relevés valent 17 °C. La variation entre ces mesures est de 0 °C."
+  },
+  "math-theorie-lecture-graphiques-secteurs:0": {
+    "diagram": "chart",
+    "explanation": "Un tour complet mesure 360°. Pour trouver la part d’une catégorie, je compare l’angle de son secteur au tour entier. La moitié du disque représente 50 %.",
+    "question": "Quel angle correspond à 25 % du disque ?",
+    "solution": "Un quart du tour vaut 360° ÷ 4 = 90°."
+  },
+  "math-theorie-lecture-graphiques-construire:0": {
+    "diagram": "chart",
+    "explanation": "Je construis un point pour chaque colonne du tableau. La première valeur donne sa position horizontale. La seconde donne sa hauteur. Je ne relie les points que si la situation permet de suivre une évolution.",
+    "question": "Comment contrôler le point qui représente 12 h ?",
+    "solution": "Sa projection horizontale rejoint 13 L et sa projection verticale rejoint 12 h. Ces deux valeurs doivent figurer dans la même colonne."
+  },
+  "math-theorie-figures-contours:0": {
+    "diagram": "outlines",
+    "explanation": "Une ligne peut rester ouverte ou se refermer. Pour obtenir un polygone simple, je dois pouvoir revenir au départ en suivant seulement des segments qui ne se croisent pas.",
+    "question": "Le cercle est-il un polygone ?",
+    "solution": "Non. Il est fermé, mais son bord est courbe. Le pentagone a cinq côtés droits."
+  },
+  "math-theorie-figures-construire:0": {
+    "diagram": "build",
+    "explanation": "Pour copier une figure, je repère ses sommets avant de tracer les côtés. Pour un segment oblique, je compte les déplacements horizontal et vertical. Ces deux nombres fixent le point d’arrivée.",
+    "question": "Je vais deux cases à droite et une vers le haut. Quel retour ramène au départ ?",
+    "solution": "Il faut aller deux cases à gauche et une vers le bas."
+  },
+  "math-theorie-grandeurs-mesures-identifier:0": {
+    "diagram": "instruments",
+    "explanation": "Une grandeur est ce que je mesure. Le nombre seul ne dit pas de quoi il s’agit. « 15 cm » donne une longueur, « 15 g » une masse et « 15 min » une durée.",
+    "question": "Comment mesurer la quantité de jus dans une carafe ?",
+    "solution": "Je peux verser le jus dans un verre doseur gradué et lire sa contenance en mL ou en L.",
+    "help": {
+      "diagram": "steps",
+      "value": "litres|récipient gradué|lecture à hauteur des yeux",
+      "text": "Le niveau du liquide se lit avec le récipient posé à plat."
+    }
+  },
+  "math-theorie-grandeurs-mesures-superposition:0": {
+    "diagram": "overlay",
+    "explanation": "Deux figures se superposent exactement quand je peux faire coïncider tous leurs bords. Je peux déplacer, tourner ou retourner le calque sans le déformer.",
+    "question": "Deux carrés, l’un de 3 cm de côté et l’autre de 4 cm, peuvent-ils coïncider ?",
+    "solution": "Non. Même en les tournant, leurs côtés gardent des longueurs différentes.",
+    "help": {
+      "diagram": "compare",
+      "text": "Place les deux carrés sur le même coin. Vois-tu une bande qui dépasse ?"
+    }
+  },
+  "math-theorie-grandeurs-mesures-etalon:0": {
+    "diagram": "units",
+    "explanation": "Un étalon est une longueur que je choisis comme unité. Je le reporte sans trou ni chevauchement. La longueur mesurée reste la même quand je change d’unité.",
+    "question": "Une bande mesure 6 grands étalons. Chaque grand étalon vaut 2 petits. Quelle est sa mesure en petits étalons ?",
+    "solution": "Il faut 6 × 2 = 12 petits étalons. La bande n’a pas grandi."
+  },
+  "math-theorie-grandeurs-mesures-regle:0": {
+    "diagram": "ruler",
+    "explanation": "Je lis les graduations des deux extrémités. Je soustrais la plus petite de la plus grande. Les règles du dessin sont agrandies pour que je voie les millimètres.",
+    "question": "Un segment va de la graduation 3 cm à la graduation 8,5 cm. Quelle est sa longueur ?",
+    "solution": "8,5 − 3 = 5,5 cm. La graduation finale seule ne suffit pas."
+  },
+  "math-theorie-grandeurs-mesures-distances:0": {
+    "diagram": "route",
+    "explanation": "Une ligne brisée est un trajet formé de plusieurs segments. Je mesure chaque morceau et j’additionne les longueurs dans la même unité. Un détour peut allonger un trajet entre deux lieux.",
+    "question": "Quel trajet est le plus court entre A, de 4 cm puis 3 cm, et B, de 2 cm puis 3 cm puis 4 cm ?",
+    "solution": "A mesure 7 cm et B mesure 9 cm. A est plus court de 2 cm."
+  },
+  "math-theorie-grandeurs-mesures-masse:0": {
+    "diagram": "scales",
+    "explanation": "Une balance compare deux masses. Le plateau qui descend porte la plus grande masse. Si les plateaux restent à la même hauteur, les masses sont égales.",
+    "question": "Un paquet équilibre deux masses de 200 g et une de 50 g. Combien pèse-t-il ?",
+    "solution": "200 + 200 + 50 = 450 g. Le nombre d’objets sur chaque plateau peut être différent.",
+    "help": {
+      "diagram": "steps",
+      "value": "200 g|200 g|50 g",
+      "text": "Additionne les trois masses placées sur le même plateau."
+    }
+  },
+  "math-theorie-reperage-positions:0": {
+    "diagram": "birds",
+    "explanation": "Je choisis d’abord mon repère, ici la cage. Je précise ensuite où se trouve l’oiseau par rapport à la cage. Les mots changent si je change de repère.",
+    "question": "Si l’oiseau se trouve à gauche de la cage, où se trouve la cage par rapport à l’oiseau ?",
+    "solution": "La cage est à droite de l’oiseau."
+  },
+  "math-theorie-reperage-grilles:0": {
+    "diagram": "grids",
+    "explanation": "Une case se trouve au croisement d’une colonne et d’une ligne. Même quand le quadrillage est incliné, je suis les traits depuis les repères du bord.",
+    "question": "Que signifie D3 dans ce quadrillage ?",
+    "solution": "Je suis la colonne D jusqu’à la troisième ligne. Je place mon point au centre de la case."
+  },
+  "math-theorie-reperage-cercles:0": {
+    "diagram": "radial",
+    "explanation": "Ici la lettre indique une direction depuis le centre. Le chiffre indique la distance en nombre de cercles. La première ligne circulaire autour du centre porte le numéro 1.",
+    "question": "Comment passer de B2 à B4 ?",
+    "solution": "Je reste sur la direction B. Je franchis deux intervalles vers l’extérieur."
+  },
+  "math-theorie-reperage-plans:0": {
+    "diagram": "map",
+    "explanation": "Le quadrillage donne une adresse et la légende explique le symbole. Je garde la carte dans le même sens pendant la lecture.",
+    "question": "La gare est en B3. Quelle case se trouve immédiatement à droite ?",
+    "solution": "Je change de colonne tout en gardant la ligne 3. J’arrive en C3."
+  },
+  "math-theorie-reperage-trajets:0": {
+    "diagram": "mapwalk",
+    "explanation": "La flèche du nord fixe les directions du plan. Sur ce plan, un pas va vers la case voisine par un côté. Je compte les déplacements, sans compter la case de départ.",
+    "question": "Je pars de B2. Je vais deux cases à l’est, puis une case au sud. Où suis-je ?",
+    "solution": "Je passe en C2 puis en D2. En descendant, j’arrive en D3."
+  },
+  "math-theorie-reperage-coordonnees:0": {
+    "diagram": "graph",
+    "value": "point",
+    "explanation": "Un point se situe au croisement de deux lignes graduées. Dans (3 ; 2), le premier nombre indique le déplacement horizontal depuis l’origine et le second la hauteur.",
+    "question": "Quelle différence entre (3 ; 2) et (2 ; 3) ?",
+    "solution": "Le second point est une unité plus à gauche et une unité plus haut. L’ordre des coordonnées compte."
+  },
+  "math-theorie-reperage-quatre-cadrans:0": {
+    "diagram": "graph",
+    "value": "quadrant",
+    "explanation": "Les deux axes séparent le plan en quatre régions appelées cadrans. Un signe négatif dirige vers la gauche pour x, vers le bas pour y. Un point sur un axe n’appartient à aucun cadran.",
+    "question": "Où se place le point (0 ; −3) ?",
+    "solution": "Sur l’axe vertical, trois unités sous l’origine. L’abscisse nulle ne demande aucun déplacement horizontal."
+  },
+  "math-theorie-reperage-droites:0": {
+    "diagram": "graph",
+    "value": "crossing",
+    "explanation": "Le point d’intersection appartient aux deux droites à la fois. Pour le lire, je projette ce point vers chaque axe. Pour le vérifier, je teste ses coordonnées dans les deux équations.",
+    "question": "Deux droites parallèles distinctes ont-elles un point commun ?",
+    "solution": "Non. Leur écart reste constant et elles ne se rencontrent pas."
+  },
+  "math-theorie-transformations-copier-agrandir:0": {
+    "diagram": "grid",
+    "value": "copy",
+    "explanation": "Pour reproduire un dessin à la même taille, je pars d’un sommet facile à repérer. Je garde les mêmes directions, les mêmes nombres de carreaux et les mêmes angles.",
+    "question": "Comment contrôler la copie sans tout recompter ?",
+    "solution": "Je peux superposer un calque du modèle à la copie. Les sommets et les côtés doivent coïncider.",
+    "help": {
+      "diagram": "steps",
+      "value": "sommet de départ|déplacement|sommet suivant",
+      "text": "Suis le trajet avec la pointe du crayon. Fais ensuite le même trajet sur ta copie."
+    },
+    "words": [
+      [
+        "Sommet",
+        "Point où deux côtés de la figure se rejoignent."
+      ],
+      [
+        "Déplacement",
+        "Trajet entre deux points du dessin."
+      ]
+    ]
+  },
+  "math-theorie-transformations-agrandir:0": {
+    "diagram": "grid",
+    "value": "grow",
+    "explanation": "Un agrandissement multiplie toutes les longueurs par le même facteur supérieur à 1. Pour agrandir un trait oblique, je multiplie les deux déplacements. Les angles gardent leur ouverture.",
+    "question": "La longueur passe de 2 cm à 6 cm. Que devient une largeur de 4 cm ?",
+    "solution": "Le facteur vaut 6 ÷ 2 = 3. La largeur devient 4 × 3 = 12 cm.",
+    "help": {
+      "diagram": "steps",
+      "value": "2 → 6|4 → ?",
+      "text": "Applique le même facteur aux deux longueurs."
+    }
+  },
+  "math-theorie-transformations-reduction:0": {
+    "diagram": "grid",
+    "value": "shrink",
+    "explanation": "Une réduction garde les proportions. Un facteur de 0,5 divise chaque longueur par deux. Une figure moins haute mais aussi large qu’avant serait déformée.",
+    "question": "Réduis à la moitié un rectangle de 8 cm sur 6 cm.",
+    "solution": "Les dimensions deviennent 4 cm et 3 cm. Les quatre angles restent droits."
+  },
+  "math-theorie-transformations-axes:0": {
+    "diagram": "axes",
+    "explanation": "Un axe de symétrie est une ligne de pliage. Les deux moitiés doivent se recouvrir exactement. Une ligne qui partage une figure en deux aires égales ne suffit pas toujours.",
+    "question": "La diagonale d’un rectangle non carré est-elle un axe ?",
+    "solution": "Non. Lors du pliage, un côté court tomberait sur un côté long. Les bords ne coïncideraient pas."
+  },
+  "math-theorie-transformations-axiale:0": {
+    "diagram": "grid",
+    "value": "mirror",
+    "explanation": "Dans un miroir, un point et son image sont de part et d’autre de l’axe. Le segment qui les joint coupe l’axe à angle droit, exactement en son milieu.",
+    "question": "Un point se trouve sur l’axe de symétrie. Où est son image ?",
+    "solution": "Au même endroit. Sa distance à l’axe vaut zéro.",
+    "help": {
+      "diagram": "steps",
+      "value": "distance à l’axe|0 carreau",
+      "text": "Aucun déplacement n’est nécessaire quand la distance est nulle."
+    }
+  },
+  "math-theorie-transformations-axiale-coordonnees:0": {
+    "diagram": "graph",
+    "value": "mirror",
+    "explanation": "Le miroir vertical est ici l’axe des ordonnées. Il échange gauche et droite. Le signe de l’abscisse change et la hauteur reste identique. Un miroir horizontal change le signe de l’ordonnée.",
+    "question": "Quelle est l’image de (−3 ; 2) par rapport à l’axe horizontal ?",
+    "solution": "(−3 ; −2). Le point garde son abscisse et passe sous l’axe.",
+    "help": {
+      "diagram": "steps",
+      "value": "(−3 | 2),garder −3,opposé de 2",
+      "text": "L’axe horizontal échange le haut et le bas."
+    }
+  },
+  "math-theorie-transformations-translation:0": {
+    "diagram": "grid",
+    "value": "slide",
+    "explanation": "Une translation déplace tous les points dans la même direction, dans le même sens et sur la même distance. Les segments qui relient les sommets à leurs images sont parallèles.",
+    "question": "Le point (2 ; 0) glisse de trois unités à droite et une vers le haut. Où arrive-t-il ?",
+    "solution": "En (5 ; 1). J’ajoute 3 à la première coordonnée et 1 à la seconde."
+  },
+  "math-theorie-transformations-rotation:0": {
+    "diagram": "grid",
+    "value": "turn",
+    "explanation": "Une rotation se décrit avec un centre, un angle et un sens. Le point tourne sur un cercle centré en O. Un quart de tour vaut 90°. Le centre reste fixe.",
+    "question": "Une flèche pointe vers le haut. Elle tourne de 90° dans le sens des aiguilles d’une montre. Où pointe-t-elle ?",
+    "solution": "Vers la droite. Sa longueur reste la même."
+  },
+  "math-theorie-transformations-centrale:0": {
+    "diagram": "grid",
+    "value": "half",
+    "explanation": "Une symétrie centrale est un demi-tour de 180°. Je prolonge la droite qui va du point au centre. Je reporte de l’autre côté la même distance.",
+    "question": "Si O est l’origine, quelle est l’image de (2 ; −3) par rapport à O ?",
+    "solution": "(−2 ; 3). Les deux coordonnées changent de signe et O est le milieu.",
+    "help": {
+      "diagram": "steps",
+      "value": "(2 | −3),changer les signes,(−2 | 3)",
+      "text": "L’origine est le milieu du segment qui relie les deux points."
+    }
+  },
+  "math-theorie-vues-solides-cote:0": {
+    "diagram": "view",
+    "value": "side",
+    "explanation": "Pour une vue de côté, je regarde droit devant moi. Les piles qui se trouvent l’une derrière l’autre se superposent. De dessus, je vois une seule case par pile occupée.",
+    "question": "Deux piles de hauteurs 2 et 4 sont alignées dans mon regard. Combien de cubes de haut mesure leur silhouette ?",
+    "solution": "Elle atteint 4 cubes. Les hauteurs ne s’additionnent pas dans une vue de côté.",
+    "help": {
+      "diagram": "stacks",
+      "text": "Regarde les cubes qui dépassent de la première pile."
+    }
+  },
+  "math-theorie-vues-solides-plan:0": {
+    "diagram": "view",
+    "value": "plan",
+    "explanation": "Chaque case du plan correspond à une place au sol. Le nombre écrit dans cette case indique le nombre de cubes empilés, y compris les cubes cachés.",
+    "question": "Le plan porte 2 et 3 au fond, 1 et 2 devant. Combien de cubes sont au-dessus du premier niveau ?",
+    "solution": "Quatre piles occupent le sol et il y a huit cubes en tout. Il reste 8 − 4 = 4 cubes au-dessus du premier niveau.",
+    "help": {
+      "diagram": "steps",
+      "value": "2 − 1 et 3 − 1|1 − 1 et 2 − 1",
+      "text": "Enlève mentalement le cube du bas de chaque pile."
+    }
+  },
+  "math-theorie-vues-solides-fleches:0": {
+    "diagram": "view",
+    "value": "arrows",
+    "explanation": "Une flèche indique le sens du regard. Je me place du côté où la flèche commence. Les objets proches peuvent cacher une partie des objets plus éloignés.",
+    "question": "Que se passe-t-il quand je passe à la flèche exactement opposée ?",
+    "solution": "Je regarde le solide depuis l’autre côté. L’avant et l’arrière s’échangent, ainsi que ma gauche et ma droite.",
+    "help": {
+      "diagram": "steps",
+      "value": "devant|demi-tour|derrière",
+      "text": "La face arrière devient la face visible."
+    }
+  },
+  "math-theorie-figures-proprietes:0": {
+    "diagram": "shape",
+    "value": "carre",
+    "explanation": "Pour décrire une figure, je suis le contour une fois. Chaque changement de direction marque un sommet. Pour un polygone simple, il y a autant de sommets que de côtés.",
+    "question": "Quatre côtés égaux suffisent-ils pour prouver qu’une figure est un carré ?",
+    "solution": "Non. Un losange peut avoir quatre côtés égaux sans angle droit. Je dois aussi contrôler les angles.",
+    "help": {
+      "diagram": "rhombus",
+      "text": "Observe les deux figures. Compare les angles en plus des côtés."
+    }
+  },
+  "math-theorie-figures-rapporteur:0": {
+    "diagram": "protractor",
+    "explanation": "L’ouverture entre les deux demi-droites donne la mesure de l’angle. Sur un rapporteur à deux échelles, je choisis le zéro qui se trouve sur le côté de départ.",
+    "question": "Je vois 60° et 120° sur le même trait. Mon angle est aigu. Quelle mesure lire ?",
+    "solution": "60°, car un angle aigu est plus petit qu’un angle droit de 90°."
+  },
+  "math-theorie-figures-angles:0": {
+    "diagram": "angles",
+    "explanation": "Un angle mesure une ouverture, indépendamment de la longueur des traits. Un quart de tour vaut 90°, un demi-tour vaut 180° et un tour entier vaut 360°.",
+    "question": "Comment nommer un angle de 135° ?",
+    "solution": "135° est entre 90° et 180°. C’est un angle obtus.",
+    "help": {
+      "diagram": "steps",
+      "value": "90°|135°|180°",
+      "text": "Compare l’ouverture de 135° à celle d’un angle droit et à celle d’un angle plat."
+    }
+  },
+  "math-theorie-figures-droites:0": {
+    "diagram": "lines",
+    "explanation": "Deux droites parallèles distinctes restent à la même distance. Des droites sécantes se coupent. Si elles forment un angle droit, elles sont perpendiculaires.",
+    "question": "Deux droites se coupent à 70°. Sont-elles perpendiculaires ?",
+    "solution": "Non. Elles sont sécantes, mais l’angle devrait mesurer 90° pour être droit."
+  },
+  "math-theorie-figures-droites:1": {
+    "diagram": "parallel",
+    "explanation": "Une équerre permet de tracer un angle droit. En faisant glisser l’équerre le long d’une règle immobile, je conserve la même direction pour tracer une parallèle.",
+    "question": "Deux droites distinctes sont perpendiculaires à la même droite du plan. Que peut-on en déduire ?",
+    "solution": "Elles sont parallèles entre elles. Elles forment toutes deux un angle droit avec la même direction."
+  },
+  "math-theorie-proprietes-formes-carre:0": {
+    "diagram": "shape",
+    "value": "carre",
+    "explanation": "Pour reconnaître un carré, je vérifie les quatre longueurs et les quatre angles droits. La figure reste un carré si je la tourne sur une pointe.",
+    "question": "Un carré a un côté de 6 cm. Quelle longueur faut-il pour en faire le tour ?",
+    "solution": "Le tour comprend quatre côtés égaux. 4 × 6 = 24 cm.",
+    "help": {
+      "diagram": "steps",
+      "value": "6 + 6 + 6 + 6|4 × 6",
+      "text": "Le tour comprend les quatre côtés une seule fois."
+    }
+  },
+  "math-theorie-proprietes-formes-rectangle:0": {
+    "diagram": "shape",
+    "value": "rectangle",
+    "explanation": "Un rectangle possède quatre angles droits. Ses côtés opposés sont parallèles et de même longueur. Le carré est un rectangle particulier dont les quatre côtés sont égaux.",
+    "question": "Combien d’axes a un rectangle de 8 cm sur 3 cm ?",
+    "solution": "Deux. Ils passent par les milieux des côtés opposés. Ses diagonales ne sont pas des axes de symétrie.",
+    "help": {
+      "diagram": "axes",
+      "text": "Imagine le pli horizontal, puis le pli vertical. Vérifie que les bords se recouvrent."
+    }
+  },
+  "math-theorie-proprietes-formes-losange:0": {
+    "diagram": "shape",
+    "value": "losange",
+    "explanation": "Un losange possède quatre côtés de même longueur. Ses diagonales se coupent en leur milieu à angle droit. Elles forment les deux axes de symétrie du modèle non carré.",
+    "question": "Quand un losange est-il aussi un carré ?",
+    "solution": "Lorsqu’il a un angle droit. Dans ce cas ses quatre angles sont droits.",
+    "help": {
+      "diagram": "rhombus",
+      "text": "Quelle propriété supplémentaire possède le carré ?"
+    }
+  },
+  "math-theorie-proprietes-formes-parallelogramme:0": {
+    "diagram": "shape",
+    "value": "parallelogramme",
+    "explanation": "Un parallélogramme possède deux paires de côtés opposés parallèles. Ses diagonales se coupent en leur milieu. Un demi-tour autour de ce milieu superpose la figure à elle-même.",
+    "question": "Deux côtés voisins mesurent 5 cm et 3 cm. Quelles sont les deux autres longueurs ?",
+    "solution": "Les côtés opposés sont égaux. Les deux autres côtés mesurent donc 5 cm et 3 cm.",
+    "help": {
+      "diagram": "opposite",
+      "text": "Commence par repérer les deux côtés qui ne partagent aucun sommet."
+    }
+  },
+  "math-theorie-proprietes-formes-trapeze:0": {
+    "diagram": "shape",
+    "value": "trapeze",
+    "explanation": "Un trapèze a deux côtés opposés parallèles appelés bases. Sur ce modèle, les deux autres côtés ne sont pas parallèles. La hauteur mesure l’écart perpendiculaire entre les bases.",
+    "question": "Les bases doivent-elles être horizontales sur la feuille ?",
+    "solution": "Non. Les bases restent parallèles même si je tourne la feuille.",
+    "help": {
+      "diagram": "tilt",
+      "text": "Tourne la feuille. Les deux côtés verts restent parallèles."
+    }
+  },
+  "math-theorie-proprietes-formes-trapeze-isocele:0": {
+    "diagram": "shape",
+    "value": "trapeze-isocele",
+    "explanation": "Les deux côtés non parallèles du trapèze isocèle ont la même longueur. Les angles qui touchent une même base sont égaux. L’axe de symétrie traverse les milieux des bases.",
+    "question": "Un angle de la grande base mesure 65°. Combien mesure l’autre angle de cette base ?",
+    "solution": "Il mesure aussi 65°. Le pliage autour de l’axe superpose ces deux angles.",
+    "help": {
+      "diagram": "steps",
+      "value": "angle de gauche|axe de symétrie|angle de droite",
+      "text": "Le pliage superpose les deux angles d’une même base."
+    }
+  },
+  "math-theorie-proprietes-formes-trapeze-rectangle:0": {
+    "diagram": "shape",
+    "value": "trapeze-rectangle",
+    "explanation": "Dans un trapèze rectangle, un côté est perpendiculaire aux deux bases parallèles. Ce côté donne directement la hauteur du trapèze.",
+    "question": "Où sont les deux angles droits ?",
+    "solution": "Aux deux extrémités du côté perpendiculaire aux bases. On les contrôle avec une équerre.",
+    "help": {
+      "diagram": "right",
+      "text": "Repère le côté perpendiculaire aux deux bases."
+    }
+  },
+  "math-theorie-proprietes-formes-triangle:0": {
+    "diagram": "shape",
+    "value": "triangle",
+    "explanation": "Trois segments ferment un triangle. La somme de ses angles intérieurs vaut 180°. Chaque côté doit être plus court que la somme des deux autres.",
+    "question": "Deux angles valent 50° et 60°. Combien mesure le troisième ?",
+    "solution": "180° − 50° − 60° = 70°. Les trois mesures donnent bien 180°.",
+    "help": {
+      "diagram": "steps",
+      "value": "180°|retirer 50°|retirer 60°",
+      "text": "Les trois angles d’un triangle totalisent 180°."
+    }
+  },
+  "math-theorie-proprietes-formes-triangle-equilateral:0": {
+    "diagram": "shape",
+    "value": "triangle-equilateral",
+    "explanation": "Les trois côtés du triangle équilatéral sont égaux. Ses trois angles ont donc la même mesure. Ils se partagent les 180° en trois parts égales.",
+    "question": "Pourquoi chaque angle mesure-t-il 60° ?",
+    "solution": "180° ÷ 3 = 60°. Les trois angles sont aigus.",
+    "help": {
+      "diagram": "steps",
+      "value": "180°|trois parts égales|180° ÷ 3",
+      "text": "Les trois côtés sont de même longueur et les trois angles sont égaux."
+    }
+  },
+  "math-theorie-proprietes-formes-triangle-isocele:0": {
+    "diagram": "shape",
+    "value": "triangle-isocele",
+    "explanation": "Un triangle isocèle a au moins deux côtés égaux. Les angles opposés à ces côtés sont égaux. L’axe du modèle passe par le sommet principal et le milieu de la base.",
+    "question": "L’angle principal vaut 40°. Combien mesure chaque angle à la base ?",
+    "solution": "Les deux angles se partagent 180° − 40° = 140°. Chacun mesure 70°.",
+    "help": {
+      "diagram": "steps",
+      "value": "180° − 40°|deux parts égales",
+      "text": "Retire d’abord l’angle au sommet."
+    }
+  },
+  "math-theorie-proprietes-formes-triangle-rectangle:0": {
+    "diagram": "shape",
+    "value": "triangle-rectangle",
+    "explanation": "Un triangle rectangle possède un angle de 90°. Les côtés qui forment cet angle sont perpendiculaires. En face, l’hypoténuse est le plus long côté.",
+    "question": "Un des angles aigus vaut 35°. Combien mesure l’autre ?",
+    "solution": "90° − 35° = 55°. Les deux angles aigus complètent l’angle droit pour atteindre 180°.",
+    "help": {
+      "diagram": "steps",
+      "value": "180° − 90°|90° − 35°",
+      "text": "Un angle droit utilise déjà la moitié du total."
+    }
+  },
+  "math-theorie-proprietes-formes-pentagone:0": {
+    "diagram": "shape",
+    "value": "pentagone",
+    "explanation": "Le nom pentagone indique que le contour est formé de cinq segments. Un pentagone est régulier si ses cinq côtés et ses cinq angles sont égaux.",
+    "question": "Une figure fermée à cinq côtés de longueurs différentes est-elle un pentagone ?",
+    "solution": "Oui. Elle est irrégulière, mais elle possède bien cinq côtés.",
+    "help": {
+      "diagram": "five",
+      "text": "Compte les changements de direction en faisant un seul tour."
+    }
+  },
+  "math-theorie-proprietes-formes-cercle:0": {
+    "diagram": "shape",
+    "value": "cercle",
+    "explanation": "Le cercle est l’ensemble des points à la même distance du centre O. Cette distance est le rayon. Le disque comprend le bord et tout l’intérieur.",
+    "question": "Un cercle mesure 14 cm de diamètre. Quel est son rayon ?",
+    "solution": "Un diamètre traverse le centre et mesure deux rayons. 14 ÷ 2 = 7 cm.",
+    "help": {
+      "diagram": "diameter",
+      "text": "Le diamètre réunit deux rayons alignés."
+    },
+    "words": [
+      [
+        "Centre",
+        "Point à la même distance de tous les points du cercle."
+      ],
+      [
+        "Rayon",
+        "Segment du centre au cercle."
+      ],
+      [
+        "Diamètre",
+        "Segment entre deux points du cercle qui passe par le centre."
+      ]
+    ]
+  },
+  "math-theorie-proprietes-formes-ovale:0": {
+    "diagram": "shape",
+    "value": "ovale",
+    "explanation": "Le mot ovale décrit plusieurs formes arrondies et allongées. Le modèle ici est une ellipse. Les distances du centre au bord ne sont pas toutes égales.",
+    "question": "Pourquoi cette ellipse n’est-elle pas un cercle ?",
+    "solution": "Ses deux axes ont des longueurs différentes. Depuis le centre, le bord est plus loin dans une direction que dans l’autre.",
+    "help": {
+      "diagram": "oval",
+      "text": "Mesure les deux distances du centre au bord. Sont-elles égales ?"
+    },
+    "words": [
+      [
+        "Grand axe",
+        "Sur ce dessin, le plus long segment passant par le centre."
+      ],
+      [
+        "Petit axe",
+        "Il passe par le centre et coupe le grand axe à angle droit."
+      ]
+    ]
+  },
+  "math-theorie-proprietes-formes-cube:0": {
+    "diagram": "solid",
+    "value": "cube",
+    "explanation": "Un cube possède six faces carrées identiques. Trois arêtes se rejoignent à chacun des huit sommets. Des arêtes sont cachées quand on le regarde de face.",
+    "question": "Pourquoi compte-t-on 12 arêtes et non 24 ?",
+    "solution": "Les 6 faces ont chacune 4 côtés, mais chaque arête appartient à 2 faces. 6 × 4 ÷ 2 = 12.",
+    "help": {
+      "diagram": "net",
+      "text": "Chaque arête appartient à deux faces. Compte-la une seule fois."
+    }
+  },
+  "math-theorie-proprietes-formes-pave:0": {
+    "diagram": "solid",
+    "value": "pave",
+    "explanation": "Un pavé droit possède six faces rectangulaires. Les faces opposées sont identiques. Ses dimensions sont la longueur, la largeur et la hauteur.",
+    "question": "Dans quel cas un pavé droit est-il un cube ?",
+    "solution": "Quand les trois dimensions sont égales. Toutes les faces sont alors des carrés.",
+    "help": {
+      "diagram": "net",
+      "text": "Vérifie les dimensions de chaque face avant de replier le patron."
+    }
+  },
+  "math-theorie-proprietes-formes-cylindre:0": {
+    "diagram": "solid",
+    "value": "cylindre",
+    "explanation": "Un cylindre droit possède deux bases circulaires identiques et parallèles. Sa surface latérale déroulée donne un rectangle dont la longueur est le tour de la base.",
+    "question": "Quelles formes doit-on découper pour réaliser son patron fermé ?",
+    "solution": "Deux disques identiques et un rectangle pour la surface latérale.",
+    "help": {
+      "diagram": "cylindernet",
+      "text": "Imagine que tu déroules l’étiquette d’une boîte de conserve."
+    }
+  },
+  "math-theorie-proprietes-formes-cone:0": {
+    "diagram": "solid",
+    "value": "cone",
+    "explanation": "Le cône droit a une base en forme de disque et un sommet. La hauteur joint le sommet au centre de la base. Le bord incliné est plus long que cette hauteur.",
+    "question": "Quelle différence vois-tu entre un cône et un cylindre ?",
+    "solution": "Le cône possède un sommet et une seule base circulaire. Le cylindre possède deux bases circulaires.",
+    "help": {
+      "diagram": "steps",
+      "value": "deux disques|un disque et une pointe",
+      "text": "Compare le nombre de bases de ces deux solides."
+    }
+  },
+  "math-theorie-proprietes-formes-sphere:0": {
+    "diagram": "solid",
+    "value": "sphere",
+    "explanation": "Tous les points de la sphère sont à une même distance de son centre. Cette distance est le rayon. La boule comprend aussi tout l’intérieur.",
+    "question": "Comment nommer la surface d’un ballon et l’espace qu’il occupe ?",
+    "solution": "La surface correspond à une sphère. Le solide plein correspondant est une boule.",
+    "help": {
+      "diagram": "steps",
+      "value": "enveloppe|volume intérieur",
+      "text": "Distingue la peau du ballon de l’espace qu’elle délimite."
+    },
+    "words": [
+      [
+        "Sphère",
+        "Surface dont tous les points sont à la même distance du centre."
+      ],
+      [
+        "Boule",
+        "La sphère et tout son intérieur."
+      ]
+    ]
+  },
+  "math-theorie-proprietes-formes-comparer:0": {
+    "diagram": "families",
+    "explanation": "Je commence par distinguer une figure plane d’un solide. Une forme peut appartenir à plusieurs familles. Un carré a les propriétés du rectangle et celles du losange.",
+    "question": "Pourquoi un cube et un carré portent-ils des noms différents ?",
+    "solution": "Le carré est plat. Le cube occupe un volume et possède six faces carrées.",
+    "help": {
+      "diagram": "net",
+      "text": "Compte le nombre de faces carrées nécessaires pour fermer le cube."
+    }
+  },
+  "math-theorie-conversions-methode:0": {
+    "diagram": "flow",
+    "value": "départ~2,4 m|chaque mètre~100 cm|arrivée~240 cm",
+    "explanation": "Convertir, c’est mesurer la même grandeur avec une autre unité. Quand l’unité devient plus petite, il en faut davantage. Je vérifie d’abord si je mesure une longueur, une aire ou un volume.",
+    "question": "Un ruban de 2 m devient-il plus long quand on écrit 200 cm ?",
+    "solution": "Non. Chaque mètre contient 100 centimètres. Les deux écritures désignent le même ruban."
+  },
+  "math-theorie-conversions-longueurs:0": {
+    "diagram": "unitsrow",
+    "value": "length",
+    "explanation": "De km à mm, chaque colonne vaut dix fois la suivante. Je place le chiffre des unités dans la colonne indiquée par la mesure, puis je lis le nombre dans l’unité demandée.",
+    "question": "Convertis 3,07 m en centimètres.",
+    "solution": "3 m valent 300 cm et 0,07 m vaut 7 cm. Le résultat est 307 cm."
+  },
+  "math-theorie-conversions-additionner-longueurs:0": {
+    "diagram": "flow",
+    "value": "longueur~3 cm|conversion~30 mm|ajout de 4 mm~34 mm",
+    "explanation": "Je choisis une unité commune avant d’additionner des longueurs. Une unité assez petite permet souvent de travailler avec des nombres entiers.",
+    "question": "Combien font 2 m et 35 cm en centimètres ?",
+    "solution": "2 m = 200 cm. Je trouve 200 + 35 = 235 cm.",
+    "help": {
+      "diagram": "steps",
+      "value": "2 × 100|ajouter 35",
+      "text": "Exprime les deux longueurs en centimètres avant de les réunir."
+    }
+  },
+  "math-theorie-conversions-masses:0": {
+    "diagram": "unitsrow",
+    "value": "mass",
+    "explanation": "Une tonne contient 1 000 kilogrammes. Un kilogramme contient 1 000 grammes. Un gramme contient 1 000 milligrammes. Trois rangs séparent deux de ces unités voisines.",
+    "question": "Quelle masse représentent 2 kg et 45 g en grammes ?",
+    "solution": "2 kg = 2 000 g. Avec les 45 g, j’obtiens 2 045 g.",
+    "help": {
+      "diagram": "steps",
+      "value": "2 × 1 000 g|ajouter 45 g",
+      "text": "Chaque kilogramme apporte mille grammes."
+    }
+  },
+  "math-theorie-conversions-capacites:0": {
+    "diagram": "unitsrow",
+    "value": "capacity",
+    "explanation": "Le litre est une unité de capacité. Un litre contient 10 décilitres, 100 centilitres ou 1 000 millilitres. Chaque changement d’une colonne correspond à un facteur 10.",
+    "question": "Une bouteille de 75 cL contient-elle plus que 700 mL ?",
+    "solution": "75 cL = 750 mL. La bouteille contient 50 mL de plus.",
+    "help": {
+      "diagram": "steps",
+      "value": "75 × 10 mL|700 mL",
+      "text": "Exprime les deux quantités en millilitres."
+    }
+  },
+  "math-theorie-conversions-aires:0": {
+    "diagram": "square",
+    "value": "10",
+    "explanation": "Dans un carré de 1 m de côté, je peux ranger dix lignes de dix carrés de 1 dm de côté. Deux directions changent d’unité. C’est pourquoi le facteur vaut 100 à chaque rang.",
+    "question": "Combien de cm² contient une surface de 2,5 dm² ?",
+    "solution": "1 dm² = 100 cm². Donc 2,5 × 100 = 250 cm².",
+    "help": {
+      "diagram": "steps",
+      "value": "1 dm = 10 cm|1 dm² = 100 cm²|2,5 × 100",
+      "text": "Pour une aire, le facteur 10 intervient deux fois."
+    }
+  },
+  "math-theorie-conversions-volumes:0": {
+    "diagram": "blocks",
+    "value": "10,10,10",
+    "explanation": "Un décimètre contient dix centimètres. Un cube de 1 dm d’arête a dix cubes de 1 cm sur chaque rangée, dix rangées par couche et dix couches.",
+    "question": "Que valent 3 500 cm³ en dm³ ?",
+    "solution": "Je regroupe les petits cubes par milliers. 3 500 ÷ 1 000 = 3,5 dm³.",
+    "help": {
+      "diagram": "steps",
+      "value": "1 000 cm³|1 dm³",
+      "text": "Combien de milliers trouves-tu dans 3 500 ?"
+    }
+  },
+  "math-theorie-conversions-volume-capacite:0": {
+    "diagram": "flow",
+    "value": "grand cube~1 m³ = 1 000 L|cube de 1 dm~1 dm³ = 1 L|petit cube~1 cm³ = 1 mL",
+    "explanation": "Le volume intérieur d’un récipient correspond à sa capacité. Pour relier les deux tableaux, je retiens qu’un cube de 10 cm de côté contient exactement un litre.",
+    "question": "Un récipient contient 2 400 cm³. Combien de litres cela représente-t-il ?",
+    "solution": "2 400 cm³ = 2 400 mL. Cela correspond à 2,4 L.",
+    "help": {
+      "diagram": "steps",
+      "value": "cm³|mL|L",
+      "text": "Un centimètre cube contient un millilitre."
+    }
+  },
+  "math-theorie-conversions-temps:0": {
+    "diagram": "timeline",
+    "value": "duration",
+    "explanation": "Une heure se partage en 60 minutes. Une minute se partage en 60 secondes. Pour convertir une fraction d’heure, je prends la même fraction de 60.",
+    "question": "Combien de minutes représentent 1,5 h ?",
+    "solution": "Une demi-heure vaut 30 min. Avec la première heure, on obtient 90 min."
+  },
+  "math-theorie-conversions-frises:0": {
+    "diagram": "timeline",
+    "value": "clock",
+    "explanation": "Une heure indique un instant. Une durée mesure l’écart entre deux instants. Je peux passer par une heure ronde pour additionner deux petites durées.",
+    "question": "Un trajet commence à 9 h 45 et finit à 10 h 10. Combien de temps dure-t-il ?",
+    "solution": "Il reste 15 min jusqu’à 10 h et encore 10 min ensuite. La durée est de 25 min.",
+    "help": {
+      "diagram": "steps",
+      "value": "9 h 45|10 h|10 h 10",
+      "text": "Compte les minutes avant et après 10 h."
+    }
+  },
+  "math-theorie-conversions-vitesses:0": {
+    "diagram": "flow",
+    "value": "par seconde~10 m|3 600 secondes~36 000 m|par heure~36 km",
+    "explanation": "Pour passer des mètres par seconde aux kilomètres par heure, je multiplie la distance par 3 600 puis je divise par 1 000. Ces deux opérations reviennent à multiplier par 3,6.",
+    "question": "Que vaut 72 km/h en m/s ?",
+    "solution": "Dans le sens inverse, je divise par 3,6. Je trouve 20 m/s.",
+    "help": {
+      "diagram": "steps",
+      "value": "72 km|72 000 m|3 600 s",
+      "text": "Divise la distance en mètres par la durée en secondes."
+    }
+  },
+  "math-theorie-conversions-echelle:0": {
+    "diagram": "timeline",
+    "value": "scale",
+    "explanation": "À l’échelle 1 pour 2 500, une unité sur le plan représente 2 500 fois la même unité en réalité. Je transforme ensuite les centimètres réels en mètres.",
+    "question": "Un chemin mesure 4 cm sur ce plan. Quelle est sa longueur réelle ?",
+    "solution": "4 × 25 m = 100 m. Je peux aussi convertir 10 000 cm en 100 m."
+  },
+  "math-theorie-conversions-problemes:0": {
+    "diagram": "flow",
+    "value": "longueur~1,40 m = 140 cm|ajout~140 + 35 = 175 cm|réponse~1,75 m",
+    "explanation": "Je souligne l’unité demandée à la fin du problème. Je convertis les données dans une même unité avant de calculer. Je vérifie ensuite si la réponse doit encore être convertie.",
+    "question": "Une corde mesure 2 m. On coupe 45 cm. Quelle longueur reste-t-il en mètres ?",
+    "solution": "200 − 45 = 155 cm. Il reste 1,55 m de corde.",
+    "help": {
+      "diagram": "steps",
+      "value": "200 cm|retirer 45 cm|retour aux mètres",
+      "text": "Choisis d’abord une unité qui évite les virgules."
+    }
+  },
+  "math-theorie-perimetres-tour:0": {
+    "diagram": "plane",
+    "value": "tour",
+    "explanation": "Le périmètre est la longueur d’un tour complet. Je marque le départ et je suis le bord jusqu’à revenir à ce point. Les traits intérieurs ne font pas partie du tour.",
+    "question": "Quel est le périmètre d’un rectangle de 7 cm sur 4 cm ?",
+    "solution": "Le tour contient deux longueurs et deux largeurs. 2 × (7 + 4) = 22 cm."
+  },
+  "math-theorie-perimetres-cercle:0": {
+    "diagram": "plane",
+    "value": "circle",
+    "explanation": "Le rapport entre le tour d’un cercle et son diamètre est toujours le même nombre, nommé π. Le diamètre vaut deux rayons. Le tour vaut donc π × diamètre ou 2 × π × rayon.",
+    "question": "Calcule le tour d’un cercle de diamètre 10 cm en prenant π ≈ 3,14.",
+    "solution": "Le tour vaut 10π cm, soit environ 31,4 cm.",
+    "help": {
+      "diagram": "diameter",
+      "text": "Utilise le diamètre entier pour calculer le tour."
+    }
+  },
+  "math-theorie-perimetres-cotes-manquants:0": {
+    "diagram": "plane",
+    "value": "missing",
+    "explanation": "Si je connais le tour complet, je peux retirer toutes les longueurs connues. Le reste correspond à la somme des longueurs encore inconnues.",
+    "question": "Un carré a un périmètre de 28 cm. Que mesure un côté ?",
+    "solution": "Les quatre côtés sont égaux. 28 ÷ 4 = 7 cm."
+  },
+  "math-theorie-perimetres-contours-composes:0": {
+    "diagram": "plane",
+    "value": "composite",
+    "explanation": "Je suis seulement la frontière de la figure. Pour un arc de demi-cercle, je prends la moitié du tour du cercle. J’ajoute le diamètre uniquement s’il fait partie du bord extérieur.",
+    "question": "Quel est le tour d’un demi-disque de rayon 2 cm ?",
+    "solution": "L’arc mesure 2π cm et le côté droit 4 cm. Ensemble ils mesurent environ 10,28 cm."
+  },
+  "math-theorie-perimetres-bords-communs:0": {
+    "diagram": "plane",
+    "value": "shared",
+    "explanation": "Deux rectangles accolés partagent une frontière. Si je réunis leurs périmètres, j’ai compté cette frontière deux fois. Je retire donc deux fois la longueur commune.",
+    "question": "On colle deux carrés de côté 3 cm le long d’un côté entier. Quel est le nouveau périmètre ?",
+    "solution": "12 + 12 − 2 × 3 = 18 cm. Je retrouve le tour du rectangle de 6 cm sur 3 cm."
+  },
+  "math-theorie-aires-surface:0": {
+    "diagram": "plane",
+    "value": "area",
+    "explanation": "L’aire indique la place occupée par une surface. Un carré de côté 1 cm couvre 1 cm². Dans un rectangle, le nombre de colonnes multiplié par le nombre de rangées donne le nombre de carreaux.",
+    "question": "Un rectangle mesure 7 cm sur 2 cm. Quelle est son aire ?",
+    "solution": "7 × 2 = 14 cm². Ce sont deux rangées de sept carrés de 1 cm².",
+    "help": {
+      "diagram": "rows",
+      "value": "7,2",
+      "text": "Chaque point représente une unité d’aire."
+    }
+  },
+  "math-theorie-aires-demi-carreaux:0": {
+    "diagram": "plane",
+    "value": "half",
+    "explanation": "La diagonale d’un carreau le partage en deux triangles de même aire. Pour mesurer une figure, je réunis les demi-carreaux par paires puis j’ajoute les carreaux entiers.",
+    "question": "Quelle aire occupent 5 carreaux entiers et 3 moitiés si un carreau vaut 1 cm² ?",
+    "solution": "Deux moitiés font un carreau. Il reste encore une moitié. L’aire est de 6,5 cm²."
+  },
+  "math-theorie-aires-unites:0": {
+    "diagram": "square",
+    "value": "10",
+    "explanation": "Je dessine un carré de 1 dm de côté. Avec 10 cm sur chaque bord, il contient 100 carrés de 1 cm². L’unité de mesure de l’aire est elle-même une surface.",
+    "question": "Quelle aire en dm² correspond à 450 cm² ?",
+    "solution": "450 ÷ 100 = 4,5 dm². Il y a quatre carrés complets de 1 dm² et un demi-carré."
+  },
+  "math-theorie-aires-base-hauteur:0": {
+    "diagram": "plane",
+    "value": "height",
+    "explanation": "La hauteur forme un angle droit avec la base. Découper et déplacer un triangle au bord du parallélogramme donne un rectangle de même aire. Deux triangles identiques forment un parallélogramme.",
+    "question": "Que vaut l’aire d’un triangle de base 10 cm et de hauteur 4 cm ?",
+    "solution": "10 × 4 ÷ 2 = 20 cm². J’utilise la hauteur perpendiculaire à la base choisie.",
+    "help": {
+      "diagram": "steps",
+      "value": "10 × 4|diviser par 2",
+      "text": "Le triangle occupe la moitié du rectangle correspondant."
+    }
+  },
+  "math-theorie-aires-losange:0": {
+    "diagram": "plane",
+    "value": "diamond",
+    "explanation": "Les diagonales du losange le partagent en quatre triangles rectangles. Les quatre coins du rectangle qui l’entoure occupent ensemble la même aire que le losange.",
+    "question": "Calcule l’aire avec des diagonales de 10 cm et 6 cm.",
+    "solution": "Le rectangle qui entoure le losange mesure 60 cm². La moitié donne 30 cm²."
+  },
+  "math-theorie-aires-trapeze:0": {
+    "diagram": "plane",
+    "value": "trapeze",
+    "explanation": "Deux copies du même trapèze, dont une retournée par un demi-tour, forment un parallélogramme. Sa base est la somme des deux bases du trapèze. Je divise l’aire obtenue par deux.",
+    "question": "Les bases mesurent 6 cm et 10 cm. La hauteur vaut 5 cm. Quelle est l’aire ?",
+    "solution": "(6 + 10) × 5 ÷ 2 = 40 cm².",
+    "help": {
+      "diagram": "steps",
+      "value": "6 + 10|multiplier par 5|diviser par 2",
+      "text": "La première étape réunit les deux bases parallèles."
+    }
+  },
+  "math-theorie-aires-disque:0": {
+    "diagram": "plane",
+    "value": "disc",
+    "explanation": "Le disque est la surface à l’intérieur du cercle, bord compris. Son aire vaut π × r². Si je double le rayon, je double les deux dimensions, donc l’aire est multipliée par quatre.",
+    "question": "Le diamètre du disque est de 8 cm. Quelle aire obtient-on avec π ≈ 3,14 ?",
+    "solution": "Le rayon mesure 4 cm. L’aire vaut 16π cm², soit environ 50,24 cm².",
+    "help": {
+      "diagram": "steps",
+      "value": "8 ÷ 2|rayon au carré|fois π",
+      "text": "Retrouve d’abord le rayon."
+    }
+  },
+  "math-theorie-aires-agrandissement:0": {
+    "diagram": "plane",
+    "value": "grow",
+    "explanation": "Si toutes les longueurs sont triplées, je peux placer trois copies de la figure initiale dans chaque direction du rectangle. L’aire est multipliée par le carré du facteur.",
+    "question": "Une figure a une aire de 20 cm². Je divise toutes ses longueurs par 2. Que devient son aire ?",
+    "solution": "Je divise son aire par 2², donc par 4. La nouvelle aire vaut 5 cm²."
+  },
+  "math-theorie-aires-mesure-manquante:0": {
+    "diagram": "plane",
+    "value": "reverse",
+    "explanation": "Je pars de la formule de l’aire et je défais les opérations. Pour un rectangle, je divise l’aire par le côté connu. Pour un carré, la racine carrée redonne la longueur du côté.",
+    "question": "Un triangle de 24 cm² a une base de 8 cm. Quelle est sa hauteur ?",
+    "solution": "Je double l’aire puis je divise par la base. 2 × 24 ÷ 8 = 6 cm."
+  },
+  "math-theorie-aires-decouper:0": {
+    "diagram": "plane",
+    "value": "cut",
+    "explanation": "Une ligne intérieure peut faciliter le calcul. Je dois couvrir toute la figure une seule fois. Je peux aussi compléter un rectangle et retirer le morceau ajouté.",
+    "question": "Une pièce de 5 m sur 4 m a une ouverture de 2 m². Quelle surface reste à couvrir ?",
+    "solution": "5 × 4 − 2 = 18 m². L’ouverture a été retirée une seule fois."
+  },
+  "math-theorie-aires-comparer:0": {
+    "diagram": "plane",
+    "value": "compare",
+    "explanation": "Le contour et la surface donnent deux informations différentes. Deux rectangles peuvent contenir le même nombre de carreaux sans avoir le même tour.",
+    "question": "Que remarques-tu pour les rectangles de 6 cm sur 2 cm et de 4 cm sur 3 cm ?",
+    "solution": "Ils ont tous les deux une aire de 12 cm². Le premier a un périmètre de 16 cm et le second de 14 cm."
+  },
+  "math-theorie-grandeurs-mesures-aire:0": {
+    "diagram": "plane",
+    "value": "tiles",
+    "explanation": "Pour comparer deux surfaces, je choisis la même unité d’aire. Je compte d’abord les carreaux entiers puis je réunis les morceaux qui forment un carreau.",
+    "question": "A contient 6 carreaux. B en contient 6 et deux moitiés. De combien B dépasse-t-elle A ?",
+    "solution": "Les deux moitiés valent un carreau. B dépasse A d’une unité d’aire."
+  },
+  "math-theorie-volumes-cubes:0": {
+    "diagram": "blocks",
+    "value": "3,2,2",
+    "explanation": "Un cube d’un centimètre d’arête occupe 1 cm³. Pour compter tous les cubes d’un pavé, je trouve le nombre de cubes d’une couche et je multiplie par le nombre de couches identiques.",
+    "question": "Quel volume occupent quatre couches de six cubes de 1 cm³ ?",
+    "solution": "4 × 6 = 24 cm³. Les cubes cachés comptent aussi.",
+    "help": {
+      "diagram": "steps",
+      "value": "6 + 6|6 + 6|4 × 6",
+      "text": "Chaque couche contient le même nombre de cubes."
+    }
+  },
+  "math-theorie-volumes-couches:0": {
+    "diagram": "layers",
+    "explanation": "Une couche est une tranche horizontale du solide. Si les couches ont des tailles différentes, je les compte séparément du bas vers le haut avant d’additionner.",
+    "question": "Trois couches contiennent 9, 6 et 2 cubes. Quel est le nombre total ?",
+    "solution": "9 + 6 + 2 = 17 cubes. Multiplier la couche du bas par trois compterait des cubes absents."
+  },
+  "math-theorie-volumes-unites-cubiques:0": {
+    "diagram": "blocks",
+    "value": "10,10,10",
+    "explanation": "Pour passer du décimètre cube au centimètre cube, les trois dimensions sont multipliées par 10. Une couche de 100 petits cubes se répète dix fois.",
+    "question": "Combien de dm³ font 4 500 cm³ ?",
+    "solution": "4 500 ÷ 1 000 = 4,5 dm³. Chaque millier de petits cubes forme 1 dm³."
+  },
+  "math-theorie-volumes-base-hauteur:0": {
+    "diagram": "blocks",
+    "value": "3,2,4",
+    "explanation": "Dans un prisme droit ou un cylindre droit, les couches parallèles à la base sont identiques. Je multiplie l’aire de la base par la distance perpendiculaire entre les deux bases.",
+    "question": "Un pavé a une base de 9 cm² et mesure 5 cm de haut. Quel est son volume ?",
+    "solution": "9 × 5 = 45 cm³. Les cm² de la base sont multipliés par des cm.",
+    "help": {
+      "diagram": "steps",
+      "value": "9 cm²|5 couches de 1 cm",
+      "text": "Répète l’aire de la base pour chaque centimètre de hauteur."
+    }
+  },
+  "math-theorie-volumes-prisme:0": {
+    "diagram": "solid",
+    "value": "prism",
+    "explanation": "Les deux bases d’un prisme droit sont identiques et parallèles. Si la base est un triangle, je calcule son aire avant de multiplier par la longueur du prisme. Ces deux calculs utilisent deux hauteurs différentes.",
+    "question": "Un prisme a une base triangulaire de 15 cm² et une longueur de 6 cm. Quel volume occupe-t-il ?",
+    "solution": "15 × 6 = 90 cm³. L’aire du triangle était déjà donnée.",
+    "help": {
+      "diagram": "steps",
+      "value": "15 cm²|fois 6 cm",
+      "text": "La base est déjà mesurée en unités d’aire."
+    }
+  },
+  "math-theorie-volumes-cylindre:0": {
+    "diagram": "solid",
+    "value": "tank",
+    "explanation": "La base du cylindre est un disque. Je retrouve le rayon en divisant le diamètre par deux. Je multiplie ensuite l’aire du disque par la hauteur du cylindre.",
+    "question": "Un cylindre a un rayon de 2 cm et une hauteur de 10 cm. Quel volume contient-il ?",
+    "solution": "π × 2² × 10 = 40π cm³, soit environ 125,66 cm³ avec la touche π."
+  },
+  "math-theorie-volumes-cone:0": {
+    "diagram": "solid",
+    "value": "conev",
+    "explanation": "Un cône occupe le tiers du volume d’un cylindre de même base et de même hauteur. La hauteur est perpendiculaire à la base. Le segment en pente ne donne pas la hauteur.",
+    "question": "Un cylindre de même base et de même hauteur contient 90 cm³. Quel volume occupe le cône ?",
+    "solution": "90 ÷ 3 = 30 cm³. Trois cônes de ce volume remplissent le cylindre.",
+    "help": {
+      "diagram": "steps",
+      "value": "90 cm³|3 parts égales",
+      "text": "Utilise un tiers du volume du cylindre correspondant."
+    }
+  },
+  "math-theorie-volumes-pyramide:0": {
+    "diagram": "solid",
+    "value": "pyramid",
+    "explanation": "Une pyramide occupe le tiers du volume d’un prisme de même base et de même hauteur. La hauteur relie le sommet au plan de la base à angle droit.",
+    "question": "La base a une aire de 20 cm² et la hauteur vaut 6 cm. Quel est le volume ?",
+    "solution": "20 × 6 ÷ 3 = 40 cm³. La division par trois distingue la pyramide du prisme."
+  },
+  "math-theorie-volumes-sphere:0": {
+    "diagram": "solid",
+    "value": "ball",
+    "explanation": "Le volume de la boule dépend du cube du rayon. Je calcule r × r × r, puis je multiplie par 4π et je divise par 3.",
+    "question": "Si le rayon double, par combien le volume est-il multiplié ?",
+    "solution": "Le rayon intervient trois fois dans le produit. Le facteur est 2 × 2 × 2 = 8."
+  },
+  "math-theorie-volumes-mesure-manquante:0": {
+    "diagram": "blocks",
+    "value": "3,2,4",
+    "explanation": "Si toutes les couches sont identiques, le volume du prisme est l’aire de la base multipliée par la hauteur. Pour retrouver la hauteur, je divise le volume par l’aire de la base.",
+    "question": "Quelle hauteur donne un volume de 72 cm³ pour une base de 12 cm² ?",
+    "solution": "72 ÷ 12 = 6 cm. Je contrôle avec 12 × 6 = 72.",
+    "help": {
+      "diagram": "steps",
+      "value": "72 cm³|diviser par 12 cm²",
+      "text": "Une longueur s’obtient ici en divisant un volume par une aire."
+    }
+  },
+  "math-theorie-volumes-solides-composes:0": {
+    "diagram": "joined",
+    "explanation": "Je découpe mentalement le solide en pavés droits sans recouvrement. Je peux aussi partir d’un grand pavé et enlever le volume du creux. Je garde la même unité pour les trois dimensions.",
+    "question": "Un pavé de 80 cm³ contient un creux de 12 cm³. Quel volume de matière reste-t-il ?",
+    "solution": "80 − 12 = 68 cm³. L’espace vide ne fait pas partie de la matière."
+  },
+  "math-theorie-volumes-contenance:0": {
+    "diagram": "water",
+    "value": "tank",
+    "explanation": "Pour connaître la capacité d’un aquarium, je mesure ses dimensions intérieures. Pour le volume d’eau actuel, je remplace la hauteur totale par la hauteur réellement remplie.",
+    "question": "La base mesure 40 cm sur 20 cm. Combien de litres correspondent à une hausse de 5 cm ?",
+    "solution": "40 × 20 × 5 = 4 000 cm³. Il faut ajouter 4 litres."
+  },
+  "math-theorie-volumes-immersion:0": {
+    "diagram": "water",
+    "value": "stone",
+    "explanation": "Un objet totalement immergé déplace son propre volume d’eau. Les deux lectures doivent être faites dans le même récipient, sans débordement et sans bulles d’air emprisonnées.",
+    "question": "Le niveau dans une éprouvette passe de 220 mL à 295 mL. Quel est le volume de l’objet ?",
+    "solution": "295 − 220 = 75 mL. Un millilitre correspond à un centimètre cube, donc l’objet occupe 75 cm³."
+  },
+  "math-theorie-pythagore-reperer:0": {
+    "diagram": "pyth",
+    "value": "identify",
+    "explanation": "Les deux côtés qui se rencontrent à angle droit sont les côtés de l’angle droit. Le troisième est l’hypoténuse. Elle se trouve toujours en face de cet angle, même quand je tourne la feuille.",
+    "question": "Dans le triangle DEF rectangle en E, quel segment est l’hypoténuse ?",
+    "solution": "Le segment [DF]. Il relie les deux sommets qui ne sont pas le sommet de l’angle droit.",
+    "help": {
+      "diagram": "def",
+      "text": "Pose le doigt sur E. Quel côté ne touche pas ton doigt ?"
+    }
+  },
+  "math-theorie-pythagore-carres:0": {
+    "diagram": "pyth",
+    "value": "squares",
+    "explanation": "Je construis un carré sur chaque côté du triangle rectangle. Le grand carré a la même aire que les deux petits réunis. C’est le sens de la relation de Pythagore.",
+    "question": "Les deux petits carrés ont des aires de 9 cm² et 16 cm². Quelle longueur a l’hypoténuse ?",
+    "solution": "Le grand carré a une aire de 25 cm². Son côté mesure √25 = 5 cm.",
+    "help": {
+      "diagram": "steps",
+      "value": "9 + 16|aire du grand carré|racine carrée",
+      "text": "Reviens d’une aire à une longueur."
+    }
+  },
+  "math-theorie-pythagore-hypotenuse:0": {
+    "diagram": "pyth",
+    "value": "hyp",
+    "explanation": "Le triangle est rectangle en A. Pour trouver la longueur BC, j’additionne les carrés des longueurs AB et AC. Le résultat est une aire. La racine carrée me redonne une longueur.",
+    "question": "Calcule l’hypoténuse avec des côtés perpendiculaires de 6 cm et 8 cm.",
+    "solution": "6² + 8² = 36 + 64 = 100. La longueur cherchée est √100 = 10 cm.",
+    "help": {
+      "diagram": "steps",
+      "value": "6² + 8²|36 + 64|√100",
+      "text": "Prends la racine seulement après l’addition."
+    }
+  },
+  "math-theorie-pythagore-cote:0": {
+    "diagram": "pyth",
+    "value": "side",
+    "explanation": "Je connais l’hypoténuse et un côté de l’angle droit. Pour retrouver l’aire du carré manquant, je soustrais la petite aire connue de la plus grande. Je prends ensuite la racine carrée.",
+    "question": "L’hypoténuse mesure 10 cm et un autre côté 6 cm. Quelle longueur manque ?",
+    "solution": "10² − 6² = 64. Le côté manquant mesure 8 cm. Il est plus court que l’hypoténuse.",
+    "help": {
+      "diagram": "steps",
+      "value": "10² − 6²|100 − 36|√64",
+      "text": "Le côté recherché doit être plus court que l’hypoténuse."
+    }
+  },
+  "math-theorie-pythagore-reciproque:0": {
+    "diagram": "pyth",
+    "value": "test",
+    "explanation": "Pour vérifier si un triangle est rectangle, je compare le carré du plus long côté avec la somme des deux autres carrés. Une égalité exacte permet de conclure grâce à la réciproque de Pythagore.",
+    "question": "Un triangle de côtés 6 cm, 8 cm et 11 cm est-il rectangle ?",
+    "solution": "11² = 121 et 6² + 8² = 100. Les résultats diffèrent. Le triangle n’est donc pas rectangle.",
+    "help": {
+      "diagram": "steps",
+      "value": "6² + 8²|11²",
+      "text": "Compare les deux calculs avant de conclure."
+    }
+  },
+  "math-theorie-pythagore-quadrillage:0": {
+    "diagram": "pyth",
+    "value": "grid",
+    "explanation": "Le segment oblique est l’hypoténuse d’un triangle que je peux construire sur le quadrillage. Je compte les intervalles horizontaux et verticaux. Je les convertis avec les échelles des axes.",
+    "question": "Deux points sont séparés de 3 unités vers la droite et de 4 vers le haut. Quelle distance directe les sépare ?",
+    "solution": "√(3² + 4²) = √25 = 5 unités. Le trajet par les deux côtés mesure 7 unités.",
+    "help": {
+      "diagram": "steps",
+      "value": "3² + 4²|9 + 16|√25",
+      "text": "La distance directe est plus courte que le trajet en deux segments."
+    }
+  },
+  "math-theorie-pythagore-situations:0": {
+    "diagram": "pyth",
+    "value": "ladder",
+    "explanation": "Je remplace la scène par un triangle rectangle. Le sol et le mur sont perpendiculaires. L’échelle est le côté opposé à cet angle. Je choisis le calcul selon le côté qui manque.",
+    "question": "Une échelle de 5 m touche le mur à 3 m du sol. À quelle distance du mur est son pied ?",
+    "solution": "5² − 3² = 16. Le pied est à √16 = 4 m du mur.",
+    "help": {
+      "diagram": "steps",
+      "value": "5² − 3²|25 − 9|√16",
+      "text": "La longueur de l’échelle correspond à l’hypoténuse."
+    }
+  }
+}

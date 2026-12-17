@@ -1,13 +1,15 @@
 /**
- * Syllabe à trous (type 5) : toujours 2 lettres CV ou VC.
- * Voyelles / Consonnes I–III : pas de digrammes complexes (an, eau, ch…).
+ * Syllabe à trous (type 5) : couple CV/VC ou graphie complexe complète.
+ * On ne masque jamais une autre occurrence muette de la même lettre.
  * Le blanc ne doit pas non plus chevaucher un son complexe voisin
  * (ex. bouleau → pas [bo]uleau : o fait partie de ou).
  */
 import { displayVocabLabel, isCompoundVocabLabel } from '@/francais/display-vocab-label'
 import { tokenizeAlpha } from '@/jeux/alpha-phonics'
 import type { SoutienComplete, SoutienVowelBank } from './banks'
-import { E_NOUN_ARTICLES, eSoundSegments } from './e-sound'
+import { E_NOUN_ARTICLES } from './e-sound'
+import { lessonPhonemeSegmentsFromGraphemes } from './phoneme'
+import { wordReading } from './word-reading'
 
 const VOWEL_RE = /[aeiouyàâäéèêëïîôöùûüœæ]/i
 
@@ -94,22 +96,9 @@ export function isSimpleSoutienTheme(bank: SoutienVowelBank): boolean {
   return true
 }
 
-function blankContainsLesson(blank: string, graphemes: readonly string[], allowComplex: boolean): boolean {
-  const lower = blank.toLowerCase()
-  for (const g of graphemes) {
-    const gl = g.toLowerCase()
-    if (gl.length === 1) {
-      if (lower.includes(gl)) return true
-      continue
-    }
-    // Sons complexes : le digramme entier peut être le blanc.
-    if (allowComplex && (lower === gl || lower.includes(gl))) return true
-  }
-  return false
-}
-
 /**
- * Trouve un blanc CV ou VC de 2 lettres portant la lettre / le son de la leçon.
+ * Cherche un couple CV/VC contenant le son vérifié à cette position précise.
+ * Une graphie insécable (qu, ch, eau, ain…) est masquée en entier.
  */
 export function findCvVcBlank(
   rawWord: string,
@@ -117,63 +106,35 @@ export function findCvVcBlank(
   allowComplex: boolean,
   sound?: string,
 ): { before: string; blank: string; after: string } | null {
-  const word = displayVocabLabel(rawWord).normalize('NFC').replace(/\s+/g, '')
-  if (word.length < 2) return null
-
-  type Cand = { index: number; blank: string; score: number }
-  const cands: Cand[] = []
-  const pronouncedE: Array<{ start: number; end: number }> = []
-  if (sound === '/ə/') {
-    let start = 0
-    for (const segment of eSoundSegments(word)) {
-      const end = start + segment.text.length
-      if (segment.hit) pronouncedE.push({ start, end })
-      start = end
+  const word = displayVocabLabel(rawWord).normalize('NFC')
+  if (word.length < 2 || /\s/u.test(word)) return null
+  const cands: { index: number; blank: string; score: number }[] = []
+  const reading = wordReading(word)
+  const segments = lessonPhonemeSegmentsFromGraphemes(word, graphemes, sound)
+  let index = 0
+  for (const segment of segments) {
+    const start = index
+    index += segment.text.length
+    if (!segment.hit) continue
+    if (segment.text.length > 1) {
+      if (allowComplex || sound === '/ə/' || segment.text.toLowerCase() === 'qu') {
+        cands.push({ index: start, blank: segment.text, score: 7 })
+      }
+      continue
+    }
+    for (const pos of [start, start - 1]) {
+      const blank = word.slice(pos, pos + 2)
+      if (pos < 0 || blank.length !== 2 || ![...blank].every(isLetter)) continue
+      const [a, b] = [isVowel(blank[0]!), isVowel(blank[1]!)]
+      if (a === b) continue
+      if (reading) {
+        const neighbor = reading.groups.find(g => g.start === (pos === start ? start + 1 : start - 1))
+        if (!neighbor?.sound || neighbor.spelling.length !== 1) continue
+      } else if (!allowComplex && blankSpansComplexGrapheme(word, pos, 2)) continue
+      if (!allowComplex && COMPLEX_BLANKS.has(blank.toLowerCase())) continue
+      cands.push({ index: pos, blank, score: (pos === 0 ? 4 : 0) + (a ? 0 : 2) })
     }
   }
-
-  for (let i = 0; i < word.length - 1; i++) {
-    const a = word[i]!
-    const b = word[i + 1]!
-    if (!isLetter(a) || !isLetter(b)) continue
-    const aV = isVowel(a)
-    const bV = isVowel(b)
-    const isCV = !aV && bV
-    const isVC = aV && !bV
-    const blank = word.slice(i, i + 2)
-    const isEGraph = sound === '/ə/' && /^(?:eu|œu)$/iu.test(blank)
-    if (!isCV && !isVC && !isEGraph) continue
-    if (!allowComplex && COMPLEX_BLANKS.has(blank.toLowerCase())) continue
-    // Hors sons complexes : o+u, a+n, c+h… ne doivent pas couper le blanc.
-    if (!allowComplex && blankSpansComplexGrapheme(word, i, 2)) continue
-    const hasSound = sound === '/ə/'
-      ? pronouncedE.some(({ start, end }) => start >= i && end <= i + 2)
-      : blankContainsLesson(blank, graphemes, allowComplex)
-    if (!hasSound) continue
-    // Préférer début de mot, puis CV.
-    let score = 0
-    if (i === 0) score += 4
-    if (isCV) score += 2
-    if (graphemes.some((g) => g.length === 1 && blank.toLowerCase().includes(g.toLowerCase()))) {
-      score += 1
-    }
-    cands.push({ index: i, blank, score })
-  }
-
-  // Sons complexes : accepter aussi un digramme exact de 2 lettres (ch, ou, an…).
-  if (allowComplex && cands.length === 0) {
-    const needles = [...graphemes].filter((g) => g.length >= 2).sort((a, b) => b.length - a.length)
-    for (const g of needles) {
-      const gl = g.toLowerCase()
-      if (gl.length !== 2) continue
-      const idx = word.toLowerCase().indexOf(gl)
-      if (idx < 0) continue
-      const blank = word.slice(idx, idx + 2)
-      cands.push({ index: idx, blank, score: 3 })
-      break
-    }
-  }
-
   if (cands.length === 0) return null
   cands.sort((a, b) => b.score - a.score || a.index - b.index)
   const best = cands[0]!
@@ -198,7 +159,7 @@ export function completesFromType1Words(
     const key = word.toLowerCase()
     if (!key || seen.has(key)) continue
     const found = findCvVcBlank(word, bank.graphemes, allowComplex, bank.sound)
-    if (!found || found.blank.length !== 2) continue
+    if (!found) continue
     seen.add(key)
     out.push({
       article: (bank.id === 'e' ? E_NOUN_ARTICLES[key] : undefined) ?? articleFor(word),

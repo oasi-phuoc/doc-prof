@@ -9,10 +9,11 @@ import {
   deleteFiche,
   fichesApiConfigured,
   isFicheSessionError,
-  listFiches,
+  listLibraryFiches,
+  type LibraryFiche,
 } from '@/fiches/api'
 import { ficheLoginHref } from './routing'
-import { stageFicheNavigation, type SavedFiche } from '@/fiches/recipe'
+import { stageFicheNavigation, UNAVAILABLE_GRAMMAR_NOTICE, type SavedFiche } from '@/fiches/recipe'
 import { canReuseLogistiqueEvaluation, reuseLogistiqueEvaluation } from '@/logistique/model'
 import { randomSeed } from '@/math/rng'
 import type { Domain } from '@/math/types'
@@ -23,7 +24,8 @@ type Library = 'fiches' | 'tcf' | 'tpm' | 'alpha' | 'soutien'
 
 const TPM_DOMAINS = new Set<Domain>(['tpm', 'tcm-csc', 'tcm-cfr'])
 
-function ficheLibrary(fiche: SavedFiche): Library {
+function ficheLibrary(fiche: LibraryFiche): Library {
+  if (!fiche.recipe) return 'fiches'
   if (fiche.recipe.bookKind === 'alpha' || fiche.recipe.bookKind === 'soutien') return fiche.recipe.bookKind
   const domains = fiche.domains
   if (domains.length > 0 && domains.every(isTpfFamilyDomain)) return 'tcf'
@@ -41,7 +43,7 @@ function formatUpdated(value: string): string {
   return date.toLocaleDateString('fr-CH', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
-function emptyCopy(library: Library, fiches: SavedFiche[], query: string): string {
+function emptyCopy(library: Library, fiches: LibraryFiche[], query: string): string {
   const hasAny = fiches.some((fiche) => ficheLibrary(fiche) === library)
   const searching = query.trim().length > 0 || hasAny
   if (library === 'alpha' || library === 'soutien') {
@@ -66,7 +68,7 @@ export function SavedFichesPage({
   onLogout: () => void
 }) {
   const [configured] = useState(fichesApiConfigured)
-  const [fiches, setFiches] = useState<SavedFiche[]>([])
+  const [fiches, setFiches] = useState<LibraryFiche[]>([])
   const [query, setQuery] = useState('')
   const [domainFilter, setDomainFilter] = useState<Domain | 'tous'>('tous')
   const [sort, setSort] = useState<'domaine' | 'nom' | 'date'>('domaine')
@@ -85,7 +87,7 @@ export function SavedFichesPage({
     let cancelled = false
     setLoading(true)
     setError(null)
-    void listFiches()
+    void listLibraryFiches()
       .then(rows => {
         if (!cancelled) setFiches(rows)
       })
@@ -120,7 +122,7 @@ export function SavedFichesPage({
     const rows = fiches.filter((fiche) => {
       const inLibrary = ficheLibrary(fiche) === library
       if (!inLibrary) return false
-      const nameOk = !needle || `${fiche.name} ${fiche.recipe.savedBy ?? ''}`.toLowerCase().includes(needle)
+      const nameOk = !needle || `${fiche.name} ${fiche.recipe?.savedBy ?? ''}`.toLowerCase().includes(needle)
       const domainOk =
         library === 'alpha' || library === 'soutien' || domainFilter === 'tous' || fiche.domains.includes(domainFilter)
       return nameOk && domainOk
@@ -161,7 +163,7 @@ export function SavedFichesPage({
     onOpenGenerator()
   }
 
-  const confirmDelete = async (fiche: SavedFiche) => {
+  const confirmDelete = async (fiche: LibraryFiche) => {
     const reconnect = ficheLoginHref('fiches')
     setError(null)
     try {
@@ -281,8 +283,9 @@ export function SavedFichesPage({
                   <div className="fiches-row-text">
                     <strong>{fiche.name}</strong>
                     {fiche.readOnly && <span>Partagée en lecture</span>}
-                    {(fiche.recipe.pages[0]?.customMathAssessment || fiche.recipe.pages[0]?.customFrenchAssessment) && <span>Évaluation personnalisée</span>}
-                    {fiche.recipe.savedBy && <span>Enregistré par {fiche.recipe.savedBy}</span>}
+                    {!fiche.recipe && <span className="access-error">{UNAVAILABLE_GRAMMAR_NOTICE}</span>}
+                    {(fiche.recipe?.pages[0]?.customMathAssessment || fiche.recipe?.pages[0]?.customFrenchAssessment) && <span>Évaluation personnalisée</span>}
+                    {fiche.recipe?.savedBy && <span>Enregistré par {fiche.recipe.savedBy}</span>}
                     <span>
                       {fiche.domains.map(domainLabel).join(' · ')}
                       {formatUpdated(fiche.updatedAt) ? ` — ${formatUpdated(fiche.updatedAt)}` : ''}
@@ -301,7 +304,7 @@ export function SavedFichesPage({
                       </>
                     ) : (
                       <>
-                        {library === 'alpha' || library === 'soutien' ? (
+                        {!fiche.recipe ? null : library === 'alpha' || library === 'soutien' ? (
                           <button
                             className="button small"
                             type="button"
@@ -323,12 +326,12 @@ export function SavedFichesPage({
                             Ouvrir
                           </button>
                         )}
-                        {library === 'fiches' && canReuseLogistiqueEvaluation(fiche.recipe) && (
+                        {fiche.recipe && library === 'fiches' && canReuseLogistiqueEvaluation(fiche.recipe) && (
                           <button type="button" className="button small" onClick={() => reuseEvaluation(fiche)}>
                             Nouveau tirage
                           </button>
                         )}
-                        <button className="button small" type="button" onClick={() => openInteractive(fiche.recipe, fiche.name, fiche.id)}>Jouer cette fiche</button>
+                        {fiche.recipe && <button className="button small" type="button" onClick={() => openInteractive(fiche.recipe, fiche.name, fiche.id)}>Jouer cette fiche</button>}
                         {!fiche.readOnly && (
                           <button className="topbar-text-btn" type="button" onClick={() => setPendingDelete(fiche.id)}>
                             Supprimer

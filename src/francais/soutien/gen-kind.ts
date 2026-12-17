@@ -26,7 +26,7 @@ import {
 } from './phoneme'
 import { buildWordSearch, wordSearchHitCells } from './word-search'
 import { resolveGameImageSrc } from '@/jeux/image-resolve'
-import { isSoutienType1Word, type1WordPool, type1Words } from './type1-words'
+import { introductoryWords, isSoutienType1Word, type1WordPool, type1Words } from './type1-words'
 import { syllabifyFr } from './syllabify-fr'
 import type { SoutienBatch, SoutienGenerateOptions } from './generate-options'
 import { generateSoutienOrder, hasSoutienOrderFilters, SOUTIEN_ORDER_INSTRUCTION } from './order-options'
@@ -37,6 +37,7 @@ import {
   SOUTIEN_LISTEN_MAX,
   SOUTIEN_SYLLABLE_PAIR_MAX,
   buildSyllableReadingList,
+  chooseWithContrasts,
   countSoundInPhrase,
   joinSoutienOrder,
   letterGrid,
@@ -83,18 +84,11 @@ function curatedPhrases(
 ): string[] | null {
   const minHits = 3
   /** Uniquement le fichier `phrases/<son>.json` de la fiche. */
-  const candidates = soutienPhrasesForSonOrAll(bank.id, level)
-  const pool = bank.id === 'e' || bank.sound === '/i/'
-    ? candidates.filter(({ word }) => wordHasLessonLetter(word, bank))
-    : candidates
+  const pool = soutienPhrasesForSonOrAll(bank.id, level)
   const rich = pool.filter((r) => countSoundInPhrase(r.sentence, bank) >= minHits)
   const source = rich.length > 0 ? rich : pool.filter((r) => countSoundInPhrase(r.sentence, bank) >= 1)
   if (source.length === 0) return null
-  const unique = new Map<string, string>()
-  for (const row of source) {
-    if (!unique.has(row.sentence)) unique.set(row.sentence, row.sentence)
-  }
-  return shuffle(rng, [...unique.values()]).slice(0, want)
+  return chooseWithContrasts(rng, bank, source.map(row => row.sentence), want, 'phrases')
 }
 
 export function genKind(
@@ -106,7 +100,9 @@ export function genKind(
   options?: SoutienGenerateOptions,
 ): SoutienBatch {
   const n = Math.max(1, count)
-  const soundLabel = bank.id === 'e' ? 'E (« e », « eu », « œu »)' : bank.sound
+  const soundLabel = bank.id === 'e' ? 'E (« e », « eu », « œ », « œu »)' : bank.sound
+  const vocabPrompt = bank.id === 'h' ? 'Ces mots contiennent un h silencieux.'
+    : `On entend le son ${soundLabel} dans ces mots.`
 
   switch (kind) {
     case 'memo-son': return soundMemoBatch(bank)
@@ -141,7 +137,7 @@ export function genKind(
       const want = Math.max(1, Math.min(16, vocabCap))
       const rawWords = libreEntries
         ? libreEntries.map((e) => e.label)
-        : type1Words(bank, rng, want)
+        : alphaCols ? introductoryWords(bank, rng, want) : type1Words(bank, rng, want)
       const entries = (
         libreEntries ??
         soutienEntriesWithImages(rawWords).map((e) => ({
@@ -162,12 +158,12 @@ export function genKind(
               : 4
       const rows = Math.max(1, Math.ceil(total / cols))
       return {
-        instruction: `On entend le son ${soundLabel} dans ces mots.`,
+        instruction: vocabPrompt,
         preferredColumns: 1,
         items: [
           {
             layout: 'vocab-table',
-            prompt: `On entend le son ${soundLabel} dans ces mots.`,
+            prompt: vocabPrompt,
             vocabEntries: entries,
             vocabRows: rows,
             vocabCols: cols,
@@ -214,7 +210,7 @@ export function genKind(
        */
       const want = Math.max(1, Math.min(SOUTIEN_SYLLABLE_PAIR_MAX, n))
       const colCount = options?.columns === 1 ? 1 : 2
-      const type1 = options?.type1Words ?? type1Words(bank, rng, options?.alphaVocabCount ?? 16)
+      const type1 = options?.type1Words ?? (options?.alphaVocabCount ? introductoryWords(bank, rng, options.alphaVocabCount) : type1Words(bank, rng, 16))
       const pool = compoundsForType1Words(bank, type1)
       const compounds = shuffle(rng, pool).slice(0, Math.min(want, pool.length))
       const mid = colCount === 2 ? Math.ceil(compounds.length / 2) : compounds.length
@@ -272,7 +268,7 @@ export function genKind(
               return {
                 article: row.article.trim() || 'Un',
                 before: row.before,
-                blank: row.blank.slice(0, 2),
+                blank: row.blank,
                 after: row.after,
                 word,
                 imageSrc: row.imageHidden ? undefined : row.imageSrc || soutienImageFor(raw) || soutienImageFor(word),
@@ -280,7 +276,7 @@ export function genKind(
               }
             })
         : (() => {
-            const type1 = type1Words(bank, rng, Math.max(18, want))
+            const type1 = shuffle(rng, type1WordPool(bank))
             const built = completesFromType1Words(bank, type1)
             return shuffle(rng, built)
               .map((row) => ({
@@ -297,7 +293,7 @@ export function genKind(
           })()
       const rows = Math.max(1, Math.ceil(pool.length / cols))
       return {
-        instruction: 'Écoutez et Complétez les mots.',
+        instruction: 'Écoutez et complétez les mots.',
         preferredColumns: 1,
         items: [
           {
@@ -322,7 +318,7 @@ export function genKind(
       const posCount = Math.max(1, Math.min(need, Math.ceil(need * 0.55)))
       const negCount = Math.max(0, need - posCount)
       const positives = shuffle(rng, soundPool).slice(0, Math.min(posCount, soundPool.length))
-      const negatives = shuffle(rng, negPool).slice(0, negCount)
+      const negatives = chooseWithContrasts(rng, bank, negPool, negCount, 'words')
       let optionsList = shuffle(rng, [...positives, ...negatives])
       if (optionsList.length < need) {
         const extra = shuffle(rng, [...soundPool, ...negPool]).filter(
@@ -330,21 +326,15 @@ export function genKind(
         )
         optionsList = [...optionsList, ...extra].slice(0, need)
       }
-      // Repli si la banque audio est trop petite.
-      if (optionsList.length < need) {
-        const fallback = shuffle(rng, [...targetWords, ...otherWords(bank)]).filter(
-          (w) => !optionsList.some((p) => p.toLowerCase() === w.toLowerCase()),
-        )
-        optionsList = [...optionsList, ...fallback].slice(0, need)
-      }
       optionsList = optionsList.slice(0, need)
-      const positiveSet = new Set(targetWords.map((w) => w.toLowerCase()))
-      const checked = optionsList.filter((w) => positiveSet.has(w.toLowerCase()))
+      const checked = optionsList.filter(w => wordHasLessonSound(w, bank))
       const audios = optionsList.map((w) => soutienAudioFor(w))
       const shown = optionsList.map(displayVocabLabel)
       const shownChecked = checked.map(displayVocabLabel)
       return {
-        instruction: `Écoutez les mots et cochez quand vous entendez le son ${soundLabel}.`,
+        instruction: bank.id === 'h'
+          ? 'Écoutez les mots et cochez ceux qui s’écrivent avec un h silencieux.'
+          : `Écoutez les mots et cochez quand vous entendez le son ${soundLabel}.`,
         preferredColumns: 1,
         items: [
           {
@@ -363,22 +353,13 @@ export function genKind(
       /** Grille images fluide ; positifs = son (au/eau admis pour /o/). Uniquement mots avec image fichier. */
       const cols = Math.max(3, Math.min(5, Math.round(options?.columns ?? 3) || 3))
       const need = Math.max(1, Math.min(SOUTIEN_LISTEN_MAX, n))
-      const withImg = (list: readonly string[]) => list.filter((w) => isSoutienType1Word(w))
+      const withImg = (list: readonly string[]) => list.filter((w) => isSoutienType1Word(w) && soutienAudioFor(w))
       const soundPool = lessonWordsBySound(bank)
       const posPool = withImg(soundPool)
-      const negPool = withImg([
-        ...otherWords(bank),
-        ...bank.completes.map((c) => c.word).filter((w) => !wordHasLessonSound(w, bank)),
-        ...bank.syllableItems
-          .map((item) => item.word)
-          .filter((w) => !wordHasLessonSound(w, bank)),
-      ])
+      const negPool = withImg(otherWords(bank))
       const posCount = Math.max(1, Math.min(need, Math.ceil(need * 0.55)))
       const positives = shuffle(rng, posPool).slice(0, Math.min(posCount, posPool.length))
-      const negatives = shuffle(
-        rng,
-        negPool.filter((w) => !positives.some((p) => p.toLowerCase() === w.toLowerCase())),
-      ).slice(0, Math.max(0, need - positives.length))
+      const negatives = chooseWithContrasts(rng, bank, negPool, need - positives.length, 'words')
       let pool = shuffle(rng, [...positives, ...negatives])
       if (pool.length < need) {
         const extra = withImg([...soundPool, ...otherWords(bank)]).filter(
@@ -398,12 +379,13 @@ export function genKind(
       pool = paired.map((p) => p.w)
       const finalImages = paired.map((p) => p.img)
       const audios = pool.map((w) => soutienAudioFor(w))
-      const positiveSet = new Set(soundPool.map((w) => w.toLowerCase()))
-      const checked = pool.filter((w) => positiveSet.has(w.toLowerCase()))
+      const checked = pool.filter(w => wordHasLessonSound(w, bank))
       const shown = pool.map(displayVocabLabel)
       const shownChecked = checked.map(displayVocabLabel)
       return {
-        instruction: `Écoutez les mots et cochez quand vous entendez le son ${soundLabel}.`,
+        instruction: bank.id === 'h'
+          ? 'Écoutez les mots et cochez ceux qui s’écrivent avec un h silencieux.'
+          : `Écoutez les mots et cochez quand vous entendez le son ${soundLabel}.`,
         preferredColumns: 1,
         items: [
           {
@@ -424,37 +406,13 @@ export function genKind(
       /** Grille fluide ; count = nb de cartes ; colonnes 1–3 ; ≥ 2 syllabes orales avec le son. */
       const cols = Math.max(1, Math.min(3, Math.round(options?.columns ?? 3) || 3))
       const need = Math.max(1, Math.min(18, n))
-      const pool = shuffle(
-        rng,
-        bank.syllableItems.filter(
-          (item) =>
-            syllabifyFr(item.word).length >= 2 &&
-            (wordHasLessonLetter(item.word, bank) || wordHasLessonSound(item.word, bank)),
-        ),
-      )
-      let chosen = pool.filter((item) => {
-        const raw = item.word.trim()
-        const word = displayVocabLabel(raw)
-        return Boolean(
-          resolveGameImageSrc(raw) || soutienImageFor(raw) || soutienImageFor(word),
-        )
-      })
-      if (chosen.length < need) {
-        const rest = bank.syllableItems.filter(
-          (item) =>
-            syllabifyFr(item.word).length >= 2 &&
-            !chosen.some((t) => t.word.toLowerCase() === item.word.toLowerCase()) &&
-            Boolean(
-              resolveGameImageSrc(item.word) ||
-                soutienImageFor(item.word) ||
-                soutienImageFor(displayVocabLabel(item.word)),
-            ),
-        )
-        chosen = [...chosen, ...shuffle(rng, rest)]
-      }
-      chosen = chosen.slice(0, need)
+      const chosen = shuffle(rng, bank.syllableItems.filter(({ word, parts }) =>
+        parts.length >= 2 && isSoutienType1Word(word) && lessonSyllableHits(parts, bank).length > 0,
+      )).slice(0, need)
       return {
-        instruction: `À quelle syllabe entendez-vous le son ${soundLabel} ?`,
+        instruction: bank.id === 'h'
+          ? 'Dans quelle syllabe écrivez-vous un h silencieux ?'
+          : `À quelle syllabe entendez-vous le son ${soundLabel} ?`,
         preferredColumns: 1,
         items: [
           {
@@ -553,7 +511,8 @@ export function genKind(
         })
         .filter((row): row is NonNullable<typeof row> => Boolean(row))
       return {
-        instruction: bank.id === 'e'
+        instruction: bank.id === 'h' ? 'Écrivez le mot avec un h silencieux à l’aide des lettres.'
+          : bank.id === 'e'
           ? `Écrivez le mot à l’aide des lettres. On entend le son ${soundLabel} dans ce mot.`
           : `Écrivez le mot à l’aide des lettres. Le mot contient « ${bank.letterUpper} ». On entend ${bank.sound}.`,
         preferredColumns: 1,
@@ -668,7 +627,8 @@ export function genKind(
         count: countSoundInPhrase(phrase, bank),
       }))
       return {
-        instruction: `Combien de fois entendez-vous le son ${soundLabel} ?`,
+        instruction: bank.id === 'h' ? 'Combien de h silencieux voyez-vous ?'
+          : `Combien de fois entendez-vous le son ${soundLabel} ?`,
         preferredColumns: 1,
         items: [
           {

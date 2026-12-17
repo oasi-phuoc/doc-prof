@@ -13,7 +13,7 @@ export const SOUND_MEMO_EXAMPLES: Readonly<Partial<Record<string, readonly Sound
   'd': [['d', 'au', 'dauphin'], ['d', 'é', 'dé'], ['d', 'in', 'dinde'], ['d', 'o', 'domino'], ['d', 'ou', 'douche']],
   'g-g': [['g', 'au', 'gaufre'], ['g', 'o', 'gomme'], ['g', 'ou', 'goutte'], ['gu', 'i', 'guitare'], ['g', 're', 'grenouille']],
   'g-j': [['g', 'i', 'girafe'], ['g', 'e', 'genou'], ['g', 'i', 'gilet'], ['g', 'y', 'gymnase'], ['ge', 'on', 'pigeon']],
-  'k': [['k', 'a', 'kayak'], ['k', 'i', 'kiwi'], ['k', 'o', 'koala'], ['k', 'a', 'karaté'], ['k', 'é', 'kébab']],
+  'k': [['k', 'a', 'kayak'], ['k', 'i', 'kiwi'], ['k', 'o', 'koala'], ['k', 'a', 'karaté'], ['k', 'e', 'kebab']],
   'p': [['p', 'a', 'panier'], ['p', 'é', 'pélican'], ['p', 'i', 'pile'], ['p', 'o', 'potiron'], ['p', 'ou', 'poupée']],
   'q': [['qu', 'a', 'quatre'], ['qu', 'in', 'quinze'], ['qu', 'ai', 'quai'], ['qu', 'i', 'quiche'], ['qu', 'ar', 'quartier']],
   't': [['t', 'a', 'tablier'], ['t', 'é', 'téléphone'], ['t', 'i', 'tigre'], ['t', 'o', 'tomate'], ['t', 'u', 'tulipe']],

@@ -1,3 +1,5 @@
+import { wordReading } from './word-reading'
+
 /**
  * Découpe en syllabes orales (FLE) — noyaux vocaliques entendus.
  * Ex. : famille → fa-mille · billard → bi-liard · baleine → ba-leine
@@ -294,6 +296,8 @@ function oralVowelIndices(toks: Tok[]): number[] {
  * Retourne au moins un segment (mot entier si monosyllabe / échec).
  */
 export function syllabifyFr(raw: string): string[] {
+  const reading = wordReading(raw)
+  if (reading) return [...reading.parts]
   const word = normalizeWord(raw)
   if (!word) return []
   if (word.includes('-')) {

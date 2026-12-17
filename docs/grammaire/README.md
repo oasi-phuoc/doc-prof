@@ -1,5 +1,7 @@
 # Reprise de la grammaire
 
+[Plan de refonte FLE](plan-refonte-fle.md) · [Suivi des 44 leçons](programme-fle-modifiable.xlsx) · [Guides pédagogiques](programme-fle-guides.pdf)
+
 Les activités par niveau sont suivies dans le [bilan des banques graduées](implementation/README.md). Les 160 situations de la première banque de communication sont conservées dans le [registre des scènes](images-a-preparer.json). Les situations illustrées sont disponibles en [fiches de lecture, d’écrit et d’oral](fiches-communication-illustrees.md). La [compréhension orale](co-import/README.md) garde sa banque dans le générateur.
 
 Le **Vocabulaire illustré** apparaît à la suite de la théorie dans les sous-thèmes concernés. La provenance des cartes est indiquée dans la [banque de vocabulaire](../../src/grammaire/media/word-vocab/bank.json).

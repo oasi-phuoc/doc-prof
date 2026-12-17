@@ -9744,7 +9744,7 @@
           },
           {
             "id": "gp-i4-a2-doc-010-q2",
-            "prompt": "Où est-ce qu’et à quelle heure le repas commence ?",
+            "prompt": "Le repas commence où et à quelle heure ?",
             "response": "short",
             "answers": [
               "Dans la salle commune du rez-de-chaussée, à dix-neuf heures."
@@ -9948,7 +9948,7 @@
           },
           {
             "id": "gp-i4-a2-doc-013-q2",
-            "prompt": "Quand est-ce qu’et où le rendez- vous doit avoir lieu ?",
+            "prompt": "Le rendez-vous a lieu quand et où ?",
             "response": "short",
             "answers": [
               "Mardi à dix heures, dans le bureau du destinataire."
@@ -10285,7 +10285,7 @@
           },
           {
             "id": "gp-i4-a2-doc-018-q2",
-            "prompt": "Où est-ce qu’et quand la grande affiche doit être installée ?",
+            "prompt": "Où et quand est-ce qu’on doit installer la grande affiche ?",
             "response": "short",
             "answers": [
               "Dans le hall lundi matin, avant l’ouverture."

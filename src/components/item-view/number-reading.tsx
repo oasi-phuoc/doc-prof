@@ -27,6 +27,25 @@ const markedWords: Record<number, string> = {
   70: 'sept[an]t(e)', 80: '(h)uit[an]t(e)', 90: 'non[an]t(e)', 100: 'c[en](t)',
 }
 
+export function FrenchNumberTable() {
+  return (
+    <table className="theory-table has-col-head" aria-label="Les nombres en chiffres et en lettres">
+      <thead><tr><th scope="col">1 à 10</th><th scope="col">11 à 20</th><th scope="col">Après 20</th></tr></thead>
+      <tbody>
+        {chart.map((row, index) => <tr key={index}>{row.map(number => (
+          <td key={number}>
+            <span className="french-number-digit">{number}</span>
+            <span>{(markedWords[number] ?? numberToFrench(number)).split(/(\[[^\]]+\]|\([^)]+\))/u).map((part, i) =>
+              part.startsWith('[') ? <span key={i} className="french-number-sound">{part.slice(1, -1)}</span>
+                : part.startsWith('(') ? <span key={i} className="french-number-silent">{part.slice(1, -1)}</span>
+                  : part)}</span>
+          </td>
+        ))}</tr>)}
+      </tbody>
+    </table>
+  )
+}
+
 export function FrenchNumberChart({ title, withSummary }: { title: string; withSummary: boolean }) {
   return (
     <StudyTheorySheet className="french-number-chart" data-math-model>
@@ -36,20 +55,7 @@ export function FrenchNumberChart({ title, withSummary }: { title: string; withS
         <p>Je passe de l’écriture en chiffres à l’écriture en lettres.</p>
       </MathTheoryPanel>
       <MathTheoryPanel title="Je découvre">
-        <table className="theory-table has-col-head" aria-label="Les nombres en chiffres et en lettres">
-          <thead><tr><th scope="col">1 à 10</th><th scope="col">11 à 20</th><th scope="col">Après 20</th></tr></thead>
-          <tbody>
-            {chart.map((row, index) => <tr key={index}>{row.map(number => (
-              <td key={number}>
-                <span className="french-number-digit">{number}</span>
-                <span>{(markedWords[number] ?? numberToFrench(number)).split(/(\[[^\]]+\]|\([^)]+\))/u).map((part, i) =>
-                  part.startsWith('[') ? <span key={i} className="french-number-sound">{part.slice(1, -1)}</span>
-                    : part.startsWith('(') ? <span key={i} className="french-number-silent">{part.slice(1, -1)}</span>
-                      : part)}</span>
-              </td>
-            ))}</tr>)}
-          </tbody>
-        </table>
+        <FrenchNumberTable />
         <WorksheetImage className="french-number-writing-table" src={numberWritingTable} width={920} height={258}
           alt="Centaines, 2 → deux cent. Dizaines et unités, 43 → quarante-trois. Nombre entier, 243 → deux cent quarante-trois." />
       </MathTheoryPanel>

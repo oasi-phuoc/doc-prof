@@ -1,6 +1,7 @@
 /** Helpers privés pour genKind Soutien FR. */
 import { int, pick, shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PhraseToken } from '@/math/types'
+import { READING_WORDS, wordReading } from './word-reading'
 import type { SoutienVowelBank } from './banks'
 import {
   ALL_VOCAB_LABELS,
@@ -21,6 +22,17 @@ const DISTRACTORS_BY_BANK = new WeakMap<SoutienVowelBank, readonly string[]>()
 export function otherWords(bank: SoutienVowelBank): readonly string[] {
   const cached = DISTRACTORS_BY_BANK.get(bank)
   if (cached) return cached
+  // Pour Y, opposer la même lettre dans « pyramide » et « crayon ».
+  // Écarter les mots où on entend aussi /i/, par exemple « tuyau » (/ij/).
+  if (bank.id === 'y') {
+    const words = READING_WORDS.map(item => item.label).filter(word =>
+      !/[- ]/u.test(word) && !wordHasLessonSound(word, bank) &&
+      wordReading(word)?.groups.some(g => g.spelling === 'y' && g.sound === '/j/'),
+    )
+    const pool = words.filter(word => !word.endsWith('s') || !words.includes(word.slice(0, -1)))
+    DISTRACTORS_BY_BANK.set(bank, pool)
+    return pool
+  }
   const own = new Set(lessonWordsBySound(bank).map((w) => w.toLowerCase()))
   const fallback = [
     'chat',
@@ -41,10 +53,45 @@ export function otherWords(bank: SoutienVowelBank): readonly string[] {
     'vélo',
   ]
   const pool = ALL_VOCAB_LABELS.length > 0 ? ALL_VOCAB_LABELS : fallback
-  const words = pool.filter((w) => !own.has(w.toLowerCase()) && !wordHasLessonSound(w, bank) &&
+  const words = pool.filter((w) => wordReading(w) && !own.has(w.toLowerCase()) && !wordHasLessonSound(w, bank) &&
     (bank.sound !== '/i/' || !/[yÿ]/iu.test(w)))
   DISTRACTORS_BY_BANK.set(bank, words)
   return words
+}
+
+// Les groupes sont vérifiés dans la transcription. Ainsi « banane » ne donne
+// pas de faux « an », et « maman » reste une réponse positive pour A.
+const VOWEL_CONTRASTS: Record<string, readonly string[]> = {
+  a: ['an', 'au'],
+  i: ['in', 'ain'],
+  y: ['y'],
+  o: ['ou', 'on'],
+  u: ['ou', 'eu', 'au'],
+  e: ['en', 'eau', 'ei'],
+}
+
+/** Dans une phrase, vérifier le mot porteur du contraste en entier.
+ * Dans les écoutes, la liste est déjà filtrée par ressource disponible. */
+export function chooseWithContrasts(
+  rng: Rng, bank: SoutienVowelBank, pool: readonly string[], count: number, mode: 'words' | 'phrases',
+): string[] {
+  if (count <= 0) return []
+  const rows = shuffle(rng, [...new Set(pool)])
+  const contrasts = VOWEL_CONTRASTS[bank.id]
+  if (!contrasts) return rows.slice(0, count)
+  const selected = new Set<string>()
+  for (const spelling of shuffle(rng, contrasts)) {
+    const match = rows.find(row => {
+      if (selected.has(row) || !row.toLowerCase().includes(spelling)) return false
+      const words = mode === 'phrases' ? row.match(/\p{L}+/gu) ?? [] : [row]
+      return words.some(word => wordReading(word)?.groups.some(g => g.spelling === spelling && (spelling === 'y' ? g.sound === '/j/' : g.sound))
+        && !wordHasLessonSound(word, bank))
+    })
+    if (match) selected.add(match)
+    if (selected.size === count) break
+  }
+  const examples = [...selected, ...rows.filter(row => !selected.has(row))].slice(0, count)
+  return shuffle(rng, examples)
 }
 
 /** Type 2 : tableau cols×rows ; le nombre de questions = nombre de lignes (max 15). */

@@ -1,7 +1,7 @@
 import { logistiqueAccessDomains } from '../../../src/logistique/domains'
 
 export interface AccountsDB {
- prepare(sql: string): { bind(...values: unknown[]): ReturnType<AccountsDB['prepare']>; run(): Promise<unknown>; first<T>(): Promise<T | null> }
+ prepare(sql: string): { bind(...values: unknown[]): ReturnType<AccountsDB['prepare']>; run(): Promise<unknown>; all<T>(): Promise<{ results?: T[] }>; first<T>(): Promise<T | null> }
 }
 export interface AccountsEnv {
  DB: AccountsDB
@@ -76,7 +76,7 @@ async function loginLogistique(request: Request, env: AccountsEnv, reply: Reply)
  if (body instanceof Response) return body
  const code = typeof body.code === 'string' ? body.code.trim() : ''
  if (!code || code.length > 128 || !safeEqual(code, secret)) {
-  return reply(401, { error: 'Code Logistique incorrect. Vérifiez-le et réessayez.' })
+  return reply(401, { error: 'Mot de passe incorrect. Vérifiez et réessayez.' })
  }
 
  const token = 'cfl_' + random()
@@ -119,6 +119,25 @@ export async function createPersonalAccount(request: Request, env: AccountsEnv, 
  if (!row) return reply(409, { error: 'Cette adresse possède déjà un compte.' })
  return reply(201, { user: managedProfile(row), message: 'Compte créé. La personne peut se connecter avec l’adresse et le mot de passe que vous lui communiquez.' })
 }
+// Une adresse exacte reste prioritaire. Les identifiants courts ne sont
+// utilisables que s’ils désignent un seul compte, y compris pour les anciens comptes.
+async function accountForLogin(db: AccountsDB, email: string) {
+ const byEmail = (address: string) => db.prepare('SELECT * FROM users WHERE email = ?').bind(address).first<UserRow>()
+ const exact = await byEmail(email)
+ const login = email.split('@')[0]
+ if (exact || !/^[a-z]{2,6}$/.test(login)) return exact
+
+ const { results = [] } = await db.prepare('SELECT email FROM users WHERE email GLOB ?')
+  .bind(login[0] + '*.*@admin.vs.ch').all<{ email: string }>()
+ const prefix = (part: string) => part.replace(/[^a-z]/g, '').slice(0, 3)
+ const matches = results.filter(candidate => {
+  const [first, ...last] = candidate.email.split('@')[0].split('.')
+  const family = prefix(last.join(''))
+  return family && prefix(first) + family === login
+ })
+ return matches.length === 1 ? byEmail(matches[0].email) : null
+}
+
 export async function handleAccounts(request: Request, env: AccountsEnv, reply: Reply): Promise<Response> {
  const parts = new URL(request.url).pathname.split('/').filter(Boolean)
  if (parts.length !== 2) return reply(404, { error: 'Adresse inconnue.' })
@@ -141,13 +160,13 @@ export async function handleAccounts(request: Request, env: AccountsEnv, reply: 
  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
  const password = typeof body.password === 'string' ? body.password : ''
  if (!validEmail(email)) return reply(400, { error: 'Utilisez votre adresse professionnelle @admin.vs.ch.' })
- if (!password || password.length > 128) return reply(401, { error: 'Adresse ou mot de passe incorrect.' })
- const row = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first<UserRow>()
+ if (!password || password.length > 128) return reply(401, { error: 'Identifiant ou mot de passe incorrect. Essayez avec votre adresse au format prenom.nom.' })
+ const row = await accountForLogin(env.DB, email)
  if (row && row.locked_until > Date.now()) return reply(429, { error: 'Trop de tentatives. Réessayez dans quinze minutes.' })
  const hashed = await passwordHash(password, row?.password_salt ?? 'clairfle-unregistered-address')
  if (!row || !crypto.subtle.timingSafeEqual(encoder.encode(hashed), encoder.encode(row.password_hash))) {
   if (row) await env.DB.prepare('UPDATE users SET failed_logins = failed_logins + 1, locked_until = ? WHERE id = ?').bind(row.failed_logins >= 4 ? Date.now() + 15 * 60000 : 0, row.id).run()
-  return reply(401, { error: 'Adresse ou mot de passe incorrect.' })
+  return reply(401, { error: 'Identifiant ou mot de passe incorrect. Essayez avec votre adresse au format prenom.nom.' })
  }
  if (!row.verified_at) return reply(403, { error: 'Ce compte n’est pas actif. Contactez l’administrateur.' })
  await env.DB.prepare('UPDATE users SET failed_logins = 0, locked_until = 0 WHERE id = ?').bind(row.id).run()

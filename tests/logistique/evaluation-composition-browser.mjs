@@ -54,8 +54,8 @@ try {
     const page = await context.newPage()
     page.setDefaultTimeout(15000)
     await page.goto('/acces')
-    await page.getByRole('button', { name: 'Accès logistique' }).click({ timeout: 90000 })
-    await page.getByLabel('Code Logistique').fill(code)
+    await page.getByRole('button', { name: 'Admin LOG', exact: true }).click({ timeout: 90000 })
+    await page.getByLabel('Mot de passe', { exact: true }).fill(code)
     await page.getByRole('button', { name: 'Continuer vers les fiches' }).click()
     await page.waitForURL('**/generateur')
     return page

@@ -1,0 +1,387 @@
+.illustrated-math {
+  --im-blue: #155a99;
+  --im-green: #066b5b;
+  --im-orange: #a44109;
+  --im-paper: #f1f7fc;
+  --im-gap: 1.05em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--im-gap);
+  width: 100%;
+  color: #192e43;
+  font-size: calc(14.5pt * var(--app-font-scale, 1));
+  line-height: 1.42;
+  font-weight: 450;
+  text-align: left;
+  white-space: pre-line;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.a5-half .illustrated-math {
+  font-size: calc(10.6pt * var(--app-font-scale, 1));
+  --im-gap: 0.86em;
+  line-height: 1.36;
+}
+.illustrated-math :is(h2, h3, p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.illustrated-math header {
+  display: block;
+  border-bottom: 2px solid var(--im-blue);
+  padding-bottom: 0.48em;
+}
+.illustrated-math header span {
+  font-size: 0.76em;
+  text-transform: uppercase;
+  color: var(--im-blue);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+.illustrated-math header h2 {
+  font-weight: 750;
+  font-size: 1.52em;
+  line-height: 1.15;
+  margin-top: 0.14em;
+  text-align: left;
+}
+.illustrated-math h3 {
+  font-size: 1.14em;
+  color: var(--im-blue);
+  font-weight: 750;
+  margin-bottom: 0.45em;
+}
+.illustrated-math .im-goal {
+  color: var(--im-blue);
+  font-weight: 600;
+}
+.illustrated-math .im-explain {
+  font-size: 1.04em;
+}
+.illustrated-math :is(.im-drawing, .im-balance, .im-flow) {
+  background: var(--im-paper);
+  border-radius: 0.5em;
+  width: 100%;
+}
+.illustrated-math .im-drawing {
+  height: auto;
+  aspect-ratio: 600/210;
+  display: block;
+  max-width: none;
+  overflow: visible;
+}
+.illustrated-math .im-picture {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  max-height: 17em;
+}
+.illustrated-math .im-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 1.7em 0.2em;
+}
+.im-flow div {
+  text-align: center;
+  position: relative;
+  padding: 0 0.65em;
+}
+.im-flow div + div::before {
+  content: '→';
+  position: absolute;
+  left: -0.5em;
+  top: 30%;
+  color: var(--im-orange);
+  font-weight: 800;
+}
+.im-flow span,
+.im-flow b {
+  display: block;
+}
+.im-flow span {
+  font-size: 0.9em;
+  margin-bottom: 0.6em;
+}
+.im-flow b {
+  font-size: 1.07em;
+  color: var(--im-blue);
+}
+.im-flow div:last-child b {
+  color: var(--im-green);
+}
+.im-balance {
+  padding: 0.55em;
+  font-size: 1.22em;
+  font-weight: 650;
+}
+.im-balance div {
+  display: grid;
+  grid-template-columns: 1fr 2em 1fr;
+  align-items: center;
+  padding: 0.25em 0;
+  color: var(--im-blue);
+}
+.im-balance div:last-child {
+  color: var(--im-green);
+}
+.im-balance span:first-child {
+  text-align: right;
+}
+.im-balance b {
+  text-align: center;
+  color: #131e29;
+}
+.illustrated-math .im-example,
+.illustrated-math .im-key {
+  font-weight: 650;
+  color: var(--im-green);
+  padding: 0.32em 0.9em;
+  border-left: 0.21em solid var(--im-green);
+}
+.illustrated-math :is(.im-words dl > div, .im-cases > div) {
+  display: grid;
+  grid-template-columns: minmax(0, 27%) 1fr;
+  gap: 1em;
+  padding: 0.47em 0;
+  border-top: 1px solid #c3d4e2;
+  overflow-wrap: anywhere;
+}
+.illustrated-math :is(dt, .im-cases b) {
+  font-weight: 700;
+  color: var(--im-blue);
+}
+.illustrated-math strong {
+  color: var(--im-green);
+  font-weight: 700;
+}
+.illustrated-math ol {
+  list-style: none;
+  counter-reset: method;
+}
+.illustrated-math li {
+  position: relative;
+  counter-increment: method;
+  padding-left: 2.25em;
+}
+.illustrated-math li + li {
+  margin-top: 0.68em;
+}
+.illustrated-math li::before {
+  content: counter(method);
+  position: absolute;
+  left: 0;
+  top: 0.02em;
+  width: 1.7em;
+  line-height: 1.7;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 0.86em;
+  font-weight: 750;
+  background: #daecfd;
+  color: #14558f;
+}
+.illustrated-math ol[data-plain] li::before {
+  background: transparent;
+  content: counter(method) '.';
+}
+.illustrated-math .im-tip b {
+  color: var(--im-orange);
+  padding-right: 0.4em;
+}
+.illustrated-math .im-quiz {
+  padding: 1em 1.15em;
+  background: #eaf7f4;
+  border-radius: 0.5em;
+}
+.illustrated-math .im-quiz :is(h3, b) {
+  color: var(--im-green);
+}
+.illustrated-math .im-quiz div {
+  margin-top: 0.7em;
+  padding-top: 0.55em;
+  border-top: 1px solid #add4ca;
+}
+.illustrated-math .im-quiz b {
+  display: block;
+  margin-bottom: 0.16em;
+}
+.illustrated-math .im-fraction {
+  display: inline-grid;
+  vertical-align: middle;
+  line-height: 1.03;
+  font-size: 0.88em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 0.08em 0.1em;
+}
+.illustrated-math .im-fraction span:first-child {
+  border-bottom: 0.08em solid;
+  padding: 0 0.1em 0.07em;
+}
+.illustrated-math .im-fraction span + span {
+  padding-top: 0.08em;
+}
+.illustrated-math table:not(.position-theory-table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  text-align: left;
+  table-layout: fixed;
+}
+.illustrated-math table:not(.position-theory-table) :is(th, td) {
+  padding: 0.25em 0.4em;
+  border: 1px solid #b1c8dc;
+  line-height: 1.22;
+}
+.illustrated-math table:not(.position-theory-table) th {
+  background: #dcecfb;
+  color: var(--im-blue);
+}
+.illustrated-math .im-reference p {
+  margin-bottom: 0.55em;
+}
+.illustrated-math table.im-products :is(td, th) {
+  text-align: center;
+  padding: 0.35em 0;
+}
+.im-products td[data-axis] {
+  background: #d3f1ee;
+}
+.im-products td[data-product] {
+  color: white;
+  background: var(--im-green);
+  font-weight: bold;
+}
+.illustrated-math[data-diagram='birds'] .position-theory-table img {
+  object-fit: contain;
+}
+.illustrated-math[data-diagram='birds'] .position-theory-table :is(td, th) {
+  padding: 0.16em 0.4em;
+  font-size: 0.93em;
+}
+.illustrated-math[data-diagram='francais'] table:not(.position-theory-table) :is(td, th) {
+  padding: 0.23em 0.34em;
+}
+.illustrated-math .im-chart {
+  width: 100%;
+}
+.illustrated-math .im-chart svg {
+  max-height: 17em;
+}
+
+.illustrated-math[data-density] {
+  --im-gap: 0.75em;
+  line-height: 1.34;
+}
+.illustrated-math[data-density] :is(.im-words dl > div, .im-cases > div) {
+  padding-block: 0.34em;
+}
+.illustrated-math[data-density='dense'] {
+  --im-gap: 0.62em;
+  font-size: calc(13pt * var(--app-font-scale, 1));
+  line-height: 1.31;
+}
+.a5-half .illustrated-math[data-density='dense'] {
+  font-size: calc(9.9pt * var(--app-font-scale, 1));
+}
+.illustrated-math[data-density='dense'] .im-quiz {
+  padding: 0.55em 0.85em;
+}
+.illustrated-math[data-density='dense'] .im-quiz div {
+  padding-top: 0.35em;
+  margin-top: 0.4em;
+}
+.illustrated-math[data-density='dense'] .im-drawing {
+  width: 93%;
+  align-self: center;
+}
+.illustrated-math[data-density='dense'] li + li {
+  margin-top: 0.5em;
+}
+.illustrated-math[data-diagram='birds'] .im-picture {
+  max-height: 14em;
+}
+.illustrated-math[data-diagram='birds'] .position-theory-table img {
+  height: 2.92em;
+  max-height: 2.92em;
+}
+.illustrated-math .im-hint {
+  margin: 0.65em 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45em;
+}
+.illustrated-math .im-hint svg {
+  display: block;
+  width: 100%;
+  height: 6.65em;
+}
+.illustrated-math .im-hint p {
+  align-self: stretch;
+  color: #164763;
+}
+.illustrated-math .im-hint ol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+  width: 100%;
+  font-weight: 700;
+  color: var(--im-blue);
+  padding: 0.55em;
+  background: white;
+}
+.illustrated-math .im-hint li {
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+.illustrated-math .im-hint li::before {
+  content: none;
+}
+.illustrated-math .im-hint li + li {
+  margin-top: 0;
+}
+.illustrated-math .im-hint li + li::before {
+  content: '•';
+  left: -1.7em;
+  color: var(--im-orange);
+  background: transparent;
+}
+.illustrated-math[data-density='compact'] {
+  --im-gap: 0.66em;
+  line-height: 1.32;
+}
+.illustrated-math[data-density='compact'] .im-drawing {
+  width: 96%;
+  align-self: center;
+}
+.a5-half .illustrated-math[data-density='dense'] {
+  --im-gap: 0.5em;
+  line-height: 1.28;
+}
+.a5-half .illustrated-math[data-density='dense'] .im-drawing {
+  width: 85%;
+}
+.a5-half .illustrated-math[data-diagram='francais'] table:not(.position-theory-table) :is(td, th) {
+  padding: 0.15em 0.25em;
+}
+.a5-half .illustrated-math[data-diagram='birds'] .position-theory-table {
+  font-size: 1em;
+  line-height: 1.1;
+}
+.a5-half .illustrated-math[data-diagram='birds'] .position-theory-table img {
+  height: 2.35em;
+}
+.a5-half .illustrated-math[data-diagram='chart'] .im-chart svg {
+  max-height: 13em;
+}
+
+.a5-half .illustrated-math[data-diagram='lists'] .im-drawing {
+  width: 84%;
+}

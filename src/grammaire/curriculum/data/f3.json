@@ -12581,7 +12581,7 @@
         "questions": [
           {
             "id": "soupe-q1",
-            "prompt": "Est-ce que Le visiteur accepte encore de la soupe ?",
+            "prompt": "Est-ce que le visiteur accepte encore de la soupe ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -12648,7 +12648,7 @@
         "questions": [
           {
             "id": "portage-q1",
-            "prompt": "Est-ce que L’habitante accepte l’aide ?",
+            "prompt": "Est-ce que l’habitante accepte l’aide ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -12916,7 +12916,7 @@
         "questions": [
           {
             "id": "chat-q1",
-            "prompt": "Est-ce que Le voisin accepte de garder le chat ?",
+            "prompt": "Est-ce que le voisin accepte de garder le chat ?",
             "answers": [
               "Oui, il accepte."
             ],
@@ -13117,7 +13117,7 @@
         "questions": [
           {
             "id": "photo-q1",
-            "prompt": "Est-ce que Le participant accepte d’être sur la photo ?",
+            "prompt": "Est-ce que le participant accepte d’être sur la photo ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -13318,7 +13318,7 @@
         "questions": [
           {
             "id": "place-q1",
-            "prompt": "Est-ce que Le voyageur accepte la place ?",
+            "prompt": "Est-ce que le voyageur accepte la place ?",
             "answers": [
               "Oui, il accepte."
             ],
@@ -13452,7 +13452,7 @@
         "questions": [
           {
             "id": "quartier-q1",
-            "prompt": "Est-ce que L’habitante accepte la visite ?",
+            "prompt": "Est-ce que l’habitante accepte la visite ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -13586,7 +13586,7 @@
         "questions": [
           {
             "id": "imprimer-q1",
-            "prompt": "Est-ce que L’élève accepte l’aide ?",
+            "prompt": "Est-ce que l’élève accepte l’aide ?",
             "answers": [
               "Oui, il accepte."
             ],
@@ -13653,7 +13653,7 @@
         "questions": [
           {
             "id": "chien-q1",
-            "prompt": "Est-ce que Le voisin accepte de garder le chien ?",
+            "prompt": "Est-ce que le voisin accepte de garder le chien ?",
             "answers": [
               "Non, il refuse."
             ],

@@ -1,0 +1,90 @@
+const assert = require('node:assert/strict')
+const { test } = require('node:test')
+const fs = require('node:fs')
+const React = require('react')
+const { renderToStaticMarkup } = require('react-dom/server')
+const { root, load } = require('./gattegno-loader.cjs')
+const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
+const { FlePage } = load(root + '/src/grammaire/theory/fle/FlePage')
+
+test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
+  const plan = fs.readFileSync(root + '/docs/grammaire/plan-refonte-fle.md', 'utf8')
+  const headings = Array.from(plan.matchAll(/^### (\d+\. .+)$/gm), m => m[1])
+  assert.deepEqual(headings, courses.map(l => l.n + '. ' + l.title))
+  assert.deepEqual(parts.map(p => p.label), ['Présentation', 'Vocabulaire', 'Grammaire', 'Communication'])
+  for (const [level, count] of [['A1', 20], ['A2', 24]]) {
+    assert.deepEqual(courses.filter(l => l.level === level).map(l => l.n), Array.from({ length: count }, (_, i) => i + 1))
+  }
+  assert.deepEqual(courses.flatMap(l => l.sheets), fleSheets)
+  assert.equal(new Set(fleSheets.map(s => s.id)).size, 50)
+  for (const l of courses) {
+    assert.ok(l.sheets.length)
+    assert.deepEqual(sequence(l).map(s => s.page), [
+      'guide', 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
+    ])
+    assert.equal(new Set(l.words.map(w => w[0])).size, 3)
+    assert.equal(new Set(l.words.map(w => w[1])).size, 3)
+    for (const s of l.sheets) {
+      assert.equal(s.level, l.level)
+      assert.equal(s.lesson, l.title)
+      assert.equal(s.n, l.n)
+      for (const url of [s.image, ...l.words.map(w => w[1])]) {
+        assert.ok(url.startsWith('/lib/images/'))
+        assert.ok(fs.statSync(root + '/public' + url).size > 200, url)
+      }
+    }
+  }
+})
+
+test('Les QCM ont trois choix distincts et chaque clé suit les permutations', () => {
+  for (const s of fleSheets) {
+    assert.equal(s.qcm.length, 3)
+    assert.equal(s.contextes.length, 3)
+    assert.equal(s.production.length, 2)
+    for (const row of s.qcm) assert.equal(row[0].split('…').length, 2, row[0])
+    for (const row of [...s.qcm, s.phrases]) {
+      assert.equal(row.length, 4)
+      assert.equal(new Set(row.slice(1)).size, 3)
+      const positions = new Set()
+      for (const seed of [0, 1, 2]) {
+        const { answer, options } = choices(row, seed)
+        assert.equal(answer, row[1])
+        positions.add(options.indexOf(answer))
+      }
+      assert.deepEqual(positions, new Set([0, 1, 2]))
+    }
+  }
+})
+
+test('Les dossiers élèves ne contiennent ni script, ni corrigé ni balises éditoriales', () => {
+  for (const lesson of courses) {
+    for (const { page, sheet } of sequence(lesson).slice(1)) {
+      for (const correction of [false, true]) {
+        const html = renderToStaticMarkup(React.createElement(FlePage, { page, sheet, lesson, correction, variant: 2 }))
+        if (page === 'theory') assert.equal((html.match(/<section/g) ?? []).length, 7)
+        if (page === 'task') {
+          assert.equal((html.match(/<section/g) ?? []).length, 4)
+          if (correction) assert.ok(html.includes('Exemple possible'))
+        }
+        const text = html.replace(/<[^>]*>/g, '')
+        assert.ok(!text.includes(lesson.audio))
+        assert.doesNotMatch(text, /\[|\]|undefined/)
+        if (!correction) assert.doesNotMatch(text, /✓|Corrigé|Exemple possible|Message à lire à voix haute/)
+        if (correction && ['images', 'text', 'scenes', 'dialogue'].includes(page)) {
+          assert.equal((text.match(/✓/g) ?? []).length, page === 'dialogue' ? lesson.sheets.length : 3)
+        }
+      }
+    }
+  }
+})
+
+test('Chaque mot écouté correspond à la transcription de la banque de vocabulaire', () => {
+  const catalog = require(root + '/public/audio-catalog/vocabulaire.json')
+  const normalize = text => text.toLowerCase().replace(/^(la |les |le |l’)/, '').normalize('NFD').replace(/[^a-z]/g, '')
+  const words = courses.flatMap(l => l.words).filter(([, , url]) => url)
+  assert.ok(words.length >= 123)
+  for (const [word, , url] of words) {
+    assert.ok(fs.statSync(root + '/public' + url).size > 500, url)
+    assert.ok(catalog[url].transcripts.some(t => normalize(t.text) === normalize(word)), word)
+  }
+})

@@ -7,6 +7,8 @@
  * La fiche d’un son ne lit que ce fichier (pas les ~33k lignes globales).
  */
 
+import { hasLessonSpelling } from './grapheme-word-pools'
+import { findSoutienByBankId } from './themes'
 import {
   inferFirstNoun,
   inferNumberForSentence,
@@ -156,9 +158,16 @@ for (const [filePath, raw] of Object.entries(FILES)) {
   const son =
     typeof raw?.son === 'string' && raw.son.trim() ? raw.son.trim() : fromName
   if (!son) continue
+  const lesson = findSoutienByBankId(son)?.sound
   const rows = expandFile(son, raw)
+  const retained = new Map<string, boolean>()
+  if (lesson) {
+    for (const { word } of rows) {
+      if (!retained.has(word)) retained.set(word, hasLessonSpelling(word, { sound: lesson.phoneme, graphemes: lesson.graphemes }))
+    }
+  }
   const prev = BY_SON.get(son) ?? []
-  BY_SON.set(son, prev.concat(rows))
+  BY_SON.set(son, prev.concat(rows.filter(row => retained.get(row.word) !== false)))
 }
 
 let commonCache: SoutienLevelWordPhrase[] | null = null

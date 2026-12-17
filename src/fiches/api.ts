@@ -1,6 +1,6 @@
 import { FICHE_BODY_MAX_CHARS } from '@/fiches/libre-metadata'
 import { clearAccessPassword, readAccessPassword, rememberAccessPassword } from '@/fiches/password'
-import { migrateDomainToken, parseFicheRecipe, type FicheRecipe, type SavedFiche } from '@/fiches/recipe'
+import { inspectFicheRecipe, migrateDomainToken, type FicheRecipe, type SavedFiche } from '@/fiches/recipe'
 import type { Domain } from '@/math/types'
 import { readAccessAccount, resolveAccountFromPassword } from '@/access'
 import { readSessionUser } from '@/fiches/session'
@@ -38,12 +38,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function parseSaved(value: unknown): SavedFiche | null {
+export type LibraryFiche = SavedFiche | (Omit<SavedFiche, 'recipe'> & { recipe: null })
+
+function parseLibraryFiche(value: unknown): LibraryFiche | null {
   if (!isRecord(value)) return null
   if (typeof value.id !== 'string' || typeof value.name !== 'string') return null
   if (typeof value.createdAt !== 'string' || typeof value.updatedAt !== 'string') return null
   if (!Array.isArray(value.domains)) return null
-  const recipe = parseFicheRecipe(value.recipe)
+  const recipe = inspectFicheRecipe(value.recipe)
   if (!recipe) return null
   const account = readAccessAccount()
   if (!canAccessLogistiquePq(account) && (value.domains.some(isLogistiquePqDomain) || ficheUsesLogistiquePq(value.recipe))) return null
@@ -57,9 +59,14 @@ function parseSaved(value: unknown): SavedFiche | null {
       .map((domain) => migrateDomainToken(domain) as Domain),
     createdAt: value.createdAt,
     updatedAt: value.updatedAt,
-    recipe,
+    recipe: recipe === 'unavailable-grammar' ? null : recipe,
     ...(value.readOnly === true ? { readOnly: true } : {}),
   }
+}
+
+function parseSaved(value: unknown): SavedFiche | null {
+  const fiche = parseLibraryFiche(value)
+  return fiche?.recipe ? fiche : null
 }
 
 function readFicheSyncPassword(): string | null {
@@ -149,13 +156,17 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
   return body
 }
 
-export async function listFiches(): Promise<SavedFiche[]> {
+export async function listLibraryFiches(): Promise<LibraryFiche[]> {
   const personal = Boolean(readSessionUser())
   const body = await request('/fiches')
   if (!isRecord(body) || !Array.isArray(body.fiches)) return []
-  return body.fiches.map(parseSaved)
+  return body.fiches.map(parseLibraryFiche)
     // Les anciennes versions de l’API peuvent ajouter les fiches en lecture partagée à un compte individuel Full.
-    .filter((fiche): fiche is SavedFiche => fiche !== null && (!personal || !fiche.readOnly))
+    .filter((fiche): fiche is LibraryFiche => fiche !== null && (!personal || !fiche.readOnly))
+}
+
+export async function listFiches(): Promise<SavedFiche[]> {
+  return (await listLibraryFiches()).filter((fiche): fiche is SavedFiche => fiche.recipe !== null)
 }
 
 export type FicheAccess = {

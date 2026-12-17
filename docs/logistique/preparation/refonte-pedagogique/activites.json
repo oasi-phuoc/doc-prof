@@ -1,0 +1,3047 @@
+{
+  "source": "logistique-plans-3d-modules-v150",
+  "statut": "Propositions à tester, hors banque publiée",
+  "modules": [
+    {
+      "module": "100",
+      "titre": "Introduction aux modules",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-100-theorie-source",
+        "revision": "100-v078",
+        "passageIllustration": "1. Du quai au destinataire",
+        "pisteVisuelle": "Flécher le parcours d’un colis du quai au client."
+      },
+      "texteATrous": {
+        "prompt": "La ___ a lieu à l’arrivée. L’___ prépare le départ.",
+        "gaps": {
+          "answers": [
+            "réception",
+            "expédition"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le bon annonce dix colis. Vous en voyez neuf au quai. Quel chapitre consulter pour vérifier la quantité ?",
+        "answer": "Le module 308 sur les contrôles de quantités. Il faut comparer ce qui est annoncé et ce qui est compté."
+      }
+    },
+    {
+      "module": "101",
+      "titre": "Histoire de la logistique",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-101-theorie-source",
+        "revision": "101-mise-en-page-v005",
+        "passageIllustration": "1.1.2 La logistique et la construction des pyramides",
+        "pisteVisuelle": "Tracer le parcours des blocs de granit de la carrière au chantier de Gizeh."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ amène les blocs de pierre au chantier. Il faut prévoir les quantités, les trajets et les ___.",
+        "gaps": {
+          "answers": [
+            "transport",
+            "délais"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le chantier a besoin des blocs lundi. Le trajet dure trois jours. Quel jour faut-il partir au plus tard, sans marge ?",
+        "answer": "Le vendredi précédent. Samedi, dimanche et lundi représentent trois jours de trajet."
+      }
+    },
+    {
+      "module": "102",
+      "titre": "Structure de la logistique",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-102-theorie-source",
+        "revision": "102-revue-pdf-v143",
+        "passageIllustration": "2.1.3 Conséquences pour la logistique",
+        "pisteVisuelle": "Relier un fournisseur lointain et un client suisse. Marquer les changements de transport."
+      },
+      "texteATrous": {
+        "prompt": "Avec la ___, des entreprises de plusieurs pays travaillent ensemble. Les ___ incluent aussi les attentes aux frontières.",
+        "gaps": {
+          "answers": [
+            "mondialisation",
+            "délais"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un camion attend une journée à la frontière. Quelle information le client doit-il recevoir ?",
+        "answer": "La nouvelle date prévue de livraison, si elle est connue. Sinon, annoncer le retard et préciser quand donner des nouvelles."
+      }
+    },
+    {
+      "module": "103",
+      "titre": "Tâches et objectifs",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-103-theorie-source",
+        "revision": "103-mise-en-page-v005",
+        "passageIllustration": "3.2 Présentation simplifiée des tâches et des objectifs de la logistique",
+        "pisteVisuelle": "Mettre côte à côte la commande et la livraison. Entourer les écarts."
+      },
+      "texteATrous": {
+        "prompt": "La bonne ___ répond à la question « combien ? ». Le bon ___ répond à « où ? ».",
+        "gaps": {
+          "answers": [
+            "quantité",
+            "lieu"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le site de Berne attend 20 bacs. Les 20 bacs arrivent à Bienne. Quel objectif manque ?",
+        "answer": "La livraison au bon endroit. Le nombre de bacs est correct."
+      }
+    },
+    {
+      "module": "104",
+      "titre": "Flux de marchandises",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-104-theorie-source",
+        "revision": "104-mise-en-page-v005",
+        "passageIllustration": "4.1 Approvisionnement",
+        "pisteVisuelle": "Tracer le trajet des produits et le retour des commandes avec deux styles de flèches."
+      },
+      "texteATrous": {
+        "prompt": "Les colis circulent dans le flux de ___. La commande circule dans le flux d’___.",
+        "gaps": {
+          "answers": [
+            "marchandises",
+            "informations"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un client modifie l’adresse de livraison par courriel. Quel flux vient de changer ?",
+        "answer": "Le flux d’informations. Il faut transmettre la nouvelle adresse aux postes concernés."
+      }
+    },
+    {
+      "module": "105",
+      "titre": "Marchandises",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-105-theorie-source",
+        "revision": "105-revue-pdf-v143",
+        "passageIllustration": "5.3 Les critères d'aptitude au stockage des marchandises",
+        "pisteVisuelle": "Comparer une étiquette de conservation et la température de deux zones."
+      },
+      "texteATrous": {
+        "prompt": "La ___ indique le degré de chaleur ou de froid. La durée de ___ précise combien de temps le produit peut être gardé dans les conditions prévues.",
+        "gaps": {
+          "answers": [
+            "température",
+            "conservation"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le produit exige entre 2 et 6 °C. La zone A est à 4 °C et la zone B à 8 °C. Laquelle respecte cette consigne ?",
+        "answer": "La zone A. Les 4 °C relevés sont dans la plage autorisée. Vérifier aussi les autres conditions du produit."
+      }
+    },
+    {
+      "module": "106",
+      "titre": "Élimination des déchets CH",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-106-theorie-source",
+        "revision": "106-revue-pdf-v143",
+        "passageIllustration": "6.4 Les modes d'élimination des déchets en Suisse",
+        "pisteVisuelle": "Bifurquer du point de collecte vers deux filières de traitement."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ transforme un déchet en matière réutilisable. L’___ brûle des déchets dans une installation adaptée.",
+        "gaps": {
+          "answers": [
+            "recyclage",
+            "incinération"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le site collecte les cartons propres pour fabriquer du papier. Quelle filière suit le carton ?",
+        "answer": "Le recyclage, car la matière sert à fabriquer un autre produit."
+      }
+    },
+    {
+      "module": "107",
+      "titre": "Élimination des déchets, continuum",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-107-theorie-source",
+        "revision": "107-revue-pdf-v143",
+        "passageIllustration": "7.1 L'inventaire des déchets (sélection)",
+        "pisteVisuelle": "Annoter un inventaire avec le type, la masse et la filière de chaque déchet."
+      },
+      "texteATrous": {
+        "prompt": "L’___ recense les déchets. Le ___ les sépare par catégorie.",
+        "gaps": {
+          "answers": [
+            "inventaire",
+            "tri"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un bidon sans étiquette a été déposé près du carton. Pouvez-vous le classer avec le carton ?",
+        "answer": "Non. Garder le bidon à part sans le manipuler et demander l’identification selon la procédure du site."
+      }
+    },
+    {
+      "module": "108",
+      "titre": "Élimination des déchets globale",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-108-theorie-source",
+        "revision": "108-revue-pdf-v143",
+        "passageIllustration": "8.1 Les systèmes de management environnemental (SME)",
+        "pisteVisuelle": "Relier une mesure de départ, un objectif et un nouveau relevé."
+      },
+      "texteATrous": {
+        "prompt": "Le système de management environnemental se nomme ___. La norme ___ précise des exigences pour ce système.",
+        "gaps": {
+          "answers": [
+            "SME",
+            "ISO 14001"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un site veut réduire ses déchets. Quel relevé permet de comparer deux mois où le nombre de commandes varie ?",
+        "answer": "Par exemple, les kilogrammes de déchets par commande. On compare ainsi des volumes d’activité différents."
+      }
+    },
+    {
+      "module": "109",
+      "titre": "Protection des données et sécurité de l'information",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-109-theorie-source",
+        "revision": "109-v003",
+        "passageIllustration": "9.1 Autorisation d'accès",
+        "pisteVisuelle": "Associer les rôles du site aux dossiers autorisés sur un écran fictif."
+      },
+      "texteATrous": {
+        "prompt": "Une ___ fixe les droits d’accès. Le ___ reste personnel.",
+        "gaps": {
+          "answers": [
+            "autorisation",
+            "mot de passe"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une collègue n’a pas accès au fichier des clients et demande votre mot de passe. Que lui proposez-vous ?",
+        "answer": "Lui indiquer comment demander son propre accès à la personne responsable. Garder son mot de passe secret."
+      }
+    },
+    {
+      "module": "110",
+      "titre": "Définition de la gestion d'entrepôt",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-110-theorie-source",
+        "revision": "110-revue-pdf-v143",
+        "passageIllustration": "10.4 Données statiques et dynamiques (ERP)",
+        "pisteVisuelle": "Séparer la fiche article de son journal d’entrées et sorties."
+      },
+      "texteATrous": {
+        "prompt": "La désignation d’un article est une donnée de ___. Sa sortie du stock crée une donnée de ___.",
+        "gaps": {
+          "answers": [
+            "base",
+            "mouvement"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Vous enregistrez la sortie de trois bacs. La référence de l’article doit-elle changer ?",
+        "answer": "Non. La sortie modifie le stock disponible mais la référence identifie toujours le même article."
+      }
+    },
+    {
+      "module": "201",
+      "titre": "Le client",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-201-theorie-source",
+        "revision": "201-v106",
+        "passageIllustration": "1.3 Le client fidèle",
+        "pisteVisuelle": "Montrer trois commandes passées par le même client sur une ligne du temps."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ achète un produit ou un service. S’il revient régulièrement, on le dit ___.",
+        "gaps": {
+          "answers": [
+            "client",
+            "fidèle"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un client régulier signale une erreur. Quelle première réponse lui montre que vous avez compris ?",
+        "answer": "Par exemple « Vous avez reçu deux cartons au lieu de trois. Je vérifie votre livraison. »"
+      }
+    },
+    {
+      "module": "202",
+      "titre": "L'attitude personnelle / apparence",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-202-theorie-source",
+        "revision": "202-revue-pdf-v143",
+        "passageIllustration": "2.2 Ma communication",
+        "pisteVisuelle": "Comparer deux scènes d’accueil avec posture et tenue légendées."
+      },
+      "texteATrous": {
+        "prompt": "Les gestes font partie de la communication ___. Les règles communes de l’entreprise figurent dans sa ___.",
+        "gaps": {
+          "answers": [
+            "non verbale",
+            "charte"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un visiteur arrive pendant que vous consultez un écran. Comment lui montrer que vous l’avez vu ?",
+        "answer": "Lever le regard, saluer et annoncer le temps d’attente si nécessaire."
+      }
+    },
+    {
+      "module": "203",
+      "titre": "La gestion de soi",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-203-theorie-source",
+        "revision": "203-revue-pdf-v143",
+        "passageIllustration": "3.1 Se connaître — la fenêtre de Johari",
+        "pisteVisuelle": "Présenter les quatre zones de la fenêtre de Johari avec un exemple."
+      },
+      "texteATrous": {
+        "prompt": "Dans la fenêtre de ___, la zone ___ regroupe ce que les autres voient de moi et que j’ignore.",
+        "gaps": {
+          "answers": [
+            "Johari",
+            "aveugle"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Vos collègues vous disent que vous parlez trop vite. Comment vérifier votre progrès au prochain briefing ?",
+        "answer": "Ralentir et demander à un collègue de reformuler la consigne puis de donner un retour précis."
+      }
+    },
+    {
+      "module": "204",
+      "titre": "Le marché",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-204-theorie-source",
+        "revision": "204-revue-pdf-v143",
+        "passageIllustration": "4.1 L'étude de marché",
+        "pisteVisuelle": "Distinguer les données recueillies et la décision sur un graphique."
+      },
+      "texteATrous": {
+        "prompt": "Une étude de ___ recueille des informations. Leur ___ aide à comprendre les besoins des clients.",
+        "gaps": {
+          "answers": [
+            "marché",
+            "analyse"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Sept clients sur dix demandent un retrait le samedi. Quelle donnée vérifier avant de généraliser ?",
+        "answer": "Le nombre et le profil des personnes interrogées. Un petit groupe peut mal représenter la clientèle."
+      }
+    },
+    {
+      "module": "205",
+      "titre": "Le marketing",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-205-theorie-source",
+        "revision": "205-revue-pdf-v143",
+        "passageIllustration": "5.3 La loi de l'offre et de la demande",
+        "pisteVisuelle": "Illustrer le même stock face à deux files de clients."
+      },
+      "texteATrous": {
+        "prompt": "Les articles proposés constituent l’___. Les besoins exprimés par les acheteurs forment la ___.",
+        "gaps": {
+          "answers": [
+            "offre",
+            "demande"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Il reste 20 articles pour 35 commandes d’une pièce. Combien de commandes sont en attente ?",
+        "answer": "15 commandes, car 35 − 20 = 15. La demande dépasse l’offre disponible."
+      }
+    },
+    {
+      "module": "206",
+      "titre": "La communication",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-206-theorie-source",
+        "revision": "206-revue-pdf-v143",
+        "passageIllustration": "6.2.1 Un modèle de communication — émetteur-récepteur",
+        "pisteVisuelle": "Tracer l’aller du message et le retour de confirmation."
+      },
+      "texteATrous": {
+        "prompt": "La personne qui envoie le message est l’___. Celle qui le reçoit est le ___.",
+        "gaps": {
+          "answers": [
+            "émetteur",
+            "récepteur"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un collègue dit « Déplacez ça là-bas ». Quelle question lui poser avant de commencer ?",
+        "answer": "« Quelle palette dois-je déplacer et à quel emplacement ? » Reformuler ensuite les deux repères."
+      }
+    },
+    {
+      "module": "207",
+      "titre": "Pre-Sale-Service",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-207-theorie-source",
+        "revision": "207-revue-pdf-v143",
+        "passageIllustration": "7.1 Les besoins",
+        "pisteVisuelle": "Relier le besoin du client à deux critères de sélection."
+      },
+      "texteATrous": {
+        "prompt": "Avant la vente, le vendeur identifie le ___. Il vérifie les critères de choix du ___.",
+        "gaps": {
+          "answers": [
+            "besoin",
+            "client"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un client cherche un emballage pour un objet fragile. Quelle donnée demander pour choisir la taille ?",
+        "answer": "Les dimensions de l’objet et la place nécessaire au calage."
+      }
+    },
+    {
+      "module": "208",
+      "titre": "At-Sale-Service",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-208-theorie-source",
+        "revision": "208-revue-pdf-v143",
+        "passageIllustration": "8.3 L'entretien de vente",
+        "pisteVisuelle": "Illustrer un entretien avec trois bulles courtes."
+      },
+      "texteATrous": {
+        "prompt": "Pendant l’___ de vente, je pose une question. Je ___ la réponse pour contrôler ma compréhension.",
+        "gaps": {
+          "answers": [
+            "entretien",
+            "reformule"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le client dit « Il me faut mes pièces tôt ». Comment préciser le délai ?",
+        "answer": "« À quelle date et avant quelle heure devez-vous recevoir les pièces ? »"
+      }
+    },
+    {
+      "module": "209",
+      "titre": "Le service après-vente",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-209-theorie-source",
+        "revision": "209-revue-pdf-v143",
+        "passageIllustration": "9.1 Réclamations",
+        "pisteVisuelle": "Relier la demande du client, le bon et la trace de traitement."
+      },
+      "texteATrous": {
+        "prompt": "Le service après-vente se nomme ___. Une ___ demande une solution à un problème signalé.",
+        "gaps": {
+          "answers": [
+            "SAV",
+            "réclamation"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le client a reçu une autre référence. Quel document lui demander pour identifier la livraison ?",
+        "answer": "Le bon de livraison ou sa référence, afin de comparer la commande et les articles reçus."
+      }
+    },
+    {
+      "module": "301",
+      "titre": "La logistique d'approvisionnement",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-301-theorie-source",
+        "revision": "301-v070",
+        "passageIllustration": "1.2 Make or Buy (faire ou acheter)",
+        "pisteVisuelle": "Comparer deux chemins pour une même pièce, atelier interne ou fournisseur."
+      },
+      "texteATrous": {
+        "prompt": "Dans la décision Make or Buy, ___ signifie fabriquer et ___ signifie acheter.",
+        "gaps": {
+          "answers": [
+            "Make",
+            "Buy"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "L’atelier est complet et un fournisseur peut respecter le délai. Quelle piste étudier ?",
+        "answer": "L’achat externe. Vérifier aussi la qualité et le coût total avant de décider."
+      }
+    },
+    {
+      "module": "302",
+      "titre": "L'achat de marchandises",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-302-theorie-source",
+        "revision": "302-v106",
+        "passageIllustration": "2.1 Où acheter ?",
+        "pisteVisuelle": "Aligner les prix, frais et délais sur deux offres."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ propose un prix et un délai dans son ___.",
+        "gaps": {
+          "answers": [
+            "fournisseur",
+            "offre"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "À qualité et délai égaux, A demande 90 CHF et 15 CHF de port. B demande 102 CHF, port compris. Qui coûte le moins ?",
+        "answer": "B coûte 102 CHF contre 105 CHF pour A. L’écart est de 3 CHF."
+      }
+    },
+    {
+      "module": "303",
+      "titre": "La réception des marchandises",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-303-theorie-source",
+        "revision": "303-revue-pdf-v143",
+        "passageIllustration": "3.1 Réception des marchandises",
+        "pisteVisuelle": "Relier chaque ligne du bulletin à l’unité reçue."
+      },
+      "texteATrous": {
+        "prompt": "À la ___, je compare les colis au bulletin de ___.",
+        "gaps": {
+          "answers": [
+            "réception",
+            "livraison"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un bulletin annonce 18 cartons. Le comptage en donne 17. Quelle mention précise écrire ?",
+        "answer": "« 18 cartons annoncés, 17 reçus, 1 manquant. » Rattacher ce constat au bulletin concerné."
+      }
+    },
+    {
+      "module": "304",
+      "titre": "L'identification de la livraison",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-304-theorie-source",
+        "revision": "304-revue-pdf-v143",
+        "passageIllustration": "4.1 Identification globale",
+        "pisteVisuelle": "Agrandir successivement l’adresse de destination et la référence article."
+      },
+      "texteATrous": {
+        "prompt": "L’identification ___ vérifie la destination. L’identification ___ compare les références des articles.",
+        "gaps": {
+          "answers": [
+            "globale",
+            "détaillée"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le nom de l’entreprise est correct mais la ville est différente. Que vérifiez-vous d’abord ?",
+        "answer": "L’adresse complète de la succursale destinataire avant d’accepter la livraison."
+      }
+    },
+    {
+      "module": "305",
+      "titre": "Déchargement des marchandises",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-305-theorie-source",
+        "revision": "305-revue-pdf-v143",
+        "passageIllustration": "5.1 Dangers liés à l'infrastructure",
+        "pisteVisuelle": "Dessiner une vue du quai et signaler la zone à maintenir libre."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ est la zone de transfert. Le ___ consiste à sortir la marchandise du véhicule.",
+        "gaps": {
+          "answers": [
+            "quai",
+            "déchargement"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un passage est encombré devant le quai. Quelle décision prenez-vous avant de décharger ?",
+        "answer": "Ne pas commencer. Signaler l’obstacle et attendre que le passage soit dégagé et sûr selon les consignes."
+      }
+    },
+    {
+      "module": "306",
+      "titre": "Contrôle des supports de charge",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-306-theorie-source",
+        "revision": "306-revue-pdf-v143",
+        "passageIllustration": "6.4 Procédure d'échange de palettes EURO",
+        "pisteVisuelle": "Montrer une palette échangée et une palette portée sur un bon."
+      },
+      "texteATrous": {
+        "prompt": "La ___ porte la charge. Un bon d’___ garde une trace des supports à rendre selon l’accord.",
+        "gaps": {
+          "answers": [
+            "palette",
+            "échange"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "L’accord prévoit un bon et aucun échange immédiat. Comment suivre les quatre palettes reçues ?",
+        "answer": "Établir le bon prévu avec le nombre et le type des quatre supports, puis conserver la trace selon la procédure."
+      }
+    },
+    {
+      "module": "307",
+      "titre": "Contrôle sommaire et traitement des dommages",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-307-theorie-source",
+        "revision": "307-revue-pdf-v143",
+        "passageIllustration": "7.2.2 Moyens auxiliaires pour détecter les dommages",
+        "pisteVisuelle": "Placer côte à côte un témoin de choc et une courbe horodatée."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ signale un seuil dépassé. Un ___ garde les mesures du trajet.",
+        "gaps": {
+          "answers": [
+            "indicateur",
+            "enregistreur"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un témoin a changé de couleur. Pouvez-vous en conclure que le produit est cassé ?",
+        "answer": "Non. Constater le changement, le documenter et le signaler. Le témoin seul ne prouve pas une casse."
+      }
+    },
+    {
+      "module": "308",
+      "titre": "Les contrôles de quantités",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-308-theorie-source",
+        "revision": "308-revue-pdf-v143",
+        "passageIllustration": "8.3.1 Tarer et calibrer",
+        "pisteVisuelle": "Décomposer la masse brute en deux segments, marchandise et contenant."
+      },
+      "texteATrous": {
+        "prompt": "Pour comparer une balance à des valeurs de référence, on effectue un ___. Pour corriger son indication, un spécialiste peut effectuer un ___.",
+        "gaps": {
+          "answers": [
+            "étalonnage",
+            "ajustage"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "La balance affiche 26 kg avec le bac. Le bac vide pèse 3 kg. La balance n’a pas été tarée. Quelle masse inscrire pour la marchandise ?",
+        "answer": "26 kg − 3 kg = 23 kg de masse nette. Le bac n’est compté qu’une fois."
+      }
+    },
+    {
+      "module": "309",
+      "titre": "Le contrôle de la qualité",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-309-theorie-source",
+        "revision": "309-revue-pdf-v143",
+        "passageIllustration": "9.2 Définition de la qualité",
+        "pisteVisuelle": "Rapprocher la spécification et le résultat de contrôle sur une jauge."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ précise ce que je vérifie. Le produit est ___ s’il respecte les exigences prévues.",
+        "gaps": {
+          "answers": [
+            "critère",
+            "conforme"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le diamètre admis va de 19 à 21 mm inclus. La mesure donne 21,4 mm. Quel constat inscrire ?",
+        "answer": "Diamètre non conforme. La valeur dépasse la limite de 0,4 mm."
+      }
+    },
+    {
+      "module": "310",
+      "titre": "La préparation à la mise en stock",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-310-theorie-source",
+        "revision": "310-revue-pdf-v143",
+        "passageIllustration": "10.1 Objectifs d'un nouvel emballage",
+        "pisteVisuelle": "Illustrer le changement de contenant et le transfert de l’étiquette."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ change l’emballage. La ___ permet de retrouver le lot après ce changement.",
+        "gaps": {
+          "answers": [
+            "reconditionnement",
+            "traçabilité"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Vous répartissez un carton dans trois bacs. Comment retrouver le lot d’origine ?",
+        "answer": "Reporter la référence et le lot sur chaque bac et enregistrer le lien avec le carton selon la procédure."
+      }
+    },
+    {
+      "module": "311",
+      "titre": "Les concepts de l'approvisionnement",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-311-theorie-source",
+        "revision": "311-revue-pdf-v143",
+        "passageIllustration": "11.2 Formes d'approvisionnement",
+        "pisteVisuelle": "Comparer une livraison sur commande et une réserve en stock."
+      },
+      "texteATrous": {
+        "prompt": "Un achat pour le ___ crée une réserve. Un achat lié à une ___ précise répond à un besoin déjà connu.",
+        "gaps": {
+          "answers": [
+            "stock",
+            "commande"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Des pièces sur mesure ne servent qu’à un seul client. Quelle forme d’achat limite les invendus ?",
+        "answer": "Un achat lié à la commande du client, si le délai du fournisseur le permet."
+      }
+    },
+    {
+      "module": "312",
+      "titre": "Données de stockage",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-312-theorie-source",
+        "revision": "312-revue-pdf-v143",
+        "passageIllustration": "12.5 Gestion des stocks",
+        "pisteVisuelle": "Distinguer la quantité présente, la quantité réservée et le solde libre."
+      },
+      "texteATrous": {
+        "prompt": "Le stock ___ est présent sur place. Le stock ___ tient compte des réservations et blocages.",
+        "gaps": {
+          "answers": [
+            "physique",
+            "disponible"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Il y a 80 pièces dont 17 réservées et 3 autres bloquées. Combien peut-on encore promettre ?",
+        "answer": "80 − 17 − 3 = 60 pièces disponibles. Les deux catégories retirées sont distinctes."
+      }
+    },
+    {
+      "module": "401",
+      "titre": "Le rôle du stockage",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-401-theorie-source",
+        "revision": "401-v106",
+        "passageIllustration": "1.1 La fonction de réserve",
+        "pisteVisuelle": "Tracer les entrées, la réserve et les sorties sur une semaine."
+      },
+      "texteATrous": {
+        "prompt": "Une ___ sépare le moment de l’achat de celui de l’utilisation. Le stock de ___ protège contre un retard imprévu.",
+        "gaps": {
+          "answers": [
+            "réserve",
+            "sécurité"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le camion a un jour de retard. Vous disposez de 60 boîtes pour 45 sorties prévues ce jour. La réserve suffit-elle ?",
+        "answer": "Oui, si les boîtes sont disponibles. Il en restera 15 après les sorties."
+      }
+    },
+    {
+      "module": "402",
+      "titre": "Les genres de stockage",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-402-theorie-source",
+        "revision": "402-revue-pdf-v143",
+        "passageIllustration": "2.1 Distinction selon les marchandises",
+        "pisteVisuelle": "Situer trois zones autour d’un atelier de fabrication."
+      },
+      "texteATrous": {
+        "prompt": "Avant transformation, le bois va au stock de matières ___. Après fabrication, les tables prêtes à vendre vont au stock de produits ___.",
+        "gaps": {
+          "answers": [
+            "premières",
+            "finis"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Dans quelle zone ranger les tables terminées en attente d’expédition ?",
+        "answer": "Dans le stock de produits finis, car leur fabrication est terminée."
+      }
+    },
+    {
+      "module": "403",
+      "titre": "Les formes de stockage",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-403-theorie-source",
+        "revision": "403-v071",
+        "passageIllustration": "3.1 Stockage au sol",
+        "pisteVisuelle": "Montrer en plan un bloc à plat et en coupe un bloc en piles."
+      },
+      "texteATrous": {
+        "prompt": "Dans un bloc à ___, les unités reposent au sol. Dans un bloc en ___, elles sont superposées.",
+        "gaps": {
+          "answers": [
+            "plat",
+            "piles"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "L’emballage porte la consigne « Ne pas gerber ». La zone au sol est libre. Quelle disposition retenez-vous ?",
+        "answer": "Le bloc à plat, sur un seul niveau. Aucune charge ne repose sur le colis."
+      }
+    },
+    {
+      "module": "404",
+      "titre": "Les prescriptions de stockage",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-404-theorie-source",
+        "revision": "404-v071",
+        "passageIllustration": "4.1 Entrepôts ouverts, couverts, fermés",
+        "pisteVisuelle": "Comparer le toit et les parois de trois entrepôts."
+      },
+      "texteATrous": {
+        "prompt": "Un entrepôt ___ a un toit. Un entrepôt ___ protège aussi les marchandises par ses parois.",
+        "gaps": {
+          "answers": [
+            "couvert",
+            "fermé"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Des cartons doivent rester à l’abri de la pluie et du vent. Une simple toiture suffit-elle ?",
+        "answer": "Non. Choisir un local fermé et sec adapté aux conditions des cartons."
+      }
+    },
+    {
+      "module": "405",
+      "titre": "Dangers dans l'entrepôt",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-405-theorie-source",
+        "revision": "405-v006",
+        "passageIllustration": "5.1.1 Types de mesures",
+        "pisteVisuelle": "Associer une zone de circulation au danger et à la mesure prévue."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ peut causer un dommage. Une mesure de ___ cherche à éviter l’accident.",
+        "gaps": {
+          "answers": [
+            "danger",
+            "prévention"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Des piétons doivent traverser une voie de chariots. Quel aménagement proposer pour séparer les flux ?",
+        "answer": "Proposer des cheminements séparés et des traversées protégées à faire valider par la personne responsable de la sécurité."
+      }
+    },
+    {
+      "module": "406",
+      "titre": "Les principes de stockage",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-406-theorie-source",
+        "revision": "406-revue-pdf-v143",
+        "passageIllustration": "6.3 FIFO — First In, First Out",
+        "pisteVisuelle": "Opposer les dates d’entrée et d’échéance de deux lots sur un seul tableau."
+      },
+      "texteATrous": {
+        "prompt": "La règle ___ suit la date d’entrée. La règle ___ donne la priorité à l’échéance la plus proche.",
+        "gaps": {
+          "answers": [
+            "FIFO",
+            "FEFO"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le site applique FEFO. Le lot A expire le 15 mai et le B le 12 mai. Les deux sont utilisables. Lequel prélever ?",
+        "answer": "Le lot B, car le 12 mai précède le 15 mai. Vérifier que le lot est autorisé à sortir."
+      }
+    },
+    {
+      "module": "407",
+      "titre": "Les moyens de transport",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-407-theorie-source",
+        "revision": "407-revue-pdf-v143",
+        "passageIllustration": "7.2 Moyens de transport dans la logistique",
+        "pisteVisuelle": "Montrer un trajet horizontal et une élévation avec la même charge."
+      },
+      "texteATrous": {
+        "prompt": "Le déplacement d’une charge d’un poste à l’autre est un ___. La montée d’une charge est un ___.",
+        "gaps": {
+          "answers": [
+            "transport",
+            "levage"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un bac doit rejoindre une mezzanine. Quelle donnée manque si vous ne connaissez que la distance au sol ?",
+        "answer": "La hauteur à franchir. Vérifier ensuite la charge et les moyens autorisés sur le site."
+      }
+    },
+    {
+      "module": "408",
+      "titre": "L'organisation de l'entrepôt",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-408-theorie-source",
+        "revision": "408-revue-pdf-v143",
+        "passageIllustration": "8.2 Planification d'un entrepôt",
+        "pisteVisuelle": "Tracer sur le plan réel les flux d’entrée et de sortie."
+      },
+      "texteATrous": {
+        "prompt": "La zone de ___ accueille les arrivées. La zone d’___ regroupe les départs.",
+        "gaps": {
+          "answers": [
+            "réception",
+            "expédition"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Sur le plan, les retours traversent la zone des départs. Quelle modification proposer pour limiter les croisements ?",
+        "answer": "Créer un parcours distinct vers la zone de retour, à valider avec le site avant toute modification."
+      }
+    },
+    {
+      "module": "409",
+      "titre": "Les engins de manutention",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-409-theorie-source",
+        "revision": "409-revue-pdf-v143",
+        "passageIllustration": "9.2 Types d'engins au sol",
+        "pisteVisuelle": "Comparer deux engins avec hauteur et capacité lisibles sur leurs fiches."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ permet de diriger certains engins au sol. Un chariot ___ est adapté aux produits longs.",
+        "gaps": {
+          "answers": [
+            "timon",
+            "latéral"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une palette doit rejoindre un niveau en hauteur. Un transpalette manuel standard suffit-il ?",
+        "answer": "Non. Il faut un moyen de levage autorisé et adapté à la hauteur et à la charge, avec une personne habilitée."
+      }
+    },
+    {
+      "module": "410",
+      "titre": "Les dispositifs de convoyage",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-410-theorie-source",
+        "revision": "410-revue-pdf-v143",
+        "passageIllustration": "10.1 Convoyeur vertical",
+        "pisteVisuelle": "Repérer le changement d’étage et le déplacement sur un niveau."
+      },
+      "texteATrous": {
+        "prompt": "Un convoyeur ___ relie des niveaux différents. Un trajet ___ reste à la même hauteur.",
+        "gaps": {
+          "answers": [
+            "vertical",
+            "horizontal"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Deux lignes de tri sont à des étages différents. Quel changement de direction le convoyage doit-il assurer ?",
+        "answer": "Un transfert vertical entre les deux niveaux."
+      }
+    },
+    {
+      "module": "501",
+      "titre": "La production",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-501-theorie-source",
+        "revision": "501-v107",
+        "passageIllustration": "1.2 Objectifs et tâches",
+        "pisteVisuelle": "Schématiser l’entrée de matière et la sortie d’un objet fabriqué."
+      },
+      "texteATrous": {
+        "prompt": "La ___ transforme des matières ou composants en ___ destinés à un usage.",
+        "gaps": {
+          "answers": [
+            "production",
+            "produits"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un atelier assemble des vélos. Quelle étape transforme les composants en article fini ?",
+        "answer": "L’assemblage, suivi des contrôles prévus. Le simple déplacement des pièces ne suffit pas."
+      }
+    },
+    {
+      "module": "502",
+      "titre": "La logistique de production",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-502-theorie-source",
+        "revision": "502-revue-pdf-v143",
+        "passageIllustration": "2.3 Types de stocks dans la production",
+        "pisteVisuelle": "Positionner les stocks avant, entre et après deux opérations."
+      },
+      "texteATrous": {
+        "prompt": "Le stock d’___ fournit les matières à la production. Un stock ___ se trouve entre deux opérations.",
+        "gaps": {
+          "answers": [
+            "approvisionnement",
+            "intermédiaire"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Les pièces s’accumulent devant le montage. Quel poste faut-il observer pour comprendre l’attente ?",
+        "answer": "Observer le montage et comparer sa cadence à celle du poste qui l’alimente."
+      }
+    },
+    {
+      "module": "503",
+      "titre": "L'organisation de la production",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-503-theorie-source",
+        "revision": "503-revue-pdf-v143",
+        "passageIllustration": "3.2 Types de fabrication",
+        "pisteVisuelle": "Comparer un atelier par fonction et une ligne par séquence."
+      },
+      "texteATrous": {
+        "prompt": "La fabrication à l’___ réalise une pièce particulière. La fabrication en ___ répète plusieurs fois un même modèle.",
+        "gaps": {
+          "answers": [
+            "unité",
+            "série"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une commande porte sur 800 supports identiques, produits ensemble une seule fois. Quel type convient ?",
+        "answer": "La fabrication en série. Il s’agit d’un lot de pièces identiques en quantité définie."
+      }
+    },
+    {
+      "module": "504",
+      "titre": "Le flux de matériel",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-504-theorie-source",
+        "revision": "504-revue-pdf-v143",
+        "passageIllustration": "4.2 Système Kanban",
+        "pisteVisuelle": "Dessiner le retour d’une carte Kanban et l’aller des bacs pleins."
+      },
+      "texteATrous": {
+        "prompt": "Dans un système ___, une carte peut signaler le besoin de ___.",
+        "gaps": {
+          "answers": [
+            "Kanban",
+            "réapprovisionnement"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Dans un système à deux bacs, le premier est vide. Le site utilise une carte pour appeler le réassort. Quel signal transmettre ?",
+        "answer": "Transmettre la carte du bac vide selon la règle du poste pour déclencher son remplacement."
+      }
+    },
+    {
+      "module": "505",
+      "titre": "Planification et contrôle de la production (PCP)",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-505-theorie-source",
+        "revision": "505-revue-pdf-v143",
+        "passageIllustration": "5.1 Production push / pull",
+        "pisteVisuelle": "Placer le déclencheur avant deux flèches de production."
+      },
+      "texteATrous": {
+        "prompt": "En flux ___, le plan déclenche le travail. En flux ___, la demande en aval le déclenche.",
+        "gaps": {
+          "answers": [
+            "poussé",
+            "tiré"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "L’atelier ne produit une pièce qu’après le prélèvement du client interne. Quel flux reconnaissez-vous ?",
+        "answer": "Le flux tiré. Le besoin du poste suivant déclenche la fabrication."
+      }
+    },
+    {
+      "module": "506",
+      "titre": "L'assurance qualité dans la production",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-506-theorie-source",
+        "revision": "506-revue-pdf-v143",
+        "passageIllustration": "6.1 MQ vs AQ",
+        "pisteVisuelle": "Superposer le plan de contrôle et le relevé des défauts."
+      },
+      "texteATrous": {
+        "prompt": "L’assurance ___ organise les mesures prévues. Un ___ vérifie un résultat concret.",
+        "gaps": {
+          "answers": [
+            "qualité",
+            "contrôle"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un lot présente le même défaut pour la troisième fois. Quelle information ajouter au relevé pour rechercher la cause ?",
+        "answer": "Par exemple la machine, le poste et l’heure de fabrication. Ils permettent de comparer les lots concernés."
+      }
+    },
+    {
+      "module": "601",
+      "titre": "La préparation de commandes",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-601-theorie-source",
+        "revision": "601-revue-pdf-v144",
+        "passageIllustration": "1.1 Stratégies et notions",
+        "pisteVisuelle": "Tracer le parcours du préparateur sur un plan avec adresses."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ consiste à prendre les articles demandés. L’___ indique où les chercher.",
+        "gaps": {
+          "answers": [
+            "prélèvement",
+            "emplacement"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "La liste demande la référence R8 à la case B12. L’étiquette de la case indique R6. Que faites-vous ?",
+        "answer": "Suspendre ce prélèvement et faire vérifier l’adresse et la référence. Ne pas remplacer R8 par R6."
+      }
+    },
+    {
+      "module": "602",
+      "titre": "Les emballages",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-602-theorie-source",
+        "revision": "602-revue-pdf-v144",
+        "passageIllustration": "2.2.1 Autres termes (hors DIN)",
+        "pisteVisuelle": "Dessiner un carton de transport ouvert et ses quatre boîtes de vente."
+      },
+      "texteATrous": {
+        "prompt": "L’emballage de ___ présente le produit en magasin. Le ___ protège cet emballage pendant le transport.",
+        "gaps": {
+          "answers": [
+            "vente",
+            "suremballage"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un carton protège quatre boîtes déjà prêtes pour le magasin. Quel rôle joue le carton ?",
+        "answer": "Le carton sert de suremballage. Il protège les emballages de vente."
+      }
+    },
+    {
+      "module": "603",
+      "titre": "L'arrimage des marchandises",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-603-theorie-source",
+        "revision": "603-revue-pdf-v144",
+        "passageIllustration": "Cerclage",
+        "pisteVisuelle": "Montrer la différence entre le maintien des cartons et celui du chargement."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ maintient des colis ensemble avec des liens. L’___ sécurise la charge pour le transport.",
+        "gaps": {
+          "answers": [
+            "cerclage",
+            "arrimage"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Les cartons sont filmés sur la palette. Cette observation prouve-t-elle que la charge est sécurisée dans le véhicule ?",
+        "answer": "Non. Vérifier séparément l’arrimage du chargement selon les consignes et les responsabilités du site."
+      }
+    },
+    {
+      "module": "604",
+      "titre": "Les systèmes de distribution",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-604-theorie-source",
+        "revision": "604-revue-pdf-v144",
+        "passageIllustration": "4.1 Canaux de vente",
+        "pisteVisuelle": "Montrer le même produit avec et sans intermédiaire."
+      },
+      "texteATrous": {
+        "prompt": "En vente ___, le fabricant vend au client final. En vente ___, un intermédiaire intervient.",
+        "gaps": {
+          "answers": [
+            "directe",
+            "indirecte"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le fabricant vend à un magasin qui revend aux ménages. Quel canal utilise-t-il ?",
+        "answer": "Un canal indirect. Le magasin est un intermédiaire."
+      }
+    },
+    {
+      "module": "605",
+      "titre": "Mode d'envoi postal",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-605-theorie-source",
+        "revision": "605-revue-pdf-v144",
+        "passageIllustration": "5.1 Adressage",
+        "pisteVisuelle": "Localiser l’expéditeur et le destinataire sur une enveloppe fictive."
+      },
+      "texteATrous": {
+        "prompt": "L’___ envoie le courrier. Le ___ doit le recevoir.",
+        "gaps": {
+          "answers": [
+            "expéditeur",
+            "destinataire"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Deux noms figurent sur le pli. Quelle adresse sert à orienter l’envoi vers la personne qui doit le recevoir ?",
+        "answer": "L’adresse du destinataire, avec le numéro postal d’acheminement et la localité."
+      }
+    },
+    {
+      "module": "606",
+      "titre": "Le transport routier",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-606-theorie-source",
+        "revision": "606-revue-pdf-v144",
+        "passageIllustration": "6.2 Répartition de la charge",
+        "pisteVisuelle": "Comparer une charge totale et ses parts sur les essieux sans fournir de valeurs limites."
+      },
+      "texteATrous": {
+        "prompt": "La ___ concerne la masse transportable. La charge par ___ indique comment la masse se répartit sur le véhicule.",
+        "gaps": {
+          "answers": [
+            "charge utile",
+            "essieu"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le total est inférieur à la limite du véhicule. Cette seule donnée suffit-elle pour valider la répartition ?",
+        "answer": "Non. Il faut aussi contrôler chaque charge par essieu et le plan de chargement applicable."
+      }
+    },
+    {
+      "module": "607",
+      "titre": "Le transport ferroviaire",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-607-theorie-source",
+        "revision": "607-revue-pdf-v144",
+        "passageIllustration": "7.1.1 Suisse",
+        "pisteVisuelle": "Repérer deux axes ferroviaires transalpins sur une carte suisse."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ porte les roues du train. Un ___ transporte des marchandises dans un convoi.",
+        "gaps": {
+          "answers": [
+            "rail",
+            "wagon"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le client demande le nombre d’unités ferroviaires chargées. Faut-il compter les trains ou les wagons chargés ?",
+        "answer": "Les wagons chargés. Un train peut en regrouper plusieurs."
+      }
+    },
+    {
+      "module": "608",
+      "titre": "Le transport aérien",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-608-theorie-source",
+        "revision": "608-revue-pdf-v144",
+        "passageIllustration": "8.2 Domaines d'application",
+        "pisteVisuelle": "Comparer délai et coût de deux offres pour un colis urgent."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ désigne ici les marchandises transportées. Le transport ___ les achemine par avion.",
+        "gaps": {
+          "answers": [
+            "fret",
+            "aérien"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Deux offres acceptent votre colis. Le délai maximal est de 24 h. L’avion prend 18 h et le camion 36 h, porte à porte. Quelle offre convient ?",
+        "answer": "L’avion est le seul à respecter le délai annoncé, sous réserve des conditions de prise en charge."
+      }
+    },
+    {
+      "module": "609",
+      "titre": "Navigation",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-609-theorie-source",
+        "revision": "609-revue-pdf-v144",
+        "passageIllustration": "9.2.1 Ports du Rhin (Bâle)",
+        "pisteVisuelle": "Relier le Rhin, le port de Bâle et le rail sur une carte."
+      },
+      "texteATrous": {
+        "prompt": "La navigation ___ emprunte des cours d’eau. Le ___ transfère une charge entre deux moyens de transport.",
+        "gaps": {
+          "answers": [
+            "fluviale",
+            "transbordement"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un conteneur passe d’un bateau du Rhin à un wagon à Bâle. Comment nommer cette opération ?",
+        "answer": "Un transbordement du bateau vers le wagon."
+      }
+    },
+    {
+      "module": "610",
+      "titre": "Le transport combiné",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-610-theorie-source",
+        "revision": "610-revue-pdf-v144",
+        "passageIllustration": "10.1 Chaussée roulante (ROLA)",
+        "pisteVisuelle": "Distinguer le camion complet de la semi-remorque seule sur le rail."
+      },
+      "texteATrous": {
+        "prompt": "Le transport ___ associe plusieurs modes de transport. La chaussée roulante se nomme ___.",
+        "gaps": {
+          "answers": [
+            "combiné",
+            "ROLA"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une caisse mobile passe du camion au train sans ouvrir les colis. Qu’est-ce qui change pendant ce transfert ?",
+        "answer": "Le moyen de transport change. La marchandise reste dans la même unité de chargement."
+      }
+    },
+    {
+      "module": "611",
+      "titre": "La préparation de commandes (approfondissement)",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-611-theorie-source",
+        "revision": "611-revue-pdf-v144",
+        "passageIllustration": "11.2 Termes",
+        "pisteVisuelle": "Distinguer une commande, deux lignes et le nombre total de pièces."
+      },
+      "texteATrous": {
+        "prompt": "Une ___ peut contenir plusieurs références. Une ___ précise la quantité demandée pour une référence.",
+        "gaps": {
+          "answers": [
+            "commande",
+            "ligne"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une commande contient deux stylos bleus et trois rouges de références différentes. Combien de lignes et de pièces faut-il préparer ?",
+        "answer": "Deux lignes et cinq pièces. Le nombre de références ne donne pas le nombre total de pièces."
+      }
+    },
+    {
+      "module": "612",
+      "titre": "La planification des transports",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-612-theorie-source",
+        "revision": "612-revue-pdf-v144",
+        "passageIllustration": "12.2 Principe d'une tournée",
+        "pisteVisuelle": "Relier les arrêts d’une tournée aux fenêtres de livraison."
+      },
+      "texteATrous": {
+        "prompt": "Une ___ regroupe plusieurs arrêts. Un ___ fixe la période prévue pour une livraison.",
+        "gaps": {
+          "answers": [
+            "tournée",
+            "créneau"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Deux clients sont à la même distance. A ferme à 9 h et B à 12 h. Vous pouvez servir l’un à 8 h 30 et l’autre à 9 h 30. Qui servir en premier ?",
+        "answer": "A à 8 h 30, puis B à 9 h 30. Les deux horaires sont respectés."
+      }
+    },
+    {
+      "module": "613",
+      "titre": "CPD — Qualité de service dans la distribution",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-613-theorie-source",
+        "revision": "613-distribution-v145",
+        "passageIllustration": "13.3–13.6 Exemple de restauration et règle des 6B",
+        "pisteVisuelle": "Comparer une promesse de livraison et l’heure de remise réelle."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ indique le temps prévu pour livrer. La ___ du service comprend aussi l’état de l’envoi.",
+        "gaps": {
+          "answers": [
+            "délai",
+            "qualité"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le colis est intact mais arrive après le délai garanti. Quel critère n’est pas rempli ?",
+        "answer": "Le respect du délai. Le bon état du colis ne compense pas le retard."
+      }
+    },
+    {
+      "module": "614",
+      "titre": "CPD — Possibilités de dépôt",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-614-theorie-source",
+        "revision": "614-distribution-v145",
+        "passageIllustration": "14.3 Possibilités",
+        "pisteVisuelle": "Tracer un trajet vers le guichet et le trajet inverse vers le client."
+      },
+      "texteATrous": {
+        "prompt": "Le client apporte ses envois au point de ___. Lors d’une ___ chez le client, le prestataire se déplace.",
+        "gaps": {
+          "answers": [
+            "dépôt",
+            "prise en charge"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le client ne peut pas déplacer ses quinze colis. Quelle prestation vérifier auprès du prestataire ?",
+        "answer": "Une prise en charge à son adresse, avec les conditions de volume, de prix et d’horaire."
+      }
+    },
+    {
+      "module": "615",
+      "titre": "CPD — Préparer les envois postaux",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-615-theorie-source",
+        "revision": "615-distribution-v145",
+        "passageIllustration": "15.7–15.11 Préparation aux points de dépôt",
+        "pisteVisuelle": "Comparer deux lots triés et un lot mélangé avant le départ."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ sépare les envois selon un critère. Le ___ réunit ceux qui suivent le même circuit.",
+        "gaps": {
+          "answers": [
+            "tri",
+            "regroupement"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Des envois pour deux centres ont été mélangés. Quel critère utiliser pour reconstituer les lots ?",
+        "answer": "La destination de tri indiquée par le plan d’acheminement prévu pour ces envois."
+      }
+    },
+    {
+      "module": "616",
+      "titre": "CPD — Processus dans les centres de distribution",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-616-theorie-source",
+        "revision": "616-distribution-v145",
+        "passageIllustration": "16.2–16.4 Flux global",
+        "pisteVisuelle": "Suivre un colis de l’entrée au tri puis au départ du centre."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ est le numéro postal d’acheminement. Le centre de ___ oriente les envois vers la suite du parcours.",
+        "gaps": {
+          "answers": [
+            "NPA",
+            "tri"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le NPA et la localité indiqués ne correspondent pas. Peut-on choisir la sortie de tri au hasard ?",
+        "answer": "Non. Faire vérifier l’adresse et appliquer le circuit des envois à clarifier."
+      }
+    },
+    {
+      "module": "617",
+      "titre": "Préparation à la distribution",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-617-theorie-source",
+        "revision": "617-distribution-v145",
+        "passageIllustration": "17.1 Préparer une tournée",
+        "pisteVisuelle": "Aligner la liste des arrêts et les emplacements du fourgon vu du dessus."
+      },
+      "texteATrous": {
+        "prompt": "La ___ fixe les arrêts à desservir. Les ___ délimitent les zones attribuées.",
+        "gaps": {
+          "answers": [
+            "tournée",
+            "secteurs"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un fourgon ne s’ouvre qu’à l’arrière. Il dessert le Centre, puis le Parc et enfin la Gare. Quels sacs garder près des portes ?",
+        "answer": "Ceux du Centre, premier arrêt. Respecter aussi les règles de chargement et de sécurité."
+      }
+    },
+    {
+      "module": "618",
+      "titre": "Sécurité au travail et protection de la santé",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-618-theorie-source",
+        "revision": "618-distribution-v145",
+        "passageIllustration": "18.1–18.2 Dangers et conséquences",
+        "pisteVisuelle": "Montrer le danger sur le trajet et une zone sûre où s’arrêter."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ peut provoquer une blessure. La ___ regroupe les mesures qui réduisent les risques.",
+        "gaps": {
+          "answers": [
+            "accident",
+            "prévention"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "L’accès habituel est verglacé et impraticable. Que faites-vous avant de poursuivre la remise ?",
+        "answer": "Rester en sécurité, signaler le danger et demander un accès sûr ou une nouvelle consigne."
+      }
+    },
+    {
+      "module": "619",
+      "titre": "Conduite écologique et économique",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-619-theorie-source",
+        "revision": "619-distribution-v145",
+        "passageIllustration": "19.4 Règles EcoDrive",
+        "pisteVisuelle": "Comparer une courbe de vitesse régulière et des accélérations répétées."
+      },
+      "texteATrous": {
+        "prompt": "L’___ aide à éviter les freinages inutiles. Une conduite régulière peut réduire la ___.",
+        "gaps": {
+          "answers": [
+            "anticipation",
+            "consommation"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un collègue propose de combler un retard en accélérant brutalement. Quelle autre solution proposer ?",
+        "answer": "Conserver une conduite sûre et régulière et signaler le retard selon la procédure."
+      }
+    },
+    {
+      "module": "620",
+      "titre": "Types d’envois et remise au destinataire",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-620-theorie-source",
+        "revision": "620-distribution-v145",
+        "passageIllustration": "20.7–20.8 Remise et pièces admises",
+        "pisteVisuelle": "Associer la prestation à la vérification de l’identité puis à la preuve de remise."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ est la personne désignée pour recevoir l’envoi. Une pièce d’___ permet de vérifier qui se présente.",
+        "gaps": {
+          "answers": [
+            "destinataire",
+            "identité"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "La prestation exige une pièce admise. La personne n’en présente aucune. Pouvez-vous remettre l’envoi ?",
+        "answer": "Non. Appliquer la procédure prévue pour une remise impossible et indiquer la suite à la personne."
+      }
+    },
+    {
+      "module": "621",
+      "titre": "Envois non distribuables, réexpéditions et renvois",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-621-theorie-source",
+        "revision": "621-distribution-v145",
+        "passageIllustration": "21.7 Réexpédier sous mandat",
+        "pisteVisuelle": "Faire diverger le trajet vers une nouvelle adresse ou vers l’expéditeur."
+      },
+      "texteATrous": {
+        "prompt": "La ___ dirige l’envoi vers une nouvelle adresse. Le ___ le retourne à l’expéditeur.",
+        "gaps": {
+          "answers": [
+            "réexpédition",
+            "renvoi"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un mandat de réexpédition valide couvre cet envoi. Quelle adresse utiliser pour la suite ?",
+        "answer": "La nouvelle adresse indiquée dans le mandat, après les contrôles prévus."
+      }
+    },
+    {
+      "module": "622",
+      "titre": "Dépôt des envois de la clientèle commerciale",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-622-theorie-source",
+        "revision": "622-distribution-v145",
+        "passageIllustration": "22.1–22.2 Points de dépôt et bordereau",
+        "pisteVisuelle": "Relier chaque lot commercial à la ligne correspondante du bordereau."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ récapitule les envois déposés. Un ___ apparaît si le comptage diffère du document.",
+        "gaps": {
+          "answers": [
+            "bordereau",
+            "écart"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le bordereau annonce 90 plis. Vous en comptez 87. Quel écart consignez-vous ?",
+        "answer": "Il manque 3 plis par rapport au bordereau. Vérifier le comptage avant validation."
+      }
+    },
+    {
+      "module": "623",
+      "titre": "Coûts de la distribution et facturation",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-623-theorie-source",
+        "revision": "623-distribution-v145",
+        "passageIllustration": "23.1–23.2 Cinq catégories de coûts",
+        "pisteVisuelle": "Annoter trois lignes d’une facture fictive, quantité, tarif et total."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ indique le prix d’une prestation. La ___ présente les montants dus.",
+        "gaps": {
+          "answers": [
+            "tarif",
+            "facture"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un tarif fictif de 2 CHF s’applique à chacun des 35 envois. Il n’y a aucun supplément. Quel total vérifier ?",
+        "answer": "35 × 2 CHF = 70 CHF."
+      }
+    },
+    {
+      "module": "624",
+      "titre": "Expédition internationale et dédouanement",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-624-theorie-source",
+        "revision": "624-distribution-v145",
+        "passageIllustration": "24.1–24.2 Clientèle et marché international",
+        "pisteVisuelle": "Repérer la description du contenu et la valeur sur un document fictif."
+      },
+      "texteATrous": {
+        "prompt": "Une ___ décrit les marchandises à la douane. Le ___ regroupe les formalités douanières.",
+        "gaps": {
+          "answers": [
+            "déclaration",
+            "dédouanement"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "La description indique seulement « objets ». Quelle précision demander avant la déclaration ?",
+        "answer": "La nature exacte des articles, par exemple trois chemises en coton, puis les autres données exigées."
+      }
+    },
+    {
+      "module": "625",
+      "titre": "Emballage et adressage des envois",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-625-theorie-source",
+        "revision": "625-distribution-v145",
+        "passageIllustration": "25.3–25.5 Emballage et aides",
+        "pisteVisuelle": "Montrer l’objet, le calage intérieur et l’adresse lisible à l’extérieur."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ limite les mouvements dans le colis. L’___ permet de diriger le colis vers sa destination.",
+        "gaps": {
+          "answers": [
+            "calage",
+            "adressage"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un objet se déplace librement dans le carton fermé. Quel élément faut-il revoir avant l’expédition ?",
+        "answer": "La taille du carton et le calage intérieur pour éviter les mouvements pendant le transport."
+      }
+    },
+    {
+      "module": "626",
+      "titre": "Densification des envois et chargement",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-626-theorie-source",
+        "revision": "626-distribution-v145",
+        "passageIllustration": "26.1–26.2 Densifier et mesurer le gain",
+        "pisteVisuelle": "Dessiner les mêmes envois dans cinq puis quatre supports."
+      },
+      "texteATrous": {
+        "prompt": "La ___ réduit le volume occupé. Elle ne réduit pas la ___ des marchandises.",
+        "gaps": {
+          "answers": [
+            "densification",
+            "masse"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Les mêmes colis occupent quatre bacs au lieu de cinq. Quelle part des cinq bacs est libérée ?",
+        "answer": "Un bac sur cinq, soit 20 %. Le gain ne dispense pas du contrôle des limites de charge."
+      }
+    },
+    {
+      "module": "627",
+      "titre": "Logistique circulaire et supports réutilisables",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-627-theorie-source",
+        "revision": "627-distribution-v145",
+        "passageIllustration": "27.1–27.2 Logistique circulaire et types de pools",
+        "pisteVisuelle": "Boucler l’aller du support plein et le retour du support vide."
+      },
+      "texteATrous": {
+        "prompt": "La logistique ___ organise aussi les retours. Un support ___ peut servir plusieurs fois après contrôle.",
+        "gaps": {
+          "answers": [
+            "circulaire",
+            "réutilisable"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Dix bacs partent et huit reviennent. Combien de supports restent à retrouver si aucun autre mouvement n’a eu lieu ?",
+        "answer": "Deux bacs. Vérifier leur situation dans le suivi des supports avant de conclure à une perte."
+      }
+    },
+    {
+      "module": "701",
+      "titre": "L'inventaire",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-701-theorie-source",
+        "revision": "701-revue-pdf-v144",
+        "passageIllustration": "1.3 Déroulement",
+        "pisteVisuelle": "Rapprocher une feuille de comptage et la quantité du système."
+      },
+      "texteATrous": {
+        "prompt": "L’___ permet de vérifier les biens présents. L’___ mesure la différence entre le relevé et le stock théorique.",
+        "gaps": {
+          "answers": [
+            "inventaire",
+            "écart"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le système affiche 125 pièces. Vous en comptez 122. Quel écart donne le calcul « physique moins théorique » ?",
+        "answer": "122 − 125 = −3 pièces. Recompter et vérifier les mouvements avant toute correction autorisée."
+      }
+    },
+    {
+      "module": "702",
+      "titre": "Les coûts de stockage",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-702-theorie-source",
+        "revision": "702-revue-pdf-v144",
+        "passageIllustration": "2.2 Coûts fixes vs variables",
+        "pisteVisuelle": "Tracer le loyer constant et le coût des consommables selon le volume traité."
+      },
+      "texteATrous": {
+        "prompt": "Un coût ___ reste stable dans la période considérée. Un coût ___ évolue avec l’activité.",
+        "gaps": {
+          "answers": [
+            "fixe",
+            "variable"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le loyer mensuel reste identique pendant que le nombre de colis double. Que devient le loyer par colis ?",
+        "answer": "Il est divisé par deux, car le même montant est réparti sur deux fois plus de colis."
+      }
+    },
+    {
+      "module": "703",
+      "titre": "Les coûts du personnel",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-703-theorie-source",
+        "revision": "703-v005",
+        "passageIllustration": "3.2.2 Déductions sur le salaire",
+        "pisteVisuelle": "Relier le salaire brut, les lignes de déduction et le net sur un bulletin fictif."
+      },
+      "texteATrous": {
+        "prompt": "Le salaire ___ précède les déductions. Le salaire ___ est obtenu après ces déductions.",
+        "gaps": {
+          "answers": [
+            "brut",
+            "net"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le brut fictif vaut 4 000 CHF et les seules déductions totalisent 460 CHF. Quel montant reste-t-il ?",
+        "answer": "4 000 CHF − 460 CHF = 3 540 CHF nets."
+      }
+    },
+    {
+      "module": "704",
+      "titre": "Stockage — Les indicateurs logistiques",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-704-theorie-source",
+        "revision": "704-revue-pdf-v144",
+        "passageIllustration": "4.1 Le stock moyen",
+        "pisteVisuelle": "Afficher les stocks au début et à la fin d’une période sur une frise."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ aide à suivre l’activité. Le stock ___ résume les niveaux de stock sur une période.",
+        "gaps": {
+          "answers": [
+            "indicateur",
+            "moyen"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Avec la méthode à deux relevés, quelle est la moyenne d’un stock initial de 80 pièces et d’un stock final de 120 pièces ?",
+        "answer": "La somme vaut 200 pièces. En divisant par deux, on obtient 100 pièces."
+      }
+    },
+    {
+      "module": "705",
+      "titre": "La rentabilité de l'entrepôt",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-705-theorie-source",
+        "revision": "705-revue-pdf-v144",
+        "passageIllustration": "5.1.1 Coûts totaux",
+        "pisteVisuelle": "Mettre en regard les coûts totaux et le volume traité pour deux entrepôts."
+      },
+      "texteATrous": {
+        "prompt": "Les coûts ___ restent stables dans la période étudiée. Les coûts ___ évoluent avec le volume traité.",
+        "gaps": {
+          "answers": [
+            "fixes",
+            "variables"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "A coûte 900 CHF pour 300 colis. B coûte 800 CHF pour 200 colis. Quel site traite un colis au moindre coût ?",
+        "answer": "A coûte 3 CHF par colis et B coûte 4 CHF. Le coût par colis est inférieur chez A."
+      }
+    },
+    {
+      "module": "801",
+      "titre": "L'identification des marchandises",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-801-theorie-source",
+        "revision": "801-revue-pdf-v144",
+        "passageIllustration": "1.1 SSCC (Serial Shipping Container Code)",
+        "pisteVisuelle": "Relier une référence commune aux deux identifiants des palettes."
+      },
+      "texteATrous": {
+        "prompt": "Le ___ identifie une référence commerciale. Le ___ identifie une unité logistique précise.",
+        "gaps": {
+          "answers": [
+            "GTIN",
+            "SSCC"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Deux palettes contiennent le même modèle de lampe. Quel code doit différer pour suivre les deux palettes séparément ?",
+        "answer": "Le SSCC de chaque palette. Les lampes de même référence peuvent garder le même GTIN."
+      }
+    },
+    {
+      "module": "802",
+      "titre": "Le transport (ICT)",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-802-theorie-source",
+        "revision": "802-revue-pdf-v144",
+        "passageIllustration": "2.1 Surveillance du transport",
+        "pisteVisuelle": "Comparer un relevé instantané à la courbe du transport."
+      },
+      "texteATrous": {
+        "prompt": "Un ___ signale un événement. Un ___ conserve plusieurs mesures datées.",
+        "gaps": {
+          "answers": [
+            "indicateur",
+            "enregistreur"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Vous devez retrouver l’heure d’un dépassement de température. Quel document demander ?",
+        "answer": "Le relevé horodaté de l’enregistreur correspondant à cet envoi."
+      }
+    },
+    {
+      "module": "803",
+      "titre": "Logiciel d'exploitation",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-803-theorie-source",
+        "revision": "803-revue-pdf-v144",
+        "passageIllustration": "3.1 ERP (Enterprise Resource Planning)",
+        "pisteVisuelle": "Relier une fiche de stock et une fiche de contact aux outils appropriés."
+      },
+      "texteATrous": {
+        "prompt": "L’___ relie les données de gestion de l’entreprise. Le ___ sert au suivi des relations avec les clients.",
+        "gaps": {
+          "answers": [
+            "ERP",
+            "CRM"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Vous cherchez le compte rendu du dernier appel client. Le site le conserve dans son outil de relation client. Quel outil ouvrir ?",
+        "answer": "Le CRM. Rechercher la fiche du client et l’historique de ses contacts autorisés."
+      }
+    },
+    {
+      "module": "804",
+      "titre": "Fondation Microsoft 365",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-804-theorie-source",
+        "revision": "804-v006",
+        "passageIllustration": "0.1 Utilisation — accéder à l'ENT",
+        "pisteVisuelle": "Numéroter les repères d’une connexion sur un écran fictif sans données personnelles."
+      },
+      "texteATrous": {
+        "prompt": "L’___ est l’espace numérique de travail. Pour y accéder, j’utilise mon ___ personnel.",
+        "gaps": {
+          "answers": [
+            "ENT",
+            "compte"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Vous devez quitter un poste partagé. Quelle action protège votre session ?",
+        "answer": "Se déconnecter de la session et vérifier qu’elle est fermée selon les règles du site."
+      }
+    },
+    {
+      "module": "805",
+      "titre": "Word Microsoft 365",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-805-theorie-source",
+        "revision": "805-v107",
+        "passageIllustration": "5.2 Écrire un texte",
+        "pisteVisuelle": "Opposer le retour automatique et la création d’un paragraphe dans un rapport."
+      },
+      "texteATrous": {
+        "prompt": "Dans ___, une pression sur Entrée crée un ___.",
+        "gaps": {
+          "answers": [
+            "Word",
+            "paragraphe"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une phrase dépasse la largeur de la page. Faut-il appuyer sur Entrée au bout de chaque ligne ?",
+        "answer": "Non. Word passe automatiquement à la ligne. Utiliser Entrée pour commencer un nouveau paragraphe."
+      }
+    },
+    {
+      "module": "806",
+      "titre": "Excel Microsoft 365",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-806-theorie-source",
+        "revision": "806-v005",
+        "passageIllustration": "6.3.1 Principe des formules",
+        "pisteVisuelle": "Pointer la cellule de résultat et les deux références de la formule."
+      },
+      "texteATrous": {
+        "prompt": "Une ___ est une case du tableau. Une ___ de calcul commence par le signe égal.",
+        "gaps": {
+          "answers": [
+            "cellule",
+            "formule"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "B2 contient les 25 entrées et C2 les 8 sorties. Quelle formule affiche leur différence dans D2 ?",
+        "answer": "Saisir =B2-C2 dans D2. Le résultat est 17."
+      }
+    },
+    {
+      "module": "807",
+      "titre": "PowerPoint Microsoft 365",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-807-theorie-source",
+        "revision": "807-v006",
+        "passageIllustration": "7.1 L'écran de travail",
+        "pisteVisuelle": "Comparer une diapositive surchargée et une vue avec une donnée principale."
+      },
+      "texteATrous": {
+        "prompt": "Une ___ est une page de présentation. Le ___ permet de projeter les pages à la suite.",
+        "gaps": {
+          "answers": [
+            "diapositive",
+            "diaporama"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Pour expliquer un écart de stock, quelle donnée mettre en évidence sur la première diapositive ?",
+        "answer": "Par exemple « Il manque 3 pièces sur 125 attendues ». Présenter ensuite le contrôle et la suite."
+      }
+    },
+    {
+      "module": "808",
+      "titre": "OneNote Microsoft 365",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-808-theorie-source",
+        "revision": "808-v005",
+        "passageIllustration": "8.2 Structure",
+        "pisteVisuelle": "Dessiner l’arborescence bloc-notes, section, page."
+      },
+      "texteATrous": {
+        "prompt": "Dans OneNote, un ___ contient des sections. Une ___ regroupe des pages.",
+        "gaps": {
+          "answers": [
+            "bloc-notes",
+            "section"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une section « Réception » existe déjà. Où inscrire le contrôle du jour pour le retrouver facilement ?",
+        "answer": "Créer une page datée dans cette section et donner un titre qui précise le contrôle."
+      }
+    },
+    {
+      "module": "809",
+      "titre": "Poste de contrôle",
+      "diplomes": [
+        "CFC",
+        "AFP"
+      ],
+      "theorie": {
+        "id": "log-809-theorie-source",
+        "revision": "809-revue-pdf-v144",
+        "passageIllustration": "9.2 Le poste de contrôle",
+        "pisteVisuelle": "Relier un poste en attente, une alerte et le retour de confirmation."
+      },
+      "texteATrous": {
+        "prompt": "Le poste de ___ suit les opérations. Une ___ attire l’attention sur une anomalie.",
+        "gaps": {
+          "answers": [
+            "contrôle",
+            "alerte"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Une ligne est arrêtée depuis 9 h 15. Quelles données transmettre pour localiser le problème ?",
+        "answer": "Le nom de la ligne, le poste précis, l’heure et le fait observé. Ne pas inventer la cause."
+      }
+    },
+    {
+      "module": "901",
+      "titre": "Planifier et évaluer les projets logistiques",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-901-theorie-source",
+        "revision": "901-v107",
+        "passageIllustration": "1.1 Étude de faisabilité (Feasibility Study)",
+        "pisteVisuelle": "Placer ressources, délai et budget autour de la décision de lancer un projet."
+      },
+      "texteATrous": {
+        "prompt": "L’étude de ___ vérifie si le projet peut être réalisé. Le ___ limite les dépenses prévues.",
+        "gaps": {
+          "answers": [
+            "faisabilité",
+            "budget"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Le projet exige 18 heures. L’équipe ne dispose que de 12 heures avant le délai. Quelle décision demander ?",
+        "answer": "Signaler les 6 heures manquantes. Demander un ajustement du délai, des ressources ou du périmètre."
+      }
+    },
+    {
+      "module": "902",
+      "titre": "Les études de cas",
+      "diplomes": [
+        "CFC"
+      ],
+      "theorie": {
+        "id": "log-902-theorie-source",
+        "revision": "902-v107",
+        "passageIllustration": "1.2 Calculer et comparer",
+        "pisteVisuelle": "Relier un extrait du dossier, un calcul, une décision et sa justification."
+      },
+      "texteATrous": {
+        "prompt": "Une étude de ___ part d’une situation concrète. La ___ prise doit respecter les contraintes du dossier.",
+        "gaps": {
+          "answers": [
+            "cas",
+            "décision"
+          ]
+        }
+      },
+      "situation": {
+        "prompt": "Un client veut 40 pièces aujourd’hui. Il reste 32 pièces libres. Quel engagement réaliste lui proposer sans date de réassort confirmée ?",
+        "answer": "Proposer 32 pièces aujourd’hui si le client accepte une livraison partielle. Vérifier le délai des 8 autres avant de le promettre."
+      }
+    }
+  ],
+  "grilles": {
+    "100": {
+      "name": "Les flux et les matières",
+      "h": 9,
+      "b": 9,
+      "entries": [
+        {
+          "word": "STOCK",
+          "r": 2,
+          "c": 3,
+          "d": 0,
+          "n": 2,
+          "clue": "Ensemble des articles conservés pour un usage futur.",
+          "sol": "stock"
+        },
+        {
+          "word": "QUAI",
+          "r": 4,
+          "c": 1,
+          "d": 0,
+          "n": 4,
+          "clue": "Zone aménagée pour transférer les marchandises entre véhicule et bâtiment.",
+          "sol": "quai"
+        },
+        {
+          "word": "FLUX",
+          "r": 5,
+          "c": 5,
+          "d": 0,
+          "n": 5,
+          "clue": "Circulation de marchandises ou d’informations.",
+          "sol": "flux"
+        },
+        {
+          "word": "RESERVE",
+          "r": 8,
+          "c": 0,
+          "d": 0,
+          "n": 6,
+          "clue": "Quantité gardée pour répondre à un besoin ultérieur.",
+          "sol": "réserve"
+        },
+        {
+          "word": "RECYCLAGE",
+          "r": 0,
+          "c": 6,
+          "d": 1,
+          "n": 1,
+          "clue": "Traitement d’un déchet pour réutiliser sa matière.",
+          "sol": "recyclage"
+        },
+        {
+          "word": "TRI",
+          "r": 2,
+          "c": 4,
+          "d": 1,
+          "n": 3,
+          "clue": "Séparation des objets selon un critère.",
+          "sol": "tri"
+        }
+      ]
+    },
+    "200": {
+      "name": "Les relations avec la clientèle",
+      "h": 8,
+      "b": 8,
+      "entries": [
+        {
+          "word": "ECOUTE",
+          "r": 1,
+          "c": 0,
+          "d": 0,
+          "n": 3,
+          "clue": "Attention portée aux propos de la personne qui parle.",
+          "sol": "écoute"
+        },
+        {
+          "word": "DEMANDE",
+          "r": 5,
+          "c": 1,
+          "d": 0,
+          "n": 6,
+          "clue": "Quantité que les acheteurs souhaitent acquérir.",
+          "sol": "demande"
+        },
+        {
+          "word": "VENTE",
+          "r": 0,
+          "c": 0,
+          "d": 1,
+          "n": 1,
+          "clue": "Opération par laquelle on cède un bien contre un prix.",
+          "sol": "vente"
+        },
+        {
+          "word": "BESOIN",
+          "r": 0,
+          "c": 5,
+          "d": 1,
+          "n": 2,
+          "clue": "Ce que le client cherche à satisfaire.",
+          "sol": "besoin"
+        },
+        {
+          "word": "OFFRE",
+          "r": 1,
+          "c": 2,
+          "d": 1,
+          "n": 4,
+          "clue": "Ensemble des produits proposés sur un marché.",
+          "sol": "offre"
+        },
+        {
+          "word": "CLIENT",
+          "r": 2,
+          "c": 7,
+          "d": 1,
+          "n": 5,
+          "clue": "Personne ou entreprise qui achète un bien ou un service.",
+          "sol": "client"
+        }
+      ]
+    },
+    "300": {
+      "name": "La réception",
+      "h": 9,
+      "b": 6,
+      "entries": [
+        {
+          "word": "TARE",
+          "r": 4,
+          "c": 0,
+          "d": 0,
+          "n": 3,
+          "clue": "Masse de l’emballage vide.",
+          "sol": "tare"
+        },
+        {
+          "word": "PESAGE",
+          "r": 6,
+          "c": 0,
+          "d": 0,
+          "n": 5,
+          "clue": "Opération qui consiste à déterminer une masse avec une balance.",
+          "sol": "pesage"
+        },
+        {
+          "word": "LOT",
+          "r": 8,
+          "c": 1,
+          "d": 0,
+          "n": 6,
+          "clue": "Groupe d’articles portant une même référence de fabrication.",
+          "sol": "lot"
+        },
+        {
+          "word": "DOMMAGE",
+          "r": 0,
+          "c": 1,
+          "d": 1,
+          "n": 1,
+          "clue": "Détérioration subie par la marchandise.",
+          "sol": "dommage"
+        },
+        {
+          "word": "PALETTE",
+          "r": 0,
+          "c": 5,
+          "d": 1,
+          "n": 2,
+          "clue": "Support plat qui permet de déplacer une charge avec des fourches.",
+          "sol": "palette"
+        },
+        {
+          "word": "ECART",
+          "r": 4,
+          "c": 3,
+          "d": 1,
+          "n": 4,
+          "clue": "Différence entre ce qui est prévu et ce qui est constaté.",
+          "sol": "écart"
+        }
+      ]
+    },
+    "400": {
+      "name": "Le stockage",
+      "h": 9,
+      "b": 8,
+      "entries": [
+        {
+          "word": "GERBAGE",
+          "r": 1,
+          "c": 1,
+          "d": 0,
+          "n": 2,
+          "clue": "Action de superposer des unités de charge.",
+          "sol": "gerbage"
+        },
+        {
+          "word": "FEFO",
+          "r": 3,
+          "c": 2,
+          "d": 0,
+          "n": 3,
+          "clue": "Règle qui donne la priorité à l’échéance la plus proche.",
+          "sol": "FEFO"
+        },
+        {
+          "word": "STOCKAGE",
+          "r": 6,
+          "c": 0,
+          "d": 0,
+          "n": 5,
+          "clue": "Action de conserver des marchandises dans un emplacement adapté.",
+          "sol": "stockage"
+        },
+        {
+          "word": "RAYONNAGE",
+          "r": 0,
+          "c": 5,
+          "d": 1,
+          "n": 1,
+          "clue": "Structure à niveaux qui reçoit les produits.",
+          "sol": "rayonnage"
+        },
+        {
+          "word": "FIFO",
+          "r": 3,
+          "c": 2,
+          "d": 1,
+          "n": 3,
+          "clue": "Règle qui fait sortir le premier lot entré.",
+          "sol": "FIFO"
+        },
+        {
+          "word": "ALLEE",
+          "r": 3,
+          "c": 7,
+          "d": 1,
+          "n": 4,
+          "clue": "Passage entre deux rangées de stockage.",
+          "sol": "allée"
+        }
+      ]
+    },
+    "500": {
+      "name": "La production",
+      "h": 9,
+      "b": 10,
+      "entries": [
+        {
+          "word": "MONTAGE",
+          "r": 2,
+          "c": 0,
+          "d": 0,
+          "n": 3,
+          "clue": "Opération qui assemble plusieurs composants.",
+          "sol": "montage"
+        },
+        {
+          "word": "CADENCE",
+          "r": 5,
+          "c": 3,
+          "d": 0,
+          "n": 5,
+          "clue": "Nombre d’unités produites par unité de temps.",
+          "sol": "cadence"
+        },
+        {
+          "word": "QUALITE",
+          "r": 8,
+          "c": 3,
+          "d": 0,
+          "n": 6,
+          "clue": "Aptitude d’un produit à satisfaire les exigences prévues.",
+          "sol": "qualité"
+        },
+        {
+          "word": "ATELIER",
+          "r": 0,
+          "c": 6,
+          "d": 1,
+          "n": 1,
+          "clue": "Lieu où des pièces sont fabriquées ou assemblées.",
+          "sol": "atelier"
+        },
+        {
+          "word": "KANBAN",
+          "r": 1,
+          "c": 4,
+          "d": 1,
+          "n": 2,
+          "clue": "Système qui utilise notamment des cartes pour signaler un besoin en aval.",
+          "sol": "Kanban"
+        },
+        {
+          "word": "SERIE",
+          "r": 4,
+          "c": 9,
+          "d": 1,
+          "n": 4,
+          "clue": "Ensemble d’exemplaires identiques fabriqués lors d’une même production.",
+          "sol": "série"
+        }
+      ]
+    },
+    "600": {
+      "name": "L’expédition",
+      "h": 7,
+      "b": 8,
+      "entries": [
+        {
+          "word": "COLIS",
+          "r": 1,
+          "c": 0,
+          "d": 0,
+          "n": 2,
+          "clue": "Objet emballé constituant une unité à expédier.",
+          "sol": "colis"
+        },
+        {
+          "word": "TOURNEE",
+          "r": 3,
+          "c": 1,
+          "d": 0,
+          "n": 4,
+          "clue": "Parcours qui relie plusieurs points de livraison.",
+          "sol": "tournée"
+        },
+        {
+          "word": "CALAGE",
+          "r": 6,
+          "c": 2,
+          "d": 0,
+          "n": 6,
+          "clue": "Maintien d’un objet dans son carton pour limiter ses mouvements.",
+          "sol": "calage"
+        },
+        {
+          "word": "PORT",
+          "r": 0,
+          "c": 1,
+          "d": 1,
+          "n": 1,
+          "clue": "Lieu où les bateaux chargent et déchargent des marchandises.",
+          "sol": "port"
+        },
+        {
+          "word": "FRET",
+          "r": 1,
+          "c": 7,
+          "d": 1,
+          "n": 3,
+          "clue": "Marchandises transportées par avion, bateau ou autre moyen.",
+          "sol": "fret"
+        },
+        {
+          "word": "RAIL",
+          "r": 3,
+          "c": 4,
+          "d": 1,
+          "n": 5,
+          "clue": "Barre d’acier sur laquelle roulent les roues du train.",
+          "sol": "rail"
+        }
+      ]
+    },
+    "617": {
+      "name": "La distribution",
+      "h": 9,
+      "b": 9,
+      "entries": [
+        {
+          "word": "DEPOT",
+          "r": 1,
+          "c": 4,
+          "d": 0,
+          "n": 2,
+          "clue": "Remise des envois au prestataire avant leur acheminement.",
+          "sol": "dépôt"
+        },
+        {
+          "word": "ENVOI",
+          "r": 4,
+          "c": 2,
+          "d": 0,
+          "n": 5,
+          "clue": "Lettre ou colis confié à un prestataire postal.",
+          "sol": "envoi"
+        },
+        {
+          "word": "SECTEUR",
+          "r": 7,
+          "c": 0,
+          "d": 0,
+          "n": 6,
+          "clue": "Zone géographique attribuée pour la distribution.",
+          "sol": "secteur"
+        },
+        {
+          "word": "RENVOI",
+          "r": 0,
+          "c": 5,
+          "d": 1,
+          "n": 1,
+          "clue": "Retour de l’envoi à son expéditeur.",
+          "sol": "renvoi"
+        },
+        {
+          "word": "ADRESSE",
+          "r": 2,
+          "c": 0,
+          "d": 1,
+          "n": 3,
+          "clue": "Indications permettant de localiser le destinataire.",
+          "sol": "adresse"
+        },
+        {
+          "word": "MANDAT",
+          "r": 2,
+          "c": 3,
+          "d": 1,
+          "n": 4,
+          "clue": "Autorisation donnée pour réexpédier le courrier.",
+          "sol": "mandat"
+        }
+      ]
+    },
+    "700": {
+      "name": "Les chiffres de l’entrepôt",
+      "h": 10,
+      "b": 9,
+      "entries": [
+        {
+          "word": "NET",
+          "r": 1,
+          "c": 6,
+          "d": 0,
+          "n": 2,
+          "clue": "Se dit du salaire après les déductions.",
+          "sol": "net"
+        },
+        {
+          "word": "LOYER",
+          "r": 3,
+          "c": 3,
+          "d": 0,
+          "n": 4,
+          "clue": "Somme versée pour occuper un entrepôt loué.",
+          "sol": "loyer"
+        },
+        {
+          "word": "BRUT",
+          "r": 5,
+          "c": 1,
+          "d": 0,
+          "n": 5,
+          "clue": "Se dit du salaire avant les déductions.",
+          "sol": "brut"
+        },
+        {
+          "word": "MOYENNE",
+          "r": 9,
+          "c": 0,
+          "d": 0,
+          "n": 6,
+          "clue": "Somme des valeurs divisée par leur nombre.",
+          "sol": "moyenne"
+        },
+        {
+          "word": "INVENTAIRE",
+          "r": 0,
+          "c": 6,
+          "d": 1,
+          "n": 1,
+          "clue": "Vérification des biens présents à une date ou selon un cycle.",
+          "sol": "inventaire"
+        },
+        {
+          "word": "COUT",
+          "r": 2,
+          "c": 4,
+          "d": 1,
+          "n": 3,
+          "clue": "Montant des ressources nécessaires pour une prestation.",
+          "sol": "coût"
+        }
+      ]
+    },
+    "800": {
+      "name": "Les outils numériques",
+      "h": 9,
+      "b": 9,
+      "entries": [
+        {
+          "word": "FORMULE",
+          "r": 0,
+          "c": 0,
+          "d": 0,
+          "n": 1,
+          "clue": "Expression qui commence par le signe égal dans Excel.",
+          "sol": "formule"
+        },
+        {
+          "word": "CODE",
+          "r": 3,
+          "c": 0,
+          "d": 0,
+          "n": 5,
+          "clue": "Ensemble de signes qui représente une information.",
+          "sol": "code"
+        },
+        {
+          "word": "LECTEUR",
+          "r": 8,
+          "c": 2,
+          "d": 0,
+          "n": 6,
+          "clue": "Appareil qui interroge une puce RFID.",
+          "sol": "lecteur"
+        },
+        {
+          "word": "ETIQUETTE",
+          "r": 0,
+          "c": 6,
+          "d": 1,
+          "n": 2,
+          "clue": "Support collé qui porte les références d’un colis.",
+          "sol": "étiquette"
+        },
+        {
+          "word": "SCANNER",
+          "r": 2,
+          "c": 0,
+          "d": 1,
+          "n": 3,
+          "clue": "Appareil qui lit notamment les codes à barres.",
+          "sol": "scanner"
+        },
+        {
+          "word": "CELLULE",
+          "r": 2,
+          "c": 3,
+          "d": 1,
+          "n": 4,
+          "clue": "Case à l’intersection d’une ligne et d’une colonne dans Excel.",
+          "sol": "cellule"
+        }
+      ]
+    },
+    "900": {
+      "name": "Les projets et les cas",
+      "h": 9,
+      "b": 8,
+      "entries": [
+        {
+          "word": "OBJECTIF",
+          "r": 1,
+          "c": 0,
+          "d": 0,
+          "n": 2,
+          "clue": "Résultat précis que le projet doit atteindre.",
+          "sol": "objectif"
+        },
+        {
+          "word": "DELAI",
+          "r": 3,
+          "c": 3,
+          "d": 0,
+          "n": 4,
+          "clue": "Temps accordé pour effectuer une tâche.",
+          "sol": "délai"
+        },
+        {
+          "word": "BUDGET",
+          "r": 7,
+          "c": 0,
+          "d": 0,
+          "n": 6,
+          "clue": "Montant prévu pour financer le projet.",
+          "sol": "budget"
+        },
+        {
+          "word": "BILAN",
+          "r": 0,
+          "c": 6,
+          "d": 1,
+          "n": 1,
+          "clue": "Retour sur les résultats obtenus et les écarts observés.",
+          "sol": "bilan"
+        },
+        {
+          "word": "RISQUE",
+          "r": 3,
+          "c": 1,
+          "d": 1,
+          "n": 3,
+          "clue": "Événement incertain qui peut perturber le projet.",
+          "sol": "risque"
+        },
+        {
+          "word": "ETAPE",
+          "r": 3,
+          "c": 4,
+          "d": 1,
+          "n": 5,
+          "clue": "Partie du projet qui précède la suivante.",
+          "sol": "étape"
+        }
+      ]
+    }
+  }
+}

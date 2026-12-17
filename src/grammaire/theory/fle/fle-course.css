@@ -1,0 +1,42 @@
+.fle-modal {
+  position: fixed; inset: 0; margin: auto; width: min(1210px, 98vw); height: 96dvh;
+  max-width: none; max-height: none; padding: 0; border: none; border-radius: 14px; overflow: hidden;
+}
+.fle-modal::backdrop { background: #16152b99; }
+body:has(.fle-modal[open]) { overflow: hidden; }
+.fle-course { display: grid; grid-template-columns: minmax(290px, 27%) 1fr; height: 100%; color: #1d2433; background: #edf0f5; }
+.fle-toolbar { display: flex; flex-direction: column; overflow: auto; gap: 12px; padding: 20px; background: white; font: 15px/1.4 Arial, sans-serif; }
+.fle-toolbar :is(button,select) {
+  color: inherit; font: inherit; text-align: left; background: white; border: 1px solid #bac3ce;
+  border-radius: 8px; min-height: 38px; padding: 8px 12px; cursor: pointer;
+}
+.fle-toolbar button:hover { border-color: #63378b; background: #f6f0fc; color: #492475; }
+.fle-toolbar button:disabled { opacity: .45; cursor: default; }
+.fle-toolbar button[aria-pressed="true"] { color: #492475; background: #f6f0fc; border-color: #63378b; font-weight: bold; }
+.fle-toolbar button.fle-primary { background: #563280; color: white; text-align: center; }
+.fle-toolbar :is(.fle-title,.fle-pager,.fle-switch) { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fle-title strong { font-size: 21px; }
+.fle-toolbar .fle-switch button { flex: 1; text-align: center; }
+.fle-word-audio, .fle-toolbar nav { display: grid; gap: 4px; }
+.fle-toolbar label { display: grid; gap: 4px; font-weight: bold; }
+.fle-toolbar select { width: 100%; min-width: 0; font-weight: normal; }
+.fle-toolbar p { margin: 0; color: #444c60; }
+.fle-viewport { min-width: 0; overflow: auto; padding: 10px 0; }
+.fle-stack { margin: auto; width: 210mm; zoom: var(--fit, 1); box-shadow: 0 2px 12px #20234b22; }
+@media screen and (max-width: 760px) {
+  .fle-course { grid-template-columns: 1fr; grid-template-rows: 38% 1fr; }
+  .fle-toolbar { padding: 10px; gap: 8px; }
+  .fle-toolbar nav { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  @page fle-lesson { size: A4 portrait; margin: 0; }
+  body:has(.fle-modal[open]) > :not(.fle-modal), .fle-course .fle-toolbar { display: none !important; }
+  body:has(.fle-modal[open]), html:has(.fle-modal[open]), .fle-modal[open], .fle-course, .fle-viewport, .fle-stack {
+    display: block !important; position: static !important; overflow: visible !important;
+    width: auto !important; height: auto !important; max-height: none !important; max-width: none !important;
+    margin: 0 !important; padding: 0 !important; zoom: 1 !important; box-shadow: none; background: white; border-radius: 0;
+  }
+  .fle-modal::backdrop { display: none; }
+  .fle-stack > article { page: fle-lesson; }
+  .fle-stack > article + article { break-before: page; }
+}

@@ -1,3 +1,5 @@
+import { illustratedLessons } from '@/math/illustrated-theory'
+import { IllustratedTheory } from './illustrated'
 import { COMPARISON_TOPIC } from '@/math/comparison'
 import { MEASUREMENT_TOPIC } from '@/math/measurement-pictures'
 import { ComparisonTheoryView, RulerTheoryView } from './picture-theories'
@@ -44,6 +46,8 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   studyPage?: 1 | 2 | 3
   compact?: boolean
 }) {
+  const content = lesson.illustratedKey && illustratedLessons[lesson.illustratedKey]
+  if (content) return <IllustratedTheory lesson={lesson} content={content} page={studyPage} />
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} page={studyPage} />
   if (lesson.multiplicationTables) return <MultiplicationTables title={lesson.title} />
   const page = studyPage === 3 ? undefined : studyPage

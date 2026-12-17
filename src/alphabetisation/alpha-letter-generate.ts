@@ -11,22 +11,17 @@ export type AlphaBatch = {
 import { displayVocabLabel } from '@/francais/display-vocab-label'
 import { genKind } from '@/francais/soutien/gen-kind'
 import {
-  AUDIO_ORDER_CLIPS,
   buildSyllableReadingList,
   letterGrid,
   syllableBlockRows,
 } from '@/francais/soutien/gen-kind-helpers'
 import type { SoutienGenerateOptions } from '@/francais/soutien/generate-options'
-import { type1Words } from '@/francais/soutien/type1-words'
+import { introductoryWords, type1Words } from '@/francais/soutien/type1-words'
 import type { SoutienVowelBank } from '@/francais/soutien/banks'
 import { soutienAudioFor } from '@/francais/soutien/audio'
-import { audioOrderChoices, audioOrderLetterKey, shortAudioSyllable } from '@/francais/soutien/audio-order'
+import { addAudioOrderSeries, defaultAudioOrderCapacity } from '@/francais/soutien/audio-order'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
-import {
-  lessonSyllableHits,
-  wordHasLessonLetter,
-  wordHasLessonSound,
-} from '@/francais/soutien/phoneme'
+import { lessonSyllableHits } from '@/francais/soutien/phoneme'
 import { pick, shuffle, type Rng } from '@/math/rng'
 import type { Difficulty } from '@/math/types'
 import type { AlphaLetterKindId } from './letter-kinds'
@@ -45,8 +40,8 @@ function soulignerWords(
     return upper ? d.toLocaleUpperCase('fr-FR') : d.toLocaleLowerCase('fr-FR')
   })
   const instruction = bank.id === 'e'
-    ? upper ? 'Soulignez E, EU ou ŒU quand vous entendez le son E.'
-      : 'Soulignez e, eu ou œu quand vous entendez le son E.'
+    ? upper ? 'Soulignez E, EU, Œ ou ŒU quand vous entendez le son E.'
+      : 'Soulignez e, eu, œ ou œu quand vous entendez le son E.'
     : `Soulignez la lettre ${letter} dans les mots.`
   return {
     instruction,
@@ -190,13 +185,7 @@ function syllabesPrononcer(
   columns: number,
 ): AlphaBatch {
   const cols = Math.max(1, Math.min(2, Math.round(columns) || 2))
-  const words = shuffle(
-    rng,
-    type1Words(bank, rng, Math.max(count, 16)).filter((w) => {
-      const n = syllabifyFr(w).length
-      return n >= 2 && n <= 3
-    }),
-  ).slice(0, count)
+  const words = introductoryWords(bank, rng, count).filter(word => syllabifyFr(word).length >= 2)
   const rows = words.map((raw, index) => {
     const word = displayVocabLabel(raw)
     const parts = syllabifyFr(word)
@@ -227,44 +216,8 @@ function associerSyllabes(
   rng: Rng,
   seriesCount: number,
 ): AlphaBatch {
-  const items: MathItem[] = []
-  const used = new Set<string>()
-  for (let s = 0; s < seriesCount; s++) {
-    const clips: Array<{ word: string; audioSrc?: string }> = []
-    let guard = 0
-    while (clips.length < AUDIO_ORDER_CLIPS && guard < 200) {
-      guard += 1
-      const candidates = type1Words(bank, rng, 24)
-      if (!candidates.length) break
-      const raw = pick(rng, candidates)
-      const syllable = shortAudioSyllable(raw, bank)
-      if (!syllable) continue
-      const key = audioOrderLetterKey(syllable.word)
-      if (used.has(key)) continue
-      used.add(key)
-      clips.push(syllable)
-    }
-    if (clips.length < AUDIO_ORDER_CLIPS) {
-      const reserve = audioOrderChoices(bank, 'associer-syllabe').filter(({ word }) => !used.has(audioOrderLetterKey(word)))
-      const need = AUDIO_ORDER_CLIPS - clips.length
-      if (reserve.length < need) break
-      for (const syllable of shuffle(rng, reserve).slice(0, need)) {
-        clips.push(syllable)
-        used.add(audioOrderLetterKey(syllable.word))
-      }
-    }
-    const slotSource = clips.map((clip, i) => ({
-      word: clip.word,
-      correctNum: i + 1,
-    }))
-    const slots = shuffle(rng, slotSource)
-    items.push({
-      layout: 'audio-order',
-      audioOrder: { mode: 'words', clips, slots },
-      answer: clips.map((c, i) => `${i + 1} → ${c.word}`).join(' · '),
-      themeGraphemes: [...bank.graphemes],
-    })
-  }
+  const count = Math.min(seriesCount, defaultAudioOrderCapacity(bank, 'associer-syllabe'))
+  const items = addAudioOrderSeries([], count, bank, 'associer-syllabe', rng) ?? []
   return {
     instruction: 'Écoutez et classez les syllabes dans l’ordre.',
     preferredColumns: 1,
@@ -275,25 +228,9 @@ function associerSyllabes(
 function syllablePool(bank: SoutienVowelBank, rng: Rng, need: number, requireAudio = false) {
   const hasAudio = (word: string) =>
     Boolean(soutienAudioFor(word) || soutienAudioFor(displayVocabLabel(word)))
-  const eligible = (word: string) =>
-    syllabifyFr(word).length >= 2 &&
-    (wordHasLessonLetter(word, bank) || wordHasLessonSound(word, bank)) &&
-    (!requireAudio || hasAudio(word))
-  const pool = shuffle(
-    rng,
-    bank.syllableItems.filter((item) => eligible(item.word)),
-  )
-  let chosen = pool.slice(0, need)
-  if (chosen.length < need) {
-    const rest = bank.syllableItems.filter(
-      (item) =>
-        syllabifyFr(item.word).length >= 2 &&
-        (!requireAudio || hasAudio(item.word)) &&
-        !chosen.some((t) => t.word.toLowerCase() === item.word.toLowerCase()),
-    )
-    chosen = [...chosen, ...shuffle(rng, rest)].slice(0, need)
-  }
-  return chosen
+  return shuffle(rng, bank.syllableItems.filter(({ word, parts }) =>
+    parts.length >= 2 && lessonSyllableHits(parts, bank).length > 0 && (!requireAudio || hasAudio(word)),
+  )).slice(0, need)
 }
 
 export function generateAlphaLetterKind(
@@ -331,7 +268,8 @@ export function generateAlphaLetterKind(
       const need = Math.max(1, Math.min(18, n))
       const chosen = syllablePool(bank, rng, need, true)
       return {
-        instruction: `À quelle syllabe entendez-vous le son ${bank.id === 'e' ? 'E (« e », « eu », « œu »)' : bank.sound} ?`,
+        instruction: bank.id === 'h' ? 'Dans quelle syllabe écrivez-vous un h silencieux ?'
+          : `À quelle syllabe entendez-vous le son ${bank.id === 'e' ? 'E (« e », « eu », « œ », « œu »)' : bank.sound} ?`,
         preferredColumns: 1,
         items: [
           {
