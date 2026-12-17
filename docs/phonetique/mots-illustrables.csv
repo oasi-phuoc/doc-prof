@@ -1,9 +1,14 @@
 ﻿Leçon;Son étudié;Mot proposé;Syllabes;Découpage oral;Sons dans l’ordre
+A;/a/;abri;2;a · bri;/a/  /b/  /r/  /i/
+A;/a/;agente;2;a · gente;/a/  /ʒ/  /ɑ̃/  /t/
 A;/a/;agrafe;2;a · grafe;/a/  /g/  /r/  /a/  /f/
 A;/a/;alouette;2;a · louette;/a/  /l/  /w/  /ɛ/  /t/
 A;/a/;amande;2;a · mande;/a/  /m/  /ɑ̃/  /d/
+A;/a/;amie;2;a · mie;/a/  /m/  /i/
 A;/a/;anneau;2;a · nneau;/a/  /n/  /o/
+A;/a/;arène;2;a · rène;/a/  /r/  /ɛ/  /n/
 A;/a/;argile;2;ar · gile;/a/  /r/  /ʒ/  /i/  /l/
+A;/a/;artiste;2;ar · tiste;/a/  /r/  /t/  /i/  /s/  /t/
 A;/a/;avoine;2;a · voine;/a/  /v/  /wa/  /n/
 A;/a/;baignade;2;bai · gnade;/b/  /ɛ/  /ɲ/  /a/  /d/
 A;/a/;balise;2;ba · lise;/b/  /a/  /l/  /i/  /z/
@@ -11,12 +16,14 @@ A;/a/;baril;2;ba · ril;/b/  /a/  /r/  /i/  /l/
 A;/a/;barreau;2;ba · rreau;/b/  /a/  /r/  /o/
 A;/a/;barrette;2;ba · rrette;/b/  /a/  /r/  /ɛ/  /t/
 A;/a/;bascule;2;bas · cule;/b/  /a/  /s/  /k/  /y/  /l/
+A;/a/;bassin;2;ba · ssin;/b/  /a/  /s/  /ɛ̃/
 A;/a/;batteur;2;ba · tteur;/b/  /a/  /t/  /œ/  /r/
 A;/a/;batteuse;2;ba · tteuse;/b/  /a/  /t/  /ø/  /z/
 A;/a/;broussaille;2;brou · ssaille;/b/  /r/  /u/  /s/  /a/  /j/
 A;/a/;cabine;2;ca · bine;/k/  /a/  /b/  /i/  /n/
 A;/a/;cabri;2;ca · bri;/k/  /a/  /b/  /r/  /i/
 A;/a/;cactus;2;cac · tus;/k/  /a/  /k/  /t/  /y/  /s/
+A;/a/;cadeaux;2;ca · deaux;/k/  /a/  /d/  /o/
 A;/a/;cageot;2;ca · geot;/k/  /a/  /ʒ/  /o/
 A;/a/;cahute;2;ca · hute;/k/  /a/  /y/  /t/
 A;/a/;câlin;2;câ · lin;/k/  /a/  /l/  /ɛ̃/
@@ -24,30 +31,46 @@ A;/a/;canal;2;ca · nal;/k/  /a/  /n/  /a/  /l/
 A;/a/;caniche;2;ca · niche;/k/  /a/  /n/  /i/  /ʃ/
 A;/a/;canif;2;ca · nif;/k/  /a/  /n/  /i/  /f/
 A;/a/;cannelle;2;ca · nnelle;/k/  /a/  /n/  /ɛ/  /l/
+A;/a/;caresse;2;ca · resse;/k/  /a/  /r/  /ɛ/  /s/
+A;/a/;carnet;2;car · net;/k/  /a/  /r/  /n/  /ɛ/
 A;/a/;carpette;2;car · pette;/k/  /a/  /r/  /p/  /ɛ/  /t/
+A;/a/;carton;2;car · ton;/k/  /a/  /r/  /t/  /ɔ̃/
 A;/a/;castor;2;cas · tor;/k/  /a/  /s/  /t/  /ɔ/  /r/
 A;/a/;chagrin;2;cha · grin;/ʃ/  /a/  /g/  /r/  /ɛ̃/
 A;/a/;chameau;2;cha · meau;/ʃ/  /a/  /m/  /o/
 A;/a/;chandail;2;chan · dail;/ʃ/  /ɑ̃/  /d/  /a/  /j/
 A;/a/;chardon;2;char · don;/ʃ/  /a/  /r/  /d/  /ɔ̃/
+A;/a/;chariot;2;cha · riot;/ʃ/  /a/  /r/  /j/  /o/
 A;/a/;charnière;2;char · nière;/ʃ/  /a/  /r/  /n/  /j/  /ɛ/  /r/
 A;/a/;charrette;2;cha · rrette;/ʃ/  /a/  /r/  /ɛ/  /t/
+A;/a/;châtaigne;2;châ · taigne;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
+A;/a/;châtaignes;2;châ · taignes;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
 A;/a/;chaton;2;cha · ton;/ʃ/  /a/  /t/  /ɔ̃/
 A;/a/;cigale;2;ci · gale;/s/  /i/  /g/  /a/  /l/
 A;/a/;cymbale;2;cym · bale;/s/  /ɛ̃/  /b/  /a/  /l/
 A;/a/;dahlia;2;da · hlia;/d/  /a/  /l/  /j/  /a/
 A;/a/;dragée;2;dra · gée;/d/  /r/  /a/  /ʒ/  /e/
 A;/a/;écaille;2;é · caille;/e/  /k/  /a/  /j/
+A;/a/;fanfare;2;fan · fare;/f/  /ɑ̃/  /f/  /a/  /r/
 A;/a/;flacon;2;fla · con;/f/  /l/  /a/  /k/  /ɔ̃/
+A;/a/;flamant;2;fla · mant;/f/  /l/  /a/  /m/  /ɑ̃/
+A;/a/;flamants;2;fla · mants;/f/  /l/  /a/  /m/  /ɑ̃/
+A;/a/;gagnant;2;ga · gnant;/g/  /a/  /ɲ/  /ɑ̃/
 A;/a/;gagnante;2;ga · gnante;/g/  /a/  /ɲ/  /ɑ̃/  /t/
+A;/a/;gagnants;2;ga · gnants;/g/  /a/  /ɲ/  /ɑ̃/
 A;/a/;galette;2;ga · lette;/g/  /a/  /l/  /ɛ/  /t/
 A;/a/;gamin;2;ga · min;/g/  /a/  /m/  /ɛ̃/
 A;/a/;gardien;2;gar · dien;/g/  /a/  /r/  /d/  /j/  /ɛ̃/
+A;/a/;gâteaux;2;gâ · teaux;/g/  /a/  /t/  /o/
+A;/a/;gazette;2;ga · zette;/g/  /a/  /z/  /ɛ/  /t/
 A;/a/;gendarme;2;gen · darme;/ʒ/  /ɑ̃/  /d/  /a/  /r/  /m/
 A;/a/;glaçon;2;gla · çon;/g/  /l/  /a/  /s/  /ɔ̃/
 A;/a/;glaïeul;2;gla · ïeul;/g/  /l/  /a/  /j/  /œ/  /l/
 A;/a/;graphiste;2;gra · phiste;/g/  /r/  /a/  /f/  /i/  /s/  /t/
+A;/a/;gravier;2;gra · vier;/g/  /r/  /a/  /v/  /j/  /e/
+A;/a/;grillage;2;gri · llage;/g/  /r/  /i/  /j/  /a/  /ʒ/
 A;/a/;guépard;2;gué · pard;/g/  /e/  /p/  /a/  /r/
+A;/a/;hameau;2;ha · meau;/a/  /m/  /o/
 A;/a/;hamster;2;hams · ter;/a/  /m/  /s/  /t/  /ɛ/  /r/
 A;/a/;hangar;2;han · gar;/ɑ̃/  /g/  /a/  /r/
 A;/a/;hareng;2;ha · reng;/a/  /r/  /ɑ̃/
@@ -58,24 +81,31 @@ A;/a/;jasmin;2;jas · min;/ʒ/  /a/  /s/  /m/  /ɛ̃/
 A;/a/;journal;2;jour · nal;/ʒ/  /u/  /r/  /n/  /a/  /l/
 A;/a/;karting;2;kar · ting;/k/  /a/  /r/  /t/  /i/  /ŋ/
 A;/a/;lama;2;la · ma;/l/  /a/  /m/  /a/
+A;/a/;lanière;2;la · nière;/l/  /a/  /n/  /j/  /ɛ/  /r/
 A;/a/;lasso;2;la · sso;/l/  /a/  /s/  /o/
 A;/a/;lilas;2;li · las;/l/  /i/  /l/  /a/
 A;/a/;lucarne;2;lu · carne;/l/  /y/  /k/  /a/  /r/  /n/
+A;/a/;machine;2;ma · chine;/m/  /a/  /ʃ/  /i/  /n/
 A;/a/;maçon;2;ma · çon;/m/  /a/  /s/  /ɔ̃/
 A;/a/;marchand;2;mar · chand;/m/  /a/  /r/  /ʃ/  /ɑ̃/
+A;/a/;marin;2;ma · rin;/m/  /a/  /r/  /ɛ̃/
 A;/a/;marmotte;2;mar · motte;/m/  /a/  /r/  /m/  /ɔ/  /t/
 A;/a/;marsouin;2;mar · souin;/m/  /a/  /r/  /s/  /w/  /ɛ̃/
+A;/a/;ménage;2;mé · nage;/m/  /e/  /n/  /a/  /ʒ/
 A;/a/;motard;2;mo · tard;/m/  /o/  /t/  /a/  /r/
 A;/a/;nageuse;2;na · geuse;/n/  /a/  /ʒ/  /ø/  /z/
 A;/a/;narine;2;na · rine;/n/  /a/  /r/  /i/  /n/
+A;/a/;naseau;2;na · seau;/n/  /a/  /z/  /o/
 A;/a/;navette;2;na · vette;/n/  /a/  /v/  /ɛ/  /t/
 A;/a/;nougat;2;nou · gat;/n/  /u/  /g/  /a/
+A;/a/;outarde;2;ou · tarde;/u/  /t/  /a/  /r/  /d/
 A;/a/;pastille;2;pas · tille;/p/  /a/  /s/  /t/  /i/  /j/
 A;/a/;patates;2;pa · tates;/p/  /a/  /t/  /a/  /t/
 A;/a/;pianiste;2;pia · niste;/p/  /j/  /a/  /n/  /i/  /s/  /t/
 A;/a/;pintade;2;pin · tade;/p/  /ɛ̃/  /t/  /a/  /d/
 A;/a/;pirate;2;pi · rate;/p/  /i/  /r/  /a/  /t/
 A;/a/;placard;2;pla · card;/p/  /l/  /a/  /k/  /a/  /r/
+A;/a/;platane;2;pla · tane;/p/  /l/  /a/  /t/  /a/  /n/
 A;/a/;platine;2;pla · tine;/p/  /l/  /a/  /t/  /i/  /n/
 A;/a/;portail;2;por · tail;/p/  /ɔ/  /r/  /t/  /a/  /j/
 A;/a/;puma;2;pu · ma;/p/  /y/  /m/  /a/
@@ -83,6 +113,7 @@ A;/a/;racine;2;ra · cine;/r/  /a/  /s/  /i/  /n/
 A;/a/;radeau;2;ra · deau;/r/  /a/  /d/  /o/
 A;/a/;rameau;2;ra · meau;/r/  /a/  /m/  /o/
 A;/a/;rameur;2;ra · meur;/r/  /a/  /m/  /œ/  /r/
+A;/a/;ramier;2;ra · mier;/r/  /a/  /m/  /j/  /e/
 A;/a/;repas;2;re · pas;/r/  /ə/  /p/  /a/
 A;/a/;sabot;2;sa · bot;/s/  /a/  /b/  /o/
 A;/a/;safran;2;sa · fran;/s/  /a/  /f/  /r/  /ɑ̃/
@@ -90,6 +121,8 @@ A;/a/;saphir;2;sa · phir;/s/  /a/  /f/  /i/  /r/
 A;/a/;sardine;2;sar · dine;/s/  /a/  /r/  /d/  /i/  /n/
 A;/a/;satin;2;sa · tin;/s/  /a/  /t/  /ɛ̃/
 A;/a/;skatepark;2;skate · park;/s/  /k/  /ɛ/  /t/  /p/  /a/  /r/  /k/
+A;/a/;spirale;2;spi · rale;/s/  /p/  /i/  /r/  /a/  /l/
+A;/a/;statue;2;sta · tue;/s/  /t/  /a/  /t/  /y/
 A;/a/;statuette;2;sta · tuette;/s/  /t/  /a/  /t/  /ɥ/  /ɛ/  /t/
 A;/a/;tapir;2;ta · pir;/t/  /a/  /p/  /i/  /r/
 A;/a/;têtard;2;tê · tard;/t/  /ɛ/  /t/  /a/  /r/
@@ -102,10 +135,12 @@ A;/a/;wattmètre;2;watt · mètre;/w/  /a/  /t/  /m/  /ɛ/  /t/  /r/
 A;/a/;accoudoir;3;a · ccou · doir;/a/  /k/  /u/  /d/  /wa/  /r/
 A;/a/;acrobate;3;a · cro · bate;/a/  /k/  /r/  /o/  /b/  /a/  /t/
 A;/a/;anémone;3;a · né · mone;/a/  /n/  /e/  /m/  /ɔ/  /n/
+A;/a/;appareil;3;a · ppa · reil;/a/  /p/  /a/  /r/  /ɛ/  /j/
 A;/a/;aquarelle;3;a · qua · relle;/a/  /k/  /w/  /a/  /r/  /ɛ/  /l/
 A;/a/;aquarium;3;a · qua · rium;/a/  /k/  /w/  /a/  /r/  /j/  /ɔ/  /m/
 A;/a/;arlequin;3;ar · le · quin;/a/  /r/  /l/  /ə/  /k/  /ɛ̃/
 A;/a/;asticot;3;as · ti · cot;/a/  /s/  /t/  /i/  /k/  /o/
+A;/a/;avalanche;3;a · va · lanche;/a/  /v/  /a/  /l/  /ɑ̃/  /ʃ/
 A;/a/;aviron;3;a · vi · ron;/a/  /v/  /i/  /r/  /ɔ̃/
 A;/a/;axolotl;3;ax · o · lotl;/a/  /ks/  /o/  /l/  /ɔ/  /t/  /l/
 A;/a/;balançoire;3;ba · lan · çoire;/b/  /a/  /l/  /ɑ̃/  /s/  /wa/  /r/
@@ -113,6 +148,7 @@ A;/a/;balayette;3;ba · la · yette;/b/  /a/  /l/  /ɛ/  /j/  /ɛ/  /t/
 A;/a/;ballonnet;3;ba · llo · nnet;/b/  /a/  /l/  /ɔ/  /n/  /ɛ/
 A;/a/;bananier;3;ba · na · nier;/b/  /a/  /n/  /a/  /n/  /j/  /e/
 A;/a/;barboteuse;3;bar · bo · teuse;/b/  /a/  /r/  /b/  /o/  /t/  /ø/  /z/
+A;/a/;bâtiment;3;bâ · ti · ment;/b/  /a/  /t/  /i/  /m/  /ɑ̃/
 A;/a/;cacahuète;3;ca · ca · huète;/k/  /a/  /k/  /a/  /w/  /ɛ/  /t/
 A;/a/;caneton;3;ca · ne · ton;/k/  /a/  /n/  /ə/  /t/  /ɔ̃/
 A;/a/;canoë;3;ca · no · ë;/k/  /a/  /n/  /o/  /e/
@@ -188,11 +224,13 @@ A;/a/;colimaçon;4;co · li · ma · çon;/k/  /o/  /l/  /i/  /m/  /a/  /s/  /ɔ
 A;/a/;déménageur;4;dé · mé · na · geur;/d/  /e/  /m/  /e/  /n/  /a/  /ʒ/  /œ/  /r/
 A;/a/;dynamomètre;4;dy · na · mo · mètre;/d/  /i/  /n/  /a/  /m/  /o/  /m/  /ɛ/  /t/  /r/
 A;/a/;épouvantail;4;é · pou · van · tail;/e/  /p/  /u/  /v/  /ɑ̃/  /t/  /a/  /j/
+A;/a/;exaltation;4;ex · al · ta · tion;/ɛ/  /gz/  /a/  /l/  /t/  /a/  /s/  /j/  /ɔ̃/
 A;/a/;excavateur;4;ex · ca · va · teur;/ɛ/  /ks/  /k/  /a/  /v/  /a/  /t/  /œ/  /r/
 A;/a/;exoplanète;4;ex · o · pla · nète;/ɛ/  /gz/  /o/  /p/  /l/  /a/  /n/  /ɛ/  /t/
 A;/a/;explorateur;4;ex · plo · ra · teur;/ɛ/  /ks/  /p/  /l/  /o/  /r/  /a/  /t/  /œ/  /r/
 A;/a/;extraterrestre;4;ex · tra · te · rrestre;/ɛ/  /ks/  /t/  /r/  /a/  /t/  /ɛ/  /r/  /ɛ/  /s/  /t/  /r/
 A;/a/;hexagonal;4;hex · a · go · nal;/ɛ/  /gz/  /a/  /g/  /o/  /n/  /a/  /l/
+A;/a/;hydratation;4;hy · dra · ta · tion;/i/  /d/  /r/  /a/  /t/  /a/  /s/  /j/  /ɔ̃/
 A;/a/;invitation;4;in · vi · ta · tion;/ɛ̃/  /v/  /i/  /t/  /a/  /s/  /j/  /ɔ̃/
 A;/a/;karaoké;4;ka · ra · o · ké;/k/  /a/  /r/  /a/  /o/  /k/  /e/
 A;/a/;karatéka;4;ka · ra · té · ka;/k/  /a/  /r/  /a/  /t/  /e/  /k/  /a/
@@ -206,7 +244,11 @@ O;/o/ /ɔ/;boxeuse;2;box · euse;/b/  /ɔ/  /ks/  /ø/  /z/
 O;/o/ /ɔ/;brochet;2;bro · chet;/b/  /r/  /o/  /ʃ/  /ɛ/
 O;/o/ /ɔ/;cageot;2;ca · geot;/k/  /a/  /ʒ/  /o/
 O;/o/ /ɔ/;castor;2;cas · tor;/k/  /a/  /s/  /t/  /ɔ/  /r/
+O;/o/ /ɔ/;chariot;2;cha · riot;/ʃ/  /a/  /r/  /j/  /o/
+O;/o/ /ɔ/;clôture;2;clô · ture;/k/  /l/  /o/  /t/  /y/  /r/
+O;/o/ /ɔ/;coco;2;co · co;/k/  /o/  /k/  /o/
 O;/o/ /ɔ/;cocotte;2;co · cotte;/k/  /o/  /k/  /ɔ/  /t/
+O;/o/ /ɔ/;copain;2;co · pain;/k/  /o/  /p/  /ɛ̃/
 O;/o/ /ɔ/;copeau;2;co · peau;/k/  /o/  /p/  /o/
 O;/o/ /ɔ/;coquille;2;co · quille;/k/  /o/  /k/  /i/  /j/
 O;/o/ /ɔ/;corbeille;2;cor · beille;/k/  /ɔ/  /r/  /b/  /ɛ/  /j/
@@ -217,26 +259,33 @@ O;/o/ /ɔ/;fantôme;2;fan · tôme;/f/  /ɑ̃/  /t/  /o/  /m/
 O;/o/ /ɔ/;gondole;2;gon · dole;/g/  /ɔ̃/  /d/  /ɔ/  /l/
 O;/o/ /ɔ/;grelot;2;gre · lot;/g/  /r/  /ə/  /l/  /o/
 O;/o/ /ɔ/;guignol;2;gui · gnol;/g/  /i/  /ɲ/  /ɔ/  /l/
+O;/o/ /ɔ/;héros;2;hé · ros;/e/  /r/  /o/
 O;/o/ /ɔ/;hublot;2;hu · blot;/y/  /b/  /l/  /o/
 O;/o/ /ɔ/;îlot;2;î · lot;/i/  /l/  /o/
 O;/o/ /ɔ/;lasso;2;la · sso;/l/  /a/  /s/  /o/
 O;/o/ /ɔ/;licorne;2;li · corne;/l/  /i/  /k/  /ɔ/  /r/  /n/
+O;/o/ /ɔ/;linotte;2;li · notte;/l/  /i/  /n/  /ɔ/  /t/
 O;/o/ /ɔ/;manchot;2;man · chot;/m/  /ɑ̃/  /ʃ/  /o/
 O;/o/ /ɔ/;marmotte;2;mar · motte;/m/  /a/  /r/  /m/  /ɔ/  /t/
 O;/o/ /ɔ/;monnaie;2;mo · nnaie;/m/  /ɔ/  /n/  /ɛ/
+O;/o/ /ɔ/;morceaux;2;mor · ceaux;/m/  /ɔ/  /r/  /s/  /o/
 O;/o/ /ɔ/;morpho;2;mor · pho;/m/  /ɔ/  /r/  /f/  /o/
 O;/o/ /ɔ/;motard;2;mo · tard;/m/  /o/  /t/  /a/  /r/
+O;/o/ /ɔ/;odeur;2;o · deur;/o/  /d/  /œ/  /r/
 O;/o/ /ɔ/;ortie;2;or · tie;/ɔ/  /r/  /t/  /i/
 O;/o/ /ɔ/;osier;2;o · sier;/o/  /z/  /j/  /e/
 O;/o/ /ɔ/;pelote;2;pe · lote;/p/  /ə/  /l/  /ɔ/  /t/
 O;/o/ /ɔ/;pirogue;2;pi · rogue;/p/  /i/  /r/  /ɔ/  /g/
+O;/o/ /ɔ/;polaire;2;po · laire;/p/  /o/  /l/  /ɛ/  /r/
 O;/o/ /ɔ/;portail;2;por · tail;/p/  /ɔ/  /r/  /t/  /a/  /j/
+O;/o/ /ɔ/;portion;2;por · tion;/p/  /ɔ/  /r/  /s/  /j/  /ɔ̃/
 O;/o/ /ɔ/;portrait;2;por · trait;/p/  /ɔ/  /r/  /t/  /r/  /ɛ/
 O;/o/ /ɔ/;poteau;2;po · teau;/p/  /o/  /t/  /o/
 O;/o/ /ɔ/;pylône;2;py · lône;/p/  /i/  /l/  /o/  /n/
 O;/o/ /ɔ/;roman;2;ro · man;/r/  /o/  /m/  /ɑ̃/
 O;/o/ /ɔ/;roseau;2;ro · seau;/r/  /o/  /z/  /o/
 O;/o/ /ɔ/;rosette;2;ro · sette;/r/  /o/  /z/  /ɛ/  /t/
+O;/o/ /ɔ/;rosier;2;ro · sier;/r/  /o/  /z/  /j/  /e/
 O;/o/ /ɔ/;sabot;2;sa · bot;/s/  /a/  /b/  /o/
 O;/o/ /ɔ/;sorcière;2;sor · cière;/s/  /ɔ/  /r/  /s/  /j/  /ɛ/  /r/
 O;/o/ /ɔ/;tonneau;2;to · nneau;/t/  /o/  /n/  /o/
@@ -264,6 +313,7 @@ O;/o/ /ɔ/;éolienne;3;é · o · lienne;/e/  /o/  /l/  /j/  /ɛ/  /n/
 O;/o/ /ɔ/;explosion;3;ex · plo · sion;/ɛ/  /ks/  /p/  /l/  /o/  /z/  /j/  /ɔ̃/
 O;/o/ /ɔ/;expresso;3;ex · pre · sso;/ɛ/  /ks/  /p/  /r/  /ɛ/  /s/  /o/
 O;/o/ /ɔ/;fromager;3;fro · ma · ger;/f/  /r/  /o/  /m/  /a/  /ʒ/  /e/
+O;/o/ /ɔ/;gobelet;3;go · be · let;/g/  /ɔ/  /b/  /ə/  /l/  /ɛ/
 O;/o/ /ɔ/;goéland;3;go · é · land;/g/  /o/  /e/  /l/  /ɑ̃/
 O;/o/ /ɔ/;gyrophare;3;gy · ro · phare;/ʒ/  /i/  /r/  /o/  /f/  /a/  /r/
 O;/o/ /ɔ/;hexapode;3;hex · a · pode;/ɛ/  /gz/  /a/  /p/  /ɔ/  /d/
@@ -289,6 +339,7 @@ O;/o/ /ɔ/;potager;3;po · ta · ger;/p/  /o/  /t/  /a/  /ʒ/  /e/
 O;/o/ /ɔ/;ravioli;3;ra · vio · li;/r/  /a/  /v/  /j/  /o/  /l/  /i/
 O;/o/ /ɔ/;rémora;3;ré · mo · ra;/r/  /e/  /m/  /ɔ/  /r/  /a/
 O;/o/ /ɔ/;rossignol;3;ro · ssi · gnol;/r/  /o/  /s/  /i/  /ɲ/  /ɔ/  /l/
+O;/o/ /ɔ/;symphonie;3;sym · pho · nie;/s/  /ɛ̃/  /f/  /o/  /n/  /i/
 O;/o/ /ɔ/;toboggan;3;to · bo · ggan;/t/  /o/  /b/  /o/  /g/  /ɑ̃/
 O;/o/ /ɔ/;tronçonneuse;3;tron · ço · nneuse;/t/  /r/  /ɔ̃/  /s/  /o/  /n/  /ø/  /z/
 O;/o/ /ɔ/;violoniste;3;vio · lo · niste;/v/  /j/  /o/  /l/  /o/  /n/  /i/  /s/  /t/
@@ -308,9 +359,13 @@ O;/o/ /ɔ/;locomotive;4;lo · co · mo · tive;/l/  /o/  /k/  /o/  /m/  /o/  /t/
 O;/o/ /ɔ/;maçonnerie;4;ma · ço · nne · rie;/m/  /a/  /s/  /ɔ/  /n/  /ə/  /r/  /i/
 O;/o/ /ɔ/;photocopie;4;pho · to · co · pie;/f/  /o/  /t/  /o/  /k/  /o/  /p/  /i/
 O;/o/ /ɔ/;polycopié;4;po · ly · co · pié;/p/  /o/  /l/  /i/  /k/  /o/  /p/  /j/  /e/
+O;/o/ /ɔ/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
 O;/o/ /ɔ/;rhinocéros;4;rhi · no · cé · ros;/r/  /i/  /n/  /o/  /s/  /e/  /r/  /ɔ/  /s/
 O;/o/ /ɔ/;waterpolo;4;wa · ter · po · lo;/w/  /a/  /t/  /ɛ/  /r/  /p/  /ɔ/  /l/  /o/
+I;/i/;abri;2;a · bri;/a/  /b/  /r/  /i/
+I;/i/;amie;2;a · mie;/a/  /m/  /i/
 I;/i/;argile;2;ar · gile;/a/  /r/  /ʒ/  /i/  /l/
+I;/i/;artiste;2;ar · tiste;/a/  /r/  /t/  /i/  /s/  /t/
 I;/i/;balise;2;ba · lise;/b/  /a/  /l/  /i/  /z/
 I;/i/;banquise;2;ban · quise;/b/  /ɑ̃/  /k/  /i/  /z/
 I;/i/;baril;2;ba · ril;/b/  /a/  /r/  /i/  /l/
@@ -329,19 +384,26 @@ I;/i/;cédille;2;cé · dille;/s/  /e/  /d/  /i/  /j/
 I;/i/;chiffon;2;chi · ffon;/ʃ/  /i/  /f/  /ɔ̃/
 I;/i/;chignon;2;chi · gnon;/ʃ/  /i/  /ɲ/  /ɔ̃/
 I;/i/;cigale;2;ci · gale;/s/  /i/  /g/  /a/  /l/
+I;/i/;ciment;2;ci · ment;/s/  /i/  /m/  /ɑ̃/
+I;/i/;conduire;2;con · duire;/k/  /ɔ̃/  /d/  /ɥ/  /i/  /r/
 I;/i/;coquille;2;co · quille;/k/  /o/  /k/  /i/  /j/
 I;/i/;crinière;2;cri · nière;/k/  /r/  /i/  /n/  /j/  /ɛ/  /r/
 I;/i/;cycliste;2;cy · cliste;/s/  /i/  /k/  /l/  /i/  /s/  /t/
+I;/i/;dîner;2;dî · ner;/d/  /i/  /n/  /e/
+I;/i/;dînette;2;dî · nette;/d/  /i/  /n/  /ɛ/  /t/
 I;/i/;divan;2;di · van;/d/  /i/  /v/  /ɑ̃/
 I;/i/;dizaine;2;di · zaine;/d/  /i/  /z/  /ɛ/  /n/
 I;/i/;épi;2;é · pi;/e/  /p/  /i/
 I;/i/;équipe;2;é · quipe;/e/  /k/  /i/  /p/
+I;/i/;ficelle;2;fi · celle;/f/  /i/  /s/  /ɛ/  /l/
 I;/i/;ficus;2;fi · cus;/f/  /i/  /k/  /y/  /s/
 I;/i/;frisson;2;fri · sson;/f/  /r/  /i/  /s/  /ɔ̃/
 I;/i/;friteuse;2;fri · teuse;/f/  /r/  /i/  /t/  /ø/  /z/
 I;/i/;girouette;2;gi · rouette;/ʒ/  /i/  /r/  /w/  /ɛ/  /t/
 I;/i/;graphiste;2;gra · phiste;/g/  /r/  /a/  /f/  /i/  /s/  /t/
+I;/i/;grillage;2;gri · llage;/g/  /r/  /i/  /j/  /a/  /ʒ/
 I;/i/;grillon;2;gri · llon;/g/  /r/  /i/  /j/  /ɔ̃/
+I;/i/;guidon;2;gui · don;/g/  /i/  /d/  /ɔ̃/
 I;/i/;guignol;2;gui · gnol;/g/  /i/  /ɲ/  /ɔ/  /l/
 I;/i/;guimauve;2;gui · mauve;/g/  /i/  /m/  /o/  /v/
 I;/i/;guirlande;2;guir · lande;/g/  /i/  /r/  /l/  /ɑ̃/  /d/
@@ -352,7 +414,9 @@ I;/i/;karting;2;kar · ting;/k/  /a/  /r/  /t/  /i/  /ŋ/
 I;/i/;képi;2;ké · pi;/k/  /e/  /p/  /i/
 I;/i/;licorne;2;li · corne;/l/  /i/  /k/  /ɔ/  /r/  /n/
 I;/i/;lilas;2;li · las;/l/  /i/  /l/  /a/
+I;/i/;linotte;2;li · notte;/l/  /i/  /n/  /ɔ/  /t/
 I;/i/;lombric;2;lom · bric;/l/  /ɔ̃/  /b/  /r/  /i/  /k/
+I;/i/;machine;2;ma · chine;/m/  /a/  /ʃ/  /i/  /n/
 I;/i/;menhir;2;me · nhir;/m/  /e/  /n/  /i/  /r/
 I;/i/;milan;2;mi · lan;/m/  /i/  /l/  /ɑ̃/
 I;/i/;narine;2;na · rine;/n/  /a/  /r/  /i/  /n/
@@ -366,27 +430,37 @@ I;/i/;péniche;2;pé · niche;/p/  /e/  /n/  /i/  /ʃ/
 I;/i/;pépite;2;pé · pite;/p/  /e/  /p/  /i/  /t/
 I;/i/;pianiste;2;pia · niste;/p/  /j/  /a/  /n/  /i/  /s/  /t/
 I;/i/;pignon;2;pi · gnon;/p/  /i/  /ɲ/  /ɔ̃/
+I;/i/;pinède;2;pi · nède;/p/  /i/  /n/  /ɛ/  /d/
 I;/i/;piqûre;2;pi · qûre;/p/  /i/  /k/  /y/  /r/
 I;/i/;pirate;2;pi · rate;/p/  /i/  /r/  /a/  /t/
 I;/i/;pirogue;2;pi · rogue;/p/  /i/  /r/  /ɔ/  /g/
 I;/i/;platine;2;pla · tine;/p/  /l/  /a/  /t/  /i/  /n/
+I;/i/;prison;2;pri · son;/p/  /r/  /i/  /z/  /ɔ̃/
+I;/i/;pudding;2;pu · dding;/p/  /u/  /d/  /i/  /ŋ/
 I;/i/;racine;2;ra · cine;/r/  /a/  /s/  /i/  /n/
 I;/i/;saphir;2;sa · phir;/s/  /a/  /f/  /i/  /r/
 I;/i/;sardine;2;sar · dine;/s/  /a/  /r/  /d/  /i/  /n/
+I;/i/;signer;2;si · gner;/s/  /i/  /ɲ/  /e/
+I;/i/;sillon;2;si · llon;/s/  /i/  /j/  /ɔ̃/
+I;/i/;spirale;2;spi · rale;/s/  /p/  /i/  /r/  /a/  /l/
 I;/i/;styliste;2;sty · liste;/s/  /t/  /i/  /l/  /i/  /s/  /t/
 I;/i/;tapir;2;ta · pir;/t/  /a/  /p/  /i/  /r/
 I;/i/;tétine;2;té · tine;/t/  /e/  /t/  /i/  /n/
 I;/i/;ticket;2;ti · cket;/t/  /i/  /k/  /ɛ/
 I;/i/;tigresse;2;ti · gresse;/t/  /i/  /g/  /r/  /ɛ/  /s/
 I;/i/;tiroir;2;ti · roir;/t/  /i/  /r/  /wa/  /r/
+I;/i/;tissu;2;ti · ssu;/t/  /i/  /s/  /y/
 I;/i/;tricycle;2;tri · cycle;/t/  /r/  /i/  /s/  /i/  /k/  /l/
 I;/i/;trident;2;tri · dent;/t/  /r/  /i/  /d/  /ɑ̃/
 I;/i/;triton;2;tri · ton;/t/  /r/  /i/  /t/  /ɔ̃/
+I;/i/;turbine;2;tur · bine;/t/  /y/  /r/  /b/  /i/  /n/
 I;/i/;village;2;vi · llage;/v/  /i/  /l/  /a/  /ʒ/
+I;/i/;vison;2;vi · son;/v/  /i/  /z/  /ɔ̃/
 I;/i/;vitrail;2;vi · trail;/v/  /i/  /t/  /r/  /a/  /j/
 I;/i/;antilope;3;an · ti · lope;/ɑ̃/  /t/  /i/  /l/  /ɔ/  /p/
 I;/i/;asticot;3;as · ti · cot;/a/  /s/  /t/  /i/  /k/  /o/
 I;/i/;aviron;3;a · vi · ron;/a/  /v/  /i/  /r/  /ɔ̃/
+I;/i/;bâtiment;3;bâ · ti · ment;/b/  /a/  /t/  /i/  /m/  /ɑ̃/
 I;/i/;bijoutière;3;bi · jou · tière;/b/  /i/  /ʒ/  /u/  /t/  /j/  /ɛ/  /r/
 I;/i/;bikini;3;bi · ki · ni;/b/  /i/  /k/  /i/  /n/  /i/
 I;/i/;bouclier;3;bou · cli · er;/b/  /u/  /k/  /l/  /ij/  /e/
@@ -410,6 +484,7 @@ I;/i/;dévidoir;3;dé · vi · doir;/d/  /e/  /v/  /i/  /d/  /wa/  /r/
 I;/i/;dinosaure;3;di · no · saure;/d/  /i/  /n/  /o/  /z/  /o/  /r/
 I;/i/;échiquier;3;é · chi · quier;/e/  /ʃ/  /i/  /k/  /j/  /e/
 I;/i/;épuisette;3;é · pui · sette;/e/  /p/  /ɥ/  /i/  /z/  /ɛ/  /t/
+I;/i/;étiquette;3;é · ti · quette;/e/  /t/  /i/  /k/  /ɛ/  /t/
 I;/i/;garagiste;3;ga · ra · giste;/g/  /a/  /r/  /a/  /ʒ/  /i/  /s/  /t/
 I;/i/;grenadine;3;gre · na · dine;/g/  /r/  /ə/  /n/  /a/  /d/  /i/  /n/
 I;/i/;kayakiste;3;ka · ya · kiste;/k/  /a/  /j/  /a/  /k/  /i/  /s/  /t/
@@ -421,8 +496,10 @@ I;/i/;magicien;3;ma · gi · cien;/m/  /a/  /ʒ/  /i/  /s/  /j/  /ɛ̃/
 I;/i/;martinet;3;mar · ti · net;/m/  /a/  /r/  /t/  /i/  /n/  /ɛ/
 I;/i/;mimosa;3;mi · mo · sa;/m/  /i/  /m/  /o/  /z/  /a/
 I;/i/;mosaïque;3;mo · sa · ïque;/m/  /o/  /z/  /a/  /i/  /k/
+I;/i/;moulinet;3;mou · li · net;/m/  /u/  /l/  /i/  /n/  /ɛ/
 I;/i/;myrtillier;3;myr · ti · llier;/m/  /i/  /r/  /t/  /i/  /j/  /e/
 I;/i/;nougatine;3;nou · ga · tine;/n/  /u/  /g/  /a/  /t/  /i/  /n/
+I;/i/;nourriture;3;nou · rri · ture;/n/  /u/  /r/  /i/  /t/  /y/  /r/
 I;/i/;oisillon;3;oi · si · llon;/wa/  /z/  /i/  /j/  /ɔ̃/
 I;/i/;omnibus;3;om · ni · bus;/ɔ/  /m/  /n/  /i/  /b/  /y/  /s/
 I;/i/;papillote;3;pa · pi · llote;/p/  /a/  /p/  /i/  /j/  /ɔ/  /t/
@@ -430,10 +507,13 @@ I;/i/;papillotes;3;pa · pi · llotes;/p/  /a/  /p/  /i/  /j/  /ɔ/  /t/
 I;/i/;patinage;3;pa · ti · nage;/p/  /a/  /t/  /i/  /n/  /a/  /ʒ/
 I;/i/;patineur;3;pa · ti · neur;/p/  /a/  /t/  /i/  /n/  /œ/  /r/
 I;/i/;pâtissier;3;pâ · ti · ssier;/p/  /a/  /t/  /i/  /s/  /j/  /e/
+I;/i/;physicien;3;phy · si · cien;/f/  /i/  /z/  /i/  /s/  /j/  /ɛ̃/
 I;/i/;ravioli;3;ra · vio · li;/r/  /a/  /v/  /j/  /o/  /l/  /i/
 I;/i/;rossignol;3;ro · ssi · gnol;/r/  /o/  /s/  /i/  /ɲ/  /ɔ/  /l/
 I;/i/;sanglier;3;san · gli · er;/s/  /ɑ̃/  /g/  /l/  /ij/  /e/
 I;/i/;souriceau;3;sou · ri · ceau;/s/  /u/  /r/  /i/  /s/  /o/
+I;/i/;souvenirs;3;sou · ve · nirs;/s/  /u/  /v/  /ə/  /n/  /i/  /r/
+I;/i/;symphonie;3;sym · pho · nie;/s/  /ɛ̃/  /f/  /o/  /n/  /i/
 I;/i/;technicien;3;tech · ni · cien;/t/  /ɛ/  /k/  /n/  /i/  /s/  /j/  /ɛ̃/
 I;/i/;tisserin;3;ti · sse · rin;/t/  /i/  /s/  /ə/  /r/  /ɛ̃/
 I;/i/;tourbillon;3;tour · bi · llon;/t/  /u/  /r/  /b/  /i/  /j/  /ɔ̃/
@@ -457,21 +537,31 @@ U;/y/;bascule;2;bas · cule;/b/  /a/  /s/  /k/  /y/  /l/
 U;/y/;bûchette;2;bû · chette;/b/  /y/  /ʃ/  /ɛ/  /t/
 U;/y/;cactus;2;cac · tus;/k/  /a/  /k/  /t/  /y/  /s/
 U;/y/;cahute;2;ca · hute;/k/  /a/  /y/  /t/
+U;/y/;clôture;2;clô · ture;/k/  /l/  /o/  /t/  /y/  /r/
 U;/y/;ficus;2;fi · cus;/f/  /i/  /k/  /y/  /s/
 U;/y/;fondue;2;fon · due;/f/  /ɔ̃/  /d/  /y/
+U;/y/;fumée;2;fu · mée;/f/  /y/  /m/  /e/
 U;/y/;fusain;2;fu · sain;/f/  /y/  /z/  /ɛ̃/
 U;/y/;hublot;2;hu · blot;/y/  /b/  /l/  /o/
+U;/y/;jumeau;2;ju · meau;/ʒ/  /y/  /m/  /o/
 U;/y/;jument;2;ju · ment;/ʒ/  /y/  /m/  /ɑ̃/
 U;/y/;jupon;2;ju · pon;/ʒ/  /y/  /p/  /ɔ̃/
 U;/y/;lucarne;2;lu · carne;/l/  /y/  /k/  /a/  /r/  /n/
+U;/y/;lumière;2;lu · mière;/l/  /y/  /m/  /j/  /ɛ/  /r/
 U;/y/;lutin;2;lu · tin;/l/  /y/  /t/  /ɛ̃/
+U;/y/;muret;2;mu · ret;/m/  /y/  /r/  /ɛ/
 U;/y/;museau;2;mu · seau;/m/  /y/  /z/  /o/
 U;/y/;piqûre;2;pi · qûre;/p/  /i/  /k/  /y/  /r/
 U;/y/;prunier;2;pru · nier;/p/  /r/  /y/  /n/  /j/  /e/
 U;/y/;puma;2;pu · ma;/p/  /y/  /m/  /a/
+U;/y/;purée;2;pu · rée;/p/  /y/  /r/  /e/
+U;/y/;refuge;2;re · fuge;/r/  /ə/  /f/  /y/  /ʒ/
 U;/y/;ruban;2;ru · ban;/r/  /y/  /b/  /ɑ̃/
+U;/y/;statue;2;sta · tue;/s/  /t/  /a/  /t/  /y/
+U;/y/;tissu;2;ti · ssu;/t/  /i/  /s/  /y/
 U;/y/;tuba;2;tu · ba;/t/  /y/  /b/  /a/
 U;/y/;tunnel;2;tu · nnel;/t/  /y/  /n/  /ɛ/  /l/
+U;/y/;turbine;2;tur · bine;/t/  /y/  /r/  /b/  /i/  /n/
 U;/y/;zébrure;2;zé · brure;/z/  /e/  /b/  /r/  /y/  /r/
 U;/y/;bûcheron;3;bû · che · ron;/b/  /y/  /ʃ/  /ə/  /r/  /ɔ̃/
 U;/y/;capuchon;3;ca · pu · chon;/k/  /a/  /p/  /y/  /ʃ/  /ɔ̃/
@@ -480,12 +570,14 @@ U;/y/;conducteur;3;con · duc · teur;/k/  /ɔ̃/  /d/  /y/  /k/  /t/  /œ/  /r/
 U;/y/;écusson;3;é · cu · sson;/e/  /k/  /y/  /s/  /ɔ̃/
 U;/y/;funambule;3;fu · nam · bule;/f/  /y/  /n/  /ɑ̃/  /b/  /y/  /l/
 U;/y/;judoka;3;ju · do · ka;/ʒ/  /y/  /d/  /o/  /k/  /a/
+U;/y/;nourriture;3;nou · rri · ture;/n/  /u/  /r/  /i/  /t/  /y/  /r/
 U;/y/;omnibus;3;om · ni · bus;/ɔ/  /m/  /n/  /i/  /b/  /y/  /s/
 U;/y/;papyrus;3;pa · py · rus;/p/  /a/  /p/  /i/  /r/  /y/  /s/
 U;/y/;parachute;3;pa · ra · chute;/p/  /a/  /r/  /a/  /ʃ/  /y/  /t/
 U;/y/;voiturette;3;voi · tu · rette;/v/  /wa/  /t/  /y/  /r/  /ɛ/  /t/
 U;/y/;aluminium;4;a · lu · mi · nium;/a/  /l/  /y/  /m/  /i/  /n/  /j/  /ɔ/  /m/
 U;/y/;centrifugeuse;4;cen · tri · fu · geuse;/s/  /ɑ̃/  /t/  /r/  /i/  /f/  /y/  /ʒ/  /ø/  /z/
+U;/y/;exécution;4;ex · é · cu · tion;/ɛ/  /gz/  /e/  /k/  /y/  /s/  /j/  /ɔ̃/
 U;/y/;ukulélé;4;u · ku · lé · lé;/y/  /k/  /y/  /l/  /e/  /l/  /e/
 E;/ə/ /ø/ /œ/;batteur;2;ba · tteur;/b/  /a/  /t/  /œ/  /r/
 E;/ə/ /ø/ /œ/;batteuse;2;ba · tteuse;/b/  /a/  /t/  /ø/  /z/
@@ -495,24 +587,32 @@ E;/ə/ /ø/ /œ/;bretelles;2;bre · telles;/b/  /r/  /ə/  /t/  /ɛ/  /l/
 E;/ə/ /ø/ /œ/;broyeuse;2;bro · yeuse;/b/  /r/  /wa/  /j/  /ø/  /z/
 E;/ə/ /ø/ /œ/;buzzer;2;bu · zzer;/b/  /œ/  /z/  /œ/  /r/
 E;/ə/ /ø/ /œ/;chauffeur;2;chau · ffeur;/ʃ/  /o/  /f/  /œ/  /r/
+E;/ə/ /ø/ /œ/;chemin;2;che · min;/ʃ/  /ə/  /m/  /ɛ̃/
+E;/ə/ /ø/ /œ/;cheveu;2;che · veu;/ʃ/  /ə/  /v/  /ø/
 E;/ə/ /ø/ /œ/;chevreuil;2;che · vreuil;/ʃ/  /ə/  /v/  /r/  /œ/  /j/
+E;/ə/ /ø/ /œ/;creuser;2;creu · ser;/k/  /r/  /ø/  /z/  /e/
 E;/ə/ /ø/ /œ/;émeu;2;é · meu;/e/  /m/  /ø/
 E;/ə/ /ø/ /œ/;friteuse;2;fri · teuse;/f/  /r/  /i/  /t/  /ø/  /z/
 E;/ə/ /ø/ /œ/;genêt;2;ge · nêt;/ʒ/  /ə/  /n/  /ɛ/
 E;/ə/ /ø/ /œ/;glaïeul;2;gla · ïeul;/g/  /l/  /a/  /j/  /œ/  /l/
 E;/ə/ /ø/ /œ/;grelot;2;gre · lot;/g/  /r/  /ə/  /l/  /o/
 E;/ə/ /ø/ /œ/;guenon;2;gue · non;/g/  /ə/  /n/  /ɔ̃/
+E;/ə/ /ø/ /œ/;jetée;2;je · tée;/ʒ/  /ə/  /t/  /e/
 E;/ə/ /ø/ /œ/;jeton;2;je · ton;/ʒ/  /ə/  /t/  /ɔ̃/
 E;/ə/ /ø/ /œ/;jongleur;2;jon · gleur;/ʒ/  /ɔ̃/  /g/  /l/  /œ/  /r/
 E;/ə/ /ø/ /œ/;jongleuse;2;jon · gleuse;/ʒ/  /ɔ̃/  /g/  /l/  /ø/  /z/
 E;/ə/ /ø/ /œ/;nageuse;2;na · geuse;/n/  /a/  /ʒ/  /ø/  /z/
+E;/ə/ /ø/ /œ/;odeur;2;o · deur;/o/  /d/  /œ/  /r/
 E;/ə/ /ø/ /œ/;pêcheur;2;pê · cheur;/p/  /ɛ/  /ʃ/  /œ/  /r/
 E;/ə/ /ø/ /œ/;pelote;2;pe · lote;/p/  /ə/  /l/  /ɔ/  /t/
+E;/ə/ /ø/ /œ/;pelouse;2;pe · louse;/p/  /ə/  /l/  /u/  /z/
 E;/ə/ /ø/ /œ/;planteur;2;plan · teur;/p/  /l/  /ɑ̃/  /t/  /œ/  /r/
+E;/ə/ /ø/ /œ/;pleurer;2;pleu · rer;/p/  /l/  /ø/  /r/  /e/
 E;/ə/ /ø/ /œ/;plongeur;2;plon · geur;/p/  /l/  /ɔ̃/  /ʒ/  /œ/  /r/
 E;/ə/ /ø/ /œ/;rameur;2;ra · meur;/r/  /a/  /m/  /œ/  /r/
 E;/ə/ /ø/ /œ/;rebond;2;re · bond;/r/  /ə/  /b/  /ɔ̃/
 E;/ə/ /ø/ /œ/;recueil;2;re · cueil;/r/  /ə/  /k/  /œ/  /j/
+E;/ə/ /ø/ /œ/;refuge;2;re · fuge;/r/  /ə/  /f/  /y/  /ʒ/
 E;/ə/ /ø/ /œ/;repas;2;re · pas;/r/  /ə/  /p/  /a/
 E;/ə/ /ø/ /œ/;arlequin;3;ar · le · quin;/a/  /r/  /l/  /ə/  /k/  /ɛ̃/
 E;/ə/ /ø/ /œ/;barboteuse;3;bar · bo · teuse;/b/  /a/  /r/  /b/  /o/  /t/  /ø/  /z/
@@ -527,6 +627,7 @@ E;/ə/ /ø/ /œ/;dépanneuse;3;dé · pa · nneuse;/d/  /e/  /p/  /a/  /n/  /ø/
 E;/ə/ /ø/ /œ/;édredon;3;é · dre · don;/e/  /d/  /r/  /ə/  /d/  /ɔ̃/
 E;/ə/ /ø/ /œ/;éleveur;3;é · le · veur;/e/  /l/  /ə/  /v/  /œ/  /r/
 E;/ə/ /ø/ /œ/;genouillère;3;ge · nou · illère;/ʒ/  /ə/  /n/  /u/  /j/  /ɛ/  /r/
+E;/ə/ /ø/ /œ/;gobelet;3;go · be · let;/g/  /ɔ/  /b/  /ə/  /l/  /ɛ/
 E;/ə/ /ø/ /œ/;grenadine;3;gre · na · dine;/g/  /r/  /ə/  /n/  /a/  /d/  /i/  /n/
 E;/ə/ /ø/ /œ/;grenouillère;3;gre · nou · illère;/g/  /r/  /ø/  /n/  /u/  /j/  /ɛ/  /r/
 E;/ə/ /ø/ /œ/;hameçon;3;ha · me · çon;/a/  /m/  /ə/  /s/  /ɔ̃/
@@ -540,6 +641,7 @@ E;/ə/ /ø/ /œ/;napperon;3;na · ppe · ron;/n/  /a/  /p/  /ə/  /r/  /ɔ̃/
 E;/ə/ /ø/ /œ/;patineur;3;pa · ti · neur;/p/  /a/  /t/  /i/  /n/  /œ/  /r/
 E;/ə/ /ø/ /œ/;ramequin;3;ra · me · quin;/r/  /a/  /m/  /ə/  /k/  /ɛ̃/
 E;/ə/ /ø/ /œ/;renardeau;3;re · nar · deau;/r/  /ə/  /n/  /a/  /r/  /d/  /o/
+E;/ə/ /ø/ /œ/;souvenirs;3;sou · ve · nirs;/s/  /u/  /v/  /ə/  /n/  /i/  /r/
 E;/ə/ /ø/ /œ/;tartelette;3;tar · te · lette;/t/  /a/  /r/  /t/  /ə/  /l/  /ɛ/  /t/
 E;/ə/ /ø/ /œ/;tisserin;3;ti · sse · rin;/t/  /i/  /s/  /ə/  /r/  /ɛ̃/
 E;/ə/ /ø/ /œ/;tronçonneuse;3;tron · ço · nneuse;/t/  /r/  /ɔ̃/  /s/  /o/  /n/  /ø/  /z/
@@ -556,6 +658,7 @@ E;/ə/ /ø/ /œ/;explorateur;4;ex · plo · ra · teur;/ɛ/  /ks/  /p/  /l/  /o/
 E;/ə/ /ø/ /œ/;maçonnerie;4;ma · ço · nne · rie;/m/  /a/  /s/  /ɔ/  /n/  /ə/  /r/  /i/
 Y;/i/;cycliste;2;cy · cliste;/s/  /i/  /k/  /l/  /i/  /s/  /t/
 Y;/i/;cyclope;2;cy · clope;/s/  /i/  /k/  /l/  /ɔ/  /p/
+Y;/i/;lycée;2;ly · cée;/l/  /i/  /s/  /e/
 Y;/i/;pylône;2;py · lône;/p/  /i/  /l/  /o/  /n/
 Y;/i/;styliste;2;sty · liste;/s/  /t/  /i/  /l/  /i/  /s/  /t/
 Y;/i/;tricycle;2;tri · cycle;/t/  /r/  /i/  /s/  /i/  /k/  /l/
@@ -566,10 +669,14 @@ Y;/i/;lycéen;3;ly · cé · en;/l/  /i/  /s/  /e/  /ɛ̃/
 Y;/i/;lycéenne;3;ly · cé · enne;/l/  /i/  /s/  /e/  /ɛ/  /n/
 Y;/i/;myrtillier;3;myr · ti · llier;/m/  /i/  /r/  /t/  /i/  /j/  /e/
 Y;/i/;papyrus;3;pa · py · rus;/p/  /a/  /p/  /i/  /r/  /y/  /s/
+Y;/i/;physicien;3;phy · si · cien;/f/  /i/  /z/  /i/  /s/  /j/  /ɛ̃/
 Y;/i/;capybara;4;ca · py · ba · ra;/k/  /a/  /p/  /i/  /b/  /a/  /r/  /a/
 Y;/i/;cyclomoteur;4;cy · clo · mo · teur;/s/  /i/  /k/  /l/  /o/  /m/  /o/  /t/  /œ/  /r/
 Y;/i/;dynamomètre;4;dy · na · mo · mètre;/d/  /i/  /n/  /a/  /m/  /o/  /m/  /ɛ/  /t/  /r/
+Y;/i/;hydratation;4;hy · dra · ta · tion;/i/  /d/  /r/  /a/  /t/  /a/  /s/  /j/  /ɔ̃/
 Y;/i/;polycopié;4;po · ly · co · pié;/p/  /o/  /l/  /i/  /k/  /o/  /p/  /j/  /e/
+Y;/i/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
+B;/b/;abri;2;a · bri;/a/  /b/  /r/  /i/
 B;/b/;baignade;2;bai · gnade;/b/  /ɛ/  /ɲ/  /a/  /d/
 B;/b/;balise;2;ba · lise;/b/  /a/  /l/  /i/  /z/
 B;/b/;banquette;2;ban · quette;/b/  /ɑ̃/  /k/  /ɛ/  /t/
@@ -578,6 +685,7 @@ B;/b/;baril;2;ba · ril;/b/  /a/  /r/  /i/  /l/
 B;/b/;barreau;2;ba · rreau;/b/  /a/  /r/  /o/
 B;/b/;barrette;2;ba · rrette;/b/  /a/  /r/  /ɛ/  /t/
 B;/b/;bascule;2;bas · cule;/b/  /a/  /s/  /k/  /y/  /l/
+B;/b/;bassin;2;ba · ssin;/b/  /a/  /s/  /ɛ̃/
 B;/b/;batteur;2;ba · tteur;/b/  /a/  /t/  /œ/  /r/
 B;/b/;batteuse;2;ba · tteuse;/b/  /a/  /t/  /ø/  /z/
 B;/b/;berger;2;ber · ger;/b/  /ɛ/  /r/  /ʒ/  /e/
@@ -616,6 +724,7 @@ B;/b/;rebond;2;re · bond;/r/  /ə/  /b/  /ɔ̃/
 B;/b/;ruban;2;ru · ban;/r/  /y/  /b/  /ɑ̃/
 B;/b/;sabot;2;sa · bot;/s/  /a/  /b/  /o/
 B;/b/;tuba;2;tu · ba;/t/  /y/  /b/  /a/
+B;/b/;turbine;2;tur · bine;/t/  /y/  /r/  /b/  /i/  /n/
 B;/b/;webmestre;2;web · mestre;/w/  /ɛ/  /b/  /m/  /ɛ/  /s/  /t/  /r/
 B;/b/;zébrure;2;zé · brure;/z/  /e/  /b/  /r/  /y/  /r/
 B;/b/;acrobate;3;a · cro · bate;/a/  /k/  /r/  /o/  /b/  /a/  /t/
@@ -624,6 +733,7 @@ B;/b/;balayette;3;ba · la · yette;/b/  /a/  /l/  /ɛ/  /j/  /ɛ/  /t/
 B;/b/;ballonnet;3;ba · llo · nnet;/b/  /a/  /l/  /ɔ/  /n/  /ɛ/
 B;/b/;bananier;3;ba · na · nier;/b/  /a/  /n/  /a/  /n/  /j/  /e/
 B;/b/;barboteuse;3;bar · bo · teuse;/b/  /a/  /r/  /b/  /o/  /t/  /ø/  /z/
+B;/b/;bâtiment;3;bâ · ti · ment;/b/  /a/  /t/  /i/  /m/  /ɑ̃/
 B;/b/;bijoutière;3;bi · jou · tière;/b/  /i/  /ʒ/  /u/  /t/  /j/  /ɛ/  /r/
 B;/b/;bikini;3;bi · ki · ni;/b/  /i/  /k/  /i/  /n/  /i/
 B;/b/;bouclier;3;bou · cli · er;/b/  /u/  /k/  /l/  /ij/  /e/
@@ -633,6 +743,7 @@ B;/b/;diabolo;3;dia · bo · lo;/d/  /j/  /a/  /b/  /o/  /l/  /o/
 B;/b/;escabeau;3;es · ca · beau;/ɛ/  /s/  /k/  /a/  /b/  /o/
 B;/b/;framboisier;3;fram · boi · sier;/f/  /r/  /ɑ̃/  /b/  /wa/  /z/  /j/  /e/
 B;/b/;funambule;3;fu · nam · bule;/f/  /y/  /n/  /ɑ̃/  /b/  /y/  /l/
+B;/b/;gobelet;3;go · be · let;/g/  /ɔ/  /b/  /ə/  /l/  /ɛ/
 B;/b/;omnibus;3;om · ni · bus;/ɔ/  /m/  /n/  /i/  /b/  /y/  /s/
 B;/b/;toboggan;3;to · bo · ggan;/t/  /o/  /b/  /o/  /g/  /ɑ̃/
 B;/b/;tourbillon;3;tour · bi · llon;/t/  /u/  /r/  /b/  /i/  /j/  /ɔ̃/
@@ -643,6 +754,7 @@ C;/k/;bascule;2;bas · cule;/b/  /a/  /s/  /k/  /y/  /l/
 C;/k/;cabine;2;ca · bine;/k/  /a/  /b/  /i/  /n/
 C;/k/;cabri;2;ca · bri;/k/  /a/  /b/  /r/  /i/
 C;/k/;cactus;2;cac · tus;/k/  /a/  /k/  /t/  /y/  /s/
+C;/k/;cadeaux;2;ca · deaux;/k/  /a/  /d/  /o/
 C;/k/;cageot;2;ca · geot;/k/  /a/  /ʒ/  /o/
 C;/k/;cahute;2;ca · hute;/k/  /a/  /y/  /t/
 C;/k/;câlin;2;câ · lin;/k/  /a/  /l/  /ɛ̃/
@@ -650,26 +762,37 @@ C;/k/;canal;2;ca · nal;/k/  /a/  /n/  /a/  /l/
 C;/k/;caniche;2;ca · niche;/k/  /a/  /n/  /i/  /ʃ/
 C;/k/;canif;2;ca · nif;/k/  /a/  /n/  /i/  /f/
 C;/k/;cannelle;2;ca · nnelle;/k/  /a/  /n/  /ɛ/  /l/
+C;/k/;caresse;2;ca · resse;/k/  /a/  /r/  /ɛ/  /s/
+C;/k/;carnet;2;car · net;/k/  /a/  /r/  /n/  /ɛ/
 C;/k/;carpette;2;car · pette;/k/  /a/  /r/  /p/  /ɛ/  /t/
+C;/k/;carton;2;car · ton;/k/  /a/  /r/  /t/  /ɔ̃/
 C;/k/;castor;2;cas · tor;/k/  /a/  /s/  /t/  /ɔ/  /r/
 C;/k/;choucroute;2;chou · croute;/ʃ/  /u/  /k/  /r/  /u/  /t/
+C;/k/;clôture;2;clô · ture;/k/  /l/  /o/  /t/  /y/  /r/
+C;/k/;coco;2;co · co;/k/  /o/  /k/  /o/
 C;/k/;cocotte;2;co · cotte;/k/  /o/  /k/  /ɔ/  /t/
 C;/k/;comptoir;2;comp · toir;/k/  /ɔ̃/  /t/  /wa/  /r/
+C;/k/;conduire;2;con · duire;/k/  /ɔ̃/  /d/  /ɥ/  /i/  /r/
+C;/k/;copain;2;co · pain;/k/  /o/  /p/  /ɛ̃/
 C;/k/;copeau;2;co · peau;/k/  /o/  /p/  /o/
 C;/k/;coquille;2;co · quille;/k/  /o/  /k/  /i/  /j/
 C;/k/;corbeille;2;cor · beille;/k/  /ɔ/  /r/  /b/  /ɛ/  /j/
+C;/k/;creuser;2;creu · ser;/k/  /r/  /ø/  /z/  /e/
 C;/k/;crinière;2;cri · nière;/k/  /r/  /i/  /n/  /j/  /ɛ/  /r/
 C;/k/;cycliste;2;cy · cliste;/s/  /i/  /k/  /l/  /i/  /s/  /t/
 C;/k/;cyclope;2;cy · clope;/s/  /i/  /k/  /l/  /ɔ/  /p/
 C;/k/;écaille;2;é · caille;/e/  /k/  /a/  /j/
 C;/k/;ficus;2;fi · cus;/f/  /i/  /k/  /y/  /s/
 C;/k/;flacon;2;fla · con;/f/  /l/  /a/  /k/  /ɔ̃/
+C;/k/;insecte;2;in · secte;/ɛ̃/  /s/  /ɛ/  /k/  /t/
+C;/k/;insectes;2;in · sectes;/ɛ̃/  /s/  /ɛ/  /k/  /t/
 C;/k/;licorne;2;li · corne;/l/  /i/  /k/  /ɔ/  /r/  /n/
 C;/k/;lombric;2;lom · bric;/l/  /ɔ̃/  /b/  /r/  /i/  /k/
 C;/k/;lucarne;2;lu · carne;/l/  /y/  /k/  /a/  /r/  /n/
 C;/k/;mesclun;2;mes · clun;/m/  /ɛ/  /s/  /k/  /l/  /œ̃/
 C;/k/;placard;2;pla · card;/p/  /l/  /a/  /k/  /a/  /r/
 C;/k/;recueil;2;re · cueil;/r/  /ə/  /k/  /œ/  /j/
+C;/k/;soucoupe;2;sou · coupe;/s/  /u/  /k/  /u/  /p/
 C;/k/;tricycle;2;tri · cycle;/t/  /r/  /i/  /s/  /i/  /k/  /l/
 C;/k/;accoudoir;3;a · ccou · doir;/a/  /k/  /u/  /d/  /wa/  /r/
 C;/k/;acrobate;3;a · cro · bate;/a/  /k/  /r/  /o/  /b/  /a/  /t/
@@ -698,18 +821,23 @@ C;/k/;capybara;4;ca · py · ba · ra;/k/  /a/  /p/  /i/  /b/  /a/  /r/  /a/
 C;/k/;colimaçon;4;co · li · ma · çon;/k/  /o/  /l/  /i/  /m/  /a/  /s/  /ɔ̃/
 C;/k/;cyclomoteur;4;cy · clo · mo · teur;/s/  /i/  /k/  /l/  /o/  /m/  /o/  /t/  /œ/  /r/
 C;/k/;excavateur;4;ex · ca · va · teur;/ɛ/  /ks/  /k/  /a/  /v/  /a/  /t/  /œ/  /r/
+C;/k/;exécution;4;ex · é · cu · tion;/ɛ/  /gz/  /e/  /k/  /y/  /s/  /j/  /ɔ̃/
 C;/k/;locomotive;4;lo · co · mo · tive;/l/  /o/  /k/  /o/  /m/  /o/  /t/  /i/  /v/
 C;/k/;photocopie;4;pho · to · co · pie;/f/  /o/  /t/  /o/  /k/  /o/  /p/  /i/
 C;/k/;polycopié;4;po · ly · co · pié;/p/  /o/  /l/  /i/  /k/  /o/  /p/  /j/  /e/
 C;/s/;cédille;2;cé · dille;/s/  /e/  /d/  /i/  /j/
 C;/s/;cigale;2;ci · gale;/s/  /i/  /g/  /a/  /l/
+C;/s/;ciment;2;ci · ment;/s/  /i/  /m/  /ɑ̃/
 C;/s/;cycliste;2;cy · cliste;/s/  /i/  /k/  /l/  /i/  /s/  /t/
 C;/s/;cyclope;2;cy · clope;/s/  /i/  /k/  /l/  /ɔ/  /p/
 C;/s/;cymbale;2;cym · bale;/s/  /ɛ̃/  /b/  /a/  /l/
+C;/s/;ficelle;2;fi · celle;/f/  /i/  /s/  /ɛ/  /l/
 C;/s/;glaçon;2;gla · çon;/g/  /l/  /a/  /s/  /ɔ̃/
 C;/s/;hélice;2;hé · lice;/e/  /l/  /i/  /s/
 C;/s/;lionceau;2;lion · ceau;/l/  /j/  /ɔ̃/  /s/  /o/
+C;/s/;lycée;2;ly · cée;/l/  /i/  /s/  /e/
 C;/s/;maçon;2;ma · çon;/m/  /a/  /s/  /ɔ̃/
+C;/s/;morceaux;2;mor · ceaux;/m/  /ɔ/  /r/  /s/  /o/
 C;/s/;racine;2;ra · cine;/r/  /a/  /s/  /i/  /n/
 C;/s/;sorcière;2;sor · cière;/s/  /ɔ/  /r/  /s/  /j/  /ɛ/  /r/
 C;/s/;tricycle;2;tri · cycle;/t/  /r/  /i/  /s/  /i/  /k/  /l/
@@ -726,6 +854,7 @@ C;/s/;limaçon;3;li · ma · çon;/l/  /i/  /m/  /a/  /s/  /ɔ̃/
 C;/s/;lycéen;3;ly · cé · en;/l/  /i/  /s/  /e/  /ɛ̃/
 C;/s/;lycéenne;3;ly · cé · enne;/l/  /i/  /s/  /e/  /ɛ/  /n/
 C;/s/;magicien;3;ma · gi · cien;/m/  /a/  /ʒ/  /i/  /s/  /j/  /ɛ̃/
+C;/s/;physicien;3;phy · si · cien;/f/  /i/  /z/  /i/  /s/  /j/  /ɛ̃/
 C;/s/;souriceau;3;sou · ri · ceau;/s/  /u/  /r/  /i/  /s/  /o/
 C;/s/;technicien;3;tech · ni · cien;/t/  /ɛ/  /k/  /n/  /i/  /s/  /j/  /ɛ̃/
 C;/s/;tronçonneuse;3;tron · ço · nneuse;/t/  /r/  /ɔ̃/  /s/  /o/  /n/  /ø/  /z/
@@ -740,16 +869,20 @@ D;/d/;baignade;2;bai · gnade;/b/  /ɛ/  /ɲ/  /a/  /d/
 D;/d/;bourdon;2;bour · don;/b/  /u/  /r/  /d/  /ɔ̃/
 D;/d/;brindille;2;brin · dille;/b/  /r/  /ɛ̃/  /d/  /i/  /j/
 D;/d/;brindilles;2;brin · dilles;/b/  /r/  /ɛ̃/  /d/  /i/  /j/
+D;/d/;cadeaux;2;ca · deaux;/k/  /a/  /d/  /o/
 D;/d/;cédille;2;cé · dille;/s/  /e/  /d/  /i/  /j/
 D;/d/;chandail;2;chan · dail;/ʃ/  /ɑ̃/  /d/  /a/  /j/
 D;/d/;chandelle;2;chan · delle;/ʃ/  /ɑ̃/  /d/  /ɛ/  /l/
 D;/d/;chardon;2;char · don;/ʃ/  /a/  /r/  /d/  /ɔ̃/
 D;/d/;chaudron;2;chau · dron;/ʃ/  /o/  /d/  /r/  /ɔ̃/
+D;/d/;conduire;2;con · duire;/k/  /ɔ̃/  /d/  /ɥ/  /i/  /r/
 D;/d/;dahlia;2;da · hlia;/d/  /a/  /l/  /j/  /a/
 D;/d/;déchets;2;dé · chets;/d/  /e/  /ʃ/  /ɛ/
 D;/d/;dentelle;2;den · telle;/d/  /ɑ̃/  /t/  /ɛ/  /l/
 D;/d/;dentier;2;den · tier;/d/  /ɑ̃/  /t/  /j/  /e/
 D;/d/;dindon;2;din · don;/d/  /ɛ̃/  /d/  /ɔ̃/
+D;/d/;dîner;2;dî · ner;/d/  /i/  /n/  /e/
+D;/d/;dînette;2;dî · nette;/d/  /i/  /n/  /ɛ/  /t/
 D;/d/;divan;2;di · van;/d/  /i/  /v/  /ɑ̃/
 D;/d/;dizaine;2;di · zaine;/d/  /i/  /z/  /ɛ/  /n/
 D;/d/;dolmen;2;dol · men;/d/  /ɔ/  /l/  /m/  /ɛ/  /n/
@@ -762,9 +895,14 @@ D;/d/;fondue;2;fon · due;/f/  /ɔ̃/  /d/  /y/
 D;/d/;gardien;2;gar · dien;/g/  /a/  /r/  /d/  /j/  /ɛ̃/
 D;/d/;gendarme;2;gen · darme;/ʒ/  /ɑ̃/  /d/  /a/  /r/  /m/
 D;/d/;gondole;2;gon · dole;/g/  /ɔ̃/  /d/  /ɔ/  /l/
+D;/d/;guidon;2;gui · don;/g/  /i/  /d/  /ɔ̃/
 D;/d/;guirlande;2;guir · lande;/g/  /i/  /r/  /l/  /ɑ̃/  /d/
 D;/d/;landau;2;lan · dau;/l/  /ɑ̃/  /d/  /o/
+D;/d/;odeur;2;o · deur;/o/  /d/  /œ/  /r/
+D;/d/;outarde;2;ou · tarde;/u/  /t/  /a/  /r/  /d/
+D;/d/;pinède;2;pi · nède;/p/  /i/  /n/  /ɛ/  /d/
 D;/d/;pintade;2;pin · tade;/p/  /ɛ̃/  /t/  /a/  /d/
+D;/d/;pudding;2;pu · dding;/p/  /u/  /d/  /i/  /ŋ/
 D;/d/;radeau;2;ra · deau;/r/  /a/  /d/  /o/
 D;/d/;sardine;2;sar · dine;/s/  /a/  /r/  /d/  /i/  /n/
 D;/d/;trident;2;tri · dent;/t/  /r/  /i/  /d/  /ɑ̃/
@@ -795,27 +933,37 @@ D;/d/;windsurfeur;3;wind · sur · feur;/w/  /i/  /n/  /d/  /s/  /œ/  /r/  /f/ 
 D;/d/;déménageur;4;dé · mé · na · geur;/d/  /e/  /m/  /e/  /n/  /a/  /ʒ/  /œ/  /r/
 D;/d/;dynamomètre;4;dy · na · mo · mètre;/d/  /i/  /n/  /a/  /m/  /o/  /m/  /ɛ/  /t/  /r/
 D;/d/;expédition;4;ex · pé · di · tion;/ɛ/  /ks/  /p/  /e/  /d/  /i/  /s/  /j/  /ɔ̃/
+D;/d/;hydratation;4;hy · dra · ta · tion;/i/  /d/  /r/  /a/  /t/  /a/  /s/  /j/  /ɔ̃/
 G;/g/;agrafe;2;a · grafe;/a/  /g/  /r/  /a/  /f/
 G;/g/;aiglon;2;ai · glon;/ɛ/  /g/  /l/  /ɔ̃/
 G;/g/;chagrin;2;cha · grin;/ʃ/  /a/  /g/  /r/  /ɛ̃/
 G;/g/;cigale;2;ci · gale;/s/  /i/  /g/  /a/  /l/
+G;/g/;égout;2;é · gout;/e/  /g/  /u/
 G;/g/;épingle;2;é · pingle;/e/  /p/  /ɛ̃/  /g/  /l/
 G;/g/;fourgon;2;four · gon;/f/  /u/  /r/  /g/  /ɔ̃/
+G;/g/;gagnant;2;ga · gnant;/g/  /a/  /ɲ/  /ɑ̃/
 G;/g/;gagnante;2;ga · gnante;/g/  /a/  /ɲ/  /ɑ̃/  /t/
+G;/g/;gagnants;2;ga · gnants;/g/  /a/  /ɲ/  /ɑ̃/
 G;/g/;galette;2;ga · lette;/g/  /a/  /l/  /ɛ/  /t/
 G;/g/;gamin;2;ga · min;/g/  /a/  /m/  /ɛ̃/
 G;/g/;gantier;2;gan · tier;/g/  /ɑ̃/  /t/  /j/  /e/
 G;/g/;gardien;2;gar · dien;/g/  /a/  /r/  /d/  /j/  /ɛ̃/
+G;/g/;gâteaux;2;gâ · teaux;/g/  /a/  /t/  /o/
+G;/g/;gazette;2;ga · zette;/g/  /a/  /z/  /ɛ/  /t/
 G;/g/;glaçon;2;gla · çon;/g/  /l/  /a/  /s/  /ɔ̃/
 G;/g/;glaïeul;2;gla · ïeul;/g/  /l/  /a/  /j/  /œ/  /l/
+G;/g/;glouton;2;glou · ton;/g/  /l/  /u/  /t/  /ɔ̃/
 G;/g/;gondole;2;gon · dole;/g/  /ɔ̃/  /d/  /ɔ/  /l/
 G;/g/;gourmand;2;gour · mand;/g/  /u/  /r/  /m/  /ɑ̃/
 G;/g/;gouttière;2;gou · ttière;/g/  /u/  /t/  /j/  /ɛ/  /r/
 G;/g/;graphiste;2;gra · phiste;/g/  /r/  /a/  /f/  /i/  /s/  /t/
+G;/g/;gravier;2;gra · vier;/g/  /r/  /a/  /v/  /j/  /e/
 G;/g/;grelot;2;gre · lot;/g/  /r/  /ə/  /l/  /o/
+G;/g/;grillage;2;gri · llage;/g/  /r/  /i/  /j/  /a/  /ʒ/
 G;/g/;grillon;2;gri · llon;/g/  /r/  /i/  /j/  /ɔ̃/
 G;/g/;guenon;2;gue · non;/g/  /ə/  /n/  /ɔ̃/
 G;/g/;guépard;2;gué · pard;/g/  /e/  /p/  /a/  /r/
+G;/g/;guidon;2;gui · don;/g/  /i/  /d/  /ɔ̃/
 G;/g/;guignol;2;gui · gnol;/g/  /i/  /ɲ/  /ɔ/  /l/
 G;/g/;guimauve;2;gui · mauve;/g/  /i/  /m/  /o/  /v/
 G;/g/;guirlande;2;guir · lande;/g/  /i/  /r/  /l/  /ɑ̃/  /d/
@@ -828,6 +976,7 @@ G;/g/;nougat;2;nou · gat;/n/  /u/  /g/  /a/
 G;/g/;pirogue;2;pi · rogue;/p/  /i/  /r/  /ɔ/  /g/
 G;/g/;tigresse;2;ti · gresse;/t/  /i/  /g/  /r/  /ɛ/  /s/
 G;/g/;garagiste;3;ga · ra · giste;/g/  /a/  /r/  /a/  /ʒ/  /i/  /s/  /t/
+G;/g/;gobelet;3;go · be · let;/g/  /ɔ/  /b/  /ə/  /l/  /ɛ/
 G;/g/;goéland;3;go · é · land;/g/  /o/  /e/  /l/  /ɑ̃/
 G;/g/;grenadine;3;gre · na · dine;/g/  /r/  /ə/  /n/  /a/  /d/  /i/  /n/
 G;/g/;grenouillère;3;gre · nou · illère;/g/  /r/  /ø/  /n/  /u/  /j/  /ɛ/  /r/
@@ -839,18 +988,24 @@ G;/g/;ragondin;3;ra · gon · din;/r/  /a/  /g/  /ɔ̃/  /d/  /ɛ̃/
 G;/g/;sanglier;3;san · gli · er;/s/  /ɑ̃/  /g/  /l/  /ij/  /e/
 G;/g/;toboggan;3;to · bo · ggan;/t/  /o/  /b/  /o/  /g/  /ɑ̃/
 G;/g/;hexagonal;4;hex · a · go · nal;/ɛ/  /gz/  /a/  /g/  /o/  /n/  /a/  /l/
+G;/ʒ/;agente;2;a · gente;/a/  /ʒ/  /ɑ̃/  /t/
 G;/ʒ/;argile;2;ar · gile;/a/  /r/  /ʒ/  /i/  /l/
 G;/ʒ/;berger;2;ber · ger;/b/  /ɛ/  /r/  /ʒ/  /e/
 G;/ʒ/;bougeoir;2;bou · geoir;/b/  /u/  /ʒ/  /wa/  /r/
 G;/ʒ/;cageot;2;ca · geot;/k/  /a/  /ʒ/  /o/
 G;/ʒ/;dragée;2;dra · gée;/d/  /r/  /a/  /ʒ/  /e/
+G;/ʒ/;géant;2;gé · ant;/ʒ/  /e/  /ɑ̃/
 G;/ʒ/;gendarme;2;gen · darme;/ʒ/  /ɑ̃/  /d/  /a/  /r/  /m/
 G;/ʒ/;genêt;2;ge · nêt;/ʒ/  /ə/  /n/  /ɛ/
 G;/ʒ/;girouette;2;gi · rouette;/ʒ/  /i/  /r/  /w/  /ɛ/  /t/
+G;/ʒ/;grillage;2;gri · llage;/g/  /r/  /i/  /j/  /a/  /ʒ/
+G;/ʒ/;ménage;2;mé · nage;/m/  /e/  /n/  /a/  /ʒ/
 G;/ʒ/;nageuse;2;na · geuse;/n/  /a/  /ʒ/  /ø/  /z/
 G;/ʒ/;plongeoir;2;plon · geoir;/p/  /l/  /ɔ̃/  /ʒ/  /wa/  /r/
 G;/ʒ/;plongeon;2;plon · geon;/p/  /l/  /ɔ̃/  /ʒ/  /ɔ̃/
 G;/ʒ/;plongeur;2;plon · geur;/p/  /l/  /ɔ̃/  /ʒ/  /œ/  /r/
+G;/ʒ/;refuge;2;re · fuge;/r/  /ə/  /f/  /y/  /ʒ/
+G;/ʒ/;rouget;2;rou · get;/r/  /u/  /ʒ/  /ɛ/
 G;/ʒ/;village;2;vi · llage;/v/  /i/  /l/  /a/  /ʒ/
 G;/ʒ/;fromager;3;fro · ma · ger;/f/  /r/  /o/  /m/  /a/  /ʒ/  /e/
 G;/ʒ/;garagiste;3;ga · ra · giste;/g/  /a/  /r/  /a/  /ʒ/  /i/  /s/  /t/
@@ -867,6 +1022,7 @@ G;/ʒ/;centrifugeuse;4;cen · tri · fu · geuse;/s/  /ɑ̃/  /t/  /r/  /i/  /f/
 G;/ʒ/;déménageur;4;dé · mé · na · geur;/d/  /e/  /m/  /e/  /n/  /a/  /ʒ/  /œ/  /r/
 K;/k/;karting;2;kar · ting;/k/  /a/  /r/  /t/  /i/  /ŋ/
 K;/k/;képi;2;ké · pi;/k/  /e/  /p/  /i/
+K;/k/;kermesse;2;ker · messe;/k/  /ɛ/  /r/  /m/  /ɛ/  /s/
 K;/k/;skatepark;2;skate · park;/s/  /k/  /ɛ/  /t/  /p/  /a/  /r/  /k/
 K;/k/;bikini;3;bi · ki · ni;/b/  /i/  /k/  /i/  /n/  /i/
 K;/k/;judoka;3;ju · do · ka;/ʒ/  /y/  /d/  /o/  /k/  /a/
@@ -878,6 +1034,7 @@ K;/k/;karatéka;4;ka · ra · té · ka;/k/  /a/  /r/  /a/  /t/  /e/  /k/  /a/
 K;/k/;ukulélé;4;u · ku · lé · lé;/y/  /k/  /y/  /l/  /e/  /l/  /e/
 P;/p/;carpette;2;car · pette;/k/  /a/  /r/  /p/  /ɛ/  /t/
 P;/p/;champion;2;cham · pion;/ʃ/  /ɑ̃/  /p/  /j/  /ɔ̃/
+P;/p/;copain;2;co · pain;/k/  /o/  /p/  /ɛ̃/
 P;/p/;copeau;2;co · peau;/k/  /o/  /p/  /o/
 P;/p/;cyclope;2;cy · clope;/s/  /i/  /k/  /l/  /ɔ/  /p/
 P;/p/;épée;2;é · pée;/e/  /p/  /e/
@@ -897,36 +1054,51 @@ P;/p/;pêcher;2;pê · cher;/p/  /e/  /ʃ/  /e/
 P;/p/;pêcheur;2;pê · cheur;/p/  /ɛ/  /ʃ/  /œ/  /r/
 P;/p/;peignoir;2;pei · gnoir;/p/  /ɛ/  /ɲ/  /wa/  /r/
 P;/p/;pelote;2;pe · lote;/p/  /ə/  /l/  /ɔ/  /t/
+P;/p/;pelouse;2;pe · louse;/p/  /ə/  /l/  /u/  /z/
 P;/p/;péniche;2;pé · niche;/p/  /e/  /n/  /i/  /ʃ/
 P;/p/;pépite;2;pé · pite;/p/  /e/  /p/  /i/  /t/
 P;/p/;pianiste;2;pia · niste;/p/  /j/  /a/  /n/  /i/  /s/  /t/
 P;/p/;pignon;2;pi · gnon;/p/  /i/  /ɲ/  /ɔ̃/
+P;/p/;pinède;2;pi · nède;/p/  /i/  /n/  /ɛ/  /d/
 P;/p/;pintade;2;pin · tade;/p/  /ɛ̃/  /t/  /a/  /d/
 P;/p/;piqûre;2;pi · qûre;/p/  /i/  /k/  /y/  /r/
 P;/p/;pirate;2;pi · rate;/p/  /i/  /r/  /a/  /t/
 P;/p/;pirogue;2;pi · rogue;/p/  /i/  /r/  /ɔ/  /g/
 P;/p/;placard;2;pla · card;/p/  /l/  /a/  /k/  /a/  /r/
+P;/p/;plancher;2;plan · cher;/p/  /l/  /ɑ̃/  /ʃ/  /e/
 P;/p/;planchette;2;plan · chette;/p/  /l/  /ɑ̃/  /ʃ/  /ɛ/  /t/
 P;/p/;planteur;2;plan · teur;/p/  /l/  /ɑ̃/  /t/  /œ/  /r/
+P;/p/;platane;2;pla · tane;/p/  /l/  /a/  /t/  /a/  /n/
 P;/p/;platine;2;pla · tine;/p/  /l/  /a/  /t/  /i/  /n/
+P;/p/;pleurer;2;pleu · rer;/p/  /l/  /ø/  /r/  /e/
 P;/p/;plongeoir;2;plon · geoir;/p/  /l/  /ɔ̃/  /ʒ/  /wa/  /r/
 P;/p/;plongeon;2;plon · geon;/p/  /l/  /ɔ̃/  /ʒ/  /ɔ̃/
 P;/p/;plongeur;2;plon · geur;/p/  /l/  /ɔ̃/  /ʒ/  /œ/  /r/
+P;/p/;poignée;2;poi · gnée;/p/  /wa/  /ɲ/  /e/
+P;/p/;polaire;2;po · laire;/p/  /o/  /l/  /ɛ/  /r/
 P;/p/;pompon;2;pom · pon;/p/  /ɔ̃/  /p/  /ɔ̃/
 P;/p/;ponton;2;pon · ton;/p/  /ɔ̃/  /t/  /ɔ̃/
 P;/p/;portail;2;por · tail;/p/  /ɔ/  /r/  /t/  /a/  /j/
+P;/p/;portion;2;por · tion;/p/  /ɔ/  /r/  /s/  /j/  /ɔ̃/
 P;/p/;portrait;2;por · trait;/p/  /ɔ/  /r/  /t/  /r/  /ɛ/
 P;/p/;poteau;2;po · teau;/p/  /o/  /t/  /o/
 P;/p/;poulain;2;pou · lain;/p/  /u/  /l/  /ɛ̃/
 P;/p/;poupon;2;pou · pon;/p/  /u/  /p/  /ɔ̃/
 P;/p/;poussin;2;pou · ssin;/p/  /u/  /s/  /ɛ̃/
+P;/p/;prison;2;pri · son;/p/  /r/  /i/  /z/  /ɔ̃/
 P;/p/;prunier;2;pru · nier;/p/  /r/  /y/  /n/  /j/  /e/
+P;/p/;pudding;2;pu · dding;/p/  /u/  /d/  /i/  /ŋ/
 P;/p/;puma;2;pu · ma;/p/  /y/  /m/  /a/
+P;/p/;purée;2;pu · rée;/p/  /y/  /r/  /e/
 P;/p/;pylône;2;py · lône;/p/  /i/  /l/  /o/  /n/
 P;/p/;repas;2;re · pas;/r/  /ə/  /p/  /a/
 P;/p/;skatepark;2;skate · park;/s/  /k/  /ɛ/  /t/  /p/  /a/  /r/  /k/
+P;/p/;soucoupe;2;sou · coupe;/s/  /u/  /k/  /u/  /p/
+P;/p/;spirale;2;spi · rale;/s/  /p/  /i/  /r/  /a/  /l/
 P;/p/;tapir;2;ta · pir;/t/  /a/  /p/  /i/  /r/
+P;/p/;troupeau;2;trou · peau;/t/  /r/  /u/  /p/  /o/
 P;/p/;antilope;3;an · ti · lope;/ɑ̃/  /t/  /i/  /l/  /ɔ/  /p/
+P;/p/;appareil;3;a · ppa · reil;/a/  /p/  /a/  /r/  /ɛ/  /j/
 P;/p/;capitaine;3;ca · pi · taine;/k/  /a/  /p/  /i/  /t/  /ɛ/  /n/
 P;/p/;capuchon;3;ca · pu · chon;/k/  /a/  /p/  /y/  /ʃ/  /ɔ̃/
 P;/p/;chapiteau;3;cha · pi · teau;/ʃ/  /a/  /p/  /i/  /t/  /o/
@@ -962,6 +1134,7 @@ P;/p/;expédition;4;ex · pé · di · tion;/ɛ/  /ks/  /p/  /e/  /d/  /i/  /s/ 
 P;/p/;explorateur;4;ex · plo · ra · teur;/ɛ/  /ks/  /p/  /l/  /o/  /r/  /a/  /t/  /œ/  /r/
 P;/p/;photocopie;4;pho · to · co · pie;/f/  /o/  /t/  /o/  /k/  /o/  /p/  /i/
 P;/p/;polycopié;4;po · ly · co · pié;/p/  /o/  /l/  /i/  /k/  /o/  /p/  /j/  /e/
+P;/p/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
 P;/p/;waterpolo;4;wa · ter · po · lo;/w/  /a/  /t/  /ɛ/  /r/  /p/  /ɔ/  /l/  /o/
 Q;/k/;banquette;2;ban · quette;/b/  /ɑ̃/  /k/  /ɛ/  /t/
 Q;/k/;banquise;2;ban · quise;/b/  /ɑ̃/  /k/  /i/  /z/
@@ -973,12 +1146,15 @@ Q;/k/;aquarium;3;a · qua · rium;/a/  /k/  /w/  /a/  /r/  /j/  /ɔ/  /m/
 Q;/k/;arlequin;3;ar · le · quin;/a/  /r/  /l/  /ə/  /k/  /ɛ̃/
 Q;/k/;céramique;3;cé · ra · mique;/s/  /e/  /r/  /a/  /m/  /i/  /k/
 Q;/k/;échiquier;3;é · chi · quier;/e/  /ʃ/  /i/  /k/  /j/  /e/
+Q;/k/;étiquette;3;é · ti · quette;/e/  /t/  /i/  /k/  /ɛ/  /t/
 Q;/k/;mosaïque;3;mo · sa · ïque;/m/  /o/  /z/  /a/  /i/  /k/
 Q;/k/;ramequin;3;ra · me · quin;/r/  /a/  /m/  /ə/  /k/  /ɛ̃/
 Q;/k/;tourniquet;3;tour · ni · quet;/t/  /u/  /r/  /n/  /i/  /k/  /ɛ/
 Q;/k/;exosquelette;4;ex · os · que · lette;/ɛ/  /gz/  /ɔ/  /s/  /k/  /ə/  /l/  /ɛ/  /t/
+T;/t/;agente;2;a · gente;/a/  /ʒ/  /ɑ̃/  /t/
 T;/t/;alouette;2;a · louette;/a/  /l/  /w/  /ɛ/  /t/
 T;/t/;antenne;2;an · tenne;/ɑ̃/  /t/  /ɛ/  /n/
+T;/t/;artiste;2;ar · tiste;/a/  /r/  /t/  /i/  /s/  /t/
 T;/t/;banquette;2;ban · quette;/b/  /ɑ̃/  /k/  /ɛ/  /t/
 T;/t/;barrette;2;ba · rrette;/b/  /a/  /r/  /ɛ/  /t/
 T;/t/;batteur;2;ba · tteur;/b/  /a/  /t/  /œ/  /r/
@@ -989,16 +1165,21 @@ T;/t/;bûchette;2;bû · chette;/b/  /y/  /ʃ/  /ɛ/  /t/
 T;/t/;cactus;2;cac · tus;/k/  /a/  /k/  /t/  /y/  /s/
 T;/t/;cahute;2;ca · hute;/k/  /a/  /y/  /t/
 T;/t/;carpette;2;car · pette;/k/  /a/  /r/  /p/  /ɛ/  /t/
+T;/t/;carton;2;car · ton;/k/  /a/  /r/  /t/  /ɔ̃/
 T;/t/;castor;2;cas · tor;/k/  /a/  /s/  /t/  /ɔ/  /r/
 T;/t/;chantier;2;chan · tier;/ʃ/  /ɑ̃/  /t/  /j/  /e/
 T;/t/;charrette;2;cha · rrette;/ʃ/  /a/  /r/  /ɛ/  /t/
+T;/t/;châtaigne;2;châ · taigne;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
+T;/t/;châtaignes;2;châ · taignes;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
 T;/t/;chaton;2;cha · ton;/ʃ/  /a/  /t/  /ɔ̃/
 T;/t/;choucroute;2;chou · croute;/ʃ/  /u/  /k/  /r/  /u/  /t/
+T;/t/;clôture;2;clô · ture;/k/  /l/  /o/  /t/  /y/  /r/
 T;/t/;cocotte;2;co · cotte;/k/  /o/  /k/  /ɔ/  /t/
 T;/t/;comptoir;2;comp · toir;/k/  /ɔ̃/  /t/  /wa/  /r/
 T;/t/;cycliste;2;cy · cliste;/s/  /i/  /k/  /l/  /i/  /s/  /t/
 T;/t/;dentelle;2;den · telle;/d/  /ɑ̃/  /t/  /ɛ/  /l/
 T;/t/;dentier;2;den · tier;/d/  /ɑ̃/  /t/  /j/  /e/
+T;/t/;dînette;2;dî · nette;/d/  /i/  /n/  /ɛ/  /t/
 T;/t/;douchette;2;dou · chette;/d/  /u/  /ʃ/  /ɛ/  /t/
 T;/t/;étoile;2;é · toile;/e/  /t/  /wa/  /l/
 T;/t/;étoiles;2;é · toiles;/e/  /t/  /wa/  /l/
@@ -1008,20 +1189,28 @@ T;/t/;friteuse;2;fri · teuse;/f/  /r/  /i/  /t/  /ø/  /z/
 T;/t/;gagnante;2;ga · gnante;/g/  /a/  /ɲ/  /ɑ̃/  /t/
 T;/t/;galette;2;ga · lette;/g/  /a/  /l/  /ɛ/  /t/
 T;/t/;gantier;2;gan · tier;/g/  /ɑ̃/  /t/  /j/  /e/
+T;/t/;gâteaux;2;gâ · teaux;/g/  /a/  /t/  /o/
+T;/t/;gazette;2;ga · zette;/g/  /a/  /z/  /ɛ/  /t/
 T;/t/;girouette;2;gi · rouette;/ʒ/  /i/  /r/  /w/  /ɛ/  /t/
+T;/t/;glouton;2;glou · ton;/g/  /l/  /u/  /t/  /ɔ̃/
 T;/t/;gouttière;2;gou · ttière;/g/  /u/  /t/  /j/  /ɛ/  /r/
 T;/t/;graphiste;2;gra · phiste;/g/  /r/  /a/  /f/  /i/  /s/  /t/
 T;/t/;hamster;2;hams · ter;/a/  /m/  /s/  /t/  /ɛ/  /r/
+T;/t/;insecte;2;in · secte;/ɛ̃/  /s/  /ɛ/  /k/  /t/
+T;/t/;insectes;2;in · sectes;/ɛ̃/  /s/  /ɛ/  /k/  /t/
+T;/t/;jetée;2;je · tée;/ʒ/  /ə/  /t/  /e/
 T;/t/;jeton;2;je · ton;/ʒ/  /ə/  /t/  /ɔ̃/
 T;/t/;karting;2;kar · ting;/k/  /a/  /r/  /t/  /i/  /ŋ/
 T;/t/;langouste;2;lan · gouste;/l/  /ɑ̃/  /g/  /u/  /s/  /t/
 T;/t/;lanterne;2;lan · terne;/l/  /ɑ̃/  /t/  /ɛ/  /r/  /n/
+T;/t/;linotte;2;li · notte;/l/  /i/  /n/  /ɔ/  /t/
 T;/t/;lutin;2;lu · tin;/l/  /y/  /t/  /ɛ̃/
 T;/t/;marmotte;2;mar · motte;/m/  /a/  /r/  /m/  /ɔ/  /t/
 T;/t/;motard;2;mo · tard;/m/  /o/  /t/  /a/  /r/
 T;/t/;nautile;2;nau · tile;/n/  /o/  /t/  /i/  /l/
 T;/t/;navette;2;na · vette;/n/  /a/  /v/  /ɛ/  /t/
 T;/t/;ortie;2;or · tie;/ɔ/  /r/  /t/  /i/
+T;/t/;outarde;2;ou · tarde;/u/  /t/  /a/  /r/  /d/
 T;/t/;outil;2;ou · til;/u/  /t/  /i/
 T;/t/;panthère;2;pan · thère;/p/  /ɑ̃/  /t/  /ɛ/  /r/
 T;/t/;pantin;2;pan · tin;/p/  /ɑ̃/  /t/  /ɛ̃/
@@ -1034,6 +1223,7 @@ T;/t/;pintade;2;pin · tade;/p/  /ɛ̃/  /t/  /a/  /d/
 T;/t/;pirate;2;pi · rate;/p/  /i/  /r/  /a/  /t/
 T;/t/;planchette;2;plan · chette;/p/  /l/  /ɑ̃/  /ʃ/  /ɛ/  /t/
 T;/t/;planteur;2;plan · teur;/p/  /l/  /ɑ̃/  /t/  /œ/  /r/
+T;/t/;platane;2;pla · tane;/p/  /l/  /a/  /t/  /a/  /n/
 T;/t/;platine;2;pla · tine;/p/  /l/  /a/  /t/  /i/  /n/
 T;/t/;ponton;2;pon · ton;/p/  /ɔ̃/  /t/  /ɔ̃/
 T;/t/;portail;2;por · tail;/p/  /ɔ/  /r/  /t/  /a/  /j/
@@ -1041,27 +1231,34 @@ T;/t/;portrait;2;por · trait;/p/  /ɔ/  /r/  /t/  /r/  /ɛ/
 T;/t/;poteau;2;po · teau;/p/  /o/  /t/  /o/
 T;/t/;rainette;2;rai · nette;/r/  /ɛ/  /n/  /ɛ/  /t/
 T;/t/;rosette;2;ro · sette;/r/  /o/  /z/  /ɛ/  /t/
+T;/t/;roussette;2;rou · ssette;/r/  /u/  /s/  /ɛ/  /t/
 T;/t/;satin;2;sa · tin;/s/  /a/  /t/  /ɛ̃/
+T;/t/;sauter;2;sau · ter;/s/  /o/  /t/  /e/
 T;/t/;skatepark;2;skate · park;/s/  /k/  /ɛ/  /t/  /p/  /a/  /r/  /k/
+T;/t/;statue;2;sta · tue;/s/  /t/  /a/  /t/  /y/
 T;/t/;statuette;2;sta · tuette;/s/  /t/  /a/  /t/  /ɥ/  /ɛ/  /t/
 T;/t/;styliste;2;sty · liste;/s/  /t/  /i/  /l/  /i/  /s/  /t/
 T;/t/;tapir;2;ta · pir;/t/  /a/  /p/  /i/  /r/
 T;/t/;taureau;2;tau · reau;/t/  /o/  /r/  /o/
 T;/t/;teckel;2;te · ckel;/t/  /e/  /k/  /ɛ/  /l/
 T;/t/;terrien;2;te · rrien;/t/  /ɛ/  /r/  /j/  /ɛ̃/
+T;/t/;terrier;2;te · rrier;/t/  /ɛ/  /r/  /j/  /e/
 T;/t/;têtard;2;tê · tard;/t/  /ɛ/  /t/  /a/  /r/
 T;/t/;tétine;2;té · tine;/t/  /e/  /t/  /i/  /n/
 T;/t/;ticket;2;ti · cket;/t/  /i/  /k/  /ɛ/
 T;/t/;tigresse;2;ti · gresse;/t/  /i/  /g/  /r/  /ɛ/  /s/
 T;/t/;tiroir;2;ti · roir;/t/  /i/  /r/  /wa/  /r/
+T;/t/;tissu;2;ti · ssu;/t/  /i/  /s/  /y/
 T;/t/;tonneau;2;to · nneau;/t/  /o/  /n/  /o/
 T;/t/;tricycle;2;tri · cycle;/t/  /r/  /i/  /s/  /i/  /k/  /l/
 T;/t/;trident;2;tri · dent;/t/  /r/  /i/  /d/  /ɑ̃/
 T;/t/;triton;2;tri · ton;/t/  /r/  /i/  /t/  /ɔ̃/
 T;/t/;trognon;2;tro · gnon;/t/  /r/  /o/  /ɲ/  /ɔ̃/
+T;/t/;troupeau;2;trou · peau;/t/  /r/  /u/  /p/  /o/
 T;/t/;trousseau;2;trou · sseau;/t/  /r/  /u/  /s/  /o/
 T;/t/;tuba;2;tu · ba;/t/  /y/  /b/  /a/
 T;/t/;tunnel;2;tu · nnel;/t/  /y/  /n/  /ɛ/  /l/
+T;/t/;turbine;2;tur · bine;/t/  /y/  /r/  /b/  /i/  /n/
 T;/t/;vautour;2;vau · tour;/v/  /o/  /t/  /u/  /r/
 T;/t/;ventouse;2;ven · touse;/v/  /ɑ̃/  /t/  /u/  /z/
 T;/t/;vitrail;2;vi · trail;/v/  /i/  /t/  /r/  /a/  /j/
@@ -1073,6 +1270,7 @@ T;/t/;asticot;3;as · ti · cot;/a/  /s/  /t/  /i/  /k/  /o/
 T;/t/;axolotl;3;ax · o · lotl;/a/  /ks/  /o/  /l/  /ɔ/  /t/  /l/
 T;/t/;balayette;3;ba · la · yette;/b/  /a/  /l/  /ɛ/  /j/  /ɛ/  /t/
 T;/t/;barboteuse;3;bar · bo · teuse;/b/  /a/  /r/  /b/  /o/  /t/  /ø/  /z/
+T;/t/;bâtiment;3;bâ · ti · ment;/b/  /a/  /t/  /i/  /m/  /ɑ̃/
 T;/t/;bijoutière;3;bi · jou · tière;/b/  /i/  /ʒ/  /u/  /t/  /j/  /ɛ/  /r/
 T;/t/;cacahuète;3;ca · ca · huète;/k/  /a/  /k/  /a/  /w/  /ɛ/  /t/
 T;/t/;caneton;3;ca · ne · ton;/k/  /a/  /n/  /ə/  /t/  /ɔ̃/
@@ -1090,6 +1288,7 @@ T;/t/;deltaplane;3;del · ta · plane;/d/  /ɛ/  /l/  /t/  /a/  /p/  /l/  /a/  /
 T;/t/;détective;3;dé · tec · tive;/d/  /e/  /t/  /ɛ/  /k/  /t/  /i/  /v/
 T;/t/;épuisette;3;é · pui · sette;/e/  /p/  /ɥ/  /i/  /z/  /ɛ/  /t/
 T;/t/;éteignoir;3;é · tei · gnoir;/e/  /t/  /ɛ/  /ɲ/  /wa/  /r/
+T;/t/;étiquette;3;é · ti · quette;/e/  /t/  /i/  /k/  /ɛ/  /t/
 T;/t/;éventail;3;é · ven · tail;/e/  /v/  /ɑ̃/  /t/  /a/  /j/
 T;/t/;garagiste;3;ga · ra · giste;/g/  /a/  /r/  /a/  /ʒ/  /i/  /s/  /t/
 T;/t/;hygromètre;3;hy · gro · mètre;/i/  /g/  /r/  /o/  /m/  /ɛ/  /t/  /r/
@@ -1101,6 +1300,7 @@ T;/t/;matelas;3;ma · te · las;/m/  /a/  /t/  /ə/  /l/  /a/
 T;/t/;matelot;3;ma · te · lot;/m/  /a/  /t/  /ə/  /l/  /o/
 T;/t/;myrtillier;3;myr · ti · llier;/m/  /i/  /r/  /t/  /i/  /j/  /e/
 T;/t/;nougatine;3;nou · ga · tine;/n/  /u/  /g/  /a/  /t/  /i/  /n/
+T;/t/;nourriture;3;nou · rri · ture;/n/  /u/  /r/  /i/  /t/  /y/  /r/
 T;/t/;papillote;3;pa · pi · llote;/p/  /a/  /p/  /i/  /j/  /ɔ/  /t/
 T;/t/;papillotes;3;pa · pi · llotes;/p/  /a/  /p/  /i/  /j/  /ɔ/  /t/
 T;/t/;parachute;3;pa · ra · chute;/p/  /a/  /r/  /a/  /ʃ/  /y/  /t/
@@ -1130,24 +1330,31 @@ T;/t/;cyclomoteur;4;cy · clo · mo · teur;/s/  /i/  /k/  /l/  /o/  /m/  /o/  /
 T;/t/;dynamomètre;4;dy · na · mo · mètre;/d/  /i/  /n/  /a/  /m/  /o/  /m/  /ɛ/  /t/  /r/
 T;/t/;éléphanteau;4;é · lé · phan · teau;/e/  /l/  /e/  /f/  /ɑ̃/  /t/  /o/
 T;/t/;épouvantail;4;é · pou · van · tail;/e/  /p/  /u/  /v/  /ɑ̃/  /t/  /a/  /j/
+T;/t/;exaltation;4;ex · al · ta · tion;/ɛ/  /gz/  /a/  /l/  /t/  /a/  /s/  /j/  /ɔ̃/
 T;/t/;excavateur;4;ex · ca · va · teur;/ɛ/  /ks/  /k/  /a/  /v/  /a/  /t/  /œ/  /r/
 T;/t/;exoplanète;4;ex · o · pla · nète;/ɛ/  /gz/  /o/  /p/  /l/  /a/  /n/  /ɛ/  /t/
 T;/t/;exosquelette;4;ex · os · que · lette;/ɛ/  /gz/  /ɔ/  /s/  /k/  /ə/  /l/  /ɛ/  /t/
 T;/t/;explorateur;4;ex · plo · ra · teur;/ɛ/  /ks/  /p/  /l/  /o/  /r/  /a/  /t/  /œ/  /r/
 T;/t/;extraterrestre;4;ex · tra · te · rrestre;/ɛ/  /ks/  /t/  /r/  /a/  /t/  /ɛ/  /r/  /ɛ/  /s/  /t/  /r/
+T;/t/;hydratation;4;hy · dra · ta · tion;/i/  /d/  /r/  /a/  /t/  /a/  /s/  /j/  /ɔ̃/
 T;/t/;invitation;4;in · vi · ta · tion;/ɛ̃/  /v/  /i/  /t/  /a/  /s/  /j/  /ɔ̃/
 T;/t/;karatéka;4;ka · ra · té · ka;/k/  /a/  /r/  /a/  /t/  /e/  /k/  /a/
 T;/t/;locomotive;4;lo · co · mo · tive;/l/  /o/  /k/  /o/  /m/  /o/  /t/  /i/  /v/
 T;/t/;photocopie;4;pho · to · co · pie;/f/  /o/  /t/  /o/  /k/  /o/  /p/  /i/
+T;/t/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
 T;/t/;waterpolo;4;wa · ter · po · lo;/w/  /a/  /t/  /ɛ/  /r/  /p/  /ɔ/  /l/  /o/
 F;/f/;agrafe;2;a · grafe;/a/  /g/  /r/  /a/  /f/
 F;/f/;canif;2;ca · nif;/k/  /a/  /n/  /i/  /f/
 F;/f/;chauffeur;2;chau · ffeur;/ʃ/  /o/  /f/  /œ/  /r/
 F;/f/;chiffon;2;chi · ffon;/ʃ/  /i/  /f/  /ɔ̃/
+F;/f/;fanfare;2;fan · fare;/f/  /ɑ̃/  /f/  /a/  /r/
 F;/f/;fantôme;2;fan · tôme;/f/  /ɑ̃/  /t/  /o/  /m/
 F;/f/;fermier;2;fer · mier;/f/  /ɛ/  /r/  /m/  /j/  /e/
+F;/f/;ficelle;2;fi · celle;/f/  /i/  /s/  /ɛ/  /l/
 F;/f/;ficus;2;fi · cus;/f/  /i/  /k/  /y/  /s/
 F;/f/;flacon;2;fla · con;/f/  /l/  /a/  /k/  /ɔ̃/
+F;/f/;flamant;2;fla · mant;/f/  /l/  /a/  /m/  /ɑ̃/
+F;/f/;flamants;2;fla · mants;/f/  /l/  /a/  /m/  /ɑ̃/
 F;/f/;fléchette;2;flé · chette;/f/  /l/  /e/  /ʃ/  /ɛ/  /t/
 F;/f/;fondue;2;fon · due;/f/  /ɔ̃/  /d/  /y/
 F;/f/;fourgon;2;four · gon;/f/  /u/  /r/  /g/  /ɔ̃/
@@ -1155,8 +1362,11 @@ F;/f/;fourneau;2;four · neau;/f/  /u/  /r/  /n/  /o/
 F;/f/;fourreau;2;fou · rreau;/f/  /u/  /r/  /o/
 F;/f/;frisson;2;fri · sson;/f/  /r/  /i/  /s/  /ɔ̃/
 F;/f/;friteuse;2;fri · teuse;/f/  /r/  /i/  /t/  /ø/  /z/
+F;/f/;fumée;2;fu · mée;/f/  /y/  /m/  /e/
 F;/f/;fusain;2;fu · sain;/f/  /y/  /z/  /ɛ̃/
 F;/f/;harfang;2;har · fang;/a/  /r/  /f/  /ɑ̃/
+F;/f/;refuge;2;re · fuge;/r/  /ə/  /f/  /y/  /ʒ/
+F;/f/;ronfler;2;ron · fler;/r/  /ɔ̃/  /f/  /l/  /e/
 F;/f/;safran;2;sa · fran;/s/  /a/  /f/  /r/  /ɑ̃/
 F;/f/;framboisier;3;fram · boi · sier;/f/  /r/  /ɑ̃/  /b/  /wa/  /z/  /j/  /e/
 F;/f/;fromager;3;fro · ma · ger;/f/  /r/  /o/  /m/  /a/  /ʒ/  /e/
@@ -1167,10 +1377,13 @@ J;/ʒ/;bonjour;2;bon · jour;/b/  /ɔ̃/  /ʒ/  /u/  /r/
 J;/ʒ/;donjon;2;don · jon;/d/  /ɔ̃/  /ʒ/  /ɔ̃/
 J;/ʒ/;jaguar;2;ja · guar;/ʒ/  /a/  /g/  /w/  /a/  /r/
 J;/ʒ/;jasmin;2;jas · min;/ʒ/  /a/  /s/  /m/  /ɛ̃/
+J;/ʒ/;jetée;2;je · tée;/ʒ/  /ə/  /t/  /e/
 J;/ʒ/;jeton;2;je · ton;/ʒ/  /ə/  /t/  /ɔ̃/
 J;/ʒ/;jongleur;2;jon · gleur;/ʒ/  /ɔ̃/  /g/  /l/  /œ/  /r/
 J;/ʒ/;jongleuse;2;jon · gleuse;/ʒ/  /ɔ̃/  /g/  /l/  /ø/  /z/
+J;/ʒ/;joujou;2;jou · jou;/ʒ/  /u/  /ʒ/  /u/
 J;/ʒ/;journal;2;jour · nal;/ʒ/  /u/  /r/  /n/  /a/  /l/
+J;/ʒ/;jumeau;2;ju · meau;/ʒ/  /y/  /m/  /o/
 J;/ʒ/;jument;2;ju · ment;/ʒ/  /y/  /m/  /ɑ̃/
 J;/ʒ/;jupon;2;ju · pon;/ʒ/  /y/  /p/  /ɔ̃/
 J;/ʒ/;bijoutière;3;bi · jou · tière;/b/  /i/  /ʒ/  /u/  /t/  /j/  /ɛ/  /r/
@@ -1189,6 +1402,7 @@ L;/l/;canal;2;ca · nal;/k/  /a/  /n/  /a/  /l/
 L;/l/;cannelle;2;ca · nnelle;/k/  /a/  /n/  /ɛ/  /l/
 L;/l/;chandelle;2;chan · delle;/ʃ/  /ɑ̃/  /d/  /ɛ/  /l/
 L;/l/;cigale;2;ci · gale;/s/  /i/  /g/  /a/  /l/
+L;/l/;clôture;2;clô · ture;/k/  /l/  /o/  /t/  /y/  /r/
 L;/l/;cycliste;2;cy · cliste;/s/  /i/  /k/  /l/  /i/  /s/  /t/
 L;/l/;cyclope;2;cy · clope;/s/  /i/  /k/  /l/  /ɔ/  /p/
 L;/l/;cymbale;2;cym · bale;/s/  /ɛ̃/  /b/  /a/  /l/
@@ -1199,11 +1413,15 @@ L;/l/;épingle;2;é · pingle;/e/  /p/  /ɛ̃/  /g/  /l/
 L;/l/;étoile;2;é · toile;/e/  /t/  /wa/  /l/
 L;/l/;étoiles;2;é · toiles;/e/  /t/  /wa/  /l/
 L;/l/;exemple;2;ex · emple;/ɛ/  /gz/  /ɑ̃/  /p/  /l/
+L;/l/;ficelle;2;fi · celle;/f/  /i/  /s/  /ɛ/  /l/
 L;/l/;flacon;2;fla · con;/f/  /l/  /a/  /k/  /ɔ̃/
+L;/l/;flamant;2;fla · mant;/f/  /l/  /a/  /m/  /ɑ̃/
+L;/l/;flamants;2;fla · mants;/f/  /l/  /a/  /m/  /ɑ̃/
 L;/l/;fléchette;2;flé · chette;/f/  /l/  /e/  /ʃ/  /ɛ/  /t/
 L;/l/;galette;2;ga · lette;/g/  /a/  /l/  /ɛ/  /t/
 L;/l/;glaçon;2;gla · çon;/g/  /l/  /a/  /s/  /ɔ̃/
 L;/l/;glaïeul;2;gla · ïeul;/g/  /l/  /a/  /j/  /œ/  /l/
+L;/l/;glouton;2;glou · ton;/g/  /l/  /u/  /t/  /ɔ̃/
 L;/l/;gondole;2;gon · dole;/g/  /ɔ̃/  /d/  /ɔ/  /l/
 L;/l/;grelot;2;gre · lot;/g/  /r/  /ə/  /l/  /o/
 L;/l/;guignol;2;gui · gnol;/g/  /i/  /ɲ/  /ɔ/  /l/
@@ -1217,28 +1435,39 @@ L;/l/;journal;2;jour · nal;/ʒ/  /u/  /r/  /n/  /a/  /l/
 L;/l/;lama;2;la · ma;/l/  /a/  /m/  /a/
 L;/l/;landau;2;lan · dau;/l/  /ɑ̃/  /d/  /o/
 L;/l/;langouste;2;lan · gouste;/l/  /ɑ̃/  /g/  /u/  /s/  /t/
+L;/l/;lanière;2;la · nière;/l/  /a/  /n/  /j/  /ɛ/  /r/
 L;/l/;lanterne;2;lan · terne;/l/  /ɑ̃/  /t/  /ɛ/  /r/  /n/
 L;/l/;lasso;2;la · sso;/l/  /a/  /s/  /o/
 L;/l/;laurier;2;lau · rier;/l/  /o/  /r/  /j/  /e/
 L;/l/;licorne;2;li · corne;/l/  /i/  /k/  /ɔ/  /r/  /n/
 L;/l/;lilas;2;li · las;/l/  /i/  /l/  /a/
+L;/l/;linotte;2;li · notte;/l/  /i/  /n/  /ɔ/  /t/
 L;/l/;lionceau;2;lion · ceau;/l/  /j/  /ɔ̃/  /s/  /o/
 L;/l/;lombric;2;lom · bric;/l/  /ɔ̃/  /b/  /r/  /i/  /k/
 L;/l/;lucarne;2;lu · carne;/l/  /y/  /k/  /a/  /r/  /n/
+L;/l/;lumière;2;lu · mière;/l/  /y/  /m/  /j/  /ɛ/  /r/
 L;/l/;lutin;2;lu · tin;/l/  /y/  /t/  /ɛ̃/
+L;/l/;lycée;2;ly · cée;/l/  /i/  /s/  /e/
 L;/l/;mesclun;2;mes · clun;/m/  /ɛ/  /s/  /k/  /l/  /œ̃/
 L;/l/;milan;2;mi · lan;/m/  /i/  /l/  /ɑ̃/
 L;/l/;nautile;2;nau · tile;/n/  /o/  /t/  /i/  /l/
 L;/l/;pelote;2;pe · lote;/p/  /ə/  /l/  /ɔ/  /t/
+L;/l/;pelouse;2;pe · louse;/p/  /ə/  /l/  /u/  /z/
 L;/l/;placard;2;pla · card;/p/  /l/  /a/  /k/  /a/  /r/
+L;/l/;plancher;2;plan · cher;/p/  /l/  /ɑ̃/  /ʃ/  /e/
 L;/l/;planchette;2;plan · chette;/p/  /l/  /ɑ̃/  /ʃ/  /ɛ/  /t/
 L;/l/;planteur;2;plan · teur;/p/  /l/  /ɑ̃/  /t/  /œ/  /r/
+L;/l/;platane;2;pla · tane;/p/  /l/  /a/  /t/  /a/  /n/
 L;/l/;platine;2;pla · tine;/p/  /l/  /a/  /t/  /i/  /n/
+L;/l/;pleurer;2;pleu · rer;/p/  /l/  /ø/  /r/  /e/
 L;/l/;plongeoir;2;plon · geoir;/p/  /l/  /ɔ̃/  /ʒ/  /wa/  /r/
 L;/l/;plongeon;2;plon · geon;/p/  /l/  /ɔ̃/  /ʒ/  /ɔ̃/
 L;/l/;plongeur;2;plon · geur;/p/  /l/  /ɔ̃/  /ʒ/  /œ/  /r/
+L;/l/;polaire;2;po · laire;/p/  /o/  /l/  /ɛ/  /r/
 L;/l/;poulain;2;pou · lain;/p/  /u/  /l/  /ɛ̃/
 L;/l/;pylône;2;py · lône;/p/  /i/  /l/  /o/  /n/
+L;/l/;ronfler;2;ron · fler;/r/  /ɔ̃/  /f/  /l/  /e/
+L;/l/;spirale;2;spi · rale;/s/  /p/  /i/  /r/  /a/  /l/
 L;/l/;styliste;2;sty · liste;/s/  /t/  /i/  /l/  /i/  /s/  /t/
 L;/l/;teckel;2;te · ckel;/t/  /e/  /k/  /ɛ/  /l/
 L;/l/;tricycle;2;tri · cycle;/t/  /r/  /i/  /s/  /i/  /k/  /l/
@@ -1248,6 +1477,7 @@ L;/l/;volaille;2;vo · laille;/v/  /o/  /l/  /a/  /j/
 L;/l/;antilope;3;an · ti · lope;/ɑ̃/  /t/  /i/  /l/  /ɔ/  /p/
 L;/l/;aquarelle;3;a · qua · relle;/a/  /k/  /w/  /a/  /r/  /ɛ/  /l/
 L;/l/;arlequin;3;ar · le · quin;/a/  /r/  /l/  /ə/  /k/  /ɛ̃/
+L;/l/;avalanche;3;a · va · lanche;/a/  /v/  /a/  /l/  /ɑ̃/  /ʃ/
 L;/l/;axolotl;3;ax · o · lotl;/a/  /ks/  /o/  /l/  /ɔ/  /t/  /l/
 L;/l/;balançoire;3;ba · lan · çoire;/b/  /a/  /l/  /ɑ̃/  /s/  /wa/  /r/
 L;/l/;balayette;3;ba · la · yette;/b/  /a/  /l/  /ɛ/  /j/  /ɛ/  /t/
@@ -1265,6 +1495,7 @@ L;/l/;éleveur;3;é · le · veur;/e/  /l/  /ə/  /v/  /œ/  /r/
 L;/l/;éolienne;3;é · o · lienne;/e/  /o/  /l/  /j/  /ɛ/  /n/
 L;/l/;explosion;3;ex · plo · sion;/ɛ/  /ks/  /p/  /l/  /o/  /z/  /j/  /ɔ̃/
 L;/l/;funambule;3;fu · nam · bule;/f/  /y/  /n/  /ɑ̃/  /b/  /y/  /l/
+L;/l/;gobelet;3;go · be · let;/g/  /ɔ/  /b/  /ə/  /l/  /ɛ/
 L;/l/;goéland;3;go · é · land;/g/  /o/  /e/  /l/  /ɑ̃/
 L;/l/;horloger;3;hor · lo · ger;/ɔ/  /r/  /l/  /o/  /ʒ/  /e/
 L;/l/;lapereau;3;la · pe · reau;/l/  /a/  /p/  /ə/  /r/  /o/
@@ -1274,6 +1505,7 @@ L;/l/;lycéen;3;ly · cé · en;/l/  /i/  /s/  /e/  /ɛ̃/
 L;/l/;lycéenne;3;ly · cé · enne;/l/  /i/  /s/  /e/  /ɛ/  /n/
 L;/l/;matelas;3;ma · te · las;/m/  /a/  /t/  /ə/  /l/  /a/
 L;/l/;matelot;3;ma · te · lot;/m/  /a/  /t/  /ə/  /l/  /o/
+L;/l/;moulinet;3;mou · li · net;/m/  /u/  /l/  /i/  /n/  /ɛ/
 L;/l/;ravioli;3;ra · vio · li;/r/  /a/  /v/  /j/  /o/  /l/  /i/
 L;/l/;rossignol;3;ro · ssi · gnol;/r/  /o/  /s/  /i/  /ɲ/  /ɔ/  /l/
 L;/l/;sanglier;3;san · gli · er;/s/  /ɑ̃/  /g/  /l/  /ij/  /e/
@@ -1284,51 +1516,71 @@ L;/l/;aluminium;4;a · lu · mi · nium;/a/  /l/  /y/  /m/  /i/  /n/  /j/  /ɔ/ 
 L;/l/;colimaçon;4;co · li · ma · çon;/k/  /o/  /l/  /i/  /m/  /a/  /s/  /ɔ̃/
 L;/l/;cyclomoteur;4;cy · clo · mo · teur;/s/  /i/  /k/  /l/  /o/  /m/  /o/  /t/  /œ/  /r/
 L;/l/;éléphanteau;4;é · lé · phan · teau;/e/  /l/  /e/  /f/  /ɑ̃/  /t/  /o/
+L;/l/;exaltation;4;ex · al · ta · tion;/ɛ/  /gz/  /a/  /l/  /t/  /a/  /s/  /j/  /ɔ̃/
 L;/l/;exoplanète;4;ex · o · pla · nète;/ɛ/  /gz/  /o/  /p/  /l/  /a/  /n/  /ɛ/  /t/
 L;/l/;exosquelette;4;ex · os · que · lette;/ɛ/  /gz/  /ɔ/  /s/  /k/  /ə/  /l/  /ɛ/  /t/
 L;/l/;explorateur;4;ex · plo · ra · teur;/ɛ/  /ks/  /p/  /l/  /o/  /r/  /a/  /t/  /œ/  /r/
 L;/l/;hexagonal;4;hex · a · go · nal;/ɛ/  /gz/  /a/  /g/  /o/  /n/  /a/  /l/
 L;/l/;locomotive;4;lo · co · mo · tive;/l/  /o/  /k/  /o/  /m/  /o/  /t/  /i/  /v/
 L;/l/;polycopié;4;po · ly · co · pié;/p/  /o/  /l/  /i/  /k/  /o/  /p/  /j/  /e/
+L;/l/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
 L;/l/;ukulélé;4;u · ku · lé · lé;/y/  /k/  /y/  /l/  /e/  /l/  /e/
 L;/l/;waterpolo;4;wa · ter · po · lo;/w/  /a/  /t/  /ɛ/  /r/  /p/  /ɔ/  /l/  /o/
 M;/m/;aimant;2;ai · mant;/ɛ/  /m/  /ɑ̃/
 M;/m/;amande;2;a · mande;/a/  /m/  /ɑ̃/  /d/
+M;/m/;amie;2;a · mie;/a/  /m/  /i/
 M;/m/;chameau;2;cha · meau;/ʃ/  /a/  /m/  /o/
 M;/m/;chaumière;2;chau · mière;/ʃ/  /o/  /m/  /j/  /ɛ/  /r/
+M;/m/;chemin;2;che · min;/ʃ/  /ə/  /m/  /ɛ̃/
+M;/m/;ciment;2;ci · ment;/s/  /i/  /m/  /ɑ̃/
 M;/m/;dolmen;2;dol · men;/d/  /ɔ/  /l/  /m/  /ɛ/  /n/
 M;/m/;émeu;2;é · meu;/e/  /m/  /ø/
 M;/m/;fantôme;2;fan · tôme;/f/  /ɑ̃/  /t/  /o/  /m/
 M;/m/;fermier;2;fer · mier;/f/  /ɛ/  /r/  /m/  /j/  /e/
+M;/m/;flamant;2;fla · mant;/f/  /l/  /a/  /m/  /ɑ̃/
+M;/m/;flamants;2;fla · mants;/f/  /l/  /a/  /m/  /ɑ̃/
+M;/m/;fumée;2;fu · mée;/f/  /y/  /m/  /e/
 M;/m/;gamin;2;ga · min;/g/  /a/  /m/  /ɛ̃/
 M;/m/;gendarme;2;gen · darme;/ʒ/  /ɑ̃/  /d/  /a/  /r/  /m/
 M;/m/;gourmand;2;gour · mand;/g/  /u/  /r/  /m/  /ɑ̃/
 M;/m/;guimauve;2;gui · mauve;/g/  /i/  /m/  /o/  /v/
+M;/m/;hameau;2;ha · meau;/a/  /m/  /o/
 M;/m/;hamster;2;hams · ter;/a/  /m/  /s/  /t/  /ɛ/  /r/
 M;/m/;hermine;2;her · mine;/ɛ/  /r/  /m/  /i/  /n/
 M;/m/;jasmin;2;jas · min;/ʒ/  /a/  /s/  /m/  /ɛ̃/
+M;/m/;jumeau;2;ju · meau;/ʒ/  /y/  /m/  /o/
 M;/m/;jument;2;ju · ment;/ʒ/  /y/  /m/  /ɑ̃/
+M;/m/;kermesse;2;ker · messe;/k/  /ɛ/  /r/  /m/  /ɛ/  /s/
 M;/m/;lama;2;la · ma;/l/  /a/  /m/  /a/
+M;/m/;lumière;2;lu · mière;/l/  /y/  /m/  /j/  /ɛ/  /r/
+M;/m/;machine;2;ma · chine;/m/  /a/  /ʃ/  /i/  /n/
 M;/m/;maçon;2;ma · çon;/m/  /a/  /s/  /ɔ̃/
 M;/m/;manchot;2;man · chot;/m/  /ɑ̃/  /ʃ/  /o/
 M;/m/;marchand;2;mar · chand;/m/  /a/  /r/  /ʃ/  /ɑ̃/
+M;/m/;marin;2;ma · rin;/m/  /a/  /r/  /ɛ̃/
 M;/m/;marmotte;2;mar · motte;/m/  /a/  /r/  /m/  /ɔ/  /t/
 M;/m/;marsouin;2;mar · souin;/m/  /a/  /r/  /s/  /w/  /ɛ̃/
+M;/m/;ménage;2;mé · nage;/m/  /e/  /n/  /a/  /ʒ/
 M;/m/;menhir;2;me · nhir;/m/  /e/  /n/  /i/  /r/
 M;/m/;mesclun;2;mes · clun;/m/  /ɛ/  /s/  /k/  /l/  /œ̃/
 M;/m/;milan;2;mi · lan;/m/  /i/  /l/  /ɑ̃/
+M;/m/;moisson;2;moi · sson;/m/  /wa/  /s/  /ɔ̃/
 M;/m/;monnaie;2;mo · nnaie;/m/  /ɔ/  /n/  /ɛ/
+M;/m/;morceaux;2;mor · ceaux;/m/  /ɔ/  /r/  /s/  /o/
 M;/m/;morpho;2;mor · pho;/m/  /ɔ/  /r/  /f/  /o/
 M;/m/;motard;2;mo · tard;/m/  /o/  /t/  /a/  /r/
+M;/m/;muret;2;mu · ret;/m/  /y/  /r/  /ɛ/
 M;/m/;museau;2;mu · seau;/m/  /y/  /z/  /o/
 M;/m/;puma;2;pu · ma;/p/  /y/  /m/  /a/
 M;/m/;rameau;2;ra · meau;/r/  /a/  /m/  /o/
 M;/m/;rameur;2;ra · meur;/r/  /a/  /m/  /œ/  /r/
+M;/m/;ramier;2;ra · mier;/r/  /a/  /m/  /j/  /e/
 M;/m/;roman;2;ro · man;/r/  /o/  /m/  /ɑ̃/
 M;/m/;wattmètre;2;watt · mètre;/w/  /a/  /t/  /m/  /ɛ/  /t/  /r/
 M;/m/;webmestre;2;web · mestre;/w/  /ɛ/  /b/  /m/  /ɛ/  /s/  /t/  /r/
 M;/m/;anémone;3;a · né · mone;/a/  /n/  /e/  /m/  /ɔ/  /n/
 M;/m/;aquarium;3;a · qua · rium;/a/  /k/  /w/  /a/  /r/  /j/  /ɔ/  /m/
+M;/m/;bâtiment;3;bâ · ti · ment;/b/  /a/  /t/  /i/  /m/  /ɑ̃/
 M;/m/;céramique;3;cé · ra · mique;/s/  /e/  /r/  /a/  /m/  /i/  /k/
 M;/m/;cheminot;3;che · mi · not;/ʃ/  /ə/  /m/  /i/  /n/  /o/
 M;/m/;cimetière;3;ci · me · tière;/s/  /i/  /m/  /ə/  /t/  /j/  /ɛ/  /r/
@@ -1351,6 +1603,7 @@ M;/m/;matelas;3;ma · te · las;/m/  /a/  /t/  /ə/  /l/  /a/
 M;/m/;matelot;3;ma · te · lot;/m/  /a/  /t/  /ə/  /l/  /o/
 M;/m/;mimosa;3;mi · mo · sa;/m/  /i/  /m/  /o/  /z/  /a/
 M;/m/;mosaïque;3;mo · sa · ïque;/m/  /o/  /z/  /a/  /i/  /k/
+M;/m/;moulinet;3;mou · li · net;/m/  /u/  /l/  /i/  /n/  /ɛ/
 M;/m/;myrtillier;3;myr · ti · llier;/m/  /i/  /r/  /t/  /i/  /j/  /e/
 M;/m/;omnibus;3;om · ni · bus;/ɔ/  /m/  /n/  /i/  /b/  /y/  /s/
 M;/m/;opossum;3;o · po · ssum;/o/  /p/  /o/  /s/  /ɔ/  /m/
@@ -1368,6 +1621,7 @@ M;/m/;locomotive;4;lo · co · mo · tive;/l/  /o/  /k/  /o/  /m/  /o/  /t/  /i/
 M;/m/;maçonnerie;4;ma · ço · nne · rie;/m/  /a/  /s/  /ɔ/  /n/  /ə/  /r/  /i/
 N;/n/;anneau;2;a · nneau;/a/  /n/  /o/
 N;/n/;antenne;2;an · tenne;/ɑ̃/  /t/  /ɛ/  /n/
+N;/n/;arène;2;a · rène;/a/  /r/  /ɛ/  /n/
 N;/n/;avoine;2;a · voine;/a/  /v/  /wa/  /n/
 N;/n/;bobine;2;bo · bine;/b/  /o/  /b/  /i/  /n/
 N;/n/;bonbonne;2;bon · bonne;/b/  /ɔ̃/  /b/  /ɔ/  /n/
@@ -1376,8 +1630,11 @@ N;/n/;canal;2;ca · nal;/k/  /a/  /n/  /a/  /l/
 N;/n/;caniche;2;ca · niche;/k/  /a/  /n/  /i/  /ʃ/
 N;/n/;canif;2;ca · nif;/k/  /a/  /n/  /i/  /f/
 N;/n/;cannelle;2;ca · nnelle;/k/  /a/  /n/  /ɛ/  /l/
+N;/n/;carnet;2;car · net;/k/  /a/  /r/  /n/  /ɛ/
 N;/n/;charnière;2;char · nière;/ʃ/  /a/  /r/  /n/  /j/  /ɛ/  /r/
 N;/n/;crinière;2;cri · nière;/k/  /r/  /i/  /n/  /j/  /ɛ/  /r/
+N;/n/;dîner;2;dî · ner;/d/  /i/  /n/  /e/
+N;/n/;dînette;2;dî · nette;/d/  /i/  /n/  /ɛ/  /t/
 N;/n/;dizaine;2;di · zaine;/d/  /i/  /z/  /ɛ/  /n/
 N;/n/;dolmen;2;dol · men;/d/  /ɔ/  /l/  /m/  /ɛ/  /n/
 N;/n/;fourneau;2;four · neau;/f/  /u/  /r/  /n/  /o/
@@ -1386,13 +1643,18 @@ N;/n/;guenon;2;gue · non;/g/  /ə/  /n/  /ɔ̃/
 N;/n/;harnais;2;har · nais;/a/  /r/  /n/  /ɛ/
 N;/n/;hermine;2;her · mine;/ɛ/  /r/  /m/  /i/  /n/
 N;/n/;journal;2;jour · nal;/ʒ/  /u/  /r/  /n/  /a/  /l/
+N;/n/;lanière;2;la · nière;/l/  /a/  /n/  /j/  /ɛ/  /r/
 N;/n/;lanterne;2;lan · terne;/l/  /ɑ̃/  /t/  /ɛ/  /r/  /n/
 N;/n/;licorne;2;li · corne;/l/  /i/  /k/  /ɔ/  /r/  /n/
+N;/n/;linotte;2;li · notte;/l/  /i/  /n/  /ɔ/  /t/
 N;/n/;lucarne;2;lu · carne;/l/  /y/  /k/  /a/  /r/  /n/
+N;/n/;machine;2;ma · chine;/m/  /a/  /ʃ/  /i/  /n/
+N;/n/;ménage;2;mé · nage;/m/  /e/  /n/  /a/  /ʒ/
 N;/n/;menhir;2;me · nhir;/m/  /e/  /n/  /i/  /r/
 N;/n/;monnaie;2;mo · nnaie;/m/  /ɔ/  /n/  /ɛ/
 N;/n/;nageuse;2;na · geuse;/n/  /a/  /ʒ/  /ø/  /z/
 N;/n/;narine;2;na · rine;/n/  /a/  /r/  /i/  /n/
+N;/n/;naseau;2;na · seau;/n/  /a/  /z/  /o/
 N;/n/;nautile;2;nau · tile;/n/  /o/  /t/  /i/  /l/
 N;/n/;navette;2;na · vette;/n/  /a/  /v/  /ɛ/  /t/
 N;/n/;nichoir;2;ni · choir;/n/  /i/  /ʃ/  /wa/  /r/
@@ -1401,6 +1663,8 @@ N;/n/;nougat;2;nou · gat;/n/  /u/  /g/  /a/
 N;/n/;nounours;2;nou · nours;/n/  /u/  /n/  /u/  /r/  /s/
 N;/n/;péniche;2;pé · niche;/p/  /e/  /n/  /i/  /ʃ/
 N;/n/;pianiste;2;pia · niste;/p/  /j/  /a/  /n/  /i/  /s/  /t/
+N;/n/;pinède;2;pi · nède;/p/  /i/  /n/  /ɛ/  /d/
+N;/n/;platane;2;pla · tane;/p/  /l/  /a/  /t/  /a/  /n/
 N;/n/;platine;2;pla · tine;/p/  /l/  /a/  /t/  /i/  /n/
 N;/n/;prunier;2;pru · nier;/p/  /r/  /y/  /n/  /j/  /e/
 N;/n/;pylône;2;py · lône;/p/  /i/  /l/  /o/  /n/
@@ -1410,6 +1674,7 @@ N;/n/;sardine;2;sar · dine;/s/  /a/  /r/  /d/  /i/  /n/
 N;/n/;tétine;2;té · tine;/t/  /e/  /t/  /i/  /n/
 N;/n/;tonneau;2;to · nneau;/t/  /o/  /n/  /o/
 N;/n/;tunnel;2;tu · nnel;/t/  /y/  /n/  /ɛ/  /l/
+N;/n/;turbine;2;tur · bine;/t/  /y/  /r/  /b/  /i/  /n/
 N;/n/;anémone;3;a · né · mone;/a/  /n/  /e/  /m/  /ɔ/  /n/
 N;/n/;ballonnet;3;ba · llo · nnet;/b/  /a/  /l/  /ɔ/  /n/  /ɛ/
 N;/n/;bananier;3;ba · na · nier;/b/  /a/  /n/  /a/  /n/  /j/  /e/
@@ -1437,13 +1702,17 @@ N;/n/;kiwano;3;ki · wa · no;/k/  /i/  /w/  /a/  /n/  /o/
 N;/n/;lycéenne;3;ly · cé · enne;/l/  /i/  /s/  /e/  /ɛ/  /n/
 N;/n/;magazine;3;ma · ga · zine;/m/  /a/  /g/  /a/  /z/  /i/  /n/
 N;/n/;martinet;3;mar · ti · net;/m/  /a/  /r/  /t/  /i/  /n/  /ɛ/
+N;/n/;moulinet;3;mou · li · net;/m/  /u/  /l/  /i/  /n/  /ɛ/
 N;/n/;napperon;3;na · ppe · ron;/n/  /a/  /p/  /ə/  /r/  /ɔ̃/
 N;/n/;nougatine;3;nou · ga · tine;/n/  /u/  /g/  /a/  /t/  /i/  /n/
+N;/n/;nourriture;3;nou · rri · ture;/n/  /u/  /r/  /i/  /t/  /y/  /r/
 N;/n/;omnibus;3;om · ni · bus;/ɔ/  /m/  /n/  /i/  /b/  /y/  /s/
 N;/n/;patinage;3;pa · ti · nage;/p/  /a/  /t/  /i/  /n/  /a/  /ʒ/
 N;/n/;patineur;3;pa · ti · neur;/p/  /a/  /t/  /i/  /n/  /œ/  /r/
 N;/n/;phonographe;3;pho · no · graphe;/f/  /o/  /n/  /o/  /g/  /r/  /a/  /f/
 N;/n/;renardeau;3;re · nar · deau;/r/  /ə/  /n/  /a/  /r/  /d/  /o/
+N;/n/;souvenirs;3;sou · ve · nirs;/s/  /u/  /v/  /ə/  /n/  /i/  /r/
+N;/n/;symphonie;3;sym · pho · nie;/s/  /ɛ̃/  /f/  /o/  /n/  /i/
 N;/n/;tamanoir;3;ta · ma · noir;/t/  /a/  /m/  /a/  /n/  /wa/  /r/
 N;/n/;technicien;3;tech · ni · cien;/t/  /ɛ/  /k/  /n/  /i/  /s/  /j/  /ɛ̃/
 N;/n/;tourniquet;3;tour · ni · quet;/t/  /u/  /r/  /n/  /i/  /k/  /ɛ/
@@ -1458,10 +1727,14 @@ N;/n/;dynamomètre;4;dy · na · mo · mètre;/d/  /i/  /n/  /a/  /m/  /o/  /m/ 
 N;/n/;exoplanète;4;ex · o · pla · nète;/ɛ/  /gz/  /o/  /p/  /l/  /a/  /n/  /ɛ/  /t/
 N;/n/;hexagonal;4;hex · a · go · nal;/ɛ/  /gz/  /a/  /g/  /o/  /n/  /a/  /l/
 N;/n/;maçonnerie;4;ma · ço · nne · rie;/m/  /a/  /s/  /ɔ/  /n/  /ə/  /r/  /i/
+N;/n/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
 N;/n/;rhinocéros;4;rhi · no · cé · ros;/r/  /i/  /n/  /o/  /s/  /e/  /r/  /ɔ/  /s/
+R;/r/;abri;2;a · bri;/a/  /b/  /r/  /i/
 R;/r/;agrafe;2;a · grafe;/a/  /g/  /r/  /a/  /f/
 R;/r/;amphore;2;am · phore;/ɑ̃/  /f/  /ɔ/  /r/
+R;/r/;arène;2;a · rène;/a/  /r/  /ɛ/  /n/
 R;/r/;argile;2;ar · gile;/a/  /r/  /ʒ/  /i/  /l/
+R;/r/;artiste;2;ar · tiste;/a/  /r/  /t/  /i/  /s/  /t/
 R;/r/;baril;2;ba · ril;/b/  /a/  /r/  /i/  /l/
 R;/r/;barreau;2;ba · rreau;/b/  /a/  /r/  /o/
 R;/r/;barrette;2;ba · rrette;/b/  /a/  /r/  /ɛ/  /t/
@@ -1480,10 +1753,14 @@ R;/r/;broussaille;2;brou · ssaille;/b/  /r/  /u/  /s/  /a/  /j/
 R;/r/;broyeuse;2;bro · yeuse;/b/  /r/  /wa/  /j/  /ø/  /z/
 R;/r/;buzzer;2;bu · zzer;/b/  /œ/  /z/  /œ/  /r/
 R;/r/;cabri;2;ca · bri;/k/  /a/  /b/  /r/  /i/
+R;/r/;caresse;2;ca · resse;/k/  /a/  /r/  /ɛ/  /s/
+R;/r/;carnet;2;car · net;/k/  /a/  /r/  /n/  /ɛ/
 R;/r/;carpette;2;car · pette;/k/  /a/  /r/  /p/  /ɛ/  /t/
+R;/r/;carton;2;car · ton;/k/  /a/  /r/  /t/  /ɔ̃/
 R;/r/;castor;2;cas · tor;/k/  /a/  /s/  /t/  /ɔ/  /r/
 R;/r/;chagrin;2;cha · grin;/ʃ/  /a/  /g/  /r/  /ɛ̃/
 R;/r/;chardon;2;char · don;/ʃ/  /a/  /r/  /d/  /ɔ̃/
+R;/r/;chariot;2;cha · riot;/ʃ/  /a/  /r/  /j/  /o/
 R;/r/;charnière;2;char · nière;/ʃ/  /a/  /r/  /n/  /j/  /ɛ/  /r/
 R;/r/;charrette;2;cha · rrette;/ʃ/  /a/  /r/  /ɛ/  /t/
 R;/r/;chaudron;2;chau · dron;/ʃ/  /o/  /d/  /r/  /ɔ̃/
@@ -1491,12 +1768,16 @@ R;/r/;chauffeur;2;chau · ffeur;/ʃ/  /o/  /f/  /œ/  /r/
 R;/r/;chaumière;2;chau · mière;/ʃ/  /o/  /m/  /j/  /ɛ/  /r/
 R;/r/;chevreuil;2;che · vreuil;/ʃ/  /ə/  /v/  /r/  /œ/  /j/
 R;/r/;choucroute;2;chou · croute;/ʃ/  /u/  /k/  /r/  /u/  /t/
+R;/r/;clôture;2;clô · ture;/k/  /l/  /o/  /t/  /y/  /r/
 R;/r/;comptoir;2;comp · toir;/k/  /ɔ̃/  /t/  /wa/  /r/
+R;/r/;conduire;2;con · duire;/k/  /ɔ̃/  /d/  /ɥ/  /i/  /r/
 R;/r/;corbeille;2;cor · beille;/k/  /ɔ/  /r/  /b/  /ɛ/  /j/
+R;/r/;creuser;2;creu · ser;/k/  /r/  /ø/  /z/  /e/
 R;/r/;crinière;2;cri · nière;/k/  /r/  /i/  /n/  /j/  /ɛ/  /r/
 R;/r/;dragée;2;dra · gée;/d/  /r/  /a/  /ʒ/  /e/
 R;/r/;embrun;2;em · brun;/ɑ̃/  /b/  /r/  /œ̃/
 R;/r/;express;2;ex · press;/ɛ/  /ks/  /p/  /r/  /ɛ/  /s/
+R;/r/;fanfare;2;fan · fare;/f/  /ɑ̃/  /f/  /a/  /r/
 R;/r/;fermier;2;fer · mier;/f/  /ɛ/  /r/  /m/  /j/  /e/
 R;/r/;fourgon;2;four · gon;/f/  /u/  /r/  /g/  /ɔ̃/
 R;/r/;fourneau;2;four · neau;/f/  /u/  /r/  /n/  /o/
@@ -1509,7 +1790,9 @@ R;/r/;girouette;2;gi · rouette;/ʒ/  /i/  /r/  /w/  /ɛ/  /t/
 R;/r/;gourmand;2;gour · mand;/g/  /u/  /r/  /m/  /ɑ̃/
 R;/r/;gouttière;2;gou · ttière;/g/  /u/  /t/  /j/  /ɛ/  /r/
 R;/r/;graphiste;2;gra · phiste;/g/  /r/  /a/  /f/  /i/  /s/  /t/
+R;/r/;gravier;2;gra · vier;/g/  /r/  /a/  /v/  /j/  /e/
 R;/r/;grelot;2;gre · lot;/g/  /r/  /ə/  /l/  /o/
+R;/r/;grillage;2;gri · llage;/g/  /r/  /i/  /j/  /a/  /ʒ/
 R;/r/;grillon;2;gri · llon;/g/  /r/  /i/  /j/  /ɔ̃/
 R;/r/;guépard;2;gué · pard;/g/  /e/  /p/  /a/  /r/
 R;/r/;guirlande;2;guir · lande;/g/  /i/  /r/  /l/  /ɑ̃/  /d/
@@ -1520,26 +1803,35 @@ R;/r/;harfang;2;har · fang;/a/  /r/  /f/  /ɑ̃/
 R;/r/;harnais;2;har · nais;/a/  /r/  /n/  /ɛ/
 R;/r/;hermine;2;her · mine;/ɛ/  /r/  /m/  /i/  /n/
 R;/r/;héron;2;hé · ron;/e/  /r/  /ɔ̃/
+R;/r/;héros;2;hé · ros;/e/  /r/  /o/
 R;/r/;jaguar;2;ja · guar;/ʒ/  /a/  /g/  /w/  /a/  /r/
 R;/r/;jongleur;2;jon · gleur;/ʒ/  /ɔ̃/  /g/  /l/  /œ/  /r/
 R;/r/;journal;2;jour · nal;/ʒ/  /u/  /r/  /n/  /a/  /l/
 R;/r/;karting;2;kar · ting;/k/  /a/  /r/  /t/  /i/  /ŋ/
+R;/r/;kermesse;2;ker · messe;/k/  /ɛ/  /r/  /m/  /ɛ/  /s/
+R;/r/;lanière;2;la · nière;/l/  /a/  /n/  /j/  /ɛ/  /r/
 R;/r/;lanterne;2;lan · terne;/l/  /ɑ̃/  /t/  /ɛ/  /r/  /n/
 R;/r/;laurier;2;lau · rier;/l/  /o/  /r/  /j/  /e/
 R;/r/;licorne;2;li · corne;/l/  /i/  /k/  /ɔ/  /r/  /n/
 R;/r/;lombric;2;lom · bric;/l/  /ɔ̃/  /b/  /r/  /i/  /k/
 R;/r/;lucarne;2;lu · carne;/l/  /y/  /k/  /a/  /r/  /n/
+R;/r/;lumière;2;lu · mière;/l/  /y/  /m/  /j/  /ɛ/  /r/
 R;/r/;marchand;2;mar · chand;/m/  /a/  /r/  /ʃ/  /ɑ̃/
+R;/r/;marin;2;ma · rin;/m/  /a/  /r/  /ɛ̃/
 R;/r/;marmotte;2;mar · motte;/m/  /a/  /r/  /m/  /ɔ/  /t/
 R;/r/;marsouin;2;mar · souin;/m/  /a/  /r/  /s/  /w/  /ɛ̃/
 R;/r/;menhir;2;me · nhir;/m/  /e/  /n/  /i/  /r/
+R;/r/;morceaux;2;mor · ceaux;/m/  /ɔ/  /r/  /s/  /o/
 R;/r/;morpho;2;mor · pho;/m/  /ɔ/  /r/  /f/  /o/
 R;/r/;motard;2;mo · tard;/m/  /o/  /t/  /a/  /r/
+R;/r/;muret;2;mu · ret;/m/  /y/  /r/  /ɛ/
 R;/r/;narine;2;na · rine;/n/  /a/  /r/  /i/  /n/
 R;/r/;nichoir;2;ni · choir;/n/  /i/  /ʃ/  /wa/  /r/
 R;/r/;nounours;2;nou · nours;/n/  /u/  /n/  /u/  /r/  /s/
+R;/r/;odeur;2;o · deur;/o/  /d/  /œ/  /r/
 R;/r/;ortie;2;or · tie;/ɔ/  /r/  /t/  /i/
 R;/r/;ourson;2;our · son;/u/  /r/  /s/  /ɔ̃/
+R;/r/;outarde;2;ou · tarde;/u/  /t/  /a/  /r/  /d/
 R;/r/;panthère;2;pan · thère;/p/  /ɑ̃/  /t/  /ɛ/  /r/
 R;/r/;pêcheur;2;pê · cheur;/p/  /ɛ/  /ʃ/  /œ/  /r/
 R;/r/;peignoir;2;pei · gnoir;/p/  /ɛ/  /ɲ/  /wa/  /r/
@@ -1548,22 +1840,33 @@ R;/r/;pirate;2;pi · rate;/p/  /i/  /r/  /a/  /t/
 R;/r/;pirogue;2;pi · rogue;/p/  /i/  /r/  /ɔ/  /g/
 R;/r/;placard;2;pla · card;/p/  /l/  /a/  /k/  /a/  /r/
 R;/r/;planteur;2;plan · teur;/p/  /l/  /ɑ̃/  /t/  /œ/  /r/
+R;/r/;pleurer;2;pleu · rer;/p/  /l/  /ø/  /r/  /e/
 R;/r/;plongeoir;2;plon · geoir;/p/  /l/  /ɔ̃/  /ʒ/  /wa/  /r/
 R;/r/;plongeur;2;plon · geur;/p/  /l/  /ɔ̃/  /ʒ/  /œ/  /r/
+R;/r/;polaire;2;po · laire;/p/  /o/  /l/  /ɛ/  /r/
 R;/r/;portail;2;por · tail;/p/  /ɔ/  /r/  /t/  /a/  /j/
+R;/r/;portion;2;por · tion;/p/  /ɔ/  /r/  /s/  /j/  /ɔ̃/
 R;/r/;portrait;2;por · trait;/p/  /ɔ/  /r/  /t/  /r/  /ɛ/
+R;/r/;prison;2;pri · son;/p/  /r/  /i/  /z/  /ɔ̃/
 R;/r/;prunier;2;pru · nier;/p/  /r/  /y/  /n/  /j/  /e/
+R;/r/;purée;2;pu · rée;/p/  /y/  /r/  /e/
 R;/r/;racine;2;ra · cine;/r/  /a/  /s/  /i/  /n/
 R;/r/;radeau;2;ra · deau;/r/  /a/  /d/  /o/
 R;/r/;rainette;2;rai · nette;/r/  /ɛ/  /n/  /ɛ/  /t/
 R;/r/;rameau;2;ra · meau;/r/  /a/  /m/  /o/
 R;/r/;rameur;2;ra · meur;/r/  /a/  /m/  /œ/  /r/
+R;/r/;ramier;2;ra · mier;/r/  /a/  /m/  /j/  /e/
 R;/r/;rebond;2;re · bond;/r/  /ə/  /b/  /ɔ̃/
 R;/r/;recueil;2;re · cueil;/r/  /ə/  /k/  /œ/  /j/
+R;/r/;refuge;2;re · fuge;/r/  /ə/  /f/  /y/  /ʒ/
 R;/r/;repas;2;re · pas;/r/  /ə/  /p/  /a/
 R;/r/;roman;2;ro · man;/r/  /o/  /m/  /ɑ̃/
+R;/r/;ronfler;2;ron · fler;/r/  /ɔ̃/  /f/  /l/  /e/
 R;/r/;roseau;2;ro · seau;/r/  /o/  /z/  /o/
 R;/r/;rosette;2;ro · sette;/r/  /o/  /z/  /ɛ/  /t/
+R;/r/;rosier;2;ro · sier;/r/  /o/  /z/  /j/  /e/
+R;/r/;rouget;2;rou · get;/r/  /u/  /ʒ/  /ɛ/
+R;/r/;roussette;2;rou · ssette;/r/  /u/  /s/  /ɛ/  /t/
 R;/r/;ruban;2;ru · ban;/r/  /y/  /b/  /ɑ̃/
 R;/r/;safran;2;sa · fran;/s/  /a/  /f/  /r/  /ɑ̃/
 R;/r/;saphir;2;sa · phir;/s/  /a/  /f/  /i/  /r/
@@ -1571,9 +1874,11 @@ R;/r/;sardine;2;sar · dine;/s/  /a/  /r/  /d/  /i/  /n/
 R;/r/;séchoir;2;sé · choir;/s/  /e/  /ʃ/  /wa/  /r/
 R;/r/;skatepark;2;skate · park;/s/  /k/  /ɛ/  /t/  /p/  /a/  /r/  /k/
 R;/r/;sorcière;2;sor · cière;/s/  /ɔ/  /r/  /s/  /j/  /ɛ/  /r/
+R;/r/;spirale;2;spi · rale;/s/  /p/  /i/  /r/  /a/  /l/
 R;/r/;tapir;2;ta · pir;/t/  /a/  /p/  /i/  /r/
 R;/r/;taureau;2;tau · reau;/t/  /o/  /r/  /o/
 R;/r/;terrien;2;te · rrien;/t/  /ɛ/  /r/  /j/  /ɛ̃/
+R;/r/;terrier;2;te · rrier;/t/  /ɛ/  /r/  /j/  /e/
 R;/r/;têtard;2;tê · tard;/t/  /ɛ/  /t/  /a/  /r/
 R;/r/;tigresse;2;ti · gresse;/t/  /i/  /g/  /r/  /ɛ/  /s/
 R;/r/;tiroir;2;ti · roir;/t/  /i/  /r/  /wa/  /r/
@@ -1581,7 +1886,9 @@ R;/r/;tricycle;2;tri · cycle;/t/  /r/  /i/  /s/  /i/  /k/  /l/
 R;/r/;trident;2;tri · dent;/t/  /r/  /i/  /d/  /ɑ̃/
 R;/r/;triton;2;tri · ton;/t/  /r/  /i/  /t/  /ɔ̃/
 R;/r/;trognon;2;tro · gnon;/t/  /r/  /o/  /ɲ/  /ɔ̃/
+R;/r/;troupeau;2;trou · peau;/t/  /r/  /u/  /p/  /o/
 R;/r/;trousseau;2;trou · sseau;/t/  /r/  /u/  /s/  /o/
+R;/r/;turbine;2;tur · bine;/t/  /y/  /r/  /b/  /i/  /n/
 R;/r/;varech;2;va · rech;/v/  /a/  /r/  /ɛ/  /k/
 R;/r/;vautour;2;vau · tour;/v/  /o/  /t/  /u/  /r/
 R;/r/;verrou;2;ve · rrou;/v/  /e/  /r/  /u/
@@ -1591,6 +1898,7 @@ R;/r/;webmestre;2;web · mestre;/w/  /ɛ/  /b/  /m/  /ɛ/  /s/  /t/  /r/
 R;/r/;zébrure;2;zé · brure;/z/  /e/  /b/  /r/  /y/  /r/
 R;/r/;accoudoir;3;a · ccou · doir;/a/  /k/  /u/  /d/  /wa/  /r/
 R;/r/;acrobate;3;a · cro · bate;/a/  /k/  /r/  /o/  /b/  /a/  /t/
+R;/r/;appareil;3;a · ppa · reil;/a/  /p/  /a/  /r/  /ɛ/  /j/
 R;/r/;aquarelle;3;a · qua · relle;/a/  /k/  /w/  /a/  /r/  /ɛ/  /l/
 R;/r/;aquarium;3;a · qua · rium;/a/  /k/  /w/  /a/  /r/  /j/  /ɔ/  /m/
 R;/r/;arlequin;3;ar · le · quin;/a/  /r/  /l/  /ə/  /k/  /ɛ̃/
@@ -1636,6 +1944,7 @@ R;/r/;marchepied;3;mar · che · pied;/m/  /a/  /r/  /ʃ/  /ə/  /p/  /j/  /e/
 R;/r/;martinet;3;mar · ti · net;/m/  /a/  /r/  /t/  /i/  /n/  /ɛ/
 R;/r/;myrtillier;3;myr · ti · llier;/m/  /i/  /r/  /t/  /i/  /j/  /e/
 R;/r/;napperon;3;na · ppe · ron;/n/  /a/  /p/  /ə/  /r/  /ɔ̃/
+R;/r/;nourriture;3;nou · rri · ture;/n/  /u/  /r/  /i/  /t/  /y/  /r/
 R;/r/;orangeade;3;o · ran · geade;/o/  /r/  /ɑ̃/  /ʒ/  /a/  /d/
 R;/r/;oranger;3;o · ran · ger;/o/  /r/  /ɑ̃/  /ʒ/  /e/
 R;/r/;papyrus;3;pa · py · rus;/p/  /a/  /p/  /i/  /r/  /y/  /s/
@@ -1653,6 +1962,7 @@ R;/r/;renardeau;3;re · nar · deau;/r/  /ə/  /n/  /a/  /r/  /d/  /o/
 R;/r/;rossignol;3;ro · ssi · gnol;/r/  /o/  /s/  /i/  /ɲ/  /ɔ/  /l/
 R;/r/;souriceau;3;sou · ri · ceau;/s/  /u/  /r/  /i/  /s/  /o/
 R;/r/;souterrain;3;sou · te · rrain;/s/  /u/  /t/  /ɛ/  /r/  /ɛ̃/
+R;/r/;souvenirs;3;sou · ve · nirs;/s/  /u/  /v/  /ə/  /n/  /i/  /r/
 R;/r/;tamanoir;3;ta · ma · noir;/t/  /a/  /m/  /a/  /n/  /wa/  /r/
 R;/r/;tamarin;3;ta · ma · rin;/t/  /a/  /m/  /a/  /r/  /ɛ̃/
 R;/r/;tartelette;3;tar · te · lette;/t/  /a/  /r/  /t/  /ə/  /l/  /ɛ/  /t/
@@ -1676,44 +1986,64 @@ R;/r/;épicerie;4;é · pi · ce · rie;/e/  /p/  /i/  /s/  /ə/  /r/  /i/
 R;/r/;excavateur;4;ex · ca · va · teur;/ɛ/  /ks/  /k/  /a/  /v/  /a/  /t/  /œ/  /r/
 R;/r/;explorateur;4;ex · plo · ra · teur;/ɛ/  /ks/  /p/  /l/  /o/  /r/  /a/  /t/  /œ/  /r/
 R;/r/;extraterrestre;4;ex · tra · te · rrestre;/ɛ/  /ks/  /t/  /r/  /a/  /t/  /ɛ/  /r/  /ɛ/  /s/  /t/  /r/
+R;/r/;hydratation;4;hy · dra · ta · tion;/i/  /d/  /r/  /a/  /t/  /a/  /s/  /j/  /ɔ̃/
 R;/r/;karaoké;4;ka · ra · o · ké;/k/  /a/  /r/  /a/  /o/  /k/  /e/
 R;/r/;karatéka;4;ka · ra · té · ka;/k/  /a/  /r/  /a/  /t/  /e/  /k/  /a/
 R;/r/;maçonnerie;4;ma · ço · nne · rie;/m/  /a/  /s/  /ɔ/  /n/  /ə/  /r/  /i/
+R;/r/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
 R;/r/;rhinocéros;4;rhi · no · cé · ros;/r/  /i/  /n/  /o/  /s/  /e/  /r/  /ɔ/  /s/
 R;/r/;waterpolo;4;wa · ter · po · lo;/w/  /a/  /t/  /ɛ/  /r/  /p/  /ɔ/  /l/  /o/
+S;/s/;artiste;2;ar · tiste;/a/  /r/  /t/  /i/  /s/  /t/
 S;/s/;bascule;2;bas · cule;/b/  /a/  /s/  /k/  /y/  /l/
+S;/s/;bassin;2;ba · ssin;/b/  /a/  /s/  /ɛ̃/
 S;/s/;broussaille;2;brou · ssaille;/b/  /r/  /u/  /s/  /a/  /j/
 S;/s/;buisson;2;bui · sson;/b/  /ɥ/  /i/  /s/  /ɔ̃/
 S;/s/;cactus;2;cac · tus;/k/  /a/  /k/  /t/  /y/  /s/
+S;/s/;caresse;2;ca · resse;/k/  /a/  /r/  /ɛ/  /s/
 S;/s/;castor;2;cas · tor;/k/  /a/  /s/  /t/  /ɔ/  /r/
+S;/s/;chanson;2;chan · son;/ʃ/  /ɑ̃/  /s/  /ɔ̃/
 S;/s/;cycliste;2;cy · cliste;/s/  /i/  /k/  /l/  /i/  /s/  /t/
 S;/s/;express;2;ex · press;/ɛ/  /ks/  /p/  /r/  /ɛ/  /s/
 S;/s/;ficus;2;fi · cus;/f/  /i/  /k/  /y/  /s/
 S;/s/;frisson;2;fri · sson;/f/  /r/  /i/  /s/  /ɔ̃/
 S;/s/;graphiste;2;gra · phiste;/g/  /r/  /a/  /f/  /i/  /s/  /t/
 S;/s/;hamster;2;hams · ter;/a/  /m/  /s/  /t/  /ɛ/  /r/
+S;/s/;insecte;2;in · secte;/ɛ̃/  /s/  /ɛ/  /k/  /t/
+S;/s/;insectes;2;in · sectes;/ɛ̃/  /s/  /ɛ/  /k/  /t/
 S;/s/;jasmin;2;jas · min;/ʒ/  /a/  /s/  /m/  /ɛ̃/
+S;/s/;kermesse;2;ker · messe;/k/  /ɛ/  /r/  /m/  /ɛ/  /s/
 S;/s/;langouste;2;lan · gouste;/l/  /ɑ̃/  /g/  /u/  /s/  /t/
 S;/s/;lasso;2;la · sso;/l/  /a/  /s/  /o/
 S;/s/;marsouin;2;mar · souin;/m/  /a/  /r/  /s/  /w/  /ɛ̃/
 S;/s/;mesclun;2;mes · clun;/m/  /ɛ/  /s/  /k/  /l/  /œ̃/
+S;/s/;moisson;2;moi · sson;/m/  /wa/  /s/  /ɔ̃/
 S;/s/;nounours;2;nou · nours;/n/  /u/  /n/  /u/  /r/  /s/
 S;/s/;ourson;2;our · son;/u/  /r/  /s/  /ɔ̃/
 S;/s/;pastille;2;pas · tille;/p/  /a/  /s/  /t/  /i/  /j/
 S;/s/;pianiste;2;pia · niste;/p/  /j/  /a/  /n/  /i/  /s/  /t/
 S;/s/;poussin;2;pou · ssin;/p/  /u/  /s/  /ɛ̃/
+S;/s/;roussette;2;rou · ssette;/r/  /u/  /s/  /ɛ/  /t/
 S;/s/;sabot;2;sa · bot;/s/  /a/  /b/  /o/
 S;/s/;safran;2;sa · fran;/s/  /a/  /f/  /r/  /ɑ̃/
 S;/s/;saphir;2;sa · phir;/s/  /a/  /f/  /i/  /r/
 S;/s/;sardine;2;sar · dine;/s/  /a/  /r/  /d/  /i/  /n/
 S;/s/;satin;2;sa · tin;/s/  /a/  /t/  /ɛ̃/
+S;/s/;sauter;2;sau · ter;/s/  /o/  /t/  /e/
 S;/s/;séchoir;2;sé · choir;/s/  /e/  /ʃ/  /wa/  /r/
+S;/s/;signer;2;si · gner;/s/  /i/  /ɲ/  /e/
+S;/s/;sillon;2;si · llon;/s/  /i/  /j/  /ɔ̃/
 S;/s/;skatepark;2;skate · park;/s/  /k/  /ɛ/  /t/  /p/  /a/  /r/  /k/
+S;/s/;soigner;2;soi · gner;/s/  /wa/  /ɲ/  /e/
 S;/s/;sorcière;2;sor · cière;/s/  /ɔ/  /r/  /s/  /j/  /ɛ/  /r/
+S;/s/;soucoupe;2;sou · coupe;/s/  /u/  /k/  /u/  /p/
+S;/s/;spirale;2;spi · rale;/s/  /p/  /i/  /r/  /a/  /l/
+S;/s/;statue;2;sta · tue;/s/  /t/  /a/  /t/  /y/
 S;/s/;statuette;2;sta · tuette;/s/  /t/  /a/  /t/  /ɥ/  /ɛ/  /t/
 S;/s/;styliste;2;sty · liste;/s/  /t/  /i/  /l/  /i/  /s/  /t/
 S;/s/;tigresse;2;ti · gresse;/t/  /i/  /g/  /r/  /ɛ/  /s/
+S;/s/;tissu;2;ti · ssu;/t/  /i/  /s/  /y/
 S;/s/;trousseau;2;trou · sseau;/t/  /r/  /u/  /s/  /o/
+S;/s/;vaisseau;2;vai · sseau;/v/  /ɛ/  /s/  /o/
 S;/s/;webmestre;2;web · mestre;/w/  /ɛ/  /b/  /m/  /ɛ/  /s/  /t/  /r/
 S;/s/;asticot;3;as · ti · cot;/a/  /s/  /t/  /i/  /k/  /o/
 S;/s/;carrousel;3;ca · rrou · sel;/k/  /a/  /r/  /u/  /s/  /ɛ/  /l/
@@ -1731,12 +2061,15 @@ S;/s/;rossignol;3;ro · ssi · gnol;/r/  /o/  /s/  /i/  /ɲ/  /ɔ/  /l/
 S;/s/;sanglier;3;san · gli · er;/s/  /ɑ̃/  /g/  /l/  /ij/  /e/
 S;/s/;souriceau;3;sou · ri · ceau;/s/  /u/  /r/  /i/  /s/  /o/
 S;/s/;souterrain;3;sou · te · rrain;/s/  /u/  /t/  /ɛ/  /r/  /ɛ̃/
+S;/s/;souvenirs;3;sou · ve · nirs;/s/  /u/  /v/  /ə/  /n/  /i/  /r/
+S;/s/;symphonie;3;sym · pho · nie;/s/  /ɛ̃/  /f/  /o/  /n/  /i/
 S;/s/;tisserin;3;ti · sse · rin;/t/  /i/  /s/  /ə/  /r/  /ɛ̃/
 S;/s/;violoniste;3;vio · lo · niste;/v/  /j/  /o/  /l/  /o/  /n/  /i/  /s/  /t/
 S;/s/;windsurfeur;3;wind · sur · feur;/w/  /i/  /n/  /d/  /s/  /œ/  /r/  /f/  /œ/  /r/
 S;/s/;cacatoès;4;ca · ca · to · ès;/k/  /a/  /k/  /a/  /t/  /o/  /ɛ/  /s/
 S;/s/;exosquelette;4;ex · os · que · lette;/ɛ/  /gz/  /ɔ/  /s/  /k/  /ə/  /l/  /ɛ/  /t/
 S;/s/;extraterrestre;4;ex · tra · te · rrestre;/ɛ/  /ks/  /t/  /r/  /a/  /t/  /ɛ/  /r/  /ɛ/  /s/  /t/  /r/
+S;/s/;polystyrène;4;po · lys · ty · rène;/p/  /o/  /l/  /i/  /s/  /t/  /i/  /r/  /ɛ/  /n/
 S;/s/;rhinocéros;4;rhi · no · cé · ros;/r/  /i/  /n/  /o/  /s/  /e/  /r/  /ɔ/  /s/
 S;/z/;balise;2;ba · lise;/b/  /a/  /l/  /i/  /z/
 S;/z/;banquise;2;ban · quise;/b/  /ɑ̃/  /k/  /i/  /z/
@@ -1745,15 +2078,21 @@ S;/z/;bison;2;bi · son;/b/  /i/  /z/  /ɔ̃/
 S;/z/;bisou;2;bi · sou;/b/  /i/  /z/  /u/
 S;/z/;boxeuse;2;box · euse;/b/  /ɔ/  /ks/  /ø/  /z/
 S;/z/;broyeuse;2;bro · yeuse;/b/  /r/  /wa/  /j/  /ø/  /z/
+S;/z/;creuser;2;creu · ser;/k/  /r/  /ø/  /z/  /e/
 S;/z/;friteuse;2;fri · teuse;/f/  /r/  /i/  /t/  /ø/  /z/
 S;/z/;fusain;2;fu · sain;/f/  /y/  /z/  /ɛ̃/
 S;/z/;jongleuse;2;jon · gleuse;/ʒ/  /ɔ̃/  /g/  /l/  /ø/  /z/
 S;/z/;museau;2;mu · seau;/m/  /y/  /z/  /o/
 S;/z/;nageuse;2;na · geuse;/n/  /a/  /ʒ/  /ø/  /z/
+S;/z/;naseau;2;na · seau;/n/  /a/  /z/  /o/
 S;/z/;osier;2;o · sier;/o/  /z/  /j/  /e/
+S;/z/;pelouse;2;pe · louse;/p/  /ə/  /l/  /u/  /z/
+S;/z/;prison;2;pri · son;/p/  /r/  /i/  /z/  /ɔ̃/
 S;/z/;roseau;2;ro · seau;/r/  /o/  /z/  /o/
 S;/z/;rosette;2;ro · sette;/r/  /o/  /z/  /ɛ/  /t/
+S;/z/;rosier;2;ro · sier;/r/  /o/  /z/  /j/  /e/
 S;/z/;ventouse;2;ven · touse;/v/  /ɑ̃/  /t/  /u/  /z/
+S;/z/;vison;2;vi · son;/v/  /i/  /z/  /ɔ̃/
 S;/z/;barboteuse;3;bar · bo · teuse;/b/  /a/  /r/  /b/  /o/  /t/  /ø/  /z/
 S;/z/;dépanneuse;3;dé · pa · nneuse;/d/  /e/  /p/  /a/  /n/  /ø/  /z/
 S;/z/;dinosaure;3;di · no · saure;/d/  /i/  /n/  /o/  /z/  /o/  /r/
@@ -1764,22 +2103,28 @@ S;/z/;liseron;3;li · se · ron;/l/  /i/  /z/  /ə/  /r/  /ɔ̃/
 S;/z/;mimosa;3;mi · mo · sa;/m/  /i/  /m/  /o/  /z/  /a/
 S;/z/;mosaïque;3;mo · sa · ïque;/m/  /o/  /z/  /a/  /i/  /k/
 S;/z/;oisillon;3;oi · si · llon;/wa/  /z/  /i/  /j/  /ɔ̃/
+S;/z/;physicien;3;phy · si · cien;/f/  /i/  /z/  /i/  /s/  /j/  /ɛ̃/
 S;/z/;tronçonneuse;3;tron · ço · nneuse;/t/  /r/  /ɔ̃/  /s/  /o/  /n/  /ø/  /z/
 S;/z/;centrifugeuse;4;cen · tri · fu · geuse;/s/  /ɑ̃/  /t/  /r/  /i/  /f/  /y/  /ʒ/  /ø/  /z/
 V;/v/;avoine;2;a · voine;/a/  /v/  /wa/  /n/
 V;/v/;bouvreuil;2;bou · vreuil;/b/  /u/  /v/  /r/  /œ/  /j/
+V;/v/;cheveu;2;che · veu;/ʃ/  /ə/  /v/  /ø/
 V;/v/;chevreuil;2;che · vreuil;/ʃ/  /ə/  /v/  /r/  /œ/  /j/
 V;/v/;divan;2;di · van;/d/  /i/  /v/  /ɑ̃/
+V;/v/;gravier;2;gra · vier;/g/  /r/  /a/  /v/  /j/  /e/
 V;/v/;guimauve;2;gui · mauve;/g/  /i/  /m/  /o/  /v/
 V;/v/;navette;2;na · vette;/n/  /a/  /v/  /ɛ/  /t/
 V;/v/;niveau;2;ni · veau;/n/  /i/  /v/  /o/
+V;/v/;vaisseau;2;vai · sseau;/v/  /ɛ/  /s/  /o/
 V;/v/;varech;2;va · rech;/v/  /a/  /r/  /ɛ/  /k/
 V;/v/;vautour;2;vau · tour;/v/  /o/  /t/  /u/  /r/
 V;/v/;ventouse;2;ven · touse;/v/  /ɑ̃/  /t/  /u/  /z/
 V;/v/;verrou;2;ve · rrou;/v/  /e/  /r/  /u/
 V;/v/;village;2;vi · llage;/v/  /i/  /l/  /a/  /ʒ/
+V;/v/;vison;2;vi · son;/v/  /i/  /z/  /ɔ̃/
 V;/v/;vitrail;2;vi · trail;/v/  /i/  /t/  /r/  /a/  /j/
 V;/v/;volaille;2;vo · laille;/v/  /o/  /l/  /a/  /j/
+V;/v/;avalanche;3;a · va · lanche;/a/  /v/  /a/  /l/  /ɑ̃/  /ʃ/
 V;/v/;aviron;3;a · vi · ron;/a/  /v/  /i/  /r/  /ɔ̃/
 V;/v/;chevalier;3;che · va · lier;/ʃ/  /ə/  /v/  /a/  /l/  /j/  /e/
 V;/v/;détective;3;dé · tec · tive;/d/  /e/  /t/  /ɛ/  /k/  /t/  /i/  /v/
@@ -1787,6 +2132,7 @@ V;/v/;dévidoir;3;dé · vi · doir;/d/  /e/  /v/  /i/  /d/  /wa/  /r/
 V;/v/;éleveur;3;é · le · veur;/e/  /l/  /ə/  /v/  /œ/  /r/
 V;/v/;éventail;3;é · ven · tail;/e/  /v/  /ɑ̃/  /t/  /a/  /j/
 V;/v/;ravioli;3;ra · vio · li;/r/  /a/  /v/  /j/  /o/  /l/  /i/
+V;/v/;souvenirs;3;sou · ve · nirs;/s/  /u/  /v/  /ə/  /n/  /i/  /r/
 V;/v/;vigneron;3;vi · gne · ron;/v/  /i/  /ɲ/  /ə/  /r/  /ɔ̃/
 V;/v/;violoniste;3;vio · lo · niste;/v/  /j/  /o/  /l/  /o/  /n/  /i/  /s/  /t/
 V;/v/;voiturette;3;voi · tu · rette;/v/  /wa/  /t/  /y/  /r/  /ɛ/  /t/
@@ -1796,6 +2142,7 @@ V;/v/;invitation;4;in · vi · ta · tion;/ɛ̃/  /v/  /i/  /t/  /a/  /s/  /j/  
 V;/v/;locomotive;4;lo · co · mo · tive;/l/  /o/  /k/  /o/  /m/  /o/  /t/  /i/  /v/
 Z;/z/;buzzer;2;bu · zzer;/b/  /œ/  /z/  /œ/  /r/
 Z;/z/;dizaine;2;di · zaine;/d/  /i/  /z/  /ɛ/  /n/
+Z;/z/;gazette;2;ga · zette;/g/  /a/  /z/  /ɛ/  /t/
 Z;/z/;zébrure;2;zé · brure;/z/  /e/  /b/  /r/  /y/  /r/
 Z;/z/;chimpanzé;3;chim · pan · zé;/ʃ/  /ɛ̃/  /p/  /ɑ̃/  /z/  /e/
 Z;/z/;magazine;3;ma · ga · zine;/m/  /a/  /g/  /a/  /z/  /i/  /n/
@@ -1819,11 +2166,14 @@ X;/ks/;extraterrestre;4;ex · tra · te · rrestre;/ɛ/  /ks/  /t/  /r/  /a/  /t
 X;/gz/;exemple;2;ex · emple;/ɛ/  /gz/  /ɑ̃/  /p/  /l/
 X;/gz/;exode;2;ex · ode;/ɛ/  /gz/  /ɔ/  /d/
 X;/gz/;hexapode;3;hex · a · pode;/ɛ/  /gz/  /a/  /p/  /ɔ/  /d/
+X;/gz/;exaltation;4;ex · al · ta · tion;/ɛ/  /gz/  /a/  /l/  /t/  /a/  /s/  /j/  /ɔ̃/
+X;/gz/;exécution;4;ex · é · cu · tion;/ɛ/  /gz/  /e/  /k/  /y/  /s/  /j/  /ɔ̃/
 X;/gz/;exoplanète;4;ex · o · pla · nète;/ɛ/  /gz/  /o/  /p/  /l/  /a/  /n/  /ɛ/  /t/
 X;/gz/;exosquelette;4;ex · os · que · lette;/ɛ/  /gz/  /ɔ/  /s/  /k/  /ə/  /l/  /ɛ/  /t/
 X;/gz/;hexagonal;4;hex · a · go · nal;/ɛ/  /gz/  /a/  /g/  /o/  /n/  /a/  /l/
 H;muet;cahute;2;ca · hute;/k/  /a/  /y/  /t/
 H;muet;dahlia;2;da · hlia;/d/  /a/  /l/  /j/  /a/
+H;muet;hameau;2;ha · meau;/a/  /m/  /o/
 H;muet;hamster;2;hams · ter;/a/  /m/  /s/  /t/  /ɛ/  /r/
 H;muet;hangar;2;han · gar;/ɑ̃/  /g/  /a/  /r/
 H;muet;hareng;2;ha · reng;/a/  /r/  /ɑ̃/
@@ -1834,6 +2184,7 @@ H;muet;hautbois;2;haut · bois;/o/  /b/  /wa/
 H;muet;hélice;2;hé · lice;/e/  /l/  /i/  /s/
 H;muet;hermine;2;her · mine;/ɛ/  /r/  /m/  /i/  /n/
 H;muet;héron;2;hé · ron;/e/  /r/  /ɔ̃/
+H;muet;héros;2;hé · ros;/e/  /r/  /o/
 H;muet;hublot;2;hu · blot;/y/  /b/  /l/  /o/
 H;muet;menhir;2;me · nhir;/m/  /e/  /n/  /i/  /r/
 H;muet;cacahuète;3;ca · ca · huète;/k/  /a/  /k/  /a/  /w/  /ɛ/  /t/
@@ -1844,6 +2195,7 @@ H;muet;horloger;3;hor · lo · ger;/ɔ/  /r/  /l/  /o/  /ʒ/  /e/
 H;muet;hydrophone;3;hy · dro · phone;/i/  /d/  /r/  /o/  /f/  /ɔ/  /n/
 H;muet;hygromètre;3;hy · gro · mètre;/i/  /g/  /r/  /o/  /m/  /ɛ/  /t/  /r/
 H;muet;hexagonal;4;hex · a · go · nal;/ɛ/  /gz/  /a/  /g/  /o/  /n/  /a/  /l/
+H;muet;hydratation;4;hy · dra · ta · tion;/i/  /d/  /r/  /a/  /t/  /a/  /s/  /j/  /ɔ̃/
 CH;/ʃ/;bouchon;2;bou · chon;/b/  /u/  /ʃ/  /ɔ̃/
 CH;/ʃ/;brochet;2;bro · chet;/b/  /r/  /o/  /ʃ/  /ɛ/
 CH;/ʃ/;bûchette;2;bû · chette;/b/  /y/  /ʃ/  /ɛ/  /t/
@@ -1853,14 +2205,20 @@ CH;/ʃ/;chameau;2;cha · meau;/ʃ/  /a/  /m/  /o/
 CH;/ʃ/;champion;2;cham · pion;/ʃ/  /ɑ̃/  /p/  /j/  /ɔ̃/
 CH;/ʃ/;chandail;2;chan · dail;/ʃ/  /ɑ̃/  /d/  /a/  /j/
 CH;/ʃ/;chandelle;2;chan · delle;/ʃ/  /ɑ̃/  /d/  /ɛ/  /l/
+CH;/ʃ/;chanson;2;chan · son;/ʃ/  /ɑ̃/  /s/  /ɔ̃/
 CH;/ʃ/;chantier;2;chan · tier;/ʃ/  /ɑ̃/  /t/  /j/  /e/
 CH;/ʃ/;chardon;2;char · don;/ʃ/  /a/  /r/  /d/  /ɔ̃/
+CH;/ʃ/;chariot;2;cha · riot;/ʃ/  /a/  /r/  /j/  /o/
 CH;/ʃ/;charnière;2;char · nière;/ʃ/  /a/  /r/  /n/  /j/  /ɛ/  /r/
 CH;/ʃ/;charrette;2;cha · rrette;/ʃ/  /a/  /r/  /ɛ/  /t/
+CH;/ʃ/;châtaigne;2;châ · taigne;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
+CH;/ʃ/;châtaignes;2;châ · taignes;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
 CH;/ʃ/;chaton;2;cha · ton;/ʃ/  /a/  /t/  /ɔ̃/
 CH;/ʃ/;chaudron;2;chau · dron;/ʃ/  /o/  /d/  /r/  /ɔ̃/
 CH;/ʃ/;chauffeur;2;chau · ffeur;/ʃ/  /o/  /f/  /œ/  /r/
 CH;/ʃ/;chaumière;2;chau · mière;/ʃ/  /o/  /m/  /j/  /ɛ/  /r/
+CH;/ʃ/;chemin;2;che · min;/ʃ/  /ə/  /m/  /ɛ̃/
+CH;/ʃ/;cheveu;2;che · veu;/ʃ/  /ə/  /v/  /ø/
 CH;/ʃ/;chevreuil;2;che · vreuil;/ʃ/  /ə/  /v/  /r/  /œ/  /j/
 CH;/ʃ/;chiffon;2;chi · ffon;/ʃ/  /i/  /f/  /ɔ̃/
 CH;/ʃ/;chignon;2;chi · gnon;/ʃ/  /i/  /ɲ/  /ɔ̃/
@@ -1869,14 +2227,17 @@ CH;/ʃ/;choucroute;2;chou · croute;/ʃ/  /u/  /k/  /r/  /u/  /t/
 CH;/ʃ/;déchets;2;dé · chets;/d/  /e/  /ʃ/  /ɛ/
 CH;/ʃ/;douchette;2;dou · chette;/d/  /u/  /ʃ/  /ɛ/  /t/
 CH;/ʃ/;fléchette;2;flé · chette;/f/  /l/  /e/  /ʃ/  /ɛ/  /t/
+CH;/ʃ/;machine;2;ma · chine;/m/  /a/  /ʃ/  /i/  /n/
 CH;/ʃ/;manchot;2;man · chot;/m/  /ɑ̃/  /ʃ/  /o/
 CH;/ʃ/;marchand;2;mar · chand;/m/  /a/  /r/  /ʃ/  /ɑ̃/
 CH;/ʃ/;nichoir;2;ni · choir;/n/  /i/  /ʃ/  /wa/  /r/
 CH;/ʃ/;pêcher;2;pê · cher;/p/  /e/  /ʃ/  /e/
 CH;/ʃ/;pêcheur;2;pê · cheur;/p/  /ɛ/  /ʃ/  /œ/  /r/
 CH;/ʃ/;péniche;2;pé · niche;/p/  /e/  /n/  /i/  /ʃ/
+CH;/ʃ/;plancher;2;plan · cher;/p/  /l/  /ɑ̃/  /ʃ/  /e/
 CH;/ʃ/;planchette;2;plan · chette;/p/  /l/  /ɑ̃/  /ʃ/  /ɛ/  /t/
 CH;/ʃ/;séchoir;2;sé · choir;/s/  /e/  /ʃ/  /wa/  /r/
+CH;/ʃ/;avalanche;3;a · va · lanche;/a/  /v/  /a/  /l/  /ɑ̃/  /ʃ/
 CH;/ʃ/;bûcheron;3;bû · che · ron;/b/  /y/  /ʃ/  /ə/  /r/  /ɔ̃/
 CH;/ʃ/;capuchon;3;ca · pu · chon;/k/  /a/  /p/  /y/  /ʃ/  /ɔ̃/
 CH;/ʃ/;chapiteau;3;cha · pi · teau;/ʃ/  /a/  /p/  /i/  /t/  /o/
@@ -1900,6 +2261,8 @@ PH;/f/;hydrophone;3;hy · dro · phone;/i/  /d/  /r/  /o/  /f/  /ɔ/  /n/
 PH;/f/;phacochère;3;pha · co · chère;/f/  /a/  /k/  /o/  /ʃ/  /ɛ/  /r/
 PH;/f/;pharaon;3;pha · ra · on;/f/  /a/  /r/  /a/  /ɔ̃/
 PH;/f/;phonographe;3;pho · no · graphe;/f/  /o/  /n/  /o/  /g/  /r/  /a/  /f/
+PH;/f/;physicien;3;phy · si · cien;/f/  /i/  /z/  /i/  /s/  /j/  /ɛ̃/
+PH;/f/;symphonie;3;sym · pho · nie;/s/  /ɛ̃/  /f/  /o/  /n/  /i/
 PH;/f/;éléphanteau;4;é · lé · phan · teau;/e/  /l/  /e/  /f/  /ɑ̃/  /t/  /o/
 PH;/f/;photocopie;4;pho · to · co · pie;/f/  /o/  /t/  /o/  /k/  /o/  /p/  /i/
 OU;/u/;bisou;2;bi · sou;/b/  /i/  /z/  /u/
@@ -1916,20 +2279,29 @@ OU;/u/;chouchou;2;chou · chou;/ʃ/  /u/  /ʃ/  /u/
 OU;/u/;choucroute;2;chou · croute;/ʃ/  /u/  /k/  /r/  /u/  /t/
 OU;/u/;douchette;2;dou · chette;/d/  /u/  /ʃ/  /ɛ/  /t/
 OU;/u/;doudou;2;dou · dou;/d/  /u/  /d/  /u/
+OU;/u/;égout;2;é · gout;/e/  /g/  /u/
 OU;/u/;fourgon;2;four · gon;/f/  /u/  /r/  /g/  /ɔ̃/
 OU;/u/;fourneau;2;four · neau;/f/  /u/  /r/  /n/  /o/
 OU;/u/;fourreau;2;fou · rreau;/f/  /u/  /r/  /o/
+OU;/u/;glouton;2;glou · ton;/g/  /l/  /u/  /t/  /ɔ̃/
 OU;/u/;gourmand;2;gour · mand;/g/  /u/  /r/  /m/  /ɑ̃/
 OU;/u/;gouttière;2;gou · ttière;/g/  /u/  /t/  /j/  /ɛ/  /r/
+OU;/u/;joujou;2;jou · jou;/ʒ/  /u/  /ʒ/  /u/
 OU;/u/;journal;2;jour · nal;/ʒ/  /u/  /r/  /n/  /a/  /l/
 OU;/u/;langouste;2;lan · gouste;/l/  /ɑ̃/  /g/  /u/  /s/  /t/
 OU;/u/;nougat;2;nou · gat;/n/  /u/  /g/  /a/
 OU;/u/;nounours;2;nou · nours;/n/  /u/  /n/  /u/  /r/  /s/
 OU;/u/;ourson;2;our · son;/u/  /r/  /s/  /ɔ̃/
+OU;/u/;outarde;2;ou · tarde;/u/  /t/  /a/  /r/  /d/
 OU;/u/;outil;2;ou · til;/u/  /t/  /i/
+OU;/u/;pelouse;2;pe · louse;/p/  /ə/  /l/  /u/  /z/
 OU;/u/;poulain;2;pou · lain;/p/  /u/  /l/  /ɛ̃/
 OU;/u/;poupon;2;pou · pon;/p/  /u/  /p/  /ɔ̃/
 OU;/u/;poussin;2;pou · ssin;/p/  /u/  /s/  /ɛ̃/
+OU;/u/;rouget;2;rou · get;/r/  /u/  /ʒ/  /ɛ/
+OU;/u/;roussette;2;rou · ssette;/r/  /u/  /s/  /ɛ/  /t/
+OU;/u/;soucoupe;2;sou · coupe;/s/  /u/  /k/  /u/  /p/
+OU;/u/;troupeau;2;trou · peau;/t/  /r/  /u/  /p/  /o/
 OU;/u/;trousseau;2;trou · sseau;/t/  /r/  /u/  /s/  /o/
 OU;/u/;vautour;2;vau · tour;/v/  /o/  /t/  /u/  /r/
 OU;/u/;ventouse;2;ven · touse;/v/  /ɑ̃/  /t/  /u/  /z/
@@ -1942,9 +2314,12 @@ OU;/u/;ciboulette;3;ci · bou · lette;/s/  /i/  /b/  /u/  /l/  /ɛ/  /t/
 OU;/u/;coussinet;3;cou · ssi · net;/k/  /u/  /s/  /i/  /n/  /ɛ/
 OU;/u/;genouillère;3;ge · nou · illère;/ʒ/  /ə/  /n/  /u/  /j/  /ɛ/  /r/
 OU;/u/;grenouillère;3;gre · nou · illère;/g/  /r/  /ø/  /n/  /u/  /j/  /ɛ/  /r/
+OU;/u/;moulinet;3;mou · li · net;/m/  /u/  /l/  /i/  /n/  /ɛ/
 OU;/u/;nougatine;3;nou · ga · tine;/n/  /u/  /g/  /a/  /t/  /i/  /n/
+OU;/u/;nourriture;3;nou · rri · ture;/n/  /u/  /r/  /i/  /t/  /y/  /r/
 OU;/u/;souriceau;3;sou · ri · ceau;/s/  /u/  /r/  /i/  /s/  /o/
 OU;/u/;souterrain;3;sou · te · rrain;/s/  /u/  /t/  /ɛ/  /r/  /ɛ̃/
+OU;/u/;souvenirs;3;sou · ve · nirs;/s/  /u/  /v/  /ə/  /n/  /i/  /r/
 OU;/u/;tourbillon;3;tour · bi · llon;/t/  /u/  /r/  /b/  /i/  /j/  /ɔ̃/
 OU;/u/;tourniquet;3;tour · ni · quet;/t/  /u/  /r/  /n/  /i/  /k/  /ɛ/
 OU;/u/;épouvantail;4;é · pou · van · tail;/e/  /p/  /u/  /v/  /ɑ̃/  /t/  /a/  /j/
@@ -1954,10 +2329,13 @@ OI;/wa/;comptoir;2;comp · toir;/k/  /ɔ̃/  /t/  /wa/  /r/
 OI;/wa/;étoile;2;é · toile;/e/  /t/  /wa/  /l/
 OI;/wa/;étoiles;2;é · toiles;/e/  /t/  /wa/  /l/
 OI;/wa/;hautbois;2;haut · bois;/o/  /b/  /wa/
+OI;/wa/;moisson;2;moi · sson;/m/  /wa/  /s/  /ɔ̃/
 OI;/wa/;nichoir;2;ni · choir;/n/  /i/  /ʃ/  /wa/  /r/
 OI;/wa/;peignoir;2;pei · gnoir;/p/  /ɛ/  /ɲ/  /wa/  /r/
 OI;/wa/;plongeoir;2;plon · geoir;/p/  /l/  /ɔ̃/  /ʒ/  /wa/  /r/
+OI;/wa/;poignée;2;poi · gnée;/p/  /wa/  /ɲ/  /e/
 OI;/wa/;séchoir;2;sé · choir;/s/  /e/  /ʃ/  /wa/  /r/
+OI;/wa/;soigner;2;soi · gner;/s/  /wa/  /ɲ/  /e/
 OI;/wa/;tiroir;2;ti · roir;/t/  /i/  /r/  /wa/  /r/
 OI;/wa/;accoudoir;3;a · ccou · doir;/a/  /k/  /u/  /d/  /wa/  /r/
 OI;/wa/;balançoire;3;ba · lan · çoire;/b/  /a/  /l/  /ɑ̃/  /s/  /wa/  /r/
@@ -1967,6 +2345,7 @@ OI;/wa/;framboisier;3;fram · boi · sier;/f/  /r/  /ɑ̃/  /b/  /wa/  /z/  /j/ 
 OI;/wa/;oisillon;3;oi · si · llon;/wa/  /z/  /i/  /j/  /ɔ̃/
 OI;/wa/;tamanoir;3;ta · ma · noir;/t/  /a/  /m/  /a/  /n/  /wa/  /r/
 OI;/wa/;voiturette;3;voi · tu · rette;/v/  /wa/  /t/  /y/  /r/  /ɛ/  /t/
+AN;/ɑ̃/;agente;2;a · gente;/a/  /ʒ/  /ɑ̃/  /t/
 AN;/ɑ̃/;aimant;2;ai · mant;/ɛ/  /m/  /ɑ̃/
 AN;/ɑ̃/;amande;2;a · mande;/a/  /m/  /ɑ̃/  /d/
 AN;/ɑ̃/;amphore;2;am · phore;/ɑ̃/  /f/  /ɔ/  /r/
@@ -1976,15 +2355,23 @@ AN;/ɑ̃/;banquise;2;ban · quise;/b/  /ɑ̃/  /k/  /i/  /z/
 AN;/ɑ̃/;champion;2;cham · pion;/ʃ/  /ɑ̃/  /p/  /j/  /ɔ̃/
 AN;/ɑ̃/;chandail;2;chan · dail;/ʃ/  /ɑ̃/  /d/  /a/  /j/
 AN;/ɑ̃/;chandelle;2;chan · delle;/ʃ/  /ɑ̃/  /d/  /ɛ/  /l/
+AN;/ɑ̃/;chanson;2;chan · son;/ʃ/  /ɑ̃/  /s/  /ɔ̃/
 AN;/ɑ̃/;chantier;2;chan · tier;/ʃ/  /ɑ̃/  /t/  /j/  /e/
+AN;/ɑ̃/;ciment;2;ci · ment;/s/  /i/  /m/  /ɑ̃/
 AN;/ɑ̃/;dentelle;2;den · telle;/d/  /ɑ̃/  /t/  /ɛ/  /l/
 AN;/ɑ̃/;dentier;2;den · tier;/d/  /ɑ̃/  /t/  /j/  /e/
 AN;/ɑ̃/;divan;2;di · van;/d/  /i/  /v/  /ɑ̃/
 AN;/ɑ̃/;embrun;2;em · brun;/ɑ̃/  /b/  /r/  /œ̃/
 AN;/ɑ̃/;exemple;2;ex · emple;/ɛ/  /gz/  /ɑ̃/  /p/  /l/
+AN;/ɑ̃/;fanfare;2;fan · fare;/f/  /ɑ̃/  /f/  /a/  /r/
 AN;/ɑ̃/;fantôme;2;fan · tôme;/f/  /ɑ̃/  /t/  /o/  /m/
+AN;/ɑ̃/;flamant;2;fla · mant;/f/  /l/  /a/  /m/  /ɑ̃/
+AN;/ɑ̃/;flamants;2;fla · mants;/f/  /l/  /a/  /m/  /ɑ̃/
+AN;/ɑ̃/;gagnant;2;ga · gnant;/g/  /a/  /ɲ/  /ɑ̃/
 AN;/ɑ̃/;gagnante;2;ga · gnante;/g/  /a/  /ɲ/  /ɑ̃/  /t/
+AN;/ɑ̃/;gagnants;2;ga · gnants;/g/  /a/  /ɲ/  /ɑ̃/
 AN;/ɑ̃/;gantier;2;gan · tier;/g/  /ɑ̃/  /t/  /j/  /e/
+AN;/ɑ̃/;géant;2;gé · ant;/ʒ/  /e/  /ɑ̃/
 AN;/ɑ̃/;gendarme;2;gen · darme;/ʒ/  /ɑ̃/  /d/  /a/  /r/  /m/
 AN;/ɑ̃/;gourmand;2;gour · mand;/g/  /u/  /r/  /m/  /ɑ̃/
 AN;/ɑ̃/;guirlande;2;guir · lande;/g/  /i/  /r/  /l/  /ɑ̃/  /d/
@@ -2001,6 +2388,7 @@ AN;/ɑ̃/;marchand;2;mar · chand;/m/  /a/  /r/  /ʃ/  /ɑ̃/
 AN;/ɑ̃/;milan;2;mi · lan;/m/  /i/  /l/  /ɑ̃/
 AN;/ɑ̃/;panthère;2;pan · thère;/p/  /ɑ̃/  /t/  /ɛ/  /r/
 AN;/ɑ̃/;pantin;2;pan · tin;/p/  /ɑ̃/  /t/  /ɛ̃/
+AN;/ɑ̃/;plancher;2;plan · cher;/p/  /l/  /ɑ̃/  /ʃ/  /e/
 AN;/ɑ̃/;planchette;2;plan · chette;/p/  /l/  /ɑ̃/  /ʃ/  /ɛ/  /t/
 AN;/ɑ̃/;planteur;2;plan · teur;/p/  /l/  /ɑ̃/  /t/  /œ/  /r/
 AN;/ɑ̃/;roman;2;ro · man;/r/  /o/  /m/  /ɑ̃/
@@ -2009,7 +2397,9 @@ AN;/ɑ̃/;safran;2;sa · fran;/s/  /a/  /f/  /r/  /ɑ̃/
 AN;/ɑ̃/;trident;2;tri · dent;/t/  /r/  /i/  /d/  /ɑ̃/
 AN;/ɑ̃/;ventouse;2;ven · touse;/v/  /ɑ̃/  /t/  /u/  /z/
 AN;/ɑ̃/;antilope;3;an · ti · lope;/ɑ̃/  /t/  /i/  /l/  /ɔ/  /p/
+AN;/ɑ̃/;avalanche;3;a · va · lanche;/a/  /v/  /a/  /l/  /ɑ̃/  /ʃ/
 AN;/ɑ̃/;balançoire;3;ba · lan · çoire;/b/  /a/  /l/  /ɑ̃/  /s/  /wa/  /r/
+AN;/ɑ̃/;bâtiment;3;bâ · ti · ment;/b/  /a/  /t/  /i/  /m/  /ɑ̃/
 AN;/ɑ̃/;cendrier;3;cen · dri · er;/s/  /ɑ̃/  /d/  /r/  /ij/  /e/
 AN;/ɑ̃/;chimpanzé;3;chim · pan · zé;/ʃ/  /ɛ̃/  /p/  /ɑ̃/  /z/  /e/
 AN;/ɑ̃/;clignotant;3;cli · gno · tant;/k/  /l/  /i/  /ɲ/  /o/  /t/  /ɑ̃/
@@ -2025,16 +2415,22 @@ AN;/ɑ̃/;toboggan;3;to · bo · ggan;/t/  /o/  /b/  /o/  /g/  /ɑ̃/
 AN;/ɑ̃/;centrifugeuse;4;cen · tri · fu · geuse;/s/  /ɑ̃/  /t/  /r/  /i/  /f/  /y/  /ʒ/  /ø/  /z/
 AN;/ɑ̃/;éléphanteau;4;é · lé · phan · teau;/e/  /l/  /e/  /f/  /ɑ̃/  /t/  /o/
 AN;/ɑ̃/;épouvantail;4;é · pou · van · tail;/e/  /p/  /u/  /v/  /ɑ̃/  /t/  /a/  /j/
+IN;/ɛ̃/;bassin;2;ba · ssin;/b/  /a/  /s/  /ɛ̃/
 IN;/ɛ̃/;brindille;2;brin · dille;/b/  /r/  /ɛ̃/  /d/  /i/  /j/
 IN;/ɛ̃/;brindilles;2;brin · dilles;/b/  /r/  /ɛ̃/  /d/  /i/  /j/
 IN;/ɛ̃/;câlin;2;câ · lin;/k/  /a/  /l/  /ɛ̃/
 IN;/ɛ̃/;chagrin;2;cha · grin;/ʃ/  /a/  /g/  /r/  /ɛ̃/
+IN;/ɛ̃/;chemin;2;che · min;/ʃ/  /ə/  /m/  /ɛ̃/
+IN;/ɛ̃/;copain;2;co · pain;/k/  /o/  /p/  /ɛ̃/
 IN;/ɛ̃/;dindon;2;din · don;/d/  /ɛ̃/  /d/  /ɔ̃/
 IN;/ɛ̃/;épingle;2;é · pingle;/e/  /p/  /ɛ̃/  /g/  /l/
 IN;/ɛ̃/;fusain;2;fu · sain;/f/  /y/  /z/  /ɛ̃/
 IN;/ɛ̃/;gamin;2;ga · min;/g/  /a/  /m/  /ɛ̃/
+IN;/ɛ̃/;insecte;2;in · secte;/ɛ̃/  /s/  /ɛ/  /k/  /t/
+IN;/ɛ̃/;insectes;2;in · sectes;/ɛ̃/  /s/  /ɛ/  /k/  /t/
 IN;/ɛ̃/;jasmin;2;jas · min;/ʒ/  /a/  /s/  /m/  /ɛ̃/
 IN;/ɛ̃/;lutin;2;lu · tin;/l/  /y/  /t/  /ɛ̃/
+IN;/ɛ̃/;marin;2;ma · rin;/m/  /a/  /r/  /ɛ̃/
 IN;/ɛ̃/;marsouin;2;mar · souin;/m/  /a/  /r/  /s/  /w/  /ɛ̃/
 IN;/ɛ̃/;pantin;2;pan · tin;/p/  /ɑ̃/  /t/  /ɛ̃/
 IN;/ɛ̃/;pintade;2;pin · tade;/p/  /ɛ̃/  /t/  /a/  /d/
@@ -2060,13 +2456,16 @@ ON;/ɔ̃/;bouchon;2;bou · chon;/b/  /u/  /ʃ/  /ɔ̃/
 ON;/ɔ̃/;bourdon;2;bour · don;/b/  /u/  /r/  /d/  /ɔ̃/
 ON;/ɔ̃/;brouillon;2;brou · illon;/b/  /r/  /u/  /j/  /ɔ̃/
 ON;/ɔ̃/;buisson;2;bui · sson;/b/  /ɥ/  /i/  /s/  /ɔ̃/
+ON;/ɔ̃/;carton;2;car · ton;/k/  /a/  /r/  /t/  /ɔ̃/
 ON;/ɔ̃/;champion;2;cham · pion;/ʃ/  /ɑ̃/  /p/  /j/  /ɔ̃/
+ON;/ɔ̃/;chanson;2;chan · son;/ʃ/  /ɑ̃/  /s/  /ɔ̃/
 ON;/ɔ̃/;chardon;2;char · don;/ʃ/  /a/  /r/  /d/  /ɔ̃/
 ON;/ɔ̃/;chaton;2;cha · ton;/ʃ/  /a/  /t/  /ɔ̃/
 ON;/ɔ̃/;chaudron;2;chau · dron;/ʃ/  /o/  /d/  /r/  /ɔ̃/
 ON;/ɔ̃/;chiffon;2;chi · ffon;/ʃ/  /i/  /f/  /ɔ̃/
 ON;/ɔ̃/;chignon;2;chi · gnon;/ʃ/  /i/  /ɲ/  /ɔ̃/
 ON;/ɔ̃/;comptoir;2;comp · toir;/k/  /ɔ̃/  /t/  /wa/  /r/
+ON;/ɔ̃/;conduire;2;con · duire;/k/  /ɔ̃/  /d/  /ɥ/  /i/  /r/
 ON;/ɔ̃/;dindon;2;din · don;/d/  /ɛ̃/  /d/  /ɔ̃/
 ON;/ɔ̃/;donjon;2;don · jon;/d/  /ɔ̃/  /ʒ/  /ɔ̃/
 ON;/ɔ̃/;flacon;2;fla · con;/f/  /l/  /a/  /k/  /ɔ̃/
@@ -2074,9 +2473,11 @@ ON;/ɔ̃/;fondue;2;fon · due;/f/  /ɔ̃/  /d/  /y/
 ON;/ɔ̃/;fourgon;2;four · gon;/f/  /u/  /r/  /g/  /ɔ̃/
 ON;/ɔ̃/;frisson;2;fri · sson;/f/  /r/  /i/  /s/  /ɔ̃/
 ON;/ɔ̃/;glaçon;2;gla · çon;/g/  /l/  /a/  /s/  /ɔ̃/
+ON;/ɔ̃/;glouton;2;glou · ton;/g/  /l/  /u/  /t/  /ɔ̃/
 ON;/ɔ̃/;gondole;2;gon · dole;/g/  /ɔ̃/  /d/  /ɔ/  /l/
 ON;/ɔ̃/;grillon;2;gri · llon;/g/  /r/  /i/  /j/  /ɔ̃/
 ON;/ɔ̃/;guenon;2;gue · non;/g/  /ə/  /n/  /ɔ̃/
+ON;/ɔ̃/;guidon;2;gui · don;/g/  /i/  /d/  /ɔ̃/
 ON;/ɔ̃/;héron;2;hé · ron;/e/  /r/  /ɔ̃/
 ON;/ɔ̃/;jeton;2;je · ton;/ʒ/  /ə/  /t/  /ɔ̃/
 ON;/ɔ̃/;jongleur;2;jon · gleur;/ʒ/  /ɔ̃/  /g/  /l/  /œ/  /r/
@@ -2085,6 +2486,7 @@ ON;/ɔ̃/;jupon;2;ju · pon;/ʒ/  /y/  /p/  /ɔ̃/
 ON;/ɔ̃/;lionceau;2;lion · ceau;/l/  /j/  /ɔ̃/  /s/  /o/
 ON;/ɔ̃/;lombric;2;lom · bric;/l/  /ɔ̃/  /b/  /r/  /i/  /k/
 ON;/ɔ̃/;maçon;2;ma · çon;/m/  /a/  /s/  /ɔ̃/
+ON;/ɔ̃/;moisson;2;moi · sson;/m/  /wa/  /s/  /ɔ̃/
 ON;/ɔ̃/;ourson;2;our · son;/u/  /r/  /s/  /ɔ̃/
 ON;/ɔ̃/;pignon;2;pi · gnon;/p/  /i/  /ɲ/  /ɔ̃/
 ON;/ɔ̃/;plongeoir;2;plon · geoir;/p/  /l/  /ɔ̃/  /ʒ/  /wa/  /r/
@@ -2092,10 +2494,15 @@ ON;/ɔ̃/;plongeon;2;plon · geon;/p/  /l/  /ɔ̃/  /ʒ/  /ɔ̃/
 ON;/ɔ̃/;plongeur;2;plon · geur;/p/  /l/  /ɔ̃/  /ʒ/  /œ/  /r/
 ON;/ɔ̃/;pompon;2;pom · pon;/p/  /ɔ̃/  /p/  /ɔ̃/
 ON;/ɔ̃/;ponton;2;pon · ton;/p/  /ɔ̃/  /t/  /ɔ̃/
+ON;/ɔ̃/;portion;2;por · tion;/p/  /ɔ/  /r/  /s/  /j/  /ɔ̃/
 ON;/ɔ̃/;poupon;2;pou · pon;/p/  /u/  /p/  /ɔ̃/
+ON;/ɔ̃/;prison;2;pri · son;/p/  /r/  /i/  /z/  /ɔ̃/
 ON;/ɔ̃/;rebond;2;re · bond;/r/  /ə/  /b/  /ɔ̃/
+ON;/ɔ̃/;ronfler;2;ron · fler;/r/  /ɔ̃/  /f/  /l/  /e/
+ON;/ɔ̃/;sillon;2;si · llon;/s/  /i/  /j/  /ɔ̃/
 ON;/ɔ̃/;triton;2;tri · ton;/t/  /r/  /i/  /t/  /ɔ̃/
 ON;/ɔ̃/;trognon;2;tro · gnon;/t/  /r/  /o/  /ɲ/  /ɔ̃/
+ON;/ɔ̃/;vison;2;vi · son;/v/  /i/  /z/  /ɔ̃/
 ON;/ɔ̃/;aviron;3;a · vi · ron;/a/  /v/  /i/  /r/  /ɔ̃/
 ON;/ɔ̃/;bûcheron;3;bû · che · ron;/b/  /y/  /ʃ/  /ə/  /r/  /ɔ̃/
 ON;/ɔ̃/;caneton;3;ca · ne · ton;/k/  /a/  /n/  /ə/  /t/  /ɔ̃/
@@ -2120,10 +2527,14 @@ ON;/ɔ̃/;tourbillon;3;tour · bi · llon;/t/  /u/  /r/  /b/  /i/  /j/  /ɔ̃/
 ON;/ɔ̃/;tronçonneuse;3;tron · ço · nneuse;/t/  /r/  /ɔ̃/  /s/  /o/  /n/  /ø/  /z/
 ON;/ɔ̃/;vigneron;3;vi · gne · ron;/v/  /i/  /ɲ/  /ə/  /r/  /ɔ̃/
 ON;/ɔ̃/;colimaçon;4;co · li · ma · çon;/k/  /o/  /l/  /i/  /m/  /a/  /s/  /ɔ̃/
+ON;/ɔ̃/;exaltation;4;ex · al · ta · tion;/ɛ/  /gz/  /a/  /l/  /t/  /a/  /s/  /j/  /ɔ̃/
+ON;/ɔ̃/;exécution;4;ex · é · cu · tion;/ɛ/  /gz/  /e/  /k/  /y/  /s/  /j/  /ɔ̃/
 ON;/ɔ̃/;expédition;4;ex · pé · di · tion;/ɛ/  /ks/  /p/  /e/  /d/  /i/  /s/  /j/  /ɔ̃/
+ON;/ɔ̃/;hydratation;4;hy · dra · ta · tion;/i/  /d/  /r/  /a/  /t/  /a/  /s/  /j/  /ɔ̃/
 ON;/ɔ̃/;invitation;4;in · vi · ta · tion;/ɛ̃/  /v/  /i/  /t/  /a/  /s/  /j/  /ɔ̃/
 AU;/o/;anneau;2;a · nneau;/a/  /n/  /o/
 AU;/o/;barreau;2;ba · rreau;/b/  /a/  /r/  /o/
+AU;/o/;cadeaux;2;ca · deaux;/k/  /a/  /d/  /o/
 AU;/o/;chameau;2;cha · meau;/ʃ/  /a/  /m/  /o/
 AU;/o/;chaudron;2;chau · dron;/ʃ/  /o/  /d/  /r/  /ɔ̃/
 AU;/o/;chauffeur;2;chau · ffeur;/ʃ/  /o/  /f/  /œ/  /r/
@@ -2131,22 +2542,30 @@ AU;/o/;chaumière;2;chau · mière;/ʃ/  /o/  /m/  /j/  /ɛ/  /r/
 AU;/o/;copeau;2;co · peau;/k/  /o/  /p/  /o/
 AU;/o/;fourneau;2;four · neau;/f/  /u/  /r/  /n/  /o/
 AU;/o/;fourreau;2;fou · rreau;/f/  /u/  /r/  /o/
+AU;/o/;gâteaux;2;gâ · teaux;/g/  /a/  /t/  /o/
 AU;/o/;guimauve;2;gui · mauve;/g/  /i/  /m/  /o/  /v/
+AU;/o/;hameau;2;ha · meau;/a/  /m/  /o/
 AU;/o/;hauban;2;hau · ban;/o/  /b/  /ɑ̃/
 AU;/o/;hautbois;2;haut · bois;/o/  /b/  /wa/
+AU;/o/;jumeau;2;ju · meau;/ʒ/  /y/  /m/  /o/
 AU;/o/;landau;2;lan · dau;/l/  /ɑ̃/  /d/  /o/
 AU;/o/;laurier;2;lau · rier;/l/  /o/  /r/  /j/  /e/
 AU;/o/;lionceau;2;lion · ceau;/l/  /j/  /ɔ̃/  /s/  /o/
+AU;/o/;morceaux;2;mor · ceaux;/m/  /ɔ/  /r/  /s/  /o/
 AU;/o/;museau;2;mu · seau;/m/  /y/  /z/  /o/
+AU;/o/;naseau;2;na · seau;/n/  /a/  /z/  /o/
 AU;/o/;nautile;2;nau · tile;/n/  /o/  /t/  /i/  /l/
 AU;/o/;niveau;2;ni · veau;/n/  /i/  /v/  /o/
 AU;/o/;poteau;2;po · teau;/p/  /o/  /t/  /o/
 AU;/o/;radeau;2;ra · deau;/r/  /a/  /d/  /o/
 AU;/o/;rameau;2;ra · meau;/r/  /a/  /m/  /o/
 AU;/o/;roseau;2;ro · seau;/r/  /o/  /z/  /o/
+AU;/o/;sauter;2;sau · ter;/s/  /o/  /t/  /e/
 AU;/o/;taureau;2;tau · reau;/t/  /o/  /r/  /o/
 AU;/o/;tonneau;2;to · nneau;/t/  /o/  /n/  /o/
+AU;/o/;troupeau;2;trou · peau;/t/  /r/  /u/  /p/  /o/
 AU;/o/;trousseau;2;trou · sseau;/t/  /r/  /u/  /s/  /o/
+AU;/o/;vaisseau;2;vai · sseau;/v/  /ɛ/  /s/  /o/
 AU;/o/;vautour;2;vau · tour;/v/  /o/  /t/  /u/  /r/
 AU;/o/;chapiteau;3;cha · pi · teau;/ʃ/  /a/  /p/  /i/  /t/  /o/
 AU;/o/;dindonneau;3;din · do · nneau;/d/  /ɛ̃/  /d/  /o/  /n/  /o/
@@ -2157,11 +2576,18 @@ AU;/o/;renardeau;3;re · nar · deau;/r/  /ə/  /n/  /a/  /r/  /d/  /o/
 AU;/o/;souriceau;3;sou · ri · ceau;/s/  /u/  /r/  /i/  /s/  /o/
 AU;/o/;éléphanteau;4;é · lé · phan · teau;/e/  /l/  /e/  /f/  /ɑ̃/  /t/  /o/
 GN;/ɲ/;baignade;2;bai · gnade;/b/  /ɛ/  /ɲ/  /a/  /d/
+GN;/ɲ/;châtaigne;2;châ · taigne;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
+GN;/ɲ/;châtaignes;2;châ · taignes;/ʃ/  /a/  /t/  /ɛ/  /ɲ/
 GN;/ɲ/;chignon;2;chi · gnon;/ʃ/  /i/  /ɲ/  /ɔ̃/
+GN;/ɲ/;gagnant;2;ga · gnant;/g/  /a/  /ɲ/  /ɑ̃/
 GN;/ɲ/;gagnante;2;ga · gnante;/g/  /a/  /ɲ/  /ɑ̃/  /t/
+GN;/ɲ/;gagnants;2;ga · gnants;/g/  /a/  /ɲ/  /ɑ̃/
 GN;/ɲ/;guignol;2;gui · gnol;/g/  /i/  /ɲ/  /ɔ/  /l/
 GN;/ɲ/;peignoir;2;pei · gnoir;/p/  /ɛ/  /ɲ/  /wa/  /r/
 GN;/ɲ/;pignon;2;pi · gnon;/p/  /i/  /ɲ/  /ɔ̃/
+GN;/ɲ/;poignée;2;poi · gnée;/p/  /wa/  /ɲ/  /e/
+GN;/ɲ/;signer;2;si · gner;/s/  /i/  /ɲ/  /e/
+GN;/ɲ/;soigner;2;soi · gner;/s/  /wa/  /ɲ/  /e/
 GN;/ɲ/;trognon;2;tro · gnon;/t/  /r/  /o/  /ɲ/  /ɔ̃/
 GN;/ɲ/;clignotant;3;cli · gno · tant;/k/  /l/  /i/  /ɲ/  /o/  /t/  /ɑ̃/
 GN;/ɲ/;éteignoir;3;é · tei · gnoir;/e/  /t/  /ɛ/  /ɲ/  /wa/  /r/
@@ -2180,12 +2606,15 @@ ILL;/j/;chevreuil;2;che · vreuil;/ʃ/  /ə/  /v/  /r/  /œ/  /j/
 ILL;/j/;coquille;2;co · quille;/k/  /o/  /k/  /i/  /j/
 ILL;/j/;corbeille;2;cor · beille;/k/  /ɔ/  /r/  /b/  /ɛ/  /j/
 ILL;/j/;écaille;2;é · caille;/e/  /k/  /a/  /j/
+ILL;/j/;grillage;2;gri · llage;/g/  /r/  /i/  /j/  /a/  /ʒ/
 ILL;/j/;grillon;2;gri · llon;/g/  /r/  /i/  /j/  /ɔ̃/
 ILL;/j/;pastille;2;pas · tille;/p/  /a/  /s/  /t/  /i/  /j/
 ILL;/j/;portail;2;por · tail;/p/  /ɔ/  /r/  /t/  /a/  /j/
 ILL;/j/;recueil;2;re · cueil;/r/  /ə/  /k/  /œ/  /j/
+ILL;/j/;sillon;2;si · llon;/s/  /i/  /j/  /ɔ̃/
 ILL;/j/;vitrail;2;vi · trail;/v/  /i/  /t/  /r/  /a/  /j/
 ILL;/j/;volaille;2;vo · laille;/v/  /o/  /l/  /a/  /j/
+ILL;/j/;appareil;3;a · ppa · reil;/a/  /p/  /a/  /r/  /ɛ/  /j/
 ILL;/j/;carillon;3;ca · ri · llon;/k/  /a/  /r/  /i/  /j/  /ɔ̃/
 ILL;/j/;éventail;3;é · ven · tail;/e/  /v/  /ɑ̃/  /t/  /a/  /j/
 ILL;/j/;genouillère;3;ge · nou · illère;/ʒ/  /ə/  /n/  /u/  /j/  /ɛ/  /r/

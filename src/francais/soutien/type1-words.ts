@@ -3,7 +3,7 @@ import { resolveGameImageSrc } from '@/jeux/image-resolve'
 import { shuffle, type Rng } from '@/math/rng'
 import type { SoutienVowelBank } from './banks'
 import { soutienAudioFor } from './audio'
-import { readingImageFor, soutienImageFor } from './images'
+import { soutienImageFor } from './images'
 import { lessonWordsByLetter } from './phoneme'
 import { SOUND_MEMO_EXAMPLES } from './sound-memo-examples'
 import { syllabifyFr } from './syllabify-fr'
@@ -16,7 +16,7 @@ export function isSoutienType1Word(raw: string): boolean {
   if (!raw.trim()) return false
   if (isCompoundVocabLabel(raw)) return false
   // Index fichier (public/lib/images/vocabulaire) — ignore les chemins cassés du registre Voc.
-  return Boolean(readingImageFor(raw))
+  return Boolean(resolveGameImageSrc(raw))
 }
 
 const ILLUSTRATED_WORDS_BY_BANK = new WeakMap<SoutienVowelBank, readonly string[]>()
@@ -70,22 +70,22 @@ export function type1EntriesWithImages(
 /** Mots concrets du quotidien pour les premières fiches. Les leçons rares
  * disposent aussi de tout le vocabulaire illustré, dans le même ordre de longueur. */
 const everyday = new Set(`
-  abeille abricot aimant album ami animal anneau armoire assiette autobus avion baignoire balai
+  abeille abricot aimant album ami amie animal appareil anneau armoire assiette autobus avion baignoire balai
   balance baleine ballon banane baskets bateau bébé beignet biberon bicyclette bijou biscuit
-  blouson bobine bonbon bonjour bonnet bouchon bouquet bouteille brosse bureau cabine cadeau café cahier câlin
-  camion canapé canard caneton carotte cartable casier casquette ceinture cerise chaise chambre
-  chameau chapeau chargeur chaton chauffeur chaussettes chaussons chaussures chemise chenille
-  cheval cheveux chiffon chocolat cinéma ciseaux citron clavier cochon coiffeur coiffeuse collier couleur
-  courgette cousin cousine couteau crayon cuillère cuisine cycliste danseuse dauphin déchets dessin domino
-  douche dragon drapeau écharpe échelle école écureuil éléphant épaule équipe étoile facteur famille
-  farine fenêtre fermier fourchette fourmi fromage garage garçon gâteau genou girafe glaçon gomme
-  grenouille guitare hamster haricot hibou hiver horloge hôtel image infirmière jambe jardin jeton
-  jouet journal jupe kayak képi kiwi lama lapin lézard livre lunettes maillot main maison manteau
+  blouson bobine bonbon bonjour bonnet bouchon bouquet bouteille brosse bureau cabine cadeau cadeaux café cahier câlin
+  camion canapé canard caneton carnet carotte cartable carton casier casquette ceinture cerise chaise chambre
+  chameau chanson chapeau chargeur chariot chaton chauffeur chaussettes chaussons chaussures chemin chemise chenille
+  cheval cheveux chiffon chocolat cinéma ciseaux citron clavier cochon coiffeur coiffeuse collier conduire copain couleur
+  courgette cousin cousine couteau crayon cuillère cuisine cycliste danseuse dauphin déchets dessin dîner domino
+  douche dragon drapeau écharpe échelle école écureuil éléphant épaule équipe étiquette étoile facteur famille
+  farine fenêtre fermier ficelle fourchette fourmi fromage garage garçon gâteau gâteaux genou girafe glaçon gobelet gomme
+  grenouille guidon guitare hamster haricot hibou hiver horloge hôtel image infirmière insecte jambe jardin jeton
+  jouet journal jupe kayak képi kiwi lama lapin lézard livre lumière lunettes machine maillot main maison manteau
   matelas matin melon métro miroir monnaie montagne moto moulin mouton musique nez nounours oignon oiseau
   orange oreille oreiller outil panier pantalon papier papillon parapluie parent patates peinture pélican petit
-  photo piscine pizza placard poisson pomme portail portrait poulain poulet poupée poussette pyjama radio
-  raisin renard repas réveil rideau robot roman ruban salade savon secours serpent soleil stylo tableau
-  tapis taxi téléphone ticket tiroir tomate tortue train tricycle trousse trousseau tunnel vélo village
+  photo piscine pizza placard pleurer poignée poisson pomme portail portrait poulain poulet poupée poussette purée pyjama radio
+  raisin renard repas réveil rideau robot roman ruban salade sauter savon secours serpent soigner soleil stylo tableau
+  tapis taxi téléphone ticket tiroir tissu tomate tortue train tricycle trousse trousseau tunnel vélo village
   voiture zéro
 `.trim().split(/\s+/u))
 
@@ -100,7 +100,7 @@ export function introductoryWords(bank: SoutienVowelBank, rng: Rng, count: numbe
   const priority = new Map(pool.map(word => [word, score(word)]))
   pool.sort((a, b) => priority.get(b)! - priority.get(a)!)
   for (const word of pool) {
-    const image = readingImageFor(word)!
+    const image = resolveGameImageSrc(word)!
     if (images.has(image)) continue
     images.add(image)
     const length = syllabifyFr(word).length
