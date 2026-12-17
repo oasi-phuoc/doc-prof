@@ -8,13 +8,16 @@ La version 153 reprend la présentation du module 101 pour les 91 cours CFC, les
 
 Dans le module 101, le schéma et les six photos du tableau **Avant / Maintenant** restent sur la même page. Les pages suivantes montrent des trajets, des dates et des gestes du métier. Dans les autres modules, les schémas montrent notamment l’ordre des opérations, les quantités à comparer et le choix des lots.
 
-Le cours complet et le résumé gardent leur contenu. Les fiches de théorie enregistrées avec une version antérieure gardent leur présentation. Créez une nouvelle fiche pour utiliser la version 153.
+Dans **Version de la théorie**, choisissez **Normal** ou **FALC**. Les anciennes fiches en version résumée s’ouvrent en version normale. Si un complément existe, choisissez-le dans **Complément du cours**. Pour utiliser la présentation illustrée, créez une nouvelle fiche en FALC.
 
 - [Les sept pages du module 101](../../../../src/logistique/banks/falc/histoire-v153.json)
 - [Les exemples, les points de vigilance et les schémas par notion](../../../../src/logistique/banks/falc/pratique-v153.json)
 
-La version 151 reformule en langage courant et en FALC 166 questions de vérification des modules 307, 308, 406 et 801. Chaque question garde son identifiant et renvoie à un titre précis du cours. Cherchez un mot du titre dans la banque pour retrouver les questions liées. Ces modifications ne valent pas validation pédagogique de la banque entière. Sur les 10 574 entrées d’exercice, 10 408 restent à relire individuellement.
+La version 154 reprend les **148 questions de vérification** des modules 100 et 101 pour les deux diplômes. Dans **Vérification des connaissances**, choisissez le texte en français courant ou en FALC. Le module 100 propose 52 questions sur le travail au dépôt et la façon de réviser. Le module 101 en propose 96 sur l’histoire, les transports et le suivi des marchandises. Les exercices sur les maquettes et les durées utilisent des données fictives. Les questions notées gardent leur barème. Les fiches enregistrées avec une ancienne version gardent leurs consignes.
 
+Pour retrouver les questions liées à une notion, cherchez un mot du titre du cours dans la banque. Avec les 166 questions des modules 307, 308, 406 et 801 revues en version 151, **314 entrées sur 10 574** ont été retravaillées individuellement. Il en reste 10 260 à relire. La validation par des professionnels et les essais en classe restent à faire.
+
+- [Questions et corrigés des modules 100 et 101](../../../../src/logistique/banks/verifications-bases-v154.json)
 - [Objectifs, mots et mises en pratique par module](../../../../src/logistique/banks/theorie-pratique-v152.json)
 - [Situations de vérification, réponses et titres du cours](../../../../src/logistique/banks/verifications-pilotes-v151.json)
 
@@ -26,7 +29,7 @@ Choisissez **Entretien professionnel** pour obtenir le déroulement, la liste de
 
 ## Dans le générateur
 
-Dans **Logistique AFP** ou **Logistique CFC**, choisissez un thème, puis un **Module**. Ouvrez **Type d’exercice → Atelier pratique**. Le cours complet, ses résumés et ses exercices restent disponibles. Les ateliers ne sont pas notés et ne font pas partie de Logistique Évaluation ou de la procédure de qualification.
+Dans **Logistique AFP** ou **Logistique CFC**, choisissez un thème, puis un **Module**. Ouvrez **Type d’exercice → Atelier pratique**. Le cours normal, la théorie en FALC et les exercices restent disponibles. Les ateliers ne sont pas notés et ne font pas partie de Logistique Évaluation ou de la procédure de qualification.
 
 | Support | Travail demandé |
 |---|---|

@@ -1541,7 +1541,10 @@ test('les associations textuelles mélangent les définitions sans perdre les pa
 })
 
 test('frises et décisions utilisent les sections du cours et respectent les diplômes', () => {
-  const units = currentLogistiquePublication.units.filter(({ revision }) => revision === 'complementaires-v015')
+  // Les deux frises du module 101 ont une nouvelle formulation en v154. Leurs identifiants restent stables.
+  const original = logistiquePublications.find(p => p.revision === 'logistique-complementaires-v015')
+  const ids = new Set(original.units.filter(u => u.revision === 'complementaires-v015').map(u => u.id))
+  const units = currentLogistiquePublication.units.filter(u => ids.has(u.id))
   assert.equal(units.length, 8)
   for (const unit of units) {
     const theory = currentLogistiquePublication.units.find(({ module, kind }) => module === unit.module && kind === 'theorie')
@@ -3894,4 +3897,46 @@ test('les quatre situations PQ conservent les actions, les références et les q
     }
   }
   assert.equal(subjects.size, 17)
+})
+
+test('les 148 vérifications des modules 100 et 101 gardent leurs formats, leurs points et leur lien au cours', () => {
+  const before = logistiquePublications.find(p => p.revision === 'logistique-falc-illustre-v153')
+  const after = logistiquePublications.find(p => p.revision === 'logistique-verifications-bases-v154')
+  assert.deepEqual(after.units.map(u => u.id), before.units.map(u => u.id))
+  const revised = after.units.filter((u, i) => u !== before.units[i])
+  assert.equal(revised.length, 148)
+  for (const mode of ['normal', 'falc']) {
+    assert.equal(new Set(revised.map(u => u.wording[mode])).size, revised.length)
+  }
+  for (const [code, count] of [['100', 52], ['101', 96]]) {
+    const headings = new Set(after.units.find(u => u.kind === 'theorie' && u.module === code).blocks
+      .filter(b => b.kind === 'heading').map(b => b.text))
+    const units = revised.filter(u => u.module === code)
+    assert.equal(units.length, count)
+    for (const unit of units) {
+      const old = before.units.find(u => u.id === unit.id)
+      assert.equal(unit.kind, 'verification')
+      assert(headings.has(unit.theorySection), unit.id)
+      assert.deepEqual(unit, { ...old, revision: after.revision, wording: unit.wording, prompt: unit.wording.normal,
+        theorySection: unit.theorySection, answer: old.assessment || old.gaps || old.table ? old.answer : unit.answer })
+      assert.notEqual(unit.wording.normal, unit.wording.falc)
+      for (const wording of Object.values(unit.wording)) {
+        assert.equal(wording.split('___').length - 1, unit.gaps?.answers.length ?? 0, unit.id)
+        assert(!/(?<!\p{L})(tu|toi|tes|ton|ta)(?!\p{L})/iu.test(wording), unit.id)
+      }
+    }
+    for (const diploma of ['afp', 'cfc']) {
+      const type = catalog.logistiqueType('log-' + diploma + '-' + code + '-verification')
+      for (const mode of ['normal', 'falc']) {
+        const bank = logistiqueQuestionItems(type, [code], after.revision, 'tous', mode)
+        assert.equal(bank.length, count, type.id)
+        for (const unit of units) {
+          const item = bank.find(q => q.logistiqueSource.id === unit.id)
+          assert.equal(item?.prompt, unit.wording[mode], unit.id)
+          assert.equal(item.logistiqueSource.theorySection, unit.theorySection)
+          if (unit.assessment) assert.equal(item.points, unit.assessment.points)
+        }
+      }
+    }
+  }
 })

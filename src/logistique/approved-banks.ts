@@ -1,4 +1,5 @@
 import { guidedLogistiqueTheory } from './banks/theorie-pratique-v152'
+import foundationQuestions from './banks/verifications-bases-v154.json'
 import pilotQuestions from './banks/verifications-pilotes-v151.json'
 import { module100 } from './banks/module-100-v001.generated.ts'
 import { module101 } from './banks/module-101-v001.generated.ts'
@@ -1791,14 +1792,27 @@ const spatialModulesPublication: LogistiquePublication = {
   units: [...spatialPilotsPublication.units, ...logistiquePlans3DModules],
 }
 
-const pilotRevision = 'logistique-verifications-pilotes-v151'
-const pilotPublication: LogistiquePublication = {
-  revision: pilotRevision,
-  units: spatialModulesPublication.units.map(unit => {
-    if (unit.kind !== 'verification' || !Object.hasOwn(pilotQuestions, unit.id)) return unit
-    const { normal, falc, answer, theorySection } = pilotQuestions[unit.id as keyof typeof pilotQuestions]
-    return { ...unit, revision: pilotRevision, prompt: normal, wording: { normal, falc }, answer, theorySection }
-  }),
+function reviewQuestions(
+  publication: LogistiquePublication,
+  revision: string,
+  questions: Readonly<Record<string, { normal: string; falc: string; theorySection: string; answer?: string }>>,
+): LogistiquePublication {
+  return {
+    revision,
+    units: publication.units.map(unit => {
+      if (unit.kind !== 'verification' || !Object.hasOwn(questions, unit.id)) return unit
+      const { normal, falc, answer, theorySection } = questions[unit.id]!
+      // Les tableaux, les QCM et les questions évaluées conservent leur corrigé et leur barème.
+      return { ...unit, revision, prompt: normal, wording: { normal, falc }, answer: answer ?? unit.answer, theorySection }
+    }),
+  }
+}
+
+const pilotPublication = reviewQuestions(spatialModulesPublication, 'logistique-verifications-pilotes-v151', pilotQuestions)
+// La mise en page illustrée repart du texte par notion, avant les rubriques de la v152.
+const illustratedCoursePublication: LogistiquePublication = {
+  revision: 'logistique-falc-illustre-v153',
+  units: pilotPublication.units.map(unit => unit.kind === 'theorie' ? { ...unit, falcLayout: 'illustre' } : unit),
 }
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
@@ -2033,9 +2047,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   spatialModulesPublication,
   pilotPublication,
   { revision: 'logistique-theorie-pratique-v152', units: pilotPublication.units.map(guidedLogistiqueTheory) },
-  // La mise en page illustrée repart du texte par notion, avant les rubriques de la v152.
-  { revision: 'logistique-falc-illustre-v153', units: pilotPublication.units.map(unit =>
-    unit.kind === 'theorie' ? { ...unit, falcLayout: 'illustre' as const } : unit) },
+  illustratedCoursePublication,
+  reviewQuestions(illustratedCoursePublication, 'logistique-verifications-bases-v154', foundationQuestions),
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
