@@ -337,7 +337,9 @@ export function LibreActivityEditor({
     count: rightHalf ? activeBlock.a5RightLibre?.count ?? activeBlock.count : activeBlock.count,
     domain: activeSheet?.domain ?? logistiqueQuestionType?.domain ?? 'logistique-eva' }
   const compositionElsewhere = logistiqueItemsOnSheet?.filter((item) => !logistiqueActiveItems?.includes(item)) ?? []
-  const questionInstruction = questions?.instruction ?? ''
+  const questionInstruction = logistiqueQuestionType && !questions?.items.length
+    ? activeBlock.libreInstruction ?? logistiqueQuestionType.instruction
+    : questions?.instruction ?? ''
   const wordListContent = letterGrid && (halfEditor?.content ?? letterGrid)
   const orderedPhrases = phraseOrder && (halfEditor?.content ?? phraseOrder)
   const syllables = syllableContent && (halfEditor?.content ?? syllableContent)

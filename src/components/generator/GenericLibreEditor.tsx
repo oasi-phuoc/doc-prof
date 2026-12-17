@@ -157,7 +157,8 @@ export function GenericLibreEditor({
           actions: {
             previous: index > 0 ? () => moveItem(index, -1) : undefined,
             next: index < items.length - 1 ? () => moveItem(index, 1) : undefined,
-            duplicate: (maxQuestions === undefined || items.length < maxQuestions) &&
+            // Le nombre de questions tirables dans la banque ne limite pas une question rédigée ici.
+            duplicate: (item.logistiqueLocalModule || maxQuestions === undefined || items.length < maxQuestions) &&
               (!logistique || addableModules?.some(({ code }) => code === logistiqueQuestionModule(item, logistique.defaultModule)))
               ? () => duplicateItem(item, index) : undefined,
             remove: !item.libreLocked && (logistique || items.length > 1) ? () => removeItem(item, index) : undefined,
@@ -474,7 +475,7 @@ export function GenericLibreEditor({
         {module ? <SelectBox label="Module de la nouvelle question" value={module} onChange={setLocalModule}>
           {addableModules?.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
         </SelectBox> : <p className="muted">{logistique.modules.length
-          ? 'Les quotas des modules sont atteints.' : 'Sélectionnez au moins un sous-thème.'}</p>}
+          ? 'Les quotas des modules sont atteints.' : 'Sélectionnez au moins un module.'}</p>}
         {logistique.kind !== 'maths' && <SelectBox label="Format de la nouvelle question" value={questionFormat}
           onChange={(value) => setLocalFormat(value as LogistiqueQuestionFormat)}>
           <option value="open">Réponse ouverte</option>

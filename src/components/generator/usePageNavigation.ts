@@ -492,7 +492,8 @@ export function usePageNavigation({
           ? 'Remplacer la fiche et ses questions verrouillées ?'
           : 'Changer de domaine remplacera cette page et ses questions verrouillées. Continuer ?')
         if (!confirmed) return
-      } else if (switchesLogistics && (worksheets.length > 1 || pageExerciseBlocks.length > 1 || activeBlock.libreItems?.length) &&
+      } else if (switchesLogistics && (worksheets.length > 1 || pageExerciseBlocks.length > 1 || activeBlock.libreItems?.length ||
+          Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length) &&
         !window.confirm('Changer de domaine remplacera les activités de la fiche en cours. Continuer ?')) return
     }
     if (switchesLogistics) {
@@ -536,20 +537,24 @@ export function usePageNavigation({
       next === 'calligraphie'
     ) {
       setInstitutional((current) =>
-        current.course === 'Mathématiques' ? { ...current, course: 'Français' } : current,
+        current.course === 'Mathématiques' || current.course === 'Logistique' ? { ...current, course: 'Français' } : current,
       )
     }
     if (next === 'santé') {
       setInstitutional((current) => ({ ...current, course: 'Sciences et santé' }))
     }
+    if (isLogistiqueDomain(next) || next === LOGISTIQUE_PQ_DOMAIN) {
+      setInstitutional(current => ['Mathématiques', 'Français', 'Sciences et santé'].includes(current.course)
+        ? { ...current, course: 'Logistique' } : current)
+    }
     if (next === LOGISTIQUE_PQ_DOMAIN) {
-      setInstitutional((current) => ({ ...current, course: 'Logistique' }))
       setEvalMode(false)
       setMode('student')
     }
-    if (next === 'logique') {
+    if (next === 'logique' || next === 'algèbre' || next === 'géométrie') {
       setInstitutional((current) =>
-        current.course === 'Français' ? { ...current, course: 'Mathématiques' } : current,
+        current.course === 'Logistique' || (next === 'logique' && current.course === 'Français')
+          ? { ...current, course: 'Mathématiques' } : current,
       )
     }
     if (

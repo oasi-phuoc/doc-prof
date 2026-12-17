@@ -59,7 +59,17 @@ try {
     await dialog.accept()
   })
 
+  async function save() {
+    // Après impression, la largeur du panneau peut encore changer au prochain rendu.
+    const actions = page.locator('#activity-editor .generator-mobile-menu-button')
+    const button = page.getByRole('button', { name: 'Enregistrer', exact: true })
+    await actions.or(button).first().click()
+    if (await page.locator('#generator-actions-menu[open]').count()) await button.click()
+  }
+
   async function select(label, choice) {
+    if (['Domaine', 'Thème', 'Module', 'Type d’exercice', 'Présentation des questions', 'Format de l’évaluation'].includes(label) &&
+        !await page.locator('#tab-exercise[aria-selected=true]').count()) await page.locator('#tab-exercise').click()
     await generatorButton(page, label).click()
     await page.getByRole('option', { name: choice, exact: true }).click()
   }
@@ -80,6 +90,7 @@ try {
     assert.equal((await page.locator('.brand').textContent()).trim(), 'ClairFLE')
     assert.equal(await page.locator('.brand img').count(), 0)
     assert.equal(await sheet.locator('.doc-school-name').innerText(), 'Logistique ' + diploma)
+    assert.match(await sheet.locator('.doc-header-course').innerText(), /logistique/i)
     assert.deepEqual(await sheet.evaluate((el) => [el.offsetWidth, el.offsetHeight]), originalSize)
     for (const selector of shape) assert.equal(await sheet.locator(selector).count(), 1)
     await sheet.getByText('Théorie : module 105', { exact: true }).waitFor()
@@ -129,7 +140,7 @@ try {
   const saveResponse = page.waitForResponse((response) =>
     new URL(response.url()).pathname === '/__logistique_test/fiches' && response.request().method() === 'POST',
   )
-  await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+  await save()
   const dialog = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
   await dialog.getByLabel('Nom de la fiche').fill('Pilote technique AFP')
   await dialog.getByLabel('Enregistré par').fill('Formateur de test')
@@ -157,24 +168,34 @@ try {
   await select('Domaine', 'Logistique AFP')
   await select('Module', '105 — Marchandises')
   await select('Type d’exercice', 'Mathématiques')
-  const editor = page.getByRole('complementary', { name: 'Paramètres de l’activité' })
+  const editor = page.locator('#activity-editor, #activity-options-panel')
+  const contents = async () => page.locator('#tab-content').click()
+  const editQuestion = async (index = 1) => {
+    if (!await page.locator('#tab-content[aria-selected=true]').count()) await contents()
+    const question = page.locator('#activity-editor .activity-question-number').nth(index - 1)
+    await question.waitFor()
+    if (await question.getAttribute('aria-expanded') !== 'true') await question.click()
+  }
+  await contents()
   await editor.getByText('Banque de questions', { exact: true }).click()
   await select('Module de la banque', '308 — Les contrôles de quantités')
   await editor.getByRole('searchbox', { name: 'Rechercher une question' }).fill('masse brute')
   await editor.getByRole('checkbox', { name: /^La palette pèse 28 kg/ }).check()
-  await editor.getByText('Corrigé', { exact: true }).click()
+  await editor.locator('.logistique-bank').getByText('Corrigé', { exact: true }).click()
   await editor.getByText('28 kg + 180 kg = 208 kg', { exact: true }).waitFor()
   await editor.getByRole('button', { name: 'Ajouter la sélection (1)', exact: true }).click()
   await editor.getByRole('status').getByText('1 question ajoutée.').waitFor()
   assert.equal(await editor.getByRole('checkbox', { name: /^La palette pèse 28 kg/ }).count(), 0)
   assert.equal(await editor.getByRole('button', { name: 'Ajouter un lot', exact: true }).isDisabled(), true)
   const alternativeCorrection = '180 kg + 28 kg = 208 kg'
+  await editQuestion(await page.locator('#activity-editor .activity-question-number').count())
   await editor.getByLabel('Calcul du corrigé').last().fill(alternativeCorrection)
   await editor.getByRole('button', { name: 'Corrigé vérifié', exact: true }).click()
   await sheet.getByText(/^La palette pèse 28 kg/).waitFor()
   await editor.getByRole('button', { name: 'Régénérer les questions tirées', exact: true }).click()
   assert.equal(await editor.getByLabel('Calcul du corrigé').last().inputValue(), alternativeCorrection)
-  const firstQuestionEditor = editor.locator('.generic-libre-editor .libre-item-card').first()
+  await editQuestion()
+  const firstQuestionEditor = page.locator('#activity-options-panel .libre-item-card').first()
   await firstQuestionEditor.getByText('Image de la question', { exact: true }).click()
   await select('Photo de la bibliothèque', 'Carton réceptionné')
   await firstQuestionEditor.getByLabel('Légende', { exact: true }).fill('Exemple de carton à contrôler')
@@ -188,7 +209,7 @@ try {
   const saveLibre = page.waitForResponse((response) =>
     new URL(response.url()).pathname === '/__logistique_test/fiches' && response.request().method() === 'POST',
   )
-  await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+  await save()
   await dialog.getByRole('button', { name: 'Enregistrer une nouvelle fiche', exact: true }).click()
   await saveLibre
   await dialog.waitFor({ state: 'hidden' })
@@ -215,10 +236,10 @@ try {
   assert((await page.pdf()).subarray(0, 4).equals(Buffer.from('%PDF')))
 
   await page.emulateMedia({ media: 'screen' })
-  const layout = editor.getByText('Mise en page de la fiche', { exact: true })
+  const layout = editor.getByRole('button', { name: 'Mise en page de la fiche', exact: true })
   await layout.click()
   await editor.getByRole('radio', { name: /Paysage — double A5/ }).click()
-  assert(await editor.isVisible())
+  assert(await page.locator('#activity-editor').isVisible())
   await page.emulateMedia({ media: 'print' })
   assert.equal(await printablePhoto.count(), 1)
   assert.equal(await page.locator('.print-only-sheets .a5-half.is-left .logistique-question-image').count(), 1)
@@ -232,7 +253,7 @@ try {
 
   await page.emulateMedia({ media: 'screen' })
   await editor.getByRole('radio', { name: /Portrait A4/ }).click()
-  await layout.click()
+  await editor.getByRole('button', { name: 'Fermer les réglages', exact: true }).click()
   await select('Thème', '300 — Procurement Management')
   await select('Module', '306 — Contrôle des supports de charge')
   await select('Type d’exercice', 'Vérification des connaissances')
@@ -240,8 +261,9 @@ try {
   await sheet.locator('.logistique-gaps').waitFor({ timeout: 12000 }).catch(async () => {
     throw new Error('Texte à trous absent avant Libre : ' + await sheet.innerText())
   })
+  await editQuestion()
   await editor.getByLabel('Texte à trous', { exact: true }).fill('Sur le quai, une ___ reçoit les colis. Un ___ retient les pièces en vrac.', { timeout: 12000 })
-    .catch(async () => { throw new Error('Éditeur de texte à trous absent : ' + await editor.innerText()) })
+    .catch(async () => { throw new Error('Éditeur de texte à trous absent : ' + await page.locator('#activity-editor').innerText()) })
   await editor.getByLabel('Réponses, une par ligne dans l’ordre des blancs').fill('palette')
   await editor.getByRole('status').getByText(/2 blanc\(s\).*1 réponse/).waitFor()
   await editor.getByLabel('Réponses, une par ligne dans l’ordre des blancs').fill('palette\ncaisson')
@@ -254,7 +276,7 @@ try {
   const saveGap = page.waitForResponse((response) =>
     new URL(response.url()).pathname === '/__logistique_test/fiches' && response.request().method() === 'POST',
   )
-  await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+  await save()
   await dialog.getByRole('button', { name: 'Enregistrer une nouvelle fiche', exact: true }).click()
   await saveGap
   await dialog.waitFor({ state: 'hidden' })
@@ -274,6 +296,7 @@ try {
   const table = sheet.locator('.logistique-exercise-table')
   await table.locator('.logistique-table-blank').waitFor()
   assert(!await table.getByText('800 mm').count())
+  await editQuestion()
   await editor.getByText('Modifier le tableau', { exact: true }).click()
   await editor.getByLabel('En-tête de la colonne 1').fill('Type de palette')
   const tableAnswer = editor.getByLabel('Réponse — Largeur, ligne 1')
@@ -306,16 +329,20 @@ try {
     await select('Module', '100 — Introduction aux modules')
     await select('Type d’exercice', 'Mathématiques (à compléter)')
     await page.getByRole('heading', { name: 'Contenu à compléter.' }).waitFor()
+    await contents()
     await editor.getByText('Ajouter une question libre', { exact: true }).click()
     await editor.getByRole('button', { name: 'Ajouter à la fiche', exact: true }).click()
     const localQuestion = 'Un transporteur livre 12 colis.\nLe tri en écarte 4. Combien en reste-t-il ?'
+    await editQuestion()
     await editor.getByLabel('Énoncé', { exact: true }).fill(localQuestion)
     await sheet.locator('[aria-label="Zone de calcul"]').waitFor()
+    assert.doesNotMatch(await sheet.innerText(), /Contenu à compléter/)
     assert(!await sheet.getByText('8 colis', { exact: true }).count())
     await editor.getByLabel('Calcul du corrigé').fill('12 − 4 = 8')
     await editor.getByLabel('Réponse', { exact: true }).fill('8 colis')
     await editor.getByRole('button', { name: 'Corrigé vérifié', exact: true }).click()
     await editor.getByRole('button', { name: 'Dupliquer la question 1', exact: true }).click()
+    await editQuestion(2)
     await editor.getByLabel('Énoncé', { exact: true }).last().fill('Contrôlez le nombre de colis du deuxième envoi.')
     await editor.getByRole('button', { name: 'Monter la question 2', exact: true }).click()
     assert.equal(await editor.getByLabel('Énoncé', { exact: true }).last().inputValue(), localQuestion)
@@ -324,7 +351,7 @@ try {
     const saveLocal = page.waitForResponse((response) =>
       new URL(response.url()).pathname === '/__logistique_test/fiches' && response.request().method() === 'POST',
     )
-    await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+    await save()
     await dialog.getByRole('button', { name: 'Enregistrer une nouvelle fiche', exact: true }).click()
     await saveLocal
     await dialog.waitFor({ state: 'hidden' })
@@ -363,9 +390,11 @@ try {
     await page.getByText(/Durée indicative de 14 min/).waitFor()
     await page.getByLabel('Total de points visé', { exact: true }).fill('10')
     await page.getByText(/barème actuel donne 9 points sur 10 points visés/i).waitFor()
+    await contents()
     await editor.getByRole('button', { name: 'Modifier la question 1', exact: true }).click()
     await editor.getByText('Barème et objectifs', { exact: true }).first().click()
     await editor.getByRole('checkbox', { name: 'Verrouiller les points de cette question', exact: true }).first().check()
+    await page.locator('#tab-exercise').click()
     await page.getByRole('button', { name: 'Répartir les points modifiables', exact: true }).click()
     assert.equal(await page.getByText(/barème actuel donne/).count(), 0)
     await page.getByLabel('Lecture des supports et consignes en minutes', { exact: true }).fill('3.5')
@@ -382,7 +411,7 @@ try {
     const saveStory = page.waitForResponse((response) =>
       new URL(response.url()).pathname === '/__logistique_test/fiches' && response.request().method() === 'POST',
     )
-    await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+    await save()
     await dialog.getByRole('button', { name: 'Enregistrer une nouvelle fiche', exact: true }).click()
     await saveStory
     await dialog.waitFor({ state: 'hidden' })
@@ -411,6 +440,7 @@ try {
     await choices.getByText('Cochez toutes les bonnes réponses.').waitFor()
     assert.equal(await choices.locator('.oral-qcm-box').count(), 4)
     assert.equal(await choices.locator('.oral-qcm-box.checked').count(), 0)
+    await editQuestion()
     const choiceField = editor.getByLabel('Choix A', { exact: true })
     const checkbox = editor.getByRole('checkbox', { name: 'Le choix A est correct' })
     const wasChecked = await checkbox.isChecked()
@@ -427,6 +457,7 @@ try {
     await select('Présentation des questions', 'Vrai ou faux')
     await choices.getByText('Justifiez votre réponse.').waitFor()
     assert.equal(await choices.locator('.logistique-choice-justification .answer-line-field').count(), 2)
+    await editQuestion()
     await editor.getByLabel('Justification du corrigé').fill('Un marquage valide ne suffit pas si le support est endommagé.')
     await editor.getByRole('button', { name: 'Corrigé vérifié', exact: true }).click()
     await page.emulateMedia({ media: 'print' })
@@ -438,6 +469,7 @@ try {
     const document = sheet.locator('.logistique-document-exercise')
     await document.getByText('Relevé des supports', { exact: true }).waitFor()
     assert.equal(await document.locator('.logistique-document-questions li').count(), 3)
+    await editQuestion()
     await editor.getByText('Modifier le tableau', { exact: true }).click()
     await editor.getByLabel('Titre du document', { exact: true }).fill('Relevé des supports au quai 2')
     await editor.getByRole('button', { name: 'Ajouter une sous-question', exact: true }).click()
@@ -454,6 +486,7 @@ try {
     const association = sheet.locator('.logistique-match')
     await association.getByText('Cadre', { exact: false }).waitFor()
     assert.equal(await association.locator('.logistique-match-link').count(), 0)
+    await editQuestion()
     await editor.getByText('Modifier les associations', { exact: true }).click()
     await editor.getByLabel('Définition 1', { exact: true }).fill('Rehausse les côtés du support.')
     await association.getByText(/Rehausse les côtés du support/).waitFor()
@@ -466,6 +499,7 @@ try {
     await select('Présentation des questions', 'Frise chronologique à compléter')
     const timeline = sheet.locator('.logistique-timeline')
     await timeline.locator('.logistique-table-blank').waitFor()
+    await editQuestion()
     await editor.getByText('Modifier le tableau', { exact: true }).click()
     await editor.getByLabel('Réponse — Date, ligne 2', { exact: true }).fill('10 avril')
     await editor.getByRole('button', { name: 'Corrigé vérifié', exact: true }).click()
@@ -484,6 +518,7 @@ try {
     await select('Présentation des questions', 'Cas mixte')
     await page.getByRole('button', { name: 'Par module', exact: true }).click()
     await sheet.getByText('Retour du transporteur', { exact: true }).waitFor()
+    await contents()
     await editor.getByRole('button', { name: 'Modifier la question 1', exact: true }).click()
     await editor.getByText('Modifier le tableau', { exact: true }).click()
     await editor.getByLabel('Points de la sous-question 2', { exact: true }).fill('3.5')
@@ -503,6 +538,7 @@ try {
     const flow = sheet.locator('.logistique-process-flow')
     await flow.locator('.logistique-table-blank').waitFor()
     assert.equal(await flow.locator('li').count(), 3)
+    await editQuestion()
     await editor.getByText('Modifier le processus', { exact: true }).click()
     await editor.getByLabel('Réponse — Action, ligne 2', { exact: true }).fill('Contrôler l’état de chaque support.')
     await editor.getByRole('button', { name: 'Corrigé vérifié', exact: true }).click()
@@ -518,6 +554,7 @@ try {
     await select('Présentation des questions', 'Graphique à compléter')
     await chart.getByText('Supports du matin', { exact: true }).waitFor()
     assert.equal(await chart.locator('.logistique-chart-bar').count(), 0)
+    await editQuestion()
     await editor.getByText('Modifier le graphique', { exact: true }).click()
     await editor.getByLabel('Donnée — Nombre de supports, ligne 1', { exact: true }).fill('6')
     await editor.getByRole('button', { name: 'Corrigé vérifié', exact: true }).click()
@@ -534,7 +571,7 @@ try {
   await page.getByRole('button', { name: 'Nouveau tirage', exact: true }).click()
   await page.waitForURL('**/generateur')
   await page.getByText('1 trame actualisée.', { exact: true }).waitFor()
-  await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+  await save()
   assert.match(await dialog.getByLabel('Nom de la fiche').inputValue(), /nouveau tirage$/)
   assert.equal(await dialog.getByRole('button', { name: 'Enregistrer une nouvelle fiche', exact: true }).count(), 0)
   assert.deepEqual(saved, savedOriginal)
@@ -591,6 +628,7 @@ try {
     await select('Type d’exercice', 'Vérification des connaissances')
     await select('Domaine', 'Logistique Évaluation')
     await page.getByRole('button', { name: 'Par module', exact: true }).click()
+    await contents()
     const slot = editor.getByRole('list', { name: 'Questions', exact: true }).locator('.logistique-composition-row')
     assert.equal(await slot.count(), 1)
     await editor.getByText('Consigne de l’activité', { exact: true }).click()
@@ -617,6 +655,7 @@ try {
     await select('Difficulté de la question', 'Moyenne')
     await select('Niveau de Bloom', 'Comprendre')
     await slot.getByLabel('Objectif de la question', { exact: true }).fill('Contrôler les supports à l’échange')
+    await page.locator('#tab-exercise').click()
     await page.getByText('Bilan de l’activité', { exact: true }).click()
     await page.getByRole('list', { name: 'Formats', exact: true }).getByText('Réponse ouverte · 1 question(s) · 3,5 points').waitFor()
     await page.getByRole('list', { name: 'Difficulté', exact: true }).getByText('Moyenne · 1 question(s) · 3,5 points').waitFor()
