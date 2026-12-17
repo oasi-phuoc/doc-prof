@@ -10,6 +10,16 @@ import './fle-course.css'
 
 const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
 
+const presentation = [
+  ['scene', 'Je découvre'],
+  ['first', 'Je comprends · 1'],
+  ['second', 'Je comprends · 2'],
+  ['rule', 'Je comprends · 3'],
+  ['forms', 'Je forme'],
+  ['questions', 'J’utilise'],
+  ['answer', 'Je vérifie'],
+] as const
+
 export type FlePosition = { lessonId: string; index: number; skill: GrammarSkill; b1: boolean; selection: string; wholeLevel: boolean }
 type CourseProps = {
   initialLesson?: Course
@@ -26,6 +36,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
   const [bank, setBank] = useState(!!position)
   const [variant, setVariant] = useState(0)
   const [correction, setCorrection] = useState(false)
+  const [step, setStep] = useState(-1)
   const [printAll, setPrintAll] = useState(false)
   const [printing, setPrinting] = useState(false)
   const [error, setError] = useState('')
@@ -35,6 +46,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
   const part = parts.find(p => p.views.includes(page))!
   const grammar = part.views.includes('theory')
   const showBank = bank || b1
+  const presenting = page === 'theory' && !showBank && step >= 0
   const canBrowse = part.views.includes('task') || (grammar && grammarChoices(sheet).length > 0)
   const previous = position?.lessonId === lesson.id && position.b1 === b1 && position.index === index ? position : undefined
   const levels = courses.filter(l => l.level === lesson.level)
@@ -49,6 +61,17 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
     return () => size.disconnect()
   }, [])
   useEffect(() => { viewport.current?.scrollTo(0, 0) }, [lesson, index, correction, showBank, skill, b1])
+
+  useEffect(() => { setStep(-1) }, [lesson, index, showBank])
+  useEffect(() => {
+    if (!presenting || step === 0) {
+      viewport.current?.scrollTo(0, 0)
+      return
+    }
+    const targets = ['.fle-situation', '.fle-method li:first-child', '.fle-method li:nth-child(2)',
+      '.fle-landmarks', '.fle-paradigm', '.fle-examples', '.is-summary']
+    viewport.current?.querySelector(targets[step])?.scrollIntoView({ block: 'nearest' })
+  }, [presenting, step])
 
   function changeLesson(next: Course) {
     setBank(false)
@@ -131,17 +154,27 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
                 {part.views.map(view => <option key={view} value={view}>{pages[view]}</option>)}
               </select>
             </label>
+            {page === 'theory' && <>
+              <button type="button" aria-pressed={presenting} onClick={() => setStep(presenting ? -1 : 0)}>
+                {presenting ? 'Voir la fiche entière' : 'Présenter pas à pas'}
+              </button>
+              {presenting && <div className="fle-pager">
+                <button type="button" aria-label="Étape précédente" disabled={!step} onClick={() => setStep(step - 1)}>←</button>
+                <span aria-live="polite">{presentation[step][1]}</span>
+                <button type="button" aria-label="Étape suivante" disabled={step === presentation.length - 1} onClick={() => setStep(step + 1)}>→</button>
+              </div>}
+            </>}
             {page === 'task' && <label>Compétence
               <select value={focus} onChange={event => setFocus(event.target.value as GrammarSkill | '')}>
                 <option value="">Parcours complet</option>
                 {Object.entries(skills).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
               </select>
             </label>}
-            <div className="fle-pager">
+            {!presenting && <div className="fle-pager">
               <button type="button" aria-label="Fiche précédente" disabled={!index} onClick={() => setIndex(index - 1)}>←</button>
               <span aria-live="polite">{index + 1} / {steps.length}</span>
               <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
-            </div>
+            </div>}
             {page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
             {isQuestion(page) && <button type="button" aria-pressed={showAnswers} onClick={() => setCorrection(!correction)}>
               {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
@@ -160,7 +193,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
           sheet={!b1 && grammar ? sheet : undefined} skill={skill} onSkill={setSkill}
           initialSelection={previous?.selection} initialWholeLevel={previous?.wholeLevel}
           onUse={(choice, wholeLevel) => onUse(choice, { lessonId: lesson.id, index, skill, b1, selection: choice.key, wholeLevel })} />
-          : <div className="fle-stack">
+          : <div className="fle-stack" data-explain={presenting && !printing ? presentation[step][0] : undefined}>
           {(printAll ? steps.slice(1) : [steps[index]]).map(s =>
             <FlePage key={s.sheet.id + s.page} {...s} lesson={lesson} focus={printAll ? undefined : focus} variant={variant} correction={!printAll && showAnswers} />)}
         </div>}

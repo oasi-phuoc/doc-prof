@@ -28,6 +28,54 @@ try {
   assert.equal(await dialog.locator('.fle-word-audio').count(), 0)
   await click('Grammaire')
   await choose('Notion', 'a1-l05-3')
+  const assertTwoPages = async () => {
+    const sheets = dialog.locator('.fle-theory-sheet:visible')
+    assert.equal(await sheets.count(), 2)
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all([...document.querySelectorAll('.fle-theory-sheet img')].map(image => image.decode()))
+    })
+    for (const sheet of await sheets.all()) {
+      const [extraWidth, extraHeight] = await sheet.evaluate(node => [node.scrollWidth - node.clientWidth, node.scrollHeight - node.clientWidth * 297 / 210])
+      assert.ok(extraWidth <= 1 && extraHeight <= 2, 'Les deux faces tiennent sur deux pages A4')
+    }
+  }
+  await assertTwoPages()
+  const positions = await dialog.locator('.fle-action').evaluateAll(lines => lines.map(line => {
+    // Des témoins de hauteur nulle mesurent la ligne de base, même avec plusieurs lignes.
+    const baselines = [...line.children].map(span => {
+      const marker = document.createElement('span')
+      marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
+      span.prepend(marker)
+      const y = marker.getBoundingClientRect().top
+      marker.remove()
+      return y
+    })
+    return Math.abs(baselines[0] - baselines[1])
+  }))
+  assert.equal(positions.length, 3)
+  assert.ok(positions.every(delta => delta < 0.5), 'Chaque numéro doit être aligné sur la première ligne de sa phrase')
+  await click('Présenter pas à pas')
+  assert.equal(await dialog.locator('.fle-method:visible').count(), 0)
+  for (let step = 1; step <= 3; step++) {
+    await click('Étape suivante')
+    assert.equal(await dialog.locator('.fle-method li:visible').count(), step)
+    assert.equal(await dialog.locator('.fle-landmarks:visible').count(), step === 3 ? 1 : 0)
+  }
+  await click('Étape suivante')
+  assert.ok(await dialog.locator('.fle-paradigm').isVisible())
+  await click('Étape suivante')
+  assert.equal(await dialog.locator('.fle-examples figcaption p:visible').count(), 2)
+  await page.emulateMedia({ media: 'print' })
+  await assertTwoPages()
+  await page.emulateMedia({ media: 'screen' })
+  await click('Étape suivante')
+  assert.equal(await dialog.locator('.fle-examples figcaption p:visible').count(), 4)
+  assert.ok(await dialog.locator('.fle-reason').isVisible())
+  await click('Étape précédente')
+  assert.ok(!await dialog.locator('.fle-reason').isVisible())
+  await click('Voir la fiche entière')
+  await assertTwoPages()
   await choose('Fiche', 'scenes')
   await click('Voir le corrigé')
   await click('Mélanger les choix')
@@ -40,7 +88,7 @@ try {
     }
   })
   await click('Imprimer le dossier élève')
-  await dialog.locator('[data-pages="16"][data-clean="true"]').waitFor()
+  await dialog.locator('[data-pages="19"][data-clean="true"]').waitFor()
   await click('FLE A2')
   await choose('Leçon', 'a2-l24')
   await click('Communication')

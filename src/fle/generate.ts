@@ -38,10 +38,12 @@ export function generateFle(page: PageConfig, seed: number): {
   const activity = fleActivity(page.exerciseType)
   if (activity?.kind === 'page') {
     const title = activity.category === 'Grammaire' ? activity.sheet.titre : activity.lesson.title
-    return { title, instruction: '', items: [{
+    const faces = activity.page === 'theory' ? [1, 2] as const : [undefined]
+    const items = faces.map<MathItem>(face => ({
       layout: 'theory', answer: '', noPoints: true, prompt: title,
-      flePage: { typeId: activity.id, variant: Math.abs(seed) % 3 },
-    }] }
+      flePage: { typeId: activity.id, variant: Math.abs(seed) % 3, face },
+    }))
+    return { title, instruction: '', items }
   }
   if (activity) {
     const resources = fleResources(activity)

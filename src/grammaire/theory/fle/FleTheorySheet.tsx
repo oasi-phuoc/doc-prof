@@ -1,54 +1,137 @@
 import type { ReactNode } from 'react'
+import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
+import { MathTheoryPanel as Panel } from '@/components/item-view/math-theory-panel'
 import type { Sheet } from './course'
 import './fle-theory-sheet.css'
 
-// Les crochets repèrent la notion. Le texte reste lisible sans couleur et sans HTML.
+// {indice} et [forme étudiée] sont distingués aussi en noir et blanc.
 function marked(text: string) {
-  return text.split(/\[([^\]]+)\]/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)
+  return text.split(/(\[[^\]]+\]|\{[^}]+\})/g).map((part, i) => {
+    if (part.startsWith('[')) return <strong key={i}>{part.slice(1, -1)}</strong>
+    if (part.startsWith('{')) return <span key={i} className="fle-clue">{part.slice(1, -1)}</span>
+    return part
+  })
 }
 
-const steps = ['Je me souviens', 'Je découvre', 'Je comprends', 'Je forme', 'J’utilise', 'Attention !', 'Je retiens']
-
-function Step({ n, children }: { n: number; children: ReactNode }) {
+function Landmarks({ sheet }: { sheet: Sheet }) {
   return (
-    <section className={`fle-stage fle-stage-${n}`}>
-      <h3><span>{n}</span>{steps[n - 1]}</h3>
-      <div>{children}</div>
-    </section>
+    <div className="fle-landmarks" data-schema={sheet.schema}>
+      {sheet.reperes.map(([label, example], i) => (
+        <div key={i}>
+          <b>{label}</b>
+          {sheet.schema === 'durees' && <div className="fle-durations" aria-hidden="true">
+            {label.match(/\d+/g)?.map((minutes, index) =>
+              <span key={index} style={{ width: Number(minutes) / 20 * 100 + '%' }} />
+            )}
+          </div>}
+          <p>{marked(example)}</p>
+        </div>
+      ))}
+    </div>
   )
 }
 
-function Lines({ lines }: { lines: string[] }) {
-  return lines.map((text, i) => <p key={i}>{marked(text)}</p>)
-}
-
-export function FleTheorySheet({ sheet }: { sheet: Sheet }) {
-  return (
-    <article className="fle-theory-sheet" lang="fr" aria-label={sheet.titre} data-sheet={sheet.id}>
-      <header>
-        <div><b>FLE {sheet.level} · {sheet.n}</b><span>{sheet.lesson}</span></div>
-        <h2>{sheet.titre}</h2>
-      </header>
-      <div className="fle-opening">
-        <div><h3>Objectif</h3><p>{marked(sheet.objectif)}</p></div>
-        <div><h3>Mots</h3><p>{marked(sheet.mot)}</p></div>
-      </div>
-      <Step n={1}><p>{marked(sheet.rappel)}</p></Step>
-      <Step n={2}>
+function Discovery({ sheet }: { sheet: Sheet }) {
+  return <>
+    <h2>{sheet.titre}</h2>
+    <div className="addition-theory-header">
+      <Panel title="Objectif" accent="goal"><p>{marked(sheet.objectif)}</p></Panel>
+      <Panel title="Mots" accent="words">
+        <dl className="fle-definitions">
+          {sheet.mots.map(([term, meaning]) => <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}
+        </dl>
+      </Panel>
+    </div>
+    <Panel title="Je découvre">
+      <div className="fle-situation">
         <img alt={sheet.alt} src={sheet.image} />
-        <div><Lines lines={sheet.scene} /></div>
-      </Step>
-      <Step n={3}><Lines lines={sheet.regle} /></Step>
-      <Step n={4}>
-        <table aria-label={sheet.titre}><tbody>
-          {sheet.formes.map(([left, right], i) => (
-            <tr key={i}><th scope="row">{marked(left)}</th><td>{marked(right)}</td></tr>
-          ))}
-        </tbody></table>
-      </Step>
-      <Step n={5}><Lines lines={sheet.usage} /></Step>
-      <Step n={6}><p>{marked(sheet.attention)}</p></Step>
-      <Step n={7}><p>{marked(sheet.bilan)}</p></Step>
-    </article>
+        <div>
+          <p>{sheet.situation}</p>
+          <div className="fle-speech">
+            {sheet.scene.map((text, i) => <p key={i}>{marked(text)}</p>)}
+          </div>
+        </div>
+      </div>
+    </Panel>
+    <Panel title="Je comprends">
+      <ol className="fle-method">
+        {sheet.methode.map(([action, example], i) => (
+          <li key={i}>
+            <p className="fle-action">
+              <span aria-hidden="true">{i + 1}.</span>
+              <span>{marked(action)}</span>
+            </p>
+            <p>{marked(example)}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="fle-rule">{marked(sheet.regle)}</p>
+      <Landmarks sheet={sheet} />
+    </Panel>
+  </>
+}
+
+function Application({ sheet }: { sheet: Sheet }) {
+  const [situation, solution, reason] = sheet.verification
+  return <>
+    <Panel title="Je forme">
+      <table aria-label={sheet.titre} className="fle-paradigm" data-columns={sheet.colonnes.length}>
+        <thead><tr>{sheet.colonnes.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>
+          {sheet.formes.map(([first, ...rest], i) =>
+            <tr key={i}>
+              <th scope="row">{marked(first)}</th>
+              {rest.map((text, j) => <td key={j}>{marked(text)}</td>)}
+            </tr>)}
+        </tbody>
+      </table>
+    </Panel>
+    <Panel title="J’utilise">
+      <div className="fle-examples">
+        {sheet.exemples.map(example => (
+          <figure key={example.image}>
+            <div>{Array.from({ length: example.quantite }, (_, i) =>
+              <img key={i} alt={example.alt} src={example.image} />)}</div>
+            <figcaption>
+              <p>{marked(example.question)}</p>
+              <p>{marked(example.reponse)}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Panel>
+    <Panel title="Je vérifie">
+      <div className="fle-proof">
+        <p>{marked(situation)}</p>
+        <p>{marked(solution)}</p>
+      </div>
+      <p className="fle-reason"><b>Pourquoi ?</b> {marked(reason)}</p>
+    </Panel>
+    <Panel title="Attention !" accent="attention"><p>{marked(sheet.attention)}</p></Panel>
+    <Panel title="Je retiens" accent="summary"><p>{marked(sheet.bilan)}</p></Panel>
+  </>
+}
+
+export type FleFace = 1 | 2
+
+function Face({ sheet, face, children }: { sheet: Sheet; face: FleFace; children: ReactNode }) {
+  return (
+    <StudyTheorySheet className="fle-theory-sheet" lang="fr" data-math-model
+      aria-label={sheet.titre + ' · ' + face + '/2'} data-sheet={sheet.id} data-fle-face={face}>
+      <header className="fle-folio">
+        <b>FLE {sheet.level} · {sheet.n}</b>
+        <span>{sheet.lesson}</span>
+        <span>{face} / 2</span>
+      </header>
+      {children}
+    </StudyTheorySheet>
   )
+}
+
+// Le classeur demande les deux faces. Le générateur pagine chaque face séparément.
+export function FleTheorySheet({ sheet, face }: { sheet: Sheet; face?: FleFace }) {
+  return <>
+    {face !== 2 && <Face sheet={sheet} face={1}><Discovery sheet={sheet} /></Face>}
+    {face !== 1 && <Face sheet={sheet} face={2}><Application sheet={sheet} /></Face>}
+  </>
 }

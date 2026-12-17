@@ -1907,7 +1907,9 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           return
         }
         if (block.items[0]?.flePage) {
-          append([{ ...block, sourceBlockIndex }])
+          block.items.forEach((item, itemOffset) => {
+            append([{ ...block, sourceBlockIndex, itemOffset, items: [item] }])
+          })
           return
         }
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {

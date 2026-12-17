@@ -67,3 +67,24 @@ body:has(.fle-modal[open]) { overflow: hidden; }
 .fle-bank-images { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .fle-bank-images img { width: 100%; }
 .fle-bank-images img:only-child { grid-column: 1 / -1; max-height: 360px; object-fit: contain; }
+
+/* Pendant une présentation, l'élève voit le raisonnement avant la solution.
+   À l'impression (y compris Ctrl+P), le cours reste complet. */
+@media screen {
+  .fle-stack[data-explain] .fle-theory-sheet[data-math-model] {
+    justify-content: flex-start;
+    min-height: auto;
+    gap: 6mm;
+  }
+  .fle-stack[data-explain] .fle-theory-sheet + .fle-theory-sheet { margin: 0; }
+  .fle-stack:is([data-explain="scene"], [data-explain="first"], [data-explain="second"], [data-explain="rule"]) [data-fle-face="2"],
+  .fle-stack:is([data-explain="forms"], [data-explain="questions"], [data-explain="answer"]) [data-fle-face="1"],
+  .fle-stack[data-explain="scene"] .addition-theory-step:has(.fle-method),
+  .fle-stack[data-explain="first"] .fle-method li:nth-child(n+2),
+  .fle-stack[data-explain="second"] .fle-method li:nth-child(n+3),
+  .fle-stack:is([data-explain="first"], [data-explain="second"]) :is(.fle-landmarks, .fle-rule),
+  .fle-stack[data-explain="forms"] .addition-theory-step:has(.fle-examples),
+  .fle-stack[data-explain="questions"] .fle-examples figcaption p + p,
+  .fle-stack:is([data-explain="forms"], [data-explain="questions"]) .addition-theory-step:has(.fle-proof),
+  .fle-stack:is([data-explain="forms"], [data-explain="questions"]) :is(.is-attention, .is-summary) { display: none; }
+}

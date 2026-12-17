@@ -509,7 +509,7 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
-  flePage?: { typeId: string; variant: number }
+  flePage?: { typeId: string; variant: number; face?: 1 | 2 }
   algebraEvaluationTable?: { expression: string; inputs: string[]; values: string[] }
   aliciaVoca?: import('@/alicia/voca').AliciaVoca
   comparison?: import('./comparison').ComparisonActivity

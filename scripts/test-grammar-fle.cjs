@@ -61,7 +61,21 @@ test('Les dossiers élèves ne contiennent ni script, ni corrigé ni balises éd
     for (const { page, sheet } of sequence(lesson).slice(1)) {
       for (const correction of [false, true]) {
         const html = renderToStaticMarkup(React.createElement(FlePage, { page, sheet, lesson, correction, variant: 2 }))
-        if (page === 'theory') assert.equal((html.match(/<section/g) ?? []).length, 7)
+        if (page === 'theory') {
+          assert.equal((html.match(/<article/g) ?? []).length, 2)
+          assert.equal((html.match(/<h2/g) ?? []).length, 1)
+          assert.match(html, /data-fle-face="1".*Je découvre.*Je comprends.*data-fle-face="2".*Je forme.*J’utilise.*Je vérifie.*Pourquoi.*Attention !.*Je retiens/s)
+          assert.equal((html.match(/<li>/g) ?? []).length, 3)
+          assert.equal(sheet.reperes.length, 3)
+          assert.ok(sheet.exemples.length >= 2)
+          assert.equal(new Set(sheet.exemples.map(e => e.image)).size, sheet.exemples.length)
+          for (const { image, alt, reponse } of sheet.exemples) {
+            assert.ok(fs.statSync(root + '/public' + image).size > 200 && alt.length && reponse.length)
+          }
+          assert.ok(sheet.formes.every(row => row.length === sheet.colonnes.length))
+          assert.ok(sheet.verification.length === 3 && sheet.verification.every(Boolean))
+          assert.doesNotMatch(html.replace(/<[^>]*>/g, ''), /[{}]/)
+        }
         if (page === 'task') {
           assert.equal((html.match(/<section/g) ?? []).length, 4)
           if (correction) assert.ok(html.includes('Exemple possible'))
@@ -171,8 +185,11 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
         const input = { ...first, topic: topic.id, exerciseType: type.id, count: type.preferredCount }
         if (type.kind === 'page') {
           const pages = buildWorksheets([input], 16)
-          assert.equal(pages.length, 1)
-          assert.equal(pages[0].items[0].flePage.typeId, type.id)
+          assert.deepEqual(pages.map(p => p.items[0].flePage.face), type.page === 'theory' ? [1, 2] : [undefined])
+          for (const page of pages) {
+            assert.equal(page.items.length, 1)
+            assert.equal(page.items[0].flePage.typeId, type.id)
+          }
           assert.equal(type.lesson.level, level)
         } else {
           const options = fleResources(type)

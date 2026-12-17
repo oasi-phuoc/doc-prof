@@ -444,7 +444,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     return <Root className={rootClass + ' is-fle-page'} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
       <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
-        variant={flePage.variant} correction={mode === 'answers' && activity.page !== 'words'} />
+        variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />
     </Root>
   }
   const occurrences = new Map<string, number>()

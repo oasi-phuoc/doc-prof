@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { choices, pages, type Course, type Page, type Sheet } from './course'
-import { FleTheorySheet } from './FleTheorySheet'
+import { FleTheorySheet, type FleFace } from './FleTheorySheet'
 import './fle-page.css'
 
 export type PageProps = {
@@ -10,6 +10,7 @@ export type PageProps = {
   correction: boolean
   variant: number
   focus?: string
+  face?: FleFace
 }
 
 function Box({ title, children }: { title: string; children: ReactNode }) {
@@ -127,7 +128,7 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
 
 export function FlePage(props: PageProps) {
   const { page, lesson, sheet, correction } = props
-  if (page === 'theory') return <FleTheorySheet sheet={sheet} />
+  if (page === 'theory') return <FleTheorySheet sheet={sheet} face={props.face} />
   const title = page === 'scenes' || page === 'text' || page === 'write' ? sheet.titre : lesson.title
   return <article className={`fle-activity fle-${page}`} lang="fr">
     <header>
