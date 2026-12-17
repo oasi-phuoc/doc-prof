@@ -17,7 +17,15 @@ try {
   const click = name => dialog.getByRole('button', { name, exact: true }).click()
   const choose = (name, value) => dialog.getByRole('combobox', { name, exact: true }).selectOption(value)
   assert.equal(await dialog.locator('article h2').innerText(), 'Enchanté !')
+  await click('Vocabulaire')
+  await dialog.getByRole('button', { name: /l’alphabet/ }).click()
+  await dialog.locator('.fle-word-audio audio').evaluate(audio => new Promise((resolve, reject) => {
+    if (audio.readyState >= 2) return resolve()
+    audio.onloadeddata = resolve
+    audio.onerror = () => reject(new Error(audio.src))
+  }))
   await choose('Leçon', 'a1-l05')
+  assert.equal(await dialog.locator('.fle-word-audio').count(), 0)
   await click('Grammaire')
   await choose('Notion', 'a1-l05-3')
   await choose('Fiche', 'scenes')

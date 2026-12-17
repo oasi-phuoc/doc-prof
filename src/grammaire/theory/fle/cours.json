@@ -6,9 +6,9 @@
     "title": "Enchanté !",
     "topic": "Faire connaissance",
     "words": [
-      ["la carte d’identité", "/lib/images/vocabulaire/argent-administration/carte-didentite.webp"],
-      ["l’alphabet", "/lib/images/vocabulaire/ecole-bureau/alphabet.webp"],
-      ["le drapeau", "/lib/images/vocabulaire/pays/drapeau.webp"]
+      ["la carte d’identité", "/lib/images/vocabulaire/argent-administration/carte-didentite.webp", "/lib/audio/vocabulaire/presenter/carte-didentite.mp3"],
+      ["l’alphabet", "/lib/images/vocabulaire/ecole-bureau/alphabet.webp", "/lib/audio/vocabulaire/objets/alphabet.mp3"],
+      ["le drapeau", "/lib/images/vocabulaire/pays/drapeau.webp", "/lib/audio/vocabulaire/nourriture/drapeau.mp3"]
     ],
     "situation": "Une nouvelle élève veut son badge. Le prénom manque sur le badge.",
     "goal": "Je peux me présenter à l’accueil du cours.",
@@ -35,9 +35,9 @@
     "title": "C’est qui ?",
     "topic": "La famille",
     "words": [
-      ["le grand-père", "/lib/images/vocabulaire/famille-personnes/grand-pere.webp"],
-      ["la grand-mère", "/lib/images/vocabulaire/famille-personnes/grand-mere.webp"],
-      ["les jumeaux", "/lib/images/vocabulaire/famille-personnes/jumeaux.webp"]
+      ["le grand-père", "/lib/images/vocabulaire/famille-personnes/grand-pere.webp", "/lib/audio/vocabulaire/famille-personnes/grand-pere.mp3"],
+      ["la grand-mère", "/lib/images/vocabulaire/famille-personnes/grand-mere.webp", "/lib/audio/vocabulaire/famille-personnes/grand-mere.mp3"],
+      ["les jumeaux", "/lib/images/vocabulaire/famille-personnes/jumeaux.webp", "/lib/audio/vocabulaire/famille-personnes/jumeaux.mp3"]
     ],
     "situation": "Un camarade cherche la sœur de Noé sur un dessin de famille.",
     "goal": "Je peux présenter un proche sur une photo.",
@@ -64,9 +64,9 @@
     "title": "Je vous invite.",
     "topic": "Les invitations",
     "words": [
-      ["le gâteau d’anniversaire", "/lib/images/vocabulaire/temps-calendrier/anniversaire.webp"],
-      ["le calendrier", "/lib/images/vocabulaire/temps-calendrier/calendrier.webp"],
-      ["l’horloge", "/lib/images/vocabulaire/heure-horloge/horloge.webp"]
+      ["le gâteau d’anniversaire", "/lib/images/vocabulaire/temps-calendrier/anniversaire.webp", "/lib/audio/vocabulaire/desserts/gâteau-d-anniversaire.mp3"],
+      ["le calendrier", "/lib/images/vocabulaire/temps-calendrier/calendrier.webp", "/lib/audio/vocabulaire/temps-calendrier/calendrier.mp3"],
+      ["l’horloge", "/lib/images/vocabulaire/heure-horloge/horloge.webp", "/lib/audio/vocabulaire/heure-horloge/horloge.mp3"]
     ],
     "situation": "Une voisine organise un buffet. La salle ferme plus tôt que prévu.",
     "goal": "Je peux confirmer ma participation à un repas.",
@@ -93,9 +93,9 @@
     "title": "J’habite dans un appartement.",
     "topic": "Le logement et l’adresse",
     "words": [
-      ["le balcon", "/lib/images/vocabulaire/maison/balcon.webp"],
+      ["le balcon", "/lib/images/vocabulaire/maison/balcon.webp", "/lib/audio/vocabulaire/maison/balcon.mp3"],
       ["la salle de bains", "/lib/images/vocabulaire/maison/salle-de-bain.webp"],
-      ["la cuisine", "/lib/images/vocabulaire/maison/cuisine.webp"]
+      ["la cuisine", "/lib/images/vocabulaire/maison/cuisine.webp", "/lib/audio/vocabulaire/maison/cuisine.mp3"]
     ],
     "situation": "Le livreur ne trouve pas le bon appartement. La boîte porte deux noms.",
     "goal": "Je peux indiquer où livrer un colis.",
@@ -122,9 +122,9 @@
     "title": "Ça ne marche pas !",
     "topic": "Les pannes à la maison",
     "words": [
-      ["la serrure", "/lib/images/vocabulaire/maison/serrure.webp"],
-      ["la porte", "/lib/images/vocabulaire/maison/porte.webp"],
-      ["la clé", "/lib/images/vocabulaire/objets/cle.webp"]
+      ["la serrure", "/lib/images/vocabulaire/maison/serrure.webp", "/lib/audio/vocabulaire/maison/serrure.mp3"],
+      ["la porte", "/lib/images/vocabulaire/maison/porte.webp", "/lib/audio/vocabulaire/maison/porte.mp3"],
+      ["la clé", "/lib/images/vocabulaire/objets/cle.webp", "/lib/audio/vocabulaire/objets/cle.mp3"]
     ],
     "situation": "La porte reste bloquée. La personne attend dehors sans savoir où aller.",
     "goal": "Je peux faire venir un serrurier.",
@@ -151,9 +151,9 @@
     "title": "Respectons notre immeuble !",
     "topic": "Les règles à l’école et dans l’immeuble",
     "words": [
-      ["l’ascenseur", "/lib/images/vocabulaire/maison/ascenseur.webp"],
-      ["le chien", "/lib/images/vocabulaire/animaux-ferme-compagnie/chien.webp"],
-      ["la poubelle", "/lib/images/vocabulaire/objets/poubelle.webp"]
+      ["l’ascenseur", "/lib/images/vocabulaire/maison/ascenseur.webp", "/lib/audio/vocabulaire/maison/ascenseur.mp3"],
+      ["le chien", "/lib/images/vocabulaire/animaux-ferme-compagnie/chien.webp", "/lib/audio/vocabulaire/animaux-ferme-compagnie/chien.mp3"],
+      ["la poubelle", "/lib/images/vocabulaire/objets/poubelle.webp", "/lib/audio/vocabulaire/objets/poubelle.mp3"]
     ],
     "situation": "Une nouvelle voisine arrive à vélo. Elle demande où le ranger et comment recevoir son courrier.",
     "goal": "Je peux accueillir une voisine et expliquer les règles.",
@@ -180,9 +180,9 @@
     "title": "Le cours commence à quelle heure ?",
     "topic": "L’école et l’université",
     "words": [
-      ["l’étudiant", "/lib/images/vocabulaire/metiers/étudiant.webp"],
-      ["le livre", "/lib/images/vocabulaire/ecole-bureau/livre.webp"],
-      ["l’emploi du temps", "/lib/images/vocabulaire/heure-horloge/emploi-du-temps.webp"]
+      ["l’étudiant", "/lib/images/vocabulaire/metiers/étudiant.webp", "/lib/audio/vocabulaire/metiers/étudiant.mp3"],
+      ["le livre", "/lib/images/vocabulaire/ecole-bureau/livre.webp", "/lib/audio/vocabulaire/ecole-bureau/livre.mp3"],
+      ["l’emploi du temps", "/lib/images/vocabulaire/heure-horloge/emploi-du-temps.webp", "/lib/audio/vocabulaire/heure-horloge/emploi-du-temps.mp3"]
     ],
     "situation": "Un nouvel élève se perd entre l’accueil et le secrétariat. Il n’a pas de stylo.",
     "goal": "Je peux retirer ma carte d’élève.",
@@ -209,9 +209,9 @@
     "title": "Je me couche tôt.",
     "topic": "La journée et les habitudes",
     "words": [
-      ["le réveil", "/lib/images/vocabulaire/objets/réveil.webp"],
-      ["la brosse à dents", "/lib/images/vocabulaire/hygiene/brosse-a-dents.webp"],
-      ["le petit déjeuner", "/lib/images/vocabulaire/aliments/petit-dejeuner.webp"]
+      ["le réveil", "/lib/images/vocabulaire/objets/réveil.webp", "/lib/audio/vocabulaire/journee/réveil.mp3"],
+      ["la brosse à dents", "/lib/images/vocabulaire/hygiene/brosse-a-dents.webp", "/lib/audio/vocabulaire/sante/brosse-a-dents.mp3"],
+      ["le petit déjeuner", "/lib/images/vocabulaire/aliments/petit-dejeuner.webp", "/lib/audio/vocabulaire/aliments/petit-dejeuner.mp3"]
     ],
     "situation": "Deux personnes partagent la salle de bains. Elles doivent convenir d’un ordre de passage.",
     "goal": "Je peux organiser le matin avant les cours.",
@@ -238,9 +238,9 @@
     "title": "C’est une collègue sérieuse.",
     "topic": "Le travail et les collègues",
     "words": [
-      ["l’agrafeuse", "/lib/images/vocabulaire/ecole-bureau/agrafeuse.webp"],
-      ["l’imprimante", "/lib/images/vocabulaire/technologie/imprimante.webp"],
-      ["les ciseaux", "/lib/images/vocabulaire/ecole-bureau/ciseaux.webp"]
+      ["l’agrafeuse", "/lib/images/vocabulaire/ecole-bureau/agrafeuse.webp", "/lib/audio/vocabulaire/ecole-bureau/agrafeuse.mp3"],
+      ["l’imprimante", "/lib/images/vocabulaire/technologie/imprimante.webp", "/lib/audio/vocabulaire/objets/imprimante.mp3"],
+      ["les ciseaux", "/lib/images/vocabulaire/ecole-bureau/ciseaux.webp", "/lib/audio/vocabulaire/nourriture/ciseaux.mp3"]
     ],
     "situation": "Le bureau accueille Maya. L’équipe doit lui montrer son poste.",
     "goal": "Je peux présenter une nouvelle collègue.",
@@ -267,9 +267,9 @@
     "title": "Ça me plaît !",
     "topic": "Les achats en magasin",
     "words": [
-      ["la robe", "/lib/images/vocabulaire/vetements/robe.webp"],
-      ["le pantalon", "/lib/images/vocabulaire/vetements/pantalon.webp"],
-      ["l’écharpe", "/lib/images/vocabulaire/vetements/écharpe.webp"]
+      ["la robe", "/lib/images/vocabulaire/vetements/robe.webp", "/lib/audio/vocabulaire/vetements/robe.mp3"],
+      ["le pantalon", "/lib/images/vocabulaire/vetements/pantalon.webp", "/lib/audio/vocabulaire/vetements/pantalon.mp3"],
+      ["l’écharpe", "/lib/images/vocabulaire/vetements/écharpe.webp", "/lib/audio/vocabulaire/vetements/écharpe.mp3"]
     ],
     "situation": "La veste de la vitrine est trop petite. Le client dispose de 40 francs.",
     "goal": "Je peux demander une autre taille en magasin.",
@@ -296,9 +296,9 @@
     "title": "Je suis végétarien !",
     "topic": "Commander au restaurant",
     "words": [
-      ["la carotte", "/lib/images/vocabulaire/legumes/carotte.webp"],
-      ["la poire", "/lib/images/vocabulaire/fruits/poire.webp"],
-      ["la soupe", "/lib/images/vocabulaire/aliments/soupe.webp"]
+      ["la carotte", "/lib/images/vocabulaire/legumes/carotte.webp", "/lib/audio/vocabulaire/legumes/carotte.mp3"],
+      ["la poire", "/lib/images/vocabulaire/fruits/poire.webp", "/lib/audio/vocabulaire/fruits/poire.mp3"],
+      ["la soupe", "/lib/images/vocabulaire/aliments/soupe.webp", "/lib/audio/vocabulaire/nourriture/soupe.mp3"]
     ],
     "situation": "La personne veut un repas sans viande et une boisson. Un plat est épuisé.",
     "goal": "Je peux commander à la cantine.",
@@ -325,9 +325,9 @@
     "title": "Une tarte pour combien ?",
     "topic": "À la boulangerie",
     "words": [
-      ["la baguette", "/lib/images/vocabulaire/aliments/baguette.webp"],
-      ["le croissant", "/lib/images/vocabulaire/aliments/croissant.webp"],
-      ["la tarte", "/lib/images/vocabulaire/desserts/tarte.webp"]
+      ["la baguette", "/lib/images/vocabulaire/aliments/baguette.webp", "/lib/audio/vocabulaire/aliments/baguette.mp3"],
+      ["le croissant", "/lib/images/vocabulaire/aliments/croissant.webp", "/lib/audio/vocabulaire/aliments/croissant.mp3"],
+      ["la tarte", "/lib/images/vocabulaire/desserts/tarte.webp", "/lib/audio/vocabulaire/desserts/tarte.mp3"]
     ],
     "situation": "Le groupe partage un goûter. Une personne supplémentaire arrive.",
     "goal": "Je peux commander pour une fête à la boulangerie.",
@@ -354,9 +354,9 @@
     "title": "J’ai mal à la gorge !",
     "topic": "Chez le médecin",
     "words": [
-      ["le genou", "/lib/images/vocabulaire/corps/genou.webp"],
-      ["l’oreille", "/lib/images/vocabulaire/corps/oreille.webp"],
-      ["la main", "/lib/images/vocabulaire/corps/main.webp"]
+      ["le genou", "/lib/images/vocabulaire/corps/genou.webp", "/lib/audio/vocabulaire/corps/genou.mp3"],
+      ["l’oreille", "/lib/images/vocabulaire/corps/oreille.webp", "/lib/audio/vocabulaire/corps/oreille.mp3"],
+      ["la main", "/lib/images/vocabulaire/corps/main.webp", "/lib/audio/vocabulaire/corps/main.mp3"]
     ],
     "situation": "Un personnage a mal au genou. Il peut venir au cabinet uniquement le matin.",
     "goal": "Je peux dire où j’ai mal et obtenir un rendez-vous.",
@@ -383,9 +383,9 @@
     "title": "Vous devez prendre deux comprimés le matin.",
     "topic": "À la pharmacie",
     "words": [
-      ["le pansement", "/lib/images/vocabulaire/sante/pansement.webp"],
+      ["le pansement", "/lib/images/vocabulaire/sante/pansement.webp", "/lib/audio/vocabulaire/sante/pansement.mp3"],
       ["les comprimés", "/lib/images/vocabulaire/sante/comprime.webp"],
-      ["l’ordonnance", "/lib/images/vocabulaire/sante/ordonnance.webp"]
+      ["l’ordonnance", "/lib/images/vocabulaire/sante/ordonnance.webp", "/lib/audio/vocabulaire/sante/ordonnance.mp3"]
     ],
     "situation": "Un message indique que le produit est prêt. La personne ignore ce qu’elle doit apporter.",
     "goal": "Je peux retirer un produit à la pharmacie.",
@@ -412,8 +412,8 @@
     "title": "Quel bus va à la mairie ?",
     "topic": "Se déplacer en ville",
     "words": [
-      ["le bus", "/lib/images/vocabulaire/transports/bus.webp"],
-      ["la mairie", "/lib/images/vocabulaire/ville/mairie.webp"],
+      ["le bus", "/lib/images/vocabulaire/transports/bus.webp", "/lib/audio/vocabulaire/transports/bus.mp3"],
+      ["la mairie", "/lib/images/vocabulaire/ville/mairie.webp", "/lib/audio/vocabulaire/ville/mairie.mp3"],
       ["le feu tricolore", "/lib/images/vocabulaire/ville/feu-rouge.webp"]
     ],
     "situation": "Un rendez-vous approche. Le bus habituel ne passe pas aujourd’hui.",
@@ -441,9 +441,9 @@
     "title": "Tu vas où ?",
     "topic": "Les villes, les trajets et les horaires",
     "words": [
-      ["le train", "/lib/images/vocabulaire/transports/train.webp"],
-      ["la voiture", "/lib/images/vocabulaire/transports/voiture.webp"],
-      ["l’autocar", "/lib/images/vocabulaire/transports/autocar.webp"]
+      ["le train", "/lib/images/vocabulaire/transports/train.webp", "/lib/audio/vocabulaire/transports/train.mp3"],
+      ["la voiture", "/lib/images/vocabulaire/transports/voiture.webp", "/lib/audio/vocabulaire/transports/voiture.mp3"],
+      ["l’autocar", "/lib/images/vocabulaire/transports/autocar.webp", "/lib/audio/vocabulaire/transports/autocar.mp3"]
     ],
     "situation": "Un proche attend à Fribourg avant 11 h. Un train est retardé.",
     "goal": "Je peux choisir un train et prévenir un proche.",
@@ -470,9 +470,9 @@
     "title": "J’ai un vol pour Bruxelles.",
     "topic": "Prendre l’avion",
     "words": [
-      ["l’avion", "/lib/images/vocabulaire/transports/avion.webp"],
-      ["le passeport", "/lib/images/vocabulaire/voyage/passeport.webp"],
-      ["la valise", "/lib/images/vocabulaire/voyage/valise.webp"]
+      ["l’avion", "/lib/images/vocabulaire/transports/avion.webp", "/lib/audio/vocabulaire/transports/avion.mp3"],
+      ["le passeport", "/lib/images/vocabulaire/voyage/passeport.webp", "/lib/audio/vocabulaire/voyage/passeport.mp3"],
+      ["la valise", "/lib/images/vocabulaire/voyage/valise.webp", "/lib/audio/vocabulaire/voyage/valise.mp3"]
     ],
     "situation": "Deux voyageurs vont en Italie. Le panneau ne correspond plus à l’annonce.",
     "goal": "Je peux rejoindre la bonne porte d’embarquement.",
@@ -499,9 +499,9 @@
     "title": "On voudrait réserver pour 2 nuits.",
     "topic": "Réserver un hébergement",
     "words": [
-      ["la tente", "/lib/images/vocabulaire/loisirs/tente.webp"],
+      ["la tente", "/lib/images/vocabulaire/loisirs/tente.webp", "/lib/audio/vocabulaire/objets/tente.mp3"],
       ["la chambre d’hôtel", "/lib/images/vocabulaire/voyage/chambre-double.webp"],
-      ["le lac", "/lib/images/vocabulaire/nature/lac.webp"]
+      ["le lac", "/lib/images/vocabulaire/nature/lac.webp", "/lib/audio/vocabulaire/nature/lac.mp3"]
     ],
     "situation": "Deux amis arrivent à l’hôtel le 12 juin. Il n’y a plus de chambre double.",
     "goal": "Je peux réserver une nuit près d’un lac.",
@@ -528,9 +528,9 @@
     "title": "Il fait beau, on fait du vélo !",
     "topic": "Les sports et la météo",
     "words": [
-      ["le vélo", "/lib/images/vocabulaire/transports/vélo.webp"],
-      ["la neige", "/lib/images/vocabulaire/meteo/neige.webp"],
-      ["le soleil", "/lib/images/vocabulaire/meteo/soleil.webp"]
+      ["le vélo", "/lib/images/vocabulaire/transports/vélo.webp", "/lib/audio/vocabulaire/transports/vélo.mp3"],
+      ["la neige", "/lib/images/vocabulaire/meteo/neige.webp", "/lib/audio/vocabulaire/meteo/neige.mp3"],
+      ["le soleil", "/lib/images/vocabulaire/meteo/soleil.webp", "/lib/audio/vocabulaire/meteo/soleil.mp3"]
     ],
     "situation": "Le groupe prévoit du vélo, mais le temps change. Il reste une activité en salle.",
     "goal": "Je peux adapter une activité sportive à la météo.",
@@ -557,9 +557,9 @@
     "title": "On va voir ce spectacle ?",
     "topic": "Les sorties culturelles",
     "words": [
-      ["la danseuse", "/lib/images/vocabulaire/metiers/danseuse.webp"],
-      ["la chanteuse", "/lib/images/vocabulaire/metiers/chanteuse.webp"],
-      ["le peintre", "/lib/images/vocabulaire/metiers/peintre.webp"]
+      ["la danseuse", "/lib/images/vocabulaire/metiers/danseuse.webp", "/lib/audio/vocabulaire/loisirs/danseuse.mp3"],
+      ["la chanteuse", "/lib/images/vocabulaire/metiers/chanteuse.webp", "/lib/audio/vocabulaire/objets/chanteuse.mp3"],
+      ["le peintre", "/lib/images/vocabulaire/metiers/peintre.webp", "/lib/audio/vocabulaire/metiers/peintre.mp3"]
     ],
     "situation": "Un groupe souhaite voir un spectacle. Une seule séance a encore des places.",
     "goal": "Je peux m’inscrire à une sortie culturelle.",
@@ -586,9 +586,9 @@
     "title": "Je préfère acheter un lave-linge d’occasion.",
     "topic": "Acheter, payer et retourner un produit",
     "words": [
-      ["le lave-linge", "/lib/images/vocabulaire/electromenager/lave-linge.webp"],
-      ["le ticket de caisse", "/lib/images/vocabulaire/argent-administration/ticket-de-caisse.webp"],
-      ["la carte bancaire", "/lib/images/vocabulaire/argent-administration/carte-de-credit.webp"]
+      ["le lave-linge", "/lib/images/vocabulaire/electromenager/lave-linge.webp", "/lib/audio/vocabulaire/electromenager/lave-linge.mp3"],
+      ["le ticket de caisse", "/lib/images/vocabulaire/argent-administration/ticket-de-caisse.webp", "/lib/audio/vocabulaire/argent-administration/ticket-de-caisse.mp3"],
+      ["la carte bancaire", "/lib/images/vocabulaire/argent-administration/carte-de-credit.webp", "/lib/audio/vocabulaire/technologie/carte-bancaire.mp3"]
     ],
     "situation": "Un téléphone neuf ne s’allume plus. Il faut identifier la commande et savoir comment le renvoyer.",
     "goal": "Je peux obtenir un bon de retour.",
@@ -615,9 +615,9 @@
     "title": "C’est un ticket commun pour le parking et le tram ?",
     "topic": "Choisir un moyen de transport",
     "words": [
-      ["le tramway", "/lib/images/vocabulaire/transports/tramway.webp"],
-      ["le parking", "/lib/images/vocabulaire/ville/parking.webp"],
-      ["la station-service", "/lib/images/vocabulaire/ville/station-service.webp"]
+      ["le tramway", "/lib/images/vocabulaire/transports/tramway.webp", "/lib/audio/vocabulaire/transports/tramway.mp3"],
+      ["le parking", "/lib/images/vocabulaire/ville/parking.webp", "/lib/audio/vocabulaire/ville/parking.mp3"],
+      ["la station-service", "/lib/images/vocabulaire/ville/station-service.webp", "/lib/audio/vocabulaire/ville/station-service.mp3"]
     ],
     "situation": "Une amie attend à la station Victor Hugo pour rejoindre un atelier. Des travaux changent le trajet.",
     "goal": "Je peux modifier un trajet et prévenir une amie.",
@@ -644,9 +644,9 @@
     "title": "Les nouveaux locataires vont emménager demain.",
     "topic": "Chercher un logement et déménager",
     "words": [
-      ["la clé", "/lib/images/vocabulaire/objets/cle.webp"],
-      ["le camion", "/lib/images/vocabulaire/transports/camion.webp"],
-      ["le canapé", "/lib/images/vocabulaire/maison/canape.webp"]
+      ["la clé", "/lib/images/vocabulaire/objets/cle.webp", "/lib/audio/vocabulaire/objets/cle.mp3"],
+      ["le camion", "/lib/images/vocabulaire/transports/camion.webp", "/lib/audio/vocabulaire/transports/camion.mp3"],
+      ["le canapé", "/lib/images/vocabulaire/maison/canape.webp", "/lib/audio/vocabulaire/maison/canape.mp3"]
     ],
     "situation": "Une personne cherche un studio. Elle travaille le matin et doit préparer son dossier.",
     "goal": "Je peux confirmer la visite d’un appartement.",
@@ -673,9 +673,9 @@
     "title": "Je voudrais renouveler mon titre de séjour.",
     "topic": "Les démarches administratives",
     "words": [
-      ["le distributeur de billets", "/lib/images/vocabulaire/argent-administration/distributeur-de-billets.webp"],
-      ["la carte SIM", "/lib/images/vocabulaire/technologie/carte-sim.webp"],
-      ["le tampon", "/lib/images/vocabulaire/argent-administration/tampon.webp"]
+      ["le distributeur de billets", "/lib/images/vocabulaire/argent-administration/distributeur-de-billets.webp", "/lib/audio/vocabulaire/argent-administration/distributeur-de-billets.mp3"],
+      ["la carte SIM", "/lib/images/vocabulaire/technologie/carte-sim.webp", "/lib/audio/vocabulaire/technologie/carte-sim.mp3"],
+      ["le tampon", "/lib/images/vocabulaire/argent-administration/tampon.webp", "/lib/audio/vocabulaire/argent-administration/tampon.mp3"]
     ],
     "situation": "La commune fictive demande un justificatif. La personne veut conserver une preuve de son envoi.",
     "goal": "Je peux annoncer un changement d’adresse.",
@@ -702,9 +702,9 @@
     "title": "Tu regardes les infos sur quelle chaîne ?",
     "topic": "L’actualité et les repères historiques",
     "words": [
-      ["la télécommande", "/lib/images/vocabulaire/technologie/télécommande.webp"],
-      ["la radio", "/lib/images/vocabulaire/technologie/radio.webp"],
-      ["la télévision", "/lib/images/vocabulaire/technologie/télévision.webp"]
+      ["la télécommande", "/lib/images/vocabulaire/technologie/télécommande.webp", "/lib/audio/vocabulaire/objets/télécommande.mp3"],
+      ["la radio", "/lib/images/vocabulaire/technologie/radio.webp", "/lib/audio/vocabulaire/actualite/radio.mp3"],
+      ["la télévision", "/lib/images/vocabulaire/technologie/télévision.webp", "/lib/audio/vocabulaire/actualite/télévision.mp3"]
     ],
     "situation": "Une classe prépare une sortie sur l’histoire suisse. Une ancienne annonce circule encore.",
     "goal": "Je peux corriger une information sur une exposition.",
@@ -731,9 +731,9 @@
     "title": "Ça te dit de venir pique-niquer ?",
     "topic": "Inviter et répondre à une invitation",
     "words": [
-      ["le pique-nique", "/lib/images/vocabulaire/loisirs/pique-nique.webp"],
-      ["le bouquet", "/lib/images/vocabulaire/plantes/bouquet.webp"],
-      ["la boîte de chocolats", "/lib/images/vocabulaire/desserts/boite-de-chocolats.webp"]
+      ["le pique-nique", "/lib/images/vocabulaire/loisirs/pique-nique.webp", "/lib/audio/vocabulaire/loisirs/pique-nique.mp3"],
+      ["le bouquet", "/lib/images/vocabulaire/plantes/bouquet.webp", "/lib/audio/vocabulaire/objets/bouquet.mp3"],
+      ["la boîte de chocolats", "/lib/images/vocabulaire/desserts/boite-de-chocolats.webp", "/lib/audio/vocabulaire/desserts/boite-de-chocolats.mp3"]
     ],
     "situation": "Un voisin invite la classe à un pique-nique. L’élève ne peut arriver qu’à midi.",
     "goal": "Je peux répondre à une invitation selon le destinataire.",
@@ -760,9 +760,9 @@
     "title": "Aujourd’hui il y a une soirée salsa !",
     "topic": "Faire de nouvelles rencontres",
     "words": [
-      ["la danse", "/lib/images/vocabulaire/loisirs/danse.webp"],
-      ["le jeu de cartes", "/lib/images/vocabulaire/loisirs/jeu-de-cartes.webp"],
-      ["le téléphone portable", "/lib/images/vocabulaire/technologie/smartphone.webp"]
+      ["la danse", "/lib/images/vocabulaire/loisirs/danse.webp", "/lib/audio/vocabulaire/loisirs/danse.mp3"],
+      ["le jeu de cartes", "/lib/images/vocabulaire/loisirs/jeu-de-cartes.webp", "/lib/audio/vocabulaire/loisirs/jeu-de-cartes.mp3"],
+      ["le téléphone portable", "/lib/images/vocabulaire/technologie/smartphone.webp", "/lib/audio/vocabulaire/technologie/telephone-portable.mp3"]
     ],
     "situation": "Une personne veut pratiquer le français et cherche une rencontre ouverte aux débutants.",
     "goal": "Je peux rejoindre un groupe de conversation.",
@@ -789,9 +789,9 @@
     "title": "On mangera et on dansera dehors !",
     "topic": "Organiser une fête ou une sortie",
     "words": [
-      ["le cadeau", "/lib/images/vocabulaire/objets/cadeau.webp"],
-      ["les mariés", "/lib/images/vocabulaire/famille-personnes/mariés.webp"],
-      ["le barbecue", "/lib/images/vocabulaire/loisirs/barbecue.webp"]
+      ["le cadeau", "/lib/images/vocabulaire/objets/cadeau.webp", "/lib/audio/vocabulaire/nourriture/cadeau.mp3"],
+      ["les mariés", "/lib/images/vocabulaire/famille-personnes/mariés.webp", "/lib/audio/vocabulaire/famille-personnes/mariés.mp3"],
+      ["le barbecue", "/lib/images/vocabulaire/loisirs/barbecue.webp", "/lib/audio/vocabulaire/loisirs/barbecue.mp3"]
     ],
     "situation": "La classe attend 24 personnes et dispose de 80 CHF. Il faut annoncer un choix réaliste.",
     "goal": "Je peux choisir une salle pour la fête de classe.",
@@ -818,9 +818,9 @@
     "title": "C’est une fête que nous organisons en fin d’année.",
     "topic": "Participer à la vie scolaire",
     "words": [
-      ["le cartable", "/lib/images/vocabulaire/ecole-bureau/cartable.webp"],
-      ["le tableau blanc", "/lib/images/vocabulaire/ecole-bureau/tableau-blanc.webp"],
-      ["l’élève", "/lib/images/vocabulaire/ecole-bureau/élève.webp"]
+      ["le cartable", "/lib/images/vocabulaire/ecole-bureau/cartable.webp", "/lib/audio/vocabulaire/ecole/cartable.mp3"],
+      ["le tableau blanc", "/lib/images/vocabulaire/ecole-bureau/tableau-blanc.webp", "/lib/audio/vocabulaire/ecole-bureau/tableau-blanc.mp3"],
+      ["l’élève", "/lib/images/vocabulaire/ecole-bureau/élève.webp", "/lib/audio/vocabulaire/ecole-bureau/élève.mp3"]
     ],
     "situation": "Une personne accompagne un élève qui a besoin d’aide pour ses devoirs. Elle doit comprendre un avis de l’école.",
     "goal": "Je peux préparer une rencontre à l’école.",
@@ -849,7 +849,7 @@
     "words": [
       ["l’aide aux devoirs", "/lib/images/vocabulaire/actions/aider-aux-devoirs.webp"],
       ["le tri des déchets", "/lib/images/vocabulaire/autre/recyclage.webp"],
-      ["le jardinage", "/lib/images/vocabulaire/loisirs/jardinage.webp"]
+      ["le jardinage", "/lib/images/vocabulaire/loisirs/jardinage.webp", "/lib/audio/vocabulaire/loisirs/jardinage.mp3"]
     ],
     "situation": "Une famille donne des objets. Le vélo a un pneu à changer et l’association refuse certains dons.",
     "goal": "Je peux organiser un don à une association.",
@@ -876,9 +876,9 @@
     "title": "On y mange quels types de plats ?",
     "topic": "Parler de cuisine et de restaurants",
     "words": [
-      ["la passoire", "/lib/images/vocabulaire/cuisine/passoire.webp"],
-      ["le fouet", "/lib/images/vocabulaire/cuisine/fouet.webp"],
-      ["la casserole", "/lib/images/vocabulaire/cuisine/casserole.webp"]
+      ["la passoire", "/lib/images/vocabulaire/cuisine/passoire.webp", "/lib/audio/vocabulaire/journee/passoire.mp3"],
+      ["le fouet", "/lib/images/vocabulaire/cuisine/fouet.webp", "/lib/audio/vocabulaire/cuisine/fouet.mp3"],
+      ["la casserole", "/lib/images/vocabulaire/cuisine/casserole.webp", "/lib/audio/vocabulaire/cuisine/casserole.mp3"]
     ],
     "situation": "Un groupe sort à midi. Une participante doit repartir à 13 h et cherche un repas sans viande.",
     "goal": "Je peux conseiller un restaurant à un groupe.",
@@ -905,9 +905,9 @@
     "title": "Je peux m’inscrire pour samedi prochain ?",
     "topic": "S’inscrire à une activité de loisir",
     "words": [
-      ["les échecs", "/lib/images/vocabulaire/loisirs/échecs.webp"],
-      ["la couture", "/lib/images/vocabulaire/loisirs/couture.webp"],
-      ["la peinture", "/lib/images/vocabulaire/loisirs/peinture.webp"]
+      ["les échecs", "/lib/images/vocabulaire/loisirs/échecs.webp", "/lib/audio/vocabulaire/objets/échecs.mp3"],
+      ["la couture", "/lib/images/vocabulaire/loisirs/couture.webp", "/lib/audio/vocabulaire/loisirs/couture.mp3"],
+      ["la peinture", "/lib/images/vocabulaire/loisirs/peinture.webp", "/lib/audio/vocabulaire/objets/peinture.mp3"]
     ],
     "situation": "Une élève souhaite essayer une activité après les cours sans acheter de matériel.",
     "goal": "Je peux demander une séance d’essai.",
@@ -934,9 +934,9 @@
     "title": "J’adore cuisiner ! Ça me détend.",
     "topic": "Les loisirs et le week-end",
     "words": [
-      ["la guitare", "/lib/images/vocabulaire/musique/guitare.webp"],
+      ["la guitare", "/lib/images/vocabulaire/musique/guitare.webp", "/lib/audio/vocabulaire/loisirs/guitare.mp3"],
       ["le tournage d’un film", "/lib/images/vocabulaire/actions/tournage-de-film.webp"],
-      ["la lecture", "/lib/images/vocabulaire/loisirs/lecture.webp"]
+      ["la lecture", "/lib/images/vocabulaire/loisirs/lecture.webp", "/lib/audio/vocabulaire/loisirs/lecture.mp3"]
     ],
     "situation": "Une personne raconte une sortie et veut la proposer à un ami qui préfère les activités calmes.",
     "goal": "Je peux proposer une activité après le week-end.",
@@ -963,9 +963,9 @@
     "title": "Alors, tu passes de bonnes vacances ?",
     "topic": "Les vacances et les sorties",
     "words": [
-      ["le parasol", "/lib/images/vocabulaire/objets/parasol.webp"],
-      ["le voilier", "/lib/images/vocabulaire/transports/voilier.webp"],
-      ["les palmes", "/lib/images/vocabulaire/sports/palmes.webp"]
+      ["le parasol", "/lib/images/vocabulaire/objets/parasol.webp", "/lib/audio/vocabulaire/objets/parasol.mp3"],
+      ["le voilier", "/lib/images/vocabulaire/transports/voilier.webp", "/lib/audio/vocabulaire/transports/voilier.mp3"],
+      ["les palmes", "/lib/images/vocabulaire/sports/palmes.webp", "/lib/audio/vocabulaire/sports/palmes.mp3"]
     ],
     "situation": "Une famille hésite entre la plage et un musée. Elle veut garder une solution en cas de mauvais temps.",
     "goal": "Je peux préparer une sortie de vacances malgré la pluie.",
@@ -992,9 +992,9 @@
     "title": "Comment est-ce que je dois me soigner ?",
     "topic": "Expliquer un souci de santé",
     "words": [
-      ["le thermomètre", "/lib/images/vocabulaire/sante/thermometre.webp"],
-      ["la radiographie", "/lib/images/vocabulaire/sante/radiographie.webp"],
-      ["les béquilles", "/lib/images/vocabulaire/sante/béquilles.webp"]
+      ["le thermomètre", "/lib/images/vocabulaire/sante/thermometre.webp", "/lib/audio/vocabulaire/sante/thermometre.mp3"],
+      ["la radiographie", "/lib/images/vocabulaire/sante/radiographie.webp", "/lib/audio/vocabulaire/sante/radiographie.mp3"],
+      ["les béquilles", "/lib/images/vocabulaire/sante/béquilles.webp", "/lib/audio/vocabulaire/sante/béquilles.mp3"]
     ],
     "situation": "Nora a mal à une dent depuis hier. Son rendez-vous est annulé. Elle est disponible le matin.",
     "goal": "Je peux décrire une douleur et déplacer un rendez-vous.",
@@ -1021,9 +1021,9 @@
     "title": "Alors le parcours santé, c’était comment ?",
     "topic": "Faire du sport et donner son avis",
     "words": [
-      ["le stade", "/lib/images/vocabulaire/ville/stade.webp"],
-      ["la raquette de tennis", "/lib/images/vocabulaire/sports/raquette-de-tennis.webp"],
-      ["la médaille", "/lib/images/vocabulaire/sports/médaille.webp"]
+      ["le stade", "/lib/images/vocabulaire/ville/stade.webp", "/lib/audio/vocabulaire/objets/stade.mp3"],
+      ["la raquette de tennis", "/lib/images/vocabulaire/sports/raquette-de-tennis.webp", "/lib/audio/vocabulaire/sports/raquette-de-tennis.mp3"],
+      ["la médaille", "/lib/images/vocabulaire/sports/médaille.webp", "/lib/audio/vocabulaire/objets/médaille.mp3"]
     ],
     "situation": "Une personne allait au stade après le travail. Elle finit à 18 h et l’entraînement change.",
     "goal": "Je peux prévenir mon club après un changement d’horaire.",
@@ -1050,9 +1050,9 @@
     "title": "Il ne faut pas manger trop d’aliments gras.",
     "topic": "Manger équilibré",
     "words": [
-      ["les céréales", "/lib/images/vocabulaire/aliments/céréales.webp"],
-      ["le poisson", "/lib/images/vocabulaire/aliments/poisson.webp"],
-      ["le brocoli", "/lib/images/vocabulaire/legumes/brocoli.webp"]
+      ["les céréales", "/lib/images/vocabulaire/aliments/céréales.webp", "/lib/audio/vocabulaire/aliments/céréales.mp3"],
+      ["le poisson", "/lib/images/vocabulaire/aliments/poisson.webp", "/lib/audio/vocabulaire/aliments/poisson.mp3"],
+      ["le brocoli", "/lib/images/vocabulaire/legumes/brocoli.webp", "/lib/audio/vocabulaire/legumes/brocoli.mp3"]
     ],
     "situation": "Un personnage doit éviter les noix. La liste des ingrédients d’un plat a changé. Il veut poser la question à la cantine.",
     "goal": "Je peux vérifier un menu à la cantine.",
@@ -1079,9 +1079,9 @@
     "title": "C’est aussi vert et calme qu’un village.",
     "topic": "Comparer la ville et la campagne",
     "words": [
-      ["le gratte-ciel", "/lib/images/vocabulaire/ville/gratte-ciel.webp"],
-      ["la campagne", "/lib/images/vocabulaire/nature/campagne.webp"],
-      ["le pont", "/lib/images/vocabulaire/ville/pont.webp"]
+      ["le gratte-ciel", "/lib/images/vocabulaire/ville/gratte-ciel.webp", "/lib/audio/vocabulaire/objets/gratte-ciel.mp3"],
+      ["la campagne", "/lib/images/vocabulaire/nature/campagne.webp", "/lib/audio/vocabulaire/nature/campagne.mp3"],
+      ["le pont", "/lib/images/vocabulaire/ville/pont.webp", "/lib/audio/vocabulaire/objets/pont.mp3"]
     ],
     "situation": "Une personne cherche un endroit calme avec un trajet de moins de 25 minutes. Une nouvelle liaison est annoncée.",
     "goal": "Je peux choisir un quartier pour me loger.",
@@ -1108,9 +1108,9 @@
     "title": "J’arrête de stresser et j’apprends à me détendre.",
     "topic": "Prendre soin de soi",
     "words": [
-      ["l’oreiller", "/lib/images/vocabulaire/maison/oreiller.webp"],
-      ["le savon", "/lib/images/vocabulaire/hygiene/savon.webp"],
-      ["le peigne", "/lib/images/vocabulaire/hygiene/peigne.webp"]
+      ["l’oreiller", "/lib/images/vocabulaire/maison/oreiller.webp", "/lib/audio/vocabulaire/maison/oreiller.mp3"],
+      ["le savon", "/lib/images/vocabulaire/hygiene/savon.webp", "/lib/audio/vocabulaire/objets/savon.mp3"],
+      ["le peigne", "/lib/images/vocabulaire/hygiene/peigne.webp", "/lib/audio/vocabulaire/hygiene/peigne.mp3"]
     ],
     "situation": "Un personnage se sent stressé avant un exposé fictif à 14 h. Il aimerait répéter à l’écart.",
     "goal": "Je peux demander un moment au calme avant un oral.",
@@ -1137,8 +1137,8 @@
     "title": "J’ai envie de changer de métier.",
     "topic": "Choisir une formation",
     "words": [
-      ["le diplôme", "/lib/images/vocabulaire/ecole-bureau/diplôme.webp"],
-      ["la salle de classe", "/lib/images/vocabulaire/ecole-bureau/salle-de-classe.webp"],
+      ["le diplôme", "/lib/images/vocabulaire/ecole-bureau/diplôme.webp", "/lib/audio/vocabulaire/ecole-bureau/diplôme.mp3"],
+      ["la salle de classe", "/lib/images/vocabulaire/ecole-bureau/salle-de-classe.webp", "/lib/audio/vocabulaire/ecole-bureau/salle-de-classe.mp3"],
       ["le vidéoprojecteur", "/lib/images/vocabulaire/ecole-bureau/projecteur.webp"]
     ],
     "situation": "Une personne souhaite suivre des cours du soir. Elle doit vérifier les horaires et le coût avant de s’inscrire.",
@@ -1166,9 +1166,9 @@
     "title": "Je voudrais m’inscrire à Pôle Emploi.",
     "topic": "Chercher un stage ou un emploi",
     "words": [
-      ["la serveuse", "/lib/images/vocabulaire/metiers/serveuse.webp"],
-      ["le livreur", "/lib/images/vocabulaire/metiers/livreur.webp"],
-      ["la caissière", "/lib/images/vocabulaire/metiers/caissière.webp"]
+      ["la serveuse", "/lib/images/vocabulaire/metiers/serveuse.webp", "/lib/audio/vocabulaire/objets/serveuse.mp3"],
+      ["le livreur", "/lib/images/vocabulaire/metiers/livreur.webp", "/lib/audio/vocabulaire/metiers/livreur.mp3"],
+      ["la caissière", "/lib/images/vocabulaire/metiers/caissière.webp", "/lib/audio/vocabulaire/achats/caissière.mp3"]
     ],
     "situation": "Un candidat sans expérience peut travailler le matin. Une des deux offres vient de changer.",
     "goal": "Je peux sélectionner un stage accessible.",
@@ -1195,9 +1195,9 @@
     "title": "Comment se passe ta recherche d’emploi ?",
     "topic": "Répondre à une offre d’emploi",
     "words": [
-      ["l’ordinateur", "/lib/images/vocabulaire/technologie/ordinateur.webp"],
+      ["l’ordinateur", "/lib/images/vocabulaire/technologie/ordinateur.webp", "/lib/audio/vocabulaire/objets/ordinateur.mp3"],
       ["le téléphone fixe", "/lib/images/vocabulaire/technologie/téléphone.webp"],
-      ["l’enveloppe", "/lib/images/vocabulaire/argent-administration/enveloppe.webp"]
+      ["l’enveloppe", "/lib/images/vocabulaire/argent-administration/enveloppe.webp", "/lib/audio/vocabulaire/transports/enveloppe.mp3"]
     ],
     "situation": "Une personne a aidé à la bibliothèque. Elle cherche une place à l’accueil et doit choisir une expérience utile.",
     "goal": "Je peux envoyer une candidature ciblée.",
@@ -1224,9 +1224,9 @@
     "title": "Parlez-moi de votre expérience.",
     "topic": "Passer un entretien",
     "words": [
-      ["l’entretien d’embauche", "/lib/images/vocabulaire/actions/entretien-d-embauche.webp"],
-      ["le costume", "/lib/images/vocabulaire/vetements/costume.webp"],
-      ["le porte-documents", "/lib/images/vocabulaire/ecole-bureau/porte-documents.webp"]
+      ["l’entretien d’embauche", "/lib/images/vocabulaire/actions/entretien-d-embauche.webp", "/lib/audio/vocabulaire/actions/entretien-d-embauche.mp3"],
+      ["le costume", "/lib/images/vocabulaire/vetements/costume.webp", "/lib/audio/vocabulaire/vetements/costume.mp3"],
+      ["le porte-documents", "/lib/images/vocabulaire/ecole-bureau/porte-documents.webp", "/lib/audio/vocabulaire/objets/porte-documents.mp3"]
     ],
     "situation": "Une personne prépare un entretien. Elle confond le salaire annoncé et le montant versé sur une fiche fictive.",
     "goal": "Je peux demander une précision sur le salaire.",
@@ -1253,9 +1253,9 @@
     "title": "Je te souhaite la bienvenue dans l’entreprise !",
     "topic": "S’intégrer dans une entreprise",
     "words": [
-      ["la réunion", "/lib/images/vocabulaire/actions/reunion.webp"],
-      ["le badge", "/lib/images/vocabulaire/objets/badge.webp"],
-      ["la machine à café", "/lib/images/vocabulaire/electromenager/machine-à-café.webp"]
+      ["la réunion", "/lib/images/vocabulaire/actions/reunion.webp", "/lib/audio/vocabulaire/actions/reunion.mp3"],
+      ["le badge", "/lib/images/vocabulaire/objets/badge.webp", "/lib/audio/vocabulaire/objets/badge.mp3"],
+      ["la machine à café", "/lib/images/vocabulaire/electromenager/machine-à-café.webp", "/lib/audio/vocabulaire/electromenager/machine-à-café.mp3"]
     ],
     "situation": "Un nouveau collègue souhaite échanger son horaire du vendredi. Il doit obtenir un accord écrit.",
     "goal": "Je peux demander un changement de service.",

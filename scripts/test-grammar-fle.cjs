@@ -77,3 +77,14 @@ test('Les dossiers élèves ne contiennent ni script, ni corrigé ni balises éd
     }
   }
 })
+
+test('Chaque mot écouté correspond à la transcription de la banque de vocabulaire', () => {
+  const catalog = require(root + '/public/audio-catalog/vocabulaire.json')
+  const normalize = text => text.toLowerCase().replace(/^(la |les |le |l’)/, '').normalize('NFD').replace(/[^a-z]/g, '')
+  const words = courses.flatMap(l => l.words).filter(([, , url]) => url)
+  assert.ok(words.length >= 123)
+  for (const [word, , url] of words) {
+    assert.ok(fs.statSync(root + '/public' + url).size > 500, url)
+    assert.ok(catalog[url].transcripts.some(t => normalize(t.text) === normalize(word)), word)
+  }
+})

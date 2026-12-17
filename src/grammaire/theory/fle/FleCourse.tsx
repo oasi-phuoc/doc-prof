@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { courses, pages, parts, sequence, type Course, type Page, type Sheet } from './course'
 import { FlePage } from './FlePage'
+import { FleWordAudio } from './FleWordAudio'
 import './fle-course.css'
 
 const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
@@ -110,6 +111,7 @@ export function FleCourse({ onClose }: { onClose?: () => void }) {
           <span aria-live="polite">{index + 1} / {steps.length}</span>
           <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
         </div>
+        {page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
         {isQuestion(page) && <button type="button" aria-pressed={showAnswers} onClick={() => setCorrection(!correction)}>
           {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
         </button>}
