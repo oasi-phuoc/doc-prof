@@ -246707,17 +246707,20 @@
       "path": "/lib/images/maths/perimetres/scenes/cabane-noe.webp",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
-      "sha256": "e41678b2caa4cceb647f20a445a6be688b9eff4d8eb68e3be6ce786f8c7e30d0",
-      "visual_label": "Un homme mesure entre deux piquets",
+      "sha256": "cd2b5336c68cc51718f8caeff28aa29461be5dadba215933b632a70d36173c12",
+      "visual_label": "Un homme mesure l’emplacement d’une cabane entre deux piquets",
       "visual_keywords": [
-        "mètre ruban",
+        "cabane en bois",
+        "maquette",
         "piquets",
-        "planches de bois",
-        "bottes",
+        "mètre ruban",
+        "plan",
+        "équerre",
+        "crayon",
         "mesurer"
       ],
-      "current_label": "Un homme mesure entre deux piquets",
-      "current_keywords": "mètre ruban piquets planches de bois bottes mesurer",
+      "current_label": "Un homme mesure l’emplacement d’une cabane entre deux piquets",
+      "current_keywords": "cabane en bois maquette piquets mètre ruban plan équerre crayon mesurer",
       "provenance": {
         "method": "Scène originale générée individuellement sur fond transparent",
         "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
@@ -247241,17 +247244,20 @@
       "path": "/lib/images/maths/perimetres/scenes/bouton-decoratif.webp",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
-      "sha256": "bd7baa5d0946480aae12eb880575c088f684ee702908bf3b978cdd771812b0b4",
-      "visual_label": "Une couturière décore un coussin avec un bouton",
+      "sha256": "3178f7550a504adb3557d10f76ed01e416c17741ecf4c5eefd0c1f0767dc3dcd",
+      "visual_label": "Une femme coud un gros bouton jaune sur un coussin",
       "visual_keywords": [
-        "coussin",
-        "bouton",
         "couture",
-        "tissu",
-        "pelotes de fil"
+        "coussin",
+        "bouton jaune",
+        "aiguille",
+        "fil",
+        "bobines",
+        "panier",
+        "coudre"
       ],
-      "current_label": "Une couturière décore un coussin avec un bouton",
-      "current_keywords": "coussin bouton couture tissu pelotes de fil",
+      "current_label": "Une femme coud un gros bouton jaune sur un coussin",
+      "current_keywords": "couture coussin bouton jaune aiguille fil bobines panier coudre",
       "provenance": {
         "method": "Scène originale générée individuellement sur fond transparent",
         "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
@@ -247539,17 +247545,19 @@
       "path": "/lib/images/maths/perimetres/scenes/plan-du-club.webp",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
-      "sha256": "074795f42a7493f79427fcbc3c4b412855d2efa8902432c9b00c4ec552a83308",
-      "visual_label": "Un jeune prépare le plan d’une animation",
+      "sha256": "6e75bfc9a0ba233eff5640fd2da25d761c487a46fb81ed6c239a48338a0ec074",
+      "visual_label": "Un homme consulte le plan d’un parcours sur l’herbe",
       "visual_keywords": [
-        "table pliante",
+        "parcours",
         "plan",
-        "chasubles",
-        "anneaux",
-        "cônes"
+        "cerceaux",
+        "cônes de signalisation",
+        "fanions",
+        "terrain",
+        "herbe"
       ],
-      "current_label": "Un jeune prépare le plan d’une animation",
-      "current_keywords": "table pliante plan chasubles anneaux cônes",
+      "current_label": "Un homme consulte le plan d’un parcours sur l’herbe",
+      "current_keywords": "parcours plan cerceaux cônes de signalisation fanions terrain herbe",
       "provenance": {
         "method": "Scène originale générée individuellement sur fond transparent",
         "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
@@ -247578,17 +247586,18 @@
       "path": "/lib/images/maths/perimetres/scenes/bassin-essai.webp",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
-      "sha256": "3d280d844d95156b250056e936663f13b2dbe395418791c9bb67de4fa49b0357",
-      "visual_label": "Une femme mesure l’emplacement d’un bassin",
+      "sha256": "a22f9275c96325739695ae0f0608be1c22aa6d3ecdabf0c26022f67a925ec054",
+      "visual_label": "Une femme mesure un bassin rond avec un mètre ruban",
       "visual_keywords": [
-        "tuyau d’arrosage",
         "bassin",
+        "piscine hors sol",
         "mètre ruban",
-        "terre",
-        "plantes"
+        "eau",
+        "herbe",
+        "mesurer"
       ],
-      "current_label": "Une femme mesure l’emplacement d’un bassin",
-      "current_keywords": "tuyau d’arrosage bassin mètre ruban terre plantes",
+      "current_label": "Une femme mesure un bassin rond avec un mètre ruban",
+      "current_keywords": "bassin piscine hors sol mètre ruban eau herbe mesurer",
       "provenance": {
         "method": "Scène originale générée individuellement sur fond transparent",
         "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
