@@ -71,20 +71,20 @@ export function type1EntriesWithImages(
 const everyday = new Set(`
   abeille abricot aimant album ami animal anneau armoire assiette autobus avion baignoire balai
   balance baleine ballon banane baskets bateau bébé beignet biberon bicyclette bijou biscuit
-  blouson bobine bonbon bonnet bouchon bouquet bouteille brosse bureau cadeau café cahier câlin
+  blouson bobine bonbon bonjour bonnet bouchon bouquet bouteille brosse bureau cabine cadeau café cahier câlin
   camion canapé canard caneton carotte cartable casier casquette ceinture cerise chaise chambre
   chameau chapeau chargeur chaton chauffeur chaussettes chaussons chaussures chemise chenille
-  cheval cheveux chocolat cinéma ciseaux citron clavier cochon coiffeur coiffeuse collier couleur
-  courgette cousin cousine couteau crayon cuillère cuisine cycliste danseuse dauphin dessin domino
-  douche dragon drapeau écharpe échelle école écureuil éléphant épaule étoile facteur famille
+  cheval cheveux chiffon chocolat cinéma ciseaux citron clavier cochon coiffeur coiffeuse collier couleur
+  courgette cousin cousine couteau crayon cuillère cuisine cycliste danseuse dauphin déchets dessin domino
+  douche dragon drapeau écharpe échelle école écureuil éléphant épaule équipe étoile facteur famille
   farine fenêtre fermier fourchette fourmi fromage garage garçon gâteau genou girafe glaçon gomme
   grenouille guitare hamster haricot hibou hiver horloge hôtel image infirmière jambe jardin jeton
   jouet journal jupe kayak képi kiwi lama lapin lézard livre lunettes maillot main maison manteau
-  matelas matin melon métro miroir montagne moto moulin mouton musique nez nounours oignon oiseau
-  orange oreille oreiller panier pantalon papier papillon parapluie parent peinture pélican petit
-  photo piscine pizza placard poisson pomme portail poulain poulet poupée poussette pyjama radio
-  raisin renard repas réveil rideau robot ruban salade savon secours serpent soleil stylo tableau
-  tapis taxi téléphone ticket tiroir tomate tortue train tricycle trousse trousseau vélo village
+  matelas matin melon métro miroir monnaie montagne moto moulin mouton musique nez nounours oignon oiseau
+  orange oreille oreiller outil panier pantalon papier papillon parapluie parent patates peinture pélican petit
+  photo piscine pizza placard poisson pomme portail portrait poulain poulet poupée poussette pyjama radio
+  raisin renard repas réveil rideau robot roman ruban salade savon secours serpent soleil stylo tableau
+  tapis taxi téléphone ticket tiroir tomate tortue train tricycle trousse trousseau tunnel vélo village
   voiture zéro
 `.trim().split(/\s+/u))
 

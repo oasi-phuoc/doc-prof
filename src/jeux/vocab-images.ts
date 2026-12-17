@@ -178,6 +178,10 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "éventail",
         "src": "/lib/images/vocabulaire/accessoires/éventail.webp"
+      },
+      {
+        "label": "harnais",
+        "src": "/lib/images/vocabulaire/accessoires/harnais.webp"
       }
     ]
   },
@@ -537,6 +541,22 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "câlin",
         "src": "/lib/images/vocabulaire/actions/câlin.webp"
+      },
+      {
+        "label": "chagrin",
+        "src": "/lib/images/vocabulaire/actions/chagrin.webp"
+      },
+      {
+        "label": "frisson",
+        "src": "/lib/images/vocabulaire/actions/frisson.webp"
+      },
+      {
+        "label": "gourmand",
+        "src": "/lib/images/vocabulaire/actions/gourmand.webp"
+      },
+      {
+        "label": "bonjour",
+        "src": "/lib/images/vocabulaire/actions/bonjour.webp"
       }
     ]
   },
@@ -819,6 +839,14 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "fondue",
         "src": "/lib/images/vocabulaire/aliments/fondue.webp"
+      },
+      {
+        "label": "repas",
+        "src": "/lib/images/vocabulaire/aliments/repas.webp"
+      },
+      {
+        "label": "déjeuner",
+        "src": "/lib/images/vocabulaire/aliments/déjeuner.webp"
       }
     ]
   },
@@ -925,6 +953,26 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "sole",
         "src": "/lib/images/vocabulaire/animaux-aquatiques/sole.webp"
+      },
+      {
+        "label": "brochet",
+        "src": "/lib/images/vocabulaire/animaux-aquatiques/brochet.webp"
+      },
+      {
+        "label": "triton",
+        "src": "/lib/images/vocabulaire/animaux-aquatiques/triton.webp"
+      },
+      {
+        "label": "marsouin",
+        "src": "/lib/images/vocabulaire/animaux-aquatiques/marsouin.webp"
+      },
+      {
+        "label": "rémora",
+        "src": "/lib/images/vocabulaire/animaux-aquatiques/rémora.webp"
+      },
+      {
+        "label": "nautile",
+        "src": "/lib/images/vocabulaire/animaux-aquatiques/nautile.webp"
       }
     ]
   },
@@ -1175,6 +1223,34 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "chimpanzé",
         "src": "/lib/images/vocabulaire/animaux-sauvages/chimpanzé.webp"
+      },
+      {
+        "label": "hermine",
+        "src": "/lib/images/vocabulaire/animaux-sauvages/hermine.webp"
+      },
+      {
+        "label": "panthère",
+        "src": "/lib/images/vocabulaire/animaux-sauvages/panthère.webp"
+      },
+      {
+        "label": "puma",
+        "src": "/lib/images/vocabulaire/animaux-sauvages/puma.webp"
+      },
+      {
+        "label": "opossum",
+        "src": "/lib/images/vocabulaire/animaux-sauvages/opossum.webp"
+      },
+      {
+        "label": "ragondin",
+        "src": "/lib/images/vocabulaire/animaux-sauvages/ragondin.webp"
+      },
+      {
+        "label": "tamanoir",
+        "src": "/lib/images/vocabulaire/animaux-sauvages/tamanoir.webp"
+      },
+      {
+        "label": "guenon",
+        "src": "/lib/images/vocabulaire/animaux-sauvages/guenon.webp"
       }
     ]
   },
@@ -1309,6 +1385,10 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "tirelire",
         "src": "/lib/images/vocabulaire/argent-administration/tirelire.webp"
+      },
+      {
+        "label": "monnaie",
+        "src": "/lib/images/vocabulaire/argent-administration/monnaie.webp"
       }
     ]
   },
@@ -1691,6 +1771,14 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "extraterrestre",
         "src": "/lib/images/vocabulaire/ciel-espace/extraterrestre.webp"
+      },
+      {
+        "label": "étoiles",
+        "src": "/lib/images/vocabulaire/ciel-espace/étoiles.webp"
+      },
+      {
+        "label": "étoile",
+        "src": "/lib/images/vocabulaire/ciel-espace/étoile.webp"
       }
     ]
   },
@@ -2287,6 +2375,14 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "nougat",
         "src": "/lib/images/vocabulaire/desserts/nougat.webp"
+      },
+      {
+        "label": "papillote",
+        "src": "/lib/images/vocabulaire/desserts/papillote.webp"
+      },
+      {
+        "label": "papillotes",
+        "src": "/lib/images/vocabulaire/desserts/papillotes.webp"
       }
     ]
   },
@@ -2441,6 +2537,22 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "pharaon",
         "src": "/lib/images/vocabulaire/famille-personnes/pharaon.webp"
+      },
+      {
+        "label": "chevalier",
+        "src": "/lib/images/vocabulaire/famille-personnes/chevalier.webp"
+      },
+      {
+        "label": "portrait",
+        "src": "/lib/images/vocabulaire/famille-personnes/portrait.webp"
+      },
+      {
+        "label": "gamin",
+        "src": "/lib/images/vocabulaire/famille-personnes/gamin.webp"
+      },
+      {
+        "label": "lutin",
+        "src": "/lib/images/vocabulaire/famille-personnes/lutin.webp"
       }
     ]
   },
@@ -2615,6 +2727,18 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "dalmatien",
         "src": "/lib/images/vocabulaire/animaux-ferme-compagnie/dalmatien.webp"
+      },
+      {
+        "label": "chaton",
+        "src": "/lib/images/vocabulaire/animaux-ferme-compagnie/chaton.webp"
+      },
+      {
+        "label": "museau",
+        "src": "/lib/images/vocabulaire/animaux-ferme-compagnie/museau.webp"
+      },
+      {
+        "label": "volaille",
+        "src": "/lib/images/vocabulaire/animaux-ferme-compagnie/volaille.webp"
       }
     ]
   },
@@ -2887,6 +3011,10 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "trognon",
         "src": "/lib/images/vocabulaire/fruits/trognon.webp"
+      },
+      {
+        "label": "tamarin",
+        "src": "/lib/images/vocabulaire/fruits/tamarin.webp"
       }
     ]
   },
@@ -3401,6 +3529,14 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "lombric",
         "src": "/lib/images/vocabulaire/insectes-petites-betes/lombric.webp"
+      },
+      {
+        "label": "colimaçon",
+        "src": "/lib/images/vocabulaire/insectes-petites-betes/colimaçon.webp"
+      },
+      {
+        "label": "éphémère",
+        "src": "/lib/images/vocabulaire/insectes-petites-betes/éphémère.webp"
       }
     ]
   },
@@ -3719,6 +3855,18 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "toboggan",
         "src": "/lib/images/vocabulaire/loisirs/toboggan.webp"
+      },
+      {
+        "label": "pantin",
+        "src": "/lib/images/vocabulaire/loisirs/pantin.webp"
+      },
+      {
+        "label": "fantôme",
+        "src": "/lib/images/vocabulaire/loisirs/fantôme.webp"
+      },
+      {
+        "label": "arlequin",
+        "src": "/lib/images/vocabulaire/loisirs/arlequin.webp"
       }
     ]
   },
@@ -3885,6 +4033,10 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "cornichon",
         "src": "/lib/images/vocabulaire/legumes/cornichon.webp"
+      },
+      {
+        "label": "patates",
+        "src": "/lib/images/vocabulaire/legumes/patates.webp"
       }
     ]
   },
@@ -4227,6 +4379,18 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "verrou",
         "src": "/lib/images/vocabulaire/maison/verrou.webp"
+      },
+      {
+        "label": "vitrail",
+        "src": "/lib/images/vocabulaire/maison/vitrail.webp"
+      },
+      {
+        "label": "chiffon",
+        "src": "/lib/images/vocabulaire/maison/chiffon.webp"
+      },
+      {
+        "label": "déchets",
+        "src": "/lib/images/vocabulaire/maison/déchets.webp"
       }
     ]
   },
@@ -4329,6 +4493,18 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "planchette",
         "src": "/lib/images/vocabulaire/materiaux/planchette.webp"
+      },
+      {
+        "label": "dentelle",
+        "src": "/lib/images/vocabulaire/materiaux/dentelle.webp"
+      },
+      {
+        "label": "satin",
+        "src": "/lib/images/vocabulaire/materiaux/satin.webp"
+      },
+      {
+        "label": "aluminium",
+        "src": "/lib/images/vocabulaire/materiaux/aluminium.webp"
       }
     ]
   },
@@ -4929,6 +5105,26 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "maîtresse",
         "src": "/lib/images/vocabulaire/metiers/maîtresse.webp"
+      },
+      {
+        "label": "marchand",
+        "src": "/lib/images/vocabulaire/metiers/marchand.webp"
+      },
+      {
+        "label": "styliste",
+        "src": "/lib/images/vocabulaire/metiers/styliste.webp"
+      },
+      {
+        "label": "conducteur",
+        "src": "/lib/images/vocabulaire/metiers/conducteur.webp"
+      },
+      {
+        "label": "éleveur",
+        "src": "/lib/images/vocabulaire/metiers/éleveur.webp"
+      },
+      {
+        "label": "technicien",
+        "src": "/lib/images/vocabulaire/metiers/technicien.webp"
       }
     ]
   },
@@ -5233,6 +5429,30 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "tourbillon",
         "src": "/lib/images/vocabulaire/nature/tourbillon.webp"
+      },
+      {
+        "label": "brindille",
+        "src": "/lib/images/vocabulaire/nature/brindille.webp"
+      },
+      {
+        "label": "dolmen",
+        "src": "/lib/images/vocabulaire/nature/dolmen.webp"
+      },
+      {
+        "label": "menhir",
+        "src": "/lib/images/vocabulaire/nature/menhir.webp"
+      },
+      {
+        "label": "ponton",
+        "src": "/lib/images/vocabulaire/nature/ponton.webp"
+      },
+      {
+        "label": "potager",
+        "src": "/lib/images/vocabulaire/nature/potager.webp"
+      },
+      {
+        "label": "brindilles",
+        "src": "/lib/images/vocabulaire/nature/brindilles.webp"
       }
     ]
   },
@@ -5709,6 +5929,26 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "épingle",
         "src": "/lib/images/vocabulaire/objets/épingle.webp"
+      },
+      {
+        "label": "girouette",
+        "src": "/lib/images/vocabulaire/objets/girouette.webp"
+      },
+      {
+        "label": "poteau",
+        "src": "/lib/images/vocabulaire/objets/poteau.webp"
+      },
+      {
+        "label": "trident",
+        "src": "/lib/images/vocabulaire/objets/trident.webp"
+      },
+      {
+        "label": "épée",
+        "src": "/lib/images/vocabulaire/objets/épée.webp"
+      },
+      {
+        "label": "saphir",
+        "src": "/lib/images/vocabulaire/objets/saphir.webp"
       }
     ]
   },
@@ -5879,6 +6119,34 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "caille",
         "src": "/lib/images/vocabulaire/oiseaux/caille.webp"
+      },
+      {
+        "label": "alouette",
+        "src": "/lib/images/vocabulaire/oiseaux/alouette.webp"
+      },
+      {
+        "label": "bouvreuil",
+        "src": "/lib/images/vocabulaire/oiseaux/bouvreuil.webp"
+      },
+      {
+        "label": "milan",
+        "src": "/lib/images/vocabulaire/oiseaux/milan.webp"
+      },
+      {
+        "label": "émeu",
+        "src": "/lib/images/vocabulaire/oiseaux/émeu.webp"
+      },
+      {
+        "label": "goéland",
+        "src": "/lib/images/vocabulaire/oiseaux/goéland.webp"
+      },
+      {
+        "label": "martinet",
+        "src": "/lib/images/vocabulaire/oiseaux/martinet.webp"
+      },
+      {
+        "label": "tisserin",
+        "src": "/lib/images/vocabulaire/oiseaux/tisserin.webp"
       }
     ]
   },
@@ -6183,6 +6451,14 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "ventouse",
         "src": "/lib/images/vocabulaire/outils/ventouse.webp"
+      },
+      {
+        "label": "outil",
+        "src": "/lib/images/vocabulaire/outils/outil.webp"
+      },
+      {
+        "label": "niveau",
+        "src": "/lib/images/vocabulaire/outils/niveau.webp"
       }
     ]
   },
@@ -6703,6 +6979,58 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "lilas",
         "src": "/lib/images/vocabulaire/plantes/lilas.webp"
+      },
+      {
+        "label": "jasmin",
+        "src": "/lib/images/vocabulaire/plantes/jasmin.webp"
+      },
+      {
+        "label": "pêcher",
+        "src": "/lib/images/vocabulaire/plantes/pêcher.webp"
+      },
+      {
+        "label": "prunier",
+        "src": "/lib/images/vocabulaire/plantes/prunier.webp"
+      },
+      {
+        "label": "racine",
+        "src": "/lib/images/vocabulaire/plantes/racine.webp"
+      },
+      {
+        "label": "roseau",
+        "src": "/lib/images/vocabulaire/plantes/roseau.webp"
+      },
+      {
+        "label": "varech",
+        "src": "/lib/images/vocabulaire/plantes/varech.webp"
+      },
+      {
+        "label": "rameau",
+        "src": "/lib/images/vocabulaire/plantes/rameau.webp"
+      },
+      {
+        "label": "géranium",
+        "src": "/lib/images/vocabulaire/plantes/géranium.webp"
+      },
+      {
+        "label": "liseron",
+        "src": "/lib/images/vocabulaire/plantes/liseron.webp"
+      },
+      {
+        "label": "mimosa",
+        "src": "/lib/images/vocabulaire/plantes/mimosa.webp"
+      },
+      {
+        "label": "oranger",
+        "src": "/lib/images/vocabulaire/plantes/oranger.webp"
+      },
+      {
+        "label": "papyrus",
+        "src": "/lib/images/vocabulaire/plantes/papyrus.webp"
+      },
+      {
+        "label": "chicorée",
+        "src": "/lib/images/vocabulaire/plantes/chicorée.webp"
       }
     ]
   },
@@ -7665,6 +7993,26 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "waterpolo",
         "src": "/lib/images/vocabulaire/sports/waterpolo.webp"
+      },
+      {
+        "label": "champion",
+        "src": "/lib/images/vocabulaire/sports/champion.webp"
+      },
+      {
+        "label": "gardien",
+        "src": "/lib/images/vocabulaire/sports/gardien.webp"
+      },
+      {
+        "label": "équipe",
+        "src": "/lib/images/vocabulaire/sports/équipe.webp"
+      },
+      {
+        "label": "plongeon",
+        "src": "/lib/images/vocabulaire/sports/plongeon.webp"
+      },
+      {
+        "label": "marathon",
+        "src": "/lib/images/vocabulaire/sports/marathon.webp"
       }
     ]
   },
@@ -8332,6 +8680,18 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "péniche",
         "src": "/lib/images/vocabulaire/transports/péniche.webp"
+      },
+      {
+        "label": "gondole",
+        "src": "/lib/images/vocabulaire/transports/gondole.webp"
+      },
+      {
+        "label": "tunnel",
+        "src": "/lib/images/vocabulaire/transports/tunnel.webp"
+      },
+      {
+        "label": "navette",
+        "src": "/lib/images/vocabulaire/transports/navette.webp"
       }
     ]
   },
@@ -8686,6 +9046,30 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "palais",
         "src": "/lib/images/vocabulaire/ville/palais.webp"
+      },
+      {
+        "label": "comptoir",
+        "src": "/lib/images/vocabulaire/ville/comptoir.webp"
+      },
+      {
+        "label": "cabine",
+        "src": "/lib/images/vocabulaire/ville/cabine.webp"
+      },
+      {
+        "label": "chantier",
+        "src": "/lib/images/vocabulaire/ville/chantier.webp"
+      },
+      {
+        "label": "donjon",
+        "src": "/lib/images/vocabulaire/ville/donjon.webp"
+      },
+      {
+        "label": "hangar",
+        "src": "/lib/images/vocabulaire/ville/hangar.webp"
+      },
+      {
+        "label": "village",
+        "src": "/lib/images/vocabulaire/ville/village.webp"
       }
     ]
   },
@@ -8824,6 +9208,10 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "voyageur",
         "src": "/lib/images/vocabulaire/voyage/voyageur.webp"
+      },
+      {
+        "label": "expédition",
+        "src": "/lib/images/vocabulaire/voyage/expédition.webp"
       }
     ]
   },
@@ -9376,6 +9764,22 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "exemple",
         "src": "/lib/images/vocabulaire/ecole-bureau/exemple.webp"
+      },
+      {
+        "label": "roman",
+        "src": "/lib/images/vocabulaire/ecole-bureau/roman.webp"
+      },
+      {
+        "label": "brouillon",
+        "src": "/lib/images/vocabulaire/ecole-bureau/brouillon.webp"
+      },
+      {
+        "label": "photocopie",
+        "src": "/lib/images/vocabulaire/ecole-bureau/photocopie.webp"
+      },
+      {
+        "label": "invitation",
+        "src": "/lib/images/vocabulaire/ecole-bureau/invitation.webp"
       }
     ]
   },
@@ -9576,6 +9980,14 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       {
         "label": "cannelle",
         "src": "/lib/images/vocabulaire/epices-herbes/cannelle.webp"
+      },
+      {
+        "label": "laurier",
+        "src": "/lib/images/vocabulaire/epices-herbes/laurier.webp"
+      },
+      {
+        "label": "safran",
+        "src": "/lib/images/vocabulaire/epices-herbes/safran.webp"
       }
     ]
   }
@@ -12274,5 +12686,108 @@ export const VOCAB_IMAGE_BY_LABEL: Record<string, string> = {
   "vautour": "/lib/images/vocabulaire/oiseaux/vautour.webp",
   "ventouse": "/lib/images/vocabulaire/outils/ventouse.webp",
   "verrou": "/lib/images/vocabulaire/maison/verrou.webp",
-  "waterpolo": "/lib/images/vocabulaire/sports/waterpolo.webp"
+  "waterpolo": "/lib/images/vocabulaire/sports/waterpolo.webp",
+  "alouette": "/lib/images/vocabulaire/oiseaux/alouette.webp",
+  "aluminium": "/lib/images/vocabulaire/materiaux/aluminium.webp",
+  "arlequin": "/lib/images/vocabulaire/loisirs/arlequin.webp",
+  "bonjour": "/lib/images/vocabulaire/actions/bonjour.webp",
+  "bouvreuil": "/lib/images/vocabulaire/oiseaux/bouvreuil.webp",
+  "brindille": "/lib/images/vocabulaire/nature/brindille.webp",
+  "brochet": "/lib/images/vocabulaire/animaux-aquatiques/brochet.webp",
+  "brouillon": "/lib/images/vocabulaire/ecole-bureau/brouillon.webp",
+  "cabine": "/lib/images/vocabulaire/ville/cabine.webp",
+  "chagrin": "/lib/images/vocabulaire/actions/chagrin.webp",
+  "champion": "/lib/images/vocabulaire/sports/champion.webp",
+  "chantier": "/lib/images/vocabulaire/ville/chantier.webp",
+  "chaton": "/lib/images/vocabulaire/animaux-ferme-compagnie/chaton.webp",
+  "chevalier": "/lib/images/vocabulaire/famille-personnes/chevalier.webp",
+  "chicorée": "/lib/images/vocabulaire/plantes/chicorée.webp",
+  "chiffon": "/lib/images/vocabulaire/maison/chiffon.webp",
+  "colimaçon": "/lib/images/vocabulaire/insectes-petites-betes/colimaçon.webp",
+  "comptoir": "/lib/images/vocabulaire/ville/comptoir.webp",
+  "conducteur": "/lib/images/vocabulaire/metiers/conducteur.webp",
+  "déchets": "/lib/images/vocabulaire/maison/déchets.webp",
+  "déjeuner": "/lib/images/vocabulaire/aliments/déjeuner.webp",
+  "dentelle": "/lib/images/vocabulaire/materiaux/dentelle.webp",
+  "dolmen": "/lib/images/vocabulaire/nature/dolmen.webp",
+  "donjon": "/lib/images/vocabulaire/ville/donjon.webp",
+  "éleveur": "/lib/images/vocabulaire/metiers/éleveur.webp",
+  "émeu": "/lib/images/vocabulaire/oiseaux/émeu.webp",
+  "épée": "/lib/images/vocabulaire/objets/épée.webp",
+  "éphémère": "/lib/images/vocabulaire/insectes-petites-betes/éphémère.webp",
+  "équipe": "/lib/images/vocabulaire/sports/équipe.webp",
+  "étoiles": "/lib/images/vocabulaire/ciel-espace/étoiles.webp",
+  "expédition": "/lib/images/vocabulaire/voyage/expédition.webp",
+  "fantôme": "/lib/images/vocabulaire/loisirs/fantôme.webp",
+  "frisson": "/lib/images/vocabulaire/actions/frisson.webp",
+  "gamin": "/lib/images/vocabulaire/famille-personnes/gamin.webp",
+  "gardien": "/lib/images/vocabulaire/sports/gardien.webp",
+  "géranium": "/lib/images/vocabulaire/plantes/géranium.webp",
+  "girouette": "/lib/images/vocabulaire/objets/girouette.webp",
+  "goéland": "/lib/images/vocabulaire/oiseaux/goéland.webp",
+  "gondole": "/lib/images/vocabulaire/transports/gondole.webp",
+  "gourmand": "/lib/images/vocabulaire/actions/gourmand.webp",
+  "guenon": "/lib/images/vocabulaire/animaux-sauvages/guenon.webp",
+  "hangar": "/lib/images/vocabulaire/ville/hangar.webp",
+  "harnais": "/lib/images/vocabulaire/accessoires/harnais.webp",
+  "hermine": "/lib/images/vocabulaire/animaux-sauvages/hermine.webp",
+  "invitation": "/lib/images/vocabulaire/ecole-bureau/invitation.webp",
+  "jasmin": "/lib/images/vocabulaire/plantes/jasmin.webp",
+  "laurier": "/lib/images/vocabulaire/epices-herbes/laurier.webp",
+  "liseron": "/lib/images/vocabulaire/plantes/liseron.webp",
+  "lutin": "/lib/images/vocabulaire/famille-personnes/lutin.webp",
+  "marathon": "/lib/images/vocabulaire/sports/marathon.webp",
+  "marchand": "/lib/images/vocabulaire/metiers/marchand.webp",
+  "marsouin": "/lib/images/vocabulaire/animaux-aquatiques/marsouin.webp",
+  "martinet": "/lib/images/vocabulaire/oiseaux/martinet.webp",
+  "menhir": "/lib/images/vocabulaire/nature/menhir.webp",
+  "milan": "/lib/images/vocabulaire/oiseaux/milan.webp",
+  "mimosa": "/lib/images/vocabulaire/plantes/mimosa.webp",
+  "monnaie": "/lib/images/vocabulaire/argent-administration/monnaie.webp",
+  "museau": "/lib/images/vocabulaire/animaux-ferme-compagnie/museau.webp",
+  "nautile": "/lib/images/vocabulaire/animaux-aquatiques/nautile.webp",
+  "navette": "/lib/images/vocabulaire/transports/navette.webp",
+  "niveau": "/lib/images/vocabulaire/outils/niveau.webp",
+  "opossum": "/lib/images/vocabulaire/animaux-sauvages/opossum.webp",
+  "oranger": "/lib/images/vocabulaire/plantes/oranger.webp",
+  "outil": "/lib/images/vocabulaire/outils/outil.webp",
+  "panthère": "/lib/images/vocabulaire/animaux-sauvages/panthère.webp",
+  "pantin": "/lib/images/vocabulaire/loisirs/pantin.webp",
+  "papillote": "/lib/images/vocabulaire/desserts/papillote.webp",
+  "papyrus": "/lib/images/vocabulaire/plantes/papyrus.webp",
+  "patates": "/lib/images/vocabulaire/legumes/patates.webp",
+  "pêcher": "/lib/images/vocabulaire/plantes/pêcher.webp",
+  "photocopie": "/lib/images/vocabulaire/ecole-bureau/photocopie.webp",
+  "plongeon": "/lib/images/vocabulaire/sports/plongeon.webp",
+  "ponton": "/lib/images/vocabulaire/nature/ponton.webp",
+  "portrait": "/lib/images/vocabulaire/famille-personnes/portrait.webp",
+  "potager": "/lib/images/vocabulaire/nature/potager.webp",
+  "poteau": "/lib/images/vocabulaire/objets/poteau.webp",
+  "prunier": "/lib/images/vocabulaire/plantes/prunier.webp",
+  "puma": "/lib/images/vocabulaire/animaux-sauvages/puma.webp",
+  "racine": "/lib/images/vocabulaire/plantes/racine.webp",
+  "ragondin": "/lib/images/vocabulaire/animaux-sauvages/ragondin.webp",
+  "rameau": "/lib/images/vocabulaire/plantes/rameau.webp",
+  "rémora": "/lib/images/vocabulaire/animaux-aquatiques/rémora.webp",
+  "repas": "/lib/images/vocabulaire/aliments/repas.webp",
+  "roman": "/lib/images/vocabulaire/ecole-bureau/roman.webp",
+  "roseau": "/lib/images/vocabulaire/plantes/roseau.webp",
+  "safran": "/lib/images/vocabulaire/epices-herbes/safran.webp",
+  "saphir": "/lib/images/vocabulaire/objets/saphir.webp",
+  "satin": "/lib/images/vocabulaire/materiaux/satin.webp",
+  "styliste": "/lib/images/vocabulaire/metiers/styliste.webp",
+  "tamanoir": "/lib/images/vocabulaire/animaux-sauvages/tamanoir.webp",
+  "tamarin": "/lib/images/vocabulaire/fruits/tamarin.webp",
+  "technicien": "/lib/images/vocabulaire/metiers/technicien.webp",
+  "tisserin": "/lib/images/vocabulaire/oiseaux/tisserin.webp",
+  "trident": "/lib/images/vocabulaire/objets/trident.webp",
+  "triton": "/lib/images/vocabulaire/animaux-aquatiques/triton.webp",
+  "tunnel": "/lib/images/vocabulaire/transports/tunnel.webp",
+  "varech": "/lib/images/vocabulaire/plantes/varech.webp",
+  "village": "/lib/images/vocabulaire/ville/village.webp",
+  "vitrail": "/lib/images/vocabulaire/maison/vitrail.webp",
+  "volaille": "/lib/images/vocabulaire/animaux-ferme-compagnie/volaille.webp",
+  "brindilles": "/lib/images/vocabulaire/nature/brindilles.webp",
+  "étoile": "/lib/images/vocabulaire/ciel-espace/étoile.webp",
+  "papillotes": "/lib/images/vocabulaire/desserts/papillotes.webp"
 }

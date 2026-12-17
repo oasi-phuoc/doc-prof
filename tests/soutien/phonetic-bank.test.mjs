@@ -44,6 +44,8 @@ test('Sons en ordre, répétitions, groupes complexes et finales muettes', () =>
     guitare: 'g i t a r', bateau: 'b a t o', enfant: 'ɑ̃ f ɑ̃', montagne: 'm ɔ̃ t a ɲ',
     maison: 'm ɛ z ɔ̃', poisson: 'p wa s ɔ̃', pharmacie: 'f a r m a s i', avion: 'a v j ɔ̃',
     taxi: 't a ks i', examen: 'ɛ gz a m ɛ̃', œil: 'œ j', soleil: 's o l ɛ j', wagon: 'v a g ɔ̃',
+    éleveur: 'e l ə v œ r', liseron: 'l i z ə r ɔ̃', tisserin: 't i s ə r ɛ̃',
+    monnaie: 'm ɔ n ɛ', styliste: 's t i l i s t', papyrus: 'p a p i r y s',
   })) assert.deepEqual(wordReading(word)?.item.phonemes, sounds.split(' ').map(s => '/' + s + '/'), word)
   const bank = soutienBankById
   assert.deepEqual(banks.filter(b => wordHasLessonLetter('ballon', b)).map(b => b.id).sort(), ['a', 'b', 'l', 'on'])
@@ -144,6 +146,15 @@ test('Chaque entrée du répertoire illustré retrouve ses sons, son image, son 
     assert(statSync(root + '/public' + mp3).size > 500, word)
     assert(!recordings.has(mp3), word)
     recordings.add(mp3)
+  }
+})
+
+test('Le s muet du pluriel conserve les sons et change l’illustration', () => {
+  const { soutienImageFor } = get('soutien/images')
+  for (const word of ['brindille', 'papillote', 'étoile']) {
+    const plural = word + 's'
+    assert.deepEqual(wordReading(word).item.phonemes, wordReading(plural).item.phonemes, word)
+    assert.notEqual(soutienImageFor(word), soutienImageFor(plural), word)
   }
 })
 
