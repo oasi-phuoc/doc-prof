@@ -7161,43 +7161,20 @@ textarea.pill-input,
 .worksheet-sheet.is-alphabetisation .syllable-mini-table td{
   font-size:calc(10px * var(--app-font-scale, 1))
 }
-/* Type 1 Alpha : cadres en 1fr (largeur page) · 20 px entre colonnes et lignes. */
-.worksheet-sheet.is-alphabetisation .sheet-body:has(.layout-vocab-table){
-  padding-bottom:10px
+/* Les cartes de lecture partagent la hauteur disponible entre les rangées. */
+:is(.is-alphabetisation,.is-soutien-fr) .sheet-body:has(.layout-vocab-table){
+  padding-bottom:25px
 }
-.worksheet-sheet.is-alphabetisation .sheet-body:has(.layout-vocab-table)>.exercise-block,
-.worksheet-sheet.is-alphabetisation .sheet-body:has(.layout-vocab-table) .exercise-grid,
-.worksheet-sheet.is-alphabetisation .exercise-item.layout-vocab-table,
-.worksheet-sheet.is-alphabetisation .exercise-item.layout-vocab-table .item-content{
-  flex:0 0 auto;height:auto;min-height:0;align-self:stretch;width:100%
+.worksheet-sheet.is-alphabetisation .vocab-table{--vocab-card-gap:20px}
+:is(.is-alphabetisation,.is-soutien-fr) .vocab-card{
+  padding:1mm 1.5mm 1.6mm
 }
-.worksheet-sheet.is-alphabetisation .sheet-body:has(.layout-vocab-table) .exercise-grid{
-  grid-template-rows:auto;grid-auto-rows:auto;align-content:start;width:100%
+:is(.is-alphabetisation,.is-soutien-fr) .vocab-card-image{
+  flex-basis:0;padding-block:.5mm
 }
-.worksheet-sheet.is-alphabetisation .vocab-table{
-  --vocab-card-w:auto;
-  --vocab-card-h:auto;
-  --vocab-card-gap:20px;
-  width:100%;
-  height:auto;min-height:0;
-  align-content:start;
-  grid-template-columns:repeat(var(--vocab-cols),minmax(0,1fr));
-  grid-template-rows:repeat(var(--vocab-rows),auto);
-  gap:20px;
-  padding-bottom:0
-}
-.worksheet-sheet.is-alphabetisation .vocab-card{
-  width:100%;height:auto;justify-content:flex-start;
-  padding:1mm 1.5mm 0.5mm
-}
-.worksheet-sheet.is-alphabetisation .vocab-card-image{
-  flex:0 0 auto;min-height:0;max-height:28mm;height:auto
-}
-.worksheet-sheet.is-alphabetisation .vocab-card-image img{
-  max-height:26mm;height:auto;width:auto;max-width:100%;margin:0 auto
-}
-.worksheet-sheet.is-alphabetisation .vocab-card-word{
-  text-align:center;margin-top:0.5mm;margin-bottom:0;line-height:1.1
+:is(.is-alphabetisation,.is-soutien-fr) .vocab-card-word{
+  margin:0;line-height:1.25;overflow:visible;
+  white-space:normal;overflow-wrap:anywhere
 }
 /* Types 10–11 Alpha : +2 pt, cadre par syllabe */
 .worksheet-sheet.is-alphabetisation .syllable-table-block--cell-frames .syllable-table--script .syllable-table-cell{
@@ -7222,7 +7199,32 @@ textarea.pill-input,
 .worksheet-sheet.is-alphabetisation .letter-table-cell{
   font-weight:400
 }
-/* Types 4–5 : exercice plain ; corrigé = lettres soulignées + gras. */
+/* Les exercices de soulignement se partagent la place qui reste sous les consignes. */
+.is-alphabetisation .sheet-body:has(> .exercise-block:last-child .mark-letter-grid){
+  padding-block-end:50px
+}
+.is-alphabetisation .exercise-block:has(.mark-letter-grid){
+  display:flex;flex-direction:column;flex:1 1 auto;min-height:0
+}
+.is-alphabetisation .exercise-grid:has(.mark-letter-grid){
+  flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)
+}
+.is-alphabetisation .layout-mark-letter,
+.is-alphabetisation .layout-mark-letter .item-content,
+.is-alphabetisation .mark-letter-block{
+  height:100%;align-self:stretch;min-height:0
+}
+.is-alphabetisation .mark-letter-grid{
+  flex:1 1 auto;min-height:0;align-content:space-between;
+  row-gap:var(--worksheet-question-padding,0px);
+  container-type:size
+}
+.is-alphabetisation .mark-letter-cell{
+  display:flex;justify-content:center;align-items:center;
+  padding:clamp(3px,2cqh,3mm) 4px;
+  letter-spacing:min(10px,1.4cqw)
+}
+/* Types 4–5 : lettres soulignées et en gras dans le corrigé. */
 .worksheet-sheet.is-alphabetisation .mark-letter-cell{
   font-weight:400
 }

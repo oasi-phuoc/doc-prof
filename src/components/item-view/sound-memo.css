@@ -1,3 +1,19 @@
+/* Le mémo occupe la place restante sous l’en-tête de la fiche. */
+.sheet-body > .exercise-block:only-child:has(.sound-memo) {
+  height: 100%;
+  min-height: 0;
+  padding-block-end: 25px;
+}
+.sheet-body .exercise-grid:has(.sound-memo:only-child) {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+}
+.exercise-item.layout-theory:has(.sound-memo),
+.exercise-item.layout-theory:has(.sound-memo) .item-content {
+  align-self: stretch;
+  min-height: 0;
+  height: 100%;
+}
 .sound-memo {
   --memo-accent: var(--purple, #4e6c8e);
   --memo-light: color-mix(in srgb, var(--memo-accent) 12%, white);
@@ -5,14 +21,17 @@
   --memo-ink: color-mix(in srgb, var(--memo-accent) 60%, #101722);
   color: var(--ink, #171f28);
   display: grid;
-  gap: 1.05em;
-  font-size: 15px;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: .5em;
+  font-size: inherit;
   line-height: 1.35;
   min-width: 0;
   print-color-adjust: exact;
 }
 .sound-memo p,
-.sound-memo :is(h2,h3,h4) { margin: 0; }
+.sound-memo :is(h2,h3) { margin: 0; }
 .sound-memo :is(strong, .is-target) { color: var(--memo-ink); font-weight: 750; }
 .sound-memo-banner {
   display: grid;
@@ -50,28 +69,11 @@
 }
 .sound-memo-cursive { font-family: 'Calli Playwrite', cursive; line-height: 1.5; font-weight: 400; }
 .sound-memo-cursive strong { font-weight: inherit; }
-.sound-memo-key {
-  justify-self: center;
-  display: grid;
-  grid-template-columns: minmax(5.8em, auto) 5.5em;
-  gap: .8em;
-  align-items: center;
-  min-height: 6.3em;
-  max-width: 100%;
-  margin-top: -1.05em;
-  padding: .35em .8em;
-  border: 1px solid var(--memo-accent);
-  border-top: 0;
-  border-radius: 0 0 1em 1em;
-}
-.sound-memo-key p { font-size: 1.18em; }
-.sound-memo-key img { width: 100%; height: 5.4em; object-fit: contain; }
 .sound-memo .sound-memo-section-title {
   color: var(--memo-ink);
   display: flex;
   align-items: center;
   gap: .65em;
-  margin-bottom: .5em;
   font-size: 1.15em;
   line-height: 1.25;
 }
@@ -80,32 +82,34 @@
   border-bottom: 1px solid var(--memo-border);
   flex: 1;
 }
-.sound-memo-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 9em;
-  gap: .9em;
-  align-items: center;
-}
 .sound-memo-rows {
   display: grid;
-  gap: .4em;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .sound-memo-row {
   display: grid;
-  grid-template-columns: 6em .5em 3.45em .5em minmax(0, 8em) 4em;
-  gap: .32em;
+  border: 1px solid #d8dde6;
+  border-radius: 9px;
+  padding: 15px;
+  grid-template-columns: 25% .5em 14% .5em minmax(0, 1fr) 19%;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2%;
+  min-height: 0;
   align-items: center;
-  min-height: 3.55em;
 }
 .sound-memo-puzzle {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   place-items: center;
-  height: 2.3em;
+  aspect-ratio: 104 / 40;
+  width: 100%;
+  max-height: 100%;
 }
 .sound-memo-puzzle svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sound-memo-puzzle path { fill: var(--memo-light); stroke: var(--memo-ink); stroke-width: 1.2; }
@@ -122,39 +126,10 @@
   display: block;
   text-align: center;
   border: 1px solid var(--memo-ink);
-  padding: .23em .08em;
+  padding: .3em .08em;
 }
 .sound-memo-word { overflow-wrap: anywhere; }
-.sound-memo-picture { width: 100%; height: 3.45em; object-fit: contain; }
-.sound-memo-reading {
-  background: var(--memo-light);
-  border: 1px solid var(--memo-border);
-  border-radius: .85em;
-  padding: .55em .65em;
-  overflow-wrap: anywhere;
-}
-.sound-memo-reading h4 {
-  margin-bottom: .35em;
-  color: var(--memo-ink);
-  font-size: 1.1em;
-}
-.sound-memo-reading p + p { margin-top: .46em; }
-.sound-memo-reading .sound-memo-note { font-size: .9em; }
-.sound-memo-lines { display: grid; gap: .58em; }
-.sound-memo-lines span {
-  display: block;
-  height: .74em;
-  border-block: 1px solid var(--memo-border);
-}
-.a5-half .sound-memo { font-size: 10.5px; gap: .84em; }
-.a5-half .sound-memo-key { margin-top: -.84em; min-height: 5.55em; }
-.a5-half .sound-memo-key img { height: 4.6em; }
-.a5-half .sound-memo-main { grid-template-columns: minmax(0, 1fr) 9em; gap: .5em; }
-.a5-half .sound-memo-row {
-  grid-template-columns: 5.5em .4em 3.2em .4em minmax(0, 7em) 3.3em;
-  gap: .2em;
-  min-height: 3.15em;
-}
-.a5-half .sound-memo-picture { height: 3.05em; }
-.a5-half .sound-memo-lines { gap: .42em; }
-.a5-half .sound-memo-lines span { height: .65em; }
+.sound-memo-picture { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.a5-half .sound-memo { font-size: inherit; gap: .25em; }
+.a5-half .sound-memo-banner { font-size: .85em; }
+.a5-half .sound-memo-row { gap: 1.5%; }

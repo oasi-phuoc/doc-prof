@@ -29,7 +29,7 @@ export const SOUND_MEMO_EXAMPLES: Readonly<Partial<Record<string, readonly Sound
   'z': [['z', 'a', 'lézard'], ['z', 'é', 'zéro'], ['z', 'è', 'zèbre'], ['z', 'i', 'zigzag'], ['z', 'oo', 'zoo']],
   'w': [['w', 'a', 'wapiti'], ['w', 'i', 'kiwi'], ['w', 'o', 'wok'], ['w', 'om', 'wombat'], ['w', 'i', 'sandwich']],
   'x-ks': [['a', 'x', 'taxi'], ['o', 'x', 'boxeur'], ['i', 'x', 'mixeur'], ['e', 'x', 'extincteur'], ['a', 'x', 'saxophone']],
-  'x-gz': [['e', 'x', 'examen'], ['e', 'x', 'exercice'], ['e', 'x', 'hexagone']],
+  'x-gz': [['X', 'a', 'Xavier'], ['e', 'x', 'examiner'], ['e', 'x', 'exotique'], ['e', 'x', 'exact'], ['e', 'x', 'inexact']],
   'h': [['h', 'a', 'haricot'], ['h', 'é', 'hérisson'], ['h', 'i', 'hibou'], ['h', 'ô', 'hôtel'], ['h', 'ui', 'huile']],
   'ch': [['ch', 'a', 'chapeau'], ['ch', 'e', 'cheminée'], ['ch', 'ien', 'chien'], ['ch', 'o', 'chocolat'], ['ch', 'ou', 'chou']],
   'ph': [['ph', 'a', 'phare'], ['ph', 'o', 'photo'], ['ph', 'i', 'dauphin'], ['ph', 'é', 'téléphérique'], ['ph', 'oque', 'phoque']],

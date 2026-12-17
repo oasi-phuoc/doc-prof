@@ -589,8 +589,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     choices={[1, 2]} value={activeBlock.columns ?? 1} onChange={columns => updatePage({ columns })} />
                 )}
                 {isAlphaMotsCols && <ColumnsToggle label="Colonnes" choices={[3, 4]} value={activeBlock.columns ?? 3}
-                  help={activeBlock.soutienMotsLibre ? undefined : 'Trois colonnes donnent neuf mots. Quatre colonnes donnent douze mots.'}
-                  onChange={columns => updatePage({ columns, ...(activeBlock.soutienMotsLibre ? {} : { count: columns * 3 }) })} />}
+                  help={activeBlock.soutienMotsLibre ? undefined : 'Répartissez les douze mots sur trois ou quatre colonnes.'}
+                  onChange={columns => updatePage({ columns, ...(activeBlock.soutienMotsLibre ? {} : { count: 12 }) })} />}
                 {isAlphaSyllabeTableCols && <ColumnsToggle label="Colonnes" choices={[4, 5, 6]}
                   value={activeBlock.columns ?? 5} onChange={columns => updatePage({ columns })} />}
                 {isAlphaPrononcerCols && <ColumnsToggle label="Colonnes" choices={[1, 2]}

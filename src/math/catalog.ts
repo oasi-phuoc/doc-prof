@@ -1384,7 +1384,7 @@ for (const def of allSoutienBankDefs()) {
         kind.description.replace('le son', `le son ${def.sound.phoneme}`),
         kind.instruction,
         'texte',
-        { preferredColumns: kind.preferredColumns, ...(kind.id === 'memo-son' && {
+        { preferredColumns: kind.preferredColumns, ...(kind.id === 'mots' && { preferredCount: 12 }), ...(kind.id === 'memo-son' && {
           preferredCount: 1, maxCount: 1, supportsNumberRange: false,
         }) },
       ),

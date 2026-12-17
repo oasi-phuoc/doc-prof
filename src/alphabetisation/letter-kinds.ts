@@ -11,7 +11,7 @@ export const ALPHA_LETTER_KINDS = [
   {
     id: 'mots',
     label: '1 · Mots et images',
-    description: '3 ou 4 colonnes (9 / 12 mots) ; 3 col. = 3 lignes ; audio téléchargeable.',
+    description: '12 mots illustrés sur 3 ou 4 colonnes, avec audio téléchargeable.',
     instruction: 'Observez les images et lisez les mots où l’on entend le son.',
     preferredColumns: 3 as const,
   },
@@ -33,14 +33,14 @@ export const ALPHA_LETTER_KINDS = [
   {
     id: 'souligner-maj',
     label: '4 · Souligner la lettre (majuscules)',
-    description: '12 mots encadrés (majuscules) ; souligner la lettre du son à la main.',
+    description: '8 mots encadrés par défaut (majuscules) ; souligner la lettre du son à la main.',
     instruction: 'Soulignez la lettre majuscule du son dans les mots.',
     preferredColumns: 1 as const,
   },
   {
     id: 'souligner-min',
     label: '5 · Souligner la lettre (minuscules)',
-    description: '12 mots encadrés (minuscules) ; souligner la lettre du son à la main.',
+    description: '8 mots encadrés par défaut (minuscules) ; souligner la lettre du son à la main.',
     instruction: 'Soulignez la lettre minuscule du son dans les mots.',
     preferredColumns: 1 as const,
   },

@@ -3,8 +3,9 @@ import { resolveGameImageSrc } from '@/jeux/image-resolve'
 import { shuffle, type Rng } from '@/math/rng'
 import type { SoutienVowelBank } from './banks'
 import { soutienAudioFor } from './audio'
-import { soutienImageFor } from './images'
+import { readingImageFor, soutienImageFor } from './images'
 import { lessonWordsByLetter } from './phoneme'
+import { SOUND_MEMO_EXAMPLES } from './sound-memo-examples'
 import { syllabifyFr } from './syllabify-fr'
 
 /**
@@ -15,7 +16,7 @@ export function isSoutienType1Word(raw: string): boolean {
   if (!raw.trim()) return false
   if (isCompoundVocabLabel(raw)) return false
   // Index fichier (public/lib/images/vocabulaire) — ignore les chemins cassés du registre Voc.
-  return Boolean(resolveGameImageSrc(raw))
+  return Boolean(readingImageFor(raw))
 }
 
 const ILLUSTRATED_WORDS_BY_BANK = new WeakMap<SoutienVowelBank, readonly string[]>()
@@ -93,12 +94,13 @@ const everyday = new Set(`
 export function introductoryWords(bank: SoutienVowelBank, rng: Rng, count: number): string[] {
   const byLength = new Map<number, string[]>()
   const images = new Set<string>()
-  const pool = shuffle(rng, type1WordPool(bank))
+  const reserved = new Set(SOUND_MEMO_EXAMPLES[bank.id]?.map(([, , word]) => word.toLowerCase()))
+  const pool = shuffle(rng, type1WordPool(bank).filter(word => !reserved.has(displayVocabLabel(word).toLowerCase())))
   const score = (word: string) => (soutienAudioFor(word) ? 2 : 0) + Number(everyday.has(word))
   const priority = new Map(pool.map(word => [word, score(word)]))
   pool.sort((a, b) => priority.get(b)! - priority.get(a)!)
   for (const word of pool) {
-    const image = resolveGameImageSrc(word)!
+    const image = readingImageFor(word)!
     if (images.has(image)) continue
     images.add(image)
     const length = syllabifyFr(word).length

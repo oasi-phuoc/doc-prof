@@ -1066,6 +1066,8 @@ export type MathItem = {
 }
 
 export type CompositeLabel = {
+  /** Ligne de cote horizontale et origine des deux traits de rappel. */
+  dimension?: { left: number; right: number; edge: number; line: number }
   x: number
   y: number
   text: string

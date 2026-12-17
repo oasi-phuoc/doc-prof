@@ -1,5 +1,6 @@
 import { calcBound, noWorksheetValues, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
+import { perimeterProfile } from './perimeter-profile'
 import { fmt as preciseMeasure } from './column-arith'
 import type { Difficulty, Figure, FigureDims, MathItem } from './types'
 
@@ -83,7 +84,7 @@ function geo(partial: {
 function triangleSides(rng: Rng, difficulty: Difficulty, range?: NumberRange): [number, number, number] {
   for (let i = 0; i < 24; i++) {
     const sides = [val(rng, difficulty, range), val(rng, difficulty, range), val(rng, difficulty, range)].sort((a, b) => a - b)
-    if (sides[0]! + sides[1]! > sides[2]!) return [sides[0]!, sides[1]!, sides[2]!]
+    if (perimeterProfile(sides[0]!, sides[1]!, sides[2]!)) return [sides[0]!, sides[1]!, sides[2]!]
   }
   if (range?.resultMax !== undefined) {
     const side = val(rng, difficulty, range)
@@ -166,17 +167,18 @@ function perimeterItem(figure: PlanarMeasureFigure, dims: FigureDims, missing: b
   const fixed = known.reduce((total, key) => total + (dims[key] ?? 0), 0)
   const size = given === undefined ? dims[unknown]! : given / coefficient - fixed
   const product = (fixed + size) * coefficient
-  const total = given ?? (circle && missing ? product : round2(product))
+  const profiled = figure === 'triangle' || figure === 'trapezoid'
+  const total = given ?? (profiled ? Math.round(product * 1000) / 1000 : circle && missing ? product : round2(product))
   const totalLabel = circle && missing ? preciseMeasure(total) : fmt(total)
   const piText = circle ? ` Prenez π = ${piLabel}.` : ''
   const result = missing ? size : total
   const labeled: FigureDims = { ...dims, unit }
-  if (figure === 'triangle') labeled.triangleKind = 'scalene'
   let calculation: string
   let prompt: string
   if (missing) {
     delete labeled[unknown]
     labeled.ask = unknown
+    if (profiled) labeled.perimeter = total
     const base = coefficient === 1 ? totalLabel : `${totalLabel} ÷ ${circle ? `(2 × ${piLabel})` : factor}`
     calculation = [base, ...known.map((key) => fmt(dims[key]!))].join(' − ')
     const directive = figure === 'rectangle' ? `La longueur mesure ${fmt(dims.length!)} ${unit}. Calculez la largeur.`
@@ -192,12 +194,6 @@ function perimeterItem(figure: PlanarMeasureFigure, dims: FigureDims, missing: b
     prompt = `Calculez le périmètre.${piText}`
   }
   return geo({ prompt, figure, dims: labeled, calc: calculation, response: `${fmt(result)} ${unit}` })
-}
-
-function validTrapezoidSides(top: number, bottom: number, left: number, right: number) {
-  const difference = Math.abs(top - bottom)
-  return difference < left + right && (difference > Math.abs(left - right) + 1e-9 ||
-    difference < 1e-9 && Math.abs(left - right) < 1e-9)
 }
 
 export function editPerimeter(item: MathItem, values: PerimeterValues & PolygonValues): MathItem | undefined {
@@ -226,10 +222,10 @@ export function editPerimeter(item: MathItem, values: PerimeterValues & PolygonV
   const dimensions = keys.map((key) => key === unknown && given !== undefined
     ? given / (factor * (figure === 'circle' ? pi : 1)) - fixed : dims[key]!)
   if (dimensions.some((value) => !Number.isFinite(value) || round2(value) <= 0)) return undefined
-  if (figure === 'triangle' && Math.max(...dimensions) * 2 >= dimensions.reduce((sum, value) => sum + value, 0)) return undefined
+  if (figure === 'triangle' && !perimeterProfile(dimensions[0]!, dimensions[1]!, dimensions[2]!)) return undefined
   if (figure === 'trapezoid') {
     const [top, bottom, left, right] = dimensions as [number, number, number, number]
-    if (!validTrapezoidSides(top, bottom, left, right)) return undefined
+    if (!perimeterProfile(left, right, bottom, top)) return undefined
   }
   return { ...item, ...perimeterItem(figure, dims, missing, given) }
 }
@@ -264,7 +260,7 @@ function periTrapezoid(rng: Rng, difficulty: Difficulty, missing: boolean, range
   for (let attempt = 0; attempt < 32; attempt++) {
     const top = val(rng, difficulty, range), bottom = val(rng, difficulty, range)
     const a = val(rng, difficulty, range), b = val(rng, difficulty, range)
-    if (top !== bottom && validTrapezoidSides(top, bottom, a, b)) {
+    if (top !== bottom && perimeterProfile(a, b, bottom, top)) {
       return perimeterItem('trapezoid', { top, bottom, a, b }, missing)
     }
   }
@@ -695,6 +691,12 @@ export function perimeterFigureItems(
 
 export function perimeterWorksheetItem(item: MathItem): MathItem {
   const prompt = item.prompt?.replace(/(?:^| )Calculez (?:le périmètre|le côté marqué \?|le côté|le rayon|la largeur|l’autre côté)\.(?: Prenez π = [\d,]+\.)?$/u, '')
+  // Les fiches enregistrées auparavant n'indiquaient le périmètre que dans l'énoncé.
+  const dims = item.dims
+  if (dims?.ask && dims.perimeter == null && (item.figure === 'triangle' || item.figure === 'trapezoid')) {
+    const perimeter = perimeterGiven(item)
+    if (Number.isFinite(perimeter)) return { ...item, hideItemNumber: true, prompt, dims: { ...dims, perimeter } }
+  }
   return { ...item, hideItemNumber: true, prompt }
 }
 

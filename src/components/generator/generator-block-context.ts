@@ -156,7 +156,9 @@ const isSoutienLignes =
   soutienKind === 'syllabes-cv' ||
   soutienKind === 'syllabes-long'
 /** Types 4–11 / 15 : le champ compte des mots (pas des « questions » génériques). */
+const isMarkLetter = soutienKind === 'souligner-maj' || soutienKind === 'souligner-min'
 const isSoutienMotsCount =
+  isMarkLetter ||
   soutienKind === 'relier' ||
   soutienKind === 'completer' ||
   soutienKind === 'ecouter' ||
@@ -179,7 +181,7 @@ const isSoutienCols123 =
   soutienKind === 'syllabe-son-qr'
 /** Type 7 : grille images 3–5 colonnes. */
 const isSoutienCols345 = soutienKind === 'ecouter-image'
-/** Type 1 Alpha : 3 / 4 colonnes (9 / 12 mots). */
+/** Type 1 Alpha : 12 mots sur 3 ou 4 colonnes. */
 const isAlphaMotsCols = isAlphabetisation && soutienKind === 'mots'
 /** Types 10–11 Alpha : lecture de syllabes 4 / 5 / 6 colonnes. */
 const isAlphaSyllabeTableCols =
@@ -200,8 +202,7 @@ const hideColumnsOption =
   Boolean(isGrammaireDomain && activeBlock.grammarLevel) ||
   soutienKind === 'lettres-maj' ||
   soutienKind === 'lettres-min' ||
-  soutienKind === 'souligner-maj' ||
-  soutienKind === 'souligner-min' ||
+  isMarkLetter ||
   soutienKind === 'lettres' ||
   soutienKind === 'syllabes' ||
   soutienKind === 'associer-syllabe' ||
@@ -298,7 +299,7 @@ const logisticsCap = logistics && !isLogistiqueReferenceType(logistics.id) ?
   : undefined
 const bankQuestionCap = logisticsCap ?? activeSheetBlock?.bankQuestionCap
 const syllablePairCap = isSoutienRelier && bankQuestionCap !== undefined ? Math.max(1, bankQuestionCap) : undefined
-const alphaWordBankCap = (soutienKind === 'dictee-mots' || soutienKind === 'ordre-phrases' ||
+const alphaWordBankCap = (isMarkLetter || soutienKind === 'dictee-mots' || soutienKind === 'ordre-phrases' ||
   soutienKind === 'lire-grille' || soutienKind === 'lire-cursive') && bankQuestionCap !== undefined
   ? Math.max(1, Math.min(baseMaxQuestions, bankQuestionCap)) : undefined
 const audioSeriesCap = soutienBank && audioOrderKind(soutienKind) ? Math.max(1, defaultAudioOrderCapacity(soutienBank, soutienKind)) : undefined

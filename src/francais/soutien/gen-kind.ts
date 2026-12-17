@@ -125,19 +125,15 @@ export function genKind(
               }
             })
         : null
-      /** Alphabétisation : 3→9, 4→12 mots ; Soutien : jusqu’à 16. */
+      /** Les fiches libres gardent les entrées choisies, jusqu’à 16 mots. */
       const alphaCols = options?.alphaVocabCount != null
         ? Math.max(3, Math.min(4, Math.round(options.columns ?? 3) || 3))
         : null
-      const alphaDefaultCount =
-        alphaCols === 3 ? 9 : alphaCols === 4 ? 12 : null
-      const vocabCap =
-        options?.alphaVocabCount ??
-        (alphaDefaultCount != null ? alphaDefaultCount : 16)
+      const vocabCap = options?.alphaVocabCount ?? libreEntries?.length ?? (count === 16 ? 16 : 12)
       const want = Math.max(1, Math.min(16, vocabCap))
       const rawWords = libreEntries
         ? libreEntries.map((e) => e.label)
-        : alphaCols ? introductoryWords(bank, rng, want) : type1Words(bank, rng, want)
+        : introductoryWords(bank, rng, want)
       const entries = (
         libreEntries ??
         soutienEntriesWithImages(rawWords).map((e) => ({
@@ -151,11 +147,7 @@ export function genKind(
       const cols =
         alphaCols != null
           ? alphaCols
-          : total <= 4
-            ? 2
-            : total <= 6
-              ? 3
-              : 4
+          : total <= 4 ? 2 : total <= 12 ? 3 : 4
       const rows = Math.max(1, Math.ceil(total / cols))
       return {
         instruction: vocabPrompt,

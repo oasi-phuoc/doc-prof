@@ -116,6 +116,9 @@ import { paginateSoutienAudioA5 } from '@/francais/soutien/audio-pagination'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
+import { alphaFicheTitle, findAlphaByBankId } from '@/alphabetisation/themes'
+import { soutienFicheTitle } from '@/francais/soutien/series'
+import { findSoutienByBankId } from '@/francais/soutien/themes'
 import { FORMES_VOCABULARY, isMathTopicGlossary, mathGlossaryBank } from './glossary-banks'
 import { excludedShapeVocabularyIds } from './geometry-glossary-content'
 import { alphaPhraseOrderItem, tryGenerateAlphabetisationBatch } from '@/alphabetisation/generate'
@@ -1057,10 +1060,19 @@ export function buildPage(
     const items = (coordinateChoiceBoard ? result.items.map((generated, index) => restoreQuadrantBoard(generated, displayedItems[index]))
       : [SNACK_TABLE, reperageExercises.positions].includes(block.exerciseType)
       ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
-      if (block.exerciseType === 'perimetres-composees' && originalItem.compositeScene?.labels.length === 0 &&
-        originalItem.compositeTemplate !== undefined) {
-        const replacement = compositeTemplateItem(originalItem.compositeTemplate, createRng(blockGenerationSeed + index), block.difficulty)
-        if (replacement) return { ...originalItem, ...replacement }
+      if (block.exerciseType === 'perimetres-composees' && originalItem.compositeScene) {
+        const scene = originalItem.compositeScene
+        if ((!originalItem.hideItemNumber || !scene.labels.length) && originalItem.compositeTemplate !== undefined) {
+          const replacement = compositeTemplateItem(originalItem.compositeTemplate, createRng(blockGenerationSeed + index), block.difficulty)
+          if (replacement && !scene.labels.length) return { ...originalItem, ...replacement }
+          // Reprendre uniquement les positions des cotes, en conservant les valeurs de la fiche enregistrée.
+          const model = replacement?.compositeScene
+          if (model?.outline === scene.outline && model.labels.length === scene.labels.length) {
+            const labels = scene.labels.map((label, i) => model.labels[i]?.dimension ? { ...model.labels[i], text: label.text } : label)
+            originalItem = { ...originalItem, compositeScene: { ...scene, labels } }
+          }
+        }
+        originalItem = { ...originalItem, hideItemNumber: true }
       }
       if (originalItem.conversionPractice?.kind === 'bridge' && originalItem.layout === 'text') {
         return { ...originalItem, ...conversionPracticeItem(originalItem.conversionPractice) }
@@ -1586,9 +1598,14 @@ export function buildPage(
   const isTheoryPage =
     mathTheoryTopic(page.exerciseType) || isGrammarTheoryType(page.exerciseType) || isGrammaireTheoryType(page.exerciseType)
   const isTpmConsignesPage = isInfoPageType(page.exerciseType)
+  const memo = first?.items[0]?.soundMemo
+  const letter = memo && (page.domain === 'alphabetisation'
+    ? findAlphaByBankId(parseAlphaType(page.exerciseType)?.bankId ?? '')
+    : findSoutienByBankId(parseSoutienType(page.exerciseType)?.bankId ?? ''))
+  const memoTitle = letter && (page.domain === 'alphabetisation' ? alphaFicheTitle : soutienFicheTitle)(letter.letter)
   return {
     ...page,
-    title: first?.items[0]?.acm?.title ?? (page.domain === LOGISTIQUE_PQ_DOMAIN ? 'Entretien professionnel · Stockage'
+    title: memoTitle ?? first?.items[0]?.acm?.title ?? (page.domain === LOGISTIQUE_PQ_DOMAIN ? 'Entretien professionnel · Stockage'
       : isLogistiqueDomain(page.domain) ? logistiqueDocumentTitle([page], false, logistiqueEvaluation) : isTpmConsignesPage
       ? 'Informations'
       : isTheoryPage

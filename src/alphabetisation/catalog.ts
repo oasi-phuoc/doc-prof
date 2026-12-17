@@ -30,6 +30,8 @@ const t = (
   instruction,
   visual: 'texte',
   preferredColumns,
+  ...(id.endsWith('-mots') && !id.endsWith('-dictee-mots') && { preferredCount: 12 }),
+  ...(/-souligner-(maj|min)$/.test(id) && { preferredCount: 8 }),
   ...(id.endsWith('-memo-son') && { preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
 })
 

@@ -13,6 +13,11 @@ export const compositeContourBank = Array.from({ length: 113 }, (_, index) => {
   return { mode, version, name: families[mode] + ' · ' + (version + 1) }
 })
 
+export function widthLabel(text: string, left: number, right: number, edge: number, line: number): CompositeLabel {
+  return { x: (left + right) / 2, y: line + Math.sign(line - edge) * 18, text,
+    dimension: { left, right, edge, line } }
+}
+
 export function buildCompositeContour(index: number, width: number, height: number) {
   const { mode, version } = compositeContourBank[index]!
   const mirror = Boolean(version & 1), flip = Boolean(version & 2)
@@ -44,7 +49,8 @@ export function buildCompositeContour(index: number, width: number, height: numb
   let calc = base, value = perimeter
   let outline = move(left, top)
   if (mode !== 6) {
-    label(130, top - 24, width)
+    if (mode === 3 || mode === 5) labels.push(widthLabel(fmt(width) + ' cm', left, right, Y(top), Y(top - 15)))
+    else label(130, top - 24, width)
     corner(left, top, 1, 1)
     corner(right, top, -1, 1)
     outline += line(right, top)
@@ -101,7 +107,7 @@ export function buildCompositeContour(index: number, width: number, height: numb
       const start = style % 2 === 0 ? left : 130
       outline += line(start, top) + arc(diameter / 2, start + diameter, top, style < 2) + line(right, top)
       guide([start, top], [start + diameter, top])
-      label(130, -15, width)
+      labels.push(widthLabel(fmt(width) + ' cm', left, right, Y(top), Y(-4)))
       label(start === left ? 177 : 83, top - 22, rest)
       corner(left, top, 1, 1)
       corner(right, top, -1, 1)

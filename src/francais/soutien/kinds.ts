@@ -1,7 +1,7 @@
 export const SOUND_MEMO_KIND = {
   id: 'memo-son',
   label: 'Mémo du son',
-  description: 'Mot repère illustré, puzzles de lettres, syllabes à lire et lignes pour les mots de la classe.',
+  description: 'Puzzles de lettres, syllabes à lire et mots illustrés.',
   instruction: 'Lisez les combinaisons, puis les mots illustrés.',
   preferredColumns: 1,
 } as const
@@ -12,7 +12,7 @@ export const SOUTIEN_KINDS = [
     id: 'mots',
     label: '1 · Mots et images',
     description:
-      '16 mots (lecture + Voc) filtrés par le phonème exact ; /o/ écrit = lettre o.',
+      '12 mots illustrés pour lire et écouter le son de la leçon.',
     instruction: 'Observez les images et lisez les mots où l’on entend le son.',
     preferredColumns: 1 as const,
   },

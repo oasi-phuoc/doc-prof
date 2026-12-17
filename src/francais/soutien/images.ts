@@ -16,11 +16,18 @@ const IMAGE_BY_LABEL: Map<string, string> = (() => {
   return map
 })()
 
+// Illustrations en contexte pour deux mots du son /gz/ déjà enregistrés.
+const readingScenes = new Map([['exaltation', 'gagnante'], ['exécution', 'orchestre']])
+
+export function readingImageFor(word: string) {
+  return resolveGameImageSrc(word) ?? resolveGameImageSrc(readingScenes.get(word.toLowerCase()) ?? '')
+}
+
 /** Résout une image pour un mot Soutien FR (vocabulaire en priorité). */
 export function soutienImageFor(label: string): string | undefined {
   const key = label.trim().toLowerCase()
   if (!key) return undefined
-  return IMAGE_BY_LABEL.get(key) ?? resolveGameImageSrc(label)
+  return IMAGE_BY_LABEL.get(key) ?? readingImageFor(label)
 }
 
 export function soutienEntriesWithImages(words: readonly string[]): Array<{

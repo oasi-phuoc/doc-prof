@@ -413,12 +413,12 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
                 ? { count: 6 }
                 : isLectureDense
                   ? { count: 4 }
-                  : alphaKind === 'mots'
-                    ? { count: 9, columns: 3 }
+                  : alphaKind === 'mots' || soutienKind === 'mots'
+                    ? { count: 12, columns: 3 }
                     : alphaKind === 'lettres-maj' || alphaKind === 'lettres-min'
                       ? { count: 5, columns: 1 }
                       : alphaKind === 'souligner-maj' || alphaKind === 'souligner-min'
-                        ? { count: 12, columns: 1 }
+                        ? { count: 8, columns: 1 }
                         : alphaKind === 'ecouter'
                           ? { count: 8, columns: 2 }
                           : alphaKind === 'ecouter-image'

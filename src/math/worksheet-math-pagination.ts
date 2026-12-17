@@ -31,7 +31,7 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics; algebra?: boolean; margins?: WorksheetMargins; blockGap?: number }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
-  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 410 : 675
+  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 435 : 700
   if (item.compositeScene && block.exerciseType === 'perimetres-composees') return a5 ? 385 : 493
   if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 85
   if (item.townMap) return a5 ? 365 : 530

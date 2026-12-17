@@ -1,4 +1,5 @@
 import { fmt } from '@/math/column-arith'
+import { perimeterProfile } from '@/math/perimeter-profile'
 import { schoolNamedPolygons } from '@/math/figures-school'
 import { FigureMeasure as L, MeasuredDiagram } from './MeasuredDiagram'
 import type { Figure, FigureDims } from '@/math/types'
@@ -25,6 +26,56 @@ const ALL: Figure[] = [
 
 function u(dims?: FigureDims) {
   return dims?.unit ?? 'cm'
+}
+
+type Vertex = [number, number]
+
+function rightAngle(points: Vertex[], i: number) {
+  const [x, y] = points[i]!
+  const [px, py] = points[(i + points.length - 1) % points.length]!
+  const [nx, ny] = points[(i + 1) % points.length]!
+  const a = Math.hypot(px - x, py - y), b = Math.hypot(nx - x, ny - y)
+  if (Math.abs((px - x) * (nx - x) + (py - y) * (ny - y)) > 1e-9 * a * b) return null
+  const size = Math.min(10, a / 4, b / 4)
+  const ax = (px - x) * size / a, ay = (py - y) * size / a
+  const bx = (nx - x) * size / b, by = (ny - y) * size / b
+  return <polyline key={i} fill="none" strokeWidth="1.5"
+    points={`${x + ax},${y + ay} ${x + ax + bx},${y + ay + by} ${x + bx},${y + by}`} />
+}
+
+function measuredPerimeter(type: 'triangle' | 'trapezoid', d: FigureDims, fill?: string) {
+  const triangle = type === 'triangle'
+  const left = d.a
+  const top = triangle ? 0 : d.top
+  if (left == null || top == null || (!triangle && top <= 0)) return
+  const known = (d.perimeter ?? NaN) - left
+  const bottom = triangle ? (d.ask === 'c' ? known - d.b! : d.c) : d.bottom
+  if (bottom == null) return
+  const right = !triangle && d.ask === 'b' ? known - bottom - top : d.b
+  if (right == null) return
+  const profile = perimeterProfile(left, right, bottom, top)
+  if (!profile) return
+  const { offset, height } = profile
+  const min = Math.min(0, offset)
+  const width = Math.max(bottom, offset + top) - min
+  const scale = Math.min(236 / width, 145 / height)
+  const point = (x: number, y: number): Vertex =>
+    [130 + (x - min - width / 2) * scale, 95 + (height / 2 - y) * scale]
+  const points = [point(0, 0), point(offset, height)]
+  if (!triangle) points.push(point(offset + top, height))
+  points.push(point(bottom, 0))
+  const label = (n: number) => `${fmt(n)} ${u(d)}`
+  return <MeasuredDiagram viewBox="0 0 260 190" label={triangle ? 'Triangle' : 'Trapèze'}>
+    <g data-perimeter-edge="" fill={fill ?? '#a7c9da'} fillOpacity={fill ? '.9' : '.28'}
+      stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+      <polygon points={points.map(p => p.join(',')).join(' ')} />
+      {points.map((_, i) => rightAngle(points, i))}
+    </g>
+    {!triangle && <L x={130} y={25}>{label(top)}</L>}
+    <L x={20} y={95}>{label(left)}</L>
+    <L x={240} y={95}>{d.ask === 'b' ? '?' : label(right)}</L>
+    <L x={130} y={172}>{d.ask === 'c' ? '?' : label(bottom)}</L>
+  </MeasuredDiagram>
 }
 
 function PerimeterPolygon({ polygon, unit }: { polygon: NonNullable<FigureDims['polygon']>; unit: string }) {
@@ -120,6 +171,10 @@ export function GeometryFigure({ type, dims, fill }: { type?: Figure; dims?: Fig
   if (!type || !ALL.includes(type)) return null
   const d = dims ?? {}
   const bare = Boolean(d.bare)
+  if (!bare && d.height == null && (type === 'triangle' || type === 'trapezoid')) {
+    const drawing = measuredPerimeter(type, d, fill)
+    if (drawing) return drawing
+  }
   const unit = u(dims)
   const kind = d.triangleKind ?? 'scalene'
   // Recognition figures need equal drawn sides; measured diagrams keep their existing layout.
