@@ -2308,6 +2308,33 @@ test('le 101 compare les étapes anciennes et modernes et présente une carte po
   }
 })
 
+test('le module 101 complet garde le schéma et ses six photos ensemble, sauf saut manuel', () => {
+  for (const diploma of ['AFP', 'CFC']) {
+    const base = { ...config(diploma, '101', 'theorie'), logistiqueTheoryView: 'complet' }
+    const page = buildPage(base, 42)
+    const diagram = page.items.findIndex(({ theoryBlock }) => theoryBlock.src?.includes('log-101-avant-maintenant-'))
+    assert(diagram > 0)
+    const pair = page.items.slice(diagram, diagram + 2)
+    for (const a5 of [false, true]) for (const fontScale of [1, 1.25, 1.5]) {
+      const sheets = splitLogistiquePages(page, { a5, fontScale })
+      const comparisons = sheets.flatMap(s => s.blocks).filter(b => b.logistiqueHistoryComparison)
+      assert.equal(comparisons.length, 1)
+      const [block] = comparisons
+      const index = block.items.indexOf(pair[0])
+      assert(index >= 0)
+      assert.equal(block.items[index + 1], pair[1])
+      assert.equal((block.logistiqueTheorySlices?.[index + 1]?.theoryBlock ?? pair[1].theoryBlock).cells.length, 6)
+    }
+    const manual = { ...page, blocks: page.blocks.map(block => ({
+      ...block, tcfPageBreakAfter: block.items.map(item => item === pair[0]),
+    })) }
+    const sheets = splitLogistiquePages(manual)
+    assert(sheets.some(s => s.items.at(-1) === pair[0]))
+    assert(sheets.some(s => s.items[0] === pair[1]))
+    assert(!sheets.some(s => s.blocks.some(b => b.logistiqueHistoryComparison)))
+  }
+})
+
 test('le 103 place les objectifs avant les activités, numérote les 6 B en deux colonnes et conserve les illustrations', () => {
   for (const diploma of ['CFC', 'AFP']) for (const logistiqueTheoryView of ['complet', 'resume']) {
     const page = { ...config(diploma, '103', 'theorie'), logistiqueTheoryView }

@@ -417,7 +417,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const interview = page.domain === LOGISTIQUE_PQ_DOMAIN
   const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' ||
     page.domain === 'vie-scolaire' || page.domain === 'santé' || isTpfFamilyDomain(page.domain) ||
-    workshopFace || (isLogistiqueDomain(page.domain) && logistiquePageHasFalc(page)))
+    workshopFace || (isLogistiqueDomain(page.domain) && (logistiquePageHasFalc(page) ||
+      page.blocks.some(block => block.logistiqueHistoryComparison))))
   const hasLogistiqueStory = isLogistiqueDomain(page.domain) && page.blocks.some((block) =>
     block.logistiqueDetachedNarratives?.length || block.items.some((item) => item.logistiqueNarrative))
   const hasCompactLogistiqueActivity = Boolean(asHalf && (page.logistiqueCompactWording || page.items.some(({ logistiqueTable }) =>
@@ -952,6 +953,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
         show={mode === 'answers'} evaluation={evalMode} organisedCalculation={isOrganisedCalculation(block.exerciseType)} /> : <WorksheetItems
         data-columns={blockColumns}
         data-column-padding={blockColumns > 1 && block.columnPaddingPx || undefined}
+        data-history-comparison={block.logistiqueHistoryComparison}
         data-priority-grid={priorityGrid || undefined}
         data-interval-columns={intervalColumnGap > 0 || undefined}
         groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}

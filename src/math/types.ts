@@ -1611,6 +1611,8 @@ export type WorksheetBlock = {
   soutienSourceWords?: Pick<ExerciseBlock, 'soutienExcludeWords' | 'soutienType1Words' | 'soutienType5Words' | 'soutienType5Articles'>
   /** Photo et paragraphes successifs qui l’habillent, dans la tranche de la feuille. */
   logistiqueWrappedFigures?: { start: number; end: number; placement: 'gauche' | 'droite' }[]
+  /** Schéma et tableau photographique du module 101 sur la même page. */
+  logistiqueHistoryComparison?: boolean
   /** Nombre de notions de la source, avant pagination du tableau du glossaire. */
   logistiqueGlossaryLength?: number
   /** Titre FALC repris quand son texte ou son schéma passe sur une autre feuille. */

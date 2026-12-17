@@ -50,7 +50,7 @@ function splitNarrative(text: string, width: number, limit: number): string[] {
 
 type A5TheoryBlock = Extract<GrammarTheoryBlock, { kind: 'table' | 'list' | 'examples' | 'image-row' }>
 type FalcHeading = Extract<GrammarTheoryBlock, { kind: 'heading' }>
-type TheoryLayoutSlice = { item: MathItem; sourceIndex: number; theoryBlock?: A5TheoryBlock; falcHeading?: FalcHeading;
+type TheoryLayoutSlice = { item: MathItem; sourceIndex: number; historyComparison?: boolean; theoryBlock?: A5TheoryBlock; falcHeading?: FalcHeading;
   subquestionRange?: LogistiqueTableRange; isLast: boolean }
 
 function a5TheoryHeight(block: A5TheoryBlock, scale: number) {
@@ -449,6 +449,16 @@ export function splitLogistiquePages(
           return fragments
         }
       }
+      // Le tableau du cours complet illustre les six actions du schéma précédent.
+      // Les deux éléments restent éditables et un saut explicite reste prioritaire.
+      if (theory?.kind === 'image-row' && theory.headers?.length === 2 && theory.cells.length === 6) {
+        const previous = block.items[sourceIndex - 1]
+        const diagram = previous?.theoryBlock
+        if (diagram?.kind === 'image' && diagram.src.includes('log-101-avant-maintenant-schema-') &&
+            !(block.tcfPageBreakAfter?.[sourceIndex - 1] ?? previous.theoryPageBreakAfter)) {
+          return [{ item, sourceIndex, historyComparison: true, isLast: true }]
+        }
+      }
       if (a5 && (theory?.kind === 'table' || theory?.kind === 'list' ||
         (theory?.kind === 'image-row' && theory.headers?.length) || (theory?.kind === 'examples' && theory.marker !== 'numeros'))) {
         const introduction = sourceIndex === firstIdea + 1 ? frontMatter : 0
@@ -492,6 +502,7 @@ export function splitLogistiquePages(
         logistiqueSourceItemCount: block.items.length,
         itemOffset: offset,
         items: slice.map(({ item }) => item),
+        ...(slice.some(part => part.historyComparison) && { logistiqueHistoryComparison: true }),
         ...(slice[0]?.falcHeading && { logistiqueFalcContinuation: slice[0].falcHeading }),
         ...(detachedNarratives.size ? {
           logistiqueDetachedNarratives: slice.flatMap(({ sourceIndex }) => detachedNarratives.has(sourceIndex) ? [sourceIndex] : []),
@@ -554,12 +565,18 @@ export function splitLogistiquePages(
       }
       index = end - 1
     }
+    // Photos et légendes côte à côte. Réserver la place des trois rangées avec le schéma.
+    for (const [index, part] of slices.entries()) {
+      if (!part.historyComparison) continue
+      heights[index - 1] = a5 ? 132 : 154
+      heights[index] = a5 ? 244 : 262 + Math.max(0, fontScale - 1) * 260
+    }
     const withFollowing = [...heights]
     for (let index = slices.length - 2; index >= 0; index--) {
       const slice = slices[index]!
       if (breakAfter(slice)) continue
       const following = slices[index + 1]!
-      if (slice.item.theoryBlock?.kind === 'heading' || (frontMatter && slice.sourceIndex === firstIdea - 1)) {
+      if (following.historyComparison || slice.item.theoryBlock?.kind === 'heading' || (frontMatter && slice.sourceIndex === firstIdea - 1)) {
         withFollowing[index]! += withFollowing[index + 1]!
       } else if (slice.falcHeading && slice.isLast && slice.item.theoryBlock?.kind === 'list' &&
           following.falcHeading === slice.falcHeading && following.item.theoryBlock?.kind === 'image') {
@@ -592,7 +609,7 @@ export function splitLogistiquePages(
       const previous = slices[index - 1]
       const firstFollowingTitle = slice.falcHeading && previous?.item.theoryBlock === slice.falcHeading && !breakAfter(previous)
       const insideFalcIntro = frontMatter && start === 0 && index > start && slice.sourceIndex <= firstIdea
-      if (!insideFalcIntro && !firstFollowingTitle && !wrappedParagraphs.has(index) && used > 0 &&
+      if (!slice.historyComparison && !insideFalcIntro && !firstFollowingTitle && !wrappedParagraphs.has(index) && used > 0 &&
         used + overhead + withFollowing[index]! + questionReserve + (index === start ? continuation : 0) > budget()) {
         const previousHeight = heights[index - 1] ?? 0
         const balanceLastQuestion = !slice.item.theoryBlock && index === slices.length - 1 && index - start >= 3
