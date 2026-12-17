@@ -1,3 +1,5 @@
+import { CorrectionSettings } from './CorrectionSettings'
+import { ActivityResetButton } from './ActivityResetButton'
 import { logistiquePqStandaloneDocuments } from '@/logistique-pq/catalog'
 import { ActivitySections, LayoutFieldsProvider, type ActivitySection } from './ActivitySections'
 import { ActivityLayoutSettings } from './ActivityLayoutSettings'
@@ -10,7 +12,7 @@ import { PhraseSettings } from './PhraseSettings'
 import type { ApplyPhraseSettings } from './phrase-settings'
 import { WorkshopEditor } from './LogistiqueWorkshopSettings'
 import { logistiqueType, type LogistiqueDiploma } from '@/logistique/catalog'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
 import { ActivityQuestionsContext } from './ActivityQuestions'
 import { ActivityRecordings, itemRecordings } from './ActivityRecordings'
 import { MathExerciseAudio } from '@/components/math/MathExerciseAudio'
@@ -210,6 +212,7 @@ export function SettingsPanel({
 }) {
   const body = useRef<HTMLDivElement>(null)
   const [fieldsTarget, setFieldsTarget] = useState<HTMLDivElement | null>(null)
+  const [instructionTarget, setInstructionTarget] = useState<HTMLDivElement | null>(null)
   const [target, setTarget] = useState<HTMLDivElement | null>(null)
   const [selection, setSelection] = useState<{ scope: string; keys: Set<string> }>()
   const selected = optionsMenu === 'questions' && selection?.scope === questionScope ? selection.keys : new Set<string>()
@@ -338,10 +341,14 @@ export function SettingsPanel({
                 {logistics?.kind === 'atelier' ? <WorkshopEditor type={logistics} block={activeBlock} update={updatePage} /> : <>
                 <ActivityContentSettings settings={settings} />
                 <ContentTools {...settings} presentation={presentation} />
-                <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
+                <ActivityQuestionsContext.Provider value={{ target, instructionTarget, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
                   {children}
                 </ActivityQuestionsContext.Provider>
                 </>}
+                <div className="activity-instructions" ref={setInstructionTarget} />
+                {settings.evalMode && currentBlock && !settings.isJeuxDomain && (
+                  <CorrectionSettings block={currentBlock} points={settings.pointsPerQuestion} update={updatePage} />
+                )}
               </section>
               {mathAudioBlock ? <details className="activity-recordings">
                 <summary>Audio de l’exercice complet</summary>
@@ -374,6 +381,8 @@ export function SettingsPanel({
 }
 
 function ActivityContentSettings({ settings: p }: { settings: SettingsPanelProps }) {
+  const titleId = useId()
+  const instructionId = useId()
   const blockIndex = p.safeBlockIndex
   const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
   const workTask = logistiquePqStandaloneDocuments.has(p.activeBlock.exerciseType)
@@ -396,23 +405,25 @@ function ActivityContentSettings({ settings: p }: { settings: SettingsPanelProps
     }
   }
   return <>
-    {title && <div className="activity-title-setting">
-      <label className="libre-field">
-        <span>Titre</span>
-        <input className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? title}
+    {title && <div className="activity-title-setting libre-field">
+      <label htmlFor={titleId}>Titre</label>
+      <div className="activity-text-field">
+        <input id={titleId} className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? title}
           onChange={(event) => p.updatePage({ sheetTitle: event.currentTarget.value })} />
-      </label>
-      <button type="button" disabled={p.activeBlock.sheetTitle === undefined} className="button small secondary"
-        onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>
+        {p.activeBlock.sheetTitle !== undefined && <ActivityResetButton inline label="Rétablir le titre d’origine"
+          onReset={() => p.updatePage({ sheetTitle: undefined })} />}
+      </div>
     </div>}
-    {workInstruction != null && <label className="libre-field is-line">
-      <span>Consigne</span>
-      <textarea className="libre-line-input is-textarea" rows={3}
-        value={p.activeBlock.libreInstruction ?? workInstruction}
-        onChange={event => p.updatePage({ libreInstruction: event.currentTarget.value })} />
-      {p.activeBlock.libreInstruction !== undefined && <button type="button" className="button small secondary"
-        onClick={() => p.updatePage({ libreInstruction: undefined })}>Rétablir la consigne d’origine</button>}
-    </label>}
+    {workInstruction != null && <div className="libre-field is-line">
+      <label htmlFor={instructionId}>Consigne</label>
+      <div className="activity-text-field">
+        <textarea id={instructionId} aria-label="Consigne" className="libre-line-input is-textarea" rows={3}
+          value={p.activeBlock.libreInstruction ?? workInstruction}
+          onChange={event => p.updatePage({ libreInstruction: event.currentTarget.value })} />
+        {p.activeBlock.libreInstruction !== undefined && <ActivityResetButton inline label="Rétablir la consigne d’origine"
+          onReset={() => p.updatePage({ libreInstruction: undefined })} />}
+      </div>
+    </div>}
   </>
 }
 

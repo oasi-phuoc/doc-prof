@@ -10,8 +10,6 @@ import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from 
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingChoices, countingTypes, DECIMAL_LINE_KNOWN_COUNTS, FRENCH_COUNTING_CASES, NUMBER_CHOICE_COUNTS } from '@/math/counting'
-import { CONNECT_NUMBERS } from '@/math/number-reading'
-import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { mentalTypes, squirrelLimit, SQUIRREL_MIN, SQUIRREL_MAX } from '@/math/mental-practice'
 import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
@@ -732,12 +730,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
 
-              {activeBlock.exerciseType === CONNECT_NUMBERS && (
-                <SelectBox label="Variante" value={activeBlock.numberDrawingTemplateId ?? DEFAULT_NUMBER_DRAWING.id}
-                  onChange={numberDrawingTemplateId => updatePage({ ...clearLibreContentFreeze(), numberDrawingTemplateId })}>
-                  {numberDrawingTemplates.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-                </SelectBox>
-              )}
               {activeBlock.exerciseType === countingTypes.french && (
                 <SelectBox label="Variante" value={String(activeBlock.countingFrenchCase ?? '')}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), countingFrenchCase: value === '' ? undefined : Number(value) })}>

@@ -53,9 +53,6 @@ body { font-size: 16px; }
   min-width:36px;min-height:36px;padding:8px;line-height:1
 }
 .page-tabs .tab-number,.mode-toggle .tab-number{display:flex;align-items:center;justify-content:center;min-width:1.1em;text-align:center}
-.settings-panel .page-structure-actions{order:2}
-.page-structure-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.page-structure-actions .button{flex:1;min-height:40px;padding:8px 12px;font-size:calc(13px * var(--app-font-scale, 1))}
 .select-shell{display:flex;flex-direction:column;gap:8px;position:relative}
 .help-field-heading{display:flex;align-items:center;gap:4px;min-width:0}
 .select-shell>.help-field-heading>:is(label,span){color:var(--muted);font-size:calc(12px * var(--app-font-scale, 1));font-weight:700;text-transform:uppercase;letter-spacing:.08em}
@@ -6071,8 +6068,7 @@ textarea.pill-input,
 .activity-question-editors .libre-field:has(select){min-width:0}
 .activity-options-panel .libre-page-controls{gap:16px}
 .activity-chrome-settings > * + *{margin-block-start:12px}
-.activity-sheet-content,.activity-title-setting{display:grid;gap:10px;min-width:0}
-.activity-title-setting > button{justify-self:start}
+.activity-sheet-content{display:grid;gap:10px;min-width:0}
 .worksheet-draw-actions{
   display:flex;flex-wrap:wrap;gap:8px;justify-self:start
 }
@@ -6110,7 +6106,7 @@ textarea.pill-input,
 .libre-grid-inputs input{width:100%;min-width:0}
 .vocab-occurrence-image{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .libre-mobile-switch.mode-toggle{display:none}
-.activity-route-fields,.page-navigation-controls{display:contents}
+.activity-route-fields{display:contents}
 .activity-settings-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1 / -1;gap:12px;align-items:start}
 .activity-settings-pair:empty{display:none}
 .activity-settings-pair>*{min-width:0}
@@ -6123,11 +6119,8 @@ textarea.pill-input,
 .side-tool-panel.is-libre .activity-settings{
   min-width:0;gap:12px;border-bottom:1px solid var(--line)
 }
-.side-tool-panel.is-libre .page-navigation-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .side-tool-panel.is-libre .mode-toggle.is-tabs.page-tabs{display:flex;width:fit-content;align-self:start;margin:0;order:0}
 .side-tool-panel.is-libre .mode-toggle.is-tabs.page-tabs button{width:auto;min-width:36px}
-.side-tool-panel.is-libre .page-structure-actions{margin:0}
-.side-tool-panel.is-libre .page-structure-actions .button{flex:0 1 auto}
 .side-tool-panel.is-libre .activity-settings>.field-group,
 .side-tool-panel.is-libre .activity-route-fields{
   display:grid;grid-template-columns:var(--libre-field-columns,minmax(0,1fr));gap:12px;align-items:start

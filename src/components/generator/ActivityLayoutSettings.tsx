@@ -1,3 +1,4 @@
+import { ActivityResetButton } from './ActivityResetButton'
 import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { worksheetColumnCapacity } from '@/math/worksheet-columns'
 import { exerciseTypeById } from '@/math/catalog'
@@ -95,8 +96,8 @@ function ActivitySize({ block, update, metrics, allowWidth }: {
   return <section className="activity-layout-group">
     <div className="activity-layout-heading">
       <h4>Dimensions et position</h4>
-      <button type="button" className="button small secondary" disabled={!block.activityLayout}
-        onClick={() => update({ activityLayout: undefined })}>Rétablir la position et la taille</button>
+      <ActivityResetButton label="Rétablir la position et la taille" disabled={!block.activityLayout}
+        onReset={() => update({ activityLayout: undefined })} />
     </div>
     <div className="activity-layout-grid">
       {allowWidth && <>

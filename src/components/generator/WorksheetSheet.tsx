@@ -84,8 +84,9 @@ import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
 import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practice'
 import { isFundamentalPractice } from '@/math/fundamental-practice'
 import { worksheetBlockColumns } from './sheet-items'
-import { blockPointsTotal, formatPointsLabel, sumPointWeights } from '@/tpm/test'
-import { mathCorrectionInstruction } from '@/tpm/correction'
+import { formatPointsLabel } from '@/tpm/test'
+import { fitCorrectionNotes } from './correction-layout'
+import { defaultMarkingRule, worksheetBlockPoints } from '@/tpm/correction'
 import { isReperageConstruire } from '@/math/coord-reperage'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { CONFETTI_INSTRUCTION, COUNT_COLLECTIONS, isCountingCollectionCardTemplate } from '@/math/counting-collections'
@@ -326,6 +327,25 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     settingsTarget, settingsBlockIndex, canRegenerateBlock, showExerciseRefresh = true, forceHeader = false,
     hideChrome = false, asHalf, coordEdit,
   } = props
+  const sheetRef = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const panel = sheetRef.current
+    const body = panel?.querySelector<HTMLElement>(':scope > .sheet-body')
+    if (!panel || !body || !body.querySelector('.tcm-marking-rule')) return
+    const fit = () => fitCorrectionNotes(panel)
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(body)
+    panel.addEventListener('load', fit, true)
+    document.fonts.addEventListener('loadingdone', fit)
+    return () => {
+      observer.disconnect()
+      panel.removeEventListener('load', fit, true)
+      document.fonts.removeEventListener('loadingdone', fit)
+      body.removeAttribute('data-compact-marking')
+      body.style.removeProperty('--marking-scale')
+    }
+  }, [page, mode, evalMode, pointsPerQuestion, asHalf, hideChrome])
   const actions = useWorksheetExerciseActions(props)
   const isJeuxSheet = page.domain === 'jeux'
   const hasMathTheory = page.items.some((item) => item.mathTheory)
@@ -419,7 +439,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     return value == null ? [] : [[`--worksheet-margin-${side}`, `${value}mm`]]
   }))
   const sheet = (
-    <Root
+    <Root ref={node => { sheetRef.current = node }}
       data-math-correction={mode === 'answers' && (page.domain === 'algèbre' || page.domain === 'géométrie') || undefined}
       data-worksheet-domain={page.domain}
       data-custom-exercise-gap={page.exerciseGapPx != null || undefined}
@@ -604,6 +624,14 @@ const WorksheetExercise = memo(function WorksheetExercise({
       </>}
     </span>
   )
+  const blockPts = worksheetBlockPoints(block, pointsPerQuestion)
+  const pointsBadge = formatPointsLabel(blockPts)
+  const marking = evalMode && mode === 'answers' && blockPts > 0
+    ? block.correctionInstruction?.trim() || defaultMarkingRule(block, pointsPerQuestion) : undefined
+  const after = block.correctionPosition === 'after'
+  const lastSlice = (block.itemOffset ?? 0) + block.items.length >= (block.sourceQuestionCount ?? block.items.length)
+  const titleNote = marking && !after && <span className="tcm-marking-rule">{marking}</span>
+  const endNote = marking && after && lastSlice && <div className="tcm-marking-rule is-after">{marking}</div>
   const workshop = block.items[0]?.logistiqueWorkshopPage
   if (workshop && logistiqueType(block.exerciseType)?.kind === 'atelier') {
     return <section className="exercise-block has-log-atelier" data-source-block-index={blockIndex}
@@ -624,6 +652,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
           <div className="exercise-heading-main">
             <div className="exercise-heading-title-row">
               <h3>{block.realMapPart === 'questions' ? 'Questions sur le plan' : block.title}</h3>
+              {block.realMapPart !== 'map' && titleNote}
               {block.realMapPart !== 'questions' && refresh}
               {layoutActions}
             </div>
@@ -634,6 +663,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
           <div className="real-map-rotated"><RealMapFigure data={map} mode={mode} /></div>
         </div> : block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
         {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} />}
+        {block.realMapPart !== 'map' && endNote}
       </section>
     )
   }
@@ -727,16 +757,6 @@ const WorksheetExercise = memo(function WorksheetExercise({
       : commonNumberEquations ? (asHalf ? 24 : 32)
       : block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
   const perQ = block.pointsPerQuestion ?? pointsPerQuestion
-  const blockPts = block.pointsWeights
-    ? sumPointWeights(block.pointsWeights, perQ)
-    : blockPointsTotal(block.items, perQ)
-  const pointsBadge = formatPointsLabel(blockPts)
-  const markingInDraft = domain === 'tcm-csc' && /^tcm-csc-ex2[234]$/.test(block.exerciseType)
-  const mathTest = domain === 'tcm-csc' || domain === 'tcm-cfr' || domain === 'tpm'
-  const correctionInstruction = mode === 'answers' && (showBlockTitle || markingInDraft) &&
-    (mathTest || isTpfFamilyDomain(domain))
-    ? block.correctionInstruction?.trim() || (mathTest && blockPts > 0 ? mathCorrectionInstruction(block.exerciseType, perQ) : undefined)
-    : undefined
   const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
   const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
   const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
@@ -812,7 +832,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
         <div className="exercise-heading-main">
           <div className="exercise-heading-title-row">
             {showBlockTitle ? <h3>{blockHeading}</h3> : null}
-            {correctionInstruction && !markingInDraft && <span className="tcm-marking-rule">{correctionInstruction}</span>}
+            {titleNote}
             {refresh}
             {layoutActions}
             <WorksheetSettings label="Toute l’activité">
@@ -1081,7 +1101,6 @@ const WorksheetExercise = memo(function WorksheetExercise({
               algebraPadLeft={padLeft}
               centerAlgebraNumber={block.exerciseType === PRIORITIES_EXERCISE || exerciseTypeById[block.exerciseType]?.topic === 'equations'}
               draftGrid={draftGrid}
-              cscProblemMarking={markingInDraft ? correctionInstruction : undefined}
               problemHelp={block.problemHelp ?? false}
               problemTextLevel={block.problemTextLevel}
               groupedProblem={groupedProblem}
@@ -1136,6 +1155,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
         }))}
       </WorksheetItems>}
       {groupQuestion && <CountQuestion question={groupQuestion} solved={mode === 'answers'} />}
+      {endNote}
     </section>
     </WorksheetSettingsScope>
   )

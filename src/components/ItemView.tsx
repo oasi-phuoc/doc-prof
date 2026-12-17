@@ -144,7 +144,6 @@ export const ItemView = memo(function ItemView({
   assessmentPoints,
   itemLabel,
   seriesNumber,
-  cscProblemMarking,
   numberedSeries = false,
   centerColumnCalculation = false,
   hideNumber: hideNumberOverride = false,
@@ -208,7 +207,6 @@ export const ItemView = memo(function ItemView({
   itemLabel?: string
   /** Bandeau de série pour le rangement et la logique du TCM CSC. */
   seriesNumber?: number
-  cscProblemMarking?: string
   numberedSeries?: boolean
   centerColumnCalculation?: boolean
   hideNumber?: boolean
@@ -550,7 +548,7 @@ export const ItemView = memo(function ItemView({
           <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} mathInstructions={mathInstructions} />
         ))}
         {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} questionPadding={coordQuestionPadding} />}
-        {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} marking={cscProblemMarking} />}
+        {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} />}
         {item.layout === 'algebra' && item.cscTask?.kind !== 'problem' && (
           <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid}
             number={numberBesideAlgebra ? itemNumber : undefined} />

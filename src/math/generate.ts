@@ -1547,6 +1547,7 @@ export function buildPage(
       soutienSourceWords,
       pointsPerQuestion: block.pointsPerQuestion,
       correctionInstruction: block.correctionInstruction,
+      correctionPosition: block.correctionPosition,
       givens: libreGivens ?? result.givens,
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,

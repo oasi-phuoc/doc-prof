@@ -1,4 +1,4 @@
-import { ActivityQuestions, editableItemQuestion, UnlockedQuestionsRefresh } from '@/components/generator/ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, editableItemQuestion, UnlockedQuestionsRefresh } from '@/components/generator/ActivityQuestions'
 import { PHRASE_CATEGORY_LABELS, PHRASE_COLORS } from '@/francais/phrase-banks'
 import { joinPhrase } from '@/francais/phrase-sentences'
 import type { MathItem, PhraseCategory, PhraseToken } from '@/math/types'
@@ -152,7 +152,7 @@ export function PhraseLibreEditor({
     return (
       <div className="phrase-libre-editor">
         <div className="activity-content-heading"><b>Questions</b>{refresh}</div>
-        <label className="phrase-libre-field">
+        <ActivityInstruction><label className="phrase-libre-field">
           <span>Texte de la consigne</span>
           <textarea
             rows={3}
@@ -160,7 +160,7 @@ export function PhraseLibreEditor({
             onChange={(event) => onChangeInstruction(event.target.value)}
             aria-label="Consigne de production écrite"
           />
-        </label>
+        </label></ActivityInstruction>
         <small className="muted">
           Une phrase exemple par ligne d’écriture : elle apparaît au corrigé.
         </small>
@@ -263,10 +263,10 @@ export function PhraseLibreEditor({
         <b>Questions</b>
         {refresh}
       </div>
-      <label className="phrase-libre-field">
+      <ActivityInstruction><label className="phrase-libre-field">
         <span>Consigne</span>
         <textarea rows={2} value={instruction} onChange={(event) => onChangeInstruction(event.target.value)} />
-      </label>
+      </label></ActivityInstruction>
       <ActivityQuestions as="div" items={items} className="phrase-libre-list"
         question={(_, index) => editableItemQuestion(items, index, onChangeItems, maxQuestions)}>
         {(item, itemIndex) => (

@@ -71,6 +71,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     soutienType5Articles: page.soutienType5Articles,
     soutienLevel: page.soutienLevel,
     correctionInstruction: page.correctionInstruction,
+    correctionPosition: page.correctionPosition,
     track: page.track,
     verbGroup: page.verbGroup,
     phrasePolarity: page.phrasePolarity,

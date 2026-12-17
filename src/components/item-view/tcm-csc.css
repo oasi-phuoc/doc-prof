@@ -55,16 +55,7 @@
 .csc-free-fields img { width: 100%; max-height: 120px; object-fit: contain; }
 .csc-problem-text { white-space: pre-line; }
 .csc-problem-text p { margin: 5px 0; }
-.csc-problem-text .draft-pad:has(> .csc-problem-marking) {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
 .csc-problem-text .draft-pad-answer { font-size: inherit; }
-.csc-problem-text .csc-problem-marking {
-  margin: 4px 8px 0 auto;
-  white-space: pre-line;
-}
 .csc-problem-text .draft-pad.draft-pad-short { --grid-rows: calc(5 * var(--sheet-columns, 1)); }
 .csc-problem-text .draft-pad + .csc-problem-answer { margin-top: calc(1lh + 3.5px); }
 .csc-problem-answer { display: flex; align-items: baseline; gap: 8px; margin: 0; }
@@ -128,7 +119,12 @@
 .is-tcm-csc .exercise-heading { border-bottom: 0; padding-bottom: 0; }
 .is-tcm-csc .exercise-heading-title-row { width: 100%; align-items: baseline; border-bottom: 1.5px solid var(--ink); padding-bottom: 0; }
 .exercise-heading-title-row:has(> .tcm-marking-rule) { flex-wrap: nowrap; }
-.exercise-heading-title-row:has(> .tcm-marking-rule) > h3 { flex: 0 0 auto; }
+.exercise-heading-title-row:has(> .tcm-marking-rule) > h3 { flex: 0 0 auto; max-width: 48%; }
+.exercise-block .tcm-marking-rule { font-size: .88em; white-space: pre-line; }
+.tcm-marking-rule.is-after { width: fit-content; margin-top: 6px; flex: none; }
+.sheet-body[data-compact-marking] > .exercise-block:has(.tcm-marking-rule) { zoom: var(--marking-scale, 1); }
+.sheet-body[data-compact-marking] .tcm-marking-rule { font-size: .8em; }
+.sheet-body[data-compact-marking] .exercise-block:has(.tcm-marking-rule) > .exercise-heading { margin-bottom: 4px; }
 .is-tcm-csc .exercise-heading h3,
 .is-tcm-csc .instruction-points { line-height: 1; }
 .is-tcm-csc .instruction-points { align-self: baseline; }

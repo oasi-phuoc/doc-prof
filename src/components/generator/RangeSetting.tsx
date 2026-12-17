@@ -1,3 +1,4 @@
+import { ActivityResetButton } from './ActivityResetButton'
 import { useId } from 'react'
 
 export function RangeSetting({ label, min, max, value, unit = 'px', onChange, onReset }: {
@@ -21,8 +22,7 @@ export function RangeSetting({ label, min, max, value, unit = 'px', onChange, on
         aria-valuetext={`${position} ${unit}`} onChange={(event) => onChange(event.currentTarget.valueAsNumber)} />
       <div className="font-size-range-labels">
         <span aria-hidden="true">{min} {unit}</span>
-        {onReset && <button type="button" className="button small secondary"
-          aria-label={`Rétablir la valeur par défaut · ${label}`} onClick={onReset}>Par défaut</button>}
+        {onReset && <ActivityResetButton label={`Rétablir la valeur par défaut · ${label}`} onReset={onReset} />}
         <span aria-hidden="true">{max} {unit}</span>
       </div>
     </>

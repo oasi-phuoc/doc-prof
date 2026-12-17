@@ -1,4 +1,6 @@
-import { useId, useState } from 'react'
+import { ActivityCheckIcon } from './ActivityCheckIcon'
+import { ActivityResetButton } from './ActivityResetButton'
+import { useState } from 'react'
 import { LayoutFields } from './ActivitySections'
 import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
@@ -62,7 +64,6 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const decimalDivision = isDecimalColumnDivision(block.exerciseType)
   const integerDivisor = isColumnDivision(block.exerciseType) || decimalDivision
   const separatePrecision = !columnDecimals && (kind === 'operands' || kind === 'column-multiplication')
-  const scopeId = useId()
   const [scope, setScope] = useState<WorksheetSettingsScope>('exercise')
   const [edits, setEdits] = useState<WorksheetValueFields>({})
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
@@ -163,8 +164,8 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
         </label>}
         <LayoutFields>{hasAdjustableColumnGrid(block.exerciseType) && <ColumnsToggle label="Colonnes de la grille"
           value={columnGridColumns(block.additionColumnDigits, block.exerciseType)} choices={columnGridChoices} onChange={onGridColumnsChange} />}</LayoutFields>
-        <div className="worksheet-value-toolbar">
-          {allowsDecimals && <div className="mode-toggle-block">
+        {allowsDecimals && <div className="worksheet-value-toolbar">
+          <div className="mode-toggle-block">
             <b>Décimales</b>
             <div className="mode-toggle" role="group" aria-label="Décimales">
               <button type="button" className={!fields.numberDecimals ? 'active' : ''} aria-pressed={!fields.numberDecimals}
@@ -172,8 +173,20 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
               <button type="button" className={fields.numberDecimals ? 'active' : ''} aria-pressed={Boolean(fields.numberDecimals)}
                 onClick={() => change({ numberDecimals: true })}>Avec</button>
             </div>
-          </div>}
-        </div>
+          </div>
+          {fields.numberDecimals && !swissMoney && !columnDecimals && <>
+            <SelectBox label={operation ? `${operands[0]} · décimales` : separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
+              value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
+              onChange={value => change({ numberDecimalPlaces: Number(value) })}>
+              {precisionOptions}
+            </SelectBox>
+            {separatePrecision && !integerDivisor && <SelectBox label={operation ? `${operands[1]} · décimales` : 'Décimales du 2e nombre'}
+              value={String(freeDecimalPlaces(fields.numberSecondDecimalPlaces))}
+              onChange={value => change({ numberSecondDecimalPlaces: Number(value) })}>
+              {decimalPlaceOptions}
+            </SelectBox>}
+          </>}
+        </div>}
         {swissMoney && fields.numberDecimals && <small>Montants par pas de 0,05 CHF</small>}
         {columnDecimals && !decimalBounds && fields.numberDecimals && <small>{integerDivisor
           ? 'Dividende de 1 à 3 décimales. Diviseur entier.'
@@ -196,35 +209,27 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           ))}
           {decimalMultiplication && <small>Avec deux décimales, le second facteur est inférieur à 1.</small>}
         </>}
-        {allowsDecimals && fields.numberDecimals && !swissMoney && !columnDecimals && <>
-          <SelectBox label={operation ? `${operands[0]} · décimales` : separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
-            value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
-            onChange={value => change({ numberDecimalPlaces: Number(value) })}>
-            {precisionOptions}
-          </SelectBox>
-          {separatePrecision && !integerDivisor && <SelectBox label={operation ? `${operands[1]} · décimales` : 'Décimales du 2e nombre'}
-            value={String(freeDecimalPlaces(fields.numberSecondDecimalPlaces))}
-            onChange={value => change({ numberSecondDecimalPlaces: Number(value) })}>
-            {decimalPlaceOptions}
-          </SelectBox>}
-        </>}
       </div>
       <div className="worksheet-settings-apply">
-        <label htmlFor={scopeId} className="select-shell">
-          <span>Appliquer les valeurs à</span>
-          <select id={scopeId} className="pill-input" value={scope}
-            onChange={event => setScope(event.currentTarget.value as WorksheetSettingsScope)}>
-            <option value="exercise">Cet exercice</option>
-            <option value="page">Cette page · exercices compatibles</option>
-            <option value="document">Toute la fiche · exercices compatibles</option>
-          </select>
-        </label>
-        <button type="submit" className="button small secondary" disabled={Boolean(error)}>Appliquer les valeurs</button>
-        {block.numberLibre && <button type="button" className="button small secondary" onClick={() => {
-          const result = onApply(undefined, scope)
-          setFeedback(result)
-          if (result.applied) setEdits({})
-        }}>Rétablir les valeurs par défaut</button>}
+        <div className="activity-content-heading">
+          <b>Appliquer les valeurs à</b>
+          {block.numberLibre && <ActivityResetButton label="Rétablir les valeurs par défaut" onReset={() => {
+            const result = onApply(undefined, scope)
+            setFeedback(result)
+            if (result.applied) setEdits({})
+          }} />}
+        </div>
+        <div className="worksheet-scope-actions">
+          <div className="mode-toggle is-3" role="group" aria-label="Appliquer les valeurs à">
+            {([['exercise', 'Cet exercice'], ['page', 'Cette page'], ['document', 'Toute la fiche']] as const)
+              .map(([id, label]) => <button type="button" key={id} aria-pressed={scope === id}
+                className={scope === id ? 'active' : ''}
+                onClick={() => { setScope(id); setFeedback(undefined) }}>{label}</button>)}
+          </div>
+          <button type="submit" className="button worksheet-apply" title="Appliquer les valeurs"
+            aria-label="Appliquer les valeurs" disabled={Boolean(error)}><ActivityCheckIcon /></button>
+        </div>
+        {scope !== 'exercise' && <small className="muted">Seuls les exercices compatibles sont modifiés.</small>}
       </div>
       {error && <p role="alert" className="libre-field-error">{error}</p>}
       {feedback && <small role="status">{feedback.message}</small>}

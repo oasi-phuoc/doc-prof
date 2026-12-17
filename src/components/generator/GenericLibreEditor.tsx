@@ -1,5 +1,5 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
-import { ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { Fragment, useState } from 'react'
 import type { MathItem } from '@/math/types'
 import { assignLogistiqueReplacement, logistiqueQuestionModule, newLogistiqueQuestion, reviewableLogistiqueAnswer, type LogistiqueQuestionFormat } from '@/logistique/libre'
@@ -24,7 +24,6 @@ import { AudioField, ImageField, TextField as ContentField } from '@/tcf/fields'
  */
 export function GenericLibreEditor({
   instruction,
-  correctionField,
   items,
   editableCalculation,
   logistique,
@@ -40,7 +39,6 @@ export function GenericLibreEditor({
   maxQuestions,
 }: {
   instruction: string
-  correctionField?: React.ReactNode
   items: MathItem[]
   editableCalculation?: boolean
   logistique?: {
@@ -135,9 +133,9 @@ export function GenericLibreEditor({
           <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
       </div>
       {!direct && <p className="type-hint muted">
-        La consigne est en haut. Chaque question a son énoncé, puis la réponse du corrigé.
+        Chaque question a son énoncé, puis la réponse du corrigé.
       </p>}
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne</span>
         <textarea
           className="libre-line-input is-textarea"
@@ -146,8 +144,7 @@ export function GenericLibreEditor({
           value={instruction}
           onChange={(event) => onChangeInstruction(event.target.value)}
         />
-      </label>
-      {correctionField}
+      </label></ActivityInstruction>
       </>}
       {(!logistiqueEditView || logistiqueEditView.questionId) && <ActivityQuestions items={items} className="libre-item-list" numbered={!logistiqueEditView}
         question={(item, index) => ({

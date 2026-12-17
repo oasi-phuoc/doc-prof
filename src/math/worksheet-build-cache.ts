@@ -59,7 +59,7 @@ const presentationOnlyFields = new Set<keyof PageConfig>([
   'contentSeed', 'contentSeedTwin', 'exerciseNo', 'a5RightLibre',
   'inlineBlankPx', 'questionGapPx', 'columnGapPx', 'questionPaddingPx', 'columnPaddingPx', 'activityLayout',
   'answerLineHeightPx', 'answerLineWidthPx', 'answerLineAutoWidth',
-  'correctionInstruction', 'oralAnswerModes', 'problemDraftGrids', 'realMapSeparatePages',
+  'correctionInstruction', 'correctionPosition', 'oralAnswerModes', 'problemDraftGrids', 'realMapSeparatePages',
   'solidViewDoublePerspective', 'perimeterOutlineColor',
 ])
 

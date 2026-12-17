@@ -1,4 +1,4 @@
-import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import { useEffect, useRef } from 'react'
 import { isAlphaEditableQuestionKind, parseAlphaType, type AlphaEditableQuestionKind } from '@/alphabetisation/kinds'
 import { toolWordsForCategory } from '@/alphabetisation/data/tool-words'
@@ -188,11 +188,11 @@ export function AlphaQuestionsEditor({ type, items, instruction, fields, writeFi
         <b>Questions</b>
         {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
       </div>
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onChange(items, event.target.value)} />
-      </label>
+      </label></ActivityInstruction>
       <ActivityQuestions items={items} className="libre-item-list"
         question={(_, index) => editableItemQuestion(items, index, (next) => onChange(next, instruction), maxQuestions)}>
         {(item, index) => {

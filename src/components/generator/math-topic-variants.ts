@@ -11,8 +11,6 @@ import { isometryVariants } from '@/math/isometry'
 import { AXIAL_SYMMETRY_ON_AXES, AXIAL_SYMMETRY_VARIANTS, CENTRAL_SYMMETRY_ON_AXES, CENTRAL_SYMMETRY_VARIANTS } from '@/math/coord-transformations'
 import { solidViewVariants } from '@/math/solid-view-models'
 import { DICE_TOTALS } from '@/math/illustrated-arithmetic'
-import { numberDrawingTemplates } from '@/math/number-drawing-templates'
-import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { NUMERACY_VARIANTS, type NumeracyVariantType } from '@/math/numeracy-workshop'
 import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
@@ -69,8 +67,6 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ problemChoiceFormat: 'images' }, { problemChoiceFormat: 'texte' }]
     case FRISE_TYPE:
       return [{ friseMode: 'formes', count: 7 }, { friseMode: 'quadrillage', count: 1 }]
-    case CONNECT_NUMBERS:
-      return numberDrawingTemplates.map(({ id }) => ({ numberDrawingTemplateId: id }))
     default:
       return [{}]
   }

@@ -1,7 +1,6 @@
 import { mergeActivityLayout } from '@/math/activity-spacing'
 import { WorksheetMarginsFields } from './WorksheetMarginsFields'
 import type { WorksheetSettingsScope } from './FreeNumberControls'
-import { logistiquePqStandaloneDocuments } from '@/logistique-pq/catalog'
 import { GeneratorMobileToolbar, useGeneratorMobile } from './GeneratorMobileToolbar'
 import { moveActivity } from './activity-order'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
@@ -1074,8 +1073,6 @@ export function GeneratorPage({
   const assessmentGroups = mathAssessment?.custom ? mathAssessmentBlockGroups(activePage) : []
   const assessmentGroup = assessmentGroups.findIndex((group) => group.includes(safeBlockIndex))
 
-  const canDrawActivity = activeProfile !== 'theorie' && activeProfile !== 'informations-tcf' &&
-    !logistiquePqStandaloneDocuments.has(activeBlock.exerciseType)
   const fixedOrder = ctx.isTpmLike || assessment || activePage.domain === 'tpf' && pages.some(page => tpfPlacementTask(page.exerciseType))
   const canOrderPages = assessment ? assessment.custom && pageIndex > 0 && pages.length > 2 : !fixedOrder && pages.length > 1
   const canOrderBlocks = assessment ? assessment.custom && pageIndex > 0 && assessmentGroups.length > 1
@@ -1349,23 +1346,13 @@ export function GeneratorPage({
               <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false} />
               <FooterFields {...footerFields} />
             </>}
-            activityActions={
-              (canInsertTheory || canDrawActivity) && (
+            activityActions={canInsertTheory && (
               <div className="worksheet-draw-actions" role="group" aria-label="Actions de l’activité">
-                {canDrawActivity && (
-                  <button type="button" className="button small secondary"
-                    disabled={!canRegenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined)}
-                    onClick={() => regenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined, undefined, true)}>
-                    Régénérer cet exercice
-                  </button>
-                )}
-                {canInsertTheory && (
-                  <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
-                    Ajouter la théorie avant l’exercice
-                  </button>
-                )}
-              </div>)
-            }
+                <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
+                  Ajouter la théorie avant l’exercice
+                </button>
+              </div>
+            )}
             movement={(canOrderBlocks || canOrderPages) && <section className="activity-layout-group">
               <h4>Ordre dans la fiche</h4>
               {canOrderBlocks && <div className="activity-move-controls" role="group" aria-label="Ordre des exercices">

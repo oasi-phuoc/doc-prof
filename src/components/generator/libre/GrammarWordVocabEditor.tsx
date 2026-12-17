@@ -1,4 +1,4 @@
-import { ActivityQuestions, editableItemQuestion } from '../ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, editableItemQuestion } from '../ActivityQuestions'
 import type { MathItem } from '@/math/types'
 import { grammarWordCards, wordVocabImage } from '@/grammaire/exercises/word-vocab'
 import { ImageField, TextField } from '@/tcf/fields'
@@ -27,7 +27,7 @@ export function GrammarWordVocabEditor({ items, instruction, onChange, onRegener
 
   return (
     <div className="quad-libre-block">
-      <TextField label="Consigne" value={instruction} onChange={(next) => onChange(items, next)} multiline rows={2} />
+      <ActivityInstruction><TextField label="Consigne" value={instruction} onChange={(next) => onChange(items, next)} multiline rows={2} /></ActivityInstruction>
       <div className="libre-unit-actions">
         {onRegenerate && hasUnlocked && <button type="button" className="tcf-btn" onClick={() => onRegenerate()}>
           Remplacer les cartes déverrouillées

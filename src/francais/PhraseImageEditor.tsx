@@ -1,4 +1,4 @@
-import { ActivityQuestions, editableItemQuestion } from '@/components/generator/ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, editableItemQuestion } from '@/components/generator/ActivityQuestions'
 import {useRef,useState,type ReactNode} from 'react'
 import type {MathItem,PhraseCategory,PhraseImageClue} from '@/math/types'
 import {PHRASE_CATEGORY_LABELS,PHRASE_COLORS} from './phrase-banks'
@@ -24,7 +24,7 @@ export function PhraseImageEditor({items,instruction,maxQuestions,onChangeItems,
   const imageLabel=(src:string)=>choices.find(image=>image.src===src)?.label
   return <div className="phrase-libre-editor">
     <div className="activity-content-heading"><b>Questions</b>{refresh}</div>
-    <label className="phrase-libre-field"><span>Consigne</span><textarea value={instruction} onChange={event=>onChangeInstruction(event.target.value)}/></label>
+    <ActivityInstruction><label className="phrase-libre-field"><span>Consigne</span><textarea value={instruction} onChange={event=>onChangeInstruction(event.target.value)}/></label></ActivityInstruction>
     <small>Choisissez les images, leur ordre et la nature des mots. Adaptez l’exemple après avoir changé les images.</small>
     <ActivityQuestions as="div" items={items} className="phrase-image-editor-list"
       question={(_, index) => editableItemQuestion(items, index, onChangeItems, maxQuestions)}>
