@@ -760,8 +760,9 @@ export function TpmLibreEditor({
     if (isGeometryStoryProblem(exerciseType)) {
       const used = new Set(items.map(item => item.problemTemplateId))
       const variant = items[index]?.geometryStory?.source.variant
-      const next = geometryStoryItems(exerciseType, items.length + 1, createRng(seed), variant)
-        .find(item => !used.has(item.problemTemplateId))
+      const candidates = geometryStoryItems(exerciseType, items.length + 1, createRng(seed), variant, undefined, storyRange(problemBounds))
+      const next = candidates.find(item => item.geometryStory && !used.has(item.problemTemplateId))
+        ?? candidates.find(item => item.problemTemplateId === items[index]?.problemTemplateId)
       if (next) patch(index, { ...next, points: items[index]?.points })
       return
     }
@@ -1116,6 +1117,10 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
       </Field>
     })}
   </div>
+}
+
+function storyRange(bounds?: ProblemValueBounds) {
+  if (bounds) return { min: bounds.min ?? 1, max: bounds.max ?? 30, decimals: false }
 }
 
 function redrawProblemValues(model: MathEditorModel, bounds?: ProblemValueBounds): MathItem | undefined {
@@ -2930,7 +2935,7 @@ function renderFields(
                 if (!selection) return
                 const difficulty = problemSettings?.difficulty ?? 'moyen'
                 if (isGeometryStoryProblem(exerciseType)) {
-                  const [one] = geometryStoryItems(exerciseType, 1, rng, storyVariant, selection)
+                  const [one] = geometryStoryItems(exerciseType, 1, rng, storyVariant, selection, storyRange(problemBounds))
                   if (one) replaceProblem(one)
                   return
                 }

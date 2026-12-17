@@ -681,7 +681,7 @@ export function LibreActivityEditor({
           onChangeParkQuestion={selection => updatePage({ ...selection, libreItems: undefined, a5RightLibre: undefined })}
           problemDecimalPlaces={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType)
             ? activeBlock.numberDecimals ? freeDecimalPlaces(activeBlock.numberDecimalPlaces ?? 2) : 0 : undefined}
-          problemBounds={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType) &&
+          problemBounds={activeBlock.numberLibre && (isGroupedProblem(activeBlock.exerciseType) || isGeometryStoryProblem(activeBlock.exerciseType)) &&
             (activeBlock.numberMin != null || activeBlock.numberMax != null)
             ? { min: activeBlock.numberMin, max: activeBlock.numberMax } : undefined}
           instruction={isNumberLibreDomain && !activeBlock.libreInstruction && activeBlock.exerciseType !== PETANQUE ? mathInstructionLines(arithmeticInstruction).join('\n') : arithmeticInstruction}

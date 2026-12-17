@@ -47,7 +47,7 @@ import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logist
 import { logistiquePqInterviewDocuments, logistiquePqInterviewSubject, logistiquePqWorkDetails } from '@/logistique-pq/catalog'
 import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
-import { isMathProblemHelpType } from './problem-help'
+import { isMathProblemHelpType, problemImages } from './problem-help'
 import { problemTextLevelFor } from './problem-statement'
 import { geometryStoryItems, isGeometryStoryProblem, reviseSavedGeometryStory } from './geometry-story-problems'
 import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
@@ -1556,7 +1556,7 @@ export function buildPage(
       givens: libreGivens ?? result.givens,
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
-      problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
+      problemHelp: isMathProblemHelpType(block.exerciseType) ? problemImages(block) : undefined,
       problemTextLevel: page.domain === 'algèbre' || isGroupedProblem(block.exerciseType) || isGeometryStoryProblem(block.exerciseType)
         ? problemTextLevelFor(page.domain, block.exerciseType, block.problemTextLevel) : undefined,
       additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,

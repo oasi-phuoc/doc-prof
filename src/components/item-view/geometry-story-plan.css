@@ -1,4 +1,4 @@
-.sheet-body:has(> :is([data-exercise-type="perimetres-problemes"], [data-exercise-type="aires-problemes"])):has(+ .doc-footer) {
+.sheet-body:has(> :is([data-exercise-type="perimetres-problemes"], [data-exercise-type="aires-problemes"], [data-exercise-type="volumes-problemes"])):has(+ .doc-footer) {
   padding-block-end: 25px;
 }
 .problem-block.geometry-story { gap: .45em; }

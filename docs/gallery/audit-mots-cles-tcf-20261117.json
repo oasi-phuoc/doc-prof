@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 14043,
-    "visually_reviewed": 10501,
+    "total": 14293,
+    "visually_reviewed": 10751,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 2592,
+      "Identité visuelle": 2842,
       "Gattegno": 268,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -247661,6 +247661,4821 @@
         "method": "Scène originale générée individuellement sur fond transparent",
         "style_reference": "Quatre exemples détourés fournis par l’utilisateur, pizza, tente, tapis et mesure entre deux piquets"
       }
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/cadeau.webp",
+      "sha256": "3dcfb9e8c73b6454609c68518bf8115ba05113a48aaf53037a62afab6b0972a9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Cadeau",
+      "previous_keywords": "Cadeau",
+      "current_label": "Boîte cadeau turquoise avec ruban et nœud dorés",
+      "current_keywords": "boîte cadeau turquoise ruban nœud dorés",
+      "visual_label": "Boîte cadeau turquoise avec ruban et nœud dorés",
+      "visual_keywords": [
+        "boîte",
+        "cadeau",
+        "turquoise",
+        "ruban",
+        "nœud",
+        "dorés"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/cadeau.webp",
+      "sha256": "d228f579eb89961de931fd886c0f6f741a2827ca5261e4b7fe6e7ba3a878e280",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Cadeau",
+      "previous_keywords": "Cadeau",
+      "current_label": "Femme nouant un ruban doré sur un cadeau turquoise",
+      "current_keywords": "femme nouant ruban doré cadeau turquoise",
+      "visual_label": "Femme nouant un ruban doré sur un cadeau turquoise",
+      "visual_keywords": [
+        "femme",
+        "nouant",
+        "ruban",
+        "doré",
+        "cadeau",
+        "turquoise"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/glacon.webp",
+      "sha256": "77416eb48622831e7767fc599337ae0b2146e5f73239509b409f470d5e00adf7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Glacon",
+      "previous_keywords": "Glacon",
+      "current_label": "Glaçon transparent en forme de cube",
+      "current_keywords": "glaçon transparent forme cube",
+      "visual_label": "Glaçon transparent en forme de cube",
+      "visual_keywords": [
+        "glaçon",
+        "transparent",
+        "forme",
+        "cube"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/glacon.webp",
+      "sha256": "22e59590f4e3230d097d2e4b099cf382220b2811a751c419b20903e279a6104c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Glacon",
+      "previous_keywords": "Glacon",
+      "current_label": "Homme avec une pince à glaçons et un pichet de limonade",
+      "current_keywords": "homme pince glaçons pichet limonade",
+      "visual_label": "Homme avec une pince à glaçons et un pichet de limonade",
+      "visual_keywords": [
+        "homme",
+        "pince",
+        "glaçons",
+        "pichet",
+        "limonade"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bois.webp",
+      "sha256": "f544f6d518481b1ae869d1c181b908795bb82a751f6a5bf5a6d9875f7c385333",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bois",
+      "previous_keywords": "Bois",
+      "current_label": "Bloc cubique en bois clair veiné",
+      "current_keywords": "bloc cubique bois clair veiné",
+      "visual_label": "Bloc cubique en bois clair veiné",
+      "visual_keywords": [
+        "bloc",
+        "cubique",
+        "bois",
+        "clair",
+        "veiné"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bois.webp",
+      "sha256": "7f6b4b00cda2a246d8466d864893301b47a65c622a9994044a0ce9f077073810",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bois",
+      "previous_keywords": "Bois",
+      "current_label": "Femme ponçant un cube de bois à l’établi",
+      "current_keywords": "femme ponçant cube bois établi",
+      "visual_label": "Femme ponçant un cube de bois à l’établi",
+      "visual_keywords": [
+        "femme",
+        "ponçant",
+        "cube",
+        "bois",
+        "établi"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pouf.webp",
+      "sha256": "9131b0039a4f15fb169750b997f20e566f89c0154c2aeaf6fa913f176d91eb13",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pouf",
+      "previous_keywords": "Pouf",
+      "current_label": "Pouf cubique en tissu couleur brique",
+      "current_keywords": "pouf cubique tissu couleur brique",
+      "visual_label": "Pouf cubique en tissu couleur brique",
+      "visual_keywords": [
+        "pouf",
+        "cubique",
+        "tissu",
+        "couleur",
+        "brique"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pouf.webp",
+      "sha256": "55373511fee12e875bbab8218c6a6d15257d26ed2f6ddc883c39f8fef0b07cb2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pouf",
+      "previous_keywords": "Pouf",
+      "current_label": "Homme plaçant un pouf près d’une pile de livres",
+      "current_keywords": "homme plaçant pouf pile livres",
+      "visual_label": "Homme plaçant un pouf près d’une pile de livres",
+      "visual_keywords": [
+        "homme",
+        "plaçant",
+        "pouf",
+        "pile",
+        "livres"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/de.webp",
+      "sha256": "15c3f0a57fb8a74dcc4910d680ea061cb50f76b2c8223ee79124becb29cc1caf",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "De",
+      "previous_keywords": "De",
+      "current_label": "Dé à jouer rouge à points blancs",
+      "current_keywords": "jouer rouge points blancs",
+      "visual_label": "Dé à jouer rouge à points blancs",
+      "visual_keywords": [
+        "jouer",
+        "rouge",
+        "points",
+        "blancs"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/de.webp",
+      "sha256": "f21dd9eb6e9df0bb72c52df316ebf0331b5cd03da74e8ffe7dae1f842840f1bd",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "De",
+      "previous_keywords": "De",
+      "current_label": "Homme aux cheveux gris lançant un dé sur un plateau de jeu",
+      "current_keywords": "homme cheveux gris lançant plateau jeu",
+      "visual_label": "Homme aux cheveux gris lançant un dé sur un plateau de jeu",
+      "visual_keywords": [
+        "homme",
+        "cheveux",
+        "gris",
+        "lançant",
+        "plateau",
+        "jeu"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pierre.webp",
+      "sha256": "1ee50164283093f925de0a4c49a294bdc5abac70d4568dc5f58f67be78b95c1e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pierre",
+      "previous_keywords": "Pierre",
+      "current_label": "Pavé cubique de granit gris moucheté",
+      "current_keywords": "pavé cubique granit gris moucheté",
+      "visual_label": "Pavé cubique de granit gris moucheté",
+      "visual_keywords": [
+        "pavé",
+        "cubique",
+        "granit",
+        "gris",
+        "moucheté"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pierre.webp",
+      "sha256": "f2273839fb6cefee547f3ad04799e458b4311c2de1610a1920777264bc2dd478",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pierre",
+      "previous_keywords": "Pierre",
+      "current_label": "Femme posant des pavés de pierre dans le sable",
+      "current_keywords": "femme posant pavés pierre sable",
+      "visual_label": "Femme posant des pavés de pierre dans le sable",
+      "visual_keywords": [
+        "femme",
+        "posant",
+        "pavés",
+        "pierre",
+        "sable"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/sucre.webp",
+      "sha256": "b90332e7dfbf00513abddbae201fbb17c6e6639ee05e5e75f5087c45d32b5257",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sucre",
+      "previous_keywords": "Sucre",
+      "current_label": "Morceau de sucre blanc cubique",
+      "current_keywords": "morceau sucre blanc cubique",
+      "visual_label": "Morceau de sucre blanc cubique",
+      "visual_keywords": [
+        "morceau",
+        "sucre",
+        "blanc",
+        "cubique"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/sucre.webp",
+      "sha256": "25d2ea9b0270972c5d608a94e1f8b1be37af41551cf5b49aef8d1ccea3499c4b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sucre",
+      "previous_keywords": "Sucre",
+      "current_label": "Homme en gilet et nœud papillon tenant une pince à sucre au-dessus d’une tasse",
+      "current_keywords": "homme gilet nœud papillon tenant pince sucre dessus tasse",
+      "visual_label": "Homme en gilet et nœud papillon tenant une pince à sucre au-dessus d’une tasse",
+      "visual_keywords": [
+        "homme",
+        "gilet",
+        "nœud",
+        "papillon",
+        "tenant",
+        "pince",
+        "sucre",
+        "dessus",
+        "tasse"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/carton.webp",
+      "sha256": "289a30f0e237126b328235b2ee5c108d390bd6a7432d49ddd5e29e3bbf31c024",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Carton",
+      "previous_keywords": "Carton",
+      "current_label": "Carton cubique fermé avec une bande adhésive",
+      "current_keywords": "carton cubique fermé bande adhésive",
+      "visual_label": "Carton cubique fermé avec une bande adhésive",
+      "visual_keywords": [
+        "carton",
+        "cubique",
+        "fermé",
+        "bande",
+        "adhésive"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/carton.webp",
+      "sha256": "03cb0e705b5d0cd8a241954182c4beed536ea87ea7c6e34e106cd38fd960e745",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Carton",
+      "previous_keywords": "Carton",
+      "current_label": "Femme fermant un carton de déménagement au sol",
+      "current_keywords": "femme fermant carton déménagement sol",
+      "visual_label": "Femme fermant un carton de déménagement au sol",
+      "visual_keywords": [
+        "femme",
+        "fermant",
+        "carton",
+        "déménagement",
+        "sol"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/savon-cube.webp",
+      "sha256": "584c368d7a68838e3f5905f33e02cd47aae36bb7689c120db9801e5a755e92d2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Savon cube",
+      "previous_keywords": "Savon cube",
+      "current_label": "Cube de savon vert olive",
+      "current_keywords": "cube savon vert olive",
+      "visual_label": "Cube de savon vert olive",
+      "visual_keywords": [
+        "cube",
+        "savon",
+        "vert",
+        "olive"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/savon-cube.webp",
+      "sha256": "0071cbc3540f41ce440d40542b2d759706cf6cc23247fb47ee45defa009e80a4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Savon cube",
+      "previous_keywords": "Savon cube",
+      "current_label": "Homme découpant un bloc de savon vert sur une planche",
+      "current_keywords": "homme découpant bloc savon vert planche",
+      "visual_label": "Homme découpant un bloc de savon vert sur une planche",
+      "visual_keywords": [
+        "homme",
+        "découpant",
+        "bloc",
+        "savon",
+        "vert",
+        "planche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bougie-cube.webp",
+      "sha256": "aa2706309413c1b162acf2522b93d0ae18b9b70b546678f05892f0c5dacf5bca",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bougie cube",
+      "previous_keywords": "Bougie cube",
+      "current_label": "Bougie cubique ivoire avec mèche blanche",
+      "current_keywords": "bougie cubique ivoire mèche blanche",
+      "visual_label": "Bougie cubique ivoire avec mèche blanche",
+      "visual_keywords": [
+        "bougie",
+        "cubique",
+        "ivoire",
+        "mèche",
+        "blanche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bougie-cube.webp",
+      "sha256": "62c64a68de52950045b915da253f8d9e80c16914f49b48e1f6a75daf7a7d87a9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bougie cube",
+      "previous_keywords": "Bougie cube",
+      "current_label": "Femme en pull rouge allumant une bougie cubique",
+      "current_keywords": "femme pull rouge allumant bougie cubique",
+      "visual_label": "Femme en pull rouge allumant une bougie cubique",
+      "visual_keywords": [
+        "femme",
+        "pull",
+        "rouge",
+        "allumant",
+        "bougie",
+        "cubique"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/beton.webp",
+      "sha256": "1777d65b339433b6fa8e9d30c8c1738ef728961c8b1681aa8fb743f8a6de56cf",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Beton",
+      "previous_keywords": "Beton",
+      "current_label": "Bloc cubique en béton gris",
+      "current_keywords": "bloc cubique béton gris",
+      "visual_label": "Bloc cubique en béton gris",
+      "visual_keywords": [
+        "bloc",
+        "cubique",
+        "béton",
+        "gris"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/beton.webp",
+      "sha256": "2bb22a8327f4d90fda9eec09d26719201adacce2536177340b8f96857cd7a706",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Beton",
+      "previous_keywords": "Beton",
+      "current_label": "Homme en casque jaune démoulant un cube de béton",
+      "current_keywords": "homme casque jaune démoulant cube béton",
+      "visual_label": "Homme en casque jaune démoulant un cube de béton",
+      "visual_keywords": [
+        "homme",
+        "casque",
+        "jaune",
+        "démoulant",
+        "cube",
+        "béton"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bonbon.webp",
+      "sha256": "fde49bdc9bb006c6d2c7aaf722d4ca0b75ad02e790c605639cf9f3db997184b5",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bonbon",
+      "previous_keywords": "Bonbon",
+      "current_label": "Cube de pâte de fruits rouge enrobé de sucre",
+      "current_keywords": "cube pâte fruits rouge enrobé sucre",
+      "visual_label": "Cube de pâte de fruits rouge enrobé de sucre",
+      "visual_keywords": [
+        "cube",
+        "pâte",
+        "fruits",
+        "rouge",
+        "enrobé",
+        "sucre"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bonbon.webp",
+      "sha256": "ae7772732c28bf9df44f4cdbf3fbdbf49f02882e35bffeea088daa3462b9b99a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bonbon",
+      "previous_keywords": "Bonbon",
+      "current_label": "Femme préparant des cubes de pâte de fruits rouges dans un moule",
+      "current_keywords": "femme préparant cubes pâte fruits rouges moule",
+      "visual_label": "Femme préparant des cubes de pâte de fruits rouges dans un moule",
+      "visual_keywords": [
+        "femme",
+        "préparant",
+        "cubes",
+        "pâte",
+        "fruits",
+        "rouges",
+        "moule"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/eponge.webp",
+      "sha256": "4e004af89455dad04681d25995d3ebc3535e305a5caf5a862bc8da756fd32bdb",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Eponge",
+      "previous_keywords": "Eponge",
+      "current_label": "Éponge cubique jaune et poreuse",
+      "current_keywords": "éponge cubique jaune poreuse",
+      "visual_label": "Éponge cubique jaune et poreuse",
+      "visual_keywords": [
+        "éponge",
+        "cubique",
+        "jaune",
+        "poreuse"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/eponge.webp",
+      "sha256": "6f652f2407ac66eb615c11e14ebc94d09d988d4da3395b06cf00810932629d95",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Eponge",
+      "previous_keywords": "Eponge",
+      "current_label": "Homme nettoyant une fenêtre avec une éponge jaune et un seau",
+      "current_keywords": "homme nettoyant fenêtre éponge jaune seau",
+      "visual_label": "Homme nettoyant une fenêtre avec une éponge jaune et un seau",
+      "visual_keywords": [
+        "homme",
+        "nettoyant",
+        "fenêtre",
+        "éponge",
+        "jaune",
+        "seau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/caisse.webp",
+      "sha256": "477dbada81a5bb8aa5511e58d467be9711dcefd7c20118ca6d62fb491a14fe01",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Caisse",
+      "previous_keywords": "Caisse",
+      "current_label": "Caisse cubique en planches de bois renforcées",
+      "current_keywords": "caisse cubique planches bois renforcées",
+      "visual_label": "Caisse cubique en planches de bois renforcées",
+      "visual_keywords": [
+        "caisse",
+        "cubique",
+        "planches",
+        "bois",
+        "renforcées"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/caisse.webp",
+      "sha256": "c076f91fe8729e101ebdc6d93185e0a1f388e90c77f4bb03e00ca9a5a0518569",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Caisse",
+      "previous_keywords": "Caisse",
+      "current_label": "Femme mesurant une caisse en bois avec un mètre ruban",
+      "current_keywords": "femme mesurant caisse bois mètre ruban",
+      "visual_label": "Femme mesurant une caisse en bois avec un mètre ruban",
+      "visual_keywords": [
+        "femme",
+        "mesurant",
+        "caisse",
+        "bois",
+        "mètre",
+        "ruban"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/sel.webp",
+      "sha256": "0b7ef4a5b44013cbd6213f5116d3ff0c645cba81dbece658038d3105c77246e1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sel",
+      "previous_keywords": "Sel",
+      "current_label": "Bloc cubique de sel rose cristallisé",
+      "current_keywords": "bloc cubique sel rose cristallisé",
+      "visual_label": "Bloc cubique de sel rose cristallisé",
+      "visual_keywords": [
+        "bloc",
+        "cubique",
+        "sel",
+        "rose",
+        "cristallisé"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/sel.webp",
+      "sha256": "15c4ce504fc4c5cd6556cc1c7bed5cc335049e004d9bdc8c163e30b694a153b1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sel",
+      "previous_keywords": "Sel",
+      "current_label": "Homme râpant du sel rose sur un plat",
+      "current_keywords": "homme râpant sel rose plat",
+      "visual_label": "Homme râpant du sel rose sur un plat",
+      "visual_keywords": [
+        "homme",
+        "râpant",
+        "sel",
+        "rose",
+        "plat"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/argile.webp",
+      "sha256": "f28b03237fe1211b5876c66e8a371c863ff9105592d53396a323c8f77d1dbfbb",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Argile",
+      "previous_keywords": "Argile",
+      "current_label": "Bloc cubique d’argile rouge",
+      "current_keywords": "bloc cubique argile rouge",
+      "visual_label": "Bloc cubique d’argile rouge",
+      "visual_keywords": [
+        "bloc",
+        "cubique",
+        "argile",
+        "rouge"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/argile.webp",
+      "sha256": "35faa780eef5a9ec2cd01892da41dc84f51db783bf2efcfde801b25cbba4a1e9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Argile",
+      "previous_keywords": "Argile",
+      "current_label": "Homme façonnant un pot en argile avec un outil",
+      "current_keywords": "homme façonnant pot argile outil",
+      "visual_label": "Homme façonnant un pot en argile avec un outil",
+      "visual_keywords": [
+        "homme",
+        "façonnant",
+        "pot",
+        "argile",
+        "outil"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/jouet.webp",
+      "sha256": "9e867f649f2047d08bc57d740e27b6afa16ecf643ffe172d7c23d3d16c90be73",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Jouet",
+      "previous_keywords": "Jouet",
+      "current_label": "Cube de jeu multicolore avec rond jaune",
+      "current_keywords": "cube jeu multicolore rond jaune",
+      "visual_label": "Cube de jeu multicolore avec rond jaune",
+      "visual_keywords": [
+        "cube",
+        "jeu",
+        "multicolore",
+        "rond",
+        "jaune"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/jouet.webp",
+      "sha256": "7afdadc257fcbdffd36a48ff407fb230ed2026126b3451b3186229c3c73acd98",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Jouet",
+      "previous_keywords": "Jouet",
+      "current_label": "Femme assise empilant des blocs géométriques multicolores",
+      "current_keywords": "femme assise empilant blocs géométriques multicolores",
+      "visual_label": "Femme assise empilant des blocs géométriques multicolores",
+      "visual_keywords": [
+        "femme",
+        "assise",
+        "empilant",
+        "blocs",
+        "géométriques",
+        "multicolores"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/chocolat-cube.webp",
+      "sha256": "14bb8465896c7338d4ebb5555060a147238f9bda29eee6708da6e8bd4bb3f629",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Chocolat cube",
+      "previous_keywords": "Chocolat cube",
+      "current_label": "Cube de chocolat au lait avec filets de chocolat noir",
+      "current_keywords": "cube chocolat lait filets noir",
+      "visual_label": "Cube de chocolat au lait avec filets de chocolat noir",
+      "visual_keywords": [
+        "cube",
+        "chocolat",
+        "lait",
+        "filets",
+        "noir"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/chocolat-cube.webp",
+      "sha256": "78c8b1a7f6a897fe91f861e74909306d8159a6a573f5775492cfd8d1a0397c04",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Chocolat cube",
+      "previous_keywords": "Chocolat cube",
+      "current_label": "Homme en toque trempant un cube de chocolat dans un bol",
+      "current_keywords": "homme toque trempant cube chocolat bol",
+      "visual_label": "Homme en toque trempant un cube de chocolat dans un bol",
+      "visual_keywords": [
+        "homme",
+        "toque",
+        "trempant",
+        "cube",
+        "chocolat",
+        "bol"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/verre.webp",
+      "sha256": "b401b0e3cdc9335a85515bc1e24595585961fdfbc40cd4d85df3e6485edf9418",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Verre",
+      "previous_keywords": "Verre",
+      "current_label": "Presse-papier en verre bleu en forme de cube",
+      "current_keywords": "presse papier verre bleu forme cube",
+      "visual_label": "Presse-papier en verre bleu en forme de cube",
+      "visual_keywords": [
+        "presse",
+        "papier",
+        "verre",
+        "bleu",
+        "forme",
+        "cube"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/verre.webp",
+      "sha256": "c71ec4981f477dffb003b21fafc4ccd2c85adbdc61056b41fb9eabf99ec9fc0b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Verre",
+      "previous_keywords": "Verre",
+      "current_label": "Femme posant un cube de verre bleu sur une pile de feuilles",
+      "current_keywords": "femme posant cube verre bleu pile feuilles",
+      "visual_label": "Femme posant un cube de verre bleu sur une pile de feuilles",
+      "visual_keywords": [
+        "femme",
+        "posant",
+        "cube",
+        "verre",
+        "bleu",
+        "pile",
+        "feuilles"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/lampe.webp",
+      "sha256": "a69d09c9e6b37e60714d84edb059ad996a1f3d37b64c44b85510bbbd86847eec",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Lampe",
+      "previous_keywords": "Lampe",
+      "current_label": "Lampe cubique blanche allumée",
+      "current_keywords": "lampe cubique blanche allumée",
+      "visual_label": "Lampe cubique blanche allumée",
+      "visual_keywords": [
+        "lampe",
+        "cubique",
+        "blanche",
+        "allumée"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/lampe.webp",
+      "sha256": "e59d72220ae26443ecbe5f00cc7091d70eed229609faba91c7a447aba9740b7a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Lampe",
+      "previous_keywords": "Lampe",
+      "current_label": "Homme posant un cube lumineux sur une table de nuit",
+      "current_keywords": "homme posant cube lumineux table nuit",
+      "visual_label": "Homme posant un cube lumineux sur une table de nuit",
+      "visual_keywords": [
+        "homme",
+        "posant",
+        "cube",
+        "lumineux",
+        "table",
+        "nuit"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/foin.webp",
+      "sha256": "4c2113b21cf026d278cb02de0dda398585296a9668a5bf4dbd7b73949a2b51ef",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Foin",
+      "previous_keywords": "Foin",
+      "current_label": "Botte de paille cubique attachée avec de la ficelle",
+      "current_keywords": "botte paille cubique attachée ficelle",
+      "visual_label": "Botte de paille cubique attachée avec de la ficelle",
+      "visual_keywords": [
+        "botte",
+        "paille",
+        "cubique",
+        "attachée",
+        "ficelle"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/foin.webp",
+      "sha256": "44bcbb0ef50861a500c217cfacc0c12aa2f113ae83f16e838016a9a79f3c713a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Foin",
+      "previous_keywords": "Foin",
+      "current_label": "Femme chargeant une botte de paille dans une brouette verte",
+      "current_keywords": "femme chargeant botte paille brouette verte",
+      "visual_label": "Femme chargeant une botte de paille dans une brouette verte",
+      "visual_keywords": [
+        "femme",
+        "chargeant",
+        "botte",
+        "paille",
+        "brouette",
+        "verte"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/fromage-cube.webp",
+      "sha256": "12401baf1e1a6ab10ad513e96b396241a5529f74f7deb87eada061d927d6d4da",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Fromage cube",
+      "previous_keywords": "Fromage cube",
+      "current_label": "Cube de fromage jaune à trous",
+      "current_keywords": "cube fromage jaune trous",
+      "visual_label": "Cube de fromage jaune à trous",
+      "visual_keywords": [
+        "cube",
+        "fromage",
+        "jaune",
+        "trous"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/fromage-cube.webp",
+      "sha256": "132591634e3c3818a8f8255ef15e2f48c266865dc895fe081219e4ef48f674e2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Fromage cube",
+      "previous_keywords": "Fromage cube",
+      "current_label": "Homme préparant des cubes de fromage sur une planche",
+      "current_keywords": "homme préparant cubes fromage planche",
+      "visual_label": "Homme préparant des cubes de fromage sur une planche",
+      "visual_keywords": [
+        "homme",
+        "préparant",
+        "cubes",
+        "fromage",
+        "planche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/metal.webp",
+      "sha256": "5f8d748e55ece80721168fe620b4c9bcfda2132a4d93388ac7b2b6843db2f026",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Metal",
+      "previous_keywords": "Metal",
+      "current_label": "Cube métallique argenté en aluminium brossé",
+      "current_keywords": "cube métallique argenté aluminium brossé",
+      "visual_label": "Cube métallique argenté en aluminium brossé",
+      "visual_keywords": [
+        "cube",
+        "métallique",
+        "argenté",
+        "aluminium",
+        "brossé"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/metal.webp",
+      "sha256": "ad32419c1f335266ba438c2a60c045b21f7495c648bf34fac5a3ce8602da8144",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Metal",
+      "previous_keywords": "Metal",
+      "current_label": "Homme mesurant un bloc de métal au pied à coulisse",
+      "current_keywords": "homme mesurant bloc métal pied coulisse",
+      "visual_label": "Homme mesurant un bloc de métal au pied à coulisse",
+      "visual_keywords": [
+        "homme",
+        "mesurant",
+        "bloc",
+        "métal",
+        "pied",
+        "coulisse"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/mousse.webp",
+      "sha256": "9059b0403f560a34926eec885b758ef5db262fba24fcc5cfad7b89c0a54a876f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Mousse",
+      "previous_keywords": "Mousse",
+      "current_label": "Bloc cubique de mousse florale verte",
+      "current_keywords": "bloc cubique mousse florale verte",
+      "visual_label": "Bloc cubique de mousse florale verte",
+      "visual_keywords": [
+        "bloc",
+        "cubique",
+        "mousse",
+        "florale",
+        "verte"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/mousse.webp",
+      "sha256": "56f78c06ee99ff0f0b9e49dde66fc0b96d89ff511b6f5df105691edcfce4c25a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Mousse",
+      "previous_keywords": "Mousse",
+      "current_label": "Femme piquant un tournesol dans un bloc de mousse florale",
+      "current_keywords": "femme piquant tournesol bloc mousse florale",
+      "visual_label": "Femme piquant un tournesol dans un bloc de mousse florale",
+      "visual_keywords": [
+        "femme",
+        "piquant",
+        "tournesol",
+        "bloc",
+        "mousse",
+        "florale"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/aquarium-cube.webp",
+      "sha256": "536431d751651ebb8bb813ff7522e3e707b0a96ece4ad68021da7467059fc33d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Aquarium cube",
+      "previous_keywords": "Aquarium cube",
+      "current_label": "Aquarium cubique avec plantes vertes et poissons rouges",
+      "current_keywords": "aquarium cubique plantes vertes poissons rouges",
+      "visual_label": "Aquarium cubique avec plantes vertes et poissons rouges",
+      "visual_keywords": [
+        "aquarium",
+        "cubique",
+        "plantes",
+        "vertes",
+        "poissons",
+        "rouges"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/aquarium-cube.webp",
+      "sha256": "407d3c70cd119dd1ec6bde15aafc8680531dba84075524e01e3c1bdf3a35e137",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Aquarium cube",
+      "previous_keywords": "Aquarium cube",
+      "current_label": "Femme installant une plante dans un petit aquarium",
+      "current_keywords": "femme installant plante petit aquarium",
+      "visual_label": "Femme installant une plante dans un petit aquarium",
+      "visual_keywords": [
+        "femme",
+        "installant",
+        "plante",
+        "petit",
+        "aquarium"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/aquarium.webp",
+      "sha256": "76ccec267647efafd468f87999f2249e96a6d01ac1a4e6740017303a215767be",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Aquarium",
+      "previous_keywords": "Aquarium",
+      "current_label": "Aquarium rectangulaire avec plantes aquatiques et poissons orange",
+      "current_keywords": "aquarium rectangulaire plantes aquatiques poissons orange",
+      "visual_label": "Aquarium rectangulaire avec plantes aquatiques et poissons orange",
+      "visual_keywords": [
+        "aquarium",
+        "rectangulaire",
+        "plantes",
+        "aquatiques",
+        "poissons",
+        "orange"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/aquarium.webp",
+      "sha256": "a66ef8d73506da954b6adfdfc3869fa0b4508757fedd1732e6e0314dd32066f2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Aquarium",
+      "previous_keywords": "Aquarium",
+      "current_label": "Femme nourrissant des poissons dans un aquarium",
+      "current_keywords": "femme nourrissant poissons aquarium",
+      "visual_label": "Femme nourrissant des poissons dans un aquarium",
+      "visual_keywords": [
+        "femme",
+        "nourrissant",
+        "poissons",
+        "aquarium"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/colis.webp",
+      "sha256": "649f19c4e869111b6c11f671acda1db1b0edf1743c1fbbbd0747965eda31d2e6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Colis",
+      "previous_keywords": "Colis",
+      "current_label": "Colis rectangulaire en carton fermé avec du ruban adhésif",
+      "current_keywords": "colis rectangulaire carton fermé ruban adhésif",
+      "visual_label": "Colis rectangulaire en carton fermé avec du ruban adhésif",
+      "visual_keywords": [
+        "colis",
+        "rectangulaire",
+        "carton",
+        "fermé",
+        "ruban",
+        "adhésif"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/colis.webp",
+      "sha256": "49782ba926aa08aabc34f4a0bc6753ed92c8edb719eaff25a11f53b29b932425",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Colis",
+      "previous_keywords": "Colis",
+      "current_label": "Homme fermant un colis avec un dévidoir de ruban adhésif",
+      "current_keywords": "homme fermant colis dévidoir ruban adhésif",
+      "visual_label": "Homme fermant un colis avec un dévidoir de ruban adhésif",
+      "visual_keywords": [
+        "homme",
+        "fermant",
+        "colis",
+        "dévidoir",
+        "ruban",
+        "adhésif"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/brique.webp",
+      "sha256": "44b6c0320a5e3d82a7b67ed1e08674163a132aceae2a7d428ed35fbd7de35188",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Brique",
+      "previous_keywords": "Brique",
+      "current_label": "Brique rectangulaire en terre cuite rouge",
+      "current_keywords": "brique rectangulaire terre cuite rouge",
+      "visual_label": "Brique rectangulaire en terre cuite rouge",
+      "visual_keywords": [
+        "brique",
+        "rectangulaire",
+        "terre",
+        "cuite",
+        "rouge"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/brique.webp",
+      "sha256": "54179c3d6b5ed496873e80fed604f7e894c658b0c964fd166779f93b35708c53",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Brique",
+      "previous_keywords": "Brique",
+      "current_label": "Femme portant un casque jaune et posant une brique sur un muret",
+      "current_keywords": "femme portant casque jaune posant brique muret",
+      "visual_label": "Femme portant un casque jaune et posant une brique sur un muret",
+      "visual_keywords": [
+        "femme",
+        "portant",
+        "casque",
+        "jaune",
+        "posant",
+        "brique",
+        "muret"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/savon.webp",
+      "sha256": "3f6ca8b4e16b0b121f031039456576d73e2892f2fd280bdb0bec78d67e14488b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Savon",
+      "previous_keywords": "Savon",
+      "current_label": "Savon rectangulaire violet à la lavande",
+      "current_keywords": "savon rectangulaire violet lavande",
+      "visual_label": "Savon rectangulaire violet à la lavande",
+      "visual_keywords": [
+        "savon",
+        "rectangulaire",
+        "violet",
+        "lavande"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/savon.webp",
+      "sha256": "4c742c8daf214ce30d3b0e16dc78b80f7835eeaaf3dea7ebc3611ce787db8ff9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Savon",
+      "previous_keywords": "Savon",
+      "current_label": "Homme découpant du savon violet à la lavande",
+      "current_keywords": "homme découpant savon violet lavande",
+      "visual_label": "Homme découpant du savon violet à la lavande",
+      "visual_keywords": [
+        "homme",
+        "découpant",
+        "savon",
+        "violet",
+        "lavande"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bac.webp",
+      "sha256": "9578a67d5b33cc60b15bab9526618e85267c6145644e57a5aef3018033418584",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bac",
+      "previous_keywords": "Bac",
+      "current_label": "Bac rectangulaire en bois avec terreau et jeunes pousses",
+      "current_keywords": "bac rectangulaire bois terreau jeunes pousses",
+      "visual_label": "Bac rectangulaire en bois avec terreau et jeunes pousses",
+      "visual_keywords": [
+        "bac",
+        "rectangulaire",
+        "bois",
+        "terreau",
+        "jeunes",
+        "pousses"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bac.webp",
+      "sha256": "822fba9cedbfeec02a4366f74b2471ff36786d1f93f0629bc7030a60337d7f08",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bac",
+      "previous_keywords": "Bac",
+      "current_label": "Femme ajoutant du terreau dans une jardinière avec une petite pelle",
+      "current_keywords": "femme ajoutant terreau jardinière petite pelle",
+      "visual_label": "Femme ajoutant du terreau dans une jardinière avec une petite pelle",
+      "visual_keywords": [
+        "femme",
+        "ajoutant",
+        "terreau",
+        "jardinière",
+        "petite",
+        "pelle"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/livre.webp",
+      "sha256": "b1ba91f8a3794b9e8c8aec0fbbd72b55bf631e8a53a7de37712fe4e2f0653862",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Livre",
+      "previous_keywords": "Livre",
+      "current_label": "Livre rouge fermé à couverture rigide",
+      "current_keywords": "livre rouge fermé couverture rigide",
+      "visual_label": "Livre rouge fermé à couverture rigide",
+      "visual_keywords": [
+        "livre",
+        "rouge",
+        "fermé",
+        "couverture",
+        "rigide"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/livre.webp",
+      "sha256": "47a32f0a296610ebe86a2ab7852a7a3736e011be1575735a29420b35b6a5454d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Livre",
+      "previous_keywords": "Livre",
+      "current_label": "Femme posant un livre rouge sur une pile",
+      "current_keywords": "femme posant livre rouge pile",
+      "visual_label": "Femme posant un livre rouge sur une pile",
+      "visual_keywords": [
+        "femme",
+        "posant",
+        "livre",
+        "rouge",
+        "pile"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/beurre.webp",
+      "sha256": "e5ceb3db0a80547f315ac9e315986cd083543272c5750cef0f9edc16e43b905d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Beurre",
+      "previous_keywords": "Beurre",
+      "current_label": "Motte rectangulaire de beurre jaune",
+      "current_keywords": "motte rectangulaire beurre jaune",
+      "visual_label": "Motte rectangulaire de beurre jaune",
+      "visual_keywords": [
+        "motte",
+        "rectangulaire",
+        "beurre",
+        "jaune"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/beurre.webp",
+      "sha256": "17cfdd88ce157b6765b8bc070625b9ac446f92106beef9029d186af62945a7d4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Beurre",
+      "previous_keywords": "Beurre",
+      "current_label": "Homme découpant des tranches de beurre sur une planche",
+      "current_keywords": "homme découpant tranches beurre planche",
+      "visual_label": "Homme découpant des tranches de beurre sur une planche",
+      "visual_keywords": [
+        "homme",
+        "découpant",
+        "tranches",
+        "beurre",
+        "planche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/malle.webp",
+      "sha256": "419e5ee9792ee0443ea2250b2f27d30c969e78c49a3e1d366071eb099c963435",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Malle",
+      "previous_keywords": "Malle",
+      "current_label": "Malle rectangulaire bleue avec fermoirs dorés",
+      "current_keywords": "malle rectangulaire bleue fermoirs dorés",
+      "visual_label": "Malle rectangulaire bleue avec fermoirs dorés",
+      "visual_keywords": [
+        "malle",
+        "rectangulaire",
+        "bleue",
+        "fermoirs",
+        "dorés"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/malle.webp",
+      "sha256": "897183708ad149574cef581370f06950f124c91904774aa5a5f1eff05ec20367",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Malle",
+      "previous_keywords": "Malle",
+      "current_label": "Femme rangeant des vêtements pliés dans une malle bleue",
+      "current_keywords": "femme rangeant vêtements pliés malle bleue",
+      "visual_label": "Femme rangeant des vêtements pliés dans une malle bleue",
+      "visual_keywords": [
+        "femme",
+        "rangeant",
+        "vêtements",
+        "pliés",
+        "malle",
+        "bleue"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/matelas.webp",
+      "sha256": "edb8cd5951c2c6021c57371fae0d9e2bf7efd517c4355651232cd33f2fc9cf28",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Matelas",
+      "previous_keywords": "Matelas",
+      "current_label": "Matelas rectangulaire blanc matelassé avec bord bleu",
+      "current_keywords": "matelas rectangulaire blanc matelassé bord bleu",
+      "visual_label": "Matelas rectangulaire blanc matelassé avec bord bleu",
+      "visual_keywords": [
+        "matelas",
+        "rectangulaire",
+        "blanc",
+        "matelassé",
+        "bord",
+        "bleu"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/matelas.webp",
+      "sha256": "0f8d360c77da9722567e13023d7b6b7347e1b46488d90f1347acf8fb594db5d2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Matelas",
+      "previous_keywords": "Matelas",
+      "current_label": "Homme étalant un drap blanc sur un lit",
+      "current_keywords": "homme étalant drap blanc lit",
+      "visual_label": "Homme étalant un drap blanc sur un lit",
+      "visual_keywords": [
+        "homme",
+        "étalant",
+        "drap",
+        "blanc",
+        "lit"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/piscine.webp",
+      "sha256": "48f959c9e95a85f3a146fe7c372d9d84209ddb0577dace17ae9bf227b63dbbe8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Piscine",
+      "previous_keywords": "Piscine",
+      "current_label": "Piscine rectangulaire remplie d’eau bleue avec bord en carrelage",
+      "current_keywords": "piscine rectangulaire remplie eau bleue bord carrelage",
+      "visual_label": "Piscine rectangulaire remplie d’eau bleue avec bord en carrelage",
+      "visual_keywords": [
+        "piscine",
+        "rectangulaire",
+        "remplie",
+        "eau",
+        "bleue",
+        "bord",
+        "carrelage"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/piscine.webp",
+      "sha256": "cf6af898b1a1890cf70064aad59bec6557b0349f43a1e1f1dca0a1d696ebc422",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Piscine",
+      "previous_keywords": "Piscine",
+      "current_label": "Femme en chapeau nettoyant une piscine avec une épuisette",
+      "current_keywords": "femme chapeau nettoyant piscine épuisette",
+      "visual_label": "Femme en chapeau nettoyant une piscine avec une épuisette",
+      "visual_keywords": [
+        "femme",
+        "chapeau",
+        "nettoyant",
+        "piscine",
+        "épuisette"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/lingot.webp",
+      "sha256": "fb838c514125a3e7fa4b71c828ddc31fbc6d6487b2fa3d1193517a1aea93d524",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Lingot",
+      "previous_keywords": "Lingot",
+      "current_label": "Lingot rectangulaire de métal doré",
+      "current_keywords": "lingot rectangulaire métal doré",
+      "visual_label": "Lingot rectangulaire de métal doré",
+      "visual_keywords": [
+        "lingot",
+        "rectangulaire",
+        "métal",
+        "doré"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/lingot.webp",
+      "sha256": "fd4d935973b78531e068a583a7136bb4c0cebcf5083b19672d5ebcd327353e6d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Lingot",
+      "previous_keywords": "Lingot",
+      "current_label": "Homme avec des gants empilant des lingots dorés",
+      "current_keywords": "homme gants empilant lingots dorés",
+      "visual_label": "Homme avec des gants empilant des lingots dorés",
+      "visual_keywords": [
+        "homme",
+        "gants",
+        "empilant",
+        "lingots",
+        "dorés"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/riz.webp",
+      "sha256": "b9d3db578a53ca851744a8f3a55ccb1b8e931ced6f52b85606966c81ed99d029",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Riz",
+      "previous_keywords": "Riz",
+      "current_label": "Paquet rectangulaire transparent de riz blanc",
+      "current_keywords": "paquet rectangulaire transparent riz blanc",
+      "visual_label": "Paquet rectangulaire transparent de riz blanc",
+      "visual_keywords": [
+        "paquet",
+        "rectangulaire",
+        "transparent",
+        "riz",
+        "blanc"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/riz.webp",
+      "sha256": "568f7354262b764a199baa882edd3fc1979ca51bfa18102b6a742a4ea4ad00e1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Riz",
+      "previous_keywords": "Riz",
+      "current_label": "Femme rangeant des paquets de riz sur une étagère",
+      "current_keywords": "femme rangeant paquets riz étagère",
+      "visual_label": "Femme rangeant des paquets de riz sur une étagère",
+      "visual_keywords": [
+        "femme",
+        "rangeant",
+        "paquets",
+        "riz",
+        "étagère"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/plaque.webp",
+      "sha256": "7afa30d1e2954eaed09af8e8c717c6bd9c505fe432a8fd2ccd13cd628e610c37",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Plaque",
+      "previous_keywords": "Plaque",
+      "current_label": "Bloc rectangulaire de chocolat noir",
+      "current_keywords": "bloc rectangulaire chocolat noir",
+      "visual_label": "Bloc rectangulaire de chocolat noir",
+      "visual_keywords": [
+        "bloc",
+        "rectangulaire",
+        "chocolat",
+        "noir"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/plaque.webp",
+      "sha256": "8ca71970b485716d6380b036bfa4b13b0b872cf458ec7eefbae6c60840e56c77",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Plaque",
+      "previous_keywords": "Plaque",
+      "current_label": "Homme démoulant une tablette de chocolat noir",
+      "current_keywords": "homme démoulant tablette chocolat noir",
+      "visual_label": "Homme démoulant une tablette de chocolat noir",
+      "visual_keywords": [
+        "homme",
+        "démoulant",
+        "tablette",
+        "chocolat",
+        "noir"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/planche.webp",
+      "sha256": "8ce51bac10532db44810b4728cf672025ecb997b6016298f2be6c8a77ff73c8d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Planche",
+      "previous_keywords": "Planche",
+      "current_label": "Planche épaisse rectangulaire de bois clair",
+      "current_keywords": "planche épaisse rectangulaire bois clair",
+      "visual_label": "Planche épaisse rectangulaire de bois clair",
+      "visual_keywords": [
+        "planche",
+        "épaisse",
+        "rectangulaire",
+        "bois",
+        "clair"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/planche.webp",
+      "sha256": "97ac3edc1a6a29c721368247431935e266c7219fceb718caaa5cf259e9a0bde4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Planche",
+      "previous_keywords": "Planche",
+      "current_label": "Femme sciant une planche sur un établi avec une scie à main",
+      "current_keywords": "femme sciant planche établi scie main",
+      "visual_label": "Femme sciant une planche sur un établi avec une scie à main",
+      "visual_keywords": [
+        "femme",
+        "sciant",
+        "planche",
+        "établi",
+        "scie",
+        "main"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/glaciere.webp",
+      "sha256": "e49c7fcd88f014e1e20b172f44dc50d58b5b8e5bbabe902edcabbe66ec50bb98",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Glaciere",
+      "previous_keywords": "Glaciere",
+      "current_label": "Glacière rectangulaire bleue avec couvercle blanc",
+      "current_keywords": "glacière rectangulaire bleue couvercle blanc",
+      "visual_label": "Glacière rectangulaire bleue avec couvercle blanc",
+      "visual_keywords": [
+        "glacière",
+        "rectangulaire",
+        "bleue",
+        "couvercle",
+        "blanc"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/glaciere.webp",
+      "sha256": "d828b8bf4b936c4fa0e77172874d73b63e5a86b2434fb37f53adcc75c873d417",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Glaciere",
+      "previous_keywords": "Glaciere",
+      "current_label": "Homme rangeant des boissons dans une glacière bleue",
+      "current_keywords": "homme rangeant boissons glacière bleue",
+      "visual_label": "Homme rangeant des boissons dans une glacière bleue",
+      "visual_keywords": [
+        "homme",
+        "rangeant",
+        "boissons",
+        "glacière",
+        "bleue"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/dalle.webp",
+      "sha256": "c7dd032d63a1e7b2e5972c9be5c9f1bfd82f3d3f1c7a4bedc7cec9006dcdec6f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Dalle",
+      "previous_keywords": "Dalle",
+      "current_label": "Dalle rectangulaire en pierre beige",
+      "current_keywords": "dalle rectangulaire pierre beige",
+      "visual_label": "Dalle rectangulaire en pierre beige",
+      "visual_keywords": [
+        "dalle",
+        "rectangulaire",
+        "pierre",
+        "beige"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/dalle.webp",
+      "sha256": "767f15346374cd04d41d82a8db24a74aa1ca814b0bf0b4e0de7485d75bad76e0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Dalle",
+      "previous_keywords": "Dalle",
+      "current_label": "Femme posant des dalles de jardin sur l’herbe",
+      "current_keywords": "femme posant dalles jardin herbe",
+      "visual_label": "Femme posant des dalles de jardin sur l’herbe",
+      "visual_keywords": [
+        "femme",
+        "posant",
+        "dalles",
+        "jardin",
+        "herbe"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/moule-cake.webp",
+      "sha256": "2480558a473b89b68b6ac13f67c15a0ea6cba0b47df96fde3e852d36a627ff29",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Moule cake",
+      "previous_keywords": "Moule cake",
+      "current_label": "Moule à cake rectangulaire en métal avec pâte jaune",
+      "current_keywords": "moule cake rectangulaire métal pâte jaune",
+      "visual_label": "Moule à cake rectangulaire en métal avec pâte jaune",
+      "visual_keywords": [
+        "moule",
+        "cake",
+        "rectangulaire",
+        "métal",
+        "pâte",
+        "jaune"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/moule-cake.webp",
+      "sha256": "728518d817215ccb4875291a7276b6ed51d7fa16eff8f75c2a12b1ce13123298",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Moule cake",
+      "previous_keywords": "Moule cake",
+      "current_label": "Homme versant de la pâte à gâteau dans un moule rectangulaire",
+      "current_keywords": "homme versant pâte gâteau moule rectangulaire",
+      "visual_label": "Homme versant de la pâte à gâteau dans un moule rectangulaire",
+      "visual_keywords": [
+        "homme",
+        "versant",
+        "pâte",
+        "gâteau",
+        "moule",
+        "rectangulaire"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/vitrine.webp",
+      "sha256": "fe4b2c9cb01527a29d0fbd46379541aa2fe02d7f886eb198d46669198037d707",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Vitrine",
+      "previous_keywords": "Vitrine",
+      "current_label": "Petite voiture rouge dans une vitrine rectangulaire transparente",
+      "current_keywords": "petite voiture rouge vitrine rectangulaire transparente",
+      "visual_label": "Petite voiture rouge dans une vitrine rectangulaire transparente",
+      "visual_keywords": [
+        "petite",
+        "voiture",
+        "rouge",
+        "vitrine",
+        "rectangulaire",
+        "transparente"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/vitrine.webp",
+      "sha256": "1e089745a57749b67658b2a258748c5bbcf4f42a17787b02005d05b3bf870646",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Vitrine",
+      "previous_keywords": "Vitrine",
+      "current_label": "Homme plaçant une voiture miniature rouge sous une vitrine",
+      "current_keywords": "homme plaçant voiture miniature rouge vitrine",
+      "visual_label": "Homme plaçant une voiture miniature rouge sous une vitrine",
+      "visual_keywords": [
+        "homme",
+        "plaçant",
+        "voiture",
+        "miniature",
+        "rouge",
+        "vitrine"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bagage.webp",
+      "sha256": "462f8208fc00eb34e53f6a1532f178a3bc20b3f6cc4c33eb0cff75fc34d814f7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bagage",
+      "previous_keywords": "Bagage",
+      "current_label": "Valise jaune à poignée et sangles en cuir brun",
+      "current_keywords": "valise jaune poignée sangles cuir brun",
+      "visual_label": "Valise jaune à poignée et sangles en cuir brun",
+      "visual_keywords": [
+        "valise",
+        "jaune",
+        "poignée",
+        "sangles",
+        "cuir",
+        "brun"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bagage.webp",
+      "sha256": "00aae49d296bd72f900e214eae86fa3cb686ad881520aab4db507902b5991341",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bagage",
+      "previous_keywords": "Bagage",
+      "current_label": "Femme avec une valise jaune et un sac de voyage",
+      "current_keywords": "femme valise jaune sac voyage",
+      "visual_label": "Femme avec une valise jaune et un sac de voyage",
+      "visual_keywords": [
+        "femme",
+        "valise",
+        "jaune",
+        "sac",
+        "voyage"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/biscuit.webp",
+      "sha256": "7ee9823560250eb9c0059b02836904383671ca9535eafcd879c6c317f528b117",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Biscuit",
+      "previous_keywords": "Biscuit",
+      "current_label": "Biscuit rectangulaire doré et épais",
+      "current_keywords": "biscuit rectangulaire doré épais",
+      "visual_label": "Biscuit rectangulaire doré et épais",
+      "visual_keywords": [
+        "biscuit",
+        "rectangulaire",
+        "doré",
+        "épais"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/biscuit.webp",
+      "sha256": "823edcf70fca6a15adc5ccfd9703c0c3d52f7a883bffa9b89df6718a856d097e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Biscuit",
+      "previous_keywords": "Biscuit",
+      "current_label": "Femme disposant des biscuits rectangulaires sur une plaque",
+      "current_keywords": "femme disposant biscuits rectangulaires plaque",
+      "visual_label": "Femme disposant des biscuits rectangulaires sur une plaque",
+      "visual_keywords": [
+        "femme",
+        "disposant",
+        "biscuits",
+        "rectangulaires",
+        "plaque"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/reservoir.webp",
+      "sha256": "52dac7f419e2eb5fa6a5a1741abe1bc65f5cf6e0a0aad3d6c2603b970f44077d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Reservoir",
+      "previous_keywords": "Reservoir",
+      "current_label": "Réservoir transparent rectangulaire contenant de l’eau",
+      "current_keywords": "réservoir transparent rectangulaire contenant eau",
+      "visual_label": "Réservoir transparent rectangulaire contenant de l’eau",
+      "visual_keywords": [
+        "réservoir",
+        "transparent",
+        "rectangulaire",
+        "contenant",
+        "eau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/reservoir.webp",
+      "sha256": "ebe2e3f08817c26cbe30e6b860f24781585749deec56cbd6c3c16671e770340b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Reservoir",
+      "previous_keywords": "Reservoir",
+      "current_label": "Homme remplissant un réservoir transparent avec un tuyau vert",
+      "current_keywords": "homme remplissant réservoir transparent tuyau vert",
+      "visual_label": "Homme remplissant un réservoir transparent avec un tuyau vert",
+      "visual_keywords": [
+        "homme",
+        "remplissant",
+        "réservoir",
+        "transparent",
+        "tuyau",
+        "vert"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/gomme.webp",
+      "sha256": "c3fa1ea3e5b54821d2a73b010f48fc5ee34798269b346e54a1d32d86d6033ade",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Gomme",
+      "previous_keywords": "Gomme",
+      "current_label": "Gomme blanche rectangulaire avec étui bleu",
+      "current_keywords": "gomme blanche rectangulaire étui bleu",
+      "visual_label": "Gomme blanche rectangulaire avec étui bleu",
+      "visual_keywords": [
+        "gomme",
+        "blanche",
+        "rectangulaire",
+        "étui",
+        "bleu"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/gomme.webp",
+      "sha256": "4c30489145a62d3c50805590c7c403dddcd373425d6d3252a5dea6cfada524c5",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Gomme",
+      "previous_keywords": "Gomme",
+      "current_label": "Femme utilisant une gomme sur un dessin au crayon",
+      "current_keywords": "femme utilisant gomme dessin crayon",
+      "visual_label": "Femme utilisant une gomme sur un dessin au crayon",
+      "visual_keywords": [
+        "femme",
+        "utilisant",
+        "gomme",
+        "dessin",
+        "crayon"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/tuile.webp",
+      "sha256": "7a9727eaca3897c226c645d24ce6b1d2c5a153ea8372efb4cdf8fe1537a11a2d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tuile",
+      "previous_keywords": "Tuile",
+      "current_label": "Carreau rectangulaire en céramique turquoise",
+      "current_keywords": "carreau rectangulaire céramique turquoise",
+      "visual_label": "Carreau rectangulaire en céramique turquoise",
+      "visual_keywords": [
+        "carreau",
+        "rectangulaire",
+        "céramique",
+        "turquoise"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/tuile.webp",
+      "sha256": "d71f61b78a244da08316b5007524a5f53c2a8d51fcdce9788a8c26db56d0ce59",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tuile",
+      "previous_keywords": "Tuile",
+      "current_label": "Homme posant des carreaux turquoise sur un mur",
+      "current_keywords": "homme posant carreaux turquoise mur",
+      "visual_label": "Homme posant des carreaux turquoise sur un mur",
+      "visual_keywords": [
+        "homme",
+        "posant",
+        "carreaux",
+        "turquoise",
+        "mur"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pain.webp",
+      "sha256": "2766cd88f4ab0ab2f944c0a32b41ca3dda29f7eb8d493893df6cfe8aff49368f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pain",
+      "previous_keywords": "Pain",
+      "current_label": "Pain de mie entier rectangulaire à croûte dorée",
+      "current_keywords": "pain mie entier rectangulaire croûte dorée",
+      "visual_label": "Pain de mie entier rectangulaire à croûte dorée",
+      "visual_keywords": [
+        "pain",
+        "mie",
+        "entier",
+        "rectangulaire",
+        "croûte",
+        "dorée"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pain.webp",
+      "sha256": "2f9377d7ad179d8bc795933414ea72156c41741f4b1990a259e4deaf3e53f293",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pain",
+      "previous_keywords": "Pain",
+      "current_label": "Femme démoulant un pain rectangulaire",
+      "current_keywords": "femme démoulant pain rectangulaire",
+      "visual_label": "Femme démoulant un pain rectangulaire",
+      "visual_keywords": [
+        "femme",
+        "démoulant",
+        "pain",
+        "rectangulaire"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/coffret.webp",
+      "sha256": "1057118640d54044c1fa13a90611f2eff536665727f3250a0471a56e36d65711",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Coffret",
+      "previous_keywords": "Coffret",
+      "current_label": "Coffret à bijoux rectangulaire bordeaux avec fermoir doré",
+      "current_keywords": "coffret bijoux rectangulaire bordeaux fermoir doré",
+      "visual_label": "Coffret à bijoux rectangulaire bordeaux avec fermoir doré",
+      "visual_keywords": [
+        "coffret",
+        "bijoux",
+        "rectangulaire",
+        "bordeaux",
+        "fermoir",
+        "doré"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/coffret.webp",
+      "sha256": "e035aea796ece71dac45875726ad98a1a0a53ff6a5e4f6803e817a7c78c76e84",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Coffret",
+      "previous_keywords": "Coffret",
+      "current_label": "Femme en pull vert rangeant un collier dans un coffret",
+      "current_keywords": "femme pull vert rangeant collier coffret",
+      "visual_label": "Femme en pull vert rangeant un collier dans un coffret",
+      "visual_keywords": [
+        "femme",
+        "pull",
+        "vert",
+        "rangeant",
+        "collier",
+        "coffret"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/conserve.webp",
+      "sha256": "2d9f7c389c8c2bd71ba2ef12aa29d2951dbb74ab60fe79357d846907140aad8b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Conserve",
+      "previous_keywords": "Conserve",
+      "current_label": "Boîte de conserve cylindrique illustrée de tomates rouges",
+      "current_keywords": "boîte conserve cylindrique illustrée tomates rouges",
+      "visual_label": "Boîte de conserve cylindrique illustrée de tomates rouges",
+      "visual_keywords": [
+        "boîte",
+        "conserve",
+        "cylindrique",
+        "illustrée",
+        "tomates",
+        "rouges"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/conserve.webp",
+      "sha256": "5f56b98fa958d78d257a5e32e9f8e4927044c5a8a9223e12b8d00ca46aa10fd8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Conserve",
+      "previous_keywords": "Conserve",
+      "current_label": "Homme sortant une conserve de tomates d’un sac de courses",
+      "current_keywords": "homme sortant conserve tomates sac courses",
+      "visual_label": "Homme sortant une conserve de tomates d’un sac de courses",
+      "visual_keywords": [
+        "homme",
+        "sortant",
+        "conserve",
+        "tomates",
+        "sac",
+        "courses"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bougie.webp",
+      "sha256": "53d9ca6ca4ffc9a7c46dfd6793e7c061bb781d5a00ce0e944769267fa9e8037f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bougie",
+      "previous_keywords": "Bougie",
+      "current_label": "Bougie cylindrique en cire ivoire",
+      "current_keywords": "bougie cylindrique cire ivoire",
+      "visual_label": "Bougie cylindrique en cire ivoire",
+      "visual_keywords": [
+        "bougie",
+        "cylindrique",
+        "cire",
+        "ivoire"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bougie.webp",
+      "sha256": "6d2cb8d87e582991f595d88ba7350fbfa3dd3f4079e4bca0449d9f5eae3ab44c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bougie",
+      "previous_keywords": "Bougie",
+      "current_label": "Femme coupant la mèche d’une bougie avec des ciseaux",
+      "current_keywords": "femme coupant mèche bougie ciseaux",
+      "visual_label": "Femme coupant la mèche d’une bougie avec des ciseaux",
+      "visual_keywords": [
+        "femme",
+        "coupant",
+        "mèche",
+        "bougie",
+        "ciseaux"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/gateau.webp",
+      "sha256": "2efcea1e0931d9d9b178e47dbb659c909b11d54943fcda19bf2495c3ae5140b2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Gateau",
+      "previous_keywords": "Gateau",
+      "current_label": "Gâteau rond au chocolat avec couches de crème",
+      "current_keywords": "gâteau rond chocolat couches crème",
+      "visual_label": "Gâteau rond au chocolat avec couches de crème",
+      "visual_keywords": [
+        "gâteau",
+        "rond",
+        "chocolat",
+        "couches",
+        "crème"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/gateau.webp",
+      "sha256": "9003d2a52597cff7d32f7b6a06ae0cceedc4cb2734a140edb44cb45dfb7914df",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Gateau",
+      "previous_keywords": "Gateau",
+      "current_label": "Homme étalant un glaçage au chocolat sur un gâteau rond",
+      "current_keywords": "homme étalant glaçage chocolat gâteau rond",
+      "visual_label": "Homme étalant un glaçage au chocolat sur un gâteau rond",
+      "visual_keywords": [
+        "homme",
+        "étalant",
+        "glaçage",
+        "chocolat",
+        "gâteau",
+        "rond"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/citerne.webp",
+      "sha256": "c24a916102bbef49b7df13afb42a07797e8213e55bb079ac13ec412bd32efff6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Citerne",
+      "previous_keywords": "Citerne",
+      "current_label": "Récupérateur d’eau vert avec robinet doré",
+      "current_keywords": "récupérateur eau vert robinet doré",
+      "visual_label": "Récupérateur d’eau vert avec robinet doré",
+      "visual_keywords": [
+        "récupérateur",
+        "eau",
+        "vert",
+        "robinet",
+        "doré"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/citerne.webp",
+      "sha256": "80f320e40f6af66fd79c6bb6b4fd4a8d25df848d9384bb3cfc2080492d4be950",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Citerne",
+      "previous_keywords": "Citerne",
+      "current_label": "Femme remplissant un arrosoir au robinet d’un récupérateur d’eau",
+      "current_keywords": "femme remplissant arrosoir robinet récupérateur eau",
+      "visual_label": "Femme remplissant un arrosoir au robinet d’un récupérateur d’eau",
+      "visual_keywords": [
+        "femme",
+        "remplissant",
+        "arrosoir",
+        "robinet",
+        "récupérateur",
+        "eau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/fromage.webp",
+      "sha256": "bc19bcf1b2854ff8c2e2003835f2ddbc915038da0c78945cbafc73acd07a2e27",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Fromage",
+      "previous_keywords": "Fromage",
+      "current_label": "Meule ronde de fromage jaune",
+      "current_keywords": "meule ronde fromage jaune",
+      "visual_label": "Meule ronde de fromage jaune",
+      "visual_keywords": [
+        "meule",
+        "ronde",
+        "fromage",
+        "jaune"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/fromage.webp",
+      "sha256": "719a651a3262202dd6ec3b6b2c61ac0f7bf63f534a6e04a5bae700ad398cbd9e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Fromage",
+      "previous_keywords": "Fromage",
+      "current_label": "Femme pesant une meule de fromage sur une balance",
+      "current_keywords": "femme pesant meule fromage balance",
+      "visual_label": "Femme pesant une meule de fromage sur une balance",
+      "visual_keywords": [
+        "femme",
+        "pesant",
+        "meule",
+        "fromage",
+        "balance"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/tube.webp",
+      "sha256": "609018ab7daff673c3c909f15337de7c6d3d091179878d81ef998676d774bcf5",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tube",
+      "previous_keywords": "Tube",
+      "current_label": "Tube bleu cylindrique avec couvercle",
+      "current_keywords": "tube bleu cylindrique couvercle",
+      "visual_label": "Tube bleu cylindrique avec couvercle",
+      "visual_keywords": [
+        "tube",
+        "bleu",
+        "cylindrique",
+        "couvercle"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/tube.webp",
+      "sha256": "0d4f84e37e0ace62efe1e06220c06c70b9e0d337b239c83ec25829f69368c5bb",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tube",
+      "previous_keywords": "Tube",
+      "current_label": "Homme rangeant une affiche roulée dans un tube bleu",
+      "current_keywords": "homme rangeant affiche roulée tube bleu",
+      "visual_label": "Homme rangeant une affiche roulée dans un tube bleu",
+      "visual_keywords": [
+        "homme",
+        "rangeant",
+        "affiche",
+        "roulée",
+        "tube",
+        "bleu"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/peinture.webp",
+      "sha256": "b2b6b28f88485929cce5753d2f3a5d86f482d04e42a4f4d7a7404212fee7409b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Peinture",
+      "previous_keywords": "Peinture",
+      "current_label": "Pot cylindrique en métal rempli de peinture jaune",
+      "current_keywords": "pot cylindrique métal rempli peinture jaune",
+      "visual_label": "Pot cylindrique en métal rempli de peinture jaune",
+      "visual_keywords": [
+        "pot",
+        "cylindrique",
+        "métal",
+        "rempli",
+        "peinture",
+        "jaune"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/peinture.webp",
+      "sha256": "a1182e486aaefeaa9b1c4b72fb1860225117158931bfdea91888b96795eee655",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Peinture",
+      "previous_keywords": "Peinture",
+      "current_label": "Femme en salopette remuant de la peinture jaune avec un pinceau",
+      "current_keywords": "femme salopette remuant peinture jaune pinceau",
+      "visual_label": "Femme en salopette remuant de la peinture jaune avec un pinceau",
+      "visual_keywords": [
+        "femme",
+        "salopette",
+        "remuant",
+        "peinture",
+        "jaune",
+        "pinceau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/buche.webp",
+      "sha256": "cfda4b77ba973504542e1e56eca5ba60cf662031a72d4891b758842ec9d101bd",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Buche",
+      "previous_keywords": "Buche",
+      "current_label": "Bûche cylindrique avec écorce brune et cernes du bois",
+      "current_keywords": "bûche cylindrique écorce brune cernes bois",
+      "visual_label": "Bûche cylindrique avec écorce brune et cernes du bois",
+      "visual_keywords": [
+        "bûche",
+        "cylindrique",
+        "écorce",
+        "brune",
+        "cernes",
+        "bois"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/buche.webp",
+      "sha256": "d4962227b08c927cfad138bab18da8c7f22c0b734e2777068379e795f650a7e2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Buche",
+      "previous_keywords": "Buche",
+      "current_label": "Homme en chemise à carreaux empilant des bûches",
+      "current_keywords": "homme chemise carreaux empilant bûches",
+      "visual_label": "Homme en chemise à carreaux empilant des bûches",
+      "visual_keywords": [
+        "homme",
+        "chemise",
+        "carreaux",
+        "empilant",
+        "bûches"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/verre-eau.webp",
+      "sha256": "87d252cd3a892b820c9161b20b28b3d2f229492b9292ae2cc8e5ea07f2727b8c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Verre eau",
+      "previous_keywords": "Verre eau",
+      "current_label": "Verre cylindrique transparent rempli d’eau",
+      "current_keywords": "verre cylindrique transparent rempli eau",
+      "visual_label": "Verre cylindrique transparent rempli d’eau",
+      "visual_keywords": [
+        "verre",
+        "cylindrique",
+        "transparent",
+        "rempli",
+        "eau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/verre-eau.webp",
+      "sha256": "b9e7217fc035bc7afb2bb5da6c0b3c0a12bc1cefdccc7ffbaef90498506fa3d3",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Verre eau",
+      "previous_keywords": "Verre eau",
+      "current_label": "Femme versant de l’eau avec une carafe dans un verre",
+      "current_keywords": "femme versant eau carafe verre",
+      "visual_label": "Femme versant de l’eau avec une carafe dans un verre",
+      "visual_keywords": [
+        "femme",
+        "versant",
+        "eau",
+        "carafe",
+        "verre"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/tambour.webp",
+      "sha256": "d8a6172f5a4d60932027a7fa48a26d94af3343651d526f78ee0027a3b0950cee",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tambour",
+      "previous_keywords": "Tambour",
+      "current_label": "Tambour cylindrique rouge et doré avec cordes blanches",
+      "current_keywords": "tambour cylindrique rouge doré cordes blanches",
+      "visual_label": "Tambour cylindrique rouge et doré avec cordes blanches",
+      "visual_keywords": [
+        "tambour",
+        "cylindrique",
+        "rouge",
+        "doré",
+        "cordes",
+        "blanches"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/tambour.webp",
+      "sha256": "2821fd71471eda08622f31f32bd21dbc61db7faa8f6de1a7b2a702ed737c24f2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tambour",
+      "previous_keywords": "Tambour",
+      "current_label": "Homme jouant du tambour rouge avec deux baguettes",
+      "current_keywords": "homme jouant tambour rouge deux baguettes",
+      "visual_label": "Homme jouant du tambour rouge avec deux baguettes",
+      "visual_keywords": [
+        "homme",
+        "jouant",
+        "tambour",
+        "rouge",
+        "deux",
+        "baguettes"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/silo.webp",
+      "sha256": "6a6b055f634c89c7d9f555e18d9335b529e2734a24626722ebf98439457330f9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Silo",
+      "previous_keywords": "Silo",
+      "current_label": "Silo en métal gris à toit plat",
+      "current_keywords": "silo métal gris toit plat",
+      "visual_label": "Silo en métal gris à toit plat",
+      "visual_keywords": [
+        "silo",
+        "métal",
+        "gris",
+        "toit",
+        "plat"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/silo.webp",
+      "sha256": "265dbb6b094ca21cb2ea8f32ede2ee6a47764b37c604cd58871cac8cb9f6f25c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Silo",
+      "previous_keywords": "Silo",
+      "current_label": "Homme tenant des épis de blé devant un silo métallique",
+      "current_keywords": "homme tenant épis blé silo métallique",
+      "visual_label": "Homme tenant des épis de blé devant un silo métallique",
+      "visual_keywords": [
+        "homme",
+        "tenant",
+        "épis",
+        "blé",
+        "silo",
+        "métallique"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bouchon.webp",
+      "sha256": "1133bbca3dd00fd817a89e9b04bfe41dff839ed85a1e321c12d5e679c5eb7375",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bouchon",
+      "previous_keywords": "Bouchon",
+      "current_label": "Bouchon cylindrique en liège",
+      "current_keywords": "bouchon cylindrique liège",
+      "visual_label": "Bouchon cylindrique en liège",
+      "visual_keywords": [
+        "bouchon",
+        "cylindrique",
+        "liège"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bouchon.webp",
+      "sha256": "4070fc8020c780f40b02bfcd6988eca11cbdd3920c32a3a7f8c8a7561617ad3e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bouchon",
+      "previous_keywords": "Bouchon",
+      "current_label": "Femme tenant un bouchon de liège et une bouteille verte",
+      "current_keywords": "femme tenant bouchon liège bouteille verte",
+      "visual_label": "Femme tenant un bouchon de liège et une bouteille verte",
+      "visual_keywords": [
+        "femme",
+        "tenant",
+        "bouchon",
+        "liège",
+        "bouteille",
+        "verte"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pilier.webp",
+      "sha256": "134a8d168b336fced48ce8acb47fc5f8ec1fe78207d83fad34332a09afb24d19",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pilier",
+      "previous_keywords": "Pilier",
+      "current_label": "Pilier cylindrique en béton gris",
+      "current_keywords": "pilier cylindrique béton gris",
+      "visual_label": "Pilier cylindrique en béton gris",
+      "visual_keywords": [
+        "pilier",
+        "cylindrique",
+        "béton",
+        "gris"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pilier.webp",
+      "sha256": "3a394f055e737a1eab63a87fcf3ffc029174f53e5d7a8a33689e6ee4f3258e0f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pilier",
+      "previous_keywords": "Pilier",
+      "current_label": "Homme en casque et gilet mesurant la hauteur d’un pilier en béton",
+      "current_keywords": "homme casque gilet mesurant hauteur pilier béton",
+      "visual_label": "Homme en casque et gilet mesurant la hauteur d’un pilier en béton",
+      "visual_keywords": [
+        "homme",
+        "casque",
+        "gilet",
+        "mesurant",
+        "hauteur",
+        "pilier",
+        "béton"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bouleau.webp",
+      "sha256": "455f6430b1750039581d20cd1fcdb72bf035306a021d9e15a3edc5f3b2c3c1ee",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bouleau",
+      "previous_keywords": "Bouleau",
+      "current_label": "Tronçon cylindrique de bouleau à écorce blanche",
+      "current_keywords": "tronçon cylindrique bouleau écorce blanche",
+      "visual_label": "Tronçon cylindrique de bouleau à écorce blanche",
+      "visual_keywords": [
+        "tronçon",
+        "cylindrique",
+        "bouleau",
+        "écorce",
+        "blanche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bouleau.webp",
+      "sha256": "0cc90c202d5d13eb7f5c0fa27916b002344abffd69393bec03f66062225a56a2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bouleau",
+      "previous_keywords": "Bouleau",
+      "current_label": "Femme posant un pot de fleurs roses sur une souche de bouleau",
+      "current_keywords": "femme posant pot fleurs roses souche bouleau",
+      "visual_label": "Femme posant un pot de fleurs roses sur une souche de bouleau",
+      "visual_keywords": [
+        "femme",
+        "posant",
+        "pot",
+        "fleurs",
+        "roses",
+        "souche",
+        "bouleau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/rouleau.webp",
+      "sha256": "8c04c2c73d19eeca10411f8e60ae16a43d0b04224e6e3b06a25e4d3832ab56ba",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Rouleau",
+      "previous_keywords": "Rouleau",
+      "current_label": "Tapis de sport bleu enroulé en cylindre",
+      "current_keywords": "tapis sport bleu enroulé cylindre",
+      "visual_label": "Tapis de sport bleu enroulé en cylindre",
+      "visual_keywords": [
+        "tapis",
+        "sport",
+        "bleu",
+        "enroulé",
+        "cylindre"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/rouleau.webp",
+      "sha256": "3f1e628f487f0325df3921b5834a9ed68d45f682247093d1ad1bbbe46c062beb",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Rouleau",
+      "previous_keywords": "Rouleau",
+      "current_label": "Homme accroupi roulant un tapis de sport bleu",
+      "current_keywords": "homme accroupi roulant tapis sport bleu",
+      "visual_label": "Homme accroupi roulant un tapis de sport bleu",
+      "visual_keywords": [
+        "homme",
+        "accroupi",
+        "roulant",
+        "tapis",
+        "sport",
+        "bleu"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/creme.webp",
+      "sha256": "7e6329d38b5a0ebc19b1def1948a62da4947feba505316c56dbe5af3c32ff5b2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Creme",
+      "previous_keywords": "Creme",
+      "current_label": "Pot cylindrique de crème rose à couvercle rose",
+      "current_keywords": "pot cylindrique crème rose couvercle",
+      "visual_label": "Pot cylindrique de crème rose à couvercle rose",
+      "visual_keywords": [
+        "pot",
+        "cylindrique",
+        "crème",
+        "rose",
+        "couvercle"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/creme.webp",
+      "sha256": "fdd01ff14647e9d8a1e1e1decd470e09568174250cc0b35d05aa82c99581481d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Creme",
+      "previous_keywords": "Creme",
+      "current_label": "Femme remplissant des pots de crème avec une poche à douille",
+      "current_keywords": "femme remplissant pots crème poche douille",
+      "visual_label": "Femme remplissant des pots de crème avec une poche à douille",
+      "visual_keywords": [
+        "femme",
+        "remplissant",
+        "pots",
+        "crème",
+        "poche",
+        "douille"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pate.webp",
+      "sha256": "f229014ed672fc573600fba12ba37331e6786ab96a4aff5d91ae381f99c6b79d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pate",
+      "previous_keywords": "Pate",
+      "current_label": "Bloc cylindrique d’argile claire",
+      "current_keywords": "bloc cylindrique argile claire",
+      "visual_label": "Bloc cylindrique d’argile claire",
+      "visual_keywords": [
+        "bloc",
+        "cylindrique",
+        "argile",
+        "claire"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pate.webp",
+      "sha256": "e49c2406e52ed1f9ee5462b5b87adc35bd5ae727e636c60db7eee384af13f8a1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pate",
+      "previous_keywords": "Pate",
+      "current_label": "Homme travaillant de l’argile sur un tour de potier",
+      "current_keywords": "homme travaillant argile tour potier",
+      "visual_label": "Homme travaillant de l’argile sur un tour de potier",
+      "visual_keywords": [
+        "homme",
+        "travaillant",
+        "argile",
+        "tour",
+        "potier"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/rondin.webp",
+      "sha256": "6835c8ac8a9b9d7d4a5464c23fad3850b78b040ad57741d2dea8b41c47983b04",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Rondin",
+      "previous_keywords": "Rondin",
+      "current_label": "Rondelle de bois avec écorce brune et cernes visibles",
+      "current_keywords": "rondelle bois écorce brune cernes visibles",
+      "visual_label": "Rondelle de bois avec écorce brune et cernes visibles",
+      "visual_keywords": [
+        "rondelle",
+        "bois",
+        "écorce",
+        "brune",
+        "cernes",
+        "visibles"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/rondin.webp",
+      "sha256": "591a29e386900cc552e59576e26a7c24f9072ed5170ea446ad7a63b4130ee5b0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Rondin",
+      "previous_keywords": "Rondin",
+      "current_label": "Femme peignant un motif sur une tranche de bois",
+      "current_keywords": "femme peignant motif tranche bois",
+      "visual_label": "Femme peignant un motif sur une tranche de bois",
+      "visual_keywords": [
+        "femme",
+        "peignant",
+        "motif",
+        "tranche",
+        "bois"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/boite-the.webp",
+      "sha256": "4b1dafc58405c4cfe3ac5dddb91c9d5dd646b51642cf3822f46c194f61906b86",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Boite the",
+      "previous_keywords": "Boite the",
+      "current_label": "Boîte cylindrique verte avec feuilles dorées",
+      "current_keywords": "boîte cylindrique verte feuilles dorées",
+      "visual_label": "Boîte cylindrique verte avec feuilles dorées",
+      "visual_keywords": [
+        "boîte",
+        "cylindrique",
+        "verte",
+        "feuilles",
+        "dorées"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/boite-the.webp",
+      "sha256": "e57aa14b5daebf2043b57f1efddbd2fd20753dd0475ed3b122c4cb418ec7e9a7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Boite the",
+      "previous_keywords": "Boite the",
+      "current_label": "Homme remplissant une boîte à thé verte avec une cuillère",
+      "current_keywords": "homme remplissant boîte thé verte cuillère",
+      "visual_label": "Homme remplissant une boîte à thé verte avec une cuillère",
+      "visual_keywords": [
+        "homme",
+        "remplissant",
+        "boîte",
+        "thé",
+        "verte",
+        "cuillère"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/piston.webp",
+      "sha256": "abc181920154b952b08904f6a062da2d2143f092e4f9b3bbe85aa5ab95b1bbc4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Piston",
+      "previous_keywords": "Piston",
+      "current_label": "Cylindre plein en métal argenté",
+      "current_keywords": "cylindre plein métal argenté",
+      "visual_label": "Cylindre plein en métal argenté",
+      "visual_keywords": [
+        "cylindre",
+        "plein",
+        "métal",
+        "argenté"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/piston.webp",
+      "sha256": "b771dcae03d347e0d408b0aee98314ea28334211a0900b3138b0c4d9a83638c6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Piston",
+      "previous_keywords": "Piston",
+      "current_label": "Femme en bleu mesurant une pièce en métal au pied à coulisse",
+      "current_keywords": "femme bleu mesurant pièce métal pied coulisse",
+      "visual_label": "Femme en bleu mesurant une pièce en métal au pied à coulisse",
+      "visual_keywords": [
+        "femme",
+        "bleu",
+        "mesurant",
+        "pièce",
+        "métal",
+        "pied",
+        "coulisse"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/puits.webp",
+      "sha256": "e1d78a5baacb671a8203eb92f65330f2bf8e6a2d91ef0989cd26df3ccde938a0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Puits",
+      "previous_keywords": "Puits",
+      "current_label": "Puits cylindrique en pierres avec eau visible",
+      "current_keywords": "puits cylindrique pierres eau visible",
+      "visual_label": "Puits cylindrique en pierres avec eau visible",
+      "visual_keywords": [
+        "puits",
+        "cylindrique",
+        "pierres",
+        "eau",
+        "visible"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/puits.webp",
+      "sha256": "b3da13a37e5697dfb3f9cf5c54a9b35379dbfa56441b61a2402871739e149404",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Puits",
+      "previous_keywords": "Puits",
+      "current_label": "Homme remontant un seau d’eau d’un puits à l’aide d’une corde",
+      "current_keywords": "homme remontant seau eau puits aide corde",
+      "visual_label": "Homme remontant un seau d’eau d’un puits à l’aide d’une corde",
+      "visual_keywords": [
+        "homme",
+        "remontant",
+        "seau",
+        "eau",
+        "puits",
+        "aide",
+        "corde"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pot.webp",
+      "sha256": "d22664a58cf887149ddf5dc1d47df21da192efa93ef8b92641bdf88c470788a3",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pot",
+      "previous_keywords": "Pot",
+      "current_label": "Pot cylindrique de miel ambré avec couvercle doré",
+      "current_keywords": "pot cylindrique miel ambré couvercle doré",
+      "visual_label": "Pot cylindrique de miel ambré avec couvercle doré",
+      "visual_keywords": [
+        "pot",
+        "cylindrique",
+        "miel",
+        "ambré",
+        "couvercle",
+        "doré"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pot.webp",
+      "sha256": "c6130ed9a159721a7c2f17fa3d67ae60a5b1463213806252d39cf4e4686cc85f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pot",
+      "previous_keywords": "Pot",
+      "current_label": "Femme remplissant des pots de miel près de rayons de cire",
+      "current_keywords": "femme remplissant pots miel rayons cire",
+      "visual_label": "Femme remplissant des pots de miel près de rayons de cire",
+      "visual_keywords": [
+        "femme",
+        "remplissant",
+        "pots",
+        "miel",
+        "rayons",
+        "cire"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/tabouret.webp",
+      "sha256": "bb28e763b089fdaac6dbd641fb921e19d36b43259493ea8b5783201bddaf9de2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tabouret",
+      "previous_keywords": "Tabouret",
+      "current_label": "Pouf cylindrique en tissu bleu côtelé",
+      "current_keywords": "pouf cylindrique tissu bleu côtelé",
+      "visual_label": "Pouf cylindrique en tissu bleu côtelé",
+      "visual_keywords": [
+        "pouf",
+        "cylindrique",
+        "tissu",
+        "bleu",
+        "côtelé"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/tabouret.webp",
+      "sha256": "a59408def87c05030c01464cb23c335f27cf78fe2747eb91462f26893b78e5fa",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tabouret",
+      "previous_keywords": "Tabouret",
+      "current_label": "Homme plaçant un pouf bleu près d’un fauteuil brun",
+      "current_keywords": "homme plaçant pouf bleu fauteuil brun",
+      "visual_label": "Homme plaçant un pouf bleu près d’un fauteuil brun",
+      "visual_keywords": [
+        "homme",
+        "plaçant",
+        "pouf",
+        "bleu",
+        "fauteuil",
+        "brun"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pile.webp",
+      "sha256": "1390042cda3fa5948b9fb8f1f53bac92ff8df610ffe0833a0afc0f7bc70cf950",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pile",
+      "previous_keywords": "Pile",
+      "current_label": "Pile cylindrique noire et cuivrée",
+      "current_keywords": "pile cylindrique noire cuivrée",
+      "visual_label": "Pile cylindrique noire et cuivrée",
+      "visual_keywords": [
+        "pile",
+        "cylindrique",
+        "noire",
+        "cuivrée"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pile.webp",
+      "sha256": "0c8edb917a3077aaf6fe8a86e91ec75f86389944838f8c086f601a9f0dbe3e40",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pile",
+      "previous_keywords": "Pile",
+      "current_label": "Femme plaçant une pile dans une lampe de poche",
+      "current_keywords": "femme plaçant pile lampe poche",
+      "visual_label": "Femme plaçant une pile dans une lampe de poche",
+      "visual_keywords": [
+        "femme",
+        "plaçant",
+        "pile",
+        "lampe",
+        "poche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bassin.webp",
+      "sha256": "2339e11b39f34d2cd3997b0f58a05b5defb3655c5a6dc0bef7303be2b7ae375a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bassin",
+      "previous_keywords": "Bassin",
+      "current_label": "Piscine ronde bleue remplie d’eau",
+      "current_keywords": "piscine ronde bleue remplie eau",
+      "visual_label": "Piscine ronde bleue remplie d’eau",
+      "visual_keywords": [
+        "piscine",
+        "ronde",
+        "bleue",
+        "remplie",
+        "eau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bassin.webp",
+      "sha256": "11118c6809e1d209c8611458aca7f8e848fc8cc4abb8d33ea43d1cea1bc29e87",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bassin",
+      "previous_keywords": "Bassin",
+      "current_label": "Homme remplissant une piscine ronde avec un tuyau d’arrosage",
+      "current_keywords": "homme remplissant piscine ronde tuyau arrosage",
+      "visual_label": "Homme remplissant une piscine ronde avec un tuyau d’arrosage",
+      "visual_keywords": [
+        "homme",
+        "remplissant",
+        "piscine",
+        "ronde",
+        "tuyau",
+        "arrosage"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/cornet.webp",
+      "sha256": "ac3878b1412b2015f1c781f451d93bf01ab924c4e99b4539366ae91368408915",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Cornet",
+      "previous_keywords": "Cornet",
+      "current_label": "Cornet de gaufrette vide en forme de cône",
+      "current_keywords": "cornet gaufrette vide forme cône",
+      "visual_label": "Cornet de gaufrette vide en forme de cône",
+      "visual_keywords": [
+        "cornet",
+        "gaufrette",
+        "vide",
+        "forme",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/cornet.webp",
+      "sha256": "ac3e08101a209fa93556ac6f7fa489dd508794b1187dd6f5871d7dc5f24c8044",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Cornet",
+      "previous_keywords": "Cornet",
+      "current_label": "Homme servant une boule de glace rose dans un cornet",
+      "current_keywords": "homme servant boule glace rose cornet",
+      "visual_label": "Homme servant une boule de glace rose dans un cornet",
+      "visual_keywords": [
+        "homme",
+        "servant",
+        "boule",
+        "glace",
+        "rose",
+        "cornet"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/sable.webp",
+      "sha256": "f418a9cd45d4154f34c463ba8eba3120e3225a0fe948a02f71cc8e834de6cbc3",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sable",
+      "previous_keywords": "Sable",
+      "current_label": "Tas de sable doré en forme de cône",
+      "current_keywords": "tas sable doré forme cône",
+      "visual_label": "Tas de sable doré en forme de cône",
+      "visual_keywords": [
+        "tas",
+        "sable",
+        "doré",
+        "forme",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/sable.webp",
+      "sha256": "b888531adab6f69b35db06e2e8abdde0a51fa053f6eaecaa8da3e5b939e6a615",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sable",
+      "previous_keywords": "Sable",
+      "current_label": "Femme en salopette déplaçant du sable avec une pelle",
+      "current_keywords": "femme salopette déplaçant sable pelle",
+      "visual_label": "Femme en salopette déplaçant du sable avec une pelle",
+      "visual_keywords": [
+        "femme",
+        "salopette",
+        "déplaçant",
+        "sable",
+        "pelle"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/praline.webp",
+      "sha256": "e8c372912b5e2e440fadc2413993a0a7219f08e768989ef2d9eb537d66b4c3a9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Praline",
+      "previous_keywords": "Praline",
+      "current_label": "Chocolat noir en forme de cône",
+      "current_keywords": "chocolat noir forme cône",
+      "visual_label": "Chocolat noir en forme de cône",
+      "visual_keywords": [
+        "chocolat",
+        "noir",
+        "forme",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/praline.webp",
+      "sha256": "b1df2fb487d4fa1a2ef36c02308028e7bdee52543d94f61728baf78216a45c4d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Praline",
+      "previous_keywords": "Praline",
+      "current_label": "Homme en tablier disposant des chocolats coniques sur un plateau",
+      "current_keywords": "homme tablier disposant chocolats coniques plateau",
+      "visual_label": "Homme en tablier disposant des chocolats coniques sur un plateau",
+      "visual_keywords": [
+        "homme",
+        "tablier",
+        "disposant",
+        "chocolats",
+        "coniques",
+        "plateau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/chapeau.webp",
+      "sha256": "f991d6e5fe3a0b002d02bda73d5b8b5a1679d77423f7e498feaeeb9b597863f9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Chapeau",
+      "previous_keywords": "Chapeau",
+      "current_label": "Chapeau de fête conique orange à étoiles jaunes",
+      "current_keywords": "chapeau fête conique orange étoiles jaunes",
+      "visual_label": "Chapeau de fête conique orange à étoiles jaunes",
+      "visual_keywords": [
+        "chapeau",
+        "fête",
+        "conique",
+        "orange",
+        "étoiles",
+        "jaunes"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/chapeau.webp",
+      "sha256": "88ba38451aaf43930764253f8e4ed2b26b92dcc76c42d7f63a0b77a9fd7211b8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Chapeau",
+      "previous_keywords": "Chapeau",
+      "current_label": "Femme fabriquant un chapeau en papier étoilé",
+      "current_keywords": "femme fabriquant chapeau papier étoilé",
+      "visual_label": "Femme fabriquant un chapeau en papier étoilé",
+      "visual_keywords": [
+        "femme",
+        "fabriquant",
+        "chapeau",
+        "papier",
+        "étoilé"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/sapin.webp",
+      "sha256": "9576a75d0ad28c42cc8e28645def77baa69845e5bdaf01dc882d4968cae1e459",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sapin",
+      "previous_keywords": "Sapin",
+      "current_label": "Décoration en bois en forme de sapin vert à étoiles dorées",
+      "current_keywords": "décoration bois forme sapin vert étoiles dorées",
+      "visual_label": "Décoration en bois en forme de sapin vert à étoiles dorées",
+      "visual_keywords": [
+        "décoration",
+        "bois",
+        "forme",
+        "sapin",
+        "vert",
+        "étoiles",
+        "dorées"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/sapin.webp",
+      "sha256": "6b8eda3bdc05ec229b2a28bcc7be0f144481bd9ed21989f31e1918a87a1b4caa",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sapin",
+      "previous_keywords": "Sapin",
+      "current_label": "Homme peignant des étoiles sur une décoration conique verte",
+      "current_keywords": "homme peignant étoiles décoration conique verte",
+      "visual_label": "Homme peignant des étoiles sur une décoration conique verte",
+      "visual_keywords": [
+        "homme",
+        "peignant",
+        "étoiles",
+        "décoration",
+        "conique",
+        "verte"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/tipi.webp",
+      "sha256": "fc7c71ff2ecdacc3eb33d2fc661705cb0966f9a39399264711dc1bd8eb6e2560",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tipi",
+      "previous_keywords": "Tipi",
+      "current_label": "Tente conique jaune avec entrée triangulaire",
+      "current_keywords": "tente conique jaune entrée triangulaire",
+      "visual_label": "Tente conique jaune avec entrée triangulaire",
+      "visual_keywords": [
+        "tente",
+        "conique",
+        "jaune",
+        "entrée",
+        "triangulaire"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/tipi.webp",
+      "sha256": "13461cdd3ac8820f9fb3c1c046e54bec97b66b4e941410d87bb1482ef56d9917",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tipi",
+      "previous_keywords": "Tipi",
+      "current_label": "Femme installant une tente jaune sur l’herbe",
+      "current_keywords": "femme installant tente jaune herbe",
+      "visual_label": "Femme installant une tente jaune sur l’herbe",
+      "visual_keywords": [
+        "femme",
+        "installant",
+        "tente",
+        "jaune",
+        "herbe"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/sel-fin.webp",
+      "sha256": "435267c3206386fec1081056da4076cb3d14eb9d0e4a00e24e714680567d50a3",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sel fin",
+      "previous_keywords": "Sel fin",
+      "current_label": "Tas conique de cristaux de sel blanc",
+      "current_keywords": "tas conique cristaux sel blanc",
+      "visual_label": "Tas conique de cristaux de sel blanc",
+      "visual_keywords": [
+        "tas",
+        "conique",
+        "cristaux",
+        "sel",
+        "blanc"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/sel-fin.webp",
+      "sha256": "82a9fa9bcb331eb50a9a665391739c64fe4490d8728bd069a648787b1b9243f9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sel fin",
+      "previous_keywords": "Sel fin",
+      "current_label": "Homme au chapeau rassemblant du sel avec un râteau",
+      "current_keywords": "homme chapeau rassemblant sel râteau",
+      "visual_label": "Homme au chapeau rassemblant du sel avec un râteau",
+      "visual_keywords": [
+        "homme",
+        "chapeau",
+        "rassemblant",
+        "sel",
+        "râteau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/toit.webp",
+      "sha256": "472f441c77c788053901abbe2477882bf007ee491adc594ddab92cb9910b0777",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Toit",
+      "previous_keywords": "Toit",
+      "current_label": "Toit conique en ardoises bleues",
+      "current_keywords": "toit conique ardoises bleues",
+      "visual_label": "Toit conique en ardoises bleues",
+      "visual_keywords": [
+        "toit",
+        "conique",
+        "ardoises",
+        "bleues"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/toit.webp",
+      "sha256": "df453e529a8aec928a6df457218a2094f8d1e8ca8a7ab48c623d4e4224e751f7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Toit",
+      "previous_keywords": "Toit",
+      "current_label": "Femme posant un toit pointu sur une tour miniature",
+      "current_keywords": "femme posant toit pointu tour miniature",
+      "visual_label": "Femme posant un toit pointu sur une tour miniature",
+      "visual_keywords": [
+        "femme",
+        "posant",
+        "toit",
+        "pointu",
+        "tour",
+        "miniature"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/carotte.webp",
+      "sha256": "3627003156768011a9b4cda4a10b75405905ec3f12c74f343d8290df2661fae7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Carotte",
+      "previous_keywords": "Carotte",
+      "current_label": "Carotte orange taillée en cône",
+      "current_keywords": "carotte orange taillée cône",
+      "visual_label": "Carotte orange taillée en cône",
+      "visual_keywords": [
+        "carotte",
+        "orange",
+        "taillée",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/carotte.webp",
+      "sha256": "5a139e8bad23f9accb29ff9c7176569223f26fde1ad40dcb88a2c8ec6178b44c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Carotte",
+      "previous_keywords": "Carotte",
+      "current_label": "Homme en toque blanche taillant une carotte en cône",
+      "current_keywords": "homme toque blanche taillant carotte cône",
+      "visual_label": "Homme en toque blanche taillant une carotte en cône",
+      "visual_keywords": [
+        "homme",
+        "toque",
+        "blanche",
+        "taillant",
+        "carotte",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bougie-cone.webp",
+      "sha256": "b628f75456e21a4d89cc5dbe8839ba822134388a0cd7172798afcf82a7d42daf",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bougie cone",
+      "previous_keywords": "Bougie cone",
+      "current_label": "Bougie conique rouge avec mèche",
+      "current_keywords": "bougie conique rouge mèche",
+      "visual_label": "Bougie conique rouge avec mèche",
+      "visual_keywords": [
+        "bougie",
+        "conique",
+        "rouge",
+        "mèche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bougie-cone.webp",
+      "sha256": "b0f87fad26d63f34242cd1a582e8a0bc27c5f8c78ef5929ab5d508e7d13c3029",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bougie cone",
+      "previous_keywords": "Bougie cone",
+      "current_label": "Femme disposant des bougies rouges coniques",
+      "current_keywords": "femme disposant bougies rouges coniques",
+      "visual_label": "Femme disposant des bougies rouges coniques",
+      "visual_keywords": [
+        "femme",
+        "disposant",
+        "bougies",
+        "rouges",
+        "coniques"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/encens.webp",
+      "sha256": "16290f62bf5a6f7d3a245872c3431e74d96f75da8404bfd14f1783e03a66d57a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Encens",
+      "previous_keywords": "Encens",
+      "current_label": "Cône brun en grains d’encens",
+      "current_keywords": "cône brun grains encens",
+      "visual_label": "Cône brun en grains d’encens",
+      "visual_keywords": [
+        "cône",
+        "brun",
+        "grains",
+        "encens"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/encens.webp",
+      "sha256": "3ba24a464b40724ca46e86bbdd29da7d7108ec9b43a58c4019f967c0878dfba0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Encens",
+      "previous_keywords": "Encens",
+      "current_label": "Homme allumant un cône d’encens sur une coupelle",
+      "current_keywords": "homme allumant cône encens coupelle",
+      "visual_label": "Homme allumant un cône d’encens sur une coupelle",
+      "visual_keywords": [
+        "homme",
+        "allumant",
+        "cône",
+        "encens",
+        "coupelle"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/gravier.webp",
+      "sha256": "6683743e6c0c99c741268bb787317798915db00e84cb626178d0359b0c686bc6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Gravier",
+      "previous_keywords": "Gravier",
+      "current_label": "Tas conique de gravier gris",
+      "current_keywords": "tas conique gravier gris",
+      "visual_label": "Tas conique de gravier gris",
+      "visual_keywords": [
+        "tas",
+        "conique",
+        "gravier",
+        "gris"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/gravier.webp",
+      "sha256": "3432db71efdb63138aeb190513d7bb85a4119306d549574548704633f2f4b2c9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Gravier",
+      "previous_keywords": "Gravier",
+      "current_label": "Femme chargeant une brouette verte avec une pelle et du gravier",
+      "current_keywords": "femme chargeant brouette verte pelle gravier",
+      "visual_label": "Femme chargeant une brouette verte avec une pelle et du gravier",
+      "visual_keywords": [
+        "femme",
+        "chargeant",
+        "brouette",
+        "verte",
+        "pelle",
+        "gravier"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/verre-cone.webp",
+      "sha256": "7c3096c241f8999714995eff12ca4b29fcee8ab3df6536493960393af589768c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Verre cone",
+      "previous_keywords": "Verre cone",
+      "current_label": "Cône transparent en verre avec spirale bleue",
+      "current_keywords": "cône transparent verre spirale bleue",
+      "visual_label": "Cône transparent en verre avec spirale bleue",
+      "visual_keywords": [
+        "cône",
+        "transparent",
+        "verre",
+        "spirale",
+        "bleue"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/verre-cone.webp",
+      "sha256": "20fe592af5a9385999b59bf88506ca3939162bf709dc300fe4489890ca991588",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Verre cone",
+      "previous_keywords": "Verre cone",
+      "current_label": "Femme disposant des cônes en verre coloré sur un présentoir",
+      "current_keywords": "femme disposant cônes verre coloré présentoir",
+      "visual_label": "Femme disposant des cônes en verre coloré sur un présentoir",
+      "visual_keywords": [
+        "femme",
+        "disposant",
+        "cônes",
+        "verre",
+        "coloré",
+        "présentoir"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/filtre.webp",
+      "sha256": "f87712f4a6dd2370d3e8988d54337cb0ffd26de4af01f5be2949cbd668984ab1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Filtre",
+      "previous_keywords": "Filtre",
+      "current_label": "Filtre à café conique en papier brun",
+      "current_keywords": "filtre café conique papier brun",
+      "visual_label": "Filtre à café conique en papier brun",
+      "visual_keywords": [
+        "filtre",
+        "café",
+        "conique",
+        "papier",
+        "brun"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/filtre.webp",
+      "sha256": "744ad34eb6cb661efd27161b1d4499c123b3c47f8c30355761f2b05b32e1b9b1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Filtre",
+      "previous_keywords": "Filtre",
+      "current_label": "Homme versant du café moulu dans un filtre en papier",
+      "current_keywords": "homme versant café moulu filtre papier",
+      "visual_label": "Homme versant du café moulu dans un filtre en papier",
+      "visual_keywords": [
+        "homme",
+        "versant",
+        "café",
+        "moulu",
+        "filtre",
+        "papier"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/laurier.webp",
+      "sha256": "6d1f7b18af42ef966d2325078f36cda23ea9cc650dad7683d89b5454c28d3961",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Laurier",
+      "previous_keywords": "Laurier",
+      "current_label": "Arbuste vert taillé en cône",
+      "current_keywords": "arbuste vert taillé cône",
+      "visual_label": "Arbuste vert taillé en cône",
+      "visual_keywords": [
+        "arbuste",
+        "vert",
+        "taillé",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/laurier.webp",
+      "sha256": "ec4d60b813d96a16c216150916206cd650c38c114a7921b89b0818940bdc5871",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Laurier",
+      "previous_keywords": "Laurier",
+      "current_label": "Femme taillant un arbuste conique avec des cisailles",
+      "current_keywords": "femme taillant arbuste conique cisailles",
+      "visual_label": "Femme taillant un arbuste conique avec des cisailles",
+      "visual_keywords": [
+        "femme",
+        "taillant",
+        "arbuste",
+        "conique",
+        "cisailles"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/beurre-cone.webp",
+      "sha256": "608be4849e4ade174d7e319ed44e1d4e804b7f709ec79cc4ba6fa8bdca044c91",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Beurre cone",
+      "previous_keywords": "Beurre cone",
+      "current_label": "Portion de beurre jaune en forme de cône",
+      "current_keywords": "portion beurre jaune forme cône",
+      "visual_label": "Portion de beurre jaune en forme de cône",
+      "visual_keywords": [
+        "portion",
+        "beurre",
+        "jaune",
+        "forme",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/beurre-cone.webp",
+      "sha256": "35a7fef01decc7bf2543c5428d561fc7a0e082812039e634c224a260a1559b14",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Beurre cone",
+      "previous_keywords": "Beurre cone",
+      "current_label": "Homme en toque démoulant des portions de beurre coniques",
+      "current_keywords": "homme toque démoulant portions beurre coniques",
+      "visual_label": "Homme en toque démoulant des portions de beurre coniques",
+      "visual_keywords": [
+        "homme",
+        "toque",
+        "démoulant",
+        "portions",
+        "beurre",
+        "coniques"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/volcan.webp",
+      "sha256": "09f6c25970a44070f9b12d5445b7732b3042b03111c2356fffa85663596d2700",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Volcan",
+      "previous_keywords": "Volcan",
+      "current_label": "Maquette de volcan brun avec lave rouge",
+      "current_keywords": "maquette volcan brun lave rouge",
+      "visual_label": "Maquette de volcan brun avec lave rouge",
+      "visual_keywords": [
+        "maquette",
+        "volcan",
+        "brun",
+        "lave",
+        "rouge"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/volcan.webp",
+      "sha256": "8fbc52e257f17431c0e2b0e594e5d20661e708e3601ffeb183e94a359316dad8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Volcan",
+      "previous_keywords": "Volcan",
+      "current_label": "Femme peignant des coulées de lave sur un volcan miniature",
+      "current_keywords": "femme peignant coulées lave volcan miniature",
+      "visual_label": "Femme peignant des coulées de lave sur un volcan miniature",
+      "visual_keywords": [
+        "femme",
+        "peignant",
+        "coulées",
+        "lave",
+        "volcan",
+        "miniature"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pierre-cone.webp",
+      "sha256": "d88e5fb9d30e2ddf1bdfc9bfbdfd47037c29b6294d194db6d891beeaabcd8467",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pierre cone",
+      "previous_keywords": "Pierre cone",
+      "current_label": "Cône en granit poli moucheté brun et noir",
+      "current_keywords": "cône granit poli moucheté brun noir",
+      "visual_label": "Cône en granit poli moucheté brun et noir",
+      "visual_keywords": [
+        "cône",
+        "granit",
+        "poli",
+        "moucheté",
+        "brun",
+        "noir"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pierre-cone.webp",
+      "sha256": "62d8bd9452ae3660ab1e603fb467f43836cf72f5708cebd6e3be05cca18c91c8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pierre cone",
+      "previous_keywords": "Pierre cone",
+      "current_label": "Homme polissant une sculpture conique en pierre",
+      "current_keywords": "homme polissant sculpture conique pierre",
+      "visual_label": "Homme polissant une sculpture conique en pierre",
+      "visual_keywords": [
+        "homme",
+        "polissant",
+        "sculpture",
+        "conique",
+        "pierre"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/sachet.webp",
+      "sha256": "b5c3ce01fc854a5a42cefc5ed99130309a9d8f7c3e7f5cefd88c2536113f5b08",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sachet",
+      "previous_keywords": "Sachet",
+      "current_label": "Sachet transparent conique rempli de bonbons multicolores",
+      "current_keywords": "sachet transparent conique rempli bonbons multicolores",
+      "visual_label": "Sachet transparent conique rempli de bonbons multicolores",
+      "visual_keywords": [
+        "sachet",
+        "transparent",
+        "conique",
+        "rempli",
+        "bonbons",
+        "multicolores"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/sachet.webp",
+      "sha256": "9dd4fe6de74c53c81efb2c7875518fb5fe2ef34d157158f755300e980b5be300",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sachet",
+      "previous_keywords": "Sachet",
+      "current_label": "Femme remplissant un sachet de bonbons",
+      "current_keywords": "femme remplissant sachet bonbons",
+      "visual_label": "Femme remplissant un sachet de bonbons",
+      "visual_keywords": [
+        "femme",
+        "remplissant",
+        "sachet",
+        "bonbons"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/glace-cone.webp",
+      "sha256": "c824aa19fcad228ca5bdd3b3a177e47de20c726c2e004afdca95340dfad7a6cc",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Glace cone",
+      "previous_keywords": "Glace cone",
+      "current_label": "Cône de glace pilée bleue",
+      "current_keywords": "cône glace pilée bleue",
+      "visual_label": "Cône de glace pilée bleue",
+      "visual_keywords": [
+        "cône",
+        "glace",
+        "pilée",
+        "bleue"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/glace-cone.webp",
+      "sha256": "c4b4fd691c04972480bf08fa715d304a76257d7c7fa8ecd143d32ae812ca6f55",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Glace cone",
+      "previous_keywords": "Glace cone",
+      "current_label": "Homme déposant de la glace pilée bleue en cône sur une assiette",
+      "current_keywords": "homme déposant glace pilée bleue cône assiette",
+      "visual_label": "Homme déposant de la glace pilée bleue en cône sur une assiette",
+      "visual_keywords": [
+        "homme",
+        "déposant",
+        "glace",
+        "pilée",
+        "bleue",
+        "cône",
+        "assiette"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bois-cone.webp",
+      "sha256": "b0f51e7ddaf566fdad157fc061df360952f5e8ca66ef8c8828b008ca530f451d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bois cone",
+      "previous_keywords": "Bois cone",
+      "current_label": "Cône en bois clair veiné",
+      "current_keywords": "cône bois clair veiné",
+      "visual_label": "Cône en bois clair veiné",
+      "visual_keywords": [
+        "cône",
+        "bois",
+        "clair",
+        "veiné"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bois-cone.webp",
+      "sha256": "51d4fbc1aec7e14ec0284a5d53a788c1a584364d2607a55ddce4d6603c3dd931",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bois cone",
+      "previous_keywords": "Bois cone",
+      "current_label": "Femme façonnant un cône de bois sur un tour",
+      "current_keywords": "femme façonnant cône bois tour",
+      "visual_label": "Femme façonnant un cône de bois sur un tour",
+      "visual_keywords": [
+        "femme",
+        "façonnant",
+        "cône",
+        "bois",
+        "tour"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/tissu.webp",
+      "sha256": "28f77233305f19f2bf5292d6c8a431d3b257679549fc97d3ba029dfdfb60a287",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tissu",
+      "previous_keywords": "Tissu",
+      "current_label": "Chapeau conique violet à étoiles argentées",
+      "current_keywords": "chapeau conique violet étoiles argentées",
+      "visual_label": "Chapeau conique violet à étoiles argentées",
+      "visual_keywords": [
+        "chapeau",
+        "conique",
+        "violet",
+        "étoiles",
+        "argentées"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/tissu.webp",
+      "sha256": "bfb211abe8e24f27861503713fbf68c897065c5ae33a817743db7fff67bc3d40",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tissu",
+      "previous_keywords": "Tissu",
+      "current_label": "Homme cousant un chapeau pointu violet étoilé",
+      "current_keywords": "homme cousant chapeau pointu violet étoilé",
+      "visual_label": "Homme cousant un chapeau pointu violet étoilé",
+      "visual_keywords": [
+        "homme",
+        "cousant",
+        "chapeau",
+        "pointu",
+        "violet",
+        "étoilé"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/caramel.webp",
+      "sha256": "bdc31faf7285ccac97e147dba7bca88b029b75005a800b50fdd1489d2fddd0fa",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Caramel",
+      "previous_keywords": "Caramel",
+      "current_label": "Caramel translucide en forme de cône ambré",
+      "current_keywords": "caramel translucide forme cône ambré",
+      "visual_label": "Caramel translucide en forme de cône ambré",
+      "visual_keywords": [
+        "caramel",
+        "translucide",
+        "forme",
+        "cône",
+        "ambré"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/caramel.webp",
+      "sha256": "85e02452b0df5118740e993ae0bec0f56e384ec5ef67b06e3bb9450175387d76",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Caramel",
+      "previous_keywords": "Caramel",
+      "current_label": "Femme plaçant des caramels coniques dans une boîte cadeau",
+      "current_keywords": "femme plaçant caramels coniques boîte cadeau",
+      "visual_label": "Femme plaçant des caramels coniques dans une boîte cadeau",
+      "visual_keywords": [
+        "femme",
+        "plaçant",
+        "caramels",
+        "coniques",
+        "boîte",
+        "cadeau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/lest.webp",
+      "sha256": "306f2d9b0972832d00f7406e18bca1258d333727555193561f7cf7aeca6e645a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Lest",
+      "previous_keywords": "Lest",
+      "current_label": "Lest conique en métal sombre",
+      "current_keywords": "lest conique métal sombre",
+      "visual_label": "Lest conique en métal sombre",
+      "visual_keywords": [
+        "lest",
+        "conique",
+        "métal",
+        "sombre"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/lest.webp",
+      "sha256": "9888dc4b63f9ec8edba4ec46cceab46f2d828e1d58134ef7755c23cc9b1bbfe0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Lest",
+      "previous_keywords": "Lest",
+      "current_label": "Homme en tablier pesant un cône noir avec une balance à plateau",
+      "current_keywords": "homme tablier pesant cône noir balance plateau",
+      "visual_label": "Homme en tablier pesant un cône noir avec une balance à plateau",
+      "visual_keywords": [
+        "homme",
+        "tablier",
+        "pesant",
+        "cône",
+        "noir",
+        "balance",
+        "plateau"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/epices.webp",
+      "sha256": "bb5c307ec9579745dba26415d4540c68880cf4bbc49330836969940e909781d0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Epices",
+      "previous_keywords": "Epices",
+      "current_label": "Tas de curcuma jaune en forme de cône",
+      "current_keywords": "tas curcuma jaune forme cône",
+      "visual_label": "Tas de curcuma jaune en forme de cône",
+      "visual_keywords": [
+        "tas",
+        "curcuma",
+        "jaune",
+        "forme",
+        "cône"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/epices.webp",
+      "sha256": "6bde4d4b8345a886328dca61ddcc659735f3ca927dcb7dc3dca73d794996123f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Epices",
+      "previous_keywords": "Epices",
+      "current_label": "Femme avec une cuillère et un bol de curcuma devant un tas d’épices jaunes",
+      "current_keywords": "femme cuillère bol curcuma tas épices jaunes",
+      "visual_label": "Femme avec une cuillère et un bol de curcuma devant un tas d’épices jaunes",
+      "visual_keywords": [
+        "femme",
+        "cuillère",
+        "bol",
+        "curcuma",
+        "tas",
+        "épices",
+        "jaunes"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/petanque.webp",
+      "sha256": "02571a701dc0c9fa9466cd49bf6c883852d97449aa3f4d20de87eebf0d5b05fa",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Petanque",
+      "previous_keywords": "Petanque",
+      "current_label": "Boule de pétanque en métal strié",
+      "current_keywords": "boule pétanque métal strié",
+      "visual_label": "Boule de pétanque en métal strié",
+      "visual_keywords": [
+        "boule",
+        "pétanque",
+        "métal",
+        "strié"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/petanque.webp",
+      "sha256": "c4ad7de2d778d0bb564f323adab236de46eaf39f361125115663e2e4bcba430a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Petanque",
+      "previous_keywords": "Petanque",
+      "current_label": "Femme aux cheveux gris jouant à la pétanque sur le gravier",
+      "current_keywords": "femme cheveux gris jouant pétanque gravier",
+      "visual_label": "Femme aux cheveux gris jouant à la pétanque sur le gravier",
+      "visual_keywords": [
+        "femme",
+        "cheveux",
+        "gris",
+        "jouant",
+        "pétanque",
+        "gravier"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/orange.webp",
+      "sha256": "e365fea75378cbe4ba6166e02e7f0a3afbe4866238026c9ddbb675f46cc25dad",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Orange",
+      "previous_keywords": "Orange",
+      "current_label": "Orange ronde avec son écorce",
+      "current_keywords": "orange ronde écorce",
+      "visual_label": "Orange ronde avec son écorce",
+      "visual_keywords": [
+        "orange",
+        "ronde",
+        "écorce"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/orange.webp",
+      "sha256": "25f23507f1afbe87f5d4a1df0f30e371dbc18321424a103618441987f94fe99c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Orange",
+      "previous_keywords": "Orange",
+      "current_label": "Homme examinant une orange près d’une cagette de fruits",
+      "current_keywords": "homme examinant orange cagette fruits",
+      "visual_label": "Homme examinant une orange près d’une cagette de fruits",
+      "visual_keywords": [
+        "homme",
+        "examinant",
+        "orange",
+        "cagette",
+        "fruits"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/ballon.webp",
+      "sha256": "ce880d96338ecf38598b5d180f6adc3e04591bd92584e44804e8acf78236c384",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Ballon",
+      "previous_keywords": "Ballon",
+      "current_label": "Ballon de basket orange à lignes noires",
+      "current_keywords": "ballon basket orange lignes noires",
+      "visual_label": "Ballon de basket orange à lignes noires",
+      "visual_keywords": [
+        "ballon",
+        "basket",
+        "orange",
+        "lignes",
+        "noires"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/ballon.webp",
+      "sha256": "b788ff70de3d89a244ff37d4b3b5ae8be60bc63e594ca9850d04e5145481c911",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Ballon",
+      "previous_keywords": "Ballon",
+      "current_label": "Femme en tenue de sport préparant un tir au basket",
+      "current_keywords": "femme tenue sport préparant tir basket",
+      "visual_label": "Femme en tenue de sport préparant un tir au basket",
+      "visual_keywords": [
+        "femme",
+        "tenue",
+        "sport",
+        "préparant",
+        "tir",
+        "basket"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bille.webp",
+      "sha256": "a6292fca164553b706d1e1f3e66b683c90d821bbc2a1c15cb31fd0942fa3afd6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bille",
+      "previous_keywords": "Bille",
+      "current_label": "Bille en verre transparent avec spirale bleue et verte",
+      "current_keywords": "bille verre transparent spirale bleue verte",
+      "visual_label": "Bille en verre transparent avec spirale bleue et verte",
+      "visual_keywords": [
+        "bille",
+        "verre",
+        "transparent",
+        "spirale",
+        "bleue",
+        "verte"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bille.webp",
+      "sha256": "df1d191d1d9cf9f8332d2e0efb0d229d1d9268770a222347d2262568e7c06364",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bille",
+      "previous_keywords": "Bille",
+      "current_label": "Homme triant des billes de verre dans une boîte en bois",
+      "current_keywords": "homme triant billes verre boîte bois",
+      "visual_label": "Homme triant des billes de verre dans une boîte en bois",
+      "visual_keywords": [
+        "homme",
+        "triant",
+        "billes",
+        "verre",
+        "boîte",
+        "bois"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/laine.webp",
+      "sha256": "182bb120a1fd4b2651bd4da4a1c18543ee778a715761cec102ddfa0a26e86bfe",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Laine",
+      "previous_keywords": "Laine",
+      "current_label": "Pelote ronde de laine rouge framboise",
+      "current_keywords": "pelote ronde laine rouge framboise",
+      "visual_label": "Pelote ronde de laine rouge framboise",
+      "visual_keywords": [
+        "pelote",
+        "ronde",
+        "laine",
+        "rouge",
+        "framboise"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/laine.webp",
+      "sha256": "80fb3ecaf1bc62627afe6562989b4e682ac13da640389c10064bed41ae2f24c1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Laine",
+      "previous_keywords": "Laine",
+      "current_label": "Femme à lunettes tricotant une écharpe rouge",
+      "current_keywords": "femme lunettes tricotant écharpe rouge",
+      "visual_label": "Femme à lunettes tricotant une écharpe rouge",
+      "visual_keywords": [
+        "femme",
+        "lunettes",
+        "tricotant",
+        "écharpe",
+        "rouge"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/foot.webp",
+      "sha256": "135c4075f71eded69ee1832c60476f60274f8dc44ff16cab608833710337afa8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Foot",
+      "previous_keywords": "Foot",
+      "current_label": "Ballon de football noir et blanc",
+      "current_keywords": "ballon football noir blanc",
+      "visual_label": "Ballon de football noir et blanc",
+      "visual_keywords": [
+        "ballon",
+        "football",
+        "noir",
+        "blanc"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/foot.webp",
+      "sha256": "5bc1e9d32b2b8d84d1fc79d99ad7b779a360186b7881b107b585358baa623d5c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Foot",
+      "previous_keywords": "Foot",
+      "current_label": "Homme gonflant un ballon de football avec une pompe rouge",
+      "current_keywords": "homme gonflant ballon football pompe rouge",
+      "visual_label": "Homme gonflant un ballon de football avec une pompe rouge",
+      "visual_keywords": [
+        "homme",
+        "gonflant",
+        "ballon",
+        "football",
+        "pompe",
+        "rouge"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/tennis.webp",
+      "sha256": "64f1a3024b4ed69aaeba918e037b68ecba6849f21d67f053a1ac51797348b38f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tennis",
+      "previous_keywords": "Tennis",
+      "current_label": "Balle de tennis jaune avec deux lignes blanches",
+      "current_keywords": "balle tennis jaune deux lignes blanches",
+      "visual_label": "Balle de tennis jaune avec deux lignes blanches",
+      "visual_keywords": [
+        "balle",
+        "tennis",
+        "jaune",
+        "deux",
+        "lignes",
+        "blanches"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/tennis.webp",
+      "sha256": "29668f47d79d60d161349ad99e2a3d5db19e2348acc77fa2e2789f272e5ba42b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Tennis",
+      "previous_keywords": "Tennis",
+      "current_label": "Femme avec une raquette et une balle de tennis au service",
+      "current_keywords": "femme raquette balle tennis service",
+      "visual_label": "Femme avec une raquette et une balle de tennis au service",
+      "visual_keywords": [
+        "femme",
+        "raquette",
+        "balle",
+        "tennis",
+        "service"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/perle.webp",
+      "sha256": "84ecd0c369598915b47e2189130d63dead897409e6b2984183c2c3ae93e98d57",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Perle",
+      "previous_keywords": "Perle",
+      "current_label": "Perle ronde nacrée aux reflets irisés",
+      "current_keywords": "perle ronde nacrée reflets irisés",
+      "visual_label": "Perle ronde nacrée aux reflets irisés",
+      "visual_keywords": [
+        "perle",
+        "ronde",
+        "nacrée",
+        "reflets",
+        "irisés"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/perle.webp",
+      "sha256": "3e58e22b62538676520378b34136bec0e1f50260dccf6a64e0090162a2c4afab",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Perle",
+      "previous_keywords": "Perle",
+      "current_label": "Femme examinant des perles avec une pince",
+      "current_keywords": "femme examinant perles pince",
+      "visual_label": "Femme examinant des perles avec une pince",
+      "visual_keywords": [
+        "femme",
+        "examinant",
+        "perles",
+        "pince"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/melon.webp",
+      "sha256": "8a1420fa3d57f541b1fba813a16da02a5cdf565c5a498e55597b068dadcbb6dc",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Melon",
+      "previous_keywords": "Melon",
+      "current_label": "Melon rond avec rayures vertes et écorce orangée",
+      "current_keywords": "melon rond rayures vertes écorce orangée",
+      "visual_label": "Melon rond avec rayures vertes et écorce orangée",
+      "visual_keywords": [
+        "melon",
+        "rond",
+        "rayures",
+        "vertes",
+        "écorce",
+        "orangée"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/melon.webp",
+      "sha256": "c7a94da43c3d3445f8cd8c7ce75f480823ce9974e35da44b1f452f16b5d76b25",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Melon",
+      "previous_keywords": "Melon",
+      "current_label": "Femme examinant un melon près d’une cagette",
+      "current_keywords": "femme examinant melon cagette",
+      "visual_label": "Femme examinant un melon près d’une cagette",
+      "visual_keywords": [
+        "femme",
+        "examinant",
+        "melon",
+        "cagette"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/bain.webp",
+      "sha256": "16a5c33d7b6a88e83cfba4b23533ec0ae7a1a4fe5de865196636fab2d483d84e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bain",
+      "previous_keywords": "Bain",
+      "current_label": "Boule de bain marbrée rose et blanche",
+      "current_keywords": "boule bain marbrée rose blanche",
+      "visual_label": "Boule de bain marbrée rose et blanche",
+      "visual_keywords": [
+        "boule",
+        "bain",
+        "marbrée",
+        "rose",
+        "blanche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/bain.webp",
+      "sha256": "3e5b5f34290e45b0cc3e6dbeb42031625115ba0ffc5abe960c35fcc6ccf9cd7e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Bain",
+      "previous_keywords": "Bain",
+      "current_label": "Homme rangeant des boules de bain roses dans un coffret",
+      "current_keywords": "homme rangeant boules bain roses coffret",
+      "visual_label": "Homme rangeant des boules de bain roses dans un coffret",
+      "visual_keywords": [
+        "homme",
+        "rangeant",
+        "boules",
+        "bain",
+        "roses",
+        "coffret"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/globe.webp",
+      "sha256": "4139dda74884d6f33704b0e543f08a7cbe16a214b8d7048eafe21852c2f413d4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Globe",
+      "previous_keywords": "Globe",
+      "current_label": "Globe terrestre bleu avec continents verts et jaunes",
+      "current_keywords": "globe terrestre bleu continents verts jaunes",
+      "visual_label": "Globe terrestre bleu avec continents verts et jaunes",
+      "visual_keywords": [
+        "globe",
+        "terrestre",
+        "bleu",
+        "continents",
+        "verts",
+        "jaunes"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/globe.webp",
+      "sha256": "4e325aac34d3c0f3d6345a71429069ca25021558755d0a0e2e73418888ed7611",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Globe",
+      "previous_keywords": "Globe",
+      "current_label": "Femme montrant un lieu sur un globe terrestre",
+      "current_keywords": "femme montrant lieu globe terrestre",
+      "visual_label": "Femme montrant un lieu sur un globe terrestre",
+      "visual_keywords": [
+        "femme",
+        "montrant",
+        "lieu",
+        "globe",
+        "terrestre"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/mozza.webp",
+      "sha256": "667498cd2079a98f01598073cb4594abe2de48d3ab57ce9af3c73fd53c9ed575",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Mozza",
+      "previous_keywords": "Mozza",
+      "current_label": "Boule blanche de mozzarella",
+      "current_keywords": "boule blanche mozzarella",
+      "visual_label": "Boule blanche de mozzarella",
+      "visual_keywords": [
+        "boule",
+        "blanche",
+        "mozzarella"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/mozza.webp",
+      "sha256": "2207a52d9587514be82e2913412cd6c4ff9a9e5d43875574ed2f45edec2d649f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Mozza",
+      "previous_keywords": "Mozza",
+      "current_label": "Homme en toque blanche tranchant de la mozzarella près de tomates",
+      "current_keywords": "homme toque blanche tranchant mozzarella tomates",
+      "visual_label": "Homme en toque blanche tranchant de la mozzarella près de tomates",
+      "visual_keywords": [
+        "homme",
+        "toque",
+        "blanche",
+        "tranchant",
+        "mozzarella",
+        "tomates"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/neige.webp",
+      "sha256": "b85eda81657614f31838241fe90ce8d7b30c40b46a3264e6dfc6683f748978f5",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Neige",
+      "previous_keywords": "Neige",
+      "current_label": "Boule de neige blanche",
+      "current_keywords": "boule neige blanche",
+      "visual_label": "Boule de neige blanche",
+      "visual_keywords": [
+        "boule",
+        "neige",
+        "blanche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/neige.webp",
+      "sha256": "37cd60595027df5d63b5b6bbe10a4f87bee3621d68a58c46ec5a836960ebdb30",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Neige",
+      "previous_keywords": "Neige",
+      "current_label": "Homme portant des gants et une écharpe rouge formant une boule de neige",
+      "current_keywords": "homme portant gants écharpe rouge formant boule neige",
+      "visual_label": "Homme portant des gants et une écharpe rouge formant une boule de neige",
+      "visual_keywords": [
+        "homme",
+        "portant",
+        "gants",
+        "écharpe",
+        "rouge",
+        "formant",
+        "boule",
+        "neige"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/truffe.webp",
+      "sha256": "12fcefbef556c7e6071d1bb0ab1748359d86355de68a8893004011b1d90a8be6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Truffe",
+      "previous_keywords": "Truffe",
+      "current_label": "Truffe ronde au chocolat enrobée de poudre de cacao",
+      "current_keywords": "truffe ronde chocolat enrobée poudre cacao",
+      "visual_label": "Truffe ronde au chocolat enrobée de poudre de cacao",
+      "visual_keywords": [
+        "truffe",
+        "ronde",
+        "chocolat",
+        "enrobée",
+        "poudre",
+        "cacao"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/truffe.webp",
+      "sha256": "3fbdedc213080f1751493598fc40ccf57fb23bb07042cb8c1e44f955282dd099",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Truffe",
+      "previous_keywords": "Truffe",
+      "current_label": "Femme roulant des truffes au chocolat dans du cacao",
+      "current_keywords": "femme roulant truffes chocolat cacao",
+      "visual_label": "Femme roulant des truffes au chocolat dans du cacao",
+      "visual_keywords": [
+        "femme",
+        "roulant",
+        "truffes",
+        "chocolat",
+        "cacao"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/golf.webp",
+      "sha256": "e6cbf673482809fed166236bed5351773ebe19effad270e135afb4f1e1cca4f2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Golf",
+      "previous_keywords": "Golf",
+      "current_label": "Balle de golf blanche alvéolée",
+      "current_keywords": "balle golf blanche alvéolée",
+      "visual_label": "Balle de golf blanche alvéolée",
+      "visual_keywords": [
+        "balle",
+        "golf",
+        "blanche",
+        "alvéolée"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/golf.webp",
+      "sha256": "e03834104e2c058d6d7a567188cbbf1eb6e6b4b2b4b17386c3f3665e699cd8a5",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Golf",
+      "previous_keywords": "Golf",
+      "current_label": "Homme en casquette plaçant une balle de golf sur son support",
+      "current_keywords": "homme casquette plaçant balle golf support",
+      "visual_label": "Homme en casquette plaçant une balle de golf sur son support",
+      "visual_keywords": [
+        "homme",
+        "casquette",
+        "plaçant",
+        "balle",
+        "golf",
+        "support"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/boule-verre.webp",
+      "sha256": "4acc210c4cc418c3c5ec3f972227eed85646ce448af80c122b04ef435eaf3559",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Boule verre",
+      "previous_keywords": "Boule verre",
+      "current_label": "Sphère transparente en verre avec reflets",
+      "current_keywords": "sphère transparente verre reflets",
+      "visual_label": "Sphère transparente en verre avec reflets",
+      "visual_keywords": [
+        "sphère",
+        "transparente",
+        "verre",
+        "reflets"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/boule-verre.webp",
+      "sha256": "35e164758fe1afb11090f5c2dae92b37b92a28ddfc20c8c9a1493e73e9dceeb9",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Boule verre",
+      "previous_keywords": "Boule verre",
+      "current_label": "Femme essuyant une boule de verre avec un chiffon",
+      "current_keywords": "femme essuyant boule verre chiffon",
+      "visual_label": "Femme essuyant une boule de verre avec un chiffon",
+      "visual_keywords": [
+        "femme",
+        "essuyant",
+        "boule",
+        "verre",
+        "chiffon"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/balle.webp",
+      "sha256": "8fa54478c35c747e6fad117c7156efc8b090d690f3a2946112e298d670d4fd49",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Balle",
+      "previous_keywords": "Balle",
+      "current_label": "Balle rouge en caoutchouc",
+      "current_keywords": "balle rouge caoutchouc",
+      "visual_label": "Balle rouge en caoutchouc",
+      "visual_keywords": [
+        "balle",
+        "rouge",
+        "caoutchouc"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/balle.webp",
+      "sha256": "995efb0777f3b2687e188c2eda4ab08b74a791df1120a43de591b7de1896bdb4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Balle",
+      "previous_keywords": "Balle",
+      "current_label": "Homme lançant une balle rouge à un chien",
+      "current_keywords": "homme lançant balle rouge chien",
+      "visual_label": "Homme lançant une balle rouge à un chien",
+      "visual_keywords": [
+        "homme",
+        "lançant",
+        "balle",
+        "rouge",
+        "chien"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pasteque.webp",
+      "sha256": "33a4e0de451a60fa790bc7eb155d984d8fddc12042c0ccbac171948365ac9b5a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pasteque",
+      "previous_keywords": "Pasteque",
+      "current_label": "Pastèque ronde à rayures vertes",
+      "current_keywords": "pastèque ronde rayures vertes",
+      "visual_label": "Pastèque ronde à rayures vertes",
+      "visual_keywords": [
+        "pastèque",
+        "ronde",
+        "rayures",
+        "vertes"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pasteque.webp",
+      "sha256": "771c24fce4b082620e1502339684c903686dada0f790cfd3fdd9108a02f8e255",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pasteque",
+      "previous_keywords": "Pasteque",
+      "current_label": "Homme pesant une pastèque sur une balance",
+      "current_keywords": "homme pesant pastèque balance",
+      "visual_label": "Homme pesant une pastèque sur une balance",
+      "visual_keywords": [
+        "homme",
+        "pesant",
+        "pastèque",
+        "balance"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pingpong.webp",
+      "sha256": "ff9ccd6467cbe6a669fd961867995a5f681b7fe5037f0100716098cbe68a4a22",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pingpong",
+      "previous_keywords": "Pingpong",
+      "current_label": "Balle de tennis de table blanche",
+      "current_keywords": "balle tennis table blanche",
+      "visual_label": "Balle de tennis de table blanche",
+      "visual_keywords": [
+        "balle",
+        "tennis",
+        "table",
+        "blanche"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pingpong.webp",
+      "sha256": "7ddb2466e619cbf8659391d52427c7210ca770003286d3d05e99cd6dbd5a1715",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pingpong",
+      "previous_keywords": "Pingpong",
+      "current_label": "Femme avec raquette rouge et balle blanche au service de ping-pong",
+      "current_keywords": "femme raquette rouge balle blanche service ping pong",
+      "visual_label": "Femme avec raquette rouge et balle blanche au service de ping-pong",
+      "visual_keywords": [
+        "femme",
+        "raquette",
+        "rouge",
+        "balle",
+        "blanche",
+        "service",
+        "ping",
+        "pong"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/petit-pois.webp",
+      "sha256": "e6b5951cf92c3b6dd82de14a4ee2d1d3c5030c1667cdb9a13ecbb6c57fa8c48b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Petit pois",
+      "previous_keywords": "Petit pois",
+      "current_label": "Petit pois rond et vert",
+      "current_keywords": "petit pois rond vert",
+      "visual_label": "Petit pois rond et vert",
+      "visual_keywords": [
+        "petit",
+        "pois",
+        "rond",
+        "vert"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/petit-pois.webp",
+      "sha256": "d6e76a47523ae4c0c6ec52e0cbab02ad9dbfb53ea184f431b06cc0c679ad09b7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Petit pois",
+      "previous_keywords": "Petit pois",
+      "current_label": "Femme écossant des petits pois au-dessus d’un bol",
+      "current_keywords": "femme écossant petits pois dessus bol",
+      "visual_label": "Femme écossant des petits pois au-dessus d’un bol",
+      "visual_keywords": [
+        "femme",
+        "écossant",
+        "petits",
+        "pois",
+        "dessus",
+        "bol"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/buis.webp",
+      "sha256": "481765023d9de904599fa2d5c6d098161eaaabe6bbf930713651674c63e3a19a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Buis",
+      "previous_keywords": "Buis",
+      "current_label": "Arbuste vert taillé en boule",
+      "current_keywords": "arbuste vert taillé boule",
+      "visual_label": "Arbuste vert taillé en boule",
+      "visual_keywords": [
+        "arbuste",
+        "vert",
+        "taillé",
+        "boule"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/buis.webp",
+      "sha256": "108eb074deaa32daeb0fec29878446b45e2a93d5d0e71954d49183b5fb625a5e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Buis",
+      "previous_keywords": "Buis",
+      "current_label": "Homme taillant un buis rond avec des cisailles",
+      "current_keywords": "homme taillant buis rond cisailles",
+      "visual_label": "Homme taillant un buis rond avec des cisailles",
+      "visual_keywords": [
+        "homme",
+        "taillant",
+        "buis",
+        "rond",
+        "cisailles"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pain-rond.webp",
+      "sha256": "9213ab28f9add94fc83e63430cd995ed4aef867b6bceec61b43104204e34a1ec",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pain rond",
+      "previous_keywords": "Pain rond",
+      "current_label": "Petit pain rond à croûte dorée",
+      "current_keywords": "petit pain rond croûte dorée",
+      "visual_label": "Petit pain rond à croûte dorée",
+      "visual_keywords": [
+        "petit",
+        "pain",
+        "rond",
+        "croûte",
+        "dorée"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pain-rond.webp",
+      "sha256": "0c60df1ee76c7e7005057c30d9a06250905049c83a228e6b8865e0720df32195",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pain rond",
+      "previous_keywords": "Pain rond",
+      "current_label": "Femme façonnant un pâton à côté de petits pains cuits",
+      "current_keywords": "femme façonnant pâton côté petits pains cuits",
+      "visual_label": "Femme façonnant un pâton à côté de petits pains cuits",
+      "visual_keywords": [
+        "femme",
+        "façonnant",
+        "pâton",
+        "côté",
+        "petits",
+        "pains",
+        "cuits"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/boule-metal.webp",
+      "sha256": "a0d670a2b72231956b1b071c972e1ba792f52fc6f9fe77f2eab4638c51543705",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Boule metal",
+      "previous_keywords": "Boule metal",
+      "current_label": "Bille en acier poli aux reflets argentés",
+      "current_keywords": "bille acier poli reflets argentés",
+      "visual_label": "Bille en acier poli aux reflets argentés",
+      "visual_keywords": [
+        "bille",
+        "acier",
+        "poli",
+        "reflets",
+        "argentés"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/boule-metal.webp",
+      "sha256": "798ab276ccafd6f0e5dc82acb2a56d1457e9dc47c0e711d642b3593d01844351",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Boule metal",
+      "previous_keywords": "Boule metal",
+      "current_label": "Homme en tenue bleue manipulant un roulement à billes",
+      "current_keywords": "homme tenue bleue manipulant roulement billes",
+      "visual_label": "Homme en tenue bleue manipulant un roulement à billes",
+      "visual_keywords": [
+        "homme",
+        "tenue",
+        "bleue",
+        "manipulant",
+        "roulement",
+        "billes"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/pomme-de-terre.webp",
+      "sha256": "d9cf780ce0e54846dffb07af3c06bc7e8cd4bd0b402c21b6fa4d1c7d9401d195",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pomme de terre",
+      "previous_keywords": "Pomme de terre",
+      "current_label": "Bille de pomme de terre épluchée jaune pâle",
+      "current_keywords": "bille pomme terre épluchée jaune pâle",
+      "visual_label": "Bille de pomme de terre épluchée jaune pâle",
+      "visual_keywords": [
+        "bille",
+        "pomme",
+        "terre",
+        "épluchée",
+        "jaune",
+        "pâle"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/pomme-de-terre.webp",
+      "sha256": "c091a43bcba56f964a6a8e12736247b6a44e26bc272fdf10824b3ac5eb7a2950",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Pomme de terre",
+      "previous_keywords": "Pomme de terre",
+      "current_label": "Homme découpant des billes dans une pomme de terre à la cuillère",
+      "current_keywords": "homme découpant billes pomme terre cuillère",
+      "visual_label": "Homme découpant des billes dans une pomme de terre à la cuillère",
+      "visual_keywords": [
+        "homme",
+        "découpant",
+        "billes",
+        "pomme",
+        "terre",
+        "cuillère"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/objets/billard.webp",
+      "sha256": "373c1b42c496df7bd3493db61fd8296be1b7e4dee302cbdb3603c62e8fc20eb4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Billard",
+      "previous_keywords": "Billard",
+      "current_label": "Boule de billard bleue brillante",
+      "current_keywords": "boule billard bleue brillante",
+      "visual_label": "Boule de billard bleue brillante",
+      "visual_keywords": [
+        "boule",
+        "billard",
+        "bleue",
+        "brillante"
+      ],
+      "review_note": ""
+    },
+    {
+      "path": "/lib/images/maths/volumes/actions/billard.webp",
+      "sha256": "46519b97b336feac787e7a42039052cbcef0aee76ce0b9cbe48a85dcceb54500",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Billard",
+      "previous_keywords": "Billard",
+      "current_label": "Femme visant les boules blanche et bleue avec une queue de billard",
+      "current_keywords": "femme visant boules blanche bleue queue billard",
+      "visual_label": "Femme visant les boules blanche et bleue avec une queue de billard",
+      "visual_keywords": [
+        "femme",
+        "visant",
+        "boules",
+        "blanche",
+        "bleue",
+        "queue",
+        "billard"
+      ],
+      "review_note": ""
     }
   ]
 }

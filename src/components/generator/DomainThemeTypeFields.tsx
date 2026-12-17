@@ -25,7 +25,7 @@ import { selectedSchoolAudio } from '@/vie-scolaire/listening'
 import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
-import { isMathProblemHelpType, isWrittenProblem } from '@/math/problem-help'
+import { isMathProblemHelpType, isWrittenProblem, problemImages } from '@/math/problem-help'
 import { problemTextLevelFor } from '@/math/problem-statement'
 import { geometryStoryQuestionLimit, geometryStoryVariants } from '@/math/geometry-story-problems'
 import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemQuestionLimit, isGroupedProblem, isGroupedProblemSource,
@@ -250,6 +250,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const storyVariants = geometryStoryVariants(activeBlock.exerciseType)
   const problemOperation = groupedProblemOperationFilter(activeBlock.exerciseType, activeBlock.problemSelection)
   const problemPresentation = Boolean(storyVariants) || isGroupedProblem(activeBlock.exerciseType)
+  const showProblemImages = problemImages(activeBlock)
   const writtenMathProblem = problemPresentation || activePage.domain === 'algèbre' &&
     Boolean(blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.some(isWrittenProblem))
   const problemTextLevel = problemTextLevelFor(activePage.domain, activeBlock.exerciseType, activeBlock.problemTextLevel)
@@ -1223,10 +1224,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <div className="mode-toggle-block">
                     <b>Présentation</b>
                     <div className="mode-toggle" role="group" aria-label="Présentation du problème">
-                      <button type="button" className={!activeBlock.problemHelp ? 'active' : ''}
-                        aria-pressed={!activeBlock.problemHelp} onClick={() => updatePage({ problemHelp: false })}>Texte</button>
-                      <button type="button" className={activeBlock.problemHelp ? 'active' : ''}
-                        aria-pressed={Boolean(activeBlock.problemHelp)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
+                      <button type="button" className={!showProblemImages ? 'active' : ''}
+                        aria-pressed={!showProblemImages} onClick={() => updatePage({ problemHelp: false })}>Texte</button>
+                      <button type="button" className={showProblemImages ? 'active' : ''}
+                        aria-pressed={Boolean(showProblemImages)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
                     </div>
                   </div>
                 </div>

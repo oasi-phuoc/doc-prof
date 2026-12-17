@@ -7,6 +7,7 @@ import {
 import { geometryProblemSituations } from '@/math/geometry-problem-situations'
 import type { PreviewMode } from '@/math/types'
 import { drawStoryObject } from './geometry-story-object'
+import { paintVolumePlan } from './volume-story-plan'
 import './geometry-story-plan.css'
 
 type Point = readonly [number, number]
@@ -398,14 +399,17 @@ async function loadArtwork({ index, variant }: Pick<GeometryStoryProblem['source
 export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem; mode: PreviewMode }) {
   const { type, index, variant } = story.source
   const area = type === AREA_STORIES
+  const volume = 'volumePlan' in story ? story.volumePlan : undefined
+  const plan = 'plan' in story ? story.plan : undefined
   const figure = useRef<HTMLElement>(null)
   const [stroke, setStroke] = useState('#6938cc')
-  const sources = useMemo(() => ({ index, variant }), [index, variant])
-  const [loaded, setLoaded] = useState<{ sources: typeof sources; artwork?: Artwork }>()
+  const sources = useMemo(() => ({ index, variant, object: volume?.object }), [index, variant, volume?.object])
+  const [loaded, setLoaded] = useState<{ sources: typeof sources; artwork?: Artwork | HTMLImageElement }>()
   const artwork = loaded?.sources === sources ? loaded.artwork : undefined
   useEffect(() => {
     let active = true
-    void loadArtwork(sources).then(
+    const pending = sources.object ? loadPlanImage(sources.object) : loadArtwork(sources)
+    void pending.then(
       artwork => { if (active) setLoaded({ sources, artwork }) },
       () => { if (active) setLoaded({ sources }) },
     )
@@ -418,16 +422,19 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
       setStroke(color || (area ? '#252832' : '#6938cc'))
     }
   })
-  const view = useMemo(() => artwork && paintPlan(story.plan, stroke, !area, mode, artwork),
-    [story.plan, stroke, area, mode, artwork])
-  const illustration = area ? areaStoryIllustration(index) : perimeterStoryIllustration(index) ?? story.illustration
+  const view = useMemo(() => {
+    if (!artwork) return
+    if ('images' in artwork) return plan && paintPlan(plan, stroke, !area, mode, artwork)
+    return volume && paintVolumePlan(volume, artwork, stroke)
+  }, [plan, volume, stroke, area, mode, artwork])
+  const illustration = volume ? story.illustration : area ? areaStoryIllustration(index) : perimeterStoryIllustration(index) ?? story.illustration
   const status = view ? 'ready' : loaded?.sources === sources ? 'failed' : 'pending'
-  return <figure className="geometry-story-plan" data-perimeter-scene={!area || undefined} ref={figure}
+  return <figure className="geometry-story-plan" data-perimeter-scene={!area && !volume || undefined} ref={figure}
     data-diagram-source={status} data-wide-object={view?.wide || undefined}
-    data-story-object={artwork?.face.objectArt} data-story-shape={variant}>
+    data-story-object={artwork && 'face' in artwork ? artwork.face.objectArt : volume?.object} data-story-shape={variant}>
     <WorksheetImage className="geometry-story-scene worksheet-diagram-png" src={illustration} alt="" editable={false} applyOverrides={false} />
     {status === 'failed' && <figcaption>Figure cotée indisponible.</figcaption>}
     {view && <img className="geometry-story-diagram worksheet-diagram-png" src={view.src}
-      alt={[`Figure cotée pour ${story.title.toLocaleLowerCase('fr')}`, ...view.measurements].join('. ')} />}
+      alt={[story.title, ...view.measurements].join('. ')} />}
   </figure>
 }

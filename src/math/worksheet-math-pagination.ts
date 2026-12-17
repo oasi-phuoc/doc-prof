@@ -1,4 +1,4 @@
-import { AREA_STORIES, PERIMETER_STORIES } from './geometry-story-problems'
+import { PERIMETER_STORIES } from './geometry-story-problems'
 import { ROOT_OPERATIONS } from './root-practice'
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
 import { POWER_OPERATIONS } from './power-templates'
@@ -37,7 +37,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.townMap) return a5 ? 365 : 530
   if (item.parkPerimeter) return a5 ? 375 : 550
   if (item.geometryStory?.source.type === PERIMETER_STORIES) return a5 ? 370 : 488
-  if (item.geometryStory?.source.type === AREA_STORIES) {
+  if (item.geometryStory) {
     const textAndWork = item.geometryStory.parts.length > 1 ? (a5 ? 223 : 285) : (a5 ? 164 : 207)
     return textAndWork + (block.problemHelp ? (a5 ? 183 : 265) : 0)
   }
