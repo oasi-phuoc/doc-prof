@@ -634,6 +634,7 @@ type ProblemSettings = Pick<ExerciseBlock, 'geometryWorkshopVariant' | 'problemS
 
 export function TpmLibreEditor({
   instruction,
+  correctionField,
   items,
   givens,
   exerciseType,
@@ -651,6 +652,7 @@ export function TpmLibreEditor({
   onChangeItems,
 }: {
   instruction: string
+  correctionField?: ReactNode
   items: MathItem[]
   givens?: AlgebraGiven[]
   exerciseType: string
@@ -848,6 +850,7 @@ export function TpmLibreEditor({
           onChange={(e) => onChangeInstruction(e.target.value)}
         />
       </label>
+      {correctionField}
       {liveArithmetic && isSharedExpression(exerciseType) && givens?.length ? (
         <fieldset>
           <legend>Valeurs communes des lettres</legend>

@@ -31,7 +31,10 @@ import {
 import { GameContentPanel } from '@/jeux/GameContentPanel'
 import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
 import { TcfExerciseEditor } from '@/tcf/TcfExerciseEditor'
-import { REGLEMENT_IMAGE_CHOICES, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
+import { REGLEMENT_IMAGE_CHOICES, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
+import { isTcfConsignesType } from '@/tcf/catalog'
+import { isTpmFamilyConsignesType } from '@/tpm/informations'
+import { mathCorrectionInstruction } from '@/tpm/correction'
 import { cfrMatchingFor } from '@/tcf/cfr-ce-documents'
 import type { TcfExercise, TcfNiveau } from '@/tcf/types'
 import { isLogistiqueReferenceType, logistiqueModules, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
@@ -285,6 +288,18 @@ export function LibreActivityEditor({
     },
   } : undefined
   const renderedBlock = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
+  const correctionField = ((isTpmLike && !isTpmFamilyConsignesType(activeBlock.exerciseType)) ||
+    (isTcf && !isTcfConsignesType(activeBlock.exerciseType))) && (
+    <label className="libre-field is-line">
+      <span>Consigne de correction</span>
+      <textarea className="libre-line-input is-textarea" rows={3}
+        value={activeBlock.correctionInstruction ?? ''}
+        placeholder={isTpmLike
+          ? mathCorrectionInstruction(activeBlock.exerciseType, activeBlock.pointsPerQuestion ?? assessmentDefaultPoints ?? 1)
+          : 'Facultatif, visible uniquement sur le corrigé.'}
+        onChange={event => updatePage({ correctionInstruction: event.currentTarget.value || undefined })} />
+    </label>
+  )
   const countCollections = activeBlock.exerciseType === COUNT_COLLECTIONS
   const santeMatch = renderedBlock?.items.find(({ santePractice }) =>
     santePractice?.kind === 'match' && santePractice.left.some(({ id }) => id),
@@ -497,6 +512,7 @@ export function LibreActivityEditor({
       ) : null}
       {measuredFigures?.items.length ? (
         <FigureMeasureEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} variant={activeBlock.numeracyVariant} difficulty={activeBlock.difficulty}
+          correctionField={correctionField}
           items={identifyItems(measuredFigures.items, editedActivityId)} instruction={measuredFigures.instruction}
           fields={transientFields} writeField={onTransientField}
           onInstruction={(instruction) => editActivityItems(identifyItems(measuredFigures.items, editedActivityId), instruction)}
@@ -617,6 +633,7 @@ export function LibreActivityEditor({
       ) : questions && (questions.items.length > 0 || logistiqueEditor) ? (
         <GenericLibreEditor
           key={editedActivityId}
+          correctionField={correctionField}
           direct
           maxQuestions={maxQuestions}
           instruction={questionInstruction}
@@ -668,6 +685,7 @@ export function LibreActivityEditor({
       {!townMap && !realMap && !theory && !measuredFigures && !questions && (isNumberLibreDomain || isTpmLike) && !isDroites && !isConstruire ? (
         <TpmLibreEditor
           key={editedActivityId}
+          correctionField={correctionField}
           liveArithmetic={liveArithmetic}
           fixedTest={isTpmLike && mathAssessment !== 'custom'}
           assessmentPoints={mathAssessment === 'custom' ? activeBlock.pointsPerQuestion ?? assessmentDefaultPoints : undefined}
@@ -841,6 +859,9 @@ export function LibreActivityEditor({
       )}
       {reglement?.kind === 'ce_reglement' ? (
         <section className="quad-libre-block" aria-label="Images et phrases du règlement">
+          <TextField label="Consigne" value={activeBlock.libreInstruction ?? ''} placeholder={TCF_REGLEMENT_INSTRUCTION}
+            onChange={value => updatePage({ libreInstruction: value || undefined })} />
+          {correctionField}
           {reglement.signs.map((sign, index) => <div className="tcf-editor-card" key={sign.id}>
             <ImageField label={`Image ${index + 1}`} value={sign.src} durable imageChoices={REGLEMENT_IMAGE_CHOICES}
               onChange={src => updatePage({ tcfReglementImages: { ...activeBlock.tcfReglementImages, [sign.id]: src } })} />
@@ -852,6 +873,7 @@ export function LibreActivityEditor({
       {isTcf && !liveTcfInformation && activeBlock.exerciseType !== TCF_REGLEMENT_TYPE ? (
         <TcfExerciseEditor
           live={liveTcf}
+          correctionField={correctionField}
           scored={evalMode}
           niveau={tcfNiveau}
           typeId={activeBlock.exerciseType}

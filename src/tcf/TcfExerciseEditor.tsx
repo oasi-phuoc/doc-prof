@@ -330,12 +330,6 @@ function SupportEditor({
             bankEntries={audioBank}
             onPickFromBank={pickAudio}
           />
-          <TextField
-            label="Consigne"
-            value={ex.consigne ?? ''}
-            placeholder="Écoutez et cochez les images qui correspondent."
-            onChange={(consigne) => set({ ...ex, consigne })}
-          />
           <b>Images (exactement 5)</b>
           <ul className="tcf-choix-list">
             {ex.images.map((img, i) => (
@@ -1129,6 +1123,7 @@ export function TcfExerciseEditor({
   shownId,
   questionCount,
   domain,
+  correctionField,
   fallbackExercise,
   questionBank,
   fixedSource = false,
@@ -1153,6 +1148,7 @@ export function TcfExerciseEditor({
   /** CE : nombre de questions choisi dans le panneau (si pas encore édité). */
   questionCount?: number
   domain?: string
+  correctionField?: React.ReactNode
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
   questionBank?: TcfExercise
@@ -1342,6 +1338,7 @@ export function TcfExerciseEditor({
   const usesQuestions = (meta?.reponses.length ?? 0) > 0
   const scoresAssociation = assessment === 'custom' && exercise.type_exercice === 'annonce' && isAssociationAnnonce(exercise)
   const isSixCourts = exercise.type_exercice === 'six_courts'
+  const isImageChoice = exercise.type_exercice === 'images_a_reconnaitre'
   const canDrawTracks = live && !hasNativeSource && !placement && !fixedStructure && isGroupedTcfAudio(exercise)
   const audioCount =
     exercise.type_exercice === 'six_courts' || exercise.type_exercice === 'trois_moyens'
@@ -1441,27 +1438,17 @@ export function TcfExerciseEditor({
             <small className="muted">Choisissez un type : un audio est tiré au hasard, avec ses questions.</small>
           ) : null}
           </>) : null}
-          {exercise.type_exercice !== 'images_a_reconnaitre' ? (
-            isSixCourts ? (
-              <div className="tcf-six-courts-consigne">
-                <TextField
-                  label="Consigne (sinon consigne du type)"
-                  value={savedConsigne}
-                  multiline
-                  rows={2}
-                  placeholder={consignePlaceholder}
-                  onChange={(consigne) => set({ ...exercise, consigne: consigne || undefined })}
-                />
-              </div>
-            ) : (
-              <TextField
-                label="Consigne (sinon consigne du type)"
-                value={savedConsigne}
-                placeholder={consignePlaceholder}
-                onChange={(consigne) => set({ ...exercise, consigne: consigne || undefined })}
-              />
-            )
-          ) : null}
+          <div className="tcf-exercise-instructions">
+            <TextField
+              label={correctionField || isImageChoice ? 'Consigne' : 'Consigne (sinon consigne du type)'}
+              value={isImageChoice ? exercise.consigne ?? '' : savedConsigne}
+              multiline={isSixCourts || Boolean(correctionField)}
+              rows={2}
+              placeholder={isImageChoice ? 'Écoutez et cochez les images qui correspondent.' : consignePlaceholder}
+              onChange={(consigne) => set({ ...exercise, consigne: consigne || undefined })}
+            />
+            {correctionField}
+          </div>
 
           {(!usesQuestions || scoresAssociation) && (!live || scored) && !fixedStructure ? (
             <NumberField
