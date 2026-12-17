@@ -20801,6 +20801,120 @@
       "followUps": [
         "Où as-tu trouvé du sucre ?"
       ]
+    },
+    {
+      "id": "gram-po-g3-10",
+      "prompt": "Décrire le contenu d’un sandwich",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/eab21e72e269319708627365df5031a346f8854b5999a6b7f85cbeea075f4210.webp",
+          "sha256": "eab21e72e269319708627365df5031a346f8854b5999a6b7f85cbeea075f4210",
+          "alt": "Elle ouvre le pain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/69ea6327ef47b5385c755733cbd2e6c1f025e09f12a38494e1090da39a7158e6.webp",
+          "sha256": "69ea6327ef47b5385c755733cbd2e6c1f025e09f12a38494e1090da39a7158e6",
+          "alt": "Elle ajoute de la salade.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/5cde37a6a172ca2b6315d777707055fb64c42532f5602a37f4cba12e02c7c377.webp",
+          "sha256": "5cde37a6a172ca2b6315d777707055fb64c42532f5602a37f4cba12e02c7c377",
+          "alt": "Elle ajoute du fromage.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e92c01c356c52c14501817eb445235bdaf6b1708a2b6133dd2a18a25eb8ed8be.webp",
+          "sha256": "e92c01c356c52c14501817eb445235bdaf6b1708a2b6133dd2a18a25eb8ed8be",
+          "alt": "Elle présente le sandwich.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez ce qu’elle met dans le sandwich.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "answers": [
+        "Elle ouvre le pain, y met de la salade, ajoute du fromage puis présente le sandwich.",
+        "— Dans le sandwich, il y a de la salade et du fromage."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 47,
+        "partition": "A1 — production orale illustrée"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Une employée prépare un sandwich.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous préparez un sandwich. Dites ce que vous mettez dans le pain."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous commandez le sandwich. Demandez quels ingrédients il contient."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Dans le sandwich, je mets de la salade et du fromage."
+        }
+      ],
+      "followUps": [
+        "Est-ce qu’il y a aussi des tomates ?"
+      ]
     }
   ]
 }
