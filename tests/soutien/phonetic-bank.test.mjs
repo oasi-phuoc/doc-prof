@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import test from 'node:test'
 
@@ -97,8 +97,9 @@ test('Graphies, mots des mémos, blancs, écoutes et leurres des 40 leçons', ()
   }
 })
 
-test('Chaque entrée du répertoire illustré retrouve ses sons, son image et ses leçons', () => {
+test('Chaque entrée du répertoire illustré retrouve ses sons, son image, son MP3 et ses leçons', () => {
   const { soutienImageFor } = get('soutien/images')
+  const { soutienAudioFor, soutienAudioAbsoluteUrl } = get('soutien/audio')
   const csv = readFileSync(root + '/docs/phonetique/mots-illustrables.csv', 'utf8')
   const expected = new Map()
   const images = new Set()
@@ -118,8 +119,15 @@ test('Chaque entrée du répertoire illustré retrouve ses sons, son image et se
   }
   assert.equal(images.size, expected.size)
   const pools = banks.map(bank => [bank.id, new Set(type1WordPool(bank))])
+  const recordings = new Set()
   for (const [word, lessons] of expected) {
     assert.deepEqual(new Set(pools.filter(([, pool]) => pool.has(word)).map(([id]) => id)), lessons, word)
+    const mp3 = soutienAudioFor(word)
+    assert.match(mp3, /^\/lib\/audio\/vocabulaire\/.+\.mp3$/u, word)
+    assert.equal(decodeURIComponent(new URL(soutienAudioAbsoluteUrl(mp3)).pathname), mp3, word)
+    assert(statSync(root + '/public' + mp3).size > 500, word)
+    assert(!recordings.has(mp3), word)
+    recordings.add(mp3)
   }
 })
 
