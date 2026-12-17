@@ -84,6 +84,90 @@
           "sha256": "26d8ad966d6795f622bdb9a8f5ddeeb1e3c331f4234aa3abd8a5d5217dc83f81"
         }
       ]
+    },
+    {
+      "id": "gram-po-j2-03",
+      "niveau": "A1",
+      "titre": "La tasse de café vient d’être servie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-03-01.webp",
+          "alt": "Elle prépare le café.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5eb41fd193b508e58edcd7da444f125e8b7206a70ad70d6d61053db756a81897"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-03-02.webp",
+          "alt": "Elle pose la tasse au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bc5d5d4fa669d56b324bea0312cb88432e56ac3c39ab75c0751e96645e86bb2e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-03-03.webp",
+          "alt": "Le client prend la tasse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dd3e9e28ca4ff201bf4d84236e1f46212d5386c73ed6bf362e78f1a0647b756e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-03-04.webp",
+          "alt": "Il l’emporte à sa table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f456e5a08fb99df871b115c222e224c84cea5caf8017e380626782f4af7b5f4a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j2-04",
+      "niveau": "A1",
+      "titre": "Un chapeau vient de tomber",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-04-01.webp",
+          "alt": "Elle traverse le parc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "47b6ad1145f6c6d3ec49e86a4f94f8dddf89b23dd81a3f5cae2d866b0ef13f2f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-04-02.webp",
+          "alt": "Le vent soulève son chapeau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a10cdae7f8df19b83873c84430aca1a3670ada6363ca6d5aeb670976b6cb57d6"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-04-03.webp",
+          "alt": "Le chapeau tombe par terre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "037777beef07cdb87a8e2d98dc9acc65d6e33fec89062333e036b3da48826cd9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-04-04.webp",
+          "alt": "Son ami le ramasse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "63abc55a7fa81c3086a9a71d5e8b0f3de75404cdddabbdbeccb32137e9a062f1"
+        }
+      ]
     }
   ]
 }

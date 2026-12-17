@@ -21556,6 +21556,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-j2-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La tasse de café vient d’être servie\nUne employée sert un café au comptoir.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qu’elle vient de faire quand le client prend sa tasse.",
+      "answers": [
+        "Elle prépare le café, pose la tasse, le client la prend et la porte à sa table.",
+        "— Elle vient de servir un café."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie venir de suivi de l’infinitif pour décrire l’action qui vient de se terminer."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j2-curriculum-p",
+        "position": 40,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j2-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5eb41fd193b508e58edcd7da444f125e8b7206a70ad70d6d61053db756a81897.webp",
+          "sha256": "5eb41fd193b508e58edcd7da444f125e8b7206a70ad70d6d61053db756a81897",
+          "alt": "Elle prépare le café.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/bc5d5d4fa669d56b324bea0312cb88432e56ac3c39ab75c0751e96645e86bb2e.webp",
+          "sha256": "bc5d5d4fa669d56b324bea0312cb88432e56ac3c39ab75c0751e96645e86bb2e",
+          "alt": "Elle pose la tasse au comptoir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd3e9e28ca4ff201bf4d84236e1f46212d5386c73ed6bf362e78f1a0647b756e.webp",
+          "sha256": "dd3e9e28ca4ff201bf4d84236e1f46212d5386c73ed6bf362e78f1a0647b756e",
+          "alt": "Le client prend la tasse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/f456e5a08fb99df871b115c222e224c84cea5caf8017e380626782f4af7b5f4a.webp",
+          "sha256": "f456e5a08fb99df871b115c222e224c84cea5caf8017e380626782f4af7b5f4a",
+          "alt": "Il l’emporte à sa table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j2-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un chapeau vient de tomber\nUn coup de vent surprend deux amis au parc.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Racontez ce qui vient d’arriver au chapeau.",
+      "answers": [
+        "Son chapeau s’envole puis tombe. Son ami le ramasse.",
+        "— Son chapeau vient de tomber."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie venir de suivi de l’infinitif pour décrire l’action qui vient de se terminer."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j2-curriculum-p",
+        "position": 41,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j2-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/47b6ad1145f6c6d3ec49e86a4f94f8dddf89b23dd81a3f5cae2d866b0ef13f2f.webp",
+          "sha256": "47b6ad1145f6c6d3ec49e86a4f94f8dddf89b23dd81a3f5cae2d866b0ef13f2f",
+          "alt": "Elle traverse le parc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a10cdae7f8df19b83873c84430aca1a3670ada6363ca6d5aeb670976b6cb57d6.webp",
+          "sha256": "a10cdae7f8df19b83873c84430aca1a3670ada6363ca6d5aeb670976b6cb57d6",
+          "alt": "Le vent soulève son chapeau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/037777beef07cdb87a8e2d98dc9acc65d6e33fec89062333e036b3da48826cd9.webp",
+          "sha256": "037777beef07cdb87a8e2d98dc9acc65d6e33fec89062333e036b3da48826cd9",
+          "alt": "Le chapeau tombe par terre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/63abc55a7fa81c3086a9a71d5e8b0f3de75404cdddabbdbeccb32137e9a062f1.webp",
+          "sha256": "63abc55a7fa81c3086a9a71d5e8b0f3de75404cdddabbdbeccb32137e9a062f1",
+          "alt": "Son ami le ramasse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
