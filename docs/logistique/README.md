@@ -4,6 +4,10 @@ Le [cahier des charges consolidé](cahier-des-charges.md) reprend la v2.10 fourn
 
 Pour continuer l’implémentation, ouvrir le [point de reprise du chantier](avancement-cahier-des-charges-20261126.md#reprise-du-chantier). Il indique le prochain module à illustrer, les énoncés encore à relire et les commandes qui recalculent les compteurs depuis la banque active.
 
+## Préparation de la refonte pédagogique
+
+Le [plan de refonte](preparation/refonte-pedagogique/README.md) décrit les repères FALC, les fiches recto verso et la relecture des questions. Il recense les 80 modules historiques et les 11 modules de distribution supplémentaires. Les activités proposées restent en préparation.
+
 ## Références
 
 - Doc-Prof au départ de la reprise : `0a23f9287`.

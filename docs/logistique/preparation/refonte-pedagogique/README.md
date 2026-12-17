@@ -1,0 +1,71 @@
+# Refonte pédagogique de Logistique AFP et CFC
+
+Ce dossier prépare la refonte. La [banque active](../../../../src/logistique/approved-banks.ts) reste intacte. Le point de départ est la publication `logistique-plans-3d-modules-v150`. Les [activités proposées](activites.json) sont des brouillons à relire avec les personnes du métier et à essayer en classe.
+
+## Supports à télécharger
+
+- [Atelier interactif hors ligne](atelier-logistique.html) — téléchargez le fichier HTML et ouvrez-le dans un navigateur. Choisissez le module et le diplôme pour afficher le cours, puis passez aux activités.
+- [Fiches pilotes recto verso](fiches-logistique-recto-verso.pdf) — imprimez les pages 1 à 10 pour les apprentis. Les pages 11 et 12 contiennent les corrigés.
+- [Guide de refonte](guide-refonte-logistique.pdf) — diagnostic, code couleur, exemples de reformulation et séance de 45 minutes.
+- [Plan de travail modifiable](plan-logistique.xlsx) — inventaire des modules, suivi des questions, cas et entretiens de qualification.
+
+## Périmètre
+
+Le catalogue actuel contient 91 modules CFC, dont 63 également disponibles en AFP. Les 11 modules 617 à 627 de l’option Distribution proposent actuellement la théorie et un cas en 3D chacun. Les options intégrées à 15 autres cours doivent être vérifiées séparément. Les questions communes aux deux diplômes ne sont comptées qu’une fois.
+
+| Contenu examiné | Volume | Relecture proposée |
+|---|---:|---|
+| Vérifications | 5 950 | Varier la tâche et nommer la pièce ou le document à observer |
+| Mathématiques | 2 699 | Faire choisir les données, calculer, donner l’unité et interpréter |
+| Situations | 1 925 | Donner une contrainte réelle et demander une décision vérifiable |
+| Questions internes à un support | 841 | Contrôler les enchaînements dans 163 dossiers déjà comptés ci-dessus |
+| Histoires d’évaluation | 7 | Recalculer les trois étapes après toute variation des données |
+| Procédure de qualification CFC Stockage | 13 tâches et 557 questions d’entretien, méthode commune comprise une fois | Séparer action, raison, contrôle et amélioration sans répéter le même critère |
+
+## Concevoir chaque chapitre
+
+1. Repartir du cours complet applicable au diplôme. Conserver le texte original, ses tableaux et les conditions techniques. Documenter toute rectification et son approbation.
+2. Écrire une compétence observable. Pour le 406, choisir le bon lot avec la règle du site et citer la date décisive.
+3. Repérer la première difficulté de lecture. Comparer le schéma proposé dans le fichier d’activités aux figures déjà présentes dans la section et les sections voisines. Réutiliser, annoter ou remplacer avant d’ajouter. Prévoir une légende et un texte alternatif descriptif.
+4. Construire le résumé autonome à partir des idées essentielles, avec définitions, gestes, exceptions et un exemple. Pour les 37 résumés qui dépassent le cours principal en nombre de mots hors visuels, repérer ce qui aide vraiment la compréhension. La longueur seule ne justifie aucune suppression.
+5. Décliner une ou plusieurs fiches recto verso par chapitre. Le recto aide à comprendre avec un exemple guidé. Au verso, une règle courte, la confusion à éviter et une situation nouvelle. Conserver la correction à part.
+6. Tester avec les lecteurs. Faire lire la consigne à voix haute, demander une reformulation et observer le choix fait sans aide. Vérifier le transfert quelques jours après avec une autre situation. Un test automatique ne valide pas le FALC.
+
+### Couleurs et repères
+
+| Repère | Couleur | Sens | Exemple du module 308 |
+|---|---|---|---|
+| i · Je comprends | Bleu #125388 | Notion et terme | La tare est la masse du bac vide. |
+| Flèche · Je fais | Vert #046455 | Geste ou calcul | Retirer la tare de la masse brute. |
+| ! · Je vérifie | Orange #8F4707 | Condition, limite ou valeur à vérifier | La balance a-t-elle déjà été tarée avec le bac ? |
+| Lignes · Je transmets | Violet #613994 | Trace écrite ou explication orale | Lot M4, masse nette 12 kg. |
+
+Un fond clair accompagne le titre, le symbole et le texte. Les nombres sont rattachés à leur usage. Le libellé reste indispensable en noir et blanc. Pour comparer deux notions, rapprocher les exemples et nommer chaque colonne. Ne pas révéler la bonne réponse par la couleur, l’ordre, la légende ou la taille des cases.
+
+### Énoncés et doublons
+
+La banque contient 10 574 entrées d’exercice. Parmi elles, 3 385 n’ont pas de champ `theorySection`. Sept renvois ne correspondent pas exactement à un titre normalisé, notamment les regroupements de plusieurs sections. Rechercher dans le cours applicable la règle, le tableau, la figure ou le prérequis sur lequel s’appuie chaque réponse. Un rapprochement lexical donne une piste à vérifier.
+
+Cinq fins de consigne de vérification apparaissent 448 fois chacune. Pour chaque groupe, relever la notion, le geste attendu, la pièce à lire et la preuve demandée. Des formulations identiques sur deux photos ne justifient pas automatiquement une suppression. Deux questions qui ne changent que de valeurs peuvent partager un gabarit. Conserver les versions historiques des fiches.
+
+| Énoncé actuel | Nouvelle tâche | Critère |
+|---|---|---|
+| Que prouve une photographie ? | Le coin du carton est enfoncé. Que pouvez-vous affirmer sur le contenu encore fermé ? | Séparer observation et hypothèse. |
+| Comment choisir entre FIFO et FEFO ? | Le site applique FEFO. Le lot C expire le 12 juin, le D le 20 juin. Quel lot prélever le 8 juin si les deux sont disponibles ? | Lot C et échéance citée. |
+| Quel résultat obtient-on en retranchant la tare de la masse brute ? | Avec le bac vide, votre collègue a déjà taré la balance. Faut-il déduire à nouveau sa masse des 18 kg affichés ? | Non. Justifier en expliquant ce que mesure la balance. |
+
+Pour les cas mixtes, présenter le dossier une fois, puis faire relever, calculer, décider et communiquer. Noter séparément les compétences distinctes. Si une erreur se propage, valoriser le raisonnement correct dans la suite du calcul. Pour les graphiques, conserver une version papier ou un tableau équivalent tant que la publication en ligne ne les prend pas en charge. En PQ, distinguer le guide de correction et les documents destinés à l’apprenti.
+
+## Préparer les activités
+
+- Chaque entrée de `modules` renvoie au code, au diplôme et à la révision du cours. Le passage indiqué est un point de placement du visuel. Il ne certifie pas à lui seul la couverture des questions.
+- Le texte à trous contient deux blancs. La liste de mots peut être mélangée puis retirée. Les deux présentations reposent sur le même contenu. Pour un exercice sans liste, étudier les synonymes recevables.
+- Les 91 mini-cas prévoient chacun une réponse possible. Demander au binôme de montrer l’indice qui permet de la justifier. Ne pas exiger une reproduction mot pour mot.
+- Les 10 grilles ont chacune six termes. Les coordonnées de départ comptent à partir de zéro. Dans `entries`, `r` est la ligne, `c` la colonne et `d` vaut 0 pour le sens horizontal et 1 pour le sens vertical. La grille utilise les capitales sans accents. La correction restitue l’orthographe.
+- Les 91 textes passent le contrôle de structure de `validLogistiqueGaps` avec et sans liste. Les croisements, longueurs, suites de lettres et limites des dix grilles ont été contrôlés. Aucun fichier de banque n’est remplacé par ce dossier.
+
+## Déploiement proposé
+
+Commencer par 307, 308, 406 et 801. En AFP, proposer d’abord un document annoté et un exemple à compléter. En CFC, combiner deux documents, une contrainte et un choix à justifier. Tester ensuite la chaîne réception, stockage, préparation et distribution. Reprendre les autres familles et les options, puis les histoires, la publication en ligne et la préparation PQ.
+
+Pour chaque lot, conserver le relevé des essais, le texte de référence, les difficultés observées et les corrections. Vérifier en A4 et en A5, avec et sans couleurs, avec corrections masquées puis affichées. Avant l’intégration, contrôler les variantes de tirage, la conservation des identifiants et la restauration des anciennes fiches.
