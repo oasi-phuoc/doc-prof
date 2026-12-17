@@ -1,4 +1,8 @@
+import { logistiquePqStandaloneDocuments } from '@/logistique-pq/catalog'
+import { ActivitySections, LayoutFieldsProvider, type ActivitySection } from './ActivitySections'
 import { ActivityLayoutSettings } from './ActivityLayoutSettings'
+import { previewField, type PreviewEdit } from './preview-edit'
+import './activity-panel.css'
 import { MathValuesSettings, type ApplyMathValues, type WorksheetSettingsScope } from './FreeNumberControls'
 import { worksheetValueKind } from '@/math/worksheet-values'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
@@ -20,11 +24,7 @@ import { CalliSettingsPanel } from '@/components/generator/CalliSettingsPanel'
 import { SoutienVocabFields } from '@/components/generator/SoutienVocabFields'
 import { QuestionsColumnsFields } from '@/components/generator/QuestionsColumnsFields'
 import { CoordLibreSettings } from '@/components/generator/CoordLibreSettings'
-import { DraftGridControls } from '@/components/generator/DraftGridControls'
 import { blockItemsForConfig, worksheetSheetsAtConfig } from '@/components/generator/sheet-items'
-import { EtreTheorySettings } from './EtreTheorySettings'
-import { StudyTheoryTableSettings, studyTheoryTables } from './StudyTheoryTableSettings'
-import { ETRE_THEORY_TYPE } from '@/grammaire/theory/etre-layout'
 import { RefreshIcon } from './WorksheetSheet'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
@@ -63,7 +63,6 @@ export type SettingsPanelProps = {
   onWorksheetSettingsTarget: (target: HTMLDivElement | null) => void
   compactColumns: boolean
   applyActivityLayout: (patch: Partial<ExerciseBlock>, scope: WorksheetSettingsScope) => void
-  moveActivity?: (delta: -1 | 1) => void
   liveCoordQuestions?: boolean
   editCoordinates: boolean
   worksheets: WorksheetPage[]
@@ -188,9 +187,12 @@ export type SettingsPanelProps = {
 }
 
 export function SettingsPanel({
-  settings, header, pdfFeedbackRef, optionsMenu, optionsSeparator, onOptionsMenu, questionScope, sheetLayout, sheetChrome, activityActions, presentation, mobileStructureTarget, children,
+  settings, section, onSection, previewEdit, header, pdfFeedbackRef, optionsMenu, optionsSeparator, onOptionsMenu, questionScope, sheetLayout, sheetChrome, activityActions, presentation, movement, mobileStructureTarget, children,
 }: {
   settings: SettingsPanelProps
+  section: ActivitySection
+  onSection: (section: ActivitySection) => void
+  previewEdit?: PreviewEdit
   header?: ReactNode
   pdfFeedbackRef?: (target: HTMLDivElement | null) => void
   mobileStructureTarget?: HTMLDivElement | null
@@ -202,8 +204,11 @@ export function SettingsPanel({
   sheetChrome: ReactNode
   activityActions?: ReactNode
   presentation?: ReactNode
+  movement?: ReactNode
   children?: ReactNode
 }) {
+  const body = useRef<HTMLDivElement>(null)
+  const [fieldsTarget, setFieldsTarget] = useState<HTMLDivElement | null>(null)
   const [target, setTarget] = useState<HTMLDivElement | null>(null)
   const [selection, setSelection] = useState<{ scope: string; keys: Set<string> }>()
   const selected = optionsMenu === 'questions' && selection?.scope === questionScope ? selection.keys : new Set<string>()
@@ -245,6 +250,37 @@ export function SettingsPanel({
     onOptionsMenu('questions')
   }
 
+  const handledEdit = useRef<PreviewEdit>(undefined)
+  useLayoutEffect(() => {
+    if (section !== 'layout') body.current?.scrollTo({ top: 0 })
+  }, [section, settings.pageIndex, settings.safeBlockIndex])
+
+  useLayoutEffect(() => {
+    if (!previewEdit || handledEdit.current === previewEdit || !body.current) return
+    handledEdit.current = previewEdit
+    const panel = body.current.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')
+    if (!panel) return
+    const field = previewField(panel, previewEdit)
+    if (field?.dataset.questionKey) {
+      // Attendre que le groupe de l’ancien exercice ait libéré sa sélection.
+      const key = field.dataset.questionKey
+      queueMicrotask(() => {
+        if (handledEdit.current === previewEdit && field.isConnected && !panel.hidden) openQuestion(key)
+      })
+    }
+    if (field) {
+      field.focus({ preventScroll: true })
+      field.scrollIntoView({ block: 'nearest' })
+    } else {
+      body.current.scrollTop = 0
+      panel.focus({ preventScroll: true })
+    }
+  })
+
+  const panelProps = (id: ActivitySection) => ({
+    role: 'tabpanel', id: `activity-${id}`, 'aria-labelledby': `tab-${id}`, hidden: section !== id, tabIndex: 0,
+  })
+
   return (
     <>
       <aside
@@ -255,50 +291,98 @@ export function SettingsPanel({
       >
         {header}
         {pdfFeedbackRef && <div className="worksheet-pdf-feedback" ref={pdfFeedbackRef} />}
-        <div className="side-tool-panel-body">
-          <div className="activity-settings">
-            <ActivitySettings {...settings} activityActions={activityActions} presentation={presentation} mobileStructureTarget={mobileStructureTarget} />
+        <ActivitySections current={section} onSelect={id => {
+          if (menu) onOptionsMenu(null)
+          onSection(id)
+          body.current?.scrollTo({ top: 0 })
+        }} />
+        <div className="side-tool-panel-body" ref={body}>
+          <div className="activity-navigation">
+            <PageStructureTabs
+              worksheets={settings.worksheets}
+              pages={settings.pages}
+              safeSheetIndex={settings.safeSheetIndex}
+              setSheetIndex={settings.setSheetIndex}
+              setBlockIndex={settings.setBlockIndex}
+              pageIndex={settings.pageIndex}
+              pageExerciseBlocks={settings.pageExerciseBlocks}
+              safeBlockIndex={settings.safeBlockIndex}
+              activeSheet={settings.activeSheet}
+              firstExerciseNo={settings.firstExerciseNo}
+              isTpmLike={settings.isTpmLike}
+              fixedAssessmentStructure={Boolean(settings.frenchAssessment)}
+              libreMode={settings.libreMode}
+              addPage={settings.addPage}
+              addExerciseOnPage={settings.addExerciseOnPage}
+              removePage={settings.removePage}
+              removeExercise={settings.removeExerciseOnPage}
+              mobileStructureTarget={mobileStructureTarget}
+            />
           </div>
-          {valueKind && <MathValuesSettings
-            key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
-            block={activeBlock} onApply={settings.applyMathValues}
-            onGridColumnsChange={additionColumnDigits => updatePage({ additionColumnDigits })} />}
-          <section className="activity-sheet-content" aria-label="Contenu de la fiche">
-            <b>Contenu de la fiche</b>
-            <ActivityContentSettings settings={settings} />
-            <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
-              {children}
-            </ActivityQuestionsContext.Provider>
-          </section>
-          {mathAudioBlock ? <details className="activity-recordings">
-            <summary>Audio de l’exercice complet</summary>
-            <MathExerciseAudio block={mathAudioBlock} fullOnly />
-          </details> : <ActivityRecordings sources={activityRecordings} label="Audios de l’activité" />}
-          <button type="button" className="button small secondary activity-layout-shortcut"
-            aria-expanded={menu === 'layout'} aria-controls="activity-options-panel"
-            onClick={() => onOptionsMenu(menu === 'layout' ? null : 'layout')}>
-            Mise en page et espacements
-          </button>
+          <LayoutFieldsProvider target={fieldsTarget}>
+            <div {...panelProps('exercise')} className="activity-pane">
+              <div className="activity-settings">
+                <ActivitySettings {...settings} actions={activityActions} />
+              </div>
+              {valueKind && <MathValuesSettings
+                key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
+                block={activeBlock} onApply={settings.applyMathValues}
+                onGridColumnsChange={additionColumnDigits => updatePage({ additionColumnDigits })} />}
+              <p className="activity-tip">Dans l’aperçu, cliquez sur un titre, une consigne ou une question pour accéder à son contenu.</p>
+              {settings.recovery}
+            </div>
+            <div {...panelProps('content')} className="activity-pane">
+              <section className="activity-sheet-content" aria-label="Contenu de la fiche">
+                <ActivityContentSettings settings={settings} />
+                <ContentTools {...settings} presentation={presentation} />
+                <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
+                  {children}
+                </ActivityQuestionsContext.Provider>
+              </section>
+              {mathAudioBlock ? <details className="activity-recordings">
+                <summary>Audio de l’exercice complet</summary>
+                <MathExerciseAudio block={mathAudioBlock} fullOnly />
+              </details> : <ActivityRecordings sources={activityRecordings} label="Audios de l’activité" />}
+            </div>
+            <div {...panelProps('layout')} className="activity-pane">
+              <ActivityLayoutSettings settings={settings} movement={movement}
+                visible={section === 'layout'} fieldsTarget={setFieldsTarget}
+                showInstructionColors={math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType)} />
+              <section className="activity-sheet-shortcuts">
+                <h4>Toute la fiche</h4>
+                <div className="activity-move-controls">
+                  {activityOptionsIcons.map(({ menu: key }) => <button type="button" className="button small secondary"
+                    key={key} aria-expanded={menu === key} aria-controls="activity-options-panel"
+                    onClick={() => onOptionsMenu(menu === key ? null : key)}>
+                    {key === 'layout' ? 'Format, marges, police et couleurs' : 'Modifier l’en-tête et le pied de page'}
+                  </button>)}
+                </div>
+              </section>
+            </div>
+          </LayoutFieldsProvider>
         </div>
       </aside>
       {menu && optionsSeparator}
       <ActivityOptionsPanel settings={settings} menu={menu} onClose={() => onOptionsMenu(null)}
-        sheetLayout={sheetLayout} sheetChrome={sheetChrome}
-        activityLayout={menu === 'layout' && <ActivityLayoutSettings key={questionScope} settings={settings}
-          showInstructionColors={math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType)} />}
-        questionTarget={setTarget} focusQuestions={Boolean(mobileStructureTarget)} />
+        sheetLayout={sheetLayout} sheetChrome={sheetChrome} questionTarget={setTarget} focusQuestions={Boolean(mobileStructureTarget)} />
     </>
   )
 }
 
 function ActivityContentSettings({ settings: p }: { settings: SettingsPanelProps }) {
   const blockIndex = p.safeBlockIndex
-  const items = blockItemsForConfig(p.worksheets, p.pageIndex, blockIndex)?.items ?? []
   const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
+  const workTask = logistiquePqStandaloneDocuments.has(p.activeBlock.exerciseType)
   let title: string | undefined
+  let workInstruction: string | undefined
   if (p.libreMode && !standard && !p.isJeuxDomain && !p.isTpmInfoPage) {
     for (const { sheet } of worksheetSheetsAtConfig(p.worksheets, p.pageIndex)) {
       const block = sheet.blocks.find((entry, index) => (entry.sourceBlockIndex ?? index) === blockIndex)
+      if (workTask && block?.document) {
+        title = block.title
+        workInstruction = block.instruction
+        break
+      }
       if (block?.title && !block.realMapPart && block.items.length &&
           !block.items.every(item => item.countingCase?.id === 'moutons') &&
           !block.items.some(({ layout, acm, logistiqueGlossaryEntry }) => layout === 'theory' || acm || logistiqueGlossaryEntry)) {
@@ -307,8 +391,6 @@ function ActivityContentSettings({ settings: p }: { settings: SettingsPanelProps
       }
     }
   }
-  const showEtreTheorySettings = p.activeBlock.exerciseType === ETRE_THEORY_TYPE && items.some(item => item.grammarStudy?.spacing)
-  const studyTables = showEtreTheorySettings ? [] : studyTheoryTables(items, ['algèbre', 'géométrie', 'santé'].includes(p.activeAsPage.domain))
   return <>
     {title && <div className="activity-title-setting">
       <label className="libre-field">
@@ -316,56 +398,62 @@ function ActivityContentSettings({ settings: p }: { settings: SettingsPanelProps
         <input className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? title}
           onChange={(event) => p.updatePage({ sheetTitle: event.currentTarget.value })} />
       </label>
-      {p.activeBlock.sheetTitle !== undefined && <button type="button" className="button small secondary"
-        onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>}
+      <button type="button" disabled={p.activeBlock.sheetTitle === undefined} className="button small secondary"
+        onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>
     </div>}
-    {showEtreTheorySettings && <EtreTheorySettings layout={p.activeBlock.etreTheoryLayout}
-      onChange={etreTheoryLayout => p.updatePage({ etreTheoryLayout })} />}
-    {studyTables.length > 0 && <StudyTheoryTableSettings tables={studyTables} widths={p.activeBlock.studyTableWidths}
-      onChange={studyTableWidths => p.updatePage({ studyTableWidths })} />}
-    <details className="worksheet-settings libre-theory-block">
-      <summary>Réglages du contenu</summary>
-      <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
-    </details>
+    {workInstruction != null && <label className="libre-field is-line">
+      <span>Consigne</span>
+      <textarea className="libre-line-input is-textarea" rows={3}
+        value={p.activeBlock.libreInstruction ?? workInstruction}
+        onChange={event => p.updatePage({ libreInstruction: event.currentTarget.value })} />
+      {p.activeBlock.libreInstruction !== undefined && <button type="button" className="button small secondary"
+        onClick={() => p.updatePage({ libreInstruction: undefined })}>Rétablir la consigne d’origine</button>}
+    </label>}
   </>
 }
 
-function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode; presentation?: ReactNode; mobileStructureTarget?: HTMLDivElement | null }) {
-  const libre = p.libreMode
+function ContentTools(p: SettingsPanelProps & { presentation?: ReactNode }) {
+  return <div className="activity-content-tools">
+    <SoutienVocabFields
+      isVocabPool={p.isVocabPool}
+      isVocabLearn={p.isVocabLearn}
+      isVocabProd={p.isVocabProd}
+      activeBlock={p.activeBlock}
+      updatePage={p.updatePage}
+      vocabSubgroups={p.vocabSubgroups}
+      activeVocabSubgroup={p.activeVocabSubgroup}
+      vocabLearnWords={p.vocabLearnWords}
+      vocabSelectedIds={p.vocabSelectedIds}
+      vocabCustomWords={p.vocabCustomWords}
+    />
+    <CoordLibreSettings
+      liveCoordQuestions={p.liveCoordQuestions}
+      activeBlock={p.activeBlock}
+      activeAsPage={p.activeAsPage}
+      updatePage={p.updatePage}
+      isFormes={p.editCoordinates && p.isFormes}
+      isCadrans={p.editCoordinates && p.isCadrans}
+      isComposer={p.isComposer}
+      isDroites={Boolean(p.liveCoordQuestions) && p.isDroites}
+      isConstruire={Boolean(p.liveCoordQuestions) && p.isConstruire}
+      axesGrid={p.axesGrid}
+      updateAxesGrid={p.updateAxesGrid}
+      coordTool={p.coordTool}
+      setCoordTool={p.setCoordTool}
+      placeCoordMark={p.placeCoordMark}
+      placeOrigin={p.placeOrigin}
+      removeCoordMark={p.removeCoordMark}
+      activeSheet={p.activeSheet}
+      safeBlockIndex={p.safeBlockIndex}
+    />
+    {p.libreMode && p.presentation}
+  </div>
+}
+
+function ActivitySettings(p: SettingsPanelProps & { actions?: ReactNode }) {
   return (
     <>
-      {p.recovery}
-      {(p.mathAssessment || p.frenchAssessment) && <p className="muted" role="status">
-        {(p.mathAssessment ?? p.frenchAssessment) === 'custom' ? `Évaluation personnalisée · ${p.sheetTotalPoints.toLocaleString('fr-CH')} pts` : 'Évaluation standard'}
-      </p>}
-      {p.onCopyAssessment && <button type="button" className="button small secondary" onClick={p.onCopyAssessment}>
-        Créer une copie personnalisée
-      </button>}
-      {p.onChooseAssessmentActivity && <small className="muted">
-        Choisir un autre support ouvre une copie personnalisée.
-      </small>}
-      <PageStructureTabs
-        worksheets={p.worksheets}
-        pages={p.pages}
-        safeSheetIndex={p.safeSheetIndex}
-        setSheetIndex={p.setSheetIndex}
-        setBlockIndex={p.setBlockIndex}
-        pageIndex={p.pageIndex}
-        pageExerciseBlocks={p.pageExerciseBlocks}
-        safeBlockIndex={p.safeBlockIndex}
-        activeSheet={p.activeSheet}
-        firstExerciseNo={p.firstExerciseNo}
-        isTpmLike={p.isTpmLike}
-        fixedAssessmentStructure={Boolean(p.frenchAssessment)}
-        libreMode={libre}
-        addPage={p.addPage}
-        addExerciseOnPage={p.addExerciseOnPage}
-        removePage={p.removePage}
-        removeExercise={p.removeExerciseOnPage}
-        mobileStructureTarget={p.mobileStructureTarget}
-      />
       <div className="field-group">
-        {p.activityActions}
         <DomainThemeTypeFields
           isJeuxDomain={p.isJeuxDomain}
           isCalliDomain={p.isCalliDomain}
@@ -412,10 +500,19 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
           isQuadType={p.isQuadType}
           quadPool={p.quadPool}
         >
-          <QuestionsColumnsFields
+          {(p.mathAssessment || p.frenchAssessment) && <p className="muted" role="status">
+            {(p.mathAssessment ?? p.frenchAssessment) === 'custom' ? `Évaluation personnalisée · ${p.sheetTotalPoints.toLocaleString('fr-CH')} pts` : 'Évaluation standard'}
+          </p>}
+          {p.onCopyAssessment && <button type="button" className="button small secondary" onClick={p.onCopyAssessment}>
+            Créer une copie personnalisée
+          </button>}
+          {p.onChooseAssessmentActivity && <small className="muted">
+            Choisir un autre support ouvre une copie personnalisée.
+          </small>}
+          {p.actions}
+          <QuestionsColumnsFields compactColumns={p.compactColumns}
             libreMode={p.libreMode}
             activeBlock={p.activeBlock}
-            compactColumns={p.compactColumns}
             updatePage={p.updatePage}
             isTransform={p.isTransform}
             isReperage={p.isReperage}
@@ -475,64 +572,20 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
           vocabSubgroups={p.vocabSubgroups}
           activeVocabSubgroup={p.activeVocabSubgroup}
         />
-        <SoutienVocabFields
-          isVocabPool={p.isVocabPool}
-          isVocabLearn={p.isVocabLearn}
-          isVocabProd={p.isVocabProd}
-          activeBlock={p.activeBlock}
-          updatePage={p.updatePage}
-          vocabSubgroups={p.vocabSubgroups}
-          activeVocabSubgroup={p.activeVocabSubgroup}
-          vocabLearnWords={p.vocabLearnWords}
-          vocabSelectedIds={p.vocabSelectedIds}
-          vocabCustomWords={p.vocabCustomWords}
-        />
         <PhraseSettings key={`${p.activeAsPage.domain}:${p.pageIndex}:${p.safeBlockIndex}:${p.activeBlock.exerciseType}`}
           domain={p.activeAsPage.domain} activeBlock={p.activeBlock} onApply={p.applyPhraseSettings} />
-        <CoordLibreSettings
-          liveCoordQuestions={p.liveCoordQuestions}
-          activeBlock={p.activeBlock}
-          activeAsPage={p.activeAsPage}
-          updatePage={p.updatePage}
-          isFormes={p.editCoordinates && p.isFormes}
-          isCadrans={p.editCoordinates && p.isCadrans}
-          isComposer={p.isComposer}
-          isDroites={Boolean(p.liveCoordQuestions) && p.isDroites}
-          isConstruire={Boolean(p.liveCoordQuestions) && p.isConstruire}
-          axesGrid={p.axesGrid}
-          updateAxesGrid={p.updateAxesGrid}
-          coordTool={p.coordTool}
-          setCoordTool={p.setCoordTool}
-          placeCoordMark={p.placeCoordMark}
-          placeOrigin={p.placeOrigin}
-          removeCoordMark={p.removeCoordMark}
-          activeSheet={p.activeSheet}
-          safeBlockIndex={p.safeBlockIndex}
-        />
-        <DraftGridControls
-          isTpmLike={p.isTpmLike}
-          pages={p.pages}
-          activeBlock={p.activeBlock}
-          setAllTpmDraftGrids={p.setAllTpmDraftGrids}
-          setAllDraftGrids={p.setAllDraftGrids}
-        />
       </div>
-      {libre && (
-        <div className="libre-sheet-settings">
-          {p.presentation}
-        </div>
-      )}
+
     </>
   )
 }
 
-function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, activityLayout, sheetChrome, questionTarget, focusQuestions }: {
+function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetChrome, questionTarget, focusQuestions }: {
   settings: SettingsPanelProps
   menu: ActivityOptionsMenu | null
   onClose: () => void
   sheetLayout: ReactNode
   sheetChrome: ReactNode
-  activityLayout: ReactNode
   questionTarget: (target: HTMLDivElement | null) => void
   focusQuestions: boolean
 }) {
@@ -568,7 +621,6 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, activit
       </div>
       <div className="side-tool-panel-body" ref={body}>
         <div hidden={menu !== 'layout'} className="activity-layout-settings">
-          {activityLayout}
           <details className="phrase-settings worksheet-page-layout" open>
             <summary>Présentation de la fiche</summary>
             <div className="libre-page-controls">{sheetLayout}</div>

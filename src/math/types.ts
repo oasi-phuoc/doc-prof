@@ -1520,6 +1520,7 @@ export type ExerciseBlock = {
   questionGapPx?: number
   /** Espace vertical ajouté entre les rangées de questions, en pixels CSS. */
   questionPaddingPx?: number
+  activityLayout?: import('./activity-spacing').ActivityLayout
   perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
   columnPaddingPx?: number
@@ -1597,6 +1598,7 @@ export type WorksheetBlock = {
   columns: number
   questionGapPx?: number
   questionPaddingPx?: number
+  activityLayout?: import('./activity-spacing').ActivityLayout
   perimeterOutlineColor?: PerimeterOutlineColor
   columnGapPx?: number
   columnPaddingPx?: number

@@ -225,7 +225,7 @@ export function FractionChoiceTracks({ tracks, show }: { tracks: PracticeTrack[]
       <span className="fraction-track-entry" key={label}><b>{label}</b><span>=</span><FractionView value={at + '/' + denominator} /></span>)}
     </div>
     <div className="fraction-choice-axes">
-      {tracks.map((track, index) => <div className="fraction-choice-axis" data-fraction-color={index} key={index}>
+      {tracks.map((track, index) => <div className="fraction-choice-axis" data-edit-question={index} data-fraction-color={index} key={index}>
         <b className="fraction-letter">{index + 1}</b><PracticeNumberTrack track={track} show={show} compact />
       </div>)}
     </div>

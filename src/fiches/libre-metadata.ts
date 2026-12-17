@@ -1,5 +1,5 @@
 import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, ANSWER_LINE_WIDTH_PX_MAX, ANSWER_LINE_WIDTH_PX_MIN,
-  COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, QUESTION_PADDING_PX_MAX, validActivityGap } from '../math/activity-spacing.ts'
+  COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, QUESTION_PADDING_PX_MAX, validActivityLayout, validActivityGap } from '../math/activity-spacing.ts'
 import { isGroupedProblem } from '../math/grouped-problem-families.ts'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '../logistique/domains.ts'
 
@@ -117,6 +117,7 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
         !validId(id) || !record(value) || value.id !== id || !record(value.support) ||
         !Array.isArray(value.questions) || !validTcfMetadata(value)))) return false
     if (block.questionGapPx !== undefined && !validActivityGap(block.questionGapPx, QUESTION_GAP_PX_MAX)) return false
+    if (block.activityLayout !== undefined && !validActivityLayout(block.activityLayout)) return false
     if (block.questionPaddingPx !== undefined && !validActivityGap(block.questionPaddingPx, QUESTION_PADDING_PX_MAX)) return false
     if (block.columnGapPx !== undefined && !validActivityGap(block.columnGapPx, COLUMN_GAP_PX_MAX)) return false
     if (block.sheetTitle !== undefined && typeof block.sheetTitle !== 'string') return false

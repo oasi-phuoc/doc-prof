@@ -224,7 +224,8 @@ function FormatSection({
   onChange: (format: SheetFormat) => void
   portraitOnly?: boolean
 }) {
-  const formats: SheetFormat[] = portraitOnly ? ['a4-portrait'] : ['a4-portrait', 'a5-double-landscape']
+  if (portraitOnly) return <p className="settings-section-title">Format de page · A4 portrait</p>
+  const formats: SheetFormat[] = ['a4-portrait', 'a5-double-landscape']
   return (
     <div className="settings-section" role="radiogroup" aria-label="Format de page">
       <p className="settings-section-title">Format de page</p>

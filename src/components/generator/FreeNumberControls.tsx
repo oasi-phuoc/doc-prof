@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { LayoutFields } from './ActivitySections'
 import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
 import { ColumnsToggle } from './QuestionsColumnsFields'
@@ -160,8 +161,8 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
             value={fields.numberResultMax ?? ''}
             onChange={event => change({ numberResultMax: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
         </label>}
-        {hasAdjustableColumnGrid(block.exerciseType) && <ColumnsToggle label="Colonnes de la grille"
-          value={columnGridColumns(block.additionColumnDigits, block.exerciseType)} choices={columnGridChoices} onChange={onGridColumnsChange} />}
+        <LayoutFields>{hasAdjustableColumnGrid(block.exerciseType) && <ColumnsToggle label="Colonnes de la grille"
+          value={columnGridColumns(block.additionColumnDigits, block.exerciseType)} choices={columnGridChoices} onChange={onGridColumnsChange} />}</LayoutFields>
         <div className="worksheet-value-toolbar">
           {allowsDecimals && <div className="mode-toggle-block">
             <b>Décimales</b>

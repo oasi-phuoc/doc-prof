@@ -48,16 +48,35 @@ const fixedWorksheetGrids = new Set([
   'figures-constellations', 'figures-six-sur-quadrillage', 'tcm-cfr-ex09', 'tcm-cfr-ex10', 'tcm-cfr-ex20',
 ])
 
-// Les grilles fixes, tableaux et dispositions propres à une question ignorent le nombre de colonnes de la fiche.
+export function isFullWidthSupport(item: MathItem) {
+  return item.layout === 'tcf' && Boolean(item.tcf && item.tcf.kind !== 'qcm' && item.tcf.kind !== 'lignes')
+}
+
+// Seules les questions consécutives pouvant occuper une même ligne partagent les colonnes.
+// Les supports TCF, les tableaux d’un glossaire et les paragraphes de théorie sont indépendants.
+export function worksheetColumnCapacity({ exerciseType, items }: WorksheetBlock): number {
+  if (/^tcm-csc-ex(?:10|11)$/.test(exerciseType) && items.every(({ op }) => op === '+' || op === '−')) {
+    const additions = items.filter(({ op }) => op === '+').length
+    return Math.max(additions, items.length - additions)
+  }
+  let consecutive = 0
+  let capacity = 0
+  for (const item of items) {
+    if (isFullWidthSupport(item) || item.layout === 'theory' || item.logistiqueGlossaryEntry) consecutive = 0
+    else capacity = Math.max(capacity, ++consecutive)
+  }
+  return capacity
+}
+
 export function worksheetColumnChoices(block: WorksheetBlock, domain: Domain, choices: readonly number[]): number[] {
   const { exerciseType, items } = block
   const fixedTpmGrid = domain === 'tpm' && ['tpm-mul-div-col', 'tpm-div-mixte', 'tpm-conversions-mixte', 'conversions-longueur'].includes(exerciseType)
-  if (fixedWorksheetGrids.has(exerciseType) || fixedTpmGrid || items.some(({ layout }) =>
-    layout === 'card-grid' || layout === 'calligraphy' || layout === 'coord' && exerciseType !== 'transformations-tracer-axes')) return []
-  const groupedOperations = /^tcm-csc-ex(?:10|11)$/.test(exerciseType) && items.every(({ op }) => op === '+' || op === '−')
-  const additions = groupedOperations ? items.filter(({ op }) => op === '+').length : 0
-  const largestGroup = groupedOperations ? Math.max(additions, items.length - additions) : items.length
-  return choices.filter(columns => columns <= largestGroup && worksheetBlockColumns({ ...block, columns }) === columns)
+  if (fixedWorksheetGrids.has(exerciseType) || fixedTpmGrid || block.realMapPart ||
+      exerciseType.startsWith('math-glossaire-') || exerciseType === reperageExercises.missingArrow ||
+      items.some(({ layout }) => layout === 'card-grid' || layout === 'calligraphy' ||
+        layout === 'coord' && exerciseType !== 'transformations-tracer-axes')) return []
+  const capacity = worksheetColumnCapacity(block)
+  return choices.filter(columns => columns <= capacity && worksheetBlockColumns({ ...block, columns }) === columns)
 }
 
 export function worksheetBlockColumns({ columns, exerciseType, items, compactColumns }: WorksheetBlock): number {

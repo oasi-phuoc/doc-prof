@@ -1,3 +1,4 @@
+import { LayoutFields } from './ActivitySections'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { FieldHelp } from './FieldHelp'
 import { defaultCalliWordCount } from '@/calligraphie/defaults'
@@ -38,7 +39,7 @@ export function CalliSettingsPanel({
   if (!isCalliDomain) return null
   return (
     <>
-      <div className="mode-toggle-block">
+      <LayoutFields><div className="mode-toggle-block">
         <b>Écriture</b>
         <div className="mode-toggle" role="group" aria-label="Police d’écriture">
           {CALLI_FONTS.map((font) => (
@@ -52,8 +53,8 @@ export function CalliSettingsPanel({
             </button>
           ))}
         </div>
-      </div>
-      <div className="mode-toggle-block" data-control-help>
+      </div></LayoutFields>
+      <LayoutFields><div className="mode-toggle-block" data-control-help>
         <b>Taille {libreMode && <FieldHelp label="la taille d’écriture">{calliIsPhrases
           ? 'La fiche démarre avec six blocs en Petit, cinq en Moyen et quatre en Grand. Vous pouvez en ajouter.'
           : `La fiche démarre avec ${defaultCalliWordCount('petit')} mots en Petit, ${defaultCalliWordCount('moyen')} en Moyen et ${defaultCalliWordCount('grand')} en Grand.`}
@@ -83,7 +84,7 @@ export function CalliSettingsPanel({
             </button>
           ))}
         </div>
-      </div>
+      </div></LayoutFields>
       {calliIsPhrases ? (
         <SelectBox
           label="Niveau"

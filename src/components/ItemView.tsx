@@ -1,3 +1,4 @@
+import { isFullWidthSupport } from '@/math/worksheet-columns'
 import { memo } from 'react'
 import { sameWorksheetData } from '@/math/worksheet-build-cache'
 import { SoundMemoView } from './item-view/sound-memo'
@@ -138,6 +139,7 @@ export const ItemView = memo(function ItemView({
   mode,
   index,
   powerColumnSample,
+  editIndex,
   settingsLabel = `Question ${index + 1}`,
   assessmentPoints,
   itemLabel,
@@ -199,6 +201,7 @@ export const ItemView = memo(function ItemView({
   item: MathItem
   mode: PreviewMode
   index: number
+  editIndex?: number
   powerColumnSample?: string
   settingsLabel?: string
   assessmentPoints?: string
@@ -301,11 +304,7 @@ export const ItemView = memo(function ItemView({
   const isFormulaire =
     item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
   /** Support / production : pleine largeur ; QCM / lignes suivent les colonnes. */
-  const tcfFullWidth =
-    item.layout === 'tcf' &&
-    item.tcf != null &&
-    item.tcf.kind !== 'qcm' &&
-    item.tcf.kind !== 'lignes'
+  const tcfFullWidth = isFullWidthSupport(item)
   const isMetroQuestion = item.layout === 'metro-map' && Boolean(item.metroMapHidden) && (item.metroQuestions?.length ?? 0) > 0
   const showTcfPageChip = Boolean(
     onToggleTcfPageBreak &&
@@ -421,6 +420,8 @@ export const ItemView = memo(function ItemView({
       className={`exercise-item layout-${item.layout}${isDraftPad ? ' is-problem' : ''}${
         isOralSelect ? ' is-oral' : ''
       }${tcfFullWidth ? ' is-tcf-full' : ''}${grammarTheory || item.grammarTheoryFalc ? ' grammar-theory-item' : ''}${item.grammarTheoryFalc ? ' is-falc' : ''}`}
+      data-edit-question={editIndex}
+      data-edit-question-id={item.grammar?.id ?? item.libreId}
       data-logistique-falc={hasFalcWording ? '' : undefined}
       data-problem-study={item.problemStudy?.kind}
     >

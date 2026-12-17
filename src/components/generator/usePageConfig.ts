@@ -597,7 +597,7 @@ export function usePageConfig({
             ...(patch.exerciseType != null ? {
               ...clearLibreContentFreeze(), libreId: undefined, questionGapPx: undefined, columnGapPx: undefined, inlineBlankPx: undefined,
               ...(patch.exerciseType !== activeBlock.exerciseType && {
-                questionPaddingPx: undefined, columnPaddingPx: undefined, answerLineWidthPx: undefined, answerLineAutoWidth: undefined,
+                activityLayout: undefined, questionPaddingPx: undefined, columnPaddingPx: undefined, answerLineHeightPx: undefined, answerLineWidthPx: undefined, answerLineAutoWidth: undefined,
               }),
               coordSymmetryAxis: undefined,
               ...spacingForType(patch.exerciseType, patch.domain),

@@ -56,7 +56,7 @@ export function MentalTable({ items, offset, show, evaluation, organisedCalculat
     <thead><tr><th scope="col">Calcul</th><th scope="col">Le résultat…</th><th scope="col">Vrai</th><th scope="col">Faux</th></tr></thead>
     {(!offset && !evaluation ? [example, ...groups] : groups).map(({ calculation, statements }, index) => {
       const demo = !offset && !evaluation && index === 0
-      return <tbody key={calculation} className={demo ? 'is-example' : ''}>
+      return <tbody key={calculation} data-edit-question={demo ? undefined : offset + index - (!offset && !evaluation ? 1 : 0)} className={demo ? 'is-example' : ''}>
         {statements.map(({ text, correct }, row) => <tr key={text}>
           {!row && <th scope="rowgroup" rowSpan={statements.length}>
             <b>{demo ? 'Ex.' : `${offset + index + (offset || evaluation ? 1 : 0)}.`}</b> {calculation}

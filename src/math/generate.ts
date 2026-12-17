@@ -1471,7 +1471,9 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: oldSuperpositionInstruction && block.geometryWorkshopVariant === 'retourner' &&
+      instruction: page.domain === LOGISTIQUE_PQ_DOMAIN && block.libreInstruction != null
+        ? block.libreInstruction
+        : oldSuperpositionInstruction && block.geometryWorkshopVariant === 'retourner' &&
         items.some(item => !item.geometryWorkshop?.superposition) ? 'Cochez les figures que vous devez retourner pour les superposer au modèle.'
         : isShapeAnswerExercise(block.exerciseType) ? libre?.instruction ?? result.instruction
         : items[0]?.mentalPractice?.kind === 'squirrel' &&
@@ -1508,6 +1510,7 @@ export function buildPage(
       questionPaddingPx: block.questionPaddingPx,
       columnPaddingPx: block.columnPaddingPx,
       compactColumns: page.worksheetPaper === 'a5' || undefined,
+      activityLayout: block.activityLayout,
       perimeterOutlineColor: block.perimeterOutlineColor,
       solidViewDoublePerspective: block.solidViewDoublePerspective,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
@@ -2101,7 +2104,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         })
         if (workDetails) return
         const questionTitle = interviewDocuments
-          ? `Questions · ${logistiquePqInterviewSubject(block.exerciseType, configs[sourceBlockIndex]?.logistiquePqInterviewSubject).label}`
+          ? configs[sourceBlockIndex]?.sheetTitle?.trim() || `Questions · ${logistiquePqInterviewSubject(block.exerciseType, configs[sourceBlockIndex]?.logistiquePqInterviewSubject).label}`
           : block.title
         const contentCount = block.items.length || (block.document ? 1 : 0)
         for (let offset = 0; offset < contentCount; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
@@ -2116,7 +2119,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
               sourceBlockIndex,
               itemOffset: offset,
               columns: 1,
-              questionGapPx: 4,
+              questionGapPx: block.questionGapPx ?? 4,
               items,
             }],
             items,

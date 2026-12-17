@@ -40,7 +40,7 @@ export function ClassifyAnglesTable({ items, show, offset }: { items: readonly M
       <th scope="col">Angle</th>
       {ANGLE_CLASSES.map(label => <th scope="col" key={label}>{label[0]!.toUpperCase() + label.slice(1)}</th>)}
     </tr></thead>
-    <tbody>{items.map((item, index) => <tr key={index}>
+    <tbody>{items.map((item, index) => <tr key={index} data-edit-question={offset + index}>
       <th scope="row"><span className="classify-angles-number">{offset + index + 1}.</span>
         {item.exerciseImage && <ClassificationAngleImage id={item.exerciseImage.id} />}
       </th>
@@ -60,7 +60,7 @@ export function FigurePropertiesTable({ items, show, offset }: { items: readonly
         {propertyHeadings[label] ?? label}
       </th>)}
     </tr></thead>
-    <tbody>{items.map((item, index) => <tr key={index}>
+    <tbody>{items.map((item, index) => <tr key={index} data-edit-question={offset + index}>
       <th scope="row"><span className="classify-angles-number">{offset + index + 1}.</span>
         <GeometryFigure type={item.figure} dims={{ ...item.dims, bare: true }} />
       </th>

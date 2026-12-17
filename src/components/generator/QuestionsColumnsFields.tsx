@@ -1,3 +1,4 @@
+import { LayoutFields } from './ActivitySections'
 import { hasThreeRootColumns } from '@/math/root-practice'
 import { hasThreePowerColumns } from '@/math/power-templates'
 import { PositionSceneSettings } from './PositionSceneSettings'
@@ -29,7 +30,7 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
-import { worksheetBlockColumns, worksheetColumnChoices } from '@/math/worksheet-columns'
+import { worksheetBlockColumns, worksheetColumnCapacity, worksheetColumnChoices } from '@/math/worksheet-columns'
 import { SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
@@ -100,12 +101,13 @@ const beamNumberCounts = Array.from(
   (_, index) => COLOR_BEAMS_MIN_NUMBERS + index,
 )
 
-export function ColumnsToggle({ label, value, choices, onChange }: {
-  label: string; value: number; choices: readonly number[]; onChange: (value: number) => void
+export function ColumnsToggle({ label, value, choices, onChange, help }: {
+  label: string; value: number; choices: readonly number[]; onChange: (value: number) => void; help?: string
 }) {
-  return <div className="mode-toggle-block activity-columns-field">
-    <b>{label}</b>
-    <div className="mode-toggle column-count-toggle" role="group" aria-label={label}>
+  if (choices.length < 2) return null
+  return <div className="mode-toggle-block activity-columns-field" data-control-help={help ? true : undefined}>
+    <b>{label}{help && <> <FieldHelp label="les colonnes">{help}</FieldHelp></>}</b>
+    <div className="mode-toggle column-count-toggle" role="group" aria-label={label === 'Colonnes' ? 'Nombre de colonnes' : label}>
       {choices.map(count => <button type="button" key={count} className={count === value ? 'active' : ''}
         aria-pressed={count === value} onClick={() => onChange(count)}>{count}</button>)}
     </div>
@@ -355,7 +357,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const isMathGlossary = Boolean(mathGlossaryBank(activeBlock.exerciseType))
   const isAlphaPhraseOrder = soutienKind === 'ordre-phrases'
   const isAlphaWordGrid = soutienKind === 'lire-grille' || soutienKind === 'lire-cursive' || soutienKind === 'entourer'
-  const sheetBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
+  const sheetBlock = displayedBlock
   const sheetItems = sheetBlock?.items ?? []
   const gridTasks = activeBlock.exerciseType === OBLIQUE_GRID || activeBlock.exerciseType === CIRCULAR_GRID
   const grid = sheetItems[0]?.spatialReasoning
@@ -376,11 +378,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const candidateColumns = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
     ? [1, 2] : [1, 2, 3]
   const printable = sheetBlock && { ...sheetBlock, compactColumns }
-  const columnOptions = painFormColumns ? [1, 2] : printable && activeSheet ? worksheetColumnChoices(printable, activeSheet.domain, candidateColumns) : []
+  const columnOptions = printable && activeSheet ? worksheetColumnChoices(printable, activeSheet.domain, candidateColumns) : []
   const tcfColumnOptions = printable && activeSheet && tcfQuestions.length > 1
-    ? worksheetColumnChoices({ ...printable, items: tcfQuestions }, activeSheet.domain, [1, 2]) : []
-  const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1)
-    : printable ? worksheetBlockColumns(printable) : activeBlock.columns
+    ? worksheetColumnChoices(printable, activeSheet.domain, [1, 2]) : []
+  const selectedColumns = printable ? worksheetBlockColumns(printable) : activeBlock.columns ?? 1
   const logistics = logistiqueType(activeBlock.exerciseType)
   const isLogistiqueTheory = logistics?.kind === 'theorie'
   const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
@@ -584,149 +585,26 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               </div>
               )}
               {isPositionScene && <PositionSceneSettings block={activeBlock} visual={positionScene} update={updatePage} />}
-              {isSoutienRelier && sheetItems.some(item => (item.vocabPairs?.length ?? 0) > 1) ? (
-                <div className="mode-toggle-block activity-columns-field" data-control-help>
-                  <b>Colonnes <FieldHelp label="les colonnes">Chaque colonne mélange ses propres mots.</FieldHelp></b>
-                  <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
-                    {[1, 2].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={(activeBlock.columns ?? 1) === value ? 'active' : ''}
-                        onClick={() => updatePage({ columns: value })}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {isAlphaMotsCols ? (
-                <div className="mode-toggle-block activity-columns-field" data-control-help>
-                  <b>Colonnes {!activeBlock.soutienMotsLibre && <FieldHelp label="les colonnes">
-                    Trois colonnes donnent neuf mots. Quatre colonnes donnent douze mots.
-                  </FieldHelp>}</b>
-                  <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
-                    {[3, 4].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={(activeBlock.columns ?? 3) === value ? 'active' : ''}
-                        onClick={() =>
-                          updatePage({
-                            columns: value,
-                            ...(activeBlock.soutienMotsLibre ? {} : { count: value === 3 ? 9 : 12 }),
-                          })
-                        }
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {isAlphaSyllabeTableCols ? (
-                <div className="mode-toggle-block activity-columns-field">
-                  <b>Colonnes</b>
-                  <div className="mode-toggle is-3" role="group" aria-label="Nombre de colonnes">
-                    {[4, 5, 6].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={(activeBlock.columns ?? 5) === value ? 'active' : ''}
-                        onClick={() => updatePage({ columns: value })}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {isAlphaPrononcerCols ? (
-                <div className="mode-toggle-block activity-columns-field">
-                  <b>Colonnes</b>
-                  <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
-                    {[1, 2].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={(activeBlock.columns ?? 2) === value ? 'active' : ''}
-                        onClick={() => updatePage({ columns: value })}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {isSoutienCols123 &&
-              !isAlphaMotsCols &&
-              !isAlphaSyllabeTableCols &&
-              !isAlphaPrononcerCols &&
-              !hideColumnsOption ? (
-                <div className="mode-toggle-block activity-columns-field">
-                  <b>Colonnes</b>
-                  <div
-                    className={`mode-toggle${soutienKind === 'ecouter' ? ' is-2' : ' is-3'}`}
-                    role="group"
-                    aria-label="Nombre de colonnes"
-                  >
-                    {(soutienKind === 'ecouter' ? [2, 3] : [1, 2, 3]).map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={
-                          (activeBlock.columns ??
-                            (soutienKind === 'completer'
-                              ? 2
-                              : soutienKind === 'ecouter'
-                                ? 2
-                                : 3)) === value
-                            ? 'active'
-                            : ''
-                        }
-                        onClick={() => updatePage({ columns: value })}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {isSoutienCols345 ? (
-                <div className="mode-toggle-block activity-columns-field">
-                  <b>Colonnes</b>
-                  <div className="mode-toggle is-3" role="group" aria-label="Nombre de colonnes">
-                    {[3, 4, 5].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={(activeBlock.columns ?? 4) === value ? 'active' : ''}
-                        onClick={() => updatePage({ columns: value })}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {isGrammaireExercise && !isGramTheory && !hideColumnsOption && tcfColumnOptions.length > 1 ? (
-                <div className="mode-toggle-block activity-columns-field">
-                  <b>Colonnes</b>
-                  <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
-                    {tcfColumnOptions.map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={(activeBlock.columns ?? 1) === value ? 'active' : ''}
-                        onClick={() => updatePage({ columns: value })}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+              <LayoutFields>
+                {isSoutienRelier && sheetItems.some(item => (item.vocabPairs?.length ?? 0) > 1) && (
+                  <ColumnsToggle label="Colonnes" help="Chaque colonne mélange ses propres mots."
+                    choices={[1, 2]} value={activeBlock.columns ?? 1} onChange={columns => updatePage({ columns })} />
+                )}
+                {isAlphaMotsCols && <ColumnsToggle label="Colonnes" choices={[3, 4]} value={activeBlock.columns ?? 3}
+                  help={activeBlock.soutienMotsLibre ? undefined : 'Trois colonnes donnent neuf mots. Quatre colonnes donnent douze mots.'}
+                  onChange={columns => updatePage({ columns, ...(activeBlock.soutienMotsLibre ? {} : { count: columns * 3 }) })} />}
+                {isAlphaSyllabeTableCols && <ColumnsToggle label="Colonnes" choices={[4, 5, 6]}
+                  value={activeBlock.columns ?? 5} onChange={columns => updatePage({ columns })} />}
+                {isAlphaPrononcerCols && <ColumnsToggle label="Colonnes" choices={[1, 2]}
+                  value={activeBlock.columns ?? 2} onChange={columns => updatePage({ columns })} />}
+                {isSoutienCols123 && !hideColumnsOption && <ColumnsToggle label="Colonnes"
+                  choices={soutienKind === 'ecouter' ? [2, 3] : [1, 2, 3]}
+                  value={activeBlock.columns ?? (isSoutienCompleter || soutienKind === 'ecouter' ? 2 : 3)}
+                  onChange={columns => updatePage({ columns })} />}
+                {isSoutienCols345 && <ColumnsToggle label="Colonnes" choices={[3, 4, 5]}
+                  value={activeBlock.columns ?? 4} onChange={columns => updatePage({ columns })} />}
+                {isGrammaireExercise && !isGramTheory && !hideColumnsOption && <ColumnsToggle label="Colonnes"
+                  choices={tcfColumnOptions} value={activeBlock.columns ?? 1} onChange={columns => updatePage({ columns })} />}
               {columnOptions.length < 2 || isLogistiqueTheory || activeBlock.exerciseType.startsWith('logistique-pq-') ||
               isPhraseChart ||
               isVocabLearn ||
@@ -751,23 +629,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isAlphaMotsCols ||
               isAlphaSyllabeTableCols ||
               isAlphaPrononcerCols ? null : (
-              <div className="mode-toggle-block activity-columns-field">
-                <b>Colonnes</b>
-                <div className={`mode-toggle is-${columnOptions.length}`} role="group" aria-label="Nombre de colonnes">
-                  {columnOptions.map((value) => (
-                    <button
-                      key={value}
-                      type="button"
-                      className={selectedColumns === value ? 'active' : ''}
-                      aria-pressed={selectedColumns === value}
-                      onClick={() => updatePage({ columns: value })}
-                    >
-                      {value}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                <ColumnsToggle label="Colonnes" choices={columnOptions} value={selectedColumns}
+                  onChange={columns => updatePage({ columns })} />
               )}
+              </LayoutFields>
               </div>
               {activeBlock.exerciseType === SIDE_VIEW && <SelectBox label="Perspectives"
                 value={activeBlock.solidViewDoublePerspective ? 'deux' : 'une'}
@@ -811,24 +676,24 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     {!selectableRealMapPlans.some(plan => plan.id === mapPlan.id) && <option value={mapPlan.id}>{mapPlan.label}</option>}
                     {selectableRealMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>
-                  <SelectBox label="Mise en page du plan" value={mapSeparatePages ? 'separate' : 'combined'}
+                  <LayoutFields><SelectBox label="Mise en page du plan" value={mapSeparatePages ? 'separate' : 'combined'}
                     onChange={value => updatePage({ realMapSeparatePages: value === 'separate' })}>
                     <option value="combined">Plan et questions sur la même page</option>
                     <option value="separate">Saut de page après le plan</option>
-                  </SelectBox>
+                  </SelectBox></LayoutFields>
                   <div className="activity-settings-pair">
-                    <SelectBox label="Fond du plan" value={activeBlock.sionMapBackground === 'colored' ? 'colored' : 'simplified'}
+                    <LayoutFields><SelectBox label="Fond du plan" value={activeBlock.sionMapBackground === 'colored' ? 'colored' : 'simplified'}
                       onChange={(value) => updatePage({ sionMapBackground: value === 'colored' ? 'colored' : 'simplified' })}>
                       {Object.entries(mapBackgroundLabels(mapPlan.family))
                         .map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                    </SelectBox>
+                    </SelectBox></LayoutFields>
                     <SelectBox label="Type de repérage" value={activeBlock.realMapNotation ?? 'cases'}
                       onChange={(value) => updatePage({ realMapNotation: value === 'coordinates' ? 'coordinates' : 'cases', realMapQuestionSelection: undefined })}>
                       <option value="cases">Lettres et chiffres</option>
                       <option value="coordinates">Chiffres uniquement</option>
                     </SelectBox>
                   </div>
-                  <div className="activity-settings-pair">
+                  <LayoutFields>
                     <SelectBox label="Colonnes du plan" value={String(realMapGrid(activeBlock.realMapColumns, undefined, mapPlan.grid).columns)}
                       onChange={value => updatePage({ realMapColumns: Number(value) })}>
                       {Array.from({ length: REAL_MAP_GRID_LIMITS.maxColumns - REAL_MAP_GRID_LIMITS.minColumns + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minColumns)
@@ -839,7 +704,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       {Array.from({ length: REAL_MAP_GRID_LIMITS.maxRows - REAL_MAP_GRID_LIMITS.minRows + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minRows)
                         .map(count => <option key={count} value={count}>{count}</option>)}
                     </SelectBox>
-                  </div>
+                  </LayoutFields>
                   <label className="select-shell">
                     <span>Questions du plan</span>
                     <NumberEntry className="pill-input" min={4} max={mapQuestionLimit(activeBlock.realMapNotation)}
@@ -1036,9 +901,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), pyramidLevels: Number(value) })}>
                   {PYRAMID_LEVELS.map(levels => <option key={levels} value={levels}>{levels}</option>)}
                 </SelectBox>
-                <ColumnsToggle label="Colonnes de pyramides" choices={[1, 2, 3]}
+                <LayoutFields><ColumnsToggle label="Colonnes de pyramides"
+                  choices={[1, 2, 3].filter(count => sheetBlock && count <= worksheetColumnCapacity(sheetBlock))}
                   value={activeBlock.pyramidColumns ?? (pyramidLevelCount(activeBlock.pyramidLevels) === 3 ? 3 : 1)}
-                  onChange={pyramidColumns => updatePage({ pyramidColumns })} />
+                  onChange={pyramidColumns => updatePage({ pyramidColumns })} /></LayoutFields>
               </>}
               {countsDiscs && <SelectBox label="Nombres par disque" value={String(colorBeamsNumberCount(activeBlock.beamNumberCount))}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), beamNumberCount: Number(value) })}>
@@ -1145,7 +1011,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {activeBlock.exerciseType === 'tcm-csc-ex18' ? (
+              <LayoutFields>{activeBlock.exerciseType === 'tcm-csc-ex18' ? (
                 <div className="select-shell" data-control-help>
                   <div className="help-field-heading"><span>Taille des formes</span>
                     <FieldHelp label="la taille des formes">La taille des formes s’applique à l’intérieur du cadre actuel.</FieldHelp>
@@ -1172,7 +1038,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     <option value="3">Taille triple</option>
                   </select>
                 </div>
-              ) : null}
+              ) : null}</LayoutFields>
               {activeBlock.exerciseType === 'tcm-csc-ex18' ? (
                 <div className="select-shell" data-control-help>
                   <div className="help-field-heading"><span>Formes dans le cadre</span>
@@ -1436,7 +1302,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </small>
                 </label>
               ) : null}
-              {isOralComprehensionExercise(activeBlock.exerciseType) ||
+              <LayoutFields>{isOralComprehensionExercise(activeBlock.exerciseType) ||
               activeBlock.exerciseType.includes('-com-ecrite') ? (
                 <div className="mode-toggle-block" data-control-help>
                   <b>Saut de page <FieldHelp label="le saut de page">{isGramTheory
@@ -1459,7 +1325,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     </button>
                   </div>
                 </div>
-              ) : null}
+              ) : null}</LayoutFields>
               {soutienKind === 'lettres-phrase' ||
               soutienKind === 'determinants' ||
               soutienKind === 'compter' ||
