@@ -19250,6 +19250,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Des parts égales pour la table\nQuatre personnes se partagent un gâteau.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez le nombre de personnes et le nombre de parts.",
+      "answers": [
+        "Un homme montre le gâteau. Il le coupe en quatre parts égales. Il compte les assiettes puis distribue les parts.",
+        "— Combien de parts faut-il ?\n— Quatre parts égales pour quatre personnes."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/90af1eeb2bbfdebb014d17d130347297e6817ba75589d619e7731e38a3634467.webp",
+          "sha256": "90af1eeb2bbfdebb014d17d130347297e6817ba75589d619e7731e38a3634467",
+          "alt": "Il montre le gâteau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/1236605d210299d6839fe79f98924d94596e28cca513b8f1dec608c30fb36552.webp",
+          "sha256": "1236605d210299d6839fe79f98924d94596e28cca513b8f1dec608c30fb36552",
+          "alt": "Il le partage en quatre parts.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/1933ea883297ca6cdcac9f5f8a6bdd6d8aa6a7b26c572bd11a3395a1c5de7aaf.webp",
+          "sha256": "1933ea883297ca6cdcac9f5f8a6bdd6d8aa6a7b26c572bd11a3395a1c5de7aaf",
+          "alt": "Il compte les assiettes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/2e39bfa656b845edc35aaf43ab3371f9f9ea954fe575212ae82505475ac21fa2.webp",
+          "sha256": "2e39bfa656b845edc35aaf43ab3371f9f9ea954fe575212ae82505475ac21fa2",
+          "alt": "Il distribue les parts.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux paquets pour l’atelier cuisine\nDeux personnes préparent le matériel d’un atelier cuisine.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites combien de paquets il faut et combien il en manque.",
+      "answers": [
+        "Elle ouvre le placard et voit un seul paquet. Elle en parle à son binôme. Il en apporte un deuxième.",
+        "— Il nous faut deux paquets. Il n’y en a qu’un. Peux-tu en apporter un autre ?"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 21,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/82a6e581ba34ff72fe441d30859bb48ca23701a07329782949c021d4ae6bbcb0.webp",
+          "sha256": "82a6e581ba34ff72fe441d30859bb48ca23701a07329782949c021d4ae6bbcb0",
+          "alt": "Elle ouvre le placard.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a0f303fd3583635a66c6d914001bb860678dae5f1de839a3571bb08d156189fc.webp",
+          "sha256": "a0f303fd3583635a66c6d914001bb860678dae5f1de839a3571bb08d156189fc",
+          "alt": "Elle voit un seul paquet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6f6d24e94231cd7aa69bf8913b1d9c307c7431132e5d3f395e0db1ad6bf8531a.webp",
+          "sha256": "6f6d24e94231cd7aa69bf8913b1d9c307c7431132e5d3f395e0db1ad6bf8531a",
+          "alt": "Elle en parle à son binôme.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/31ea0eca8f1f32c93fb55181992a28f813761e91b4edec4f4e193e4c73f133f5.webp",
+          "sha256": "31ea0eca8f1f32c93fb55181992a28f813761e91b4edec4f4e193e4c73f133f5",
+          "alt": "Il apporte un deuxième paquet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

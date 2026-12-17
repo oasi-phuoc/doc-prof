@@ -84,6 +84,90 @@
           "sha256": "68a99ce23272d6a6c9f6e3178d840859885a5ff632e2b8c863edf9d61c7804fc"
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-04",
+      "niveau": "A1",
+      "titre": "Des parts égales pour la table",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-04-01.webp",
+          "alt": "Il montre le gâteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "90af1eeb2bbfdebb014d17d130347297e6817ba75589d619e7731e38a3634467"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-04-02.webp",
+          "alt": "Il le partage en quatre parts.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1236605d210299d6839fe79f98924d94596e28cca513b8f1dec608c30fb36552"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-04-03.webp",
+          "alt": "Il compte les assiettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1933ea883297ca6cdcac9f5f8a6bdd6d8aa6a7b26c572bd11a3395a1c5de7aaf"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-04-04.webp",
+          "alt": "Il distribue les parts.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2e39bfa656b845edc35aaf43ab3371f9f9ea954fe575212ae82505475ac21fa2"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-05",
+      "niveau": "A1",
+      "titre": "Deux paquets pour l’atelier cuisine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-05-01.webp",
+          "alt": "Elle ouvre le placard.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "82a6e581ba34ff72fe441d30859bb48ca23701a07329782949c021d4ae6bbcb0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-05-02.webp",
+          "alt": "Elle voit un seul paquet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a0f303fd3583635a66c6d914001bb860678dae5f1de839a3571bb08d156189fc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-05-03.webp",
+          "alt": "Elle en parle à son binôme.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6f6d24e94231cd7aa69bf8913b1d9c307c7431132e5d3f395e0db1ad6bf8531a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-05-04.webp",
+          "alt": "Il apporte un deuxième paquet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "31ea0eca8f1f32c93fb55181992a28f813761e91b4edec4f4e193e4c73f133f5"
+        }
+      ]
     }
   ]
 }
