@@ -12,7 +12,11 @@ export type IllustratedLesson = {
   help?: { diagram: string; value?: string; text: string }
 }
 
-export const illustratedLessons: Readonly<Record<string, IllustratedLesson>> = lessons
+export const illustratedLessons: Readonly<Record<string, IllustratedLesson>> = {
+  ...lessons,
+  // La frise complète la théorie sur les durées et reste disponible dans les anciennes fiches.
+  'math-theorie-conversions-temps:1': lessons['math-theorie-conversions-frises:0'],
+}
 
 export const shapeIllustrationKey = (id: string) => `math-theorie-proprietes-formes-${id}:0`
 

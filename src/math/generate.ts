@@ -174,6 +174,7 @@ import type {
   WorksheetPage,
 } from './types'
 import { generateItems } from './generate-items'
+import { conversionPracticeItem } from './conversion-practice'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { headingForSlice } from './page-break-heading'
 import { boundsSteps, decimalBoundsExerciseType, normalizeIntervalItems } from './number-intervals'
@@ -851,6 +852,8 @@ export function buildPage(
       block.libreItems.every(item => !item.worksheetPractice?.equalResults)
     const outdatedInstruction =
       oldSuperpositionInstruction ||
+      block.exerciseType === 'conversions-volume-capacite' &&
+        savedInstruction === 'Utilisez les équivalences entre volumes et capacités pour convertir chaque quantité.' ||
       block.exerciseType === MEASURE_SEGMENTS &&
         /^(?:Utilisez? une règle\.|Utilisez une règle et mesurez chaque segment en (?:cm|mm)\.)?$/u.test(savedInstruction ?? '') ||
       block.exerciseType === TRACE_SEGMENTS &&
@@ -1048,6 +1051,9 @@ export function buildPage(
     const items = (coordinateChoiceBoard ? result.items.map((generated, index) => restoreQuadrantBoard(generated, displayedItems[index]))
       : [SNACK_TABLE, reperageExercises.positions].includes(block.exerciseType)
       ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
+      if (originalItem.conversionPractice?.kind === 'bridge' && originalItem.layout === 'text') {
+        return { ...originalItem, ...conversionPracticeItem(originalItem.conversionPractice) }
+      }
       if (block.exerciseType === reperageExercises.missingArrow && originalItem.reperageVisual?.kind === 'arrows') {
         if (originalItem.reperageVisual.steps.length !== 8) return result.items[index] ?? originalItem
         return { ...originalItem, hideItemNumber: true }

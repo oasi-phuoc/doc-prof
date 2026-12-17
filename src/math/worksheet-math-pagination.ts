@@ -177,6 +177,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       : problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84
     return 127 + prompts * 22 + (item.menuPrices ? 144 : 0) + pictureHeight
   }
+  if (item.conversionPractice?.kind === 'problem') return 235 + 25
   if (item.problemStudy || block.problemHelp || isWrittenProblem(item)) return 235
   if (item.layout === 'count-icons') return 350
   if (item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top') return a5 ? 138 : 153

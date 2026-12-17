@@ -123,7 +123,7 @@ export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-
 export const ARCHIVED_EQUATION_ADDITION_THEORY = `${MATH_THEORY_PREFIX}equations-addition-membres`
 export const ARCHIVED_ROOT_CUBIC_THEORY = `${MATH_THEORY_PREFIX}racines-cubiques`
 export const ARCHIVED_RELATIVE_OPERATIONS_THEORY = `${MATH_THEORY_PREFIX}relatifs-deplacements`
-const archivedConversionUnits = new Set(['regle', 'instruments', 'comparer', 'aires-volumes', 'masses-capacites'])
+const archivedConversionUnits = new Set(['regle', 'instruments', 'comparer', 'frises', 'aires-volumes', 'masses-capacites'])
 export const ARCHIVED_CONVERSION_THEORIES = [...archivedConversionUnits].map(id => `${MATH_THEORY_PREFIX}conversions-${id}`)
 
 export const ADDITION_THEORY = {
