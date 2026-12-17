@@ -15,7 +15,7 @@ import { logistiqueStoryModules, logistiqueStoryQuestions, logistiqueStorySelect
   type LogistiqueEvaluation } from './evaluation'
 import {
   isLogistiqueReferenceType, isLogistiqueTheoryOption, logistiquePhotoPath, logistiquePresentationFor, logistiquePresentationLabels, logistiqueType,
-  logistiqueTheoryOptionLabels, type LogistiqueDiploma, type LogistiqueTheoryOption,
+  logistiqueTheoryOptionLabels, normalizeLogistiqueTheory, type LogistiqueDiploma, type LogistiqueTheoryOption,
   logistiqueTypeForDomain, logistiqueVisualPath, validLogistiqueFormatSelection, validLogistiquePresentation, validLogistiqueSelection, type LogistiqueType,
 } from './catalog'
 
@@ -312,7 +312,6 @@ export function logistiqueDocumentTitle(pages: readonly PageConfig[], evalMode =
   if (!dedicated && activities.every(({ type }) => type.kind === first.kind)) {
     label = first.label
     if (first.kind === 'glossaire') label = 'Glossaire'
-    if (first.kind === 'theorie' && activities.every(({ view }) => view === 'resume')) label = 'Théorie résumée'
     if (first.kind === 'theorie' && activities.every(({ view }) => view === 'falc')) label = 'Théorie FALC'
     const view = activities[0]?.view
     if (first.kind === 'theorie' && isLogistiqueTheoryOption(view) && activities.every((entry) => entry.view === view)) {
@@ -360,7 +359,10 @@ export function generateLogistique(
       items: quantities ? items : items.slice(0, count), bankQuestionCap: modules.length,
     }
   }
-  const view = config.logistiqueTheoryView
+  // Seule une lecture directe des banques archivées peut encore demander un ancien résumé.
+  // Les fiches enregistrées sont déjà normalisées à l’ouverture, quelle que soit leur révision.
+  const archive = config.logistiqueBankRevision && config.logistiqueBankRevision !== currentLogistiquePublication.revision
+  const view = (archive ? config : normalizeLogistiqueTheory(config)).logistiqueTheoryView
   const eligible = eligibleUnits(type, units, modules, presentation).filter((unit) =>
     view === 'falc' ? unit.kind === 'theorie' && unit.falcBlocks?.[type.diploma]?.length
     : !isLogistiqueTheoryOption(view) ||
@@ -381,7 +383,7 @@ export function generateLogistique(
         : mixed ? 'Suivez la consigne de chaque question.'
         : presentation === 'sans-liste' || presentation === 'avec-liste' ? 'Complétez les textes.' : type.instruction
       : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un module.',
-    items: selected.flatMap(({ unit, format }) => unitItems(unit, config.logistiqueTheoryView, type.diploma, format,
+    items: selected.flatMap(({ unit, format }) => unitItems(unit, view, type.diploma, format,
       randomizePresentation(format) ? rng : undefined,
       logistiqueWordingMode(config, type.diploma))),
     bankQuestionCap: reference && eligible.length ? undefined : eligible.length,

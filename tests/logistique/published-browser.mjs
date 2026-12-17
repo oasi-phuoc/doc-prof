@@ -12,10 +12,6 @@ const preparation = new URL('../../docs/logistique/preparation/', import.meta.ur
 const requestedModules = process.argv.slice(2)
 const photoFiles = (await readdir(preparation)).filter((file) => /^\d{3}-v00[2-9]\.json$/.test(file)
   && (!requestedModules.length || requestedModules.includes(file.slice(0, 3)))).sort()
-const photoPlans = new Map(await Promise.all(photoFiles.map(async (file) => [
-  file.slice(0, 3),
-  JSON.parse(await readFile(new URL(file, preparation), 'utf8')),
-])))
 const imageCount = (blocks) => blocks.reduce((total, block) =>
   total + (block.kind === 'image' ? 1 : block.kind === 'image-row' ? block.cells.length : 0), 0)
 const theories = new Map(photoFiles.map((file) => {
@@ -32,7 +28,7 @@ if (revisedCourses.length) {
     theories.set(code, currentLogistiquePublication.units.find(({ kind, module }) => kind === 'theorie' && module === code))
   }
 }
-assert(requestedModules.every((module) => photoPlans.has(module)), 'Module illustré inconnu')
+assert(requestedModules.every((module) => theories.has(module)), 'Module illustré inconnu')
 const externalUrl = process.env.LOGISTIQUE_TEST_URL
 const base = externalUrl ?? 'http://127.0.0.1:5190'
 const server = externalUrl ? null : await createServer({ server: { host: '127.0.0.1', port: 5190, strictPort: true, hmr: false, watch: null } })
@@ -68,7 +64,7 @@ try {
       await Promise.all(elements.flatMap((element) => [...element.querySelectorAll('img')]).map((img) => img.decode()))
       return elements.map((element) => {
         const bounds = element.getBoundingClientRect()
-        const items = [...element.querySelectorAll('.exercise-item, .logistique-glossary-table tbody tr')]
+        const items = [...element.querySelectorAll('.exercise-item, .logistique-glossary-table tbody tr, .log-lesson > :last-child')]
         const body = element.querySelector('.sheet-body').getBoundingClientRect()
         const lastBottom = Math.max(...items.map((item) => item.getBoundingClientRect().bottom))
         const footer = element.querySelector('.doc-footer')
@@ -223,11 +219,9 @@ try {
     }
 
     let checkedModules = 0
-    for (const [code, { visuals, summaryVisuals }] of photoPlans) {
+    for (const code of theories.keys()) {
       if (requestedModules.length && !requestedModules.includes(code)) continue
       const theory = theories.get(code)
-      const caption = visuals?.[0]?.summaryAnchor ?? summaryVisuals?.[0]?.cells?.[0]?.caption ?? summaryVisuals?.[0]?.caption
-        ?? theory.summaryBlocks.find((block) => block.kind === 'image')?.caption
       const { title, theme, year } = curriculum.modules.find(({ code: module }) => code === module)
       if (!year[diploma]) continue
       if (theme !== currentTheme) {
@@ -245,22 +239,24 @@ try {
       if (code === '101') await verifyHistoryTable()
       if (code === '103') await verifyObjectives()
       await verifyPdf(`${code} ${diploma} complet`)
-      await page.getByRole('button', { name: 'Résumé', exact: true }).click()
-      const summary = await inspectPrint(`${code} ${diploma} résumé`)
-      assert(summary.printText.includes(caption))
-      assert.notEqual(summary.printText, complete.printText)
-      assert.equal(await images.count(), imageCount(theory.summaryBlocks))
-      if (code === '306') assert.equal(await page.locator('.print-only-sheets .theory-image-table img[src$="log-306-palette-synthetique-photo-v011.webp"]').count(), 1)
-      if (code === '101') await verifyHistoryTable()
-      if (code === '103') await verifyObjectives()
-      assert(summary.pages.length <= complete.pages.length)
-      await verifyPdf(`${code} ${diploma} résumé`)
-      await page.getByRole('button', { name: 'Complet', exact: true }).click()
+      const versions = page.getByRole('group', { name: 'Version de la théorie' })
+      assert.deepEqual(await versions.getByRole('button').allTextContents(), ['Normal', 'FALC'])
+      const normal = versions.getByRole('button', { name: 'Normal', exact: true })
+      const falc = versions.getByRole('button', { name: 'FALC', exact: true })
+      assert.equal(await normal.getAttribute('aria-pressed'), 'true')
+      await falc.click()
+      await page.locator('.print-only-sheets .log-lesson').first().waitFor({ state: 'attached' })
+      assert.equal(await falc.getAttribute('aria-pressed'), 'true')
+      const illustrated = await inspectPrint(`${code} ${diploma} FALC`)
+      assert.notEqual(illustrated.printText, complete.printText)
+      await verifyPdf(`${code} ${diploma} FALC`)
+      await normal.click()
+      await page.locator('.print-only-sheets .log-lesson').first().waitFor({ state: 'detached' })
       checkedModules += 1
       const restored = await inspectPrint(`${code} ${diploma} complet restauré`)
       assert.equal(restored.printText, complete.printText)
     }
-    if (checkedModules) console.log(`Logistique ${diploma} : illustrations intégrées au cours et au résumé de ${checkedModules} modules.`)
+    if (checkedModules) console.log(`Logistique ${diploma} : versions Normal et FALC de ${checkedModules} modules.`)
   }
   assert.deepEqual(errors, [])
 } finally {

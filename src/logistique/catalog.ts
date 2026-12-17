@@ -19,6 +19,13 @@ export type LogistiqueBankDomain = (typeof LOGISTIQUE_BANKS)[number]['id']
 export type LogistiqueDomain = LogistiqueBankDomain | typeof LOGISTIQUE_EVALUATION_DOMAIN
 export type LogistiqueDiploma = (typeof LOGISTIQUE_BANKS)[number]['diploma']
 
+// Les publications archivées contiennent encore les deux anciennes vues résumées.
+export function normalizeLogistiqueTheory<T extends ExerciseBlock>(block: T): T {
+  const view = block.logistiqueTheoryView
+  if (view !== 'resume' && view !== 'resume-distribution') return block
+  return { ...block, logistiqueTheoryView: view === 'resume' ? 'complet' : 'option-distribution' }
+}
+
 export const logistiqueTheoryOptions = ['option-stockage', 'falc-stockage', 'option-distribution', 'resume-distribution'] as const
 export type LogistiqueTheoryOption = (typeof logistiqueTheoryOptions)[number]
 

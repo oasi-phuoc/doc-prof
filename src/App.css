@@ -2575,7 +2575,6 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .mode-toggle.is-3{grid-template-columns:1fr 1fr 1fr}
 .mode-toggle.column-count-toggle{display:flex;flex-wrap:wrap}
 .mode-toggle.column-count-toggle>button{min-width:2.15rem;min-height:36px}
-.mode-toggle .logistique-theory-option{grid-column:1 / -1;padding-block:7px}
 .mode-toggle.is-4{grid-template-columns:1fr 1fr 1fr 1fr}
 .exercise-block{margin:0;padding-top:var(--ex-block-before)}
 .exercise-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 var(--ex-heading-after)}

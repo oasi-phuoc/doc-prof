@@ -39,8 +39,9 @@ import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
 import { TOWN_MAP } from '@/math/town-map'
 import { TownMapFields } from './TownMapFields'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresentationLabels,
-  logistiqueTheoryOptionLabels, logistiqueTheoryOptions, logistiqueType } from '@/logistique/catalog'
-import { logistiqueHasFalc, logistiqueHasSummary, logistiqueHasTheoryOption, logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
+  logistiqueType } from '@/logistique/catalog'
+import { LogistiqueTheoryFields } from './LogistiqueTheoryFields'
+import { logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
 import { applyLogistiqueWording, logistiqueWordingMode } from '@/logistique/wording'
 import { SelectBox } from './SelectBox'
 import { FieldHelp } from './FieldHelp'
@@ -383,12 +384,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const selectedColumns = printable ? worksheetBlockColumns(printable) : activeBlock.columns ?? 1
   const logistics = logistiqueType(activeBlock.exerciseType)
   const isLogistiqueTheory = logistics?.kind === 'theorie'
-  const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
-  const hasSummary = isLogistiqueTheory && logistiqueHasSummary(activeBlock.exerciseType, activeBlock.logistiqueBankRevision)
-  const theoryOptions = isLogistiqueTheory ? logistiqueTheoryOptions.filter((option) =>
-    logistiqueHasTheoryOption(activeBlock.exerciseType, option, activeBlock.logistiqueBankRevision)) : []
-  const hasFalc = isLogistiqueTheory && logistiqueHasFalc(activeBlock.exerciseType, activeBlock.logistiqueBankRevision)
-  const theoryViews = ['complet', 'resume', ...(hasFalc ? ['falc'] as const : []), ...theoryOptions] as const
   const presentation = logistiquePresentationFor(activeBlock)
   const supportsPresentation = (logistics?.kind === 'verification' || logistics?.kind === 'maths' || logistics?.kind === 'situation') &&
     !(evalMode && activeBlock.logistiqueEvaluation?.mode === 'histoire')
@@ -1319,40 +1314,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {isLogistiqueTheory && (hasSummary || hasFalc || theoryOptions.length > 0 || libreMode && theoryView === 'resume') && (
-                <div className="mode-toggle-block">
-                  <b>Version de la théorie</b>
-                  <div className={`mode-toggle is-${Math.min(theoryViews.length, 3)}`} role="group" aria-label="Version de la théorie">
-                    {theoryViews.map((view) => (
-                      <button
-                        key={view}
-                        type="button"
-                        className={[theoryView === view ? 'active' : '',
-                          theoryViews.length > 3 && theoryOptions.some((option) => option === view) ? 'logistique-theory-option' : '',
-                        ].filter(Boolean).join(' ')}
-                        aria-pressed={theoryView === view}
-                        disabled={view === 'resume' && !hasSummary}
-                        onClick={() => {
-                          if (view === theoryView) return
-                          if (activeBlock.libreItems?.length &&
-                            !window.confirm('Changer de version et remplacer le contenu personnalisé de cette activité ?')) return
-                          updatePage({
-                            logistiqueTheoryView: view,
-                            columns: 1,
-                            libreItems: undefined,
-                            libreInstruction: undefined,
-                            tcfPageBreakAfter: undefined,
-                          })
-                        }}
-                      >
-                        {view === 'complet' ? 'Complet' : view === 'resume' ? 'Résumé' : view === 'falc' ? 'FALC' : logistiqueTheoryOptionLabels[view]}
-                      </button>
-                    ))}
-                  </div>
-                  {!hasSummary && <small className="muted">Résumé indisponible dans cette révision.</small>}
-                </div>
-              )}
-
+              {isLogistiqueTheory && <LogistiqueTheoryFields block={activeBlock} update={updatePage} />}
     </>
   )
 }

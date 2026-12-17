@@ -6,7 +6,7 @@ import { generateLogistique, logistiqueHasFalc, logistiqueHasTheoryOption, logis
 
 export function validLogistiquePages(pages: readonly PageConfig[]): boolean {
   return validLogistiqueCataloguePages(pages) && pages.every((page) =>
-    !isLogistiqueDomain(page.domain) || pageBlocks(page).every((block) =>
+    !isLogistiqueDomain(page.domain) || [page, ...(page.extraBlocks ?? [])].every((block) =>
       logistiquePublication(block.logistiqueBankRevision) &&
       (block.logistiqueTheoryView !== 'falc' || logistiqueHasFalc(block.exerciseType, block.logistiqueBankRevision)) &&
       (block.logistiqueTheoryView !== 'resume' || logistiqueHasSummary(block.exerciseType, block.logistiqueBankRevision)) &&
