@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { ShapeIllustration } from './illustrated/shape-summary'
 import { shapeStudyById } from '@/math/shape-properties'
 import { DraftCorrection } from './draft-correction'
@@ -72,6 +73,7 @@ export function GeoBlock({
               className={`draft-pad ${stack ? '' : 'draft-pad-geo '}${draftGrid ? 'with-grid' : 'plain'}`}
               aria-label="Zone de brouillon"
             >
+              <FrameNumber />
               {padCorrection ? (
                 <DraftCorrection><strong className="filled-answer draft-pad-answer">{padCorrection}</strong></DraftCorrection>
               ) : null}
@@ -154,6 +156,7 @@ export function GeoBlock({
       )}
       {(item.calcAnswer || item.responseAnswer) && !item.propertyLines ? (
         <div className={`draft-pad draft-pad-geo ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
+          <FrameNumber />
           {show && item.calcAnswer ? (
             <DraftCorrection><strong className="filled-answer draft-pad-answer">{item.calcAnswer}</strong></DraftCorrection>
           ) : null}

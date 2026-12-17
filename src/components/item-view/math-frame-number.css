@@ -1,0 +1,96 @@
+/* Une seule carte encadre déjà toute la question. Le numéro partage sa
+   cellule sans déplacer le bord droit, les outils d'édition ou le corrigé. */
+:is([data-worksheet-domain="algèbre"], [data-worksheet-domain="géométrie"])
+.exercise-item:has(> .item-number + .item-content > :only-child:is(
+  .practice-math-card, .measurement-unit-card, .missing-number-card,
+  .fraction-strip-card, .frac-shape-card, .picture-pair.is-parcels,
+  .geo-block[data-property-shape], .geo-name-card
+)) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+
+  & > .item-number {
+    grid-area: 1 / 1;
+    place-self: start;
+    z-index: 1;
+    margin: .32em 0 0 .4em;
+    line-height: 1.25;
+  }
+  & > .item-content {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  & > .item-content > :only-child {
+    padding-inline-start: calc(1.95em + var(--ex-num-gap, 4px));
+  }
+}
+
+/* Conserver les carreaux carrés et réserver la même marge au corrigé. */
+.pythagoras-work:has(> .item-number) {
+  position: relative;
+  padding-inline-start: 2.35em;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+.draft-pad:has(> .item-number) {
+  --number-gutter: calc(1.65em + var(--ex-num-gap, 4px));
+  box-sizing: content-box;
+  width: calc(100% - var(--number-gutter) - 2px);
+  padding-inline-start: var(--number-gutter);
+  background-origin: content-box;
+  background-clip: content-box;
+}
+:is(.draft-pad, .pythagoras-work) > .item-number {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--number-gutter, 2em);
+  min-width: 0;
+  justify-content: center;
+  padding-top: .18em;
+  font-size: inherit;
+  line-height: 1.2;
+  border-inline-end: 1px solid #d6d4da !important;
+}
+.draft-pad > .item-number ~ .draft-correction-overlay {
+  inset-inline-start: calc(var(--number-gutter) + 5px);
+}
+
+/* Une réponse courte unique conserve sa largeur d'écriture. */
+.math-ruler-measurement:has(.math-ruler-answer > .item-number) {
+  grid-template-columns: minmax(0, 1fr) 5.9em 1.8em;
+}
+.picture-place-aligned > .picture-answer:has(> .item-number) { width: calc(12mm + 1.9em); }
+.item-content .numeracy-blank:has(> .item-number) { min-width: calc(14mm + 1.9em); }
+:is(.math-ruler-answer, .picture-answer, .numeracy-blank):has(> .item-number) {
+  display: inline-grid;
+  grid-template-columns: 1.9em minmax(0, 1fr);
+  place-items: center;
+  padding: 0;
+}
+:is(.math-ruler-answer, .picture-answer, .numeracy-blank) > .item-number {
+  align-self: stretch;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  line-height: 1;
+  font-size: .85em;
+  border-inline-end: 1px solid #d6d4da !important;
+}
+
+.numeracy-fly-frame:has(> .item-number) {
+  position: relative;
+  padding-inline-start: 2em;
+}
+:is(.numeracy-fly-frame, .numeracy-riddle-numbers) > .item-number {
+  position: absolute;
+  top: .25em;
+  left: .32em;
+  font-size: .9em;
+  line-height: 1;
+}
+.numeracy-riddle-numbers:has(> .item-number) { --riddle-offset: 1.5em; }
+.numeracy-riddle-numbers b {
+  /* Les coordonnées sont relatives à la zone de réponse, sous le numéro. */
+  top: calc(var(--riddle-offset, 0px) + (100% - var(--riddle-offset, 0px)) * var(--riddle-y));
+}

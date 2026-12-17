@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { renderActivityPrompt, renderSheetCopy, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, sortedWorkshopNumbers, squareCollection, type NumberWorkshop } from '@/math/numeracy-workshop'
@@ -21,7 +22,8 @@ import './numeracy-workshop.css'
 
 const colors = ['#e9ad20','#d7635b','#329cba','#7aa843','#8877ac']
 const total = ([a,b,c]:readonly number[]) => a!*100+b!*10+c!
-const blank = (value:string|number, solved:boolean) => <span className="numeracy-blank">{solved?value:' '}</span>
+const blank = (value: string | number, solved: boolean, numbered = false) =>
+  <span className="numeracy-blank">{numbered && <FrameNumber />}{solved ? value : ' '}</span>
 const flyPictures = [COUNT_PICTURES.fly, outlinedFly2, outlinedFly3, outlinedFly4, outlinedFly5]
 
 const swissMoney = [
@@ -218,6 +220,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
         </figure>)}
       </div>
       <div className="numeracy-fly-frame" role="group" aria-label="Mouches à colorier">
+        <FrameNumber />
         {data.options.map(({ text, color }, index) => <div key={text} className="numeracy-fly"
           data-frog-color={solved ? FROG_COLORS.find(frog => frog.color === color)?.name : undefined}>
           <img src={flyPictures[index % flyPictures.length]} alt="" />
@@ -246,10 +249,11 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
           {data.clues?.map(clue => <li key={clue}>{clue}</li>)}
         </ol>
         <div className="numeracy-riddle-numbers" role="group" aria-label="Nombres proposés">
+          <FrameNumber />
           {data.options.map(({ text, match }, index) => {
             const { x, y } = positions[index]!
             return <b key={text} data-match={solved && match || undefined}
-              style={{ left: `${100 * x / columns}%`, top: `${100 * y / rows}%` }}>{text}</b>
+              style={{ left: `${100 * x / columns}%`, '--riddle-y': y / rows } as CSSProperties}>{text}</b>
           })}
         </div>
       </div>
@@ -326,7 +330,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
             </Fragment>)}
           </dl>
           <dl className="numeracy-block-total">
-            <dt>Nombre total</dt><dd>{blank(value, solved)}</dd>
+            <dt>Nombre total</dt><dd>{blank(value, solved, true)}</dd>
           </dl>
         </div>
       </div>
@@ -337,7 +341,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
         {data.exchange&&<div className="numeracy-chips">
           {[Math.floor(value/100),Math.floor(value/10)%10,value%10].map((part,i)=><Fragment key={i}>{blank(part,solved)} {data.money?['billets de 100','billets de 10','pièces de 1'][i]:['plaques','barres','cubes'][i]}</Fragment>)}
         </div>}
-        <p>{data.money?'Somme totale':'Nombre total'} {blank(value,solved)} {data.money?'CHF':''}</p>
+        <p>{data.money?'Somme totale':'Nombre total'} {blank(value, solved, true)} {data.money?'CHF':''}</p>
       </div>
     }
     case 'collection': {
@@ -351,7 +355,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
             return <i key={cell} style={{ gridRow: Math.floor(cell / columns) + 1, gridColumn: cell % columns + 1 }} />
           })}
         </div>
-        <p>Nombre de carrés {blank(number, solved)}</p>
+        <p>Nombre de carrés {blank(number, solved, true)}</p>
       </div>
     }
     case 'throws': {
@@ -366,7 +370,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
           </div>)}
           {blank(total(tokens),solved)}
         </section>)}</div>
-        <p>Qui a gagné ? {blank(winners.join(' et '),solved)}</p>
+        <p>Qui a gagné ? {blank(winners.join(' et '), solved, true)}</p>
       </div>
     }
     case 'group':return <Group data={data} solved={solved}/>

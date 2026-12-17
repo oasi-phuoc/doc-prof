@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { DraftCorrection } from './draft-correction'
 import { renderMathInstruction, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
@@ -1207,6 +1208,7 @@ function ProblemCalculationField({ draftGrid, overlay, solution }: { draftGrid: 
   return <div className="problem-field">
     <span className="field-label">Calcul</span>
     <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
+      <FrameNumber />
       {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
     </div>
   </div>
@@ -1487,6 +1489,7 @@ export function EquationBlock({
         className={`draft-pad${item.equationIsolate ? ' draft-pad-short' : ''} ${draftGrid ? 'with-grid' : 'plain'}`}
         aria-label="Zone de développement"
       >
+        <FrameNumber />
         {show && development.length > 0 ? (
           <DraftCorrection><EquationCorrectionLines lines={development} operations={operations} /></DraftCorrection>
         ) : null}

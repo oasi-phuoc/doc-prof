@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { DraftCorrection } from './draft-correction'
 import type { ReactNode } from 'react'
 import { formatRelative } from '@/math/relative-practice'
@@ -397,6 +398,7 @@ export function AlgebraRow({
         className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`}
         aria-label="Zone de brouillon"
       >
+        <FrameNumber />
         {show && development.length > 0 ? (
           <DraftCorrection><AlgebraDevelopmentLines lines={development} operations={operations} /></DraftCorrection>
         ) : show && !answerBelow && (item.calcAnswer || item.answer) ? (

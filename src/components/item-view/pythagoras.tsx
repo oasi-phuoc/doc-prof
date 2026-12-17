@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import { pythagorasDiagramAlt, pythagorasDrawing } from '@/math/pythagoras-drawings'
 import { pythagorasContext, pythagorasCorrection, triangleCheck, triangleSideNames, type PythagorasPractice } from '@/math/pythagoras'
@@ -7,6 +8,7 @@ import './pythagoras.css'
 
 function PythagorasWork({ steps, show }: { steps: readonly string[]; show: boolean }) {
   return <div className="pythagoras-work" aria-label="Calcul">
+    <FrameNumber />
     {show && steps.map(step => <p key={step}>{step}</p>)}
   </div>
 }

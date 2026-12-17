@@ -1,4 +1,6 @@
-import { ROOT_CALCULATE_COMPLETE, ROOT_OPERATIONS, ROOT_SIMPLIFY } from '@/math/root-practice'
+import { hasPowerDraft } from './math-answer-frame'
+import { FrameNumber } from './math-frame-number'
+import { ROOT_CALCULATE_COMPLETE, ROOT_SIMPLIFY } from '@/math/root-practice'
 import { FractionAnswerBlank, FractionStack, FractionView, renderMathText } from '@/components/math/FractionView'
 import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
@@ -11,7 +13,7 @@ import { VisualShapesView } from './visual-shapes'
 import { PythagorasView } from './pythagoras'
 import { OperationPropertiesView } from './operation-properties'
 import { powerNotation, powerProduct, type PowerPractice } from '@/math/power-practice'
-import { POWER_CALCULATE, POWER_OPERATIONS, POWER_SIMPLIFY } from '@/math/power-templates'
+import { POWER_CALCULATE, POWER_SIMPLIFY } from '@/math/power-templates'
 import { NumberCrosswordsView } from './number-crosswords'
 import cubePicture from '@/math/media/base-ten/cube.png'
 import { PictureAnswer, TileGrid } from './picture-elements'
@@ -502,9 +504,9 @@ export function WorksheetPracticeView({ activity, show, powerColumnSample }: { a
     const [expression, response] = lines[0] ?? []
     if (typeof expression === 'string' && response && typeof response !== 'string') {
       const formula = expression.replace(/\s*=\s*$/, '')
-      if ((template.startsWith(POWER_OPERATIONS + '-') || template.startsWith(ROOT_OPERATIONS + '-'))) return <div className="power-development" data-power-template={template}>
+      if (hasPowerDraft(activity.powerQuestion)) return <div className="power-development" data-power-template={template}>
         <strong>{renderMathText(formula)}</strong>
-        <div className="draft-pad with-grid" aria-label="Grille de développement" />
+        <div className="draft-pad with-grid" aria-label="Grille de développement"><FrameNumber /></div>
         <div className="power-result">Résultat : <span>{show && renderMathText(response.answer)}</span></div>
       </div>
       if ((template.startsWith(POWER_SIMPLIFY + '-') || template.startsWith(ROOT_SIMPLIFY + '-'))) return <div className="power-simplify" data-power-template={template}>

@@ -146,7 +146,7 @@ export function CountingActivityView({ activity, show }: { activity: CountingAct
     <span><strong>{units}</strong> unité{units > 1 ? 's' : ''}</span>
     {activity.writingVariant === 'entourer'
       ? <span className="picture-place-choices">{candidates.map(number => <ChoiceNumber key={number} value={number} selected={show && number === value} />)}</span>
-      : <PictureAnswer value={show ? value : undefined} label="Nombre représenté" />}
+      : <PictureAnswer numbered value={show ? value : undefined} label="Nombre représenté" />}
   </p>
   const parts = <Decomposition tens={tens} units={units} reverse={reversed} hide={hideParts} show={show} />
   if (form === 'tiles') return <div className="picture-tile-activity">

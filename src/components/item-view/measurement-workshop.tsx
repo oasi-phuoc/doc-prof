@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { balanceKilograms, type DrawingMark, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
 import { MEASURED_SEGMENT_ANSWER_PADDING, MEASURED_SEGMENT_DIFFERENCE_PROMPT, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
@@ -251,7 +252,7 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
     <MeasurementDrawing activity={activity} show={show} alt="Rapporteur avec deux graduations et un angle à mesurer" />
     <div className="protractor-practice-questions">{questions}</div>
   </div>
-  const draft = activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />
+  const draft = activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul"><FrameNumber /></div>
   return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}${stripExercise ? ' unit-strip-practice' : ''}`}
     data-two-units={Boolean(twoUnits) || undefined} data-hidden-perimeter={Boolean(hiddenPerimeter) || undefined}>
     {unitStrip && <p className="unit-strip-instruction">{renderMathInstruction(
