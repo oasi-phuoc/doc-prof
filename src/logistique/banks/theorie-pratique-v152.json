@@ -1,0 +1,1367 @@
+{
+  "100": {
+    "goal": "Je suis un colis du quai au client.",
+    "words": [
+      [
+        "Réception",
+        "Arrivée de la marchandise."
+      ],
+      [
+        "Expédition",
+        "Envoi de la marchandise au client."
+      ]
+    ],
+    "prompt": "Un camion apporte des cartons. À quel poste commence le contrôle ?",
+    "answer": "Au poste de réception. Le contrôle commence à l’arrivée."
+  },
+  "101": {
+    "goal": "Je prévois le temps nécessaire pour livrer.",
+    "words": [
+      [
+        "Relais",
+        "Lieu où on changeait les chevaux."
+      ],
+      [
+        "Délai",
+        "Temps prévu pour faire le travail."
+      ]
+    ],
+    "prompt": "Un trajet dure 4 h. Un arrêt dure 1 h. Calculez la durée totale.",
+    "answer": "4 h + 1 h = 5 h. Le temps d’arrêt fait partie du trajet."
+  },
+  "102": {
+    "goal": "Je retrouve les personnes qui participent à la livraison.",
+    "words": [
+      [
+        "Fournisseur",
+        "Entreprise qui fournit les produits."
+      ],
+      [
+        "Transporteur",
+        "Entreprise qui déplace les produits."
+      ]
+    ],
+    "prompt": "Une usine fabrique les vis. Une autre entreprise les livre. Qui organise le trajet ?",
+    "answer": "Le transporteur organise le trajet des vis."
+  },
+  "103": {
+    "goal": "Je vérifie que la livraison répond à la commande.",
+    "words": [
+      [
+        "Commande",
+        "Ce que le client demande."
+      ],
+      [
+        "Conformité",
+        "Respect de ce qui est demandé."
+      ]
+    ],
+    "prompt": "L’atelier demande 8 caisses. Il en reçoit 7 au bon endroit. Que manque-t-il ?",
+    "answer": "Il manque 1 caisse. Le lieu est juste, mais la quantité est incorrecte."
+  },
+  "104": {
+    "goal": "Je distingue ce qui se déplace et ce qui est annoncé.",
+    "words": [
+      [
+        "Flux",
+        "Ce qui circule entre deux endroits."
+      ],
+      [
+        "Suivi",
+        "Informations sur les étapes du trajet."
+      ]
+    ],
+    "prompt": "Un colis arrive. Le client reçoit un message. Nommez les deux flux.",
+    "answer": "Le colis fait partie du flux de marchandises. Le message fait partie du flux d’informations."
+  },
+  "105": {
+    "goal": "Je protège les produits selon leurs besoins.",
+    "words": [
+      [
+        "Fragile",
+        "Qui peut se casser facilement."
+      ],
+      [
+        "Limite",
+        "Valeur à ne pas dépasser."
+      ]
+    ],
+    "prompt": "Un produit doit rester entre 2 et 6 °C. Vous lisez 8 °C. Que faites-vous ?",
+    "answer": "Je signale les 8 °C et garde le produit en attente du contrôle prévu."
+  },
+  "106": {
+    "goal": "Je trie les déchets au bon endroit.",
+    "words": [
+      [
+        "Tri",
+        "Séparation des déchets par catégorie."
+      ],
+      [
+        "Recyclage",
+        "Transformation d’un déchet en matière réutilisable."
+      ]
+    ],
+    "prompt": "Le site sépare papier et plastique. Où va le film retiré du carton ?",
+    "answer": "Le film va dans la filière du plastique selon la consigne du site."
+  },
+  "107": {
+    "goal": "Je reconnais un déchet qui demande un traitement spécial.",
+    "words": [
+      [
+        "Déchet spécial",
+        "Déchet qui exige des précautions particulières."
+      ],
+      [
+        "Étiquette",
+        "Indications portées sur le récipient."
+      ]
+    ],
+    "prompt": "Vous trouvez un bidon sans étiquette. Pouvez-vous le vider ?",
+    "answer": "Non. Je le laisse fermé et demande au responsable de le faire identifier."
+  },
+  "108": {
+    "goal": "Je cherche comment produire moins de déchets.",
+    "words": [
+      [
+        "Réemploi",
+        "Nouvelle utilisation du même objet."
+      ],
+      [
+        "Bilan",
+        "Résultats réunis pour une période."
+      ]
+    ],
+    "prompt": "Le dépôt utilise 12 kg de film puis 9 kg pour le même travail. Calculez l’économie.",
+    "answer": "12 − 9 = 3 kg de film en moins."
+  },
+  "109": {
+    "goal": "Je protège les informations des clients.",
+    "words": [
+      [
+        "Donnée personnelle",
+        "Information liée à une personne."
+      ],
+      [
+        "Droit d’accès",
+        "Autorisation de consulter un dossier."
+      ]
+    ],
+    "prompt": "Une personne inconnue demande la liste des adresses. Que vérifiez-vous ?",
+    "answer": "Je vérifie son identité et son autorisation avant tout partage."
+  },
+  "110": {
+    "goal": "Je retrouve un article après son déplacement.",
+    "words": [
+      [
+        "Emplacement",
+        "Place précise dans le dépôt."
+      ],
+      [
+        "Mouvement",
+        "Entrée, sortie ou déplacement enregistré."
+      ]
+    ],
+    "prompt": "Vous déplacez le bac R de A vers C. Quelle place indiquez-vous dans le système ?",
+    "answer": "C est la nouvelle place du bac R. Je confirme le déplacement de A vers C."
+  },
+  "201": {
+    "goal": "Je vérifie que j’ai compris la demande du client.",
+    "words": [
+      [
+        "Besoin",
+        "Ce qui est utile au client."
+      ],
+      [
+        "Reformuler",
+        "Redire avec ses propres mots."
+      ]
+    ],
+    "prompt": "Le client dit « Il manque un colis ». Quelle question lui posez-vous ?",
+    "answer": "Par exemple, « Combien de colis avez-vous reçus et combien en attendiez-vous ? »"
+  },
+  "202": {
+    "goal": "J’accueille une personne en sécurité.",
+    "words": [
+      [
+        "Accueil",
+        "Premier contact avec une personne."
+      ],
+      [
+        "Posture",
+        "Façon de se tenir."
+      ]
+    ],
+    "prompt": "Une visiteuse attend dans le passage des chariots. Que lui dites-vous ?",
+    "answer": "« Bonjour. Pour votre sécurité, veuillez attendre dans la zone balisée. »"
+  },
+  "203": {
+    "goal": "J’utilise un conseil pour améliorer mon travail.",
+    "words": [
+      [
+        "Retour",
+        "Avis donné après une action."
+      ],
+      [
+        "Objectif",
+        "Résultat que je cherche à atteindre."
+      ]
+    ],
+    "prompt": "Vous oubliez parfois de fermer le bac. Quel geste pouvez-vous ajouter ?",
+    "answer": "Je vérifie la fermeture du bac avant chaque déplacement."
+  },
+  "204": {
+    "goal": "Je lis le résultat d’une enquête sans le généraliser.",
+    "words": [
+      [
+        "Marché",
+        "Ensemble des vendeurs et des acheteurs."
+      ],
+      [
+        "Enquête",
+        "Questions posées à un groupe de personnes."
+      ]
+    ],
+    "prompt": "Sur 10 clients interrogés, 7 préfèrent le matin. Est-ce le choix de tous les clients ?",
+    "answer": "Non. Seuls 7 des 10 clients interrogés ont donné cette réponse."
+  },
+  "205": {
+    "goal": "Je vérifie que le stock suffit pour une offre.",
+    "words": [
+      [
+        "Promotion",
+        "Offre spéciale limitée dans le temps."
+      ],
+      [
+        "Demande",
+        "Quantité souhaitée par les clients."
+      ]
+    ],
+    "prompt": "On annonce 50 lots. Il en reste 38. Combien de lots manque-t-il ?",
+    "answer": "50 − 38 = 12 lots. Je signale le manque avant de confirmer l’offre."
+  },
+  "206": {
+    "goal": "Je donne un message clair et je vérifie sa réception.",
+    "words": [
+      [
+        "Émetteur",
+        "Personne qui envoie le message."
+      ],
+      [
+        "Destinataire",
+        "Personne qui reçoit le message."
+      ]
+    ],
+    "prompt": "« Mettez ça là. » Précisez l’objet et le lieu pour votre collègue.",
+    "answer": "Par exemple, « Déposez le bac bleu au quai 3. »"
+  },
+  "207": {
+    "goal": "Je pose une question avant de conseiller le client.",
+    "words": [
+      [
+        "Conseil",
+        "Aide pour faire un choix."
+      ],
+      [
+        "Contrainte",
+        "Condition à respecter."
+      ]
+    ],
+    "prompt": "Le client cherche un carton pour un écran. Que demandez-vous en premier ?",
+    "answer": "Je demande les dimensions de l’écran et la protection nécessaire."
+  },
+  "208": {
+    "goal": "Je confirme avec le client ce qu’il achète.",
+    "words": [
+      [
+        "Vente",
+        "Échange d’un produit contre un prix."
+      ],
+      [
+        "Confirmation",
+        "Accord sur les détails convenus."
+      ]
+    ],
+    "prompt": "Le client veut 3 bacs pour jeudi. Reformulez sa demande.",
+    "answer": "« Vous souhaitez 3 bacs pour jeudi. Est-ce bien cela ? »"
+  },
+  "209": {
+    "goal": "Je note ce qui ne va pas après la vente.",
+    "words": [
+      [
+        "Réclamation",
+        "Problème signalé par un client."
+      ],
+      [
+        "Dossier",
+        "Documents réunis pour une demande."
+      ]
+    ],
+    "prompt": "Le client reçoit un bac fissuré. Quelle preuve pouvez-vous demander ?",
+    "answer": "Une photo du défaut avec la référence de la livraison permet de retrouver le dossier."
+  },
+  "301": {
+    "goal": "Je compare deux façons d’obtenir un produit.",
+    "words": [
+      [
+        "Approvisionnement",
+        "Moyens utilisés pour obtenir ce qui manque."
+      ],
+      [
+        "Sous-traitance",
+        "Travail confié à une autre entreprise."
+      ]
+    ],
+    "prompt": "Il faut une pièce demain. L’atelier a besoin de 3 jours. Le fournisseur livre demain. Quelle solution respecte le délai ?",
+    "answer": "L’achat au fournisseur respecte le délai annoncé."
+  },
+  "302": {
+    "goal": "Je compare le prix complet de deux offres.",
+    "words": [
+      [
+        "Offre",
+        "Prix et conditions proposés."
+      ],
+      [
+        "Frais de port",
+        "Prix du transport."
+      ]
+    ],
+    "prompt": "A demande 40 CHF plus 8 CHF de port. B demande 46 CHF, port compris. Qui coûte moins cher ?",
+    "answer": "A coûte 48 CHF. B coûte 46 CHF. B coûte 2 CHF de moins."
+  },
+  "303": {
+    "goal": "Je contrôle les colis à leur arrivée.",
+    "words": [
+      [
+        "Bulletin de livraison",
+        "Liste des articles envoyés."
+      ],
+      [
+        "Écart",
+        "Différence entre ce qui est prévu et reçu."
+      ]
+    ],
+    "prompt": "Le bulletin annonce 5 colis. Vous en comptez 6. Quelle remarque notez-vous ?",
+    "answer": "6 colis reçus pour 5 annoncés. Je vérifie le destinataire du colis en plus."
+  },
+  "304": {
+    "goal": "Je vérifie qu’un envoi est bien pour mon dépôt.",
+    "words": [
+      [
+        "Référence",
+        "Code qui permet de retrouver un article."
+      ],
+      [
+        "Site",
+        "Lieu précis de livraison."
+      ]
+    ],
+    "prompt": "Le nom de l’entreprise est juste, mais la ville est différente. Validez-vous la réception ?",
+    "answer": "Non. Je compare l’adresse avec la commande et fais clarifier la destination."
+  },
+  "305": {
+    "goal": "Je prépare le quai avant de décharger.",
+    "words": [
+      [
+        "Quai",
+        "Zone de chargement et de déchargement."
+      ],
+      [
+        "Immobiliser",
+        "Empêcher le véhicule de bouger."
+      ]
+    ],
+    "prompt": "Le camion est à quai. Son immobilisation reste à confirmer. Pouvez-vous entrer avec l’engin ?",
+    "answer": "Non. Je fais confirmer l’immobilisation et les contrôles de sécurité prévus."
+  },
+  "306": {
+    "goal": "Je sépare les supports acceptés et refusés.",
+    "words": [
+      [
+        "Support de charge",
+        "Matériel qui porte les produits."
+      ],
+      [
+        "Échange",
+        "Remise de supports équivalents en retour."
+      ]
+    ],
+    "prompt": "Sur 8 palettes, 2 sont refusées à l’échange. Que notez-vous sur le bulletin ?",
+    "answer": "6 palettes acceptées et 2 refusées. Je note le motif et fais valider le décompte."
+  },
+  "307": {
+    "goal": "Je décris un dommage et je garde une preuve.",
+    "words": [
+      [
+        "Réserve",
+        "Remarque écrite lors de la réception."
+      ],
+      [
+        "Constat",
+        "Description précise de ce que je vois."
+      ]
+    ],
+    "prompt": "Le chauffeur est présent. La caisse R a un angle cassé. Que faites-vous avant son départ ?",
+    "answer": "Je note la référence et le défaut. Je prends des photos et je demande au chauffeur de signer le constat avec moi."
+  },
+  "308": {
+    "goal": "Je trouve la masse du produit sans son emballage.",
+    "words": [
+      [
+        "Tare",
+        "Masse du récipient vide."
+      ],
+      [
+        "Masse nette",
+        "Masse du produit seul."
+      ]
+    ],
+    "prompt": "Le bac plein pèse 19 kg. Le bac vide pèse 4 kg. La balance n’est pas tarée. Calculez la masse nette.",
+    "answer": "19 kg − 4 kg = 15 kg. Seul le produit pèse 15 kg."
+  },
+  "309": {
+    "goal": "Je compare une mesure aux limites autorisées.",
+    "words": [
+      [
+        "Tolérance",
+        "Écart accepté autour de la valeur prévue."
+      ],
+      [
+        "Défaut",
+        "Élément qui ne respecte pas la demande."
+      ]
+    ],
+    "prompt": "La longueur acceptée va de 19 à 21 mm. La pièce mesure 22 mm. Est-elle conforme ?",
+    "answer": "Non. Elle dépasse la limite de 1 mm. Je la mets à part et je signale l’écart."
+  },
+  "310": {
+    "goal": "Je garde le numéro du lot quand je change l’emballage.",
+    "words": [
+      [
+        "Lot",
+        "Produits suivis ensemble."
+      ],
+      [
+        "Traçabilité",
+        "Possibilité de retrouver le parcours d’un produit."
+      ]
+    ],
+    "prompt": "Vous répartissez le lot M dans 3 bacs. Où indiquez-vous le lot ?",
+    "answer": "J’indique M sur chacun des 3 bacs et je conserve le lien dans le système."
+  },
+  "311": {
+    "goal": "Je choisis quand commander une marchandise.",
+    "words": [
+      [
+        "Réserve",
+        "Quantité gardée pour un prochain besoin."
+      ],
+      [
+        "Sur commande",
+        "Achat lancé après une demande précise."
+      ]
+    ],
+    "prompt": "Les mêmes vis servent chaque jour. Le délai de livraison est long. À quoi sert une réserve ?",
+    "answer": "Elle permet de continuer le travail en attendant la prochaine livraison."
+  },
+  "312": {
+    "goal": "Je trouve la quantité disponible pour une commande.",
+    "words": [
+      [
+        "Stock physique",
+        "Tout ce qui est présent au dépôt."
+      ],
+      [
+        "Réservation",
+        "Quantité gardée pour une demande précise."
+      ]
+    ],
+    "prompt": "Sur 30 pièces, 8 sont réservées et 2 autres sont bloquées. Combien sont libres ?",
+    "answer": "30 − 8 − 2 = 20 pièces disponibles."
+  },
+  "401": {
+    "goal": "Je vérifie que la réserve suffit jusqu’à la livraison.",
+    "words": [
+      [
+        "Rupture",
+        "Moment où un article demandé manque."
+      ],
+      [
+        "Stock de sécurité",
+        "Réserve prévue pour faire face à un imprévu."
+      ]
+    ],
+    "prompt": "L’atelier utilise 5 filtres par jour. Il en reste 12. A-t-il assez de filtres pour 3 jours ?",
+    "answer": "Il faut 3 × 5 = 15 filtres. Il manque 3 filtres."
+  },
+  "402": {
+    "goal": "Je range les produits selon leur étape de fabrication.",
+    "words": [
+      [
+        "Matière première",
+        "Matière utilisée pour fabriquer un produit."
+      ],
+      [
+        "Produit fini",
+        "Produit prêt à être vendu ou livré."
+      ]
+    ],
+    "prompt": "Une table attend encore ses pieds. Est-elle prête pour le stock des produits finis ?",
+    "answer": "Non. La fabrication est en cours. La table va dans la zone prévue pour les produits à terminer."
+  },
+  "403": {
+    "goal": "Je choisis une façon sûre de ranger les colis.",
+    "words": [
+      [
+        "Empiler",
+        "Poser des objets les uns sur les autres."
+      ],
+      [
+        "Rayonnage",
+        "Meuble avec plusieurs niveaux de rangement."
+      ]
+    ],
+    "prompt": "Une caisse porte le symbole « Ne pas empiler ». Que laissez-vous au-dessus ?",
+    "answer": "Je laisse le dessus libre. Je ne pose aucune autre charge sur cette caisse."
+  },
+  "404": {
+    "goal": "Je choisis un local adapté à la marchandise.",
+    "words": [
+      [
+        "Humidité",
+        "Quantité d’eau présente dans l’air."
+      ],
+      [
+        "Prescription",
+        "Règle à respecter."
+      ]
+    ],
+    "prompt": "Les sacs doivent rester au sec. Une fuite touche le rayon prévu. Que faites-vous ?",
+    "answer": "Je signale la fuite et demande un emplacement sec autorisé."
+  },
+  "405": {
+    "goal": "Je repère un danger avant de circuler.",
+    "words": [
+      [
+        "Danger",
+        "Ce qui peut causer une blessure."
+      ],
+      [
+        "Prévention",
+        "Action qui évite un accident."
+      ]
+    ],
+    "prompt": "Une palette bloque le passage piéton. Quelle est votre première action ?",
+    "answer": "Je m’arrête en sécurité et je signale le passage bloqué. Je prends un trajet autorisé."
+  },
+  "406": {
+    "goal": "Je choisis le bon lot à prélever.",
+    "words": [
+      [
+        "FIFO",
+        "Le lot entré en premier sort en premier."
+      ],
+      [
+        "FEFO",
+        "Le lot qui expire le plus tôt sort en premier."
+      ]
+    ],
+    "prompt": "Le lot A arrive lundi et expire le 20 mai. B arrive mardi et expire le 15 mai. Les deux sont libres. Qui sort en FEFO ?",
+    "answer": "B sort en FEFO car il expire le 15 mai. Avec FIFO, A sortirait en premier."
+  },
+  "407": {
+    "goal": "Je choisis le matériel adapté au déplacement.",
+    "words": [
+      [
+        "Charge",
+        "Objet ou ensemble à déplacer."
+      ],
+      [
+        "Capacité",
+        "Charge maximale autorisée dans les conditions prévues."
+      ]
+    ],
+    "prompt": "Un bac pèse 90 kg. Le chariot accepte 80 kg. Pouvez-vous le transporter ainsi ?",
+    "answer": "Non. La limite est dépassée de 10 kg. Je choisis un moyen adapté."
+  },
+  "408": {
+    "goal": "Je repère le trajet des marchandises dans le dépôt.",
+    "words": [
+      [
+        "Zone",
+        "Partie du dépôt prévue pour une tâche."
+      ],
+      [
+        "Flux",
+        "Déplacement de marchandises ou de personnes."
+      ]
+    ],
+    "prompt": "Les retours traversent le passage des commandes prêtes. Quel risque signalez-vous ?",
+    "answer": "Les marchandises peuvent se mélanger. Je signale le croisement pour séparer les trajets."
+  },
+  "409": {
+    "goal": "Je vérifie si l’engin peut lever la charge prévue.",
+    "words": [
+      [
+        "Levage",
+        "Action de monter une charge."
+      ],
+      [
+        "Plaque de charge",
+        "Tableau des limites de l’engin."
+      ]
+    ],
+    "prompt": "Vous devez déposer un bac en hauteur. Le poids seul suffit-il pour choisir l’engin ?",
+    "answer": "Non. Je vérifie aussi la hauteur et la position de la charge sur la plaque de l’engin."
+  },
+  "410": {
+    "goal": "Je choisis le trajet d’un convoyeur.",
+    "words": [
+      [
+        "Convoyeur",
+        "Installation qui déplace des objets."
+      ],
+      [
+        "Pente",
+        "Montée ou descente du trajet."
+      ]
+    ],
+    "prompt": "Un carton reste coincé sur le convoyeur. Pouvez-vous le retirer pendant le mouvement ?",
+    "answer": "Non. Je reste à distance et fais appliquer la procédure de mise en sécurité."
+  },
+  "501": {
+    "goal": "Je classe les étapes qui donnent un produit fini.",
+    "words": [
+      [
+        "Production",
+        "Fabrication d’un produit."
+      ],
+      [
+        "Assemblage",
+        "Action de réunir plusieurs pièces."
+      ]
+    ],
+    "prompt": "Vous avez un cadre et deux roues. Quelle étape permet d’obtenir un vélo monté ?",
+    "answer": "L’assemblage réunit les pièces. Il faut encore vérifier le résultat."
+  },
+  "502": {
+    "goal": "Je repère le poste qui ralentit la fabrication.",
+    "words": [
+      [
+        "Cadence",
+        "Nombre de pièces traitées par période."
+      ],
+      [
+        "File d’attente",
+        "Pièces qui attendent leur tour."
+      ]
+    ],
+    "prompt": "Un poste fournit 30 pièces par heure. Le suivant en traite 24. Combien de pièces s’ajoutent à la file en une heure ?",
+    "answer": "30 − 24 = 6 pièces en attente de plus."
+  },
+  "503": {
+    "goal": "Je distingue une pièce unique et une série.",
+    "words": [
+      [
+        "Série",
+        "Groupe de produits identiques."
+      ],
+      [
+        "Pièce unique",
+        "Produit fabriqué en un exemplaire."
+      ]
+    ],
+    "prompt": "L’atelier fabrique 200 poignées identiques. Quel mode de fabrication reconnaissez-vous ?",
+    "answer": "Une fabrication en série. La même pièce est répétée."
+  },
+  "504": {
+    "goal": "Je demande du matériel au bon moment.",
+    "words": [
+      [
+        "Seuil",
+        "Quantité qui déclenche une action."
+      ],
+      [
+        "Réapprovisionner",
+        "Remettre des pièces à disposition."
+      ]
+    ],
+    "prompt": "Il faut envoyer le signal dès qu’il reste 5 bacs. Le stock passe de 6 à 5. Que faites-vous ?",
+    "answer": "J’envoie le signal prévu pour demander de nouveaux bacs."
+  },
+  "505": {
+    "goal": "Je reconnais ce qui lance la production.",
+    "words": [
+      [
+        "Prévision",
+        "Besoin estimé pour plus tard."
+      ],
+      [
+        "Ordre de fabrication",
+        "Document qui demande de produire un lot."
+      ]
+    ],
+    "prompt": "L’atelier commence seulement quand le client commande. Quel événement lance le travail ?",
+    "answer": "La commande réelle du client lance la fabrication."
+  },
+  "506": {
+    "goal": "Je signale un défaut pour éviter qu’il se répète.",
+    "words": [
+      [
+        "Contrôle",
+        "Vérification d’un résultat."
+      ],
+      [
+        "Action corrective",
+        "Mesure prise pour supprimer la cause d’un défaut."
+      ]
+    ],
+    "prompt": "Le même trou manque sur plusieurs pièces du lot D. Que transmettez-vous au responsable ?",
+    "answer": "Je donne le lot D, le défaut observé, le poste, l’heure et le nombre de pièces concernées."
+  },
+  "601": {
+    "goal": "Je prélève la bonne référence et la bonne quantité.",
+    "words": [
+      [
+        "Prélèvement",
+        "Action de prendre les articles du stock."
+      ],
+      [
+        "Ligne de commande",
+        "Référence et quantité demandées."
+      ]
+    ],
+    "prompt": "Le bon demande 4 pièces K8. La case contient K6. Que faites-vous ?",
+    "answer": "Je ne prends pas les pièces K6. Je vérifie l’adresse et signale l’écart."
+  },
+  "602": {
+    "goal": "Je distingue le produit vendu et son emballage de transport.",
+    "words": [
+      [
+        "Emballage",
+        "Ce qui entoure et protège le produit."
+      ],
+      [
+        "Unité de vente",
+        "Ce que le client peut acheter séparément."
+      ]
+    ],
+    "prompt": "Un carton réunit 12 bouteilles vendues à la pièce. Quelle est l’unité de vente ?",
+    "answer": "Une bouteille. Le carton regroupe les 12 bouteilles pour les transporter."
+  },
+  "603": {
+    "goal": "Je vérifie que la charge reste en place.",
+    "words": [
+      [
+        "Arrimage",
+        "Moyens utilisés pour empêcher la charge de bouger."
+      ],
+      [
+        "Sangle",
+        "Bande qui sert à maintenir une charge."
+      ]
+    ],
+    "prompt": "Une sangle est coupée sur le bord. Pouvez-vous la mettre en tension ?",
+    "answer": "Non. Je la retire du service, signale le défaut et demande un matériel conforme."
+  },
+  "604": {
+    "goal": "Je reconnais le chemin entre le fabricant et le client.",
+    "words": [
+      [
+        "Vente directe",
+        "Le fabricant vend au client final."
+      ],
+      [
+        "Intermédiaire",
+        "Entreprise placée entre le fabricant et le client."
+      ]
+    ],
+    "prompt": "La ferme vend ses pommes au magasin qui les revend aux habitants. Qui est l’intermédiaire ?",
+    "answer": "Le magasin. Il achète les pommes à la ferme puis les revend."
+  },
+  "605": {
+    "goal": "Je lis les éléments d’une adresse postale.",
+    "words": [
+      [
+        "NPA",
+        "Numéro postal de la localité."
+      ],
+      [
+        "Expéditeur",
+        "Personne qui envoie le courrier."
+      ]
+    ],
+    "prompt": "Sur « 1950 Sion », quelle partie est le NPA ?",
+    "answer": "1950 est le NPA. Sion est la localité."
+  },
+  "606": {
+    "goal": "Je compare la masse du chargement à la limite du véhicule.",
+    "words": [
+      [
+        "Charge utile",
+        "Masse qu’un véhicule peut encore transporter selon ses limites."
+      ],
+      [
+        "Essieu",
+        "Ensemble qui porte les roues d’un même axe."
+      ]
+    ],
+    "prompt": "Deux palettes pèsent 400 kg chacune. Il reste 750 kg de charge autorisée. Peut-on charger les deux ?",
+    "answer": "Non. 2 × 400 = 800 kg. La limite serait dépassée de 50 kg."
+  },
+  "607": {
+    "goal": "Je retrouve le bon wagon sur une liste.",
+    "words": [
+      [
+        "Wagon",
+        "Véhicule ferroviaire qui transporte des marchandises."
+      ],
+      [
+        "Convoi",
+        "Ensemble de véhicules qui circulent ensemble."
+      ]
+    ],
+    "prompt": "La liste contient 9 wagons dont 2 vides. Combien transportent des marchandises ?",
+    "answer": "9 − 2 = 7 wagons chargés."
+  },
+  "608": {
+    "goal": "Je compare le délai complet de deux envois.",
+    "words": [
+      [
+        "Fret aérien",
+        "Marchandises transportées en avion."
+      ],
+      [
+        "Escale",
+        "Arrêt pendant le trajet."
+      ]
+    ],
+    "prompt": "Le vol dure 2 h. Les autres étapes durent 5 h. Quel délai prévoyez-vous au total ?",
+    "answer": "2 h + 5 h = 7 h. Il faut compter toutes les étapes."
+  },
+  "609": {
+    "goal": "Je suis un conteneur quand il change de bateau.",
+    "words": [
+      [
+        "Conteneur",
+        "Grande caisse de transport normalisée."
+      ],
+      [
+        "Port",
+        "Lieu où les bateaux chargent et déchargent."
+      ]
+    ],
+    "prompt": "Quel numéro comparez-vous avant et après le changement de bateau ?",
+    "answer": "Le numéro du conteneur. Il permet de suivre la même unité."
+  },
+  "610": {
+    "goal": "Je repère les changements de moyen de transport.",
+    "words": [
+      [
+        "Terminal",
+        "Lieu où les unités changent de moyen de transport."
+      ],
+      [
+        "Caisse mobile",
+        "Caisse transférable entre camion et train."
+      ]
+    ],
+    "prompt": "Une caisse passe du camion au train, puis à un autre camion. Comptez les transferts.",
+    "answer": "Deux transferts. Le contenu reste dans la même caisse mobile."
+  },
+  "611": {
+    "goal": "Je distingue le nombre de lignes et le nombre de pièces.",
+    "words": [
+      [
+        "Référence",
+        "Code d’un article."
+      ],
+      [
+        "Quantité",
+        "Nombre de pièces demandées."
+      ]
+    ],
+    "prompt": "La commande a une ligne de 3 stylos et une de 7 cahiers. Combien de lignes et de pièces voyez-vous ?",
+    "answer": "2 lignes et 3 + 7 = 10 pièces en tout."
+  },
+  "612": {
+    "goal": "Je prévois l’heure d’arrivée à chaque arrêt.",
+    "words": [
+      [
+        "Tournée",
+        "Suite de clients à livrer."
+      ],
+      [
+        "Créneau",
+        "Période prévue pour la livraison."
+      ]
+    ],
+    "prompt": "Le départ est à 9 h 10. Le trajet dure 25 min. À quelle heure arrivez-vous ?",
+    "answer": "9 h 10 + 25 min = 9 h 35."
+  },
+  "613": {
+    "goal": "Je contrôle le respect de l’heure promise.",
+    "words": [
+      [
+        "Engagement",
+        "Ce que le service promet au client."
+      ],
+      [
+        "Remise",
+        "Moment où le destinataire reçoit l’envoi."
+      ]
+    ],
+    "prompt": "Un envoi promis avant 12 h est remis à 12 h 08. Quel écart constatez-vous ?",
+    "answer": "La remise a lieu 8 minutes après midi. Je note le retard."
+  },
+  "614": {
+    "goal": "Je choisis un lieu de dépôt qui accepte mon envoi.",
+    "words": [
+      [
+        "Dépôt postal",
+        "Remise des envois au prestataire."
+      ],
+      [
+        "Heure limite",
+        "Dernière heure pour le service prévu."
+      ]
+    ],
+    "prompt": "Le dernier départ est à 16 h. Vous arrivez à 16 h 15. Que vérifiez-vous ?",
+    "answer": "Je vérifie le prochain départ ou un autre lieu de dépôt avant de promettre un délai."
+  },
+  "615": {
+    "goal": "Je trie les envois selon leur destination.",
+    "words": [
+      [
+        "Tri",
+        "Répartition des envois en groupes."
+      ],
+      [
+        "Destination",
+        "Lieu où l’envoi doit arriver."
+      ]
+    ],
+    "prompt": "Le sac est prévu pour 1000. Un pli porte 1200. Où le mettez-vous ?",
+    "answer": "Je cherche le contenant prévu pour 1200 selon le plan de tri."
+  },
+  "616": {
+    "goal": "Je repère les envois que la machine ne peut pas trier.",
+    "words": [
+      [
+        "Lecture automatique",
+        "Lecture de l’adresse par une machine."
+      ],
+      [
+        "Traitement manuel",
+        "Vérification faite par une personne."
+      ]
+    ],
+    "prompt": "Le code postal est illisible. Pouvez-vous choisir un bac au hasard ?",
+    "answer": "Non. Je dirige le pli vers le contrôle manuel prévu."
+  },
+  "617": {
+    "goal": "Je prépare les envois dans l’ordre de la tournée.",
+    "words": [
+      [
+        "Arrêt",
+        "Lieu où je dois distribuer un envoi."
+      ],
+      [
+        "Itinéraire",
+        "Chemin à suivre pendant la tournée."
+      ]
+    ],
+    "prompt": "Vous livrez la gare avant la mairie. Quel sac doit être accessible en premier ?",
+    "answer": "Le sac de la gare. Je prévois cet accès sans gêner la sécurité du chargement."
+  },
+  "618": {
+    "goal": "Je repère les dangers avant de descendre du véhicule.",
+    "words": [
+      [
+        "Obstacle",
+        "Objet qui bloque le passage."
+      ],
+      [
+        "Visibilité",
+        "Possibilité de voir et d’être vu."
+      ]
+    ],
+    "prompt": "Le chemin vers la boîte est couvert de glace. Quelle décision prenez-vous ?",
+    "answer": "Je ne m’engage pas sur la glace. Je cherche un accès sûr et signale le danger."
+  },
+  "619": {
+    "goal": "J’adapte ma conduite pour éviter les freinages brusques.",
+    "words": [
+      [
+        "Anticiper",
+        "Prévoir ce qui peut arriver."
+      ],
+      [
+        "Distance de sécurité",
+        "Espace nécessaire pour pouvoir s’arrêter."
+      ]
+    ],
+    "prompt": "Le feu passe au rouge au loin. Comment préparez-vous votre arrêt ?",
+    "answer": "Je relâche l’accélérateur et ralentis progressivement selon la circulation."
+  },
+  "620": {
+    "goal": "Je contrôle à qui je peux remettre un envoi.",
+    "words": [
+      [
+        "Justificatif",
+        "Document qui prouve une information."
+      ],
+      [
+        "Signature",
+        "Marque qui confirme la remise."
+      ]
+    ],
+    "prompt": "Un voisin veut prendre un envoi réservé au destinataire en personne. Que faites-vous ?",
+    "answer": "Je ne remets pas cet envoi au voisin. Je suis la procédure prévue en cas d’absence."
+  },
+  "621": {
+    "goal": "Je vérifie si un envoi peut suivre le client à sa nouvelle adresse.",
+    "words": [
+      [
+        "Réexpédition",
+        "Envoi du courrier à une autre adresse."
+      ],
+      [
+        "Mandat",
+        "Demande qui précise le service autorisé."
+      ]
+    ],
+    "prompt": "Le mandat commence le 10 mai. Le pli doit être distribué le 8 mai. Le mandat s’applique-t-il déjà ?",
+    "answer": "Non. Le 8 mai est avant le début du mandat."
+  },
+  "622": {
+    "goal": "Je contrôle le nombre de plis remis par une entreprise.",
+    "words": [
+      [
+        "Pli",
+        "Lettre ou document à envoyer."
+      ],
+      [
+        "Bordereau",
+        "Liste des envois déposés."
+      ]
+    ],
+    "prompt": "Le bordereau annonce 90 lettres. Vous en comptez 88. Que faites-vous avant de confirmer ?",
+    "answer": "Je recompte. Si l’écart reste de 2 lettres, je le fais vérifier avec le client."
+  },
+  "623": {
+    "goal": "Je vérifie le montant d’une facture de distribution.",
+    "words": [
+      [
+        "Tarif",
+        "Prix fixé pour un service."
+      ],
+      [
+        "Supplément",
+        "Montant ajouté au prix de base."
+      ]
+    ],
+    "prompt": "Le tarif fictif est de 2 CHF par pli. Un supplément unique de 5 CHF s’ajoute pour 6 plis. Calculez le total.",
+    "answer": "6 × 2 CHF + 5 CHF = 17 CHF. Le supplément compte une seule fois."
+  },
+  "624": {
+    "goal": "Je décris le contenu d’un colis pour la douane.",
+    "words": [
+      [
+        "Douane",
+        "Service qui contrôle les marchandises à la frontière."
+      ],
+      [
+        "Déclaration",
+        "Informations fournies pour le contrôle."
+      ]
+    ],
+    "prompt": "Le colis contient 3 pulls en coton. Le formulaire indique « objets ». Quel texte plus précis proposez-vous ?",
+    "answer": "« 3 pulls en coton ». Je complète aussi les autres données demandées, dont la valeur."
+  },
+  "625": {
+    "goal": "Je vérifie l’emballage et la lecture de l’adresse.",
+    "words": [
+      [
+        "Calage",
+        "Matière qui empêche le produit de bouger."
+      ],
+      [
+        "Adressage",
+        "Façon d’écrire et de placer l’adresse."
+      ]
+    ],
+    "prompt": "Un livre bouge dans une grande boîte. Que faites-vous avant de la fermer ?",
+    "answer": "Je choisis une boîte adaptée et je cale le livre pour limiter ses mouvements."
+  },
+  "626": {
+    "goal": "Je regroupe les envois sans les abîmer.",
+    "words": [
+      [
+        "Regroupement",
+        "Réunion de plusieurs envois compatibles."
+      ],
+      [
+        "Contenant",
+        "Bac ou support qui reçoit les envois."
+      ]
+    ],
+    "prompt": "Le tri permet de passer de 9 bacs à 6 sans surcharge. Combien de bacs libérez-vous ?",
+    "answer": "9 − 6 = 3 bacs libérés."
+  },
+  "627": {
+    "goal": "Je contrôle les supports qui reviennent au dépôt.",
+    "words": [
+      [
+        "Retour",
+        "Support qui revient après usage."
+      ],
+      [
+        "Réutilisable",
+        "Qui peut servir plusieurs fois."
+      ]
+    ],
+    "prompt": "Sur 20 bacs envoyés, 17 reviennent. Parmi eux, 2 sont abîmés. Combien restent à récupérer ?",
+    "answer": "20 − 17 = 3 bacs. Les 2 bacs abîmés sont déjà revenus. Je les mets à part."
+  },
+  "701": {
+    "goal": "Je compare le comptage au stock enregistré.",
+    "words": [
+      [
+        "Inventaire",
+        "Comptage et contrôle des articles."
+      ],
+      [
+        "Stock théorique",
+        "Quantité indiquée par le système."
+      ]
+    ],
+    "prompt": "Vous comptez 42 pièces. L’écran affiche 40. Calculez la quantité comptée moins la quantité affichée.",
+    "answer": "42 − 40 = +2 pièces. Je recompte avant de demander une correction."
+  },
+  "702": {
+    "goal": "Je calcule le coût pour une unité.",
+    "words": [
+      [
+        "Coût total",
+        "Ensemble des dépenses retenues."
+      ],
+      [
+        "Coût unitaire",
+        "Coût pour une seule unité."
+      ]
+    ],
+    "prompt": "Le traitement de 50 colis coûte 150 CHF. Quel est le coût par colis ?",
+    "answer": "150 CHF ÷ 50 = 3 CHF par colis."
+  },
+  "703": {
+    "goal": "Je retrouve le salaire net sur une fiche simple.",
+    "words": [
+      [
+        "Salaire brut",
+        "Montant avant les déductions."
+      ],
+      [
+        "Déduction",
+        "Montant retiré du salaire brut."
+      ]
+    ],
+    "prompt": "Le brut est de 4 000 CHF. Les déductions sont de 520 CHF. Calculez le net.",
+    "answer": "4 000 − 520 = 3 480 CHF nets dans cet exemple."
+  },
+  "704": {
+    "goal": "Je calcule un stock moyen avec deux relevés.",
+    "words": [
+      [
+        "Indicateur",
+        "Nombre qui aide à suivre le travail."
+      ],
+      [
+        "Moyenne",
+        "Somme des valeurs divisée par leur nombre."
+      ]
+    ],
+    "prompt": "Le stock est de 80 pièces au début et de 120 à la fin. Calculez la moyenne de ces deux relevés.",
+    "answer": "80 + 120 = 200. Puis 200 ÷ 2 = 100 pièces en moyenne."
+  },
+  "705": {
+    "goal": "Je vérifie si les recettes couvrent les coûts.",
+    "words": [
+      [
+        "Recette",
+        "Argent reçu pour une vente ou un service."
+      ],
+      [
+        "Résultat",
+        "Recettes moins coûts."
+      ]
+    ],
+    "prompt": "Le dépôt reçoit 900 CHF et dépense 840 CHF. Quel est le résultat ?",
+    "answer": "900 − 840 = 60 CHF. Le résultat est positif."
+  },
+  "801": {
+    "goal": "Je distingue le code du produit et celui de la palette.",
+    "words": [
+      [
+        "GTIN",
+        "Numéro qui identifie une référence de produit."
+      ],
+      [
+        "SSCC",
+        "Numéro unique d’une unité de transport."
+      ]
+    ],
+    "prompt": "Trois palettes portent le même produit. Combien de SSCC distincts leur faut-il ?",
+    "answer": "3 SSCC. Chaque palette est suivie séparément. Les articles identiques gardent le même GTIN."
+  },
+  "802": {
+    "goal": "Je lis le suivi d’un transport.",
+    "words": [
+      [
+        "Capteur",
+        "Appareil qui mesure une valeur."
+      ],
+      [
+        "Relevé",
+        "Valeur enregistrée à un moment précis."
+      ]
+    ],
+    "prompt": "À 9 h, le capteur indique 3 °C. À 11 h, il indique 7 °C. De combien la température a-t-elle augmenté ?",
+    "answer": "7 − 3 = 4 °C. Je compare ensuite les valeurs aux limites du produit."
+  },
+  "803": {
+    "goal": "Je retrouve la bonne information dans le logiciel.",
+    "words": [
+      [
+        "Fiche article",
+        "Données qui décrivent un produit."
+      ],
+      [
+        "Historique",
+        "Liste des actions déjà enregistrées."
+      ]
+    ],
+    "prompt": "Vous cherchez la dernière sortie du bac M. Quelle liste ouvrez-vous ?",
+    "answer": "Je consulte l’historique des mouvements du bac M."
+  },
+  "804": {
+    "goal": "Je partage un document avec les bonnes personnes.",
+    "words": [
+      [
+        "Compte",
+        "Accès personnel aux outils."
+      ],
+      [
+        "Lecture seule",
+        "Droit de lire sans pouvoir modifier."
+      ]
+    ],
+    "prompt": "Un collègue doit consulter la liste sans la modifier. Quel droit lui donnez-vous ?",
+    "answer": "La lecture seule, après avoir vérifié son autorisation."
+  },
+  "805": {
+    "goal": "Je structure un document dans Word.",
+    "words": [
+      [
+        "Paragraphe",
+        "Partie du texte terminée par la touche Entrée."
+      ],
+      [
+        "Style",
+        "Réglages appliqués ensemble à un texte."
+      ]
+    ],
+    "prompt": "Vous voulez donner la même forme aux titres de trois chapitres. Quel outil utilisez-vous ?",
+    "answer": "J’applique le même style de titre aux trois chapitres."
+  },
+  "806": {
+    "goal": "Je calcule une quantité dans Excel.",
+    "words": [
+      [
+        "Cellule",
+        "Case d’une feuille de calcul."
+      ],
+      [
+        "Formule",
+        "Calcul qui commence par le signe égal."
+      ]
+    ],
+    "prompt": "A1 contient 12. B1 contient 5. Écrivez la formule pour les additionner.",
+    "answer": "=A1+B1 donne 17. Le résultat change si une valeur change."
+  },
+  "807": {
+    "goal": "Je montre le résultat essentiel sur une diapositive.",
+    "words": [
+      [
+        "Diapositive",
+        "Page d’une présentation."
+      ],
+      [
+        "Titre",
+        "Phrase courte qui annonce l’idée principale."
+      ]
+    ],
+    "prompt": "Le dépôt a livré 98 colis sur 100 à temps. Proposez un titre précis.",
+    "answer": "« 98 colis sur 100 livrés à temps » donne le résultat et la quantité totale."
+  },
+  "808": {
+    "goal": "Je classe une note pour la retrouver dans OneNote.",
+    "words": [
+      [
+        "Section",
+        "Partie du carnet qui regroupe des pages."
+      ],
+      [
+        "Page",
+        "Espace où on écrit une note."
+      ]
+    ],
+    "prompt": "Vous notez un incident au quai le 12 mars. Proposez un titre facile à retrouver.",
+    "answer": "Par exemple, « 12 mars – Incident au quai »."
+  },
+  "809": {
+    "goal": "Je transmets les informations utiles d’une alarme.",
+    "words": [
+      [
+        "Alarme",
+        "Signal qui demande une vérification."
+      ],
+      [
+        "Acquitter",
+        "Confirmer que le signal a été reçu."
+      ]
+    ],
+    "prompt": "Vous acquittez une alarme. La panne est-elle réparée ?",
+    "answer": "Non. L’acquittement confirme seulement la réception du signal. Je suis la procédure de contrôle."
+  },
+  "901": {
+    "goal": "Je vérifie si le travail peut finir à temps.",
+    "words": [
+      [
+        "Tâche",
+        "Travail précis à réaliser."
+      ],
+      [
+        "Échéance",
+        "Date ou heure à respecter."
+      ]
+    ],
+    "prompt": "Deux personnes peuvent travailler 3 h chacune. Le projet demande 8 h de travail. Combien d’heures manquent ?",
+    "answer": "2 × 3 = 6 h disponibles. Il manque 8 − 6 = 2 h de travail."
+  },
+  "902": {
+    "goal": "Je propose une solution à partir de faits vérifiés.",
+    "words": [
+      [
+        "Fait",
+        "Information que je peux vérifier."
+      ],
+      [
+        "Hypothèse",
+        "Explication qui reste à vérifier."
+      ]
+    ],
+    "prompt": "Le client demande 30 pièces. Il reste 24 pièces libres. Que pouvez-vous annoncer avec certitude ?",
+    "answer": "Il manque 6 pièces pour tout livrer. Je vérifie la prochaine arrivée avant de promettre une date."
+  }
+}

@@ -1,3 +1,5 @@
+import { guidedLogistiqueTheory } from './banks/theorie-pratique-v152'
+import pilotQuestions from './banks/verifications-pilotes-v151.json'
 import { module100 } from './banks/module-100-v001.generated.ts'
 import { module101 } from './banks/module-101-v001.generated.ts'
 import { module102 } from './banks/module-102-v001.generated.ts'
@@ -1789,6 +1791,16 @@ const spatialModulesPublication: LogistiquePublication = {
   units: [...spatialPilotsPublication.units, ...logistiquePlans3DModules],
 }
 
+const pilotRevision = 'logistique-verifications-pilotes-v151'
+const pilotPublication: LogistiquePublication = {
+  revision: pilotRevision,
+  units: spatialModulesPublication.units.map(unit => {
+    if (unit.kind !== 'verification' || !Object.hasOwn(pilotQuestions, unit.id)) return unit
+    const { normal, falc, answer, theorySection } = pilotQuestions[unit.id as keyof typeof pilotQuestions]
+    return { ...unit, revision: pilotRevision, prompt: normal, wording: { normal, falc }, answer, theorySection }
+  }),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -2019,6 +2031,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   diagramCoveragePublication,
   spatialPilotsPublication,
   spatialModulesPublication,
+  pilotPublication,
+  { revision: 'logistique-theorie-pratique-v152', units: pilotPublication.units.map(guidedLogistiqueTheory) },
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

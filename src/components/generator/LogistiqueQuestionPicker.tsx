@@ -81,7 +81,7 @@ export function LogistiqueQuestionPicker({ modules, preferredModule, places, tar
   const terms = searchable(query).trim().split(/\s+/).filter(Boolean)
   const matches = bank.filter((question) =>
     (!format || !formats.includes(format) || logistiqueFormatLabel(question) === format) &&
-    terms.every((term) => searchable(`${question.prompt ?? ''} ${labels.get(question.logistiqueSource?.module ?? '') ?? ''}`).includes(term)))
+    terms.every((term) => searchable(`${question.prompt ?? ''} ${question.logistiqueSource?.theorySection ?? ''} ${labels.get(question.logistiqueSource?.module ?? '') ?? ''}`).includes(term)))
 
   useEffect(() => {
     const node = dialog.current
@@ -153,7 +153,7 @@ export function LogistiqueQuestionPicker({ modules, preferredModule, places, tar
           <div className="logistique-picker-filters">
             <label className="libre-field is-line">
               <span>Rechercher dans la banque</span>
-              <input ref={search} className="libre-line-input" type="search" value={query}
+              <input ref={search} className="libre-line-input" type="search" placeholder="Mot ou chapitre du cours" value={query}
                 onChange={(event) => setQuery(event.target.value)} />
             </label>
             {formats.length > 1 && <label className="libre-field is-line">
@@ -184,7 +184,9 @@ export function LogistiqueQuestionPicker({ modules, preferredModule, places, tar
                       : !available.has(question) ? 'Énoncé déjà utilisé'
                         : !place ? 'Aucune place compatible avec ce module et ce barème' : undefined
                     return <li key={id}>
-                      <small className="muted">Module {question.logistiqueSource!.module} · {logistiqueFormatLabel(question)}</small>
+                      <small className="muted">Module {question.logistiqueSource!.module} · {logistiqueFormatLabel(question)}
+                        {question.logistiqueSource?.theorySection && <> · {question.logistiqueSource.theorySection}</>}
+                      </small>
                       <label className="logistique-picker-check">
                         <input type="checkbox" checked={Boolean(picked || onSheet)} disabled={!picked && !place}
                           onChange={() => {

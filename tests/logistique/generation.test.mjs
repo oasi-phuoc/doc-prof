@@ -7,6 +7,12 @@ import { dossierMaths } from '../../scripts/logistique-dossier-maths.mjs'
 
 const require = createRequire(import.meta.url)
 const fixture = require('./fixture.json')
+
+// A new guided section is a heading and its list. Compare all original course content
+// independently of those additions, including the order and placement of the diagrams.
+function originalCourse(blocks) {
+  return blocks.filter((block, i) => !block.logistiqueGuide && !(block.kind === 'heading' && blocks[i + 1]?.logistiqueGuide))
+}
 const palletPhoto = require('../../docs/logistique/preparation/306-v004.json').visuals[0]
 const illustratedRevisions = new Map([
   ['105', require('../../docs/logistique/preparation/105-v004.json')],
@@ -2523,7 +2529,8 @@ test('les quinze cours Distribution offrent leurs schémas, leur résumé struct
     assert(ideas.length >= 3, module)
     assert(content.some(({ kind }) => kind === 'image'), module)
     assert(ideas.every((heading) => content[content.indexOf(heading) + 1].kind === 'list'), module)
-    assert.deepEqual(content, blocksFor({ ...falc, logistiqueBankRevision: revision }))
+    const archived = blocksFor({ ...falc, logistiqueBankRevision: revision })
+    assert.deepEqual(originalCourse(content), archived, module)
   }
   const seven = blocksFor({ ...config('CFC', '615', 'theorie'), logistiqueTheoryView: 'resume-distribution' })
   const index = seven.findIndex(({ src }) => src?.includes('-separation-sept-'))
@@ -2593,7 +2600,7 @@ test('la pagination FALC conserve les idées, leur texte et le contexte des sch�
         if (block.kind === 'image' && block.src.endsWith('-schema-v147.webp')) diagrams.add(block.src)
       }
       const archived = generateLogistique({ ...configuration, logistiqueBankRevision: archive }, 73).items
-      const newContent = initial.filter((block) => block.kind !== 'image')
+      const newContent = originalCourse(initial).filter(block => block.kind !== 'image')
       assert.deepEqual(newContent, archived.map(({ theoryBlock }) => theoryBlock).filter(({ kind }) => kind !== 'image'))
       const page = { ...configuration, items, title, instruction,
         blocks: [{ title, instruction, items, exerciseType: base.exerciseType, columns: 1, exerciseIndex: 1 }] }
@@ -2639,7 +2646,7 @@ test('les schémas complètent toutes les présentations de théorie et respecte
       assert(diagrams.length > 0, `${id} · ${logistiqueTheoryView}`)
       assert.equal(new Set(diagrams.map(({ src }) => src)).size, diagrams.length, `${id} · ${logistiqueTheoryView}`)
       const original = new Set(previous.filter(isDiagram).map(({ src }) => src))
-      assert.deepEqual(current.filter((block) => !isDiagram(block) || original.has(block.src)), previous)
+      assert.deepEqual(originalCourse(current).filter(block => !isDiagram(block) || original.has(block.src)), previous)
       for (const diagram of diagrams.filter(({ src }) => !original.has(src))) {
         assert(diagram.alt && diagram.caption && existsSync(root + '/public' + diagram.src), diagram.src)
         if (diagram.src.endsWith('-schema-v148.webp')) added.add(diagram.src)
@@ -3693,5 +3700,60 @@ test('les images privées d’une question restent dans la recette et les source
   }
   for (const extra of [[{ ...correction, src: 'blob:test' }], [{ ...correction, src: 'data:image/png;base64,AAAA' }], Array(4).fill(correction)]) {
     assert(!validLogistiquePages([{ ...page, libreItems: [{ ...edited, logistiqueAdditionalImages: extra }] }]))
+  }
+})
+
+test('les mises en pratique complètent les 154 cours FALC sans modifier les autres vues', () => {
+  const before = logistiquePublications.find(p => p.revision === 'logistique-verifications-pilotes-v151')
+  const after = logistiquePublications.find(p => p.revision === 'logistique-theorie-pratique-v152')
+  let courses = 0
+  for (const [i, unit] of after.units.entries()) {
+    const original = before.units[i]
+    if (unit.kind !== 'theorie') {
+      assert.equal(unit, original)
+      continue
+    }
+    assert.deepEqual({ ...unit, falcBlocks: original.falcBlocks }, original)
+    for (const diploma of unit.approvedFor) {
+      const blocks = unit.falcBlocks[diploma]
+      assert.deepEqual(originalCourse(blocks), original.falcBlocks[diploma], unit.id)
+      const guided = blocks.filter(b => b.logistiqueGuide)
+      const find = key => guided.find(b => b.logistiqueGuide === key)
+      for (const step of ['goal', 'words', 'discovery', 'explanation', 'warning', 'trial', 'solution', 'summary']) {
+        assert(find(step)?.items.every(t => t.trim().length > 0), unit.id + ' ' + step)
+      }
+      assert.equal(find('words').items.length, 2)
+      assert(find('words').items.every(t => /^\{g\}.+\{\/g\} .+$/.test(t)))
+      assert.notDeepEqual(find('trial').items, find('solution').items)
+      assert(guided.indexOf(find('trial')) < guided.indexOf(find('solution')))
+      courses++
+    }
+  }
+  assert.equal(courses, 154)
+})
+
+test('les 166 vérifications pilotes sont distinctes, rattachées au cours et disponibles dans les deux formulations', () => {
+  const before = logistiquePublications.find(p => p.revision === 'logistique-plans-3d-modules-v150')
+  const after = logistiquePublications.find(p => p.revision === 'logistique-verifications-pilotes-v151')
+  const updated = after.units.filter((unit, i) => unit !== before.units[i])
+  assert.equal(updated.length, 166)
+  assert.equal(new Set(updated.map(unit => unit.prompt)).size, updated.length)
+  assert.equal(new Set(updated.map(unit => unit.wording.falc)).size, updated.length)
+  assert.deepEqual(after.units.map(u => u.id), before.units.map(u => u.id))
+  for (const code of ['307','308','406','801']) {
+    const headings = new Set(after.units.find(u => u.module === code && u.kind === 'theorie').blocks
+      .filter(b => b.kind === 'heading').map(b => b.text))
+    const type = catalog.logistiqueType('log-cfc-' + code + '-verification')
+    for (const mode of ['falc','normal']) {
+      const bank = logistiqueQuestionItems(type, [code], after.revision, 'lignes-simples', mode)
+      for (const unit of updated.filter(u => u.module === code)) {
+        const item = bank.find(q => q.logistiqueSource.id === unit.id)
+        assert(headings.has(item.logistiqueSource.theorySection), unit.id)
+        assert.equal(item.prompt, unit.wording[mode])
+        assert.equal(item.answer, unit.answer)
+        assert.notEqual(unit.wording.normal, unit.wording.falc)
+        assert(!/(?<!\p{L})(tu|toi|tes|ton|ta)(?!\p{L})/iu.test(item.prompt))
+      }
+    }
   }
 })

@@ -521,7 +521,7 @@ export type MathItem = {
   santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport
   logistiqueWorkshopPage?: import('@/logistique/atelier-content').WorkshopPage
-  logistiqueSource?: { id: string; module: string; revision: string }
+  logistiqueSource?: { id: string; module: string; revision: string; theorySection?: string }
   /** Module choisi pour une question rédigée dans la fiche. */
   logistiqueLocalModule?: string
   logistiqueAssessment?: import('@/logistique/evaluation').LogistiqueAssessment

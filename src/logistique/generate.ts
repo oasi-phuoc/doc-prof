@@ -26,7 +26,8 @@ function withAssetBase<T extends { src: string }>(figure: T): T {
 
 function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'], diploma: LogistiqueDiploma,
   presentation?: LogistiquePresentation, presentationRng?: Rng): MathItem[] {
-  const logistiqueSource = { id: unit.id, module: unit.module, revision: unit.revision }
+  const logistiqueSource = { id: unit.id, module: unit.module, revision: unit.revision,
+    ...('theorySection' in unit && unit.theorySection && { theorySection: unit.theorySection }) }
   const documentPoints = 'table' in unit ? logistiqueCasePoints(unit.table) : undefined
   if (unit.kind === 'verification' && unit.photoTask) {
     const { presentation: photoPresentation, image, lines } = unit.photoTask

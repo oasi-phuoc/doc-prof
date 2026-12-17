@@ -95,6 +95,17 @@ function splitA5Theory(block: A5TheoryBlock, maxHeight: number, measure: (block:
 }
 
 function falcListHeight(block: Extract<A5TheoryBlock, { kind: 'list' }>, a5: boolean, scale: number) {
+  if (block.logistiqueGuide) {
+    const words = block.logistiqueGuide === 'words'
+    const width = (a5 ? 43 : 63) / scale
+    const space = block.logistiqueGuide === 'trial' ? 37 : 0
+    return 18 + space + block.items.reduce((sum, item) => {
+      const [term, meaning] = item.replace('{g}', '').split('{/g} ')
+      const lines = words ? Math.max(lineCount(term!, width * .32), lineCount(meaning!, width * .63))
+        : lineCount(item, width)
+      return sum + (words ? 12 : 4) + lines * 25 * scale
+    }, 0)
+  }
   const columns = (a5 ? 53 : 69) / scale
   return 11 + block.items.reduce((sum, text) => sum + 3 +
     26 * scale * lineCount(text.replace(/\{\/?g\}/g, ''), columns), 0)

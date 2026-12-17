@@ -1,0 +1,998 @@
+{
+  "log-307-verification-fiche-1": {
+    "theorySection": "7.1 Erreur dans la livraison",
+    "normal": "Sur les 10 cartons annoncés, vous en recevez 9, dont un écrasé. Notez séparément la quantité et l’état.",
+    "falc": "Le bulletin indique 10 cartons.\nVous en comptez 9.\nUn carton est écrasé.\nNotez séparément la quantité et l’état.",
+    "answer": "Il manque un carton. Sur les 9 reçus, un est écrasé."
+  },
+  "log-307-verification-fiche-2": {
+    "theorySection": "7.3 En cas de dommage",
+    "normal": "La photo montre un coin enfoncé sur un carton encore fermé. Que pouvez-vous affirmer sur le carton et sur son contenu ?",
+    "falc": "Le carton est fermé.\nSur la photo, un coin est enfoncé.\nQue pouvez-vous affirmer sur le carton et sur son contenu ?",
+    "answer": "Le coin du carton est enfoncé. La photo ne permet pas de savoir si le produit est abîmé."
+  },
+  "log-307-verification-fiche-3": {
+    "theorySection": "7.2.2 Moyens auxiliaires pour détecter les dommages",
+    "normal": "À l’arrivée, le thermomètre indique 4 °C pour un trajet de nuit. Où cherchez-vous la température pendant le trajet ?",
+    "falc": "Vous mesurez 4 °C à la réception.\nLe camion a roulé toute la nuit.\nOù cherchez-vous la température pendant le trajet ?",
+    "answer": "Dans les relevés de l’enregistreur de température. La mesure à l’arrivée ne donne qu’une valeur à cet instant."
+  },
+  "log-307-verification-fiche-4": {
+    "theorySection": "7.2.2 Moyens auxiliaires pour détecter les dommages",
+    "normal": "Le témoin de choc est rouge sur une caisse sans trace visible. Que signalez-vous avant de libérer la caisse ?",
+    "falc": "La caisse semble intacte.\nLe témoin de choc est rouge.\nQue signalez-vous avant de libérer la caisse ?",
+    "answer": "Je signale le témoin rouge et l’état extérieur. Je garde la caisse en attente du contrôle prévu."
+  },
+  "log-307-verification-fiche-5": {
+    "theorySection": "7.2.1 Emballages endommagés durant le transport",
+    "normal": "Le film de la palette est intact mais un liquide coule entre les cartons. Pouvez-vous valider la palette ? Expliquez votre décision.",
+    "falc": "Le film est intact.\nDu liquide coule entre les cartons.\nPouvez-vous valider la palette ? Expliquez votre décision.",
+    "answer": "Non. Le film intact ne garantit pas le bon état des produits. Je sécurise la zone et je signale la fuite."
+  },
+  "log-307-verification-fiche-6": {
+    "theorySection": "Protocole des dégâts",
+    "normal": "Deux colis identiques portent les références M et N. Seul N est déchiré. Quelle référence faites-vous apparaître sur la photo du défaut ? Pourquoi ?",
+    "falc": "Vous voyez 2 colis semblables, M et N.\nSeul N est déchiré.\nQuelle référence faites-vous apparaître sur la photo du défaut ? Pourquoi ?",
+    "answer": "La référence N. Elle relie la déchirure au bon colis et au bon dossier."
+  },
+  "log-307-verification-v004-01": {
+    "theorySection": "7.1.1 Mauvais destinataire",
+    "normal": "Le quai dessert le dépôt Nord mais la palette porte la mention « Dépôt Sud ». Quels noms comparez-vous avant de décharger cette palette ?",
+    "falc": "Vous travaillez au dépôt Nord.\nVous lisez « Dépôt Sud » sur la palette.\nQuels noms comparez-vous avant de décharger cette palette ?",
+    "answer": "Je compare les destinataires de l’étiquette, du bulletin et de la commande. Je clarifie l’écart avant de décharger."
+  },
+  "log-307-verification-v004-02": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "La livraison M arrive en retard avec une pièce manquante. Combien de livraisons avec erreur comptez-vous ? Et combien de défauts ?",
+    "falc": "La livraison M arrive en retard.\nIl manque une pièce.\nCombien de livraisons avec erreur comptez-vous ? Et combien de défauts ?",
+    "answer": "Une seule livraison avec erreur, mais deux défauts distincts."
+  },
+  "log-307-verification-v004-03": {
+    "theorySection": "7.2.2 Moyens auxiliaires pour détecter les dommages",
+    "normal": "L’indicateur de choc a changé de couleur et votre collègue accuse le chauffeur. Ce signe suffit-il à désigner un responsable ? Pourquoi ?",
+    "falc": "Le témoin de choc a changé de couleur.\nUn collègue accuse le chauffeur.\nCe signe suffit-il à désigner un responsable ? Pourquoi ?",
+    "answer": "Non. Il signale un choc selon le seuil du témoin. À lui seul, il ne dit ni quand ni par qui le choc a été causé."
+  },
+  "log-307-verification-v004-04": {
+    "theorySection": "7.2.2 Moyens auxiliaires pour détecter les dommages",
+    "normal": "Vous devez vérifier la température de surface d’un emballage à son arrivée. Quel appareil utilisez-vous pour cette mesure rapide ?",
+    "falc": "Le colis arrive.\nVous voulez connaître la température de sa surface.\nQuel appareil utilisez-vous pour cette mesure rapide ?",
+    "answer": "Un thermomètre infrarouge adapté. Il mesure la surface, pas la température au cœur du produit."
+  },
+  "log-307-verification-v004-05": {
+    "theorySection": "Protocole des dégâts",
+    "normal": "À 9 h, la caisse K arrive avec le couvercle fendu. Écrivez la ligne de constat avec l’heure, la référence et le défaut.",
+    "falc": "Il est 9 h.\nLa caisse K arrive.\nSon couvercle est fendu.\nÉcrivez la ligne de constat avec l’heure, la référence et le défaut.",
+    "answer": "9 h, caisse K, couvercle fendu à l’arrivée."
+  },
+  "log-307-verification-v005-erreurs-1": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Sur 40 livraisons contrôlées, 3 présentent un écart. Calculez la part des livraisons avec erreur.",
+    "falc": "Vous contrôlez 40 livraisons.\nVous trouvez une erreur sur 3 livraisons.\nCalculez la part des livraisons avec erreur.",
+    "answer": "3 ÷ 40 × 100 = 7,5 %."
+  },
+  "log-307-verification-v005-erreurs-2": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Le dépôt suit les livraisons incorrectes. Un même envoi contient 2 mauvaises références et arrive en retard. Combien de fois comptez-vous cet envoi dans les livraisons incorrectes ? Pourquoi ?",
+    "falc": "Un envoi a 2 mauvaises références.\nIl arrive aussi en retard.\nCombien de fois comptez-vous cet envoi dans les livraisons incorrectes ? Pourquoi ?",
+    "answer": "Une fois. Le suivi porte sur les livraisons, quel que soit le nombre de défauts par envoi."
+  },
+  "log-307-verification-v005-erreurs-3": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Le tableau signale 6 erreurs sur 100 livraisons chez A et 4 sur 40 chez B. Chaque erreur concerne une livraison différente. Quel fournisseur a le taux le plus bas ? Montrez votre calcul.",
+    "falc": "Chez A, 6 livraisons sur 100 ont une erreur.\nChez B, 4 sur 40 ont une erreur.\nQuel fournisseur a le taux le plus bas ? Montrez votre calcul.",
+    "answer": "A. Son taux est de 6 %. Pour B, 4 ÷ 40 × 100 = 10 %."
+  },
+  "log-307-verification-v005-erreurs-4": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Le bilan du lundi indique « 5 livraisons incorrectes » sans autre chiffre. Quel nombre demandez-vous pour calculer le taux du lundi ?",
+    "falc": "Lundi, 5 livraisons ont une erreur.\nLe bilan ne dit rien de plus.\nQuel nombre demandez-vous pour calculer le taux du lundi ?",
+    "answer": "Le nombre total de livraisons contrôlées le lundi, y compris les 5 avec erreur."
+  },
+  "log-307-verification-v005-erreurs-5": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Le relevé additionne 8 retards et 5 erreurs de quantité. Deux livraisons figurent dans les deux listes. Combien de livraisons différentes ont un problème ?",
+    "falc": "Il y a 8 retards et 5 erreurs de quantité.\nOn retrouve 2 livraisons dans les deux listes.\nCombien de livraisons différentes ont un problème ?",
+    "answer": "8 + 5 − 2 = 11 livraisons. Les deux livraisons communes ne comptent qu’une fois chacune."
+  },
+  "log-307-verification-v005-erreurs-6": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Sur 60 livraisons reçues, seules 20 ont été contrôlées. Parmi elles, 2 sont incorrectes. Calculez le taux d’erreur des livraisons contrôlées.",
+    "falc": "Vous recevez 60 livraisons.\nVous en contrôlez 20.\nVous trouvez 2 livraisons incorrectes.\nCalculez le taux d’erreur des livraisons contrôlées.",
+    "answer": "2 ÷ 20 × 100 = 10 %. Les 40 autres livraisons ne sont pas dans ce contrôle."
+  },
+  "log-307-verification-v005-retard-1": {
+    "theorySection": "7.1.5 Livraison tardive",
+    "normal": "Un camion attendu à 8 h 15 se présente à 8 h 40. Indiquez le retard sur le relevé du quai.",
+    "falc": "Le rendez-vous est à 8 h 15.\nLe camion arrive à 8 h 40.\nIndiquez le retard sur le relevé du quai.",
+    "answer": "Le camion a 25 minutes de retard."
+  },
+  "log-307-verification-v005-retard-2": {
+    "theorySection": "7.1.5 Livraison tardive",
+    "normal": "Une livraison arrive à 11 h 50. Le contrôle dure 20 min et l’atelier attend la marchandise à midi. À quelle heure au plus tôt pouvez-vous la libérer si tout est conforme ?",
+    "falc": "Le camion arrive à 11 h 50.\nLe contrôle dure 20 min.\nL’atelier attend la marchandise à midi.\nÀ quelle heure au plus tôt pouvez-vous la libérer si tout est conforme ?",
+    "answer": "À 12 h 10 si le contrôle commence tout de suite. Je préviens l’atelier du retard."
+  },
+  "log-307-verification-v005-retard-3": {
+    "theorySection": "7.1.5 Livraison tardive",
+    "normal": "Le fournisseur annonce 1 h de retard. Le quai est réservé à un autre camion à cette heure-là. Que vérifiez-vous avant de proposer un autre créneau ?",
+    "falc": "Le camion aura 1 h de retard.\nÀ son arrivée, le quai sera pris.\nQue vérifiez-vous avant de proposer un autre créneau ?",
+    "answer": "Je vérifie la disponibilité du quai, du personnel et du matériel nécessaires pour décharger en sécurité."
+  },
+  "log-307-verification-v005-retard-4": {
+    "theorySection": "7.1.5 Livraison tardive",
+    "normal": "La ligne attend le lot R à 14 h. Le camion est annoncé à 14 h 30 et le contrôle reste à faire. Écrivez un message court à l’atelier.",
+    "falc": "L’atelier attend R à 14 h.\nLe camion arrivera à 14 h 30.\nIl faudra encore contrôler R.\nÉcrivez un message court à l’atelier.",
+    "answer": "Le lot R est en retard. Arrivée prévue à 14 h 30. Je confirme sa disponibilité après le contrôle."
+  },
+  "log-307-verification-v005-retard-5": {
+    "theorySection": "7.1.5 Livraison tardive",
+    "normal": "Le transporteur propose de signer pour 16 h, l’heure prévue, alors que le camion arrive à 16 h 35. Quelle heure d’arrivée inscrivez-vous sur le relevé ? Pourquoi ?",
+    "falc": "Le camion devait arriver à 16 h.\nIl arrive à 16 h 35.\nQuelle heure d’arrivée inscrivez-vous sur le relevé ? Pourquoi ?",
+    "answer": "16 h 35. Le relevé doit indiquer l’heure réelle et permettre de constater le retard."
+  },
+  "log-307-verification-v005-retard-6": {
+    "theorySection": "7.1.5 Livraison tardive",
+    "normal": "Il reste 45 min avant la fermeture du quai, dont 10 min de nettoyage obligatoire. Un contrôle de 40 min peut-il être terminé avant le nettoyage ?",
+    "falc": "Le quai ferme dans 45 min.\nVous devez garder 10 min pour nettoyer.\nUn contrôle de 40 min peut-il être terminé avant le nettoyage ?",
+    "answer": "Non. Il reste 45 − 10 = 35 min pour le contrôle. Il manque 5 min."
+  },
+  "log-307-verification-v005-constat-1": {
+    "theorySection": "Protocole des dégâts",
+    "normal": "Le protocole concerne le lot B. Parmi 12 caisses, 3 ont une paroi percée. Écrivez le constat avec la référence et les quantités.",
+    "falc": "Le lot B contient 12 caisses.\nUne paroi est percée sur 3 caisses.\nÉcrivez le constat avec la référence et les quantités.",
+    "answer": "Lot B, 3 caisses sur 12 ont une paroi percée."
+  },
+  "log-307-verification-v005-constat-2": {
+    "theorySection": "Protocole des dégâts",
+    "normal": "Un gros plan montre la fissure mais ne permet pas de reconnaître la palette. Quelle autre photo ajoutez-vous au dossier ?",
+    "falc": "La photo montre la fissure de près.\nOn ne voit pas quelle palette est touchée.\nQuelle autre photo ajoutez-vous au dossier ?",
+    "answer": "Une vue d’ensemble de la palette avec sa référence lisible et la position du dommage."
+  },
+  "log-307-verification-v005-constat-3": {
+    "theorySection": "7.3.1 Comportement selon le mode de livraison",
+    "normal": "Le chauffeur est présent lorsque vous découvrez une palette cassée. Que faites-vous avec lui avant son départ ?",
+    "falc": "Une palette est cassée.\nLe chauffeur est encore au quai.\nQue faites-vous avec lui avant son départ ?",
+    "answer": "Nous constatons les dégâts ensemble. Je les note sur le formulaire, joins les photos et demande sa signature."
+  },
+  "log-307-verification-v005-constat-4": {
+    "theorySection": "7.3.1 Comportement selon le mode de livraison",
+    "normal": "Le bulletin indique 8 palettes en bon état. Vous en comptez 8, dont une avec un pied cassé. Quelle mention corrigez-vous avec le chauffeur ?",
+    "falc": "Le bulletin indique 8 palettes en bon état.\nVous voyez 8 palettes.\nUne a un pied cassé.\nQuelle mention corrigez-vous avec le chauffeur ?",
+    "answer": "Je conserve la quantité de 8. Je note 7 palettes en bon état et une avec un pied cassé, puis je fais valider la correction."
+  },
+  "log-307-verification-v005-constat-5": {
+    "theorySection": "Protocole des dégâts",
+    "normal": "Le formulaire porte « produit détruit » alors que seul le film est déchiré et le produit reste à contrôler. Remplacez cette phrase par un constat précis.",
+    "falc": "Seul le film est déchiré.\nLe produit reste à contrôler.\nUn collègue écrit « produit détruit ».\nRemplacez cette phrase par un constat précis.",
+    "answer": "Film déchiré. État du produit à vérifier."
+  },
+  "log-307-verification-v005-constat-6": {
+    "theorySection": "Protocole des dégâts",
+    "normal": "Deux palettes portent chacune 4 cartons mouillés. Un autre carton humide est isolé. Combien de cartons inscrivez-vous dans le protocole de dégâts ?",
+    "falc": "Vous voyez 2 palettes.\nSur chacune, 4 cartons sont mouillés.\nIl y a aussi 1 carton humide à part.\nCombien de cartons inscrivez-vous dans le protocole de dégâts ?",
+    "answer": "2 × 4 + 1 = 9 cartons touchés."
+  },
+  "log-307-verification-v005-service-1": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Le contrat exige une livraison complète et à l’heure. Les 6 caisses arrivent avec une heure de retard. Le contrat est-il respecté ? Justifiez votre réponse.",
+    "falc": "Le client veut 6 caisses à l’heure.\nLes 6 caisses arrivent en retard.\nLe contrat est-il respecté ? Justifiez votre réponse.",
+    "answer": "Non. La quantité est correcte, mais le délai ne l’est pas."
+  },
+  "log-307-verification-v005-service-2": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Le dépôt classe comme conformes les livraisons sans écart. Sur 50 livraisons, 4 ont un écart. Combien de livraisons sont conformes ?",
+    "falc": "Vous vérifiez 50 livraisons.\nVous trouvez un écart dans 4 livraisons.\nCombien de livraisons sont conformes ?",
+    "answer": "50 − 4 = 46 livraisons sans écart."
+  },
+  "log-307-verification-v005-service-3": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "L’objectif est de 95 % de livraisons conformes. Le relevé en indique 94 sur 100. L’objectif est-il atteint ? Indiquez l’écart en points.",
+    "falc": "Le dépôt veut 95 % de livraisons conformes.\nIl en compte 94 sur 100.\nL’objectif est-il atteint ? Indiquez l’écart en points.",
+    "answer": "Non. 94 % au lieu de 95 %. Il manque 1 point de pourcentage."
+  },
+  "log-307-verification-v005-service-4": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Le client a commandé 20 filtres bleus. Les 20 filtres livrés sont verts. Quelle erreur signalez-vous au fournisseur ?",
+    "falc": "La commande indique 20 filtres bleus.\nVous recevez 20 filtres verts.\nQuelle erreur signalez-vous au fournisseur ?",
+    "answer": "La quantité est correcte. La couleur livrée est verte au lieu de bleue."
+  },
+  "log-307-verification-v005-service-5": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "Une équipe compte les colis et l’autre les livraisons. Les deux publient un taux d’erreur. Pourquoi faut-il choisir la même unité avant de comparer les taux ?",
+    "falc": "Une équipe compte les colis.\nL’autre compte les livraisons.\nPourquoi faut-il choisir la même unité avant de comparer les taux ?",
+    "answer": "Une livraison peut contenir plusieurs colis. Un colis touché et une livraison touchée ne représentent pas la même chose."
+  },
+  "log-307-verification-v005-service-6": {
+    "theorySection": "7.1.6 Taux d'erreur et conséquences",
+    "normal": "La part des livraisons conformes passe de 80 % en mai à 86 % en juin. De combien de points le taux a-t-il augmenté ?",
+    "falc": "En mai, 80 % des livraisons sont conformes.\nEn juin, 86 % sont conformes.\nDe combien de points le taux a-t-il augmenté ?",
+    "answer": "86 − 80 = 6 points de pourcentage."
+  },
+  "log-307-verification-v005-attente-1": {
+    "theorySection": "7.3 En cas de dommage",
+    "normal": "Le lot K a été déchargé mais le responsable doit encore examiner un dommage. Quel statut donnez-vous au lot K pour empêcher sa préparation ?",
+    "falc": "Le lot K est au dépôt.\nLe responsable doit encore vérifier un dommage.\nQuel statut donnez-vous au lot K pour empêcher sa préparation ?",
+    "answer": "Je le bloque en attente de décision, sur place et dans le système selon la procédure du dépôt."
+  },
+  "log-307-verification-v005-attente-2": {
+    "theorySection": "7.3 En cas de dommage",
+    "normal": "Le stock affiche 30 cartons dont 8 bloqués. Aucun autre carton n’est réservé. Combien de cartons sont disponibles pour une commande ?",
+    "falc": "Le dépôt a 30 cartons.\nIl y a 8 cartons bloqués.\nLes autres sont libres.\nCombien de cartons sont disponibles pour une commande ?",
+    "answer": "30 − 8 = 22 cartons disponibles."
+  },
+  "log-307-verification-v005-attente-3": {
+    "theorySection": "7.3 En cas de dommage",
+    "normal": "Un préparateur veut prendre une caisse abîmée parce que la commande est urgente. Que lui proposez-vous sans lever le blocage ?",
+    "falc": "Une caisse abîmée est bloquée.\nUn collègue veut la prendre pour une commande urgente.\nQue lui proposez-vous sans lever le blocage ?",
+    "answer": "Je cherche une caisse conforme et disponible. Si je n’en trouve pas, je demande une décision au responsable."
+  },
+  "log-307-verification-v005-attente-4": {
+    "theorySection": "7.3 En cas de dommage",
+    "normal": "Votre service se termine. La palette P reste bloquée en zone B pour film déchiré. Écrivez le message à l’équipe suivante.",
+    "falc": "Vous partez.\nLa palette P est en zone B.\nSon film est déchiré.\nElle reste bloquée.\nÉcrivez le message à l’équipe suivante.",
+    "answer": "Palette P en zone B, film déchiré. Ne pas prélever avant la décision du responsable."
+  },
+  "log-307-verification-v005-attente-5": {
+    "theorySection": "7.3 En cas de dommage",
+    "normal": "Le système indique « bloqué » mais la caisse est rangée parmi les articles disponibles. Comment évitez-vous un prélèvement par erreur ?",
+    "falc": "La caisse est bloquée dans le système.\nElle est avec les articles à prendre.\nComment évitez-vous un prélèvement par erreur ?",
+    "answer": "Je l’identifie et la mets dans la zone prévue pour les articles bloqués. J’enregistre son emplacement."
+  },
+  "log-307-verification-v005-attente-6": {
+    "theorySection": "7.3 En cas de dommage",
+    "normal": "Vous avez 40 pièces. Le contrôle en bloque 6. Le client a déjà réservé 10 autres pièces. Combien de pièces pouvez-vous promettre à un nouveau client ?",
+    "falc": "Le stock contient 40 pièces.\nOn bloque 6 pièces.\nOn réserve 10 autres pièces.\nCombien de pièces pouvez-vous promettre à un nouveau client ?",
+    "answer": "40 − 6 − 10 = 24 pièces."
+  },
+  "log-308-verification-source-1": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Un bon de carburant indique « 1 gallon » sans préciser le pays. Quelle précision demandez-vous ? Donnez les deux volumes possibles en litres.",
+    "falc": "Vous lisez « 1 gallon » sur un bon de carburant.\nLe pays manque.\nQuelle précision demandez-vous ? Donnez les deux volumes possibles en litres.",
+    "answer": "Je demande si le gallon est américain (environ 3,79 l) ou impérial (environ 4,55 l)."
+  },
+  "log-308-verification-source-2": {
+    "theorySection": "8.2.6 Balances professionnelles",
+    "normal": "Le pont-bascule indique 18 t à l’arrivée et 11 t après déchargement. Seule la cargaison a changé. Calculez la masse de la marchandise.",
+    "falc": "Le camion chargé pèse 18 t.\nLe même camion vide pèse 11 t.\nSeule la marchandise a changé.\nCalculez la masse de la marchandise.",
+    "answer": "18 − 11 = 7 t de marchandise."
+  },
+  "log-308-verification-source-3": {
+    "theorySection": "8.2.5 Mesure du poids",
+    "normal": "Une balance à bras égaux est en équilibre. La pièce est à gauche et deux masses de 200 g et 50 g sont à droite. Quelle est la masse de la pièce ? Expliquez votre calcul.",
+    "falc": "La balance a deux bras égaux.\nElle est en équilibre.\nÀ gauche, il y a une pièce.\nÀ droite, il y a 200 g et 50 g.\nQuelle est la masse de la pièce ? Expliquez votre calcul.",
+    "answer": "Les masses des deux côtés sont égales. La pièce a une masse de 200 + 50 = 250 g."
+  },
+  "log-308-verification-source-4": {
+    "theorySection": "8.3.2 Obligation de vérification",
+    "normal": "Un poste vend du carburant au public et un autre pèse des colis pour la douane. Pourquoi devez-vous vérifier les règles de mesure à ces deux postes ?",
+    "falc": "Un poste mesure le carburant vendu aux clients.\nUn autre pèse les colis pour la douane.\nPourquoi devez-vous vérifier les règles de mesure à ces deux postes ?",
+    "answer": "La quantité fixe le prix ou intervient dans une décision douanière. Ces usages peuvent exiger un contrôle officiel."
+  },
+  "log-308-verification-source-5": {
+    "theorySection": "8.2.3 Accessoires de mesure des longueurs (précision)",
+    "normal": "Vous devez mesurer le diamètre intérieur d’un tube avec un pied à coulisse. Où placez-vous les becs de mesure ?",
+    "falc": "Vous avez un tube et un pied à coulisse.\nVous cherchez le diamètre du trou.\nOù placez-vous les becs de mesure ?",
+    "answer": "J’utilise les becs intérieurs contre les deux parois opposées, au niveau du diamètre."
+  },
+  "log-308-verification-origine-1": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Le plateau vide affiche une valeur différente de zéro. Vous devez ensuite peser les vis dans un bac. Dans quel ordre faites-vous la mise à zéro et la tare ?",
+    "falc": "Le plateau est vide.\nL’écran ne montre pas zéro.\nVous allez peser des vis dans un bac.\nDans quel ordre faites-vous la mise à zéro et la tare ?",
+    "answer": "Je vérifie la balance et règle le zéro à vide. Je pose ensuite le bac vide et je tare avant d’ajouter les vis."
+  },
+  "log-308-verification-origine-2": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "La masse de référence vaut 500 g mais la balance indique 503 g. Quel écart notez-vous dans le relevé d’étalonnage ?",
+    "falc": "Vous posez une masse de 500 g sur la balance.\nElle affiche 503 g.\nQuel écart notez-vous dans le relevé d’étalonnage ?",
+    "answer": "503 − 500 = +3 g. À ce point, l’indication est trop élevée de 3 g."
+  },
+  "log-308-verification-v004-01": {
+    "theorySection": "8.2.2 Mesure des longueurs (quotidien / travail)",
+    "normal": "La commande indique 1,2 m de câble et votre relevé indique 120 cm. Manque-t-il du câble ? Justifiez votre réponse.",
+    "falc": "Vous commandez 1,2 m de câble.\nVous mesurez 120 cm.\nManque-t-il du câble ? Justifiez votre réponse.",
+    "answer": "Non. 1,2 m = 120 cm."
+  },
+  "log-308-verification-v004-02": {
+    "theorySection": "8.2.6 Balances professionnelles",
+    "normal": "Vous voulez compter des rondelles identiques avec une balance après avoir taré le bac. Quelle masse devez-vous connaître pour calculer le nombre de rondelles ?",
+    "falc": "Le bac vide est déjà sur la balance.\nVous avez fait la tare.\nLes rondelles sont identiques.\nQuelle masse devez-vous connaître pour calculer le nombre de rondelles ?",
+    "answer": "La masse moyenne d’une rondelle, obtenue par exemple en pesant un nombre connu de rondelles."
+  },
+  "log-308-verification-v004-03": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Le carton contient 6 bouteilles de 1 l séparées par des cloisons. Pourquoi faut-il prévoir plus de 6 l de place pour ranger le carton ?",
+    "falc": "Il y a 6 bouteilles de 1 l dans le carton.\nDu carton sépare les bouteilles.\nPourquoi faut-il prévoir plus de 6 l de place pour ranger le carton ?",
+    "answer": "Les 6 l représentent le liquide. Les bouteilles, les cloisons, les espaces vides et le carton prennent aussi de la place."
+  },
+  "log-308-verification-v004-04": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Votre collègue a taré la balance avec le bac vide de 2 kg. Après remplissage, elle affiche 18 kg. Faut-il encore retirer la masse du bac ? Expliquez votre réponse.",
+    "falc": "Le bac vide pèse 2 kg.\nVotre collègue a fait la tare avec ce bac.\nVous ajoutez le produit.\nL’écran indique 18 kg.\nFaut-il encore retirer la masse du bac ? Expliquez votre réponse.",
+    "answer": "Non. Les 18 kg sont déjà la masse nette du produit. Retirer le bac une seconde fois donnerait un résultat trop faible."
+  },
+  "log-308-verification-v004-05": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Deux balances donnent des valeurs différentes pour la même pièce. Avec quoi contrôlez-vous les indications des deux balances ?",
+    "falc": "Vous pesez une pièce sur deux balances.\nLes résultats sont différents.\nAvec quoi contrôlez-vous les indications des deux balances ?",
+    "answer": "J’utilise une masse de référence connue et adaptée à la plage de mesure. Je compare les indications à sa valeur."
+  },
+  "log-308-verification-v005-pesee-1": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Le bac plein pèse 27 kg et sa tare est de 3 kg. Calculez la masse du produit seul.",
+    "falc": "Le bac plein pèse 27 kg.\nLe bac vide pèse 3 kg.\nCalculez la masse du produit seul.",
+    "answer": "27 − 3 = 24 kg de produit."
+  },
+  "log-308-verification-v005-pesee-2": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Le bulletin mentionne 60 kg nets. Vous lisez 62 kg bruts pour une caisse de 2 kg. La masse correspond-elle au bulletin ? Montrez votre calcul.",
+    "falc": "Le bon indique 60 kg de produit.\nLa caisse pleine pèse 62 kg.\nLa caisse vide pèse 2 kg.\nLa masse correspond-elle au bulletin ? Montrez votre calcul.",
+    "answer": "Oui. 62 − 2 = 60 kg nets."
+  },
+  "log-308-verification-v005-pesee-3": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Après la tare, vous remplacez un bac vide de 1 kg par un bac vide de 2 kg. Que faites-vous avant d’ajouter les pièces ?",
+    "falc": "Vous faites la tare avec un bac de 1 kg.\nVous le remplacez par un bac de 2 kg.\nQue faites-vous avant d’ajouter les pièces ?",
+    "answer": "Je refais la tare avec le nouveau bac vide et vérifie que l’écran indique zéro."
+  },
+  "log-308-verification-v005-pesee-4": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Le ticket indique 48 kg bruts et une tare de 4 kg. Le client demande les deux masses, brute et nette. Écrivez les deux lignes du message au client avec les mots « brut » et « net ».",
+    "falc": "Le colis pèse 48 kg avec l’emballage.\nL’emballage pèse 4 kg.\nÉcrivez les deux lignes du message au client avec les mots « brut » et « net ».",
+    "answer": "Brut, 48 kg avec emballage. Net, 48 − 4 = 44 kg de produit."
+  },
+  "log-308-verification-v005-pesee-5": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "La balance affiche encore 400 g après que vous avez retiré le bac et annulé la tare. Que vérifiez-vous avant une nouvelle pesée ?",
+    "falc": "Vous enlevez le bac.\nVous annulez la tare.\nLe plateau vide indique encore 400 g.\nQue vérifiez-vous avant une nouvelle pesée ?",
+    "answer": "Je vérifie que le plateau est libre et que le zéro est stable. Si le défaut reste, je signale la balance et ne l’utilise pas."
+  },
+  "log-308-verification-v005-pesee-6": {
+    "theorySection": "8.3.1 Tarer et calibrer",
+    "normal": "Le transporteur limite chaque colis à 20 kg, emballage compris. Le produit pèse 19 kg et la boîte 2 kg. Pouvez-vous envoyer ce colis tel quel ? Pourquoi ?",
+    "falc": "La limite est de 20 kg avec la boîte.\nLe produit pèse 19 kg.\nLa boîte pèse 2 kg.\nPouvez-vous envoyer ce colis tel quel ? Pourquoi ?",
+    "answer": "Non. La masse brute est de 19 + 2 = 21 kg. Le colis dépasse la limite de 1 kg."
+  },
+  "log-308-verification-v005-contenu-1": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Un bac rectangulaire mesure intérieurement 4 dm sur 3 dm sur 2 dm. Calculez sa capacité en litres.",
+    "falc": "À l’intérieur du bac, vous mesurez 4 dm de long, 3 dm de large et 2 dm de haut.\nCalculez sa capacité en litres.",
+    "answer": "4 × 3 × 2 = 24 dm³, soit 24 l."
+  },
+  "log-308-verification-v005-contenu-2": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Le récipient porte la marque 750 ml. Le bon indique 0,75 l. Les deux valeurs sont-elles égales ? Montrez la conversion.",
+    "falc": "Vous lisez 750 ml sur le récipient.\nLe bon indique 0,75 l.\nLes deux valeurs sont-elles égales ? Montrez la conversion.",
+    "answer": "Oui. 0,75 × 1 000 = 750 ml."
+  },
+  "log-308-verification-v005-contenu-3": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Le réservoir a une capacité de 30 l et contient déjà 18 l. Pouvez-vous y verser encore 15 l sans déborder ?",
+    "falc": "Le réservoir peut contenir 30 l.\nIl contient déjà 18 l.\nPouvez-vous y verser encore 15 l sans déborder ?",
+    "answer": "Non. 30 − 18 = 12 l de place. Il manquerait 3 l."
+  },
+  "log-308-verification-v005-contenu-4": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Le bon annonce 5 bidons pleins de 2 l mais un des 5 ne contient que 1 l. Indiquez au fournisseur le volume reçu et le volume manquant.",
+    "falc": "Vous attendez 5 bidons de 2 l.\nUn bidon contient seulement 1 l.\nLes autres sont pleins.\nIndiquez au fournisseur le volume reçu et le volume manquant.",
+    "answer": "Nous avons reçu 4 × 2 + 1 = 9 l au lieu de 10 l. Il manque 1 l."
+  },
+  "log-308-verification-v005-contenu-5": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Un collègue utilise les dimensions extérieures d’une caisse à parois épaisses pour calculer sa capacité. Quelles dimensions faut-il mesurer pour connaître la place à l’intérieur ?",
+    "falc": "La caisse a des parois épaisses.\nUn collègue mesure la caisse à l’extérieur.\nQuelles dimensions faut-il mesurer pour connaître la place à l’intérieur ?",
+    "answer": "La longueur, la largeur et la hauteur intérieures utiles. Les parois ne peuvent pas contenir de marchandise."
+  },
+  "log-308-verification-v005-contenu-6": {
+    "theorySection": "8.2.4 Mesure des volumes",
+    "normal": "Le bidon de 10 l doit entrer dans une case de 28 cm de haut. Sa hauteur extérieure est de 30 cm. Le bidon tient-il debout dans la case ? Expliquez votre choix.",
+    "falc": "Le bidon contient 10 l.\nIl mesure 30 cm de haut.\nLa case mesure 28 cm de haut.\nLe bidon tient-il debout dans la case ? Expliquez votre choix.",
+    "answer": "Non. Il mesure 2 cm de trop. C’est la hauteur extérieure qui compte ici."
+  },
+  "log-308-verification-v005-comptage-1": {
+    "theorySection": "8.2.1 Compteur manuel",
+    "normal": "Au début du comptage, le compteur manuel affiche encore 37. Que faites-vous avant de compter la première pièce ?",
+    "falc": "Vous commencez un nouveau lot.\nLe compteur indique encore 37.\nQue faites-vous avant de compter la première pièce ?",
+    "answer": "Je remets le compteur à zéro et je vérifie l’affichage."
+  },
+  "log-308-verification-v005-comptage-2": {
+    "theorySection": "8.2.1 Compteur manuel",
+    "normal": "Vous appuyez sur le compteur une fois par caisse, chaque caisse contenant 8 pièces. Le compteur affiche 6. Combien de pièces avez-vous comptées ?",
+    "falc": "Vous cliquez une fois par caisse.\nChaque caisse contient 8 pièces.\nLe compteur indique 6.\nCombien de pièces avez-vous comptées ?",
+    "answer": "6 caisses × 8 pièces = 48 pièces."
+  },
+  "log-308-verification-v005-comptage-3": {
+    "theorySection": "8.2.1 Compteur manuel",
+    "normal": "À la reprise, le compteur affiche 43 mais les pièces comptées et non comptées sont mélangées. Comment obtenez-vous un total fiable ?",
+    "falc": "Le compteur indique 43.\nLes pièces déjà comptées sont mélangées avec les autres.\nComment obtenez-vous un total fiable ?",
+    "answer": "Je remets le compteur à zéro et recompte le lot en séparant les pièces déjà comptées."
+  },
+  "log-308-verification-v005-comptage-4": {
+    "theorySection": "8.2.1 Compteur manuel",
+    "normal": "Vous passez le relais après 56 cartons. Les cartons vérifiés sont à gauche. Quel message laissez-vous pour éviter un double comptage ?",
+    "falc": "Vous avez compté 56 cartons.\nIls sont à gauche.\nUn collègue continue.\nQuel message laissez-vous pour éviter un double comptage ?",
+    "answer": "Les 56 cartons à gauche sont déjà comptés. Gardez le compteur à 56 et continuez avec les autres."
+  },
+  "log-308-verification-v005-comptage-5": {
+    "theorySection": "8.2.1 Compteur manuel",
+    "normal": "Le compteur passe de 28 à 30 après le passage d’une seule caisse. Quelle valeur devez-vous retrouver après vérification ?",
+    "falc": "Le compteur indique 28.\nUne seule caisse passe.\nLe compteur indique 30.\nQuelle valeur devez-vous retrouver après vérification ?",
+    "answer": "29 caisses. Il y a eu une impulsion de trop."
+  },
+  "log-308-verification-v005-comptage-6": {
+    "theorySection": "8.2 Techniques de comptage",
+    "normal": "Vous comptez 7 sachets de 10 vis et 4 vis seules. Combien de vis inscrivez-vous sur la fiche ?",
+    "falc": "Il y a 7 sachets pleins.\nChacun contient 10 vis.\nIl reste aussi 4 vis seules.\nCombien de vis inscrivez-vous sur la fiche ?",
+    "answer": "7 × 10 + 4 = 74 vis."
+  },
+  "log-308-verification-v005-instruments-1": {
+    "theorySection": "8.2.3 Accessoires de mesure des longueurs (précision)",
+    "normal": "Le dessin demande un diamètre à 0,1 mm près et votre règle est graduée en millimètres. Quel outil plus précis choisissez-vous ?",
+    "falc": "Vous devez mesurer un diamètre à 0,1 mm près.\nLa règle montre les millimètres.\nQuel outil plus précis choisissez-vous ?",
+    "answer": "Un pied à coulisse adapté à la précision demandée. Je vérifie sa précision avant la mesure."
+  },
+  "log-308-verification-v005-instruments-2": {
+    "theorySection": "8.2.3 Accessoires de mesure des longueurs (précision)",
+    "normal": "La fiche accepte une largeur de 50 mm avec un écart maximal de 1 mm de chaque côté de cette valeur. Donnez la plus petite et la plus grande largeur admises.",
+    "falc": "La largeur visée est de 50 mm.\nOn accepte 1 mm de plus ou de moins.\nDonnez la plus petite et la plus grande largeur admises.",
+    "answer": "De 49 mm à 51 mm, limites comprises."
+  },
+  "log-308-verification-v005-instruments-3": {
+    "theorySection": "8.2.3 Accessoires de mesure des longueurs (précision)",
+    "normal": "Le pied à coulisse fermé indique 0,3 mm. Que contrôlez-vous avant de mesurer le tube ?",
+    "falc": "Vous fermez le pied à coulisse.\nIl indique 0,3 mm.\nQue contrôlez-vous avant de mesurer le tube ?",
+    "answer": "Je vérifie la propreté des becs et le zéro. Si l’écart reste, je signale le défaut et change d’instrument."
+  },
+  "log-308-verification-v005-instruments-4": {
+    "theorySection": "8.2.3 Accessoires de mesure des longueurs (précision)",
+    "normal": "Le plan donne la longueur en millimètres. Vous mesurez 4,8 cm. Quelle valeur avec son unité écrivez-vous sur la fiche ?",
+    "falc": "Vous mesurez 4,8 cm.\nLa fiche demande des millimètres.\nQuelle valeur avec son unité écrivez-vous sur la fiche ?",
+    "answer": "48 mm."
+  },
+  "log-308-verification-v005-instruments-5": {
+    "theorySection": "8.2.3 Accessoires de mesure des longueurs (précision)",
+    "normal": "Vous lisez 12 mm sur deux pièces avec une règle graduée en millimètres. Pouvez-vous exclure une différence de 0,2 mm ? Pourquoi ?",
+    "falc": "La règle indique 12 mm pour les deux pièces.\nElle montre seulement les millimètres.\nPouvez-vous exclure une différence de 0,2 mm ? Pourquoi ?",
+    "answer": "Non. La graduation de la règle ne permet pas de distinguer de façon fiable un si petit écart."
+  },
+  "log-308-verification-v005-instruments-6": {
+    "theorySection": "8.2.3 Accessoires de mesure des longueurs (précision)",
+    "normal": "Le maximum autorisé est de 2,5 cm. La pièce mesure 26 mm. Comparez les deux valeurs en millimètres et donnez votre décision.",
+    "falc": "La pièce mesure 26 mm.\nLa limite est de 2,5 cm.\nComparez les deux valeurs en millimètres et donnez votre décision.",
+    "answer": "2,5 cm = 25 mm. La pièce dépasse la limite de 1 mm. Je la signale comme non conforme."
+  },
+  "log-308-verification-v005-verification-1": {
+    "theorySection": "8.3.2 Obligation de vérification",
+    "normal": "Un plomb de contrôle est cassé sur la balance de vente. Que faites-vous avant de peser la commande ?",
+    "falc": "Vous voyez un plomb cassé sur la balance de vente.\nQue faites-vous avant de peser la commande ?",
+    "answer": "Je mets la balance hors service et signale le plomb cassé. Je prends une balance autorisée en bon état."
+  },
+  "log-308-verification-v005-verification-2": {
+    "theorySection": "8.3.2 Obligation de vérification",
+    "normal": "La date de vérification de la balance de vente est illisible. Où cherchez-vous la preuve que vous pouvez encore l’utiliser ?",
+    "falc": "Vous ne pouvez pas lire la date de vérification de la balance de vente.\nOù cherchez-vous la preuve que vous pouvez encore l’utiliser ?",
+    "answer": "Dans les documents de vérification de cette balance ou auprès du responsable. J’attends la confirmation avant de l’utiliser."
+  },
+  "log-308-verification-v005-verification-3": {
+    "theorySection": "8.3.2 Obligation de vérification",
+    "normal": "Un collègue propose de refaire lui-même le plomb de contrôle manquant. Quelle consigne lui donnez-vous ?",
+    "falc": "Le plomb manque.\nUn collègue veut le remplacer lui-même.\nQuelle consigne lui donnez-vous ?",
+    "answer": "Ne remplacez pas le plomb vous-même. Mettez la balance hors service et signalez le défaut au responsable."
+  },
+  "log-308-verification-v005-verification-4": {
+    "theorySection": "8.3.2 Obligation de vérification",
+    "normal": "La balance B affiche 998 g pour une masse de référence de 1 000 g. Écrivez au responsable la référence de la balance et l’écart observé.",
+    "falc": "La masse de référence vaut 1 000 g.\nLa balance B indique 998 g.\nÉcrivez au responsable la référence de la balance et l’écart observé.",
+    "answer": "Balance B, 998 g au lieu de 1 000 g. Écart de −2 g à ce point de contrôle."
+  },
+  "log-308-verification-v005-verification-5": {
+    "theorySection": "8.3.2 Obligation de vérification",
+    "normal": "Le contrôle interne est réussi. La balance de vente doit aussi passer une vérification officielle. Le test du dépôt suffit-il pour la vente ? Expliquez votre réponse.",
+    "falc": "Le test du dépôt est réussi.\nLa balance doit aussi avoir un contrôle officiel.\nLe test du dépôt suffit-il pour la vente ? Expliquez votre réponse.",
+    "answer": "Non. Le contrôle interne ne remplace pas la vérification officielle exigée pour cet usage."
+  },
+  "log-308-verification-v005-verification-6": {
+    "theorySection": "8.3.2 Obligation de vérification",
+    "normal": "Sur 15 balances du dépôt, 12 sont contrôlées et 3 de ces 12 ont un plomb cassé. Quelle part des balances contrôlées a un plomb cassé ?",
+    "falc": "Le dépôt a 15 balances.\nVous en vérifiez 12.\nVous trouvez 3 plombs cassés sur des balances différentes.\nQuelle part des balances contrôlées a un plomb cassé ?",
+    "answer": "3 ÷ 12 × 100 = 25 % des balances contrôlées."
+  },
+  "log-406-verification-fiche-1": {
+    "theorySection": "6.1 Lotissement par case (emplacement fixe)",
+    "normal": "Dans l’allée A, le filtre garde toujours la même case. Dans l’allée B, le logiciel lui cherche une place à chaque arrivée. Nommez les deux modes de stockage.",
+    "falc": "En A, le filtre a toujours la même case.\nEn B, le logiciel choisit une case à chaque arrivée.\nNommez les deux modes de stockage.",
+    "answer": "A, emplacement fixe. B, emplacement dynamique ou stockage chaotique."
+  },
+  "log-406-verification-fiche-2": {
+    "theorySection": "6.3 FIFO — First In, First Out",
+    "normal": "Le 8 juin, les deux lots sont disponibles. C expire le 12 juin et D le 20 juin. Le site applique FEFO. Quel lot prélevez-vous ? Citez la date qui guide votre choix.",
+    "falc": "Nous sommes le 8 juin.\nLes deux lots sont libres.\nC expire le 12 juin.\nD expire le 20 juin.\nLa règle est FEFO.\nQuel lot prélevez-vous ? Citez la date qui guide votre choix.",
+    "answer": "C, car son échéance du 12 juin est la plus proche."
+  },
+  "log-406-verification-fiche-3": {
+    "theorySection": "6.2.1 Conditions",
+    "normal": "Le logiciel propose la case B mais le responsable valide la case D à la place. Quelle adresse enregistrez-vous ? Pourquoi ?",
+    "falc": "Le logiciel propose B.\nLe responsable choisit D.\nVous rangez la caisse en D.\nQuelle adresse enregistrez-vous ? Pourquoi ?",
+    "answer": "D, la position réelle. Sinon, le préparateur cherchera la caisse en B."
+  },
+  "log-406-verification-fiche-4": {
+    "theorySection": "6.4 LIFO — Last In, First Out",
+    "normal": "La caisse bleue entre lundi et la verte mardi. Les deux sont disponibles. Quelle caisse sort en premier avec FIFO ? Et avec LIFO ?",
+    "falc": "La caisse bleue arrive lundi.\nLa verte arrive mardi.\nLes deux sont libres.\nQuelle caisse sort en premier avec FIFO ? Et avec LIFO ?",
+    "answer": "FIFO, la bleue entrée en premier. LIFO, la verte entrée en dernier."
+  },
+  "log-406-verification-fiche-5": {
+    "theorySection": "6.5 HIFO — Highest In, First Out",
+    "normal": "Le service comptable utilise HIFO mais le bon de prélèvement indique FIFO. Quelle règle suivez-vous pour prendre les cartons ?",
+    "falc": "La comptabilité utilise HIFO.\nLe bon de préparation indique FIFO.\nQuelle règle suivez-vous pour prendre les cartons ?",
+    "answer": "Je suis FIFO pour le prélèvement physique. HIFO sert ici à calculer la valeur de sortie."
+  },
+  "log-406-verification-v005-fixe-1": {
+    "theorySection": "6.1 Lotissement par case (emplacement fixe)",
+    "normal": "Le plan réserve la case A au papier. Elle est vide et vous recevez des classeurs. Pouvez-vous y ranger les classeurs sans autorisation ? Pourquoi ?",
+    "falc": "La case A est vide.\nLe plan la garde pour le papier.\nVous recevez des classeurs.\nPouvez-vous y ranger les classeurs sans autorisation ? Pourquoi ?",
+    "answer": "Non. La case reste réservée au papier même quand elle est vide."
+  },
+  "log-406-verification-v005-fixe-2": {
+    "theorySection": "6.1 Lotissement par case (emplacement fixe)",
+    "normal": "Le plan affecte B et C aux filtres. B est pleine, C est libre. Où rangez-vous le nouveau bac de filtres ?",
+    "falc": "Les cases B et C sont pour les filtres.\nB est pleine.\nC est libre.\nOù rangez-vous le nouveau bac de filtres ?",
+    "answer": "En C, la case libre prévue pour cette référence."
+  },
+  "log-406-verification-v005-fixe-3": {
+    "theorySection": "6.1 Lotissement par case (emplacement fixe)",
+    "normal": "Le relevé compte 8 places pour les vis. Le plan en réserve 2 aux écrous. Combien de places restent pour les vis ?",
+    "falc": "Le relevé donne 8 places aux vis.\nSur le plan, 2 de ces places sont pour les écrous.\nCombien de places restent pour les vis ?",
+    "answer": "8 − 2 = 6 places. Je fais corriger le relevé."
+  },
+  "log-406-verification-v005-fixe-4": {
+    "theorySection": "6.1 Lotissement par case (emplacement fixe)",
+    "normal": "Les gants ont une case fixe en allée J, niveau 2, case 6. Écrivez une adresse complète pour votre collègue.",
+    "falc": "Les gants ont une place fixe.\nAllée J.\nNiveau 2.\nCase 6.\nÉcrivez une adresse complète pour votre collègue.",
+    "answer": "Gants, allée J, niveau 2, case 6."
+  },
+  "log-406-verification-v005-fixe-5": {
+    "theorySection": "6.1 Lotissement par case (emplacement fixe)",
+    "normal": "La case fixe des ampoules est pleine. Une caisse reste sur le chariot. Que demandez-vous au responsable avant de la ranger ailleurs ?",
+    "falc": "Il reste une caisse d’ampoules.\nLa case prévue est pleine.\nQue demandez-vous au responsable avant de la ranger ailleurs ?",
+    "answer": "Je demande un emplacement de réserve autorisé et la façon d’enregistrer cette position."
+  },
+  "log-406-verification-v005-fixe-6": {
+    "theorySection": "6.1 Lotissement par case (emplacement fixe)",
+    "normal": "Une référence a 12 places fixes dont 3 sont interdites d’accès pendant les travaux. Combien de places sont utilisables pendant les travaux ?",
+    "falc": "Il y a 12 places pour cet article.\nLes travaux bloquent 3 places.\nCombien de places sont utilisables pendant les travaux ?",
+    "answer": "12 − 3 = 9 places accessibles, occupées ou libres."
+  },
+  "log-406-verification-v005-chaotique-1": {
+    "theorySection": "6.2 Stockage chaotique (anarchique)",
+    "normal": "En stockage dynamique, une caisse de 60 cm de haut doit entrer dans une case libre de 50 cm ou de 80 cm. Les autres critères sont respectés. Quelle case choisissez-vous ? Donnez la raison.",
+    "falc": "La caisse mesure 60 cm de haut.\nUne case libre mesure 50 cm.\nUne autre mesure 80 cm.\nTout le reste convient.\nQuelle case choisissez-vous ? Donnez la raison.",
+    "answer": "La case de 80 cm. Celle de 50 cm est trop basse."
+  },
+  "log-406-verification-v005-chaotique-2": {
+    "theorySection": "6.2 Stockage chaotique (anarchique)",
+    "normal": "Une place paraît libre mais le logiciel la réserve déjà à une autre palette. Quel point vérifiez-vous avant de l’utiliser ?",
+    "falc": "Vous voyez une place vide.\nSur l’écran, une autre palette a déjà cette place.\nQuel point vérifiez-vous avant de l’utiliser ?",
+    "answer": "Je vérifie si la réservation est toujours active. Je ne l’utilise pas sans libération dans le système."
+  },
+  "log-406-verification-v005-chaotique-3": {
+    "theorySection": "6.2 Stockage chaotique (anarchique)",
+    "normal": "Le terminal propose une case libre mais vous y trouvez un bac. Que faites-vous avant de déposer votre caisse ?",
+    "falc": "Le terminal indique une case vide.\nVous voyez un bac dans cette case.\nQue faites-vous avant de déposer votre caisse ?",
+    "answer": "Je suspends le dépôt et vérifie l’adresse et l’identité du bac. Je signale l’écart pour correction."
+  },
+  "log-406-verification-v005-chaotique-4": {
+    "theorySection": "6.2 Stockage chaotique (anarchique)",
+    "normal": "Le système accepte plusieurs emplacements. Vous posez le colis M en case K. Quelles références enregistrez-vous ensemble ?",
+    "falc": "Plusieurs cases conviennent.\nVous rangez le colis M dans la case K.\nQuelles références enregistrez-vous ensemble ?",
+    "answer": "L’identifiant du colis M et celui de la case K, pour retrouver le colis."
+  },
+  "log-406-verification-v005-chaotique-5": {
+    "theorySection": "6.2 Stockage chaotique (anarchique)",
+    "normal": "La palette pèse 700 kg. La case libre accepte 600 kg au maximum. Pourquoi devez-vous demander une autre place ?",
+    "falc": "La palette pèse 700 kg.\nLa case est vide.\nElle accepte au maximum 600 kg.\nPourquoi devez-vous demander une autre place ?",
+    "answer": "La charge dépasse la limite de 100 kg. Une case libre doit aussi supporter la charge."
+  },
+  "log-406-verification-v005-chaotique-6": {
+    "theorySection": "6.2 Stockage chaotique (anarchique)",
+    "normal": "La zone compte 10 cases libres, dont 4 trop courtes et 2 autres réservées. Combien de cases restent possibles si les autres critères sont respectés ?",
+    "falc": "Vous voyez 10 cases vides.\nParmi elles, 4 sont trop courtes.\nOn garde 2 autres cases pour une commande.\nCombien de cases restent possibles si les autres critères sont respectés ?",
+    "answer": "10 − 4 − 2 = 4 cases."
+  },
+  "log-406-verification-v005-fifo-1": {
+    "theorySection": "6.3 FIFO — First In, First Out",
+    "normal": "Avec FIFO, le lot M est entré le 3 mars et le lot N le 5 mars. Les deux sont disponibles. Quel lot sort le premier ? Pourquoi ?",
+    "falc": "La règle est FIFO.\nM arrive le 3 mars.\nN arrive le 5 mars.\nLes deux lots sont libres.\nQuel lot sort le premier ? Pourquoi ?",
+    "answer": "M, entré le 3 mars, avant N."
+  },
+  "log-406-verification-v005-fifo-2": {
+    "theorySection": "6.3 FIFO — First In, First Out",
+    "normal": "Le site suit FIFO. A est arrivé avant B, mais B expire plus tôt. Les deux lots sont autorisés. Quelle date utilisez-vous pour choisir le lot ?",
+    "falc": "A est entré avant B.\nB expire avant A.\nLes deux lots sont libres.\nLe site applique FIFO.\nQuelle date utilisez-vous pour choisir le lot ?",
+    "answer": "La date d’entrée. Avec FIFO, je prends A. L’échéance serait prioritaire avec FEFO."
+  },
+  "log-406-verification-v005-fifo-3": {
+    "theorySection": "6.3 FIFO — First In, First Out",
+    "normal": "L’écran propose le lot récent alors que le lot plus ancien est disponible et que le site impose FIFO. Quelle anomalie signalez-vous avant de prélever ?",
+    "falc": "La règle est FIFO.\nLe premier lot est libre.\nLe terminal propose le dernier lot.\nQuelle anomalie signalez-vous avant de prélever ?",
+    "answer": "La proposition ne respecte pas l’ordre d’entrée. Je fais vérifier et corriger l’ordre de prélèvement."
+  },
+  "log-406-verification-v005-fifo-4": {
+    "theorySection": "6.3 FIFO — First In, First Out",
+    "normal": "Avec FIFO, le lot A entré lundi contient 3 cartons libres et le lot B entré mardi en contient 6. Préparez une commande de 5 cartons. Indiquez les lots et les quantités.",
+    "falc": "La règle est FIFO.\nA arrive lundi avec 3 cartons libres.\nB arrive mardi avec 6 cartons libres.\nPréparez une commande de 5 cartons. Indiquez les lots et les quantités.",
+    "answer": "Je prends les 3 cartons de A, puis 2 cartons de B."
+  },
+  "log-406-verification-v005-fifo-5": {
+    "theorySection": "6.3 FIFO — First In, First Out",
+    "normal": "Le préparateur prend toujours les cartons les plus récents devant une étagère prévue pour FIFO. Quel risque courent les anciens cartons ?",
+    "falc": "Sur cette étagère, la règle est FIFO.\nLe collègue prend toujours les cartons les plus récents.\nQuel risque courent les anciens cartons ?",
+    "answer": "Ils restent au fond et vieillissent. Ils risquent de se détériorer ou de dépasser leur date limite."
+  },
+  "log-406-verification-v005-fifo-6": {
+    "theorySection": "6.3 FIFO — First In, First Out",
+    "normal": "Le premier lot contient 12 cartons dont 9 réservés à un autre client. Le suivant est libre. Pour une nouvelle demande de 4 cartons, combien prenez-vous dans chaque lot ?",
+    "falc": "La règle est FIFO.\nLe premier lot contient 12 cartons.\nUn client en a réservé 9.\nLe lot suivant est libre.\nPour une nouvelle demande de 4 cartons, combien prenez-vous dans chaque lot ?",
+    "answer": "12 − 9 = 3 cartons libres dans le premier lot. Je prends les 3, puis 1 dans le suivant."
+  },
+  "log-406-verification-v005-lifo-1": {
+    "theorySection": "6.4 LIFO — Last In, First Out",
+    "normal": "Vous empilez A, puis B, puis C. Le prélèvement se fait par le haut selon LIFO. Dans quel ordre retirez-vous les trois bacs ?",
+    "falc": "Vous posez A en bas.\nVous posez B puis C dessus.\nLa règle est LIFO.\nDans quel ordre retirez-vous les trois bacs ?",
+    "answer": "C, puis B, puis A. Le dernier bac posé sort en premier."
+  },
+  "log-406-verification-v005-lifo-2": {
+    "theorySection": "6.4 LIFO — Last In, First Out",
+    "normal": "Une pile reçoit un bac rouge lundi et un jaune mardi. Les deux sont libres. Quel bac prélevez-vous en LIFO ? Justifiez votre choix.",
+    "falc": "Le bac rouge arrive lundi.\nLe jaune arrive mardi.\nLes deux sont libres.\nQuel bac prélevez-vous en LIFO ? Justifiez votre choix.",
+    "answer": "Le jaune. Il a été ajouté en dernier."
+  },
+  "log-406-verification-v005-lifo-3": {
+    "theorySection": "6.4 LIFO — Last In, First Out",
+    "normal": "Un ordre exige le bac du bas mais la pile ne permet qu’un accès par le haut. Que faites-vous avant de déplacer les bacs ?",
+    "falc": "Le bon demande le bac du bas.\nVous avez accès seulement au haut de la pile.\nQue faites-vous avant de déplacer les bacs ?",
+    "answer": "Je signale le problème et demande une méthode sûre pour accéder au bac demandé. Je ne le tire pas sous les autres."
+  },
+  "log-406-verification-v005-lifo-4": {
+    "theorySection": "6.4 LIFO — Last In, First Out",
+    "normal": "Sur la pile LIFO, B est au-dessus de A. Vous ajoutez D sur B. Quel bac reste au sommet après une sortie ?",
+    "falc": "B est sur A.\nVous posez D sur B.\nLa règle est LIFO.\nQuel bac reste au sommet après une sortie ?",
+    "answer": "B. D, le dernier bac ajouté, sort en premier."
+  },
+  "log-406-verification-v005-lifo-5": {
+    "theorySection": "6.4 LIFO — Last In, First Out",
+    "normal": "On ajoute chaque jour des bacs neufs sur une pile LIFO rarement vidée. Où cherchez-vous le bac qui attend depuis le plus longtemps ?",
+    "falc": "Chaque jour, on ajoute des bacs sur la pile.\nLa pile est rarement vide.\nOn suit LIFO.\nOù cherchez-vous le bac qui attend depuis le plus longtemps ?",
+    "answer": "Tout en bas. Les ajouts et les sorties par le haut laissent les premiers bacs au fond."
+  },
+  "log-406-verification-v005-lifo-6": {
+    "theorySection": "6.4 LIFO — Last In, First Out",
+    "normal": "Une pile LIFO contient au sommet un bac de 3 pièces posé sur un bac de 8 pièces. Les pièces sont libres. Vous devez prendre 7 pièces. Combien en prenez-vous dans chaque bac ?",
+    "falc": "Dans la pile LIFO, le bac du haut contient 3 pièces.\nCelui du dessous en contient 8.\nTout est libre.\nVous devez prendre 7 pièces. Combien en prenez-vous dans chaque bac ?",
+    "answer": "Je vide le premier bac de 3 pièces, puis je prends 7 − 3 = 4 pièces dans le suivant."
+  },
+  "log-406-verification-v005-hifo-1": {
+    "theorySection": "6.5 HIFO — Highest In, First Out",
+    "normal": "La comptabilité applique HIFO à deux unités achetées 12 CHF et 17 CHF. Quel coût retenez-vous pour la première sortie ? Pourquoi ?",
+    "falc": "Une pièce coûte 12 CHF.\nL’autre coûte 17 CHF.\nLa comptabilité utilise HIFO.\nQuel coût retenez-vous pour la première sortie ? Pourquoi ?",
+    "answer": "17 CHF. HIFO retient d’abord le coût unitaire le plus élevé."
+  },
+  "log-406-verification-v005-hifo-2": {
+    "theorySection": "6.5 HIFO — Highest In, First Out",
+    "normal": "Le lot A coûte 60 CHF pour 6 unités et le lot B coûte 48 CHF pour 4 unités. Quel lot est prioritaire pour le calcul HIFO ? Montrez les coûts par pièce.",
+    "falc": "A contient 6 pièces pour 60 CHF.\nB contient 4 pièces pour 48 CHF.\nQuel lot est prioritaire pour le calcul HIFO ? Montrez les coûts par pièce.",
+    "answer": "A revient à 10 CHF par pièce. B revient à 12 CHF par pièce. HIFO retient B en premier."
+  },
+  "log-406-verification-v005-hifo-3": {
+    "theorySection": "6.5 HIFO — Highest In, First Out",
+    "normal": "Le tableau HIFO compare un prix au kilo à un prix par sac. Que devez-vous connaître pour comparer les deux prix au kilo ?",
+    "falc": "Sur le tableau, un prix est pour un kilo.\nL’autre prix est pour un sac.\nQue devez-vous connaître pour comparer les deux prix au kilo ?",
+    "answer": "La masse nette du sac en kilogrammes. Je divise le prix du sac par cette masse."
+  },
+  "log-406-verification-v005-hifo-4": {
+    "theorySection": "6.5 HIFO — Highest In, First Out",
+    "normal": "Deux unités coûtent 15 CHF chacune. La troisième coûte 11 CHF. La comptabilité applique HIFO. Quelle valeur transmettez-vous pour la sortie de deux unités ?",
+    "falc": "Vous avez deux pièces à 15 CHF chacune et une à 11 CHF.\nLa règle comptable est HIFO.\nQuelle valeur transmettez-vous pour la sortie de deux unités ?",
+    "answer": "15 + 15 = 30 CHF. Les deux coûts les plus élevés sont retenus."
+  },
+  "log-406-verification-v005-hifo-5": {
+    "theorySection": "6.5 HIFO — Highest In, First Out",
+    "normal": "Le lot le plus cher est bloqué pour contrôle. Le magasinier lit « HIFO » sur le relevé comptable. Cette règle permet-elle de sortir le lot bloqué ? Expliquez votre réponse.",
+    "falc": "Le lot le plus cher est bloqué.\nLa comptabilité utilise HIFO.\nCette règle permet-elle de sortir le lot bloqué ? Expliquez votre réponse.",
+    "answer": "Non. Une règle de calcul de valeur ne lève pas un blocage. Je respecte le statut du lot."
+  },
+  "log-406-verification-v005-hifo-6": {
+    "theorySection": "6.5 HIFO — Highest In, First Out",
+    "normal": "Un carton de 5 pièces vaut 40 CHF. Une pièce identique d’un autre lot vaut 9 CHF. Quel coût unitaire utilisez-vous en premier avec HIFO ?",
+    "falc": "Un carton coûte 40 CHF pour 5 pièces.\nDans un autre lot, une pièce coûte 9 CHF.\nQuel coût unitaire utilisez-vous en premier avec HIFO ?",
+    "answer": "40 ÷ 5 = 8 CHF par pièce dans le carton. Je retiens d’abord 9 CHF par pièce."
+  },
+  "log-406-verification-v005-adresse-1": {
+    "theorySection": "6.2.1 Conditions",
+    "normal": "La palette P quitte la case M pour la case R dans un stock dynamique. Quelle case doit apparaître comme position actuelle de P ?",
+    "falc": "Vous déplacez la palette P.\nElle quitte M et arrive en R.\nQuelle case doit apparaître comme position actuelle de P ?",
+    "answer": "R. Je confirme le transfert de M vers R dans le système."
+  },
+  "log-406-verification-v005-adresse-2": {
+    "theorySection": "6.2.1 Conditions",
+    "normal": "Une case est vide mais le dernier mouvement enregistré y place encore un carton. Quel mouvement cherchez-vous dans l’historique ?",
+    "falc": "La case est vide.\nLe système dit que le carton est encore là.\nQuel mouvement cherchez-vous dans l’historique ?",
+    "answer": "Je cherche une sortie ou un transfert non confirmé et vérifie où se trouve réellement le carton."
+  },
+  "log-406-verification-v005-adresse-3": {
+    "theorySection": "6.2.1 Conditions",
+    "normal": "Le terminal indique B et l’étiquette de la case indique D. Que comparez-vous avant de confirmer le rangement ?",
+    "falc": "Vous lisez B sur le terminal.\nVous lisez D sur la case.\nQue comparez-vous avant de confirmer le rangement ?",
+    "answer": "Je compare l’adresse demandée à celle de la case et vérifie l’identifiant de la marchandise. Je ne confirme pas B en étant en D."
+  },
+  "log-406-verification-v005-adresse-4": {
+    "theorySection": "6.2.1 Conditions",
+    "normal": "La palette L est passée de C à F à 10 h. Le terminal était en panne. Écrivez la note de transfert pour la saisie après la panne.",
+    "falc": "À 10 h, vous déplacez L de C à F.\nLe terminal ne fonctionne pas.\nÉcrivez la note de transfert pour la saisie après la panne.",
+    "answer": "10 h, palette L, départ C, arrivée F. Transfert à enregistrer après contrôle."
+  },
+  "log-406-verification-v005-adresse-5": {
+    "theorySection": "6.2.1 Conditions",
+    "normal": "Deux opérateurs reçoivent la même case libre pour deux palettes différentes. Comment évitez-vous une double attribution ?",
+    "falc": "Deux collègues voient la même case libre.\nChacun a une palette à ranger.\nComment évitez-vous une double attribution ?",
+    "answer": "Je fais vérifier la réservation de la case. Une seule palette y est affectée et l’autre reçoit une nouvelle adresse."
+  },
+  "log-406-verification-v005-adresse-6": {
+    "theorySection": "6.2.1 Conditions",
+    "normal": "Vous contrôlez 50 adresses sur 200. Dans cet échantillon, 2 sont fausses. Calculez le taux d’erreur des adresses contrôlées.",
+    "falc": "Il y a 200 adresses.\nVous en contrôlez 50.\nVous trouvez 2 erreurs.\nCalculez le taux d’erreur des adresses contrôlées.",
+    "answer": "2 ÷ 50 × 100 = 4 %. Le calcul porte sur les 50 adresses vérifiées."
+  },
+  "log-801-verification-fiche-1": {
+    "theorySection": "1.1 SSCC (Serial Shipping Container Code)",
+    "normal": "Deux palettes de savon portent le même GTIN sur leurs articles. Quel identifiant permet de suivre chaque palette séparément ?",
+    "falc": "Deux palettes portent le même produit.\nLe GTIN des savons est le même.\nQuel identifiant permet de suivre chaque palette séparément ?",
+    "answer": "Le SSCC. Chaque palette a son propre identifiant d’unité logistique."
+  },
+  "log-801-verification-fiche-2": {
+    "theorySection": "1.5.1 Stockage",
+    "normal": "Le fabricant rappelle uniquement les boîtes de la série K. Toutes les séries ont le même GTIN. Quelle donnée cherchez-vous en plus du GTIN ?",
+    "falc": "Toutes les boîtes ont le même GTIN.\nLe fabricant rappelle seulement la série K.\nQuelle donnée cherchez-vous en plus du GTIN ?",
+    "answer": "Le numéro de lot. Je recherche le lot K de cette référence."
+  },
+  "log-801-verification-fiche-3": {
+    "theorySection": "1.2.1 Global Trade Item Number (GTIN)",
+    "normal": "Le prix en rayon change alors que le GTIN de l’article reste le même. Où vérifiez-vous le nouveau prix ?",
+    "falc": "Le prix change.\nLe GTIN reste le même.\nOù vérifiez-vous le nouveau prix ?",
+    "answer": "Dans le fichier des articles ou le tarif du magasin. Le GTIN identifie la référence, il ne donne pas le prix à lui seul."
+  },
+  "log-801-verification-fiche-4": {
+    "theorySection": "1.6 Code Data Matrix",
+    "normal": "Le premier symbole a deux bords pleins en L. Le second a trois grands carrés dans les coins. Nommez les deux codes dans l’ordre.",
+    "falc": "Sur le premier code, vous voyez un L plein.\nSur le second, vous voyez trois grands carrés.\nNommez les deux codes dans l’ordre.",
+    "answer": "Le premier est un Data Matrix. Le second est un code QR courant."
+  },
+  "log-801-verification-fiche-5": {
+    "theorySection": "1.7 Placement des codes",
+    "normal": "Le lecteur reconnaît l’étiquette avant le filmage mais plus après. Citez deux défauts du film à rechercher.",
+    "falc": "Vous lisez le code avec le lecteur.\nVous filmez la palette.\nLe lecteur ne lit plus le code.\nCitez deux défauts du film à rechercher.",
+    "answer": "Un pli du film devant le code et un reflet gênant la lecture, par exemple."
+  },
+  "log-801-verification-fiche-6": {
+    "theorySection": "1.8 RFID (Radio Frequency Identification)",
+    "normal": "Le portique lit une étiquette cachée dans un bac fermé, sans contact visuel. Quelle technique peut permettre cette lecture ? Comment fonctionne-t-elle ?",
+    "falc": "Le bac est fermé.\nLe portique lit une étiquette à l’intérieur.\nQuelle technique peut permettre cette lecture ? Comment fonctionne-t-elle ?",
+    "answer": "La RFID. Le lecteur communique par ondes radio avec la puce de l’étiquette."
+  },
+  "log-801-verification-v005-gtin-1": {
+    "theorySection": "1.3 Structure GTIN-13, GTIN-8, ISBN",
+    "normal": "Le champ attend un GTIN-13 mais la saisie ne contient que 12 chiffres. Que vérifiez-vous avant de corriger la saisie ?",
+    "falc": "Le champ demande un GTIN-13.\nVous voyez 12 chiffres.\nQue vérifiez-vous avant de corriger la saisie ?",
+    "answer": "Je compare le code à l’étiquette et vérifie le format attendu. Je n’invente pas le chiffre manquant."
+  },
+  "log-801-verification-v005-gtin-2": {
+    "theorySection": "1.3 Structure GTIN-13, GTIN-8, ISBN",
+    "normal": "Un collègue déduit le pays de fabrication du préfixe GS1 d’un GTIN. Pourquoi faut-il vérifier l’origine sur un autre document ?",
+    "falc": "Un collègue lit le début du GTIN.\nIl pense connaître le pays de fabrication.\nPourquoi faut-il vérifier l’origine sur un autre document ?",
+    "answer": "Le préfixe ordinaire renseigne sur l’organisation GS1 qui a attribué le numéro. Il ne prouve pas le pays de fabrication."
+  },
+  "log-801-verification-v005-gtin-3": {
+    "theorySection": "1.3 Structure GTIN-13, GTIN-8, ISBN",
+    "normal": "La clé calculée pour un GTIN ne correspond pas au dernier chiffre saisi. Que faites-vous avant de créer la fiche article ?",
+    "falc": "Vous calculez la clé du GTIN.\nElle est différente du dernier chiffre saisi.\nQue faites-vous avant de créer la fiche article ?",
+    "answer": "Je relis le code source et contrôle la saisie complète. Je ne remplace pas simplement le dernier chiffre."
+  },
+  "log-801-verification-v005-gtin-4": {
+    "theorySection": "1.3 Structure GTIN-13, GTIN-8, ISBN",
+    "normal": "Le lecteur affiche un GTIN différent de celui de la commande. Quelles données transmettez-vous pour faire vérifier la référence ?",
+    "falc": "Vous lisez un GTIN avec le lecteur.\nSur le bon, le GTIN est différent.\nQuelles données transmettez-vous pour faire vérifier la référence ?",
+    "answer": "La référence de commande, le GTIN attendu et le GTIN lu sur l’article."
+  },
+  "log-801-verification-v005-gtin-5": {
+    "theorySection": "1.3 Structure GTIN-13, GTIN-8, ISBN",
+    "normal": "Le contrôle de la clé réussit mais le logiciel affiche un autre article. Pourquoi la clé ne suffit-elle pas pour accepter l’article ?",
+    "falc": "La clé du code est correcte.\nL’écran montre un autre produit.\nPourquoi la clé ne suffit-elle pas pour accepter l’article ?",
+    "answer": "Elle aide à repérer des erreurs de saisie. Un code valide peut appartenir à un autre produit."
+  },
+  "log-801-verification-v005-gtin-6": {
+    "theorySection": "1.3 Structure GTIN-13, GTIN-8, ISBN",
+    "normal": "Un GTIN-13 est imprimé sans son dernier chiffre à cause d’une tache. Comment s’appelle ce chiffre et à quoi sert-il ?",
+    "falc": "Une tache cache le dernier chiffre d’un GTIN-13.\nComment s’appelle ce chiffre et à quoi sert-il ?",
+    "answer": "C’est la clé de contrôle. Elle aide à détecter les erreurs dans le numéro."
+  },
+  "log-801-verification-v005-sscc-1": {
+    "theorySection": "1.1 SSCC (Serial Shipping Container Code)",
+    "normal": "Vous expédiez 4 palettes distinctes contenant le même article. Combien de SSCC différents attribuez-vous ? Pourquoi ?",
+    "falc": "Vous envoyez 4 palettes.\nElles portent le même article.\nCombien de SSCC différents attribuez-vous ? Pourquoi ?",
+    "answer": "4 SSCC différents. Chaque palette constitue une unité logistique distincte."
+  },
+  "log-801-verification-v005-sscc-2": {
+    "theorySection": "1.1 SSCC (Serial Shipping Container Code)",
+    "normal": "Le lecteur affiche les chiffres « 00 » de l’identifiant d’application avant le SSCC. Combien de chiffres comporte le SSCC seul ?",
+    "falc": "Vous voyez « 00 » avant le SSCC sur l’étiquette GS1.\nCombien de chiffres comporte le SSCC seul ?",
+    "answer": "18 chiffres. L’identifiant d’application (00) ne fait pas partie de ces 18 chiffres."
+  },
+  "log-801-verification-v005-sscc-3": {
+    "theorySection": "1.1 SSCC (Serial Shipping Container Code)",
+    "normal": "Les étiquettes de deux palettes différentes portent le même SSCC. Que faites-vous avant de les expédier ?",
+    "falc": "Vous lisez le même SSCC sur deux palettes différentes.\nQue faites-vous avant de les expédier ?",
+    "answer": "Je suspends l’expédition et fais vérifier les identifiants. Chaque palette doit avoir son propre SSCC."
+  },
+  "log-801-verification-v005-sscc-4": {
+    "theorySection": "1.1 SSCC (Serial Shipping Container Code)",
+    "normal": "Un client cherche une palette précise parmi plusieurs palettes du même article. Quelle donnée demandez-vous au client pour retrouver les mouvements de cette palette ?",
+    "falc": "Le client cherche une seule palette.\nLes autres portent le même article.\nQuelle donnée demandez-vous au client pour retrouver les mouvements de cette palette ?",
+    "answer": "Le SSCC de la palette. Il permet de retrouver les mouvements enregistrés pour cette unité."
+  },
+  "log-801-verification-v005-sscc-5": {
+    "theorySection": "1.1 SSCC (Serial Shipping Container Code)",
+    "normal": "Deux étiquettes sont prévues sur les faces voisines d’une même palette. Les étiquettes doivent-elles montrer le même SSCC ? Justifiez votre réponse.",
+    "falc": "La même palette a deux étiquettes.\nElles sont sur deux faces différentes.\nLes étiquettes doivent-elles montrer le même SSCC ? Justifiez votre réponse.",
+    "answer": "Oui. Elles identifient une seule et même unité logistique."
+  },
+  "log-801-verification-v005-sscc-6": {
+    "theorySection": "1.1 SSCC (Serial Shipping Container Code)",
+    "normal": "Le camion transporte 3 groupes de 4 palettes et 2 palettes isolées. Chaque palette est une unité distincte. Combien de SSCC distincts faut-il contrôler ?",
+    "falc": "Il y a 3 groupes de 4 palettes.\nIl y a aussi 2 palettes seules.\nChaque palette est suivie séparément.\nCombien de SSCC distincts faut-il contrôler ?",
+    "answer": "3 × 4 + 2 = 14 SSCC distincts."
+  },
+  "log-801-verification-v005-placement-1": {
+    "theorySection": "1.7 Placement des codes",
+    "normal": "La consigne de pose demande une hauteur de 400 à 800 mm. Le symbole est à 300 mm de la base. De combien devez-vous le remonter au minimum ?",
+    "falc": "Le symbole doit être entre 400 et 800 mm de haut.\nIl est à 300 mm.\nDe combien devez-vous le remonter au minimum ?",
+    "answer": "400 − 300 = 100 mm au minimum."
+  },
+  "log-801-verification-v005-placement-2": {
+    "theorySection": "1.7 Placement des codes",
+    "normal": "Le protocole impose au moins 50 mm entre le symbole et le bord vertical. Vous mesurez 65 mm. Cette distance convient-elle ? Justifiez votre réponse.",
+    "falc": "Il faut laisser au moins 50 mm entre le code et le bord.\nVous mesurez 65 mm.\nCette distance convient-elle ? Justifiez votre réponse.",
+    "answer": "Oui. 65 mm dépassent le minimum de 50 mm."
+  },
+  "log-801-verification-v005-placement-3": {
+    "theorySection": "1.7 Placement des codes",
+    "normal": "Une étiquette est pliée sur l’arête du carton et le lecteur échoue. Où replacez-vous l’étiquette ?",
+    "falc": "L’étiquette passe sur un coin du carton.\nLe lecteur ne lit pas le code.\nOù replacez-vous l’étiquette ?",
+    "answer": "Sur une face plane autorisée, avec le code entier à plat. Je teste à nouveau la lecture."
+  },
+  "log-801-verification-v005-placement-4": {
+    "theorySection": "1.7 Placement des codes",
+    "normal": "La face avant de la palette M est lisible mais pas la face droite. Le site exige deux faces lisibles. Écrivez un message au poste d’étiquetage.",
+    "falc": "Sur la palette M, vous lisez le code devant.\nÀ droite, la lecture échoue.\nIl faut lire les deux faces.\nÉcrivez un message au poste d’étiquetage.",
+    "answer": "Palette M, lecture réussie devant et impossible à droite. Merci de corriger la face droite et de tester les deux codes."
+  },
+  "log-801-verification-v005-placement-5": {
+    "theorySection": "1.7 Placement des codes",
+    "normal": "Une sangle doit passer exactement sur le code imprimé. Comment gardez-vous un code lisible sans réduire la sécurité du chargement ?",
+    "falc": "La sangle va cacher le code.\nComment gardez-vous un code lisible sans réduire la sécurité du chargement ?",
+    "answer": "Je conserve l’arrimage prévu et place l’étiquette à un endroit autorisé et dégagé. Je teste le code après l’arrimage."
+  },
+  "log-801-verification-v005-placement-6": {
+    "theorySection": "1.7 Placement des codes",
+    "normal": "Vous imprimez 2 étiquettes par palette pour 7 palettes. Une feuille contient 6 étiquettes. Combien de feuilles complètes devez-vous prévoir ?",
+    "falc": "Il faut 2 étiquettes pour chaque palette.\nVous avez 7 palettes.\nUne feuille donne 6 étiquettes.\nCombien de feuilles complètes devez-vous prévoir ?",
+    "answer": "2 × 7 = 14 étiquettes. Deux feuilles n’en donnent que 12. Il faut 3 feuilles."
+  },
+  "log-801-verification-v005-datamatrix-1": {
+    "theorySection": "1.6 Code Data Matrix",
+    "normal": "La caméra refuse le Data Matrix d’un envoi dont le coin de l’étiquette est déchiré. Quelle partie du code inspectez-vous en premier ?",
+    "falc": "La caméra ne lit pas le Data Matrix.\nUn coin de l’étiquette est déchiré.\nQuelle partie du code inspectez-vous en premier ?",
+    "answer": "Je vérifie si la déchirure touche le symbole, notamment ses bords de repérage, ou la zone libre autour."
+  },
+  "log-801-verification-v005-datamatrix-2": {
+    "theorySection": "1.6 Code Data Matrix",
+    "normal": "Le poste dispose d’un lecteur limité aux codes à barres linéaires et d’une caméra pour codes 2D. Quel appareil choisissez-vous pour lire le Data Matrix ? Pourquoi ?",
+    "falc": "Un lecteur lit seulement les barres.\nUne caméra lit les codes 2D.\nQuel appareil choisissez-vous pour lire le Data Matrix ? Pourquoi ?",
+    "answer": "La caméra 2D. Le Data Matrix encode les données dans les deux dimensions."
+  },
+  "log-801-verification-v005-datamatrix-3": {
+    "theorySection": "1.6.1 Distribution",
+    "normal": "Le code lu indique le lot D mais le dossier attend le lot B. Validez-vous le tri de cet envoi ? Expliquez votre décision.",
+    "falc": "Le lecteur montre le lot D.\nLe dossier demande le lot B.\nValidez-vous le tri de cet envoi ? Expliquez votre décision.",
+    "answer": "Non. Je mets l’envoi en attente et compare l’étiquette et le dossier avant de le diriger."
+  },
+  "log-801-verification-v005-datamatrix-4": {
+    "theorySection": "1.6.1 Distribution",
+    "normal": "À 10 h, la lecture du Data Matrix de l’envoi R échoue au poste B. Écrivez une ligne pour le journal des incidents.",
+    "falc": "Il est 10 h.\nAu poste B, le code de l’envoi R ne se lit pas.\nÉcrivez une ligne pour le journal des incidents.",
+    "answer": "10 h, poste B, envoi R, échec de lecture du Data Matrix. Envoi à vérifier."
+  },
+  "log-801-verification-v005-datamatrix-5": {
+    "theorySection": "1.6.1 Distribution",
+    "normal": "La lecture réussit après nettoyage de la vitre de la caméra. Pouvez-vous conclure que l’étiquette était défectueuse ? Pourquoi ?",
+    "falc": "La caméra ne lisait pas le code.\nAprès le nettoyage de la vitre, elle le lit.\nPouvez-vous conclure que l’étiquette était défectueuse ? Pourquoi ?",
+    "answer": "Non. La lecture a réussi sans modifier l’étiquette. Il faut aussi vérifier l’état du lecteur."
+  },
+  "log-801-verification-v005-datamatrix-6": {
+    "theorySection": "1.6.1 Distribution",
+    "normal": "Vous testez 80 envois et la caméra échoue sur 4 codes distincts, un par envoi. Calculez le taux d’échec par envoi.",
+    "falc": "Vous testez 80 envois.\nPour 4 envois, la caméra ne lit pas le code.\nCalculez le taux d’échec par envoi.",
+    "answer": "4 ÷ 80 × 100 = 5 %."
+  },
+  "log-801-verification-v005-rfid-1": {
+    "theorySection": "1.8.2 Applications",
+    "normal": "Le portique lit deux fois le même identifiant RFID au passage d’un seul bac. Combien de bacs pouvez-vous confirmer ? Pourquoi ?",
+    "falc": "Un bac passe une fois.\nLe portique lit deux fois la même étiquette RFID.\nCombien de bacs pouvez-vous confirmer ? Pourquoi ?",
+    "answer": "Un seul bac. Deux lectures du même identifiant ne prouvent pas deux arrivées."
+  },
+  "log-801-verification-v005-rfid-2": {
+    "theorySection": "1.8.2 Applications",
+    "normal": "Les étiquettes RFID sont à l’intérieur de bacs fermés et le lecteur les détecte. Faut-il que le lecteur voie les étiquettes ? Expliquez votre réponse.",
+    "falc": "Les bacs sont fermés.\nLe lecteur détecte quand même les étiquettes RFID.\nFaut-il que le lecteur voie les étiquettes ? Expliquez votre réponse.",
+    "answer": "Non. La lecture utilise des ondes radio. Elle dépend de la portée et des matériaux."
+  },
+  "log-801-verification-v005-rfid-3": {
+    "theorySection": "1.8.2 Applications",
+    "normal": "Un bac a franchi le portique mais aucune lecture RFID ne figure dans le journal. Que contrôlez-vous avant de déclarer le bac manquant ?",
+    "falc": "Le bac est passé.\nLe journal ne montre aucune lecture RFID.\nQue contrôlez-vous avant de déclarer le bac manquant ?",
+    "answer": "Je vérifie sa présence physique, son étiquette et le lecteur. Je refais une lecture contrôlée."
+  },
+  "log-801-verification-v005-rfid-4": {
+    "theorySection": "1.8.2 Applications",
+    "normal": "À 15 h, le portique Est détecte la puce K mais personne n’a encore contrôlé le colis. Écrivez la trace de lecture sans annoncer une réception validée.",
+    "falc": "À 15 h, le portique Est lit K.\nLe colis reste à vérifier.\nÉcrivez la trace de lecture sans annoncer une réception validée.",
+    "answer": "15 h, portique Est, étiquette K détectée. Contrôle de réception en attente."
+  },
+  "log-801-verification-v005-rfid-5": {
+    "theorySection": "1.8.2 Applications",
+    "normal": "Le lecteur du quai capte aussi les bacs de l’allée voisine. Quelle erreur risquez-vous si chaque lecture crée une entrée ?",
+    "falc": "Le lecteur du quai détecte des bacs dans l’allée voisine.\nQuelle erreur risquez-vous si chaque lecture crée une entrée ?",
+    "answer": "Des bacs restés dans l’allée seraient enregistrés à tort comme reçus au quai."
+  },
+  "log-801-verification-v005-rfid-6": {
+    "theorySection": "1.8.2 Applications",
+    "normal": "Pendant la même minute, 25 bacs arrivent et le poste confirme 20 passages. De combien de bacs la file d’attente augmente-t-elle ?",
+    "falc": "En une minute, 25 bacs arrivent.\nLe poste confirme 20 passages pendant cette minute.\nDe combien de bacs la file d’attente augmente-t-elle ?",
+    "answer": "25 − 20 = 5 bacs de plus en attente."
+  },
+  "log-801-verification-v005-qr-1": {
+    "theorySection": "1.5.1 Stockage",
+    "normal": "Le code QR du rayon ouvre une ancienne fiche de stockage. Quelle information comparez-vous avec la fiche en vigueur ?",
+    "falc": "Vous lisez le code QR du rayon.\nLa fiche affichée est ancienne.\nQuelle information comparez-vous avec la fiche en vigueur ?",
+    "answer": "Je compare la référence et le numéro ou la date de version du document."
+  },
+  "log-801-verification-v005-qr-2": {
+    "theorySection": "1.5.1 Stockage",
+    "normal": "Un code QR contient un lien vers une consigne. Le dossier est déplacé et le lien ne fonctionne plus. Que vérifiez-vous avant de réimprimer tous les codes ?",
+    "falc": "Le code QR ouvre un lien.\nLe dossier change de place.\nLe lien ne marche plus.\nQue vérifiez-vous avant de réimprimer tous les codes ?",
+    "answer": "Je vérifie l’adresse enregistrée et si le lien peut être rétabli vers le bon dossier. Je le teste depuis le poste."
+  },
+  "log-801-verification-v005-qr-3": {
+    "theorySection": "1.5.1 Stockage",
+    "normal": "Le code QR ouvre le bon document sur votre ordinateur mais demande un accès sur le terminal du dépôt. Que faites-vous vérifier pour les collègues du dépôt ?",
+    "falc": "Sur votre ordinateur, le code QR ouvre la fiche.\nAu dépôt, le terminal refuse l’accès.\nQue faites-vous vérifier pour les collègues du dépôt ?",
+    "answer": "Je fais vérifier les droits de lecture du compte utilisé au dépôt et teste l’accès avec ce compte."
+  },
+  "log-801-verification-v005-qr-4": {
+    "theorySection": "1.5.1 Stockage",
+    "normal": "Le code QR du bac F ouvre la fiche du bac G. Écrivez le signalement avec la référence attendue et celle obtenue.",
+    "falc": "Vous lisez le code QR sur F.\nIl ouvre la fiche de G.\nÉcrivez le signalement avec la référence attendue et celle obtenue.",
+    "answer": "Bac F, le code QR ouvre la fiche G au lieu de F. Merci de corriger le lien et de le tester."
+  },
+  "log-801-verification-v005-qr-5": {
+    "theorySection": "1.5.1 Stockage",
+    "normal": "Une fiche a changé mais le code QR renvoie toujours à la même adresse. Quel test faites-vous pour vous assurer que la nouvelle version est visible ?",
+    "falc": "La fiche change.\nLe lien du code QR reste le même.\nQuel test faites-vous pour vous assurer que la nouvelle version est visible ?",
+    "answer": "Je lis le code sur le terminal du dépôt et compare la version affichée à la version validée."
+  },
+  "log-801-verification-v005-qr-6": {
+    "theorySection": "1.5.1 Stockage",
+    "normal": "Le dépôt a 6 étiquettes QR avec le même lien vers un seul fichier de 2 Mo. Quelle place le fichier occupe-t-il sur le serveur ? Pourquoi ?",
+    "falc": "Il y a 6 codes QR.\nIls ouvrent tous le même fichier de 2 Mo.\nLe fichier est enregistré une seule fois.\nQuelle place le fichier occupe-t-il sur le serveur ? Pourquoi ?",
+    "answer": "2 Mo. Les six liens ne créent pas six copies du fichier."
+  }
+}

@@ -54,7 +54,8 @@ export type GrammarTheoryBlock =
     }
   /** Colonnes alignées. `puce` ajoute une puce dans l’espace de tabulation. */
   | { kind: 'tab'; rows: string[][]; tab?: number; fleche?: boolean; puce?: boolean; layout?: 'paired-cards'; label?: string }
-  | { kind: 'list'; title?: string; items: string[] }
+  | { kind: 'list'; title?: string; items: string[]
+      logistiqueGuide?: 'goal' | 'words' | 'discovery' | 'explanation' | 'warning' | 'trial' | 'solution' | 'summary' }
   | {
       kind: 'table'
       headers: string[]

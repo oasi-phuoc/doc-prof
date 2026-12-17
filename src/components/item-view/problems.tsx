@@ -613,6 +613,17 @@ function TheoryBlockContent({ block, study = false }: { block: GrammarTheoryBloc
     )
   }
   if (block.kind === 'list') {
+    if (block.logistiqueGuide) return (
+      <div className="logistique-study" data-step={block.logistiqueGuide}>
+        {block.items.map((text, index) => {
+          const word = block.logistiqueGuide === 'words' && /^\{g\}(.+?)\{\/g\} (.+)$/u.exec(text)
+          if (word) return <div key={index} className="logistique-study-word"><strong>{word[1]}</strong><span>{word[2]}</span></div>
+          return <div key={index}>{block.logistiqueGuide === 'trial' || block.logistiqueGuide === 'discovery'
+            ? renderActivityPrompt(text) : <TheoryRichText text={text} />}</div>
+        })}
+        {block.logistiqueGuide === 'trial' && <div className="logistique-study-line" aria-hidden="true" />}
+      </div>
+    )
     return (
       <TheoryExamplesView
         label={block.title?.trim() || 'Exemples'}
