@@ -3,7 +3,7 @@ import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
 import { createGrammarQuestion } from '@/grammaire/curriculum/questions'
 import { defaultGrammarPilot } from '@/grammaire/curriculum/registry'
 import { communicationChoices, grammarChoices, type FleChoice } from '@/grammaire/theory/fle/banks'
-import { drawSelection, exerciseOf, skills, type Draw } from './enchante/bank'
+import { lessonBank, exerciseOf, skills, type Draw } from './enchante/bank'
 import { fleActivity, type FleActivity } from './catalog'
 
 export function fleResources(activity: FleActivity): FleChoice[] {
@@ -41,8 +41,8 @@ export function generateFle(page: PageConfig, seed: number): {
   const exercise = activity && exerciseOf(activity)
   if (activity && exercise && !page.fleResourceKey) {
     const avoir = activity.kind === 'page' && activity.sheet.id === 'a1-l01-2'
-    const selection = drawSelection(exercise, seed, page.fleSelection)
-    const draw: Draw = { exercise, avoir, selection, seed }
+    const selection = lessonBank(activity.topic)!.drawSelection(exercise, seed, page.fleSelection)
+    const draw: Draw = { topic: activity.topic, exercise, avoir, selection, seed }
     const faces = exercise === 'task' ? skills : [activity.kind === 'skill' ? activity.skill : undefined]
     const items = faces.map<MathItem>(skill => ({
       layout: 'theory', noPoints: true, answer: '', prompt: activity.label,
@@ -65,7 +65,7 @@ export function generateFle(page: PageConfig, seed: number): {
     if (choice) {
       const result = tryGenerateGrammaireBlock(sourceConfig(page, choice), seed)
       const pinned = page.fleSelection?.drill
-      if (result && choice.kind === 'grammar' && activity.topic === 'fle-a1-l01' && pinned?.length) {
+      if (result && choice.kind === 'grammar' && lessonBank(activity.topic) && pinned?.length) {
         const { units, presentations } = choice.bank
         const byId = new Map(units.map(unit => [unit.id, unit]))
         const ids = new Set([...pinned, ...result.items.map(item => item.grammar!.id)])

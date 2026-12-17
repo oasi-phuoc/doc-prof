@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "veste",
+    "title": "Une autre taille",
+    "genre": "Message à une amie",
+    "text": "Léa, je suis dans la boutique près de la gare. La veste de la vitrine coûte 35 francs. La couleur me plaît mais la taille S est trop petite. La vendeuse cherche un M. J’ai 40 francs avec moi. Si la veste me va, je la prends ! Sara",
+    "questions": [
+      [
+        "Où est la boutique ?",
+        "Près de la gare."
+      ],
+      [
+        "Combien coûte la veste ?",
+        "35 francs."
+      ],
+      [
+        "Qu’est-ce qui plaît à Sara dans cette veste ?",
+        "La couleur."
+      ],
+      [
+        "Quelle taille cherche la vendeuse ?",
+        "M."
+      ],
+      [
+        "Combien Sara peut-elle dépenser ?",
+        "40 francs."
+      ]
+    ]
+  },
+  {
+    "id": "robe",
+    "title": "Pour la fête de l’école",
+    "genre": "Annonce de location",
+    "text": "Une robe pour une soirée ? À la maison de quartier, on loue des vêtements pour les fêtes. La robe rouge en taille 38 est libre vendredi. Pour la réserver, passez avec votre carte de membre. La location coûte 6 francs. Merci de rapporter la robe propre lundi matin.",
+    "questions": [
+      [
+        "Où peut-on louer une robe ?",
+        "À la maison de quartier."
+      ],
+      [
+        "Quelle est la taille de la robe ?",
+        "38."
+      ],
+      [
+        "Quel jour est-elle libre ?",
+        "Vendredi."
+      ],
+      [
+        "Quelle carte faut-il montrer ?",
+        "La carte de membre."
+      ],
+      [
+        "Quand faut-il rendre la robe ?",
+        "Lundi matin."
+      ]
+    ]
+  },
+  {
+    "id": "pantalon",
+    "title": "Un pantalon à raccourcir",
+    "genre": "Bon de retouche",
+    "text": "Atelier du Pont · Bon 18\nCliente · Sara Reis\nPantalon bleu, taille 40. Enlever trois centimètres en bas de chaque jambe. Ne pas toucher aux poches. Prix du travail · 12 francs, déjà payés. Le pantalon sera prêt jeudi à 16 h. Présentez ce bon à la caisse.",
+    "questions": [
+      [
+        "Quel est le numéro du bon ?",
+        "18."
+      ],
+      [
+        "De quelle couleur est le pantalon ?",
+        "Bleu."
+      ],
+      [
+        "Combien de centimètres faut-il enlever ?",
+        "Trois."
+      ],
+      [
+        "Que doit-on laisser comme avant ?",
+        "Les poches."
+      ],
+      [
+        "Quand Sara peut-elle revenir ?",
+        "Jeudi à partir de 16 h."
+      ]
+    ]
+  },
+  {
+    "id": "pull",
+    "title": "La laine me gratte",
+    "genre": "Conversation par messages",
+    "text": "Léo · Je voudrais un pull pour papa. Il a toujours froid au bureau.\nNora · Attention, la laine lui gratte le cou ! Il préfère le coton.\nLéo · Ici, le pull en coton coûte 29 francs. Il existe en vert ou en blanc.\nNora · Prends le vert. Papa a déjà deux pulls blancs.",
+    "questions": [
+      [
+        "Pour qui est le pull ?",
+        "Pour le père de Léo et Nora."
+      ],
+      [
+        "Où a-t-il froid ?",
+        "Au bureau."
+      ],
+      [
+        "Quelle matière préfère-t-il ?",
+        "Le coton."
+      ],
+      [
+        "Combien coûte le modèle en coton ?",
+        "29 francs."
+      ],
+      [
+        "Pourquoi Nora choisit-elle le vert ?",
+        "Son père a déjà deux pulls blancs."
+      ]
+    ]
+  },
+  {
+    "id": "sandales",
+    "title": "Après le premier essai",
+    "genre": "Courriel au service client",
+    "text": "Bonjour, samedi, j’ai acheté des sandales chez vous. La chaussure droite me fait mal au pied. Je les ai portées cinq minutes chez moi. Sur votre site, je vois le même modèle avec une bande plus large. Pourriez-vous me garder une paire en 39 ? Je peux venir mercredi. Merci, Alma",
+    "questions": [
+      [
+        "Quand Alma a-t-elle acheté les sandales ?",
+        "Samedi."
+      ],
+      [
+        "Quel pied lui fait mal ?",
+        "Le pied droit."
+      ],
+      [
+        "Où a-t-elle porté les sandales ?",
+        "Chez elle."
+      ],
+      [
+        "Que veut-elle de plus large ?",
+        "La bande."
+      ],
+      [
+        "Quelle pointure demande-t-elle ?",
+        "39."
+      ]
+    ]
+  },
+  {
+    "id": "sacs",
+    "title": "Deux sacs sur la table",
+    "genre": "Avis sur un achat",
+    "text": "J’ai essayé les deux sacs du magasin. Dans le petit sac noir, je peux mettre mon téléphone et mes clés. Pour le travail, j’ai aussi un grand cahier. Il entre dans le sac vert. J’ai donc choisi le vert, même s’il coûte cinq francs de plus. Inès",
+    "questions": [
+      [
+        "Combien de sacs Inès a-t-elle essayés ?",
+        "Deux."
+      ],
+      [
+        "Quel sac est le plus petit ?",
+        "Le noir."
+      ],
+      [
+        "Que met-elle avec son téléphone ?",
+        "Ses clés."
+      ],
+      [
+        "Quel objet prend-elle pour le travail ?",
+        "Un grand cahier."
+      ],
+      [
+        "Quel sac a-t-elle acheté ?",
+        "Le vert."
+      ]
+    ]
+  },
+  {
+    "id": "stage",
+    "title": "Une tenue pour lundi",
+    "genre": "Note de la responsable",
+    "text": "Bienvenue au café du Parc ! Lundi, vous commencez à 8 h. Pour servir en salle, il vous faut un chemisier blanc et un pantalon noir. Nous donnons le tablier. Vous pouvez acheter la tenue chez Iris. Avec cette lettre, vous payez 10 francs de moins à la caisse.",
+    "questions": [
+      [
+        "Où commence le stage ?",
+        "Au café du Parc."
+      ],
+      [
+        "À quelle heure commence le travail ?",
+        "À 8 h."
+      ],
+      [
+        "Quelle est la couleur du chemisier ?",
+        "Blanche."
+      ],
+      [
+        "Que donne le café ?",
+        "Le tablier."
+      ],
+      [
+        "Que faut-il montrer pour payer moins ?",
+        "La lettre."
+      ]
+    ]
+  },
+  {
+    "id": "baskets",
+    "title": "Les chaussures du club",
+    "genre": "Message de l’entraîneur",
+    "text": "Bonjour à tous ! Pour jouer dans la nouvelle salle, choisissez des baskets propres avec des semelles claires. Les semelles noires laissent des traces. Le magasin Sport Plus garde des paires pour notre club jusqu’à vendredi. Dites le nom du club à la caisse. Les jeunes paient 25 francs la paire.",
+    "questions": [
+      [
+        "Où va jouer le club ?",
+        "Dans la nouvelle salle."
+      ],
+      [
+        "Quelle couleur laisse des traces ?",
+        "Le noir."
+      ],
+      [
+        "Quel magasin garde les baskets ?",
+        "Sport Plus."
+      ],
+      [
+        "Jusqu’à quel jour ?",
+        "Vendredi."
+      ],
+      [
+        "Combien paie un jeune ?",
+        "25 francs."
+      ]
+    ]
+  },
+  {
+    "id": "bijou",
+    "title": "Une date sur le bijou",
+    "genre": "Confirmation de commande",
+    "text": "Monsieur Blanc, votre pendentif en argent est prêt. Au dos, nous avons écrit « 12 mai », comme sur votre dessin. La chaîne est dans une petite boîte bleue avec le pendentif. Vous avez déjà payé le bijou. Il reste 8 francs à régler pour la chaîne. Notre bijouterie ferme à 18 h.",
+    "questions": [
+      [
+        "Qui reçoit ce message ?",
+        "Monsieur Blanc."
+      ],
+      [
+        "En quelle matière est le pendentif ?",
+        "En argent."
+      ],
+      [
+        "Quelle date est écrite au dos ?",
+        "Le 12 mai."
+      ],
+      [
+        "De quelle couleur est la boîte ?",
+        "Bleue."
+      ],
+      [
+        "Que reste-t-il à payer ?",
+        "8 francs pour la chaîne."
+      ]
+    ]
+  },
+  {
+    "id": "roses",
+    "title": "Des fleurs à la porte",
+    "genre": "Demande de livraison",
+    "text": "Bonjour, je voudrais faire une surprise à ma sœur pour ses 30 ans. Pourriez-vous livrer neuf roses rouges au 4, rue des Pins, samedi avant midi ? Elle travaille tout l’après-midi. Sur la carte, écrivez simplement « Bon anniversaire, Lila ! ». Merci de m’envoyer la facture par courriel. Maya",
+    "questions": [
+      [
+        "Qui fête son anniversaire ?",
+        "Lila, la sœur de Maya."
+      ],
+      [
+        "Quel âge a-t-elle ?",
+        "30 ans."
+      ],
+      [
+        "Combien de roses Maya demande-t-elle ?",
+        "Neuf."
+      ],
+      [
+        "À quelle adresse ?",
+        "4, rue des Pins."
+      ],
+      [
+        "Pourquoi faut-il passer avant midi ?",
+        "Lila travaille l’après-midi."
+      ]
+    ]
+  },
+  {
+    "id": "salon",
+    "title": "Le canapé passe-t-il ?",
+    "genre": "Question au magasin de meubles",
+    "text": "Nous aimons le canapé gris avec deux places. Notre porte mesure 80 cm de large. Sur votre photo, le canapé a de grands pieds en bois. Est-ce qu’on peut enlever les pieds pour entrer dans le salon ? Nous habitons au deuxième étage, sans ascenseur. Pourriez-vous aussi nous donner le prix de la livraison ?",
+    "questions": [
+      [
+        "Quel meuble plaît à ces clients ?",
+        "Le canapé gris."
+      ],
+      [
+        "Combien de places a-t-il ?",
+        "Deux."
+      ],
+      [
+        "Quelle est la largeur de la porte ?",
+        "80 cm."
+      ],
+      [
+        "Que veulent-ils enlever ?",
+        "Les pieds du canapé."
+      ],
+      [
+        "À quel étage vivent-ils ?",
+        "Au deuxième."
+      ]
+    ]
+  },
+  {
+    "id": "rayon",
+    "title": "Les rayons changent de place",
+    "genre": "Panneau à l’entrée",
+    "text": "Pendant les travaux, les sacs et les valises sont au premier étage, à côté des chaussures. Les vêtements pour enfants restent au rez-de-chaussée. Pour aller au premier avec une poussette, prenez l’ascenseur derrière les caisses. Besoin d’aide ? Nos collègues portent un foulard jaune.",
+    "questions": [
+      [
+        "Pourquoi les rayons changent-ils ?",
+        "À cause des travaux."
+      ],
+      [
+        "Où sont les valises ?",
+        "Au premier étage."
+      ],
+      [
+        "Quel rayon est à côté des sacs ?",
+        "Les chaussures."
+      ],
+      [
+        "Où est l’ascenseur ?",
+        "Derrière les caisses."
+      ],
+      [
+        "Comment reconnaître le personnel ?",
+        "Au foulard jaune."
+      ]
+    ]
+  },
+  {
+    "id": "livres",
+    "title": "Lire à deux",
+    "genre": "Offre de la librairie",
+    "text": "Ce mercredi, achetez un roman et choisissez un deuxième livre gratuit dans la caisse en bois. Il y a des histoires courtes en français et en italien. Une seule offre par personne. Les livres de l’étagère rouge ne sont pas dans l’offre. La librairie reste ouverte jusqu’à 20 h.",
+    "questions": [
+      [
+        "Quel jour peut-on profiter de l’offre ?",
+        "Mercredi."
+      ],
+      [
+        "Que faut-il acheter ?",
+        "Un roman."
+      ],
+      [
+        "Où sont les livres gratuits ?",
+        "Dans la caisse en bois."
+      ],
+      [
+        "Quelles sont les deux langues proposées ?",
+        "Le français et l’italien."
+      ],
+      [
+        "À quelle heure ferme la librairie ?",
+        "À 20 h."
+      ]
+    ]
+  },
+  {
+    "id": "gateau",
+    "title": "Un gâteau pour la classe",
+    "genre": "Fiche de commande",
+    "text": "École des Alpes · Groupe du soir\nNous sommes huit élèves et une enseignante. Nous voudrions un gâteau aux fraises pour neuf personnes. Pas de noix, s’il vous plaît. Un élève est allergique. Ali passe chercher le gâteau mardi à 17 h. Merci de mettre neuf petites cuillères dans le sac.",
+    "questions": [
+      [
+        "Quel groupe commande le gâteau ?",
+        "Le groupe du soir."
+      ],
+      [
+        "Pour combien de personnes ?",
+        "Neuf."
+      ],
+      [
+        "Quel fruit est demandé ?",
+        "La fraise."
+      ],
+      [
+        "Pourquoi faut-il éviter les noix ?",
+        "Un élève est allergique."
+      ],
+      [
+        "Qui va chercher le gâteau ?",
+        "Ali."
+      ]
+    ]
+  },
+  {
+    "id": "marche",
+    "title": "La liste a changé",
+    "genre": "Petit mot dans un panier",
+    "text": "Papa, j’ai trouvé des pommes dans la cuisine. N’en achète pas ! Au marché, je voudrais plutôt un kilo de poires et quatre oranges pour le jus. Prends des poires encore dures pour dimanche. Le vendeur reprend les paniers vides. Notre ancien panier est dans la voiture. Merci ! Nina",
+    "questions": [
+      [
+        "Où Nina a-t-elle trouvé des pommes ?",
+        "Dans la cuisine."
+      ],
+      [
+        "Quel poids de poires demande-t-elle ?",
+        "Un kilo."
+      ],
+      [
+        "À quoi servent les oranges ?",
+        "À faire du jus."
+      ],
+      [
+        "Pour quel jour sont les poires ?",
+        "Dimanche."
+      ],
+      [
+        "Où est le panier à rendre ?",
+        "Dans la voiture."
+      ]
+    ]
+  },
+  {
+    "id": "ticket",
+    "title": "Deux fois le même article",
+    "genre": "Formulaire de réclamation",
+    "text": "Magasin du Lac · Caisse 3 · 14 h 20\nJ’ai payé mes courses par carte. À la maison, je lis sur le ticket deux bouteilles d’huile à 7 francs chacune. Dans mon sac, il y a une seule bouteille. Pourriez-vous vérifier le ticket et me rendre 7 francs ? Je joins une photo. Paul Rey",
+    "questions": [
+      [
+        "Quel est le numéro de la caisse ?",
+        "3."
+      ],
+      [
+        "Comment Paul a-t-il payé ?",
+        "Par carte."
+      ],
+      [
+        "Quel produit pose problème ?",
+        "L’huile."
+      ],
+      [
+        "Combien de bouteilles a-t-il dans son sac ?",
+        "Une."
+      ],
+      [
+        "Quel montant demande-t-il ?",
+        "7 francs."
+      ]
+    ]
+  },
+  {
+    "id": "parfum",
+    "title": "Un cadeau à plusieurs",
+    "genre": "Discussion entre collègues",
+    "text": "Ana · Pour le départ de Rose, je voudrais acheter son parfum préféré.\nDan · On a combien dans l’enveloppe ?\nAna · 45 francs. Le grand flacon coûte 52 francs et le petit coûte 34 francs.\nDan · Alors, prenons le petit et une carte. Je connais un magasin près de la poste.",
+    "questions": [
+      [
+        "Pourquoi prépare-t-on un cadeau ?",
+        "Pour le départ de Rose."
+      ],
+      [
+        "Quel cadeau propose Ana ?",
+        "Du parfum."
+      ],
+      [
+        "Quel est le budget ?",
+        "45 francs."
+      ],
+      [
+        "Quel flacon propose Dan ?",
+        "Le petit."
+      ],
+      [
+        "Où se trouve le magasin ?",
+        "Près de la poste."
+      ]
+    ]
+  },
+  {
+    "id": "disque",
+    "title": "Le son de mon quartier",
+    "genre": "Annonce du disquaire",
+    "text": "Samedi, le groupe de musique du quartier joue devant notre boutique à 15 h. Après le concert, les musiciens signent leur nouveau disque. Prix spécial ce jour-là · 15 francs au lieu de 20. Pour une signature, prenez un numéro à l’entrée. Le concert est gratuit pour tout le monde.",
+    "questions": [
+      [
+        "Qui joue samedi ?",
+        "Le groupe du quartier."
+      ],
+      [
+        "Où a lieu le concert ?",
+        "Devant la boutique."
+      ],
+      [
+        "À quelle heure commence-t-il ?",
+        "À 15 h."
+      ],
+      [
+        "Quel est le prix habituel du disque ?",
+        "20 francs."
+      ],
+      [
+        "Que faut-il prendre pour une signature ?",
+        "Un numéro."
+      ]
+    ]
+  },
+  {
+    "id": "monnaie",
+    "title": "Un billet oublié",
+    "genre": "Avis de la boutique",
+    "text": "Hier, juste avant la fermeture, un client a payé une écharpe avec un billet de 50 francs. Il est parti sans sa monnaie. Monsieur, nous avons mis votre argent dans une enveloppe à l’accueil. Revenez avec le ticket de caisse. La boutique ouvre demain à 10 h. La responsable",
+    "questions": [
+      [
+        "Quand le client a-t-il fait son achat ?",
+        "Hier, avant la fermeture."
+      ],
+      [
+        "Qu’a-t-il acheté ?",
+        "Une écharpe."
+      ],
+      [
+        "Quel billet a-t-il donné ?",
+        "Un billet de 50 francs."
+      ],
+      [
+        "Où se trouve son argent ?",
+        "À l’accueil, dans une enveloppe."
+      ],
+      [
+        "Que doit-il apporter ?",
+        "Le ticket de caisse."
+      ]
+    ]
+  },
+  {
+    "id": "horaire",
+    "title": "La porte est fermée",
+    "genre": "Affiche sur la vitrine",
+    "text": "Chers clients, ce jeudi matin, nous comptons les articles du magasin. La porte reste fermée jusqu’à 13 h. Pour les cadeaux déjà payés, sonnez à la petite porte dans la cour. Un collègue vous apporte votre paquet. Demain, nous ouvrons à 9 h comme d’habitude. Merci pour votre patience.",
+    "questions": [
+      [
+        "Quel matin le magasin est-il fermé ?",
+        "Jeudi matin."
+      ],
+      [
+        "Que fait l’équipe ?",
+        "Elle compte les articles."
+      ],
+      [
+        "Quand la porte ouvre-t-elle ?",
+        "À 13 h."
+      ],
+      [
+        "Où peut-on sonner ?",
+        "À la petite porte dans la cour."
+      ],
+      [
+        "À quelle heure ouvre-t-on vendredi ?",
+        "À 9 h."
+      ]
+    ]
+  },
+  {
+    "id": "pluie",
+    "title": "Sous la pluie",
+    "genre": "Avis de cliente",
+    "text": "Mon fils va à l’école à pied. Son ancien manteau laisse passer l’eau. Mardi, je lui ai acheté un imperméable jaune. Après deux jours de pluie, ses vêtements restent secs. Un seul problème, il ne voit pas bien sur les côtés avec la grande capuche. Je voudrais une capuche plus petite.",
+    "questions": [
+      [
+        "Comment l’enfant va-t-il à l’école ?",
+        "À pied."
+      ],
+      [
+        "Pourquoi a-t-il besoin d’un autre manteau ?",
+        "L’ancien laisse passer l’eau."
+      ],
+      [
+        "Quand a eu lieu l’achat ?",
+        "Mardi."
+      ],
+      [
+        "Quelle est la couleur du nouveau vêtement ?",
+        "Jaune."
+      ],
+      [
+        "Que veut changer la cliente ?",
+        "La capuche."
+      ]
+    ]
+  },
+  {
+    "id": "ski",
+    "title": "Du matériel pour un jour",
+    "genre": "Tarif de location",
+    "text": "Sortie du dimanche · Départ à 8 h\nAu magasin de sport, une journée avec les skis et les chaussures coûte 30 francs. Le casque est gratuit pour les enfants. Pour gagner du temps, venez essayer les chaussures samedi après 15 h. Rapportez tout dimanche avant 18 h, à la porte du garage.",
+    "questions": [
+      [
+        "À quelle heure part le groupe ?",
+        "À 8 h."
+      ],
+      [
+        "Quel est le prix pour la journée ?",
+        "30 francs."
+      ],
+      [
+        "Pour qui le casque est-il gratuit ?",
+        "Les enfants."
+      ],
+      [
+        "Quand peut-on essayer les chaussures ?",
+        "Samedi après 15 h."
+      ],
+      [
+        "Où faut-il rendre le matériel ?",
+        "À la porte du garage."
+      ]
+    ]
+  },
+  {
+    "id": "bon",
+    "title": "Une enveloppe de mamie",
+    "genre": "Carte d’anniversaire",
+    "text": "Pour tes dix-huit ans, voici un bon de 60 francs chez Mode Sud. Tu peux choisir tes vêtements toi-même. Garde le bon après ton premier achat si tu ne dépenses pas tout. Il est valable jusqu’à la fin du mois de juin. Et si on allait ensemble au magasin samedi ? Mamie",
+    "questions": [
+      [
+        "Quel âge a la personne qui reçoit la carte ?",
+        "18 ans."
+      ],
+      [
+        "Combien vaut le bon ?",
+        "60 francs."
+      ],
+      [
+        "Dans quelle boutique peut-on l’utiliser ?",
+        "Mode Sud."
+      ],
+      [
+        "Jusqu’à quand est-il valable ?",
+        "Fin juin."
+      ],
+      [
+        "Qui propose une sortie ?",
+        "Mamie."
+      ]
+    ]
+  },
+  {
+    "id": "laine",
+    "title": "Avant de laver le bonnet",
+    "genre": "Conseils sur l’étiquette",
+    "text": "Bonnet en laine · Fait à Sion\nLavez ce bonnet à la main dans l’eau froide. Utilisez très peu de savon. Posez le bonnet sur une serviette pour le faire sécher. Évitez le soleil. Pour acheter une écharpe de la même couleur, demandez le modèle « Neige » à la caisse.",
+    "questions": [
+      [
+        "Où le bonnet est-il fabriqué ?",
+        "À Sion."
+      ],
+      [
+        "Comment faut-il le laver ?",
+        "À la main."
+      ],
+      [
+        "Quelle eau faut-il utiliser ?",
+        "De l’eau froide."
+      ],
+      [
+        "Sur quoi faut-il le poser ?",
+        "Sur une serviette."
+      ],
+      [
+        "Comment s’appelle le modèle d’écharpe ?",
+        "Neige."
+      ]
+    ]
+  },
+  {
+    "id": "troc",
+    "title": "Un vêtement contre un autre",
+    "genre": "Invitation à un échange",
+    "text": "Tes enfants grandissent vite ? Apporte leurs vêtements trop petits à la salle du village le 6 avril. Pour chaque vêtement propre et en bon état, tu reçois un jeton. Avec ce jeton, tu choisis un autre vêtement. Les chaussures restent à la maison. Entrée libre de 10 h à midi.",
+    "questions": [
+      [
+        "À qui sont les vêtements à apporter ?",
+        "Aux enfants."
+      ],
+      [
+        "Où se passe l’échange ?",
+        "À la salle du village."
+      ],
+      [
+        "Que reçoit-on par vêtement ?",
+        "Un jeton."
+      ],
+      [
+        "Que faut-il laisser à la maison ?",
+        "Les chaussures."
+      ],
+      [
+        "À quelle heure finit l’échange ?",
+        "À midi."
+      ]
+    ]
+  },
+  {
+    "id": "colis",
+    "title": "La boîte vide",
+    "genre": "Message au vendeur en ligne",
+    "text": "Bonjour, aujourd’hui, le facteur m’apporte la commande 742. Le carton est fermé. Je trouve bien les deux tee-shirts dedans. Mais la petite boîte pour la montre est vide ! C’est un cadeau pour vendredi. Pourriez-vous m’envoyer une autre montre très vite ? Voici mon numéro de téléphone. Yan",
+    "questions": [
+      [
+        "Qui apporte le carton ?",
+        "Le facteur."
+      ],
+      [
+        "Quel est le numéro de commande ?",
+        "742."
+      ],
+      [
+        "Quels vêtements sont dans le carton ?",
+        "Deux tee-shirts."
+      ],
+      [
+        "Que manque-t-il ?",
+        "La montre."
+      ],
+      [
+        "Pour quel jour est le cadeau ?",
+        "Vendredi."
+      ]
+    ]
+  },
+  {
+    "id": "lunettes",
+    "title": "Pour lire au soleil",
+    "genre": "Devis de l’opticien",
+    "text": "Madame Petit, vous avez choisi la paire ronde à 80 francs. Pour les verres de soleil, ajoutez 25 francs. L’étui rouge est offert. Pour commander, téléphonez avant mardi soir. Il faut ensuite attendre une semaine. Votre ancienne paire est encore ici, dans le tiroir près du miroir.",
+    "questions": [
+      [
+        "Quelle forme a la paire choisie ?",
+        "Ronde."
+      ],
+      [
+        "Quel est le supplément pour les verres de soleil ?",
+        "25 francs."
+      ],
+      [
+        "Qu’est-ce qui est gratuit ?",
+        "L’étui rouge."
+      ],
+      [
+        "Comment faut-il commander ?",
+        "Par téléphone."
+      ],
+      [
+        "Où est l’ancienne paire ?",
+        "Dans le tiroir près du miroir."
+      ]
+    ]
+  },
+  {
+    "id": "stylo",
+    "title": "Le premier jour de cours",
+    "genre": "Liste de matériel",
+    "text": "À apporter lundi pour le cours de dessin\nUn carnet sans lignes, deux crayons noirs et une gomme blanche. N’achetez pas de peinture, il y en a dans la classe. La papeterie de la rue Haute propose le matériel pour 11 francs. Demandez le paquet avec le nom de votre professeur.",
+    "questions": [
+      [
+        "Pour quel cours faut-il ce matériel ?",
+        "Le dessin."
+      ],
+      [
+        "Quel carnet faut-il choisir ?",
+        "Un carnet sans lignes."
+      ],
+      [
+        "Combien de crayons faut-il ?",
+        "Deux."
+      ],
+      [
+        "Pourquoi ne faut-il pas acheter de peinture ?",
+        "Il y en a en classe."
+      ],
+      [
+        "Quel nom faut-il donner au magasin ?",
+        "Celui du professeur."
+      ]
+    ]
+  },
+  {
+    "id": "retrait",
+    "title": "Le casier vert",
+    "genre": "Confirmation de retrait",
+    "text": "Votre commande de jouets vous attend à la gare. Entrez dans le hall et tournez à droite après le kiosque. Le casier numéro 16 est vert. Tapez le code 5192 pour ouvrir la porte. Vous avez deux jours pour prendre le paquet. Après, le paquet retourne au magasin.",
+    "questions": [
+      [
+        "Que contient la commande ?",
+        "Des jouets."
+      ],
+      [
+        "Où faut-il aller ?",
+        "À la gare."
+      ],
+      [
+        "De quel côté faut-il tourner ?",
+        "À droite."
+      ],
+      [
+        "Quel est le numéro du casier ?",
+        "16."
+      ],
+      [
+        "Combien de temps a-t-on pour venir ?",
+        "Deux jours."
+      ]
+    ]
+  },
+  {
+    "id": "velo",
+    "title": "Petite annonce sur le campus",
+    "genre": "Vente entre particuliers",
+    "text": "Je vends mon vélo de ville pour 90 francs. Je pars travailler à Genève et je prends le train. Le vélo a un panier neuf. La lampe de devant ne marche plus. Vous pouvez faire un tour avec le vélo ce soir devant la bibliothèque. Envoyez-moi un message avant de venir. Rami",
+    "questions": [
+      [
+        "Quel est le prix du vélo ?",
+        "90 francs."
+      ],
+      [
+        "Où Rami va-t-il travailler ?",
+        "À Genève."
+      ],
+      [
+        "Quel objet est neuf ?",
+        "Le panier."
+      ],
+      [
+        "Que faut-il réparer ?",
+        "La lampe de devant."
+      ],
+      [
+        "Où peut-on essayer le vélo ?",
+        "Devant la bibliothèque."
+      ]
+    ]
+  },
+  {
+    "id": "parapluie",
+    "title": "Un parapluie pour rentrer",
+    "genre": "Règle du magasin",
+    "text": "Il pleut et vous avez oublié votre parapluie ? À la sortie du magasin, laissez 5 francs et prenez un parapluie bleu. Revenez dans les trois jours avec le parapluie et le petit ticket. Nous vous rendons les 5 francs. Ce service est aussi disponible le samedi.",
+    "questions": [
+      [
+        "Quel objet peut-on prendre ?",
+        "Un parapluie."
+      ],
+      [
+        "Où est le service ?",
+        "À la sortie du magasin."
+      ],
+      [
+        "Combien faut-il laisser ?",
+        "5 francs."
+      ],
+      [
+        "Quel est le délai pour revenir ?",
+        "Trois jours."
+      ],
+      [
+        "Que faut-il garder pour reprendre son argent ?",
+        "Le petit ticket."
+      ]
+    ]
+  },
+  {
+    "id": "marque",
+    "title": "Quelle taille pour Miguel ?",
+    "genre": "Guide des tailles",
+    "text": "Mesurez votre tour de taille avec un ruban. De 76 à 82 cm, choisissez S. De 83 à 89 cm, prenez M. De 90 à 96 cm, prenez L. Notre mannequin Miguel mesure 86 cm à la taille. Sur la photo, il porte le pantalon court. Il existe aussi en version longue.",
+    "questions": [
+      [
+        "Avec quoi mesure-t-on sa taille ?",
+        "Avec un ruban."
+      ],
+      [
+        "Quelle taille correspond à 80 cm ?",
+        "S."
+      ],
+      [
+        "Quel est le tour de taille de Miguel ?",
+        "86 cm."
+      ],
+      [
+        "Quelle taille lui convient ?",
+        "M."
+      ],
+      [
+        "Quelle version porte-t-il sur la photo ?",
+        "La version courte."
+      ]
+    ]
+  },
+  {
+    "id": "pain",
+    "title": "Du pain pour les voisins",
+    "genre": "Cahier de la boulangerie",
+    "text": "Vendredi · Famille Lopez\nPréparer trois grands pains aux olives. Couper un seul pain en tranches pour la fête des voisins. Garder les deux autres entiers pour le week-end. La fille de Madame Lopez vient à vélo à 16 h. Mettre les pains dans deux sacs pour son panier.",
+    "questions": [
+      [
+        "Pour quelle famille est la commande ?",
+        "La famille Lopez."
+      ],
+      [
+        "Quel pain faut-il préparer ?",
+        "Du pain aux olives."
+      ],
+      [
+        "Combien de pains faut-il couper ?",
+        "Un."
+      ],
+      [
+        "Qui passe à 16 h ?",
+        "La fille de Madame Lopez."
+      ],
+      [
+        "Combien de sacs faut-il prévoir ?",
+        "Deux."
+      ]
+    ]
+  },
+  {
+    "id": "miel",
+    "title": "Du miel dans mon sac",
+    "genre": "Carte du producteur",
+    "text": "Notre miel vient des montagnes du Valais. Goûtez-le le samedi matin sur la place du marché. Un petit pot coûte 6 francs. Le grand pot coûte 10 francs. Rapportez trois pots vides et recevez une petite bougie. Nous ne vendons pas de miel par internet.",
+    "questions": [
+      [
+        "D’où vient le miel ?",
+        "Des montagnes du Valais."
+      ],
+      [
+        "Quand peut-on le goûter ?",
+        "Le samedi matin."
+      ],
+      [
+        "Combien coûte le grand pot ?",
+        "10 francs."
+      ],
+      [
+        "Combien de pots vides faut-il rapporter ?",
+        "Trois."
+      ],
+      [
+        "Quel cadeau reçoit-on ?",
+        "Une petite bougie."
+      ]
+    ]
+  },
+  {
+    "id": "fauteuil",
+    "title": "Attention aux escaliers",
+    "genre": "Message aux livreurs",
+    "text": "Pour la livraison du fauteuil mardi, appelez-moi dix minutes avant votre arrivée. Le numéro 8 a deux entrées. Prenez l’entrée du jardin, elle est plus large. Je suis au premier étage. Pourriez-vous poser le fauteuil près de la fenêtre et reprendre le carton ? Je travaille à la maison toute la journée.",
+    "questions": [
+      [
+        "Quel jour a lieu la livraison ?",
+        "Mardi."
+      ],
+      [
+        "Quand faut-il téléphoner ?",
+        "Dix minutes avant d’arriver."
+      ],
+      [
+        "Quelle entrée faut-il prendre ?",
+        "Celle du jardin."
+      ],
+      [
+        "Où poser le fauteuil ?",
+        "Près de la fenêtre."
+      ],
+      [
+        "Que doivent reprendre les livreurs ?",
+        "Le carton."
+      ]
+    ]
+  },
+  {
+    "id": "bague",
+    "title": "La mauvaise boîte",
+    "genre": "Mot au comptoir des retours",
+    "text": "Hier, mon ami a choisi une bague en argent pour moi. En ouvrant la boîte ce matin, j’ai trouvé deux boucles d’oreilles. Elles sont jolies, mais je n’ai pas les oreilles percées. Je voudrais retrouver la bague. Mon ami a gardé le ticket sur son téléphone. Emma",
+    "questions": [
+      [
+        "Qui a choisi le cadeau ?",
+        "L’ami d’Emma."
+      ],
+      [
+        "Quel bijou a-t-il choisi ?",
+        "Une bague en argent."
+      ],
+      [
+        "Quand Emma ouvre-t-elle la boîte ?",
+        "Ce matin."
+      ],
+      [
+        "Que trouve-t-elle dedans ?",
+        "Deux boucles d’oreilles."
+      ],
+      [
+        "Où est le ticket ?",
+        "Sur le téléphone de son ami."
+      ]
+    ]
+  },
+  {
+    "id": "lampe",
+    "title": "De la lumière pour le bureau",
+    "genre": "Échange avec une vendeuse en ligne",
+    "text": "Éli · Je voudrais lire le soir sans réveiller mon frère. Nous partageons la chambre.\nJo · La petite lampe se fixe sur le livre. Elle a deux piles.\nÉli · Les piles sont dans le paquet ?\nJo · Oui. Et si la lumière est trop forte, appuyez deux fois sur le bouton.",
+    "questions": [
+      [
+        "Quand Éli veut-il lire ?",
+        "Le soir."
+      ],
+      [
+        "Avec qui partage-t-il la chambre ?",
+        "Son frère."
+      ],
+      [
+        "Où fixe-t-on la lampe ?",
+        "Sur le livre."
+      ],
+      [
+        "Combien de piles sont fournies ?",
+        "Deux."
+      ],
+      [
+        "Comment avoir moins de lumière ?",
+        "Appuyer deux fois sur le bouton."
+      ]
+    ]
+  },
+  {
+    "id": "tablier",
+    "title": "La commande du restaurant",
+    "genre": "Courriel à un atelier",
+    "text": "Bonjour, notre équipe de cuisine change de tenue en septembre. Nous voudrions cinq tabliers verts avec une grande poche. Sur la poche, écrivez le nom du restaurant, « Le Pin ». Est-ce possible de voir un modèle avant la commande ? Nous sommes fermés le lundi. Cordialement, la cheffe de cuisine",
+    "questions": [
+      [
+        "Quel mois l’équipe change-t-elle de tenue ?",
+        "En septembre."
+      ],
+      [
+        "Combien de tabliers demande la cheffe ?",
+        "Cinq."
+      ],
+      [
+        "Quelle couleur souhaite-t-elle ?",
+        "Verte."
+      ],
+      [
+        "Que faut-il écrire sur la poche ?",
+        "Le Pin."
+      ],
+      [
+        "Quel jour le restaurant ferme-t-il ?",
+        "Le lundi."
+      ]
+    ]
+  },
+  {
+    "id": "cafe",
+    "title": "Le goût du matin",
+    "genre": "Bulletin de dégustation",
+    "text": "J’ai goûté trois cafés dans votre épicerie. Le premier est trop fort pour moi. Le deuxième sent le chocolat et me plaît beaucoup. Le dernier est très léger. Je voudrais commander deux paquets du deuxième café, en grains. J’ai une machine à café à la maison. Sami",
+    "questions": [
+      [
+        "Combien de cafés Sami a-t-il goûtés ?",
+        "Trois."
+      ],
+      [
+        "Quel problème a le premier café ?",
+        "Il est trop fort."
+      ],
+      [
+        "Quelle odeur plaît à Sami ?",
+        "Le chocolat."
+      ],
+      [
+        "Combien de paquets souhaite-t-il ?",
+        "Deux."
+      ],
+      [
+        "Sous quelle forme veut-il son café ?",
+        "En grains."
+      ]
+    ]
+  },
+  {
+    "id": "photo",
+    "title": "Le portrait de famille",
+    "genre": "Bon du photographe",
+    "text": "Photos de famille · Commande de Noa\nUne grande photo pour le salon et quatre petites pour les grands-parents. Le cadre en bois est pour la grande photo. Pas de cadre pour les autres. Noa vient samedi avec une clé USB pour avoir aussi les photos sur son ordinateur. Paiement au retrait.",
+    "questions": [
+      [
+        "Où va la grande photo ?",
+        "Dans le salon."
+      ],
+      [
+        "Pour qui sont les petites photos ?",
+        "Les grands-parents."
+      ],
+      [
+        "En quoi est le cadre ?",
+        "En bois."
+      ],
+      [
+        "Que doit apporter Noa ?",
+        "Une clé USB."
+      ],
+      [
+        "Quand faut-il payer ?",
+        "Au retrait."
+      ]
+    ]
+  },
+  {
+    "id": "entree",
+    "title": "Une soirée sans écran",
+    "genre": "Programme du magasin de jeux",
+    "text": "Le premier vendredi du mois, venez essayer nos nouveaux jeux de société. Rendez-vous à 19 h au fond du magasin. Les tables sont prévues pour quatre personnes. Vous pouvez aussi venir seul. Pour réserver, indiquez votre prénom à la caisse. Vous pouvez jouer sans acheter de jeu.",
+    "questions": [
+      [
+        "Quand a lieu la soirée ?",
+        "Le premier vendredi du mois."
+      ],
+      [
+        "À quelle heure ?",
+        "À 19 h."
+      ],
+      [
+        "Où sont les tables ?",
+        "Au fond du magasin."
+      ],
+      [
+        "Combien de places a chaque table ?",
+        "Quatre."
+      ],
+      [
+        "Que faut-il donner pour réserver ?",
+        "Son prénom."
+      ]
+    ]
+  },
+  {
+    "id": "costume",
+    "title": "Une veste et deux pantalons",
+    "genre": "Inventaire du dépôt de costumes",
+    "text": "Pour la pièce de théâtre de samedi, Paul emprunte une veste grise et deux pantalons noirs. Il manque un bouton sur la veste. Le dépôt va le remettre vendredi. Paul apporte ses propres chaussures. Les costumes doivent revenir au dépôt le mardi après le spectacle, avant midi.",
+    "questions": [
+      [
+        "Pour quel événement Paul cherche-t-il des vêtements ?",
+        "Une pièce de théâtre."
+      ],
+      [
+        "Combien de pantalons emprunte-t-il ?",
+        "Deux."
+      ],
+      [
+        "Que manque-t-il sur la veste ?",
+        "Un bouton."
+      ],
+      [
+        "Qu’apporte Paul lui-même ?",
+        "Ses chaussures."
+      ],
+      [
+        "Quand faut-il rendre les costumes ?",
+        "Mardi avant midi."
+      ]
+    ]
+  },
+  {
+    "id": "chaussettes",
+    "title": "Trois paires pour la randonnée",
+    "genre": "Publicité du rayon sport",
+    "text": "Vous partez en randonnée ? Cette semaine, choisissez trois paires de chaussettes de marche et payez seulement deux paires. Vous pouvez prendre des tailles différentes. Cette offre est réservée aux clients avec la carte du magasin. Montrez la carte avant de payer. L’offre finit samedi soir.",
+    "questions": [
+      [
+        "Pour quelle activité sont les chaussettes ?",
+        "La randonnée."
+      ],
+      [
+        "Combien de paires faut-il choisir ?",
+        "Trois."
+      ],
+      [
+        "Combien en paie-t-on ?",
+        "Deux."
+      ],
+      [
+        "Quelle carte faut-il montrer ?",
+        "La carte du magasin."
+      ],
+      [
+        "Quand l’offre finit-elle ?",
+        "Samedi soir."
+      ]
+    ]
+  },
+  {
+    "id": "reparer",
+    "title": "Un trou dans mon sac",
+    "genre": "Réponse du cordonnier",
+    "text": "Bonjour Rita, je peux réparer le fond de votre sac de voyage. Pour les poignées, le cuir noir est en rupture de stock. J’ai du cuir brun en atelier. Avec le brun, votre sac sera prêt demain. Pour le noir, comptez dix jours. Envoyez-moi votre choix par SMS ce soir.",
+    "questions": [
+      [
+        "Quelle partie du sac est à réparer ?",
+        "Le fond."
+      ],
+      [
+        "Quelle matière manque pour les poignées ?",
+        "Le cuir noir."
+      ],
+      [
+        "Quelle couleur est disponible ?",
+        "Le brun."
+      ],
+      [
+        "Combien de jours faut-il attendre pour le cuir noir ?",
+        "Dix."
+      ],
+      [
+        "Comment Rita doit-elle répondre ?",
+        "Par SMS."
+      ]
+    ]
+  },
+  {
+    "id": "vrac",
+    "title": "Avec mes propres boîtes",
+    "genre": "Mode d’emploi de l’épicerie",
+    "text": "D’abord, posez votre boîte vide sur la balance près de la porte. Collez le petit ticket sous la boîte. Ensuite, remplissez la boîte avec le riz de votre choix. À la caisse, on enlève le poids de la boîte. Vous payez seulement le riz. Des bocaux sont aussi en vente.",
+    "questions": [
+      [
+        "Que faut-il peser en premier ?",
+        "La boîte vide."
+      ],
+      [
+        "Où est la balance ?",
+        "Près de la porte."
+      ],
+      [
+        "Où coller le ticket ?",
+        "Sous la boîte."
+      ],
+      [
+        "Que paie-t-on à la caisse avec sa boîte ?",
+        "Seulement le riz."
+      ],
+      [
+        "Quel récipient peut-on acheter sur place ?",
+        "Des bocaux."
+      ]
+    ]
+  },
+  {
+    "id": "tissu",
+    "title": "Un rideau pour la cuisine",
+    "genre": "Note à mon frère",
+    "text": "Noé, pourrais-tu passer au magasin de tissus après le travail ? Je voudrais deux mètres du tissu à fleurs jaunes. La vendeuse connaît le modèle, j’ai laissé un petit morceau chez elle. Demande aussi du fil blanc. Il y a 25 francs dans la poche de ton sac. Merci ! Elsa",
+    "questions": [
+      [
+        "Qui doit faire les achats ?",
+        "Noé."
+      ],
+      [
+        "Quelle longueur faut-il prendre ?",
+        "Deux mètres."
+      ],
+      [
+        "Quel dessin est sur le tissu ?",
+        "Des fleurs jaunes."
+      ],
+      [
+        "De quelle couleur est le fil ?",
+        "Blanc."
+      ],
+      [
+        "Où est l’argent ?",
+        "Dans la poche du sac."
+      ]
+    ]
+  },
+  {
+    "id": "froid",
+    "title": "Une panne au rayon frais",
+    "genre": "Annonce à la clientèle",
+    "text": "Notre grand frigo ne fonctionne pas ce matin. Pour trouver le lait et les yaourts, allez au petit magasin de la place. Gardez votre ticket. Nous vous offrons un sac pour garder les produits au frais si vous montrez ce ticket à notre accueil avant 17 h. Merci de votre compréhension.",
+    "questions": [
+      [
+        "Qu’est-ce qui ne marche pas ?",
+        "Le grand frigo."
+      ],
+      [
+        "Où peut-on acheter le lait ?",
+        "Au petit magasin de la place."
+      ],
+      [
+        "Que faut-il garder ?",
+        "Le ticket."
+      ],
+      [
+        "Quel cadeau peut-on obtenir ?",
+        "Un sac pour garder les produits au frais."
+      ],
+      [
+        "Avant quelle heure faut-il venir ?",
+        "17 h."
+      ]
+    ]
+  },
+  {
+    "id": "bebe",
+    "title": "Le cadeau des voisins",
+    "genre": "Liste de naissance",
+    "text": "Merci pour vos idées de cadeaux ! Nos amis nous donnent déjà une poussette et un petit lit. Pour les premiers mois, nous avons besoin de pyjamas en coton. Choisissez la taille six mois, s’il vous plaît. Le bébé a beaucoup de vêtements plus petits. Toutes les couleurs nous plaisent. Lou et Max",
+    "questions": [
+      [
+        "Qui donne la poussette ?",
+        "Des amis."
+      ],
+      [
+        "Quel autre meuble est déjà prévu ?",
+        "Un petit lit."
+      ],
+      [
+        "Quel vêtement manque ?",
+        "Des pyjamas en coton."
+      ],
+      [
+        "Quelle taille demandent les parents ?",
+        "Six mois."
+      ],
+      [
+        "Quelle couleur peut-on prendre ?",
+        "Toutes les couleurs."
+      ]
+    ]
+  },
+  {
+    "id": "vide",
+    "title": "Tout doit partir",
+    "genre": "Annonce de déménagement",
+    "text": "Dimanche de 9 h à 14 h, je vends ma table ronde, quatre chaises et une petite armoire au 3, chemin du Bois. La table coûte 40 francs avec les chaises. L’armoire est gratuite. Je n’ai pas de voiture pour livrer les meubles. Venez avec un véhicule assez grand. Lisa",
+    "questions": [
+      [
+        "Quel jour a lieu la vente ?",
+        "Dimanche."
+      ],
+      [
+        "Quelle forme a la table ?",
+        "Ronde."
+      ],
+      [
+        "Combien coûtent la table et les chaises ensemble ?",
+        "40 francs."
+      ],
+      [
+        "Quel meuble est gratuit ?",
+        "L’armoire."
+      ],
+      [
+        "Pourquoi Lisa ne livre-t-elle pas ?",
+        "Elle n’a pas de voiture."
+      ]
+    ]
+  },
+  {
+    "id": "billet",
+    "title": "Au guichet du cinéma",
+    "genre": "Message du cinéma de quartier",
+    "text": "Pour la séance de 16 h, il reste seulement des places au premier rang. À 19 h, vous pouvez choisir vos places. Les enfants de moins de 12 ans paient 8 francs. Les billets réservés sont à retirer au guichet quinze minutes avant le film. Le guichet accepte les espèces et les cartes.",
+    "questions": [
+      [
+        "Où reste-t-il des places à 16 h ?",
+        "Au premier rang."
+      ],
+      [
+        "Quand peut-on choisir sa place ?",
+        "À 19 h."
+      ],
+      [
+        "Combien paie un enfant de dix ans ?",
+        "8 francs."
+      ],
+      [
+        "Où retirer les billets ?",
+        "Au guichet."
+      ],
+      [
+        "Combien de temps avant le film ?",
+        "Quinze minutes."
+      ]
+    ]
+  }
+]

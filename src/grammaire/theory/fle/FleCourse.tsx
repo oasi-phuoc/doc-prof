@@ -1,4 +1,4 @@
-import { drawSelection, message, situation, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
+import { lessonBank, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
 import { EncounterFields } from '@/fle/enchante/EncounterFields'
 import { EncounterPage } from '@/fle/enchante/EncounterPage'
 import { randomSeed } from '@/math/rng'
@@ -12,8 +12,8 @@ import { grammarChoices, skills, type FleChoice } from './banks'
 import type { GrammarSkill } from '../../exercises/skill-banks'
 import './fle-course.css'
 
-function drawKey(exercise: Exercise, avoir: boolean) {
-  return exercise + (avoir ? '-avoir' : '')
+function drawKey(topic: string, exercise: Exercise, avoir: boolean) {
+  return topic + '-' + exercise + (avoir ? '-avoir' : '')
 }
 
 const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
@@ -45,7 +45,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const [bank, setBank] = useState(!!position)
   const [variant, setVariant] = useState(0)
   const [draws, setDraws] = useState<Record<string, Draw>>(() => initialDraw
-    ? { [drawKey(initialDraw.exercise, initialDraw.avoir)]: initialDraw } : {})
+    ? { [drawKey(initialDraw.topic ?? 'fle-a1-l01', initialDraw.exercise, initialDraw.avoir)]: initialDraw } : {})
   const [correction, setCorrection] = useState(false)
   const [step, setStep] = useState(-1)
   const [printAll, setPrintAll] = useState(false)
@@ -60,21 +60,26 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const presenting = page === 'theory' && !showBank && step >= 0
   const canBrowse = part.views.includes('task') || (grammar && grammarChoices(sheet).length > 0)
   const previous = position?.lessonId === lesson.id && position.b1 === b1 && position.index === index ? position : undefined
+  const topic = 'fle-' + lesson.id
+  const enriched = lessonBank(topic)
+  const shopping = topic === 'fle-a1-l10'
   function lessonDraw(view: Page, notion: Sheet): Draw | undefined {
-    if (lesson.id !== 'a1-l01' || view === 'guide' || view === 'theory') return
+    if (!enriched || view === 'guide' || view === 'theory') return
     const avoir = notion.id === 'a1-l01-2'
-    const initial = view === 'words' ? { rows: [45, 46, 47] } : view === 'task' ? { id: 'badge' } : {}
-    return draws[drawKey(view, avoir)] ?? { exercise: view, avoir, seed: variant, selection: drawSelection(view, variant, initial) }
+    const initial = view === 'words' ? { rows: enriched.firstWords } : view === 'task' ? { id: enriched.firstSituation } : {}
+    return draws[drawKey(topic, view, avoir)] ?? {
+      topic, exercise: view, avoir, seed: variant, selection: enriched.drawSelection(view, variant, initial),
+    }
   }
   const current = lessonDraw(page, sheet)
   const task = lessonDraw('task', lesson.sheets[0]!)
-  const scene = task && situation(task.selection.id)
-  const guide = scene ? {
-    ...lesson, situation: scene.intro, goal: 'Je me présente et je fais connaissance.',
+  const scene = task && enriched?.situation(task.selection.id)
+  const guide = scene && enriched ? {
+    ...lesson, situation: scene.intro, goal: shopping ? 'Je demande un article ou un service avec politesse.' : 'Je me présente et je fais connaissance.',
     material: 'Les quatre pages du parcours et le message à lire deux fois.',
-    audio: message(scene.id).text,
+    audio: enriched.message(scene.id).text,
     help: 'Montrez la scène. Faites repérer les personnes et le lieu avant la première écoute.',
-    criteria: 'L’élève se présente, donne des informations exactes et utilise être et avoir.',
+    criteria: shopping ? 'L’élève précise sa demande, utilise une formule polie et vérifie la réponse.' : 'L’élève se présente, donne des informations exactes et utilise être et avoir.',
     transfer: scene.writing,
   } : lesson
   const levels = courses.filter(l => l.level === lesson.level)
@@ -204,7 +209,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
             </div>}
             {current && <EncounterFields compact draw={current} onChange={(selection, renew) => {
-              setDraws(previous => ({ ...previous, [drawKey(current.exercise, current.avoir)]: {
+              setDraws(previous => ({ ...previous, [drawKey(current.topic, current.exercise, current.avoir)]: {
                 ...current, selection, seed: renew ? randomSeed() : current.seed,
               } }))
             }} />}

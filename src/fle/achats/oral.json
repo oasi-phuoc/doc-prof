@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "veste",
+    "title": "Devant la cabine",
+    "text": "Madame, j’ai trouvé la dernière veste en M. Elle est vert foncé. Vous pouvez l’essayer dans la deuxième cabine à gauche. Si elle vous plaît, elle est au même prix que la petite, trente-cinq francs.",
+    "questions": [
+      [
+        "Quelle taille propose la vendeuse ?",
+        "M."
+      ],
+      [
+        "Quelle est la couleur de la veste ?",
+        "Vert foncé."
+      ],
+      [
+        "Dans quelle cabine faut-il aller ?",
+        "La deuxième à gauche."
+      ],
+      [
+        "Combien coûte la veste ?",
+        "35 francs."
+      ]
+    ]
+  },
+  {
+    "id": "robe",
+    "title": "Un appel de la maison de quartier",
+    "text": "Bonjour, ici Lucie. Pour votre fête, je peux vous garder la robe jusqu’à vendredi à dix-sept heures. Demandez-moi à l’accueil. Si vous avez besoin de chaussures, apportez les vôtres. Nous n’en avons plus.",
+    "questions": [
+      [
+        "Qui téléphone ?",
+        "Lucie."
+      ],
+      [
+        "Jusqu’à quelle heure garde-t-elle la robe ?",
+        "17 h."
+      ],
+      [
+        "Où faut-il demander Lucie ?",
+        "À l’accueil."
+      ],
+      [
+        "Qu’est-ce qu’il faut apporter soi-même ?",
+        "Ses chaussures."
+      ]
+    ]
+  },
+  {
+    "id": "pantalon",
+    "title": "Dans la cabine de l’atelier",
+    "text": "Bonjour, je voudrais porter ce pantalon au travail. Il est trop long avec mes chaussures plates. Je commence vendredi matin. Pourriez-vous le préparer pour jeudi ? Je garde la même taille.",
+    "questions": [
+      [
+        "Où va la cliente porter le pantalon ?",
+        "Au travail."
+      ],
+      [
+        "Quel est le problème ?",
+        "Il est trop long."
+      ],
+      [
+        "Quelles chaussures porte-t-elle ?",
+        "Des chaussures plates."
+      ],
+      [
+        "Quand commence-t-elle à travailler ?",
+        "Vendredi matin."
+      ]
+    ]
+  },
+  {
+    "id": "pull",
+    "title": "Le conseil de la vendeuse",
+    "text": "Pour votre père, je vous conseille ce modèle en coton. Il a un col rond et des manches longues. Pour le laver, choisissez trente degrés. Vous avez un mois pour changer la taille.",
+    "questions": [
+      [
+        "Pour qui est le conseil ?",
+        "Pour le père du client."
+      ],
+      [
+        "Quelle est la forme du col ?",
+        "Ronde."
+      ],
+      [
+        "À quelle température laver le pull ?",
+        "À 30 degrés."
+      ],
+      [
+        "Combien de temps a-t-on pour changer la taille ?",
+        "Un mois."
+      ]
+    ]
+  },
+  {
+    "id": "sandales",
+    "title": "Une réponse de la boutique",
+    "text": "Bonjour Alma, c’est Zoé du magasin du centre. Les sandales larges arrivent mardi soir. J’ai réservé la paire marron à votre nom. Pour un échange, apportez votre ticket et la boîte.",
+    "questions": [
+      [
+        "Qui laisse le message ?",
+        "Zoé."
+      ],
+      [
+        "Quand arrivent les sandales larges ?",
+        "Mardi soir."
+      ],
+      [
+        "Quelle couleur est réservée ?",
+        "Le marron."
+      ],
+      [
+        "Que faut-il apporter avec le ticket ?",
+        "La boîte."
+      ]
+    ]
+  },
+  {
+    "id": "sacs",
+    "title": "Un conseil avant de choisir",
+    "text": "Inès, ouvre la poche de devant. Tu vois le petit anneau ? Tu peux y mettre tes clés. Moi, j’aime bien le grand modèle, mais essaie de le porter sur ton épaule avant de payer.",
+    "questions": [
+      [
+        "Quelle poche faut-il ouvrir ?",
+        "Celle de devant."
+      ],
+      [
+        "Que peut-on accrocher à l’anneau ?",
+        "Les clés."
+      ],
+      [
+        "Quel modèle préfère la personne qui parle ?",
+        "Le grand."
+      ],
+      [
+        "Où Inès doit-elle porter le sac pour l’essayer ?",
+        "Sur son épaule."
+      ]
+    ]
+  },
+  {
+    "id": "stage",
+    "title": "Une cliente chez Iris",
+    "text": "Bonjour, je commence un stage lundi. Je voudrais essayer le chemisier en taille quarante-deux. Pour le pantalon, je prends du quarante. J’ai la lettre de mon café avec moi. Vous acceptez la carte ?",
+    "questions": [
+      [
+        "Quand commence le stage ?",
+        "Lundi."
+      ],
+      [
+        "Quelle taille pour le chemisier ?",
+        "42."
+      ],
+      [
+        "Quelle taille pour le pantalon ?",
+        "40."
+      ],
+      [
+        "Comment la cliente veut-elle payer ?",
+        "Par carte."
+      ]
+    ]
+  },
+  {
+    "id": "baskets",
+    "title": "Avant le premier match",
+    "text": "Salut, c’est Luan. J’ai essayé les baskets du club ce matin. Le quarante et un est trop petit. La vendeuse commande la pointure au-dessus. Je reviens vendredi avec mes chaussettes de sport.",
+    "questions": [
+      [
+        "Qui parle ?",
+        "Luan."
+      ],
+      [
+        "Quelle pointure est trop petite ?",
+        "41."
+      ],
+      [
+        "Quand revient-il ?",
+        "Vendredi."
+      ],
+      [
+        "Que va-t-il apporter ?",
+        "Ses chaussettes de sport."
+      ]
+    ]
+  },
+  {
+    "id": "bijou",
+    "title": "Au comptoir de la bijouterie",
+    "text": "Bonjour, je viens pour le cadeau de ma fille. Elle finit ses études demain. Je voudrais une chaîne courte. Et pour le paquet, pourriez-vous mettre un ruban blanc autour de la boîte ?",
+    "questions": [
+      [
+        "Pour qui est le cadeau ?",
+        "Pour la fille du client."
+      ],
+      [
+        "Que termine sa fille demain ?",
+        "Ses études."
+      ],
+      [
+        "Quelle longueur veut le client ?",
+        "Une chaîne courte."
+      ],
+      [
+        "De quelle couleur est le ruban demandé ?",
+        "Blanc."
+      ]
+    ]
+  },
+  {
+    "id": "roses",
+    "title": "La fleuriste rappelle",
+    "text": "Madame, c’est Diane, la fleuriste. Samedi, je peux passer à onze heures. J’ai seulement six roses rouges. Je vous propose de mettre trois roses blanches avec les autres, sans changer le prix. Ça vous va ?",
+    "questions": [
+      [
+        "Quel est le prénom de la fleuriste ?",
+        "Diane."
+      ],
+      [
+        "À quelle heure peut-elle venir ?",
+        "À 11 h."
+      ],
+      [
+        "Combien de roses rouges a-t-elle ?",
+        "Six."
+      ],
+      [
+        "Quelle autre couleur propose-t-elle ?",
+        "Le blanc."
+      ]
+    ]
+  },
+  {
+    "id": "salon",
+    "title": "La réponse du rayon meubles",
+    "text": "Bonjour, les pieds du canapé se retirent facilement. Sans les pieds, il passe par une porte de soixante-quinze centimètres. La livraison chez vous coûte trente francs. Deux personnes peuvent venir le mercredi matin.",
+    "questions": [
+      [
+        "Que peut-on enlever ?",
+        "Les pieds."
+      ],
+      [
+        "Quelle largeur de porte suffit sans les pieds ?",
+        "75 cm."
+      ],
+      [
+        "Quel est le prix du transport ?",
+        "30 francs."
+      ],
+      [
+        "Quand peut-on apporter le canapé ?",
+        "Mercredi matin."
+      ]
+    ]
+  },
+  {
+    "id": "rayon",
+    "title": "Près de l’escalier",
+    "text": "Excusez-moi, je voudrais une petite valise pour mon fils. Nous partons à Lyon demain en train. Il préfère une valise rouge avec des roues. Pourriez-vous me dire où regarder ?",
+    "questions": [
+      [
+        "Que cherche la personne ?",
+        "Une petite valise."
+      ],
+      [
+        "Pour qui est-elle ?",
+        "Pour son fils."
+      ],
+      [
+        "Quelle est la destination ?",
+        "Lyon."
+      ],
+      [
+        "Quelle couleur préfère le garçon ?",
+        "Le rouge."
+      ]
+    ]
+  },
+  {
+    "id": "livres",
+    "title": "Le conseil de la libraire",
+    "text": "Pour votre premier livre en français, je vous conseille cette histoire de voyage. Elle a quarante pages avec des dessins. Vous pouvez aussi écouter l’histoire sur notre site. Le code est à la dernière page.",
+    "questions": [
+      [
+        "De quoi parle l’histoire ?",
+        "D’un voyage."
+      ],
+      [
+        "Combien de pages a le livre ?",
+        "40."
+      ],
+      [
+        "Où peut-on écouter l’histoire ?",
+        "Sur le site de la librairie."
+      ],
+      [
+        "Où se trouve le code ?",
+        "À la dernière page."
+      ]
+    ]
+  },
+  {
+    "id": "gateau",
+    "title": "La pâtissière téléphone",
+    "text": "Bonjour Ali, votre gâteau est prêt. Il est dans une grande boîte carrée. Tenez la boîte bien droite et mettez le gâteau au frais. Nous vous offrons aussi un petit pot de crème.",
+    "questions": [
+      [
+        "Qui reçoit le message ?",
+        "Ali."
+      ],
+      [
+        "Quelle est la forme de la boîte ?",
+        "Carrée."
+      ],
+      [
+        "Où mettre le gâteau ?",
+        "Au frais."
+      ],
+      [
+        "Que donne la pâtissière en plus ?",
+        "Un petit pot de crème."
+      ]
+    ]
+  },
+  {
+    "id": "marche",
+    "title": "Un appel du marché",
+    "text": "Nina, c’est papa. Les poires sont trop mûres pour dimanche. Le marchand propose des pêches à quatre francs le kilo. J’ai déjà pris les oranges. Rappelle-moi vite, le marché ferme dans dix minutes.",
+    "questions": [
+      [
+        "Quel problème ont les poires ?",
+        "Elles sont trop mûres."
+      ],
+      [
+        "Quels autres fruits propose le marchand ?",
+        "Des pêches."
+      ],
+      [
+        "Quel est leur prix au kilo ?",
+        "4 francs."
+      ],
+      [
+        "Dans combien de temps ferme le marché ?",
+        "Dix minutes."
+      ]
+    ]
+  },
+  {
+    "id": "ticket",
+    "title": "Au téléphone avec l’accueil",
+    "text": "Monsieur Rey, nous avons retrouvé votre achat de lundi. Vous avez raison. Passez à l’accueil cet après-midi avec votre carte bancaire. Ma collègue Sonia vous rendra l’argent directement sur la carte.",
+    "questions": [
+      [
+        "Quel jour a eu lieu l’achat ?",
+        "Lundi."
+      ],
+      [
+        "Quand Paul peut-il passer ?",
+        "Cet après-midi."
+      ],
+      [
+        "Que doit-il apporter ?",
+        "Sa carte bancaire."
+      ],
+      [
+        "Qui va l’aider ?",
+        "Sonia."
+      ]
+    ]
+  },
+  {
+    "id": "parfum",
+    "title": "Un conseil pour le cadeau",
+    "text": "Ce matin, Rose a essayé le parfum à la vanille et celui au citron. Elle préfère le citron. Le petit flacon est dans la vitrine, près des savons. Je peux vous faire un paquet cadeau gratuit.",
+    "questions": [
+      [
+        "Quand Rose a-t-elle essayé les parfums ?",
+        "Ce matin."
+      ],
+      [
+        "Quel parfum préfère-t-elle ?",
+        "Le citron."
+      ],
+      [
+        "À côté de quoi se trouve le flacon ?",
+        "Des savons."
+      ],
+      [
+        "Quel service est gratuit ?",
+        "Le paquet cadeau."
+      ]
+    ]
+  },
+  {
+    "id": "disque",
+    "title": "Une demande au vendeur",
+    "text": "Bonjour, je voudrais deux disques pour mes enfants. Ils jouent de la guitare et ils adorent ce groupe. Ma fille travaille samedi. Pourriez-vous demander aux musiciens de signer son disque pour Lucie ?",
+    "questions": [
+      [
+        "Combien de disques veut la personne ?",
+        "Deux."
+      ],
+      [
+        "De quel instrument jouent les enfants ?",
+        "De la guitare."
+      ],
+      [
+        "Pourquoi la fille ne peut-elle pas venir ?",
+        "Elle travaille."
+      ],
+      [
+        "Quel prénom faut-il écrire ?",
+        "Lucie."
+      ]
+    ]
+  },
+  {
+    "id": "monnaie",
+    "title": "Le client rappelle",
+    "text": "Bonjour, je suis Monsieur Diallo. Hier, j’ai acheté une écharpe à dix-huit francs. J’ai oublié ma monnaie parce que mon bus arrivait. Je peux passer demain pendant ma pause de midi.",
+    "questions": [
+      [
+        "Quel est le nom du client ?",
+        "Diallo."
+      ],
+      [
+        "Combien coûte l’écharpe ?",
+        "18 francs."
+      ],
+      [
+        "Pourquoi le client est-il parti vite ?",
+        "Son bus arrivait."
+      ],
+      [
+        "Quand peut-il revenir ?",
+        "Demain à midi."
+      ]
+    ]
+  },
+  {
+    "id": "horaire",
+    "title": "Un rendez-vous devant le magasin",
+    "text": "Coucou Tom, c’est Yasmine. Mon paquet est encore à la boutique. Je passe à onze heures avec le reçu. Tu peux m’attendre près de la fontaine ? Après, on va boire un café ensemble.",
+    "questions": [
+      [
+        "Qui appelle Tom ?",
+        "Yasmine."
+      ],
+      [
+        "À quelle heure vient-elle ?",
+        "À 11 h."
+      ],
+      [
+        "Où Tom doit-il attendre ?",
+        "Près de la fontaine."
+      ],
+      [
+        "Que propose Yasmine après le rendez-vous ?",
+        "Boire un café."
+      ]
+    ]
+  },
+  {
+    "id": "pluie",
+    "title": "Un vêtement pour l’école",
+    "text": "Madame, pour votre fils, nous avons une capuche avec deux boutons. On peut la régler. Elle coûte six francs. Venez avec son manteau samedi, notre collègue peut la poser en dix minutes.",
+    "questions": [
+      [
+        "Combien de boutons a la capuche ?",
+        "Deux."
+      ],
+      [
+        "Quel est son prix ?",
+        "6 francs."
+      ],
+      [
+        "Quel jour faut-il venir ?",
+        "Samedi."
+      ],
+      [
+        "Combien de temps dure le travail ?",
+        "Dix minutes."
+      ]
+    ]
+  },
+  {
+    "id": "ski",
+    "title": "Deux places pour dimanche",
+    "text": "Bonjour, je voudrais louer du matériel pour ma fille et moi. Elle a neuf ans et elle chausse du trente-quatre. Moi, je prends du quarante. Est-ce qu’on peut aussi louer des gants ?",
+    "questions": [
+      [
+        "Combien de personnes ont besoin de matériel ?",
+        "Deux."
+      ],
+      [
+        "Quel âge a la fille ?",
+        "9 ans."
+      ],
+      [
+        "Quelle est sa pointure ?",
+        "34."
+      ],
+      [
+        "Quel autre article intéresse la personne ?",
+        "Des gants."
+      ]
+    ]
+  },
+  {
+    "id": "bon",
+    "title": "Un appel à mamie",
+    "text": "Mamie, merci pour ton cadeau ! J’ai vu une jupe à vingt francs et un joli pull à trente francs. Samedi matin, je suis à la piscine. Tu es libre à deux heures de l’après-midi ?",
+    "questions": [
+      [
+        "Combien coûte la jupe ?",
+        "20 francs."
+      ],
+      [
+        "Quel autre vêtement plaît à la personne ?",
+        "Un pull."
+      ],
+      [
+        "Où passe-t-elle la matinée ?",
+        "À la piscine."
+      ],
+      [
+        "À quelle heure propose-t-elle de venir ?",
+        "14 h."
+      ]
+    ]
+  },
+  {
+    "id": "laine",
+    "title": "Une question à la créatrice",
+    "text": "Bonjour, j’ai votre bonnet gris. Je voudrais l’écharpe du même modèle pour mon voyage en Norvège. Je pars mercredi. Pourriez-vous la laisser à la boutique de la gare mardi soir ?",
+    "questions": [
+      [
+        "De quelle couleur est le bonnet ?",
+        "Gris."
+      ],
+      [
+        "Dans quel pays part la personne ?",
+        "En Norvège."
+      ],
+      [
+        "Quel jour part-elle ?",
+        "Mercredi."
+      ],
+      [
+        "Dans quelle boutique veut-elle prendre l’écharpe ?",
+        "Celle de la gare."
+      ]
+    ]
+  },
+  {
+    "id": "troc",
+    "title": "À l’entrée de la salle",
+    "text": "Bienvenue ! Posez les habits sur la table bleue. Ma collègue regarde les vêtements et vous donne les jetons. Les manteaux sont au fond de la salle. À droite, il y a un coin pour jouer avec les enfants.",
+    "questions": [
+      [
+        "Où déposer les habits ?",
+        "Sur la table bleue."
+      ],
+      [
+        "Qui donne les jetons ?",
+        "La collègue."
+      ],
+      [
+        "Où sont les manteaux ?",
+        "Au fond de la salle."
+      ],
+      [
+        "Que peut-on faire à droite ?",
+        "Jouer avec les enfants."
+      ]
+    ]
+  },
+  {
+    "id": "colis",
+    "title": "Une solution pour Yan",
+    "text": "Bonjour Yan, la montre est encore chez nous. Elle part ce soir par train. Vous pouvez la prendre demain à la poste dès neuf heures. Montrez votre carte d’identité. Vous ne payez rien.",
+    "questions": [
+      [
+        "Où est encore la montre ?",
+        "Chez le vendeur."
+      ],
+      [
+        "Comment va-t-elle voyager ?",
+        "En train."
+      ],
+      [
+        "À partir de quelle heure peut-on la prendre ?",
+        "9 h."
+      ],
+      [
+        "Quel document faut-il montrer ?",
+        "La carte d’identité."
+      ]
+    ]
+  },
+  {
+    "id": "lunettes",
+    "title": "Une cliente chez l’opticien",
+    "text": "Bonjour, ici Madame Petit. J’aime beaucoup la paire ronde, mais je voudrais essayer le modèle carré aussi. Je passe lundi avec ma sœur. Pourriez-vous garder les deux modèles jusqu’à seize heures ?",
+    "questions": [
+      [
+        "Quel modèle plaît déjà à la cliente ?",
+        "Le modèle rond."
+      ],
+      [
+        "Quelle autre forme demande-t-elle ?",
+        "Carrée."
+      ],
+      [
+        "Avec qui vient-elle ?",
+        "Sa sœur."
+      ],
+      [
+        "Jusqu’à quelle heure faut-il garder les lunettes ?",
+        "16 h."
+      ]
+    ]
+  },
+  {
+    "id": "stylo",
+    "title": "Au rayon dessin",
+    "text": "Bonjour, c’est pour le cours de Madame Lopez. Je voudrais le paquet de dessin et une trousse verte. J’ai quinze francs en tout. Est-ce que je peux payer avec mon téléphone ?",
+    "questions": [
+      [
+        "Comment s’appelle la professeure ?",
+        "Madame Lopez."
+      ],
+      [
+        "Que veut l’élève en plus du paquet ?",
+        "Une trousse."
+      ],
+      [
+        "De quelle couleur ?",
+        "Verte."
+      ],
+      [
+        "Quel est son budget ?",
+        "15 francs."
+      ]
+    ]
+  },
+  {
+    "id": "retrait",
+    "title": "Un problème devant le casier",
+    "text": "Bonjour, je suis à la gare avec ma fille. J’ai tapé deux fois le code. La porte reste fermée et une lampe rouge s’allume. Pourriez-vous envoyer quelqu’un ? Mon train part à midi.",
+    "questions": [
+      [
+        "Qui accompagne la personne ?",
+        "Sa fille."
+      ],
+      [
+        "Combien de fois a-t-elle tapé le code ?",
+        "Deux."
+      ],
+      [
+        "De quelle couleur est la lampe ?",
+        "Rouge."
+      ],
+      [
+        "Quand part le train ?",
+        "À midi."
+      ]
+    ]
+  },
+  {
+    "id": "velo",
+    "title": "Une personne intéressée",
+    "text": "Salut Rami, c’est Luc. Ton vélo me plaît bien. Je mesure un mètre quatre-vingts. Est-ce que je peux monter la selle ? Je voudrais venir à dix-huit heures avec mon frère pour faire un essai.",
+    "questions": [
+      [
+        "Qui appelle ?",
+        "Luc."
+      ],
+      [
+        "Quelle est sa taille ?",
+        "1,80 m."
+      ],
+      [
+        "Que veut-il monter ?",
+        "La selle."
+      ],
+      [
+        "Avec qui veut-il venir ?",
+        "Son frère."
+      ]
+    ]
+  },
+  {
+    "id": "parapluie",
+    "title": "De retour au magasin",
+    "text": "Excusez-moi, je voudrais rendre ce parapluie. Je l’ai pris hier à midi. Mon ticket est mouillé, mais on voit encore la date. Est-ce que je peux reprendre mes cinq francs ici ?",
+    "questions": [
+      [
+        "Que rapporte la personne ?",
+        "Un parapluie."
+      ],
+      [
+        "Quand l’a-t-elle pris ?",
+        "Hier à midi."
+      ],
+      [
+        "Quel est le problème du ticket ?",
+        "Il est mouillé."
+      ],
+      [
+        "Que voit-on encore ?",
+        "La date."
+      ]
+    ]
+  },
+  {
+    "id": "marque",
+    "title": "Un vendeur prend les mesures",
+    "text": "Tenez-vous bien droit, monsieur. Je passe le ruban autour de votre taille. Vous faites quatre-vingt-douze centimètres. Pour le travail, je vous conseille le pantalon long. La cabine est derrière vous.",
+    "questions": [
+      [
+        "Quel outil utilise le vendeur ?",
+        "Un ruban."
+      ],
+      [
+        "Quel est le tour de taille du client ?",
+        "92 cm."
+      ],
+      [
+        "Quelle version conseille le vendeur ?",
+        "Le pantalon long."
+      ],
+      [
+        "Où est la cabine ?",
+        "Derrière le client."
+      ]
+    ]
+  },
+  {
+    "id": "pain",
+    "title": "Un changement pour la commande",
+    "text": "Bonjour, c’est Madame Lopez. Ma fille finit l’école une heure plus tard aujourd’hui. Mon voisin Jules va venir à sa place. Il a un grand sac rouge. Je voudrais aussi ajouter deux croissants.",
+    "questions": [
+      [
+        "Qui téléphone ?",
+        "Madame Lopez."
+      ],
+      [
+        "Pourquoi la fille ne vient-elle pas ?",
+        "Elle finit l’école plus tard."
+      ],
+      [
+        "Qui vient à sa place ?",
+        "Le voisin Jules."
+      ],
+      [
+        "Que faut-il ajouter ?",
+        "Deux croissants."
+      ]
+    ]
+  },
+  {
+    "id": "miel",
+    "title": "Le vendeur fait goûter ses produits",
+    "text": "Bonjour, commencez par le miel clair. Il est doux et il vient des fleurs de printemps. Le miel foncé a plus de goût. Prenez une autre cuillère pour le deuxième pot, s’il vous plaît.",
+    "questions": [
+      [
+        "Par quel miel faut-il commencer ?",
+        "Le clair."
+      ],
+      [
+        "De quelle saison viennent les fleurs ?",
+        "Du printemps."
+      ],
+      [
+        "Quel miel a plus de goût ?",
+        "Le foncé."
+      ],
+      [
+        "Quel objet faut-il changer ?",
+        "La cuillère."
+      ]
+    ]
+  },
+  {
+    "id": "fauteuil",
+    "title": "Sur la route de la livraison",
+    "text": "Madame, ici le chauffeur. Nous sommes près du pont. La rue est fermée pour des travaux. Nous allons passer par le parc. Nous arriverons vers onze heures et demie, avec vingt minutes de retard.",
+    "questions": [
+      [
+        "Où se trouve le chauffeur ?",
+        "Près du pont."
+      ],
+      [
+        "Pourquoi la rue est-elle fermée ?",
+        "Pour des travaux."
+      ],
+      [
+        "Par où va-t-il passer ?",
+        "Par le parc."
+      ],
+      [
+        "À quelle heure pense-t-il arriver ?",
+        "Vers 11 h 30."
+      ]
+    ]
+  },
+  {
+    "id": "bague",
+    "title": "La vendeuse a une réponse",
+    "text": "Emma, nous avons votre bague. Elle est dans une boîte rouge au nom de votre ami. Je travaille aujourd’hui au premier étage, à côté des montres. Venez avant dix-sept heures avec les boucles d’oreilles.",
+    "questions": [
+      [
+        "De quelle couleur est la boîte ?",
+        "Rouge."
+      ],
+      [
+        "Quel nom est sur la boîte ?",
+        "Celui de l’ami d’Emma."
+      ],
+      [
+        "À quel étage faut-il aller ?",
+        "Au premier étage."
+      ],
+      [
+        "Que doit rapporter Emma ?",
+        "Les boucles d’oreilles."
+      ]
+    ]
+  },
+  {
+    "id": "lampe",
+    "title": "Une lecture dans le train",
+    "text": "Bonjour Jo, je pars en train de nuit pour Paris. Je voudrais une deuxième lampe pour ma mère. Elle lit beaucoup. Pourriez-vous mettre les deux lampes dans des sacs séparés ?",
+    "questions": [
+      [
+        "Comment voyage la personne ?",
+        "En train de nuit."
+      ],
+      [
+        "Où va-t-elle ?",
+        "À Paris."
+      ],
+      [
+        "Pour qui est la deuxième lampe ?",
+        "Pour sa mère."
+      ],
+      [
+        "Combien de sacs demande-t-elle ?",
+        "Deux."
+      ]
+    ]
+  },
+  {
+    "id": "tablier",
+    "title": "Un appel de l’atelier",
+    "text": "Bonjour, j’ai un modèle de tablier pour vous. Je peux passer à votre restaurant mardi à quinze heures. Pour le nom sur la poche, je propose des lettres jaunes. Le prix est de seize francs par tablier.",
+    "questions": [
+      [
+        "Quand aura lieu la visite ?",
+        "Mardi à 15 h."
+      ],
+      [
+        "Où se passe la visite ?",
+        "Au restaurant."
+      ],
+      [
+        "Quelle couleur pour les lettres ?",
+        "Jaune."
+      ],
+      [
+        "Quel est le prix d’un tablier ?",
+        "16 francs."
+      ]
+    ]
+  },
+  {
+    "id": "cafe",
+    "title": "Au rayon café",
+    "text": "Sami, votre café vient du Brésil. Je peux préparer les paquets maintenant. Vous préférez deux cent cinquante grammes ou cinq cents grammes par paquet ? Le petit coûte huit francs et le grand coûte quatorze francs.",
+    "questions": [
+      [
+        "D’où vient le café ?",
+        "Du Brésil."
+      ],
+      [
+        "Quel est le poids du petit paquet ?",
+        "250 grammes."
+      ],
+      [
+        "Quel est son prix ?",
+        "8 francs."
+      ],
+      [
+        "Quel est le prix du grand paquet ?",
+        "14 francs."
+      ]
+    ]
+  },
+  {
+    "id": "photo",
+    "title": "Une demande au photographe",
+    "text": "C’est Noa. Sur la photo de famille, mon petit frère ferme les yeux. Pourriez-vous prendre la deuxième photo pour les grands-parents ? Sur celle-là, il sourit. Pour le salon, on garde la première.",
+    "questions": [
+      [
+        "Qui ferme les yeux ?",
+        "Le petit frère de Noa."
+      ],
+      [
+        "Quelle photo est pour les grands-parents ?",
+        "La deuxième."
+      ],
+      [
+        "Que fait le garçon sur cette photo ?",
+        "Il sourit."
+      ],
+      [
+        "Quelle photo reste pour le salon ?",
+        "La première."
+      ]
+    ]
+  },
+  {
+    "id": "entree",
+    "title": "Une première soirée",
+    "text": "Bonsoir, je m’appelle Iris. Je viens seule et je voudrais jouer avec des personnes de mon âge. J’ai vingt ans. Je préfère les jeux de cartes. Est-ce qu’il reste une place ce soir ?",
+    "questions": [
+      [
+        "Comment s’appelle la personne ?",
+        "Iris."
+      ],
+      [
+        "Avec qui vient-elle ?",
+        "Elle vient seule."
+      ],
+      [
+        "Quel âge a-t-elle ?",
+        "20 ans."
+      ],
+      [
+        "Quels jeux préfère-t-elle ?",
+        "Les jeux de cartes."
+      ]
+    ]
+  },
+  {
+    "id": "costume",
+    "title": "Les préparatifs de Paul",
+    "text": "Bonjour, c’est Paul. Ce soir, je joue le rôle du directeur. Je voudrais une cravate avec ma veste. Il y en a une rouge dans la grande armoire à gauche. Est-ce que je peux la prendre ?",
+    "questions": [
+      [
+        "Quel rôle joue Paul ?",
+        "Le directeur."
+      ],
+      [
+        "Quel accessoire demande-t-il ?",
+        "Une cravate."
+      ],
+      [
+        "Quelle couleur veut-il ?",
+        "Rouge."
+      ],
+      [
+        "Dans quel meuble est-elle ?",
+        "Dans la grande armoire."
+      ]
+    ]
+  },
+  {
+    "id": "chaussettes",
+    "title": "Avant de partir en montagne",
+    "text": "Excusez-moi, je voudrais une paire pour moi et deux pour mes enfants. Je chausse du trente-huit, les enfants du trente-cinq. Ma carte du magasin est sur mon téléphone. Je peux la montrer ici ?",
+    "questions": [
+      [
+        "Combien de paires faut-il pour les enfants ?",
+        "Deux."
+      ],
+      [
+        "Quelle est la pointure de la personne qui parle ?",
+        "38."
+      ],
+      [
+        "Quelle est celle des enfants ?",
+        "35."
+      ],
+      [
+        "Où est la carte ?",
+        "Sur le téléphone."
+      ]
+    ]
+  },
+  {
+    "id": "reparer",
+    "title": "Le départ approche",
+    "text": "Bonjour, ici Rita. Je pars dans quatre jours pour Rome. Je préfère les poignées brunes. Pourriez-vous aussi vérifier la petite poche sur le côté ? La fermeture est difficile à ouvrir.",
+    "questions": [
+      [
+        "Dans combien de jours Rita part-elle ?",
+        "Quatre jours."
+      ],
+      [
+        "Où va-t-elle ?",
+        "À Rome."
+      ],
+      [
+        "Quelle couleur choisit-elle ?",
+        "Le brun."
+      ],
+      [
+        "Que faut-il vérifier en plus ?",
+        "La poche sur le côté."
+      ]
+    ]
+  },
+  {
+    "id": "vrac",
+    "title": "Une question à l’épicerie",
+    "text": "Bonjour, c’est ma première visite. J’ai deux boîtes et un sac en tissu. Je voudrais du riz pour six personnes. Pourriez-vous me montrer la balance ? Je ne vois pas bien sans mes lunettes.",
+    "questions": [
+      [
+        "Combien de boîtes apporte la personne ?",
+        "Deux."
+      ],
+      [
+        "En quoi est le sac ?",
+        "En tissu."
+      ],
+      [
+        "Pour combien de personnes veut-elle du riz ?",
+        "Six."
+      ],
+      [
+        "Quel appareil cherche-t-elle ?",
+        "La balance."
+      ]
+    ]
+  },
+  {
+    "id": "tissu",
+    "title": "Le vendeur rappelle Noé",
+    "text": "Monsieur, il reste un mètre de tissu jaune ici. Notre autre magasin a trois mètres du même modèle. Il se trouve en face du cinéma. Je peux appeler pour vous réserver deux mètres.",
+    "questions": [
+      [
+        "Quelle longueur de tissu reste-t-il ici ?",
+        "Un mètre."
+      ],
+      [
+        "Quelle quantité a l’autre magasin ?",
+        "Trois mètres."
+      ],
+      [
+        "Où est cet autre magasin ?",
+        "En face du cinéma."
+      ],
+      [
+        "Que propose le vendeur ?",
+        "De réserver deux mètres par téléphone."
+      ]
+    ]
+  },
+  {
+    "id": "froid",
+    "title": "Un client à l’accueil",
+    "text": "Bonjour, j’ai acheté quatre yaourts et une bouteille de lait à la boutique de la place. Mon bus arrive dans une demi-heure. Je voudrais un sac pour garder tout cela au frais. Voilà mon ticket.",
+    "questions": [
+      [
+        "Combien de yaourts le client a-t-il achetés ?",
+        "Quatre."
+      ],
+      [
+        "Quelle boisson a-t-il achetée ?",
+        "Du lait."
+      ],
+      [
+        "Dans combien de temps arrive le bus ?",
+        "Une demi-heure."
+      ],
+      [
+        "Que montre le client ?",
+        "Son ticket."
+      ]
+    ]
+  },
+  {
+    "id": "bebe",
+    "title": "Les voisins font leur choix",
+    "text": "Max, on a trouvé deux pyjamas. Sur le premier, il y a des étoiles. Sur le deuxième, un petit chat. On préfère le chat. La vendeuse propose aussi un bonnet bleu pour cinq francs.",
+    "questions": [
+      [
+        "Combien de pyjamas les voisins ont-ils trouvés ?",
+        "Deux."
+      ],
+      [
+        "Que voit-on sur le premier ?",
+        "Des étoiles."
+      ],
+      [
+        "Quel dessin préfèrent les voisins ?",
+        "Le chat."
+      ],
+      [
+        "Combien coûte le bonnet ?",
+        "5 francs."
+      ]
+    ]
+  },
+  {
+    "id": "vide",
+    "title": "Une question avant la vente",
+    "text": "Bonjour Lisa, c’est Denis. Je viens dimanche avec une camionnette. Je voudrais prendre l’armoire pour ma fille. Pourriez-vous me donner sa hauteur ? Sa chambre est sous le toit, le plafond est bas.",
+    "questions": [
+      [
+        "Qui appelle ?",
+        "Denis."
+      ],
+      [
+        "Quel véhicule a-t-il ?",
+        "Une camionnette."
+      ],
+      [
+        "Pour qui est l’armoire ?",
+        "Pour sa fille."
+      ],
+      [
+        "Quelle mesure demande-t-il ?",
+        "La hauteur."
+      ]
+    ]
+  },
+  {
+    "id": "billet",
+    "title": "Le choix de la séance",
+    "text": "Bonsoir, je voudrais trois billets pour le film de dix-neuf heures. Nous sommes deux adultes et un enfant de huit ans. Mon fils aime s’asseoir au fond. Pourriez-vous nous donner trois places ensemble ?",
+    "questions": [
+      [
+        "Quelle séance demande la personne ?",
+        "Celle de 19 h."
+      ],
+      [
+        "Combien d’adultes viennent ?",
+        "Deux."
+      ],
+      [
+        "Quel âge a l’enfant ?",
+        "8 ans."
+      ],
+      [
+        "Où préfère-t-il être assis ?",
+        "Au fond."
+      ]
+    ]
+  }
+]

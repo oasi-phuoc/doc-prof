@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
 import { randomSeed } from '@/math/rng'
-import { drawSelection, images, message, practiceRows, reading, sample, supports, type Draw, type Selection } from './bank'
+import { bankOf, sample, type Draw, type Selection } from './bank'
 import './fields.css'
 
 function Listen({ text }: { text: string }) {
@@ -81,6 +81,7 @@ export function RowFields({ rows, prompts, label = 'Question', compact, onChange
 }
 
 export function EncounterFields({ draw, other = [], otherKey, onOther, onChange, compact }: Props) {
+  const { drawSelection, images, message, practiceRows, reading, supports } = bankOf(draw)
   const { exercise, selection, avoir } = draw
   const { rows, id } = selection
   const sources = supports(exercise)

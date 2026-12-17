@@ -1,6 +1,26 @@
 # FLE A1 · État des banques de questions
 
-## Première livraison · Enchanté !
+## Leçon 10 · Ça me plaît !
+
+Le thème est celui des achats. La notion de grammaire est la demande polie avec « Je voudrais » et « Pourriez-vous ». Les documents sont des créations pédagogiques de niveau A1. Les prix, adresses et commerces servent à jouer la situation.
+
+| Activité | Nouveaux contenus |
+| --- | --- |
+| Vocabulaire et QCM en images | 50 mots avec illustration, enregistrement et phrase en contexte |
+| QCM texte et phrase réponse | 50 phrases à compléter, proposées dans les deux formats, en plus des 50 questions de l’entraînement initial |
+| QCM phrases | 50 échanges avec trois réponses possibles |
+| Compréhension écrite | 50 textes et 250 questions avec corrigé, en plus des deux supports existants |
+| Compréhension orale | 50 messages et 200 questions avec corrigé, en plus des 17 supports existants |
+| Production orale et écrite | 50 jeux de rôle et 50 consignes d’écriture avec exemples de réponses |
+| Quatre compétences | 20 des 50 situations forment un parcours illustré de quatre pages chacune |
+
+Les 20 parcours utilisent des illustrations existantes du cours et du catalogue TCF. La première page montre la scène et présente le contexte avant les questions d’écoute. Viennent ensuite la lecture, le dialogue et le travail écrit. Pour un exercice de production utilisé seul, la fiche rappelle le message et le texte utiles. Les 30 autres situations sont disponibles dans les compétences séparées.
+
+Par exemple, pour le canapé, le client connaît la largeur de sa porte. Le vendeur explique au téléphone que les pieds se retirent et annonce le tarif du transport. Après la lecture du message du client, les élèves jouent la scène, puis demandent la livraison par écrit.
+
+Les textes et messages sont dans `src/fle/achats/`. Les enregistrements de vocabulaire et les illustrations proviennent de la médiathèque du projet.
+
+## Leçon 1 · Enchanté !
 
 Les 50 lectures sont des textes originaux pour le niveau A1. Elles imitent les écrits de la vie courante, avec des personnes et des situations fictives. Les 50 messages oraux ont un texte distinct. Les supports plus anciens restent disponibles.
 
@@ -19,12 +39,12 @@ Les 50 lectures sont des textes originaux pour le niveau A1. Elles imitent les �
 
 Les chiffres de production comptent les supports sélectionnables. Un même contexte peut servir à rédiger un portrait ou à remplir un formulaire. Les 20 parcours reprennent 20 illustrations existantes. La première page montre l’image, la description, puis les questions d’écoute. Les suivantes présentent la lecture, le jeu de rôle et l’écriture. Le corrigé contient le message, les réponses et les exemples de production.
 
-### Utilisation dans le générateur
+## Utilisation dans le générateur
 
-- Choisir **FLE A1 → 1. Enchanté !**, puis la partie et le type d’exercice.
-- Pour les fiches courtes et les huit entraînements, choisir chaque question dans sa liste. La flèche sur une ligne remplace cette seule question. **Renouveler la fiche** tire une autre série.
+- Choisir **FLE A1**, puis **1. Enchanté !** ou **10. Ça me plaît !**, la partie et le type d’exercice.
+- Pour les fiches courtes et les entraînements, choisir chaque question dans sa liste. La flèche sur une ligne remplace cette seule question. **Renouveler la fiche** tire une autre série.
 - Pour les quatre compétences, choisir la situation et cocher les questions de lecture et d’écoute à imprimer. Une question au minimum reste active dans chaque compétence. Les numéros indiquent l’ordre sur la fiche.
-- Pour les 50 nouveaux messages, utiliser la lecture vocale du navigateur ou lire le script à voix haute. La voix disponible dépend de l’appareil.
+- Pour les nouveaux messages de chaque leçon, utiliser la lecture vocale du navigateur ou lire le script à voix haute. La voix disponible dépend de l’appareil.
 - Les fiches de théorie conservent leurs exemples de référence.
 
 ## Inventaire initial des 20 thèmes
@@ -56,11 +76,11 @@ Dans les données initiales, chaque notion contient 3 phrases illustrées et 3 p
 | 19. Il fait beau, on fait du vélo ! | 3 | 2 | 2 | 17 | 4 | 5 | 5 |
 | 20. On va voir ce spectacle ? | 3 | 1 | 1 | 14 | 4 | 5 | 4 |
 
-## Priorités pour les 19 autres thèmes
+## Priorités pour les 18 autres thèmes
 
-1. **Lectures** · Les leçons 10, 17 et 18 ont 2 références chacune. Les leçons 4, 5, 14 et 15 en ont 3. Les 12 autres en ont 4.
+1. **Lectures** · Les leçons 17 et 18 ont 2 références chacune. Les leçons 4, 5, 14 et 15 en ont 3. Les 12 autres en ont 4.
 2. **Production écrite** · La leçon 14, à la pharmacie, propose 2 supports.
 3. **Compréhension orale** · La leçon 6, sur les règles de vie, a 6 supports. Les leçons 5, 14 et 17 en ont 7.
-4. **Fiches courtes et situations** · Les leçons 2 à 20 restent à enrichir. Il faut prévoir 19 séries thématiques de situations et reprendre les phrases des 24 notions de grammaire. Les nombres ci-dessus mesurent le volume disponible. Chaque prochaine rédaction devra aussi vérifier l’adéquation du contexte, la variété des formulations, la présence de la réponse dans le document et la cohérence des quatre compétences.
+4. **Fiches courtes et situations** · Les leçons 2 à 9 et 11 à 20 restent à enrichir. Il faut prévoir 18 séries thématiques de situations et reprendre les phrases des 23 notions de grammaire. Les nombres ci-dessus mesurent le volume disponible. Chaque prochaine rédaction devra aussi vérifier l’adéquation du contexte, la variété des formulations, la présence de la réponse dans le document et la cohérence des quatre compétences.
 
-Les références proviennent de `src/grammaire/theory/fle/{cours,a1,supports,entrainements}.json`. Les nouvelles séries se trouvent dans `src/fle/enchante/`.
+Les références proviennent de `src/grammaire/theory/fle/{cours,a1,supports,entrainements}.json`. Les nouvelles séries se trouvent dans `src/fle/enchante/` et `src/fle/achats/`.

@@ -1,5 +1,5 @@
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
-import { drawSelection, exerciseOf, type Draw } from '@/fle/enchante/bank'
+import { lessonBank, exerciseOf, type Draw } from '@/fle/enchante/bank'
 import { randomSeed } from '@/math/rng'
 import { lazy, Suspense, useState } from 'react'
 import { fleActivity, fleTypes, type FleActivity } from '@/fle/catalog'
@@ -24,14 +24,15 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const sheet = grammar ? activity.sheet : undefined
   const local = types.filter(type => type.category === activity.category &&
     (!sheet || type.kind !== 'skill' && type.sheet.id === sheet.id))
-  const choices = fleResources(activity).filter(c => !c.key.startsWith('gram-ex-a1-ce-texte:A1:enchante-'))
+  const bank = lessonBank(activity.topic)
+  const choices = fleResources(activity).filter(c => !bank || !/^gram-ex-a1-ce-texte:A1:(enchante|achats)-/.test(c.key))
   const exercise = exerciseOf(activity)
   const selected = choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
   const current = items[0]?.flePage?.encounter
-  const drill = activity.topic === 'fle-a1-l01' && selected?.kind === 'grammar' ? selected.bank : undefined
+  const drill = bank && selected?.kind === 'grammar' ? selected.bank : undefined
   const drillRows = drill && items.map(item => drill.units.findIndex(unit => unit.id === item.grammar?.id))
-  const draw: Draw | undefined = exercise && (current ?? {
-    exercise, selection: drawSelection(exercise, 0, block.fleSelection), seed: 0, avoir: sheet?.id === 'a1-l01-2',
+  const draw: Draw | undefined = bank && exercise && (current ?? {
+    topic: activity.topic, exercise, selection: bank.drawSelection(exercise, 0, block.fleSelection), seed: 0, avoir: sheet?.id === 'a1-l01-2',
   })
   function replace(key: string | undefined, selection?: Draw['selection'], renew = false) {
     if (!canReplaceActivitySupport(block)) return

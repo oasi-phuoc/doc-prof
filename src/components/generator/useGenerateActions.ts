@@ -1,5 +1,5 @@
 import { fleActivity } from '@/fle/catalog'
-import { drawSelection, exerciseOf } from '@/fle/enchante/bank'
+import { lessonBank, exerciseOf } from '@/fle/enchante/bank'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
@@ -371,11 +371,12 @@ export function useGenerateActions({
       return setPageBlock(page, targetBlock, { contentSeed: drawSeed, fleSelection: undefined, libreItems: undefined })
     }
     const exercise = fle && exerciseOf(fle)
-    if (exercise && !block.fleResourceKey && !hasLockedItems(block) && !half) {
+    const bank = fle && lessonBank(fle.topic)
+    if (bank && exercise && !block.fleResourceKey && !hasLockedItems(block) && !half) {
       const previous = renderedActivity(page, index, targetBlock)?.items[0]?.flePage?.encounter?.selection
-        ?? drawSelection(exercise, seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP + (block.contentSeed ?? 0), block.fleSelection)
+        ?? bank.drawSelection(exercise, seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP + (block.contentSeed ?? 0), block.fleSelection)
       return setPageBlock(page, targetBlock, {
-        contentSeed: drawSeed, fleSelection: drawSelection(exercise, drawSeed, {}, previous), libreItems: undefined,
+        contentSeed: drawSeed, fleSelection: bank.drawSelection(exercise, drawSeed, {}, previous), libreItems: undefined,
       })
     }
     const variedSeed = () => {
