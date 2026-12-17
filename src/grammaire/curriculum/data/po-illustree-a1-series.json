@@ -21281,6 +21281,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-j1-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer son vélo\nUne personne prépare son vélo.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qu’elle est en train de faire à l’étape 3.",
+      "answers": [
+        "Elle vérifie le pneu. Elle sort une pompe, gonfle le pneu et range la pompe.",
+        "— Elle est en train de gonfler le pneu de son vélo."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève identifie la personne et dit ce qu’elle est en train de faire."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j1-communication-po",
+        "position": 21,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j1-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/abff5a2d31796a6b775dc7b84e387ca4ccb2377eaeec361257a5245c0912dc88.webp",
+          "sha256": "abff5a2d31796a6b775dc7b84e387ca4ccb2377eaeec361257a5245c0912dc88",
+          "alt": "Elle regarde le pneu.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/bfff9b20383f92d2200213b8c402be96699fc868a05da671c95c798e2d3b80dc.webp",
+          "sha256": "bfff9b20383f92d2200213b8c402be96699fc868a05da671c95c798e2d3b80dc",
+          "alt": "Elle sort la pompe du sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/56c9251877277b44109b5f5adcc2af245d5773783f505057c314938bcde9e528.webp",
+          "sha256": "56c9251877277b44109b5f5adcc2af245d5773783f505057c314938bcde9e528",
+          "alt": "Elle gonfle le pneu.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ab74083788c00a0825d8a7f806517827fd8412bb041c4614077780db975c2782.webp",
+          "sha256": "ab74083788c00a0825d8a7f806517827fd8412bb041c4614077780db975c2782",
+          "alt": "Elle range la pompe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

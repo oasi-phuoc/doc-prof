@@ -168,6 +168,48 @@
           "sha256": "2e4fefdbfddc3c362d170d64abddcae64fb375d21675678fddd5ee9d697d53e9"
         }
       ]
+    },
+    {
+      "id": "gram-po-j1-05",
+      "niveau": "A1",
+      "titre": "Préparer son vélo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-05-01.webp",
+          "alt": "Elle regarde le pneu.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "abff5a2d31796a6b775dc7b84e387ca4ccb2377eaeec361257a5245c0912dc88"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-05-02.webp",
+          "alt": "Elle sort la pompe du sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bfff9b20383f92d2200213b8c402be96699fc868a05da671c95c798e2d3b80dc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-05-03.webp",
+          "alt": "Elle gonfle le pneu.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "56c9251877277b44109b5f5adcc2af245d5773783f505057c314938bcde9e528"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-05-04.webp",
+          "alt": "Elle range la pompe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ab74083788c00a0825d8a7f806517827fd8412bb041c4614077780db975c2782"
+        }
+      ]
     }
   ]
 }
