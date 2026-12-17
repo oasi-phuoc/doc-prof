@@ -1,0 +1,89 @@
+{
+  "lot": "Le présent progressif",
+  "sujets": [
+    {
+      "id": "gram-po-j1-01",
+      "niveau": "A1",
+      "titre": "Un groupe prépare la salle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-01-01.webp",
+          "alt": "Elle ouvre la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5e01b5b4d0832138a172b2596924eb8c436f12587cffef95740fb8a3042cc83e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-01-02.webp",
+          "alt": "Deux adultes déplacent les chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d9c65a282e449c54285e794850baf6bee5e6c2bfe7a2346042ea61f8d499fc1a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-01-03.webp",
+          "alt": "Il installe le tableau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "822aa49a5b9f92953065f9eb527d4cf1f1aaf1f9b82130c96e7da333dbcc9039"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-01-04.webp",
+          "alt": "Ils s’assoient.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "38e9b656d7e8ae4b3001d1299488789543fb1eacedab59ab03e0bc4d2a5bd1b4"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j1-02",
+      "niveau": "A1",
+      "titre": "La photo est en préparation",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-02-01.webp",
+          "alt": "Elle déplie le trépied.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "29ef1bb938a05a286fbd2715dac1c2678e6f56ec1b92efce5b6ba62196fc75ae"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-02-02.webp",
+          "alt": "Le modèle prend place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ee7ba8cb84270736ebdead3fec90397bfa31bb9a5d8185f22b4ed14b74c8ea1c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-02-03.webp",
+          "alt": "Elle règle l’appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4e0e4bddc733432d175eb84bd3990d524fc1f5a9d49ce65dc1a59eb08a263761"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-02-04.webp",
+          "alt": "Elle regarde le portrait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2f36b427cebbcfddb4765cc9b0a8b67cf3068be76f751c462da69ef91dc1fe0b"
+        }
+      ]
+    }
+  ]
+}

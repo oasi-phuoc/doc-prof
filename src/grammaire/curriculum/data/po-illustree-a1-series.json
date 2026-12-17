@@ -20916,5 +20916,189 @@
         "Est-ce qu’il y a aussi des tomates ?"
       ]
     }
+  ],
+  "gram-ex-j1-communication-po": [
+    {
+      "id": "gram-po-j1-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un groupe prépare la salle\nUn groupe prépare une salle.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez les actions en cours aux étapes 2 et 3.",
+      "answers": [
+        "Elle ouvre la salle. Deux personnes déplacent les chaises. Un autre membre du groupe installe le tableau, puis ils s’assoient.",
+        "— Deux personnes sont en train de déplacer les chaises. Leur collègue est en train d’installer le tableau."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève identifie la personne et dit ce qu’elle est en train de faire."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j1-communication-po",
+        "position": 17,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j1-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5e01b5b4d0832138a172b2596924eb8c436f12587cffef95740fb8a3042cc83e.webp",
+          "sha256": "5e01b5b4d0832138a172b2596924eb8c436f12587cffef95740fb8a3042cc83e",
+          "alt": "Elle ouvre la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d9c65a282e449c54285e794850baf6bee5e6c2bfe7a2346042ea61f8d499fc1a.webp",
+          "sha256": "d9c65a282e449c54285e794850baf6bee5e6c2bfe7a2346042ea61f8d499fc1a",
+          "alt": "Deux adultes déplacent les chaises.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/822aa49a5b9f92953065f9eb527d4cf1f1aaf1f9b82130c96e7da333dbcc9039.webp",
+          "sha256": "822aa49a5b9f92953065f9eb527d4cf1f1aaf1f9b82130c96e7da333dbcc9039",
+          "alt": "Il installe le tableau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/38e9b656d7e8ae4b3001d1299488789543fb1eacedab59ab03e0bc4d2a5bd1b4.webp",
+          "sha256": "38e9b656d7e8ae4b3001d1299488789543fb1eacedab59ab03e0bc4d2a5bd1b4",
+          "alt": "Ils s’assoient.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j1-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La photo est en préparation\nUne photographe prépare un portrait.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez ce que la photographe est en train de faire à l’étape 3.",
+      "answers": [
+        "Elle monte le trépied. Le modèle prend place. Elle ajuste l’appareil et regarde le portrait.",
+        "— La photographe est en train de régler son appareil."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève identifie la personne et dit ce qu’elle est en train de faire."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j1-communication-po",
+        "position": 18,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j1-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/29ef1bb938a05a286fbd2715dac1c2678e6f56ec1b92efce5b6ba62196fc75ae.webp",
+          "sha256": "29ef1bb938a05a286fbd2715dac1c2678e6f56ec1b92efce5b6ba62196fc75ae",
+          "alt": "Elle déplie le trépied.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/ee7ba8cb84270736ebdead3fec90397bfa31bb9a5d8185f22b4ed14b74c8ea1c.webp",
+          "sha256": "ee7ba8cb84270736ebdead3fec90397bfa31bb9a5d8185f22b4ed14b74c8ea1c",
+          "alt": "Le modèle prend place.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/4e0e4bddc733432d175eb84bd3990d524fc1f5a9d49ce65dc1a59eb08a263761.webp",
+          "sha256": "4e0e4bddc733432d175eb84bd3990d524fc1f5a9d49ce65dc1a59eb08a263761",
+          "alt": "Elle règle l’appareil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/2f36b427cebbcfddb4765cc9b0a8b67cf3068be76f751c462da69ef91dc1fe0b.webp",
+          "sha256": "2f36b427cebbcfddb4765cc9b0a8b67cf3068be76f751c462da69ef91dc1fe0b",
+          "alt": "Elle regarde le portrait.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
