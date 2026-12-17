@@ -21830,5 +21830,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-futur-proche-communication-po": [
+    {
+      "id": "gram-po-futur-proche-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Des fleurs pour la voisine\nDeux personnes choisissent un bouquet pour leur voisine.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez ce qu’elles vont faire avant que la porte s’ouvre.",
+      "answers": [
+        "Elles choisissent les fleurs, les emballent et vont chez la voisine. La voisine ouvre sa porte.",
+        "— Nous allons offrir ces fleurs à notre voisine."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 17,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d89755ab46cd6d349e2f4829f7a653cb294c8da9a62d3716032dbbc11527092f.webp",
+          "sha256": "d89755ab46cd6d349e2f4829f7a653cb294c8da9a62d3716032dbbc11527092f",
+          "alt": "Elles choisissent des fleurs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/98a113da648a5cc3304ce20250dcc082d1e676d083306892c1a85b6fb1425adb.webp",
+          "sha256": "98a113da648a5cc3304ce20250dcc082d1e676d083306892c1a85b6fb1425adb",
+          "alt": "Elles emballent le bouquet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a1473eb10a7a39383d6cf08f3e6831a3607e56d7e45ca6b30bb5fd8d1ece03e2.webp",
+          "sha256": "a1473eb10a7a39383d6cf08f3e6831a3607e56d7e45ca6b30bb5fd8d1ece03e2",
+          "alt": "Elles vont à la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7be78642e5ba4bf4b8638c6b461de64a2e4ed032ab997e4cba2a5376cd50dfcb.webp",
+          "sha256": "7be78642e5ba4bf4b8638c6b461de64a2e4ed032ab997e4cba2a5376cd50dfcb",
+          "alt": "La voisine ouvre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer une limonade\nUne personne prépare une boisson maison.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez ce qu’elle va préparer quand elle sort les citrons.",
+      "answers": [
+        "Elle sort des citrons, pose un pichet et prépare la boisson. Elle la sert dans un verre.",
+        "— Elle va préparer de la limonade."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 18,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/e2bc1f748d36d9804797650c514c2f3f71dde3a34ffb3aebbda8142e81c23b5e.webp",
+          "sha256": "e2bc1f748d36d9804797650c514c2f3f71dde3a34ffb3aebbda8142e81c23b5e",
+          "alt": "Elle sort les citrons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/bc7b351fbebc0f1da02da1ff5f1a9ce01a1679b45e13f1adf7e6216fe30834d8.webp",
+          "sha256": "bc7b351fbebc0f1da02da1ff5f1a9ce01a1679b45e13f1adf7e6216fe30834d8",
+          "alt": "Elle pose un pichet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/789ac4e2c5ce578898afd42e11c383e9558146f115cc23d7ef526b1e49e2956c.webp",
+          "sha256": "789ac4e2c5ce578898afd42e11c383e9558146f115cc23d7ef526b1e49e2956c",
+          "alt": "Elle prépare la limonade.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/32990d8ef11cbb937b0a38b8e8c8e36731c4cd83b0bd7e9bffb41a8afc131414.webp",
+          "sha256": "32990d8ef11cbb937b0a38b8e8c8e36731c4cd83b0bd7e9bffb41a8afc131414",
+          "alt": "Elle sert la boisson.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
