@@ -88,7 +88,11 @@ Les **20 leçons A1** couvrent 26 notions sur 52 pages. Chaque notion présente 
 
 Le [registre des originaux](illustrations-fle.json) conserve une empreinte SHA-256 par PNG. Le nom du fichier commence par l’identifiant de la notion. Le suffixe `-decouverte` correspond à **Je découvre** et `-usage-1`, `-usage-2` ou `-usage-3` indique l’ordre des exemples de **J’utilise**. Le [contenu des fiches A1](../../src/grammaire/theory/fle/a1.json) associe chaque WebP à sa description et à la phrase étudiée.
 
-Il reste à revoir les 72 emplacements des 24 notions A2. Vérifier si chaque image existante représente la bonne personne et la bonne action. Pour toute création, appliquer la [règle de génération individuelle](cahier-des-charges-theorie-falc.md#4-illustrations-utiles-et-personnages-variés). La validation en classe avec des lecteurs débutants reste à faire.
+Les [24 leçons A2](../../src/grammaire/theory/fle/a2.json) couvrent 24 notions sur 48 pages, de la page 53 à la page 100 du recueil. Chaque leçon comporte une scène de découverte et deux exemples. Les **72 illustrations** suivent la [règle de génération individuelle](cahier-des-charges-theorie-falc.md#4-illustrations-utiles-et-personnages-variés). Une scène montre l’action complète, même quand il y a plusieurs objets.
+
+Pour vérifier la compréhension, cacher la réponse et inviter le groupe à décrire ce qu’il voit. Dans la leçon 2, le bus s’éloigne de l’arrêt. Que vient-il de faire ? Dans la leçon 10, Sara tend deux livres à un bénévole. Que veut-elle donner ? Dans la leçon 15, quelle heure indique la carte de rendez-vous de Sara ?
+
+La validation en classe avec des lecteurs débutants reste à faire.
 
 ## Progression des exercices
 

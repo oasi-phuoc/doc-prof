@@ -657,7 +657,7 @@
     "situation": "À midi, un client attend son repas.",
     "scene": ["Mon plat sera prêt [dans] combien de temps ?", "[Dans] 20 minutes."],
     "image": "/lib/images/grammaire/fle/a2-l11-1-decouverte.webp",
-    "alt": "Au restaurant, le client montre sa montre à la cuisinière.",
+    "alt": "Le client montre sa montre. La cuisinière règle un minuteur rouge.",
     "methode": [
       ["Ma commande est déjà passée.", "J’ai commandé [il y a] 5 min."],
       ["Mon attente continue.", "J’attends [depuis] 5 min."],
@@ -719,8 +719,8 @@
     ],
     "situation": "Au club, Lina réserve son matériel de peinture.",
     "scene": ["Vous réservez le matériel pour mercredi ?", "Oui, je [le] réserve pour la séance d’essai."],
-    "image": "/lib/images/vocabulaire/ecole-bureau/pinceau.webp",
-    "alt": "Un pinceau pour l’atelier de peinture.",
+    "image": "/lib/images/grammaire/fle/a2-l12-1-decouverte.webp",
+    "alt": "Au club de peinture, Lina montre à la responsable le matériel qu’elle souhaite réserver.",
     "methode": [
       ["Je trouve ce que je réserve.", "Je réserve {le matériel}."],
       ["Je garde le petit mot.", "{le matériel} → [le]"],
@@ -743,15 +743,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/pinceau.webp",
-        "alt": "pinceau",
+        "image": "/lib/images/grammaire/fle/a2-l12-1-usage-1.webp",
+        "alt": "Lina prend le pinceau par le manche.",
         "quantite": 1,
         "question": "Tu prends le pinceau ?",
         "reponse": "Oui, je [le] prends."
       },
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/ciseaux.webp",
-        "alt": "ciseaux",
+        "image": "/lib/images/grammaire/fle/a2-l12-1-usage-2.webp",
+        "alt": "Lina prend les ciseaux orange posés sur la table.",
         "quantite": 1,
         "question": "Tu prends les ciseaux ?",
         "reponse": "Oui, je [les] prends."
@@ -783,8 +783,8 @@
     ],
     "situation": "Karim cherche une sortie pour son frère.",
     "scene": ["Ton frère aime le calme ?", "Oui, je [lui] propose l’atelier de dessin."],
-    "image": "/lib/images/grammaire/communication/j1-07-une-femme-dessine-un-paysage-dans-un-carnet.webp",
-    "alt": "Une femme dessine un paysage.",
+    "image": "/lib/images/grammaire/fle/a2-l13-1-decouverte.webp",
+    "alt": "Karim montre à son frère le dessin d’un lac et de montagnes.",
     "methode": [
       ["Je cherche à qui je propose la sortie.", "Je propose une sortie {à mon frère}."],
       ["Je compte les personnes.", "{1 personne} → [lui]"],
@@ -806,15 +806,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/loisirs/dessin.webp",
-        "alt": "dessin",
+        "image": "/lib/images/grammaire/fle/a2-l13-1-usage-1.webp",
+        "alt": "Karim tend un crayon à sa sœur devant un dessin de fleurs.",
         "quantite": 1,
         "question": "Et pour ta sœur ?",
         "reponse": "Je [lui] propose le dessin."
       },
       {
-        "image": "/lib/images/vocabulaire/musique/guitare.webp",
-        "alt": "la guitare",
+        "image": "/lib/images/grammaire/fle/a2-l13-1-usage-2.webp",
+        "alt": "Karim présente une guitare à ses deux amis.",
         "quantite": 1,
         "question": "Et pour tes amis ?",
         "reponse": "Je [leur] propose la guitare."
@@ -846,8 +846,8 @@
     ],
     "situation": "Un groupe choisit une sortie pour demain.",
     "scene": ["Et [s’il pleut] demain ?", "[S’il pleut], nous [irons] au musée."],
-    "image": "/lib/images/grammaire/theorie/source/averse-parapluie.webp",
-    "alt": "Il pleut.",
+    "image": "/lib/images/grammaire/fle/a2-l14-1-decouverte.webp",
+    "alt": "Sous la pluie, deux amis s’abritent sous un parapluie et regardent la photo du musée.",
     "methode": [
       ["Je pose une condition.", "[Si] + il pleut → [s’il] pleut"],
       ["Je garde le présent après « si ».", "[S’il] {pleut} demain…"],
@@ -869,15 +869,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/communication/imparfait-ou-pc-06-deux-visiteurs-parlent-dun-tableau-au-musee.webp",
-        "alt": "Deux personnes regardent un tableau au musée.",
+        "image": "/lib/images/grammaire/fle/a2-l14-1-usage-1.webp",
+        "alt": "Au musée, deux amis observent un tableau. Leur parapluie est fermé.",
         "quantite": 1,
         "question": "Et s’il pleut ?",
         "reponse": "Nous [visiterons] le musée."
       },
       {
-        "image": "/lib/images/vocabulaire/transports/voilier.webp",
-        "alt": "le voilier",
+        "image": "/lib/images/grammaire/fle/a2-l14-1-usage-2.webp",
+        "alt": "Le soleil brille. Les deux amis portent un gilet de sauvetage et naviguent sur un voilier.",
         "quantite": 1,
         "question": "Et s’il fait beau ?",
         "reponse": "Nous [ferons] du bateau."
@@ -909,8 +909,8 @@
     ],
     "situation": "Chez le dentiste, Sara doit confirmer l’heure.",
     "scene": ["Je peux venir jeudi matin ?", "Oui. [Il faut que] vous [confirmiez] l’heure."],
-    "image": "/lib/images/sante/theorie/detourees/expliquer-sa-douleur-au-dentiste.webp",
-    "alt": "Une personne parle au dentiste.",
+    "image": "/lib/images/grammaire/fle/a2-l15-1-decouverte.webp",
+    "alt": "Au cabinet dentaire, la secrétaire montre sa carte de rendez-vous à Sara.",
     "methode": [
       ["Je nomme ce qui est nécessaire.", "{confirmer l’heure}"],
       ["Je précise qui doit le faire.", "[Il faut que] {vous}…"],
@@ -934,15 +934,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/heure-horloge/onze-heures-quinze.webp",
-        "alt": "11 h 15",
+        "image": "/lib/images/grammaire/fle/a2-l15-1-usage-1.webp",
+        "alt": "Sara tient une carte avec une dent et l’heure de son rendez-vous, 11 h 15.",
         "quantite": 1,
         "question": "À quelle heure venir ?",
         "reponse": "Il faut que je [vienne] à 11 h 15."
       },
       {
-        "image": "/lib/images/vocabulaire/sante/radiographie.webp",
-        "alt": "la radiographie",
+        "image": "/lib/images/grammaire/fle/a2-l15-1-usage-2.webp",
+        "alt": "Sara regarde la radiographie de ses dents.",
         "quantite": 1,
         "question": "Comment préparer la visite ?",
         "reponse": "Il faut que j’[apporte] ma radiographie."
@@ -974,8 +974,8 @@
     ],
     "situation": "Au club, Karim raconte ses entraînements d’avant.",
     "scene": ["Avant, tu [courais] quel jour ?", "Je [courais] tous les jeudis à 18 h 30."],
-    "image": "/lib/images/vie-scolaire/sport/echauffement.webp",
-    "alt": "Un groupe fait du sport.",
+    "image": "/lib/images/grammaire/fle/a2-l16-1-decouverte.webp",
+    "alt": "Au bord de la piste, Karim montre ses chaussures de course à une amie.",
     "methode": [
       ["Je pars de « nous » au présent.", "nous cour{ons}"],
       ["J’enlève « ons ».", "cour{ons} → cour"],
@@ -999,15 +999,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ville/stade.webp",
-        "alt": "le stade",
+        "image": "/lib/images/grammaire/fle/a2-l16-1-usage-1.webp",
+        "alt": "Karim arrive au stade avec son sac de sport.",
         "quantite": 1,
         "question": "Tu allais où le jeudi ?",
         "reponse": "J’all[ais] au stade."
       },
       {
-        "image": "/lib/images/vocabulaire/sports/tennis.webp",
-        "alt": "Une femme joue au tennis.",
+        "image": "/lib/images/grammaire/fle/a2-l16-1-usage-2.webp",
+        "alt": "Sur le court de tennis, Karim frappe la balle avec sa raquette.",
         "quantite": 1,
         "question": "Tu faisais quel sport ?",
         "reponse": "Je jou[ais] au tennis."
@@ -1039,8 +1039,8 @@
     ],
     "situation": "Karim doit éviter les noix dans son repas.",
     "scene": ["Pourquoi tu demandes la liste des ingrédients ?", "Je la demande [pour] vérifier le menu B."],
-    "image": "/lib/images/grammaire/communication/k2-04-un-homme-parle-de-son-choix-devant-un-menu-illustre.webp",
-    "alt": "Un homme se renseigne devant un menu.",
+    "image": "/lib/images/grammaire/fle/a2-l17-1-decouverte.webp",
+    "alt": "La cuisinière montre à Karim les noix sur la liste des ingrédients.",
     "methode": [
       ["Je pars d’un changement.", "{Le menu change.}"],
       ["Je dis ce qui arrive ensuite.", "Le menu change, [donc] je vérifie."],
@@ -1062,15 +1062,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/fruits/noix.webp",
-        "alt": "noix",
+        "image": "/lib/images/grammaire/fle/a2-l17-1-usage-1.webp",
+        "alt": "Karim vérifie l’étiquette du paquet. Le dessin d’une noix est barré.",
         "quantite": 1,
         "question": "Pourquoi lire la liste ?",
         "reponse": "Je lis [pour] éviter les noix."
       },
       {
-        "image": "/lib/images/vocabulaire/aliments/poisson.webp",
-        "alt": "le poisson",
+        "image": "/lib/images/grammaire/fle/a2-l17-1-usage-2.webp",
+        "alt": "Karim choisit une assiette de poisson avec des légumes.",
         "quantite": 1,
         "question": "Il reste du poisson ?",
         "reponse": "Oui, [donc] je prends du poisson."
@@ -1102,8 +1102,8 @@
     ],
     "situation": "Deux amis comparent le trajet depuis 2 logements.",
     "scene": ["Le village est [plus] calme [que] le centre ?", "Oui, mais le trajet est [plus] long."],
-    "image": "/lib/images/vocabulaire/nature/campagne.webp",
-    "alt": "Un paysage à la campagne.",
+    "image": "/lib/images/grammaire/fle/a2-l18-1-decouverte.webp",
+    "alt": "Deux amis repèrent sur une carte le trajet entre le village et la ville.",
     "methode": [
       ["Je lis les 2 durées.", "{A} dure 20 min. {B} dure 10 min."],
       ["Je compare dans un sens.", "A est [plus] long [que] B."],
@@ -1124,15 +1124,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/nature/campagne.webp",
-        "alt": "la campagne",
+        "image": "/lib/images/grammaire/fle/a2-l18-1-usage-1.webp",
+        "alt": "Une route déserte passe entre les maisons du village, au pied des montagnes.",
         "quantite": 1,
         "question": "Le village est comment ?",
         "reponse": "Il est [plus] calme [que] la ville."
       },
       {
-        "image": "/lib/images/vocabulaire/ville/centre-ville.webp",
-        "alt": "centre ville",
+        "image": "/lib/images/grammaire/fle/a2-l18-1-usage-2.webp",
+        "alt": "Des piétons, des voitures et des trams circulent dans le centre-ville.",
         "quantite": 1,
         "question": "Et le centre-ville ?",
         "reponse": "Il est [moins] calme [que] le village."
@@ -1164,8 +1164,8 @@
     ],
     "situation": "Sara prépare une présentation devant sa classe.",
     "scene": ["Tu as besoin de quoi avant ton exposé ?", "J’ai [besoin de] répéter au calme."],
-    "image": "/lib/images/sante/repeter-un-expose.webp",
-    "alt": "Un élève prépare son exposé.",
+    "image": "/lib/images/grammaire/fle/a2-l19-1-decouverte.webp",
+    "alt": "Seule devant le tableau, Sara répète son exposé avec une fiche à la main.",
     "methode": [
       ["Je repère le début de la phrase.", "{J’ai besoin}…"],
       ["Je retrouve le petit mot associé.", "{avoir besoin} + [de]"],
@@ -1188,15 +1188,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/livre.webp",
-        "alt": "livre",
+        "image": "/lib/images/grammaire/fle/a2-l19-1-usage-1.webp",
+        "alt": "Sara suit du doigt les mots du livre pendant qu’elle lit.",
         "quantite": 1,
         "question": "Comment progresser ?",
         "reponse": "J’apprends [à] lire lentement."
       },
       {
-        "image": "/lib/images/vocabulaire/heure-horloge/treize-heures-quinze.webp",
-        "alt": "13 h 15",
+        "image": "/lib/images/grammaire/fle/a2-l19-1-usage-2.webp",
+        "alt": "Sara est prête à présenter le graphique à sa classe.",
         "quantite": 1,
         "question": "Il est 13 h 15. Et toi ?",
         "reponse": "Je suis prête [à] commencer."
@@ -1228,8 +1228,8 @@
     ],
     "situation": "Lina explique son horaire de formation.",
     "scene": ["Il y a combien de cours le soir ?", "Il y [en] a [2] le soir et [1] le samedi."],
-    "image": "/lib/images/grammaire/communication/k2-09-une-femme-montre-une-brochure-de-formation.webp",
-    "alt": "Une brochure de formation.",
+    "image": "/lib/images/grammaire/fle/a2-l20-1-decouverte.webp",
+    "alt": "Lina montre son horaire. Deux cases sont en violet et une case est en vert.",
     "methode": [
       ["Je repère ce que je compte.", "J’ai 2 {cours}."],
       ["Je garde le nombre.", "2 {cours} → [en] … 2"],
@@ -1251,15 +1251,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/actions/formation.webp",
-        "alt": "un cours",
+        "image": "/lib/images/grammaire/fle/a2-l20-1-usage-1.webp",
+        "alt": "Lina tient deux cahiers et montre deux doigts.",
         "quantite": 1,
         "question": "Tu as combien de cours ?",
         "reponse": "J’[en] ai 2."
       },
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/diplôme.webp",
-        "alt": "le diplôme",
+        "image": "/lib/images/grammaire/fle/a2-l20-1-usage-2.webp",
+        "alt": "Lina montre un seul diplôme.",
         "quantite": 1,
         "question": "Tu as combien de diplômes ?",
         "reponse": "J’[en] ai un."
@@ -1291,8 +1291,8 @@
     ],
     "situation": "À un entretien, Lina parle de ses horaires.",
     "scene": ["Vous avez déjà travaillé ici ?", "Non, je [n’]ai [jamais] travaillé ici."],
-    "image": "/lib/images/grammaire/communication/f10-09-deux-collegues-parlent-pres-dun-bureau-et-dun-agenda.webp",
-    "alt": "Deux personnes discutent des horaires.",
+    "image": "/lib/images/grammaire/fle/a2-l21-1-decouverte.webp",
+    "alt": "Pendant l’entretien, Lina lève la main pour répondre à la question du recruteur.",
     "methode": [
       ["Je dis non.", "Je [ne] travaille [pas] ici."],
       ["Avant oui, maintenant non.", "Je [ne] travaille [plus] ici."],
@@ -1314,15 +1314,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/temps-calendrier/soir.webp",
-        "alt": "soir",
+        "image": "/lib/images/grammaire/fle/a2-l21-1-usage-1.webp",
+        "alt": "Il fait nuit. Lina se repose dans son fauteuil avec une boisson chaude.",
         "quantite": 1,
         "question": "Tu travailles encore le soir ?",
         "reponse": "Je [ne] travaille [plus] le soir."
       },
       {
-        "image": "/lib/images/vocabulaire/metiers/caissière.webp",
-        "alt": "la caissière",
+        "image": "/lib/images/grammaire/fle/a2-l21-1-usage-2.webp",
+        "alt": "À côté de la caisse, Lina fait un signe de la main au responsable du magasin.",
         "quantite": 1,
         "question": "Tu as déjà travaillé en caisse ?",
         "reponse": "Je [n’]ai [jamais] travaillé en caisse."
@@ -1354,8 +1354,8 @@
     ],
     "situation": "Karim écrit pour un travail à l’accueil.",
     "scene": ["Pourquoi ce poste à l’accueil ?", "[Parce que] j’aime aider les visiteurs."],
-    "image": "/lib/images/grammaire/communication/j1-08-un-homme-ecrit-sur-un-ordinateur-au-bureau.webp",
-    "alt": "Un candidat écrit un message.",
+    "image": "/lib/images/grammaire/fle/a2-l22-1-decouverte.webp",
+    "alt": "Karim prépare sa candidature sur un ordinateur, au comptoir de l’accueil.",
     "methode": [
       ["Je donne mon choix.", "{Je postule.}"],
       ["Je l’explique avec une phrase.", "Je postule [parce que] {j’aime aider}."],
@@ -1378,15 +1378,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/technologie/ordinateur.webp",
-        "alt": "l’ordinateur",
+        "image": "/lib/images/grammaire/fle/a2-l22-1-usage-1.webp",
+        "alt": "Sur le site, Karim voit sa photo et une flèche pour envoyer son dossier.",
         "quantite": 1,
         "question": "Pourquoi écrire en ligne ?",
         "reponse": "[Parce que] le site le demande."
       },
       {
-        "image": "/lib/images/vocabulaire/transports/bus.webp",
-        "alt": "bus",
+        "image": "/lib/images/grammaire/fle/a2-l22-1-usage-2.webp",
+        "alt": "Karim regarde sa montre à l’arrêt. Le bus est en panne.",
         "quantite": 1,
         "question": "Pourquoi ce retard ?",
         "reponse": "[À cause du] bus."
@@ -1418,8 +1418,8 @@
     ],
     "situation": "En entretien, Sara raconte ses expériences en magasin.",
     "scene": ["Quel a été votre premier travail ?", "[D’abord], j’ai fait un stage en magasin."],
-    "image": "/lib/images/grammaire/theorie/source/discussion-projet.webp",
-    "alt": "Deux personnes échangent sur un projet.",
+    "image": "/lib/images/grammaire/fle/a2-l23-1-decouverte.webp",
+    "alt": "Devant un portant de vêtements, Sara parle de son expérience en magasin au recruteur.",
     "methode": [
       ["Je commence par le premier travail.", "[D’abord], j’ai fait un stage."],
       ["Je raconte la suite.", "[Ensuite], j’ai guidé les clients."],
@@ -1440,15 +1440,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/communication/j1-08-un-homme-ecrit-sur-un-ordinateur-au-bureau.webp",
-        "alt": "Un homme rédige son parcours sur un ordinateur.",
+        "image": "/lib/images/grammaire/fle/a2-l23-1-usage-1.webp",
+        "alt": "Sara montre son CV et explique son parcours.",
         "quantite": 1,
         "question": "Quelle est la première étape ?",
         "reponse": "[D’abord], je décris mon parcours."
       },
       {
-        "image": "/lib/images/vocabulaire/actions/entretien-d-embauche.webp",
-        "alt": "l’entretien d’embauche",
+        "image": "/lib/images/grammaire/fle/a2-l23-1-usage-2.webp",
+        "alt": "Sara passe un entretien. La recruteuse prend des notes.",
         "quantite": 1,
         "question": "Et la dernière étape ?",
         "reponse": "[Enfin], je passe un entretien."
@@ -1480,8 +1480,8 @@
     ],
     "situation": "Au travail, Lina demande à changer d’horaire.",
     "scene": ["Lou peut prendre ton service du matin ?", "Oui, [mais] il faut l’accord de la responsable."],
-    "image": "/lib/images/grammaire/communication/k2-07-une-femme-montre-un-planning-a-son-groupe.webp",
-    "alt": "Une femme montre les horaires à ses collègues.",
+    "image": "/lib/images/grammaire/fle/a2-l24-1-decouverte.webp",
+    "alt": "Lina et sa collègue regardent le planning que leur montre la responsable.",
     "methode": [
       ["Je donne une première réponse.", "{Lou est d’accord.}"],
       ["Je précise une limite.", "Oui, [mais] il faut votre accord."],
@@ -1502,15 +1502,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/actions/reunion.webp",
-        "alt": "la réunion",
+        "image": "/lib/images/grammaire/fle/a2-l24-1-usage-1.webp",
+        "alt": "Lina se lève et montre sa montre aux deux collègues qui restent à la réunion.",
         "quantite": 1,
         "question": "Tu viens à la réunion ?",
         "reponse": "Oui, [mais] je pars à 10 h."
       },
       {
-        "image": "/lib/images/vocabulaire/temps-calendrier/soir.webp",
-        "alt": "soir",
+        "image": "/lib/images/grammaire/fle/a2-l24-1-usage-2.webp",
+        "alt": "Lina travaille à l’accueil. Dans son agenda, la case du matin est remplie et celle du soir est vide.",
         "quantite": 1,
         "question": "Tu travailles ce matin ?",
         "reponse": "Oui. [En revanche], je suis libre ce soir."

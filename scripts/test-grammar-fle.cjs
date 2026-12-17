@@ -40,22 +40,35 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
 test('Les scènes FLE ont chacune un fichier individuel, une source distincte et une description', () => {
   const directory = '/lib/images/grammaire/fle/'
   const originals = require(root + '/docs/grammaire/illustrations-fle.json').originaux
+  const gallery = new Map(require(root + '/src/gallery/catalog.generated.json')
+    .filter(entry => entry.src.startsWith(directory))
+    .map(entry => [entry.src, entry]))
   const files = new Set()
   const hashes = new Set()
+  const counts = { A1: 0, A2: 0 }
   for (const sheet of fleSheets) {
     const visuals = [sheet, ...sheet.exemples]
-    if (sheet.level !== 'A1' && !visuals.some(v => v.image.startsWith(directory + sheet.id + '-'))) continue
+    counts[sheet.level] += visuals.length
+    if (sheet.level === 'A2') {
+      assert.equal(visuals.length, 3, sheet.id)
+      for (const example of sheet.exemples) assert.equal(example.quantite, 1, example.image)
+    }
     for (const [i, { image, alt }] of visuals.entries()) {
       const name = sheet.id + (i ? '-usage-' + i : '-decouverte')
       assert.equal(image, directory + name + '.webp')
       assert.ok(alt.trim().split(/\s+/).length >= 3, image)
       const bytes = fs.readFileSync(root + '/public' + image)
       assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', image)
+      assert.equal(bytes.toString('ascii', 12, 16), 'VP8X', image)
+      assert.ok(bytes[20] & 0x10, 'Fond transparent attendu pour ' + image)
+      assert.equal(gallery.get(image)?.label, alt, image)
+      assert.equal(gallery.get(image)?.bytes, bytes.length, image)
       assert.match(originals[name] ?? '', /^[a-f0-9]{64}$/, name)
       hashes.add(createHash('sha256').update(bytes).digest('hex'))
       files.add(name)
     }
   }
+  assert.deepEqual(counts, { A1: 79, A2: 72 })
   assert.deepEqual(new Set(Object.keys(originals)), files)
   assert.equal(new Set(Object.values(originals)).size, files.size, 'Un PNG original par scène')
   assert.equal(hashes.size, files.size, 'Un WebP différent par scène')
