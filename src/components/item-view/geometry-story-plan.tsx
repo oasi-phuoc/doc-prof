@@ -6,6 +6,7 @@ import {
 } from '@/math/geometry-story-problems'
 import { geometryProblemSituations } from '@/math/geometry-problem-situations'
 import type { PreviewMode } from '@/math/types'
+import { drawStoryObject } from './geometry-story-object'
 import './geometry-story-plan.css'
 
 type Point = readonly [number, number]
@@ -67,78 +68,6 @@ function shapeBounds(shape: StoryShape) {
   ]
 }
 
-function shapeCenter(shape: StoryShape): readonly [number, number] {
-  if ('center' in shape) {
-    const offset = 4 * shape.radius / (3 * Math.PI)
-    if (shape.half === 'right') return [shape.center[0] + offset, shape.center[1]]
-    return shape.half ? [shape.center[0], shape.center[1] - offset] : shape.center
-  }
-  let twiceArea = 0, x = 0, y = 0
-  shape.points.forEach(([ax, ay], i) => {
-    const [bx, by] = shape.points[(i + 1) % shape.points.length]!
-    const cross = ax * by - bx * ay
-    twiceArea += cross
-    x += (ax + bx) * cross
-    y += (ay + by) * cross
-  })
-  return twiceArea ? [x / (3 * twiceArea), y / (3 * twiceArea)] : shape.points[0]!
-}
-
-// A bed of plants can be cropped like an aerial photograph. On an object with
-// a central emblem, extend only the plain margin instead of stretching the emblem.
-const panoramic = new Set([
-  'potager', 'massif', 'poulailler', 'cadeau', 'carrot-bed', 'sentier', 'salades', 'strawberries',
-  'lavande', 'chocolat', 'jardin-partage', 'pizza', 'pain-plat', 'serre', 'velos', 'tortues', 'petanque',
-  'terrasse-cafe', 'terrasse-buvette', 'papier-boulangerie', 'papier-biscuits', 'pique-nique', 'banquette',
-])
-const preserveCenter = new Set([
-  'sports-court', 'set-table', 'autocollant', 'tree-bed', 'bench-area', 'camping-emplacement',
-  'lake-boats', 'button-motif', 'museum-card', 'piece-jeu', 'yoga', 'kiosque', 'fanion', 'paillasson', 'parasol',
-])
-
-function drawFace(ctx: CanvasRenderingContext2D, image: HTMLImageElement, [[x0, y0], [x1, y1]]: Bounds,
-  center: Point, name: string, inset: number) {
-  const w = x1 - x0, h = y1 - y0
-  const iw = image.naturalWidth, ih = image.naturalHeight
-  const fraction = 1 - inset * 2
-  if (name === 'stationnement' && (h > 1.4 * w || center[0] < x0 + .4 * w)) {
-    // Extend only the empty asphalt and the bay markings, not the car.
-    const bay = Math.min(w, center[0] - x0, x1 - center[0], center[1] - y0, y1 - center[1])
-    const car = h > 1.4 * w ? 1.15 * w : 1.4 * bay
-    const x = center[0] - car / 2, y = center[1] - car / 2
-    ctx.drawImage(image, .04 * iw, .05 * ih, .17 * iw, .9 * ih, x0, y0, w, h)
-    ctx.fillStyle = '#edede9'
-    for (const fraction of [.226, .741]) ctx.fillRect(x + fraction * car, y0, .032 * car, h)
-    ctx.drawImage(image, .2 * iw, .035 * ih, .6 * iw, .93 * ih, x + .2 * car, y, .6 * car, car)
-    return
-  }
-  if (panoramic.has(name)) {
-    const sw = iw * fraction * Math.min(1, w * 1.15 / h)
-    const sh = ih * fraction * Math.min(1, h * 1.15 / w)
-    const focus = name === 'poulailler' ? .37 : .5
-    ctx.drawImage(image, (iw - sw) / 2, (ih - sh) * focus, sw, sh, x0, y0, w, h)
-    return
-  }
-  if (!preserveCenter.has(name)) {
-    ctx.drawImage(image, iw * inset, ih * inset, iw * fraction, ih * fraction, x0, y0, w, h)
-    return
-  }
-  const side = Math.min(w, h)
-  const bands = (length: number, middle: number, pixels: number) => {
-    const half = Math.min(.37 * length, middle * .78, (length - middle) * .78, .44 * side)
-    const dest = [0, middle - half, middle + half, length]
-    const src = [inset, .13, .87, 1 - inset].map(k => k * pixels)
-    return [0, 1, 2].map(i => ({
-      start: src[i]!, size: src[i + 1]! - src[i]!, at: dest[i]!, length: dest[i + 1]! - dest[i]!,
-    }))
-  }
-  const columns = bands(w, center[0] - x0, iw)
-  const rows = bands(h, center[1] - y0, ih)
-  for (const a of columns) for (const b of rows) {
-    ctx.drawImage(image, a.start, b.start, a.size, b.size, x0 + a.at, y0 + b.at, a.length + .25, b.length + .25)
-  }
-}
-
 function drawTrack(ctx: CanvasRenderingContext2D, left: number, top: number, width: number, height: number) {
   const lane = height * .048
   ctx.save()
@@ -160,15 +89,15 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
   mode: PreviewMode, { face, images, kind }: Artwork) {
   if (typeof document === 'undefined' || !shapes.length) return
   const points = shapes.flatMap(shapeBounds)
-  points.push(...(labels ?? []).map(({ at }) => at))
   const left = Math.min(...points.map(([x]) => x)), right = Math.max(...points.map(([x]) => x))
   const top = Math.min(...points.map(([, y]) => y)), bottom = Math.max(...points.map(([, y]) => y))
   const canvas = document.createElement('canvas')
-  const height = perimeter ? 282 : 155
-  const paddingX = perimeter ? (kind ? 142 : 100) : 96
-  const paddingY = perimeter ? 64 : 52
-  const width = perimeter ? 320 + paddingX : Math.min(320, Math.max(145,
-    Math.ceil((height - paddingY) * (right - left) / (bottom - top)) + paddingX))
+  const aspect = (right - left) / (bottom - top)
+  const wide = aspect >= 2.5
+  const paddingX = kind ? 140 : 110
+  const paddingY = 74
+  const width = wide ? 640 : 456
+  const height = wide ? Math.max(160, Math.ceil((width - paddingX) / aspect) + paddingY) : 300
   canvas.width = 3 * width
   canvas.height = 3 * height
   const ctx = canvas.getContext('2d')
@@ -203,6 +132,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
   const [[x0, y0], [x1, y1]] = bounds
   const horizontal = x1 - x0, vertical = y1 - y0
   const object = new Path2D()
+  const hole = shapes.find(shape => shape.hole)
   // Treat A and B as a single object. The joint is a guide, never a new physical rim.
   if (kind === 'half' && 'center' in shapes[1]!) {
     const cap = shapes[1]!
@@ -230,10 +160,12 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
       const shape = shapes[index]!
       if (index === 2 && 'points' in shape) {
         // Align the apex of the real gable with the measured apex, keeping its base fixed.
-        const shift = project(shape.points[2]!)[0] - (x + w * .443)
+        const shift = project(shape.points[2]!)[0] - (x + w / 2)
         ctx.translate(x + shift, y)
         ctx.transform(1, 0, -shift / h, 1, 0, 0)
-        ctx.drawImage(images[index]!, 0, 0, w, h)
+        ctx.drawImage(images[index]!, 49, 76, 1674, 768, 0, 0, w, h)
+      } else if (index === 1) {
+        ctx.drawImage(images[index]!, 28, 71, 1480, 886, x, y, w, h)
       } else {
         ctx.drawImage(images[index]!, x, y, w, h)
       }
@@ -244,57 +176,21 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
       if (!('center' in shape)) return
       const [x, y] = project(shape.center)
       const r = shape.radius * scale
-      ctx.drawImage(images[index]!, x - r, y - r, r * 2, r * 2)
+      if (shape.half) ctx.drawImage(images[index]!, 14, 10, 1746, 861, x - r, y - r, 2 * r, r)
+      else ctx.drawImage(images[index]!, 5, 8, 1244, 1236, x - r, y - r, 2 * r, 2 * r)
     })
   } else {
-    // Keep the printed building clear of the central opening in the museum ticket.
-    const center: Point = kind === 'hole' && face.objectArt === 'museum-card'
-      ? [x0 + .77 * horizontal, (y0 + y1) / 2]
-      : kind ? [(x0 + x1) / 2, (y0 + y1) / 2] : project(shapeCenter(first))
-    const rectangular = 'points' in first && first.points.length === 4 &&
-      first.points.every(([x, y]) => (x === left || x === right) && (y === top || y === bottom))
     const size = Math.min(horizontal, vertical)
-    const inset = face.objectArt === 'plateau' || face.objectArt === 'ponton' ? 0 : rectangular ? .012 : .045
-    ctx.save()
-    if (face.objectArt === 'stationnement' && horizontal > 1.5 * vertical) {
-      ctx.translate(x1, y0)
-      ctx.rotate(Math.PI / 2)
-      drawFace(ctx, images[0]!, [[0, 0], [vertical, horizontal]], [vertical / 2, horizontal / 2], face.objectArt, inset)
-    } else {
-      // Turn edge details towards the intact side of a cut-out, before clipping.
-      if ((face.objectArt === 'pool' || face.objectArt === 'ponton' || face.objectArt === 'compost')
-        && (kind === 'triangle' || kind === 'half' || ('points' in first && first.points.length === 3))) {
-        ctx.translate(x0 + x1, 0)
-        ctx.scale(-1, 1)
-      }
-      if (face.objectArt === 'bureau' && kind === 'notch') {
-        ctx.translate(0, y0 + y1)
-        ctx.scale(1, -1)
-      }
-      drawFace(ctx, images[0]!, bounds, center, face.objectArt, inset)
-    }
-    ctx.restore()
-    // The detachable stub belongs to the ticket and follows its left edge.
-    if (face.objectArt === 'museum-card') {
-      ctx.save()
-      ctx.fillStyle = '#307a90'
-      ctx.fillRect(x0, y0, .105 * horizontal, vertical)
-      ctx.setLineDash([2, 2])
-      ctx.lineWidth = Math.min(1.8, size * .02)
-      ctx.strokeStyle = '#755d40'
-      ctx.beginPath()
-      ctx.moveTo(x0 + horizontal * .14, y0)
-      ctx.lineTo(x0 + horizontal * .14, y1)
-      ctx.stroke()
-      ctx.restore()
-    }
+    const opening = hole && 'radius' in hole ? 2 * hole.radius * scale / horizontal : 0
+    drawStoryObject(ctx, images[0]!, face, first, bounds, project, Boolean(kind), opening)
     if (kind === 'track') drawTrack(ctx, x0, y0, horizontal, vertical)
-    else drawRim(ctx, object, face.edge, size)
+    // A cut through the material creates a fresh edge. Simple figures
+    // already have their own frame, binding or coping in the drawing.
+    else if (kind) drawRim(ctx, object, face.edge, size)
   }
   ctx.restore()
 
   // Draw the mathematical outline and dimensions last, irrespective of the illustration.
-  const hole = shapes.find(shape => shape.hole)
   const maxStroke = hole && 'radius' in hole ? hole.radius * scale * .42 : Infinity
   ctx.lineJoin = 'round'
   ctx.strokeStyle = '#fff'
@@ -340,7 +236,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     }
   }
   ctx.setLineDash([])
-  ctx.font = `650 ${perimeter ? 18 : 13}px system-ui, sans-serif`
+  ctx.font = '650 18px system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   type Box = { x: number; y: number; halfWidth: number; halfHeight: number }
@@ -386,7 +282,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     const anchor = project(at)
     const [x, y] = project(preferred)
     const halfWidth = ctx.measureText(text).width / 2 + 6
-    const halfHeight = perimeter ? 12 : 9
+    const halfHeight = 12
     let target: Point = [x, y]
     if (kind && text === 'A') {
       target = kind === 'attached' ? [Math.min(x, anchor[0] - halfWidth - 7), y] : [x, Math.max(y, anchor[1] + halfHeight + 6)]
@@ -395,16 +291,16 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     }
     return { ...placeBox(anchor, halfWidth, halfHeight, [target]), text }
   }) ?? []
-  ctx.font = perimeter ? '750 20px system-ui, sans-serif' : '700 15px system-ui, sans-serif'
+  ctx.font = '700 19px system-ui, sans-serif'
   const tags = annotations.map(({ from, to, text, corrected, guide, offset, at }) => {
     const [x1, y1] = project(from), [x2, y2] = project(to)
     const dx = x2 - x1, dy = y2 - y1, length = Math.hypot(dx, dy) || 1
     const anchorX = x1 + at * dx, anchorY = y1 + at * dy
     const nx = dy / length, ny = -dx / length
     const inward = guide ? ny > 0 : (anchorX - width / 2) * nx + (anchorY - height / 2) * ny < 0
-    const direction = perimeter && inward ? -1 : 1
+    const direction = inward ? -1 : 1
     const halfWidth = Math.max(ctx.measureText(text).width, ctx.measureText(corrected ?? '').width) / 2 + 6
-    const halfHeight = perimeter ? 13 : 10
+    const halfHeight = 13
     const base = offset ?? direction * (Math.abs(nx) * halfWidth + Math.abs(ny) * halfHeight + 8)
     const alongStep = Math.min(18, length / 4)
     const farther = Math.sign(base || direction) * (Math.abs(base) + 15)
@@ -418,6 +314,11 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     }
     if (kind === 'hole' && guide) {
       candidates.unshift([anchorX, bounds[1][1] + halfHeight + 7])
+    }
+    if (!kind && guide && dx === 0) {
+      // Leave the entire object visible, especially the stairs or furniture
+      // in a trapezoid. The witness line links the height to its dimension.
+      candidates.unshift([x0 - halfWidth - 7, anchorY])
     }
     if (kind === 'notch' && dx === 0 && from[0] > 0) {
       const above = Math.min(y1, y2) - halfHeight - 9
@@ -438,7 +339,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     ctx.strokeStyle = '#465563'
     ctx.stroke()
   }
-  ctx.font = `650 ${perimeter ? 18 : 13}px system-ui, sans-serif`
+  ctx.font = '650 18px system-ui, sans-serif'
   for (const { x, y, halfWidth, halfHeight, text } of partLabels) {
     ctx.beginPath()
     ctx.roundRect(x - halfWidth, y - halfHeight, 2 * halfWidth, 2 * halfHeight, halfHeight)
@@ -450,7 +351,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     ctx.fillStyle = '#fff'
     ctx.fillText(text, x, y)
   }
-  ctx.font = perimeter ? '750 20px system-ui, sans-serif' : '700 15px system-ui, sans-serif'
+  ctx.font = '700 19px system-ui, sans-serif'
   for (const { x, y, halfWidth, halfHeight, text, answer } of tags) {
     ctx.beginPath()
     ctx.roundRect(x - halfWidth, y - halfHeight, 2 * halfWidth, 2 * halfHeight, 4)
@@ -462,7 +363,7 @@ function paintPlan({ shapes, guides, labels, dimensions, measurements, seams }: 
     ctx.fillStyle = answer ? '#6335a5' : '#162c37'
     ctx.fillText(text, x, y)
   }
-  return { src: canvas.toDataURL('image/png'), measurements: tags.map(({ text }) => text) }
+  return { src: canvas.toDataURL('image/png'), wide, measurements: tags.map(({ text }) => text) }
 }
 
 const imageCache = new Map<string, Promise<HTMLImageElement>>()
@@ -486,7 +387,9 @@ async function loadArtwork({ index, variant }: Pick<GeometryStoryProblem['source
   let urls: string[]
   if (kind === 'house') urls = ['roof', 'cabin-garage', 'cabin-gable'].map(faceUrl)
   else if (kind === 'pizzas') urls = ['basilic', 'olives'].map(pizzaUrl)
-  else if (face.objectArt === 'pizza' && (variant === 'disque' || variant === 'demi-disque')) urls = [pizzaUrl('basilic')]
+  else if (face.objectArt === 'pizza' && (variant === 'disque' || variant === 'demi-disque')) {
+    urls = [pizzaUrl(variant === 'disque' ? 'basilic' : 'olives')]
+  }
   else urls = [faceUrl(face.objectArt)]
   const images = await Promise.all(urls.map(loadPlanImage))
   return { face, kind, images }
@@ -520,7 +423,8 @@ export function GeometryStoryPlan({ story, mode }: { story: GeometryStoryProblem
   const illustration = area ? areaStoryIllustration(index) : perimeterStoryIllustration(index) ?? story.illustration
   const status = view ? 'ready' : loaded?.sources === sources ? 'failed' : 'pending'
   return <figure className="geometry-story-plan" data-perimeter-scene={!area || undefined} ref={figure}
-    data-diagram-source={status}>
+    data-diagram-source={status} data-wide-object={view?.wide || undefined}
+    data-story-object={artwork?.face.objectArt} data-story-shape={variant}>
     <WorksheetImage className="geometry-story-scene worksheet-diagram-png" src={illustration} alt="" editable={false} applyOverrides={false} />
     {status === 'failed' && <figcaption>Figure cotée indisponible.</figcaption>}
     {view && <img className="geometry-story-diagram worksheet-diagram-png" src={view.src}
