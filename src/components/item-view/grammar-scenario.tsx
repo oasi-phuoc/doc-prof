@@ -19,7 +19,9 @@ export function GrammarScenarioView({question:q,mode}:{question:GrammarQuestion;
       {corrected?<p className="grammar-explanation">{child.explanation}</p>:null}
     </div>
   }
-  return <div className={`grammar-question grammar-scenario-${u.contract==='open'?'open':'support'}`} data-scenario-id={u.id}>
+  const illustratedSequence = u.contract === 'open' && u.imageSupports?.length === 4
+  return <div data-oral-corrected={illustratedSequence && corrected || undefined}
+    className={`grammar-question grammar-scenario-${u.contract==='open'?'open':'support'}${illustratedSequence ? ' grammar-production-sequence' : ''}`} data-scenario-id={u.id}>
     <h3>{u.prompt}{q.scenarioPart?.kind==='support'&&q.scenarioPart.continued?' (suite)':''}</h3>
     <p className="grammar-profile-facts"><GrammarTextHints text={u.situation}/></p>
     <GrammarImageSupports supports={u.imageSupports} zoom={u.imageSupports?.length === 4 || u.source.partition === 'po-illustree-a2'}/>
@@ -35,7 +37,7 @@ export function GrammarScenarioView({question:q,mode}:{question:GrammarQuestion;
       </>:null}
       {corrected?<>
         <p className="grammar-model-label">Exemple de dialogue — d’autres formulations sont possibles.</p>
-        <p className="filled-answer grammar-production-model">{u.answers.join('\n\n')}</p>
+        <p className="filled-answer grammar-production-model">{u.answers.join(illustratedSequence ? '\n' : '\n\n')}</p>
         <p className="grammar-explanation">{u.explanation}</p>
         <p><b>Repères pour l’enseignant</b></p>
         <ul className="grammar-rubric">{u.rubric.map(r=><li key={r.id}>□ {r.label}</li>)}</ul>

@@ -7621,7 +7621,7 @@ textarea.pill-input,
 .theory-image-table figcaption { margin-top: 1.5mm; line-height: 1.25; }
 .theory-image-table figcaption > strong, .theory-image-table figcaption > span { display: block; }
 .theory-image-table figcaption > strong { margin-bottom: 0.6mm; }
-.grammar-production .grammar-support-image img { max-height: 35mm; }
+:is(.grammar-production, .grammar-production-sequence) .grammar-support-image img { max-height: 35mm; }
 .grammar-production-profile { display: grid; grid-template-columns: 36mm minmax(0, 1fr); gap: 6mm; align-items: start; margin: 2mm 0; }
 .grammar-production-profile .grammar-support-images { margin: 0; }
 .grammar-production-illustrated-oral .grammar-production-profile { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 4mm; }
@@ -7641,17 +7641,17 @@ textarea.pill-input,
 .a5-half .grammar-production-illustrated-oral[data-oral-corrected] h3 { margin-bottom: 1mm; }
 .a5-half .grammar-production-illustrated-oral .grammar-rubric li { margin-block: .5mm; }
 .a5-half .grammar-production-illustrated-oral[data-oral-corrected] .grammar-support-image img { max-height: 29mm; }
-.a5-half .grammar-production-sequence[data-oral-corrected] {
+.a5-half .grammar-production-sequence:is([data-oral-corrected], .grammar-scenario-open) {
   --grammar-sequence-columns: 4;
   font-size: 9.5pt;
   line-height: 1.32;
 }
-.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-support-images { gap: 1.5mm; }
-.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-support-image { margin: 0; }
-.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-support-image img { max-height: 25mm; }
-.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-production-model { line-height: 1.24; }
-.a5-half .grammar-production-sequence[data-oral-corrected] p,
-.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-rubric li { margin-block: .6mm; }
+.a5-half .grammar-production-sequence:is([data-oral-corrected], .grammar-scenario-open) .grammar-support-images { gap: 1.5mm; }
+.a5-half .grammar-production-sequence:is([data-oral-corrected], .grammar-scenario-open) .grammar-support-image { margin: 0; }
+.a5-half .grammar-production-sequence:is([data-oral-corrected], .grammar-scenario-open) .grammar-support-image img { max-height: 25mm; }
+.a5-half .grammar-production-sequence:is([data-oral-corrected], .grammar-scenario-open) .grammar-production-model { line-height: 1.24; }
+.a5-half .grammar-production-sequence:is([data-oral-corrected], .grammar-scenario-open) p,
+.a5-half .grammar-production-sequence:is([data-oral-corrected], .grammar-scenario-open) .grammar-rubric li { margin-block: .6mm; }
 .grammar-production-portrait .grammar-support-image { margin: 0; }
 /* Two reference images leave room for the facts, task and full writing area. */
 .grammar-production-paired-images .grammar-support-image img { max-height: 28mm; }
