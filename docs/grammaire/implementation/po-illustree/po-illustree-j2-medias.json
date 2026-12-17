@@ -168,6 +168,48 @@
           "sha256": "63abc55a7fa81c3086a9a71d5e8b0f3de75404cdddabbdbeccb32137e9a062f1"
         }
       ]
+    },
+    {
+      "id": "gram-po-j2-05",
+      "niveau": "A1",
+      "titre": "On vient de fermer la porte",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-05-01.webp",
+          "alt": "Elle sort de la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "02f266afc0bad4df8fa7711e3abc9819dad4d6efe7463e42e8bd2dba955f2b0f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-05-02.webp",
+          "alt": "Elle tire la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bed9d1cbf7f0a2f8d267b8fad6f63c49e0f268f231415f7114c0397e308446a6"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-05-03.webp",
+          "alt": "Elle vérifie la poignée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "080a4547f56fa19dda351271415301e41d94d0012fb51c31c70d93369a8c656e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-05-04.webp",
+          "alt": "Elle rejoint son ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d67f0345e9929373bd17ba2cdb72489bc659380d8d025b66f547be4c693c2c00"
+        }
+      ]
     }
   ]
 }

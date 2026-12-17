@@ -21738,6 +21738,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-j2-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "On vient de fermer la porte\nUne personne quitte une salle de cours.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qu’elle vient de faire lorsqu’elle rejoint son ami.",
+      "answers": [
+        "Elle sort, tire la porte, vérifie la poignée et rejoint son ami.",
+        "— Elle vient de fermer la porte."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie venir de suivi de l’infinitif pour décrire l’action qui vient de se terminer."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j2-curriculum-p",
+        "position": 42,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j2-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/02f266afc0bad4df8fa7711e3abc9819dad4d6efe7463e42e8bd2dba955f2b0f.webp",
+          "sha256": "02f266afc0bad4df8fa7711e3abc9819dad4d6efe7463e42e8bd2dba955f2b0f",
+          "alt": "Elle sort de la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/bed9d1cbf7f0a2f8d267b8fad6f63c49e0f268f231415f7114c0397e308446a6.webp",
+          "sha256": "bed9d1cbf7f0a2f8d267b8fad6f63c49e0f268f231415f7114c0397e308446a6",
+          "alt": "Elle tire la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/080a4547f56fa19dda351271415301e41d94d0012fb51c31c70d93369a8c656e.webp",
+          "sha256": "080a4547f56fa19dda351271415301e41d94d0012fb51c31c70d93369a8c656e",
+          "alt": "Elle vérifie la poignée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/d67f0345e9929373bd17ba2cdb72489bc659380d8d025b66f547be4c693c2c00.webp",
+          "sha256": "d67f0345e9929373bd17ba2cdb72489bc659380d8d025b66f547be4c693c2c00",
+          "alt": "Elle rejoint son ami.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
