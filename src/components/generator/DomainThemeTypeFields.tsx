@@ -94,7 +94,7 @@ import { TCF_B1_DOMAIN, tcfMenuLabel, tcfSlotShownInMenu } from '@/tcf/catalog'
 import { tcfTaggedSlotKind } from '@/tcf/tagged-picker'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { TcfNiveau } from '@/tcf/types'
-import { type Dispatch, type ReactNode, type SetStateAction } from 'react'
+import { lazy, Suspense, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import type {
   Difficulty,
   Domain,
@@ -161,6 +161,18 @@ export type DomainThemeTypeFieldsProps = {
   isQuadType: boolean
   quadPool: Figure[]
   children?: ReactNode
+}
+
+const FleCourseDialog = lazy(() => import('@/grammaire/theory/fle/FleCourse'))
+
+function FleCourseButton() {
+  const [open, setOpen] = useState(false)
+  return <>
+    <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>Cours FLE · A1 et A2</button>
+    {open && <Suspense fallback={<span>Ouverture du cours…</span>}>
+      <FleCourseDialog close={() => setOpen(false)} />
+    </Suspense>}
+  </>
 }
 
 export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
@@ -971,6 +983,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="plain">Numéros simples en gras</option>
                 </SelectBox>
               )}
+              {isGrammaireDomain && <FleCourseButton />}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
               {(isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) ||
                 isSocieteVocabType(activeBlock.exerciseType) || isSchoolKind(activeBlock.exerciseType, 'lexique') ? (

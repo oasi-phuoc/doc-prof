@@ -1,0 +1,140 @@
+import type { ReactNode } from 'react'
+import { choices, pages, type Course, type Page, type Sheet } from './course'
+import { FleTheorySheet } from './FleTheorySheet'
+import './fle-page.css'
+
+export type PageProps = {
+  lesson: Course
+  sheet: Sheet
+  page: Page
+  correction: boolean
+  variant: number
+  focus?: string
+}
+
+function Box({ title, children }: { title: string; children: ReactNode }) {
+  return <section><h3>{title}</h3>{children}</section>
+}
+
+function WritingLines({ count = 1 }: { count?: number }) {
+  return <div aria-hidden="true">{Array.from({ length: count }, (_, i) => <div className="fle-line" key={i} />)}</div>
+}
+
+function Question({ row, n, variant, correction }: Pick<PageProps, 'variant' | 'correction'> & { row: string[]; n: number }) {
+  const { prompt, options, answer } = choices(row, variant + n)
+  return (
+    <Box title={`${n}. ${prompt}`}>
+      <div className="fle-options">
+        {options.map(text => <p key={text}><span>{correction && text === answer ? '✓' : '□'}</span>{text}</p>)}
+      </div>
+    </Box>
+  )
+}
+
+function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps) {
+  const offset = variant + l.n
+  switch (page) {
+    case 'guide':
+      return <>
+        <Box title="Situation"><p>{l.situation}</p><p><b>{l.goal}</b></p></Box>
+        <Box title="Matériel"><p>{l.material}</p></Box>
+        <Box title="Déroulement">
+          <p><b>1.</b> Montrer la situation. Faire nommer les images.</p>
+          <p><b>2.</b> Observer la forme, choisir puis écrire.</p>
+          <p><b>3.</b> Jouer le dialogue. Inverser les rôles.</p>
+          <p><b>4.</b> {l.transfer}</p>
+        </Box>
+        <Box title="Message à lire à voix haute"><p>{l.audio}</p></Box>
+        <Box title="Aide"><p>{l.help}</p></Box>
+        <Box title="Réussite"><p>{l.criteria}</p><p>□ Seul　 □ Avec aide　 □ À reprendre</p></Box>
+      </>
+    case 'words':
+      return <>
+        <p>{l.goal}</p>
+        <Box title="Regarde les images. Lis les mots.">
+          <div className="fle-pictures">{l.words.map(([word, image]) => <figure key={word}>
+            <img src={image} alt={word} /><figcaption>{word}</figcaption>
+          </figure>)}</div>
+        </Box>
+        <Box title="Les mots de la situation"><p>{l.lexicon}</p></Box>
+        <Box title="Un exemple"><p>{l.example}</p></Box>
+        <Box title="Cache les mots. Nomme les images."><WritingLines count={3}/></Box>
+      </>
+    case 'scenes':
+    case 'images':
+      return <>
+        <p><b>Coche</b> l’image {page === 'images' ? 'qui correspond au mot.' : 'qui va avec la phrase.'}</p>
+        {l.words.map(([word], i) => {
+          const prompt = page === 'scenes' ? sheet.contextes[i] : word
+          const options = choices([word, ...l.words.map(([, path]) => path)], offset + (page === 'scenes' ? 1 : 0) + 2 * i).options
+          return <Box key={word} title={`${i + 1}. ${prompt}`}><div className="fle-pictures">
+            {options.map(path => {
+              const label = l.words.find(([, src]) => src === path)![0]
+              return <figure key={path}>
+                <img src={path} alt={label} />
+                <figcaption>{correction && label === word ? '✓' : '□'}</figcaption>
+              </figure>
+            })}
+          </div></Box>
+        })}
+      </>
+    case 'text':
+      return <>
+        <p><b>Coche</b> la bonne réponse.</p>
+        {sheet.qcm.map((row, i) => <Question key={i} n={i + 1} row={row} variant={offset} correction={correction} />)}
+      </>
+    case 'write':
+      return <>
+        <p><b>Écris</b> chaque phrase en entier.</p>
+        {sheet.qcm.map(([prompt, answer], i) => <Box key={i} title={`${i + 1}. ${prompt}`}>
+          {correction ? <p>Exemple possible · {prompt.replace('…', answer)}</p> : <WritingLines count={2} />}
+        </Box>)}
+        <Box title={`4. ${sheet.production[0]}`}>
+          {correction ? <p>Exemple possible · {sheet.production[1]}</p> : <WritingLines count={2}/>}
+        </Box>
+      </>
+    case 'dialogue':
+      return <>
+        <p><b>Choisis</b> la réponse adaptée.</p>
+        {l.sheets.map((item, i) => <Question key={item.id} row={item.phrases} n={i + 1} variant={offset} correction={correction} />)}
+        <Box title="À deux"><p>{l.roles}</p></Box>
+      </>
+    case 'task':
+      return <>
+        <p>{l.situation}</p>
+        {focus && ['PE', 'PO'].includes(focus) && <p>{l.audio}</p>}
+        {focus && focus !== 'CE' && <p className="fle-document">{l.document}</p>}
+        {(!focus || focus === 'CO') && <Box title="1. Compréhension orale">
+          <p><b>Écoute.</b> {l.listening}</p>
+          {correction ? <p>{l.coAnswer}</p> : <WritingLines count={2} />}
+        </Box>}
+        {(!focus || focus === 'CE') && <Box title="2. Compréhension écrite">
+          <p className="fle-document">{l.document}</p><p>{l.reading}</p>
+          {correction ? <p>{l.ceAnswer}</p> : <WritingLines count={2} />}
+        </Box>}
+        {(!focus || focus === 'PO') && <Box title="3. Production orale">
+          <p>{l.roles}</p>
+          {correction && <p><b>Critère</b> · {l.criteria}</p>}
+        </Box>}
+        {(!focus || focus === 'PE') && <Box title="4. Production écrite">
+          <p>{l.writing}</p>
+          {correction ? <p><b>Exemple possible</b> · {l.model}</p> : <WritingLines count={focus ? 10 : l.level === 'A1' ? 3 : 5}/>}
+        </Box>}
+      </>
+    default: return null
+  }
+}
+
+export function FlePage(props: PageProps) {
+  const { page, lesson, sheet, correction } = props
+  if (page === 'theory') return <FleTheorySheet sheet={sheet} />
+  const title = page === 'scenes' || page === 'text' || page === 'write' ? sheet.titre : lesson.title
+  return <article className={`fle-activity fle-${page}`} lang="fr">
+    <header>
+      <b>FLE {lesson.level} · {lesson.n}　/　{pages[page]}</b>
+      <b>{page === 'guide' ? 'Enseignant' : correction ? 'Corrigé' : ''}</b>
+    </header>
+    <h2>{title}</h2>
+    <Tasks {...props} />
+  </article>
+}
