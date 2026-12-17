@@ -20,6 +20,7 @@ if (pdfDirectory) await mkdir(pdfDirectory, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
 try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 960 } })
+  context.setDefaultTimeout(90000)
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
   for (const { domain, topic, prefix } of fixtures) {
     for (const sheetFormat of ['a4-portrait', 'a5-double-landscape']) {
@@ -96,10 +97,20 @@ try {
         return box.width < 30 || box.height < 30 || box.bottom > printable.bottom ||
           box.left < printable.left || box.right > printable.right
       })
-      return { count: codes.length, clipped: clipped.map((code) => code.dataset.audioUrl) }
+      const memo = [...sheet.querySelector('.sound-memo').querySelectorAll('.sound-memo-row')].filter(row => row.offsetHeight)
+      const cards = [...sheet.querySelector('.vocab-table').querySelectorAll('.vocab-card')]
+      const clearances = memo.map(row => getComputedStyle(row).padding)
+      const wordsFit = cards.every(card => {
+        const word = card.querySelector('.vocab-card-word').getBoundingClientRect()
+        return word.bottom < card.getBoundingClientRect().bottom && card.querySelector('.vocab-card-image').clientHeight > 30
+      })
+      return { count: codes.length, clipped: clipped.map((code) => code.dataset.audioUrl), clearances, wordsFit, cards: cards.length }
     })
     assert.equal(result.count, expected, domain)
     assert.deepEqual(result.clipped, [], domain)
+    assert(result.clearances.length >= 4 && result.clearances.every(value => value === '15px'), domain)
+    assert.equal(result.cards, 12, domain)
+    assert(result.wordsFit, domain)
     if (pdfDirectory) await page.pdf({ preferCSSPageSize: true, path: join(pdfDirectory, `${domain}-serie-double-a5.pdf`) })
     await page.close()
     console.log(`${domain} · série double A5 · ${result.count} QR dans la zone imprimable`)
