@@ -252,6 +252,90 @@
           "sha256": "6bffabb7dd00cdb3875f6df79ea521eaf0106cccda158413ad9605c08fd20dbb"
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-08",
+      "niveau": "A1",
+      "titre": "Acheter une barquette de fraises",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-08-01.webp",
+          "alt": "Le vendeur dispose les barquettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "205f767d4c94d6d1fc4bff5753477f449d45e816aacd2a5c46723fd962ce53f2"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-08-02.webp",
+          "alt": "La cliente désigne une barquette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3857e33fdf8c1cb791908c71e43d60da4fc5a7046b924b1ede6b5b063b565497"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-08-03.webp",
+          "alt": "Elle demande le prix.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "371f8dc9e715a53782e6a96f2a7f0a3cbad0d57ed3fa98f56523e97724b06f0d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-08-04.webp",
+          "alt": "Elle emporte une barquette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0cc9ef7a1d73de381ac5eddc94f7d53ba67df1114d03db677b35839cb95d09e3"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-09",
+      "niveau": "A1",
+      "titre": "Une cuillère pour le mélange",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-09-01.webp",
+          "alt": "Elle ouvre le pot de sucre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "38c70c7628f3e2ae1b8ba08c52c4c51de552aa2201520712f0024b004c536053"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-09-02.webp",
+          "alt": "Il montre une cuillère.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1f34a85d22c8a013bae2c4538452a62ebd667dfee7141c20d062db9779c55ea7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-09-03.webp",
+          "alt": "Elle ajoute une cuillère de sucre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "84310743c994f87a197db7b7af1b1e92be0d4e1cb9eb1690f91da814fee5bfe2"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-09-04.webp",
+          "alt": "Elle mélange le contenu du bol.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6dfa68fc463146840c504457ba22b0865eb025d96c83516da712e3d428381c3c"
+        }
+      ]
     }
   ]
 }

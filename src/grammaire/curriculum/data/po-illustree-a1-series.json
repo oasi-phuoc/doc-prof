@@ -19614,6 +19614,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Acheter une barquette de fraises\nUne cliente achète des fraises au marché.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez le prix d’une barquette de fraises.",
+      "answers": [
+        "Le vendeur place les barquettes. La cliente en montre une, demande son prix et l’emporte.",
+        "— Combien coûte une barquette de fraises ?"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 24,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/205f767d4c94d6d1fc4bff5753477f449d45e816aacd2a5c46723fd962ce53f2.webp",
+          "sha256": "205f767d4c94d6d1fc4bff5753477f449d45e816aacd2a5c46723fd962ce53f2",
+          "alt": "Le vendeur dispose les barquettes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3857e33fdf8c1cb791908c71e43d60da4fc5a7046b924b1ede6b5b063b565497.webp",
+          "sha256": "3857e33fdf8c1cb791908c71e43d60da4fc5a7046b924b1ede6b5b063b565497",
+          "alt": "La cliente désigne une barquette.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/371f8dc9e715a53782e6a96f2a7f0a3cbad0d57ed3fa98f56523e97724b06f0d.webp",
+          "sha256": "371f8dc9e715a53782e6a96f2a7f0a3cbad0d57ed3fa98f56523e97724b06f0d",
+          "alt": "Elle demande le prix.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/0cc9ef7a1d73de381ac5eddc94f7d53ba67df1114d03db677b35839cb95d09e3.webp",
+          "sha256": "0cc9ef7a1d73de381ac5eddc94f7d53ba67df1114d03db677b35839cb95d09e3",
+          "alt": "Elle emporte une barquette.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une cuillère pour le mélange\nDeux personnes préparent un mélange.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez combien de cuillères de sucre il faut et précisez la quantité.",
+      "answers": [
+        "Elle ouvre le pot. Son binôme montre la cuillère. Elle ajoute une cuillère de sucre et mélange.",
+        "— Combien de cuillères de sucre ?\n— Une cuillère suffit."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 25,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/38c70c7628f3e2ae1b8ba08c52c4c51de552aa2201520712f0024b004c536053.webp",
+          "sha256": "38c70c7628f3e2ae1b8ba08c52c4c51de552aa2201520712f0024b004c536053",
+          "alt": "Elle ouvre le pot de sucre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/1f34a85d22c8a013bae2c4538452a62ebd667dfee7141c20d062db9779c55ea7.webp",
+          "sha256": "1f34a85d22c8a013bae2c4538452a62ebd667dfee7141c20d062db9779c55ea7",
+          "alt": "Il montre une cuillère.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/84310743c994f87a197db7b7af1b1e92be0d4e1cb9eb1690f91da814fee5bfe2.webp",
+          "sha256": "84310743c994f87a197db7b7af1b1e92be0d4e1cb9eb1690f91da814fee5bfe2",
+          "alt": "Elle ajoute une cuillère de sucre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/6dfa68fc463146840c504457ba22b0865eb025d96c83516da712e3d428381c3c.webp",
+          "sha256": "6dfa68fc463146840c504457ba22b0865eb025d96c83516da712e3d428381c3c",
+          "alt": "Elle mélange le contenu du bol.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
