@@ -6377,7 +6377,7 @@
           },
           {
             "id": "gp-h8-a2-doc-001-q3",
-            "prompt": "Où est-ce qu’et à partir de quelle heure Inès peut récupérer son sac ?",
+            "prompt": "Inès peut récupérer son sac auprès de qui et dès quelle heure ?",
             "response": "short",
             "answers": [
               "Auprès de la secrétaire, dès huit heures."
@@ -6545,7 +6545,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-004-q1",
-            "prompt": "Est-ce que La panne a entraîné l’annulation de la journée ?",
+            "prompt": "Est-ce que la panne a entraîné l’annulation de la journée ?",
             "response": "choice",
             "answers": [
               "Non, les discours et les activités ont continué."
@@ -6720,7 +6720,7 @@
           },
           {
             "id": "gp-h8-a2-doc-006-q3",
-            "prompt": "Est-ce que Les deux voyageurs ont manqué le début de la visite ?",
+            "prompt": "Est-ce que les deux voyageurs ont manqué le début de la visite ?",
             "response": "short",
             "answers": [
               "Non, ils sont arrivés juste avant son début."
@@ -6856,7 +6856,7 @@
           },
           {
             "id": "gp-h8-a2-doc-008-q3",
-            "prompt": "Est-ce que Le changement de parcours a retardé la fin de la visite ?",
+            "prompt": "Est-ce que le changement de parcours a retardé la fin de la visite ?",
             "response": "short",
             "answers": [
               "Non, la visite s’est terminée à midi comme prévu."
@@ -7468,7 +7468,7 @@
           },
           {
             "id": "gp-h8-a2-doc-017-q3",
-            "prompt": "Est-ce que Le groupe a atteint son objectif de vingt minutes de course ?",
+            "prompt": "Est-ce que le groupe a atteint son objectif de vingt minutes de course ?",
             "response": "short",
             "answers": [
               "Non, il a terminé en marchant."

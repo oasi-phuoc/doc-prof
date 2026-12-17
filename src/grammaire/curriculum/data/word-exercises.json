@@ -4595,7 +4595,7 @@
           },
           {
             "id": "word-regles-de-classe-91-q3",
-            "prompt": "Est-ce que Le professeur peut prendre le téléphone si l’élève l’utilise ?",
+            "prompt": "Est-ce que le professeur peut prendre le téléphone si l’élève l’utilise ?",
             "answers": [
               "Oui, il peut le prendre."
             ],

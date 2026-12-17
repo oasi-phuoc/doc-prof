@@ -2629,7 +2629,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-lettre-q3",
-            "prompt": "Est-ce que La lettre est terminée ?",
+            "prompt": "Est-ce que la lettre est terminée ?",
             "answers": [
               "Non, pas encore."
             ],
@@ -2846,7 +2846,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-salade-q2",
-            "prompt": "Est-ce que Le déjeuner est terminé ?",
+            "prompt": "Est-ce que le déjeuner est terminé ?",
             "answers": [
               "Non."
             ],

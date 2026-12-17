@@ -10014,7 +10014,7 @@
         "questions": [
           {
             "id": "dessin-lunettes-q1",
-            "prompt": "Est-ce que Les cheveux sont raides ou ondulés ?",
+            "prompt": "Est-ce que les cheveux sont raides ou ondulés ?",
             "answers": [
               "Ils sont ondulés."
             ],
@@ -10850,7 +10850,7 @@
           },
           {
             "id": "fiche-personnage-q3",
-            "prompt": "Est-ce que Le dessin donne la nationalité du personnage ?",
+            "prompt": "Est-ce que le dessin donne la nationalité du personnage ?",
             "answers": [
               "Non."
             ],
@@ -11144,7 +11144,7 @@
           },
           {
             "id": "point-rencontre-q3",
-            "prompt": "Est-ce que Le vêtement permet de connaître son travail ?",
+            "prompt": "Est-ce que le vêtement permet de connaître son travail ?",
             "answers": [
               "Non."
             ],
@@ -11340,7 +11340,7 @@
           },
           {
             "id": "tablier-blanc-q3",
-            "prompt": "Est-ce que Le texte donne un métier au personnage ?",
+            "prompt": "Est-ce que le texte donne un métier au personnage ?",
             "answers": [
               "Non."
             ],
@@ -11778,7 +11778,7 @@
         "questions": [
           {
             "id": "signe-particulier-q1",
-            "prompt": "Quel détail J et H est-ce qu’ils ont en commun ?",
+            "prompt": "Quel détail est-ce que J et H ont en commun ?",
             "answers": [
               "Une barbe courte."
             ],
