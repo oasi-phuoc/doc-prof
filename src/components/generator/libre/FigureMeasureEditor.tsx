@@ -75,6 +75,7 @@ export function FigureMeasureEditor({ type, variant, difficulty, items, instruct
                   for (const { key } of inputs) writeField(`${id}:${key}`, null)
                   update(index, chooseFigure(item, choice.figure, createRng(randomSeed()), difficulty))
                 }}>
+                  {item.figure === 'polygon' && <option value="polygon" disabled>Figure enregistrée</option>}
                   {figures.map(({ figure, label }) => <option key={figure} value={figure}>{label}</option>)}
                 </select>
               </label>

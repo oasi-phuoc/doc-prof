@@ -301,6 +301,9 @@ function normalizePageBlocks(page: PageConfig): ExerciseBlock[] {
     if (perimeterVariant) return { ...block, exerciseType: PERIMETER_FIGURES, numeracyVariant: perimeterVariant }
     const missingVariant = legacyMissingPerimeterVariants.get(block.exerciseType)
     if (missingVariant) return { ...block, exerciseType: PERIMETER_MISSING, numeracyVariant: missingVariant }
+    if (block.exerciseType === PERIMETER_MISSING && block.numeracyVariant === 'polygone') {
+      return { ...block, numeracyVariant: 'mixte' }
+    }
     if (block.exerciseType === PERIMETER_CIRCLE_RADIUS) return { ...block, exerciseType: PERIMETER_CIRCLE, numeracyVariant: 'rayon' }
     if (block.exerciseType === SIDE_VIEW && block.numeracyVariant === 'dessus') {
       return { ...block, exerciseType: TOP_VIEW, numeracyVariant: undefined }
