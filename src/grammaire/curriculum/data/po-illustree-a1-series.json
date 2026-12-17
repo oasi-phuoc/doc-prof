@@ -21373,5 +21373,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-j2-curriculum-p": [
+    {
+      "id": "gram-po-j2-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un train arrive au quai\nUne personne attend une amie sur le quai.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qui vient de se passer quand les portes s’ouvrent.",
+      "answers": [
+        "Elle attend. Le train entre en gare et ouvre ses portes. Une amie descend.",
+        "— Le train vient d’arriver."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie venir de suivi de l’infinitif pour décrire l’action qui vient de se terminer."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j2-curriculum-p",
+        "position": 38,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j2-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/0eba4d022e33c7534fc3caf2e3bd65e536670e86b8af213114014995db521049.webp",
+          "sha256": "0eba4d022e33c7534fc3caf2e3bd65e536670e86b8af213114014995db521049",
+          "alt": "Elle attend sur le quai.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f31c6316814af1153a31294b12602ced137d7732b21ca486891bdd5641f9cf90.webp",
+          "sha256": "f31c6316814af1153a31294b12602ced137d7732b21ca486891bdd5641f9cf90",
+          "alt": "Le train entre en gare.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/1a0da942673a11962eaaeb2f730b54eea03972500b3d1bec2fc63a96766ad6e2.webp",
+          "sha256": "1a0da942673a11962eaaeb2f730b54eea03972500b3d1bec2fc63a96766ad6e2",
+          "alt": "Les portes s’ouvrent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/de7c556523e5e24dfd227fd132af76593771a3a33549bc77f8ec07d8fc42d454.webp",
+          "sha256": "de7c556523e5e24dfd227fd132af76593771a3a33549bc77f8ec07d8fc42d454",
+          "alt": "Son amie descend.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j2-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le sac vient d’être posé\nUne personne rejoint un ami après avoir posé son sac.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qu’elle vient de faire.",
+      "answers": [
+        "Elle traverse le hall et pose son sac. Elle ouvre son casier, puis rejoint son ami.",
+        "— Elle vient de poser son sac."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie venir de suivi de l’infinitif pour décrire l’action qui vient de se terminer."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j2-curriculum-p",
+        "position": 39,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j2-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4e358ef79623c0d6c48f8b4a99b82a5f71b647aefc5e8e365c7a38f7809ec592.webp",
+          "sha256": "4e358ef79623c0d6c48f8b4a99b82a5f71b647aefc5e8e365c7a38f7809ec592",
+          "alt": "Elle traverse le hall.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/cd54d8062cc5f8ab0c1f217e5f5bbd57da5c8ae66bd487b945b7467ac3d3d24a.webp",
+          "sha256": "cd54d8062cc5f8ab0c1f217e5f5bbd57da5c8ae66bd487b945b7467ac3d3d24a",
+          "alt": "Elle pose son sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/01f2db239269ac827be839d2b20fa8e44adfd8a7ef7cc561e2ab4bd222287bf6.webp",
+          "sha256": "01f2db239269ac827be839d2b20fa8e44adfd8a7ef7cc561e2ab4bd222287bf6",
+          "alt": "Elle ouvre le casier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j2-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/26d8ad966d6795f622bdb9a8f5ddeeb1e3c331f4234aa3abd8a5d5217dc83f81.webp",
+          "sha256": "26d8ad966d6795f622bdb9a8f5ddeeb1e3c331f4234aa3abd8a5d5217dc83f81",
+          "alt": "Elle rejoint son ami.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j2-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "lot": "Le passé récent",
+  "sujets": [
+    {
+      "id": "gram-po-j2-01",
+      "niveau": "A1",
+      "titre": "Un train arrive au quai",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-01-01.webp",
+          "alt": "Elle attend sur le quai.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0eba4d022e33c7534fc3caf2e3bd65e536670e86b8af213114014995db521049"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-01-02.webp",
+          "alt": "Le train entre en gare.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f31c6316814af1153a31294b12602ced137d7732b21ca486891bdd5641f9cf90"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-01-03.webp",
+          "alt": "Les portes s’ouvrent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1a0da942673a11962eaaeb2f730b54eea03972500b3d1bec2fc63a96766ad6e2"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-01-04.webp",
+          "alt": "Son amie descend.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "de7c556523e5e24dfd227fd132af76593771a3a33549bc77f8ec07d8fc42d454"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j2-02",
+      "niveau": "A1",
+      "titre": "Le sac vient d’être posé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-02-01.webp",
+          "alt": "Elle traverse le hall.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4e358ef79623c0d6c48f8b4a99b82a5f71b647aefc5e8e365c7a38f7809ec592"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-02-02.webp",
+          "alt": "Elle pose son sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cd54d8062cc5f8ab0c1f217e5f5bbd57da5c8ae66bd487b945b7467ac3d3d24a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-02-03.webp",
+          "alt": "Elle ouvre le casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "01f2db239269ac827be839d2b20fa8e44adfd8a7ef7cc561e2ab4bd222287bf6"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j2-02-04.webp",
+          "alt": "Elle rejoint son ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "26d8ad966d6795f622bdb9a8f5ddeeb1e3c331f4234aa3abd8a5d5217dc83f81"
+        }
+      ]
+    }
+  ]
+}
