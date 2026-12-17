@@ -19888,5 +19888,235 @@
         }
       ]
     }
+  ],
+  "gram-ex-g3-curriculum-s": [
+    {
+      "id": "gram-po-g3-01",
+      "kind": "scenario",
+      "writeLines": 0,
+      "prompt": "Un repas à préparer ensemble",
+      "task": "Observez les images et racontez la scène dans l’ordre. Nommez le riz et les tomates en employant les articles qui conviennent.",
+      "answers": [
+        "Ils ouvrent le placard, prennent du riz et posent des tomates sur la table. Ils regardent ce qu’il reste.",
+        "— Il y a du riz et des tomates. On peut les préparer ensemble."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 38,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a5b5273ea5e5acf43786e9333ca861453c53a2850a9b9ebdac95ffdfdabb60ba.webp",
+          "sha256": "a5b5273ea5e5acf43786e9333ca861453c53a2850a9b9ebdac95ffdfdabb60ba",
+          "alt": "Ils ouvrent le placard.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/1e5c65f0a50cf1367d334bb075262a629ffd323738662dbd3795dea407f16561.webp",
+          "sha256": "1e5c65f0a50cf1367d334bb075262a629ffd323738662dbd3795dea407f16561",
+          "alt": "Elle prend du riz.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/97e89c954075bbda1a1b490fd7b59cfbe58cbc2279463d6fdf86b468fd5150ad.webp",
+          "sha256": "97e89c954075bbda1a1b490fd7b59cfbe58cbc2279463d6fdf86b468fd5150ad",
+          "alt": "Il pose les tomates sur la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/2f79948159065e54783899e35f85c04d055c74dd23a7a76511a8ac56c68ce078.webp",
+          "sha256": "2f79948159065e54783899e35f85c04d055c74dd23a7a76511a8ac56c68ce078",
+          "alt": "Ils vérifient ce qui reste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous ouvrez le placard pour préparer le repas. Dites ce que vous y trouvez."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous apportez les tomates. Proposez un repas à partir de ce que vous avez."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Qu’est-ce qu’il y a dans le placard ?"
+        }
+      ],
+      "followUps": [
+        "Qu’est-ce qu’on peut cuisiner avec le riz et les tomates ?"
+      ],
+      "contract": "open",
+      "situation": "Deux adultes préparent le repas."
+    },
+    {
+      "id": "gram-po-g3-02",
+      "kind": "scenario",
+      "writeLines": 0,
+      "prompt": "Demander de l’eau à table",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez de l’eau à votre partenaire.",
+      "answers": [
+        "Ils s’assoient. Un convive montre son verre vide. Sa partenaire apporte une carafe et remplit le verre.",
+        "— Tu peux me donner de l’eau, s’il te plaît ?"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 39,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6823cdf064ebafa522fd5c972656e11cd4f266561aa7c4e84e92ac39f500ddd8.webp",
+          "sha256": "6823cdf064ebafa522fd5c972656e11cd4f266561aa7c4e84e92ac39f500ddd8",
+          "alt": "Ils s’installent à table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/51a6c1c54740e084ce672f95effbd2172d69c43980c3f75045d7c89bebd440f9.webp",
+          "sha256": "51a6c1c54740e084ce672f95effbd2172d69c43980c3f75045d7c89bebd440f9",
+          "alt": "L’homme montre son verre vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/049bfebf364894e3daf7befb66690dd08173e009078a4570deeaf54b2c7f4f70.webp",
+          "sha256": "049bfebf364894e3daf7befb66690dd08173e009078a4570deeaf54b2c7f4f70",
+          "alt": "Elle apporte une carafe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ca193a3383e6674ec2d6d8d7279cdb3b883b45d6e6a3b0b6bad097fc942a239f.webp",
+          "sha256": "ca193a3383e6674ec2d6d8d7279cdb3b883b45d6e6a3b0b6bad097fc942a239f",
+          "alt": "Elle verse de l’eau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous vous installez à table. Demandez de l’eau à votre partenaire."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous apportez la carafe et proposez de servir de l’eau."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Tu peux me donner de l’eau, s’il te plaît ?"
+        }
+      ],
+      "followUps": [
+        "Tu veux encore de l’eau ?"
+      ],
+      "contract": "open",
+      "situation": "Deux personnes s’installent à table."
+    }
   ]
 }
