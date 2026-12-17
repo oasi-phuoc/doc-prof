@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { classesOf, fullName, LEVELS, parseRoster, sortedCandidates, type Candidate, type Level, type Results } from './model'
+import { rosterNumbers } from './selection'
 import { SearchableSelect } from './SearchableSelect'
 import type { SpreadsheetFormat } from './spreadsheet'
 
@@ -20,7 +21,10 @@ export function Filters({ candidates, className, level, onClass, onLevel }: {
   </>
 }
 
-export function Roster({ data, busy, save }: { data: Results; busy: boolean; save: (next: Results) => Promise<boolean> }) {
+export function Roster({ data, busy, save, onProgress, onCovers }: {
+  data: Results; busy: boolean; save: (next: Results) => Promise<boolean>
+  onProgress: (id: string) => void; onCovers: (ids: string[]) => void
+}) {
   const [person, setPerson] = useState(blank)
   const [editing, setEditing] = useState('')
   const [csv, setCsv] = useState('')
@@ -29,6 +33,7 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
   const [fileBusy, setFileBusy] = useState(false)
   const [className, setClassName] = useState('')
   const [level, setLevel] = useState('')
+  const numbers = rosterNumbers(data.candidates)
   const shown = sortedCandidates(data.candidates.filter(c => (!className || c.className === className) && (!level || c.level === level)))
   const preview = parseRoster(csv)
   const ids = new Set(data.candidates.map(identity))
@@ -85,6 +90,7 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
 
   return <section className="results-panel" aria-labelledby="results-roster-title">
     <div className="results-heading"><h2 id="results-roster-title">Liste des candidats</h2><span>{data.candidates.length} candidats</span></div>
+    <p className="results-hint">Ajoutez les élèves ici ou importez une liste. Préparez ensuite les tests et leurs barèmes pour saisir les points et suivre les progrès.</p>
     <form className="results-form" onSubmit={event => void saveCandidate(event)}>
       <label>Prénom<input required maxLength={60} value={person.givenName} onChange={event => setPerson({ ...person, givenName: event.target.value })} /></label>
       <label>Nom<input required maxLength={60} value={person.familyName} onChange={event => setPerson({ ...person, familyName: event.target.value })} /></label>
@@ -120,7 +126,10 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
       }}>Importer la liste</button>
     </details>
     {feedback && <p role="status">{feedback}</p>}
-    <div className="results-filters"><Filters candidates={data.candidates} {...{ className, level, onClass: setClassName, onLevel: setLevel }} /></div>
+    <div className="results-filters"><Filters candidates={data.candidates} {...{ className, level, onClass: setClassName, onLevel: setLevel }} />
+      <button type="button" className="button small" disabled={!shown.length}
+        onClick={() => onCovers(shown.map(person => person.id))}>Préparer les pages de garde ({shown.length})</button>
+    </div>
     <div className="results-actions">
       <label>Format d’export<SearchableSelect label="Format d’export" value={format} onChange={value => setFormat(value === 'csv' ? 'csv' : 'xlsx')}>
         <option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option>
@@ -128,9 +137,10 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
       <button type="button" className="button small" disabled={fileBusy || !shown.length} onClick={() => void exportRoster()}>Exporter les candidats affichés</button>
     </div>
     <div className="results-table-scroll"><table className="results-table">
-      <thead><tr><th scope="col">Candidat</th><th scope="col">Classe</th><th scope="col">Niveau</th><th scope="col">Actions</th></tr></thead>
-      <tbody>{shown.map(row => <tr key={row.id}><th scope="row">{fullName(row)}</th><td>{row.className}</td><td>{row.level}</td>
+      <thead><tr><th scope="col">N°</th><th scope="col">Candidat</th><th scope="col">Classe</th><th scope="col">Niveau</th><th scope="col">Actions</th></tr></thead>
+      <tbody>{shown.map(row => <tr key={row.id}><td>{numbers.get(row.id)}</td><th scope="row">{fullName(row)}</th><td>{row.className}</td><td>{row.level}</td>
         <td><div className="results-actions">
+          {data.tests.length > 0 && <button className="topbar-text-btn results-link" type="button" onClick={() => onProgress(row.id)}>Voir le bilan</button>}
           <button className="topbar-text-btn" type="button" disabled={busy} onClick={() => { setPerson(row); setEditing(row.id); document.getElementById('results-roster-title')?.scrollIntoView({ block: 'start' }) }}>Modifier</button>
           <button className="topbar-text-btn" type="button" disabled={busy} onClick={() => void remove(row)}>Retirer</button>
         </div></td>

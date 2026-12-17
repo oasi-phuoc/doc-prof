@@ -1,8 +1,11 @@
 import { jsPDF } from 'jspdf'
-import { competenceScores, exerciseCompetence, exercisesFor, exercisesInDisplayOrder, formatNumber, fullName, gradeFor,
-  scoreFor, TCF_COMPETENCES, TCF_COMPETENCE_DETAILS, type Candidate, type Results, type Semester, type Test } from './model'
+import { pdfText } from './pdfText'
+import { rosterLabel } from './selection'
+import { competenceScores, exerciseCompetence, exerciseScores, exercisesFor, exercisesInDisplayOrder, formatNumber, fullName, gradeFor,
+  scoreFor, TCF_COMPETENCES, TCF_COMPETENCE_DETAILS, type Candidate, type Period, type Results, type Semester, type Test } from './model'
 import type { ChartRow, ExerciseRow, PrintOptions } from './Charts'
-import { compareCompetences, groupProgress, progressFor } from './progress'
+import { compareCompetences, groupProgress, learningSeries, percent, progressionSeries, scaleMaximum,
+  type Observation, type Series } from './progress'
 
 type Report = {
   data: Results
@@ -16,9 +19,14 @@ type Report = {
   options: PrintOptions
   referenceIds?: string[]
   progressTests?: Test[]
+  progressFixed?: boolean
+  progressDetail?: Test
+  progressIndicator?: string
+  detailPeriod?: Period
 }
 
-export function createResultsPdf({ data, test, semester, roster, global, term, competences, skills, options, referenceIds = [], progressTests }: Report) {
+export function createResultsPdf({ data, test, semester, roster, global, term, competences, skills, options, referenceIds = [],
+  progressTests, progressFixed = false, progressDetail, progressIndicator, detailPeriod = 'global' }: Report) {
   const doc = new jsPDF({ format: 'a4', unit: 'mm' })
   const width = 210
   const margin = 15
@@ -28,58 +36,16 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
   const teal = '#147363'
   const ink = '#2a2630'
   let y = 20
+  let continuation = ''
   const marks = data.marks[test.id] ?? {}
   const references = new Set(referenceIds)
   const format = options.format ?? 'synthesis'
   const synthesis = format !== 'individual'
   const progression = progressTests && progressTests.length > 1 ? progressTests : null
+  if (progression?.some(item => item.kind !== test.kind)) throw Error('Choisissez des tests de la même famille.')
   const isTcf = test.kind === 'TCF'
   const exercises = exercisesInDisplayOrder(test)
-  const latin = /^[\u0020-\u00ff\u0152\u0153\u2013\u2014\u2018-\u201d\u2022\u2026\u20ac\u202f]*$/u
-  const canvas = typeof document === 'undefined' ? null : document.createElement('canvas')
-  const context = canvas?.getContext('2d')
-  const pixelsPerMillimetre = 96 / 25.4
-  const font = (size: number, bold: boolean) => (bold ? 'bold ' : '') + (size * 96 / 72) + 'px Arial, sans-serif'
-
-  function split(value: string, available: number, size: number, bold = false) {
-    if (!context || latin.test(value)) {
-      doc.setFont('helvetica', bold ? 'bold' : 'normal').setFontSize(size)
-      return doc.splitTextToSize(value, available) as string[]
-    }
-    context.font = font(size, bold)
-    const lines: string[] = []
-    let line = ''
-    for (const character of value) {
-      if (line && context.measureText(line + character).width > available * pixelsPerMillimetre) {
-        lines.push(line.trimEnd())
-        line = character.trimStart()
-      } else line += character
-    }
-    if (line) lines.push(line)
-    return lines
-  }
-
-  function text(value: string, x: number, at: number, size = 9, bold = false, color = ink) {
-    if (canvas && context && !latin.test(value)) {
-      const resolution = 2
-      context.font = font(size, bold)
-      const glyph = context.measureText(value)
-      const height = size * 96 / 72 * 1.55
-      const ascent = size * 96 / 72 * 1.12
-      canvas.width = Math.ceil((glyph.width + 3) * resolution)
-      canvas.height = Math.ceil(height * resolution)
-      context.scale(resolution, resolution)
-      context.font = font(size, bold)
-      context.textAlign = 'left'
-      context.fillStyle = color
-      context.fillText(value, 1, ascent)
-      doc.addImage(canvas, 'PNG', x, at - ascent / pixelsPerMillimetre,
-        canvas.width / resolution / pixelsPerMillimetre, canvas.height / resolution / pixelsPerMillimetre)
-    } else {
-      doc.setFont('helvetica', bold ? 'bold' : 'normal').setFontSize(size).setTextColor(color)
-        .text(value.replace(/\u202f/g, ' '), x, at)
-    }
-  }
+  const { split, text } = pdfText(doc, ink)
 
   function page(first = false) {
     if (!first) doc.addPage()
@@ -88,6 +54,13 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
     const name = split(label, body - 44, 9)
     text(name[0] ?? label, margin + 44, 14)
     y = 23
+    if (continuation) {
+      for (const line of split(continuation, body, 10, true)) {
+        text(line, margin, y, 10, true)
+        y += 4.5
+      }
+      y += 3
+    }
   }
 
   function room(height: number) {
@@ -130,8 +103,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
     y += 3
   }
 
-  const percent = (value: number | null) => value === null ? '—' : formatNumber(value) + ' %'
-  const variation = (value: number | null) => value === null ? '—' : value === 0 ? 'Stable' : `${value > 0 ? '+' : ''}${formatNumber(value)} pts de %`
+  const variation = (value: number | null) => value === null ? '—' : value === 0 ? 'Stable' : `${value > 0 ? '+' : ''}${formatNumber(value)} pts`
   const dateLabel = (entry: Test) => entry.date ? entry.date.split('-').reverse().join('.') : 'Sans date'
   function bar(value: number | null, x: number, at: number, available: number, color: string, threshold?: number) {
     doc.setFillColor('#ede9f2').roundedRect(x, at, available, 2.1, .8, .8, 'F')
@@ -167,7 +139,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
     y += 3
   }
 
-  function compactDetails(title: string, entries: { label: string; value: string; color?: string }[]) {
+  function compactDetails(title: string, entries: { label: string; value: string; color?: string; rate?: number }[]) {
     if (!entries.length) return
     section(title)
     const column = (body - 6) / 2
@@ -180,6 +152,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
         doc.setFillColor('#f8f6fb').rect(x, y, column, height - 1, 'F')
         entry.lines.forEach((line, n) => text(line, x + 2, y + 3.5 + n * 3.2, 8, true))
         text(entry.value, x + 2, y + height - 2.3, 8, false, entry.color)
+        if (entry.rate !== undefined) bar(entry.rate, x + column - 25, y + height - 4.5, 22, violet, test.threshold)
       })
       y += height
     }
@@ -198,25 +171,153 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
       text(line, margin, y + 4, 16, true, violet)
       y += 6
     }
-    text(context, margin, y + 5, 9)
-    y += 10
+    for (const line of split(context, body, 9)) {
+      text(line, margin, y + 5, 9)
+      y += 4
+    }
+    y += 6
   }
 
   function progressSkills(selection: Candidate[], previous: Test, latest: Test) {
     const compared = compareCompetences(data, selection, previous, latest)
     if (!compared.length) return
+    room(33)
     section('Compétences communes aux deux dernières sessions')
     table(['Compétence', 'Avant', 'Après', 'Écart', 'Élèves'], [77, 22, 22, 40, 19], compared.map(skill => [
       skill.label, percent(skill.before), percent(skill.after), variation(skill.change), String(skill.count),
     ]))
   }
 
+  function plot(sessions: Test[], points: Observation[]) {
+    const maximum = scaleMaximum(points)
+    for (let start = 0; start < sessions.length; start += 8) {
+      const slice = points.slice(start, start + 8)
+      room(55)
+      const left = margin + 17
+      const dx = (body - 17) / slice.length
+      const xAt = (i: number) => left + dx * (i + .5)
+      const yAt = (mean: number) => y + 37 - 30 * mean / maximum
+      for (const n of [0, 1, 2, 3, 4]) {
+        const level = n * maximum / 4
+        text(percent(level), margin, yAt(level) + 1, 7)
+        doc.setLineWidth(.2).setDrawColor('#ded6e9').line(left, yAt(level), width - margin, yAt(level))
+      }
+      slice.forEach(({ mean }, i) => {
+        const previous = slice[i - 1]?.mean
+        if (mean === null || previous == null) return
+        doc.setDrawColor(violet).setLineWidth(.65).line(xAt(i - 1), yAt(previous), xAt(i), yAt(mean))
+      })
+      doc.setLineWidth(.2)
+      slice.forEach(({ mean, count }, i) => {
+        const x = xAt(i)
+        const at = mean === null ? y + 22 : yAt(mean)
+        if (mean !== null) doc.setFillColor(violet).circle(x, at, 1.15, 'F')
+        const value = percent(mean)
+        doc.setFont('helvetica', 'bold').setFontSize(8)
+        const w = doc.getTextWidth(value)
+        doc.setFillColor('#ffffff').rect(x - w / 2 - .5, at - 5.2, w + 1, 3.5, 'F')
+        text(value, x - w / 2, at - 2.5, 8, true, violet)
+        text('Test ' + (start + i + 1), x - 5, y + 42, 8, true)
+        text(dateLabel(sessions[start + i]), x - 7, y + 46, 7)
+        text('n = ' + count, x - 4, y + 50, 7)
+      })
+      y += 54
+    }
+  }
+
+  function matrix(title: string, rows: Series[], sessions: Test[], group: boolean) {
+    if (!rows.length) return
+    for (let start = 0; start < sessions.length; start += 5) {
+      const entries = sessions.slice(start, start + 5)
+      const cell = 118 / entries.length
+      function header() {
+        section(title)
+        entries.forEach((_, index) => text('Test ' + (index + start + 1), margin + 63 + index * cell, y, 8, true))
+        y += 2
+      }
+      room(29)
+      header()
+      for (const row of rows) {
+        const lines = split(row.label, 59, 8, true)
+        const height = Math.max(11, lines.length * 3.4 + 3)
+        if (room(height)) header()
+        lines.forEach((line, n) => text(line, margin + 1, y + 4 + n * 3.4, 8, true))
+        entries.forEach((_, index) => {
+          const { mean, count } = row.points[start + index]
+          const x = margin + 63 + index * cell
+          text(percent(mean), x, y + 3.5, 7.5, true)
+          if (group && count) text('(' + count + ')', x + 12, y + 3.5, 7)
+          if (mean !== null) bar(mean, x, y + 5, cell - 4, teal)
+        })
+        y += height
+      }
+    }
+  }
+
+  function exerciseChart(entry: Test, people: Candidate[], period: Period = 'global') {
+    const stats = exerciseScores({ ...entry, exercises: exercisesInDisplayOrder(entry) }, period, data.marks[entry.id] ?? {}, people)
+    if (!stats.length || !people.length) return
+    const single = people.length === 1
+    const label = split(entry.title + ' · ' + dateLabel(entry) + ' · Seuil ' + percent(entry.threshold), body, 8)
+    function header() {
+      section('Réussite par exercice')
+      for (const line of label) { text(line, margin, y, 8); y += 4 }
+      text('Exercice', margin, y, 8, true)
+      text('Points obtenus (%)', margin + 74, y, 8, true)
+      text(single ? 'Points' : 'Seuil atteint', margin + 128, y, 8, true)
+      text(single ? 'Bilan' : 'Élèves évalués', margin + 155, y, 8, true)
+      y += 2
+    }
+    room(38)
+    header()
+    for (const row of stats) {
+      const lines = split(row.label, 70, 8, true)
+      const height = Math.max(7.4, 3.4 * lines.length + 2)
+      if (room(height)) header()
+      lines.forEach((line, i) => text(line, margin, y + 4 + i * 3.4, 8, true))
+      const rate = row.mean === null ? null : row.mean / row.max * 100
+      if (rate !== null) bar(rate, margin + 74, y + 2, 33, violet, entry.threshold)
+      text(percent(rate), margin + 109, y + 4, 8)
+      text(!row.entered ? '—' : single ? formatNumber(row.mean!) + ' / ' + formatNumber(row.max)
+        : percent(row.acquired / row.entered * 100), margin + 128, y + 4, 8)
+      text(single ? !row.entered ? 'Non saisi' : row.acquired ? 'Acquis' : 'À travailler'
+        : row.entered + ' / ' + row.total, margin + 155, y + 4, 8)
+      y += height
+    }
+  }
+
+  function progressCharts(summary: ReturnType<typeof groupProgress>, selection: Candidate[], sessions: Test[], fixed: boolean) {
+    const { points, classes, cohort, endpoints } = progressionSeries(summary, sessions)
+    const learning = learningSeries(data, cohort, sessions)
+    const group = selection.length > 1
+    room(75)
+    section(group ? 'Évolution de la moyenne' : 'Évolution du résultat')
+    text('Du premier au dernier test · ' + variation(endpoints.change) + ' · ' + endpoints.count + ' sur ' + selection.length + ' avec les deux résultats', margin, y, 9)
+    y += 5
+    text((fixed ? 'Même groupe à chaque test' : 'Résultats complets à chaque date') + ' · n = nombre d’élèves évalués · Un tiret indique une donnée manquante.', margin, y, 8)
+    y += 3
+    plot(sessions, points)
+    const curve = learning.indicators.find(item => item.title === progressIndicator)
+    if (curve) {
+      const lines = split(curve.title, body, 12, true)
+      room(61 + lines.length * 5)
+      for (const line of lines) { y += 5; text(line, margin, y, 12, true, violet) }
+      y += 2
+      plot(sessions, curve.points)
+    }
+    const unit = group ? ' · % (effectif)' : ' · %'
+    if (classes.length > 1) matrix('Évolution par classe' + unit, classes, sessions, group)
+    matrix('Compétences de français' + unit, learning.competences, sessions, group)
+    matrix('Exercices communs' + unit, learning.exercises, sessions, group)
+    const detail = sessions.find(entry => entry.id === progressDetail?.id) ?? sessions.at(-1)!
+    exerciseChart(detail, selection)
+  }
+
   if (synthesis && progression) {
     const summary = groupProgress(data, roster, progression)
-    reportTitle('Progression ' + test.kind, `${roster.length} élèves · ${progression.length} sessions · ${data.year}`)
-    compactChart(`Résultats par session · ${summary.complete} parcours complets`, progression.map((entry, index) => ({
-      label: `${entry.title} · ${dateLabel(entry)}`, rate: summary.averages[index], extra: '',
-    })))
+    reportTitle('Progression ' + test.kind, rosterLabel(roster) + ' · ' + progression.length + ' sessions · ' + data.year)
+    progressCharts(summary, roster, progression, progressFixed && summary.complete > 0)
+    room(30)
     section('Changement au dernier test')
     table(['En hausse', 'Stables', 'En baisse', 'Sans comparaison', 'Écart moyen'], [29, 26, 29, 45, 51], [[
       String(summary.up), String(summary.stable), String(summary.down), String(summary.missing), variation(summary.lastChange),
@@ -224,11 +325,12 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
     progressSkills(roster, progression.at(-2)!, progression.at(-1)!)
     for (let offset = 0; offset < progression.length; offset += 5) {
       const entries = progression.slice(offset, offset + 5)
+      room(35)
       section('Progression par élève · sessions ' + (offset + 1) + ' à ' + (offset + entries.length))
       table(['Élève · classe', ...entries.map((_, index) => 'Session ' + (offset + index + 1))],
         [50, ...entries.map(() => 130 / entries.length)], summary.rows.map(({ person, scores }) => [
           `${fullName(person)} · ${person.className}`,
-          ...scores.slice(offset, offset + entries.length).map(score => score.percentage === null ? 'Sans résultat' :
+          ...scores.slice(offset, offset + entries.length).map(score => score.percentage === null ? (score.entered ? 'Saisie incomplète' : 'Sans résultat') :
             `${percent(score.percentage)}${score.change === null ? '' : '\n' + variation(score.change)}`),
         ]))
       for (const [index, entry] of entries.entries()) {
@@ -253,12 +355,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
         label: `${row.label}${references.has(row.id) ? ' · Repère' : ''}`, rate: row.mean, color, extra: `${row.entered}/${row.candidates}`,
       })))
     }
-    if (!isTcf && skills.length && roster.length && !options.points) {
-      section(`Acquisition des compétences · semestre ${semester}`)
-      table(['Exercice', 'Acquis', 'À travailler', 'Sans points'], [99, 22, 27, 32], skills.map(row => [
-        row.label, String(row.acquired), String(row.entered - row.acquired), String(row.total - row.entered),
-      ]))
-    }
+    exerciseChart(test, roster, detailPeriod)
   }
 
   if (synthesis && !progression && options.totals && roster.length) {
@@ -294,16 +391,19 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
 
   if (format !== 'synthesis') {
     for (const [index, person] of roster.entries()) {
+      continuation = ''
       if (synthesis || index > 0) page()
+      continuation = rosterLabel([person])
       section('Fiche individuelle')
       reportTitle(fullName(person), `Classe ${person.className} · Niveau ${person.level}`)
       const mark = marks[person.id]
 
       if (progression) {
-        const scores = progressFor(data, person, progression)
-        compactChart('Évolution du résultat', progression.map((entry, i) => ({ label: `${entry.title} · ${dateLabel(entry)}`,
-          rate: scores[i].percentage, extra: scores[i].change === null ? '' : variation(scores[i].change),
-        })))
+        const summary = groupProgress(data, [person], progression)
+        const scores = summary.rows[0].scores
+        progressCharts(summary, [person], progression, false)
+        room(30)
+        section('Points et notes par session')
         table(['Session', 'Points', 'Résultat', 'Note / 6', 'Écart'], [81, 24, 23, 19, 33], progression.map((entry, i) => {
           const result = scores[i]
           return [`${entry.title} · ${dateLabel(entry)}`, result.entered ? `${formatNumber(result.earned)}/${formatNumber(result.max)}` : '—',
@@ -333,6 +433,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
         })
         const benchmarks = global.filter(row => references.has(row.id) && row.id !== `candidat:${person.id}`)
         compactChart(`Résultats · seuil ${formatNumber(test.threshold)} %`, overview)
+        if (!options.points || detailPeriod !== 'global') exerciseChart(test, [person], detailPeriod)
         if (benchmarks.length) compactChart('Repères de comparaison', benchmarks.map(row => ({
           label: row.label, rate: row.mean, second: term.find(entry => entry.id === row.id)?.mean, extra: '',
         })), termExercises.length ? `Semestre ${semester}` : undefined)
@@ -345,6 +446,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, c
           const status = value === undefined ? 'Sans points' : achieved ? 'Acquis' : 'À travailler'
           const classification = isTcf ? exerciseCompetence(item) : item.semester ? 'S' + item.semester : undefined
           return { label: item.label, value: `${value === undefined ? '—' : formatNumber(value)}/${formatNumber(item.max)} pt · ${status}${classification ? ` · ${classification}` : ''}`,
+            rate: value !== undefined && options.charts ? value / item.max * 100 : undefined,
             color: value === undefined ? ink : achieved ? teal : '#993635' }
         }))
       }

@@ -3,7 +3,10 @@ import { readAccessAccount } from '@/access'
 import { Header } from '@/components/generator/Header'
 import { FichesApiError, request } from '@/fiches/api'
 import { canManageResults } from './access'
-import { academicYear, emptyResults, isYear, type Results, type ResultsSnapshot } from './model'
+import { academicYear, emptyResults, isYear, type Results, type ResultsSnapshot, type Test } from './model'
+import { CoversPanel } from './CoversPanel'
+import { everyone, type Audience } from './selection'
+import { showDate } from './progress'
 import { Charts } from './Charts'
 import { ProgressPanel } from './ProgressPanel'
 import { Roster } from './Roster'
@@ -15,9 +18,18 @@ import './results.css'
 const path = '/exam-results'
 const countLabel = (count: number, singular: string, plural: string) => count + ' ' + (count > 1 ? plural : singular)
 const tabs = [
-  ['candidates', 'Candidats'], ['tests', 'Tests et barèmes'], ['points', 'Saisie des points'], ['charts', 'Graphiques'], ['progress', 'Progression'],
+  ['candidates', 'Candidats'], ['tests', 'Tests et barèmes'], ['points', 'Saisie des points'], ['charts', 'Graphiques'], ['progress', 'Progression'], ['covers', 'Pages de garde'],
 ] as const
 type Tab = typeof tabs[number][0]
+const symbols: Record<Tab, string> = {
+  candidates: 'M4 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2 M10 3a3.5 3.5 0 1 0 .01 0 M16 4a3 3 0 0 1 0 6 M18 14q3 1 3 6',
+  tests: 'M5 5h3v2h8V5h3v16H5z M8 5V3h8v2 M9 12h6 M9 16h4',
+  points: 'M3 21l1-5L17 3l4 4-13 13-5 1 M14 6l4 4 M4 16l4 4 M13 21h8',
+  charts: 'M3 3v18h18 M8 16v-5 M13 16V5 M18 16V8',
+  progress: 'M3 18l7-8 4 4 7-9 M14 5h7v7',
+  covers: 'M2 5h20v14H2z M12 5v14 M15 9h4 M15 12h4',
+}
+
 const nextYear = (year: string) => {
   const start = Number.parseInt(year, 10)
   return start >= 1900 && start < 3000 ? (start + 1) + '–' + (start + 2) : academicYear()
@@ -26,7 +38,9 @@ const nextYear = (year: string) => {
 function ResultsWorkspace() {
   const [snapshot, setSnapshot] = useState<ResultsSnapshot>()
   const [tab, setTab] = useState<Tab>('candidates')
+  const [audience, setAudience] = useState<Audience>(everyone)
   const [testId, setTestId] = useState('')
+  const [coverTest, setCoverTest] = useState<Test>()
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -104,6 +118,25 @@ function ResultsWorkspace() {
     setTestId(id)
   }
 
+  function navigate(next: Tab, selection = everyone, chosenTest?: Test) {
+    if (next === tab) return
+    if (next === 'covers') setCoverTest(chosenTest ?? (testId ? test : undefined))
+    if (next === 'charts' && chosenTest && chosenTest.id !== test?.id) {
+      if (dirty && !window.confirm('Changer de test et abandonner les points non enregistrés ?')) return
+      setDirty(false)
+      setTestId(chosenTest.id)
+    }
+    setAudience(selection)
+    setTab(next)
+    setMessage('')
+    document.getElementById('results-workspace')?.focus({ preventScroll: true })
+    document.getElementById('results-navigation')?.scrollIntoView({ block: 'nearest' })
+  }
+
+  function selected(ids: string[]): Audience {
+    return { mode: ids.length === 1 ? 'student' : 'students', ids, level: '' }
+  }
+
   function reset(event: FormEvent) {
     event.preventDefault()
     if (confirmation === 'VIDER' && isYear(year.trim())) void commit('DELETE', { year: year.trim(), confirm: confirmation })
@@ -123,30 +156,53 @@ function ResultsWorkspace() {
         dialog.current?.showModal()
       }}>Nouvelle année scolaire</button>
     </header>
-    <nav className="results-tabs" aria-label="Espace résultats">
+    <nav className="results-tabs" id="results-navigation" aria-label="Espace résultats">
       {tabs.map(([key, title]) => <button key={key} type="button" aria-current={tab === key ? 'page' : undefined}
-        onClick={() => setTab(key)}>{title}</button>)}
+        onClick={() => navigate(key)}>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={symbols[key]} />
+          </svg>{title}
+        </button>)}
     </nav>
-    {(tab !== 'candidates' && tab !== 'progress' && data.tests.length > 0) && <div className="results-test-picker">
-      <label>Test sélectionné<SearchableSelect label="Test sélectionné" value={test?.id ?? ''} disabled={busy} onChange={changeTest}>
-        {data.tests.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-      </SearchableSelect></label>
-    </div>}
-    {message && <p role="status">{message}</p>}
-    {error && <div className="results-error">
-      <p className="access-error" role="alert">{error}</p>
-      {expired ? <a href="/acces?reconnexion=login&amp;retour=resultats">Se reconnecter</a>
-        : <button type="button" className="topbar-text-btn" onClick={() => setReload(value => value + 1)}>Recharger le dossier</button>}
-    </div>}
-    {tab === 'candidates' && <Roster data={data} busy={busy} save={save} />}
-    {tab === 'tests' && <TestsPanel data={data} activeId={test?.id ?? ''} busy={busy} save={save} onOpen={changeTest} />}
-    {test && <div hidden={tab !== 'points'}><ScoreGrid key={test.id} data={data} test={test} busy={busy} save={save} onDirty={setDirty} /></div>}
-    {tab === 'charts' && test && <Charts key={test.id} data={data} test={test} />}
-    {tab === 'progress' && <ProgressPanel key={data.year} data={data} initialKind={test?.kind ?? 'TCM'} />}
-    {!test && (tab === 'charts' || tab === 'points') && <section className="results-panel">
-      <h2>Choisissez le barème du test</h2>
-      <button type="button" className="button small" onClick={() => setTab('tests')}>Créer un test</button>
-    </section>}
+    <div id="results-workspace" tabIndex={-1} role="region" aria-label={tabs.find(([key]) => key === tab)?.[1]}>
+      {dirty && tab !== 'points' && <div role="status" className="results-focus">
+        <p>Les derniers points ne sont pas encore enregistrés. Les graphiques et les PDF affichent les résultats enregistrés.</p>
+        <button type="button" className="topbar-text-btn results-link" onClick={() => navigate('points')}>Revenir à la saisie</button>
+      </div>}
+      {(['tests', 'points', 'charts'].includes(tab) && data.tests.length > 0) && <div className="results-test-picker">
+        <label>Test sélectionné<SearchableSelect label="Test sélectionné" value={test?.id ?? ''} disabled={busy} onChange={changeTest}>
+          {data.tests.map(item => <option key={item.id} value={item.id}>{item.title}{data.tests.some(other => other.id !== item.id && other.title === item.title) ? ' · ' + item.kind + ' · ' + showDate(item.date) : ''}</option>)}
+        </SearchableSelect></label>
+        {test && <span className="results-hint">{test.kind} · {showDate(test.date)} · {countLabel(test.exercises.length, 'exercice', 'exercices')}</span>}
+      </div>}
+      {message && <p role="status">{message}</p>}
+      {error && <div className="results-error">
+        <p className="access-error" role="alert">{error}</p>
+        {expired ? <a href="/acces?reconnexion=login&amp;retour=resultats">Se reconnecter</a>
+          : <button type="button" className="topbar-text-btn" onClick={() => setReload(value => value + 1)}>Recharger le dossier</button>}
+      </div>}
+      {tab === 'candidates' && <Roster data={data} busy={busy} save={save}
+        onProgress={id => navigate(data.tests.length === 1 ? 'charts' : 'progress', selected([id]))} onCovers={ids => navigate('covers', selected(ids))} />}
+      {tab === 'tests' && <TestsPanel data={data} activeId={test?.id ?? ''} busy={busy} save={save} onOpen={changeTest} />}
+      {tab !== 'candidates' && tab !== 'tests' && !data.candidates.length && <section className="results-panel">
+        <h2>Commencez par ajouter les élèves</h2>
+        <p>Vous pouvez saisir un élève ou importer votre liste depuis Excel.</p>
+        <button type="button" className="button small" onClick={() => navigate('candidates')}>Ouvrir la liste des candidats</button>
+      </section>}
+      {data.candidates.length > 0 && <>
+        {test && <div hidden={tab !== 'points'}><ScoreGrid key={test.id} data={data} test={test} busy={busy} save={save} onDirty={setDirty} /></div>}
+        {tab === 'charts' && test && <Charts key={test.id} data={data} test={test}
+          initialIds={audience.mode === 'all' ? undefined : audience.ids} onProgress={ids => navigate('progress', selected(ids))} />}
+        {tab === 'covers' && <CoversPanel data={data} activeTest={coverTest} initialAudience={audience} />}
+        {tab === 'progress' && test && <ProgressPanel key={data.year} data={data} initialKind={test.kind} initialAudience={audience}
+          onCovers={(ids, detail) => navigate('covers', selected(ids), detail)}
+          onSingleTest={(ids, entry) => navigate('charts', selected(ids), entry)} />}
+        {!test && (tab === 'charts' || tab === 'points' || tab === 'progress') && <section className="results-panel">
+          <h2>Choisissez le barème du test</h2>
+          <button type="button" className="button small" onClick={() => navigate('tests')}>Créer un test</button>
+        </section>}
+      </>}
+    </div>
     <dialog ref={dialog} className="results-dialog" aria-labelledby="results-reset-heading"
       onCancel={event => { if (busy) event.preventDefault() }}>
       <form onSubmit={reset}>
