@@ -336,6 +336,48 @@
           "sha256": "6dfa68fc463146840c504457ba22b0865eb025d96c83516da712e3d428381c3c"
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-10",
+      "niveau": "A1",
+      "titre": "Changer une commande au guichet",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-10-01.webp",
+          "alt": "Elle reçoit deux sacs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b9ed7ec78c7e67498016f71466867bdd3fe863a5ce266fdeca099a6c8078f8a7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-10-02.webp",
+          "alt": "Elle vérifie sa carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d36668afdc61c81afeee4b0c7f499de27489cfd87313d631a3c915626d5bc1b2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-10-03.webp",
+          "alt": "Le vendeur reprend un sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "af65f891b949475f3593b0f006ba153d82a9acc0ed31ec1a1f35e382c5a7baa5"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-10-04.webp",
+          "alt": "Il confirme la commande d’un seul sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5dc49b200c4fcd969d24887717e081c44c6eb05bd924bdfc8dcf079672a0c528"
+        }
+      ]
     }
   ]
 }

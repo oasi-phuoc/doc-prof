@@ -19796,6 +19796,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Changer une commande au guichet\nUn client vérifie une commande à emporter.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Corrigez la commande en précisant le nombre de sacs souhaité.",
+      "answers": [
+        "Elle reçoit deux sacs et consulte sa carte. Le vendeur reprend un sac puis confirme la quantité.",
+        "— Je voulais un seul sac, s’il vous plaît.\n— D’accord, un seul sac."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 26,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b9ed7ec78c7e67498016f71466867bdd3fe863a5ce266fdeca099a6c8078f8a7.webp",
+          "sha256": "b9ed7ec78c7e67498016f71466867bdd3fe863a5ce266fdeca099a6c8078f8a7",
+          "alt": "Elle reçoit deux sacs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d36668afdc61c81afeee4b0c7f499de27489cfd87313d631a3c915626d5bc1b2.webp",
+          "sha256": "d36668afdc61c81afeee4b0c7f499de27489cfd87313d631a3c915626d5bc1b2",
+          "alt": "Elle vérifie sa carte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/af65f891b949475f3593b0f006ba153d82a9acc0ed31ec1a1f35e382c5a7baa5.webp",
+          "sha256": "af65f891b949475f3593b0f006ba153d82a9acc0ed31ec1a1f35e382c5a7baa5",
+          "alt": "Le vendeur reprend un sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/5dc49b200c4fcd969d24887717e081c44c6eb05bd924bdfc8dcf079672a0c528.webp",
+          "sha256": "5dc49b200c4fcd969d24887717e081c44c6eb05bd924bdfc8dcf079672a0c528",
+          "alt": "Il confirme la commande d’un seul sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
