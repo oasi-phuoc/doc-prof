@@ -84,6 +84,90 @@
           "sha256": "2f36b427cebbcfddb4765cc9b0a8b67cf3068be76f751c462da69ef91dc1fe0b"
         }
       ]
+    },
+    {
+      "id": "gram-po-j1-03",
+      "niveau": "A1",
+      "titre": "Au comptoir de la boulangerie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-03-01.webp",
+          "alt": "Elle entre dans la boulangerie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d58be293b5de18183ca8cc74550709df1a95742479d79bd3e7c5d1f4f851b253"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-03-02.webp",
+          "alt": "La boulangère coupe le pain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0dfa32945d6e57ebbacb2cf1ef9b706d3fcdf1d5a813c3f1288ac26f8aba63af"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-03-03.webp",
+          "alt": "La cliente sort sa carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "12c9ade2c762719aabef118057b065de490495c79b552a76dcb18afcdabd8b45"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-03-04.webp",
+          "alt": "La boulangère emballe le pain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0afb796a6d1ff6f2705b623ed7fa6f66e5cbe3beced40152e1aee4c999cbca96"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j1-04",
+      "niveau": "A1",
+      "titre": "Déballer les jeux",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-04-01.webp",
+          "alt": "Ils se retrouvent autour de la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "236d9769ad3da6831fee8e4219acf734ee4e6d1a7e1042cbbcf7886e93985b29"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-04-02.webp",
+          "alt": "Ils ouvrent les boîtes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "643d15d7a35cbc7e076bb4a076756bc322339fd81d115b3e6b77078bf2d64480"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-04-03.webp",
+          "alt": "Ils trient les pièces.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fced16f3a43bfacd4a5a0b330e4426f4bbacd4e8fd51ce947ce58f73678ebaa6"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-j1-04-04.webp",
+          "alt": "Ils commencent à jouer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2e4fefdbfddc3c362d170d64abddcae64fb375d21675678fddd5ee9d697d53e9"
+        }
+      ]
     }
   ]
 }

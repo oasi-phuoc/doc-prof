@@ -21099,6 +21099,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-j1-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Au comptoir de la boulangerie\nUne cliente entre dans une boulangerie.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce que la boulangère est en train de faire aux étapes 2 et 4.",
+      "answers": [
+        "La cliente entre. La boulangère coupe le pain. La cliente sort sa carte et la boulangère emballe le pain.",
+        "— Elle est en train de couper le pain. Puis elle est en train de l’emballer."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève identifie la personne et dit ce qu’elle est en train de faire."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j1-communication-po",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j1-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d58be293b5de18183ca8cc74550709df1a95742479d79bd3e7c5d1f4f851b253.webp",
+          "sha256": "d58be293b5de18183ca8cc74550709df1a95742479d79bd3e7c5d1f4f851b253",
+          "alt": "Elle entre dans la boulangerie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/0dfa32945d6e57ebbacb2cf1ef9b706d3fcdf1d5a813c3f1288ac26f8aba63af.webp",
+          "sha256": "0dfa32945d6e57ebbacb2cf1ef9b706d3fcdf1d5a813c3f1288ac26f8aba63af",
+          "alt": "La boulangère coupe le pain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/12c9ade2c762719aabef118057b065de490495c79b552a76dcb18afcdabd8b45.webp",
+          "sha256": "12c9ade2c762719aabef118057b065de490495c79b552a76dcb18afcdabd8b45",
+          "alt": "La cliente sort sa carte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/0afb796a6d1ff6f2705b623ed7fa6f66e5cbe3beced40152e1aee4c999cbca96.webp",
+          "sha256": "0afb796a6d1ff6f2705b623ed7fa6f66e5cbe3beced40152e1aee4c999cbca96",
+          "alt": "La boulangère emballe le pain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j1-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Déballer les jeux\nDes adultes découvrent un jeu.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qu’ils sont en train de faire avec les pièces à l’étape 3.",
+      "answers": [
+        "Ils arrivent, ouvrent les boîtes, trient les pièces et commencent à jouer.",
+        "— Ils sont en train de trier les pièces par couleur."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève identifie la personne et dit ce qu’elle est en train de faire."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j1-communication-po",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-j1-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/236d9769ad3da6831fee8e4219acf734ee4e6d1a7e1042cbbcf7886e93985b29.webp",
+          "sha256": "236d9769ad3da6831fee8e4219acf734ee4e6d1a7e1042cbbcf7886e93985b29",
+          "alt": "Ils se retrouvent autour de la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/643d15d7a35cbc7e076bb4a076756bc322339fd81d115b3e6b77078bf2d64480.webp",
+          "sha256": "643d15d7a35cbc7e076bb4a076756bc322339fd81d115b3e6b77078bf2d64480",
+          "alt": "Ils ouvrent les boîtes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/fced16f3a43bfacd4a5a0b330e4426f4bbacd4e8fd51ce947ce58f73678ebaa6.webp",
+          "sha256": "fced16f3a43bfacd4a5a0b330e4426f4bbacd4e8fd51ce947ce58f73678ebaa6",
+          "alt": "Ils trient les pièces.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-j1-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/2e4fefdbfddc3c362d170d64abddcae64fb375d21675678fddd5ee9d697d53e9.webp",
+          "sha256": "2e4fefdbfddc3c362d170d64abddcae64fb375d21675678fddd5ee9d697d53e9",
+          "alt": "Ils commencent à jouer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-j1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-j1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
