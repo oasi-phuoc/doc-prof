@@ -6802,7 +6802,16 @@ textarea.pill-input,
 }
 .math-conversion-table :is(th, td) { border: 1px solid currentColor; }
 .math-conversion-table th { font-size: .85em; font-weight: 500; padding: .12em; }
-.math-conversion-table th[data-conversion-target] { border-bottom: 2px solid currentColor; font-weight: 700; }
+.math-conversion-table th:is([data-conversion-source], [data-conversion-target]) {
+  font-weight: 700;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.math-conversion-table th[data-conversion-source] { background-color: #cfe8ff; }
+.math-conversion-table th[data-conversion-target] {
+  background-color: #ffdfb5;
+  border-bottom: 2px solid currentColor;
+}
 .math-conversion-table td { position: relative; height: 1.7em; }
 .math-conversion-table td[data-unit-start] { border-left-width: 1.5px; }
 .math-conversion-comma { position: absolute; right: .06em; bottom: .05em; }

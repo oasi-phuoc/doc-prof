@@ -21,6 +21,8 @@ export function ConversionTable({ practice, item, mode }: {
       <thead>
         <tr>
           {columns.map(({ unit, width }) => <th key={unit} colSpan={width} scope={width > 1 ? 'colgroup' : 'col'}
+            aria-label={unit === from ? `Unité de départ, ${unit}` : unit === to ? `Unité d’arrivée, ${unit}` : undefined}
+            data-conversion-source={unit === from || undefined}
             data-conversion-target={unit === to || undefined}>{unit}</th>)}
         </tr>
       </thead>
