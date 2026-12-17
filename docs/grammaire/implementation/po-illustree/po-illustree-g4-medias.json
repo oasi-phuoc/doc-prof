@@ -168,6 +168,90 @@
           "sha256": "31ea0eca8f1f32c93fb55181992a28f813761e91b4edec4f4e193e4c73f133f5"
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-06",
+      "niveau": "A1",
+      "titre": "Une boîte à emporter",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-06-01.webp",
+          "alt": "Il montre les pâtisseries.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "be48bbf1ba072f7d94ebcd1f484b69fdecfa80848e45c6fe583937dc9fde0fe9"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-06-02.webp",
+          "alt": "Elle ouvre une boîte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "34c79f5d348ad9162acc424e1db646c2134df82f0efb4e20f3757c5728aed8a2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-06-03.webp",
+          "alt": "Il demande trois pâtisseries.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b8a82f076b080fc2d817d530f3dd305d2b1b76e8af50c3e520a9f2549ba4e099"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-06-04.webp",
+          "alt": "Elle lui remet la boîte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a378fc7dd6087ab7f2cf95c2e59968cc78ddcec40711ac3e06932aebf235d715"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-07",
+      "niveau": "A1",
+      "titre": "Préparer une boisson au comptoir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-07-01.webp",
+          "alt": "Il montre un verre vide.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eaae49bb93ababa599d13f8c55f534f3127058923db0d5b47b6306269988807b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-07-02.webp",
+          "alt": "Elle verse le jus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "74950e6f5dcb38bae31a60e69179b398ce3b7f027d6b4d1a90bb96b1b3bb77c4"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-07-03.webp",
+          "alt": "Elle pose la carafe à côté du verre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "463805cdbbca6f2b8dabdedb95c678684a77b44e900a04428a6d1d2c1695de99"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-07-04.webp",
+          "alt": "Il vérifie le niveau du jus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6bffabb7dd00cdb3875f6df79ea521eaf0106cccda158413ad9605c08fd20dbb"
+        }
+      ]
     }
   ]
 }

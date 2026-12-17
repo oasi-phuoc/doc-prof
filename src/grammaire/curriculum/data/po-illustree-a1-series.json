@@ -19432,6 +19432,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-g4-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une boîte à emporter\nUn client commande des pâtisseries.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez trois pâtisseries dans une boîte à emporter.",
+      "answers": [
+        "Le client montre les pâtisseries. La vendeuse ouvre une boîte. Il en demande trois et reçoit sa boîte.",
+        "— Trois pâtisseries, s’il vous plaît, dans une boîte à emporter."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 22,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/be48bbf1ba072f7d94ebcd1f484b69fdecfa80848e45c6fe583937dc9fde0fe9.webp",
+          "sha256": "be48bbf1ba072f7d94ebcd1f484b69fdecfa80848e45c6fe583937dc9fde0fe9",
+          "alt": "Il montre les pâtisseries.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/34c79f5d348ad9162acc424e1db646c2134df82f0efb4e20f3757c5728aed8a2.webp",
+          "sha256": "34c79f5d348ad9162acc424e1db646c2134df82f0efb4e20f3757c5728aed8a2",
+          "alt": "Elle ouvre une boîte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/b8a82f076b080fc2d817d530f3dd305d2b1b76e8af50c3e520a9f2549ba4e099.webp",
+          "sha256": "b8a82f076b080fc2d817d530f3dd305d2b1b76e8af50c3e520a9f2549ba4e099",
+          "alt": "Il demande trois pâtisseries.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a378fc7dd6087ab7f2cf95c2e59968cc78ddcec40711ac3e06932aebf235d715.webp",
+          "sha256": "a378fc7dd6087ab7f2cf95c2e59968cc78ddcec40711ac3e06932aebf235d715",
+          "alt": "Elle lui remet la boîte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Préparer une boisson au comptoir\nUn client commande une boisson.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez un verre de jus et précisez une quantité.",
+      "answers": [
+        "Il montre le verre. L’employée verse le jus et pose la carafe. Il vérifie la quantité.",
+        "— Un verre de jus. Vingt-cinq centilitres, s’il vous plaît."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 23,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/eaae49bb93ababa599d13f8c55f534f3127058923db0d5b47b6306269988807b.webp",
+          "sha256": "eaae49bb93ababa599d13f8c55f534f3127058923db0d5b47b6306269988807b",
+          "alt": "Il montre un verre vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/74950e6f5dcb38bae31a60e69179b398ce3b7f027d6b4d1a90bb96b1b3bb77c4.webp",
+          "sha256": "74950e6f5dcb38bae31a60e69179b398ce3b7f027d6b4d1a90bb96b1b3bb77c4",
+          "alt": "Elle verse le jus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/463805cdbbca6f2b8dabdedb95c678684a77b44e900a04428a6d1d2c1695de99.webp",
+          "sha256": "463805cdbbca6f2b8dabdedb95c678684a77b44e900a04428a6d1d2c1695de99",
+          "alt": "Elle pose la carafe à côté du verre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/6bffabb7dd00cdb3875f6df79ea521eaf0106cccda158413ad9605c08fd20dbb.webp",
+          "sha256": "6bffabb7dd00cdb3875f6df79ea521eaf0106cccda158413ad9605c08fd20dbb",
+          "alt": "Il vérifie le niveau du jus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
