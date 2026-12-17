@@ -19067,5 +19067,189 @@
         }
       ]
     }
+  ],
+  "gram-ex-g4-communication-po": [
+    {
+      "id": "gram-po-g4-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Acheter du pain pour quatre\nUne cliente commande du pain pour quatre personnes.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Commandez deux baguettes et dites combien de personnes vont manger.",
+      "answers": [
+        "La cliente entre dans la boulangerie, regarde les pains et demande deux baguettes. Elle prend le sachet.",
+        "— Bonjour. Deux baguettes, s’il vous plaît. C’est pour quatre personnes."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 18,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/20f45637eae15caf4a3d24196ebe72ed1fa4b2d2ba663026d9618df47c6b4f0d.webp",
+          "sha256": "20f45637eae15caf4a3d24196ebe72ed1fa4b2d2ba663026d9618df47c6b4f0d",
+          "alt": "Elle entre dans la boulangerie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/5b6a266a8337d89557ccdfba260c2984804be860446cb535f587eafbfad9ac41.webp",
+          "sha256": "5b6a266a8337d89557ccdfba260c2984804be860446cb535f587eafbfad9ac41",
+          "alt": "Elle regarde les pains.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/df85d4cf3a2c7e54087d1c2ec6327857ecbf09c29d887293fb2e1eb2853fdcc4.webp",
+          "sha256": "df85d4cf3a2c7e54087d1c2ec6327857ecbf09c29d887293fb2e1eb2853fdcc4",
+          "alt": "Elle commande deux baguettes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/841020ef8f4ae4b682c6882402f78156c6554f90553108c660f80b5d81f0b156.webp",
+          "sha256": "841020ef8f4ae4b682c6882402f78156c6554f90553108c660f80b5d81f0b156",
+          "alt": "Elle reçoit le sachet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un demi-litre de jus\nUne personne prépare des verres pour la pause.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez combien de jus il faut et employez « un demi-litre ».",
+      "answers": [
+        "Elle prépare les verres, choisit un pichet gradué, verse le jus et pose le pichet près des verres.",
+        "— Combien de jus faut-il ?\n— Un demi-litre, soit 500 millilitres."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie une quantité ou une unité conforme à la scène."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1a0b15eb745ad8ab9bd1052b4e533136d6cebedd0f6a1c3f9e29c4870f69cfcb.webp",
+          "sha256": "1a0b15eb745ad8ab9bd1052b4e533136d6cebedd0f6a1c3f9e29c4870f69cfcb",
+          "alt": "Il prépare quatre verres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/428bbe2c03623795bbb013f5b48b4698314b470214b5584dfaa8e05797a96be0.webp",
+          "sha256": "428bbe2c03623795bbb013f5b48b4698314b470214b5584dfaa8e05797a96be0",
+          "alt": "Il choisit un pichet gradué.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/19f4db54bc3999326304f27295c537ef392def6ed77ef2fa719428935ee33d15.webp",
+          "sha256": "19f4db54bc3999326304f27295c537ef392def6ed77ef2fa719428935ee33d15",
+          "alt": "Il verse le jus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/68a99ce23272d6a6c9f6e3178d840859885a5ff632e2b8c863edf9d61c7804fc.webp",
+          "sha256": "68a99ce23272d6a6c9f6e3178d840859885a5ff632e2b8c863edf9d61c7804fc",
+          "alt": "Il pose le pichet près des verres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g4-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }

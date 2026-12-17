@@ -1,0 +1,89 @@
+{
+  "lot": "Les quantités",
+  "sujets": [
+    {
+      "id": "gram-po-g4-02",
+      "niveau": "A1",
+      "titre": "Acheter du pain pour quatre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-02-01.webp",
+          "alt": "Elle entre dans la boulangerie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "20f45637eae15caf4a3d24196ebe72ed1fa4b2d2ba663026d9618df47c6b4f0d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-02-02.webp",
+          "alt": "Elle regarde les pains.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b6a266a8337d89557ccdfba260c2984804be860446cb535f587eafbfad9ac41"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-02-03.webp",
+          "alt": "Elle commande deux baguettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "df85d4cf3a2c7e54087d1c2ec6327857ecbf09c29d887293fb2e1eb2853fdcc4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-02-04.webp",
+          "alt": "Elle reçoit le sachet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "841020ef8f4ae4b682c6882402f78156c6554f90553108c660f80b5d81f0b156"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g4-03",
+      "niveau": "A1",
+      "titre": "Un demi-litre de jus",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-03-01.webp",
+          "alt": "Il prépare quatre verres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1a0b15eb745ad8ab9bd1052b4e533136d6cebedd0f6a1c3f9e29c4870f69cfcb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-03-02.webp",
+          "alt": "Il choisit un pichet gradué.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "428bbe2c03623795bbb013f5b48b4698314b470214b5584dfaa8e05797a96be0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-03-03.webp",
+          "alt": "Il verse le jus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "19f4db54bc3999326304f27295c537ef392def6ed77ef2fa719428935ee33d15"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g4-03-04.webp",
+          "alt": "Il pose le pichet près des verres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "68a99ce23272d6a6c9f6e3178d840859885a5ff632e2b8c863edf9d61c7804fc"
+        }
+      ]
+    }
+  ]
+}
