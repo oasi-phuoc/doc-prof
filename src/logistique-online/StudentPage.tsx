@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { clearAccessAccount } from '@/access'
-import { logoutPersonal } from '@/fiches/session'
 import { labelsForAttempt, maxOnlineAnswer, type OnlineEvaluation, type OnlineMarkingQuestion, type OnlineQuestion, type OnlineReview } from './model'
 import { QuestionContent, showAnswer } from './Question'
-import { readStudentToken, storeStudentToken, studentRequest } from './student-api'
+import { loginStudent, readStudentToken, storeStudentToken, studentRequest } from './student-api'
 import './online.css'
 
 type Paper = { title: string; questions: OnlineQuestion[]; answers: string[]; sequence: number; key: string }
@@ -94,9 +92,7 @@ export default function StudentPage() {
     event.preventDefault()
     const fields = new FormData(event.currentTarget)
     void act(async () => {
-      const { token } = await studentRequest<{ token: string }>('/connexion', Object.fromEntries(fields))
-      if (!/^cfs_[a-f0-9]{64}$/.test(token)) throw Error('La session reçue est invalide.')
-      logoutPersonal(); clearAccessAccount(); storeStudentToken(token)
+      await loginStudent(String(fields.get('username') ?? ''), String(fields.get('password') ?? ''))
       setConnected(true)
     })
   }

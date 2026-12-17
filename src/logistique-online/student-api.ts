@@ -1,3 +1,5 @@
+import { clearAccessAccount } from '@/access'
+import { logoutPersonal } from '@/fiches/session'
 import { onlineLogistiquePath } from './model'
 
 const storageKey = 'clairfle-logistique-student'
@@ -30,4 +32,12 @@ export async function studentRequest<T>(path: string, body?: unknown, keepalive 
   if (response.status === 401 && token && readStudentToken() === token) storeStudentToken(null)
   if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'La demande n’a pas abouti.')
   return data
+}
+
+export async function loginStudent(username: string, password: string) {
+  const { token } = await studentRequest<{ token: string }>('/connexion', { username, password })
+  if (!/^cfs_[a-f0-9]{64}$/.test(token)) throw Error('La session reçue est invalide.')
+  logoutPersonal()
+  clearAccessAccount()
+  storeStudentToken(token)
 }

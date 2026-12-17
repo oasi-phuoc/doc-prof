@@ -180,6 +180,20 @@ try{
   assert.equal((await request('GET','/fiches',null,b.body.token)).status,401)
   db.prepare('UPDATE users SET verified_at=? WHERE email=?').run(new Date().toISOString(),person('b').email)
  })
+ await test('le raccourci prénom puis nom respecte les mots de passe et les homonymes',async()=>{
+  const marie={...person('marie'),givenName:'Marie',familyName:'Dupont',email:'marie.dupont@admin.vs.ch'}
+  const connect=(name,password=marie.password)=>request('POST','/auth/login',{email:name+'@admin.vs.ch',password})
+  assert.equal((await request('POST','/users',marie,'fixture-admin')).status,201)
+  assert.equal((await connect('MARDUP')).body.user.email,marie.email)
+  assert.equal((await connect('dupmar')).status,401)
+  assert.equal((await connect('mardup','incorrect')).status,401)
+  assert.equal(db.prepare('SELECT failed_logins FROM users WHERE email=?').get(marie.email).failed_logins,1)
+  const second={...marie,givenName:'Martin',familyName:'Dupré',email:'martin.dupre@admin.vs.ch'}
+  assert.equal((await request('POST','/users',second,'fixture-admin')).status,201)
+  assert.equal((await connect('mardup')).status,401)
+  assert.equal((await connect('marie.dupont')).body.user.email,marie.email)
+  assert.equal((await connect('martin.dupre')).body.user.email,second.email)
+ })
  await test('logout revokes the session and expired sessions cannot access worksheets',async()=>{
   assert.equal((await request('POST','/auth/logout',{},a.body.token)).status,200);assert.equal((await request('GET','/fiches',null,a.body.token)).status,401)
   db.prepare('UPDATE user_sessions SET expires_at=0').run();assert.equal((await request('GET','/fiches',null,b.body.token)).status,401)
