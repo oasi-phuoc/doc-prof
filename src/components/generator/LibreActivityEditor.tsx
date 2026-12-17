@@ -691,6 +691,7 @@ export function LibreActivityEditor({
           assessmentPoints={mathAssessment === 'custom' ? activeBlock.pointsPerQuestion ?? assessmentDefaultPoints : undefined}
           exerciseType={decimalBoundsExerciseType(activeBlock.exerciseType, activeBlock.numeracyVariant)}
           problemSettings={activeBlock}
+          onChangeParkQuestion={selection => updatePage({ ...selection, libreItems: undefined, a5RightLibre: undefined })}
           problemDecimalPlaces={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType)
             ? activeBlock.numberDecimals ? freeDecimalPlaces(activeBlock.numberDecimalPlaces ?? 2) : 0 : undefined}
           problemBounds={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType) &&
