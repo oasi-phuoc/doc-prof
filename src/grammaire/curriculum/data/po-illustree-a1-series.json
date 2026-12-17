@@ -20117,6 +20117,234 @@
       ],
       "contract": "open",
       "situation": "Deux personnes s’installent à table."
+    },
+    {
+      "id": "gram-po-g3-04",
+      "prompt": "De la soupe au stand",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/3788b2e94a72fcc12bdffed0ffbbd9ac4ca870adad5adeb83a63f09df3c0f7ce.webp",
+          "sha256": "3788b2e94a72fcc12bdffed0ffbbd9ac4ca870adad5adeb83a63f09df3c0f7ce",
+          "alt": "Il pose les bols.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/8a03b933082da64663ef46ae6dedf04a1c974dd982b855e81be784093f5f0be7.webp",
+          "sha256": "8a03b933082da64663ef46ae6dedf04a1c974dd982b855e81be784093f5f0be7",
+          "alt": "Elle regarde la soupe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/74ff5c84a7610a3dacff4b189ad6267bb526bd3946010ef524737c92e59b249a.webp",
+          "sha256": "74ff5c84a7610a3dacff4b189ad6267bb526bd3946010ef524737c92e59b249a",
+          "alt": "Elle commande une portion.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ddec078621666352588a3c0f856bc4114121e89b905e1ae6e6fc54d428f86cee.webp",
+          "sha256": "ddec078621666352588a3c0f856bc4114121e89b905e1ae6e6fc54d428f86cee",
+          "alt": "Elle reçoit un bol de soupe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "task": "Observez les images et racontez la scène dans l’ordre. Utilisez « de la » pour commander de la soupe.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "answers": [
+        "Il pose des bols. Elle regarde la soupe chaude, en demande et reçoit un bol.",
+        "— Je voudrais de la soupe, s’il vous plaît."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 41,
+        "partition": "A1 — production orale illustrée"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Une personne commande dans un stand de repas.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous regardez la marmite au stand. Commandez de la soupe."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous servez au stand. Montrez la soupe et proposez un bol."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Bonjour, je voudrais de la soupe, s’il vous plaît."
+        }
+      ],
+      "followUps": [
+        "Vous voulez un peu de pain avec la soupe ?"
+      ]
+    },
+    {
+      "id": "gram-po-g3-05",
+      "prompt": "Des légumes pour la salade",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/cc082dfd64b2cac50e465e854827e9362370fd3d27d2069aaefa2e2bbf8c0037.webp",
+          "sha256": "cc082dfd64b2cac50e465e854827e9362370fd3d27d2069aaefa2e2bbf8c0037",
+          "alt": "Ils vident le panier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c0d56528750b2fe548d47fff406f243253d10b58e3d86048bc8d97bad0267931.webp",
+          "sha256": "c0d56528750b2fe548d47fff406f243253d10b58e3d86048bc8d97bad0267931",
+          "alt": "Ils montrent les légumes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/b078375169171181d1fa0e526ea37a88ec435b3035485da9fe5ed0e7504bc294.webp",
+          "sha256": "b078375169171181d1fa0e526ea37a88ec435b3035485da9fe5ed0e7504bc294",
+          "alt": "Ils choisissent les légumes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/baf09149edcefc75a940e877044f8dc72c27d3a99b1c3868d21d6d0091966b94.webp",
+          "sha256": "baf09149edcefc75a940e877044f8dc72c27d3a99b1c3868d21d6d0091966b94",
+          "alt": "Ils préparent la salade.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites quels légumes elles prennent pour la salade.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "answers": [
+        "Ils vident le panier. Ils montrent les légumes, choisissent ceux du repas, puis préparent la salade.",
+        "— On prend des tomates, des concombres et de la salade."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 42,
+        "partition": "A1 — production orale illustrée"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Deux personnes préparent une salade.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous sortez les légumes du panier. Dites ce que vous avez."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous choisissez les légumes pour la salade. Nommez ceux que vous voulez prendre."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Qu’est-ce qu’on met dans la salade ?"
+        }
+      ],
+      "followUps": [
+        "Est-ce qu’on prend aussi du concombre ?"
+      ]
     }
   ]
 }

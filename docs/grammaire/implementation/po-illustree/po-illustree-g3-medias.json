@@ -84,6 +84,90 @@
           "sha256": "ca193a3383e6674ec2d6d8d7279cdb3b883b45d6e6a3b0b6bad097fc942a239f"
         }
       ]
+    },
+    {
+      "id": "gram-po-g3-04",
+      "niveau": "A1",
+      "titre": "De la soupe au stand",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-04-01.webp",
+          "alt": "Il pose les bols.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3788b2e94a72fcc12bdffed0ffbbd9ac4ca870adad5adeb83a63f09df3c0f7ce"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-04-02.webp",
+          "alt": "Elle regarde la soupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8a03b933082da64663ef46ae6dedf04a1c974dd982b855e81be784093f5f0be7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-04-03.webp",
+          "alt": "Elle commande une portion.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "74ff5c84a7610a3dacff4b189ad6267bb526bd3946010ef524737c92e59b249a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-04-04.webp",
+          "alt": "Elle reçoit un bol de soupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ddec078621666352588a3c0f856bc4114121e89b905e1ae6e6fc54d428f86cee"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g3-05",
+      "niveau": "A1",
+      "titre": "Des légumes pour la salade",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-05-01.webp",
+          "alt": "Ils vident le panier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cc082dfd64b2cac50e465e854827e9362370fd3d27d2069aaefa2e2bbf8c0037"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-05-02.webp",
+          "alt": "Ils montrent les légumes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c0d56528750b2fe548d47fff406f243253d10b58e3d86048bc8d97bad0267931"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-05-03.webp",
+          "alt": "Ils choisissent les légumes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b078375169171181d1fa0e526ea37a88ec435b3035485da9fe5ed0e7504bc294"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-05-04.webp",
+          "alt": "Ils préparent la salade.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "baf09149edcefc75a940e877044f8dc72c27d3a99b1c3868d21d6d0091966b94"
+        }
+      ]
     }
   ]
 }
