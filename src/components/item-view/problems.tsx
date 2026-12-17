@@ -811,7 +811,7 @@ function LogistiqueResponseFields({ response, answer, show }: { response: Logist
     return <div className="logistique-response-fields">{fields.map(line)}</div>
   }
   return <ol className={`logistique-numbered-lines${response.columns === 2 ? ' is-two-columns' : ''}`}>
-    {response.answers.map((value, index) => <li key={index}>
+    {response.answers.map((value, index) => <li key={index} value={response.markers?.[index]}>
       {show ? line(value, 0) : Array.from({ length: response.linesPerAnswer ?? 1 }, (_, lineIndex) => line('', lineIndex))}
     </li>)}
   </ol>

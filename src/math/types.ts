@@ -474,7 +474,7 @@ export type LogistiquePresentation = LogistiqueGapMode | LogistiqueResponsePrese
 export type LogistiqueFormatSelection = LogistiquePresentation | 'tous' | LogistiquePresentation[]
 export type LogistiqueResponseLines =
   | { kind: 'simple'; count: number }
-  | { kind: 'numbered'; answers: string[]; ordered?: boolean; columns?: 2; linesPerAnswer?: number }
+  | { kind: 'numbered'; answers: string[]; markers?: number[]; ordered?: boolean; columns?: 2; linesPerAnswer?: number }
 export type LogistiqueGaps = { answers: string[]; words?: string[]; distractors?: string[] }
 export type LogistiqueGlossaryFigure = { src: string; alt: string; caption?: string }
 export type LogistiqueQuestionImage = {

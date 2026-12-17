@@ -1,4 +1,5 @@
 import { guidedLogistiqueTheory } from './banks/theorie-pratique-v152'
+import flowQuestions from './banks/verifications-flux-v155.json'
 import foundationQuestions from './banks/verifications-bases-v154.json'
 import pilotQuestions from './banks/verifications-pilotes-v151.json'
 import { module100 } from './banks/module-100-v001.generated.ts'
@@ -495,7 +496,7 @@ type UnitContent =
       numberedAnswers?: readonly string[]; orderedAnswers?: boolean; responseLineCount?: number; shortAnswers?: true;
       numberedLinesPerAnswer?: 2 | 3;
       choice?: LogistiqueChoice; pairs?: readonly LogistiquePair[];
-      photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number };
+      photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number; markers?: readonly number[] };
       visualExercise?: LogistiqueVisualExercise }
   | { kind: 'situation'; prompt: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
 
@@ -1795,15 +1796,18 @@ const spatialModulesPublication: LogistiquePublication = {
 function reviewQuestions(
   publication: LogistiquePublication,
   revision: string,
-  questions: Readonly<Record<string, { normal: string; falc: string; theorySection: string; answer?: string }>>,
+  questions: Readonly<Record<string, { normal: string; falc: string; theorySection: string; answer?: string; markers?: readonly number[] }>>,
 ): LogistiquePublication {
   return {
     revision,
     units: publication.units.map(unit => {
       if (unit.kind !== 'verification' || !Object.hasOwn(questions, unit.id)) return unit
-      const { normal, falc, answer, theorySection } = questions[unit.id]!
+      const { normal, falc, answer, theorySection, markers } = questions[unit.id]!
       // Les tableaux, les QCM et les questions évaluées conservent leur corrigé et leur barème.
-      return { ...unit, revision, prompt: normal, wording: { normal, falc }, answer: answer ?? unit.answer, theorySection }
+      return {
+        ...unit, revision, prompt: normal, wording: { normal, falc }, answer: answer ?? unit.answer, theorySection,
+        ...(markers && unit.photoTask && { photoTask: { ...unit.photoTask, markers } }),
+      }
     }),
   }
 }
@@ -1814,6 +1818,8 @@ const illustratedCoursePublication: LogistiquePublication = {
   revision: 'logistique-falc-illustre-v153',
   units: pilotPublication.units.map(unit => unit.kind === 'theorie' ? { ...unit, falcLayout: 'illustre' } : unit),
 }
+
+const foundationPublication = reviewQuestions(illustratedCoursePublication, 'logistique-verifications-bases-v154', foundationQuestions)
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -2048,7 +2054,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   pilotPublication,
   { revision: 'logistique-theorie-pratique-v152', units: pilotPublication.units.map(guidedLogistiqueTheory) },
   illustratedCoursePublication,
-  reviewQuestions(illustratedCoursePublication, 'logistique-verifications-bases-v154', foundationQuestions),
+  foundationPublication,
+  reviewQuestions(foundationPublication, 'logistique-verifications-flux-v155', flowQuestions),
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

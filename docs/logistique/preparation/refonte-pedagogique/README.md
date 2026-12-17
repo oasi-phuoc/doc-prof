@@ -15,7 +15,18 @@ Dans **Version de la théorie**, choisissez **Normal** ou **FALC**. Les ancienne
 
 La version 154 reprend les **148 questions de vérification** des modules 100 et 101 pour les deux diplômes. Dans **Vérification des connaissances**, choisissez le texte en français courant ou en FALC. Le module 100 propose 52 questions sur le travail au dépôt et la façon de réviser. Le module 101 en propose 96 sur l’histoire, les transports et le suivi des marchandises. Les exercices sur les maquettes et les durées utilisent des données fictives. Les questions notées gardent leur barème. Les fiches enregistrées avec une ancienne version gardent leurs consignes.
 
-Pour retrouver les questions liées à une notion, cherchez un mot du titre du cours dans la banque. Avec les 166 questions des modules 307, 308, 406 et 801 revues en version 151, **314 entrées sur 10 574** ont été retravaillées individuellement. Il en reste 10 260 à relire. La validation par des professionnels et les essais en classe restent à faire.
+La [version 155](../../../../src/logistique/banks/verifications-flux-v155.json) reprend **220 questions** en français courant et en FALC, pour les deux diplômes.
+
+| Module | Questions revues | Exemple de tâche |
+|---|---:|---|
+| 102 · Structure de la logistique | 76 | Repérez les conséquences d’une erreur de quantité sur la livraison et la facture. |
+| 103 · Tâches et objectifs de la logistique | 62 | Comparez deux équipes qui livrent à temps avec des durées de travail différentes. |
+| 104 · Flux des marchandises | 78 | Distinguez le stock présent du stock disponible pour une commande. |
+| 616 · Centres de tri | 4 | Suivez le parcours d’un colis dont le code est illisible. |
+
+Dans six exercices des modules 104 et 616, les lignes de réponse reprennent les numéros demandés sur le schéma. Par exemple, pour compléter les étapes 1, 2, 5 et 6, les deux dernières lignes portent les numéros 5 et 6. Ces repères sont fixes dans l’éditeur. Vous pouvez modifier les réponses, le nombre de colonnes et les lignes d’écriture. Les fiches créées avec une ancienne publication gardent leur présentation.
+
+Pour retrouver les questions liées à une notion, cherchez un mot du titre du cours dans la banque. En comptant les 166 questions des modules 307, 308, 406 et 801 revues en version 151, **534 entrées sur 10 574** ont été retravaillées individuellement. Il en reste 10 040 à relire. La validation par des professionnels et les essais en classe restent à faire.
 
 - [Questions et corrigés des modules 100 et 101](../../../../src/logistique/banks/verifications-bases-v154.json)
 - [Objectifs, mots et mises en pratique par module](../../../../src/logistique/banks/theorie-pratique-v152.json)

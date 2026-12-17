@@ -1437,8 +1437,15 @@ test('les formats de comparaison, classement et ordre conservent les données et
   }
 })
 
+// La révision d’une question peut changer, son identifiant reste le même.
+function currentUnitsFrom(revision) {
+  const original = logistiquePublications.find(p => p.revision === 'logistique-' + revision)
+  const ids = new Set(original.units.filter(u => u.revision === revision).map(u => u.id))
+  return currentLogistiquePublication.units.filter(u => ids.has(u.id))
+}
+
 test('les choix multiples et les verdicts restent exacts dans le tirage et dans les recettes', () => {
-  const units = currentLogistiquePublication.units.filter(({ revision }) => revision === 'choix-v011')
+  const units = currentUnitsFrom('choix-v011')
   assert.equal(units.length, 18)
   for (const unit of units) {
     const course = currentLogistiquePublication.units.find(({ module, kind }) => module === unit.module && kind === 'theorie')
@@ -1504,7 +1511,7 @@ test('les documents professionnels gardent leurs sous-questions et leur corrigé
 })
 
 test('les associations textuelles mélangent les définitions sans perdre les paires corrigées', () => {
-  const units = currentLogistiquePublication.units.filter(({ revision }) => revision === 'associations-v013')
+  const units = currentUnitsFrom('associations-v013')
   assert.equal(units.length, 8)
   for (const unit of units) {
     const theory = currentLogistiquePublication.units.find(({ module, kind }) => module === unit.module && kind === 'theorie')
@@ -1541,10 +1548,7 @@ test('les associations textuelles mélangent les définitions sans perdre les pa
 })
 
 test('frises et décisions utilisent les sections du cours et respectent les diplômes', () => {
-  // Les deux frises du module 101 ont une nouvelle formulation en v154. Leurs identifiants restent stables.
-  const original = logistiquePublications.find(p => p.revision === 'logistique-complementaires-v015')
-  const ids = new Set(original.units.filter(u => u.revision === 'complementaires-v015').map(u => u.id))
-  const units = currentLogistiquePublication.units.filter(u => ids.has(u.id))
+  const units = currentUnitsFrom('complementaires-v015')
   assert.equal(units.length, 8)
   for (const unit of units) {
     const theory = currentLogistiquePublication.units.find(({ module, kind }) => module === unit.module && kind === 'theorie')
@@ -3936,15 +3940,24 @@ test('les quatre situations PQ conservent les actions, les références et les q
 })
 
 test('les 148 vérifications des modules 100 et 101 gardent leurs formats, leurs points et leur lien au cours', () => {
-  const before = logistiquePublications.find(p => p.revision === 'logistique-falc-illustre-v153')
-  const after = logistiquePublications.find(p => p.revision === 'logistique-verifications-bases-v154')
+  checkReviewedQuestions('logistique-falc-illustre-v153', 'logistique-verifications-bases-v154', [['100', 52], ['101', 96]])
+})
+
+test('les 220 vérifications des modules 102 à 104 et du tri des colis restent utilisables en AFP et CFC', () => {
+  checkReviewedQuestions('logistique-verifications-bases-v154', 'logistique-verifications-flux-v155',
+    [['102', 76], ['103', 62], ['104', 78], ['616', 4]])
+})
+
+function checkReviewedQuestions(previous, next, counts) {
+  const before = logistiquePublications.find(p => p.revision === previous)
+  const after = logistiquePublications.find(p => p.revision === next)
   assert.deepEqual(after.units.map(u => u.id), before.units.map(u => u.id))
   const revised = after.units.filter((u, i) => u !== before.units[i])
-  assert.equal(revised.length, 148)
+  assert.equal(revised.length, counts.reduce((sum, [, count]) => sum + count, 0))
   for (const mode of ['normal', 'falc']) {
     assert.equal(new Set(revised.map(u => u.wording[mode])).size, revised.length)
   }
-  for (const [code, count] of [['100', 52], ['101', 96]]) {
+  for (const [code, count] of counts) {
     const headings = new Set(after.units.find(u => u.kind === 'theorie' && u.module === code).blocks
       .filter(b => b.kind === 'heading').map(b => b.text))
     const units = revised.filter(u => u.module === code)
@@ -3953,8 +3966,10 @@ test('les 148 vérifications des modules 100 et 101 gardent leurs formats, leurs
       const old = before.units.find(u => u.id === unit.id)
       assert.equal(unit.kind, 'verification')
       assert(headings.has(unit.theorySection), unit.id)
+      const fixedAnswer = old.assessment || old.gaps || old.table || old.pairs || old.choice || old.options || old.numberedAnswers
       assert.deepEqual(unit, { ...old, revision: after.revision, wording: unit.wording, prompt: unit.wording.normal,
-        theorySection: unit.theorySection, answer: old.assessment || old.gaps || old.table ? old.answer : unit.answer })
+        theorySection: unit.theorySection, answer: fixedAnswer ? old.answer : unit.answer,
+        ...(unit.photoTask?.markers && { photoTask: { ...old.photoTask, markers: unit.photoTask.markers } }) })
       assert.notEqual(unit.wording.normal, unit.wording.falc)
       for (const wording of Object.values(unit.wording)) {
         assert.equal(wording.split('___').length - 1, unit.gaps?.answers.length ?? 0, unit.id)
@@ -3965,7 +3980,8 @@ test('les 148 vérifications des modules 100 et 101 gardent leurs formats, leurs
       const type = catalog.logistiqueType('log-' + diploma + '-' + code + '-verification')
       for (const mode of ['normal', 'falc']) {
         const bank = logistiqueQuestionItems(type, [code], after.revision, 'tous', mode)
-        assert.equal(bank.length, count, type.id)
+        const expected = before.units.filter(u => u.kind === 'verification' && u.module === code && u.approvedFor.includes(diploma.toUpperCase()))
+        assert.equal(bank.length, expected.length, type.id)
         for (const unit of units) {
           const item = bank.find(q => q.logistiqueSource.id === unit.id)
           assert.equal(item?.prompt, unit.wording[mode], unit.id)
@@ -3974,5 +3990,40 @@ test('les 148 vérifications des modules 100 et 101 gardent leurs formats, leurs
         }
       }
     }
+  }
+}
+
+test('les numéros du schéma suivent la question jusque dans le corrigé, l’éditeur et les fiches enregistrées', () => {
+  const { createElement } = require('react')
+  const { renderToStaticMarkup } = require('react-dom/server')
+  const { StackedPrompt } = load(root + '/src/components/item-view/problems.tsx')
+  const { LogistiqueResponseEditor } = load(root + '/src/components/generator/LogistiqueResponseEditor.tsx')
+  const { validLogistiqueResponseLines } = load(root + '/src/logistique/responses.ts')
+  const revision = 'logistique-verifications-flux-v155'
+  const expected = { 104: [[1, 2, 5, 6], [3, 4, 5, 6]], 616: [[2, 4, 6, 8], [1, 3, 5, 7], [2, 3, 6, 7], [1, 4, 5, 8]] }
+  for (const [code, sequences] of Object.entries(expected)) {
+    const page = config('AFP', code, 'verification')
+    const type = catalog.logistiqueType(page.exerciseType)
+    const items = logistiqueQuestionItems(type, [code], revision, 'tous').filter(item => item.logistiqueResponseLines?.markers)
+    assert.deepEqual(items.map(item => item.logistiqueResponseLines.markers), sequences)
+    for (const item of items) {
+      const response = item.logistiqueResponseLines
+      const { markers, answers } = response
+      assert.equal(item.answer, answers.map((text, i) => markers[i] + '. ' + text + '.').join(' '))
+      for (const mode of ['student', 'answers']) {
+        const html = renderToStaticMarkup(createElement(StackedPrompt, { item, mode }))
+        assert.deepEqual([...html.matchAll(/<li value="(\d+)"/g)].map(m => Number(m[1])), markers)
+      }
+      const editor = renderToStaticMarkup(createElement(LogistiqueResponseEditor, { response, onChange() {} }))
+      assert.deepEqual([...editor.matchAll(/Réponse (\d+)/g)].map(m => Number(m[1])), markers)
+      const [frozen] = freezeLogistiquePages([{ ...page, logistiqueBankRevision: revision, libreItems: [item] }])
+      assert(validLogistiquePages([frozen]))
+      assert.deepEqual(buildPage(frozen, 91).items[0].logistiqueResponseLines, response)
+      for (const invalid of [[1, 2], [1, 2, 2, 3], [0, 1, 2, 3], [1, 2, 3, 4.5]]) {
+        assert(!validLogistiqueResponseLines({ ...response, markers: invalid }))
+      }
+    }
+    const previous = logistiqueQuestionItems(type, [code], 'logistique-verifications-bases-v154', 'tous')
+    assert(!previous.some(item => item.logistiqueResponseLines?.markers))
   }
 })

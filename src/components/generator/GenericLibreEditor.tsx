@@ -241,7 +241,9 @@ export function GenericLibreEditor({
                   logistiqueResponseLines,
                   ...(logistiqueResponseLines.kind === 'numbered' && response.kind === 'numbered' &&
                       logistiqueResponseLines.answers !== response.answers && {
-                    answer: logistiqueResponseLines.answers.join('\n'), libreCorrectionPending: true,
+                    answer: logistiqueResponseLines.answers.map((text, i) =>
+                      logistiqueResponseLines.markers ? `${logistiqueResponseLines.markers[i]}. ${text}` : text).join('\n'),
+                    libreCorrectionPending: true,
                   }),
                 })} />}
               {item.logistiqueTable && <LogistiqueTableEditor table={item.logistiqueTable} photos={modulePhotos}

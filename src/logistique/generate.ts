@@ -31,11 +31,12 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
     ...('theorySection' in unit && unit.theorySection && { theorySection: unit.theorySection }) }
   const documentPoints = 'table' in unit ? logistiqueCasePoints(unit.table) : undefined
   if (unit.kind === 'verification' && unit.photoTask) {
-    const { presentation: photoPresentation, image, lines } = unit.photoTask
+    const { presentation: photoPresentation, image, lines, markers } = unit.photoTask
     return [{ logistiqueSource, layout: 'text', prompt: unit.prompt, answer: unit.answer,
       logistiquePhotoPresentation: photoPresentation, logistiqueImage: image,
       logistiqueResponseLines: unit.numberedAnswers
         ? { kind: 'numbered', answers: [...unit.numberedAnswers], ordered: unit.orderedAnswers,
+          ...(markers && { markers: [...markers] }),
           ...(unit.numberedLinesPerAnswer && { linesPerAnswer: unit.numberedLinesPerAnswer }),
           ...(unit.shortAnswers && { columns: 2 }) }
         : { kind: 'simple', count: lines } }]
