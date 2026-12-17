@@ -6,6 +6,8 @@ Le [répertoire CSV](mots-illustrables.csv) contient 255 mots illustrés pour le
 
 Les entrées ont été comparées aux libellés de lecture, aux autres listes d’appui, aux mots des phrases et au registre d’images, avec une vérification des accents, de la ligature œ et des pluriels simples. Chacun des 255 mots dispose d’une image WebP transparente dans `public/lib/images/vocabulaire` et d’un MP3 individuel dans `public/lib/audio/vocabulaire`. Les deux domaines utilisent les mêmes fichiers pour les exercices illustrés et les écoutes. Les mots rares, comme « hexapode », peuvent servir à compléter une leçon peu fournie.
 
+Chaque illustration est générée séparément sur fond transparent, à raison d’un original PNG par mot. Pour les fiches, l’image entière est redimensionnée en conservant ses proportions et centrée dans un cadre WebP de 800 × 600 pixels. Pour les prochains ajouts, gardez ce cadrage et évitez tout découpage de planches.
+
 Le répertoire réutilise 23 pistes existantes. Les 232 nouvelles pistes ont été synthétisées avec la voix française Denise à une vitesse réduite de 25 %. Les pauses sont ajustées aux extrémités du mot. Pour des mots comme « lapereau » et « matelot », la prise retenue fait entendre le e intérieur pour correspondre au découpage de la fiche.
 
 ## Banque partagée
