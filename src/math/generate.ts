@@ -174,6 +174,7 @@ import type {
   WorksheetPage,
 } from './types'
 import { generateItems } from './generate-items'
+import { compositeTemplateItem } from './perimetre-compose'
 import { conversionPracticeItem } from './conversion-practice'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { headingForSlice } from './page-break-heading'
@@ -852,6 +853,7 @@ export function buildPage(
       block.libreItems.every(item => !item.worksheetPractice?.equalResults)
     const outdatedInstruction =
       oldSuperpositionInstruction ||
+      block.exerciseType === 'perimetres-composees' && savedInstruction?.includes('Pour les contours à pas, les petits traits séparent les pas.') ||
       block.exerciseType === 'conversions-volume-capacite' &&
         savedInstruction === 'Utilisez les équivalences entre volumes et capacités pour convertir chaque quantité.' ||
       block.exerciseType === MEASURE_SEGMENTS &&
@@ -1051,6 +1053,11 @@ export function buildPage(
     const items = (coordinateChoiceBoard ? result.items.map((generated, index) => restoreQuadrantBoard(generated, displayedItems[index]))
       : [SNACK_TABLE, reperageExercises.positions].includes(block.exerciseType)
       ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
+      if (block.exerciseType === 'perimetres-composees' && originalItem.compositeScene?.labels.length === 0 &&
+        originalItem.compositeTemplate !== undefined) {
+        const replacement = compositeTemplateItem(originalItem.compositeTemplate, createRng(blockGenerationSeed + index), block.difficulty)
+        if (replacement) return { ...originalItem, ...replacement }
+      }
       if (originalItem.conversionPractice?.kind === 'bridge' && originalItem.layout === 'text') {
         return { ...originalItem, ...conversionPracticeItem(originalItem.conversionPractice) }
       }

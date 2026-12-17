@@ -8414,8 +8414,8 @@ svg[data-diagram-source='ready'] { display: none !important; }
 }
 [data-perimeter-outline] .geo-block:not(.geo-dual) > .geometry-figure { align-self:center }
 .worksheet-sheet [data-perimeter-outline] .geometry-figure.composite-figure.has-positioned-measures {
-  width:min(100%, 96mm);
-  padding:0 2.4em;
+  width:min(100%, 110mm);
+  padding:0;
 }
 [data-perimeter-outline] { --perimeter-ink:#252832; print-color-adjust:exact }
 [data-perimeter-outline="black"] { --perimeter-ink:#171717 }
@@ -8434,7 +8434,7 @@ svg[data-diagram-source='ready'] { display: none !important; }
   stroke:var(--perimeter-ink) !important;
 }
 .a5-half [data-perimeter-outline] .geometry-figure.composite-figure.has-positioned-measures {
-  width:min(100%, 75mm);
+  width:min(100%, 89mm);
 }
 
 /* Presentation options apply to the shared preview and print sheet. */

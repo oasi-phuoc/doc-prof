@@ -50,12 +50,11 @@ function Right({ r }: { r: CompositeRight }) {
 
 export function CompositeFigure({ scene }: { scene: CompositeScene }) {
   return (
-    <MeasuredDiagram className="geometry-figure cotee composite-figure" viewBox="-48 -63 356 313" label="Figure composée" overlay>
+    <MeasuredDiagram className="geometry-figure cotee composite-figure" viewBox="-54 -46 368 282" label="Figure composée" overlay>
       <path
         data-perimeter-edge=""
         d={scene.outline}
-        fill="currentColor"
-        fillOpacity="0.11"
+        fill="none"
         fillRule="evenodd"
         stroke="currentColor"
         strokeWidth="2.2"

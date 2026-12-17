@@ -1119,7 +1119,7 @@ export const exerciseTypes: ExerciseType[] = [
     'perimetres',
     'Figures composées',
     'Périmètre de figures assemblées (polygones, encoches, arcs). Traits égaux et côtés à déduire.',
-    'Calculez le périmètre de chaque figure. Pour les contours à pas, les petits traits séparent les pas. Sur les autres figures, les mêmes marques indiquent des longueurs égales. Prenez π = 3,14 si besoin.',
+    'Calculez le périmètre de chaque figure. Les mêmes marques indiquent des longueurs égales. Prenez π = 3,14 si besoin.',
     'geo',
     { preferredColumns: 2 },
   ),
