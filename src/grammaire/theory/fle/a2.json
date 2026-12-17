@@ -13,8 +13,8 @@
     ],
     "situation": "Au magasin, Karim rend un téléphone.",
     "scene": ["Quel téléphone voulez-vous renvoyer ?", "Mon [nouveau] téléphone [noir]."],
-    "image": "/lib/images/vocabulaire/technologie/smartphone.webp",
-    "alt": "Un téléphone portable.",
+    "image": "/lib/images/grammaire/fle/a2-l01-1-decouverte.webp",
+    "alt": "Karim montre son téléphone noir à la vendeuse. La boîte est ouverte sur le comptoir.",
     "methode": [
       ["Je nomme l’objet.", "{un téléphone}"],
       ["Je précise sa couleur après le nom.", "un {téléphone} [noir]"],
@@ -37,15 +37,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/technologie/telephone-portable.webp",
-        "alt": "un téléphone portable",
+        "image": "/lib/images/grammaire/fle/a2-l01-1-usage-1.webp",
+        "alt": "Karim sort son nouveau téléphone noir de sa boîte.",
         "quantite": 1,
         "question": "Quel appareil renvoyez-vous ?",
         "reponse": "Mon [nouveau] téléphone."
       },
       {
-        "image": "/lib/images/vocabulaire/electromenager/lave-linge.webp",
-        "alt": "le lave-linge",
+        "image": "/lib/images/grammaire/fle/a2-l01-1-usage-2.webp",
+        "alt": "Karim présente le lave-linge neuf, encore protégé pour le transport.",
         "quantite": 1,
         "question": "Quel appareil achetez-vous ?",
         "reponse": "Un lave-linge [neuf]."
@@ -77,8 +77,8 @@
     ],
     "situation": "Lina téléphone juste après la fermeture du métro.",
     "scene": ["Tu es dans le métro ?", "Non, la station [vient de fermer]."],
-    "image": "/lib/images/vocabulaire/transports/métro.webp",
-    "alt": "Le métro.",
+    "image": "/lib/images/grammaire/fle/a2-l02-1-decouverte.webp",
+    "alt": "Lina téléphone devant la grille fermée du métro.",
     "methode": [
       ["L’action est déjà finie.", "{fermer} → la station est fermée"],
       ["Je précise que c’est tout récent.", "{la station} → [vient de]"],
@@ -102,15 +102,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/transports/bus.webp",
-        "alt": "bus",
+        "image": "/lib/images/grammaire/fle/a2-l02-1-usage-1.webp",
+        "alt": "Le bus s’éloigne de l’arrêt. Le banc est vide.",
         "quantite": 1,
         "question": "Où est le bus ?",
         "reponse": "Il [vient de] partir."
       },
       {
-        "image": "/lib/images/vocabulaire/transports/tramway.webp",
-        "alt": "le tramway",
+        "image": "/lib/images/grammaire/fle/a2-l02-1-usage-2.webp",
+        "alt": "Lina vient de descendre du tram. Elle marche sur le quai.",
         "quantite": 1,
         "question": "Tu es dans le tram ?",
         "reponse": "Je [viens de] descendre."
@@ -142,8 +142,8 @@
     ],
     "situation": "Karim téléphone pour visiter un petit logement.",
     "scene": ["Vous [allez visiter] le studio quand ?", "Je [vais venir] demain à 16 h."],
-    "image": "/lib/images/grammaire/communication/k2-02-un-homme-examine-une-annonce-de-logement.webp",
-    "alt": "Un homme lit une annonce de logement.",
+    "image": "/lib/images/grammaire/fle/a2-l03-1-decouverte.webp",
+    "alt": "Karim téléphone en regardant une annonce pour un studio.",
     "methode": [
       ["Je nomme mon projet.", "{visiter le studio}"],
       ["Je choisis la forme de « aller ».", "{je} → [vais]"],
@@ -167,14 +167,14 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/objets/cle.webp",
-        "alt": "la clé",
+        "image": "/lib/images/grammaire/fle/a2-l03-1-usage-1.webp",
+        "alt": "Le propriétaire va remettre la clé à la locataire.",
         "quantite": 1,
         "question": "Que va faire le propriétaire ?",
         "reponse": "Il [va] donner les clés."
       },
       {
-        "image": "/lib/images/grammaire/communication/futur-proche-01-deux-femmes-parlent-pres-des-cartons-de-demenagement.webp",
+        "image": "/lib/images/grammaire/fle/a2-l03-1-usage-2.webp",
         "alt": "Deux femmes préparent les cartons du déménagement.",
         "quantite": 1,
         "question": "Et vous, samedi ?",
@@ -207,8 +207,8 @@
     ],
     "situation": "Au guichet, Lina parle de sa lettre.",
     "scene": ["Vous [avez envoyé] la copie du bail ?", "Oui, j’[ai posté] la lettre hier."],
-    "image": "/lib/images/grammaire/theorie/entrer-a-la-poste-avec-une-lettre.webp",
-    "alt": "Une personne apporte une lettre à la poste.",
+    "image": "/lib/images/grammaire/fle/a2-l04-1-decouverte.webp",
+    "alt": "Au guichet, Lina et l’employé tiennent le reçu. La lettre est sur le comptoir.",
     "methode": [
       ["Je repère l’action passée.", "{hier} → poster une lettre"],
       ["Je mets « avoir » avec « je ».", "{je} + avoir → j’[ai]"],
@@ -232,15 +232,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/argent-administration/enveloppe.webp",
-        "alt": "enveloppe",
+        "image": "/lib/images/grammaire/fle/a2-l04-1-usage-1.webp",
+        "alt": "Lina glisse sa lettre dans la boîte aux lettres jaune.",
         "quantite": 1,
         "question": "Tu as envoyé le bail ?",
         "reponse": "J’[ai envoyé] une copie."
       },
       {
-        "image": "/lib/images/vocabulaire/argent-administration/tampon.webp",
-        "alt": "le tampon",
+        "image": "/lib/images/grammaire/fle/a2-l04-1-usage-2.webp",
+        "alt": "L’employée pose un tampon rouge sur l’enveloppe.",
         "quantite": 1,
         "question": "Qui a mis le tampon ?",
         "reponse": "L’employée [a tamponné] la lettre."
@@ -272,8 +272,8 @@
     ],
     "situation": "Une équipe prépare une exposition de photos.",
     "scene": ["Les photos sont encore à la gare ?", "Non, elles [sont arrivées] à la bibliothèque."],
-    "image": "/lib/images/vocabulaire/loisirs/exposition.webp",
-    "alt": "Une exposition.",
+    "image": "/lib/images/grammaire/fle/a2-l05-1-decouverte.webp",
+    "alt": "Deux personnes sortent des photos de montagne d’un carton à la bibliothèque.",
     "methode": [
       ["Je repère ce qui arrive.", "les photos → {elles}"],
       ["Je choisis la forme de « être ».", "{elles} → [sont]"],
@@ -295,15 +295,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/fle/gare-train-quai.webp",
-        "alt": "Un homme et sa valise sur le quai de la gare.",
+        "image": "/lib/images/grammaire/fle/a2-l05-1-usage-1.webp",
+        "alt": "À la gare, le guide salue Lina. Il tire sa valise sur le quai.",
         "quantite": 1,
         "question": "Où est le guide ?",
         "reponse": "Il [est arrivé] à la gare."
       },
       {
-        "image": "/lib/images/vocabulaire/ville/bibliotheque.webp",
-        "alt": "une bibliothèque",
+        "image": "/lib/images/grammaire/fle/a2-l05-1-usage-2.webp",
+        "alt": "Les photos sont posées contre une étagère de la bibliothèque. Le carton est ouvert.",
         "quantite": 1,
         "question": "Et les photos ?",
         "reponse": "Elles [sont arrivées] ici."
@@ -335,8 +335,8 @@
     ],
     "situation": "Deux amis organisent un repas au parc.",
     "scene": ["[Tu viens] au pique-nique ?", "Oui. [Est-ce que tu] viens aussi à midi ?"],
-    "image": "/lib/images/gattegno/verbe-pique-niquer.webp",
-    "alt": "Un pique-nique.",
+    "image": "/lib/images/grammaire/fle/a2-l06-1-decouverte.webp",
+    "alt": "Au parc, une femme porte un panier de pique-nique. Elle parle avec un ami.",
     "methode": [
       ["Je choisis à qui je parle.", "{un ami} → [tu]"],
       ["Je pose une question à mon ami.", "[Tu viens] au parc ?"],
@@ -359,15 +359,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ville/parc.webp",
-        "alt": "parc",
+        "image": "/lib/images/grammaire/fle/a2-l06-1-usage-1.webp",
+        "alt": "Lina rejoint son amie qui lui fait signe près du banc.",
         "quantite": 1,
         "question": "À une amie",
         "reponse": "[Tu viens] au parc ?"
       },
       {
-        "image": "/lib/images/vocabulaire/plantes/bouquet.webp",
-        "alt": "le bouquet",
+        "image": "/lib/images/grammaire/fle/a2-l06-1-usage-2.webp",
+        "alt": "Sara parle à la responsable qui tient un bouquet de fleurs.",
         "quantite": 1,
         "question": "À la responsable",
         "reponse": "[Apportez-vous] les fleurs ?"
@@ -399,8 +399,8 @@
     ],
     "situation": "Lina propose une sortie à la médiathèque.",
     "scene": ["Tu vas à la médiathèque ?", "Oui, j’[y] vais mardi à 18 h."],
-    "image": "/lib/images/vie-scolaire/lieux/entrer-a-la-bibliotheque.webp",
-    "alt": "Deux femmes échangent un livre à la bibliothèque.",
+    "image": "/lib/images/grammaire/fle/a2-l07-1-decouverte.webp",
+    "alt": "Un livre à la main, Lina montre l’entrée de la médiathèque à son amie.",
     "methode": [
       ["Je repère le lieu.", "Je vais {à la médiathèque}."],
       ["Je remplace ce lieu par « y ».", "{à la médiathèque} → [y]"],
@@ -422,15 +422,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ville/parc.webp",
-        "alt": "parc",
+        "image": "/lib/images/grammaire/fle/a2-l07-1-usage-1.webp",
+        "alt": "Lina passe la grille du parc et avance sur le chemin.",
         "quantite": 1,
         "question": "Tu vas au parc ?",
         "reponse": "Oui, j’[y] vais."
       },
       {
-        "image": "/lib/images/grammaire/fle/gare-train-quai.webp",
-        "alt": "Un voyageur attend sur le quai, entre le train et la gare.",
+        "image": "/lib/images/grammaire/fle/a2-l07-1-usage-2.webp",
+        "alt": "Lina regarde sa montre sur le quai de la gare.",
         "quantite": 1,
         "question": "On se voit à la gare ?",
         "reponse": "Je t’[y] attends."
@@ -462,8 +462,8 @@
     ],
     "situation": "Les voisins préparent une fête pour vendredi.",
     "scene": ["Vous [arriverez] quand à la fête ?", "Nous [arriverons] vendredi à 18 h."],
-    "image": "/lib/images/grammaire/communication/imparfait-ou-pc-07-une-femme-sert-un-gateau-dans-la-salle-commune.webp",
-    "alt": "Une fête dans une salle commune.",
+    "image": "/lib/images/grammaire/fle/a2-l08-1-decouverte.webp",
+    "alt": "Les voisins préparent la fête avec des invitations, des fanions et un ballon.",
     "methode": [
       ["Je nomme l’action prévue.", "{arriver}"],
       ["Je choisis la fin pour « nous ».", "{nous} → [ons]"],
@@ -487,15 +487,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/objets/cadeau.webp",
-        "alt": "le cadeau",
+        "image": "/lib/images/grammaire/fle/a2-l08-1-usage-1.webp",
+        "alt": "Une femme tend un cadeau rouge avec un ruban doré.",
         "quantite": 1,
         "question": "Que feras-tu demain ?",
         "reponse": "J’apporter[ai] un cadeau."
       },
       {
-        "image": "/lib/images/vocabulaire/loisirs/barbecue.webp",
-        "alt": "le barbecue",
+        "image": "/lib/images/grammaire/fle/a2-l08-1-usage-2.webp",
+        "alt": "Un voisin ouvre le barbecue. L’autre apporte les brochettes.",
         "quantite": 1,
         "question": "Et les voisins ?",
         "reponse": "Ils préparer[ont] le barbecue."
@@ -527,8 +527,8 @@
     ],
     "situation": "À l’école, un père présente la personne qui aide son fils.",
     "scene": ["Qui est cette dame ?", "C’est la personne [qui] aide mon fils."],
-    "image": "/lib/images/grammaire/communication/j7-09-une-femme-presente-le-programme-dune-sortie-a-lecole.webp",
-    "alt": "Une femme présente un programme à l’école.",
+    "image": "/lib/images/grammaire/fle/a2-l09-1-decouverte.webp",
+    "alt": "Un père montre la personne qui aide son fils à écrire.",
     "methode": [
       ["Je repère la personne.", "{Léa} aide mon fils."],
       ["Léa fait l’action.", "{Léa} → [qui] aide mon fils"],
@@ -551,15 +551,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/agenda.webp",
-        "alt": "agenda",
+        "image": "/lib/images/grammaire/fle/a2-l09-1-usage-1.webp",
+        "alt": "Une jeune femme fouille son sac. Son agenda rouge est sur la table.",
         "quantite": 1,
         "question": "Quel agenda ?",
         "reponse": "Celui [que] je cherche."
       },
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/élève.webp",
-        "alt": "l’élève",
+        "image": "/lib/images/grammaire/fle/a2-l09-1-usage-2.webp",
+        "alt": "Un élève arrive dans la classe. Il lève la main pour dire bonjour.",
         "quantite": 1,
         "question": "Quel élève ?",
         "reponse": "Celui [qui] arrive."
@@ -591,8 +591,8 @@
     ],
     "situation": "Sara veut donner un vélo à une association.",
     "scene": ["Tu [t’es renseignée], Sara ?", "Oui, je [me suis renseignée] sur les dons."],
-    "image": "/lib/images/grammaire/communication/imparfait-ou-pc-09-deux-adultes-regardent-le-frein-dun-velo.webp",
-    "alt": "Deux adultes regardent un vélo à réparer.",
+    "image": "/lib/images/grammaire/fle/a2-l10-1-decouverte.webp",
+    "alt": "Sara montre son vélo à une bénévole de l’association.",
     "methode": [
       ["Sara parle d’elle.", "{Sara} → je [me]"],
       ["Elle raconte une action passée.", "je me → je [me suis]"],
@@ -616,15 +616,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/livre.webp",
-        "alt": "livre",
-        "quantite": 2,
+        "image": "/lib/images/grammaire/fle/a2-l10-1-usage-1.webp",
+        "alt": "Sara présente deux livres à un bénévole.",
+        "quantite": 1,
         "question": "Et pour donner ces livres ?",
         "reponse": "Je [me suis renseignée]."
       },
       {
-        "image": "/lib/images/vocabulaire/actions/aider-aux-devoirs.webp",
-        "alt": "l’aide aux devoirs",
+        "image": "/lib/images/grammaire/fle/a2-l10-1-usage-2.webp",
+        "alt": "Sara et un ami se renseignent auprès d’une bénévole sur l’aide aux élèves.",
         "quantite": 1,
         "question": "Et pour aider les élèves ?",
         "reponse": "Nous [nous sommes renseignés]."
@@ -656,8 +656,8 @@
     ],
     "situation": "À midi, un client attend son repas.",
     "scene": ["Mon plat sera prêt [dans] combien de temps ?", "[Dans] 20 minutes."],
-    "image": "/lib/images/grammaire/communication/j7-08-un-client-parle-avec-une-cuisiniere-pres-du-menu.webp",
-    "alt": "Un client s’informe sur le menu.",
+    "image": "/lib/images/grammaire/fle/a2-l11-1-decouverte.webp",
+    "alt": "Au restaurant, le client montre sa montre à la cuisinière.",
     "methode": [
       ["Ma commande est déjà passée.", "J’ai commandé [il y a] 5 min."],
       ["Mon attente continue.", "J’attends [depuis] 5 min."],
@@ -679,15 +679,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/heure-horloge/midi.webp",
-        "alt": "midi",
+        "image": "/lib/images/grammaire/fle/a2-l11-1-usage-1.webp",
+        "alt": "Il est midi. La cuisinière remue le contenu de la casserole.",
         "quantite": 1,
         "question": "Il est midi. Et le plat ?",
         "reponse": "Il sera prêt [dans] 20 min."
       },
       {
-        "image": "/lib/images/vocabulaire/cuisine/casserole.webp",
-        "alt": "la casserole",
+        "image": "/lib/images/grammaire/fle/a2-l11-1-usage-2.webp",
+        "alt": "Les légumes cuisent dans une casserole. Le minuteur indique dix minutes.",
         "quantite": 1,
         "question": "Combien de temps cuire ?",
         "reponse": "Je cuis [pendant] 10 min."
