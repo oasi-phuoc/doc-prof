@@ -88,3 +88,49 @@ test('Chaque mot écouté correspond à la transcription de la banque de vocabul
     assert.ok(catalog[url].transcripts.some(t => normalize(t.text) === normalize(word)), word)
   }
 })
+
+test('Les prolongements de chaque leçon existent dans la bonne compétence et au bon niveau', () => {
+  const path = root + '/src/grammaire/theory/fle/'
+  const { communicationChoices, grammarChoices, skills, listeningTracks } = load(path + 'banks')
+  const supports = load(path + 'supports.json')
+  const drills = load(path + 'entrainements.json')
+  assert.deepEqual(Object.keys(supports).sort(), courses.map(c => c.id).sort())
+  assert.deepEqual(Object.keys(drills).sort(), fleSheets.map(s => s.id).sort())
+  const seen = new Set()
+  for (const course of courses) {
+    for (const skill of Object.keys(skills)) {
+      const choices = communicationChoices(course, skill)
+      assert.ok(choices.length >= 2, course.id + skill)
+      assert.deepEqual(choices.map(c => c.key), supports[course.id][skill])
+      for (const choice of choices) {
+        assert.ok(!seen.has(choice.key), choice.key)
+        seen.add(choice.key)
+        assert.equal(choice.support.level, course.level)
+        if (skill === 'CO') {
+          assert.ok(listeningTracks(choice.support).length > 0)
+          for (const src of listeningTracks(choice.support)) {
+            assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
+          }
+        } else {
+          const unit = choice.support.bank.units.find(u => u.id === choice.support.id)
+          assert.ok(unit)
+          for (const img of unit.imageSupports ?? []) assert.ok(fs.statSync(root + '/public' + img.src).size > 500)
+        }
+      }
+    }
+    for (const sheet of course.sheets) {
+      const choices = grammarChoices(sheet)
+      assert.deepEqual(choices.map(c => c.key), drills[sheet.id])
+      for (const { bank, type } of choices) {
+        assert.equal(bank.activityId, type.id)
+        assert.equal(bank.level, course.level)
+        assert.ok(bank.units.length >= 6)
+      }
+    }
+  }
+  for (const skill of Object.keys(skills)) {
+    const rows = communicationChoices('B1', skill)
+    assert.ok(rows.length)
+    assert.ok(rows.every(row => row.support.level === 'B1'))
+  }
+})

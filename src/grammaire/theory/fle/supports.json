@@ -1,0 +1,1339 @@
+{
+  "a1-l01": {
+    "CO": [
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste005",
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste011",
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste012",
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste013",
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste014",
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste015",
+      "gram-ex-a1-co-theme:A1:gram-co-bonjour-a11-045",
+      "gram-ex-a1-co-theme:A1:gram-co-bonjour-a11-056",
+      "gram-ex-a1-co-theme:A1:gram-co-bonjour-a11-057",
+      "gram-ex-co-rencontres-co-theme:A1:gram-co-bonjour-a11-020",
+      "gram-ex-a1-co-theme:A1:tcf-edito-csc-016",
+      "gram-ex-co-rencontres-co-theme:A1:gram-co-communication-progressive-a1-033",
+      "gram-ex-co-rencontres-co-theme:A1:gram-co-communication-progressive-a1-complement-007",
+      "gram-ex-co-rencontres-co-theme:A1:gram-co-communication-progressive-a1-complement-004",
+      "gram-ex-co-travail-co-theme:A1:gram-co-bonjour-a11-068",
+      "gram-ex-d3-co-theme:A1:gram-co-bonjour-a12-016",
+      "gram-ex-co-loisirs-co-theme:A1:gram-co-communication-progressive-a1-complement-222"
+    ],
+    "CE": [
+      "gram-ex-a1-ce-texte:A1:a1-ce-nouvelle-classe",
+      "gram-ex-a1-ce-texte:A1:a1-ce-correspondant",
+      "gram-ex-a1-ce-texte:A1:a1-ce-entretien-stage",
+      "gram-ex-avoir-curriculum-bonjour-a11-l3:A1:gram-ex-avoir-curriculum-bonjour-a11-l3-1"
+    ],
+    "PO": [
+      "gram-ex-a1-po-images:A1:gram-po-a1-03",
+      "gram-ex-a1-po-images:A1:gram-po-a1-02",
+      "gram-ex-a1-po-images:A1:a1-po-images-cours-dessin",
+      "gram-ex-a6-curriculum-p:A1:gram-po-a6-09",
+      "gram-ex-a3-curriculum-p:A1:gram-po-a3-07"
+    ],
+    "PE": [
+      "gram-ex-a1-formulaire:A1:a1-formulaire-cours-cuisine",
+      "gram-ex-a1-formulaire:A1:a1-formulaire-cours-dessin",
+      "gram-ex-a1-formulaire:A1:a1-formulaire-bibliotheque",
+      "gram-ex-b2-ecrire:A1:b2-a1-production-004",
+      "gram-ex-a1-portrait:A1:a1-portrait-cours-dessin"
+    ]
+  },
+  "a1-l02": {
+    "CO": [
+      "gram-ex-famille-co-theme:A1:gram-co-famille-piste016",
+      "gram-ex-famille-co-theme:A1:gram-co-famille-piste022",
+      "gram-ex-famille-co-theme:A1:gram-co-famille-piste023",
+      "gram-ex-famille-co-theme:A1:gram-co-famille-piste024",
+      "gram-ex-famille-co-theme:A1:gram-co-famille-piste025",
+      "gram-ex-famille-co-theme:A1:gram-co-famille-piste026",
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste227",
+      "gram-ex-famille-co-theme:A1:tcf-edito-csc-027-2",
+      "gram-ex-famille-co-theme:A1:tcf-edito-csc-027-4",
+      "gram-ex-famille-co-theme:A1:gram-co-bonjour-a12-043",
+      "gram-ex-f7-co-theme:A1:gram-co-communication-progressive-a1-053"
+    ],
+    "CE": [
+      "gram-ex-famille-fam-photo:A1:famille-fam-photo-album",
+      "gram-ex-famille-fam-faire-part:A1:famille-faire-part-liste",
+      "gram-ex-famille-fam-photo:A1:famille-fam-photo-dialogue",
+      "gram-ex-description-physique-communication-ce:A1:gram-ex-description-physique-communication-ce-a1-accueil-atelier"
+    ],
+    "PO": [
+      "gram-ex-famille-curriculum-p:A1:gram-po-famille-04",
+      "gram-ex-famille-curriculum-p:A1:gram-po-famille-01",
+      "gram-ex-famille-curriculum-p:A1:gram-po-famille-09",
+      "gram-ex-description-physique-communication-po:A1:gram-ex-description-physique-communication-po-a1-ana-lunettes"
+    ],
+    "PE": [
+      "gram-ex-famille-fam-pe:A1:famille-written-photo-aya",
+      "gram-ex-famille-fam-pe:A1:famille-written-album-lina",
+      "gram-ex-description-physique-communication-pe:A1:gram-ex-description-physique-communication-pe-a1-ana-lunettes",
+      "gram-ex-description-physique-communication-pe:A1:gram-ex-description-physique-communication-pe-a1-thomas-longueur"
+    ]
+  },
+  "a1-l03": {
+    "CO": [
+      "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste027",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste033",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste034",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste035",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste036",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste037",
+      "gram-ex-co-fetes-co-theme:A1:tcf-edito-csc-038",
+      "gram-ex-co-inviter-co-theme:A1:gram-co-communication-progressive-a1-040",
+      "gram-ex-co-inviter-co-theme:A1:gram-co-communication-progressive-a1-041",
+      "gram-ex-co-inviter-co-theme:A1:gram-co-communication-progressive-a1-043",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-communication-progressive-a1-061",
+      "gram-ex-co-inviter-co-theme:A1:gram-co-bonjour-a12-062",
+      "gram-ex-co-inviter-co-theme:A1:tcf-edito-csc-069",
+      "gram-ex-f7-co-theme:A1:gram-co-communication-progressive-a1-030",
+      "gram-ex-co-exclamation-co-theme:A1:gram-co-communication-progressive-a1-050",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-bonjour-a12-045"
+    ],
+    "CE": [
+      "gram-ex-f3-communication-ce:A1:gram-ex-f3-communication-ce-a1-repas",
+      "gram-ex-famille-fam-email:A1:famille-fam-email-anniversaire",
+      "gram-ex-famille-fam-email:A1:famille-fam-email-retard",
+      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-anniversaire"
+    ],
+    "PO": [
+      "gram-ex-f3-curriculum-s:A1:gram-ex-f3-curriculum-s-a1-diner-oui",
+      "gram-ex-f3-curriculum-s:A1:gram-ex-f3-curriculum-s-a1-repas-non",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-17",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-050",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-020"
+    ],
+    "PE": [
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-diner-oui",
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-repas-non",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-031",
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-repas-oui"
+    ]
+  },
+  "a1-l04": {
+    "CO": [
+      "gram-ex-co-logement-co-theme:A1:gram-co-logement-piste038",
+      "gram-ex-co-logement-co-theme:A1:gram-co-logement-piste044",
+      "gram-ex-co-logement-co-theme:A1:gram-co-logement-piste045",
+      "gram-ex-co-logement-co-theme:A1:gram-co-logement-piste046",
+      "gram-ex-co-logement-co-theme:A1:gram-co-logement-piste047",
+      "gram-ex-co-logement-co-theme:A1:gram-co-logement-piste048",
+      "gram-ex-co-logement-co-theme:A1:gram-co-bonjour-a12-017",
+      "gram-ex-co-logement-co-theme:A1:gram-co-communication-progressive-a1-028",
+      "gram-ex-co-logement-co-theme:A1:gram-co-communication-progressive-a1-066"
+    ],
+    "CE": [
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-08",
+      "gram-ex-famille-fam-email:A1:famille-fam-email-logement",
+      "gram-ex-e1-communication-ce:A1:gram-ex-e1-communication-ce-a1-chambre"
+    ],
+    "PO": [
+      "gram-ex-a1-po-images:A1:gram-po-a1-10",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-32",
+      "gram-ex-f7-curriculum-p:A1:gram-ex-f7-curriculum-p-a1-appartement-petit",
+      "gram-ex-modaux-communication-po:A1:modaux-a1-oral-039"
+    ],
+    "PE": [
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-024",
+      "gram-ex-c3-question-quel-response:A1:gram-ex-c3-question-quel-response-a1-28",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-appartement-petit",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-nouvelles-voisines"
+    ]
+  },
+  "a1-l05": {
+    "CO": [
+      "gram-ex-co-problemes-domestiques-co-theme:A1:gram-co-problemes-domestiques-piste049",
+      "gram-ex-co-problemes-domestiques-co-theme:A1:gram-co-problemes-domestiques-piste056",
+      "gram-ex-co-problemes-domestiques-co-theme:A1:gram-co-problemes-domestiques-piste057",
+      "gram-ex-co-problemes-domestiques-co-theme:A1:gram-co-problemes-domestiques-piste058",
+      "gram-ex-co-problemes-domestiques-co-theme:A1:gram-co-problemes-domestiques-piste059",
+      "gram-ex-co-problemes-domestiques-co-theme:A1:gram-co-problemes-domestiques-piste060",
+      "gram-ex-co-logement-co-theme:A1:gram-co-logement-piste228"
+    ],
+    "CE": [
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-17",
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-11",
+      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-lendemain"
+    ],
+    "PO": [
+      "gram-ex-f8-curriculum-p:A1:gram-ex-f8-curriculum-p-a1-plombier",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-028",
+      "gram-ex-modaux-communication-po:A1:modaux-a1-oral-027",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-25"
+    ],
+    "PE": [
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-rendezvous",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-027",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-ordinateur-lent",
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-telephone"
+    ]
+  },
+  "a1-l06": {
+    "CO": [
+      "gram-ex-co-reglement-immeuble-co-theme:A1:gram-co-reglement-immeuble-piste061",
+      "gram-ex-co-reglement-immeuble-co-theme:A1:gram-co-reglement-immeuble-piste067",
+      "gram-ex-co-reglement-immeuble-co-theme:A1:gram-co-reglement-immeuble-piste068",
+      "gram-ex-co-reglement-immeuble-co-theme:A1:gram-co-reglement-immeuble-piste069",
+      "gram-ex-co-reglement-immeuble-co-theme:A1:gram-co-reglement-immeuble-piste070",
+      "gram-ex-co-reglement-immeuble-co-theme:A1:gram-co-reglement-immeuble-piste071"
+    ],
+    "CE": [
+      "gram-ex-modaux-communication-ce:A1:word-regles-de-classe-91",
+      "gram-ex-modaux-curriculum-pdf-reglement:A1:gram-ex-modaux-curriculum-pdf-reglement-8",
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-13",
+      "gram-ex-b1-curriculum-quotidien:A1:gram-ex-b1-curriculum-quotidien-5"
+    ],
+    "PO": [
+      "gram-ex-b1-curriculum-p:A1:gram-po-b1-03",
+      "gram-ex-f2-curriculum-p:A1:gram-ex-f2-curriculum-p-a1-fermeture",
+      "gram-ex-f2-curriculum-p:A1:gram-ex-f2-curriculum-p-a1-attendre",
+      "gram-ex-e5-curriculum-p:A1:gram-ex-e5-curriculum-p-a1-lessive",
+      "gram-ex-f11-curriculum-p:A1:gram-ex-f11-curriculum-p-a1-sac"
+    ],
+    "PE": [
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-021",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-002",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-035",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-regles-importantes"
+    ]
+  },
+  "a1-l07": {
+    "CO": [
+      "gram-ex-co-universite-ecole-co-theme:A1:gram-co-universite-ecole-piste072",
+      "gram-ex-co-universite-ecole-co-theme:A1:gram-co-universite-ecole-piste078",
+      "gram-ex-co-universite-ecole-co-theme:A1:gram-co-universite-ecole-piste079",
+      "gram-ex-co-universite-ecole-co-theme:A1:gram-co-universite-ecole-piste080",
+      "gram-ex-co-universite-ecole-co-theme:A1:gram-co-universite-ecole-piste081",
+      "gram-ex-co-universite-ecole-co-theme:A1:gram-co-universite-ecole-piste082",
+      "gram-ex-co-formation-co-theme:A1:gram-co-bonjour-a12-094",
+      "gram-ex-co-universite-ecole-co-theme:A1:gram-co-bonjour-a11-029",
+      "gram-ex-c2-co-theme:A1:gram-co-bonjour-a12-102",
+      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-051",
+      "gram-ex-g1-co-theme:A1:gram-co-bonjour-a11-034",
+      "gram-ex-c1-co-theme:A1:gram-co-bonjour-a11-041",
+      "gram-ex-c1-co-theme:A1:gram-co-bonjour-a11-042",
+      "gram-ex-re-oir-co-theme:A1:gram-co-bonjour-a12-100"
+    ],
+    "CE": [
+      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-inscriptions",
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-01",
+      "gram-ex-e1-communication-ce:A1:gram-ex-e1-communication-ce-a1-accueil",
+      "gram-ex-c3-curriculum-bonjour-a12-l7:A1:gram-ex-c3-curriculum-bonjour-a12-l7-1"
+    ],
+    "PO": [
+      "gram-ex-f2-curriculum-p:A1:gram-ex-f2-curriculum-p-a1-formulaire",
+      "gram-ex-b1-curriculum-p:A1:gram-po-b1-10",
+      "gram-ex-c2-curriculum-p:A1:gram-po-c2-02",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-007",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-015"
+    ],
+    "PE": [
+      "gram-ex-a1-formulaire:A1:a1-formulaire-cours-francais",
+      "gram-ex-b2-ecrire:A1:b2-a1-production-001",
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-cours-matin",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-043",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-carte-perdue"
+    ]
+  },
+  "a1-l08": {
+    "CO": [
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste083",
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste089",
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste090",
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste091",
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste092",
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste093",
+      "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste229",
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-bonjour-a12-001",
+      "gram-ex-co-quotidien-co-theme:A1:gram-co-bonjour-a12-010",
+      "gram-ex-futur-proche-co-theme:A1:gram-co-bonjour-a12-064",
+      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-052"
+    ],
+    "CE": [
+      "gram-ex-pronominaux-curriculum-pdf-routine:A1:gram-ex-pronominaux-curriculum-pdf-routine-1",
+      "gram-ex-futur-proche-communication-ce:A1:gram-ex-futur-proche-communication-ce-a1-reveil",
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-20",
+      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-journee"
+    ],
+    "PO": [
+      "gram-ex-pronominaux-curriculum-p:A1:gram-po-pronominaux-04",
+      "gram-ex-pronominaux-curriculum-p:A1:gram-po-pronominaux-01",
+      "gram-ex-pronominaux-curriculum-p:A1:gram-po-pronominaux-09",
+      "gram-ex-e5-curriculum-p:A1:gram-ex-e5-curriculum-p-a1-matin"
+    ],
+    "PE": [
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-lever",
+      "gram-ex-d1-communication-pe:A1:gram-ex-d1-communication-pe-a1-matin",
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-lundi",
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-matin"
+    ]
+  },
+  "a1-l09": {
+    "CO": [
+      "gram-ex-co-travail-co-theme:A1:gram-co-travail-piste094",
+      "gram-ex-co-travail-co-theme:A1:gram-co-travail-piste100",
+      "gram-ex-co-travail-co-theme:A1:gram-co-travail-piste101",
+      "gram-ex-co-travail-co-theme:A1:gram-co-travail-piste102",
+      "gram-ex-co-travail-co-theme:A1:gram-co-travail-piste103",
+      "gram-ex-co-travail-co-theme:A1:gram-co-travail-piste104",
+      "gram-ex-co-integration-entreprise-co-theme:A1:tcf-edito-csc-111",
+      "gram-ex-co-entretien-embauche-co-theme:A1:gram-co-bonjour-a12-110",
+      "gram-ex-co-travail-co-theme:A1:gram-co-communication-progressive-a1-067",
+      "gram-ex-co-travail-co-theme:A1:gram-co-communication-progressive-a1-042",
+      "gram-ex-co-travail-co-theme:A1:gram-co-communication-progressive-a1-032",
+      "gram-ex-co-travail-co-theme:A1:gram-co-communication-progressive-a1-036",
+      "gram-ex-co-travail-co-theme:A1:tcf-edito-csc-079",
+      "gram-ex-co-entretien-embauche-co-theme:A1:gram-co-communication-progressive-a1-048",
+      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-049",
+      "gram-ex-re-oir-co-theme:A1:gram-co-bonjour-a12-116",
+      "gram-ex-f7-co-theme:A1:gram-co-bonjour-a12-121"
+    ],
+    "CE": [
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-09",
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-06",
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-18",
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-04"
+    ],
+    "PO": [
+      "gram-ex-a1-po-images:A1:gram-po-a1-05",
+      "gram-ex-a1-po-images:A1:a1-po-images-stage-gare",
+      "gram-ex-a6-curriculum-p:A1:gram-po-a6-01",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-039"
+    ],
+    "PE": [
+      "gram-ex-a1-portrait:A1:a1-portrait-stage-gare",
+      "gram-ex-a1-portrait:A1:a1-portrait-stage-vente",
+      "gram-ex-a1-formulaire:A1:a1-formulaire-stage-cuisine",
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-soir"
+    ]
+  },
+  "a1-l10": {
+    "CO": [
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-magasin-vetements-piste105",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-magasin-vetements-piste111",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-magasin-vetements-piste112",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-magasin-vetements-piste113",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-magasin-vetements-piste114",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-magasin-vetements-piste115",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-communication-progressive-a1-011",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-communication-progressive-a1-012",
+      "gram-ex-co-magasin-vetements-co-theme:A1:gram-co-communication-progressive-a1-062",
+      "gram-ex-co-faire-achats-co-theme:A1:gram-co-bonjour-a11-115",
+      "gram-ex-co-faire-achats-co-theme:A1:gram-co-communication-progressive-a1-006",
+      "gram-ex-co-faire-achats-co-theme:A1:gram-co-communication-progressive-a1-013",
+      "gram-ex-co-localisation-co-theme:A1:gram-co-communication-progressive-a1-025",
+      "gram-ex-co-politesse-co-theme:A1:gram-co-communication-progressive-a1-054",
+      "gram-ex-co-vacances-co-theme:A1:tcf-edito-csc-056",
+      "gram-ex-co-quantites-co-theme:A1:gram-co-communication-progressive-a1-004",
+      "gram-ex-co-quantites-co-theme:A1:gram-co-communication-progressive-a1-005"
+    ],
+    "CE": [
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-12",
+      "gram-ex-c2-curriculum-bonjour-a11-l8:A1:gram-ex-c2-curriculum-bonjour-a11-l8-1"
+    ],
+    "PO": [
+      "gram-ex-c1-curriculum-p:A1:gram-po-c1-06",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-025",
+      "gram-ex-modaux-communication-po:A1:modaux-a1-oral-046",
+      "gram-ex-c4-curriculum-p:A1:gram-ex-c4-curriculum-p-a1-chaussures"
+    ],
+    "PE": [
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-046",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-veste-bleue",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-prix-cher",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-chaussures-noires"
+    ]
+  },
+  "a1-l11": {
+    "CO": [
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-restaurant-piste116",
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-restaurant-piste122",
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-restaurant-piste123",
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-restaurant-piste124",
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-restaurant-piste125",
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-restaurant-piste126",
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-restaurant-piste230",
+      "gram-ex-co-restaurant-co-theme:A1:gram-co-communication-progressive-a1-008",
+      "gram-ex-co-cuisine-co-theme:A1:gram-co-bonjour-a11-094",
+      "gram-ex-co-cuisine-co-theme:A1:gram-co-bonjour-a11-102",
+      "gram-ex-co-faire-achats-co-theme:A1:gram-co-communication-progressive-a1-007",
+      "gram-ex-co-cuisine-co-theme:A1:tcf-edito-csc-037"
+    ],
+    "CE": [
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-02",
+      "gram-ex-modaux-communication-ce:A1:modaux-a1-reading-018",
+      "gram-ex-f3-communication-ce:A1:gram-ex-f3-communication-ce-a1-soupe",
+      "gram-ex-g4-communication-ce:A1:gram-ex-g4-communication-ce-a1-quantite-soupe-bol"
+    ],
+    "PO": [
+      "gram-ex-c1-curriculum-p:A1:gram-po-c1-01",
+      "gram-ex-c3-curriculum-p:A1:gram-ex-c3-curriculum-p-a1-04",
+      "gram-ex-g4-communication-po:A1:gram-ex-g4-communication-po-a1-soupe-bol",
+      "gram-ex-g4-communication-po:A1:gram-ex-g4-communication-po-a1-cafe-tasse",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-14"
+    ],
+    "PE": [
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-004",
+      "gram-ex-g4-communication-pe:A1:gram-ex-g4-communication-pe-a1-soupe-bol",
+      "gram-ex-g4-communication-pe:A1:gram-ex-g4-communication-pe-a1-eau-verre",
+      "gram-ex-b2-ecrire:A1:b2-a1-production-018"
+    ]
+  },
+  "a1-l12": {
+    "CO": [
+      "gram-ex-co-boulangerie-co-theme:A1:gram-co-boulangerie-piste127",
+      "gram-ex-co-boulangerie-co-theme:A1:gram-co-boulangerie-piste133",
+      "gram-ex-co-boulangerie-co-theme:A1:gram-co-boulangerie-piste134",
+      "gram-ex-co-boulangerie-co-theme:A1:gram-co-boulangerie-piste135",
+      "gram-ex-co-boulangerie-co-theme:A1:gram-co-boulangerie-piste136",
+      "gram-ex-co-boulangerie-co-theme:A1:gram-co-boulangerie-piste137",
+      "gram-ex-co-boulangerie-co-theme:A1:gram-co-communication-progressive-a1-002",
+      "gram-ex-co-faire-achats-co-theme:A1:gram-co-bonjour-a11-107"
+    ],
+    "CE": [
+      "gram-ex-g4-communication-ce:A1:word-boulangerie-croissants-46",
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-16",
+      "gram-ex-e2-communication-ce:A1:word-boulangerie-horaire-87",
+      "gram-ex-f3-communication-ce:A1:gram-ex-f3-communication-ce-a1-cuisine"
+    ],
+    "PO": [
+      "gram-ex-g3-curriculum-s:A1:gram-po-g3-03",
+      "gram-ex-e5-curriculum-p:A1:gram-ex-e5-curriculum-p-a1-boulangerie",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-23",
+      "gram-ex-g4-communication-po:A1:gram-ex-g4-communication-po-a1-pain-tranche",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-030"
+    ],
+    "PE": [
+      "gram-ex-g4-communication-pe:A1:gram-ex-g4-communication-pe-a1-pain-tranche",
+      "gram-ex-g4-communication-pe:A1:gram-ex-g4-communication-pe-a1-farine-kilo",
+      "gram-ex-g4-communication-pe:A1:gram-ex-g4-communication-pe-a1-oeufs-quatre",
+      "gram-ex-g4-communication-pe:A1:gram-ex-g4-communication-pe-a1-lait-litre"
+    ]
+  },
+  "a1-l13": {
+    "CO": [
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste138",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste144",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste145",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste146",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste147",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste148",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste231",
+      "gram-ex-f11-co-theme:A1:gram-co-bonjour-a12-030",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-communication-progressive-a1-014",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-communication-progressive-a1-015",
+      "gram-ex-co-horaires-co-theme:A1:gram-co-communication-progressive-a1-063",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-communication-progressive-a1-046",
+      "gram-ex-co-sante-co-theme:A1:gram-co-communication-progressive-a1-045",
+      "gram-ex-co-sante-co-theme:A1:gram-co-communication-progressive-a1-064",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-bonjour-a12-042"
+    ],
+    "CE": [
+      "gram-ex-famille-fam-email:A1:famille-fam-email-medecin",
+      "gram-ex-famille-fam-email:A1:famille-fam-email-rendez-vous",
+      "gram-ex-futur-proche-communication-ce:A1:gram-ex-futur-proche-communication-ce-a1-appel",
+      "gram-ex-f11-curriculum-bonjour-a12-l3:A1:gram-ex-f11-curriculum-bonjour-a12-l3-1"
+    ],
+    "PO": [
+      "gram-ex-modaux-communication-po:A1:modaux-a1-oral-011",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-016",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-15",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-029",
+      "gram-ex-e5-curriculum-p:A1:gram-ex-e5-curriculum-p-a1-medecin"
+    ],
+    "PE": [
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-011",
+      "gram-ex-b2-ecrire:A1:b2-a1-production-007",
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-caisse-non",
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-excursion-non"
+    ]
+  },
+  "a1-l14": {
+    "CO": [
+      "gram-ex-co-pharmacie-co-theme:A1:gram-co-pharmacie-piste149",
+      "gram-ex-co-pharmacie-co-theme:A1:gram-co-pharmacie-piste155",
+      "gram-ex-co-pharmacie-co-theme:A1:gram-co-pharmacie-piste156",
+      "gram-ex-co-pharmacie-co-theme:A1:gram-co-pharmacie-piste157",
+      "gram-ex-co-pharmacie-co-theme:A1:gram-co-pharmacie-piste158",
+      "gram-ex-co-pharmacie-co-theme:A1:gram-co-pharmacie-piste159",
+      "gram-ex-co-pharmacie-co-theme:A1:gram-co-communication-progressive-a1-044"
+    ],
+    "CE": [
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-12",
+      "gram-ex-e7-curriculum-bonjour-a12-l3:A1:gram-ex-e7-curriculum-bonjour-a12-l3-1",
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-14"
+    ],
+    "PO": [
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-015",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-026",
+      "gram-ex-e6-curriculum-p:A1:gram-ex-e6-curriculum-p-a1-pharmacie-medecin",
+      "gram-ex-e6-curriculum-p:A1:gram-ex-e6-curriculum-p-a1-pharmacie-arret",
+      "gram-ex-f2-curriculum-p:A1:gram-ex-f2-curriculum-p-a1-repeter"
+    ],
+    "PE": [
+      "gram-ex-b2-ecrire:A1:b2-a1-production-012",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-consignes-difficiles"
+    ]
+  },
+  "a1-l15": {
+    "CO": [
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste160",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste166",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste167",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste168",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste169",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste170",
+      "gram-ex-co-se-deplacer-co-theme:A1:tcf-edito-csc-047",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-communication-progressive-a1-016",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-bonjour-a11-082",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-communication-progressive-a1-059",
+      "gram-ex-co-se-deplacer-co-theme:A1:tcf-edito-csc-027-1",
+      "gram-ex-co-localisation-co-theme:A1:gram-co-communication-progressive-a1-026",
+      "gram-ex-co-localisation-co-theme:A1:gram-co-communication-progressive-a1-complement-142",
+      "gram-ex-co-demarches-administratives-co-theme:A1:gram-co-communication-progressive-a1-065",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-bonjour-a12-082"
+    ],
+    "CE": [
+      "gram-ex-futur-proche-communication-ce:A1:gram-ex-futur-proche-communication-ce-a1-bus",
+      "gram-ex-e1-curriculum-bonjour-a11-l6:A1:gram-ex-e1-curriculum-bonjour-a11-l6-1",
+      "gram-ex-e4-curriculum-quotidien:A1:gram-ex-e4-curriculum-quotidien-1"
+    ],
+    "PO": [
+      "gram-ex-c1-curriculum-p:A1:gram-po-c1-03",
+      "gram-ex-b3-curriculum-p:A1:gram-po-b3-07",
+      "gram-ex-c2-curriculum-p:A1:gram-po-c2-05",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-031",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-19"
+    ],
+    "PE": [
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-041",
+      "gram-ex-b2-ecrire:A1:b2-a1-production-005",
+      "gram-ex-c3-question-quel-response:A1:gram-ex-c3-question-quel-response-a1-35",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-trajet-court"
+    ]
+  },
+  "a1-l16": {
+    "CO": [
+      "gram-ex-co-gare-co-theme:A1:gram-co-gare-piste171",
+      "gram-ex-co-gare-co-theme:A1:gram-co-gare-piste177",
+      "gram-ex-co-gare-co-theme:A1:gram-co-gare-piste178",
+      "gram-ex-co-gare-co-theme:A1:gram-co-gare-piste179",
+      "gram-ex-co-gare-co-theme:A1:gram-co-gare-piste180",
+      "gram-ex-co-gare-co-theme:A1:gram-co-gare-piste181",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste232",
+      "gram-ex-co-gare-co-theme:A1:gram-co-communication-progressive-a1-010",
+      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-bonjour-a12-076",
+      "gram-ex-co-vacances-co-theme:A1:tcf-edito-csc-100",
+      "gram-ex-f11-co-theme:A1:gram-co-bonjour-a12-077",
+      "gram-ex-aller-destination-co-theme:A1:gram-co-bonjour-a12-084"
+    ],
+    "CE": [
+      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-train",
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-09",
+      "gram-ex-famille-fam-email:A1:famille-fam-email-train",
+      "gram-ex-e2-communication-ce:A1:word-horaires-annonces-gare-105"
+    ],
+    "PO": [
+      "gram-ex-aller-destination-curriculum-p:A1:gram-po-aller-destination-07",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-017",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-03",
+      "gram-ex-modaux-communication-po:A1:modaux-a1-oral-022",
+      "gram-ex-e5-curriculum-p:A1:gram-ex-e5-curriculum-p-a1-train"
+    ],
+    "PE": [
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-train",
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-arrivee",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-022",
+      "gram-ex-c3-question-quel-response:A1:gram-ex-c3-question-quel-response-a1-23"
+    ]
+  },
+  "a1-l17": {
+    "CO": [
+      "gram-ex-co-aeroport-co-theme:A1:gram-co-aeroport-piste182",
+      "gram-ex-co-aeroport-co-theme:A1:gram-co-aeroport-piste188",
+      "gram-ex-co-aeroport-co-theme:A1:gram-co-aeroport-piste189",
+      "gram-ex-co-aeroport-co-theme:A1:gram-co-aeroport-piste190",
+      "gram-ex-co-aeroport-co-theme:A1:gram-co-aeroport-piste191",
+      "gram-ex-co-aeroport-co-theme:A1:gram-co-aeroport-piste192",
+      "gram-ex-co-demarches-administratives-co-theme:A1:gram-co-communication-progressive-a1-019"
+    ],
+    "CE": [
+      "gram-ex-futur-proche-communication-ce:A1:gram-ex-futur-proche-communication-ce-a1-valise",
+      "gram-ex-a2-curriculum-quotidien:A1:gram-ex-a2-curriculum-quotidien-18"
+    ],
+    "PO": [
+      "gram-ex-a6-curriculum-p:A1:gram-po-a6-02",
+      "gram-ex-pronominaux-curriculum-p:A1:gram-po-pronominaux-03",
+      "gram-ex-e5-curriculum-p:A1:gram-ex-e5-curriculum-p-a1-valise",
+      "gram-ex-f13-curriculum-p:A1:gram-ex-f13-curriculum-p-a1-valises"
+    ],
+    "PE": [
+      "gram-ex-c3-question-quel-response:A1:gram-ex-c3-question-quel-response-a1-14",
+      "gram-ex-c2-question-open-response:A1:gram-ex-c2-question-open-response-a1-13",
+      "gram-ex-futur-proche-communication-pe:A1:gram-ex-futur-proche-communication-pe-a1-valise",
+      "gram-ex-f13-curriculum-e:A1:gram-ex-f13-curriculum-e-a1-valises"
+    ]
+  },
+  "a1-l18": {
+    "CO": [
+      "gram-ex-co-hotel-co-theme:A1:gram-co-hotel-piste193",
+      "gram-ex-co-hotel-co-theme:A1:gram-co-hotel-piste200",
+      "gram-ex-co-hotel-co-theme:A1:gram-co-hotel-piste201",
+      "gram-ex-co-hotel-co-theme:A1:gram-co-hotel-piste202",
+      "gram-ex-co-hotel-co-theme:A1:gram-co-hotel-piste203",
+      "gram-ex-co-hotel-co-theme:A1:gram-co-hotel-piste204",
+      "gram-ex-co-hotel-co-theme:A1:gram-co-communication-progressive-a1-009",
+      "gram-ex-co-vacances-co-theme:A1:gram-co-communication-progressive-a1-022",
+      "gram-ex-c1-co-theme:A1:gram-co-communication-progressive-a1-021"
+    ],
+    "CE": [
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-15",
+      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-saisons"
+    ],
+    "PO": [
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-021",
+      "gram-ex-a1-po-images:A1:a1-po-images-accueil-camping",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-11",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-046"
+    ],
+    "PE": [
+      "gram-ex-a1-formulaire:A1:a1-formulaire-accueil-camping",
+      "gram-ex-b2-ecrire:A1:b2-a1-production-022",
+      "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-chambres-calmes",
+      "gram-ex-f13-curriculum-e:A1:gram-ex-f13-curriculum-e-a1-hotels"
+    ]
+  },
+  "a1-l19": {
+    "CO": [
+      "gram-ex-co-sport-co-theme:A1:gram-co-sport-piste205",
+      "gram-ex-co-sport-co-theme:A1:gram-co-sport-piste211",
+      "gram-ex-co-sport-co-theme:A1:gram-co-sport-piste212",
+      "gram-ex-co-sport-co-theme:A1:gram-co-sport-piste213",
+      "gram-ex-co-sport-co-theme:A1:gram-co-sport-piste214",
+      "gram-ex-co-sport-co-theme:A1:gram-co-sport-piste215",
+      "gram-ex-co-vacances-co-theme:A1:tcf-edito-csc-057",
+      "gram-ex-co-sport-co-theme:A1:tcf-edito-csc-088",
+      "gram-ex-co-condition-co-theme:A1:gram-co-communication-progressive-a1-031",
+      "gram-ex-co-inviter-co-theme:A1:gram-co-communication-progressive-a1-complement-223",
+      "gram-ex-co-loisirs-co-theme:A1:gram-co-bonjour-a11-071",
+      "gram-ex-co-sport-co-theme:A1:gram-co-communication-progressive-a1-017",
+      "gram-ex-futur-proche-co-theme:A1:gram-co-communication-progressive-a1-023",
+      "gram-ex-f11-co-theme:A1:gram-co-communication-progressive-a1-020",
+      "gram-ex-f11-co-theme:A1:gram-co-communication-progressive-a1-037",
+      "gram-ex-co-sport-co-theme:A1:gram-co-communication-progressive-a1-056",
+      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-057"
+    ],
+    "CE": [
+      "gram-ex-d1-communication-ce:A1:gram-ex-d1-communication-ce-a1-sortie-escalade",
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-04",
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-16",
+      "gram-ex-d1-communication-ce:A1:gram-ex-d1-communication-ce-a1-invitation"
+    ],
+    "PO": [
+      "gram-ex-d1-communication-po:A1:gram-po-d1-06",
+      "gram-ex-f4-curriculum-p:A1:gram-ex-f4-curriculum-p-a1-nuages-randonnee",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-042",
+      "gram-ex-f11-curriculum-p:A1:gram-ex-f11-curriculum-p-a1-retour",
+      "gram-ex-d1-communication-po:A1:gram-ex-d1-communication-po-a1-salle"
+    ],
+    "PE": [
+      "gram-ex-d1-communication-pe:A1:gram-ex-d1-communication-pe-a1-salle",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-040",
+      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-sport",
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-velo-oui",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-028"
+    ]
+  },
+  "a1-l20": {
+    "CO": [
+      "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-lieux-culturels-piste216",
+      "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-lieux-culturels-piste222",
+      "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-lieux-culturels-piste223",
+      "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-lieux-culturels-piste224",
+      "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-lieux-culturels-piste225",
+      "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-lieux-culturels-piste226",
+      "gram-ex-co-hotel-co-theme:A1:gram-co-hotel-piste233",
+      "gram-ex-co-inviter-co-theme:A1:gram-co-bonjour-a12-059",
+      "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-communication-progressive-a1-018",
+      "gram-ex-co-loisirs-co-theme:A1:gram-co-communication-progressive-a1-047",
+      "gram-ex-co-exclamation-co-theme:A1:gram-co-communication-progressive-a1-058",
+      "gram-ex-c2-co-theme:A1:gram-co-bonjour-a12-067",
+      "gram-ex-co-loisirs-co-theme:A1:tcf-edito-csc-027-3",
+      "gram-ex-co-inviter-co-theme:A1:gram-co-bonjour-a12-069"
+    ],
+    "CE": [
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-07",
+      "gram-ex-f3-communication-ce:A1:gram-ex-f3-communication-ce-a1-cinema",
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-11",
+      "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-19"
+    ],
+    "PO": [
+      "gram-ex-futur-proche-communication-po:A1:gram-po-futur-proche-05",
+      "gram-ex-c2-curriculum-p:A1:gram-po-c2-03",
+      "gram-ex-b1-curriculum-p:A1:b1-a1-production-030",
+      "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-26",
+      "gram-ex-aller-destination-curriculum-p:A1:aller-destination-a1-production-047"
+    ],
+    "PE": [
+      "gram-ex-a1-formulaire:A1:a1-formulaire-visite-musee",
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-cinema-oui",
+      "gram-ex-f3-communication-pe:A1:gram-ex-f3-communication-pe-a1-cinema-non",
+      "gram-ex-modaux-communication-pe:A1:modaux-a1-production-034"
+    ]
+  },
+  "a2-l01": {
+    "CO": [
+      "gram-ex-co-faire-achats-co-theme:A2:gram-co-faire-achats-a2-piste_001",
+      "gram-ex-co-faire-achats-co-theme:A2:gram-co-faire-achats-a2-piste_005",
+      "gram-ex-co-faire-achats-co-theme:A2:gram-co-faire-achats-a2-piste_006",
+      "gram-ex-co-faire-achats-co-theme:A2:gram-co-faire-achats-a2-piste_007",
+      "gram-ex-co-faire-achats-co-theme:A2:gram-co-faire-achats-a2-piste_008",
+      "gram-ex-co-comparaison-co-theme:A2:gram-co-mobile-a2-065",
+      "gram-ex-co-opinion-co-theme:A2:gram-co-mobile-a2-070"
+    ],
+    "CE": [
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-retour-colis",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-reclamation",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-012"
+    ],
+    "PO": [
+      "gram-ex-j8-curriculum-p:A2:gram-po-j8-07",
+      "gram-ex-f10-communication-po:A2:gram-ex-f10-communication-po-a2-retour-achat",
+      "gram-ex-e5-curriculum-p:A2:gram-ex-e5-curriculum-p-a2-retour-vetement",
+      "gram-ex-j8-curriculum-p:A2:gram-po-j8-10"
+    ],
+    "PE": [
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-retour-colis",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-retour-achat",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-reclamation",
+      "gram-ex-f9-curriculum-e:A2:gram-ex-f9-curriculum-e-a2-telephones-autonomie"
+    ]
+  },
+  "a2-l02": {
+    "CO": [
+      "gram-ex-co-se-deplacer-co-theme:A2:gram-co-se-deplacer-a2-piste_009",
+      "gram-ex-co-se-deplacer-co-theme:A2:gram-co-se-deplacer-a2-piste_013",
+      "gram-ex-co-se-deplacer-co-theme:A2:gram-co-se-deplacer-a2-piste_014",
+      "gram-ex-co-se-deplacer-co-theme:A2:gram-co-se-deplacer-a2-piste_015",
+      "gram-ex-co-se-deplacer-co-theme:A2:gram-co-se-deplacer-a2-piste_016",
+      "gram-ex-co-aeroport-co-theme:A2:gram-co-mobile-a2-057",
+      "gram-ex-co-aeroport-co-theme:A2:gram-co-mobile-a2-017"
+    ],
+    "CE": [
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-006",
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-tram",
+      "gram-ex-f10-communication-ce:A2:gram-ex-f10-communication-ce-a2-conseil-prix",
+      "gram-ex-k2-curriculum-quotidien:A2:gram-ex-k2-curriculum-quotidien-1"
+    ],
+    "PO": [
+      "gram-ex-j2-curriculum-p:A2:gram-po-j2-09",
+      "gram-ex-j3-curriculum-p:A2:gram-po-j3-07",
+      "gram-ex-hypothese-futur-curriculum-p:A2:gram-po-hypothese-futur-03",
+      "gram-ex-f9-curriculum-p:A2:gram-po-f9-09",
+      "gram-ex-k3-communication-po:A2:gram-po-k3-10"
+    ],
+    "PE": [
+      "gram-ex-k4-curriculum-e:A2:gram-ex-k4-curriculum-e-a2-tram",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-retard-prevu",
+      "gram-ex-f9-curriculum-e:A2:gram-ex-f9-curriculum-e-a2-bus-transport",
+      "gram-ex-k4-curriculum-e:A2:gram-ex-k4-curriculum-e-a2-quai"
+    ]
+  },
+  "a2-l03": {
+    "CO": [
+      "gram-ex-co-logement-co-theme:A2:gram-co-logement-a2-piste_017",
+      "gram-ex-co-logement-co-theme:A2:gram-co-logement-a2-piste_021",
+      "gram-ex-co-logement-co-theme:A2:gram-co-logement-a2-piste_022",
+      "gram-ex-co-logement-co-theme:A2:gram-co-logement-a2-piste_023",
+      "gram-ex-co-logement-co-theme:A2:gram-co-logement-a2-piste_024",
+      "gram-ex-co-logement-co-theme:A2:gram-co-logement-a2-piste_195",
+      "gram-ex-co-logement-co-theme:A2:gram-co-mobile-a2-033"
+    ],
+    "CE": [
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-011",
+      "gram-ex-f9-curriculum-pdf-choisir-un-lieu:A2:gram-ex-f9-curriculum-pdf-choisir-un-lieu-9",
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-promesse",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-005"
+    ],
+    "PO": [
+      "gram-ex-hypothese-futur-curriculum-p:A2:gram-po-hypothese-futur-05",
+      "gram-ex-futur-simple-curriculum-p:A2:gram-po-futur-simple-05",
+      "gram-ex-e3-curriculum-s:A2:gram-po-e3-05",
+      "gram-ex-k3-communication-po:A2:gram-po-k3-06"
+    ],
+    "PE": [
+      "gram-ex-f9-curriculum-e:A2:gram-ex-f9-curriculum-e-a2-logements-surface",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-demenagement",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-015",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-045"
+    ]
+  },
+  "a2-l04": {
+    "CO": [
+      "gram-ex-co-demarches-administratives-co-theme:A2:gram-co-demarches-administratives-a2-piste_025",
+      "gram-ex-co-demarches-administratives-co-theme:A2:gram-co-demarches-administratives-a2-piste_029",
+      "gram-ex-co-demarches-administratives-co-theme:A2:gram-co-demarches-administratives-a2-piste_030",
+      "gram-ex-co-demarches-administratives-co-theme:A2:gram-co-demarches-administratives-a2-piste_031",
+      "gram-ex-co-demarches-administratives-co-theme:A2:gram-co-demarches-administratives-a2-piste_032",
+      "gram-ex-f11-co-theme:A2:gram-co-mobile-a2-016"
+    ],
+    "CE": [
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-formulaire",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-dossier",
+      "gram-ex-f2-curriculum-quotidien:A2:gram-ex-f2-curriculum-quotidien-9",
+      "gram-ex-j1-communication-ce:A2:gram-ex-j1-communication-ce-a2-telephone"
+    ],
+    "PO": [
+      "gram-ex-j8-curriculum-p:A2:gram-po-j8-08",
+      "gram-ex-k3-communication-po:A2:gram-po-k3-05",
+      "gram-ex-e5-curriculum-p:A2:gram-ex-e5-curriculum-p-a2-mairie",
+      "gram-ex-j2-curriculum-p:A2:gram-po-j2-06"
+    ],
+    "PE": [
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-020",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-mairie",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-dossier",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-document-manquant"
+    ]
+  },
+  "a2-l05": {
+    "CO": [
+      "gram-ex-co-actualite-co-theme:A2:gram-co-actualite-a2-piste_033",
+      "gram-ex-co-actualite-co-theme:A2:gram-co-actualite-a2-piste_037",
+      "gram-ex-co-actualite-co-theme:A2:gram-co-actualite-a2-piste_038",
+      "gram-ex-co-actualite-co-theme:A2:gram-co-actualite-a2-piste_039",
+      "gram-ex-co-actualite-co-theme:A2:gram-co-actualite-a2-piste_040",
+      "gram-ex-futur-simple-co-theme:A2:gram-co-mobile-a2-080"
+    ],
+    "CE": [
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-018",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-008",
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-fresque",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-003"
+    ],
+    "PO": [
+      "gram-ex-e3-curriculum-p:A2:gram-po-e3-03",
+      "gram-ex-i4-communication-po:A2:gram-po-i4-05",
+      "gram-ex-futur-proche-ou-simple-curriculum-p:A2:gram-ex-futur-proche-ou-simple-curriculum-p-a2-histoire-radio",
+      "gram-ex-e5-curriculum-p:A2:gram-po-e5-10"
+    ],
+    "PE": [
+      "gram-ex-k4-curriculum-e:A2:gram-ex-k4-curriculum-e-a2-fresque",
+      "gram-ex-k1-curriculum-e:A2:gram-ex-k1-curriculum-e-a2-photos",
+      "gram-ex-imparfait-ou-pc-communication-pe:A2:gp-h8-a2-written-037",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-040"
+    ]
+  },
+  "a2-l06": {
+    "CO": [
+      "gram-ex-co-inviter-co-theme:A2:gram-co-inviter-a2-piste_041",
+      "gram-ex-co-inviter-co-theme:A2:gram-co-inviter-a2-piste_046",
+      "gram-ex-co-inviter-co-theme:A2:gram-co-inviter-a2-piste_047",
+      "gram-ex-co-inviter-co-theme:A2:gram-co-inviter-a2-piste_048",
+      "gram-ex-co-inviter-co-theme:A2:gram-co-inviter-a2-piste_049",
+      "gram-ex-modaux-co-theme:A2:gram-co-mobile-a2-006"
+    ],
+    "CE": [
+      "gram-ex-hypothese-futur-curriculum-quotidien:A2:gram-ex-hypothese-futur-curriculum-quotidien-3",
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-invitation",
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-pique-nique"
+    ],
+    "PO": [
+      "gram-ex-d3-curriculum-p:A2:gram-po-d3-07",
+      "gram-ex-i4-communication-po:A2:gram-po-i4-08",
+      "gram-ex-hypothese-futur-curriculum-s:A2:gram-ex-hypothese-futur-curriculum-s-a2-invitation-resultat"
+    ],
+    "PE": [
+      "gram-ex-f3-curriculum-pdf-invitation-questions:A2:gram-ex-f3-curriculum-pdf-invitation-questions-9",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-027",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-047",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-invitation"
+    ]
+  },
+  "a2-l07": {
+    "CO": [
+      "gram-ex-co-rencontres-co-theme:A2:gram-co-rencontres-a2-piste_050",
+      "gram-ex-co-rencontres-co-theme:A2:gram-co-rencontres-a2-piste_054",
+      "gram-ex-co-rencontres-co-theme:A2:gram-co-rencontres-a2-piste_055",
+      "gram-ex-co-rencontres-co-theme:A2:gram-co-rencontres-a2-piste_056",
+      "gram-ex-co-rencontres-co-theme:A2:gram-co-rencontres-a2-piste_057",
+      "gram-ex-k5-co-theme:A2:gram-co-mobile-a2-004",
+      "gram-ex-a8-co-theme:A2:gram-co-mobile-a2-015",
+      "gram-ex-imparfait-ou-pc-co-theme:A2:gram-co-mobile-a2-011",
+      "gram-ex-a1-co-theme:A2:gram-co-mobile-a2-001",
+      "gram-ex-e3-co-theme:A2:gram-co-mobile-a2-008"
+    ],
+    "CE": [
+      "gram-ex-f10-communication-ce:A2:gram-ex-f10-communication-ce-a2-conseil-conversation",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-012"
+    ],
+    "PO": [
+      "gram-ex-k1-curriculum-p:A2:gram-po-k1-09",
+      "gram-ex-j3-curriculum-p:A2:gram-po-j3-08",
+      "gram-ex-f10-communication-po:A2:gram-ex-f10-communication-po-a2-conversation"
+    ],
+    "PE": [
+      "gram-ex-f3-curriculum-pdf-invitation-questions:A2:gram-ex-f3-curriculum-pdf-invitation-questions-46",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-conversation",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-activite-quartier"
+    ]
+  },
+  "a2-l08": {
+    "CO": [
+      "gram-ex-co-fetes-co-theme:A2:gram-co-fetes-a2-piste_058",
+      "gram-ex-co-fetes-co-theme:A2:gram-co-fetes-a2-piste_062",
+      "gram-ex-co-fetes-co-theme:A2:gram-co-fetes-a2-piste_063",
+      "gram-ex-co-fetes-co-theme:A2:gram-co-fetes-a2-piste_064",
+      "gram-ex-co-fetes-co-theme:A2:gram-co-fetes-a2-piste_065"
+    ],
+    "CE": [
+      "gram-ex-f9-curriculum-pdf-choisir-un-lieu:A2:gram-ex-f9-curriculum-pdf-choisir-un-lieu-1",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-007",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-budget-sortie",
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-message"
+    ],
+    "PO": [
+      "gram-ex-futur-proche-ou-simple-curriculum-p:A2:gram-po-futur-proche-ou-simple-05",
+      "gram-ex-c4-curriculum-p:A2:gram-po-c4-09",
+      "gram-ex-futur-simple-curriculum-p:A2:gram-po-futur-simple-07",
+      "gram-ex-f9-curriculum-p:A2:gram-po-f9-06"
+    ],
+    "PE": [
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-salle-effectif",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-reservation-salle",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-budget-sortie",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-bruit-voisinage"
+    ]
+  },
+  "a2-l09": {
+    "CO": [
+      "gram-ex-co-universite-ecole-co-theme:A2:gram-co-universite-ecole-a2-piste_066",
+      "gram-ex-co-universite-ecole-co-theme:A2:gram-co-universite-ecole-a2-piste_070",
+      "gram-ex-co-universite-ecole-co-theme:A2:gram-co-universite-ecole-a2-piste_071",
+      "gram-ex-co-universite-ecole-co-theme:A2:gram-co-universite-ecole-a2-piste_072",
+      "gram-ex-co-universite-ecole-co-theme:A2:gram-co-universite-ecole-a2-piste_073",
+      "gram-ex-co-universite-ecole-co-theme:A2:gram-co-universite-ecole-a2-piste_196"
+    ],
+    "CE": [
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-courrier",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-007",
+      "gram-ex-f10-communication-ce:A2:gram-ex-f10-communication-ce-a2-conseil-prononciation",
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-cour"
+    ],
+    "PO": [
+      "gram-ex-j3-curriculum-p:A2:gram-po-j3-03",
+      "gram-ex-f10-communication-po:A2:gram-ex-f10-communication-po-a2-question-cours",
+      "gram-ex-f10-communication-po:A2:gram-ex-f10-communication-po-a2-consigne",
+      "gram-ex-futur-proche-ou-simple-curriculum-p:A2:gram-po-futur-proche-ou-simple-10"
+    ],
+    "PE": [
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-question-cours",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-050",
+      "gram-ex-k4-curriculum-e:A2:gram-ex-k4-curriculum-e-a2-casiers-cantine",
+      "gram-ex-k1-curriculum-e:A2:gram-ex-k1-curriculum-e-a2-cours"
+    ]
+  },
+  "a2-l10": {
+    "CO": [
+      "gram-ex-co-vie-associative-co-theme:A2:gram-co-vie-associative-a2-piste_074",
+      "gram-ex-co-vie-associative-co-theme:A2:gram-co-vie-associative-a2-piste_078",
+      "gram-ex-co-vie-associative-co-theme:A2:gram-co-vie-associative-a2-piste_079",
+      "gram-ex-co-vie-associative-co-theme:A2:gram-co-vie-associative-a2-piste_080",
+      "gram-ex-co-vie-associative-co-theme:A2:gram-co-vie-associative-a2-piste_081",
+      "gram-ex-co-vie-associative-co-theme:A2:gram-co-mobile-a2-023",
+      "gram-ex-i7-co-theme:A2:gram-co-mobile-a2-063",
+      "gram-ex-co-quantites-co-theme:A2:gram-co-mobile-a2-068"
+    ],
+    "CE": [
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-010",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-020",
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-bibliobus"
+    ],
+    "PO": [
+      "gram-ex-futur-simple-curriculum-p:A2:gram-po-futur-simple-03",
+      "gram-ex-modaux-communication-po:A2:gram-po-modaux-07",
+      "gram-ex-j8-curriculum-p:A2:gram-po-j8-09",
+      "gram-ex-e5-curriculum-p:A2:gram-ex-e5-curriculum-p-a2-benevolat"
+    ],
+    "PE": [
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-collecte",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-benevolat",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-bourse-livres",
+      "gram-ex-futur-simple-curriculum-e:A2:gram-ex-futur-simple-curriculum-e-a2-draps-maison"
+    ]
+  },
+  "a2-l11": {
+    "CO": [
+      "gram-ex-co-cuisine-co-theme:A2:gram-co-cuisine-a2-piste_082",
+      "gram-ex-co-cuisine-co-theme:A2:gram-co-cuisine-a2-piste_086",
+      "gram-ex-co-cuisine-co-theme:A2:gram-co-cuisine-a2-piste_087",
+      "gram-ex-co-cuisine-co-theme:A2:gram-co-cuisine-a2-piste_088",
+      "gram-ex-co-cuisine-co-theme:A2:gram-co-cuisine-a2-piste_089",
+      "gram-ex-co-inviter-co-theme:A2:gram-co-mobile-a2-075"
+    ],
+    "CE": [
+      "gram-ex-j1-communication-ce:A2:gram-ex-j1-communication-ce-a2-commande",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-017",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-recette"
+    ],
+    "PO": [
+      "gram-ex-f13-curriculum-p:A2:gram-po-f13-09",
+      "gram-ex-k3-communication-po:A2:gram-po-k3-03",
+      "gram-ex-j1-communication-po:A2:gram-po-j1-08",
+      "gram-ex-hypothese-futur-curriculum-p:A2:gram-po-hypothese-futur-07"
+    ],
+    "PE": [
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-restaurant",
+      "gram-ex-f9-curriculum-e:A2:gram-ex-f9-curriculum-e-a2-menus-qualite",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-recette",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-repas-simple"
+    ]
+  },
+  "a2-l12": {
+    "CO": [
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_090",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_094",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_095",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_096",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_097",
+      "gram-ex-co-opinion-co-theme:A2:gram-co-mobile-a2-072"
+    ],
+    "CE": [
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-019",
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-inscription",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-inscription"
+    ],
+    "PO": [
+      "gram-ex-futur-proche-ou-simple-curriculum-p:A2:gram-po-futur-proche-ou-simple-06",
+      "gram-ex-e3-curriculum-p:A2:gram-po-e3-01",
+      "gram-ex-f10-communication-po:A2:gram-po-f10-07",
+      "gram-ex-f9-curriculum-p:A2:gram-po-f9-08",
+      "gram-ex-f10-communication-po:A2:gram-po-f10-06"
+    ],
+    "PE": [
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-loisirs",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-inscription",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-inscription",
+      "gram-ex-f13-curriculum-e:A2:gram-ex-f13-curriculum-e-a2-atelier-date"
+    ]
+  },
+  "a2-l13": {
+    "CO": [
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_098",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_102",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_103",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_104",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_105",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-loisirs-a2-piste_197",
+      "gram-ex-co-vacances-co-theme:A2:gram-co-mobile-a2-025"
+    ],
+    "CE": [
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-sortie",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-004",
+      "gram-ex-f10-communication-ce:A2:gram-ex-f10-communication-ce-a2-conseil-lecture"
+    ],
+    "PO": [
+      "gram-ex-d3-curriculum-p:A2:gram-po-d3-02",
+      "gram-ex-c4-curriculum-p:A2:gram-po-c4-08",
+      "gram-ex-imparfait-curriculum-p:A2:gram-po-imparfait-05",
+      "gram-ex-f13-curriculum-p:A2:gram-po-f13-10"
+    ],
+    "PE": [
+      "gram-ex-f13-curriculum-e:A2:gram-ex-f13-curriculum-e-a2-film-soiree",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-sortie-groupe",
+      "gram-ex-imparfait-ou-pc-communication-pe:A2:gp-h8-a2-written-014",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-spectacle"
+    ]
+  },
+  "a2-l14": {
+    "CO": [
+      "gram-ex-co-vacances-co-theme:A2:gram-co-vacances-a2-piste_106",
+      "gram-ex-co-vacances-co-theme:A2:gram-co-vacances-a2-piste_110",
+      "gram-ex-co-vacances-co-theme:A2:gram-co-vacances-a2-piste_111",
+      "gram-ex-co-vacances-co-theme:A2:gram-co-vacances-a2-piste_112",
+      "gram-ex-co-vacances-co-theme:A2:gram-co-vacances-a2-piste_113",
+      "gram-ex-co-logement-co-theme:A2:gram-co-mobile-a2-021",
+      "gram-ex-futur-proche-co-theme:A2:gram-co-mobile-a2-022",
+      "gram-ex-co-lieux-culturels-co-theme:A2:gram-co-mobile-a2-018"
+    ],
+    "CE": [
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-vacances",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-009",
+      "gram-ex-hypothese-futur-curriculum-quotidien:A2:gram-ex-hypothese-futur-curriculum-quotidien-11",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-019"
+    ],
+    "PO": [
+      "gram-ex-k1-curriculum-p:A2:gram-po-k1-06",
+      "gram-ex-hypothese-futur-curriculum-p:A2:gram-po-hypothese-futur-01",
+      "gram-ex-imparfait-curriculum-p:A2:gram-po-imparfait-09",
+      "gram-ex-futur-simple-curriculum-p:A2:gram-po-futur-simple-10"
+    ],
+    "PE": [
+      "gram-ex-f13-curriculum-e:A2:gram-ex-f13-curriculum-e-a2-sortie-pluie",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-musee",
+      "gram-ex-imparfait-ou-pc-communication-pe:A2:gp-h8-a2-written-043",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-marche"
+    ]
+  },
+  "a2-l15": {
+    "CO": [
+      "gram-ex-co-sante-co-theme:A2:gram-co-sante-a2-piste_114",
+      "gram-ex-co-sante-co-theme:A2:gram-co-sante-a2-piste_118",
+      "gram-ex-co-sante-co-theme:A2:gram-co-sante-a2-piste_119",
+      "gram-ex-co-sante-co-theme:A2:gram-co-sante-a2-piste_120",
+      "gram-ex-co-sante-co-theme:A2:gram-co-sante-a2-piste_121"
+    ],
+    "CE": [
+      "gram-ex-j1-communication-ce:A2:gram-ex-j1-communication-ce-a2-hab-messages",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-rendezvous-medical",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-015"
+    ],
+    "PO": [
+      "gram-ex-f10-communication-po:A2:gram-po-f10-01",
+      "gram-ex-f10-communication-po:A2:gram-po-f10-02",
+      "gram-ex-f10-communication-po:A2:gram-ex-f10-communication-po-a2-message-poli"
+    ],
+    "PE": [
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-message-poli",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-rendezvous-medical",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-038"
+    ]
+  },
+  "a2-l16": {
+    "CO": [
+      "gram-ex-co-sport-co-theme:A2:gram-co-sport-a2-piste_122",
+      "gram-ex-co-sport-co-theme:A2:gram-co-sport-a2-piste_127",
+      "gram-ex-co-sport-co-theme:A2:gram-co-sport-a2-piste_128",
+      "gram-ex-co-sport-co-theme:A2:gram-co-sport-a2-piste_129",
+      "gram-ex-co-sport-co-theme:A2:gram-co-sport-a2-piste_130",
+      "gram-ex-j3-co-theme:A2:gram-co-mobile-a2-044"
+    ],
+    "CE": [
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-froid",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-017",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-009",
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-tournoi"
+    ],
+    "PO": [
+      "gram-ex-imparfait-curriculum-p:A2:gram-po-imparfait-10",
+      "gram-ex-futur-simple-curriculum-p:A2:gram-po-futur-simple-02",
+      "gram-ex-k1-curriculum-s:A2:gram-ex-k1-curriculum-s-a2-tournoi",
+      "gram-ex-d3-curriculum-s:A2:gram-po-d3-01"
+    ],
+    "PE": [
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-entrainement-horaire",
+      "gram-ex-k4-curriculum-e:A2:gram-ex-k4-curriculum-e-a2-froid",
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-natation-cours",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-sport"
+    ]
+  },
+  "a2-l17": {
+    "CO": [
+      "gram-ex-co-manger-equilibre-co-theme:A2:gram-co-manger-equilibre-a2-piste_131",
+      "gram-ex-co-manger-equilibre-co-theme:A2:gram-co-manger-equilibre-a2-piste_135",
+      "gram-ex-co-manger-equilibre-co-theme:A2:gram-co-manger-equilibre-a2-piste_136",
+      "gram-ex-co-manger-equilibre-co-theme:A2:gram-co-manger-equilibre-a2-piste_137",
+      "gram-ex-co-manger-equilibre-co-theme:A2:gram-co-manger-equilibre-a2-piste_138",
+      "gram-ex-f11-co-theme:A2:gram-co-mobile-a2-041"
+    ],
+    "CE": [
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-010",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-repas-collectif",
+      "gram-ex-k2-curriculum-quotidien:A2:gram-ex-k2-curriculum-quotidien-9"
+    ],
+    "PO": [
+      "gram-ex-f9-curriculum-p:A2:gram-po-f9-10",
+      "gram-ex-f13-curriculum-p:A2:gram-ex-f13-curriculum-p-a2-repas-allergie",
+      "gram-ex-k5-curriculum-s:A2:gram-ex-k5-curriculum-s-a2-cuisine",
+      "gram-ex-i6-curriculum-p:A2:gram-po-i6-08"
+    ],
+    "PE": [
+      "gram-ex-f13-curriculum-e:A2:gram-ex-f13-curriculum-e-a2-repas-allergie",
+      "gram-ex-k4-curriculum-e:A2:gram-ex-k4-curriculum-e-a2-cuisine",
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-menu-legumes",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-menu"
+    ]
+  },
+  "a2-l18": {
+    "CO": [
+      "gram-ex-co-ville-campagne-co-theme:A2:gram-co-ville-campagne-a2-piste_139",
+      "gram-ex-co-ville-campagne-co-theme:A2:gram-co-ville-campagne-a2-piste_143",
+      "gram-ex-co-ville-campagne-co-theme:A2:gram-co-ville-campagne-a2-piste_144",
+      "gram-ex-co-ville-campagne-co-theme:A2:gram-co-ville-campagne-a2-piste_145",
+      "gram-ex-co-ville-campagne-co-theme:A2:gram-co-ville-campagne-a2-piste_146",
+      "gram-ex-k5-co-theme:A2:gram-co-mobile-a2-038"
+    ],
+    "CE": [
+      "gram-ex-f9-curriculum-pdf-choisir-un-lieu:A2:gram-ex-f9-curriculum-pdf-choisir-un-lieu-8",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-016",
+      "gram-ex-f10-communication-ce:A2:gram-ex-f10-communication-ce-a2-conseil-parcours",
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-013"
+    ],
+    "PO": [
+      "gram-ex-imparfait-curriculum-p:A2:gram-po-imparfait-08",
+      "gram-ex-imparfait-curriculum-p:A2:gram-po-imparfait-06",
+      "gram-ex-f13-curriculum-p:A2:gram-ex-f13-curriculum-p-a2-location",
+      "gram-ex-c4-curriculum-p:A2:gram-ex-c4-curriculum-p-a2-rues"
+    ],
+    "PE": [
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-dormir-hotel",
+      "gram-ex-f13-curriculum-e:A2:gram-ex-f13-curriculum-e-a2-location",
+      "gram-ex-k1-curriculum-e:A2:gram-ex-k1-curriculum-e-a2-bibliobus"
+    ]
+  },
+  "a2-l19": {
+    "CO": [
+      "gram-ex-co-prendre-soin-co-theme:A2:gram-co-prendre-soin-a2-piste_147",
+      "gram-ex-co-prendre-soin-co-theme:A2:gram-co-prendre-soin-a2-piste_151",
+      "gram-ex-co-prendre-soin-co-theme:A2:gram-co-prendre-soin-a2-piste_152",
+      "gram-ex-co-prendre-soin-co-theme:A2:gram-co-prendre-soin-a2-piste_153",
+      "gram-ex-co-prendre-soin-co-theme:A2:gram-co-prendre-soin-a2-piste_154",
+      "gram-ex-co-sante-co-theme:A2:gram-co-sante-a2-piste_198",
+      "gram-ex-co-loisirs-co-theme:A2:gram-co-mobile-a2-046"
+    ],
+    "CE": [
+      "gram-ex-f10-curriculum-quotidien:A2:gram-ex-f10-curriculum-quotidien-2",
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-repos",
+      "gram-ex-hypothese-futur-curriculum-quotidien:A2:gram-ex-hypothese-futur-curriculum-quotidien-17"
+    ],
+    "PO": [
+      "gram-ex-f10-communication-po:A2:gram-po-f10-04",
+      "gram-ex-k1-curriculum-p:A2:gram-po-k1-05",
+      "gram-ex-j8-curriculum-s:A2:gram-ex-j8-curriculum-s-a2-mediatheque",
+      "gram-ex-f10-communication-po:A2:gram-ex-f10-communication-po-a2-pause"
+    ],
+    "PE": [
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-pause",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-calme",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-reunion",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-tache-longue"
+    ]
+  },
+  "a2-l20": {
+    "CO": [
+      "gram-ex-co-formation-co-theme:A2:gram-co-formation-a2-piste_155",
+      "gram-ex-co-formation-co-theme:A2:gram-co-formation-a2-piste_159",
+      "gram-ex-co-formation-co-theme:A2:gram-co-formation-a2-piste_160",
+      "gram-ex-co-formation-co-theme:A2:gram-co-formation-a2-piste_161",
+      "gram-ex-co-formation-co-theme:A2:gram-co-formation-a2-piste_162",
+      "gram-ex-co-chercher-emploi-co-theme:A2:gram-co-chercher-emploi-a2-piste_199"
+    ],
+    "CE": [
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-004",
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-formation",
+      "gram-ex-re-oir-curriculum-quotidien:A2:gram-ex-re-oir-curriculum-quotidien-15"
+    ],
+    "PO": [
+      "gram-ex-f9-curriculum-p:A2:gram-po-f9-07",
+      "gram-ex-e3-curriculum-s:A2:gram-po-e3-08",
+      "gram-ex-j1-communication-po:A2:gram-po-j1-09",
+      "gram-ex-f9-curriculum-p:A2:gram-ex-f9-curriculum-p-a2-cours-horaires"
+    ],
+    "PE": [
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-cours-heures",
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-formation-exercices",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-formation",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-002"
+    ]
+  },
+  "a2-l21": {
+    "CO": [
+      "gram-ex-co-chercher-emploi-co-theme:A2:gram-co-chercher-emploi-a2-piste_163",
+      "gram-ex-co-chercher-emploi-co-theme:A2:gram-co-chercher-emploi-a2-piste_167",
+      "gram-ex-co-chercher-emploi-co-theme:A2:gram-co-chercher-emploi-a2-piste_168",
+      "gram-ex-co-chercher-emploi-co-theme:A2:gram-co-chercher-emploi-a2-piste_169",
+      "gram-ex-co-chercher-emploi-co-theme:A2:gram-co-chercher-emploi-a2-piste_170",
+      "gram-ex-imparfait-ou-pc-co-theme:A2:gram-co-mobile-a2-031"
+    ],
+    "CE": [
+      "gram-ex-re-oir-curriculum-quotidien:A2:gram-ex-re-oir-curriculum-quotidien-7",
+      "gram-ex-j1-communication-ce:A2:gram-ex-j1-communication-ce-a2-hab-reparer"
+    ],
+    "PO": [
+      "gram-ex-e3-curriculum-s:A2:gram-ex-e3-curriculum-s-a2-a2-stage-prevu",
+      "gram-ex-e3-curriculum-s:A2:gram-ex-e3-curriculum-s-a2-a2-stage-continu",
+      "gram-ex-j8-curriculum-s:A2:gram-ex-j8-curriculum-s-a2-trajet"
+    ],
+    "PE": [
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-travail-transport",
+      "gram-ex-f14-curriculum-e:A2:gram-ex-f14-curriculum-e-a2-atelier-outils"
+    ]
+  },
+  "a2-l22": {
+    "CO": [
+      "gram-ex-co-candidater-co-theme:A2:gram-co-candidater-a2-piste_171",
+      "gram-ex-co-candidater-co-theme:A2:gram-co-candidater-a2-piste_175",
+      "gram-ex-co-candidater-co-theme:A2:gram-co-candidater-a2-piste_176",
+      "gram-ex-co-candidater-co-theme:A2:gram-co-candidater-a2-piste_177",
+      "gram-ex-co-candidater-co-theme:A2:gram-co-candidater-a2-piste_178",
+      "gram-ex-co-candidater-co-theme:A2:gram-co-mobile-a2-026"
+    ],
+    "CE": [
+      "gram-ex-e5-curriculum-d:A2:gram-ex-e5-curriculum-d-a2-emploi",
+      "gram-ex-f10-communication-ce:A2:gram-ex-f10-communication-ce-a2-conseil-piece-jointe"
+    ],
+    "PO": [
+      "gram-ex-e5-curriculum-p:A2:gram-ex-e5-curriculum-p-a2-emploi",
+      "gram-ex-imparfait-curriculum-p:A2:gram-po-imparfait-07",
+      "gram-ex-f10-curriculum-s:A2:gram-ex-f10-curriculum-s-a2-document-manquant"
+    ],
+    "PE": [
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-emploi",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-piece-jointe"
+    ]
+  },
+  "a2-l23": {
+    "CO": [
+      "gram-ex-co-entretien-embauche-co-theme:A2:gram-co-entretien-embauche-a2-piste_179",
+      "gram-ex-co-entretien-embauche-co-theme:A2:gram-co-entretien-embauche-a2-piste_183",
+      "gram-ex-co-entretien-embauche-co-theme:A2:gram-co-entretien-embauche-a2-piste_184",
+      "gram-ex-co-entretien-embauche-co-theme:A2:gram-co-entretien-embauche-a2-piste_185",
+      "gram-ex-co-entretien-embauche-co-theme:A2:gram-co-entretien-embauche-a2-piste_186",
+      "gram-ex-co-entretien-embauche-co-theme:A2:gram-co-mobile-a2-029"
+    ],
+    "CE": [
+      "gram-ex-imparfait-ou-pc-communication-ce:A2:gp-h8-a2-doc-018",
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-013"
+    ],
+    "PO": [
+      "gram-ex-f10-communication-po:A2:gram-po-f10-05",
+      "gram-ex-j8-curriculum-p:A2:gram-po-j8-05",
+      "gram-ex-f10-communication-po:A2:gram-ex-f10-communication-po-a2-entretien"
+    ],
+    "PE": [
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-entretien",
+      "gram-ex-i4-communication-pe:A2:gp-i4-a2-written-022",
+      "gram-ex-imparfait-ou-pc-communication-pe:A2:gp-h8-a2-written-020"
+    ]
+  },
+  "a2-l24": {
+    "CO": [
+      "gram-ex-co-integration-entreprise-co-theme:A2:gram-co-integration-entreprise-a2-piste_187",
+      "gram-ex-co-integration-entreprise-co-theme:A2:gram-co-integration-entreprise-a2-piste_191",
+      "gram-ex-co-integration-entreprise-co-theme:A2:gram-co-integration-entreprise-a2-piste_192",
+      "gram-ex-co-integration-entreprise-co-theme:A2:gram-co-integration-entreprise-a2-piste_193",
+      "gram-ex-co-integration-entreprise-co-theme:A2:gram-co-integration-entreprise-a2-piste_194",
+      "gram-ex-co-travail-co-theme:A2:gram-co-mobile-a2-058",
+      "gram-ex-co-telephone-co-theme:A2:gram-co-mobile-a2-013"
+    ],
+    "CE": [
+      "gram-ex-i4-communication-ce:A2:gp-i4-a2-doc-008",
+      "gram-ex-futur-proche-ou-simple-curriculum-d:A2:gram-ex-futur-proche-ou-simple-curriculum-d-a2-dossier",
+      "gram-ex-k3-communication-ce:A2:gram-ex-k3-communication-ce-a2-fuite"
+    ],
+    "PO": [
+      "gram-ex-f10-communication-po:A2:gram-po-f10-10",
+      "gram-ex-j8-curriculum-p:A2:gram-po-j8-03",
+      "gram-ex-i4-communication-po:A2:gram-po-i4-07",
+      "gram-ex-j2-curriculum-p:A2:gram-po-j2-07"
+    ],
+    "PE": [
+      "gram-ex-k4-curriculum-e:A2:gram-ex-k4-curriculum-e-a2-equipage",
+      "gram-ex-k1-curriculum-e:A2:gram-ex-k1-curriculum-e-a2-equipage",
+      "gram-ex-f10-communication-pe:A2:gram-ex-f10-communication-pe-a2-projet-binome",
+      "gram-ex-e5-curriculum-e:A2:gram-ex-e5-curriculum-e-a2-compte-rendu"
+    ]
+  }
+}

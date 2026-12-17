@@ -4,7 +4,17 @@
 
 Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **20 leçons A1**, **24 leçons A2** et le classement provisoire des banques B1. Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.
 
-Dans **Grammaire → Cours FLE · A1 et A2**, choisir le niveau et la leçon. Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les banques sonores du générateur restent distinctes de ces messages. Le rattachement des pistes réelles à chaque scénario reste à vérifier.
+Dans **Grammaire → Cours FLE · A1, A2 et B1**, choisir le niveau et la leçon. Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le message du guide reste à lire par l’enseignant.
+
+### Passer d’une leçon à une activité du générateur
+
+- **Vocabulaire** permet d’écouter 123 des 132 mots illustrés. Les 9 libellés sans correspondance exacte restent en images. L’écoute est réservée à l’écran.
+- **Grammaire → Exercices de la notion** donne accès aux séries de la règle sélectionnée. Les supports sont distincts des QCM et des phrases du dossier. Le lien est défini par [notion](../../src/grammaire/theory/fle/entrainements.json) et par niveau.
+- **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). Les 44 leçons proposent au moins deux supports dans chaque compétence. Les 897 choix comprennent 397 écoutes, 147 lectures, 184 productions orales et 169 productions écrites. Les situations proches servent au réemploi. Par exemple, en A1.17, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
+- **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les 10 supports à niveaux mixtes restent dans la banque d’origine. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, en attendant le découpage des leçons.
+- **Utiliser dans la fiche** remplace l’activité sélectionnée. Écouter, lire l’aperçu ou fermer le cours laisse la fiche intacte. Le réglage du nombre de questions, les sauts de page et l’édition se font dans le générateur. Les dossiers PDF n’incluent pas ces prolongements.
+
+Les contrôles automatiques vérifient les clés des supports, les niveaux, les compétences, l’existence des médias et la sélection dans le générateur. Il reste à écouter les enregistrements avec leur corrigé et à valider en classe la difficulté de chaque prolongement.
 
 - [Classeur modifiable et suivi des leçons](programme-fle-modifiable.xlsx) · [Guides détaillés](programme-fle-guides.pdf) · [Situations courtes](fiches-fle-eleves.pdf)
 - [Décisions sur les ressources de Grammaire](inventaire-migration-fle.csv) · [Apports des trois autres domaines](rattachements-fle.csv)

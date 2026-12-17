@@ -3,14 +3,26 @@ import { createPortal } from 'react-dom'
 import { courses, pages, parts, sequence, type Course, type Page, type Sheet } from './course'
 import { FlePage } from './FlePage'
 import { FleWordAudio } from './FleWordAudio'
+import { FleBank } from './FleBank'
+import { grammarChoices, skills, type FleChoice } from './banks'
+import type { GrammarSkill } from '../../exercises/skill-banks'
 import './fle-course.css'
 
 const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
 
-export function FleCourse({ onClose }: { onClose?: () => void }) {
-  const [lesson, setLesson] = useState(courses[0])
-  const [focus, setFocus] = useState('')
-  const [index, setIndex] = useState(0)
+export type FlePosition = { lessonId: string; index: number; skill: GrammarSkill; b1: boolean; selection: string; wholeLevel: boolean }
+type CourseProps = {
+  position?: FlePosition
+  onUse?: (choice: FleChoice, position: FlePosition) => void
+}
+
+export function FleCourse({ onClose, onUse, position }: CourseProps & { onClose?: () => void }) {
+  const [lesson, setLesson] = useState(courses.find(l => l.id === position?.lessonId) ?? courses[0])
+  const [focus, setFocus] = useState<GrammarSkill | ''>('')
+  const [index, setIndex] = useState(position?.index ?? 0)
+  const [skill, setSkill] = useState<GrammarSkill>(position?.skill ?? 'CO')
+  const [b1, setB1] = useState(position?.b1 ?? false)
+  const [bank, setBank] = useState(!!position)
   const [variant, setVariant] = useState(0)
   const [correction, setCorrection] = useState(false)
   const [printAll, setPrintAll] = useState(false)
@@ -20,6 +32,10 @@ export function FleCourse({ onClose }: { onClose?: () => void }) {
   const steps = sequence(lesson)
   const { page, sheet } = steps[index]
   const part = parts.find(p => p.views.includes(page))!
+  const grammar = part.views.includes('theory')
+  const showBank = bank || b1
+  const canBrowse = part.views.includes('task') || (grammar && grammarChoices(sheet).length > 0)
+  const previous = position?.lessonId === lesson.id && position.b1 === b1 && position.index === index ? position : undefined
   const levels = courses.filter(l => l.level === lesson.level)
 
   useEffect(() => {
@@ -31,9 +47,12 @@ export function FleCourse({ onClose }: { onClose?: () => void }) {
     size.observe(view)
     return () => size.disconnect()
   }, [])
-  useEffect(() => { viewport.current?.scrollTo(0, 0) }, [lesson, index, correction])
+  useEffect(() => { viewport.current?.scrollTo(0, 0) }, [lesson, index, correction, showBank, skill, b1])
 
   function changeLesson(next: Course) {
+    setBank(false)
+    setB1(false)
+    setSkill('CO')
     setLesson(next)
     setFocus('')
     setIndex(0)
@@ -43,6 +62,7 @@ export function FleCourse({ onClose }: { onClose?: () => void }) {
   }
 
   function changeView(view: Page, notion?: Sheet) {
+    setBank(false)
     const i = steps.findIndex(s => s.page === view && (!notion || s.sheet === notion))
     if (i !== -1) setIndex(i)
   }
@@ -73,66 +93,82 @@ export function FleCourse({ onClose }: { onClose?: () => void }) {
           {onClose && <button type="button" onClick={onClose}>Fermer</button>}
         </div>
         <div className="fle-switch">
-          {['A1', 'A2'].map(level => <button type="button" key={level} aria-pressed={lesson.level === level}
-            onClick={() => { if (level !== lesson.level) changeLesson(courses.find(l => l.level === level)!) }}>FLE {level}</button>)}
+          {['A1', 'A2'].map(level => <button type="button" key={level} aria-pressed={!b1 && lesson.level === level}
+            onClick={() => { if (b1 || level !== lesson.level) changeLesson(courses.find(l => l.level === level)!) }}>FLE {level}</button>)}
+          {onUse && <button type="button" aria-pressed={b1} onClick={() => {
+            if (!b1) { setB1(true); setSkill('CO') }
+          }}>FLE B1</button>}
         </div>
-        <label>Leçon
-          <select value={lesson.id} onChange={event => changeLesson(levels.find(l => l.id === event.target.value)!)}>
-            {levels.map(l => <option key={l.id} value={l.id}>{l.n}. {l.title}</option>)}
-          </select>
-        </label>
-        <p>{lesson.topic}</p>
-        <nav aria-label="Parties de la leçon">
-          {parts.map(p => <button type="button" key={p.label} aria-pressed={part === p}
-            onClick={() => changeView(p.views[0])}>{p.label}</button>)}
-        </nav>
-        {part.views.includes('theory') && lesson.sheets.length > 1 &&
-          <label>Notion
-            <select value={sheet.id} onChange={event => changeView(page, lesson.sheets.find(s => s.id === event.target.value))}>
-              {lesson.sheets.map(s => <option value={s.id} key={s.id}>{s.titre}</option>)}
+        {b1 ? <>
+          <strong>Communication</strong>
+          <p>Les quatre compétences sont disponibles. Les leçons de vocabulaire et de grammaire restent à répartir.</p>
+        </> : <>
+          <label>Leçon
+            <select value={lesson.id} onChange={event => changeLesson(levels.find(l => l.id === event.target.value)!)}>
+              {levels.map(l => <option key={l.id} value={l.id}>{l.n}. {l.title}</option>)}
             </select>
-          </label>}
-        <label>Fiche
-          <select value={page} onChange={event => changeView(event.target.value as Page, sheet)}>
-            {part.views.map(view => <option key={view} value={view}>{pages[view]}</option>)}
-          </select>
-        </label>
-        {page === 'task' && <label>Compétence
-          <select value={focus} onChange={event => setFocus(event.target.value)}>
-            <option value="">Parcours complet</option>
-            <option value="CO">Compréhension orale</option>
-            <option value="CE">Compréhension écrite</option>
-            <option value="PO">Production orale</option>
-            <option value="PE">Production écrite</option>
-          </select>
-        </label>}
-        <div className="fle-pager">
-          <button type="button" aria-label="Fiche précédente" disabled={!index} onClick={() => setIndex(index - 1)}>←</button>
-          <span aria-live="polite">{index + 1} / {steps.length}</span>
-          <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
-        </div>
-        {page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
-        {isQuestion(page) && <button type="button" aria-pressed={showAnswers} onClick={() => setCorrection(!correction)}>
-          {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
-        </button>}
-        {['images', 'scenes', 'text', 'dialogue'].includes(page) && <button type="button" onClick={() => setVariant(variant + 1)}>Mélanger les choix</button>}
-        <button type="button" className="fle-primary" disabled={printing} onClick={() => print(false)}>
-          Imprimer {page === 'guide' ? 'le guide' : showAnswers ? 'le corrigé' : 'la fiche'}
-        </button>
-        <button type="button" disabled={printing} onClick={() => print(true)}>Imprimer le dossier élève</button>
-        {error && <p role="alert">{error}</p>}
+          </label>
+          <p>{lesson.topic}</p>
+          <nav aria-label="Parties de la leçon">
+            {parts.map(p => <button type="button" key={p.label} aria-pressed={part === p}
+              onClick={() => changeView(p.views[0])}>{p.label}</button>)}
+          </nav>
+          {grammar && lesson.sheets.length > 1 &&
+            <label>Notion
+              <select value={sheet.id} onChange={event => changeView(page, lesson.sheets.find(s => s.id === event.target.value))}>
+                {lesson.sheets.map(s => <option value={s.id} key={s.id}>{s.titre}</option>)}
+              </select>
+            </label>}
+          {onUse && canBrowse &&
+            <button type="button" className="fle-extra" aria-pressed={bank} onClick={() => {
+              if (!bank && page === 'task' && focus) setSkill(focus)
+              setBank(!bank)
+            }}>{bank ? 'Retour aux fiches' : grammar ? 'Exercices de la notion' : 'Supports de la leçon'}</button>}
+          {!bank && <>
+            <label>Fiche
+              <select value={page} onChange={event => changeView(event.target.value as Page, sheet)}>
+                {part.views.map(view => <option key={view} value={view}>{pages[view]}</option>)}
+              </select>
+            </label>
+            {page === 'task' && <label>Compétence
+              <select value={focus} onChange={event => setFocus(event.target.value as GrammarSkill | '')}>
+                <option value="">Parcours complet</option>
+                {Object.entries(skills).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+              </select>
+            </label>}
+            <div className="fle-pager">
+              <button type="button" aria-label="Fiche précédente" disabled={!index} onClick={() => setIndex(index - 1)}>←</button>
+              <span aria-live="polite">{index + 1} / {steps.length}</span>
+              <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
+            </div>
+            {page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
+            {isQuestion(page) && <button type="button" aria-pressed={showAnswers} onClick={() => setCorrection(!correction)}>
+              {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
+            </button>}
+            {['images', 'scenes', 'text', 'dialogue'].includes(page) && <button type="button" onClick={() => setVariant(variant + 1)}>Mélanger les choix</button>}
+            <button type="button" className="fle-primary" disabled={printing} onClick={() => print(false)}>
+              Imprimer {page === 'guide' ? 'le guide' : showAnswers ? 'le corrigé' : 'la fiche'}
+            </button>
+            <button type="button" disabled={printing} onClick={() => print(true)}>Imprimer le dossier élève</button>
+            {error && <p role="alert">{error}</p>}
+          </>}
+        </>}
       </div>
       <div className="fle-viewport" ref={viewport}>
-        <div className="fle-stack">
+        {showBank && onUse ? <FleBank key={b1 ? 'B1' : sheet.id} lesson={b1 ? 'B1' : lesson}
+          sheet={!b1 && grammar ? sheet : undefined} skill={skill} onSkill={setSkill}
+          initialSelection={previous?.selection} initialWholeLevel={previous?.wholeLevel}
+          onUse={(choice, wholeLevel) => onUse(choice, { lessonId: lesson.id, index, skill, b1, selection: choice.key, wholeLevel })} />
+          : <div className="fle-stack">
           {(printAll ? steps.slice(1) : [steps[index]]).map(s =>
             <FlePage key={s.sheet.id + s.page} {...s} lesson={lesson} focus={printAll ? undefined : focus} variant={variant} correction={!printAll && showAnswers} />)}
-        </div>
+        </div>}
       </div>
     </div>
   )
 }
 
-export default function FleCourseDialog({ close }: { close: () => void }) {
+export default function FleCourseDialog({ close, ...props }: CourseProps & { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const element = dialog.current!
@@ -141,6 +177,6 @@ export default function FleCourseDialog({ close }: { close: () => void }) {
   }, [])
   return createPortal(
     <dialog className="fle-modal" ref={dialog} aria-label="Cours FLE" onCancel={close}>
-      <FleCourse onClose={close} />
+      <FleCourse onClose={close} {...props} />
     </dialog>, document.body)
 }

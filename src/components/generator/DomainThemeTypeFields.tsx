@@ -51,6 +51,8 @@ import { ceFalcTextFor } from '@/tcf/ce-falc'
 import { cfrMatchingFor, cfrPreparedMatching, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
+import type { FlePosition } from '@/grammaire/theory/fle/FleCourse'
+import type { FleChoice } from '@/grammaire/theory/fle/banks'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
 import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
@@ -167,12 +169,32 @@ export type DomainThemeTypeFieldsProps = {
 
 const FleCourseDialog = lazy(() => import('@/grammaire/theory/fle/FleCourse'))
 
-function FleCourseButton() {
+function FleCourseButton({ activeBlock, updatePage }: Pick<DomainThemeTypeFieldsProps, 'activeBlock' | 'updatePage'>) {
   const [open, setOpen] = useState(false)
+  const [position, setPosition] = useState<FlePosition>()
+  function selectExercise(choice: FleChoice, next: FlePosition) {
+    if (!canReplaceActivitySupport(activeBlock)) return
+    if (choice.kind === 'communication') {
+      updatePage(grammarSupportChange(activeBlock, choice.source, choice.support))
+    } else {
+      const { bank, type } = choice
+      updatePage({
+        ...applyType(type, activeBlock),
+        grammarActivityId: bank.activityId,
+        grammarLevel: bank.level,
+        grammarBankRevision: bank.revision,
+        grammarPresentation: bank.presentations[0],
+        count: Math.min(6, bank.units.length),
+        columns: 1,
+      })
+    }
+    setPosition(next)
+    setOpen(false)
+  }
   return <>
-    <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>Cours FLE · A1 et A2</button>
+    <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>Cours FLE · A1, A2 et B1</button>
     {open && <Suspense fallback={<span>Ouverture du cours…</span>}>
-      <FleCourseDialog close={() => setOpen(false)} />
+      <FleCourseDialog position={position} onUse={selectExercise} close={() => setOpen(false)} />
     </Suspense>}
   </>
 }
@@ -1012,7 +1034,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="plain">Numéros simples en gras</option>
                 </SelectBox></LayoutFields>
               )}
-              {isGrammaireDomain && <FleCourseButton />}
+              {isGrammaireDomain && <FleCourseButton activeBlock={activeBlock} updatePage={updatePage} />}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
               {(isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) ||
                 isSocieteVocabType(activeBlock.exerciseType) || isSchoolKind(activeBlock.exerciseType, 'lexique') ? (
