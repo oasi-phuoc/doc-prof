@@ -32,10 +32,32 @@ Les signets des PDF permettent de choisir directement une leçon. Chaque dossier
 
 | Niveau | Fiches élèves | Guides et corrigés |
 |---|---|---|
-| A1 | [20 leçons · 184 pages](cours-fle/eleve-a1.pdf) | [158 pages](cours-fle/enseignant-a1.pdf) |
-| A2 | [24 leçons · 192 pages](cours-fle/eleve-a2.pdf) | [168 pages](cours-fle/enseignant-a2.pdf) |
+| A1 | [20 leçons · 210 pages](cours-fle/eleve-a1.pdf) | [158 pages](cours-fle/enseignant-a1.pdf) |
+| A2 | [24 leçons · 216 pages](cours-fle/eleve-a2.pdf) | [168 pages](cours-fle/enseignant-a2.pdf) |
 
-[Les 50 fiches de théorie seules](cours-fle/theorie.pdf) permettent de revoir une notion sans activité. Pour la première séance, prendre les pages 1 à 12 du dossier élève A1 et les pages 1 à 10 du dossier enseignant A1.
+[Les 50 fiches de théorie · 100 pages](cours-fle/theorie.pdf) permettent de revoir une notion sans activité. Pour la première séance, prendre les pages 1 à 14 du dossier élève A1 et les pages 1 à 10 du dossier enseignant A1.
+
+### Enseigner une notion sur deux pages
+
+Dans **FLE A1** ou **FLE A2**, choisir la leçon, puis **Grammaire → Théorie**. Le générateur crée les deux pages ensemble. Le même contenu est accessible par **Grammaire → Cours FLE**. Les 26 notions A1 et les 24 notions A2 utilisent les cadres des fiches de maths. La démarche reprend les exemples résolus de Logistique en mode FALC.
+
+1. **Objectif et Mots** annoncent une action concrète et expliquent deux mots utiles.
+2. **Je découvre** montre une scène et un échange. Lire les répliques à deux. Faire montrer dans l’image ce que les personnes disent.
+3. **Je comprends** décompose la phrase en trois décisions. Chaque numéro est aligné sur la première ligne. Le texte souligné en bleu signale un indice. Le mot étudié apparaît en gras dans la couleur du thème. Ces deux signes restent distincts sur une copie en noir et blanc.
+4. **Je forme** donne les formes utiles avec des exemples. Les conjugaisons présentent le sujet, le verbe et une phrase complète. Pour les autres notions, les colonnes relient la situation à la formulation.
+5. **J’utilise** présente deux ou trois exemples illustrés. Montrer la personne qui exerce un métier ou accomplit un geste. Pour un lieu, vérifier la présence des repères nécessaires à la taille imprimée.
+6. **Je vérifie** montre un cas résolu et explique pourquoi la forme convient. **Attention !** cible une difficulté. **Je retiens** conclut avec la règle ou un modèle court.
+
+Dans **Guide et dossier de la leçon**, choisir **Grammaire**, puis **Présenter pas à pas**. Utiliser les flèches pour faire apparaître les trois décisions, le tableau et les questions illustrées. Laisser le groupe répondre, puis révéler les réponses et leur explication. **Voir la fiche entière** rétablit les deux pages. L’impression inclut toujours le contenu complet.
+
+| Notion | Repère à montrer | Pages du recueil de théorie |
+|---|---|---|
+| A1 · 1 · Être | Sara coud un vêtement. Karim attend sur le quai entre le train et la gare. Sara sourit. | 1–2 |
+| A2 · 7 · Y | Je vais à la médiathèque → J’y vais. | 65–66 |
+| A2 · 11 · Les repères de temps | À midi, situer 11 h 55 et 12 h 20 sur la ligne du temps. | 73–74 |
+| A2 · 18 · Comparer | Lire les durées de deux trajets. Inverser leur ordre. Comparer deux durées identiques. | 87–88 |
+
+Les images de la première leçon ont été créées pour Sara et Karim. Pour les autres leçons, réutiliser une scène du dépôt seulement quand elle représente l’action, le lieu et la personne. La validation en classe reste à réaliser avec des lecteurs débutants.
 
 ## Progression des exercices
 
@@ -43,7 +65,7 @@ Les signets des PDF permettent de choisir directement une leçon. Chaque dossier
 |---|---|---|
 | 1 · Besoin | Montrer le document ou jouer la situation. Définir une réussite observable. | La personne sait ce qu’elle veut obtenir et auprès de qui. |
 | 2 · Vocabulaire | Montrer trois images et leurs mots. Cacher les mots, puis choisir entre les trois images. | Identifier l’objet sans devoir écrire une phrase. |
-| 3 · Théorie | Une notion par fiche. Objectif et Mots, puis Je me souviens, Je découvre, Je comprends, Je forme, J’utilise, Attention ! et Je retiens. | Un exemple concret précède la règle. Les formes sont en gras violet. Une image est liée à la situation. |
+| 3 · Théorie | Une notion sur deux pages. Observer la scène, comprendre la construction, la retrouver dans le tableau, puis la réutiliser. | L’élève peut montrer l’indice, formuler sa réponse puis expliquer son choix avec « Je vérifie ». |
 | 4 · QCM images | Comprendre la phrase en contexte. Choisir l’illustration de l’objet ou de l’action. | Vérifier le sens global. Ce choix seul ne prouve pas la maîtrise de la conjugaison. |
 | 5 · QCM texte | Trois phrases par notion. Choisir entre trois formes. | Une seule réponse convient, sans ambiguïté de personne, de temps ou d’accord. |
 | 6 · Phrase réponse | Réécrire sans les trois choix. Terminer par une phrase dans une autre situation. | Accepter une variante si elle est naturelle et répond à la consigne. |
@@ -52,7 +74,7 @@ Les signets des PDF permettent de choisir directement une leçon. Chaque dossier
 
 Les formats reprennent [les conventions du TCF](../../src/tcf/catalog.ts) pour les choix texte, les choix en images et les lignes de réponse. Le choix de répliques complète la progression. Mélanger les choix change leur place sur la fiche et sur le corrigé ensemble. La fiche ouverte ne doit pas remplacer les questions par celles d’un autre niveau. Une leçon peut contenir plusieurs notions. La leçon A1.5 enchaîne venir, pouvoir et prendre, puis réunit les trois dans le même échange.
 
-**Périmètre du premier parcours** — 44 situations et 132 mots illustrés. Les 50 fiches de théorie donnent chacune trois lectures en images, trois choix de forme, trois réécritures et un réemploi guidé. Elles s’accompagnent de 50 choix de réplique. Les 150 réécritures reprennent intentionnellement les phrases des QCM sans les choix. On ne les compte pas comme de nouveaux énoncés. Les tableaux de prolongements sous chaque leçon décrivent la cible plus large.
+**Périmètre du premier parcours** — 44 situations et 132 mots illustrés. Les exercices qui suivent chacune des 50 notions proposent trois lectures en images, trois choix de forme, trois réécritures et un réemploi guidé. Elles s’accompagnent de 50 choix de réplique. Les 150 réécritures reprennent intentionnellement les phrases des QCM sans les choix. On ne les compte pas comme de nouveaux énoncés. Les tableaux de prolongements sous chaque leçon décrivent la cible plus large.
 
 **Adapter le niveau** — En A1, laisser d’abord montrer une image, isoler une donnée et proposer un modèle oral. En A2, demander une précision, confronter une annonce à un changement, comparer deux possibilités ou justifier une décision. Pour un démarrage direct en A2, reprendre les mots utiles avant la règle. Le niveau oral et la vitesse de lecture s’observent séparément.
 
