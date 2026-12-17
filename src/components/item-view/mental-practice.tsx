@@ -214,7 +214,7 @@ function ButterflyBoard({ activity, show }: { activity: Extract<MentalPractice, 
       {butterflyFlowerProducts(activity.flowers).map(({ left, right, total }, index) => {
         const target = activity.targets.indexOf(total)
         const calculation = `${left} × ${right}`
-        return <div className="butterfly-flower" key={index} data-correct={show && target >= 0 || undefined}
+        return <div className="butterfly-flower" data-edit-object={index} key={index} data-correct={show && target >= 0 || undefined}
           style={{ ...(show && target >= 0 && markerStyle(target)), '--flower-calculation-length': calculation.length } as CSSProperties}>
           <svg viewBox="0 0 80 80" aria-hidden="true"><path d={flowerOutline[index % flowerOutline.length]} /></svg>
           <b>{calculation}</b>
@@ -257,7 +257,7 @@ function LadybugBoard({ activity, show }: { activity: Extract<MentalPractice, { 
       const [offsetX, offsetY, width] = leafTextAreas[leaf]!
       const calculation = `${dividend} ÷ ${divisor}`
       const calculationWidth = .60 * (String(dividend).length + String(divisor).length) + 1.3
-      return <div className="ladybug-leaf" key={`${dividend}-${divisor}`}
+      return <div className="ladybug-leaf" data-edit-object={index} key={`${dividend}-${divisor}`}
         style={{ ...ladybugCell(leafCells[index]!, `feuille-${leaf + 1}`), ...(show && markerStyle(target)),
           '--leaf-text-x': offsetX, '--leaf-text-y': offsetY,
           '--leaf-text-scale': width / calculationWidth,

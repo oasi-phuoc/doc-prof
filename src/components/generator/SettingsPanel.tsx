@@ -340,8 +340,8 @@ export function SettingsPanel({
               <section className="activity-sheet-content" aria-label="Contenu de la fiche">
                 {logistics?.kind === 'atelier' ? <WorkshopEditor type={logistics} block={activeBlock} update={updatePage} /> : <>
                 <ActivityContentSettings settings={settings} />
-                <ContentTools {...settings} presentation={presentation} />
                 <ActivityQuestionsContext.Provider value={{ target, instructionTarget, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
+                  <ContentTools {...settings} presentation={presentation} />
                   {children}
                 </ActivityQuestionsContext.Provider>
                 </>}

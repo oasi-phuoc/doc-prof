@@ -1,3 +1,4 @@
+import { ActivityQuestions } from './ActivityQuestions'
 import { LayoutFields } from './ActivitySections'
 import { CIRCULAR_GRID, resolveCircularGrid } from '@/math/spatial-reasoning'
 import { geometryPractice, quadrantSettings } from '@/math/geometry-curriculum-practice'
@@ -25,9 +26,9 @@ import {
   resolveAxesGrid,
   sceneFromAxesLibre,
 } from '@/math/coord-reperage'
-import type { CoordAxis, ExerciseBlock, PageConfig, WorksheetPage } from '@/math/types'
+import type { CoordMark, CoordAxis, ExerciseBlock, PageConfig, WorksheetPage } from '@/math/types'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
-import type { Dispatch, SetStateAction } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 
 export type CoordLibreSettingsProps = {
   liveCoordQuestions?: boolean
@@ -48,6 +49,31 @@ export type CoordLibreSettingsProps = {
   removeCoordMark: (x: number, y: number) => void
   activeSheet: WorksheetPage | undefined
   safeBlockIndex: number
+}
+
+function PointFields({ mark, marks, grid, save }: {
+  mark: CoordMark
+  marks: CoordMark[]
+  grid: ReturnType<typeof resolveAxesGrid>
+  save: (next: CoordMark[]) => void
+}) {
+  const [x, setX] = useState(String(mark.x))
+  const [y, setY] = useState(String(mark.y))
+  const occupied = marks.some(other => other !== mark && other.x === Number(x) && other.y === Number(y))
+  return <form className="libre-item-card" onSubmit={event => {
+    event.preventDefault()
+    if (!occupied) save(marks.map(other => other === mark ? { ...mark, x: Number(x), y: Number(y) } : other))
+  }}>
+    <b>Point {mark.label}</b>
+    <div className="coord-size-row">
+      <label>Abscisse<input type="number" className="pill-input" required min={-grid.rangeX} max={grid.rangeX}
+        step={1 / grid.unitSquares} value={x} onChange={event => setX(event.target.value)} /></label>
+      <label>Ordonnée<input type="number" className="pill-input" required min={-grid.rangeY} max={grid.rangeY}
+        step={1 / grid.unitSquares} value={y} onChange={event => setY(event.target.value)} /></label>
+    </div>
+    {occupied && <span className="libre-field-error" role="alert">Un autre point occupe déjà cette position.</span>}
+    <button className="button small secondary" disabled={occupied} type="submit">Valider le point</button>
+  </form>
 }
 
 export function CoordLibreSettings({
@@ -269,6 +295,11 @@ export function CoordLibreSettings({
                     unitSquares={axesGrid.unitSquares}
                     onChange={updateAxesGrid}
                   />
+                  {!isComposer && cfrScene?.variant === 'axes' && <ActivityQuestions as="div" items={cfrScene.marks}
+                    objects={{ label: 'Point', title: 'Points' }} question={mark => ({ id: mark.label, number: mark.label })}>
+                    {mark => <PointFields key={`${mark.label}-${mark.x}-${mark.y}`} mark={mark} marks={cfrScene.marks}
+                      grid={axesGrid} save={coordMarks => updatePage({ coordMarks, coordLibre: true, libreItems: undefined })} />}
+                  </ActivityQuestions>}
                   {isComposer && !composed && <label className="coord-param-label">
                     Points donnés
                     <NumberEntry className="pill-input" min={1} max={Math.max(1, givenCapacity - activeBlock.count)}

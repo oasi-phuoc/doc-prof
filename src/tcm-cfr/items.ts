@@ -14,7 +14,10 @@ import {
   withFixedDivisionWorkRows,
 } from '@/tpm/items'
 import { mulAudioParts, numberAudioParts } from './audio-nombres'
-import { generateMetroQuestions, pickMetroMap } from './metro'
+import { selectableRealMapPlans } from '@/math/real-map-catalog'
+import { realMapPractice, type RealMapItem } from '@/math/real-map-practice'
+import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
+import type { RealMapSettings } from '@/math/types'
 import { genShopProblems, genWorkProblems } from './problems'
 import { pickSymmetryTemplate } from './symetrie'
 import { generateRulerSegments } from '@/math/geometry-practice'
@@ -797,30 +800,19 @@ function genEx27(rng: Rng, options: { coordRange?: number; coordUnitSquares?: 1 
   ]
 }
 
-/**
- * Ex. 29 — plan de métro, puis une question par item.
- * Le plan n’est pas noté ; la première question porte le barème de l’exercice.
- * Le saut avant cette question est activé dans la recette du test.
- */
-function genEx28(rng: Rng): MathItem[] {
-  const map = pickMetroMap(rng)
-  const questions = generateMetroQuestions(rng, map)
+// Ex. 29. Le plan sert de support aux cinq questions du même exercice.
+function genEx28(rng: Rng, settings?: RealMapSettings): MathItem[] {
+  const city = selectableRealMapPlans.find(({ id }) => id === settings?.planId) ?? pick(rng, selectableRealMapPlans)
+  const sionMap: RealMapItem = {
+    cfr: true, planId: city.id, notation: 'cases', background: 'colored', questionCount: 5,
+    target: int(rng, 1, 1_000_000), questionSelection: settings?.questionSelection,
+  }
+  const { questions } = realMapPractice(sionMap)
   return [
-    {
-      layout: 'metro-map' as const,
-      metroMap: map,
-      hideItemNumber: true,
-      noPoints: true,
-      answer: '',
-    },
-    ...questions.map((q, i) => ({
-      layout: 'metro-map' as const,
-      metroMap: map,
-      metroMapHidden: true,
-      metroQuestions: [{ ...q, n: i + 1 }],
-      hideItemNumber: true,
-      noPoints: i > 0,
-      answer: q.answer,
+    { layout: 'text', sionMap, hideItemNumber: true, noPoints: true, answer: '' },
+    ...questions.map((question, i) => ({
+      layout: 'text' as const, hideItemNumber: true, sionMap: i === 0 ? sionMap : undefined,
+      prompt: question.prompt, answer: question.kind === 'text' ? question.answer : '',
     })),
   ]
 }
@@ -831,7 +823,7 @@ export function tryGenerateTcmCfrItems(
   rng: Rng,
   worksheetSeed = 0,
   orderAscending?: boolean,
-  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2 },
+  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; realMap?: RealMapSettings },
 ): MathItem[] | null {
   if (!isTcmCfrType(typeId)) return null
   // Page Informations : générée via `generateTpmInformations` dans `math/generate.ts`.
@@ -864,7 +856,7 @@ export function tryGenerateTcmCfrItems(
   else if (typeId === 'tcm-cfr-ex25') items = genEx25(rng)
   else if (typeId === 'tcm-cfr-ex26') items = genEx26(rng)
   else if (typeId === 'tcm-cfr-ex27') items = genEx27(rng, coordOptions)
-  else if (typeId === 'tcm-cfr-ex28') items = genEx28(rng)
+  else if (typeId === CFR_PLAN_TYPE) items = genEx28(rng, coordOptions?.realMap)
   if (!items) return null
   return items.map((item) => sanitizeItemNumberNoise(item))
 }

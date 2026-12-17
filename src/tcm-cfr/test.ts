@@ -16,8 +16,6 @@ type BlockSpec = {
   initialItems?: MathItem[]
   orderAscending?: boolean
   sheetTitle?: string
-  /** Saut de page après l’item d’index i (plan de métro). */
-  tcfPageBreakAfter?: boolean[]
 }
 
 type StepSpec = {
@@ -93,7 +91,7 @@ export const TCM_CFR_STEPS: readonly StepSpec[] = [
   { id: 26, label: 'Côté du carré', blocks: [{ exerciseType: 'tcm-cfr-ex25', count: 1, columns: 1, pointsPerQuestion: 2 }] },
   { id: 27, label: 'Côté du rectangle', blocks: [{ exerciseType: 'tcm-cfr-ex26', count: 1, columns: 1, pointsPerQuestion: 2 }] },
   { id: 28, label: 'Repérage cadran I', blocks: [{ exerciseType: 'tcm-cfr-ex27', count: 1, columns: 1, pointsPerQuestion: 8 }] },
-  { id: 29, label: 'Plan de métro', blocks: [{ exerciseType: 'tcm-cfr-ex28', count: 1, columns: 1, pointsPerQuestion: 5, tcfPageBreakAfter: [true] }] },
+  { id: 29, label: 'Lire un plan ou une carte', blocks: [{ exerciseType: 'tcm-cfr-ex28', count: 5, columns: 1, pointsPerQuestion: 1 }] },
 ]
 
 const TCM_CFR_PACKED_PAGES: readonly (readonly number[])[] = [
@@ -149,7 +147,6 @@ function blockFromSpec(
       : {}),
     ...(spec.orderAscending != null ? { orderAscending: spec.orderAscending } : {}),
     ...(spec.sheetTitle ? { sheetTitle: spec.sheetTitle } : {}),
-    ...(spec.tcfPageBreakAfter ? { tcfPageBreakAfter: spec.tcfPageBreakAfter } : {}),
     ...(spec.initialItems ? { libreItems: spec.initialItems.map((item) => ({ ...item })) } : {}),
     ...(spec.pointsPerQuestion != null ? { pointsPerQuestion: spec.pointsPerQuestion } : {}),
     ...(exerciseNo != null || spec.exerciseNo != null

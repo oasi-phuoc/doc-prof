@@ -1,3 +1,4 @@
+import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { ActivityInstruction } from '@/components/generator/ActivityQuestions'
 import { mathInstructionLines, removePrintScaleInstruction } from '@/math/instructions'
 import { isFishingPractice, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
@@ -293,7 +294,7 @@ export function LibreActivityEditor({
   const activeItems = activeBlock.libreItems ?? genericContent?.items ?? renderedBlock?.items ?? []
   const mapItem = renderedBlock?.items[0] ?? activeItems[0]
   const townMap = activeBlock.exerciseType === TOWN_MAP ? mapItem?.townMap : undefined
-  const realMap = activeBlock.exerciseType === REAL_MAP_TYPE ? mapItem?.sionMap : undefined
+  const realMap = activeBlock.exerciseType === REAL_MAP_TYPE || activeBlock.exerciseType === CFR_PLAN_TYPE ? mapItem?.sionMap : undefined
   const phraseItems = gattegnoContent?.items ?? activeBlock.phraseItems ?? []
   const rightHalf = halfEditor?.value === 'right'
   const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
@@ -662,8 +663,9 @@ export function LibreActivityEditor({
       {(townMap || realMap) && <>
         <ActivityInstruction><label className="libre-field is-line">
           <span>Consigne</span>
-          <textarea className="libre-line-input is-textarea" rows={2} value={arithmeticInstruction}
-            onChange={event => editActivityItems(arithmeticItems, event.currentTarget.value, true)} />
+          <textarea className="libre-line-input is-textarea" rows={2} value={realMap?.cfr ? renderedBlock?.instruction : arithmeticInstruction}
+            onChange={event => realMap?.cfr ? updatePage({ libreInstruction: event.currentTarget.value })
+              : editActivityItems(arithmeticItems, event.currentTarget.value, true)} />
         </label></ActivityInstruction>
         {townMap && <TownMapQuestionSettings key={editedActivityId} practice={townMap} block={activeBlock} updatePage={updatePage} />}
         {realMap && <RealMapQuestionSettings key={editedActivityId} data={realMap} update={updatePage} />}

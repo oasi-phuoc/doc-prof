@@ -77,6 +77,7 @@ import { keyDoorCounts, keyDoorInstruction } from './key-doors'
 import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, isBagArithmetic, isFishingPractice, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingPractice, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, readProblemPrompt, UNDERSTAND_PROBLEM } from './problem-study'
 import { COLUMN_GRID_GAP } from './activity-spacing'
+import { CFR_PLAN_TYPE } from './swiss-routes'
 import { MEASUREMENT_RULER, REAL_MAP_TYPE, RULER_QUESTIONS_PER_SHEET } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
 import { realMapPlan } from './real-map-catalog'
@@ -942,7 +943,7 @@ export function buildPage(
       block.exerciseType === pictureMathTypes.paths &&
         savedInstruction === 'Calcule les soustractions. Lis le nombre sous chaque animal. Colorie son chemin jusqu’à son petit. Utilise une couleur différente pour chaque animal.'
     const libre =
-      !structuredCfrReading && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
+      block.exerciseType !== CFR_PLAN_TYPE && !structuredCfrReading && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
       Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
         ? {
             items: block.libreItems,
@@ -1484,7 +1485,9 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: page.domain === LOGISTIQUE_PQ_DOMAIN && block.libreInstruction != null
+      instruction: block.exerciseType === CFR_PLAN_TYPE
+        ? savedInstruction && !savedInstruction.includes('uniquement les coordonnées') ? savedInstruction : result.instruction
+        : page.domain === LOGISTIQUE_PQ_DOMAIN && block.libreInstruction != null
         ? block.libreInstruction
         : oldSuperpositionInstruction && block.geometryWorkshopVariant === 'retourner' &&
         items.some(item => !item.geometryWorkshop?.superposition) ? 'Cochez les figures que vous devez retourner pour les superposer au modèle.'
@@ -1545,7 +1548,9 @@ export function buildPage(
       exerciseType: block.exerciseType,
       intervalStep: boundsSteps[decimalBoundsExerciseType(block.exerciseType, block.numeracyVariant)],
       soutienSourceWords,
-      pointsPerQuestion: block.pointsPerQuestion,
+      // L’ancienne fiche comptait le plan comme une seule réponse à cinq points.
+      pointsPerQuestion: block.exerciseType === CFR_PLAN_TYPE && block.count === 1 && block.pointsPerQuestion === 5
+        ? 1 : block.pointsPerQuestion,
       correctionInstruction: block.correctionInstruction,
       correctionPosition: block.correctionPosition,
       givens: libreGivens ?? result.givens,
@@ -1829,7 +1834,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) ||
       block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION ||
       block.exerciseType === CLASSIFY_ANGLES || block.exerciseType === FIGURE_PROPERTIES || block.exerciseType === TOWN_MAP || block.exerciseType === reperageExercises.positions || (!flowsWithMath(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
-      (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
+      ((block.exerciseType === REAL_MAP_TYPE || block.exerciseType === CFR_PLAN_TYPE) && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
       (block.problemHelp && !isGroupedProblem(block.exerciseType)) || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning || item.soundMemo) ||
@@ -1870,6 +1875,11 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         }
         appendOrdinary(preceding)
         preceding = []
+        if (block.exerciseType === CFR_PLAN_TYPE && block.items[0]?.sionMap) {
+          append([{ ...block, sourceBlockIndex, realMapPart: 'map', items: block.items.slice(0, 1) }])
+          append([{ ...block, sourceBlockIndex, realMapPart: 'questions', items: block.items.slice(1), itemOffset: 1 }])
+          return
+        }
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {
           const { family } = realMapPlan(block.items[0].sionMap.planId)
           const separatePages = pageBlocks(page)[sourceBlockIndex]?.realMapSeparatePages
@@ -2155,8 +2165,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       return
     }
 
-    if (isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire'].includes(page.domain) ||
-        worksheet.blocks.some((block) => block.exerciseType === 'tcm-cfr-ex28')) {
+    if (isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire'].includes(page.domain)) {
       const sheets = (splitGradedGrammarPages(worksheet) ?? [worksheet]).flatMap(paginateCommunicationQuestions)
       if (sheets.length > 1 || sheets[0] !== worksheet) {
         out.push(...sheets.map((sheet) => ({ ...sheet, configIndex: index })))

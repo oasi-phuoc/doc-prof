@@ -216,7 +216,7 @@
   #activity-editor .activity-settings > .field-group { grid-template-columns: minmax(0,1fr); }
 }
 @media screen and (hover: hover) {
-  #activity-preview .sheet-preview-wrap :is(.doc-header, .doc-footer, .exercise-heading h3, .exercise-instruction, [data-edit-question]):hover:not(:has(:is(button, [role="button"], audio, input, [data-edit-question]):hover)) {
+  #activity-preview .sheet-preview-wrap :is(.doc-header, .doc-footer, .exercise-heading h3, .exercise-instruction, [data-edit-question], [data-edit-object], [data-edit-point]):hover:not(:has(:is(button, [role="button"], audio, input, [data-edit-question], [data-edit-object], [data-edit-point]):hover)) {
     cursor: pointer;
     outline: 2px dashed var(--purple);
     outline-offset: 2px;

@@ -397,12 +397,64 @@ try {
     assert.deepEqual(realMapPractice(resized.sionMap).plan.grid, { columns: 12, rows: 3 })
   })
 
+  await test('TCM CFR 29 separates the Swiss plan from five scored questions with verifiable routes', async () => {
+    const { buildTcmCfrTestPages } = await server.ssrLoadModule('/src/tcm-cfr/test.ts')
+    const { sheetTotalPoints } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
+    const { swissRoutes, CFR_PLAN_TYPE } = await server.ssrLoadModule('/src/math/swiss-routes.ts')
+    const page = buildTcmCfrTestPages().at(-1)
+    assert.equal(page.exerciseType, CFR_PLAN_TYPE)
+    assert.equal(page.exerciseNo, 29)
+    for (const { id: planId } of selectableRealMapPlans) {
+      const pages = buildWorksheets([{ ...page, realMapId: planId }], 123)
+      assert.equal(sheetTotalPoints(pages, 1), 5)
+      assert.deepEqual(pages.map(p => p.blocks[0].realMapPart), ['map', 'questions'])
+      assert.equal(pages[1].items.length, 5)
+      assert.deepEqual(pages[1].items[0].sionMap, pages[0].items[0].sionMap)
+      assert.equal(pages[0].items[0].sionMap.planId, planId)
+      const layouts = swissRoutes[planId]
+      assert(layouts.length > 1)
+      for (const target of layouts.keys()) {
+        const { plan, routes, questions } = realMapPractice({ planId, cfr: true, target })
+        const { columns, rows } = plan.grid
+        const key = pos => Math.floor(pos)
+        const code = (x, y) => String.fromCharCode(65 + key(x * columns)) + (key(y * rows) + 1)
+        assert.equal(new Set(plan.places.map(p => p.code)).size, plan.places.length)
+        assert.equal(new Set(questions.map(q => q.prompt)).size, 5)
+        const [name, locate, through, ends, cross] = questions
+        const first = plan.places.find(p => p.name === name.answer)
+        const second = plan.places.find(p => p.code === locate.answer)
+        assert(name.prompt.includes(first.code) && locate.prompt.includes(second.name))
+        assert.notEqual(first, second)
+        const [blue, orange] = routes
+        const cells = new Set()
+        const { from, to } = blue
+        for (let i = 0; i <= 1000; i++) {
+          const t = i / 1000
+          cells.add(code(from.x * (1 - t) + t * to.x, from.y * (1 - t) + t * to.y))
+        }
+        assert.equal(through.answer, [...cells].join(' → '))
+        assert.equal(ends.answer, orange.from.code + ' → ' + orange.to.code)
+        const side = (a, b, p) => (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
+        const d = side(from, to, orange.from), e = side(from, to, orange.to)
+        assert(d * e < 0 && side(orange.from, orange.to, from) * side(orange.from, orange.to, to) < 0)
+        const at = axis => (d * orange.to[axis] - e * orange.from[axis]) / (d - e)
+        assert.equal(cross.answer, code(at('x'), at('y')))
+        assert(!plan.places.some(place => place.code === cross.answer))
+      }
+    }
+    const legacy = buildWorksheets([{ ...page, count: 1, pointsPerQuestion: 5, tcfPageBreakAfter: [true],
+      libreItems: [{ layout: 'metro-map', answer: '' }] }], 123)
+    assert.equal(legacy.length, 2)
+    assert.equal(sheetTotalPoints(legacy, 1), 5)
+    assert(legacy[0].items[0].sionMap.cfr)
+  })
+
   await test('each map has aligned assets and all landmarks in each question bank', async () => {
     assert.deepEqual(Object.fromEntries(['swiss', 'imaginary', 'europe', 'world'].map(family =>
       [family, realMapPlans.filter(plan => plan.family === family).length])), { swiss: 25, imaginary: 25, europe: 8, world: 9 })
     assert.equal(new Set(realMapPlans.map(({ id }) => id)).size, realMapPlans.length)
-    assert.equal(selectableRealMapPlans.length, 217)
-    assert(selectableRealMapPlans.every(plan => ['swiss', 'capital-cities'].includes(plan.family)))
+    assert.equal(selectableRealMapPlans.length, 15)
+    assert(selectableRealMapPlans.every(plan => plan.family === 'swiss'))
     const europeanCountries = new Set(realMapPlans.filter(plan => plan.family === 'europe').flatMap(plan => plan.places.map(place => place.country)))
     assert.equal(europeanCountries.size, 50)
     assert(!europeanCountries.has(undefined))

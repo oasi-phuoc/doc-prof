@@ -122,7 +122,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
             <div className="activity-question-button" data-selected={context.selected.has(key)}>
               <button type="button" className={singleQuestion ? 'activity-question-number is-single' : 'activity-question-number'}
                 aria-label={singleQuestion ? 'Modifier' : `${itemLabel} ${number}`}
-                data-question-key={objects ? undefined : key} data-question-index={index} data-question-id={id}
+                data-question-key={key} data-question-object={objects ? true : undefined} data-question-index={index} data-question-id={id}
                 title={`Modifier · ${itemLabel} ${number}`} aria-expanded={context.selected.has(key)} aria-controls="activity-options-panel"
                 onClick={() => objects || vocabulary ? context.open(key) : context.toggle(key)}>{singleQuestion ? 'Modifier' : number}</button>
               {toggleLock && (

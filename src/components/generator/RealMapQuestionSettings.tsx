@@ -1,3 +1,4 @@
+import { MapLocationSelect } from './MapLocationSelect'
 import { ActivityQuestions } from './ActivityQuestions'
 import { SelectBox } from './SelectBox'
 import { realMapQuestionChoices, type MapQuestion, type RealMapItem } from '@/math/real-map-practice'
@@ -39,7 +40,9 @@ export function RealMapQuestionSettings({ data, update }: {
       if (current) byPrompt.set(plain(current.question.prompt), current)
       const distinct = [...byPrompt.values()]
       return <div>
-        <SelectBox label={`Type de la question ${slot + 1}`} value={question.kind} onChange={kind => {
+        <MapLocationSelect planId={plan.id} update={update} />
+        <small>Changer de ville renouvelle toutes les questions du plan.</small>
+        {!data.cfr && <><SelectBox label={`Type de la question ${slot + 1}`} value={question.kind} onChange={kind => {
           const next = choices.find(choice => choice.question.kind === kind)
           if (next && kind !== question.kind) save(slot, next.id)
         }}>
@@ -47,7 +50,7 @@ export function RealMapQuestionSettings({ data, update }: {
         </SelectBox>
         <SelectBox label="Banque de la carte" value={id} onChange={value => save(slot, value)}>
           {distinct.map(entry => <option key={entry.id} value={entry.id}>{plain(entry.question.prompt)}</option>)}
-        </SelectBox>
+        </SelectBox></>}
         <label className="select-shell">
           <span>Énoncé</span>
           <textarea className="pill-input" rows={2} key={id + question.prompt} defaultValue={plain(question.prompt)}
@@ -56,6 +59,7 @@ export function RealMapQuestionSettings({ data, update }: {
               if (text !== plain(question.prompt)) save(slot, id, text || undefined)
             }} />
         </label>
+        {data.cfr && question.kind === 'text' && <span>Réponse attendue · {question.answer}</span>}
       </div>
     }}
   </ActivityQuestions>

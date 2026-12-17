@@ -36,6 +36,7 @@ export function KeyDoorView({ activity, show }: { activity: KeyDoorPuzzle; show:
       </svg>}
       {sides.map((keys, side) => <div key={side} className="picture-key-column" data-side={side === 0 ? 'left' : 'right'}>
         {keys.map(({ text, result }, index) => <div className="picture-key" key={index}
+          data-edit-object={doors.length + side * rows + index}
           style={{ top: `${points[side]![index]!.y}%` }}>
           <img className="picture-key-image" src="/lib/images/maths/collections/cle-etiquette.webp" alt="" />
           <span className="picture-key-tag">
@@ -44,7 +45,7 @@ export function KeyDoorView({ activity, show }: { activity: KeyDoorPuzzle; show:
           <i className="picture-key-point" data-correct={show && positions.has(result) || undefined} aria-hidden="true" />
         </div>)}
       </div>)}
-      {doors.map(({ number, x, y }) => <div key={number} className="picture-door" style={{ left: `${x}%`, top: `${y}%` }}>
+      {doors.map(({ number, x, y }, index) => <div key={number} data-edit-object={index} className="picture-door" style={{ left: `${x}%`, top: `${y}%` }}>
         <PictureSprite file="accessoires" index={2} rows={2} />
         <strong data-correct={show && linked.some(side => side.has(number)) || undefined}>{number}</strong>
         <i className="picture-key-point is-left" data-correct={show && linked[0]!.has(number) || undefined} aria-hidden="true" />

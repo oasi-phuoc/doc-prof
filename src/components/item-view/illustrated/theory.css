@@ -9,7 +9,7 @@
   gap: var(--im-gap);
   width: 100%;
   color: #192e43;
-  font-size: calc(14.5pt * var(--app-font-scale, 1));
+  font-size: calc(var(--math-copy-size, 14.5pt) * var(--app-font-scale, 1));
   line-height: 1.42;
   font-weight: 450;
   text-align: left;
@@ -18,7 +18,7 @@
   -webkit-print-color-adjust: exact;
 }
 .a5-half .illustrated-math {
-  font-size: calc(10.6pt * var(--app-font-scale, 1));
+  font-size: calc(var(--math-copy-size, 10.6pt) * var(--app-font-scale, 1));
   --im-gap: 0.86em;
   line-height: 1.36;
 }

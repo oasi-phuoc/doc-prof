@@ -68,16 +68,17 @@ function Grid({ panel, dots, axes, halves, resizing }: {
   )
 }
 
-function Tracing({ paths, correction, weight, modelColor = 'var(--ink)' }: {
-  paths: readonly FigurePath[]; correction?: boolean; weight: number; modelColor?: string
+function Tracing({ paths, correction, weight, monochrome }: {
+  paths: readonly FigurePath[]; correction?: boolean; weight: number; monochrome?: boolean
 }) {
+  const ink = monochrome ? '#000' : correction ? accent : 'var(--ink)'
   return <g data-isometry-tracing={correction ? 'answer' : 'model'}>
     {paths.map(({ points, holes, radius, fill, stroke }, index) => {
       const paint = {
-        stroke: stroke === false ? 'none' : correction ? accent : modelColor,
+        stroke: stroke === false ? 'none' : ink,
         strokeWidth: weight,
-        fill: fill == null ? 'none' : correction ? accent : `rgb(${Math.round(fill * 255)} ${Math.round(fill * 255)} ${Math.round(fill * 255)})`,
-        fillOpacity: correction && fill != null ? stroke === false && fill < .2 ? 1 : Math.max(.28, 1 - fill) : undefined,
+        fill: fill == null ? 'none' : correction && !monochrome ? accent : `rgb(${Math.round(fill * 255)} ${Math.round(fill * 255)} ${Math.round(fill * 255)})`,
+        fillOpacity: correction && !monochrome && fill != null ? stroke === false && fill < .2 ? 1 : Math.max(.28, 1 - fill) : undefined,
       }
       return radius
         ? <circle key={index} cx={points[0]![0]} cy={points[0]![1]} r={radius} {...paint} />
@@ -139,9 +140,9 @@ export function IsometryBlock({ practice, showAnswer }: { practice: IsometryPrac
             <circle cx={slide[0][0]} cy={slide[0][1]} r=".085" fill={accent} />
             <path d={pathD([slide])} fill="none" stroke={accent} strokeWidth={guideStroke} markerEnd={`url(#${arrowId})`} />
           </g>}
-          <Tracing paths={original} weight={weight} modelColor={resizing ? accent : undefined} />
-          {showAnswer ? <Tracing paths={solution} correction weight={weight} /> : starter && <path data-isometry-starter
-            d={pathD([[starter.start, starter.end]])} fill="none" stroke={accent} strokeWidth=".11" strokeLinecap="round" />}
+          <Tracing paths={original} weight={weight} monochrome={resizing} />
+          {showAnswer ? <Tracing paths={solution} correction monochrome={resizing} weight={weight} /> : starter && <path data-isometry-starter
+            d={pathD([[starter.start, starter.end]])} fill="none" stroke={resizing ? '#000' : accent} strokeWidth=".11" strokeLinecap="round" />}
           {guide && <g fill={accent}>
             <circle cx={guide.start[0]} cy={guide.start[1]} r=".085" />
             <circle cx={guide.end[0]} cy={guide.end[1]} r=".13" />

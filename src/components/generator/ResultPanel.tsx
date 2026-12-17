@@ -357,8 +357,7 @@ export function ResultPanel({
             block.grammarPresentation==='document-set' || block.grammarPresentation==='scenario-set' ||
             isGrammarReadingType(block.exerciseType) ||
             isGrammarTheoryType(block.exerciseType) ||
-            isGrammaireTheoryType(block.exerciseType) ||
-            block.exerciseType === 'tcm-cfr-ex28',
+            isGrammaireTheoryType(block.exerciseType),
         )
       }
       coordEdit={(sheet.configIndex ?? index) === activeConfig ? coordEdit : undefined}
@@ -677,8 +676,7 @@ export function ResultPanel({
                                 (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)}
                               interactiveTcfPageBreaks={domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
                                 isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||
-                                  block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType) ||
-                                  block.exerciseType === 'tcm-cfr-ex28')}
+                                  block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType))}
                               {...sheetProps}
                               {...previewActions}
                             />

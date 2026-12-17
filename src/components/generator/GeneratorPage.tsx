@@ -1288,7 +1288,7 @@ export function GeneratorPage({
             const config = Number.isInteger(hit.configIndex) ? hit.configIndex : pageIndex
             if (!pages[config] || !pageBlocks(pages[config])[hit.blockIndex] ||
                 (placeCoordinates && config === pageIndex && hit.blockIndex === safeBlockIndex &&
-                (event.target as Element).closest('.layout-coord, .layout-symmetry-grid'))) return
+                (event.target as Element).closest('.layout-coord .coord-grid, .layout-symmetry-grid'))) return
             if (config !== pageIndex) selectConfigPage(config)
             layoutTriggerRef.current = null
             if (doubleA5) setEditableHalf(hit.half)

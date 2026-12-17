@@ -9,11 +9,7 @@ import { pick, type Rng } from './rng'
 export type MapPoint = { name: string; x: number; y: number; country?: string }
 export type GridPoint = MapPoint & { column: number; row: number; code: string }
 export type RealMapGrid = { columns: number; rows: number }
-export const realMapFamilies = [
-  { id: 'swiss', label: 'Villes de Suisse' },
-  { id: 'capital-cities', label: 'Capitales du monde' },
-] as const
-export type RealMapFamily = (typeof realMapFamilies)[number]['id'] | 'europe' | 'world' | 'imaginary'
+export type RealMapFamily = 'swiss' | 'capital-cities' | 'europe' | 'world' | 'imaginary'
 
 export type RealMapPlan = {
   id: string
@@ -84,13 +80,11 @@ const swissCityIds = new Set([
   'martigny', 'monthey', 'neuchatel', 'sierre', 'viege', 'zurich',
 ])
 
-export const selectableRealMapPlans = realMapPlans.filter(({ id, family }) => family === 'capital-cities' || swissCityIds.has(id))
+export const selectableRealMapPlans = realMapPlans.filter(({ id }) => swissCityIds.has(id))
 
 export function pickOtherRealMap(currentId: string | undefined, rng: Rng): RealMapPlan {
   const current = realMapPlan(currentId)
-  const bank = realMapFamilies.some(({ id }) => id === current.family) ? selectableRealMapPlans : realMapPlans
-  const alternatives = bank.filter(({ id, family }) => id !== current.id && family === current.family)
-  return pick(rng, alternatives.length ? alternatives : selectableRealMapPlans.filter(({ id }) => id !== current.id))
+  return pick(rng, selectableRealMapPlans.filter(({ id }) => id !== current.id))
 }
 
 export function realMapPlan(id?: string, grid?: RealMapGrid): RealMapPlan {

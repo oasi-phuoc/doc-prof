@@ -48,7 +48,7 @@ export function TransformationEditor({ config, item, tool, onTool, update, id, f
       )}
       <p className="type-hint muted">Cliquez sur le repère pour placer un point. Cliquez sur un sommet pour le retirer.</p>
       {marks.map((mark, index) => (
-        <fieldset key={mark.label} className="libre-grid-fields coord-size-row">
+        <fieldset key={mark.label} data-point-input={mark.label} className="libre-grid-fields coord-size-row">
           <legend>{mark.label === 'Ω' ? 'Centre Ω' : `Sommet ${mark.label}`}</legend>
           {(['x', 'y'] as const).map((component) => {
             const key = `${id}:point:${mark.label}:${component}`

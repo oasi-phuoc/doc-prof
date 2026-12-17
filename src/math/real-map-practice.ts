@@ -1,4 +1,5 @@
 import { REAL_MAP_COLUMNS, realMapGrid, realMapPlan, type MapPoint, type RealMapPlan } from './real-map-catalog'
+import { swissRoutes } from './swiss-routes'
 import { createRng, shuffle } from './rng'
 import type { MathItem, RealMapSettings } from './types'
 
@@ -169,13 +170,49 @@ export type MapQuestionSelection = {
   items: ({ id: string; prompt?: string } | undefined)[]
 }
 
-export function realMapQuestionChoices({ planId, columns, rows, notation, target, questionCount, questionSelection, questionSeed }: RealMapItem, includeBank = true) {
+function cfrQuestions(city: RealMapPlan, index: number, selection?: MapQuestionSelection) {
+  const layouts = swissRoutes[city.id]!
+  const [columns, rows, ...indices] = layouts[index % layouts.length]!
+  const original = realMapPlan(city.id, { columns, rows })
+  const rng = createRng(index)
+  const landmarks = indices.map(i => original.places[i]!)
+  const [a, b, c, d, first, second] = landmarks
+  const places = shuffle(rng, landmarks)
+  const plan = { ...original, places }
+  const blue = { from: a!, to: b!, color: routeColors[1]! }
+  const orange = { from: c!, to: d!, color: routeColors[3]! }
+  // Les deux segments sont tracés entre les centres des repères, comme sur la fiche.
+  const u = blue.to.x - blue.from.x, v = blue.to.y - blue.from.y
+  const w = orange.to.x - orange.from.x, z = orange.to.y - orange.from.y
+  const t = ((orange.from.x - blue.from.x) * z - (orange.from.y - blue.from.y) * w) / (u * z - v * w)
+  const crossing = REAL_MAP_COLUMNS[Math.floor((blue.from.x + t * u) * columns)]! +
+    (Math.floor((blue.from.y + t * v) * rows) + 1)
+  const prompts = [
+    [`Quel lieu se trouve dans la case ${first!.code} ?`, first!.name],
+    [`Dans quelle case se trouve « ${second!.name} » ?`, second!.code],
+    ['Par quelles cases passe le trajet A (bleu) ? Écrivez-les dans l’ordre.', routeCells(blue, plan.grid)],
+    ['Quelles sont les cases de départ et d’arrivée du trajet B (orange) ?', `${orange.from.code} → ${orange.to.code}`],
+    ['Dans quelle case les deux trajets se croisent-ils ?', crossing],
+  ] as const
+  const bank: MapQuestionEntry[] = prompts.map(([prompt, answer], i) => ({
+    id: `cfr-${i}`, question: { kind: 'text', prompt, answer }, route: i === 2 ? blue : i === 3 ? orange : undefined,
+  }))
+  const selected = bank.map((entry, i) => {
+    const change = selection?.items[i]
+    const prompt = change?.id === entry.id && change.prompt?.trim()
+    return prompt ? { ...entry, question: { ...entry.question, prompt } } : entry
+  })
+  return { plan, index, bank, selected, posts: [] as Post[] }
+}
+
+export function realMapQuestionChoices({ planId, columns, rows, notation, target, questionCount, questionSelection, questionSeed, cfr }: RealMapItem, includeBank = true) {
   const original = realMapPlan(planId)
   const plan = realMapPlan(planId, realMapGrid(columns, rows, original.grid))
   const useCoordinates = notation === 'coordinates'
   const selection = questionSelection?.planId === plan.id && questionSelection.notation === (notation ?? 'cases')
     ? questionSelection : undefined
   const selectedTarget = selection?.target ?? target
+  if (cfr) return cfrQuestions(original, selectedTarget, selection)
   const index = plan.places[selectedTarget] ? selectedTarget : 0
   const count = mapQuestionCount(notation, questionCount)
   const variant = [...plan.id].reduce((sum, letter) => sum + letter.charCodeAt(0), index * 7)

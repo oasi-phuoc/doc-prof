@@ -1,3 +1,4 @@
+import { realMapPlan } from '@/math/real-map-catalog'
 import { isReadingChartExercise } from '@/math/reading-charts'
 import { isGroupedPerimeterExercise, perimeterWorksheetItem } from '@/math/mesures'
 import { isExpressionEvaluation } from '@/math/evaluate-expressions'
@@ -651,12 +652,13 @@ const WorksheetExercise = memo(function WorksheetExercise({
         <header className="exercise-heading">
           <div className="exercise-heading-main">
             <div className="exercise-heading-title-row">
-              <h3>{block.realMapPart === 'questions' ? 'Questions sur le plan' : block.title}</h3>
+              <h3>{block.realMapPart === 'questions' ? 'Questions sur le plan' : block.title}{map.cfr && ` · ${realMapPlan(map.planId).label}`}</h3>
+              {map.cfr && evalMode && blockPts > 0 && <span className="instruction-points">/ {pointsBadge}</span>}
               {block.realMapPart !== 'map' && titleNote}
               {block.realMapPart !== 'questions' && refresh}
               {layoutActions}
             </div>
-            {block.realMapPart !== 'map' && <p className="exercise-instruction">{renderMathInstruction(block.instruction)}</p>}
+            {(map.cfr ? block.realMapPart === 'map' : block.realMapPart !== 'map') && <p className="exercise-instruction">{renderMathInstruction(block.instruction)}</p>}
           </div>
         </header>
         {block.realMapRotated ? <div className="real-map-rotation-space">

@@ -1,3 +1,6 @@
+import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
+import { MapLocationSelect } from './MapLocationSelect'
+import { REAL_MAP_TYPE } from '@/math/guided-practice'
 import { createRng, randomSeed } from '@/math/rng'
 import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, redrawMixedProperties, shapeStudies } from '@/math/shape-properties'
 import { LayoutFields } from './ActivitySections'
@@ -532,6 +535,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
+              {(activeBlock.exerciseType === REAL_MAP_TYPE || activeBlock.exerciseType === CFR_PLAN_TYPE) &&
+                <MapLocationSelect planId={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items[0]?.sionMap?.planId ?? activeBlock.realMapId}
+                  update={updatePage} />}
               {storyVariants && <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant ?? 'mixte'}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value, problemSelection: undefined,
                   count: Math.min(activeBlock.count, geometryStoryQuestionLimit(activeBlock.exerciseType, value) ?? activeBlock.count) })}>

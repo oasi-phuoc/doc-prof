@@ -1094,6 +1094,7 @@ export type CompositeScene = {
 
 export type SionMapBackground = 'photo' | 'annotated' | 'simplified' | 'colored'
 export type RealMapSettings = {
+  cfr?: boolean
   planId?: string
   columns?: number
   rows?: number

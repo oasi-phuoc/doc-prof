@@ -74,6 +74,7 @@ export function CoordQuestionsLibreEditor({
               <span>Énoncé</span>
               <textarea
                 className="libre-line-input is-textarea"
+                data-coordinate-question={index}
                 value={question.prompt}
                 rows={2}
                 onChange={(event) => updateAt(index, { prompt: event.target.value, correctionPending: true })}

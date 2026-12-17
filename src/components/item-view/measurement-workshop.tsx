@@ -116,7 +116,7 @@ function DrawnSegmentsView({ activity, show }: { activity: MeasurementWorkshop; 
   const points = activity.drawnSegments!.segments.map(({ startsAtSecond }, i) => traceSegmentNames[i]![Number(startsAtSecond)])
   return <div className="worksheet-practice drawn-segments-practice">
     <ul className="drawn-segments-lengths">
-      {activity.questions.map(({ prompt }, i) => <li key={i} style={{ '--segment-color': segmentColors[i] } as CSSProperties}>{renderActivityPrompt(prompt)}</li>)}
+      {activity.questions.map(({ prompt }, i) => <li key={i} data-edit-object={i} style={{ '--segment-color': segmentColors[i] } as CSSProperties}>{renderActivityPrompt(prompt)}</li>)}
     </ul>
     <MeasurementDrawing activity={activity} show={show}
       alt={show ? 'Exemple de tracé des quatre segments' : `Points de départ ${points.join(', ')}`} />

@@ -550,3 +550,29 @@
 @media print {
   .worksheet-sheet .csc-problem-text .draft-pad { background-image: none !important; }
 }
+
+/* TCM CFR, exercice 29. Les deux tracés se distinguent aussi en noir et blanc. */
+.is-tcm-cfr .real-map-sheet { font-size: calc(16px * var(--sheet-tcm-cfr-font-scale, 1.25)); }
+.cfr-map-key ol, .cfr-map-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4em 1em;
+  padding: 0;
+  margin: .8em 0;
+  list-style: none;
+}
+.cfr-map-key li, .cfr-map-routes > div { display: flex; align-items: baseline; gap: .5em; }
+.cfr-map-key li b {
+  flex: 0 0 1.5em;
+  border: 1.5px solid;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1.5;
+  font-size: .85em;
+}
+.cfr-map-routes > div { align-items: center; font-weight: 600; }
+.cfr-map-routes > div::before { content: ''; width: 2.4em; border-top: .2em solid; }
+.cfr-map-routes > div + div::before { border-top-style: dashed; }
+.is-tcm-cfr .real-map-questions { padding-top: 1em; }
+.is-tcm-cfr .real-map-answer { margin-inline-start: -1.7em; min-height: 1.65em; }
+.is-tcm-cfr .real-map-answer .answer-line-field { align-self: end; }

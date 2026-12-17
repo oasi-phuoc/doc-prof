@@ -220,6 +220,7 @@ export function CoordBlock({
   const isPlace = item.coordTask === 'place'
   const isConstruct = item.coordTask === 'construct'
   const questions = item.coordQuestions ?? []
+  const pointStyle = (label: string) => ({ '--coord-card-hue': (label.charCodeAt(0) * 137.5 + 215) % 360 }) as CSSProperties
   const columns = item.coordColumns
   const scene = item.coordScene
   if (scene && questions.some(question => question.choices?.length)) {
@@ -373,18 +374,18 @@ export function CoordBlock({
         {columns ? (
           <div className="coord-transform-cols">
             <div className="coord-transform-col">
-              <b>{columns.leftTitle}</b>
+              <b>{columns.leftTitle.replace(/^Colonne [12] — /, '')}</b>
               <ul>
                 {columns.left.map((row) => (
-                  <li key={`L-${row.label}`}>{row.text}</li>
+                  <li key={row.label} data-edit-point={row.label} style={pointStyle(row.label)}>{row.text}</li>
                 ))}
               </ul>
             </div>
             <div className="coord-transform-col">
-              <b>{columns.rightTitle}</b>
+              <b>{columns.rightTitle.replace(/^Colonne [12] — /, '')}</b>
               <ul>
                 {columns.right.map((row) => (
-                  <li key={`R-${row.label}`}>
+                  <li key={row.label} data-edit-point={row.label.replace(/′$/, '')} style={pointStyle(row.label)}>
                     <span className="coord-transform-label">{row.label}</span>
                     {show ? (
                       <strong className="filled-answer">{row.answer}</strong>
@@ -429,8 +430,9 @@ export function CoordBlock({
                 <div
                   className={`coord-question${isDraw ? ' is-draw' : ''}`}
                   key={`${question.prompt}-${index}`}
-                  style={isPlace && scene?.variant === 'axes'
-                    ? { '--coord-card-hue': (index * 137.5 + 215) % 360 } as CSSProperties : undefined}
+                  data-edit-question={index}
+                  data-edit-question-id={isAxesPoint ? question.prompt : question.libreId}
+                  style={isAxesPoint ? pointStyle(question.prompt) : undefined}
                 >
                   {numbered || caseLayout ? <span className="coord-question-num">{index + 1}.</span> : null}
                   {showShape ? (

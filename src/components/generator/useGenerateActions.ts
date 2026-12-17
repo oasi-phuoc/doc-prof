@@ -1,3 +1,4 @@
+import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import {
@@ -392,7 +393,7 @@ export function useGenerateActions({
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
     if (hasLockedItems(block) && profile !== 'grammaire-graduee' && profile !== 'phrase' && !hasFlatRegeneration(profile)) return page
     if (wholeSheet && block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked)) return page
-    if (!target && block.exerciseType === REAL_MAP_TYPE) {
+    if (!target && (block.exerciseType === REAL_MAP_TYPE || block.exerciseType === CFR_PLAN_TYPE)) {
       const redrawMap = (entry: PageConfig, side?: 'left' | 'right') => {
         const active = pageBlocks(entry)[targetBlock]!
         const fallback = side === 'right' && active.realMapTwin ? active.realMapTwin.planId : active.realMapId
