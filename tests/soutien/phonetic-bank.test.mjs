@@ -97,6 +97,15 @@ test('Graphies, mots des mémos, blancs, écoutes et leurres des 40 leçons', ()
   }
 })
 
+test('Chaque mot des premières fiches illustrées dispose d’un enregistrement', () => {
+  const { soutienAudioFor } = get('soutien/audio')
+  for (const word of new Set(banks.flatMap(bank => type1WordPool(bank)))) {
+    const mp3 = soutienAudioFor(word)
+    assert(mp3, word)
+    assert(statSync(root + '/public' + mp3).size > 500, word)
+  }
+})
+
 test('Chaque entrée du répertoire illustré retrouve ses sons, son image, son MP3 et ses leçons', () => {
   const { soutienImageFor } = get('soutien/images')
   const { soutienAudioFor, soutienAudioAbsoluteUrl } = get('soutien/audio')
@@ -118,6 +127,13 @@ test('Chaque entrée du répertoire illustré retrouve ses sons, son image, son 
     images.add(image)
   }
   assert.equal(images.size, expected.size)
+  for (const image of images) {
+    const webp = readFileSync(root + '/public' + image)
+    assert.equal(webp.toString('ascii', 8, 16), 'WEBPVP8X', image)
+    assert(webp[20] & 0x10, 'Canal alpha absent · ' + image)
+    assert.equal(webp.readUIntLE(24, 3) + 1, 800, image)
+    assert.equal(webp.readUIntLE(27, 3) + 1, 600, image)
+  }
   const pools = banks.map(bank => [bank.id, new Set(type1WordPool(bank))])
   const recordings = new Set()
   for (const [word, lessons] of expected) {

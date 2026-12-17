@@ -69,20 +69,23 @@ export function type1EntriesWithImages(
 /** Mots concrets du quotidien pour les premières fiches. Les leçons rares
  * disposent aussi de tout le vocabulaire illustré, dans le même ordre de longueur. */
 const everyday = new Set(`
-  abeille abricot album ami animal armoire assiette autobus avion baignoire balai balance baleine
-  ballon banane baskets bateau bébé beignet biberon bicyclette bijou biscuit blouson bonbon bonnet
-  bouquet bouteille brosse bureau cadeau café cahier camion canapé canard carotte cartable casier
-  casquette ceinture cerise chaise chambre chameau chapeau chargeur chaton chaussettes chaussons
-  chaussures chemise chenille cheval cheveux chocolat cinéma ciseaux citron clavier cochon coiffeur
-  coiffeuse collier couleur courgette cousin cousine couteau crayon cuillère cuisine danseuse
-  dauphin dessin domino douche dragon drapeau écharpe échelle école écureuil éléphant épaule étoile
-  facteur famille farine fenêtre fourchette fourmi fromage garage garçon gâteau genou girafe gomme
-  grenouille guitare haricot hibou hiver horloge hôtel image infirmière jambe jardin jouet jupe
-  kayak képi kiwi lapin lézard livre lunettes maillot main maison manteau matin melon métro miroir
-  montagne moto moulin mouton musique nez oignon oiseau orange oreille oreiller panier pantalon
-  papier papillon parapluie parent peinture pélican petit photo piscine pizza poisson pomme poulet
-  poupée poussette pyjama radio raisin renard repas réveil rideau robot salade savon secours serpent
-  soleil stylo tableau tapis taxi téléphone tomate tortue train trousse vélo village voiture zéro
+  abeille abricot aimant album ami animal anneau armoire assiette autobus avion baignoire balai
+  balance baleine ballon banane baskets bateau bébé beignet biberon bicyclette bijou biscuit
+  blouson bobine bonbon bonnet bouchon bouquet bouteille brosse bureau cadeau café cahier câlin
+  camion canapé canard caneton carotte cartable casier casquette ceinture cerise chaise chambre
+  chameau chapeau chargeur chaton chauffeur chaussettes chaussons chaussures chemise chenille
+  cheval cheveux chocolat cinéma ciseaux citron clavier cochon coiffeur coiffeuse collier couleur
+  courgette cousin cousine couteau crayon cuillère cuisine cycliste danseuse dauphin dessin domino
+  douche dragon drapeau écharpe échelle école écureuil éléphant épaule étoile facteur famille
+  farine fenêtre fermier fourchette fourmi fromage garage garçon gâteau genou girafe glaçon gomme
+  grenouille guitare hamster haricot hibou hiver horloge hôtel image infirmière jambe jardin jeton
+  jouet journal jupe kayak képi kiwi lama lapin lézard livre lunettes maillot main maison manteau
+  matelas matin melon métro miroir montagne moto moulin mouton musique nez nounours oignon oiseau
+  orange oreille oreiller panier pantalon papier papillon parapluie parent peinture pélican petit
+  photo piscine pizza placard poisson pomme portail poulain poulet poupée poussette pyjama radio
+  raisin renard repas réveil rideau robot ruban salade savon secours serpent soleil stylo tableau
+  tapis taxi téléphone ticket tiroir tomate tortue train tricycle trousse trousseau vélo village
+  voiture zéro
 `.trim().split(/\s+/u))
 
 /** Deux mots de deux syllabes pour un de trois, à disponibilité égale.
