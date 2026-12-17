@@ -20573,6 +20573,234 @@
       "followUps": [
         "Tu en veux encore un peu ?"
       ]
+    },
+    {
+      "id": "gram-po-g3-08",
+      "prompt": "Choisir des boissons pour la pause",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/16c215a1a925dc4ebd761c96cc645161ee30abee0449b319042261dba155cea5.webp",
+          "sha256": "16c215a1a925dc4ebd761c96cc645161ee30abee0449b319042261dba155cea5",
+          "alt": "Ils ouvrent la glacière.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3d7844e17ddec4f7d4b6f81abecccc6d4cddcd6993b27ee159ba48ba61a5dd16.webp",
+          "sha256": "3d7844e17ddec4f7d4b6f81abecccc6d4cddcd6993b27ee159ba48ba61a5dd16",
+          "alt": "Il montre du jus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/b7a5090ac00a6d6dd0460a931dc8232eda1bd2f4c0d07af636cbc5b0a37cf694.webp",
+          "sha256": "b7a5090ac00a6d6dd0460a931dc8232eda1bd2f4c0d07af636cbc5b0a37cf694",
+          "alt": "Elle montre de l’eau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/4a019152d5f37a5ac5313c3fdf3be9e314b31c960e829eda063677a1ccf559ca.webp",
+          "sha256": "4a019152d5f37a5ac5313c3fdf3be9e314b31c960e829eda063677a1ccf559ca",
+          "alt": "Chacun prend un verre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "task": "Observez les images et racontez la scène dans l’ordre. Nommez les deux boissons avec « du » et « de l’ ».",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "answers": [
+        "Ils ouvrent la glacière, montrent le jus puis l’eau. Chacun prend son verre.",
+        "— Il reste du jus et de l’eau. Qu’est-ce que vous prenez ?"
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 45,
+        "partition": "A1 — production orale illustrée"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Un groupe choisit des boissons pour la pause.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous présentez les boissons pour la pause. Nommez le jus et l’eau."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous choisissez une boisson et préparez votre verre. Dites ce que vous voulez."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Il reste du jus et de l’eau."
+        }
+      ],
+      "followUps": [
+        "Qu’est-ce que vous prenez ?"
+      ]
+    },
+    {
+      "id": "gram-po-g3-09",
+      "prompt": "Il n’y a plus de sucre",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/ee4432919b1f3b2ca3301123989fcdb4bf8d4f9017823c8bb71d86ccd87c24af.webp",
+          "sha256": "ee4432919b1f3b2ca3301123989fcdb4bf8d4f9017823c8bb71d86ccd87c24af",
+          "alt": "Elle ouvre le pot vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/2bea15ce1e280c5ec0ccdafceef0d9099659c23346449a880cd6dba6854cc802.webp",
+          "sha256": "2bea15ce1e280c5ec0ccdafceef0d9099659c23346449a880cd6dba6854cc802",
+          "alt": "Elle montre le pot à son ami.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/cf83e3db02e24072c7cf1f9bcbf9bddf3cb8f52c406c303cde079282375b77bb.webp",
+          "sha256": "cf83e3db02e24072c7cf1f9bcbf9bddf3cb8f52c406c303cde079282375b77bb",
+          "alt": "Ils trouvent un paquet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/bd9609f99bc72497dc39fb325baa71323c018893b02565f5290b4303f4cab9ce.webp",
+          "sha256": "bd9609f99bc72497dc39fb325baa71323c018893b02565f5290b4303f4cab9ce",
+          "alt": "Ils remplissent le pot de sucre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites ce qui manque et ce qu’elles retrouvent, avec « plus de » et « du ».",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "answers": [
+        "Elle ouvre un pot vide et le montre. Ils trouvent un paquet et remplissent le pot.",
+        "— Il n’y a plus de sucre dans le pot.\n— J’ai trouvé du sucre dans le placard."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 46,
+        "partition": "A1 — production orale illustrée"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Deux personnes vérifient la réserve de sucre.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous ouvrez le pot. Expliquez à votre partenaire qu’il n’y a plus de sucre."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous cherchez dans le placard et annoncez que vous avez trouvé du sucre."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Il n’y a plus de sucre dans le pot."
+        }
+      ],
+      "followUps": [
+        "Où as-tu trouvé du sucre ?"
+      ]
     }
   ]
 }

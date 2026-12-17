@@ -252,6 +252,90 @@
           "sha256": "b35cc505c24348075be3b287224cb95a6809b2c0ea8ba94d629a35b881f60ea8"
         }
       ]
+    },
+    {
+      "id": "gram-po-g3-08",
+      "niveau": "A1",
+      "titre": "Choisir des boissons pour la pause",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-08-01.webp",
+          "alt": "Ils ouvrent la glacière.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "16c215a1a925dc4ebd761c96cc645161ee30abee0449b319042261dba155cea5"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-08-02.webp",
+          "alt": "Il montre du jus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d7844e17ddec4f7d4b6f81abecccc6d4cddcd6993b27ee159ba48ba61a5dd16"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-08-03.webp",
+          "alt": "Elle montre de l’eau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b7a5090ac00a6d6dd0460a931dc8232eda1bd2f4c0d07af636cbc5b0a37cf694"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-08-04.webp",
+          "alt": "Chacun prend un verre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4a019152d5f37a5ac5313c3fdf3be9e314b31c960e829eda063677a1ccf559ca"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g3-09",
+      "niveau": "A1",
+      "titre": "Il n’y a plus de sucre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-09-01.webp",
+          "alt": "Elle ouvre le pot vide.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ee4432919b1f3b2ca3301123989fcdb4bf8d4f9017823c8bb71d86ccd87c24af"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-09-02.webp",
+          "alt": "Elle montre le pot à son ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2bea15ce1e280c5ec0ccdafceef0d9099659c23346449a880cd6dba6854cc802"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-09-03.webp",
+          "alt": "Ils trouvent un paquet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cf83e3db02e24072c7cf1f9bcbf9bddf3cb8f52c406c303cde079282375b77bb"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-09-04.webp",
+          "alt": "Ils remplissent le pot de sucre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bd9609f99bc72497dc39fb325baa71323c018893b02565f5290b4303f4cab9ce"
+        }
+      ]
     }
   ]
 }
