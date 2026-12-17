@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { classesOf, exerciseCompetence, exercisesInDisplayOrder, formatNumber, fullName, gradeFor, MAX_POINT_LENGTH,
   readPoints, readPointValue, scoreFor, sortedCandidates, TCF_COMPETENCE_DETAILS, type Mark, type Results, type Test } from './model'
+import { rosterNumbers } from './selection'
 import { Filters } from './Roster'
 
 type Draft = Record<string, Record<string, { raw: string; confirmed?: number }>>
@@ -31,6 +32,7 @@ export function ScoreGrid({ data, test, busy, save, onDirty }: { data: Results; 
   const dialogTitle = useId()
   const existing = data.marks[test.id] ?? {}
   const exercises = exercisesInDisplayOrder(test)
+  const numbers = rosterNumbers(data.candidates)
   const shown = sortedCandidates(data.candidates.filter(c => (!className || c.className === className) && (!level || c.level === level) &&
     (!search.trim() || [fullName(c), `${c.givenName} ${c.familyName}`].some(name => name.toLocaleLowerCase('fr-CH').includes(search.trim().toLocaleLowerCase('fr-CH'))))))
   const changed = Object.keys(draft).length > 0
@@ -132,7 +134,8 @@ export function ScoreGrid({ data, test, busy, save, onDirty }: { data: Results; 
       <label>Rechercher un élève<input type="search" value={search} onChange={event => setSearch(event.target.value)} /></label>
       <label className="results-check"><input type="checkbox" checked={remaining} onChange={event => setRemaining(event.target.checked)} />À compléter ou à enregistrer</label>
     </div>
-    <p>{complete}/{rows.length} lignes complètes{changed && ' · Modifications à enregistrer'}</p>
+    <div className="results-completion"><progress aria-label="Saisie des résultats" value={complete} max={rows.length || 1} />
+    <p>{complete}/{rows.length} lignes complètes{changed && ' · Modifications à enregistrer'}</p></div>
     {invalidCells.length > 0 && <div className="results-actions">
       <p className="access-error" role="status">{invalidCells.length} {invalidCells.length === 1 ? 'case à corriger' : 'cases à corriger'} avant d’enregistrer.</p>
       {overages.length > 0 && <button type="button" className="topbar-text-btn" disabled={busy}
@@ -153,7 +156,7 @@ export function ScoreGrid({ data, test, busy, save, onDirty }: { data: Results; 
         const label = !mark ? 'À corriger' : state === 'ready' ? 'Complète · à enregistrer' : state === 'saved' ? 'Complète · enregistrée'
           : total.entered ? `${total.total - total.entered} ${total.total - total.entered === 1 ? 'pointage manquant' : 'pointages manquants'}` : 'À saisir'
         return <tr key={person.id}>
-          <th scope="row">{fullName(person)}</th><td>{person.className} · {person.level}</td>
+          <th scope="row"><span className="results-list-number">{numbers.get(person.id)}</span>{fullName(person)}</th><td>{person.className} · {person.level}</td>
           <td>{pendingOverages.has(person.id)
             ? <button type="button" className="results-score-state" data-state="error" disabled={busy}
               onClick={() => openConfirmation(person.id)}>À corriger</button>
