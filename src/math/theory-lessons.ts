@@ -59,6 +59,7 @@ export type MathTheoryGuideDetails = {
 }
 
 export type MathTheoryLesson = {
+  illustratedKey?: string
   title: string
   heading?: string
   goal: string

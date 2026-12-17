@@ -1,3 +1,4 @@
+import { illustratedPart, oneIllustratedPage } from './illustrated-theory'
 import { solidViewVariants } from './solid-view-models'
 import { withMathObjectQuantities } from './object-quantities'
 import { NUMBER_CROSSWORDS, numberCrosswordInstruction } from './number-crosswords'
@@ -297,7 +298,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   if (subtractionTheory) return {
     title: subtractionTheory.lesson.title,
     instruction: '',
-    items: [{ layout: 'theory', mathTheory: { ...subtractionTheory.lesson, topic: 'soustraction' }, answer: '', noPoints: true }],
+    items: [{ layout: 'theory', mathTheory: { ...subtractionTheory.lesson, ...illustratedPart(config.exerciseType, 0), topic: 'soustraction' }, answer: '', noPoints: true }],
   }
   if (theoryTopic && (config.domain === 'algèbre' || config.domain === 'géométrie' || isTpmDomain(config.domain))) {
     const unit = mathTheoryUnitForType(config.exerciseType)
@@ -310,9 +311,9 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
     return {
       title,
       instruction: '',
-      items: parts.map((part) => ({
+      items: parts.map((part, index) => ({
         layout: 'theory',
-        mathTheory: { ...part, topic: theoryTopic },
+        mathTheory: { ...part, topic: theoryTopic, ...(!isTpmDomain(config.domain) && illustratedPart(config.exerciseType, index)) },
         answer: '',
         noPoints: true,
       })),
@@ -1893,7 +1894,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         }
         const [additionOpening, additionPractice] = block.items
         if (page.domain === 'algèbre' && a5 && block.items.length === 2 &&
-          additionOpening?.mathTheory?.additionSheet?.page === 1 && additionPractice?.mathTheory?.additionSheet?.page === 2) {
+          !additionOpening?.mathTheory?.illustratedKey && additionOpening?.mathTheory?.additionSheet?.page === 1 && additionPractice?.mathTheory?.additionSheet?.page === 2) {
           const slice = { ...block, sourceBlockIndex }
           append([{ ...slice, mathStudyPage: 1, itemOffset: 0, items: [additionOpening] }])
           append([{ ...slice, mathStudyPage: 2, itemOffset: 0, title: '', instruction: '' }])
@@ -1959,7 +1960,12 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             problemDraftGrids: block.problemDraftGrids?.slice(offset, end),
           }
           const lesson = slice.items[0]?.mathTheory
-          if ((page.domain === 'algèbre' || page.domain === 'géométrie') &&
+          if (lesson?.illustratedKey) {
+            append([{ ...slice, mathStudyPage: 1 }])
+            if (!oneIllustratedPage(lesson)) {
+              append([{ ...slice, title: '', instruction: '', mathStudyPage: 2 }])
+            }
+          } else if ((page.domain === 'algèbre' || page.domain === 'géométrie') &&
               lesson && !lesson.singleStudyPage && !lesson.placeValueWithZero && (lesson.subtraction || lesson.guide || lesson.studyExplanationTables?.length || lesson.chart || lesson.jumps ||
                 lesson.topic === MEASUREMENT_TOPIC || lesson.topic === COMPARISON_TOPIC || lesson.illustration === 'reperage-positions-theorie')) {
             append([{ ...slice, mathStudyPage: 1 }])
