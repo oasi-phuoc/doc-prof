@@ -22013,6 +22013,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Partir pour la piscine\nUne personne prépare ses affaires de piscine.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez ce qu’elle va faire cet après-midi.",
+      "answers": [
+        "Elle cherche sa serviette, met le maillot dans son sac et met ses chaussures. Elle quitte son logement.",
+        "— Cet après-midi, elle va aller à la piscine."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/23bf2cd17b41dda9f66877534ab01ba927ea77ceeab7d6df1ba4e91242264ead.webp",
+          "sha256": "23bf2cd17b41dda9f66877534ab01ba927ea77ceeab7d6df1ba4e91242264ead",
+          "alt": "Elle prend sa serviette.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/e27df196ecb0c426d03aeb72a05118e053653f0ea5ed3e1b59a145356d7dfc34.webp",
+          "sha256": "e27df196ecb0c426d03aeb72a05118e053653f0ea5ed3e1b59a145356d7dfc34",
+          "alt": "Elle met le maillot dans son sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/c377bf2e7d1b79511eb07bbdeed4270c29f804624034ac2de410376a2f0d9ddb.webp",
+          "sha256": "c377bf2e7d1b79511eb07bbdeed4270c29f804624034ac2de410376a2f0d9ddb",
+          "alt": "Elle enfile ses chaussures.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/62aeb795946894098336b46b15ff42b396db6701393b4e106f7239692d44de52.webp",
+          "sha256": "62aeb795946894098336b46b15ff42b396db6701393b4e106f7239692d44de52",
+          "alt": "Elle part avec le sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Commencer à peindre\nUne personne prépare son matériel de peinture.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez ce qu’elle va peindre avant le premier trait.",
+      "answers": [
+        "Il protège la table et prépare le pinceau, puis trace un trait de peinture. Il montre le résultat.",
+        "— Il va peindre une ligne bleue."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/684bba3d922fd4a0417344688902e853d43d9c68ed6c3bf5811b655927fc77ac.webp",
+          "sha256": "684bba3d922fd4a0417344688902e853d43d9c68ed6c3bf5811b655927fc77ac",
+          "alt": "Il couvre la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a6490154593647953c3d129c0f7c5aaed4054637be4bf561997874f4f32839a6.webp",
+          "sha256": "a6490154593647953c3d129c0f7c5aaed4054637be4bf561997874f4f32839a6",
+          "alt": "Il prépare son pinceau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/e6b3fda71d0de9b00826a3f2c8689dda64c0c92144513e40f847054e6c57ada4.webp",
+          "sha256": "e6b3fda71d0de9b00826a3f2c8689dda64c0c92144513e40f847054e6c57ada4",
+          "alt": "Il peint un trait.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/c9e72e4a8170a6ba3a7ba284e3015a2735de25aaa92edabf48be133e7201bc9e.webp",
+          "sha256": "c9e72e4a8170a6ba3a7ba284e3015a2735de25aaa92edabf48be133e7201bc9e",
+          "alt": "Il montre la feuille.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

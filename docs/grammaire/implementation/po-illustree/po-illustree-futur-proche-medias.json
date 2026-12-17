@@ -84,6 +84,90 @@
           "sha256": "32990d8ef11cbb937b0a38b8e8c8e36731c4cd83b0bd7e9bffb41a8afc131414"
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-03",
+      "niveau": "A1",
+      "titre": "Partir pour la piscine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-01.webp",
+          "alt": "Elle prend sa serviette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "23bf2cd17b41dda9f66877534ab01ba927ea77ceeab7d6df1ba4e91242264ead"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-02.webp",
+          "alt": "Elle met le maillot dans son sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e27df196ecb0c426d03aeb72a05118e053653f0ea5ed3e1b59a145356d7dfc34"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-03.webp",
+          "alt": "Elle enfile ses chaussures.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c377bf2e7d1b79511eb07bbdeed4270c29f804624034ac2de410376a2f0d9ddb"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-03-04.webp",
+          "alt": "Elle part avec le sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "62aeb795946894098336b46b15ff42b396db6701393b4e106f7239692d44de52"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-04",
+      "niveau": "A1",
+      "titre": "Commencer à peindre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-01.webp",
+          "alt": "Il couvre la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "684bba3d922fd4a0417344688902e853d43d9c68ed6c3bf5811b655927fc77ac"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-02.webp",
+          "alt": "Il prépare son pinceau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a6490154593647953c3d129c0f7c5aaed4054637be4bf561997874f4f32839a6"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-03.webp",
+          "alt": "Il peint un trait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e6b3fda71d0de9b00826a3f2c8689dda64c0c92144513e40f847054e6c57ada4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-04-04.webp",
+          "alt": "Il montre la feuille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c9e72e4a8170a6ba3a7ba284e3015a2735de25aaa92edabf48be133e7201bc9e"
+        }
+      ]
     }
   ]
 }
