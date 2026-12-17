@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
+
+const require = createRequire(import.meta.url)
+const { root, load } = require('../../scripts/gattegno-loader.cjs')
+const { algebraTopics, geometryTopics } = load(root + '/src/math/catalog.ts')
+const { mathGlossaryBank } = load(root + '/src/math/glossary-banks.ts')
+const glossaries = [...algebraTopics, ...geometryTopics].map(({ id: topic, domain }) => {
+  const exerciseType = 'math-glossaire-' + topic
+  return { topic, domain, exerciseType, count: mathGlossaryBank(exerciseType).length, columns: 1, difficulty: 'moyen' }
+})
 
 const baseURL = process.env.LOGISTIQUE_TEST_URL ?? 'http://127.0.0.1:5192'
 const server = process.env.LOGISTIQUE_TEST_URL
@@ -16,18 +26,11 @@ try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 1024 } })
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
   for (const sheetFormat of ['a4-portrait', 'a5-double-landscape']) {
-    for (const kind of ['cfc', 'afp', 'glossaire']) {
+    for (const kind of ['glossaire', 'cfc', 'afp']) {
       const modules = kind === 'cfc' ? ['307', '308', '406', '801', '617'] : ['308', '406']
       const gloss = kind === 'glossaire'
       const pages = gloss
-        ? ['reperage', 'fractions'].map((topic) => ({
-            topic,
-            domain: topic === 'reperage' ? 'géométrie' : 'algèbre',
-            exerciseType: 'math-glossaire-' + topic,
-            count: topic === 'reperage' ? 23 : 8,
-            columns: 1,
-            difficulty: 'moyen',
-          }))
+        ? glossaries
         : modules.map((code) => ({
             exerciseType: 'log-' + kind + '-' + code + '-theorie',
             domain: 'logistique-' + kind,
@@ -89,7 +92,9 @@ try {
             trials: panel.querySelectorAll('[data-step="trial"]').length,
             words: panel.querySelectorAll('.logistique-study-word').length,
             diagrams: panel.querySelectorAll('.glossary-diagram').length,
-            start: panel.innerText.slice(0, 45),
+            examples: panel.querySelectorAll('.glossary-text-example').length,
+            rows: panel.querySelectorAll('.glossary-table tbody tr').length,
+            start: panel.querySelector('tbody th, .theory-heading')?.textContent,
           }),
         )
       })
@@ -111,8 +116,10 @@ try {
           .screenshot({ path: process.env.COURSE_CAPTURE + kind + '-' + sheetFormat + '.png' })
       }
       assert.deepEqual(errors, [])
-      if (gloss) assert.equal(count('diagrams'), 31 * copies)
-      else {
+      if (gloss) {
+        assert.equal(count('rows'), glossaries.reduce((sum, sheet) => sum + sheet.count, 0) * copies)
+        assert.equal(count('diagrams') + count('examples'), count('rows'))
+      } else {
         assert.equal(count('trials'), modules.length * copies)
         assert.equal(count('words'), modules.length * 2 * copies)
       }

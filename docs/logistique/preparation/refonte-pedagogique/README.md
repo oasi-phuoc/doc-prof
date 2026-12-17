@@ -1,6 +1,15 @@
 # Refonte pédagogique de Logistique AFP et CFC
 
-La première étape de la refonte intègre les ateliers pratiques au générateur. La [banque active](../../../../src/logistique/approved-banks.ts) reste intacte. Le point de départ est la publication `logistique-plans-3d-modules-v150`. Les [activités proposées](activites.json) sont des brouillons à relire avec les personnes du métier et à essayer en classe.
+La [banque active](../../../../src/logistique/approved-banks.ts) conserve les anciennes publications pour rouvrir les fiches. Les [activités proposées](activites.json) restent à relire avec des professionnels et à essayer en classe.
+
+## Théorie FALC et questions de vérification
+
+La version 152 complète les 91 cours CFC et les 63 cours AFP. Dans **Théorie** en mode **FALC**, chaque cours présente un objectif, deux mots expliqués et une situation de travail. Les chapitres et les schémas déjà présents restent disponibles. Après le point de vigilance, **J’utilise** propose un essai avec un espace de réponse. **Je vérifie** donne une réponse directement dans le cours pour permettre une autocorrection. **Je retiens** reprend le geste essentiel. Le cours complet et le résumé gardent leur contenu.
+
+La version 151 reformule en langage courant et en FALC 166 questions de vérification des modules 307, 308, 406 et 801. Chaque question garde son identifiant et renvoie à un titre précis du cours. Cherchez un mot du titre dans la banque pour retrouver les questions liées. Ces modifications ne valent pas validation pédagogique de la banque entière. Sur les 10 574 entrées d’exercice, 10 408 restent à relire individuellement.
+
+- [Objectifs, mots et mises en pratique par module](../../../../src/logistique/banks/theorie-pratique-v152.json)
+- [Situations de vérification, réponses et titres du cours](../../../../src/logistique/banks/verifications-pilotes-v151.json)
 
 ## Dans le générateur
 
@@ -63,11 +72,11 @@ Un fond clair accompagne le titre, le symbole et le texte. Les nombres sont ratt
 
 ### Énoncés et doublons
 
-La banque contient 10 574 entrées d’exercice. Parmi elles, 3 385 n’ont pas de champ `theorySection`. Sept renvois ne correspondent pas exactement à un titre normalisé, notamment les regroupements de plusieurs sections. Rechercher dans le cours applicable la règle, le tableau, la figure ou le prérequis sur lequel s’appuie chaque réponse. Un rapprochement lexical donne une piste à vérifier.
+Sur les 3 385 entrées sans champ `theorySection` dans la version 150, 34 ont reçu un renvoi au cours. Il en reste 3 351. L’audit initial signalait aussi sept renvois qui différaient d’un titre normalisé, notamment les regroupements de plusieurs sections. Rechercher dans le cours applicable la règle, le tableau, la figure ou le prérequis sur lequel s’appuie chaque réponse. Un rapprochement lexical donne une piste à vérifier.
 
-Cinq fins de consigne de vérification apparaissent 448 fois chacune. Pour chaque groupe, relever la notion, le geste attendu, la pièce à lire et la preuve demandée. Des formulations identiques sur deux photos ne justifient pas automatiquement une suppression. Deux questions qui ne changent que de valeurs peuvent partager un gabarit. Conserver les versions historiques des fiches.
+Dans la version 150, cinq fins de consigne de vérification apparaissaient 448 fois chacune. Pour chaque groupe, relever la notion, le geste attendu, la pièce à lire et la preuve demandée. Des formulations identiques sur deux photos ne justifient pas automatiquement une suppression. Deux questions qui ne changent que de valeurs peuvent partager un gabarit. Conserver les versions historiques des fiches.
 
-| Énoncé actuel | Nouvelle tâche | Critère |
+| Énoncé de départ | Nouvelle tâche | Critère |
 |---|---|---|
 | Que prouve une photographie ? | Le coin du carton est enfoncé. Que pouvez-vous affirmer sur le contenu encore fermé ? | Séparer observation et hypothèse. |
 | Comment choisir entre FIFO et FEFO ? | Le site applique FEFO. Le lot C expire le 12 juin, le D le 20 juin. Quel lot prélever le 8 juin si les deux sont disponibles ? | Lot C et échéance citée. |
