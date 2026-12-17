@@ -47,6 +47,7 @@ function tcfSupportExercise(items: MathItem[] | undefined): TcfExercise | undefi
   const tcf = items?.find((item) => item.tcf?.kind === 'support')?.tcf
   return tcf?.kind === 'support' ? tcf.exercise : undefined
 }
+import { MIXED_PROPERTIES } from '@/math/shape-properties'
 import { GenericLibreEditor } from '@/components/generator/GenericLibreEditor'
 import { identifyItems } from '@/components/generator/libre/flat-items'
 import { TheoryEditor } from '@/components/generator/libre/TheoryEditor'
@@ -405,6 +406,15 @@ export function LibreActivityEditor({
       ...(breaks ? { tcfPageBreakAfter: items.map(({ libreId }) => breaks.has(libreId)) } : {}),
       ...(newCount !== undefined ? { count: newCount } : !singleBoard && !halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
         !keepCount && count !== activeBlock.count ? { count } : {}),
+    }
+    if (exerciseType === MIXED_PROPERTIES) {
+      // A manual choice follows its question when the teacher moves or removes it.
+      const previous = arithmeticItems
+      patch.propertyShapes = items.map(item => {
+        const position = previous.findIndex(other => other.libreId === item.libreId)
+        return previous[position]?.propertyShape === item.propertyShape
+          ? activeBlock.propertyShapes?.[position] ?? '' : item.propertyShape ?? ''
+      })
     }
     if (patch.count !== undefined && patch.count > activeBlock.count) increaseQuestions(patch)
     else updatePage(patch)

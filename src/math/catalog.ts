@@ -30,7 +30,7 @@ import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './m
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_EQUATION_ADDITION_THEORY, ARCHIVED_ROOT_CUBIC_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_EXPRESSION_THEORIES, ARCHIVED_POWER_THEORIES, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { archivedShapeUnits, ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_EQUATION_ADDITION_THEORY, ARCHIVED_ROOT_CUBIC_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_EXPRESSION_THEORIES, ARCHIVED_POWER_THEORIES, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -54,7 +54,7 @@ import { COMPLEX_PROBLEMS, complexProblemOptions } from './complex-problems'
 import { groupedProblemFamilies, isGroupedProblemSource, problemFamilyDefaultCount } from './grouped-problems'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
-import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
+import { MIXED_PROPERTIES, SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import { ALGEBRA_GLOSSARY, FORMES_VOCABULARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, isMathTopicGlossary, mathGlossaryBank, mathGlossaryCompletionType } from './glossary-banks'
@@ -300,6 +300,12 @@ const retiredRootExercises = new Set([ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED])
 const archivedMeasurementWorkshopIds = new Set([geometryPractice.piles, 'mesures-perimetres-segments'])
 
 const archivedMathPractices = [
+  ...archivedShapeUnits.map(({ id, topic, label }) => theoryType(id, topic, label)),
+  ...shapeStudies.map((study) => t(
+    shapePropertyType(study), SHAPE_PROPERTIES_TOPIC, study.name, 'Observer une forme et décrire ses propriétés.',
+    'Observez la forme. Complétez ses propriétés.', 'geo',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false },
+  )),
   t('transformations-tracer-axes', 'transformations', 'Trouver les axes de symétrie', 'Tracer tous les axes d’une figure, si elle en a.', 'Tracez les axes et écrivez leur nombre.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('transformations-axiale-placer', 'transformations', 'Type 3 — Placer puis symétrie axiale',
     'Un seul point est placé : colonne 1 = points à placer, colonne 2 = coordonnées des images (jusqu’à 10 points).',
@@ -1048,7 +1054,7 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(DESCRIPTION_WORKSHOP, SHAPE_PROPERTIES_TOPIC, 'Associer une figure à sa description', 'Retrouver dix figures à partir de leurs propriétés.'),
   geometryWorkshopType(POINT_CLOUD_WORKSHOP, 'figures', 'Figures dans les nuages de points', 'Relier des points pour dessiner des carrés et des rectangles.'),
   geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'transformations', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
-  t(FIGURE_PROPERTIES, SHAPE_PROPERTIES_TOPIC, 'Propriétés', 'Compter les angles, les côtés, les paires de côtés parallèles, les axes de symétrie et les sommets.',
+  t(FIGURE_PROPERTIES, SHAPE_PROPERTIES_TOPIC, 'Comparer les propriétés en tableau', 'Compter les angles, les côtés, les paires de côtés parallèles, les axes de symétrie et les sommets.',
     'Observez chaque figure. Écrivez le nombre demandé dans chaque colonne. Écrivez 0 s’il n’y en a pas.', 'geo',
     { preferredColumns: 1, preferredCount: 8, maxCount: 8, supportsNumberRange: false }),
 
@@ -1209,11 +1215,10 @@ export const exerciseTypes: ExerciseType[] = [
     QUADRANT_INSTRUCTION, 'geo', { preferredColumns: 1, preferredCount: QUADRANT_DEFAULT_POINTS, maxCount: QUADRANT_MAX_POINTS, supportsNumberRange: false }),
   t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', GRID_COORDINATE_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-circulaire', 'reperage', 'Se repérer sur des cercles', 'Lire et placer des symboles au croisement d’une ligne et d’un cercle.', GRID_COORDINATE_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  ...shapeStudies.map((study) => t(
-    shapePropertyType(study), SHAPE_PROPERTIES_TOPIC, study.name, 'Observer une forme et décrire ses propriétés.',
-    'Observez la forme. Complétez ses propriétés.', 'geo',
-    { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false },
-  )),
+  t(MIXED_PROPERTIES, SHAPE_PROPERTIES_TOPIC, 'Compléter les propriétés · formes mixtes',
+    'Choisissez une forme par question ou laissez le générateur mélanger les figures planes et les solides.',
+    'Complétez les propriétés de chaque forme dessinée.', 'geo',
+    { preferredColumns: 1, preferredCount: 3, maxCount: shapeStudies.length, supportsNumberRange: false }),
   t(SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, 'Deviner la forme', 'Identifier une forme à partir de ses propriétés.',
     'Lisez les indices. Écrivez le nom le plus précis de la forme.', 'texte',
     { preferredColumns: 1, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),

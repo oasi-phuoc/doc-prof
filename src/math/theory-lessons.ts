@@ -23,7 +23,7 @@ import { subtractionTheoryForType, type SubtractionTheoryDetails } from './subtr
 import { mathTheorySequence } from './theory-sequence'
 import { geometryTheoryDetails } from './geometry-theory-content'
 import { measurementTheoryParts, solidPlanTheoryParts } from './geometry-foundations-theory'
-import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyLesson, shapePropertyType, shapeStudies } from './shape-properties'
+import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyLesson, shapePropertyType, shapeStudies } from './shape-properties'
 import type { Figure, FigureDims, MathItem } from './types'
 import { additionTheoryContent } from './addition-theory-content'
 import { additionIntroduction } from './addition-theory-introduction'
@@ -60,6 +60,7 @@ export type MathTheoryGuideDetails = {
 
 export type MathTheoryLesson = {
   illustratedKey?: string
+  shapeSummary?: string[]
   title: string
   heading?: string
   goal: string
@@ -1064,9 +1065,14 @@ mathTheoryUnitsByTopic.nombres?.unshift({
     },
   ],
 })
+export const archivedShapeUnits = shapeStudies.map((study, i) =>
+  shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), [shapePropertyType(study)]))
 mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
   ...(mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] ?? []),
-  ...shapeStudies.map((study, i) => shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), [shapePropertyType(study)])),
+  {
+    id: ALL_PROPERTIES_THEORY, topic: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des figures planes et des solides',
+    exercises: [MIXED_PROPERTIES], parts: archivedShapeUnits.flatMap(unit => unit.parts),
+  },
   shapeTheoryUnit('comparer', geometryPropertiesReview, [
     SHAPE_PROPERTIES_REVIEW, 'figures-familles-quadrilateres', SHAPE_REASONS, COMPLETE_FIGURES, DESCRIPTION_WORKSHOP,
   ]),
@@ -1082,7 +1088,7 @@ mathTheoryUnitsByTopic.transformations = mathTheoryUnitsByTopic.transformations
     ? { ...part, guide: { ...part.guide, numeral: theoryNumerals[index] ?? String(index + 1) } } : part) }))
 
 const mathTheoryUnitById = new Map(
-  [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, ...archivedTheoryUnits].map(unit => [unit.id, unit]),
+  [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, ...archivedTheoryUnits, ...archivedShapeUnits].map(unit => [unit.id, unit]),
 )
 mathTheoryUnitById.set(ARCHIVED_MULTIPLES_COMMON_THEORY, mathTheoryUnitsByTopic.multiples[0]!)
 const relativeAdditionTheory = mathTheoryUnitById.get(`${MATH_THEORY_PREFIX}relatifs-addition`)!

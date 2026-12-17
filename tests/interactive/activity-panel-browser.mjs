@@ -1,0 +1,126 @@
+// Vite doit être lancé. Exemple : BASE_URL=http://127.0.0.1:5197 node tests/interactive/activity-panel-browser.mjs
+import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { chromium } from 'playwright'
+
+const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
+})
+try {
+  const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 990 } })
+  await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.setDefaultTimeout(8000)
+  await page.addInitScript(() => {
+    if (location.pathname !== '/generateur') return
+    const exercise = { domain: 'algèbre', topic: 'addition', exerciseType: 'addition-ligne', columns: 2, count: 6, difficulty: 'facile' }
+    const extra = { topic: 'soustraction', exerciseType: 'soustraction-ligne', count: 2, columns: 1, difficulty: 'facile' }
+    history.replaceState({ ...history.state, clairfleFiche: { id: null, name: 'Vérification du panneau', recipe: {
+      version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false,
+      libreSnapshot: null, sheetFormat: 'a4-portrait', pages: [{ ...exercise, extraBlocks: [extra] }, { ...exercise, count: 1, columns: 1, activityLayout: { width: 84, align: 'left' } }],
+    } } }, '')
+  })
+  await page.goto('/generateur', { waitUntil: 'domcontentloaded' })
+  const frame = page.locator('#activity-preview .sheet-preview-wrap')
+  const block = index => frame.locator('[data-source-block-index="' + index + '"]').first()
+  const tab = id => page.locator('#tab-' + id)
+  const editor = page.locator('#activity-editor')
+  const panel = page.locator('#activity-options-panel')
+  const setting = label => editor.getByRole('slider', { name: label, exact: true })
+  const action = name => editor.getByRole('button', { name, exact: true })
+  const grid = frame.locator('[data-exercise-type="addition-ligne"] .exercise-grid').first()
+  const questions = () => grid.locator('[data-edit-question]').allTextContents()
+  await grid.waitFor({ timeout: 180000 })
+  await page.evaluate(() => document.fonts.ready)
+  const initial = await questions()
+  assert.equal(initial.length, 6)
+  await tab('exercise').focus()
+  await page.keyboard.press('ArrowRight')
+  assert.equal(await tab('content').getAttribute('aria-selected'), 'true')
+  await page.keyboard.press('End')
+  const tabY = (await tab('layout').boundingBox()).y
+  const scope = editor.getByRole('combobox', { name: 'Appliquer les réglages de présentation à' })
+  assert.equal(await scope.locator('option').count(), 2)
+  await scope.selectOption('document')
+  await setting('Espace avant l’exercice').press('End')
+  assert.equal(await block(0).evaluate(el => el.style.paddingTop), '100px')
+  assert.equal(await block(1).evaluate(el => el.style.paddingTop), '')
+  await scope.selectOption('exercise')
+  await setting('Largeur de l’exercice').press('ArrowLeft')
+  await action('À droite').click()
+  await setting('Espace avant l’exercice').press('Home')
+  await setting('Espace après la consigne').press('Home')
+  assert.equal(await block(0).evaluate(el => el.style.paddingInlineStart), '1%')
+  assert.equal(await block(1).evaluate(el => el.style.paddingInlineStart), '')
+  assert.equal(await block(0).evaluate(el => getComputedStyle(el).paddingTop), '0px')
+  assert.equal(await block(0).locator('.exercise-heading').evaluate(el => getComputedStyle(el).marginBottom), '0px')
+  const columns = editor.getByRole('group', { name: 'Nombre de colonnes', exact: true })
+  await columns.getByText('1', { exact: true }).click()
+  assert.equal(await setting('Entre les colonnes').count(), 0)
+  await columns.getByText('2', { exact: true }).click()
+  await setting('Espace intérieur des colonnes').press('ArrowRight')
+  assert.equal(await grid.getAttribute('data-column-padding'), '1')
+  await setting('Entre les colonnes').press('End')
+  assert.equal(await grid.evaluate(el => getComputedStyle(el).columnGap), '50px')
+  assert.deepEqual(await questions(), initial)
+  await action('Descendre l’exercice').click()
+  assert.equal(await block(1).getAttribute('data-exercise-type'), 'addition-ligne')
+  assert.deepEqual(await questions(), initial)
+  await action('Monter l’exercice').click()
+  await action('Rétablir la position et la taille').click()
+  assert.equal(await block(0).evaluate(el => el.style.paddingInlineStart), '')
+  console.log('Réglages et ordre des exercices vérifiés')
+  await block(0).locator('[data-edit-question="1"]').click()
+  await panel.waitFor()
+  assert.equal(await editor.locator('[aria-expanded=true][data-question-key]').getAttribute('aria-label'), 'Question 2')
+  assert(Math.abs((await tab('content').boundingBox()).y - tabY) <= 4)
+  await block(1).locator('[data-edit-question="0"]').click()
+  await panel.waitFor()
+  assert.equal(await editor.locator('[aria-expanded=true][data-question-key]').getAttribute('aria-label'), 'Question 1')
+  await block(1).locator('.exercise-instruction').click()
+  assert.equal(await page.evaluate(() => document.activeElement.tagName), 'TEXTAREA')
+  await block(0).locator('.exercise-heading h3').click()
+  assert.equal(await page.locator('.activity-title-setting input').evaluate(el => el === document.activeElement), true)
+  await page.locator('.activity-title-setting input').fill('Mon calcul')
+  await block(0).getByText('Mon calcul', { exact: true }).waitFor()
+  const shortcut = block(0).getByRole('button', { name: /^Mise en page ·/ })
+  await shortcut.click()
+  assert.equal(await tab('layout').getAttribute('aria-selected'), 'true')
+  await page.keyboard.press('Escape')
+  assert(await shortcut.evaluate(el => document.activeElement === el))
+  await action('Format, marges, police et couleurs').click()
+  await panel.getByText('Marges et espace entre les exercices', { exact: true }).click()
+  assert.equal(await panel.getByRole('slider', { name: 'Entre les exercices', exact: true }).count(), 1)
+  await panel.getByRole('button', { name: 'Fermer les réglages' }).click()
+  await action('Descendre la page').click()
+  await block(0).getByText('Mon calcul', { exact: true }).waitFor()
+  assert.deepEqual(await questions(), initial)
+  await action('Page 1').click()
+  await page.waitForFunction(() => document.querySelectorAll('#activity-preview .sheet-preview-wrap [data-edit-question]').length === 1)
+  assert.equal(await block(0).evaluate(el => el.style.paddingTop), '100px')
+  assert.equal(await block(0).evaluate(el => el.style.paddingInlineEnd), '16%')
+  assert.equal(await columns.count(), 0)
+  assert.equal(await setting('Entre les lignes de questions').count(), 0)
+  await action('Page 2').click()
+  console.log('Clics dans l’aperçu, titre, changement de page et question unique vérifiés')
+  for (const width of [1024, 390, 320]) {
+    await page.setViewportSize({ width, height: 820 })
+    for (const name of ['exercise', 'content', 'layout']) {
+      await tab(name).click()
+      const overflow = await editor.locator('.side-tool-panel-body').evaluate(el => el.scrollWidth - el.clientWidth)
+      assert(overflow <= 1, name + ' à ' + width + ' px, débordement de ' + overflow + ' px')
+    }
+  }
+  await page.getByRole('button', { name: 'Aperçu', exact: true }).click()
+  await block(1).locator('[data-edit-question="0"]').click()
+  await panel.waitFor()
+  await panel.getByRole('button', { name: 'Fermer les questions' }).click()
+  await tab('content').waitFor()
+  assert.deepEqual(errors, [])
+  console.log('Tablette, téléphone et sélection tactile vérifiés')
+} finally {
+  await browser.close()
+}

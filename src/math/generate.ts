@@ -1,3 +1,4 @@
+import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, shapeStudies } from './shape-properties'
 import { illustratedPart, oneIllustratedPage } from './illustrated-theory'
 import { solidViewVariants } from './solid-view-models'
 import { withMathObjectQuantities } from './object-quantities'
@@ -233,7 +234,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const topic = topicById[config.topic]
   const type = exerciseTypeById[config.exerciseType]
   const math = usesMathAutoPagination(config.domain)
-  const difficulty = math && !solidViewVariants(config.exerciseType) ? 'facile' : config.difficulty ?? 'moyen'
+  const difficulty = math && config.exerciseType !== MIXED_PROPERTIES && !solidViewVariants(config.exerciseType) ? 'facile' : config.difficulty ?? 'moyen'
   const values = math ? worksheetValueRange(config, false) : undefined
   const range = values ?? numberRangeFrom(config)
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
@@ -308,12 +309,24 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
     const courseParts = [lesson, ...continuation]
     const parts = unit?.parts ?? (isTpmDomain(config.domain) ? courseParts : courseParts.map(savedMathTheoryPart))
     const title = unit?.label ?? lesson.title
+    if (config.exerciseType === ALL_PROPERTIES_THEORY && !config.shapeTheoryDetailed) {
+      return {
+        title, instruction: '',
+        items: Array.from({ length: Math.ceil(shapeStudies.length / 2) }, (_, index) => ({
+          layout: 'theory' as const, answer: '', noPoints: true,
+          mathTheory: {
+            title, topic: theoryTopic, goal: '', words: [], steps: [], example: '', visualAlt: title,
+            shapeSummary: shapeStudies.slice(2 * index, 2 * index + 2).map(study => study.id),
+          },
+        })),
+      }
+    }
     return {
       title,
       instruction: '',
       items: parts.map((part, index) => ({
         layout: 'theory',
-        mathTheory: { ...part, topic: theoryTopic, ...(!isTpmDomain(config.domain) && illustratedPart(config.exerciseType, index)) },
+        mathTheory: { ...part, topic: theoryTopic, ...(!isTpmDomain(config.domain) && illustratedPart(config.exerciseType, index, part.illustration)) },
         answer: '',
         noPoints: true,
       })),
@@ -684,7 +697,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       additionColumnVariant: config.additionColumnVariant,
       additionTableVariant: config.additionTableVariant,
       pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
-      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, chainLoopCount: config.chainLoopCount, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, fishingRodCount: config.fishingRodCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
+      propertyShapes: config.propertyShapes, targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, chainLoopCount: config.chainLoopCount, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, fishingRodCount: config.fishingRodCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount, questionSelection: config.realMapQuestionSelection } },
   )
@@ -1458,7 +1471,9 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: oldSuperpositionInstruction && block.geometryWorkshopVariant === 'retourner' &&
+      instruction: page.domain === LOGISTIQUE_PQ_DOMAIN && block.libreInstruction != null
+        ? block.libreInstruction
+        : oldSuperpositionInstruction && block.geometryWorkshopVariant === 'retourner' &&
         items.some(item => !item.geometryWorkshop?.superposition) ? 'Cochez les figures que vous devez retourner pour les superposer au modèle.'
         : isShapeAnswerExercise(block.exerciseType) ? libre?.instruction ?? result.instruction
         : items[0]?.mentalPractice?.kind === 'squirrel' &&
@@ -1495,6 +1510,7 @@ export function buildPage(
       questionPaddingPx: block.questionPaddingPx,
       columnPaddingPx: block.columnPaddingPx,
       compactColumns: page.worksheetPaper === 'a5' || undefined,
+      activityLayout: block.activityLayout,
       perimeterOutlineColor: block.perimeterOutlineColor,
       solidViewDoublePerspective: block.solidViewDoublePerspective,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
@@ -1636,7 +1652,7 @@ export function worksheetActivityCanContinue(type: string): boolean {
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
     isGeometryWorkshop(type) || isIsometryExercise(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
     [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, geometryPractice.coordinates, reperageExercises.quadrants, SIDE_VIEW, TOP_VIEW, CAMERA_VIEWS, CHOOSE_SOLID, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS,
-      'nombres-groupements', 'figures-nommer'].includes(type)
+      'nombres-groupements', 'figures-nommer', MIXED_PROPERTIES].includes(type)
 }
 
 function activityNumberSpan(type: string, items: readonly MathItem[]) {
@@ -1708,6 +1724,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case 'nombres-groupements': return a5 || largeText || block.items.some(item => item.baseTen &&
       item.baseTen.hundreds + item.baseTen.tens + item.baseTen.ones > 39) ? 1 : 2
     case COMPLETE_FIGURES: return a5 ? 2 : 3
+    case MIXED_PROPERTIES: return a5 || largeText ? 2 : 3
     case SHAPE_REASONS: return a5 ? 2 : 6
     case DICE_TOTALS: return a5 ? 4 : 10
     case 'figures-nommer': return a5 ? 4 : SCHOOL_NAMING_COUNT
@@ -2087,7 +2104,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         })
         if (workDetails) return
         const questionTitle = interviewDocuments
-          ? `Questions · ${logistiquePqInterviewSubject(block.exerciseType, configs[sourceBlockIndex]?.logistiquePqInterviewSubject).label}`
+          ? configs[sourceBlockIndex]?.sheetTitle?.trim() || `Questions · ${logistiquePqInterviewSubject(block.exerciseType, configs[sourceBlockIndex]?.logistiquePqInterviewSubject).label}`
           : block.title
         const contentCount = block.items.length || (block.document ? 1 : 0)
         for (let offset = 0; offset < contentCount; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
@@ -2102,7 +2119,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
               sourceBlockIndex,
               itemOffset: offset,
               columns: 1,
-              questionGapPx: 4,
+              questionGapPx: block.questionGapPx ?? 4,
               items,
             }],
             items,

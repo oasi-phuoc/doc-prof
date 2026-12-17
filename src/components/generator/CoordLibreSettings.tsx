@@ -1,3 +1,4 @@
+import { LayoutFields } from './ActivitySections'
 import { CIRCULAR_GRID, resolveCircularGrid } from '@/math/spatial-reasoning'
 import { geometryPractice, quadrantSettings } from '@/math/geometry-curriculum-practice'
 import { reperageExercises } from '@/math/reperage-practice'
@@ -104,6 +105,7 @@ export function CoordLibreSettings({
   const cfrMax = activeBlock.coordRange ?? cfrScene?.rangeX ?? 22 / cfrUnit
   return (
     <>
+      <LayoutFields>
       {activeBlock.exerciseType === 'tcm-cfr-ex27' && (
         <div className="coord-libre-panel">
           <b>Graduation du repère</b>
@@ -170,6 +172,7 @@ export function CoordLibreSettings({
           </SelectBox>
         </div>
       )}
+      </LayoutFields>
               {isFormes ? (
                 <div className="coord-libre-panel">
                   <b>Composition du tableau</b>

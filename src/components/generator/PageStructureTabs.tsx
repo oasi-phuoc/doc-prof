@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo } from 'react'
+import { memo, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { isTheoryMenuType, typeMenuChoicesForBlock } from './generator-derived'
 import { worksheetSheetsAtConfig } from './sheet-items'
@@ -100,6 +100,18 @@ export function PageStructureTabs({
   removeExercise,
   mobileStructureTarget,
 }: PageStructureTabsProps) {
+  const navigation = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    for (const button of navigation.current?.parentElement?.querySelectorAll<HTMLElement>('.page-tabs button.active') ?? []) {
+      const row = button.parentElement!
+      if (row.scrollWidth <= row.clientWidth) continue
+      const left = button.getBoundingClientRect().left - row.getBoundingClientRect().left
+      const remove = row.querySelector<HTMLElement>('.tab-remove')
+      const available = row.clientWidth - (remove ? remove.offsetWidth + 6 : 0)
+      if (left < 0 || left + button.offsetWidth > available) row.scrollLeft += left - (available - button.offsetWidth) / 2
+    }
+  }, [safeSheetIndex, safeBlockIndex, mobileStructureTarget])
+
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
   const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
   const activeConfig = activeSheet?.configIndex ?? safeSheetIndex
@@ -154,7 +166,7 @@ export function PageStructureTabs({
         </>
       ) : (
         <>
-          <div className="page-navigation-controls">
+          <div className="page-navigation-controls" ref={navigation}>
             <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`}
               role="group" aria-label="Feuilles">
               {entries.map(entry => (

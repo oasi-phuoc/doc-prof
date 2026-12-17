@@ -152,6 +152,14 @@ export function SelectBox({
     focusOption(options[next], menu.current)
   }
 
+  // Un choix imposé reste lisible, sans proposer de menu inutile.
+  if (!multipleValues && options.length === 1 && selected?.value === value) {
+    if (label === 'Variante') return null
+    return <div className="select-shell activity-readonly-field">
+      <span>{label}</span><strong>{displayValue}</strong>
+      {description && <small className="muted">{description}</small>}
+    </div>
+  }
   return (
     <div className="select-shell" ref={rootRef} onKeyDown={navigate}
       onBlur={(event) => {

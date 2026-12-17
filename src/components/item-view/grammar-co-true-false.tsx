@@ -34,7 +34,7 @@ const TrueFalseRow = memo(function TrueFalseRow({ statement, number, show, onBre
   pageBreakActive: boolean
 }) {
   return (
-    <tr>
+    <tr data-edit-question={number - 1}>
       <th scope="row">
         {onBreak && <QuestionPageBreak question={number} active={pageBreakActive} onClick={() => onBreak(number)} />}
         <span><span className="true-false-number">{number}.</span>{' '}{renderWorksheetNumerals(statement.text)}</span>

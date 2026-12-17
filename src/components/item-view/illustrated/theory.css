@@ -385,3 +385,29 @@
 .a5-half .illustrated-math[data-diagram='lists'] .im-drawing {
   width: 84%;
 }
+
+.illustrated-math.im-shape-summary {
+  --im-gap: .9em;
+  font-size: calc(13pt * var(--app-font-scale, 1));
+  line-height: 1.31;
+}
+.a5-half .illustrated-math.im-shape-summary {
+  font-size: calc(9.8pt * var(--app-font-scale, 1));
+  --im-gap: .6em;
+  line-height: 1.28;
+}
+[data-worksheet-continuation] .im-shape-summary .im-shape-facts { margin: 1em 0 }
+[data-worksheet-continuation] .im-shape-summary .im-shape-facts dl > div { padding: .42em 0 }
+.im-shape-summary > section + section { border-top: 2px solid #9fbad0; padding-top: .85em }
+.im-shape-summary .im-shape-facts {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  margin-top: .65em;
+}
+.im-shape-facts svg { width: 34%; height: auto; background: var(--im-paper); border-radius: .5em }
+.im-shape-facts dl { flex: 1; min-width: 0; font-size: .94em }
+.im-shape-facts dl > div { display: flex; gap: .6em; justify-content: space-between; padding: .27em 0; border-bottom: 1px solid #c4d6e2 }
+.im-shape-summary .im-shape-example { margin-top: .55em; font-size: .94em }
+.im-shape-example b { color: var(--im-orange); padding-right: .3em }
+.im-shape-facts dd { text-align: right; color: var(--im-green); font-weight: 650 }

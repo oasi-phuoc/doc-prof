@@ -1,3 +1,6 @@
+import { createRng, randomSeed } from '@/math/rng'
+import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, redrawMixedProperties, shapeStudies } from '@/math/shape-properties'
+import { LayoutFields } from './ActivitySections'
 import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { DEFAULT_ISOMETRY_VARIANT, isometryReflectionAxis, isometryVariants, REFLECTION_GRID_EXERCISE } from '@/math/isometry'
@@ -100,6 +103,7 @@ import type {
   Domain,
   ExerciseBlock,
   Figure,
+  MathItem,
   PageConfig,
   WorksheetPage,
 } from '@/math/types'
@@ -261,10 +265,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
   const operationTable = isOperationTable(activeBlock.exerciseType)
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
-  const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants ||
-    comparisonFormat || workshopVariants || storyVariants || problemOperations.length > 1 || isReperageFormes(activeBlock.exerciseType) ||
-    [geometryPractice.coordinates, CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
-      DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const isPq = activePage.domain === LOGISTIQUE_PQ_DOMAIN
   const currentExercise = isPq ? logistiquePqExerciseType(activeBlock.exerciseType)
     : isGroupedProblemSource(activeBlock.exerciseType) ? exerciseTypeById[activeBlock.exerciseType] : undefined
@@ -389,24 +389,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   ) : null
   return (
     <>
-              {showDocumentPoints && (
-                <div className="mode-toggle-block activity-document-mode">
-                  <label>
-                    Points par question
-                    <NumberEntry
-                      className="pill-input"
-                      min={1}
-                      max={20}
-                      value={pointsPerQuestion}
-                      onChange={(event) =>
-                        setPointsPerQuestion(Math.max(1, Math.min(20, Number(event.target.value) || 1)))
-                      }
-                    />
-                    <small className="muted">Total document {sheetTotalPoints} pts</small>
-                  </label>
-                </div>
-              )}
-
               <div className="activity-route-fields">
               <div className="activity-settings-pair">
               <SelectBox label="Domaine" disabled={allowedDomains.length <= 1} value={activePage.domain} onChange={(value) => changeDomain(value as Domain)}>
@@ -438,7 +420,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               </div>
               <div className="activity-settings-pair">
-              {logisticsDomain && subthemeField}
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
@@ -667,6 +648,42 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="nuages">Figures dans les nuages</option>
                 </SelectBox>
               )}
+              {activeBlock.exerciseType === ALL_PROPERTIES_THEORY && (
+                <SelectBox label="Présentation" value={activeBlock.shapeTheoryDetailed ? 'detail' : 'ensemble'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), shapeTheoryDetailed: value === 'detail' })}>
+                  <option value="ensemble">Synthèse des {shapeStudies.length} formes</option>
+                  <option value="detail">Cours détaillé des {shapeStudies.length} formes</option>
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === MIXED_PROPERTIES && (
+                <fieldset className="mixed-shape-settings">
+                  <legend>Forme par question</legend>
+                  <SelectBox label="Propriétés par forme" value={activeBlock.difficulty ?? 'moyen'}
+                    onChange={value => updatePage({ ...clearLibreContentFreeze(), difficulty: value as Difficulty })}>
+                    <option value="facile">3 propriétés</option>
+                    <option value="moyen">4 propriétés</option>
+                    <option value="avance">Toutes</option>
+                  </SelectBox>
+                  {Array.from({ length: activeBlock.count }, (_, i) => (
+                    <SelectBox key={i} label={`Question ${i + 1}`} value={activeBlock.propertyShapes?.[i] || 'auto'}
+                      onChange={value => {
+                        const propertyShapes = Array.from({ length: activeBlock.count }, (_, n) => activeBlock.propertyShapes?.[n] ?? '')
+                        propertyShapes[i] = value === 'auto' ? '' : value
+                        const refresh = (items: MathItem[]) => redrawMixedProperties(items, propertyShapes, activeBlock.difficulty,
+                          createRng(randomSeed()), (item, index) => index === i ||
+                            (!item.libreLocked && !propertyShapes[index] && item.propertyShape === value))
+                        const right = activeBlock.a5RightLibre
+                        updatePage({ propertyShapes,
+                          libreItems: activeBlock.libreItems && refresh(activeBlock.libreItems),
+                          a5RightLibre: right && { ...right, items: refresh(right.items) },
+                        })
+                      }}>
+                      <option value="auto">Au hasard</option>
+                      {shapeStudies.map(study => <option key={study.id} value={study.id}>{study.name}</option>)}
+                    </SelectBox>
+                  ))}
+                </fieldset>
+              )}
               {activeBlock.exerciseType === SHAPE_REASONS && (
                 <SelectBox label="Variante" value={activeBlock.targetShape ?? 'square'}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), targetShape: value as TargetShape })}>
@@ -709,12 +726,27 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Array.from({ length: FRENCH_COUNTING_CASES }, (_, i) => <option key={i} value={i}>Grille {i + 1}</option>)}
                 </SelectBox>
               )}
-              {!logisticsDomain && !isPq && !hasVariant && <SelectBox label="Variante" disabled>
-                <option value="">Aucune variante</option>
-              </SelectBox>}
               </div>
               </div>
               {p.children}
+              {showDocumentPoints && (
+                <div className="mode-toggle-block activity-document-mode">
+                  <label>
+                    Points par question
+                    <NumberEntry
+                      className="pill-input"
+                      min={1}
+                      max={20}
+                      value={pointsPerQuestion}
+                      onChange={(event) =>
+                        setPointsPerQuestion(Math.max(1, Math.min(20, Number(event.target.value) || 1)))
+                      }
+                    />
+                    <small className="muted">Total document {sheetTotalPoints} pts</small>
+                  </label>
+                </div>
+              )}
+
               <div className="activity-route-fields">
               {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
               {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
@@ -752,7 +784,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ))}
                 </SelectBox>
               ) : null}
-              {!logisticsDomain && subthemeField}
+              {subthemeField}
               {(isSoutienFr || isAlphabetisation) &&
               soutienSelection &&
               soutienSelection.letter.sounds.length > 1 ? (
@@ -834,11 +866,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={value => updatePage({ tcfReglementCount: Number(value) })}>
                   {Array.from({ length: MAX_REGLEMENT_COUNT }, (_, index) => <option key={index + 1}>{index + 1}</option>)}
                 </SelectBox>
-                <SelectBox label="Position des images" value={activeBlock.tcfReglementReversed ? 'droite' : 'gauche'}
+                <LayoutFields><SelectBox label="Position des images" value={activeBlock.tcfReglementReversed ? 'droite' : 'gauche'}
                   onChange={value => updatePage({ tcfReglementReversed: value === 'droite' })}>
                   <option value="gauche">Images à gauche</option>
                   <option value="droite">Images à droite</option>
-                </SelectBox>
+                </SelectBox></LayoutFields>
               </> : null}
               {(activeBlock.exerciseType === ILLUSTRATED_DIVISION || activeBlock.exerciseType === pictureMathTypes.chocolateDivision) && <SelectBox label="Reste"
                 value={activeBlock.divisionWithRemainder ? 'possible' : 'sans'}
@@ -855,7 +887,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire' || activePage.domain === 'société') && (
                 <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
               )}
-              {writing?.kind === 'ecriture' && (
+              <LayoutFields>{writing?.kind === 'ecriture' && (
                 <label className="libre-field is-line">
                   <span>Nombre de lignes</span>
                   <NumberEntry className="libre-line-input" min={1} max={24} step={1}
@@ -865,7 +897,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                       if (Number.isInteger(value) && value >= 1 && value <= 24) updatePage({ santePeLines: value })
                     }} />
                 </label>
-              )}
+              )}</LayoutFields>
               {listeningTopic && (
                 <SelectBox label="Pistes à inclure (facultatif)" multipleValues={activeBlock.santeListeningPhrases ?? []}
                   onChange={(id) => {
@@ -976,12 +1008,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 !mathTheoryUnitForType(activeBlock.exerciseType) &&
                 !(activePage.domain === 'algèbre' && subtractionTheoryForType(activeBlock.exerciseType))) ||
                 (isSanteTheoryType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_DISEASES_THEORY)) && (
-                <SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ??
+                <LayoutFields><SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ??
                   (activePage.domain === 'algèbre' || activePage.domain === 'géométrie' ? 'plain' : 'circle')}
                   onChange={(value) => updatePage({ mathTheoryStepNumbering: value === 'plain' ? 'plain' : 'circle' })}>
                   <option value="circle">Numéros dans des cercles</option>
                   <option value="plain">Numéros simples en gras</option>
-                </SelectBox>
+                </SelectBox></LayoutFields>
               )}
               {isGrammaireDomain && <FleCourseButton />}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
@@ -1027,12 +1059,14 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="true-false">Vrai ou faux</option>
                 </SelectBox>
               ) : null}
+              <LayoutFields>
               {(libreMode && ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && !ceShowsImage) || placementTask?.competence === 'CE' ? <TcfCeTextFontControl value={activeBlock.tcfCeTextFont} onChange={tcfCeTextFont => updatePage({ tcfCeTextFont })} /> : null}
               {ceCanUseImage || falcLevel ? (
                 <TcfCeFormatControl value={ceFormat} canUseImage={ceCanUseImage} falcLevel={falcLevel}
                   hasMatchingTable={isCfrMatching}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat })} />
               ) : null}
+              </LayoutFields>
               {showTcfBank && tcfAudioSlotCount != null && tcfAudioSlotCount > 1 ? (
                 <TcfCoAudioSlotsPicker
                   niveau={tcfNiveau}
@@ -1147,12 +1181,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), lineTermCount: Number(value) as LineTermCount })}>
                   {[2, 3, 4, 5].map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
-                <div className="libre-number-generation-header">
+                <label className="activity-option-check">
+                  <input type="checkbox" checked={activeBlock.lineRoundPair !== false}
+                    onChange={event => updatePage({ ...clearLibreContentFreeze(), lineRoundPair: event.currentTarget.checked })} />
                   <span>Deux termes donnent un nombre rond</span>
-                  <button type="button" role="switch" className="libre-number-generation-switch"
-                    aria-label="Deux termes donnent un nombre rond" aria-checked={activeBlock.lineRoundPair !== false}
-                    onClick={() => updatePage({ ...clearLibreContentFreeze(), lineRoundPair: activeBlock.lineRoundPair === false })} />
-                </div>
+                </label>
               </>}
               {activeBlock.exerciseType === REPEATED_ADDITION && (
                 <SelectBox label="Maximum de cartes" value={String(repeatedAdditionCardLimit(activeBlock.repeatedAdditionCardCount))}
@@ -1162,11 +1195,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {activeBlock.exerciseType === FRISE_TYPE && activeBlock.friseMode !== 'quadrillage' && (
-                <SelectBox label="Couleurs du lot" value={activeBlock.frisePalette ?? 'auto'}
+                <LayoutFields><SelectBox label="Couleurs du lot" value={activeBlock.frisePalette ?? 'auto'}
                   onChange={value => updatePage({ frisePalette: Object.hasOwn(FRISE_PALETTES, value) ? value as FrisePalette : undefined })}>
                   <option value="auto">Automatiques</option>
                   {Object.entries(FRISE_PALETTES).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
-                </SelectBox>
+                </SelectBox></LayoutFields>
               )}
               {problemPresentation ? <>
                 <div className="problem-presentation-options">

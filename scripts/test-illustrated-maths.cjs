@@ -6,6 +6,7 @@ const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { algebraTopics, geometryTopics, defaultPage, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { mathTheoryTopic } = load(root + '/src/math/theory-lessons.ts')
+const { ALL_PROPERTIES_THEORY } = load(root + '/src/math/shape-properties.ts')
 const { illustratedLessons } = load(root + '/src/math/illustrated-theory.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { IllustratedTheory } = load(root + '/src/components/item-view/illustrated/index.tsx')
@@ -20,6 +21,7 @@ for (const worksheetPaper of ['a4', 'a5']) {
         domain,
         topic: topic.id,
         exerciseType: type.id,
+        shapeTheoryDetailed: type.id === ALL_PROPERTIES_THEORY,
         count: 1,
         worksheetPaper,
       }))

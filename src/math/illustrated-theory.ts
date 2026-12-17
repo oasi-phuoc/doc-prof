@@ -1,3 +1,4 @@
+import { ALL_PROPERTIES_THEORY } from './shape-properties'
 import lessons from './illustrated-lessons.json'
 
 export type IllustratedLesson = {
@@ -13,7 +14,12 @@ export type IllustratedLesson = {
 
 export const illustratedLessons: Readonly<Record<string, IllustratedLesson>> = lessons
 
-export function illustratedPart(type: string, index: number) {
+export const shapeIllustrationKey = (id: string) => `math-theorie-proprietes-formes-${id}:0`
+
+export function illustratedPart(type: string, index: number, illustration?: string) {
+  if (type === ALL_PROPERTIES_THEORY && illustration?.startsWith('propriete-')) {
+    return { illustratedKey: shapeIllustrationKey(illustration.slice('propriete-'.length)) }
+  }
   const illustratedKey = `${type}:${index}`
   return illustratedLessons[illustratedKey] ? { illustratedKey } : {}
 }

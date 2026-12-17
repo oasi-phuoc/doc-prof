@@ -1,3 +1,4 @@
+import { LayoutFields } from './ActivitySections'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { VocabAddWordRow } from '@/components/generator/VocabAddWordRow'
@@ -36,7 +37,7 @@ export function SoutienVocabFields({
     <>
               {isVocabPool ? (
                 <>
-                  {isVocabLearn ? (
+                  <LayoutFields>{isVocabLearn ? (
                     <>
                   <div className="mode-toggle-block">
                     <b>Lignes</b>
@@ -85,7 +86,7 @@ export function SoutienVocabFields({
                         }
                       />
                     </label>
-                  ) : null}
+                  ) : null}</LayoutFields>
                   {vocabSubgroups.length > 1 ? (
                     <SelectBox
                       label="Liste"

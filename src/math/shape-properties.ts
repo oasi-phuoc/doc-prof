@@ -3,6 +3,8 @@ import type { MathTheoryGuideDetails, MathTheoryLesson } from './theory-lessons'
 import type { Difficulty, Figure, FigureDims, MathItem } from './types'
 
 export const SHAPE_PROPERTIES_TOPIC = 'proprietes-formes'
+export const MIXED_PROPERTIES = 'proprietes-formes-mixtes'
+export const ALL_PROPERTIES_THEORY = 'math-theorie-proprietes-formes-ensemble'
 export const SHAPE_PROPERTIES_REVIEW = 'proprietes-formes-deviner'
 
 type Fact = readonly [label: string, answer: string]
@@ -160,23 +162,55 @@ export function shapePropertyType(study: ShapeStudy) {
 
 const byType = new Map(shapeStudies.map((study) => [shapePropertyType(study), study]))
 
-export function tryGenerateShapeProperties(type: string, rng: Rng, count: number, difficulty: Difficulty): MathItem[] | undefined {
+export const shapeStudyById = new Map(shapeStudies.map(study => [study.id, study]))
+
+export function shapePropertyItem(study: ShapeStudy, limit: number, rng?: Rng, mixed = true): MathItem {
+  const facts = (rng ? shuffle(rng, study.facts) : study.facts).slice(0, limit)
+  return {
+    layout: 'geo', figure: study.figure, dims: study.dims,
+    ...(mixed && { propertyShape: study.id, propertyLimit: limit }),
+    propertyLines: facts.map(([label, answer]) => ({ label, answer })),
+    answer: facts.map(([label, answer]) => `${label} : ${answer}`).join(' · '),
+  }
+}
+
+// When a question is locked or outside the requested selection, its shape
+// also has to be reserved before drawing the other questions.
+export function redrawMixedProperties(items: MathItem[], selections: readonly string[] | undefined, difficulty: Difficulty,
+  rng: Rng, eligible: (item: MathItem, index: number) => boolean) {
+  const choices = items.map((item, index) => (eligible(item, index) ? selections?.[index] : item.propertyShape) ?? '')
+  const fresh = tryGenerateShapeProperties(MIXED_PROPERTIES, rng, items.length, difficulty, choices)!
+  return items.map((item, index) => {
+    if (!eligible(item, index) || !fresh[index]) return item
+    const replacement = fresh[index]
+    if (replacement.answer === item.answer && replacement.propertyShape === item.propertyShape) {
+      const lines = replacement.propertyLines!
+      replacement.propertyLines = [...lines.slice(1), lines[0]!]
+      replacement.answer = replacement.propertyLines.map(({label, answer}) => `${label} : ${answer}`).join(' · ')
+    }
+    return { ...item, ...replacement }
+  })
+}
+
+export function tryGenerateShapeProperties(type: string, rng: Rng, count: number, difficulty: Difficulty,
+  selections: readonly string[] = []): MathItem[] | undefined {
   if (type === SHAPE_PROPERTIES_REVIEW) {
     return shuffle(rng, shapeStudies).slice(0, count).map((study) => ({
       layout: 'text', prompt: study.clue, answer: study.name,
     }))
   }
+  const limit = difficulty === 'facile' ? 3 : difficulty === 'moyen' ? 4 : Math.max(...shapeStudies.map(study => study.facts.length))
+  if (type === MIXED_PROPERTIES) {
+    // Reserve even the shapes pinned later on the sheet before drawing the other questions.
+    const reserved = new Set(selections.slice(0, count))
+    const available = shuffle(rng, shapeStudies.filter(study => !reserved.has(study.id)))
+    return Array.from({ length: Math.min(count, shapeStudies.length) }, (_, index) => {
+      const study = shapeStudyById.get(selections[index]) ?? available.pop()!
+      return shapePropertyItem(study, limit, rng)
+    })
+  }
   const study = byType.get(type)
-  if (!study) return undefined
-  const numberOfFacts = difficulty === 'facile' ? 3 : difficulty === 'moyen' ? 4 : study.facts.length
-  const facts = shuffle(rng, study.facts).slice(0, numberOfFacts)
-  return [{
-    layout: 'geo',
-    figure: study.figure,
-    dims: study.dims,
-    propertyLines: facts.map(([label, answer]) => ({ label, answer })),
-    answer: facts.map(([label, answer]) => `${label} : ${answer}`).join(' · '),
-  }]
+  return study ? [shapePropertyItem(study, limit, rng, false)] : undefined
 }
 
 export function shapePropertyLesson(study: ShapeStudy, numeral: string): MathTheoryLesson & { guide: MathTheoryGuideDetails } {

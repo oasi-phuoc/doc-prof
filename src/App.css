@@ -5953,9 +5953,6 @@ textarea.pill-input,
   .generator-workspace[data-activity-options] #activity-editor{
     border-radius:0
   }
-  .generator-workspace[data-activity-options] .workspace-panel-head{
-    block-size:max(108px,calc(3.4em + 16px))
-  }
 }
 .generator-workspace .workspace-panel-head{
   flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -8440,7 +8437,6 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .sheet-body .exercise-grid[data-column-padding] > .exercise-item {
   padding-inline: calc(var(--ex-pad-x, 0px) + var(--worksheet-column-padding, 0px));
 }
-.activity-layout-shortcut { margin-block: 12px; }
 .activity-special-options h4 { margin-block: 0 10px; }
 .worksheet-page-layout { margin-block: 12px; }
 .worksheet-value-help { grid-column: 1 / -1; }
@@ -8450,6 +8446,42 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .worksheet-page-layout .pill-input { width: 100%; min-height: 44px; }
 .worksheet-inline-actions { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .worksheet-inline-actions .exercise-refresh-btn { font-size: 14px; }
-.activity-layout-shortcut:focus-visible,
 .worksheet-settings-apply button:focus-visible,
 .worksheet-page-layout summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+.activity-settings-pair:has(.mixed-shape-settings) > .select-shell { grid-column: 1 / -1 }
+.libre-inline-triple[data-property-shape] > .libre-field:has(select) { flex-basis: 100% }
+.mixed-shape-settings {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 146px), 1fr));
+  min-width: 0;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mixed-shape-settings legend { padding: 0 0 8px; font-weight: 700; font-size: .9em }
+.geo-block[data-property-shape] {
+  display: grid;
+  grid-template-columns: minmax(0, 27%) minmax(0, 1fr);
+  gap: .8em;
+  align-items: center;
+  padding: .5em;
+  min-height: 10em;
+  border: 1px solid #d2dce5;
+  border-radius: .45em;
+  font-size: calc(13pt * var(--app-font-scale, 1));
+}
+.a5-half .geo-block[data-property-shape] { font-size: calc(10pt * var(--app-font-scale, 1)) }
+.property-observation { min-width: 0; text-align: center; line-height: 1.15 }
+.property-observation strong { display: block; color: var(--purple); margin-bottom: .4em }
+.property-observation svg { display: block; width: 100%; height: auto; margin: auto }
+.property-observation svg text { display: none }
+.worksheet-sheet[data-worksheet-continuation] .geo-block[data-property-shape] { min-height: 14em; grid-template-columns: 32% minmax(0, 1fr) }
+.a5-half[data-worksheet-continuation] .geo-block[data-property-shape] { min-height: 12em }
+[data-worksheet-continuation] .geo-block[data-property-shape] .property-lines { gap: .85em }
+.geo-block[data-property-shape] .property-lines { display: grid; gap: .52em }
+.geo-block[data-property-shape] .property-line { grid-template-columns: minmax(0, 54%) minmax(0, 1fr); line-height: 1.19 }
+.geo-block[data-property-shape] .property-answer { white-space: normal; overflow-wrap: anywhere }
+.geo-block[data-property-shape] .property-blank { width: 100%; min-width: 0 }

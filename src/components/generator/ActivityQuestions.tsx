@@ -85,7 +85,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
   const group = `${useId()}/`
   const rows = items.map((item, index) => {
     const { id, number, ...settings } = question(item, index)
-    return { item, index, number: number ?? index + 1, key: `${group}${id ?? index}`, ...settings }
+    return { item, index, id, number: number ?? index + 1, key: `${group}${id ?? index}`, ...settings }
   })
   const keepQuestions = numbered ? context?.keepQuestions : undefined
   useEffect(() => {
@@ -104,15 +104,17 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
 
   const selected = rows.filter(({ key }) => context.selected.has(key))
   const audioBlock = context.block && hasMathAudioPrompts(context.block.exerciseType) ? context.block : undefined
+  const showActions = rows.some(row => row.actions && Object.values(row.actions).some(Boolean))
   return (
     <>
       <div className="activity-question-buttons" role="group" aria-label={groupLabel}>
-        {rows.map(({ key, number, locked, toggleLock, actions, item, index }) => (
+        {rows.map(({ key, id, number, locked, toggleLock, actions, item, index }) => (
           <div key={key} className="activity-question-control">
             <div className="activity-question-button" data-selected={context.selected.has(key)}>
               <button type="button" className="activity-question-number" aria-label={`${itemLabel} ${number}`}
-                aria-expanded={context.selected.has(key)} aria-controls="activity-options-panel"
-                onClick={() => objects || vocabulary ? context.open(key) : context.toggle(key)}>{number}</button>
+                data-question-key={objects ? undefined : key} data-question-index={index} data-question-id={id}
+                title={`Modifier · ${itemLabel} ${number}`} aria-expanded={context.selected.has(key)} aria-controls="activity-options-panel"
+                onClick={() => objects || vocabulary ? context.open(key) : context.toggle(key)}>{rows.length === 1 && !objects && !vocabulary ? 'Modifier la question' : number}</button>
               {toggleLock && (
                 <button type="button" className="activity-question-lock" aria-label={`Verrou de la question ${number}`}
                   aria-pressed={Boolean(locked)} title={locked ? `Déverrouiller la question ${number}` : `Verrouiller la question ${number}`}
@@ -126,8 +128,9 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
               <MathExerciseAudio block={audioBlock} questionIndex={index} />
             </details> : <ActivityRecordings sources={audio?.(item, index) ??
               (item && typeof item === 'object' && 'layout' in item && 'answer' in item ? itemRecordings(item as MathItem) : [])} />}
-            {actions && <div className="activity-question-actions">
+            {showActions && actions && <div className="activity-question-actions">
               {ACTIONS.map(({ key: action, label, path }) => {
+                if (rows.length === 1 && !actions[action]) return null
                 const name = `${label} la question ${number}`
                 return <button key={action} type="button" aria-label={name} title={name} disabled={!actions[action]} onClick={actions[action]}>
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.75"

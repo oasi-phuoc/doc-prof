@@ -34,22 +34,3 @@ export function rememberSpacingPreferences(key: string | undefined, patch: Spaci
     // Les réglages appliqués restent dans la fiche si les préférences locales sont indisponibles.
   }
 }
-
-export function spacingSectionOpen(key: string | undefined): boolean {
-  if (!key) return false
-  try {
-    return localStorage.getItem(`${key}:section`) === 'open'
-  } catch {
-    return false
-  }
-}
-
-export function rememberSpacingSection(key: string | undefined, open: boolean) {
-  if (!key) return
-  try {
-    if (open) localStorage.setItem(`${key}:section`, 'open')
-    else localStorage.removeItem(`${key}:section`)
-  } catch {
-    // L'ouverture de la section reste possible sans le stockage local.
-  }
-}

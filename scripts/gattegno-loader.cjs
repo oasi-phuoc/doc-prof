@@ -6,12 +6,15 @@ const root = path.resolve(__dirname, '..')
 const cache = new Map()
 function load(file) {
   file = path.resolve(file)
-  if (!path.extname(file)) file = fs.existsSync(file + '.ts') ? file + '.ts' : fs.existsSync(file + '.tsx') ? file + '.tsx' : path.join(file,'index.ts')
+  if (!path.extname(file)) {
+    const candidates = [file + '.ts', file + '.tsx', path.join(file, 'index.ts'), path.join(file, 'index.tsx')]
+    file = candidates.find(candidate => fs.existsSync(candidate)) ?? candidates[0]
+  }
   if (cache.has(file)) return cache.get(file).exports
   const module = { exports: {} }; cache.set(file, module)
   if (file.endsWith('.json')) { const raw=JSON.parse(fs.readFileSync(file,'utf8')); module.exports=/\/src\/(?:tcf\/content\/[^/]+\/(?:ce|co)\.json|grammaire\/exercises\/co-bank\.json)$/.test(file)?load(path.join(root,'src/tcf/editorial-json.mjs')).normalizeEditorialBank(raw):raw; return module.exports }
   if (file.endsWith('.css')) return module.exports
-  if (/\.(?:webp|svg|png|jpg)$/.test(file)) { module.exports=file; return file }
+  if (/\.(?:webp|svg|png|jpg)(?:\?inline)?$/.test(file)) { module.exports=file; return file }
   const globImport = /import\.meta\.glob(?:<[^>]+>)?\(\s*('[^']+'|\[[^\]]+\])\s*,\s*\{[^}]*\}\)/g
   const source = fs.readFileSync(file, 'utf8').replace(globImport, (_match, input) => {
     const globs = [...input.matchAll(/'([^']+)'/g)].map(([, pattern]) => `require(${JSON.stringify('__eager_glob__:' + pattern)})`)

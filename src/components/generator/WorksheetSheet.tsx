@@ -17,6 +17,7 @@ import { MEASURE_SEGMENTS } from '@/math/measured-segments'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
+import { activityLayoutStyle } from '@/math/activity-spacing'
 import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -188,6 +189,7 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       inlineBlankPx: page.inlineBlankPx,
       questionGapPx: page.questionGapPx,
       questionPaddingPx: page.questionPaddingPx,
+      activityLayout: page.activityLayout,
       perimeterOutlineColor: page.perimeterOutlineColor,
       columnGapPx: page.columnGapPx,
       answerLineHeightPx: page.answerLineHeightPx,
@@ -559,6 +561,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
     'data-question-padding': block.questionPaddingPx || undefined,
   }
   const activityStyle = {
+    ...activityLayoutStyle(block.activityLayout),
     '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
     '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
     '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
@@ -583,7 +586,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const layoutActions = onOpenExerciseLayout && (
     <span className="worksheet-inline-actions no-print">
       <button type="button" className="exercise-refresh-btn" title={`Mise en page · ${exerciseName}`}
-        aria-label={`Mise en page · ${exerciseName}${sideName}`} aria-controls="activity-options-panel"
+        aria-label={`Mise en page · ${exerciseName}${sideName}`} aria-controls="activity-layout"
         onClick={event => onOpenExerciseLayout(blockIndex, asHalf, event.currentTarget)}>
         <span aria-hidden="true">⚙</span>
       </button>
@@ -932,7 +935,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
         }`}
         style={
           {
-            '--exercise-row-gap': priorityGrid ? '50px' : isIntegerTrackPractice(block.exerciseType)
+            '--exercise-row-gap': priorityGrid ? `${block.questionGapPx ?? 50}px` : isIntegerTrackPractice(block.exerciseType)
               ? `calc(var(--question-gap, var(--ex-grid-row-gap)) + ${TRACK_QUESTION_EXTRA_GAP}px)`
               : block.questionGapPx != null ? `${block.questionGapPx}px` : powerSamples ? '22px' : undefined,
             columnGap: priorityGrid ? block.columnGapPx ?? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
@@ -1040,6 +1043,9 @@ const WorksheetExercise = memo(function WorksheetExercise({
               mathAnswerColor={mathInstruction ? themeColor : undefined}
               assessmentPoints={isLogistiqueDomain(domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0
                 ? formatPointsLabel(item.points ?? perQ) : undefined}
+              editIndex={pyramid ? pyramid.example ? undefined : sourceIndex - 1
+                : item.tcf ? item.tcf.kind === 'qcm' || item.tcf.kind === 'lignes' ? item.tcf.numero - 1 : undefined
+                : item.layout === 'theory' || item.grammarCoTrueFalse ? undefined : sourceIndex}
               settingsLabel={domain === 'vie-scolaire' && item.grammarWordVocab ? `Mot ${sourceIndex + 1}`
                 : item.layout === 'theory' ? `Section ${sourceIndex + 1}`
                 : item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes' ? `Question ${item.tcf.numeroLabel ?? item.tcf.numero}`
@@ -1049,7 +1055,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
               showSolidDrawingExample={!evalMode && sourceIndex === 0}
               solidViewDoublePerspective={block.solidViewDoublePerspective}
               centerColumnCalculation={domain === 'algèbre'}
-              itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
+              itemLabel={item.propertyShape ? String(sourceIndex + 1)
+                : /^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType) ? String.fromCharCode(65 + index + itemOffset) : undefined}
               seriesNumber={/^tcm-(?:csc|cfr)-ex16$/.test(block.exerciseType) ? index + itemOffset + 1 : undefined}
               numberedSeries={block.exerciseType === 'tcm-csc-ex16'}
               hideNumber={block.exerciseType === RIGHT_ANGLE_WORKSHOP || block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||

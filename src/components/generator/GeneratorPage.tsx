@@ -1,6 +1,12 @@
+import { mergeActivityLayout } from '@/math/activity-spacing'
 import { WorksheetMarginsFields } from './WorksheetMarginsFields'
 import type { WorksheetSettingsScope } from './FreeNumberControls'
+import { logistiquePqStandaloneDocuments } from '@/logistique-pq/catalog'
 import { GeneratorMobileToolbar, useGeneratorMobile } from './GeneratorMobileToolbar'
+import { moveActivity } from './activity-order'
+import { tpfPlacementTask } from '@/tcf/tpf-placement'
+import { previewTarget, type PreviewEdit } from './preview-edit'
+import type { ActivitySection } from './ActivitySections'
 import { GeneratorWorkspace } from './GeneratorWorkspace'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
@@ -107,7 +113,6 @@ import {
   pageAsConfig,
   pageBlocks,
   replacePageBlock,
-  swapPageExercises,
   setPageBlock,
 } from '@/math/page-model'
 import { createRng, randomSeed } from '@/math/rng'
@@ -197,6 +202,8 @@ export function GeneratorPage({
   const [worksheetSettingsTarget, setWorksheetSettingsTarget] = useState<HTMLDivElement | null>(null)
   const [documentActionsTarget, setDocumentActionsTarget] = useState<HTMLDivElement | null>(null)
   const [pdfFeedbackTarget, setPdfFeedbackTarget] = useState<HTMLDivElement | null>(null)
+  const [activitySection, setActivitySection] = useState<ActivitySection>('exercise')
+  const [previewEdit, setPreviewEdit] = useState<PreviewEdit>()
   const [activityOptionsMenu, setActivityOptionsMenu] = useState<ActivityOptionsMenu | null>(null)
   const layoutTriggerRef = useRef<HTMLElement | null>(null)
   const [exerciseNotice, setExerciseNotice] = useState('')
@@ -447,11 +454,11 @@ export function GeneratorPage({
         if ((live.domain === 'algèbre' || live.domain === 'géométrie') && previous.difficulty !== block.difficulty) {
           return applied
         }
-        const { columns, inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx, columnPaddingPx, plainInstructionColors, perimeterOutlineColor,
+        const { columns, inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx, columnPaddingPx, activityLayout, plainInstructionColors, perimeterOutlineColor,
           answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds } = block
         const displayed = { ...previous,
-          columns, inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx, columnPaddingPx, plainInstructionColors, perimeterOutlineColor,
+          columns, inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx, columnPaddingPx, activityLayout, plainInstructionColors, perimeterOutlineColor,
           answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds }
         if (sameActivityInput(pageAsConfig(live, block), pageAsConfig(live, displayed))) return applied
@@ -538,7 +545,7 @@ export function GeneratorPage({
   const [countLimit, setCountLimit] = useState('')
   const countLimitKey = JSON.stringify([
     pageIndex, safeBlockIndex, activeBlock.exerciseType, activeBlock.count,
-    activeBlock.questionGapPx, activeBlock.questionPaddingPx, activeBlock.columnGapPx, activeBlock.columnPaddingPx,
+    activeBlock.activityLayout, activeBlock.questionGapPx, activeBlock.questionPaddingPx, activeBlock.columnGapPx, activeBlock.columnPaddingPx,
     activeBlock.answerLineWidthPx, activeBlock.answerLineAutoWidth, activePage.exerciseGapPx, activePage.worksheetMargins,
     activeBlock.columns, sheetFormat, fontSize, hideChrome,
   ])
@@ -781,6 +788,8 @@ export function GeneratorPage({
       : hasInvalidInput ? ' avec les dernières valeurs valides' : ''
     if (window.confirm(`${details}${correction}Voulez-vous ${action} ${output}${value} ?`)) return true
     setLibreView('editor')
+    const section = field?.closest('[role="tabpanel"]')?.id
+    if (section) setActivitySection(section === 'activity-content' ? 'content' : section === 'activity-layout' ? 'layout' : 'exercise')
     for (let disclosure = field?.closest('details:not([open])'); disclosure;
       disclosure = disclosure.parentElement?.closest('details:not([open])') ?? null) {
       disclosure.querySelector<HTMLElement>(':scope > summary')?.click()
@@ -804,6 +813,8 @@ export function GeneratorPage({
       if (firstSheet >= 0) {
         setSheetIndex(firstSheet)
         setBlockIndex(incompletePrint.exerciseIndex)
+        setActivityOptionsMenu(null)
+        setActivitySection('content')
       }
       setLibreView('editor')
       requestAnimationFrame(() => document.getElementById('activity-editor')?.focus())
@@ -885,7 +896,7 @@ export function GeneratorPage({
 
   function canSwapExercise(configIndex: number, blockIndex: number, delta: -1 | 1) {
     const page = pages[configIndex]
-    if (!page || assessment) return false
+    if (!page || fixedOrder) return false
     const blocks = pageBlocks(page)
     return Boolean(blocks[blockIndex] && blocks[blockIndex + delta])
   }
@@ -893,8 +904,7 @@ export function GeneratorPage({
   function swapExercise(configIndex: number, blockIndex: number, delta: -1 | 1) {
     if (!canSwapExercise(configIndex, blockIndex, delta)) return
     const target = blockIndex + delta
-    const swap = (current: PageConfig[]) => current.map((page, index) =>
-      index === configIndex ? swapPageExercises(page, blockIndex, target) : page)
+    const swap = (current: PageConfig[]) => moveActivity(current, seed, configIndex, blockIndex, delta)
     setPages(swap)
     setLibreSnapshot(current => current && swap(current))
     if (configIndex !== pageIndex) selectConfigPage(configIndex)
@@ -907,7 +917,9 @@ export function GeneratorPage({
       if (scope !== 'document' && index !== pageIndex) return page
       return pageBlocks(page).reduce<PageConfig>((result, block, position) => {
         if (scope === 'exercise' && position !== safeBlockIndex || block.exerciseType !== activeBlock.exerciseType) return result
-        return setPageBlock(result, position, patch)
+        return setPageBlock(result, position, patch.activityLayout
+          ? { ...patch, activityLayout: mergeActivityLayout(block.activityLayout, patch.activityLayout) }
+          : patch)
       }, page)
     }))
   }
@@ -928,7 +940,13 @@ export function GeneratorPage({
     setBlockIndex(index)
     if (half) setEditableHalf(half)
     layoutTriggerRef.current = trigger
-    changeActivityOptions('layout')
+    setActivityOptionsMenu(null)
+    setActivitySection('layout')
+    setLibreView('editor')
+    requestAnimationFrame(() => {
+      document.querySelector('#activity-editor .side-tool-panel-body')?.scrollTo(0, 0)
+      document.getElementById('tab-layout')?.focus({ preventScroll: true })
+    })
   }
 
   const documentDomain = pages[0]?.domain ?? activePage.domain
@@ -983,8 +1001,6 @@ export function GeneratorPage({
     editCoordinates,
     applyActivityLayout,
     compactColumns: doubleA5,
-    moveActivity: !assessment && pageExerciseBlocks.length > 1
-      ? (delta: -1 | 1) => swapExercise(pageIndex, safeBlockIndex, delta) : undefined,
     recovery: draftOwner ? (
       <DraftRecovery
         drafts={libreDraft.available}
@@ -1051,6 +1067,21 @@ export function GeneratorPage({
 
   const assessmentGroups = mathAssessment?.custom ? mathAssessmentBlockGroups(activePage) : []
   const assessmentGroup = assessmentGroups.findIndex((group) => group.includes(safeBlockIndex))
+
+  const canDrawActivity = activeProfile !== 'theorie' && activeProfile !== 'informations-tcf' &&
+    !logistiquePqStandaloneDocuments.has(activeBlock.exerciseType)
+  const fixedOrder = ctx.isTpmLike || assessment || activePage.domain === 'tpf' && pages.some(page => tpfPlacementTask(page.exerciseType))
+  const canOrderPages = assessment ? assessment.custom && pageIndex > 0 && pages.length > 2 : !fixedOrder && pages.length > 1
+  const canOrderBlocks = assessment ? assessment.custom && pageIndex > 0 && assessmentGroups.length > 1
+    : !fixedOrder && pageExerciseBlocks.length > 1
+  function changeOrder(unit: 'page' | 'exercise', delta: -1 | 1) {
+    if (assessment) return unit === 'page' ? moveAssessmentPage(delta) : moveAssessmentBlock(delta)
+    if (unit === 'exercise') return swapExercise(pageIndex, safeBlockIndex, delta)
+    const reorder = (current: PageConfig[]) => moveActivity(current, seed, pageIndex, null, delta)
+    setPages(reorder)
+    setLibreSnapshot(current => current?.length === pages.length ? reorder(current) : current)
+    selectConfigPage(pageIndex + delta)
+  }
 
   const footerFields = {
     institutional,
@@ -1247,10 +1278,32 @@ export function GeneratorPage({
         <GeneratorWorkspace
           data-libre-view={libreView}
           optionsMenu={activityOptionsMenu}
+          onClick={event => {
+            const hit = previewTarget(event)
+            if (!hit) return
+            if (hit.chrome) return changeActivityOptions('chrome')
+            const config = Number.isInteger(hit.configIndex) ? hit.configIndex : pageIndex
+            if (!pages[config] || !pageBlocks(pages[config])[hit.blockIndex] ||
+                (placeCoordinates && config === pageIndex && hit.blockIndex === safeBlockIndex &&
+                (event.target as Element).closest('.layout-coord, .layout-symmetry-grid'))) return
+            if (config !== pageIndex) selectConfigPage(config)
+            layoutTriggerRef.current = null
+            if (doubleA5) setEditableHalf(hit.half)
+            setBlockIndex(hit.blockIndex)
+            setActivityOptionsMenu(null)
+            setActivitySection(hit.edit.kind === 'exercise' ? 'exercise' : 'content')
+            setLibreView('editor')
+            setPreviewEdit(hit.edit)
+          }}
           onInputCapture={libreHistory.onInputCapture}
           onBlurCapture={libreHistory.stopInputGroup}
           onPointerDownCapture={libreHistory.stopInputGroup}
-          onKeyDown={libreHistory.onKeyDown}
+          onKeyDown={event => {
+            if (event.key === 'Escape' && !event.defaultPrevented && layoutTriggerRef.current && !activityOptionsMenu) {
+              event.preventDefault()
+              changeActivityOptions(null)
+            } else libreHistory.onKeyDown(event)
+          }}
           onFocusCapture={(event) => {
             if (event.target.closest('#activity-editor')) editorFocusRef.current = event.target
           }}
@@ -1270,6 +1323,9 @@ export function GeneratorPage({
         >
           {optionsSeparator => <SettingsPanel
             settings={settingsPanelProps}
+            section={activitySection}
+            onSection={setActivitySection}
+            previewEdit={previewEdit}
             optionsSeparator={optionsSeparator}
             header={<LibrePanelHeader>{!isMobile && worksheetActions}</LibrePanelHeader>}
             pdfFeedbackRef={isMobile ? undefined : setPdfFeedbackTarget}
@@ -1288,32 +1344,40 @@ export function GeneratorPage({
               <FooterFields {...footerFields} />
             </>}
             activityActions={
-              (canInsertTheory || (activeProfile !== 'theorie' && activeProfile !== 'informations-tcf')) && (
+              (canInsertTheory || canDrawActivity) && (
               <div className="worksheet-draw-actions" role="group" aria-label="Actions de l’activité">
-                {canInsertTheory && (
-                  <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
-                    Ajouter la théorie avant l’exercice
-                  </button>
-                )}
-                {activeProfile !== 'theorie' && activeProfile !== 'informations-tcf' && (
+                {canDrawActivity && (
                   <button type="button" className="button small secondary"
                     disabled={!canRegenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined)}
                     onClick={() => regenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined, undefined, true)}>
                     Régénérer cet exercice
                   </button>
                 )}
+                {canInsertTheory && (
+                  <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
+                    Ajouter la théorie avant l’exercice
+                  </button>
+                )}
               </div>)
             }
+            movement={(canOrderBlocks || canOrderPages) && <section className="activity-layout-group">
+              <h4>Ordre dans la fiche</h4>
+              {canOrderBlocks && <div className="activity-move-controls" role="group" aria-label="Ordre des exercices">
+                <button type="button" className="button small secondary" disabled={(assessment ? assessmentGroup : safeBlockIndex) <= 0}
+                  onClick={() => changeOrder('exercise', -1)}>Monter l’exercice</button>
+                <button type="button" className="button small secondary"
+                  disabled={assessment ? assessmentGroup >= assessmentGroups.length - 1 : safeBlockIndex >= pageExerciseBlocks.length - 1}
+                  onClick={() => changeOrder('exercise', 1)}>Descendre l’exercice</button>
+              </div>}
+              {canOrderPages && <div className="activity-move-controls" role="group" aria-label="Ordre des pages">
+                <button type="button" className="button small secondary" disabled={pageIndex <= (assessment ? 1 : 0)}
+                  onClick={() => changeOrder('page', -1)}>Monter la page</button>
+                <button type="button" className="button small secondary" disabled={pageIndex >= pages.length - 1}
+                  onClick={() => changeOrder('page', 1)}>Descendre la page</button>
+              </div>}
+            </section>}
             presentation={
               <>
-                {assessment?.custom && pageIndex > 0 && <div className="page-structure-actions" role="group" aria-label="Ordre de l’évaluation">
-                  <button type="button" className="button small secondary" disabled={pageIndex <= 1} onClick={() => moveAssessmentPage(-1)}>Monter la page</button>
-                  <button type="button" className="button small secondary" disabled={pageIndex >= pages.length - 1} onClick={() => moveAssessmentPage(1)}>Descendre la page</button>
-                  {assessmentGroups.length > 1 && <>
-                    <button type="button" className="button small secondary" disabled={assessmentGroup <= 0} onClick={() => moveAssessmentBlock(-1)}>Monter l’exercice</button>
-                    <button type="button" className="button small secondary" disabled={assessmentGroup >= assessmentGroups.length - 1} onClick={() => moveAssessmentBlock(1)}>Descendre l’exercice</button>
-                  </>}
-                </div>}
                 {ctx.isFormes && placeCoordinates && (
                   <div role="group" aria-label="Formes à placer">
                     <FormesPalette

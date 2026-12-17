@@ -7,6 +7,7 @@ import { isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
+import { MIXED_PROPERTIES, redrawMixedProperties } from '@/math/shape-properties'
 import { drawPowerSquares, POWER_SQUARES } from '@/math/power-practice'
 import { FRACTION_PRIORITIES, redrawFractionPriority } from '@/math/fraction-priorities'
 import { hasNumericWorksheetBank, worksheetItemNumbers } from '@/math/worksheet-renewal'
@@ -113,6 +114,14 @@ export function rerollFlatActivity(
     ? Boolean(item.libreId && targeted.has(item.libreId))
     : !item.logistiqueRetained)
   if (!items.some(eligible)) return page
+
+  if (block.exerciseType === MIXED_PROPERTIES) {
+    const next = redrawMixedProperties(items, block.propertyShapes, block.difficulty, createRng(pageSeed + newSeed), eligible)
+    const previousInstruction = instruction ?? previous().instruction
+    return setPageBlock(page, blockIndex, right
+      ? { a5RightLibre: { id: activityId, items: next, instruction: previousInstruction, count: next.length } }
+      : { libreId: activityId, libreItems: next, libreInstruction: previousInstruction })
+  }
 
   if (block.exerciseType === POWER_SQUARES && block.numeracyVariant !== 'racine') {
     const kept = items.filter(item => !eligible(item))
