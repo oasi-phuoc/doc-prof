@@ -7,10 +7,10 @@
     "n": 1,
     "titre": "La place de l’adjectif",
     "objectif": "Je décris le téléphone à renvoyer.",
-    "mot": "Un adjectif décrit un nom, comme « noir ».",
+    "mot": "Dans « un téléphone noir », « noir » décrit le téléphone.",
     "rappel": "Mon téléphone ne s’allume plus.",
     "scene": ["Quel téléphone voulez-vous renvoyer ?", "Mon [nouveau] téléphone [noir]."],
-    "regle": ["Je mets souvent [petit] et [nouveau] avant le nom.", "Je mets la couleur après le nom."],
+    "regle": ["Je mets souvent [petit] ou [nouveau] avant le nom.", "La couleur vient après le nom. Un téléphone [noir]."],
     "formes": [
       ["Avant le nom", "un [petit] écran"],
       ["Avant le nom", "un [nouveau] téléphone"],
@@ -19,15 +19,15 @@
       ["Avant et après", "un [petit] téléphone [noir]"]
     ],
     "usage": ["Mon [nouveau] téléphone est en panne.", "Je renvoie le téléphone [noir] au vendeur."],
-    "attention": "Un téléphone [neuf] n’a jamais servi.",
+    "attention": "[Nouveau] se place avant « téléphone », [neuf] après.",
     "bilan": "Je renvoie mon [nouveau] téléphone [noir].",
     "qcm": [
       ["J’ai acheté un … hier.", "téléphone noir", "noir téléphone", "téléphone noire"],
-      ["Je rends ma … au magasin.", "petite coque noire", "petit coque noire", "petite noire coque"],
+      ["Je rends ma … au magasin.", "petite coque noire", "petit coque noire", "petite coque noir"],
       ["Mon … ne s’allume plus.", "nouveau téléphone noir", "nouveau noir téléphone", "nouvelle téléphone noir"]
     ],
     "phrases": ["Quel appareil est en panne ?", "C’est mon nouveau téléphone noir.", "Je voudrais un bon de retour.", "Je l’ai acheté hier."],
-    "production": ["Décris un objet du magasin avec deux adjectifs.", "Je cherche un petit téléphone noir."],
+    "production": ["Décris un objet avec 2 adjectifs.", "Je cherche un petit téléphone noir."],
     "contextes": ["Le nouveau lave-linge est en panne.", "Je garde mon ancien ticket de caisse.", "J’ai reçu ma nouvelle carte bancaire."],
     "image": "/lib/images/vocabulaire/technologie/smartphone.webp",
     "alt": "Un téléphone portable."
@@ -40,28 +40,28 @@
     "n": 2,
     "titre": "Le passé récent",
     "objectif": "Je préviens une amie d’un changement.",
-    "mot": "Un bus de remplacement prend la place du métro.",
+    "mot": "Un bus de remplacement circule à la place du métro.",
     "rappel": "Mon amie attend à la station Victor Hugo.",
     "scene": ["Tu es dans le métro ?", "Non, la station [vient de fermer]."],
-    "regle": ["L’action a eu lieu il y a très peu de temps.", "Je mets [venir] au présent, [de] et l’infinitif."],
+    "regle": ["L’action se termine juste avant que je parle.", "Je mets [venir] au présent, [de] puis l’infinitif."],
     "formes": [
-      ["Je", "Je [viens de] sortir."],
-      ["Tu", "Tu [viens de] descendre."],
-      ["Il, elle, on", "On [vient de] changer de ligne."],
-      ["Nous", "Nous [venons de] monter."],
-      ["Vous", "Vous [venez de] partir."],
-      ["Ils, elles", "Elles [viennent de] rentrer."]
+      ["Je", "[viens de] sortir."],
+      ["Tu", "[viens de] descendre."],
+      ["Il, elle, on", "[vient de] changer de ligne."],
+      ["Nous", "[venons de] monter."],
+      ["Vous", "[venez de] partir."],
+      ["Ils, elles", "[viennent de] rentrer."]
     ],
     "usage": ["Le bus [vient d’arriver] à la sortie de droite.", "L’agent [vient de vérifier] mon ticket."],
-    "attention": "Devant une voyelle, [de] devient [d’].",
-    "bilan": "Le métro [vient de partir]. Il est déjà parti.",
+    "attention": "Devant « arriver », [de] devient [d’].",
+    "bilan": "Le métro [vient de partir]. Il est parti à l’instant.",
     "qcm": [
       ["La station … de fermer.", "vient", "viens", "viennent"],
       ["Nous venons de … du métro.", "sortir", "sortons", "sorti"],
       ["Les deux bus … à la station.", "viennent d’arriver", "vient d’arriver", "viennent de arriver"]
     ],
     "phrases": ["Le bus est arrivé à l’instant. Que dis-tu ?", "Le bus vient d’arriver.", "Le bus va bientôt arriver.", "Le bus vient de partir."],
-    "production": ["Annonce un changement qui vient de se produire.", "Le métro vient de fermer."],
+    "production": ["Annonce ce qui vient de se passer.", "La station vient de fermer."],
     "contextes": ["Le tram vient de partir.", "Je viens de garer ma voiture.", "Je viens de faire le plein."],
     "image": "/lib/images/vocabulaire/transports/métro.webp",
     "alt": "Le métro."
@@ -76,18 +76,18 @@
     "objectif": "Je confirme la visite d’un studio.",
     "mot": "Un studio a une seule pièce principale.",
     "rappel": "Je travaille le matin. Je suis libre à 16 h.",
-    "scene": ["Quand [allez-vous visiter] le studio ?", "Je [vais venir] demain à 16 h."],
-    "regle": ["Je parle d’un projet ou d’une action à venir.", "Je mets [aller] au présent puis l’infinitif."],
+    "scene": ["Vous [allez visiter] le studio quand ?", "Je [vais venir] demain à 16 h."],
+    "regle": ["Je parle d’un projet.", "Je mets [aller] au présent puis un verbe à l’infinitif."],
     "formes": [
-      ["Je", "Je [vais visiter] le studio."],
-      ["Tu", "Tu [vas venir] avec moi."],
-      ["Il, elle, on", "Elle [va ouvrir] la porte."],
-      ["Nous", "Nous [allons voir] le studio."],
-      ["Vous", "Vous [allez signer] le bail."],
-      ["Ils, elles", "Ils [vont déménager] demain."]
+      ["Je", "[vais visiter] le studio."],
+      ["Tu", "[vas venir] avec moi."],
+      ["Il, elle, on", "[va ouvrir] la porte."],
+      ["Nous", "[allons voir] le studio."],
+      ["Vous", "[allez signer] le bail."],
+      ["Ils, elles", "[vont déménager] demain."]
     ],
     "usage": ["Je [vais préparer] mon dossier ce soir.", "Demain, je [vais attendre] devant l’entrée."],
-    "attention": "Seul [aller] change. Je vais venir. Tu vas venir.",
+    "attention": "Seul [aller] change. Je [vais] venir. Tu [vas] venir.",
     "bilan": "Je [vais apporter] mon dossier demain à 16 h.",
     "qcm": [
       ["Demain, je … visiter un studio.", "vais", "va", "vas"],
@@ -95,7 +95,7 @@
       ["Les locataires … demain.", "vont emménager", "va emménager", "vont emménagent"]
     ],
     "phrases": ["Tu travailles le matin. Visite à 10 h ou 16 h ?", "Je vais venir à 16 h.", "Je vais venir à 10 h.", "Je suis libre toute la matinée."],
-    "production": ["Annonce ton prochain projet de déménagement.", "Je vais visiter un studio demain."],
+    "production": ["Annonce la visite du studio.", "Je vais visiter un studio demain."],
     "contextes": ["Je vais chercher la clé.", "On va louer un camion.", "Nous allons installer le canapé."],
     "image": "/lib/images/grammaire/communication/k2-02-un-homme-examine-une-annonce-de-logement.webp",
     "alt": "Un homme lit une annonce de logement."
@@ -111,24 +111,24 @@
     "mot": "Le bail est le contrat de location.",
     "rappel": "La commune demande une copie de mon bail.",
     "scene": ["Vous [avez envoyé] la copie du bail ?", "Oui, j’[ai posté] la lettre hier."],
-    "regle": ["Je raconte une action passée.", "Je mets [avoir] au présent et un participe passé."],
+    "regle": ["Je raconte une action passée.", "Je mets [avoir] au présent, puis le participe passé."],
     "formes": [
-      ["Je", "J’[ai envoyé] la copie."],
-      ["Tu", "Tu [as signé] le bail."],
-      ["Il, elle, on", "On [a reçu] le formulaire."],
-      ["Nous", "Nous [avons gardé] une copie."],
-      ["Vous", "Vous [avez rempli] le dossier."],
-      ["Ils, elles", "Ils [ont lu] la lettre."]
+      ["J’", "[ai envoyé] la copie."],
+      ["Tu", "[as signé] le bail."],
+      ["Il, elle, on", "[a reçu] le formulaire."],
+      ["Nous", "[avons gardé] une copie."],
+      ["Vous", "[avez rempli] le dossier."],
+      ["Ils, elles", "[ont lu] la lettre."]
     ],
     "usage": ["J’[ai indiqué] ma nouvelle adresse.", "Vous [avez reçu] mon courrier ?"],
-    "attention": "Dans « j’ai lu », [lu] est le participe passé.",
+    "attention": "Le participe passé change selon le verbe. Lire → [lu].",
     "bilan": "Hier, j’[ai envoyé] une copie de mon bail.",
     "qcm": [
       ["La commune … reçu le formulaire.", "a", "as", "ont"],
       ["J’ai … une copie du bail.", "gardé", "garder", "garde"],
       ["Hier, nous … la lettre.", "avons envoyé", "avez envoyé", "avons envoyer"]
     ],
-    "phrases": ["Tu veux savoir si ta lettre est arrivée.", "Avez-vous reçu ma lettre ?", "Avez-vous changé d’adresse ?", "Pouvez-vous m’envoyer le formulaire ?"],
+    "phrases": ["Tu veux savoir si ta lettre est arrivée. Que demandes-tu ?", "Avez-vous reçu ma lettre ?", "Avez-vous changé d’adresse ?", "Pouvez-vous m’envoyer le formulaire ?"],
     "production": ["Indique quel document tu as envoyé.", "J’ai envoyé la copie du bail."],
     "contextes": ["J’ai retiré de l’argent au distributeur.", "J’ai changé de carte SIM.", "La commune a mis un tampon."],
     "image": "/lib/images/grammaire/theorie/entrer-a-la-poste-avec-une-lettre.webp",
@@ -141,27 +141,27 @@
     "lesson": "Tu regardes les infos sur quelle chaîne ?",
     "n": 5,
     "titre": "Le passé composé avec être",
-    "objectif": "J’annonce le nouveau lieu de l’exposition.",
-    "mot": "Une exposition présente des photos ou des objets.",
+    "objectif": "J’annonce l’arrivée des photos.",
+    "mot": "Dans une exposition, on montre des photos ou des objets.",
     "rappel": "L’ancienne affiche indique la gare.",
     "scene": ["Les photos sont encore à la gare ?", "Non, elles [sont arrivées] à la bibliothèque."],
-    "regle": ["Pour [arriver], je mets [être] au présent.", "J’accorde le participe [arrivé] avec le sujet."],
+    "regle": ["Pour [arriver], j’utilise [être] au présent.", "La fin d’[arrivé] dépend de la personne qui arrive."],
     "formes": [
       ["Le guide", "Il [est arrivé]."],
-      ["L’exposition", "Elle [est arrivée]."],
+      ["La guide", "Elle [est arrivée]."],
       ["Les visiteurs", "Ils [sont arrivés]."],
       ["Les photos", "Elles [sont arrivées]."]
     ],
-    "usage": ["L’exposition [est arrivée] à la bibliothèque.", "Les visiteurs [sont venus] samedi à 11 h."],
+    "usage": ["La guide [est arrivée] à la bibliothèque.", "Les visiteurs [sont venus] à 11 h."],
     "attention": "Ici, j’ajoute [e] au féminin et [s] au pluriel.",
     "bilan": "Elle [est arrivée]. Elles [sont arrivées].",
     "qcm": [
       ["Le guide … arrivé à la bibliothèque.", "est", "a", "sont"],
-      ["L’exposition est … ce matin.", "arrivée", "arrivé", "arrivées"],
+      ["La guide est … ce matin.", "arrivée", "arrivé", "arrivées"],
       ["Les photos de la gare … hier.", "sont arrivées", "sont arrivés", "est arrivée"]
     ],
-    "phrases": ["La visite passe de 10 h à 11 h. Préviens Léa.", "La visite commencera à 11 h.", "La visite commencera à 10 h.", "La visite se terminera à 11 h."],
-    "production": ["Annonce l’arrivée de deux personnes.", "Les deux guides sont arrivés."],
+    "phrases": ["Les photos sont maintenant à la bibliothèque. Préviens Léa.", "Les photos sont arrivées à la bibliothèque.", "La visite est prévue à la gare.", "Les photos sont encore à la gare."],
+    "production": ["Annonce l’arrivée de 2 personnes.", "Les deux guides sont arrivés."],
     "contextes": ["La télécommande est tombée.", "La nouvelle est passée à la radio.", "Le reportage est passé à la télévision."],
     "image": "/lib/images/vocabulaire/loisirs/exposition.webp",
     "alt": "Une exposition."
@@ -177,24 +177,24 @@
     "mot": "Le comité est le groupe qui organise la fête.",
     "rappel": "Le pique-nique a lieu dimanche au parc du Lac.",
     "scene": ["[Tu viens] au pique-nique ?", "Oui. [Est-ce que tu] viens aussi à midi ?"],
-    "regle": ["Avec un ami, je dis souvent [tu].", "Avec le comité, j’utilise [vous] par politesse."],
+    "regle": ["Avec un ami, je dis souvent [tu].", "Avec la responsable, je dis [vous] par politesse."],
     "formes": [
       ["À un ami", "[Tu viens] à midi ?"],
       ["À un ami", "[Est-ce que tu] viens à midi ?"],
-      ["Au comité", "[Est-ce que vous] serez là ?"],
-      ["Au comité", "[Serez-vous] au kiosque ?"],
-      ["Au comité", "[Pourriez-vous] m’attendre ?"]
+      ["À la responsable", "[Est-ce que vous] venez ?"],
+      ["À la responsable", "[Venez-vous] à midi ?"],
+      ["À la responsable", "[Pourriez-vous] m’attendre ?"]
     ],
     "usage": ["[Tu apportes] une boisson ?", "[Puis-je] vous rejoindre au kiosque à midi ?"],
-    "attention": "Dans « [serez-vous] », je mets un trait d’union.",
-    "bilan": "Je demande « [Tu viens] ? » ou « [Venez-vous] ? »",
+    "attention": "Dans « [venez-vous] », je mets un trait d’union.",
+    "bilan": "[Tu viens] à midi ? [Venez-vous] à midi ?",
     "qcm": [
       ["Tu … au parc dimanche ?", "viens", "venez", "vient"],
       ["Est-ce que … au kiosque ?", "vous serez", "serez-vous", "vous seras"],
-      ["… me dire où vous serez à midi ?", "Pourriez-vous", "Pourrais-vous", "Pourriez-tu"]
+      ["…-vous me dire où vous serez à midi ?", "Pourriez", "Pourrais", "Pourrait"]
     ],
     "phrases": ["Demande au comité si tu peux venir à midi.", "Puis-je vous rejoindre à midi ?", "Puis-je vous rejoindre à 11 h ?", "Tu veux venir chez moi à midi ?"],
-    "production": ["Invite un ami puis une responsable.", "Tu viens au parc ? Pourriez-vous venir au parc ?"],
+    "production": ["Invite un ami. Puis invite la responsable.", "Tu viens au parc ? Pourriez-vous venir au parc ?"],
     "contextes": ["Tu viens au pique-nique ?", "Vous apportez un bouquet ?", "Pourriez-vous apporter des chocolats ?"],
     "image": "/lib/images/gattegno/verbe-pique-niquer.webp",
     "alt": "Un pique-nique."
@@ -206,28 +206,28 @@
     "lesson": "Aujourd’hui il y a une soirée salsa !",
     "n": 7,
     "titre": "Le pronom y pour parler d’un lieu",
-    "objectif": "Je parle du groupe sans répéter le lieu.",
-    "mot": "Au café des langues, on parle pour apprendre.",
+    "objectif": "Je parle du même lieu sans répéter son nom.",
+    "mot": "La médiathèque prête des livres et des films.",
     "rappel": "Le groupe se réunit à la médiathèque.",
-    "scene": ["Tu vas au café des langues ?", "Oui, j’[y] vais mardi à 18 h."],
-    "regle": ["[Y] remplace ici un lieu déjà nommé.", "Au présent, je place [y] avant le verbe."],
+    "scene": ["Tu vas à la médiathèque ?", "Oui, j’[y] vais mardi à 18 h."],
+    "regle": ["[Y] remplace ici le nom du lieu.", "Je place [y] avant le verbe."],
     "formes": [
       ["À la médiathèque", "J’[y] vais à 18 h."],
       ["Au café des langues", "Tu [y] parles français."],
       ["Dans la salle", "On [y] entre gratuitement."],
       ["À la médiathèque", "Nous [y] allons ensemble."]
     ],
-    "usage": ["J’[y] rencontre d’autres débutants.", "Je peux [y] parler de mes randonnées."],
-    "attention": "Avec « pouvoir », je dis « Je peux [y] aller. »",
-    "bilan": "Je vais au café des langues. J’[y] vais mardi.",
+    "usage": ["À la médiathèque, je parle français.", "J’[y] rencontre d’autres débutants."],
+    "attention": "Je peux [y] aller. Je place [y] juste avant « aller ».",
+    "bilan": "Je vais à la médiathèque. J’[y] vais mardi.",
     "qcm": [
       ["Tu vas à la médiathèque ? Oui, j’… vais.", "y", "en", "à"],
-      ["Au café des langues, nous … français.", "y parlons", "parlons y", "y parler"],
-      ["Le café est gratuit. Tu peux … mardi.", "y aller", "aller y", "y vas"]
+      ["Nous allons au café. Nous … français.", "y parlons", "parlons y", "y parler"],
+      ["Le café est ouvert mardi. Tu peux … ?", "y aller", "aller y", "y vas"]
     ],
-    "phrases": ["Tu débutes. Quel groupe te convient ?", "Je vais au café ouvert à tous les niveaux.", "Je choisis le club réservé aux experts.", "Je vais au cours de niveau avancé."],
+    "phrases": ["Tu débutes en français. Quel groupe choisis-tu ?", "Le café des langues est ouvert à tous. J’y vais.", "Le club est réservé aux experts. J’y vais.", "Je vais au cours de niveau avancé."],
     "production": ["Accepte une invitation en utilisant « y ».", "Au café des langues ? Oui, j’y vais."],
-    "contextes": ["Je vais au bal. J’y danse.", "Le club de cartes ? J’y joue le mardi.", "Mon téléphone ? J’y lis mes messages."],
+    "contextes": ["Je vais au bal. J’y danse.", "Le club de cartes ? J’y joue le mardi.", "Je prends mon téléphone. J’y lis mes messages."],
     "image": "/lib/images/vie-scolaire/lieux/entrer-a-la-bibliotheque.webp",
     "alt": "L’entrée de la bibliothèque."
   },
@@ -241,18 +241,18 @@
     "objectif": "J’annonce le programme de la fête.",
     "mot": "Une salle disponible est une salle libre.",
     "rappel": "Nous sommes 24. La salle B a 30 places.",
-    "scene": ["À quelle heure [arriverez-vous] à la fête ?", "Nous [arriverons] vendredi à 18 h."],
-    "regle": ["Le futur simple annonce une action à venir.", "Ici, j’ajoute la terminaison à l’infinitif."],
+    "scene": ["Vous [arriverez] quand à la fête ?", "Nous [arriverons] vendredi à 18 h."],
+    "regle": ["Le futur simple sert à parler de l’avenir.", "Avec « je », j’ajoute [ai] à « danser ». Je danser[ai]."],
     "formes": [
-      ["Je", "Je danser[ai]."],
-      ["Tu", "Tu danser[as]."],
-      ["Il, elle, on", "On danser[a]."],
-      ["Nous", "Nous danser[ons]."],
-      ["Vous", "Vous danser[ez]."],
-      ["Ils, elles", "Elles danser[ont]."]
+      ["Je", "danser[ai]."],
+      ["Tu", "danser[as]."],
+      ["Il, elle, on", "danser[a]."],
+      ["Nous", "danser[ons]."],
+      ["Vous", "danser[ez]."],
+      ["Ils, elles", "danser[ont]."]
     ],
     "usage": ["Je réserver[ai] la salle B pour 75 francs.", "Après la fête, nous ranger[ons] les tables."],
-    "attention": "Avec « avoir », je dis « La fête [aura] lieu. »",
+    "attention": "Avec « avoir », je dis « La fête [aura] lieu vendredi. »",
     "bilan": "On manger[a] ensemble. Puis on danser[a].",
     "qcm": [
       ["Vendredi, on … dans la salle B.", "dansera", "danseras", "danserai"],
@@ -276,7 +276,7 @@
     "mot": "Réviser, c’est revoir une leçon.",
     "rappel": "L’école propose une aide aux devoirs.",
     "scene": ["Qui est cette dame ?", "C’est la personne [qui] aide mon fils."],
-    "regle": ["C’est Léa [qui] aide. Léa fait l’action.", "C’est Léa [que] je vois. Je fais l’action."],
+    "regle": ["Léa [qui] aide mon fils → Léa fait l’action.", "Léa [que] je remercie → je fais l’action."],
     "formes": [
       ["Léa aide mon fils.", "C’est Léa [qui] aide mon fils."],
       ["Je remercie Léa.", "C’est Léa [que] je remercie."],
@@ -285,8 +285,8 @@
       ["Il choisit ce cours.", "Voici le cours [qu’]il choisit."]
     ],
     "usage": ["Voici la dame [qui] organise les révisions.", "Voici l’agenda [que] je dois apporter mardi."],
-    "attention": "Devant une voyelle, [que] devient [qu’].",
-    "bilan": "Léa, c’est la personne [que] je viens voir.",
+    "attention": "Je dis « [que] je choisis » et « [qu’]il choisit ».",
+    "bilan": "Voici la personne [qui] aide mon fils et [que] je remercie.",
     "qcm": [
       ["Voici la personne … organise les révisions.", "qui", "que", "où"],
       ["Voilà l’agenda … je dois apporter.", "que", "qui", "où"],
@@ -305,29 +305,29 @@
     "lesson": "On voudrait se rendre utiles dans une association.",
     "n": 10,
     "titre": "Se renseigner au passé composé",
-    "objectif": "Je raconte ma démarche avant un don.",
+    "objectif": "Je raconte comment j’ai préparé un don.",
     "mot": "Se renseigner, c’est demander des informations.",
     "rappel": "Je veux donner un vélo et des livres.",
     "scene": ["Tu [t’es renseignée], Sara ?", "Oui, je [me suis renseignée] sur les dons."],
-    "regle": ["[Se renseigner] est un verbe pronominal.", "Au passé composé, le pronom vient avant [être]."],
+    "regle": ["Au présent, je dis « je [me] renseigne ».", "Au passé composé, je dis « je [me suis renseignée] »."],
     "formes": [
-      ["Je (Sara)", "Je [me suis renseignée]."],
-      ["Tu (Paul)", "Tu [t’es renseigné]."],
-      ["Elle", "Elle [s’est renseignée]."],
-      ["Nous (Sara et Paul)", "Nous [nous sommes renseignés]."],
-      ["Vous (Sara et Léa)", "Vous [vous êtes renseignées]."],
-      ["Ils", "Ils [se sont renseignés]."]
+      ["Je (Sara)", "[me suis renseignée]."],
+      ["Tu (Paul)", "[t’es renseigné]."],
+      ["Elle", "[s’est renseignée]."],
+      ["Nous (Sara et Paul)", "[nous sommes renseignés]."],
+      ["Vous (Sara et Léa)", "[vous êtes renseignées]."],
+      ["Ils", "[se sont renseignés]."]
     ],
     "usage": ["Paul [s’est renseigné] sur la collecte.", "Sara [s’est inscrite] pour aider samedi."],
-    "attention": "Devant « est », [se] devient [s’].",
-    "bilan": "Sara dit « Hier, je [me suis renseignée]. »",
+    "attention": "Avec « est », [se] devient [s’]. Paul [s’est renseigné].",
+    "bilan": "Paul [s’est renseigné]. Sara [s’est renseignée].",
     "qcm": [
       ["Paul … renseigné sur les dons.", "s’est", "sont", "se suis"],
       ["Sara s’est … sur les horaires.", "renseignée", "renseigné", "renseigner"],
       ["Sara et Léa … pour la collecte.", "se sont inscrites", "se sont inscrits", "s’est inscrite"]
     ],
-    "phrases": ["Le vélo a un pneu usé. Que dois-tu signaler ?", "Il faut changer un pneu du vélo.", "Les deux pneus sont neufs.", "Je vais apporter des livres."],
-    "production": ["Raconte ton inscription à une activité.", "Je me suis inscrite à la collecte."],
+    "phrases": ["Tu as appelé l’association. Elle accepte ton vélo. Que dis-tu ?", "Je me suis renseignée. Je peux donner mon vélo.", "Je ne connais pas la réponse de l’association.", "L’association ne prend plus de vélos."],
+    "production": ["Raconte comment tu as préparé un don.", "Je me suis renseignée sur les horaires."],
     "contextes": ["Je me suis inscrite à l’aide aux devoirs.", "On s’est occupé du tri des déchets.", "Je me suis mise au jardinage."],
     "image": "/lib/images/grammaire/communication/imparfait-ou-pc-09-deux-adultes-regardent-le-frein-dun-velo.webp",
     "alt": "Deux adultes regardent un vélo à réparer."
@@ -343,15 +343,15 @@
     "mot": "Un plat végétarien est sans viande ni poisson.",
     "rappel": "Il est midi. Nous devons partir avant 13 h.",
     "scene": ["Vous servez ce plat [depuis] quand ?", "[Depuis] lundi. Il sera prêt [dans] 20 minutes."],
-    "regle": ["[Depuis] marque le début. L’action continue.", "[Pendant] indique combien de temps cela dure."],
+    "regle": ["Avec [depuis], l’action continue.", "[Pendant] indique combien de temps l’action dure."],
     "formes": [
       ["Ça continue", "On sert ce plat [depuis] lundi."],
-      ["Durée", "On a mangé [pendant] une heure."],
+      ["Durée", "On a mangé [pendant] 1 heure."],
       ["Moment passé", "J’ai commandé [il y a] 5 minutes."],
       ["Moment à venir", "On mangera [dans] 20 minutes."]
     ],
     "usage": ["Le café sert un plat sans viande [depuis] lundi.", "Votre plat sera prêt [dans] 20 minutes."],
-    "attention": "[Il y a] parle du passé et [dans] du futur.",
+    "attention": "[Il y a] 5 minutes → avant. [Dans] 5 minutes → après.",
     "bilan": "Il est midi. [Dans] 20 minutes, il sera 12 h 20.",
     "qcm": [
       ["Ce plat est au menu … lundi.", "depuis", "il y a", "dans"],
@@ -359,7 +359,7 @@
       ["Il est midi. On mange à 12 h 20, … 20 minutes.", "dans", "depuis", "il y a"]
     ],
     "phrases": ["Il est midi. Le plat sera prêt dans 20 minutes.", "On pourra manger à 12 h 20.", "On pourra manger à 13 h 20.", "Le plat est prêt depuis 20 minutes."],
-    "production": ["Annonce dans combien de temps le plat sera prêt.", "Le plat sera prêt dans 10 minutes."],
+    "production": ["Dis quand le plat sera prêt. Utilise « dans ».", "Le plat sera prêt dans 10 minutes."],
     "contextes": ["J’ai égoutté les pâtes il y a 2 minutes.", "Je bats les œufs depuis 1 minute.", "Le plat cuit dans la casserole depuis 1 h."],
     "image": "/lib/images/grammaire/communication/j7-08-un-client-parle-avec-une-cuisiniere-pres-du-menu.webp",
     "alt": "Un client s’informe sur le menu."
@@ -373,9 +373,9 @@
     "titre": "Remplacer un nom par le, la, l’ ou les",
     "objectif": "Je réserve du matériel pour la peinture.",
     "mot": "Un pronom remplace un nom ou un groupe de mots.",
-    "rappel": "Il reste une place en peinture mercredi à 16 h.",
+    "rappel": "Il reste une place au cours de peinture.",
     "scene": ["Vous réservez le matériel pour mercredi ?", "Oui, je [le] réserve pour la séance d’essai."],
-    "regle": ["Je réserve quoi ? [Le matériel]. Je [le] réserve.", "Ici, le pronom vient avant le verbe."],
+    "regle": ["Je remplace « le matériel » par [le].", "Je mets [le] avant « réserve ». Je [le] réserve."],
     "formes": [
       ["Le matériel", "Je [le] réserve."],
       ["La place", "Je [la] réserve."],
@@ -384,15 +384,15 @@
       ["La blouse", "Je [l’]emprunte."]
     ],
     "usage": ["Le matériel, je [le] réserve avant mardi.", "Les pinceaux, je [les] rends après le cours."],
-    "attention": "Devant une voyelle, [le] et [la] deviennent [l’].",
+    "attention": "Devant « emprunte », [le] et [la] deviennent [l’].",
     "bilan": "Je réserve ma place. Je [la] réserve lundi.",
     "qcm": [
-      ["La place en peinture, je … réserve.", "la", "le", "les"],
+      ["Ma place au cours, je … réserve.", "la", "le", "les"],
       ["Les pinceaux, je … rends après le cours.", "les", "la", "le"],
       ["Le tablier, je … au club.", "l’emprunte", "le emprunte", "la emprunte"]
     ],
     "phrases": ["Demande à emprunter les pinceaux mercredi.", "Pouvez-vous me les prêter mercredi ?", "Pouvez-vous me les vendre mercredi ?", "Pouvez-vous me les prêter jeudi ?"],
-    "production": ["Reprends « les pinceaux » avec un pronom.", "Les pinceaux, je les rends à midi."],
+    "production": ["Remplace « les pinceaux » dans « Je rends les pinceaux ».", "Je les rends."],
     "contextes": ["Les échecs, je les découvre au club.", "La couture, je l’apprends le jeudi.", "La peinture, je la pratique le samedi."],
     "image": "/lib/images/vocabulaire/ecole-bureau/pinceau.webp",
     "alt": "Un pinceau pour l’atelier de peinture."
@@ -405,27 +405,27 @@
     "n": 13,
     "titre": "À qui ? Lui ou leur",
     "objectif": "Je propose une sortie à mes proches.",
-    "mot": "À l’atelier de dessin, on apprend à dessiner.",
+    "mot": "Mes proches sont les personnes que je connais bien.",
     "rappel": "Je propose un atelier à mon frère.",
     "scene": ["Ton frère aime le calme ?", "Oui, je [lui] propose l’atelier de dessin."],
-    "regle": ["À une personne, [lui]. À plusieurs, [leur].", "Je [lui] parle. Je [leur] parle."],
+    "regle": ["Je parle à ma sœur. → Je [lui] parle.", "Je parle à mes amis. → Je [leur] parle."],
     "formes": [
       ["à mon frère", "Je [lui] propose une sortie."],
       ["à ma sœur", "Je [lui] propose une sortie."],
       ["à mes frères", "Je [leur] propose une sortie."],
       ["à mes amies", "Je [leur] propose une sortie."]
     ],
-    "usage": ["Lina aime les films. Je [lui] parle du cinéma.", "Mes amis dessinent. Je [leur] écris."],
-    "attention": "Ici, [leur] s’écrit sans s, même pour 3 amis.",
-    "bilan": "Je parle à mes amis. Je [leur] parle.",
+    "usage": ["Lina aime les films. Je [lui] parle du cinéma.", "Mes amis dessinent. Je [leur] propose un atelier."],
+    "attention": "Pour parler à 3 amis, j’écris [leur] sans s.",
+    "bilan": "À 1 personne → [lui]. À plusieurs personnes → [leur].",
     "qcm": [
       ["Mon frère aime rire. Je … propose un film.", "lui", "leur", "le"],
       ["Ma sœur aime le dessin. Je … parle de l’atelier.", "lui", "la", "leur"],
       ["Mes amis sont libres. Je … propose de dessiner.", "leur", "lui", "les"]
     ],
-    "phrases": ["Mon frère veut dessiner au calme. Que faire ?", "Je lui propose l’atelier de dessin au calme.", "Je lui propose un film dans une salle bruyante.", "Je lui propose une soirée dansante."],
+    "phrases": ["Ton frère veut dessiner au calme. Que proposes-tu ?", "Je lui propose l’atelier de dessin au calme.", "Je lui propose un film dans une salle bruyante.", "Je lui propose une soirée dansante."],
     "production": ["Propose un loisir à ton frère avec « lui ».", "Je lui propose un atelier de dessin."],
-    "contextes": ["Je lui prête ma guitare.", "Je leur montre le tournage du film.", "Je lui recommande cette lecture."],
+    "contextes": ["Je lui prête ma guitare.", "Je leur montre le tournage d’un film.", "Je lui recommande cette lecture."],
     "image": "/lib/images/grammaire/communication/j1-07-une-femme-dessine-un-paysage-dans-un-carnet.webp",
     "alt": "Une femme dessine un paysage."
   },
@@ -440,14 +440,14 @@
     "mot": "La météo dit le temps qu’il va faire.",
     "rappel": "Demain, nous irons à la plage.",
     "scene": ["Et [s’il pleut] demain ?", "[S’il pleut], nous [irons] au musée."],
-    "regle": ["Ici, la condition après [si] est au présent.", "Le futur indique ce que je ferai ensuite."],
+    "regle": ["Ici, après [si], je mets le verbe au présent.", "J’annonce la suite au futur."],
     "formes": [
       ["[S’il fait beau],", "nous [irons] à la plage."],
       ["[S’il pleut],", "nous [visiterons] le musée."],
       ["[Si tu viens],", "je [réserverai] 3 places."],
       ["[Si on a le temps],", "on [fera] du bateau."]
     ],
-    "usage": ["[Si le musée est ouvert], on [ira] le voir.", "On [partira] à 11 h [s’il pleut]."],
+    "usage": ["[Si le musée est ouvert], on [ira] au musée.", "On [partira] à 11 h [s’il pleut]."],
     "attention": "Devant « il » ou « ils », [si] devient [s’].",
     "bilan": "[Si tu viens], nous [irons] au musée ensemble.",
     "qcm": [
@@ -455,7 +455,7 @@
       ["Si tu …, je réserverai 3 places.", "viens", "viendras", "venir"],
       ["Si le soleil revient, nous … à la plage.", "irons", "ira", "irez"]
     ],
-    "phrases": ["Il pleut. Plage fermée et musée ouvert. Où aller ?", "S’il pleut, nous irons au musée.", "S’il pleut, nous irons à la plage.", "S’il pleut, le musée sera fermé."],
+    "phrases": ["Demain, la plage est fermée. Le musée est ouvert. Il va pleuvoir. Où irez-vous ?", "S’il pleut, nous irons au musée.", "S’il pleut, nous irons à la plage.", "S’il pleut, le musée sera fermé."],
     "production": ["Propose une autre activité en cas de pluie.", "S’il pleut, nous irons au musée."],
     "contextes": ["S’il fait chaud, je prendrai le parasol.", "Si le vent se lève, le voilier partira.", "Si je nage, je mettrai mes palmes."],
     "image": "/lib/images/grammaire/theorie/source/averse-parapluie.webp",
@@ -468,11 +468,11 @@
     "lesson": "Comment est-ce que je dois me soigner ?",
     "n": 15,
     "titre": "Il faut que et le subjonctif",
-    "objectif": "Je dis ce que je dois faire pour ma visite.",
+    "objectif": "Je confirme mon rendez-vous chez le dentiste.",
     "mot": "Confirmer, c’est dire que je viendrai.",
     "rappel": "J’ai mal à une dent depuis hier.",
-    "scene": ["La visite est annulée. Je peux venir jeudi ?", "Oui. [Il faut que] vous [confirmiez] l’heure."],
-    "regle": ["[Il faut que] indique ici une obligation.", "Le verbe après [il faut que] est au subjonctif."],
+    "scene": ["Je peux venir jeudi matin ?", "Oui. [Il faut que] vous [confirmiez] l’heure."],
+    "regle": ["[Il faut que] indique une obligation.", "Après [il faut que], je mets le verbe au subjonctif."],
     "formes": [
       ["Je confirme.", "Il faut que je [confirme]."],
       ["Je viens.", "Il faut que je [vienne]."],
@@ -482,14 +482,14 @@
       ["Vous confirmez.", "Il faut que vous [confirmiez]."]
     ],
     "usage": ["Il faut que je [vienne] jeudi à 11 h 15.", "Il faut que j’[aie] ma carte d’assurance."],
-    "attention": "Avec « je confirme », la forme reste la même.",
+    "attention": "Avec « venir », la forme change. Je [viens] → que je [vienne].",
     "bilan": "Je dois venir. Il faut que je [vienne].",
     "qcm": [
       ["Il faut que je … jeudi matin.", "vienne", "viens", "venir"],
       ["Il faut que vous … l’heure.", "confirmiez", "confirmez", "confirmer"],
       ["Il faut que tu … ta carte d’assurance.", "aies", "as", "avoir"]
     ],
-    "phrases": ["Nora vient jeudi 14 à 11 h 15. Que dit-elle ?", "Je confirme ma visite jeudi 14 à 11 h 15.", "Je confirme ma visite vendredi 15 à 15 h 30.", "Je ne peux pas venir jeudi matin."],
+    "phrases": ["Nora a rendez-vous jeudi 14 à 11 h 15. Que dit-elle ?", "Je confirme mon rendez-vous du jeudi 14 à 11 h 15.", "Je confirme mon rendez-vous du vendredi 15 à 15 h 30.", "Je ne peux pas venir jeudi matin."],
     "production": ["Indique une obligation avec « il faut que ».", "Il faut que je confirme mon rendez-vous."],
     "contextes": ["Il faut que je trouve le thermomètre.", "Il faut que j’apporte la radiographie.", "Il faut que je rende les béquilles."],
     "image": "/lib/images/sante/theorie/detourees/expliquer-sa-douleur-au-dentiste.webp",
@@ -506,7 +506,7 @@
     "mot": "Une habitude, c’est ce que je fais souvent.",
     "rappel": "Maintenant, je cours le samedi.",
     "scene": ["Avant, tu [courais] quel jour ?", "Je [courais] tous les jeudis à 18 h 30."],
-    "regle": ["Je décris une habitude passée à l’imparfait.", "Nous courons → cour + ais → je [courais]."],
+    "regle": ["À l’imparfait, je parle d’une habitude passée.", "Nous courons → j’enlève « ons » → j’ajoute [ais]."],
     "formes": [
       ["Je", "Je cour[ais] le jeudi."],
       ["Tu", "Tu cour[ais] le jeudi."],
@@ -516,14 +516,14 @@
       ["Ils, elles", "Elles cour[aient] le jeudi."]
     ],
     "usage": ["Je [finissais] le travail à 18 h.", "Nous [allions] au stade après le travail."],
-    "attention": "Le verbe être change. Je dis « j’[étais] ».",
-    "bilan": "Avant, je [courais] le jeudi. Maintenant, non.",
+    "attention": "Pour « être », je dis « j’[étais] » et « nous [étions] ».",
+    "bilan": "Avant, je [courais] le jeudi. Aujourd’hui, je cours le samedi.",
     "qcm": [
       ["Avant, je … le jeudi.", "courais", "courait", "couraient"],
       ["Tous les jeudis, nous … au stade.", "allions", "alliez", "allaient"],
       ["Mes amis … le travail à 18 h.", "finissaient", "finissait", "finissiez"]
     ],
-    "phrases": ["Quel jour courais-tu avant le changement ?", "Avant, je courais le jeudi.", "Maintenant, je cours le samedi.", "Demain, je vais courir avec le groupe."],
+    "phrases": ["Avant, tu courais quel jour ?", "Avant, je courais le jeudi.", "Maintenant, je cours le samedi.", "Demain, je vais courir avec le groupe."],
     "production": ["Décris une ancienne habitude sportive.", "Avant, je courais le jeudi."],
     "contextes": ["Avant, je courais dans ce stade.", "J’utilisais cette raquette de tennis.", "Je gardais ma médaille dans une boîte."],
     "image": "/lib/images/vie-scolaire/sport/echauffement.webp",
@@ -539,24 +539,24 @@
     "objectif": "J’explique pourquoi je vérifie le menu.",
     "mot": "Un ingrédient est un aliment dans un plat.",
     "rappel": "À la cantine, la salade contient des noix.",
-    "scene": ["Pourquoi demandes-tu la liste ?", "Je la demande [pour] vérifier le menu B."],
-    "regle": ["[Donc] annonce une conséquence, un résultat.", "[Pour] suivi d’un infinitif indique ici le but."],
+    "scene": ["Pourquoi demandes-tu la liste des ingrédients ?", "Je la demande [pour] vérifier le menu B."],
+    "regle": ["[Donc] annonce le résultat.", "[Pour] dit ce que je veux faire."],
     "formes": [
       ["Le menu change,", "[donc] je pose une question."],
-      ["Il reste un doute,", "[donc] je demande la liste."],
+      ["J’ai un doute,", "[donc] je demande la liste."],
       ["Je lis la liste", "[pour] connaître les ingrédients."],
       ["Je vais en cuisine", "[pour] vérifier le menu B."]
     ],
-    "usage": ["Il y a des noix, [donc] je demande la fiche.", "Je lis la fiche [pour] vérifier le menu B."],
-    "attention": "Le but, c’est ce que je veux faire ou obtenir.",
+    "usage": ["Je dois éviter les noix, [donc] je demande la liste.", "Je lis la liste [pour] vérifier le menu B."],
+    "attention": "Ici, après [pour], j’utilise un infinitif. Je lis [pour] vérifier.",
     "bilan": "Je demande la liste [pour] savoir ce qui change.",
     "qcm": [
       ["Je lis la fiche … vérifier le menu.", "pour", "donc", "parce que"],
       ["Le menu change, … je demande la liste.", "donc", "pour", "afin de"],
       ["Je pose une question pour … la recette.", "connaître", "connais", "connaît"]
     ],
-    "phrases": ["Vous voulez savoir si le menu B contient des noix.", "Le menu B contient-il des noix ?", "Quel est le prix du menu B ?", "Le menu A contient-il des noix ?"],
-    "production": ["Donne le but de ta demande au restaurant.", "Je demande la liste pour vérifier les ingrédients."],
+    "phrases": ["Tu veux savoir si le menu B contient des noix. Que demandes-tu ?", "Il y a des noix dans le menu B ?", "Quel est le prix du menu B ?", "Il y a des noix dans le menu A ?"],
+    "production": ["Explique pourquoi tu demandes la liste. Utilise « pour ».", "Je demande la liste pour vérifier les ingrédients."],
     "contextes": ["Je lis l’étiquette pour choisir mes céréales.", "Il aime le poisson, donc il en commande.", "Je coupe le brocoli pour le cuire."],
     "image": "/lib/images/grammaire/communication/k2-04-un-homme-parle-de-son-choix-devant-un-menu-illustre.webp",
     "alt": "Un homme se renseigne devant un menu."
@@ -572,21 +572,21 @@
     "mot": "Un trajet, c’est le chemin entre deux lieux.",
     "rappel": "Je compare les trajets A et B.",
     "scene": ["Le village est [plus] calme [que] le centre ?", "Oui, mais le trajet est [plus] long."],
-    "regle": ["Je dis [plus], [moins] ou [aussi] avant « long ».", "Je place [que] devant le 2e trajet."],
+    "regle": ["Je mets [plus], [moins] ou [aussi] avant « long ».", "Je place [que] avant le 2e trajet."],
     "formes": [
       ["A 20 min, B 10 min", "A est [plus] long [que] B."],
       ["A 10 min, B 20 min", "A est [moins] long [que] B."],
       ["A 10 min, B 10 min", "A est [aussi] long [que] B."]
     ],
     "usage": ["Le centre est [moins] calme [que] le village.", "Le village est [plus] calme [que] le centre."],
-    "attention": "[Aussi] indique ici le même niveau de calme.",
+    "attention": "[Aussi] indique ici que les 2 trajets durent le même temps.",
     "bilan": "Ce quartier est [aussi] calme [que] le village.",
     "qcm": [
       ["20 minutes, c’est … long que 10 minutes.", "plus", "moins", "aussi"],
       ["10 minutes, c’est … long que 35 minutes.", "moins", "aussi", "plus"],
       ["A et B durent 10 min. A est … long que B.", "aussi", "plus", "moins"]
     ],
-    "phrases": ["Le village est plus calme que le centre. Donc ?", "Le centre est moins calme que le village.", "Le centre est aussi calme que le village.", "Le centre est plus calme que le village."],
+    "phrases": ["Le village est plus calme que le centre. Et le centre ?", "Le centre est moins calme que le village.", "Le centre est aussi calme que le village.", "Le centre est plus calme que le village."],
     "production": ["Compare deux lieux avec « plus… que ».", "Le village est plus calme que le centre."],
     "contextes": ["Cet immeuble est plus haut que les autres.", "La campagne est plus calme que la ville.", "Ce pont est plus long que l’ancien."],
     "image": "/lib/images/vocabulaire/nature/campagne.webp",
@@ -599,14 +599,14 @@
     "lesson": "J’arrête de stresser et j’apprends à me détendre.",
     "n": 19,
     "titre": "À ou de avant un infinitif",
-    "objectif": "Je demande un moment au calme avant un oral.",
+    "objectif": "Je dis ce que je veux faire avant mon exposé.",
     "mot": "Répéter, ici, c’est s’entraîner à parler.",
-    "rappel": "Mon exposé est à 14 h. Je suis stressé.",
-    "scene": ["De quoi as-tu besoin avant ton exposé ?", "J’ai [besoin de] répéter au calme."],
+    "rappel": "Mon exposé est à 14 h. Je suis stressée.",
+    "scene": ["Tu as besoin de quoi avant ton exposé ?", "J’ai [besoin de] répéter au calme."],
     "regle": ["J’apprends l’expression avec [à] ou [de].", "Le verbe qui suit reste à l’infinitif."],
     "formes": [
       ["apprendre à", "J’[apprends à] parler lentement."],
-      ["être prêt à", "Je suis [prêt à] commencer."],
+      ["être prête à", "Je suis [prête à] commencer."],
       ["avoir besoin de", "J’ai [besoin de] répéter."],
       ["arrêter de", "J’[arrête de] lire mes notes."],
       ["être contente de", "Je suis [contente de] venir."]
@@ -620,7 +620,7 @@
       ["J’ai besoin … au calme avant 14 h.", "d’être", "à être", "d’étais"]
     ],
     "phrases": ["Je veux répéter avant 14 h. Que demander ?", "Puis-je répéter au calme à 13 h 15 ?", "Puis-je répéter au calme à 15 h ?", "Puis-je répéter après mon exposé de 14 h ?"],
-    "production": ["Explique ce que tu apprends à faire.", "J’apprends à parler en public."],
+    "production": ["Dis ce que tu apprends à faire.", "J’apprends à parler en public."],
     "contextes": ["J’ai besoin de changer d’oreiller.", "J’ai pensé à acheter du savon.", "J’ai oublié de prendre mon peigne."],
     "image": "/lib/images/sante/repeter-un-expose.webp",
     "alt": "Un élève prépare son exposé."
@@ -632,16 +632,16 @@
     "lesson": "J’ai envie de changer de métier.",
     "n": 20,
     "titre": "Le pronom en et les quantités",
-    "objectif": "Je dis combien de cours je suis le soir.",
-    "mot": "Suivre un cours, c’est y participer.",
+    "objectif": "Je dis combien de cours j’ai le soir.",
+    "mot": "Un cours du soir a lieu en fin de journée.",
     "rappel": "La formation propose 3 cours par semaine.",
     "scene": ["Il y a combien de cours le soir ?", "Il y [en] a [2] le soir et [1] le samedi."],
-    "regle": ["Ici, [en] évite de répéter le mot « cours ».", "Je mets [en] avant le verbe et garde le nombre."],
+    "regle": ["[En] évite de répéter le mot « cours ».", "Je place [en] avant le verbe. Je garde le nombre."],
     "formes": [
-      ["Je suis 3 cours.", "J’[en] suis [3]."],
+      ["J’ai 3 cours.", "J’[en] ai [3]."],
       ["Il y a 2 cours.", "Il y [en] a [2]."],
       ["Il reste 1 cours.", "Il [en] reste [1]."],
-      ["Des questions ?", "Tu [en] as ?"]
+      ["J’ai 2 questions.", "J’[en] ai [2]."]
     ],
     "usage": ["Des cours du soir, j’[en] ai [2].", "Des questions sur le prix, j’[en] ai [3]."],
     "attention": "Dans « il y [en] a », [en] vient après « y ».",
@@ -651,9 +651,9 @@
       ["Des cours le samedi, il y … a 1.", "en", "les", "leur"],
       ["Tu as 2 questions. Tu … sur le prix.", "en as 2", "as en 2", "en a 2"]
     ],
-    "phrases": ["3 cours. 1 le samedi matin et 2 le lundi soir.", "Il y en a 2 le soir.", "Il y en a 3 le soir.", "Il y en a 2 le samedi."],
-    "production": ["Dis combien de cours tu suis avec « en ».", "Des cours du soir, j’en suis deux."],
-    "contextes": ["Des diplômes, j’en ai 2.", "Des salles de classe, il y en a 3.", "Des vidéoprojecteurs, il y en a un."],
+    "phrases": ["Il y a 3 cours. Le premier est le matin, les autres le soir. Combien le soir ?", "Il y en a 2 le soir.", "Il y en a 3 le soir.", "Il y en a 1 le soir."],
+    "production": ["Utilise « en » pour compter tes cours.", "Des cours du soir, j’en ai 2."],
+    "contextes": ["Des diplômes, j’en ai 2.", "Des salles de classe, il y en a 3.", "Des vidéoprojecteurs, il y en a 1."],
     "image": "/lib/images/grammaire/communication/k2-09-une-femme-montre-une-brochure-de-formation.webp",
     "alt": "Une brochure de formation."
   },
@@ -668,7 +668,7 @@
     "mot": "Être disponible, c’est être libre.",
     "rappel": "Je cherche un premier stage le matin.",
     "scene": ["Vous avez déjà travaillé ici ?", "Non, je [n’]ai [jamais] travaillé ici."],
-    "regle": ["[Ne] et [pas] permettent de dire non.", "Je choisis [plus] ou [jamais] pour préciser."],
+    "regle": ["Avec [ne]… [pas], je dis non.", "Avec [ne]… [plus], je dis ce qui a changé."],
     "formes": [
       ["Je dis non.", "Je [ne] suis [pas] libre ce soir."],
       ["Avant oui, puis non.", "Je [ne] travaille [plus] le soir."],
@@ -676,14 +676,14 @@
       ["Je débute.", "Je [n’]ai [pas] d’expérience."]
     ],
     "usage": ["Il [n’]y a [plus] de place l’après-midi.", "Je [ne] suis [pas] libre l’après-midi."],
-    "attention": "Je place [jamais] entre « ai » et « fait ».",
+    "attention": "[Jamais] veut dire « pas une seule fois ».",
     "bilan": "Je [n’]ai [jamais] fait de stage. Je débute.",
     "qcm": [
       ["Je … suis pas libre l’après-midi.", "ne", "n’", "pas"],
       ["Avant oui, maintenant non. Je … le soir.", "ne viens plus", "viens ne plus", "ne plus viens"],
       ["Pas une seule fois. Je … fait de stage.", "n’ai jamais", "n’ai plus", "ne jamais ai"]
     ],
-    "phrases": ["Premier stage. Je suis libre seulement le matin.", "Je cherche un premier stage le matin.", "J’ai déjà fait 2 stages le matin.", "Je peux travailler chaque après-midi."],
+    "phrases": ["Tu cherches ton premier stage. Tu es libre le matin. Quelle phrase choisir ?", "Je cherche un premier stage le matin.", "J’ai déjà fait 2 stages le matin.", "Je peux travailler chaque après-midi."],
     "production": ["Précise quand tu ne peux pas travailler.", "Je ne suis pas libre le soir."],
     "contextes": ["Je ne travaille plus comme serveuse.", "Il n’a jamais travaillé comme livreur.", "Elle ne travaille pas à la caisse."],
     "image": "/lib/images/grammaire/communication/f10-09-deux-collegues-parlent-pres-dun-bureau-et-dun-agenda.webp",
@@ -700,10 +700,10 @@
     "mot": "Postuler, c’est demander un emploi.",
     "rappel": "J’ai accueilli les lecteurs à la bibliothèque.",
     "scene": ["Pourquoi postulez-vous à l’accueil ?", "[Parce que] j’aime aider les visiteurs."],
-    "regle": ["Après [parce que], je mets un sujet et un verbe.", "Après [à cause de], je mets ici un nom."],
+    "regle": ["Après [parce que], je mets un sujet et un verbe.", "Ici, après [à cause de], je mets un nom."],
     "formes": [
       ["J’aime aider.", "Je postule [parce que] j’aime aider."],
-      ["Il me plaît.", "Je postule [parce qu’]il me plaît."],
+      ["Le poste me plaît.", "Je postule [parce qu’]il me plaît."],
       ["la distance", "Je refuse [à cause de] la distance."],
       ["le trajet", "Je refuse [à cause du] trajet."],
       ["les horaires", "Je refuse [à cause des] horaires."]
@@ -717,8 +717,8 @@
       ["Je refuse ce poste … horaires de nuit.", "à cause des", "à cause du", "parce que"]
     ],
     "phrases": ["Pourquoi voulez-vous travailler à l’accueil ?", "Parce que j’aime guider les visiteurs.", "Je peux commencer lundi matin.", "Vous trouverez mon CV dans le message."],
-    "production": ["Justifie ta candidature avec « parce que ».", "Je postule parce que j’aime recevoir les visiteurs."],
-    "contextes": ["J’utilise l’ordinateur parce que je rédige mon CV.", "Je téléphone parce que j’ai une question.", "Je prends une enveloppe parce que j’envoie ma lettre."],
+    "production": ["Explique ton choix avec « parce que ».", "Je postule parce que j’aime recevoir les visiteurs."],
+    "contextes": ["J’écris sur l’ordinateur parce que je cherche un emploi.", "Je téléphone parce que j’ai une question.", "Je prends une enveloppe parce que j’envoie ma lettre."],
     "image": "/lib/images/grammaire/communication/j1-08-un-homme-ecrit-sur-un-ordinateur-au-bureau.webp",
     "alt": "Un candidat écrit un message."
   },
@@ -733,7 +733,7 @@
     "mot": "Mon parcours, ce sont mes études et mes emplois.",
     "rappel": "En entretien, je parle de mon expérience.",
     "scene": ["Quel a été votre premier travail ?", "[D’abord], j’ai fait un stage en magasin."],
-    "regle": ["[D’abord] indique la première étape.", "[Ensuite] indique la suite, [enfin] la fin."],
+    "regle": ["[D’abord] annonce le début. [Ensuite] annonce la suite.", "[Enfin] annonce la dernière étape."],
     "formes": [
       ["1. Le stage", "[D’abord], j’ai fait un stage."],
       ["2. L’accueil", "[Ensuite], j’ai guidé les clients."],
@@ -741,15 +741,15 @@
     ],
     "usage": ["[D’abord], j’ai suivi une formation.", "[Ensuite], j’ai travaillé à l’accueil."],
     "attention": "Je peux dire « J’ai [d’abord] fait un stage ».",
-    "bilan": "[D’abord] le stage, [ensuite] l’accueil.",
+    "bilan": "[D’abord] le stage, [ensuite] l’accueil, [enfin] la caisse.",
     "qcm": [
       ["Je commence mon récit. …, j’ai fait un stage.", "D’abord", "Ensuite", "Enfin"],
       ["D’abord le stage, … l’accueil, enfin la caisse.", "ensuite", "d’abord", "enfin"],
       ["Dernière étape. …, j’ai tenu la caisse.", "Enfin", "D’abord", "Au début"]
     ],
     "phrases": ["Stage en 2023, accueil en 2024. Dans quel ordre ?", "J’ai fait un stage, puis travaillé à l’accueil.", "J’ai travaillé à l’accueil avant mon stage.", "J’ai fait les deux la même année."],
-    "production": ["Présente deux expériences dans l’ordre.", "D’abord, j’ai étudié. Ensuite, j’ai travaillé."],
-    "contextes": ["D’abord, je passe un entretien.", "Ensuite, je choisis un costume.", "Enfin, je range le contrat dans mon porte-documents."],
+    "production": ["Présente 2 expériences dans l’ordre.", "D’abord, j’ai étudié. Ensuite, j’ai travaillé."],
+    "contextes": ["D’abord, je passe un entretien.", "Ensuite, je choisis un costume pour le travail.", "Enfin, je range mon contrat dans mon porte-documents."],
     "image": "/lib/images/grammaire/theorie/source/discussion-projet.webp",
     "alt": "Deux personnes échangent sur un projet."
   },
@@ -764,22 +764,22 @@
     "mot": "Donner son accord, c’est dire oui.",
     "rappel": "Vendredi, Alex travaille le matin et Lou le soir.",
     "scene": ["Lou peut prendre ton service du matin ?", "Oui, [mais] il faut l’accord de la responsable."],
-    "regle": ["[Mais] relie deux idées qui s’opposent.", "[En revanche] peut commencer la 2e phrase."],
+    "regle": ["[Mais] relie 2 idées qui s’opposent.", "[En revanche] montre le contraste entre 2 phrases."],
     "formes": [
       ["Lou est d’accord.", "Oui, [mais] j’attends votre accord."],
       ["Le soir ?", "Oui, [mais] pas le matin."],
       ["Je travaille à 8 h.", "[En revanche], je suis libre à 18 h."]
     ],
     "usage": ["Lou accepte, [mais] nous attendons votre accord.", "Pouvez-vous confirmer avant mercredi ?"],
-    "attention": "Ici, [en revanche] présente une différence.",
+    "attention": "Après [en revanche], je mets ici une virgule.",
     "bilan": "Je peux travailler le soir, [mais] pas le matin.",
     "qcm": [
       ["Je peux venir le soir, … pas le matin.", "mais", "pour", "que"],
       ["Lou accepte, … il faut encore votre accord.", "mais", "malgré", "pour"],
       ["Je suis pris à 8 h. …, je suis libre à 18 h.", "En revanche", "Malgré", "Au lieu de"]
     ],
-    "phrases": ["Lou accepte. Demandez l’accord de la responsable.", "Lou accepte, mais pouvez-vous confirmer ?", "Pouvez-vous annuler cet échange ?", "Pouvez-vous me donner le numéro de Lou ?"],
-    "production": ["Exprime un désaccord sur les horaires.", "Je peux venir le matin, mais pas le soir."],
+    "phrases": ["Lou accepte. Demande l’accord de la responsable.", "Lou accepte, mais pouvez-vous confirmer ?", "Pouvez-vous annuler cet échange ?", "Pouvez-vous me donner le numéro de Lou ?"],
+    "production": ["Propose un autre horaire avec « mais ».", "Je peux venir le matin, mais pas le soir."],
     "contextes": ["Je suis libre, mais la réunion est annulée.", "J’ai mon badge, mais il ne fonctionne plus.", "J’ai une tasse, mais la machine à café est en panne."],
     "image": "/lib/images/grammaire/communication/k2-07-une-femme-montre-un-planning-a-son-groupe.webp",
     "alt": "Une femme montre les horaires à ses collègues."

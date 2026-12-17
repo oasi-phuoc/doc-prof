@@ -39,8 +39,12 @@
     "gram-ex-a6-prov-verbe",
     "gram-ex-a6-curriculum-a"
   ],
-  "a1-l05-2": [],
-  "a1-l05-3": [],
+  "a1-l05-2": [
+    "gram-ex-modaux-curriculum-fle-a1-l05-2"
+  ],
+  "a1-l05-3": [
+    "gram-ex-re-oir-curriculum-fle-a1-l05-3"
+  ],
   "a1-l06-1": [
     "gram-ex-f11-qcm-conj",
     "gram-ex-f11-curriculum-o"
@@ -58,8 +62,12 @@
   "a1-l09-1": [
     "gram-ex-a3-nat-feminin"
   ],
-  "a1-l10-1": [],
-  "a1-l11-1": [],
+  "a1-l10-1": [
+    "gram-ex-f2-curriculum-fle-a1-l10-1"
+  ],
+  "a1-l11-1": [
+    "gram-ex-g3-curriculum-fle-a1-l11-1"
+  ],
   "a1-l11-2": [
     "gram-ex-g3-qcm-verbe",
     "gram-ex-g2-curriculum-progressive-articles-negation"
@@ -68,8 +76,12 @@
     "gram-ex-g4-qcm-verbe",
     "gram-ex-g4-curriculum-a"
   ],
-  "a1-l13-1": [],
-  "a1-l14-1": [],
+  "a1-l13-1": [
+    "gram-ex-avoir-curriculum-fle-a1-l13-1"
+  ],
+  "a1-l14-1": [
+    "gram-ex-modaux-curriculum-fle-a1-l14-1"
+  ],
   "a1-l15-1": [
     "gram-ex-aller-destination-ordre",
     "gram-ex-aller-destination-curriculum-t",
@@ -79,12 +91,16 @@
     "gram-ex-c3-curriculum-complete",
     "gram-ex-c3-question-quel"
   ],
-  "a1-l17-1": [],
+  "a1-l17-1": [
+    "gram-ex-aller-destination-curriculum-fle-a1-l17-1"
+  ],
   "a1-l18-1": [
     "gram-ex-e1-qcm-verbe",
     "gram-ex-e1-curriculum-a"
   ],
-  "a1-l19-1": [],
+  "a1-l19-1": [
+    "gram-ex-d1-curriculum-fle-a1-l19-1"
+  ],
   "a1-l19-2": [
     "gram-ex-d1-qcm-verbe"
   ],
@@ -99,16 +115,26 @@
     "gram-ex-f12-curriculum-t",
     "gram-ex-f12-curriculum-c"
   ],
-  "a2-l02-1": [],
-  "a2-l03-1": [],
-  "a2-l04-1": [],
+  "a2-l02-1": [
+    "gram-ex-j2-curriculum-fle-a2-l02-1"
+  ],
+  "a2-l03-1": [
+    "gram-ex-futur-proche-curriculum-fle-a2-l03-1"
+  ],
+  "a2-l04-1": [
+    "gram-ex-pc-avoir-curriculum-fle-a2-l04-1"
+  ],
   "a2-l05-1": [
     "gram-ex-pc-etre-qcm-conj",
     "gram-ex-pc-etre-curriculum-t",
     "gram-ex-pc-etre-curriculum-c"
   ],
-  "a2-l06-1": [],
-  "a2-l07-1": [],
+  "a2-l06-1": [
+    "gram-ex-b1-curriculum-fle-a2-l06-1"
+  ],
+  "a2-l07-1": [
+    "gram-ex-i7-curriculum-fle-a2-l07-1"
+  ],
   "a2-l08-1": [
     "gram-ex-futur-simple-qcm-conj",
     "gram-ex-futur-simple-curriculum-t"
@@ -143,7 +169,9 @@
     "gram-ex-j9-qcm-verbe",
     "gram-ex-hypothese-futur-curriculum-t"
   ],
-  "a2-l15-1": [],
+  "a2-l15-1": [
+    "gram-ex-k10-curriculum-fle-a2-l15-1"
+  ],
   "a2-l16-1": [
     "gram-ex-imparfait-qcm-conj",
     "gram-ex-imparfait-curriculum-t"
@@ -160,8 +188,12 @@
     "gram-ex-k11-qcm-verbe",
     "gram-ex-k11-curriculum-a"
   ],
-  "a2-l20-1": [],
-  "a2-l21-1": [],
+  "a2-l20-1": [
+    "gram-ex-i7-curriculum-fle-a2-l20-1"
+  ],
+  "a2-l21-1": [
+    "gram-ex-a9-curriculum-fle-a2-l21-1"
+  ],
   "a2-l22-1": [
     "gram-ex-k3-qcm-verbe",
     "gram-ex-k3-curriculum-t"

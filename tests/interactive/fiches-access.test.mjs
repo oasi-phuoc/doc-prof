@@ -91,6 +91,34 @@ try {
     assert.deepEqual(new Set(domainsForAccount('partial')), new Set(['algèbre','géométrie','alphabetisation']))
   })
 
+  await test('Les trois niveaux FLE ont des droits distincts et les autres domaines restent disponibles', async () => {
+    const { domainsForAccount, ACTIVE_DOMAIN_OPTIONS, parseAccessDomainList } = await clientAccess()
+    const fle = ['fle-a1', 'fle-a2', 'fle-b1']
+    assert.deepEqual(ACTIVE_DOMAIN_OPTIONS.filter(({ id }) => fle.includes(id)).map(({ label }) => label),
+      ['FLE A1', 'FLE A2', 'FLE B1'])
+    assert.deepEqual(parseAccessDomainList('fle-b1,fle-a2,fle-a1'), fle)
+    for (const role of ['admin', 'full']) {
+      const allowed = domainsForAccount(role)
+      for (const domain of [...fle, 'grammaire', 'vie-scolaire', 'société', 'santé']) {
+        assert.ok(allowed.includes(domain), domain)
+      }
+    }
+    assert.ok(domainsForAccount('partial').every(domain => !fle.includes(domain)))
+    const h = harness()
+    try {
+      const owner = await activateOwner(h, ['fle-a1'])
+      for (const domain of fle) {
+        const saved = await h.request('POST', '/fiches', data(domain))
+        assert.equal(saved.status, 201)
+        assert.deepEqual(saved.body.fiche.domains, [domain])
+        assert.equal((await h.request('POST', '/fiches', data(domain), 'partial')).status, 403)
+        assert.equal((await h.request('POST', '/fiches', data(domain), owner)).status, domain === 'fle-a1' ? 201 : 403)
+      }
+      assert.equal((await h.request('POST', '/fiches', data('fle-a1', 'fle-a2'), owner)).status, 403)
+      assert.deepEqual((await h.request('GET', '/fiches', undefined, owner)).body.fiches.map(f => f.domains), [['fle-a1']])
+    } finally { h.close() }
+  })
+
   await test('Full accède au catalogue hors Logistique malgré une ancienne configuration', async () => {
     const { domainsForAccount, ACCESS_DOMAIN_OPTIONS } = await clientAccess('algèbre,logistique-cfc')
     assert.deepEqual(domainsForAccount('full'), ACCESS_DOMAIN_OPTIONS.map(({ id }) => id)

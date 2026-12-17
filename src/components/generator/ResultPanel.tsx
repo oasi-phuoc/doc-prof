@@ -1,3 +1,4 @@
+import { isFleDomain } from '@/fle/domains'
 import type { WorksheetSheetProps } from './WorksheetSheet'
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefCallback, type RefObject } from 'react'
@@ -351,7 +352,7 @@ export function ResultPanel({
         isTcf || sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
       }
       interactiveTcfPageBreaks={
-        sheet.domain === 'grammaire' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || sheet.domain === 'santé' || isLogistiqueDomain(sheet.domain) || isTcf ||
+        isFleDomain(sheet.domain) || sheet.domain === 'grammaire' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || sheet.domain === 'santé' || isLogistiqueDomain(sheet.domain) || isTcf ||
         pageExerciseBlocks.some(
           (block) =>
             block.grammarPresentation==='document-set' || block.grammarPresentation==='scenario-set' ||
@@ -674,7 +675,7 @@ export function ResultPanel({
                                 left?.domain === 'société' || right?.domain === 'société' ||
                                 left?.domain === 'vie-scolaire' || right?.domain === 'vie-scolaire' ||
                                 (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)}
-                              interactiveTcfPageBreaks={domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
+                              interactiveTcfPageBreaks={isFleDomain(domain) || domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
                                 isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||
                                   block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType))}
                               {...sheetProps}

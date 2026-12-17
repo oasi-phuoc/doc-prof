@@ -50,6 +50,7 @@ import { isSanteType } from '@/sante/types'
 import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
 import { isSanteOrderType } from '@/sante/phrases'
 import { santeReadingBank } from '@/sante/reading'
+import { fleActivity } from '@/fle/catalog'
 import { isAcmType } from '@/acm/types'
 import {
   blockPointsTotal,
@@ -273,7 +274,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const quantityId = useId()
   const [formatNotice, setFormatNotice] = useState('')
   const santeReading = Boolean(santeReadingBank(activeBlock.exerciseType))
-  if (soutienKind === 'memo-son' || isAcmType(activeBlock.exerciseType) ||
+  const fle = fleActivity(activeBlock.exerciseType)
+  if (fle && fle.kind !== 'drill' || soutienKind === 'memo-son' || isAcmType(activeBlock.exerciseType) ||
     isSanteType(activeBlock.exerciseType) && !santeReading && !isSanteOrderType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
       !santePracticeForType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)

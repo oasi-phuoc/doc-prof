@@ -1,3 +1,4 @@
+import type { FleDomain } from '@/fle/domains'
 import type { GrammarCoStatement } from '@/grammaire/exercises/co-true-false'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 
@@ -11,6 +12,7 @@ export type Domain =
   | 'gattegno'
   | 'jeux'
   | 'calligraphie'
+  | FleDomain
   | 'grammaire'
   | 'vocabulaire'
   | 'société'
@@ -507,6 +509,7 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
+  flePage?: { typeId: string; variant: number }
   algebraEvaluationTable?: { expression: string; inputs: string[]; values: string[] }
   aliciaVoca?: import('@/alicia/voca').AliciaVoca
   comparison?: import('./comparison').ComparisonActivity
@@ -1108,6 +1111,7 @@ export type RealMapSettings = {
 export type PerimeterOutlineColor = 'black' | 'blue' | 'green' | 'purple' | 'varied'
 
 export type ExerciseBlock = {
+  fleResourceKey?: string
   countingFrenchCase?: number
   countingChoiceCount?: number
   countingCollectionTemplate?: import('./counting-collections').CountingCollectionTemplate

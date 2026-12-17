@@ -1,4 +1,5 @@
 import raw from './data/etre.json'
+import { flePracticeBanks } from './fle-practice'
 import specialEr from './data/er-particuliers.json'
 import pastContrast from './data/imparfait-ou-pc.json'
 import directObjects from './data/i4.json'
@@ -161,7 +162,7 @@ export const GRAMMAR_ACTIVE_BANKS = [
   ...GRAMMAR_PILOT_BANKS,
   // Ces quatre séries illustrées A2 complètent les 601 offres du programme pilote.
   ...newIllustratedOralA2.additional as GrammarBank[],
-  ...pdfExerciseBanks,
+  ...pdfExerciseBanks, ...flePracticeBanks,
   ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
   ...foundationDecks, ...practiceDecks, ...bonjourDecks,
   ...progressiveA1, ...progressiveA2Forms, ...progressiveA2Sentences, ...progressiveB1,

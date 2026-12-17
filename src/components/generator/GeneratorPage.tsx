@@ -1,3 +1,4 @@
+import { isFleDomain } from '@/fle/domains'
 import { mergeActivityLayout } from '@/math/activity-spacing'
 import { WorksheetMarginsFields } from './WorksheetMarginsFields'
 import type { WorksheetSettingsScope } from './FreeNumberControls'
@@ -153,6 +154,7 @@ export function GeneratorPage({
   const [institutional, setInstitutional] = useState<InstitutionalHeader>(() => {
     const domain = pages[0]?.domain ?? initialDomain
     const defaults = { ...DEFAULT_INSTITUTIONAL, sheetDate: currentSheetDate(),
+      ...(isFleDomain(domain) ? { course: 'Français' } : {}),
       ...(isLogistiqueDomain(domain) || domain === LOGISTIQUE_PQ_DOMAIN ? { course: 'Logistique' } : {}) }
     if (openedFiche) return { ...defaults, ...openedFiche.recipe.institutional }
     if (initialSeries) return { ...defaults, course: 'Français', documentTitle: initialSeries.title }

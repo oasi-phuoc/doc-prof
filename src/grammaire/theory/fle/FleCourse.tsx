@@ -12,12 +12,13 @@ const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
 
 export type FlePosition = { lessonId: string; index: number; skill: GrammarSkill; b1: boolean; selection: string; wholeLevel: boolean }
 type CourseProps = {
+  initialLesson?: Course
   position?: FlePosition
   onUse?: (choice: FleChoice, position: FlePosition) => void
 }
 
-export function FleCourse({ onClose, onUse, position }: CourseProps & { onClose?: () => void }) {
-  const [lesson, setLesson] = useState(courses.find(l => l.id === position?.lessonId) ?? courses[0])
+export function FleCourse({ onClose, onUse, position, initialLesson }: CourseProps & { onClose?: () => void }) {
+  const [lesson, setLesson] = useState(initialLesson ?? courses.find(l => l.id === position?.lessonId) ?? courses[0])
   const [focus, setFocus] = useState<GrammarSkill | ''>('')
   const [index, setIndex] = useState(position?.index ?? 0)
   const [skill, setSkill] = useState<GrammarSkill>(position?.skill ?? 'CO')
@@ -92,13 +93,13 @@ export function FleCourse({ onClose, onUse, position }: CourseProps & { onClose?
         <div className="fle-title"><strong>Cours FLE</strong>
           {onClose && <button type="button" onClick={onClose}>Fermer</button>}
         </div>
-        <div className="fle-switch">
+        {!initialLesson && <div className="fle-switch">
           {['A1', 'A2'].map(level => <button type="button" key={level} aria-pressed={!b1 && lesson.level === level}
             onClick={() => { if (b1 || level !== lesson.level) changeLesson(courses.find(l => l.level === level)!) }}>FLE {level}</button>)}
           {onUse && <button type="button" aria-pressed={b1} onClick={() => {
             if (!b1) { setB1(true); setSkill('CO') }
           }}>FLE B1</button>}
-        </div>
+        </div>}
         {b1 ? <>
           <strong>Communication</strong>
           <p>Les quatre compétences sont disponibles. Les leçons de vocabulaire et de grammaire restent à répartir.</p>

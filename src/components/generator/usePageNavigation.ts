@@ -1,3 +1,4 @@
+import { isFleDomain } from '@/fle/domains'
 import { PRIORITY_PLACE_GROUPS } from '@/math/priority-calculation'
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
 import { ADDITION_THEORY, isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
@@ -528,7 +529,7 @@ export function usePageNavigation({
     if (
       next === 'français' ||
       next === 'gattegno' ||
-      next === 'grammaire' ||
+      isFleDomain(next) || next === 'grammaire' ||
       next === 'vocabulaire' ||
       next === 'société' ||
       next === 'vie-scolaire' ||

@@ -7,10 +7,7 @@ import type { Course, Sheet } from './course'
 import recommendations from './supports.json'
 import exercises from './entrainements.json'
 
-export const skills = {
-  CO: 'Compréhension orale', CE: 'Compréhension écrite',
-  PO: 'Production orale', PE: 'Production écrite',
-} as const
+export { fleSkills as skills } from '@/fle/catalog'
 const byLesson: Record<string, Record<GrammarSkill, string[]>> = recommendations
 const bySheet: Record<string, string[]> = exercises
 

@@ -1,3 +1,4 @@
+import { FLE_DOMAIN_OPTIONS } from '../../../src/fle/domains'
 import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../../../src/fiches/libre-metadata'
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
 import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '../../../src/logistique/domains'
@@ -68,6 +69,7 @@ const ALL_DOMAINS = [
   'gattegno',
   'jeux',
   'calligraphie',
+  ...FLE_DOMAIN_OPTIONS.map(({ id }) => id),
   'grammaire',
   'logique',
   ...LOGISTIQUE_DOMAIN_OPTIONS.map(({ id }) => id),

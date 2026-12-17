@@ -52,6 +52,8 @@ import { ceFalcTextFor } from '@/tcf/ce-falc'
 import { cfrMatchingFor, cfrPreparedMatching, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
+import { fleActivity } from '@/fle/catalog'
+import { FleActivityFields } from './FleActivityFields'
 import type { FlePosition } from '@/grammaire/theory/fle/FleCourse'
 import type { FleChoice } from '@/grammaire/theory/fle/banks'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
@@ -246,6 +248,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     isQuadType,
     quadPool,
   } = p
+  const fle = fleActivity(activeBlock.exerciseType)
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
   const storyVariants = geometryStoryVariants(activeBlock.exerciseType)
   const problemOperation = groupedProblemOperationFilter(activeBlock.exerciseType, activeBlock.problemSelection)
@@ -443,7 +446,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               </div>
               <div className="activity-settings-pair">
               {logisticsDomain && subthemeField}
-              {activePage.domain === 'acm' ? (
+              {fle ? <FleActivityFields key={fle.topic} activity={fle} block={activeBlock} update={updatePage} />
+                : activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
                   exerciseType={activeBlock.exerciseType}

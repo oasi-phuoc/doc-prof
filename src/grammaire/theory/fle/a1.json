@@ -6,10 +6,10 @@
     "lesson": "Enchanté !",
     "n": 1,
     "titre": "Le verbe être au présent",
-    "objectif": "Je me présente et je dis où je suis.",
-    "mot": "Un métier, c’est un travail.",
+    "objectif": "Je dis qui je suis et où je suis.",
+    "mot": "Une couturière fait des vêtements.",
     "rappel": "Je m’appelle Sara.",
-    "scene": ["Bonjour, je [suis] Sara.", "Bonjour Sara, je [suis] Karim."],
+    "scene": ["Bonjour, je [suis] Sara. Et toi ?", "Moi, je [suis] Karim."],
     "regle": ["Avec [être], je dis qui je suis et où je suis.", "Je peux aussi dire comment je me sens."],
     "formes": [
       ["Je", "[suis] couturière."],
@@ -19,7 +19,7 @@
       ["Vous", "[êtes] à l’accueil."],
       ["Ils, elles", "[sont] à la gare."]
     ],
-    "usage": ["Sara [est] à l’école.", "Elle [est] contente."],
+    "usage": ["Sara [est] couturière.", "Elle [est] contente."],
     "attention": "Pour dire mon âge, je dis « J’ai 24 ans. »",
     "bilan": "On [est] en classe = nous [sommes] en classe.",
     "qcm": [
@@ -28,10 +28,10 @@
       ["Sara et Karim … en classe.", "sont", "est", "êtes"]
     ],
     "phrases": ["Sara, quel est votre métier ?", "Je suis couturière.", "Je suis à l’accueil.", "Je suis dans le groupe du lundi."],
-    "production": ["Présente Sara et son métier.", "Sara est couturière."],
-    "contextes": ["Ma photo est sur ma carte d’identité.", "Les lettres de l’alphabet sont ici.", "Voici le drapeau. Il est grand."],
-    "image": "/lib/images/grammaire/falc/etre/dialogue-rencontre.webp",
-    "alt": "Deux adultes font connaissance."
+    "production": ["Dis quel est le métier de Sara.", "Sara est couturière."],
+    "contextes": ["Ma photo est sur ma carte d’identité.", "Les lettres sont dans l’ordre de l’alphabet.", "Voici le drapeau. Il est grand."],
+    "image": "/lib/images/grammaire/fle/etre-rencontre.webp",
+    "alt": "Sara se présente, la main sur la poitrine. Karim lui sourit."
   },
   {
     "id": "a1-l01-2",
@@ -43,8 +43,8 @@
     "objectif": "Je dis mon âge et ce que j’ai.",
     "mot": "Un badge est une carte avec mon nom.",
     "rappel": "Je suis Sara Ali.",
-    "scene": ["J’[ai] un badge sans prénom.", "Vous [avez] un stylo ?"],
-    "regle": ["Pour dire mon âge, j’utilise [avoir].", "Je peux aussi dire ce que j’[ai]."],
+    "scene": ["J’[ai] un badge. Il manque mon prénom.", "Vous [avez] un stylo ?"],
+    "regle": ["Avec [avoir], je dis mon âge.", "Je dis aussi ce que j’[ai] avec moi."],
     "formes": [
       ["J’", "[ai] 24 ans."],
       ["Tu", "[as] un badge."],
@@ -53,8 +53,8 @@
       ["Vous", "[avez] une carte."],
       ["Ils, elles", "[ont] un rendez-vous."]
     ],
-    "usage": ["Karim [a] 30 ans.", "Sara et Karim [ont] cours lundi."],
-    "attention": "Devant [ai], « je » devient « j’ ».",
+    "usage": ["Karim [a] 30 ans.", "Sara et Karim [ont] chacun un badge."],
+    "attention": "Devant [ai], « je » devient « j’ ». J’[ai] 24 ans.",
     "bilan": "Je suis couturière et j’[ai] 24 ans.",
     "qcm": [
       ["J’… 24 ans.", "ai", "as", "a"],
@@ -62,10 +62,10 @@
       ["Sara et Karim … un badge.", "ont", "a", "avez"]
     ],
     "phrases": ["Sara, quel âge avez-vous ?", "J’ai 24 ans.", "J’ai un badge.", "J’ai cours lundi."],
-    "production": ["Donne un âge à ton personnage.", "Mon personnage a 24 ans."],
-    "contextes": ["J’ai ma carte d’identité.", "Tu as les lettres de l’alphabet.", "Nous avons un drapeau."],
-    "image": "/lib/images/grammaire/theorie/donner-son-age-au-guichet.webp",
-    "alt": "Une personne donne son âge au guichet."
+    "production": ["Présente une personne et donne son âge.", "Sara a 24 ans."],
+    "contextes": ["J’ai ma carte d’identité.", "L’alphabet français a 26 lettres.", "Nous avons un drapeau."],
+    "image": "/lib/images/grammaire/fle/avoir-badge.webp",
+    "alt": "Sara montre son badge vide. Karim lui tend un stylo."
   },
   {
     "id": "a1-l02-1",
@@ -74,11 +74,11 @@
     "lesson": "C’est qui ?",
     "n": 2,
     "titre": "Mon, ma, mes et les autres formes",
-    "objectif": "Je présente les membres de ma famille.",
-    "mot": "Un possessif indique un lien, comme [ma] sœur.",
+    "objectif": "Je présente ma famille.",
+    "mot": "« [Ma] sœur » veut dire que je parle de ma famille.",
     "rappel": "Noé a une sœur et un frère.",
     "scene": ["Qui est sur la photo, Noé ?", "Voici [ma] sœur Lina et [mon] frère Luc."],
-    "regle": ["Je dis [mon] frère ou [ma] sœur.", "Pour plusieurs personnes, je dis [mes] parents."],
+    "regle": ["Un frère → [mon] frère. Une sœur → [ma] sœur.", "Plusieurs frères ou sœurs → [mes] frères, [mes] sœurs."],
     "formes": [
       ["Moi", "[mon] père, [ma] mère, [mes] parents"],
       ["Toi", "[ton] père, [ta] mère, [tes] parents"],
@@ -87,7 +87,7 @@
       ["Vous", "[votre] sœur, [vos] frères"],
       ["Eux ou elles", "[leur] sœur, [leurs] frères"]
     ],
-    "usage": ["Lina porte [ses] lunettes.", "Elle a les cheveux courts."],
+    "usage": ["Voici Lina et [son] frère Luc.", "Lina porte [ses] lunettes de soleil."],
     "attention": "Devant « amie », je dis [mon] amie.",
     "bilan": "Voici [mon] père, [ma] mère et [mes] frères.",
     "qcm": [
@@ -108,11 +108,11 @@
     "lesson": "Je vous invite.",
     "n": 3,
     "titre": "Les verbes en -er au présent",
-    "objectif": "Je dis qui apporte quoi au repas.",
-    "mot": "Inviter, c’est proposer à quelqu’un de venir.",
+    "objectif": "Je dis ce que j’apporte au repas.",
+    "mot": "Un buffet est un repas où chacun se sert.",
     "rappel": "Le repas est samedi.",
     "scene": ["J’invit[e] les voisins au repas.", "J’apport[e] du pain pour le buffet."],
-    "regle": ["Dans « apporter », j’enlève [-er].", "J’ajoute la fin qui va avec je, tu, il…"],
+    "regle": ["Dans « apporter », j’enlève [-er]. Il reste « apport ».", "Avec « tu », j’ajoute [-es]. Tu apport[es] du pain."],
     "formes": [
       ["J’", "apport[e] du pain."],
       ["Tu", "apport[es] du jus."],
@@ -121,8 +121,8 @@
       ["Vous", "apport[ez] un gâteau."],
       ["Ils, elles", "apport[ent] des boissons."]
     ],
-    "usage": ["Tu travaill[es] samedi matin.", "Vous invit[ez] aussi les enfants."],
-    "attention": "Dans « nous partag[eons] », je garde le e.",
+    "usage": ["Nous apport[ons] des fruits.", "Vous invit[ez] aussi les enfants."],
+    "attention": "Avec « partager », j’ajoute un [e]. Nous partag[e]ons.",
     "bilan": "J’apport[e] le pain et tu apport[es] le jus.",
     "qcm": [
       ["Tu … du pain pour samedi ?", "apportes", "apporte", "apportez"],
@@ -142,8 +142,8 @@
     "lesson": "Je vous invite.",
     "n": 3,
     "titre": "Dire non avec ne… pas",
-    "objectif": "Je dis que je ne peux pas venir au repas.",
-    "mot": "Refuser, c’est dire non à une proposition.",
+    "objectif": "Je refuse une invitation.",
+    "mot": "Refuser, c’est dire non.",
     "rappel": "Je travaille samedi.",
     "scene": ["Tu viens au repas à 18 h ?", "Merci, mais je [ne] peux [pas] venir."],
     "regle": ["Je place [ne] avant le verbe.", "Je place [pas] après le verbe."],
@@ -154,15 +154,15 @@
       ["Il est libre.", "Il [n’]est [pas] libre."]
     ],
     "usage": ["Nous [ne] travaillons [pas] le soir.", "Je [n’]invite [pas] les voisins ce soir."],
-    "attention": "Devant « apporte », [ne] devient [n’].",
-    "bilan": "Je [ne] viens [pas] samedi.",
+    "attention": "[Ne] devient [n’] devant « apporte » ou « est ».",
+    "bilan": "Je viens samedi. → Je [ne] viens [pas] samedi.",
     "qcm": [
       ["Je … au repas.", "ne viens pas", "viens ne pas", "ne pas viens"],
       ["Tu ne … samedi.", "travailles pas", "pas travailles", "travailles ne"],
       ["Elle … de jus.", "n’apporte pas", "ne apporte pas", "n’apportes pas"]
     ],
     "phrases": ["Tu refuses une invitation au repas de 18 h.", "Merci, mais je ne peux pas venir.", "Merci, je viens à 18 h.", "Merci, je serai là pour le repas."],
-    "production": ["Refuse le repas avec « ne… pas ».", "Merci, je ne peux pas venir samedi."],
+    "production": ["Refuse l’invitation avec « ne… pas ».", "Merci, je ne peux pas venir samedi."],
     "contextes": ["Je ne mange pas de gâteau.", "Je n’ai pas de calendrier.", "L’horloge ne marche pas."],
     "image": "/lib/images/grammaire/theorie/decliner-linvitation-au-repas.webp",
     "alt": "Une personne refuse une invitation à un repas."
@@ -178,7 +178,7 @@
     "mot": "Un article est un petit mot comme [un] ou [le].",
     "rappel": "J’habite rue du Lac, au numéro 8.",
     "scene": ["Il y a [un] ascenseur dans l’entrée.", "[L’]ascenseur est à droite."],
-    "regle": ["Je présente [une] porte pour la première fois.", "Je dis [la] porte pour parler de la même porte."],
+    "regle": ["Je parle d’une porte pour la première fois.", "Je dis « [une] porte », puis « [la] porte »."],
     "formes": [
       ["un bâtiment", "[le] bâtiment"],
       ["une porte", "[la] porte"],
@@ -188,7 +188,7 @@
       ["des fenêtres", "[les] fenêtres"]
     ],
     "usage": ["Il y a [des] boîtes aux lettres.", "[Les] boîtes aux lettres sont dans le hall."],
-    "attention": "Devant « appartement », [le] devient [l’].",
+    "attention": "Je dis [l’]étage et [l’]entrée.",
     "bilan": "Je vois [une] porte. [La] porte est à gauche.",
     "qcm": [
       ["Je vois … porte à gauche.", "une", "un", "des"],
@@ -196,7 +196,7 @@
       ["Je vois deux noms. … noms sont sur la boîte.", "Les", "La", "Le"]
     ],
     "phrases": ["Quelle est la porte de M. Rey ?", "C’est la porte de gauche.", "Il y a un ascenseur.", "La boîte porte deux noms."],
-    "production": ["Présente une pièce. Décris-la ensuite.", "Voici une chambre. La chambre est claire."],
+    "production": ["Nomme une pièce. Puis décris cette pièce.", "Voici une chambre. La chambre est claire."],
     "contextes": ["Il y a un balcon.", "Voici la salle de bains.", "La cuisine est grande."],
     "image": "/lib/images/vocabulaire/maison/ascenseur.webp",
     "alt": "Un ascenseur."
@@ -209,10 +209,10 @@
     "n": 5,
     "titre": "Le verbe venir au présent",
     "objectif": "Je dis à quelle heure le serrurier arrive.",
-    "mot": "Le serrurier répare les serrures des portes.",
+    "mot": "Un serrurier répare des serrures.",
     "rappel": "Ma porte est bloquée.",
     "scene": ["Vous [venez] à quelle heure ?", "Je [viens] à 14 h."],
-    "regle": ["Le serrurier [vient] chez moi.", "Il se déplace pour me rejoindre."],
+    "regle": ["Je suis chez moi. Le serrurier [vient] chez moi.", "Il arrive là où je suis."],
     "formes": [
       ["Je", "[viens] à 14 h."],
       ["Tu", "[viens] chez moi."],
@@ -222,15 +222,15 @@
       ["Ils, elles", "[viennent] lundi."]
     ],
     "usage": ["Le serrurier [vient] cet après-midi.", "Mes voisins [viennent] m’aider."],
-    "attention": "J’écris deux n dans « ils [viennent] ».",
+    "attention": "J’écris 2 « n » dans « ils [viennent] ».",
     "bilan": "Je [viens], tu [viens], le serrurier [vient].",
     "qcm": [
       ["Je … à 14 h.", "viens", "vient", "venez"],
       ["Vous … chez moi aujourd’hui ?", "venez", "venons", "viennent"],
       ["Le serrurier et son collègue … à 14 h.", "viennent", "vient", "venons"]
     ],
-    "phrases": ["À quelle heure venez-vous réparer la porte ?", "Je viens à 14 h.", "Je viens avec mes outils.", "Je viens en voiture."],
-    "production": ["Annonce l’heure de ta visite.", "Je viens à 15 h."],
+    "phrases": ["Vous venez à quelle heure ?", "Je viens à 14 h.", "Je viens avec mes outils.", "Je viens en voiture."],
+    "production": ["Dis à quelle heure tu viens.", "Je viens à 15 h."],
     "contextes": ["Je viens réparer la serrure.", "Vous venez ouvrir la porte ?", "Il vient chercher sa clé."],
     "image": "/lib/images/grammaire/theorie/source/action-telephoner.webp",
     "alt": "Une personne téléphone."
@@ -243,10 +243,10 @@
     "n": 5,
     "titre": "Le verbe pouvoir au présent",
     "objectif": "Je demande de l’aide pour ouvrir ma porte.",
-    "mot": "Une panne, c’est quand un appareil s’arrête.",
+    "mot": "Un serrurier peut ouvrir une porte bloquée.",
     "rappel": "Le serrurier vient à 14 h.",
-    "scene": ["Vous [pouvez] ouvrir ma porte ?", "Oui, je [peux] venir cet après-midi."],
-    "regle": ["Avec [pouvoir], je dis ce qui est possible.", "Après [pouvoir], le verbe reste comme « venir »."],
+    "scene": ["Vous [pouvez] ouvrir ma porte ?", "Oui, je [peux] venir à 14 h."],
+    "regle": ["Avec [pouvoir], je dis ce qui est possible.", "Je [peux] venir. Tu [peux] venir. « Venir » reste le même."],
     "formes": [
       ["Je", "[peux] attendre."],
       ["Tu", "[peux] entrer."],
@@ -255,16 +255,16 @@
       ["Vous", "[pouvez] ouvrir la porte."],
       ["Ils, elles", "[peuvent] aider."]
     ],
-    "usage": ["Je [peux] attendre près de la loge.", "Nous [pouvons] vous donner l’adresse."],
-    "attention": "Je [peux] et il [peut] ont le même son.",
+    "usage": ["Je [peux] attendre chez ma voisine.", "Nous [pouvons] vous donner l’adresse."],
+    "attention": "« [Peux] » et « [peut] » ont le même son.",
     "bilan": "Le serrurier [peut] venir à 14 h.",
     "qcm": [
-      ["Je … attendre près de la loge.", "peux", "peut", "pouvez"],
+      ["Je … attendre dans le hall.", "peux", "peut", "pouvez"],
       ["Le serrurier … venir à 14 h.", "peut", "peux", "peuvent"],
       ["Vous pouvez … la porte ?", "ouvrir", "ouvrez", "ouvrons"]
     ],
-    "phrases": ["Où est-ce que je peux attendre le serrurier ?", "Vous pouvez attendre près de la loge.", "Vous pouvez appeler le serrurier.", "Il peut venir à 14 h."],
-    "production": ["Demande de l’aide pour la porte.", "Vous pouvez ouvrir la porte ?"],
+    "phrases": ["Où est-ce que je peux attendre ?", "Vous pouvez attendre dans le hall.", "Le serrurier peut venir à 14 h.", "Je peux vous donner son numéro."],
+    "production": ["Demande de l’aide pour ouvrir la porte.", "Vous pouvez ouvrir la porte ?"],
     "contextes": ["On peut changer la serrure.", "Vous pouvez fermer la porte ?", "Je peux emprunter la clé ?"],
     "image": "/lib/images/grammaire/theorie/demander-douvrir-une-porte.webp",
     "alt": "Une personne demande de l’aide pour ouvrir une porte."
@@ -277,10 +277,10 @@
     "n": 5,
     "titre": "Le verbe prendre au présent",
     "objectif": "Je prends rendez-vous pour une réparation.",
-    "mot": "Une clé sert à ouvrir une porte.",
+    "mot": "Pour un rendez-vous, on choisit un jour et une heure.",
     "rappel": "Le serrurier peut venir aujourd’hui.",
-    "scene": ["Je [prends] rendez-vous pour ma porte.", "D’accord, je [prends] votre adresse."],
-    "regle": ["Je [prends] ma clé dans mon sac.", "Je [prends] aussi rendez-vous par téléphone."],
+    "scene": ["Je [prends] rendez-vous pour ma porte.", "D’accord. Je [prends] votre adresse."],
+    "regle": ["Je [prends] un objet, par exemple ma clé.", "Je peux aussi [prendre] rendez-vous."],
     "formes": [
       ["Je", "[prends] ma clé."],
       ["Tu", "[prends] ton téléphone."],
@@ -291,15 +291,15 @@
     ],
     "usage": ["Je [prends] un stylo pour noter l’heure.", "Les voisins [prennent] l’escalier."],
     "attention": "Avec « nous », le d disparaît. Nous [prenons].",
-    "bilan": "Je [prends] ma clé et je sors.",
+    "bilan": "Je [prends] rendez-vous. Nous [prenons] rendez-vous.",
     "qcm": [
       ["Je … ma clé dans mon sac.", "prends", "prend", "prenez"],
       ["Nous … rendez-vous par téléphone.", "prenons", "prenez", "prennent"],
       ["Les serruriers … leurs outils.", "prennent", "prend", "prends"]
     ],
-    "phrases": ["Comment prenez-vous rendez-vous ?", "Je prends rendez-vous par téléphone.", "Je prends rendez-vous pour ma porte.", "Je prends rendez-vous avec le serrurier."],
+    "phrases": ["Vous prenez rendez-vous comment ?", "Je téléphone au serrurier.", "Je prends rendez-vous à 14 h.", "Le serrurier vient chez moi."],
     "production": ["Dis comment tu prends rendez-vous.", "Je prends rendez-vous par téléphone."],
-    "contextes": ["Il prend une serrure neuve.", "Je prends la porte de sortie.", "Vous prenez la clé."],
+    "contextes": ["Il prend une serrure neuve.", "Je prends la porte de gauche.", "Vous prenez la clé."],
     "image": "/lib/images/grammaire/theorie/consulter-son-agenda-avant-de-partir.webp",
     "alt": "Une personne consulte son agenda."
   },
@@ -314,23 +314,23 @@
     "mot": "Une consigne dit ce qu’il faut faire.",
     "rappel": "Le local à vélos est dans la cour.",
     "scene": ["Où est-ce que je laisse mon vélo ?", "[Rangez] votre vélo dans le local."],
-    "regle": ["L’impératif sert à donner un conseil ou un ordre.", "Je dis « [Rangez] » sans dire « vous »."],
+    "regle": ["Pour donner une consigne, j’utilise l’impératif.", "Je dis « [Rangez] votre vélo » sans dire « vous »."],
     "formes": [
       ["Tu ranges ton vélo.", "[Range] ton vélo."],
-      ["Nous rangeons nos vélos.", "[Rangeons] nos vélos."],
-      ["Vous rangez votre vélo.", "[Rangez] votre vélo."],
+      ["Nous rangeons tout.", "[Rangeons] tout."],
+      ["Vous rangez tout.", "[Rangez] tout."],
       ["Tu mets ton nom.", "[Mets] ton nom."],
-      ["Vous mettez votre nom.", "[Mettez] votre nom."]
+      ["Vous entrez ici.", "[Entrez] ici."]
     ],
     "usage": ["[Mettez] votre nom sur la boîte aux lettres.", "Après 22 h, [évitez] le bruit."],
-    "attention": "J’écris « tu ranges » mais « [range] ton vélo ».",
+    "attention": "Dans « [Range] ton vélo », j’enlève le s de « tu ranges ».",
     "bilan": "[Range] ton vélo. [Rangez] votre vélo.",
     "qcm": [
       ["… ton vélo dans le local.", "Range", "Ranges", "Rangent"],
       ["… votre nom sur la boîte aux lettres.", "Mettez", "Mettent", "Met"],
       ["Tous ensemble, … nos vélos.", "rangeons", "ranges", "rangent"]
     ],
-    "phrases": ["Où dois-je ranger mon vélo ?", "Rangez votre vélo dans le local de la cour.", "Mettez votre nom sur la boîte.", "Évitez le bruit après 22 h."],
+    "phrases": ["Je range mon vélo où ?", "Rangez votre vélo dans le local de la cour.", "Mettez votre nom sur la boîte.", "Évitez le bruit après 22 h."],
     "production": ["Donne une consigne pour le hall.", "Fermez la porte, s’il vous plaît."],
     "contextes": ["Prenez l’ascenseur.", "Gardez le chien en laisse.", "Videz la poubelle."],
     "image": "/lib/images/vie-scolaire/immeuble/ranger-le-velo.webp",
@@ -347,16 +347,16 @@
     "mot": "Retirer ma carte, c’est venir la chercher.",
     "rappel": "Je demande une carte à l’école.",
     "scene": ["[Où] est le secrétariat ?", "Il est en salle 4."],
-    "regle": ["Pour un lieu, je demande « [où] ? ».", "Pour un moment, je demande « [quand] ? »."],
+    "regle": ["[Où] ? La réponse donne un lieu.", "[Quand] ? La réponse donne un moment."],
     "formes": [
       ["Une personne", "[Qui] a un stylo ?"],
       ["Une chose", "Je dois apporter [quoi] ?"],
       ["Un lieu", "[Où] est l’accueil ?"],
       ["Un moment", "Je peux venir [quand] ?"],
       ["Un prix", "La carte coûte [combien] ?"],
-      ["Une façon de faire", "[Comment] remplir ce formulaire ?"]
+      ["Une façon de faire", "[Comment] remplir cette fiche ?"]
     ],
-    "usage": ["Ma carte sera prête à [quelle] heure ?", "Demain à 11 h."],
+    "usage": ["Je peux venir à [quelle] heure ?", "Tu peux venir demain à 11 h."],
     "attention": "Je dis « [quelle] » devant « heure ».",
     "bilan": "Je viens [quand] ? Je vais [où] ?",
     "qcm": [
@@ -364,8 +364,8 @@
       ["La carte coûte … ? Elle est gratuite.", "combien", "où", "qui"],
       ["Je peux venir à … heure ? À 11 h.", "quelle", "quand", "comment"]
     ],
-    "phrases": ["La réponse est « Demain à 11 h. »", "Quand ma carte sera-t-elle prête ?", "Où est le secrétariat ?", "Qui a un stylo ?"],
-    "production": ["Demande où se trouve la salle 4.", "La salle 4 est où ?"],
+    "phrases": ["La réponse est « Demain à 11 h. »", "Ma carte sera prête quand ?", "Où est le secrétariat ?", "Qui a un stylo ?"],
+    "production": ["Demande où est la salle 4.", "La salle 4 est où ?"],
     "contextes": ["Qui est le nouvel étudiant ?", "Où est le livre ?", "Comment lire mon emploi du temps ?"],
     "image": "/lib/images/vie-scolaire/lieux/demander-au-secretariat.webp",
     "alt": "Une personne se renseigne au secrétariat."
@@ -378,8 +378,8 @@
     "n": 8,
     "titre": "Les verbes pronominaux du matin",
     "objectif": "Je dis à quelle heure je me prépare.",
-    "mot": "Une habitude, c’est ce que je fais souvent.",
-    "rappel": "Lina prend le bus à 7 h 30. Yan part à 8 h.",
+    "mot": "Se préparer, c’est par exemple se laver et s’habiller.",
+    "rappel": "Lina prend le bus à 7 h 30.",
     "scene": ["Lina, tu [te] prépares à quelle heure ?", "Je [me] prépare à 7 h, avant toi."],
     "regle": ["Je mets [me] entre « je » et « prépare ».", "Avec « tu », je dis « tu [te] prépares »."],
     "formes": [
@@ -391,14 +391,14 @@
       ["Ils, elles", "[se] préparent avant le repas."]
     ],
     "usage": ["Lina [se] lave et [s’]habille.", "Yan [se] brosse les dents à 7 h 15."],
-    "attention": "Devant « habille », [me] devient [m’].",
-    "bilan": "Je [me] lave. Je [m’]habille.",
+    "attention": "Je [me] lave. Devant « habille », [me] devient [m’].",
+    "bilan": "Je [m’]habille. Tu [t’]habilles. Elle [s’]habille.",
     "qcm": [
       ["Je … à 7 h.", "me prépare", "se prépare", "me prépares"],
       ["Tu … après Lina.", "t’habilles", "t’habille", "te habilles"],
       ["Lina et Yan … les dents.", "se brossent", "se brosse", "vous brossez"]
     ],
-    "phrases": ["Lina se prépare à 7 h et Yan 15 minutes après.", "Yan se prépare à 7 h 15.", "Yan se prépare à 7 h.", "Lina se prépare à 7 h 15."],
+    "phrases": ["Lina se prépare à 7 h. Yan se prépare 15 minutes après.", "Yan se prépare à 7 h 15.", "Yan se prépare à 7 h.", "Lina se prépare à 7 h 15."],
     "production": ["Raconte une action du matin.", "Je me prépare à 7 h."],
     "contextes": ["Je me lève quand le réveil sonne.", "Je me brosse les dents.", "Je m’installe pour le petit déjeuner."],
     "image": "/lib/images/grammaire/theorie/kenza-se-prepare-devant-le-miroir.webp",
@@ -415,7 +415,7 @@
     "mot": "Un adjectif décrit une personne ou une chose.",
     "rappel": "Maya est secrétaire au bureau 3.",
     "scene": ["Comment est ta nouvelle collègue ?", "Maya est [organisée] et [attentive]."],
-    "regle": ["Pour décrire Maya, j’utilise le féminin.", "Souvent, j’ajoute un [e] à la fin du mot."],
+    "regle": ["Pour décrire Maya, j’utilise le féminin.", "Souvent, j’ajoute un [e]. Organisé → organisé[e]."],
     "formes": [
       ["Il est organisé.", "Elle est organisé[e]."],
       ["Il est patient.", "Elle est patient[e]."],
@@ -424,7 +424,7 @@
       ["Il est calme.", "Elle est [calme]."]
     ],
     "usage": ["Maya écoute les visiteurs. Elle est [attentive].", "Elle classe les dossiers. Elle est [organisée]."],
-    "attention": "« [Calme] » a déjà un e. Je garde le même mot.",
+    "attention": "Il est [calme]. Elle est [calme]. Le mot reste le même.",
     "bilan": "Il est sérieux. Elle est [sérieuse].",
     "qcm": [
       ["Maya est … au bureau.", "organisée", "organisé", "organisées"],
@@ -433,7 +433,7 @@
     ],
     "phrases": ["Comment est Maya au travail ?", "Elle est organisée et attentive.", "Elle travaille au bureau 3.", "Elle commence lundi."],
     "production": ["Décris une qualité de Maya.", "Maya est organisée."],
-    "contextes": ["Mon agrafeuse est neuve.", "L’imprimante est prête.", "Mes ciseaux sont neufs."],
+    "contextes": ["Mon agrafeuse est neuve.", "L’imprimante est prête.", "Cette paire de ciseaux est neuve."],
     "image": "/lib/images/grammaire/theorie/presenter-une-collegue.webp",
     "alt": "Une personne présente sa collègue."
   },
@@ -447,8 +447,8 @@
     "objectif": "Je demande à essayer une veste à ma taille.",
     "mot": "S et M sont deux tailles de vêtements.",
     "rappel": "La veste bleue en taille S est trop petite.",
-    "scene": ["Je [voudrais] cette veste en taille M.", "Oui, elle coûte aussi 35 francs."],
-    "regle": ["« Je [voudrais] » sert à demander poliment.", "Avec « [pourriez-vous] », je pose une question."],
+    "scene": ["Je [voudrais] essayer la veste en M.", "Bien sûr. Voici la taille M."],
+    "regle": ["« Je [voudrais] » sert à demander poliment.", "« [Pourriez-vous] » sert à demander un service."],
     "formes": [
       ["Une chose", "Je [voudrais] la veste bleue."],
       ["Une action", "Je [voudrais] essayer la veste."],
@@ -461,9 +461,9 @@
     "qcm": [
       ["Je … la taille M, s’il vous plaît.", "voudrais", "voudrait", "voudriez"],
       ["Je voudrais … cette veste.", "essayer", "essaie", "essayez"],
-      ["… me montrer la veste bleue ?", "Pourriez-vous", "Pourrais-vous", "Pourrait-vous"]
+      ["…-vous me montrer la veste bleue ?", "Pourriez", "Pourrais", "Pourrait"]
     ],
-    "phrases": ["Tu veux la veste bleue en M. Tu as 40 francs.", "Je voudrais la veste bleue en M à 35 francs.", "Je voudrais la veste verte en M à 42 francs.", "Je voudrais la veste bleue en S à 35 francs."],
+    "phrases": ["Tu veux une veste bleue en M. Tu as 40 francs.", "Je voudrais la veste bleue en M à 35 francs.", "Je voudrais la veste verte en M à 42 francs.", "Je voudrais la veste bleue en S à 35 francs."],
     "production": ["Demande poliment une veste en taille M.", "Je voudrais une veste en taille M."],
     "contextes": ["Je voudrais essayer cette robe.", "Je voudrais un pantalon.", "Pourriez-vous me montrer cette écharpe ?"],
     "image": "/lib/images/vocabulaire/vetements/veste.webp",
@@ -477,10 +477,10 @@
     "n": 11,
     "titre": "Du, de la, de l’",
     "objectif": "Je commande un repas à la cantine.",
-    "mot": "Un verre ou un litre indique une quantité.",
+    "mot": "Une quantité, c’est par exemple 1 kilo de riz.",
     "rappel": "Sur le menu, je vois le riz et la salade.",
     "scene": ["Vous voulez [du] riz ?", "Oui, et [de la] salade, s’il vous plaît."],
-    "regle": ["Je ne précise pas la quantité.", "Avec « le », je dis [du]. Avec « la », je dis [de la]."],
+    "regle": ["Avec [du], [de la] et [de l’], je ne dis pas combien.", "Le riz → [du] riz. La salade → [de la] salade."],
     "formes": [
       ["le riz", "Je prends [du] riz."],
       ["la salade", "Je prends [de la] salade."],
@@ -488,16 +488,16 @@
       ["l’huile", "Je prends [de l’]huile."]
     ],
     "usage": ["Je voudrais [du] pain, s’il vous plaît.", "Je bois [de l’]eau avec mon repas."],
-    "attention": "Devant une voyelle ou un h muet, je dis [de l’]eau ou [de l’]huile.",
+    "attention": "L’eau → [de l’]eau. L’huile → [de l’]huile.",
     "bilan": "Je prends [du] riz, [de la] salade et [de l’]eau.",
     "qcm": [
       ["Je prends … riz.", "du", "de la", "de"],
       ["Je voudrais … salade avec mon riz.", "de la", "du", "de"],
       ["Avec mon repas, je bois ….", "de l’eau", "de la eau", "du eau"]
     ],
-    "phrases": ["Tu veux de la salade et de l’eau. Que dis-tu à la cantine ?", "Je voudrais de la salade et de l’eau, s’il vous plaît.", "Je voudrais de la salade et du jus, s’il vous plaît.", "Je voudrais du riz et de l’eau, s’il vous plaît."],
+    "phrases": ["Tu veux de la salade et de l’eau. Que dis-tu ?", "Je voudrais de la salade et de l’eau, s’il vous plaît.", "Je voudrais de la salade et du jus, s’il vous plaît.", "Je voudrais du riz et de l’eau, s’il vous plaît."],
     "production": ["Commande une boisson avec ton repas.", "Je voudrais de l’eau."],
-    "contextes": ["Je voudrais de la carotte râpée.", "Je prends de la poire en dessert.", "Je voudrais de la soupe."],
+    "contextes": ["Il y a de la carotte dans ce jus.", "Il y a de la poire dans ce yaourt.", "Je voudrais de la soupe."],
     "image": "/lib/images/grammaire/communication/g4-09-une-petite-salade-au-comptoir.webp",
     "alt": "Une salade au comptoir."
   },
@@ -512,15 +512,15 @@
     "mot": "Refuser, c’est dire non.",
     "rappel": "Je prends du riz et de la salade.",
     "scene": ["Vous voulez du poulet ?", "Non merci, je [ne] mange [pas de] viande."],
-    "regle": ["Je mets [ne] avant le verbe et [pas] après.", "Ici, du, de la et de l’ deviennent [de] ou [d’] après [pas]."],
+    "regle": ["Je mets [ne] avant le verbe et [pas] après.", "Ici, après [pas], je dis [de] ou [d’]."],
     "formes": [
       ["Je prends du riz.", "Je [ne] prends [pas de] riz."],
-      ["Je prends de la salade.", "Je [ne] prends [pas de] salade."],
+      ["Je veux de la soupe.", "Je [ne] veux [pas de] soupe."],
       ["Je bois de l’eau.", "Je [ne] bois [pas d’]eau."],
       ["Je mets de l’huile.", "Je [ne] mets [pas d’]huile."]
     ],
     "usage": ["Je [ne] mange [pas de] poulet.", "Je [ne] bois [pas de] lait."],
-    "attention": "Devant une voyelle ou un h muet, [de] devient [d’].",
+    "attention": "Je dis [pas d’]eau et [pas d’]huile.",
     "bilan": "Je prends du riz. Je [ne] prends [pas de] pain.",
     "qcm": [
       ["Je ne prends … viande.", "pas de", "pas du", "pas des"],
@@ -528,7 +528,7 @@
       ["Je ne mets … sur ma salade.", "pas d’huile", "pas de huile", "pas du huile"]
     ],
     "phrases": ["Tu acceptes le riz et tu refuses le poulet. Que dis-tu ?", "Je prends du riz, mais je ne prends pas de poulet.", "Je prends du poulet, mais je ne prends pas de riz.", "Je prends du riz et du poulet, merci."],
-    "production": ["Dis ce que ton personnage refuse.", "Il ne veut pas de poulet."],
+    "production": ["Dis ce que tu refuses à la cantine.", "Je ne veux pas de poulet."],
     "contextes": ["Je ne mange pas de carottes.", "Je ne veux pas de poire.", "Je ne prends pas de soupe."],
     "image": "/lib/images/grammaire/communication/g4-08-deux-filets-de-poulet-au-comptoir.webp",
     "alt": "Deux filets de poulet."
@@ -540,11 +540,11 @@
     "lesson": "Une tarte pour combien ?",
     "n": 12,
     "titre": "Les quantités à la boulangerie",
-    "objectif": "Je commande la quantité qu’il faut.",
-    "mot": "Une part, c’est un morceau de tarte ou de gâteau.",
+    "objectif": "Je commande du pain et des parts de tarte.",
+    "mot": "Une part de tarte, c’est un morceau de tarte.",
     "rappel": "Je voudrais une tarte aux pommes.",
-    "scene": ["Vous voulez combien de parts ?", "Je voudrais [cinq parts de] tarte."],
-    "regle": ["Pour compter, je dis [deux pains].", "Après « un kilo » ou « une part », j’ajoute [de] ou [d’]."],
+    "scene": ["Vous voulez combien de parts ?", "Je voudrais [5 parts de] tarte."],
+    "regle": ["Je compte les pains. Je dis « [2 pains] ».", "Après « une part », j’ajoute [de] ou [d’]."],
     "formes": [
       ["Une part", "Je prends [une part de] tarte."],
       ["Un kilo", "Je prends [un kilo de] pain."],
@@ -552,15 +552,15 @@
       ["Beaucoup", "Il reste [beaucoup de] farine."],
       ["Un verre", "Je verse [un verre d’]eau."]
     ],
-    "usage": ["Je prends [deux baguettes] pour le repas.", "Je voudrais [trois parts de] gâteau."],
-    "attention": "Devant une voyelle, je dis [un peu d’]eau.",
-    "bilan": "Je voudrais [un pain] et [cinq parts de] tarte.",
+    "usage": ["Je prends [2 baguettes] pour le repas.", "Je voudrais [3 parts de] gâteau."],
+    "attention": "Devant « eau », [de] devient [d’]. Je verse [un peu d’]eau.",
+    "bilan": "Je voudrais [1 pain] et [5 parts de] tarte.",
     "qcm": [
-      ["Je voudrais deux …, s’il vous plaît.", "baguettes", "baguette", "de baguettes"],
-      ["Pour le goûter, je prends cinq parts … tarte.", "de", "du", "des"],
+      ["Je voudrais 2 …, s’il vous plaît.", "baguettes", "baguette", "de baguettes"],
+      ["Je prends 5 parts … tarte.", "de", "du", "des"],
       ["Pour la pâte, j’ajoute … à la farine.", "un peu d’eau", "un peu de eau", "un peu du eau"]
     ],
-    "phrases": ["Vous êtes cinq. Il faut un seul pain pour tous et une part de tarte par personne. Que commandes-tu ?", "Je voudrais un pain et cinq parts de tarte.", "Je voudrais cinq pains et une part de tarte.", "Je voudrais un pain et quatre parts de tarte."],
+    "phrases": ["Vous êtes 5. Il faut 1 pain pour tous et 1 part de tarte par personne.", "Je voudrais 1 pain et 5 parts de tarte.", "Je voudrais 5 pains et 1 part de tarte.", "Je voudrais 1 pain et 4 parts de tarte."],
     "production": ["Commande une part à la boulangerie.", "Je voudrais une part de tarte."],
     "contextes": ["Je prends une demi-baguette.", "Je voudrais 2 croissants.", "Je voudrais une part de tarte."],
     "image": "/lib/images/grammaire/communication/g4-07-une-part-de-gateau-a-la-patisserie.webp",
@@ -573,11 +573,11 @@
     "lesson": "J’ai mal à la gorge !",
     "n": 13,
     "titre": "J’ai mal au genou",
-    "objectif": "Je montre où j’ai mal et je le dis au médecin.",
+    "objectif": "Je dis au médecin où j’ai mal.",
     "mot": "Une douleur, c’est quand j’ai mal.",
     "rappel": "Je montre mon genou au médecin.",
     "scene": ["Vous avez mal où ?", "J’ai mal [au] genou depuis hier."],
-    "regle": ["Après « j’ai mal », je regarde l’article du nom.", "« À + le » devient [au]. « À + les » devient [aux]."],
+    "regle": ["Je regarde le petit mot avant « genou » ou « dents ».", "À + le → [au]. À + les → [aux]."],
     "formes": [
       ["le genou", "J’ai mal [au] genou."],
       ["la gorge", "J’ai mal [à la] gorge."],
@@ -585,16 +585,16 @@
       ["les dents", "J’ai mal [aux] dents."]
     ],
     "usage": ["Elle a mal [à la] tête ce matin.", "J’ai mal [aux] pieds quand je marche."],
-    "attention": "Je garde deux mots dans [à la] gorge et [à l’]oreille.",
+    "attention": "Je garde [à la] devant « gorge » et [à l’] devant « oreille ».",
     "bilan": "J’ai mal [au] bras et [à l’]épaule.",
     "qcm": [
       ["J’ai mal … genou.", "au", "à le", "aux"],
       ["Lina a mal … gorge depuis hier.", "à la", "au", "aux"],
       ["Noé a mal … deux oreilles.", "aux", "à les", "au"]
     ],
-    "phrases": ["Lina montre son genou. Le médecin demande où elle a mal. Que répond Lina ?", "J’ai mal au genou.", "J’ai mal à la gorge.", "J’ai mal aux dents."],
-    "production": ["Dis où le personnage a mal.", "Il a mal au genou."],
-    "contextes": ["Le personnage a mal au genou.", "Le personnage a mal à l’oreille.", "Le personnage a mal à la main."],
+    "phrases": ["Lina montre son genou au médecin. Que dit-elle ?", "J’ai mal au genou.", "J’ai mal à la gorge.", "J’ai mal aux dents."],
+    "production": ["Dis au médecin où tu as mal.", "J’ai mal au genou."],
+    "contextes": ["J’ai mal au genou.", "J’ai mal à l’oreille.", "J’ai mal à la main."],
     "image": "/lib/images/sante/anatomie/douleur-genou.webp",
     "alt": "Une personne a mal au genou."
   },
@@ -605,30 +605,30 @@
     "lesson": "Vous devez prendre deux comprimés le matin.",
     "n": 14,
     "titre": "Il faut et devoir",
-    "objectif": "Je demande ce que je dois apporter à la pharmacie.",
+    "objectif": "Je demande quoi apporter à la pharmacie.",
     "mot": "Une obligation, c’est ce qu’on doit faire.",
     "rappel": "Mon ordonnance est dans mon sac.",
     "scene": ["Qu’est-ce que je [dois] apporter ?", "[Il faut] apporter le ticket bleu et l’ordonnance."],
-    "regle": ["[Il faut] ne change pas.", "[Devoir] change avec la personne."],
+    "regle": ["[Il faut] indique une obligation.", "Avec [devoir], je précise qui doit agir."],
     "formes": [
-      ["Je", "Je [dois] venir avant 18 h."],
-      ["Tu", "Tu [dois] venir avant 18 h."],
-      ["Il, elle, on", "On [doit] venir avant 18 h."],
-      ["Nous", "Nous [devons] venir avant 18 h."],
-      ["Vous", "Vous [devez] venir avant 18 h."],
-      ["Ils, elles", "Elles [doivent] venir avant 18 h."]
+      ["Je", "[dois] venir avant 18 h."],
+      ["Tu", "[dois] venir avant 18 h."],
+      ["Il, elle, on", "[doit] venir avant 18 h."],
+      ["Nous", "[devons] venir avant 18 h."],
+      ["Vous", "[devez] venir avant 18 h."],
+      ["Ils, elles", "[doivent] venir avant 18 h."]
     ],
     "usage": ["[Il faut] montrer le ticket au comptoir.", "Je [dois] montrer le ticket au comptoir."],
-    "attention": "Après « il faut » ou « je dois », le verbe reste à l’infinitif.",
+    "attention": "Je garde « venir » après « [il faut] » et « je [dois] ».",
     "bilan": "[Il faut] venir avant 18 h. Je [dois] venir avant 18 h.",
     "qcm": [
       ["Il faut … le ticket bleu.", "montrer", "montrez", "montre"],
       ["Je … apporter mon ordonnance ?", "dois", "doit", "devons"],
       ["Pour retirer la commande, vous … venir avant 18 h.", "devez", "devons", "doivent"]
     ],
-    "phrases": ["À la pharmacie, on te dit « Il faut apporter le ticket bleu et l’ordonnance. » Que faut-il apporter ?", "Je dois apporter le ticket bleu et l’ordonnance.", "Je dois apporter seulement le ticket bleu.", "Je dois apporter le ticket rouge et l’ordonnance."],
+    "phrases": ["Le pharmacien demande le ticket bleu et l’ordonnance. Que dois-tu apporter ?", "Je dois apporter le ticket bleu et l’ordonnance.", "Je dois apporter seulement le ticket bleu.", "Je dois apporter le ticket rouge et l’ordonnance."],
     "production": ["Indique le document à apporter.", "Il faut apporter une ordonnance."],
-    "contextes": ["Je dois acheter un pansement.", "Il faut identifier les comprimés.", "Je dois présenter l’ordonnance."],
+    "contextes": ["Je dois acheter un pansement.", "Il faut garder la boîte de comprimés.", "Je dois présenter l’ordonnance."],
     "image": "/lib/images/grammaire/communication/ordonnance-a-la-pharmacie.webp",
     "alt": "Une ordonnance à la pharmacie."
   },
@@ -643,14 +643,14 @@
     "mot": "La destination, c’est le lieu où je vais.",
     "rappel": "Je suis à la gare.",
     "scene": ["Quel bus [va] à la mairie ?", "Le bus 7 [va] à la mairie."],
-    "regle": ["Avec [aller], je dis où je vais.", "Je choisis la forme du verbe selon le sujet."],
+    "regle": ["Avec [aller], je dis où je vais.", "Je dis « je [vais] » et « tu [vas] »."],
     "formes": [
-      ["Je", "Je [vais] à la gare."],
-      ["Tu", "Tu [vas] à la gare."],
-      ["Il, elle, on", "On [va] à la gare."],
-      ["Nous", "Nous [allons] à la gare."],
-      ["Vous", "Vous [allez] à la gare."],
-      ["Ils, elles", "Ils [vont] à la gare."]
+      ["Je", "[vais] à la gare."],
+      ["Tu", "[vas] à la gare."],
+      ["Il, elle, on", "[va] à la gare."],
+      ["Nous", "[allons] à la gare."],
+      ["Vous", "[allez] à la gare."],
+      ["Ils, elles", "[vont] à la gare."]
     ],
     "usage": ["Nous [allons] au centre en bus.", "Vous [allez] à la mairie aussi ?"],
     "attention": "Avec « on », je dis « on [va] », même à plusieurs.",
@@ -660,9 +660,9 @@
       ["Ce bus … à la mairie ?", "va", "vas", "vont"],
       ["Mes amis et moi, nous … au centre en bus.", "allons", "allez", "vont"]
     ],
-    "phrases": ["Le bus 4 ne circule pas. Le bus 7 va à la mairie. Quel bus conseilles-tu pour la mairie ?", "Prends le bus 7 pour aller à la mairie.", "Prends le bus 4 pour aller à la mairie.", "Les bus 4 et 7 ne circulent pas."],
+    "phrases": ["Le bus 4 ne passe pas. Le bus 7 va à la mairie. Quel bus prendre ?", "Prends le bus 7 pour aller à la mairie.", "Prends le bus 4 pour aller à la mairie.", "Les bus 4 et 7 ne circulent pas."],
     "production": ["Indique ta destination en bus.", "Je vais à la gare."],
-    "contextes": ["Je vais au cours en bus.", "Tu vas à la mairie ?", "Nous allons jusqu’au feu."],
+    "contextes": ["Je vais au cours en bus.", "Tu vas à la mairie ?", "Nous allons jusqu’au feu de circulation."],
     "image": "/lib/images/grammaire/theorie/indiquer-le-bus-que-je-prends.webp",
     "alt": "Une personne montre le bus."
   },
@@ -674,10 +674,10 @@
     "n": 16,
     "titre": "Quel, quelle, quels, quelles",
     "objectif": "Je pose une question sur mon trajet.",
-    "mot": "À la gare, chaque voie porte un numéro.",
+    "mot": "Une voie, c’est là où passe le train.",
     "rappel": "Je prends le train pour Fribourg.",
     "scene": ["Tu prends [quel] train ?", "Je prends le train de 10 h."],
-    "regle": ["Au singulier, je dis [quel] au masculin et [quelle] au féminin.", "Au pluriel, j’ajoute un [s] à quel ou à quelle."],
+    "regle": ["Un train → [quel] train ? Une voie → [quelle] voie ?", "Pour plusieurs trains ou voies, j’ajoute un [s]."],
     "formes": [
       ["un train", "Tu prends [quel] train ?"],
       ["une voie", "Le train part de [quelle] voie ?"],
@@ -685,16 +685,16 @@
       ["des places", "[Quelles] places sont libres ?"]
     ],
     "usage": ["Le train arrive à [quelle] heure ?", "Vous prenez [quels] billets ?"],
-    "attention": "Les quatre formes se prononcent de la même façon.",
-    "bilan": "[Quel] train prends-tu ? À [quelle] heure part-il ?",
+    "attention": "[Quel], [quelle], [quels], [quelles] ont le même son.",
+    "bilan": "Tu prends [quel] train ? Il part à [quelle] heure ?",
     "qcm": [
       ["Tu prends … train ?", "quel", "quelle", "quels"],
       ["Le train arrive à … heure ?", "quelle", "quel", "quelles"],
       ["… places sont libres dans ce train ?", "Quelles", "Quelle", "Quels"]
     ],
-    "phrases": ["Tu cherches le numéro de la voie pour ton train. Que demandes-tu ?", "Le train part de quelle voie ?", "Le train part à quelle heure ?", "Quel est le prix du billet ?"],
+    "phrases": ["Tu veux connaître le numéro de la voie. Que demandes-tu ?", "Le train part de quelle voie ?", "Le train part à quelle heure ?", "Quel est le prix du billet ?"],
     "production": ["Demande le numéro de la voie avec « quelle ».", "Le train part de quelle voie ?"],
-    "contextes": ["Quel train prends-tu ?", "Quelle voiture est à toi ?", "Quel autocar va à Sion ?"],
+    "contextes": ["Tu prends quel train ?", "Quelle voiture est à toi ?", "Quel autocar va à Sion ?"],
     "image": "/lib/images/grammaire/communication/f10-03-deux-femmes-parlent-dun-billet-sur-un-quai.webp",
     "alt": "Deux femmes parlent sur un quai."
   },
@@ -718,7 +718,7 @@
       ["les États-Unis", "Je vais [aux] États-Unis."]
     ],
     "usage": ["Ma sœur va [au] Canada.", "Mes parents vont [aux] Pays-Bas."],
-    "attention": "Même au masculin, je dis [en] devant une voyelle, comme dans [en] Iran.",
+    "attention": "« Iran » commence par un i. Je vais [en] Iran.",
     "bilan": "Je vais [en] Italie, [au] Portugal ou [aux] Pays-Bas.",
     "qcm": [
       ["Je vais … Suisse.", "en", "au", "aux"],
@@ -726,7 +726,7 @@
       ["Ce vol va … États-Unis.", "aux", "au", "en"]
     ],
     "phrases": ["Sur ton billet, tu lis « Genève – Rome ». Rome est en Italie. Dans quel pays vas-tu ?", "Je vais en Italie.", "Je vais en Suisse.", "Je vais au Portugal."],
-    "production": ["Annonce le pays de destination.", "Je vais en Italie."],
+    "production": ["Dis dans quel pays tu vas.", "Je vais en Italie."],
     "contextes": ["Je vais en Italie en avion.", "Pour aller au Canada, je prends mon passeport.", "Je prépare ma valise pour aller aux États-Unis."],
     "image": "/lib/images/grammaire/theorie/montrer-une-valise-au-comptoir.webp",
     "alt": "Une valise au comptoir."
@@ -738,11 +738,11 @@
     "lesson": "On voudrait réserver pour 2 nuits.",
     "n": 18,
     "titre": "Où est ma chambre ?",
-    "objectif": "Je situe ma chambre ou ma tente.",
-    "mot": "Un repère, comme une porte, m’aide à trouver un lieu.",
+    "objectif": "Je dis où est ma chambre.",
+    "mot": "Un repère aide à trouver un lieu. Une porte est un repère.",
     "rappel": "Je suis à l’hôtel.",
     "scene": ["Ma chambre est où ?", "Elle est [à côté de] l’ascenseur."],
-    "regle": ["Je dis [devant] la porte ou [derrière] la porte.", "Avec [entre], je donne deux repères."],
+    "regle": ["Pour dire où je suis, je choisis un repère.", "Avec [entre], je donne 2 repères."],
     "formes": [
       ["devant", "Je suis [devant] la porte."],
       ["derrière", "Le sac est [derrière] la porte."],
@@ -752,7 +752,7 @@
       ["à droite de", "La table est [à droite de] la porte."]
     ],
     "usage": ["La tente est [entre] la réception et le lac.", "La lampe est [à droite du] lit."],
-    "attention": "Je dis [à côté de] la table, mais [à côté du] lit.",
+    "attention": "[À côté de] la table. Avec « le », je dis « [à côté du] lit ».",
     "bilan": "Ma chambre est [à droite de] l’ascenseur.",
     "qcm": [
       ["J’attends … la porte de l’hôtel.", "devant", "devant de", "devant à"],
@@ -773,20 +773,20 @@
     "n": 19,
     "titre": "Faire au présent",
     "objectif": "Je dis qui fait du sport.",
-    "mot": "Une activité, c’est ce que je fais.",
+    "mot": "Le vélo est une activité sportive.",
     "rappel": "Le vélo est un sport.",
     "scene": ["Vous [faites] du vélo ce matin ?", "Non, il pleut. On [fait] de la gymnastique."],
-    "regle": ["Avec [faire], je parle d’une activité.", "Je choisis la forme du verbe selon le sujet."],
+    "regle": ["Avec [faire], je parle d’une activité.", "Je dis « je [fais] » et « vous [faites] »."],
     "formes": [
-      ["Je", "Je [fais] du vélo."],
-      ["Tu", "Tu [fais] du vélo."],
-      ["Il, elle, on", "Elle [fait] du vélo."],
-      ["Nous", "Nous [faisons] du vélo."],
-      ["Vous", "Vous [faites] du vélo."],
-      ["Ils, elles", "Elles [font] du vélo."]
+      ["Je", "[fais] du vélo."],
+      ["Tu", "[fais] du vélo."],
+      ["Il, elle, on", "[fait] du vélo."],
+      ["Nous", "[faisons] du vélo."],
+      ["Vous", "[faites] du vélo."],
+      ["Ils, elles", "[font] du vélo."]
     ],
     "usage": ["Le samedi, nous [faisons] du sport.", "Mes amis [font] du vélo au parc."],
-    "attention": "Je [fais] et il [fait] se prononcent de la même façon.",
+    "attention": "« [Fais] » et « [fait] » ont le même son.",
     "bilan": "Je [fais] du vélo. Vous [faites] du vélo.",
     "qcm": [
       ["Je … du vélo.", "fais", "fait", "font"],
@@ -794,7 +794,7 @@
       ["Quand il pleut, mes amis … de la gym en salle.", "font", "fait", "faites"]
     ],
     "phrases": ["La sortie à vélo est annulée. Ton groupe va à la gym à 11 h. Que faites-vous ?", "Nous faisons de la gym à 11 h.", "Nous faisons du vélo à 11 h.", "Nous faisons de la gym à 10 h."],
-    "production": ["Dis quel sport vous faites ensemble.", "Nous faisons du vélo."],
+    "production": ["Nomme un sport que vous faites ensemble.", "Nous faisons du vélo."],
     "contextes": ["Je fais du vélo.", "Il fait froid. Il neige.", "Il fait beau. Le soleil brille."],
     "image": "/lib/images/grammaire/theorie/source/faire-du-velo.webp",
     "alt": "Une personne fait du vélo."
@@ -806,18 +806,18 @@
     "lesson": "Il fait beau, on fait du vélo !",
     "n": 19,
     "titre": "Faire du vélo, faire de la gym",
-    "objectif": "Je dis quel sport je pratique.",
+    "objectif": "Je dis quel sport je fais.",
     "mot": "La gym, c’est la gymnastique.",
     "rappel": "Je fais du sport le samedi.",
     "scene": ["Tu fais [du] vélo quand il pleut ?", "Non, je fais [de la] gym en salle."],
-    "regle": ["Après [faire], je dis [du] pour « le » et [de la] pour « la ».", "Devant une voyelle ou un h muet, je dis [de l’]."],
+    "regle": ["Le vélo → [du] vélo. La gym → [de la] gym.", "L’escalade → [de l’]escalade."],
     "formes": [
       ["le vélo", "Je fais [du] vélo."],
       ["la gymnastique", "Je fais [de la] gymnastique."],
       ["l’escalade", "Je fais [de l’]escalade."]
     ],
     "usage": ["En été, nous faisons [de la] natation.", "En hiver, mes amis font [du] ski."],
-    "attention": "À la forme négative, je dis « Je ne fais pas [de] ski. »",
+    "attention": "Je fais [du] ski. Je ne fais pas [de] ski.",
     "bilan": "Je fais [du] vélo ou [de la] gym.",
     "qcm": [
       ["Tu fais … vélo au parc ?", "du", "de la", "de"],
@@ -825,7 +825,7 @@
       ["Mes amis font … en salle.", "de l’escalade", "de la escalade", "du escalade"]
     ],
     "phrases": ["Il pleut. Tu veux proposer de la gym en salle à ton amie. Que lui dis-tu ?", "Il pleut, on fait de la gym en salle ?", "Il pleut, on fait du vélo au parc ?", "Il pleut, on fait de la natation à la piscine ?"],
-    "production": ["Indique un sport avec « de la ».", "Je fais de la natation."],
+    "production": ["Nomme un sport avec « de la ».", "Je fais de la natation."],
     "contextes": ["Je fais du vélo en été.", "Je fais du ski sur la neige.", "Je fais de la gym au soleil."],
     "image": "/lib/images/vocabulaire/sports/gymnastique.webp",
     "alt": "Une personne fait de la gymnastique."
@@ -841,7 +841,7 @@
     "mot": "Une séance, c’est un spectacle à une heure précise.",
     "rappel": "Il reste 2 places pour la séance de 18 h.",
     "scene": ["On va voir [ce] spectacle ?", "Oui, je prends [ces] 2 places."],
-    "regle": ["Au singulier, je dis [ce] ou [cet] au masculin et [cette] au féminin.", "Au pluriel, je dis [ces] au masculin et au féminin."],
+    "regle": ["Un spectacle → [ce] spectacle. Une séance → [cette] séance.", "Pour plusieurs personnes ou choses, je dis [ces]."],
     "formes": [
       ["un spectacle", "[Ce] spectacle me plaît."],
       ["un acteur", "[Cet] acteur joue ce soir."],
@@ -851,14 +851,14 @@
       ["des places", "[Ces] places sont libres."]
     ],
     "usage": ["Je connais [cet] acteur.", "Je voudrais [ces] 2 billets."],
-    "attention": "Au masculin singulier, [ce] devient [cet] devant une voyelle ou un h muet.",
+    "attention": "Devant « acteur » ou « homme », [ce] devient [cet].",
     "bilan": "Je choisis [ce] spectacle et [cette] séance.",
     "qcm": [
       ["On va voir … spectacle ?", "ce", "cet", "cette"],
       ["Tu connais … acteur ?", "cet", "ce", "cette"],
-      ["Pour … séance, je prends ces deux places.", "cette", "cet", "ces"]
+      ["Pour … séance, je prends ces 2 places.", "cette", "cet", "ces"]
     ],
-    "phrases": ["La séance de 15 h est complète. Il reste deux places à 18 h. Tu veux les deux. Que dis-tu ?", "Je prends ces deux places pour la séance de 18 h.", "Je prends ces deux places pour la séance de 15 h.", "Je prends une seule place pour la séance de 18 h."],
+    "phrases": ["Il reste 2 places à 18 h. Tu veux les 2. Que dis-tu ?", "Je prends ces 2 places pour la séance de 18 h.", "Je prends ces 2 places pour la séance de 15 h.", "Je prends 1 place pour la séance de 18 h."],
     "production": ["Propose une sortie avec « ce ».", "On va voir ce spectacle ?"],
     "contextes": ["Cette danseuse est sur scène.", "Cette chanteuse a un micro.", "Ce peintre prépare une toile."],
     "image": "/lib/images/grammaire/communication/description-physique-08-deux-hommes-se-serrent-la-main-devant-la-salle-de-concert.webp",

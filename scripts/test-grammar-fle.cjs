@@ -134,3 +134,58 @@ test('Les prolongements de chaque leçon existent dans la bonne compétence et a
     assert.ok(rows.every(row => row.support.level === 'B1'))
   }
 })
+
+test('Les trois domaines FLE restent distincts et chaque choix génère une activité du bon niveau', () => {
+  const { fleTopics, fleTypes } = load(root + '/src/fle/catalog')
+  const { generateFle, fleResources } = load(root + '/src/fle/generate')
+  const { assertGrammarBank } = load(root + '/src/grammaire/curriculum/validation')
+  const { flePracticeBanks } = load(root + '/src/grammaire/curriculum/fle-practice')
+  const { defaultPage, topicsForDomain, exerciseTypeById } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  assert.equal(flePracticeBanks.length, 16)
+  for (const bank of flePracticeBanks) {
+    assertGrammarBank(bank)
+    assert.equal(bank.units.length, 50)
+    const sheet = fleSheets.find(s => bank.activityId.endsWith('-' + s.id))
+    const examples = new Set(sheet.qcm.map(row => row[0]))
+    for (const unit of bank.units) assert.ok(!examples.has(unit.prompt.replace('___', '…')), unit.prompt)
+  }
+  assert.equal(fleTopics.length, 45)
+  assert.equal(fleTypes.length, new Set(fleTypes.map(t => t.id)).size)
+  for (const domain of ['grammaire', 'santé', 'vie-scolaire', 'société']) assert.ok(topicsForDomain(domain).length)
+  for (const [domain, count] of [['fle-a1',20], ['fle-a2',24], ['fle-b1',1]]) {
+    const topics = topicsForDomain(domain)
+    assert.equal(topics.length, count)
+    const first = defaultPage(domain)
+    assert.equal(first.topic, topics[0].id)
+    const level = domain.slice(-2).toUpperCase()
+    for (const topic of topics) {
+      const types = fleTypes.filter(t => t.topic === topic.id)
+      assert.deepEqual(types.slice(-4).map(t => t.skill), ['CO','CE','PO','PE'])
+      if (domain !== 'fle-b1') {
+        assert.deepEqual([...new Set(types.map(t => t.category))], ['Vocabulaire','Grammaire','Communication'])
+        assert.equal(types.filter(t => t.kind === 'drill').length, types[0].lesson.sheets.length)
+      }
+      for (const type of types) {
+        assert.equal(exerciseTypeById[type.id].topic, topic.id)
+        const input = { ...first, topic: topic.id, exerciseType: type.id, count: type.preferredCount }
+        if (type.kind === 'page') {
+          const pages = buildWorksheets([input], 16)
+          assert.equal(pages.length, 1)
+          assert.equal(pages[0].items[0].flePage.typeId, type.id)
+          assert.equal(type.lesson.level, level)
+        } else {
+          const options = fleResources(type)
+          assert.ok(options.length)
+          for (const option of options) {
+            const result = generateFle({ ...input, fleResourceKey: option.key }, 16)
+            assert.ok(result.items.length && result.bankQuestionCap !== 0, option.key + ' ' + result.items[0]?.prompt)
+            assert.equal(option.kind === 'grammar' ? option.bank.level : option.support.level, level)
+            if (option.kind === 'grammar') assert.equal(result.items.length, 6, option.key)
+            else if (option.support.kind === 'graded') assert.equal(result.items[0].grammar.id, option.support.id)
+          }
+        }
+      }
+    }
+  }
+})

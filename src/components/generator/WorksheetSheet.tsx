@@ -1,4 +1,7 @@
 import { realMapPlan } from '@/math/real-map-catalog'
+import { fleActivity } from '@/fle/catalog'
+import { FlePage } from '@/grammaire/theory/fle/FlePage'
+import { isFleDomain } from '@/fle/domains'
 import { isReadingChartExercise } from '@/math/reading-charts'
 import { isGroupedPerimeterExercise, perimeterWorksheetItem } from '@/math/mesures'
 import { isExpressionEvaluation } from '@/math/evaluate-expressions'
@@ -435,6 +438,15 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const rootClass = asHalf
     ? `a5-half is-${asHalf}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
     : `worksheet-sheet ${parity}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
+  const flePage = page.items[0]?.flePage
+  const activity = flePage && fleActivity(flePage.typeId)
+  if (flePage && activity?.kind === 'page') {
+    return <Root className={rootClass + ' is-fle-page'} data-worksheet-domain={page.domain}
+      data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
+      <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
+        variant={flePage.variant} correction={mode === 'answers' && activity.page !== 'words'} />
+    </Root>
+  }
   const occurrences = new Map<string, number>()
   const margins = page.worksheetMargins
   const customStyles = Object.fromEntries((['top', 'right', 'bottom', 'left'] as const).flatMap(side => {
@@ -1045,7 +1057,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
             (!item.grammarStudy?.blackFrames || item.grammarStudy.sectionEnd) &&
             theorySlice?.isLast !== false &&
             sourceIndex < theoryBreakCount - 1
-          const isGrammarPageBreakable=domain==='grammaire'&&block.exerciseType.startsWith('gram-ex-')&&(
+          const isGrammarPageBreakable=(isFleDomain(domain) || domain==='grammaire' && block.exerciseType.startsWith('gram-ex-')) && (
             item.grammar?grammarPageBreakQuestionId(item)!==undefined:!item.hideItemNumber&&item.layout!=='theory'&&(item.layout!=='tcf'||item.tcf?.kind==='qcm'||item.tcf?.kind==='lignes'||item.tcf?.kind==='dialogue')
           )
           const isQuestionPageBreakable = isGrammarPageBreakable || (isLogistiqueDomain(domain) && item.layout !== 'theory')
@@ -1125,7 +1137,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
                 item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || item.pictureMath?.kind === 'pyramid' || item.pictureMath?.kind === 'birds' ||
                 /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
               mixedBaseTen={block.exerciseType === 'nombres-groupements'}
-              index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(domain) || interview || domain === 'grammaire' ||
+              index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(domain) || interview || isFleDomain(domain) || domain === 'grammaire' ||
                 domain === 'santé' || domain === 'algèbre' || symmetryCards || item.spatialReasoning?.kind === 'side' || item.spatialReasoning?.kind === 'top' ||
                 /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
               algebraPadLeft={padLeft}
@@ -1154,7 +1166,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               tcfFormsOnSheet={isTpfFamilyDomain(domain)}
               onSelectTcfForm={showMarginForms ? controls.selectForm : undefined}
               onSelectTcfFormAt={showCadreForms ? controls.selectFormAt : undefined}
-              inlineTcfPageBreak={isTpfFamilyDomain(domain) || ['grammaire', 'société', 'vie-scolaire', 'santé'].includes(domain)}
+              inlineTcfPageBreak={isFleDomain(domain) || isTpfFamilyDomain(domain) || ['grammaire', 'société', 'vie-scolaire', 'santé'].includes(domain)}
               tcfQuestionPageBreakBefore={hasInternalQuestionBreak ? block.tcfQuestionPageBreakBefore : undefined}
               onToggleTcfQuestionPageBreak={hasInternalQuestionBreak ? controls.toggleQuestionBreak : undefined}
               tcfPageBreakBefore={isTcfPageBreakable ? tcfPageBreakBefore : undefined}

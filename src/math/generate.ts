@@ -136,6 +136,8 @@ import { refreshCscCeSupport } from '@/tcf/ce-falc'
 import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { collectCorrigeAudioSrcs } from '@/tcf/download-audios'
 import { grammarScenarioFor, paginateGrammarScenario } from '@/grammaire/exercises/parcours'
+import { isFleDomain } from '@/fle/domains'
+import { generateFle } from '@/fle/generate'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { splitGradedGrammarPages } from '@/grammaire/curriculum/pagination'
@@ -231,6 +233,7 @@ const algebraAnswerBelowTypes = new Set([
 ])
 
 function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed): ActivityDraw {
+  if (isFleDomain(config.domain)) return generateFle(config, seed)
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
   if (config.domain === LOGISTIQUE_PQ_DOMAIN) return generateLogistiquePq(config, seed)
   const rng = createRng(seed)
@@ -831,7 +834,7 @@ export function buildPage(
     const logisticsQuestions = Boolean(logistics) && !isLogistiqueReferenceType(block.exerciseType)
     const isMathTheory = Boolean(mathTheoryTopic(block.exerciseType))
     const isTopicGlossary = isMathTopicGlossary(block.exerciseType)
-    const isTheory = isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType) || isSanteTheoryType(block.exerciseType)
+    const isTheory = Boolean(result.items[0]?.flePage) || isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType) || isSanteTheoryType(block.exerciseType)
     const isJeux = block.exerciseType.startsWith('jeux-')
     const isTpmConsignes = isInfoPageType(block.exerciseType)
     const cfrSupport = result.items[0]?.tcf
@@ -1831,6 +1834,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
         block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
+      Boolean(block.items[0]?.flePage) ||
       (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) ||
       block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION ||
       block.exerciseType === CLASSIFY_ANGLES || block.exerciseType === FIGURE_PROPERTIES || block.exerciseType === TOWN_MAP || block.exerciseType === reperageExercises.positions || (!flowsWithMath(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
@@ -1852,6 +1856,11 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           configIndex: index,
           isContinuation: continuation,
           measureMathRows,
+        }
+        if (isFleDomain(page.domain)) {
+          out.push(...(splitGradedGrammarPages(sheet) ?? [sheet]).flatMap(paginateCommunicationQuestions))
+          continuation = true
+          return
         }
         const canSplitQuestions = ['grammaire', 'société', 'vie-scolaire'].includes(page.domain) || isTpfFamilyDomain(page.domain)
         out.push(...(canSplitQuestions && !blocks.some(hasFullPageContent) ? paginateCommunicationQuestions(sheet) : [sheet]))
@@ -1878,6 +1887,10 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         if (block.exerciseType === CFR_PLAN_TYPE && block.items[0]?.sionMap) {
           append([{ ...block, sourceBlockIndex, realMapPart: 'map', items: block.items.slice(0, 1) }])
           append([{ ...block, sourceBlockIndex, realMapPart: 'questions', items: block.items.slice(1), itemOffset: 1 }])
+          return
+        }
+        if (block.items[0]?.flePage) {
+          append([{ ...block, sourceBlockIndex }])
           return
         }
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {
@@ -2165,7 +2178,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       return
     }
 
-    if (isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire'].includes(page.domain)) {
+    if (isFleDomain(page.domain) || isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire'].includes(page.domain)) {
       const sheets = (splitGradedGrammarPages(worksheet) ?? [worksheet]).flatMap(paginateCommunicationQuestions)
       if (sheets.length > 1 || sheets[0] !== worksheet) {
         out.push(...sheets.map((sheet) => ({ ...sheet, configIndex: index })))

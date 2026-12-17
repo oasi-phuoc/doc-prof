@@ -1,3 +1,4 @@
+import { isFleDomain } from '@/fle/domains'
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import { headingForSlice } from '@/math/page-break-heading'
 import { grammarReadingSupport, grammarScenarioSupport } from './items'
@@ -24,11 +25,11 @@ function repeatedSupport(block: WorksheetBlock, start: number): MathItem[] {
 
 /** Keep the whole exercise together, even when it exceeds A4. Only user cuts split it. */
 export function splitGradedGrammarPages(page: WorksheetPage): WorksheetPage[] | null {
-  if (page.domain!=='grammaire') return null
+  if (page.domain!=='grammaire' && !isFleDomain(page.domain)) return null
   const groups: WorksheetBlock[][]=[]
   let current: WorksheetBlock[]=[]
   for (const [blockIndex,block] of page.blocks.entries()) {
-    const isExercise=block.exerciseType.startsWith('gram-ex-')
+    const isExercise=block.exerciseType.startsWith('gram-ex-') || isFleDomain(page.domain)
     const cuts=isExercise?block.items.flatMap((item,index)=>{
       const id=grammarPageBreakQuestionId(item)
       const selected=id&&block.grammarPageBreakAfterQuestionIds?.includes(id)

@@ -4,7 +4,11 @@
 
 Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **20 leçons A1**, **24 leçons A2** et le classement provisoire des banques B1. Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.
 
-Dans **Grammaire → Cours FLE · A1, A2 et B1**, choisir le niveau et la leçon. Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le message du guide reste à lire par l’enseignant.
+Dans le champ **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. En A1 et A2, choisir la leçon dans **Thème** puis la **Partie**. La première partie est Vocabulaire, suivie de Grammaire puis Communication. Une leçon peut contenir plusieurs notions grammaticales. Chaque notion dispose d’une théorie, de choix en images et en texte, de phrases à écrire et d’un entraînement dans le générateur. Les 16 séries créées pour les notions sans banque adaptée apportent 800 QCM avec explication, en complément des 90 banques retenues. La validation en classe est à faire.
+
+Le bouton **Guide et dossier de la leçon** ouvre le parcours imprimable pour le niveau choisi. En B1, choisir directement la compétence et le support. Les domaines Grammaire, Vie scolaire, Société suisse et Sciences et santé restent accessibles tant que la reprise de leurs contenus est en cours.
+
+Le raccourci **Grammaire → Cours FLE · A1, A2 et B1** reste disponible. Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le message du guide reste à lire par l’enseignant.
 
 ### Passer d’une leçon à une activité du générateur
 
@@ -20,7 +24,7 @@ Les contrôles automatiques vérifient les clés des supports, les niveaux, les 
 - [Décisions sur les ressources de Grammaire](inventaire-migration-fle.csv) · [Apports des trois autres domaines](rattachements-fle.csv)
 - [Données des cours](../../src/grammaire/theory/fle/cours.json) · [Théories et exercices A1](../../src/grammaire/theory/fle/a1.json) · [Théories et exercices A2](../../src/grammaire/theory/fle/a2.json)
 
-La navigation générale en trois domaines reste la cible. Le module de cours est utilisable dans Grammaire en attendant cette bascule. Le numéro et le **titre de la leçon** du sommaire identifient la leçon à l’écran. L’alias thématique du guide, par exemple « Faire connaissance », aide à la recherche. Il n’ajoute aucun niveau de menu. L’identifiant stable relie les fiches, les inventaires et les titres des PDF déjà imprimés.
+Le numéro et le **titre de la leçon** du sommaire identifient la leçon à l’écran. L’alias thématique du guide, par exemple « Faire connaissance », aide à la recherche. Il n’ajoute aucun niveau de menu. L’identifiant stable relie les fiches, les inventaires et les titres des PDF déjà imprimés.
 
 ### Dossiers prêts à imprimer
 

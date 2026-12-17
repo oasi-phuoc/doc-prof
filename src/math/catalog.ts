@@ -84,6 +84,8 @@ import { allSoutienBankDefs } from '@/francais/soutien/themes'
 import { defaultCalliText } from '@/calligraphie/defaults'
 import { DEFAULT_CALLI_FONT, DEFAULT_CALLI_SIZE } from '@/calligraphie/fonts'
 import { CALLI_LIBRE_TOPIC, calligraphieTopics as calliTopicList } from '@/calligraphie/topics'
+import { fleTopics, fleTypes } from '@/fle/catalog'
+import { isFleDomain } from '@/fle/domains'
 import { GRAMMAIRE_EXERCISE_TYPES, GRAMMAIRE_TOPICS } from '@/grammaire/catalog'
 import { defaultEntriesFor } from '@/jeux/defaults'
 import { entriesToText } from '@/jeux/parse'
@@ -162,6 +164,7 @@ export const topics: Topic[] = [
   { id: 'phrase-tableaux', label: 'Tableaux Gattegno', domain: 'gattegno' },
   ...PHRASE_THEME_DEFS.map(theme => ({ id: theme.topic, label: theme.label, domain: 'gattegno' as const })),
   // —— Grammaire FALC (théorie SCAI) ——
+  ...fleTopics,
   ...GRAMMAIRE_TOPICS,
   // —— Vocabulaire / Société / Santé / ACM (squelettes) ——
   ...VOCABULAIRE_TOPICS,
@@ -1335,6 +1338,7 @@ export const exerciseTypes: ExerciseType[] = [
   ),
   ...TCF_EXERCISE_TYPES,
   ...TPF_PLACEMENT_TYPES,
+  ...fleTypes,
   ...GRAMMAIRE_EXERCISE_TYPES,
   ...VOCABULAIRE_EXERCISE_TYPES,
   ALICIA_VOCA_TYPE,
@@ -1558,7 +1562,7 @@ export function defaultPage(domain: Domain = 'algèbre'): PageConfigLike {
     domain === 'calligraphie' ||
     domain === 'alicia' ||
     isTpfFamilyDomain(domain) ||
-    domain === 'grammaire' ||
+    isFleDomain(domain) || domain === 'grammaire' ||
     isLogistiqueDomain(domain) ||
     domain === 'vocabulaire' ||
     domain === 'société' ||

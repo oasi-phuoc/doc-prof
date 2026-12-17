@@ -2,6 +2,7 @@ import { readLogistiqueDomains, readSessionUser } from '@/fiches/session'
 import { clearAccessPassword, readAccessPassword } from '@/fiches/password'
 import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import type { Domain } from '@/math/types'
+import { FLE_DOMAIN_OPTIONS } from '@/fle/domains'
 import { ALICIA_DOMAIN, canAccessAlicia } from '@/alicia/access'
 import { fullDomainAllowed } from '@/fiches/full-access'
 
@@ -22,6 +23,7 @@ export const REGULAR_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = 
   { id: 'algèbre', label: 'Algèbre' },
   { id: 'alphabetisation', label: 'Alphabétisation' },
   { id: 'calligraphie', label: 'Calligraphie' },
+  ...FLE_DOMAIN_OPTIONS,
   { id: 'gattegno', label: 'Gattegno' },
   { id: 'géométrie', label: 'Géométrie' },
   { id: 'grammaire', label: 'Grammaire' },
