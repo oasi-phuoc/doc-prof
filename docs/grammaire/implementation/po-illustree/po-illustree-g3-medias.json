@@ -168,6 +168,90 @@
           "sha256": "baf09149edcefc75a940e877044f8dc72c27d3a99b1c3868d21d6d0091966b94"
         }
       ]
+    },
+    {
+      "id": "gram-po-g3-06",
+      "niveau": "A1",
+      "titre": "De la farine pour un gâteau",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-06-01.webp",
+          "alt": "Elle cherche dans le placard.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "372c39082af86bb4f5fbe1a8a0199ecfad47a50328485c3f8705e22ca783d874"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-06-02.webp",
+          "alt": "Elle montre une étagère.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fa9dd4b01dac7bfa4fc43c0c8638f60e413b84257903b7a2d890fb28db3aacbc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-06-03.webp",
+          "alt": "Il trouve le paquet de farine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9b6e53b86bdc114a44baed2cf1a13d5dd48743fca86258cc4fecc8e9fe9022dd"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-06-04.webp",
+          "alt": "Ils le posent près du bol.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0488354e51a7970bb38e9418811f1c65df9498d07cae504917f5672c908717b9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-g3-07",
+      "niveau": "A1",
+      "titre": "Un peu de lait dans le café",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-07-01.webp",
+          "alt": "Elle sert du café.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a0aba6d4befc9579e0d5644e02eb3513c44c0f7f29c31edf0b7253988db4685d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-07-02.webp",
+          "alt": "Elle montre le lait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "54925faa1a706dd58bc5a93a8170ca6bcb1225991dba4522d3d527c466b4f0d0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-07-03.webp",
+          "alt": "Son amie demande un peu de lait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "35ea8af9b706de6017a953f205f615f3e09a8825fe208410c0aab9a2ec87412b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-g3-07-04.webp",
+          "alt": "Elle verse un peu de lait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b35cc505c24348075be3b287224cb95a6809b2c0ea8ba94d629a35b881f60ea8"
+        }
+      ]
     }
   ]
 }

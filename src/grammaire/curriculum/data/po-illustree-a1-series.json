@@ -20345,6 +20345,234 @@
       "followUps": [
         "Est-ce qu’on prend aussi du concombre ?"
       ]
+    },
+    {
+      "id": "gram-po-g3-06",
+      "prompt": "De la farine pour un gâteau",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/372c39082af86bb4f5fbe1a8a0199ecfad47a50328485c3f8705e22ca783d874.webp",
+          "sha256": "372c39082af86bb4f5fbe1a8a0199ecfad47a50328485c3f8705e22ca783d874",
+          "alt": "Elle cherche dans le placard.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/fa9dd4b01dac7bfa4fc43c0c8638f60e413b84257903b7a2d890fb28db3aacbc.webp",
+          "sha256": "fa9dd4b01dac7bfa4fc43c0c8638f60e413b84257903b7a2d890fb28db3aacbc",
+          "alt": "Elle montre une étagère.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/9b6e53b86bdc114a44baed2cf1a13d5dd48743fca86258cc4fecc8e9fe9022dd.webp",
+          "sha256": "9b6e53b86bdc114a44baed2cf1a13d5dd48743fca86258cc4fecc8e9fe9022dd",
+          "alt": "Il trouve le paquet de farine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/0488354e51a7970bb38e9418811f1c65df9498d07cae504917f5672c908717b9.webp",
+          "sha256": "0488354e51a7970bb38e9418811f1c65df9498d07cae504917f5672c908717b9",
+          "alt": "Ils le posent près du bol.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "task": "Observez les images et racontez la scène dans l’ordre. Posez une question avec « de la farine ».",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "answers": [
+        "Elle cherche dans le placard, puis indique une autre étagère. Il montre la farine et pose le paquet.",
+        "— Est-ce qu’il y a de la farine sur cette étagère ?"
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 43,
+        "partition": "A1 — production orale illustrée"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Un binôme cherche de la farine en cuisine.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous cherchez de la farine pour préparer un gâteau. Demandez à votre binôme où elle est."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous regardez dans le placard et montrez le paquet de farine."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Est-ce qu’il y a de la farine sur cette étagère ?"
+        }
+      ],
+      "followUps": [
+        "Est-ce qu’il faut aussi du sucre ?"
+      ]
+    },
+    {
+      "id": "gram-po-g3-07",
+      "prompt": "Un peu de lait dans le café",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a0aba6d4befc9579e0d5644e02eb3513c44c0f7f29c31edf0b7253988db4685d.webp",
+          "sha256": "a0aba6d4befc9579e0d5644e02eb3513c44c0f7f29c31edf0b7253988db4685d",
+          "alt": "Elle sert du café.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/54925faa1a706dd58bc5a93a8170ca6bcb1225991dba4522d3d527c466b4f0d0.webp",
+          "sha256": "54925faa1a706dd58bc5a93a8170ca6bcb1225991dba4522d3d527c466b4f0d0",
+          "alt": "Elle montre le lait.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/35ea8af9b706de6017a953f205f615f3e09a8825fe208410c0aab9a2ec87412b.webp",
+          "sha256": "35ea8af9b706de6017a953f205f615f3e09a8825fe208410c0aab9a2ec87412b",
+          "alt": "Son amie demande un peu de lait.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b35cc505c24348075be3b287224cb95a6809b2c0ea8ba94d629a35b881f60ea8.webp",
+          "sha256": "b35cc505c24348075be3b287224cb95a6809b2c0ea8ba94d629a35b881f60ea8",
+          "alt": "Elle verse un peu de lait.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-g3-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-g3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ],
+      "task": "Observez les images et racontez la scène dans l’ordre. Demandez un peu de lait dans le café.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un article partitif adapté à l’aliment ou à la boisson."
+        }
+      ],
+      "answers": [
+        "Elle sert du café et montre le lait. Son amie en demande un peu. Elle en verse.",
+        "— Tu veux du lait ?\n— Oui, un peu de lait, s’il te plaît."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 44,
+        "partition": "A1 — production orale illustrée"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Deux amies boivent un café.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous servez du café. Proposez du lait à votre amie."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous souhaitez un peu de lait dans votre café. Formulez une demande."
+        }
+      ],
+      "turns": [
+        {
+          "id": "ouverture",
+          "roleId": "a",
+          "text": "Tu veux du lait ?"
+        }
+      ],
+      "followUps": [
+        "Tu en veux encore un peu ?"
+      ]
     }
   ]
 }
