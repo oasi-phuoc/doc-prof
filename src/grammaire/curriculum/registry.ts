@@ -1,3 +1,4 @@
+import { withEncounterReadings } from '@/fle/enchante/grammar-readings'
 import raw from './data/etre.json'
 import { flePracticeBanks } from './fle-practice'
 import specialEr from './data/er-particuliers.json'
@@ -154,7 +155,7 @@ const previousOralBanks = priorAdditionalBanks.map(bank => {
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-3`, units: [...bank.units, ...units] } : bank
 })
 const illustratedOralA1SeriesUnits = illustratedOralA1Series as Partial<Record<string, GrammarBank['units']>>
-export const GRAMMAR_PILOT_BANKS = previousOralBanks.map(bank => {
+export const GRAMMAR_PILOT_BANKS = previousOralBanks.map(withEncounterReadings).map(bank => {
   const units = bank.level === 'A1' ? illustratedOralA1SeriesUnits[bank.activityId] : undefined
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-4`, units: [...bank.units, ...units] } : bank
 })

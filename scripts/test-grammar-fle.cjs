@@ -210,7 +210,11 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
         const input = { ...first, topic: topic.id, exerciseType: type.id, count: type.preferredCount }
         if (type.kind === 'page') {
           const pages = buildWorksheets([input], 16)
-          assert.deepEqual(pages.map(p => p.items[0].flePage.face), type.page === 'theory' ? [1, 2] : [undefined])
+          if (type.topic === 'fle-a1-l01' && type.page === 'task') {
+            assert.deepEqual(pages.map(p => p.items[0].flePage.encounter.skill), ['CO', 'CE', 'PO', 'PE'])
+          } else {
+            assert.deepEqual(pages.map(p => p.items[0].flePage.face), type.page === 'theory' ? [1, 2] : [undefined])
+          }
           for (const page of pages) {
             assert.equal(page.items.length, 1)
             assert.equal(page.items[0].flePage.typeId, type.id)
@@ -229,5 +233,52 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
         }
       }
     }
+  }
+})
+
+test('Enchanté · les fiches courtes se renouvellent sans reprendre les lignes précédentes', () => {
+  const { practiceRows, drawSelection, images } = load(root + '/src/fle/enchante/bank')
+  for (const exercise of ['words', 'images', 'scenes', 'text', 'write', 'dialogue']) {
+    for (const avoir of [false, true]) {
+      assert.equal(new Set(practiceRows(exercise, avoir)).size, 50)
+    }
+    const initial = drawSelection(exercise, 1)
+    const next = drawSelection(exercise, 2, {}, initial)
+    assert.ok(next.rows.every(i => !initial.rows.includes(i)))
+    const chosen = { rows: initial.rows.map((id, i) => i === 1 ? next.rows[0] : id) }
+    assert.deepEqual(drawSelection(exercise, 99, chosen), chosen)
+  }
+  for (const entry of images) {
+    assert.ok(fs.statSync(root + '/public' + entry.image).size > 500)
+    assert.ok(fs.statSync(root + '/public' + entry.audio).size > 500)
+  }
+})
+
+test('Enchanté · un même scénario sur quatre pages et des réponses réservées au corrigé', () => {
+  const { message, readings, situations } = load(root + '/src/fle/enchante/bank')
+  const { generateFle } = load(root + '/src/fle/generate')
+  const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
+  assert.equal(new Set(readings.map(doc => doc.text)).size, 50)
+  assert.equal(new Set(readings.map(doc => message(doc.id).text)).size, 50)
+  for (const doc of readings) {
+    assert.equal(message(doc.id).id, doc.id)
+    assert.equal(new Set(doc.questions.map(q => q[0])).size, 5)
+    assert.equal(new Set(message(doc.id).questions.map(q => q[0])).size, 4)
+  }
+  assert.equal(new Set(situations.map(scene => scene.sheet)).size, 20)
+  for (const scene of situations) {
+    const selection = { id: scene.id, CE: [2, 0], CO: [0, 2] }
+    const { items } = generateFle({ exerciseType: 'fle-a1-l01-task', fleSelection: selection }, 42)
+    const draws = items.map(item => item.flePage.encounter)
+    assert.deepEqual(draws.map(draw => draw.skill), ['CO', 'CE', 'PO', 'PE'])
+    for (const draw of draws) assert.deepEqual(draw.selection, selection)
+    const render = correction => draws.map(draw => renderToStaticMarkup(React.createElement(EncounterPage, { draw, correction })))
+    const student = render(false)
+    assert.match(student[0], /<img.*<figcaption>.*<h3>1\./s)
+    assert.doesNotMatch(student.join(''), /Message à lire deux fois|Exemple de dialogue|Exemple possible|undefined/)
+    const answers = render(true)
+    assert.match(answers[0], /Message à lire deux fois/)
+    assert.match(answers[2], /Exemple de dialogue/)
+    assert.match(answers[3], /Exemple possible/)
   }
 })

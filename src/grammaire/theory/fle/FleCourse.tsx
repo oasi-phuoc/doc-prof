@@ -1,3 +1,7 @@
+import { drawSelection, message, situation, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
+import { EncounterFields } from '@/fle/enchante/EncounterFields'
+import { EncounterPage } from '@/fle/enchante/EncounterPage'
+import { randomSeed } from '@/math/rng'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { courses, pages, parts, sequence, type Course, type Page, type Sheet } from './course'
@@ -7,6 +11,10 @@ import { FleBank } from './FleBank'
 import { grammarChoices, skills, type FleChoice } from './banks'
 import type { GrammarSkill } from '../../exercises/skill-banks'
 import './fle-course.css'
+
+function drawKey(exercise: Exercise, avoir: boolean) {
+  return exercise + (avoir ? '-avoir' : '')
+}
 
 const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
 
@@ -23,11 +31,12 @@ const presentation = [
 export type FlePosition = { lessonId: string; index: number; skill: GrammarSkill; b1: boolean; selection: string; wholeLevel: boolean }
 type CourseProps = {
   initialLesson?: Course
+  initialDraw?: Draw
   position?: FlePosition
   onUse?: (choice: FleChoice, position: FlePosition) => void
 }
 
-export function FleCourse({ onClose, onUse, position, initialLesson }: CourseProps & { onClose?: () => void }) {
+export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw }: CourseProps & { onClose?: () => void }) {
   const [lesson, setLesson] = useState(initialLesson ?? courses.find(l => l.id === position?.lessonId) ?? courses[0])
   const [focus, setFocus] = useState<GrammarSkill | ''>('')
   const [index, setIndex] = useState(position?.index ?? 0)
@@ -35,6 +44,8 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
   const [b1, setB1] = useState(position?.b1 ?? false)
   const [bank, setBank] = useState(!!position)
   const [variant, setVariant] = useState(0)
+  const [draws, setDraws] = useState<Record<string, Draw>>(() => initialDraw
+    ? { [drawKey(initialDraw.exercise, initialDraw.avoir)]: initialDraw } : {})
   const [correction, setCorrection] = useState(false)
   const [step, setStep] = useState(-1)
   const [printAll, setPrintAll] = useState(false)
@@ -49,6 +60,23 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
   const presenting = page === 'theory' && !showBank && step >= 0
   const canBrowse = part.views.includes('task') || (grammar && grammarChoices(sheet).length > 0)
   const previous = position?.lessonId === lesson.id && position.b1 === b1 && position.index === index ? position : undefined
+  function lessonDraw(view: Page, notion: Sheet): Draw | undefined {
+    if (lesson.id !== 'a1-l01' || view === 'guide' || view === 'theory') return
+    const avoir = notion.id === 'a1-l01-2'
+    const initial = view === 'words' ? { rows: [45, 46, 47] } : view === 'task' ? { id: 'badge' } : {}
+    return draws[drawKey(view, avoir)] ?? { exercise: view, avoir, seed: variant, selection: drawSelection(view, variant, initial) }
+  }
+  const current = lessonDraw(page, sheet)
+  const task = lessonDraw('task', lesson.sheets[0]!)
+  const scene = task && situation(task.selection.id)
+  const guide = scene ? {
+    ...lesson, situation: scene.intro, goal: 'Je me présente et je fais connaissance.',
+    material: 'Les quatre pages du parcours et le message à lire deux fois.',
+    audio: message(scene.id).text,
+    help: 'Montrez la scène. Faites repérer les personnes et le lieu avant la première écoute.',
+    criteria: 'L’élève se présente, donne des informations exactes et utilise être et avoir.',
+    transfer: scene.writing,
+  } : lesson
   const levels = courses.filter(l => l.level === lesson.level)
 
   useEffect(() => {
@@ -175,11 +203,16 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
               <span aria-live="polite">{index + 1} / {steps.length}</span>
               <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
             </div>}
-            {page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
+            {current && <EncounterFields compact draw={current} onChange={(selection, renew) => {
+              setDraws(previous => ({ ...previous, [drawKey(current.exercise, current.avoir)]: {
+                ...current, selection, seed: renew ? randomSeed() : current.seed,
+              } }))
+            }} />}
+            {!current && page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
             {isQuestion(page) && <button type="button" aria-pressed={showAnswers} onClick={() => setCorrection(!correction)}>
               {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
             </button>}
-            {['images', 'scenes', 'text', 'dialogue'].includes(page) && <button type="button" onClick={() => setVariant(variant + 1)}>Mélanger les choix</button>}
+            {!current && ['images', 'scenes', 'text', 'dialogue'].includes(page) && <button type="button" onClick={() => setVariant(variant + 1)}>Mélanger les choix</button>}
             <button type="button" className="fle-primary" disabled={printing} onClick={() => print(false)}>
               Imprimer {page === 'guide' ? 'le guide' : showAnswers ? 'le corrigé' : 'la fiche'}
             </button>
@@ -194,8 +227,16 @@ export function FleCourse({ onClose, onUse, position, initialLesson }: CoursePro
           initialSelection={previous?.selection} initialWholeLevel={previous?.wholeLevel}
           onUse={(choice, wholeLevel) => onUse(choice, { lessonId: lesson.id, index, skill, b1, selection: choice.key, wholeLevel })} />
           : <div className="fle-stack" data-explain={presenting && !printing ? presentation[step][0] : undefined}>
-          {(printAll ? steps.slice(1) : [steps[index]]).map(s =>
-            <FlePage key={s.sheet.id + s.page} {...s} lesson={lesson} focus={printAll ? undefined : focus} variant={variant} correction={!printAll && showAnswers} />)}
+          {(printAll ? steps.slice(1) : [steps[index]]).map(s => {
+            const key = s.sheet.id + s.page
+            const draw = lessonDraw(s.page, s.sheet)
+            if (!draw) return <FlePage key={key} {...s} lesson={s.page === 'guide' ? guide : lesson} focus={printAll ? undefined : focus}
+              variant={variant} correction={!printAll && showAnswers} />
+            const faces = draw.exercise === 'task' ? !printAll && focus ? [focus] : encounterSkills : [undefined]
+            return faces.map(skill => <EncounterPage key={key + skill} draw={{
+              ...draw, skill, exercise: !printAll && (focus === 'PO' || focus === 'PE') && skill ? skill : draw.exercise,
+            }} correction={!printAll && showAnswers} />)
+          })}
         </div>}
       </div>
     </div>

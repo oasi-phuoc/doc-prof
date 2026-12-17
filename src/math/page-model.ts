@@ -180,6 +180,8 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     grammarActivityId: page.grammarActivityId,
     grammarPresentation: page.grammarPresentation,
     grammarBankRevision: page.grammarBankRevision,
+    fleResourceKey: page.fleResourceKey,
+    fleSelection: page.fleSelection,
     grammarSupportId: page.grammarSupportId,
     grammarSnapshot: page.grammarSnapshot,
     grammarPreview: page.grammarPreview,

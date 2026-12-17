@@ -1,0 +1,66 @@
+# FLE A1 · État des banques de questions
+
+## Première livraison · Enchanté !
+
+Les 50 lectures sont des textes originaux pour le niveau A1. Elles imitent les écrits de la vie courante, avec des personnes et des situations fictives. Les 50 messages oraux ont un texte distinct. Les supports plus anciens restent disponibles.
+
+| Activité | Avant | Offre de cette livraison |
+| --- | ---: | --- |
+| Mots en images et QCM images | 3 mots | 50 mots illustrés et sonorisés, dont 25 métiers, 20 pays et 5 mots de présentation |
+| Images en contexte | 3 phrases par verbe | 50 phrases par verbe avec les mêmes 50 images |
+| QCM texte et phrase réponse | 3 phrases par verbe | 50 phrases par verbe, partagées entre les deux formats |
+| Entraînement | 4 banques par verbe | 8 banques existantes de 50 entrées, sans compter les permutations |
+| QCM phrases | 2 échanges | 50 échanges avec 3 réponses possibles |
+| Compréhension écrite | 4 supports | 50 nouveaux textes et 250 questions, en plus des 4 supports précédents |
+| Compréhension orale | 17 supports | 50 nouveaux messages et 200 questions, en plus des 17 supports précédents |
+| Production orale | 5 sujets | 52 supports du fonds de grammaire et les 20 jeux de rôle |
+| Production écrite | 5 sujets | 95 supports du fonds de grammaire et les 20 travaux d’écriture |
+| Quatre compétences | 1 situation résumée | 20 parcours illustrés de 4 pages, dont les lectures et les messages figurent aussi dans les banques individuelles |
+
+Les chiffres de production comptent les supports sélectionnables. Un même contexte peut servir à rédiger un portrait ou à remplir un formulaire. Les 20 parcours reprennent 20 illustrations existantes. La première page montre l’image, la description, puis les questions d’écoute. Les suivantes présentent la lecture, le jeu de rôle et l’écriture. Le corrigé contient le message, les réponses et les exemples de production.
+
+### Utilisation dans le générateur
+
+- Choisir **FLE A1 → 1. Enchanté !**, puis la partie et le type d’exercice.
+- Pour les fiches courtes et les huit entraînements, choisir chaque question dans sa liste. La flèche sur une ligne remplace cette seule question. **Renouveler la fiche** tire une autre série.
+- Pour les quatre compétences, choisir la situation et cocher les questions de lecture et d’écoute à imprimer. Une question au minimum reste active dans chaque compétence. Les numéros indiquent l’ordre sur la fiche.
+- Pour les 50 nouveaux messages, utiliser la lecture vocale du navigateur ou lire le script à voix haute. La voix disponible dépend de l’appareil.
+- Les fiches de théorie conservent leurs exemples de référence.
+
+## Inventaire initial des 20 thèmes
+
+Relevé avant cette livraison, sur la révision `11ce4baf`. Les colonnes CO, CE, PO et PE comptent les références distinctes proposées par le sélecteur de la leçon. Elles indiquent respectivement la compréhension orale, la compréhension écrite, la production orale et la production écrite. Ce relevé ne compte ni les permutations de réponses ni les ressources accessibles seulement en élargissant la recherche à tout le niveau. Il ne constitue pas une relecture intégrale de chaque enregistrement.
+
+Dans les données initiales, chaque notion contient 3 phrases illustrées et 3 phrases à compléter, reprises dans le QCM et la réponse écrite. Chaque thème propose une situation de quatre compétences. Les banques d’entraînement séparées ne sont pas incluses dans ce comptage.
+
+| Leçon | Mots illustrés | Notions | Échanges | CO | CE | PO | PE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1. Enchanté ! | 3 | 2 | 2 | 17 | 4 | 5 | 5 |
+| 2. C’est qui ? | 3 | 1 | 1 | 11 | 4 | 4 | 4 |
+| 3. Je vous invite. | 3 | 2 | 2 | 16 | 4 | 5 | 4 |
+| 4. J’habite dans un appartement. | 3 | 1 | 1 | 9 | 3 | 4 | 4 |
+| 5. Ça ne marche pas ! | 3 | 3 | 3 | 7 | 3 | 4 | 4 |
+| 6. Respectons notre immeuble ! | 3 | 1 | 1 | 6 | 4 | 5 | 4 |
+| 7. Le cours commence à quelle heure ? | 3 | 1 | 1 | 14 | 4 | 5 | 5 |
+| 8. Je me couche tôt. | 3 | 1 | 1 | 11 | 4 | 4 | 4 |
+| 9. C’est une collègue sérieuse. | 3 | 1 | 1 | 17 | 4 | 4 | 4 |
+| 10. Ça me plaît ! | 3 | 1 | 1 | 17 | 2 | 4 | 4 |
+| 11. Je suis végétarien ! | 3 | 2 | 2 | 12 | 4 | 5 | 4 |
+| 12. Une tarte pour combien ? | 3 | 1 | 1 | 8 | 4 | 5 | 4 |
+| 13. J’ai mal à la gorge ! | 3 | 1 | 1 | 15 | 4 | 5 | 4 |
+| 14. Vous devez prendre deux comprimés le matin. | 3 | 1 | 1 | 7 | 3 | 5 | 2 |
+| 15. Quel bus va à la mairie ? | 3 | 1 | 1 | 15 | 3 | 5 | 4 |
+| 16. Tu vas où ? | 3 | 1 | 1 | 12 | 4 | 5 | 4 |
+| 17. J’ai un vol pour Bruxelles. | 3 | 1 | 1 | 7 | 2 | 4 | 4 |
+| 18. On voudrait réserver pour 2 nuits. | 3 | 1 | 1 | 9 | 2 | 4 | 4 |
+| 19. Il fait beau, on fait du vélo ! | 3 | 2 | 2 | 17 | 4 | 5 | 5 |
+| 20. On va voir ce spectacle ? | 3 | 1 | 1 | 14 | 4 | 5 | 4 |
+
+## Priorités pour les 19 autres thèmes
+
+1. **Lectures** · Les leçons 10, 17 et 18 ont 2 références chacune. Les leçons 4, 5, 14 et 15 en ont 3. Les 12 autres en ont 4.
+2. **Production écrite** · La leçon 14, à la pharmacie, propose 2 supports.
+3. **Compréhension orale** · La leçon 6, sur les règles de vie, a 6 supports. Les leçons 5, 14 et 17 en ont 7.
+4. **Fiches courtes et situations** · Les leçons 2 à 20 restent à enrichir. Il faut prévoir 19 séries thématiques de situations et reprendre les phrases des 24 notions de grammaire. Les nombres ci-dessus mesurent le volume disponible. Chaque prochaine rédaction devra aussi vérifier l’adéquation du contexte, la variété des formulations, la présence de la réponse dans le document et la cohérence des quatre compétences.
+
+Les références proviennent de `src/grammaire/theory/fle/{cours,a1,supports,entrainements}.json`. Les nouvelles séries se trouvent dans `src/fle/enchante/`.

@@ -1,0 +1,452 @@
+[
+  {"id": "classe", "title": "Deux Sara dans la classe", "genre": "Message au groupe", "text": "Bonjour tout le monde !\nNous sommes deux Sara dans le cours du lundi. Moi, c’est Sara Ali, la couturière italienne. J’ai un cahier rouge. L’autre Sara est suisse. Elle travaille à la poste. Pour les groupes de deux, je cherche une personne qui parle un peu italien. À lundi !",
+    "questions": [
+      ["Qui écrit au groupe ?", "Sara Ali."],
+      ["Quel jour a lieu le cours ?", "Le lundi."],
+      ["De quelle couleur est le cahier de Sara Ali ?", "Il est rouge."],
+      ["Où travaille la deuxième Sara ?", "À la poste."],
+      ["Quelle langue Sara Ali veut-elle parler avec un camarade ?", "L’italien."]
+    ]
+  },
+  {"id": "badge", "title": "Une lettre en trop", "genre": "Courriel au secrétariat", "text": "Mon badge pour le stage\nMadame, Monsieur,\nSur mon badge, il y a deux N à la fin de mon nom. Mon nom est Marin, avec un seul N. Mon prénom, Inès, est correct. Je suis espagnole et j’ai 22 ans. Je commence mon stage de vendeuse mardi. Je peux passer lundi pour le nouveau badge ?\nMerci, Inès Marin",
+    "questions": [
+      ["Quel objet faut-il changer ?", "Le badge."],
+      ["Comment écrit-on le nom de famille d’Inès ?", "Marin."],
+      ["Quelle est sa nationalité ?", "Elle est espagnole."],
+      ["Quel métier apprend-elle ?", "Vendeuse."],
+      ["Quand veut-elle venir chercher son badge ?", "Lundi."]
+    ]
+  },
+  {"id": "photo", "title": "Qui est sur la photo ?", "genre": "Carte envoyée à une famille d’accueil", "text": "Chère famille Martin,\nVoici une photo de nous trois à Porto. Au milieu, c’est moi, Tiago. À gauche, c’est mon frère Luis. Il a 30 ans et il est pêcheur. À droite, c’est ma sœur Eva, la plus jeune. Nous sommes portugais. Eva et moi, nous arrivons chez vous dimanche. Luis reste à Porto.",
+    "questions": [
+      ["Où est Tiago sur la photo ?", "Au milieu."],
+      ["Qui est à gauche ?", "Luis, le frère de Tiago."],
+      ["Quel âge a le pêcheur ?", "Il a 30 ans."],
+      ["Quelle est la nationalité des trois personnes ?", "Elles sont portugaises."],
+      ["Qui arrive dimanche chez les Martin ?", "Eva et Tiago."]
+    ]
+  },
+  {"id": "voisins", "title": "Le pain du quatrième étage", "genre": "Petit mot dans l’entrée", "text": "Chers voisins,\nJe suis Idriss, votre nouveau voisin du quatrième. J’ai une petite boulangerie près du pont. Samedi, à 10 h, je vous attends dans la cour pour un café. J’apporte du pain marocain, une spécialité de ma ville, Fès. Vous avez des tasses ? Merci d’en apporter une par personne !",
+    "questions": [
+      ["À quel étage habite Idriss ?", "Au quatrième étage."],
+      ["Où est sa boulangerie ?", "Près du pont."],
+      ["Quand les voisins ont-ils rendez-vous ?", "Samedi à 10 h."],
+      ["D’où vient Idriss ?", "De Fès, au Maroc."],
+      ["Que doit apporter chaque voisin ?", "Une tasse."]
+    ]
+  },
+  {"id": "livraison", "title": "Un colis pour le bon Martin", "genre": "Conversation par SMS", "text": "Livreur — Bonjour, je suis Yan de Vélo Express. J’ai un colis pour C. Martin. Il y a deux Martin dans votre immeuble.\nCliente — Je suis Clara Martin, la photographe. Mon frère Claude est au rez-de-chaussée. Moi, je suis au deuxième.\nLivreur — C’est un grand paquet de photos.\nCliente — Alors, c’est pour moi ! L’ascenseur est à droite.",
+    "questions": [
+      ["Comment s’appelle le livreur ?", "Yan."],
+      ["Combien de Martin habitent dans l’immeuble ?", "Deux."],
+      ["Quel est le métier de Clara ?", "Elle est photographe."],
+      ["Qui habite au rez-de-chaussée ?", "Claude, son frère."],
+      ["À quel étage va le colis ?", "Au deuxième."]
+    ]
+  },
+  {"id": "cles", "title": "La clé du local", "genre": "Annonce de la régie", "text": "Nouveau service dans notre immeuble\nVous avez un problème de clé ? Appelez Samir Ben Salem. Il est serrurier et il habite tout près, rue du Lac. Il parle français et arabe. Le samedi, sa collègue Jo répond au téléphone. Donnez votre nom, le numéro de votre immeuble et votre étage. Ne donnez jamais le code de la porte.",
+    "questions": [
+      ["Quel est le nom de famille de Samir ?", "Ben Salem."],
+      ["Quel métier fait Samir ?", "Serrurier."],
+      ["Quelles langues parle-t-il ?", "Le français et l’arabe."],
+      ["Qui répond le samedi ?", "Jo, sa collègue."],
+      ["Quelle information est secrète ?", "Le code de la porte."]
+    ]
+  },
+  {"id": "velo", "title": "Un vélo à partager", "genre": "Annonce au local à vélos", "text": "Vous êtes nouveau dans le quartier ?\nJe m’appelle René. Je suis mécanicien à la retraite. J’ai deux vélos et je prête le petit pour une semaine. Vous pouvez le voir ce soir au local, à côté du garage. Apportez votre casque. Mon voisin Paul, le concierge, a la clé du local.",
+    "questions": [
+      ["À qui s’adresse cette annonce ?", "Aux nouveaux habitants du quartier."],
+      ["Quel était le métier de René ?", "Il était mécanicien."],
+      ["Quel vélo peut-on prendre ?", "Le petit vélo."],
+      ["Combien de temps peut-on le garder ?", "Une semaine."],
+      ["Qui a la clé du local ?", "Paul, le concierge."]
+    ]
+  },
+  {"id": "secretariat", "title": "La première visite de Mila", "genre": "Plan de rendez-vous", "text": "Accueil des nouveaux élèves · Mercredi\nMila Novak, groupe A1 du soir\n16 h · Présentez votre passeport à M. Roy, au bureau 4.\n16 h 15 · Retrouvez Mme Blanc à la bibliothèque. Elle est votre professeure de français.\n17 h · Visite de l’école avec Ali, un élève de votre groupe.\nVous avez une question ? Le secrétariat est ouvert jusqu’à 18 h.",
+    "questions": [
+      ["Quel est le prénom de la nouvelle élève ?", "Mila."],
+      ["Dans quel groupe est-elle ?", "Le groupe A1 du soir."],
+      ["Quel document faut-il montrer à M. Roy ?", "Le passeport."],
+      ["Où Mila rencontre-t-elle sa professeure ?", "À la bibliothèque."],
+      ["Qui fait visiter l’école ?", "Ali, un élève du groupe."]
+    ]
+  },
+  {"id": "bureau", "title": "Un prénom sur la porte", "genre": "Portrait dans le journal du personnel", "text": "Bienvenue à Maya !\nDepuis lundi, notre équipe a une nouvelle secrétaire. Maya Diallo est sénégalaise. Elle connaît bien Genève, mais elle découvre Sion. Son bureau est entre la cuisine et la salle de réunion. Pour votre première visite, dites-lui votre prénom et votre service. Maya aime dessiner. Sur sa porte, cherchez un petit chat bleu !",
+    "questions": [
+      ["Depuis quel jour Maya travaille-t-elle ici ?", "Depuis lundi."],
+      ["Quel est son poste ?", "Elle est secrétaire."],
+      ["Quelle ville découvre-t-elle ?", "Sion."],
+      ["Que faut-il dire à Maya lors de la première visite ?", "Son prénom et son service."],
+      ["Quel dessin est sur sa porte ?", "Un petit chat bleu."]
+    ]
+  },
+  {"id": "boutique", "title": "La veste pour le premier jour", "genre": "Bon de réservation", "text": "Boutique du Centre · À garder jusqu’à jeudi\nUne veste verte en taille M pour Sofia Costa. La cliente est portugaise. Elle a un entretien vendredi pour un poste de réceptionniste. Sa sœur Rita vient chercher la veste mercredi après le travail. Rita a le même nom de famille. Demandez son prénom avant de lui donner le sac.",
+    "questions": [
+      ["Au nom de qui est la réservation ?", "À Sofia Costa."],
+      ["Quelle taille fait la veste ?", "La taille M."],
+      ["Pourquoi Sofia a-t-elle besoin de cette veste ?", "Pour un entretien."],
+      ["Quel poste veut-elle obtenir ?", "Un poste de réceptionniste."],
+      ["Qui vient chercher le sac mercredi ?", "Rita, la sœur de Sofia."]
+    ]
+  },
+  {"id": "cantine", "title": "À la table des langues", "genre": "Affiche à la cantine", "text": "À midi, on fait connaissance !\nTable 1 · Éva, infirmière grecque, parle grec et français.\nTable 2 · Karim, étudiant tunisien, vous aide en arabe.\nTable 3 · Rose, cuisinière belge, anime la table de français.\nVous avez vingt minutes ? Prenez votre repas et choisissez une table. Pour commencer, dites votre prénom et le nom de votre plat préféré.",
+    "questions": [
+      ["À quel moment a lieu la rencontre ?", "À midi."],
+      ["À quelle table peut-on parler grec ?", "À la table 1."],
+      ["Quelle est la nationalité de Karim ?", "Il est tunisien."],
+      ["Qui anime la table de français ?", "Rose, la cuisinière belge."],
+      ["Que présentez-vous après votre prénom ?", "Votre plat préféré."]
+    ]
+  },
+  {"id": "boulangerie", "title": "Cinq parts pour l’équipe", "genre": "Note sur une commande", "text": "Pour Lina · Vendredi matin\nJe suis Zoé, la nouvelle apprentie du salon de coiffure. Aujourd’hui, j’ai 19 ans ! J’invite mes collègues à la pause. À la boulangerie, demande la tarte aux pommes au nom de Zoé Perrin. Nous sommes cinq au salon. Merci de demander cinq parts et de garder le ticket. La tarte est déjà payée.",
+    "questions": [
+      ["Qui fête son anniversaire ?", "Zoé Perrin."],
+      ["Où travaille Zoé ?", "Dans un salon de coiffure."],
+      ["Quel âge a-t-elle aujourd’hui ?", "19 ans."],
+      ["Pourquoi faut-il cinq parts ?", "Il y a cinq personnes au salon."],
+      ["Que doit garder Lina ?", "Le ticket."]
+    ]
+  },
+  {"id": "cabinet", "title": "Un nouveau médecin au village", "genre": "Article du journal local", "text": "Trois questions à la docteure Kim\n— Vous êtes de la région ?\n— Non, je suis coréenne. Ma famille est à Séoul. J’habite ici depuis mars.\n— Vous travaillez seule ?\n— Non, j’ai un collègue, le docteur Brun. Il reçoit les enfants. Moi, je reçois les adultes.\n— On peut venir sans rendez-vous ?\n— Oui, le lundi matin seulement.",
+    "questions": [
+      ["Quelle est la nationalité de la docteure Kim ?", "Elle est coréenne."],
+      ["Dans quelle ville vit sa famille ?", "À Séoul."],
+      ["Depuis quand habite-t-elle au village ?", "Depuis mars."],
+      ["Qui reçoit les enfants ?", "Le docteur Brun."],
+      ["Quand peut-on venir sans rendez-vous ?", "Le lundi matin."]
+    ]
+  },
+  {"id": "pharmacie", "title": "Le nom sur le sachet", "genre": "Message sur le téléphone de Lina", "text": "Lina, c’est papa. Tu passes à la pharmacie de la gare ? J’ai une commande au nom de Victor Rossi. Attention, ton oncle Vincent a aussi une commande là-bas. Nous avons les mêmes initiales ! La pharmacienne s’appelle Anne. Montre-lui mon message et vérifie le prénom sur le sachet. Merci, à ce soir.",
+    "questions": [
+      ["Quel est le lien entre Lina et Victor ?", "Victor est son père."],
+      ["Où doit passer Lina ?", "À la pharmacie de la gare."],
+      ["Comment s’appelle l’oncle de Lina ?", "Vincent."],
+      ["Quelles sont les initiales de Victor Rossi ?", "V. R."],
+      ["Que doit vérifier Lina sur le sachet ?", "Le prénom."]
+    ]
+  },
+  {"id": "bus", "title": "Le trajet du mercredi", "genre": "Invitation sur un groupe de quartier", "text": "Trajet accompagné · Bus 7\nJe suis Joël, conducteur de bus le week-end et bénévole le mercredi. Vous êtes en ville depuis peu ? Je vous montre le trajet pour aller au marché. Rendez-vous devant la poste à 8 h 30. J’ai un parapluie jaune. Venez me dire bonjour et présentez-vous. Le trajet est gratuit pour le groupe.",
+    "questions": [
+      ["Quel est le métier de Joël ?", "Conducteur de bus."],
+      ["Quel jour aide-t-il les nouveaux habitants ?", "Le mercredi."],
+      ["Où va le groupe ?", "Au marché."],
+      ["Devant quel bâtiment attend Joël ?", "Devant la poste."],
+      ["Comment peut-on reconnaître Joël ?", "Il a un parapluie jaune."]
+    ]
+  },
+  {"id": "quai", "title": "Deux inconnues sur le quai", "genre": "Échange entre correspondantes", "text": "Nora — Je suis sur le quai 3. Tu es déjà là ?\nAwa — Oui, près de la grande horloge. J’ai un sac violet. Tu as ma photo ?\nNora — Non. Il y a deux femmes avec un sac violet !\nAwa — Je suis avec ma fille. Elle a un ballon rouge.\nNora — Je vous vois. J’arrive avec les billets pour Lausanne.",
+    "questions": [
+      ["Sur quel quai est Nora ?", "Le quai 3."],
+      ["Près de quoi attend Awa ?", "Près de la grande horloge."],
+      ["Pourquoi le sac violet ne suffit-il pas ?", "Deux femmes ont un sac violet."],
+      ["Qui a le ballon rouge ?", "La fille d’Awa."],
+      ["Quelle est la destination du voyage ?", "Lausanne."]
+    ]
+  },
+  {"id": "aeroport", "title": "Une famille à l’arrivée", "genre": "Consignes pour le groupe d’accueil", "text": "Vol de Rome · Arrivée à 14 h 10\nNous attendons la famille Conti. Paolo est italien et sa femme Elsa est suisse. Ils ont deux fils de 8 et 11 ans. Les enfants parlent italien. Nadia, vous avez la pancarte avec le nom de famille. Bruno, vous avez les quatre billets de train. Après la rencontre, allez ensemble à la gare.",
+    "questions": [
+      ["D’où arrive le vol ?", "De Rome."],
+      ["Quelle est la nationalité d’Elsa ?", "Elle est suisse."],
+      ["Quel âge ont les deux fils ?", "8 et 11 ans."],
+      ["Quel nom est sur la pancarte de Nadia ?", "Conti."],
+      ["Combien de billets a Bruno ?", "Quatre."]
+    ]
+  },
+  {"id": "hotel", "title": "Un client de nuit", "genre": "Cahier de la réception", "text": "Pour l’équipe du soir\nM. Yamada arrive vers 23 h. C’est un musicien japonais. Son prénom est Ken. Il a deux valises et un grand violoncelle. Sa chambre est au premier étage, près de l’ascenseur. Il part tôt pour une répétition. Préparez un petit déjeuner à emporter pour 6 h. Merci !\nLucie, réception de jour",
+    "questions": [
+      ["Qui laisse cette note ?", "Lucie, de la réception de jour."],
+      ["À quelle heure arrive le client ?", "Vers 23 h."],
+      ["Quel est le prénom de M. Yamada ?", "Ken."],
+      ["Quel instrument a-t-il avec lui ?", "Un violoncelle."],
+      ["Pourquoi faut-il préparer le petit déjeuner à 6 h ?", "Il part tôt pour une répétition."]
+    ]
+  },
+  {"id": "gym", "title": "Notre duo du jeudi", "genre": "Portrait du club de sport", "text": "Amis depuis le premier cours\nHugo a 52 ans. Il est maçon et il aime courir. Bilal a 26 ans. Il est étudiant et il préfère la natation. Le jeudi soir, ils font de la gymnastique ensemble. Leur point commun ? Ils sont tous les deux nouveaux à Martigny. Après le cours, ils apprennent les noms des rues en rentrant à pied.",
+    "questions": [
+      ["Quel âge a Hugo ?", "52 ans."],
+      ["Quel est son métier ?", "Il est maçon."],
+      ["Quel sport préfère Bilal ?", "La natation."],
+      ["Quand font-ils de la gymnastique ensemble ?", "Le jeudi soir."],
+      ["Dans quelle ville sont-ils nouveaux ?", "À Martigny."]
+    ]
+  },
+  {"id": "theatre", "title": "La place libre", "genre": "Annonce du théâtre", "text": "Une place à côté de moi\nBonsoir, je m’appelle Alba. Je suis danseuse argentine. Ce soir, je suis dans le public ! J’ai deux billets au premier rang et mon amie est malade. Vous aimez la danse ? Retrouvez-moi à 19 h devant l’affiche rouge. Je vous donne le deuxième billet. Après le spectacle, on peut boire un thé et faire connaissance.",
+    "questions": [
+      ["Quel est le métier d’Alba ?", "Danseuse."],
+      ["Pourquoi le deuxième billet est-il libre ?", "Son amie est malade."],
+      ["Où sont les deux places ?", "Au premier rang."],
+      ["À quelle heure faut-il retrouver Alba ?", "À 19 h."],
+      ["Que propose-t-elle après le spectacle ?", "Boire un thé et faire connaissance."]
+    ]
+  },
+  {"id": "radio", "title": "La voix du matin", "genre": "Programme de radio", "text": "6 h 45 · Une voix, un visage\nVous connaissez sa voix. Mais qui est derrière le micro ? Chaque matin, Salomé annonce la météo de notre vallée. Elle a 28 ans. Son père est suisse et sa mère est canadienne. Salomé a les deux nationalités. Aujourd’hui, elle raconte son premier jour à la radio. Posez vos questions par SMS avant 7 h.",
+    "questions": [
+      ["Que présente Salomé chaque matin ?", "La météo de la vallée."],
+      ["Quel âge a Salomé ?", "28 ans."],
+      ["Quelles sont ses deux nationalités ?", "Suisse et canadienne."],
+      ["De quel jour parle-t-elle aujourd’hui ?", "De son premier jour à la radio."],
+      ["Comment peut-on lui poser une question ?", "Par SMS avant 7 h."]
+    ]
+  },
+  {"id": "jardin", "title": "La parcelle 12", "genre": "Écriteau au jardin partagé", "text": "Bienvenue chez Luan et Mira !\nNous sommes frère et sœur. Luan est jardinier. Moi, Mira, je travaille dans un restaurant. Ici, nous avons des tomates et de la menthe. Vous pouvez prendre de la menthe pour votre thé. Laissez les tomates pour la fête de dimanche. Pour nous rencontrer, passez le soir après 18 h.",
+    "questions": [
+      ["Qui écrit cet écriteau ?", "Mira."],
+      ["Quel est le métier de son frère ?", "Jardinier."],
+      ["Où travaille Mira ?", "Dans un restaurant."],
+      ["Que peut-on prendre pour le thé ?", "De la menthe."],
+      ["Quand peut-on rencontrer Luan et Mira ?", "Le soir après 18 h."]
+    ]
+  },
+  {"id": "chien", "title": "Un nom sur le collier", "genre": "Annonce pour un chien trouvé", "text": "Ce matin, un petit chien attend devant mon garage. Il a un collier avec le nom Tango. Il est chez moi, au chaud. Je suis Ana Pérez, la vétérinaire de la place du Midi. Si Tango est votre chien, venez avec une photo de lui. Mon cabinet ferme à midi. Cet après-midi, je suis à la ferme des Roses.",
+    "questions": [
+      ["Qui a trouvé le chien ?", "Ana Pérez."],
+      ["Où était le chien ce matin ?", "Devant son garage."],
+      ["Comment Ana connaît-elle le nom du chien ?", "Le nom est sur le collier."],
+      ["Que doit apporter le propriétaire ?", "Une photo du chien."],
+      ["Où est Ana cet après-midi ?", "À la ferme des Roses."]
+    ]
+  },
+  {"id": "chorale", "title": "Trois voix pour dimanche", "genre": "Répartition des rôles", "text": "Concert des voisins · Répétition à 15 h\nFatou, tu ouvres le concert. Présente notre chorale en français. Tu es la présidente du groupe.\nDiego, tu as une guitare. Accompagne la première chanson en espagnol.\nIris, tu es la plus jeune, tu as 16 ans. À la fin, présente les musiciens et remercie le public.",
+    "questions": [
+      ["À quelle heure est la répétition ?", "À 15 h."],
+      ["Qui est la présidente du groupe ?", "Fatou."],
+      ["Quel instrument a Diego ?", "Une guitare."],
+      ["Dans quelle langue est la première chanson ?", "En espagnol."],
+      ["Que fait Iris à la fin ?", "Elle présente les musiciens et remercie le public."]
+    ]
+  },
+  {"id": "couture", "title": "L’étiquette de la créatrice", "genre": "Carte dans une commande", "text": "Ce sac a une histoire.\nJe suis Dalia, couturière à Monthey. Je suis née à Beyrouth. Dans mon atelier, les vieux jeans deviennent des sacs. La poche devant votre sac est une vraie poche de pantalon ! J’ai aussi un atelier pour débutants le vendredi. Pour une visite, écrivez votre prénom sur la liste du magasin.",
+    "questions": [
+      ["Qui a fabriqué le sac ?", "Dalia."],
+      ["Où est son atelier ?", "À Monthey."],
+      ["Dans quelle ville est-elle née ?", "À Beyrouth."],
+      ["Avec quels vêtements fabrique-t-elle des sacs ?", "De vieux jeans."],
+      ["Que faut-il écrire pour une visite ?", "Son prénom."]
+    ]
+  },
+  {"id": "ecole", "title": "La personne qui vient chercher Noé", "genre": "Mot dans le carnet scolaire", "text": "Madame Ruiz,\nAujourd’hui, je termine mon travail à 19 h. Mon père vient chercher Noé à 16 h. Il s’appelle André Meier. Il a une carte d’identité suisse. Noé l’appelle Papi Dédé. C’est sa première visite à l’école. Pouvez-vous l’attendre devant la classe ?\nMerci, Julie Meier, maman de Noé",
+    "questions": [
+      ["Qui écrit à Mme Ruiz ?", "Julie Meier, la maman de Noé."],
+      ["À quelle heure finit-elle son travail ?", "À 19 h."],
+      ["Quel est le lien entre André et Noé ?", "André est son grand-père."],
+      ["Comment Noé appelle-t-il son grand-père ?", "Papi Dédé."],
+      ["Où faut-il attendre André ?", "Devant la classe."]
+    ]
+  },
+  {"id": "marche", "title": "Qui vend quoi ?", "genre": "Plan du marché couvert", "text": "Entrée nord · Les producteurs du samedi\nStand 2 · Lise Martin est apicultrice. Elle a 20 ruches à Fully. Goûtez son miel !\nStand 5 · Les frères Costa sont fromagers à Bagnes. Leur spécialité est le fromage de chèvre.\nStand 8 · Sam est le fils de Lise. Il vend les pommes de son grand-père. Pour les jus, revenez en octobre.",
+    "questions": [
+      ["Quel jour peut-on rencontrer les producteurs ?", "Le samedi."],
+      ["Que vend Lise ?", "Du miel."],
+      ["À quel stand sont les frères Costa ?", "Au stand 5."],
+      ["Qui est Sam pour Lise ?", "Son fils."],
+      ["Quand peut-on acheter du jus ?", "En octobre."]
+    ]
+  },
+  {"id": "bibliotheque", "title": "Un prénom d’auteur", "genre": "Sélection de la bibliothèque", "text": "Le coup de cœur de Leïla\nMon livre préféré est La Maison bleue. Sur le livre, il y a un seul nom, Lou. Lou, c’est Louise Blanc. Elle est belge et elle a 40 ans. Elle écrit pour les enfants. Jeudi à 17 h, elle vient lire une histoire ici. Les enfants peuvent apporter un dessin pour elle.",
+    "questions": [
+      ["Qui conseille ce livre ?", "Leïla."],
+      ["Quel titre a le livre ?", "La Maison bleue."],
+      ["Quel nom est écrit sur le livre ?", "Lou."],
+      ["Quel est le vrai nom de Lou ?", "Louise Blanc."],
+      ["Que peuvent offrir les enfants jeudi ?", "Un dessin."]
+    ]
+  },
+  {"id": "garage", "title": "La voiture de l’infirmière", "genre": "Fiche d’appel", "text": "Appel reçu à 9 h 15 par Luc, apprenti mécanicien.\nCliente · Mme Rami, prénom Hana.\nVoiture blanche devant la poste. La porte ne ferme plus. La cliente est infirmière à domicile. Elle a trois visites cet après-midi. Elle demande un autre véhicule pour midi. Son mari peut rapporter les clés au garage ce soir.",
+    "questions": [
+      ["Qui prend l’appel ?", "Luc, l’apprenti mécanicien."],
+      ["Quel est le prénom de la cliente ?", "Hana."],
+      ["Quel est le problème de la voiture ?", "La porte ne ferme plus."],
+      ["Pourquoi Hana a-t-elle besoin d’une autre voiture ?", "Elle a trois visites cet après-midi."],
+      ["Qui peut rapporter les clés ?", "Le mari de Hana."]
+    ]
+  },
+  {"id": "football", "title": "Le maillot sans numéro", "genre": "Conversation de l’équipe", "text": "Enzo — Salut, je suis le nouveau gardien. Mon maillot est vert, sans numéro. C’est normal ?\nLéo — Oui. Moi aussi, j’ai un maillot vert. Je suis le deuxième gardien.\nEnzo — Comment on fait la différence ?\nLéo — La responsable écrit nos prénoms dans le dos. Envoie-lui ton prénom avant l’entraînement de mardi.",
+    "questions": [
+      ["Qui vient d’arriver dans l’équipe ?", "Enzo."],
+      ["Quel est le rôle de Léo ?", "Il est le deuxième gardien."],
+      ["De quelle couleur sont les deux maillots ?", "Verts."],
+      ["Où la responsable écrit-elle les prénoms ?", "Dans le dos."],
+      ["Quand Enzo doit-il envoyer son prénom ?", "Avant l’entraînement de mardi."]
+    ]
+  },
+  {"id": "colocation", "title": "Une chambre se libère", "genre": "Petite annonce", "text": "Il reste une chambre dans notre appartement à Sierre. Nous sommes deux étudiantes en soins infirmiers. Nina est autrichienne et moi, je suis française. Nous avons un chat. Il dort souvent dans la chambre libre ! Le loyer est de 520 francs. Présentez-vous par message et dites-nous si vous aimez les animaux.\nCamille",
+    "questions": [
+      ["Dans quelle ville est la chambre ?", "À Sierre."],
+      ["Qui signe l’annonce ?", "Camille."],
+      ["Quelle est la nationalité de Nina ?", "Elle est autrichienne."],
+      ["Combien coûte la chambre ?", "520 francs."],
+      ["De quel animal parlent les étudiantes ?", "D’un chat."]
+    ]
+  },
+  {"id": "piscine", "title": "Le groupe des débutants", "genre": "Carte de cours", "text": "Natation adultes · Lundi de 18 h à 19 h\nVotre monitrice est Aïcha Saïd. Son prénom se prononce en trois parties, A-ï-cha. Elle a un bonnet orange. Les débutants ont un bonnet blanc. Le grand bassin est fermé cette semaine. Aïcha vous attend au petit bassin, près de la fenêtre.",
+    "questions": [
+      ["Quel sport peut-on apprendre ici ?", "La natation."],
+      ["Quel est le nom de famille de la monitrice ?", "Saïd."],
+      ["Quelle est la couleur du bonnet d’Aïcha ?", "Orange."],
+      ["Qui a un bonnet blanc ?", "Les débutants."],
+      ["Où Aïcha attend-elle le groupe ?", "Au petit bassin, près de la fenêtre."]
+    ]
+  },
+  {"id": "musee", "title": "Deux langues pour une visite", "genre": "Billet de visite guidée", "text": "Musée de la ville · Samedi 12 avril\nVotre guide s’appelle Milan. Il est serbe et il habite dans la vieille ville. À 10 h, il présente le musée en français. À 14 h, la visite est en allemand avec sa collègue Anna. Votre billet est pour le matin. Montrez-le à Milan dans le hall. Les sacs restent au vestiaire.",
+    "questions": [
+      ["Quelle est la nationalité de Milan ?", "Il est serbe."],
+      ["Dans quel quartier habite Milan ?", "Dans la vieille ville."],
+      ["À quelle heure commence la visite du matin ?", "À 10 h."],
+      ["Qui fait la visite en allemand ?", "Anna."],
+      ["Où faut-il montrer le billet ?", "Dans le hall."]
+    ]
+  },
+  {"id": "lettre", "title": "Mon ami de papier", "genre": "Lettre de correspondance", "text": "Salut Amel,\nDans ta lettre, tu demandes si j’ai un prénom court. Sur mes papiers, c’est Alexandre. À la maison, c’est Alex. À l’atelier, on est trois Alex ! Là-bas, tout le monde m’appelle par mon nom de famille, Petit. Je suis apprenti menuisier. Et toi, comment on t’appelle chez toi ?\nÀ bientôt, Alex",
+    "questions": [
+      ["À qui Alex écrit-il ?", "À Amel."],
+      ["Quel prénom figure sur ses papiers ?", "Alexandre."],
+      ["Combien de personnes s’appellent Alex à l’atelier ?", "Trois."],
+      ["Comment ses collègues l’appellent-ils ?", "Petit."],
+      ["Quel métier apprend-il ?", "Menuisier."]
+    ]
+  },
+  {"id": "banque", "title": "Deux signatures", "genre": "Réponse du service clients", "text": "Bonjour Madame Silva,\nVotre carte bancaire est prête. Votre nom de famille est correct. Mais la signature sur votre demande est différente de la signature sur votre passeport. Venez à notre agence avec le passeport. Demandez Claudia Martins au guichet 3. Elle parle portugais. Vous avez jusqu’au 30 juin pour retirer la carte.",
+    "questions": [
+      ["À qui ce message est-il adressé ?", "À Mme Silva."],
+      ["Quel est le problème sur la demande ?", "La signature est différente."],
+      ["Quel document doit apporter la cliente ?", "Son passeport."],
+      ["À quel guichet travaille Claudia ?", "Au guichet 3."],
+      ["Jusqu’à quelle date peut-on retirer la carte ?", "Jusqu’au 30 juin."]
+    ]
+  },
+  {"id": "cafe", "title": "Une table pour les prénoms", "genre": "Carte sur une table du café", "text": "Ici, on se tutoie !\nJe m’appelle Max. Je suis le patron du café. Cette grande table est pour les personnes seules. Pour dire « je veux parler », posez la carte verte devant votre tasse. Pour lire en silence, choisissez la carte grise. Le dimanche, j’ai aussi des jeux pour apprendre les prénoms.",
+    "questions": [
+      ["Qui est Max ?", "Le patron du café."],
+      ["Pour qui est la grande table ?", "Pour les personnes seules."],
+      ["Que signifie la carte verte ?", "Je veux parler."],
+      ["Quelle carte choisir pour lire en silence ?", "La carte grise."],
+      ["Quel jour Max propose-t-il des jeux ?", "Le dimanche."]
+    ]
+  },
+  {"id": "objets", "title": "Un sac avec deux noms", "genre": "Déclaration de perte", "text": "Je suis Lucía Ramos, étudiante en musique. Hier, après le cours, mon sac noir est resté dans la salle 6. Il y a un nom sur le sac, Ana Ramos. C’est ma mère. Le sac est à moi maintenant. À l’intérieur, il y a ma carte d’étudiante et une petite flûte. Merci de laisser le sac au secrétariat.",
+    "questions": [
+      ["Qu’étudie Lucía ?", "La musique."],
+      ["Dans quelle salle est resté le sac ?", "La salle 6."],
+      ["Quel prénom est écrit sur le sac ?", "Ana."],
+      ["À qui appartient le sac aujourd’hui ?", "À Lucía Ramos."],
+      ["Quel instrument est dans le sac ?", "Une petite flûte."]
+    ]
+  },
+  {"id": "ferme", "title": "La visite des petits", "genre": "Page du site de la ferme", "text": "Les mercredis de la ferme des Bois\nMoi, c’est Otto. Je suis agriculteur. Mon épouse, Jeanne, est enseignante. Ensemble, nous accueillons les enfants de 6 à 10 ans. Jeanne présente les animaux. Avec moi, les enfants donnent du foin aux chèvres. Pour réserver, indiquez le prénom et l’âge de chaque enfant. Les bottes sont utiles !",
+    "questions": [
+      ["Comment s’appelle la ferme ?", "La ferme des Bois."],
+      ["Quel métier fait Jeanne ?", "Elle est enseignante."],
+      ["Qui donne du foin avec les enfants ?", "Otto."],
+      ["Quel âge ont les enfants du groupe ?", "De 6 à 10 ans."],
+      ["Quelles informations faut-il donner pour réserver ?", "Le prénom et l’âge de chaque enfant."]
+    ]
+  },
+  {"id": "pompiers", "title": "Une visite chez les pompiers", "genre": "Question d’un lecteur", "text": "« Bonjour, j’ai 18 ans. Je suis apprenti électricien. Est-ce que je peux aussi être pompier ? » Tim, à Orsières\nRéponse de Sarah, pompière volontaire\n« Oui, Tim ! Moi, je suis factrice la semaine. Viens nous voir le 3 mai. Tu peux essayer le casque et rencontrer notre équipe. Demande Sarah à l’entrée de la caserne. »",
+    "questions": [
+      ["Quel âge a Tim ?", "18 ans."],
+      ["Quel métier apprend Tim ?", "Électricien."],
+      ["Que fait Sarah pendant la semaine ?", "Elle est factrice."],
+      ["Quand Tim peut-il rencontrer l’équipe ?", "Le 3 mai."],
+      ["Que peut-il essayer ?", "Le casque."]
+    ]
+  },
+  {"id": "colis", "title": "Le bon destinataire", "genre": "Carte dans un cadeau", "text": "Cher Monsieur Lutz,\nVous ne me connaissez pas. Je suis Yara, la petite-fille de votre ami Georges. J’ai son ancien appareil photo. Dans la boîte, il y a aussi une photo de vous deux à la montagne. Sur le dos, je lis « Marcel et Georges, été 1970 ». Je vous envoie la photo pour vos 80 ans. Bon anniversaire !",
+    "questions": [
+      ["Quel est le prénom de M. Lutz ?", "Marcel."],
+      ["Qui est Georges pour Yara ?", "Son grand-père."],
+      ["Quel objet Yara garde-t-elle ?", "L’ancien appareil photo."],
+      ["Où sont les deux amis sur la photo ?", "À la montagne."],
+      ["Pour quelle fête Yara écrit-elle ?", "Pour les 80 ans de M. Lutz."]
+    ]
+  },
+  {"id": "salon", "title": "Une coupe gratuite", "genre": "Annonce de formation", "text": "Modèles recherchés pour mardi\nNous sommes Elsa et Jade, apprenties coiffeuses. Elsa a besoin d’une personne aux cheveux courts à 9 h. Jade cherche une personne aux cheveux longs à 14 h. La coupe est gratuite. Notre formatrice reste avec nous. Envoyez votre prénom, une photo de vos cheveux et l’heure choisie. Merci !",
+    "questions": [
+      ["Quel métier apprennent Elsa et Jade ?", "Coiffeuses."],
+      ["Qui cherche une personne aux cheveux courts ?", "Elsa."],
+      ["À quelle heure travaille Jade avec son modèle ?", "À 14 h."],
+      ["Combien coûte la coupe ?", "Elle est gratuite."],
+      ["Qui reste avec les deux apprenties ?", "Leur formatrice."]
+    ]
+  },
+  {"id": "resto", "title": "Le menu de mon pays", "genre": "Présentation sur le menu", "text": "Le menu du vendredi par Aminata\n« Je suis malienne. Quand j’étais petite, ma grand-mère préparait le riz du dimanche. Aujourd’hui, je suis cheffe à Lausanne et j’ai sa recette dans mon carnet. Ce soir, je vous propose son riz à la tomate. Après le repas, je viens à votre table pour parler de Bamako. »",
+    "questions": [
+      ["Qui prépare le menu vendredi ?", "Aminata."],
+      ["Quelle est sa nationalité ?", "Elle est malienne."],
+      ["De qui vient la recette ?", "De sa grand-mère."],
+      ["Dans quelle ville travaille la cheffe ?", "À Lausanne."],
+      ["De quelle ville veut-elle parler après le repas ?", "De Bamako."]
+    ]
+  },
+  {"id": "poste", "title": "Le premier salaire", "genre": "Carte postale à sa sœur", "text": "Coucou Elsa,\nJ’ai reçu mon premier salaire ! À la poste du village, je suis le seul apprenti. Mon chef s’appelle Reto. Il est de Berne et il parle allemand avec moi pour m’aider. J’ai un uniforme jaune et un vélo électrique. Avec mon salaire, je t’invite au cinéma. Tu es libre samedi ?\nTon frère, Tom",
+    "questions": [
+      ["Qui est Elsa pour Tom ?", "Sa sœur."],
+      ["Où Tom fait-il son apprentissage ?", "À la poste du village."],
+      ["D’où vient Reto ?", "De Berne."],
+      ["Pourquoi Reto parle-t-il allemand avec Tom ?", "Pour l’aider."],
+      ["Que propose Tom à Elsa ?", "Une sortie au cinéma samedi."]
+    ]
+  },
+  {"id": "reparation", "title": "Une heure contre une heure", "genre": "Offre d’échange de services", "text": "Je propose · Réparer un ordinateur\nJe cherche · Apprendre à faire du pain\nJe m’appelle Mehdi. Je suis informaticien. Je n’ai pas de four chez moi. Je peux venir chez vous le samedi matin avec mes outils. Vous avez un ordinateur lent et un peu de farine ? Écrivons-nous pour fixer une date. Pas d’argent entre voisins !",
+    "questions": [
+      ["Quel est le métier de Mehdi ?", "Informaticien."],
+      ["Que veut-il apprendre ?", "À faire du pain."],
+      ["Qu’est-ce qui manque dans sa cuisine ?", "Un four."],
+      ["Quand peut-il venir ?", "Le samedi matin."],
+      ["Que demande-t-il comme paiement ?", "Un échange de services, sans argent."]
+    ]
+  },
+  {"id": "tandem", "title": "Deux langues au bord du lac", "genre": "Profil de tandem", "text": "Pseudo · FleurDuLac\nMon vrai prénom est Hana. En japonais, Hana veut dire « fleur ». Je viens d’Osaka. Je suis ici pour mes études de biologie. Mon français est encore simple. J’aimerais parler quinze minutes en français et quinze minutes en japonais. On peut marcher au bord du lac le mardi après les cours.",
+    "questions": [
+      ["Quel nom Hana utilise-t-elle sur le site ?", "FleurDuLac."],
+      ["Que signifie son prénom ?", "Fleur."],
+      ["De quelle ville vient Hana ?", "D’Osaka."],
+      ["Qu’étudie-t-elle ?", "La biologie."],
+      ["Combien de temps dure l’échange en tout ?", "30 minutes."]
+    ]
+  },
+  {"id": "depot", "title": "Le gilet du visiteur", "genre": "Règlement d’accueil du dépôt", "text": "Vous avez un rendez-vous avec Mme Lopez ?\n1. Donnez votre nom et le nom de votre entreprise au gardien.\n2. Prenez un gilet orange. Les employés du dépôt ont un gilet bleu.\n3. Attendez près de la porte vitrée. Mme Lopez est la responsable des livraisons. Elle vient vous chercher.\n4. À la sortie, rendez le gilet au gardien.",
+    "questions": [
+      ["À qui donnez-vous votre nom ?", "Au gardien."],
+      ["Quelle couleur porte un visiteur ?", "Orange."],
+      ["Qui a un gilet bleu ?", "Les employés du dépôt."],
+      ["De quoi Mme Lopez est-elle responsable ?", "Des livraisons."],
+      ["Où attendez-vous Mme Lopez ?", "Près de la porte vitrée."]
+    ]
+  },
+  {"id": "naissance", "title": "Un nouveau prénom dans la famille", "genre": "Faire-part", "text": "Nous sommes quatre !\nMa petite sœur est là depuis le 2 août. Elle s’appelle Nour. En arabe, son prénom signifie « lumière ». Elle a beaucoup de cheveux et elle dort dans ma chambre. Moi, j’ai 6 ans et je suis très fier d’être son grand frère. Papa et maman vont bien.\nAdam et ses parents, Leïla et Éric",
+    "questions": [
+      ["Combien de personnes compte maintenant la famille ?", "Quatre."],
+      ["Quand est née Nour ?", "Le 2 août."],
+      ["Que signifie le prénom Nour ?", "Lumière."],
+      ["Quel âge a son grand frère ?", "6 ans."],
+      ["Comment s’appellent les parents ?", "Leïla et Éric."]
+    ]
+  },
+  {"id": "village", "title": "La nouvelle équipe du dimanche", "genre": "Bulletin de la commune", "text": "Dès septembre, trois personnes ouvrent la salle de jeux le dimanche. Béa, 67 ans, est retraitée. Elle a les clés. Karim, 35 ans, est éducateur. Il explique les jeux. Lou, 20 ans, est étudiante. Elle prépare le goûter. Pour aider une fois par mois, laissez votre nom à Lou avant de partir.",
+    "questions": [
+      ["Quand commence le nouveau service ?", "En septembre."],
+      ["Quel jour la salle ouvre-t-elle ?", "Le dimanche."],
+      ["Qui garde les clés ?", "Béa."],
+      ["Quel est le métier de Karim ?", "Éducateur."],
+      ["À qui donne-t-on son nom pour aider ?", "À Lou."]
+    ]
+  },
+  {"id": "expo", "title": "Une image, deux artistes", "genre": "Texte à côté d’un tableau", "text": "La fenêtre de ma rue · Peinture et photo\nJe suis Anna, photographe polonaise. J’ai une photo de ma rue à Varsovie en hiver. Mon ami Jules est peintre. Sur ma photo, il ajoute des fleurs et des oiseaux avec ses pinceaux. Nous avons maintenant deux saisons sur la même image. Vous voyez aussi le printemps ?",
+    "questions": [
+      ["Quelle est la nationalité d’Anna ?", "Elle est polonaise."],
+      ["Quelle ville est sur la photo ?", "Varsovie."],
+      ["Quelle saison voit-on sur la photo avant le travail de Jules ?", "En hiver."],
+      ["Qui est le peintre ?", "Jules, l’ami d’Anna."],
+      ["Que dessine Jules ?", "Des fleurs et des oiseaux."]
+    ]
+  },
+  {"id": "fete", "title": "La boîte à questions", "genre": "Règles du jeu de bienvenue", "text": "Chaque personne a une carte. Écrivez votre prénom et une chose que vous savez faire. Ne signez pas avec votre nom de famille. Mettez les cartes dans la boîte. L’animateur lit seulement la deuxième information. Exemple · « Je sais réparer une montre. » Qui est-ce ? C’est Léon, notre horloger ! À vous de retrouver les autres invités.",
+    "questions": [
+      ["Que reçoit chaque personne ?", "Une carte."],
+      ["Quel nom ne faut-il pas écrire ?", "Le nom de famille."],
+      ["Où vont les cartes ?", "Dans la boîte."],
+      ["Qui lit les informations ?", "L’animateur."],
+      ["Quel est le métier de Léon ?", "Horloger."]
+    ]
+  }
+]

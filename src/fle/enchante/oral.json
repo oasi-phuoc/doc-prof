@@ -1,0 +1,402 @@
+[
+  {"id": "classe", "title": "Le premier cours", "text": "Salut, c’est Karim. Je suis marocain et j’ai vingt-six ans. Je travaille dans un garage. Aujourd’hui, c’est mon premier cours de français. Sara, tu veux travailler avec moi ?",
+    "questions": [
+      ["Comment s’appelle le nouvel élève ?", "Karim."],
+      ["Quelle est sa nationalité ?", "Il est marocain."],
+      ["Quel âge a-t-il ?", "26 ans."],
+      ["Où travaille-t-il ?", "Dans un garage."]
+    ]
+  },
+  {"id": "badge", "title": "Un souci à l’accueil", "text": "Bonjour, je suis Inès Marin. J’ai un stage à la boutique du centre. Mon prénom commence par un I. Sur le badge, mon nom n’est pas juste. Vous avez un stylo pour moi ?",
+    "questions": [
+      ["Quelle personne se présente ?", "Inès Marin."],
+      ["Où est son stage ?", "À la boutique du centre."],
+      ["Quelle est la première lettre de son prénom ?", "I."],
+      ["Quel objet demande-t-elle ?", "Un stylo."]
+    ]
+  },
+  {"id": "photo", "title": "La photo de famille", "text": "Moi, c’est Tiago. J’ai une photo pour vous. On est trois enfants dans ma famille. Nous sommes tous nés à Porto. Ma sœur veut apprendre le français. Moi, je commence un stage en cuisine.",
+    "questions": [
+      ["Qui présente la photo ?", "Tiago."],
+      ["Combien d’enfants y a-t-il dans sa famille ?", "Trois."],
+      ["Dans quelle ville sont-ils nés ?", "À Porto."],
+      ["Quel stage commence Tiago ?", "Un stage en cuisine."]
+    ]
+  },
+  {"id": "voisins", "title": "Dans l’escalier", "text": "Bonsoir, je suis Eva, votre voisine du troisième. Je suis autrichienne et j’ai deux garçons. Voilà une invitation pour la fête des voisins. Vous êtes libre samedi ?",
+    "questions": [
+      ["Qui parle ?", "Eva."],
+      ["À quel étage habite Eva ?", "Au troisième."],
+      ["Combien d’enfants a-t-elle ?", "Deux."],
+      ["Pour quel jour est l’invitation ?", "Samedi."]
+    ]
+  },
+  {"id": "livraison", "title": "À la porte de l’immeuble", "text": "Bonjour, je m’appelle Yan. Je suis livreur depuis lundi. J’ai un paquet pour une personne qui s’appelle Martin. Je suis devant la porte bleue. Quel est votre prénom, s’il vous plaît ?",
+    "questions": [
+      ["Quel est le métier de Yan ?", "Livreur."],
+      ["Depuis quel jour travaille-t-il ici ?", "Lundi."],
+      ["Quel nom est sur le paquet ?", "Martin."],
+      ["De quelle couleur est la porte ?", "Bleue."]
+    ]
+  },
+  {"id": "cles", "title": "Un appel avant la visite", "text": "Allô, je suis Samir, le serrurier. J’ai vos nouvelles clés. Votre nom, c’est Berset, avec un T à la fin ? Je peux venir à onze heures. Mon camion est blanc.",
+    "questions": [
+      ["Qui téléphone ?", "Samir, le serrurier."],
+      ["Qu’apporte Samir ?", "Les nouvelles clés."],
+      ["Quelle lettre termine le nom Berset ?", "T."],
+      ["À quelle heure propose-t-il de venir ?", "À 11 h."]
+    ]
+  },
+  {"id": "velo", "title": "Une nouvelle voisine", "text": "Salut ! Je suis Ana, la nouvelle voisine. Je suis colombienne. Je n’ai pas encore de vélo ici. J’ai un casque et je voudrais faire une promenade dimanche. Vous connaissez René ?",
+    "questions": [
+      ["Comment s’appelle la nouvelle voisine ?", "Ana."],
+      ["Quelle est sa nationalité ?", "Elle est colombienne."],
+      ["Quel objet a-t-elle déjà ?", "Un casque."],
+      ["Quel jour veut-elle faire une promenade ?", "Dimanche."]
+    ]
+  },
+  {"id": "secretariat", "title": "Le premier jour à l’école", "text": "Bonjour, mon nom est Novak. Mon prénom, c’est Mila. Je suis croate. J’ai une place au cours du soir. Je cherche le secrétariat pour ma première visite. C’est bien ici ?",
+    "questions": [
+      ["Comment s’appelle l’élève ?", "Mila Novak."],
+      ["Quelle est sa nationalité ?", "Elle est croate."],
+      ["À quel moment de la journée a-t-elle cours ?", "Le soir."],
+      ["Quel endroit cherche-t-elle ?", "Le secrétariat."]
+    ]
+  },
+  {"id": "bureau", "title": "Une présentation au bureau", "text": "Bonjour tout le monde. Voici Maya. Elle est avec nous pour six mois. Elle a une expérience de trois ans à Genève. Maya parle français et anglais. À midi, on mange ensemble pour faire connaissance.",
+    "questions": [
+      ["Qui arrive dans l’équipe ?", "Maya."],
+      ["Combien de temps reste-t-elle ?", "Six mois."],
+      ["Où a-t-elle déjà travaillé ?", "À Genève."],
+      ["Quelles langues parle-t-elle ?", "Le français et l’anglais."]
+    ]
+  },
+  {"id": "boutique", "title": "Avant un entretien", "text": "Bonjour madame, je suis Sofia. J’ai un entretien dans un hôtel. Je cherche une veste simple. Je suis petite et j’aime le vert. Est-ce que je peux essayer celle-ci ?",
+    "questions": [
+      ["Quel prénom entendez-vous ?", "Sofia."],
+      ["Dans quel lieu a-t-elle un entretien ?", "Dans un hôtel."],
+      ["Quel vêtement cherche-t-elle ?", "Une veste."],
+      ["Quelle couleur aime-t-elle ?", "Le vert."]
+    ]
+  },
+  {"id": "cantine", "title": "À la cantine", "text": "Bienvenue à la cantine. Mon prénom, c’est Rose. Je suis belge, de Liège. J’ai deux métiers. Je suis cuisinière ici et le soir, je donne des cours de français. Pour la table de français, venez avec moi !",
+    "questions": [
+      ["Quelle personne accueille le groupe ?", "Rose."],
+      ["De quelle ville vient-elle ?", "De Liège."],
+      ["Quel est son métier à la cantine ?", "Cuisinière."],
+      ["Que fait-elle le soir ?", "Elle donne des cours de français."]
+    ]
+  },
+  {"id": "boulangerie", "title": "La commande du matin", "text": "Bonjour, je suis Lina, la collègue de Zoé. J’ai une commande pour ce matin. C’est une tarte pour son anniversaire. Elle a dix-neuf ans. Vous avez aussi des bougies ?",
+    "questions": [
+      ["Qui vient à la boulangerie ?", "Lina."],
+      ["Qui est Zoé pour Lina ?", "Sa collègue."],
+      ["Quel âge a Zoé ?", "19 ans."],
+      ["Que demande Lina en plus de la tarte ?", "Des bougies."]
+    ]
+  },
+  {"id": "cabinet", "title": "Au cabinet médical", "text": "Bonjour docteure. Je suis Monsieur Saad. Mon prénom est Karim. J’ai trente ans. Je suis serveur. J’ai mal au genou droit après le travail. C’est ma première visite chez vous.",
+    "questions": [
+      ["Quel est le nom de famille du patient ?", "Saad."],
+      ["Quel âge a Karim ?", "30 ans."],
+      ["Quel est son métier ?", "Serveur."],
+      ["Où a-t-il mal ?", "Au genou droit."]
+    ]
+  },
+  {"id": "pharmacie", "title": "Un passage à la pharmacie", "text": "Bonjour, je suis Lina Rossi. Je viens pour mon père. J’ai son message sur mon téléphone. Je suis pressée, mon bus part dans dix minutes. Est-ce que la pharmacienne Anne est là ?",
+    "questions": [
+      ["Quel est le nom de famille de Lina ?", "Rossi."],
+      ["Pour qui vient-elle ?", "Pour son père."],
+      ["Où a-t-elle le message ?", "Sur son téléphone."],
+      ["Pourquoi est-elle pressée ?", "Son bus part dans dix minutes."]
+    ]
+  },
+  {"id": "bus", "title": "À l’arrêt de bus", "text": "Excusez-moi, vous êtes Joël ? Moi, c’est Ana. Je viens du Pérou. Je suis à Sion depuis deux jours. J’ai une question sur le bus pour le marché. On descend à quel arrêt ?",
+    "questions": [
+      ["Quel homme cherche Ana ?", "Joël."],
+      ["De quel pays vient Ana ?", "Du Pérou."],
+      ["Depuis combien de jours est-elle à Sion ?", "Deux jours."],
+      ["Où veut-elle aller ?", "Au marché."]
+    ]
+  },
+  {"id": "quai", "title": "En route pour la gare", "text": "Nora, c’est Awa. Je suis dans le train avec ma fille. On a cinq minutes de retard. J’ai une grande valise. Tu peux nous attendre près de l’horloge ? Merci !",
+    "questions": [
+      ["Qui appelle Nora ?", "Awa."],
+      ["Qui voyage avec Awa ?", "Sa fille."],
+      ["Combien de minutes de retard a le train ?", "Cinq minutes."],
+      ["Quel bagage a Awa ?", "Une grande valise."]
+    ]
+  },
+  {"id": "aeroport", "title": "Le rendez-vous à l’aéroport", "text": "Bonjour, je suis Nadia, du groupe d’accueil. Nous sommes deux à l’aéroport. J’ai une pancarte blanche. Mon collègue Bruno porte une veste rouge. Nous attendons une famille qui arrive de Rome.",
+    "questions": [
+      ["Pour quel groupe travaille Nadia ?", "Le groupe d’accueil."],
+      ["Combien de personnes accueillent la famille ?", "Deux."],
+      ["Qui a une veste rouge ?", "Bruno."],
+      ["De quelle ville arrive la famille ?", "De Rome."]
+    ]
+  },
+  {"id": "hotel", "title": "Un client à la réception", "text": "Bonsoir, j’ai une réservation pour deux nuits. Mon nom est Yamada. Je suis japonais et je parle un peu français. J’ai mon passeport ici. Est-ce que ma chambre est loin de l’ascenseur ?",
+    "questions": [
+      ["Combien de nuits le client reste-t-il ?", "Deux nuits."],
+      ["À quel nom est la réservation ?", "Yamada."],
+      ["Quelle est la nationalité du client ?", "Il est japonais."],
+      ["Quel document a-t-il ?", "Son passeport."]
+    ]
+  },
+  {"id": "gym", "title": "Au club de sport", "text": "Bonsoir, je suis Hugo. J’ai cinquante-deux ans. Je suis nouveau au club. Le matin je travaille sur un chantier. J’aime courir avec mon chien. Vous avez une place dans le groupe du jeudi ?",
+    "questions": [
+      ["Qui vient au club ?", "Hugo."],
+      ["Quel âge a-t-il ?", "52 ans."],
+      ["Où travaille-t-il le matin ?", "Sur un chantier."],
+      ["Avec qui aime-t-il courir ?", "Avec son chien."]
+    ]
+  },
+  {"id": "theatre", "title": "Une invitation à sortir", "text": "Bonsoir, vous êtes Alba ? Je m’appelle Karim. J’ai votre message pour le billet. Je suis étudiant en musique. Je suis libre après le spectacle. On peut aller au café de la place ?",
+    "questions": [
+      ["Qui cherche Alba ?", "Karim."],
+      ["Qu’étudie-t-il ?", "La musique."],
+      ["Pourquoi vient-il au théâtre ?", "Pour le billet du spectacle."],
+      ["Où propose-t-il d’aller ensuite ?", "Au café de la place."]
+    ]
+  },
+  {"id": "radio", "title": "En direct à la radio", "text": "Vous êtes sur Radio Lac. Moi, c’est Salomé, votre voix du matin. J’ai une invitée aujourd’hui. Elle est pilote et elle vient du Canada. Elle nous parle de son premier vol.",
+    "questions": [
+      ["Quelle radio écoutez-vous ?", "Radio Lac."],
+      ["Comment s’appelle la présentatrice ?", "Salomé."],
+      ["Quel est le métier de l’invitée ?", "Pilote."],
+      ["De quel pays vient l’invitée ?", "Du Canada."]
+    ]
+  },
+  {"id": "jardin", "title": "Un échange au jardin", "text": "Bonjour, moi c’est Mira. Mon frère est au jardin. J’ai de la menthe pour le thé. Vous êtes nos nouveaux voisins ? Passez à la parcelle douze, on vous attend.",
+    "questions": [
+      ["Qui vous parle ?", "Mira."],
+      ["Où est son frère ?", "Au jardin."],
+      ["Que propose Mira pour le thé ?", "De la menthe."],
+      ["Quel est le numéro de la parcelle ?", "12."]
+    ]
+  },
+  {"id": "chien", "title": "Un appel au vétérinaire", "text": "Docteure Pérez, bonjour. Je suis Michel, le voisin du garage. J’ai perdu mon chien Tango. Il est petit et blanc, avec une oreille noire. Je peux venir avec sa photo à onze heures ?",
+    "questions": [
+      ["Qui appelle la vétérinaire ?", "Michel."],
+      ["Comment s’appelle son chien ?", "Tango."],
+      ["De quelle couleur est une de ses oreilles ?", "Noire."],
+      ["À quelle heure Michel veut-il venir ?", "À 11 h."]
+    ]
+  },
+  {"id": "chorale", "title": "Les répétitions de la chorale", "text": "Je m’appelle Diego. Je suis espagnol, de Madrid. Dans la chorale, je ne chante pas. J’ai une guitare et je joue pour les autres. Le dimanche, je suis libre dès midi.",
+    "questions": [
+      ["Quelle est la nationalité de Diego ?", "Il est espagnol."],
+      ["De quelle ville vient-il ?", "De Madrid."],
+      ["Quel instrument joue-t-il ?", "De la guitare."],
+      ["À partir de quelle heure est-il libre le dimanche ?", "Midi."]
+    ]
+  },
+  {"id": "couture", "title": "À l’atelier de couture", "text": "C’est Dalia, à l’appareil. Vos deux sacs sont prêts. Ils sont en jean bleu. Mon atelier est à Monthey. Demandez mon frère Ali si je suis au marché.",
+    "questions": [
+      ["Qui téléphone ?", "Dalia."],
+      ["Combien de sacs sont prêts ?", "Deux."],
+      ["Où est l’atelier ?", "À Monthey."],
+      ["Qui est Ali pour Dalia ?", "Son frère."]
+    ]
+  },
+  {"id": "ecole", "title": "La rentrée des classes", "text": "Bonjour les enfants ! Je suis Madame Ruiz. Je suis votre nouvelle maîtresse. J’ai une petite fille. Elle a le même âge que vous, sept ans. Qui veut se présenter maintenant ?",
+    "questions": [
+      ["Quel est le nom de la maîtresse ?", "Mme Ruiz."],
+      ["À qui parle-t-elle ?", "Aux enfants de sa classe."],
+      ["Quel âge a sa fille ?", "7 ans."],
+      ["Que propose la maîtresse aux enfants ?", "De se présenter."]
+    ]
+  },
+  {"id": "marche", "title": "Derrière le stand", "text": "Moi, c’est Sam. Au marché, je travaille avec ma mère. Elle a du miel et moi, des pommes. Ce matin, je suis près de l’entrée nord avec un grand panier.",
+    "questions": [
+      ["Qui se présente au marché ?", "Sam."],
+      ["Avec qui travaille-t-il ?", "Sa mère."],
+      ["Que vend Sam ?", "Des pommes."],
+      ["Près de quelle entrée est-il ?", "L’entrée nord."]
+    ]
+  },
+  {"id": "bibliotheque", "title": "Un auteur à la bibliothèque", "text": "Les enfants, je suis Lou. C’est mon nom d’artiste. J’ai un nouveau livre pour vous. Il parle d’un petit renard dans une maison bleue. J’habite en Belgique, près de la mer.",
+    "questions": [
+      ["Quel est le nom d’artiste de la personne ?", "Lou."],
+      ["Pour qui est son nouveau livre ?", "Pour les enfants."],
+      ["De quel animal parle le livre ?", "D’un renard."],
+      ["Dans quel pays habite Lou ?", "En Belgique."]
+    ]
+  },
+  {"id": "garage", "title": "Un appel au garage", "text": "Garage Dupont, bonjour. Je suis Luc, l’apprenti. Mon chef est absent ce matin. J’ai un rendez-vous au nom de Hana Rami. Vous êtes bien Madame Rami ? Votre voiture est prête.",
+    "questions": [
+      ["Où travaille Luc ?", "Au garage Dupont."],
+      ["Quel est son statut au garage ?", "Il est apprenti."],
+      ["Qui est absent ce matin ?", "Son chef."],
+      ["Pour quelle cliente la voiture est-elle prête ?", "Hana Rami."]
+    ]
+  },
+  {"id": "football", "title": "Bienvenue dans l’équipe", "text": "Bienvenue, Enzo ! Je suis Lina. Ici, je prépare les maillots. Tu es notre nouveau gardien ? Donne-moi ton prénom lettre par lettre. J’ai un feutre noir pour écrire ton nom.",
+    "questions": [
+      ["Quel joueur arrive ?", "Enzo."],
+      ["Qui prépare les maillots ?", "Lina."],
+      ["À quel poste joue Enzo ?", "Gardien."],
+      ["Que demande Lina à Enzo ?", "D’épeler son prénom."]
+    ]
+  },
+  {"id": "colocation", "title": "Une chambre à louer", "text": "Salut Camille, je suis Nina. J’ai une réponse pour la chambre. Le garçon s’appelle Léo, il est étudiant en pharmacie. Il aime les chats. Il est libre pour une visite ce soir à six heures.",
+    "questions": [
+      ["Qui laisse le message à Camille ?", "Nina."],
+      ["Comment s’appelle le garçon ?", "Léo."],
+      ["Qu’est-ce qu’il étudie ?", "La pharmacie."],
+      ["Quand peut-il visiter la chambre ?", "Ce soir à 18 h."]
+    ]
+  },
+  {"id": "piscine", "title": "Le premier cours de natation", "text": "Bonsoir, je m’appelle Aïcha. Je suis votre monitrice. Nous avons une heure ensemble. Je vois trois nouveaux visages. D’abord, dites votre prénom. Après, on entre dans l’eau.",
+    "questions": [
+      ["Comment s’appelle la monitrice ?", "Aïcha."],
+      ["Combien de temps dure le cours ?", "Une heure."],
+      ["Combien de personnes sont nouvelles ?", "Trois."],
+      ["Que faut-il dire avant d’entrer dans l’eau ?", "Son prénom."]
+    ]
+  },
+  {"id": "musee", "title": "La visite du musée", "text": "Bonjour, mon nom est Milan. Je suis guide depuis quatre ans. J’ai une photo de la vieille ville pour vous. Notre visite commence ici et finit près du château.",
+    "questions": [
+      ["Quel est le prénom du guide ?", "Milan."],
+      ["Depuis combien de temps est-il guide ?", "Quatre ans."],
+      ["Que montre la photo ?", "La vieille ville."],
+      ["Où se termine la visite ?", "Près du château."]
+    ]
+  },
+  {"id": "lettre", "title": "Un message pour mon correspondant", "text": "Salut Alex ! C’est Amel. Chez moi, on m’appelle Lili. Je suis algérienne et j’ai deux sœurs. Elles veulent aussi écrire à tes amis de l’atelier.",
+    "questions": [
+      ["Qui appelle Alex ?", "Amel."],
+      ["Comment l’appelle-t-on chez elle ?", "Lili."],
+      ["Quelle est sa nationalité ?", "Elle est algérienne."],
+      ["Combien de sœurs a-t-elle ?", "Deux."]
+    ]
+  },
+  {"id": "banque", "title": "Un appel de la banque", "text": "C’est Claudia Martins de la banque. Votre carte est ici. J’ai votre dossier au guichet trois. Je suis là mardi et jeudi. N’oubliez pas votre passeport.",
+    "questions": [
+      ["Quel est le nom de famille de Claudia ?", "Martins."],
+      ["Où travaille-t-elle ?", "À la banque."],
+      ["Quels jours est-elle présente ?", "Mardi et jeudi."],
+      ["Quel document faut-il apporter ?", "Le passeport."]
+    ]
+  },
+  {"id": "cafe", "title": "Une rencontre au café", "text": "Bonjour, je suis Max, le patron. Vous êtes seul ? À cette table, il y a Julia. Elle est italienne et elle apprend le français. Vous avez dix minutes pour faire connaissance ?",
+    "questions": [
+      ["Qui accueille le client ?", "Max."],
+      ["Quel est le prénom de la personne à table ?", "Julia."],
+      ["D’où vient Julia ?", "D’Italie."],
+      ["Quelle langue apprend-elle ?", "Le français."]
+    ]
+  },
+  {"id": "objets", "title": "Les objets trouvés", "text": "Ici le secrétariat. Mademoiselle Ramos, nous avons votre sac. Il est dans une armoire, au premier étage. Demandez Madame Dubois avant cinq heures cet après-midi.",
+    "questions": [
+      ["Qui laisse ce message ?", "Le secrétariat."],
+      ["À qui est le sac ?", "À Mlle Ramos."],
+      ["À quel étage est le sac ?", "Au premier."],
+      ["Quelle personne faut-il demander ?", "Mme Dubois."]
+    ]
+  },
+  {"id": "ferme", "title": "La sortie à la ferme", "text": "Bienvenue à la ferme ! Moi, c’est Jeanne. J’ai huit enfants dans le groupe aujourd’hui. D’abord, chacun dit son prénom. Ensuite, mon mari Otto nous montre les chèvres.",
+    "questions": [
+      ["Où est le groupe ?", "À la ferme."],
+      ["Qui accueille les enfants ?", "Jeanne."],
+      ["Combien d’enfants sont présents ?", "Huit."],
+      ["Qui est Otto pour Jeanne ?", "Son mari."]
+    ]
+  },
+  {"id": "pompiers", "title": "Une visite avec les apprentis", "text": "Je suis Tim, le nouvel apprenti de l’entreprise du village. J’ai dix-huit ans depuis mardi. Ma tante Sarah est pompière. Aujourd’hui, je viens voir son équipe.",
+    "questions": [
+      ["Comment s’appelle l’apprenti ?", "Tim."],
+      ["Quel jour a-t-il fêté ses 18 ans ?", "Mardi."],
+      ["Qui est Sarah pour Tim ?", "Sa tante."],
+      ["Quel groupe veut-il rencontrer ?", "L’équipe des pompiers."]
+    ]
+  },
+  {"id": "colis", "title": "Une adresse à compléter", "text": "Monsieur Lutz, c’est Yara. J’ai votre adresse, mais pas le numéro de la maison. Mon grand-père Georges dit douze. Vous êtes toujours rue des Fleurs ? Merci de me rappeler.",
+    "questions": [
+      ["Quelle personne appelle ?", "Yara."],
+      ["Quelle information lui manque ?", "Le numéro de la maison."],
+      ["Quel numéro propose Georges ?", "12."],
+      ["Quelle est la rue de M. Lutz ?", "La rue des Fleurs."]
+    ]
+  },
+  {"id": "salon", "title": "Une proposition du salon", "text": "Bonjour, je suis Jade du salon de coiffure. J’ai une place pour une coupe gratuite mardi. Vous avez les cheveux longs ? Notre formatrice est là pour m’aider. Mon rendez-vous libre est à deux heures de l’après-midi.",
+    "questions": [
+      ["Quel est le prénom de la personne qui appelle ?", "Jade."],
+      ["Quel service est gratuit ?", "La coupe de cheveux."],
+      ["Qui aide Jade ?", "Sa formatrice."],
+      ["À quelle heure est le rendez-vous ?", "À 14 h."]
+    ]
+  },
+  {"id": "resto", "title": "Une surprise au restaurant", "text": "Bonsoir, je suis Aminata. J’ai une surprise pour votre table. Aujourd’hui, ma grand-mère est aussi en cuisine. Elle vient de Bamako et elle fête ses soixante-dix ans !",
+    "questions": [
+      ["À qui parle Aminata ?", "Aux clients du restaurant."],
+      ["Qui est avec elle en cuisine ?", "Sa grand-mère."],
+      ["D’où vient sa grand-mère ?", "De Bamako."],
+      ["Quel anniversaire fête-t-elle ?", "Ses 70 ans."]
+    ]
+  },
+  {"id": "poste", "title": "Le début de l’apprentissage", "text": "Bonjour, je suis Tom, le nouvel apprenti de la poste. Mon chef Reto est avec moi pour ma première tournée. Vous avez une lettre de votre sœur. Votre prénom, c’est bien Suzanne ?",
+    "questions": [
+      ["Dans quel service travaille Tom ?", "À la poste."],
+      ["Qui accompagne Tom ?", "Son chef Reto."],
+      ["Qui envoie la lettre ?", "La sœur de Suzanne."],
+      ["Quel prénom Tom veut-il vérifier ?", "Suzanne."]
+    ]
+  },
+  {"id": "reparation", "title": "Un échange de services", "text": "Mehdi, bonjour. Je m’appelle Paule. Je suis boulangère à la retraite. J’ai un four à la maison et un ordinateur en panne. Votre idée d’échange m’intéresse !",
+    "questions": [
+      ["Qui répond à Mehdi ?", "Paule."],
+      ["Quel était son métier ?", "Boulangère."],
+      ["Quel appareil ne marche plus ?", "L’ordinateur."],
+      ["Où est son four ?", "Chez elle."]
+    ]
+  },
+  {"id": "tandem", "title": "Une rencontre pour parler français", "text": "Bonjour Hana, moi c’est Louis. Je suis français. J’ai un ami à Tokyo. Je veux lui parler en japonais. Je suis libre le mardi, après mon cours de dessin.",
+    "questions": [
+      ["Qui veut apprendre le japonais ?", "Louis."],
+      ["Quelle est sa nationalité ?", "Il est français."],
+      ["Où habite son ami ?", "À Tokyo."],
+      ["Après quel cours est-il libre ?", "Après son cours de dessin."]
+    ]
+  },
+  {"id": "depot", "title": "Les visiteurs au dépôt", "text": "Bienvenue au dépôt. Je suis Monsieur Diaz, le gardien. Vous avez rendez-vous avec qui ? Madame Lopez est en réunion pour dix minutes. Voici deux gilets orange pour vous.",
+    "questions": [
+      ["Qui accueille les visiteurs ?", "M. Diaz."],
+      ["Quel est son métier ?", "Gardien."],
+      ["Que fait Mme Lopez en ce moment ?", "Elle est en réunion."],
+      ["Combien de gilets donne le gardien ?", "Deux."]
+    ]
+  },
+  {"id": "naissance", "title": "Des nouvelles de la famille", "text": "Coucou mamie, c’est Adam ! Je suis grand frère maintenant. Ma sœur a trois jours. Elle s’appelle Nour. J’ai un petit cadeau pour elle, un lapin en tissu.",
+    "questions": [
+      ["À qui parle Adam ?", "À sa grand-mère."],
+      ["Comment s’appelle sa sœur ?", "Nour."],
+      ["Quel âge a le bébé ?", "Trois jours."],
+      ["Quel cadeau a Adam ?", "Un lapin en tissu."]
+    ]
+  },
+  {"id": "village", "title": "À la porte de la salle", "text": "Ici Béa, de la salle de jeux. Je suis devant la porte avec les clés. J’ai un nouveau bénévole avec moi, il s’appelle Guy. Il est pâtissier et il apporte le goûter.",
+    "questions": [
+      ["Qui a les clés ?", "Béa."],
+      ["Où est Béa ?", "Devant la porte de la salle de jeux."],
+      ["Quel est le prénom du nouveau bénévole ?", "Guy."],
+      ["Quel est son métier ?", "Pâtissier."]
+    ]
+  },
+  {"id": "expo", "title": "Le jour de l’exposition", "text": "Merci de venir à notre exposition. Je suis Jules. À côté de moi, c’est Anna, mon amie de Varsovie. Elle a un appareil photo, moi, j’ai des pinceaux. On travaille ensemble depuis janvier.",
+    "questions": [
+      ["Qui parle au public ?", "Jules."],
+      ["De quelle ville vient Anna ?", "Varsovie."],
+      ["Quel outil utilise Anna ?", "Un appareil photo."],
+      ["Depuis quel mois travaillent-ils ensemble ?", "Janvier."]
+    ]
+  },
+  {"id": "fete", "title": "Une soirée pour faire connaissance", "text": "Bonsoir à tous. Moi, c’est Léon. Je suis horloger et j’ai quarante ans. Aujourd’hui, je suis aussi votre animateur. On commence par un jeu. Vous avez tous un crayon ?",
+    "questions": [
+      ["Comment s’appelle l’animateur ?", "Léon."],
+      ["Quel est son métier habituel ?", "Horloger."],
+      ["Quel âge a-t-il ?", "40 ans."],
+      ["Quel objet demande-t-il pour le jeu ?", "Un crayon."]
+    ]
+  }
+]

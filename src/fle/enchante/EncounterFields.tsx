@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from 'react'
+import { SelectBox } from '@/components/generator/SelectBox'
+import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
+import { randomSeed } from '@/math/rng'
+import { drawSelection, images, message, practiceRows, reading, sample, supports, type Draw, type Selection } from './bank'
+import './fields.css'
+
+function Listen({ text }: { text: string }) {
+  const voice = useRef<SpeechSynthesisUtterance | undefined>(undefined)
+  const [playing, setPlaying] = useState(false)
+  const [error, setError] = useState(false)
+  useEffect(() => () => {
+    if (voice.current) {
+      voice.current = undefined
+      window.speechSynthesis.cancel()
+    }
+  }, [])
+  function play() {
+    if (voice.current) {
+      voice.current = undefined
+      window.speechSynthesis.cancel()
+      setPlaying(false)
+      return
+    }
+    const clip = new SpeechSynthesisUtterance(text)
+    clip.lang = 'fr-FR'
+    clip.rate = 0.78
+    function finish(failed: boolean) {
+      if (voice.current !== clip) return
+      voice.current = undefined
+      setPlaying(false)
+      setError(failed)
+    }
+    clip.onend = () => finish(false)
+    clip.onerror = () => finish(true)
+    setError(false)
+    voice.current = clip
+    setPlaying(true)
+    window.speechSynthesis.speak(clip)
+  }
+  return <>
+    {typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined' &&
+      <button type="button" className="button secondary" onClick={play}>{playing ? 'Arrêter la lecture' : 'Écouter le message'}</button>}
+    {error && <p role="status">Lecture vocale indisponible. Vous pouvez lire le message à voix haute.</p>}
+    <details><summary>Message à lire par l’enseignant</summary><p>{text}</p></details>
+  </>
+}
+
+type Option = { value: string; label: string; disabled?: boolean }
+type Props = {
+  draw: Draw
+  other?: Option[]
+  otherKey?: string
+  onOther?: (key: string) => void
+  onChange: (selection: Selection, renew?: boolean) => void
+  compact?: boolean
+}
+
+function choose(title: string, value: string, options: Option[], update: (key: string) => void, compact?: boolean) {
+  const items = options.map(o => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)
+  return compact ? <label>{title}<select value={value} onChange={e => update(e.target.value)}>{items}</select></label>
+    : <SelectBox label={title} value={value} onChange={update}>{items}</SelectBox>
+}
+
+export function RowFields({ rows, prompts, label = 'Question', compact, onChange }: {
+  rows: number[]; prompts: string[]; label?: string; compact?: boolean; onChange: (rows: number[]) => void
+}) {
+  return <>
+    <span>{prompts.length} choix. Changez une ligne ou renouvelez toute la fiche.</span>
+    {rows.map((index, n) => {
+      const replace = (i: number) => onChange(rows.map((v, k) => k === n ? i : v))
+      return <div key={n} className="fle-draw-row">
+        {choose(`${label} ${n + 1}`, String(index), prompts.map((prompt, i) => ({
+          value: String(i), label: prompt, disabled: index !== i && rows.includes(i),
+        })), value => replace(Number(value)), compact)}
+        <button type="button" className="button secondary" aria-label={`Changer ${label === 'Mot' ? 'le mot' : 'la question'} ${n + 1}`}
+          disabled={rows.length >= prompts.length} onClick={() => replace(sample(prompts.length, 1, randomSeed(), rows)[0]!)}>↻</button>
+      </div>
+    })}
+  </>
+}
+
+export function EncounterFields({ draw, other = [], otherKey, onOther, onChange, compact }: Props) {
+  const { exercise, selection, avoir } = draw
+  const { rows, id } = selection
+  const sources = supports(exercise)
+  const prompts = rows ? practiceRows(exercise, avoir) : []
+  const label = exercise === 'words' ? 'Mot' : 'Question'
+  function renew() {
+    const next = drawSelection(exercise, randomSeed(), {}, selection)
+    if ((exercise === 'PO' || exercise === 'PE') && other.length) {
+      const pool = [...sources.map(s => s.id), ...other.map(o => o.value)].filter(key => key !== (otherKey ?? id))
+      const key = pool[randomSeed() % pool.length]!
+      if (other.some(o => o.value === key)) return onOther?.(key)
+      next.id = key
+    }
+    onChange(next, true)
+  }
+  return <div className="fle-draw">
+    <button type="button" className="button secondary" onClick={renew}>Renouveler la fiche</button>
+    {!!sources.length && choose(exercise === 'task' ? 'Situation de départ' : exercise === 'CE' ? 'Texte' : 'Support',
+      otherKey ?? id!, [...sources.map((s, i) => ({
+        value: s.id, label: `${i + 1}. ${s.title}${exercise === 'CE' ? ' · ' + s.genre : ''}`,
+      })), ...other], key => {
+        if (other.some(o => o.value === key)) onOther?.(key)
+        else onChange(drawSelection(exercise, randomSeed(), { id: key }))
+      }, compact)}
+    {!otherKey && <>
+      {rows && <RowFields rows={rows} prompts={prompts} label={label} compact={compact} onChange={next => onChange({ rows: next })}/>}
+      {exercise === 'words' && rows && <FleWordAudio key={rows.join('-')} words={rows.map(i => {
+        const item = images[i]!
+        return [item.word, item.image, item.audio]
+      })}/>}
+      {selection.CO && <Listen key={id} text={message(id).text}/>}
+      {(['CO', 'CE'] as const).map(skill => {
+        const picked = selection[skill]
+        if (!picked) return null
+        const source = skill === 'CO' ? message(id) : reading(id)
+        return <fieldset key={skill}>
+          <legend>{skill === 'CO' ? 'Questions d’écoute' : 'Questions de lecture'} · {picked.length}/{source.questions.length}</legend>
+          {source.questions.map(([q], i) => <label key={i}>
+            <input type="checkbox" checked={picked.includes(i)} disabled={picked.length === 1 && picked.includes(i)}
+              onChange={() => onChange({ ...selection, [skill]: picked.includes(i) ? picked.filter(n => n !== i) : [...picked, i] })}/>
+            <span>{picked.includes(i) && <b>{picked.indexOf(i) + 1}. </b>}{q}</span>
+          </label>)}
+          <button type="button" className="button secondary" onClick={() => onChange({
+            ...selection, [skill]: sample(source.questions.length, picked.length, randomSeed(), picked),
+          })}>Mélanger les questions {skill === 'CO' ? 'd’écoute' : 'de lecture'}</button>
+        </fieldset>
+      })}
+    </>}
+  </div>
+}

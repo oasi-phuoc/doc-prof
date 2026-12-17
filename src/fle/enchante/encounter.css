@@ -1,0 +1,27 @@
+.fle-activity.fle-encounter {
+  gap: 4mm;
+  line-height: 1.35;
+  text-align: left;
+}
+.fle-encounter :is(.fle-solution, h3) { color: #184e77; }
+.fle-encounter .fle-document { white-space: pre-line; padding: 3mm 4mm; }
+.fle-encounter .fle-opening { align-items: stretch; gap: 4mm; }
+.fle-encounter .fle-opening img { height: 65mm; }
+.fle-encounter .fle-opening figcaption { text-align: left; padding: 2.5mm 4mm; background: #f4f0fa; border-left: 3pt solid #63378b; }
+.fle-encounter .fle-recap { display: flex; align-items: center; gap: 5mm; }
+.fle-encounter .fle-recap img { width: 47mm; height: 32mm; }
+.fle-encounter .fle-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.fle-encounter .fle-roles section { padding: 3mm; border: 1pt solid #98b8ce; border-radius: 2mm; }
+.fle-encounter .fle-roles section + section { border-color: #80b3a2; }
+.fle-encounter .fle-roles section + section h3 { color: #065b47; }
+.fle-encounter .fle-label-line { display: flex; gap: 3mm; padding-top: 5mm; }
+.fle-encounter .fle-label-line span { border-bottom: 1px solid #63378b; flex: 1; }
+.fle-encounter.fle-words { gap: 9mm; }
+.fle-encounter.fle-write { gap: 7mm; }
+.fle-encounter.fle-images img { height: 36mm; }
+.fle-encounter.fle-dialogue .fle-options { gap: 1.2mm; }
+.worksheet-sheet.is-fle-page:has(> .fle-refresh) { position: relative; }
+.is-fle-page > .fle-refresh { position: absolute; top: 3mm; right: 4mm; width: 32px; height: 32px; z-index: 1; }
+.is-fle-page > .fle-refresh svg { width: 16px; height: 16px; }
+.fle-activity.fle-encounter:is(.fle-PO,.fle-PE) { font-size: 12.5pt; gap: 3mm; }
+.fle-encounter .fle-document p + p { margin-top: 2mm; }

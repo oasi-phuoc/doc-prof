@@ -1,7 +1,9 @@
 import type { MathItem, PageConfig } from '@/math/types'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
+import { createGrammarQuestion } from '@/grammaire/curriculum/questions'
 import { defaultGrammarPilot } from '@/grammaire/curriculum/registry'
 import { communicationChoices, grammarChoices, type FleChoice } from '@/grammaire/theory/fle/banks'
+import { drawSelection, exerciseOf, skills, type Draw } from './enchante/bank'
 import { fleActivity, type FleActivity } from './catalog'
 
 export function fleResources(activity: FleActivity): FleChoice[] {
@@ -36,6 +38,18 @@ export function generateFle(page: PageConfig, seed: number): {
   title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
 } {
   const activity = fleActivity(page.exerciseType)
+  const exercise = activity && exerciseOf(activity)
+  if (activity && exercise && !page.fleResourceKey) {
+    const avoir = activity.kind === 'page' && activity.sheet.id === 'a1-l01-2'
+    const selection = drawSelection(exercise, seed, page.fleSelection)
+    const draw: Draw = { exercise, avoir, selection, seed }
+    const faces = exercise === 'task' ? skills : [activity.kind === 'skill' ? activity.skill : undefined]
+    const items = faces.map<MathItem>(skill => ({
+      layout: 'theory', noPoints: true, answer: '', prompt: activity.label,
+      flePage: { typeId: activity.id, variant: seed, encounter: { ...draw, skill } },
+    }))
+    return { title: activity.label, instruction: '', items }
+  }
   if (activity?.kind === 'page') {
     const title = activity.category === 'Grammaire' ? activity.sheet.titre : activity.lesson.title
     const faces = activity.page === 'theory' ? [1, 2] as const : [undefined]
@@ -50,6 +64,16 @@ export function generateFle(page: PageConfig, seed: number): {
     const choice = page.fleResourceKey ? resources.find(item => item.key === page.fleResourceKey) : resources[0]
     if (choice) {
       const result = tryGenerateGrammaireBlock(sourceConfig(page, choice), seed)
+      const pinned = page.fleSelection?.drill
+      if (result && choice.kind === 'grammar' && activity.topic === 'fle-a1-l01' && pinned?.length) {
+        const { units, presentations } = choice.bank
+        const byId = new Map(units.map(unit => [unit.id, unit]))
+        const ids = new Set([...pinned, ...result.items.map(item => item.grammar!.id)])
+        result.items = Array.from(ids).flatMap(id => byId.get(id) ?? []).slice(0, result.items.length).map(unit => ({
+          layout: 'grammar', prompt: unit.prompt, answer: unit.answers[0]!,
+          grammar: createGrammarQuestion(unit, presentations[0]!, seed),
+        }))
+      }
       if (result) return { title: choice.kind === 'grammar' ? choice.bank.label : activity.label, ...result }
     }
   }

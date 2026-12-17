@@ -1,5 +1,6 @@
 import { realMapPlan } from '@/math/real-map-catalog'
 import { fleActivity } from '@/fle/catalog'
+import { EncounterPage } from '@/fle/enchante/EncounterPage'
 import { FlePage } from '@/grammaire/theory/fle/FlePage'
 import { isFleDomain } from '@/fle/domains'
 import { isReadingChartExercise } from '@/math/reading-charts'
@@ -441,11 +442,18 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     : `worksheet-sheet ${parity}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
   const flePage = page.items[0]?.flePage
   const activity = flePage && fleActivity(flePage.typeId)
-  if (flePage && activity?.kind === 'page') {
+  if (flePage && activity && (activity.kind === 'page' || flePage.encounter)) {
+    const source = blocks[0]?.sourceBlockIndex ?? 0
+    const refreshLabel = flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     return <Root className={rootClass + ' is-fle-page'} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
-      <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
-        variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />
+      {flePage.encounter && showExerciseRefresh && actions.onRegenerateBlock && !asHalf && <button
+        type="button" className="no-print exercise-refresh-btn fle-refresh" title={refreshLabel} aria-label={refreshLabel}
+        disabled={canRegenerateBlock?.(source, asHalf, page) === false}
+        onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}
+      {flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
+        : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
+          variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />}
     </Root>
   }
   const occurrences = new Map<string, number>()

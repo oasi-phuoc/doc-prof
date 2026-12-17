@@ -446,7 +446,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               </div>
               <div className="activity-settings-pair">
               {logisticsDomain && subthemeField}
-              {fle ? <FleActivityFields key={fle.topic} activity={fle} block={activeBlock} update={updatePage} />
+              {fle ? <FleActivityFields key={fle.id} activity={fle} block={activeBlock} update={updatePage}
+                items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items} />
                 : activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}

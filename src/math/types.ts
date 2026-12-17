@@ -510,7 +510,7 @@ export type SpatialPractice =
 
 export type MathItem = {
   logistiquePqStep?: import('@/logistique-pq/types').InterviewStep
-  flePage?: { typeId: string; variant: number; face?: 1 | 2 }
+  flePage?: { typeId: string; variant: number; face?: 1 | 2; encounter?: import('@/fle/enchante/bank').Draw }
   algebraEvaluationTable?: { expression: string; inputs: string[]; values: string[] }
   aliciaVoca?: import('@/alicia/voca').AliciaVoca
   comparison?: import('./comparison').ComparisonActivity
@@ -1115,6 +1115,7 @@ export type PerimeterOutlineColor = 'black' | 'blue' | 'green' | 'purple' | 'var
 
 export type ExerciseBlock = {
   fleResourceKey?: string
+  fleSelection?: import('@/fle/enchante/bank').Selection
   countingFrenchCase?: number
   countingChoiceCount?: number
   countingCollectionTemplate?: import('./counting-collections').CountingCollectionTemplate

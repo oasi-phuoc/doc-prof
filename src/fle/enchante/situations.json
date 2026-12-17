@@ -1,0 +1,222 @@
+[
+  {
+    "id": "classe",
+    "sheet": "a1-l01-1",
+    "intro": "C’est le premier jour du cours de français. Deux élèves font connaissance avant la leçon.",
+    "roleA": "Vous êtes Karim. Saluez Sara. Dites votre âge et votre métier.",
+    "roleB": "Vous êtes Sara Ali. Présentez-vous. Demandez à Karim de travailler avec vous.",
+    "oralModel": "Bonjour Sara, je suis Karim. J’ai 26 ans. Je suis mécanicien. — Enchantée ! Je suis Sara Ali, la couturière. Tu veux travailler avec moi ?",
+    "writing": "Écrivez au groupe du lundi. Présentez-vous en quatre phrases. Donnez votre prénom, votre nationalité et votre métier. Proposez de travailler à deux.",
+    "writtenModel": "Bonjour, je m’appelle Maël. Je suis suisse. J’ai 24 ans et je suis vendeur. Qui veut travailler avec moi ?",
+    "alt": "Deux élèves se présentent à une table de l’école."
+  },
+  {
+    "id": "badge",
+    "sheet": "a1-l01-2",
+    "intro": "Une stagiaire arrive à l’accueil. Elle remarque une erreur sur son badge et demande de l’aide.",
+    "roleA": "Vous êtes Inès. Dites votre nom. Épelez-le et montrez l’erreur.",
+    "roleB": "Vous êtes à l’accueil. Demandez le prénom et le métier. Proposez un jour pour le nouveau badge.",
+    "oralModel": "Je suis Inès Marin. M, A, R, I, N. Il y a un N en trop. — Vous êtes vendeuse ? Vous pouvez venir lundi ?",
+    "writing": "Votre badge indique Sara Allie. Votre vrai nom est Sara Ali. Écrivez au secrétariat. Présentez-vous, expliquez l’erreur et demandez un nouveau badge.",
+    "writtenModel": "Bonjour, je suis Sara Ali. J’ai un badge au nom de Sara Allie. Mon nom s’écrit A, L, I. Je peux avoir un nouveau badge ? Merci.",
+    "alt": "Une stagiaire montre son badge. Un collègue lui propose un stylo."
+  },
+  {
+    "id": "photo",
+    "sheet": "a1-l02-1",
+    "intro": "Un jeune homme montre une photo à sa famille d’accueil. Il présente les personnes qui voyagent avec lui.",
+    "roleA": "Vous êtes Tiago. Montrez votre frère et votre sœur sur la photo. Présentez-les.",
+    "roleB": "Vous accueillez Tiago. Demandez qui vient dimanche et quel âge a son frère.",
+    "oralModel": "Voici Luis, mon frère. Il est pêcheur. À droite, c’est Eva. — Qui vient dimanche ? — Eva et moi. — Luis a quel âge ? — Il a 30 ans.",
+    "writing": "Une famille va vous accueillir. Décrivez une photo de deux proches. Donnez leurs prénoms, leur lien avec vous et un renseignement sur chacun.",
+    "writtenModel": "Voici ma sœur Nina et mon frère Luc. Nina est étudiante. Luc a 18 ans. Nous sommes portugais. À dimanche !",
+    "alt": "Un jeune homme présente une photo de famille."
+  },
+  {
+    "id": "voisins",
+    "sheet": "a1-l03-1",
+    "intro": "Deux voisins se rencontrent dans l’escalier. Ils préparent une fête dans la cour.",
+    "roleA": "Vous êtes Eva. Présentez-vous à votre voisin. Dites à quel étage vous habitez.",
+    "roleB": "Vous êtes Idriss. Présentez votre métier. Invitez Eva à venir samedi et dites quoi apporter.",
+    "oralModel": "Bonsoir, je suis Eva. J’habite au troisième. — Moi, c’est Idriss. Je suis boulanger. Venez samedi à 10 h avec une tasse !",
+    "writing": "Vous venez d’arriver dans l’immeuble. Laissez un mot aux voisins avec votre nom, votre étage et une invitation. Précisez le jour et l’heure.",
+    "writtenModel": "Bonjour, je suis Joana. Je suis brésilienne et j’habite au deuxième. J’ai du café pour tout le monde. Venez dimanche à 15 h !",
+    "alt": "Dans l’immeuble, une voisine donne une invitation à un homme avec du pain."
+  },
+  {
+    "id": "livraison",
+    "sheet": "a1-l04-1",
+    "intro": "À l’entrée d’un immeuble, un homme cherche une personne. Deux habitants ont le même nom.",
+    "roleA": "Vous êtes le livreur. Présentez-vous. Demandez le prénom et l’étage de la cliente.",
+    "roleB": "Vous êtes Clara. Dites votre nom et votre métier. Expliquez où est l’ascenseur.",
+    "oralModel": "Bonjour, je suis Yan de Vélo Express. Votre prénom et votre étage, s’il vous plaît ? — Clara Martin, photographe, au deuxième. L’ascenseur est à droite.",
+    "writing": "Un livreur vous écrit. Il hésite entre deux portes. Répondez par SMS. Donnez votre nom complet, votre étage et un détail pour trouver votre porte.",
+    "writtenModel": "Bonjour, je suis Diego Martin. Je suis au troisième. Ma porte est bleue. Il y a une photo de montagne sur la porte.",
+    "alt": "Un livreur tient un paquet. Une habitante lui montre l’ascenseur."
+  },
+  {
+    "id": "cles",
+    "sheet": "a1-l05-1",
+    "intro": "Un homme téléphone avant de venir au local. Il vérifie le nom de la personne qui l’attend.",
+    "roleA": "Vous êtes le serrurier. Donnez votre nom, votre métier et votre heure d’arrivée.",
+    "roleB": "Vous attendez les clés. Épelez votre nom. Donnez le numéro de l’immeuble et l’étage.",
+    "oralModel": "Samir Ben Salem, serrurier. J’ai vos clés. Je viens à 11 h. — Merci. Je suis Mme Berset, B, E, R, S, E, T. Numéro 6, au premier.",
+    "writing": "Vous n’avez plus vos clés. Envoyez une demande au serrurier. Présentez-vous, indiquez votre adresse fictive et proposez une heure. Gardez le code secret.",
+    "writtenModel": "Bonjour, je suis Alain Roux. Je n’ai plus mes clés. Je suis au 8, rue du Parc, au deuxième étage. Vous êtes libre à 16 h ?",
+    "alt": "Un serrurier téléphone avec des clés à la main."
+  },
+  {
+    "id": "velo",
+    "sheet": "a1-l06-1",
+    "intro": "Une nouvelle habitante cherche un vélo. Un voisin lui montre le local de l’immeuble.",
+    "roleA": "Vous êtes Ana. Dites d’où vous venez et quel objet vous cherchez.",
+    "roleB": "Vous êtes René. Parlez de votre ancien métier. Proposez un vélo et fixez un rendez-vous.",
+    "oralModel": "Je suis Ana, je viens de Colombie. Vous avez un vélo ? — Oui, je suis René, ancien mécanicien. J’ai un petit vélo. À 18 h au garage ?",
+    "writing": "Écrivez une réponse à l’annonce de René. Donnez votre prénom et votre pays. Dites ce que vous avez déjà et quand vous pouvez venir.",
+    "writtenModel": "Bonsoir René, je suis Ana. Je viens de Colombie. J’ai déjà un casque. Je suis libre samedi à 9 h pour le vélo.",
+    "alt": "Une cycliste et un habitant discutent à l’entrée du local à vélos."
+  },
+  {
+    "id": "secretariat",
+    "sheet": "a1-l07-1",
+    "intro": "Une élève arrive pour la première fois à l’école. Elle cherche où aller pour son inscription.",
+    "roleA": "Vous êtes Mila. Saluez la personne à l’entrée. Dites votre nom, votre nationalité et votre groupe.",
+    "roleB": "Vous travaillez à l’école. Demandez un document. Expliquez à Mila qui elle va voir en premier.",
+    "oralModel": "Je suis Mila Novak, je suis croate. Je suis dans le groupe du soir. — Vous avez votre passeport ? Allez voir M. Roy au bureau 4.",
+    "writing": "Préparez un aide-mémoire pour Mila. Notez son nom, son groupe et deux rendez-vous avec l’heure, le lieu et le nom de la personne.",
+    "writtenModel": "Je suis Mila Novak, en A1 le soir. À 16 h, j’ai rendez-vous avec M. Roy au bureau 4. À 16 h 15, je retrouve Mme Blanc à la bibliothèque.",
+    "alt": "Un membre du personnel montre le chemin à une nouvelle élève."
+  },
+  {
+    "id": "bureau",
+    "sheet": "a1-l09-1",
+    "intro": "Au bureau, une collègue présente une nouvelle personne à l’équipe. Une rencontre est prévue à midi.",
+    "roleA": "Présentez Maya à l’équipe. Donnez son nom, son poste et les langues qu’elle parle.",
+    "roleB": "Vous êtes Maya. Saluez l’équipe. Posez deux questions à un collègue pour faire connaissance.",
+    "oralModel": "Voici Maya Diallo, notre secrétaire. Elle parle français et anglais. — Bonjour ! Quel est votre prénom ? Vous travaillez dans quel service ?",
+    "writing": "Vous accueillez un collègue. Écrivez un portrait pour le journal du personnel. Indiquez son prénom, son pays, son poste et un loisir.",
+    "writtenModel": "Voici Paolo. Il est italien et il est comptable. Il a un bureau au premier étage. Il aime dessiner les montagnes.",
+    "alt": "Une femme présente sa collègue qui tient des dossiers."
+  },
+  {
+    "id": "boutique",
+    "sheet": "a1-l10-1",
+    "intro": "Une cliente cherche une tenue pour un entretien. La vendeuse propose de réserver un article à son nom.",
+    "roleA": "Vous êtes Sofia. Parlez de votre entretien. Donnez votre nom et votre taille.",
+    "roleB": "Vous êtes la vendeuse. Demandez la couleur et le prénom de la personne qui viendra chercher la veste.",
+    "oralModel": "Je suis Sofia Costa. J’ai un entretien à l’hôtel. Je fais du M. — Quelle couleur ? Qui vient chercher la veste ? — Une veste verte. Ma sœur Rita vient la chercher.",
+    "writing": "Vous êtes Rita. Écrivez à la vendeuse avant votre visite. Présentez-vous, donnez le nom de la cliente, décrivez la veste et dites quand vous venez.",
+    "writtenModel": "Bonjour, je suis Rita Costa, la sœur de Sofia. Vous avez une veste verte en taille M pour elle. Je viens mercredi soir. Merci.",
+    "alt": "Une vendeuse montre une veste à une cliente."
+  },
+  {
+    "id": "cantine",
+    "sheet": "a1-l11-1",
+    "intro": "À la cantine, chaque table est un lieu de rencontre. Une femme invite un élève à parler français.",
+    "roleA": "Vous êtes Rose. Saluez l’élève. Dites votre nationalité et vos deux métiers.",
+    "roleB": "Vous êtes à la cantine. Présentez-vous. Dites quelle langue vous voulez parler et quel plat vous aimez.",
+    "oralModel": "Je suis Rose, je suis belge. Je suis cuisinière et professeure. — Moi, c’est Marco. Je veux parler français. J’aime le riz.",
+    "writing": "Ajoutez une quatrième table sur l’affiche. Présentez son responsable. Indiquez sa nationalité, son métier et la langue de la table. Invitez les élèves.",
+    "writtenModel": "Table 4 · Lucia est italienne. Elle est infirmière. Elle a une place pour vous. Venez parler italien à midi !",
+    "alt": "Un client choisit son repas avec la cuisinière de la cantine."
+  },
+  {
+    "id": "boulangerie",
+    "sheet": "a1-l12-1",
+    "intro": "Une cliente passe à la boulangerie avant le travail. Elle vient chercher une commande pour un anniversaire.",
+    "roleA": "Vous êtes Lina. Dites qui vous êtes et donnez le nom de la personne qui a commandé.",
+    "roleB": "Vous êtes à la boulangerie. Demandez pour quelle fête et pour combien de personnes est la tarte.",
+    "oralModel": "Bonjour, je suis Lina, la collègue de Zoé Perrin. — C’est pour quelle fête ? Pour combien de personnes ? — Pour ses 19 ans. Nous sommes cinq.",
+    "writing": "Vous êtes Zoé. Écrivez une invitation aux collègues du salon. Présentez-vous, annoncez votre âge et précisez le lieu et le moment de la pause.",
+    "writtenModel": "Bonjour, je suis Zoé, la nouvelle apprentie. J’ai 19 ans aujourd’hui. J’ai une tarte pour vous. Rendez-vous à 10 h au salon !",
+    "alt": "Une cliente passe une commande à la boulangerie."
+  },
+  {
+    "id": "cabinet",
+    "sheet": "a1-l13-1",
+    "intro": "C’est la première visite de Karim au cabinet. La médecin ouvre son dossier.",
+    "roleA": "Vous êtes Karim. Présentez-vous avec votre nom, votre âge et votre métier.",
+    "roleB": "Vous êtes la médecin. Dites votre nom. Demandez au patient où il a mal et à quel moment.",
+    "oralModel": "Je suis Karim Saad. J’ai 30 ans. Je suis serveur. — Bonjour, je suis la docteure Kim. Vous avez mal où et quand ? — Au genou, après le travail.",
+    "writing": "Préparez la fiche du patient. Notez son prénom, son nom, son âge et son métier. Ajoutez une phrase pour expliquer sa visite.",
+    "writtenModel": "Karim Saad a 30 ans. Il est serveur. Il a mal au genou droit après le travail. C’est sa première visite.",
+    "alt": "Un patient est en consultation au cabinet médical."
+  },
+  {
+    "id": "pharmacie",
+    "sheet": "a1-l14-1",
+    "intro": "Une jeune femme arrive à la pharmacie. Deux personnes de sa famille ont le même nom.",
+    "roleA": "Vous êtes Lina. Présentez-vous et donnez le nom complet de votre père.",
+    "roleB": "Vous êtes Anne. Vérifiez le prénom et demandez à voir le message. Dites à qui est le sachet.",
+    "oralModel": "Bonjour, je suis Lina Rossi. Je viens pour Victor Rossi, mon père. — Victor ou Vincent ? Vous avez le message ? — Oui, voici. — Ce sachet est pour Victor.",
+    "writing": "Laissez un message à votre père. Dites qui vous êtes, où vous êtes, quel prénom est sur le sachet et quand vous rentrez.",
+    "writtenModel": "Papa, c’est Lina. Je suis à la pharmacie de la gare. J’ai le sachet au nom de Victor Rossi. Je rentre à midi.",
+    "alt": "Une cliente parle à la pharmacienne au comptoir."
+  },
+  {
+    "id": "bus",
+    "sheet": "a1-l15-1",
+    "intro": "Une nouvelle habitante rencontre un bénévole à l’arrêt. Elle lui demande des renseignements sur son trajet.",
+    "roleA": "Vous êtes Ana. Présentez votre pays et dites depuis quand vous êtes ici. Demandez le numéro du bus.",
+    "roleB": "Vous êtes Joël. Donnez votre métier, le jour du trajet et le lieu de rendez-vous.",
+    "oralModel": "Je suis Ana, je viens du Pérou. Je suis ici depuis deux jours. Quel bus va au marché ? — Le 7. Je suis Joël, conducteur. Mercredi, je vous attends devant la poste.",
+    "writing": "Présentez Joël à une amie par SMS. Indiquez son métier, son signe particulier et l’heure du rendez-vous pour le marché.",
+    "writtenModel": "Joël est conducteur de bus. Il a un parapluie jaune. Il propose un trajet au marché mercredi. Il nous attend à 8 h 30 devant la poste.",
+    "alt": "Une voyageuse demande son chemin à un homme près de l’arrêt de bus."
+  },
+  {
+    "id": "quai",
+    "sheet": "a1-l16-1",
+    "intro": "Deux correspondantes se rencontrent à la gare pour la première fois. Elles cherchent comment se reconnaître.",
+    "roleA": "Vous êtes Awa. Dites votre prénom. Décrivez votre sac et la personne qui vous accompagne.",
+    "roleB": "Vous êtes Nora. Demandez où est Awa. Donnez votre position et la destination du train.",
+    "oralModel": "C’est Awa. J’ai un sac violet. Ma fille a un ballon rouge. — Tu es où ? Moi, je suis sur le quai 3. J’ai les billets pour Lausanne.",
+    "writing": "Une personne que vous ne connaissez pas vient vous chercher à la gare. Écrivez un SMS avec votre prénom, votre position et deux détails visibles.",
+    "writtenModel": "Bonjour, je suis Omar. Je suis devant la grande horloge. J’ai un manteau gris et une valise jaune. Et vous ?",
+    "alt": "Deux voyageuses se retrouvent sur le quai près du train."
+  },
+  {
+    "id": "aeroport",
+    "sheet": "a1-l17-1",
+    "intro": "Une famille arrive à l’aéroport. Des personnes attendent les voyageurs et vérifient leurs noms.",
+    "roleA": "Vous êtes Nadia. Saluez les voyageurs et vérifiez le nom de la famille.",
+    "roleB": "Vous êtes Paolo. Présentez votre femme et vos enfants. Demandez les billets de train.",
+    "oralModel": "Bonjour, je suis Nadia. Vous êtes les Conti ? — Oui. Je suis Paolo. Voici Elsa et nos deux fils. Vous avez les billets pour nous quatre ?",
+    "writing": "Vous êtes Nadia. Confirmez à Bruno par écrit le nom des voyageurs, leur ville de départ, le nombre de personnes et la langue des enfants.",
+    "writtenModel": "Bruno, la famille Conti est avec moi. Ils arrivent de Rome. Ils ont deux garçons. Les enfants parlent italien. Nous avons quatre voyageurs.",
+    "alt": "Des voyageurs présentent leurs documents au guichet de l’aéroport."
+  },
+  {
+    "id": "hotel",
+    "sheet": "a1-l18-1",
+    "intro": "Un musicien se présente à la réception d’un hôtel. Il arrive tard et doit repartir tôt le lendemain.",
+    "roleA": "Vous êtes Ken. Présentez-vous. Dites combien de nuits vous restez. Demandez votre chambre.",
+    "roleB": "Vous êtes à la réception. Vérifiez son passeport. Indiquez l’étage et proposez un petit déjeuner.",
+    "oralModel": "Bonsoir, je suis Ken Yamada. J’ai une réservation pour deux nuits. Où est ma chambre ? — Votre passeport, s’il vous plaît. Vous êtes au premier. Un petit déjeuner à 6 h ?",
+    "writing": "Écrivez une note pour la réception du matin. Donnez le nom, le métier et la nationalité du client. Précisez sa demande pour le départ.",
+    "writtenModel": "Ken Yamada est un musicien japonais. Il a une répétition tôt. Il veut un petit déjeuner à emporter à 6 h.",
+    "alt": "Un employé de l’hôtel accompagne le client qui a sa valise."
+  },
+  {
+    "id": "gym",
+    "sheet": "a1-l19-1",
+    "intro": "Deux hommes font de la gymnastique ensemble. Ils découvrent qu’ils habitent dans la même ville.",
+    "roleA": "Vous êtes Hugo. Donnez votre âge, votre métier et votre sport préféré.",
+    "roleB": "Vous êtes Bilal. Présentez-vous à votre tour et proposez de rentrer à pied après le cours.",
+    "oralModel": "Moi, c’est Hugo, j’ai 52 ans. Je suis maçon et j’aime courir. — Moi, c’est Bilal, étudiant. J’ai 26 ans. On rentre à pied ?",
+    "writing": "Vous cherchez un partenaire de sport. Écrivez au club. Dites qui vous êtes, où vous habitez et quel jour vous êtes libre. Proposez un sport.",
+    "writtenModel": "Je suis Layla. J’ai 28 ans et je suis étudiante à Martigny. Je suis libre le jeudi soir. Qui veut faire de la gym avec moi ?",
+    "alt": "Deux membres d’un club de gymnastique s’entraînent côte à côte."
+  },
+  {
+    "id": "theatre",
+    "sheet": "a1-l20-1",
+    "intro": "Deux personnes font connaissance devant l’affiche d’un spectacle. Elles décident de se retrouver plus tard.",
+    "roleA": "Vous êtes Alba. Présentez-vous et expliquez pourquoi vous avez une place libre.",
+    "roleB": "Vous êtes Karim. Dites ce que vous étudiez. Acceptez la place et proposez une sortie après le spectacle.",
+    "oralModel": "Je suis Alba, danseuse argentine. Mon amie est malade. Vous voulez son billet ? — Merci ! Je suis Karim, étudiant en musique. On prend un thé après ?",
+    "writing": "Écrivez un message de remerciement à Alba. Rappelez votre prénom, votre activité et le lieu de votre rencontre. Invitez-la à un autre événement.",
+    "writtenModel": "Merci pour le billet, Alba ! Je suis Karim, l’étudiant en musique. On s’est rencontrés devant le théâtre. J’ai deux places pour un concert samedi. Vous êtes libre ?",
+    "alt": "Deux personnes regardent le programme près de l’affiche du spectacle."
+  }
+]

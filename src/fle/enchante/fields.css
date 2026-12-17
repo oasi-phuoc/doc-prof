@@ -1,0 +1,10 @@
+.fle-draw { display: grid; grid-column: 1 / -1; gap: 12px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.fle-draw .fle-draw-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.fle-draw .fle-draw-row button:last-child { font-size: 1.15em; }
+.fle-draw fieldset { display: grid; min-width: 0; margin: 0; padding: 10px 14px; border: 1px solid #d8d2e8; border-radius: 10px; }
+.fle-draw legend { font-weight: 700; padding: 0 5px; }
+.fle-draw fieldset label { display: flex; align-items: baseline; gap: 9px; padding: 7px 0; font-weight: normal; cursor: pointer; }
+.fle-draw fieldset input[type="checkbox"] { width: 17px; height: 17px; min-width: 17px; margin: 0; accent-color: var(--purple, #63378b); }
+.fle-draw fieldset button { margin-top: 8px; }
+.fle-draw summary { cursor: pointer; font-weight: 600; }
+.fle-draw details p { margin: 8px 0; line-height: 1.5; }

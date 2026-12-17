@@ -239,6 +239,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     numberDrawingMode: prev?.exerciseType === type.id ? prev.numberDrawingMode : undefined,
     numberDrawingTemplateId: prev?.exerciseType === type.id ? prev.numberDrawingTemplateId : undefined,
     exerciseType: type.id,
+    fleSelection: prev?.exerciseType === type.id ? prev.fleSelection : undefined,
     fleResourceKey: prev?.exerciseType === type.id ? prev.fleResourceKey : undefined,
     coordReadCount: prev?.exerciseType === type.id ? prev.coordReadCount : undefined,
     coordPlaceCount: prev?.exerciseType === type.id ? prev.coordPlaceCount : undefined,

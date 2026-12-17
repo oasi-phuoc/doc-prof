@@ -1,3 +1,5 @@
+import { fleActivity } from '@/fle/catalog'
+import { drawSelection, exerciseOf } from '@/fle/enchante/bank'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
@@ -210,6 +212,8 @@ export function useGenerateActions({
     if (!page) return false
     const block = pageBlocks(page)[targetBlock]
     if (!block) return false
+    const fle = fleActivity(block.exerciseType)
+    if (fle && exerciseOf(fle) && !block.fleResourceKey) return !hasLockedItems(block)
     if (hasTcfLockedQuestions(block.tcfExercise)) {
       return !half && isTpfFamilyDomain(page.domain) && !tpfPlacementTask(block.exerciseType) &&
         frenchAssessmentFormat(pages, evalMode)?.custom !== false && canRerollTcfExercise(block.tcfExercise, true)
@@ -362,6 +366,18 @@ export function useGenerateActions({
         selection, editedHalf, renderedActivity(page, index, targetBlock, editedHalf))
     const drawSeed = wholeSheet ? nextSeed + index * 7919 + targetBlock * 10007 : nextSeed
     const math = page.domain === 'algèbre' || page.domain === 'géométrie'
+    const fle = fleActivity(block.exerciseType)
+    if (fle?.kind === 'drill' && block.fleSelection?.drill && !hasLockedItems(block) && !half) {
+      return setPageBlock(page, targetBlock, { contentSeed: drawSeed, fleSelection: undefined, libreItems: undefined })
+    }
+    const exercise = fle && exerciseOf(fle)
+    if (exercise && !block.fleResourceKey && !hasLockedItems(block) && !half) {
+      const previous = renderedActivity(page, index, targetBlock)?.items[0]?.flePage?.encounter?.selection
+        ?? drawSelection(exercise, seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP + (block.contentSeed ?? 0), block.fleSelection)
+      return setPageBlock(page, targetBlock, {
+        contentSeed: drawSeed, fleSelection: drawSelection(exercise, drawSeed, {}, previous), libreItems: undefined,
+      })
+    }
     const variedSeed = () => {
       if (!math || profile === 'theorie') return nextSeed
       const previous = renderedActivity(page, index, targetBlock, half)
