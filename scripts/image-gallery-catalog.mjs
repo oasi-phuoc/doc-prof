@@ -88,6 +88,14 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       }
     }
   }
+  for (const level of ['a1', 'a2']) {
+    for (const sheet of read(root, `src/grammaire/theory/fle/${level}.json`)) {
+      for (const { image, alt } of [sheet, ...sheet.exemples]) {
+        if (!image.startsWith('/lib/images/grammaire/fle/')) continue
+        add(image, { labels: [alt], types: ['Scène'], themes: ['Grammaire', `FLE ${sheet.level}`], keywords: [sheet.titre, sheet.lesson] })
+      }
+    }
+  }
   for (const image of read(root, 'docs/grammaire/implementation/decrire-media-manifest.json', {}).images ?? []) {
     add(image.src, { labels: [image.alt], themes: ['Grammaire', 'Temps et météo'], types: ['Illustration'], keywords: [image.source?.path?.split('/').at(-1)?.replace(/\.webp$/, '')] })
   }

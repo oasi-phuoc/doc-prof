@@ -14,7 +14,7 @@
     "situation": "Sara et Karim arrivent en classe.",
     "scene": ["Bonjour, je [suis] Sara. Et toi ?", "Je [suis] Karim. Tu [es] en A1 ?", "Oui, je [suis] dans ta classe."],
     "image": "/lib/images/grammaire/fle/a1-l01-1-decouverte.webp",
-    "alt": "Sara se présente à Karim devant une table de classe. Karim tient son cahier.",
+    "alt": "Sara se présente à Karim. Ils sont assis à une table en classe.",
     "methode": [
       ["Sara parle d’elle.", "{Sara} → {Je}"],
       ["Avec « je », je choisis [suis].", "{Je} → {Je} [suis]"],
@@ -39,14 +39,14 @@
     "exemples": [
       {
         "image": "/lib/images/grammaire/fle/a1-l01-1-usage-1.webp",
-        "alt": "Sara, couturière, guide un tissu rouge sous l’aiguille de sa machine.",
+        "alt": "Sara guide le tissu rouge sous l’aiguille de sa machine à coudre.",
         "quantite": 1,
         "question": "Tu fais quel métier ?",
         "reponse": "Je [suis] couturière."
       },
       {
         "image": "/lib/images/grammaire/fle/a1-l01-1-usage-2.webp",
-        "alt": "Karim attend sur le quai, entre le train rouge et le bâtiment de la gare.",
+        "alt": "Karim attend sur le quai, près du train rouge et de l’horloge de la gare.",
         "quantite": 1,
         "question": "Tu es où ?",
         "reponse": "Je [suis] à la gare."
@@ -83,7 +83,7 @@
       ["un badge", "une petite carte"],
       ["l’âge", "le nombre d’années"]
     ],
-    "situation": "Sara écrit son prénom sur son badge.",
+    "situation": "Sara cherche un stylo pour écrire son prénom.",
     "scene": ["J’[ai] un badge. Vous [avez] un stylo ?", "Oui, j’[ai] un stylo. Tenez !"],
     "image": "/lib/images/grammaire/fle/a1-l01-2-decouverte.webp",
     "alt": "Sara porte un badge. Karim lui tend un stylo bleu.",
@@ -111,14 +111,14 @@
     "exemples": [
       {
         "image": "/lib/images/grammaire/fle/a1-l01-2-usage-1.webp",
-        "alt": "Karim montre le stylo qu’il a dans la main.",
+        "alt": "Karim montre son stylo bleu.",
         "quantite": 1,
         "question": "Tu as un stylo ?",
         "reponse": "Oui, j’[ai] un stylo."
       },
       {
         "image": "/lib/images/grammaire/fle/a1-l01-2-usage-2.webp",
-        "alt": "Chaque personne montre son badge. Il y a 2 badges.",
+        "alt": "Sara et Karim montrent chacun leur badge. Il y a 2 badges.",
         "quantite": 1,
         "question": "Vous avez combien de badges ?",
         "reponse": "Nous [avons] 2 badges."
@@ -183,7 +183,7 @@
       },
       {
         "image": "/lib/images/grammaire/fle/a1-l02-1-usage-2.webp",
-        "alt": "Noé sourit à sa grand-mère et la serre dans ses bras.",
+        "alt": "Noé serre sa grand-mère dans ses bras.",
         "quantite": 1,
         "question": "Qui est cette femme ?",
         "reponse": "C’est [ma] grand-mère."
@@ -216,7 +216,7 @@
     "situation": "Deux voisins préparent le repas de quartier.",
     "scene": ["J’invit[e] les voisins au repas.", "J’apport[e] du pain pour le buffet."],
     "image": "/lib/images/grammaire/fle/a1-l03-1-decouverte.webp",
-    "alt": "Une voisine tend une invitation. Son voisin apporte une baguette pour le repas.",
+    "alt": "Une voisine tend une invitation à son voisin. Il apporte une baguette.",
     "methode": [
       ["Je pars du mot « apporter ».", "apport{er}"],
       ["J’enlève « er ».", "apport{er} → apport"],
@@ -241,7 +241,7 @@
     "exemples": [
       {
         "image": "/lib/images/grammaire/fle/a1-l03-1-usage-1.webp",
-        "alt": "Un homme apporte du pain dans un sac en papier.",
+        "alt": "Le voisin apporte une baguette dans un sac en papier.",
         "quantite": 1,
         "question": "Tu apportes quoi ?",
         "reponse": "J’apport[e] du pain."
@@ -281,7 +281,7 @@
     "situation": "Lina travaille ce soir. Elle refuse le repas.",
     "scene": ["Tu viens au repas à 18 h ?", "Merci, mais je [ne] peux [pas] venir."],
     "image": "/lib/images/grammaire/fle/a1-l03-2-decouverte.webp",
-    "alt": "Lina lève la main pour refuser le repas qu’on lui propose.",
+    "alt": "Lina lève la main pour refuser le repas proposé par une femme.",
     "methode": [
       ["Je repère l’action.", "Je {peux} venir."],
       ["Je place « ne » avant « peux ».", "[ne] → {peux}"],
@@ -313,8 +313,8 @@
         "image": "/lib/images/grammaire/fle/a1-l03-2-usage-2.webp",
         "alt": "Lina fait non de la main devant le pain qu’on lui propose.",
         "quantite": 1,
-        "question": "Tu apportes le pain ?",
-        "reponse": "Je [n’]apporte [pas] le pain."
+        "question": "Tu veux du pain ?",
+        "reponse": "Non, je [ne] veux [pas] de pain."
       }
     ],
     "verification": ["Lina travaille ce soir.", "Elle [n’]est [pas] libre.", "« Est » commence par « e ». Je dis « n’est »."],
@@ -344,7 +344,7 @@
     "situation": "Un livreur cherche l’ascenseur de l’immeuble.",
     "scene": ["Il y a [un] ascenseur dans l’entrée.", "[L’]ascenseur est à droite."],
     "image": "/lib/images/grammaire/fle/a1-l04-1-decouverte.webp",
-    "alt": "Une femme montre au livreur l’ascenseur à droite de l’entrée.",
+    "alt": "Une femme montre au livreur l’ascenseur situé à droite.",
     "methode": [
       ["Je présente une chose.", "Il y a [un] ascenseur."],
       ["Le livreur sait de quoi je parle.", "le + {ascenseur} → [l’]ascenseur"],
@@ -369,14 +369,14 @@
     "exemples": [
       {
         "image": "/lib/images/grammaire/fle/a1-l04-1-usage-1.webp",
-        "alt": "Une femme montre son balcon fleuri.",
+        "alt": "Une femme présente son balcon fleuri.",
         "quantite": 1,
         "question": "Il y a un balcon ?",
         "reponse": "Oui, [le] balcon est ici."
       },
       {
         "image": "/lib/images/grammaire/fle/a1-l04-1-usage-2.webp",
-        "alt": "Une femme présente la cuisine avec l’évier et les plaques de cuisson.",
+        "alt": "Une femme montre la cuisine avec l’évier et les plaques de cuisson.",
         "quantite": 1,
         "question": "Il y a une cuisine ?",
         "reponse": "Oui, [la] cuisine est là."
@@ -409,7 +409,7 @@
     "situation": "Au téléphone, le serrurier annonce son arrivée.",
     "scene": ["Vous [venez] à quelle heure ?", "Je [viens] à 14 h."],
     "image": "/lib/images/grammaire/fle/a1-l05-1-decouverte.webp",
-    "alt": "Le serrurier téléphone. Il porte des clés et une caisse à outils.",
+    "alt": "Le serrurier téléphone. Il tient un trousseau de clés près de sa caisse à outils.",
     "methode": [
       ["Je parle au serrurier.", "{vous} → [venez]"],
       ["Il parle de lui.", "{je} → [viens]"],
@@ -434,7 +434,7 @@
     "exemples": [
       {
         "image": "/lib/images/grammaire/fle/a1-l05-1-usage-1.webp",
-        "alt": "Le serrurier arrive avec ses outils. Le client lui ouvre la porte.",
+        "alt": "Le serrurier arrive avec ses outils. La cliente lui ouvre la porte.",
         "quantite": 1,
         "question": "Vous venez à quelle heure ?",
         "reponse": "Je [viens] à 14 h."
@@ -473,8 +473,8 @@
     ],
     "situation": "La porte est fermée. Lina demande de l’aide.",
     "scene": ["Vous [pouvez] ouvrir ma porte ?", "Oui, je [peux] venir à 14 h."],
-    "image": "/lib/images/grammaire/theorie/demander-douvrir-une-porte.webp",
-    "alt": "Une personne demande de l’aide pour ouvrir une porte.",
+    "image": "/lib/images/grammaire/fle/a1-l05-2-decouverte.webp",
+    "alt": "Lina téléphone pour demander de l’aide. Elle essaie d’ouvrir la porte.",
     "methode": [
       ["Je choisis la personne.", "{vous} → [pouvez]"],
       ["Je nomme l’action.", "{ouvrir la porte}"],
@@ -498,15 +498,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/theorie/ouvrir-la-porte-de-la-piece.webp",
-        "alt": "Un homme ouvre la porte.",
+        "image": "/lib/images/grammaire/fle/a1-l05-2-usage-1.webp",
+        "alt": "Un homme baisse la poignée et ouvre la porte.",
         "quantite": 1,
         "question": "Tu peux ouvrir ?",
         "reponse": "Oui, je [peux] ouvrir."
       },
       {
-        "image": "/lib/images/vocabulaire/actions/telephoner.webp",
-        "alt": "Un homme téléphone.",
+        "image": "/lib/images/grammaire/fle/a1-l05-2-usage-2.webp",
+        "alt": "Un homme téléphone avec son portable.",
         "quantite": 1,
         "question": "Tu peux appeler ?",
         "reponse": "Oui, je [peux] appeler."
@@ -538,8 +538,8 @@
     ],
     "situation": "Au téléphone, Karim fixe un rendez-vous.",
     "scene": ["Je [prends] rendez-vous pour ma porte.", "D’accord. Je [prends] votre adresse."],
-    "image": "/lib/images/grammaire/theorie/consulter-son-agenda-avant-de-partir.webp",
-    "alt": "Une personne consulte son agenda.",
+    "image": "/lib/images/grammaire/fle/a1-l05-3-decouverte.webp",
+    "alt": "Karim téléphone et montre un jour dans son agenda.",
     "methode": [
       ["Je choisis ce que je veux faire.", "{prendre rendez-vous}"],
       ["Je parle de moi.", "{je} + prendre → je [prends]"],
@@ -563,15 +563,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/theorie/montrer-sa-cle-aux-objets-trouves.webp",
-        "alt": "Une femme montre sa clé.",
+        "image": "/lib/images/grammaire/fle/a1-l05-3-usage-1.webp",
+        "alt": "Une femme prend sa clé par l’anneau.",
         "quantite": 1,
         "question": "Tu prends quoi ?",
         "reponse": "Je [prends] ma clé."
       },
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/stylo.webp",
-        "alt": "stylo",
+        "image": "/lib/images/grammaire/fle/a1-l05-3-usage-2.webp",
+        "alt": "Une femme prend un stylo bleu pour noter une adresse.",
         "quantite": 1,
         "question": "Vous notez l’adresse ?",
         "reponse": "Oui, je [prends] un stylo."
@@ -603,8 +603,8 @@
     ],
     "situation": "Un voisin explique où ranger le vélo.",
     "scene": ["Où est-ce que je laisse mon vélo ?", "[Rangez] votre vélo dans le local."],
-    "image": "/lib/images/vie-scolaire/immeuble/ranger-le-velo.webp",
-    "alt": "Un vélo est rangé dans l’immeuble.",
+    "image": "/lib/images/grammaire/fle/a1-l06-1-decouverte.webp",
+    "alt": "Un voisin montre à la cycliste le local pour ranger son vélo.",
     "methode": [
       ["Je parle à ma voisine.", "{Vous} rangez votre vélo."],
       ["J’enlève le mot « vous ».", "{Vous} rangez → [Rangez]"],
@@ -627,15 +627,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/maison/ascenseur.webp",
-        "alt": "l’ascenseur",
+        "image": "/lib/images/grammaire/fle/a1-l06-1-usage-1.webp",
+        "alt": "Une femme en fauteuil roulant entre dans l’ascenseur.",
         "quantite": 1,
         "question": "Comment monter ?",
         "reponse": "[Prenez] l’ascenseur."
       },
       {
-        "image": "/lib/images/vocabulaire/objets/poubelle.webp",
-        "alt": "la poubelle",
+        "image": "/lib/images/grammaire/fle/a1-l06-1-usage-2.webp",
+        "alt": "Une femme sort la poubelle de l’immeuble.",
         "quantite": 1,
         "question": "Et la poubelle ?",
         "reponse": "[Sortez] la poubelle."
@@ -667,8 +667,8 @@
     ],
     "situation": "À l’école, Lina veut retirer sa carte.",
     "scene": ["[Où] est le secrétariat ?", "Il est en salle 4."],
-    "image": "/lib/images/vie-scolaire/lieux/demander-au-secretariat.webp",
-    "alt": "Une personne se renseigne au secrétariat.",
+    "image": "/lib/images/grammaire/fle/a1-l07-1-decouverte.webp",
+    "alt": "Lina demande son chemin à un homme. Il lui montre la porte du secrétariat.",
     "methode": [
       ["Je cherche une salle.", "{un lieu}"],
       ["Je choisis le mot du lieu.", "{un lieu} → [où]"],
@@ -692,15 +692,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/heure-horloge/onze-heures.webp",
-        "alt": "11 h",
+        "image": "/lib/images/grammaire/fle/a1-l07-1-usage-1.webp",
+        "alt": "Le réveil indique 11 heures.",
         "quantite": 1,
         "question": "Tu viens [quand] ?",
         "reponse": "Je viens à 11 h."
       },
       {
-        "image": "/lib/images/vocabulaire/ecole-bureau/livre.webp",
-        "alt": "le livre",
+        "image": "/lib/images/grammaire/fle/a1-l07-1-usage-2.webp",
+        "alt": "Lina montre son livre rouge.",
         "quantite": 1,
         "question": "Tu apportes [quoi] ?",
         "reponse": "J’apporte mon livre."
@@ -732,8 +732,8 @@
     ],
     "situation": "Lina se prépare avant de partir au travail.",
     "scene": ["Lina, tu [te] prépares à quelle heure ?", "Je [me] prépare à 7 h, avant toi."],
-    "image": "/lib/images/grammaire/theorie/kenza-se-prepare-devant-le-miroir.webp",
-    "alt": "Une femme se prépare devant le miroir.",
+    "image": "/lib/images/grammaire/fle/a1-l08-1-decouverte.webp",
+    "alt": "Lina se brosse les cheveux devant le miroir.",
     "methode": [
       ["Je repère la personne.", "{Lina} → elle"],
       ["Lina parle d’elle.", "{je} → je [me]"],
@@ -757,15 +757,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/grammaire/theorie/se-lever-seule-le-matin.webp",
-        "alt": "Une femme se lève le matin.",
+        "image": "/lib/images/grammaire/fle/a1-l08-1-usage-1.webp",
+        "alt": "Lina se lève le matin. Elle s’étire au bord de son lit.",
         "quantite": 1,
         "question": "Tu te lèves quand ?",
         "reponse": "Je [me] lève à 7 h."
       },
       {
-        "image": "/lib/images/gattegno/verbe-se-brosser.webp",
-        "alt": "Une femme se brosse les dents.",
+        "image": "/lib/images/grammaire/fle/a1-l08-1-usage-2.webp",
+        "alt": "Sara se brosse les dents au lavabo.",
         "quantite": 1,
         "question": "Que fait cette femme ?",
         "reponse": "Elle [se] brosse les dents."
@@ -795,10 +795,10 @@
       ["une collègue", "elle travaille avec moi"],
       ["attentive", "elle écoute bien"]
     ],
-    "situation": "Au travail, Lina présente sa collègue Maya.",
+    "situation": "Au travail, Sara présente sa collègue Maya.",
     "scene": ["Comment est ta nouvelle collègue ?", "Maya est [organisée] et [attentive]."],
-    "image": "/lib/images/grammaire/theorie/presenter-une-collegue.webp",
-    "alt": "Une personne présente sa collègue.",
+    "image": "/lib/images/grammaire/fle/a1-l09-1-decouverte.webp",
+    "alt": "Sara présente Maya. Sa collègue tient des dossiers.",
     "methode": [
       ["Je décris le collègue.", "Il est organis{é}."],
       ["Je parle de Maya.", "{Il} → {Elle}"],
@@ -821,15 +821,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/gattegno/verbe-s-organiser.webp",
-        "alt": "Une femme organise son travail à son bureau.",
+        "image": "/lib/images/grammaire/fle/a1-l09-1-usage-1.webp",
+        "alt": "Maya range les dossiers sur son bureau.",
         "quantite": 1,
         "question": "Comment est ta collègue ?",
         "reponse": "Elle est organisé[e]."
       },
       {
-        "image": "/lib/images/grammaire/communication/f3-08-deux-collegues-parlent-dun-agenda-au-bureau.webp",
-        "alt": "Deux collègues consultent un agenda.",
+        "image": "/lib/images/grammaire/fle/a1-l09-1-usage-2.webp",
+        "alt": "Un collègue range les dossiers sur son bureau.",
         "quantite": 1,
         "question": "Et ton collègue ?",
         "reponse": "Il est [organisé]."
@@ -859,10 +859,10 @@
       ["essayer", "mettre pour voir la taille"],
       ["poli", "respectueux"]
     ],
-    "situation": "Au magasin, Lina demande une autre taille.",
+    "situation": "Au magasin, Sara demande une autre taille.",
     "scene": ["Je [voudrais] essayer la veste en M.", "Bien sûr. Voici la taille M."],
-    "image": "/lib/images/vocabulaire/vetements/veste.webp",
-    "alt": "Une veste.",
+    "image": "/lib/images/grammaire/fle/a1-l10-1-decouverte.webp",
+    "alt": "Une vendeuse propose une veste à Sara.",
     "methode": [
       ["Je nomme mon besoin.", "{essayer une veste}"],
       ["Je commence poliment.", "je veux → je [voudrais]"],
@@ -884,15 +884,15 @@
     ],
     "exemples": [
       {
-        "image": "/lib/images/vocabulaire/vetements/robe.webp",
-        "alt": "la robe",
+        "image": "/lib/images/grammaire/fle/a1-l10-1-usage-1.webp",
+        "alt": "Sara regarde une robe rouge sur un cintre.",
         "quantite": 1,
         "question": "Vous cherchez quoi ?",
         "reponse": "Je [voudrais] une robe."
       },
       {
-        "image": "/lib/images/vocabulaire/vetements/pantalon.webp",
-        "alt": "le pantalon",
+        "image": "/lib/images/grammaire/fle/a1-l10-1-usage-2.webp",
+        "alt": "Sara tient un pantalon devant elle pour vérifier sa taille.",
         "quantite": 1,
         "question": "Vous voulez essayer ?",
         "reponse": "Je [voudrais] essayer ce pantalon."

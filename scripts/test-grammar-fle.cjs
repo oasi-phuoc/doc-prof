@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict')
 const { test } = require('node:test')
 const fs = require('node:fs')
+const { createHash } = require('node:crypto')
 const React = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
@@ -34,6 +35,31 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
       }
     }
   }
+})
+
+test('Les scènes FLE ont chacune un fichier individuel, une source distincte et une description', () => {
+  const directory = '/lib/images/grammaire/fle/'
+  const originals = require(root + '/docs/grammaire/illustrations-fle.json').originaux
+  const files = new Set()
+  const hashes = new Set()
+  for (const sheet of fleSheets) {
+    const visuals = [sheet, ...sheet.exemples]
+    const required = sheet.level === 'A1' && sheet.n <= 10
+    if (!required && !visuals.some(v => v.image.startsWith(directory + sheet.id + '-'))) continue
+    for (const [i, { image, alt }] of visuals.entries()) {
+      const name = sheet.id + (i ? '-usage-' + i : '-decouverte')
+      assert.equal(image, directory + name + '.webp')
+      assert.ok(alt.trim().split(/\s+/).length >= 3, image)
+      const bytes = fs.readFileSync(root + '/public' + image)
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', image)
+      assert.match(originals[name] ?? '', /^[a-f0-9]{64}$/, name)
+      hashes.add(createHash('sha256').update(bytes).digest('hex'))
+      files.add(name)
+    }
+  }
+  assert.deepEqual(new Set(Object.keys(originals)), files)
+  assert.equal(new Set(Object.values(originals)).size, files.size, 'Un PNG original par scène')
+  assert.equal(hashes.size, files.size, 'Un WebP différent par scène')
 })
 
 test('Les QCM ont trois choix distincts et chaque clé suit les permutations', () => {

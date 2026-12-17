@@ -123,7 +123,8 @@
 .fle-examples figure + figure { border-left: 1px solid var(--fle-rule); }
 .fle-examples figure > div { display: flex; justify-content: center; gap: 1mm; margin-bottom: 1.8mm; }
 .fle-examples img { object-fit: contain; height: 28mm; min-width: 0; max-width: 100%; }
-.fle-examples:has(figure:nth-child(3)) img { height: 35mm; }
+.fle-examples:has(figure:nth-child(3)) img,
+.fle-examples img[src^="/lib/images/grammaire/fle/"][src*="-usage-"] { height: 35mm; }
 .fle-examples figcaption p + p { font-weight: 700; margin-top: 1mm; }
 .fle-proof { display: grid; grid-template-columns: 43% 1fr; align-items: center; gap: 3mm; }
 .fle-proof p + p { border-left: 2px solid var(--fle-rule); padding-left: 3mm; font-weight: 700; }

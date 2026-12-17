@@ -53,11 +53,30 @@ Dans **Guide et dossier de la leçon**, choisir **Grammaire**, puis **Présenter
 | Notion | Repère à montrer | Pages du recueil de théorie |
 |---|---|---|
 | A1 · 1 · Être | Sara coud un vêtement. Karim attend sur le quai entre le train et la gare. Sara sourit. | 1–2 |
+| A1 · 1 · Avoir | Faire montrer le stylo de Karim, puis compter les badges de Sara et de Karim. | 3–4 |
+| A1 · 2 · Les possessifs | Noé présente sa famille. Faire dire « mon grand-père » puis « ma grand-mère ». | 5–6 |
+| A1 · 3 · Les verbes en -er | Un voisin apporte du pain. Deux voisines apportent un gâteau. Jouer les deux réponses avec « je » puis « nous ». | 7–8 |
+| A1 · 3 · La négation | Repérer la main levée de Lina. Demander pourquoi elle refuse le repas du soir. | 9–10 |
+| A1 · 4 · Les articles | Repérer un ascenseur, puis dire où se trouve l’ascenseur. Refaire le dialogue avec la cuisine et le balcon. | 11–12 |
+| A1 · 5 · Venir | Repérer les clés et les outils du serrurier. Demander quand il vient et comment on peut venir. | 13–14 |
+| A1 · 5 · Pouvoir | Lina est devant une porte fermée. Jouer la demande d’aide, puis répondre en nommant l’action. | 15–16 |
+| A1 · 5 · Prendre | Comparer « prendre rendez-vous », « prendre une clé » et « prendre un stylo ». Montrer ce qui change le sens. | 17–18 |
+| A1 · 6 · L’impératif | Faire donner trois consignes à partir du vélo, de l’ascenseur et de la poubelle. | 19–20 |
+| A1 · 7 · Poser une question | Demander où se trouve le secrétariat. Montrer l’heure et le livre pour faire choisir « quand » ou « quoi ». | 21–22 |
+| A1 · 8 · Les verbes pronominaux | Décrire le matin de Lina avec « elle se… ». Faire raconter son propre matin avec « je me… ». | 23–24 |
+| A1 · 9 · Les adjectifs au féminin | Comparer deux personnes qui rangent des dossiers. À l’écrit, montrer le « e » de « organisée ». | 25–26 |
+| A1 · 10 · La demande polie | Jouer la scène du magasin avec la veste. Reprendre « je voudrais » avec la robe et le pantalon. | 27–28 |
 | A2 · 7 · Y | Je vais à la médiathèque → J’y vais. | 65–66 |
 | A2 · 11 · Les repères de temps | À midi, situer 11 h 55 et 12 h 20 sur la ligne du temps. | 73–74 |
 | A2 · 18 · Comparer | Lire les durées de deux trajets. Inverser leur ordre. Comparer deux durées identiques. | 87–88 |
 
-Les images de la première leçon ont été créées pour Sara et Karim. Pour les autres leçons, réutiliser une scène du dépôt seulement quand elle représente l’action, le lieu et la personne. La validation en classe reste à réaliser avec des lecteurs débutants.
+### Suivi des illustrations de théorie
+
+Les leçons A1 de 1 à 10 couvrent 14 notions sur 28 pages. Leurs **43 illustrations** ont été créées séparément. Les 22 premières ont été refaites et les 21 suivantes remplacent des images de la banque. Chaque illustration conserve son propre cadre et son fond transparent. Les répliques restent dans la fiche.
+
+Le [registre des originaux](illustrations-fle.json) conserve une empreinte SHA-256 par PNG. Le nom du fichier commence par l’identifiant de la notion. Le suffixe `-decouverte` correspond à **Je découvre** et `-usage-1`, `-usage-2` ou `-usage-3` indique l’ordre des exemples de **J’utilise**. Le [contenu des fiches A1](../../src/grammaire/theory/fle/a1.json) associe chaque WebP à sa description et à la phrase étudiée.
+
+Il reste à revoir 36 emplacements en A1 à partir de la leçon 11 et 72 en A2. Vérifier si chaque image existante représente la bonne personne et la bonne action. Pour toute création, appliquer la [règle de génération individuelle](cahier-des-charges-theorie-falc.md#4-illustrations-utiles-et-personnages-variés). La validation en classe avec des lecteurs débutants reste à faire.
 
 ## Progression des exercices
 
