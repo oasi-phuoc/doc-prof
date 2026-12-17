@@ -173,3 +173,8 @@
 #activity-editor .page-tabs .tab-remove { position: sticky; right: 0; box-shadow: 0 0 0 3px var(--cream); }
 #activity-editor .activity-layout-grid .tcf-field { display: grid; gap: 6px; }
 #activity-editor .activity-layout-grid .tcf-field select { min-width: 0; max-width: 100%; }
+
+#activity-editor .atelier-options { display: grid; gap: 12px; min-width: 0; }
+#activity-editor .atelier-options h4 { margin: .35em 0 0; font-size: 1rem; }
+#activity-editor .atelier-options textarea { width: 100%; min-width: 0; }
+#activity-editor .atelier-options small { color: var(--muted); line-height: 1.4; }

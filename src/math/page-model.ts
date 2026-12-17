@@ -22,6 +22,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     libreId: page.libreId,
     a5RightLibre: page.a5RightLibre,
     logistiqueBankRevision: page.logistiqueBankRevision,
+    logistiqueWorkshop: page.logistiqueWorkshop,
     logistiqueTheoryView: page.logistiqueTheoryView,
     logistiqueSelection: page.logistiqueSelection,
     logistiqueEvaluation: page.logistiqueEvaluation,

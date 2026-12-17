@@ -368,6 +368,16 @@ export function splitLogistiquePages(
   }
   const a5ItemLimit = budget(0) - 56
   for (const [blockIndex, block] of page.blocks.entries()) {
+    // Les deux faces gardent la même activité source, même au milieu d’une fiche mixte.
+    if (block.items[0]?.logistiqueWorkshopPage) {
+      flush()
+      for (const [itemOffset, item] of block.items.entries()) {
+        blocks.push({ ...block, sourceBlockIndex: blockIndex, itemOffset, columns: 1, items: [item],
+          logistiqueSourceItemCount: block.items.length })
+        flush()
+      }
+      continue
+    }
     const glossary = block.items.length > 0 && block.items.every((item) => item.logistiqueGlossaryEntry)
     const glossaryHeadingHeight = glossary ? (a5 ? 29 : 34) + (fontScale - 1) * 45 : 0
     let activeFalcHeading: FalcHeading | undefined

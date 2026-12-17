@@ -207,7 +207,7 @@ export function ResultPanel({
   const documentHasCorrections = useMemo(() => {
     const onlyReferences = renderedSheets.length > 0 && (renderedSheets.every(isPqReferenceSheet) ||
       renderedSheets.every(sheet => isLogistiqueDomain(sheet.domain) &&
-        sheet.blocks.every(block => isLogistiqueReferenceType(block.exerciseType))))
+        sheet.blocks.every(block => isLogistiqueReferenceType(block.exerciseType) && !block.items[0]?.logistiqueWorkshopPage)))
     const acmOnly = previewWorksheets.length > 0 && previewWorksheets.every(sheet => sheet.domain === 'acm')
     const mathStudyOnly = printWorksheets.length > 0 && printWorksheets.every(({ domain, items }) =>
       (domain === 'algèbre' || domain === 'géométrie') && items.length > 0 &&

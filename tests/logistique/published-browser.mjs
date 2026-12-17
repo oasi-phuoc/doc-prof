@@ -158,7 +158,7 @@ try {
         await select('Thème', theme + ' — ' + curriculum.themes.find(({ code }) => code === theme).title)
         currentTheme = theme
       }
-      await select('Sous-thème', module + ' — ' + title)
+      await select('Module', module + ' — ' + title)
       await select('Type d’exercice', 'Objectifs et aperçu')
       await sheet.getByText('Objectifs et aperçu : module ' + module, { exact: true }).waitFor()
       const intro = await inspectPrint(`${module} ${diploma} objectifs et aperçu`)
@@ -167,7 +167,7 @@ try {
       assert.match(intro.printText, /Aperçu du module/)
       assert.doesNotMatch(intro.printText, /EnterSite|ASFL|SVBL|^Source$/im)
 
-      await select('Type d’exercice', 'Théorie')
+      await select('Type d’exercice', 'Théorie I')
       await sheet.getByText('Théorie : module ' + module, { exact: true }).waitFor()
       const theory = await inspectPrint(`${module} ${diploma} théorie`)
       const expectedImages = theories.has(module) ? imageCount(theories.get(module).blocks) : figures.length + 1
@@ -183,7 +183,7 @@ try {
 
       await select('Thème', '100 — ' + curriculum.themes.find(({ code }) => code === '100').title)
       currentTheme = '100'
-      await select('Sous-thème', '105 — Marchandises')
+      await select('Module', '105 — Marchandises')
       await select('Type d’exercice', 'Glossaires')
       const glossary = await inspectPrint('Glossaire ' + diploma)
       assert.equal(glossary.pages.reduce((sum, item) => sum + item.count, 0), 45)
@@ -212,7 +212,7 @@ try {
       const situations = await inspectPrint('Situations ' + diploma)
       assert.equal(situations.pages.reduce((sum, item) => sum + item.count, 0), maxSituations * 2)
 
-      await select('Sous-thème', '110 — ' + curriculum.modules.find(({ code }) => code === '110').title)
+      await select('Module', '110 — ' + curriculum.modules.find(({ code }) => code === '110').title)
       await select('Type d’exercice', 'Mathématiques')
       const warehouse = await inspectPrint('Mathématiques 110 ' + diploma)
       const count = Number(await questionCount.inputValue())
@@ -234,8 +234,8 @@ try {
         await select('Thème', theme + ' — ' + curriculum.themes.find(({ code }) => code === theme).title)
         currentTheme = theme
       }
-      await select('Sous-thème', code + ' — ' + title)
-      await select('Type d’exercice', 'Théorie')
+      await select('Module', code + ' — ' + title)
+      await select('Type d’exercice', 'Théorie I')
       assert.equal(await page.getByRole('group', { name: 'Nombre de colonnes', exact: true }).count(), 0)
       const complete = await inspectPrint(`${code} ${diploma} complet`)
       if (code === '306') assert(complete.pages.some(({ wraps }) => wraps.length > 0), 'Photos de palettes habillées')

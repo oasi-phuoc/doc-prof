@@ -338,8 +338,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     }
     const type = logistiqueTypeForSubtheme(id, activeBlock.exerciseType)
     if (!type || !logistiqueTypeForDomain(type.id, activePage.domain) || type.topic !== activeBlock.topic) return
-    if ((activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story) &&
-      !window.confirm('Changer de sous-thème remplacera les modifications de cette activité. Continuer ?')) return
+    if ((activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story || Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length) &&
+      !window.confirm('Changer de module remplacera les modifications de cette activité. Continuer ?')) return
     updatePage(applyType(type, activeBlock))
   }
   const grammarCoTheme = grammarCoThemeForType(activeBlock.exerciseType)
@@ -381,7 +381,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
   const subthemeField = !mixedActivity && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
-    <SelectBox label="Sous-thème" value={subthemeId ?? subthemes[0]!.id} onChange={changeSubtheme}>
+    <SelectBox label={logisticsDomain ? 'Module' : 'Sous-thème'} value={subthemeId ?? subthemes[0]!.id} onChange={changeSubtheme}>
       {subthemes.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
     </SelectBox>
   ) : null
@@ -418,6 +418,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               </div>
               <div className="activity-settings-pair">
+              {logisticsDomain && subthemeField}
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
@@ -445,7 +446,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     return
                   }
                   const editedReference = (logisticsDomain || isMathReferenceType(activeBlock.exerciseType)) &&
-                    (activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story)
+                    (activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story || Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length)
                   const editedFigure = isTransformationExercise(activeBlock.exerciseType) && activeBlock.coordLibre && activeBlock.coordMarks?.length
                   if ((editedReference || editedFigure) &&
                       !window.confirm('Changer de type remplacera les modifications de cette activité. Continuer ?')) return
@@ -780,7 +781,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ))}
                 </SelectBox>
               ) : null}
-              {subthemeField}
+              {!logisticsDomain && subthemeField}
               {(isSoutienFr || isAlphabetisation) &&
               soutienSelection &&
               soutienSelection.letter.sounds.length > 1 ? (

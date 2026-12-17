@@ -45,7 +45,10 @@ const itemsByActivity = new WeakMap<readonly SheetEntry[], Map<number, SheetBloc
 function joinBlockParts(parts: BlockPart[]): SheetBlockItems {
   parts.sort((a, b) => (a.block.itemOffset ?? 0) - (b.block.itemOffset ?? 0))
   const first = parts[0]!.block
-  const base = { givens: first.givens, soutienSourceWords: first.soutienSourceWords }
+  const base = {
+    ...(first.givens !== undefined && { givens: first.givens }),
+    ...(first.soutienSourceWords !== undefined && { soutienSourceWords: first.soutienSourceWords }),
+  }
   const split = parts.some(({ block, continuation }) => continuation || (block.itemOffset ?? 0) > 0)
   if (!split) return { ...base, items: first.items, instruction: first.instruction }
   // Graded texts/dialogues repeat supports on continuation sheets. Numeric offsets alone

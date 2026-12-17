@@ -206,7 +206,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
       <SelectBox label="Thème" value={theme} onChange={setTheme}>
         {themes.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
       </SelectBox>
-      <SelectBox label="Sous-thème" multipleValues={selection} onChange={toggle}>
+      <SelectBox label="Module" multipleValues={selection} onChange={toggle}>
         {visible.map(({ code, label }) => (
           <option key={code} value={code} disabled={!selection.includes(code) && !capacities.get(code)}>
             {label}
@@ -255,7 +255,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
               {cap} questions disponibles{quantities === undefined ? '' : ` · ${items.length} retenues`}
             </small>
           </>
-        ) : <small className="muted" role="status">Sélectionnez au moins un sous-thème.</small>}
+        ) : <small className="muted" role="status">Sélectionnez au moins un module.</small>}
       </div>
       <details className="logistique-bank">
         <summary>Bilan de l’activité</summary>

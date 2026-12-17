@@ -77,6 +77,7 @@ import { MathGeometryExample } from '@/components/item-view/guided-geometry'
 import { FundamentalExample } from '@/components/item-view/fundamental-practice'
 import { ShortProblemExample } from '@/components/item-view/short-problems'
 import { NumberBetweenExample, NumberBoundsExample, NumberCombinationExample } from '@/components/item-view/numeracy-workshop'
+import { LogistiqueWorkshop } from '@/components/item-view/logistique-atelier'
 import { LogistiqueGlossaryTable, MathGlossaryTable } from '@/components/item-view/glossary-table'
 import { FORMES_VOCABULARY, isMathTopicGlossary } from '@/math/glossary-banks'
 import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
@@ -343,8 +344,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
   const realMapPart = page.blocks[0]?.realMapPart
   const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
+  const workshopFace = page.items[0]?.logistiqueWorkshopPage?.face
   const showHeader =
-    !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
+    workshopFace !== 'verso' && !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
     (hasStudyTheory || modeledMath ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
@@ -394,7 +396,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const interview = page.domain === LOGISTIQUE_PQ_DOMAIN
   const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' ||
     page.domain === 'vie-scolaire' || page.domain === 'santé' || isTpfFamilyDomain(page.domain) ||
-    (isLogistiqueDomain(page.domain) && logistiquePageHasFalc(page)))
+    workshopFace || (isLogistiqueDomain(page.domain) && logistiquePageHasFalc(page)))
   const hasLogistiqueStory = isLogistiqueDomain(page.domain) && page.blocks.some((block) =>
     block.logistiqueDetachedNarratives?.length || block.items.some((item) => item.logistiqueNarrative))
   const hasCompactLogistiqueActivity = Boolean(asHalf && (page.logistiqueCompactWording || page.items.some(({ logistiqueTable }) =>
@@ -447,7 +449,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
             : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}
-          fallbackTitle={hasMathTheory || hasStudyTheory || shapeVocabularyTitle || realMapPart || blocks.some(block => block.exerciseIndex > 0) ? undefined : page.title}
+          fallbackTitle={workshopFace || hasMathTheory || hasStudyTheory || shapeVocabularyTitle || realMapPart || blocks.some(block => block.exerciseIndex > 0) ? undefined : page.title}
         />
       ) : null}
       <SheetBody>
@@ -602,6 +604,14 @@ const WorksheetExercise = memo(function WorksheetExercise({
       </>}
     </span>
   )
+  const workshop = block.items[0]?.logistiqueWorkshopPage
+  if (workshop && logistiqueType(block.exerciseType)?.kind === 'atelier') {
+    return <section className="exercise-block has-log-atelier" data-source-block-index={blockIndex}
+      data-exercise-type={block.exerciseType} style={activityStyle}>
+      <div className="no-print exercise-refresh-floating">{layoutActions}</div>
+      <LogistiqueWorkshop page={workshop} answers={mode === 'answers'} />
+    </section>
+  }
   const map = block.items[0]?.sionMap
   if (block.realMapPart && map) {
     return (

@@ -8,7 +8,8 @@ import { worksheetValueKind } from '@/math/worksheet-values'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { PhraseSettings } from './PhraseSettings'
 import type { ApplyPhraseSettings } from './phrase-settings'
-import type { LogistiqueDiploma } from '@/logistique/catalog'
+import { WorkshopEditor } from './LogistiqueWorkshopSettings'
+import { logistiqueType, type LogistiqueDiploma } from '@/logistique/catalog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
 import { ActivityQuestionsContext } from './ActivityQuestions'
 import { ActivityRecordings, itemRecordings } from './ActivityRecordings'
@@ -243,6 +244,7 @@ export function SettingsPanel({
     ...(audioItems ?? currentBlock.items).flatMap(itemRecordings),
   ])] : []
   const math = activeAsPage.domain === 'algèbre' || activeAsPage.domain === 'géométrie'
+  const logistics = logistiqueType(activeBlock.exerciseType)
   const valueKind = math ? worksheetValueKind(activeBlock) : undefined
 
   function openQuestion(key: string) {
@@ -333,11 +335,13 @@ export function SettingsPanel({
             </div>
             <div {...panelProps('content')} className="activity-pane">
               <section className="activity-sheet-content" aria-label="Contenu de la fiche">
+                {logistics?.kind === 'atelier' ? <WorkshopEditor type={logistics} block={activeBlock} update={updatePage} /> : <>
                 <ActivityContentSettings settings={settings} />
                 <ContentTools {...settings} presentation={presentation} />
                 <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
                   {children}
                 </ActivityQuestionsContext.Provider>
+                </>}
               </section>
               {mathAudioBlock ? <details className="activity-recordings">
                 <summary>Audio de l’exercice complet</summary>

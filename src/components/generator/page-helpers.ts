@@ -264,6 +264,9 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     libreId: undefined,
     logistiqueBankRevision: undefined,
     logistiqueTheoryView: undefined,
+    logistiqueWorkshop: logisticsKind === 'atelier' && prev?.logistiqueWorkshop
+      ? { ...prev.logistiqueWorkshop, edits: prev.exerciseType === type.id ? prev.logistiqueWorkshop.edits : undefined }
+      : undefined,
     logistiqueSelection: undefined,
     logistiqueEvaluation: undefined,
     logistiqueGapMode: undefined,
@@ -386,7 +389,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
       ? { count: type.preferredCount }
       : logisticsKind
       ? { count: Math.max(1, Math.min(
-          { 'objectifs-apercu': 1, theorie: 1, glossaire: 1, maths: 6, verification: 10, situation: 2 }[logisticsKind],
+          { 'objectifs-apercu': 1, theorie: 1, atelier: 1, glossaire: 1, maths: 6, verification: 10, situation: 2 }[logisticsKind],
           logistiqueEligibleCount(type.id),
         )) }
       : isDecompose

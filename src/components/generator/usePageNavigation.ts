@@ -606,7 +606,8 @@ export function usePageNavigation({
       const subtheme = logistiqueSubthemes(topic).find((entry) => entry.domain === source?.domain)
       const type = subtheme && logistiqueTypeForSubtheme(subtheme.id, activeBlock.exerciseType)
       if (!type) return
-      if (activeBlock.libreItems?.length && !window.confirm('Changer de thème remplacera les modifications de cette activité. Continuer ?')) return
+      if ((activeBlock.libreItems?.length || Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length) &&
+        !window.confirm('Changer de thème remplacera les modifications de cette activité. Continuer ?')) return
       updatePage(applyType(type, activeBlock))
       return
     }

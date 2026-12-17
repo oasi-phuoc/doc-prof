@@ -1,3 +1,4 @@
+import { WorkshopSettings } from './LogistiqueWorkshopSettings'
 import { LayoutFields } from './ActivitySections'
 import { hasThreeRootColumns } from '@/math/root-practice'
 import { hasThreePowerColumns } from '@/math/power-templates'
@@ -463,6 +464,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
 
   return (
     <>
+              {logistics?.kind === 'atelier' && <WorkshopSettings block={activeBlock} type={logistics} update={updatePage} />}
               <div className="activity-settings-pair activity-quantity-fields">
               {isClosest && <label className="select-shell">
                 <span>Questions</span>

@@ -107,10 +107,10 @@ test('le catalogue propose les types généraux et les activités d’Option Dis
     for (const subtheme of subthemes) {
       const first = catalog.logistiqueTypeForSubtheme(subtheme.id, '')
       assert.deepEqual(catalog.logistiqueTypeChoices(subtheme.topic, first.id).map((type) => type.kind),
-        subtheme.distributionOption ? ['theorie', 'situation'] : ['objectifs-apercu', 'theorie', 'maths', 'verification', 'situation', 'glossaire'])
+        subtheme.distributionOption ? ['theorie', 'atelier', 'situation'] : ['objectifs-apercu', 'theorie', 'atelier', 'maths', 'verification', 'situation', 'glossaire'])
     }
   }
-  assert.equal(new Set(catalog.logistiqueTypes.map((type) => type.id)).size, 880)
+  assert.equal(new Set(catalog.logistiqueTypes.map((type) => type.id)).size, 1034)
   for (const code of ['501', '506', '604', '612', '702', '705', '805', '807', '901', '902']) {
     assert.equal(catalog.logistiqueType(`log-afp-${code}-theorie`), undefined)
   }

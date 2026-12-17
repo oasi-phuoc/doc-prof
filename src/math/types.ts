@@ -520,6 +520,7 @@ export type MathItem = {
   measurement?: import('./measurement-pictures').MeasurementPicture
   santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport
+  logistiqueWorkshopPage?: import('@/logistique/atelier-content').WorkshopPage
   logistiqueSource?: { id: string; module: string; revision: string }
   /** Module choisi pour une question rédigée dans la fiche. */
   logistiqueLocalModule?: string
@@ -1117,6 +1118,7 @@ export type ExerciseBlock = {
   a5RightLibre?: { id: string; items: MathItem[]; instruction?: string; count?: number }
   /** Publication logistique figée lors de l’enregistrement de la fiche. */
   logistiqueBankRevision?: string
+  logistiqueWorkshop?: import('@/logistique/atelier').WorkshopOptions
   logistiqueTheoryView?: 'complet' | 'resume' | 'falc' | import('@/logistique/catalog').LogistiqueTheoryOption
   /** Modules de l’activité en mode Évaluation, avec une répartition facultative. */
   logistiqueSelection?: { modules: string[]; quantities?: Record<string, number> }

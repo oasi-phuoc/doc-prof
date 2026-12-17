@@ -60,7 +60,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
   return (
     <details className="quad-libre-block logistique-bank">
       <summary>Banque de questions</summary>
-      {!code ? <p className="muted">Sélectionnez un sous-thème pour accéder à sa banque.</p> : <>
+      {!code ? <p className="muted">Sélectionnez un module pour accéder à sa banque.</p> : <>
       <SelectBox label="Module de la banque" value={code} onChange={(next) => {
         setModule(next)
         setLimit(PAGE_SIZE)

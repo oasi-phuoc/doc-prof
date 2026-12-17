@@ -1,6 +1,25 @@
 # Refonte pédagogique de Logistique AFP et CFC
 
-Ce dossier prépare la refonte. La [banque active](../../../../src/logistique/approved-banks.ts) reste intacte. Le point de départ est la publication `logistique-plans-3d-modules-v150`. Les [activités proposées](activites.json) sont des brouillons à relire avec les personnes du métier et à essayer en classe.
+La première étape de la refonte intègre les ateliers pratiques au générateur. La [banque active](../../../../src/logistique/approved-banks.ts) reste intacte. Le point de départ est la publication `logistique-plans-3d-modules-v150`. Les [activités proposées](activites.json) sont des brouillons à relire avec les personnes du métier et à essayer en classe.
+
+## Dans le générateur
+
+Dans **Logistique AFP** ou **Logistique CFC**, choisissez un thème, puis un **Module**. Ouvrez **Type d’exercice → Atelier pratique**. Le cours complet, ses résumés et ses exercices restent disponibles. Les ateliers ne sont pas notés et ne font pas partie de Logistique Évaluation ou de la procédure de qualification.
+
+| Support | Travail demandé |
+|---|---|
+| Fiche recto verso | Étudier un exemple illustré en quatre étapes au recto. Au verso, retrouver deux mots, résoudre un autre cas et transmettre un message. |
+| Texte à trous | Compléter deux blancs, puis écrire les deux termes de mémoire et vérifier leur orthographe. |
+| Mini-cas professionnel | Comparer les deux documents de l’exercice, justifier une décision et écrire à un collègue. |
+| Mots croisés du thème | Retrouver six termes. Les modules du même thème partagent la même grille. |
+
+La liste de mots et les débuts de phrases sont activés par défaut en AFP. Les deux aides se règlent séparément pour les deux diplômes. Le bouton **Corrigé** affiche les réponses et des exemples de messages. D’autres réponses justifiées peuvent convenir.
+
+Dans **Contenu**, modifiez les textes de l’atelier. Vous pouvez aussi cliquer sur un texte de l’aperçu pour retrouver son champ. Le contexte du verso et les deux documents du mini-cas sont distincts. Ils partagent la question et le corrigé. Vérifiez leur cohérence après toute modification de données. Un changement de module conserve le choix du support et les aides, puis charge les textes du nouveau module. Dans une grille, les définitions sont modifiables et les mots restent fixes pour conserver les croisements.
+
+Le mode **Paysage — double A5** place deux exemplaires côte à côte, puis les deux versos sur la feuille suivante. Contrôlez l’aperçu en cas de texte personnalisé, de changement de police ou de marges. Les tests utilisent les réglages de départ.
+
+Les [repères, documents et messages](../../../../src/logistique/banks/atelier-reperes-v1.json) accompagnent les situations et les grilles du fichier d’activités. Les pièces des mini-cas sont des exemples pédagogiques fictifs. Les schémas et photographies proviennent des modules de cours. Le renvoi au cours indique où approfondir le sujet. Il ne constitue pas une validation par une personne du métier.
 
 ## Supports à télécharger
 
@@ -11,7 +30,7 @@ Ce dossier prépare la refonte. La [banque active](../../../../src/logistique/ap
 
 ## Périmètre
 
-Le catalogue actuel contient 91 modules CFC, dont 63 également disponibles en AFP. Les 11 modules 617 à 627 de l’option Distribution proposent actuellement la théorie et un cas en 3D chacun. Les options intégrées à 15 autres cours doivent être vérifiées séparément. Les questions communes aux deux diplômes ne sont comptées qu’une fois.
+Le catalogue actuel contient 91 modules CFC, dont 63 également disponibles en AFP. Les 11 modules 617 à 627 de l’option Distribution proposent la théorie, un atelier pratique et un cas en 3D chacun. Les options intégrées à 15 autres cours doivent être vérifiées séparément. Les questions communes aux deux diplômes ne sont comptées qu’une fois.
 
 | Contenu examiné | Volume | Relecture proposée |
 |---|---:|---|

@@ -88,7 +88,7 @@ export function isPqReferenceSheet(page: WorksheetPage): boolean {
 }
 
 function hasRegularCorrection(page: WorksheetPage): boolean {
-  return !isPqReferenceSheet(page) && !isOralOnlyWorksheet(page)
+  return page.items[0]?.logistiqueWorkshopPage?.face !== 'recto' && !isPqReferenceSheet(page) && !isOralOnlyWorksheet(page)
 }
 
 export function renderOralAppendix(

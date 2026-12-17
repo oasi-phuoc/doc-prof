@@ -1,3 +1,4 @@
+import { workshopItems } from './atelier-content'
 import { pageBlocks } from '@/math/page-model'
 import { createRng, shuffle, type Rng } from '@/math/rng'
 import type { LogistiqueFormatSelection, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
@@ -177,6 +178,8 @@ function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], m
 
 export function logistiqueEligibleCount(typeId: string): number {
   const type = logistiqueType(typeId)
+  if (type?.kind === 'atelier') return Number(currentLogistiquePublication.units.some(unit =>
+    unit.kind === 'theorie' && unit.module === type.module && unit.approvedFor.includes(type.diploma)))
   return type ? eligibleUnits(type, currentLogistiquePublication.units).length : 0
 }
 
@@ -327,6 +330,11 @@ export function generateLogistique(
     return { title: 'Logistique', instruction: 'Sélection indisponible.', items: [], bankQuestionCap: 0 }
   }
 
+  if (type.kind === 'atelier') {
+    const items = workshopItems(type, config.logistiqueWorkshop, seed, units)
+    return { title: logistiqueDocumentTitle([config]), instruction: type.description, items,
+      bankQuestionCap: items.length ? undefined : 0 }
+  }
   const modules = config.logistiqueSelection?.modules ?? [type.module]
   const quantities = config.logistiqueSelection?.quantities
   const count = Number.isFinite(config.count) ? Math.max(1, Math.floor(config.count)) : 1
@@ -365,7 +373,7 @@ export function generateLogistique(
       ? reference ? type.description
         : mixed ? 'Suivez la consigne de chaque question.'
         : presentation === 'sans-liste' || presentation === 'avec-liste' ? 'Complétez les textes.' : type.instruction
-      : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un sous-thème.',
+      : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un module.',
     items: selected.flatMap(({ unit, format }) => unitItems(unit, config.logistiqueTheoryView, type.diploma, format,
       randomizePresentation(format) ? rng : undefined,
       logistiqueWordingMode(config, type.diploma))),

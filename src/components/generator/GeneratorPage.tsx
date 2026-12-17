@@ -9,7 +9,7 @@ import { previewTarget, type PreviewEdit } from './preview-edit'
 import type { ActivitySection } from './ActivitySections'
 import { GeneratorWorkspace } from './GeneratorWorkspace'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import { isLogistiqueDomain } from '@/logistique/catalog'
+import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { worksheetOutputStatus } from './worksheet-output-status'
 import { OperationProgressDialog } from '@/components/OperationProgressDialog'
@@ -152,7 +152,9 @@ export function GeneratorPage({
   const [editableHalf, setEditableHalf] = useState<'left' | 'right'>('left')
   const [mode, setMode] = useState<PreviewMode>('student')
   const [institutional, setInstitutional] = useState<InstitutionalHeader>(() => {
-    const defaults = { ...DEFAULT_INSTITUTIONAL, sheetDate: currentSheetDate() }
+    const domain = pages[0]?.domain ?? initialDomain
+    const defaults = { ...DEFAULT_INSTITUTIONAL, sheetDate: currentSheetDate(),
+      ...(isLogistiqueDomain(domain) || domain === LOGISTIQUE_PQ_DOMAIN ? { course: 'Logistique' } : {}) }
     if (openedFiche) return { ...defaults, ...openedFiche.recipe.institutional }
     if (initialSeries) return { ...defaults, course: 'Français', documentTitle: initialSeries.title }
     return defaults
@@ -950,9 +952,13 @@ export function GeneratorPage({
   }
 
   const documentDomain = pages[0]?.domain ?? activePage.domain
-  const automaticLogistiqueTitle = useMemo(() => isLogistiqueDomain(documentDomain)
-    ? logistiqueDocumentTitle(previewSource ?? pages, evalMode, evalMode) : undefined,
-  [documentDomain, pages, previewSource, evalMode])
+  const automaticLogistiqueTitle = useMemo(() => {
+    if (!isLogistiqueDomain(documentDomain)) return
+    const source = previewSource ?? pages
+    const first = source[0]
+    if (first && source.length === 1 && !first.extraBlocks?.length && logistiqueType(first.exerciseType)?.kind === 'atelier') return
+    return logistiqueDocumentTitle(source, evalMode, evalMode)
+  }, [documentDomain, pages, previewSource, evalMode])
   const printInstitutional = useMemo(() => mathAssessment?.custom ? {
     ...institutional, documentTitle: `${institutional.documentTitle.trim() || mathAssessment.title} · Évaluation personnalisée`,
   } : automaticLogistiqueTitle && !institutional.documentTitle.trim()

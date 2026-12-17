@@ -18,6 +18,9 @@ export function previewTarget(event: MouseEvent<HTMLElement>) {
   const configIndex = Number(block.closest<HTMLElement>('[data-worksheet-config]')?.dataset.worksheetConfig)
   const blockIndex = Number(block.dataset.sourceBlockIndex)
   const half = block.closest('.a5-half')?.classList.contains('is-right') ? 'right' : 'left'
+  const workshop = event.target.closest<HTMLElement>('[data-atelier-field]')
+  if (workshop) return { chrome: false, configIndex, blockIndex, half,
+    edit: { kind: 'content', id: workshop.dataset.atelierField } } as const
   const question = event.target.closest<HTMLElement>('[data-edit-question]')
   const edit: PreviewEdit = event.target.closest('.exercise-heading h3') ? { kind: 'title' }
     : event.target.closest('.exercise-instruction') ? { kind: 'instruction' }
@@ -27,6 +30,10 @@ export function previewTarget(event: MouseEvent<HTMLElement>) {
 }
 
 export function previewField(panel: HTMLElement, edit: PreviewEdit) {
+  if (edit.kind === 'content' && edit.id) {
+    return Array.from(panel.querySelectorAll<HTMLTextAreaElement>('[data-atelier-input]'))
+      .find(field => field.dataset.atelierInput === edit.id)
+  }
   if (edit.kind === 'title') return panel.querySelector<HTMLInputElement>('.activity-title-setting input')
   if (edit.kind === 'instruction') {
     return Array.from(panel.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>('textarea, input'))
