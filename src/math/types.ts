@@ -520,6 +520,7 @@ export type MathItem = {
   measurement?: import('./measurement-pictures').MeasurementPicture
   santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport
+  logistiqueLesson?: import('@/logistique/illustrated-course').LogistiqueLesson
   logistiqueWorkshopPage?: import('@/logistique/atelier-content').WorkshopPage
   logistiqueSource?: { id: string; module: string; revision: string; theorySection?: string }
   /** Module choisi pour une question rédigée dans la fiche. */
@@ -1573,6 +1574,8 @@ export type WorksheetDocument = {
   text: string
   audioSrc?: string
   interviewThemes?: readonly { label: string; focus: string }[]
+  pqSteps?: readonly string[]
+  pqReview?: { knowledge: readonly string[]; observed: readonly string[]; example: string }
   actionOffset?: number
   actions?: readonly {
     text: string

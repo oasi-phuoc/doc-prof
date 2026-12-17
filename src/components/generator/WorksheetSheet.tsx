@@ -78,6 +78,7 @@ import { MathGeometryExample } from '@/components/item-view/guided-geometry'
 import { FundamentalExample } from '@/components/item-view/fundamental-practice'
 import { ShortProblemExample } from '@/components/item-view/short-problems'
 import { NumberBetweenExample, NumberBoundsExample, NumberCombinationExample } from '@/components/item-view/numeracy-workshop'
+import { LogistiqueLessonView } from '@/components/item-view/logistique-lesson'
 import { LogistiqueWorkshop } from '@/components/item-view/logistique-atelier'
 import { LogistiqueGlossaryTable, MathGlossaryTable } from '@/components/item-view/glossary-table'
 import { FORMES_VOCABULARY, isMathTopicGlossary } from '@/math/glossary-banks'
@@ -367,7 +368,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
   const workshopFace = page.items[0]?.logistiqueWorkshopPage?.face
   const showHeader =
-    workshopFace !== 'verso' && !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
+    !page.items[0]?.logistiqueLesson && workshopFace !== 'verso' && !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
     (hasStudyTheory || modeledMath ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
@@ -634,6 +635,16 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const lastSlice = (block.itemOffset ?? 0) + block.items.length >= (block.sourceQuestionCount ?? block.items.length)
   const titleNote = marking && !after && <span className="tcm-marking-rule">{marking}</span>
   const endNote = marking && after && lastSlice && <div className="tcm-marking-rule is-after">{marking}</div>
+  const lesson = block.items[0]?.logistiqueLesson
+  if (lesson && logistiqueType(block.exerciseType)?.kind === 'theorie') {
+    return <WorksheetSettingsScope target={activitySettingsTarget}>
+      <section className="exercise-block has-log-lesson" data-source-block-index={blockIndex}
+        data-exercise-type={block.exerciseType} style={activityStyle}>
+        <div className="no-print exercise-refresh-floating">{layoutActions}</div>
+        <LogistiqueLessonView page={lesson} />
+      </section>
+    </WorksheetSettingsScope>
+  }
   const workshop = block.items[0]?.logistiqueWorkshopPage
   if (workshop && logistiqueType(block.exerciseType)?.kind === 'atelier') {
     return <section className="exercise-block has-log-atelier" data-source-block-index={blockIndex}
@@ -907,25 +918,40 @@ const WorksheetExercise = memo(function WorksheetExercise({
               {block.document.interviewThemes.map(({ label, focus }, index) => (
                 <tbody key={label}>
                   <tr><th scope="rowgroup" colSpan={2}>Thème principal {index + 1} · {label}</th></tr>
-                  <tr><th scope="row">Focus</th><td>{focus}</td></tr>
+                  <tr><th scope="row">À expliquer</th><td>{focus}</td></tr>
                 </tbody>
               ))}
             </table>
           )}
+          {block.document.pqSteps && (
+            <ol className="lesson-flow" aria-label="Étapes du travail">
+              {block.document.pqSteps.map(step => <li key={step}>{step}</li>)}
+            </ol>
+          )}
           {block.document.actions && (
             <ol className="pq-work-actions" start={(block.document.actionOffset ?? 0) + 1}>
-              {block.document.actions.map(({ text, image }) => (
-                <li key={text}>
+              {block.document.actions.map(({ text, image }, index) => (
+                <li key={text} data-step={(block.document?.actionOffset ?? 0) + index + 1}>
                   <figure>
                     <WorksheetImage src={image.src} alt={image.alt} />
-                    <figcaption>{image.alt}</figcaption>
                   </figure>
                   <p>{renderSheetCopy(text, true)}</p>
                 </li>
               ))}
             </ol>
           )}
-          {block.document.kind === 'written' || mode === 'answers' ? (
+          {block.document.pqReview && (
+            <div className="pq-review">
+              <div className="pq-example"><strong>Exemple au travail</strong>{block.document.pqReview.example}</div>
+              <div className="pq-knowledge"><strong>À connaître</strong>
+                {block.document.pqReview.knowledge.map(point => <p key={point}>{point}</p>)}</div>
+              <div className="pq-observed"><strong>Ce que les experts observent</strong>
+                {block.document.pqReview.observed.map(point => <p key={point}>{point}</p>)}</div>
+            </div>
+          )}
+          {interview && (block.document.actionOffset !== undefined || block.document.interviewThemes) ? (
+            <aside className="pq-reference"><strong>Références</strong>{block.document.text}</aside>
+          ) : block.document.kind === 'written' || mode === 'answers' ? (
             <p className="exercise-document-text">{renderSheetCopy(block.document.text, interview)}</p>
           ) : (
             <p className="exercise-document-listen">Écoutez le dialogue. La transcription figure au corrigé.</p>

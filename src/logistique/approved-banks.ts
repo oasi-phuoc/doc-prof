@@ -485,7 +485,7 @@ type ReferenceBlock = Exclude<GrammarTheoryBlock, { kind: 'page' }>
 type UnitContent =
   | { kind: 'objectifs-apercu'; blocks: ReferenceBlock[] }
   | { kind: 'glossaire'; blocks: ReferenceBlock[]; illustrations?: Record<string, LogistiqueGlossaryFigure>; illustrationsVersioned?: true }
-  | { kind: 'theorie'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[];
+  | { kind: 'theorie'; falcLayout?: 'illustre'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[];
       falcBlocks?: Partial<Record<LogistiqueDiploma, ReferenceBlock[]>>;
       optionBlocks?: Partial<Record<LogistiqueTheoryOption, ReferenceBlock[]>> }
   | { kind: 'maths'; prompt: string; calculation: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
@@ -2033,6 +2033,9 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   spatialModulesPublication,
   pilotPublication,
   { revision: 'logistique-theorie-pratique-v152', units: pilotPublication.units.map(guidedLogistiqueTheory) },
+  // La mise en page illustrée repart du texte par notion, avant les rubriques de la v152.
+  { revision: 'logistique-falc-illustre-v153', units: pilotPublication.units.map(unit =>
+    unit.kind === 'theorie' ? { ...unit, falcLayout: 'illustre' as const } : unit) },
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

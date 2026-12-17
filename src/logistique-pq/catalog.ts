@@ -14,19 +14,19 @@ const method: Omit<InterviewSubject, 'focus'> = {
   id: 'methode',
   label: 'Méthode et questions communes',
   questions: [
-    ['Situation. De quoi parlez-vous ?', 'Nommez le poste, la tâche et les marchandises ou unités que vous avez traitées.'],
-    ['Action. Qu’avez-vous fait concrètement pendant la pratique ?', 'Décrivez deux ou trois gestes dans l’ordre. Parlez à la première personne.'],
-    ['Raisons. Pourquoi avez-vous choisi de faire comme ça ?', 'Donnez une raison liée au risque, à la consigne, au matériel ou à la qualité.'],
-    ['Contrôles. Qu’avez-vous vérifié pour être sûr que c’était correct ?', 'Nommez un contrôle précis et dites ce que vous avez lu, observé, compté ou comparé.'],
-    ['Amélioration. Que pourriez-vous faire mieux la prochaine fois ?', 'Choisissez un changement réalisable et expliquez son effet.'],
-    ['Comment avez-vous procédé ?', 'Donnez les étapes essentielles et utilisez les termes du métier, par exemple EPI, support de charge, MDE ou bon de livraison.'],
-    ['Pourquoi cette méthode ?', 'Comparez votre choix avec une autre méthode possible. Expliquez une conséquence sur la sécurité, le délai ou la qualité.'],
-    ['Qu’est-ce qui aurait pu poser problème ?', 'Décrivez un problème plausible et son effet sur cette tâche ou sur le poste suivant.'],
-    ['Que feriez-vous si vous aviez constaté un problème ?', 'Expliquez comment vous protégeriez les personnes, vérifieriez l’écart, le signaleriez et laisseriez une trace selon le cas.'],
-    ['Comment avez-vous décidé quoi faire en premier ?', 'Nommez votre priorité et expliquez ce qui vous a aidé à choisir, par exemple un délai ou un risque.'],
-    ['Sur quel document ou quelle donnée vous êtes-vous appuyé pour prendre une décision ?', 'Donnez un exemple précis et expliquez comment l’information a orienté votre décision.'],
-    ['Que transmettriez-vous à la personne qui reprend votre travail ?', 'Précisez ce qui est terminé, ce qui reste à faire et les points que la personne doit surveiller.'],
-    ['Quelle autre compétence du métier avez-vous utilisée et en quoi vous a-t-elle aidé ?', 'Faites un lien concret, par exemple avec la sécurité, la communication, le calcul ou la traçabilité.'],
+    ['Quelle tâche avez-vous faite ? Avec quelle marchandise ?', 'Nommez le poste, la tâche et les marchandises.'],
+    ['Quels gestes avez-vous faits ? Dans quel ordre ?', 'Dites « je ». Décrivez deux ou trois gestes dans l’ordre.'],
+    ['Pourquoi avez-vous choisi cette façon de faire ?', 'Donnez une raison liée au danger, à la consigne, au matériel ou à la qualité.'],
+    ['Qu’avez-vous vérifié pour savoir si votre travail était correct ?', 'Dites ce que vous avez lu, vu, compté ou comparé.'],
+    ['Que feriez-vous mieux la prochaine fois ?', 'Proposez un changement possible et dites ce qu’il apporte.'],
+    ['Comment avez-vous fait ce travail ?', 'Expliquez les étapes. Utilisez les mots du métier, par exemple « bon de livraison ».'],
+    ['Quelle autre méthode était possible ? Pourquoi avez-vous choisi la vôtre ?', 'Comparez les deux méthodes. Parlez de la sécurité, du temps ou de la qualité.'],
+    ['Quel problème pouvait arriver ?', 'Décrivez un problème possible. Expliquez son effet sur votre travail ou celui du collègue.'],
+    ['Vous remarquez un problème. Que faites-vous ?', 'Protégez les personnes. Vérifiez le problème. Signalez-le. Gardez une preuve.'],
+    ['Comment avez-vous choisi la première tâche ?', 'Dites ce qui est le plus urgent et pourquoi.'],
+    ['Quel document ou quel chiffre vous a aidé à décider ?', 'Donnez un exemple. Dites ce qui vous a aidé à choisir.'],
+    ['Un collègue reprend votre travail. Que lui dites-vous ?', 'Dites ce qui est fait, ce qui reste à faire et ce que votre collègue doit surveiller.'],
+    ['Quelle autre compétence vous a aidé ? Donnez un exemple.', 'Parlez par exemple d’un calcul, d’une règle de sécurité ou d’un message à l’équipe.'],
   ],
 }
 
@@ -45,13 +45,15 @@ export const LOGISTIQUE_PQ_TOPICS: Topic[] = posts.map(({ number, label }) => ({
 }))
 
 const interviewIntroduction: WorksheetDocument = {
-  ...workTaskDocuments([workInterviewTask])[0]!,
+  kind: 'written',
+  actions: workInterviewTask.actions,
+  pqSteps: workInterviewTask.steps[0],
   title: 'Déroulement de l’entretien',
   text: [
-    '1. [[b]]Choisissez[[/b]] un thème principal lié au travail pratique que vous venez de terminer.',
-    '2. [[b]]Décrivez[[/b]] votre démarche, [[b]]justifiez[[/b]] vos décisions et [[b]]reliez[[/b]]-les à d’autres compétences du plan de formation.',
-    '3. [[b]]Répondez[[/b]] aux questions ouvertes des deux experts. Ils peuvent aborder certains autres thèmes selon vos réponses.',
-    'L’entretien a lieu après la pratique et dure 7 min 30 s.',
+    '1. [[b]]Choisissez[[/b]] un thème dans la liste de votre situation de travail.',
+    '2. [[b]]Expliquez[[/b]] ce que vous avez fait et pourquoi. Faites le lien avec une autre tâche du métier.',
+    '3. [[b]]Répondez[[/b]] aux questions des experts. Ils peuvent aussi parler d’un autre thème de la liste.',
+    'L’entretien a lieu après la pratique. Il dure 7 min 30 s.',
   ].join('\n'),
 }
 

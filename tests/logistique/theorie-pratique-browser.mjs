@@ -27,7 +27,7 @@ try {
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
   for (const sheetFormat of ['a4-portrait', 'a5-double-landscape']) {
     for (const kind of ['glossaire', 'cfc', 'afp']) {
-      const modules = kind === 'cfc' ? ['307', '308', '406', '801', '617'] : ['308', '406']
+      const modules = kind === 'cfc' ? ['101', '307', '308', '406', '801', '617', '626'] : ['101', '308', '406']
       const gloss = kind === 'glossaire'
       const pages = gloss
         ? glossaries
@@ -73,7 +73,7 @@ try {
       await page.goto('/generateur', { waitUntil: 'domcontentloaded' })
       const printed = page.locator('.print-only-sheets')
       await printed
-        .locator(gloss ? '.glossary-diagram' : '.logistique-study')
+        .locator(gloss ? '.glossary-diagram' : '.log-lesson')
         .first()
         .waitFor({ state: 'attached', timeout: 120000 })
       await page.emulateMedia({ media: 'print' })
@@ -85,12 +85,18 @@ try {
             bottom:
               panel.querySelector('.doc-footer').getBoundingClientRect().top -
               Math.max(
-                ...[...panel.querySelectorAll('.exercise-item, .glossary-table')].map(
+                ...[...panel.querySelectorAll('.exercise-item, .glossary-table, .log-lesson > :last-child')].map(
                   (e) => e.getBoundingClientRect().bottom,
                 ),
               ),
-            trials: panel.querySelectorAll('[data-step="trial"]').length,
-            words: panel.querySelectorAll('.logistique-study-word').length,
+            lessons: panel.querySelectorAll('.log-lesson').length,
+            examplesAtWork: panel.querySelectorAll('.log-lesson .lesson-example').length,
+            warnings: panel.querySelectorAll('.log-lesson .lesson-warning').length,
+            steps: panel.querySelectorAll('.log-lesson .lesson-flow, .quantity-chart, .lesson-compare').length,
+            comparisons: panel.querySelectorAll('.history-comparison img').length,
+            diploma: panel.querySelector('.lesson-top span')?.textContent,
+            badImages: [...panel.querySelectorAll('.log-lesson img')].filter(i => !i.naturalWidth || i.height < 35).length,
+            words: panel.querySelectorAll('.lesson-terms dt').length,
             diagrams: panel.querySelectorAll('.glossary-diagram').length,
             examples: panel.querySelectorAll('.glossary-text-example').length,
             rows: panel.querySelectorAll('.glossary-table tbody tr').length,
@@ -105,7 +111,7 @@ try {
         sheetFormat,
         panels.length,
         Math.min(...panels.map((p) => p.bottom)),
-        count('trials'),
+        count('lessons'),
         count('diagrams'),
         panels.filter((p) => p.bottom < 25),
       )
@@ -120,8 +126,14 @@ try {
         assert.equal(count('rows'), glossaries.reduce((sum, sheet) => sum + sheet.count, 0) * copies)
         assert.equal(count('diagrams') + count('examples'), count('rows'))
       } else {
-        assert.equal(count('trials'), modules.length * copies)
-        assert.equal(count('words'), modules.length * 2 * copies)
+        assert.equal(count('lessons'), panels.length)
+        assert.equal(count('examplesAtWork'), panels.length)
+        assert.equal(count('warnings'), panels.length)
+        assert.equal(count('comparisons'), 6 * copies)
+        assert.equal(count('badImages'), 0)
+        assert(panels.every(p => p.diploma === kind.toUpperCase()))
+        assert(count('steps') >= copies)
+        assert.equal(count('words'), (modules.length - 1) * 2 * copies)
       }
       assert(panels.every((p) => p.bottom >= 25))
       await page.close()

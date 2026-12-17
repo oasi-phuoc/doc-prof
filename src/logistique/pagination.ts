@@ -379,8 +379,8 @@ export function splitLogistiquePages(
   }
   const a5ItemLimit = budget(0) - 56
   for (const [blockIndex, block] of page.blocks.entries()) {
-    // Les deux faces gardent la même activité source, même au milieu d’une fiche mixte.
-    if (block.items[0]?.logistiqueWorkshopPage) {
+    // Chaque page illustrée reste entière et garde sa position dans une fiche mixte.
+    if (block.items[0]?.logistiqueWorkshopPage || block.items[0]?.logistiqueLesson) {
       flush()
       for (const [itemOffset, item] of block.items.entries()) {
         blocks.push({ ...block, sourceBlockIndex: blockIndex, itemOffset, columns: 1, items: [item],

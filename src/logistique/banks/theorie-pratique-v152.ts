@@ -9,7 +9,7 @@ type Layout = Extract<Block, { kind: 'list' }>['logistiqueGuide']
 
 // These short explanations complement the illustrated core of the course.
 // Keep the example and the practice question independent of the workshop answers.
-const extra: Record<string, [string, ...string[]]> = {
+export const extra: Record<string, [string, ...string[]]> = {
   '307': [
     'Contrôler sans deviner',
     'Un témoin signale un choc ou une température trop élevée. Il ne dit pas qui est responsable.',
