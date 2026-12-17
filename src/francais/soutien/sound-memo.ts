@@ -27,6 +27,7 @@ const rightHandSounds = new Set(['a', 'o', 'i', 'u', 'e', 'y', 'ou', 'oi', 'an',
 
 const notes: Readonly<Partial<Record<string, string>>> = {
   e: 'Dans cheval, e représente [ə]. Dans feu, eu représente [ø]. Dans sœur, œu représente [œ].',
+  y: 'Dans « pyramide », le y se lit [i]. Dans « crayon », il se lit [j], comme « ill » dans « fille ».',
   h: 'La lettre h reste silencieuse dans ces mots.',
   'c-k': 'Dans ces mots, c donne le son [k].',
   'c-s': 'Devant e ou i, c donne le son [s]. La cédille permet aussi de lire [s] devant o, a ou u.',

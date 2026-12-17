@@ -326,13 +326,6 @@ export function genKind(
         )
         optionsList = [...optionsList, ...extra].slice(0, need)
       }
-      // Repli si la banque audio est trop petite.
-      if (optionsList.length < need) {
-        const fallback = shuffle(rng, [...targetWords, ...otherWords(bank)]).filter(
-          (w) => !optionsList.some((p) => p.toLowerCase() === w.toLowerCase()),
-        )
-        optionsList = [...optionsList, ...fallback].slice(0, need)
-      }
       optionsList = optionsList.slice(0, need)
       const checked = optionsList.filter(w => wordHasLessonSound(w, bank))
       const audios = optionsList.map((w) => soutienAudioFor(w))
@@ -360,7 +353,7 @@ export function genKind(
       /** Grille images fluide ; positifs = son (au/eau admis pour /o/). Uniquement mots avec image fichier. */
       const cols = Math.max(3, Math.min(5, Math.round(options?.columns ?? 3) || 3))
       const need = Math.max(1, Math.min(SOUTIEN_LISTEN_MAX, n))
-      const withImg = (list: readonly string[]) => list.filter((w) => isSoutienType1Word(w))
+      const withImg = (list: readonly string[]) => list.filter((w) => isSoutienType1Word(w) && soutienAudioFor(w))
       const soundPool = lessonWordsBySound(bank)
       const posPool = withImg(soundPool)
       const negPool = withImg(otherWords(bank))

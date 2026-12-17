@@ -1,7 +1,7 @@
 /** Helpers privés pour genKind Soutien FR. */
 import { int, pick, shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PhraseToken } from '@/math/types'
-import { wordReading } from './word-reading'
+import { READING_WORDS, wordReading } from './word-reading'
 import type { SoutienVowelBank } from './banks'
 import {
   ALL_VOCAB_LABELS,
@@ -22,6 +22,17 @@ const DISTRACTORS_BY_BANK = new WeakMap<SoutienVowelBank, readonly string[]>()
 export function otherWords(bank: SoutienVowelBank): readonly string[] {
   const cached = DISTRACTORS_BY_BANK.get(bank)
   if (cached) return cached
+  // Pour Y, opposer la même lettre dans « pyramide » et « crayon ».
+  // Écarter les mots où on entend aussi /i/, par exemple « tuyau » (/ij/).
+  if (bank.id === 'y') {
+    const words = READING_WORDS.map(item => item.label).filter(word =>
+      !/[- ]/u.test(word) && !wordHasLessonSound(word, bank) &&
+      wordReading(word)?.groups.some(g => g.spelling === 'y' && g.sound === '/j/'),
+    )
+    const pool = words.filter(word => !word.endsWith('s') || !words.includes(word.slice(0, -1)))
+    DISTRACTORS_BY_BANK.set(bank, pool)
+    return pool
+  }
   const own = new Set(lessonWordsBySound(bank).map((w) => w.toLowerCase()))
   const fallback = [
     'chat',
@@ -53,7 +64,7 @@ export function otherWords(bank: SoutienVowelBank): readonly string[] {
 const VOWEL_CONTRASTS: Record<string, readonly string[]> = {
   a: ['an', 'au'],
   i: ['in', 'ain'],
-  y: ['in', 'ain'],
+  y: ['y'],
   o: ['ou', 'on'],
   u: ['ou', 'eu', 'au'],
   e: ['en', 'eau', 'ei'],
@@ -73,7 +84,7 @@ export function chooseWithContrasts(
     const match = rows.find(row => {
       if (selected.has(row) || !row.toLowerCase().includes(spelling)) return false
       const words = mode === 'phrases' ? row.match(/\p{L}+/gu) ?? [] : [row]
-      return words.some(word => wordReading(word)?.groups.some(g => g.spelling === spelling && g.sound)
+      return words.some(word => wordReading(word)?.groups.some(g => g.spelling === spelling && (spelling === 'y' ? g.sound === '/j/' : g.sound))
         && !wordHasLessonSound(word, bank))
     })
     if (match) selected.add(match)

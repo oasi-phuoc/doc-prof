@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import test from 'node:test'
 
@@ -90,8 +91,35 @@ test('Graphies, mots des mémos, blancs, écoutes et leurres des 40 leçons', ()
     for (const kind of ['ecouter', 'ecouter-image']) {
       const [item] = genKind(kind, b, 15, createRng(71), 'facile').items
       assert(item.labels.length, b.id)
+      assert(item.optionAudioSrcs.every(Boolean), b.id)
       assert.deepEqual(item.labels, item.options.filter(word => wordHasLessonSound(word, b)), b.id)
     }
+  }
+})
+
+test('Chaque entrée du répertoire illustré retrouve ses sons, son image et ses leçons', () => {
+  const { soutienImageFor } = get('soutien/images')
+  const csv = readFileSync(root + '/docs/phonetique/mots-illustrables.csv', 'utf8')
+  const expected = new Map()
+  const images = new Set()
+  for (const row of csv.trim().split(/\r?\n/u).slice(1)) {
+    const [letter, sounds, word, count, parts, phones] = row.split(';')
+    const bank = banks.find(b => b.letterUpper === letter && (b.id === 'h' || sounds.includes(b.sound)))
+    assert(bank, row)
+    const reading = wordReading(word)
+    assert.equal(reading.parts.length, Number(count), word)
+    assert.equal(reading.parts.join(' · '), parts, word)
+    assert.deepEqual(reading.item.phonemes, phones.split(/\s+/u), word)
+    if (!expected.has(word)) expected.set(word, new Set())
+    expected.get(word).add(bank.id)
+    const image = soutienImageFor(word)
+    assert(image?.endsWith('/' + word + '.webp'), word)
+    images.add(image)
+  }
+  assert.equal(images.size, expected.size)
+  const pools = banks.map(bank => [bank.id, new Set(type1WordPool(bank))])
+  for (const [word, lessons] of expected) {
+    assert.deepEqual(new Set(pools.filter(([, pool]) => pool.has(word)).map(([id]) => id)), lessons, word)
   }
 })
 
@@ -101,17 +129,19 @@ test('Les mots illustrés d’Alphabétisation privilégient deux syllabes, puis
       const entries = generateAlphaLetterKind('mots', bank, 9, createRng(seed), 'facile').items[0].vocabEntries
       assert.equal(new Set(entries.map(e => e.imageSrc)).size, entries.length, bank.id)
       const lengths = entries.map(e => syllabifyFr(e.label).length)
-      assert(lengths.every(n => n === 2 || n === 3), bank.id)
-      if (bank.id !== 'x-gz') {
-        assert.equal(entries.length, 9, bank.id)
+      assert.equal(entries.length, 9, bank.id)
+      if (bank.id === 'x-gz') {
+        assert(lengths.every(n => n >= 2 && n <= 4))
+      } else {
+        assert(lengths.every(n => n === 2 || n === 3), bank.id)
         assert(lengths.filter(n => n === 2).length >= 5, bank.id)
-      } else assert(entries.length >= 4)
+      }
     }
   }
 })
 
 test('Les leurres de voyelles proposent des graphies complexes sans le son cible ailleurs dans le mot', () => {
-  const contrasts = { a: ['an', 'au'], i: ['in', 'ain'], y: ['in', 'ain'], o: ['ou', 'on'],
+  const contrasts = { a: ['an', 'au'], i: ['in', 'ain'], y: ['y'], o: ['ou', 'on'],
     u: ['ou', 'eu', 'au'], e: ['en', 'eau', 'ei'] }
   for (const [id, spellings] of Object.entries(contrasts)) {
     const bank = soutienBankById(id)
@@ -131,6 +161,31 @@ test('Les leurres de voyelles proposent des graphies complexes sans le son cible
   for (const [id, word] of [['i', 'piscine'], ['i', 'infirmier'], ['o', 'cochon'], ['a', 'maman']]) {
     assert(wordHasLessonSound(word, soutienBankById(id)), word)
     assert(!otherWords(soutienBankById(id)).includes(word), word)
+  }
+})
+
+test('Y oppose la voyelle de pyramide au son ill de crayon dans les deux domaines', () => {
+  const y = soutienBankById('y')
+  assert(lessonWordsBySound(y).includes('pyramide'))
+  assert(!lessonWordsBySound(y).includes('tuyau'))
+  for (const word of ['crayon', 'noyau', 'voyage']) assert(otherWords(y).includes(word), word)
+  for (const word of otherWords(y)) {
+    assert(wordReading(word).groups.some(g => g.spelling === 'y' && g.sound === '/j/'), word)
+    assert(!wordHasLessonSound(word, y), word)
+  }
+  for (const generate of [generateAlphaLetterKind, genKind]) {
+    for (const kind of ['ecouter', 'ecouter-image']) {
+      for (const seed of [1, 29, 43, 103]) {
+        const [item] = generate(kind, y, 9, createRng(seed), 'facile').items
+        assert.equal(item.options.length, 9)
+        assert.equal(item.labels.length, 5)
+        assert(item.optionAudioSrcs.every(Boolean))
+        for (const word of item.options) {
+          const sound = item.labels.includes(word) ? '/i/' : '/j/'
+          assert(wordReading(word).groups.some(g => g.spelling === 'y' && g.sound === sound), word)
+        }
+      }
+    }
   }
 })
 

@@ -70,6 +70,7 @@ export function groupMatches(group: ReadingGroup, graphemes: readonly string[], 
   const { spelling, sound: heard } = group
   if (spelling === 'h' && !heard) return graphemes.includes('h')
   if (!heard || (sound && !acceptedSounds(sound).includes(heard))) return false
+  if (spelling === 'y' && sound === '/i/' && heard !== '/i/') return false
   if (graphemes.includes('ill') && spelling === 'll') return heard === '/j/'
   if (graphemes.includes('oi') && spelling === 'oî') return true
   if (graphemes.includes('g') && (spelling === 'gu' || spelling === 'ge')) return true
