@@ -29,6 +29,31 @@ export const MATH_GLOSSARY_TOPICS = {
     ["valeur-position", "Valeur de position", "Valeur que prend un chiffre selon sa place. Dans 352, le 5 vaut 50.", "Dans 352, le 5 est celui des dizaines."],
     ...countingGlossary.map(([id, term, definition, description]): IllustratedGlossaryEntry => [id, term, definition, description, `compter/${id}`]),
     ...enumerationGlossary.map(([id, term, definition, description]): IllustratedGlossaryEntry => [id, term, definition, description, `denombrement/${id}`]),
+    ["pair", "Nombre pair", "Nombre entier qui se partage en deux groupes égaux sans reste.", "Huit pommes forment quatre paires."],
+    ["impair", "Nombre impair", "Nombre entier qui laisse une unité seule quand on fait des paires.", "Neuf pommes forment quatre paires. Il reste une pomme."],
+    ["millier", "Millier", "Groupe de 1 000 unités. Il contient 10 centaines.", "Dans 3 245, le 3 vaut 3 000."],
+  ],
+  'suites-nombres': [
+    ['suite', 'Suite de nombres', 'Nombres présentés dans un ordre précis. Une règle permet de continuer la suite.', 'On avance de deux en deux.'],
+    ['terme', 'Terme', 'Un nombre de la suite. Dans 3, 6, 9, le deuxième terme est 6.', 'Le deuxième nombre est mis en évidence.'],
+    ['rang', 'Rang', 'Place du nombre dans la suite. Si on commence au rang 1, le troisième nombre est au rang 3.', 'Au rang 3, on trouve 15.'],
+    ['pas', 'Pas', 'Dans une suite à pas constant, nombre ajouté ou retiré à chaque étape.', 'On ajoute 4 pour passer de 7 à 11, puis de 11 à 15.'],
+    ['terme-manquant', 'Terme manquant', 'Nombre à retrouver en suivant la règle de la suite.', 'La suite avance de trois en trois. Il manque le 9.'],
+  ],
+  'nombres-croises': [
+    ['indice', 'Indice', 'Information qui aide à trouver le nombre à écrire.', 'Le double de six est douze.'],
+    ['case', 'Case à remplir', 'Petite partie de la grille où vous écrivez un seul chiffre.', 'Un seul chiffre occupe la case repérée.'],
+    ['separation', 'Case grise', 'Case qui sépare deux nombres. Elle reste vide.', 'Une case grise sépare 12 et 34.'],
+    ['horizontal', 'Horizontal', 'Dans la grille, le nombre se lit de gauche à droite.', 'Le nombre 123 se lit de gauche à droite.'],
+    ['vertical', 'Vertical', 'Dans la grille, le nombre se lit de haut en bas.', 'Le nombre 425 se lit de haut en bas.'],
+    ['croisement', 'Croisement', 'Case où deux nombres se rencontrent. Le chiffre doit convenir aux deux nombres.', '123 et 425 ont le chiffre 2 en commun au croisement.'],
+  ],
+  'priorites-operatoires': [
+    ['priorite', 'Priorité', 'Règle qui indique quel calcul faire en premier.', 'La multiplication se fait avant l’addition.'],
+    ['parentheses', 'Parenthèses', 'Calculez d’abord ce qui se trouve entre les parenthèses.', 'On calcule 2 + 3 avant de multiplier par 4.'],
+    ['puissance', 'Puissance', 'Après les parenthèses, calculez les puissances avant les multiplications.', 'Le carré de 3 vaut 9.'],
+    ['meme-priorite', 'Même priorité', 'Les multiplications et les divisions se font de gauche à droite. La même règle vaut pour les additions et les soustractions.', 'On divise 12 par 3 avant de multiplier par 2.'],
+    ['etape', 'Étape de calcul', 'Effectuez un calcul et recopiez le reste sans changer les signes.', 'On remplace 8 divisé par 4 par son résultat.'],
   ],
   addition: [
     ["addition", "Addition", "Calcul qui réunit plusieurs quantités.", "Trois pommes rouges et deux vertes donnent cinq pommes."],
@@ -36,6 +61,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["termes", "Termes", "Nombres que l’on additionne. Dans 3 + 2, les termes sont 3 et 2.", "Les nombres 3 et 2 sont mis en couleur."],
     ["somme", "Somme", "Résultat d’une addition. On peut aussi appeler 3 + 2 la somme de 3 et de 2.", "La somme de 3 et 2 est 5."],
     ["retenue", "Retenue", "Dizaine reportée à la colonne de gauche quand dix unités sont regroupées dans une addition posée.", "Dans 28 + 5, la retenue de 1 est placée au-dessus des dizaines."],
+    ["addition-posee", "Addition posée", "Addition écrite en colonnes. Les unités se placent sous les unités, les dizaines sous les dizaines.", "Les chiffres de 24 et de 13 sont alignés par rang."],
   ],
   soustraction: [
     ["soustraction", "Soustraction", "Calcul qui permet de retirer une quantité ou de comparer deux quantités.", "Sur cinq pommes, deux sont barrées."],
@@ -43,6 +69,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["difference", "Différence", "Résultat d’une soustraction. C’est aussi l’écart entre les deux nombres comparés.", "Sept et quatre sont distants de trois graduations."],
     ["quantite-depart", "Quantité de départ", "Quantité que l’on a avant d’en retirer une partie.", "Sept pommes sont présentes avant d’en retirer."],
     ["echange", "Échange", "Pour soustraire en colonnes, on peut remplacer une dizaine par dix unités.", "Une barre de dix est échangée contre dix cubes séparés."],
+    ["verification", "Vérification", "Pour vérifier une soustraction, ajoutez le nombre retiré à la différence. Vous devez retrouver le nombre de départ.", "La somme permet de contrôler la soustraction."],
   ],
   comparaison: [
     ["egal", "Égal à (=)", "Les deux nombres ou groupes comparés ont la même valeur.", "Deux groupes de deux pommes de couleurs différentes."],
@@ -50,6 +77,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["inferieur", "Plus petit que (<)", "Ce signe indique que la quantité à gauche est plus petite que celle de droite.", "Deux pommes à gauche, quatre à droite."],
     ["autant", "Autant de", "Il y a le même nombre d’éléments dans chaque groupe.", "Trois pommes rouges sont mises en correspondance avec trois vertes."],
     ["ranger", "Ranger", "Mettre des nombres dans un ordre, par exemple du plus petit au plus grand.", "Les nombres 2, 5 et 8 sont placés de gauche à droite dans l’ordre croissant."],
+    ["croissant", "Ordre croissant", "Du plus petit au plus grand.", "Les nombres augmentent de gauche à droite."],
+    ["decroissant", "Ordre décroissant", "Du plus grand au plus petit.", "Les nombres diminuent de gauche à droite."],
   ],
   compter: countingGlossary,
   denombrement: enumerationGlossary,
@@ -66,6 +95,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["produit", "Produit", "Résultat d’une multiplication.", "Douze cases forment trois rangées de quatre."],
     ["fois", "Signe fois (×)", "Signe placé entre les deux nombres d’une multiplication.", "Le signe fois est mis en couleur dans 4 × 3."],
     ["commutativite", "Commutativité", "On peut échanger les deux facteurs. Le produit garde la même valeur.", "Deux rangées de cinq donnent autant que cinq rangées de deux."],
+    ["double", "Double", "Pour obtenir le double d’un nombre, multipliez-le par 2.", "Le double de 6 est 12."],
   ],
   division: [
     ["division", "Division", "Calcul qui permet de faire des parts égales ou de trouver combien de groupes complets on peut former.", "Huit pommes partagées en quatre groupes de deux."],
@@ -73,6 +103,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["diviseur", "Diviseur", "Nombre par lequel on divise. Dans 12 ÷ 3, le diviseur est 3.", "Le 3 est mis en couleur dans 12 ÷ 3."],
     ["quotient", "Quotient", "Résultat d’une division. Dans la division entière, c’est le nombre de groupes complets.", "Le quotient de 12 par 3 est 4."],
     ["reste", "Reste", "Quantité qui reste à partager après avoir fait tous les groupes complets. Elle est plus petite que le diviseur.", "Dix pommes donnent trois groupes de trois et une pomme restante."],
+    ["moitie", "Moitié", "Une des deux parts égales. La moitié de 12 est 6.", "La quantité est partagée en deux."],
+    ["division-exacte", "Division exacte", "Division de nombres entiers dont le reste est zéro.", "Le partage de douze en quatre ne laisse rien."],
   ],
   problemes: [
     ["enonce", "Énoncé", "Texte qui présente la situation et ce qu’il faut chercher.", "Exemple de départ : Lina possède 5 pommes et en reçoit 2."],
@@ -87,6 +119,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["premier", "Nombre premier", "Entier supérieur à 1 qui a exactement deux diviseurs positifs : 1 et lui-même.", "Les seuls diviseurs positifs de 7 sont 1 et 7."],
     ["pgcd", "PGDC", "Plus grand nombre qui divise exactement les deux nombres. Le PGDC de 12 et 18 est 6.", "Six est le plus grand diviseur présent dans les deux listes."],
     ["ppcm", "PPMC", "Plus petit multiple commun strictement positif. Le PPMC de 4 et 6 est 12.", "Douze est le premier nombre positif commun aux deux listes."],
+    ["commun", "Commun", "Présent dans les deux listes. Par exemple, 2 divise à la fois 4 et 6.", "Les diviseurs communs à 4 et 6 sont 1 et 2."],
   ],
   fractions: [
     ["fraction", "Fraction", "Écriture qui exprime un partage en parts égales ou un quotient.", "Deux cases sur trois sont colorées : deux tiers."],
@@ -104,6 +137,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ['axe-horizontal', 'Axe horizontal', 'Ligne qui se lit de gauche à droite. Elle indique ici les jours.', 'L’axe du bas est mis en évidence sous lundi, mardi et mercredi.'],
     ['axe-vertical', 'Axe vertical', 'Ligne qui se lit de bas en haut. Elle indique ici la hauteur de pluie en millimètres.', 'L’axe de gauche est mis en évidence de 0 à 6 millimètres.'],
     ['graduation', 'Graduation', 'Petit trait sur un axe qui aide à repérer une valeur.', 'Un cercle entoure le trait qui correspond à 4 millimètres.'],
+    ["legende", "Légende", "Elle explique ce que chaque couleur ou symbole représente.", "Les couleurs permettent de retrouver le mois."],
   ],
   decimaux: [
     ["decimal", "Nombre décimal", "Nombre qui peut s’écrire avec un nombre fini de chiffres après la virgule.", "Un nombre est composé de 3 unités et 25 centièmes."],
@@ -111,6 +145,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["partie-entiere", "Partie entière", "Dans l’écriture d’un décimal positif, nombre formé par les chiffres à gauche de la virgule.", "Le 12 de 12,5 est mis en couleur."],
     ["dixieme", "Dixième", "Une part sur dix parts égales. Un dixième s’écrit 0,1.", "Une des dix cases de la bande est colorée."],
     ["centieme", "Centième", "Une part sur cent parts égales. Un centième s’écrit 0,01.", "Une seule des cent cases de la plaque est colorée."],
+    ["partie-decimale", "Partie décimale", "Ce qui reste quand on retire la partie entière d’un nombre positif. Pour 12,35, il reste 0,35.", "On sépare 12 et 0,35."],
+    ["millieme", "Millième", "Une des 1 000 parts égales de l’unité. Le troisième chiffre après la virgule indique les millièmes.", "Un millième vaut 0,001."],
   ],
   proportionnalite: [
     ["proportionnalite", "Proportionnalité", "Deux grandeurs sont proportionnelles quand on passe toujours de l’une à l’autre en multipliant par le même nombre.", "Deux pommes coûtent 4 francs et trois coûtent 6 francs au même prix unitaire."],
@@ -125,12 +161,14 @@ export const MATH_GLOSSARY_TOPICS = {
     ["oppose", "Nombres opposés", "Nombres à la même distance de zéro, de part et d’autre de celui-ci. L’opposé de zéro est zéro.", "(−2) et (+2) sont à deux unités de 0."],
     ["distance-zero", "Distance à zéro", "Nombre d’unités qui séparent un nombre de zéro, de chaque côté de la droite.", "Quatre unités séparent (−4) et 0."],
     ["signe", "Signe du nombre", "Le signe + indique un nombre positif, le signe − un nombre négatif. Zéro n’est ni strictement positif ni strictement négatif.", "Dans (−2) et (+2), les signes sont écrits à l’intérieur des parenthèses."],
+    ["zero", "Zéro", "Sur la droite graduée, zéro sépare les nombres strictement négatifs des nombres strictement positifs.", "Zéro est entre −1 et +1."],
   ],
   puissances: [
     ["puissance", "Puissance", "Écriture courte d’un produit de facteurs identiques. Par exemple 2³ vaut 2 × 2 × 2.", "Deux à la puissance trois donne huit."],
     ["base", "Base", "Nombre que l’on multiplie par lui-même dans une puissance.", "La base de 3² est 3."],
     ["exposant", "Exposant", "Petit nombre qui indique combien de fois la base figure comme facteur quand l’exposant est entier et positif.", "Le 3 de 2³ annonce trois facteurs 2."],
     ["carre", "Carré d’un nombre", "Ce nombre multiplié par lui-même. On écrit par exemple 4².", "Un carré de quatre cases de côté contient seize cases."],
+    ["cube", "Cube d’un nombre", "Résultat du produit de trois facteurs égaux à ce nombre.", "Deux au cube donne huit."],
   ],
   racines: [
     ["racine", "Racine carrée", "Nombre positif ou nul dont le carré donne la valeur demandée. Par exemple √16 = 4.", "Le côté du carré de seize cases mesure quatre unités."],
@@ -179,6 +217,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["solution", "Solution", "Valeur qui rend l’égalité vraie quand elle remplace l’inconnue.", "Trois est une solution de x + 2 = 5."],
     ["isoler", "Isoler l’inconnue", "Transformer l’égalité pour avoir l’inconnue seule d’un côté, en gardant les mêmes solutions.", "On retire 2 aux deux membres pour trouver x."],
     ["systeme", "Système d’équations", "Plusieurs équations à vérifier en même temps. Une solution doit fonctionner dans chacune.", "Les valeurs x = 2 et y = 1 vérifient les deux égalités."],
+    ["verification", "Vérifier une solution", "Remplacez l’inconnue par le nombre proposé. Les deux côtés doivent avoir la même valeur.", "Le nombre 4 vérifie deux fois x égal à huit."],
   ],
   pythagore: [
     ['triangle-rectangle', 'Triangle rectangle', 'Triangle qui a un angle de 90°.', 'Un petit carré signale l’angle droit du triangle.', 'proprietes-formes/triangle-rectangle'],
@@ -210,6 +249,9 @@ export const MATH_GLOSSARY_TOPICS = {
     ["noeud", "Nœud du quadrillage", "Point où deux lignes d’un quadrillage se croisent.", "Une figure dont les sommets sont placés aux croisements.", "theory/figures-copier-theorie"],
     ["patron", "Patron du cube", "Assemblage de six carrés qui permet de plier un cube sans superposer deux faces.", "Six carrés reliés, prêts à être pliés.", "theory/figures-patron-theorie"],
     ["point-de-vue", "Point de vue", "Endroit depuis lequel on regarde une scène ou un objet.", "Le même lieu vu depuis plusieurs directions.", "theory/figures-points-vue-theorie"],
+    ["milieu", "Milieu d’un segment", "Point du segment situé à la même distance des deux extrémités.", "Deux marques identiques signalent les deux moitiés."],
+    ["angle-plat", "Angle plat", "Angle de 180°. Ses deux côtés forment une ligne droite.", "Un demi-tour de 180°."],
+    ["angle-rentrant", "Angle rentrant", "Angle de plus de 180° et de moins de 360°. Il dépasse le demi-tour.", "Un angle de 250°."],
   ],
   "grandeurs-mesures": [
     ["grandeur", "Grandeur", "Caractéristique que l’on peut mesurer, comme une longueur, une masse, une durée ou une contenance.", "La graduation du verre doseur permet de mesurer la contenance."],
@@ -219,6 +261,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["graduation", "Graduation", "Trait d’un instrument qui repère une valeur. Deux traits voisins sont espacés d’un même intervalle sur une échelle régulière.", "La graduation 3 est mise en évidence sur la règle."],
     ["duree", "Durée", "Temps qui s’écoule entre un début et une fin.", "De 8 h 15 à 8 h 45, trente minutes passent."],
     ...geometryGlossaryAdditions['grandeurs-mesures'],
+    ["tare", "Tare", "Masse du récipient vide. On la retire de la masse totale pour connaître la masse du contenu.", "On retire les 2 kg de la caisse vide."],
+    ["intervalle", "Intervalle", "Espace entre deux graduations voisines.", "Deux flèches montrent l’espace entre deux traits."],
   ],
   "proprietes-formes": [
     ["carre", "Carré", "Quadrilatère qui a quatre côtés de même longueur et quatre angles droits.", "Un carré, avec des côtés égaux."],
@@ -241,6 +285,9 @@ export const MATH_GLOSSARY_TOPICS = {
     ["cone", "Cône", "Solide à base ronde dont la surface se resserre jusqu’à une pointe.", "Un cornet de glace dont la pointe est en bas."],
     ["sphere", "Sphère", "Surface dont tous les points sont à la même distance du centre. La boule comprend aussi l’intérieur.", "La surface sphérique d’un ballon violet."],
     ...geometryGlossaryAdditions['proprietes-formes'],
+    ["angle-rentrant", "Angle rentrant", "Angle plus grand qu’un demi-tour et plus petit qu’un tour complet. Sa mesure est entre 180° et 360°, sans les limites.", "L’arc indique l’ouverture de 250°."],
+    ["milieu", "Milieu d’un segment", "Point qui partage un segment en deux segments de même longueur.", "Les deux longueurs égales portent la même marque."],
+    ["corde", "Corde", "Segment qui joint deux points d’un cercle. Une corde qui passe par le centre est un diamètre.", "Un segment joint deux points du cercle."],
   ],
   "vues-solides": [
     ["solide", "Solide", "Objet en trois dimensions. Il a une longueur, une largeur et une hauteur.", "Un empilement de cubes en perspective."],
@@ -275,6 +322,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["diametre", "Diamètre", "Segment qui relie deux points du cercle en passant par le centre. Sa longueur vaut deux rayons.", "Un diamètre traverse le cercle en passant par son centre."],
     ["rayon", "Rayon", "Segment qui va du centre jusqu’au cercle. Il mesure la moitié d’un diamètre.", "Un rayon relie le centre au cercle."],
     ...geometryGlossaryAdditions['perimetres'],
+    ["arc", "Arc de cercle", "Partie du cercle comprise entre deux points. On mesure sa longueur en suivant la courbe.", "Un quart du cercle est mis en évidence."],
+    ["aire", "Aire", "Mesure de la surface à l’intérieur du contour. On peut compter les carreaux qu’elle recouvre.", "Le rectangle contient 15 carreaux."],
   ],
   aires: [
     ["aire", "Aire", "Mesure de la surface couverte par une figure. On l’exprime en unités carrées.", "Douze petits carrés recouvrent toute la surface du rectangle."],
@@ -283,6 +332,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["hauteur", "Hauteur", "Distance mesurée perpendiculairement à la base jusqu’au sommet opposé ou à la droite opposée.", "Un segment en pointillé part du sommet et forme un angle droit avec la base."],
     ["disque", "Disque", "Partie du plan comprise à l’intérieur du cercle et sur son bord.", "Tout l’intérieur du cercle est coloré."],
     ...geometryGlossaryAdditions['aires'],
+    ["perimetre", "Périmètre", "Longueur du tour d’une figure. On mesure le bord même si la surface est coloriée.", "Les flèches suivent le bord."],
   ],
   volumes: [
     ["volume", "Volume", "Mesure de l’espace occupé par un solide. On l’exprime en unités cubiques.", "Des petits cubes remplissent un pavé droit."],
@@ -291,6 +341,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["hauteur", "Hauteur d’un solide", "Distance mesurée perpendiculairement à la base. Elle n’est pas toujours une arête du solide.", "La distance verticale entre les deux bases d’un pavé est repérée."],
     ["face", "Face", "Surface plane délimitée par des arêtes sur un polyèdre.", "Une face du pavé est mise en évidence."],
     ...geometryGlossaryAdditions['volumes'],
+    ["deploiement", "Patron du cube", "Six carrés reliés que l’on peut plier pour former un cube.", "Quatre carrés en ligne et deux carrés sur les côtés."],
   ],
   reperage: [
     ["plan", "Plan", "Dessin qui représente un lieu vu d’en haut et aide à se repérer.", "Un trajet relie deux points sur un quadrillage."],
@@ -300,6 +351,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["ordonnee", "Ordonnée", "Deuxième coordonnée d’un point. Elle se lit sur l’axe vertical.", "Le point P a une ordonnée de 2."],
     ["coordonnees", "Coordonnées", "Deux nombres qui indiquent l’emplacement d’un point. On écrit l’abscisse avant l’ordonnée.", "Le point P (3 ; 2) est trois cases à droite et deux vers le haut."],
     ...geometryGlossaryAdditions['reperage'],
+    ["milieu", "Milieu", "Point situé sur le segment, à égale distance des deux extrémités.", "Les deux marques indiquent des distances égales."],
   ],
   transformations: [
     ["translation", "Translation", "Déplacement d’une figure dans la même direction et de la même longueur pour tous ses points.", "Le triangle se déplace vers la droite et vers le haut, sans tourner."],

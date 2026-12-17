@@ -67,7 +67,7 @@ export function MathGlossaryTable({ block, caption }: { block: WorksheetBlock; c
     key: libreId ?? index,
     term: entry.term,
     definition: <>{entry.definition}{entry.example && <p className="glossary-example">{entry.example}</p>}</>,
-    image: entry.figure && <GlossaryFigure id={entry.figure} />,
+    image: entry.figure && <GlossaryFigure id={entry.figure} legacyId={entry.sourceId} />,
   }] : [])} />
 }
 
