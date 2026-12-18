@@ -52,11 +52,19 @@ Les 18 leçons suivent le même ordre que les deux leçons de référence. Chaqu
 | Parler et écrire | 50 ou 51 situations par compétence | Rôles, consigne et exemples de réponses possibles |
 | Parcours | 20 ou 21 situations illustrées sur 4 pages | Même situation pour écouter, lire, parler et écrire |
 
-Les 23 notions des 18 leçons totalisent 1 150 phrases à compléter. Les activités à choix et les activités écrites utilisent les mêmes phrases. La sélection de la notion détermine la banque. Par exemple, dans la leçon 5, les verbes venir, pouvoir et prendre ont chacun 50 phrases.
+Les 23 notions des 18 leçons totalisent 1 150 phrases à compléter. Pour un même tirage, le QCM et l’atelier écrit utilisent des phrases différentes. L’atelier demande de transformer un exemple puis de produire une phrase. La sélection de la notion détermine la banque. Par exemple, dans la leçon 5, les verbes venir, pouvoir et prendre ont chacun 50 phrases.
 
-Les fichiers de travail se trouvent dans `src/fle/parcours`. Le fichier `situations.json` relie chaque nouvelle scène à ses quatre activités. Les 35 illustrations de cette série sont dans `public/lib/images/fle/parcours`. La leçon 11 utilise aussi 50 échanges de restaurant rédigés avec deux réponses incorrectes adaptées à chaque question. Les autres parcours reprennent des images de la médiathèque, dont des images de vocabulaire. Les situations combinent des modèles de messages, des sujets et des détails variables. Le nombre de variantes ne correspond donc pas à un nombre de scénarios entièrement indépendants.
+Les fichiers de travail se trouvent dans `src/fle/parcours`. Le fichier `situations.json` relie chaque nouvelle scène à ses quatre activités. Les 35 scènes et les 11 illustrations de vocabulaire corrigées sont dans `public/lib/images/fle/parcours`. La leçon 11 utilise aussi 50 échanges de restaurant rédigés avec deux réponses incorrectes adaptées à chaque question. Les autres parcours reprennent des images de la médiathèque, dont des images de vocabulaire. Les situations combinent des modèles de messages, des sujets et des détails variables. Le nombre de variantes ne correspond donc pas à un nombre de scénarios entièrement indépendants.
 
-Le contrôle automatisé vérifie les ressources, les tirages, la distinction des questions, les quatre pages et la séparation des corrigés. La validation du sens de chaque image et un essai de compréhension avec les élèves restent à faire.
+### Contrôle des illustrations et des fiches A1
+
+La revue des vignettes a permis de corriger les mots ambigus. La cuisinière est un appareil dans la leçon sur les pannes. L’éclair représente la météo. Le casque est un casque de vélo. Le sirop de la pharmacie est un médicament. Les billets et les cartes ont des repères différents. Les substitutions sont locales au FLE A1.
+
+Le test `node scripts/test-grammar-fle.cjs` contrôle les ressources, les tirages, les questions et la séparation des corrigés. Il vérifie aussi la présence des 46 visuels de cette série dans la galerie, leur transparence et l’absence de fichiers identiques.
+
+Le test `tests/grammar/fle-a1-print.mjs` ouvre le générateur dans Chromium et contrôle les dossiers élèves au moment de l’impression. Définir `GRAMMAR_TEST_URL` avec l’adresse du serveur de développement pour le lancer. Le tirage contrôlé comprend 286 pages pour les 20 leçons. Chaque dossier présente les quatre compétences et deux faces de théorie par notion. Aucune image manquante, réponse réservée au corrigé ou page débordante n’a été détectée sur ce tirage.
+
+Le parcours de 75 minutes et les six inscriptions appartiennent à la leçon 1. Les autres leçons suivent la progression commune. Une validation avec les élèves reste à faire.
 
 ## Leçon 10 · Ça me plaît !
 
