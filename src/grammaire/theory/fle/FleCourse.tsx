@@ -73,6 +73,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const previous = position?.lessonId === lesson.id && position.b1 === b1 && position.index === index ? position : undefined
   const topic = 'fle-' + lesson.id
   const enriched = lessonBank(topic)
+  const other = !['fle-a1-l01','fle-a1-l10'].includes(topic)
   const shopping = topic === 'fle-a1-l10'
   function lessonDraw(view: Page, notion: Sheet, practice?: Accord): Draw | undefined {
     const source = lessonBank(topic, practice)
@@ -87,11 +88,11 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const task = lessonDraw('task', lesson.sheets[0]!)
   const scene = task && enriched?.situation(task.selection.id)
   const guide = scene && enriched ? {
-    ...lesson, situation: scene.intro, goal: shopping ? 'Je demande un article ou un service avec politesse.' : 'Je me présente et je fais connaissance.',
+    ...lesson, situation: scene.intro, goal: other ? lesson.goal : shopping ? 'Je demande un article ou un service avec politesse.' : 'Je me présente et je fais connaissance.',
     material: 'Les quatre pages du parcours et le message à lire deux fois.',
     audio: enriched.message(scene.id).text,
     help: 'Montrez la scène. Faites repérer les personnes et le lieu avant la première écoute.',
-    criteria: shopping ? 'L’élève précise sa demande, utilise une formule polie et vérifie la réponse.' : 'L’élève se présente, donne des informations exactes et utilise être et avoir.',
+    criteria: other ? 'L’élève répond aux demandes des deux rôles et reprend les mots de la leçon.' : shopping ? 'L’élève précise sa demande, utilise une formule polie et vérifie la réponse.' : 'L’élève se présente, donne des informations exactes et utilise être et avoir.',
     transfer: scene.writing,
   } : lesson
   const levels = courses.filter(l => l.level === lesson.level)

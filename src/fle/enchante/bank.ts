@@ -1,3 +1,4 @@
+import { parcours } from '../parcours'
 import { accordEntries, accordTitles, type Accord } from './accords'
 import { createRng, shuffle } from '@/math/rng'
 import type { FleActivity } from '../catalog'
@@ -166,9 +167,12 @@ function agreementBank(accord: Accord) {
 
 const agreements = { nationalites: agreementBank('nationalites'), metiers: agreementBank('metiers') }
 
+const otherBanks = Object.fromEntries(Object.entries(parcours).map(([topic, data]) => [topic, createBank(data)]))
+
 export function lessonBank(topic: string, accord?: Accord) {
   if (topic === 'fle-a1-l01') return accord ? agreements[accord] : introductions
   if (topic === 'fle-a1-l10') return shopping
+  return otherBanks[topic]
 }
 
 // Les fiches enregistrées avant le deuxième thème ne contenaient pas de clé de leçon.

@@ -15,6 +15,7 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
 
 function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
   const { images, pairs, practiceRows, pictureOptions, questionRow } = bankOf(draw)
+  const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const shopping = draw.topic === 'fle-a1-l10'
   const { selection, exercise, avoir, seed } = draw
   const rows = selection.rows!
@@ -60,7 +61,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     <Part title="Cache les mots. Écris le mot de chaque image.">
       {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? images[i]!.word : <span />}</p>)}
     </Part>
-    <Part title="À deux"><p>Choisis une image. {shopping ? 'Fais une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Fais une phrase avec « être » ou « avoir ».'} Ton partenaire montre l’image.</p></Part>
+    <Part title="À deux"><p>Choisis une image. {other ? 'Décris ce que tu vois.' : shopping ? 'Fais une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Fais une phrase avec « être » ou « avoir ».'} Ton partenaire montre l’image.</p></Part>
   </>
   if (exercise === 'scenes' || exercise === 'images') return <>
     <p><b>Coche</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
@@ -79,7 +80,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       <p><b>Exemple</b> · {countries ? 'Il est australien. Elle est australienne.' : 'Elle est musicienne. Il est musicien.'}</p>
     </div>}
     <p>{write ? <><b>Complète</b> puis <b>écris</b> chaque phrase en entier.</>
-      : <><b>Coche</b> {dialogue ? 'la réponse adaptée.' : pairs ? 'le mot qui convient.' : shopping ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
+      : <><b>Coche</b> {dialogue ? 'la réponse adaptée.' : pairs ? 'le mot qui convient.' : shopping || other ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
     {rows.map((i, n) => {
       const { prompt, options, answer } = choices(questionRow(draw, i), Math.abs(seed) + n)
       return <Part key={i} title={`${n + 1}. ${prompt}`}>
@@ -89,7 +90,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
           </p>)}</div>}
       </Part>
     })}
-    {dialogue && <Part title="À deux"><p>Choisis un échange. Joue les deux rôles avec ton partenaire. {shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}
+    {dialogue && <Part title="À deux"><p>Choisis un échange. Joue les deux rôles avec ton partenaire. {other ? 'Change un détail et recommence.' : shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}
   </>
 }
 
@@ -97,6 +98,7 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
   const { skill, selection } = draw
   const { id } = selection
   const { situation, message, reading } = bankOf(draw)
+  const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const shopping = draw.topic === 'fle-a1-l10'
   const scene = situation(id)
   const multi = draw.exercise === 'task'
@@ -139,14 +141,14 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
       <Part title="2. Jouez la scène"><p>Saluez votre partenaire. Écoutez sa réponse et posez une question. Puis échangez les rôles.</p></Part>
       {correction ? <Part title="Exemple de dialogue"><p className="fle-solution">{scene.oralModel}</p></Part>
         : <Part title="Notes pour parler"><Lines count={multi ? 3 : 1}/></Part>}
-      {shopping ? <Part title="3. Confirmez votre choix"><p>Répétez la demande avec « Je voudrais » ou « Pourriez-vous ». Précisez un détail et remerciez votre partenaire.</p></Part>
+      {other ? <Part title="3. Vérifiez"><p>Répétez les informations de votre partenaire. Demandez si vous avez bien compris.</p></Part> : shopping ? <Part title="3. Confirmez votre choix"><p>Répétez la demande avec « Je voudrais » ou « Pourriez-vous ». Précisez un détail et remerciez votre partenaire.</p></Part>
         : <Part title="3. Présentez votre partenaire"><p>Donnez son prénom, sa nationalité et son métier. Ajoutez un détail avec « il a » ou « elle a ».</p></Part>}
     </> : <>
       <Part title="1. Préparez votre réponse"><p>{scene.writing}</p></Part>
-      <Part title="2. Écrivez"><p>{shopping ? <>Faites une demande polie avec <b>je voudrais</b> ou <b>pourriez-vous</b>.</> : <>Utilisez une forme d’<b>être</b> et une forme d’<b>avoir</b>.</>} Vous pouvez inventer les informations qui manquent.</p>
+      <Part title="2. Écrivez"><p>{other ? "Écrivez des phrases courtes." : shopping ? <>Faites une demande polie avec <b>je voudrais</b> ou <b>pourriez-vous</b>.</> : <>Utilisez une forme d’<b>être</b> et une forme d’<b>avoir</b>.</>} Vous pouvez inventer les informations qui manquent.</p>
         {correction ? <p className="fle-solution"><b>Exemple possible</b> · {scene.writtenModel}</p> : <Lines count={multi ? 9 : 5}/>}
       </Part>
-      <Part title="3. Relisez"><p>□ J’ai donné les informations demandées.</p><p>□ {shopping ? 'Ma demande est polie et précise.' : 'J’ai vérifié les noms et les deux verbes.'}</p></Part>
+      <Part title="3. Relisez"><p>□ J’ai donné les informations demandées.</p><p>□ {other ? 'J’ai vérifié les mots de la leçon.' : shopping ? 'Ma demande est polie et précise.' : 'J’ai vérifié les noms et les deux verbes.'}</p></Part>
     </>}
   </>
 }
@@ -155,7 +157,7 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
   const { skill, exercise, selection, avoir } = draw
   const { title, message, reading } = bankOf(draw)
   const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
-  const grammar = draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`
+  const grammar = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic) ? title : draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`
   const heading = draw.accord ? exercise === 'images' ? title : 'Le masculin et le féminin'
     : draw.topic === 'fle-a1-l01' && (exercise === 'words' || exercise === 'images') ? 'L’identité'
     : skill === 'CO' ? message(selection.id).title

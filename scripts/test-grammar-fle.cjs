@@ -223,7 +223,7 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
         const input = { ...first, topic: topic.id, exerciseType: type.id, count: type.preferredCount }
         if (type.kind === 'page') {
           const pages = buildWorksheets([input], 16)
-          if (['fle-a1-l01', 'fle-a1-l10'].includes(type.topic) && type.page === 'task') {
+          if (['fle-a1-l01', 'fle-a1-l02', 'fle-a1-l10'].includes(type.topic) && type.page === 'task') {
             assert.deepEqual(pages.map(p => p.items[0].flePage.encounter.skill), ['CO', 'CE', 'PO', 'PE'])
           } else {
             assert.deepEqual(pages.map(p => p.items[0].flePage.face), type.page === 'theory' ? [1, 2] : [undefined])
@@ -336,7 +336,7 @@ test('Enchanté ! · les nationalités et les métiers ont leurs propres support
   }
 })
 
-for (const topic of ['fle-a1-l01', 'fle-a1-l10']) {
+for (const topic of ['fle-a1-l01', 'fle-a1-l02', 'fle-a1-l10']) {
   const { lessonBank } = load(root + '/src/fle/enchante/bank')
   const bank = lessonBank(topic)
   test(topic + ' · les fiches courtes se renouvellent sans reprendre les lignes précédentes', () => {
