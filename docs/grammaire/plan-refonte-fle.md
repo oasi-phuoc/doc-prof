@@ -107,6 +107,14 @@ Ces exigences concernent tous les niveaux FLE, les messages de compréhension or
 - Employer les usages locaux quand ils sont pertinents, notamment les francs et centimes, le car postal, les CFF, « septante » et « nonante ». En Valais, privilégier « huitante ». Vérifier les trajets et les indications géographiques. Ne pas présenter un horaire fictif comme un horaire officiel.
 - Dans chaque thème, changer le but, la relation et le déroulement de l’échange. Pour « Faire connaissance », alterner une première rencontre entre élèves, la correction d’un badge et la présentation d’un proche. Changer uniquement les prénoms ou les chiffres ne constitue pas un nouveau dialogue.
 
+### De vrais dialogues du quotidien dans l’esprit de fide
+
+Chaque dialogue modèle met les personnes en situation d’agir en Suisse. Prévoir en général six à dix répliques en A1, davantage si la tâche le demande en A2 et B1. Cette longueur est un repère pédagogique interne. Les échanges courts des QCM restent utiles pour préparer le jeu de rôle.
+
+Partir d’un besoin concret, laisser l’autre personne réagir, puis aboutir à une décision ou à une action vérifiable. Varier les imprévus et les stratégies de communication. On peut faire répéter un nom à la pharmacie, corriger un malentendu au téléphone ou convenir d’un lieu précis à la gare. Garder des phrases courtes en A1, des marques d’écoute et des tournures orales comme « Ah, d’accord », « Pardon, quel étage ? » ou « Ça te va ? ». Adapter le tutoiement et le vouvoiement à la relation.
+
+Chaque rôle apporte une information utile. L’élève peut ensuite rejouer la scène avec une contrainte différente. Vérifier ensemble les cartes de rôle, le script, la durée de l’audio et la place du dialogue dans le corrigé imprimé avant de valider la fiche.
+
 ### Interprétation et génération avec ElevenLabs V4
 
 - Générer les pistes avec **ElevenLabs V4**. Choisir une voix francophone distincte par rôle et conserver la même voix pour un personnage récurrent. Alterner les duos, âges, timbres et accents au fil des fiches. Privilégier les voix romandes disponibles et intelligibles, sans accent forcé.
