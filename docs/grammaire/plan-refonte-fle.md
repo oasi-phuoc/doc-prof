@@ -8,7 +8,7 @@ Dans le champ **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. En A1 e
 
 Le bouton **Guide et dossier de la leçon** ouvre le parcours imprimable. Pour créer une fiche, choisir directement le niveau FLE. Les anciennes fiches de Grammaire conservent leurs identifiants. Les exercices du programme suisse de 5H à 9H sont accessibles dans **Soutien FR**, sous les trois thèmes HarmoS.
 
-Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le message du guide reste à lire par l’enseignant.
+Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le script du guide permet aussi à l’enseignant de lire le message à voix haute.
 
 ### Passer d’une leçon à une activité du générateur
 
@@ -95,6 +95,30 @@ Les [24 leçons A2](../../src/grammaire/theory/fle/a2.json) couvrent 24 notions 
 Pour vérifier la compréhension, cacher la réponse et inviter le groupe à décrire ce qu’il voit. Dans la leçon 2, le bus s’éloigne de l’arrêt. Que vient-il de faire ? Dans la leçon 10, Sara tend deux livres à un bénévole. Que veut-elle donner ? Dans la leçon 15, quelle heure indique la carte de rendez-vous de Sara ?
 
 La validation en classe avec des lecteurs débutants reste à faire.
+
+## Cahier des charges des audios et dialogues FLE
+
+Ces exigences concernent tous les niveaux FLE, les messages de compréhension orale, les dialogues modèles et les échanges proposés dans les fiches. Elles s’appliquent aux nouvelles productions et à la révision des anciennes banques.
+
+### Des scènes de la vie en Suisse
+
+- Situer en priorité les échanges en Valais. Varier les lieux et les interlocuteurs selon le thème. À Sion, une nouvelle élève épelle son nom au secrétariat. À Martigny, deux voisins conviennent d’un rendez-vous à la gare. À Monthey, une cliente précise sa commande à la boulangerie. À Sierre, un apprenti présente son équipe.
+- Pour élargir les situations, choisir d’autres villes suisses connues, par exemple Lausanne, Genève, Fribourg, Berne ou Zurich. Faire vivre le lieu par une action utile. Éviter de plaquer un nom de ville sur chaque phrase.
+- Employer les usages locaux quand ils sont pertinents, notamment les francs et centimes, le car postal, les CFF, « septante » et « nonante ». En Valais, privilégier « huitante ». Vérifier les trajets et les indications géographiques. Ne pas présenter un horaire fictif comme un horaire officiel.
+- Dans chaque thème, changer le but, la relation et le déroulement de l’échange. Pour « Faire connaissance », alterner une première rencontre entre élèves, la correction d’un badge et la présentation d’un proche. Changer uniquement les prénoms ou les chiffres ne constitue pas un nouveau dialogue.
+
+### Interprétation et génération avec ElevenLabs V4
+
+- Générer les pistes avec **ElevenLabs V4**. Choisir une voix francophone distincte par rôle et conserver la même voix pour un personnage récurrent. Alterner les duos, âges, timbres et accents au fil des fiches. Privilégier les voix romandes disponibles et intelligibles, sans accent forcé.
+- Donner à chaque réplique une intention précise. Une invitation laisse entendre un sourire, une demande de précision marque une hésitation, une confirmation rassure. Utiliser les indications expressives de V4 avec mesure. Aucune indication technique ni aucun nom de rôle ne doit être lu.
+- Enregistrer chaque réplique entière. Conserver les liaisons, les respirations, l’accentuation des groupes de mots et les variations de rythme. En A1, choisir un débit posé et des phrases courtes. Aux niveaux suivants, rapprocher progressivement le rythme d’une conversation spontanée.
+- Estimer les crédits avant le lot, réutiliser les prises validées et suivre la consommation réelle. Reprendre à la première réplique manquante après une interruption.
+
+### Contrôle avant publication
+
+Écouter le dialogue assemblé sans regarder le texte. Vérifier que les rôles se distinguent, que les pauses paraissent naturelles et que le volume reste régulier. Réécouter avec le script pour contrôler les noms de lieux, les lettres épelées, les âges, les prix et les heures. Vérifier que les réponses attendues figurent dans la bonne piste.
+
+Associer chaque piste à sa situation. Après un changement de fiche ou un tirage aléatoire, contrôler la concordance entre l’audio, les questions et le corrigé. Distinguer le message à comprendre du dialogue modèle pour éviter de dévoiler les réponses. Identifier la lecture de secours par l’appareil séparément des enregistrements V4.
 
 ## Progression des exercices
 
