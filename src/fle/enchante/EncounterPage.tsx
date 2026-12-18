@@ -161,7 +161,7 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
     <Part title="Rôle B"><p>{scene.roleB}</p></Part>
   </div>
   const introductions = draw.topic === 'fle-a1-l01'
-  if (introductions && skill === 'PO' && correction && scene.oralModel.split(' — ').length >= 10) {
+  if (introductions && skill === 'PO' && correction) {
     return <>
       <p>{scene.intro}</p>
       {roles}
@@ -183,8 +183,8 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
       <Part title="2. Jouez la scène"><p>Saluez votre partenaire. Écoutez sa réponse et posez une question. Puis échangez les rôles.</p></Part>
       {correction ? <Part title="Exemple de dialogue"><p className="fle-solution">{scene.oralModel}</p></Part>
         : <Part title="Notes pour parler"><Lines count={multi ? 3 : 1}/></Part>}
-      {other ? <Part title="3. Vérifiez"><p>Répétez les informations de votre partenaire. Demandez si vous avez bien compris.</p></Part> : shopping ? <Part title="3. Confirmez votre choix"><p>Répétez la demande avec « Je voudrais » ou « Pourriez-vous ». Précisez un détail et remerciez votre partenaire.</p></Part>
-        : <Part title="3. Présentez votre partenaire"><p>Donnez son prénom, sa nationalité et son métier. Ajoutez un détail avec « il a » ou « elle a ».</p></Part>}
+      {shopping ? <Part title="3. Confirmez votre choix"><p>Répétez la demande avec « Je voudrais » ou « Pourriez-vous ». Précisez un détail et remerciez votre partenaire.</p></Part>
+        : <Part title="3. Vérifiez"><p>Répétez les informations de votre partenaire. Demandez si vous avez bien compris.</p></Part>}
     </> : <>
       <Part title="1. Préparez votre réponse"><p>{scene.writing}</p></Part>
       <Part title="2. Écrivez"><p>{other ? "Écrivez des phrases courtes." : shopping ? <>Faites une demande polie avec <b>je voudrais</b> ou <b>pourriez-vous</b>.</> : <>Utilisez une forme d’<b>être</b> et une forme d’<b>avoir</b>.</>} Vous pouvez inventer les informations qui manquent.</p>

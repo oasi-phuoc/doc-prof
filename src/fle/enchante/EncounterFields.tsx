@@ -5,9 +5,12 @@ import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
 import { randomSeed } from '@/math/rng'
 import { bankOf, sample, type Draw, type Selection } from './bank'
 import { isPilotPage, nextPerson, personFor, spellingScript } from './inscription'
+import { Dialogue } from './Dialogue'
 import './fields.css'
 
-function Listen({ text, dialogue = false, onStart }: { text: string; dialogue?: boolean; onStart?: () => void }) {
+const transcripts: Record<string, string> = recordings
+
+function Listen({ text, dialogue, onStart }: { text: string; dialogue?: 'model' | 'practice'; onStart?: () => void }) {
   const voice = useRef<SpeechSynthesisUtterance | undefined>(undefined)
   const [playing, setPlaying] = useState(false)
   const [error, setError] = useState(false)
@@ -50,11 +53,16 @@ function Listen({ text, dialogue = false, onStart }: { text: string; dialogue?: 
     setPlaying(true)
     speak(0)
   }
+  const model = dialogue === 'model'
+  const title = model ? 'le dialogue complet' : dialogue ? 'le dialogue' : 'le message'
   return <>
     {typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined' &&
-      <button type="button" className="button secondary" onClick={play}>{playing ? 'Arrêter la lecture' : dialogue ? 'Écouter le dialogue · voix de l’appareil' : 'Écouter le message'}</button>}
+      <button type="button" className="button secondary" onClick={play}>{playing ? 'Arrêter la lecture' : `Écouter ${title}${dialogue ? ' · voix de l’appareil' : ''}`}</button>}
     {error && <p role="status">Lecture vocale indisponible. Vous pouvez lire le message à voix haute.</p>}
-    <details><summary>{dialogue ? 'Lire le dialogue' : 'Message à lire par l’enseignant'}</summary><p>{text}</p></details>
+    <details>
+      <summary>{dialogue ? `Lire ${title}` : 'Message à lire par l’enseignant'}</summary>
+      {model ? <Dialogue text={text}/> : <p>{text}</p>}
+    </details>
   </>
 }
 
@@ -101,8 +109,9 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
   const { rows, id } = selection
   const profile = personFor(id)
   const sources = supports(exercise)
-  const recorded = draw.topic === 'fle-a1-l01' && id && recordings.includes(id)
   const model = (exercise === 'PO' || exercise === 'task') && id ? situation(id).oralModel : ''
+  const recorded = draw.topic === 'fle-a1-l01' && id ? transcripts[id] : undefined
+  const fullRecording = recorded === model
   const exchanges = exercise === 'dialogue' && rows
     ? rows.map(i => questionRow(draw, i).slice(0, 2).join(' — ')).join(' — ')
     : ''
@@ -138,16 +147,27 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
         player.current?.pause()
         setStopModel(n => n + 1)
       }}/>}
-      {model && recorded ? <div key={id}>
-        <strong>Exemple de dialogue · ElevenLabs V4</strong>
-        <audio controls preload="none" aria-label="Écouter le dialogue"
-          ref={player} onPlay={() => setStopMessage(n => n + 1)}
+      {model && !fullRecording && <Listen key={'model-' + id + '-' + stopModel} text={model}
+        dialogue={draw.topic === 'fle-a1-l01' ? 'model' : 'practice'} onStart={() => {
+          player.current?.pause()
+          setStopMessage(n => n + 1)
+        }}/>}
+      {model && recorded && <div key={id}>
+        <strong>{fullRecording ? 'Dialogue complet' : 'Version courte'} · ElevenLabs V4</strong>
+        <audio controls preload="none" aria-label={fullRecording ? 'Écouter le dialogue complet' : 'Écouter la version courte'}
+          ref={player} onPlay={() => {
+            setStopMessage(n => n + 1)
+            setStopModel(n => n + 1)
+          }}
           src={`/lib/audio/fle/a1/enchante/${id}.mp3`} />
-        <details><summary>Lire le dialogue complet</summary><p>{model}</p></details>
-      </div> : model && <Listen key={'model-' + id + '-' + stopModel} text={model} dialogue onStart={() => setStopMessage(n => n + 1)} />}
+        <details>
+          <summary>{fullRecording ? 'Lire le dialogue complet' : 'Lire la version courte'}</summary>
+          <Dialogue text={recorded}/>
+        </details>
+      </div>}
       {exchanges && <details key={exchanges}>
         <summary>Écouter les échanges avec les bonnes réponses</summary>
-        <Listen text={exchanges} dialogue />
+        <Listen text={exchanges} dialogue="practice" />
       </details>}
       {(['CO', 'CE'] as const).map(skill => {
         const picked = selection[skill]

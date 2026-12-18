@@ -689,6 +689,38 @@ test('Les quatre compétences restent accessibles dans le bon niveau, y compris 
   assert.equal(types.size, 298)
 })
 
+test('Faire connaissance · les 20 dialogues A1 alternent 10 à 16 répliques et distinguent les versions audio', () => {
+  const scenes = require('../src/fle/enchante/situations.json')
+  const recordings = require('../src/fle/enchante/recordings.json')
+  const { EncounterFields } = load(root + '/src/fle/enchante/EncounterFields')
+  const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
+  assert.equal(new Set(scenes.map(s => s.id)).size, 20)
+  for (const [id, text] of Object.entries(recordings)) {
+    assert.ok(scenes.some(s => s.id === id) && text.trim(), id)
+    assert.ok(fs.statSync(root + '/public/lib/audio/fle/a1/enchante/' + id + '.mp3').size > 0)
+  }
+  for (const { id, oralModel } of scenes) {
+    const lines = oralModel.split(' — ')
+    assert.ok(lines.length >= 10 && lines.length <= 16 && lines.every(l => l.trim()), id)
+    for (const exercise of ['PO', 'task']) {
+      const draw = { topic: 'fle-a1-l01', exercise, skill: 'PO', selection: { id }, seed: 1 }
+      const page = correction => renderToStaticMarkup(React.createElement(EncounterPage, { draw, correction }))
+      const teacher = page(true)
+      assert.doesNotMatch(page(false), /Exemple de dialogue|fle-turns/)
+      assert.deepEqual(Array.from(teacher.matchAll(/<b>([AB])<\/b><span>/g), m => m[1]),
+        lines.map((_, i) => i % 2 ? 'B' : 'A'), id)
+      const controls = renderToStaticMarkup(React.createElement(EncounterFields, { compact: true, draw, onChange() {} }))
+      assert.ok(controls.includes('Lire le dialogue complet'), id)
+      assert.equal(controls.includes('<audio'), Boolean(recordings[id]), id)
+      assert.equal(controls.includes('Version courte'), Boolean(recordings[id] && recordings[id] !== oralModel), id)
+      for (const line of lines) {
+        const escaped = renderToStaticMarkup(React.createElement('span', null, line))
+        assert.ok(teacher.includes(escaped) && controls.includes(escaped), id + ' · ' + line)
+      }
+    }
+  }
+})
+
 test('Faire connaissance · six inscriptions cohérentes, des activités distinctes et aucun script élève', () => {
   const { fleTypes } = load(root + '/src/fle/catalog')
   const { generateFle } = load(root + '/src/fle/generate')
