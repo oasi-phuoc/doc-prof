@@ -68,5 +68,47 @@
     "oralModel": "Bonjour, je viens pour la commande 42. Que dois-je vous montrer ? — Votre ordonnance et votre carte d’assurance. Attendez près du comptoir bleu, s’il vous plaît.",
     "writing": "Écrivez un rappel pour vous. Notez l’adresse, le numéro de commande et les deux documents à prendre.",
     "writtenModel": "Je passe au 6, place du Marché. Ma commande porte le numéro 42. Je dois prendre mon ordonnance et ma carte d’assurance."
+  },
+  "15": {
+    "id": "a1-bus-de-remplacement",
+    "title": "Le bus ne passe pas",
+    "image": "/lib/images/fle/parcours/bus-de-remplacement.webp",
+    "alt": "Une passante montre le bus à un voyageur qui porte un sac à dos.",
+    "intro": "Yanis va à la mairie pour un rendez-vous. Son bus habituel ne passe pas. Il demande son chemin.",
+    "message": {"text": "Pour aller à la mairie, prenez le bus numéro six. Aujourd’hui, il part de l’autre côté de la rue, devant la boulangerie. Descendez à l’arrêt du Marché. La mairie est juste derrière la fontaine.", "questions": [["Quel numéro de bus faut-il prendre ?", "six"], ["Devant quel magasin faut-il attendre ?", "la boulangerie"], ["À quel arrêt faut-il descendre ?", "à l’arrêt du Marché"], ["Où est la mairie ?", "derrière la fontaine"]]},
+    "reading": {"genre": "Avis à l’arrêt", "text": "Travaux dans la rue du Lac • Mardi, le bus 2 ne circule pas entre la gare et la mairie. Prenez la ligne 6. Premier départ à 7 h 10. Un bus toutes les vingt minutes. Votre billet reste valable. Le service normal reprend mercredi.", "questions": [["Pourquoi le service change-t-il ?", "Travaux dans la rue du Lac"], ["Quel bus ne circule pas ?", "le bus 2"], ["À quelle heure part le premier bus ?", "7 h 10"], ["Combien de temps y a-t-il entre deux bus ?", "vingt minutes"], ["Quel jour le service normal reprend-il ?", "mercredi"]]},
+    "roleA": "Vous allez à la mairie. Demandez quel bus prendre et où descendre.",
+    "roleB": "Vous connaissez le quartier. Indiquez le bus, l’arrêt de départ et celui d’arrivée.",
+    "oralModel": "Excusez-moi, quel bus va à la mairie ? — Le 6, devant la boulangerie. — Je descends où ? — À l’arrêt du Marché.",
+    "writing": "Un ami va aussi à la mairie. Prévenez-le du changement. Précisez la ligne et les deux arrêts.",
+    "writtenModel": "Salut ! Le bus 2 ne passe pas aujourd’hui. Prends le 6 devant la boulangerie. Descends à l’arrêt du Marché."
+  },
+  "16": {
+    "id": "a1-correspondance-fribourg",
+    "title": "Arriver avant onze heures",
+    "image": "/lib/images/fle/parcours/correspondance-fribourg.webp",
+    "alt": "Une voyageuse lit un billet. Son ami montre l’horloge de la gare.",
+    "intro": "Deux amis ont rendez-vous à Fribourg avant onze heures. Ils doivent choisir un autre train.",
+    "message": {"text": "Attention, le train pour Fribourg de dix heures quinze a trente minutes de retard. Un autre train part à dix heures vingt. Il est sur la voie trois. Ce train est direct.", "questions": [["Quelle est la destination ?", "Fribourg"], ["Quel est le retard annoncé ?", "trente minutes"], ["À quelle heure part l’autre train ?", "dix heures vingt"], ["Sur quelle voie faut-il aller ?", "la voie trois"]]},
+    "reading": {"genre": "Horaires en gare", "text": "Gare de Berne • Prochains trains pour Fribourg. Train direct, départ à 10 h 20, arrivée à 10 h 45. Train régional, départ à 10 h 35, arrivée à 11 h 10. Les billets sont valables dans les deux trains. Pour une question, allez au guichet 4.", "questions": [["De quelle gare partent les amis ?", "Gare de Berne"], ["Quel train arrive avant onze heures ?", "Train direct"], ["À quelle heure arrive le train direct ?", "10 h 45"], ["À quelle heure part le train régional ?", "10 h 35"], ["Où demander de l’aide ?", "au guichet 4"]]},
+    "roleA": "Vous devez arriver avant 11 h. Demandez quel train prendre et sur quelle voie.",
+    "roleB": "Vous travaillez à la gare. Donnez les heures de départ et d’arrivée. Précisez la voie.",
+    "oralModel": "Quel train arrive avant 11 h ? — Le direct de 10 h 20. Il arrive à 10 h 45. — Quelle voie ? — La voie 3.",
+    "writing": "Écrivez à la personne qui vous attend. Expliquez le retard et donnez votre nouvelle heure d’arrivée.",
+    "writtenModel": "Bonjour, notre train a du retard. Nous prenons le direct de 10 h 20. Nous arrivons à Fribourg à 10 h 45."
+  },
+  "17": {
+    "id": "a1-changement-de-porte",
+    "title": "Une nouvelle porte pour Rome",
+    "image": "/lib/images/fle/parcours/changement-de-porte.webp",
+    "alt": "Une voyageuse vérifie son passeport et son billet. Son compagnon indique le panneau avec un avion.",
+    "intro": "Deux personnes partent en Italie. Une annonce à l’aéroport donne une nouvelle information pour leur vol.",
+    "message": {"text": "Mesdames et messieurs, attention ! Le vol pour Rome change de porte. La porte cinq est fermée. Allez à la porte huit, près du café. Préparez votre carte d’embarquement et votre passeport.", "questions": [["Pour quelle ville part le vol ?", "Rome"], ["Quelle porte est fermée ?", "La porte cinq"], ["Où faut-il aller maintenant ?", "à la porte huit"], ["Quels documents faut-il préparer ?", "votre carte d’embarquement et votre passeport"]]},
+    "reading": {"genre": "Carte d’embarquement", "text": "Carte d’embarquement de Sara Costa • Vol AZ 421. Départ de Genève le 12 juin. Destination Rome. Embarquement à 14 h 20. Porte 5. Siège 16A, côté fenêtre. Vérifiez les annonces avant le départ.", "questions": [["À qui appartient cette carte ?", "Sara Costa"], ["Quel est le numéro du vol ?", "AZ 421"], ["De quelle ville part l’avion ?", "Genève"], ["À quelle heure commence l’embarquement ?", "14 h 20"], ["Quel est le numéro du siège ?", "16A"]]},
+    "roleA": "Votre billet indique la porte 5. Demandez si la porte a changé et quels documents présenter.",
+    "roleB": "Vous travaillez à l’aéroport. Donnez la nouvelle porte et indiquez les documents à préparer.",
+    "oralModel": "Bonjour, je vais en Italie. C’est toujours la porte 5 ? — Non, allez à la porte 8. — Que dois-je montrer ? — Votre passeport et votre carte d’embarquement.",
+    "writing": "Votre ami attend à l’ancienne porte. Envoyez-lui le numéro de la nouvelle porte, le lieu et l’heure d’embarquement.",
+    "writtenModel": "La porte a changé ! Viens à la porte 8 près du café. L’embarquement commence à 14 h 20."
   }
 }
