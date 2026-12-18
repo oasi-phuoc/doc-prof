@@ -137,7 +137,7 @@
     "intro": "C’est la première visite de Karim au cabinet. La médecin ouvre son dossier.",
     "roleA": "Vous êtes Karim. Présentez-vous avec votre nom, votre âge et votre métier.",
     "roleB": "Vous êtes la médecin. Dites votre nom. Demandez au patient où il a mal et à quel moment.",
-    "oralModel": "Bonjour, je suis Karim Saad. C’est ma première visite. — Bonjour, je suis la docteure Kim. Vous avez quel âge ? — Trente ans. — Et vous faites quoi comme travail ? — Je suis serveur à Sion. Je suis debout toute la journée. — Vous avez mal où ? — Là, au genou droit. — Même le matin ? — Non, surtout le soir, après le travail. — D’accord. Montrez-moi où ça fait mal.",
+    "oralModel": "Bonjour, je suis Karim Saad. J’ai rendez-vous à dix heures. — Bonjour, je suis la docteure Kim. C’est votre première visite ? — Oui, je viens d’arriver à Sion. — Bienvenue ! Vous avez quel âge ? — J’ai trente ans. — Et qu’est-ce qui vous amène ? — J’ai mal au genou, surtout le soir. — Le gauche ou le droit ? — Le droit. Le matin, ça va. — Et après le travail ? — Ah, là, ça fait vraiment mal. — Vous faites quoi comme travail ? — Je suis serveur. Je suis debout toute la journée. — D’accord. Montrez-moi où vous avez mal.",
     "writing": "Préparez la fiche du patient. Notez son prénom, son nom, son âge et son métier. Ajoutez une phrase pour expliquer sa visite.",
     "writtenModel": "Karim Saad a 30 ans. Il est serveur. Il a mal au genou droit après le travail. C’est sa première visite.",
     "alt": "Un patient est en consultation au cabinet médical."
@@ -148,7 +148,7 @@
     "intro": "Une jeune femme arrive à la pharmacie. Deux personnes de sa famille ont le même nom.",
     "roleA": "Vous êtes Lina. Présentez-vous et donnez le nom complet de votre père.",
     "roleB": "Vous êtes Anne. Vérifiez le prénom et demandez à voir le message. Dites à qui est le sachet.",
-    "oralModel": "Bonjour, je suis Lina Rossi. Je viens chercher un sachet pour mon père. — Bonjour, moi, c’est Anne. Votre père, c’est Vincent Rossi ? — Non, Vincent, c’est mon frère ! Mon père, c’est Victor. — Ah, pardon ! Vous avez le message de la pharmacie ? — Oui, attendez… Le voilà. — Merci. C’est bien pour Victor Rossi. — Je peux prendre ce sachet, alors ? — Oui, celui-ci est pour votre père. Bonne journée !",
+    "oralModel": "Bonjour, je suis Lina Rossi. Je cherche Anne. — C’est moi. Bonjour ! C’est pour vous ? — Non, pour mon père. Il a une commande ici. — Un instant… Vincent Rossi ? — Ah non, Vincent, c’est mon oncle ! — Et votre père, il s’appelle comment ? — Victor Rossi. Il m’a envoyé un message. — Vous pouvez me le montrer ? — Oui, sur mon téléphone. Voilà ! — Merci. Regardez le prénom sur ce sachet. — Victor ! Oui, c’est bien lui. — Alors, celui-ci est pour votre père. Bonne journée !",
     "writing": "Laissez un message à votre père. Dites qui vous êtes, où vous êtes, quel prénom est sur le sachet et quand vous rentrez.",
     "writtenModel": "Papa, c’est Lina. Je suis à la pharmacie de la gare. J’ai le sachet au nom de Victor Rossi. Je rentre à midi.",
     "alt": "Une cliente parle à la pharmacienne au comptoir."
@@ -159,7 +159,7 @@
     "intro": "Une nouvelle habitante rencontre un bénévole à l’arrêt. Elle lui demande des renseignements sur son trajet.",
     "roleA": "Vous êtes Ana. Présentez votre pays et dites depuis quand vous êtes ici. Demandez le numéro du bus.",
     "roleB": "Vous êtes Joël. Donnez votre métier, le jour du trajet et le lieu de rendez-vous.",
-    "oralModel": "Excusez-moi, vous êtes Joël ? — Oui, bonjour ! Je suis conducteur de bus. Aujourd’hui, je suis bénévole. — Moi, c’est Ana. Je viens du Pérou. Je suis à Sion depuis deux jours. — Bienvenue ! Vous allez où ? — Au marché. Je prends quel bus ? — Le sept. Vous voulez qu’on fasse le trajet ensemble mercredi ? — Ah oui, merci ! On se retrouve ici ? — Non, devant la poste. — D’accord, à mercredi devant la poste !",
+    "oralModel": "Excusez-moi, vous êtes Joël ? — Oui, bonjour ! Et vous ? — Moi, c’est Ana. Je viens du Pérou. — Bienvenue ! Vous êtes à Sion depuis longtemps ? — Non, depuis deux jours. Pour le marché, je prends quel bus ? — Le sept. Vous voulez faire le trajet avec moi mercredi ? — Volontiers ! C’est vous qui conduisez ? — Non, je suis conducteur le week-end. Le mercredi, je suis bénévole. — Ah, d’accord ! On se retrouve ici ? — Devant la poste, à huit heures et demie. — Donc, mercredi à huit heures et demie, devant la poste ? — C’est ça ! Vous verrez mon parapluie jaune.",
     "writing": "Présentez Joël à une amie par SMS. Indiquez son métier, son signe particulier et l’heure du rendez-vous pour le marché.",
     "writtenModel": "Joël est conducteur de bus. Il a un parapluie jaune. Il propose un trajet au marché mercredi. Il nous attend à 8 h 30 devant la poste.",
     "alt": "Une voyageuse demande son chemin à un homme près de l’arrêt de bus."
@@ -170,7 +170,7 @@
     "intro": "Deux correspondantes se rencontrent à la gare pour la première fois. Elles cherchent comment se reconnaître.",
     "roleA": "Vous êtes Awa. Dites votre prénom. Décrivez votre sac et la personne qui vous accompagne.",
     "roleB": "Vous êtes Nora. Demandez où est Awa. Donnez votre position et la destination du train.",
-    "oralModel": "Allô, Nora ? C’est Awa. On vient d’arriver à la gare de Martigny. — Super ! Tu es où ? — Près de l’horloge, avec ma fille. Et toi ? — Sur le quai trois. J’ai nos billets pour Lausanne. Tu as toujours ton sac violet ? — Oui, et une grosse valise ! Ma fille a un ballon rouge. — Ah, je vois le ballon ! Ne bouge pas, j’arrive. — Parfait, on t’attend !",
+    "oralModel": "Allô, Nora ? C’est Awa. On est à la gare de Martigny. — Ah, super ! Vous êtes où ? — Sous la grande horloge. Et toi ? — Je suis sur le quai trois. Tu as ton sac violet ? — Oui, et une grosse valise. — Alors là… Je vois deux dames avec un sac violet ! — Je suis avec ma fille. Elle a un ballon rouge. — Ah oui, je vous vois ! J’arrive. — Tu as les billets pour Lausanne ? — Oui, je les ai. Tu me vois, là ? Je lève la main. — Ah, c’est toi ! Bonjour, Nora ! — Bonjour, Awa ! Viens, je t’aide avec la valise.",
     "writing": "Une personne que vous ne connaissez pas vient vous chercher à la gare. Écrivez un SMS avec votre prénom, votre position et deux détails visibles.",
     "writtenModel": "Bonjour, je suis Omar. Je suis devant la grande horloge. J’ai un manteau gris et une valise jaune. Et vous ?",
     "alt": "Deux voyageuses se retrouvent sur le quai près du train."
@@ -181,7 +181,7 @@
     "intro": "Une famille arrive à l’aéroport. Des personnes attendent les voyageurs et vérifient leurs noms.",
     "roleA": "Vous êtes Nadia. Saluez les voyageurs et vérifiez le nom de la famille.",
     "roleB": "Vous êtes Paolo. Présentez votre femme et vos enfants. Demandez les billets de train.",
-    "oralModel": "Bonjour, je suis Nadia, du groupe d’accueil. Vous êtes la famille Conti ? — Oui, moi, c’est Paolo. Voici ma femme, Elsa. — Bienvenue à Genève ! Vous arrivez de Rome ? — Oui, avec nos deux fils. Ils sont là, près des valises. — Très bien. On va prendre le train pour Sion. — Vous avez les billets pour nous quatre ? — Oui, deux adultes et deux enfants. Tenez. — Merci ! On vous suit.",
+    "oralModel": "Bonjour ! Je suis Nadia, du groupe d’accueil. Vous êtes la famille Conti ? — Oui, je m’appelle Paolo. Voici ma femme, Elsa. — Bienvenue à Genève ! Vous arrivez de Rome ? — Oui. Nos deux fils sont là, près des valises. — Ils ont quel âge ? — Huit et onze ans. Ils parlent italien. — Mon collègue Bruno aussi ! On va à la gare ensemble. — On prend le train pour Sion, c’est ça ? — Oui, exactement. — Et les billets ? On doit les acheter ici ? — Non, Bruno a vos quatre billets. — Bruno, c’est le monsieur en rouge ? — Oui, juste à côté de la porte. — Ah, je le vois ! Merci, on vous suit.",
     "writing": "Vous êtes Nadia. Confirmez à Bruno par écrit le nom des voyageurs, leur ville de départ, le nombre de personnes et la langue des enfants.",
     "writtenModel": "Bruno, la famille Conti est avec moi. Ils arrivent de Rome. Ils ont deux garçons. Les enfants parlent italien. Nous avons quatre voyageurs.",
     "alt": "Des voyageurs présentent leurs documents au guichet de l’aéroport."
@@ -192,7 +192,7 @@
     "intro": "Un musicien se présente à la réception d’un hôtel. Il arrive tard et doit repartir tôt le lendemain.",
     "roleA": "Vous êtes Ken. Présentez-vous. Dites combien de nuits vous restez. Demandez votre chambre.",
     "roleB": "Vous êtes à la réception. Vérifiez son passeport. Indiquez l’étage et proposez un petit déjeuner.",
-    "oralModel": "Bonsoir, je suis Ken Yamada. J’ai réservé une chambre. — Bonsoir ! Pour une nuit, c’est ça ? — Non, deux nuits. Je joue demain soir à Sierre. — Ah oui, je vois. Votre passeport, s’il vous plaît. — Voilà. Ma chambre est à quel étage ? — Au premier, juste à côté de l’ascenseur. Vous voulez le petit déjeuner ? — Oui, mais je pars tôt demain matin. — À six heures, ça vous va ? — Parfait, merci !",
+    "oralModel": "Bonsoir, désolé pour l’heure. J’ai une réservation au nom de Yamada. — Bonsoir ! Ken Yamada, pour une nuit ? — Pour deux nuits. J’ai un concert demain soir à Sierre. — Ah oui, deux nuits. Votre passeport, s’il vous plaît. — Voilà. Ma chambre est à quel étage ? — Au premier. Vous avez besoin d’aide ? — Oui, j’ai deux valises et mon violoncelle. — Je prends les valises. L’ascenseur est juste là. — Merci ! Et pour le petit déjeuner, ça commence à quelle heure ? — À sept heures. — Ah, j’ai une répétition tôt. Je pars à six heures. — Vous voulez un petit déjeuner à emporter ? — Oh oui, volontiers ! Je passe ici à six heures ? — Oui, ce sera prêt. Bonne nuit, monsieur Yamada !",
     "writing": "Écrivez une note pour la réception du matin. Donnez le nom, le métier et la nationalité du client. Précisez sa demande pour le départ.",
     "writtenModel": "Ken Yamada est un musicien japonais. Il a une répétition tôt. Il veut un petit déjeuner à emporter à 6 h.",
     "alt": "Un employé de l’hôtel accompagne le client qui a sa valise."
@@ -203,7 +203,7 @@
     "intro": "Deux hommes font de la gymnastique ensemble. Ils découvrent qu’ils habitent dans la même ville.",
     "roleA": "Vous êtes Hugo. Donnez votre âge, votre métier et votre sport préféré.",
     "roleB": "Vous êtes Bilal. Présentez-vous à votre tour et proposez de rentrer à pied après le cours.",
-    "oralModel": "Salut, moi, c’est Hugo. C’est mon premier cours ici. — Bienvenue ! Moi, c’est Bilal. Tu fais déjà du sport ? — Oui, j’adore courir avec mon chien. Et toi ? — Je joue au foot. J’ai vingt-six ans, je suis étudiant. Et toi, tu fais quoi ? — Je suis maçon. J’ai cinquante-deux ans et j’habite à Monthey. — Ah bon ? Moi aussi ! On rentre à pied ensemble après le cours ? — Volontiers ! On se retrouve où ? — Devant la salle, à la fin du cours.",
+    "oralModel": "Salut, c’est ici, la gym du jeudi ? — Oui ! Moi, c’est Bilal. Et toi ? — Hugo. C’est mon premier cours. — Bienvenue, Hugo ! Tu fais déjà du sport ? — Oui, j’adore courir avec mon chien. Et toi ? — Moi, je préfère la natation. Tu habites à Martigny ? — Oui, depuis une semaine. Je suis maçon ici. — Tiens, moi aussi, je suis nouveau en ville ! Je suis étudiant. — Tu as quel âge ? — Vingt-six ans. Et toi ? — Cinquante-deux. Dis, tu connais le chemin pour la gare ? — Oui. On rentre à pied ensemble après le cours ? — Volontiers ! On se retrouve où ? — Devant la salle. À tout à l’heure !",
     "writing": "Vous cherchez un partenaire de sport. Écrivez au club. Dites qui vous êtes, où vous habitez et quel jour vous êtes libre. Proposez un sport.",
     "writtenModel": "Je suis Layla. J’ai 28 ans et je suis étudiante à Martigny. Je suis libre le jeudi soir. Qui veut faire de la gym avec moi ?",
     "alt": "Deux membres d’un club de gymnastique s’entraînent côte à côte."
@@ -214,7 +214,7 @@
     "intro": "Deux personnes font connaissance devant l’affiche d’un spectacle. Elles décident de se retrouver plus tard.",
     "roleA": "Vous êtes Alba. Présentez-vous et expliquez pourquoi vous avez une place libre.",
     "roleB": "Vous êtes Karim. Dites ce que vous étudiez. Acceptez la place et proposez une sortie après le spectacle.",
-    "oralModel": "Bonsoir, vous cherchez une place pour le spectacle ? — Oui. Vous êtes Alba ? Je m’appelle Karim. — Oui, c’est moi ! Je suis danseuse, je viens d’Argentine. — Et vous avez encore le billet ? — Oui, mon amie est malade. Vous voulez sa place ? — Avec plaisir ! J’étudie la musique à Sion. Vous avez le temps de prendre un thé après ? — Oui, où ça ? — Au café de la place, juste en face. — D’accord, on y va ensemble après le spectacle !",
+    "oralModel": "Bonsoir, vous cherchez une place pour le spectacle ? — Oui, je m’appelle Karim. Vous êtes Alba ? — Oui ! J’ai deux billets. Mon amie est malade. — Ah, je suis désolé. Elle va mieux ? — Un peu, merci. Vous voulez sa place, au premier rang ? — Oui, avec plaisir ! Vous venez souvent ici ? — Oui, je suis danseuse. Mais ce soir, je regarde ! — Vous êtes de Sion ? — Non, je viens d’Argentine. Et vous ? — Moi, j’étudie la musique ici. On prend un thé après ? — Volontiers ! Vous connaissez un café près d’ici ? — Oui, le café de la place, juste en face. — D’accord ! On se retrouve à la sortie ? — Parfait. Allez, on entre !",
     "writing": "Écrivez un message de remerciement à Alba. Rappelez votre prénom, votre activité et le lieu de votre rencontre. Invitez-la à un autre événement.",
     "writtenModel": "Merci pour le billet, Alba ! Je suis Karim, l’étudiant en musique. On s’est rencontrés devant le théâtre. J’ai deux places pour un concert samedi. Vous êtes libre ?",
     "alt": "Deux personnes regardent le programme près de l’affiche du spectacle."

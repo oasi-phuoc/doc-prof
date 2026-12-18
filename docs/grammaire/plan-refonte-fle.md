@@ -109,7 +109,7 @@ Ces exigences concernent tous les niveaux FLE, les messages de compréhension or
 
 ### De vrais dialogues du quotidien dans l’esprit de fide
 
-Chaque dialogue modèle met les personnes en situation d’agir en Suisse. Prévoir en général six à dix répliques en A1, davantage si la tâche le demande en A2 et B1. Cette longueur est un repère pédagogique interne. Les échanges courts des QCM restent utiles pour préparer le jeu de rôle.
+Chaque dialogue modèle met les personnes en situation d’agir en Suisse. En A1, prévoir **10 à 16 répliques par dialogue modèle**. Une réplique correspond à un tour de parole, même si la personne prononce plusieurs phrases. Alterner les deux rôles et présenter chaque réplique sur une ligne distincte dans le corrigé. En A2 et B1, prolonger l’échange si la tâche le demande. Cette longueur est un repère pédagogique interne. Les échanges courts des QCM restent utiles pour préparer le jeu de rôle.
 
 Partir d’un besoin concret, laisser l’autre personne réagir, puis aboutir à une décision ou à une action vérifiable. Varier les imprévus et les stratégies de communication. On peut faire répéter un nom à la pharmacie, corriger un malentendu au téléphone ou convenir d’un lieu précis à la gare. Garder des phrases courtes en A1, des marques d’écoute et des tournures orales comme « Ah, d’accord », « Pardon, quel étage ? » ou « Ça te va ? ». Adapter le tutoiement et le vouvoiement à la relation.
 

@@ -7,6 +7,7 @@ import { accordPages, type AccordPage } from './accords'
 import { fleSkills } from '../catalog'
 import { choices, pages, fleSheets } from '@/grammaire/theory/fle/course'
 import { bankOf, skills, type Draw, type Practice } from './bank'
+import { Dialogue } from './Dialogue'
 import './encounter.css'
 
 function Lines({ count }: { count: number }) {
@@ -155,6 +156,18 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
       })}
     </>
   }
+  const roles = <div className="fle-roles">
+    <Part title="Rôle A"><p>{scene.roleA}</p></Part>
+    <Part title="Rôle B"><p>{scene.roleB}</p></Part>
+  </div>
+  const introductions = draw.topic === 'fle-a1-l01'
+  if (introductions && skill === 'PO' && correction && scene.oralModel.split(' — ').length >= 10) {
+    return <>
+      <p>{scene.intro}</p>
+      {roles}
+      <Part title="Exemple de dialogue"><Dialogue text={scene.oralModel}/></Part>
+    </>
+  }
   return <>
     <div className="fle-recap">
       {scene.image && <img src={scene.image} alt={scene.alt} />}
@@ -166,10 +179,7 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
     </div>}
     {skill === 'PO' ? <>
       <Part title="1. Préparez la rencontre"><p>Choisissez un rôle chacun. Inventez les informations qui manquent.</p></Part>
-      <div className="fle-roles">
-        <Part title="Rôle A"><p>{scene.roleA}</p></Part>
-        <Part title="Rôle B"><p>{scene.roleB}</p></Part>
-      </div>
+      {roles}
       <Part title="2. Jouez la scène"><p>Saluez votre partenaire. Écoutez sa réponse et posez une question. Puis échangez les rôles.</p></Part>
       {correction ? <Part title="Exemple de dialogue"><p className="fle-solution">{scene.oralModel}</p></Part>
         : <Part title="Notes pour parler"><Lines count={multi ? 3 : 1}/></Part>}
