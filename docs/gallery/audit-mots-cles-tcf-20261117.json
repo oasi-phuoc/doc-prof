@@ -4,14 +4,14 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 14298,
-    "visually_reviewed": 10757,
+    "total": 14300,
+    "visually_reviewed": 10759,
     "pending": 0,
     "not_started": 3541,
     "by_collection": {
       "Identité visuelle": 2845,
       "Gattegno": 268,
-      "Grammaire": 180,
+      "Grammaire": 182,
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 6897,
@@ -252630,6 +252630,65 @@
         "fenêtre"
       ],
       "review_note": "La main droite soutient le carton moyen par-dessous. La main gauche le stabilise par le haut. Le petit et le grand cartons restent sur le comptoir."
+    },
+    {
+      "path": "/lib/images/grammaire/fle/a1-l09-1-usage-2.webp",
+      "sha256": "8f31b6e48f1d7eb7e428413aacf546a3315ddfa4af7437b0f04dbdd54025fd97",
+      "collection": "Grammaire",
+      "status": "visually_reviewed",
+      "previous_label": "Un collègue range les dossiers sur son bureau.",
+      "previous_keywords": "Un collègue range les dossiers sur son bureau. Les adjectifs au féminin C’est une collègue sérieuse. A1 l09 1 usage 2",
+      "current_label": "Un homme classe un dossier bleu sur son bureau",
+      "current_keywords": "homme assis veste verte bureau dossier bleu rouge orange rangement trieur crayons cahier spirale main droite",
+      "visual_label": "Un homme classe un dossier bleu sur son bureau",
+      "visual_keywords": [
+        "homme",
+        "assis",
+        "veste",
+        "verte",
+        "bureau",
+        "dossier",
+        "bleu",
+        "rouge",
+        "orange",
+        "rangement",
+        "trieur",
+        "crayons",
+        "cahier",
+        "spirale",
+        "main",
+        "droite"
+      ],
+      "review_note": "La main droite saisit le dossier bleu. Le trieur masque la main gauche."
+    },
+    {
+      "path": "/lib/images/grammaire/fle/a1-l16-1-usage-1.webp",
+      "sha256": "087c5fd3545e66d70d06255206aeb52e14377e16b5c76ba6ef57443bec514f82",
+      "collection": "Grammaire",
+      "status": "visually_reviewed",
+      "previous_label": "Une femme montre la voiture rouge.",
+      "previous_keywords": "Une femme montre la voiture rouge. Quel, quelle, quels, quelles Tu vas où ? A1 l16 1 usage 1",
+      "current_label": "Une femme présente une voiture rouge",
+      "current_keywords": "femme souriante pull vert voiture citadine rouge automobile véhicule présentation main gauche paume ouverte poche",
+      "visual_label": "Une femme présente une voiture rouge",
+      "visual_keywords": [
+        "femme",
+        "souriante",
+        "pull",
+        "vert",
+        "voiture",
+        "citadine",
+        "rouge",
+        "automobile",
+        "véhicule",
+        "présentation",
+        "main",
+        "gauche",
+        "paume",
+        "ouverte",
+        "poche"
+      ],
+      "review_note": "La paume gauche est orientée vers le lecteur. Les doigts désignent la voiture, la main droite est dans la poche."
     }
   ]
 }
