@@ -215,11 +215,14 @@ try {
   await pick('Domaine', 'FLE B1')
   await pick('Compétence', 'Production écrite')
   await generatorButton(page, 'Support').waitFor({ timeout: 10000 })
-  await pick('Domaine', 'Vie scolaire')
-  await pick('Domaine', 'Sciences et santé')
-  await pick('Domaine', 'Société suisse')
-  await pick('Domaine', 'Grammaire')
-  console.log('Domaines FLE, accès historiques, leçons, supports, corrigés et impression vérifiés.')
+  await generatorButton(page, 'Domaine').click()
+  const grammar = page.getByRole('option', { name: 'Grammaire', exact: true })
+  await grammar.waitFor()
+  for (const label of ['Vie scolaire', 'Sciences et santé', 'Société suisse']) {
+    assert.equal(await page.getByRole('option', { name: label, exact: true }).count(), 0, label)
+  }
+  await grammar.click()
+  console.log('Domaines et thèmes FLE, leçons, supports, corrigés et impression vérifiés.')
 } finally {
   await browser.close()
 }

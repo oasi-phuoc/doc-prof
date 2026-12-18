@@ -10,12 +10,6 @@ import { SOCIETE_TOPICS } from '@/societe/catalog'
 import { SCHOOL_LESSONS } from '@/vie-scolaire/lecons'
 import { fleLevelForDomain, isFleDomain, type FleDomain } from './domains'
 
-export const fleSections = [
-  { id: 'santé', label: 'Sciences et santé' },
-  { id: 'vie-scolaire', label: 'Vie scolaire' },
-  { id: 'société', label: 'Société suisse' },
-] as const
-
 function healthLevels(id: string) {
   const bank = santeReadingBank(id) ?? santeOralBank(id) ?? santeWritingBank(id)
   if (bank) return new Set(bank.map(entry => santeSupportLevel(entry.niveau)))

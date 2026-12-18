@@ -1,5 +1,5 @@
-import { fleSections, fleTypeDefaults } from '@/fle/curriculum'
-import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
+import { fleTypeDefaults } from '@/fle/curriculum'
+import { fleLevelForDomain, fleSections, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { MapLocationSelect } from './MapLocationSelect'
 import { REAL_MAP_TYPE } from '@/math/guided-practice'

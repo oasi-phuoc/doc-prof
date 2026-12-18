@@ -534,8 +534,6 @@ export function usePageNavigation({
       next === 'gattegno' ||
       isFleDomain(next) || next === 'grammaire' ||
       next === 'vocabulaire' ||
-      next === 'société' ||
-      next === 'vie-scolaire' ||
       next === 'acm' ||
       next === 'jeux' ||
       next === 'calligraphie'
@@ -543,9 +541,6 @@ export function usePageNavigation({
       setInstitutional((current) =>
         current.course === 'Mathématiques' || current.course === 'Logistique' || isFleDomain(next) && current.course === 'Sciences et santé' ? { ...current, course: 'Français' } : current,
       )
-    }
-    if (next === 'santé') {
-      setInstitutional((current) => ({ ...current, course: 'Sciences et santé' }))
     }
     if (isLogistiqueDomain(next) || next === LOGISTIQUE_PQ_DOMAIN) {
       setInstitutional(current => ['Mathématiques', 'Français', 'Sciences et santé'].includes(current.course)
@@ -563,7 +558,6 @@ export function usePageNavigation({
     }
     if (
       next === 'acm' ||
-      next === 'société' ||
       next === 'jeux' ||
       next === 'calligraphie' ||
       next === 'grammaire'

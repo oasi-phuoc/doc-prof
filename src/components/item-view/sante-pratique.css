@@ -1,6 +1,6 @@
-:is([data-worksheet-domain="santé"], [data-worksheet-domain="vie-scolaire"]) .vocab-card { padding: 1mm; }
-:is([data-worksheet-domain="santé"], [data-worksheet-domain="vie-scolaire"]) .vocab-card-image { padding: .5mm; }
-:is([data-worksheet-domain="santé"], [data-worksheet-domain="vie-scolaire"]) .vocab-card-word {
+:is([data-worksheet-source="santé"], [data-worksheet-source="vie-scolaire"]) .vocab-card { padding: 1mm; }
+:is([data-worksheet-source="santé"], [data-worksheet-source="vie-scolaire"]) .vocab-card-image { padding: .5mm; }
+:is([data-worksheet-source="santé"], [data-worksheet-source="vie-scolaire"]) .vocab-card-word {
   font-family: inherit;
   font-size: calc(16px * var(--sheet-font-scale, 1));
   font-weight: 700;
@@ -157,8 +157,8 @@
 }
 .is-short-listening .tcf-enonce { margin-block: 0; }
 .is-short-listening .tcf-qcm-images .tcf-image { height: 44px; }
-[data-worksheet-domain="santé"] .sheet-body:has(.tcf-ecriture.is-fill) .layout-tcf:has(.tcf-ecriture) { padding-top: 8px; }
-[data-worksheet-domain="santé"] .tcf-ecriture {
+[data-worksheet-source="santé"] .sheet-body:has(.tcf-ecriture.is-fill) .layout-tcf:has(.tcf-ecriture) { padding-top: 8px; }
+[data-worksheet-source="santé"] .tcf-ecriture {
   .tcf-ligne { height: 6.5mm; min-height: 6.5mm; }
   .tcf-mail-ribbon { padding-block: .7mm; }
   .tcf-mail-head { padding-block: 1mm; }
@@ -196,11 +196,11 @@
 .a5-half [data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) .layout-sante-practice { padding-block: 0; }
 [data-exercise-type="sante-corps-ce-a1"] .tcf-qcm-images .tcf-image { height: 21mm; }
 .a5-half [data-exercise-type="sante-corps-ce-a1"] .tcf-annonce { padding: 4px 8px; line-height: 1.4; }
-[data-worksheet-domain="santé"] .tcf-pe-poster-quiz > .tcf-image {
+[data-worksheet-source="santé"] .tcf-pe-poster-quiz > .tcf-image {
   width: auto; height: auto; max-width: 100%; max-height: 155mm; margin-inline: auto;
 }
-.a5-half[data-worksheet-domain="santé"] .tcf-pe-poster-quiz > .tcf-image { max-height: 90mm; }
-[data-worksheet-domain="santé"] .exercise-grid:has(.tcf-pe-poster-quiz) {
+.a5-half[data-worksheet-source="santé"] .tcf-pe-poster-quiz > .tcf-image { max-height: 90mm; }
+[data-worksheet-source="santé"] .exercise-grid:has(.tcf-pe-poster-quiz) {
   row-gap: 5px;
   > .layout-tcf { padding-block: 3px; }
   .tcf-question { margin-top: 0; gap: 3px; }

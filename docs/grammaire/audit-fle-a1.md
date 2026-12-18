@@ -46,7 +46,8 @@ Les chiffres de production comptent les supports sélectionnables. Un même cont
 ## Utilisation dans le générateur
 
 - Dans **FLE A1**, choisir **1. Enchanté !**, puis le **Sous-thème**, la **Partie** et le **Type d’exercice**. Les activités de communication restent dans **L’identité**. Pour les achats, choisir **10. Ça me plaît !**.
-- Les thèmes **Sciences et santé** et **Vie scolaire** sont accessibles à la fin de la liste de chaque niveau FLE. Le parcours **Société suisse** se trouve en dernier dans **FLE A2**. Ses 15 sous-thèmes indiquent leur niveau d’origine.
+- Dans **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. Ouvrir ensuite **Thème** pour trouver **Sciences et santé** et **Vie scolaire** en fin de liste. **Société suisse** se trouve en dernier dans **FLE A2**. Ses 15 sous-thèmes indiquent leur niveau d’origine.
+- Pour donner accès à ces thèmes dans la gestion des comptes, cocher le ou les niveaux FLE souhaités. Les trois thèmes n’ont plus de droits séparés.
 - Pour les fiches courtes et les entraînements, choisir chaque question dans sa liste. La flèche sur une ligne remplace cette seule question. **Renouveler la fiche** tire une autre série.
 - Pour les quatre compétences, choisir la situation et cocher les questions de lecture et d’écoute à imprimer. Une question au minimum reste active dans chaque compétence. Les numéros indiquent l’ordre sur la fiche.
 - Pour les nouveaux messages de chaque leçon, utiliser la lecture vocale du navigateur ou lire le script à voix haute. La voix disponible dépend de l’appareil.

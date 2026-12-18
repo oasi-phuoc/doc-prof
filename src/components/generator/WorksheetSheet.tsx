@@ -467,6 +467,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     <Root ref={node => { sheetRef.current = node }}
       data-math-correction={mode === 'answers' && (page.domain === 'algèbre' || page.domain === 'géométrie') || undefined}
       data-worksheet-domain={page.domain}
+      data-worksheet-source={sourceDomain}
       data-custom-exercise-gap={page.exerciseGapPx != null || undefined}
       data-worksheet-config={page.configIndex}
       data-worksheet-questions={page.items.length}

@@ -17,6 +17,17 @@ export function fleLevelForDomain(domain: FleDomain) {
   return FLE_DOMAIN_OPTIONS.find(({ id }) => id === domain)!.level
 }
 
+/** Ces banques sont des thèmes FLE, sans droit d’accès distinct. */
+export const fleSections = [
+  { id: 'santé', label: 'Sciences et santé' },
+  { id: 'vie-scolaire', label: 'Vie scolaire' },
+  { id: 'société', label: 'Société suisse' },
+] as const
+
+export function isFleSection(value: string) {
+  return fleSections.some(({ id }) => id === value)
+}
+
 /** Une fiche garde son niveau FLE, chaque bloc reprend les outils de sa banque. */
 export function fleSourceDomain(domain: Domain, id: string): Domain {
   if (isFleDomain(domain)) {
