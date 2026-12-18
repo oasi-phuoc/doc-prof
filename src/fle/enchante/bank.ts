@@ -117,7 +117,14 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   function pictureOptions(draw: Draw, index: number) {
     const target = images[index]!
     const rng = createRng(draw.seed + 173 * index)
-    const others = shuffle(rng, images.filter(img => img !== target && img.group === target.group))
+    // Une même phrase peut mentionner le train et le quai. Ne proposez
+    // jamais le deuxième mot de la phrase comme mauvaise réponse.
+    const context = info.grammar && draw.exercise === 'scenes' ? target.sentence.toLowerCase() : ''
+    const others = shuffle(rng, images.filter(img => {
+      if (img.image === target.image || img.group !== target.group) return false
+      const noun = img.word.replace(/^(?:les? |la |l’)/, '')
+      return !context || !context.includes(noun)
+    }))
     return shuffle(rng, [target, ...others.slice(0, 2)])
   }
 

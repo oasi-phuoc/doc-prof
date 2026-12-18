@@ -1,0 +1,626 @@
+{
+  "a2-l01": {
+    "genre": "Petite annonce",
+    "text": "À vendre, petit lave-linge blanc. Il a deux ans. Prix demandé, 180 francs. Le vendeur peut livrer la machine le samedi. Venez la tester au magasin avant de payer. Gardez la facture pour la garantie.",
+    "questions": [
+      [
+        "Quelle est la couleur du lave-linge ?",
+        "Blanc."
+      ],
+      [
+        "Quel âge a la machine ?",
+        "Deux ans."
+      ],
+      [
+        "Quel est son prix ?",
+        "180 francs."
+      ],
+      [
+        "Quand la livraison est-elle possible ?",
+        "Le samedi."
+      ],
+      [
+        "Quel document faut-il garder ?",
+        "La facture."
+      ]
+    ]
+  },
+  "a2-l02": {
+    "genre": "Avis aux voyageurs",
+    "text": "Vous venez de garer votre voiture au parking du Lac ? Le ticket de stationnement permet de prendre le tram pour le centre. Il est valable deux heures pour une personne. Les autres voyageurs achètent leur billet avant de monter.",
+    "questions": [
+      [
+        "Où les voyageurs ont-ils garé leur voiture ?",
+        "Au parking du Lac."
+      ],
+      [
+        "Quel transport est inclus ?",
+        "Le tram."
+      ],
+      [
+        "Où va le tram ?",
+        "Au centre."
+      ],
+      [
+        "Combien de temps le ticket est-il valable ?",
+        "Deux heures."
+      ],
+      [
+        "Combien de personnes peuvent utiliser le ticket ?",
+        "Une personne."
+      ]
+    ]
+  },
+  "a2-l03": {
+    "genre": "Courriel de la régie",
+    "text": "Bonjour Sara, nous allons vous remettre les clés du studio le 3 juin à 14 h. Retrouvez-nous devant le bâtiment B avec une pièce d’identité. Nous allons vérifier ensemble l’état du logement. Vous pourrez ensuite monter vos cartons.",
+    "questions": [
+      [
+        "Qui écrit à Sara ?",
+        "La régie."
+      ],
+      [
+        "À quelle date reçoit-elle les clés ?",
+        "Le 3 juin."
+      ],
+      [
+        "À quelle heure ?",
+        "À 14 h."
+      ],
+      [
+        "Où est le rendez-vous ?",
+        "Devant le bâtiment B."
+      ],
+      [
+        "Que faut-il montrer ?",
+        "Une pièce d’identité."
+      ]
+    ]
+  },
+  "a2-l04": {
+    "genre": "Confirmation de rendez-vous",
+    "text": "Karim, nous avons reçu votre demande de renouvellement du permis de séjour. Nous avons réservé le guichet 4 pour mardi à 8 h 30. Apportez votre passeport original et une photo récente. Le bureau ferme à midi.",
+    "questions": [
+      [
+        "Quelle demande a été reçue ?",
+        "Le renouvellement du permis de séjour."
+      ],
+      [
+        "Quel guichet est réservé ?",
+        "Le guichet 4."
+      ],
+      [
+        "Quel jour faut-il venir ?",
+        "Mardi."
+      ],
+      [
+        "À quelle heure faut-il venir ?",
+        "À 8 h 30."
+      ],
+      [
+        "Quels documents faut-il apporter ?",
+        "Le passeport original et une photo récente."
+      ]
+    ]
+  },
+  "a2-l05": {
+    "genre": "Programme de la chaîne locale",
+    "text": "Sara est allée au marché de la ville. Elle a rencontré deux producteurs de pommes. Ils sont venus avec des fruits de leur ferme. Regardez son reportage ce soir à 19 h. Une deuxième diffusion est prévue dimanche matin.",
+    "questions": [
+      [
+        "Où Sara est-elle allée ?",
+        "Au marché."
+      ],
+      [
+        "Combien de personnes a-t-elle rencontrées ?",
+        "Deux."
+      ],
+      [
+        "Quels fruits vendent ces personnes ?",
+        "Des pommes."
+      ],
+      [
+        "À quelle heure passe le reportage ce soir ?",
+        "À 19 h."
+      ],
+      [
+        "Quand peut-on le revoir ?",
+        "Dimanche matin."
+      ]
+    ]
+  },
+  "a2-l06": {
+    "genre": "Invitation",
+    "text": "Salut ! Ça te dit de venir pique-niquer au bord de la rivière samedi ? On se retrouve à midi au pont. J’apporte les sandwichs. Tu peux prendre une boisson ? S’il pleut, on mangera chez moi. Lina",
+    "questions": [
+      [
+        "Qui propose le pique-nique ?",
+        "Lina."
+      ],
+      [
+        "Quel jour est-il prévu ?",
+        "Samedi."
+      ],
+      [
+        "Où faut-il retrouver Lina ?",
+        "Au pont."
+      ],
+      [
+        "À quelle heure ?",
+        "À midi."
+      ],
+      [
+        "Que demande Lina à son amie ?",
+        "Une boisson."
+      ]
+    ]
+  },
+  "a2-l07": {
+    "genre": "Annonce du club",
+    "text": "Soirée salsa vendredi au centre du quartier. On y apprend les premiers pas à 18 h. Ensuite, on peut y danser librement. Venez seul ou à deux. L’entrée coûte cinq francs et une boisson est comprise.",
+    "questions": [
+      [
+        "Quelle danse peut-on apprendre ?",
+        "La salsa."
+      ],
+      [
+        "Où a lieu la soirée ?",
+        "Au centre du quartier."
+      ],
+      [
+        "Quel jour a-t-elle lieu ?",
+        "Vendredi."
+      ],
+      [
+        "À quelle heure commence le cours ?",
+        "À 18 h."
+      ],
+      [
+        "Que comprend le prix de cinq francs ?",
+        "L’entrée et une boisson."
+      ]
+    ]
+  },
+  "a2-l08": {
+    "genre": "Liste des préparatifs",
+    "text": "Samedi, nous décorerons la salle dès 15 h. Sara apportera les guirlandes. Paul installera les tables. Nous mangerons dans le jardin à 18 h. En cas de pluie, nous resterons dans la salle.",
+    "questions": [
+      [
+        "Quel jour aura lieu la fête ?",
+        "Samedi."
+      ],
+      [
+        "Quand commencera la décoration ?",
+        "À 15 h."
+      ],
+      [
+        "Qui apportera les guirlandes ?",
+        "Sara."
+      ],
+      [
+        "Que fera Paul ?",
+        "Il installera les tables."
+      ],
+      [
+        "Où mangera le groupe par beau temps ?",
+        "Dans le jardin."
+      ]
+    ]
+  },
+  "a2-l09": {
+    "genre": "Bulletin de l’école",
+    "text": "La fête que nous organisons en juin aura lieu dans la cour. Lina prépare un stand qui vendra des livres à deux francs. Les familles qui ont des livres à donner peuvent les déposer vendredi à la bibliothèque. La vente financera une sortie scolaire.",
+    "questions": [
+      [
+        "Quand aura lieu la fête ?",
+        "En juin."
+      ],
+      [
+        "Où se tiendra la fête ?",
+        "Dans la cour."
+      ],
+      [
+        "Que va vendre Lina ?",
+        "Des livres."
+      ],
+      [
+        "Combien coûte un livre ?",
+        "Deux francs."
+      ],
+      [
+        "Que va payer la vente ?",
+        "Une sortie scolaire."
+      ]
+    ]
+  },
+  "a2-l10": {
+    "genre": "Appel aux bénévoles",
+    "text": "Vous avez déjà trié des vêtements ? Notre association cherche trois personnes pour samedi matin. Retrouvez Karim à 9 h au dépôt. Séparez les pulls des pantalons. Placez les habits abîmés dans le sac rouge. La collecte se termine à midi.",
+    "questions": [
+      [
+        "Combien de bénévoles cherche l’association ?",
+        "Trois."
+      ],
+      [
+        "Qui faut-il retrouver ?",
+        "Karim."
+      ],
+      [
+        "Où faut-il aller ?",
+        "Au dépôt."
+      ],
+      [
+        "Que faut-il faire des habits abîmés ?",
+        "Les mettre dans le sac rouge."
+      ],
+      [
+        "À quelle heure finit la collecte ?",
+        "À midi."
+      ]
+    ]
+  },
+  "a2-l11": {
+    "genre": "Carte du midi",
+    "text": "Depuis lundi, notre restaurant propose un menu végétarien à 18 francs. Il comprend une soupe, un plat de légumes et un fruit. Nous servons ce menu pendant deux heures, de midi à 14 h. Les boissons sont en supplément.",
+    "questions": [
+      [
+        "Depuis quand ce menu existe-t-il ?",
+        "Depuis lundi."
+      ],
+      [
+        "Quel est son prix ?",
+        "18 francs."
+      ],
+      [
+        "Quel est le dessert ?",
+        "Un fruit."
+      ],
+      [
+        "À quelle heure finit le service ?",
+        "À 14 h."
+      ],
+      [
+        "Que faut-il payer en plus ?",
+        "Les boissons."
+      ]
+    ]
+  },
+  "a2-l12": {
+    "genre": "Réponse de l’atelier",
+    "text": "Bonjour Lina, votre place est libre pour la poterie samedi à 10 h. Le formulaire, vous pouvez le remplir sur place. Les outils, nous les prêtons. Apportez un tablier. Vous pourrez récupérer votre vase après la cuisson, mercredi prochain.",
+    "questions": [
+      [
+        "Quel atelier Lina a-t-elle choisi ?",
+        "La poterie."
+      ],
+      [
+        "Quand commence la séance ?",
+        "Samedi à 10 h."
+      ],
+      [
+        "Où peut-elle remplir le formulaire ?",
+        "Sur place."
+      ],
+      [
+        "Que doit-elle apporter ?",
+        "Un tablier."
+      ],
+      [
+        "Quand pourra-t-elle reprendre son vase ?",
+        "Mercredi prochain."
+      ]
+    ]
+  },
+  "a2-l13": {
+    "genre": "Note de cuisine",
+    "text": "Karim cuisine avec Alex le dimanche. Il lui montre comment préparer une salade. Alex lave les légumes et Karim coupe les tomates. Quand leurs amis arrivent, ils leur servent la salade avec du pain chaud. Le repas commence à 13 h.",
+    "questions": [
+      [
+        "Qui cuisine avec Karim ?",
+        "Alex."
+      ],
+      [
+        "Quel jour cuisinent-ils ?",
+        "Le dimanche."
+      ],
+      [
+        "Qui lave les légumes ?",
+        "Alex."
+      ],
+      [
+        "Que sert le groupe avec la salade ?",
+        "Du pain chaud."
+      ],
+      [
+        "À quelle heure commence le repas ?",
+        "À 13 h."
+      ]
+    ]
+  },
+  "a2-l14": {
+    "genre": "Programme de vacances",
+    "text": "Demain, si le bateau a des places libres, nous partirons à 9 h pour l’île. Sinon, nous suivrons le sentier du lac. Prenez un chapeau et de l’eau. Nous rentrerons à pied à 16 h. Sara",
+    "questions": [
+      [
+        "Qui a préparé le programme ?",
+        "Sara."
+      ],
+      [
+        "Où va le bateau ?",
+        "Sur l’île."
+      ],
+      [
+        "À quelle heure part-il ?",
+        "À 9 h."
+      ],
+      [
+        "Que fera le groupe si le bateau est complet ?",
+        "Il suivra le sentier du lac."
+      ],
+      [
+        "Que faut-il emporter ?",
+        "Un chapeau et de l’eau."
+      ]
+    ]
+  },
+  "a2-l15": {
+    "genre": "Message du cabinet",
+    "text": "Bonjour Lina, pour votre mal de gorge, nous avons une place cet après-midi à 15 h. Il faut que vous apportiez votre carte d’assurance. Signalez votre arrivée au premier étage. Si vous ne pouvez pas venir, prévenez-nous par téléphone avant midi.",
+    "questions": [
+      [
+        "Pourquoi Lina consulte-t-elle ?",
+        "Elle a mal à la gorge."
+      ],
+      [
+        "À quelle heure a-t-elle rendez-vous ?",
+        "À 15 h."
+      ],
+      [
+        "Quel document doit-elle apporter ?",
+        "Sa carte d’assurance."
+      ],
+      [
+        "À quel étage doit-elle aller ?",
+        "Au premier étage."
+      ],
+      [
+        "Comment peut-elle annuler ?",
+        "Par téléphone."
+      ]
+    ]
+  },
+  "a2-l16": {
+    "genre": "Témoignage du club",
+    "text": "Avant, Karim courait seul le matin. Il faisait toujours le même tour du parc. Depuis septembre, il rejoint quatre amis le mercredi soir. Ensemble, ils suivent le parcours santé et terminent par dix minutes de marche.",
+    "questions": [
+      [
+        "Avec qui Karim courait-il avant ?",
+        "Il courait seul."
+      ],
+      [
+        "Où courait-il ?",
+        "Dans le parc."
+      ],
+      [
+        "Depuis quand fait-il du sport en groupe ?",
+        "Depuis septembre."
+      ],
+      [
+        "Quel soir rejoint-il ses amis ?",
+        "Le mercredi soir."
+      ],
+      [
+        "Comment finit la séance ?",
+        "Par dix minutes de marche."
+      ]
+    ]
+  },
+  "a2-l17": {
+    "genre": "Liste de courses",
+    "text": "Sara prépare un repas pour quatre personnes. Pour faire une soupe, elle achète des carottes et des poireaux. Il reste du pain à la maison, donc elle en a assez. Elle choisit aussi quatre pommes pour le dessert.",
+    "questions": [
+      [
+        "Pour combien de personnes Sara cuisine-t-elle ?",
+        "Quatre."
+      ],
+      [
+        "Quel plat veut-elle préparer ?",
+        "Une soupe."
+      ],
+      [
+        "Quels légumes achète-t-elle ?",
+        "Des carottes et des poireaux."
+      ],
+      [
+        "Pourquoi n’achète-t-elle pas de pain ?",
+        "Elle en a assez à la maison."
+      ],
+      [
+        "Quels fruits choisit-elle ?",
+        "Des pommes."
+      ]
+    ]
+  },
+  "a2-l18": {
+    "genre": "Deux offres de logement",
+    "text": "Au village, la maison coûte 1 400 francs par mois. Elle a un jardin. En ville, l’appartement coûte 1 250 francs et possède un balcon. Il est aussi grand que la maison. Depuis la ville, le trajet au travail est plus court.",
+    "questions": [
+      [
+        "Quel logement coûte le moins cher ?",
+        "L’appartement."
+      ],
+      [
+        "Combien coûte la maison par mois ?",
+        "1 400 francs."
+      ],
+      [
+        "Où se trouve le jardin ?",
+        "Au village."
+      ],
+      [
+        "Quel logement est le plus grand ?",
+        "Les deux ont la même taille."
+      ],
+      [
+        "D’où le trajet est-il plus court ?",
+        "De la ville."
+      ]
+    ]
+  },
+  "a2-l19": {
+    "genre": "Fiche de préparation",
+    "text": "Avant son exposé, Karim choisit de faire une pause de trois minutes. Il apprend à respirer calmement, une main sur le ventre. Puis il relit sa première phrase. Il décide de laisser son téléphone dans son sac.",
+    "questions": [
+      [
+        "Que prépare Karim ?",
+        "Un exposé."
+      ],
+      [
+        "Combien de temps dure la pause ?",
+        "Trois minutes."
+      ],
+      [
+        "Où pose-t-il une main ?",
+        "Sur le ventre."
+      ],
+      [
+        "Que relit-il ?",
+        "Sa première phrase."
+      ],
+      [
+        "Où laisse-t-il son téléphone ?",
+        "Dans son sac."
+      ]
+    ]
+  },
+  "a2-l20": {
+    "genre": "Bilan d’orientation",
+    "text": "Sara a rencontré une conseillère jeudi. Elle lui a présenté trois idées de métier. Sara en retient deux, la couture et la vente. Des stages, elle voudrait en faire un dans chaque domaine. Elle apportera son dossier au prochain rendez-vous.",
+    "questions": [
+      [
+        "Qui Sara a-t-elle rencontré ?",
+        "Une conseillère."
+      ],
+      [
+        "Quel jour ?",
+        "Jeudi."
+      ],
+      [
+        "Combien d’idées a-t-elle reçues ?",
+        "Trois."
+      ],
+      [
+        "Quels domaines garde-t-elle ?",
+        "La couture et la vente."
+      ],
+      [
+        "Que va-t-elle apporter ?",
+        "Son dossier."
+      ]
+    ]
+  },
+  "a2-l21": {
+    "genre": "Offre de stage",
+    "text": "La boulangerie du Pont ne cherche plus de personnel pour le samedi. Elle propose un stage du mardi au vendredi, de 7 h à midi. Vous n’avez jamais travaillé en boulangerie ? Vous pouvez aussi postuler. Déposez votre dossier au magasin.",
+    "questions": [
+      [
+        "Quel jour n’est plus disponible ?",
+        "Le samedi."
+      ],
+      [
+        "Quel est le premier jour du stage ?",
+        "Le mardi."
+      ],
+      [
+        "À quelle heure commence le travail ?",
+        "À 7 h."
+      ],
+      [
+        "Faut-il déjà avoir de l’expérience ?",
+        "Non."
+      ],
+      [
+        "Où déposer le dossier ?",
+        "Au magasin."
+      ]
+    ]
+  },
+  "a2-l22": {
+    "genre": "Courriel du recruteur",
+    "text": "Bonjour Karim, à cause d’une panne, notre site est fermé ce matin. Envoyez votre candidature par courriel avant vendredi. Joignez votre CV et votre lettre dans un seul fichier. Nous vous appellerons lundi parce que les entretiens commencent mardi.",
+    "questions": [
+      [
+        "Pourquoi le site est-il fermé ?",
+        "À cause d’une panne."
+      ],
+      [
+        "Comment envoyer la candidature ?",
+        "Par courriel."
+      ],
+      [
+        "Quels documents faut-il joindre ?",
+        "Un CV et une lettre."
+      ],
+      [
+        "Combien de fichiers faut-il envoyer ?",
+        "Un seul."
+      ],
+      [
+        "Quand Karim recevra-t-il un appel ?",
+        "Lundi."
+      ]
+    ]
+  },
+  "a2-l23": {
+    "genre": "Carnet de préparation",
+    "text": "Pour son entretien dans une boutique, Sara a préparé trois exemples. D’abord, elle montrera le dessin de la robe. Ensuite, elle expliquera son choix de tissu. Enfin, elle présentera la robe terminée et demandera quels sont les horaires de travail.",
+    "questions": [
+      [
+        "Où se passe l’entretien ?",
+        "Dans une boutique."
+      ],
+      [
+        "Combien d’exemples Sara a-t-elle préparés ?",
+        "Trois."
+      ],
+      [
+        "Que montrera-t-elle en premier ?",
+        "Le dessin de la robe."
+      ],
+      [
+        "Quel choix va-t-elle expliquer ?",
+        "Le choix du tissu."
+      ],
+      [
+        "Que demandera-t-elle à la fin ?",
+        "Les horaires de travail."
+      ]
+    ]
+  },
+  "a2-l24": {
+    "genre": "Accueil du personnel",
+    "text": "Bienvenue Lina ! Votre première journée commence à 8 h au dépôt. Retirez votre gilet à l’accueil et portez-le dans tout le dépôt. Votre badge ouvre le vestiaire mais il ne donne pas accès au quai. Pour y aller, attendez votre responsable.",
+    "questions": [
+      [
+        "À quelle heure commence la journée ?",
+        "À 8 h."
+      ],
+      [
+        "Où faut-il prendre le gilet ?",
+        "À l’accueil."
+      ],
+      [
+        "Où faut-il le porter ?",
+        "Dans tout le dépôt."
+      ],
+      [
+        "Que peut ouvrir Lina avec le badge ?",
+        "Le vestiaire."
+      ],
+      [
+        "Qui doit-elle attendre pour aller sur le quai ?",
+        "Sa responsable."
+      ]
+    ]
+  }
+}

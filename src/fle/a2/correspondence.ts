@@ -7,15 +7,25 @@ const days = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi']
 const contacts = ['Lina', 'Karim', 'Alex', 'Sara', 'Lou']
 const channels = ['par SMS', 'par téléphone', 'par courriel', 'par message vocal', 'en personne']
 const places = ['devant la gare', 'au café du Parc', 'à la bibliothèque', 'près de la poste', 'à la maison de quartier']
+const meetingPlaces = [
+  'au magasin', 'devant l’arrêt du tram', 'devant le bâtiment B', 'au bureau des permis',
+  'au marché', 'près du pont', 'au centre du quartier', 'à la salle des fêtes',
+  'dans la cour de l’école', 'au dépôt', 'au restaurant', 'à l’atelier de poterie',
+  'à la maison', 'au bord du lac', 'devant le cabinet', 'à l’entrée du parc',
+  'au marché', 'devant la maison', 'dans la salle de cours', 'au centre d’orientation',
+  'devant la boulangerie', 'à la bibliothèque', 'devant la boutique', 'à l’accueil du dépôt',
+]
 const upper = (word: string) => word[0].toUpperCase() + word.slice(1)
 
 export function correspondence({ x, goal, problem, solution, name, index, step, id }: Context) {
-  const i = (index + step) % days.length
+  const lesson = Number(id.slice(4, 6))
+  const i = (index + step + lesson) % days.length
   const day = days[i]
-  const person = contacts[(i + 2) % 5]
-  const via = channels[(index * 3 + step) % 5]
-  const place = places[(i + index) % 5]
-  const hour = 9 + (index * 3 + step) % 8
+  const other = contacts[(i + 2) % 5]
+  const person = other === name ? 'Alex' : other
+  const via = channels[(index * 3 + step + lesson) % 5]
+  const place = index === 0 && step === 0 ? meetingPlaces[lesson - 1] : places[(i + index) % 5]
+  const hour = 9 + (index * 3 + step + lesson) % 8
   const time = hour + ' h'
   const next = (hour + 1) + ' h'
   const subject = upper(x)

@@ -472,3 +472,37 @@ test('A1 · chaque notion a ses propres phrases, sans doublons de calendrier', (
     }
   }
 })
+
+test('A2 · les 24 leçons disposent de documents, de médias et de choix cohérents', () => {
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const lessons = courses.filter(c => c.level === 'A2')
+  const documents = new Set()
+  const pictures = new Set()
+  assert.equal(lessons.length, 24)
+  for (const { id } of lessons) {
+    const topic = 'fle-' + id
+    const bank = lessonBank(topic)
+    const opening = bank.situation(bank.firstSituation)
+    pictures.add(opening.image)
+    documents.add(bank.reading(opening.id).text)
+    assert.equal(new Set(bank.images.map(w => w.image)).size, 50)
+    for (const { id } of bank.supports('task')) {
+      const scene = bank.situation(id)
+      assert.ok(scene.alt && fs.statSync(root + '/public' + scene.image).size > 500)
+    }
+    for (let i = 0; i < 50; i++) {
+      const draw = { topic, seed: i, exercise: 'text' }
+      const row = bank.questionRow(draw, i)
+      assert.equal(row[0].split('…').length, 2)
+      assert.equal(new Set(row.slice(1)).size, 3)
+      assert.doesNotMatch(row.join(' '), /@[A-Z]|undefined/)
+      assert.deepEqual(bank.questionRow({ ...draw, exercise: 'write' }, i), row)
+      const options = bank.pictureOptions({ ...draw, exercise: 'scenes' }, i)
+      assert.equal(new Set(options.map(o => o.image)).size, 3)
+      assert.ok(options.includes(bank.images[i]))
+      assert.equal(new Set(bank.questionRow({ ...draw, exercise: 'dialogue' }, i).slice(1)).size, 3)
+    }
+  }
+  assert.equal(documents.size, 24)
+  assert.equal(pictures.size, 24)
+})

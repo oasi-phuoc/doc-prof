@@ -84,7 +84,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     {rows.map((i, n) => {
       const { prompt, options, answer } = choices(questionRow(draw, i), Math.abs(seed) + n)
       return <Part key={i} title={`${n + 1}. ${prompt}`}>
-        {write ? correction ? <p className="fle-solution">{prompt!.replace('…', pairs ? answer! + '.' : answer!)}</p> : <Lines count={2} />
+        {write ? correction ? <p className="fle-solution">{prompt!.replace('…', pairs ? answer! + '.' : answer!).replace(/’ +/g, '’')}</p> : <Lines count={2} />
           : <div className="fle-options">{options.map(option => <p key={option}>
             <span>{correction && answer === option ? '✓' : '□'}</span>{option}
           </p>)}</div>}
@@ -163,7 +163,7 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
   const grammar = notion ?? sheet?.titre ?? (!['fle-a1-l01','fle-a1-l10'].includes(draw.topic) ? title : draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`)
   const heading = draw.accord ? exercise === 'images' ? title : 'Le masculin et le féminin'
     : draw.topic === 'fle-a1-l01' && (exercise === 'words' || exercise === 'images') ? 'L’identité'
-    : (skill === 'CO' || skill === 'CE') && enrichedA1 ? title
+    : (skill === 'CO' || skill === 'CE') && (enrichedA1 || notion) ? title
     : skill === 'CO' ? message(selection.id).title
     : skill ? reading(selection.id).title : ['text', 'write', 'scenes'].includes(exercise) ? grammar : title
   return <article className={`fle-activity fle-encounter fle-${exercise}`} lang="fr">
