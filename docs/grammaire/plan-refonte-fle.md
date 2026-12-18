@@ -82,6 +82,8 @@ Dans **Guide et dossier de la leçon**, choisir **Grammaire**, puis **Présenter
 | A2 · 11 · Les repères de temps | À midi, situer 11 h 55 et 12 h 20 sur la ligne du temps. | 73–74 |
 | A2 · 18 · Comparer | Lire les durées de deux trajets. Inverser leur ordre. Comparer deux durées identiques. | 87–88 |
 
+La [charte graphique des exercices FLE](charte-images-fle.md) s’applique au vocabulaire, à la grammaire et à la communication. Les illustrations existantes des pages de théorie sont conservées.
+
 ### Suivi des illustrations de théorie
 
 Les **20 leçons A1** couvrent 26 notions sur 52 pages. Chaque notion présente une situation dans « Je découvre » puis deux ou trois exemples dans « J’utilise ». Les **79 illustrations** ont été créées séparément, avec un fond transparent. Les répliques restent dans la fiche. Pour faire parler le groupe, masquer les réponses lors de la présentation et demander quel détail de l’image aide à choisir les mots.

@@ -82,5 +82,47 @@
     "@N veut @A. Je connais les horaires et je … donne à @N.|les|le|la",
     "Voici la réponse pour @B. Je …envoie par courriel.|l’|la|les",
     "Pour @A, vous choisissez un atelier. Vous … réservez pour samedi.|le|les|la"
+  ],
+  "a2-l13": [
+    "Je propose à ma sœur de @A. Je … explique mon idée.|lui|leur|la",
+    "Pour @B, j’écris à mes voisins. Je … demande de venir.|leur|lui|les",
+    "@N veut @A. Je téléphone à son ami et je … parle du projet.|lui|leur|le",
+    "Mes parents savent que @P. Je … envoie un message.|leur|lui|les",
+    "Pour @B, nous répondons au professeur. Nous … proposons une date.|lui|leur|le"
+  ],
+  "a2-l14": [
+    "Si @P, nous … @B. (pouvoir au futur)|pourrons|pourrions|pourras",
+    "Si vous … assez de temps, vous pourrez @A.|avez|aurez|auriez",
+    "Si le groupe veut @A, je … les horaires ce soir. (vérifier au futur)|vérifierai|vérifieras|vérifiais",
+    "Pour @B, @N nous aidera si nous … son aide.|demandons|demanderons|demanderions",
+    "Si tu veux @A, tu … le temps demain. (avoir au futur)|auras|aura|aurais"
+  ],
+  "a2-l15": [
+    "Pour @A, il faut que je … au cabinet. (aller)|aille|vais|aller",
+    "Il faut que vous … comment @B. (savoir)|sachiez|savez|savoir",
+    "Il faut que @N … expliquer pourquoi @P. (pouvoir)|puisse|peut|pouvoir",
+    "Pour @B, il faut que nous … un peu de temps. (avoir)|ayons|avons|avoir",
+    "Pour @A, il faut que tu … attention aux horaires. (faire)|fasses|fais|faire"
+  ],
+  "a2-l16": [
+    "Avant, pour @A, je … tôt chaque matin. (partir à l’imparfait)|partais|partait|partirai",
+    "Chaque semaine, nous … de @A. (essayer à l’imparfait)|essayions|essayons|essayaient",
+    "À cette époque, @N … souvent @B. (devoir à l’imparfait)|devait|devais|doit",
+    "Quand vous étiez au club, vous … @A le dimanche. (aimer à l’imparfait)|aimiez|aimez|aimaient",
+    "Autrefois, mes amis … à la maison pour @B. (venir à l’imparfait)|venaient|venait|viendront"
+  ],
+  "a2-l17": [
+    "Le but de cette sortie est clair. Je vais au marché … @A.|pour|donc|car",
+    "Je veux @A. Je prépare … une liste de courses.|donc|pour|parce que",
+    "Je demande un conseil … @B.|pour|donc|mais",
+    "On sait que @P. On va … @B.|donc|pour|car",
+    "@N a une idée … @A sans trop dépenser.|pour|donc|parce que"
+  ],
+  "a2-l18": [
+    "On veut @A. La première rue est … calme que la seconde. (=)|aussi|plus|moins",
+    "@N veut @A. Le centre est … animé que le village. (+)|plus|aussi|moins",
+    "Pour @B, le bus est … cher que le taxi. (−)|moins|plus|aussi",
+    "On aimerait @A. Les deux quartiers sont … verts l’un que l’autre. (=)|aussi|plus|moins",
+    "Pour @B, ce trajet de dix minutes est … court que celui de vingt minutes.|plus|moins|aussi"
   ]
 }

@@ -145,6 +145,8 @@ Dans une phrase annotée, reprendre le code du projet quand il aide à repérer 
 
 ## 4. Illustrations utiles et personnages variés
 
+La [charte graphique des exercices FLE](charte-images-fle.md) s’applique au vocabulaire, à la grammaire et à la communication. Les illustrations existantes des pages de théorie sont conservées.
+
 - Créer **une seule illustration par génération**, avec son propre fichier source. Ne jamais générer une planche à découper. Pour conserver un personnage, utiliser une image individuelle comme référence. En cas de défaut, refaire uniquement la scène concernée.
 - Exporter chaque image entière en WebP transparent. Laisser de la marge autour des mains, des objets et des visages. Vérifier le geste et les détails utiles à la taille de la fiche. Conserver les questions et les réponses en texte modifiable.
 - Ajouter une image, un dessin simple ou un schéma quand il répond à une question de lecture. Un dessin montre la place d’un objet. Une frise montre l’ordre de deux actions. Un dialogue court et ses interlocuteurs aident à comprendre « tu » et « vous ». Un tableau suffit quand le point à observer est une terminaison.

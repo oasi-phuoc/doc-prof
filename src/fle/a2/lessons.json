@@ -1294,5 +1294,653 @@
       "le hockey",
       "l’escalade"
     ]
+  },
+  "a2-l13": {
+    "alt": "Karim prépare des légumes avec un ami.",
+    "title": "Partager ses loisirs",
+    "cases": [
+      [
+        "la salade",
+        "le couteau",
+        "préparer une salade avec un ami",
+        "le couteau coupe mal",
+        "emprunter un couteau de cuisine"
+      ],
+      [
+        "la guitare",
+        "la corde",
+        "jouer de la guitare en famille",
+        "une corde est cassée",
+        "acheter une corde au magasin"
+      ],
+      [
+        "la randonnée",
+        "la carte",
+        "organiser une randonnée",
+        "la carte est ancienne",
+        "vérifier le chemin sur le téléphone"
+      ],
+      [
+        "la photographie",
+        "le chargeur",
+        "découvrir la photographie",
+        "le chargeur de l’appareil est introuvable",
+        "emprunter un chargeur"
+      ],
+      [
+        "le puzzle",
+        "la table",
+        "finir un puzzle en famille",
+        "la table est trop petite",
+        "libérer le bureau"
+      ],
+      [
+        "le tricot",
+        "le pull",
+        "présenter son tricot au club",
+        "le pull est trop court",
+        "ajouter quelques rangs"
+      ],
+      [
+        "le dessin",
+        "la gomme",
+        "finir un dessin avec une amie",
+        "la gomme est perdue",
+        "demander une gomme au voisin"
+      ],
+      [
+        "le jardinage",
+        "la pluie",
+        "faire du jardinage avec les voisins",
+        "la pluie est annoncée",
+        "reporter la rencontre au lendemain"
+      ],
+      [
+        "le pain",
+        "la farine",
+        "faire du pain avec son frère",
+        "la farine manque",
+        "passer au magasin"
+      ],
+      [
+        "le jeu de société",
+        "le dé",
+        "organiser une soirée de jeux de société",
+        "le dé manque dans la boîte",
+        "prendre le dé d’un autre jeu"
+      ]
+    ],
+    "extra": [
+      "la tasse",
+      "la cuillère",
+      "le saladier",
+      "la casserole",
+      "la louche",
+      "le verre",
+      "la fourchette",
+      "le bol",
+      "l’assiette",
+      "la poêle",
+      "la lecture",
+      "la danse",
+      "la peinture",
+      "la couture",
+      "le jeu de cartes",
+      "le billard",
+      "le bricolage",
+      "la promenade",
+      "le karaoké",
+      "le pique-nique",
+      "le riz",
+      "le poulet",
+      "la soupe",
+      "le fromage",
+      "le poisson",
+      "les pâtes",
+      "le yaourt",
+      "le sandwich",
+      "le beurre",
+      "le miel"
+    ]
+  },
+  "a2-l14": {
+    "alt": "Sara prépare une excursion au bord du lac.",
+    "title": "Adapter ses vacances",
+    "cases": [
+      [
+        "le lac",
+        "le bateau",
+        "faire une excursion au bord du lac",
+        "le bateau est complet",
+        "suivre le chemin à pied"
+      ],
+      [
+        "la plage",
+        "le vent",
+        "passer la journée à la plage",
+        "le vent est trop fort",
+        "chercher une plage à l’abri"
+      ],
+      [
+        "la montagne",
+        "le brouillard",
+        "monter en montagne",
+        "le brouillard cache le chemin",
+        "rester au village"
+      ],
+      [
+        "le camping",
+        "la tente",
+        "dormir au camping",
+        "la tente est déchirée",
+        "louer une caravane"
+      ],
+      [
+        "le château",
+        "le pont",
+        "visiter un château",
+        "le pont est fermé",
+        "passer par la route du village"
+      ],
+      [
+        "la forêt",
+        "l’orage",
+        "se promener en forêt",
+        "un orage approche",
+        "annuler la promenade"
+      ],
+      [
+        "le musée",
+        "le billet",
+        "visiter le musée",
+        "le billet est pour demain",
+        "modifier la réservation"
+      ],
+      [
+        "la cascade",
+        "le sentier",
+        "photographier la cascade",
+        "le sentier est barré",
+        "choisir un autre point de vue"
+      ],
+      [
+        "la gare",
+        "le taxi",
+        "rejoindre la gare",
+        "le taxi est en retard",
+        "prendre le bus"
+      ],
+      [
+        "le vélo",
+        "le pneu",
+        "partir à vélo",
+        "le pneu est crevé",
+        "faire réparer le vélo"
+      ]
+    ],
+    "extra": [
+      "la rivière",
+      "la mer",
+      "la colline",
+      "le champ",
+      "le glacier",
+      "l’île",
+      "la grotte",
+      "le rocher",
+      "le potager",
+      "le ponton",
+      "la neige",
+      "le soleil",
+      "la pluie",
+      "le nuage",
+      "la grêle",
+      "l’arc-en-ciel",
+      "l’éclair",
+      "la tempête",
+      "le flocon",
+      "le givre",
+      "le bus",
+      "le métro",
+      "le tram",
+      "la voiture",
+      "la moto",
+      "le train",
+      "la trottinette",
+      "le camion",
+      "le téléphérique",
+      "le scooter"
+    ]
+  },
+  "a2-l15": {
+    "alt": "Lina parle de son mal de gorge en consultation.",
+    "title": "Expliquer un problème de santé",
+    "cases": [
+      [
+        "le cou",
+        "le médecin",
+        "montrer au médecin où le cou fait mal",
+        "le médecin habituel est absent",
+        "contacter le cabinet de garde"
+      ],
+      [
+        "la cheville",
+        "les béquilles",
+        "faire examiner une cheville",
+        "les béquilles sont trop hautes",
+        "demander un réglage au spécialiste"
+      ],
+      [
+        "la dent",
+        "le dentiste",
+        "faire contrôler une dent",
+        "le dentiste ne répond pas",
+        "laisser un message au cabinet"
+      ],
+      [
+        "la fièvre",
+        "le thermomètre",
+        "surveiller la fièvre",
+        "le thermomètre ne fonctionne plus",
+        "demander un thermomètre à la pharmacie"
+      ],
+      [
+        "la toux",
+        "le téléphone",
+        "décrire une toux au médecin",
+        "le téléphone est déchargé",
+        "emprunter le téléphone du voisin"
+      ],
+      [
+        "la main",
+        "le pansement",
+        "faire soigner une coupure à la main",
+        "le pansement est mouillé",
+        "demander conseil au personnel soignant"
+      ],
+      [
+        "le dos",
+        "la chaise",
+        "parler de douleurs au dos",
+        "la chaise de travail est trop basse",
+        "signaler le problème au responsable"
+      ],
+      [
+        "la pharmacie",
+        "l’ordonnance",
+        "aller à la pharmacie",
+        "l’ordonnance est restée à la maison",
+        "retourner chercher le document"
+      ],
+      [
+        "le genou",
+        "la radiographie",
+        "faire contrôler un genou",
+        "la radiographie est introuvable",
+        "demander une copie à l’hôpital"
+      ],
+      [
+        "l’hôpital",
+        "la carte d’assurance",
+        "aller à un rendez-vous à l’hôpital",
+        "la carte d’assurance est perdue",
+        "contacter son assurance"
+      ]
+    ],
+    "extra": [
+      "la pommade",
+      "la boîte de médicaments",
+      "le masque",
+      "le comprimé",
+      "la seringue",
+      "le plâtre",
+      "le pilulier",
+      "la bouillotte",
+      "la trousse de secours",
+      "le stéthoscope",
+      "la bouche",
+      "le pied",
+      "le nez",
+      "le bras",
+      "le coude",
+      "le poignet",
+      "la jambe",
+      "l’épaule",
+      "la tête",
+      "les yeux",
+      "la vendeuse",
+      "le boulanger",
+      "le serveur",
+      "la journaliste",
+      "le cuisinier",
+      "le facteur",
+      "le menuisier",
+      "le jardinier",
+      "le peintre",
+      "la secrétaire"
+    ]
+  },
+  "a2-l16": {
+    "alt": "Karim fait des exercices sur un parcours sportif.",
+    "title": "Parler de ses habitudes sportives",
+    "cases": [
+      [
+        "le parc",
+        "le sentier",
+        "faire des exercices au parc",
+        "le sentier est fermé",
+        "suivre le parcours près du lac"
+      ],
+      [
+        "la course",
+        "les chaussures",
+        "reprendre la course à pied",
+        "les chaussures sont trop petites",
+        "essayer une autre paire"
+      ],
+      [
+        "la natation",
+        "la piscine",
+        "reprendre la natation",
+        "la piscine est en travaux",
+        "se renseigner au centre sportif"
+      ],
+      [
+        "le football",
+        "le ballon",
+        "jouer au football le mercredi",
+        "le ballon est dégonflé",
+        "demander une pompe au club"
+      ],
+      [
+        "le vélo",
+        "le casque",
+        "faire du vélo chaque matin",
+        "le casque est abîmé",
+        "remplacer le casque"
+      ],
+      [
+        "la gymnastique",
+        "le tapis",
+        "faire de la gymnastique",
+        "le tapis glisse",
+        "changer de tapis"
+      ],
+      [
+        "la randonnée",
+        "la montagne",
+        "reprendre la randonnée",
+        "la montagne est sous la neige",
+        "marcher dans la vallée"
+      ],
+      [
+        "le tennis",
+        "la pluie",
+        "jouer au tennis le soir",
+        "la pluie continue",
+        "réserver un terrain couvert"
+      ],
+      [
+        "le ski",
+        "la neige",
+        "faire du ski le dimanche",
+        "la neige manque",
+        "organiser une sortie à pied"
+      ],
+      [
+        "le yoga",
+        "la salle de sport",
+        "essayer le yoga en groupe",
+        "la salle de sport est complète",
+        "réserver la séance suivante"
+      ]
+    ],
+    "extra": [
+      "le judo",
+      "la boxe",
+      "le cyclisme",
+      "le hockey",
+      "l’escalade",
+      "le kayak",
+      "le patinage",
+      "le rugby",
+      "le basketball",
+      "le karaté",
+      "la veste",
+      "le pantalon",
+      "la chemise",
+      "le pull",
+      "le short",
+      "la casquette",
+      "le manteau",
+      "les gants",
+      "l’écharpe",
+      "le bonnet",
+      "le cou",
+      "la cheville",
+      "la bouche",
+      "le genou",
+      "le pied",
+      "le nez",
+      "le bras",
+      "le coude",
+      "la dent",
+      "la main"
+    ]
+  },
+  "a2-l17": {
+    "alt": "Sara compare des légumes et des biscuits.",
+    "title": "Composer un repas équilibré",
+    "cases": [
+      [
+        "le panier",
+        "le biscuit",
+        "remplir un panier de légumes",
+        "il ne reste que des biscuits à la maison",
+        "acheter des légumes au marché"
+      ],
+      [
+        "la pomme",
+        "le yaourt",
+        "prendre une pomme au goûter",
+        "le yaourt est déjà sucré",
+        "choisir un yaourt nature"
+      ],
+      [
+        "le sandwich",
+        "la salade",
+        "préparer un sandwich aux légumes",
+        "la salade est fanée",
+        "ajouter du concombre"
+      ],
+      [
+        "la soupe",
+        "la carotte",
+        "cuisiner une soupe",
+        "une seule carotte reste au frigo",
+        "compléter avec des courgettes"
+      ],
+      [
+        "le poisson",
+        "le four",
+        "cuire du poisson au four",
+        "le four est en panne",
+        "choisir une cuisson à la vapeur"
+      ],
+      [
+        "le lait",
+        "le chocolat",
+        "préparer du lait au chocolat",
+        "le chocolat est très sucré",
+        "utiliser du cacao sans sucre"
+      ],
+      [
+        "le riz",
+        "le brocoli",
+        "préparer du riz avec des légumes",
+        "le brocoli manque",
+        "remplacer le brocoli par des petits pois"
+      ],
+      [
+        "la banane",
+        "le sac à dos",
+        "emporter une banane en balade",
+        "le sac à dos est plein",
+        "mettre le fruit dans une poche"
+      ],
+      [
+        "les pâtes",
+        "la tomate",
+        "faire des pâtes à la tomate",
+        "les tomates sont encore vertes",
+        "choisir une sauce aux champignons"
+      ],
+      [
+        "la poire",
+        "le gâteau",
+        "proposer une poire au dessert",
+        "le gâteau prévu est trop riche",
+        "servir des fruits frais"
+      ]
+    ],
+    "extra": [
+      "le raisin",
+      "la fraise",
+      "l’orange",
+      "le kiwi",
+      "la mangue",
+      "le melon",
+      "l’abricot",
+      "la cerise",
+      "le citron",
+      "l’ananas",
+      "le concombre",
+      "la pomme de terre",
+      "la courgette",
+      "l’oignon",
+      "le poivron",
+      "le chou",
+      "l’aubergine",
+      "le radis",
+      "le poireau",
+      "le champignon",
+      "le café",
+      "le thé",
+      "le jus d’orange",
+      "la citronnade",
+      "la tisane",
+      "le chocolat chaud",
+      "l’eau gazeuse",
+      "le sirop",
+      "la limonade",
+      "le smoothie"
+    ]
+  },
+  "a2-l18": {
+    "alt": "Lina compare deux logements.",
+    "title": "Comparer la ville et la campagne",
+    "cases": [
+      [
+        "la maison",
+        "l’immeuble",
+        "comparer une maison et un appartement",
+        "l’immeuble donne sur une rue bruyante",
+        "visiter la maison au calme"
+      ],
+      [
+        "le jardin",
+        "le balcon",
+        "trouver un logement avec jardin",
+        "le balcon actuel est trop petit",
+        "chercher une maison au village"
+      ],
+      [
+        "la gare",
+        "le train",
+        "habiter près de la gare",
+        "le train passe tôt le matin",
+        "choisir une chambre côté cour"
+      ],
+      [
+        "l’école",
+        "le bus",
+        "vivre près de l’école",
+        "le bus scolaire passe rarement",
+        "comparer les trajets à pied"
+      ],
+      [
+        "la forêt",
+        "le sentier",
+        "vivre près de la forêt",
+        "le sentier est mal éclairé",
+        "repérer un chemin plus sûr"
+      ],
+      [
+        "le vélo",
+        "la piste cyclable",
+        "aller au travail à vélo",
+        "la piste cyclable est loin du village",
+        "essayer un trajet depuis le centre"
+      ],
+      [
+        "la bibliothèque",
+        "le livre",
+        "fréquenter la bibliothèque du village",
+        "le livre recherché se trouve en ville",
+        "demander un prêt entre bibliothèques"
+      ],
+      [
+        "le marché",
+        "la voiture",
+        "faire les courses au marché",
+        "la voiture est en panne",
+        "tester la navette du village"
+      ],
+      [
+        "le parc",
+        "le banc",
+        "trouver un parc tranquille",
+        "le banc est près de la route",
+        "chercher une place sous les arbres"
+      ],
+      [
+        "le garage",
+        "le parking",
+        "louer un garage au centre",
+        "le parking voisin coûte cher",
+        "comparer les prix du quartier"
+      ]
+    ],
+    "extra": [
+      "la cave",
+      "le salon",
+      "la fenêtre",
+      "le toit",
+      "la cuisine",
+      "la porte",
+      "la chambre",
+      "le couloir",
+      "le mur",
+      "le grenier",
+      "la poste",
+      "la banque",
+      "la mairie",
+      "la pharmacie",
+      "le cinéma",
+      "la piscine",
+      "la fontaine",
+      "la boulangerie",
+      "l’hôpital",
+      "le restaurant",
+      "le métro",
+      "le taxi",
+      "le tram",
+      "la moto",
+      "le bateau",
+      "la trottinette",
+      "le camion",
+      "le téléphérique",
+      "le scooter",
+      "la camionnette"
+    ]
   }
 }

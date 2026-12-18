@@ -1,3 +1,4 @@
+import scenes from './scenes.json'
 import lessons from './lessons.json'
 import words from './words.json'
 import grammar from './grammar.json'
@@ -33,17 +34,18 @@ export function a2Content(course: Course) {
 
   const activities = patterns[course.id].flatMap((pattern, step) => cases.map(([x, y, goal, problem, solution], index) => {
     const id = `${course.id}-${step + 1}-${index + 1}`
-    const name = names[(index + 3 * step) % names.length]
+    const opening = !index && !step
+    const name = opening ? alt.split(" ")[0] : names[(index + 3 * step) % names.length]
     const context = { x, y, goal, problem, solution, name, index, step, id }
     const { reading, message, role, dialogue } = correspondence(context)
     const values: Record<string, string> = { X: x, Y: y, A: goal, B: solution, P: problem, N: name }
     const row = pattern.replace(/@([XYABPN])/g, (_, k) => values[k])
       .replace(/\b(de|que) ([aeiouéèê])/gi, (_, w, vowel) => w.slice(0, -1) + '’' + vowel)
       .split('|')
-    const opening = !index && !step
-    const image = opening ? `/lib/images/grammaire/fle/parcours/${course.id}.webp`
+    const scene = scenes[id as keyof typeof scenes]
+    const image = scene || opening ? `/lib/images/grammaire/fle/parcours/${scene?.[0] ?? course.id}.webp`
       : step < 2 ? media[step ? y : x][0] : ''
-    const situation = { ...role, id, image, alt: opening ? alt : step ? y : x }
+    const situation = { ...role, id, image, alt: scene?.[1] ?? (opening ? alt : step ? y : x) }
     return { situation, message, reading, row, dialogue }
   }))
   return {

@@ -1,0 +1,32 @@
+# Images des exercices de FLE
+
+Cette charte concerne les trois parties **Vocabulaire, Grammaire et Communication** pour tous les niveaux. Conservez les illustrations actuelles de la théorie.
+
+## Trois repères visuels
+
+Les trois illustrations ci-dessous reprennent individuellement les références fournies pour la refonte. Elles sont aussi utilisées dans les activités A2.
+
+| Lieu et repère | Action unique | Interaction |
+| --- | --- | --- |
+| ![Une voyageuse vérifie l’heure sur le quai.](../../public/lib/images/grammaire/fle/parcours/a2-l02-train.webp) | ![Une femme se déplace à vélo.](../../public/lib/images/grammaire/fle/parcours/a2-l02-velo.webp) | ![Deux personnes écoutent une chanteuse.](../../public/lib/images/grammaire/fle/parcours/a2-l07-concert.webp) |
+| L’horloge, le train et la valise situent la scène. Le regard de la voyageuse conduit à l’horloge. | Les roues, les mains, les pédales et les pieds sont visibles. La silhouette entière reste lisible en petit. | Les regards relient le public à la scène. Le micro et les projecteurs suffisent à faire comprendre le concert. |
+
+## Dessin et couleurs
+
+- Visez le réalisme d’une illustration éditoriale pour adultes. Dessinez des corps proportionnés, des visages expressifs et des gestes possibles. Préservez le grain fin du papier, les traits délicats, les matières et les ombres douces. Évitez les traits noirs épais, les yeux agrandis et les effets de figurine 3D.
+- Privilégiez une lumière naturelle et chaude, avec de l’ocre, de la terre cuite, du beige, du bleu et du vert sourd. Gardez des carnations naturelles. Variez les personnes, les âges, les tenues et les rôles.
+- Détourez les objets et les scènes sur un fond réellement transparent, y compris entre les bras et dans les ouvertures. Gardez uniquement les parties du décor nécessaires. Écartez les emblèmes nationaux, marques, textes intégrés et bordures.
+
+## Selon l’exercice
+
+- **Vocabulaire** — Illustrez un mot concret par un objet entier ou un geste facile à nommer. Donnez aux trois choix un cadrage et une importance comparables. Pour un métier, montrez la personne en train de travailler.
+- **Grammaire** — Faites voir l’indice utile dans la phrase. Si deux images opposent un détail, gardez le même lieu, la même personne et le même point de vue. Changez seulement l’indice travaillé. Gardez la réponse dans le corrigé.
+- **Communication** — Montrez qui agit, avec qui et où. Orientez les regards et les mains vers l’objet du dialogue. Réutilisez le même visuel pour les pages liées au même échange. Le texte précise les détails qui ne se voient pas.
+
+## Production et contrôle
+
+1. Choisissez l’un des trois repères ci-dessus comme référence graphique. Décrivez l’action, le sujet et les objets nécessaires à la nouvelle scène.
+2. Générez une illustration à la fois et conservez chaque original séparément. Toute planche à découper est exclue.
+3. Vérifiez les bras, les mains, le sens du geste, les regards et les points de contact. Refaites individuellement une scène incorrecte.
+4. Exportez un WebP avec transparence. Contrôlez le détourage sur fond clair et foncé, puis la lisibilité à la taille des trois choix sur la fiche et en niveaux de gris.
+5. Associez le fichier à la notion, au mot ou au parcours. Vérifiez la légende, le son, les autres choix et le corrigé. Une correction dans la banque FLE doit rester locale aux exercices concernés.
