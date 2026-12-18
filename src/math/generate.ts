@@ -1898,6 +1898,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         else append(blocks)
       }
       let preceding: WorksheetBlock[] = []
+      const configIndex = index
       worksheet.blocks.forEach((block, index) => {
         const sourceBlockIndex = block.sourceBlockIndex ?? index
         if (!hasFullPageContent(block)) {
@@ -1924,7 +1925,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             ? paginateSanteWorksheet(sheet, logisticsLayout?.a5 ?? page.worksheetPaper === 'a5')
             : paginateCommunicationQuestions(sheet)
           out.push(...parts.map(part => ({
-            ...part, domain: page.domain, configIndex: index, isContinuation: continuation || part.isContinuation,
+            ...part, domain: page.domain, configIndex, isContinuation: continuation || part.isContinuation,
           })))
           continuation = true
           return

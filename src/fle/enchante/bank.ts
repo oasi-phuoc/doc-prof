@@ -1,3 +1,4 @@
+import { a2Content } from '../a2/practice'
 import { parcours } from '../parcours'
 import { accordEntries, accordTitles, type Accord } from './accords'
 import { createRng, shuffle } from '@/math/rng'
@@ -16,7 +17,7 @@ import shopDialogues from '../achats/dialogues.json'
 import shopReadings from '../achats/lectures.json'
 import shopMessages from '../achats/oral.json'
 import shopScenes from '../achats/situations.json'
-import { fleSheets } from '@/grammaire/theory/fle/course'
+import { courses, fleSheets } from '@/grammaire/theory/fle/course'
 
 export const skills = ['CO', 'CE', 'PO', 'PE'] as const
 export type Practice = 'words' | 'images' | 'scenes' | 'text' | 'write' | 'dialogue'
@@ -53,6 +54,7 @@ export function sample(length: number, count: number, seed: number, previous: nu
 
 type Scene = Omit<typeof situations[number], 'sheet'> & { image: string }
 type Content = {
+  grammar?: string
   title: string
   pairs?: ReturnType<typeof accordEntries>
   images: Array<typeof shopImages[number] & { group: string; secondSentence?: string }>
@@ -169,7 +171,17 @@ const agreements = { nationalites: agreementBank('nationalites'), metiers: agree
 
 const otherBanks = Object.fromEntries(Object.entries(parcours).map(([topic, data]) => [topic, createBank(data)]))
 
+const a2Banks = new Map<string, ReturnType<typeof createBank>>()
+
 export function lessonBank(topic: string, accord?: Accord) {
+  if (topic.startsWith('fle-a2-l')) {
+    if (!a2Banks.has(topic)) {
+      const course = courses.find(c => 'fle-' + c.id === topic)
+      const content = course && a2Content(course)
+      if (content) a2Banks.set(topic, createBank(content))
+    }
+    return a2Banks.get(topic)
+  }
   if (topic === 'fle-a1-l01') return accord ? agreements[accord] : introductions
   if (topic === 'fle-a1-l10') return shopping
   return otherBanks[topic]

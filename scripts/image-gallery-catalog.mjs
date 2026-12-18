@@ -88,6 +88,11 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       }
     }
   }
+  for (const [id, lesson] of Object.entries(read(root, 'src/fle/a2/lessons.json', {}))) {
+    add('/lib/images/grammaire/fle/parcours/' + id + '.webp', {
+      labels: [lesson.alt], types: ['Scène'], themes: ['Grammaire', 'FLE A2'], keywords: [lesson.title],
+    })
+  }
   for (const level of ['a1', 'a2']) {
     for (const sheet of read(root, `src/grammaire/theory/fle/${level}.json`)) {
       for (const { image, alt } of [sheet, ...sheet.exemples]) {

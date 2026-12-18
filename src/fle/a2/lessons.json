@@ -1,0 +1,110 @@
+{
+  "a2-l01": {
+    "alt": "Karim vérifie le tambour du lave-linge avec le vendeur.",
+    "title": "Acheter et retourner un produit",
+    "cases": [
+      [
+        "le lave-linge",
+        "la facture",
+        "acheter un lave-linge d’occasion",
+        "le tambour fait du bruit",
+        "demander une réparation avec la facture"
+      ],
+      [
+        "le téléphone",
+        "le chargeur",
+        "tester un téléphone reconditionné",
+        "le chargeur manque",
+        "obtenir un chargeur compatible"
+      ],
+      [
+        "le frigo",
+        "la porte",
+        "installer un frigo dans la cuisine",
+        "la porte ferme mal",
+        "changer le joint de la porte"
+      ],
+      [
+        "la cafetière",
+        "le colis",
+        "renvoyer une cafetière",
+        "le colis est ouvert",
+        "prendre une photo du colis"
+      ],
+      [
+        "le four",
+        "le ticket de caisse",
+        "échanger un four trop large",
+        "le ticket de caisse est perdu",
+        "fournir un double du ticket de caisse"
+      ],
+      [
+        "la télévision",
+        "la télécommande",
+        "essayer une télévision",
+        "la télécommande ne répond pas",
+        "remplacer les piles de la télécommande"
+      ],
+      [
+        "le vélo",
+        "le pneu",
+        "acheter un vélo pour le travail",
+        "le pneu arrière est usé",
+        "négocier le prix du pneu"
+      ],
+      [
+        "la lampe",
+        "l’ampoule",
+        "rapporter une lampe",
+        "l’ampoule clignote",
+        "tester une autre ampoule"
+      ],
+      [
+        "l’ordinateur",
+        "le clavier",
+        "commander un ordinateur portable",
+        "le clavier est en allemand",
+        "choisir un clavier français"
+      ],
+      [
+        "le canapé",
+        "le camion",
+        "faire livrer un canapé",
+        "le camion ne passe pas dans la rue",
+        "réserver un camion plus petit"
+      ]
+    ],
+    "extra": [
+      "le prix",
+      "la carte bancaire",
+      "le portefeuille",
+      "la monnaie",
+      "le reçu",
+      "le billet de banque",
+      "la pièce de monnaie",
+      "la caisse enregistreuse",
+      "le distributeur de billets",
+      "la carte de crédit",
+      "le stylo",
+      "le dossier",
+      "le formulaire",
+      "l’enveloppe",
+      "le timbre",
+      "la signature",
+      "la photocopie",
+      "le tampon",
+      "le classeur",
+      "le calendrier",
+      "la table",
+      "la chaise",
+      "le fauteuil",
+      "l’armoire",
+      "le coussin",
+      "le miroir",
+      "le lit",
+      "le tapis",
+      "la commode",
+      "la couverture"
+    ]
+  }
+}

@@ -155,15 +155,15 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
 
 export function EncounterPage({ draw, correction }: { draw: Draw; correction: boolean }) {
   const { skill, exercise, selection, avoir } = draw
-  const { title, message, reading } = bankOf(draw)
+  const { title, message, reading, grammar: notion } = bankOf(draw)
   const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
-  const grammar = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic) ? title : draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`
+  const grammar = notion ?? (!['fle-a1-l01','fle-a1-l10'].includes(draw.topic) ? title : draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`)
   const heading = draw.accord ? exercise === 'images' ? title : 'Le masculin et le féminin'
     : draw.topic === 'fle-a1-l01' && (exercise === 'words' || exercise === 'images') ? 'L’identité'
     : skill === 'CO' ? message(selection.id).title
     : skill ? reading(selection.id).title : ['text', 'write', 'scenes'].includes(exercise) ? grammar : title
   return <article className={`fle-activity fle-encounter fle-${exercise}`} lang="fr">
-    <header><b>FLE A1 · {title}　/　{label}</b>
+    <header><b>FLE {notion ? 'A2' : 'A1'} · {title}　/　{label}</b>
       <b>{correction && 'Corrigé '}{skill && exercise === 'task' && `${skills.indexOf(skill) + 1} / 4`}</b>
     </header>
     <h2>{heading}</h2>

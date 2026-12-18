@@ -1,0 +1,55 @@
+import lessons from './lessons.json'
+import words from './words.json'
+import grammar from './grammar.json'
+import { correspondence } from './correspondence'
+import type { Course } from '@/grammaire/theory/fle/course'
+
+const media: Record<string, string[]> = words
+const patterns: Record<string, string[]> = grammar
+const names = ['Nora', 'Ali', 'Eva', 'Sami', 'Léa', 'Diego', 'Kim', 'Inès', 'Noé', 'Maya']
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const frames = [
+  'Sur la photo, je reconnais @.', 'Je montre @ à mon voisin.', 'Dans le catalogue, nous cherchons @.',
+  'Sur cette affiche, on voit @.', 'Pouvez-vous me montrer @ ?', 'Je dessine @ dans mon carnet.',
+  'Sur ma fiche, je dois entourer @.', 'Je choisis la photo qui représente @.',
+  'Lina a choisi une carte qui montre @.', 'Pour mon exposé, je présente @.',
+]
+
+function card(word: string, sentence: string) {
+  const [image, audio] = media[word]!
+  return { word, image, audio, sentence, group: 'illustrations' }
+}
+
+// Chaque dossier se travaille en cinq étapes indépendantes. Les dix premiers
+// parcours présentent le projet et les dix suivants traitent un imprévu.
+export function a2Content(course: Course) {
+  const lesson = lessons[course.id as keyof typeof lessons]
+  if (!lesson) return
+  const { title, cases, extra, alt } = lesson
+  const images = cases.flatMap(([x, y, goal, problem, solution]) => [
+    card(x, `Je voudrais ${goal}.`), card(y, `${cap(problem)}. Je propose de ${solution}.`.replace(/\bde ([aeiouéèê])/i, 'd’$1')),
+  ])
+  extra.forEach((word, i) => images.push(card(word, frames[i % frames.length].replace('@', word))))
+
+  const activities = patterns[course.id].flatMap((pattern, step) => cases.map(([x, y, goal, problem, solution], index) => {
+    const id = `${course.id}-${step + 1}-${index + 1}`
+    const name = names[(index + 3 * step) % names.length]
+    const context = { x, y, goal, problem, solution, name, index, step, id }
+    const { reading, message, role, dialogue } = correspondence(context)
+    const values: Record<string, string> = { X: x, Y: y, A: goal, B: solution, P: problem, N: name }
+    const row = pattern.replace(/@([XYABPN])/g, (_, k) => values[k])
+      .replace(/\b(de|que) ([aeiouéèê])/gi, (_, w, vowel) => w.slice(0, -1) + '’' + vowel)
+      .split('|')
+    const opening = !index && !step
+    const image = opening ? `/lib/images/grammaire/fle/parcours/${course.id}.webp`
+      : step < 2 ? media[step ? y : x][0] : ''
+    const situation = { ...role, id, image, alt: opening ? alt : step ? y : x }
+    return { situation, message, reading, row, dialogue }
+  }))
+  return {
+    title, grammar: course.sheets[0].titre, images, firstWords: [0, 1, 2], firstSituation: activities[0].situation.id,
+    situations: activities.map(a => a.situation), readings: activities.map(a => a.reading),
+    messages: activities.map(a => a.message), dialogues: activities.map(a => a.dialogue),
+    grammarRows: activities.map(a => a.row),
+  }
+}
