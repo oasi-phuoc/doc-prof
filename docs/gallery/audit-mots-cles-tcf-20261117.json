@@ -4,14 +4,14 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 14296,
-    "visually_reviewed": 10754,
+    "total": 14297,
+    "visually_reviewed": 10755,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
       "Identité visuelle": 2845,
       "Gattegno": 268,
-      "Grammaire": 179,
+      "Grammaire": 180,
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 6896,
@@ -252557,6 +252557,36 @@
         "entrepôt"
       ],
       "review_note": ""
+    },
+    {
+      "path": "/lib/images/grammaire/fle/a1-l13-1-usage-2.webp",
+      "sha256": "04e044c1fe2884c0e5c1e27a6fa8a271bd19eb4b2f37f9c1a11fcc3521c00025",
+      "collection": "Grammaire",
+      "status": "visually_reviewed",
+      "previous_label": "La médecin examine la main de Sara.",
+      "previous_keywords": "La médecin examine la main de Sara. J’ai mal au genou J’ai mal à la gorge ! A1 l13 1 usage 2",
+      "current_label": "Une médecin examine la main d’une patiente",
+      "current_keywords": "médecin patiente consultation main droite douleur rougeur poignet bandage examen médical stéthoscope blouse lunettes pull vert",
+      "visual_label": "Une médecin examine la main d’une patiente",
+      "visual_keywords": [
+        "médecin",
+        "patiente",
+        "consultation",
+        "main",
+        "droite",
+        "douleur",
+        "rougeur",
+        "poignet",
+        "bandage",
+        "examen",
+        "médical",
+        "stéthoscope",
+        "blouse",
+        "lunettes",
+        "pull",
+        "vert"
+      ],
+      "review_note": "La patiente présente sa main droite. La médecin la soutient par-dessous. Le bandage est au poignet de la patiente."
     }
   ]
 }
