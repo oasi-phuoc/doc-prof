@@ -5,9 +5,9 @@
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
     "total": 14297,
-    "visually_reviewed": 10755,
+    "visually_reviewed": 10756,
     "pending": 0,
-    "not_started": 3542,
+    "not_started": 3541,
     "by_collection": {
       "Identité visuelle": 2845,
       "Gattegno": 268,
@@ -128012,16 +128012,26 @@
     },
     {
       "path": "/lib/images/vocabulaire/corps/peau.webp",
-      "sha256": "f8218469a2bd519c171433e37b735c3b2eb8502f6e314f8ae02c62f9ad967248",
+      "sha256": "7fcf9a7b73fa35830b8f84fef512a71f6c28f2353332df8cf933e8c047994a1a",
       "collection": "Vocabulaire",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "peau",
       "previous_keywords": "peau",
-      "current_label": "peau",
-      "current_keywords": "peau Peau",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Des doigts touchent la peau de l’avant-bras",
+      "current_keywords": "peau main doigts ongles toucher contact avant-bras poignet corps",
+      "visual_label": "Des doigts touchent la peau de l’avant-bras",
+      "visual_keywords": [
+        "peau",
+        "main",
+        "doigts",
+        "ongles",
+        "toucher",
+        "contact",
+        "avant-bras",
+        "poignet",
+        "corps"
+      ],
+      "review_note": "La main reste reliée au poignet et à l’avant-bras. Les quatre doigts touchent la peau, le pouce est visible derrière l’index."
     },
     {
       "path": "/lib/images/vocabulaire/corps/pied.webp",
