@@ -110,5 +110,47 @@
     "oralModel": "Bonjour, je vais en Italie. C’est toujours la porte 5 ? — Non, allez à la porte 8. — Que dois-je montrer ? — Votre passeport et votre carte d’embarquement.",
     "writing": "Votre ami attend à l’ancienne porte. Envoyez-lui le numéro de la nouvelle porte, le lieu et l’heure d’embarquement.",
     "writtenModel": "La porte a changé ! Viens à la porte 8 près du café. L’embarquement commence à 14 h 20."
+  },
+  "18": {
+    "id": "a1-deux-chambres",
+    "title": "Plus de chambre double",
+    "image": "/lib/images/fle/parcours/deux-chambres.webp",
+    "alt": "Deux voyageurs se présentent à la réception. La réceptionniste leur montre deux clés.",
+    "intro": "Deux amis arrivent au bord du lac. Ils ont besoin d’un hébergement pour deux nuits. Ils demandent une chambre pour deux personnes.",
+    "message": {"text": "Bienvenue à l’hôtel du Lac ! Pour ce soir, je n’ai plus de chambre double. J’ai deux chambres simples au deuxième étage. Elles sont côte à côte. Le petit déjeuner est compris dans le prix.", "questions": [["Comment s’appelle l’hôtel ?", "hôtel du Lac"], ["Quel type de chambre est complet ?", "chambre double"], ["Que propose la réceptionniste ?", "deux chambres simples"], ["Quel repas est compris ?", "Le petit déjeuner"]]},
+    "reading": {"genre": "Offre de l’hôtel", "text": "Hôtel du Lac • Arrivée le 12 juin. Départ le 14 juin avant 11 h. Chambres 21 et 22. Le prix est de 80 francs par chambre et par nuit. Prenez l’ascenseur à droite de la réception. La salle du petit déjeuner est au rez-de-chaussée.", "questions": [["Quel jour les amis arrivent-ils ?", "12 juin"], ["Quel jour partent-ils ?", "14 juin"], ["Quels sont les numéros des chambres ?", "21 et 22"], ["Combien coûte une chambre pour une nuit ?", "80 francs"], ["Où se trouve l’ascenseur ?", "à droite de la réception"]]},
+    "roleA": "Vous voulez une chambre double pour deux nuits. Demandez une autre solution et le prix.",
+    "roleB": "Vous êtes à la réception. Proposez deux chambres voisines. Expliquez où elles se trouvent.",
+    "oralModel": "Avez-vous une chambre double ? — Non, mais il reste deux chambres simples côte à côte au deuxième étage. — Combien coûte une chambre ? — 80 francs la nuit.",
+    "writing": "Écrivez à l’hôtel. Confirmez les deux chambres simples. Précisez vos dates et demandez l’heure du petit déjeuner.",
+    "writtenModel": "Bonjour, je confirme deux chambres simples du 12 au 14 juin. À quelle heure commence le petit déjeuner ? Merci !"
+  },
+  "19": {
+    "id": "a1-pluie-et-velo",
+    "title": "Le vélo sous la pluie",
+    "image": "/lib/images/fle/parcours/pluie-et-velo.webp",
+    "alt": "Un cycliste en veste jaune discute avec une amie qui tient un parapluie et un sac de sport.",
+    "intro": "Malik et Emma veulent faire du vélo. Il commence à pleuvoir. Ils cherchent une activité à faire à l’intérieur.",
+    "message": {"text": "Salut Emma, c’est Malik. Il pleut beaucoup et il y a du vent. Je laisse mon vélo à la maison. Tu veux faire du badminton avec moi ? On se retrouve à quinze heures devant le centre sportif.", "questions": [["Qui laisse le message ?", "Malik"], ["Quel temps fait-il ?", "Il pleut beaucoup et il y a du vent"], ["Quel sport propose Malik ?", "du badminton"], ["À quelle heure donne-t-il rendez-vous ?", "quinze heures"]]},
+    "reading": {"genre": "Programme du centre sportif", "text": "Centre sportif des Pins • Ce samedi, la piscine est fermée. La salle de badminton est libre de 15 h à 17 h. Entrée à 4 francs par personne. Le centre prête les raquettes. Apportez des chaussures propres.", "questions": [["Quel jour concerne ce programme ?", "samedi"], ["Quel endroit est fermé ?", "la piscine"], ["Quand la salle de badminton est-elle libre ?", "de 15 h à 17 h"], ["Quel est le prix par personne ?", "4 francs"], ["Que faut-il apporter ?", "des chaussures propres"]]},
+    "roleA": "Vous êtes Malik. Expliquez pourquoi vous ne faites pas de vélo. Proposez un autre sport.",
+    "roleB": "Vous êtes Emma. Vérifiez l’heure. Demandez si vous devez apporter une raquette.",
+    "oralModel": "Il pleut. On fait du badminton à la place du vélo ? — Oui, à 15 h ? Je prends ma raquette ? — Le centre prête les raquettes. Prends tes chaussures !",
+    "writing": "Prévenez le groupe. Indiquez le changement de sport, le lieu, l’heure et le matériel à prendre.",
+    "writtenModel": "Bonjour ! Pas de vélo sous la pluie aujourd’hui. On fait du badminton au centre sportif à 15 h. Prenez des chaussures propres."
+  },
+  "20": {
+    "id": "a1-billets-de-theatre",
+    "title": "Deux places pour samedi",
+    "image": "/lib/images/fle/parcours/billets-de-theatre.webp",
+    "alt": "Une spectatrice parle au guichet. Deux billets rouges sont posés sur le comptoir.",
+    "intro": "Sara veut aller au théâtre avec son frère. Ils souhaitent voir le même spectacle. Une seule séance a encore des places.",
+    "message": {"text": "Bonjour madame. Pour cette pièce, le vendredi soir est complet. Il nous reste deux places ensemble pour samedi à dix-neuf heures. Vous avez une carte d’étudiant ? Avec cette carte, le billet est moins cher.", "questions": [["Quel soir est complet ?", "le vendredi soir"], ["Combien de places reste-t-il côte à côte ?", "deux places"], ["À quelle heure commence la séance de samedi ?", "dix-neuf heures"], ["Quelle carte donne une réduction ?", "une carte d’étudiant"]]},
+    "reading": {"genre": "Billets de théâtre", "text": "Théâtre des Étoiles • La valise rouge. Samedi 9 mai à 19 h. Ouverture des portes à 18 h 30. Rang B, places 7 et 8. Tarif normal 20 francs. Tarif étudiant 12 francs. Présentez votre billet à l’entrée.", "questions": [["Quel est le titre de la pièce ?", "La valise rouge"], ["À quelle heure les portes ouvrent-elles ?", "18 h 30"], ["Quels sont les numéros des places ?", "7 et 8"], ["Combien coûte le billet étudiant ?", "12 francs"], ["Que faut-il présenter à l’entrée ?", "votre billet"]]},
+    "roleA": "Vous souhaitez deux places côte à côte. Demandez quelle séance est disponible et le prix étudiant.",
+    "roleB": "Vous travaillez au guichet. Dites quelle séance est complète. Proposez les deux places libres.",
+    "oralModel": "Bonjour, je voudrais deux places pour vendredi. — C’est complet. Il reste ces deux places pour samedi. — Combien avec cette carte ? — 12 francs par personne.",
+    "writing": "Écrivez à votre frère. Donnez le titre du spectacle, le jour, l’heure et les numéros des places.",
+    "writtenModel": "Salut ! On va voir La valise rouge samedi à 19 h. Nous avons les places 7 et 8 au rang B. À samedi !"
   }
 }
