@@ -121,14 +121,11 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     // jamais le deuxième mot de la phrase comme mauvaise réponse.
     const context = info.grammar && draw.exercise === 'scenes' ? target.sentence.toLowerCase() : ''
     const candidates = images.filter(img => {
-      if (img.image === target.image) return false
-      if (img.group !== target.group && !draw.topic.startsWith('fle-a2-')) return false
+      if (img.image === target.image || img.group !== target.group) return false
       const noun = img.word.replace(/^(?:les? |la |l’)/, '')
       return !context || !context.includes(noun)
     })
-    const sameStyle = candidates.filter(img => img.group === target.group)
-    // Pendant le renouvellement du lexique, évitez de mélanger photos et dessins.
-    const others = shuffle(rng, sameStyle.length >= 2 ? sameStyle : candidates)
+    const others = shuffle(rng, candidates)
     return shuffle(rng, [target, ...others.slice(0, 2)])
   }
 
@@ -140,7 +137,18 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
       const rows = saved.rows
       const valid = rows?.length === count && new Set(rows).size === count &&
         rows.every(i => Number.isInteger(i) && i >= 0 && i < length)
-      return { rows: valid ? rows : sample(length, count, seed, previous.rows) }
+      if (valid) return { rows }
+      if (images.some(img => img.group === 'illustrations')
+          && (exercise === 'images' || exercise === 'scenes' || exercise === 'words')) {
+        // Les fiches enregistrées gardent leur sélection. Pour un tirage,
+        // privilégier trois dessins différents de ceux de la fiche précédente.
+        const first = previous.rows?.length ? images[sample(images.length, 1, seed)[0]].group : 'illustrations'
+        for (const group of [first, first === 'illustrations' ? 'lexique' : 'illustrations']) {
+          const pool = images.flatMap((img, i) => img.group === group && !previous.rows?.includes(i) ? [i] : [])
+          if (pool.length >= count) return { rows: shuffle(createRng(seed), pool).slice(0, count) }
+        }
+      }
+      return { rows: sample(length, count, seed, previous.rows) }
     }
     const options = sources.filter(row => row.id !== previous.id)
     const id = sources.find(row => row.id === saved.id)?.id ?? options[Math.abs(seed) % options.length]!.id

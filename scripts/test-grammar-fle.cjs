@@ -484,6 +484,12 @@ test('A2 · les 24 leçons disposent de documents, de médias et de choix cohér
     const topic = 'fle-' + id
     const bank = lessonBank(topic)
     const opening = bank.situation(bank.firstSituation)
+    for (const exercise of ['words', 'images', 'scenes']) {
+      const first = bank.drawSelection(exercise, 3)
+      assert.ok(first.rows.every(i => bank.images[i].group === 'illustrations'))
+      const next = bank.drawSelection(exercise, 4, {}, first)
+      assert.equal(new Set(next.rows.map(i => bank.images[i].group)).size, 1)
+    }
     pictures.add(opening.image)
     messages.add(bank.message(opening.id).text)
     assert.equal(bank.message(opening.id).questions.length, 4)
@@ -504,6 +510,7 @@ test('A2 · les 24 leçons disposent de documents, de médias et de choix cohér
       const options = bank.pictureOptions({ ...draw, exercise: 'scenes' }, i)
       assert.equal(new Set(options.map(o => o.image)).size, 3)
       assert.ok(options.includes(bank.images[i]))
+      assert.ok(options.every(o => o.group === bank.images[i].group))
       assert.equal(new Set(bank.questionRow({ ...draw, exercise: 'dialogue' }, i).slice(1)).size, 3)
     }
   }
