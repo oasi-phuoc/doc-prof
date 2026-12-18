@@ -106,5 +106,545 @@
       "la commode",
       "la couverture"
     ]
+  },
+  "a2-l02": {
+    "alt": "Lina achète son billet à un automate près du tram.",
+    "title": "Changer de trajet",
+    "cases": [
+      [
+        "le tram",
+        "l’automate à billets",
+        "prendre le tram",
+        "l’automate à billets est en panne",
+        "acheter un billet sur le téléphone"
+      ],
+      [
+        "le train",
+        "le quai",
+        "rejoindre Lausanne en train",
+        "le quai a changé",
+        "consulter le panneau des départs"
+      ],
+      [
+        "le bus",
+        "l’arrêt de bus",
+        "rentrer en bus",
+        "l’arrêt de bus est déplacé",
+        "marcher jusqu’au prochain arrêt"
+      ],
+      [
+        "le métro",
+        "le ticket",
+        "visiter le centre en métro",
+        "le ticket est déchiré",
+        "montrer le reçu au guichet"
+      ],
+      [
+        "le vélo",
+        "la piste cyclable",
+        "aller au cours à vélo",
+        "la piste cyclable est fermée",
+        "passer par le parc"
+      ],
+      [
+        "le taxi",
+        "la gare",
+        "réserver un taxi",
+        "la gare est inaccessible",
+        "attendre devant la poste"
+      ],
+      [
+        "la voiture",
+        "le parking",
+        "utiliser la voiture",
+        "le parking est complet",
+        "chercher une place près du stade"
+      ],
+      [
+        "le bateau",
+        "le lac",
+        "prendre le bateau",
+        "le lac est agité",
+        "attendre le prochain départ"
+      ],
+      [
+        "la moto",
+        "la pluie",
+        "partir à moto",
+        "la pluie devient forte",
+        "reporter le trajet"
+      ],
+      [
+        "l’autocar",
+        "la valise",
+        "monter dans un autocar",
+        "la valise est trop lourde",
+        "répartir les affaires dans deux sacs"
+      ]
+    ],
+    "extra": [
+      "la trottinette",
+      "le camion",
+      "le téléphérique",
+      "le scooter",
+      "la camionnette",
+      "le ferry",
+      "le voilier",
+      "le wagon",
+      "la locomotive",
+      "la navette",
+      "la voie",
+      "le départ",
+      "le billet",
+      "le ticket de bus",
+      "le péage",
+      "le tunnel",
+      "le pont",
+      "le trottoir",
+      "le passage piéton",
+      "la ceinture de sécurité",
+      "la poste",
+      "la banque",
+      "la mairie",
+      "la pharmacie",
+      "la bibliothèque",
+      "le cinéma",
+      "la piscine",
+      "la fontaine",
+      "le parc",
+      "l’école"
+    ]
+  },
+  "a2-l03": {
+    "alt": "Sara reçoit les clés du logement près des cartons.",
+    "title": "Chercher un logement",
+    "cases": [
+      [
+        "la clé",
+        "le carton",
+        "récupérer la clé du studio",
+        "le carton des documents est fermé",
+        "joindre la régie par téléphone"
+      ],
+      [
+        "le balcon",
+        "la fenêtre",
+        "visiter un appartement avec balcon",
+        "la fenêtre est bloquée",
+        "prévenir la concierge"
+      ],
+      [
+        "le lit",
+        "l’escalier",
+        "installer le lit",
+        "l’escalier est étroit",
+        "démonter le cadre"
+      ],
+      [
+        "le canapé",
+        "l’ascenseur",
+        "monter un canapé",
+        "l’ascenseur est trop petit",
+        "faire appel aux déménageurs"
+      ],
+      [
+        "la cuisine",
+        "la prise",
+        "équiper la cuisine",
+        "la prise est cassée",
+        "contacter un électricien"
+      ],
+      [
+        "la cave",
+        "la serrure",
+        "vider la cave",
+        "la serrure est bloquée",
+        "appeler le concierge"
+      ],
+      [
+        "le jardin",
+        "la clôture",
+        "louer une maison avec jardin",
+        "la clôture est abîmée",
+        "demander une réparation"
+      ],
+      [
+        "la chambre",
+        "le radiateur",
+        "préparer la chambre",
+        "le radiateur reste froid",
+        "signaler la panne"
+      ],
+      [
+        "le garage",
+        "le portail",
+        "visiter le garage",
+        "le portail reste fermé",
+        "demander le code"
+      ],
+      [
+        "la table",
+        "le camion",
+        "déménager la table",
+        "le camion arrive tard",
+        "prévenir les voisins"
+      ]
+    ],
+    "extra": [
+      "le salon",
+      "le toit",
+      "la porte",
+      "le couloir",
+      "le mur",
+      "le grenier",
+      "le volet",
+      "le placard",
+      "le plancher",
+      "la cheminée",
+      "la chaise",
+      "le fauteuil",
+      "l’armoire",
+      "le coussin",
+      "le miroir",
+      "le tapis",
+      "la commode",
+      "la couverture",
+      "le rideau",
+      "le tabouret",
+      "le lave-linge",
+      "le frigo",
+      "la bouilloire",
+      "le grille-pain",
+      "le mixeur",
+      "le congélateur",
+      "l’aspirateur",
+      "le ventilateur",
+      "le fer à repasser",
+      "le lave-vaisselle"
+    ]
+  },
+  "a2-l04": {
+    "alt": "Karim présente ses documents au guichet.",
+    "title": "Faire une démarche",
+    "cases": [
+      [
+        "le passeport",
+        "le guichet",
+        "présenter un passeport",
+        "le guichet ferme tôt",
+        "réserver une heure le matin"
+      ],
+      [
+        "la carte d’identité",
+        "la photo",
+        "refaire une carte d’identité",
+        "la photo est ancienne",
+        "apporter une photo récente"
+      ],
+      [
+        "le permis de séjour",
+        "le formulaire",
+        "renouveler le permis de séjour",
+        "le formulaire est incomplet",
+        "compléter la deuxième page"
+      ],
+      [
+        "la signature",
+        "le stylo",
+        "vérifier la signature",
+        "le stylo ne fonctionne plus",
+        "emprunter un stylo"
+      ],
+      [
+        "l’enveloppe",
+        "le timbre",
+        "envoyer une enveloppe",
+        "le timbre manque",
+        "passer à la poste"
+      ],
+      [
+        "la photocopie",
+        "l’imprimante",
+        "joindre une photocopie",
+        "l’imprimante est en panne",
+        "utiliser celle de la bibliothèque"
+      ],
+      [
+        "l’attestation",
+        "la mairie",
+        "obtenir une attestation",
+        "la mairie est fermée",
+        "remplir la demande en ligne"
+      ],
+      [
+        "le dossier",
+        "la boîte aux lettres",
+        "déposer le dossier",
+        "la boîte aux lettres est pleine",
+        "remettre les documents à l’accueil"
+      ],
+      [
+        "la facture",
+        "le reçu",
+        "régler la facture",
+        "le reçu est illisible",
+        "demander une copie"
+      ],
+      [
+        "le visa",
+        "le téléphone",
+        "demander un visa",
+        "le téléphone ne répond pas",
+        "envoyer un courriel"
+      ]
+    ],
+    "extra": [
+      "le tampon",
+      "le classeur",
+      "le calendrier",
+      "l’agenda",
+      "le crayon",
+      "le carnet",
+      "le bureau",
+      "la colle",
+      "l’agrafeuse",
+      "le surligneur",
+      "le clavier",
+      "la clé USB",
+      "la tablette",
+      "le chargeur",
+      "la caméra",
+      "le casque audio",
+      "la télévision",
+      "l’appareil photo",
+      "l’écran",
+      "le câble",
+      "la poste",
+      "la banque",
+      "la pharmacie",
+      "la bibliothèque",
+      "le cinéma",
+      "la piscine",
+      "la fontaine",
+      "le parc",
+      "l’école",
+      "la boulangerie"
+    ]
+  },
+  "a2-l05": {
+    "alt": "Sara présente un reportage devant une caméra.",
+    "title": "Suivre les informations",
+    "cases": [
+      [
+        "la journaliste",
+        "la caméra",
+        "aider une journaliste",
+        "la caméra est en panne",
+        "enregistrer le reportage avec un téléphone"
+      ],
+      [
+        "le journal",
+        "la photo",
+        "publier le journal du quartier",
+        "la photo est floue",
+        "choisir une autre image"
+      ],
+      [
+        "la radio",
+        "le concert",
+        "écouter la radio",
+        "le concert est annulé",
+        "écouter une interview"
+      ],
+      [
+        "la télévision",
+        "la télécommande",
+        "regarder les informations à la télévision",
+        "la télécommande est perdue",
+        "utiliser le bouton de la télévision"
+      ],
+      [
+        "le musée",
+        "l’exposition",
+        "visiter le musée",
+        "l’exposition ouvre plus tard",
+        "vérifier les horaires"
+      ],
+      [
+        "la bibliothèque",
+        "le livre",
+        "préparer une présentation à la bibliothèque",
+        "le livre manque",
+        "lire la version numérique"
+      ],
+      [
+        "le château",
+        "la carte",
+        "filmer un château",
+        "la carte est ancienne",
+        "demander le chemin"
+      ],
+      [
+        "le magazine",
+        "la statue",
+        "écrire pour un magazine",
+        "la statue a changé de place",
+        "corriger sa description"
+      ],
+      [
+        "le cinéma",
+        "le billet",
+        "voir un documentaire au cinéma",
+        "le billet porte une mauvaise date",
+        "faire corriger la date"
+      ],
+      [
+        "la gare",
+        "l’horloge",
+        "raconter l’histoire de la gare",
+        "l’horloge ne fonctionne plus",
+        "retrouver une ancienne photo"
+      ]
+    ],
+    "extra": [
+      "le clavier",
+      "la clé USB",
+      "l’imprimante",
+      "le téléphone",
+      "la tablette",
+      "le chargeur",
+      "le casque audio",
+      "l’appareil photo",
+      "l’écran",
+      "le câble",
+      "la poste",
+      "la banque",
+      "la mairie",
+      "la pharmacie",
+      "la piscine",
+      "la fontaine",
+      "le parc",
+      "l’école",
+      "la boulangerie",
+      "l’hôpital",
+      "la trousse",
+      "la règle",
+      "le cahier",
+      "la gomme",
+      "le cartable",
+      "la feuille de papier",
+      "la calculatrice",
+      "le tableau blanc",
+      "la craie",
+      "le feutre"
+    ]
+  },
+  "a2-l06": {
+    "alt": "Lina propose un pique-nique à son amie.",
+    "title": "Répondre à une invitation",
+    "cases": [
+      [
+        "le pique-nique",
+        "le panier",
+        "organiser un pique-nique",
+        "le panier est trop petit",
+        "partager les provisions"
+      ],
+      [
+        "la terrasse",
+        "la pluie",
+        "inviter des amis en terrasse",
+        "la pluie commence",
+        "réserver une table à l’intérieur"
+      ],
+      [
+        "le barbecue",
+        "le jardin",
+        "préparer un barbecue",
+        "le jardin est fermé",
+        "proposer un repas à la maison"
+      ],
+      [
+        "le gâteau",
+        "la bougie",
+        "apporter un gâteau",
+        "la bougie manque",
+        "demander une bougie au voisin"
+      ],
+      [
+        "le café",
+        "la tasse",
+        "inviter le groupe à prendre un café",
+        "la tasse est cassée",
+        "utiliser un autre service"
+      ],
+      [
+        "le cinéma",
+        "le billet",
+        "inviter une amie au cinéma",
+        "le billet est pour demain",
+        "changer la date"
+      ],
+      [
+        "le parc",
+        "le banc",
+        "retrouver le groupe au parc",
+        "le banc est occupé",
+        "attendre près de la fontaine"
+      ],
+      [
+        "le restaurant",
+        "le menu",
+        "accepter une invitation au restaurant",
+        "le menu est trop cher",
+        "proposer une pizzeria"
+      ],
+      [
+        "la fête",
+        "l’invitation",
+        "participer à une fête",
+        "l’invitation ne donne pas l’adresse",
+        "demander un plan"
+      ],
+      [
+        "la piscine",
+        "le maillot de bain",
+        "inviter un ami à la piscine",
+        "le maillot de bain est resté à la maison",
+        "passer le chercher"
+      ]
+    ],
+    "extra": [
+      "le lait",
+      "le thé",
+      "le jus d’orange",
+      "la citronnade",
+      "la tisane",
+      "le chocolat chaud",
+      "l’eau gazeuse",
+      "le sirop",
+      "la limonade",
+      "le smoothie",
+      "la cuillère",
+      "le saladier",
+      "la casserole",
+      "la louche",
+      "le couteau",
+      "le verre",
+      "la fourchette",
+      "le bol",
+      "l’assiette",
+      "la poêle",
+      "le pain",
+      "le riz",
+      "le poulet",
+      "la soupe",
+      "le fromage",
+      "le poisson",
+      "les pâtes",
+      "le yaourt",
+      "le sandwich",
+      "le beurre"
+    ]
   }
 }

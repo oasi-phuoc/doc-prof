@@ -5,5 +5,40 @@
     "Pour @B, je cherche ….|un bon conseil|un conseil bonne|une bon conseil",
     "Ce produit pose un problème. Comment réagir quand @P ? C’est ….|une mauvaise surprise|un mauvaise surprise|une surprise mauvais",
     "Je montre @X. Le vendeur propose ….|un modèle blanc|un blanc modèle|un modèle blanche"
+  ],
+  "a2-l02": [
+    "Je … de changer mon trajet pour @A.|viens|vient|venons",
+    "@N … de me dire que @P.|vient|viens|viennent",
+    "Nous venons … choisir une solution pour @B.|de|à|pour",
+    "Vous … de vérifier le trajet pour @A.|venez|venons|vient",
+    "Tu viens de … la solution pour @B.|trouver|trouvé|trouves"
+  ],
+  "a2-l03": [
+    "Je … @A demain.|vais|vas|va",
+    "Nous … @B ce soir.|allons|allez|vont",
+    "@N va … pourquoi @P.|expliquer|explique|expliqué",
+    "Vous … @A cette semaine.|allez|allons|vas",
+    "Mes amis … @B lundi.|vont|va|allons"
+  ],
+  "a2-l04": [
+    "Hier, j’… demandé comment @A.|ai|as|a",
+    "Nous … confirmé que @P.|avons|avez|ont",
+    "@N a … de l’aide pour @B.|demandé|demander|demande",
+    "Vous … choisi une date pour @A.|avez|avons|ont",
+    "Les collègues … proposé une idée pour @B.|ont|a|as"
+  ],
+  "a2-l05": [
+    "Lina est … pour @A.|venue|venu|venus",
+    "Mes frères sont … pour @B.|partis|parti|parties",
+    "Les reporters … arrivés pour @A.|sont|ont|est",
+    "Sara et Lina sont … quand elles ont appris que @P.|revenues|revenu|revenus",
+    "Karim est … au bureau pour @B.|retourné|retournée|retournent"
+  ],
+  "a2-l06": [
+    "À un ami que je tutoie. Est-ce que … venir pour @A ?|tu peux|vous pouvez|tu pouvez",
+    "À la directrice que je vouvoie. … disponible pour @B ?|Êtes-vous|Es-tu|Êtes-tu",
+    "Entre amis qui se tutoient. … sais que @P ?|Tu|Vous|Toi",
+    "À deux voisins. Est-ce que … voulez @A ?|vous|tu|nous",
+    "Formule polie avec vous. … m’aider à @B ?|Pourriez-vous|Peux-tu|Pourrais-vous"
   ]
 }
