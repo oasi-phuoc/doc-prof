@@ -1,3 +1,4 @@
+import recordings from './recordings.json'
 import { useEffect, useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
@@ -100,7 +101,7 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
   const { rows, id } = selection
   const profile = personFor(id)
   const sources = supports(exercise)
-  const recorded = draw.topic === 'fle-a1-l01' && id && ['classe', 'badge', 'photo'].includes(id)
+  const recorded = draw.topic === 'fle-a1-l01' && id && recordings.includes(id)
   const model = (exercise === 'PO' || exercise === 'task') && id ? situation(id).oralModel : ''
   const exchanges = exercise === 'dialogue' && rows
     ? rows.map(i => questionRow(draw, i).slice(0, 2).join(' — ')).join(' — ')
@@ -142,7 +143,6 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
         <audio controls preload="none" aria-label="Écouter le dialogue"
           ref={player} onPlay={() => setStopMessage(n => n + 1)}
           src={`/lib/audio/fle/a1/enchante/${id}.mp3`} />
-        {id === 'photo' && <p>Réponds à la dernière question avec l’âge de Luis.</p>}
         <details><summary>Lire le dialogue complet</summary><p>{model}</p></details>
       </div> : model && <Listen key={'model-' + id + '-' + stopModel} text={model} dialogue onStart={() => setStopMessage(n => n + 1)} />}
       {exchanges && <details key={exchanges}>
