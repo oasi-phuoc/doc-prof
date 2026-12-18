@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 14300,
-    "visually_reviewed": 10759,
+    "total": 14301,
+    "visually_reviewed": 10760,
     "pending": 0,
     "not_started": 3541,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 182,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6897,
+      "TCF": 6898,
       "Vocabulaire": 2224,
       "Vie scolaire": 826
     }
@@ -252689,6 +252689,36 @@
         "poche"
       ],
       "review_note": "La paume gauche est orientée vers le lecteur. Les doigts désignent la voiture, la main droite est dans la poche."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/090-a-platre-au-bras-droit-vu-de-dos.webp",
+      "sha256": "d3633ba0b48efef52163ae1595a190ea571149a70b49af545aa435924530a282",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "090 a platre au bras droit vu de dos",
+      "previous_keywords": "090 a platre au bras droit vu de dos",
+      "current_label": "Un patient vu de dos porte un plâtre au bras droit",
+      "current_keywords": "homme patient dos bras droit plâtre plâtré écharpe gauche main accueil réceptionniste cabinet médical santé blessure",
+      "visual_label": "Un patient vu de dos porte un plâtre au bras droit",
+      "visual_keywords": [
+        "homme",
+        "patient",
+        "dos",
+        "bras",
+        "droit",
+        "plâtre",
+        "plâtré",
+        "écharpe",
+        "gauche",
+        "main",
+        "accueil",
+        "réceptionniste",
+        "cabinet",
+        "médical",
+        "santé",
+        "blessure"
+      ],
+      "review_note": "Le bras gauche est libre et le bras droit plâtré. La carte est posée sur le comptoir. La main supplémentaire a été supprimée."
     }
   ]
 }
