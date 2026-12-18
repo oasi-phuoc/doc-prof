@@ -1,6 +1,8 @@
 import { accordPages, accordTitles, accordTopics, accordViews, type Accord, type AccordPage } from '@/fle/enchante/accords'
 import { lessonBank, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
-import { healthActivities, type HealthActivity } from '@/fle/health'
+import { healthActivities } from '@/fle/health'
+import { schoolActivities } from '@/fle/school'
+import type { LessonActivity } from '@/fle/lesson-activity'
 import { healthUnits, healthCourse, isHealthPage } from '@/fle/health-units'
 import { isPilotPage, people, personFor, shortCourse } from '@/fle/enchante/inscription'
 import { EncounterFields } from '@/fle/enchante/EncounterFields'
@@ -47,16 +49,16 @@ type CourseProps = {
   initialB1?: GrammarSkill
   initialDraw?: Draw
   position?: FlePosition
-  onHealth?: (item: HealthActivity) => void
+  onActivity?: (item: LessonActivity) => void
   onUse?: (choice: FleChoice, position: FlePosition) => void
 }
 
-function HealthPicker({ items, onUse }: { items: HealthActivity[]; onUse: (item: HealthActivity) => void }) {
+function LessonPicker({ label, items, onUse }: { label: string; items: LessonActivity[]; onUse: (item: LessonActivity) => void }) {
   const [id, setId] = useState('')
   const selected = items.find(item => item.type.id === id)
   const categories = ['Vocabulaire', 'Grammaire', 'Communication']
   return <>
-    <label>Exercices de santé
+    <label>{label}
       <select value={selected?.type.id ?? ''} onChange={event => setId(event.target.value)}>
         <option value="">Choisir parmi {items.length} exercices</option>
         {categories.map(category => {
@@ -67,13 +69,14 @@ function HealthPicker({ items, onUse }: { items: HealthActivity[]; onUse: (item:
         })}
       </select>
     </label>
+    {selected?.source.startsWith('vie-scolaire-') && <p>{selected.type.description}</p>}
     {selected && <button type="button" className="fle-primary" onClick={() => onUse(selected)}>
       Utiliser cet exercice dans la fiche
     </button>}
   </>
 }
 
-export function FleCourse({ onClose, onUse, onHealth, position, initialLesson, initialDraw, initialB1 }: CourseProps & { onClose?: () => void }) {
+export function FleCourse({ onClose, onUse, onActivity, position, initialLesson, initialDraw, initialB1 }: CourseProps & { onClose?: () => void }) {
   const [lesson, setLesson] = useState(initialLesson ?? courses.find(l => l.id === position?.lessonId) ?? courses[0])
   const [focus, setFocus] = useState<GrammarSkill | ''>('')
   const [index, setIndex] = useState(() => initialDraw?.accord
@@ -105,7 +108,8 @@ export function FleCourse({ onClose, onUse, onHealth, position, initialLesson, i
   const previous = position?.lessonId === lesson.id && position.b1 === b1 && position.index === index ? position : undefined
   const topic = 'fle-' + lesson.id
   const health = healthUnits[lesson.id]
-  const healthOptions = onHealth ? healthActivities(topic).filter(item => page === 'guide' || item.category === part.label) : []
+  const schoolOptions = onActivity ? schoolActivities(topic).filter(item => page === 'guide' || item.category === part.label) : []
+  const healthOptions = onActivity ? healthActivities(topic).filter(item => page === 'guide' || item.category === part.label) : []
   const enriched = lessonBank(topic)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(topic)
   const shopping = topic === 'fle-a1-l10'
@@ -254,8 +258,10 @@ export function FleCourse({ onClose, onUse, onHealth, position, initialLesson, i
               setBank(!bank)
             }}>{bank ? 'Retour aux fiches' : grammar ? 'Exercices de la notion' : 'Supports de la leçon'}</button>}
           {!bank && <>
-            {onHealth && healthOptions.length > 0 &&
-              <HealthPicker key={topic + part.label} items={healthOptions} onUse={onHealth} />}
+            {onActivity && healthOptions.length > 0 &&
+              <LessonPicker label="Exercices de santé" key={'health' + topic + part.label} items={healthOptions} onUse={onActivity} />}
+            {onActivity && schoolOptions.length > 0 &&
+              <LessonPicker label="Exercices de vie scolaire" key={'school' + topic + part.label} items={schoolOptions} onUse={onActivity} />}
             <label>Fiche
               <select value={page} onChange={event => changeView(event.target.value as Page, sheet, accord)}>
                 {accord ? accordViews.map((view: AccordPage) => <option key={view} value={view}>{accordPages[view]}</option>)

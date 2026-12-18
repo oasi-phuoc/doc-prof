@@ -13,9 +13,9 @@ import { santeReadingBank } from '@/sante/reading'
 import { santeWritingBank } from '@/sante/writing'
 import { societeSupportBank } from '@/societe/communication-bank'
 import type { TcfCompetence, TcfExercise } from '@/tcf/types'
+import { retainedSchoolSupport } from '@/vie-scolaire/legacy'
 import { vieScolaireAudiosForType } from '@/vie-scolaire/listening'
 import { schoolCommunicationBank } from '@/vie-scolaire/communication'
-import { SCHOOL_LESSONS } from '@/vie-scolaire/lecons'
 import { applyType, clearLibreContentFreeze } from './page-helpers'
 import { canReplaceActivitySupport, SupportBankSelect, supportBankLabels } from './SupportBankSelect'
 
@@ -40,7 +40,7 @@ type Support = {
   exerciseFormat?: TcfExercise['type_exercice']
 }
 
-function supportsFor(domain: Domain, competence: TcfCompetence, currentType: string, topic: string): Support[] {
+function supportsFor(domain: Domain, competence: TcfCompetence, currentType: string, topic: string, fleLevel?: SanteLevel, retainedId?: string): Support[] {
   if (domain === 'santé') {
     if (`sante-${santeActivityByType.get(currentType)?.topic}` !== topic) return []
     const bank = santeOralBank(currentType) ??
@@ -90,18 +90,16 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       ? 'email_reponse' : exercise.type_exercice,
   }))
   if (domain === 'vie-scolaire' && competence === 'CO') {
-    return vieScolaireAudiosForType(currentType).map((audio) => ({
+    return vieScolaireAudiosForType(currentType, fleLevel, retainedId).map((audio) => ({
       typeId: currentType, value: `${currentType}:${audio.id}`, audioId: audio.id,
       label: audio.label, level: audio.level, hasTrueFalse: audio.statements.length > 0,
     }))
   }
   if (domain === 'vie-scolaire') {
-    const lesson = SCHOOL_LESSONS.find(({ id }) => topic === `vie-scolaire-${id}`)
-    if (!lesson) return []
     const kind = competence === 'CE' ? 'ce' : competence === 'PE' ? 'pe' : 'po'
-    return schoolCommunicationBank(topic, kind).map(({ exercise, label }) => ({
+    return schoolCommunicationBank(topic, kind, fleLevel, retainedId).map(({ exercise, label }) => ({
       typeId: currentType, value: `${currentType}:${exercise.id}`,
-      label, level: lesson.level, schoolSupportId: exercise.id, exerciseFormat: exercise.type_exercice,
+      label, level: santeSupportLevel(exercise.niveau), schoolSupportId: exercise.id, exerciseFormat: exercise.type_exercice,
     }))
   }
   return []
@@ -117,17 +115,18 @@ export function CurriculumSupportPicker({ domain, block, onChange, fleLevel }: {
   const competence = domain === 'santé' ? santeExerciseForType(exerciseType)?.competence
     : domain === 'société' || domain === 'vie-scolaire'
       ? /-(ce|co|pe|po)$/.exec(exerciseType)?.[1]?.toUpperCase() as TcfCompetence | undefined : undefined
+  const retainedId = retainedSchoolSupport(block)
   const options = useMemo(() => {
     if (!competence) return []
-    const topic = domain === 'santé' ? exerciseTypeById[exerciseType]?.topic ?? block.topic : block.topic
-    const supports = supportsFor(domain, competence, exerciseType, topic)
+    const topic = domain === 'santé' || domain === 'vie-scolaire' ? exerciseTypeById[exerciseType]?.topic ?? block.topic : block.topic
+    const supports = supportsFor(domain, competence, exerciseType, topic, fleLevel, retainedId)
     if (!fleLevel || domain !== 'santé') return supports
     // Le tirage suit le niveau FLE, même si le premier document est d'un autre niveau.
     // Dans une leçon chaque écoute a déjà sa propre entrée. Ne pas quitter la leçon en changeant de support.
     return supports.filter(option => option.typeId === exerciseType)
       .map(option => option.value === exerciseType && supports.some(other => other.bodyTextId)
       ? { ...option, level: fleLevel } : option).filter(option => option.level === fleLevel)
-  }, [domain, competence, exerciseType, block.topic, fleLevel])
+  }, [domain, competence, exerciseType, block.topic, fleLevel, retainedId])
   if (!competence || options.length < 2) return null
   const current = options.filter(({ typeId }) => typeId === exerciseType)
   const selected = current.find(({ audioId, bodyTrack, bodyTextId, societeSupportId, schoolSupportId }) => bodyTrack

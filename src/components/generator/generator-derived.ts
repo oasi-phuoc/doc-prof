@@ -1,5 +1,4 @@
-import { lessonTopic } from '@/fle/health'
-import { fleTypeAtLevel } from '@/fle/curriculum'
+import { lessonTopic, fleTypeAtLevel } from '@/fle/curriculum'
 import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'

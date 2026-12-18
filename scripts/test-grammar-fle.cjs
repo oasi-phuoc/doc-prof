@@ -264,13 +264,13 @@ test('FLE · toutes les banques thématiques sont reprises et la société suiss
   for (const domain of ['fle-a1', 'fle-a2', 'fle-b1']) {
     const topics = topicsForDomain(domain)
     const groups = new Set(topics.map(topic => fleSourceDomain(domain, topic.id)))
-    assert.ok(!groups.has('santé') && groups.has('vie-scolaire'))
+    assert.ok(!groups.has('santé') && !groups.has('vie-scolaire'))
     assert.equal(groups.has('société'), domain === 'fle-a2')
     assert.equal(new Set(topics.map(t => t.id)).size, topics.length)
     for (const topic of topics) {
       assert.equal(topic.domain, domain)
       if (topic.id.startsWith('fle-')) {
-        for (const type of typesForTopic(topic.id)) if (type.id.startsWith('sante-')) ids.add(type.id)
+        for (const type of typesForTopic(topic.id)) if (/^(sante|vie-scolaire)-/.test(type.id)) ids.add(type.id)
         continue
       }
       const types = typesForTopic(topic.id).filter(type => fleTypeAtLevel(domain, type.id))
@@ -742,8 +742,8 @@ test('Faire connaissance · six inscriptions cohérentes, des activités distinc
 
 test('Santé · chaque type au programme génère une fiche dans la bonne leçon et au bon niveau', () => {
   const { fleTopics } = load(root + '/src/fle/catalog')
-  const { healthActivities, lessonTopic } = load(root + '/src/fle/health')
-  const { fleTypeDefaults } = load(root + '/src/fle/curriculum')
+  const { healthActivities } = load(root + '/src/fle/health')
+  const { fleTypeDefaults, lessonTopic } = load(root + '/src/fle/curriculum')
   const { defaultPage, typesForTopic } = load(root + '/src/math/catalog')
   const { applyType } = load(root + '/src/components/generator/page-helpers')
   const { buildWorksheets } = load(root + '/src/math/generate')
@@ -851,5 +851,125 @@ test('Santé · quatre parcours illustrés avec une seule situation finale et de
       assert.equal(items.length, skill === 'task' ? 4 : 1)
       assert.ok(items.every(item => item.flePage.encounter.selection.id === bank.firstSituation))
     }
+  }
+})
+
+test('Vie scolaire · les 149 types du plan se génèrent dans leurs leçons, les banques restent complètes par niveau', () => {
+  const { fleTopics } = load(root + '/src/fle/catalog')
+  const { lessonTopic, lessonActivities, fleTypeAtLevel } = load(root + '/src/fle/curriculum')
+  const { schoolActivities } = load(root + '/src/fle/school')
+  const { validateTcfExercise } = load(root + '/src/tcf/validate')
+  const { ceArtFor } = load(root + '/src/tcf/ce-art')
+  const { defaultPage, typesForTopic } = load(root + '/src/math/catalog')
+  const { applyType } = load(root + '/src/components/generator/page-helpers')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { SCHOOL_EXERCISE_TYPES } = load(root + '/src/vie-scolaire/catalog')
+  const { schoolCommunicationBank } = load(root + '/src/vie-scolaire/communication')
+  const { schoolTcfLevels, vieScolaireAudiosForType } = load(root + '/src/vie-scolaire/listening')
+  const scheduled = new Set()
+  const ids = new Set()
+  const originals = new Set()
+  const guided = new Set()
+  const routed = []
+  const expected = []
+  const banks = (type, level) => {
+    const kind = type.id.split('-').at(-1)
+    if (kind === 'co') return vieScolaireAudiosForType(type.id, level)
+    if (['ce', 'po', 'pe'].includes(kind)) return schoolCommunicationBank(type.topic, kind, level)
+  }
+
+  for (const source of SCHOOL_EXERCISE_TYPES) {
+    for (const { exercise } of banks(source) ?? []) expected.push([source.id, exercise.niveau, exercise.id].join('/'))
+  }
+  for (const { id: topic, domain } of fleTopics) {
+    const rows = schoolActivities(topic)
+    if (!rows.length) continue
+    const menu = typesForTopic(topic)
+    assert.equal(new Set(menu.map(t => t.id)).size, menu.length, topic)
+    const linked = lessonActivities(topic)
+    assert.equal(new Set(linked.map(r => r.type.label)).size, linked.length, topic)
+    for (const row of rows) {
+      const { id } = row.type
+      const type = menu.find(t => t.id === id)
+      assert.equal(type.topic, topic, id)
+      assert.ok(fleTypeAtLevel(domain, id))
+      assert.equal(lessonTopic(row.level, id, row.source), topic, id)
+      const config = { ...defaultPage(domain), ...applyType(type) }
+      assert.equal(config.topic, topic)
+      const bank = banks({ id, topic: row.source }, row.level)
+      if (bank) assert.ok(bank.length, topic + '/' + id)
+      for (const entry of bank ?? [null]) {
+        const page = { ...config, grammarCoAudioId: entry?.id, schoolSupportId: entry?.exercise.id }
+        const pages = buildWorksheets([page], 21)
+        const items = pages.flatMap(p => p.items)
+        assert.ok(items.length && pages.every(p => p.domain === domain), id)
+        assert.ok(!items.some(i => /indisponible|introuvable|undefined/.test(i.prompt ?? '')), id)
+        if (!entry) continue
+        const support = items.find(i => i.tcf?.exercise)?.tcf.exercise ??
+          items.find(i => i.tcf?.oralExercise)?.tcf.oralExercise
+        assert.equal(support?.id, entry.exercise.id, topic + '/' + entry.exercise.id)
+        assert.equal(support.niveau, schoolTcfLevels[row.level], id)
+        assert.deepEqual(validateTcfExercise(entry.exercise).errors, [], support.id)
+        if (support.competence === 'CE') assert.ok(ceArtFor(entry.exercise)?.src, support.id)
+        if (!support.id.endsWith('-guide-a2')) routed.push([id, support.niveau, support.id].join('/'))
+        else {
+          assert.equal(row.level, 'A2')
+          if (entry.statements) {
+            assert.equal(entry.statements.length, 3)
+            assert.equal(support.questions.length, 3)
+            assert.ok(support.support.audio && support.support.transcription)
+            const answers = buildWorksheets([{ ...page, grammarCoFormat: 'true-false' }], 21)
+              .flatMap(p => p.items).flatMap(i => i.grammarCoTrueFalse ?? [])
+            assert.equal(answers.length, 3)
+            assert.ok(answers.every(a => a.evidence) && answers.some(a => a.correct) && answers.some(a => !a.correct))
+          }
+        }
+      }
+      if (domain === 'fle-b1') originals.add(id)
+      else {
+        ids.add(id)
+        scheduled.add([topic, row.category, id].join('/'))
+      }
+      if (row.use === 'adaptation') {
+        guided.add(id)
+        if (bank) assert.match(bank[0].exercise.id, /-guide-a2$/)
+      }
+    }
+  }
+  assert.equal(ids.size, 149)
+  assert.deepEqual(ids, new Set(SCHOOL_EXERCISE_TYPES.map(type => type.id)))
+  assert.equal(guided.size, 22)
+  assert.ok([...guided].every(id => originals.has(id)))
+  assert.equal(expected.length, 2009)
+  assert.deepEqual(routed.sort(), expected.sort())
+  const plan = fs.readFileSync(root + '/docs/grammaire/rattachements-fle.csv', 'utf8')
+  const menu = plan.split(/\r?\n/).filter(line => line.includes(';Vie scolaire;') && line.includes(';Menu;'))
+  assert.equal(menu.length, 149)
+  for (const line of menu) {
+    const [level, lesson, category] = line.split(';')
+    const id = line.match(/;(vie-scolaire-[a-z0-9-]+);/)[1]
+    const topic = 'fle-' + level.toLowerCase() + '-l' + lesson.split('.')[0].padStart(2, '0')
+    assert.ok(scheduled.has([topic, category, id].join('/')), id)
+  }
+})
+
+test('Vie scolaire · une ancienne sélection reste lisible sans élargir la banque des nouvelles fiches', () => {
+  const { schoolActivity } = load(root + '/src/fle/school')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { applyType } = load(root + '/src/components/generator/page-helpers')
+  const { vieScolaireAudiosForType } = load(root + '/src/vie-scolaire/listening')
+  const { schoolCommunicationBank } = load(root + '/src/vie-scolaire/communication')
+  const audio = vieScolaireAudiosForType('vie-scolaire-heure-co', 'B1')[0]
+  const text = schoolCommunicationBank('vacances', 'ce', 'B1')[0]
+  for (const [domain, level, id, chosen, expected] of [
+    ['fle-a1', 'A1', 'vie-scolaire-heure-co', { grammarCoAudioId: audio.id }, audio.exercise.id],
+    ['fle-a2', 'A2', 'vie-scolaire-vacances-ce', { schoolSupportId: text.exercise.id }, text.exercise.id],
+  ]) {
+    const row = schoolActivity(level, id)
+    const config = { ...defaultPage(domain), ...applyType(row.type), ...chosen }
+    const support = page => buildWorksheets([page], 42).flatMap(p => p.items).find(i => i.tcf?.exercise).tcf.exercise
+    assert.equal(support({ ...config, topic: row.source }).id, expected)
+    assert.notEqual(support(config).id, expected)
   }
 })

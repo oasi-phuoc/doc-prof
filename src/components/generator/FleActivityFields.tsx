@@ -5,8 +5,7 @@ import { lessonBank, exerciseOf, type Draw } from '@/fle/enchante/bank'
 import { randomSeed } from '@/math/rng'
 import { lazy, Suspense, useState } from 'react'
 import { fleActivity, fleTypes, type FleActivity } from '@/fle/catalog'
-import { healthActivities } from '@/fle/health'
-import { fleTypeDefaults } from '@/fle/curriculum'
+import { lessonActivities, fleTypeDefaults } from '@/fle/curriculum'
 import { lessonSupplements, supplementDefaults } from '@/fle/grammar'
 import { fleResources } from '@/fle/generate'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
@@ -27,14 +26,14 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const types = lessonTypes.filter(type => type.accord === activity.accord)
   const { lesson } = activity
   const extra = activity.accord ? [] : lessonSupplements(activity.topic)
-  const health = healthActivities(activity.topic)
-  const selectedHealth = health.find(item => item.type.id === block.exerciseType)
+  const linked = lessonActivities(activity.topic)
+  const selectedActivity = linked.find(item => item.type.id === block.exerciseType)
   const source = extra.find(item => item.type.id === block.exerciseType)
-  const category = selectedHealth?.category ?? source?.category ?? activity.category
+  const category = selectedActivity?.category ?? source?.category ?? activity.category
   const domain = lesson === 'B1' ? 'fle-b1' : lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
-  const healthGroups = new Map(health.filter(item => item.category === category).map(item => [item.source, item.group]))
+  const linkedGroups = new Map(linked.filter(item => item.category === category).map(item => [item.source, item.group]))
   const groups = (['Vocabulaire', 'Grammaire', 'Communication'] as const).filter(name =>
-    types.some(type => type.category === name) || extra.some(item => item.category === name) || health.some(item => item.category === name))
+    types.some(type => type.category === name) || extra.some(item => item.category === name) || linked.some(item => item.category === name))
   const grammar = !activity.accord && category === 'Grammaire'
   const notions = new Map<string, string>()
   if (grammar) {
@@ -43,12 +42,12 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       if (item.category === category && !notions.has(item.notion)) notions.set(item.notion, item.notion)
     }
   }
-  const notion = grammar ? selectedHealth?.source ?? source?.notion ?? (activity.kind !== 'skill' ? activity.sheet.id : undefined) : undefined
+  const notion = grammar ? selectedActivity?.source ?? source?.notion ?? (activity.kind !== 'skill' ? activity.sheet.id : undefined) : undefined
   const sheet = lesson !== 'B1' ? lesson.sheets.find(s => s.id === notion) : undefined
   const local = types.filter(type => type.category === category &&
     (!notion || type.kind !== 'skill' && type.sheet.id === notion))
   const supplements = extra.filter(item => item.category === category && (!notion || item.notion === notion))
-  const menu = selectedHealth ? health.filter(h => h.source === selectedHealth.source && h.category === category)
+  const menu = selectedActivity ? linked.filter(h => h.source === selectedActivity.source && h.category === category)
     .map(({ type, label }) => ({ id: type.id, label })) : [
     ...local.filter(type => type.kind !== 'skill'),
     ...supplements.map(({ type, label }) => ({ id: type.id, label })),
@@ -56,8 +55,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   ]
   const bank = lessonBank(activity.topic, activity.accord, sheet?.id)
   const choices = fleResources(activity, block.fleResourceKey).filter(c => c.key === block.fleResourceKey || !bank || !/^gram-ex-a1-ce-texte:A1:(enchante|achats)-/.test(c.key))
-  const exercise = source || selectedHealth ? undefined : exerciseOf(activity)
-  const selected = source || selectedHealth ? undefined : choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
+  const exercise = source || selectedActivity ? undefined : exerciseOf(activity)
+  const selected = source || selectedActivity ? undefined : choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
   const current = items[0]?.flePage?.encounter
   const drill = bank && selected?.kind === 'grammar' ? selected.bank : undefined
   const drillRows = drill && items.map(item => drill.units.findIndex(unit => unit.id === item.grammar?.id))
@@ -76,9 +75,9 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const tracks = selected?.kind === 'communication' ? listeningTracks(selected.support) : []
   function change(id?: string) {
     if (!id || id === block.exerciseType || !canReplaceActivitySupport(block)) return
-    const healthType = health.find(item => item.type.id === id)?.type
-    if (healthType) {
-      update({ ...applyType(healthType, block), ...fleTypeDefaults(domain, id) })
+    const linkedType = linked.find(item => item.type.id === id)?.type
+    if (linkedType) {
+      update({ ...applyType(linkedType, block), ...fleTypeDefaults(domain, id) })
       return
     }
     const entry = extra.find(item => item.type.id === id)
@@ -99,34 +98,36 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     )}
     <SelectBox label="Partie" value={category} disabled={groups.length === 1}
       onChange={name => change(types.find(type => type.category === name)?.id ??
-        extra.find(item => item.category === name)?.type.id ?? health.find(item => item.category === name)?.type.id)}>
+        extra.find(item => item.category === name)?.type.id ?? linked.find(item => item.category === name)?.type.id)}>
       {groups.map(name => <option key={name} value={name}>{name}</option>)}
     </SelectBox>
-    {!grammar && healthGroups.size > 0 &&
-      <SelectBox label="Sous-thème" value={selectedHealth?.source ?? 'lesson'}
+    {!grammar && linkedGroups.size > 0 &&
+      <SelectBox label="Sous-thème" value={selectedActivity?.source ?? 'lesson'}
         onChange={group => change(group === 'lesson' ? local[0]?.id ?? supplements[0]?.type.id :
-          health.find(h => h.source === group && h.category === category)?.type.id)}>
+          linked.find(h => h.source === group && h.category === category)?.type.id)}>
         {(local.length > 0 || supplements.length > 0) && <option value="lesson">Activités de la leçon</option>}
-        {Array.from(healthGroups, ([value, label]) => <option key={value} value={value}>{label}</option>)}
+        {Array.from(linkedGroups, ([value, label]) => <option key={value} value={value}>{label}</option>)}
       </SelectBox>}
-    {notion && notions.size + healthGroups.size > 1 &&
+    {notion && notions.size + linkedGroups.size > 1 &&
       <SelectBox label="Notion" value={notion} onChange={id => change(
         types.find(type => type.category === 'Grammaire' && type.kind === 'page' && type.sheet.id === id)?.id ??
         extra.find(item => item.category === 'Grammaire' && item.notion === id)?.type.id ??
-        health.find(h => h.source === id && h.category === category)?.type.id)}>
-        {Array.from([...notions, ...healthGroups], ([id, label]) => <option value={id} key={id}>{label}</option>)}
+        linked.find(h => h.source === id && h.category === category)?.type.id)}>
+        {Array.from([...notions, ...linkedGroups], ([id, label]) => <option value={id} key={id}>{label}</option>)}
       </SelectBox>}
-    <SelectBox label={lesson === 'B1' && !grammar && !selectedHealth ? 'Compétence' : 'Type d’exercice'}
+    <SelectBox label={lesson === 'B1' && !grammar && !selectedActivity ? 'Compétence' : 'Type d’exercice'}
       value={block.exerciseType} onChange={change}>
       {menu.map(type => <option key={type.id} value={type.id}>{type.label}</option>)}
     </SelectBox>
-    {selectedHealth?.use === 'rappel' && <p>Rappel des mots utiles pour décrire une douleur.</p>}
-    {selectedHealth?.use === 'adaptation' && selectedHealth.type.id.includes('-co-') &&
+    {selectedActivity?.use === 'rappel' && <p>Rappel des mots utiles pour décrire une douleur.</p>}
+    {selectedActivity?.source.startsWith('vie-scolaire-') && <p>{selectedActivity.type.description}</p>}
+    {selectedActivity?.use === 'adaptation' && (selectedActivity.type.id.includes('-co-') ||
+      selectedActivity.type.id.endsWith('-co') && (!block.grammarCoAudioId || block.grammarCoAudioId.endsWith('-guide-a2'))) &&
       <p>Écoute guidée A2 sur un enregistrement B1. Faites écouter deux fois.</p>}
     {draw && <EncounterFields draw={draw} otherKey={selected?.key}
       other={choices.map(c => ({ value: c.key, label: c.kind === 'grammar' ? c.bank.label : c.support.label }))}
       onOther={key => replace(key)} onChange={(selection, renew) => replace(undefined, selection, renew)} />}
-    {!selectedHealth && !draw && selected && <SelectBox label={activity.kind === 'drill' ? 'Exercice' : 'Support'} value={selected.key}
+    {!selectedActivity && !draw && selected && <SelectBox label={activity.kind === 'drill' ? 'Exercice' : 'Support'} value={selected.key}
       onChange={key => { if (key !== selected.key) replace(key) }}>
       {choices.map((choice, i) => <option key={choice.key} value={choice.key}>
         {i + 1}. {choice.kind === 'grammar' ? choice.bank.label : choice.support.label}
@@ -150,7 +151,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         <option value="true-false">Vrai ou faux</option>
       </SelectBox>}
     {tracks.map((src, i) => <audio key={src} controls preload="none" src={src} style={{ width: '100%' }} aria-label={`Écoute ${i + 1}`} />)}
-    {!source && !selectedHealth && !draw && activity.kind === 'page' && activity.page === 'words' && <FleWordAudio key={activity.topic} words={activity.lesson.words} />}
+    {!source && !selectedActivity && !draw && activity.kind === 'page' && activity.page === 'words' && <FleWordAudio key={activity.topic} words={activity.lesson.words} />}
     {(lesson !== 'B1' || !grammar) && <>
       <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
         {lesson === 'B1' ? 'Rechercher un support' : 'Guide et dossier de la leçon'}
@@ -158,7 +159,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       {open && <Suspense fallback={<span>Ouverture du cours…</span>}>
         <FleCourseDialog initialLesson={lesson !== 'B1' ? lesson : undefined}
           initialB1={lesson === 'B1' && activity.kind === 'skill' ? activity.skill : undefined} initialDraw={current} close={() => setOpen(false)}
-          onHealth={({ type }) => {
+          onActivity={({ type }) => {
             if (!canReplaceActivitySupport(block)) return
             update({ ...applyType(type, block), ...fleTypeDefaults(domain, type.id) })
             setOpen(false)

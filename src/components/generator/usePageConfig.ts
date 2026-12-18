@@ -662,7 +662,7 @@ export function usePageConfig({
                 kept.push(...generated.filter(({ glossary }) => !sourceIds.has(glossary?.sourceId)).slice(0, fixed.count - kept.length))
               } else if (editorProfile === 'vocabulaire-illustre') {
                 const sourceIds = new Set(kept.map(({ grammarWordVocab }) => grammarWordVocab?.id))
-                const cards = illustratedVocabCandidates(fixed.exerciseType, baseSeed + localSeed, Boolean(fixed.grammarVocabRecall))
+                const cards = illustratedVocabCandidates(fixed.exerciseType, baseSeed + localSeed, Boolean(fixed.grammarVocabRecall), config.domain)
                 kept.push(...cards.filter(({ grammarWordVocab }) => !sourceIds.has(grammarWordVocab?.id)).slice(0, fixed.count - kept.length))
               } else if (problemLimit !== undefined) {
                 const sourceIds = new Set(kept.map(({ problemTemplateId }) => problemTemplateId))

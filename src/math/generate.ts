@@ -155,7 +155,7 @@ import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SAN
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
-import { normalizeSchoolPage } from '@/vie-scolaire/legacy'
+import { normalizeSchoolPage, retainedSchoolSupport } from '@/vie-scolaire/legacy'
 import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isTcmCfrConsignesType, TCM_CFR_MAX_SCORE } from '@/tcm-cfr/test'
 import { tryGenerateTcmCscBlock } from '@/tcm-csc/generate'
@@ -239,6 +239,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const sourceDomain = fleSourceDomain(config.domain, config.exerciseType)
   if (isFleDomain(sourceDomain)) return generateFle(config, seed)
   const fleLevel = isFleDomain(config.domain) ? fleLevelForDomain(config.domain) : undefined
+  const savedSchoolSupport = sourceDomain === 'vie-scolaire' ? retainedSchoolSupport(config) : undefined
   if (sourceDomain !== config.domain) config = { ...config, domain: sourceDomain,
     topic: exerciseTypeById[config.exerciseType]?.topic ?? config.topic }
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
@@ -388,7 +389,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       items: societe.items,
     }
   }
-  const school = tryGenerateVieScolaireBlock(config, rng)
+  const school = tryGenerateVieScolaireBlock(config, rng, fleLevel, savedSchoolSupport)
   if (school) return { title: fallbackTitle, ...school }
   const sante = tryGenerateSanteBlock(config, rng, fleLevel)
   if (sante) return { title: fallbackTitle, ...sante }

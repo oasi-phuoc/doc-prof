@@ -202,7 +202,7 @@ export function rerollFlatActivity(
   const raw = vocab || freshScene ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
   const schoolVocab = isSchoolKind(block.exerciseType, 'lexique')
   let generated = freshScene ? [freshScene] : vocab
-    ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
+    ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall), page.domain) : raw?.items ?? []
   if (isSharedExpression(block.exerciseType)) {
     const givens = previous().givens ?? []
     const nextGivens = raw?.blocks[0]?.givens ?? []

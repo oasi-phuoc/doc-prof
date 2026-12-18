@@ -938,7 +938,7 @@ export function LibreActivityEditor({
           instruction={vocabContent.instruction}
           onChange={(items, instruction) => editActivityItems(items, instruction,
             isSocieteVocabType(activeBlock.exerciseType), schoolVocabulary && rightHalf ? items.length : undefined)}
-          onRegenerate={onRegenerateBlock && illustratedVocabCandidates(activeBlock.exerciseType, 0, false).some(({ grammarWordVocab: card }) =>
+          onRegenerate={onRegenerateBlock && illustratedVocabCandidates(activeBlock.exerciseType, 0, false, activeSheet?.domain).some(({ grammarWordVocab: card }) =>
             vocabContent.items.every((item) => item.grammarWordVocab?.id !== card?.id))
             ? (id) => onRegenerateBlock(safeBlockIndex, schoolVocabulary ? halfEditor?.value : undefined, id) : undefined}
           onReset={rightHalf && schoolVocabulary

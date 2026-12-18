@@ -5,6 +5,7 @@ import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise, TcfExercise, TcfPeExercise, TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
 import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import { schoolTcfLevels } from './listening'
+import { schoolLessonAtLevel } from './guided-a2'
 import { schoolQuestion } from './questions'
 import type { SchoolLesson, SchoolLevel } from './types'
 import rawReferences from './banks/references.json'
@@ -70,8 +71,8 @@ function core(lesson: SchoolLesson, kind: SchoolCommunicationKind, title: string
   }
 }
 
-function legacySupport(lesson: SchoolLesson, kind: SchoolCommunicationKind): SchoolCommunicationSupport {
-  const common = core(lesson, kind, lesson.title)
+function legacySupport(lesson: SchoolLesson, kind: SchoolCommunicationKind, suffix?: string): SchoolCommunicationSupport {
+  const common = core(lesson, kind, lesson.title, suffix)
   if (kind === 'ce') {
     return { label: lesson.read.title, genre: 'affiche', exercise: {
       ...common, competence: 'CE', type_exercice: 'annonce',
@@ -169,9 +170,17 @@ function referenceSupport(lesson: SchoolLesson, kind: SchoolCommunicationKind, r
   return [{ exercise, label: reference.label, genre: reference.genre }]
 }
 
-export function schoolCommunicationBank(topic: string, kind: SchoolCommunicationKind): SchoolCommunicationSupport[] {
+export function schoolCommunicationBank(topic: string, kind: SchoolCommunicationKind, level?: SchoolLevel, retainedId?: string): SchoolCommunicationSupport[] {
   const lesson = lessons.get(topic.replace(/^vie-scolaire-/, ''))
   if (!lesson) return []
+  const bank = schoolSupports(lesson, kind)
+  if (!level) return bank
+  const native = bank.filter(entry => entry.exercise.niveau === schoolTcfLevels[level] || entry.exercise.id === retainedId)
+  const guided = schoolLessonAtLevel(lesson, level)
+  return guided === lesson ? native : [legacySupport(guided, kind, 'guide-a2'), ...native]
+}
+
+function schoolSupports(lesson: SchoolLesson, kind: SchoolCommunicationKind): SchoolCommunicationSupport[] {
   const sources = schoolLessonSources(lesson)
   const reused = sources.flatMap(source =>
     (references[source.id]?.[kind] ?? []).flatMap(reference => referenceSupport(source, kind, reference)))
@@ -191,8 +200,13 @@ export function schoolCommunicationBank(topic: string, kind: SchoolCommunication
 }
 
 export function schoolReadingArtworkJobs() {
-  return SCHOOL_LESSONS.flatMap(lesson => schoolCommunicationBank(lesson.id, 'ce').flatMap(({ exercise, genre }) =>
-    exercise.competence === 'CE'
-      ? [{ exercise, genre: genre ?? (exercise.type_exercice === 'sms' ? 'whatsapp' : exercise.type_exercice === 'email' ? 'email' : 'affiche') }]
-      : []))
+  return SCHOOL_LESSONS.flatMap(lesson => {
+    const bank = schoolCommunicationBank(lesson.id, 'ce')
+    const guided = schoolLessonAtLevel(lesson, 'A2')
+    if (guided !== lesson) bank.push(legacySupport(guided, 'ce', 'guide-a2'))
+    return bank.flatMap(({ exercise, genre }) =>
+      exercise.competence === 'CE'
+        ? [{ exercise, genre: genre ?? (exercise.type_exercice === 'sms' ? 'whatsapp' : exercise.type_exercice === 'email' ? 'email' : 'affiche') }]
+        : [])
+  })
 }

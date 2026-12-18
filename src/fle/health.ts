@@ -4,20 +4,7 @@ import { santeOralBank } from '@/sante/oral'
 import { santeReadingBank } from '@/sante/reading'
 import { santeWritingBank } from '@/sante/writing'
 import type { SanteLevel } from '@/sante/types'
-import type { ExerciseType } from '@/math/types'
-import type { FleActivity } from './catalog'
-
-// Les identifiants d’origine restent ceux des fiches et des banques de supports.
-// Chaque occurrence dans le menu porte, elle, le thème et le niveau du cours.
-export type HealthActivity = {
-  type: ExerciseType
-  category: FleActivity['category']
-  group: string
-  label: string
-  level: SanteLevel
-  source: string
-  use: 'cours' | 'rappel' | 'adaptation'
-}
+import type { LessonActivity } from './lesson-activity'
 
 function lessonFor(source: string, level: SanteLevel, id: string) {
   if (level === 'B1') return 'fle-b1-communication'
@@ -38,7 +25,7 @@ function lessonFor(source: string, level: SanteLevel, id: string) {
   }
 }
 
-function part(id: string): HealthActivity['category'] {
+function part(id: string): LessonActivity['category'] {
   const { practice } = santeActivityByType.get(id)!
   if (id.includes('-deplacements-') || id.includes('-ordre-') ||
     ['genre', 'articles', 'singulier', 'pluriel', 'phrases', 'mal-image', 'mal-personne', 'mal-nombre', 'mal-preposition'].includes(practice?.kind ?? '')) return 'Grammaire'
@@ -68,9 +55,9 @@ function activityLabel(id: string) {
 }
 
 const sections = new Map(SANTE_TOPICS.map(t => [t.id, t.label]))
-const byLesson = new Map<string, HealthActivity[]>()
-const byLevel = new Map<string, HealthActivity>()
-const phase = (entry: HealthActivity) => {
+const byLesson = new Map<string, LessonActivity[]>()
+const byLevel = new Map<string, LessonActivity>()
+const phase = (entry: LessonActivity) => {
   const skill = santeActivityCompetence(entry.type.id)
   if (skill) return 2 + ['CO', 'CE', 'PO', 'PE'].indexOf(skill)
   return isSanteTheoryType(entry.type.id) || entry.type.id.includes('-vocabulaire-') ? 0 : 1
@@ -82,7 +69,7 @@ for (const type of SANTE_EXERCISE_TYPES) {
   const levels = new Set(bank ? bank.map(entry => santeSupportLevel(entry.niveau)) : [activity.level])
   const category = part(id)
   const group = sections.get(type.topic)!
-  function add(topic: string, level: SanteLevel, use: HealthActivity['use']) {
+  function add(topic: string, level: SanteLevel, use: LessonActivity['use']) {
     const entries = byLesson.get(topic) ?? []
     const label = activityLabel(id) + (use === 'adaptation' ? ' · A2 guidé' : '')
     const contextual = { ...type, topic, label: group + ' · ' + label }
@@ -117,9 +104,4 @@ export function healthActivity(level: SanteLevel, id: string, topic?: string) {
   if (!id.startsWith('sante-')) return
   return (topic && healthActivities(topic).find(entry => entry.type.id === id && entry.level === level)) ||
     byLevel.get(level + ':' + id)
-}
-
-// Une ancienne fiche peut encore porter le sous-thème technique « sante-… ».
-export function lessonTopic(level: SanteLevel, id: string, topic: string) {
-  return healthActivity(level, id, topic)?.type.topic ?? topic
 }

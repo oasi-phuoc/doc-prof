@@ -2603,7 +2603,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 Les intitulés A1.6, A1.7, A1.10, A1.16, A2.5, A2.8, A2.13 et A2.14 sont élargis pour rendre les nouveaux usages visibles. La numérotation reste stable.
 
-Le relevé des [types et fiches](rattachements-fle.csv) propose une destination principale pour chacun des **428 types de menu**, dont 118 en Vocabulaire, 33 en Grammaire et 277 en Communication. Les 57 références supplémentaires du registre Santé sont marquées « Hors menu ». Elles restent récupérables pour les fiches sauvegardées. Conserver une activité par source et proposer ses formats comme variantes. Les thèmes d’origine de Santé servent à grouper les choix dans chaque partie de la leçon. Le classeur Santé ci-dessus reflète la répartition effectivement disponible dans le générateur.
+Le relevé des [types et fiches](rattachements-fle.csv) propose une destination principale pour chacun des **428 types de menu**, dont 118 en Vocabulaire, 33 en Grammaire et 277 en Communication. Les 57 références supplémentaires du registre Santé sont marquées « Hors menu ». Elles restent récupérables pour les fiches sauvegardées. Conserver une activité par source et proposer ses formats comme variantes. Les thèmes d’origine de Santé et de Vie scolaire servent à grouper les choix dans chaque partie de la leçon. Les deux classeurs indiquent les intitulés du générateur.
 
 | Catalogue source | Thèmes d’origine | Types au menu | Références hors menu recensées |
 |---|---:|---:|---:|
@@ -2665,6 +2665,16 @@ Les numéros indiquent les thèmes FLE recommandés. Un tiret indique qu’aucun
 | Travailler et lire sa fiche de salaire | — | **A2.23** — Repérer le brut et le net sur une fiche de salaire simplifiée. |
 
 #### Vie scolaire
+
+Le [guide à imprimer](vie-scolaire-guide.pdf) présente les 39 situations de départ et les parties correspondantes sur quatre pages.
+
+Les [149 types d’exercice](vie-scolaire-149-exercices.xlsx) des 20 thèmes d’origine se trouvent dans **huit leçons A1 et huit leçons A2**. Chaque type a une destination principale, avec 51 types en Vocabulaire, 3 en Grammaire et 95 en Communication. Les banques mixtes donnent 28 accès complémentaires en A1 et A2. Les 32 accès B1 conservent les activités d’origine.
+
+Dans une leçon, choisir la partie, puis **Sous-thème** ou **Notion** en Grammaire. Dans le **Guide et dossier de la leçon**, choisir **Exercices de vie scolaire** pour lire la situation de départ et envoyer l’exercice dans la fiche. Le guide réunit les trois parties. Les autres pages proposent les exercices de la partie ouverte. Les quatre compétences de synthèse restent à la fin de chaque leçon.
+
+Les 2 009 supports d’origine se répartissent entre 894 supports A1, 821 supports A2 et 294 supports B1. Les fiches enregistrées avant cette répartition conservent leur choix de support. Les nouveaux exercices utilisent le niveau du cours.
+
+**Parcours guidés A2.** Les examens, la vie en classe et la sortie ont chacun une théorie, six mots illustrés, trois phrases à compléter et quatre tâches de communication. Les lectures, les dialogues et les messages à écrire partent de situations courtes. Pour ces trois parcours et la comparaison des rythmes de vie, une écoute guidée reprend un enregistrement B1 avec trois questions A2 ou trois affirmations à vérifier. Les quatre écoutes et les neuf autres situations ajoutent 13 supports guidés aux banques d’origine.
 
 | Contenu source | A1 | A2, avec adaptation des ressources B1 |
 |---|---|---|

@@ -1,5 +1,4 @@
-import { lessonTopic } from '@/fle/health'
-import { fleTypeDefaults } from '@/fle/curriculum'
+import { lessonTopic, fleTypeDefaults } from '@/fle/curriculum'
 import { fleLevelForDomain, fleSections, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { MapLocationSelect } from './MapLocationSelect'
@@ -24,6 +23,7 @@ import { societeSelectedSupport } from '@/societe/communication-bank'
 import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { schoolVocabInstruction } from '@/vie-scolaire/generate'
+import { retainedSchoolSupport } from '@/vie-scolaire/legacy'
 import { selectedSchoolAudio } from '@/vie-scolaire/listening'
 import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
@@ -254,7 +254,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const sourceDomain = fleSourceDomain(activePage.domain, activeBlock.exerciseType)
   const fleLevel = isFleDomain(activePage.domain) ? fleLevelForDomain(activePage.domain) : undefined
   const fleTopic = fleLevel ? lessonTopic(fleLevel, activeBlock.exerciseType, activeBlock.topic) : activeBlock.topic
-  const fle = fleActivity(activeBlock.exerciseType) ?? (fleLevel && (sourceDomain === 'grammaire' || sourceDomain === 'santé')
+  const fle = fleActivity(activeBlock.exerciseType) ?? (fleLevel && (sourceDomain === 'grammaire' || sourceDomain === 'santé' || sourceDomain === 'vie-scolaire')
     ? fleTypes.find(type => type.topic === fleTopic) : undefined)
   const section = fleLevel && fleSections.find(({ id }) => id === sourceDomain)
   const subtopics = section ? available.filter(topic => fleSourceDomain(activePage.domain, topic.id) === sourceDomain) : []
@@ -382,7 +382,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const grammarSkill = isGrammaireDomain ? grammarSkillGroupForType(activeBlock.topic, activeBlock.exerciseType) : undefined
   const grammarScenario = isGrammaireDomain ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
-  const schoolAudio = selectedSchoolAudio(activeBlock.exerciseType, activeBlock.grammarCoAudioId)
+  const schoolAudio = selectedSchoolAudio(activeBlock.exerciseType, activeBlock.grammarCoAudioId, fleLevel, retainedSchoolSupport(activeBlock))
   const societyListening = isSocieteCoType(activeBlock.exerciseType)
     ? societeSelectedSupport(activeBlock.exerciseType, activeBlock.societeSupportId) : undefined
   const fixedListening = Boolean(societyListening?.statements?.length || schoolAudio?.statements.length)
