@@ -482,5 +482,669 @@
         "Mia est [discrète/discret/discrètes]."
       ]
     ]
+  },
+  "11": {
+    "alt": "Un serveur apporte une soupe à une cliente.",
+    "roleA": "Commandez un plat et une boisson.",
+    "roleB": "Demandez la boisson et confirmez le lieu.",
+    "writing": "Écris une commande. Indique le plat et la boisson.",
+    "question": "Vous servez",
+    "extra": "Comme boisson, je voudrais",
+    "places": [
+      "en terrasse",
+      "dans la salle",
+      "près de la fenêtre",
+      "à la table 3",
+      "au fond de la salle"
+    ],
+    "details": [
+      "de l’eau",
+      "du jus de pomme",
+      "un thé",
+      "de l’eau gazeuse",
+      "du jus d’orange"
+    ],
+    "subjects": [
+      "la soupe de légumes",
+      "le poisson",
+      "le jambon",
+      "le saumon",
+      "le thon",
+      "le couscous",
+      "les nouilles",
+      "l’omelette",
+      "la quiche",
+      "le poulet avec des frites",
+      "le sandwich",
+      "le fromage de chèvre",
+      "la saucisse",
+      "la sauce à la moutarde",
+      "la salade au vinaigre",
+      "la soupe de carottes",
+      "la salade de tomates",
+      "la tarte aux poires",
+      "la tarte aux pommes",
+      "le menu du jour"
+    ],
+    "ask": "Que voulez-vous boire ?",
+    "response": "Je voudrais #.",
+    "bad": [
+      "Le menu, merci.",
+      "À midi."
+    ],
+    "grammar": [
+      [
+        "Je prends [de la/du/de l’] salade.",
+        "Tu veux [du/de la/de l’] poisson ?",
+        "Vous servez [du/de la/de l’] jambon ?",
+        "Je voudrais [du/de la/de l’] saumon.",
+        "Il reste [du/de la/de l’] thon.",
+        "Nous mangeons [du/de la/de l’] couscous.",
+        "Elle boit [de l’/du/de la]eau.",
+        "Je prends [de l’/du/de la]omelette.",
+        "Tu veux [de la/du/de l’] quiche ?",
+        "Il commande [du/de la/de l’] poulet."
+      ],
+      [
+        "Je ne veux pas [de/d’/du] salade.",
+        "Tu ne prends pas [de/d’/de la] poisson.",
+        "On ne mange pas [de/d’/de la] jambon.",
+        "Il ne reste pas [de/d’/de la] saumon.",
+        "Elle ne veut pas [de/d’/de la] thon.",
+        "Nous ne servons pas [de/d’/de la] couscous.",
+        "Je ne bois pas [d’/de/du]eau.",
+        "Vous ne prenez pas [d’/de/du]omelette.",
+        "Il ne reste pas [de/d’/du] quiche.",
+        "Je ne commande pas [de/d’/de la] poulet."
+      ]
+    ]
+  },
+  "12": {
+    "alt": "Un boulanger donne une baguette à une cliente.",
+    "roleA": "Commandez un produit. Précisez la quantité.",
+    "roleB": "Demandez la quantité et l’heure du retrait.",
+    "writing": "Écris au boulanger. Donne le produit et la quantité.",
+    "question": "Vous préparez",
+    "extra": "J’en voudrais",
+    "places": [
+      "à la boulangerie",
+      "au marché",
+      "à la boutique",
+      "au magasin",
+      "à la pâtisserie"
+    ],
+    "details": [
+      "deux",
+      "trois",
+      "quatre",
+      "cinq",
+      "six"
+    ],
+    "subjects": [
+      "la baguette",
+      "le croissant",
+      "la tarte",
+      "la brioche",
+      "le pain au chocolat",
+      "le biscuit",
+      "la galette",
+      "la tartelette",
+      "le beignet",
+      "la gaufre",
+      "la madeleine",
+      "le macaron",
+      "la meringue",
+      "le flan",
+      "le gâteau d’anniversaire",
+      "le chocolat",
+      "le mille-feuille",
+      "la viennoiserie",
+      "le cookie",
+      "le muffin"
+    ],
+    "ask": "Vous en voulez combien ?",
+    "response": "J’en voudrais #.",
+    "bad": [
+      "Au marché.",
+      "En espèces."
+    ],
+    "grammar": [
+      [
+        "Je prends une tranche [de/à la/aux] pain.",
+        "Je prends deux [croissants/croissant/croissante].",
+        "Je prends une part [de/du/aux] tarte.",
+        "Je voudrais une [brioche/brioches/brioché].",
+        "Je veux trois pains [au/aux/à la] chocolat.",
+        "Voici un paquet [de/du/à] biscuits.",
+        "Je commande trois [galettes/galette/galet].",
+        "Il faut quatre [tartelettes/tartelette/tarte].",
+        "Je commande six [beignets/beignet/un beignet].",
+        "Je veux une [gaufre/gaufres/gaufriers]."
+      ]
+    ]
+  },
+  "13": {
+    "alt": "Une patiente montre son genou au médecin.",
+    "roleA": "Expliquez où vous avez mal et depuis quand.",
+    "roleB": "Demandez depuis quand la personne a mal.",
+    "writing": "Écris au médecin. Indique la douleur et sa durée.",
+    "question": "Vous pouvez examiner",
+    "extra": "J’ai mal depuis",
+    "places": [
+      "au cabinet",
+      "au centre médical",
+      "à la clinique",
+      "à l’hôpital",
+      "au cabinet du quartier"
+    ],
+    "details": [
+      "deux jours",
+      "trois heures",
+      "ce matin",
+      "hier soir",
+      "une semaine"
+    ],
+    "subjects": [
+      "mon genou",
+      "mon oreille",
+      "ma main",
+      "ma tête",
+      "mon ventre",
+      "mon dos",
+      "mon pied",
+      "ma jambe",
+      "mon bras",
+      "mon épaule",
+      "mon coude",
+      "mon doigt",
+      "ma cheville",
+      "mon poignet",
+      "ma dent",
+      "mon cou",
+      "mon nez",
+      "ma bouche",
+      "ma joue",
+      "mon front"
+    ],
+    "ask": "Depuis quand avez-vous mal ?",
+    "response": "Depuis #.",
+    "bad": [
+      "Au cabinet.",
+      "Au genou."
+    ],
+    "grammar": [
+      [
+        "J’ai mal [au/à la/aux] genou.",
+        "Tu as mal [à l’/au/aux]oreille.",
+        "Elle a mal [à la/au/aux] main.",
+        "Il a mal [à la/au/aux] tête.",
+        "J’ai mal [au/à la/aux] ventre.",
+        "Vous avez mal [au/à la/aux] dos.",
+        "J’ai mal [aux/au/à la] pieds.",
+        "Tu as mal [à la/au/aux] jambe.",
+        "Elle a mal [à l’/aux/à la]estomac.",
+        "Il a mal [à l’/au/aux]épaule."
+      ]
+    ]
+  },
+  "14": {
+    "alt": "Une pharmacienne explique une boîte de médicaments.",
+    "roleA": "Demandez conseil à la pharmacie.",
+    "roleB": "Demandez ce que le client apporte.",
+    "writing": "Écris à la pharmacie. Indique ta question et ce que tu apportes.",
+    "question": "Pouvez-vous me renseigner sur",
+    "extra": "Je vais apporter",
+    "places": [
+      "à la pharmacie du Lac",
+      "à la pharmacie du Parc",
+      "à la pharmacie de la Gare",
+      "à la pharmacie du Pont",
+      "à la pharmacie du Centre"
+    ],
+    "details": [
+      "ma carte d’assurance",
+      "mon ordonnance",
+      "la boîte vide",
+      "la notice",
+      "une photo"
+    ],
+    "subjects": [
+      "le comprimé",
+      "l’ordonnance",
+      "le pansement",
+      "le sirop",
+      "la pommade",
+      "la boîte de médicaments",
+      "la gélule",
+      "le médicament",
+      "le pilulier",
+      "le thermomètre",
+      "les horaires de la pharmacienne",
+      "les horaires de la pharmacie",
+      "le médecin de garde",
+      "le passage de l’infirmière",
+      "la carte d’assurance",
+      "la trousse de secours",
+      "le masque",
+      "les vitamines",
+      "la bouillotte",
+      "les béquilles"
+    ],
+    "ask": "Qu’apportez-vous ?",
+    "response": "Je vais apporter #.",
+    "bad": [
+      "À la pharmacie.",
+      "Jeudi matin."
+    ],
+    "grammar": [
+      [
+        "Je [dois/doit/devons] lire la notice.",
+        "Tu [dois/doit/devez] apporter l’ordonnance.",
+        "Il [faut/falloir/fallu] demander conseil.",
+        "Nous [devons/devez/doivent] poser une question.",
+        "Vous [devez/devons/dois] vérifier le nom.",
+        "Ils [doivent/doit/dois] garder la boîte.",
+        "Il faut [lire/lis/lisez] la date.",
+        "On [doit/dois/devons] appeler la pharmacie.",
+        "Elle [doit/dois/devez] montrer la boîte.",
+        "Il faut [demander/demande/demandons] le prix."
+      ]
+    ]
+  },
+  "15": {
+    "alt": "Une passagère monte dans le bus.",
+    "roleA": "Demandez quel bus prendre.",
+    "roleB": "Indiquez la ligne et le départ.",
+    "writing": "Écris le lieu de départ et le numéro du bus.",
+    "question": "Vous savez où trouver",
+    "extra": "Je prends",
+    "places": [
+      "devant la mairie",
+      "devant la poste",
+      "près de la gare",
+      "sur la place",
+      "devant l’école"
+    ],
+    "details": [
+      "le bus 2",
+      "le bus 4",
+      "le bus 6",
+      "le bus 8",
+      "le bus 9"
+    ],
+    "subjects": [
+      "le bus",
+      "la mairie",
+      "l’arrêt de bus",
+      "la gare",
+      "la poste",
+      "la banque",
+      "l’hôpital",
+      "le marché",
+      "la pharmacie",
+      "la piscine",
+      "l’école",
+      "le musée",
+      "le parc",
+      "le cinéma",
+      "la place",
+      "l’hôtel",
+      "la bibliothèque",
+      "le restaurant",
+      "le supermarché",
+      "la boulangerie"
+    ],
+    "ask": "Quel bus prenez-vous ?",
+    "response": "Je prends #.",
+    "bad": [
+      "À pied.",
+      "À midi."
+    ],
+    "grammar": [
+      [
+        "Je [vais/vas/va] à la gare.",
+        "Tu [vas/va/vais] à la mairie.",
+        "On [va/vont/allons] à l’arrêt.",
+        "Nous [allons/allez/vont] en ville.",
+        "Vous [allez/allons/vas] à la poste.",
+        "Ils [vont/va/allez] à la banque.",
+        "Elle [va/vas/vais] à l’hôpital.",
+        "Elles [vont/va/allons] au marché.",
+        "Il [va/vas/vont] à la pharmacie.",
+        "Je [vais/vas/vont] à la piscine."
+      ]
+    ]
+  },
+  "16": {
+    "alt": "Un voyageur regarde l’horloge sur le quai.",
+    "roleA": "Demandez l’heure et la destination.",
+    "roleB": "Indiquez le trajet et l’heure.",
+    "writing": "Écris ton trajet. Indique le départ et la destination.",
+    "question": "Vous avez un renseignement sur",
+    "extra": "Je vais",
+    "places": [
+      "à la gare de Sion",
+      "à la gare de Genève",
+      "à la gare de Lausanne",
+      "à la gare de Bulle",
+      "à la gare de Vevey"
+    ],
+    "details": [
+      "à Berne",
+      "à Zurich",
+      "à Neuchâtel",
+      "à Fribourg",
+      "à Lucerne"
+    ],
+    "subjects": [
+      "le train",
+      "le quai",
+      "la voie",
+      "le wagon",
+      "l’autocar",
+      "le tram",
+      "le métro",
+      "le taxi",
+      "le bateau",
+      "la voiture",
+      "le transport du vélo",
+      "le ticket de bus",
+      "le guichet de gare",
+      "l’automate à billets",
+      "la carte journalière",
+      "le départ",
+      "l’arrivée",
+      "l’horaire",
+      "le retard",
+      "la correspondance"
+    ],
+    "ask": "Où allez-vous ?",
+    "response": "Je vais #.",
+    "bad": [
+      "À neuf heures.",
+      "En train."
+    ],
+    "grammar": [
+      [
+        "[Quel/Quelle/Quels] train prends-tu ?",
+        "[Quel/Quels/Quelle] quai faut-il chercher ?",
+        "[Quelle/Quel/Quelles] voie est libre ?",
+        "[Quel/Quelle/Quels] wagon est vide ?",
+        "[Quels/Quel/Quelles] autocars arrivent ?",
+        "[Quel/Quels/Quelle] tram va au centre ?",
+        "[Quelle/Quel/Quelles] ligne de métro prends-tu ?",
+        "[Quels/Quel/Quelles] taxis sont libres ?",
+        "[Quel/Quelle/Quels] bateau part demain ?",
+        "[Quelles/Quelle/Quels] voitures sont libres ?"
+      ]
+    ]
+  },
+  "17": {
+    "alt": "Une voyageuse présente son passeport à l’aéroport.",
+    "roleA": "Demandez un renseignement avant le vol.",
+    "roleB": "Demandez le pays de destination.",
+    "writing": "Écris à un ami. Indique le pays et le lieu de rendez-vous.",
+    "question": "Vous avez une information sur",
+    "extra": "Je pars",
+    "places": [
+      "au terminal 1",
+      "à l’aéroport",
+      "devant la porte 3",
+      "au guichet",
+      "près de la douane"
+    ],
+    "details": [
+      "en Belgique",
+      "au Canada",
+      "aux États-Unis",
+      "en Italie",
+      "au Portugal"
+    ],
+    "subjects": [
+      "l’avion",
+      "le passeport",
+      "la valise",
+      "la carte d’embarquement",
+      "l’aéroport",
+      "la douane",
+      "le terminal",
+      "le vol",
+      "le visa",
+      "le bagage",
+      "l’embarquement",
+      "l’enregistrement",
+      "l’escale",
+      "la sécurité",
+      "le hublot",
+      "les passagers",
+      "la réservation",
+      "le transport de souvenirs",
+      "les cartes postales",
+      "les voyageurs"
+    ],
+    "ask": "Dans quel pays allez-vous ?",
+    "response": "Je pars #.",
+    "bad": [
+      "En avion.",
+      "À huit heures."
+    ],
+    "grammar": [
+      [
+        "Je pars [en/au/aux] Belgique.",
+        "Tu vas [au/en/aux] Canada.",
+        "Il va [aux/en/au] États-Unis.",
+        "Nous partons [en/au/aux] Italie.",
+        "Elle va [au/en/aux] Portugal.",
+        "Vous arrivez [en/au/aux] Suisse.",
+        "Elles vont [aux/en/au] Pays-Bas.",
+        "Je vais [au/en/aux] Maroc.",
+        "On part [en/au/aux] France.",
+        "Ils vont [au/en/aux] Japon."
+      ]
+    ]
+  },
+  "18": {
+    "alt": "Une réceptionniste remet une clé à une cliente.",
+    "roleA": "Demandez une chambre. Précisez la durée.",
+    "roleB": "Demandez le nombre de nuits.",
+    "writing": "Écris pour réserver. Indique la durée et le lieu.",
+    "question": "Pouvez-vous me renseigner sur",
+    "extra": "Je reste",
+    "places": [
+      "à Sion",
+      "à Bulle",
+      "à Genève",
+      "à Berne",
+      "à Vevey"
+    ],
+    "details": [
+      "une nuit",
+      "deux nuits",
+      "trois nuits",
+      "quatre nuits",
+      "cinq nuits"
+    ],
+    "subjects": [
+      "l’hôtel",
+      "la chambre simple",
+      "la chambre double",
+      "la réservation",
+      "la demi-pension",
+      "la pension complète",
+      "les valises",
+      "le camping",
+      "le refuge",
+      "le chalet",
+      "la terrasse",
+      "le restaurant",
+      "le petit déjeuner",
+      "la piscine",
+      "le bureau d’information",
+      "les serviettes",
+      "le parking",
+      "les sacs à dos",
+      "l’accueil des voyageurs",
+      "les cartes postales"
+    ],
+    "ask": "Combien de nuits restez-vous ?",
+    "response": "Je reste #.",
+    "bad": [
+      "En voiture.",
+      "Près du lac."
+    ],
+    "grammar": [
+      [
+        "L’hôtel est près [du/de la/des] lac.",
+        "Ma chambre est à côté [de la/du/des] sortie.",
+        "La clé est [sur/près/à côté] la table.",
+        "La réception est en face [des/du/de la] ascenseurs.",
+        "Le restaurant est près [de la/du/des] piscine.",
+        "Le lit est à côté [du/de la/des] mur.",
+        "Ma valise est [sous/près/à côté] le lit.",
+        "Le camping est près [du/des/de la] village.",
+        "Le refuge est loin [des/du/de la] maisons.",
+        "Le chalet est en face [de la/du/des] gare."
+      ]
+    ]
+  },
+  "19": {
+    "alt": "Une femme fait du vélo au soleil.",
+    "roleA": "Proposez une activité et indiquez le temps prévu.",
+    "roleB": "Demandez quel temps il fera.",
+    "writing": "Propose une activité. Indique le lieu et la météo.",
+    "question": "Tu veux essayer",
+    "extra": "La météo annonce",
+    "places": [
+      "devant le club",
+      "à la gare",
+      "près du parc",
+      "devant la salle de sport",
+      "au centre sportif"
+    ],
+    "details": [
+      "du soleil",
+      "du vent",
+      "de la pluie",
+      "des nuages",
+      "du beau temps"
+    ],
+    "subjects": [
+      "le vélo",
+      "la natation",
+      "le tennis",
+      "le football",
+      "le judo",
+      "la gymnastique",
+      "l’escalade",
+      "le yoga",
+      "la course",
+      "le patinage",
+      "le handball",
+      "l’aviron",
+      "le canoë",
+      "la randonnée",
+      "la promenade",
+      "le basket",
+      "le hockey",
+      "le karaté",
+      "le cyclisme",
+      "l’athlétisme"
+    ],
+    "ask": "Quel temps est prévu ?",
+    "response": "On annonce #.",
+    "bad": [
+      "Au club.",
+      "À vélo."
+    ],
+    "grammar": [
+      [
+        "Je [fais/fait/font] du vélo.",
+        "Tu [fais/fait/faites] de la natation.",
+        "Il [fait/fais/font] du tennis.",
+        "Nous [faisons/faites/font] du sport.",
+        "Vous [faites/faisons/fais] du judo.",
+        "Elles [font/fait/fais] de la gym.",
+        "On [fait/fais/faisons] une pause.",
+        "Ils [font/fait/faites] du yoga.",
+        "Elle [fait/fais/font] une course.",
+        "Je [fais/fait/faites] du patinage."
+      ],
+      [
+        "Je fais [du/de la/de l’] vélo.",
+        "Tu fais [de la/du/de l’] natation.",
+        "Il fait [du/de la/de l’] tennis.",
+        "Nous faisons [du/de la/de l’] football.",
+        "Vous faites [du/de la/de l’] judo.",
+        "Elles font [de la/du/de l’] gymnastique.",
+        "On fait [de l’/du/de la]escalade.",
+        "Ils font [du/de la/de l’] yoga.",
+        "Elle fait [de la/du/de l’] course à pied.",
+        "Je fais [du/de la/de l’] patinage."
+      ]
+    ]
+  },
+  "20": {
+    "alt": "Deux amis écoutent une chanteuse sur scène.",
+    "roleA": "Proposez une sortie.",
+    "roleB": "Demandez le prix de l’entrée.",
+    "writing": "Invite un ami. Donne le lieu, le prix et l’heure.",
+    "question": "Tu veux découvrir",
+    "extra": "L’entrée coûte",
+    "places": [
+      "à Sion",
+      "à Genève",
+      "à Vevey",
+      "à Lausanne",
+      "à Fribourg"
+    ],
+    "details": [
+      "5 francs",
+      "8 francs",
+      "10 francs",
+      "12 francs",
+      "15 francs"
+    ],
+    "subjects": [
+      "le concert",
+      "le spectacle",
+      "la danse",
+      "l’exposition",
+      "le cinéma en plein air",
+      "le festival",
+      "la guitare",
+      "l’orchestre",
+      "la danseuse",
+      "la scène",
+      "le chapiteau",
+      "le théâtre",
+      "le musée",
+      "le cinéma",
+      "les billets de spectacle",
+      "le groupe de rock",
+      "la chanson",
+      "la musique",
+      "le dessin",
+      "l’aquarelle"
+    ],
+    "ask": "Combien coûte l’entrée ?",
+    "response": "Elle coûte #.",
+    "bad": [
+      "À la gare.",
+      "Ce soir."
+    ],
+    "grammar": [
+      [
+        "Je choisis [ce/cet/cette] concert.",
+        "Tu aimes [ce/cet/ces] spectacle ?",
+        "Il connaît [cette/ce/cet] danse.",
+        "Je visite [cette/cet/ces] exposition.",
+        "On va dans [ce/cet/cette] cinéma.",
+        "Je découvre [ce/cet/ces] festival.",
+        "Elle joue sur [cette/ce/cet] guitare.",
+        "Tu connais [cet/ce/cette] orchestre ?",
+        "Nous admirons [ces/cette/ce] danseuses.",
+        "Regarde [cette/ce/ces] scène."
+      ]
+    ]
   }
 }

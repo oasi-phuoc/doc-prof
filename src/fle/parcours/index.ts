@@ -70,24 +70,55 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
     7: `Rendez-vous ${slot} pour ${subject}.`,
     8: `Je me prépare ${slot}. Je dois ${subject}.`,
     9: `Ma collègue doit ${subject} ${slot}. Elle est sérieuse.`,
+    11: `Je voudrais ${subject}. Je viens ${when}. Merci de garder une table ${place}.`,
+    12: `Je voudrais commander ce produit : ${subject}. Je passe ${slot}.`,
+    13: `J’ai mal ${subject.replace(/^mon /,'au ').replace(/^ma /,'à la ').replace(/^au (oreille|épaule)/,'à l’$1')}. Je viens ${slot}.`,
+    14: `J’ai une question sur ${subject}. Je passe ${slot}.`,
+    15: `Je cherche ${subject}. Je pars ${slot}.`,
+    16: `Je cherche une information sur ${subject}. Rendez-vous ${slot}.`,
+    17: `J’ai une question sur ${subject}. On se retrouve ${slot}.`,
+    18: `Je voudrais réserver une chambre ${place}. J’arrive ${when}. J’ai une question sur ${subject}.`,
+    19: `Tu veux essayer ${subject} ? On se retrouve ${slot}.`,
+    20: `Viens découvrir ${subject} ${slot} !`,
   }
   const plan = plans[n]!.replace(/ de ([aeioué])/g, ' d’$1')
+  const request = [
+    [l.ask,reply,...l.bad],
+    ['Quel jour ?', day + '.', 'Devant la porte.', 'En voiture.'],
+    ['À quelle heure ?', 'À ' + hour + ' h.', 'Au téléphone.', 'Avec mon frère.'],
+    ['Où est le rendez-vous ?', place + '.', 'Demain matin.', 'À pied.'],
+    ['Qui laisse le message ?', name + '.', 'Au centre.', 'À midi.'],
+  ][k]!
   const oralModel = `${plan} — ${l.ask} — ${reply} — Merci !`
   const writtenModel = `Bonjour ! ${plan} ${note} ${name}`
   const common = {id, title}
+  const listening = [
+    `Bonjour, c’est ${name}. ${ask} Je propose ${slot}. ${note} Merci de rappeler.`,
+    `Allô, c’est ${name}. ${note} ${ask} On peut se voir ${slot} ?`,
+    `Bonjour, ici ${name}. Changement d’heure ! On se voit ${slot}. ${ask} ${note}`,
+    `Salut ! C’est ${name}. Pour ${day}, le lieu change. On se retrouve ${place} à ${hour} heures. ${note} ${ask}`,
+    `C’est ${name}. Je confirme pour ${slot}. ${note} Encore une question. ${ask}`,
+  ][k]!
+  const documents = [
+    ['Message', `Bonjour ! ${note} ${plan} Merci et à bientôt ! ${name}`],
+    ['Agenda', `${name} · ${day}\n${plan}\nÀ retenir : ${note}`],
+    ['Courriel', `Bonjour,\n${plan} ${note} Merci de confirmer.\nBonne journée ! ${name}`],
+    ['Rappel', `Attention au changement de lieu ! ${plan} ${note} À bientôt, ${name}`],
+    ['Confirmation', `Merci pour la réponse. ${plan} ${note} À ${day} ! ${name}`],
+  ][k]!
   const where = ['Où ?',place]
-  const what = ['Quel est le sujet du message ?',subject]
+  const what = n === 13 ? ['Où est la douleur ?',subject.replace(/^mon /,'le ').replace(/^ma /,'la ').replace(/^le (oreille|épaule)/,'l’$1')] : ['Quel est le sujet du message ?',subject]
   const time = ['À quelle heure ?', hour + ' h']
   const date = ['Quel jour ?',day]
-  const who = ['Qui écrit ?',name]
+  const who = [k === 1 ? 'À qui appartient cet agenda ?' : 'Qui écrit ?',name]
   return {
     grammar: question(l.grammar[sheet]![j]!, day),
-    dialogue: [`${name} · ${subject} — ${l.ask}`,reply,...l.bad],
-    message:{...common,text:`Bonjour, c’est ${name}. ${ask} Je propose ${slot}. ${note} Merci de rappeler.`,
+    dialogue: [`${subject} — ${request[0]}`,...request.slice(1)],
+    message:{...common,text:listening,
       questions:[['Qui parle ?',name],date,where,[l.ask,reply]]},
-    reading:{...common,genre:'Message',text:`Bonjour ! ${note} ${plan} Merci et à bientôt ! ${name}`,
+    reading:{...common,genre:documents[0]!,text:documents[1]!,
       questions:[who,date,time,where,what]},
-    situation:{id,intro:`Vous recevez un message. Préparez votre réponse.`,roleA:l.roleA,roleB:l.roleB,oralModel,writing:l.writing,writtenModel},
+    situation:{id,intro:`Vous recevez un message. Le sujet est « ${subject} ».`,roleA:l.roleA,roleB:l.roleB,oralModel,writing:l.writing,writtenModel},
   }
 }
 
