@@ -26,7 +26,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const sheet = grammar ? activity.sheet : undefined
   const local = types.filter(type => type.category === activity.category &&
     (!sheet || type.kind !== 'skill' && type.sheet.id === sheet.id))
-  const bank = lessonBank(activity.topic, activity.accord)
+  const bank = lessonBank(activity.topic, activity.accord, sheet?.id)
   const choices = fleResources(activity).filter(c => !bank || !/^gram-ex-a1-ce-texte:A1:(enchante|achats)-/.test(c.key))
   const exercise = exerciseOf(activity)
   const selected = choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
@@ -34,7 +34,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const drill = bank && selected?.kind === 'grammar' ? selected.bank : undefined
   const drillRows = drill && items.map(item => drill.units.findIndex(unit => unit.id === item.grammar?.id))
   const draw: Draw | undefined = bank && exercise && (current ?? {
-    topic: activity.topic, accord: activity.accord, exercise, selection: bank.drawSelection(exercise, 0, block.fleSelection), seed: 0, avoir: sheet?.id === 'a1-l01-2',
+    sheetId: sheet?.id, topic: activity.topic, accord: activity.accord, exercise, selection: bank.drawSelection(exercise, 0, block.fleSelection), seed: 0, avoir: sheet?.id === 'a1-l01-2',
   })
   function replace(key: string | undefined, selection?: Draw['selection'], renew = false) {
     if (!canReplaceActivitySupport(block)) return

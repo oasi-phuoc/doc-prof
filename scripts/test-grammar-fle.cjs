@@ -6,6 +6,7 @@ const React = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
+const enrichedTopics = ['fle-a1-l01','fle-a1-l02','fle-a1-l10', ...Object.keys(require('../src/fle/parcours/lecons.json')).map(n => 'fle-a1-l'+n.padStart(2,'0'))]
 const { FlePage } = load(root + '/src/grammaire/theory/fle/FlePage')
 
 test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
@@ -337,7 +338,7 @@ test('Enchanté ! · les nationalités et les métiers ont leurs propres support
 })
 
 const enrichedA2 = Object.keys(require(root + '/src/fle/a2/lessons.json')).map(id => 'fle-' + id)
-for (const topic of ['fle-a1-l01', 'fle-a1-l02', 'fle-a1-l10', ...enrichedA2]) {
+for (const topic of [...enrichedTopics, ...enrichedA2]) {
   const { lessonBank } = load(root + '/src/fle/enchante/bank')
   const bank = lessonBank(topic)
   test(topic + ' · les fiches courtes se renouvellent sans reprendre les lignes précédentes', () => {

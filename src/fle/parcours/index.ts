@@ -1,3 +1,4 @@
+import lessons from './lecons.json'
 import famille from './famille.json'
 import mots from './mots.json'
 import cours from '@/grammaire/theory/fle/cours.json'
@@ -35,24 +36,94 @@ function family(i: number) {
   }
 }
 
-function makeLesson(n: number, rows: string[][], build: typeof family, alt: string) {
+
+type Lesson = typeof lessons[3]
+const days = ['lundi','mardi','mercredi','jeudi','vendredi']
+const names = ['Nora','Lucas','Amir','Inès','Maya']
+
+function question(template: string, day: string) {
+  const match = template.match(/\[(.+?)\]/)!
+  return [day + ' · ' + template.replace(match[0], '…'), ...match[1]!.split('/')]
+}
+
+function scenario(n: number, l: Lesson, i: number, sheet: number) {
+  const j = i % 10
+  const k = Math.floor(i / 10)
+  const id = 'a1-' + n + '-' + (i + 1)
+  const subject = l.subjects[i % 20]!
+  const day = days[k]!
+  const name = names[(j+k)%5]!
+  const place = l.places[(k+j)%5]!
+  const detail = l.details[(k+2*j)%5]!
+  const hour = (n === 8 ? 6 : n === 3 || n === 20 ? 16 : 9) + (k+j)%5
+  const when = day + ' à ' + hour + ' h'
+  const title = subject + ' · ' + (i + 1)
+  const ask = l.question + ' ' + subject + ' ?'
+  const note = l.extra + ' ' + detail + '.'
+  const reply = l.response.replace('#',detail).replace('@',when)
+  const slot = `${when} ${place}`
+  const plans: Record<number, string> = {
+    3: `Je t’invite pour ${subject}. On se retrouve ${slot}.`,
+    4: `Appartement à louer ${place}. Venez voir ${subject} ${when}.`,
+    5: `Il faut réparer ${subject}. Pouvez-vous venir ${slot} ?`,
+    6: `Merci de ${subject} ${slot}.`,
+    7: `Rendez-vous ${slot} pour ${subject}.`,
+    8: `Je me prépare ${slot}. Je dois ${subject}.`,
+    9: `Ma collègue doit ${subject} ${slot}. Elle est sérieuse.`,
+  }
+  const plan = plans[n]!.replace(/ de ([aeioué])/g, ' d’$1')
+  const oralModel = `${plan} — ${l.ask} — ${reply} — Merci !`
+  const writtenModel = `Bonjour ! ${plan} ${note} ${name}`
+  const common = {id, title}
+  const where = ['Où ?',place]
+  const what = ['Quel est le sujet du message ?',subject]
+  const time = ['À quelle heure ?', hour + ' h']
+  const date = ['Quel jour ?',day]
+  const who = ['Qui écrit ?',name]
+  return {
+    grammar: question(l.grammar[sheet]![j]!, day),
+    dialogue: [`${name} · ${subject} — ${l.ask}`,reply,...l.bad],
+    message:{...common,text:`Bonjour, c’est ${name}. ${ask} Je propose ${slot}. ${note} Merci de rappeler.`,
+      questions:[['Qui parle ?',name],date,where,[l.ask,reply]]},
+    reading:{...common,genre:'Message',text:`Bonjour ! ${note} ${plan} Merci et à bientôt ! ${name}`,
+      questions:[who,date,time,where,what]},
+    situation:{id,intro:`Vous recevez un message. Préparez votre réponse.`,roleA:l.roleA,roleB:l.roleB,oralModel,writing:l.writing,writtenModel},
+  }
+}
+
+const familyPictures = [0,4,0,1,2,5,6,7,8,9,26,11,12,13,14,23,37,21,35,34]
+function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType<typeof family>, alt: string) {
   const course = cours[n - 1]!
   const images = rows.map(([label,image,audio],i) => {
     const article = articles[i]!
-    const word = article + (article.endsWith('’') ? '' : ' ') + label
-    return {word, image:image!, audio:audio!, group:course.id, sentence:`Sur la photo, je vois ${word}.`}
+    const word = n === 2 ? article + (article.endsWith('’') ? '' : ' ') + label : label!
+    const sentence = n === 2 ? `Sur la photo, je vois ${word}.` : [
+      `Je reconnais ${word}.`, `Tu vois ${word} ?`, `Voici ${word}.`, `Je montre ${word}.`, `Où est ${word} ?`,
+    ][word.startsWith('les ') ? i%4 : i%5]!
+    return {word, image:image!, audio:audio!, group:course.id, sentence}
   })
   const cases = images.map((_, i) => build(i))
   return {
     title:course.title, firstWords:[0,1,2], firstSituation:cases[0]!.situation.id,
     images, grammarRows:cases.map(c => c.grammar), dialogues:cases.map(c => c.dialogue),
     readings:cases.map(c => c.reading), messages:cases.map(c => c.message),
-    situations:cases.map(({situation},i) => ({...situation,
-      image:i === 0 ? `/lib/images/fle/parcours/${n}.webp` : i < 20 ? images[[0,4,0,1,2,5,6,7,8,9,26,11,12,13,14,23,37,21,35,34][i]!]!.image : '',
-      alt:i === 0 ? alt : i < 20 ? images[[0,4,0,1,2,5,6,7,8,9,26,11,12,13,14,23,37,21,35,34][i]!]!.word : ''})),
+    situations:cases.map(({situation},i) => {
+      const pic = images[n === 2 ? familyPictures[i]! : i]!
+      return {...situation,
+        image:i === 0 ? `/lib/images/fle/parcours/${n}.webp` : i < 20 ? pic.image : '',
+        alt:i === 0 ? alt : i < 20 ? pic.word : ''}
+    }),
   }
 }
 
 export const parcours: Record<string, ReturnType<typeof makeLesson>> = {
   'fle-a1-l02': makeLesson(2, mots[2], family, 'Noé montre une photo de famille.'),
+}
+for (const [key, lesson] of Object.entries(lessons)) {
+  const n = Number(key)
+  const topic = 'fle-' + cours[n-1]!.id
+  lesson.grammar.forEach((_, sheet) => {
+    parcours[sheet ? topic + '-' + (sheet+1) : topic] = makeLesson(n, mots[key as keyof typeof mots],
+      i => scenario(n, lesson, i, sheet), lesson.alt)
+  })
 }

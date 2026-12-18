@@ -30,6 +30,7 @@ export type Selection = {
   CE?: number[]
 }
 export type Draw = {
+  sheetId?: string
   topic: string
   accord?: Accord
   exercise: Exercise
@@ -173,7 +174,7 @@ const otherBanks = Object.fromEntries(Object.entries(parcours).map(([topic, data
 
 const a2Banks = new Map<string, ReturnType<typeof createBank>>()
 
-export function lessonBank(topic: string, accord?: Accord) {
+export function lessonBank(topic: string, accord?: Accord, sheetId?: string) {
   if (topic.startsWith('fle-a2-l')) {
     if (!a2Banks.has(topic)) {
       const course = courses.find(c => 'fle-' + c.id === topic)
@@ -184,8 +185,8 @@ export function lessonBank(topic: string, accord?: Accord) {
   }
   if (topic === 'fle-a1-l01') return accord ? agreements[accord] : introductions
   if (topic === 'fle-a1-l10') return shopping
-  return otherBanks[topic]
+  return (sheetId && otherBanks['fle-' + sheetId]) || otherBanks[topic]
 }
 
 // Les fiches enregistrées avant le deuxième thème ne contenaient pas de clé de leçon.
-export const bankOf = (draw: Draw) => lessonBank(draw.topic, draw.accord) ?? introductions
+export const bankOf = (draw: Draw) => lessonBank(draw.topic, draw.accord, draw.sheetId) ?? introductions

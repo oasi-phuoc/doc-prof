@@ -13,8 +13,8 @@ import { grammarChoices, skills, type FleChoice } from './banks'
 import type { GrammarSkill } from '../../exercises/skill-banks'
 import './fle-course.css'
 
-function drawKey(topic: string, exercise: Exercise, avoir: boolean, accord?: Accord) {
-  return [topic, accord, exercise, avoir].join('-')
+function drawKey(topic: string, exercise: Exercise, avoir: boolean, accord?: Accord, sheetId?: string) {
+  return [topic, accord, exercise, avoir, sheetId].join('-')
 }
 
 function lessonSteps(lesson: Course): { page: Page; sheet: Sheet; accord?: Accord }[] {
@@ -56,7 +56,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const [bank, setBank] = useState(!!position)
   const [variant, setVariant] = useState(0)
   const [draws, setDraws] = useState<Record<string, Draw>>(() => initialDraw
-    ? { [drawKey(initialDraw.topic ?? 'fle-a1-l01', initialDraw.exercise, initialDraw.avoir, initialDraw.accord)]: initialDraw } : {})
+    ? { [drawKey(initialDraw.topic ?? 'fle-a1-l01', initialDraw.exercise, initialDraw.avoir, initialDraw.accord, initialDraw.sheetId)]: initialDraw } : {})
   const [correction, setCorrection] = useState(false)
   const [step, setStep] = useState(-1)
   const [printAll, setPrintAll] = useState(false)
@@ -76,12 +76,12 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const other = !['fle-a1-l01','fle-a1-l10'].includes(topic)
   const shopping = topic === 'fle-a1-l10'
   function lessonDraw(view: Page, notion: Sheet, practice?: Accord): Draw | undefined {
-    const source = lessonBank(topic, practice)
+    const source = lessonBank(topic, practice, notion.id)
     if (!source || view === 'guide' || view === 'theory') return
     const avoir = notion.id === 'a1-l01-2'
     const initial = view === 'words' ? { rows: source.firstWords } : view === 'task' ? { id: source.firstSituation } : {}
-    return draws[drawKey(topic, view, avoir, practice)] ?? {
-      topic, accord: practice, exercise: view, avoir, seed: variant, selection: source.drawSelection(view, variant, initial),
+    return draws[drawKey(topic, view, avoir, practice, notion.id)] ?? {
+      topic, sheetId: notion.id, accord: practice, exercise: view, avoir, seed: variant, selection: source.drawSelection(view, variant, initial),
     }
   }
   const current = lessonDraw(page, sheet, accord)
@@ -231,7 +231,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
             </div>}
             {current && <EncounterFields compact draw={current} onChange={(selection, renew) => {
-              setDraws(previous => ({ ...previous, [drawKey(current.topic, current.exercise, current.avoir, current.accord)]: {
+              setDraws(previous => ({ ...previous, [drawKey(current.topic, current.exercise, current.avoir, current.accord, current.sheetId)]: {
                 ...current, selection, seed: renew ? randomSeed() : current.seed,
               } }))
             }} />}

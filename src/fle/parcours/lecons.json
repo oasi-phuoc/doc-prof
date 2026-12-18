@@ -1,0 +1,486 @@
+{
+  "3": {
+    "alt": "Une femme invite une amie à partager un gâteau.",
+    "roleA": "Invitez un ami. Dites où et quand.",
+    "roleB": "Répondez et demandez quoi apporter.",
+    "writing": "Écris une invitation. Précise le lieu, le jour et l’heure.",
+    "question": "Tu viens pour",
+    "extra": "Tu peux apporter",
+    "places": [
+      "à la maison",
+      "au centre de loisirs",
+      "chez moi",
+      "dans la salle des fêtes",
+      "au club"
+    ],
+    "details": [
+      "des fleurs",
+      "du jus",
+      "du pain",
+      "des verres",
+      "des fruits"
+    ],
+    "subjects": [
+      "la fête d’anniversaire",
+      "le concert",
+      "le barbecue",
+      "la soirée dansante",
+      "le pique-nique",
+      "le spectacle",
+      "la promenade",
+      "la séance de cinéma",
+      "l’exposition",
+      "le goûter",
+      "le buffet de gâteaux",
+      "la dégustation de chocolats",
+      "le spectacle de magie",
+      "le cours de guitare",
+      "le festival",
+      "la partie de cartes",
+      "la soirée jeux",
+      "la sortie au parc",
+      "le repas au restaurant",
+      "le café entre amis"
+    ],
+    "ask": "Que peux-tu apporter ?",
+    "response": "Je peux apporter #.",
+    "bad": [
+      "Je suis au travail.",
+      "Il est bleu."
+    ],
+    "grammar": [
+      [
+        "Je [prépare/prépares/préparent] la fête.",
+        "Tu [invites/invite/invitons] tes amis.",
+        "Nous [organisons/organisez/organisent] un repas.",
+        "Vous [dansez/dansons/dansent] ensemble.",
+        "Elles [apportent/apportez/apportes] du pain.",
+        "Il [arrive/arrives/arrivent] tôt.",
+        "On [regarde/regardons/regardent] le spectacle.",
+        "Ils [marchent/marche/marches] ensemble.",
+        "Elle [visite/visites/visitons] le musée.",
+        "Tu [achètes/achète/achetez] une tarte."
+      ],
+      [
+        "Je [ne/n’/pas] viens pas.",
+        "Tu [n’/ne/pas]invites pas Paul.",
+        "Nous ne sortons [pas/ne/n’].",
+        "Vous [ne/n’/pas] dansez pas.",
+        "Elles [n’/ne/pas]apportent pas de pain.",
+        "Il [n’/ne/pas]arrive pas tôt.",
+        "On [ne/n’/pas] regarde pas le film.",
+        "Ils ne marchent [pas/ne/n’].",
+        "Elle [ne/n’/pas] visite pas le musée.",
+        "Tu [n’/ne/pas]achètes pas de tarte."
+      ]
+    ]
+  },
+  "4": {
+    "alt": "Une femme montre le salon du logement.",
+    "roleA": "Présentez le logement et indiquez le lieu de visite.",
+    "roleB": "Demandez le jour et le prix.",
+    "writing": "Écris une annonce. Donne la ville, le prix et un détail.",
+    "question": "Tu veux voir",
+    "extra": "Le loyer est de",
+    "places": [
+      "à Sion",
+      "à Lausanne",
+      "à Genève",
+      "à Fribourg",
+      "à Vevey"
+    ],
+    "details": [
+      "900 francs",
+      "850 francs",
+      "1 200 francs",
+      "980 francs",
+      "1 100 francs"
+    ],
+    "subjects": [
+      "le salon avec un canapé",
+      "le balcon",
+      "la cuisine",
+      "la grande chambre",
+      "le salon lumineux",
+      "la salle de bains",
+      "le jardin",
+      "le garage",
+      "la cave",
+      "le grenier",
+      "la porte",
+      "le couloir",
+      "l’ascenseur",
+      "le rez-de-chaussée",
+      "l’étage",
+      "la table",
+      "la chaise",
+      "le fauteuil",
+      "l’armoire",
+      "le lit"
+    ],
+    "ask": "Quel est le loyer ?",
+    "response": "Le loyer est de #.",
+    "bad": [
+      "Il est midi.",
+      "Voici ma sœur."
+    ],
+    "grammar": [
+      [
+        "Je vois [un/une/des] canapé.",
+        "Voici [le/la/les] balcon de Paul.",
+        "Voici [une/un/des] cuisine.",
+        "Je visite [la/le/les] chambre de Léa.",
+        "Voici [un/une/des] salon.",
+        "Je nettoie [la/le/les] salle de bains.",
+        "Je cherche [un/une/des] jardin.",
+        "Voici [le/la/les] garage de Lina.",
+        "Je visite [une/un/des] cave.",
+        "Je range [les/la/le] cartons du grenier."
+      ]
+    ]
+  },
+  "5": {
+    "alt": "Une locataire montre une fuite au réparateur.",
+    "roleA": "Signalez la panne et donnez votre adresse.",
+    "roleB": "Proposez une heure pour la réparation.",
+    "writing": "Écris au réparateur. Nomme l’appareil et propose un rendez-vous.",
+    "question": "Vous pouvez réparer",
+    "extra": "Voici mon adresse,",
+    "places": [
+      "à Sion",
+      "à Martigny",
+      "à Vevey",
+      "à Lausanne",
+      "à Bulle"
+    ],
+    "details": [
+      "12 rue du Lac",
+      "8 rue du Parc",
+      "5 rue du Pont",
+      "3 rue du Marché",
+      "6 rue des Alpes"
+    ],
+    "subjects": [
+      "le lave-linge",
+      "le réfrigérateur",
+      "le lave-vaisselle",
+      "le sèche-linge",
+      "la cafetière",
+      "la cuisinière",
+      "la bouilloire",
+      "la machine à café",
+      "le ventilateur",
+      "le micro-ondes",
+      "le grille-pain",
+      "le sèche-cheveux",
+      "le fer à repasser",
+      "l’aspirateur",
+      "le chauffe-eau",
+      "le congélateur",
+      "la plaque de cuisson",
+      "le câble",
+      "l’écran",
+      "l’ordinateur portable"
+    ],
+    "ask": "Quelle est votre adresse ?",
+    "response": "J’habite au #.",
+    "bad": [
+      "À vélo.",
+      "Il est blanc."
+    ],
+    "grammar": [
+      [
+        "Je [viens/vient/venons] vous aider.",
+        "Tu [viens/vient/viennent] ici.",
+        "Il [vient/viens/venez] ici.",
+        "Nous [venons/venez/viennent] à midi.",
+        "Vous [venez/venons/viens] chez moi.",
+        "Elles [viennent/vient/venez] ensemble.",
+        "On [vient/viens/venons] réparer la porte.",
+        "Ils [viennent/vient/viens] à deux.",
+        "Elle [vient/viens/venez] à pied.",
+        "Je [viens/vient/venez] en bus."
+      ],
+      [
+        "Je [peux/peut/pouvons] venir.",
+        "Tu [peux/peut/pouvez] appeler.",
+        "Il [peut/peux/peuvent] réparer le four.",
+        "Nous [pouvons/pouvez/peuvent] attendre.",
+        "Vous [pouvez/pouvons/peux] passer.",
+        "Elles [peuvent/peut/pouvez] venir.",
+        "On [peut/peux/pouvons] essayer.",
+        "Ils [peuvent/peut/peux] aider.",
+        "Elle [peut/peux/pouvez] ouvrir.",
+        "Je [peux/peut/pouvez] rappeler."
+      ],
+      [
+        "Je [prends/prend/prenons] la clé.",
+        "Tu [prends/prend/prenez] le bus.",
+        "Il [prend/prends/prennent] les outils.",
+        "Nous [prenons/prenez/prennent] rendez-vous.",
+        "Vous [prenez/prenons/prends] la voiture.",
+        "Elles [prennent/prend/prenez] une photo.",
+        "On [prend/prends/prenons] un taxi.",
+        "Ils [prennent/prend/prends] le train.",
+        "Elle [prend/prends/prenez] le câble.",
+        "Je [prends/prend/prenez] un tournevis."
+      ]
+    ]
+  },
+  "6": {
+    "alt": "Une habitante balaie les escaliers communs.",
+    "roleA": "Expliquez une règle de l’immeuble.",
+    "roleB": "Demandez le jour et le lieu.",
+    "writing": "Écris un rappel aux voisins. Donne la règle et le jour.",
+    "question": "Tu peux penser à",
+    "extra": "Le responsable est",
+    "places": [
+      "dans la cour",
+      "près du garage",
+      "devant la cave",
+      "près du jardin",
+      "devant l’entrée"
+    ],
+    "details": [
+      "Karim",
+      "Lina",
+      "Anna",
+      "Noé",
+      "Yves"
+    ],
+    "subjects": [
+      "ranger la balayette",
+      "laver le chiffon",
+      "ranger les produits ménagers",
+      "fermer le paquet de lessive",
+      "faire le ménage",
+      "tenir le chien en laisse",
+      "garer le vélo",
+      "déplacer la poussette",
+      "libérer le parking",
+      "balayer le trottoir",
+      "nettoyer la rue",
+      "respecter le calme du quartier",
+      "fermer la porte du bâtiment",
+      "annoncer les travaux",
+      "utiliser le passage piéton",
+      "libérer la sortie",
+      "lire le panneau",
+      "attendre au feu rouge",
+      "laisser la piste cyclable libre",
+      "déplacer le canapé"
+    ],
+    "ask": "Qui est responsable ?",
+    "response": "C’est #.",
+    "bad": [
+      "C’est dimanche.",
+      "Au premier étage."
+    ],
+    "grammar": [
+      [
+        "Léa, [range/ranges/rangent] la balayette !",
+        "Paul, [lave/laves/lavent] le chiffon !",
+        "Les voisins, [fermez/fermes/ferment] la porte !",
+        "Anna, [ferme/fermes/ferment] le paquet !",
+        "Les enfants, [aidez/aides/aident] vos parents !",
+        "Tom, [tiens/tient/tenons] ton chien !",
+        "Mia, [gare/gares/garent] ton vélo !",
+        "Ali, [déplace/déplaces/déplacent] ta poussette !",
+        "Les voisins, [libérez/libères/libèrent] vos places !",
+        "Zoé, [balaie/balaies/balaient] le trottoir !"
+      ]
+    ]
+  },
+  "7": {
+    "alt": "Une enseignante montre l’heure à un étudiant.",
+    "roleA": "Demandez l’heure du cours et le matériel.",
+    "roleB": "Précisez le lieu et l’heure.",
+    "writing": "Écris à un élève. Indique le lieu, l’heure et le matériel.",
+    "question": "Tu viens pour",
+    "extra": "Il faut apporter",
+    "places": [
+      "dans la salle 2",
+      "à la bibliothèque",
+      "au centre de langues",
+      "dans la salle 4",
+      "à l’école"
+    ],
+    "details": [
+      "un crayon",
+      "un cahier",
+      "un stylo",
+      "un livre",
+      "une feuille"
+    ],
+    "subjects": [
+      "le cours en classe",
+      "la rencontre des élèves",
+      "la lecture du livre",
+      "la présentation de l’agenda",
+      "la correction du cahier",
+      "l’examen",
+      "la remise du diplôme",
+      "le travail au tableau",
+      "la réunion sur la cantine",
+      "la distribution des clés des casiers",
+      "la distribution des stylos",
+      "le dessin au crayon",
+      "la préparation de la trousse",
+      "le pliage de papier",
+      "le rangement du classeur",
+      "la distribution des gommes",
+      "le dessin au compas",
+      "les devoirs",
+      "la visite de l’école",
+      "la visite de l’université"
+    ],
+    "ask": "Que faut-il apporter ?",
+    "response": "Il faut apporter #.",
+    "bad": [
+      "À trois heures.",
+      "Jeudi prochain."
+    ],
+    "grammar": [
+      [
+        "[Où/Quand/Qui] est la salle ? — Au fond.",
+        "[Qui/Où/Quand] est absent ? — Marc.",
+        "[Quand/Où/Qui] lis-tu ? — Le soir.",
+        "[Où/Quand/Qui] est ton agenda ? — Ici.",
+        "[Combien/Qui/Où] coûte le cahier ? — 2 francs.",
+        "[Quand/Où/Qui] a lieu le test ? — À midi.",
+        "[Qui/Quand/Où] a le diplôme ? — Lina.",
+        "[Où/Qui/Quand] est le tableau ? — Devant moi.",
+        "[Quand/Où/Qui] ouvre la cantine ? — À midi.",
+        "[Où/Quand/Qui] est le casier ? — En bas."
+      ]
+    ]
+  },
+  "8": {
+    "alt": "Un homme se réveille et arrête son réveil.",
+    "roleA": "Parlez de votre matinée.",
+    "roleB": "Demandez à quelle heure votre partenaire se prépare.",
+    "writing": "Décris ton matin. Indique le jour, l’heure et une action.",
+    "question": "Tu as pensé à",
+    "extra": "Après, je dois",
+    "places": [
+      "à la maison",
+      "chez mes parents",
+      "chez moi",
+      "à l’hôtel",
+      "chez ma sœur"
+    ],
+    "details": [
+      "prendre le bus",
+      "aller au cours",
+      "partir à pied",
+      "appeler Lina",
+      "aller au travail"
+    ],
+    "subjects": [
+      "préparer ta brosse à dents",
+      "nettoyer le lavabo",
+      "acheter du dentifrice",
+      "ranger ton peigne",
+      "prendre ta serviette",
+      "préparer ton gel douche",
+      "laver ton gant de toilette",
+      "prendre ta brosse à cheveux",
+      "nettoyer le miroir",
+      "ranger ton pyjama",
+      "préparer le petit déjeuner",
+      "faire une tartine",
+      "préparer le café au lait",
+      "presser une orange pour le jus",
+      "acheter des céréales",
+      "chauffer le lait",
+      "sortir la confiture",
+      "acheter du pain",
+      "sortir le beurre",
+      "prendre un croissant"
+    ],
+    "ask": "Que faut-il faire après ?",
+    "response": "Je dois #.",
+    "bad": [
+      "À sept heures.",
+      "C’est mon frère."
+    ],
+    "grammar": [
+      [
+        "Je [me/te/se] brosse les dents.",
+        "Tu [te/me/se] laves.",
+        "Elle [se/me/te] prépare.",
+        "Nous [nous/vous/se] coiffons.",
+        "Vous [vous/nous/se] séchez.",
+        "Ils [se/te/me] douchent.",
+        "On [se/me/nous] lave.",
+        "Elles [se/me/te] coiffent.",
+        "Il [se/me/te] regarde.",
+        "Je [me/se/te] lève."
+      ]
+    ]
+  },
+  "9": {
+    "alt": "Une collègue explique comment utiliser une imprimante.",
+    "roleA": "Présentez une collègue et sa tâche.",
+    "roleB": "Demandez où et quand elle travaille.",
+    "writing": "Présente une collègue. Donne son prénom et sa tâche.",
+    "question": "Tu peux aider ma collègue à",
+    "extra": "Elle s’appelle",
+    "places": [
+      "au bureau",
+      "à la réception",
+      "dans la salle de réunion",
+      "à l’accueil",
+      "au secrétariat"
+    ],
+    "details": [
+      "Lina",
+      "Eva",
+      "Anna",
+      "Sara",
+      "Rose"
+    ],
+    "subjects": [
+      "installer un ordinateur",
+      "changer un écran",
+      "brancher la souris",
+      "utiliser le téléphone",
+      "envoyer un courriel",
+      "trouver une clé USB",
+      "essayer un casque audio",
+      "ranger les câbles",
+      "charger une batterie",
+      "tester un lecteur de code-barres",
+      "vérifier la carte bancaire",
+      "installer le routeur",
+      "préparer la réunion",
+      "accueillir les collègues",
+      "préparer son entretien",
+      "passer un test sur ordinateur",
+      "organiser une formation",
+      "ouvrir la salle informatique",
+      "brancher les ordinateurs",
+      "écouter un CD"
+    ],
+    "ask": "Comment s’appelle la collègue ?",
+    "response": "Elle s’appelle #.",
+    "bad": [
+      "Je travaille ici.",
+      "Il est neuf heures."
+    ],
+    "grammar": [
+      [
+        "Ma collègue est [sérieuse/sérieux/sérieuses].",
+        "Lina est [patiente/patient/patientes].",
+        "Eva est [précise/précis/précises].",
+        "La vendeuse est [polie/poli/polies].",
+        "La secrétaire est [organisée/organisé/organisées].",
+        "Sara est [attentive/attentif/attentives].",
+        "Emma est [active/actif/actives].",
+        "La directrice est [gentille/gentil/gentilles].",
+        "Rose est [ponctuelle/ponctuel/ponctuelles].",
+        "Mia est [discrète/discret/discrètes]."
+      ]
+    ]
+  }
+}
