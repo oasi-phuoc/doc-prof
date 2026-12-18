@@ -1,3 +1,4 @@
+import { pilotPages } from '@/fle/enchante/inscription'
 import lessons from './cours.json'
 import a1 from './a1.json'
 import a2 from './a2.json'
@@ -10,6 +11,7 @@ export const courses = lessons.map(lesson => ({
 export type Course = typeof courses[number]
 
 export const pages = {
+  ...pilotPages,
   guide: 'Guide pédagogique',
   words: 'Les mots en images',
   images: 'QCM images',
@@ -38,9 +40,20 @@ export function choices(row: string[], offset: number) {
   return { prompt, answer, options: [...all.slice(start), ...all.slice(0, start)] }
 }
 
+export function partsFor(course: Course): typeof parts {
+  if (course.id !== 'a1-l01') return parts
+  return [
+    parts[0]!,
+    { label: 'Vocabulaire', views: ['words', 'spelling', 'ages', 'neighbours', 'trades', 'images'] },
+    { label: 'Grammaire', views: ['theory', 'scenes', 'text', 'write', 'verbs'] },
+    { label: 'Communication', views: ['dialogue', 'greetings', 'interview', 'task', 'library'] },
+  ]
+}
+
 export function sequence(course: Course) {
-  return parts.flatMap(({ views }) =>
+  return partsFor(course).flatMap(({ views }) =>
     views[0] === 'theory'
-      ? course.sheets.flatMap(sheet => views.map(page => ({ page, sheet })))
+      ? course.sheets.flatMap(sheet => views.filter(page => page !== 'verbs' || sheet.id === 'a1-l01-2')
+        .map(page => ({ page, sheet })))
       : views.map(page => ({ page, sheet: course.sheets[0] })))
 }

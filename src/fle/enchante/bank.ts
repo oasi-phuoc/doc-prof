@@ -1,3 +1,4 @@
+import { isPilotPage, people, personFor, registration, type PilotPage } from './inscription'
 import { a2Content } from '../a2/practice'
 import { parcours } from '../parcours'
 import { accordEntries, accordTitles, type Accord } from './accords'
@@ -20,7 +21,7 @@ import shopScenes from '../achats/situations.json'
 import { courses, fleSheets } from '@/grammaire/theory/fle/course'
 
 export const skills = ['CO', 'CE', 'PO', 'PE'] as const
-export type Practice = 'words' | 'images' | 'scenes' | 'text' | 'write' | 'dialogue'
+export type Practice = PilotPage | 'words' | 'images' | 'scenes' | 'text' | 'write' | 'dialogue'
 export type Exercise = Practice | 'task' | GrammarSkill
 export type Selection = {
   id?: string
@@ -65,6 +66,7 @@ type Content = {
   situations: Scene[]
   grammarRows?: string[][]
   firstWords: number[]
+  firstRows?: (exercise: Exercise, avoir: boolean) => number[] | undefined
   firstSituation: string
 }
 
@@ -86,6 +88,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   const situation = (id?: string) => situations.find(r => r.id === id) ?? situations[0]!
 
   function supports(exercise: Exercise) {
+    if (isPilotPage(exercise)) return people.map(p => ({ id: p.id, title: p.town, genre: '' }))
     if (exercise === 'CO') return messages.map(m => ({ id: m.id, title: m.title, genre: '' }))
     if (exercise === 'CE') return readings
     if (exercise === 'task') return situations.filter(s => s.image).map(s => reading(s.id))
@@ -171,25 +174,52 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
       }
       return { rows: sample(length, count, seed, previous.rows) }
     }
-    const options = sources.filter(row => row.id !== previous.id)
+    const keepRegistration = personFor(info.firstSituation) && personFor(previous.id)
+    const options = sources.filter(row => row.id !== previous.id && (!keepRegistration || personFor(row.id)))
     const id = sources.find(row => row.id === saved.id)?.id ?? options[Math.abs(seed) % options.length]!.id
     const result: Selection = { id }
     for (const skill of ['CO', 'CE'] as const) {
       if (exercise !== 'task' && exercise !== skill) continue
       const length = (skill === 'CO' ? message(id) : reading(id)).questions.length
       const picked = [...new Set(saved[skill])].filter(i => Number.isInteger(i) && i >= 0 && i < length)
-      result[skill] = picked.length ? picked : sample(length, length - 1, seed + length * 293)
+      result[skill] = picked.length ? picked : personFor(id)
+        ? Array.from({ length: length - 1 }, (_, i) => i)
+        : sample(length, length - 1, seed + length * 293)
     }
     return result
   }
-  return { ...info, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
+  function opening(exercise: Exercise, avoir: boolean): Selection {
+    if (exercise === 'words') return { rows: info.firstWords }
+    if (exercise === 'task' || (personFor(info.firstSituation) && (isPilotPage(exercise) || skills.some(s => s === exercise)))) {
+      return { id: info.firstSituation }
+    }
+    const rows = info.firstRows?.(exercise, avoir)
+    return rows ? { rows } : {}
+  }
+  return { ...info, opening, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
 }
 
+const registrations = people.map(registration)
 export const introductions = createBank({
-  title: 'Enchanté !', dialogues, readings, messages,
+  title: 'Faire connaissance', dialogues,
+  readings: [...registrations.map(r => r.reading), ...readings],
+  messages: [...registrations.map(r => r.message), ...messages],
   images: images.map(({ etre, avoir, ...entry }) => ({ ...entry, sentence: etre, secondSentence: avoir })),
-  situations: situations.map(({ sheet, ...scene }) => ({ ...scene, image: fleSheets.find(s => s.id === sheet)!.image })),
-  firstWords: [45, 46, 47], firstSituation: 'badge',
+  situations: [
+    ...registrations.map(r => r.situation),
+    ...situations.map(({ sheet, ...scene }) => ({ ...scene, image: fleSheets.find(s => s.id === sheet)!.image })),
+  ],
+  firstWords: [45, 46, 49], firstSituation: people[0]!.id,
+  // Le premier dossier prépare l’accueil. Le renouvellement ouvre toute la banque.
+  firstRows(exercise, avoir) {
+    switch (exercise) {
+      case 'images': return [46, 49, 45] // alphabet, badge, carte d’identité
+      case 'scenes': return avoir ? [1, 9, 10] : [14, 15, 2]
+      case 'text': return avoir ? [25, 22, 0] : [1, 2, 15]
+      case 'write': return avoir ? [2, 15] : [14, 21]
+      case 'dialogue': return [0, 34, 8]
+    }
+  },
 })
 
 const shopping = createBank({
@@ -205,6 +235,12 @@ function agreementBank(accord: Accord) {
     title: accordTitles[accord], pairs: entries, images: entries,
     dialogues: [], readings: [], messages: [], situations: [],
     firstWords: accord === 'metiers' ? [3, 17, 8] : [0, 1, 2], firstSituation: '',
+    firstRows(exercise) {
+      const jobs = accord === 'metiers'
+      if (exercise === 'images') return jobs ? [8, 3, 17] : [2, 0, 1]
+      if (exercise === 'text') return jobs ? [17, 8, 3] : [1, 2, 0]
+      if (exercise === 'write') return jobs ? [7, 14, 21, 11] : [3, 5, 4, 8]
+    },
   })
 }
 

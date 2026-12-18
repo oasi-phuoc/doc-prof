@@ -6,6 +6,7 @@ const React = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
+const { isPilotPage, pilotPages, people, registration, shortCourse } = load(root + '/src/fle/enchante/inscription')
 const extraOpenings = require('../src/fle/parcours/situations.json')
 const enrichedTopics = ['fle-a1-l01','fle-a1-l02','fle-a1-l10', ...Object.keys(require('../src/fle/parcours/lecons.json')).map(n => 'fle-a1-l'+n.padStart(2,'0'))]
 const { FlePage } = load(root + '/src/grammaire/theory/fle/FlePage')
@@ -22,7 +23,9 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
   assert.equal(new Set(fleSheets.map(s => s.id)).size, 50)
   for (const l of courses) {
     assert.ok(l.sheets.length)
-    assert.deepEqual(sequence(l).map(s => s.page), [
+    const order = sequence(l).map(s => s.page)
+    assert.deepEqual(order.filter(isPilotPage), l.id === 'a1-l01' ? Object.keys(pilotPages) : [])
+    assert.deepEqual(order.filter(page => !isPilotPage(page)), [
       'guide', 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
     ])
     assert.equal(new Set(l.words.map(w => w[0])).size, 3)
@@ -294,7 +297,7 @@ test('FLE · la pagination de chaque banque conserve la position du bloc et le n
   assert.equal(support.tcf.exercise.niveau, 'A1-A2')
 })
 
-test('Enchanté ! · les nationalités et les métiers ont leurs propres supports et corrigés', () => {
+test('Faire connaissance · les nationalités et les métiers ont leurs propres supports et corrigés', () => {
   const { fleTypes } = load(root + '/src/fle/catalog')
   const { generateFle } = load(root + '/src/fle/generate')
   const { lessonBank } = load(root + '/src/fle/enchante/bank')
@@ -302,7 +305,7 @@ test('Enchanté ! · les nationalités et les métiers ont leurs propres support
   const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
   const initial = generateFle({ exerciseType: 'fle-a1-l01-words' }, 12).items[0].flePage.encounter
   const identity = lessonBank('fle-a1-l01')
-  assert.deepEqual(initial.selection.rows.map(i => identity.images[i].word), ['la carte d’identité', 'l’alphabet', 'un drapeau'])
+  assert.deepEqual(initial.selection.rows.map(i => identity.images[i].word), ['la carte d’identité', 'l’alphabet', 'un badge'])
   for (const accord of accordTopics) {
     const bank = lessonBank('fle-a1-l01', accord)
     const types = fleTypes.filter(type => type.accord === accord)
@@ -367,7 +370,7 @@ for (const topic of [...enrichedTopics, ...enrichedA2]) {
     const { generateFle } = load(root + '/src/fle/generate')
     const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
     const opening = extraOpenings[Number(topic.match(/^fle-a1-l(\d+)$/)?.[1])]
-    const count = opening ? 51 : 50
+    const count = topic === 'fle-a1-l01' ? 50 + people.length : opening ? 51 : 50
     assert.equal(new Set(readings.map(doc => doc.text)).size, count)
     assert.equal(new Set(readings.map(doc => message(doc.id).text)).size, count)
     if (opening) {
@@ -380,7 +383,7 @@ for (const topic of [...enrichedTopics, ...enrichedA2]) {
       assert.equal(new Set(doc.questions.map(q => q[0])).size, 5)
       assert.equal(new Set(message(doc.id).questions.map(q => q[0])).size, 4)
     }
-    assert.equal(new Set(situations.map(scene => scene.image)).size, opening ? 21 : 20)
+    assert.equal(new Set(situations.map(scene => scene.image)).size, opening || topic === 'fle-a1-l01' ? 21 : 20)
     for (const scene of situations) {
       const selection = { id: scene.id, CE: [2, 0], CO: [0, 2] }
       const { items } = generateFle({ exerciseType: topic + '-task', fleSelection: selection }, 42)
@@ -432,7 +435,7 @@ test('A1 · chaque notion a ses propres phrases, sans doublons de calendrier', (
     const bank = lessonBank(topic)
     assert.ok(bank, topic)
     const illustrated = bank.supports('task')
-    assert.equal(illustrated.length, extraOpenings[course.n] ? 21 : 20)
+    assert.equal(illustrated.length, course.n === 1 ? 20 + people.length : extraOpenings[course.n] ? 21 : 20)
     for (const { id } of illustrated) {
       const scene = bank.situation(id)
       assert.ok(scene.alt.trim())
@@ -467,7 +470,7 @@ test('A1 · chaque notion a ses propres phrases, sans doublons de calendrier', (
       }
       const { writtenModel, oralModel, writing, roleA, roleB } = bank.situation(id)
       for (const text of [writtenModel, oralModel, writing, roleA, roleB, bank.message(id).text, bank.reading(id).text]) {
-        assert.ok(text.trim() && !/undefined|[#@\[\]]/.test(text), topic + ' · ' + text)
+        assert.ok(text.trim() && !/undefined|[#@[\]]/.test(text), topic + ' · ' + text)
       }
     }
   }
@@ -676,4 +679,55 @@ test('Les quatre compétences restent accessibles dans le bon niveau, y compris 
   }
   assert.ok(alternative)
   assert.equal(types.size, 298)
+})
+
+test('Faire connaissance · six inscriptions cohérentes, des activités distinctes et aucun script élève', () => {
+  const { fleTypes } = load(root + '/src/fle/catalog')
+  const { generateFle } = load(root + '/src/fle/generate')
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
+  const { RegistrationGuide } = load(root + '/src/fle/enchante/RegistrationPage')
+  const topic = 'fle-a1-l01'
+  const bank = lessonBank(topic)
+  const types = fleTypes.filter(t => t.topic === topic && isPilotPage(t.page))
+  assert.deepEqual(types.map(t => t.category), [
+    'Vocabulaire', 'Vocabulaire', 'Vocabulaire', 'Vocabulaire',
+    'Grammaire', 'Communication', 'Communication', 'Communication',
+  ])
+  assert.equal(new Set(people.map(p => p.id)).size, 6)
+  assert.equal(bank.firstSituation, 'inscription-sara')
+  assert.ok(bank.supports('task').some(s => s.id === 'badge'))
+  assert.deepEqual(sequence(courses[0]).map(s => s.page).filter(p => shortCourse.includes(p)), shortCourse)
+  for (const p of people) {
+    const { message, reading } = registration(p)
+    const guide = renderToStaticMarkup(React.createElement(RegistrationGuide, { person: p }))
+    assert.ok(guide.includes(message.text))
+    assert.ok(reading.text.includes(p.job) && reading.text.includes(p.last))
+    const selection = { id: p.id }
+    const task = generateFle({ exerciseType: topic + '-task', fleSelection: selection }, 12).items
+    const draw = task[0].flePage.encounter
+    assert.deepEqual(draw.selection, { ...selection, CO: [0, 1, 2], CE: [0, 1, 2, 3] })
+    assert.notEqual(bank.drawSelection('task', 1, {}, draw.selection).id, p.id)
+    for (const item of [...task, ...types.map(t => generateFle({ exerciseType: t.id, fleSelection: selection }, 12).items[0])]) {
+      const encounter = item.flePage.encounter
+      assert.equal(encounter.selection.id, p.id)
+      const render = correction => renderToStaticMarkup(React.createElement(EncounterPage, { draw: encounter, correction }))
+      const page = render(false)
+      const key = render(true)
+      for (const [,src] of page.matchAll(/<img[^>]* src="([^"]+)"/g)) {
+        assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
+      }
+      assert.doesNotMatch(page, /Corrigé|Message à lire|✓|undefined/)
+      assert.ok(!page.includes(message.text))
+      assert.match(key, /Corrigé/)
+      assert.doesNotMatch(key, /undefined/)
+      if (encounter.skill === 'CO') {
+        assert.ok(!page.includes(p.first) && !page.includes(p.country))
+        assert.ok(key.includes(message.text))
+      }
+      if (encounter.skill === 'PE') {
+        for (const field of [p.first, p.last, p.age, p.job, p.country, p.language]) assert.ok(key.includes(String(field)))
+      }
+    }
+  }
 })

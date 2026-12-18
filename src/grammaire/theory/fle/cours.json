@@ -3,21 +3,21 @@
     "id": "a1-l01",
     "level": "A1",
     "n": 1,
-    "title": "Enchanté !",
+    "title": "Faire connaissance",
     "topic": "Faire connaissance",
     "words": [
       ["la carte d’identité", "/lib/images/vocabulaire/argent-administration/carte-didentite.webp", "/lib/audio/vocabulaire/presenter/carte-didentite.mp3"],
       ["l’alphabet", "/lib/images/vocabulaire/ecole-bureau/alphabet.webp", "/lib/audio/vocabulaire/objets/alphabet.mp3"],
-      ["le drapeau", "/lib/images/vocabulaire/pays/drapeau.webp", "/lib/audio/vocabulaire/nourriture/drapeau.mp3"]
+      ["le badge", "/lib/images/vocabulaire/objets/badge.webp", "/lib/audio/vocabulaire/objets/badge.mp3"]
     ],
-    "situation": "Une nouvelle élève veut son badge. Le prénom manque sur le badge.",
+    "situation": "Au cours de français à Sion, un prénom manque sur un badge.",
     "goal": "Je peux me présenter à l’accueil du cours.",
     "material": "Deux badges, une fiche vierge et une carte des pays voisins de la Suisse",
     "lexicon": "le prénom, le nom, l’âge, le métier",
     "example": "Je suis couturière. J’ai 24 ans.",
-    "document": "Groupe du lundi • nom de famille Ali • 24 ans • couturière",
-    "reading": "Quel est le métier de cette élève ? Quel âge a-t-elle ?",
-    "audio": "Bonjour ! Je m’appelle Sara. Mon prénom s’écrit S, A, R, A. Je viens d’Italie.",
+    "document": "Groupe du lundi à 9 h • nom de famille Ali • métier couturière • langue parlée italien",
+    "reading": "Quel est le nom de famille ? Quel est le métier de cette personne ?",
+    "audio": "Bonjour ! Je m’appelle Sara. Mon prénom s’écrit S, A, R, A. J’ai vingt-quatre ans. Je viens d’Italie. Il manque mon prénom sur le badge.",
     "listening": "Comment écrit-on son prénom ? De quel pays vient-elle ?",
     "roles": "L’élève se présente. L’accueil demande d’épeler et vérifie le prénom sur le badge.",
     "writing": "Remplir le badge et la fiche d’inscription",
@@ -25,7 +25,7 @@
     "help": "Faire glisser les lettres du prénom sous le bon portrait.",
     "criteria": "Le prénom se lit SARA. L’âge et le métier correspondent à la fiche.",
     "transfer": "Changer le personnage et faire l’accueil à la bibliothèque.",
-    "ceAnswer": "Sara est couturière. Elle a 24 ans.",
+    "ceAnswer": "Le nom de famille est Ali. Sara est couturière.",
     "coAnswer": "S, A, R, A. Elle vient d’Italie."
   },
   {

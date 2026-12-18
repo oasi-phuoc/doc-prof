@@ -1,0 +1,65 @@
+.fle-activity.fle-registration {
+  --ink: #173a5e;
+  --action: #08685e;
+  --notion: #63378b;
+  --rule: #aabed0;
+  gap: 6mm;
+  line-height: 1.38;
+}
+.fle-registration header { font-size: 12pt; }
+.fle-registration h2 { color: var(--ink); }
+.fle-registration h3 { color: var(--action); }
+.fle-registration .reg-card, .fle-registration .reg-scene figcaption, .fle-registration .fle-opening figcaption {
+  background: #f3f6fa;
+  padding: 3.5mm 4mm;
+  border-radius: 2mm;
+  border-left: 1mm solid var(--ink);
+  text-align: left;
+}
+.fle-registration .reg-card b, .fle-registration .reg-scene b { color: var(--notion); }
+.fle-registration .reg-card + *, .fle-registration .reg-card p + p, .fle-registration p + p { margin-top: 1.5mm; }
+.fle-registration .reg-scene { display: grid; grid-template-columns: 59mm 1fr; gap: 6mm; }
+.fle-registration .reg-scene img { height: 46mm; }
+.fle-registration .fle-opening { align-items: stretch; gap: 4mm; }
+.fle-registration .fle-opening img { height: 58mm; }
+.fle-registration .reg-map { height: 78mm; }
+.fle-registration .reg-trades, .fle-registration .reg-numbers, .fle-registration .reg-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4mm;
+  margin: 3mm 0;
+}
+.fle-registration .reg-trades img { height: 54mm; }
+.fle-registration .reg-columns { grid-template-columns: 1fr 1fr; }
+.fle-registration .reg-columns .reg-card + .reg-card { margin-top: 0; border-color: #a8570e; background: #fff6eb; }
+.fle-registration .reg-columns .reg-card + .reg-card b { color: #924109; }
+.fle-registration .reg-alphabet { font-size: 19pt; letter-spacing: .65mm; line-height: 1.65; color: var(--ink); }
+.fle-registration .reg-numbers span { padding-bottom: 1mm; border-bottom: .3mm solid var(--rule); }
+.fle-registration .reg-line { display: flex; align-items: end; gap: 4mm; margin-bottom: 1.5mm; }
+.fle-registration .reg-line strong {
+  flex: 1; min-height: 11mm; border-bottom: .3mm solid var(--notion); display: flex; align-items: end; color: var(--ink);
+}
+.fle-registration .reg-options { display: flex; gap: 4mm; margin: 3mm 0; }
+.fle-registration .reg-options span, .fle-registration .reg-badge {
+  flex: 1; padding: 3mm; border: .4mm solid var(--rule); border-radius: 3mm; text-align: center; color: var(--ink);
+}
+.fle-registration .reg-badge { width: 97mm; margin: 2mm auto; height: 23mm; font-size: 22pt; letter-spacing: 1mm; }
+.fle-registration .reg-options .reg-right { background: #e8f6f4; border-color: var(--action); font-weight: bold; }
+.fle-registration .reg-order, .fle-registration .reg-cloze { display: flex; align-items: center; gap: 3mm; min-height: 10mm; }
+.fle-registration .reg-order strong { width: 9mm; height: 9mm; border: .4mm solid var(--rule); border-radius: 1mm; text-align: center; }
+.fle-registration .reg-cloze strong { min-width: 32mm; height: 9mm; border-bottom: .3mm solid var(--notion); text-align: center; color: var(--ink); }
+.fle-registration .reg-cut { border-top: .4mm dashed var(--rule); padding-top: 6mm; }
+.fle-registration .reg-questions { display: grid; gap: 5mm; }
+.fle-registration .reg-timeline { display: grid; gap: 3.5mm; }
+.fle-registration .reg-timeline > div { display: grid; grid-template-columns: 32mm 1fr; gap: 3mm; }
+.fle-registration .reg-timeline > div > b { color: var(--action); }
+.fle-registration .reg-rubric p { display: flex; justify-content: space-between; border-bottom: .3mm solid var(--rule); padding: 1mm 0; }
+.fle-activity.fle-registration:has(.reg-timeline, .reg-rubric) { font-size: 13pt; gap: 4mm; line-height: 1.35; }
+.fle-registration .reg-questions:has(> section:nth-child(5)) { gap: 3mm; }
+.fle-stack[data-short] { counter-reset: lesson-step; }
+.fle-stack[data-short] .fle-registration:not(:has(.reg-timeline, .reg-rubric)) {
+  counter-increment: lesson-step;
+}
+.fle-stack[data-short] .fle-registration:not(:has(.reg-timeline, .reg-rubric)) header b:last-child::after {
+  content: "　·　" counter(lesson-step) " / 8";
+}

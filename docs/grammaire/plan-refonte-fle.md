@@ -13,7 +13,7 @@ Le guide présente le but de l’action et le message à lire à voix haute. Cho
 ### Passer d’une leçon à une activité du générateur
 
 - **Vocabulaire** permet d’écouter 123 des 132 mots illustrés. Les 9 libellés sans correspondance exacte restent en images. L’écoute est réservée à l’écran.
-- **Grammaire → Entraînement** propose 80 séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Enchanté ! → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
+- **Grammaire → Entraînement** propose 80 séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Faire connaissance → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
 - **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). Les 44 leçons proposent au moins deux supports dans chaque compétence. Les 897 choix comprennent 397 écoutes, 147 lectures, 184 productions orales et 169 productions écrites. Les situations proches servent au réemploi. Par exemple, en A1.17, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
 - **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les supports A0–A1 se trouvent en A1. Les supports A1–A2 se trouvent aux deux niveaux. Le choix d’une écoute permet aussi le format vrai ou faux lorsque des affirmations sont disponibles. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, en attendant le découpage des leçons.
 - **Utiliser dans la fiche** remplace l’activité sélectionnée. Écouter, lire l’aperçu ou fermer le cours laisse la fiche intacte. Le réglage du nombre de questions, les sauts de page et l’édition se font dans le générateur. Les dossiers PDF n’incluent pas ces prolongements.
@@ -24,7 +24,7 @@ Les contrôles automatiques vérifient les clés des supports, les niveaux, les 
 - [Tri des exercices de Grammaire](bilan-exercices-fle.csv) · [Apports des trois autres domaines](rattachements-fle.csv)
 - [Données des cours](../../src/grammaire/theory/fle/cours.json) · [Théories et exercices A1](../../src/grammaire/theory/fle/a1.json) · [Théories et exercices A2](../../src/grammaire/theory/fle/a2.json)
 
-Le numéro et le **titre de la leçon** du sommaire identifient la leçon à l’écran. L’alias thématique du guide, par exemple « Faire connaissance », aide à la recherche. Il n’ajoute aucun niveau de menu. L’identifiant stable relie les fiches, les inventaires et les titres des PDF déjà imprimés.
+Le générateur affiche la première leçon sous le titre **1. Faire connaissance**. Elle correspond à « Enchanté ! » dans le sommaire d’origine. Le code `a1-l01` conserve le lien avec les ressources déjà enregistrées.
 
 ### Dossiers prêts à imprimer
 
@@ -32,10 +32,10 @@ Les signets des PDF permettent de choisir directement une leçon. Chaque dossier
 
 | Niveau | Fiches élèves | Guides et corrigés |
 |---|---|---|
-| A1 | [20 leçons · 210 pages](cours-fle/eleve-a1.pdf) | [158 pages](cours-fle/enseignant-a1.pdf) |
+| A1 | [20 leçons · 229 pages](cours-fle/eleve-a1.pdf) | [183 pages](cours-fle/enseignant-a1.pdf) |
 | A2 | [24 leçons · 216 pages](cours-fle/eleve-a2.pdf) | [168 pages](cours-fle/enseignant-a2.pdf) |
 
-[Les 50 fiches de théorie · 100 pages](cours-fle/theorie.pdf) permettent de revoir une notion sans activité. Pour la première séance, prendre les pages 1 à 14 du dossier élève A1 et les pages 1 à 10 du dossier enseignant A1.
+[Les 50 fiches de théorie · 100 pages](cours-fle/theorie.pdf) permettent de revoir une notion sans activité. Pour la première séance, imprimer le [parcours élève de 75 minutes](cours-fle/faire-connaissance-eleve.pdf) et le [guide avec corrigé](cours-fle/faire-connaissance-enseignant.pdf). Les prolongements de la leçon 1 occupent les pages 1 à 33 du dossier élève et 1 à 35 du dossier enseignant, parcours inclus.
 
 ### Enseigner une notion sur deux pages
 
@@ -138,7 +138,7 @@ Une leçon correspond à un seul thème. On choisit d’abord le domaine, puis l
 
 | Domaine | Thèmes proposés | Parties dans chaque thème |
 |---|---|---|
-| FLE A1 | 20 thèmes, de « 1. Enchanté ! » à « 20. On va voir ce spectacle ? » | Vocabulaire, Grammaire, Communication |
+| FLE A1 | 20 thèmes, de « 1. Faire connaissance » à « 20. On va voir ce spectacle ? » | Vocabulaire, Grammaire, Communication |
 | FLE A2 | 24 thèmes, de « 1. Je préfère acheter un lave-linge d’occasion. » à « 24. Je te souhaite la bienvenue dans l’entreprise ! » | Vocabulaire, Grammaire, Communication |
 | FLE B1 | Répertoire en attente du découpage en leçons. | Communication ouvre les quatre compétences. Grammaire réunit les ressources classées B1. |
 
@@ -146,7 +146,7 @@ Une leçon correspond à un seul thème. On choisit d’abord le domaine, puis l
 
 ```text
 FLE A1
-  1. Enchanté !
+  1. Faire connaissance
     Présentation du thème
     Guide pédagogique
     Vocabulaire
@@ -224,38 +224,37 @@ Les 44 guides sont des propositions pédagogiques originales. Les mini-documents
 
 Source des contenus — *GRAM FLE A1.pdf*, sommaire, pages imprimées 4 à 7.
 
-### 1. Enchanté !
+### 1. Faire connaissance
 
-**Faire connaissance** · `a1-l01` · Sommaire A1 p. 1 (imprimée 4) · Leçon annoncée p. 11–16 · [Guide, p. 3–5](programme-fle-guides.pdf#page=3) · [Situation, p. 1](fiches-fle-eleves.pdf#page=1)
-
-**Présentation** — Une nouvelle élève veut son badge. Le prénom manque sur le badge.
+**FLE A1** · `a1-l01` · Sommaire A1 p. 1, « Enchanté ! », p. 11–16 du manuel
 
 #### Guide pédagogique · Se présenter à l’accueil du cours
 
-**Objectif de la leçon** — Je peux me présenter à l’accueil du cours.
+**Situation de départ** — Un prénom manque sur un badge. La personne qui arrive doit se faire comprendre pour recevoir le bon badge. Le groupe décide des informations à vérifier.
 
-- **Point de départ** — Reconnaître son prénom fictif ou une image et montrer un choix.
-- **Matériel à préparer** — Deux badges, une fiche vierge et une carte des pays voisins de la Suisse
-- **Document à donner** — Groupe du lundi • nom de famille Ali • 24 ans • couturière
-- **Questions sur le document** — Quel est le métier de cette élève ? Quel âge a-t-elle ?
-- **Message à lire à voix haute, enseignant uniquement** — Bonjour ! Je m’appelle Sara. Mon prénom s’écrit S, A, R, A. Je viens d’Italie.
-- **Questions après écoute** — Comment écrit-on son prénom ? De quel pays vient-elle ?
+**Objectif** — Je peux dire qui je suis, faire vérifier mon prénom et remplir une fiche de cours.
 
-| Temps | Action | Enseignant | Activité de l’élève et résultat attendu |
+Le parcours reprend la démarche par scénarios de fide. On part d’un besoin dans un lieu de la vie courante en Suisse. On observe, on prépare les mots, on joue les deux rôles, puis on transfère la demande dans un autre lieu. Les élèves peuvent choisir un prénom fictif. Ce parcours est un support de classe indépendant.
+
+Dans **Guide et dossier de la leçon**, choisir **Lieu du cours**. Le lieu détermine le message, le document à lire, les cartes de rôle et le corrigé. Sion propose Sara, Sierre propose Noé, Martigny propose Lina, Lausanne propose Sami, Fribourg propose Mila et Bulle propose Alex. L’entraînement utilise d’autres prénoms. Les situations antérieures restent dans **Communication → Les quatre compétences → Situation de départ**.
+
+| Temps | Parcours élève | Intervention de l’enseignant | Ce que l’élève réalise |
 |---|---|---|---|
-| 0–5 min | Découvrir | Présenter la situation. Demander « Qui a besoin de quoi ? » Laisser choisir une difficulté à travailler. | Se présenter à l’accueil du cours. Dire ou montrer la première action. |
-| 5–13 min | Vocabulaire | Montrer les supports. Faire désigner puis nommer quatre repères. Garder les articles visibles. | Le prénom, le nom, l’âge, le métier. Associer les mots aux objets ou aux actions. |
-| 13–21 min | Lire • CE | Distribuer le document seul. Faire entourer les indices utiles, puis comparer à deux. | Retrouver le nom, l’âge et le métier de Sara. |
-| 21–29 min | Écouter • CO | Lire le message sans montrer le texte. Reprendre une fois pour vérifier ce qui change ou se précise. | Épeler le prénom et montrer le pays entendu. |
-| 29–39 min | Grammaire | Faire observer le modèle, puis changer un élément. Accepter une autre formulation qui fonctionne. | Je suis couturière. J’ai 24 ans. Rejouer la phrase avec une autre donnée. |
-| 39–52 min | Interagir • PO | Donner à chaque partenaire son rôle. Introduire une demande de précision puis inverser les rôles. | L’élève se présente. L’accueil demande d’épeler et vérifie le prénom sur le badge. |
-| 52–63 min | Écrire • PE | Cacher le modèle. Faire produire une trace utile, puis demander à un pair de la relire. | Remplir le badge et la fiche d’inscription. Vérifier les informations avec le document et le message. |
-| 63–75 min | Transférer | Changer une donnée. Retirer une aide si possible. Recueillir un exemple de réussite et un besoin. | Changer le personnage et faire l’accueil à la bibliothèque. |
+| 0–5 min | Découvrir | Montrer un badge sans prénom. Faire décrire le problème en mots ou en gestes. | Indiquer ce qui manque. |
+| 5–13 min | 1 · Épeler | Montrer l’alphabet. Lire les lettres du prénom mystère du guide. | Entourer le badge exact et vérifier son orthographe à deux. |
+| 13–23 min | 2 · Être et avoir | Mimer un métier, puis montrer un âge. Faire comparer les deux modèles. | Compléter les verbes, corriger deux erreurs et présenter une personne. |
+| 23–30 min | 3 · Saluer | Jouer deux rencontres, à l’accueil et entre amis. | Choisir entre « tu » et « vous » et remettre un échange dans l’ordre. |
+| 30–38 min | 4 · Compréhension orale | Lire deux fois le message de la page 2 du guide. Garder le texte hors de vue. | Retrouver le prénom, l’âge et le pays. |
+| 38–45 min | 5 · Compréhension écrite | Distribuer la fiche du cours. Faire montrer les indices. | Lire le nom, le métier et la langue, puis reconnaître le bon portrait. |
+| 45–56 min | 6 · Production orale | Plier la feuille pour séparer les rôles. Changer de rôle et de prénom au deuxième passage. | Demander le badge, faire épeler et contrôler la réponse. |
+| 56–66 min | 7 · Production écrite | Rendre la carte A et faire vérifier le formulaire à deux. | Écrire les données au bon endroit et rédiger une présentation. |
+| 66–75 min | 8 · Transfert | Présenter une carte de bibliothèque erronée. Observer avant de proposer une aide. | Signaler l’erreur, demander une correction et évaluer son autonomie. |
 
-- **Aide ciblée** — Faire glisser les lettres du prénom sous le bon portrait.
-- **Différenciation** — Images et mots au choix. Autoriser une réponse montrée avant la phrase.
-- **Critère de réussite** — Le prénom se lit SARA. L’âge et le métier correspondent à la fiche.
-- **Trace possible, à montrer après le premier essai** — Sara Ali • 24 ans • Italie • couturière
+**À préparer** — Un badge vierge, des stylos et les huit fiches par personne. Distribuer une page à la fois. À Sion, lire « N, O, É » page 1. Pour la page 4, lire « Bonjour ! Je m’appelle Sara. Mon prénom s’écrit S, A, R, A. J’ai vingt-quatre ans. Je viens d’Italie. Il manque mon prénom sur le badge. »
+
+**Aide** — Proposer des lettres mobiles et accepter une réponse pointée ou dictée. Passer ensuite à la copie. Dissocier l’écoute et l’écriture pour identifier l’obstacle. Répartir la séance sur deux cours si nécessaire.
+
+**Évaluation formative** — Noter « seul », « avec aide » ou « à revoir » pour les quatre gestes du guide. Le prénom épelé doit correspondre au badge. Le nom, la langue et le métier doivent correspondre au document. Les formulations polies équivalentes sont acceptées. Rejouer une seule étape difficile avec un nouveau personnage.
 
 #### Parcours de grammaire disponible dans le cours
 
@@ -268,7 +267,7 @@ Source des contenus — *GRAM FLE A1.pdf*, sommaire, pages imprimées 4 à 7.
 
 **Anciennes ressources à examiner** — Vocabulaire · 3 directs / Grammaire · 8 directs · 7 appuis · 5 renvois / Communication guidée · 7 directs · 9 appuis · 3 renvois. Voir `a1-l01` dans l’inventaire.
 
-**Suite de la relecture** — Séparer l’âge et le métier. Ajouter l’épellation avec un choix de badges, puis masquer le modèle.
+**Réemploi** — L’activité « Je choisis entre être et avoir » suit les deux notions. Les accords des métiers et des nationalités sont des prolongements. Choisir les exercices selon les besoins observés. Le test en classe doit encore confirmer la durée et la lisibilité des supports.
 
 #### Exercices et prolongements du thème
 
@@ -276,7 +275,7 @@ Source des contenus — *GRAM FLE A1.pdf*, sommaire, pages imprimées 4 à 7.
 |---|---|---|
 | **Vocabulaire** | Alphabet · Nombres · Identité · Nationalités · Professions | Épeler un prénom et retrouver sa carte<br>Relier un âge à un nombre<br>Associer un métier à une image<br>Compléter une fiche d’identité avec la nationalité<br>Nommer la Suisse et ses voisins sur une carte |
 | **Grammaire** | Être et avoir au présent | Associer un sujet à la forme correcte du verbe être ou avoir<br>Compléter une présentation<br>Corriger une erreur de conjugaison |
-| **Communication** | Saluer et répondre à une salutation · Se présenter · Répondre aux questions sur l’identité · S’informer sur une personne et répondre à une demande d’information | Associer une salutation à sa réponse<br>Remettre une rencontre dans l’ordre<br>Poser la question qui manque sur l’identité<br>Demander le pays d’origine et la langue parlée<br>**Compréhension orale** — Retrouver le prénom et l’âge entendus<br>**Compréhension écrite** — Identifier une personne à partir de son portrait<br>**Production orale** — Se présenter à un nouveau camarade<br>**Production écrite** — Remplir un formulaire d’inscription |
+| **Communication** | Saluer et répondre à une salutation · Se présenter · Répondre aux questions sur l’identité · S’informer sur une personne et répondre à une demande d’information | Associer une salutation à sa réponse<br>Remettre une rencontre dans l’ordre<br>Poser la question qui manque sur l’identité<br>Demander le pays d’origine et la langue parlée<br>**Compréhension orale** — Retrouver le prénom et l’âge entendus<br>**Compréhension écrite** — Associer un portrait à une fiche de cours<br>**Production orale** — Se présenter et demander son badge<br>**Production écrite** — Remplir un formulaire d’inscription |
 
 ### 2. C’est qui ?
 
@@ -2782,7 +2781,7 @@ Les images montrent l’action utile à l’apprentissage. Un objet peut être d
 1. **Créer la navigation.** Proposer les sélecteurs Domaine, Thème, Partie et Type d’exercice dans cet ordre. Lier chaque thème à son domaine par un identifiant stable, distinct du titre. Après le choix d’un domaine A1 ou A2, présenter ses thèmes numérotés. À l’ouverture d’un thème, montrer la présentation et son Guide pédagogique en premier. Afficher ensuite Vocabulaire, Grammaire et Communication. Un changement de partie conserve le thème et actualise les types disponibles. Un changement de domaine actualise les thèmes et écarte les choix incompatibles. Conserver l’objectif dans les données pédagogiques.
 2. **Rattacher le catalogue existant.** Partir des deux CSV. Vérifier l’intitulé, le niveau, la consigne, le support et le corrigé. Choisir le thème principal par support quand une banque couvre plusieurs situations. Employer des liens pour les réemplois. Donner une destination de conservation aux entrées hors sommaire.
 3. **Signaler les fiches obsolètes.** Tester une fiche utilisable, un exercice retiré et un exercice absent dans un bloc supplémentaire. En cas d’indisponibilité, afficher le motif et laisser la suppression à l’utilisateur. Aucun remplacement silencieux.
-4. **Valider les deux pilotes.** Comparer les objectifs avec les colonnes des sommaires. Faire réaliser une tâche par un élève ou un relecteur du public cible. Tester « FLE A1 → 1. Enchanté ! → Grammaire → Corriger une erreur de conjugaison » puis passer à Communication. Vérifier que le thème reste « 1. Enchanté ! » et que seules les activités correspondantes apparaissent. Poursuivre jusqu’à l’impression et au corrigé.
+4. **Valider les deux pilotes.** Comparer les objectifs avec les colonnes des sommaires. Faire réaliser une tâche par un élève ou un relecteur du public cible. Tester « FLE A1 → 1. Faire connaissance → Grammaire → Corriger une erreur de conjugaison » puis passer à Communication. Vérifier que le thème reste « 1. Faire connaissance » et que seules les activités correspondantes apparaissent. Poursuivre jusqu’à l’impression et au corrigé.
 5. **Déployer les autres leçons par lots.** Compléter les objectifs manquants avec des activités originales. Examiner notamment les lexiques à illustrer, les formulaires et les interactions spécialisées. Pour chaque gabarit, documenter l’objectif, la consigne, les variables, le corrigé ou les critères et le média. Faire varier les données qui peuvent changer en conservant une réponse cohérente.
 6. **Intégrer le squelette B1.** Réutiliser les quatre filtres de compétence et les supports de niveau déclaré. Vérifier les audios, les lectures et les critères de production. Reporter la progression par leçon à une phase dédiée.
 7. **Vérifier avant publication.** Contrôler les 20 thèmes A1 et les 24 thèmes A2. Chaque titre doit apparaître une seule fois dans son domaine. Pour chacun des 44 thèmes, vérifier que le guide du thème vient après la présentation, que le script et le corrigé restent hors des fiches élèves, puis contrôler les trois parties dans l’ordre, leurs types d’exercices et les quatre compétences en fin de Communication. Vérifier aussi le cas d’un support commun à plusieurs thèmes et le comportement du menu provisoire B1. Tester la génération, le corrigé, le mode Libre, la restauration d’une fiche, les audios et l’impression. Vérifier que tous les contenus ont une destination et que leur niveau est conservé.

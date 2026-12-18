@@ -1,3 +1,5 @@
+import { isPilotPage, people, personFor } from './inscription'
+import { PilotPageView, RegistrationPage } from './RegistrationPage'
 import { ateliers } from '../ateliers'
 import type { ReactNode } from 'react'
 import { accordPages, type AccordPage } from './accords'
@@ -184,6 +186,9 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
 
 export function EncounterPage({ draw, correction }: { draw: Draw; correction: boolean }) {
   const { skill, exercise, selection, avoir } = draw
+  const person = personFor(selection.id)
+  if (isPilotPage(exercise)) return <PilotPageView page={exercise} person={person ?? people[0]!} correction={correction}/>
+  if (person && skill) return <RegistrationPage person={person} draw={draw} correction={correction}/>
   const { title, message, reading, grammar: notion } = bankOf(draw)
   const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
   const enrichedA1 = draw.topic?.startsWith('fle-a1-') && !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)

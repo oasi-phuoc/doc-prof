@@ -51,8 +51,7 @@ export function generateFle(page: PageConfig, seed: number): {
     const avoir = activity.kind === 'page' && activity.sheet.id === 'a1-l01-2'
     const sheetId = activity.kind === 'page' ? activity.sheet.id : undefined
     const bank = lessonBank(activity.topic, activity.accord, sheetId)!
-    const opening = exercise === 'task' ? { id: bank.firstSituation }
-      : exercise === 'words' ? { rows: bank.firstWords } : undefined
+    const opening = bank.opening(exercise, avoir)
     const firstDraw = activity.topic.startsWith('fle-a1-') && page.contentSeed == null
     const selection = bank.drawSelection(exercise, seed, page.fleSelection ?? (firstDraw ? opening : undefined))
     const draw: Draw = { sheetId, topic: activity.topic, accord: activity.accord, exercise, avoir, selection, seed }

@@ -6,14 +6,15 @@ Dans **FLE A1**, choisissez une leçon, puis **Communication** et **Les quatre c
 
 | Leçons | Parcours illustrés par leçon | Supports de lecture et d’écoute par leçon |
 | --- | ---: | ---: |
-| 1, 2 et 10 | 20 | 50 de chaque |
+| 1 | 26 | 56 de chaque |
+| 2 et 10 | 20 | 50 de chaque |
 | 3 à 9 et 11 à 20 | 21 | 51 de chaque |
 
-Les 417 parcours sélectionnables utilisent aussi des images de la médiathèque. Les 17 nouvelles scènes de départ ont été illustrées individuellement. Chaque scène est associée à une situation rédigée spécialement pour elle, avec quatre questions d’écoute et cinq questions de lecture. Par exemple, dans la leçon 11, la cliente cherche un repas végétarien et apprend que la soupe est épuisée. Elle consulte le menu, commande un autre plat et envoie ses choix à un collègue.
+Les 423 parcours sélectionnables utilisent aussi des images de la médiathèque. Les 17 nouvelles scènes de départ ont été illustrées individuellement. Chaque scène est associée à une situation rédigée spécialement pour elle, avec quatre questions d’écoute et cinq questions de lecture. Par exemple, dans la leçon 11, la cliente cherche un repas végétarien et apprend que la soupe est épuisée. Elle consulte le menu, commande un autre plat et envoie ses choix à un collègue.
 
 ## Contrôle visuel des 20 leçons
 
-Dans le générateur local, les 417 parcours, les 26 notions de grammaire et les listes de vocabulaire ont affiché 771 images distinctes. Aucune image manquante ni aucun débordement de page n’a été relevé sur les 2 094 pages A4 contrôlées. Les aperçus des supports de communication ont affiché 126 images supplémentaires.
+Avant l’ajout des six inscriptions, les 417 parcours, les 26 notions de grammaire et les listes de vocabulaire ont affiché 771 images distinctes. Aucune image manquante ni aucun débordement de page n’a été relevé sur les 2 094 pages A4 contrôlées. Les aperçus des supports de communication ont affiché 126 images supplémentaires.
 
 La revue a aussi porté sur 1 314 fichiers complémentaires des banques de questions, examinés sur des planches de vignettes. Les gestes ambigus ont été agrandis pour suivre le bras jusqu’au poignet et contrôler la paume, le pouce et la prise des objets. Les doigts masqués ou trop petits à l’arrière-plan ne permettent pas toujours de déterminer le côté de la main.
 
@@ -77,13 +78,15 @@ Par exemple, pour le canapé, le client connaît la largeur de sa porte. Le vend
 
 Les textes et messages sont dans `src/fle/achats/`. Les enregistrements de vocabulaire et les illustrations proviennent de la médiathèque du projet.
 
-## Leçon 1 · Enchanté !
+## Leçon 1 · Faire connaissance
 
-La leçon commence par **L’identité**. Les élèves découvrent la carte d’identité, l’alphabet et le drapeau. Les 50 mots de cette banque permettent aussi de parler de sa famille, de son adresse et de sa vie à l’école.
+Le guide et les deux impressions de 75 minutes sont disponibles pour six lieux de cours. Les six inscriptions se partagent une illustration des badges. Chaque lieu propose un dossier fictif complet. Les huit activités complémentaires travaillent l’épellation, l’âge, les pays voisins, les métiers, le choix du verbe, les salutations, les questions sur l’identité et la vérification d’une carte de bibliothèque.
+
+La leçon commence par **L’identité**. Les élèves découvrent la carte d’identité, l’alphabet et le badge. Les 50 mots de cette banque permettent aussi de parler de sa famille, de son adresse et de sa vie à l’école.
 
 **Les nationalités** et **Les métiers** ont chacun une banque de 50 entrées. Chaque image accompagne une paire de phrases au masculin et au féminin. Les élèves apprennent à distinguer les formes qui changent (« italien », « italienne ») et les formes identiques (« suisse »). Après la découverte, ils reconnaissent les images, choisissent la bonne forme et transforment les phrases. Le dossier élève reprend ces deux sous-thèmes avant les activités de communication.
 
-Les 50 lectures sont des textes originaux pour le niveau A1. Elles imitent les écrits de la vie courante, avec des personnes et des situations fictives. Les 50 messages oraux ont un texte distinct. Les supports plus anciens restent disponibles.
+Les 56 lectures sont des textes originaux pour le niveau A1. Elles imitent les écrits de la vie courante, avec des personnes et des situations fictives. Les 56 messages oraux ont un texte distinct. Les supports plus anciens restent disponibles.
 
 | Activité | Avant | Offre de cette livraison |
 | --- | ---: | --- |
@@ -92,17 +95,17 @@ Les 50 lectures sont des textes originaux pour le niveau A1. Elles imitent les �
 | QCM texte et phrase réponse | 3 phrases par verbe | 50 phrases par verbe, partagées entre les deux formats |
 | Entraînement | 4 banques par verbe | 8 banques existantes de 50 entrées, sans compter les permutations |
 | QCM phrases | 2 échanges | 50 échanges avec 3 réponses possibles |
-| Compréhension écrite | 4 supports | 50 nouveaux textes et 250 questions, en plus des 4 supports précédents |
-| Compréhension orale | 17 supports | 50 nouveaux messages et 200 questions, en plus des 17 supports précédents |
-| Production orale | 5 sujets | 52 supports du fonds de grammaire et les 20 jeux de rôle |
-| Production écrite | 5 sujets | 95 supports du fonds de grammaire et les 20 travaux d’écriture |
-| Quatre compétences | 1 situation résumée | 20 parcours illustrés de 4 pages, dont les lectures et les messages figurent aussi dans les banques individuelles |
+| Compréhension écrite | 4 supports | 56 textes et 280 questions, en plus des 4 supports précédents |
+| Compréhension orale | 17 supports | 56 messages et 224 questions, en plus des 17 supports précédents |
+| Production orale | 5 sujets | 52 supports du fonds de grammaire et les 26 jeux de rôle |
+| Production écrite | 5 sujets | 95 supports du fonds de grammaire et les 26 travaux d’écriture |
+| Quatre compétences | 1 situation résumée | 26 parcours illustrés de 4 pages, dont les lectures et les messages figurent aussi dans les banques individuelles |
 
-Les chiffres de production comptent les supports sélectionnables. Un même contexte peut servir à rédiger un portrait ou à remplir un formulaire. Les 20 parcours reprennent 20 illustrations existantes. La première page montre l’image, la description, puis les questions d’écoute. Les suivantes présentent la lecture, le jeu de rôle et l’écriture. Le corrigé contient le message, les réponses et les exemples de production.
+Les chiffres de production comptent les supports sélectionnables. Un même contexte peut servir à rédiger un portrait ou à remplir un formulaire. Les 26 parcours utilisent 21 illustrations distinctes. La première page montre l’image, la description, puis les questions d’écoute. Les suivantes présentent la lecture, le jeu de rôle et l’écriture. Le corrigé contient le message, les réponses et les exemples de production.
 
 ## Utilisation dans le générateur
 
-- Dans **FLE A1**, choisir **1. Enchanté !**, puis le **Sous-thème**, la **Partie** et le **Type d’exercice**. Les activités de communication restent dans **L’identité**. Pour les achats, choisir **10. Ça me plaît !**.
+- Dans **FLE A1**, choisir **1. Faire connaissance**, puis le **Sous-thème**, la **Partie** et le **Type d’exercice**. Les activités de communication restent dans **L’identité**. Pour les achats, choisir **10. Ça me plaît !**.
 - Dans **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. Ouvrir ensuite **Thème** pour trouver **Sciences et santé** et **Vie scolaire** en fin de liste. **Société suisse** se trouve en dernier dans **FLE A2**. Ses 15 sous-thèmes indiquent leur niveau d’origine.
 - Pour donner accès à ces thèmes dans la gestion des comptes, cocher le ou les niveaux FLE souhaités. Les trois thèmes n’ont plus de droits séparés.
 - Pour les fiches courtes et les entraînements, choisir chaque question dans sa liste. La flèche sur une ligne remplace cette seule question. **Renouveler la fiche** tire une autre série.

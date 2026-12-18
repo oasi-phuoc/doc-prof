@@ -1,5 +1,5 @@
 import { accordPages, accordTopics, accordViews, type Accord } from './enchante/accords'
-import { courses, pages, sequence, type Course, type Page, type Sheet } from '@/grammaire/theory/fle/course'
+import { courses, pages, partsFor, sequence, type Course, type Page, type Sheet } from '@/grammaire/theory/fle/course'
 import drills from '@/grammaire/theory/fle/entrainements.json'
 import type { ExerciseType, Topic } from '@/math/types'
 import type { GrammarSkill } from '@/grammaire/exercises/skill-banks'
@@ -38,11 +38,11 @@ for (const lesson of courses) {
   const id = 'fle-' + lesson.id
   const domain: FleDomain = lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
   fleTopics.push({ id, domain, label: lesson.n + '. ' + lesson.title })
+  const parts = partsFor(lesson)
   for (const { page, sheet } of sequence(lesson)) {
     // Le guide et son script ne font jamais partie d'une fiche élève.
     if (page === 'guide') continue
-    const category = page === 'images' || page === 'words' ? 'Vocabulaire'
-      : page === 'dialogue' || page === 'task' ? 'Communication' : 'Grammaire'
+    const category = parts.find(part => part.views.includes(page))!.label as Category
     const suffix = category === 'Grammaire' ? sheet.id.slice(lesson.id.length + 1) + '-' : ''
     addActivity(id, suffix + page, pages[page], category, { kind: 'page', lesson, sheet, page })
     if (page === 'write' && exercises[sheet.id]?.length) {

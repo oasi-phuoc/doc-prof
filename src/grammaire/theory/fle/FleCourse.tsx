@@ -1,11 +1,12 @@
 import { accordPages, accordTitles, accordTopics, accordViews, type Accord, type AccordPage } from '@/fle/enchante/accords'
 import { lessonBank, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
+import { isPilotPage, people, personFor, shortCourse } from '@/fle/enchante/inscription'
 import { EncounterFields } from '@/fle/enchante/EncounterFields'
 import { EncounterPage } from '@/fle/enchante/EncounterPage'
 import { randomSeed } from '@/math/rng'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { courses, pages, parts, sequence, type Course, type Page, type Sheet } from './course'
+import { courses, pages, partsFor, sequence, type Course, type Page, type Sheet } from './course'
 import { FlePage } from './FlePage'
 import { FleWordAudio } from './FleWordAudio'
 import { FleBank } from './FleBank'
@@ -22,7 +23,8 @@ function lessonSteps(lesson: Course): { page: Page; sheet: Sheet; accord?: Accor
   if (lesson.id !== 'a1-l01') return steps
   // Les situations de communication réutilisent les trois sous-thèmes en fin de dossier.
   const practice = accordTopics.flatMap(accord => accordViews.map(page => ({ accord, page, sheet: lesson.sheets[0]! })))
-  return [...steps.slice(0, -2), ...practice, ...steps.slice(-2)]
+  const communication = steps.findIndex(s => s.page === 'dialogue')
+  return [...steps.slice(0, communication), ...practice, ...steps.slice(communication)]
 }
 
 const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
@@ -60,12 +62,16 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
     ? { [drawKey(initialDraw.topic ?? 'fle-a1-l01', initialDraw.exercise, initialDraw.avoir, initialDraw.accord, initialDraw.sheetId)]: initialDraw } : {})
   const [correction, setCorrection] = useState(false)
   const [step, setStep] = useState(-1)
-  const [printAll, setPrintAll] = useState(false)
+  const [printMode, setPrintMode] = useState<'page' | 'all' | 'answers' | 'short' | 'guide'>('page')
+  const printAll = printMode !== 'page'
+  const teacher = printMode === 'guide' || printMode === 'answers'
+  const short = printMode === 'short' || printMode === 'guide'
   const [printing, setPrinting] = useState(false)
   const [error, setError] = useState('')
   const viewport = useRef<HTMLDivElement>(null)
   const steps = lessonSteps(lesson)
   const { page, sheet, accord } = steps[index]
+  const parts = partsFor(lesson)
   const part = parts.find(p => p.views.includes(page))!
   const grammar = !accord && part.views.includes('theory')
   const showBank = bank || b1
@@ -76,11 +82,24 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const enriched = lessonBank(topic)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(topic)
   const shopping = topic === 'fle-a1-l10'
+  const taskKey = drawKey(topic, 'task', false, undefined, lesson.sheets[0]!.id)
+  const startId = personFor(initialDraw?.selection.id)?.id
+  const chosenId = draws[taskKey]?.selection.id ?? (topic === 'fle-a1-l01' ? startId : undefined) ?? enriched?.firstSituation
+  const registration = personFor(chosenId)
+  function chooseRegistration(id: string) {
+    setDraws(previous => ({ ...previous, [taskKey]: {
+      topic, exercise: 'task', sheetId: lesson.sheets[0]!.id, avoir: false,
+      selection: enriched!.drawSelection('task', variant, { ...previous[taskKey]?.selection, id }), seed: variant,
+    } }))
+  }
   function lessonDraw(view: Page, notion: Sheet, practice?: Accord): Draw | undefined {
     const source = lessonBank(topic, practice, notion.id)
     if (!source || view === 'guide' || view === 'theory') return
     const avoir = notion.id === 'a1-l01-2'
-    const initial = view === 'words' ? { rows: source.firstWords } : view === 'task' ? { id: source.firstSituation } : {}
+    if (isPilotPage(view)) return {
+      topic, sheetId: notion.id, exercise: view, avoir, seed: variant, selection: { id: (registration ?? people[0]!).id },
+    }
+    const initial = view === 'task' ? { id: chosenId } : source.opening(view, avoir)
     return draws[drawKey(topic, view, avoir, practice, notion.id)] ?? {
       topic, sheetId: notion.id, accord: practice, exercise: view, avoir, seed: variant, selection: source.drawSelection(view, variant, initial),
     }
@@ -109,7 +128,6 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   }, [])
   useEffect(() => { viewport.current?.scrollTo(0, 0) }, [lesson, index, correction, showBank, skill, b1])
 
-  useEffect(() => { setStep(-1) }, [lesson, index, showBank])
   useEffect(() => {
     if (!presenting || step === 0) {
       viewport.current?.scrollTo(0, 0)
@@ -121,6 +139,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   }, [presenting, step])
 
   function changeLesson(next: Course) {
+    setStep(-1)
     setBank(false)
     setB1(false)
     setSkill('CO')
@@ -133,15 +152,16 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   }
 
   function changeView(view: Page, notion?: Sheet, practice?: Accord) {
+    setStep(-1)
     setBank(false)
     const i = steps.findIndex(s => s.accord === practice && s.page === view && (!notion || s.sheet === notion))
     if (i !== -1) setIndex(i)
   }
 
-  async function print(whole: boolean) {
+  async function print(mode: typeof printMode) {
     setPrinting(true)
     setError('')
-    setPrintAll(whole)
+    setPrintMode(mode)
     try {
       // Attendre le montage des pages et le décodage des images avant l’impression.
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
@@ -151,12 +171,14 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
     } catch {
       setError('Une illustration manque. Réessaie avant d’imprimer.')
     } finally {
-      setPrintAll(false)
+      setPrintMode('page')
       setPrinting(false)
     }
   }
 
-  const showAnswers = correction && isQuestion(page)
+  const showAnswers = teacher || (!printAll && correction && isQuestion(page))
+  const visible = printAll ? steps.filter(s => s.page === 'guide' ? teacher : !short || shortCourse.includes(s.page))
+    : [steps[index]]
   return (
     <div className="fle-course">
       <div className="fle-toolbar">
@@ -167,7 +189,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
           {['A1', 'A2'].map(level => <button type="button" key={level} aria-pressed={!b1 && lesson.level === level}
             onClick={() => { if (b1 || level !== lesson.level) changeLesson(courses.find(l => l.level === level)!) }}>FLE {level}</button>)}
           {onUse && <button type="button" aria-pressed={b1} onClick={() => {
-            if (!b1) { setB1(true); setSkill('CO') }
+            if (!b1) { setStep(-1); setB1(true); setSkill('CO') }
           }}>FLE B1</button>}
         </div>}
         {b1 ? <>
@@ -179,7 +201,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               {levels.map(l => <option key={l.id} value={l.id}>{l.n}. {l.title}</option>)}
             </select>
           </label>
-          <p>{lesson.topic}</p>
+          <p>{lesson.id === 'a1-l01' ? 'Se présenter et obtenir un badge au cours de français' : lesson.topic}</p>
           {lesson.id === 'a1-l01' && <label>Sous-thème
             <select value={accord ?? 'identite'} onChange={event => {
               changeView('words', undefined, accordTopics.find(id => id === event.target.value))
@@ -194,20 +216,21 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
           </nav>}
           {grammar && lesson.sheets.length > 1 &&
             <label>Notion
-              <select value={sheet.id} onChange={event => changeView(page, lesson.sheets.find(s => s.id === event.target.value))}>
+              <select value={sheet.id} onChange={event => changeView(page === 'verbs' ? 'theory' : page, lesson.sheets.find(s => s.id === event.target.value))}>
                 {lesson.sheets.map(s => <option value={s.id} key={s.id}>{s.titre}</option>)}
               </select>
             </label>}
           {onUse && canBrowse &&
             <button type="button" className="fle-extra" aria-pressed={bank} onClick={() => {
               if (!bank && page === 'task' && focus) setSkill(focus)
+              setStep(-1)
               setBank(!bank)
             }}>{bank ? 'Retour aux fiches' : grammar ? 'Exercices de la notion' : 'Supports de la leçon'}</button>}
           {!bank && <>
             <label>Fiche
               <select value={page} onChange={event => changeView(event.target.value as Page, sheet, accord)}>
                 {accord ? accordViews.map((view: AccordPage) => <option key={view} value={view}>{accordPages[view]}</option>)
-                  : part.views.map(view => <option key={view} value={view}>{pages[view]}</option>)}
+                  : part.views.filter(view => view !== 'verbs' || sheet.id === 'a1-l01-2').map(view => <option key={view} value={view}>{pages[view]}</option>)}
               </select>
             </label>
             {page === 'theory' && <>
@@ -231,7 +254,14 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               <span aria-live="polite">{index + 1} / {steps.length}</span>
               <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
             </div>}
+            {page === 'guide' && topic === 'fle-a1-l01' && <label>Lieu du cours
+              <select value={registration?.id ?? ''} onChange={event => chooseRegistration(event.target.value)}>
+                {!registration && <option value="" disabled>Autre situation</option>}
+                {people.map(p => <option value={p.id} key={p.id}>{p.town} · {p.first}</option>)}
+              </select>
+            </label>}
             {current && <EncounterFields compact draw={current} onChange={(selection, renew) => {
+              if (isPilotPage(current.exercise) && selection.id) return chooseRegistration(selection.id)
               setDraws(previous => ({ ...previous, [drawKey(current.topic, current.exercise, current.avoir, current.accord, current.sheetId)]: {
                 ...current, selection, seed: renew ? randomSeed() : current.seed,
               } }))
@@ -241,10 +271,15 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
             </button>}
             {!current && ['images', 'scenes', 'text', 'dialogue'].includes(page) && <button type="button" onClick={() => setVariant(variant + 1)}>Mélanger les choix</button>}
-            <button type="button" className="fle-primary" disabled={printing} onClick={() => print(false)}>
+            <button type="button" className="fle-primary" disabled={printing} onClick={() => print('page')}>
               Imprimer {page === 'guide' ? 'le guide' : showAnswers ? 'le corrigé' : 'la fiche'}
             </button>
-            <button type="button" disabled={printing} onClick={() => print(true)}>Imprimer le dossier élève</button>
+            {registration && <>
+              <button type="button" disabled={printing} onClick={() => print('short')}>Imprimer le parcours de 75 min</button>
+              <button type="button" disabled={printing} onClick={() => print('guide')}>Imprimer le guide et le corrigé du parcours</button>
+            </>}
+            <button type="button" disabled={printing} onClick={() => print('all')}>Imprimer le dossier élève</button>
+            {registration && <button type="button" disabled={printing} onClick={() => print('answers')}>Imprimer le dossier enseignant</button>}
             {error && <p role="alert">{error}</p>}
           </>}
         </>}
@@ -254,16 +289,16 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
           sheet={!b1 && grammar ? sheet : undefined} skill={skill} onSkill={setSkill}
           initialSelection={previous?.selection} initialWholeLevel={previous?.wholeLevel}
           onUse={(choice, wholeLevel) => onUse(choice, { lessonId: lesson.id, index, skill, b1, selection: choice.key, wholeLevel })} />
-          : <div className="fle-stack" data-explain={presenting && !printing ? presentation[step][0] : undefined}>
-          {(printAll ? steps.slice(1) : [steps[index]]).map(s => {
+          : <div className="fle-stack" data-short={short || undefined} data-explain={presenting && !printing ? presentation[step][0] : undefined}>
+          {visible.map(s => {
             const key = s.sheet.id + (s.accord ?? '') + s.page
             const draw = lessonDraw(s.page, s.sheet, s.accord)
-            if (!draw) return <FlePage key={key} {...s} lesson={s.page === 'guide' ? guide : lesson} focus={printAll ? undefined : focus}
-              variant={variant} correction={!printAll && showAnswers} />
+            if (!draw) return <FlePage key={key} {...s} registrationId={chosenId} lesson={s.page === 'guide' ? guide : lesson} focus={printAll ? undefined : focus}
+              variant={variant} correction={showAnswers} />
             const faces = draw.exercise === 'task' ? !printAll && focus ? [focus] : encounterSkills : [undefined]
             return faces.map(skill => <EncounterPage key={key + skill} draw={{
               ...draw, skill, exercise: !printAll && (focus === 'PO' || focus === 'PE') && skill ? skill : draw.exercise,
-            }} correction={!printAll && showAnswers} />)
+            }} correction={showAnswers} />)
           })}
         </div>}
       </div>
