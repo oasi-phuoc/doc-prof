@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { accordPages, type AccordPage } from './accords'
 import { fleSkills } from '../catalog'
-import { choices, pages } from '@/grammaire/theory/fle/course'
+import { choices, pages, fleSheets } from '@/grammaire/theory/fle/course'
 import { bankOf, skills, type Draw, type Practice } from './bank'
 import './encounter.css'
 
@@ -157,9 +157,13 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
   const { skill, exercise, selection, avoir } = draw
   const { title, message, reading, grammar: notion } = bankOf(draw)
   const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
-  const grammar = notion ?? (!['fle-a1-l01','fle-a1-l10'].includes(draw.topic) ? title : draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`)
+  const enrichedA1 = draw.topic?.startsWith('fle-a1-') && !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
+  const sheet = enrichedA1 && draw.sheetId
+    ? fleSheets.find(s => s.id === draw.sheetId) : undefined
+  const grammar = notion ?? sheet?.titre ?? (!['fle-a1-l01','fle-a1-l10'].includes(draw.topic) ? title : draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`)
   const heading = draw.accord ? exercise === 'images' ? title : 'Le masculin et le féminin'
     : draw.topic === 'fle-a1-l01' && (exercise === 'words' || exercise === 'images') ? 'L’identité'
+    : (skill === 'CO' || skill === 'CE') && enrichedA1 ? title
     : skill === 'CO' ? message(selection.id).title
     : skill ? reading(selection.id).title : ['text', 'write', 'scenes'].includes(exercise) ? grammar : title
   return <article className={`fle-activity fle-encounter fle-${exercise}`} lang="fr">

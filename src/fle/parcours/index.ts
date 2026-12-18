@@ -27,7 +27,7 @@ function family(i: number) {
   return {
     grammar: [`${owner} … ${link}, ${name}.`, choices[pos]!, ...choices.filter((_, j) => j !== pos)],
     dialogue: [question, reply, 'À la maison.', 'À huit heures.'],
-    message: {id,title,text,questions:[['Qui parle ?', 'Noé'],['Quel est le lien avec Noé ?', link!],['Comment se fait le trajet' + ' ?',transport!],['À quelle heure ?', time + ' h']]},
+    message: {id,title,text,questions:[['Qui parle ?', 'Noé'],['Quel est le lien avec Noé ?', link!],['Comment se fait le trajet ?',transport!],['À quelle heure ?', time + ' h']]},
     reading: {id,title,genre:'Message de Noé', text: `Salut ! ${day[0]!.toUpperCase()+day.slice(1)}, on se retrouve ${place} pour ${activity}. Je viens avec ${who}, ${name}. ${name} apporte${plural ? 'nt' : ''} ${item}. À bientôt !`,
       questions:[['Quel jour ?',day],['Où est le rendez-vous ?',place!],['Pour faire quoi ?',activity!],['Qui vient avec Noé ?',name!],['Que faut-il apporter ?',item!]]},
     situation: {id, intro:'Noé présente sa famille avant une rencontre.', roleA:'Demandez qui vient avec Noé. Demandez où aller.',roleB:'Vous êtes Noé. Présentez votre famille. Précisez le lieu.',
@@ -41,9 +41,9 @@ type Lesson = typeof lessons[3]
 const days = ['lundi','mardi','mercredi','jeudi','vendredi']
 const names = ['Nora','Lucas','Amir','Inès','Maya']
 
-function question(template: string, day: string) {
+function question(template: string) {
   const match = template.match(/\[(.+?)\]/)!
-  return [day + ' · ' + template.replace(match[0], '…'), ...match[1]!.split('/')]
+  return [template.replace(match[0], '…'), ...match[1]!.split('/')]
 }
 
 function scenario(n: number, l: Lesson, i: number, sheet: number) {
@@ -58,7 +58,7 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
   const hour = (n === 8 ? 6 : n === 3 || n === 20 ? 16 : 9) + (k+j)%5
   const when = day + ' à ' + hour + ' h'
   const title = subject + ' · ' + (i + 1)
-  const ask = l.question + ' ' + subject + ' ?'
+  const ask = (l.question + ' ' + subject + ' ?').replace(/ de ([aeioué])/g, ' d’$1')
   const note = l.extra + ' ' + detail + '.'
   const reply = l.response.replace('#',detail).replace('@',when)
   const slot = `${when} ${place}`
@@ -89,18 +89,20 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
     ['Où est le rendez-vous ?', place + '.', 'Demain matin.', 'À pied.'],
     ['Qui laisse le message ?', name + '.', 'Au centre.', 'À midi.'],
   ][k]!
-  const oralModel = `${plan} — ${l.ask} — ${reply} — Merci !`
+  const oralModel = n === 5
+    ? `Il faut réparer ${subject}. — ${l.ask} — ${reply} — Je peux venir ${when}.`
+    : `${plan} — ${l.ask} — ${reply} — Merci !`
   const writtenModel = `Bonjour ! ${plan} ${note} ${name}`
   const common = {id, title}
   const listening = [
     `Bonjour, c’est ${name}. ${ask} Je propose ${slot}. ${note} Merci de rappeler.`,
-    `Allô, c’est ${name}. ${note} ${ask} On peut se voir ${slot} ?`,
+    `Allô, c’est ${name}. ${ask} ${note} On peut se voir ${slot} ?`,
     `Bonjour, ici ${name}. Changement d’heure ! On se voit ${slot}. ${ask} ${note}`,
-    `Salut ! C’est ${name}. Pour ${day}, le lieu change. On se retrouve ${place} à ${hour} heures. ${note} ${ask}`,
-    `C’est ${name}. Je confirme pour ${slot}. ${note} Encore une question. ${ask}`,
+    `Salut ! C’est ${name}. Pour ${day}, le lieu change. On se retrouve ${place} à ${hour} heures. ${ask} ${note}`,
+    `C’est ${name}. Je confirme pour ${slot}. Encore une question. ${ask} ${note}`,
   ][k]!
   const documents = [
-    ['Message', `Bonjour ! ${note} ${plan} Merci et à bientôt ! ${name}`],
+    ['Message', `Bonjour ! ${plan} ${note} Merci et à bientôt ! ${name}`],
     ['Agenda', `${name} · ${day}\n${plan}\nÀ retenir : ${note}`],
     ['Courriel', `Bonjour,\n${plan} ${note} Merci de confirmer.\nBonne journée ! ${name}`],
     ['Rappel', `Attention au changement de lieu ! ${plan} ${note} À bientôt, ${name}`],
@@ -112,23 +114,27 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
   const date = ['Quel jour ?',day]
   const who = [k === 1 ? 'À qui appartient cet agenda ?' : 'Qui écrit ?',name]
   return {
-    grammar: question(l.grammar[sheet]![j]!, day),
+    grammar: question(l.grammar[sheet]![i]!),
     dialogue: [`${subject} — ${request[0]}`,...request.slice(1)],
     message:{...common,text:listening,
-      questions:[['Qui parle ?',name],date,where,[l.ask,reply]]},
+      questions:[['Qui parle ?',name],date,where,[l.listeningQuestion,detail]]},
     reading:{...common,genre:documents[0]!,text:documents[1]!,
       questions:[who,date,time,where,what]},
-    situation:{id,intro:`Vous recevez un message. Le sujet est « ${subject} ».`,roleA:l.roleA,roleB:l.roleB,oralModel,writing:l.writing,writtenModel},
+    situation:{id,intro:`Vous recevez un message. Écoutez pour préparer votre réponse.`,roleA:l.roleA,roleB:l.roleB,oralModel,writing:l.writing,writtenModel},
   }
 }
 
 const familyPictures = [0,4,0,1,2,5,6,7,8,9,26,11,12,13,14,23,37,21,35,34]
 function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType<typeof family>, alt: string) {
   const course = cours[n - 1]!
+  const lesson = lessons[String(n) as keyof typeof lessons]
   const images = rows.map(([label,image,audio],i) => {
     const article = articles[i]!
     const word = n === 2 ? article + (article.endsWith('’') ? '' : ' ') + label : label!
-    const sentence = n === 2 ? `Sur la photo, je vois ${word}.` : [
+    const context = lesson?.subjects[i]
+    const sentence = context && i !== 0 && !(n === 11 && [13,14,15,16,17,18].includes(i))
+      ? (lesson.question + ' ' + context + ' ?').replace(/ de ([aeioué])/g, ' d’$1')
+      : n === 2 ? `Sur la photo, je vois ${word}.` : [
       `Je reconnais ${word}.`, `Tu vois ${word} ?`, `Voici ${word}.`, `Je montre ${word}.`, `Où est ${word} ?`,
     ][word.startsWith('les ') ? i%4 : i%5]!
     return {word, image:image!, audio:audio!, group:course.id, sentence}

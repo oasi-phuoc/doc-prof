@@ -414,3 +414,53 @@ test('Achats · les productions isolées ont 50 sujets et gardent le contexte du
   assert.equal(bank.message(next.id).id, next.id)
   assert.equal(bank.reading(next.id).id, next.id)
 })
+
+test('A1 · chaque notion a ses propres phrases, sans doublons de calendrier', () => {
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const lessons = courses.filter(course => course.level === 'A1')
+  assert.equal(lessons.length, 20)
+  for (const course of lessons) {
+    const topic = 'fle-' + course.id
+    const bank = lessonBank(topic)
+    assert.ok(bank, topic)
+    const illustrated = bank.supports('task')
+    assert.equal(illustrated.length, 20)
+    for (const { id } of illustrated) {
+      const scene = bank.situation(id)
+      assert.ok(scene.alt.trim())
+      assert.ok(fs.statSync(root + '/public' + scene.image).size > 500, scene.image)
+    }
+    if ([1, 10].includes(course.n)) continue
+    const prompts = new Set()
+    for (const { id } of course.sheets) {
+      const source = lessonBank(topic, undefined, id)
+      for (let i = 0; i < 50; i++) {
+        const draw = { topic, sheetId: id, exercise: 'text', seed: i }
+        const [prompt, answer, ...others] = source.questionRow(draw, i)
+        const key = prompt.replace(/^\w+ · /, '')
+        assert.ok(!prompts.has(key), id + ' · ' + key)
+        prompts.add(key)
+        assert.equal(new Set([answer,...others]).size, 3)
+        assert.equal(prompt.split('…').length, 2)
+        assert.deepEqual(source.questionRow({ ...draw, exercise: 'write' }, i), [prompt, answer, ...others])
+      }
+    }
+    assert.equal(prompts.size, 50 * course.sheets.length)
+    for (const { id } of bank.supports('PE')) {
+      if (course.n !== 2) {
+        const message = bank.message(id)
+        for (const [,answer] of message.questions) {
+          assert.ok(message.text.includes(answer), id + ' · ' + answer)
+        }
+        const reading = bank.reading(id)
+        for (const [,answer] of reading.questions) {
+          assert.ok(reading.text.includes(answer.replace(/^(le |la |l’)/, '')), id + ' · ' + answer)
+        }
+      }
+      const { writtenModel, oralModel, writing, roleA, roleB } = bank.situation(id)
+      for (const text of [writtenModel, oralModel, writing, roleA, roleB, bank.message(id).text, bank.reading(id).text]) {
+        assert.ok(text.trim() && !/undefined|[#@\[\]]/.test(text), topic + ' · ' + text)
+      }
+    }
+  }
+})

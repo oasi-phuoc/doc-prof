@@ -1,5 +1,25 @@
 # FLE A1 · État des banques de questions
 
+## Bilan des leçons 2 à 9 et 11 à 20
+
+Les 18 leçons suivent le même ordre que les deux leçons de référence. Chaque élève découvre les mots, travaille une notion à la fois, puis utilise la langue dans une situation de communication.
+
+| Étape | Banque par leçon | Contrôle |
+| --- | --- | --- |
+| Vocabulaire | 50 mots avec image et audio | Présence des deux fichiers et renouvellement des mots |
+| Grammaire | 50 phrases **par notion**, en QCM et à écrire | Aucune phrase à trous identique entre deux notions de la même leçon |
+| Dialogue | 50 échanges courts | Trois choix par question |
+| Écouter | 50 messages avec 4 questions chacun | Le message se lit deux fois. Le texte figure dans le corrigé. |
+| Lire | 50 documents avec 5 questions chacun | Le titre de la situation reste dans le sélecteur pour éviter de donner la réponse. |
+| Parler et écrire | 50 situations par compétence | Rôles, consigne et exemples de réponses possibles |
+| Parcours | 20 situations illustrées sur 4 pages | Même situation pour écouter, lire, parler et écrire |
+
+Les 23 notions des 18 leçons totalisent 1 150 phrases à compléter. Les activités à choix et les activités écrites utilisent les mêmes phrases. La sélection de la notion détermine la banque. Par exemple, dans la leçon 5, les verbes venir, pouvoir et prendre ont chacun 50 phrases.
+
+Les fichiers de travail se trouvent dans `src/fle/parcours`. Les 18 nouvelles illustrations d’ouverture sont dans `public/lib/images/fle/parcours`. Les autres parcours reprennent des images de la médiathèque, dont des images de vocabulaire. Les situations combinent des modèles de messages, des sujets et des détails variables. Le nombre de variantes ne correspond donc pas à un nombre de scénarios entièrement indépendants.
+
+Le contrôle automatisé vérifie les ressources, les tirages, la distinction des questions, les quatre pages et la séparation des corrigés. La validation du sens de chaque image et un essai de compréhension avec les élèves restent à faire.
+
 ## Leçon 10 · Ça me plaît !
 
 Le thème est celui des achats. La notion de grammaire est la demande polie avec « Je voudrais » et « Pourriez-vous ». Les documents sont des créations pédagogiques de niveau A1. Les prix, adresses et commerces servent à jouer la situation.

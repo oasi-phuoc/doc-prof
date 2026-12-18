@@ -80,7 +80,7 @@ try {
   await assertTwoPages()
   await choose('Fiche', 'scenes')
   await click('Voir le corrigé')
-  await click('Mélanger les choix')
+  await click('Renouveler la fiche')
   assert.equal(await dialog.locator('figcaption').filter({ hasText: '✓' }).count(), 3)
   await page.evaluate(() => {
     window.print = () => {
@@ -90,7 +90,7 @@ try {
     }
   })
   await click('Imprimer le dossier élève')
-  await dialog.locator('[data-pages="19"][data-clean="true"]').waitFor()
+  await dialog.locator('[data-pages="22"][data-clean="true"]').waitFor()
   // Vérifier les deux faces de chaque notion avec les images réellement chargées.
   for (const level of [a1, a2]) {
     if (level === a2) await click('FLE A2')
