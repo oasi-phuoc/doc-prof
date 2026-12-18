@@ -1,3 +1,4 @@
+import { fleTypeDefaults } from '@/fle/curriculum'
 import { isFleDomain } from '@/fle/domains'
 import { PRIORITY_PLACE_GROUPS } from '@/math/priority-calculation'
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
@@ -148,7 +149,7 @@ export function buildTopicWorksheetPages(
   }
   const expandVariants = domain === 'algèbre' || domain === 'géométrie'
   return [...ordered.values()].flatMap(type => {
-    const config = { ...defaults, ...applyType(type, block), ...spacingForType(type.id, domain), difficulty: block.difficulty }
+    const config = { ...defaults, ...applyType(type, block), ...fleTypeDefaults(domain, type.id), ...spacingForType(type.id, domain), difficulty: block.difficulty }
     if (!expandVariants) return [config]
     return mathTopicVariants(type.id).map(variant => {
       const page = { ...config, ...variant }
@@ -270,6 +271,7 @@ export function usePageNavigation({
   /** Prochain type du même thème (même logique que « + Exercice »). */
   const createNextExerciseBlock = (): ExerciseBlock | null => {
     const currentTypes =
+      isFleDomain(activePage.domain) ||
       activePage.domain === 'grammaire' ||
       activePage.domain === 'algèbre' ||
       activePage.domain === 'géométrie' ||
@@ -296,7 +298,7 @@ export function usePageNavigation({
       : nextChoice
     const fields = applyType(nextType, activeBlock)
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = nextType.id === PRIORITY_PLACE_GROUPS || nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
+    const count = isFleDomain(activePage.domain) || nextType.id === PRIORITY_PLACE_GROUPS || nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
       isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id) || isProblemStudyType(nextType.id)
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
@@ -319,6 +321,7 @@ export function usePageNavigation({
       difficulty: activeBlock.difficulty,
       count,
       ...spacingForType(nextType.id),
+      ...fleTypeDefaults(activePage.domain, nextType.id),
       columns: fields.columns ?? nextType.preferredColumns ?? 2,
       track: nextType.track,
       verbGroup: activeBlock.verbGroup,
@@ -538,7 +541,7 @@ export function usePageNavigation({
       next === 'calligraphie'
     ) {
       setInstitutional((current) =>
-        current.course === 'Mathématiques' || current.course === 'Logistique' ? { ...current, course: 'Français' } : current,
+        current.course === 'Mathématiques' || current.course === 'Logistique' || isFleDomain(next) && current.course === 'Sciences et santé' ? { ...current, course: 'Français' } : current,
       )
     }
     if (next === 'santé') {
@@ -660,6 +663,11 @@ export function usePageNavigation({
         (firstPractice ? exerciseTypeById[firstPractice] : undefined) ??
         firstTypeFor('grammaire', topic)
       updatePage({ topic, ...applyType(type) })
+      return
+    }
+    if (isFleDomain(activePage.domain)) {
+      const type = firstTypeFor(activePage.domain, topic)
+      updatePage({ ...applyType(type), ...fleTypeDefaults(activePage.domain, type.id) })
       return
     }
     const type =

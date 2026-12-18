@@ -1,3 +1,5 @@
+import type { Domain } from '@/math/types'
+
 /** Même catalogue de niveaux pour le générateur et les droits des fiches. */
 export const FLE_DOMAIN_OPTIONS = [
   { id: 'fle-a1', label: 'FLE A1', level: 'A1' },
@@ -13,4 +15,14 @@ export function isFleDomain(value: unknown): value is FleDomain {
 
 export function fleLevelForDomain(domain: FleDomain) {
   return FLE_DOMAIN_OPTIONS.find(({ id }) => id === domain)!.level
+}
+
+/** Une fiche garde son niveau FLE, chaque bloc reprend les outils de sa banque. */
+export function fleSourceDomain(domain: Domain, id: string): Domain {
+  if (isFleDomain(domain)) {
+    if (id.startsWith('sante-')) return 'santé'
+    if (id.startsWith('vie-scolaire-')) return 'vie-scolaire'
+    if (id.startsWith('societe-')) return 'société'
+  }
+  return domain
 }

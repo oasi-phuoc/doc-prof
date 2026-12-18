@@ -1,3 +1,5 @@
+import { fleTypeAtLevel } from '@/fle/curriculum'
+import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
@@ -123,6 +125,7 @@ export function typeChoicesForBlock(
     block.topic,
     domain === 'français' ? (block.track ?? 'voc') : undefined,
   )
+  if (isFleDomain(domain)) return choices.filter(type => fleTypeAtLevel(domain, type.id))
   if (domain !== 'algèbre' && domain !== 'géométrie') return choices
 
   const theoryId = `${MATH_THEORY_PREFIX}${block.topic}`
@@ -141,6 +144,9 @@ export function typeChoicesForBlock(
 
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
+  if (isFleDomain(domain) && fleSourceDomain(domain, block.topic) === 'santé') {
+    return santeTypeMenuChoices(types, block.exerciseType, fleLevelForDomain(domain))
+  }
   const menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
   let theoryIndex = 0
   return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}${type.id === ALL_PROPERTIES_THEORY ? ' · Toutes les formes' : ''}` } : type)

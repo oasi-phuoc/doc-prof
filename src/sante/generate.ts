@@ -8,12 +8,14 @@ import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
-import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType, santeAnatomyListeningTopic } from './catalog'
+import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, SANTE_BODY_STAND_TYPE, santeActivityByType, santeAnatomyListeningTopic } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
 import { santeIllustratedTheory } from './illustrated-theory'
 import { studyLessonItems, studyParagraph, studyWords } from '@/francais/study-lesson'
 import { santeListeningExercise, generateSantePractice } from './pratique'
 import { santeDefinitionFormatFor, santeDefinitionInstructions } from './pratique-catalogue'
+import { santeBankAtLevel } from './levels'
+import type { SanteLevel } from './types'
 import { BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
 import { BODY_WRITING_TYPE, drawBodyWriting } from './production-corps'
 import { drawSanteOral, santeOralBank } from './oral'
@@ -73,9 +75,11 @@ export function santeExerciseForType(typeId: string): TcfExercise | undefined {
 export function tryGenerateSanteBlock(
   config: PageConfig,
   rng: Rng,
+  level?: SanteLevel,
 ): { instruction: string; items: MathItem[]; bankQuestionCap?: number } | null {
   if (config.domain !== 'santé') return null
   const selected = normalizeLegacySanteBlock(config)
+  const bodyLevel = level === 'A2' || level === 'A1' ? level : selected.santeBodyGameLevel ?? 'A1'
   if (isSanteOrderType(selected.exerciseType)) return generateSanteOrder(selected, rng)
   const activity = santeActivityByType.get(selected.exerciseType)
   if (!activity) return null
@@ -91,7 +95,7 @@ export function tryGenerateSanteBlock(
   }
   if (selected.exerciseType === BODY_GAME_TYPE) {
     const configured = selected.tcfExercise
-    const source = drawBodyGame(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId)
+    const source = drawBodyGame(bodyLevel, rng, selected.santeBodyTextId)
     const exercise = configured?.competence === 'CE' && configured.type_exercice === 'annonce' &&
       (!selected.santeBodyTextId || configured.id === source.id) ? configured : source
     const bank = exercise.id === source.id ? source : santeReadingBank(selected.exerciseType)?.find(({ id }) => id === exercise.id)
@@ -105,7 +109,7 @@ export function tryGenerateSanteBlock(
       bankQuestionCap: exercise.questions.length + unusedTcfBankQuestions(exercise, bank).length,
     }
   }
-  const readingBank = santeReadingBank(selected.exerciseType)
+  const readingBank = santeBankAtLevel(santeReadingBank(selected.exerciseType), level)
   if (readingBank?.length) {
     const source = drawSanteReading(readingBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     const edited = selected.tcfExercise
@@ -181,13 +185,13 @@ export function tryGenerateSanteBlock(
     }
   }
 
-  const oralBank = santeOralBank(selected.exerciseType)
-  const writingBank = santeWritingBank(selected.exerciseType)
+  const oralBank = santeBankAtLevel(santeOralBank(selected.exerciseType), level)
+  const writingBank = santeBankAtLevel(santeWritingBank(selected.exerciseType), level)
   const source = selected.exerciseType === BODY_WRITING_TYPE
-    ? drawBodyWriting(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
+    ? drawBodyWriting(bodyLevel, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : oralBank ? drawSanteOral(oralBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : writingBank ? drawSanteWriting(writingBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
-    : santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand' ? 'sante-corps-co-a2' : selected.exerciseType)
+    : santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand' ? SANTE_BODY_STAND_TYPE : selected.exerciseType)
   if (!source) {
     return {
       instruction: '',

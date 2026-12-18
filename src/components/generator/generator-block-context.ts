@@ -1,3 +1,4 @@
+import { fleSourceDomain } from '@/fle/domains'
 import { FRACTION_STRIPS } from '@/math/fraction-exercises'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { geometryStoryQuestionLimit, isGeometryStoryProblem } from '@/math/geometry-story-problems'
@@ -67,7 +68,7 @@ import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { exerciseTypeById, isQuadExercise } from '@/math/catalog'
 import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
-import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
+import { isBodyListening, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
 import { isSanteOrderType } from '@/sante/phrases'
 import { anatomyVocabulary } from '@/sante/anatomie'
 import { santePracticeMaxCount } from '@/sante/pratique'
@@ -196,7 +197,7 @@ const hideColumnsOption =
   isSingleMeasurementScene(activeBlock.exerciseType) ||
   [FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS].includes(activeBlock.exerciseType) ||
   activeBlock.exerciseType === BASE_TEN_EXCHANGES || activeBlock.exerciseType === 'nombres-groupements' ||
-  (activePage.domain === 'santé' && activeBlock.exerciseType !== SANTE_PAIN_FORM_TYPE) ||
+  (fleSourceDomain(activePage.domain, activeBlock.exerciseType) === 'santé' && activeBlock.exerciseType !== SANTE_PAIN_FORM_TYPE) ||
   isPhraseDomain ||
   isTransformationExercise(activeBlock.exerciseType) ||
   Boolean(isGrammaireDomain && activeBlock.grammarLevel) ||
@@ -287,7 +288,7 @@ const baseMaxQuestions = composerCapacity === undefined ? maxQuestionsFor({
   isReperage,
   soutienKind,
 }) : composerCapacity - composerGivenCount(activeBlock, composerCapacity)
-const activeSheetBlock = activeSheet?.blocks[safeBlockIndex]
+const activeSheetBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
 const logistics = logistiqueType(activeBlock.exerciseType)
 const logisticsCap = logistics && !isLogistiqueReferenceType(logistics.id) ?
   activeBlock.logistiqueEvaluation?.mode === 'histoire' && activeSheetBlock?.bankQuestionCap !== undefined
@@ -313,7 +314,7 @@ const maxQuestions = pqMaxQuestions ?? (logisticsCap === undefined ? undefined :
   ?? (santeReadingBank(activeBlock.exerciseType) ? bankQuestionCap : undefined)
   ?? (isSanteOrderType(activeBlock.exerciseType) ? Math.max(1, bankQuestionCap ?? 20) : undefined)
   ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
-  ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
+  ?? (isBodyListening(activeBlock.exerciseType) ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
     ? santeDefinitionFormatFor(activeBlock.santeDefinitionFormat) : santePractice.kind }) : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate) ? COUNT_COLLECTION_SUPPORT_MAX : undefined)

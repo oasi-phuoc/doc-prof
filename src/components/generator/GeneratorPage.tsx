@@ -1,4 +1,4 @@
-import { isFleDomain } from '@/fle/domains'
+import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { mergeActivityLayout } from '@/math/activity-spacing'
 import { WorksheetMarginsFields } from './WorksheetMarginsFields'
 import type { WorksheetSettingsScope } from './FreeNumberControls'
@@ -724,7 +724,8 @@ export function GeneratorPage({
     buildValidationActivity: (recipes, index, position) => {
       const cache = { ...buildCaches.main }
       const sheets = buildWorksheets(recipes, seed, pointsPerQuestion, logisticsLayout, cache)
-      return recipes[index]?.domain === 'santé'
+      const recipe = recipes[index]
+      return recipe && fleSourceDomain(recipe.domain, pageBlocks(recipe)[position]?.exerciseType ?? '') === 'santé'
         ? cache.pages[index]?.activities[position]?.result ?? null
         : blockItemsForConfig(sheets, index, position)
     },

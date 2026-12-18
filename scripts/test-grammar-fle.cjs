@@ -206,7 +206,7 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
   assert.equal(fleTypes.length, new Set(fleTypes.map(t => t.id)).size)
   for (const domain of ['grammaire', 'santé', 'vie-scolaire', 'société']) assert.ok(topicsForDomain(domain).length)
   for (const [domain, count] of [['fle-a1',20], ['fle-a2',24], ['fle-b1',1]]) {
-    const topics = topicsForDomain(domain)
+    const topics = topicsForDomain(domain).filter(topic => topic.id.startsWith('fle-'))
     assert.equal(topics.length, count)
     const first = defaultPage(domain)
     assert.equal(first.topic, topics[0].id)
@@ -247,6 +247,49 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
       }
     }
   }
+})
+
+test('FLE · toutes les banques thématiques sont reprises et la société suisse termine le niveau A2', () => {
+  const { topicsForDomain, typesForTopic, firstTypeFor } = load(root + '/src/math/catalog')
+  const { fleSourceDomain } = load(root + '/src/fle/domains')
+  const { fleTypeAtLevel } = load(root + '/src/fle/curriculum')
+  const ids = new Set()
+  for (const domain of ['fle-a1', 'fle-a2', 'fle-b1']) {
+    const topics = topicsForDomain(domain)
+    const groups = new Set(topics.map(topic => fleSourceDomain(domain, topic.id)))
+    assert.ok(groups.has('santé') && groups.has('vie-scolaire'))
+    assert.equal(groups.has('société'), domain === 'fle-a2')
+    assert.equal(new Set(topics.map(t => t.id)).size, topics.length)
+    for (const topic of topics) {
+      assert.equal(topic.domain, domain)
+      if (topic.id.startsWith('fle-')) continue
+      const types = typesForTopic(topic.id).filter(type => fleTypeAtLevel(domain, type.id))
+      assert.ok(types.length, domain + ' / ' + topic.id)
+      assert.equal(firstTypeFor(domain, topic.id).id, types[0].id)
+      for (const type of types) ids.add(type.id)
+    }
+  }
+  const fromSubjects = ['santé', 'vie-scolaire', 'société'].flatMap(domain => topicsForDomain(domain))
+  assert.deepEqual(ids, new Set(fromSubjects.flatMap(topic => typesForTopic(topic.id).map(type => type.id))))
+  const society = topicsForDomain('société').map(topic => topic.id)
+  assert.deepEqual(topicsForDomain('fle-a2').slice(-society.length).map(topic => topic.id), society)
+})
+
+test('FLE · la pagination de chaque banque conserve la position du bloc et le niveau du support', () => {
+  const { defaultPage, exerciseTypeById } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { BODY_GAME_TYPE } = load(root + '/src/sante/jeu-corps')
+  const domain = 'fle-a2'
+  const blocks = ['vie-scolaire-devoirs-lexique', BODY_GAME_TYPE, 'societe-cantons-ce'].map(exerciseType => {
+    const type = exerciseTypeById[exerciseType]
+    return { exerciseType, topic: type.topic, difficulty: 'facile', count: type.preferredCount ?? 1, columns: type.preferredColumns ?? 1 }
+  })
+  const pages = buildWorksheets([{ ...defaultPage(domain), ...blocks[0], extraBlocks: blocks.slice(1) }], 16)
+  assert.ok(pages.every(page => page.domain === domain && page.configIndex === 0 && page.items.length))
+  assert.deepEqual([...new Set(pages.flatMap(page => page.blocks.map(block => block.sourceBlockIndex)))], [0, 1, 2])
+  const health = pages.flatMap(page => page.blocks).filter(block => block.exerciseType === BODY_GAME_TYPE)
+  const support = health.flatMap(block => block.items).find(item => item.tcf?.kind === 'support')
+  assert.equal(support.tcf.exercise.niveau, 'A1-A2')
 })
 
 for (const topic of ['fle-a1-l01', 'fle-a1-l10']) {

@@ -48,7 +48,7 @@ import { FieldHelp } from './FieldHelp'
 import { supportsActivityQuestionCount } from './activity-settings'
 import { isSocieteType } from '@/societe/types'
 import { isSanteType } from '@/sante/types'
-import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
+import { isBodyListening, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
 import { isSanteOrderType } from '@/sante/phrases'
 import { santeReadingBank } from '@/sante/reading'
 import { fleActivity } from '@/fle/catalog'
@@ -277,7 +277,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const santeReading = Boolean(santeReadingBank(activeBlock.exerciseType))
   const fle = fleActivity(activeBlock.exerciseType)
   if (fle && fle.kind !== 'drill' || soutienKind === 'memo-son' || isAcmType(activeBlock.exerciseType) ||
-    isSanteType(activeBlock.exerciseType) && !santeReading && !isSanteOrderType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
+    isSanteType(activeBlock.exerciseType) && !santeReading && !isSanteOrderType(activeBlock.exerciseType) && !isBodyListening(activeBlock.exerciseType) &&
       !santePracticeForType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)
   const countsGroups = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'groupes-de-dix'
@@ -485,7 +485,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   onChange={event => updatePage({ ...clearLibreContentFreeze(), solidPlanPiles: solidPlanPileCount(event.currentTarget.valueAsNumber) })} />
               </label>}
               {gridTasks || countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
-              (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
+              (isBodyListening(activeBlock.exerciseType) ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
               (canChooseGrammarStatements && (libreMode || activeBlock.grammarCoStatementSelection)) ||

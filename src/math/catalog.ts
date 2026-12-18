@@ -85,6 +85,7 @@ import { defaultCalliText } from '@/calligraphie/defaults'
 import { DEFAULT_CALLI_FONT, DEFAULT_CALLI_SIZE } from '@/calligraphie/fonts'
 import { CALLI_LIBRE_TOPIC, calligraphieTopics as calliTopicList } from '@/calligraphie/topics'
 import { fleTopics, fleTypes } from '@/fle/catalog'
+import { fleCurriculumTopics, fleTypeAtLevel } from '@/fle/curriculum'
 import { isFleDomain } from '@/fle/domains'
 import { GRAMMAIRE_EXERCISE_TYPES, GRAMMAIRE_TOPICS } from '@/grammaire/catalog'
 import { defaultEntriesFor } from '@/jeux/defaults'
@@ -216,6 +217,7 @@ export const tpmTopics = [
 
 /** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
 export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
+  if (isFleDomain(domain)) return [...fleTopics.filter(topic => topic.domain === domain), ...fleCurriculumTopics(domain)]
   if (isTpfFamilyDomain(domain)) return tcfTopics
   const currentTopic = currentType ? exerciseTypeById[currentType]?.topic : undefined
   if ((domain === 'algèbre' || domain === 'tpm') && currentTopic === OPERATION_PROPERTIES_TOPIC) {
@@ -1540,6 +1542,9 @@ export function isDraftPadExercise(typeId: string): boolean {
 export function firstTypeFor(domain: Domain, topic?: string, track?: FrenchTrack): ExerciseType {
   const firstTopic = topicsForDomain(domain)[0]!.id
   const selectedTopic = topic ?? firstTopic
+  if (isFleDomain(domain)) {
+    return typesForTopic(selectedTopic).find(type => fleTypeAtLevel(domain, type.id)) ?? typesForTopic(firstTopic)[0]!
+  }
   if (domain === LOGISTIQUE_EVALUATION_DOMAIN) {
     return logistiqueTypes.find((type) => type.topic === selectedTopic && !isLogistiqueReferenceType(type.id) && logistiqueEligibleCount(type.id) > 0)
       ?? logistiqueTypes.find((type) => type.diploma === 'AFP' && type.kind === 'maths')!

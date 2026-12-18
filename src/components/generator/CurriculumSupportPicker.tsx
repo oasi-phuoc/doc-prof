@@ -2,7 +2,9 @@ import { useMemo } from 'react'
 import { exerciseTypeById } from '@/math/catalog'
 import { randomSeed } from '@/math/rng'
 import type { Domain, ExerciseBlock } from '@/math/types'
-import { SANTE_BODY_LISTEN_TYPE, santeActivityByType } from '@/sante/catalog'
+import { SANTE_BODY_LISTEN_TYPE, SANTE_BODY_STAND_TYPE, santeActivityByType } from '@/sante/catalog'
+import { santeSupportLevel } from '@/sante/levels'
+import type { SanteLevel } from '@/sante/types'
 import { santeExerciseForType } from '@/sante/generate'
 import { BODY_GAME_TYPE, bodyGameBank } from '@/sante/jeu-corps'
 import { BODY_WRITING_TYPE, bodyWritingBank } from '@/sante/production-corps'
@@ -45,12 +47,11 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       (currentType !== BODY_GAME_TYPE ? santeReadingBank(currentType) : undefined) ??
       (currentType !== BODY_WRITING_TYPE ? santeWritingBank(currentType) : undefined)
     if (bank?.length) {
-      const level = (niveau: string) => niveau === 'A0-A1' ? 'A1' : niveau === 'A2-B1' ? 'B1' : 'A2'
       return [
-        { typeId: currentType, value: currentType, label: 'Tirage au sort', level: level(bank[0]!.niveau) },
+        { typeId: currentType, value: currentType, label: 'Tirage au sort', level: santeSupportLevel(bank[0]!.niveau) },
         ...bank.map((exercise) => ({
           typeId: currentType, value: `${currentType}:${exercise.id}`, label: exercise.scene ?? exercise.id,
-          level: level(exercise.niveau), bodyTextId: exercise.id,
+          level: santeSupportLevel(exercise.niveau), bodyTextId: exercise.id,
           exerciseFormat: exercise.type_exercice === 'question_texte' && exercise.support.email
             ? 'email_reponse' : exercise.type_exercice,
           questionCount: competence === 'CE' ? exercise.questions.length : undefined,
@@ -62,7 +63,7 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       if (`sante-${activity.topic}` !== topic) return []
       if (isBodyBank && typeId !== currentType) return []
       const exercise = santeExerciseForType(typeId)
-      if (typeId === 'sante-corps-co-a2' || exercise?.competence !== competence) return []
+      if (typeId === SANTE_BODY_STAND_TYPE || exercise?.competence !== competence) return []
       if (typeId === SANTE_BODY_LISTEN_TYPE) return bodyTracks.map((track) => ({
         typeId, value: `${typeId}:${track.id}`, label: track.label, level: track.id === 'stand' ? 'A2' : activity.level, bodyTrack: track,
       }))
@@ -106,8 +107,9 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
   return []
 }
 
-export function CurriculumSupportPicker({ domain, block, onChange }: {
+export function CurriculumSupportPicker({ domain, block, onChange, fleLevel }: {
   domain: Domain
+  fleLevel?: SanteLevel
   block: ExerciseBlock
   onChange: (patch: Partial<ExerciseBlock>) => void
 }) {
@@ -115,8 +117,14 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
   const competence = domain === 'santé' ? santeExerciseForType(exerciseType)?.competence
     : domain === 'société' || domain === 'vie-scolaire'
       ? /-(ce|co|pe|po)$/.exec(exerciseType)?.[1]?.toUpperCase() as TcfCompetence | undefined : undefined
-  const options = useMemo(() => competence ? supportsFor(domain, competence, exerciseType, block.topic) : [],
-    [domain, competence, exerciseType, block.topic])
+  const options = useMemo(() => {
+    if (!competence) return []
+    const supports = supportsFor(domain, competence, exerciseType, block.topic)
+    if (!fleLevel || domain !== 'santé') return supports
+    // Le tirage suit le niveau FLE, même si le premier document est d'un autre niveau.
+    return supports.map(option => option.value === exerciseType && supports.some(other => other.bodyTextId)
+      ? { ...option, level: fleLevel } : option).filter(option => option.level === fleLevel)
+  }, [domain, competence, exerciseType, block.topic, fleLevel])
   if (!competence || options.length < 2) return null
   const current = options.filter(({ typeId }) => typeId === exerciseType)
   const selected = current.find(({ audioId, bodyTrack, bodyTextId, societeSupportId, schoolSupportId }) => bodyTrack

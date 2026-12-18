@@ -2,7 +2,7 @@ import { realMapPlan } from '@/math/real-map-catalog'
 import { fleActivity } from '@/fle/catalog'
 import { EncounterPage } from '@/fle/enchante/EncounterPage'
 import { FlePage } from '@/grammaire/theory/fle/FlePage'
-import { isFleDomain } from '@/fle/domains'
+import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { isReadingChartExercise } from '@/math/reading-charts'
 import { isGroupedPerimeterExercise, perimeterWorksheetItem } from '@/math/mesures'
 import { isExpressionEvaluation } from '@/math/evaluate-expressions'
@@ -355,8 +355,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const actions = useWorksheetExerciseActions(props)
   const isJeuxSheet = page.domain === 'jeux'
   const hasMathTheory = page.items.some((item) => item.mathTheory)
-  const healthLesson = page.domain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
-  const mathStudyLayout = page.domain === 'algèbre' || page.domain === 'géométrie' || page.domain === 'santé'
+  const sourceDomain = fleSourceDomain(page.domain, page.blocks[0]?.exerciseType ?? page.exerciseType)
+  const healthLesson = sourceDomain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
+  const mathStudyLayout = page.domain === 'algèbre' || page.domain === 'géométrie' || sourceDomain === 'santé'
   const blocks = page.blocks.length > 0 ? page.blocks : fallbackBlocks(page)
   const collectionPage = blocks[0]?.exerciseType === COUNT_COLLECTIONS
   const hasStudyTheory = blocks.some(isStudyTheoryBlock)
@@ -380,7 +381,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const largePlan = page.domain === 'géométrie' && (realMapPart === 'combined' || page.items.some(item => item.isometry) || page.blocks.some(({ exerciseType }) =>
     isTransformationExercise(exerciseType) ||
     [geometryPractice.coordinates, 'reperage-identifier-cadran', 'reperage-cadrans-lire', 'reperage-plan-vallee'].includes(exerciseType)))
-  const compactMathHeader = largePlan || Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
+  const compactMathHeader = largePlan || Boolean(asHalf && modeledMath && sourceDomain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
         MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES,
@@ -421,8 +422,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const isSoutienFr = page.domain === 'soutien-fr'
   const isAlphabetisation = page.domain === 'alphabetisation'
   const interview = page.domain === LOGISTIQUE_PQ_DOMAIN
-  const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' ||
-    page.domain === 'vie-scolaire' || page.domain === 'santé' || isTpfFamilyDomain(page.domain) ||
+  const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || sourceDomain === 'société' ||
+    sourceDomain === 'vie-scolaire' || sourceDomain === 'santé' || isTpfFamilyDomain(page.domain) ||
     workshopFace || (isLogistiqueDomain(page.domain) && (logistiquePageHasFalc(page) ||
       page.blocks.some(block => block.logistiqueHistoryComparison))))
   const hasLogistiqueStory = isLogistiqueDomain(page.domain) && page.blocks.some((block) =>
@@ -504,7 +505,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           occurrences.set(identity, occurrence + 1)
           const [canMoveUp, canMoveDown] = props.exerciseMoveOptions?.(blockIndex, page) ?? []
           return <WorksheetExercise key={`${identity}:${occurrence}`}
-            block={block} blockIndex={blockIndex} domain={page.domain} pageTitle={page.title}
+            block={block} blockIndex={blockIndex} domain={fleSourceDomain(page.domain, block.exerciseType)} pageTitle={page.title}
             headerTitle={institutional.documentTitle.trim() || page.title} showHeader={showHeader}
             pageDraftGrids={blockIndex === 0 ? page.problemDraftGrids : undefined}
             pageOralModes={blockIndex === 0 ? page.oralAnswerModes : undefined}

@@ -1,3 +1,5 @@
+import { fleSections, fleTypeDefaults } from '@/fle/curriculum'
+import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { MapLocationSelect } from './MapLocationSelect'
 import { REAL_MAP_TYPE } from '@/math/guided-practice'
@@ -249,6 +251,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     quadPool,
   } = p
   const fle = fleActivity(activeBlock.exerciseType)
+  const sourceDomain = fleSourceDomain(activePage.domain, activeBlock.exerciseType)
+  const fleLevel = isFleDomain(activePage.domain) ? fleLevelForDomain(activePage.domain) : undefined
+  const section = fleLevel && fleSections.find(({ id }) => id === sourceDomain)
+  const subtopics = section ? available.filter(topic => fleSourceDomain(activePage.domain, topic.id) === sourceDomain) : []
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
   const storyVariants = geometryStoryVariants(activeBlock.exerciseType)
   const problemOperation = groupedProblemOperationFilter(activeBlock.exerciseType, activeBlock.problemSelection)
@@ -302,9 +308,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
   const painFormat = activeBlock.santePainFormat ?? 'texte'
   const painChoiceFormat = santePainChoiceFormat(activeBlock)
-  const writing = libreMode && (activePage.domain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE' ||
-    activePage.domain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe') ||
-    activePage.domain === 'société' && activeBlock.exerciseType.endsWith('-pe'))
+  const writing = libreMode && (sourceDomain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE' ||
+    sourceDomain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe') ||
+    sourceDomain === 'société' && activeBlock.exerciseType.endsWith('-pe'))
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find(item => item.tcf?.kind === 'ecriture')?.tcf : undefined
   const listeningTopic = santeAnatomyListeningTopic(activeBlock)
   const showTcfBank = isTcf && frenchAssessment !== 'standard'
@@ -380,7 +386,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
   const grammarCoAudios = grammarCoTheme ? grammarCoEntries(grammarCoTheme.id,grammarCoLevel) : []
-  const curriculumReading = activePage.domain === 'santé' || activePage.domain === 'société' || activePage.domain === 'vie-scolaire'
+  const curriculumReading = sourceDomain === 'santé' || sourceDomain === 'société' || sourceDomain === 'vie-scolaire'
   const ceSupport = curriculumReading || isTcf && activeBlock.exerciseType.startsWith('tcf-ce')
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find((item) => item.tcf?.kind === 'support')?.tcf
     : undefined
@@ -397,7 +403,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const falcLevel = ceExercise && !isPreparedTable && (isCscReading || isCfrReading || isB1Reading) && ceFalcTextFor(ceExercise)
     ? isB1Reading ? 'B1.1' : isCfrReading ? 'A2.1' : 'A1.1'
     : undefined
-  const preferredCeFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
+  const preferredCeFormat = activeBlock.tcfCeFormat ?? (sourceDomain === 'société' ? 'image' : 'texte')
   const ceShowsImage = preferredCeFormat === 'image' && ceCanUseImage
   const ceFormat = ceShowsImage ? 'image' : preferredCeFormat === 'falc' && falcLevel ? 'falc' : 'texte'
   const showDocumentPoints = (showModeSwitch || logisticsDomain) && evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
@@ -426,7 +432,17 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ),
                 )}
               </SelectBox>
-              {mixedActivity || isTpmLike || frenchAssessment || (available.length < 2 && activePage.domain !== ALICIA_DOMAIN) ? (
+              {fleLevel ? (
+                <SelectBox label="Thème" value={section?.id ?? activeBlock.topic} onChange={value => {
+                  const first = available.find(topic => fleSourceDomain(activePage.domain, topic.id) === value)
+                  changeTopic(first?.id ?? value)
+                }}>
+                  {available.filter(topic => fleSourceDomain(activePage.domain, topic.id) === activePage.domain)
+                    .map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
+                  {fleSections.filter(group => available.some(topic => fleSourceDomain(activePage.domain, topic.id) === group.id))
+                    .map(group => <option key={group.id} value={group.id}>{group.label}</option>)}
+                </SelectBox>
+              ) : mixedActivity || isTpmLike || frenchAssessment || (available.length < 2 && activePage.domain !== ALICIA_DOMAIN) ? (
                 <SelectBox label={isTcf ? 'Compétence' : 'Thème'} disabled value={activeBlock.topic} onChange={changeTopic}>
                   <option value={activeBlock.topic}>{available.find(({ id }) => id === activeBlock.topic)?.label ?? activeBlock.topic}</option>
                 </SelectBox>
@@ -445,6 +461,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               </div>
               <div className="activity-settings-pair">
+              {section && (
+                <SelectBox label="Sous-thème" value={activeBlock.topic} onChange={changeTopic}>
+                  {subtopics.map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
+                </SelectBox>
+              )}
               {logisticsDomain && subthemeField}
               {fle ? <FleActivityFields key={fle.id} activity={fle} block={activeBlock} update={updatePage}
                 items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items} />
@@ -526,7 +547,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   if (mixedActivity && !isLogistiqueReferenceType(value) && activeBlock.logistiqueSelection) {
                     patch.logistiqueSelection = { modules: activeBlock.logistiqueSelection.modules }
                   }
-                  updatePage(patch)
+                  updatePage({ ...patch, ...fleTypeDefaults(activePage.domain, type.id) })
                 }}
               >
                 {visibleTypeChoices
@@ -907,8 +928,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {NUMBER_CHOICE_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
-              {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire' || activePage.domain === 'société') && (
-                <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
+              {curriculumReading && (
+                <CurriculumSupportPicker domain={sourceDomain} fleLevel={fleLevel} block={activeBlock} onChange={updatePage} />
               )}
               <LayoutFields>{writing?.kind === 'ecriture' && (
                 <label className="libre-field is-line">
@@ -945,7 +966,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {santeDiseases.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
                 </SelectBox>
               })()}
-              {santeBodyGame && (
+              {santeBodyGame && !fleLevel && (
                 <>
                   <div className="mode-toggle-block">
                     <b>Niveau de lecture</b>
@@ -1104,7 +1125,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               ) : null}
               {activePage.domain === 'acm' ||
               activePage.domain === 'géométrie' ||
-              activePage.domain === 'santé' ||
+              sourceDomain === 'santé' ||
               isReperage ||
               isPhraseDomain ||
               isJeuxDomain ||

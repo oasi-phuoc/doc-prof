@@ -139,7 +139,7 @@ import { refreshCscCeSupport } from '@/tcf/ce-falc'
 import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { collectCorrigeAudioSrcs } from '@/tcf/download-audios'
 import { grammarScenarioFor, paginateGrammarScenario } from '@/grammaire/exercises/parcours'
-import { isFleDomain } from '@/fle/domains'
+import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { generateFle } from '@/fle/generate'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
 import { isGrammaireTheoryType } from '@/grammaire/types'
@@ -236,7 +236,10 @@ const algebraAnswerBelowTypes = new Set([
 ])
 
 function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed): ActivityDraw {
-  if (isFleDomain(config.domain)) return generateFle(config, seed)
+  const sourceDomain = fleSourceDomain(config.domain, config.exerciseType)
+  if (isFleDomain(sourceDomain)) return generateFle(config, seed)
+  const fleLevel = isFleDomain(config.domain) ? fleLevelForDomain(config.domain) : undefined
+  if (fleLevel) config = { ...config, domain: sourceDomain }
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
   if (config.domain === LOGISTIQUE_PQ_DOMAIN) return generateLogistiquePq(config, seed)
   const rng = createRng(seed)
@@ -386,7 +389,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   }
   const school = tryGenerateVieScolaireBlock(config, rng)
   if (school) return { title: fallbackTitle, ...school }
-  const sante = tryGenerateSanteBlock(config, rng)
+  const sante = tryGenerateSanteBlock(config, rng, fleLevel)
   if (sante) return { title: fallbackTitle, ...sante }
   const acm = tryGenerateAcmBlock(config)
   if (acm) {
@@ -808,6 +811,7 @@ export function buildPage(
   const activityParts = pageActivityParts(page, seed, activityCache)
   let exerciseCursor = startExercise
   const built: WorksheetBlock[] = activityParts.map(({ block, sourceIndex, documentIndex }, index) => {
+    const sourceDomain = fleSourceDomain(page.domain, block.exerciseType)
     const source = soutienSources.get(soutienSourceKey(page, block.exerciseType))
     const soutienSourceWords = source && {
       ...(source.type1 && { soutienType1Words: [...source.type1] }),
@@ -1396,8 +1400,8 @@ export function buildPage(
         }
       }
       if (sanitized.tcf?.kind === 'ecriture' &&
-        (page.domain === 'santé' ||
-          (page.domain === 'vie-scolaire' || page.domain === 'société') && block.santePeLines !== undefined)) {
+        (sourceDomain === 'santé' ||
+          (sourceDomain === 'vie-scolaire' || sourceDomain === 'société') && block.santePeLines !== undefined)) {
         const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines ?? 12)))
         return { ...sanitized, tcf: { ...sanitized.tcf, nbLignes } }
       }
@@ -1468,8 +1472,8 @@ export function buildPage(
         if (page.domain === 'tcf-cfr') return { ...clean, tcf: {
           ...clean.tcf, ceCfr: true, ceFormat: block.tcfCeFormat ?? 'texte', ceTextFont: block.tcfCeTextFont,
         } }
-        if (page.domain === 'tcf-csc' || page.domain === 'tcf-b1' || page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
-          ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : 'texte'), ceTextFont: block.tcfCeTextFont,
+        if (page.domain === 'tcf-csc' || page.domain === 'tcf-b1' || sourceDomain === 'santé' || sourceDomain === 'société' || sourceDomain === 'vie-scolaire') return { ...clean, tcf: {
+          ...clean.tcf, ceFormat: block.tcfCeFormat ?? (sourceDomain === 'société' ? 'image' : 'texte'), ceTextFont: block.tcfCeTextFont,
           exercise: page.domain === 'tcf-csc' ? refreshCscCeSupport(clean.tcf.exercise) : clean.tcf.exercise,
         } }
         if (block.tcfCeTextFont) return { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }
@@ -1482,7 +1486,7 @@ export function buildPage(
     const placementReadingBreaks = tpfPlacementTask(block.exerciseType)?.competence === 'CE' && items.length > 4
       ? items.map((_, index) => index === 3)
       : undefined
-    const schoolBreaks = page.domain === 'vie-scolaire'
+    const schoolBreaks = sourceDomain === 'vie-scolaire'
       ? schoolPageBreaks(block.exerciseType, items.length, block.columns, page.worksheetPaper === 'a5')
       : undefined
     const tcfPageBreakAfter =
@@ -1851,6 +1855,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
         block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
+      fleSourceDomain(page.domain, block.exerciseType) !== page.domain ||
       Boolean(block.items[0]?.flePage) ||
       (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) ||
       block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION ||
@@ -1904,6 +1909,24 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         if (block.exerciseType === CFR_PLAN_TYPE && block.items[0]?.sionMap) {
           append([{ ...block, sourceBlockIndex, realMapPart: 'map', items: block.items.slice(0, 1) }])
           append([{ ...block, sourceBlockIndex, realMapPart: 'questions', items: block.items.slice(1), itemOffset: 1 }])
+          return
+        }
+        // Une fiche FLE peut alterner des leçons et des activités de plusieurs banques.
+        // Chaque banque pagine son propre bloc, sans perdre son index dans l'éditeur.
+        const sourceDomain = fleSourceDomain(page.domain, block.exerciseType)
+        if (sourceDomain !== page.domain) {
+          const sheet = {
+            ...worksheet, domain: sourceDomain, exerciseType: block.exerciseType,
+            topic: exerciseTypeById[block.exerciseType]!.topic, title: block.title, instruction: block.instruction,
+            blocks: [{ ...block, sourceBlockIndex }], items: block.items, columns: block.columns,
+          }
+          const parts = sourceDomain === 'santé'
+            ? paginateSanteWorksheet(sheet, logisticsLayout?.a5 ?? page.worksheetPaper === 'a5')
+            : paginateCommunicationQuestions(sheet)
+          out.push(...parts.map(part => ({
+            ...part, domain: page.domain, configIndex: index, isContinuation: continuation || part.isContinuation,
+          })))
+          continuation = true
           return
         }
         if (block.items[0]?.flePage) {
