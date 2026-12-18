@@ -478,12 +478,16 @@ test('A2 · les 24 leçons disposent de documents, de médias et de choix cohér
   const lessons = courses.filter(c => c.level === 'A2')
   const documents = new Set()
   const pictures = new Set()
+  const messages = new Set()
   assert.equal(lessons.length, 24)
   for (const { id } of lessons) {
     const topic = 'fle-' + id
     const bank = lessonBank(topic)
     const opening = bank.situation(bank.firstSituation)
     pictures.add(opening.image)
+    messages.add(bank.message(opening.id).text)
+    assert.equal(bank.message(opening.id).questions.length, 4)
+    assert.equal(bank.reading(opening.id).questions.length, 5)
     documents.add(bank.reading(opening.id).text)
     assert.equal(new Set(bank.images.map(w => w.image)).size, 50)
     for (const { id } of bank.supports('task')) {
@@ -505,4 +509,5 @@ test('A2 · les 24 leçons disposent de documents, de médias et de choix cohér
   }
   assert.equal(documents.size, 24)
   assert.equal(pictures.size, 24)
+  assert.equal(messages.size, 24)
 })

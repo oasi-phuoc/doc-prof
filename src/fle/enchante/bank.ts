@@ -120,11 +120,15 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     // Une même phrase peut mentionner le train et le quai. Ne proposez
     // jamais le deuxième mot de la phrase comme mauvaise réponse.
     const context = info.grammar && draw.exercise === 'scenes' ? target.sentence.toLowerCase() : ''
-    const others = shuffle(rng, images.filter(img => {
-      if (img.image === target.image || img.group !== target.group) return false
+    const candidates = images.filter(img => {
+      if (img.image === target.image) return false
+      if (img.group !== target.group && !draw.topic.startsWith('fle-a2-')) return false
       const noun = img.word.replace(/^(?:les? |la |l’)/, '')
       return !context || !context.includes(noun)
-    }))
+    })
+    const sameStyle = candidates.filter(img => img.group === target.group)
+    // Pendant le renouvellement du lexique, évitez de mélanger photos et dessins.
+    const others = shuffle(rng, sameStyle.length >= 2 ? sameStyle : candidates)
     return shuffle(rng, [target, ...others.slice(0, 2)])
   }
 

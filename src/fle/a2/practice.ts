@@ -1,5 +1,6 @@
 import { caption } from './captions'
 import documents from './documents.json'
+import listening from './listening.json'
 import scenes from './scenes.json'
 import lessons from './lessons.json'
 import words from './words.json'
@@ -11,10 +12,12 @@ const media: Record<string, string[]> = words
 const patterns: Record<string, string[]> = grammar
 const names = ['Nora', 'Ali', 'Eva', 'Sami', 'Léa', 'Diego', 'Kim', 'Inès', 'Noé', 'Maya']
 const openings: Record<string, typeof documents['a2-l01']> = documents
+const scripts: Record<string, typeof listening['a2-l01']> = listening
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 function card(word: string, sentence: string) {
   const [image, audio] = media[word]!
-  return { word, image, audio, sentence, group: 'illustrations' }
+  const group = image.startsWith('/lib/images/grammaire/fle/parcours/') ? 'illustrations' : 'lexique'
+  return { word, image, audio, sentence, group }
 }
 
 // Chaque dossier se travaille en cinq étapes indépendantes. Les dix premiers
@@ -32,7 +35,7 @@ export function a2Content(course: Course) {
     const id = `${course.id}-${step + 1}-${index + 1}`
     const opening = !index && !step
     const name = opening ? alt.split(' ')[0] : id === 'a2-l02-1-2' ? 'Inès' : names[(index + 3 * step) % names.length]
-    const context = { x, y, goal, problem, solution, name, index, step, id }
+    const context = { x, y, goal, problem, solution, name, index, step, id, lesson: course.n }
     const { reading, message, role, dialogue } = correspondence(context)
     const values: Record<string, string> = { X: x, Y: y, A: goal, B: solution, P: problem, N: name }
     const row = pattern.replace(/@([XYABPN])/g, (_, k) => values[k])
@@ -43,7 +46,8 @@ export function a2Content(course: Course) {
       : step < 2 ? media[step ? y : x][0] : ''
     const situation = { ...role, id, image, alt: scene?.[1] ?? (opening ? alt : step ? y : x) }
     return {
-      situation, message, row, dialogue,
+      situation, row, dialogue,
+      message: opening ? { ...message, ...scripts[course.id] } : message,
       reading: opening ? { ...reading, ...openings[course.id] } : reading,
     }
   }))

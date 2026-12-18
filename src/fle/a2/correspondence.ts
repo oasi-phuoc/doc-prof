@@ -1,6 +1,6 @@
 type Context = {
   x: string; y: string; goal: string; problem: string; solution: string
-  name: string; index: number; step: number; id: string
+  lesson: number; name: string; index: number; step: number; id: string
 }
 
 const days = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi']
@@ -17,8 +17,7 @@ const meetingPlaces = [
 ]
 const upper = (word: string) => word[0].toUpperCase() + word.slice(1)
 
-export function correspondence({ x, goal, problem, solution, name, index, step, id }: Context) {
-  const lesson = Number(id.slice(4, 6))
+export function correspondence({ x, goal, problem, solution, name, index, step, id, lesson }: Context) {
   const i = (index + step + lesson) % days.length
   const day = days[i]
   const other = contacts[(i + 2) % 5]
