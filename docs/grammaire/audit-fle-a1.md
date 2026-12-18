@@ -1,5 +1,16 @@
 # FLE A1 · État des banques de questions
 
+## Les 20 leçons dans le générateur
+
+Dans **FLE A1**, choisissez une leçon, puis **Communication** et **Les quatre compétences**. La première page présente une image, la situation et les questions d’écoute. Les pages suivantes proposent la lecture, le jeu de rôle et l’écriture. Pour changer les quatre pages ensemble, choisissez une autre **Situation de départ** ou utilisez **Renouveler la fiche**. Le corrigé donne le texte à lire, les réponses et des exemples de production.
+
+| Leçons | Parcours illustrés par leçon | Supports de lecture et d’écoute par leçon |
+| --- | ---: | ---: |
+| 1, 2 et 10 | 20 | 50 de chaque |
+| 3 à 9 et 11 à 20 | 21 | 51 de chaque |
+
+Les 417 parcours sélectionnables utilisent aussi des images de la médiathèque. Les 17 nouvelles scènes de départ ont été illustrées individuellement. Chaque scène est associée à une situation rédigée spécialement pour elle, avec quatre questions d’écoute et cinq questions de lecture. Par exemple, dans la leçon 11, la cliente cherche un repas végétarien et apprend que la soupe est épuisée. Elle consulte le menu, commande un autre plat et envoie ses choix à un collègue.
+
 ## Bilan des leçons 2 à 9 et 11 à 20
 
 Les 18 leçons suivent le même ordre que les deux leçons de référence. Chaque élève découvre les mots, travaille une notion à la fois, puis utilise la langue dans une situation de communication.
@@ -9,14 +20,14 @@ Les 18 leçons suivent le même ordre que les deux leçons de référence. Chaqu
 | Vocabulaire | 50 mots avec image et audio | Présence des deux fichiers et renouvellement des mots |
 | Grammaire | 50 phrases **par notion**, en QCM et à écrire | Aucune phrase à trous identique entre deux notions de la même leçon |
 | Dialogue | 50 échanges courts | Trois choix par question |
-| Écouter | 50 messages avec 4 questions chacun | Le message se lit deux fois. Le texte figure dans le corrigé. |
-| Lire | 50 documents avec 5 questions chacun | Le titre de la situation reste dans le sélecteur pour éviter de donner la réponse. |
-| Parler et écrire | 50 situations par compétence | Rôles, consigne et exemples de réponses possibles |
-| Parcours | 20 situations illustrées sur 4 pages | Même situation pour écouter, lire, parler et écrire |
+| Écouter | 50 ou 51 messages avec 4 questions chacun | Le message se lit deux fois. Le texte figure dans le corrigé. |
+| Lire | 50 ou 51 documents avec 5 questions chacun | Le titre de la situation reste dans le sélecteur pour éviter de donner la réponse. |
+| Parler et écrire | 50 ou 51 situations par compétence | Rôles, consigne et exemples de réponses possibles |
+| Parcours | 20 ou 21 situations illustrées sur 4 pages | Même situation pour écouter, lire, parler et écrire |
 
 Les 23 notions des 18 leçons totalisent 1 150 phrases à compléter. Les activités à choix et les activités écrites utilisent les mêmes phrases. La sélection de la notion détermine la banque. Par exemple, dans la leçon 5, les verbes venir, pouvoir et prendre ont chacun 50 phrases.
 
-Les fichiers de travail se trouvent dans `src/fle/parcours`. Les 18 nouvelles illustrations d’ouverture sont dans `public/lib/images/fle/parcours`. Les autres parcours reprennent des images de la médiathèque, dont des images de vocabulaire. Les situations combinent des modèles de messages, des sujets et des détails variables. Le nombre de variantes ne correspond donc pas à un nombre de scénarios entièrement indépendants.
+Les fichiers de travail se trouvent dans `src/fle/parcours`. Le fichier `situations.json` relie chaque nouvelle scène à ses quatre activités. Les 35 illustrations de cette série sont dans `public/lib/images/fle/parcours`. La leçon 11 utilise aussi 50 échanges de restaurant rédigés avec deux réponses incorrectes adaptées à chaque question. Les autres parcours reprennent des images de la médiathèque, dont des images de vocabulaire. Les situations combinent des modèles de messages, des sujets et des détails variables. Le nombre de variantes ne correspond donc pas à un nombre de scénarios entièrement indépendants.
 
 Le contrôle automatisé vérifie les ressources, les tirages, la distinction des questions, les quatre pages et la séparation des corrigés. La validation du sens de chaque image et un essai de compréhension avec les élèves restent à faire.
 
@@ -102,11 +113,11 @@ Dans les données initiales, chaque notion contient 3 phrases illustrées et 3 p
 | 19. Il fait beau, on fait du vélo ! | 3 | 2 | 2 | 17 | 4 | 5 | 5 |
 | 20. On va voir ce spectacle ? | 3 | 1 | 1 | 14 | 4 | 5 | 4 |
 
-## Priorités pour les 18 autres thèmes
+## Besoins repérés lors de l’inventaire initial
 
 1. **Lectures** · Les leçons 17 et 18 ont 2 références chacune. Les leçons 4, 5, 14 et 15 en ont 3. Les 12 autres en ont 4.
 2. **Production écrite** · La leçon 14, à la pharmacie, propose 2 supports.
 3. **Compréhension orale** · La leçon 6, sur les règles de vie, a 6 supports. Les leçons 5, 14 et 17 en ont 7.
-4. **Fiches courtes et situations** · Les leçons 2 à 9 et 11 à 20 restent à enrichir. Il faut prévoir 18 séries thématiques de situations et reprendre les phrases des 23 notions de grammaire. Les nombres ci-dessus mesurent le volume disponible. Chaque prochaine rédaction devra aussi vérifier l’adéquation du contexte, la variété des formulations, la présence de la réponse dans le document et la cohérence des quatre compétences.
+4. **Fiches courtes et situations** · Les leçons 2 à 9 et 11 à 20 demandaient 18 séries thématiques de situations et la reprise des phrases de 23 notions de grammaire. Le bilan en tête de page décrit les ajouts. Les nombres ci-dessus mesurent le volume disponible. Chaque prochaine rédaction devra aussi vérifier l’adéquation du contexte, la variété des formulations, la présence de la réponse dans le document et la cohérence des quatre compétences.
 
-Les références proviennent de `src/grammaire/theory/fle/{cours,a1,supports,entrainements}.json`. Les nouvelles séries se trouvent dans `src/fle/enchante/` et `src/fle/achats/`.
+Les références proviennent de `src/grammaire/theory/fle/{cours,a1,supports,entrainements}.json`. Les nouvelles séries se trouvent dans `src/fle/enchante/`, `src/fle/achats/` et `src/fle/parcours/`.

@@ -45,7 +45,8 @@ export function generateFle(page: PageConfig, seed: number): {
     const bank = lessonBank(activity.topic, activity.accord, sheetId)!
     const opening = exercise === 'task' ? { id: bank.firstSituation }
       : exercise === 'words' ? { rows: bank.firstWords } : undefined
-    const selection = bank.drawSelection(exercise, seed, page.fleSelection ?? (page.contentSeed == null ? opening : undefined))
+    const firstDraw = activity.topic.startsWith('fle-a1-') && page.contentSeed == null
+    const selection = bank.drawSelection(exercise, seed, page.fleSelection ?? (firstDraw ? opening : undefined))
     const draw: Draw = { sheetId, topic: activity.topic, accord: activity.accord, exercise, avoir, selection, seed }
     const faces = exercise === 'task' ? skills : [activity.kind === 'skill' ? activity.skill : undefined]
     const items = faces.map<MathItem>(skill => ({

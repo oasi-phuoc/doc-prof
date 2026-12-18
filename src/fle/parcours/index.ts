@@ -126,15 +126,6 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
   }
 }
 
-// Les questions du restaurant portent sur le menu, les ingrédients et le service.
-const unrelatedReplies = [
-  'Je règle par carte.', 'Ma table est près de la fenêtre.', 'Mon ami arrive à midi.',
-  'Le restaurant ferme le dimanche.', 'Nous avons réservé pour six personnes.',
-]
-const restaurantDialogues = restaurant.map(([question, answer], i) => [
-  question!, answer!, unrelatedReplies[i % unrelatedReplies.length]!, unrelatedReplies[(i + 2) % unrelatedReplies.length]!,
-])
-
 const familyPictures = [0,4,0,1,2,5,6,7,8,9,26,11,12,13,14,23,37,21,35,34]
 function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType<typeof family>, alt: string) {
   const course = cours[n - 1]!
@@ -169,7 +160,7 @@ function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType
   }
   return {
     title:course.title, firstWords:[0,1,2], firstSituation:situations[0]!.id,
-    images, grammarRows:cases.map(c => c.grammar), dialogues:n === 11 ? restaurantDialogues : cases.map(c => c.dialogue),
+    images, grammarRows:cases.map(c => c.grammar), dialogues: n === 11 ? restaurant : cases.map(c => c.dialogue),
     readings, messages, situations,
   }
 }

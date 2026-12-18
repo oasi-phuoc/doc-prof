@@ -88,6 +88,17 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       }
     }
   }
+  const a1 = read(root, 'src/fle/parcours/lecons.json', {})
+  for (const [n, lesson] of Object.entries({ 2: { alt: 'Noé montre une photo de famille.' }, ...a1 })) {
+    add(`/lib/images/fle/parcours/${n}.webp`, {
+      labels: [lesson.alt], types: ['Scène'], themes: ['Grammaire', 'FLE A1'], keywords: ['Communication'],
+    })
+  }
+  for (const scene of Object.values(read(root, 'src/fle/parcours/situations.json', {}))) {
+    add(scene.image, {
+      labels: [scene.alt], types: ['Scène'], themes: ['Grammaire', 'FLE A1'], keywords: [scene.title, scene.reading.genre],
+    })
+  }
   for (const [word, [image]] of Object.entries(read(root, 'src/fle/a2/words.json', {}))) {
     if (image.startsWith('/lib/images/grammaire/fle/parcours/a2-mot-')) {
       add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A2'], keywords: ['Vocabulaire'] })
@@ -200,7 +211,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     const stem = path.basename(file, path.extname(file)).replace(/^(?:extension573|co\d+|co-personnages-\d+|vocab)-/, '').replace(/-dessine[es]?$/, '')
     let label = meta.labels.find(Boolean) ?? pretty(stem)
     if (/^\d+$/.test(label) && file.includes('/logique/')) label = `${pretty(file.split('/logique/')[1].split('/')[0])} — ${label}`
-    const collection = file.startsWith('docs/') || file.startsWith('scripts/') || file.startsWith('tmp/') ? 'Documentation et captures' : file.includes('/vocabulaire/') ? 'Vocabulaire' : file.includes('/tcf/') ? 'TCF' : file.includes('/gattegno/') ? 'Gattegno' : file.includes('/grammaire/') ? 'Grammaire' : file.includes('/vie-scolaire/') ? 'Vie scolaire' : file.includes('/logique/') ? 'Logique' : file.includes('/jeux/') || file.includes('/interactive/') ? 'Jeux et interactif' : 'Identité visuelle'
+    const collection = file.startsWith('docs/') || file.startsWith('scripts/') || file.startsWith('tmp/') ? 'Documentation et captures' : file.includes('/vocabulaire/') ? 'Vocabulaire' : file.includes('/tcf/') ? 'TCF' : file.includes('/gattegno/') ? 'Gattegno' : file.includes('/grammaire/') || file.includes('/fle/parcours/') ? 'Grammaire' : file.includes('/vie-scolaire/') ? 'Vie scolaire' : file.includes('/logique/') ? 'Logique' : file.includes('/jeux/') || file.includes('/interactive/') ? 'Jeux et interactif' : 'Identité visuelle'
     let types = [...meta.types]
     if (/logo|favicon|icons?\.|react.svg|vite.svg/.test(file)) types = ['Illustration']
     else if (/\/logique\/|\/formes\/|\/couleurs\/|\/nombres-mesures\//.test(file)) types = ['Forme et symbole']
