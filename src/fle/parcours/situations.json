@@ -152,5 +152,47 @@
     "oralModel": "Bonjour, je voudrais deux places pour vendredi. — C’est complet. Il reste ces deux places pour samedi. — Combien avec cette carte ? — 12 francs par personne.",
     "writing": "Écrivez à votre frère. Donnez le titre du spectacle, le jour, l’heure et les numéros des places.",
     "writtenModel": "Salut ! On va voir La valise rouge samedi à 19 h. Nous avons les places 7 et 8 au rang B. À samedi !"
+  },
+  "3": {
+    "id": "a1-buffet-des-voisins",
+    "title": "Un anniversaire entre voisins",
+    "image": "/lib/images/fle/parcours/buffet-des-voisins.webp",
+    "alt": "Une voisine apporte un gâteau avec des bougies. Une autre prépare la table du buffet.",
+    "intro": "Les voisins préparent une fête pour l’anniversaire de Rosa. La salle ferme plus tôt que prévu. Il faut prévenir tout le monde.",
+    "message": {"text": "Salut, c’est Ana ! Pour la fête de Rosa, on commence à dix-sept heures au lieu de dix-huit heures. La salle ferme à vingt heures. J’apporte le gâteau. Tu peux apporter du jus de pomme ? On a déjà du pain.", "questions": [["Qui téléphone ?", "Ana"], ["À quelle heure commence finalement la fête ?", "dix-sept heures"], ["Quand la salle ferme-t-elle ?", "à vingt heures"], ["Que demande Ana pour le buffet ?", "du jus de pomme"]]},
+    "reading": {"genre": "Invitation de l’immeuble", "text": "Chers voisins, venez fêter l’anniversaire de Rosa samedi 6 juin dans la salle commune. L’entrée est côté jardin. Chaque famille apporte un plat. Prévenez Ana avant jeudi. Merci de nous aider à ranger les tables après la fête.", "questions": [["Qui fête son anniversaire ?", "Rosa"], ["Quelle est la date de la fête ?", "samedi 6 juin"], ["Où est l’entrée ?", "côté jardin"], ["Quand faut-il prévenir Ana ?", "avant jeudi"], ["Que faut-il faire après la fête ?", "ranger les tables"]]},
+    "roleA": "Invitez un voisin. Expliquez le changement d’heure et demandez une boisson.",
+    "roleB": "Acceptez l’invitation. Dites ce que vous apportez et ce que vous n’apportez pas.",
+    "oralModel": "Tu viens à la fête de Rosa à 17 h ? La salle ferme à 20 h. Tu apportes le jus ? — Oui, j’apporte du jus de pomme. Je n’apporte pas de pain.",
+    "writing": "Répondez à l’invitation. Confirmez votre présence, l’heure et ce que vous apportez.",
+    "writtenModel": "Salut Ana ! Je viens samedi à 17 h. J’apporte du jus de pomme et une salade. À samedi !"
+  },
+  "4": {
+    "id": "a1-livrer-un-colis",
+    "title": "Deux noms sur la sonnette",
+    "image": "/lib/images/fle/parcours/livrer-un-colis.webp",
+    "alt": "Un livreur porte un colis. Une habitante lui montre une sonnette à l’entrée de l’immeuble.",
+    "intro": "Un livreur cherche l’appartement de Sami. Il y a deux entrées dans le bâtiment. Sami partage son appartement avec un ami.",
+    "message": {"text": "Bonjour, c’est le livreur. J’ai un colis pour Sami Roux. Je suis devant la grande porte bleue. Il y a deux noms sur la sonnette du troisième étage. Est-ce que je suis à la bonne entrée ? Vous pouvez me rappeler ?", "questions": [["Qui téléphone ?", "le livreur"], ["Pour qui est le colis ?", "Sami Roux"], ["De quelle couleur est la porte ?", "bleue"], ["Combien de noms sont sur la sonnette ?", "deux"]]},
+    "reading": {"genre": "Note de livraison", "text": "Livraison pour Sami Roux • 12, rue des Lilas. Entrée B, porte bleue. Sonnez chez Roux et Blanc. Prenez l’ascenseur à gauche. Au troisième étage, l’appartement est en face des escaliers. Ne laissez pas le colis dans le hall.", "questions": [["Quelle est l’adresse ?", "12, rue des Lilas"], ["Quelle entrée faut-il prendre ?", "Entrée B"], ["Quels noms sont sur la sonnette ?", "Roux et Blanc"], ["De quel côté est l’ascenseur ?", "à gauche"], ["Où est l’appartement à l’étage ?", "en face des escaliers"]]},
+    "roleA": "Vous livrez un colis. Demandez le nom sur la sonnette et le numéro de l’étage.",
+    "roleB": "Vous habitez avec un ami. Donnez les deux noms. Expliquez comment trouver votre porte.",
+    "oralModel": "Bonjour, quel nom est sur la sonnette ? — Roux et Blanc. Prenez l’ascenseur à gauche. — À quel étage ? — Au troisième, en face des escaliers.",
+    "writing": "Laissez un message au livreur. Indiquez votre adresse, l’entrée, les deux noms et l’étage.",
+    "writtenModel": "Bonjour, j’habite au 12, rue des Lilas. Prenez l’entrée B. Sonnez chez Roux et Blanc. Je suis au troisième étage."
+  },
+  "6": {
+    "id": "a1-ranger-son-velo",
+    "title": "Un vélo dans la cour",
+    "image": "/lib/images/fle/parcours/ranger-son-velo.webp",
+    "alt": "Une nouvelle habitante tient son vélo. Un voisin lui montre le support près des boîtes aux lettres.",
+    "intro": "Emma vient d’emménager. Elle cherche une place pour son vélo. Elle attend aussi une lettre importante.",
+    "message": {"text": "Bonjour Emma, bienvenue ! Moi, c’est David, le voisin du premier. Laissez votre vélo dans la cour. Il y a un support à côté de la porte. Pour recevoir vos lettres, donnez votre nom à la concierge. Elle vient demain matin.", "questions": [["Qui parle à Emma ?", "David"], ["Où faut-il laisser le vélo ?", "dans la cour"], ["Où est le support ?", "à côté de la porte"], ["Quand vient la concierge ?", "demain matin"]]},
+    "reading": {"genre": "Règles de l’immeuble", "text": "Bienvenue au 4, rue du Lac. Gardez le passage libre dans le hall. Attachez les vélos au support. Pour une étiquette sur la boîte aux lettres, écrivez votre nom sur une feuille. Déposez la feuille dans la boîte de la concierge, au numéro 1.", "questions": [["Quel est le numéro de l’immeuble ?", "4"], ["Quel endroit doit rester libre ?", "le passage"], ["Où faut-il attacher les vélos ?", "au support"], ["Que faut-il écrire sur la feuille ?", "votre nom"], ["Quelle est la boîte de la concierge ?", "numéro 1"]]},
+    "roleA": "Vous êtes Emma. Demandez où mettre le vélo et comment recevoir le courrier.",
+    "roleB": "Vous êtes le voisin. Donnez deux consignes pour le vélo et la boîte aux lettres.",
+    "oralModel": "Où puis-je mettre mon vélo ? — Attachez-le au support dans la cour. — Et pour mon courrier ? — Écrivez votre nom sur une feuille pour la concierge.",
+    "writing": "Votre colocataire arrive demain. Écrivez deux consignes pour son vélo et pour son courrier.",
+    "writtenModel": "Bienvenue ! Attache ton vélo dans la cour. Donne ton nom à la concierge pour la boîte aux lettres."
   }
 }
