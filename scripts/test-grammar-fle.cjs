@@ -483,6 +483,7 @@ test('A2 · les 24 leçons disposent de documents, de médias et de choix cohér
   for (const { id } of lessons) {
     const topic = 'fle-' + id
     const bank = lessonBank(topic)
+    assert.ok(bank.firstWords.every(i => bank.images[i].group === 'illustrations'), topic)
     const opening = bank.situation(bank.firstSituation)
     for (const exercise of ['words', 'images', 'scenes']) {
       const first = bank.drawSelection(exercise, 3)
@@ -517,4 +518,27 @@ test('A2 · les 24 leçons disposent de documents, de médias et de choix cohér
   assert.equal(documents.size, 24)
   assert.equal(pictures.size, 24)
   assert.equal(messages.size, 24)
+})
+
+test('A2 · chaque dessin du parcours est distinct, transparent et référencé dans la galerie', () => {
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const gallery = new Map(require('../src/gallery/catalog.generated.json').map(entry => [entry.src, entry]))
+  const paths = new Set()
+  const hashes = new Set()
+  for (const { id } of courses.filter(c => c.level === 'A2')) {
+    const bank = lessonBank('fle-' + id)
+    for (const { image } of bank.images) paths.add(image)
+    for (const { id } of bank.supports('task')) paths.add(bank.situation(id).image)
+  }
+  for (const src of paths) {
+    if (!src.startsWith('/lib/images/grammaire/fle/parcours/a2-')) continue
+    const data = fs.readFileSync(root + '/public' + src)
+    assert.equal(gallery.get(src)?.bytes, data.length, src)
+    assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8X', src)
+    assert.ok(data[20] & 0x10, src) // Canal alpha du conteneur WebP étendu.
+    const hash = createHash('sha256').update(data).digest('hex')
+    assert.ok(!hashes.has(hash), src)
+    hashes.add(hash)
+  }
+  assert.ok(hashes.size >= 24)
 })
