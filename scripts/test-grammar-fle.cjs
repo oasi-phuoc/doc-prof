@@ -699,7 +699,8 @@ test('Faire connaissance · les 20 dialogues A1 alternent 10 à 16 répliques et
     assert.ok(scenes.some(s => s.id === id) && text.trim(), id)
     assert.ok(fs.statSync(root + '/public/lib/audio/fle/a1/enchante/' + id + '.mp3').size > 0)
   }
-  for (const { id, oralModel } of scenes) {
+  const badges = people.map(p => registration(p).situation)
+  for (const { id, oralModel } of [...scenes, ...badges]) {
     const lines = oralModel.split(' — ')
     assert.ok(lines.length >= 10 && lines.length <= 16 && lines.every(l => l.trim()), id)
     for (const exercise of ['PO', 'task']) {

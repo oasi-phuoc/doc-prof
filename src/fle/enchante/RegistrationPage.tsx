@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { fleSkills } from '../catalog'
 import type { Draw } from './bank'
 import { nextPerson, portrait, portraitPrompt, registration, spell, spellingScript, type Person, type PilotPage } from './inscription'
+import { Dialogue } from './Dialogue'
 import './registration.css'
 
 type Props = { person: Person; correction: boolean }
@@ -250,7 +251,17 @@ export function RegistrationPage({ draw, person: p, correction: key }: Props & {
     </Sheet>
   }
   if (skill === 'PO') {
-    return <Sheet part={part} title="Je demande mon badge" correction={key}>
+    const badge = <Card><b>Français　·　{p.town}</b>
+      <Line label="Prénom" value={key && p.first}/><Line label="Nom de famille" value={key && p.last}/>
+    </Card>
+    if (key) return <Sheet part={part} title="Je demande mon badge" correction>
+      {badge}
+      <Step title="Exemple de dialogue">
+        <p>A　Élève du cours de français　　B　Accueil</p>
+        <Dialogue text={situation.oralModel}/>
+      </Step>
+    </Sheet>
+    return <Sheet part={part} title="Je demande mon badge">
       <p>À deux, jouez la scène du cours de {p.town}. Chacun lit son rôle.</p>
       <Step title="A　Tu arrives au cours.">
         <Identity p={p}/>
@@ -261,14 +272,12 @@ export function RegistrationPage({ draw, person: p, correction: key }: Props & {
         <h3>B　Tu travailles à l’accueil.</h3>
         <p>{situation.roleB}</p>
         <p>Demande d’épeler le prénom. Complète le badge.</p>
-        <Card><b>Français　·　{p.town}</b>
-          <Line label="Prénom" value={key && p.first}/><Line label="Nom de famille" value={key && p.last}/></Card>
+        {badge}
       </section>
-      {key ? <Card><b>Exemple de dialogue</b><p>{situation.oralModel}</p></Card> :
-        <Step title="Changez de rôle.">
-          <p>Choisissez un autre prénom.</p>
-          <p>Si tu ne comprends pas, dis « Vous pouvez répéter ? »</p>
-        </Step>}
+      <Step title="Changez de rôle.">
+        <p>Choisissez un autre prénom.</p>
+        <p>Si tu ne comprends pas, dis « Vous pouvez répéter ? »</p>
+      </Step>
     </Sheet>
   }
   return <Sheet part={part} title="Je complète mon inscription" correction={key}>

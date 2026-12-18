@@ -4,4 +4,6 @@
 .fle-turns > p:nth-child(even) > b { color: #065b47; background: #e2f5ed; }
 .fle-draw .fle-turns > p { margin: 0; }
 .fle-draw .fle-turns { margin-top: .6em; }
-.fle-encounter .fle-turns { font-size: 12.5pt; line-height: 1.32; }
+.fle-registration .fle-turns { margin-top: 3mm; }
+.fle-registration .fle-turns > p { margin: 0; }
+.fle-activity .fle-turns { font-size: 12.5pt; line-height: 1.32; }
