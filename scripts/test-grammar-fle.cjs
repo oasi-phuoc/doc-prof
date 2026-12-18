@@ -6,6 +6,7 @@ const React = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
+const extraOpenings = require('../src/fle/parcours/situations.json')
 const enrichedTopics = ['fle-a1-l01','fle-a1-l02','fle-a1-l10', ...Object.keys(require('../src/fle/parcours/lecons.json')).map(n => 'fle-a1-l'+n.padStart(2,'0'))]
 const { FlePage } = load(root + '/src/grammaire/theory/fle/FlePage')
 
@@ -365,14 +366,21 @@ for (const topic of [...enrichedTopics, ...enrichedA2]) {
     const situations = supports('task').map(doc => situation(doc.id))
     const { generateFle } = load(root + '/src/fle/generate')
     const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
-    assert.equal(new Set(readings.map(doc => doc.text)).size, 50)
-    assert.equal(new Set(readings.map(doc => message(doc.id).text)).size, 50)
+    const opening = extraOpenings[Number(topic.match(/^fle-a1-l(\d+)$/)?.[1])]
+    const count = opening ? 51 : 50
+    assert.equal(new Set(readings.map(doc => doc.text)).size, count)
+    assert.equal(new Set(readings.map(doc => message(doc.id).text)).size, count)
+    if (opening) {
+      assert.equal(bank.firstSituation, opening.id)
+      assert.equal(situations[0].image, opening.image)
+      assert.ok(fs.statSync(root + '/public' + opening.image).size > 500)
+    }
     for (const doc of readings) {
       assert.equal(message(doc.id).id, doc.id)
       assert.equal(new Set(doc.questions.map(q => q[0])).size, 5)
       assert.equal(new Set(message(doc.id).questions.map(q => q[0])).size, 4)
     }
-    assert.equal(new Set(situations.map(scene => scene.image)).size, 20)
+    assert.equal(new Set(situations.map(scene => scene.image)).size, opening ? 21 : 20)
     for (const scene of situations) {
       const selection = { id: scene.id, CE: [2, 0], CO: [0, 2] }
       const { items } = generateFle({ exerciseType: topic + '-task', fleSelection: selection }, 42)
@@ -424,7 +432,7 @@ test('A1 · chaque notion a ses propres phrases, sans doublons de calendrier', (
     const bank = lessonBank(topic)
     assert.ok(bank, topic)
     const illustrated = bank.supports('task')
-    assert.equal(illustrated.length, 20)
+    assert.equal(illustrated.length, extraOpenings[course.n] ? 21 : 20)
     for (const { id } of illustrated) {
       const scene = bank.situation(id)
       assert.ok(scene.alt.trim())

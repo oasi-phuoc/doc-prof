@@ -1,0 +1,30 @@
+{
+  "11": {
+    "id": "a1-commander-sans-viande",
+    "title": "Un repas sans viande",
+    "image": "/lib/images/fle/parcours/commander-sans-viande.webp",
+    "alt": "La cliente montre la salade du doigt. Le serveur écoute sa commande.",
+    "intro": "Lina déjeune à la cantine. Elle ne mange ni viande ni poisson. Elle cherche un plat et une boisson.",
+    "message": {"text": "Bonjour madame ! Aujourd’hui, il n’y a plus de soupe. Il reste de la salade avec des tomates et du concombre. Vous voulez du pain avec la salade ? Pour boire, je peux vous proposer de l’eau ou du jus de pomme.", "questions": [["Quel plat manque ?", "soupe"], ["Quels légumes vont avec la salade ?", "des tomates et du concombre"], ["Que propose le serveur avec la salade ?", "du pain"], ["Quelles boissons sont disponibles ?", "de l’eau ou du jus de pomme"]]},
+    "reading": {"genre": "Menu de la cantine", "text": "Cantine du Parc • Service de 11 h à 14 h. Grande salade et pain pour 7 francs. Poulet et riz pour 10 francs. Un verre d’eau est gratuit. Un jus de pomme coûte 2 francs. Payez à la caisse avant de vous asseoir.", "questions": [["Quand commence le service ?", "11 h"], ["Quel plat convient à Lina ?", "Grande salade et pain"], ["Combien coûte ce plat ?", "7 francs"], ["Quelle boisson est gratuite ?", "Un verre d’eau"], ["Où faut-il payer ?", "à la caisse"]]},
+    "roleA": "Vous êtes Lina. Demandez un repas sans viande. Choisissez une boisson.",
+    "roleB": "Vous servez les repas. La soupe est finie. Proposez un autre plat et annoncez le prix.",
+    "oralModel": "Bonjour, je voudrais de la soupe. — Désolé, il n’y en a plus. Nous avons de la salade. — Alors, de la salade et de l’eau, merci. — Cela fait 7 francs.",
+    "writing": "Votre collègue va chercher le repas. Écrivez-lui un message. Indiquez ce que vous ne mangez pas, votre plat et votre boisson.",
+    "writtenModel": "Salut ! Je ne mange pas de viande. Je voudrais de la salade avec du pain et de l’eau. Merci !"
+  },
+  "5": {
+    "id": "a1-appeler-un-serrurier",
+    "title": "La clé ne tourne plus",
+    "image": "/lib/images/fle/parcours/appeler-un-serrurier.webp",
+    "alt": "Une femme téléphone devant sa porte. Une clé est dans la serrure.",
+    "intro": "Leïla rentre chez elle. Elle ne peut pas ouvrir sa porte. Elle téléphone à un serrurier.",
+    "message": {"text": "Bonjour, ici Leïla Martin. Je suis devant mon appartement au deuxième étage. Ma clé ne tourne plus. Mon téléphone a très peu de batterie. Pouvez-vous venir avant midi ? Je vous attends chez ma voisine.", "questions": [["Qui appelle ?", "Leïla Martin"], ["À quel étage est son appartement ?", "au deuxième étage"], ["Quel est le problème ?", "Ma clé ne tourne plus"], ["Chez qui va attendre Leïla ?", "chez ma voisine"]]},
+    "reading": {"genre": "SMS du serrurier", "text": "Bonjour Madame Martin, je peux venir ce matin à 11 h 30. Merci de m’attendre devant le numéro 8 de la rue des Fleurs. Prenez une pièce d’identité. Le déplacement coûte 30 francs. Je vous donne le prix de la réparation sur place. Paul, serrurier.", "questions": [["Qui envoie ce message ?", "Paul, serrurier"], ["À quelle heure arrive-t-il ?", "11 h 30"], ["Quelle est l’adresse ?", "numéro 8 de la rue des Fleurs"], ["Quel document faut-il prendre ?", "une pièce d’identité"], ["Que paie Leïla avec les 30 francs ?", "Le déplacement"]]},
+    "roleA": "Vous êtes Leïla. Expliquez le problème. Demandez quand le serrurier peut venir.",
+    "roleB": "Vous êtes le serrurier. Proposez une heure. Dites où vous retrouver et quoi prendre.",
+    "oralModel": "Bonjour, ma clé ne tourne plus. Vous pouvez venir ? — Oui, à 11 h 30. Attendez-moi devant le numéro 8 avec une pièce d’identité. — Merci, à tout à l’heure.",
+    "writing": "Répondez au serrurier. Confirmez le lieu et l’heure. Dites quel document vous prenez.",
+    "writtenModel": "Bonjour Paul, je vous attends à 11 h 30 devant le numéro 8 de la rue des Fleurs. Je prends ma carte d’identité. Merci !"
+  }
+}

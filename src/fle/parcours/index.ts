@@ -1,4 +1,6 @@
 import lessons from './lecons.json'
+import openings from './situations.json'
+import restaurant from './restaurant.json'
 import famille from './famille.json'
 import mots from './mots.json'
 import cours from '@/grammaire/theory/fle/cours.json'
@@ -124,6 +126,15 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
   }
 }
 
+// Les questions du restaurant portent sur le menu, les ingrédients et le service.
+const unrelatedReplies = [
+  'Je règle par carte.', 'Ma table est près de la fenêtre.', 'Mon ami arrive à midi.',
+  'Le restaurant ferme le dimanche.', 'Nous avons réservé pour six personnes.',
+]
+const restaurantDialogues = restaurant.map(([question, answer], i) => [
+  question!, answer!, unrelatedReplies[i % unrelatedReplies.length]!, unrelatedReplies[(i + 2) % unrelatedReplies.length]!,
+])
+
 const familyPictures = [0,4,0,1,2,5,6,7,8,9,26,11,12,13,14,23,37,21,35,34]
 function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType<typeof family>, alt: string) {
   const course = cours[n - 1]!
@@ -140,16 +151,26 @@ function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType
     return {word, image:image!, audio:audio!, group:course.id, sentence}
   })
   const cases = images.map((_, i) => build(i))
+  const readings = cases.map(c => c.reading)
+  const messages = cases.map(c => c.message)
+  const situations = cases.map(({situation}, i) => {
+    const pic = images[n === 2 ? familyPictures[i]! : i]!
+    return { ...situation,
+      image: i === 0 ? `/lib/images/fle/parcours/${n}.webp` : i < 20 ? pic.image : '',
+      alt: i === 0 ? alt : i < 20 ? pic.word : '' }
+  })
+  // La scène d’ouverture conserve le même identifiant pour les quatre compétences.
+  const opening = openings[String(n) as keyof typeof openings]
+  if (opening) {
+    const { title, reading, message, ...scene } = opening
+    readings.unshift({ id: scene.id, title, ...reading })
+    messages.unshift({ id: scene.id, title, ...message })
+    situations.unshift(scene)
+  }
   return {
-    title:course.title, firstWords:[0,1,2], firstSituation:cases[0]!.situation.id,
-    images, grammarRows:cases.map(c => c.grammar), dialogues:cases.map(c => c.dialogue),
-    readings:cases.map(c => c.reading), messages:cases.map(c => c.message),
-    situations:cases.map(({situation},i) => {
-      const pic = images[n === 2 ? familyPictures[i]! : i]!
-      return {...situation,
-        image:i === 0 ? `/lib/images/fle/parcours/${n}.webp` : i < 20 ? pic.image : '',
-        alt:i === 0 ? alt : i < 20 ? pic.word : ''}
-    }),
+    title:course.title, firstWords:[0,1,2], firstSituation:situations[0]!.id,
+    images, grammarRows:cases.map(c => c.grammar), dialogues:n === 11 ? restaurantDialogues : cases.map(c => c.dialogue),
+    readings, messages, situations,
   }
 }
 
