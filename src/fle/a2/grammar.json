@@ -124,5 +124,47 @@
     "Pour @B, le bus est … cher que le taxi. (−)|moins|plus|aussi",
     "On aimerait @A. Les deux quartiers sont … verts l’un que l’autre. (=)|aussi|plus|moins",
     "Pour @B, ce trajet de dix minutes est … court que celui de vingt minutes.|plus|moins|aussi"
+  ],
+  "a2-l19": [
+    "J’apprends … @A avant de parler.|à|de|pour",
+    "Pour @B, @N essaie … rester calme.|de|à|pour",
+    "Pour @A, je commence … respirer lentement. (commencer à)|à|pour|avec",
+    "On sait que @P. Nous décidons … faire une pause.|de|à|pour",
+    "Pour @B, vous cherchez … trouver une solution.|à|pour|avec"
+  ],
+  "a2-l20": [
+    "Pour @A, j’ai deux questions. J’… pose deux.|en|y|les",
+    "@N veut @A. Avez-vous des conseils ? Oui, j’… ai trois.|en|les|lui",
+    "Des solutions pour @B ? Nous … connaissons deux.|en|les|y",
+    "On sait que @P. Des idées ? Vous … avez combien ?|en|leur|les",
+    "Pour @B, il faut des documents. Il … faut trois.|en|les|y"
+  ],
+  "a2-l21": [
+    "Je cherche encore un stage pour @A. Je n’ai … de réponse pour le moment. (ne pas)|pas|plus|jamais",
+    "Avant, je voulais @A. Maintenant, je ne veux … faire ce stage.|plus|jamais|rien",
+    "@N veut @A pour la première fois. @N n’a … fait de stage. (aucune fois)|jamais|plus|rien",
+    "Pour @B, nous ne pouvons … venir demain. (ne pas)|pas|jamais|plus",
+    "On vient de me dire que @P. Le bureau était ouvert. Il ne l’est …. (c’est fini)|plus|jamais|rien"
+  ],
+  "a2-l22": [
+    "Je vous appelle … je voudrais @A.|parce que|à cause de|donc",
+    "Je dois @B … ce problème.|à cause de|parce que|mais",
+    "@N propose une solution … @P.|parce que|à cause de|pour",
+    "Pour @A, on a pris du retard … la panne.|à cause de|parce que|donc",
+    "Je demande de l’aide … je ne sais pas comment @B.|parce que|à cause de|donc"
+  ],
+  "a2-l23": [
+    "…, je me présente. Ensuite, je peux @A. Enfin, je remercie la personne.|D’abord|Enfin|Pour finir",
+    "D’abord, je salue la personne. …, je peux @A. Enfin, je pose une question.|Ensuite|D’abord|Pour commencer",
+    "D’abord, je me présente. Ensuite, je précise que @P. …, je termine par une question.|Enfin|D’abord|Pour commencer",
+    "Pour @B, je commence par préparer mon dossier. Je vérifie … les documents. Enfin, je confirme la date.|ensuite|d’abord|au début",
+    "D’abord, je prépare mes exemples pour @A. Ensuite, je les présente. …, je prends congé.|Enfin|D’abord|Au début"
+  ],
+  "a2-l24": [
+    "Je veux @A, … je dois attendre. (un seul mot pour opposer)|mais|donc|car",
+    "@N veut @A. …, le responsable préfère attendre. (deux mots pour opposer)|En revanche|Et puis|Par conséquent",
+    "Je sais que @P, … je peux vous aider. (opposition)|mais|donc|car",
+    "Je ne peux pas venir. …, je peux vous aider à @B. (opposition)|En revanche|Par conséquent|En effet",
+    "On peut @B, … ce sera difficile. (opposition)|mais|car|donc"
   ]
 }

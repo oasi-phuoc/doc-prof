@@ -419,5 +419,22 @@
   "le champignon": ["/lib/images/vocabulaire/legumes/champignon.webp", "/lib/audio/vocabulaire/legumes/champignon.mp3"],
   "la maison": ["/lib/images/vocabulaire/maison/maison.webp", "/lib/audio/vocabulaire/maison/maison.mp3"],
   "l’immeuble": ["/lib/images/vocabulaire/ville/immeuble.webp", "/lib/audio/vocabulaire/ville/immeuble.mp3"],
-  "le marché": ["/lib/images/vocabulaire/autre/marche.webp", "/lib/audio/vocabulaire/autre/marche.mp3"]
+  "le marché": ["/lib/images/vocabulaire/autre/marche.webp", "/lib/audio/vocabulaire/autre/marche.mp3"],
+  "la musique": ["/lib/images/vocabulaire/musique/musique.webp", "/lib/audio/vocabulaire/musique/musique.mp3"],
+  "la rue": ["/lib/images/vocabulaire/ville/rue.webp", "/lib/audio/vocabulaire/ville/rue.mp3"],
+  "le diplôme": ["/lib/images/vocabulaire/ecole-bureau/diplôme.webp", "/lib/audio/vocabulaire/ecole-bureau/diplôme.mp3"],
+  "la robe": ["/lib/images/vocabulaire/vetements/robe.webp", "/lib/audio/vocabulaire/vetements/robe.mp3"],
+  "l’hôtel": ["/lib/images/vocabulaire/ville/hôtel.webp", "/lib/audio/vocabulaire/ville/hôtel.mp3"],
+  "la réceptionniste": ["/lib/images/vocabulaire/metiers/réceptionniste.webp", "/lib/audio/vocabulaire/logement/receptionniste.mp3"],
+  "le magasin": ["/lib/images/vocabulaire/ville/magasin.webp", "/lib/audio/vocabulaire/ville/magasin.mp3"],
+  "le panneau": ["/lib/images/vocabulaire/ville/panneau.webp", "/lib/audio/vocabulaire/ville/panneau.mp3"],
+  "la librairie": ["/lib/images/vocabulaire/ville/librairie.webp", "/lib/audio/vocabulaire/ville/librairie.mp3"],
+  "la souris d’ordinateur": ["/lib/images/vocabulaire/technologie/souris-d-ordinateur.webp", "/lib/audio/vocabulaire/technologie/souris-d-ordinateur.mp3"],
+  "le smartphone": ["/lib/images/vocabulaire/technologie/smartphone.webp", "/lib/audio/vocabulaire/objets/smartphone.mp3"],
+  "le bouton": ["/lib/images/vocabulaire/vetements/bouton.webp", "/lib/audio/vocabulaire/vetements/bouton.mp3"],
+  "la vitrine": ["/lib/images/vocabulaire/ville/vitrine.webp", "/lib/audio/vocabulaire/objets/vitrine.mp3"],
+  "le badge": ["/lib/images/vocabulaire/objets/badge.webp", "/lib/audio/vocabulaire/objets/badge.mp3"],
+  "la réunion": ["/lib/images/vocabulaire/actions/reunion.webp", "/lib/audio/vocabulaire/actions/reunion.mp3"],
+  "le papier": ["/lib/images/vocabulaire/ecole-bureau/papier.webp", "/lib/audio/vocabulaire/ecole-bureau/papier.mp3"],
+  "l’étiquette": ["/lib/images/vocabulaire/objets/étiquette.webp", "/lib/audio/vocabulaire/objets/étiquette.mp3"]
 }

@@ -1942,5 +1942,653 @@
       "le scooter",
       "la camionnette"
     ]
+  },
+  "a2-l19": {
+    "alt": "Karim fait un exercice de respiration.",
+    "title": "Se détendre avant de parler",
+    "cases": [
+      [
+        "la main",
+        "le camion",
+        "poser une main sur le ventre pour respirer lentement",
+        "un camion fait du bruit dehors",
+        "chercher un endroit calme"
+      ],
+      [
+        "la musique",
+        "le casque audio",
+        "écouter de la musique douce",
+        "le casque audio est déchargé",
+        "emprunter des écouteurs"
+      ],
+      [
+        "la promenade",
+        "la pluie",
+        "faire une courte promenade",
+        "la pluie tombe fort",
+        "marcher sous les arcades"
+      ],
+      [
+        "le dessin",
+        "le crayon",
+        "faire un dessin pour se détendre",
+        "le crayon est cassé",
+        "utiliser un feutre"
+      ],
+      [
+        "le fauteuil",
+        "le coussin",
+        "se reposer dans un fauteuil",
+        "le coussin est trop dur",
+        "prendre un coussin plus souple"
+      ],
+      [
+        "la lecture",
+        "le livre",
+        "faire une pause lecture",
+        "le livre est à la maison",
+        "emprunter une revue"
+      ],
+      [
+        "le thé",
+        "la bouilloire",
+        "boire un thé au calme",
+        "la bouilloire ne marche pas",
+        "demander de l’eau chaude"
+      ],
+      [
+        "le jardin",
+        "le banc",
+        "respirer dans le jardin",
+        "le banc est mouillé",
+        "s’installer sous un arbre"
+      ],
+      [
+        "le yoga",
+        "le tapis",
+        "suivre une séance de yoga",
+        "le tapis est resté au vestiaire",
+        "aller chercher le tapis"
+      ],
+      [
+        "la fenêtre",
+        "la rue",
+        "ouvrir la fenêtre avant de parler",
+        "la rue est bruyante",
+        "aérer du côté de la cour"
+      ]
+    ],
+    "extra": [
+      "la danse",
+      "la peinture",
+      "le jardinage",
+      "la couture",
+      "le tricot",
+      "le puzzle",
+      "le jeu de cartes",
+      "le billard",
+      "le bricolage",
+      "le karaoké",
+      "la natation",
+      "le football",
+      "la gymnastique",
+      "le tennis",
+      "le ski",
+      "le judo",
+      "la boxe",
+      "le cyclisme",
+      "la course",
+      "le hockey",
+      "la montagne",
+      "le lac",
+      "la forêt",
+      "la rivière",
+      "la mer",
+      "la plage",
+      "le sentier",
+      "la colline",
+      "la cascade",
+      "le champ"
+    ]
+  },
+  "a2-l20": {
+    "alt": "Sara se renseigne auprès d’une conseillère.",
+    "title": "Changer de métier",
+    "cases": [
+      [
+        "le dossier",
+        "le diplôme",
+        "présenter un dossier à une conseillère",
+        "le diplôme manque au dossier",
+        "demander un double du diplôme"
+      ],
+      [
+        "la boulangerie",
+        "le four",
+        "apprendre un métier en boulangerie",
+        "le four de l’école est en réparation",
+        "visiter un atelier partenaire"
+      ],
+      [
+        "la cuisine",
+        "le tablier",
+        "faire un essai en cuisine",
+        "le tablier est trop court",
+        "demander une tenue adaptée"
+      ],
+      [
+        "le jardinage",
+        "les gants",
+        "suivre une formation en jardinage",
+        "les gants sont trop grands",
+        "essayer une paire plus petite"
+      ],
+      [
+        "la couture",
+        "la robe",
+        "se former à la couture",
+        "la robe à présenter est inachevée",
+        "terminer les manches à l’atelier"
+      ],
+      [
+        "le garage",
+        "la voiture",
+        "faire un stage dans un garage",
+        "la voiture de démonstration est absente",
+        "reporter la séance pratique"
+      ],
+      [
+        "la peinture",
+        "le pinceau",
+        "apprendre la peinture en bâtiment",
+        "le pinceau est usé",
+        "prévoir du matériel neuf"
+      ],
+      [
+        "la pharmacie",
+        "le formulaire",
+        "découvrir le travail en pharmacie",
+        "le formulaire est incomplet",
+        "ajouter les dates disponibles"
+      ],
+      [
+        "l’hôtel",
+        "la réceptionniste",
+        "découvrir les métiers de l’hôtel",
+        "la réceptionniste est occupée",
+        "fixer une heure de visite"
+      ],
+      [
+        "la photographie",
+        "l’appareil photo",
+        "préparer une formation en photographie",
+        "l’appareil photo est trop cher",
+        "comparer les prix de location"
+      ]
+    ],
+    "extra": [
+      "la vendeuse",
+      "le boulanger",
+      "le médecin",
+      "le serveur",
+      "la journaliste",
+      "le cuisinier",
+      "le facteur",
+      "le menuisier",
+      "le jardinier",
+      "le peintre",
+      "le stylo",
+      "l’enveloppe",
+      "le timbre",
+      "la signature",
+      "la photocopie",
+      "le tampon",
+      "le classeur",
+      "le calendrier",
+      "l’agenda",
+      "le crayon",
+      "la trousse",
+      "la règle",
+      "le cahier",
+      "la gomme",
+      "le cartable",
+      "le livre",
+      "la feuille de papier",
+      "la calculatrice",
+      "le tableau blanc",
+      "la craie"
+    ]
+  },
+  "a2-l21": {
+    "alt": "Lina demande des informations sur un stage.",
+    "title": "Chercher un stage",
+    "cases": [
+      [
+        "la boulangerie",
+        "le calendrier",
+        "demander un stage en boulangerie",
+        "le calendrier ne montre pas les places libres",
+        "appeler le responsable des stages"
+      ],
+      [
+        "le dossier",
+        "la photo",
+        "déposer un dossier de stage",
+        "la photo est trop petite",
+        "faire une nouvelle photo"
+      ],
+      [
+        "l’enveloppe",
+        "le timbre",
+        "envoyer une enveloppe avec une lettre de motivation",
+        "le timbre manque",
+        "poster la lettre au guichet"
+      ],
+      [
+        "l’hôpital",
+        "le bus",
+        "faire un stage à l’hôpital",
+        "le bus arrive après le début du service",
+        "chercher un trajet plus rapide"
+      ],
+      [
+        "le restaurant",
+        "le serveur",
+        "demander un stage au restaurant",
+        "le serveur ne connaît pas les dates",
+        "contacter la direction"
+      ],
+      [
+        "le magasin",
+        "la porte",
+        "visiter un magasin avant un stage",
+        "la porte principale est fermée",
+        "passer par l’accueil du personnel"
+      ],
+      [
+        "la bibliothèque",
+        "le livre",
+        "découvrir le travail en bibliothèque",
+        "le livre à classer ne porte pas de numéro",
+        "demander de l’aide au responsable"
+      ],
+      [
+        "l’école",
+        "le diplôme",
+        "présenter sa candidature à une école",
+        "le diplôme est en anglais",
+        "joindre une traduction"
+      ],
+      [
+        "la pharmacie",
+        "le téléphone",
+        "demander une place de stage en pharmacie",
+        "le téléphone reste occupé",
+        "écrire un courriel"
+      ],
+      [
+        "le musée",
+        "le panneau",
+        "rencontrer le responsable du musée",
+        "le panneau ne montre pas son bureau",
+        "demander le chemin à l’accueil"
+      ]
+    ],
+    "extra": [
+      "la vendeuse",
+      "le boulanger",
+      "le médecin",
+      "la journaliste",
+      "le cuisinier",
+      "le facteur",
+      "le menuisier",
+      "le jardinier",
+      "le peintre",
+      "la secrétaire",
+      "le clavier",
+      "la clé USB",
+      "l’imprimante",
+      "la tablette",
+      "le chargeur",
+      "la caméra",
+      "le casque audio",
+      "la télévision",
+      "l’appareil photo",
+      "l’écran",
+      "la poste",
+      "la banque",
+      "la mairie",
+      "le cinéma",
+      "la piscine",
+      "la fontaine",
+      "le parc",
+      "le théâtre",
+      "la librairie",
+      "le stade"
+    ]
+  },
+  "a2-l22": {
+    "alt": "Karim prépare une candidature sur son ordinateur.",
+    "title": "Répondre à une offre d’emploi",
+    "cases": [
+      [
+        "l’ordinateur",
+        "le clavier",
+        "préparer une candidature sur ordinateur",
+        "le clavier est bloqué",
+        "utiliser un autre ordinateur"
+      ],
+      [
+        "le journal",
+        "les lunettes",
+        "lire les offres du journal",
+        "les lunettes sont cassées",
+        "agrandir le texte sur une tablette"
+      ],
+      [
+        "l’enveloppe",
+        "la rue",
+        "préparer une enveloppe pour une entreprise",
+        "le nom de la rue est incomplet",
+        "vérifier le numéro du bâtiment"
+      ],
+      [
+        "le téléphone",
+        "le chargeur",
+        "répondre à une offre par téléphone",
+        "le chargeur est cassé",
+        "emprunter un téléphone"
+      ],
+      [
+        "le formulaire",
+        "la signature",
+        "remplir un formulaire de candidature",
+        "la signature manque",
+        "signer le document avant l’envoi"
+      ],
+      [
+        "le dossier",
+        "la photocopie",
+        "envoyer un dossier complet",
+        "la photocopie est coupée en bas",
+        "refaire la copie"
+      ],
+      [
+        "la feuille de papier",
+        "l’imprimante",
+        "imprimer sa candidature sur une feuille de papier",
+        "l’imprimante manque de papier",
+        "ajouter du papier"
+      ],
+      [
+        "le train",
+        "la gare",
+        "aller en train à un salon des métiers",
+        "la gare est en travaux",
+        "prévoir plus de temps"
+      ],
+      [
+        "la photo",
+        "la caméra",
+        "joindre une photo au dossier",
+        "la caméra de la tablette est cassée",
+        "utiliser une photo récente"
+      ],
+      [
+        "le bureau",
+        "le calendrier",
+        "passer au bureau de placement",
+        "le calendrier est complet",
+        "demander une place en cas de désistement"
+      ]
+    ],
+    "extra": [
+      "le stylo",
+      "le timbre",
+      "le tampon",
+      "le classeur",
+      "l’agenda",
+      "le crayon",
+      "le carnet",
+      "la colle",
+      "l’agrafeuse",
+      "le surligneur",
+      "la vendeuse",
+      "le boulanger",
+      "le médecin",
+      "le serveur",
+      "la journaliste",
+      "le cuisinier",
+      "le facteur",
+      "le menuisier",
+      "le jardinier",
+      "le peintre",
+      "la clé USB",
+      "la tablette",
+      "le casque audio",
+      "la télévision",
+      "l’appareil photo",
+      "l’écran",
+      "le câble",
+      "la souris d’ordinateur",
+      "la radio",
+      "le smartphone"
+    ]
+  },
+  "a2-l23": {
+    "alt": "Sara présente son dossier pendant un entretien.",
+    "title": "Présenter son expérience",
+    "cases": [
+      [
+        "la robe",
+        "la photo",
+        "présenter un projet de robe en entretien",
+        "la photo du modèle est floue",
+        "apporter le dessin original"
+      ],
+      [
+        "le dossier",
+        "le diplôme",
+        "montrer son dossier de formation",
+        "le diplôme original est perdu",
+        "présenter une copie certifiée"
+      ],
+      [
+        "la chemise",
+        "le bouton",
+        "porter une chemise pour un entretien",
+        "un bouton manque",
+        "recoudre le bouton"
+      ],
+      [
+        "la gare",
+        "le train",
+        "rejoindre la gare avant un entretien",
+        "le train prévu est annulé",
+        "prévenir la recruteuse"
+      ],
+      [
+        "la tablette",
+        "le chargeur",
+        "montrer ses créations sur une tablette",
+        "le chargeur est resté à la maison",
+        "préparer des exemples sur papier"
+      ],
+      [
+        "le restaurant",
+        "le menu",
+        "parler de son expérience au restaurant",
+        "le menu a changé",
+        "décrire les anciens plats"
+      ],
+      [
+        "le jardin",
+        "la pluie",
+        "montrer son travail au jardin",
+        "la pluie empêche la visite",
+        "présenter des images du jardin"
+      ],
+      [
+        "le carnet",
+        "le stylo",
+        "noter ses questions dans un carnet",
+        "le stylo est vide",
+        "prendre un crayon"
+      ],
+      [
+        "le magasin",
+        "la vitrine",
+        "décrire son travail en magasin",
+        "la vitrine a été modifiée",
+        "expliquer le choix des produits"
+      ],
+      [
+        "le téléphone",
+        "la rue",
+        "passer un entretien par téléphone",
+        "la rue est bruyante",
+        "trouver une salle calme"
+      ]
+    ],
+    "extra": [
+      "la veste",
+      "le pantalon",
+      "le pull",
+      "les chaussures",
+      "le short",
+      "la casquette",
+      "le manteau",
+      "les gants",
+      "l’écharpe",
+      "le bonnet",
+      "le formulaire",
+      "l’enveloppe",
+      "le timbre",
+      "la signature",
+      "la photocopie",
+      "le tampon",
+      "le classeur",
+      "le calendrier",
+      "l’agenda",
+      "le crayon",
+      "la vendeuse",
+      "le boulanger",
+      "le médecin",
+      "le serveur",
+      "la journaliste",
+      "le cuisinier",
+      "le facteur",
+      "le menuisier",
+      "le jardinier",
+      "le peintre"
+    ]
+  },
+  "a2-l24": {
+    "alt": "Lina rencontre sa responsable dans un entrepôt.",
+    "title": "Prendre ses marques au travail",
+    "cases": [
+      [
+        "le carton",
+        "le badge",
+        "apprendre à ranger les cartons en équipe",
+        "le badge ne donne pas accès au dépôt",
+        "demander un accès au responsable"
+      ],
+      [
+        "le bureau",
+        "la chaise",
+        "installer son nouveau bureau",
+        "la chaise est trop basse",
+        "régler la hauteur du siège"
+      ],
+      [
+        "l’armoire",
+        "la clé",
+        "utiliser une armoire au vestiaire",
+        "la clé du casier manque",
+        "signaler le problème à l’accueil"
+      ],
+      [
+        "la réunion",
+        "le calendrier",
+        "participer à la réunion d’équipe",
+        "le calendrier indique deux horaires",
+        "faire confirmer l’heure"
+      ],
+      [
+        "la cuisine",
+        "le frigo",
+        "visiter la cuisine du personnel",
+        "le frigo est plein",
+        "demander où ranger son repas"
+      ],
+      [
+        "la photocopie",
+        "le papier",
+        "faire une photocopie du contrat",
+        "le papier est épuisé",
+        "remplir le bac"
+      ],
+      [
+        "la camionnette",
+        "le parking",
+        "garer la camionnette de service",
+        "le parking est complet",
+        "demander une place autorisée"
+      ],
+      [
+        "le colis",
+        "l’étiquette",
+        "préparer un colis avec un collègue",
+        "l’étiquette est illisible",
+        "faire imprimer une nouvelle étiquette"
+      ],
+      [
+        "l’ordinateur",
+        "la souris d’ordinateur",
+        "utiliser un ordinateur du service",
+        "la souris d’ordinateur ne répond plus",
+        "demander une souris de secours"
+      ],
+      [
+        "la porte",
+        "le panneau",
+        "repérer la porte de sortie",
+        "le panneau est caché",
+        "suivre la visite de sécurité"
+      ]
+    ],
+    "extra": [
+      "le stylo",
+      "le dossier",
+      "le formulaire",
+      "l’enveloppe",
+      "le timbre",
+      "la signature",
+      "le tampon",
+      "le classeur",
+      "l’agenda",
+      "le crayon",
+      "le clavier",
+      "la clé USB",
+      "l’imprimante",
+      "le téléphone",
+      "la tablette",
+      "le chargeur",
+      "la caméra",
+      "le casque audio",
+      "la télévision",
+      "l’appareil photo",
+      "la veste",
+      "le pantalon",
+      "la chemise",
+      "le pull",
+      "les chaussures",
+      "le short",
+      "la casquette",
+      "le manteau",
+      "les gants",
+      "l’écharpe"
+    ]
   }
 }
