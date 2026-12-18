@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 14297,
-    "visually_reviewed": 10756,
+    "total": 14298,
+    "visually_reviewed": 10757,
     "pending": 0,
     "not_started": 3541,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 180,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6896,
+      "TCF": 6897,
       "Vocabulaire": 2224,
       "Vie scolaire": 826
     }
@@ -252597,6 +252597,39 @@
         "vert"
       ],
       "review_note": "La patiente présente sa main droite. La médecin la soutient par-dessous. Le bandage est au poignet de la patiente."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/093-b-main-prenant-la-boite-moyenne.webp",
+      "sha256": "218c4cfa6cf5cbde9c857a73ae261d9e4c74626c956242e005f6ff3ebb31bd7a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "093 b main prenant la boite moyenne",
+      "previous_keywords": "093 b main prenant la boite moyenne",
+      "current_label": "Un homme soulève la boîte de taille moyenne",
+      "current_keywords": "homme chemise beige sac dos boîtes colis cartons trois tailles petite moyenne grande soulever mains comptoir boutique étagères fenêtre",
+      "visual_label": "Un homme soulève la boîte de taille moyenne",
+      "visual_keywords": [
+        "homme",
+        "chemise",
+        "beige",
+        "sac",
+        "dos",
+        "boîtes",
+        "colis",
+        "cartons",
+        "trois",
+        "tailles",
+        "petite",
+        "moyenne",
+        "grande",
+        "soulever",
+        "mains",
+        "comptoir",
+        "boutique",
+        "étagères",
+        "fenêtre"
+      ],
+      "review_note": "La main droite soutient le carton moyen par-dessous. La main gauche le stabilise par le haut. Le petit et le grand cartons restent sur le comptoir."
     }
   ]
 }
