@@ -646,5 +646,653 @@
       "le sandwich",
       "le beurre"
     ]
+  },
+  "a2-l07": {
+    "alt": "Karim apprend à danser en couple.",
+    "title": "Faire de nouvelles rencontres",
+    "cases": [
+      [
+        "la danse",
+        "la salle de sport",
+        "rejoindre un cours de danse",
+        "la salle de sport est fermée",
+        "retrouver le groupe au parc"
+      ],
+      [
+        "le jeu de cartes",
+        "la table",
+        "participer à un jeu de cartes",
+        "la table est déjà pleine",
+        "former un deuxième groupe"
+      ],
+      [
+        "le football",
+        "le stade",
+        "jouer au football avec les voisins",
+        "le stade est en travaux",
+        "réserver le terrain du quartier"
+      ],
+      [
+        "la lecture",
+        "la bibliothèque",
+        "créer un club de lecture",
+        "la bibliothèque ferme tôt",
+        "commencer la rencontre à midi"
+      ],
+      [
+        "la chanteuse",
+        "le concert",
+        "rencontrer la chanteuse du quartier",
+        "le concert est annulé",
+        "proposer une rencontre au café"
+      ],
+      [
+        "le vélo",
+        "le casque",
+        "rejoindre un groupe à vélo",
+        "le casque est trop petit",
+        "emprunter un casque adapté"
+      ],
+      [
+        "la peinture",
+        "le pinceau",
+        "essayer la peinture en groupe",
+        "le pinceau est trop fin",
+        "demander un pinceau large"
+      ],
+      [
+        "la promenade",
+        "la pluie",
+        "faire une promenade avec le club",
+        "la pluie tombe sans arrêt",
+        "proposer une sortie au musée"
+      ],
+      [
+        "le billard",
+        "le café",
+        "jouer au billard avec des amis",
+        "le café est complet",
+        "réserver pour le lendemain"
+      ],
+      [
+        "la natation",
+        "la piscine",
+        "rencontrer le club de natation",
+        "la piscine est fermée le lundi",
+        "venir le mardi"
+      ]
+    ],
+    "extra": [
+      "la poste",
+      "la banque",
+      "la mairie",
+      "la pharmacie",
+      "le cinéma",
+      "la fontaine",
+      "le parc",
+      "l’école",
+      "la boulangerie",
+      "l’hôpital",
+      "le dessin",
+      "le jardinage",
+      "la couture",
+      "le tricot",
+      "le puzzle",
+      "le bricolage",
+      "le karaoké",
+      "la photographie",
+      "le jeu de société",
+      "le pique-nique",
+      "la guitare",
+      "le piano",
+      "la trompette",
+      "le violon",
+      "la flûte",
+      "le tambour",
+      "le saxophone",
+      "la batterie",
+      "la harpe",
+      "l’accordéon"
+    ]
+  },
+  "a2-l08": {
+    "alt": "Sara prépare la décoration de la fête.",
+    "title": "Organiser une fête",
+    "cases": [
+      [
+        "la décoration de fête",
+        "la fenêtre",
+        "installer la décoration de fête",
+        "la fenêtre est trop haute",
+        "décorer la porte"
+      ],
+      [
+        "le gâteau",
+        "le four",
+        "préparer un gâteau pour les invités",
+        "le four ne chauffe plus",
+        "commander un dessert"
+      ],
+      [
+        "la guitare",
+        "la corde",
+        "jouer de la guitare à la fête",
+        "une corde est cassée",
+        "remplacer la corde avant le concert"
+      ],
+      [
+        "la terrasse",
+        "le vent",
+        "dresser les tables sur la terrasse",
+        "le vent souffle fort",
+        "servir le repas à l’intérieur"
+      ],
+      [
+        "le jus d’orange",
+        "le verre",
+        "servir du jus d’orange",
+        "un verre est fêlé",
+        "utiliser les gobelets"
+      ],
+      [
+        "le barbecue",
+        "le bois",
+        "allumer le barbecue",
+        "le bois est humide",
+        "cuire les légumes à la poêle"
+      ],
+      [
+        "le spectacle",
+        "la scène",
+        "préparer un spectacle",
+        "la scène est trop petite",
+        "réduire le décor"
+      ],
+      [
+        "la photo",
+        "l’appareil photo",
+        "prendre une photo de groupe",
+        "l’appareil photo est déchargé",
+        "utiliser un téléphone"
+      ],
+      [
+        "la salade",
+        "le saladier",
+        "faire une salade pour dix personnes",
+        "le saladier est trop petit",
+        "partager la salade dans deux plats"
+      ],
+      [
+        "l’invitation",
+        "l’enveloppe",
+        "envoyer une invitation",
+        "l’enveloppe est déchirée",
+        "remettre la carte en main propre"
+      ]
+    ],
+    "extra": [
+      "le piano",
+      "la trompette",
+      "le violon",
+      "la flûte",
+      "le tambour",
+      "le saxophone",
+      "la batterie",
+      "la harpe",
+      "l’accordéon",
+      "le tambourin",
+      "le lait",
+      "le café",
+      "le thé",
+      "la citronnade",
+      "la tisane",
+      "le chocolat chaud",
+      "l’eau gazeuse",
+      "le sirop",
+      "la limonade",
+      "le smoothie",
+      "la tasse",
+      "la cuillère",
+      "la casserole",
+      "la louche",
+      "le couteau",
+      "la fourchette",
+      "le bol",
+      "l’assiette",
+      "la poêle",
+      "la spatule"
+    ]
+  },
+  "a2-l09": {
+    "alt": "Lina organise une vente de livres à l’école.",
+    "title": "Participer à la vie de l’école",
+    "cases": [
+      [
+        "le livre",
+        "la table",
+        "vendre des livres à la fête de l’école",
+        "la table est trop petite",
+        "installer une deuxième table"
+      ],
+      [
+        "le dessin",
+        "le mur",
+        "exposer un dessin de la classe",
+        "le mur est déjà couvert",
+        "poser le dessin sur un chevalet"
+      ],
+      [
+        "le journal",
+        "l’imprimante",
+        "distribuer le journal de l’école",
+        "l’imprimante est bloquée",
+        "publier le journal en ligne"
+      ],
+      [
+        "la kermesse",
+        "le gymnase",
+        "organiser une kermesse",
+        "le gymnase est en travaux",
+        "réserver la salle des fêtes"
+      ],
+      [
+        "le théâtre",
+        "le rideau",
+        "présenter une pièce de théâtre",
+        "le rideau ne ferme pas",
+        "jouer sans rideau"
+      ],
+      [
+        "le concert",
+        "le piano",
+        "préparer le concert des élèves",
+        "le piano est mal accordé",
+        "demander un clavier électrique"
+      ],
+      [
+        "la photo",
+        "la maîtresse",
+        "préparer la photo de classe",
+        "la maîtresse est absente",
+        "fixer une autre date"
+      ],
+      [
+        "la bibliothèque",
+        "l’étagère",
+        "ranger la bibliothèque de l’école",
+        "une étagère est cassée",
+        "prévenir le concierge"
+      ],
+      [
+        "le gâteau",
+        "le couteau",
+        "partager un gâteau à la fête",
+        "le couteau manque",
+        "demander des parts à la boulangerie"
+      ],
+      [
+        "le ballon",
+        "le filet",
+        "organiser un jeu de ballon",
+        "le filet est troué",
+        "emprunter le filet du club"
+      ]
+    ],
+    "extra": [
+      "la trousse",
+      "la règle",
+      "le cahier",
+      "la gomme",
+      "le cartable",
+      "la feuille de papier",
+      "la calculatrice",
+      "le tableau blanc",
+      "la craie",
+      "le feutre",
+      "le stylo",
+      "le dossier",
+      "le formulaire",
+      "l’enveloppe",
+      "le timbre",
+      "la signature",
+      "la photocopie",
+      "le tampon",
+      "le classeur",
+      "le calendrier",
+      "le clavier",
+      "la clé USB",
+      "le téléphone",
+      "la tablette",
+      "le chargeur",
+      "la caméra",
+      "le casque audio",
+      "la télévision",
+      "l’appareil photo",
+      "l’écran"
+    ]
+  },
+  "a2-l10": {
+    "alt": "Karim trie les vêtements pour une association.",
+    "title": "Proposer son aide à une association",
+    "cases": [
+      [
+        "le pull",
+        "le carton",
+        "trier les pulls pour une association",
+        "le carton est plein",
+        "ouvrir un autre carton"
+      ],
+      [
+        "la soupe",
+        "la casserole",
+        "distribuer de la soupe",
+        "la casserole est trop petite",
+        "préparer deux portions à la fois"
+      ],
+      [
+        "le vélo",
+        "le pneu",
+        "réparer un vélo pour une famille",
+        "le pneu est crevé",
+        "demander un pneu de rechange"
+      ],
+      [
+        "le livre",
+        "l’étagère",
+        "donner un livre à une association",
+        "l’étagère est pleine",
+        "apporter le livre au prochain marché"
+      ],
+      [
+        "la couverture",
+        "le sac de course",
+        "collecter des couvertures",
+        "le sac de course est déchiré",
+        "prendre une caisse"
+      ],
+      [
+        "le jardin",
+        "la pelle",
+        "aider au jardin partagé",
+        "la pelle est cassée",
+        "emprunter des outils"
+      ],
+      [
+        "le jouet",
+        "la pile",
+        "tester un jouet avant de le donner",
+        "la pile est usée",
+        "changer la pile"
+      ],
+      [
+        "la table",
+        "la camionnette",
+        "livrer une table à une famille",
+        "la camionnette est réservée",
+        "décaler la livraison"
+      ],
+      [
+        "le pain",
+        "la boulangerie",
+        "récupérer du pain pour le foyer",
+        "la boulangerie est fermée",
+        "contacter une autre boulangerie"
+      ],
+      [
+        "la promenade",
+        "le parc",
+        "accompagner un groupe en promenade",
+        "le parc est inaccessible",
+        "choisir un chemin au bord du lac"
+      ]
+    ],
+    "extra": [
+      "la veste",
+      "le pantalon",
+      "la chemise",
+      "les chaussures",
+      "le short",
+      "la casquette",
+      "le manteau",
+      "les gants",
+      "l’écharpe",
+      "le bonnet",
+      "la vendeuse",
+      "le boulanger",
+      "le médecin",
+      "le serveur",
+      "la journaliste",
+      "le cuisinier",
+      "le facteur",
+      "le menuisier",
+      "le jardinier",
+      "le peintre",
+      "la poste",
+      "la banque",
+      "la mairie",
+      "la pharmacie",
+      "la bibliothèque",
+      "le cinéma",
+      "la piscine",
+      "la fontaine",
+      "l’école",
+      "l’hôpital"
+    ]
+  },
+  "a2-l11": {
+    "alt": "Sara présente la carte à un client.",
+    "title": "Se renseigner au restaurant",
+    "cases": [
+      [
+        "le menu",
+        "les lunettes",
+        "lire le menu du jour",
+        "les lunettes sont restées à la maison",
+        "demander une carte en gros caractères"
+      ],
+      [
+        "la pizza",
+        "le four",
+        "commander une pizza",
+        "le four est en panne",
+        "choisir un plat froid"
+      ],
+      [
+        "la soupe",
+        "la cuillère",
+        "goûter la soupe",
+        "la cuillère manque",
+        "demander des couverts"
+      ],
+      [
+        "le café",
+        "la tasse",
+        "servir le café",
+        "la tasse est fendue",
+        "remplacer la tasse"
+      ],
+      [
+        "le poisson",
+        "le citron",
+        "assaisonner le poisson",
+        "le citron est trop sec",
+        "proposer une sauce aux herbes"
+      ],
+      [
+        "la salade",
+        "la tomate",
+        "commander une salade",
+        "la tomate ne plaît pas à tout le monde",
+        "servir les tomates à part"
+      ],
+      [
+        "la terrasse",
+        "la pluie",
+        "manger en terrasse",
+        "la pluie commence à tomber",
+        "réserver une table en salle"
+      ],
+      [
+        "le dessert",
+        "le chocolat",
+        "partager un dessert",
+        "le chocolat est trop amer",
+        "choisir une tarte aux fruits"
+      ],
+      [
+        "l’addition",
+        "la carte bancaire",
+        "régler la moitié de l’addition",
+        "la carte bancaire est refusée",
+        "payer en espèces"
+      ],
+      [
+        "le sandwich",
+        "le pain",
+        "emporter un sandwich",
+        "le pain est encore au four",
+        "revenir dans dix minutes"
+      ]
+    ],
+    "extra": [
+      "le saladier",
+      "la casserole",
+      "la louche",
+      "le couteau",
+      "le verre",
+      "la fourchette",
+      "le bol",
+      "l’assiette",
+      "la poêle",
+      "la spatule",
+      "le riz",
+      "le poulet",
+      "le fromage",
+      "les pâtes",
+      "le yaourt",
+      "le beurre",
+      "le miel",
+      "les frites",
+      "le croissant",
+      "le saumon",
+      "le lait",
+      "le thé",
+      "le jus d’orange",
+      "la citronnade",
+      "la tisane",
+      "le chocolat chaud",
+      "l’eau gazeuse",
+      "le sirop",
+      "la limonade",
+      "le smoothie"
+    ]
+  },
+  "a2-l12": {
+    "alt": "Lina se renseigne sur un cours de poterie.",
+    "title": "S’inscrire à un atelier",
+    "cases": [
+      [
+        "le vase",
+        "le formulaire",
+        "fabriquer un vase en cours de poterie",
+        "le formulaire est incomplet",
+        "ajouter son numéro de téléphone"
+      ],
+      [
+        "la guitare",
+        "le calendrier",
+        "essayer un cours de guitare",
+        "le calendrier ne donne pas les horaires",
+        "appeler le professeur"
+      ],
+      [
+        "le dessin",
+        "le crayon",
+        "faire un stage de dessin",
+        "le crayon est cassé",
+        "demander du matériel"
+      ],
+      [
+        "le yoga",
+        "le tapis",
+        "essayer le yoga",
+        "le tapis est trop court",
+        "réserver un grand tapis"
+      ],
+      [
+        "la danse",
+        "les chaussures",
+        "rejoindre un atelier de danse",
+        "les chaussures glissent",
+        "apporter des baskets propres"
+      ],
+      [
+        "la couture",
+        "les ciseaux",
+        "apprendre la couture",
+        "les ciseaux ne coupent plus",
+        "emprunter des ciseaux"
+      ],
+      [
+        "la peinture",
+        "le tablier",
+        "suivre un cours de peinture",
+        "le tablier est trop grand",
+        "demander une autre taille"
+      ],
+      [
+        "la photographie",
+        "l’appareil photo",
+        "découvrir la photographie",
+        "l’appareil photo coûte cher",
+        "louer le matériel pour la séance"
+      ],
+      [
+        "le piano",
+        "la salle de sport",
+        "prendre une leçon de piano",
+        "la salle de sport voisine est bruyante",
+        "choisir une salle plus calme"
+      ],
+      [
+        "la natation",
+        "le bonnet",
+        "essayer la natation",
+        "le bonnet de bain est obligatoire",
+        "acheter un bonnet à l’accueil"
+      ]
+    ],
+    "extra": [
+      "la lecture",
+      "le jardinage",
+      "le tricot",
+      "le puzzle",
+      "le jeu de cartes",
+      "le billard",
+      "le bricolage",
+      "la promenade",
+      "le karaoké",
+      "le jeu de société",
+      "la trousse",
+      "la règle",
+      "le cahier",
+      "la gomme",
+      "le cartable",
+      "le livre",
+      "la feuille de papier",
+      "la calculatrice",
+      "le tableau blanc",
+      "la craie",
+      "le football",
+      "la gymnastique",
+      "le tennis",
+      "le ski",
+      "le judo",
+      "la boxe",
+      "le cyclisme",
+      "la course",
+      "le hockey",
+      "l’escalade"
+    ]
   }
 }

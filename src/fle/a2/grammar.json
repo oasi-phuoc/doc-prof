@@ -40,5 +40,47 @@
     "Entre amis qui se tutoient. … sais que @P ?|Tu|Vous|Toi",
     "À deux voisins. Est-ce que … voulez @A ?|vous|tu|nous",
     "Formule polie avec vous. … m’aider à @B ?|Pourriez-vous|Peux-tu|Pourrais-vous"
+  ],
+  "a2-l07": [
+    "Pour @A, je vais au club. J’… vais à pied.|y|en|le",
+    "Nous allons au centre pour @B. Nous … retrouvons nos amis.|y|le|lui",
+    "@N va à la réunion pour @A. Où placer « y » ? …|On y va ensemble.|On va y ensemble.|Y on va ensemble.",
+    "Pour @B, vous passez au bureau. Vous allez … rester longtemps ?|y|en|lui",
+    "On se retrouve au parc pour parler de ce projet. Pour @A, je peux … aller avec vous ?|y|lui|le"
+  ],
+  "a2-l08": [
+    "Pour @A, nous … besoin de vous demain. (avoir)|aurons|avons eu|aurez",
+    "Samedi, vous … @B. (pouvoir)|pourrez|pourrons|pourriez",
+    "Demain, @N … comment @A. (expliquer)|expliquera|expliqueras|expliquons",
+    "Pour @B, je … un peu plus tôt demain. (venir)|viendrai|viendras|venais",
+    "Nos amis … nous aider à @A. (aller au futur simple)|iront|irons|irez"
+  ],
+  "a2-l09": [
+    "Voici la classe … veut @A.|qui|que|qu’",
+    "Le projet … nous préparons consiste à @A.|que|qui|qu’",
+    "Voici la solution … propose @N pour @B.|que|qui|qu’",
+    "Les parents … viennent nous aider savent que @P.|qui|que|qu’",
+    "Pour @B, voici le matériel …il faut apporter.|qu’|qui|que"
+  ],
+  "a2-l10": [
+    "Pour @A, vous … demandé des renseignements ?|avez|êtes|avons",
+    "@N … téléphoné à l’association pour @B ?|a|est|as",
+    "Qui a … que @P ?|signalé|signaler|signalez",
+    "Où … trouvé les informations pour @A ?|avez-vous|êtes-vous|avons-vous",
+    "Pour @B, à qui les bénévoles … posé la question ?|ont-ils|sont-ils|a-t-il"
+  ],
+  "a2-l11": [
+    "On attend encore. On est ici … midi pour @A.|depuis|dans|pendant",
+    "Pour @B, revenez … dix minutes à partir de maintenant.|dans|depuis|il y a",
+    "On a appelé … deux heures, à 10 h. Il est midi. On voulait @A.|il y a|dans|depuis",
+    "Pour @B, nous avons travaillé de 10 h à midi, donc … deux heures.|pendant|dans|depuis",
+    "@N vient d’apprendre que @P. Le serveur va revenir … quelques minutes.|dans|depuis|il y a"
+  ],
+  "a2-l12": [
+    "Pour @A, je prends le formulaire. Je … remplis.|le|la|les",
+    "Pour @B, je note la date. Je … vérifie.|la|le|les",
+    "@N veut @A. Je connais les horaires et je … donne à @N.|les|le|la",
+    "Voici la réponse pour @B. Je …envoie par courriel.|l’|la|les",
+    "Pour @A, vous choisissez un atelier. Vous … réservez pour samedi.|le|les|la"
   ]
 }
