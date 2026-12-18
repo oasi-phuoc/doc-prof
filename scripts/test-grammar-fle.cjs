@@ -523,18 +523,21 @@ test('A2 · les 24 leçons disposent de documents, de médias et de choix cohér
   assert.equal(messages.size, 24)
 })
 
-test('A2 · chaque dessin du parcours est distinct, transparent et référencé dans la galerie', () => {
+for (const [level, directory, minimum] of [
+  ['A1', '/lib/images/fle/parcours/', 46],
+  ['A2', '/lib/images/grammaire/fle/parcours/a2-', 24],
+]) test(level + ' · chaque dessin du parcours est distinct, transparent et référencé dans la galerie', () => {
   const { lessonBank } = load(root + '/src/fle/enchante/bank')
   const gallery = new Map(require('../src/gallery/catalog.generated.json').map(entry => [entry.src, entry]))
   const paths = new Set()
   const hashes = new Set()
-  for (const { id } of courses.filter(c => c.level === 'A2')) {
+  for (const { id } of courses.filter(c => c.level === level)) {
     const bank = lessonBank('fle-' + id)
     for (const { image } of bank.images) paths.add(image)
     for (const { id } of bank.supports('task')) paths.add(bank.situation(id).image)
   }
   for (const src of paths) {
-    if (!src.startsWith('/lib/images/grammaire/fle/parcours/a2-')) continue
+    if (!src.startsWith(directory)) continue
     const data = fs.readFileSync(root + '/public' + src)
     assert.equal(gallery.get(src)?.bytes, data.length, src)
     assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8X', src)
@@ -543,7 +546,7 @@ test('A2 · chaque dessin du parcours est distinct, transparent et référencé 
     assert.ok(!hashes.has(hash), src)
     hashes.add(hash)
   }
-  assert.ok(hashes.size >= 24)
+  assert.ok(hashes.size >= minimum)
 })
 
 test('Chaque notion mène à une transformation et à une production distinctes du QCM', () => {

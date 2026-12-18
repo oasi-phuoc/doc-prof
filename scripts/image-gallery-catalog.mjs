@@ -99,6 +99,12 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       labels: [scene.alt], types: ['Scène'], themes: ['Grammaire', 'FLE A1'], keywords: [scene.title, scene.reading.genre],
     })
   }
+  for (const words of Object.values(read(root, 'src/fle/parcours/mots.json', {}))) {
+    for (const [word, image] of words) {
+      if (!image.startsWith('/lib/images/fle/parcours/')) continue
+      add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Vocabulaire'] })
+    }
+  }
   for (const [word, [image]] of Object.entries(read(root, 'src/fle/a2/words.json', {}))) {
     if (image.startsWith('/lib/images/grammaire/fle/parcours/a2-mot-')) {
       add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A2'], keywords: ['Vocabulaire'] })
