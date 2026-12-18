@@ -6,7 +6,7 @@ import { bankOf, sample, type Draw, type Selection } from './bank'
 import { isPilotPage, nextPerson, personFor, spellingScript } from './inscription'
 import './fields.css'
 
-function Listen({ text }: { text: string }) {
+function Listen({ text, dialogue = false, onStart }: { text: string; dialogue?: boolean; onStart?: () => void }) {
   const voice = useRef<SpeechSynthesisUtterance | undefined>(undefined)
   const [playing, setPlaying] = useState(false)
   const [error, setError] = useState(false)
@@ -23,27 +23,37 @@ function Listen({ text }: { text: string }) {
       setPlaying(false)
       return
     }
-    const clip = new SpeechSynthesisUtterance(text)
-    clip.lang = 'fr-FR'
-    clip.rate = 0.78
-    function finish(failed: boolean) {
-      if (voice.current !== clip) return
-      voice.current = undefined
-      setPlaying(false)
-      setError(failed)
+    onStart?.()
+    const synth = window.speechSynthesis
+    const voices = synth.getVoices().filter(v => /^fr(-|$)/i.test(v.lang))
+    const lines = text.split(' — ')
+    function speak(index: number) {
+      const clip = new SpeechSynthesisUtterance(lines[index]!)
+      clip.lang = 'fr-FR'
+      clip.rate = 0.78
+      const speaker = voices[index % 2] ?? voices[0]
+      if (speaker) clip.voice = speaker
+      function finish(failed: boolean) {
+        if (voice.current !== clip) return
+        if (!failed && index + 1 < lines.length) return speak(index + 1)
+        voice.current = undefined
+        setPlaying(false)
+        setError(failed)
+      }
+      clip.onend = () => finish(false)
+      clip.onerror = () => finish(true)
+      voice.current = clip
+      synth.speak(clip)
     }
-    clip.onend = () => finish(false)
-    clip.onerror = () => finish(true)
     setError(false)
-    voice.current = clip
     setPlaying(true)
-    window.speechSynthesis.speak(clip)
+    speak(0)
   }
   return <>
     {typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined' &&
-      <button type="button" className="button secondary" onClick={play}>{playing ? 'Arrêter la lecture' : 'Écouter le message'}</button>}
+      <button type="button" className="button secondary" onClick={play}>{playing ? 'Arrêter la lecture' : dialogue ? 'Écouter le dialogue · voix de l’appareil' : 'Écouter le message'}</button>}
     {error && <p role="status">Lecture vocale indisponible. Vous pouvez lire le message à voix haute.</p>}
-    <details><summary>Message à lire par l’enseignant</summary><p>{text}</p></details>
+    <details><summary>{dialogue ? 'Lire le dialogue' : 'Message à lire par l’enseignant'}</summary><p>{text}</p></details>
   </>
 }
 
@@ -82,11 +92,19 @@ export function RowFields({ rows, prompts, label = 'Question', compact, onChange
 }
 
 export function EncounterFields({ draw, other = [], otherKey, onOther, onChange, compact }: Props) {
-  const { drawSelection, images, message, practiceRows, reading, supports } = bankOf(draw)
+  const player = useRef<HTMLAudioElement>(null)
+  const [stopMessage, setStopMessage] = useState(0)
+  const [stopModel, setStopModel] = useState(0)
+  const { drawSelection, images, message, practiceRows, reading, supports, situation, questionRow } = bankOf(draw)
   const { exercise, selection, avoir } = draw
   const { rows, id } = selection
   const profile = personFor(id)
   const sources = supports(exercise)
+  const recorded = draw.topic === 'fle-a1-l01' && id && ['classe', 'badge', 'photo'].includes(id)
+  const model = (exercise === 'PO' || exercise === 'task') && id ? situation(id).oralModel : ''
+  const exchanges = exercise === 'dialogue' && rows
+    ? rows.map(i => questionRow(draw, i).slice(0, 2).join(' — ')).join(' — ')
+    : ''
   const prompts = rows ? practiceRows(exercise, avoir) : []
   const label = exercise === 'words' ? 'Mot' : exercise === 'write' && !draw.accord ? 'Phrase' : 'Question'
   function renew() {
@@ -115,7 +133,22 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
         return [item.word, item.image, item.audio]
       })}/>}
       {exercise === 'spelling' && profile && <Listen key={id} text={spellingScript(nextPerson(profile))}/>}
-      {selection.CO && <Listen key={id} text={message(id).text}/>}
+      {selection.CO && <Listen key={id + '-' + stopMessage} text={message(id).text} onStart={() => {
+        player.current?.pause()
+        setStopModel(n => n + 1)
+      }}/>}
+      {model && recorded ? <div key={id}>
+        <strong>Exemple de dialogue · ElevenLabs V4</strong>
+        <audio controls preload="none" aria-label="Écouter le dialogue"
+          ref={player} onPlay={() => setStopMessage(n => n + 1)}
+          src={`/lib/audio/fle/a1/enchante/${id}.mp3`} />
+        {id === 'photo' && <p>Réponds à la dernière question avec l’âge de Luis.</p>}
+        <details><summary>Lire le dialogue complet</summary><p>{model}</p></details>
+      </div> : model && <Listen key={'model-' + id + '-' + stopModel} text={model} dialogue onStart={() => setStopMessage(n => n + 1)} />}
+      {exchanges && <details key={exchanges}>
+        <summary>Écouter les échanges avec les bonnes réponses</summary>
+        <Listen text={exchanges} dialogue />
+      </details>}
       {(['CO', 'CE'] as const).map(skill => {
         const picked = selection[skill]
         if (!picked) return null

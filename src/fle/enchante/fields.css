@@ -8,3 +8,4 @@
 .fle-draw fieldset button { margin-top: 8px; }
 .fle-draw summary { cursor: pointer; font-weight: 600; }
 .fle-draw details p { margin: 8px 0; line-height: 1.5; }
+.fle-draw audio { display: block; width: 100%; margin: 8px 0; }
