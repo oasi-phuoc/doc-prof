@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { accordPages, type AccordPage } from './accords'
 import { fleSkills } from '../catalog'
 import { choices, pages } from '@/grammaire/theory/fle/course'
 import { bankOf, skills, type Draw, type Practice } from './bank'
@@ -13,11 +14,39 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
-  const { images, practiceRows, pictureOptions, questionRow } = bankOf(draw)
+  const { images, pairs, practiceRows, pictureOptions, questionRow } = bankOf(draw)
   const shopping = draw.topic === 'fle-a1-l10'
   const { selection, exercise, avoir, seed } = draw
   const rows = selection.rows!
   const prompts = practiceRows(exercise, avoir)
+  const countries = draw.accord === 'nationalites'
+  if (pairs && exercise === 'words') return <>
+    <Part title="Observe les images. Lis les deux phrases de chaque ligne.">
+      <table className="fle-accords">
+        <thead><tr><th>{countries ? 'Pays' : 'Métier'}</th><th>Masculin</th><th>Féminin</th></tr></thead>
+        <tbody>{rows.map(i => {
+          const entry = pairs[i]!
+          return <tr key={i}>
+            <th scope="row"><img src={entry.image} alt={countries ? '' : entry.word}/>{countries && entry.word}</th>
+            <td>Il est <b>{entry.masculine}</b>.</td>
+            <td>Elle est <b>{entry.feminine}</b>.</td>
+          </tr>
+        })}</tbody>
+      </table>
+    </Part>
+    <Part title="Je retiens">
+      {countries ? <>
+        <p>Pour dire ma nationalité, j’utilise le verbe <b>être</b>.</p>
+        <p>Il est italien. Elle est italienne. Le mot change.</p>
+        <p>Il est suisse. Elle est suisse. Le mot reste le même.</p>
+      </> : <>
+        <p>Un vendeur, une vendeuse. Il est <b>vendeur</b>. Elle est <b>vendeuse</b>.</p>
+        <p>Un dentiste, une dentiste. Le mot <b>dentiste</b> reste le même.</p>
+      </>}
+    </Part>
+    <Part title="À deux"><p>Cache la colonne de droite. Ton partenaire lit la phrase avec « il ».
+      Dis la phrase avec « elle ». Puis changez de rôle.</p></Part>
+  </>
   if (exercise === 'words') return <>
     <Part title="Regarde les images. Lis les mots à voix haute.">
       <div className="fle-pictures">{rows.map(i => {
@@ -45,12 +74,16 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   const write = exercise === 'write'
   const dialogue = exercise === 'dialogue'
   return <>
+    {pairs && <div className="fle-document">
+      <p>{countries ? 'Les deux personnes ont la même nationalité.' : 'Les deux personnes font le même métier.'}</p>
+      <p><b>Exemple</b> · {countries ? 'Il est australien. Elle est australienne.' : 'Elle est musicienne. Il est musicien.'}</p>
+    </div>}
     <p>{write ? <><b>Complète</b> puis <b>écris</b> chaque phrase en entier.</>
-      : <><b>Coche</b> {dialogue ? 'la réponse adaptée.' : shopping ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
+      : <><b>Coche</b> {dialogue ? 'la réponse adaptée.' : pairs ? 'le mot qui convient.' : shopping ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
     {rows.map((i, n) => {
       const { prompt, options, answer } = choices(questionRow(draw, i), Math.abs(seed) + n)
       return <Part key={i} title={`${n + 1}. ${prompt}`}>
-        {write ? correction ? <p className="fle-solution">{prompt!.replace('…', answer!)}</p> : <Lines count={2} />
+        {write ? correction ? <p className="fle-solution">{prompt!.replace('…', pairs ? answer! + '.' : answer!)}</p> : <Lines count={2} />
           : <div className="fle-options">{options.map(option => <p key={option}>
             <span>{correction && answer === option ? '✓' : '□'}</span>{option}
           </p>)}</div>}
@@ -121,9 +154,11 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
 export function EncounterPage({ draw, correction }: { draw: Draw; correction: boolean }) {
   const { skill, exercise, selection, avoir } = draw
   const { title, message, reading } = bankOf(draw)
-  const label = skill ? fleSkills[skill] : pages[exercise as Practice]
+  const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
   const grammar = draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`
-  const heading = skill === 'CO' ? message(selection.id).title
+  const heading = draw.accord ? exercise === 'images' ? title : 'Le masculin et le féminin'
+    : draw.topic === 'fle-a1-l01' && (exercise === 'words' || exercise === 'images') ? 'L’identité'
+    : skill === 'CO' ? message(selection.id).title
     : skill ? reading(selection.id).title : ['text', 'write', 'scenes'].includes(exercise) ? grammar : title
   return <article className={`fle-activity fle-encounter fle-${exercise}`} lang="fr">
     <header><b>FLE A1 · {title}　/　{label}</b>

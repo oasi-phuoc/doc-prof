@@ -292,6 +292,50 @@ test('FLE · la pagination de chaque banque conserve la position du bloc et le n
   assert.equal(support.tcf.exercise.niveau, 'A1-A2')
 })
 
+test('Enchanté ! · les nationalités et les métiers ont leurs propres supports et corrigés', () => {
+  const { fleTypes } = load(root + '/src/fle/catalog')
+  const { generateFle } = load(root + '/src/fle/generate')
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const { accordTopics, accordViews } = load(root + '/src/fle/enchante/accords')
+  const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
+  const initial = generateFle({ exerciseType: 'fle-a1-l01-words' }, 12).items[0].flePage.encounter
+  const identity = lessonBank('fle-a1-l01')
+  assert.deepEqual(initial.selection.rows.map(i => identity.images[i].word), ['la carte d’identité', 'l’alphabet', 'un drapeau'])
+  for (const accord of accordTopics) {
+    const bank = lessonBank('fle-a1-l01', accord)
+    const types = fleTypes.filter(type => type.accord === accord)
+    assert.deepEqual(types.map(type => type.page), accordViews)
+    assert.equal(new Set(bank.pairs.map(entry => entry.word)).size, 50)
+    for (const entry of bank.pairs) {
+      assert.ok(fs.statSync(root + '/public' + entry.image).size > 500)
+      assert.ok(fs.statSync(root + '/public' + entry.audio).size > 500)
+    }
+    for (const type of types) {
+      const input = { domain: 'fle-a1', topic: type.topic, exerciseType: type.id }
+      const draw = generateFle(input, 12).items[0].flePage.encounter
+      assert.equal(draw.accord, accord)
+      const next = bank.drawSelection(draw.exercise, 16, {}, draw.selection)
+      assert.ok(next.rows.every(i => !draw.selection.rows.includes(i)))
+      const pinned = generateFle({ ...input, fleSelection: next }, 42).items[0].flePage.encounter
+      assert.deepEqual(pinned.selection, next)
+      const render = correction => renderToStaticMarkup(React.createElement(EncounterPage, { draw, correction }))
+      if (type.page === 'words') {
+        assert.match(render(false), /Masculin.*Féminin/s)
+      } else if (type.page === 'write') {
+        assert.equal((render(true).match(/fle-solution/g) ?? []).length, 4)
+      } else {
+        assert.equal((render(true).match(/✓/g) ?? []).length, 3)
+        assert.doesNotMatch(render(false), /✓/)
+      }
+      if (type.page === 'text') for (const [i, pair] of bank.pairs.entries()) {
+        const [prompt, answer, other, plural] = bank.questionRow(draw, i)
+        assert.equal(new Set([answer, other, plural]).size, 3)
+        assert.equal(answer, prompt.startsWith('Il est') ? pair.feminine : pair.masculine)
+      }
+    }
+  }
+})
+
 for (const topic of ['fle-a1-l01', 'fle-a1-l10']) {
   const { lessonBank } = load(root + '/src/fle/enchante/bank')
   const bank = lessonBank(topic)

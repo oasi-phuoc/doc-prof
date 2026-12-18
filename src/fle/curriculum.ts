@@ -37,7 +37,7 @@ export function fleCurriculumTopics(domain: FleDomain): Topic[] {
     ...SCHOOL_LESSONS.filter(lesson => lesson.level === level)
       .map(lesson => ({ domain, id: `vie-scolaire-${lesson.id}`, label: lesson.title })),
     // Parcours de fin d’A2. Le libellé indique le niveau d’origine de chaque support.
-    ...level === 'A2' ? SOCIETE_TOPICS.map(topic => ({ ...topic, domain })) : [],
+    ...(level === 'A2' ? SOCIETE_TOPICS.map(topic => ({ ...topic, domain })) : []),
   ]
 }
 

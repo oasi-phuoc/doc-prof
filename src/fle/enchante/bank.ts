@@ -1,3 +1,4 @@
+import { accordEntries, accordTitles, type Accord } from './accords'
 import { createRng, shuffle } from '@/math/rng'
 import type { FleActivity } from '../catalog'
 import type { GrammarSkill } from '@/grammaire/exercises/skill-banks'
@@ -28,6 +29,7 @@ export type Selection = {
 }
 export type Draw = {
   topic: string
+  accord?: Accord
   exercise: Exercise
   avoir: boolean
   selection: Selection
@@ -51,6 +53,7 @@ export function sample(length: number, count: number, seed: number, previous: nu
 type Scene = Omit<typeof situations[number], 'sheet'> & { image: string }
 type Content = {
   title: string
+  pairs?: ReturnType<typeof accordEntries>
   images: Array<typeof shopImages[number] & { group: string; secondSentence?: string }>
   dialogues: string[][]
   readings: typeof readings
@@ -61,7 +64,18 @@ type Content = {
   firstSituation: string
 }
 
-function createBank({ images, dialogues, readings, messages, situations, grammarRows, ...info }: Content) {
+function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content) {
+  function agreementRow(exercise: Exercise, index: number) {
+    const { masculine, feminine } = pairs![index]!
+    const toFeminine = (index % 2 === 0) === (exercise === 'text')
+    const prompt = toFeminine ? `Il est ${masculine}. Elle est …` : `Elle est ${feminine}. Il est …`
+    const answer = toFeminine ? feminine : masculine
+    const other = masculine === feminine ? pairs![(index + 1) % pairs!.length]![toFeminine ? 'feminine' : 'masculine']
+      : toFeminine ? masculine : feminine
+    const plural = feminine === 'aide-soignante' ? 'aides-soignantes' : feminine.replace(/^(\S+)/, '$1s')
+    return [prompt, answer, other, plural]
+  }
+
   const reading = (id?: string) => readings.find(r => r.id === id) ?? readings[0]!
   const message = (id?: string) => messages.find(r => r.id === id) ?? messages[0]!
   const situation = (id?: string) => situations.find(r => r.id === id) ?? situations[0]!
@@ -80,12 +94,14 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     if (exercise === 'dialogue') return dialogues.map(([prompt]) => prompt!)
     if (exercise === 'images' || exercise === 'words') return images.map(image => image.word)
     if (exercise === 'scenes') return images.map(image => avoir && image.secondSentence ? image.secondSentence : image.sentence)
+    if (pairs) return pairs.map((_, i) => agreementRow(exercise, i)[0]!)
     if (grammarRows) return grammarRows.map(([prompt]) => prompt!)
     return phrases.map(pair => pair[Number(avoir)]!.replace(/\[.+?\]/, '…'))
   }
 
   function questionRow(draw: Draw, index: number) {
     if (draw.exercise === 'dialogue') return dialogues[index]!
+    if (pairs) return agreementRow(draw.exercise, index)
     if (grammarRows) return grammarRows[index]!
     const verb = Number(draw.avoir)
     const text = phrases[index]![verb]!
@@ -122,7 +138,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     }
     return result
   }
-  return { ...info, images, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
+  return { ...info, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
 }
 
 export const introductions = createBank({
@@ -139,10 +155,21 @@ const shopping = createBank({
   firstWords: [0, 1, 2], firstSituation: 'veste',
 })
 
-export function lessonBank(topic: string) {
-  if (topic === 'fle-a1-l01') return introductions
+function agreementBank(accord: Accord) {
+  const entries = accordEntries(accord)
+  return createBank({
+    title: accordTitles[accord], pairs: entries, images: entries,
+    dialogues: [], readings: [], messages: [], situations: [],
+    firstWords: accord === 'metiers' ? [3, 17, 8] : [0, 1, 2], firstSituation: '',
+  })
+}
+
+const agreements = { nationalites: agreementBank('nationalites'), metiers: agreementBank('metiers') }
+
+export function lessonBank(topic: string, accord?: Accord) {
+  if (topic === 'fle-a1-l01') return accord ? agreements[accord] : introductions
   if (topic === 'fle-a1-l10') return shopping
 }
 
 // Les fiches enregistrées avant le deuxième thème ne contenaient pas de clé de leçon.
-export const bankOf = (draw: Draw) => lessonBank(draw.topic) ?? introductions
+export const bankOf = (draw: Draw) => lessonBank(draw.topic, draw.accord) ?? introductions

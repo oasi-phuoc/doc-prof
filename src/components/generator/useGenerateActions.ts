@@ -371,7 +371,7 @@ export function useGenerateActions({
       return setPageBlock(page, targetBlock, { contentSeed: drawSeed, fleSelection: undefined, libreItems: undefined })
     }
     const exercise = fle && exerciseOf(fle)
-    const bank = fle && lessonBank(fle.topic)
+    const bank = fle && lessonBank(fle.topic, fle.accord)
     if (bank && exercise && !block.fleResourceKey && !hasLockedItems(block) && !half) {
       const previous = renderedActivity(page, index, targetBlock)?.items[0]?.flePage?.encounter?.selection
         ?? bank.drawSelection(exercise, seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP + (block.contentSeed ?? 0), block.fleSelection)

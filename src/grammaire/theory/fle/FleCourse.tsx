@@ -1,3 +1,4 @@
+import { accordPages, accordTitles, accordTopics, accordViews, type Accord, type AccordPage } from '@/fle/enchante/accords'
 import { lessonBank, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
 import { EncounterFields } from '@/fle/enchante/EncounterFields'
 import { EncounterPage } from '@/fle/enchante/EncounterPage'
@@ -12,8 +13,16 @@ import { grammarChoices, skills, type FleChoice } from './banks'
 import type { GrammarSkill } from '../../exercises/skill-banks'
 import './fle-course.css'
 
-function drawKey(topic: string, exercise: Exercise, avoir: boolean) {
-  return topic + '-' + exercise + (avoir ? '-avoir' : '')
+function drawKey(topic: string, exercise: Exercise, avoir: boolean, accord?: Accord) {
+  return [topic, accord, exercise, avoir].join('-')
+}
+
+function lessonSteps(lesson: Course): { page: Page; sheet: Sheet; accord?: Accord }[] {
+  const steps = sequence(lesson)
+  if (lesson.id !== 'a1-l01') return steps
+  // Les situations de communication réutilisent les trois sous-thèmes en fin de dossier.
+  const practice = accordTopics.flatMap(accord => accordViews.map(page => ({ accord, page, sheet: lesson.sheets[0]! })))
+  return [...steps.slice(0, -2), ...practice, ...steps.slice(-2)]
 }
 
 const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
@@ -39,23 +48,25 @@ type CourseProps = {
 export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw }: CourseProps & { onClose?: () => void }) {
   const [lesson, setLesson] = useState(initialLesson ?? courses.find(l => l.id === position?.lessonId) ?? courses[0])
   const [focus, setFocus] = useState<GrammarSkill | ''>('')
-  const [index, setIndex] = useState(position?.index ?? 0)
+  const [index, setIndex] = useState(() => initialDraw?.accord
+    ? Math.max(0, lessonSteps(lesson).findIndex(s => s.accord === initialDraw.accord && s.page === initialDraw.exercise))
+    : position?.index ?? 0)
   const [skill, setSkill] = useState<GrammarSkill>(position?.skill ?? 'CO')
   const [b1, setB1] = useState(position?.b1 ?? false)
   const [bank, setBank] = useState(!!position)
   const [variant, setVariant] = useState(0)
   const [draws, setDraws] = useState<Record<string, Draw>>(() => initialDraw
-    ? { [drawKey(initialDraw.topic ?? 'fle-a1-l01', initialDraw.exercise, initialDraw.avoir)]: initialDraw } : {})
+    ? { [drawKey(initialDraw.topic ?? 'fle-a1-l01', initialDraw.exercise, initialDraw.avoir, initialDraw.accord)]: initialDraw } : {})
   const [correction, setCorrection] = useState(false)
   const [step, setStep] = useState(-1)
   const [printAll, setPrintAll] = useState(false)
   const [printing, setPrinting] = useState(false)
   const [error, setError] = useState('')
   const viewport = useRef<HTMLDivElement>(null)
-  const steps = sequence(lesson)
-  const { page, sheet } = steps[index]
+  const steps = lessonSteps(lesson)
+  const { page, sheet, accord } = steps[index]
   const part = parts.find(p => p.views.includes(page))!
-  const grammar = part.views.includes('theory')
+  const grammar = !accord && part.views.includes('theory')
   const showBank = bank || b1
   const presenting = page === 'theory' && !showBank && step >= 0
   const canBrowse = part.views.includes('task') || (grammar && grammarChoices(sheet).length > 0)
@@ -63,15 +74,16 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const topic = 'fle-' + lesson.id
   const enriched = lessonBank(topic)
   const shopping = topic === 'fle-a1-l10'
-  function lessonDraw(view: Page, notion: Sheet): Draw | undefined {
-    if (!enriched || view === 'guide' || view === 'theory') return
+  function lessonDraw(view: Page, notion: Sheet, practice?: Accord): Draw | undefined {
+    const source = lessonBank(topic, practice)
+    if (!source || view === 'guide' || view === 'theory') return
     const avoir = notion.id === 'a1-l01-2'
-    const initial = view === 'words' ? { rows: enriched.firstWords } : view === 'task' ? { id: enriched.firstSituation } : {}
-    return draws[drawKey(topic, view, avoir)] ?? {
-      topic, exercise: view, avoir, seed: variant, selection: enriched.drawSelection(view, variant, initial),
+    const initial = view === 'words' ? { rows: source.firstWords } : view === 'task' ? { id: source.firstSituation } : {}
+    return draws[drawKey(topic, view, avoir, practice)] ?? {
+      topic, accord: practice, exercise: view, avoir, seed: variant, selection: source.drawSelection(view, variant, initial),
     }
   }
-  const current = lessonDraw(page, sheet)
+  const current = lessonDraw(page, sheet, accord)
   const task = lessonDraw('task', lesson.sheets[0]!)
   const scene = task && enriched?.situation(task.selection.id)
   const guide = scene && enriched ? {
@@ -118,9 +130,9 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
     setError('')
   }
 
-  function changeView(view: Page, notion?: Sheet) {
+  function changeView(view: Page, notion?: Sheet, practice?: Accord) {
     setBank(false)
-    const i = steps.findIndex(s => s.page === view && (!notion || s.sheet === notion))
+    const i = steps.findIndex(s => s.accord === practice && s.page === view && (!notion || s.sheet === notion))
     if (i !== -1) setIndex(i)
   }
 
@@ -166,10 +178,18 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
             </select>
           </label>
           <p>{lesson.topic}</p>
-          <nav aria-label="Parties de la leçon">
+          {lesson.id === 'a1-l01' && <label>Sous-thème
+            <select value={accord ?? 'identite'} onChange={event => {
+              changeView('words', undefined, accordTopics.find(id => id === event.target.value))
+            }}>
+              <option value="identite">1. L’identité</option>
+              {accordTopics.map((id, i) => <option key={id} value={id}>{i + 2}. {accordTitles[id]}</option>)}
+            </select>
+          </label>}
+          {!accord && <nav aria-label="Parties de la leçon">
             {parts.map(p => <button type="button" key={p.label} aria-pressed={part === p}
               onClick={() => changeView(p.views[0])}>{p.label}</button>)}
-          </nav>
+          </nav>}
           {grammar && lesson.sheets.length > 1 &&
             <label>Notion
               <select value={sheet.id} onChange={event => changeView(page, lesson.sheets.find(s => s.id === event.target.value))}>
@@ -183,8 +203,9 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
             }}>{bank ? 'Retour aux fiches' : grammar ? 'Exercices de la notion' : 'Supports de la leçon'}</button>}
           {!bank && <>
             <label>Fiche
-              <select value={page} onChange={event => changeView(event.target.value as Page, sheet)}>
-                {part.views.map(view => <option key={view} value={view}>{pages[view]}</option>)}
+              <select value={page} onChange={event => changeView(event.target.value as Page, sheet, accord)}>
+                {accord ? accordViews.map((view: AccordPage) => <option key={view} value={view}>{accordPages[view]}</option>)
+                  : part.views.map(view => <option key={view} value={view}>{pages[view]}</option>)}
               </select>
             </label>
             {page === 'theory' && <>
@@ -209,7 +230,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               <button type="button" aria-label="Fiche suivante" disabled={index === steps.length - 1} onClick={() => setIndex(index + 1)}>→</button>
             </div>}
             {current && <EncounterFields compact draw={current} onChange={(selection, renew) => {
-              setDraws(previous => ({ ...previous, [drawKey(current.topic, current.exercise, current.avoir)]: {
+              setDraws(previous => ({ ...previous, [drawKey(current.topic, current.exercise, current.avoir, current.accord)]: {
                 ...current, selection, seed: renew ? randomSeed() : current.seed,
               } }))
             }} />}
@@ -233,8 +254,8 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
           onUse={(choice, wholeLevel) => onUse(choice, { lessonId: lesson.id, index, skill, b1, selection: choice.key, wholeLevel })} />
           : <div className="fle-stack" data-explain={presenting && !printing ? presentation[step][0] : undefined}>
           {(printAll ? steps.slice(1) : [steps[index]]).map(s => {
-            const key = s.sheet.id + s.page
-            const draw = lessonDraw(s.page, s.sheet)
+            const key = s.sheet.id + (s.accord ?? '') + s.page
+            const draw = lessonDraw(s.page, s.sheet, s.accord)
             if (!draw) return <FlePage key={key} {...s} lesson={s.page === 'guide' ? guide : lesson} focus={printAll ? undefined : focus}
               variant={variant} correction={!printAll && showAnswers} />
             const faces = draw.exercise === 'task' ? !printAll && focus ? [focus] : encounterSkills : [undefined]

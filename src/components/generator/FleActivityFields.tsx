@@ -1,3 +1,4 @@
+import { accordTitles, accordTopics } from '@/fle/enchante/accords'
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
 import { lessonBank, exerciseOf, type Draw } from '@/fle/enchante/bank'
 import { randomSeed } from '@/math/rng'
@@ -18,13 +19,14 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   activity: FleActivity; block: ExerciseBlock; update: (patch: Partial<ExerciseBlock>) => void
 }) {
   const [open, setOpen] = useState(false)
-  const types = fleTypes.filter(type => type.topic === activity.topic)
+  const lessonTypes = fleTypes.filter(type => type.topic === activity.topic)
+  const types = lessonTypes.filter(type => type.accord === activity.accord)
   const groups = [...new Set(types.map(type => type.category))]
-  const grammar = activity.category === 'Grammaire' && activity.kind !== 'skill'
+  const grammar = !activity.accord && activity.category === 'Grammaire' && activity.kind !== 'skill'
   const sheet = grammar ? activity.sheet : undefined
   const local = types.filter(type => type.category === activity.category &&
     (!sheet || type.kind !== 'skill' && type.sheet.id === sheet.id))
-  const bank = lessonBank(activity.topic)
+  const bank = lessonBank(activity.topic, activity.accord)
   const choices = fleResources(activity).filter(c => !bank || !/^gram-ex-a1-ce-texte:A1:(enchante|achats)-/.test(c.key))
   const exercise = exerciseOf(activity)
   const selected = choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
@@ -32,7 +34,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const drill = bank && selected?.kind === 'grammar' ? selected.bank : undefined
   const drillRows = drill && items.map(item => drill.units.findIndex(unit => unit.id === item.grammar?.id))
   const draw: Draw | undefined = bank && exercise && (current ?? {
-    topic: activity.topic, exercise, selection: bank.drawSelection(exercise, 0, block.fleSelection), seed: 0, avoir: sheet?.id === 'a1-l01-2',
+    topic: activity.topic, accord: activity.accord, exercise, selection: bank.drawSelection(exercise, 0, block.fleSelection), seed: 0, avoir: sheet?.id === 'a1-l01-2',
   })
   function replace(key: string | undefined, selection?: Draw['selection'], renew = false) {
     if (!canReplaceActivitySupport(block)) return
@@ -50,6 +52,13 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     update(applyType(type, block))
   }
   return <>
+    {activity.topic === 'fle-a1-l01' && (
+      <SelectBox label="Sous-thème" value={activity.accord ?? 'identite'}
+        onChange={value => change(lessonTypes.find(type => (type.accord ?? 'identite') === value))}>
+        <option value="identite">1. L’identité</option>
+        {accordTopics.map((id, i) => <option key={id} value={id}>{i + 2}. {accordTitles[id]}</option>)}
+      </SelectBox>
+    )}
     <SelectBox label="Partie" value={activity.category} disabled={groups.length === 1}
       onChange={name => change(types.find(type => type.category === name))}>
       {groups.map(name => <option key={name} value={name}>{name}</option>)}

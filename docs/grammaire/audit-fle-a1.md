@@ -22,12 +22,16 @@ Les textes et messages sont dans `src/fle/achats/`. Les enregistrements de vocab
 
 ## Leçon 1 · Enchanté !
 
+La leçon commence par **L’identité**. Les élèves découvrent la carte d’identité, l’alphabet et le drapeau. Les 50 mots de cette banque permettent aussi de parler de sa famille, de son adresse et de sa vie à l’école.
+
+**Les nationalités** et **Les métiers** ont chacun une banque de 50 entrées. Chaque image accompagne une paire de phrases au masculin et au féminin. Les élèves apprennent à distinguer les formes qui changent (« italien », « italienne ») et les formes identiques (« suisse »). Après la découverte, ils reconnaissent les images, choisissent la bonne forme et transforment les phrases. Le dossier élève reprend ces deux sous-thèmes avant les activités de communication.
+
 Les 50 lectures sont des textes originaux pour le niveau A1. Elles imitent les écrits de la vie courante, avec des personnes et des situations fictives. Les 50 messages oraux ont un texte distinct. Les supports plus anciens restent disponibles.
 
 | Activité | Avant | Offre de cette livraison |
 | --- | ---: | --- |
-| Mots en images et QCM images | 3 mots | 50 mots illustrés et sonorisés, dont 25 métiers, 20 pays et 5 mots de présentation |
-| Images en contexte | 3 phrases par verbe | 50 phrases par verbe avec les mêmes 50 images |
+| Mots en images et QCM images | 3 mots | 150 entrées illustrées et sonorisées réparties entre l’identité, les nationalités et les métiers |
+| Images en contexte | 3 phrases par verbe | 50 phrases par verbe avec les 50 images de l’identité |
 | QCM texte et phrase réponse | 3 phrases par verbe | 50 phrases par verbe, partagées entre les deux formats |
 | Entraînement | 4 banques par verbe | 8 banques existantes de 50 entrées, sans compter les permutations |
 | QCM phrases | 2 échanges | 50 échanges avec 3 réponses possibles |
@@ -41,7 +45,8 @@ Les chiffres de production comptent les supports sélectionnables. Un même cont
 
 ## Utilisation dans le générateur
 
-- Choisir **FLE A1**, puis **1. Enchanté !** ou **10. Ça me plaît !**, la partie et le type d’exercice.
+- Dans **FLE A1**, choisir **1. Enchanté !**, puis le **Sous-thème**, la **Partie** et le **Type d’exercice**. Les activités de communication restent dans **L’identité**. Pour les achats, choisir **10. Ça me plaît !**.
+- Les thèmes **Sciences et santé** et **Vie scolaire** sont accessibles à la fin de la liste de chaque niveau FLE. Le parcours **Société suisse** se trouve en dernier dans **FLE A2**. Ses 15 sous-thèmes indiquent leur niveau d’origine.
 - Pour les fiches courtes et les entraînements, choisir chaque question dans sa liste. La flèche sur une ligne remplace cette seule question. **Renouveler la fiche** tire une autre série.
 - Pour les quatre compétences, choisir la situation et cocher les questions de lecture et d’écoute à imprimer. Une question au minimum reste active dans chaque compétence. Les numéros indiquent l’ordre sur la fiche.
 - Pour les nouveaux messages de chaque leçon, utiliser la lecture vocale du navigateur ou lire le script à voix haute. La voix disponible dépend de l’appareil.

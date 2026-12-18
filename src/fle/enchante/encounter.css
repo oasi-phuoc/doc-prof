@@ -4,6 +4,10 @@
   text-align: left;
 }
 .fle-encounter :is(.fle-solution, h3) { color: #184e77; }
+.fle-encounter .fle-accords { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.fle-encounter .fle-accords :is(th, td) { width: 33.33%; padding: 2mm; border-bottom: .3mm solid #98b8ce; }
+.fle-encounter .fle-accords th:first-child { text-align: center; }
+.fle-activity.fle-words .fle-accords img { display: block; height: 29mm; }
 .fle-encounter .fle-document { white-space: pre-line; padding: 3mm 4mm; }
 .fle-encounter .fle-opening { align-items: stretch; gap: 4mm; }
 .fle-encounter .fle-opening img { height: 65mm; }
