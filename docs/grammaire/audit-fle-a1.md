@@ -11,6 +11,32 @@ Dans **FLE A1**, choisissez une leçon, puis **Communication** et **Les quatre c
 
 Les 417 parcours sélectionnables utilisent aussi des images de la médiathèque. Les 17 nouvelles scènes de départ ont été illustrées individuellement. Chaque scène est associée à une situation rédigée spécialement pour elle, avec quatre questions d’écoute et cinq questions de lecture. Par exemple, dans la leçon 11, la cliente cherche un repas végétarien et apprend que la soupe est épuisée. Elle consulte le menu, commande un autre plat et envoie ses choix à un collègue.
 
+## Contrôle visuel des 20 leçons
+
+Dans le générateur local, les 417 parcours, les 26 notions de grammaire et les listes de vocabulaire ont affiché 771 images distinctes. Aucune image manquante ni aucun débordement de page n’a été relevé sur les 2 094 pages A4 contrôlées. Les aperçus des supports de communication ont affiché 126 images supplémentaires.
+
+La revue a aussi porté sur 1 314 fichiers complémentaires des banques de questions, examinés sur des planches de vignettes. Les gestes ambigus ont été agrandis pour suivre le bras jusqu’au poignet et contrôler la paume, le pouce et la prise des objets. Les doigts masqués ou trop petits à l’arrière-plan ne permettent pas toujours de déterminer le côté de la main.
+
+| Leçon | Image corrigée | Correction |
+| --- | --- | --- |
+| 9 | [Classement du dossier bleu](../../public/lib/images/grammaire/fle/a1-l09-1-usage-2.webp) | La main droite saisit le dossier. La boîte masque la main gauche. |
+| 13 | [Consultation](../../public/lib/images/grammaire/fle/a1-l13-1-usage-2.webp) | Le bandage est au poignet droit de la patiente. La médecin soutient sa main. |
+| 13 | [La peau](../../public/lib/images/vocabulaire/corps/peau.webp) | La main qui touche la peau est reliée à son poignet. |
+| 13 | [Le bras cassé](../../public/lib/images/tcf/co/qcm/ecoutes-a1/090-a-platre-au-bras-droit-vu-de-dos.webp) | La main supplémentaire a été retirée. Le patient vu de dos porte le plâtre à droite. |
+| 15 | [Le colis moyen](../../public/lib/images/tcf/co/qcm/ecoutes-a1/093-b-main-prenant-la-boite-moyenne.webp) | La main droite soutient le carton et la gauche le stabilise par le dessus. |
+| 16 | [Présentation de la voiture](../../public/lib/images/grammaire/fle/a1-l16-1-usage-1.webp) | La femme présente la voiture de la main gauche, paume ouverte. |
+
+### Vérifier les deux QCM d’écoute illustrés
+
+Dans **Communication**, ouvrez **Supports de la leçon**, choisissez la compréhension orale et cliquez sur **Utiliser dans la fiche**. Dans la marge de la question, sélectionnez **Image**. Les trois choix de chaque QCM ont été contrôlés dans la fiche générée.
+
+Avec toutes les questions, ces deux supports dépassent une page A4 dans la présentation par défaut. Les sauts de page suivants, testés dans l’aperçu, permettent de conserver toutes les questions sur trois pages.
+
+| Support | Question à passer en images | Sauts de page |
+| --- | --- | --- |
+| Leçon 13 · Parler d’un accident et proposer de l’aide | Question 7 | Avant les questions 2 et 5 |
+| Leçon 15 · Trouver la poste et envoyer un paquet | Question 5 de l’audio 2 | Avant la question 3 de chaque audio |
+
 ## Bilan des leçons 2 à 9 et 11 à 20
 
 Les 18 leçons suivent le même ordre que les deux leçons de référence. Chaque élève découvre les mots, travaille une notion à la fois, puis utilise la langue dans une situation de communication.
