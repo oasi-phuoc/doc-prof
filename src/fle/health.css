@@ -1,0 +1,42 @@
+.fle-activity.fle-health {
+  --health-ink: #183c62;
+  --health-action: #08655b;
+  gap: 5.5mm;
+  line-height: 1.35;
+}
+.fle-health header { font-size: 12pt; }
+.fle-health h2, .fle-health .fle-line, .fle-health .health-gap b { color: var(--health-ink); }
+.fle-health h3, .fle-health .health-plan b { color: var(--health-action); }
+.fle-health .health-tip, .fle-health .health-models div {
+  border-left: 1mm solid var(--health-ink);
+  background: #f1f5fa;
+  border-radius: 2mm;
+  padding: 3.5mm 4mm;
+}
+.fle-health .health-images, .fle-health .health-models, .fle-health .health-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3mm;
+  margin: 3mm 0;
+}
+.fle-health .health-images figure { padding: 2mm; border: .3mm solid #bdcddd; border-radius: 3mm; }
+.fle-health .health-images img { height: 32mm; }
+.fle-health .health-images figcaption, .fle-health .health-models b, .fle-health .health-tip b { font-weight: bold; color: #63378b; }
+.fle-health .health-models div:nth-child(even) { background: #fff5e9; border-color: #ae5706; }
+.fle-health .health-models div:nth-child(even) b { color: #864405; }
+.fle-health .fle-line { display: flex; align-items: end; font-weight: bold; margin-bottom: 2mm; }
+.fle-health .health-gap, .fle-health .health-reply { display: flex; align-items: center; gap: 3mm; min-height: 13mm; }
+.fle-health .health-gap span { width: 37mm; height: 9mm; border-bottom: .3mm solid #63378b; }
+.fle-health .health-reply b { flex: none; width: 9mm; height: 9mm; border: .4mm solid #819db6; text-align: center; border-radius: 1mm; }
+.fle-health .health-roles { gap: 0; border: .3mm solid #bdcddd; border-radius: 3mm; }
+.fle-health .health-roles div { padding: 4mm; }
+.fle-health .health-roles div + div { border-left: .4mm dashed #819db6; }
+.fle-activity.fle-health-guide { font-size: 12.5pt; line-height: 1.32; gap: 4mm; }
+.fle-health .health-plan { display: grid; gap: 2.5mm; }
+.fle-health .health-plan div { display: grid; grid-template-columns: 31mm 1fr; gap: 2mm; }
+.fle-stack[data-health-short] { counter-reset: health-step; }
+.fle-stack[data-health-short] > article:not(.fle-health-guide) { counter-increment: health-step; }
+.fle-stack[data-health-short] > article:not(.fle-health-guide) header b:last-child::after {
+  content: counter(health-step) " / 7";
+  margin-left: 4mm;
+}

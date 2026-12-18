@@ -1,3 +1,4 @@
+import { healthUnits } from '../health-units'
 import { isPilotPage, people, personFor } from './inscription'
 import { PilotPageView, RegistrationPage } from './RegistrationPage'
 import { ateliers } from '../ateliers'
@@ -191,6 +192,7 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
   if (person && skill) return <RegistrationPage person={person} draw={draw} correction={correction}/>
   const { title, message, reading, grammar: notion } = bankOf(draw)
   const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
+  const health = healthUnits[draw.topic.slice(4)]
   const enrichedA1 = draw.topic?.startsWith('fle-a1-') && !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const sheet = enrichedA1 && draw.sheetId
     ? fleSheets.find(s => s.id === draw.sheetId) : undefined
@@ -201,8 +203,8 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
     : skill === 'CO' ? message(selection.id).title
     : skill ? reading(selection.id).title : ['text', 'write', 'scenes'].includes(exercise) ? grammar : title
   return <article className={`fle-activity fle-encounter fle-${exercise}`} lang="fr">
-    <header><b>FLE {notion ? 'A2' : 'A1'} · {title}　/　{label}</b>
-      <b>{correction && 'Corrigé '}{skill && exercise === 'task' && `${skills.indexOf(skill) + 1} / 4`}</b>
+    <header><b>FLE {notion ? 'A2' : 'A1'} · {health ? Number(draw.topic.slice(-2)) : title}　/　{label}</b>
+      <b>{correction && 'Corrigé '}{!health && skill && exercise === 'task' && `${skills.indexOf(skill) + 1} / 4`}</b>
     </header>
     <h2>{heading}</h2>
     {skill ? <SkillPage draw={draw} correction={correction}/> : <ShortExercises draw={draw} correction={correction}/>}

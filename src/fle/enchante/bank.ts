@@ -1,3 +1,4 @@
+import { healthUnits, isHealthPage } from '../health-units'
 import { isPilotPage, people, personFor, registration, type PilotPage } from './inscription'
 import { a2Content } from '../a2/practice'
 import { parcours } from '../parcours'
@@ -44,7 +45,7 @@ export type Draw = {
 export function exerciseOf(activity: FleActivity): Exercise | undefined {
   if (!lessonBank(activity.topic)) return
   if (activity.kind === 'skill') return activity.skill
-  if (activity.kind === 'page' && activity.page !== 'guide' && activity.page !== 'theory') return activity.page
+  if (activity.kind === 'page' && !isHealthPage(activity.page) && activity.page !== 'guide' && activity.page !== 'theory') return activity.page
 }
 
 export function sample(length: number, count: number, seed: number, previous: number[] = []) {
@@ -71,6 +72,16 @@ type Content = {
 }
 
 function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content, seriesId = '') {
+  const health = healthUnits[seriesId.slice(4)]
+  const openingImages = health?.practice.map(([word]) => images.findIndex(img => img.word === word))
+  if (health && openingImages) {
+    images = images.map((image, index) => {
+      const sentence = health.practice[openingImages.indexOf(index)]?.[1]
+      return sentence ? { ...image, sentence } : image
+    })
+    dialogues = [...health.exchanges, ...dialogues.slice(health.exchanges.length)]
+    info.firstWords = openingImages.slice(0, 3)
+  }
   const seriesOffset = [...seriesId].reduce((n, c) => (31 * n + c.charCodeAt(0)) | 0, 0)
   function agreementRow(exercise: Exercise, index: number) {
     const { masculine, feminine } = pairs![index]!
@@ -129,7 +140,9 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
       const noun = img.word.replace(/^(?:les? |la |l’)/, '')
       return !context || !context.includes(noun)
     })
-    const others = shuffle(rng, candidates)
+    const related = openingImages?.includes(index)
+      ? candidates.filter(image => openingImages.includes(images.indexOf(image))) : []
+    const others = shuffle(rng, related.length >= 2 ? related : candidates)
     return shuffle(rng, [target, ...others.slice(0, 2)])
   }
 
@@ -190,6 +203,12 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   }
   function opening(exercise: Exercise, avoir: boolean): Selection {
     if (exercise === 'words') return { rows: info.firstWords }
+    if (openingImages) {
+      if (exercise === 'images') return { rows: openingImages.slice(3, 6) }
+      if (exercise === 'scenes') return { rows: openingImages.slice(6, 9) }
+      if (exercise === 'dialogue') return { rows: [0, 1, 2] }
+      if (skills.some(s => s === exercise)) return { id: info.firstSituation }
+    }
     if (exercise === 'task' || (personFor(info.firstSituation) && (isPilotPage(exercise) || skills.some(s => s === exercise)))) {
       return { id: info.firstSituation }
     }

@@ -1,3 +1,4 @@
+import { healthPages, healthUnits } from '@/fle/health-units'
 import { pilotPages } from '@/fle/enchante/inscription'
 import lessons from './cours.json'
 import a1 from './a1.json'
@@ -12,6 +13,7 @@ export type Course = typeof courses[number]
 
 export const pages = {
   ...pilotPages,
+  ...healthPages,
   guide: 'Guide pédagogique',
   words: 'Les mots en images',
   images: 'QCM images',
@@ -41,6 +43,12 @@ export function choices(row: string[], offset: number) {
 }
 
 export function partsFor(course: Course): typeof parts {
+  if (healthUnits[course.id]) return [
+    parts[0]!,
+    { label: 'Vocabulaire', views: ['healthWords', 'words', 'images'] },
+    { label: 'Grammaire', views: ['theory', 'scenes', 'text', 'write', 'healthForms'] },
+    { label: 'Communication', views: ['dialogue', 'healthExchange', 'task'] },
+  ]
   if (course.id !== 'a1-l01') return parts
   return [
     parts[0]!,

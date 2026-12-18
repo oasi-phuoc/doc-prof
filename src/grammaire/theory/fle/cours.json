@@ -351,12 +351,12 @@
     "id": "a1-l13",
     "level": "A1",
     "n": 13,
-    "title": "J’ai mal à la gorge !",
+    "title": "Chez le médecin",
     "topic": "Chez le médecin",
     "words": [
-      ["le genou", "/lib/images/vocabulaire/corps/genou.webp", "/lib/audio/vocabulaire/corps/genou.mp3"],
-      ["l’oreille", "/lib/images/vocabulaire/corps/oreille.webp", "/lib/audio/vocabulaire/corps/oreille.mp3"],
-      ["la main", "/lib/images/vocabulaire/corps/main.webp", "/lib/audio/vocabulaire/corps/main.mp3"]
+      ["le genou", "/lib/images/fle/parcours/sante-genou.webp", "/lib/audio/vocabulaire/corps/genou.mp3"],
+      ["l’oreille", "/lib/images/fle/parcours/sante-oreille.webp", "/lib/audio/vocabulaire/corps/oreille.mp3"],
+      ["la main", "/lib/images/grammaire/fle/parcours/a2-mot-main.webp", "/lib/audio/vocabulaire/corps/main.mp3"]
     ],
     "situation": "Un personnage a mal au genou. Il peut venir au cabinet uniquement le matin.",
     "goal": "Je peux dire où j’ai mal et obtenir un rendez-vous.",
@@ -380,12 +380,12 @@
     "id": "a1-l14",
     "level": "A1",
     "n": 14,
-    "title": "Vous devez prendre deux comprimés le matin.",
+    "title": "À la pharmacie",
     "topic": "À la pharmacie",
     "words": [
-      ["le pansement", "/lib/images/vocabulaire/sante/pansement.webp", "/lib/audio/vocabulaire/sante/pansement.mp3"],
+      ["le pansement", "/lib/images/tcf/co/qcm/ecoutes-a1/064-c-pansement.webp", "/lib/audio/vocabulaire/sante/pansement.mp3"],
       ["les comprimés", "/lib/images/vocabulaire/sante/comprime.webp"],
-      ["l’ordonnance", "/lib/images/vocabulaire/sante/ordonnance.webp", "/lib/audio/vocabulaire/sante/ordonnance.mp3"]
+      ["l’ordonnance", "/lib/images/fle/parcours/sante-ordonnance.webp", "/lib/audio/vocabulaire/sante/ordonnance.mp3"]
     ],
     "situation": "Un message indique que le produit est prêt. La personne ignore ce qu’elle doit apporter.",
     "goal": "Je peux retirer un produit à la pharmacie.",
@@ -989,7 +989,7 @@
     "id": "a2-l15",
     "level": "A2",
     "n": 15,
-    "title": "Comment est-ce que je dois me soigner ?",
+    "title": "Expliquer un souci de santé",
     "topic": "Expliquer un souci de santé",
     "words": [
       ["le thermomètre", "/lib/images/vocabulaire/sante/thermometre.webp", "/lib/audio/vocabulaire/sante/thermometre.mp3"],
@@ -1105,7 +1105,7 @@
     "id": "a2-l19",
     "level": "A2",
     "n": 19,
-    "title": "J’arrête de stresser et j’apprends à me détendre.",
+    "title": "Prendre soin de soi",
     "topic": "Prendre soin de soi",
     "words": [
       ["l’oreiller", "/lib/images/vocabulaire/maison/oreiller.webp", "/lib/audio/vocabulaire/maison/oreiller.mp3"],

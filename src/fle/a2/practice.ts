@@ -8,6 +8,30 @@ import { grammarRow } from './grammar'
 import { correspondence } from './correspondence'
 import type { Course } from '@/grammaire/theory/fle/course'
 
+// Les rôles reprennent le message et le document de la première situation.
+const healthOpenings: Record<string, {
+  title: string; intro: string; roleA: string; roleB: string; oralModel: string; writing: string; writtenModel: string
+}> = {
+  'a2-l15': {
+    title: 'Un changement de cabinet',
+    intro: 'Lina a mal à la gorge depuis hier. Le cabinet lui annonce un changement. Elle vérifie son rendez-vous.',
+    roleA: 'Vous êtes Lina. Précisez où vous avez mal et depuis quand. Faites confirmer le lieu et l’heure.',
+    roleB: 'Vous êtes à l’accueil. Donnez la nouvelle adresse et rappelez ce qu’il faut apporter.',
+    oralModel: 'J’ai mal à la gorge depuis hier. Je viens toujours à 15 h ? — Oui, au 12, rue du Lac. Il faut que vous apportiez votre carte d’assurance. — Merci, je note.',
+    writing: 'Envoyez un message au cabinet. Confirmez l’heure et la nouvelle adresse. Demandez si l’accueil est toujours au premier étage.',
+    writtenModel: 'Bonjour, je confirme ma venue à 15 h au 12, rue du Lac. L’accueil est-il toujours au premier étage ? Merci. Lina',
+  },
+  'a2-l19': {
+    title: 'Trouver un endroit calme',
+    intro: 'Karim prépare un exposé. Le bruit le gêne. Il cherche un endroit calme pour faire un essai.',
+    roleA: 'Vous êtes Karim. Dites ce qui vous gêne. Proposez un lieu et demandez à un camarade de vous écouter.',
+    roleB: 'Vous êtes son camarade. Proposez une pause et convenez ensemble du moment pour répéter.',
+    oralModel: 'Le bruit me gêne. J’ai besoin de répéter au calme. Tu peux venir à la bibliothèque ? — Oui, fais une pause de trois minutes. Je t’écoute après.',
+    writing: 'Écrivez à votre camarade. Précisez le lieu, la durée de la pause et la première chose que vous allez répéter.',
+    writtenModel: 'Je vais à la bibliothèque. Je fais une pause de trois minutes. Après, je commence à lire ma première phrase. Tu peux m’écouter ? Karim',
+  },
+}
+
 const media: Record<string, string[]> = words
 const names = ['Nora', 'Ali', 'Eva', 'Sami', 'Léa', 'Diego', 'Kim', 'Inès', 'Noé', 'Maya']
 const openings: Record<string, typeof documents['a2-l01']> = documents
@@ -40,15 +64,16 @@ export function a2Content(course: Course) {
     const scene = scenes[id as keyof typeof scenes]
     const image = scene || opening ? `/lib/images/grammaire/fle/parcours/${scene?.[0] ?? course.id}.webp`
       : step < 2 ? media[step ? y : x][0] : ''
-    const situation = { ...role, id, image, alt: scene?.[1] ?? (opening ? alt : step ? y : x) }
+    const health = opening ? healthOpenings[course.id] : undefined
+    const situation = { ...role, ...health, id, image, alt: scene?.[1] ?? (opening ? alt : step ? y : x) }
     return {
       situation, row, dialogue,
-      message: opening ? { ...message, ...scripts[course.id] } : message,
-      reading: opening ? { ...reading, ...openings[course.id] } : reading,
+      message: opening ? { ...message, ...scripts[course.id], title: health?.title ?? message.title } : message,
+      reading: opening ? { ...reading, ...openings[course.id], title: health?.title ?? reading.title } : reading,
     }
   }))
   return {
-    title, grammar: course.sheets[0].titre, images, firstWords: [0, 1, 2], firstSituation: activities[0].situation.id,
+    title: healthOpenings[course.id] ? course.title : title, grammar: course.sheets[0].titre, images, firstWords: [0, 1, 2], firstSituation: activities[0].situation.id,
     situations: activities.map(a => a.situation), readings: activities.map(a => a.reading),
     messages: activities.map(a => a.message), dialogues: activities.map(a => a.dialogue),
     grammarRows: activities.map(a => a.row),

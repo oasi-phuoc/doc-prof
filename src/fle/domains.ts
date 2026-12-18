@@ -19,7 +19,6 @@ export function fleLevelForDomain(domain: FleDomain) {
 
 /** Ces banques sont des thèmes FLE, sans droit d’accès distinct. */
 export const fleSections = [
-  { id: 'santé', label: 'Sciences et santé' },
   { id: 'vie-scolaire', label: 'Vie scolaire' },
   { id: 'société', label: 'Société suisse' },
 ] as const

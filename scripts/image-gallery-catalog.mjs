@@ -105,6 +105,11 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Vocabulaire'] })
     }
   }
+  for (const [name, word, level] of [['dents', 'les dents', 'A1'], ['gorge', 'la gorge', 'A2']]) {
+    add(`/lib/images/fle/parcours/sante-${name}.webp`, {
+      labels: [word], types: ['Partie du corps'], themes: ['Santé et corps', 'FLE ' + level], keywords: ['Vocabulaire'],
+    })
+  }
   for (const [word, [image]] of Object.entries(read(root, 'src/fle/a2/words.json', {}))) {
     if (image.startsWith('/lib/images/grammaire/fle/parcours/a2-mot-')) {
       add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A2'], keywords: ['Vocabulaire'] })

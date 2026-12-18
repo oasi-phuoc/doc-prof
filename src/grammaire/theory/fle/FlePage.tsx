@@ -1,3 +1,5 @@
+import { HealthSheet } from '@/fle/HealthPage'
+import { healthUnits, isHealthPage } from '@/fle/health-units'
 import { isPilotPage, people, personFor } from '@/fle/enchante/inscription'
 import { PilotPageView, RegistrationGuide } from '@/fle/enchante/RegistrationPage'
 import type { ReactNode } from 'react'
@@ -131,6 +133,9 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
 
 export function FlePage(props: PageProps) {
   const { page, lesson, sheet, correction } = props
+  if (isHealthPage(page) || (page === 'guide' && healthUnits[lesson.id])) {
+    return <HealthSheet lesson={lesson} page={page} correction={correction}/>
+  }
   if (isPilotPage(page)) return <PilotPageView page={page} person={people[0]!} correction={correction}/>
   if (lesson.id === 'a1-l01' && page === 'guide') {
     const person = props.registrationId ? personFor(props.registrationId) : people[0]

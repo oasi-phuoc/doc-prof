@@ -1,3 +1,4 @@
+import { lessonTopic } from '@/fle/health'
 import { fleTypeDefaults } from '@/fle/curriculum'
 import { fleLevelForDomain, fleSections, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
@@ -252,8 +253,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   } = p
   const sourceDomain = fleSourceDomain(activePage.domain, activeBlock.exerciseType)
   const fleLevel = isFleDomain(activePage.domain) ? fleLevelForDomain(activePage.domain) : undefined
-  const fle = fleActivity(activeBlock.exerciseType) ?? (fleLevel && sourceDomain === 'grammaire'
-    ? fleTypes.find(type => type.topic === activeBlock.topic) : undefined)
+  const fleTopic = fleLevel ? lessonTopic(fleLevel, activeBlock.exerciseType, activeBlock.topic) : activeBlock.topic
+  const fle = fleActivity(activeBlock.exerciseType) ?? (fleLevel && (sourceDomain === 'grammaire' || sourceDomain === 'santé')
+    ? fleTypes.find(type => type.topic === fleTopic) : undefined)
   const section = fleLevel && fleSections.find(({ id }) => id === sourceDomain)
   const subtopics = section ? available.filter(topic => fleSourceDomain(activePage.domain, topic.id) === sourceDomain) : []
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
@@ -434,7 +436,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 )}
               </SelectBox>
               {fleLevel ? (
-                <SelectBox label="Thème" value={section?.id ?? activeBlock.topic} onChange={value => {
+                <SelectBox label="Thème" value={section?.id ?? fleTopic} onChange={value => {
                   const first = available.find(topic => fleSourceDomain(activePage.domain, topic.id) === value)
                   changeTopic(first?.id ?? value)
                 }}>

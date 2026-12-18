@@ -189,7 +189,7 @@ export function PilotPageView({ page, person, correction: key }: Props & { page:
       </Sheet>
     case 'library':
       return <Sheet part="Communication" title="Je demande une carte de bibliothèque" correction={key}>
-        <Scene src="/lib/images/vocabulaire/ville/bibliotheque.webp" alt="La bibliothèque.">
+        <Scene src="/lib/images/tcf/co/bg/bibliotheque.webp" alt="Les rayons et les tables de la bibliothèque.">
           Tu veux emprunter un livre.<br/>Il te faut une carte.<br/>Le prénom sur ta carte est faux.
         </Scene>
         <Step title="1. Compare les deux documents. Entoure l’erreur.">

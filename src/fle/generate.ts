@@ -5,6 +5,7 @@ import { createGrammarQuestion } from '@/grammaire/curriculum/questions'
 import { defaultGrammarPilot } from '@/grammaire/curriculum/registry'
 import { communicationChoices, grammarChoices, type FleChoice } from '@/grammaire/theory/fle/banks'
 import { lessonBank, exerciseOf, skills, type Draw } from './enchante/bank'
+import { healthUnits } from './health-units'
 import { fleActivity, type FleActivity } from './catalog'
 
 export function fleResources(activity: FleActivity, selected?: string): FleChoice[] {
@@ -51,8 +52,9 @@ export function generateFle(page: PageConfig, seed: number): {
     const avoir = activity.kind === 'page' && activity.sheet.id === 'a1-l01-2'
     const sheetId = activity.kind === 'page' ? activity.sheet.id : undefined
     const bank = lessonBank(activity.topic, activity.accord, sheetId)!
+    const health = activity.lesson !== 'B1' && healthUnits[activity.lesson.id]
     const opening = bank.opening(exercise, avoir)
-    const firstDraw = activity.topic.startsWith('fle-a1-') && page.contentSeed == null
+    const firstDraw = (activity.topic.startsWith('fle-a1-') || health) && page.contentSeed == null
     const selection = bank.drawSelection(exercise, seed, page.fleSelection ?? (firstDraw ? opening : undefined))
     const draw: Draw = { sheetId, topic: activity.topic, accord: activity.accord, exercise, avoir, selection, seed }
     const faces = exercise === 'task' ? skills : [activity.kind === 'skill' ? activity.skill : undefined]

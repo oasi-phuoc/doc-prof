@@ -32,8 +32,8 @@ Les signets des PDF permettent de choisir directement une leçon. Chaque dossier
 
 | Niveau | Fiches élèves | Guides et corrigés |
 |---|---|---|
-| A1 | [20 leçons · 229 pages](cours-fle/eleve-a1.pdf) | [183 pages](cours-fle/enseignant-a1.pdf) |
-| A2 | [24 leçons · 216 pages](cours-fle/eleve-a2.pdf) | [168 pages](cours-fle/enseignant-a2.pdf) |
+| A1 | [20 leçons · 241 pages](cours-fle/eleve-a1.pdf) | [201 pages](cours-fle/enseignant-a1.pdf) |
+| A2 | [24 leçons · 228 pages](cours-fle/eleve-a2.pdf) | [186 pages](cours-fle/enseignant-a2.pdf) |
 
 [Les 50 fiches de théorie · 100 pages](cours-fle/theorie.pdf) permettent de revoir une notion sans activité. Pour la première séance, imprimer le [parcours élève de 75 minutes](cours-fle/faire-connaissance-eleve.pdf) et le [guide avec corrigé](cours-fle/faire-connaissance-enseignant.pdf). Les prolongements de la leçon 1 occupent les pages 1 à 33 du dossier élève et 1 à 35 du dossier enseignant, parcours inclus.
 
@@ -209,6 +209,29 @@ Dans le thème, une présentation de quelques lignes pose la situation. **Guide 
 Les 44 guides sont des propositions pédagogiques originales. Les mini-documents et les messages oraux sont des supports de simulation. Les messages sont à lire par l’enseignant. Onze guides signalent également un parcours du catalogue réutilisable avec ses propres documents et ses propres enregistrements. Utiliser la version complète du parcours ou le scénario court ci-dessous, en gardant leurs données cohérentes. Pour un document réel, contrôler la date, le canton et l’organisme. Les exemples de tarifs, de démarches et d’horaires ne valent pas information administrative ou médicale.
 
 **Repères de conception** — [Parcours existants](implementation/parcours-situations.md), [Sciences et santé](../sciences-sante/cahier-des-charges.md), [Vie scolaire](../vie-scolaire/cahier-des-charges.md), [Société suisse](../societe/cahier-des-charges.md). Le [portail fide](https://fide-info.ch/fr) est un repère pour la vérification externe. L’accès en ligne a échoué pendant cette préparation. Ces guides n’ont pas de validation officielle fide.
+
+### Sciences et santé dans les leçons
+
+Les [179 types d’exercice](sante-179-exercices.xlsx) sont accessibles dans dix leçons. Chaque type a un emplacement principal. Les rappels et les banques communes permettent de le retrouver à un autre niveau ou dans une autre leçon. Le premier onglet du classeur indique les emplacements, le deuxième les 179 types distincts et le troisième tous les accès.
+
+| Leçon | Vocabulaire | Grammaire | Communication | Types à cet endroit |
+|---|---:|---:|---:|---:|
+| A1.2 · C’est qui ? | 7 | 6 | 4 | 17 |
+| A1.8 · Je me couche tôt. | 0 | 0 | 5 | 5 |
+| A1.11 · Je suis végétarien ! | 0 | 0 | 6 | 6 |
+| A1.13 · Chez le médecin | 20 | 18 | 35 | 73 |
+| A1.14 · À la pharmacie | 3 | 0 | 6 | 9 |
+| A1.19 · Il fait beau, on fait du vélo ! | 0 | 0 | 1 | 1 |
+| A2.11 · On y mange quels types de plats ? | 0 | 0 | 3 | 3 |
+| A2.15 · Expliquer un souci de santé | 17 | 7 | 32 | 56 |
+| A2.17 · Il ne faut pas manger trop d’aliments gras. | 0 | 0 | 10 | 10 |
+| A2.19 · Prendre soin de soi | 0 | 0 | 36 | 36 |
+
+Ce tableau compte uniquement les activités issues de Sciences et santé. Les autres activités de la leçon restent disponibles. Pour chaque groupe, choisir **Sous-thème** en Vocabulaire et en Communication, ou **Notion** en Grammaire. Depuis le guide, le sélecteur **Exercices de santé** permet aussi de remplacer l’exercice actif dans la fiche.
+
+Les quatre parcours de 75 minutes concernent A1.13, A1.14, A2.15 et A2.19. Imprimer les [7 pages élève par séance](cours-fle/sante-eleve.pdf) et les [guides et corrigés](cours-fle/sante-enseignant.pdf). Le guide donne le matériel, la durée de chaque étape, un message à lire deux fois, les critères d’observation et un réemploi. Le dossier complet propose des exercices supplémentaires. La numérotation des leçons et les identifiants des anciennes fiches sont conservés.
+
+En A2, 18 pistes B1 sont réutilisées avec deux questions ciblées par écoute. Trois ateliers préparent à demander un entretien, à expliquer un besoin et à préparer un oral. En B1, les originaux restent dans Communication avec les autres supports de ce niveau. La difficulté des enregistrements reste à vérifier avec les élèves.
 
 ### Progression pour expliquer un souci de santé
 
@@ -867,7 +890,7 @@ Dans **Guide et dossier de la leçon**, choisir **Lieu du cours**. Le lieu déte
 | **Grammaire** | Expression de la quantité | Compléter avec une expression de quantité<br>Reformuler avec « un kilo de » ou « un peu de » |
 | **Communication** | Échanger à la boulangerie · Comprendre et exprimer des quantités · Comprendre une recette simple | Associer chaque demande à sa quantité<br>Remettre une recette simple dans l’ordre<br>**Compréhension orale** — Noter le nombre de pains demandés<br>**Compréhension écrite** — Repérer les ingrédients dans une recette<br>**Production orale** — Commander un gâteau pour plusieurs personnes<br>**Production écrite** — Préparer une liste de courses avec les quantités |
 
-### 13. J’ai mal à la gorge !
+### 13. Chez le médecin
 
 **Chez le médecin** · `a1-l13` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 83–88 · [Guide, p. 39–41](programme-fle-guides.pdf#page=39) · [Situation, p. 13](fiches-fle-eleves.pdf#page=13)
 
@@ -920,7 +943,7 @@ Dans **Guide et dossier de la leçon**, choisir **Lieu du cours**. Le lieu déte
 | **Grammaire** | Articles contractés et formes avec à, au, à la, aux | Compléter « j’ai mal » avec « au », « à la », « à l’ » ou « aux »<br>Corriger les formes contractées<br>Distinguer « au cabinet » et « chez le médecin » |
 | **Communication** | Expliquer un problème simple · Donner des informations sur son état de santé · Comprendre un conseil | Relier un symptôme à une réplique<br>Reconstituer une consultation<br>Dire « J’ai mal aux dents » puis répondre au dentiste<br>**Compréhension orale** — Repérer l’heure du rendez-vous au cabinet<br>**Compréhension écrite** — Identifier le lieu sur une confirmation de visite<br>**Production orale** — Dire où on a mal à partir d’un dessin<br>**Production écrite** — Écrire un message de demande de rendez-vous |
 
-### 14. Vous devez prendre deux comprimés le matin.
+### 14. À la pharmacie
 
 **À la pharmacie** · `a1-l14` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 89–94 · [Guide, p. 42–44](programme-fle-guides.pdf#page=42) · [Situation, p. 14](fiches-fle-eleves.pdf#page=14)
 
@@ -2044,7 +2067,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 | **Grammaire** | Condition | Associer une condition à sa conséquence<br>Compléter un projet de sortie avec « si » |
 | **Communication** | Comprendre des informations touristiques et un récit simple · Se renseigner sur les activités et les visites · Raconter ses vacances | Choisir une visite selon la météo<br>Reconstituer un dialogue à l’office de tourisme<br>Présenter un programme de vacances et une autre possibilité<br>**Compréhension orale** — Repérer les changements dans le programme du jour<br>**Compréhension écrite** — Retrouver les étapes d’un récit de vacances<br>**Production orale** — Raconter une journée à la mer<br>**Production écrite** — Rédiger une carte postale |
 
-### 15. Comment est-ce que je dois me soigner ?
+### 15. Expliquer un souci de santé
 
 **Expliquer un souci de santé** · `a2-l15` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 95–100 · [Guide, p. 105–107](programme-fle-guides.pdf#page=105) · [Situation, p. 35](fiches-fle-eleves.pdf#page=35)
 
@@ -2257,7 +2280,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 | **Grammaire** | Comparaison | Comparer deux lieux avec « plus », « moins » ou « aussi »<br>Reformuler une comparaison en inversant les lieux |
 | **Communication** | Lire une présentation de ville · Comprendre une publicité pour un écoquartier · Comparer les avantages et les inconvénients · Apprécier une situation et proposer des améliorations | Classer les avantages et les inconvénients<br>Choisir une amélioration pour son quartier<br>**Compréhension orale** — Identifier deux raisons de préférer un lieu de vie<br>**Compréhension écrite** — Comparer une fiche de ville et une publicité pour un écoquartier<br>**Production orale** — Défendre son choix entre deux logements<br>**Production écrite** — Proposer une amélioration à la commune |
 
-### 19. J’arrête de stresser et j’apprends à me détendre.
+### 19. Prendre soin de soi
 
 **Prendre soin de soi** · `a2-l19` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 119–124 · [Guide, p. 117–119](programme-fle-guides.pdf#page=117) · [Situation, p. 39](fiches-fle-eleves.pdf#page=39)
 
@@ -2580,7 +2603,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 Les intitulés A1.6, A1.7, A1.10, A1.16, A2.5, A2.8, A2.13 et A2.14 sont élargis pour rendre les nouveaux usages visibles. La numérotation reste stable.
 
-Le relevé des [types et fiches](rattachements-fle.csv) propose une destination principale pour chacun des **428 types de menu**, dont 118 en Vocabulaire, 33 en Grammaire et 277 en Communication. Les 57 références supplémentaires du registre Santé sont marquées « Hors menu ». Elles restent récupérables pour les fiches sauvegardées. Conserver une activité par source et proposer ses formats comme variantes. Les thèmes d’origine servent au suivi de migration. Ils ne créent aucun niveau de navigation.
+Le relevé des [types et fiches](rattachements-fle.csv) propose une destination principale pour chacun des **428 types de menu**, dont 118 en Vocabulaire, 33 en Grammaire et 277 en Communication. Les 57 références supplémentaires du registre Santé sont marquées « Hors menu ». Elles restent récupérables pour les fiches sauvegardées. Conserver une activité par source et proposer ses formats comme variantes. Les thèmes d’origine de Santé servent à grouper les choix dans chaque partie de la leçon. Le classeur Santé ci-dessus reflète la répartition effectivement disponible dans le générateur.
 
 | Catalogue source | Thèmes d’origine | Types au menu | Références hors menu recensées |
 |---|---:|---:|---:|

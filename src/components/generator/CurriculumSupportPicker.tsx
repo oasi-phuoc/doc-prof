@@ -119,10 +119,13 @@ export function CurriculumSupportPicker({ domain, block, onChange, fleLevel }: {
       ? /-(ce|co|pe|po)$/.exec(exerciseType)?.[1]?.toUpperCase() as TcfCompetence | undefined : undefined
   const options = useMemo(() => {
     if (!competence) return []
-    const supports = supportsFor(domain, competence, exerciseType, block.topic)
+    const topic = domain === 'santé' ? exerciseTypeById[exerciseType]?.topic ?? block.topic : block.topic
+    const supports = supportsFor(domain, competence, exerciseType, topic)
     if (!fleLevel || domain !== 'santé') return supports
     // Le tirage suit le niveau FLE, même si le premier document est d'un autre niveau.
-    return supports.map(option => option.value === exerciseType && supports.some(other => other.bodyTextId)
+    // Dans une leçon chaque écoute a déjà sa propre entrée. Ne pas quitter la leçon en changeant de support.
+    return supports.filter(option => option.typeId === exerciseType)
+      .map(option => option.value === exerciseType && supports.some(other => other.bodyTextId)
       ? { ...option, level: fleLevel } : option).filter(option => option.level === fleLevel)
   }, [domain, competence, exerciseType, block.topic, fleLevel])
   if (!competence || options.length < 2) return null

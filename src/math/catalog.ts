@@ -84,6 +84,7 @@ import { allSoutienBankDefs } from '@/francais/soutien/themes'
 import { defaultCalliText } from '@/calligraphie/defaults'
 import { DEFAULT_CALLI_FONT, DEFAULT_CALLI_SIZE } from '@/calligraphie/fonts'
 import { CALLI_LIBRE_TOPIC, calligraphieTopics as calliTopicList } from '@/calligraphie/topics'
+import { healthActivities } from '@/fle/health'
 import { fleTopics, fleTypes } from '@/fle/catalog'
 import { fleCurriculumTopics, fleTypeAtLevel } from '@/fle/curriculum'
 import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
@@ -1487,6 +1488,12 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
   }
   const choices = exerciseTypes.filter((type) => type.topic === topic && (track == null || type.track === track) &&
     (topic !== 'figures' || !hiddenFigureTypes.has(type.id)))
+  const health = healthActivities(topic)
+  if (health.length && topic === 'fle-b1-communication') return [...choices, ...health.map(row => row.type)]
+  if (health.length) {
+    // Les quatre compétences de synthèse terminent toujours la leçon.
+    return [...choices.slice(0, -4), ...health.map(row => row.type), ...choices.slice(-4)]
+  }
   const units = track == null && Object.hasOwn(mathTheoryUnitsByTopic, topic) ? mathTheoryUnitsByTopic[topic] : undefined
   if (!units) return choices
 

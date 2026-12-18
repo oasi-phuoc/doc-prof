@@ -1,5 +1,7 @@
 import { accordPages, accordTitles, accordTopics, accordViews, type Accord, type AccordPage } from '@/fle/enchante/accords'
 import { lessonBank, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
+import { healthActivities, type HealthActivity } from '@/fle/health'
+import { healthUnits, healthCourse, isHealthPage } from '@/fle/health-units'
 import { isPilotPage, people, personFor, shortCourse } from '@/fle/enchante/inscription'
 import { EncounterFields } from '@/fle/enchante/EncounterFields'
 import { EncounterPage } from '@/fle/enchante/EncounterPage'
@@ -45,10 +47,33 @@ type CourseProps = {
   initialB1?: GrammarSkill
   initialDraw?: Draw
   position?: FlePosition
+  onHealth?: (item: HealthActivity) => void
   onUse?: (choice: FleChoice, position: FlePosition) => void
 }
 
-export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw, initialB1 }: CourseProps & { onClose?: () => void }) {
+function HealthPicker({ items, onUse }: { items: HealthActivity[]; onUse: (item: HealthActivity) => void }) {
+  const [id, setId] = useState('')
+  const selected = items.find(item => item.type.id === id)
+  const categories = ['Vocabulaire', 'Grammaire', 'Communication']
+  return <>
+    <label>Exercices de santé
+      <select value={selected?.type.id ?? ''} onChange={event => setId(event.target.value)}>
+        <option value="">Choisir parmi {items.length} exercices</option>
+        {categories.map(category => {
+          const rows = items.filter(item => item.category === category)
+          return rows.length > 0 && <optgroup key={category} label={category}>
+            {rows.map(({ type }) => <option key={type.id} value={type.id}>{type.label}</option>)}
+          </optgroup>
+        })}
+      </select>
+    </label>
+    {selected && <button type="button" className="fle-primary" onClick={() => onUse(selected)}>
+      Utiliser cet exercice dans la fiche
+    </button>}
+  </>
+}
+
+export function FleCourse({ onClose, onUse, onHealth, position, initialLesson, initialDraw, initialB1 }: CourseProps & { onClose?: () => void }) {
   const [lesson, setLesson] = useState(initialLesson ?? courses.find(l => l.id === position?.lessonId) ?? courses[0])
   const [focus, setFocus] = useState<GrammarSkill | ''>('')
   const [index, setIndex] = useState(() => initialDraw?.accord
@@ -79,6 +104,8 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   const canBrowse = part.views.includes('task') || (grammar && grammarChoices(sheet).length > 0)
   const previous = position?.lessonId === lesson.id && position.b1 === b1 && position.index === index ? position : undefined
   const topic = 'fle-' + lesson.id
+  const health = healthUnits[lesson.id]
+  const healthOptions = onHealth ? healthActivities(topic).filter(item => page === 'guide' || item.category === part.label) : []
   const enriched = lessonBank(topic)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(topic)
   const shopping = topic === 'fle-a1-l10'
@@ -94,7 +121,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   }
   function lessonDraw(view: Page, notion: Sheet, practice?: Accord): Draw | undefined {
     const source = lessonBank(topic, practice, notion.id)
-    if (!source || view === 'guide' || view === 'theory') return
+    if (!source || isHealthPage(view) || view === 'guide' || view === 'theory') return
     const avoir = notion.id === 'a1-l01-2'
     if (isPilotPage(view)) return {
       topic, sheetId: notion.id, exercise: view, avoir, seed: variant, selection: { id: (registration ?? people[0]!).id },
@@ -177,7 +204,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
   }
 
   const showAnswers = teacher || (!printAll && correction && isQuestion(page))
-  const visible = printAll ? steps.filter(s => s.page === 'guide' ? teacher : !short || shortCourse.includes(s.page))
+  const visible = printAll ? steps.filter(s => s.page === 'guide' ? teacher : !short || (health ? healthCourse : shortCourse).includes(s.page))
     : [steps[index]]
   return (
     <div className="fle-course">
@@ -201,7 +228,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               {levels.map(l => <option key={l.id} value={l.id}>{l.n}. {l.title}</option>)}
             </select>
           </label>
-          <p>{lesson.id === 'a1-l01' ? 'Se présenter et obtenir un badge au cours de français' : lesson.topic}</p>
+          <p>{health?.goal ?? (lesson.id === 'a1-l01' ? 'Se présenter et obtenir un badge au cours de français' : lesson.topic)}</p>
           {lesson.id === 'a1-l01' && <label>Sous-thème
             <select value={accord ?? 'identite'} onChange={event => {
               changeView('words', undefined, accordTopics.find(id => id === event.target.value))
@@ -227,6 +254,8 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
               setBank(!bank)
             }}>{bank ? 'Retour aux fiches' : grammar ? 'Exercices de la notion' : 'Supports de la leçon'}</button>}
           {!bank && <>
+            {onHealth && healthOptions.length > 0 &&
+              <HealthPicker key={topic + part.label} items={healthOptions} onUse={onHealth} />}
             <label>Fiche
               <select value={page} onChange={event => changeView(event.target.value as Page, sheet, accord)}>
                 {accord ? accordViews.map((view: AccordPage) => <option key={view} value={view}>{accordPages[view]}</option>)
@@ -274,12 +303,12 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
             <button type="button" className="fle-primary" disabled={printing} onClick={() => print('page')}>
               Imprimer {page === 'guide' ? 'le guide' : showAnswers ? 'le corrigé' : 'la fiche'}
             </button>
-            {registration && <>
+            {(registration || health) && <>
               <button type="button" disabled={printing} onClick={() => print('short')}>Imprimer le parcours de 75 min</button>
               <button type="button" disabled={printing} onClick={() => print('guide')}>Imprimer le guide et le corrigé du parcours</button>
             </>}
             <button type="button" disabled={printing} onClick={() => print('all')}>Imprimer le dossier élève</button>
-            {registration && <button type="button" disabled={printing} onClick={() => print('answers')}>Imprimer le dossier enseignant</button>}
+            {(registration || health) && <button type="button" disabled={printing} onClick={() => print('answers')}>Imprimer le dossier enseignant</button>}
             {error && <p role="alert">{error}</p>}
           </>}
         </>}
@@ -289,7 +318,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
           sheet={!b1 && grammar ? sheet : undefined} skill={skill} onSkill={setSkill}
           initialSelection={previous?.selection} initialWholeLevel={previous?.wholeLevel}
           onUse={(choice, wholeLevel) => onUse(choice, { lessonId: lesson.id, index, skill, b1, selection: choice.key, wholeLevel })} />
-          : <div className="fle-stack" data-short={short || undefined} data-explain={presenting && !printing ? presentation[step][0] : undefined}>
+          : <div className="fle-stack" data-short={short && !health || undefined} data-health-short={short && !!health || undefined} data-explain={presenting && !printing ? presentation[step][0] : undefined}>
           {visible.map(s => {
             const key = s.sheet.id + (s.accord ?? '') + s.page
             const draw = lessonDraw(s.page, s.sheet, s.accord)

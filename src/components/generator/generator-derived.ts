@@ -1,3 +1,4 @@
+import { lessonTopic } from '@/fle/health'
 import { fleTypeAtLevel } from '@/fle/curriculum'
 import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
@@ -123,7 +124,7 @@ export function typeChoicesForBlock(
     return choices
   }
   const choices = typesForTopic(
-    block.topic,
+    isFleDomain(domain) ? lessonTopic(fleLevelForDomain(domain), block.exerciseType, block.topic) : block.topic,
     domain === 'français' ? (block.track ?? 'voc') : undefined,
   )
   if (isFleDomain(domain)) return choices.filter(type => fleTypeAtLevel(domain, type.id))
@@ -145,9 +146,7 @@ export function typeChoicesForBlock(
 
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
-  if (isFleDomain(domain) && fleSourceDomain(domain, block.topic) === 'santé') {
-    return santeTypeMenuChoices(types, block.exerciseType, fleLevelForDomain(domain))
-  }
+  if (isFleDomain(domain)) return types
   const menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
   let theoryIndex = 0
   return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}${type.id === ALL_PROPERTIES_THEORY ? ' · Toutes les formes' : ''}` } : type)

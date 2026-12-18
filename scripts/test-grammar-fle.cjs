@@ -7,6 +7,7 @@ const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
 const { isPilotPage, pilotPages, people, registration, shortCourse } = load(root + '/src/fle/enchante/inscription')
+const { healthUnits, healthPages, isHealthPage } = load(root + '/src/fle/health-units')
 const extraOpenings = require('../src/fle/parcours/situations.json')
 const enrichedTopics = ['fle-a1-l01','fle-a1-l02','fle-a1-l10', ...Object.keys(require('../src/fle/parcours/lecons.json')).map(n => 'fle-a1-l'+n.padStart(2,'0'))]
 const { FlePage } = load(root + '/src/grammaire/theory/fle/FlePage')
@@ -25,7 +26,8 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
     assert.ok(l.sheets.length)
     const order = sequence(l).map(s => s.page)
     assert.deepEqual(order.filter(isPilotPage), l.id === 'a1-l01' ? Object.keys(pilotPages) : [])
-    assert.deepEqual(order.filter(page => !isPilotPage(page)), [
+    assert.deepEqual(order.filter(isHealthPage), healthUnits[l.id] ? Object.keys(healthPages) : [])
+    assert.deepEqual(order.filter(page => !isPilotPage(page) && !isHealthPage(page)), [
       'guide', 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
     ])
     assert.equal(new Set(l.words.map(w => w[0])).size, 3)
@@ -262,12 +264,15 @@ test('FLE · toutes les banques thématiques sont reprises et la société suiss
   for (const domain of ['fle-a1', 'fle-a2', 'fle-b1']) {
     const topics = topicsForDomain(domain)
     const groups = new Set(topics.map(topic => fleSourceDomain(domain, topic.id)))
-    assert.ok(groups.has('santé') && groups.has('vie-scolaire'))
+    assert.ok(!groups.has('santé') && groups.has('vie-scolaire'))
     assert.equal(groups.has('société'), domain === 'fle-a2')
     assert.equal(new Set(topics.map(t => t.id)).size, topics.length)
     for (const topic of topics) {
       assert.equal(topic.domain, domain)
-      if (topic.id.startsWith('fle-')) continue
+      if (topic.id.startsWith('fle-')) {
+        for (const type of typesForTopic(topic.id)) if (type.id.startsWith('sante-')) ids.add(type.id)
+        continue
+      }
       const types = typesForTopic(topic.id).filter(type => fleTypeAtLevel(domain, type.id))
       assert.ok(types.length, domain + ' / ' + topic.id)
       assert.equal(firstTypeFor(domain, topic.id).id, types[0].id)
@@ -731,6 +736,120 @@ test('Faire connaissance · six inscriptions cohérentes, des activités distinc
       if (encounter.skill === 'PE') {
         for (const field of [p.first, p.last, p.age, p.job, p.country, p.language]) assert.ok(key.includes(String(field)))
       }
+    }
+  }
+})
+
+test('Santé · chaque type au programme génère une fiche dans la bonne leçon et au bon niveau', () => {
+  const { fleTopics } = load(root + '/src/fle/catalog')
+  const { healthActivities, lessonTopic } = load(root + '/src/fle/health')
+  const { fleTypeDefaults } = load(root + '/src/fle/curriculum')
+  const { defaultPage, typesForTopic } = load(root + '/src/math/catalog')
+  const { applyType } = load(root + '/src/components/generator/page-helpers')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { santeSupportLevel } = load(root + '/src/sante/levels')
+  const { SANTE_EXERCISE_TYPES } = load(root + '/src/sante/catalog')
+  const scheduled = new Set()
+  const ids = new Set()
+  const originals = new Set()
+  const adaptations = new Set()
+  for (const { id: topic, domain } of fleTopics) {
+    const rows = healthActivities(topic)
+    if (!rows.length) continue
+    const menu = typesForTopic(topic)
+    assert.equal(new Set(menu.map(t => t.id)).size, menu.length, topic)
+    assert.equal(new Set(rows.map(r => r.type.label)).size, rows.length, topic)
+    for (const row of rows) {
+      const { id } = row.type
+      const type = menu.find(t => t.id === id)
+      assert.equal(type.topic, topic, id)
+      assert.ok(lessonTopic(row.level, id, row.source).startsWith('fle-'))
+      const config = { ...defaultPage(domain), ...applyType(type), ...fleTypeDefaults(domain, id) }
+      assert.equal(config.topic, topic)
+      const pages = buildWorksheets([config], 21)
+      const items = pages.flatMap(p => p.items)
+      assert.ok(items.length && pages.every(p => p.domain === domain), id)
+      assert.ok(!items.some(i => /indisponible|introuvable|undefined/.test(i.prompt ?? '')), id)
+      const support = items.find(i => i.tcf?.exercise)?.tcf.exercise
+      if (support) assert.equal(santeSupportLevel(support.niveau), row.level, id)
+      if (domain === 'fle-b1') originals.add(id)
+      else {
+        ids.add(id)
+        scheduled.add([topic, row.category, id].join('/'))
+      }
+      if (row.use === 'adaptation') {
+        adaptations.add(id)
+        if (id.includes('-co-')) {
+          assert.equal(support.questions.length, 2, id)
+          assert.match(support.id, /-fle-a2$/)
+        }
+      }
+    }
+  }
+  assert.equal(ids.size, 179)
+  assert.deepEqual(ids, new Set(SANTE_EXERCISE_TYPES.map(t => t.id)))
+  assert.equal(adaptations.size, 21)
+  assert.ok([...adaptations].every(id => originals.has(id)))
+  const plan = fs.readFileSync(root + '/docs/grammaire/rattachements-fle.csv', 'utf8')
+  const menu = plan.split(/\r?\n/).filter(line => line.includes(';Sciences et santé;') && line.includes(';Menu;'))
+  assert.equal(menu.length, 179)
+  for (const line of menu) {
+    const [level, lesson, category] = line.split(';')
+    const id = line.match(/;(sante-[a-z0-9-]+);/)[1]
+    const topic = 'fle-' + level.toLowerCase() + '-l' + lesson.split('.')[0].padStart(2, '0')
+    assert.ok(scheduled.has([topic, category, id].join('/')), id)
+  }
+})
+
+test('Santé · quatre parcours illustrés avec une seule situation finale et des corrigés séparés', () => {
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const { generateFle } = load(root + '/src/fle/generate')
+  const { HealthSheet } = load(root + '/src/fle/HealthPage')
+  const { healthCourse } = load(root + '/src/fle/health-units')
+  assert.equal(Object.keys(healthUnits).length, 4)
+  for (const [id, unit] of Object.entries(healthUnits)) {
+    const lesson = courses.find(l => l.id === id)
+    const topic = 'fle-' + id
+    const bank = lessonBank(topic)
+    assert.deepEqual(sequence(lesson).map(s => s.page).filter(p => healthCourse.includes(p)), healthCourse)
+    const images = ['words', 'images', 'scenes'].flatMap(view => bank.opening(view).rows)
+    assert.equal(new Set(images).size, 9)
+    assert.deepEqual(images.map(i => bank.images[i].word), unit.practice.map(([word]) => word))
+    assert.deepEqual(bank.opening('dialogue').rows.map(i => bank.questionRow({ exercise: 'dialogue' }, i)), unit.exchanges)
+    const hasTransparency = path => {
+      const file = fs.readFileSync(root + '/public' + path)
+      assert.equal(file.toString('ascii', 12, 16), 'VP8X', path)
+      assert.ok(file[20] & 0x10, path)
+    }
+    for (const [term, path] of unit.words) {
+      const src = '/lib/images/' + path + '.webp'
+      assert.ok(fs.existsSync(root + '/public' + src), path)
+      if (term === 'la bibliothèque') assert.equal(path, 'tcf/co/bg/bibliotheque')
+      else if (!['la pause', 'le point d’écoute', 'l’exposé'].includes(term)) hasTransparency(src)
+    }
+    for (const i of images) hasTransparency(bank.images[i].image)
+    for (const exercise of ['images', 'scenes']) {
+      for (const i of bank.opening(exercise).rows) {
+        const options = bank.pictureOptions({ exercise, seed: 17 }, i)
+        assert.equal(options.length, 3)
+        for (const option of options) hasTransparency(option.image)
+      }
+    }
+    for (const page of Object.keys(healthPages)) {
+      const render = correction => renderToStaticMarkup(React.createElement(HealthSheet, { lesson, page, correction }))
+      const student = render(false)
+      const answer = render(true)
+      assert.doesNotMatch(student, /Corrigé|undefined|Guide pédagogique/)
+      assert.match(answer, /Corrigé/)
+      if (page === 'healthExchange') {
+        assert.ok(!student.includes(unit.trace[1]))
+        assert.ok(answer.includes(unit.trace[1]))
+      }
+    }
+    for (const skill of ['co','ce','po','pe','task']) {
+      const { items } = generateFle({ exerciseType: topic + '-' + skill }, 27)
+      assert.equal(items.length, skill === 'task' ? 4 : 1)
+      assert.ok(items.every(item => item.flePage.encounter.selection.id === bank.firstSituation))
     }
   }
 })

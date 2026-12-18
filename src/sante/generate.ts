@@ -1,3 +1,4 @@
+import { guidedListening, guidedTheory } from './guided-a2'
 import { normalizeTheoryBlocks } from '@/francais/grammar-theory'
 import { theoryStudyTitle } from '@/francais/theory-study'
 import { grammarCoEntries } from '@/grammaire/exercises/co-bank'
@@ -83,6 +84,10 @@ export function tryGenerateSanteBlock(
   if (isSanteOrderType(selected.exerciseType)) return generateSanteOrder(selected, rng)
   const activity = santeActivityByType.get(selected.exerciseType)
   if (!activity) return null
+  if (level === 'A2' && activity.level === 'B1') {
+    const adapted = guidedTheory(activity.id)
+    if (adapted) return adapted
+  }
   const bodyListening = selected.exerciseType === SANTE_BODY_LISTEN_TYPE
   const listeningTopic = santeAnatomyListeningTopic(selected)
   if (listeningTopic) {
@@ -187,21 +192,22 @@ export function tryGenerateSanteBlock(
 
   const oralBank = santeBankAtLevel(santeOralBank(selected.exerciseType), level)
   const writingBank = santeBankAtLevel(santeWritingBank(selected.exerciseType), level)
-  const source = selected.exerciseType === BODY_WRITING_TYPE
+  const original = selected.exerciseType === BODY_WRITING_TYPE
     ? drawBodyWriting(bodyLevel, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : oralBank ? drawSanteOral(oralBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : writingBank ? drawSanteWriting(writingBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand' ? SANTE_BODY_STAND_TYPE : selected.exerciseType)
-  if (!source) {
+  if (!original) {
     return {
       instruction: '',
       items: [{ layout: 'text', prompt: 'Le document de cet exercice est indisponible.', answer: '', noPoints: true }],
     }
   }
+  const source = level === 'A2' ? guidedListening(activity.id, original) : original
   const edited = config.tcfExercise
   const exercise = edited?.id === source.id && edited.competence === source.competence &&
     edited.type_exercice === source.type_exercice ? edited : source
-  const instruction = exercise.consigne === source.consigne ? activity.instruction ?? exercise.consigne : exercise.consigne
+  const instruction = original === source && exercise.consigne === source.consigne ? activity.instruction ?? exercise.consigne : exercise.consigne
   if (bodyListening && exercise.type_exercice === 'complet') {
     const audioExercise = edited?.id === exercise.id ? exercise : { ...exercise, questions: exercise.questions.slice(0, selected.count) }
     return { instruction: instruction ?? '', items: listeningItems(audioExercise, rng, selected) }
