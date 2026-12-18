@@ -86,7 +86,7 @@ import { DEFAULT_CALLI_FONT, DEFAULT_CALLI_SIZE } from '@/calligraphie/fonts'
 import { CALLI_LIBRE_TOPIC, calligraphieTopics as calliTopicList } from '@/calligraphie/topics'
 import { fleTopics, fleTypes } from '@/fle/catalog'
 import { fleCurriculumTopics, fleTypeAtLevel } from '@/fle/curriculum'
-import { isFleDomain } from '@/fle/domains'
+import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
 import { GRAMMAIRE_EXERCISE_TYPES, GRAMMAIRE_TOPICS } from '@/grammaire/catalog'
 import { defaultEntriesFor } from '@/jeux/defaults'
 import { entriesToText } from '@/jeux/parse'
@@ -217,6 +217,8 @@ export const tpmTopics = [
 
 /** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
 export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
+  if (domain === 'soutien-fr') return [...soutienFrTopics,
+    ...grammaireTopics.filter(t => isSchoolGrammar(t.id)).map(t => ({ ...t, domain, label: 'HarmoS · ' + t.label }))]
   if (isFleDomain(domain)) return [...fleTopics.filter(topic => topic.domain === domain), ...fleCurriculumTopics(domain)]
   if (isTpfFamilyDomain(domain)) return tcfTopics
   const currentTopic = currentType ? exerciseTypeById[currentType]?.topic : undefined

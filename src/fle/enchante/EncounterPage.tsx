@@ -1,3 +1,4 @@
+import { ateliers } from '../ateliers'
 import type { ReactNode } from 'react'
 import { accordPages, type AccordPage } from './accords'
 import { fleSkills } from '../catalog'
@@ -13,6 +14,11 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
   return <section><h3>{title}</h3>{children}</section>
 }
 
+function Correction({ text }: { text: string }) {
+  return <p className="fle-solution">{text.split(/(\[[^\]]+\])/).map((part, i) =>
+    part.startsWith('[') ? <strong key={i}>{part.slice(1, -1)}</strong> : part)}</p>
+}
+
 function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
   const { images, pairs, practiceRows, pictureOptions, questionRow } = bankOf(draw)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
@@ -20,6 +26,29 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   const { selection, exercise, avoir, seed } = draw
   const rows = selection.rows!
   const prompts = practiceRows(exercise, avoir)
+  const atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
+  if (atelier) {
+    const questions = rows.map(i => questionRow(draw, i))
+    const hints = [...new Set(questions.map(row => row[1]!))].sort((a,b) => a.localeCompare(b, 'fr'))
+    return <div className="fle-workshop">
+      <Part title="1. Complète les deux phrases.">
+        <p className="fle-help">{hints.length === 1 ? 'Utilise le même mot deux fois.' : 'Aide · ' + hints.join(' / ')}</p>
+        {questions.map(([prompt, answer], i) => <div className="fle-try" key={i}>
+          {correction ? <Correction text={prompt!.replace('…', '[' + answer! + ']')}/> :
+            <><p>{prompt}</p><Lines count={1}/></>}
+        </div>)}
+      </Part>
+      <div className="fle-document"><b>La situation</b><p>{atelier.situation}</p></div>
+      <Part title="2. Utilise la règle.">
+        <p>{atelier.consigne}</p>
+        {correction ? <Correction text={atelier.reponse}/> : <Lines count={2}/>}
+      </Part>
+      <Part title="3. À toi de répondre.">
+        <p>{atelier.action}</p>
+        {correction ? <><p><b>Exemple de réponse</b></p><Correction text={atelier.exemple}/></> : <Lines count={3}/>}
+      </Part>
+    </div>
+  }
   const countries = draw.accord === 'nationalites'
   if (pairs && exercise === 'words') return <>
     <Part title="Observe les images. Lis les deux phrases de chaque ligne.">

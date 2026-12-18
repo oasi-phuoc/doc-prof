@@ -6,22 +6,22 @@ Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **
 
 Dans le champ **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. En A1 et A2, choisir la leçon dans **Thème** puis la **Partie**. La première partie est Vocabulaire, suivie de Grammaire puis Communication. Une leçon peut contenir plusieurs notions grammaticales. Chaque notion dispose d’une théorie, de choix en images et en texte, de phrases à écrire et d’un entraînement dans le générateur. Les 16 séries créées pour les notions sans banque adaptée apportent 800 QCM avec explication, en complément des 90 banques retenues. La validation en classe est à faire.
 
-Le bouton **Guide et dossier de la leçon** ouvre le parcours imprimable pour le niveau choisi. En B1, choisir directement la compétence et le support. Les domaines Grammaire, Vie scolaire, Société suisse et Sciences et santé restent accessibles tant que la reprise de leurs contenus est en cours.
+Le bouton **Guide et dossier de la leçon** ouvre le parcours imprimable. Pour créer une fiche, choisir directement le niveau FLE. Les anciennes fiches de Grammaire conservent leurs identifiants. Les exercices du programme suisse de 5H à 9H sont accessibles dans **Soutien FR**, sous les trois thèmes HarmoS.
 
-Le raccourci **Grammaire → Cours FLE · A1, A2 et B1** reste disponible. Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le message du guide reste à lire par l’enseignant.
+Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le message du guide reste à lire par l’enseignant.
 
 ### Passer d’une leçon à une activité du générateur
 
 - **Vocabulaire** permet d’écouter 123 des 132 mots illustrés. Les 9 libellés sans correspondance exacte restent en images. L’écoute est réservée à l’écran.
-- **Grammaire → Exercices de la notion** donne accès aux séries de la règle sélectionnée. Les supports sont distincts des QCM et des phrases du dossier. Le lien est défini par [notion](../../src/grammaire/theory/fle/entrainements.json) et par niveau.
+- **Grammaire → Entraînement** propose 80 séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Enchanté ! → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
 - **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). Les 44 leçons proposent au moins deux supports dans chaque compétence. Les 897 choix comprennent 397 écoutes, 147 lectures, 184 productions orales et 169 productions écrites. Les situations proches servent au réemploi. Par exemple, en A1.17, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
-- **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les 10 supports à niveaux mixtes restent dans la banque d’origine. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, en attendant le découpage des leçons.
+- **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les supports A0–A1 se trouvent en A1. Les supports A1–A2 se trouvent aux deux niveaux. Le choix d’une écoute permet aussi le format vrai ou faux lorsque des affirmations sont disponibles. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, en attendant le découpage des leçons.
 - **Utiliser dans la fiche** remplace l’activité sélectionnée. Écouter, lire l’aperçu ou fermer le cours laisse la fiche intacte. Le réglage du nombre de questions, les sauts de page et l’édition se font dans le générateur. Les dossiers PDF n’incluent pas ces prolongements.
 
 Les contrôles automatiques vérifient les clés des supports, les niveaux, les compétences, l’existence des médias et la sélection dans le générateur. Il reste à écouter les enregistrements avec leur corrigé et à valider en classe la difficulté de chaque prolongement.
 
 - [Classeur modifiable et suivi des leçons](programme-fle-modifiable.xlsx) · [Guides détaillés](programme-fle-guides.pdf) · [Situations courtes](fiches-fle-eleves.pdf)
-- [Décisions sur les ressources de Grammaire](inventaire-migration-fle.csv) · [Apports des trois autres domaines](rattachements-fle.csv)
+- [Tri des exercices de Grammaire](bilan-exercices-fle.csv) · [Apports des trois autres domaines](rattachements-fle.csv)
 - [Données des cours](../../src/grammaire/theory/fle/cours.json) · [Théories et exercices A1](../../src/grammaire/theory/fle/a1.json) · [Théories et exercices A2](../../src/grammaire/theory/fle/a2.json)
 
 Le numéro et le **titre de la leçon** du sommaire identifient la leçon à l’écran. L’alias thématique du guide, par exemple « Faire connaissance », aide à la recherche. Il n’ajoute aucun niveau de menu. L’identifiant stable relie les fiches, les inventaires et les titres des PDF déjà imprimés.
@@ -39,7 +39,7 @@ Les signets des PDF permettent de choisir directement une leçon. Chaque dossier
 
 ### Enseigner une notion sur deux pages
 
-Dans **FLE A1** ou **FLE A2**, choisir la leçon, puis **Grammaire → Théorie**. Le générateur crée les deux pages ensemble. Le même contenu est accessible par **Grammaire → Cours FLE**. Les 26 notions A1 et les 24 notions A2 utilisent les cadres des fiches de maths. La démarche reprend les exemples résolus de Logistique en mode FALC.
+Dans **FLE A1** ou **FLE A2**, choisir la leçon, puis **Grammaire → Théorie**. Le générateur crée les deux pages ensemble. Le même contenu est accessible par **Guide et dossier de la leçon**. Les 26 notions A1 et les 24 notions A2 utilisent les cadres des fiches de maths. La démarche reprend les exemples résolus de Logistique en mode FALC.
 
 1. **Objectif et Mots** annoncent une action concrète et expliquent deux mots utiles.
 2. **Je découvre** montre une scène et un échange. Lire les répliques à deux. Faire montrer dans l’image ce que les personnes disent.
@@ -105,13 +105,22 @@ La validation en classe avec des lecteurs débutants reste à faire.
 | 3 · Théorie | Une notion sur deux pages. Observer la scène, comprendre la construction, la retrouver dans le tableau, puis la réutiliser. | L’élève peut montrer l’indice, formuler sa réponse puis expliquer son choix avec « Je vérifie ». |
 | 4 · QCM images | Comprendre la phrase en contexte. Choisir l’illustration de l’objet ou de l’action. | Vérifier le sens global. Ce choix seul ne prouve pas la maîtrise de la conjugaison. |
 | 5 · QCM texte | Trois phrases par notion. Choisir entre trois formes. | Une seule réponse convient, sans ambiguïté de personne, de temps ou d’accord. |
-| 6 · Phrase réponse | Réécrire sans les trois choix. Terminer par une phrase dans une autre situation. | Accepter une variante si elle est naturelle et répond à la consigne. |
+| 6 · Écrire en situation | Compléter deux nouvelles phrases, transformer une phrase dans une situation concrète puis écrire sa propre réponse. | Le corrigé souligne le point de langue. Le dernier modèle est un exemple. Accepter toute réponse naturelle qui remplit la tâche. |
 | 7 · Dialogue | Choisir la réplique pertinente, puis jouer la scène à deux. | Chaque distracteur peut être correct dans une autre situation. Le contexte rend le choix unique. |
 | 8 · Communication | Compréhension orale, compréhension écrite, production orale et production écrite. | Distinguer les informations imposées, les réponses possibles et le résultat attendu. Relire le modèle seulement après l’essai. |
 
 Les formats reprennent [les conventions du TCF](../../src/tcf/catalog.ts) pour les choix texte, les choix en images et les lignes de réponse. Le choix de répliques complète la progression. Mélanger les choix change leur place sur la fiche et sur le corrigé ensemble. La fiche ouverte ne doit pas remplacer les questions par celles d’un autre niveau. Une leçon peut contenir plusieurs notions. La leçon A1.5 enchaîne venir, pouvoir et prendre, puis réunit les trois dans le même échange.
 
-**Périmètre du premier parcours** — 44 situations et 132 mots illustrés. Les exercices qui suivent chacune des 50 notions proposent trois lectures en images, trois choix de forme, trois réécritures et un réemploi guidé. Elles s’accompagnent de 50 choix de réplique. Les 150 réécritures reprennent intentionnellement les phrases des QCM sans les choix. On ne les compte pas comme de nouveaux énoncés. Les tableaux de prolongements sous chaque leçon décrivent la cible plus large.
+**Comment utiliser les 50 ateliers**
+
+Chaque notion propose 50 phrases. Dans le dossier, le QCM en sélectionne trois et l’atelier en propose deux autres. En A2, ces cinq phrases utilisent cinq constructions et cinq éléments de contexte différents. Les 2 500 phrases comprennent des variations de vocabulaire et de sujet. Il y a une [situation d’écriture par notion](../../src/fle/ateliers.ts). Renouveler les phrases garde cette situation pour permettre un second essai.
+
+1. **Repérer**. Faire lire les deux phrases. Laisser l’élève repérer le sujet, le lieu ou l’indice de temps avant de lire l’aide.
+2. **Transformer**. Jouer la situation à l’oral. En A1.5, la clé ne tourne plus. L’élève transforme « Tu peux ouvrir la porte ? » en une demande avec « vous ».
+3. **Agir**. L’élève demande une autre aide à son voisin. Accepter « Vous pouvez appeler le serrurier ? » ou toute autre demande pertinente avec *pouvoir*.
+4. **Vérifier**. Lire le modèle après la production. Demander à l’élève de montrer le mot qu’il a changé. Rejouer la scène avec un autre interlocuteur. En A2.22, changer la cause du retard et faire choisir entre « parce que » et « à cause de ».
+
+Une réponse est réussie si elle correspond à la situation et utilise la forme travaillée. Si l’action est comprise mais la forme reste difficile, proposer une série ciblée puis reprendre la demande à l’oral. Laisser inventer les renseignements personnels.
 
 **Adapter le niveau** — En A1, laisser d’abord montrer une image, isoler une donnée et proposer un modèle oral. En A2, demander une précision, confronter une annonce à un changement, comparer deux possibilités ou justifier une décision. Pour un démarrage direct en A2, reprendre les mots utiles avant la règle. Le niveau oral et la vitesse de lecture s’observent séparément.
 
@@ -123,7 +132,7 @@ Les formats reprennent [les conventions du TCF](../../src/tcf/catalog.ts) pour l
 
 Dès l’ouverture du thème, la présentation situe le besoin. Le premier élément est le **Guide pédagogique** de la leçon. Il précède les trois parties et reste hors des fiches élèves.
 
-Dans le futur menu, les contenus de **Sciences et santé**, **Société suisse** (Découverte de la société) et **Vie scolaire** (Découverte de la vie scolaire) rejoignent directement les 20 thèmes A1 et les 24 thèmes A2. Les trois anciens domaines disparaissent du sélecteur. Leur provenance reste disponible dans les documents de migration.
+Les contenus de **Sciences et santé**, **Société suisse** et **Vie scolaire** restent proposés dans les niveaux FLE. Leur provenance reste disponible dans les documents de migration.
 
 Une leçon correspond à un seul thème. On choisit d’abord le domaine, puis la leçon numérotée. Le thème choisi reste affiché quand on passe de **Vocabulaire** à **Grammaire**, puis à **Communication**. Chaque partie donne directement accès à ses types d’exercices. Les variantes et les supports se choisissent ensuite, si le type en propose.
 
@@ -131,7 +140,7 @@ Une leçon correspond à un seul thème. On choisit d’abord le domaine, puis l
 |---|---|---|
 | FLE A1 | 20 thèmes, de « 1. Enchanté ! » à « 20. On va voir ce spectacle ? » | Vocabulaire, Grammaire, Communication |
 | FLE A2 | 24 thèmes, de « 1. Je préfère acheter un lave-linge d’occasion. » à « 24. Je te souhaite la bienvenue dans l’entreprise ! » | Vocabulaire, Grammaire, Communication |
-| FLE B1 | Progression en attente. Accès provisoire aux supports B1 existants. | Les trois parties sont prévues. Les quatre compétences de Communication sont prioritaires. |
+| FLE B1 | Répertoire en attente du découpage en leçons. | Communication ouvre les quatre compétences. Grammaire réunit les ressources classées B1. |
 
 ### Exemple de menu pour le premier thème
 
@@ -2664,7 +2673,23 @@ Le même schéma du corps sert à la découverte en A1 et au rappel en A2. « Se
 
 ## Répartition des exercices existants de Grammaire
 
-L’[inventaire de migration](inventaire-migration-fle.csv) couvre les **1 032 types actifs** du catalogue, sur **1 138 lignes** lorsqu’un type existe à plusieurs niveaux. Le registre contient **131 fiches de théorie**, **859 banques graduées** et **460 entrées audio**. Ces chiffres décrivent des objets différents et se recouvrent. Le CSV présente en premier le domaine envisagé, le ou les thèmes candidats, la partie et le type. Le classement actuel et les identifiants suivent pour retrouver les ressources d’origine. Les lignes à relire restent signalées. Le public des 131 théories a été rétabli depuis le catalogue. Hors HarmoS, 68 ont un niveau unique et 30 un public mixte. Avec les 17 lexiques non gradués, ces 30 théories demandent une décision de niveau. Les deux entrées de production orale à niveaux mixtes restent également à qualifier. Les références numériques A1 et A2 en fin de ligne conservent les pistes initiales de réemploi, même si le support est déclaré dans un seul niveau. Pour un type qui mélange plusieurs situations, le classement final se fait au niveau du support. [Catalogue actif](../../src/grammaire/catalog.ts) · [Registre gradué](../../src/grammaire/curriculum/registry.ts) · [Groupes par compétence](../../src/grammaire/exercises/skill-banks.ts)
+Le [bilan des exercices](bilan-exercices-fle.csv) reprend les **1 048 types** du catalogue, dont 16 séries créées pour le FLE après le premier inventaire. Un type peut concerner plusieurs publics. Le tableau compte donc **1 154 lignes**.
+
+| Destination | Lignes | Décision |
+|---|---:|---|
+| A1 et A2, entraînement | 80 | Conserver les séries adaptées à la notion. Choisir les phrases dans la fiche. |
+| A1 et A2, compléments | 71 | 41 exercices complémentaires, 17 imagiers, 11 scénarios et 2 fiches de référence. |
+| Communication | 367 | 298 types accessibles par compétence, niveau et support, y compris les supports partagés. |
+| Grammaire B1 | 68 | 55 banques et 13 fiches de référence en attente du programme. |
+| Soutien FR | 314 | Conserver les 281 banques et 33 théories HarmoS par degré. |
+| Retirées du menu des entraînements | 26 | Les mêmes phrases ou opérations revenaient dans plusieurs formats. Rouvrir une fiche qui demandait cette série conserve sa sélection. |
+| En réserve | 228 | Garder la source pour les anciens documents. Ne pas ajouter de théorie en double, ni d’exercice trop éloigné de l’action de la leçon. |
+
+**Exemples de tri.** En A1.7, transformer une phrase en question avec « est-ce que » apporte une étape utile. Reconstituer la même question avec des mots mélangés est écarté. En A2.7, travailler le lieu avec « y » avant d’introduire « en » pour les quantités en A2.20. Le bilan des pronoms arrive après les deux notions. Le travail sur l’accord des nationalités et des métiers se fait avec les images du premier thème.
+
+### Historique du premier inventaire
+
+L’[inventaire initial](inventaire-migration-fle.csv) couvrait **1 032 types** sur **1 138 lignes**. Les décisions et les comptes de cette section décrivent cet état antérieur. Le bilan ci-dessus fait foi pour le menu actuel.
 
 ### État des rapprochements
 
@@ -2717,7 +2742,7 @@ Les activités restent classées d’après ce que l’élève doit faire. Une i
 
 ### FLE B1 · Structure d’accueil
 
-- En attendant les leçons B1, conserver un accès provisoire aux ressources du domaine sous le libellé « B1 ». Réserver dans cette structure les trois parties habituelles. Les banques de Vocabulaire et de Grammaire restent à répartir quand les thèmes B1 seront définis.
+- Choisir **FLE B1 → Grammaire et communication**. Les ressources de grammaire sont regroupées par notion. L’organisation du vocabulaire et des leçons reste à définir.
 - Dans **Communication**, ouvrir directement les quatre types de compétence et reprendre les contenus déclarés B1. La progression B1 par leçon reste à définir.
 - Dans l’index actuel des compétences, les entrées déclarées B1 correspondent à **42 supports CO**, **200 CE**, **480 PO** et **800 PE**. Ce sont des comptes de supports indexés. Le dédoublonnage par identifiant de source se vérifie à la migration.
 - Les supports étiquetés « A0–A1 » ou « A1–A2 » gardent leur niveau d’origine jusqu’à la relecture de la tâche et de ses exigences.

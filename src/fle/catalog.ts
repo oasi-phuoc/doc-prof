@@ -59,7 +59,7 @@ for (const lesson of courses) {
   addSkills(id, lesson)
 }
 
-fleTopics.push({ id: 'fle-b1-communication', domain: 'fle-b1', label: 'Communication' })
+fleTopics.push({ id: 'fle-b1-communication', domain: 'fle-b1', label: 'Grammaire et communication' })
 addSkills('fle-b1-communication', 'B1')
 
 const byId = new Map(fleTypes.map(activity => [activity.id, activity]))

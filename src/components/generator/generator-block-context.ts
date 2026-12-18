@@ -105,7 +105,7 @@ const isVocabProd = isVocabProductionType(activeBlock.exerciseType)
 const isGramTheory =
   isGrammarTheoryType(activeBlock.exerciseType) ||
   isGrammaireTheoryType(activeBlock.exerciseType)
-const isGrammaireDomain = activePage.domain === 'grammaire'
+const isGrammaireDomain = fleSourceDomain(activePage.domain, activeBlock.exerciseType) === 'grammaire'
 const isGrammaireExercise =
   isGrammaireDomain && isGrammaireExerciseType(activeBlock.exerciseType)
 const isLogique = activePage.domain === 'logique'
@@ -116,7 +116,7 @@ const gramSubtheme = isGrammaireDomain
 const isPhraseDomain = activePage.domain === 'gattegno'
 const isJeuxDomain = activePage.domain === 'jeux'
 const isCalliDomain = activePage.domain === 'calligraphie'
-const isSoutienFr = activePage.domain === 'soutien-fr'
+const isSoutienFr = activePage.domain === 'soutien-fr' && !isGrammaireDomain
 const isAlphabetisation = activePage.domain === 'alphabetisation'
 const isTpm = isTpmDomain(activePage.domain)
 const isTcmCfr = isTcmCfrDomain(activePage.domain)

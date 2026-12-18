@@ -1,3 +1,4 @@
+import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import type { MathItem, PageConfig } from '@/math/types'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
 import { createGrammarQuestion } from '@/grammaire/curriculum/questions'
@@ -6,9 +7,14 @@ import { communicationChoices, grammarChoices, type FleChoice } from '@/grammair
 import { lessonBank, exerciseOf, skills, type Draw } from './enchante/bank'
 import { fleActivity, type FleActivity } from './catalog'
 
-export function fleResources(activity: FleActivity): FleChoice[] {
-  if (activity.kind === 'skill') return communicationChoices(activity.lesson, activity.skill)
-  if (activity.kind === 'drill') return grammarChoices(activity.sheet)
+export function fleResources(activity: FleActivity, selected?: string): FleChoice[] {
+  if (activity.kind === 'skill') {
+    const choices = communicationChoices(activity.lesson, activity.skill)
+    if (!selected || choices.some(c => c.key === selected)) return choices
+    const extra = communicationChoices(activity.lesson, activity.skill, true).find(c => c.key === selected)
+    return extra ? [extra, ...choices] : choices
+  }
+  if (activity.kind === 'drill') return grammarChoices(activity.sheet, selected)
   return []
 }
 
@@ -20,11 +26,13 @@ function sourceConfig(page: PageConfig, choice: FleChoice): PageConfig {
   }
   if (choice.kind === 'communication' && choice.support.kind === 'audio') {
     const { level, id, entry } = choice.support
-    return { ...base, grammarCoLevel: level, grammarCoAudioId: id, grammarCoFormat: 'questions',
-      count: Math.max(1, entry.exercise.questions.length) }
+    const statements = page.grammarCoFormat === 'true-false' ? grammarCoStatements(entry.exercise).length : 0
+    return { ...base, grammarCoLevel: level, grammarCoAudioId: id,
+      grammarCoFormat: statements ? 'true-false' : 'questions',
+      count: Math.max(1, statements || entry.exercise.questions.length) }
   }
   const bank = choice.kind === 'grammar' ? choice.bank : choice.support.kind === 'graded' ? choice.support.bank : undefined
-  if (!bank) return base
+  if (!bank) return choice.kind === 'communication' ? { ...base, grammarSupportId: choice.support.id, count: 1 } : base
   return {
     ...base, ...defaultGrammarPilot(type.id),
     grammarActivityId: bank.activityId, grammarLevel: bank.level, grammarBankRevision: bank.revision,
@@ -65,7 +73,7 @@ export function generateFle(page: PageConfig, seed: number): {
     return { title, instruction: '', items }
   }
   if (activity) {
-    const resources = fleResources(activity)
+    const resources = fleResources(activity, page.fleResourceKey)
     const choice = page.fleResourceKey ? resources.find(item => item.key === page.fleResourceKey) : resources[0]
     if (choice) {
       const result = tryGenerateGrammaireBlock(sourceConfig(page, choice), seed)

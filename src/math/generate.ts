@@ -239,7 +239,8 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const sourceDomain = fleSourceDomain(config.domain, config.exerciseType)
   if (isFleDomain(sourceDomain)) return generateFle(config, seed)
   const fleLevel = isFleDomain(config.domain) ? fleLevelForDomain(config.domain) : undefined
-  if (fleLevel) config = { ...config, domain: sourceDomain }
+  if (sourceDomain !== config.domain) config = { ...config, domain: sourceDomain,
+    topic: exerciseTypeById[config.exerciseType]?.topic ?? config.topic }
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
   if (config.domain === LOGISTIQUE_PQ_DOMAIN) return generateLogistiquePq(config, seed)
   const rng = createRng(seed)
@@ -1879,7 +1880,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           isContinuation: continuation,
           measureMathRows,
         }
-        if (isFleDomain(page.domain)) {
+        if (isFleDomain(page.domain) || (page.domain === 'soutien-fr' && blocks.some(b => fleSourceDomain(page.domain, b.exerciseType) === 'grammaire'))) {
           out.push(...(splitGradedGrammarPages(sheet) ?? [sheet]).flatMap(paginateCommunicationQuestions))
           continuation = true
           return
@@ -1915,7 +1916,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         // Une fiche FLE peut alterner des leçons et des activités de plusieurs banques.
         // Chaque banque pagine son propre bloc, sans perdre son index dans l'éditeur.
         const sourceDomain = fleSourceDomain(page.domain, block.exerciseType)
-        if (sourceDomain !== page.domain) {
+        if (sourceDomain !== page.domain && sourceDomain !== 'grammaire') {
           const sheet = {
             ...worksheet, domain: sourceDomain, exerciseType: block.exerciseType,
             topic: exerciseTypeById[block.exerciseType]!.topic, title: block.title, instruction: block.instruction,
@@ -1962,6 +1963,11 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             }])
             itemOffset += items.length
           }
+          return
+        }
+        if (sourceDomain === 'grammaire' && page.domain !== 'grammaire') {
+          // Une série partage la page. Seules les coupures de questions la divisent.
+          append([{ ...block, sourceBlockIndex }])
           return
         }
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25

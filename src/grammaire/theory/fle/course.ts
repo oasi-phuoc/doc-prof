@@ -16,7 +16,7 @@ export const pages = {
   theory: 'Théorie',
   scenes: 'QCM images en contexte',
   text: 'QCM texte',
-  write: 'Phrase réponse',
+  write: 'Écrire en situation',
   dialogue: 'QCM phrases',
   task: 'Les quatre compétences',
 } as const

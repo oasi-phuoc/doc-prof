@@ -54,7 +54,7 @@ import { ceFalcTextFor } from '@/tcf/ce-falc'
 import { cfrMatchingFor, cfrPreparedMatching, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
-import { fleActivity } from '@/fle/catalog'
+import { fleActivity, fleTypes } from '@/fle/catalog'
 import { FleActivityFields } from './FleActivityFields'
 import type { FlePosition } from '@/grammaire/theory/fle/FleCourse'
 import type { FleChoice } from '@/grammaire/theory/fle/banks'
@@ -250,9 +250,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     isQuadType,
     quadPool,
   } = p
-  const fle = fleActivity(activeBlock.exerciseType)
   const sourceDomain = fleSourceDomain(activePage.domain, activeBlock.exerciseType)
   const fleLevel = isFleDomain(activePage.domain) ? fleLevelForDomain(activePage.domain) : undefined
+  const fle = fleActivity(activeBlock.exerciseType) ?? (fleLevel && sourceDomain === 'grammaire'
+    ? fleTypes.find(type => type.topic === activeBlock.topic) : undefined)
   const section = fleLevel && fleSections.find(({ id }) => id === sourceDomain)
   const subtopics = section ? available.filter(topic => fleSourceDomain(activePage.domain, topic.id) === sourceDomain) : []
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
@@ -413,7 +414,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     exercise.id === (activeBlock.grammarCoAudioId ?? activeBlock.tcfExercise?.id)) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
-  const subthemeField = !mixedActivity && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
+  const subthemeField = !mixedActivity && !fle && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
     <SelectBox label={logisticsDomain ? 'Module' : 'Sous-thème'} value={subthemeId ?? subthemes[0]!.id} onChange={changeSubtheme}>
       {subthemes.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
     </SelectBox>
@@ -423,10 +424,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               <div className="activity-route-fields">
               <div className="activity-settings-pair">
               <SelectBox label="Domaine" disabled={allowedDomains.length <= 1} value={activePage.domain} onChange={(value) => changeDomain(value as Domain)}>
-                {(activePage.domain === 'vocabulaire' ? ACCESS_DOMAIN_OPTIONS : ACTIVE_DOMAIN_OPTIONS)
-                  .filter((domain) => allowedDomains.includes(domain.id) || domain.id === activePage.domain).map(
+                {ACCESS_DOMAIN_OPTIONS.filter(domain => domain.id === activePage.domain ||
+                  (ACTIVE_DOMAIN_OPTIONS.includes(domain) && allowedDomains.includes(domain.id))).map(
                   (domain) => (
-                    <option value={domain.id} key={domain.id} disabled={domain.id === 'vocabulaire'}>
+                    <option value={domain.id} key={domain.id} disabled={!ACTIVE_DOMAIN_OPTIONS.includes(domain)}>
                       {domain.label}
                     </option>
                   ),
@@ -793,7 +794,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
 
               <div className="activity-route-fields">
               {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
-              {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
+              {grammarScenario && !fle && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
                 const next = grammarScenarioFor(id)
                 if (next && canReplaceActivitySupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
               }}>
@@ -1059,8 +1060,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="plain">Numéros simples en gras</option>
                 </SelectBox></LayoutFields>
               )}
-              {isGrammaireDomain && <FleCourseButton activeBlock={activeBlock} updatePage={updatePage} />}
-              {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
+              {activePage.domain === 'grammaire' && <FleCourseButton activeBlock={activeBlock} updatePage={updatePage} />}
+              {isGrammaireDomain ? <GrammarLevelControl fixedLevel={Boolean(fleLevel)} block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
               {(isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) ||
                 isSocieteVocabType(activeBlock.exerciseType) || isSchoolKind(activeBlock.exerciseType, 'lexique') ? (
                 <SelectBox label="Présentation" value={activeBlock.grammarVocabRecall ? 'recall' : 'learn'}

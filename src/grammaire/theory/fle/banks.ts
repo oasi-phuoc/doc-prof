@@ -6,9 +6,11 @@ import { grammarSkillGroups, grammarSkillSupports, grammarSupportKey,
 import type { Course, Sheet } from './course'
 import recommendations from './supports.json'
 import exercises from './entrainements.json'
+import previous from './anciens-entrainements.json'
 
 export { fleSkills as skills } from '@/fle/catalog'
 const byLesson: Record<string, Record<GrammarSkill, string[]>> = recommendations
+const legacy: Record<string, string[]> = previous
 const bySheet: Record<string, string[]> = exercises
 
 export type CommunicationChoice = {
@@ -45,7 +47,9 @@ export function communicationChoices(lesson: Course | 'B1', skill: GrammarSkill,
   const candidates = lesson === 'B1' || wholeLevel ? Array.from(all.values())
     : (byLesson[lesson.id]?.[skill] ?? []).map(key => all.get(key))
   return candidates.filter((item): item is CommunicationChoice =>
-    item?.skill === skill && item.support.level === level)
+    item?.skill === skill && (item.support.level === level ||
+      wholeLevel && item.support.kind === 'communication' &&
+      (level === 'A1' || level === 'A2' && item.support.level === 'A1–A2')))
 }
 
 export function listeningTracks(support: GrammarSkillSupport) {
@@ -54,8 +58,11 @@ export function listeningTracks(support: GrammarSkillSupport) {
   return [...new Set([audio, ...audios ?? []].filter((url): url is string => Boolean(url)))]
 }
 
-export function grammarChoices(sheet: Sheet) {
-  return (bySheet[sheet.id] ?? []).flatMap(key => {
+export function grammarChoices(sheet: Sheet, savedKey?: string) {
+  // Un choix explicite d’une fiche enregistrée reste imprimable après le tri.
+  const keys = bySheet[sheet.id] ?? []
+  const choices = savedKey && legacy[sheet.id]?.includes(savedKey) ? [savedKey, ...keys] : keys
+  return choices.flatMap(key => {
     const type = GRAMMAIRE_EXERCISE_TYPES.find(t => t.id === key)
     const bank = grammarBankFor(key, sheet.level as GrammarLevel)
     return type && bank ? [{ kind: 'grammar' as const, key, type, bank }] : []

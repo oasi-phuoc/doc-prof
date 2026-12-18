@@ -5,7 +5,8 @@ import { grammarBanksForType, grammarUsesGradedDefault } from '@/grammaire/curri
 import { clearLibreContentFreeze } from './page-helpers'
 import { SelectBox } from './SelectBox'
 
-export function GrammarLevelControl({block,readingQuestionCount,onChange}:{
+export function GrammarLevelControl({block,readingQuestionCount,onChange,fixedLevel}:{
+  fixedLevel?: boolean
   block: ExerciseBlock
   readingQuestionCount?: number
   onChange: (patch: Partial<ExerciseBlock>) => void
@@ -22,7 +23,7 @@ export function GrammarLevelControl({block,readingQuestionCount,onChange}:{
   }
   const newOnly=grammarUsesGradedDefault(block.exerciseType)
   return <>
-    {(!newOnly || banks.length>1) && <SelectBox label="Niveau de grammaire" value={block.grammarLevel??'legacy'} onChange={value=>{
+    {!fixedLevel && (!newOnly || banks.length>1) && <SelectBox label="Niveau de grammaire" value={block.grammarLevel??'legacy'} onChange={value=>{
       const next=banks.find(b=>b.level===value)
       change(next?{grammarLevel:next.level,grammarActivityId:next.activityId,grammarBankRevision:next.revision,
         grammarSupportId:undefined,

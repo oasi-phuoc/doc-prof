@@ -86,7 +86,7 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
   const { rows, id } = selection
   const sources = supports(exercise)
   const prompts = rows ? practiceRows(exercise, avoir) : []
-  const label = exercise === 'words' ? 'Mot' : 'Question'
+  const label = exercise === 'words' ? 'Mot' : exercise === 'write' && !draw.accord ? 'Phrase' : 'Question'
   function renew() {
     const next = drawSelection(exercise, randomSeed(), {}, selection)
     if ((exercise === 'PO' || exercise === 'PE') && other.length) {

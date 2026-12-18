@@ -91,15 +91,20 @@ try {
     assert.deepEqual(new Set(domainsForAccount('partial')), new Set(['algèbre','géométrie','alphabetisation']))
   })
 
-  await test('Les trois niveaux FLE ont des droits distincts et les autres domaines restent disponibles', async () => {
+  await test('Les trois niveaux FLE ont des droits distincts et les anciennes fiches de grammaire gardent leurs droits', async () => {
     const { domainsForAccount, ACTIVE_DOMAIN_OPTIONS, parseAccessDomainList } = await clientAccess()
     const fle = ['fle-a1', 'fle-a2', 'fle-b1']
     assert.deepEqual(ACTIVE_DOMAIN_OPTIONS.filter(({ id }) => fle.includes(id)).map(({ label }) => label),
       ['FLE A1', 'FLE A2', 'FLE B1'])
     assert.deepEqual(parseAccessDomainList('fle-b1,fle-a2,fle-a1'), fle)
+    for (const domain of ['grammaire', 'vie-scolaire', 'société', 'santé']) {
+      assert.ok(!ACTIVE_DOMAIN_OPTIONS.some(option => option.id === domain))
+    }
+    const { fleSections } = await vite.ssrLoadModule('/src/fle/domains.ts')
+    assert.deepEqual(fleSections.map(section => section.id).sort(), ['santé', 'société', 'vie-scolaire'])
     for (const role of ['admin', 'full']) {
       const allowed = domainsForAccount(role)
-      for (const domain of [...fle, 'grammaire', 'vie-scolaire', 'société', 'santé']) {
+      for (const domain of [...fle, 'grammaire']) {
         assert.ok(allowed.includes(domain), domain)
       }
     }

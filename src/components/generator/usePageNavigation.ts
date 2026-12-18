@@ -1,5 +1,5 @@
 import { fleTypeDefaults } from '@/fle/curriculum'
-import { isFleDomain } from '@/fle/domains'
+import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
 import { PRIORITY_PLACE_GROUPS } from '@/math/priority-calculation'
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
 import { ADDITION_THEORY, isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
@@ -578,7 +578,7 @@ export function usePageNavigation({
 
   // Soutien FR : migrer les anciens topics voyelle (soutien-a…) vers le thème Voyelles.
   useEffect(() => {
-    if (activePage.domain !== 'soutien-fr') return
+    if (activePage.domain !== 'soutien-fr' || isSchoolGrammar(activeBlock.topic)) return
     const sel = resolveSoutienSelection(activeBlock.topic, activeBlock.exerciseType)
     if (!sel) return
     if (activeBlock.topic === sel.theme.id) return
@@ -635,6 +635,10 @@ export function usePageNavigation({
       })
       return
     }
+    if (activePage.domain === 'soutien-fr' && isSchoolGrammar(topic)) {
+      updatePage(applyType(firstTypeFor('grammaire', topic), activeBlock))
+      return
+    }
     if (activePage.domain === 'soutien-fr' || activePage.domain === 'alphabetisation') {
       if (topic === soutienSelection?.theme.id) return
       const theme = activePage.domain === 'soutien-fr' ? soutienThemeById(topic) : alphaThemeById(topic)
@@ -671,7 +675,7 @@ export function usePageNavigation({
   }
 
   function changeGramSubtheme(subId: string) {
-    if (activePage.domain !== 'grammaire') return
+    if (activePage.domain !== 'grammaire' && !isSchoolGrammar(activeBlock.topic)) return
     const found =
       subthemesForTopicAll(activeBlock.topic).find((s) => s.id === subId) ??
       resolveGramSubthemeAll(activeBlock.topic, `gram-ex-${subId}-fill-conj`)

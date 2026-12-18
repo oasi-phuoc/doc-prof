@@ -26,7 +26,6 @@ export const REGULAR_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = 
   ...FLE_DOMAIN_OPTIONS,
   { id: 'gattegno', label: 'Gattegno' },
   { id: 'géométrie', label: 'Géométrie' },
-  { id: 'grammaire', label: 'Grammaire' },
   { id: 'jeux', label: 'Grilles de cartes' },
   { id: 'logique', label: 'Logique' },
   ...LOGISTIQUE_DOMAIN_OPTIONS,
@@ -53,9 +52,10 @@ export const ACCESS_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = [
   { id: ALICIA_DOMAIN, label: 'Alicia' },
   ...REGULAR_DOMAIN_OPTIONS,
   ...ADMIN_ONLY_DOMAIN_OPTIONS,
+  { id: 'grammaire', label: 'Grammaire · anciennes fiches' },
 ]
 
-export const ACTIVE_DOMAIN_OPTIONS = ACCESS_DOMAIN_OPTIONS.filter(({ id }) => id !== 'vocabulaire')
+export const ACTIVE_DOMAIN_OPTIONS = ACCESS_DOMAIN_OPTIONS.filter(({ id }) => id !== 'vocabulaire' && id !== 'grammaire')
 
 const ALL_DOMAIN_IDS: Domain[] = ACCESS_DOMAIN_OPTIONS.map((d) => d.id)
 

@@ -40,19 +40,20 @@ const presentation = [
 export type FlePosition = { lessonId: string; index: number; skill: GrammarSkill; b1: boolean; selection: string; wholeLevel: boolean }
 type CourseProps = {
   initialLesson?: Course
+  initialB1?: GrammarSkill
   initialDraw?: Draw
   position?: FlePosition
   onUse?: (choice: FleChoice, position: FlePosition) => void
 }
 
-export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw }: CourseProps & { onClose?: () => void }) {
+export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw, initialB1 }: CourseProps & { onClose?: () => void }) {
   const [lesson, setLesson] = useState(initialLesson ?? courses.find(l => l.id === position?.lessonId) ?? courses[0])
   const [focus, setFocus] = useState<GrammarSkill | ''>('')
   const [index, setIndex] = useState(() => initialDraw?.accord
     ? Math.max(0, lessonSteps(lesson).findIndex(s => s.accord === initialDraw.accord && s.page === initialDraw.exercise))
     : position?.index ?? 0)
-  const [skill, setSkill] = useState<GrammarSkill>(position?.skill ?? 'CO')
-  const [b1, setB1] = useState(position?.b1 ?? false)
+  const [skill, setSkill] = useState<GrammarSkill>(initialB1 ?? position?.skill ?? 'CO')
+  const [b1, setB1] = useState(Boolean(initialB1 || position?.b1))
   const [bank, setBank] = useState(!!position)
   const [variant, setVariant] = useState(0)
   const [draws, setDraws] = useState<Record<string, Draw>>(() => initialDraw
@@ -162,7 +163,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
         <div className="fle-title"><strong>Cours FLE</strong>
           {onClose && <button type="button" onClick={onClose}>Fermer</button>}
         </div>
-        {!initialLesson && <div className="fle-switch">
+        {!initialLesson && !initialB1 && <div className="fle-switch">
           {['A1', 'A2'].map(level => <button type="button" key={level} aria-pressed={!b1 && lesson.level === level}
             onClick={() => { if (b1 || level !== lesson.level) changeLesson(courses.find(l => l.level === level)!) }}>FLE {level}</button>)}
           {onUse && <button type="button" aria-pressed={b1} onClick={() => {
@@ -171,7 +172,7 @@ export function FleCourse({ onClose, onUse, position, initialLesson, initialDraw
         </div>}
         {b1 ? <>
           <strong>Communication</strong>
-          <p>Les quatre compétences sont disponibles. Les leçons de vocabulaire et de grammaire restent à répartir.</p>
+          <p>Choisissez une compétence. Recherchez un support avec un mot de son titre.</p>
         </> : <>
           <label>Leçon
             <select value={lesson.id} onChange={event => changeLesson(levels.find(l => l.id === event.target.value)!)}>

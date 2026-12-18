@@ -1,9 +1,11 @@
+import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { accordTitles, accordTopics } from '@/fle/enchante/accords'
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
 import { lessonBank, exerciseOf, type Draw } from '@/fle/enchante/bank'
 import { randomSeed } from '@/math/rng'
 import { lazy, Suspense, useState } from 'react'
 import { fleActivity, fleTypes, type FleActivity } from '@/fle/catalog'
+import { lessonSupplements, supplementDefaults } from '@/fle/grammar'
 import { fleResources } from '@/fle/generate'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
 import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
@@ -21,15 +23,34 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const [open, setOpen] = useState(false)
   const lessonTypes = fleTypes.filter(type => type.topic === activity.topic)
   const types = lessonTypes.filter(type => type.accord === activity.accord)
-  const groups = [...new Set(types.map(type => type.category))]
-  const grammar = !activity.accord && activity.category === 'Grammaire' && activity.kind !== 'skill'
-  const sheet = grammar ? activity.sheet : undefined
-  const local = types.filter(type => type.category === activity.category &&
-    (!sheet || type.kind !== 'skill' && type.sheet.id === sheet.id))
+  const { lesson } = activity
+  const extra = activity.accord ? [] : lessonSupplements(activity.topic)
+  const source = extra.find(item => item.type.id === block.exerciseType)
+  const category = source?.category ?? activity.category
+  const groups = (['Vocabulaire', 'Grammaire', 'Communication'] as const).filter(name =>
+    types.some(type => type.category === name) || extra.some(item => item.category === name))
+  const grammar = !activity.accord && category === 'Grammaire'
+  const notions = new Map<string, string>()
+  if (grammar) {
+    if (lesson !== 'B1') for (const sheet of lesson.sheets) notions.set(sheet.id, sheet.titre)
+    for (const item of extra) {
+      if (item.category === category && !notions.has(item.notion)) notions.set(item.notion, item.notion)
+    }
+  }
+  const notion = grammar ? source?.notion ?? (activity.kind !== 'skill' ? activity.sheet.id : undefined) : undefined
+  const sheet = lesson !== 'B1' ? lesson.sheets.find(s => s.id === notion) : undefined
+  const local = types.filter(type => type.category === category &&
+    (!notion || type.kind !== 'skill' && type.sheet.id === notion))
+  const supplements = extra.filter(item => item.category === category && (!notion || item.notion === notion))
+  const menu = [
+    ...local.filter(type => type.kind !== 'skill'),
+    ...supplements.map(({ type, label }) => ({ id: type.id, label })),
+    ...local.filter(type => type.kind === 'skill'),
+  ]
   const bank = lessonBank(activity.topic, activity.accord, sheet?.id)
-  const choices = fleResources(activity).filter(c => !bank || !/^gram-ex-a1-ce-texte:A1:(enchante|achats)-/.test(c.key))
-  const exercise = exerciseOf(activity)
-  const selected = choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
+  const choices = fleResources(activity, block.fleResourceKey).filter(c => c.key === block.fleResourceKey || !bank || !/^gram-ex-a1-ce-texte:A1:(enchante|achats)-/.test(c.key))
+  const exercise = source ? undefined : exerciseOf(activity)
+  const selected = source ? undefined : choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
   const current = items[0]?.flePage?.encounter
   const drill = bank && selected?.kind === 'grammar' ? selected.bank : undefined
   const drillRows = drill && items.map(item => drill.units.findIndex(unit => unit.id === item.grammar?.id))
@@ -46,30 +67,38 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     })
   }
   const tracks = selected?.kind === 'communication' ? listeningTracks(selected.support) : []
-  const { lesson } = activity
-  function change(type?: FleActivity) {
-    if (!type || type.id === block.exerciseType || !canReplaceActivitySupport(block)) return
-    update(applyType(type, block))
+  function change(id?: string) {
+    if (!id || id === block.exerciseType || !canReplaceActivitySupport(block)) return
+    const entry = extra.find(item => item.type.id === id)
+    if (entry) {
+      update({ ...applyType(entry.type, block), ...supplementDefaults(entry), topic: activity.topic })
+    } else {
+      const type = fleActivity(id)
+      if (type) update(applyType(type, block))
+    }
   }
   return <>
     {activity.topic === 'fle-a1-l01' && (
       <SelectBox label="Sous-thème" value={activity.accord ?? 'identite'}
-        onChange={value => change(lessonTypes.find(type => (type.accord ?? 'identite') === value))}>
+        onChange={value => change(lessonTypes.find(type => (type.accord ?? 'identite') === value)?.id)}>
         <option value="identite">1. L’identité</option>
         {accordTopics.map((id, i) => <option key={id} value={id}>{i + 2}. {accordTitles[id]}</option>)}
       </SelectBox>
     )}
-    <SelectBox label="Partie" value={activity.category} disabled={groups.length === 1}
-      onChange={name => change(types.find(type => type.category === name))}>
+    <SelectBox label="Partie" value={category} disabled={groups.length === 1}
+      onChange={name => change(types.find(type => type.category === name)?.id ??
+        extra.find(item => item.category === name)?.type.id)}>
       {groups.map(name => <option key={name} value={name}>{name}</option>)}
     </SelectBox>
-    {sheet && lesson !== 'B1' && lesson.sheets.length > 1 &&
-      <SelectBox label="Notion" value={sheet.id}
-        onChange={id => change(types.find(type => type.category === 'Grammaire' && type.kind === 'page' && type.sheet.id === id))}>
-        {lesson.sheets.map(s => <option key={s.id} value={s.id}>{s.titre}</option>)}
+    {notion && notions.size > 1 &&
+      <SelectBox label="Notion" value={notion} onChange={id => change(
+        types.find(type => type.category === 'Grammaire' && type.kind === 'page' && type.sheet.id === id)?.id ??
+        extra.find(item => item.category === 'Grammaire' && item.notion === id)?.type.id)}>
+        {Array.from(notions, ([id, label]) => <option value={id} key={id}>{label}</option>)}
       </SelectBox>}
-    <SelectBox label={lesson === 'B1' ? 'Compétence' : 'Type d’exercice'} value={activity.id} onChange={id => change(fleActivity(id))}>
-      {local.map(type => <option key={type.id} value={type.id}>{type.label}</option>)}
+    <SelectBox label={lesson === 'B1' && !grammar ? 'Compétence' : 'Type d’exercice'}
+      value={block.exerciseType} onChange={change}>
+      {menu.map(type => <option key={type.id} value={type.id}>{type.label}</option>)}
     </SelectBox>
     {draw && <EncounterFields draw={draw} otherKey={selected?.key}
       other={choices.map(c => ({ value: c.key, label: c.kind === 'grammar' ? c.bank.label : c.support.label }))}
@@ -87,12 +116,34 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
           : u.kind === 'order' ? u.answers[0]! : u.prompt)}
         onChange={rows => replace(selected?.key, { drill: rows.map(i => drill.units[i]!.id) })} />}
     </div>}
+    {selected?.kind === 'communication' && selected.support.kind === 'audio' &&
+      grammarCoStatements(selected.support.entry.exercise).length > 0 &&
+      <SelectBox label="Présentation" value={block.grammarCoFormat ?? 'questions'}
+        onChange={value => {
+          if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(),
+            grammarCoFormat: value === 'true-false' ? 'true-false' : 'questions', grammarPageBreakAfterQuestionIds: undefined })
+        }}>
+        <option value="questions">Questions</option>
+        <option value="true-false">Vrai ou faux</option>
+      </SelectBox>}
     {tracks.map((src, i) => <audio key={src} controls preload="none" src={src} style={{ width: '100%' }} aria-label={`Écoute ${i + 1}`} />)}
-    {!draw && activity.kind === 'page' && activity.page === 'words' && <FleWordAudio key={activity.topic} words={activity.lesson.words} />}
-    {lesson !== 'B1' && <>
-      <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>Guide et dossier de la leçon</button>
+    {!source && !draw && activity.kind === 'page' && activity.page === 'words' && <FleWordAudio key={activity.topic} words={activity.lesson.words} />}
+    {(lesson !== 'B1' || !grammar) && <>
+      <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        {lesson === 'B1' ? 'Rechercher un support' : 'Guide et dossier de la leçon'}
+      </button>
       {open && <Suspense fallback={<span>Ouverture du cours…</span>}>
-        <FleCourseDialog initialLesson={lesson} initialDraw={current} close={() => setOpen(false)} />
+        <FleCourseDialog initialLesson={lesson !== 'B1' ? lesson : undefined}
+          initialB1={lesson === 'B1' && activity.kind === 'skill' ? activity.skill : undefined} initialDraw={current} close={() => setOpen(false)}
+          onUse={(choice, position) => {
+            const topic = position.b1 ? 'fle-b1-communication' : 'fle-' + position.lessonId
+            const target = fleTypes.find(type => type.topic === topic && (choice.kind === 'grammar'
+              ? type.kind === 'drill' && fleResources(type).some(c => c.key === choice.key)
+              : type.kind === 'skill' && type.skill === choice.skill))
+            if (!target || !canReplaceActivitySupport(block)) return
+            update({ ...applyType(target, block), fleResourceKey: choice.key, fleSelection: undefined })
+            setOpen(false)
+          }} />
       </Suspense>}
     </>}
   </>

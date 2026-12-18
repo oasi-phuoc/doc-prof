@@ -29,3 +29,11 @@
 .is-fle-page > .fle-refresh svg { width: 16px; height: 16px; }
 .fle-activity.fle-encounter:is(.fle-PO,.fle-PE) { font-size: 12.5pt; gap: 3mm; }
 .fle-encounter .fle-document p + p { margin-top: 2mm; }
+
+.fle-encounter .fle-workshop { display: flex; flex-direction: column; gap: 5mm; line-height: 1.32; }
+.fle-workshop .fle-help { display: inline-block; color: #42255a; background: #f2ecf9; border-radius: 2mm; padding: 1mm 3mm; }
+.fle-workshop .fle-try, .fle-workshop .fle-solution { margin-top: 2mm; }
+.fle-workshop .fle-document { margin: 0; border-left: 1.5mm solid #184e77; }
+.fle-workshop section:last-child h3 { color: #065b47; }
+.fle-workshop .fle-solution strong { color: #542987; text-decoration: underline; }
+.fle-workshop .fle-line { height: 10mm; }

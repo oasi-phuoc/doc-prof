@@ -184,8 +184,8 @@ export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: s
   return previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
     previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
 }
-export function defaultGrammarPilot(typeId: string) {
-  const bank=grammarBanksForType(typeId)[0]
+export function defaultGrammarPilot(typeId: string, level?: GrammarLevel) {
+  const bank = level ? grammarBankFor(typeId, level) : grammarBanksForType(typeId)[0]
   if (!bank) return {}
   const negativeOnly = bank.presentations[0] === 'order' && bank.units.every(isNegativeGrammarOrder)
   const mixedByDefault = ['gram-ex-e4-curriculum-o','gram-ex-f3-curriculum-o','gram-ex-pc-pronominaux-curriculum-o'].includes(typeId)

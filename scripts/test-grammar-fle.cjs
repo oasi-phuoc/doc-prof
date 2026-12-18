@@ -542,3 +542,138 @@ test('A2 · chaque dessin du parcours est distinct, transparent et référencé 
   }
   assert.ok(hashes.size >= 24)
 })
+
+test('Chaque notion mène à une transformation et à une production distinctes du QCM', () => {
+  const { ateliers } = load(root + '/src/fle/ateliers')
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
+  assert.deepEqual(Object.keys(ateliers).sort(), fleSheets.map(s => s.id).sort())
+  assert.equal(new Set(Object.values(ateliers).map(a => a.action)).size, fleSheets.length)
+  const answers = new Set()
+  for (const sheet of fleSheets) {
+    const topic = 'fle-' + sheet.course
+    const bank = lessonBank(topic, undefined, sheet.id)
+    for (let seed = 0; seed < 50; seed++) {
+      const quiz = bank.drawSelection('text', seed).rows
+      const writing = bank.drawSelection('write', seed).rows
+      const all = [...quiz, ...writing]
+      assert.equal(writing.length, 2)
+      assert.equal(new Set(all).size, 5, sheet.id)
+      const [prompt, answer] = bank.questionRow({ exercise: 'text', avoir: sheet.id === 'a1-l01-2', seed }, seed)
+      const sentence = prompt.replace('…', answer)
+      assert.ok(!answers.has(sentence), sheet.id + ' · ' + sentence)
+      answers.add(sentence)
+      if (sheet.level === 'A2') {
+        assert.equal(new Set(all.map(i => Math.floor(i / 10))).size, 5)
+        assert.equal(new Set(all.map(i => i % 10)).size, 5)
+        assert.doesNotMatch(sentence, /%|je aille|de un |de une |à se reposer|stage pour demander un stage/)
+      }
+    }
+    const old = { rows: [2, 7, 4, 17] }
+    assert.deepEqual(bank.drawSelection('write', 0, old), old)
+    const draw = { topic, sheetId: sheet.id, avoir: sheet.id === 'a1-l01-2', exercise: 'write',
+      seed: 2, selection: bank.drawSelection('write', 2) }
+    const render = correction => renderToStaticMarkup(React.createElement(EncounterPage, { draw, correction }))
+    const student = render(false)
+    assert.match(student, /À toi de répondre/)
+    assert.doesNotMatch(student, /fle-solution|Exemple de réponse|undefined/)
+    const teacher = render(true)
+    assert.match(teacher, /Exemple de réponse/)
+    assert.equal((teacher.match(/class="fle-solution"/g) ?? []).length, 4)
+    assert.doesNotMatch(teacher, /\[|\]|undefined/)
+  }
+})
+
+test('La sélection des banques évite les doublons et conserve les choix sauvegardés', () => {
+  const { fleTopics, fleTypes } = load(root + '/src/fle/catalog')
+  const { fleResources, generateFle } = load(root + '/src/fle/generate')
+  const { lessonSupplements, supplementDefaults } = load(root + '/src/fle/grammar')
+  const { applyType } = load(root + '/src/components/generator/page-helpers')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { validGrammarRecipePages, freezeGrammarPages } = load(root + '/src/grammaire/curriculum/recipe')
+  const former = require('../src/grammaire/theory/fle/anciens-entrainements.json')
+  const drills = new Set()
+  for (const drill of fleTypes.filter(t => t.kind === 'drill')) {
+    const level = drill.lesson.level
+    for (const entry of fleResources(drill)) drills.add(level + entry.key)
+    for (const key of former[drill.sheet.id] ?? []) {
+      assert.ok(!drills.has(level + key))
+      assert.equal(fleResources(drill, key)[0].key, key)
+      const result = generateFle({ ...defaultPage('fle-' + level.toLowerCase()), topic: drill.topic,
+        exerciseType: drill.id, count: 6, fleResourceKey: key }, 13)
+      assert.equal(result.items.length, 6)
+    }
+  }
+  for (const topic of fleTopics) {
+    const labels = new Set()
+    const level = topic.domain.slice(-2).toUpperCase()
+    for (const entry of lessonSupplements(topic.id)) {
+      const key = [entry.category, entry.notion, entry.label].join('|')
+      assert.ok(!labels.has(key), key)
+      labels.add(key)
+      if (entry.notion.startsWith('a')) assert.ok(fleSheets.some(s => s.id === entry.notion && topic.id === 'fle-' + s.course))
+      assert.ok(!drills.has(level + entry.type.id), entry.type.id)
+      const input = { ...defaultPage(topic.domain), ...applyType(entry.type), ...supplementDefaults(entry), topic: topic.id }
+      const pages = buildWorksheets([input], 128)
+      assert.ok(pages.length && pages.every(p => p.domain === topic.domain && p.items.length))
+      if (entry.bank) {
+        assert.equal(input.grammarLevel, level)
+        assert.ok(pages[0].items[0].grammar, entry.type.id)
+        assert.ok(validGrammarRecipePages(freezeGrammarPages([input], 128), 128))
+      }
+    }
+  }
+})
+
+test('Les trois thèmes HarmoS se génèrent dans Soutien FR', () => {
+  const { GRAMMAIRE_EXERCISE_TYPES } = load(root + '/src/grammaire/catalog')
+  const { topicsForDomain, defaultPage } = load(root + '/src/math/catalog')
+  const { applyType } = load(root + '/src/components/generator/page-helpers')
+  const { typeChoicesForBlock } = load(root + '/src/components/generator/generator-derived')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const topics = topicsForDomain('soutien-fr').filter(t => t.id.startsWith('gram-'))
+  assert.equal(topics.length, 3)
+  for (const type of GRAMMAIRE_EXERCISE_TYPES.filter(t => t.id.includes('harmos'))) {
+    assert.ok(topics.some(t => t.id === type.topic))
+    const input = { ...defaultPage('soutien-fr'), ...applyType(type) }
+    assert.ok(typeChoicesForBlock('soutien-fr', input).some(t => t.id === type.id))
+    const pages = buildWorksheets([input], 129)
+    assert.ok(pages.length && pages.every(p => p.domain === 'soutien-fr' && p.items.length))
+  }
+})
+
+test('Les quatre compétences restent accessibles dans le bon niveau, y compris les supports partagés', () => {
+  const { fleTypes } = load(root + '/src/fle/catalog')
+  const { generateFle } = load(root + '/src/fle/generate')
+  const { communicationChoices } = load(root + '/src/grammaire/theory/fle/banks')
+  const { grammarCoStatements } = load(root + '/src/grammaire/exercises/co-true-false')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const types = new Set()
+  const pairs = new Set()
+  let alternative = false
+  for (const domain of ['fle-a1', 'fle-a2', 'fle-b1']) {
+    const page = defaultPage(domain)
+    for (const type of fleTypes.filter(t => t.topic === page.topic && t.kind === 'skill')) {
+      for (const choice of communicationChoices(type.lesson, type.skill, true)) {
+        const { support, source } = choice
+        const key = source.type.id + ':' + support.level
+        assert.ok(support.level.includes(domain.slice(-2).toUpperCase()), choice.key)
+        if (pairs.has(key)) continue
+        pairs.add(key)
+        types.add(source.type.id)
+        const config = { ...page, exerciseType: type.id, fleResourceKey: choice.key }
+        const { items } = generateFle(config, 456)
+        assert.ok(items.length && !items[0].prompt?.includes('indisponible'), choice.key)
+        if (support.kind === 'graded') assert.equal(items[0].grammar.id, support.id)
+        if (!alternative && support.kind === 'audio' && grammarCoStatements(support.entry.exercise).length) {
+          const changed = generateFle({ ...config, grammarCoFormat: 'true-false' }, 456)
+          assert.match(changed.instruction, /vrai/i)
+          alternative = true
+        }
+      }
+    }
+  }
+  assert.ok(alternative)
+  assert.equal(types.size, 298)
+})

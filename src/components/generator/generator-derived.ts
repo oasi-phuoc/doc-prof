@@ -62,6 +62,7 @@ export function typeChoicesForBlock(
     return types.filter((type) => Boolean(tpfPlacementTask(type.id)) === placement &&
       (type.id !== TCF_REGLEMENT_TYPE || domain === TCF_CSC_DOMAIN))
   }
+  if (domain === 'soutien-fr') domain = fleSourceDomain(domain, block.exerciseType)
   if (domain === 'soutien-fr') {
     const bankId =
       parseSoutienType(block.exerciseType)?.bankId ??

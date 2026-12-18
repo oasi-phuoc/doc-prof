@@ -30,10 +30,18 @@ export function isFleSection(value: string) {
 
 /** Une fiche garde son niveau FLE, chaque bloc reprend les outils de sa banque. */
 export function fleSourceDomain(domain: Domain, id: string): Domain {
+  if (domain === 'soutien-fr' && isSchoolGrammar(id)) return 'grammaire'
   if (isFleDomain(domain)) {
+    if (id.startsWith('gram-')) return 'grammaire'
     if (id.startsWith('sante-')) return 'santé'
     if (id.startsWith('vie-scolaire-')) return 'vie-scolaire'
     if (id.startsWith('societe-')) return 'société'
   }
   return domain
+}
+
+/** Les années HarmoS sont des degrés scolaires, pas des niveaux de langue. */
+export function isSchoolGrammar(id: string) {
+  return id === 'gram-phrase' || id === 'gram-classes' || id === 'gram-fonctions' ||
+    id.startsWith('gram-harmos') || id.startsWith('gram-ex-harmos-')
 }

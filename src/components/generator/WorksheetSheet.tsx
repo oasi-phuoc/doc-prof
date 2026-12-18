@@ -419,7 +419,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   )
     ? 1
     : page.columns
-  const isSoutienFr = page.domain === 'soutien-fr'
+  const isSoutienFr = sourceDomain === 'soutien-fr'
   const isAlphabetisation = page.domain === 'alphabetisation'
   const interview = page.domain === LOGISTIQUE_PQ_DOMAIN
   const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || sourceDomain === 'société' ||

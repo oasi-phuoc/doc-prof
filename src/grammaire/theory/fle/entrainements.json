@@ -2,37 +2,28 @@
   "a1-l01-1": [
     "gram-ex-etre-qcm-conj",
     "gram-ex-etre-curriculum-a",
-    "gram-ex-etre-ordre",
     "gram-ex-etre-corriger-erreur"
   ],
   "a1-l01-2": [
     "gram-ex-avoir-qcm-conj",
     "gram-ex-avoir-curriculum-a",
-    "gram-ex-avoir-ordre",
     "gram-ex-avoir-corriger-erreur"
   ],
   "a1-l02-1": [
     "gram-ex-famille-fam-det",
-    "gram-ex-f6-qcm-verbe",
     "gram-ex-f6-curriculum-a",
     "gram-ex-f6-curriculum-t"
   ],
   "a1-l03-1": [
-    "gram-ex-er-qcm-conj",
-    "gram-ex-er-ordre",
     "gram-ex-er-curriculum-t",
     "gram-ex-er-corriger-erreur"
   ],
   "a1-l03-2": [
-    "gram-ex-a8-qcm-verbe",
-    "gram-ex-a8-ordre",
     "gram-ex-a8-curriculum-t",
     "gram-ex-a8-corriger-erreur"
   ],
   "a1-l04-1": [
-    "gram-ex-g1-qcm-verbe",
     "gram-ex-g1-curriculum-a",
-    "gram-ex-g2-qcm-verbe",
     "gram-ex-g2-curriculum-c"
   ],
   "a1-l05-1": [
@@ -54,8 +45,6 @@
     "gram-ex-c2-question-open-est-ce-que"
   ],
   "a1-l08-1": [
-    "gram-ex-pronominaux-qcm-conj",
-    "gram-ex-pronominaux-ordre",
     "gram-ex-pronominaux-curriculum-t",
     "gram-ex-pronominaux-corriger-erreur"
   ],
@@ -83,7 +72,6 @@
     "gram-ex-modaux-curriculum-fle-a1-l14-1"
   ],
   "a1-l15-1": [
-    "gram-ex-aller-destination-ordre",
     "gram-ex-aller-destination-curriculum-t",
     "gram-ex-aller-destination-corriger-erreur"
   ],
@@ -105,13 +93,10 @@
     "gram-ex-d1-qcm-verbe"
   ],
   "a1-l20-1": [
-    "gram-ex-f1-qcm-verbe",
     "gram-ex-f1-curriculum-a",
     "gram-ex-f1-curriculum-c"
   ],
   "a2-l01-1": [
-    "gram-ex-f12-qcm-verbe",
-    "gram-ex-f12-curriculum-o",
     "gram-ex-f12-curriculum-t",
     "gram-ex-f12-curriculum-c"
   ],
@@ -125,7 +110,6 @@
     "gram-ex-pc-avoir-curriculum-fle-a2-l04-1"
   ],
   "a2-l05-1": [
-    "gram-ex-pc-etre-qcm-conj",
     "gram-ex-pc-etre-curriculum-t",
     "gram-ex-pc-etre-curriculum-c"
   ],
@@ -143,29 +127,23 @@
     "gram-ex-i1-curriculum-progressive-mise-en-relief"
   ],
   "a2-l10-1": [
-    "gram-ex-pc-pronominaux-qcm-verbe",
-    "gram-ex-pc-pronominaux-curriculum-o",
     "gram-ex-pc-pronominaux-curriculum-t",
     "gram-ex-pc-pronominaux-curriculum-c"
   ],
   "a2-l11-1": [
-    "gram-ex-e3-qcm-verbe",
     "gram-ex-e3-curriculum-t",
     "gram-ex-e3-curriculum-c"
   ],
   "a2-l12-1": [
-    "gram-ex-i4-qcm-verbe",
     "gram-ex-i4-curriculum-t",
     "gram-ex-i4-curriculum-c"
   ],
   "a2-l13-1": [
-    "gram-ex-i5-qcm-verbe",
     "gram-ex-i5-curriculum-quotidien-ordre-coi",
     "gram-ex-i5-curriculum-t",
     "gram-ex-i5-curriculum-c"
   ],
   "a2-l14-1": [
-    "gram-ex-hypothese-futur-qcm-verbe",
     "gram-ex-j9-qcm-verbe",
     "gram-ex-hypothese-futur-curriculum-t"
   ],
@@ -181,11 +159,9 @@
     "gram-ex-k5-qcm-verbe"
   ],
   "a2-l18-1": [
-    "gram-ex-f9-qcm-verbe",
     "gram-ex-f9-curriculum-t"
   ],
   "a2-l19-1": [
-    "gram-ex-k11-qcm-verbe",
     "gram-ex-k11-curriculum-a"
   ],
   "a2-l20-1": [
@@ -195,14 +171,12 @@
     "gram-ex-a9-curriculum-fle-a2-l21-1"
   ],
   "a2-l22-1": [
-    "gram-ex-k3-qcm-verbe",
     "gram-ex-k3-curriculum-t"
   ],
   "a2-l23-1": [
     "gram-ex-e5-curriculum-o"
   ],
   "a2-l24-1": [
-    "gram-ex-k6-qcm-verbe",
     "gram-ex-k6-curriculum-t"
   ]
 }

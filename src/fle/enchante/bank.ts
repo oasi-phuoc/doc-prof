@@ -68,7 +68,8 @@ type Content = {
   firstSituation: string
 }
 
-function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content) {
+function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content, seriesId = '') {
+  const seriesOffset = [...seriesId].reduce((n, c) => (31 * n + c.charCodeAt(0)) | 0, 0)
   function agreementRow(exercise: Exercise, index: number) {
     const { masculine, feminine } = pairs![index]!
     const toFeminine = (index % 2 === 0) === (exercise === 'text')
@@ -133,11 +134,31 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     const sources = supports(exercise)
     if (!sources.length) {
       const length = practiceRows(exercise, false).length
-      const count = exercise === 'write' ? 4 : 3
       const rows = saved.rows
+      // Conserver les quatre lignes des fiches déjà personnalisées.
+      const count = exercise !== 'write' ? 3 : pairs || rows?.length === 4 ? 4 : 2
       const valid = rows?.length === count && new Set(rows).size === count &&
         rows.every(i => Number.isInteger(i) && i >= 0 && i < length)
       if (valid) return { rows }
+      if (!pairs && (exercise === 'text' || exercise === 'write')) {
+        // Le QCM et le réemploi ne doivent pas demander deux fois la même phrase.
+        // Dans les séries par blocs, varier à la fois la construction et le vocabulaire.
+        const pool = shuffle(createRng(seed + seriesOffset), Array.from({ length }, (_, i) => i))
+        const distinct: number[] = []
+        for (const row of pool) {
+          if (previous.rows?.includes(row)) continue
+          if (grammarRows && distinct.some(i => Math.floor(i / 10) === Math.floor(row / 10) || i % 10 === row % 10)) continue
+          distinct.push(row)
+          if (distinct.length === 5) break
+        }
+        // Avec une seule réponse possible (p. ex. « en »), l’aide donnerait la solution.
+        // Varier les deux réponses lorsque la notion le permet.
+        if (grammarRows && grammarRows[distinct[3]!]![1] === grammarRows[distinct[4]!]![1]) {
+          const swap = distinct.findIndex(i => grammarRows[i]![1] !== grammarRows[distinct[3]!]![1])
+          if (swap >= 0) [distinct[swap], distinct[4]] = [distinct[4]!, distinct[swap]!]
+        }
+        return { rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
+      }
       if (images.some(img => img.group === 'illustrations')
           && (exercise === 'images' || exercise === 'scenes' || exercise === 'words')) {
         // Les fiches enregistrées gardent leur sélection. Pour un tirage,
@@ -189,7 +210,7 @@ function agreementBank(accord: Accord) {
 
 const agreements = { nationalites: agreementBank('nationalites'), metiers: agreementBank('metiers') }
 
-const otherBanks = Object.fromEntries(Object.entries(parcours).map(([topic, data]) => [topic, createBank(data)]))
+const otherBanks = Object.fromEntries(Object.entries(parcours).map(([topic, data]) => [topic, createBank(data, topic)]))
 
 const a2Banks = new Map<string, ReturnType<typeof createBank>>()
 
@@ -198,7 +219,7 @@ export function lessonBank(topic: string, accord?: Accord, sheetId?: string) {
     if (!a2Banks.has(topic)) {
       const course = courses.find(c => 'fle-' + c.id === topic)
       const content = course && a2Content(course)
-      if (content) a2Banks.set(topic, createBank(content))
+      if (content) a2Banks.set(topic, createBank(content, topic))
     }
     return a2Banks.get(topic)
   }
