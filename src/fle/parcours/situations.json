@@ -26,5 +26,47 @@
     "oralModel": "Bonjour, ma clé ne tourne plus. Vous pouvez venir ? — Oui, à 11 h 30. Attendez-moi devant le numéro 8 avec une pièce d’identité. — Merci, à tout à l’heure.",
     "writing": "Répondez au serrurier. Confirmez le lieu et l’heure. Dites quel document vous prenez.",
     "writtenModel": "Bonjour Paul, je vous attends à 11 h 30 devant le numéro 8 de la rue des Fleurs. Je prends ma carte d’identité. Merci !"
+  },
+  "12": {
+    "id": "a1-tarte-a-partager",
+    "title": "Une part de plus",
+    "image": "/lib/images/fle/parcours/tarte-a-partager.webp",
+    "alt": "Une cliente regarde une tarte aux pommes que lui présente le boulanger.",
+    "intro": "Nora organise un goûter pour son équipe. Une personne de plus vient cet après-midi. Nora retourne à la boulangerie.",
+    "message": {"text": "Bonjour ! Ici Nora. Nous étions cinq pour le goûter. Finalement, mon frère vient aussi. Est-ce que vous pouvez couper la tarte aux pommes en six parts ? Ajoutez deux baguettes, s’il vous plaît. Je passe à quatre heures.", "questions": [["Qui téléphone ?", "Nora"], ["Qui vient en plus ?", "mon frère"], ["Comment faut-il couper la tarte ?", "en six parts"], ["Que faut-il ajouter ?", "deux baguettes"]]},
+    "reading": {"genre": "Bon de commande", "text": "Boulangerie du Pont • Commande de Nora pour vendredi. Une tarte aux pommes à 18 francs et deux baguettes à 4 francs les deux. Total à payer sur place, 22 francs. Retrait à partir de 16 h. Apportez votre sac.", "questions": [["Quel est le nom de la boulangerie ?", "Boulangerie du Pont"], ["Quel jour faut-il venir ?", "vendredi"], ["Quel est le prix de la tarte ?", "18 francs"], ["Combien faut-il payer en tout ?", "22 francs"], ["À partir de quelle heure peut-on venir ?", "16 h"]]},
+    "roleA": "Vous êtes Nora. Changez le nombre de parts. Demandez aussi du pain.",
+    "roleB": "Vous travaillez à la boulangerie. Vérifiez les quantités. Indiquez le prix et l’heure.",
+    "oralModel": "Bonjour, vous pouvez faire six parts ? — Oui. Avec les deux baguettes, cela fait 22 francs. — Je passe à 16 h. — Très bien !",
+    "writing": "Écrivez à votre frère. Dites ce qu’il doit chercher, à quelle heure et combien il doit payer.",
+    "writtenModel": "Salut ! Peux-tu passer à la boulangerie à 16 h ? Prends la tarte aux pommes et les deux baguettes. Il faut payer 22 francs. Merci !"
+  },
+  "13": {
+    "id": "a1-genou-douloureux",
+    "title": "Une douleur au genou",
+    "image": "/lib/images/fle/parcours/genou-douloureux.webp",
+    "alt": "La patiente pose la main sur son genou droit. La médecin l’écoute.",
+    "intro": "Awa a mal au genou après une promenade. Elle veut voir une médecin. Elle travaille tous les après-midi.",
+    "message": {"text": "Bonjour, je m’appelle Awa Diop. Depuis dimanche, j’ai mal au genou droit. J’ai surtout mal dans les escaliers. Je travaille à partir de midi. Est-ce que je peux avoir un rendez-vous le matin ?", "questions": [["Comment s’appelle la patiente ?", "Awa Diop"], ["Depuis quel jour a-t-elle mal ?", "dimanche"], ["Où a-t-elle mal ?", "au genou droit"], ["Quand peut-elle venir ?", "le matin"]]},
+    "reading": {"genre": "Confirmation du cabinet", "text": "Bonjour Madame Diop, la docteure Rossi vous attend jeudi à 9 h 15 au cabinet des Alpes. Notre cabinet est au premier étage. Il y a un ascenseur dans le hall. Merci de prendre votre carte d’assurance.", "questions": [["Qui reçoit Awa ?", "la docteure Rossi"], ["Quel jour est le rendez-vous ?", "jeudi"], ["À quelle heure ?", "9 h 15"], ["À quel étage est le cabinet ?", "au premier étage"], ["Que faut-il apporter ?", "votre carte d’assurance"]]},
+    "roleA": "Vous êtes Awa. Dites où vous avez mal et depuis quand. Demandez une heure le matin.",
+    "roleB": "Vous êtes à l’accueil du cabinet. Proposez une heure et indiquez comment monter.",
+    "oralModel": "Bonjour, j’ai mal au genou depuis dimanche. Je peux venir le matin ? — Oui, jeudi à 9 h 15. Prenez l’ascenseur pour le premier étage. — Merci !",
+    "writing": "Écrivez au cabinet. Confirmez le jour et l’heure. Demandez où se trouve l’ascenseur.",
+    "writtenModel": "Bonjour, je confirme mon rendez-vous de jeudi à 9 h 15. Où est l’ascenseur, s’il vous plaît ? Merci. Awa Diop"
+  },
+  "14": {
+    "id": "a1-retrait-pharmacie",
+    "title": "La commande est prête",
+    "image": "/lib/images/fle/parcours/retrait-pharmacie.webp",
+    "alt": "Un client montre son ordonnance à la pharmacienne. Elle tient une boîte.",
+    "intro": "Marc reçoit un message de la pharmacie. Il doit chercher une commande pour lui. Il veut savoir quoi apporter.",
+    "message": {"text": "Bonjour Monsieur Rey, ici la pharmacie du Lac. Votre commande est prête. Il faut apporter votre ordonnance et votre carte d’assurance. Vous pouvez passer aujourd’hui avant dix-huit heures. Si vous avez une question, demandez Anna.", "questions": [["Qui appelle ?", "la pharmacie du Lac"], ["Que faut-il apporter ?", "votre ordonnance et votre carte d’assurance"], ["Avant quelle heure faut-il venir ?", "dix-huit heures"], ["Qui peut répondre aux questions ?", "Anna"]]},
+    "reading": {"genre": "Avis de retrait", "text": "Pharmacie du Lac • 6, place du Marché. Commande de Marc Rey. Numéro 42. Prenez un ticket à l’entrée. Attendez votre tour près du comptoir bleu. La pharmacie est fermée le dimanche.", "questions": [["À quel nom est la commande ?", "Marc Rey"], ["Quel est le numéro de la commande ?", "42"], ["Que faut-il prendre à l’entrée ?", "un ticket"], ["Où faut-il attendre ?", "près du comptoir bleu"], ["Quel jour la pharmacie est-elle fermée ?", "dimanche"]]},
+    "roleA": "Vous êtes Marc. Donnez votre numéro de commande. Demandez quels documents il faut présenter.",
+    "roleB": "Vous êtes à la pharmacie. Demandez les documents et expliquez où attendre.",
+    "oralModel": "Bonjour, je viens pour la commande 42. Que dois-je vous montrer ? — Votre ordonnance et votre carte d’assurance. Attendez près du comptoir bleu, s’il vous plaît.",
+    "writing": "Écrivez un rappel pour vous. Notez l’adresse, le numéro de commande et les deux documents à prendre.",
+    "writtenModel": "Je passe au 6, place du Marché. Ma commande porte le numéro 42. Je dois prendre mon ordonnance et ma carte d’assurance."
   }
 }
