@@ -7,6 +7,7 @@ const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
 const { isPilotPage, pilotPages, people, registration, shortCourse } = load(root + '/src/fle/enchante/inscription')
+const { identityOrder, identitySection, classList } = load(root + '/src/fle/vocabulaire/identite')
 const { isFamilyPage, familyOrder, familyAudio, isLexicon, portraits, portrait } = load(root + '/src/fle/vocabulaire/famille')
 const { healthUnits, healthPages, isHealthPage } = load(root + '/src/fle/health-units')
 const extraOpenings = require('../src/fle/parcours/situations.json')
@@ -29,7 +30,7 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
     assert.deepEqual(order.filter(isPilotPage), l.id === 'a1-l01' ? Object.keys(pilotPages) : [])
     assert.deepEqual(order.filter(isHealthPage), healthUnits[l.id] ? Object.keys(healthPages) : [])
     assert.deepEqual(order.filter(page => !isPilotPage(page) && !isHealthPage(page)), [
-      'guide', ...(l.id === 'a1-l02' ? familyOrder : []), 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
+      'guide', ...(l.id === 'a1-l02' ? familyOrder : l.id === 'a1-l01' ? identityOrder : []), 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
     ])
     assert.equal(new Set(l.words.map(w => w[0])).size, 3)
     assert.equal(new Set(l.words.map(w => w[1])).size, 3)
@@ -147,6 +148,42 @@ test('Chaque mot écouté correspond à la transcription de la banque de vocabul
   for (const [word, , url] of [...words, ...Object.values(familyAudio).flat()]) {
     assert.ok(fs.statSync(root + '/public' + url).size > 500, url)
     assert.ok(catalog[url].transcripts.some(t => normalize(t.text) === normalize(word)), word)
+  }
+})
+
+test('A1.1 · lexiques, fiches, exercices et illustrations au travail', () => {
+  const lesson = courses.find(l => l.id === 'a1-l01')
+  assert.deepEqual(identityOrder.map(identitySection), [
+    ...Array(10).fill('Vocabulaire'), ...Array(5).fill('Fiche'), ...Array(8).fill('Exercice'),
+  ])
+  const manifest = require(root + '/docs/grammaire/implementation/metiers-identite-a1.json').supports
+  assert.deepEqual(new Set(classList.map(p => p.picture)), new Set(manifest.map(row => row.src)))
+  assert.equal(new Set(manifest.map(row => row.sha256Original)).size, 6)
+  const gallery = require(root + '/src/gallery/catalog.generated.json')
+  for (const { src, alt } of manifest) {
+    const bytes = fs.readFileSync(root + '/public' + src)
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+    assert.ok(bytes[20] & 0x10, src)
+    assert.equal(gallery.find(item => item.src === src)?.label, alt)
+  }
+  for (const page of identityOrder) {
+    const render = correction => renderToStaticMarkup(React.createElement(FlePage, { lesson, page, sheet: lesson.sheets[0], correction, variant: 0 }))
+    const student = render(false)
+    const key = render(true)
+    assert.doesNotMatch(student, /Corrigé|undefined|class="fv-blank">[^<]/)
+    for (const [,src] of student.matchAll(/<img[^>]* src="([^"]+)"/g)) {
+      assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
+      assert.ok(key.includes(src), src)
+    }
+    if (['jobWords', 'jobQuiz'].includes(page)) for (const p of classList) assert.ok(student.includes(p.picture))
+    if (identitySection(page) === 'Vocabulaire') {
+      assert.equal(student, key)
+      assert.doesNotMatch(student, /fv-blank|Écris|Complète|Choisis/)
+    } else {
+      assert.match(key, /Corrigé/)
+      assert.match(student, /class="fv-blank"><\/span>/)
+      assert.doesNotMatch(key, /class="fv-blank"><\/span>/)
+    }
   }
 })
 

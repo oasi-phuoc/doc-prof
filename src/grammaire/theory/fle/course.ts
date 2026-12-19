@@ -1,3 +1,4 @@
+import { identityOrder, identityPages } from '@/fle/vocabulaire/identite'
 import { familyOrder, familyPages } from '@/fle/vocabulaire/famille'
 import { healthPages, healthUnits } from '@/fle/health-units'
 import { pilotPages } from '@/fle/enchante/inscription'
@@ -13,6 +14,7 @@ export const courses = lessons.map(lesson => ({
 export type Course = typeof courses[number]
 
 export const pages = {
+  ...identityPages,
   ...familyPages,
   ...pilotPages,
   ...healthPages,
@@ -59,7 +61,7 @@ export function partsFor(course: Course): typeof parts {
   if (course.id !== 'a1-l01') return parts
   return [
     parts[0]!,
-    { label: 'Vocabulaire', views: ['words', 'spelling', 'ages', 'neighbours', 'trades', 'images'] },
+    { label: 'Vocabulaire', views: [...identityOrder, 'words', 'spelling', 'ages', 'neighbours', 'trades', 'images'] },
     { label: 'Grammaire', views: ['theory', 'scenes', 'text', 'write', 'verbs'] },
     { label: 'Communication', views: ['dialogue', 'greetings', 'interview', 'task', 'library'] },
   ]

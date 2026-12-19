@@ -283,6 +283,18 @@ Source des contenus — *GRAM FLE A1.pdf*, sommaire, pages imprimées 4 à 7.
 
 **FLE A1** · `a1-l01` · Sommaire A1 p. 1, « Enchanté ! », p. 11–16 du manuel
 
+#### Dossier de vocabulaire · À l’accueil du cours
+
+Dans **FLE A1 → 1. Faire connaissance → 1. L’identité → Vocabulaire**, choisir la rubrique à préparer.
+
+- **10 pages de vocabulaire** — Alphabet et signes, nombres en Suisse romande, identité, coordonnées, documents, matériel du cours, dates, Suisse et pays voisins, nationalités et langues, métiers.
+- **5 fiches** — Épeler un prénom, donner son âge et son numéro, lire un formulaire, parler de son pays et de ses langues, présenter son métier.
+- **12 exercices** — Corriger des badges, écrire des numéros, remplir un formulaire, préparer le dossier, trouver une date, distinguer pays et langue, associer métier et action, présenter un camarade. Quatre activités d’inscription reprennent les badges, les âges, la carte des pays voisins et les métiers selon le lieu choisi.
+
+Les [six scènes de travail](implementation/metiers-identite-a1.json) accompagnent les mêmes personnages dans le lexique et les activités. La nationalité et les langues figurent dans leurs présentations. Pour l’exercice d’écoute du badge, lire le prénom épelé dans le corrigé.
+
+Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer une rubrique, le dossier élève de 27 pages ou les 17 corrigés. Le parcours de 75 minutes et les prolongements sur les accords restent disponibles séparément.
+
 #### Guide pédagogique · Se présenter à l’accueil du cours
 
 **Situation de départ** — Un prénom manque sur un badge. La personne qui arrive doit se faire comprendre pour recevoir le bon badge. Le groupe décide des informations à vérifier.

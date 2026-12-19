@@ -19,6 +19,7 @@ try {
   const dialog = page.getByRole('dialog', { name: 'Cours FLE' })
   const click = name => dialog.getByRole('button', { name, exact: true }).click()
   const choose = (name, value) => dialog.getByRole('combobox', { name, exact: true }).selectOption(value)
+  await click('Présentation')
   assert.equal(await dialog.locator('article h2').first().innerText(), 'Faire connaissance')
   await page.evaluate(() => {
     window.print = () => {

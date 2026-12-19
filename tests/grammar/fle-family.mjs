@@ -17,94 +17,113 @@ try {
     await page.getByRole('option', { name, exact: true }).click({ timeout: 8000 })
   }
   await pick('Domaine', 'FLE A1')
-  await pick('Thème', '2. C’est qui ?')
-  const sheet = page.locator('.worksheet-sheet.is-fle-page:visible').first()
-  await sheet.locator('[data-family="familyWords"]').waitFor({ timeout: 10000 })
-  assert.equal(await sheet.locator('.fv-blank').count(), 0)
-  await pick('Page de vocabulaire', 'Le visage et la description physique')
-  await sheet.locator('[data-family="faceWords"]').waitFor()
-  await page.getByRole('button', { name: /le menton/ }).first().click()
-  await page.waitForFunction(() => [...document.querySelectorAll('.fle-word-audio audio')]
-    .some(audio => audio.src.endsWith('/menton.mp3') && audio.readyState >= 2))
-  await page.getByRole('button', { name: 'Guide et dossier de la leçon' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Cours FLE' })
-  const click = name => dialog.getByRole('button', { name, exact: true }).click()
-  const select = dialog.getByRole('combobox', { name: 'Fiche', exact: true })
-  assert.equal(await select.inputValue(), 'faceWords')
-  await page.evaluate(() => {
-    window.print = () => {
-      const stack = document.querySelector('.fle-stack')
-      window.printed = stack.innerHTML
-      window.metrics = [...stack.children].map(el => ({
-        page: el.dataset.family ?? el.dataset.identity ?? el.querySelector('h2')?.textContent,
-        overflow: Math.ceil(el.scrollHeight - el.clientWidth * 297 / 210),
-        wide: el.scrollWidth - el.clientWidth,
-        missing: [...el.querySelectorAll('img')].filter(i => !i.naturalWidth).length,
-        answer: el.innerText.includes('Corrigé'),
-      }))
+  for (const intro of [true, false]) {
+    if (!intro) await pick('Thème', '2. C’est qui ?')
+    const sheet = page.locator('.worksheet-sheet.is-fle-page:visible').first()
+    if (intro) {
+      await sheet.locator('[data-identity="alphabetWords"]').waitFor({ timeout: 10000 })
+      await pick('Page de vocabulaire', 'Les métiers en images')
+      await sheet.locator('[data-identity="jobWords"]').waitFor()
+      assert.equal(await sheet.locator('.iv-jobs img').count(), 6)
+    } else {
+      await sheet.locator('[data-family="familyWords"]').waitFor({ timeout: 10000 })
+      assert.equal(await sheet.locator('.fv-blank').count(), 0)
+      await pick('Page de vocabulaire', 'Le visage et la description physique')
+      await sheet.locator('[data-family="faceWords"]').waitFor()
+      await page.getByRole('button', { name: /le menton/ }).first().click()
+      await page.waitForFunction(() => [...document.querySelectorAll('.fle-word-audio audio')]
+        .some(audio => audio.src.endsWith('/menton.mp3') && audio.readyState >= 2))
     }
-  })
-  const groups = {}
-  const n = 13
-  for (const [action, count, file] of [
-    ['Imprimer les 10 pages de vocabulaire', 10, 'lexique'],
-    ['Imprimer les fiches de vocabulaire', 5, 'fiches'],
-    ['Imprimer les exercices de vocabulaire', n, 'exercices'],
-    ['Imprimer le dossier de vocabulaire', 15 + n, 'eleve'],
-    ['Imprimer les corrigés de vocabulaire', 5 + n, 'corriges'],
-  ]) {
-    await page.evaluate(() => { window.metrics = null })
-    await click(action)
-    await page.waitForFunction(() => window.metrics)
-    const rows = await page.evaluate(() => window.metrics)
-    assert.equal(rows.length, count)
-    groups[file] = rows.map(r => r.page)
-    assert.equal(new Set(groups[file]).size, count)
-    if (file === 'eleve') assert.deepEqual(groups.eleve, [...groups.lexique, ...groups.fiches, ...groups.exercices])
-    if (file === 'corriges') assert.deepEqual(groups.corriges, [...groups.fiches, ...groups.exercices])
-    for (const row of rows) {
-      assert.ok(row.page && row.overflow <= 3 && row.wide <= 1 && !row.missing, JSON.stringify(row))
-      assert.equal(row.answer, file === 'corriges', row.page)
+    await page.getByRole('button', { name: 'Guide et dossier de la leçon' }).click()
+    const dialog = page.getByRole('dialog', { name: 'Cours FLE' })
+    const click = name => dialog.getByRole('button', { name, exact: true }).click()
+    const select = dialog.getByRole('combobox', { name: 'Fiche', exact: true })
+    assert.equal(await select.inputValue(), intro ? 'jobWords' : 'faceWords')
+    await page.evaluate(() => {
+      window.print = () => {
+        const stack = document.querySelector('.fle-stack')
+        window.printed = stack.innerHTML
+        window.metrics = [...stack.children].map(el => ({
+          page: el.dataset.family ?? el.dataset.identity ?? el.querySelector('h2')?.textContent,
+          overflow: Math.ceil(el.scrollHeight - el.clientWidth * 297 / 210),
+          wide: el.scrollWidth - el.clientWidth,
+          missing: [...el.querySelectorAll('img')].filter(i => !i.naturalWidth).length,
+          answer: el.innerText.includes('Corrigé'),
+        }))
+      }
+    })
+    const groups = {}
+    const n = intro ? 12 : 13
+    for (const [action, count, file] of [
+      ['Imprimer les 10 pages de vocabulaire', 10, 'lexique'],
+      ['Imprimer les fiches de vocabulaire', 5, 'fiches'],
+      ['Imprimer les exercices de vocabulaire', n, 'exercices'],
+      ['Imprimer le dossier de vocabulaire', 15 + n, 'eleve'],
+      ['Imprimer les corrigés de vocabulaire', 5 + n, 'corriges'],
+    ]) {
+      await page.evaluate(() => { window.metrics = null })
+      await click(action)
+      await page.waitForFunction(() => window.metrics)
+      const rows = await page.evaluate(() => window.metrics)
+      assert.equal(rows.length, count)
+      groups[file] = rows.map(r => r.page)
+      assert.equal(new Set(groups[file]).size, count)
+      if (file === 'eleve') assert.deepEqual(groups.eleve, [...groups.lexique, ...groups.fiches, ...groups.exercices])
+      if (file === 'corriges') assert.deepEqual(groups.corriges, [...groups.fiches, ...groups.exercices])
+      for (const row of rows) {
+        assert.ok(row.page && row.overflow <= 3 && row.wide <= 1 && !row.missing, JSON.stringify(row))
+        assert.equal(row.answer, file === 'corriges', row.page)
+      }
+      if (process.env.FLE_PDF_DIR) {
+        const output = await context.newPage()
+        await output.setContent(await page.evaluate(() => '<base href="' + location.origin + '/">' +
+          [...document.querySelectorAll('style,link[rel=stylesheet]')].map(s => s.outerHTML).join('') +
+          '<dialog class="fle-modal" open><div class="fle-course"><div class="fle-stack">' + window.printed + '</div></div></dialog>'))
+        await output.emulateMedia({ media: 'print' })
+        await output.evaluate(async () => {
+          await document.fonts.ready
+          await Promise.all([...document.images].map(img => img.decode()))
+        })
+        await output.pdf({ path: process.env.FLE_PDF_DIR + (intro ? '/A1-01-' : '/A1-02-') + file + '.pdf', preferCSSPageSize: true, format: 'A4', printBackground: true })
+        await output.close()
+      }
     }
-    if (process.env.FLE_PDF_DIR) {
-      const output = await context.newPage()
-      await output.setContent(await page.evaluate(() => '<base href="' + location.origin + '/">' +
-        [...document.querySelectorAll('style,link[rel=stylesheet]')].map(s => s.outerHTML).join('') +
-        '<dialog class="fle-modal" open><div class="fle-course"><div class="fle-stack">' + window.printed + '</div></div></dialog>'))
-      await output.emulateMedia({ media: 'print' })
-      await output.evaluate(async () => {
-        await document.fonts.ready
-        await Promise.all([...document.images].map(img => img.decode()))
-      })
-      await output.pdf({ path: process.env.FLE_PDF_DIR + '/A1-02-' + file + '.pdf', preferCSSPageSize: true, format: 'A4', printBackground: true })
-      await output.close()
+    if (intro) {
+      await click('Fermer')
+      await pick('Rubrique', 'Fiches')
+      await pick('Fiche', 'Je lis un formulaire')
+      await sheet.locator('[data-identity="registerSheet"]').waitFor()
+      await pick('Rubrique', 'Exercices')
+      await pick('Type d’exercice', 'Associer une activité à un métier')
+      await sheet.locator('[data-identity="jobQuiz"]').waitFor()
+      continue
     }
+    await select.selectOption('detailsQuiz')
+    await click('Voir le corrigé')
+    assert.deepEqual(await dialog.locator('.fv-blank').allTextContents(), ['F','H','D','B','G','A','C','E'])
+    await click('Voir la fiche élève')
+    await select.selectOption('labelFace')
+    await click('Voir le corrigé')
+    assert.equal(await dialog.locator('.fv-blank').count(), 6)
+    assert.match(await dialog.innerText(), /le menton/)
+    await click('Fermer')
+    await pick('Rubrique', 'Exercices')
+    await pick('Type d’exercice', 'Associer une description à un portrait')
+    await sheet.locator('[data-family="matchPortraits"]').waitFor()
+    await pick('Rubrique', 'Fiches')
+    await pick('Fiche', 'Les mots en images')
+    const words = sheet.locator('.fle-words figcaption')
+    await words.first().waitFor()
+    await pick('Mot 2', 'la mère')
+    await words.filter({ hasText: 'la mère' }).waitFor()
+    const labels = await words.allTextContents()
+    await pick('Rubrique', 'Exercices')
+    const questions = sheet.locator('.fle-images h3')
+    await questions.first().waitFor()
+    assert.deepEqual(await questions.allTextContents(), labels.map((w, i) => (i + 1) + '. ' + w))
   }
-  await select.selectOption('detailsQuiz')
-  await click('Voir le corrigé')
-  assert.deepEqual(await dialog.locator('.fv-blank').allTextContents(), ['F','H','D','B','G','A','C','E'])
-  await click('Voir la fiche élève')
-  await select.selectOption('labelFace')
-  await click('Voir le corrigé')
-  assert.equal(await dialog.locator('.fv-blank').count(), 6)
-  assert.match(await dialog.innerText(), /le menton/)
-  await click('Fermer')
-  await pick('Rubrique', 'Exercices')
-  await pick('Type d’exercice', 'Associer une description à un portrait')
-  await sheet.locator('[data-family="matchPortraits"]').waitFor()
-  await pick('Rubrique', 'Fiches')
-  await pick('Fiche', 'Les mots en images')
-  const words = sheet.locator('.fle-words figcaption')
-  await words.first().waitFor()
-  await pick('Mot 2', 'la mère')
-  await words.filter({ hasText: 'la mère' }).waitFor()
-  const labels = await words.allTextContents()
-  await pick('Rubrique', 'Exercices')
-  const questions = sheet.locator('.fle-images h3')
-  await questions.first().waitFor()
-  assert.deepEqual(await questions.allTextContents(), labels.map((w, i) => (i + 1) + '. ' + w))
   assert.deepEqual(errors, [])
-  console.log('A1.2 · lexiques, écoute, fiches, exercices, sélection et cinq impressions vérifiés.')
+  console.log('A1.1 et A1.2 · lexiques, écoute, fiches, exercices, sélection et dix impressions vérifiés.')
 } finally {
   await browser.close()
 }

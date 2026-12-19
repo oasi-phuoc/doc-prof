@@ -1,4 +1,5 @@
 import { isVocabularyPage, hasVocabulary } from '../vocabulaire'
+import { registrationImage } from '../vocabulaire/identite'
 import { healthUnits, isHealthPage } from '../health-units'
 import { isPilotPage, people, personFor, registration, type PilotPage } from './inscription'
 import { a2Content } from '../a2/practice'
@@ -224,7 +225,9 @@ export const introductions = createBank({
   title: 'Faire connaissance', dialogues,
   readings: [...registrations.map(r => r.reading), ...readings],
   messages: [...registrations.map(r => r.message), ...messages],
-  images: images.map(({ etre, avoir, ...entry }) => ({ ...entry, sentence: etre, secondSentence: avoir })),
+  images: images.map(({ etre, avoir, ...entry }) => ({
+    ...entry, image: registrationImage(entry.word, entry.image), sentence: etre, secondSentence: avoir,
+  })),
   situations: [
     ...registrations.map(r => r.situation),
     ...situations.map(({ sheet, ...scene }) => ({ ...scene, image: fleSheets.find(s => s.id === sheet)!.image })),
@@ -233,7 +236,7 @@ export const introductions = createBank({
   // Le premier dossier prépare l’accueil. Le renouvellement ouvre toute la banque.
   firstRows(exercise, avoir) {
     switch (exercise) {
-      case 'images': return [46, 49, 45] // alphabet, badge, carte d’identité
+      case 'images': return [45, 46, 49] // carte d’identité, alphabet, badge
       case 'scenes': return avoir ? [1, 9, 10] : [14, 15, 2]
       case 'text': return avoir ? [25, 22, 0] : [1, 2, 15]
       case 'write': return avoir ? [2, 15] : [14, 21]

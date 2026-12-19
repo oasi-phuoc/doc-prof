@@ -1,3 +1,4 @@
+import { jobPicture } from '../vocabulaire/identite'
 import type { ReactNode } from 'react'
 import { fleSkills } from '../catalog'
 import type { Draw } from './bank'
@@ -8,9 +9,6 @@ import './registration.css'
 type Props = { person: Person; correction: boolean }
 type Content = { children: ReactNode }
 const images = '/lib/images/grammaire/fle/a1-l01-'
-const jobPicture = (p: Person) => p.job === 'couturière'
-  ? images + '1-usage-1.webp' : '/lib/images/vocabulaire/metiers/' + p.job + '.webp'
-
 function Sheet({ part, title, correction, children }: Content & { part: string; title: string; correction?: boolean }) {
   return <article className="fle-activity fle-registration" lang="fr">
     <header><b>FLE A1 · 1　/　{part}</b><b>{correction ? 'Corrigé' : 'Faire connaissance'}</b></header>

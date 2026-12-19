@@ -251,7 +251,7 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
           <p>{health?.goal ?? (lesson.id === 'a1-l01' ? 'Se présenter et obtenir un badge au cours de français' : lesson.topic)}</p>
           {lesson.id === 'a1-l01' && <label>Sous-thème
             <select value={accord ?? 'identite'} onChange={event => {
-              changeView('words', undefined, accordTopics.find(id => id === event.target.value))
+              changeView(event.target.value === 'identite' ? 'alphabetWords' : 'words', undefined, accordTopics.find(id => id === event.target.value))
             }}>
               <option value="identite">1. L’identité</option>
               {accordTopics.map((id, i) => <option key={id} value={id}>{i + 2}. {accordTitles[id]}</option>)}

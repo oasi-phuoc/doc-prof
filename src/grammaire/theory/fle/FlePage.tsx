@@ -1,3 +1,5 @@
+import { isIdentityPage } from '@/fle/vocabulaire/identite'
+import { IdentityPageView } from '@/fle/vocabulaire/IdentityPage'
 import { HealthSheet } from '@/fle/HealthPage'
 import { isFamilyPage } from '@/fle/vocabulaire/famille'
 import { FamilyPageView } from '@/fle/vocabulaire/FamilyPage'
@@ -135,6 +137,7 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
 
 export function FlePage(props: PageProps) {
   const { page, lesson, sheet, correction } = props
+  if (isIdentityPage(page)) return <IdentityPageView page={page} correction={correction} />
   if (isFamilyPage(page)) return <FamilyPageView page={page} correction={correction} />
   if (isHealthPage(page) || (page === 'guide' && healthUnits[lesson.id])) {
     return <HealthSheet lesson={lesson} page={page} correction={correction}/>

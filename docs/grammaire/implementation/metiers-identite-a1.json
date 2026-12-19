@@ -1,0 +1,35 @@
+{
+  "source": "ImageGen · six scènes de travail indépendantes sur fond transparent",
+  "supports": [
+    {
+      "src": "/lib/images/grammaire/fle/identite/sara.webp",
+      "alt": "Sara coud un vêtement à la machine.",
+      "sha256Original": "551d4297182737e732da3f7009526aa5c3ea76b02820af0b4960d27f0033ffc2"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/identite/noe.webp",
+      "alt": "Noé répare la roue d’une voiture.",
+      "sha256Original": "3132c8b8122033f803e28149b7b7ef5ff1eb2cb4676cc0dc2220fcbe4f444f44"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/identite/lina.webp",
+      "alt": "Lina remet un achat à une cliente.",
+      "sha256Original": "15a9de6fcfd4b94ce47f7b119a221922f95e496ec4f6ae5d813f3b7db15b3511"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/identite/sami.webp",
+      "alt": "Sami porte une plaque de pain chaud.",
+      "sha256Original": "8fc6a7edad5dc7f5aa1b3aaf2be173aed97323d37629beb7f322cbf13c5dfb55"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/identite/mila.webp",
+      "alt": "Mila prend la tension d’un patient.",
+      "sha256Original": "06fcc708afee222e6de0304a87cd909067cf7d74c93b5c23a57607a2bac2060c"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/identite/alex.webp",
+      "alt": "Alex plante une fleur dans un jardin.",
+      "sha256Original": "69e8f46b3425bd3042f3c3379e7c4981bfc85b4ea8aedfab5d8440d628c222ba"
+    }
+  ]
+}

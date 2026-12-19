@@ -91,6 +91,9 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   for (const { src, alt, categorie } of read(root, 'docs/grammaire/implementation/portraits-famille-a1.json', {}).supports ?? []) {
     add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Famille', categorie ?? 'Portrait', 'C’est qui ?'] })
   }
+  for (const { src, alt } of read(root, 'docs/grammaire/implementation/metiers-identite-a1.json', {}).supports ?? []) {
+    add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Métier', 'Faire connaissance'] })
+  }
   const a1 = read(root, 'src/fle/parcours/lecons.json', {})
   for (const [n, lesson] of Object.entries({ 2: { alt: 'Noé montre une photo de famille.' }, ...a1 })) {
     add(`/lib/images/fle/parcours/${n}.webp`, {
