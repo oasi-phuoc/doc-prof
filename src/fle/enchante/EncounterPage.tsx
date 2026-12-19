@@ -1,3 +1,4 @@
+import { FamilyPicture } from '../vocabulaire/FamilyPicture'
 import { healthUnits } from '../health-units'
 import { isPilotPage, people, personFor } from './inscription'
 import { PilotPageView, RegistrationPage } from './RegistrationPage'
@@ -23,12 +24,19 @@ function Correction({ text }: { text: string }) {
     part.startsWith('[') ? <strong key={i}>{part.slice(1, -1)}</strong> : part)}</p>
 }
 
+const familyContext: Record<string, string> = {
+  'la fille': 'de Nina', 'le couple': 'formé par Ana et Léo', 'la famille': 'de Mila',
+}
+
 function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
   const { images, pairs, practiceRows, pictureOptions, questionRow } = bankOf(draw)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const shopping = draw.topic === 'fle-a1-l10'
   const { selection, exercise, avoir, seed } = draw
   const rows = selection.rows!
+  const illustration = (entry: typeof images[number]) => draw.topic === 'fle-a1-l02'
+    ? <FamilyPicture word={entry.word} image={entry.image} />
+    : <img src={entry.image} alt={entry.word} />
   const prompts = practiceRows(exercise, avoir)
   const atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
   if (atelier) {
@@ -85,7 +93,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     <Part title="Regarde les images. Lis les mots à voix haute.">
       <div className="fle-pictures">{rows.map(i => {
         const entry = images[i]!
-        return <figure key={i}><img src={entry.image} alt={entry.word}/><figcaption>{entry.word}</figcaption></figure>
+        return <figure key={i}>{illustration(entry)}<figcaption>{entry.word}</figcaption></figure>
       })}</div>
     </Part>
     <Part title="Lis les phrases. Retrouve le mot de chaque image.">
@@ -97,10 +105,12 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     <Part title="À deux"><p>Choisis une image. {other ? 'Décris ce que tu vois.' : shopping ? 'Fais une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Fais une phrase avec « être » ou « avoir ».'} Ton partenaire montre l’image.</p></Part>
   </>
   if (exercise === 'scenes' || exercise === 'images') return <>
+    {draw.topic === 'fle-a1-l02' && rows.some(i => i < 20) && <p>Pour les liens de famille, utilise l’album de Mila.</p>}
     <p><b>Coche</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
-    {rows.map((i, n) => <Part key={i} title={`${n + 1}. ${prompts[i]}`}>
-      <div className="fle-pictures">{pictureOptions(draw, i).map(option => <figure key={option.image}>
-        <img src={option.image} alt={option.word} />
+    {rows.map((i, n) => <Part key={i} title={`${n + 1}. ${prompts[i]}` +
+      (draw.topic === 'fle-a1-l02' && familyContext[prompts[i]] ? ' ' + familyContext[prompts[i]] : '')}>
+      <div className="fle-pictures">{pictureOptions(draw, i).map(option => <figure key={option.word}>
+        {illustration(option)}
         <figcaption>{correction && option === images[i] ? '✓' : '□'}</figcaption>
       </figure>)}</div>
     </Part>)}

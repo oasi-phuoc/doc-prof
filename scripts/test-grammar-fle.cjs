@@ -7,6 +7,7 @@ const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
 const { isPilotPage, pilotPages, people, registration, shortCourse } = load(root + '/src/fle/enchante/inscription')
+const { isFamilyPage, familyOrder, familyAudio, isLexicon, portraits, portrait } = load(root + '/src/fle/vocabulaire/famille')
 const { healthUnits, healthPages, isHealthPage } = load(root + '/src/fle/health-units')
 const extraOpenings = require('../src/fle/parcours/situations.json')
 const enrichedTopics = ['fle-a1-l01','fle-a1-l02','fle-a1-l10', ...Object.keys(require('../src/fle/parcours/lecons.json')).map(n => 'fle-a1-l'+n.padStart(2,'0'))]
@@ -28,7 +29,7 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
     assert.deepEqual(order.filter(isPilotPage), l.id === 'a1-l01' ? Object.keys(pilotPages) : [])
     assert.deepEqual(order.filter(isHealthPage), healthUnits[l.id] ? Object.keys(healthPages) : [])
     assert.deepEqual(order.filter(page => !isPilotPage(page) && !isHealthPage(page)), [
-      'guide', 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
+      'guide', ...(l.id === 'a1-l02' ? familyOrder : []), 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
     ])
     assert.equal(new Set(l.words.map(w => w[0])).size, 3)
     assert.equal(new Set(l.words.map(w => w[1])).size, 3)
@@ -142,9 +143,98 @@ test('Chaque mot écouté correspond à la transcription de la banque de vocabul
   const normalize = text => text.toLowerCase().replace(/^(la |les |le |l’)/, '').normalize('NFD').replace(/[^a-z]/g, '')
   const words = courses.flatMap(l => l.words).filter(([, , url]) => url)
   assert.ok(words.length >= 123)
-  for (const [word, , url] of words) {
+  assert.equal(Object.values(familyAudio).flat().length, 24)
+  for (const [word, , url] of [...words, ...Object.values(familyAudio).flat()]) {
     assert.ok(fs.statSync(root + '/public' + url).size > 500, url)
     assert.ok(catalog[url].transcripts.some(t => normalize(t.text) === normalize(word)), word)
+  }
+})
+
+test('A1.2 · dix pages de vocabulaire, cinq fiches et treize exercices avec corrigés séparés', () => {
+  const lesson = courses.find(l => l.id === 'a1-l02')
+  const steps = sequence(lesson).filter(s => isFamilyPage(s.page))
+  assert.deepEqual(steps.map(s => s.page), [
+    'familyWords', 'kinWords', 'circleWords', 'faceWords', 'looksWords', 'statusWords', 'lifeWords',
+    'clothingWords', 'outsideWords', 'detailsWords',
+    'familySheet', 'kinSheet', 'faceSheet', 'outfitSheet', 'askSheet',
+    'familyTree', 'kinLinks', 'circleClues', 'matchPortraits', 'labelFace', 'familyLinks', 'presentFamily',
+    'lifeClues', 'clothingQuiz', 'outsideQuiz', 'detailsQuiz', 'findOutfit', 'describeGuest',
+  ])
+  const manifest = require(root + '/docs/grammaire/implementation/portraits-famille-a1.json').supports
+  const { familyCards } = load(root + '/src/fle/vocabulaire/famille-cartes')
+  const paths = new Set([...Object.keys(portraits).map(portrait), ...familyCards.map(c => c.image)])
+  assert.equal(new Set(manifest.map(row => row.sha256Original)).size, 23)
+  assert.deepEqual(new Set([...paths].filter(path => path.includes('/fle/famille/'))), new Set(manifest.map(row => row.src)))
+  const lexiconImages = new Set()
+  const practiceImages = new Set()
+  const labels = []
+  const gallery = require(root + '/src/gallery/catalog.generated.json')
+  for (const { src, alt } of manifest) {
+    const bytes = fs.readFileSync(root + '/public' + src)
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+    assert.ok(bytes[20] & 0x10, src)
+    assert.equal(gallery.find(item => item.src === src)?.label, alt)
+  }
+  for (const { page, sheet } of steps) {
+    const render = correction => renderToStaticMarkup(React.createElement(FlePage, { lesson, page, sheet, correction, variant: 0 }))
+    const student = render(false)
+    const key = render(true)
+    const images = html => [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1])
+    assert.ok(images(student).length && images(student).every(path => paths.has(path)), page)
+    assert.deepEqual(images(student), images(key))
+    for (const src of images(student)) (isLexicon(page) ? lexiconImages : practiceImages).add(src)
+    if (isLexicon(page)) {
+      labels.push(student.replace(/<[^>]+>/g, ' ').toLowerCase())
+      assert.equal(student, key)
+      assert.doesNotMatch(student, /fv-blank|Corrigé|Écris|Complète|Choisis/)
+    } else {
+      assert.match(key, /Corrigé/)
+      assert.match(student, /class="fv-blank"><\/span>/)
+      assert.doesNotMatch(student, /class="fv-blank">[^<]/)
+      assert.doesNotMatch(key, /class="fv-blank"><\/span>/)
+    }
+  }
+  assert.deepEqual(lexiconImages, paths)
+  assert.deepEqual(practiceImages, paths)
+  for (const { word } of familyCards) assert.ok(labels.some(line => line.includes(word)), word)
+})
+
+test('A1.2 · la fiche et le QCM reprennent les portraits de la famille de Mila', () => {
+  const bank = load(root + '/src/fle/enchante/bank').lessonBank('fle-a1-l02')
+  const { rows } = bank.opening('words', false)
+  assert.deepEqual(bank.opening('images', false).rows, rows)
+  const expected = new Map([
+    ['le grand-père', 'jean'], ['la grand-mère', 'rosa'], ['le père', 'marc'],
+    ['la mère', 'nina'], ['le frère', 'leo'], ['la sœur', 'ines'],
+  ])
+  assert.ok(rows.every(index => expected.has(bank.images[index].word)))
+  for (const [word, person] of expected) {
+    const index = bank.images.findIndex(card => card.word === word)
+    assert.equal(bank.images[index].image, portrait(person))
+    const options = bank.pictureOptions({ exercise: 'images', seed: 42 }, index)
+    assert.equal(new Set(options.map(option => option.image)).size, 3)
+    assert.ok(options.every(option => expected.has(option.word)))
+    assert.equal(options.filter(option => option.word === word).length, 1)
+  }
+})
+
+test('A1.2 · les 50 mots conservent leur position, leur piste et trois choix illustrés distincts', () => {
+  const bank = load(root + '/src/fle/enchante/bank').lessonBank('fle-a1-l02')
+  const previous = require('../src/fle/parcours/mots.json')[2]
+  const { FamilyPicture } = load(root + '/src/fle/vocabulaire/FamilyPicture')
+  for (const [index, entry] of bank.images.entries()) {
+    assert.equal(entry.word.replace(/^(?:la |les |le |l’)/, ''), previous[index][0])
+    assert.equal(entry.audio, previous[index][2])
+    assert.doesNotMatch(entry.image, /images\/vocabulaire/)
+    for (const exercise of ['images', 'scenes']) {
+      for (let seed = 0; seed < 6; seed++) {
+        const options = bank.pictureOptions({ exercise, seed }, index)
+        const display = options.map(card => renderToStaticMarkup(React.createElement(FamilyPicture, card)))
+        assert.equal(new Set(display).size, 3, entry.word)
+        assert.ok(options.every(o => o.group === entry.group))
+        assert.equal(options.filter(o => o === entry).length, 1)
+      }
+    }
   }
 })
 

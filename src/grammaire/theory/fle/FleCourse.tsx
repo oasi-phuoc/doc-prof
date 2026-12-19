@@ -1,5 +1,6 @@
 import { accordPages, accordTitles, accordTopics, accordViews, type Accord, type AccordPage } from '@/fle/enchante/accords'
 import { lessonBank, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
+import { vocabularyAudio, vocabularySection, isVocabularyPage, isLexicon, hasVocabulary, type VocabularyPage } from '@/fle/vocabulaire'
 import { healthActivities } from '@/fle/health'
 import { schoolActivities } from '@/fle/school'
 import type { LessonActivity } from '@/fle/lesson-activity'
@@ -19,7 +20,8 @@ import type { GrammarSkill } from '../../exercises/skill-banks'
 import './fle-course.css'
 
 function drawKey(topic: string, exercise: Exercise, avoir: boolean, accord?: Accord, sheetId?: string) {
-  return [topic, accord, exercise, avoir, sheetId].join('-')
+  const linked = hasVocabulary(topic) && !accord && exercise === 'images' ? 'words' : exercise
+  return [topic, accord, linked, avoir, sheetId].join('-')
 }
 
 function lessonSteps(lesson: Course): { page: Page; sheet: Sheet; accord?: Accord }[] {
@@ -31,7 +33,7 @@ function lessonSteps(lesson: Course): { page: Page; sheet: Sheet; accord?: Accor
   return [...steps.slice(0, communication), ...practice, ...steps.slice(communication)]
 }
 
-const isQuestion = (page: Page) => !['guide', 'words', 'theory'].includes(page)
+const isQuestion = (page: Page) => !isLexicon(page) && !['guide', 'words', 'theory'].includes(page)
 
 const presentation = [
   ['scene', 'Je découvre'],
@@ -48,6 +50,7 @@ type CourseProps = {
   initialLesson?: Course
   initialB1?: GrammarSkill
   initialDraw?: Draw
+  initialVocabularyPage?: VocabularyPage
   position?: FlePosition
   onActivity?: (item: LessonActivity) => void
   onUse?: (choice: FleChoice, position: FlePosition) => void
@@ -76,10 +79,12 @@ function LessonPicker({ label, items, onUse }: { label: string; items: LessonAct
   </>
 }
 
-export function FleCourse({ onClose, onUse, onActivity, position, initialLesson, initialDraw, initialB1 }: CourseProps & { onClose?: () => void }) {
+export function FleCourse({ onClose, onUse, onActivity, position, initialLesson, initialDraw, initialVocabularyPage, initialB1 }: CourseProps & { onClose?: () => void }) {
   const [lesson, setLesson] = useState(initialLesson ?? courses.find(l => l.id === position?.lessonId) ?? courses[0])
   const [focus, setFocus] = useState<GrammarSkill | ''>('')
-  const [index, setIndex] = useState(() => initialDraw?.accord
+  const [index, setIndex] = useState(() => initialVocabularyPage
+    ? Math.max(0, lessonSteps(lesson).findIndex(s => s.page === initialVocabularyPage))
+    : initialDraw?.accord
     ? Math.max(0, lessonSteps(lesson).findIndex(s => s.accord === initialDraw.accord && s.page === initialDraw.exercise))
     : position?.index ?? 0)
   const [skill, setSkill] = useState<GrammarSkill>(initialB1 ?? position?.skill ?? 'CO')
@@ -90,9 +95,9 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
     ? { [drawKey(initialDraw.topic ?? 'fle-a1-l01', initialDraw.exercise, initialDraw.avoir, initialDraw.accord, initialDraw.sheetId)]: initialDraw } : {})
   const [correction, setCorrection] = useState(false)
   const [step, setStep] = useState(-1)
-  const [printMode, setPrintMode] = useState<'page' | 'all' | 'answers' | 'short' | 'guide'>('page')
+  const [printMode, setPrintMode] = useState<'page' | 'all' | 'answers' | 'short' | 'guide' | 'lexicon' | 'vocabulary' | 'vocabularyKey' | 'vocabularySheets' | 'vocabularyExercises'>('page')
   const printAll = printMode !== 'page'
-  const teacher = printMode === 'guide' || printMode === 'answers'
+  const teacher = printMode === 'vocabularyKey' || printMode === 'guide' || printMode === 'answers'
   const short = printMode === 'short' || printMode === 'guide'
   const [printing, setPrinting] = useState(false)
   const [error, setError] = useState('')
@@ -125,13 +130,16 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
   }
   function lessonDraw(view: Page, notion: Sheet, practice?: Accord): Draw | undefined {
     const source = lessonBank(topic, practice, notion.id)
-    if (!source || isHealthPage(view) || view === 'guide' || view === 'theory') return
+    if (!source || isVocabularyPage(view) || isHealthPage(view) || view === 'guide' || view === 'theory') return
     const avoir = notion.id === 'a1-l01-2'
     if (isPilotPage(view)) return {
       topic, sheetId: notion.id, exercise: view, avoir, seed: variant, selection: { id: (registration ?? people[0]!).id },
     }
-    const initial = view === 'task' ? { id: chosenId } : source.opening(view, avoir)
-    return draws[drawKey(topic, view, avoir, practice, notion.id)] ?? {
+    const initial = view === 'task' ? { id: chosenId }
+      : source.opening(view, avoir)
+    const saved = draws[drawKey(topic, view, avoir, practice, notion.id)]
+    if (saved) return { ...saved, exercise: view }
+    return {
       topic, sheetId: notion.id, accord: practice, exercise: view, avoir, seed: variant, selection: source.drawSelection(view, variant, initial),
     }
   }
@@ -208,8 +216,16 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
   }
 
   const showAnswers = teacher || (!printAll && correction && isQuestion(page))
-  const visible = printAll ? steps.filter(s => s.page === 'guide' ? teacher : !short || (health ? healthCourse : shortCourse).includes(s.page))
-    : [steps[index]]
+  const visible = !printAll ? [steps[index]] : steps.filter(s => {
+    if (printMode === 'lexicon') return isLexicon(s.page)
+    const practice = isPilotPage(s.page) && parts.find(p => p.label === 'Vocabulaire')?.views.includes(s.page)
+    if (printMode === 'vocabularySheets') return isVocabularyPage(s.page) && vocabularySection(s.page) === 'Fiche'
+    if (printMode === 'vocabularyExercises') return practice || (isVocabularyPage(s.page) && vocabularySection(s.page) === 'Exercice')
+    if (printMode === 'vocabulary' || printMode === 'vocabularyKey') {
+      return practice || (isVocabularyPage(s.page) && (!teacher || !isLexicon(s.page)))
+    }
+    return s.page === 'guide' ? teacher : !short || (health ? healthCourse : shortCourse).includes(s.page)
+  })
   return (
     <div className="fle-course">
       <div className="fle-toolbar">
@@ -265,7 +281,7 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
             <label>Fiche
               <select value={page} onChange={event => changeView(event.target.value as Page, sheet, accord)}>
                 {accord ? accordViews.map((view: AccordPage) => <option key={view} value={view}>{accordPages[view]}</option>)
-                  : part.views.filter(view => view !== 'verbs' || sheet.id === 'a1-l01-2').map(view => <option key={view} value={view}>{pages[view]}</option>)}
+                  : part.views.filter(view => view !== 'verbs' || sheet.id === 'a1-l01-2').map(view => <option key={view} value={view}>{isVocabularyPage(view) ? vocabularySection(view) + ' · ' : ''}{pages[view]}</option>)}
               </select>
             </label>
             {page === 'theory' && <>
@@ -301,6 +317,7 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
                 ...current, selection, seed: renew ? randomSeed() : current.seed,
               } }))
             }} />}
+            {isLexicon(page) && <FleWordAudio key={page} words={vocabularyAudio[page] ?? []} />}
             {!current && page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
             {isQuestion(page) && <button type="button" aria-pressed={showAnswers} onClick={() => setCorrection(!correction)}>
               {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
@@ -309,6 +326,13 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
             <button type="button" className="fle-primary" disabled={printing} onClick={() => print('page')}>
               Imprimer {page === 'guide' ? 'le guide' : showAnswers ? 'le corrigé' : 'la fiche'}
             </button>
+            {hasVocabulary(topic) && !accord && part.label === 'Vocabulaire' && <>
+              <button type="button" disabled={printing} onClick={() => print('lexicon')}>Imprimer les {part.views.filter(isLexicon).length} pages de vocabulaire</button>
+              <button type="button" disabled={printing} onClick={() => print('vocabularySheets')}>Imprimer les fiches de vocabulaire</button>
+              <button type="button" disabled={printing} onClick={() => print('vocabularyExercises')}>Imprimer les exercices de vocabulaire</button>
+              <button type="button" disabled={printing} onClick={() => print('vocabulary')}>Imprimer le dossier de vocabulaire</button>
+              <button type="button" disabled={printing} onClick={() => print('vocabularyKey')}>Imprimer les corrigés de vocabulaire</button>
+            </>}
             {(registration || health) && <>
               <button type="button" disabled={printing} onClick={() => print('short')}>Imprimer le parcours de 75 min</button>
               <button type="button" disabled={printing} onClick={() => print('guide')}>Imprimer le guide et le corrigé du parcours</button>

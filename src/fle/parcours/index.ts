@@ -1,11 +1,10 @@
+import { familyCards } from '../vocabulaire/famille-cartes'
 import lessons from './lecons.json'
 import openings from './situations.json'
 import restaurant from './restaurant.json'
 import famille from './famille.json'
 import mots from './mots.json'
 import cours from '@/grammaire/theory/fle/cours.json'
-
-const articles = 'le la les la le les les la l’ la la le les l’ le les le la les l’ le le la les la le le les la les le la la la la le le la la le le le les l’ les la la le le le'.split(' ')
 
 function family(i: number) {
   const [name, link, sign, activity, place, item] = famille[i]! as string[]
@@ -131,8 +130,7 @@ function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType
   const course = cours[n - 1]!
   const lesson = lessons[String(n) as keyof typeof lessons]
   const images = rows.map(([label,image,audio],i) => {
-    const article = articles[i]!
-    const word = n === 2 ? article + (article.endsWith('’') ? '' : ' ') + label : label!
+    const word = n === 2 ? familyCards[i]!.word : label!
     const context = lesson?.subjects[i]
     const sentence = context && i !== 0 && !(n === 11 && [13,14,15,16,17,18].includes(i))
       ? (lesson.question + ' ' + context + ' ?').replace(/ de ([aeioué])/g, ' d’$1')
@@ -158,9 +156,11 @@ function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType
     messages.unshift({ id: scene.id, title, ...message })
     situations.unshift(scene)
   }
+  // Les scènes de Noé conservent leurs propres supports, indépendants de l’album de Mila.
+  const cards = n === 2 ? familyCards : images
   return {
-    title:course.title, firstWords:[0,1,2], firstSituation:situations[0]!.id,
-    images, grammarRows:cases.map(c => c.grammar), dialogues: n === 11 ? restaurant : cases.map(c => c.dialogue),
+    title:course.title, firstWords:n === 2 ? [0, 1, 3] : [0,1,2], firstSituation:situations[0]!.id,
+    images: cards, grammarRows:cases.map(c => c.grammar), dialogues: n === 11 ? restaurant : cases.map(c => c.dialogue),
     readings, messages, situations,
   }
 }

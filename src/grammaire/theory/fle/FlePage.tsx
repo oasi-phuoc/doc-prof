@@ -1,4 +1,6 @@
 import { HealthSheet } from '@/fle/HealthPage'
+import { isFamilyPage } from '@/fle/vocabulaire/famille'
+import { FamilyPageView } from '@/fle/vocabulaire/FamilyPage'
 import { healthUnits, isHealthPage } from '@/fle/health-units'
 import { isPilotPage, people, personFor } from '@/fle/enchante/inscription'
 import { PilotPageView, RegistrationGuide } from '@/fle/enchante/RegistrationPage'
@@ -133,6 +135,7 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
 
 export function FlePage(props: PageProps) {
   const { page, lesson, sheet, correction } = props
+  if (isFamilyPage(page)) return <FamilyPageView page={page} correction={correction} />
   if (isHealthPage(page) || (page === 'guide' && healthUnits[lesson.id])) {
     return <HealthSheet lesson={lesson} page={page} correction={correction}/>
   }

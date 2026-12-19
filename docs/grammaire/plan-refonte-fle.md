@@ -338,6 +338,18 @@ Dans **Guide et dossier de la leçon**, choisir **Lieu du cours**. Le lieu déte
 
 **Présentation** — Un camarade cherche la sœur de Noé sur un dessin de famille.
 
+#### Dossier de vocabulaire · La famille de Mila
+
+Dans le générateur, ouvrir **FLE A1 → 2. C’est qui ? → Vocabulaire**. Le menu **Rubrique** sépare les trois usages.
+
+- **10 pages de vocabulaire** — Famille proche et élargie, entourage, visage, cheveux et yeux, situation familiale, vie de famille, vêtements, accessoires pour sortir et bijoux. Ces pages ne contiennent aucune question. Les écoutes déjà disponibles restent accessibles.
+- **5 fiches** — Lire l’arbre de Mila, changer de point de vue, décrire une personne et sa tenue, poser des questions sur la famille.
+- **13 exercices** — Reconstituer l’arbre, identifier les liens de parenté, reconnaître les invités, légender le visage, comprendre des situations familiales, associer les vêtements et les accessoires à leur description, présenter une personne à l’écrit et à l’oral.
+
+Les [illustrations de la famille](implementation/portraits-famille-a1.json) restent les mêmes dans tout le dossier. La banque conserve l’ordre des 50 mots et les pistes des fiches enregistrées. Pour le QCM, choisir trois mots dans **Les mots en images**, puis passer à **Exercices** pour garder la sélection. L’activité de communication sur la famille de Noé reste indépendante.
+
+Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubrique séparément, le dossier élève de 28 pages ou les 18 corrigés. La fiche et le QCM à tirage variable s’impriment séparément.
+
 #### Guide pédagogique · Présenter un proche sur une photo
 
 **Objectif de la leçon** — Je peux présenter un proche sur une photo.

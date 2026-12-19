@@ -1,3 +1,4 @@
+import { familyOrder, familyPages } from '@/fle/vocabulaire/famille'
 import { healthPages, healthUnits } from '@/fle/health-units'
 import { pilotPages } from '@/fle/enchante/inscription'
 import lessons from './cours.json'
@@ -12,6 +13,7 @@ export const courses = lessons.map(lesson => ({
 export type Course = typeof courses[number]
 
 export const pages = {
+  ...familyPages,
   ...pilotPages,
   ...healthPages,
   guide: 'Guide pédagogique',
@@ -43,6 +45,11 @@ export function choices(row: string[], offset: number) {
 }
 
 export function partsFor(course: Course): typeof parts {
+  if (course.id === 'a1-l02') return [
+    parts[0]!,
+    { label: 'Vocabulaire', views: [...familyOrder, 'words', 'images'] },
+    ...parts.slice(2),
+  ]
   if (healthUnits[course.id]) return [
     parts[0]!,
     { label: 'Vocabulaire', views: ['healthWords', 'words', 'images'] },

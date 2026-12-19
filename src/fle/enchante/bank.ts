@@ -1,3 +1,4 @@
+import { isVocabularyPage, hasVocabulary } from '../vocabulaire'
 import { healthUnits, isHealthPage } from '../health-units'
 import { isPilotPage, people, personFor, registration, type PilotPage } from './inscription'
 import { a2Content } from '../a2/practice'
@@ -45,7 +46,7 @@ export type Draw = {
 export function exerciseOf(activity: FleActivity): Exercise | undefined {
   if (!lessonBank(activity.topic)) return
   if (activity.kind === 'skill') return activity.skill
-  if (activity.kind === 'page' && !isHealthPage(activity.page) && activity.page !== 'guide' && activity.page !== 'theory') return activity.page
+  if (activity.kind === 'page' && !isVocabularyPage(activity.page) && !isHealthPage(activity.page) && activity.page !== 'guide' && activity.page !== 'theory') return activity.page
 }
 
 export function sample(length: number, count: number, seed: number, previous: number[] = []) {
@@ -202,7 +203,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     return result
   }
   function opening(exercise: Exercise, avoir: boolean): Selection {
-    if (exercise === 'words') return { rows: info.firstWords }
+    if (exercise === 'words' || (hasVocabulary(seriesId) && exercise === 'images')) return { rows: info.firstWords }
     if (openingImages) {
       if (exercise === 'images') return { rows: openingImages.slice(3, 6) }
       if (exercise === 'scenes') return { rows: openingImages.slice(6, 9) }

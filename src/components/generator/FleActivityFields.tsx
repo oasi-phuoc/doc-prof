@@ -7,6 +7,7 @@ import { lazy, Suspense, useState } from 'react'
 import { fleActivity, fleTypes, type FleActivity } from '@/fle/catalog'
 import { lessonActivities, fleTypeDefaults } from '@/fle/curriculum'
 import { lessonSupplements, supplementDefaults } from '@/fle/grammar'
+import { vocabularyAudio, vocabularySection, isVocabularyPage, isLexicon, hasVocabulary } from '@/fle/vocabulaire'
 import { fleResources } from '@/fle/generate'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
 import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
@@ -53,6 +54,14 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     ...supplements.map(({ type, label }) => ({ id: type.id, label })),
     ...local.filter(type => type.kind === 'skill'),
   ]
+  const vocabulary = hasVocabulary(activity.topic) && !activity.accord && category === 'Vocabulaire' && !selectedActivity
+  const vocabularyPage = vocabulary && !source && activity.kind === 'page' && isVocabularyPage(activity.page) ? activity.page : undefined
+  function section(id: string) {
+    const t = fleActivity(id)
+    if (t?.kind === 'page' && isVocabularyPage(t.page)) return vocabularySection(t.page)
+    return t?.kind === 'page' && t.page === 'words' ? 'Fiche' : 'Exercice'
+  }
+  const group = vocabulary ? section(block.exerciseType) : undefined
   const bank = lessonBank(activity.topic, activity.accord, sheet?.id)
   const choices = fleResources(activity, block.fleResourceKey).filter(c => c.key === block.fleResourceKey || !bank || !/^gram-ex-a1-ce-texte:A1:(enchante|achats)-/.test(c.key))
   const exercise = source || selectedActivity ? undefined : exerciseOf(activity)
@@ -85,7 +94,10 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       update({ ...applyType(entry.type, block), ...supplementDefaults(entry), topic: activity.topic })
     } else {
       const type = fleActivity(id)
-      if (type) update(applyType(type, block))
+      if (!type) return
+      const keepWords = vocabulary && (draw?.exercise === 'words' || draw?.exercise === 'images') &&
+        type.kind === 'page' && (type.page === 'words' || type.page === 'images')
+      update({ ...applyType(type, block), ...(keepWords && { fleSelection: draw.selection }) })
     }
   }
   return <>
@@ -115,15 +127,26 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         linked.find(h => h.source === id && h.category === category)?.type.id)}>
         {Array.from([...notions, ...linkedGroups], ([id, label]) => <option value={id} key={id}>{label}</option>)}
       </SelectBox>}
-    <SelectBox label={lesson === 'B1' && !grammar && !selectedActivity ? 'Compétence' : 'Type d’exercice'}
+    {group && <SelectBox label="Rubrique" value={group}
+      onChange={value => {
+        const pair = draw?.exercise === 'words' && value === 'Exercice' ? 'images'
+          : draw?.exercise === 'images' && value === 'Fiche' ? 'words' : undefined
+        change(pair ? local.find(t => t.kind === 'page' && t.page === pair)?.id : menu.find(t => section(t.id) === value)?.id)
+      }}>
+      <option value="Vocabulaire">Pages de vocabulaire</option>
+      <option value="Fiche">Fiches</option>
+      <option value="Exercice">Exercices</option>
+    </SelectBox>}
+    <SelectBox label={group === 'Vocabulaire' ? 'Page de vocabulaire' : group === 'Fiche' ? 'Fiche' : lesson === 'B1' && !grammar && !selectedActivity ? 'Compétence' : 'Type d’exercice'}
       value={block.exerciseType} onChange={change}>
-      {menu.map(type => <option key={type.id} value={type.id}>{type.label}</option>)}
+      {menu.filter(t => !group || section(t.id) === group).map(type => <option key={type.id} value={type.id}>{type.label}</option>)}
     </SelectBox>
     {selectedActivity?.use === 'rappel' && <p>Rappel des mots utiles pour décrire une douleur.</p>}
     {selectedActivity?.source.startsWith('vie-scolaire-') && <p>{selectedActivity.type.description}</p>}
     {selectedActivity?.use === 'adaptation' && (selectedActivity.type.id.includes('-co-') ||
       selectedActivity.type.id.endsWith('-co') && (!block.grammarCoAudioId || block.grammarCoAudioId.endsWith('-guide-a2'))) &&
       <p>Écoute guidée A2 sur un enregistrement B1. Faites écouter deux fois.</p>}
+    {vocabularyPage && isLexicon(vocabularyPage) && <FleWordAudio key={vocabularyPage} words={vocabularyAudio[vocabularyPage] ?? []} />}
     {draw && <EncounterFields draw={draw} otherKey={selected?.key}
       other={choices.map(c => ({ value: c.key, label: c.kind === 'grammar' ? c.bank.label : c.support.label }))}
       onOther={key => replace(key)} onChange={(selection, renew) => replace(undefined, selection, renew)} />}
@@ -158,7 +181,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       </button>
       {open && <Suspense fallback={<span>Ouverture du cours…</span>}>
         <FleCourseDialog initialLesson={lesson !== 'B1' ? lesson : undefined}
-          initialB1={lesson === 'B1' && activity.kind === 'skill' ? activity.skill : undefined} initialDraw={current} close={() => setOpen(false)}
+          initialB1={lesson === 'B1' && activity.kind === 'skill' ? activity.skill : undefined} initialDraw={current} initialVocabularyPage={vocabularyPage} close={() => setOpen(false)}
           onActivity={({ type }) => {
             if (!canReplaceActivitySupport(block)) return
             update({ ...applyType(type, block), ...fleTypeDefaults(domain, type.id) })

@@ -37,3 +37,27 @@
 .fle-workshop section:last-child h3 { color: #065b47; }
 .fle-workshop .fle-solution strong { color: #542987; text-decoration: underline; }
 .fle-workshop .fle-line { height: 10mm; }
+
+/* Les portraits d’un même groupe tiennent dans un seul choix. */
+.fle-encounter .fv-group, .fle-encounter .fv-pointer {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  height: 36mm;
+  width: 100%;
+}
+.fle-encounter.fle-words :is(.fv-group, .fv-pointer) { height: 48mm; }
+.fle-encounter.fle-scenes :is(.fv-group, .fv-pointer) { height: 33mm; }
+.fle-encounter .fv-group img { min-width: 0; flex: 1; }
+.fle-encounter .fv-pointer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #492475;
+  stroke-width: 2.2;
+  fill: none;
+  filter: drop-shadow(0 0 1px white);
+}
+.fle-encounter .fle-pictures .fv-frame { width: auto; border: 2mm ridge #a57646; padding: 1.5mm; }
