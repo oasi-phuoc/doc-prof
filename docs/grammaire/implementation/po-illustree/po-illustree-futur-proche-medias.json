@@ -252,6 +252,90 @@
           "sha256": "20afdd06b0cc154af94bb9efa8b52e3f182d2106ad3905a4c132b8f4b2b31e5d"
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-08",
+      "niveau": "A1",
+      "titre": "Faire ses courses pour le soir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-01.webp",
+          "alt": "Elles écrivent leur liste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8b55b4809b11b2b5dd81eed17ad3dabbfd6a20ed5c34680e07503d1b4eb7ef8b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-02.webp",
+          "alt": "Elles prennent le panier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3386437d7190021ea6087e69009177a9f9d6788d4f34b0e126c09e3418e1287f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-03.webp",
+          "alt": "Elles arrivent au marché.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "711c2741ac55ca8ef3a023d1cccd9d31ad30ae323fcbc5dba12d22ed555cb9d2"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-04.webp",
+          "alt": "Elles choisissent les fruits.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3a2f34ebbff916a2b132300b9fc40236200db30bfe7e09487b4a253c42e5b363"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-09",
+      "niveau": "A1",
+      "titre": "Rendre un livre après le cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-01.webp",
+          "alt": "Il ferme le livre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bb3363139bc229f196155e66588a8dc125e96b2b50469b31403e191ad10ad6c0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-02.webp",
+          "alt": "Il le met dans le sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "efd7cb610f4e3713e096c9ac3182934c3b1d4d7ee5330b55392053188ae2e818"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-03.webp",
+          "alt": "Il sort de la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "db6a8a8dee7e307f597d3dc8bdb27e011f8b8d7649af5bde6ef6726e7a0ccca5"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-04.webp",
+          "alt": "Il arrive à la bibliothèque.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "143c64e69485c8eadd26c86297588b1b29dc3599b661dceade12aea754ab37c3"
+        }
+      ]
     }
   ]
 }

@@ -22377,6 +22377,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Faire ses courses pour le soir\nDeux personnes préparent des courses pour le dîner.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez deux fruits qu’elles vont acheter.",
+      "answers": [
+        "Elles préparent une liste et prennent un panier. Elles vont au marché et y mettent des fruits.",
+        "— Nous allons acheter des pommes et des poires."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 24,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8b55b4809b11b2b5dd81eed17ad3dabbfd6a20ed5c34680e07503d1b4eb7ef8b.webp",
+          "sha256": "8b55b4809b11b2b5dd81eed17ad3dabbfd6a20ed5c34680e07503d1b4eb7ef8b",
+          "alt": "Elles écrivent leur liste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3386437d7190021ea6087e69009177a9f9d6788d4f34b0e126c09e3418e1287f.webp",
+          "sha256": "3386437d7190021ea6087e69009177a9f9d6788d4f34b0e126c09e3418e1287f",
+          "alt": "Elles prennent le panier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/711c2741ac55ca8ef3a023d1cccd9d31ad30ae323fcbc5dba12d22ed555cb9d2.webp",
+          "sha256": "711c2741ac55ca8ef3a023d1cccd9d31ad30ae323fcbc5dba12d22ed555cb9d2",
+          "alt": "Elles arrivent au marché.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3a2f34ebbff916a2b132300b9fc40236200db30bfe7e09487b4a253c42e5b363.webp",
+          "sha256": "3a2f34ebbff916a2b132300b9fc40236200db30bfe7e09487b4a253c42e5b363",
+          "alt": "Elles choisissent les fruits.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Rendre un livre après le cours\nUne personne rapporte un livre après le cours.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez son projet et précisez quand elle va le faire.",
+      "answers": [
+        "Il ferme son livre après le cours. Il le range et part vers la bibliothèque.",
+        "— Il va rendre son livre à la bibliothèque après le cours."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 25,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/bb3363139bc229f196155e66588a8dc125e96b2b50469b31403e191ad10ad6c0.webp",
+          "sha256": "bb3363139bc229f196155e66588a8dc125e96b2b50469b31403e191ad10ad6c0",
+          "alt": "Il ferme le livre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/efd7cb610f4e3713e096c9ac3182934c3b1d4d7ee5330b55392053188ae2e818.webp",
+          "sha256": "efd7cb610f4e3713e096c9ac3182934c3b1d4d7ee5330b55392053188ae2e818",
+          "alt": "Il le met dans le sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/db6a8a8dee7e307f597d3dc8bdb27e011f8b8d7649af5bde6ef6726e7a0ccca5.webp",
+          "sha256": "db6a8a8dee7e307f597d3dc8bdb27e011f8b8d7649af5bde6ef6726e7a0ccca5",
+          "alt": "Il sort de la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/143c64e69485c8eadd26c86297588b1b29dc3599b661dceade12aea754ab37c3.webp",
+          "sha256": "143c64e69485c8eadd26c86297588b1b29dc3599b661dceade12aea754ab37c3",
+          "alt": "Il arrive à la bibliothèque.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }
