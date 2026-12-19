@@ -1,5 +1,5 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
-import { ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { Fragment, useState } from 'react'
 import type { MathItem } from '@/math/types'
 import { assignLogistiqueReplacement, logistiqueQuestionModule, newLogistiqueQuestion, reviewableLogistiqueAnswer, type LogistiqueQuestionFormat } from '@/logistique/libre'
@@ -24,7 +24,6 @@ import { AudioField, ImageField, TextField as ContentField } from '@/tcf/fields'
  */
 export function GenericLibreEditor({
   instruction,
-  correctionField,
   items,
   editableCalculation,
   logistique,
@@ -40,7 +39,6 @@ export function GenericLibreEditor({
   maxQuestions,
 }: {
   instruction: string
-  correctionField?: React.ReactNode
   items: MathItem[]
   editableCalculation?: boolean
   logistique?: {
@@ -135,9 +133,9 @@ export function GenericLibreEditor({
           <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
       </div>
       {!direct && <p className="type-hint muted">
-        La consigne est en haut. Chaque question a son énoncé, puis la réponse du corrigé.
+        Chaque question a son énoncé, puis la réponse du corrigé.
       </p>}
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne</span>
         <textarea
           className="libre-line-input is-textarea"
@@ -146,8 +144,7 @@ export function GenericLibreEditor({
           value={instruction}
           onChange={(event) => onChangeInstruction(event.target.value)}
         />
-      </label>
-      {correctionField}
+      </label></ActivityInstruction>
       </>}
       {(!logistiqueEditView || logistiqueEditView.questionId) && <ActivityQuestions items={items} className="libre-item-list" numbered={!logistiqueEditView}
         question={(item, index) => ({
@@ -157,7 +154,8 @@ export function GenericLibreEditor({
           actions: {
             previous: index > 0 ? () => moveItem(index, -1) : undefined,
             next: index < items.length - 1 ? () => moveItem(index, 1) : undefined,
-            duplicate: (maxQuestions === undefined || items.length < maxQuestions) &&
+            // Le nombre de questions tirables dans la banque ne limite pas une question rédigée ici.
+            duplicate: (item.logistiqueLocalModule || maxQuestions === undefined || items.length < maxQuestions) &&
               (!logistique || addableModules?.some(({ code }) => code === logistiqueQuestionModule(item, logistique.defaultModule)))
               ? () => duplicateItem(item, index) : undefined,
             remove: !item.libreLocked && (logistique || items.length > 1) ? () => removeItem(item, index) : undefined,
@@ -243,7 +241,9 @@ export function GenericLibreEditor({
                   logistiqueResponseLines,
                   ...(logistiqueResponseLines.kind === 'numbered' && response.kind === 'numbered' &&
                       logistiqueResponseLines.answers !== response.answers && {
-                    answer: logistiqueResponseLines.answers.join('\n'), libreCorrectionPending: true,
+                    answer: logistiqueResponseLines.answers.map((text, i) =>
+                      logistiqueResponseLines.markers ? `${logistiqueResponseLines.markers[i]}. ${text}` : text).join('\n'),
+                    libreCorrectionPending: true,
                   }),
                 })} />}
               {item.logistiqueTable && <LogistiqueTableEditor table={item.logistiqueTable} photos={modulePhotos}
@@ -474,7 +474,7 @@ export function GenericLibreEditor({
         {module ? <SelectBox label="Module de la nouvelle question" value={module} onChange={setLocalModule}>
           {addableModules?.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
         </SelectBox> : <p className="muted">{logistique.modules.length
-          ? 'Les quotas des modules sont atteints.' : 'Sélectionnez au moins un sous-thème.'}</p>}
+          ? 'Les quotas des modules sont atteints.' : 'Sélectionnez au moins un module.'}</p>}
         {logistique.kind !== 'maths' && <SelectBox label="Format de la nouvelle question" value={questionFormat}
           onChange={(value) => setLocalFormat(value as LogistiqueQuestionFormat)}>
           <option value="open">Réponse ouverte</option>

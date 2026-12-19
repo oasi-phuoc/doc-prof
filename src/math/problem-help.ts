@@ -2,7 +2,8 @@ import { fmt } from './column-arith'
 import { isShortProblemType } from './short-problems'
 import { isGeometryStoryProblem } from './geometry-story-problems'
 import { isProblemStudyType } from './problem-study'
-import type { MathItem } from './types'
+import { VOLUME_STORIES } from './volume-story-problems'
+import type { ExerciseBlock, MathItem } from './types'
 
 export function isWrittenProblem(item: MathItem): boolean {
   return item.layout === 'text' && Boolean(item.calcAnswer || item.responseAnswer ||
@@ -162,4 +163,8 @@ export function problemAid(item: MathItem): ProblemAid {
 
 export function isMathProblemHelpType(typeId: string): boolean {
   return isGeometryStoryProblem(typeId) || (typeId.startsWith('problemes-') && !isShortProblemType(typeId) && !isProblemStudyType(typeId)) || typeId === 'proportion-problemes'
+}
+
+export function problemImages({ exerciseType, problemHelp }: Pick<ExerciseBlock, 'exerciseType' | 'problemHelp'>) {
+  return problemHelp ?? (exerciseType === VOLUME_STORIES ? true : undefined)
 }

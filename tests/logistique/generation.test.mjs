@@ -7,6 +7,12 @@ import { dossierMaths } from '../../scripts/logistique-dossier-maths.mjs'
 
 const require = createRequire(import.meta.url)
 const fixture = require('./fixture.json')
+
+// A new guided section is a heading and its list. Compare all original course content
+// independently of those additions, including the order and placement of the diagrams.
+function originalCourse(blocks) {
+  return blocks.filter((block, i) => !block.logistiqueGuide && !(block.kind === 'heading' && blocks[i + 1]?.logistiqueGuide))
+}
 const palletPhoto = require('../../docs/logistique/preparation/306-v004.json').visuals[0]
 const illustratedRevisions = new Map([
   ['105', require('../../docs/logistique/preparation/105-v004.json')],
@@ -107,10 +113,10 @@ test('le catalogue propose les types généraux et les activités d’Option Dis
     for (const subtheme of subthemes) {
       const first = catalog.logistiqueTypeForSubtheme(subtheme.id, '')
       assert.deepEqual(catalog.logistiqueTypeChoices(subtheme.topic, first.id).map((type) => type.kind),
-        subtheme.distributionOption ? ['theorie', 'situation'] : ['objectifs-apercu', 'theorie', 'maths', 'verification', 'situation', 'glossaire'])
+        subtheme.distributionOption ? ['theorie', 'atelier', 'situation'] : ['objectifs-apercu', 'theorie', 'atelier', 'maths', 'verification', 'situation', 'glossaire'])
     }
   }
-  assert.equal(new Set(catalog.logistiqueTypes.map((type) => type.id)).size, 880)
+  assert.equal(new Set(catalog.logistiqueTypes.map((type) => type.id)).size, 1034)
   for (const code of ['501', '506', '604', '612', '702', '705', '805', '807', '901', '902']) {
     assert.equal(catalog.logistiqueType(`log-afp-${code}-theorie`), undefined)
   }
@@ -548,10 +554,16 @@ test('les résumés Integrate reprennent 31 paragraphes et terminent la couvertu
   assert.equal(paragraphs, 1823)
 })
 
+// Les contrôles éditoriaux des anciens résumés relisent leur banque, hors de l’éditeur.
+function theorySource(diploma, module, logistiqueTheoryView) {
+  const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
+  return logistiqueTheoryView === 'resume' ? { ...page, logistiqueBankRevision: 'logistique-theorie-pratique-v152' } : page
+}
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
-      const page = { ...config(diploma, '105', 'theorie'), logistiqueTheoryView }
+      const page = theorySource(diploma, '105', logistiqueTheoryView)
       const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
       const rows = blocks.filter(({ kind }) => kind === 'image-row')
       const criteria = rows.find(({ label }) => label === 'Trois critères pour choisir un lieu de stockage')
@@ -574,7 +586,7 @@ test('le module 105 associe les critères et les températures à des photos dan
 test('le module 405 illustre STOP et les dispositifs incendie dans le cours et le résumé', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
-      const page = { ...config(diploma, '405', 'theorie'), logistiqueTheoryView }
+      const page = theorySource(diploma, '405', logistiqueTheoryView)
       const rows = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
         .filter(({ kind }) => kind === 'image-row')
       const stop = rows.filter(({ label }) => label.startsWith('STOP ·')).flatMap(({ cells }) => cells)
@@ -616,7 +628,7 @@ test('les images des anciennes fiches résolvent leurs archives WebP', () => {
 test('le 306 compare les palettes de formats différents et les supports spéciaux sur des photos individuelles', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
-      const page = { ...config(diploma, '306', 'theorie'), logistiqueTheoryView }
+      const page = theorySource(diploma, '306', logistiqueTheoryView)
       const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
       const index = blocks.findIndex((block) => block.kind === 'image-row' && block.label === 'Support plat ou caisse-palette')
       assert(index > 0)
@@ -651,7 +663,7 @@ test('les palettes spéciales et les formes de stockage ont des vues propres dan
     assert(glossary.some(({ theoryBlock, logistiqueGlossaryFigure }) =>
       theoryBlock.text.startsWith(`{g}${term}{/g}`) && logistiqueGlossaryFigure?.src.includes(`-${photo}-photo-v011.webp`)))
     for (const logistiqueTheoryView of ['complet', 'resume']) {
-      const page = { ...config(diploma, code, 'theorie'), logistiqueTheoryView }
+      const page = theorySource(diploma, code, logistiqueTheoryView)
       const figures = (cfg) => generateLogistique(cfg, 7).items.flatMap(({ theoryBlock }) =>
         theoryBlock.kind === 'image-row' ? theoryBlock.cells : theoryBlock.kind === 'image' ? [theoryBlock] : [])
       const current = figures(page).filter(({ src }) => matches(src))
@@ -676,7 +688,7 @@ test('le râtelier vertical et le stockage en épis ont une illustration dans le
       assert(glossary.some(({ theoryBlock, logistiqueGlossaryFigure }) =>
         theoryBlock.text.startsWith(`{g}${word}{/g}`) && logistiqueGlossaryFigure?.src.endsWith(file)))
       for (const logistiqueTheoryView of ['complet', 'resume']) {
-        const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
+        const page = theorySource(diploma, module, logistiqueTheoryView)
         const { items } = generateLogistique(page, 7)
         const figure = items.flatMap(({ theoryBlock }) =>
           theoryBlock.kind === 'image-row' ? theoryBlock.cells : [theoryBlock]).find(({ src }) => src?.endsWith(file))
@@ -696,7 +708,7 @@ test('le cours 408 compare les formes de stockage, les charges et les surfaces e
     ['Surface globale, brute et nette', ['Surface globale', 'Surface brute', 'Surface nette']],
   ]
   for (const diploma of ['CFC', 'AFP']) for (const logistiqueTheoryView of ['complet', 'resume']) {
-    const page = { ...config(diploma, '408', 'theorie'), logistiqueTheoryView }
+    const page = theorySource(diploma, '408', logistiqueTheoryView)
     const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
     const previous = generateLogistique({ ...page, logistiqueBankRevision: earlier }, 7).items.map(({ theoryBlock }) => theoryBlock)
     const archived = generateLogistique({ ...page, logistiqueBankRevision: illustrated }, 7).items.map(({ theoryBlock }) => theoryBlock)
@@ -751,7 +763,7 @@ test('les cours de transport utilisent les photos sans modifier les anciens glos
       const newPhotos = figures.filter(({ src }) => src.endsWith('-photo-v013.webp'))
       assert.equal(newPhotos.length, count)
       for (const logistiqueTheoryView of ['complet', 'resume']) {
-        const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
+        const page = theorySource(diploma, module, logistiqueTheoryView)
         const rows = generateLogistique(page, 9).items.flatMap(({ theoryBlock }) =>
           theoryBlock.kind === 'image-row' ? theoryBlock.cells.map(({ src }) => src) : [])
         assert(newPhotos.every(({ src }) => rows.includes(src)))
@@ -1311,6 +1323,29 @@ test('les calculs des dossiers conservent les unités, les décimales et les ré
   assert.deepEqual(cycle.map(([, answer]) => answer), ['7 jours', '36 pièces', '148 pièces', '-4 pièces', '12 pièces par jour'])
 })
 
+test('les anciennes théories résumées reprennent le cours normal en conservant les compléments et le contenu libre', () => {
+  const old = { ...config('CFC', '101', 'theorie'), difficulty: 'moyen', logistiqueTheoryView: 'resume' }
+  const postal = { ...config('CFC', '615', 'theorie'), difficulty: 'moyen', logistiqueTheoryView: 'resume-distribution' }
+  for (const [page, view] of [[old, 'complet'], [postal, 'option-distribution']]) {
+    const normal = generateLogistique({ ...page, logistiqueTheoryView: view }, 7)
+    assert(normal.items.length > 0)
+    assert.deepEqual(generateLogistique(page, 7), normal)
+    assert.deepEqual(buildPage(page, 7).blocks[0].items, buildPage({ ...page, logistiqueTheoryView: view }, 7).blocks[0].items)
+    assert.equal(freezeLogistiquePages([page])[0].logistiqueTheoryView, view)
+  }
+  const page = { ...old, logistiqueBankRevision: 'logistique-theorie-pratique-v152', extraBlocks: [postal] }
+  const libreItems = [{ layout: 'theory', prompt: 'Cours personnalisé', answer: '',
+    theoryBlock: { kind: 'paragraph', text: 'Une précision pour ma classe.' } }]
+  const parsed = parseFicheRecipe({ version: 1, seed: 7, evalMode: false, pointsPerQuestion: 1, institutional: {},
+    libreMode: true, pages: [{ ...page, libreItems }], libreSnapshot: [page] })
+  assert.deepEqual(parsed.pages[0].libreItems, libreItems)
+  for (const [restored] of [parsed.pages, parsed.libreSnapshot]) {
+    assert.equal(restored.logistiqueTheoryView, 'complet')
+    assert.equal(restored.extraBlocks[0].logistiqueTheoryView, 'option-distribution')
+    assert.equal(restored.logistiqueBankRevision, page.logistiqueBankRevision)
+  }
+})
+
 test('les titres et les recettes conservent les modules, le diplôme et la révision', () => {
   const a = config('CFC', '105', 'maths')
   const b = config('CFC', '101', 'verification')
@@ -1320,7 +1355,7 @@ test('les titres et les recettes conservent les modules, le diplôme et la révi
   for (const diploma of ['AFP', 'CFC']) {
     const theory = config(diploma, '101', 'theorie')
     assert.equal(logistiqueDocumentTitle([theory]), 'Théorie : module 101')
-    assert.equal(logistiqueDocumentTitle([{ ...theory, logistiqueTheoryView: 'resume' }]), 'Théorie résumée : module 101')
+    assert.equal(logistiqueDocumentTitle([{ ...theory, logistiqueTheoryView: 'resume' }]), 'Théorie : module 101')
   }
   const pages = freezeLogistiquePages([{ ...a, extraBlocks: [b] }])
   assert.equal(pages[0].logistiqueBankRevision, currentLogistiquePublication.revision)
@@ -1402,8 +1437,15 @@ test('les formats de comparaison, classement et ordre conservent les données et
   }
 })
 
+// La révision d’une question peut changer, son identifiant reste le même.
+function currentUnitsFrom(revision) {
+  const original = logistiquePublications.find(p => p.revision === 'logistique-' + revision)
+  const ids = new Set(original.units.filter(u => u.revision === revision).map(u => u.id))
+  return currentLogistiquePublication.units.filter(u => ids.has(u.id))
+}
+
 test('les choix multiples et les verdicts restent exacts dans le tirage et dans les recettes', () => {
-  const units = currentLogistiquePublication.units.filter(({ revision }) => revision === 'choix-v011')
+  const units = currentUnitsFrom('choix-v011')
   assert.equal(units.length, 18)
   for (const unit of units) {
     const course = currentLogistiquePublication.units.find(({ module, kind }) => module === unit.module && kind === 'theorie')
@@ -1469,7 +1511,7 @@ test('les documents professionnels gardent leurs sous-questions et leur corrigé
 })
 
 test('les associations textuelles mélangent les définitions sans perdre les paires corrigées', () => {
-  const units = currentLogistiquePublication.units.filter(({ revision }) => revision === 'associations-v013')
+  const units = currentUnitsFrom('associations-v013')
   assert.equal(units.length, 8)
   for (const unit of units) {
     const theory = currentLogistiquePublication.units.find(({ module, kind }) => module === unit.module && kind === 'theorie')
@@ -1506,7 +1548,7 @@ test('les associations textuelles mélangent les définitions sans perdre les pa
 })
 
 test('frises et décisions utilisent les sections du cours et respectent les diplômes', () => {
-  const units = currentLogistiquePublication.units.filter(({ revision }) => revision === 'complementaires-v015')
+  const units = currentUnitsFrom('complementaires-v015')
   assert.equal(units.length, 8)
   for (const unit of units) {
     const theory = currentLogistiquePublication.units.find(({ module, kind }) => module === unit.module && kind === 'theorie')
@@ -2280,7 +2322,7 @@ test('le texte habille la photo sur la même page et un saut manuel reste priori
 
 test('le 101 compare les étapes anciennes et modernes et présente une carte pour chaque route', () => {
   for (const diploma of ['CFC', 'AFP']) for (const logistiqueTheoryView of ['complet', 'resume']) {
-    const page = { ...config(diploma, '101', 'theorie'), logistiqueTheoryView }
+    const page = theorySource(diploma, '101', logistiqueTheoryView)
     const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
     const previous = generateLogistique({ ...page, logistiqueBankRevision: 'logistique-glossaires-tableaux-v006' }, 7)
       .items.map(({ theoryBlock }) => theoryBlock)
@@ -2302,9 +2344,36 @@ test('le 101 compare les étapes anciennes et modernes et présente une carte po
   }
 })
 
+test('le module 101 complet garde le schéma et ses six photos ensemble, sauf saut manuel', () => {
+  for (const diploma of ['AFP', 'CFC']) {
+    const base = { ...config(diploma, '101', 'theorie'), logistiqueTheoryView: 'complet' }
+    const page = buildPage(base, 42)
+    const diagram = page.items.findIndex(({ theoryBlock }) => theoryBlock.src?.includes('log-101-avant-maintenant-'))
+    assert(diagram > 0)
+    const pair = page.items.slice(diagram, diagram + 2)
+    for (const a5 of [false, true]) for (const fontScale of [1, 1.25, 1.5]) {
+      const sheets = splitLogistiquePages(page, { a5, fontScale })
+      const comparisons = sheets.flatMap(s => s.blocks).filter(b => b.logistiqueHistoryComparison)
+      assert.equal(comparisons.length, 1)
+      const [block] = comparisons
+      const index = block.items.indexOf(pair[0])
+      assert(index >= 0)
+      assert.equal(block.items[index + 1], pair[1])
+      assert.equal((block.logistiqueTheorySlices?.[index + 1]?.theoryBlock ?? pair[1].theoryBlock).cells.length, 6)
+    }
+    const manual = { ...page, blocks: page.blocks.map(block => ({
+      ...block, tcfPageBreakAfter: block.items.map(item => item === pair[0]),
+    })) }
+    const sheets = splitLogistiquePages(manual)
+    assert(sheets.some(s => s.items.at(-1) === pair[0]))
+    assert(sheets.some(s => s.items[0] === pair[1]))
+    assert(!sheets.some(s => s.blocks.some(b => b.logistiqueHistoryComparison)))
+  }
+})
+
 test('le 103 place les objectifs avant les activités, numérote les 6 B en deux colonnes et conserve les illustrations', () => {
   for (const diploma of ['CFC', 'AFP']) for (const logistiqueTheoryView of ['complet', 'resume']) {
-    const page = { ...config(diploma, '103', 'theorie'), logistiqueTheoryView }
+    const page = theorySource(diploma, '103', logistiqueTheoryView)
     const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
     const objectives = blocks.findIndex((block) => block.kind === 'heading' && block.text === 'Objectifs de la logistique')
     assert(objectives >= 0)
@@ -2341,7 +2410,7 @@ test('le 104 place les quatre schémas dans leurs sections', () => {
     ['4.7 Tailles logistiques', 'tailles-logistiques'],
   ]
   for (const diploma of ['CFC', 'AFP']) for (const logistiqueTheoryView of ['complet', 'resume']) {
-    const page = { ...config(diploma, '104', 'theorie'), logistiqueTheoryView }
+    const page = theorySource(diploma, '104', logistiqueTheoryView)
     const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
     assert(!blocks.some(({ text }) => text?.includes('Approvisionnement → Transport / Transbordement / Stockage')))
     for (const [title, suffix] of diagrams) {
@@ -2355,7 +2424,7 @@ test('le 104 place les quatre schémas dans leurs sections', () => {
 
 test('le 105 illustre une fois chaque section sur l’humidité, la lumière et le vieillissement', () => {
   for (const diploma of ['CFC', 'AFP']) for (const logistiqueTheoryView of ['complet', 'resume']) {
-    const page = { ...config(diploma, '105', 'theorie'), logistiqueTheoryView }
+    const page = theorySource(diploma, '105', logistiqueTheoryView)
     const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
     for (const [section, name] of [['5.4.4', 'humidite'], ['5.5.4', 'lumiere'], ['5.5.5', 'vieillissement']]) {
       const start = blocks.findIndex(({ kind, text }) => kind === 'heading' && text.startsWith(`${section} `))
@@ -2377,7 +2446,7 @@ test('la revue PDF publie les figures et le plan de contrôle 309 sans déplacer
   const blocksFor = (page) => generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
   for (const [module, count] of Object.entries(commonDiagrams)) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
-      const page = { ...config('CFC', module, 'theorie'), logistiqueTheoryView }
+      const page = theorySource('CFC', module, logistiqueTheoryView)
       const originalSources = new Set(blocksFor({ ...page, logistiqueBankRevision: previous }).map(({ src }) => src))
       const figures = blocksFor(page).filter(({ src }) => src?.includes(`/log-${module}-`) && src.endsWith('-schema-v001.webp') &&
         !originalSources.has(src))
@@ -2390,7 +2459,7 @@ test('la revue PDF publie les figures et le plan de contrôle 309 sans déplacer
     const page = config(diploma, '309', 'theorie')
     const planTables = (blocks) => blocks.filter(({ headers }) => headers?.includes('1,50 · n / Tol n'))
     assert.deepEqual(planTables(blocksFor(page)).map(({ rows }) => rows.length), [3, 9, 9, 9])
-    assert.equal(planTables(blocksFor({ ...page, logistiqueTheoryView: 'resume' })).length, 1)
+    assert.equal(planTables(blocksFor(theorySource(diploma, '309', 'resume'))).length, 1)
     assert.equal(planTables(blocksFor({ ...page, logistiqueBankRevision: previous })).length, 0)
     const steps = blocksFor(page).find(({ headers }) => headers?.includes('Défauts au total'))
     assert.deepEqual(steps.rows.map((row) => row[2]), ['1', '1', '2', '3', '3'])
@@ -2494,7 +2563,7 @@ test('les quinze cours Distribution offrent leurs schémas, leur résumé struct
     const fullView = code <= 616 ? 'option-distribution' : 'complet'
     const summaryView = code <= 616 ? 'resume-distribution' : 'resume'
     const full = blocksFor({ ...page, logistiqueTheoryView: fullView })
-    const summaryPage = { ...page, logistiqueTheoryView: summaryView }
+    const summaryPage = { ...page, logistiqueTheoryView: summaryView, logistiqueBankRevision: 'logistique-theorie-pratique-v152' }
     const summary = blocksFor(summaryPage)
     assert(validLogistiquePages([summaryPage]), module)
     const newFigures = newImages(full)
@@ -2518,14 +2587,15 @@ test('les quinze cours Distribution offrent leurs schémas, leur résumé struct
     assert(!validLogistiquePages([{ ...saved, logistiqueBankRevision: previous }]))
     assert(!validLogistiquePages([{ ...config('AFP', module, 'theorie'), logistiqueTheoryView: 'falc', logistiqueBankRevision: revision }]))
     assert.match(logistiqueDocumentTitle([saved]), /FALC/)
-    const content = blocksFor(saved)
+    const content = blocksFor({ ...saved, logistiqueBankRevision: 'logistique-theorie-pratique-v152' })
     const ideas = content.filter(({ logistiqueFalcTone }) => logistiqueFalcTone)
     assert(ideas.length >= 3, module)
     assert(content.some(({ kind }) => kind === 'image'), module)
     assert(ideas.every((heading) => content[content.indexOf(heading) + 1].kind === 'list'), module)
-    assert.deepEqual(content, blocksFor({ ...falc, logistiqueBankRevision: revision }))
+    const archived = blocksFor({ ...falc, logistiqueBankRevision: revision })
+    assert.deepEqual(originalCourse(content), archived, module)
   }
-  const seven = blocksFor({ ...config('CFC', '615', 'theorie'), logistiqueTheoryView: 'resume-distribution' })
+  const seven = blocksFor({ ...config('CFC', '615', 'theorie'), logistiqueTheoryView: 'option-distribution' })
   const index = seven.findIndex(({ src }) => src?.includes('-separation-sept-'))
   assert.equal(seven[index - 1].text, '15.9 Lire la séparation par sept')
   assert.equal(seven[index + 1].rows.length, 7)
@@ -2545,23 +2615,35 @@ test('la théorie FALC couvre les neuf thèmes et respecte les diplômes dans le
       libreMode: false, libreSnapshot: null, pages: [page] }
     const parsed = parseFicheRecipe(JSON.parse(JSON.stringify(recipe)))
     assert.equal(parsed?.pages[0].logistiqueTheoryView, 'falc', id)
-    const blocks = generateLogistique(parsed.pages[0], 7).items.map(({ theoryBlock }) => theoryBlock)
-    const headings = blocks.filter(({ logistiqueFalcTone }) => logistiqueFalcTone)
-    assert(headings.length >= 3, id)
-    assert(new Set(headings.map(({ logistiqueFalcTone }) => logistiqueFalcTone)).size >= 2, id)
-    assert(!headings.some(({ text }) => text.startsWith('Option Stockage')), id)
+    const items = generateLogistique(parsed.pages[0], 7).items
+    const lessons = items.map(({ logistiqueLesson }) => logistiqueLesson)
+    assert(lessons.length >= 3, id)
+    assert(!lessons.some(lesson => lesson.subtitle.startsWith('Option Stockage')), id)
+    if (module === '101') {
+      assert.equal(lessons.length, 7)
+      assert.equal(lessons[0].comparison.length, 6)
+      assert.equal(lessons[0].pictures.length, 7)
+    }
     const storage = { ...page, logistiqueTheoryView: 'falc-stockage' }
     const hasStorage = diploma === 'CFC' && storageModules.has(module)
     assert.equal(validLogistiquePages([storage]), hasStorage, id)
-    const complement = generateLogistique(storage, 7).items.map(({ theoryBlock }) => theoryBlock)
+    const complement = generateLogistique(storage, 7).items.map(({ logistiqueLesson }) => logistiqueLesson)
     if (hasStorage) {
-      assert(complement.some(({ kind, text }) => kind === 'heading' && text.startsWith('Option Stockage')), id)
+      assert(complement.at(-1).subtitle.startsWith('Option Stockage'), id)
       assert.equal(parseFicheRecipe({ ...recipe, pages: [storage] })?.pages[0].logistiqueTheoryView, 'falc-stockage', id)
     } else {
       assert.equal(complement.length, 0, id)
     }
-    for (const { src, alt, caption } of [...blocks, ...complement].filter(({ kind }) => kind === 'image')) {
-      assert(alt && caption && existsSync(root + '/public' + src), src)
+    for (const lesson of [...lessons, ...complement]) {
+      assert(lesson.title && lesson.subtitle && lesson.warning.body && lesson.example.body, id)
+      assert.doesNotMatch(lesson.subtitle, /^(Je |J’|Objectif$|Mots$)/)
+      assert.equal(lesson.diploma, diploma)
+      assert(lesson.pictures.length || lesson.flow?.length || lesson.groups, id + ' ' + lesson.subtitle)
+      for (const { src, alt } of lesson.pictures) assert(alt && existsSync(root + '/public' + src), src)
+    }
+    for (const a5 of [true, false]) {
+      const sheets = splitLogistiquePages({ ...page, items, blocks: [{ exerciseType: id, items, columns: 1, exerciseIndex: 1 }] }, { a5 })
+      assert.deepEqual(sheets.map(sheet => sheet.items), items.map(item => [item]), id)
     }
     for (const view of ['complet', 'resume']) {
       const normal = { ...base, logistiqueTheoryView: view }
@@ -2571,7 +2653,7 @@ test('la théorie FALC couvre les neuf thèmes et respecte les diplômes dans le
     }
   }
   const calculation = generateLogistique({ ...config('CFC', '705', 'theorie'), logistiqueTheoryView: 'falc-stockage' }, 2).items
-  assert(calculation.some(({ theoryBlock }) => JSON.stringify(theoryBlock).includes('130 pièces')))
+  assert(calculation.some(({ logistiqueLesson }) => JSON.stringify(logistiqueLesson).includes('130 pièces')))
   assert(!logistiqueHasFalc('log-afp-311-theorie', previous))
   assert(logistiqueHasFalc('log-afp-311-theorie'))
 })
@@ -2586,14 +2668,14 @@ test('la pagination FALC conserve les idées, leur texte et le contexte des sch�
     const base = config(diploma, module, 'theorie')
     const alternatives = logistiqueHasTheoryOption(base.exerciseType, 'falc-stockage') ? ['falc-stockage'] : []
     for (const logistiqueTheoryView of ['falc', ...alternatives]) {
-      const configuration = { ...base, logistiqueTheoryView }
+      const configuration = { ...base, logistiqueTheoryView, logistiqueBankRevision: 'logistique-theorie-pratique-v152' }
       const { items, title, instruction } = generateLogistique(configuration, 73)
       const initial = items.map(({ theoryBlock }) => theoryBlock)
       for (const block of initial) {
         if (block.kind === 'image' && block.src.endsWith('-schema-v147.webp')) diagrams.add(block.src)
       }
       const archived = generateLogistique({ ...configuration, logistiqueBankRevision: archive }, 73).items
-      const newContent = initial.filter((block) => block.kind !== 'image')
+      const newContent = originalCourse(initial).filter(block => block.kind !== 'image')
       assert.deepEqual(newContent, archived.map(({ theoryBlock }) => theoryBlock).filter(({ kind }) => kind !== 'image'))
       const page = { ...configuration, items, title, instruction,
         blocks: [{ title, instruction, items, exerciseType: base.exerciseType, columns: 1, exerciseIndex: 1 }] }
@@ -2632,14 +2714,14 @@ test('les schémas complètent toutes les présentations de théorie et respecte
     const base = config(diploma, module, 'theorie')
     const options = catalog.logistiqueTheoryOptions.filter((option) => logistiqueHasTheoryOption(id, option))
     for (const logistiqueTheoryView of ['complet', 'resume', 'falc', ...options]) {
-      const page = { ...base, logistiqueTheoryView }
+      const page = { ...base, logistiqueTheoryView, logistiqueBankRevision: 'logistique-theorie-pratique-v152' }
       const current = generateLogistique(page, 43).items.map(({ theoryBlock }) => theoryBlock)
       const previous = generateLogistique({ ...page, logistiqueBankRevision: before }, 43).items.map(({ theoryBlock }) => theoryBlock)
       const diagrams = current.filter(isDiagram)
       assert(diagrams.length > 0, `${id} · ${logistiqueTheoryView}`)
       assert.equal(new Set(diagrams.map(({ src }) => src)).size, diagrams.length, `${id} · ${logistiqueTheoryView}`)
       const original = new Set(previous.filter(isDiagram).map(({ src }) => src))
-      assert.deepEqual(current.filter((block) => !isDiagram(block) || original.has(block.src)), previous)
+      assert.deepEqual(originalCourse(current).filter(block => !isDiagram(block) || original.has(block.src)), previous)
       for (const diagram of diagrams.filter(({ src }) => !original.has(src))) {
         assert(diagram.alt && diagram.caption && existsSync(root + '/public' + diagram.src), diagram.src)
         if (diagram.src.endsWith('-schema-v148.webp')) added.add(diagram.src)
@@ -3693,5 +3775,255 @@ test('les images privées d’une question restent dans la recette et les source
   }
   for (const extra of [[{ ...correction, src: 'blob:test' }], [{ ...correction, src: 'data:image/png;base64,AAAA' }], Array(4).fill(correction)]) {
     assert(!validLogistiquePages([{ ...page, libreItems: [{ ...edited, logistiqueAdditionalImages: extra }] }]))
+  }
+})
+
+test('les mises en pratique complètent les 154 cours FALC sans modifier les autres vues', () => {
+  const before = logistiquePublications.find(p => p.revision === 'logistique-verifications-pilotes-v151')
+  const after = logistiquePublications.find(p => p.revision === 'logistique-theorie-pratique-v152')
+  let courses = 0
+  for (const [i, unit] of after.units.entries()) {
+    const original = before.units[i]
+    if (unit.kind !== 'theorie') {
+      assert.equal(unit, original)
+      continue
+    }
+    assert.deepEqual({ ...unit, falcBlocks: original.falcBlocks }, original)
+    for (const diploma of unit.approvedFor) {
+      const blocks = unit.falcBlocks[diploma]
+      assert.deepEqual(originalCourse(blocks), original.falcBlocks[diploma], unit.id)
+      const guided = blocks.filter(b => b.logistiqueGuide)
+      const find = key => guided.find(b => b.logistiqueGuide === key)
+      for (const step of ['goal', 'words', 'discovery', 'explanation', 'warning', 'trial', 'solution', 'summary']) {
+        assert(find(step)?.items.every(t => t.trim().length > 0), unit.id + ' ' + step)
+      }
+      assert.equal(find('words').items.length, 2)
+      assert(find('words').items.every(t => /^\{g\}.+\{\/g\} .+$/.test(t)))
+      assert.notDeepEqual(find('trial').items, find('solution').items)
+      assert(guided.indexOf(find('trial')) < guided.indexOf(find('solution')))
+      courses++
+    }
+  }
+  assert.equal(courses, 154)
+})
+
+test('les 166 vérifications pilotes sont distinctes, rattachées au cours et disponibles dans les deux formulations', () => {
+  const before = logistiquePublications.find(p => p.revision === 'logistique-plans-3d-modules-v150')
+  const after = logistiquePublications.find(p => p.revision === 'logistique-verifications-pilotes-v151')
+  const updated = after.units.filter((unit, i) => unit !== before.units[i])
+  assert.equal(updated.length, 166)
+  assert.equal(new Set(updated.map(unit => unit.prompt)).size, updated.length)
+  assert.equal(new Set(updated.map(unit => unit.wording.falc)).size, updated.length)
+  assert.deepEqual(after.units.map(u => u.id), before.units.map(u => u.id))
+  for (const code of ['307','308','406','801']) {
+    const headings = new Set(after.units.find(u => u.module === code && u.kind === 'theorie').blocks
+      .filter(b => b.kind === 'heading').map(b => b.text))
+    const type = catalog.logistiqueType('log-cfc-' + code + '-verification')
+    for (const mode of ['falc','normal']) {
+      const bank = logistiqueQuestionItems(type, [code], after.revision, 'lignes-simples', mode)
+      for (const unit of updated.filter(u => u.module === code)) {
+        const item = bank.find(q => q.logistiqueSource.id === unit.id)
+        assert(headings.has(item.logistiqueSource.theorySection), unit.id)
+        assert.equal(item.prompt, unit.wording[mode])
+        assert.equal(item.answer, unit.answer)
+        assert.notEqual(unit.wording.normal, unit.wording.falc)
+        assert(!/(?<!\p{L})(tu|toi|tes|ton|ta)(?!\p{L})/iu.test(item.prompt))
+      }
+    }
+  }
+})
+
+test('le cours illustré conserve les notions et les schémas des cours par diplôme et par option', () => {
+  const previous = 'logistique-theorie-pratique-v152'
+  let pages = 0
+  for (const { id, module, diploma, kind } of catalog.logistiqueTypes) {
+    if (kind !== 'theorie') continue
+    const option = logistiqueHasTheoryOption(id, 'falc-stockage') ? ['falc-stockage'] : []
+    for (const logistiqueTheoryView of ['complet', 'falc', ...option]) {
+      const page = { ...config(diploma, module, kind), logistiqueTheoryView }
+      const current = generateLogistique(page, 4).items
+      const archived = generateLogistique({ ...page, logistiqueBankRevision: previous }, 4).items
+      if (!logistiqueTheoryView.startsWith('falc')) {
+        assert.deepEqual(current, archived, id)
+        continue
+      }
+      pages += current.length
+      if (module === '101') continue
+      const lessons = current.map(item => item.logistiqueLesson)
+      const source = originalCourse(archived.map(item => item.theoryBlock))
+      // La deuxième explication de la v152 approfondit la notion sur quatre modules.
+      const supplements = archived.map(item => item.theoryBlock)
+        .filter(block => block.logistiqueGuide === 'explanation').slice(1)
+      assert.deepEqual(lessons.flatMap(page => page.paragraphs),
+        [...source, ...supplements].flatMap(block => block.items ?? []), id)
+      for (const block of source.filter(block => block.kind === 'image')) {
+        assert(lessons.some(page => page.pictures.some(photo => photo.src === block.src)), id + ' ' + block.src)
+      }
+      assert.equal(lessons.flatMap(page => page.terms).length, 2)
+    }
+  }
+  assert.equal(pages, 529)
+})
+
+test('les quatre situations PQ conservent les actions, les références et les questions de chaque entretien', () => {
+  const { workSituationTasks, workTaskDocuments } = load(root + '/src/logistique-pq/work-situations.ts')
+  const { logistiquePqInterviewDocuments, logistiquePqInterviewSubjects } = load(root + '/src/logistique-pq/catalog.ts')
+  const { generateLogistiquePq, interviewPages } = load(root + '/src/logistique-pq/generate.ts')
+  const tasks = Object.values(workSituationTasks).flat()
+  assert.equal(tasks.length, 13)
+  assert.equal(tasks.flatMap(t => t.actions).length, 58)
+  for (const task of tasks) {
+    const pages = workTaskDocuments([task])
+    assert.deepEqual(pages.flatMap(p => p.actions), task.actions)
+    assert.equal(pages.filter(page => page.pqReview).length, 1)
+    assert(pages.at(-1).pqReview.example)
+    for (const [index, page] of pages.entries()) {
+      assert.equal(page.actionOffset, index * 4)
+      assert(page.text.includes(task.references))
+      assert(page.pqSteps.length >= 3)
+      for (const { text, image } of page.actions) {
+        assert.match(text, /^\*\*.+?\*\* /)
+        assert(image.alt && existsSync(root + '/public' + image.src), image.src)
+      }
+    }
+  }
+  assert.equal(logistiquePqInterviewDocuments.size, 4)
+  const subjects = new Set()
+  for (const [exerciseType, documents] of logistiquePqInterviewDocuments) {
+    assert.deepEqual(documents.map(doc => doc.title), ['Déroulement de l’entretien', 'Thèmes principaux', 'Guide de l’expert'])
+    assert.match(documents[2].text, /7 minutes et 30 secondes/)
+    const choices = logistiquePqInterviewSubjects(exerciseType)
+    const number = exerciseType.split('-')[3].toUpperCase()
+    const stationTasks = workSituationTasks[number]
+    assert.equal(choices[0].id, 'toutes')
+    assert.deepEqual(choices.filter(subject => subject.practical).map(s => s.id), stationTasks.map(t => t.id))
+    const complete = generateLogistiquePq({ exerciseType }, 42).items
+    assert.deepEqual(complete.map(item => item.logistiquePqStep.taskId),
+      stationTasks.flatMap(task => Array(task.actions.length * 5).fill(task.id)))
+    for (const subject of choices) {
+      subjects.add(subject.id)
+      const config = { exerciseType, count: subject.questions.length, logistiquePqInterviewSubject: subject.id }
+      const { items } = generateLogistiquePq(config, 42)
+      assert.equal(items.length, subject.questions.length)
+      assert.equal(new Set(items.map(x => x.prompt)).size, items.length)
+      assert(items.every(item => item.answer && item.prompt.includes('?') && !/(tu|toi)/i.test(item.prompt)))
+      const pages = interviewPages(items)
+      assert.deepEqual(pages.flatMap(page => page.items), items)
+      for (const page of pages) {
+        assert.equal(page.items[0], items[page.offset])
+        assert.equal(new Set(page.items.map(item => item.logistiquePqStep.taskId)).size, 1)
+        assert([5, 10].includes(page.items.length))
+        for (let index = 0; index < page.items.length; index += 5) {
+          const step = page.items[index].logistiquePqStep
+          assert(step.title && step.example)
+          assert(page.items.slice(index, index + 5).every(item => item.logistiquePqStep === step))
+          if (index) assert.equal(step.number, page.items[0].logistiquePqStep.number + 1)
+          if (!subject.practical && subject.id !== 'toutes') continue
+          const task = stationTasks.find(task => task.id === step.taskId)
+          assert.equal(step.total, task.actions.length)
+          assert.equal(step.task, task.title)
+          const action = task.actions[step.number - 1]
+          assert(action.text.startsWith('**' + step.title + '.**'))
+          assert.deepEqual(step.image, action.image)
+        }
+      }
+      const short = generateLogistiquePq({ ...config, count: 7 }, 42).items
+      assert.equal(short.length, 7)
+      assert(short.slice(0, 5).every(item => item.logistiquePqStep === short[0].logistiquePqStep))
+      assert.deepEqual(short, items.filter(item => short.some(chosen => chosen.prompt === item.prompt)))
+    }
+  }
+  assert.equal(subjects.size, 20)
+  const previous = generateLogistiquePq({ exerciseType: 'logistique-pq-entretien-identification-dechargement' }, 42)
+  assert.equal(previous.items.length, 50)
+  assert.equal(interviewPages(previous.items).length, 5)
+})
+
+test('les 148 vérifications des modules 100 et 101 gardent leurs formats, leurs points et leur lien au cours', () => {
+  checkReviewedQuestions('logistique-falc-illustre-v153', 'logistique-verifications-bases-v154', [['100', 52], ['101', 96]])
+})
+
+test('les 220 vérifications des modules 102 à 104 et du tri des colis restent utilisables en AFP et CFC', () => {
+  checkReviewedQuestions('logistique-verifications-bases-v154', 'logistique-verifications-flux-v155',
+    [['102', 76], ['103', 62], ['104', 78], ['616', 4]])
+})
+
+function checkReviewedQuestions(previous, next, counts) {
+  const before = logistiquePublications.find(p => p.revision === previous)
+  const after = logistiquePublications.find(p => p.revision === next)
+  assert.deepEqual(after.units.map(u => u.id), before.units.map(u => u.id))
+  const revised = after.units.filter((u, i) => u !== before.units[i])
+  assert.equal(revised.length, counts.reduce((sum, [, count]) => sum + count, 0))
+  for (const mode of ['normal', 'falc']) {
+    assert.equal(new Set(revised.map(u => u.wording[mode])).size, revised.length)
+  }
+  for (const [code, count] of counts) {
+    const headings = new Set(after.units.find(u => u.kind === 'theorie' && u.module === code).blocks
+      .filter(b => b.kind === 'heading').map(b => b.text))
+    const units = revised.filter(u => u.module === code)
+    assert.equal(units.length, count)
+    for (const unit of units) {
+      const old = before.units.find(u => u.id === unit.id)
+      assert.equal(unit.kind, 'verification')
+      assert(headings.has(unit.theorySection), unit.id)
+      const fixedAnswer = old.assessment || old.gaps || old.table || old.pairs || old.choice || old.options || old.numberedAnswers
+      assert.deepEqual(unit, { ...old, revision: after.revision, wording: unit.wording, prompt: unit.wording.normal,
+        theorySection: unit.theorySection, answer: fixedAnswer ? old.answer : unit.answer,
+        ...(unit.photoTask?.markers && { photoTask: { ...old.photoTask, markers: unit.photoTask.markers } }) })
+      assert.notEqual(unit.wording.normal, unit.wording.falc)
+      for (const wording of Object.values(unit.wording)) {
+        assert.equal(wording.split('___').length - 1, unit.gaps?.answers.length ?? 0, unit.id)
+        assert(!/(?<!\p{L})(tu|toi|tes|ton|ta)(?!\p{L})/iu.test(wording), unit.id)
+      }
+    }
+    for (const diploma of ['afp', 'cfc']) {
+      const type = catalog.logistiqueType('log-' + diploma + '-' + code + '-verification')
+      for (const mode of ['normal', 'falc']) {
+        const bank = logistiqueQuestionItems(type, [code], after.revision, 'tous', mode)
+        const expected = before.units.filter(u => u.kind === 'verification' && u.module === code && u.approvedFor.includes(diploma.toUpperCase()))
+        assert.equal(bank.length, expected.length, type.id)
+        for (const unit of units) {
+          const item = bank.find(q => q.logistiqueSource.id === unit.id)
+          assert.equal(item?.prompt, unit.wording[mode], unit.id)
+          assert.equal(item.logistiqueSource.theorySection, unit.theorySection)
+          if (unit.assessment) assert.equal(item.points, unit.assessment.points)
+        }
+      }
+    }
+  }
+}
+
+test('les numéros du schéma suivent la question jusque dans le corrigé, l’éditeur et les fiches enregistrées', () => {
+  const { createElement } = require('react')
+  const { renderToStaticMarkup } = require('react-dom/server')
+  const { StackedPrompt } = load(root + '/src/components/item-view/problems.tsx')
+  const { LogistiqueResponseEditor } = load(root + '/src/components/generator/LogistiqueResponseEditor.tsx')
+  const { validLogistiqueResponseLines } = load(root + '/src/logistique/responses.ts')
+  const revision = 'logistique-verifications-flux-v155'
+  const expected = { 104: [[1, 2, 5, 6], [3, 4, 5, 6]], 616: [[2, 4, 6, 8], [1, 3, 5, 7], [2, 3, 6, 7], [1, 4, 5, 8]] }
+  for (const [code, sequences] of Object.entries(expected)) {
+    const page = config('AFP', code, 'verification')
+    const type = catalog.logistiqueType(page.exerciseType)
+    const items = logistiqueQuestionItems(type, [code], revision, 'tous').filter(item => item.logistiqueResponseLines?.markers)
+    assert.deepEqual(items.map(item => item.logistiqueResponseLines.markers), sequences)
+    for (const item of items) {
+      const response = item.logistiqueResponseLines
+      const { markers, answers } = response
+      assert.equal(item.answer, answers.map((text, i) => markers[i] + '. ' + text + '.').join(' '))
+      for (const mode of ['student', 'answers']) {
+        const html = renderToStaticMarkup(createElement(StackedPrompt, { item, mode }))
+        assert.deepEqual([...html.matchAll(/<li value="(\d+)"/g)].map(m => Number(m[1])), markers)
+      }
+      const editor = renderToStaticMarkup(createElement(LogistiqueResponseEditor, { response, onChange() {} }))
+      assert.deepEqual([...editor.matchAll(/Réponse (\d+)/g)].map(m => Number(m[1])), markers)
+      const [frozen] = freezeLogistiquePages([{ ...page, logistiqueBankRevision: revision, libreItems: [item] }])
+      assert(validLogistiquePages([frozen]))
+      assert.deepEqual(buildPage(frozen, 91).items[0].logistiqueResponseLines, response)
+      for (const invalid of [[1, 2], [1, 2, 2, 3], [0, 1, 2, 3], [1, 2, 3, 4.5]]) {
+        assert(!validLogistiqueResponseLines({ ...response, markers: invalid }))
+      }
+    }
+    const previous = logistiqueQuestionItems(type, [code], 'logistique-verifications-bases-v154', 'tous')
+    assert(!previous.some(item => item.logistiqueResponseLines?.markers))
   }
 })

@@ -633,6 +633,12 @@ try {
         const correction = renderToStaticMarkup(createElement(IsometryBlock, { practice, showAnswer: true }))
         assert.doesNotMatch(student, /data-isometry-tracing="answer"/)
         assert.equal(Boolean(student.includes('data-isometry-starter')), variant === 'amorce')
+        if (operation === 'enlarge' || operation === 'reduce') {
+          for (const sheet of [student, correction]) {
+            assert.match(sheet, /data-isometry-tracing="model".*?stroke="#000"/)
+            assert.doesNotMatch(sheet, /stroke="var\(--purple\)"/)
+          }
+        }
         if (operation === 'translate') assert.match(student, /refX="5" refY="3"/)
         if (operation === 'rotate') assert.match(student, /data-isometry-guide="rotation"[^>]+stroke-width="0.065"[^>]+marker-end=/)
         if (operation === 'half-turn') {

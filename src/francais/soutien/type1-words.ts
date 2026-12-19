@@ -5,6 +5,7 @@ import type { SoutienVowelBank } from './banks'
 import { soutienAudioFor } from './audio'
 import { soutienImageFor } from './images'
 import { lessonWordsByLetter } from './phoneme'
+import { SOUND_MEMO_EXAMPLES } from './sound-memo-examples'
 import { syllabifyFr } from './syllabify-fr'
 
 /**
@@ -69,20 +70,23 @@ export function type1EntriesWithImages(
 /** Mots concrets du quotidien pour les premières fiches. Les leçons rares
  * disposent aussi de tout le vocabulaire illustré, dans le même ordre de longueur. */
 const everyday = new Set(`
-  abeille abricot album ami animal armoire assiette autobus avion baignoire balai balance baleine
-  ballon banane baskets bateau bébé beignet biberon bicyclette bijou biscuit blouson bonbon bonnet
-  bouquet bouteille brosse bureau cadeau café cahier camion canapé canard carotte cartable casier
-  casquette ceinture cerise chaise chambre chameau chapeau chargeur chaton chaussettes chaussons
-  chaussures chemise chenille cheval cheveux chocolat cinéma ciseaux citron clavier cochon coiffeur
-  coiffeuse collier couleur courgette cousin cousine couteau crayon cuillère cuisine danseuse
-  dauphin dessin domino douche dragon drapeau écharpe échelle école écureuil éléphant épaule étoile
-  facteur famille farine fenêtre fourchette fourmi fromage garage garçon gâteau genou girafe gomme
-  grenouille guitare haricot hibou hiver horloge hôtel image infirmière jambe jardin jouet jupe
-  kayak képi kiwi lapin lézard livre lunettes maillot main maison manteau matin melon métro miroir
-  montagne moto moulin mouton musique nez oignon oiseau orange oreille oreiller panier pantalon
-  papier papillon parapluie parent peinture pélican petit photo piscine pizza poisson pomme poulet
-  poupée poussette pyjama radio raisin renard repas réveil rideau robot salade savon secours serpent
-  soleil stylo tableau tapis taxi téléphone tomate tortue train trousse vélo village voiture zéro
+  abeille abricot aimant album ami amie animal appareil anneau armoire assiette autobus avion baignoire balai
+  balance baleine ballon banane baskets bateau bébé beignet biberon bicyclette bijou biscuit
+  blouson bobine bonbon bonjour bonnet bouchon bouquet bouteille brosse bureau cabine cadeau cadeaux café cahier câlin
+  camion canapé canard caneton carnet carotte cartable carton casier casquette ceinture cerise chaise chambre
+  chameau chanson chapeau chargeur chariot chaton chauffeur chaussettes chaussons chaussures chemin chemise chenille
+  cheval cheveux chiffon chocolat cinéma ciseaux citron clavier cochon coiffeur coiffeuse collier conduire copain couleur
+  courgette cousin cousine couteau crayon cuillère cuisine cycliste danseuse dauphin déchets dessin dîner domino
+  douche dragon drapeau écharpe échelle école écureuil éléphant épaule équipe étiquette étoile facteur famille
+  farine fenêtre fermier ficelle fourchette fourmi fromage garage garçon gâteau gâteaux genou girafe glaçon gobelet gomme
+  grenouille guidon guitare hamster haricot hibou hiver horloge hôtel image infirmière insecte jambe jardin jeton
+  jouet journal jupe kayak képi kiwi lama lapin lézard livre lumière lunettes machine maillot main maison manteau
+  matelas matin melon métro miroir monnaie montagne moto moulin mouton musique nez nounours oignon oiseau
+  orange oreille oreiller outil panier pantalon papier papillon parapluie parent patates peinture pélican petit
+  photo piscine pizza placard pleurer poignée poisson pomme portail portrait poulain poulet poupée poussette purée pyjama radio
+  raisin renard repas réveil rideau robot roman ruban salade sauter savon secours serpent soigner soleil stylo tableau
+  tapis taxi téléphone ticket tiroir tissu tomate tortue train tricycle trousse trousseau tunnel vélo village
+  voiture zéro
 `.trim().split(/\s+/u))
 
 /** Deux mots de deux syllabes pour un de trois, à disponibilité égale.
@@ -90,7 +94,8 @@ const everyday = new Set(`
 export function introductoryWords(bank: SoutienVowelBank, rng: Rng, count: number): string[] {
   const byLength = new Map<number, string[]>()
   const images = new Set<string>()
-  const pool = shuffle(rng, type1WordPool(bank))
+  const reserved = new Set(SOUND_MEMO_EXAMPLES[bank.id]?.map(([, , word]) => word.toLowerCase()))
+  const pool = shuffle(rng, type1WordPool(bank).filter(word => !reserved.has(displayVocabLabel(word).toLowerCase())))
   const score = (word: string) => (soutienAudioFor(word) ? 2 : 0) + Number(everyday.has(word))
   const priority = new Map(pool.map(word => [word, score(word)]))
   pool.sort((a, b) => priority.get(b)! - priority.get(a)!)

@@ -34,6 +34,10 @@ test('gallery images are indexed once and logistics archives stay outside the ca
   assert.match(catalog.find(i => i.id.endsWith('/extension573-the-feuilles.png')).label, /thé/i)
   assert(catalog.find(i => i.id.endsWith('/extension573-cacao.webp')).themes.includes('Alimentation et boissons'))
   assert(catalog.some(i => i.types.includes('Scénario')))
+  const example = catalog.find(i => i.src.endsWith('/fle/a1-l05-3-usage-2.webp'))
+  assert.match(example.label, /stylo bleu/)
+  assert.ok(example.themes.includes('FLE A1'))
+  assert.ok(example.keywords.includes('Le verbe prendre au présent'))
   assert.deepEqual(JSON.parse(readFileSync('src/gallery/catalog.generated.json', 'utf8')), catalog)
 })
 

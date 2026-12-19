@@ -1,0 +1,9 @@
+.fle-turns { display: grid; gap: .36em; }
+.fle-turns > p { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); gap: .55em; align-items: baseline; }
+.fle-turns > p > b { color: #184e77; background: #e9f3fb; text-align: center; border-radius: .25em; }
+.fle-turns > p:nth-child(even) > b { color: #065b47; background: #e2f5ed; }
+.fle-draw .fle-turns > p { margin: 0; }
+.fle-draw .fle-turns { margin-top: .6em; }
+.fle-registration .fle-turns { margin-top: 3mm; }
+.fle-registration .fle-turns > p { margin: 0; }
+.fle-activity .fle-turns { font-size: 12.5pt; line-height: 1.32; }

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import valaisLogo from '@/assets/logos/etat-du-valais.webp'
 
 export type InstitutionalHeader = {
+  showPqHeader?: boolean
   schoolName: string
   schoolYear: string
   schoolTagline: string

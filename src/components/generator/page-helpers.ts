@@ -239,6 +239,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     numberDrawingMode: prev?.exerciseType === type.id ? prev.numberDrawingMode : undefined,
     numberDrawingTemplateId: prev?.exerciseType === type.id ? prev.numberDrawingTemplateId : undefined,
     exerciseType: type.id,
+    fleSelection: prev?.exerciseType === type.id ? prev.fleSelection : undefined,
+    fleResourceKey: prev?.exerciseType === type.id ? prev.fleResourceKey : undefined,
     coordReadCount: prev?.exerciseType === type.id ? prev.coordReadCount : undefined,
     coordPlaceCount: prev?.exerciseType === type.id ? prev.coordPlaceCount : undefined,
     mathTheoryStepNumbering: prev?.exerciseType === type.id ? prev.mathTheoryStepNumbering : undefined,
@@ -264,6 +266,9 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     libreId: undefined,
     logistiqueBankRevision: undefined,
     logistiqueTheoryView: undefined,
+    logistiqueWorkshop: logisticsKind === 'atelier' && prev?.logistiqueWorkshop
+      ? { ...prev.logistiqueWorkshop, edits: prev.exerciseType === type.id ? prev.logistiqueWorkshop.edits : undefined }
+      : undefined,
     logistiqueSelection: undefined,
     logistiqueEvaluation: undefined,
     logistiqueGapMode: undefined,
@@ -386,7 +391,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
       ? { count: type.preferredCount }
       : logisticsKind
       ? { count: Math.max(1, Math.min(
-          { 'objectifs-apercu': 1, theorie: 1, glossaire: 1, maths: 6, verification: 10, situation: 2 }[logisticsKind],
+          { 'objectifs-apercu': 1, theorie: 1, atelier: 1, glossaire: 1, maths: 6, verification: 10, situation: 2 }[logisticsKind],
           logistiqueEligibleCount(type.id),
         )) }
       : isDecompose
@@ -409,12 +414,12 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
                 ? { count: 6 }
                 : isLectureDense
                   ? { count: 4 }
-                  : alphaKind === 'mots'
-                    ? { count: 9, columns: 3 }
+                  : alphaKind === 'mots' || soutienKind === 'mots'
+                    ? { count: 12, columns: 3 }
                     : alphaKind === 'lettres-maj' || alphaKind === 'lettres-min'
                       ? { count: 5, columns: 1 }
                       : alphaKind === 'souligner-maj' || alphaKind === 'souligner-min'
-                        ? { count: 12, columns: 1 }
+                        ? { count: 8, columns: 1 }
                         : alphaKind === 'ecouter'
                           ? { count: 8, columns: 2 }
                           : alphaKind === 'ecouter-image'

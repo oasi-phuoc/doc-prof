@@ -88,6 +88,57 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       }
     }
   }
+  for (const { src, alt, categorie } of read(root, 'docs/grammaire/implementation/portraits-famille-a1.json', {}).supports ?? []) {
+    add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Famille', categorie ?? 'Portrait', 'C’est qui ?'] })
+  }
+  for (const { src, alt } of read(root, 'docs/grammaire/implementation/metiers-identite-a1.json', {}).supports ?? []) {
+    add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Métier', 'Faire connaissance'] })
+  }
+  const a1 = read(root, 'src/fle/parcours/lecons.json', {})
+  for (const [n, lesson] of Object.entries({ 2: { alt: 'Noé montre une photo de famille.' }, ...a1 })) {
+    add(`/lib/images/fle/parcours/${n}.webp`, {
+      labels: [lesson.alt], types: ['Scène'], themes: ['Grammaire', 'FLE A1'], keywords: ['Communication'],
+    })
+  }
+  for (const scene of Object.values(read(root, 'src/fle/parcours/situations.json', {}))) {
+    add(scene.image, {
+      labels: [scene.alt], types: ['Scène'], themes: ['Grammaire', 'FLE A1'], keywords: [scene.title, scene.reading.genre],
+    })
+  }
+  for (const words of Object.values(read(root, 'src/fle/parcours/mots.json', {}))) {
+    for (const [word, image] of words) {
+      if (!image.startsWith('/lib/images/fle/parcours/')) continue
+      add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Vocabulaire'] })
+    }
+  }
+  for (const [name, word, level] of [['dents', 'les dents', 'A1'], ['gorge', 'la gorge', 'A2']]) {
+    add(`/lib/images/fle/parcours/sante-${name}.webp`, {
+      labels: [word], types: ['Partie du corps'], themes: ['Santé et corps', 'FLE ' + level], keywords: ['Vocabulaire'],
+    })
+  }
+  for (const [word, [image]] of Object.entries(read(root, 'src/fle/a2/words.json', {}))) {
+    if (image.startsWith('/lib/images/grammaire/fle/parcours/a2-mot-')) {
+      add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A2'], keywords: ['Vocabulaire'] })
+    }
+  }
+  for (const [file, alt] of Object.values(read(root, 'src/fle/a2/scenes.json', {}))) {
+    add('/lib/images/grammaire/fle/parcours/' + file + '.webp', {
+      labels: [alt], types: ['Scène'], themes: ['Grammaire', 'FLE A2'], keywords: ['Communication'],
+    })
+  }
+  for (const [id, lesson] of Object.entries(read(root, 'src/fle/a2/lessons.json', {}))) {
+    add('/lib/images/grammaire/fle/parcours/' + id + '.webp', {
+      labels: [lesson.alt], types: ['Scène'], themes: ['Grammaire', 'FLE A2'], keywords: [lesson.title],
+    })
+  }
+  for (const level of ['a1', 'a2']) {
+    for (const sheet of read(root, `src/grammaire/theory/fle/${level}.json`)) {
+      for (const { image, alt } of [sheet, ...sheet.exemples]) {
+        if (!image.startsWith('/lib/images/grammaire/fle/')) continue
+        add(image, { labels: [alt], types: ['Scène'], themes: ['Grammaire', `FLE ${sheet.level}`], keywords: [sheet.titre, sheet.lesson] })
+      }
+    }
+  }
   for (const image of read(root, 'docs/grammaire/implementation/decrire-media-manifest.json', {}).images ?? []) {
     add(image.src, { labels: [image.alt], themes: ['Grammaire', 'Temps et météo'], types: ['Illustration'], keywords: [image.source?.path?.split('/').at(-1)?.replace(/\.webp$/, '')] })
   }
@@ -177,7 +228,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     const stem = path.basename(file, path.extname(file)).replace(/^(?:extension573|co\d+|co-personnages-\d+|vocab)-/, '').replace(/-dessine[es]?$/, '')
     let label = meta.labels.find(Boolean) ?? pretty(stem)
     if (/^\d+$/.test(label) && file.includes('/logique/')) label = `${pretty(file.split('/logique/')[1].split('/')[0])} — ${label}`
-    const collection = file.startsWith('docs/') || file.startsWith('scripts/') || file.startsWith('tmp/') ? 'Documentation et captures' : file.includes('/vocabulaire/') ? 'Vocabulaire' : file.includes('/tcf/') ? 'TCF' : file.includes('/gattegno/') ? 'Gattegno' : file.includes('/grammaire/') ? 'Grammaire' : file.includes('/vie-scolaire/') ? 'Vie scolaire' : file.includes('/logique/') ? 'Logique' : file.includes('/jeux/') || file.includes('/interactive/') ? 'Jeux et interactif' : 'Identité visuelle'
+    const collection = file.startsWith('docs/') || file.startsWith('scripts/') || file.startsWith('tmp/') ? 'Documentation et captures' : file.includes('/vocabulaire/') ? 'Vocabulaire' : file.includes('/tcf/') ? 'TCF' : file.includes('/gattegno/') ? 'Gattegno' : file.includes('/grammaire/') || file.includes('/fle/parcours/') ? 'Grammaire' : file.includes('/vie-scolaire/') ? 'Vie scolaire' : file.includes('/logique/') ? 'Logique' : file.includes('/jeux/') || file.includes('/interactive/') ? 'Jeux et interactif' : 'Identité visuelle'
     let types = [...meta.types]
     if (/logo|favicon|icons?\.|react.svg|vite.svg/.test(file)) types = ['Illustration']
     else if (/\/logique\/|\/formes\/|\/couleurs\/|\/nombres-mesures\//.test(file)) types = ['Forme et symbole']

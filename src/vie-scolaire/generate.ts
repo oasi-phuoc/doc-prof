@@ -12,6 +12,7 @@ import { selectedSchoolAudio } from './listening'
 import { schoolCommunicationBank } from './communication'
 import { schoolCalendarPractice } from './calendrier-pratique'
 import { isVieScolaireType, type SchoolLesson, type SchoolLevel } from './types'
+import { guidedSummary, schoolLessonAtLevel } from './guided-a2'
 import { schoolTheorySummaries } from './theory-summaries'
 import vocabularyAudio from './vocabulaire-audio.json'
 
@@ -31,10 +32,10 @@ function schoolWordCards(lesson: SchoolLesson, rng: Rng, recall: boolean): MathI
   })), recall)
 }
 
-export function schoolVocabCandidates(typeId: string, rng: Rng, recall: boolean): MathItem[] {
+export function schoolVocabCandidates(typeId: string, rng: Rng, recall: boolean, level?: SchoolLevel): MathItem[] {
   if (!isSchoolKind(typeId, 'lexique')) return []
   const lesson = lessons.get(typeId.slice('vie-scolaire-'.length, -'-lexique'.length))
-  return lesson ? schoolWordCards(lesson, rng, recall) : []
+  return lesson ? schoolWordCards(schoolLessonAtLevel(lesson, level), rng, recall) : []
 }
 
 export function schoolVocabInstruction(recall: boolean): string {
@@ -74,7 +75,7 @@ const longerSchoolTheory = new Set(['heure', 'lieux', 'temps-saisons', 'quotidie
 
 function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
   const pictures = lesson.id === 'horaires' ? lesson.pictures.length : Math.ceil(lesson.pictures.length / 4) * 2
-  const summary = schoolTheorySummaries[lesson.id] ?? lesson.steps.at(-1) ?? lesson.objective
+  const summary = guidedSummary(lesson) ?? schoolTheorySummaries[lesson.id] ?? lesson.steps.at(-1) ?? lesson.objective
   return studyLessonItems(lesson.title, [
     { role: 'objective', blocks: [studyParagraph(lesson.objective)] },
     { role: 'words', blocks: [studyWords(lesson.words.slice(0, 2).map(({ label, clue }) => [label, clue]))] },
@@ -89,14 +90,15 @@ function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
   ])
 }
 
-export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
+export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng, level?: SchoolLevel, retainedId?: string) {
   if (!isVieScolaireType(config.exerciseType)) return null
   const match = /^vie-scolaire-(.+)-([a-z]+)$/.exec(config.exerciseType)
   if (!match) return null
   const [, id, kind] = match
-  const lesson = lessons.get(id)
+  const original = lessons.get(id)
   const type = SCHOOL_KINDS.find(([candidate]) => candidate === kind)
-  if (!lesson || !type) return null
+  if (!original || !type) return null
+  const lesson = schoolLessonAtLevel(original, level)
   const instruction = type[2]
   switch (kind) {
     case 'theorie': {
@@ -135,7 +137,7 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
       }
     }
     case 'co': {
-      const track = selectedSchoolAudio(config.exerciseType, config.grammarCoAudioId)
+      const track = selectedSchoolAudio(config.exerciseType, config.grammarCoAudioId, level, retainedId)
       if (!track) return null
       const trueFalse = config.grammarCoFormat === 'true-false' && track.statements.length > 0
       const { exercise } = track
@@ -144,7 +146,7 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
         tcfQuestionPageBreakBefore: trueFalse ? undefined : questionPageBreaks(exercise, config),
         items: ficheCommunicationItems(exercise, config, rng, {
           reference: 'Vie scolaire',
-          writingLines: writingLines[lesson.level],
+          writingLines: writingLines[level ?? lesson.level],
           statements: track.statements,
         }),
       }
@@ -152,14 +154,14 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
     case 'ce':
     case 'po':
     case 'pe': {
-      const bank = schoolCommunicationBank(id, kind)
+      const bank = schoolCommunicationBank(id, kind, level, retainedId)
       const exercise = bank.find(({ exercise }) => exercise.id === config.schoolSupportId)?.exercise ?? bank[0]?.exercise
       if (!exercise) return null
       return {
         instruction: exercise.consigne ?? instruction,
         items: ficheCommunicationItems(exercise, config, rng, {
           reference: 'Vie scolaire',
-          writingLines: config.santePeLines ?? writingLines[lesson.level],
+          writingLines: config.santePeLines ?? writingLines[level ?? lesson.level],
         }),
       }
     }

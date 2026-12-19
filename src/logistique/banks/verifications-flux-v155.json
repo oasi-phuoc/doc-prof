@@ -1,0 +1,1293 @@
+{
+  "log-102-verification-source-1": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Un client commande 6 cartons pour lundi. Que doit organiser la logistique pour que le client reçoive ce qu’il attend ?",
+    "falc": "Un client commande 6 cartons pour lundi.\nQue devez-vous organiser pour bien le livrer ?\nPensez aussi aux informations à transmettre.",
+    "answer": "Je prépare les 6 bons cartons. Je prévois le trajet jusqu’à l’adresse convenue pour lundi et je transmets les informations de livraison."
+  },
+  "log-102-verification-source-2": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Expliquez le mot « intralogistique » et donnez un exemple dans votre dépôt.",
+    "falc": "Que veut dire « intralogistique » ?\nDonnez un exemple de déplacement dans votre dépôt.",
+    "answer": "L’intralogistique organise les déplacements et le stockage sur un même site. Par exemple, je déplace une palette du quai au rayon B."
+  },
+  "log-102-verification-source-3": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "En plus du trajet des colis, que coordonne la gestion de la chaîne d’approvisionnement, ou SCM ?",
+    "falc": "Le fournisseur, le dépôt et le magasin travaillent ensemble.\nQue doivent-ils décider ensemble avant de transporter les colis ?",
+    "answer": "Ils s’accordent notamment sur les articles, les quantités et les délais. Le SCM coordonne ces décisions et les informations échangées entre partenaires."
+  },
+  "log-102-verification-source-4": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Vous hésitez entre le train et le camion pour une livraison. Citez quatre critères pour les comparer.",
+    "falc": "Vous devez choisir entre le train et le camion.\nQuels points comparez-vous avant de choisir ?\nDonnez quatre exemples.",
+    "answer": "Par exemple, le prix du trajet complet, le délai de livraison, la capacité de chargement et la sécurité des marchandises."
+  },
+  "log-102-verification-source-5": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Que représentent les trois lettres de TTS dans le parcours d’une marchandise ?",
+    "falc": "Vous lisez « TTS » sur un schéma.\nQuel mot correspond au premier T ?\nEt au deuxième T ?\nEt au S ?",
+    "answer": "Transport, transbordement et stockage."
+  },
+  "log-102-verification-origine-1": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Nommez dans l’ordre les quatre domaines de la chaîne logistique d’une entreprise de production.",
+    "falc": "Une entreprise reçoit des matières et fabrique un produit.\nElle livre le produit et traite les déchets.\nNommez ces quatre étapes dans l’ordre.",
+    "answer": "Approvisionnement, production, distribution, puis valorisation ou élimination des déchets."
+  },
+  "log-102-verification-origine-2": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Vous remettez une commande au chauffeur. Donnez deux informations dont il a besoin pour la livrer.",
+    "falc": "Vous confiez des colis au chauffeur.\nQuelles informations lui donnez-vous pour la livraison ?\nDonnez deux exemples.",
+    "answer": "Par exemple, l’adresse de livraison et le nombre de colis à remettre."
+  },
+  "log-102-verification-v003-01": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Deux entreprises utilisent des codes articles différents. Comment peuvent-elles identifier le même lot à la réception ?",
+    "falc": "Les deux entreprises ont des codes différents pour le même produit.\nQuel numéro commun peut les aider à retrouver le lot reçu ?",
+    "answer": "Un numéro de lot commun sur les étiquettes et le bulletin de livraison permet de vérifier qu’il s’agit du même lot."
+  },
+  "log-102-verification-v003-02": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Pourquoi prévoir un point de transbordement entre deux transporteurs ?",
+    "falc": "Un camion apporte une palette.\nUn autre camion doit repartir avec elle.\nÀ quoi sert le lieu de transbordement ?",
+    "answer": "C’est le lieu prévu pour transférer la palette d’un véhicule à l’autre et confirmer la remise entre les deux transporteurs."
+  },
+  "log-102-verification-v003-03": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le bon d’expédition indique 9 cartons et la facture en indique 10. Que vérifiez-vous avant de transmettre la facture ?",
+    "falc": "La facture indique 10 cartons.\nLe bon d’expédition en indique 9.\nQuels documents comparez-vous avant d’envoyer la facture ?",
+    "answer": "Je compare la commande, le bon d’expédition et la facture. Je signale l’écart d’un carton et je fais vérifier la quantité à facturer."
+  },
+  "log-102-verification-v003-04": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Donnez un exemple de donnée envoyée par le client au fournisseur après la livraison.",
+    "falc": "Le client a reçu sa commande.\nQuelle information peut-il envoyer au fournisseur ?\nDonnez un exemple.",
+    "answer": "Par exemple, le client confirme les quantités reçues ou signale un carton abîmé en précisant le numéro de la livraison."
+  },
+  "log-102-verification-v003-05": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Au quai, vous remettez une palette et envoyez un avis de départ. Distinguez l’échange physique et l’échange de données.",
+    "falc": "Vous donnez une palette au chauffeur.\nVous envoyez aussi un message de départ.\nQu’est-ce qui change de mains ?\nQuelle information envoyez-vous ?",
+    "answer": "La palette change de mains au quai. L’avis de départ transmet l’information que la palette a quitté le dépôt."
+  },
+  "log-102-verification-v005-transport-1": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Un camion rejoint une gare. Une grue pose son conteneur sur un wagon. Identifiez le transport et le transbordement.",
+    "falc": "Le camion roule vers la gare.\nLa grue déplace le conteneur du camion au wagon.\nQuand a lieu le transport ?\nEt le transbordement ?",
+    "answer": "Le trajet du camion est un transport. Le passage du conteneur du camion au wagon est un transbordement."
+  },
+  "log-102-verification-v005-scm-1": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le fournisseur annonce le départ du lot 48. Quel renseignement doit parvenir au dépôt pour préparer la réception ?",
+    "falc": "Le lot 48 vient de partir.\nVous préparez le quai pour le recevoir.\nQue demandez-vous au fournisseur ?",
+    "answer": "Je demande notamment l’heure d’arrivée prévue et la quantité de palettes du lot 48 pour prévoir la place nécessaire."
+  },
+  "log-102-verification-v005-intralogistique-1": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Le quai reçoit 12 palettes par heure et le magasin en range 9. Quel écart devez-vous gérer en une heure ?",
+    "falc": "En une heure, 12 palettes arrivent.\nVous en rangez 9.\nCombien de palettes restent en attente au bout d’une heure ?",
+    "answer": "12 − 9 = 3 palettes attendent d’être rangées si le quai était vide au départ."
+  },
+  "log-102-verification-v005-environnement-1": {
+    "theorySection": "2.1.5 Impact sur l'environnement",
+    "normal": "Vous comparez les émissions de deux livraisons. Pourquoi choisir la même quantité et le même trajet de départ à destination ?",
+    "falc": "Vous comparez deux façons de livrer des colis.\nPourquoi garder la même quantité, le même départ et la même arrivée ?",
+    "answer": "Les deux solutions rendent alors le même service. Une différence de quantité ou de distance pourrait fausser la comparaison."
+  },
+  "log-102-verification-v005-disponible-1": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Sur 30 cartons présents, 8 sont déjà réservés. Combien le service de vente peut-il promettre à un autre client ?",
+    "falc": "Vous avez 30 cartons au dépôt.\n8 sont réservés.\nCombien reste-t-il de cartons pour un nouveau client ?",
+    "answer": "30 − 8 = 22 cartons sont encore disponibles."
+  },
+  "log-102-verification-v005-terme-1": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Une imprimerie commande et reçoit du papier. Quel domaine de la logistique reconnaissez-vous ? Expliquez.",
+    "falc": "L’imprimerie a besoin de papier.\nElle le commande et le reçoit.\nComment s’appelle cette étape ? Pourquoi ?",
+    "answer": "C’est l’approvisionnement. L’imprimerie se procure la matière dont elle a besoin pour travailler."
+  },
+  "log-102-verification-v005-transport-2": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Le trajet en camion dure 40 min, le transfert au train 20 min et le trajet en train 2 h. Calculez la durée totale.",
+    "falc": "Le camion roule 40 minutes.\nLe transfert dure 20 minutes.\nLe train roule 2 heures.\nCombien de temps faut-il en tout ?",
+    "answer": "40 min + 20 min = 1 h. Avec les 2 h de train, le trajet complet dure 3 h."
+  },
+  "log-102-verification-v005-scm-2": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le bon porte « lot 24, 6 palettes, Sion ». Votre message indique « lot 42, 6 palettes, Sion ». Que corrigez-vous après vérification du bon ?",
+    "falc": "Le bon est correct.\nIl indique 6 palettes du lot 24 pour Sion.\nVotre message indique 6 palettes du lot 42 pour Sion.\nQue changez-vous dans le message ?",
+    "answer": "Je remplace 42 par 24. La quantité et la destination restent les mêmes."
+  },
+  "log-102-verification-v005-intralogistique-2": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "En une heure, la réception traite 20 bacs, le contrôle 12 et le rangement 18. Quel poste limite le débit de la chaîne ?",
+    "falc": "En une heure, on peut recevoir 20 bacs.\nOn peut en contrôler 12 et en ranger 18.\nQuel poste traite le moins de bacs ?",
+    "answer": "Le contrôle limite le débit à 12 bacs par heure. C’est devant ce poste que des bacs risquent d’attendre."
+  },
+  "log-102-verification-v005-environnement-2": {
+    "theorySection": "2.1.5 Impact sur l'environnement",
+    "normal": "Pour le même envoi, le camion émet 18 kg de CO₂. Le train en émet 9 et les deux trajets routiers 3 chacun. Comparez les totaux.",
+    "falc": "Camion seul, 18 kg de CO₂.\nTrain, 9 kg de CO₂.\nAjoutez 3 kg avant le train et 3 kg après.\nQuel trajet émet le moins de CO₂ ?",
+    "answer": "Avec le train, 9 + 3 + 3 = 15 kg de CO₂. C’est 3 kg de moins que les 18 kg du camion seul dans cet exemple."
+  },
+  "log-102-verification-v005-disponible-2": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Vous avez 6 cartons de 10 pièces. Une commande réserve 15 pièces. Quelle quantité en pièces annoncez-vous au service de vente ?",
+    "falc": "Un carton contient 10 pièces.\nVous avez 6 cartons.\n15 pièces sont réservées.\nCombien de pièces restent disponibles ?",
+    "answer": "6 × 10 = 60 pièces. 60 − 15 = 45 pièces disponibles."
+  },
+  "log-102-verification-v005-terme-2": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Du producteur de lait au magasin, quels partenaires peuvent former la chaîne d’approvisionnement d’un yaourt ?",
+    "falc": "Suivez un yaourt depuis la ferme jusqu’au magasin.\nQui participe à son parcours ?\nDonnez un exemple dans l’ordre.",
+    "answer": "La ferme fournit le lait. La laiterie fabrique le yaourt. Un transporteur le livre au magasin qui le vend."
+  },
+  "log-102-verification-v005-transport-3": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Un devis prévoit 2 h de route et 1 h de train. Il oublie 45 min d’attente au terminal. Corrigez la durée annoncée.",
+    "falc": "Le trajet dure 2 heures en camion et 1 heure en train.\nLe devis oublie 45 minutes d’attente.\nQuelle durée faut-il annoncer au client ?",
+    "answer": "3 h + 45 min = 3 h 45. L’attente fait partie du délai de livraison."
+  },
+  "log-102-verification-v005-scm-3": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le bon du fournisseur indique 5 cartons de 8 pièces. Le système affiche 5 pièces. Quel message envoyez-vous pour faire vérifier l’écart ?",
+    "falc": "Le bon indique 5 cartons.\nIl y a 8 pièces par carton.\nL’écran indique 5 pièces.\nÉcrivez un message pour signaler l’écart.",
+    "answer": "Le bon indique 5 cartons de 8 pièces, soit 40 pièces. L’écran affiche seulement 5 pièces. Merci de vérifier l’unité saisie."
+  },
+  "log-102-verification-v005-intralogistique-3": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Des palettes attendent entre la réception et le contrôle. Que mesurez-vous pour repérer la cause de cette attente ?",
+    "falc": "Des palettes attendent au quai.\nPendant une heure, que comptez-vous à l’entrée et à la sortie de la zone ?",
+    "answer": "Je compte les palettes reçues et celles contrôlées pendant la même heure. Je compare ces nombres et le nombre de palettes encore en attente."
+  },
+  "log-102-verification-v005-environnement-3": {
+    "theorySection": "2.1.5 Impact sur l'environnement",
+    "normal": "Un trajet en train est mesuré de gare à gare et le camion de porte à porte. Que manque-t-il pour comparer les émissions ?",
+    "falc": "Le camion va du dépôt au client.\nPour le train, vous avez compté seulement le trajet entre les gares.\nQuels trajets devez-vous ajouter ?",
+    "answer": "J’ajoute le trajet du dépôt à la gare de départ et celui de la gare d’arrivée au client, pour la même quantité."
+  },
+  "log-102-verification-v005-disponible-3": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "À 8 h, le stock libre était de 25 pièces. Une réservation de 7 pièces a été acceptée à 9 h. Quel chiffre faut-il partager à 9 h 05 ?",
+    "falc": "À 8 h, 25 pièces étaient disponibles.\nÀ 9 h, le magasin réserve 7 pièces.\nRien d’autre ne change.\nQuel nombre annoncez-vous à 9 h 05 ?",
+    "answer": "25 − 7 = 18 pièces disponibles à 9 h 05. Je précise l’heure du relevé."
+  },
+  "log-102-verification-v005-terme-3": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Montrez, avec un exemple, comment le résultat d’une opération devient le départ de l’opération suivante.",
+    "falc": "Vous finissez le contrôle de cartons.\nÀ qui donnez-vous les cartons acceptés ?\nQue fait cette équipe ensuite ?",
+    "answer": "Je les remets à l’équipe de rangement. Elle les place aux emplacements prévus. Les deux opérations forment une chaîne de processus."
+  },
+  "log-102-verification-v005-transport-4": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Un colis part à 8 h. Il passe 1 h en camion, attend 30 min et continue 2 h en train. Indiquez les étapes et l’heure d’arrivée.",
+    "falc": "Départ à 8 h.\nLe camion roule 1 heure.\nLe colis attend 30 minutes.\nLe train roule 2 heures.\nÀ quelle heure le colis arrive-t-il ?",
+    "answer": "Fin du trajet routier à 9 h. Départ du train à 9 h 30. Arrivée à 11 h 30."
+  },
+  "log-102-verification-v005-scm-4": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le lot K7 quitte le dépôt pour le magasin de Sierre avec 4 palettes. Rédigez un avis de départ précis.",
+    "falc": "Vous envoyez 4 palettes du lot K7 à Sierre.\nÉcrivez le message de départ pour le magasin.\nPrécisez le lot et la quantité.",
+    "answer": "Magasin de Sierre, le lot K7 vient de quitter notre dépôt. L’envoi comprend 4 palettes."
+  },
+  "log-102-verification-v005-intralogistique-4": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Le contrôle commence sans retard. En 30 minutes, 18 bacs arrivent et 15 sont vérifiés. Que notez-vous dans le relevé du poste ?",
+    "falc": "Au début, aucun bac n’attend.\nEn 30 minutes, 18 bacs arrivent.\nVous en contrôlez 15.\nCombien en reste-t-il à contrôler ?",
+    "answer": "Au contrôle, en 30 minutes, 18 bacs sont arrivés et 15 ont été vérifiés. Il reste 3 bacs."
+  },
+  "log-102-verification-v005-environnement-4": {
+    "theorySection": "2.1.5 Impact sur l'environnement",
+    "normal": "Un transport émet 60 kg de CO₂ pour 30 colis identiques. Quel indicateur par colis pouvez-vous communiquer ?",
+    "falc": "Le trajet produit 60 kg de CO₂.\nLe véhicule livre 30 colis identiques.\nCombien de kg de CO₂ comptez-vous par colis ?",
+    "answer": "60 ÷ 30 = 2 kg de CO₂ par colis, en moyenne pour ce trajet."
+  },
+  "log-102-verification-v005-disponible-4": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le magasin demande le stock disponible du lot L2. Quelles données vérifiez-vous pour lui donner un chiffre à jour ?",
+    "falc": "Le magasin a besoin du lot L2.\nQue vérifiez-vous avant de dire combien de pièces sont disponibles ?",
+    "answer": "Je vérifie la référence, le lot, la quantité présente, les réservations, les blocages et l’heure de la dernière mise à jour."
+  },
+  "log-102-verification-v005-terme-4": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Pourquoi une grue adaptée peut-elle saisir des conteneurs de plusieurs entreprises aux mêmes points ?",
+    "falc": "Les conteneurs viennent de plusieurs entreprises.\nUne même grue peut les soulever.\nQu’est-ce qui est prévu de la même façon sur ces conteneurs ?",
+    "answer": "Les conteneurs normalisés ont des dimensions et des points de prise définis par des règles communes."
+  },
+  "log-102-verification-v005-transport-5": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Le trajet principal finit à 15 h. Il reste 50 min de route jusqu’au client. Peut-on promettre une livraison à 15 h 30 ? Justifiez.",
+    "falc": "Le camion quitte le terminal à 15 h.\nIl roule encore 50 minutes.\nLe client attend le colis à 15 h 30.\nSera-t-il à l’heure ? Pourquoi ?",
+    "answer": "Non. Il arrivera au plus tôt à 15 h 50, soit 20 minutes après l’heure prévue."
+  },
+  "log-102-verification-v005-scm-5": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le client commande 12 pièces. Le dépôt et le service de facturation reçoivent par erreur une commande de 21 pièces. Quelles conséquences cette erreur peut-elle avoir ?",
+    "falc": "Le client commande 12 pièces.\nLe système indique 21 pièces.\nQue risquent de faire le dépôt et le service de facturation ?",
+    "answer": "Le dépôt risque d’envoyer 21 pièces au lieu de 12. La facture risque aussi de compter 9 pièces de trop."
+  },
+  "log-102-verification-v005-intralogistique-5": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "La zone d’attente est pleine et des palettes encombrent un passage. Quel risque repérez-vous et comment réagissez-vous ?",
+    "falc": "Des palettes bloquent une voie de passage.\nQuel est le danger ?\nQue faites-vous pour éviter un accident ?",
+    "answer": "Une personne ou un engin risque de heurter une palette. Je cesse d’y déposer des charges et j’avertis le responsable pour faire dégager la voie en sécurité."
+  },
+  "log-102-verification-v005-environnement-5": {
+    "theorySection": "2.1.5 Impact sur l'environnement",
+    "normal": "Un rapport ne compte que les trajets chargés. Pourquoi ses chiffres peuvent-ils sous-estimer les émissions du service ?",
+    "falc": "Le camion livre sa charge.\nIl rentre au dépôt à vide.\nLe rapport oublie ce retour.\nPourquoi le résultat est-il trop bas ?",
+    "answer": "Le camion consomme aussi de l’énergie au retour. Il faut inclure ce trajet à vide s’il fait partie du service étudié."
+  },
+  "log-102-verification-v005-disponible-5": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Deux vendeurs proposent chacun les 6 dernières pièces à un client différent. Comment éviter de promettre deux fois le même stock ?",
+    "falc": "Il reste 6 pièces.\nDeux vendeurs veulent chacun vendre les 6 pièces.\nComment éviter de les promettre à deux clients ?",
+    "answer": "Chaque vendeur consulte le stock commun à jour. Dès la première commande acceptée, les 6 pièces sont réservées et le stock libre passe à zéro."
+  },
+  "log-102-verification-v005-terme-5": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Le trajet du dépôt local au client mesure 8 km. Pourquoi parle-t-on quand même du « dernier kilomètre » ?",
+    "falc": "Le camion roule encore 8 km jusqu’au client.\nCe trajet fait partie du « dernier kilomètre ».\nQue veut dire cette expression ?",
+    "answer": "C’est la dernière étape jusqu’au destinataire. L’expression désigne une étape du trajet, quelle que soit sa longueur."
+  },
+  "log-102-verification-v005-transport-6": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Un conteneur reste 35 min au terminal pour passer du camion au train. Comment sa distance et son délai évoluent-ils pendant ce temps ?",
+    "falc": "Le conteneur reste au terminal pendant 35 minutes.\nIl change de véhicule.\nQu’ajoutez-vous à la durée du voyage ?\nEt à la distance entre les villes ?",
+    "answer": "J’ajoute 35 min au délai. Ce transfert sur place ne change pas la distance entre les villes."
+  },
+  "log-102-verification-v005-scm-6": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Un fournisseur livre 7 lots de 12 pièces et 5 pièces seules. Quel total en pièces transmettez-vous au magasin ?",
+    "falc": "Vous recevez 7 lots de 12 pièces.\nVous recevez aussi 5 pièces seules.\nCombien de pièces recevez-vous en tout ?",
+    "answer": "7 × 12 + 5 = 89 pièces."
+  },
+  "log-102-verification-v005-intralogistique-6": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Chaque heure, 15 bacs arrivent et 12 sont contrôlés. Combien de bacs s’accumulent en 3 h si le rythme reste stable ?",
+    "falc": "15 bacs arrivent par heure.\nVous en contrôlez 12 par heure.\nAu début, aucun bac n’attend.\nCombien de bacs attendent après 3 heures ?",
+    "answer": "15 − 12 = 3 bacs de plus par heure. Après 3 h, 3 × 3 = 9 bacs attendent."
+  },
+  "log-102-verification-v005-environnement-6": {
+    "theorySection": "2.1.5 Impact sur l'environnement",
+    "normal": "Le trajet A émet 20 kg de CO₂ pour 10 colis et le trajet B émet 30 kg pour 30 colis identiques. Comparez les émissions par colis.",
+    "falc": "Trajet A, 20 kg de CO₂ pour 10 colis.\nTrajet B, 30 kg pour 30 colis identiques.\nQuel trajet émet le moins de CO₂ par colis ?",
+    "answer": "A émet 20 ÷ 10 = 2 kg par colis. B émet 30 ÷ 30 = 1 kg par colis. B émet moins par colis."
+  },
+  "log-102-verification-v005-disponible-6": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Le dépôt contient 48 pièces. Parmi elles, 12 sont réservées et 6 autres sont bloquées. Peut-on accepter une commande de 32 pièces ?",
+    "falc": "Il y a 48 pièces.\n12 sont réservées.\n6 autres sont bloquées.\nPouvez-vous livrer 32 pièces maintenant ?\nExpliquez votre réponse.",
+    "answer": "Non. 48 − 12 − 6 = 30 pièces disponibles. Il manque 2 pièces pour cette commande."
+  },
+  "log-102-verification-v005-terme-6": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "La fabrication est finie. Quel domaine prend en charge la préparation des envois et la livraison aux magasins ?",
+    "falc": "Les produits sont prêts.\nVous préparez les envois et vous livrez les magasins.\nComment s’appelle cette partie de la chaîne ?",
+    "answer": "C’est la distribution. Elle amène les produits jusqu’aux destinataires."
+  },
+  "log-102-verification-v005-terme-7": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Après la livraison, que prévoit la logistique pour les emballages qui ne peuvent plus servir ?",
+    "falc": "Des emballages sont trop abîmés pour servir à nouveau.\nQue faites-vous de ces emballages ?",
+    "answer": "Je les trie selon les règles du site. Ils suivent la filière de recyclage ou d’élimination adaptée à leur matière."
+  },
+  "log-102-verification-v005-terme-8": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Donnez deux exemples de données qui circulent entre le magasin et le dépôt sans déplacement de marchandise.",
+    "falc": "Le magasin et le dépôt échangent des messages.\nQuelles informations peuvent-ils envoyer ?\nDonnez deux exemples.",
+    "answer": "Le magasin envoie la quantité commandée. Le dépôt confirme la date de livraison prévue."
+  },
+  "log-102-verification-acquis-v008-1": {
+    "theorySection": "2.1.3 Conséquences pour la logistique",
+    "normal": "Le produit est conçu en Suisse, assemblé à l’étranger puis vendu dans plusieurs pays. Que coordonnez-vous entre les sites ?",
+    "falc": "L’atelier est à l’étranger.\nLes magasins sont dans plusieurs pays.\nQuelles informations partagez-vous pour livrer les magasins à temps ?",
+    "answer": "Je partage les commandes, les quantités disponibles, les dates de fin de fabrication et les dates de livraison avec les sites concernés."
+  },
+  "log-102-verification-acquis-v008-2": {
+    "theorySection": "2.1.2 Impact sur les emplois",
+    "normal": "La fabrication part à l’étranger. Donnez un exemple de métier logistique qui reste utile près des clients et décrivez sa tâche.",
+    "falc": "Le produit est fabriqué à l’étranger.\nQuel métier reste utile près du client ?\nQue fait cette personne ?",
+    "answer": "Par exemple, une livreuse récupère les colis au dépôt local et les remet aux clients."
+  },
+  "log-102-verification-pdf-0049-v079": {
+    "theorySection": "2.1 Mondialisation",
+    "normal": "Que signifie importer des marchandises en Suisse ? Donnez quatre exemples de produits importés.",
+    "falc": "Que veut dire « importer en Suisse » ?\nNommez quatre produits que la Suisse peut importer."
+  },
+  "log-102-verification-pdf-0050-v079": {
+    "theorySection": "2.1 Mondialisation",
+    "normal": "Définissez l’exportation depuis la Suisse et donnez quatre exemples de produits exportés.",
+    "falc": "Que veut dire « exporter depuis la Suisse » ?\nNommez quatre produits que la Suisse peut exporter."
+  },
+  "log-102-verification-pdf-0738-v085": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Dans une usine, quels sont les deux domaines qui précèdent la distribution ?",
+    "falc": "L’usine fabrique un produit.\nQuelles sont les deux étapes de la chaîne avant la distribution ?\nDonnez leurs noms."
+  },
+  "log-102-verification-pdf-0739-v085": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Quand le client renvoie un article ou son emballage, quelle activité logistique prend le relais ?",
+    "falc": "Le client a reçu sa commande.\nIl renvoie un article.\nQuelle partie de la logistique s’occupe de cet envoi en retour ?"
+  },
+  "log-102-verification-pdf-1783-v099": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Pour chaque affirmation sur les quatre domaines logistiques, écrivez « vrai » ou « faux ».",
+    "falc": "Lisez chaque phrase du tableau.\nÉcrivez « vrai » ou « faux » à côté de la phrase."
+  },
+  "log-102-verification-pdf-1785-v099": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Sur le schéma, nommez les quatre étapes numérotées et décrivez le rôle de chacune.",
+    "falc": "Observez les quatre flèches.\nSuivez les numéros de 1 à 4.\nPour chaque flèche, écrivez le nom de l’étape et ce qu’on y fait."
+  },
+  "log-102-verification-pdf-1786-v099": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Pourquoi une entreprise peut-elle se spécialiser dans une activité logistique ? Citez trois raisons.",
+    "falc": "Une entreprise choisit de faire surtout un type de travail.\nPourquoi choisir cette spécialité ?\nDonnez trois raisons."
+  },
+  "log-102-verification-pdf-1787-v099": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Expliquez comment la spécialisation d’une équipe peut améliorer la qualité ou la rapidité de son travail.",
+    "falc": "Une équipe se spécialise dans une tâche.\nQu’apprend-elle à mieux faire ?\nQu’est-ce qui change pour la qualité ou le temps de travail ?"
+  },
+  "log-102-verification-pdf-1793-v099": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "À quelle échelle la macro-logistique étudie-t-elle les flux de marchandises ?",
+    "falc": "On parle de « macro-logistique ».\nSur quel territoire étudie-t-on les déplacements des marchandises ?"
+  },
+  "log-102-verification-pdf-1798-v099": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Définissez la logistique, puis la chaîne d’approvisionnement.",
+    "falc": "Que fait la logistique ?\nQu’est-ce qu’une chaîne d’approvisionnement ?\nExpliquez les deux mots avec un exemple si cela vous aide."
+  },
+  "log-102-verification-pdf-1800-v099": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Indiquez l’échelle de chaque niveau logistique. Le tableau emploie « méso-logistique » pour le niveau appelé « méta-logistique » au module 104.",
+    "falc": "Lisez les trois niveaux du tableau.\nIci, « méso » correspond à « méta » dans le module 104.\nPour chaque niveau, écrivez à quelle échelle on travaille."
+  },
+  "log-102-verification-pdf-1814-v100": {
+    "theorySection": "2.1.2 Impact sur les emplois",
+    "normal": "Que désigne le savoir-faire professionnel, aussi appelé « know-how » ?",
+    "falc": "Dans un métier, que signifie le mot « savoir-faire » ?\nExpliquez-le avec vos mots."
+  },
+  "log-102-verification-pdf-1819-v100": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Définissez un flux de données logistiques et illustrez-le par un échange entre un magasin et un dépôt.",
+    "falc": "Qu’est-ce qu’un flux de données ?\nDonnez un exemple de message entre un magasin et son dépôt."
+  },
+  "log-102-verification-pdf-1820-v100": {
+    "theorySection": "2.1.1 Impact sur les entreprises",
+    "normal": "Cochez toutes les affirmations exactes sur les ressources utilisées pour produire un bien.",
+    "falc": "Lisez les phrases sur les moyens de fabrication.\nCochez toutes les phrases vraies.\nPlusieurs réponses sont possibles."
+  },
+  "log-102-verification-pdf-1822-v100": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Cochez la traduction anglaise de « chaîne d’approvisionnement ».",
+    "falc": "Comment dit-on « chaîne d’approvisionnement » en anglais ?\nCochez la bonne réponse."
+  },
+  "log-102-verification-pdf-1826-v100": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Quelle tâche concerne la gestion de toute la chaîne d’approvisionnement ? Cochez la bonne réponse.",
+    "falc": "Vous organisez toute la chaîne, du fournisseur au client.\nQuelle tâche correspond à ce travail ?\nCochez une réponse."
+  },
+  "log-102-verification-pdf-1830-v100": {
+    "theorySection": "2.4 Gestion de la chaîne d'approvisionnement (SCM)",
+    "normal": "Citez deux actions qui permettent aux partenaires d’une chaîne d’approvisionnement de travailler ensemble.",
+    "falc": "Un fournisseur et un magasin préparent une livraison.\nQue peuvent-ils faire ensemble pour que la livraison se passe bien ?\nDonnez deux exemples."
+  },
+  "log-102-verification-pdf-1835-v100": {
+    "theorySection": "2.2.1 La notion de logistique",
+    "normal": "Classez ces flux dans l’ordre avec les termes macro-logistique, méta-logistique et micro-logistique. 1. Entre les ateliers d’un site. 2. Entre les entreprises partenaires. 3. À l’échelle mondiale.",
+    "falc": "Choisissez entre macro-logistique, méta-logistique et micro-logistique.\nÉcrivez les réponses dans cet ordre.\n1. Entre les ateliers d’un site.\n2. Entre des entreprises partenaires.\n3. Dans le monde entier."
+  },
+  "log-102-verification-pdf-1836-v100": {
+    "theorySection": "2.1.1 Impact sur les entreprises",
+    "normal": "En plus des matières premières, quelles ressources faut-il pour fabriquer un produit ? Citez-en quatre.",
+    "falc": "Une usine a déjà les matières premières.\nDe quoi a-t-elle encore besoin pour produire ?\nDonnez quatre exemples."
+  },
+  "log-102-verification-pdf-1837-v100": {
+    "theorySection": "2.1.2 Impact sur les emplois",
+    "normal": "Cochez toutes les propositions exactes sur l’origine des ressources, les compétences et le travail.",
+    "falc": "Lisez les phrases sur le travail et les ressources.\nCochez chaque phrase vraie.\nPlusieurs réponses sont possibles."
+  },
+  "log-102-verification-pdf-1838-v100": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Définissez dans l’ordre une matière première, un produit semi-fini et un produit fini.",
+    "falc": "Expliquez ces trois mots dans l’ordre.\n1. Matière première.\n2. Produit semi-fini.\n3. Produit fini."
+  },
+  "log-102-verification-pdf-2361-v101": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Quel est le rôle de la production dans le parcours des marchandises ?",
+    "falc": "Une entreprise reçoit des matières.\nQue fait-elle pendant la production ?"
+  },
+  "log-102-verification-pdf-2363-v101": {
+    "theorySection": "2.1.1 Impact sur les entreprises",
+    "normal": "Nommez trois types de ressources dont une usine a besoin pour produire.",
+    "falc": "Vous devez faire fonctionner une usine.\nDe quoi avez-vous besoin pour fabriquer un produit ?\nDonnez trois exemples."
+  },
+  "log-102-verification-pdf-2364-v101": {
+    "theorySection": "2.3 Chaîne de processus logistique",
+    "normal": "Comment nomme-t-on l’ensemble des opérations organisées pour fabriquer un bien ?",
+    "falc": "Une usine réalise plusieurs étapes dans un ordre précis.\nComment appelle-t-on cette suite d’étapes de fabrication ?"
+  },
+  "log-103-verification-source-1": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Lorsque vous fixez le niveau de stock, quels trois objectifs devez-vous concilier ?",
+    "falc": "Vous choisissez combien de produits garder en stock.\nVous devez penser aux clients, à l’argent investi et aux frais.\nQuels sont vos trois objectifs ?",
+    "answer": "Pouvoir livrer à temps, limiter l’argent immobilisé dans les marchandises et maîtriser les frais de stockage."
+  },
+  "log-103-verification-source-3": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Le bon produit arrive à la bonne adresse, mais au nom d’un autre client et sans avis de livraison. Quels deux points des 8B vérifiez-vous ?",
+    "falc": "Le colis arrive à la bonne adresse.\nLe nom du client est faux.\nLe message de livraison manque.\nQuels sont les deux points des 8B à vérifier ?",
+    "answer": "Le bon client et les bonnes informations. Je vérifie le nom du destinataire et le message qui accompagne la livraison."
+  },
+  "log-103-verification-source-4": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Deux équipes livrent les mêmes commandes à temps. L’équipe A utilise moins d’heures de travail. Distinguez efficacité et efficience.",
+    "falc": "Les deux équipes livrent tout à temps.\nL’équipe A utilise moins d’heures pour le même travail.\nQui est efficace ?\nQuelle équipe est la plus efficiente ?",
+    "answer": "Les deux équipes sont efficaces car elles atteignent le but. À qualité et moyens comparables, A est plus efficiente car elle utilise moins de temps."
+  },
+  "log-103-verification-source-5": {
+    "theorySection": "3.2.1 Objectif",
+    "normal": "Une palette part et son avis d’expédition arrive par courriel. Quels flux reconnaissez-vous ?",
+    "falc": "Un camion emporte une palette.\nVous envoyez un message pour annoncer le départ.\nNommez les deux flux.",
+    "answer": "La palette fait partie du flux de marchandises. Le message fait partie du flux de données."
+  },
+  "log-103-verification-origine-1": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Expliquez deux difficultés que peut causer un stock trop élevé dans une entreprise.",
+    "falc": "Le dépôt contient beaucoup plus de produits que les clients en demandent.\nQuels problèmes cela peut-il créer ?\nDonnez deux exemples.",
+    "answer": "Les produits occupent de la place et l’argent utilisé pour les acheter reste bloqué. Certains produits risquent aussi de se périmer."
+  },
+  "log-103-verification-v003-01": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Une commande se prépare en 30 min et doit être livrée avant midi. Distinguez la durée de travail et l’échéance du client.",
+    "falc": "Il faut 30 minutes pour préparer le colis.\nLe client veut le recevoir avant midi.\nQue signifient « 30 minutes » et « avant midi » ?",
+    "answer": "La préparation dure 30 minutes. Le client doit recevoir le colis avant midi. Je prévois aussi le contrôle et le trajet."
+  },
+  "log-103-verification-v003-02": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Deux commandes compatibles vont au même magasin le même jour. Comment réduire le coût sans dégrader le service ?",
+    "falc": "Deux commandes vont au même magasin.\nVous pouvez les livrer ensemble.\nComment économiser un trajet et respecter les commandes ?",
+    "answer": "Je les regroupe dans un seul véhicule si la place, les horaires et les conditions de transport conviennent. Je vérifie séparément chaque commande."
+  },
+  "log-103-verification-v003-03": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Une équipe doit traverser deux fois le dépôt pour chaque commande. Comment améliorer son efficience ?",
+    "falc": "Pour préparer chaque commande, vous traversez deux fois le dépôt.\nComment réduire les déplacements sans oublier un article ?",
+    "answer": "Je prépare un parcours qui regroupe les prélèvements par zone. Je vérifie que les commandes restent complètes et que le trajet est plus court."
+  },
+  "log-103-verification-v003-04": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Le client demande 4 caisses de 12 pièces et le stock est compté en pièces. Quelle quantité vérifiez-vous ?",
+    "falc": "La commande indique 4 caisses.\nChaque caisse contient 12 pièces.\nCombien de pièces devez-vous préparer ?",
+    "answer": "4 × 12 = 48 pièces. Je compare ce total au nombre de pièces préparées."
+  },
+  "log-103-verification-v003-05": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Vous comparez les délais de préparation de deux équipes. Quels repères communs définissez-vous avant de chronométrer ?",
+    "falc": "Vous mesurez le temps de préparation de deux équipes.\nQuand démarrez-vous le chronomètre ?\nQuand l’arrêtez-vous ?",
+    "answer": "Par exemple, je commence à la réception de l’ordre et je termine après le contrôle. Je garde les mêmes étapes et des commandes comparables."
+  },
+  "log-103-verification-v005-service-1": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Le contrat prévoit 20 livraisons complètes pour 10 h. À 10 h, 19 le sont. L’objectif est-il atteint ? Justifiez.",
+    "falc": "Il faut livrer 20 commandes complètes au plus tard à 10 h.\nÀ 10 h, 19 sont complètes.\nAvez-vous atteint le but ? Pourquoi ?",
+    "answer": "Non. Il manque une commande complète à l’heure prévue. Le résultat est de 19 sur 20."
+  },
+  "log-103-verification-v005-cout-1": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Pour 50 commandes conformes, le poste A dépense 150 CHF et le poste B 125 CHF. Comparez les coûts par commande.",
+    "falc": "A dépense 150 CHF pour 50 commandes.\nB dépense 125 CHF pour 50 commandes.\nLa qualité est la même.\nCombien coûte une commande à chaque poste ?",
+    "answer": "A coûte 150 ÷ 50 = 3 CHF par commande. B coûte 125 ÷ 50 = 2,50 CHF. B dépense 0,50 CHF de moins par commande."
+  },
+  "log-103-verification-v005-temps-1": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Un départ est prévu à 15 h. La préparation dure 35 min et le contrôle 10 min. À quelle heure devez-vous commencer au plus tard ?",
+    "falc": "Le camion part à 15 h.\nVous préparez les colis en 35 minutes.\nVous les contrôlez en 10 minutes.\nQuand faut-il commencer au plus tard ?",
+    "answer": "Il faut 35 + 10 = 45 minutes. Je commence à 14 h 15 au plus tard si les étapes se suivent sans attente."
+  },
+  "log-103-verification-v005-erreurs-1": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Le client demande des verres bleus. Vous trouvez un verre rouge et un verre bleu fendu. Quels critères des 6B sont en cause ?",
+    "falc": "Le client veut des verres bleus.\nUn verre est rouge.\nUn autre est bleu mais fendu.\nQuels sont les deux problèmes selon la règle des 6B ?",
+    "answer": "Le verre rouge ne correspond pas à la bonne marchandise. Le verre fendu ne respecte pas la bonne qualité."
+  },
+  "log-103-verification-v005-productivite-1": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Deux personnes contrôlent le même nombre de cartons sans erreur. La personne A prend 40 min et la personne B prend 50 min. Comparez leur utilisation du temps.",
+    "falc": "Deux personnes contrôlent autant de cartons.\nLe travail est correct.\nA met 40 minutes et B met 50 minutes.\nQui utilise le moins de temps ? Combien de moins ?",
+    "answer": "A utilise 50 − 40 = 10 minutes de moins pour le même résultat."
+  },
+  "log-103-verification-v005-terme-1": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "La menuiserie remet une table à un transporteur pour la livrer à une école. Qui est le destinataire ? Expliquez.",
+    "falc": "La menuiserie envoie une table.\nUn chauffeur la livre à une école.\nQui est le destinataire ? Pourquoi ?",
+    "answer": "L’école est le destinataire car la table lui est destinée. Le chauffeur transporte la table."
+  },
+  "log-103-verification-v005-service-2": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Le client veut 12 boîtes avant 16 h. À 15 h 45, il en reçoit 11. Le service est-il conforme ?",
+    "falc": "Le client attend 12 boîtes avant 16 h.\nIl reçoit 11 boîtes à 15 h 45.\nQu’est-ce qui est correct ?\nQue manque-t-il ?",
+    "answer": "Le délai est respecté. La quantité est incorrecte. Il manque une boîte pour que la livraison soit conforme."
+  },
+  "log-103-verification-v005-cout-2": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Le transporteur A facture 120 CHF pour 40 colis et B facture 100 CHF pour 25 colis. À service égal, quel est le moins cher par colis ?",
+    "falc": "A livre 40 colis pour 120 CHF.\nB livre 25 colis pour 100 CHF.\nLe service est le même.\nQui coûte le moins par colis ?",
+    "answer": "A coûte 3 CHF par colis et B 4 CHF. A est donc moins cher par colis."
+  },
+  "log-103-verification-v005-temps-2": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Une commande reçue à 8 h 10 exige 25 min de préparation, 5 min de contrôle et 40 min de route. Quand peut-elle arriver au plus tôt ?",
+    "falc": "Vous commencez à 8 h 10.\nPréparation, 25 minutes.\nContrôle, 5 minutes.\nTrajet, 40 minutes.\nÀ quelle heure le client peut-il recevoir sa commande ?",
+    "answer": "25 + 5 + 40 = 70 minutes. Sans attente, la livraison est possible dès 9 h 20."
+  },
+  "log-103-verification-v005-erreurs-2": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Sur 100 commandes contrôlées, 4 comportent une erreur. Calculez le pourcentage de commandes avec erreur.",
+    "falc": "Vous contrôlez 100 commandes.\n4 ont une erreur.\nQuel pourcentage de commandes a une erreur ?",
+    "answer": "4 sur 100, soit 4 % des commandes contrôlées."
+  },
+  "log-103-verification-v005-productivite-2": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Vous devez vérifier 48 lignes de commande. Vous en contrôlez 15 par heure. Combien en reste-t-il après 2 h ?",
+    "falc": "Vous avez 48 lignes à vérifier.\nVous vérifiez 15 lignes par heure.\nAprès 2 heures, combien de lignes reste-t-il à vérifier ?",
+    "answer": "15 × 2 = 30 lignes vérifiées. Il reste 48 − 30 = 18 lignes."
+  },
+  "log-103-verification-v005-terme-2": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Le dépôt garde 10 machines achetées 200 CHF chacune. Quelle somme reste immobilisée dans ce stock ?",
+    "falc": "L’entreprise a payé 200 CHF par machine.\nLes 10 machines sont encore en stock.\nCombien d’argent reste investi dans ces machines ?",
+    "answer": "10 × 200 = 2 000 CHF. Cette somme reste engagée dans le stock tant que les machines y restent."
+  },
+  "log-103-verification-v005-service-3": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Sur 40 commandes prévues, 5 ont été annulées avant la préparation. Sur combien de commandes mesurez-vous le respect du délai ?",
+    "falc": "Vous aviez 40 commandes à livrer.\nLes clients en ont annulé 5 avant le début du travail.\nCombien de commandes reste-t-il à livrer à temps ?",
+    "answer": "40 − 5 = 35 commandes restent à livrer. J’exclus les commandes annulées du calcul du respect du délai."
+  },
+  "log-103-verification-v005-cout-3": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Un devis indique 90 CHF de transport et oublie 15 CHF d’emballage et 10 CHF de manutention. Calculez le coût complet.",
+    "falc": "Le transport coûte 90 CHF.\nL’emballage coûte 15 CHF.\nLa manutention coûte 10 CHF.\nCombien coûte l’envoi en tout ?",
+    "answer": "90 + 15 + 10 = 115 CHF. Je compare cette somme au coût complet des autres offres."
+  },
+  "log-103-verification-v005-temps-3": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "La livraison promise à 14 h ne pourra arriver qu’à 14 h 20. Quel message transmettez-vous au client dès que vous le savez ?",
+    "falc": "Le client attend sa commande à 14 h.\nElle arrivera vers 14 h 20.\nÉcrivez un message pour le prévenir.",
+    "answer": "Bonjour, votre commande aura environ 20 minutes de retard. Nous prévoyons une arrivée vers 14 h 20. Cette heure vous convient-elle ?"
+  },
+  "log-103-verification-v005-erreurs-3": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Une commande contient la mauvaise référence et un colis abîmé. Comment la comptez-vous dans le nombre de commandes avec erreur ?",
+    "falc": "Dans la même commande, un article est faux et un colis est abîmé.\nCombien de commandes ont un problème ?\nCombien de problèmes notez-vous ?",
+    "answer": "Je compte une seule commande avec erreur. Je note deux problèmes distincts, la référence et l’état du colis."
+  },
+  "log-103-verification-v005-productivite-3": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Vous avez compté une heure pour 60 lignes, mais le contrôle a duré 30 min de plus. Quel est le rythme réel, contrôle compris ?",
+    "falc": "Vous préparez 60 lignes en 1 heure.\nLe contrôle prend encore 30 minutes.\nCombien de lignes traitez-vous par heure en comptant le contrôle ?",
+    "answer": "60 lignes en 90 minutes. En 60 minutes, le rythme moyen est de 60 × 60 ÷ 90 = 40 lignes par heure."
+  },
+  "log-103-verification-v005-terme-3": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Qu’est-ce qu’un coût logistique ? Donnez un exemple lié au rangement d’une palette.",
+    "falc": "Vous gardez une palette au dépôt.\nQuelle dépense peut être liée à ce stockage ?\nDonnez un exemple.",
+    "answer": "Un coût logistique est une dépense liée à une opération logistique. Par exemple, l’entreprise paie la location de la place de stockage."
+  },
+  "log-103-verification-v005-service-4": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Cette semaine, 28 des 30 commandes ont été livrées à temps. L’objectif était de 27 sur 30. Résumez le résultat pour l’équipe.",
+    "falc": "Cette semaine, le but était de livrer 27 commandes sur 30 à temps.\nVous en avez livré 28 à temps.\nLe but est-il atteint ?\nExpliquez le résultat.",
+    "answer": "Cette semaine, 28 commandes sur 30 sont arrivées à temps. L’objectif de 27 est dépassé d’une commande."
+  },
+  "log-103-verification-v005-cout-4": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Vous comparez deux méthodes d’emballage. Que notez-vous en plus du prix des cartons pour juger le coût réel ?",
+    "falc": "Vous comparez deux emballages.\nVous connaissez déjà le prix des cartons.\nQuelles autres informations vous aident à choisir ?",
+    "answer": "Je note le nombre de colis, le temps de travail, les autres fournitures et les éventuels dégâts. Je compare le coût pour une même quantité bien protégée."
+  },
+  "log-103-verification-v005-temps-4": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Le camion part à 11 h. À 10 h 40, 6 colis restent à vérifier. Le contrôle prend 4 min par colis, un à la fois. Finirez-vous à temps ?",
+    "falc": "Il est 10 h 40.\nLe camion part à 11 h.\nIl reste 6 colis à vérifier.\nVous mettez 4 minutes par colis.\nFinirez-vous avant le départ ?",
+    "answer": "Non. 6 × 4 = 24 minutes. Je finirai à 11 h 04, soit 4 minutes après le départ prévu. Je préviens la personne responsable."
+  },
+  "log-103-verification-v005-erreurs-4": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Le bon 82 indique 12 tasses blanches. Vous trouvez 12 tasses bleues. Rédigez un constat utile pour corriger la commande.",
+    "falc": "Bon 82, 12 tasses blanches.\nVous trouvez 12 tasses bleues.\nÉcrivez ce qui est correct et ce qu’il faut changer.",
+    "answer": "Bon 82. La quantité de 12 est correcte. Les tasses sont bleues. Il faut les remplacer par 12 tasses blanches."
+  },
+  "log-103-verification-v005-productivite-4": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Un poste emballe 36 colis en 2 h, dont 4 doivent être refaits. Quel est le nombre moyen de colis conformes du premier coup par heure ?",
+    "falc": "En 2 heures, vous emballez 36 colis.\nVous devez en refaire 4.\nCombien de colis sont corrects du premier coup par heure en moyenne ?",
+    "answer": "36 − 4 = 32 colis corrects du premier coup. 32 ÷ 2 = 16 colis conformes par heure."
+  },
+  "log-103-verification-v005-terme-4": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Le client demande 15 pièces aujourd’hui. Vous pouvez en livrer 12 aujourd’hui et 3 demain. Pouvez-vous répondre à la demande du client ? Justifiez.",
+    "falc": "Le client veut 15 pièces aujourd’hui.\n12 sont prêtes maintenant.\n3 seront prêtes demain.\nPouvez-vous livrer toute la commande aujourd’hui ?",
+    "answer": "Non. Seules 12 pièces sur 15 sont disponibles aujourd’hui. Les 3 autres arrivent trop tard pour répondre au besoin du jour."
+  },
+  "log-103-verification-v005-service-5": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Le dépôt annonce 100 % de livraisons réussies en comptant les départs à l’heure. Quelle vérification manque si la promesse concerne l’arrivée ?",
+    "falc": "Tous les camions sont partis à l’heure.\nLe client veut être livré à l’heure.\nQue devez-vous encore vérifier ?",
+    "answer": "Je compare les heures réelles d’arrivée aux heures promises. Un départ à l’heure ne garantit pas une arrivée à l’heure."
+  },
+  "log-103-verification-v005-cout-5": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Un carton moins cher provoque davantage de retours pour casse. Pourquoi son prix seul ne suffit-il pas pour décider ?",
+    "falc": "Un carton coûte moins cher.\nMais plus de produits arrivent cassés.\nQuelles dépenses devez-vous aussi compter ?",
+    "answer": "Je compte les retours, le remplacement des produits et la nouvelle livraison. Ces dépenses peuvent dépasser l’économie sur le carton."
+  },
+  "log-103-verification-v005-temps-5": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "La commande est emballée, mais le contrôle final reste à faire. Quel statut communiquez-vous au service d’expédition ?",
+    "falc": "Les cartons sont fermés.\nLe contrôle final reste à faire.\nQue dites-vous au collègue qui attend les cartons ?",
+    "answer": "La commande est emballée et attend le contrôle final. Je confirmerai qu’elle peut partir après ce contrôle."
+  },
+  "log-103-verification-v005-erreurs-5": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Sur 20 commandes, une seule présente 3 défauts. Combien de commandes sont défectueuses et quel pourcentage représentent-elles ?",
+    "falc": "Vous contrôlez 20 commandes.\nUne commande a 3 défauts.\nCombien de commandes ont un défaut ?\nQuel est le pourcentage correct ?",
+    "answer": "Une commande sur 20 a un défaut, soit 5 %. Compter les 3 défauts comme 3 commandes donnerait à tort 15 %."
+  },
+  "log-103-verification-v005-productivite-5": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Vous mesurez le rendement du poste complet sans compter le temps d’étiquetage. Quel effet cela a-t-il sur le nombre de colis par heure ?",
+    "falc": "Vous calculez le nombre de colis par heure.\nVous oubliez le temps pour poser les étiquettes.\nLe résultat sera-t-il trop haut ou trop bas ? Pourquoi ?",
+    "answer": "Il sera trop haut. Le même nombre de colis est divisé par une durée trop courte."
+  },
+  "log-103-verification-v005-terme-5": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "L’objectif est de livrer 50 commandes complètes. Les 50 arrivent complètes. Quelle notion décrit l’atteinte de l’objectif ?",
+    "falc": "Le but est de livrer 50 commandes complètes.\nLes clients reçoivent les 50 commandes complètes.\nQuel mot signifie que le but est atteint ?",
+    "answer": "L’efficacité. Le résultat obtenu correspond à l’objectif fixé."
+  },
+  "log-103-verification-v005-service-6": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Le taux de livraison à temps passe de 80 % à 86 %. De combien de points de pourcentage augmente-t-il ?",
+    "falc": "Avant, 80 % des commandes arrivaient à temps.\nMaintenant, 86 % arrivent à temps.\nCombien de points de pourcentage avez-vous gagnés ?",
+    "answer": "86 − 80 = 6 points de pourcentage."
+  },
+  "log-103-verification-v005-cout-6": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "La location du dépôt coûte 600 CHF par mois. Comparez la part du loyer par colis pour 100 puis 200 colis par mois.",
+    "falc": "Le loyer est de 600 CHF chaque mois.\nUn mois, vous traitez 100 colis.\nLe mois suivant, vous en traitez 200.\nCombien coûte le loyer par colis chaque mois ?",
+    "answer": "600 ÷ 100 = 6 CHF par colis. Puis 600 ÷ 200 = 3 CHF. Le même loyer est réparti sur plus de colis."
+  },
+  "log-103-verification-v005-temps-6": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Vous disposez de 2 h avant le départ. Le quai est indisponible pendant 25 min. Combien de temps pouvez-vous utiliser le quai ?",
+    "falc": "Le camion part dans 2 heures.\nLe quai reste fermé 25 minutes pendant ce temps.\nCombien de minutes pouvez-vous utiliser le quai ?",
+    "answer": "2 heures font 120 minutes. 120 − 25 = 95 minutes, soit 1 h 35."
+  },
+  "log-103-verification-v005-erreurs-6": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Le dépôt a reçu 200 cartons. Vous en contrôlez 50 et repérez 2 défauts sur 2 cartons différents. Quel est le taux de cartons défectueux parmi ceux contrôlés ?",
+    "falc": "Vous recevez 200 cartons.\nVous en vérifiez 50.\nSur ces 50 cartons, 2 sont abîmés.\nQuel pourcentage des cartons vérifiés est abîmé ?",
+    "answer": "2 ÷ 50 × 100 = 4 %. Le calcul porte sur les 50 cartons vérifiés."
+  },
+  "log-103-verification-v005-productivite-6": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "À l’emballage, 25 colis arrivent chaque heure et 20 sont terminés. Comment évolue l’attente pendant 2 heures ?",
+    "falc": "Chaque heure, 25 colis arrivent.\nVous en emballez 20 par heure.\nCombien de colis en plus attendent après 2 heures ?",
+    "answer": "25 − 20 = 5 colis de plus par heure. Après 2 heures, 10 colis de plus attendent."
+  },
+  "log-103-verification-v005-terme-6": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Vous préparez autant de commandes correctes en utilisant moins de fournitures, sans changer la durée. Quelle notion illustre ce progrès ?",
+    "falc": "Vous préparez autant de commandes qu’avant.\nLa qualité et le temps restent les mêmes.\nVous utilisez moins de matériel.\nQuel mot décrit ce progrès ?",
+    "answer": "L’efficience augmente. Le même résultat est obtenu avec moins de ressources."
+  },
+  "log-103-verification-v005-terme-7": {
+    "theorySection": "3.2.1 Objectif",
+    "normal": "Un magasin envoie la liste des articles à préparer au dépôt. Quel flux commence avant le départ des colis ?",
+    "falc": "Le magasin envoie une liste de produits au dépôt.\nLes produits sont encore en rayon.\nQuel flux circule déjà ?",
+    "answer": "Le flux de données. La liste transmet les références et les quantités à préparer."
+  },
+  "log-103-verification-v005-terme-8": {
+    "theorySection": "3.2.1 Objectif",
+    "normal": "Un préparateur transporte les articles du rayon au quai. Quel flux observez-vous ? Justifiez.",
+    "falc": "Vous poussez un chariot chargé vers le quai.\nDe quel flux s’agit-il ? Pourquoi ?",
+    "answer": "C’est le flux de marchandises. Les articles changent de place dans le dépôt."
+  },
+  "log-103-verification-v005-terme-9": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Un fournisseur livre chaque matin les pièces nécessaires à la fabrication du jour. Quel principe permet de limiter le stock ?",
+    "falc": "Les pièces arrivent juste avant leur utilisation.\nL’usine garde très peu de stock.\nComment s’appelle cette méthode ?",
+    "answer": "Le juste-à-temps. Les livraisons doivent être fiables et coordonnées avec le travail de l’atelier."
+  },
+  "log-103-verification-acquis-v008-1": {
+    "theorySection": "Le développement d'une définition de la logistique",
+    "normal": "Le client a commandé 10 lampes. Il reçoit 8 lampes du bon modèle. Quel contrôle des 6B manque si vous vérifiez seulement le modèle ?",
+    "falc": "Le client veut 10 lampes.\nIl reçoit 8 lampes du bon modèle.\nQuel autre point des 6B faut-il vérifier ?",
+    "answer": "La bonne quantité. Le modèle est correct, mais 2 lampes manquent."
+  },
+  "log-103-verification-acquis-v008-2": {
+    "theorySection": "3.2.1 Objectif",
+    "normal": "Une palette reste à sa place, mais le contrôle qualité la bloque. Pourquoi transmettre cette information au service de vente ?",
+    "falc": "La palette ne bouge pas.\nLe contrôle qualité interdit de la livrer.\nPourquoi prévenir les vendeurs ?",
+    "answer": "Ils doivent savoir que la palette est bloquée pour éviter de la promettre à un client."
+  },
+  "log-103-choix-multiples-v011": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Vous voulez réduire l’argent immobilisé dans le stock tout en gardant les articles disponibles. Cochez toutes les mesures à étudier.",
+    "falc": "Vous voulez garder moins d’argent dans le stock.\nVous devez pouvoir livrer les clients.\nCochez toutes les solutions possibles."
+  },
+  "log-103-vrai-faux-v011": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Une réserve peut faciliter les livraisons tout en immobilisant de l’argent. Indiquez si cette affirmation est vraie ou fausse.",
+    "falc": "Une réserve aide parfois à livrer à temps.\nL’argent investi dans cette réserve reste bloqué.\nCochez « vrai » ou « faux » pour cette affirmation."
+  },
+  "log-103-associations-v013": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Reliez chaque objectif logistique à la décision qui aide le plus directement à l’atteindre.",
+    "falc": "Lisez chaque objectif.\nCherchez la décision qui aide à atteindre cet objectif.\nReliez les deux."
+  },
+  "log-103-verification-pdf-0211-v080": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Comment évaluez-vous l’efficience d’un contrôle en tenant compte du travail réalisé et des moyens utilisés ?",
+    "falc": "Vous voulez savoir si un contrôle est efficient.\nQuel résultat regardez-vous ?\nÀ quels moyens le comparez-vous ?"
+  },
+  "log-103-verification-source-2": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Citez les six critères de la règle des 6B. L’ordre est libre.",
+    "falc": "Vous vérifiez une livraison avec la règle des 6B.\nNommez les six points à vérifier.\nChoisissez l’ordre."
+  },
+  "log-103-verification-pdf-1742-v099": {
+    "theorySection": "Objectifs de la logistique",
+    "normal": "Donnez quatre exemples de coûts liés aux activités logistiques d’une entreprise.",
+    "falc": "Une entreprise doit payer pour transporter et garder ses marchandises.\nNommez quatre dépenses de logistique."
+  },
+  "log-103-verification-pdf-1772-v099": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Citez trois gestes du quotidien qui réduisent l’impact d’un dépôt sur l’environnement.",
+    "falc": "Vous travaillez dans un dépôt.\nQue pouvez-vous faire pour protéger l’environnement ?\nDonnez trois actions différentes."
+  },
+  "log-103-verification-pdf-1809-v100": {
+    "theorySection": "3.1 Définition de la logistique",
+    "normal": "Nommez dans l’ordre les trois activités qui permettent de se fournir, de livrer et de traiter les déchets.",
+    "falc": "Écrivez le nom de ces trois activités dans l’ordre.\n1. Obtenir les produits nécessaires.\n2. Livrer le client.\n3. Traiter les déchets."
+  },
+  "log-103-verification-pdf-1812-v100": {
+    "theorySection": "3. Tâches et objectifs de la logistique",
+    "normal": "Que comparez-vous pour décider si une nouvelle méthode logistique est intéressante sur le plan économique ?",
+    "falc": "Vous hésitez entre deux façons de travailler.\nQue comparez-vous pour choisir la solution la plus économique ?"
+  },
+  "log-103-verification-pdf-1833-v100": {
+    "theorySection": "Le développement d'une définition de la logistique",
+    "normal": "Dans la règle des 8B du cours, quels sont les deux critères qui complètent les 6B ?",
+    "falc": "Vous connaissez déjà les 6B.\nQuels sont les deux autres points à vérifier pour passer aux 8B ?"
+  },
+  "log-103-verification-pdf-1834-v100": {
+    "theorySection": "3.2.2 Tâches",
+    "normal": "Que signifie « livrer en temps opportun » pour un client ?",
+    "falc": "Le client demande une livraison « en temps opportun ».\nQue veut dire cette expression ?\nExpliquez-la avec vos mots."
+  },
+  "log-104-verification-source-1": {
+    "theorySection": "Chaîne de processus (rappel)",
+    "normal": "Une usine reçoit du bois, fabrique des tables, les livre et fait recycler ses chutes. Nommez les quatre domaines dans l’ordre.",
+    "falc": "Une usine reçoit du bois.\nElle fabrique des tables.\nElle les livre.\nElle fait recycler les restes de bois.\nComment s’appellent ces quatre étapes ?",
+    "answer": "Approvisionnement, production, distribution, puis gestion des déchets."
+  },
+  "log-104-verification-source-2": {
+    "theorySection": "4.1 Approvisionnement",
+    "normal": "Votre atelier doit comparer les offres de trois fournisseurs. Qui négocie le prix et les conditions de livraison ?",
+    "falc": "L’atelier veut acheter du bois.\nTrois fournisseurs proposent un prix.\nQui discute du prix et de la livraison avec eux ?",
+    "answer": "L’acheteur ou l’acheteuse du service des achats compare les offres et négocie les conditions."
+  },
+  "log-104-verification-source-3": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Une laiterie livre ses yaourts aux magasins. Comment nommez-vous cette étape et où se termine-t-elle dans cet exemple ?",
+    "falc": "La laiterie a fini de fabriquer les yaourts.\nElle les envoie aux magasins.\nComment s’appelle cette étape ?\nOù arrivent les yaourts ?",
+    "answer": "C’est la distribution. Dans cet exemple, elle amène les yaourts de la laiterie aux magasins."
+  },
+  "log-104-verification-source-4": {
+    "theorySection": "4.5 Fonctions TTS",
+    "normal": "Développez le sigle TTS et donnez un exemple de la fonction désignée par le deuxième T.",
+    "falc": "Que veulent dire les lettres TTS ?\nDonnez un exemple de ce que l’on fait pour le deuxième T.",
+    "answer": "Transport, transbordement, stockage. Déplacer un conteneur d’un train à un camion est un transbordement."
+  },
+  "log-104-verification-source-5": {
+    "theorySection": "4.7 Tailles logistiques",
+    "normal": "Indiquez le niveau logistique de chaque situation dans l’ordre donné. A. Dans un dépôt. B. Entre entreprises partenaires. C. À l’échelle d’un pays.",
+    "falc": "Choisissez entre macro-logistique, méta-logistique et micro-logistique.\nA. Dans un dépôt.\nB. Entre entreprises partenaires.\nC. Dans un pays.\nÉcrivez les trois réponses.",
+    "answer": "A. Micro-logistique ou intralogistique. B. Méta-logistique entre partenaires. C. Macro-logistique à l’échelle du pays."
+  },
+  "log-104-verification-origine-1": {
+    "theorySection": "4.4 Élimination des déchets",
+    "normal": "Une bouteille est lavée puis remplie à nouveau. Une autre est fondue pour fabriquer du verre. Distinguez réemploi et recyclage.",
+    "falc": "Une bouteille est lavée et remplie à nouveau.\nUne autre est fondue pour refaire du verre.\nOù voyez-vous le réemploi ? Et le recyclage ?",
+    "answer": "Remplir la même bouteille est un réemploi. Fondre le verre pour fabriquer un nouveau produit est un recyclage."
+  },
+  "log-104-verification-v003-01": {
+    "theorySection": "4.2 Production",
+    "normal": "Un atelier découpe des plaques de métal et assemble une étagère. Qu’est-ce qui change pendant la production ?",
+    "falc": "Des plaques de métal entrent dans l’atelier.\nUne étagère en sort.\nQue fait l’atelier avec le métal ?",
+    "answer": "Il transforme les plaques en pièces puis les assemble. La matière reçue devient un produit fini."
+  },
+  "log-104-verification-v003-02": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Après une livraison, le client rend les caisses réutilisables au chauffeur. Dans quel sens circulent-elles et comment nommez-vous ce flux ?",
+    "falc": "Le client reçoit ses produits.\nIl rend les caisses vides au chauffeur.\nOù vont les caisses ?\nComment s’appelle ce trajet ?",
+    "answer": "Les caisses repartent du client vers le fournisseur ou le dépôt. C’est un flux de retour."
+  },
+  "log-104-verification-v003-03": {
+    "theorySection": "4.5.3 TTS — Stockage",
+    "normal": "À la réception, l’étiquette du lot est illisible. Pouvez-vous ranger le lot avec le stock disponible ? Justifiez.",
+    "falc": "Vous ne pouvez pas lire le numéro du lot.\nPouvez-vous déjà le ranger avec les articles prêts à livrer ?\nPourquoi ?",
+    "answer": "Non. Je garde le lot à part dans la zone prévue et je signale le problème. Il faut confirmer son identité avant de le rendre disponible."
+  },
+  "log-104-verification-v003-04": {
+    "theorySection": "Chaîne de processus (rappel)",
+    "normal": "Le trajet des articles prélevés croise celui des emballages vides. Quel risque voyez-vous et quelle solution proposez-vous ?",
+    "falc": "Les chariots de produits croisent les chariots de caisses vides.\nQuel accident peut se produire ?\nComment réduire ce risque ?",
+    "answer": "Les chariots risquent de se heurter. Je propose des trajets séparés ou des horaires différents selon les règles de circulation du site."
+  },
+  "log-104-verification-v003-05": {
+    "theorySection": "4.4 Élimination des déchets",
+    "normal": "Des chutes de métal viennent de deux ateliers. Quelles indications permettent de retrouver leur origine ?",
+    "falc": "Deux ateliers ont des restes de métal.\nQue notez-vous sur chaque bac pour savoir d’où vient le métal ?",
+    "answer": "Je note l’atelier ou le poste, le type de métal et, si le suivi le prévoit, le numéro du lot ou de l’ordre de fabrication."
+  },
+  "log-104-verification-v005-production-1": {
+    "theorySection": "4.2 Production",
+    "normal": "Une scierie transforme un tronc en planches et récupère la sciure. Identifiez la matière de départ, le produit et le résidu.",
+    "falc": "La scierie coupe un tronc.\nElle vend les planches et récupère la sciure.\nQue reçoit-elle ?\nQue vend-elle ?\nQue reste-t-il ?",
+    "answer": "La matière est le tronc. Le produit est la planche. La sciure est un résidu qui peut encore servir."
+  },
+  "log-104-verification-v005-transport-1": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Une pièce va de l’atelier au dépôt, puis du dépôt au magasin. Combien de trajets de transport repérez-vous ? Décrivez-les.",
+    "falc": "La pièce part de l’atelier.\nElle passe au dépôt.\nElle arrive au magasin.\nQuels sont les deux trajets ?",
+    "answer": "Le premier trajet va de l’atelier au dépôt. Le second va du dépôt au magasin."
+  },
+  "log-104-verification-v005-transfert-1": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Un camion apporte un conteneur à charger sur un train. Quelles informations faut-il coordonner pour le transfert ?",
+    "falc": "Le conteneur arrive en camion.\nIl doit repartir en train.\nQue vérifiez-vous pour qu’il parte dans le bon train ?",
+    "answer": "Je vérifie le numéro du conteneur, la destination, le train prévu, le lieu de transfert et les horaires d’arrivée et de départ."
+  },
+  "log-104-verification-v005-stockage-1": {
+    "theorySection": "4.5.3 TTS — Stockage",
+    "normal": "Le camion arrive le matin et la commande ne part que le lendemain. Quel rôle joue le stockage entre ces deux moments ?",
+    "falc": "Les produits arrivent ce matin.\nLe client les attend demain.\nPourquoi les garder au dépôt entre les deux trajets ?",
+    "answer": "Le stockage permet de protéger les produits et de les retrouver au moment où il faut préparer la livraison."
+  },
+  "log-104-verification-v005-distribution-1": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Vous livrez des boissons et reprenez des bouteilles vides. Distinguez le flux de distribution et le flux de retour.",
+    "falc": "Vous apportez des boissons au magasin.\nVous reprenez les bouteilles vides.\nQue livrez-vous ?\nQue rapportez-vous au dépôt ?",
+    "answer": "Les boissons vont au magasin. C’est la distribution. Les bouteilles vides reviennent au dépôt. C’est le retour."
+  },
+  "log-104-verification-v005-terme-1": {
+    "theorySection": "4.1 Approvisionnement",
+    "normal": "Que fait l’acheteur avant de passer une commande à un fournisseur ? Donnez deux tâches.",
+    "falc": "Vous travaillez aux achats.\nQue faites-vous avant de commander ?\nDonnez deux exemples.",
+    "answer": "Par exemple, je demande des offres et je négocie le prix ou le délai de livraison."
+  },
+  "log-104-verification-v005-production-2": {
+    "theorySection": "4.2 Production",
+    "normal": "L’atelier utilise 50 kg de métal sans emballage. Les pièces pèsent 46 kg. Le reste est récupéré en chutes. Calculez leur masse.",
+    "falc": "Vous avez 50 kg de métal.\nLes pièces fabriquées pèsent 46 kg.\nVous récupérez tout le reste.\nCombien pèsent les chutes ?",
+    "answer": "50 − 46 = 4 kg de chutes de métal."
+  },
+  "log-104-verification-v005-transport-2": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Le camion roule 1 h 20, s’arrête 15 min, puis roule encore 45 min. Calculez la durée du trajet avec l’arrêt.",
+    "falc": "Le camion roule 1 heure et 20 minutes.\nIl s’arrête 15 minutes.\nIl roule encore 45 minutes.\nCombien de temps dure le trajet en tout ?",
+    "answer": "1 h 20 + 15 min + 45 min = 2 h 20."
+  },
+  "log-104-verification-v005-transfert-2": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Vous déchargez 18 palettes. Le véhicule suivant en reprend 14. Combien restent dans la zone de transfert ?",
+    "falc": "Vous déchargez 18 palettes.\nLe deuxième camion en prend 14.\nCombien de palettes attendent encore sur le quai ?",
+    "answer": "18 − 14 = 4 palettes attendent le prochain départ."
+  },
+  "log-104-verification-v005-stockage-2": {
+    "theorySection": "4.5.3 TTS — Stockage",
+    "normal": "Le rayon contient 60 articles. Vous en sortez 10. Parmi ceux qui restent, 8 sont réservés. Quel est le stock disponible ?",
+    "falc": "Vous avez 60 articles.\nVous en sortez 10.\nParmi ceux qui restent, 8 sont réservés.\nCombien sont encore libres ?",
+    "answer": "60 − 10 = 50 articles sont présents. 50 − 8 = 42 articles sont disponibles."
+  },
+  "log-104-verification-v005-distribution-2": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Sur 24 colis, 9 vont à Sion et les autres à Martigny. Comment préparez-vous les deux lots et leurs étiquettes ?",
+    "falc": "Vous avez 24 colis.\n9 vont à Sion.\nLes autres vont à Martigny.\nCombien de colis mettez-vous dans chaque groupe ?\nQue marquez-vous dessus ?",
+    "answer": "Je prépare 9 colis pour Sion et 24 − 9 = 15 pour Martigny. J’indique la bonne destination sur chaque lot."
+  },
+  "log-104-verification-v005-terme-2": {
+    "theorySection": "4.1 Approvisionnement",
+    "normal": "Pourquoi vérifiez-vous le stock de vis avant d’en commander pour l’atelier ?",
+    "falc": "L’atelier demande des vis.\nVous regardez d’abord le stock.\nÀ quoi sert ce contrôle ?",
+    "answer": "Il permet de calculer ce qui manque pour l’atelier et de commander la quantité utile au bon moment."
+  },
+  "log-104-verification-v005-production-3": {
+    "theorySection": "4.2 Production",
+    "normal": "Un bac plein de granulés pèse 42 kg. Le bac vide pèse 2 kg. Quelle masse de matière entre en production ?",
+    "falc": "Le bac plein pèse 42 kg.\nLe bac vide pèse 2 kg.\nCombien pèsent les granulés seuls ?",
+    "answer": "42 − 2 = 40 kg de granulés. Les 2 kg du bac sont la tare."
+  },
+  "log-104-verification-v005-transport-3": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Le camion devait arriver à 13 h 15. Une attente imprévue de 25 min s’ajoute au trajet. Quelle heure communiquez-vous au destinataire ?",
+    "falc": "Le camion devait arriver à 13 h 15.\nIl a attendu 25 minutes de plus.\nQuelle est la nouvelle heure d’arrivée prévue ?",
+    "answer": "13 h 15 + 25 min = 13 h 40. Je préviens le destinataire de ce retard estimé."
+  },
+  "log-104-verification-v005-transfert-3": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Le train a du retard et la zone de transbordement est presque pleine. Que faites-vous avant d’y envoyer d’autres palettes ?",
+    "falc": "Le train est en retard.\nIl reste peu de place sur le quai.\nQue vérifiez-vous avant de décharger d’autres palettes ?",
+    "answer": "Je vérifie les places autorisées encore libres et j’avertis le responsable. J’attends une solution sûre si la place manque et je laisse les voies dégagées."
+  },
+  "log-104-verification-v005-stockage-3": {
+    "theorySection": "4.5.3 TTS — Stockage",
+    "normal": "Une fiche annonce 25 pièces disponibles. Sur ces 25 pièces, 6 sont en attente de contrôle. Corrigez la quantité disponible.",
+    "falc": "Il y a 25 pièces.\n6 attendent encore le contrôle.\nL’écran indique 25 pièces prêtes.\nCombien sont vraiment prêtes ?",
+    "answer": "25 − 6 = 19 pièces disponibles. Les 6 autres restent bloquées jusqu’à la décision de contrôle."
+  },
+  "log-104-verification-v005-distribution-3": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Un chauffeur livre 10 caisses pleines et reprend 7 caisses vides. Que faut-il inscrire pour chaque mouvement ?",
+    "falc": "Vous donnez 10 caisses pleines au client.\nIl vous rend 7 caisses vides.\nÉcrivez les deux quantités séparément sur le relevé.",
+    "answer": "Livraison au client, 10 caisses pleines. Retour au dépôt, 7 caisses vides. Je garde deux lignes pour distinguer les mouvements."
+  },
+  "log-104-verification-v005-terme-3": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Un producteur vend à la ferme et aussi par une épicerie. Décrivez les deux circuits de distribution.",
+    "falc": "Un producteur vend ses pommes à la ferme.\nIl en vend aussi dans une épicerie.\nOù le client achète-t-il directement au producteur ?\nQui vend dans l’autre cas ?",
+    "answer": "À la ferme, le producteur vend directement au client. Dans le second circuit, l’épicerie achète au producteur et revend au client."
+  },
+  "log-104-verification-v005-production-4": {
+    "theorySection": "4.2 Production",
+    "normal": "Pour le lot M3, le bac plein pèse 32 kg et le bac vide 2 kg. Les pièces terminées pèsent 28 kg. Notez les masses de matière, de pièces et de chutes.",
+    "falc": "Lot M3, 32 kg avec le bac.\nLe bac vide pèse 2 kg.\nLes pièces pèsent 28 kg.\nLe reste forme les chutes.\nCombien pèsent la matière, les pièces et les chutes ?",
+    "answer": "Lot M3. Matière seule, 32 − 2 = 30 kg. Pièces, 28 kg. Chutes, 30 − 28 = 2 kg."
+  },
+  "log-104-verification-v005-transport-4": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Un camion part de Sion à 7 h, roule 40 min, attend 20 min et roule encore 30 min vers sa destination. Rédigez son horaire.",
+    "falc": "Départ de Sion à 7 h.\nLe camion roule 40 minutes.\nIl attend 20 minutes.\nIl roule encore 30 minutes.\nÉcrivez le début et la fin de l’arrêt, puis l’heure d’arrivée.",
+    "answer": "Arrêt de 7 h 40 à 8 h. Arrivée à 8 h 30."
+  },
+  "log-104-verification-v005-transfert-4": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Le lot B4 arrive en train à 9 h et repart en camion à 9 h 45. Rédigez une ligne de suivi avec les deux moyens de transport et la durée au terminal.",
+    "falc": "Le lot B4 arrive en train à 9 h.\nIl repart en camion à 9 h 45.\nNotez le lot, les deux véhicules et le temps passé au terminal.",
+    "answer": "Lot B4, arrivée en train à 9 h, départ en camion à 9 h 45. Temps au terminal, 45 minutes."
+  },
+  "log-104-verification-v005-stockage-4": {
+    "theorySection": "4.5.3 TTS — Stockage",
+    "normal": "Au rayon D2, vous prélevez 3 des 8 cartons de l’article V5 pour une commande. Quel mouvement enregistrez-vous et combien reste-t-il en D2 ?",
+    "falc": "Le rayon D2 contient 8 cartons de l’article V5.\nVous en prenez 3.\nNotez la sortie et le nombre de cartons encore en D2.",
+    "answer": "Article V5, sortie de 3 cartons du rayon D2. Il reste 8 − 3 = 5 cartons en D2."
+  },
+  "log-104-verification-v005-distribution-4": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Le magasin du Lac reçoit 12 bacs et en rend 4 vides. Rédigez le relevé de tournée en indiquant le client et le sens des deux mouvements.",
+    "falc": "Le magasin du Lac reçoit 12 bacs.\nIl vous rend 4 bacs vides.\nNotez le nom du magasin, la livraison et le retour.",
+    "answer": "Magasin du Lac. Du dépôt au magasin, 12 bacs livrés. Du magasin au dépôt, 4 bacs vides repris."
+  },
+  "log-104-verification-v005-terme-4": {
+    "theorySection": "4.3 Distribution",
+    "normal": "La production a terminé les commandes. Quelle activité permet maintenant aux clients de recevoir leurs produits ? Décrivez-la.",
+    "falc": "Les produits sont prêts à l’usine.\nQui organise leur départ vers les clients ?\nQue faut-il faire pour les livrer ?",
+    "answer": "Le service de distribution prépare les envois, organise leur transport et leur remise aux destinataires."
+  },
+  "log-104-verification-v005-production-5": {
+    "theorySection": "4.2 Production",
+    "normal": "Un relevé indique 105 kg de matière utilisée, emballage de 5 kg compris. Pourquoi le bilan de production est-il faux ?",
+    "falc": "Le colis pèse 105 kg.\nL’emballage pèse 5 kg.\nUn collègue a écrit 105 kg de matière.\nQuelle est son erreur ?",
+    "answer": "Il a compté l’emballage comme de la matière. L’atelier a reçu 105 − 5 = 100 kg de matière."
+  },
+  "log-104-verification-v005-transport-5": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Un chauffeur a roulé 2 h et attendu 40 min au quai. Que risquez-vous en prévoyant seulement 2 h pour la même tournée ?",
+    "falc": "Le camion roule 2 heures.\nIl attend aussi 40 minutes au quai.\nPourquoi prévoir seulement 2 heures peut-il poser problème ?",
+    "answer": "La tournée a pris 2 h 40. Si l’attente se répète, la prochaine livraison risque d’être en retard de 40 minutes."
+  },
+  "log-104-verification-v005-transfert-5": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Un train apporte 16 palettes. L’aire de transfert offre 10 places libres et le camion suivant est en retard. Quelle difficulté faut-il anticiper ?",
+    "falc": "16 palettes arrivent en train.\nIl reste 10 places libres.\nLe camion est en retard.\nCombien de places manquent ?\nQui prévenez-vous ?",
+    "answer": "Il manque 16 − 10 = 6 places. Je préviens le responsable du quai avant le déchargement pour organiser une zone autorisée ou adapter le transfert."
+  },
+  "log-104-verification-v005-stockage-5": {
+    "theorySection": "4.5.3 TTS — Stockage",
+    "normal": "Un vendeur promet 20 cartons en regardant le stock physique. Sur les 20 cartons, 5 sont réservés. Quel risque prend-il ?",
+    "falc": "Il y a 20 cartons au dépôt.\n5 sont réservés pour un autre client.\nUn vendeur promet les 20 cartons.\nCombien risque-t-il de lui manquer ?",
+    "answer": "Il ne peut disposer que de 20 − 5 = 15 cartons. Il risque de manquer 5 cartons pour tenir sa promesse."
+  },
+  "log-104-verification-v005-distribution-5": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Un relevé indique 17 bacs livrés en additionnant 12 bacs remis et 5 bacs vides repris. Rectifiez le relevé.",
+    "falc": "Le client reçoit 12 bacs.\nVous reprenez 5 bacs vides.\nLe relevé indique 17 bacs livrés.\nQue faut-il corriger ?",
+    "answer": "Le client a reçu 12 bacs. Les 5 bacs vides sont un retour à enregistrer à part."
+  },
+  "log-104-verification-v005-terme-5": {
+    "theorySection": "4.4 Élimination des déchets",
+    "normal": "Dans la gestion des déchets, que désigne une filière ? Donnez un exemple avec le carton.",
+    "falc": "Vous triez le carton au dépôt.\nQue devient-il ensuite ?\nDonnez un exemple de filière pour ce carton.",
+    "answer": "Une filière regroupe les étapes et les entreprises qui traitent une matière. Par exemple, le carton propre est trié, collecté et recyclé en fibres."
+  },
+  "log-104-verification-v005-production-6": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Pour déplacer un lot de 450 kg sur une palette de 25 kg, quelle masse totale faut-il prendre en compte ?",
+    "falc": "La marchandise pèse 450 kg.\nLa palette pèse 25 kg.\nQuelle masse faut-il déplacer en tout ?",
+    "answer": "450 + 25 = 475 kg. La masse du support fait partie de la charge à déplacer."
+  },
+  "log-104-verification-v005-transport-6": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Le passage du bateau au camion prend 1 h 10 et le trajet routier 50 min. Quel délai faut-il prévoir du début du transfert à l’arrivée ?",
+    "falc": "Le transfert du bateau au camion dure 1 heure et 10 minutes.\nLe camion roule 50 minutes.\nQuelle est la durée totale ?",
+    "answer": "1 h 10 + 50 min = 2 h. Je compte le temps du transfert et celui du trajet."
+  },
+  "log-104-verification-v005-transfert-6": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Toutes les 30 min, 9 palettes arrivent au quai et 7 en repartent. Combien de palettes supplémentaires attendent après une heure ?",
+    "falc": "En 30 minutes, 9 palettes arrivent et 7 repartent.\nLe même mouvement se répète encore une fois.\nCombien de palettes en plus restent au quai ?",
+    "answer": "9 − 7 = 2 palettes de plus par demi-heure. Après une heure, 2 × 2 = 4 palettes de plus attendent."
+  },
+  "log-104-verification-v005-stockage-6": {
+    "theorySection": "4.5.3 TTS — Stockage",
+    "normal": "Le dépôt contient 80 pièces, dont 35 réservées. Le client en veut 50. Combien de pièces pouvez-vous fournir et combien manquent ?",
+    "falc": "Vous avez 80 pièces.\n35 sont réservées.\nUn client demande 50 pièces.\nCombien pouvez-vous lui donner maintenant ?\nCombien manque-t-il de pièces ?",
+    "answer": "80 − 35 = 45 pièces disponibles. Je peux en fournir 45 et il manque 50 − 45 = 5 pièces."
+  },
+  "log-104-verification-v005-distribution-6": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Une livraison comprend 3 palettes de 20 cartons et 8 cartons séparés. Quel total de cartons inscrivez-vous sur le bon ?",
+    "falc": "Vous livrez 3 palettes.\nChaque palette porte 20 cartons.\nIl y a aussi 8 cartons seuls.\nCombien de cartons le client reçoit-il ?",
+    "answer": "3 × 20 + 8 = 68 cartons."
+  },
+  "log-104-verification-v005-terme-6": {
+    "theorySection": "Chaîne de processus (rappel)",
+    "normal": "Le magasin envoie sa commande, puis le camion apporte les caisses. Quand observez-vous un flux de marchandises ?",
+    "falc": "Le magasin envoie la commande par courriel.\nPlus tard, le camion apporte les caisses.\nÀ quel moment les produits se déplacent-ils ?",
+    "answer": "Le flux de marchandises a lieu quand le camion transporte les caisses. Le courriel transmet les données de la commande."
+  },
+  "log-104-verification-v005-terme-7": {
+    "theorySection": "4.1 Approvisionnement",
+    "normal": "Une boulangerie achète sa farine à un moulin. Qui est le fournisseur et que livre-t-il ?",
+    "falc": "Le moulin livre de la farine à la boulangerie.\nQui est le fournisseur ?\nQuel produit fournit-il ?",
+    "answer": "Le moulin est le fournisseur. Il livre la farine à la boulangerie."
+  },
+  "log-104-verification-v005-terme-8": {
+    "theorySection": "4.7 Tailles logistiques",
+    "normal": "Les bacs passent de la réception à l’atelier du même site. À quelle échelle logistique travaillez-vous ?",
+    "falc": "Vous déplacez des bacs du quai à l’atelier.\nVous restez sur le même site.\nComment s’appelle cette logistique ?",
+    "answer": "C’est de l’intralogistique, aussi appelée micro-logistique. Le mouvement reste à l’intérieur du site."
+  },
+  "log-104-verification-v005-terme-9": {
+    "theorySection": "4.7 Tailles logistiques",
+    "normal": "Une étude compare les flux par route et par rail de toute la Suisse. Quel niveau logistique étudie-t-elle ? Justifiez.",
+    "falc": "On observe les transports de marchandises dans toute la Suisse.\nQuel niveau de logistique étudie-t-on ? Pourquoi ?",
+    "answer": "La macro-logistique. L’étude porte sur le réseau d’un pays entier."
+  },
+  "log-104-verification-acquis-v008-1": {
+    "theorySection": "4.5 Fonctions TTS",
+    "normal": "Une palette arrive en camion, reste une nuit au terminal, puis passe sur un train. Repérez les trois fonctions TTS dans cet exemple.",
+    "falc": "La palette voyage en camion.\nElle reste une nuit au terminal.\nOn la charge sur un train.\nOù voyez-vous le transport, le transbordement et le stockage ?",
+    "answer": "Le camion et le train assurent le transport. Le séjour au terminal est un stockage. Le passage du camion au train est un transbordement."
+  },
+  "log-104-verification-acquis-v008-2": {
+    "theorySection": "4.6 Le flux de marchandises : prestataire de services vs producteur",
+    "normal": "L’entreprise A revend des chaises telles quelles. L’entreprise B fabrique des chaises avec du bois. Distinguez négoce et production.",
+    "falc": "L’entreprise A achète des chaises et les revend.\nB fabrique des chaises avec du bois.\nQui fait du négoce ?\nQui produit les chaises ?",
+    "answer": "A fait du négoce. Elle revend les chaises sans les transformer. B est le producteur car elle transforme le bois en chaises."
+  },
+  "log-104-verification-pdf-0593-v083": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "Remettez ces six opérations dans l’ordre, de l’entrée au dépôt à la remise au client. Emballage, réception, prélèvement, livraison, stockage, contrôle de réception.",
+    "falc": "Suivez le trajet du dépôt au client.\nRemettez ces étapes dans l’ordre.\nEmballage, réception, prélèvement, livraison, stockage, contrôle de réception.\nÉcrivez les six étapes."
+  },
+  "log-104-verification-pdf-0596-v084": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "Suivez les flèches du schéma de distribution. Nommez les étapes 1 à 4 avant l’emballage et la livraison.",
+    "falc": "Observez les flèches.\nLes deux dernières étapes sont déjà écrites.\nÉcrivez le nom des étapes 1, 2, 3 et 4."
+  },
+  "log-104-verification-pdf-0597-v084": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "Le stockage et la préparation figurent déjà sur le schéma. Nommez les étapes 1, 2, 5 et 6.",
+    "falc": "Suivez les flèches du dessin.\nLes cases 3 et 4 sont déjà remplies.\nÉcrivez le nom des étapes 1, 2, 5 et 6.",
+    "markers": [
+      1,
+      2,
+      5,
+      6
+    ]
+  },
+  "log-104-verification-pdf-0598-v084": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "À partir des deux premières opérations du schéma, retrouvez les étapes 3 à 6 du parcours des articles.",
+    "falc": "Les cases 1 et 2 sont déjà remplies.\nSuivez les flèches.\nÉcrivez le nom des étapes 3, 4, 5 et 6.",
+    "markers": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "log-104-verification-pdf-0698-v085": {
+    "theorySection": "4.3 Distribution",
+    "normal": "En quoi consiste la distribution physique d’un produit déjà fabriqué ?",
+    "falc": "Un produit est prêt à partir.\nQue faut-il organiser et faire pour que le client le reçoive ?"
+  },
+  "log-104-verification-pdf-0706-v085": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Le fournisseur prépare un lot séparé pour chaque magasin. Comment nommez-vous cette opération ?",
+    "falc": "Trois magasins commandent des produits.\nLe fournisseur prépare un groupe de colis pour chaque magasin.\nQuel est le nom de cette opération ?"
+  },
+  "log-104-verification-pdf-0707-v085": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Expliquez comment un fournisseur prépare et identifie les lots pour plusieurs magasins, à partir des quantités demandées.",
+    "falc": "Plusieurs magasins ont passé commande.\nQue vérifiez-vous pour chaque magasin ?\nComment formez-vous les lots ?\nQue marquez-vous sur chacun ?"
+  },
+  "log-104-verification-pdf-0708-v085": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Des colis sont déjà groupés par magasin. À quelles conditions leur passage par une plateforme correspond-il au cross-docking ?",
+    "falc": "Les lots sont prêts pour chaque magasin.\nIls arrivent sur une plateforme.\nOù vont-ils ensuite ?\nQue faut-il éviter pour parler de cross-docking ?"
+  },
+  "log-104-verification-pdf-0713-v085": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Citez quatre opérations de distribution physique, de l’entrepôt à la remise au client.",
+    "falc": "Les articles sont dans le dépôt.\nIls doivent arriver chez le client.\nNommez quatre tâches de distribution sur ce parcours."
+  },
+  "log-104-verification-pdf-0758-v086": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Définissez l’allotissement par destination et précisez comment identifier les lots avant leur départ.",
+    "falc": "Que veut dire « allotissement par destination » ?\nComment regroupez-vous les produits ?\nComment marquez-vous chaque lot ?"
+  },
+  "log-104-verification-pdf-0765-v086": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Définissez le cross-docking en décrivant le trajet des marchandises dans la plateforme et le rôle du stock.",
+    "falc": "Que signifie « cross-docking » ?\nOù vont les colis après leur arrivée ?\nEntrent-ils dans le stock de la plateforme ?"
+  },
+  "log-104-verification-pdf-0773-v086": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "Une cliente commande des chaussures en ligne. Citez quatre opérations logistiques qui concernent sa commande.",
+    "falc": "Une cliente achète des chaussures sur Internet.\nQue fait l’équipe du dépôt pour cette commande ?\nCitez quatre tâches."
+  },
+  "log-104-verification-pdf-0766-v086": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Cochez le parcours correspondant à un transbordement direct, aussi appelé cross-docking.",
+    "falc": "Lisez les trois parcours proposés.\nQuel parcours décrit le cross-docking ?\nCochez une seule réponse."
+  },
+  "log-104-verification-pdf-0769-v086": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "Dans une boutique en ligne, cochez les tâches de l’équipe logistique. La comptabilité est assurée par un autre service.",
+    "falc": "Vous travaillez au dépôt d’une boutique en ligne.\nUn autre service gère la comptabilité.\nCochez toutes les tâches de votre équipe."
+  },
+  "log-104-verification-pdf-0906-v088": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "Les articles ont été contrôlés à la réception. Quelles sont les deux grandes étapes suivantes avant l’emballage et l’envoi d’une commande sur stock ?",
+    "falc": "Les articles sont reçus et contrôlés.\nVous devez ensuite les garder au dépôt et servir une commande.\nNommez les deux étapes avant l’emballage."
+  },
+  "log-104-verification-pdf-0922-v088": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Une commande emballée a quitté le dépôt. Quelles opérations restent à effectuer jusqu’à sa remise au client ?",
+    "falc": "Le colis vient de quitter le dépôt.\nQue fait le transporteur jusqu’à ce que le client reçoive le colis ?"
+  },
+  "log-104-verification-pdf-0934-v088": {
+    "theorySection": "4.6.1 Flux de marchandises — Prestataires de services",
+    "normal": "Dans le tableau, indiquez dans l’ordre les deux étapes avant l’emballage et l’expédition, puis l’opération qui suit le départ.",
+    "falc": "Le tableau concerne l’emballage et l’envoi d’une commande sur stock.\nÉcrivez les deux étapes avant l’emballage.\nÉcrivez ensuite ce qui suit le départ du colis."
+  },
+  "log-104-verification-pdf-1781-v099": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Une personne achète un appareil pour son propre usage. Cochez le terme qui désigne cette personne.",
+    "falc": "Une personne achète une lampe pour sa maison.\nComment appelle-t-on cette personne ?\nCochez la bonne réponse."
+  },
+  "log-104-verification-pdf-1782-v099": {
+    "theorySection": "4.5.2 TTS — Transbordement (manutention)",
+    "normal": "Un lot passe d’un camion à un autre. Quelles sont les deux opérations de ce transbordement ?",
+    "falc": "Un camion arrive avec des caisses.\nElles repartent dans un autre camion.\nQue faites-vous avec les caisses sur le premier camion ?\nEt sur le deuxième ?"
+  },
+  "log-104-verification-pdf-1790-v099": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Nommez quatre modes de transport utilisés pour les marchandises.",
+    "falc": "Des marchandises voyagent de différentes façons.\nÉcrivez quatre modes de transport."
+  },
+  "log-104-verification-pdf-1791-v099": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Comment nommez-vous le commerce qui vend les marchandises au client final dans un magasin ?",
+    "falc": "Un magasin vend des articles aux personnes qui vont les utiliser.\nComment s’appelle cette forme de commerce ?"
+  },
+  "log-104-verification-pdf-1797-v099": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Vous choisissez entre deux modes de transport pour le même envoi. Citez trois critères de comparaison.",
+    "falc": "Vous devez livrer les mêmes colis.\nVous pouvez choisir entre deux moyens de transport.\nQuels points comparez-vous ?\nDonnez trois critères."
+  },
+  "log-104-verification-pdf-1803-v099": {
+    "theorySection": "Chaîne de processus (rappel)",
+    "normal": "Quel flux permet d’organiser et de suivre le déplacement des produits ? Cochez la bonne réponse.",
+    "falc": "Vous suivez un colis de la commande à la livraison.\nQuel flux vous aide à organiser et à suivre ce trajet ?\nCochez une réponse."
+  },
+  "log-104-verification-pdf-1805-v099": {
+    "theorySection": "4.5.1 TTS — Transport",
+    "normal": "Deux transports offrent le même prix, le même délai et la même sécurité. Quel critère tient compte de l’énergie consommée et des émissions ?",
+    "falc": "Le prix, le délai et la sécurité sont les mêmes.\nVous comparez l’énergie utilisée et les émissions.\nQuel critère étudiez-vous ?\nCochez une réponse."
+  },
+  "log-104-verification-pdf-1829-v100": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Quel est le but de la distribution dans la chaîne logistique ?",
+    "falc": "Les produits sont fabriqués.\nÀ quoi sert la distribution pour le client ?"
+  },
+  "log-104-verification-pdf-2615-v108": {
+    "theorySection": "4.3 Distribution",
+    "normal": "Une notice accompagne le produit livré. Quel type d’erreur peut-elle éviter au client ?",
+    "falc": "Un client lit la notice avant de monter son produit.\nQuelle erreur peut-il éviter ?\nDonnez un exemple."
+  },
+  "log-616-verification-pdf-0830-v086": {
+    "theorySection": "16.8–16.9 Tri colis (Poste)",
+    "normal": "Nommez les étapes 2, 4, 6 et 8 du tri des colis. Voici les autres repères. 1. Réception · 3. Mise sur un plateau · 5. Collecte dans le support · 7. Expédition.",
+    "falc": "Suivez les flèches du tri des colis.\nVoici les étapes déjà connues.\n1. Réception · 3. Mise sur un plateau\n5. Collecte dans le support · 7. Expédition\nÉcrivez les étapes 2, 4, 6 et 8.",
+    "markers": [
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "log-616-verification-pdf-0831-v086": {
+    "theorySection": "16.8–16.9 Tri colis (Poste)",
+    "normal": "Nommez les étapes 1, 3, 5 et 7 du tri des colis. Voici les autres repères. 2. Identification automatique · 4. Dépose à la sortie de tri · 6. Regroupement par destination · 8. Traitement manuel du colis non reconnu.",
+    "falc": "Suivez les flèches du tri des colis.\nVoici les étapes déjà connues.\n2. Identification automatique · 4. Dépose à la sortie de tri\n6. Regroupement par destination\n8. Traitement manuel du colis non reconnu\nÉcrivez les étapes 1, 3, 5 et 7.",
+    "markers": [
+      1,
+      3,
+      5,
+      7
+    ]
+  },
+  "log-616-verification-pdf-0832-v086": {
+    "theorySection": "16.8–16.9 Tri colis (Poste)",
+    "normal": "Nommez les étapes 2, 3, 6 et 7 du tri des colis. Voici les autres repères. 1. Réception · 4. Dépose à la sortie de tri · 5. Collecte dans le support · 8. Traitement manuel du colis non reconnu.",
+    "falc": "Suivez les flèches du tri des colis.\nVoici les étapes déjà connues.\n1. Réception · 4. Dépose à la sortie de tri\n5. Collecte dans le support\n8. Traitement manuel du colis non reconnu\nÉcrivez les étapes 2, 3, 6 et 7.",
+    "markers": [
+      2,
+      3,
+      6,
+      7
+    ]
+  },
+  "log-616-verification-pdf-0833-v086": {
+    "theorySection": "16.8–16.9 Tri colis (Poste)",
+    "normal": "Nommez les étapes 1, 4, 5 et 8 du tri des colis. Voici les autres repères. 2. Identification automatique · 3. Mise sur un plateau · 6. Regroupement par destination · 7. Expédition.",
+    "falc": "Suivez les flèches du tri des colis.\nVoici les étapes déjà connues.\n2. Identification automatique · 3. Mise sur un plateau\n6. Regroupement par destination · 7. Expédition\nÉcrivez les étapes 1, 4, 5 et 8.",
+    "markers": [
+      1,
+      4,
+      5,
+      8
+    ]
+  }
+}

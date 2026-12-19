@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { DraftCorrection } from './draft-correction'
 import { renderMathInstruction, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
@@ -613,6 +614,17 @@ function TheoryBlockContent({ block, study = false }: { block: GrammarTheoryBloc
     )
   }
   if (block.kind === 'list') {
+    if (block.logistiqueGuide) return (
+      <div className="logistique-study" data-step={block.logistiqueGuide}>
+        {block.items.map((text, index) => {
+          const word = block.logistiqueGuide === 'words' && /^\{g\}(.+?)\{\/g\} (.+)$/u.exec(text)
+          if (word) return <div key={index} className="logistique-study-word"><strong>{word[1]}</strong><span>{word[2]}</span></div>
+          return <div key={index}>{block.logistiqueGuide === 'trial' || block.logistiqueGuide === 'discovery'
+            ? renderActivityPrompt(text) : <TheoryRichText text={text} />}</div>
+        })}
+        {block.logistiqueGuide === 'trial' && <div className="logistique-study-line" aria-hidden="true" />}
+      </div>
+    )
     return (
       <TheoryExamplesView
         label={block.title?.trim() || 'Exemples'}
@@ -799,7 +811,7 @@ function LogistiqueResponseFields({ response, answer, show }: { response: Logist
     return <div className="logistique-response-fields">{fields.map(line)}</div>
   }
   return <ol className={`logistique-numbered-lines${response.columns === 2 ? ' is-two-columns' : ''}`}>
-    {response.answers.map((value, index) => <li key={index}>
+    {response.answers.map((value, index) => <li key={index} value={response.markers?.[index]}>
       {show ? line(value, 0) : Array.from({ length: response.linesPerAnswer ?? 1 }, (_, lineIndex) => line('', lineIndex))}
     </li>)}
   </ol>
@@ -1196,6 +1208,7 @@ function ProblemCalculationField({ draftGrid, overlay, solution }: { draftGrid: 
   return <div className="problem-field">
     <span className="field-label">Calcul</span>
     <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
+      <FrameNumber />
       {calculation && (overlay ? <DraftCorrection>{calculation}</DraftCorrection> : calculation)}
     </div>
   </div>
@@ -1231,12 +1244,13 @@ export function ProblemBlock({
   if (item.geometryStory) {
     const story = item.geometryStory
     const area = story.source.type === AREA_STORIES
-    const hasDimensions = area ? story.plan.dimensions : story.plan.measurements
+    const volume = 'volumePlan' in story
+    const hasDimensions = volume || (area ? story.plan.dimensions : story.plan.measurements)
     const savedNumbers = showHelp && !hasDimensions && geometryStoryNumberSource(item)
     const illustratedStory = savedNumbers ? savedNumbers.build(savedNumbers.values)?.geometryStory ?? story : story
     const multiple = story.parts.length > 1
     return <div className="problem-block geometry-story" data-math-problem data-story-multiple={multiple || undefined}
-      data-area-story={area || undefined} data-story-perimeter={!area || undefined}>
+      data-area-story={area || undefined} data-story-perimeter={!area && !volume || undefined}>
       <div className="geometry-story-intro" data-with-plan={showHelp || undefined}>
         <p className="problem-prompt" data-problem-presentation={textLevel}>
           {paragraph ? <GroupedProblemPrompt text={story.a2} paragraph /> : story.falc.map((line, index) => (
@@ -1475,6 +1489,7 @@ export function EquationBlock({
         className={`draft-pad${item.equationIsolate ? ' draft-pad-short' : ''} ${draftGrid ? 'with-grid' : 'plain'}`}
         aria-label="Zone de développement"
       >
+        <FrameNumber />
         {show && development.length > 0 ? (
           <DraftCorrection><EquationCorrectionLines lines={development} operations={operations} /></DraftCorrection>
         ) : null}

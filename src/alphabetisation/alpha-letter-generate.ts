@@ -16,12 +16,12 @@ import {
   syllableBlockRows,
 } from '@/francais/soutien/gen-kind-helpers'
 import type { SoutienGenerateOptions } from '@/francais/soutien/generate-options'
-import { introductoryWords, type1Words } from '@/francais/soutien/type1-words'
+import { introductoryWords } from '@/francais/soutien/type1-words'
 import type { SoutienVowelBank } from '@/francais/soutien/banks'
 import { soutienAudioFor } from '@/francais/soutien/audio'
 import { addAudioOrderSeries, defaultAudioOrderCapacity } from '@/francais/soutien/audio-order'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
-import { lessonSyllableHits } from '@/francais/soutien/phoneme'
+import { lessonSyllableHits, lessonWordsForText } from '@/francais/soutien/phoneme'
 import { pick, shuffle, type Rng } from '@/math/rng'
 import type { Difficulty } from '@/math/types'
 import type { AlphaLetterKindId } from './letter-kinds'
@@ -33,12 +33,15 @@ function soulignerWords(
   upper: boolean,
   fromVocabulary?: readonly string[],
 ): AlphaBatch {
-  const pool = shuffle(rng, [...(fromVocabulary ?? type1Words(bank, rng, 9))]).slice(0, count)
+  // Réinvestir les cartes de la fiche, puis compléter si on demande plus de mots.
+  const familiar = fromVocabulary ?? introductoryWords(bank, rng, 12)
+  const normalize = (word: string) => displayVocabLabel(word).toLocaleLowerCase('fr-FR')
+  const selected = new Set(shuffle(rng, familiar.map(normalize)))
+  const extra = [...new Set(lessonWordsForText(bank).map(normalize))].filter(word => !selected.has(word))
+  const pool = [...selected]
+  if (count > pool.length) pool.push(...shuffle(rng, extra).slice(0, count - pool.length))
   const letter = upper ? bank.letterUpper : bank.letterLower
-  const words = pool.map((w) => {
-    const d = displayVocabLabel(w)
-    return upper ? d.toLocaleUpperCase('fr-FR') : d.toLocaleLowerCase('fr-FR')
-  })
+  const words = pool.slice(0, count).map(word => upper ? word.toLocaleUpperCase('fr-FR') : word)
   const instruction = bank.id === 'e'
     ? upper ? 'Soulignez E, EU, Œ ou ŒU quand vous entendez le son E.'
       : 'Soulignez e, eu, œ ou œu quand vous entendez le son E.'
@@ -46,10 +49,12 @@ function soulignerWords(
   return {
     instruction,
     preferredColumns: 1,
+    bankQuestionCap: selected.size + extra.length,
     items: [
       {
         layout: 'mark-letter',
         markLetterWords: words,
+        themeSound: bank.sound,
         themeGraphemes: [...bank.graphemes],
         answer: words.join(' · '),
       },

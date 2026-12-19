@@ -1,4 +1,4 @@
-import { AREA_STORIES, PERIMETER_STORIES } from './geometry-story-problems'
+import { PERIMETER_STORIES } from './geometry-story-problems'
 import { ROOT_OPERATIONS } from './root-practice'
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
 import { POWER_OPERATIONS } from './power-templates'
@@ -31,13 +31,13 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics; algebra?: boolean; margins?: WorksheetMargins; blockGap?: number }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
-  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 410 : 675
+  if (item.measurementWorkshop?.hiddenPerimeter) return a5 ? 435 : 700
   if (item.compositeScene && block.exerciseType === 'perimetres-composees') return a5 ? 385 : 493
   if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 85
   if (item.townMap) return a5 ? 365 : 530
   if (item.parkPerimeter) return a5 ? 375 : 550
   if (item.geometryStory?.source.type === PERIMETER_STORIES) return a5 ? 370 : 488
-  if (item.geometryStory?.source.type === AREA_STORIES) {
+  if (item.geometryStory) {
     const textAndWork = item.geometryStory.parts.length > 1 ? (a5 ? 223 : 285) : (a5 ? 164 : 207)
     return textAndWork + (block.problemHelp ? (a5 ? 183 : 265) : 0)
   }

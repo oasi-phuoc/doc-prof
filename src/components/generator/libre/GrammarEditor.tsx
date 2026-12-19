@@ -1,4 +1,4 @@
-import { ActivityQuestions, UnlockedQuestionsRefresh } from '../ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh } from '../ActivityQuestions'
 import { isGrammarSnapshot } from '@/grammaire/curriculum/validation'
 import type { GrammarChoice, GrammarQuestion, GrammarSnapshot, GrammarUnit } from '@/grammaire/curriculum/types'
 import type { ChangeEvent, ReactNode } from 'react'
@@ -91,7 +91,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
         <b>Questions</b>
         {onRegenerate && locked.length < selection.questions.length && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} label="Régénérer les unités déverrouillées" />}
       </div>
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne de l’activité</span>
         <input className="libre-line-input" value={fields[`${activityId}:instruction`] ?? selection.instruction}
           aria-invalid={fields[`${activityId}:instruction`] !== undefined} data-applied-value={selection.instruction}
@@ -102,7 +102,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
           }} />
         {fields[`${activityId}:instruction`] !== undefined &&
           <span className="libre-field-error" role="alert">Saisissez une consigne.</span>}
-      </label>
+      </label></ActivityInstruction>
       {selectableSupports.length > 1 && <details className="libre-theory-block">
         <summary>{supportLabel}</summary>
         <ul className="tcf-bank-question-list" aria-label={supportLabel}>

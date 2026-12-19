@@ -1,3 +1,4 @@
+import { WorkshopSettings } from './LogistiqueWorkshopSettings'
 import { LayoutFields } from './ActivitySections'
 import { hasThreeRootColumns } from '@/math/root-practice'
 import { hasThreePowerColumns } from '@/math/power-templates'
@@ -33,22 +34,24 @@ import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/mat
 import { worksheetBlockColumns, worksheetColumnCapacity, worksheetColumnChoices } from '@/math/worksheet-columns'
 import { SYMMETRY_WORKSHOP } from '@/math/geometry-workshop'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
-import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, selectableRealMapPlans } from '@/math/real-map-catalog'
+import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapGrid, realMapPlan } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
 import { TOWN_MAP } from '@/math/town-map'
 import { TownMapFields } from './TownMapFields'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresentationLabels,
-  logistiqueTheoryOptionLabels, logistiqueTheoryOptions, logistiqueType } from '@/logistique/catalog'
-import { logistiqueHasFalc, logistiqueHasSummary, logistiqueHasTheoryOption, logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
+  logistiqueType } from '@/logistique/catalog'
+import { LogistiqueTheoryFields } from './LogistiqueTheoryFields'
+import { logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
 import { applyLogistiqueWording, logistiqueWordingMode } from '@/logistique/wording'
 import { SelectBox } from './SelectBox'
 import { FieldHelp } from './FieldHelp'
 import { supportsActivityQuestionCount } from './activity-settings'
 import { isSocieteType } from '@/societe/types'
 import { isSanteType } from '@/sante/types'
-import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
+import { isBodyListening, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
 import { isSanteOrderType } from '@/sante/phrases'
 import { santeReadingBank } from '@/sante/reading'
+import { fleActivity } from '@/fle/catalog'
 import { isAcmType } from '@/acm/types'
 import {
   blockPointsTotal,
@@ -272,8 +275,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const quantityId = useId()
   const [formatNotice, setFormatNotice] = useState('')
   const santeReading = Boolean(santeReadingBank(activeBlock.exerciseType))
-  if (soutienKind === 'memo-son' || isAcmType(activeBlock.exerciseType) ||
-    isSanteType(activeBlock.exerciseType) && !santeReading && !isSanteOrderType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
+  const fle = fleActivity(activeBlock.exerciseType)
+  if (fle && fle.kind !== 'drill' || soutienKind === 'memo-son' || isAcmType(activeBlock.exerciseType) ||
+    isSanteType(activeBlock.exerciseType) && !santeReading && !isSanteOrderType(activeBlock.exerciseType) && !isBodyListening(activeBlock.exerciseType) &&
       !santePracticeForType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)
   const countsGroups = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'groupes-de-dix'
@@ -316,8 +320,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     : activeBlock.exerciseType === 'tcm-csc-ex19' ? 'Formes dont on écrit les coordonnées.'
     : activeBlock.exerciseType === 'tcm-csc-ex20' ? 'Formes à placer, 1 point chacune.'
     : null
-  const quantityHelp = activeBlock.exerciseType.startsWith('logistique-pq-')
-    ? `Choisissez ${maxQuestions} pour afficher toutes les questions de ce sujet.`
+  const quantityHelp = activeBlock.exerciseType.startsWith('logistique-pq-') && activeBlock.exerciseType.endsWith('-entretien')
+    ? `5 questions par étape. Choisissez ${maxQuestions} pour toutes les afficher.`
     : cscQuestionHint ?? (isSoutienRelier ? 'Les mots proviennent du type 1 de la banque.'
     : soutienKind && (!isSoutienCompleter || !activeBlock.soutienCompleterLibre) ? SOUTIEN_COUNT_HELP[soutienKind] : undefined)
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
@@ -380,12 +384,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const selectedColumns = printable ? worksheetBlockColumns(printable) : activeBlock.columns ?? 1
   const logistics = logistiqueType(activeBlock.exerciseType)
   const isLogistiqueTheory = logistics?.kind === 'theorie'
-  const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
-  const hasSummary = isLogistiqueTheory && logistiqueHasSummary(activeBlock.exerciseType, activeBlock.logistiqueBankRevision)
-  const theoryOptions = isLogistiqueTheory ? logistiqueTheoryOptions.filter((option) =>
-    logistiqueHasTheoryOption(activeBlock.exerciseType, option, activeBlock.logistiqueBankRevision)) : []
-  const hasFalc = isLogistiqueTheory && logistiqueHasFalc(activeBlock.exerciseType, activeBlock.logistiqueBankRevision)
-  const theoryViews = ['complet', 'resume', ...(hasFalc ? ['falc'] as const : []), ...theoryOptions] as const
   const presentation = logistiquePresentationFor(activeBlock)
   const supportsPresentation = (logistics?.kind === 'verification' || logistics?.kind === 'maths' || logistics?.kind === 'situation') &&
     !(evalMode && activeBlock.logistiqueEvaluation?.mode === 'histoire')
@@ -458,11 +456,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     })
   }
   const mapPlan = activeBlock.exerciseType === REAL_MAP_TYPE ? realMapPlan(activeBlock.realMapId) : undefined
-  const mapSeries = realMapFamilies.find(({ id }) => id === mapPlan?.family)
   const mapSeparatePages = activeBlock.realMapSeparatePages ?? (mapPlan?.family === 'europe' || mapPlan?.family === 'world')
 
   return (
     <>
+              {logistics?.kind === 'atelier' && <WorkshopSettings block={activeBlock} type={logistics} update={updatePage} />}
               <div className="activity-settings-pair activity-quantity-fields">
               {isClosest && <label className="select-shell">
                 <span>Questions</span>
@@ -487,7 +485,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   onChange={event => updatePage({ ...clearLibreContentFreeze(), solidPlanPiles: solidPlanPileCount(event.currentTarget.valueAsNumber) })} />
               </label>}
               {gridTasks || countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
-              (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
+              (isBodyListening(activeBlock.exerciseType) ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
               (canChooseGrammarStatements && (libreMode || activeBlock.grammarCoStatementSelection)) ||
@@ -586,8 +584,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     choices={[1, 2]} value={activeBlock.columns ?? 1} onChange={columns => updatePage({ columns })} />
                 )}
                 {isAlphaMotsCols && <ColumnsToggle label="Colonnes" choices={[3, 4]} value={activeBlock.columns ?? 3}
-                  help={activeBlock.soutienMotsLibre ? undefined : 'Trois colonnes donnent neuf mots. Quatre colonnes donnent douze mots.'}
-                  onChange={columns => updatePage({ columns, ...(activeBlock.soutienMotsLibre ? {} : { count: columns * 3 }) })} />}
+                  help={activeBlock.soutienMotsLibre ? undefined : 'Répartissez les douze mots sur trois ou quatre colonnes.'}
+                  onChange={columns => updatePage({ columns, ...(activeBlock.soutienMotsLibre ? {} : { count: 12 }) })} />}
                 {isAlphaSyllabeTableCols && <ColumnsToggle label="Colonnes" choices={[4, 5, 6]}
                   value={activeBlock.columns ?? 5} onChange={columns => updatePage({ columns })} />}
                 {isAlphaPrononcerCols && <ColumnsToggle label="Colonnes" choices={[1, 2]}
@@ -652,20 +650,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               {activeBlock.exerciseType === TOWN_MAP && <TownMapFields block={activeBlock} updatePage={updatePage} />}
               {mapPlan && (
                 <>
-                  <SelectBox label="Série de plans" value={mapSeries?.id ?? 'legacy'} onChange={(family) => {
-                    const first = selectableRealMapPlans.find(plan => plan.family === family)
-                    if (first) updatePage({ realMapId: first.id, realMapQuestionSelection: undefined, realMapTwin: undefined,
-                      libreItems: undefined, libreInstruction: undefined })
-                  }}>
-                    {!mapSeries && <option value="legacy">Plan enregistré</option>}
-                    {realMapFamilies.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-                  </SelectBox>
-                  <SelectBox label="Lieu du plan" value={mapPlan.id}
-                    onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, realMapQuestionSelection: undefined, realMapTwin: undefined,
-                      libreItems: undefined, libreInstruction: undefined })}>
-                    {!selectableRealMapPlans.some(plan => plan.id === mapPlan.id) && <option value={mapPlan.id}>{mapPlan.label}</option>}
-                    {selectableRealMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-                  </SelectBox>
                   <LayoutFields><SelectBox label="Mise en page du plan" value={mapSeparatePages ? 'separate' : 'combined'}
                     onChange={value => updatePage({ realMapSeparatePages: value === 'separate' })}>
                     <option value="combined">Plan et questions sur la même page</option>
@@ -1330,40 +1314,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {isLogistiqueTheory && (hasSummary || hasFalc || theoryOptions.length > 0 || libreMode && theoryView === 'resume') && (
-                <div className="mode-toggle-block">
-                  <b>Version de la théorie</b>
-                  <div className={`mode-toggle is-${Math.min(theoryViews.length, 3)}`} role="group" aria-label="Version de la théorie">
-                    {theoryViews.map((view) => (
-                      <button
-                        key={view}
-                        type="button"
-                        className={[theoryView === view ? 'active' : '',
-                          theoryViews.length > 3 && theoryOptions.some((option) => option === view) ? 'logistique-theory-option' : '',
-                        ].filter(Boolean).join(' ')}
-                        aria-pressed={theoryView === view}
-                        disabled={view === 'resume' && !hasSummary}
-                        onClick={() => {
-                          if (view === theoryView) return
-                          if (activeBlock.libreItems?.length &&
-                            !window.confirm('Changer de version et remplacer le contenu personnalisé de cette activité ?')) return
-                          updatePage({
-                            logistiqueTheoryView: view,
-                            columns: 1,
-                            libreItems: undefined,
-                            libreInstruction: undefined,
-                            tcfPageBreakAfter: undefined,
-                          })
-                        }}
-                      >
-                        {view === 'complet' ? 'Complet' : view === 'resume' ? 'Résumé' : view === 'falc' ? 'FALC' : logistiqueTheoryOptionLabels[view]}
-                      </button>
-                    ))}
-                  </div>
-                  {!hasSummary && <small className="muted">Résumé indisponible dans cette révision.</small>}
-                </div>
-              )}
-
+              {isLogistiqueTheory && <LogistiqueTheoryFields block={activeBlock} update={updatePage} />}
     </>
   )
 }

@@ -43,11 +43,11 @@ import { isMultiplicationPicturePractice, MULTIPLICATION_PICTURE_QUESTION_LIMIT,
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType, updateSavedSubtractionTheory } from './subtraction-theory'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
-import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
+import { generateLogistiquePq, interviewPages } from '@/logistique-pq/generate'
 import { logistiquePqInterviewDocuments, logistiquePqInterviewSubject, logistiquePqWorkDetails } from '@/logistique-pq/catalog'
 import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
-import { isMathProblemHelpType } from './problem-help'
+import { isMathProblemHelpType, problemImages } from './problem-help'
 import { problemTextLevelFor } from './problem-statement'
 import { geometryStoryItems, isGeometryStoryProblem, reviseSavedGeometryStory } from './geometry-story-problems'
 import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
@@ -77,6 +77,7 @@ import { keyDoorCounts, keyDoorInstruction } from './key-doors'
 import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, isBagArithmetic, isFishingPractice, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingPractice, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, readProblemPrompt, UNDERSTAND_PROBLEM } from './problem-study'
 import { COLUMN_GRID_GAP } from './activity-spacing'
+import { CFR_PLAN_TYPE } from './swiss-routes'
 import { MEASUREMENT_RULER, REAL_MAP_TYPE, RULER_QUESTIONS_PER_SHEET } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
 import { realMapPlan } from './real-map-catalog'
@@ -115,6 +116,9 @@ import { paginateSoutienAudioA5 } from '@/francais/soutien/audio-pagination'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
+import { alphaFicheTitle, findAlphaByBankId } from '@/alphabetisation/themes'
+import { soutienFicheTitle } from '@/francais/soutien/series'
+import { findSoutienByBankId } from '@/francais/soutien/themes'
 import { FORMES_VOCABULARY, isMathTopicGlossary, mathGlossaryBank } from './glossary-banks'
 import { excludedShapeVocabularyIds } from './geometry-glossary-content'
 import { alphaPhraseOrderItem, tryGenerateAlphabetisationBatch } from '@/alphabetisation/generate'
@@ -135,6 +139,8 @@ import { refreshCscCeSupport } from '@/tcf/ce-falc'
 import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { collectCorrigeAudioSrcs } from '@/tcf/download-audios'
 import { grammarScenarioFor, paginateGrammarScenario } from '@/grammaire/exercises/parcours'
+import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
+import { generateFle } from '@/fle/generate'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { splitGradedGrammarPages } from '@/grammaire/curriculum/pagination'
@@ -149,7 +155,7 @@ import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SAN
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
-import { normalizeSchoolPage } from '@/vie-scolaire/legacy'
+import { normalizeSchoolPage, retainedSchoolSupport } from '@/vie-scolaire/legacy'
 import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isTcmCfrConsignesType, TCM_CFR_MAX_SCORE } from '@/tcm-cfr/test'
 import { tryGenerateTcmCscBlock } from '@/tcm-csc/generate'
@@ -230,6 +236,12 @@ const algebraAnswerBelowTypes = new Set([
 ])
 
 function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed): ActivityDraw {
+  const sourceDomain = fleSourceDomain(config.domain, config.exerciseType)
+  if (isFleDomain(sourceDomain)) return generateFle(config, seed)
+  const fleLevel = isFleDomain(config.domain) ? fleLevelForDomain(config.domain) : undefined
+  const savedSchoolSupport = sourceDomain === 'vie-scolaire' ? retainedSchoolSupport(config) : undefined
+  if (sourceDomain !== config.domain) config = { ...config, domain: sourceDomain,
+    topic: exerciseTypeById[config.exerciseType]?.topic ?? config.topic }
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
   if (config.domain === LOGISTIQUE_PQ_DOMAIN) return generateLogistiquePq(config, seed)
   const rng = createRng(seed)
@@ -377,9 +389,9 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       items: societe.items,
     }
   }
-  const school = tryGenerateVieScolaireBlock(config, rng)
+  const school = tryGenerateVieScolaireBlock(config, rng, fleLevel, savedSchoolSupport)
   if (school) return { title: fallbackTitle, ...school }
-  const sante = tryGenerateSanteBlock(config, rng)
+  const sante = tryGenerateSanteBlock(config, rng, fleLevel)
   if (sante) return { title: fallbackTitle, ...sante }
   const acm = tryGenerateAcmBlock(config)
   if (acm) {
@@ -801,6 +813,7 @@ export function buildPage(
   const activityParts = pageActivityParts(page, seed, activityCache)
   let exerciseCursor = startExercise
   const built: WorksheetBlock[] = activityParts.map(({ block, sourceIndex, documentIndex }, index) => {
+    const sourceDomain = fleSourceDomain(page.domain, block.exerciseType)
     const source = soutienSources.get(soutienSourceKey(page, block.exerciseType))
     const soutienSourceWords = source && {
       ...(source.type1 && { soutienType1Words: [...source.type1] }),
@@ -830,7 +843,7 @@ export function buildPage(
     const logisticsQuestions = Boolean(logistics) && !isLogistiqueReferenceType(block.exerciseType)
     const isMathTheory = Boolean(mathTheoryTopic(block.exerciseType))
     const isTopicGlossary = isMathTopicGlossary(block.exerciseType)
-    const isTheory = isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType) || isSanteTheoryType(block.exerciseType)
+    const isTheory = Boolean(result.items[0]?.flePage) || isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType) || isSanteTheoryType(block.exerciseType)
     const isJeux = block.exerciseType.startsWith('jeux-')
     const isTpmConsignes = isInfoPageType(block.exerciseType)
     const cfrSupport = result.items[0]?.tcf
@@ -942,7 +955,7 @@ export function buildPage(
       block.exerciseType === pictureMathTypes.paths &&
         savedInstruction === 'Calcule les soustractions. Lis le nombre sous chaque animal. Colorie son chemin jusqu’à son petit. Utilise une couleur différente pour chaque animal.'
     const libre =
-      !structuredCfrReading && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
+      block.exerciseType !== CFR_PLAN_TYPE && !structuredCfrReading && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
       Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
         ? {
             items: block.libreItems,
@@ -1053,10 +1066,19 @@ export function buildPage(
     const items = (coordinateChoiceBoard ? result.items.map((generated, index) => restoreQuadrantBoard(generated, displayedItems[index]))
       : [SNACK_TABLE, reperageExercises.positions].includes(block.exerciseType)
       ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
-      if (block.exerciseType === 'perimetres-composees' && originalItem.compositeScene?.labels.length === 0 &&
-        originalItem.compositeTemplate !== undefined) {
-        const replacement = compositeTemplateItem(originalItem.compositeTemplate, createRng(blockGenerationSeed + index), block.difficulty)
-        if (replacement) return { ...originalItem, ...replacement }
+      if (block.exerciseType === 'perimetres-composees' && originalItem.compositeScene) {
+        const scene = originalItem.compositeScene
+        if ((!originalItem.hideItemNumber || !scene.labels.length) && originalItem.compositeTemplate !== undefined) {
+          const replacement = compositeTemplateItem(originalItem.compositeTemplate, createRng(blockGenerationSeed + index), block.difficulty)
+          if (replacement && !scene.labels.length) return { ...originalItem, ...replacement }
+          // Reprendre uniquement les positions des cotes, en conservant les valeurs de la fiche enregistrée.
+          const model = replacement?.compositeScene
+          if (model?.outline === scene.outline && model.labels.length === scene.labels.length && model.labels.some(l => l.dimension)) {
+            const labels = model.labels.map((label, i) => ({ ...label, text: scene.labels[i]!.text }))
+            originalItem = { ...originalItem, compositeScene: { ...scene, labels, helpers: model.helpers } }
+          }
+        }
+        originalItem = { ...originalItem, hideItemNumber: true }
       }
       if (originalItem.conversionPractice?.kind === 'bridge' && originalItem.layout === 'text') {
         return { ...originalItem, ...conversionPracticeItem(originalItem.conversionPractice) }
@@ -1380,8 +1402,8 @@ export function buildPage(
         }
       }
       if (sanitized.tcf?.kind === 'ecriture' &&
-        (page.domain === 'santé' ||
-          (page.domain === 'vie-scolaire' || page.domain === 'société') && block.santePeLines !== undefined)) {
+        (sourceDomain === 'santé' ||
+          (sourceDomain === 'vie-scolaire' || sourceDomain === 'société') && block.santePeLines !== undefined)) {
         const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines ?? 12)))
         return { ...sanitized, tcf: { ...sanitized.tcf, nbLignes } }
       }
@@ -1452,8 +1474,8 @@ export function buildPage(
         if (page.domain === 'tcf-cfr') return { ...clean, tcf: {
           ...clean.tcf, ceCfr: true, ceFormat: block.tcfCeFormat ?? 'texte', ceTextFont: block.tcfCeTextFont,
         } }
-        if (page.domain === 'tcf-csc' || page.domain === 'tcf-b1' || page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
-          ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : 'texte'), ceTextFont: block.tcfCeTextFont,
+        if (page.domain === 'tcf-csc' || page.domain === 'tcf-b1' || sourceDomain === 'santé' || sourceDomain === 'société' || sourceDomain === 'vie-scolaire') return { ...clean, tcf: {
+          ...clean.tcf, ceFormat: block.tcfCeFormat ?? (sourceDomain === 'société' ? 'image' : 'texte'), ceTextFont: block.tcfCeTextFont,
           exercise: page.domain === 'tcf-csc' ? refreshCscCeSupport(clean.tcf.exercise) : clean.tcf.exercise,
         } }
         if (block.tcfCeTextFont) return { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }
@@ -1466,7 +1488,7 @@ export function buildPage(
     const placementReadingBreaks = tpfPlacementTask(block.exerciseType)?.competence === 'CE' && items.length > 4
       ? items.map((_, index) => index === 3)
       : undefined
-    const schoolBreaks = page.domain === 'vie-scolaire'
+    const schoolBreaks = sourceDomain === 'vie-scolaire'
       ? schoolPageBreaks(block.exerciseType, items.length, block.columns, page.worksheetPaper === 'a5')
       : undefined
     const tcfPageBreakAfter =
@@ -1484,7 +1506,9 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: page.domain === LOGISTIQUE_PQ_DOMAIN && block.libreInstruction != null
+      instruction: block.exerciseType === CFR_PLAN_TYPE
+        ? savedInstruction && !savedInstruction.includes('uniquement les coordonnées') ? savedInstruction : result.instruction
+        : page.domain === LOGISTIQUE_PQ_DOMAIN && block.libreInstruction != null
         ? block.libreInstruction
         : oldSuperpositionInstruction && block.geometryWorkshopVariant === 'retourner' &&
         items.some(item => !item.geometryWorkshop?.superposition) ? 'Cochez les figures que vous devez retourner pour les superposer au modèle.'
@@ -1545,12 +1569,15 @@ export function buildPage(
       exerciseType: block.exerciseType,
       intervalStep: boundsSteps[decimalBoundsExerciseType(block.exerciseType, block.numeracyVariant)],
       soutienSourceWords,
-      pointsPerQuestion: block.pointsPerQuestion,
+      // L’ancienne fiche comptait le plan comme une seule réponse à cinq points.
+      pointsPerQuestion: block.exerciseType === CFR_PLAN_TYPE && block.count === 1 && block.pointsPerQuestion === 5
+        ? 1 : block.pointsPerQuestion,
       correctionInstruction: block.correctionInstruction,
+      correctionPosition: block.correctionPosition,
       givens: libreGivens ?? result.givens,
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
-      problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
+      problemHelp: isMathProblemHelpType(block.exerciseType) ? problemImages(block) : undefined,
       problemTextLevel: page.domain === 'algèbre' || isGroupedProblem(block.exerciseType) || isGeometryStoryProblem(block.exerciseType)
         ? problemTextLevelFor(page.domain, block.exerciseType, block.problemTextLevel) : undefined,
       additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,
@@ -1577,9 +1604,14 @@ export function buildPage(
   const isTheoryPage =
     mathTheoryTopic(page.exerciseType) || isGrammarTheoryType(page.exerciseType) || isGrammaireTheoryType(page.exerciseType)
   const isTpmConsignesPage = isInfoPageType(page.exerciseType)
+  const memo = first?.items[0]?.soundMemo
+  const letter = memo && (page.domain === 'alphabetisation'
+    ? findAlphaByBankId(parseAlphaType(page.exerciseType)?.bankId ?? '')
+    : findSoutienByBankId(parseSoutienType(page.exerciseType)?.bankId ?? ''))
+  const memoTitle = letter && (page.domain === 'alphabetisation' ? alphaFicheTitle : soutienFicheTitle)(letter.letter)
   return {
     ...page,
-    title: first?.items[0]?.acm?.title ?? (page.domain === LOGISTIQUE_PQ_DOMAIN ? 'Entretien professionnel · Stockage'
+    title: memoTitle ?? first?.items[0]?.acm?.title ?? (page.domain === LOGISTIQUE_PQ_DOMAIN ? 'Entretien professionnel · Stockage'
       : isLogistiqueDomain(page.domain) ? logistiqueDocumentTitle([page], false, logistiqueEvaluation) : isTpmConsignesPage
       ? 'Informations'
       : isTheoryPage
@@ -1825,10 +1857,12 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
         block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
+      fleSourceDomain(page.domain, block.exerciseType) !== page.domain ||
+      Boolean(block.items[0]?.flePage) ||
       (isReadingChartExercise(block.exerciseType) && block.items.some(item => item.readingChart)) ||
       block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION ||
       block.exerciseType === CLASSIFY_ANGLES || block.exerciseType === FIGURE_PROPERTIES || block.exerciseType === TOWN_MAP || block.exerciseType === reperageExercises.positions || (!flowsWithMath(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
-      (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
+      ((block.exerciseType === REAL_MAP_TYPE || block.exerciseType === CFR_PLAN_TYPE) && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
       (block.problemHelp && !isGroupedProblem(block.exerciseType)) || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning || item.soundMemo) ||
@@ -1847,6 +1881,11 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           isContinuation: continuation,
           measureMathRows,
         }
+        if (isFleDomain(page.domain) || (page.domain === 'soutien-fr' && blocks.some(b => fleSourceDomain(page.domain, b.exerciseType) === 'grammaire'))) {
+          out.push(...(splitGradedGrammarPages(sheet) ?? [sheet]).flatMap(paginateCommunicationQuestions))
+          continuation = true
+          return
+        }
         const canSplitQuestions = ['grammaire', 'société', 'vie-scolaire'].includes(page.domain) || isTpfFamilyDomain(page.domain)
         out.push(...(canSplitQuestions && !blocks.some(hasFullPageContent) ? paginateCommunicationQuestions(sheet) : [sheet]))
         continuation = true
@@ -1861,6 +1900,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         else append(blocks)
       }
       let preceding: WorksheetBlock[] = []
+      const configIndex = index
       worksheet.blocks.forEach((block, index) => {
         const sourceBlockIndex = block.sourceBlockIndex ?? index
         if (!hasFullPageContent(block)) {
@@ -1869,6 +1909,35 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         }
         appendOrdinary(preceding)
         preceding = []
+        if (block.exerciseType === CFR_PLAN_TYPE && block.items[0]?.sionMap) {
+          append([{ ...block, sourceBlockIndex, realMapPart: 'map', items: block.items.slice(0, 1) }])
+          append([{ ...block, sourceBlockIndex, realMapPart: 'questions', items: block.items.slice(1), itemOffset: 1 }])
+          return
+        }
+        // Une fiche FLE peut alterner des leçons et des activités de plusieurs banques.
+        // Chaque banque pagine son propre bloc, sans perdre son index dans l'éditeur.
+        const sourceDomain = fleSourceDomain(page.domain, block.exerciseType)
+        if (sourceDomain !== page.domain && sourceDomain !== 'grammaire') {
+          const sheet = {
+            ...worksheet, domain: sourceDomain, exerciseType: block.exerciseType,
+            topic: exerciseTypeById[block.exerciseType]!.topic, title: block.title, instruction: block.instruction,
+            blocks: [{ ...block, sourceBlockIndex }], items: block.items, columns: block.columns,
+          }
+          const parts = sourceDomain === 'santé'
+            ? paginateSanteWorksheet(sheet, logisticsLayout?.a5 ?? page.worksheetPaper === 'a5')
+            : paginateCommunicationQuestions(sheet)
+          out.push(...parts.map(part => ({
+            ...part, domain: page.domain, configIndex, isContinuation: continuation || part.isContinuation,
+          })))
+          continuation = true
+          return
+        }
+        if (block.items[0]?.flePage) {
+          block.items.forEach((item, itemOffset) => {
+            append([{ ...block, sourceBlockIndex, itemOffset, items: [item] }])
+          })
+          return
+        }
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {
           const { family } = realMapPlan(block.items[0].sionMap.planId)
           const separatePages = pageBlocks(page)[sourceBlockIndex]?.realMapSeparatePages
@@ -1895,6 +1964,11 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             }])
             itemOffset += items.length
           }
+          return
+        }
+        if (sourceDomain === 'grammaire' && page.domain !== 'grammaire') {
+          // Une série partage la page. Seules les coupures de questions la divisent.
+          append([{ ...block, sourceBlockIndex }])
           return
         }
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
@@ -2116,23 +2190,27 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           })
         })
         if (workDetails) return
-        const questionTitle = interviewDocuments
-          ? configs[sourceBlockIndex]?.sheetTitle?.trim() || `Questions · ${logistiquePqInterviewSubject(block.exerciseType, configs[sourceBlockIndex]?.logistiquePqInterviewSubject).label}`
-          : block.title
-        const contentCount = block.items.length || (block.document ? 1 : 0)
-        for (let offset = 0; offset < contentCount; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
-          const items = block.items.slice(offset, offset + LOGISTIQUE_PQ_QUESTIONS_PER_PAGE)
+        const config = configs[sourceBlockIndex]
+        const pages = interviewPages(block.items)
+        if (!pages.length && block.document) pages.push({ items: [], offset: 0 })
+        for (const { items, offset } of pages) {
+          const step = items[0]?.logistiquePqStep
+          const heading = config?.sheetTitle?.trim() || 'Questions'
+          const questionTitle = interviewDocuments
+            ? `${heading} · ${step?.task ?? logistiquePqInterviewSubject(block.exerciseType, config?.logistiquePqInterviewSubject).label}`
+            : block.title
+          const continued = offset > 0 && block.items[offset - 1]?.logistiquePqStep?.taskId === step?.taskId
           out.push({
             ...worksheet,
             columns: 1,
             blocks: [{
               ...block,
-              title: offset === 0 ? questionTitle : `${questionTitle} (suite)`,
+              title: continued ? `${questionTitle} (suite)` : questionTitle,
               document: offset === 0 ? block.document : undefined,
               sourceBlockIndex,
               itemOffset: offset,
               columns: 1,
-              questionGapPx: block.questionGapPx ?? 4,
+              questionGapPx: block.questionGapPx ?? 9,
               items,
             }],
             items,
@@ -2154,8 +2232,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       return
     }
 
-    if (isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire'].includes(page.domain) ||
-        worksheet.blocks.some((block) => block.exerciseType === 'tcm-cfr-ex28')) {
+    if (isFleDomain(page.domain) || isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire'].includes(page.domain)) {
       const sheets = (splitGradedGrammarPages(worksheet) ?? [worksheet]).flatMap(paginateCommunicationQuestions)
       if (sheets.length > 1 || sheets[0] !== worksheet) {
         out.push(...sheets.map((sheet) => ({ ...sheet, configIndex: index })))

@@ -7,6 +7,7 @@ import audioBank from './audios.json'
 import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import reusedAudios from './reused-audios.json'
 import type { SchoolAudio, SchoolLesson, SchoolLevel } from './types'
+import { listeningGuides } from './guided-listening'
 import { schoolQuestion } from './questions'
 
 type SchoolListeningTrack = {
@@ -64,11 +65,28 @@ const listeningBanks = new Map(SCHOOL_LESSONS.map((lesson) => {
   ]
 }))
 
-export function vieScolaireAudiosForType(typeId: string): readonly SchoolListeningTrack[] {
-  return isSchoolKind(typeId, 'co') ? listeningBanks.get(typeId) ?? [] : []
+export function vieScolaireAudiosForType(typeId: string, level?: SchoolLevel, retainedId?: string): readonly SchoolListeningTrack[] {
+  const bank = isSchoolKind(typeId, 'co') ? listeningBanks.get(typeId) ?? [] : []
+  if (!level) return bank
+  const native = bank.filter(track => track.level === level || track.id === retainedId)
+  if (level !== 'A2') return native
+  const guided = bank.flatMap(track => {
+    const guide = listeningGuides[track.id]
+    if (!guide || track.level !== 'B1') return []
+    const id = track.id + '-guide-a2'
+    return [{
+      ...track, id, level, label: 'Écoute guidée · ' + guide.title,
+      exercise: {
+        ...track.exercise, id: track.exercise.id + '-guide-a2', niveau: schoolTcfLevels[level],
+        scene: guide.title, questions: guide.questions.map(schoolQuestion),
+      },
+      statements: guide.statements.map((s, i) => ({ ...s, id: id + '-' + i })),
+    }]
+  })
+  return [...guided, ...native]
 }
 
-export function selectedSchoolAudio(typeId: string, id?: string): SchoolListeningTrack | undefined {
-  const bank = vieScolaireAudiosForType(typeId)
+export function selectedSchoolAudio(typeId: string, id?: string, level?: SchoolLevel, retainedId?: string): SchoolListeningTrack | undefined {
+  const bank = vieScolaireAudiosForType(typeId, level, retainedId)
   return bank.find((track) => track.id === id) ?? bank[0]
 }

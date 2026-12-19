@@ -6269,14 +6269,14 @@
     "id": "vie-scolaire-heure-ce-delf-a1v-ce-028",
     "label": "Modifications de lignes pour cause de travaux",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-heure-ce-delf-a1v-ce-028.webp",
-    "sourceKey": "{\"support\":{\"titre\":\"Modifications de lignes pour cause de travaux\",\"texte\":\"Ligne 12 – du lundi au vendredi, du 5 au 30 octobre :\\nGare : 07.00 et 07.10\\nLac : 07.08 et 07.18\\nUniversité : 07.22 et 07.32\\n\\nLigne 15 – le samedi :\\nGare : 09.05\\nLac : 09.15\\nUniversité : 09.30\\n\\nLigne 15 – le dimanche :\\nGare : 10.00\\nLac : 10.10\\nUniversité : 10.20\",\"image\":null},\"scene\":\"Modifications de lignes pour cause de travaux\",\"theme\":\"Travaux sur les lignes de bus\"}",
+    "sourceKey": "{\"support\":{\"titre\":\"Modifications de lignes pour cause de travaux\",\"texte\":\"Les horaires changent du 5 au 30 octobre parce qu’il y a des travaux. Du lundi au vendredi, prenez la ligne 12. Le premier bus part de la gare à 7 h, passe au Lac à 7 h 08 et arrive à l’Université à 7 h 22. Le deuxième part à 7 h 10, passe au Lac à 7 h 18 et arrive à l’Université à 7 h 32.\\n\\nLe week-end, c’est la ligne 15. Le samedi, le bus part de la gare à 9 h 05, passe au Lac à 9 h 15 et arrive à l’Université à 9 h 30. Le dimanche, il part de la gare à 10 h, passe au Lac à 10 h 10 et arrive à l’Université à 10 h 20.\",\"image\":null},\"scene\":\"Modifications de lignes pour cause de travaux\",\"theme\":\"Travaux sur les lignes de bus\"}",
     "genre": "panneau",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 1036
+    "height": 851
   },
   {
     "id": "vie-scolaire-horaires-ce-louverture-du-portail",
@@ -6659,14 +6659,14 @@
     "id": "vie-scolaire-quotidien-ce-tcf-a1-sem1-ce-3",
     "label": "Vacances chez ma tante",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-quotidien-ce-tcf-a1-sem1-ce-3.webp",
-    "sourceKey": "{\"support\":{\"titre\":\"Vacances chez ma tante\",\"texte\":\"Aujourd’hui : je vais à la piscine.\\nDemain : je marche dans la forêt.\\nJeudi : je vais au restaurant.\\n\\nJe t’appelle après mes vacances !\\nBisous,\\nCélia\",\"image\":null},\"scene\":\"Vacances chez ma tante\",\"theme\":\"TCF A1.1-A1 scolaire · semestre 1 · La carte postale de Célia\"}",
+    "sourceKey": "{\"support\":{\"titre\":\"Vacances chez ma tante\",\"texte\":\"Salut !\\n\\nJe passe mes vacances chez ma tante. Aujourd’hui, je vais à la piscine pour me baigner. Demain, je vais faire une promenade dans la forêt. Jeudi, je vais manger au restaurant.\\n\\nJe t’appelle après mes vacances pour te raconter ma semaine !\\n\\nBisous,\\nCélia\",\"image\":null},\"scene\":\"Vacances chez ma tante\",\"theme\":\"TCF A1.1-A1 scolaire · semestre 1 · La carte postale de Célia\"}",
     "genre": "whatsapp",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 766
+    "height": 1043
   },
   {
     "id": "vie-scolaire-quotidien-ce-gram-ex-j1-communication-ce-a1-repos",
@@ -7036,20 +7036,20 @@
     "id": "vie-scolaire-immeuble-ce-delf-a1v-ce-041",
     "label": "Panneau d’affichage de l’immeuble",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-immeuble-ce-delf-a1v-ce-041.webp",
-    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’affichage de l’immeuble\",\"texte\":\"Annonce 1 — Appartement à vendre\\n95 m² – balcon – 450 000 CHF\\nVisites uniquement le mercredi (20 minutes)\\nTél. : 079 400 50 60\\n\\nAnnonce 2 — Cherche baby-sitter\\n25 CHF la soirée\\nSMS au 078 321 12 34\\n\\nAnnonce 3 — Atelier de réparation de jouets\\nLe dernier samedi du mois\\n5 CHF par jouet\\njouets@atelier.ch\",\"image\":null},\"scene\":\"Panneau d’affichage de l’immeuble\",\"theme\":\"Les annonces de l’immeuble - partie 1\"}",
+    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’affichage de l’immeuble\",\"texte\":\"Annonce 1 — Appartement à vendre\\nNotre appartement de 95 m² avec balcon est à vendre pour 450 000 CHF. Les visites durent 20 minutes et ont lieu uniquement le mercredi. Appelez le 079 400 50 60.\\n\\nAnnonce 2 — Garde d’enfants\\nNous cherchons une personne pour garder nos enfants le soir. Nous payons 25 CHF la soirée. Envoyez un SMS au 078 321 12 34.\\n\\nAnnonce 3 — Réparer ses jouets\\nApportez vos jouets à notre atelier le dernier samedi du mois. La réparation coûte 5 CHF par jouet.\",\"image\":null},\"scene\":\"Panneau d’affichage de l’immeuble\",\"theme\":\"Les annonces de l’immeuble - partie 1\"}",
     "genre": "panneau",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 934
+    "height": 888
   },
   {
     "id": "vie-scolaire-immeuble-ce-delf-a1v-ce-042",
     "label": "Panneau d’affichage de l’immeuble",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-immeuble-ce-delf-a1v-ce-042.webp",
-    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’affichage de l’immeuble\",\"texte\":\"Annonce 1 — Cours de danse\\nTous les jeudis soir de 19 h à 21 h\\ndanse@salle.ch\\n\\nAnnonce 2 — Ouverture d’une boucherie\\nJeudi 9 mai\\n8 h – 17 h\\nCommandes sur Internet\",\"image\":null},\"scene\":\"Panneau d’affichage de l’immeuble\",\"theme\":\"Les annonces de l’immeuble - partie 2\"}",
+    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’affichage de l’immeuble\",\"texte\":\"Annonce 1 — Cours de danse\\nVenez danser avec nous tous les jeudis soir, de 19 h à 21 h. Pour vous inscrire au cours, écrivez à danse@salle.ch.\\n\\nAnnonce 2 — Ouverture d’une boucherie\\nLa nouvelle boucherie ouvre le jeudi 9 mai. Ce jour-là, vous pouvez venir de 8 h à 17 h. Vous pouvez également passer votre commande sur Internet.\",\"image\":null},\"scene\":\"Panneau d’affichage de l’immeuble\",\"theme\":\"Les annonces de l’immeuble - partie 2\"}",
     "genre": "panneau",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
@@ -7153,40 +7153,40 @@
     "id": "vie-scolaire-clubs-ce-delf-a1v-ce-033",
     "label": "Panneau d’affichage de l’école",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-clubs-ce-delf-a1v-ce-033.webp",
-    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’affichage de l’école\",\"texte\":\"Annonce 1 — Club de lecture\\nTous les jeudis à 18 h\\nInscription : lecture@club.ch\\n\\nAnnonce 2 — Cours de cuisine\\nLe samedi de 9 h à 12 h\\n60 CHF\\ncuisine@ecole.ch\\n\\nAnnonce 3 — Cours de guitare\\nTous les lundis soir\\n45 minutes = 35 CHF\\nguitare@musique.ch\",\"image\":null},\"scene\":\"Panneau d’affichage de l’école\",\"theme\":\"Les annonces de l’école - partie 1\"}",
+    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’affichage de l’école\",\"texte\":\"Annonce 1 — Club de lecture\\nVous aimez lire et parler de vos livres ? Notre club se réunit tous les jeudis à 18 h. Pour vous inscrire, écrivez à lecture@club.ch.\\n\\nAnnonce 2 — Cours de cuisine\\nVenez préparer des plats ensemble le samedi, de 9 h à 12 h. Le cours coûte 60 CHF. Pour vous inscrire, contactez cuisine@ecole.ch.\\n\\nAnnonce 3 — Cours de guitare\\nVous pouvez apprendre à jouer de la guitare tous les lundis soir. Chaque cours dure 45 minutes et coûte 35 CHF. Écrivez à guitare@musique.ch.\",\"image\":null},\"scene\":\"Panneau d’affichage de l’école\",\"theme\":\"Les annonces de l’école - partie 1\"}",
     "genre": "panneau",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 934
+    "height": 888
   },
   {
     "id": "vie-scolaire-clubs-ce-delf-a1v-ce-036",
     "label": "Petites annonces",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-clubs-ce-delf-a1v-ce-036.webp",
-    "sourceKey": "{\"support\":{\"titre\":\"Petites annonces\",\"texte\":\"Annonce 1 — Cours de théâtre pour les 8-12 ans\\nLe mercredi après-midi\\nInscriptions : theatre@jeunes.ch\\n\\nAnnonce 2 — Cherche serveur/serveuse\\n22 CHF de l’heure\\nCV à resto@lac.ch\",\"image\":null},\"scene\":\"Petites annonces\",\"theme\":\"Les annonces de la semaine - partie 2\"}",
+    "sourceKey": "{\"support\":{\"titre\":\"Petites annonces\",\"texte\":\"Annonce 1 — Cours de théâtre\\nLes enfants de 8 à 12 ans peuvent apprendre à jouer au théâtre le mercredi après-midi. Pour inscrire votre enfant, envoyez un message à theatre@jeunes.ch.\\n\\nAnnonce 2 — Travail au restaurant\\nNotre restaurant cherche un serveur ou une serveuse. Le salaire est de 22 CHF de l’heure. Si ce travail vous intéresse, envoyez votre CV à resto@lac.ch.\",\"image\":null},\"scene\":\"Petites annonces\",\"theme\":\"Les annonces de la semaine - partie 2\"}",
     "genre": "panneau",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 657
+    "height": 750
   },
   {
     "id": "vie-scolaire-clubs-ce-delf-a1s-ce-015",
     "label": "Panneau d’information",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-clubs-ce-delf-a1s-ce-015.webp",
-    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’information\",\"texte\":\"Atelier cinéma : les lundis et les vendredis de 17 h à 18 h avec Mme Boyer, salle 230.\\n\\nHip-hop ! Nouvel atelier au gymnase, de 14 h à 16 h, avec Mme Collin.\\n\\nThéâtre : « Bonjour Lundi ! », mardi 25 mai à 18 h dans l’aula.\",\"image\":null},\"scene\":\"Panneau d’information\",\"theme\":\"Les annonces de l’école - partie 1\"}",
+    "sourceKey": "{\"support\":{\"titre\":\"Panneau d’information\",\"texte\":\"Vous aimez le cinéma ? Mme Boyer vous attend en salle 230 pour son atelier les lundis et les vendredis, de 17 h à 18 h.\\n\\nSi vous préférez danser, essayez le nouvel atelier de hip-hop avec Mme Collin. L’atelier se passe au gymnase de 14 h à 16 h.\\n\\nMardi 25 mai à 18 h, venez voir la pièce « Bonjour Lundi ! ». Le spectacle a lieu dans l’aula.\",\"image\":null},\"scene\":\"Panneau d’information\",\"theme\":\"Les annonces de l’école - partie 1\"}",
     "genre": "panneau",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 611
+    "height": 703
   },
   {
     "id": "vie-scolaire-clubs-ce-gram-ex-d1-communication-ce-a1-bricolage",
@@ -8513,5 +8513,44 @@
     "documentLayout": "compact",
     "width": 1240,
     "height": 468
+  },
+  {
+    "id": "vie-scolaire-examens-ce-guide-a2",
+    "label": "Examens et résultats",
+    "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-examens-ce-guide-a2.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Examen de français du jeudi\",\"texte\":\"Convocation • Jeudi à 14 h, salle 8. Prenez votre carte d’identité.\\n\\nChangement • L’examen aura lieu en salle 12, à la même heure.\\n\\nRésultat • Votre note sera disponible vendredi au secrétariat.\",\"image\":null},\"scene\":\"Examens et résultats\",\"theme\":\"Examens et résultats\"}",
+    "genre": "affiche",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 557
+  },
+  {
+    "id": "vie-scolaire-respect-ce-guide-a2",
+    "label": "Mieux vivre ensemble en classe",
+    "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-respect-ce-guide-a2.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Deux espaces pour travailler\",\"texte\":\"De 10 h à 10 h 30, la salle 4 est réservée à la lecture. Merci de garder le silence.\\n\\nPour travailler à deux et discuter, allez en salle 6.\\n\\nÀ 10 h 30, toute la classe se retrouve en salle 4.\",\"image\":null},\"scene\":\"Mieux vivre ensemble en classe\",\"theme\":\"Mieux vivre ensemble en classe\"}",
+    "genre": "affiche",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 603
+  },
+  {
+    "id": "vie-scolaire-sortie-ce-guide-a2",
+    "label": "Organiser une sortie",
+    "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-sortie-ce-guide-a2.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Vendredi au musée\",\"texte\":\"Rendez-vous à 8 h 30 devant l’école. Le bus part à 8 h 45.\\n\\nLe prix de 9 francs comprend le bus et la visite. Une rampe se trouve à droite de l’entrée.\\n\\nPrenez votre pique-nique. Retour à l’école à 15 h.\",\"image\":null},\"scene\":\"Organiser une sortie\",\"theme\":\"Organiser une sortie\"}",
+    "genre": "affiche",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 603
   }
 ]

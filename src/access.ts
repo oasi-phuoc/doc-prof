@@ -2,6 +2,7 @@ import { readLogistiqueDomains, readSessionUser } from '@/fiches/session'
 import { clearAccessPassword, readAccessPassword } from '@/fiches/password'
 import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import type { Domain } from '@/math/types'
+import { FLE_DOMAIN_OPTIONS } from '@/fle/domains'
 import { ALICIA_DOMAIN, canAccessAlicia } from '@/alicia/access'
 import { fullDomainAllowed } from '@/fiches/full-access'
 
@@ -22,16 +23,13 @@ export const REGULAR_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = 
   { id: 'algèbre', label: 'Algèbre' },
   { id: 'alphabetisation', label: 'Alphabétisation' },
   { id: 'calligraphie', label: 'Calligraphie' },
+  ...FLE_DOMAIN_OPTIONS,
   { id: 'gattegno', label: 'Gattegno' },
   { id: 'géométrie', label: 'Géométrie' },
-  { id: 'grammaire', label: 'Grammaire' },
   { id: 'jeux', label: 'Grilles de cartes' },
   { id: 'logique', label: 'Logique' },
   ...LOGISTIQUE_DOMAIN_OPTIONS,
-  { id: 'santé', label: 'Sciences et santé' },
-  { id: 'société', label: 'Société suisse' },
   { id: 'soutien-fr', label: 'Soutien FR' },
-  { id: 'vie-scolaire', label: 'Vie scolaire' },
   { id: 'vocabulaire', label: 'Vocabulaire' },
 ]
 
@@ -54,9 +52,10 @@ export const ACCESS_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = [
   { id: ALICIA_DOMAIN, label: 'Alicia' },
   ...REGULAR_DOMAIN_OPTIONS,
   ...ADMIN_ONLY_DOMAIN_OPTIONS,
+  { id: 'grammaire', label: 'Grammaire · anciennes fiches' },
 ]
 
-export const ACTIVE_DOMAIN_OPTIONS = ACCESS_DOMAIN_OPTIONS.filter(({ id }) => id !== 'vocabulaire')
+export const ACTIVE_DOMAIN_OPTIONS = ACCESS_DOMAIN_OPTIONS.filter(({ id }) => id !== 'vocabulaire' && id !== 'grammaire')
 
 const ALL_DOMAIN_IDS: Domain[] = ACCESS_DOMAIN_OPTIONS.map((d) => d.id)
 
@@ -65,9 +64,6 @@ const DOMAIN_ALIASES: Readonly<Record<string, Domain>> = {
   algebre: 'algèbre',
   geometrie: 'géométrie',
   francais: 'français',
-  societe: 'société',
-  vie_scolaire: 'vie-scolaire',
-  sante: 'santé',
   lecture: 'alphabetisation',
   alphabetization: 'alphabetisation',
   tcm_csc: 'tcm-csc',

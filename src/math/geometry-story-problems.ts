@@ -3,6 +3,8 @@ import { geometryProblemAreaSceneCount, geometryProblemSituations } from './geom
 import { int, shuffle, type Rng } from './rng'
 import type { ProblemNumber } from './fixed-problem-values'
 import type { ExerciseType, MathItem } from './types'
+import { volumeVariants, type Solid } from './volume-story-situations'
+import { VOLUME_STORIES, drawVolumeStory, volumeStoryCatalogue, volumeStoryNumberSource, type VolumePlan } from './volume-story-problems'
 
 export const PERIMETER_STORIES = 'perimetres-problemes'
 export const AREA_STORIES = 'aires-problemes'
@@ -15,9 +17,10 @@ const commonShapes = {
 } as const
 const areaVariants = { ...commonShapes, combine: 'Formes combinées' } as const
 const perimeterVariants = { ...commonShapes, disque: 'Cercle', polygone: 'Polygone', combine: 'Formes combinées' } as const
-const variantLabels = { [PERIMETER_STORIES]: perimeterVariants, [AREA_STORIES]: areaVariants }
+const variantLabels = { [PERIMETER_STORIES]: perimeterVariants, [AREA_STORIES]: areaVariants, [VOLUME_STORIES]: volumeVariants }
 
 type StoryType = keyof typeof variantLabels
+type PlaneType = Exclude<StoryType, typeof VOLUME_STORIES>
 type StoryVariant = keyof typeof perimeterVariants
 type SimpleShape = Exclude<StoryVariant, 'combine'>
 type Point = readonly [number, number]
@@ -41,25 +44,26 @@ type Answer = { question: string; calcAnswer: string; responseAnswer: string; an
 type StoryContent = { plan: StorySketch; facts: string[]; parts: Answer[] }
 type StoryMeasurements = { size?: number; length?: number; shared?: number; cutDepth?: number }
 export type GeometryStoryProblem = {
-  source: { type: StoryType; variant: StoryVariant; index: number }
   wordingRevision?: number
   title: string
   falc: string[]
   a2: string
   illustration: string
-  plan: StorySketch
   parts: Answer[]
-}
+} & (
+  | { source: { type: PlaneType; variant: StoryVariant; index: number }; plan: StorySketch }
+  | { source: { type: typeof VOLUME_STORIES; variant: Solid; index: number }; volumePlan: VolumePlan }
+)
 
 export function isGeometryStoryProblem(type: string): type is StoryType {
   return Object.hasOwn(variantLabels, type)
 }
 
-export function geometryStoryVariants(type: string): Readonly<Partial<Record<StoryVariant | 'mixte', string>>> | undefined {
+export function geometryStoryVariants(type: string): Readonly<Partial<Record<StoryVariant | Solid | 'mixte', string>>> | undefined {
   if (isGeometryStoryProblem(type)) return { mixte: 'Toutes les variantes · aléatoire', ...variantLabels[type] }
 }
 
-function variantsFor(type: StoryType): StoryVariant[] {
+function variantsFor(type: PlaneType): StoryVariant[] {
   return Object.keys(variantLabels[type]) as StoryVariant[]
 }
 
@@ -68,6 +72,8 @@ function storyId(type: StoryType, variant: StoryVariant, index: number) {
 }
 
 function catalogue(type: StoryType, variant?: string) {
+  if (type === VOLUME_STORIES) return variant && Object.hasOwn(volumeVariants, variant)
+    ? volumeStoryCatalogue.filter(entry => entry.key === variant) : volumeStoryCatalogue
   return variantsFor(type).filter(key => !variant || variant === 'mixte' || !Object.hasOwn(variantLabels[type], variant) || key === variant)
     .flatMap(key => geometryProblemSituations.map(([title], index) => ({ id: storyId(type, key, index), key, title, index })))
 }
@@ -75,22 +81,24 @@ function catalogue(type: StoryType, variant?: string) {
 export function geometryStoryOptions(type: string, variant?: string) {
   if (!isGeometryStoryProblem(type)) return
   const mix = !variant || variant === 'mixte'
-  const labels: Partial<Record<StoryVariant, string>> = variantLabels[type]
+  const labels: Partial<Record<StoryVariant | Solid, string>> = variantLabels[type]
   return catalogue(type, variant).map(({ id, key, title }) => ({ id, label: mix ? `${title} · ${labels[key]}` : title }))
 }
 
 export function geometryStoryQuestionLimit(type: string, variant?: string, selection?: string) {
   if (!isGeometryStoryProblem(type)) return
   if (selection && catalogue(type, variant).some(({ id }) => id === selection)) return 1
+  if (type === VOLUME_STORIES) return catalogue(type, variant).length
   return variant && Object.hasOwn(variantLabels[type], variant) ? STORIES_PER_VARIANT : variantsFor(type).length * STORIES_PER_VARIANT
 }
 
-export const geometryStoryTypes: ExerciseType[] = ([PERIMETER_STORIES, AREA_STORIES] as const).map(id => ({
-  id, topic: id === PERIMETER_STORIES ? 'perimetres' : 'aires', label: 'Problèmes', visual: 'texte',
+export const geometryStoryTypes: ExerciseType[] = ([PERIMETER_STORIES, AREA_STORIES, VOLUME_STORIES] as const).map(id => ({
+  id, topic: id === PERIMETER_STORIES ? 'perimetres' : id === AREA_STORIES ? 'aires' : 'volumes', label: 'Problèmes', visual: 'texte',
   description: id === PERIMETER_STORIES ? 'Résoudre des problèmes de périmètre dans des situations concrètes.'
+    : id === VOLUME_STORIES ? 'Calculer le volume ou la contenance d’objets du quotidien à partir de leurs mesures.'
     : 'Résoudre des problèmes d’aire dans des situations concrètes.',
   instruction: 'Lisez la situation. Écrivez vos calculs et répondez à chaque question.',
-  preferredColumns: 1, preferredCount: 3, maxCount: variantsFor(id).length * STORIES_PER_VARIANT, supportsNumberRange: false,
+  preferredColumns: 1, preferredCount: 3, maxCount: geometryStoryQuestionLimit(id), supportsNumberRange: false,
 }))
 
 const format = new Intl.NumberFormat('fr-CH', { maximumFractionDigits: 6, useGrouping: false })
@@ -625,7 +633,7 @@ const combinedContexts: Partial<Record<number, [string, string]>> = {
   42: ['Rami dessine la maison et le garage.', 'Rami reporte les dimensions de la maison et du garage sur le plan de sa propriété.'],
 }
 
-function buildStory(type: StoryType, key: StoryVariant, index: number, scale: number, span: number, measurements: StoryMeasurements = {}): MathItem {
+function buildStory(type: PlaneType, key: StoryVariant, index: number, scale: number, span: number, measurements: StoryMeasurements = {}): MathItem {
   const [title, introduction, context, unit] = geometryProblemSituations[index]!
   const { plan, facts, parts } = key === 'combine' ? combinedStory(type, index, unit, scale, span, measurements)
     : simpleStory(type, key, index, unit, scale, span, measurements)
@@ -683,6 +691,10 @@ function validCombinedSizes(kind: CombinedKind, { size, length, shared, cutDepth
 
 export function geometryStoryNumberSource(item: MathItem) {
   if (!item.geometryStory || !item.problemVars) return
+  if ('volumePlan' in item.geometryStory) {
+    const { variant, index } = item.geometryStory.source
+    return volumeStoryNumberSource(variant, index, item.problemVars)
+  }
   const { type, variant, index } = item.geometryStory.source
   const { scale: factor, span: offset } = item.problemVars
   const unit = geometryProblemSituations[index]?.[3]
@@ -746,15 +758,16 @@ export function geometryStoryNumberSource(item: MathItem) {
 }
 
 export function reviseSavedGeometryStory(item: MathItem): MathItem {
-  if (!item.geometryStory || item.geometryStory.wordingRevision === WORDING_REVISION) return item
+  if (!item.geometryStory || 'volumePlan' in item.geometryStory || item.geometryStory.wordingRevision === WORDING_REVISION) return item
   const numberSource = geometryStoryNumberSource(item)
   const revised = numberSource?.build(numberSource.values)
   return revised ? { ...item, ...revised } : item
 }
 
 export function geometryStoryItems(type: StoryType, count: number, rng: Rng, variant?: string, selection?: string, range?: NumberRange): MathItem[] {
-  const draw = (key: StoryVariant, index: number) => {
-    const item = buildStory(type, key, index, int(rng, 1, 4), int(rng, 3, 8))
+  const draw = (key: StoryVariant | Solid, index: number) => {
+    if (type === VOLUME_STORIES) return drawVolumeStory(key as Solid, index, rng, range)
+    const item = buildStory(type, key as StoryVariant, index, int(rng, 1, 4), int(rng, 3, 8))
     if (!range) return item
     const source = geometryStoryNumberSource(item)
     if (!source) return noWorksheetValues()

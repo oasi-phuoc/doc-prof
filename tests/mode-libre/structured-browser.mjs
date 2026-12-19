@@ -91,7 +91,7 @@ async function documentPilot(page) {
   assert(locked.some((text) => text.includes('À quelle heure ?')))
   assert(locked.some((text) => text.includes('Qui reçoit le message ?')))
   assert.match(await worksheet(page).innerText(), /neuf heures/)
-  const refresh = button(page.locator('#activity-editor'), 'Régénérer cet exercice')
+  const refresh = worksheet(page).locator('button.exercise-refresh-btn[aria-label^="Régénérer "]').first()
   assert(await refresh.isDisabled())
   assert.deepEqual(await worksheet(page).locator('.exercise-item').allTextContents(), locked)
   assert.equal(await button(liveQuestion(page), 'Question verrouillée').getAttribute('aria-pressed'), 'true')

@@ -1,3 +1,5 @@
+import { lessonTopic, fleTypeAtLevel } from '@/fle/curriculum'
+import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
@@ -60,6 +62,7 @@ export function typeChoicesForBlock(
     return types.filter((type) => Boolean(tpfPlacementTask(type.id)) === placement &&
       (type.id !== TCF_REGLEMENT_TYPE || domain === TCF_CSC_DOMAIN))
   }
+  if (domain === 'soutien-fr') domain = fleSourceDomain(domain, block.exerciseType)
   if (domain === 'soutien-fr') {
     const bankId =
       parseSoutienType(block.exerciseType)?.bankId ??
@@ -120,9 +123,10 @@ export function typeChoicesForBlock(
     return choices
   }
   const choices = typesForTopic(
-    block.topic,
+    isFleDomain(domain) ? lessonTopic(fleLevelForDomain(domain), block.exerciseType, block.topic) : block.topic,
     domain === 'français' ? (block.track ?? 'voc') : undefined,
   )
+  if (isFleDomain(domain)) return choices.filter(type => fleTypeAtLevel(domain, type.id))
   if (domain !== 'algèbre' && domain !== 'géométrie') return choices
 
   const theoryId = `${MATH_THEORY_PREFIX}${block.topic}`
@@ -141,6 +145,7 @@ export function typeChoicesForBlock(
 
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
+  if (isFleDomain(domain)) return types
   const menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
   let theoryIndex = 0
   return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}${type.id === ALL_PROPERTIES_THEORY ? ' · Toutes les formes' : ''}` } : type)

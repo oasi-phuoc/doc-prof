@@ -1,0 +1,370 @@
+/* Les proportions suivent la surface réellement imprimable sur chaque face A4 ou A5. */
+.sheet-body:has(> .has-log-lesson) {
+  margin-block-end: 27px;
+}
+.sheet-body > .exercise-block.has-log-lesson {
+  container-type: size;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+}
+.has-log-lesson .log-lesson {
+  --blue: #165e92;
+  --violet: #5e3798;
+  --rule: #c5d4e1;
+  color: #17283c;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72em;
+  line-height: 1.38;
+  height: 100%;
+  font-size: min(2.75cqw, 1.89cqh);
+  text-align: left;
+  print-color-adjust: exact;
+}
+.log-lesson > * {
+  flex: none;
+}
+.log-lesson :is(h2, h3, h4, figure, p, dl, dt, dd, ol, li, table, th, td) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  text-align: inherit;
+  color: inherit;
+}
+.log-lesson p {
+  white-space: pre-line;
+}
+.log-lesson strong {
+  font-weight: 700;
+  color: var(--blue);
+}
+.log-lesson .lesson-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--blue);
+  padding-bottom: 0.46em;
+  color: #42566d;
+  font-size: 0.79em;
+}
+.log-lesson .lesson-top b {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media screen {
+  .log-lesson .lesson-top {
+    padding-right: 72px;
+  }
+}
+.log-lesson .lesson-heading h2 {
+  line-height: 1.18;
+  font-size: 1.68em;
+  font-weight: 700;
+}
+.log-lesson .lesson-heading h3 {
+  font-size: 1.18em;
+  line-height: 1.23;
+  font-weight: 700;
+  color: var(--blue);
+  margin-top: 0.35em;
+}
+.log-lesson .lesson-points {
+  display: grid;
+  gap: 0.52em;
+}
+.log-lesson .lesson-points p {
+  padding-left: 0.8em;
+  border-left: 0.18em solid #bacde2;
+}
+.log-lesson .lesson-terms {
+  display: grid;
+  gap: 0.35em;
+  font-size: 0.93em;
+}
+.log-lesson .lesson-terms > div {
+  display: flex;
+  gap: 0.7em;
+  align-items: baseline;
+}
+.log-lesson dt {
+  flex: none;
+  color: var(--violet);
+  font-weight: bold;
+}
+.log-lesson .lesson-visual,
+.log-lesson .lesson-gallery,
+.log-lesson .history-rows {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  min-height: 0;
+}
+.log-lesson .lesson-gallery {
+  flex-direction: row;
+}
+.log-lesson .lesson-gallery figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 1 0;
+  gap: 0.42em;
+  min-width: 0;
+  min-height: 0;
+}
+.log-lesson .lesson-gallery figure img {
+  height: auto;
+  flex: 0 1 auto;
+}
+.log-lesson .lesson-gallery figcaption { flex: none; }
+.log-lesson .history-row figure {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.26em;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+}
+.log-lesson figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.log-lesson figcaption,
+.log-lesson small {
+  color: #415570;
+  font-size: 0.81em;
+  text-align: center;
+  line-height: 1.22;
+}
+.log-lesson .lesson-visual.is-process {
+  justify-content: center;
+  align-items: center;
+}
+:is(.log-lesson, .is-logistique-pq) .lesson-flow {
+  list-style: none;
+  display: flex;
+  gap: 1.6em;
+  align-items: stretch;
+  flex: none;
+  font-size: 0.91em;
+  line-height: 1.2;
+  text-align: center;
+}
+:is(.log-lesson, .is-logistique-pq) .lesson-flow li {
+  color: var(--blue);
+  border: 1px solid currentColor;
+  background: #eaf3fc;
+  flex: 1 1 0;
+  display: grid;
+  align-content: center;
+  position: relative;
+  border-radius: 0.38em;
+  font-weight: bold;
+  padding: 0.55em 0.18em;
+  min-width: 0;
+}
+:is(.log-lesson, .is-logistique-pq) .lesson-flow li:first-child {
+  color: var(--violet);
+  background: #f4effb;
+}
+:is(.log-lesson, .is-logistique-pq) .lesson-flow li:last-child {
+  color: #086250;
+  background: #e7f7f1;
+}
+:is(.log-lesson, .is-logistique-pq) .lesson-flow li + li::before {
+  content: '→';
+  font: bold 1.28em/1 sans-serif;
+  position: absolute;
+  right: 100%;
+  width: 1.25em;
+  color: var(--blue);
+  top: calc(50% - 0.5em);
+}
+.log-lesson .is-process .lesson-flow {
+  flex-direction: column;
+  width: 62%;
+}
+.log-lesson .is-process .lesson-flow li {
+  flex: none;
+}
+.log-lesson .is-process .lesson-flow li + li::before {
+  content: '↓';
+  left: calc(50% - 0.625em);
+  top: -1.2em;
+}
+.log-lesson .quantity-chart {
+  display: grid;
+  gap: 0.45em;
+  width: 100%;
+  flex: none;
+  font-size: 0.9em;
+}
+.log-lesson .quantity-chart > div {
+  --key: var(--blue);
+  display: grid;
+  grid-template-columns: 32% 1fr 2em;
+  align-items: center;
+  gap: 0.8em;
+}
+.log-lesson .quantity-chart > div:nth-child(2) {
+  --key: var(--violet);
+}
+.log-lesson .quantity-chart > div:nth-child(3) {
+  --key: #9c4f0d;
+}
+.log-lesson .quantity-chart > div > div {
+  display: grid;
+  gap: 0.26em;
+}
+.log-lesson .quantity-chart i {
+  height: 0.92em;
+  border-radius: 0.12em;
+  border: 1px dashed #738295;
+}
+.log-lesson .quantity-chart i.filled {
+  background: var(--key);
+  border: 1px solid var(--key);
+}
+.log-lesson .quantity-chart b {
+  color: var(--key);
+}
+.log-lesson :is(.lesson-compare, .history-comparison) {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.94em;
+}
+.log-lesson :is(td, th) {
+  border: 1px solid var(--rule);
+  padding: 0.32em 0.55em;
+  vertical-align: middle;
+}
+.log-lesson th {
+  color: var(--blue);
+  background: #eaf3fc;
+  font-weight: 700;
+}
+.log-lesson th:first-child {
+  color: var(--violet);
+  background: #f4effb;
+}
+.log-lesson aside {
+  --ink: #07614f;
+  --tint: #eaf7f2;
+  background: var(--tint);
+  border-left: 0.26em solid var(--ink);
+  border-radius: 0.42em;
+  padding: 0.62em 0.86em;
+  font-size: 0.97em;
+}
+.log-lesson .lesson-warning {
+  --ink: #894206;
+  --tint: #fff4df;
+}
+.log-lesson h4 {
+  font-weight: 700;
+  color: var(--ink, var(--violet));
+  margin-bottom: 0.18em;
+  line-height: 1.2;
+}
+.has-log-lesson .log-lesson[data-layout='dense'] {
+  font-size: min(2.48cqw, 1.72cqh);
+  gap: 0.6em;
+}
+.has-log-lesson .log-lesson:is([data-layout='history'], [data-layout='comparison']) {
+  font-size: min(2.4cqw, 1.68cqh);
+  gap: 0.59em;
+  line-height: 1.28;
+}
+.log-lesson .history-diagram {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.log-lesson .history-comparison th {
+  text-align: center;
+  padding-block: 0.24em;
+}
+.log-lesson .history-comparison td {
+  padding: 0.37em;
+}
+.log-lesson .history-comparison figure {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 35% 1fr;
+  gap: 0.55em;
+}
+.log-lesson .history-comparison img {
+  height: 5.5em;
+  object-fit: cover;
+  border-radius: 0.25em;
+}
+.log-lesson .history-comparison figcaption {
+  text-align: left;
+  color: inherit;
+  font-size: 0.98em;
+}
+.log-lesson .history-comparison b {
+  display: block;
+  color: var(--violet);
+  margin-bottom: 0.15em;
+}
+.log-lesson .history-comparison td + td b {
+  color: var(--blue);
+}
+.log-lesson .history-rows {
+  gap: 0;
+  justify-content: space-evenly;
+}
+.log-lesson .history-row {
+  display: grid;
+  align-items: center;
+  gap: 0.94em;
+  flex: 1 0 auto;
+  grid-template-columns: 25% 1fr;
+  padding-block: 0.48em;
+}
+.log-lesson .history-row + .history-row {
+  border-top: 1px solid var(--rule);
+}
+.log-lesson .history-row h4 {
+  font-size: 1.06em;
+}
+.log-lesson .history-row h4 span {
+  background: #efe8fa;
+  color: var(--violet);
+  font-size: 0.91em;
+  border-radius: 0.35em;
+  display: inline-block;
+  padding: 0.13em 0.48em;
+  margin-right: 0.5em;
+}
+.log-lesson .history-row figure {
+  contain: size;
+}
+.log-lesson .history-row img {
+  border-radius: 0.35em;
+}
+.log-lesson .history-rows[data-count='6'] .history-row {
+  grid-template-columns: 18% 1fr;
+}
+.log-lesson .history-rows[data-count='2'] .history-row {
+  grid-template-columns: 35% 1fr;
+}
+.log-lesson .history-rows .history-row.is-route {
+  grid-template-columns: 41% 1fr;
+}
+.log-lesson .history-row.is-route figure {
+  order: 1;
+}
+.has-log-lesson .log-lesson[data-layout='comparison'] {
+  font-size: min(2.61cqw, 1.77cqh);
+}

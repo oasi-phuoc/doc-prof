@@ -1,4 +1,4 @@
-import { buildCompositeContour, compositeContourBank } from './composite-contours'
+import { buildCompositeContour, compositeContourBank, widthLabel } from './composite-contours'
 import { pickInRange, type NumberRange } from './difficulty'
 import { PERIMETER_DEFAULT_RANGE } from './mesures'
 import { int, shuffle, type Rng } from './rng'
@@ -72,6 +72,7 @@ function itemOf(d: Draft): MathItem {
       : 'Calculez le périmètre.'
   return {
     layout: 'geo',
+    hideItemNumber: true,
     prompt,
     compositeScene: d.scene,
     calcAnswer: d.calc,
@@ -293,7 +294,7 @@ function tub(rng: Rng, difficulty: Difficulty): Draft {
       outline,
       helpers: [{ d: `M ${x} ${y + h} H ${x + w * 0.55}`, dashed: true }],
       labels: [
-        lab(x + w / 2, y - 8, cm(L)),
+        widthLabel(cm(L), x, x + w, y, y - 15),
         lab(x + w + 10, y + h / 2, cm(H), 'start'),
         lab(x + w * 0.78, y + h + 14, cm(rest)),
       ],
@@ -445,13 +446,13 @@ function trapX(rng: Rng, difficulty: Difficulty): Draft {
     scene: {
       outline,
       labels: [
-        lab(130, 168, cm(B)),
+        widthLabel(cm(B), 50, 210, 150, 188),
         lab(36, 100, cm(h), 'end'),
         lab(208, 96, cm(side), 'start'),
         lab(118, 40, 'x'),
-        lab(195, 168, cm(B - b), 'start'),
+        { x: 170, y: 166, text: cm(B - b), anchor: 'end' },
       ],
-      helpers: [{ d: 'M 180 50 V 150', dashed: true }],
+      helpers: [{ d: 'M 180 50 V 150', dashed: true }, { d: 'M 195 153 L 185 166 H 174' }],
     },
     calc: `x = ${fmt(B)} − ${fmt(B - b)} = ${fmt(b)} ; ${fmt(b)} + ${fmt(h)} + ${fmt(B)} + ${fmt(side)}`,
     value: r2(b + h + B + side),
@@ -495,7 +496,7 @@ function uShape(rng: Rng, difficulty: Difficulty): Draft {
       labels: [
         lab(130, 168, cm(L)),
         lab(28, 95, cm(H), 'end'),
-        lab(130, 7, cm(g)),
+        widthLabel(cm(g), 90, 170, 40, 18),
         { x: 99, y: 81, text: cm(depth), anchor: 'start' },
         lab(65, 28, cm(top)),
       ],
@@ -550,13 +551,13 @@ function plusShape(rng: Rng, difficulty: Difficulty): Draft {
 function stairs2(rng: Rng, difficulty: Difficulty): Draft {
   const width = nLen(rng, difficulty, 7, 10)
   const height = nLen(rng, difficulty, 4, 6)
-  return buildCompositeContour(7, width, height)
+  return buildCompositeContour(7, width, height, [.35, 1])
 }
 
 function stairs3(rng: Rng, difficulty: Difficulty): Draft {
   const width = nLen(rng, difficulty, 7, 10)
   const height = nLen(rng, difficulty, 4, 6)
-  return buildCompositeContour(35, width, height)
+  return buildCompositeContour(35, width, height, [.2, .7, 1])
 }
 
 function frameRect(rng: Rng, difficulty: Difficulty): Draft {
@@ -680,7 +681,7 @@ function bridge(rng: Rng, difficulty: Difficulty): Draft {
     scene: {
       outline: `M 36 60 H 224 V 130 H 176 A 46 46 0 0 0 84 130 H 36 Z`,
       helpers: [{ d: 'M 84 130 H 176', dashed: true }],
-      labels: [lab(130, 50, cm(L)), lab(28, 95, cm(H), 'end'), lab(130, 150, cm(2 * r))],
+      labels: [widthLabel(cm(L), 36, 224, 60, 45), lab(28, 95, cm(H), 'end'), lab(130, 150, cm(2 * r))],
     },
     calc: `${fmt(L)} + ${fmt(H)} + ${fmt(H)} + ${fmt(L - 2 * r)} + 3,14 × ${fmt(r)}`,
     value: r2(L + 2 * H + (L - 2 * r) + PI * r),
@@ -712,7 +713,7 @@ function hShape(rng: Rng, difficulty: Difficulty): Draft {
   return {
     scene: {
       outline: `M 50 36 H 95 V 78 H 165 V 36 H 210 V 154 H 165 V 112 H 95 V 154 H 50 Z`,
-      labels: [lab(36, 95, cm(H), 'end'), lab(130, 6, cm(g)), lab(72, 26, cm(t)), { x: 130, y: 96, text: cm(t) }],
+      labels: [lab(36, 95, cm(H), 'end'), widthLabel(cm(g), 95, 165, 36, 15), lab(72, 26, cm(t)), { x: 130, y: 96, text: cm(t) }],
       helpers: [{ d: 'M 95 36 H 165 M 95 154 H 165', dashed: true }],
       ticks: [tick(50, 36, 95, 36, 1), tick(165, 36, 210, 36, 1), tick(50, 154, 95, 154, 1), tick(165, 154, 210, 154, 1)],
     },

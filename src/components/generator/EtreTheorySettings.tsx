@@ -1,3 +1,4 @@
+import { ActivityResetButton } from './ActivityResetButton'
 import {
   etreCardWidth, etreColumnWidths, etreExampleGap, etreLayoutValue, etreTableColumns,
   type EtreTable, type EtreTheoryLayout,
@@ -42,8 +43,8 @@ export function EtreTheorySettings({ layout, onChange }: {
             block={{ kind: 'table', headers: [...headers], rows: [], columnWidths: etreColumnWidths(table, layout) }}
             onChange={widths => update({ columnWidths: { ...layout?.columnWidths, [table]: widths } })} />
         })}
-        {layout?.columnWidths && <button type="button" className="button small secondary"
-          onClick={() => update({ columnWidths: undefined })}>Rétablir la largeur des colonnes</button>}
+        {layout?.columnWidths && <ActivityResetButton label="Rétablir la largeur des colonnes"
+          onReset={() => update({ columnWidths: undefined })} />}
       </details>
     </div>
   )

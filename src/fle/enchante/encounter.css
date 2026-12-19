@@ -1,0 +1,63 @@
+.fle-activity.fle-encounter {
+  gap: 4mm;
+  line-height: 1.35;
+  text-align: left;
+}
+.fle-encounter :is(.fle-solution, h3) { color: #184e77; }
+.fle-encounter .fle-accords { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.fle-encounter .fle-accords :is(th, td) { width: 33.33%; padding: 2mm; border-bottom: .3mm solid #98b8ce; }
+.fle-encounter .fle-accords th:first-child { text-align: center; }
+.fle-activity.fle-words .fle-accords img { display: block; height: 29mm; }
+.fle-encounter .fle-document { white-space: pre-line; padding: 3mm 4mm; }
+.fle-encounter .fle-opening { align-items: stretch; gap: 4mm; }
+.fle-encounter .fle-opening img { height: 65mm; }
+.fle-encounter .fle-opening figcaption { text-align: left; padding: 2.5mm 4mm; background: #f4f0fa; border-left: 3pt solid #63378b; }
+.fle-encounter .fle-recap { display: flex; align-items: center; gap: 5mm; }
+.fle-encounter .fle-recap img { width: 47mm; height: 32mm; }
+.fle-encounter .fle-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.fle-encounter .fle-roles section { padding: 3mm; border: 1pt solid #98b8ce; border-radius: 2mm; }
+.fle-encounter .fle-roles section + section { border-color: #80b3a2; }
+.fle-encounter .fle-roles section + section h3 { color: #065b47; }
+.fle-encounter .fle-label-line { display: flex; gap: 3mm; padding-top: 5mm; }
+.fle-encounter .fle-label-line span { border-bottom: 1px solid #63378b; flex: 1; }
+.fle-encounter.fle-words { gap: 9mm; }
+.fle-encounter.fle-write { gap: 7mm; }
+.fle-encounter.fle-images img { height: 36mm; }
+.fle-encounter.fle-dialogue .fle-options { gap: 1.2mm; }
+.worksheet-sheet.is-fle-page:has(> .fle-refresh) { position: relative; }
+.is-fle-page > .fle-refresh { position: absolute; top: 3mm; right: 4mm; width: 32px; height: 32px; z-index: 1; }
+.is-fle-page > .fle-refresh svg { width: 16px; height: 16px; }
+.fle-activity.fle-encounter:is(.fle-PO,.fle-PE) { font-size: 12.5pt; gap: 3mm; }
+.fle-encounter .fle-document p + p { margin-top: 2mm; }
+
+.fle-encounter .fle-workshop { display: flex; flex-direction: column; gap: 5mm; line-height: 1.32; }
+.fle-workshop .fle-help { display: inline-block; color: #42255a; background: #f2ecf9; border-radius: 2mm; padding: 1mm 3mm; }
+.fle-workshop .fle-try, .fle-workshop .fle-solution { margin-top: 2mm; }
+.fle-workshop .fle-document { margin: 0; border-left: 1.5mm solid #184e77; }
+.fle-workshop section:last-child h3 { color: #065b47; }
+.fle-workshop .fle-solution strong { color: #542987; text-decoration: underline; }
+.fle-workshop .fle-line { height: 10mm; }
+
+/* Les portraits d’un même groupe tiennent dans un seul choix. */
+.fle-encounter .fv-group, .fle-encounter .fv-pointer {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  height: 36mm;
+  width: 100%;
+}
+.fle-encounter.fle-words :is(.fv-group, .fv-pointer) { height: 48mm; }
+.fle-encounter.fle-scenes :is(.fv-group, .fv-pointer) { height: 33mm; }
+.fle-encounter .fv-group img { min-width: 0; flex: 1; }
+.fle-encounter .fv-pointer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #492475;
+  stroke-width: 2.2;
+  fill: none;
+  filter: drop-shadow(0 0 1px white);
+}
+.fle-encounter .fle-pictures .fv-frame { width: auto; border: 2mm ridge #a57646; padding: 1.5mm; }

@@ -18,6 +18,8 @@ import type { TcfCompetence } from '@/tcf/types'
 
 export const SANTE_DOMAIN = 'santé' as const
 export const SANTE_BODY_LISTEN_TYPE = 'sante-corps-co-a1'
+export const SANTE_BODY_STAND_TYPE = 'sante-corps-co-a2'
+export const isBodyListening = (type: string) => type === SANTE_BODY_LISTEN_TYPE || type === SANTE_BODY_STAND_TYPE
 export const SANTE_PAIN_TOPIC = 'sante-douleurs'
 export const SANTE_PAIN_FORM_TYPE = 'sante-douleurs-mal-preposition-a1'
 export const SANTE_PAIN_COMPREHENSION_TYPE = 'sante-douleurs-mal-comprendre-a1'
@@ -293,7 +295,7 @@ export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T 
   if (/^sante-corps-ecouter-a[12]$/.test(block.exerciseType)) {
     return { ...block, exerciseType: SANTE_BODY_LISTEN_TYPE, santeListeningTrack: 'phrases' }
   }
-  if (block.exerciseType === 'sante-corps-co-a2') {
+  if (block.exerciseType === SANTE_BODY_STAND_TYPE) {
     return { ...block, exerciseType: SANTE_BODY_LISTEN_TYPE, santeListeningTrack: 'stand' }
   }
   const type = santeAnatomyType(block.exerciseType)

@@ -1,3 +1,4 @@
+import type { FleDomain } from '@/fle/domains'
 import type { GrammarCoStatement } from '@/grammaire/exercises/co-true-false'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 
@@ -11,6 +12,7 @@ export type Domain =
   | 'gattegno'
   | 'jeux'
   | 'calligraphie'
+  | FleDomain
   | 'grammaire'
   | 'vocabulaire'
   | 'société'
@@ -472,7 +474,7 @@ export type LogistiquePresentation = LogistiqueGapMode | LogistiqueResponsePrese
 export type LogistiqueFormatSelection = LogistiquePresentation | 'tous' | LogistiquePresentation[]
 export type LogistiqueResponseLines =
   | { kind: 'simple'; count: number }
-  | { kind: 'numbered'; answers: string[]; ordered?: boolean; columns?: 2; linesPerAnswer?: number }
+  | { kind: 'numbered'; answers: string[]; markers?: number[]; ordered?: boolean; columns?: 2; linesPerAnswer?: number }
 export type LogistiqueGaps = { answers: string[]; words?: string[]; distractors?: string[] }
 export type LogistiqueGlossaryFigure = { src: string; alt: string; caption?: string }
 export type LogistiqueQuestionImage = {
@@ -507,6 +509,8 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
+  logistiquePqStep?: import('@/logistique-pq/types').InterviewStep
+  flePage?: { typeId: string; variant: number; face?: 1 | 2; encounter?: import('@/fle/enchante/bank').Draw }
   algebraEvaluationTable?: { expression: string; inputs: string[]; values: string[] }
   aliciaVoca?: import('@/alicia/voca').AliciaVoca
   comparison?: import('./comparison').ComparisonActivity
@@ -520,7 +524,9 @@ export type MathItem = {
   measurement?: import('./measurement-pictures').MeasurementPicture
   santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport
-  logistiqueSource?: { id: string; module: string; revision: string }
+  logistiqueLesson?: import('@/logistique/illustrated-course').LogistiqueLesson
+  logistiqueWorkshopPage?: import('@/logistique/atelier-content').WorkshopPage
+  logistiqueSource?: { id: string; module: string; revision: string; theorySection?: string }
   /** Module choisi pour une question rédigée dans la fiche. */
   logistiqueLocalModule?: string
   logistiqueAssessment?: import('@/logistique/evaluation').LogistiqueAssessment
@@ -1061,6 +1067,8 @@ export type MathItem = {
 }
 
 export type CompositeLabel = {
+  /** Ligne de cote horizontale et origine des deux traits de rappel. */
+  dimension?: { left: number; right: number; edge: number; line: number }
   x: number
   y: number
   text: string
@@ -1093,6 +1101,7 @@ export type CompositeScene = {
 
 export type SionMapBackground = 'photo' | 'annotated' | 'simplified' | 'colored'
 export type RealMapSettings = {
+  cfr?: boolean
   planId?: string
   columns?: number
   rows?: number
@@ -1105,6 +1114,8 @@ export type RealMapSettings = {
 export type PerimeterOutlineColor = 'black' | 'blue' | 'green' | 'purple' | 'varied'
 
 export type ExerciseBlock = {
+  fleResourceKey?: string
+  fleSelection?: import('@/fle/enchante/bank').Selection
   countingFrenchCase?: number
   countingChoiceCount?: number
   countingCollectionTemplate?: import('./counting-collections').CountingCollectionTemplate
@@ -1117,6 +1128,7 @@ export type ExerciseBlock = {
   a5RightLibre?: { id: string; items: MathItem[]; instruction?: string; count?: number }
   /** Publication logistique figée lors de l’enregistrement de la fiche. */
   logistiqueBankRevision?: string
+  logistiqueWorkshop?: import('@/logistique/atelier').WorkshopOptions
   logistiqueTheoryView?: 'complet' | 'resume' | 'falc' | import('@/logistique/catalog').LogistiqueTheoryOption
   /** Modules de l’activité en mode Évaluation, avec une répartition facultative. */
   logistiqueSelection?: { modules: string[]; quantities?: Record<string, number> }
@@ -1157,6 +1169,7 @@ export type ExerciseBlock = {
   pointsPerQuestion?: number
   /** Texte du barème affiché uniquement sur le corrigé. */
   correctionInstruction?: string
+  correctionPosition?: 'after'
   /** Voc / Gram / Com — domaine français uniquement. */
   track?: FrenchTrack
   /** Groupe de verbes Gattegno ; `libre` reste lisible pour les anciennes fiches. */
@@ -1569,6 +1582,8 @@ export type WorksheetDocument = {
   text: string
   audioSrc?: string
   interviewThemes?: readonly { label: string; focus: string }[]
+  pqSteps?: readonly string[]
+  pqReview?: { knowledge: readonly string[]; observed: readonly string[]; example: string }
   actionOffset?: number
   actions?: readonly {
     text: string
@@ -1607,6 +1622,8 @@ export type WorksheetBlock = {
   soutienSourceWords?: Pick<ExerciseBlock, 'soutienExcludeWords' | 'soutienType1Words' | 'soutienType5Words' | 'soutienType5Articles'>
   /** Photo et paragraphes successifs qui l’habillent, dans la tranche de la feuille. */
   logistiqueWrappedFigures?: { start: number; end: number; placement: 'gauche' | 'droite' }[]
+  /** Schéma et tableau photographique du module 101 sur la même page. */
+  logistiqueHistoryComparison?: boolean
   /** Nombre de notions de la source, avant pagination du tableau du glossaire. */
   logistiqueGlossaryLength?: number
   /** Titre FALC repris quand son texte ou son schéma passe sur une autre feuille. */
@@ -1620,6 +1637,7 @@ export type WorksheetBlock = {
   /** Points par question (propagé depuis ExerciseBlock). */
   pointsPerQuestion?: number
   correctionInstruction?: string
+  correctionPosition?: 'after'
   /**
    * Poids de toutes les questions de l’exercice, posé sur la première feuille
    * d’un saut de page. Le badge affiche cette somme ; les feuilles suivantes

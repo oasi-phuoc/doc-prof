@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { balanceKilograms, type DrawingMark, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
 import { MEASURED_SEGMENT_ANSWER_PADDING, MEASURED_SEGMENT_DIFFERENCE_PROMPT, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
@@ -116,7 +117,7 @@ function DrawnSegmentsView({ activity, show }: { activity: MeasurementWorkshop; 
   const points = activity.drawnSegments!.segments.map(({ startsAtSecond }, i) => traceSegmentNames[i]![Number(startsAtSecond)])
   return <div className="worksheet-practice drawn-segments-practice">
     <ul className="drawn-segments-lengths">
-      {activity.questions.map(({ prompt }, i) => <li key={i} style={{ '--segment-color': segmentColors[i] } as CSSProperties}>{renderActivityPrompt(prompt)}</li>)}
+      {activity.questions.map(({ prompt }, i) => <li key={i} data-edit-object={i} style={{ '--segment-color': segmentColors[i] } as CSSProperties}>{renderActivityPrompt(prompt)}</li>)}
     </ul>
     <MeasurementDrawing activity={activity} show={show}
       alt={show ? 'Exemple de tracé des quatre segments' : `Points de départ ${points.join(', ')}`} />
@@ -251,7 +252,7 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
     <MeasurementDrawing activity={activity} show={show} alt="Rapporteur avec deux graduations et un angle à mesurer" />
     <div className="protractor-practice-questions">{questions}</div>
   </div>
-  const draft = activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />
+  const draft = activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul"><FrameNumber /></div>
   return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}${stripExercise ? ' unit-strip-practice' : ''}`}
     data-two-units={Boolean(twoUnits) || undefined} data-hidden-perimeter={Boolean(hiddenPerimeter) || undefined}>
     {unitStrip && <p className="unit-strip-instruction">{renderMathInstruction(

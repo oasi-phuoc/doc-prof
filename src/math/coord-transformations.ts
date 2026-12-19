@@ -300,9 +300,8 @@ export function generateTransformations(
 
   let instruction: string
   if (placer) {
-    instruction = axiale
-      ? `Placez les points et reliez-les. Écrivez les coordonnées de leurs images par symétrie par rapport à ${axisLabel}.`
-      : `Placez les points et reliez-les. Écrivez les coordonnées de leurs images par symétrie de centre ${centerLabel}.`
+    const repere = axiale ? `à ${axisLabel}` : `au centre ${centerLabel}`
+    instruction = `Placez les points, reliez-les puis écrivez les coordonnées de leurs symétriques par rapport ${repere}.`
   } else {
     instruction = axiale
       ? `La figure fermée est donnée. Construisez son image par la symétrie axiale par rapport à ${axisLabel}.`
@@ -323,9 +322,9 @@ export function generateTransformations(
       return { label, answer: formatAxesCoord(p.x, p.y) }
     })
     coordColumns = {
-      leftTitle: 'Colonne 1 — Points à placer',
+      leftTitle: 'Points à placer',
       left: toPlace,
-      rightTitle: 'Colonne 2 — Nouveaux points',
+      rightTitle: 'Nouveaux points',
       right: imageRows,
     }
   }

@@ -116,7 +116,7 @@ function verifiedPolygon(item: MathItem, prompt: string, type: 'triangle' | 'par
   const missing = d.ask !== undefined
   const target = area ? 'height' : triangle ? 'c' : 'side'
   const keys = area ? ['base','height'] as const : triangle ? ['a','b','c'] as const : ['base','side'] as const
-  const allowed: readonly string[] = [...keys,'unit','ask','bare',...(triangle ? ['triangleKind'] : [])]
+  const allowed: readonly string[] = [...keys,'unit','ask','bare',...(triangle ? ['triangleKind'] : []),...(triangle && missing && !area ? ['perimeter'] : [])]
   if (Object.keys(d).some(key => !allowed.includes(key)) || (d.bare !== undefined && d.bare !== false) ||
     (triangle && d.triangleKind !== undefined && d.triangleKind !== 'scalene')) return invalid('les cotes ou le dessin ne correspondent pas à cette activité.')
   if (missing && (d.ask !== target || d[target] !== undefined)) return invalid('une seule cote manquante doit rester masquée dans la figure.')
@@ -171,6 +171,9 @@ function verifiedPolygon(item: MathItem, prompt: string, type: 'triangle' | 'par
       value = numerator && quotient(numerator,values.base!)
       formula = `${show(given)}${triangle ? ' × 2' : ''} ÷ ${show(values.base!)}`
     } else if (triangle) {
+      const perimeter = Number(show(given).replace(',', '.'))
+      if (d.perimeter !== undefined && d.perimeter !== perimeter) return invalid('le périmètre donné ne correspond pas à la figure.')
+      figure.dims.perimeter = perimeter
       const known = sum(values.a!,values.b!)
       value = known && sum(given,known,true)
       formula = `${show(given)} − ${show(values.a!)} − ${show(values.b!)}`

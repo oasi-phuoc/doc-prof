@@ -1,4 +1,4 @@
-import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import { logiqueBankOptions, logiqueItemById } from '@/logique/generate'
 import { createRng, randomSeed } from '@/math/rng'
 import type { MathItem } from '@/math/types'
@@ -24,11 +24,11 @@ export function LogicEditor({ items, type, instruction, onInstruction, onChange,
         <b>Questions</b>
         {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
       </div>
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onInstruction(event.target.value)} />
-      </label>
+      </label></ActivityInstruction>
       <ActivityQuestions items={items} className="libre-item-list"
         question={(_, index) => editableItemQuestion(items, index, onChange, maxQuestions)}>
         {(item, position) => {

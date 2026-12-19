@@ -2,7 +2,9 @@ import { useMemo } from 'react'
 import { exerciseTypeById } from '@/math/catalog'
 import { randomSeed } from '@/math/rng'
 import type { Domain, ExerciseBlock } from '@/math/types'
-import { SANTE_BODY_LISTEN_TYPE, santeActivityByType } from '@/sante/catalog'
+import { SANTE_BODY_LISTEN_TYPE, SANTE_BODY_STAND_TYPE, santeActivityByType } from '@/sante/catalog'
+import { santeSupportLevel } from '@/sante/levels'
+import type { SanteLevel } from '@/sante/types'
 import { santeExerciseForType } from '@/sante/generate'
 import { BODY_GAME_TYPE, bodyGameBank } from '@/sante/jeu-corps'
 import { BODY_WRITING_TYPE, bodyWritingBank } from '@/sante/production-corps'
@@ -11,9 +13,9 @@ import { santeReadingBank } from '@/sante/reading'
 import { santeWritingBank } from '@/sante/writing'
 import { societeSupportBank } from '@/societe/communication-bank'
 import type { TcfCompetence, TcfExercise } from '@/tcf/types'
+import { retainedSchoolSupport } from '@/vie-scolaire/legacy'
 import { vieScolaireAudiosForType } from '@/vie-scolaire/listening'
 import { schoolCommunicationBank } from '@/vie-scolaire/communication'
-import { SCHOOL_LESSONS } from '@/vie-scolaire/lecons'
 import { applyType, clearLibreContentFreeze } from './page-helpers'
 import { canReplaceActivitySupport, SupportBankSelect, supportBankLabels } from './SupportBankSelect'
 
@@ -38,19 +40,18 @@ type Support = {
   exerciseFormat?: TcfExercise['type_exercice']
 }
 
-function supportsFor(domain: Domain, competence: TcfCompetence, currentType: string, topic: string): Support[] {
+function supportsFor(domain: Domain, competence: TcfCompetence, currentType: string, topic: string, fleLevel?: SanteLevel, retainedId?: string): Support[] {
   if (domain === 'santé') {
     if (`sante-${santeActivityByType.get(currentType)?.topic}` !== topic) return []
     const bank = santeOralBank(currentType) ??
       (currentType !== BODY_GAME_TYPE ? santeReadingBank(currentType) : undefined) ??
       (currentType !== BODY_WRITING_TYPE ? santeWritingBank(currentType) : undefined)
     if (bank?.length) {
-      const level = (niveau: string) => niveau === 'A0-A1' ? 'A1' : niveau === 'A2-B1' ? 'B1' : 'A2'
       return [
-        { typeId: currentType, value: currentType, label: 'Tirage au sort', level: level(bank[0]!.niveau) },
+        { typeId: currentType, value: currentType, label: 'Tirage au sort', level: santeSupportLevel(bank[0]!.niveau) },
         ...bank.map((exercise) => ({
           typeId: currentType, value: `${currentType}:${exercise.id}`, label: exercise.scene ?? exercise.id,
-          level: level(exercise.niveau), bodyTextId: exercise.id,
+          level: santeSupportLevel(exercise.niveau), bodyTextId: exercise.id,
           exerciseFormat: exercise.type_exercice === 'question_texte' && exercise.support.email
             ? 'email_reponse' : exercise.type_exercice,
           questionCount: competence === 'CE' ? exercise.questions.length : undefined,
@@ -62,7 +63,7 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       if (`sante-${activity.topic}` !== topic) return []
       if (isBodyBank && typeId !== currentType) return []
       const exercise = santeExerciseForType(typeId)
-      if (typeId === 'sante-corps-co-a2' || exercise?.competence !== competence) return []
+      if (typeId === SANTE_BODY_STAND_TYPE || exercise?.competence !== competence) return []
       if (typeId === SANTE_BODY_LISTEN_TYPE) return bodyTracks.map((track) => ({
         typeId, value: `${typeId}:${track.id}`, label: track.label, level: track.id === 'stand' ? 'A2' : activity.level, bodyTrack: track,
       }))
@@ -89,25 +90,24 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       ? 'email_reponse' : exercise.type_exercice,
   }))
   if (domain === 'vie-scolaire' && competence === 'CO') {
-    return vieScolaireAudiosForType(currentType).map((audio) => ({
+    return vieScolaireAudiosForType(currentType, fleLevel, retainedId).map((audio) => ({
       typeId: currentType, value: `${currentType}:${audio.id}`, audioId: audio.id,
       label: audio.label, level: audio.level, hasTrueFalse: audio.statements.length > 0,
     }))
   }
   if (domain === 'vie-scolaire') {
-    const lesson = SCHOOL_LESSONS.find(({ id }) => topic === `vie-scolaire-${id}`)
-    if (!lesson) return []
     const kind = competence === 'CE' ? 'ce' : competence === 'PE' ? 'pe' : 'po'
-    return schoolCommunicationBank(topic, kind).map(({ exercise, label }) => ({
+    return schoolCommunicationBank(topic, kind, fleLevel, retainedId).map(({ exercise, label }) => ({
       typeId: currentType, value: `${currentType}:${exercise.id}`,
-      label, level: lesson.level, schoolSupportId: exercise.id, exerciseFormat: exercise.type_exercice,
+      label, level: santeSupportLevel(exercise.niveau), schoolSupportId: exercise.id, exerciseFormat: exercise.type_exercice,
     }))
   }
   return []
 }
 
-export function CurriculumSupportPicker({ domain, block, onChange }: {
+export function CurriculumSupportPicker({ domain, block, onChange, fleLevel }: {
   domain: Domain
+  fleLevel?: SanteLevel
   block: ExerciseBlock
   onChange: (patch: Partial<ExerciseBlock>) => void
 }) {
@@ -115,8 +115,18 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
   const competence = domain === 'santé' ? santeExerciseForType(exerciseType)?.competence
     : domain === 'société' || domain === 'vie-scolaire'
       ? /-(ce|co|pe|po)$/.exec(exerciseType)?.[1]?.toUpperCase() as TcfCompetence | undefined : undefined
-  const options = useMemo(() => competence ? supportsFor(domain, competence, exerciseType, block.topic) : [],
-    [domain, competence, exerciseType, block.topic])
+  const retainedId = retainedSchoolSupport(block)
+  const options = useMemo(() => {
+    if (!competence) return []
+    const topic = domain === 'santé' || domain === 'vie-scolaire' ? exerciseTypeById[exerciseType]?.topic ?? block.topic : block.topic
+    const supports = supportsFor(domain, competence, exerciseType, topic, fleLevel, retainedId)
+    if (!fleLevel || domain !== 'santé') return supports
+    // Le tirage suit le niveau FLE, même si le premier document est d'un autre niveau.
+    // Dans une leçon chaque écoute a déjà sa propre entrée. Ne pas quitter la leçon en changeant de support.
+    return supports.filter(option => option.typeId === exerciseType)
+      .map(option => option.value === exerciseType && supports.some(other => other.bodyTextId)
+      ? { ...option, level: fleLevel } : option).filter(option => option.level === fleLevel)
+  }, [domain, competence, exerciseType, block.topic, fleLevel, retainedId])
   if (!competence || options.length < 2) return null
   const current = options.filter(({ typeId }) => typeId === exerciseType)
   const selected = current.find(({ audioId, bodyTrack, bodyTextId, societeSupportId, schoolSupportId }) => bodyTrack

@@ -1,4 +1,4 @@
-import { ActivityQuestions, type QuestionActions } from '@/components/generator/ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, type QuestionActions } from '@/components/generator/ActivityQuestions'
 import { tcfExerciseAudioRefs } from './download-audios'
 import { createRng, randomSeed } from '@/math/rng'
 import { drawTpfPlacementExercise, tpfPlacementExercises } from './tpf-content'
@@ -1123,7 +1123,6 @@ export function TcfExerciseEditor({
   shownId,
   questionCount,
   domain,
-  correctionField,
   fallbackExercise,
   questionBank,
   fixedSource = false,
@@ -1148,7 +1147,6 @@ export function TcfExerciseEditor({
   /** CE : nombre de questions choisi dans le panneau (si pas encore édité). */
   questionCount?: number
   domain?: string
-  correctionField?: React.ReactNode
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
   questionBank?: TcfExercise
@@ -1438,17 +1436,16 @@ export function TcfExerciseEditor({
             <small className="muted">Choisissez un type : un audio est tiré au hasard, avec ses questions.</small>
           ) : null}
           </>) : null}
-          <div className="tcf-exercise-instructions">
+          <ActivityInstruction><div className="tcf-exercise-instructions">
             <TextField
-              label={correctionField || isImageChoice ? 'Consigne' : 'Consigne (sinon consigne du type)'}
+              label={live || isImageChoice ? 'Consigne' : 'Consigne (sinon consigne du type)'}
               value={isImageChoice ? exercise.consigne ?? '' : savedConsigne}
-              multiline={isSixCourts || Boolean(correctionField)}
+              multiline={isSixCourts || live}
               rows={2}
               placeholder={isImageChoice ? 'Écoutez et cochez les images qui correspondent.' : consignePlaceholder}
               onChange={(consigne) => set({ ...exercise, consigne: consigne || undefined })}
             />
-            {correctionField}
-          </div>
+          </div></ActivityInstruction>
 
           {(!usesQuestions || scoresAssociation) && (!live || scored) && !fixedStructure ? (
             <NumberField

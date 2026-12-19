@@ -53,14 +53,14 @@ export function soutienFicheTitle(letter: SoutienLetterOption): string {
   return `Lettre ${letter.letterUpper} et les sons ${head} et ${sounds[sounds.length - 1]}`
 }
 
-/** Série complète avec le mémo après les mots illustrés. */
+/** Série complète avec le mémo avant les mots illustrés. */
 export function buildSoutienSeriesPages(bankId: string, themeId: string): PageConfig[] {
   const b = (kind: SoutienKindId, count: number, columns = 1) =>
     block(bankId, themeId, kind, count, columns)
 
   return [
-    page(bankId, themeId, 'mots', 16),
     page(bankId, themeId, 'memo-son', 1),
+    page(bankId, themeId, 'mots', 12, 3),
     page(bankId, themeId, 'lettres', 5, 1, [b('syllabes', 3)]),
     page(bankId, themeId, 'relier', 12, 2, [b('completer', 12, 2)]),
     page(bankId, themeId, 'ecouter', 9, 3, [b('ecouter-image', 15, 5)]),

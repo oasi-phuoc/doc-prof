@@ -40,3 +40,51 @@ body:has(.fle-modal[open]) { overflow: hidden; }
   .fle-stack > article { page: fle-lesson; }
   .fle-stack > article + article { break-before: page; }
 }
+
+.fle-toolbar .fle-switch button { padding-inline: 4px; white-space: nowrap; }
+.fle-toolbar .fle-extra { border-color: #63378b; color: #492475; }
+.fle-bank {
+  margin: 12px auto; width: min(94%, 740px); padding: clamp(16px, 3vw, 36px);
+  background: #fff; border-radius: 12px; font: 17px/1.5 Arial, sans-serif;
+  box-shadow: 0 2px 12px #20234b14; overflow-wrap: anywhere;
+}
+.fle-bank h2 { font-size: 24px; margin: 0 0 20px; color: #432267; }
+.fle-bank label { display: grid; gap: 4px; margin-bottom: 12px; font-weight: bold; }
+.fle-bank .fle-all-topics { display: flex; gap: 8px; font-weight: normal; }
+.fle-bank :is(select, input[type="search"], button) {
+  min-width: 0; border: 1px solid #a9b2c0; padding: 9px 12px; border-radius: 8px;
+  background: white; color: inherit; font: 16px/1.4 Arial, sans-serif;
+}
+.fle-bank-action { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+.fle-bank-action span { font-size: 14px; color: #444c60; }
+.fle-bank button { cursor: pointer; background: #563280; color: white; border: none; }
+.fle-bank button:hover { background: #40235e; }
+.fle-bank hr { margin-bottom: 24px; border: 0; border-top: 1px solid #d4dce6; }
+.fle-bank p { white-space: pre-line; }
+.fle-bank-document { padding: 16px; background: #f5f6f8; }
+.fle-bank audio { display: block; width: 100%; margin-block: 8px 16px; }
+.fle-bank li + li { margin-top: 8px; }
+.fle-bank-images { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fle-bank-images img { width: 100%; }
+.fle-bank-images img:only-child { grid-column: 1 / -1; max-height: 360px; object-fit: contain; }
+
+/* Pendant une présentation, l'élève voit le raisonnement avant la solution.
+   À l'impression (y compris Ctrl+P), le cours reste complet. */
+@media screen {
+  .fle-stack[data-explain] .fle-theory-sheet[data-math-model] {
+    justify-content: flex-start;
+    min-height: auto;
+    gap: 6mm;
+  }
+  .fle-stack[data-explain] .fle-theory-sheet + .fle-theory-sheet { margin: 0; }
+  .fle-stack:is([data-explain="scene"], [data-explain="first"], [data-explain="second"], [data-explain="rule"]) [data-fle-face="2"],
+  .fle-stack:is([data-explain="forms"], [data-explain="questions"], [data-explain="answer"]) [data-fle-face="1"],
+  .fle-stack[data-explain="scene"] .addition-theory-step:has(.fle-method),
+  .fle-stack[data-explain="first"] .fle-method li:nth-child(n+2),
+  .fle-stack[data-explain="second"] .fle-method li:nth-child(n+3),
+  .fle-stack:is([data-explain="first"], [data-explain="second"]) :is(.fle-landmarks, .fle-rule),
+  .fle-stack[data-explain="forms"] .addition-theory-step:has(.fle-examples),
+  .fle-stack[data-explain="questions"] .fle-examples figcaption p + p,
+  .fle-stack:is([data-explain="forms"], [data-explain="questions"]) .addition-theory-step:has(.fle-proof),
+  .fle-stack:is([data-explain="forms"], [data-explain="questions"]) :is(.is-attention, .is-summary) { display: none; }
+}

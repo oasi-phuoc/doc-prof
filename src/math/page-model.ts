@@ -7,6 +7,7 @@ import { FORMES_VOCABULARY, LEGACY_SHAPE_FAMILY_THEORY, mathGlossaryBank } from 
 import { POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import { legacyMissingPerimeterVariants, legacyNamedPerimeterVariants, PERIMETER_CIRCLE, PERIMETER_CIRCLE_RADIUS, PERIMETER_FIGURES, PERIMETER_MISSING } from './mesures'
+import { isLogistiqueDomain, normalizeLogistiqueTheory } from '@/logistique/catalog'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { normalizeLogistiquePqBlock } from '@/logistique-pq/catalog'
 import type { ExerciseBlock, MathItem, PageConfig } from './types'
@@ -22,6 +23,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     libreId: page.libreId,
     a5RightLibre: page.a5RightLibre,
     logistiqueBankRevision: page.logistiqueBankRevision,
+    logistiqueWorkshop: page.logistiqueWorkshop,
     logistiqueTheoryView: page.logistiqueTheoryView,
     logistiqueSelection: page.logistiqueSelection,
     logistiqueEvaluation: page.logistiqueEvaluation,
@@ -70,6 +72,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     soutienType5Articles: page.soutienType5Articles,
     soutienLevel: page.soutienLevel,
     correctionInstruction: page.correctionInstruction,
+    correctionPosition: page.correctionPosition,
     track: page.track,
     verbGroup: page.verbGroup,
     phrasePolarity: page.phrasePolarity,
@@ -177,6 +180,8 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     grammarActivityId: page.grammarActivityId,
     grammarPresentation: page.grammarPresentation,
     grammarBankRevision: page.grammarBankRevision,
+    fleResourceKey: page.fleResourceKey,
+    fleSelection: page.fleSelection,
     grammarSupportId: page.grammarSupportId,
     grammarSnapshot: page.grammarSnapshot,
     grammarPreview: page.grammarPreview,
@@ -295,6 +300,7 @@ export function pageBlocks(page: PageConfig): readonly ExerciseBlock[] {
 
 function normalizePageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
+  if (isLogistiqueDomain(page.domain)) return blocks.map(normalizeLogistiqueTheory)
   if (page.domain === LOGISTIQUE_PQ_DOMAIN) return blocks.map(normalizeLogistiquePqBlock)
   if (page.domain === 'géométrie') return blocks.map(block => {
     const perimeterVariant = legacyNamedPerimeterVariants.get(block.exerciseType)

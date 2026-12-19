@@ -3,21 +3,21 @@
     "id": "a1-l01",
     "level": "A1",
     "n": 1,
-    "title": "Enchanté !",
+    "title": "Faire connaissance",
     "topic": "Faire connaissance",
     "words": [
       ["la carte d’identité", "/lib/images/vocabulaire/argent-administration/carte-didentite.webp", "/lib/audio/vocabulaire/presenter/carte-didentite.mp3"],
       ["l’alphabet", "/lib/images/vocabulaire/ecole-bureau/alphabet.webp", "/lib/audio/vocabulaire/objets/alphabet.mp3"],
-      ["le drapeau", "/lib/images/vocabulaire/pays/drapeau.webp", "/lib/audio/vocabulaire/nourriture/drapeau.mp3"]
+      ["le badge", "/lib/images/vocabulaire/objets/badge.webp", "/lib/audio/vocabulaire/objets/badge.mp3"]
     ],
-    "situation": "Une nouvelle élève veut son badge. Le prénom manque sur le badge.",
+    "situation": "Au cours de français à Sion, un prénom manque sur un badge.",
     "goal": "Je peux me présenter à l’accueil du cours.",
     "material": "Deux badges, une fiche vierge et une carte des pays voisins de la Suisse",
     "lexicon": "le prénom, le nom, l’âge, le métier",
     "example": "Je suis couturière. J’ai 24 ans.",
-    "document": "Groupe du lundi • nom de famille Ali • 24 ans • couturière",
-    "reading": "Quel est le métier de cette élève ? Quel âge a-t-elle ?",
-    "audio": "Bonjour ! Je m’appelle Sara. Mon prénom s’écrit S, A, R, A. Je viens d’Italie.",
+    "document": "Groupe du lundi à 9 h • nom de famille Ali • métier couturière • langue parlée italien",
+    "reading": "Quel est le nom de famille ? Quel est le métier de cette personne ?",
+    "audio": "Bonjour ! Je m’appelle Sara. Mon prénom s’écrit S, A, R, A. J’ai vingt-quatre ans. Je viens d’Italie. Il manque mon prénom sur le badge.",
     "listening": "Comment écrit-on son prénom ? De quel pays vient-elle ?",
     "roles": "L’élève se présente. L’accueil demande d’épeler et vérifie le prénom sur le badge.",
     "writing": "Remplir le badge et la fiche d’inscription",
@@ -25,7 +25,7 @@
     "help": "Faire glisser les lettres du prénom sous le bon portrait.",
     "criteria": "Le prénom se lit SARA. L’âge et le métier correspondent à la fiche.",
     "transfer": "Changer le personnage et faire l’accueil à la bibliothèque.",
-    "ceAnswer": "Sara est couturière. Elle a 24 ans.",
+    "ceAnswer": "Le nom de famille est Ali. Sara est couturière.",
     "coAnswer": "S, A, R, A. Elle vient d’Italie."
   },
   {
@@ -351,12 +351,12 @@
     "id": "a1-l13",
     "level": "A1",
     "n": 13,
-    "title": "J’ai mal à la gorge !",
+    "title": "Chez le médecin",
     "topic": "Chez le médecin",
     "words": [
-      ["le genou", "/lib/images/vocabulaire/corps/genou.webp", "/lib/audio/vocabulaire/corps/genou.mp3"],
-      ["l’oreille", "/lib/images/vocabulaire/corps/oreille.webp", "/lib/audio/vocabulaire/corps/oreille.mp3"],
-      ["la main", "/lib/images/vocabulaire/corps/main.webp", "/lib/audio/vocabulaire/corps/main.mp3"]
+      ["le genou", "/lib/images/fle/parcours/sante-genou.webp", "/lib/audio/vocabulaire/corps/genou.mp3"],
+      ["l’oreille", "/lib/images/fle/parcours/sante-oreille.webp", "/lib/audio/vocabulaire/corps/oreille.mp3"],
+      ["la main", "/lib/images/grammaire/fle/parcours/a2-mot-main.webp", "/lib/audio/vocabulaire/corps/main.mp3"]
     ],
     "situation": "Un personnage a mal au genou. Il peut venir au cabinet uniquement le matin.",
     "goal": "Je peux dire où j’ai mal et obtenir un rendez-vous.",
@@ -380,12 +380,12 @@
     "id": "a1-l14",
     "level": "A1",
     "n": 14,
-    "title": "Vous devez prendre deux comprimés le matin.",
+    "title": "À la pharmacie",
     "topic": "À la pharmacie",
     "words": [
-      ["le pansement", "/lib/images/vocabulaire/sante/pansement.webp", "/lib/audio/vocabulaire/sante/pansement.mp3"],
+      ["le pansement", "/lib/images/tcf/co/qcm/ecoutes-a1/064-c-pansement.webp", "/lib/audio/vocabulaire/sante/pansement.mp3"],
       ["les comprimés", "/lib/images/vocabulaire/sante/comprime.webp"],
-      ["l’ordonnance", "/lib/images/vocabulaire/sante/ordonnance.webp", "/lib/audio/vocabulaire/sante/ordonnance.mp3"]
+      ["l’ordonnance", "/lib/images/fle/parcours/sante-ordonnance.webp", "/lib/audio/vocabulaire/sante/ordonnance.mp3"]
     ],
     "situation": "Un message indique que le produit est prêt. La personne ignore ce qu’elle doit apporter.",
     "goal": "Je peux retirer un produit à la pharmacie.",
@@ -989,7 +989,7 @@
     "id": "a2-l15",
     "level": "A2",
     "n": 15,
-    "title": "Comment est-ce que je dois me soigner ?",
+    "title": "Expliquer un souci de santé",
     "topic": "Expliquer un souci de santé",
     "words": [
       ["le thermomètre", "/lib/images/vocabulaire/sante/thermometre.webp", "/lib/audio/vocabulaire/sante/thermometre.mp3"],
@@ -1105,7 +1105,7 @@
     "id": "a2-l19",
     "level": "A2",
     "n": 19,
-    "title": "J’arrête de stresser et j’apprends à me détendre.",
+    "title": "Prendre soin de soi",
     "topic": "Prendre soin de soi",
     "words": [
       ["l’oreiller", "/lib/images/vocabulaire/maison/oreiller.webp", "/lib/audio/vocabulaire/maison/oreiller.mp3"],

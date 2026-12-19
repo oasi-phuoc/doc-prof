@@ -74,7 +74,7 @@ export function TownMapView({ practice, mode }: { practice: TownMapPractice; mod
       Avancez d’une case à la fois par les côtés. Passez par un pont pour franchir l’eau et évitez les cases hachurées.
     </p>}
     <ol className="town-map-questions">
-      {tasks.map(({ prompt, answer, coordinate, directions: expected }, index) => <li key={index}>
+      {tasks.map(({ prompt, answer, coordinate, directions: expected }, index) => <li key={index} data-edit-question={index}>
         <span className="map-question-number">{index + 1}.</span>
         <div className={expected ? 'has-directions' : coordinate ? 'has-coordinate' : undefined}>
           <MapPrompt text={prompt} />

@@ -33,7 +33,7 @@ function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
     <div className="picture-honeycomb">
       <svg viewBox={`0 0 ${viewWidth} ${viewHeight}`} aria-label="Labyrinthe de calculs">
         {positionedCells.map(({ color, position: [x, y] }, i) => (
-          <polygon key={i} transform={`translate(${x} ${y})`} points={outline}
+          <polygon key={i} data-edit-object={i} transform={`translate(${x} ${y})`} points={outline}
             stroke="#67583a" strokeWidth="1" vectorEffect="non-scaling-stroke"
             fill={show && color != null ? beeColors[targets.indexOf(color)] ?? '#fff' : '#fff'} />
         ))}
@@ -41,7 +41,7 @@ function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
           const [a, b] = text.split(' + ')
           const twoLines = text.length > 9
           const fontSize = Math.min(6, (cellWidth - 4) / ((twoLines ? Math.max(a!.length + 2, b!.length) : text.length) * .58))
-          return <text key={i} x={x} y={y} fontSize={fontSize} textAnchor="middle" dominantBaseline="central"
+          return <text key={i} data-edit-object={i} x={x} y={y} fontSize={fontSize} textAnchor="middle" dominantBaseline="central"
             className={show && solution.has(i) ? 'picture-svg-solution' : undefined}>
             {twoLines ? <><tspan x={x} dy="-.53em">{a} +</tspan><tspan x={x} dy="1.06em">{b}</tspan></> : text}
           </text>
@@ -74,7 +74,7 @@ function SquareMaze({ activity, show }: { activity: Maze; show: boolean }) {
     style={{ '--maze-columns': width, '--maze-rows': height } as CSSProperties}>
     {isPaths ? iconRow(starts, false) : <strong className="picture-maze-start">→</strong>}
     <div className="picture-maze-grid">
-      {cells.map(({ text, route: branch }, i) => <span key={i}
+      {cells.map(({ text, route: branch }, i) => <span key={i} data-edit-object={i}
         className={show && solutions.has(i) ? branch === 1 ? 'picture-route-two' : 'picture-route-one' : ''}>{text}</span>)}
     </div>
     {isPaths ? iconRow(ends, true) : <strong className="picture-maze-end">→ <span>{target}</span></strong>}
@@ -268,8 +268,8 @@ function DivisionPictureView({ activity, show }: { activity: DivisionPicture; sh
   </div>
 }
 
-function SeedBag({ quantity }: { quantity: number }) {
-  return <span className="picture-seed-bag">
+function SeedBag({ quantity, objectIndex }: { quantity: number; objectIndex?: number }) {
+  return <span className="picture-seed-bag" data-edit-object={objectIndex}>
     <PictureSprite file="accessoires" index={0} rows={2} />
     <strong style={{ '--seed-bag-digits': String(quantity).length } as CSSProperties}>{quantity}</strong>
   </span>
@@ -287,24 +287,27 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
         offset -= row.length
         const below = activity.rows[activity.rows.length - row.length - 1]
         return <div className="picture-slots" key={row.length}>{row.map((number, i) => {
+          const objectIndex = !activity.example && row === activity.rows[0] ? i : undefined
           const given = activity.example || activity.given.includes(offset + i)
           const value = activity.example && below ? (
             <span className="picture-pyramid-calculation">
               <span>{below[i]} {activity.multiply ? '×' : '+'} {below[i + 1]}</span><span>= {number}</span>
             </span>
           ) : given || show ? number : undefined
-          if (hexagons) return <span key={i} className={`picture-answer pyramid-hexagon${given ? ' is-given' : ''}`}
+          if (hexagons) return <span key={i} data-edit-object={objectIndex} className={`picture-answer pyramid-hexagon${given ? ' is-given' : ''}`}
             aria-label={value == null ? 'Réponse' : undefined}>
             <svg viewBox="0 0 40 36" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="20,1 39,9 39,27 20,35 1,27 1,9" vectorEffect="non-scaling-stroke" />
             </svg>
             <span className="pyramid-hexagon-value">{value}</span>
           </span>
-          return <PictureAnswer key={i} className={given ? 'is-given' : ''} value={value} />
+          return <PictureAnswer key={i} objectIndex={objectIndex} className={given ? 'is-given' : ''} value={value} />
         })}</div>
       })}
     </div>
   }
+  const givenIndex = (position: number, hidden: number) =>
+    position === hidden ? undefined : position - Number(position > hidden)
   if (activity.kind === 'thirty') {
     const pairs = activity.values.length / 2
     const number = activity.values.reduce((seed, value) => seed * 3 + value, 0)
@@ -315,7 +318,8 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
           {activity.values.slice(pair * 2, pair * 2 + 2).map((value, i) => {
             const missing = pair * 2 + i === activity.hidden && !show
             const first = activity.subtract && pair === 0 && i === 0
-            return <span className="picture-blackjack-face" data-solution={show && pair * 2 + i === activity.hidden || undefined}
+            return <span className="picture-blackjack-face" data-edit-object={givenIndex(pair * 2 + i, activity.hidden)}
+              data-solution={show && pair * 2 + i === activity.hidden || undefined}
               key={i} aria-label={missing ? 'Carte à compléter' : first ? `Nombre de départ ${value}` : undefined}>
               {missing ? '' : value}
             </span>
@@ -325,7 +329,7 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     </div>
   }
   if (activity.kind === 'twenty') return <div className="picture-complement is-twenty">
-    {activity.values.map((number, i) => <PictureAnswer key={i} className={i !== activity.hidden ? 'is-given' : ''}
+    {activity.values.map((number, i) => <PictureAnswer key={i} objectIndex={givenIndex(i, activity.hidden)} className={i !== activity.hidden ? 'is-given' : ''}
       value={i !== activity.hidden || show ? number : undefined} />)}
   </div>
   if (activity.kind === 'decompose') return <>
@@ -337,7 +341,7 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     const half = Math.ceil(activity.bags.length / 2)
     const bagRow = (bags: readonly number[], below = false) => <div className={`picture-bird-bags${below ? ' is-below' : ''}`}
       style={{ '--seed-bag-columns': bags.length } as CSSProperties}>
-      {bags.map(number => <span key={number}>
+      {bags.map((number, index) => <span key={number} data-edit-object={index + (below ? half : 0)}>
         <SeedBag quantity={number} /><i className="picture-link-dot" aria-hidden="true" />
       </span>)}
     </div>
@@ -350,7 +354,8 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
           <strong className="picture-feeder-total" aria-label={`Total voulu par ${name} : ${total}`}>{total}</strong>
         </div>
         {given.length > 0 && <div className="picture-feeder-given" aria-label="Sacs déjà disponibles">
-          {given.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
+          {given.map((quantity, index) => <SeedBag key={index} quantity={quantity}
+            objectIndex={activity.bags.length + activity.birds.slice(0, i).reduce((n, bird) => n + bird.given.length, 0) + index} />)}
         </div>}
         {show && <div className="picture-feeder-solution" aria-label="Sacs à relier">
           {bags.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
@@ -364,7 +369,7 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     <div className="picture-pirate-chest">
       <img src="/lib/images/maths/collections/coffre-code-pirates.webp" alt="" />
       <div className="picture-pirate-code" aria-label="Code du coffre">
-        {activity.code.map((number, index) => <strong key={index}>{number}</strong>)}
+        {activity.code.map((number, index) => <strong key={index} data-edit-object={index}>{number}</strong>)}
       </div>
     </div>
     <div className="picture-pirate-scrolls">{activity.scrolls.map(({ name, calculations, valid }) => <section key={name}>

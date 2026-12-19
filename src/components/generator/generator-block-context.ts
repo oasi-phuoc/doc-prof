@@ -1,3 +1,4 @@
+import { fleSourceDomain } from '@/fle/domains'
 import { FRACTION_STRIPS } from '@/math/fraction-exercises'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { geometryStoryQuestionLimit, isGeometryStoryProblem } from '@/math/geometry-story-problems'
@@ -67,7 +68,7 @@ import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { exerciseTypeById, isQuadExercise } from '@/math/catalog'
 import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
-import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
+import { isBodyListening, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
 import { isSanteOrderType } from '@/sante/phrases'
 import { anatomyVocabulary } from '@/sante/anatomie'
 import { santePracticeMaxCount } from '@/sante/pratique'
@@ -104,7 +105,7 @@ const isVocabProd = isVocabProductionType(activeBlock.exerciseType)
 const isGramTheory =
   isGrammarTheoryType(activeBlock.exerciseType) ||
   isGrammaireTheoryType(activeBlock.exerciseType)
-const isGrammaireDomain = activePage.domain === 'grammaire'
+const isGrammaireDomain = fleSourceDomain(activePage.domain, activeBlock.exerciseType) === 'grammaire'
 const isGrammaireExercise =
   isGrammaireDomain && isGrammaireExerciseType(activeBlock.exerciseType)
 const isLogique = activePage.domain === 'logique'
@@ -115,7 +116,7 @@ const gramSubtheme = isGrammaireDomain
 const isPhraseDomain = activePage.domain === 'gattegno'
 const isJeuxDomain = activePage.domain === 'jeux'
 const isCalliDomain = activePage.domain === 'calligraphie'
-const isSoutienFr = activePage.domain === 'soutien-fr'
+const isSoutienFr = activePage.domain === 'soutien-fr' && !isGrammaireDomain
 const isAlphabetisation = activePage.domain === 'alphabetisation'
 const isTpm = isTpmDomain(activePage.domain)
 const isTcmCfr = isTcmCfrDomain(activePage.domain)
@@ -156,7 +157,9 @@ const isSoutienLignes =
   soutienKind === 'syllabes-cv' ||
   soutienKind === 'syllabes-long'
 /** Types 4–11 / 15 : le champ compte des mots (pas des « questions » génériques). */
+const isMarkLetter = soutienKind === 'souligner-maj' || soutienKind === 'souligner-min'
 const isSoutienMotsCount =
+  isMarkLetter ||
   soutienKind === 'relier' ||
   soutienKind === 'completer' ||
   soutienKind === 'ecouter' ||
@@ -179,7 +182,7 @@ const isSoutienCols123 =
   soutienKind === 'syllabe-son-qr'
 /** Type 7 : grille images 3–5 colonnes. */
 const isSoutienCols345 = soutienKind === 'ecouter-image'
-/** Type 1 Alpha : 3 / 4 colonnes (9 / 12 mots). */
+/** Type 1 Alpha : 12 mots sur 3 ou 4 colonnes. */
 const isAlphaMotsCols = isAlphabetisation && soutienKind === 'mots'
 /** Types 10–11 Alpha : lecture de syllabes 4 / 5 / 6 colonnes. */
 const isAlphaSyllabeTableCols =
@@ -194,14 +197,13 @@ const hideColumnsOption =
   isSingleMeasurementScene(activeBlock.exerciseType) ||
   [FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS].includes(activeBlock.exerciseType) ||
   activeBlock.exerciseType === BASE_TEN_EXCHANGES || activeBlock.exerciseType === 'nombres-groupements' ||
-  (activePage.domain === 'santé' && activeBlock.exerciseType !== SANTE_PAIN_FORM_TYPE) ||
+  (fleSourceDomain(activePage.domain, activeBlock.exerciseType) === 'santé' && activeBlock.exerciseType !== SANTE_PAIN_FORM_TYPE) ||
   isPhraseDomain ||
   isTransformationExercise(activeBlock.exerciseType) ||
   Boolean(isGrammaireDomain && activeBlock.grammarLevel) ||
   soutienKind === 'lettres-maj' ||
   soutienKind === 'lettres-min' ||
-  soutienKind === 'souligner-maj' ||
-  soutienKind === 'souligner-min' ||
+  isMarkLetter ||
   soutienKind === 'lettres' ||
   soutienKind === 'syllabes' ||
   soutienKind === 'associer-syllabe' ||
@@ -286,7 +288,7 @@ const baseMaxQuestions = composerCapacity === undefined ? maxQuestionsFor({
   isReperage,
   soutienKind,
 }) : composerCapacity - composerGivenCount(activeBlock, composerCapacity)
-const activeSheetBlock = activeSheet?.blocks[safeBlockIndex]
+const activeSheetBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
 const logistics = logistiqueType(activeBlock.exerciseType)
 const logisticsCap = logistics && !isLogistiqueReferenceType(logistics.id) ?
   activeBlock.logistiqueEvaluation?.mode === 'histoire' && activeSheetBlock?.bankQuestionCap !== undefined
@@ -298,7 +300,7 @@ const logisticsCap = logistics && !isLogistiqueReferenceType(logistics.id) ?
   : undefined
 const bankQuestionCap = logisticsCap ?? activeSheetBlock?.bankQuestionCap
 const syllablePairCap = isSoutienRelier && bankQuestionCap !== undefined ? Math.max(1, bankQuestionCap) : undefined
-const alphaWordBankCap = (soutienKind === 'dictee-mots' || soutienKind === 'ordre-phrases' ||
+const alphaWordBankCap = (isMarkLetter || soutienKind === 'dictee-mots' || soutienKind === 'ordre-phrases' ||
   soutienKind === 'lire-grille' || soutienKind === 'lire-cursive') && bankQuestionCap !== undefined
   ? Math.max(1, Math.min(baseMaxQuestions, bankQuestionCap)) : undefined
 const audioSeriesCap = soutienBank && audioOrderKind(soutienKind) ? Math.max(1, defaultAudioOrderCapacity(soutienBank, soutienKind)) : undefined
@@ -312,7 +314,7 @@ const maxQuestions = pqMaxQuestions ?? (logisticsCap === undefined ? undefined :
   ?? (santeReadingBank(activeBlock.exerciseType) ? bankQuestionCap : undefined)
   ?? (isSanteOrderType(activeBlock.exerciseType) ? Math.max(1, bankQuestionCap ?? 20) : undefined)
   ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
-  ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
+  ?? (isBodyListening(activeBlock.exerciseType) ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
     ? santeDefinitionFormatFor(activeBlock.santeDefinitionFormat) : santePractice.kind }) : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate) ? COUNT_COLLECTION_SUPPORT_MAX : undefined)

@@ -1,3 +1,4 @@
+import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import type { WorksheetSheetProps } from './WorksheetSheet'
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefCallback, type RefObject } from 'react'
@@ -40,6 +41,12 @@ import type { TcfTypeReponse } from '@/tcf/types'
 type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: number }
 
 type PreviewAppendix = CorrectionAppendix | { kind: 'transcription'; index: number }
+
+function isCurriculumSheet(sheet?: WorksheetPage) {
+  return sheet && ['santé', 'société', 'vie-scolaire'].includes(
+    fleSourceDomain(sheet.domain, sheet.blocks[0]?.exerciseType ?? sheet.exerciseType),
+  )
+}
 
 export type ResultPanelProps = {
   editCoordinates: boolean
@@ -188,7 +195,7 @@ export function ResultPanel({
     : previewWorksheets.map((sheet) => [sheet]), [a5Pairs, previewWorksheets])
   const renderedSheets = useMemo(() => physicalSheets.flat(), [physicalSheets])
   const hasDomainAudio = useMemo(() => renderedSheets.some((sheet) =>
-    (sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire') && sheet.blocks.some((block) => block.corrigeAudios?.length),
+    isCurriculumSheet(sheet) && sheet.blocks.some((block) => block.corrigeAudios?.length),
   ), [renderedSheets])
   const showTcfAudioDownload = isTcf || Boolean(isGrammaireExercise) || hasDomainAudio
   const unavailableActivity = Boolean(previewSheet?.blocks.length && previewSheet.blocks.every(
@@ -207,7 +214,7 @@ export function ResultPanel({
   const documentHasCorrections = useMemo(() => {
     const onlyReferences = renderedSheets.length > 0 && (renderedSheets.every(isPqReferenceSheet) ||
       renderedSheets.every(sheet => isLogistiqueDomain(sheet.domain) &&
-        sheet.blocks.every(block => isLogistiqueReferenceType(block.exerciseType))))
+        sheet.blocks.every(block => isLogistiqueReferenceType(block.exerciseType) && !block.items[0]?.logistiqueWorkshopPage)))
     const acmOnly = previewWorksheets.length > 0 && previewWorksheets.every(sheet => sheet.domain === 'acm')
     const mathStudyOnly = printWorksheets.length > 0 && printWorksheets.every(({ domain, items }) =>
       (domain === 'algèbre' || domain === 'géométrie') && items.length > 0 &&
@@ -348,17 +355,16 @@ export function ResultPanel({
       interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
       interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
       interactiveTcfOptions={
-        isTcf || sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
+        isTcf || isCurriculumSheet(sheet) || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
       }
       interactiveTcfPageBreaks={
-        sheet.domain === 'grammaire' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || sheet.domain === 'santé' || isLogistiqueDomain(sheet.domain) || isTcf ||
+        isFleDomain(sheet.domain) || sheet.domain === 'grammaire' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || sheet.domain === 'santé' || isLogistiqueDomain(sheet.domain) || isTcf ||
         pageExerciseBlocks.some(
           (block) =>
             block.grammarPresentation==='document-set' || block.grammarPresentation==='scenario-set' ||
             isGrammarReadingType(block.exerciseType) ||
             isGrammarTheoryType(block.exerciseType) ||
-            isGrammaireTheoryType(block.exerciseType) ||
-            block.exerciseType === 'tcm-cfr-ex28',
+            isGrammaireTheoryType(block.exerciseType),
         )
       }
       coordEdit={(sheet.configIndex ?? index) === activeConfig ? coordEdit : undefined}
@@ -671,14 +677,11 @@ export function ResultPanel({
                               settingsBlockIndex={settingsBlockIndex}
                               interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
                               interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
-                              interactiveTcfOptions={isTcf || left?.domain === 'santé' || right?.domain === 'santé' ||
-                                left?.domain === 'société' || right?.domain === 'société' ||
-                                left?.domain === 'vie-scolaire' || right?.domain === 'vie-scolaire' ||
+                              interactiveTcfOptions={isTcf || isCurriculumSheet(left) || isCurriculumSheet(right) ||
                                 (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)}
-                              interactiveTcfPageBreaks={domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
+                              interactiveTcfPageBreaks={isFleDomain(domain) || domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
                                 isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||
-                                  block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType) ||
-                                  block.exerciseType === 'tcm-cfr-ex28')}
+                                  block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType))}
                               {...sheetProps}
                               {...previewActions}
                             />

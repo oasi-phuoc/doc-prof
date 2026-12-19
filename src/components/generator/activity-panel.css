@@ -53,25 +53,37 @@
 #activity-editor .activity-settings-pair > .select-shell:only-child { grid-column: 1 / -1; }
 #activity-editor .activity-settings-pair.activity-quantity-fields > .select-shell { grid-column: auto; }
 #activity-editor .activity-navigation { gap: 6px; }
-#activity-editor .page-navigation-controls { flex-wrap: nowrap; }
-#activity-editor .page-structure-actions { flex: none; display: flex; flex-wrap: nowrap; gap: 6px; }
+#activity-editor .page-navigation-controls {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 10px;
+}
+#activity-editor .page-navigation-controls:not(:has(> .button)) { grid-template-columns: minmax(0, 1fr); }
+#activity-editor .page-navigation-controls > .button {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: calc(13px * var(--app-font-scale, 1));
+  white-space: nowrap;
+}
 #activity-editor .page-tabs {
+  grid-column: -2 / -1;
+  align-self: center;
   min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
+  overflow: visible;
   flex-wrap: nowrap;
   justify-content: flex-start;
+}
+#activity-editor .tab-strip {
+  display: flex;
+  gap: inherit;
+  min-width: 0;
+  overflow-x: auto;
   scrollbar-width: thin;
 }
 #activity-editor .page-tabs button { flex: none; }
 #activity-editor .page-tabs button:focus-visible { outline-offset: -2px; }
-.activity-navigation .page-tabs::before {
-  content: 'Page';
-  font-weight: 600;
-  font-size: .84rem;
-  margin-inline: 6px;
-}
-.activity-navigation .exercise-tabs::before { content: 'Exercice'; }
 #activity-editor .activity-readonly-field strong {
   display: flex;
   align-items: center;
@@ -81,11 +93,38 @@
   font-weight: 500;
   overflow-wrap: anywhere;
 }
-#activity-editor .activity-title-setting {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
+#activity-editor .activity-sheet-content { grid-template-columns: minmax(0,1fr); gap: 16px; }
+.activity-text-field { position: relative; min-width: 0; }
+#activity-editor .activity-text-field :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: 44px;
 }
-#activity-editor .activity-sheet-content { gap: 16px; }
+.activity-reset {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--purple);
+  background: white;
+  cursor: pointer;
+}
+.activity-reset:hover:enabled { color: white; background: var(--purple); border-color: var(--purple); }
+.activity-reset:disabled { color: var(--muted); opacity: .55; cursor: default; }
+.activity-text-field .activity-reset {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 50%;
+  background: var(--lavender);
+}
+#activity-editor .activity-question-number.is-single { padding-inline: 12px; }
 #activity-editor .activity-question-actions { justify-content: center; gap: 4px; }
 #activity-editor .activity-question-actions button { width: 32px; height: 32px; }
 #activity-editor .activity-question-button > .activity-question-lock { min-width: 40px; }
@@ -103,11 +142,36 @@
   margin: 0;
   grid-template-columns: minmax(0,1fr);
 }
-.activity-layout-group { display: grid; gap: 12px; min-width: 0; }
-.activity-layout-group + .activity-layout-group { border-top: 1px solid var(--line); padding-top: 14px; }
+#activity-editor :is(.activity-layout-group, .activity-sheet-shortcuts, .activity-special-options > .worksheet-settings) {
+  --group-pad: clamp(10px, 2cqi, 16px);
+  min-width: 0;
+  padding: var(--group-pad);
+  border: 1px solid color-mix(in srgb, var(--purple) 14%, var(--line));
+  border-radius: 12px;
+  background: white;
+}
+.activity-layout-group, .activity-sheet-shortcuts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+#activity-editor :is(.activity-layout-group, .activity-sheet-shortcuts) > :is(h4, .activity-layout-heading),
+#activity-editor .activity-special-options > .worksheet-settings > summary {
+  margin: calc(-1 * var(--group-pad)) calc(-1 * var(--group-pad)) 0;
+  padding: 10px var(--group-pad);
+  border-radius: 11px 11px 0 0;
+  background: color-mix(in srgb, var(--purple) 6%, white);
+  color: color-mix(in srgb, var(--purple) 65%, var(--ink));
+}
+#activity-editor .activity-special-options > .worksheet-settings:not([open]) > summary {
+  margin-bottom: calc(-1 * var(--group-pad));
+  border-radius: 11px;
+}
+#activity-editor .activity-special-options > .worksheet-settings[open] > summary { margin-bottom: 12px; }
 .activity-layout-group:not(:has(.activity-layout-grid > *, > .settings-section, .activity-layout-heading, .activity-move-controls)),
 .activity-layout-grid:empty { display: none; }
-.activity-layout-group h4 { font-size: 1rem; font-weight: 700; margin: 0; }
+#activity-editor :is(.activity-layout-group, .activity-sheet-shortcuts) h4,
+#activity-editor .activity-special-options > .worksheet-settings > summary { font-size: 1rem; font-weight: 700; margin: 0; }
 .activity-layout-heading, .activity-move-controls {
   display: flex;
   align-items: center;
@@ -141,8 +205,7 @@
   .activity-sections { gap: 2px; padding: 4px 6px 0; }
   .activity-sections button { font-size: calc(13px * var(--app-font-scale, 1)); }
   .activity-sections svg { display: none; }
-  #activity-editor .page-structure-actions .button { padding-inline: 8px; font-size: .8rem; }
-  #activity-editor .activity-title-setting { grid-template-columns: minmax(0,1fr); }
+  #activity-editor .page-navigation-controls > .button { padding-inline: 8px; font-size: .8rem; }
   #activity-editor .activity-layout-grid .mode-toggle button { padding-inline: 6px; }
   #activity-editor .activity-layout-grid input[type="range"] { min-height: 36px; }
   #activity-editor .activity-quantity-fields { grid-template-columns: 1fr; }
@@ -153,13 +216,12 @@
   #activity-editor .activity-settings > .field-group { grid-template-columns: minmax(0,1fr); }
 }
 @media screen and (hover: hover) {
-  #activity-preview .sheet-preview-wrap :is(.doc-header, .doc-footer, .exercise-heading h3, .exercise-instruction, [data-edit-question]):hover:not(:has(:is(button, [role="button"], audio, input, [data-edit-question]):hover)) {
+  #activity-preview .sheet-preview-wrap :is(.doc-header, .doc-footer, .exercise-heading h3, .exercise-instruction, [data-edit-question], [data-edit-object], [data-edit-point]):hover:not(:has(:is(button, [role="button"], audio, input, [data-edit-question], [data-edit-object], [data-edit-point]):hover)) {
     cursor: pointer;
     outline: 2px dashed var(--purple);
     outline-offset: 2px;
   }
 }
-#activity-editor .activity-title-setting button:disabled { opacity: .55; cursor: default; }
 #activity-editor .activity-content-tools { display: grid; gap: 12px; min-width: 0; }
 #activity-editor .activity-content-tools:empty { display: none; }
 #activity-editor .activity-option-check {
@@ -168,8 +230,94 @@
 }
 #activity-editor .activity-option-check input { width: 18px; height: 18px; flex: none; accent-color: var(--purple); }
 
-.activity-sheet-shortcuts { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
-.activity-sheet-shortcuts h4 { font-size: 1rem; margin: 0; }
-#activity-editor .page-tabs .tab-remove { position: sticky; right: 0; box-shadow: 0 0 0 3px var(--cream); }
+#activity-editor .page-tabs .tab-remove { align-self: stretch; }
 #activity-editor .activity-layout-grid .tcf-field { display: grid; gap: 6px; }
 #activity-editor .activity-layout-grid .tcf-field select { min-width: 0; max-width: 100%; }
+
+#activity-editor .atelier-options { display: grid; gap: 12px; min-width: 0; }
+#activity-editor .atelier-options h4 { margin: .35em 0 0; font-size: 1rem; }
+#activity-editor .atelier-options textarea { width: 100%; min-width: 0; }
+#activity-editor .atelier-options small { color: var(--muted); line-height: 1.4; }
+
+#activity-editor .activity-math-values form { grid-template-columns: minmax(0, 1fr); }
+#activity-editor .activity-math-values :is(.worksheet-value-bounds, .worksheet-value-toolbar, .worksheet-settings-apply) {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--purple) 3%, white);
+}
+#activity-editor .activity-math-values .worksheet-value-toolbar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+#activity-editor .worksheet-value-toolbar .mode-toggle-block { grid-column: auto; }
+#activity-editor .worksheet-value-toolbar .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+#activity-editor .worksheet-value-toolbar .mode-toggle-block > b {
+  font-size: calc(13px * var(--app-font-scale, 1));
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+#activity-editor .worksheet-value-toolbar > *,
+#activity-editor .worksheet-value-toolbar .select-control { min-width: 0; width: 100%; }
+#activity-editor .activity-math-values :is(.select-shell > span, b) {
+  color: var(--ink);
+  font-size: calc(13px * var(--app-font-scale, 1));
+  font-weight: 650;
+}
+#activity-editor .activity-math-values .number-libre-fields > small { grid-column: 1 / -1; }
+#activity-editor .worksheet-settings-apply { margin: 0; }
+.worksheet-scope-actions { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; align-items: center; }
+#activity-editor .worksheet-scope-actions .worksheet-apply { display: grid; place-items: center; padding: 0; min-height: 44px; }
+#activity-editor .activity-math-values .mode-toggle { min-width: 0; }
+#activity-editor .activity-math-values .mode-toggle button {
+  padding: 6px 4px;
+  min-width: 0;
+  min-height: 38px;
+  white-space: normal;
+  line-height: 1.2;
+  font-size: calc(13px * var(--app-font-scale, 1));
+}
+@container activity-editor (max-width: 480px) {
+  #activity-editor .worksheet-value-toolbar:has(> :nth-child(3)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: row;
+  }
+  #activity-editor .worksheet-value-toolbar:has(> :nth-child(3)) > .mode-toggle-block { grid-row: span 2; align-self: center; }
+  #activity-editor .activity-math-values .mode-toggle button { font-size: .78rem; overflow-wrap: anywhere; }
+}
+#activity-editor .activity-instructions:empty { display: none; }
+#activity-editor :is(.activity-instructions, .activity-correction-settings) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+#activity-editor :is(.activity-instructions, .activity-correction-settings) textarea {
+  min-width: 0;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  font-size: calc(14px * var(--app-font-scale, 1));
+  line-height: 1.4;
+}
+#activity-editor .activity-correction-settings .mode-toggle { flex: 1; min-width: 0; }
+#activity-editor .activity-correction-settings .mode-toggle button { white-space: normal; padding-inline: 5px; }
+#activity-editor .activity-correction-settings { border-top: 1px solid var(--line); padding-top: 12px; }
+.activity-options-panel .libre-item-card.is-tpm-row:has(.question-value-actions) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.question-value-actions { display: flex; align-items: center; gap: 4px; }
+.question-value-actions .validate-question { color: var(--purple); }
+.question-value-actions .validate-question[data-validated=true] { background: #14765d; color: white; }
+@container libre (max-width: 480px) {
+  .activity-options-panel .libre-item-card.is-tpm-row:has(.question-value-actions) { grid-template-columns: minmax(0, 1fr); }
+  .activity-options-panel .libre-item-card.is-tpm-row > .libre-item-num-col { flex-direction: row; }
+}
+#activity-editor .activity-instructions textarea { min-height: 5.8em; }
+.activity-options-panel .libre-inline-triple[data-drawing-settings] {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(95px, 1fr);
+}
+.activity-options-panel .libre-inline-triple[data-drawing-settings] > :first-child { grid-column: 1 / -1; }
+.activity-options-panel .libre-inline-triple[data-drawing-settings] select { width: 100%; min-width: 0; }

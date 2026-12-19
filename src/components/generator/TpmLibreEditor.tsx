@@ -1,9 +1,10 @@
+import { ActivityCheckIcon } from './ActivityCheckIcon'
 import { PARK_PERIMETER, PARK_PERIMETER_VARIANTS } from '@/math/park-perimeter'
 import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { isometryItems, isometryModelsFor } from '@/math/isometry'
 import { DECIMAL_PLACE_VALUE, FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
-import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { updateInlineCalculation, type InlineCalculation } from '@/components/generator/libre/arithmetic'
 import { updateColumnCalculation } from '@/components/generator/libre/column-calculation'
 /**
@@ -305,7 +306,7 @@ function NumInput({
       onChange={event => update(event.currentTarget.value, applyWhileTyping)}
       onBlur={({ currentTarget }) => {
         if (currentTarget.validity.badInput) setDraft(value)
-        else if (!applyWhileTyping || currentTarget.value === '' || currentTarget.valueAsNumber < (min ?? -Infinity)) {
+        else if (!applyWhileTyping || currentTarget.valueAsNumber !== parseFrNumber(value)) {
           update(currentTarget.value, true, true)
         }
       }}
@@ -655,9 +656,36 @@ function ParkQuestionFields({ settings, change }: { settings: ParkSelection; cha
 
 type ProblemSettings = ParkSelection & Pick<ExerciseBlock, 'geometryWorkshopVariant' | 'problemSelection' | 'difficulty' | 'problemTextLevel'>
 
+function ValidateQuestion({ number }: { number: number }) {
+  const [validated, setValidated] = useState(false)
+  useEffect(() => {
+    if (!validated) return
+    const timer = setTimeout(() => setValidated(false), 1500)
+    return () => clearTimeout(timer)
+  }, [validated])
+  return <button type="button" className="libre-item-reroll validate-question" data-validated={validated}
+    aria-label={`Valider la question ${number}`} title="Valider les valeurs"
+    onPointerDown={event => event.preventDefault()}
+    onClick={event => {
+      const card = event.currentTarget.closest('.libre-item-card')
+      if (!card) return
+      // Les champs non immédiats appliquent le brouillon à la sortie du champ, comme avec Entrée.
+      const active = document.activeElement
+      if (active instanceof HTMLElement && card.contains(active)) active.blur()
+      requestAnimationFrame(() => {
+        if (!card.isConnected) return
+        const invalid = card.querySelector<HTMLElement>('[aria-invalid="true"], input:invalid, [role="alert"]')
+        if (invalid) invalid.focus()
+        setValidated(!invalid)
+      })
+    }}>
+    <ActivityCheckIcon />
+    <span className="visually-hidden" role="status">{validated ? 'Valeurs validées' : ''}</span>
+  </button>
+}
+
 export function TpmLibreEditor({
   instruction,
-  correctionField,
   items,
   givens,
   exerciseType,
@@ -676,7 +704,6 @@ export function TpmLibreEditor({
   onChangeItems,
 }: {
   instruction: string
-  correctionField?: ReactNode
   items: MathItem[]
   givens?: AlgebraGiven[]
   exerciseType: string
@@ -733,8 +760,9 @@ export function TpmLibreEditor({
     if (isGeometryStoryProblem(exerciseType)) {
       const used = new Set(items.map(item => item.problemTemplateId))
       const variant = items[index]?.geometryStory?.source.variant
-      const next = geometryStoryItems(exerciseType, items.length + 1, createRng(seed), variant)
-        .find(item => !used.has(item.problemTemplateId))
+      const candidates = geometryStoryItems(exerciseType, items.length + 1, createRng(seed), variant, undefined, storyRange(problemBounds))
+      const next = candidates.find(item => item.geometryStory && !used.has(item.problemTemplateId))
+        ?? candidates.find(item => item.problemTemplateId === items[index]?.problemTemplateId)
       if (next) patch(index, { ...next, points: items[index]?.points })
       return
     }
@@ -866,7 +894,7 @@ export function TpmLibreEditor({
           <option key={n} value={n} />
         ))}
       </datalist>
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne</span>
         <textarea
           className="libre-line-input is-textarea"
@@ -874,8 +902,7 @@ export function TpmLibreEditor({
           value={instruction}
           onChange={(e) => onChangeInstruction(e.target.value)}
         />
-      </label>
-      {correctionField}
+      </label></ActivityInstruction>
       {liveArithmetic && isSharedExpression(exerciseType) && givens?.length ? (
         <fieldset>
           <legend>Valeurs communes des lettres</legend>
@@ -945,16 +972,19 @@ export function TpmLibreEditor({
           <li key={item.libreId ?? `tpm-libre-${index}`} data-libre-id={item.libreId} className="libre-item-card is-tpm-row">
             <div className="libre-item-num-col">
               <span className="libre-item-num is-accent">{index + 1}.</span>
-              {!groupedProblem && <button
-                type="button"
-                className="libre-item-reroll no-print"
-                aria-label={`Autres nombres pour la question ${index + 1}`}
-                title="Autres nombres au hasard"
-                disabled={Boolean(item.libreLocked)}
-                onClick={() => rerollItem(index)}
-              >
-                <RefreshIcon />
-              </button>}
+              <div className="question-value-actions">
+                <ValidateQuestion number={index + 1} />
+                {!groupedProblem && <button
+                  type="button"
+                  className="libre-item-reroll no-print"
+                  aria-label={`Autres nombres pour la question ${index + 1}`}
+                  title="Autres nombres au hasard"
+                  disabled={Boolean(item.libreLocked)}
+                  onClick={() => rerollItem(index)}
+                >
+                  <RefreshIcon />
+                </button>}
+              </div>
             </div>
             <div className="libre-item-body">
               {exerciseType === PARK_PERIMETER && problemSettings && onChangeParkQuestion &&
@@ -1054,7 +1084,7 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
     drafts?.forEach(draft => { if (draft?.value !== undefined) draft.write(null) })
     onChange(next)
   }
-  return <div className="libre-inline-triple" data-property-shape={item.propertyShape}>
+  return <div className="libre-inline-triple" data-property-shape={item.propertyShape} data-drawing-settings={item.numberDrawing && positions[0] === 0 || undefined}>
     {positions.map(position => {
       const { label, value, min, max, integer, options, step } = model.controls[position]!
       const pending = drafts?.[position]
@@ -1087,6 +1117,10 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
       </Field>
     })}
   </div>
+}
+
+function storyRange(bounds?: ProblemValueBounds) {
+  if (bounds) return { min: bounds.min ?? 1, max: bounds.max ?? 30, decimals: false }
 }
 
 function redrawProblemValues(model: MathEditorModel, bounds?: ProblemValueBounds): MathItem | undefined {
@@ -2901,7 +2935,7 @@ function renderFields(
                 if (!selection) return
                 const difficulty = problemSettings?.difficulty ?? 'moyen'
                 if (isGeometryStoryProblem(exerciseType)) {
-                  const [one] = geometryStoryItems(exerciseType, 1, rng, storyVariant, selection)
+                  const [one] = geometryStoryItems(exerciseType, 1, rng, storyVariant, selection, storyRange(problemBounds))
                   if (one) replaceProblem(one)
                   return
                 }

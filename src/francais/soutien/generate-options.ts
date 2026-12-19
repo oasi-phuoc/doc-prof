@@ -42,6 +42,6 @@ export type SoutienGenerateOptions = {
   type5Articles?: Readonly<Record<string, string>>
   /** Types 9 / 12 / 14 : niveau des phrases (défaut `all`). */
   level?: SoutienLevelFilter
-  /** Alphabétisation type 1 : nombre de mots (défaut 4 sur la fiche). */
+  /** Alphabétisation type 1 : nombre de mots (12 par défaut). */
   alphaVocabCount?: number
 }

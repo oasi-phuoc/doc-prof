@@ -1,3 +1,4 @@
+import { ActivityResetButton } from './ActivityResetButton'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import { theoryStudyRole } from '@/francais/theory-study'
 import type { MathItem } from '@/math/types'
@@ -32,9 +33,7 @@ export function StudyTheoryTableSettings({ tables, widths, onChange }: {
       <summary>Largeur des colonnes (%)</summary>
       {tables.map(({ id, label, block }) => <TheoryTableWidthFields key={id} block={block} label={label}
         onChange={columns => onChange({ ...widths, [id]: columns })} />)}
-      {widths && <button type="button" className="button small secondary" onClick={() => onChange(undefined)}>
-        Rétablir la largeur des colonnes
-      </button>}
+      {widths && <ActivityResetButton label="Rétablir la largeur des colonnes" onReset={() => onChange(undefined)} />}
     </details>
   </div>
 }

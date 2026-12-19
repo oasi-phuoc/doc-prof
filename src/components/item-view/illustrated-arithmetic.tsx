@@ -128,7 +128,7 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
             {dice.map((number, index) => {
               const blank = exercise.blanks.includes(player * 3 + index)
               const pips = blank && !solved ? [] : diePips[number - 1] ?? []
-              return <span className="number-die" role="img"
+              return <span className="number-die" data-edit-object={player * 3 + index} role="img"
                 aria-label={blank && !solved ? 'Dé à compléter' : `Dé avec ${number} point${number === 1 ? '' : 's'}`}
                 data-correct={solved && blank || undefined} key={index}>
                 <img src={art + 'de-a-jouer.webp'} alt="" />
@@ -246,7 +246,7 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
       const tool = hunting ? 'grande-chasse/fusil.webp' : multiplication ? 'chasse-oiseaux/filet.webp' : 'canne-a-peche.webp'
       const rods = (sums: [number, number][], side: 'left' | 'right') => (
         <div className={`fishing-rods fishing-rods-${side}`}>
-          {sums.map(([a, b], index) => <div className="fishing-rod" key={index}>
+          {sums.map(([a, b], index) => <div className="fishing-rod" data-edit-object={side === 'left' ? index : mid + index} key={index}>
             <i className="fishing-point" data-correct={solved || undefined} aria-hidden="true" />
             <img src={art + tool} alt={hunting ? 'Fusil' : ''} />
             <span className="fishing-calculation">{a} {exercise.operation ?? '+'} {b}

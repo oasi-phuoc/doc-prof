@@ -380,9 +380,9 @@
 .a5-half .study-theory[data-black-frames] [data-study-role="discovery"] .grammar-support-image:has(.theory-comic-dialogue) img { max-height: 36mm; }
 .a5-half .study-theory[data-black-frames] [data-study-role="discovery"] img[src$="/etre-bande-dessinee.webp"] { width: min(100%, 112mm); }
 
-.a5-half[data-worksheet-domain="vie-scolaire"] .study-theory[data-black-frames] .theory-image-table img { height: 20mm; }
+.a5-half[data-worksheet-source="vie-scolaire"] .study-theory[data-black-frames] .theory-image-table img { height: 20mm; }
 .worksheet-sheet:not(.is-a5-double) [data-exercise-type="vie-scolaire-heure-theorie"] .study-theory[data-black-frames] { --study-image-height: 22mm; }
-.a5-half[data-worksheet-domain="santé"] .study-theory[data-black-frames] .theory-table-illustration img { height: 15mm; }
+.a5-half[data-worksheet-source="santé"] .study-theory[data-black-frames] .theory-table-illustration img { height: 15mm; }
 .a5-half [data-exercise-type$="-atlas"] .study-theory[data-black-frames] .theory-image-table img { height: 30mm; }
 
 .a5-half .study-theory[data-black-frames] :is([data-study-layout="rule-cards"], [data-study-role="example"], [data-study-role="summary"]) .theory-table :is(th, td) {

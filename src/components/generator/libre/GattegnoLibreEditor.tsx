@@ -1,4 +1,4 @@
-import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import { useEffect, useRef, useState } from 'react'
 import {
   GATTEGNO_CELLS, gattegnoCellColor, gattegnoCellLabel, gattegnoCellText,
@@ -183,11 +183,11 @@ export function GattegnoLibreEditor({ items, instruction, fields, writeField, on
         <b>Questions</b>
         {onRegenerate && items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} label="Régénérer les phrases déverrouillées" />}
       </div>
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onChange(items, event.target.value)} />
-      </label>
+      </label></ActivityInstruction>
       <ActivityQuestions as="div" items={items} numbered={items.every(({ layout }) => layout !== 'gattegno-chart')}
         question={(_, index) => editableItemQuestion(items, index, (next) => onChange(next, instruction), maxQuestions)}>
         {(item, index) => item.layout === 'gattegno-chart' ? (

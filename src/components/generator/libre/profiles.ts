@@ -1,3 +1,4 @@
+import { fleSourceDomain } from '@/fle/domains'
 import { isIsometryExercise } from '@/math/isometry'
 import { isSanteOrderType } from '@/sante/phrases'
 import { isCalligraphieType } from '@/calligraphie/generate'
@@ -105,6 +106,7 @@ export function isInlineArithmetic(domain: Domain, exerciseType: string): boolea
 }
 
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
+  domain = fleSourceDomain(domain, exerciseType)
   if (domain === 'acm' && format === 'a4-portrait' && getAcmActivity(exerciseType)) return 'activite-manuelle'
   if (domain === 'santé' && santePracticeForType(exerciseType)?.kind === 'relier') return 'association-sante'
   if (domain === 'santé' && isSanteOrderType(exerciseType)) return 'mots-dans-l-ordre'

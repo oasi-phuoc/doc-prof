@@ -1,3 +1,4 @@
+import { fleSourceDomain } from '@/fle/domains'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { PageConfig } from '@/math/types'
 import { generateGrammarSelection, grammarRequestKey, grammarSelectionCount, hasGrammarSettings } from './generate'
@@ -7,9 +8,8 @@ import { isGrammarSnapshot } from './validation'
 /** Freeze only explicitly graded blocks; leave legacy/CO/edited overlays intact. */
 export function freezeGrammarPages(pages: PageConfig[], seed: number): PageConfig[] {
   return pages.map((page,pageIndex)=>{
-    if (page.domain!=='grammaire') return page
     return pageBlocks(page).reduce<PageConfig>((result,block,blockIndex)=>{
-      if (isProtectedGrammarCo(block.exerciseType) || !hasGrammarSettings(block)) return result
+      if (fleSourceDomain(page.domain, block.exerciseType) !== 'grammaire' || isProtectedGrammarCo(block.exerciseType) || !hasGrammarSettings(block)) return result
       const selection=generateGrammarSelection(pageAsConfig(page,block),seed+pageIndex*7919+blockIndex*10007+(block.contentSeed??0))
       return setPageBlock(result,blockIndex,{grammarSnapshot:selection})
     },page)
@@ -17,7 +17,8 @@ export function freezeGrammarPages(pages: PageConfig[], seed: number): PageConfi
 }
 
 export function validGrammarRecipePages(pages: PageConfig[], seed: number): boolean {
-  return pages.every((page,pageIndex)=>page.domain!=='grammaire' || pageBlocks(page).every((block,blockIndex)=>{
+  return pages.every((page,pageIndex)=>pageBlocks(page).every((block,blockIndex)=>{
+    if (fleSourceDomain(page.domain, block.exerciseType) !== 'grammaire') return true
     if (block.grammarSupportId !== undefined &&
       (typeof block.grammarSupportId !== 'string' || !block.grammarSupportId.trim() || block.grammarSupportId.length > 240)) return false
     if (isProtectedGrammarCo(block.exerciseType)) return true

@@ -1,0 +1,506 @@
+{
+  "a2-l01": {
+    "text": "Bonjour Karim, ici le magasin. Nous avons testé le lave-linge ce matin. Le tambour fait du bruit. Notre technicien peut le réparer jeudi. Apportez la facture. Vous pourrez reprendre la machine vendredi dès 14 h.",
+    "questions": [
+      [
+        "Qui appelle ?",
+        "Le magasin."
+      ],
+      [
+        "Quelle partie fait du bruit ?",
+        "Le tambour."
+      ],
+      [
+        "Quel jour le technicien peut-il intervenir ?",
+        "Jeudi."
+      ],
+      [
+        "Quand Karim peut-il récupérer la machine ?",
+        "Vendredi dès 14 h."
+      ]
+    ]
+  },
+  "a2-l02": {
+    "text": "Lina, je viens d’arriver à l’arrêt. L’automate est en panne. J’ai pris deux billets sur mon téléphone. Je t’attends près du banc rouge. Le prochain tram part dans huit minutes.",
+    "questions": [
+      [
+        "Quel appareil est en panne ?",
+        "L’automate à billets."
+      ],
+      [
+        "Combien de billets la personne a-t-elle pris ?",
+        "Deux."
+      ],
+      [
+        "Où attend-elle Lina ?",
+        "Près du banc rouge."
+      ],
+      [
+        "Dans combien de temps part le tram ?",
+        "Dans huit minutes."
+      ]
+    ]
+  },
+  "a2-l03": {
+    "text": "Bonjour Sara, c’est la régie. Le gardien va vous remettre deux clés. Il va vous attendre près des boîtes aux lettres. Si vous arrivez après 14 h 30, appelez-nous. Vous pouvez laisser le camion dans la cour.",
+    "questions": [
+      [
+        "Qui donnera les clés ?",
+        "Le gardien."
+      ],
+      [
+        "Combien de clés Sara va-t-elle recevoir ?",
+        "Deux."
+      ],
+      [
+        "Où le gardien va-t-il attendre ?",
+        "Près des boîtes aux lettres."
+      ],
+      [
+        "Où peut-on laisser le camion ?",
+        "Dans la cour."
+      ]
+    ]
+  },
+  "a2-l04": {
+    "text": "Karim, nous avons vérifié votre dossier. Il manque votre photo. Nous avons installé une cabine au rez-de-chaussée. Les quatre photos coûtent huit francs. Prenez des pièces, la cabine ne prend pas les cartes.",
+    "questions": [
+      [
+        "Que manque-t-il au dossier ?",
+        "Une photo."
+      ],
+      [
+        "Où se trouve la cabine ?",
+        "Au rez-de-chaussée."
+      ],
+      [
+        "Combien coûtent les quatre photos ?",
+        "Huit francs."
+      ],
+      [
+        "Comment faut-il payer ?",
+        "Avec des pièces."
+      ]
+    ]
+  },
+  "a2-l05": {
+    "text": "Sara, je suis passé au marché. La caméra est tombée en panne. Je suis retourné au bureau chercher un téléphone pour filmer. Les producteurs sont déjà arrivés. Ils vous attendent près de la fontaine.",
+    "questions": [
+      [
+        "Quel appareil ne fonctionne plus ?",
+        "La caméra."
+      ],
+      [
+        "Où la personne est-elle retournée ?",
+        "Au bureau."
+      ],
+      [
+        "Avec quoi va-t-on filmer ?",
+        "Avec un téléphone."
+      ],
+      [
+        "Où attendent les producteurs ?",
+        "Près de la fontaine."
+      ]
+    ]
+  },
+  "a2-l06": {
+    "text": "Salut Lina ! Oui, je viens samedi. Ton panier est trop petit ? Je peux apporter mon sac à dos. Je prends du jus de pomme et trois gobelets. Est-ce que je peux aussi venir avec ma sœur ?",
+    "questions": [
+      [
+        "Quel jour la personne est-elle libre ?",
+        "Samedi."
+      ],
+      [
+        "Que propose-t-elle pour transporter les affaires ?",
+        "Un sac à dos."
+      ],
+      [
+        "Quelle boisson va-t-elle apporter ?",
+        "Du jus de pomme."
+      ],
+      [
+        "Avec qui veut-elle venir ?",
+        "Avec sa sœur."
+      ]
+    ]
+  },
+  "a2-l07": {
+    "text": "Karim, la salle de sport est fermée pour travaux. On se retrouve au parc à 17 h. On y répète les pas pendant trente minutes. Ensuite, on va au centre du quartier. J’y apporte la musique.",
+    "questions": [
+      [
+        "Pourquoi la salle est-elle fermée ?",
+        "Pour des travaux."
+      ],
+      [
+        "Où va commencer la répétition ?",
+        "Au parc."
+      ],
+      [
+        "Combien de temps dure la répétition ?",
+        "Trente minutes."
+      ],
+      [
+        "Où le groupe ira-t-il ensuite ?",
+        "Au centre du quartier."
+      ]
+    ]
+  },
+  "a2-l08": {
+    "text": "Sara, la fenêtre est trop haute. Nous accrocherons les guirlandes autour de la porte. Paul apportera du ruban et je prendrai des ballons jaunes. Nous finirons la décoration avant 17 h.",
+    "questions": [
+      [
+        "Pourquoi changer de place ?",
+        "La fenêtre est trop haute."
+      ],
+      [
+        "Où seront les guirlandes ?",
+        "Autour de la porte."
+      ],
+      [
+        "Qui apportera du ruban ?",
+        "Paul."
+      ],
+      [
+        "De quelle couleur seront les ballons ?",
+        "Jaunes."
+      ]
+    ]
+  },
+  "a2-l09": {
+    "text": "Lina, c’est le concierge. La table que vous avez choisie est trop petite. Il y en a une autre dans la cantine. Je peux vous la donner jeudi. Venez à deux pour la porter, elle est lourde.",
+    "questions": [
+      [
+        "Qui appelle ?",
+        "Le concierge."
+      ],
+      [
+        "Quel est le problème de la première table ?",
+        "Elle est trop petite."
+      ],
+      [
+        "Où se trouve la deuxième table ?",
+        "Dans la cantine."
+      ],
+      [
+        "Pourquoi venir à deux ?",
+        "La table est lourde."
+      ]
+    ]
+  },
+  "a2-l10": {
+    "text": "Karim, avez-vous fini de trier les pulls ? Le premier carton est plein. J’ai laissé deux cartons vides derrière la porte. Écrivez la taille sur chacun et déposez-les près du camion bleu.",
+    "questions": [
+      [
+        "Quels vêtements faut-il trier ?",
+        "Les pulls."
+      ],
+      [
+        "Où sont les cartons vides ?",
+        "Derrière la porte."
+      ],
+      [
+        "Que faut-il écrire ?",
+        "La taille."
+      ],
+      [
+        "Où déposer les cartons ?",
+        "Près du camion bleu."
+      ]
+    ]
+  },
+  "a2-l11": {
+    "text": "Bonjour Sara, j’ai oublié mes lunettes. Est-ce que vous avez la carte en gros caractères ? Je viens avec ma fille dans vingt minutes. Nous aimerions une table pour deux près de la fenêtre.",
+    "questions": [
+      [
+        "Quel objet le client a-t-il oublié ?",
+        "Ses lunettes."
+      ],
+      [
+        "Quelle carte demande-t-il ?",
+        "Une carte en gros caractères."
+      ],
+      [
+        "Quand va-t-il arriver ?",
+        "Dans vingt minutes."
+      ],
+      [
+        "Quelle table souhaite-t-il ?",
+        "Une table pour deux près de la fenêtre."
+      ]
+    ]
+  },
+  "a2-l12": {
+    "text": "Lina, c’est l’atelier. Votre formulaire, je l’ai reçu. Il manque votre numéro de téléphone. Envoyez-le par courriel ce soir. Pour le vase, choisissez une couleur. Nous avons du bleu et du vert.",
+    "questions": [
+      [
+        "Qui appelle ?",
+        "L’atelier de poterie."
+      ],
+      [
+        "Quelle information manque ?",
+        "Le numéro de téléphone."
+      ],
+      [
+        "Comment envoyer cette information ?",
+        "Par courriel."
+      ],
+      [
+        "Quelles couleurs sont disponibles ?",
+        "Le bleu et le vert."
+      ]
+    ]
+  },
+  "a2-l13": {
+    "text": "Karim, c’est Alex. Le couteau coupe mal. J’ai appelé notre voisine pour lui demander le sien. Elle nous le prête pour le repas. Je passe le chercher à midi. Peux-tu laver les tomates ?",
+    "questions": [
+      [
+        "Qui téléphone ?",
+        "Alex."
+      ],
+      [
+        "Quel est le problème ?",
+        "Le couteau coupe mal."
+      ],
+      [
+        "Qui prête un couteau ?",
+        "La voisine."
+      ],
+      [
+        "Que demande Alex à Karim ?",
+        "De laver les tomates."
+      ]
+    ]
+  },
+  "a2-l14": {
+    "text": "Sara, le bateau est complet. Si tu es d’accord, on prendra le sentier qui longe le lac. On fera une pause au moulin. Si le ciel reste clair, on pourra manger sur la plage. J’apporte les sandwichs.",
+    "questions": [
+      [
+        "Pourquoi aller à pied ?",
+        "Le bateau est complet."
+      ],
+      [
+        "Où aura lieu la pause ?",
+        "Au moulin."
+      ],
+      [
+        "Si le ciel reste clair, où mangera le groupe ?",
+        "Sur la plage."
+      ],
+      [
+        "Qui apporte les sandwichs ?",
+        "La personne qui téléphone."
+      ]
+    ]
+  },
+  "a2-l15": {
+    "text": "Bonjour Lina. Votre médecin est absent. Il faut que vous alliez au cabinet de garde, au 12 de la rue du Lac. Prenez le bus 6 et descendez à l’arrêt du Pont. Nous gardons l’heure du rendez-vous.",
+    "questions": [
+      [
+        "Pourquoi faut-il changer de cabinet ?",
+        "Le médecin est absent."
+      ],
+      [
+        "Quelle est la nouvelle adresse ?",
+        "12, rue du Lac."
+      ],
+      [
+        "Quel bus faut-il prendre ?",
+        "Le bus 6."
+      ],
+      [
+        "À quel arrêt faut-il descendre ?",
+        "À l’arrêt du Pont."
+      ]
+    ]
+  },
+  "a2-l16": {
+    "text": "Karim, avant, on entrait dans le parc par le nord. Depuis hier, le sentier est fermé. Mercredi, on suivra le parcours près du lac. Je vous attends à la fontaine à 18 h. Prenez de l’eau.",
+    "questions": [
+      [
+        "Par où le groupe entrait-il avant ?",
+        "Par le nord."
+      ],
+      [
+        "Depuis quand le sentier est-il fermé ?",
+        "Depuis hier."
+      ],
+      [
+        "Où est le nouveau parcours ?",
+        "Près du lac."
+      ],
+      [
+        "À quelle heure le groupe se retrouve-t-il ?",
+        "À 18 h."
+      ]
+    ]
+  },
+  "a2-l17": {
+    "text": "Sara, je n’ai trouvé que des biscuits pour le goûter. Je passe donc au marché pour acheter des légumes. J’ai quinze francs. Tu peux me rejoindre à 11 h avec un grand panier ?",
+    "questions": [
+      [
+        "Que reste-t-il pour le goûter ?",
+        "Des biscuits."
+      ],
+      [
+        "Pourquoi aller au marché ?",
+        "Pour acheter des légumes."
+      ],
+      [
+        "De combien d’argent la personne dispose-t-elle ?",
+        "De quinze francs."
+      ],
+      [
+        "Que doit apporter Sara ?",
+        "Un grand panier."
+      ]
+    ]
+  },
+  "a2-l18": {
+    "text": "Lina, j’ai visité l’appartement. La rue est plus bruyante que prévu, car les bus passent sous les fenêtres. La maison est plus calme. On peut la visiter mercredi à 16 h. Je viens te chercher à la gare.",
+    "questions": [
+      [
+        "Quel logement la personne a-t-elle visité ?",
+        "L’appartement."
+      ],
+      [
+        "D’où vient le bruit ?",
+        "Des bus."
+      ],
+      [
+        "Quand la visite de la maison est-elle possible ?",
+        "Mercredi à 16 h."
+      ],
+      [
+        "Où la personne retrouvera-t-elle Lina ?",
+        "À la gare."
+      ]
+    ]
+  },
+  "a2-l19": {
+    "text": "Karim, un camion fait du bruit devant la salle. Pour réussir à te concentrer, essaie de t’installer à la bibliothèque. Elle est vide ce matin. Commence par respirer lentement, puis lis la première phrase à voix haute.",
+    "questions": [
+      [
+        "Qu’est-ce qui fait du bruit ?",
+        "Un camion."
+      ],
+      [
+        "Où Karim peut-il aller ?",
+        "À la bibliothèque."
+      ],
+      [
+        "Pourquoi y aller ce matin ?",
+        "Elle est vide."
+      ],
+      [
+        "Que doit-il faire avant de lire ?",
+        "Respirer lentement."
+      ]
+    ]
+  },
+  "a2-l20": {
+    "text": "Bonjour Sara, j’ai lu votre dossier. Il manque votre diplôme. L’école peut vous en envoyer une copie. Pour les stages, j’en ai trouvé deux dans des magasins. Passez vendredi avec votre agenda.",
+    "questions": [
+      [
+        "Quel document manque ?",
+        "Le diplôme."
+      ],
+      [
+        "Qui peut fournir une copie ?",
+        "L’école."
+      ],
+      [
+        "Combien de stages la conseillère a-t-elle trouvés ?",
+        "Deux."
+      ],
+      [
+        "Que doit apporter Sara vendredi ?",
+        "Son agenda."
+      ]
+    ]
+  },
+  "a2-l21": {
+    "text": "Lina, le calendrier ne montre plus les places libres. Appelez le responsable des stages avant 11 h. Il ne travaille jamais le lundi. Laissez votre nom et votre numéro s’il ne répond pas.",
+    "questions": [
+      [
+        "Quelles informations ne sont plus visibles ?",
+        "Les places libres."
+      ],
+      [
+        "Qui faut-il appeler ?",
+        "Le responsable des stages."
+      ],
+      [
+        "Avant quelle heure faut-il appeler ?",
+        "Avant 11 h."
+      ],
+      [
+        "Quel jour le responsable ne travaille-t-il jamais ?",
+        "Le lundi."
+      ]
+    ]
+  },
+  "a2-l22": {
+    "text": "Karim, à cause du clavier bloqué, tu peux utiliser un ordinateur de la bibliothèque. J’en ai réservé un pour 15 h. Pense à ta clé USB, parce que tu dois retrouver ton CV. La salle ferme à 17 h.",
+    "questions": [
+      [
+        "Quel est le problème technique ?",
+        "Le clavier est bloqué."
+      ],
+      [
+        "Où se trouve l’ordinateur réservé ?",
+        "À la bibliothèque."
+      ],
+      [
+        "À quelle heure commence la réservation ?",
+        "À 15 h."
+      ],
+      [
+        "Quel objet faut-il prendre ?",
+        "La clé USB."
+      ]
+    ]
+  },
+  "a2-l23": {
+    "text": "Sara, la photo de la robe est floue. D’abord, prends le dessin original. Ensuite, glisse un morceau du tissu dans ton dossier. Enfin, vérifie le lieu de l’entretien. C’est au premier étage, au-dessus de la boutique.",
+    "questions": [
+      [
+        "Pourquoi remplacer la photo ?",
+        "Elle est floue."
+      ],
+      [
+        "Que doit prendre Sara en premier ?",
+        "Le dessin original."
+      ],
+      [
+        "Que faut-il glisser dans le dossier ?",
+        "Un morceau de tissu."
+      ],
+      [
+        "Où se passe l’entretien ?",
+        "Au premier étage, au-dessus de la boutique."
+      ]
+    ]
+  },
+  "a2-l24": {
+    "text": "Bonjour Lina, votre badge ouvre le vestiaire. En revanche, vous ne pouvez pas entrer seule sur le quai. Attendez-moi près du bureau à 8 h 15. Nous rangerons les petits cartons sur les étagères du bas.",
+    "questions": [
+      [
+        "Que peut ouvrir Lina avec le badge ?",
+        "Le vestiaire."
+      ],
+      [
+        "Où doit-elle attendre ?",
+        "Près du bureau."
+      ],
+      [
+        "À quelle heure ?",
+        "À 8 h 15."
+      ],
+      [
+        "Où vont les petits cartons ?",
+        "Sur les étagères du bas."
+      ]
+    ]
+  }
+}

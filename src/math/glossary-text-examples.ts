@@ -5,6 +5,18 @@ const examples: Readonly<Record<string, string>> = {
   'nombres/valeur-position': '3{c}5{/c}2/n{c}5 × 10 = 50{/c}',
   'compter/comptine': '{c}1 → 2 → 3 → 4 → 5{/c}',
 
+  'suites-nombres/suite': '{c}2, 4, 6, 8, …{/c}',
+  'suites-nombres/terme': '3, {c}6{/c}, 9, 12',
+  'suites-nombres/rang': '5, 10, {c}15{/c}, 20/n{c}Rang 3{/c}',
+  'suites-nombres/pas': '7 {c}+ 4{/c} = 11/n11 {c}+ 4{/c} = 15',
+  'suites-nombres/terme-manquant': '3, 6, □, 12/n3, 6, {c}9{/c}, 12',
+  'nombres-croises/indice': 'Double de 6/n6 × 2 = {c}12{/c}',
+  'priorites-operatoires/priorite': '2 + {c}3 × 4{/c}/n= 2 + 12 = 14',
+  'priorites-operatoires/parentheses': '{c}(2 + 3){/c} × 4/n= 5 × 4 = 20',
+  'priorites-operatoires/puissance': '2 × {c}3²{/c}/n= 2 × 9 = 18',
+  'priorites-operatoires/meme-priorite': '{c}12 ÷ 3{/c} × 2/n= 4 × 2 = 8',
+  'priorites-operatoires/etape': '7 − {c}8 ÷ 4{/c}/n= 7 − {c}2{/c} = 5',
+
   'addition/termes': '{c}3{/c} + {c}2{/c} = 5',
   'soustraction/signe-moins': '7 {c}−{/c} 3 = 4',
   'estimation/estimer': '52 + 19 ≈ {c}50 + 20{/c}',
@@ -29,7 +41,7 @@ const examples: Readonly<Record<string, string>> = {
   'decimaux/partie-entiere': '{c}12{/c},5',
   'proportionnalite/proportionnalite': '2 pommes → {c}4 CHF{/c}/n3 pommes → {c}6 CHF{/c}',
   'proportionnalite/coefficient': '2 → {c}× 2{/c} → 4/n3 → {c}× 2{/c} → 6',
-  'proportionnalite/taux': '50 CHF − {c}20 %{/c} → 40 CHF',
+  'proportionnalite/taux': '{c}20 %{/c} de 50 CHF/n= 10 CHF',
   'proportionnalite/echelle': '{c}1 : 1 000{/c}/n1 cm → 10 m',
   'relatifs/signe': '({c}−{/c}2)     ({c}+{/c}2)',
 
@@ -38,6 +50,12 @@ const examples: Readonly<Record<string, string>> = {
   'puissances/exposant': '2{c}³{/c} = 2 × 2 × 2',
   'racines/racine': '√16 = {c}4{/c}/n4² = 16',
   'racines/racine-cubique': '∛27 = {c}3{/c}/n3³ = 27',
+
+  'racines/radicande': '√({c}8 + 1{/c}) = 3',
+  'racines/indice-racine': '{c}⁴{/c}√16 = 2/n2⁴ = 16',
+  'racines/racines-semblables': '2{c}√3{/c} + 5{c}√3{/c}/n= 7{c}√3{/c}',
+  'pythagore/racine': '√25 = {c}5{/c}/n5² = 25',
+  'pythagore/arrondi': '√74 cm/n≈ {c}8,6 cm{/c}',
 
   'expressions/expression': '{c}3x + 4{/c}',
   'expressions/variable': '{c}x{/c} + 2/nx = 1 → 3/nx = 4 → 6',
@@ -95,6 +113,20 @@ const examples: Readonly<Record<string, string>> = {
   'algebre-ancien/impair': '{c}9{/c} = 2 × 4 + 1',
   'algebre-ancien/operation': '3 {c}+{/c} 2 = 5',
   'algebre-ancien/total': '3 + 2 = {c}5{/c}',
+  'nombres/millier': '{c}3{/c} 245/n{c}3 × 1 000{/c}',
+  'soustraction/verification': '9 − 4 = 5/n{c}5 + 4 = 9{/c}',
+  'comparaison/croissant': '{c}2 < 5 < 8 < 9{/c}',
+  'comparaison/decroissant': '{c}9 > 8 > 5 > 2{/c}',
+  'multiplication/double': '6 × 2 = {c}12{/c}',
+  'division/moitie': '12 ÷ 2 = {c}6{/c}',
+  'division/division-exacte': '12 = 4 × 3 {c}+ 0{/c}',
+  'multiples/commun': '4 → {c}1, 2{/c}, 4/n6 → {c}1, 2{/c}, 3, 6',
+  'decimaux/partie-decimale': '12,35 = 12 + {c}0,35{/c}',
+  'decimaux/millieme': '1 ÷ 1 000/n= 0,00{c}1{/c}',
+  'relatifs/zero': '−1 < {c}0{/c} < +1',
+  'puissances/cube': '2 × 2 × 2/n= {c}2³{/c} = 8',
+  'equations/verification': '2x = 8/n2 × {c}4{/c} = 8',
+  'grandeurs-mesures/tare': '14 kg − {c}2 kg{/c}/n= 12 kg',
 }
 
 export function glossaryTextExample(figure: string, legacyId?: string): string | undefined {

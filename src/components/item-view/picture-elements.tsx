@@ -1,8 +1,13 @@
+import { FrameNumber } from './math-frame-number'
 import type { CSSProperties, ReactNode } from 'react'
 import { COMPARISON_ASSETS } from '@/math/comparison'
 
-export function PictureAnswer({ value, label = 'Réponse', className = '' }: { value?: ReactNode; label?: string; className?: string }) {
-  return <span className={`picture-answer ${className}`} aria-label={value == null ? label : undefined}>{value ?? '\u00a0'}</span>
+export function PictureAnswer({ value, label = 'Réponse', className = '', objectIndex, numbered }: {
+  value?: ReactNode; label?: string; className?: string; objectIndex?: number; numbered?: boolean
+}) {
+  return <span data-edit-object={objectIndex} className={`picture-answer ${className}`} aria-label={value == null ? label : undefined}>
+    {numbered && <FrameNumber />}{value ?? '\u00a0'}
+  </span>
 }
 
 export function PictureCalculationLines({ calculation, result, resultLabel = 'Total' }: {

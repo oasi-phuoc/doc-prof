@@ -1,5 +1,5 @@
 import { FigureMeasure, MeasuredDiagram } from './MeasuredDiagram'
-import type { CompositeRight, CompositeScene, CompositeTick } from '@/math/types'
+import type { CompositeLabel, CompositeRight, CompositeScene, CompositeTick } from '@/math/types'
 
 function Tick({ tick }: { tick: CompositeTick }) {
   const rad = (tick.angle * Math.PI) / 180
@@ -48,6 +48,16 @@ function Right({ r }: { r: CompositeRight }) {
   )
 }
 
+function WidthDimension({ left, right, edge, line }: NonNullable<CompositeLabel['dimension']>) {
+  const direction = Math.sign(line - edge)
+  const start = edge + direction * 4, end = line + direction * 5
+  return <g className="composite-width" fill="none" stroke="currentColor" strokeWidth="1.1">
+    <path d={`M ${left} ${start} V ${end} M ${right} ${start} V ${end}`} />
+    <line x1={left} x2={right} y1={line} y2={line} />
+    <path d={`M ${left} ${line} l 7 -3 v 6 Z M ${right} ${line} l -7 -3 v 6 Z`} fill="currentColor" stroke="none" />
+  </g>
+}
+
 export function CompositeFigure({ scene }: { scene: CompositeScene }) {
   return (
     <MeasuredDiagram className="geometry-figure cotee composite-figure" viewBox="-54 -46 368 282" label="Figure composée" overlay>
@@ -78,6 +88,7 @@ export function CompositeFigure({ scene }: { scene: CompositeScene }) {
       {(scene.ticks ?? []).map((t, i) => (
         <Tick key={`t-${i}`} tick={t} />
       ))}
+      {scene.labels.map(({ dimension }, i) => dimension && <WidthDimension key={i} {...dimension} />)}
       {scene.labels.map((lab, i) => (
         <FigureMeasure
           key={`l-${i}`}

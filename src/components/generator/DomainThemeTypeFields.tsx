@@ -1,3 +1,8 @@
+import { lessonTopic, fleTypeDefaults } from '@/fle/curriculum'
+import { fleLevelForDomain, fleSections, fleSourceDomain, isFleDomain } from '@/fle/domains'
+import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
+import { MapLocationSelect } from './MapLocationSelect'
+import { REAL_MAP_TYPE } from '@/math/guided-practice'
 import { createRng, randomSeed } from '@/math/rng'
 import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, redrawMixedProperties, shapeStudies } from '@/math/shape-properties'
 import { LayoutFields } from './ActivitySections'
@@ -10,8 +15,6 @@ import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from 
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingChoices, countingTypes, DECIMAL_LINE_KNOWN_COUNTS, FRENCH_COUNTING_CASES, NUMBER_CHOICE_COUNTS } from '@/math/counting'
-import { CONNECT_NUMBERS } from '@/math/number-reading'
-import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { mentalTypes, squirrelLimit, SQUIRREL_MIN, SQUIRREL_MAX } from '@/math/mental-practice'
 import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
@@ -20,11 +23,12 @@ import { societeSelectedSupport } from '@/societe/communication-bank'
 import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { schoolVocabInstruction } from '@/vie-scolaire/generate'
+import { retainedSchoolSupport } from '@/vie-scolaire/legacy'
 import { selectedSchoolAudio } from '@/vie-scolaire/listening'
 import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
-import { isMathProblemHelpType, isWrittenProblem } from '@/math/problem-help'
+import { isMathProblemHelpType, isWrittenProblem, problemImages } from '@/math/problem-help'
 import { problemTextLevelFor } from '@/math/problem-statement'
 import { geometryStoryQuestionLimit, geometryStoryVariants } from '@/math/geometry-story-problems'
 import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemQuestionLimit, isGroupedProblem, isGroupedProblemSource,
@@ -51,6 +55,10 @@ import { ceFalcTextFor } from '@/tcf/ce-falc'
 import { cfrMatchingFor, cfrPreparedMatching, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
+import { fleActivity, fleTypes } from '@/fle/catalog'
+import { FleActivityFields } from './FleActivityFields'
+import type { FlePosition } from '@/grammaire/theory/fle/FleCourse'
+import type { FleChoice } from '@/grammaire/theory/fle/banks'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
 import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
@@ -167,12 +175,32 @@ export type DomainThemeTypeFieldsProps = {
 
 const FleCourseDialog = lazy(() => import('@/grammaire/theory/fle/FleCourse'))
 
-function FleCourseButton() {
+function FleCourseButton({ activeBlock, updatePage }: Pick<DomainThemeTypeFieldsProps, 'activeBlock' | 'updatePage'>) {
   const [open, setOpen] = useState(false)
+  const [position, setPosition] = useState<FlePosition>()
+  function selectExercise(choice: FleChoice, next: FlePosition) {
+    if (!canReplaceActivitySupport(activeBlock)) return
+    if (choice.kind === 'communication') {
+      updatePage(grammarSupportChange(activeBlock, choice.source, choice.support))
+    } else {
+      const { bank, type } = choice
+      updatePage({
+        ...applyType(type, activeBlock),
+        grammarActivityId: bank.activityId,
+        grammarLevel: bank.level,
+        grammarBankRevision: bank.revision,
+        grammarPresentation: bank.presentations[0],
+        count: Math.min(6, bank.units.length),
+        columns: 1,
+      })
+    }
+    setPosition(next)
+    setOpen(false)
+  }
   return <>
-    <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>Cours FLE · A1 et A2</button>
+    <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>Cours FLE · A1, A2 et B1</button>
     {open && <Suspense fallback={<span>Ouverture du cours…</span>}>
-      <FleCourseDialog close={() => setOpen(false)} />
+      <FleCourseDialog position={position} onUse={selectExercise} close={() => setOpen(false)} />
     </Suspense>}
   </>
 }
@@ -223,10 +251,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     isQuadType,
     quadPool,
   } = p
+  const sourceDomain = fleSourceDomain(activePage.domain, activeBlock.exerciseType)
+  const fleLevel = isFleDomain(activePage.domain) ? fleLevelForDomain(activePage.domain) : undefined
+  const fleTopic = fleLevel ? lessonTopic(fleLevel, activeBlock.exerciseType, activeBlock.topic) : activeBlock.topic
+  const fle = fleActivity(activeBlock.exerciseType) ?? (fleLevel && (sourceDomain === 'grammaire' || sourceDomain === 'santé' || sourceDomain === 'vie-scolaire')
+    ? fleTypes.find(type => type.topic === fleTopic) : undefined)
+  const section = fleLevel && fleSections.find(({ id }) => id === sourceDomain)
+  const subtopics = section ? available.filter(topic => fleSourceDomain(activePage.domain, topic.id) === sourceDomain) : []
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
   const storyVariants = geometryStoryVariants(activeBlock.exerciseType)
   const problemOperation = groupedProblemOperationFilter(activeBlock.exerciseType, activeBlock.problemSelection)
   const problemPresentation = Boolean(storyVariants) || isGroupedProblem(activeBlock.exerciseType)
+  const showProblemImages = problemImages(activeBlock)
   const writtenMathProblem = problemPresentation || activePage.domain === 'algèbre' &&
     Boolean(blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.some(isWrittenProblem))
   const problemTextLevel = problemTextLevelFor(activePage.domain, activeBlock.exerciseType, activeBlock.problemTextLevel)
@@ -275,9 +311,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
   const painFormat = activeBlock.santePainFormat ?? 'texte'
   const painChoiceFormat = santePainChoiceFormat(activeBlock)
-  const writing = libreMode && (activePage.domain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE' ||
-    activePage.domain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe') ||
-    activePage.domain === 'société' && activeBlock.exerciseType.endsWith('-pe'))
+  const writing = libreMode && (sourceDomain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE' ||
+    sourceDomain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe') ||
+    sourceDomain === 'société' && activeBlock.exerciseType.endsWith('-pe'))
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find(item => item.tcf?.kind === 'ecriture')?.tcf : undefined
   const listeningTopic = santeAnatomyListeningTopic(activeBlock)
   const showTcfBank = isTcf && frenchAssessment !== 'standard'
@@ -338,22 +374,22 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     }
     const type = logistiqueTypeForSubtheme(id, activeBlock.exerciseType)
     if (!type || !logistiqueTypeForDomain(type.id, activePage.domain) || type.topic !== activeBlock.topic) return
-    if ((activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story) &&
-      !window.confirm('Changer de sous-thème remplacera les modifications de cette activité. Continuer ?')) return
+    if ((activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story || Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length) &&
+      !window.confirm('Changer de module remplacera les modifications de cette activité. Continuer ?')) return
     updatePage(applyType(type, activeBlock))
   }
   const grammarCoTheme = grammarCoThemeForType(activeBlock.exerciseType)
   const grammarSkill = isGrammaireDomain ? grammarSkillGroupForType(activeBlock.topic, activeBlock.exerciseType) : undefined
   const grammarScenario = isGrammaireDomain ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
-  const schoolAudio = selectedSchoolAudio(activeBlock.exerciseType, activeBlock.grammarCoAudioId)
+  const schoolAudio = selectedSchoolAudio(activeBlock.exerciseType, activeBlock.grammarCoAudioId, fleLevel, retainedSchoolSupport(activeBlock))
   const societyListening = isSocieteCoType(activeBlock.exerciseType)
     ? societeSelectedSupport(activeBlock.exerciseType, activeBlock.societeSupportId) : undefined
   const fixedListening = Boolean(societyListening?.statements?.length || schoolAudio?.statements.length)
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
   const grammarCoAudios = grammarCoTheme ? grammarCoEntries(grammarCoTheme.id,grammarCoLevel) : []
-  const curriculumReading = activePage.domain === 'santé' || activePage.domain === 'société' || activePage.domain === 'vie-scolaire'
+  const curriculumReading = sourceDomain === 'santé' || sourceDomain === 'société' || sourceDomain === 'vie-scolaire'
   const ceSupport = curriculumReading || isTcf && activeBlock.exerciseType.startsWith('tcf-ce')
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find((item) => item.tcf?.kind === 'support')?.tcf
     : undefined
@@ -370,7 +406,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const falcLevel = ceExercise && !isPreparedTable && (isCscReading || isCfrReading || isB1Reading) && ceFalcTextFor(ceExercise)
     ? isB1Reading ? 'B1.1' : isCfrReading ? 'A2.1' : 'A1.1'
     : undefined
-  const preferredCeFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
+  const preferredCeFormat = activeBlock.tcfCeFormat ?? (sourceDomain === 'société' ? 'image' : 'texte')
   const ceShowsImage = preferredCeFormat === 'image' && ceCanUseImage
   const ceFormat = ceShowsImage ? 'image' : preferredCeFormat === 'falc' && falcLevel ? 'falc' : 'texte'
   const showDocumentPoints = (showModeSwitch || logisticsDomain) && evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
@@ -380,8 +416,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     exercise.id === (activeBlock.grammarCoAudioId ?? activeBlock.tcfExercise?.id)) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
-  const subthemeField = !mixedActivity && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
-    <SelectBox label="Sous-thème" value={subthemeId ?? subthemes[0]!.id} onChange={changeSubtheme}>
+  const subthemeField = !mixedActivity && !fle && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
+    <SelectBox label={logisticsDomain ? 'Module' : 'Sous-thème'} value={subthemeId ?? subthemes[0]!.id} onChange={changeSubtheme}>
       {subthemes.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
     </SelectBox>
   ) : null
@@ -390,16 +426,26 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               <div className="activity-route-fields">
               <div className="activity-settings-pair">
               <SelectBox label="Domaine" disabled={allowedDomains.length <= 1} value={activePage.domain} onChange={(value) => changeDomain(value as Domain)}>
-                {(activePage.domain === 'vocabulaire' ? ACCESS_DOMAIN_OPTIONS : ACTIVE_DOMAIN_OPTIONS)
-                  .filter((domain) => allowedDomains.includes(domain.id) || domain.id === activePage.domain).map(
+                {ACCESS_DOMAIN_OPTIONS.filter(domain => domain.id === activePage.domain ||
+                  (ACTIVE_DOMAIN_OPTIONS.includes(domain) && allowedDomains.includes(domain.id))).map(
                   (domain) => (
-                    <option value={domain.id} key={domain.id} disabled={domain.id === 'vocabulaire'}>
+                    <option value={domain.id} key={domain.id} disabled={!ACTIVE_DOMAIN_OPTIONS.includes(domain)}>
                       {domain.label}
                     </option>
                   ),
                 )}
               </SelectBox>
-              {mixedActivity || isTpmLike || frenchAssessment || (available.length < 2 && activePage.domain !== ALICIA_DOMAIN) ? (
+              {fleLevel ? (
+                <SelectBox label="Thème" value={section?.id ?? fleTopic} onChange={value => {
+                  const first = available.find(topic => fleSourceDomain(activePage.domain, topic.id) === value)
+                  changeTopic(first?.id ?? value)
+                }}>
+                  {available.filter(topic => fleSourceDomain(activePage.domain, topic.id) === activePage.domain)
+                    .map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
+                  {fleSections.filter(group => available.some(topic => fleSourceDomain(activePage.domain, topic.id) === group.id))
+                    .map(group => <option key={group.id} value={group.id}>{group.label}</option>)}
+                </SelectBox>
+              ) : mixedActivity || isTpmLike || frenchAssessment || (available.length < 2 && activePage.domain !== ALICIA_DOMAIN) ? (
                 <SelectBox label={isTcf ? 'Compétence' : 'Thème'} disabled value={activeBlock.topic} onChange={changeTopic}>
                   <option value={activeBlock.topic}>{available.find(({ id }) => id === activeBlock.topic)?.label ?? activeBlock.topic}</option>
                 </SelectBox>
@@ -418,7 +464,15 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               </div>
               <div className="activity-settings-pair">
-              {activePage.domain === 'acm' ? (
+              {section && (
+                <SelectBox label="Sous-thème" value={activeBlock.topic} onChange={changeTopic}>
+                  {subtopics.map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
+                </SelectBox>
+              )}
+              {logisticsDomain && subthemeField}
+              {fle ? <FleActivityFields key={fle.id} activity={fle} block={activeBlock} update={updatePage}
+                items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items} />
+                : activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
                   exerciseType={activeBlock.exerciseType}
@@ -445,7 +499,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     return
                   }
                   const editedReference = (logisticsDomain || isMathReferenceType(activeBlock.exerciseType)) &&
-                    (activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story)
+                    (activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story || Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length)
                   const editedFigure = isTransformationExercise(activeBlock.exerciseType) && activeBlock.coordLibre && activeBlock.coordMarks?.length
                   if ((editedReference || editedFigure) &&
                       !window.confirm('Changer de type remplacera les modifications de cette activité. Continuer ?')) return
@@ -496,7 +550,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   if (mixedActivity && !isLogistiqueReferenceType(value) && activeBlock.logistiqueSelection) {
                     patch.logistiqueSelection = { modules: activeBlock.logistiqueSelection.modules }
                   }
-                  updatePage(patch)
+                  updatePage({ ...patch, ...fleTypeDefaults(activePage.domain, type.id) })
                 }}
               >
                 {visibleTypeChoices
@@ -511,6 +565,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
+              {(activeBlock.exerciseType === REAL_MAP_TYPE || activeBlock.exerciseType === CFR_PLAN_TYPE) &&
+                <MapLocationSelect planId={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items[0]?.sionMap?.planId ?? activeBlock.realMapId}
+                  update={updatePage} />}
               {storyVariants && <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant ?? 'mixte'}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value, problemSelection: undefined,
                   count: Math.min(activeBlock.count, geometryStoryQuestionLimit(activeBlock.exerciseType, value) ?? activeBlock.count) })}>
@@ -709,12 +766,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
 
-              {activeBlock.exerciseType === CONNECT_NUMBERS && (
-                <SelectBox label="Variante" value={activeBlock.numberDrawingTemplateId ?? DEFAULT_NUMBER_DRAWING.id}
-                  onChange={numberDrawingTemplateId => updatePage({ ...clearLibreContentFreeze(), numberDrawingTemplateId })}>
-                  {numberDrawingTemplates.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-                </SelectBox>
-              )}
               {activeBlock.exerciseType === countingTypes.french && (
                 <SelectBox label="Variante" value={String(activeBlock.countingFrenchCase ?? '')}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), countingFrenchCase: value === '' ? undefined : Number(value) })}>
@@ -745,7 +796,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
 
               <div className="activity-route-fields">
               {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
-              {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
+              {grammarScenario && !fle && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
                 const next = grammarScenarioFor(id)
                 if (next && canReplaceActivitySupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
               }}>
@@ -780,7 +831,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ))}
                 </SelectBox>
               ) : null}
-              {subthemeField}
+              {!logisticsDomain && subthemeField}
               {(isSoutienFr || isAlphabetisation) &&
               soutienSelection &&
               soutienSelection.letter.sounds.length > 1 ? (
@@ -880,8 +931,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {NUMBER_CHOICE_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
-              {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire' || activePage.domain === 'société') && (
-                <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
+              {curriculumReading && (
+                <CurriculumSupportPicker domain={sourceDomain} fleLevel={fleLevel} block={activeBlock} onChange={updatePage} />
               )}
               <LayoutFields>{writing?.kind === 'ecriture' && (
                 <label className="libre-field is-line">
@@ -918,7 +969,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {santeDiseases.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
                 </SelectBox>
               })()}
-              {santeBodyGame && (
+              {santeBodyGame && !fleLevel && (
                 <>
                   <div className="mode-toggle-block">
                     <b>Niveau de lecture</b>
@@ -1011,8 +1062,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="plain">Numéros simples en gras</option>
                 </SelectBox></LayoutFields>
               )}
-              {isGrammaireDomain && <FleCourseButton />}
-              {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
+              {activePage.domain === 'grammaire' && <FleCourseButton activeBlock={activeBlock} updatePage={updatePage} />}
+              {isGrammaireDomain ? <GrammarLevelControl fixedLevel={Boolean(fleLevel)} block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
               {(isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) ||
                 isSocieteVocabType(activeBlock.exerciseType) || isSchoolKind(activeBlock.exerciseType, 'lexique') ? (
                 <SelectBox label="Présentation" value={activeBlock.grammarVocabRecall ? 'recall' : 'learn'}
@@ -1077,7 +1128,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               ) : null}
               {activePage.domain === 'acm' ||
               activePage.domain === 'géométrie' ||
-              activePage.domain === 'santé' ||
+              sourceDomain === 'santé' ||
               isReperage ||
               isPhraseDomain ||
               isJeuxDomain ||
@@ -1202,10 +1253,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <div className="mode-toggle-block">
                     <b>Présentation</b>
                     <div className="mode-toggle" role="group" aria-label="Présentation du problème">
-                      <button type="button" className={!activeBlock.problemHelp ? 'active' : ''}
-                        aria-pressed={!activeBlock.problemHelp} onClick={() => updatePage({ problemHelp: false })}>Texte</button>
-                      <button type="button" className={activeBlock.problemHelp ? 'active' : ''}
-                        aria-pressed={Boolean(activeBlock.problemHelp)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
+                      <button type="button" className={!showProblemImages ? 'active' : ''}
+                        aria-pressed={!showProblemImages} onClick={() => updatePage({ problemHelp: false })}>Texte</button>
+                      <button type="button" className={showProblemImages ? 'active' : ''}
+                        aria-pressed={Boolean(showProblemImages)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
                     </div>
                   </div>
                 </div>

@@ -1,0 +1,2666 @@
+{
+  "100": {
+    "Suivre un colis du quai au destinataire": {
+      "example": "Le colis A12 arrive au quai 2. Le bon indique A12. L’équipe confirme la réception et range le colis en B3.",
+      "warning": "Si le numéro est différent, gardez le colis à part et vérifiez le bon."
+    },
+    "Trouver le bon module": {
+      "example": "Le carton contient des verres. Le module 105 explique comment protéger un produit fragile.",
+      "warning": "Le dessin sur le carton signale un risque. Vérifiez aussi les consignes de transport.",
+      "photos": [
+        "log-100-reception-fragile-photo-v078.webp"
+      ],
+      "flow": [
+        "Colis fragile",
+        "Module 105",
+        "Protection adaptée"
+      ]
+    },
+    "Réviser une tâche de travail": {
+      "example": "Une collègue montre comment scanner une caisse. Vous refaites le geste et contrôlez la place indiquée à l’écran.",
+      "warning": "Un bip confirme la lecture du code. Vérifiez aussi le numéro affiché.",
+      "photos": [
+        "log-808-notes-photo-v002.webp"
+      ],
+      "flow": [
+        "Observer",
+        "Expliquer",
+        "Faire",
+        "Vérifier"
+      ]
+    }
+  },
+  "102": {
+    "Comprendre un réseau mondial": {
+      "example": "Une usine suisse attend des vis fabriquées en Asie. Les vis arrivent par bateau, puis par train.",
+      "warning": "Un retard au port peut arrêter la fabrication si les vis manquent.",
+      "photos": [
+        "log-102-port-intermodal-photo-v078.webp"
+      ],
+      "flow": [
+        "Fournisseur",
+        "Port",
+        "Usine",
+        "Client"
+      ]
+    },
+    "Coordonner la chaîne d’approvisionnement": {
+      "example": "Le magasin veut avoir 20 vélos en stock. Il en reste 5. Il annonce son besoin de 15 vélos au fournisseur.",
+      "warning": "Avant de commander, vérifiez si une livraison est déjà prévue."
+    },
+    "Choisir qui réalise une tâche": {
+      "example": "Un transporteur demande 90 CHF et 15 CHF de frais. Le service interne coûte 100 CHF. Le transporteur coûte 5 CHF de plus.",
+      "warning": "Comparez les offres pour le même délai et le même service.",
+      "photos": [
+        "log-102-coordination-fret-photo-v078.webp"
+      ],
+      "flow": [
+        "Besoin",
+        "Deux offres",
+        "Coût total",
+        "Choix"
+      ]
+    }
+  },
+  "103": {
+    "Fournir le service attendu": {
+      "example": "Un hôpital commande 8 caisses pour mardi. Le dépôt prévoit le personnel et réserve un camion.",
+      "warning": "Un produit livré à temps devient inutilisable si son emballage a été endommagé.",
+      "photos": [
+        "log-103-preparation-photo-v002.webp"
+      ],
+      "flow": [
+        "Commande",
+        "Préparation",
+        "Livraison"
+      ]
+    },
+    "Vérifier les 6 B": {
+      "example": "L’atelier attend 8 caisses. Il en reçoit 7 au bon endroit et à temps. Il manque une caisse.",
+      "warning": "Deux sites peuvent porter le même nom. Comparez aussi la rue et le code postal."
+    },
+    "Comparer le résultat et les moyens": {
+      "example": "Deux équipes livrent chacune 12 colis à temps. La première parcourt 8 km. La seconde parcourt 11 km.",
+      "warning": "Un trajet plus court doit aussi respecter les règles de sécurité.",
+      "photos": [
+        "log-103-efficacite-photo-v008.webp",
+        "log-103-efficience-photo-v008.webp"
+      ]
+    }
+  },
+  "104": {
+    "Suivre la chaîne des marchandises": {
+      "example": "Le client reçoit un message quand son colis quitte le dépôt. Le colis se déplace et une information circule.",
+      "warning": "L’avis de départ ne prouve pas que le client a reçu le colis."
+    },
+    "Reconnaître le transport, le transbordement et le stockage": {
+      "example": "Au terminal, une grue déplace le conteneur du camion au wagon. Les cartons restent à l’intérieur.",
+      "warning": "Pendant le transfert, vérifiez le numéro du conteneur et sa destination.",
+      "photos": [
+        "log-104-mode-transport-photo-v009.webp",
+        "log-102-plateforme-photo-v002.webp",
+        "log-102-stockage-photo-v009.webp"
+      ],
+      "flow": [
+        "Camion",
+        "Changement de véhicule",
+        "Train"
+      ]
+    },
+    "Repérer à quelle échelle on travaille": {
+      "example": "Un dépôt change une allée. Deux entreprises organisent une navette. Un pays développe son réseau ferroviaire.",
+      "warning": "Précisez toujours si vous parlez du dépôt, de plusieurs entreprises ou de tout un territoire.",
+      "photos": [
+        "log-103-preparation-photo-v002.webp",
+        "log-104-metalogistique-photo-v009.webp",
+        "log-104-macrologistique-photo-v009.webp"
+      ]
+    }
+  },
+  "105": {
+    "Reconnaître l’état d’un produit": {
+      "example": "Un tronc donne des planches. L’atelier utilise les planches pour fabriquer une caisse.",
+      "warning": "Un produit fini pour la scierie peut servir de matière première à l’atelier."
+    },
+    "Préparer une manipulation sûre": {
+      "example": "Une carte électronique arrive dans un sachet spécial. Le sachet la protège des décharges électriques.",
+      "warning": "Gardez la protection jusqu’au poste de travail prévu.",
+      "photos": [
+        "log-105-fragile-photo-v002.webp",
+        "log-105-decharge-electrostatique-photo-v009.webp"
+      ]
+    },
+    "Éviter les dommages qui apparaissent avec le temps": {
+      "example": "Un produit doit rester entre 2 et 6 °C. À l’arrivée, le thermomètre indique 8 °C.",
+      "warning": "Notez la température. Mettez le lot en attente selon les règles du site et prévenez la personne responsable.",
+      "photos": [
+        "log-105-humidite-photo-v005.webp",
+        "log-105-pression-empilage-photo-v009.webp",
+        "log-105-laitiers-refroidis-photo-v012.webp"
+      ]
+    },
+    "Lire les dangers avant de déplacer": {
+      "example": "Le symbole de corrosion apparaît sur un bidon. La fiche indique comment protéger la peau et les yeux.",
+      "warning": "En cas de fuite, gardez vos distances et appliquez le plan d’urgence du site.",
+      "photos": [
+        "log-105-ghs-05-pictogramme-v001.webp",
+        "log-405-fds-photo-v009.webp"
+      ],
+      "flow": [
+        "Étiquette",
+        "Fiche de sécurité",
+        "Mesures de protection"
+      ]
+    }
+  },
+  "106": {
+    "Appliquer la pyramide des déchets": {
+      "example": "L’atelier utilise des bacs réutilisables. Il évite de jeter un carton à chaque livraison.",
+      "warning": "Un bac sale ou cassé doit être contrôlé avant de repartir."
+    },
+    "Comprendre les trois voies en Suisse": {
+      "example": "Le carton propre part au recyclage. Les déchets combustibles non recyclables vont dans une usine adaptée.",
+      "warning": "Un déchet spécial exige une filière autorisée. Il ne va pas dans le bac ordinaire.",
+      "photos": [
+        "log-106-tri-matieres-photo-v078.webp",
+        "log-106-uiom-photo-v003.webp",
+        "log-104-reemploi-photo-v009.webp"
+      ]
+    },
+    "Préparer la remise du déchet": {
+      "example": "Le dépôt sépare le carton sec du film plastique. Le collecteur reprend chaque matière dans son bac.",
+      "warning": "Les matières mélangées peuvent rendre le recyclage impossible.",
+      "photos": [
+        "log-106-tri-photo-v002.webp"
+      ],
+      "flow": [
+        "Identifier",
+        "Séparer",
+        "Étiqueter",
+        "Remettre"
+      ]
+    }
+  },
+  "107": {
+    "Reconnaître la filière": {
+      "example": "Le dépôt sépare une boîte en carton, des restes de repas et une pile usagée. Chaque déchet a sa propre filière.",
+      "warning": "En cas de doute, consultez la consigne de tri du site."
+    },
+    "Prendre en charge un déchet spécial": {
+      "example": "Un bidon de solvant usagé reste fermé et identifié dans la zone prévue. Une entreprise autorisée le reprend.",
+      "warning": "Ne mélangez jamais des liquides inconnus.",
+      "photos": [
+        "log-107-stockage-dechets-speciaux-photo-v078.webp"
+      ],
+      "flow": [
+        "Identifier",
+        "Protéger",
+        "Étiqueter",
+        "Remettre"
+      ]
+    },
+    "Connaître les textes de référence": {
+      "example": "Le responsable vérifie si la remise exige un document de suivi. Il conserve la preuve de la remise.",
+      "warning": "Les règles dépendent du type de déchet. Utilisez la version en vigueur.",
+      "photos": [
+        "log-304-documents-photo-v003.webp"
+      ],
+      "flow": [
+        "Type de déchet",
+        "Règle applicable",
+        "Document"
+      ]
+    }
+  },
+  "108": {
+    "Piloter les impacts de l’entreprise": {
+      "example": "Le dépôt jetait 50 kg de film par semaine. Après un changement, il en jette 35 kg. La baisse est de 15 kg.",
+      "warning": "Comparez des semaines avec un volume de travail semblable.",
+      "photos": [
+        "log-108-audit-environnemental-photo-v009.webp"
+      ],
+      "flow": [
+        "Mesurer",
+        "Agir",
+        "Comparer",
+        "Ajuster"
+      ]
+    },
+    "Relier les déchets aux effets mondiaux": {
+      "example": "Un film léger s’envole du quai. Le vent peut le pousser vers un cours d’eau, puis vers la mer.",
+      "warning": "Fermez les bacs. Ramassez les déchets sans vous mettre en danger."
+    },
+    "Lire l’Agenda 2030 et les mesures": {
+      "example": "Le dépôt veut réduire les cartons jetés. Il réutilise les cartons en bon état et pèse les déchets chaque mois.",
+      "warning": "Précisez l’unité et la période de chaque mesure.",
+      "photos": [
+        "log-106-tri-photo-v002.webp"
+      ],
+      "flow": [
+        "Objectif",
+        "Action",
+        "Résultat"
+      ]
+    }
+  },
+  "109": {
+    "Accéder uniquement aux informations autorisées": {
+      "example": "Une personne demande à entrer dans le dépôt. L’accueil vérifie son identité et la personne qui l’attend.",
+      "warning": "Chacun utilise son propre badge. Un visiteur suit la procédure du site."
+    },
+    "Garder les secrets de l’entreprise et du courrier": {
+      "example": "Une cliente demande le suivi de son colis. Vous contrôlez son identité avant de communiquer les informations autorisées.",
+      "warning": "Une étiquette peut révéler une adresse. Gardez-la hors de la vue des autres clients.",
+      "photos": [
+        "log-201-client-photo-v002.webp"
+      ],
+      "flow": [
+        "Demande",
+        "Identité",
+        "Droit de recevoir",
+        "Réponse"
+      ]
+    },
+    "Protéger la connexion et les données": {
+      "example": "Vous quittez le poste pour aider au quai. Vous verrouillez l’écran avant de partir.",
+      "warning": "Ne communiquez jamais votre mot de passe, même à un collègue.",
+      "photos": [
+        "log-100-reception-photo-v002.webp"
+      ],
+      "flow": [
+        "Quitter le poste",
+        "Verrouiller",
+        "Contrôler"
+      ]
+    }
+  },
+  "110": {
+    "Suivre les marchandises et leurs données": {
+      "example": "Le bac R passe de la place A à la place C. La quantité reste la même. Seul le lieu change.",
+      "warning": "Si le déplacement manque dans le système, le prochain collègue cherchera au mauvais endroit."
+    },
+    "Prévoir les besoins et les emplacements": {
+      "example": "L’atelier demande 30 pièces. Il reste 12 pièces libres. Sans autre arrivée, il en manque 18.",
+      "warning": "Les pièces déjà réservées ne sont pas disponibles pour une nouvelle demande.",
+      "photos": [
+        "log-110-donnees-article-photo-v078.webp"
+      ],
+      "flow": [
+        "Besoin",
+        "Stock disponible",
+        "Quantité à commander"
+      ]
+    },
+    "Lire les indicateurs": {
+      "example": "Le quai reçoit 40 palettes lundi et 60 mardi. Il reçoit en moyenne 50 palettes par jour.",
+      "warning": "La moyenne cache le jour le plus chargé. Le mardi, il faut de la place pour 60 palettes.",
+      "photos": [
+        "log-806-receptions-mensuelles-schema-v002.webp"
+      ]
+    },
+    "Option Stockage · Lire un flux et le retour sur investissement": {
+      "example": "La marge est de 5 %. Le capital tourne 2 fois. Le rendement du capital est de 5 % × 2 = 10 %.",
+      "warning": "Vérifiez la période utilisée pour les trois valeurs."
+    }
+  },
+  "201": {
+    "Reconnaître le client et son besoin": {
+      "example": "L’atelier de votre entreprise attend des vis. C’est un client interne. Un magasin qui achète vos caisses est un client externe.",
+      "warning": "Demandez à chaque client ce dont il a besoin et pour quand.",
+      "photos": [
+        "log-201-client-interne-photo-v009.webp",
+        "log-201-client-professionnel-photo-v009.webp"
+      ]
+    },
+    "Rendre un service fiable": {
+      "example": "Un client annonce un colis manquant. Vous demandez le numéro de commande et vérifiez les envois.",
+      "warning": "Vérifiez le dossier avant de promettre un remplacement."
+    },
+    "Construire la fidélité": {
+      "example": "Le magasin a reçu le colis manquant. Vous le contactez pour vérifier que la commande est complète.",
+      "warning": "Un client peut rester silencieux même si le problème continue.",
+      "photos": [
+        "log-201-client-photo-v002.webp"
+      ],
+      "flow": [
+        "Écouter",
+        "Agir",
+        "Recontacter"
+      ]
+    }
+  },
+  "202": {
+    "Soigner le premier contact": {
+      "example": "Une visiteuse attend près des chariots. Vous la saluez et l’accompagnez vers la zone d’accueil.",
+      "warning": "Gardez les voies de circulation libres.",
+      "photos": [
+        "log-202-accueil-photo-v002.webp"
+      ],
+      "flow": [
+        "Saluer",
+        "Écouter",
+        "Orienter"
+      ]
+    },
+    "Adapter la tenue et l’hygiène": {
+      "example": "Avant de passer du bureau au quai, vous mettez les protections exigées dans cette zone.",
+      "warning": "Une tenue propre ne remplace pas les équipements de protection.",
+      "photos": [
+        "log-202-hygiene-photo-v003.webp",
+        "log-105-epi-photo-v009.webp"
+      ]
+    },
+    "Lire la charte d’entreprise": {
+      "example": "La charte demande de protéger les données des clients. Vous rangez les bons avant de recevoir un visiteur.",
+      "warning": "Une charte concerne aussi les échanges par téléphone et par écrit."
+    }
+  },
+  "203": {
+    "Mieux se connaître": {
+      "example": "Un collègue remarque que vous oubliez de fermer le bac. Vous ajoutez ce geste à la liste de contrôle.",
+      "warning": "Décrivez le geste observé. Évitez de juger la personne.",
+      "photos": [
+        "log-203-feedback-photo-v002.webp"
+      ],
+      "flow": [
+        "Observer",
+        "Demander un avis",
+        "Essayer",
+        "Revoir"
+      ]
+    },
+    "Identifier la direction et la réaction au conflit": {
+      "example": "Deux équipes veulent utiliser le même quai. Elles cherchent un horaire qui convient aux deux.",
+      "warning": "Si le conflit met quelqu’un en danger, interrompez le travail et demandez de l’aide."
+    },
+    "Traiter un conflit sans l’aggraver": {
+      "example": "Deux livraisons sont prévues à 10 h. La seconde équipe accepte le quai 2. Chaque équipe confirme son quai.",
+      "warning": "Un accord doit préciser qui fait quoi et à quel moment.",
+      "photos": [
+        "log-203-ecoute-photo-v009.webp",
+        "log-203-reformulation-photo-v009.webp",
+        "log-203-accord-photo-v009.webp"
+      ],
+      "flow": [
+        "Faits",
+        "Besoin",
+        "Solution",
+        "Accord"
+      ]
+    },
+    "Repérer le stress": {
+      "example": "Vous relisez trois fois le même numéro sans réussir à vous concentrer. Vous sécurisez la tâche et demandez du soutien.",
+      "warning": "Une urgence ne justifie pas de sauter un contrôle de sécurité.",
+      "photos": [
+        "log-203-ergonomie-photo-v009.webp"
+      ],
+      "flow": [
+        "Signal",
+        "Pause",
+        "Aide"
+      ]
+    }
+  },
+  "204": {
+    "Étudier le marché pour prendre une décision": {
+      "example": "Sur 10 clients interrogés, 7 préfèrent une livraison le matin. Le dépôt teste un créneau matinal.",
+      "warning": "Les réponses de 10 personnes ne représentent pas forcément tous les clients."
+    },
+    "Reconnaître la forme du marché": {
+      "example": "Dans une région, un seul prestataire livre le dimanche. En semaine, les clients peuvent choisir entre quatre entreprises.",
+      "warning": "Définissez d’abord la région et le service que vous comparez.",
+      "photos": [
+        "log-204-concurrence-photo-v009.webp",
+        "log-204-bien-de-substitution-photo-v009.webp"
+      ]
+    },
+    "Mesurer la place d’une entreprise": {
+      "example": "Le marché compte 100 ventes. Une entreprise réalise 20 de ces ventes. Sa part de marché est de 20 %.",
+      "warning": "Utilisez la même période et la même unité pour les deux nombres.",
+      "photos": [
+        "log-204-part-marche-schema-v003.webp"
+      ],
+      "flow": [
+        "20 ventes sur 100",
+        "20 ÷ 100",
+        "20 %"
+      ]
+    }
+  },
+  "205": {
+    "Adapter l’offre à la demande": {
+      "example": "Un magasin annonce 50 lots. Le stock contient 38 lots. Il en manque 12 pour tenir la promesse.",
+      "warning": "Un lot peut contenir plusieurs pièces. Vérifiez l’unité utilisée.",
+      "photos": [
+        "log-205-offre-demande-schema-v002.webp"
+      ],
+      "flow": [
+        "Besoin du client",
+        "Offre",
+        "Disponibilité"
+      ]
+    },
+    "Retenir les 4 P et AIDA": {
+      "example": "Une affiche attire le regard. Elle présente un bac solide, montre son utilité et indique comment le commander.",
+      "warning": "Le prix annoncé doit correspondre au format présenté.",
+      "photos": [
+        "log-205-aida-schema-v003.webp"
+      ]
+    },
+    "Choisir un message et un canal": {
+      "example": "Une entreprise informe ses clients d’une nouvelle heure de retrait. Elle précise la date du changement sur le site et au guichet.",
+      "warning": "Un ancien horaire affiché au guichet peut induire le client en erreur."
+    }
+  },
+  "206": {
+    "Suivre le trajet du message": {
+      "example": "« Placez le bac bleu en B3. » Le collègue répond « Le bac bleu en B3, c’est bien cela ? »",
+      "warning": "Les mots « ça » et « là » peuvent désigner plusieurs choses.",
+      "photos": [
+        "log-206-message-et-feedback-exemple-v001.webp"
+      ],
+      "flow": [
+        "Émetteur",
+        "Message",
+        "Destinataire",
+        "Réponse"
+      ]
+    },
+    "Écouter et reformuler": {
+      "example": "Le client dit que deux colis manquent. Vous reformulez sa demande puis vous vérifiez le bon avec lui.",
+      "warning": "Laissez la personne terminer sa phrase avant de proposer une solution."
+    },
+    "Lire les mots, le ton et les gestes": {
+      "example": "« Que manque-t-il ? » laisse le client expliquer. « Il manque le bac rouge ? » permet de confirmer.",
+      "warning": "Un geste ou un ton peut être mal compris. Demandez une précision.",
+      "photos": [
+        "log-206-question-ouverte-photo-v009.webp"
+      ],
+      "flow": [
+        "Question ouverte",
+        "Précision",
+        "Confirmation"
+      ]
+    }
+  },
+  "207": {
+    "Identifier les besoins avant de conseiller": {
+      "example": "Une cliente cherche un carton pour un écran. Vous demandez les dimensions de l’écran et le type de transport.",
+      "warning": "Prévoyez de la place pour les protections à l’intérieur."
+    },
+    "Distinguer les motifs du choix": {
+      "example": "Deux clients choisissent le même bac. L’un veut réduire les coûts. L’autre veut protéger une pièce fragile.",
+      "warning": "Posez une question pour connaître la raison du choix.",
+      "photos": [
+        "log-207-motif-d-achat-photo-v009.webp"
+      ]
+    },
+    "Comparer les fournisseurs": {
+      "example": "Une offre coûte 40 CHF plus 12 CHF de livraison. Une autre coûte 50 CHF avec livraison. La seconde coûte 2 CHF de moins.",
+      "warning": "Comparez aussi les dimensions et la résistance des deux produits.",
+      "photos": [
+        "log-204-marche-photo-v002.webp"
+      ],
+      "flow": [
+        "Prix",
+        "Frais",
+        "Délai",
+        "Comparaison"
+      ]
+    }
+  },
+  "208": {
+    "Mener un entretien de vente": {
+      "example": "Le client souhaite 3 bacs pour jeudi. Vous confirmez le modèle, la quantité et le lieu de retrait.",
+      "warning": "Vérifiez la disponibilité avant de confirmer l’heure."
+    },
+    "Reconnaître les aides à la vente": {
+      "example": "Vous montrez comment un couvercle protège le contenu du bac. Le client décide s’il en a besoin.",
+      "warning": "Précisez si le couvercle est compris dans le prix.",
+      "photos": [
+        "log-208-vente-additionnelle-photo-v009.webp"
+      ],
+      "flow": [
+        "Besoin",
+        "Démonstration",
+        "Choix du client"
+      ]
+    },
+    "Comprendre le contrat": {
+      "example": "La commande mentionne 4 bacs à 15 CHF. Le montant des bacs est de 60 CHF. Les frais de livraison sont indiqués séparément.",
+      "warning": "Relisez les conditions et les délais avant de confirmer un engagement.",
+      "photos": [
+        "log-208-reperes-cgv-exemple-v001.webp"
+      ]
+    }
+  },
+  "209": {
+    "Traiter une réclamation": {
+      "example": "Un client reçoit un bac fissuré. Vous relevez la référence et demandez une photo du défaut.",
+      "warning": "Notez les faits et informez le client de la prochaine étape."
+    },
+    "Vérifier les règles de garantie": {
+      "example": "Le client apporte sa preuve d’achat. Vous recherchez les conditions applicables et transmettez le dossier au service compétent.",
+      "warning": "Évitez de promettre un remboursement avant la vérification.",
+      "photos": [
+        "log-209-garantie-commerciale-photo-v009.webp"
+      ],
+      "flow": [
+        "Preuve d’achat",
+        "Date",
+        "Conditions",
+        "Réponse"
+      ]
+    },
+    "Distinguer garantie et geste commercial": {
+      "example": "Le magasin offre la livraison suivante pour remercier un client de sa patience. C’est un geste commercial.",
+      "warning": "Un geste commercial ne supprime pas les droits du client.",
+      "photos": [
+        "log-209-geste-commercial-photo-v009.webp"
+      ],
+      "flow": [
+        "Demande",
+        "Décision autorisée",
+        "Confirmation écrite"
+      ]
+    }
+  },
+  "301": {
+    "Assurer la disponibilité": {
+      "example": "L’atelier utilise 20 cartons par jour. Il reste 40 cartons. Ils suffisent pour deux jours.",
+      "warning": "Vérifiez le délai de livraison avant de promettre une date.",
+      "photos": [
+        "log-102-approvisionnement-photo-v009.webp"
+      ],
+      "flow": [
+        "Besoin",
+        "Commande",
+        "Livraison",
+        "Utilisation"
+      ]
+    },
+    "Décider de faire, d’acheter ou de déléguer": {
+      "example": "L’atelier fabrique les caisses. Il achète les vis et confie le transport à une autre entreprise.",
+      "warning": "Comptez aussi le temps de travail et le coût du transport.",
+      "photos": [
+        "log-301-achats-strategiques-exemple-v001.webp"
+      ]
+    },
+    "Planifier la quantité et le moment": {
+      "example": "Le fournisseur livre en 3 jours. Il faut 10 pièces par jour. Prévoyez 30 pièces pour ce délai, en plus de la réserve.",
+      "warning": "Un jour de fermeture peut retarder la livraison."
+    }
+  },
+  "302": {
+    "Comparer les offres": {
+      "example": "L’offre A coûte 80 francs avec 15 francs de livraison. L’offre B coûte 90 francs, livraison comprise. B coûte 5 francs de moins.",
+      "warning": "Comparez les offres pour la même quantité et la même qualité."
+    },
+    "Suivre les quatre documents de commande": {
+      "example": "Vous commandez 8 sacs. Le fournisseur en confirme 6. Vous demandez la date prévue pour les 2 autres.",
+      "warning": "Vérifiez la confirmation dès son arrivée.",
+      "photos": [
+        "log-302-bon-de-commande-photo-v009.webp",
+        "log-302-confirmation-photo-v009.webp"
+      ],
+      "flow": [
+        "Commande",
+        "Confirmation",
+        "Bon de livraison",
+        "Facture"
+      ]
+    },
+    "Traiter les différences avant de payer": {
+      "example": "Vous recevez 6 sacs. La facture en indique 8. Vous signalez les 2 sacs en trop sur la facture.",
+      "warning": "Gardez les documents jusqu’à la correction de l’écart.",
+      "photos": [
+        "log-205-offre-photo-v002.webp"
+      ],
+      "flow": [
+        "Comparer",
+        "Signaler",
+        "Faire corriger",
+        "Vérifier"
+      ]
+    }
+  },
+  "303": {
+    "Identifier le type de réception": {
+      "example": "Un camion a rendez-vous à 10 h. Un autre arrive sans prévenir. Vous contactez le responsable du quai.",
+      "warning": "Une place libre ne suffit pas pour accepter une livraison imprévue.",
+      "photos": [
+        "log-303-reception-imprevue-photo-v009.webp",
+        "log-303-reception-planifiee-schema-v148.webp"
+      ]
+    },
+    "Préparer la réception": {
+      "example": "Le camion apporte 6 palettes. Vous réservez 6 places et un engin adapté à leur masse.",
+      "warning": "Gardez les voies de circulation libres."
+    },
+    "Accepter et tracer la marchandise": {
+      "example": "La palette porte le numéro P8. Vous notez son emplacement et l’heure de réception.",
+      "warning": "Vérifiez le destinataire avant d’accepter la livraison.",
+      "photos": [
+        "log-100-reception-photo-v002.webp"
+      ],
+      "flow": [
+        "Identifier",
+        "Contrôler",
+        "Noter",
+        "Transmettre"
+      ]
+    }
+  },
+  "304": {
+    "Identifier la livraison avant d’ouvrir": {
+      "example": "La caisse porte le nom d’une autre entreprise. Vous la signalez au chauffeur avant de l’ouvrir.",
+      "warning": "Deux clients peuvent avoir des noms proches. Lisez aussi l’adresse.",
+      "photos": [
+        "log-304-identification-globale-photo-v009.webp",
+        "log-304-identification-detaillee-photo-v009.webp"
+      ]
+    },
+    "Reconnaître le rôle des documents": {
+      "example": "Le bon de livraison annonce 12 cartons. Vous comparez cette quantité à la commande et aux cartons reçus.",
+      "warning": "Le document de transport et le bon de livraison ont des rôles différents."
+    },
+    "Écrire une réserve précise": {
+      "example": "Vous notez « Lot B4. Deux cartons mouillés sur dix. » Vous demandez au chauffeur de signer le constat.",
+      "warning": "Une remarque comme « à vérifier » ne décrit pas le dégât.",
+      "photos": [
+        "log-307-dommage-photo-v002.webp"
+      ],
+      "flow": [
+        "Référence",
+        "Défaut",
+        "Quantité",
+        "Signature"
+      ]
+    }
+  },
+  "305": {
+    "Sécuriser le quai avant de décharger": {
+      "example": "Le chauffeur confirme l’immobilisation du camion. Vous vérifiez les dispositifs de sécurité prévus sur ce quai.",
+      "warning": "Si le véhicule peut bouger, interrompez le déchargement."
+    },
+    "Utiliser l’engin et le trajet prévus": {
+      "example": "La palette doit rejoindre la zone de contrôle. La voie est encombrée. Vous la faites dégager avant de partir.",
+      "warning": "Utilisez seulement les engins pour lesquels vous avez l’autorisation.",
+      "photos": [
+        "log-305-dechargement-photo-v002.webp",
+        "log-409-transpalette-photo-v002.webp"
+      ]
+    },
+    "Lire la place nécessaire": {
+      "example": "La charge mesure 1,20 m de large. Le passage mesure 1,10 m. Vous cherchez un autre trajet.",
+      "warning": "Prévoyez aussi la marge de sécurité nécessaire à la manœuvre.",
+      "photos": [
+        "log-405-circulation-photo-v002.webp"
+      ],
+      "flow": [
+        "Largeur de la charge",
+        "Passage utile",
+        "Place pour tourner"
+      ]
+    }
+  },
+  "306": {
+    "Choisir le support du produit": {
+      "example": "De petites pièces risquent de tomber entre les planches. Vous choisissez une caisse adaptée.",
+      "warning": "Vérifiez la charge maximale du support.",
+      "photos": [
+        "log-306-cadre-grillage-photo-v011.webp",
+        "log-306-palette-futs-photo-v011.webp"
+      ]
+    },
+    "Reconnaître la palette EPAL 1": {
+      "example": "Vous lisez le marquage EPAL. Vous observez les planches, les dés et les clous de la palette.",
+      "warning": "Le marquage ne garantit pas que la palette est encore en bon état."
+    },
+    "Tracer les échanges et les retours": {
+      "example": "Sur 10 palettes reçues, 2 sont cassées. Vous inscrivez séparément les 8 acceptées et les 2 écartées.",
+      "warning": "Vérifiez les règles d’échange avec le chauffeur avant son départ.",
+      "photos": [
+        "log-306-retour-photo-v002.webp"
+      ],
+      "flow": [
+        "Compter",
+        "Vérifier l’état",
+        "Inscrire",
+        "Faire signer"
+      ]
+    }
+  },
+  "307": {
+    "Repérer un écart à la livraison": {
+      "example": "Le bon annonce 12 caisses. Vous en comptez 11. L’une des caisses est enfoncée.",
+      "warning": "Notez les deux écarts. Il manque une caisse et une autre est abîmée.",
+      "photos": [
+        "log-307-dommage-photo-v002.webp"
+      ],
+      "groups": {
+        "columns": 12,
+        "rows": [
+          {
+            "label": "Bon de livraison",
+            "count": 12
+          },
+          {
+            "label": "Caisses reçues",
+            "count": 11
+          }
+        ]
+      }
+    },
+    "Consigner le dommage": {
+      "example": "Vous photographiez le coin cassé et l’étiquette de la caisse R. Vous faites signer le constat au chauffeur.",
+      "warning": "Conservez l’emballage. Si le chauffeur refuse de signer, notez son refus.",
+      "photos": [
+        "log-307-preuve-photo-v009.webp",
+        "log-307-constat-photo-v009.webp"
+      ],
+      "flow": [
+        "Photographier",
+        "Décrire",
+        "Faire signer",
+        "Signaler"
+      ]
+    },
+    "Orienter le lot et suivre les erreurs": {
+      "example": "Sur 50 livraisons, 2 présentent un écart. Le taux d’erreur est de 2 ÷ 50 × 100 = 4 %.",
+      "warning": "Un témoin de choc qui change de couleur signale un risque. Il faut contrôler le contenu."
+    },
+    "Contrôler sans deviner": {
+      "photos": [
+        "log-307-indicateurs-de-transport-schema-v001.webp"
+      ],
+      "example": "La photo montre le témoin rouge du lot C8. Le carton est fermé. Vous inscrivez ces deux faits sur le constat.",
+      "warning": "Le témoin seul ne prouve pas que le contenu est cassé.",
+      "flow": [
+        "Vue de la palette",
+        "Photo du défaut",
+        "Numéro de lot"
+      ]
+    }
+  },
+  "308": {
+    "Contrôler la quantité avec le bon outil": {
+      "example": "Vous devez vérifier le diamètre d’une tige. Vous utilisez un instrument assez précis pour cette mesure.",
+      "warning": "Vérifiez l’unité de mesure et le zéro avant de commencer.",
+      "photos": [
+        "log-308-micrometre-photo-v009.webp",
+        "log-308-gabarit-photo-v009.webp"
+      ]
+    },
+    "Mesurer des groupes et des volumes": {
+      "example": "Vous recevez 6 cartons identiques. Chaque carton contient 12 filtres. Vous recevez 72 filtres.",
+      "warning": "Un carton entamé doit être compté à part.",
+      "photos": [
+        "log-308-debitmetre-photo-v009.webp"
+      ],
+      "groups": {
+        "columns": 12,
+        "rows": [
+          {
+            "label": "6 cartons de 12 pièces",
+            "count": 72
+          }
+        ]
+      }
+    },
+    "Peser sans compter le contenant": {
+      "example": "La caisse pleine pèse 18 kg. La caisse vide pèse 3 kg. La marchandise pèse 18 − 3 = 15 kg.",
+      "warning": "Si la balance a déjà retiré la tare, ne la retirez pas une deuxième fois."
+    },
+    "Distinguer les réglages de la balance": {
+      "photos": [
+        "log-308-tare-et-controle-exemple-v001.webp"
+      ],
+      "example": "Le bac vide pèse 2 kg. Vous faites la tare. La balance affiche 0 kg. Vous ajoutez 5 kg de vis. La balance affiche 5 kg.",
+      "warning": "Le zéro, la tare et le contrôle de la précision sont trois actions différentes."
+    }
+  },
+  "309": {
+    "Vérifier que la qualité correspond au besoin": {
+      "example": "La commande demande des vis de 30 mm. Les vis reçues mesurent 25 mm. Elles ne conviennent pas.",
+      "warning": "Un produit en bon état peut être différent du produit commandé.",
+      "photos": [
+        "log-309-qualite-photo-v002.webp"
+      ]
+    },
+    "Choisir un contrôle complet ou un échantillon": {
+      "example": "Le plan demande un contrôle de 20 pièces sur 500. Vous choisissez les pièces comme le prévoit le plan.",
+      "warning": "Prendre uniquement les pièces du dessus peut fausser le contrôle."
+    },
+    "Lire le plan sans confondre les valeurs": {
+      "example": "Le plan autorise un défaut sur les pièces vérifiées. Vous en trouvez deux. Vous appliquez la règle de refus prévue.",
+      "warning": "Lisez le seuil du plan utilisé pour ce lot.",
+      "photos": [
+        "log-309-suivi-echantillonnage-multiple-schema-v001.webp"
+      ],
+      "flow": [
+        "Taille du lot",
+        "Pièces à vérifier",
+        "Défauts trouvés",
+        "Décision"
+      ]
+    }
+  },
+  "310": {
+    "Préparer la mise en stock": {
+      "example": "La palette P7 doit aller à la place B12. Vous contrôlez l’étiquette et la place avant de ranger la palette.",
+      "warning": "Une marchandise en attente de contrôle reste dans la zone prévue.",
+      "photos": [
+        "log-310-mise-en-stock-photo-v002.webp",
+        "log-801-etiquette-photo-v002.webp"
+      ]
+    },
+    "Distinguer la fiche et ses mouvements": {
+      "example": "La fiche identifie la vis V5. Le mouvement indique que 30 vis V5 sont sorties ce matin.",
+      "warning": "Vérifiez la référence avant de modifier le stock.",
+      "photos": [
+        "log-110-mouvement-photo-v002.webp"
+      ],
+      "flow": [
+        "Article",
+        "Entrée ou sortie",
+        "Quantité",
+        "Nouvelle valeur"
+      ]
+    },
+    "Calculer le nouveau stock": {
+      "example": "Le stock contient 100 pièces. Vous recevez 50 pièces et vous en sortez 20. Il reste 130 pièces.",
+      "warning": "Une sortie diminue le stock. Vérifiez le sens du mouvement."
+    }
+  },
+  "311": {
+    "Choisir les fournisseurs et les délais": {
+      "example": "Un atelier attend les pièces vendredi. Un fournisseur livre jeudi et l’autre lundi suivant. Seul le premier livre à temps.",
+      "warning": "Prévoyez le temps du contrôle à la réception.",
+      "photos": [
+        "log-204-marche-photo-v002.webp"
+      ],
+      "flow": [
+        "Besoin",
+        "Date limite",
+        "Délai du fournisseur",
+        "Choix"
+      ]
+    },
+    "Calculer la quantité optimale": {
+      "example": "Une seule grosse commande réduit les frais de commande. Les produits occupent alors plus de place et immobilisent de l’argent.",
+      "warning": "Comparez les frais de commande et les frais de stockage pour la même période.",
+      "photos": [
+        "log-311-cout-de-passation-photo-v009.webp",
+        "log-401-capital-immobilise-photo-v009.webp"
+      ]
+    },
+    "Combiner ABC et XYZ": {
+      "example": "Une pièce de grande valeur est demandée régulièrement. Vous suivez sa valeur avec ABC et sa consommation avec XYZ.",
+      "warning": "Un article coûteux peut être demandé très rarement."
+    },
+    "Option Stockage · Concilier quantité et emplacement": {
+      "example": "Les vis sont prélevées vingt fois par jour. Une place proche du poste réduit la marche de l’équipe.",
+      "warning": "Respectez les limites de charge et les règles de sécurité pour choisir la place."
+    }
+  },
+  "312": {
+    "Garder assez de stock pour le besoin": {
+      "example": "Sur 40 pièces en stock, 10 sont réservées et 5 sont bloquées. Il reste 25 pièces disponibles.",
+      "warning": "Une pièce bloquée ne peut pas servir à la préparation.",
+      "photos": [
+        "log-312-stock-reserve-photo-v009.webp",
+        "log-303-stock-bloque-photo-v009.webp"
+      ],
+      "groups": {
+        "columns": 10,
+        "rows": [
+          {
+            "label": "Disponibles",
+            "count": 25
+          },
+          {
+            "label": "Réservées",
+            "count": 10
+          },
+          {
+            "label": "Bloquées",
+            "count": 5
+          }
+        ]
+      }
+    },
+    "Prévoir le déclenchement d’une commande": {
+      "example": "Il faut 8 pièces par jour. La livraison prend 3 jours. Avec 10 pièces de sécurité, le seuil est de 8 × 3 + 10 = 34 pièces.",
+      "warning": "Recalculez le seuil si le délai ou la consommation change."
+    },
+    "Enregistrer chaque mouvement": {
+      "example": "Il reste 12 bacs. Vous en recevez 8. Vous en livrez 5. Il reste 15 bacs.",
+      "warning": "Enregistrez chaque mouvement une seule fois.",
+      "photos": [
+        "log-110-mouvement-photo-v002.webp"
+      ],
+      "flow": [
+        "Stock de départ",
+        "Ajouter les entrées",
+        "Retirer les sorties",
+        "Stock final"
+      ]
+    },
+    "Option Stockage · Distinguer changement de statut et sortie": {
+      "example": "Vous libérez 50 pièces après le contrôle. Le stock disponible augmente de 50. Le total reste le même.",
+      "warning": "Une sortie physique, elle, diminue le total.",
+      "flow": [
+        "50 pièces en contrôle",
+        "Contrôle accepté",
+        "50 pièces disponibles"
+      ]
+    }
+  },
+  "401": {
+    "Comprendre pourquoi on stocke": {
+      "example": "Le boulanger reçoit de la farine le lundi. Sa réserve lui permet de travailler aussi les jours sans livraison.",
+      "warning": "Trop de stock prend de la place et peut se détériorer."
+    },
+    "Reconnaître les fonctions du stockage": {
+      "example": "Une réserve de vis évite un arrêt de travail. Le fromage, lui, reste en stock pour mûrir.",
+      "warning": "La raison du stockage détermine les conditions à respecter.",
+      "photos": [
+        "log-401-fonction-reserve-schema-v148.webp",
+        "log-402-maturation-photo-v002.webp"
+      ]
+    },
+    "Adapter la réserve à la marchandise": {
+      "example": "Les yaourts arrivent en même temps que les boissons. Vous placez les yaourts au froid selon la consigne.",
+      "warning": "Surveillez la température même pendant les transferts.",
+      "photos": [
+        "log-312-froid-photo-v002.webp"
+      ],
+      "flow": [
+        "Produit",
+        "Température",
+        "Durée",
+        "Contrôle"
+      ]
+    }
+  },
+  "402": {
+    "Identifier le genre d’entrepôt": {
+      "example": "Les colis restent une heure dans la zone de transit. Dans le centre de distribution, les équipes préparent les commandes des magasins.",
+      "warning": "Vérifiez la destination du colis avant de le déplacer.",
+      "photos": [
+        "log-402-entrepot-intermediaire-photo-v009.webp",
+        "log-402-centre-de-distribution-photo-v009.webp"
+      ]
+    },
+    "Comparer le site central et les sites locaux": {
+      "example": "Trois magasins utilisent le même dépôt central. Un petit dépôt local permet de livrer plus vite le magasin le plus éloigné.",
+      "warning": "Comparez le délai et le coût de chaque solution."
+    },
+    "Organiser la durée et les conditions": {
+      "example": "Un fromage reste plusieurs semaines en cave. Vous contrôlez la température et l’humidité pendant cette période.",
+      "warning": "Deux produits gardés aussi longtemps peuvent demander des conditions différentes.",
+      "photos": [
+        "log-312-froid-photo-v002.webp",
+        "log-402-maturation-photo-v002.webp"
+      ]
+    }
+  },
+  "403": {
+    "Choisir un stockage au sol ou en rayonnage": {
+      "example": "Vous devez atteindre chaque palette sans déplacer les autres. Un rayonnage avec accès direct répond à ce besoin.",
+      "warning": "Ne superposez que les charges prévues pour cela."
+    },
+    "Reconnaître les formes adaptées": {
+      "example": "Les petites pièces vont dans des compartiments. Les vêtements restent suspendus. Les longs profilés vont dans un râtelier adapté.",
+      "warning": "Un support mal adapté peut déformer la marchandise.",
+      "photos": [
+        "log-403-ratelier-vertical-photo-v011.webp",
+        "log-403-compartiments-photo-v011.webp",
+        "log-403-suspendu-photo-v003.webp"
+      ]
+    },
+    "Respecter l’état et les limites": {
+      "example": "Un montant du rayonnage est plié après un choc. Vous empêchez l’accès à la zone et prévenez le responsable.",
+      "warning": "Attendez l’autorisation avant de réutiliser le rayonnage.",
+      "photos": [
+        "log-403-rayonnage-palettes-photo-v011.webp"
+      ],
+      "flow": [
+        "Observer",
+        "Isoler la zone",
+        "Signaler",
+        "Attendre le contrôle"
+      ]
+    }
+  },
+  "404": {
+    "Choisir la protection de l’entrepôt": {
+      "example": "Le papier craint la pluie et l’humidité. Vous choisissez un entrepôt fermé et sec.",
+      "warning": "Un toit seul ne protège pas de l’humidité de l’air."
+    },
+    "Adapter la hauteur et les moyens": {
+      "example": "Une palette doit atteindre le niveau supérieur. Vous vérifiez la hauteur de levée et la capacité de l’engin à cette hauteur.",
+      "warning": "Laissez libres les espaces de sécurité prévus au-dessus des charges.",
+      "photos": [
+        "log-403-grande-hauteur-photo-v011.webp"
+      ]
+    },
+    "Tenir l’espace en bon état": {
+      "example": "Une étiquette de place est devenue illisible. Vous confirmez l’adresse et demandez une nouvelle étiquette.",
+      "warning": "Un numéro mal lu peut bloquer la prochaine préparation.",
+      "photos": [
+        "log-404-marquage-photo-v009.webp"
+      ],
+      "flow": [
+        "Repérer l’allée",
+        "Lire l’adresse",
+        "Vérifier la place"
+      ]
+    }
+  },
+  "405": {
+    "Réduire les risques avant le travail": {
+      "example": "Un chariot passe près des piétons. L’équipe sépare les voies avec une barrière prévue pour cet usage.",
+      "warning": "Cherchez d’abord à supprimer le danger."
+    },
+    "Réagir à une urgence": {
+      "example": "L’alarme retentit. Vous quittez le dépôt par la voie d’évacuation indiquée et rejoignez votre groupe.",
+      "warning": "Ne retournez pas chercher vos affaires.",
+      "photos": [
+        "log-405-evacuation-photo-v009.webp"
+      ],
+      "flow": [
+        "Donner l’alerte",
+        "Suivre la sortie",
+        "Rejoindre le point de rassemblement"
+      ]
+    },
+    "Choisir la bonne protection": {
+      "example": "Avant de manipuler un produit de nettoyage, vous lisez sa fiche de sécurité pour choisir les gants adaptés.",
+      "warning": "Un seul type de gant ne protège pas de tous les produits.",
+      "photos": [
+        "log-405-fds-photo-v009.webp"
+      ]
+    }
+  },
+  "406": {
+    "Fixer ou attribuer un emplacement": {
+      "example": "Le bac rouge a toujours la place A3. Le bac bleu va à une place libre attribuée par le système.",
+      "warning": "Confirmez la place réelle dans le système.",
+      "photos": [
+        "log-406-emplacement-fixe-photo-v010.webp",
+        "log-406-affectation-dynamique-photo-v010.webp"
+      ]
+    },
+    "Sortir le lot selon la bonne règle": {
+      "example": "Le lot A arrive lundi et expire le 18. Le lot B arrive mardi et expire le 12. Avec FEFO, le lot B sort en premier.",
+      "warning": "Lisez la date de fin de validité avant de choisir le lot."
+    },
+    "Séparer le mouvement physique et la valeur": {
+      "example": "Le service comptable calcule la valeur du stock. À l’entrepôt, vous suivez la règle de sortie fixée pour le produit.",
+      "warning": "Le prix d’achat ne remplace pas la consigne de sortie.",
+      "photos": [
+        "log-406-hifo-photo-v010.webp"
+      ]
+    },
+    "Comparer les dates": {
+      "photos": [
+        "log-406-fifo-photo-v002.webp"
+      ],
+      "example": "Lundi, le lot A arrive en premier. Mardi, le lot B arrive avec une date limite plus proche.",
+      "warning": "Vérifiez que le lot est autorisé à la sortie avant de comparer les dates.",
+      "compare": [
+        [
+          "Règle",
+          "Date à comparer",
+          "Lot à prendre"
+        ],
+        [
+          "FIFO",
+          "Arrivée au dépôt",
+          "A · lundi"
+        ],
+        [
+          "FEFO",
+          "Fin de validité",
+          "B · jeudi"
+        ]
+      ]
+    }
+  },
+  "407": {
+    "Choisir un moyen de transport interne": {
+      "example": "Des cartons suivent toujours le même trajet. Un convoyeur peut les transporter entre deux postes.",
+      "warning": "Contrôlez la masse, les dimensions et le trajet avant de choisir le moyen de transport.",
+      "photos": [
+        "log-407-manuel-photo-v002.webp",
+        "log-407-convoyeur-photo-v002.webp",
+        "log-407-portique-roulant-photo-v007.webp"
+      ]
+    },
+    "Comprendre la loi du levier": {
+      "example": "Vous éloignez une charge du point d’appui. Son effet sur l’équilibre augmente, même si sa masse reste la même.",
+      "warning": "Une charge placée trop loin peut faire basculer l’engin."
+    },
+    "Lire la capacité réelle": {
+      "example": "La palette est plus profonde que prévu. Vous lisez la capacité indiquée pour cette distance et cette hauteur.",
+      "warning": "Utilisez la plaque de capacité de l’engin concerné.",
+      "photos": [
+        "log-407-capacite-distance-exemple-v001.webp",
+        "log-407-capacite-hauteur-exemple-v001.webp"
+      ]
+    }
+  },
+  "408": {
+    "Organiser les zones et les trajets": {
+      "example": "Le quai reçoit les palettes. La commande préparée attend dans la zone de départ. Le trajet évite un retour en arrière.",
+      "warning": "Séparez les trajets des engins et ceux des piétons.",
+      "photos": [
+        "log-303-quai-photo-v002.webp",
+        "log-601-pick-photo-v002.webp"
+      ],
+      "flow": [
+        "Réception",
+        "Stockage",
+        "Préparation",
+        "Expédition"
+      ]
+    },
+    "Vérifier la charge au sol et l’allée": {
+      "example": "Une machine repose sur quatre pieds. Vous vérifiez la charge sous chaque pied et la résistance du sol.",
+      "warning": "La charge moyenne ne suffit pas pour vérifier les points d’appui.",
+      "photos": [
+        "log-408-charge-ponctuelle-photo-v010.webp",
+        "log-408-charge-moyenne-exemple-v001.webp"
+      ]
+    },
+    "Comparer les surfaces et les volumes": {
+      "example": "Une zone de 5 m sur 4 m a une surface de 20 m². Avec une hauteur utile de 3 m, son volume est de 60 m³.",
+      "warning": "Retirez les espaces réservés aux passages avant de calculer la place de stockage."
+    },
+    "Option Stockage · Suivre un lot de zone en zone": {
+      "example": "Le lot A passe du quai au contrôle. Vous enregistrez cette zone avant son transfert en réserve.",
+      "warning": "Ne déclarez pas un lot disponible avant sa libération."
+    }
+  },
+  "409": {
+    "Reconnaître l’engin et sa tâche": {
+      "example": "Une palette doit passer du sol à un rayonnage. Il faut un engin qui peut lever la charge à cette hauteur.",
+      "warning": "Un transpalette à petite levée sert au déplacement au sol."
+    },
+    "Choisir selon la charge et le site": {
+      "example": "Pour des pièces longues, vous vérifiez si le chariot latéral peut circuler dans les allées prévues.",
+      "warning": "Vérifiez la capacité avec les accessoires montés.",
+      "photos": [
+        "log-409-mat-retractable-photo-v002.webp",
+        "log-409-lateral-photo-v002.webp"
+      ]
+    },
+    "Conduire et stationner en sécurité": {
+      "example": "En fin de poste, vous garez le chariot sur la place réservée et le sécurisez selon les consignes du site.",
+      "warning": "Laissez les sorties de secours accessibles.",
+      "photos": [
+        "log-409-fourches-photo-v009.webp"
+      ],
+      "flow": [
+        "Place autorisée",
+        "Fourches au sol",
+        "Frein",
+        "Arrêt et sécurisation"
+      ]
+    },
+    "Option Stockage · Enchaîner une entrée et une sortie": {
+      "example": "Vous rangez une palette en B2. Au retour, vous prenez en B5 la palette demandée pour le départ.",
+      "warning": "Vérifiez que les deux missions sont autorisées et compatibles."
+    }
+  },
+  "410": {
+    "Distinguer convoyage et levage": {
+      "example": "Les petits colis passent sur un convoyeur. Une pièce lourde est soulevée avec le pont roulant prévu.",
+      "warning": "Vérifiez que le moyen choisi convient au mouvement demandé."
+    },
+    "Préparer et surveiller le mouvement": {
+      "example": "Vous repérez une coupure sur une élingue. Vous écartez cette élingue et signalez le défaut.",
+      "warning": "Personne ne doit passer sous une charge suspendue.",
+      "photos": [
+        "log-410-controle-elingue-photo-v014.webp",
+        "log-410-protection-aretes-photo-v014.webp"
+      ]
+    },
+    "Appliquer le plan de levage": {
+      "example": "Le plan précise les points de fixation et les accessoires nécessaires. L’équipe vérifie ces points avant le levage.",
+      "warning": "Si la charge diffère du plan, arrêtez et demandez un nouveau contrôle.",
+      "photos": [
+        "log-410-palonnier-photo-v009.webp",
+        "log-410-angle-elingue-exemple-v001.webp"
+      ]
+    },
+    "Option Stockage · Vérifier l’angle et l’orientation": {
+      "example": "Une caisse change de convoyeur. Vous vérifiez son orientation et la largeur du passage à l’arrivée.",
+      "warning": "Pour un levage, utilisez les valeurs du plan et les angles indiqués."
+    }
+  },
+  "501": {
+    "Transformer les ressources en produit": {
+      "example": "L’atelier utilise du bois, des outils et le travail de l’équipe pour fabriquer une caisse.",
+      "warning": "Comptez aussi les matières perdues pendant la fabrication.",
+      "photos": [
+        "log-104-tri-chutes-photo-v002.webp"
+      ],
+      "flow": [
+        "Bois",
+        "Découpe",
+        "Assemblage",
+        "Caisse"
+      ]
+    },
+    "Passer de l’idée au produit": {
+      "example": "L’équipe teste une première caisse avec le produit à transporter. Elle renforce le fond avant de fabriquer la série.",
+      "warning": "Vérifiez le modèle avant de lancer toute la série."
+    },
+    "Suivre le résultat de la production": {
+      "example": "Sur 100 pièces, 3 ont un défaut. Vous inscrivez 97 pièces conformes et 3 pièces à écarter.",
+      "warning": "Séparez les pièces refusées pour éviter leur livraison.",
+      "photos": [
+        "log-309-qualite-photo-v002.webp"
+      ],
+      "flow": [
+        "100 pièces produites",
+        "− 3 refusées",
+        "= 97 conformes"
+      ]
+    }
+  },
+  "502": {
+    "Alimenter les postes au bon moment": {
+      "example": "Le montage utilise 10 poignées par heure. Vous livrez 20 poignées pour les deux prochaines heures.",
+      "warning": "Évitez d’encombrer le poste avec une réserve trop grande.",
+      "photos": [
+        "log-502-entree-matiere-photo-v009.webp"
+      ],
+      "groups": {
+        "columns": 10,
+        "rows": [
+          {
+            "label": "1re heure",
+            "count": 10
+          },
+          {
+            "label": "2e heure",
+            "count": 10
+          }
+        ]
+      }
+    },
+    "Choisir le bon stock": {
+      "example": "Une caisse sans couvercle attend la fin du montage. Vous la classez parmi les produits en cours de fabrication.",
+      "warning": "Un produit en cours ne peut pas encore être livré au client."
+    },
+    "Évacuer les rebuts": {
+      "example": "Vous mettez les chutes de métal dans le bac indiqué. Vous déposez le carton propre dans un autre bac.",
+      "warning": "Respectez la filière prévue pour chaque matière.",
+      "photos": [
+        "log-104-tri-chutes-photo-v002.webp",
+        "log-106-tri-photo-v002.webp"
+      ]
+    }
+  },
+  "503": {
+    "Choisir le type de fabrication": {
+      "example": "Un meuble sur mesure est fabriqué à l’unité. Des centaines de bouteilles identiques sont produites en série.",
+      "warning": "Vérifiez si le modèle change entre deux commandes.",
+      "photos": [
+        "log-503-production-unitaire-photo-v010.webp",
+        "log-304-lot-photo-v009.webp",
+        "log-503-production-de-masse-photo-v010.webp"
+      ]
+    },
+    "Choisir comment disposer les postes": {
+      "example": "Pour fabriquer une caisse, le bois passe de la scie au montage puis au contrôle. Les postes suivent cet ordre.",
+      "warning": "Gardez un passage sûr entre les postes."
+    },
+    "Chercher à réduire les gaspillages": {
+      "example": "La découpe prépare 10 pièces par heure. Le montage en termine 6. Les pièces attendent devant le montage.",
+      "warning": "Accélérer la découpe augmente ici la file d’attente.",
+      "photos": [
+        "log-503-goulot-photo-v010.webp"
+      ],
+      "flow": [
+        "10 pièces par heure",
+        "Poste lent à 6",
+        "6 pièces finies par heure"
+      ]
+    }
+  },
+  "504": {
+    "Réapprovisionner selon la consommation": {
+      "example": "Le premier bac de vis est vide. Vous envoyez le signal de remplissage et utilisez le deuxième bac.",
+      "warning": "Un signal envoyé deux fois peut provoquer une double livraison."
+    },
+    "Livrer à temps et dans le bon ordre": {
+      "example": "Le montage attend une porte rouge, puis une bleue. Vous livrez les portes dans cet ordre.",
+      "warning": "Une livraison à l’heure peut quand même arriver dans le mauvais ordre.",
+      "photos": [
+        "log-303-quai-photo-v002.webp"
+      ],
+      "flow": [
+        "Commande 1",
+        "Commande 2",
+        "Commande 3"
+      ]
+    },
+    "Repérer une anomalie de flux": {
+      "example": "Un capteur détecte une pièce mal placée. La ligne s’arrête et l’équipe recherche la cause.",
+      "warning": "Ne contournez jamais un dispositif de sécurité.",
+      "photos": [
+        "log-504-jidoka-photo-v010.webp"
+      ]
+    }
+  },
+  "505": {
+    "Planifier selon la prévision ou le besoin": {
+      "example": "Le magasin prévoit des ventes pour l’hiver. Pour une pièce sur mesure, l’atelier attend la commande du client.",
+      "warning": "Distinguez la quantité prévue de la quantité déjà commandée.",
+      "photos": [
+        "log-503-ligne-photo-v002.webp"
+      ]
+    },
+    "Lire une nomenclature": {
+      "example": "La liste indique 4 pieds pour une table. Vous vérifiez la référence des pieds et la version de la liste.",
+      "warning": "Une ancienne liste peut indiquer une pièce qui a changé."
+    },
+    "Calculer les pièces nécessaires": {
+      "example": "Pour 8 tables, il faut 32 pieds. Vous en avez 20 disponibles. Il manque 12 pieds.",
+      "warning": "Comptez seulement les pièces disponibles pour cette commande.",
+      "photos": [
+        "log-505-besoin-de-composant-photo-v010.webp"
+      ],
+      "groups": {
+        "columns": 8,
+        "rows": [
+          {
+            "label": "En stock",
+            "count": 20
+          },
+          {
+            "label": "À commander",
+            "count": 12
+          }
+        ]
+      }
+    }
+  },
+  "506": {
+    "Organiser la qualité": {
+      "example": "Le client demande des cartons fermés. L’équipe vérifie la fermeture de chaque carton avant le départ.",
+      "warning": "Tout le monde doit utiliser le même critère de contrôle.",
+      "photos": [
+        "log-309-qualite-photo-v002.webp"
+      ],
+      "flow": [
+        "Critère",
+        "Contrôle",
+        "Résultat",
+        "Décision"
+      ]
+    },
+    "Améliorer un processus par petits pas": {
+      "example": "Des étiquettes se décollent. Vous testez un autre emplacement et comptez les défauts avant et après le test.",
+      "warning": "Vérifiez le résultat avant de changer la méthode pour toute l’équipe."
+    },
+    "Appliquer et vérifier la procédure": {
+      "example": "Vous notez le lot, la date du contrôle et le résultat. Une collègue peut ensuite retrouver les produits concernés.",
+      "warning": "Utilisez la procédure en vigueur.",
+      "photos": [
+        "log-506-trace-photo-v002.webp",
+        "log-506-tracabilite-lots-schema-v001.webp"
+      ]
+    }
+  },
+  "601": {
+    "Choisir la manière de prélever": {
+      "example": "Pour la première commande, vous marchez jusqu’au rayon. Pour la seconde, un système apporte le bac au poste.",
+      "warning": "Vérifiez la référence même si le bac arrive automatiquement.",
+      "photos": [
+        "log-409-transstockeur-photo-v003.webp",
+        "log-601-pick-photo-v002.webp"
+      ]
+    },
+    "Prélever, répartir et vérifier": {
+      "example": "Deux clients demandent le même stylo. Vous prenez 8 stylos et vous en placez 5 dans un bac et 3 dans l’autre.",
+      "warning": "Vérifiez chaque commande après la répartition.",
+      "groups": {
+        "columns": 8,
+        "rows": [
+          {
+            "label": "Commande A",
+            "count": 5
+          },
+          {
+            "label": "Commande B",
+            "count": 3
+          }
+        ]
+      }
+    },
+    "Confirmer chaque prélèvement": {
+      "example": "La lumière indique la place B6 et la quantité 4. Vous prenez 4 articles et confirmez le prélèvement.",
+      "warning": "Si le bac est vide, signalez le manque.",
+      "photos": [
+        "log-601-lumiere-photo-v003.webp"
+      ],
+      "flow": [
+        "Lire la place",
+        "Prendre",
+        "Contrôler",
+        "Confirmer"
+      ]
+    }
+  },
+  "602": {
+    "Donner à l’emballage la bonne fonction": {
+      "example": "Le flacon contient le liquide. Le carton protège le flacon et porte l’adresse du client.",
+      "warning": "Choisissez un emballage compatible avec le contenu.",
+      "photos": [
+        "log-105-fragile-photo-v002.webp",
+        "log-602-conditionnement-photo-v002.webp"
+      ]
+    },
+    "Caler, fermer et marquer": {
+      "example": "Vous séparez deux verres avec du carton et vous comblez les vides. Les verres restent en place.",
+      "warning": "Vérifiez la fermeture avant de coller l’étiquette."
+    },
+    "Faire face aux contraintes du trajet": {
+      "example": "Le colis passe sous d’autres cartons. Vous choisissez une caisse qui résiste à cette pression.",
+      "warning": "Un symbole « fragile » ne suffit pas à protéger le contenu.",
+      "photos": [
+        "log-602-modes-empilage-schema-v144.webp"
+      ],
+      "flow": [
+        "Trajet",
+        "Risques",
+        "Protection",
+        "Vérification"
+      ]
+    }
+  },
+  "603": {
+    "Choisir le feuillard et la fermeture": {
+      "example": "Pour fermer une caisse, vous choisissez le feuillard, l’outil et la fermeture indiqués sur la fiche d’emballage.",
+      "warning": "Un feuillard peut revenir brusquement lors de la coupe. Respectez la procédure de sécurité.",
+      "photos": [
+        "log-603-cerclage-photo-v010.webp",
+        "log-603-feuillard-photo-v003.webp"
+      ]
+    },
+    "Lire les valeurs du feuillard": {
+      "example": "Vous lisez deux valeurs sur la fiche. L’une indique une force. L’autre indique de combien le feuillard peut s’allonger.",
+      "warning": "La force de rupture ne donne pas la tension de travail.",
+      "photos": [
+        "log-603-traction-photo-v010.webp",
+        "log-603-allongement-photo-v010.webp"
+      ]
+    },
+    "Distinguer la tenue du colis et celle du chargement": {
+      "example": "Le feuillard maintient les cartons ensemble. Dans le camion, des moyens adaptés retiennent toute la palette.",
+      "warning": "Vérifiez séparément le colis et son arrimage dans le véhicule."
+    }
+  },
+  "604": {
+    "Distinguer vente et distribution physique": {
+      "example": "Le client achète des chaussures en ligne. L’entrepôt prépare le carton et le transporteur le livre.",
+      "warning": "Le lieu de vente peut être différent du lieu de départ du colis."
+    },
+    "Choisir le réseau de distribution": {
+      "example": "La ferme livre directement un client. Pour un autre client, le produit passe par un magasin.",
+      "warning": "Repérez chaque intermédiaire entre le producteur et le client.",
+      "photos": [
+        "log-604-canal-direct-photo-v010.webp",
+        "log-604-canal-indirect-photo-v010.webp"
+      ]
+    },
+    "Reconnaître les services postaux": {
+      "example": "Le client veut une preuve de remise. Vous vérifiez quel service fournit cette preuve.",
+      "warning": "Confirmez les conditions du service avant de l’annoncer au client.",
+      "photos": [
+        "log-604-niveaux-distribution-schema-v144.webp"
+      ],
+      "flow": [
+        "Besoin",
+        "Délai",
+        "Preuve de remise",
+        "Service"
+      ]
+    }
+  },
+  "605": {
+    "Préparer et adresser l’envoi": {
+      "example": "Vous vérifiez le nom, la rue, le numéro, le code postal et la localité sur l’étiquette.",
+      "warning": "Retirez les anciennes étiquettes du carton réutilisé."
+    },
+    "Choisir le mode d’envoi": {
+      "example": "La lettre est trop épaisse pour le format prévu. Vous cherchez le tarif adapté à ses dimensions.",
+      "warning": "Vérifiez aussi les limites de poids du service.",
+      "photos": [
+        "log-605-affranchissement-photo-v010.webp"
+      ],
+      "flow": [
+        "Peser",
+        "Mesurer",
+        "Choisir le service",
+        "Affranchir"
+      ]
+    },
+    "Suivre la remise et les exceptions": {
+      "example": "Le suivi indique une tentative de livraison. Vous consultez la prochaine action prévue et renseignez le client.",
+      "warning": "Une tentative de livraison ne prouve pas que le client a reçu le colis.",
+      "photos": [
+        "log-605-suivi-photo-v010.webp"
+      ]
+    }
+  },
+  "606": {
+    "Prévoir les forces de la route": {
+      "example": "Au freinage, les caisses ont tendance à continuer vers l’avant. Dans un virage, elles risquent de glisser sur le côté.",
+      "warning": "Une charge lourde peut aussi glisser."
+    },
+    "Sécuriser le véhicule et répartir la charge": {
+      "example": "Le plan indique où placer la palette lourde. Vous contrôlez la répartition sur les essieux et les moyens d’arrimage.",
+      "warning": "Respectez la charge permise sur chaque essieu.",
+      "photos": [
+        "log-606-repartition-photo-v010.webp",
+        "log-603-sangles-photo-v002.webp"
+      ]
+    },
+    "Lire la redevance routière": {
+      "example": "Le véhicule parcourt 80 km en Suisse. Vous vérifiez le poids déterminant et le tarif applicable pour calculer la redevance.",
+      "warning": "Utilisez les règles et les tarifs en vigueur pour ce véhicule.",
+      "photos": [
+        "log-606-rplp-photo-v010.webp"
+      ],
+      "flow": [
+        "Distance en Suisse",
+        "Poids déterminant",
+        "Tarif",
+        "Redevance"
+      ]
+    }
+  },
+  "607": {
+    "Repérer les grands axes du rail": {
+      "example": "Un conteneur traverse la Suisse du nord au sud. Vous repérez les terminaux de départ et d’arrivée sur la carte.",
+      "warning": "Vérifiez les liaisons disponibles pour la date prévue."
+    },
+    "Préparer un wagon": {
+      "example": "Avant le chargement, l’équipe vérifie le wagon prévu et les limites indiquées pour la charge.",
+      "warning": "Les zones de manœuvre sont réservées aux personnes autorisées.",
+      "photos": [
+        "log-607-unite-de-chargement-photo-v010.webp",
+        "log-607-bogie-photo-v010.webp"
+      ]
+    },
+    "Appliquer la filière réglementée": {
+      "example": "Une marchandise dangereuse doit partir par train. La personne formée vérifie les exigences du RID.",
+      "warning": "En cas de doute, suspendez l’envoi et demandez un contrôle.",
+      "photos": [
+        "log-607-rid-photo-v010.webp"
+      ],
+      "flow": [
+        "Identifier le produit",
+        "Vérifier les règles",
+        "Contrôler les documents"
+      ]
+    }
+  },
+  "608": {
+    "Choisir le fret aérien": {
+      "example": "Une pièce urgente doit rejoindre une usine éloignée. Vous comparez le délai total par avion et par route.",
+      "warning": "Ajoutez au vol le temps des contrôles et des transferts.",
+      "photos": [
+        "log-608-fret-aerien-photo-v013.webp",
+        "log-608-hub-photo-v013.webp"
+      ]
+    },
+    "Préparer une unité pour le vol": {
+      "example": "Les colis sont réunis sur une palette prévue pour l’avion. L’équipe vérifie leur masse et la forme de l’ensemble.",
+      "warning": "Respectez les limites de l’unité de chargement.",
+      "photos": [
+        "log-608-uld-photo-v002.webp"
+      ],
+      "flow": [
+        "Dimensions",
+        "Masse",
+        "Répartition",
+        "Maintien"
+      ]
+    },
+    "Vérifier les contrôles et les pièces": {
+      "example": "Le poids sur le document diffère de la pesée. Vous faites vérifier l’écart avant la remise au transporteur.",
+      "warning": "Gardez la preuve des contrôles de sûreté prévus."
+    }
+  },
+  "609": {
+    "Connaître les voies navigables et les ports": {
+      "example": "Une barge transporte les conteneurs sur le Rhin. À Bâle, un camion prend le relais.",
+      "warning": "Le niveau de l’eau peut limiter la charge du bateau.",
+      "photos": [
+        "log-609-barge-photo-v013.webp",
+        "log-609-rhin-schema-v003.webp"
+      ],
+      "flow": [
+        "Port maritime",
+        "Rhin",
+        "Port de Bâle",
+        "Client"
+      ]
+    },
+    "Transborder et arrimer à bord": {
+      "example": "La grue déplace le conteneur du quai au navire. L’équipe le fixe à la place prévue par le plan.",
+      "warning": "Restez hors de la zone de levage."
+    },
+    "Convertir une distance maritime": {
+      "example": "Le navire parcourt 10 milles marins. Cela fait 10 × 1,852 = 18,52 km.",
+      "warning": "Lisez l’unité sur la carte avant le calcul.",
+      "photos": [
+        "log-609-corridor-photo-v013.webp"
+      ],
+      "flow": [
+        "1 mille marin",
+        "1 852 mètres",
+        "1,852 kilomètre"
+      ]
+    }
+  },
+  "610": {
+    "Combiner plusieurs modes": {
+      "example": "Un camion apporte un conteneur au train. Après le trajet en train, un autre camion le livre.",
+      "warning": "Repérez les deux transferts dans votre délai de livraison."
+    },
+    "Choisir l’unité et le système de transfert": {
+      "example": "Une caisse mobile passe du camion au train. Les cartons restent dans la caisse pendant le transfert.",
+      "warning": "Vérifiez que le terminal peut manipuler cette unité.",
+      "photos": [
+        "log-610-uti-photo-v013.webp",
+        "log-610-caisse-mobile-photo-v013.webp"
+      ]
+    },
+    "Comparer le trajet complet": {
+      "example": "Le train met 4 heures. Les trajets par camion et les transferts prennent 3 heures. Le total est de 7 heures.",
+      "warning": "Comparez les trajets du même point de départ au même point d’arrivée.",
+      "photos": [
+        "log-610-route-rail-route-schema-v147.webp"
+      ],
+      "flow": [
+        "Premier trajet",
+        "Transfert",
+        "Trajet principal",
+        "Livraison"
+      ]
+    }
+  },
+  "611": {
+    "Optimiser le prélèvement": {
+      "example": "Vous regroupez trois commandes qui passent par la même allée. Vous triez ensuite les articles par client.",
+      "warning": "Contrôlez la répartition avant de fermer les colis.",
+      "photos": [
+        "log-611-batch-picking-photo-v014.webp",
+        "log-611-prelevement-zone-photo-v014.webp"
+      ]
+    },
+    "Mesurer cinq temps et la capacité": {
+      "example": "Une position prend 2 minutes en tout. En 60 minutes de travail continu, vous préparez 30 positions.",
+      "warning": "Comptez aussi le temps de recherche et de déplacement.",
+      "photos": [
+        "log-611-temps-deplacement-photo-v014.webp"
+      ]
+    },
+    "Ajuster les moyens au besoin": {
+      "example": "Vous avez 90 positions à préparer en une heure. À 30 positions par personne et par heure, il faut trois personnes.",
+      "warning": "Prévoyez du temps pour les incidents et les pauses.",
+      "photos": [
+        "log-611-cadence-preparation-photo-v014.webp"
+      ],
+      "groups": {
+        "columns": 10,
+        "rows": [
+          {
+            "label": "Personne A",
+            "count": 30
+          },
+          {
+            "label": "Personne B",
+            "count": 30
+          },
+          {
+            "label": "Personne C",
+            "count": 30
+          }
+        ]
+      }
+    },
+    "Option Stockage · Remonter au temps complet": {
+      "example": "La préparation de 18 positions demande 18 × 100 secondes. Cela représente 1 800 secondes, donc 30 minutes.",
+      "warning": "Utilisez le temps complet et la même unité dans tout le calcul."
+    }
+  },
+  "612": {
+    "Construire une tournée réalisable": {
+      "example": "Le magasin A ferme à 11 h. Le magasin B reste ouvert jusqu’à 17 h. Vous vérifiez si la tournée peut commencer par A.",
+      "warning": "Comptez aussi le temps de déchargement à chaque arrêt."
+    },
+    "Comparer transport interne et prestataire": {
+      "example": "Vous comparez la facture du transporteur avec les coûts du véhicule, du personnel et du trajet de retour.",
+      "warning": "Comparez deux offres avec les mêmes délais et prestations.",
+      "photos": [
+        "log-612-planification-photo-v014.webp"
+      ]
+    },
+    "Protéger le froid et la charge": {
+      "example": "Vous mesurez la température au départ et à l’arrivée. Vous gardez les valeurs avec le numéro du lot.",
+      "warning": "Un écart de température doit être signalé selon la procédure.",
+      "photos": [
+        "log-312-froid-photo-v002.webp",
+        "log-802-mesure-photo-v002.webp"
+      ],
+      "flow": [
+        "Départ",
+        "Transport",
+        "Arrivée",
+        "Relevé conservé"
+      ]
+    },
+    "Option Stockage · Suivre le froid entre les quais": {
+      "example": "Le relevé de réception dépasse la limite du lot. Vous relevez l’heure et gardez le lot en attente selon la consigne.",
+      "warning": "Prévenez la personne responsable avant de libérer le lot."
+    }
+  },
+  "613": {
+    "Reconnaître un bon service": {
+      "example": "La livraison aura du retard. Vous avertissez le client et lui indiquez quand il recevra la prochaine information.",
+      "warning": "Annoncez seulement les délais que vous pouvez confirmer.",
+      "photos": [
+        "log-201-client-photo-v002.webp"
+      ]
+    },
+    "Distinguer trois services postaux": {
+      "example": "Un client apporte un envoi. Vous examinez le type d’envoi et son poids pour identifier le service concerné.",
+      "warning": "Vérifiez les limites prévues par les règles en vigueur.",
+      "photos": [
+        "log-613-service-reserve-photo-v014.webp",
+        "log-613-service-non-reserve-photo-v014.webp",
+        "log-613-service-libre-photo-v014.webp"
+      ]
+    },
+    "Suivre ce qui circule": {
+      "example": "Le colis part chez le client. Le numéro de suivi circule par voie électronique. Le client paie la facture.",
+      "warning": "Repérez séparément le produit, les informations et le paiement."
+    },
+    "Lire les coûts et la marge": {
+      "example": "Vous vendez un article 15 francs. Son achat coûte 9 francs. La marge brute est de 6 francs.",
+      "warning": "Il reste encore les autres frais à payer.",
+      "photos": [
+        "log-613-marge-brute-unitaire-photo-v014.webp"
+      ],
+      "flow": [
+        "15 fr. à la vente",
+        "− 9 fr. à l’achat",
+        "= 6 fr. de marge"
+      ]
+    }
+  },
+  "614": {
+    "Choisir où remettre un envoi": {
+      "example": "Le client a besoin d’une aide pour son envoi. Vous lui indiquez un point de dépôt avec du personnel.",
+      "warning": "Vérifiez les prestations offertes sur place.",
+      "photos": [
+        "log-614-desservi-photo-v014.webp",
+        "log-614-depot-non-desservi-photo-v014.webp"
+      ]
+    },
+    "Prendre en charge chez le client": {
+      "example": "Le client vous remet 4 colis. Vous comparez les 4 étiquettes à la liste d’enlèvement.",
+      "warning": "Signalez tout colis supplémentaire avant de valider la liste.",
+      "photos": [
+        "log-614-enlevement-photo-v014.webp"
+      ],
+      "flow": [
+        "Identifier le client",
+        "Compter",
+        "Scanner",
+        "Confirmer"
+      ]
+    },
+    "Faire la levée en cinq gestes": {
+      "example": "Vous relevez la boîte prévue sur la tournée. Vous enregistrez la levée et vérifiez la fermeture.",
+      "warning": "Une boîte vide doit aussi être traitée selon la procédure."
+    },
+    "Traiter un problème au point de dépôt": {
+      "example": "L’automate ne reconnaît pas le code du colis. Vous relevez le message et indiquez la marche à suivre au client.",
+      "warning": "Ne confirmez pas un dépôt qui a échoué.",
+      "photos": [
+        "log-614-automate-depot-photo-v014.webp"
+      ]
+    }
+  },
+  "615": {
+    "Repérer les envois spéciaux avant le tri": {
+      "example": "Vous repérez un envoi avec une consigne spéciale. Vous le séparez des lettres ordinaires avant le tri.",
+      "warning": "Lisez le marquage avant de choisir la filière.",
+      "photos": [
+        "log-615-envoi-special-photo-v014.webp",
+        "log-615-service-qualifie-photo-v014.webp"
+      ]
+    },
+    "Choisir la bonne filière pour les lettres": {
+      "example": "Une enveloppe rigide dépasse les dimensions prévues pour la machine. Vous la dirigez vers le poste adapté.",
+      "warning": "Ne forcez pas une enveloppe dans une machine."
+    },
+    "Identifier le support et le trajet": {
+      "example": "Le bac porte une étiquette de destination. Vous comparez cette destination à celle des lettres du bac.",
+      "warning": "Retirez l’ancienne étiquette avant de réutiliser le support."
+    }
+  },
+  "616": {
+    "Comprendre les deux tris": {
+      "example": "Le premier tri rassemble les envois par région. Le deuxième répartit les envois de la région entre les tournées.",
+      "warning": "Lisez la destination à chaque étape du tri."
+    },
+    "Préparer les lettres pour la tournée": {
+      "example": "Les lettres d’une même rue sont mises dans l’ordre des arrêts. La première adresse de la tournée reste accessible.",
+      "warning": "Deux rues peuvent porter le même nom dans des localités différentes."
+    },
+    "Orienter les colis": {
+      "example": "Le lecteur attribue le colis à la sortie 4. Vous vérifiez que le bac correspond à la sortie annoncée.",
+      "warning": "Si la lecture échoue, utilisez le poste de contrôle prévu.",
+      "photos": [
+        "log-601-scan-photo-v010.webp"
+      ],
+      "flow": [
+        "Scanner",
+        "Lire la destination",
+        "Diriger le colis",
+        "Confirmer"
+      ]
+    },
+    "Lire le code et respecter le site": {
+      "example": "Le code est endommagé. La personne autorisée vérifie l’adresse à partir de l’image de l’envoi.",
+      "warning": "Respectez la confidentialité des adresses.",
+      "photos": [
+        "log-616-videocodage-photo-v014.webp"
+      ]
+    }
+  },
+  "617": {
+    "Préparer les envois et le matériel": {
+      "example": "Vous comparez le nombre de colis à la liste de tournée et vérifiez la charge du lecteur.",
+      "warning": "Préparez aussi le matériel nécessaire pour les remises spéciales."
+    },
+    "Faire les six contrôles du véhicule": {
+      "example": "Une lampe reste éteinte pendant le contrôle du véhicule. Vous signalez le défaut avant de partir.",
+      "warning": "Attendez que le véhicule soit autorisé à partir."
+    },
+    "Réagir à un incident": {
+      "example": "Une panne bloque la tournée. Une fois en sécurité, vous signalez le lieu exact et la situation.",
+      "warning": "La sécurité des personnes passe avant le délai de livraison.",
+      "flow": [
+        "Se mettre en sécurité",
+        "Donner l’alerte",
+        "Suivre les consignes",
+        "Informer le dépôt"
+      ]
+    }
+  },
+  "618": {
+    "Voir les risques de la tournée": {
+      "example": "Le sol est gelé près d’une entrée. Vous cherchez un accès sûr et signalez le danger.",
+      "warning": "Renoncez au passage si vous ne pouvez pas l’emprunter en sécurité."
+    },
+    "Comprendre pourquoi la charge bouge": {
+      "example": "Le véhicule tourne à gauche. Une caisse libre risque de glisser vers la droite.",
+      "warning": "Un trajet court peut aussi comporter un freinage brusque."
+    },
+    "Arrimer et contrôler avant le départ": {
+      "example": "Vous vérifiez les moyens de retenue avant le départ. Après un déchargement, vous contrôlez à nouveau les colis restants.",
+      "warning": "Une place vide peut laisser les colis se déplacer.",
+      "photos": [
+        "log-618-moyens-arrimage-schema-v145.webp"
+      ]
+    }
+  },
+  "619": {
+    "Rouler avec anticipation": {
+      "example": "Vous voyez un feu rouge au loin. Vous relâchez l’accélérateur en gardant une distance sûre.",
+      "warning": "Adaptez toujours votre conduite à la circulation."
+    },
+    "Calculer l’économie sur le même trajet": {
+      "example": "Pour le même trajet, vous utilisiez 12 litres et vous en utilisez maintenant 10. Vous économisez 2 litres.",
+      "warning": "Comparez des trajets avec une charge et des conditions proches."
+    },
+    "Comparer les résultats": {
+      "example": "Pour parcourir 200 km, le véhicule A utilise 16 litres et le véhicule B 18 litres. A utilise 2 litres de moins.",
+      "warning": "Comparez les résultats dans la même unité.",
+      "flow": [
+        "8 litres pour 100 km",
+        "200 km",
+        "16 litres"
+      ]
+    }
+  },
+  "620": {
+    "Lire la prestation avant de livrer": {
+      "example": "La consigne demande une remise en main propre. Vous vérifiez qui peut recevoir l’envoi.",
+      "warning": "Une personne présente à l’adresse n’est pas toujours autorisée à signer."
+    },
+    "Vérifier la remise et l’enregistrer": {
+      "example": "Vous contrôlez le destinataire selon la consigne. Vous recueillez la signature demandée et confirmez la remise.",
+      "warning": "Ne validez la remise qu’après la livraison réelle.",
+      "flow": [
+        "Prestation",
+        "Personne autorisée",
+        "Remise",
+        "Preuve"
+      ]
+    },
+    "Suivre les règles des actes": {
+      "example": "Un acte doit être remis selon une procédure précise. Le destinataire est absent. Vous appliquez la procédure d’absence.",
+      "warning": "Vérifiez les règles de cet acte avant toute remise à une autre personne."
+    }
+  },
+  "621": {
+    "Reconnaître pourquoi la remise échoue": {
+      "example": "La rue existe mais le numéro indiqué est absent. Vous relevez le motif exact de la remise impossible.",
+      "warning": "Ne choisissez pas une adresse voisine au hasard."
+    },
+    "Vérifier puis traiter": {
+      "example": "Un mandat de réexpédition existe. Vous comparez le nom et les dates avant de poursuivre.",
+      "warning": "Vérifiez si le mandat s’applique à ce type d’envoi.",
+      "photos": [
+        "log-621-mandat-reexpedition-schema-v145.webp"
+      ]
+    },
+    "Garder un suivi lisible": {
+      "example": "À 10 h, l’accès à l’immeuble est fermé. Vous enregistrez la tentative et la suite prévue.",
+      "warning": "Une autre personne doit pouvoir comprendre votre note.",
+      "flow": [
+        "Motif",
+        "Heure",
+        "Action",
+        "Nouvel état"
+      ]
+    }
+  },
+  "622": {
+    "Identifier le document du dépôt": {
+      "example": "La liste de dépôt annonce 25 envois. Vous en comptez 24 et vérifiez les numéros avec le client.",
+      "warning": "Corrigez les écarts avant de confirmer le dépôt."
+    },
+    "Enregistrer puis remettre la preuve": {
+      "example": "Le client remet 3 colis. La preuve de dépôt doit permettre de retrouver ces 3 colis.",
+      "warning": "Relisez le justificatif avant de le remettre.",
+      "flow": [
+        "Envois reçus",
+        "Contrôle",
+        "Enregistrement",
+        "Justificatif"
+      ]
+    },
+    "Garder une preuve en cas de panne": {
+      "example": "Le lecteur est en panne. Vous utilisez la procédure de secours et gardez le document pour la reprise.",
+      "warning": "Lors du retour du système, évitez un double enregistrement."
+    }
+  },
+  "623": {
+    "Identifier les cinq catégories de coûts": {
+      "example": "Vous relevez le coût des emballages et le temps du personnel pour la même tournée.",
+      "warning": "Comptez chaque dépense une seule fois.",
+      "flow": [
+        "Relever les frais",
+        "Classer par catégorie",
+        "Additionner"
+      ]
+    },
+    "Calculer le coût par envoi": {
+      "example": "Une tournée coûte 120 francs pour 60 envois. Chaque envoi coûte en moyenne 120 ÷ 60 = 2 francs.",
+      "warning": "Divisez par le nombre d’envois de cette tournée."
+    },
+    "Expliquer le prix et contrôler le paiement": {
+      "example": "Le prix est de 18 francs. Le client donne 20 francs. Vous rendez 2 francs et remettez le reçu.",
+      "warning": "Vérifiez la confirmation du paiement avant de clôturer la vente.",
+      "photos": [
+        "log-623-modes-paiement-schema-v145.webp"
+      ]
+    }
+  },
+  "624": {
+    "Suivre un envoi international": {
+      "example": "Le colis part de Suisse. Un centre de tri le transmet au réseau du pays de destination.",
+      "warning": "Le suivi peut changer de réseau à la frontière."
+    },
+    "Poser les bonnes questions au dépôt": {
+      "example": "Le client envoie une montre. Vous vérifiez le pays, la valeur et la présence éventuelle d’une pile.",
+      "warning": "Vérifiez les restrictions du pays et du transporteur avant l’acceptation.",
+      "flow": [
+        "Pays",
+        "Contenu",
+        "Valeur",
+        "Conditions d’envoi"
+      ]
+    },
+    "Préparer les pièces de douane": {
+      "example": "Le client indique « deux chemises en coton » et leur valeur réelle sur la déclaration.",
+      "warning": "Le mot « cadeau » seul ne décrit pas le contenu."
+    }
+  },
+  "625": {
+    "Protéger l’envoi pendant le transport": {
+      "example": "Vous emballez chaque tasse séparément. Vous calez les tasses dans un carton solide.",
+      "warning": "Les tasses ne doivent pas se toucher pendant le trajet."
+    },
+    "Écrire l’adresse selon la remise": {
+      "example": "Une cliente souhaite une remise en case postale. Vous vérifiez le numéro de la case et la localité.",
+      "warning": "Utilisez le modèle d’adresse adapté au lieu de remise.",
+      "photos": [
+        "log-625-formes-adresse-schema-v145.webp"
+      ]
+    },
+    "Rendre la lettre ou le colis lisible": {
+      "example": "Vous placez l’étiquette sur une face plane. Le lecteur peut voir le code en entier.",
+      "warning": "Évitez de plier le code sur une arête."
+    }
+  },
+  "626": {
+    "Remplir mieux sans surcharger": {
+      "example": "Vous placez les cartons solides en bas. Vous comblez les vides sans écraser les colis fragiles.",
+      "warning": "Vérifiez la stabilité et la limite de charge du support."
+    },
+    "Calculer le nombre de trajets": {
+      "example": "Il faut déplacer 13 bacs. Vous pouvez en transporter 6 par trajet. Deux trajets emportent 12 bacs. Il faut un troisième trajet.",
+      "warning": "Comptez aussi le dernier trajet quand il reste un seul bac.",
+      "groups": {
+        "columns": 6,
+        "rows": [
+          {
+            "label": "1er trajet",
+            "count": 6
+          },
+          {
+            "label": "2e trajet",
+            "count": 6
+          },
+          {
+            "label": "3e trajet",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "Comparer les limites de volume et de poids": {
+      "example": "Il reste de la place dans le véhicule. La masse autorisée est déjà atteinte. Vous prévoyez un autre transport.",
+      "warning": "Arrêtez de charger dès que la première limite est atteinte."
+    }
+  },
+  "627": {
+    "Distinguer les deux pools": {
+      "example": "Un bac appartient à un réseau fermé. Vous recherchez le point de retour prévu par ce réseau.",
+      "warning": "Vérifiez le propriétaire et le marquage du support."
+    },
+    "Faire revenir le support dans son circuit": {
+      "example": "Un magasin rend 8 bacs vides. Vous vérifiez leur état et enregistrez le retour dans le bon circuit.",
+      "warning": "Ne mélangez pas les supports de réseaux différents.",
+      "photos": [
+        "log-627-boucle-reemploi-schema-v144.webp"
+      ]
+    },
+    "Empêcher la remise en circulation d’un défaut": {
+      "example": "Une roue du chariot est cassée. Vous séparez le chariot du matériel disponible et signalez le défaut.",
+      "warning": "Attendez le contrôle et l’autorisation avant de le remettre en service."
+    }
+  },
+  "701": {
+    "Comprendre l’inventaire": {
+      "example": "Cette semaine, vous comptez les pièces de l’allée B. La semaine prochaine, vous passerez à l’allée C.",
+      "warning": "Vérifiez la zone et la date prévues pour le comptage.",
+      "photos": [
+        "log-701-inventaire-tournant-photo-v014.webp",
+        "log-701-inventaire-sondage-photo-v014.webp"
+      ]
+    },
+    "Compter et rapprocher les résultats": {
+      "example": "La fiche indique 40 pièces. Vous en trouvez 38. Une autre personne refait le comptage.",
+      "warning": "Vérifiez si la fiche indique des pièces ou des cartons.",
+      "photos": [
+        "log-701-terminal-mobile-photo-v014.webp",
+        "log-701-recomptage-photo-v014.webp"
+      ],
+      "flow": [
+        "Compter",
+        "Comparer",
+        "Recompter",
+        "Signaler"
+      ]
+    },
+    "Évaluer et justifier une différence": {
+      "example": "Il manque 2 articles à 15 francs chacun. L’écart représente 30 francs. Vous joignez la fiche de contrôle.",
+      "warning": "Attendez la validation avant de corriger le stock."
+    }
+  },
+  "702": {
+    "Reconnaître les coûts de stockage": {
+      "example": "Le loyer du dépôt reste le même ce mois-ci. Les frais d’emballage augmentent avec le nombre de colis.",
+      "warning": "Classez les frais sur une même période.",
+      "photos": [
+        "log-702-cout-fixe-photo-v014.webp",
+        "log-702-consommable-photo-v014.webp"
+      ]
+    },
+    "Calculer le coût total et le coût par unité": {
+      "example": "Pour 100 colis, le coût total est de 500 francs. Un colis coûte en moyenne 500 ÷ 100 = 5 francs.",
+      "warning": "Vérifiez que le nombre de colis correspond à la période des frais.",
+      "photos": [
+        "log-702-cout-total-photo-v014.webp"
+      ],
+      "flow": [
+        "300 fr. fixes",
+        "+ 200 fr. variables",
+        "= 500 fr. au total"
+      ]
+    },
+    "Calculer intérêts et amortissement": {
+      "example": "Un équipement coûte 6 000 francs. Après 5 ans, sa valeur prévue est de 1 000 francs. Il perd 1 000 francs de valeur par an.",
+      "warning": "Pour ce calcul, retirez la valeur finale avant de diviser par le nombre d’années."
+    }
+  },
+  "703": {
+    "Distinguer coût, salaire brut et salaire net": {
+      "example": "Le salaire brut est de 4 000 francs. Sur cet exemple, les retenues totalisent 500 francs. Le salaire net est de 3 500 francs.",
+      "warning": "Le coût de l’employeur comprend aussi sa part des charges."
+    },
+    "Comprendre les trois piliers suisses": {
+      "example": "La fiche de salaire indique les cotisations AVS et celles de la caisse de pension. L’épargne du troisième pilier est personnelle.",
+      "warning": "Les trois piliers ont des rôles différents.",
+      "photos": [
+        "log-703-avs-photo-v014.webp",
+        "log-703-lpp-photo-v014.webp",
+        "log-703-pilier-3a-photo-v014.webp"
+      ]
+    },
+    "Organiser le travail et la prévention": {
+      "example": "Une allée est fréquentée par des piétons et des chariots. L’équipe organise des passages séparés.",
+      "warning": "Signalez les risques avant le début du travail.",
+      "photos": [
+        "log-405-circulation-photo-v002.webp",
+        "log-105-epi-photo-v009.webp"
+      ]
+    }
+  },
+  "704": {
+    "Calculer le stock moyen et la rotation": {
+      "example": "Le stock moyen est de 100 pièces. Vous sortez 600 pièces en un an. Le stock se renouvelle 6 fois dans l’année.",
+      "warning": "Utilisez la même unité pour le stock et les sorties.",
+      "photos": [
+        "log-704-stock-releves-photo-v014.webp"
+      ]
+    },
+    "Estimer combien de jours le stock couvre": {
+      "example": "Avec 80 pièces disponibles et une demande de 10 pièces par jour, le stock couvre 8 jours.",
+      "warning": "Une hausse des commandes réduit la durée de la réserve.",
+      "photos": [
+        "log-704-couverture-photo-v014.webp"
+      ],
+      "flow": [
+        "Stock de 80 pièces",
+        "10 pièces par jour",
+        "8 jours"
+      ]
+    },
+    "Lire le service et les erreurs": {
+      "example": "Sur 200 commandes, 4 ont une erreur. Le taux d’erreur est de 4 ÷ 200 × 100 = 2 %.",
+      "warning": "Distinguez les commandes avec erreur du nombre total d’erreurs.",
+      "photos": [
+        "log-704-taux-erreur-photo-v014.webp"
+      ]
+    },
+    "Option Stockage · Choisir les bons relevés": {
+      "example": "Les cinq relevés donnent un total de 6 650 pièces. Vous divisez par 5 pour obtenir 1 330 pièces en moyenne.",
+      "warning": "Divisez par le nombre de relevés utilisés."
+    }
+  },
+  "705": {
+    "Vérifier si les ventes couvrent les coûts": {
+      "example": "Les ventes rapportent 900 francs. Les frais atteignent 800 francs. Il reste 100 francs.",
+      "warning": "Le montant des ventes ne correspond pas au bénéfice.",
+      "photos": [
+        "log-705-seuil-equilibre-photo-v014.webp"
+      ],
+      "flow": [
+        "900 fr. de ventes",
+        "− 800 fr. de coûts",
+        "= 100 fr. de bénéfice"
+      ]
+    },
+    "Lire le coût du stockage et de l’équipement": {
+      "example": "Pour comparer deux chariots, vous additionnez les frais d’utilisation, d’énergie et d’entretien de chacun.",
+      "warning": "Tenez compte de la durée d’utilisation de chaque engin.",
+      "photos": [
+        "log-705-entretien-photo-v014.webp",
+        "log-705-energie-photo-v014.webp"
+      ]
+    },
+    "Éviter la rupture et le surstock": {
+      "example": "Le fournisseur met 4 jours à livrer. Vous calculez la quantité nécessaire pour ces 4 jours et ajoutez la réserve de sécurité.",
+      "warning": "Vérifiez les commandes déjà en route avant de commander à nouveau.",
+      "photos": [
+        "log-301-point-de-commande-photo-v009.webp"
+      ]
+    },
+    "Option Stockage · Repérer le seuil sur le graphique": {
+      "example": "Il reste 130 pièces. Le seuil est atteint. Vous vérifiez les commandes en cours avant de lancer l’achat.",
+      "warning": "Les 30 pièces de sécurité font déjà partie du seuil."
+    }
+  },
+  "801": {
+    "Identifier le bon niveau": {
+      "example": "Une bouteille et le carton de six bouteilles ont des références différentes. La palette expédiée a aussi son propre identifiant.",
+      "warning": "Vérifiez si vous devez scanner l’article, le carton ou la palette."
+    },
+    "Reconnaître les familles de codes": {
+      "example": "Un lecteur reconnaît les barres du code EAN. Un autre modèle lit aussi les petits carrés du code QR.",
+      "warning": "Choisissez un lecteur adapté au code.",
+      "photos": [
+        "log-801-gtin-13-exemple-v001.webp",
+        "log-801-code-qr-exemple-v001.webp",
+        "log-801-data-matrix-exemple-v001.webp"
+      ]
+    },
+    "Placer et contrôler l’étiquette": {
+      "example": "Le lecteur affiche la référence V12. Vous la comparez à la commande avant de confirmer.",
+      "warning": "Un bip ne garantit pas que vous avez lu la bonne étiquette.",
+      "photos": [
+        "log-801-pose-etiquette-schema-v002.webp"
+      ],
+      "flow": [
+        "Coller à plat",
+        "Scanner",
+        "Comparer",
+        "Valider"
+      ]
+    },
+    "Choisir la bonne lecture": {
+      "photos": [
+        "log-801-rfid-photo-v003.webp"
+      ],
+      "example": "Deux cartons passent sous le portique. Le lecteur doit retrouver deux numéros différents.",
+      "warning": "Vérifiez le nombre de références uniques avant de confirmer la réception.",
+      "flow": [
+        "Étiquette RFID",
+        "Lecteur radio",
+        "Numéro à vérifier"
+      ]
+    }
+  },
+  "802": {
+    "Lire les événements d’un transport": {
+      "example": "Le suivi indique un départ à 8 h et une arrivée au centre de tri à 10 h. Le colis a changé de lieu.",
+      "warning": "Le dernier événement connu ne donne pas toujours la position actuelle."
+    },
+    "Préparer et suivre une tournée": {
+      "example": "Le premier client reçoit deux colis. Vous les placez de façon à pouvoir les atteindre au premier arrêt.",
+      "warning": "Contrôlez la stabilité du chargement après chaque arrêt.",
+      "photos": [
+        "log-802-tournee-photo-v014.webp"
+      ],
+      "flow": [
+        "Arrêts",
+        "Ordre de chargement",
+        "Départ",
+        "Remises"
+      ]
+    },
+    "Traiter un statut anormal": {
+      "example": "Le suivi indique « livré ». Le client attend toujours le colis. Vous vérifiez la preuve de remise et prévenez le service concerné.",
+      "warning": "Gardez les heures et références des contrôles.",
+      "photos": [
+        "log-802-statuts-suivi-schema-v144.webp"
+      ]
+    }
+  },
+  "803": {
+    "Comprendre les fonctions d’un ERP": {
+      "example": "Vous confirmez une réception. Le stock est mis à jour et le service des achats peut retrouver la livraison.",
+      "warning": "Une erreur de saisie peut toucher plusieurs services."
+    },
+    "Choisir la bonne fonction du logiciel": {
+      "example": "Pour retrouver un client, vous ouvrez sa fiche. Pour vérifier un stock, vous ouvrez la gestion des articles.",
+      "warning": "Vérifiez le nom de la fonction avant de modifier une donnée.",
+      "photos": [
+        "log-803-crm-photo-v014.webp",
+        "log-803-gestion-materiel-photo-v014.webp"
+      ]
+    },
+    "Saisir une donnée fiable": {
+      "example": "Vous recevez 6 boîtes de 10 vis. Le logiciel demande le nombre de pièces. Vous saisissez 60.",
+      "warning": "Contrôlez la nouvelle quantité après validation.",
+      "photos": [
+        "log-803-mouvement-photo-v014.webp"
+      ],
+      "flow": [
+        "Référence",
+        "Quantité",
+        "Unité",
+        "Confirmation"
+      ]
+    }
+  },
+  "804": {
+    "Accéder aux outils et retrouver ses fichiers": {
+      "example": "Vous ouvrez votre espace de cours avec le compte de l’école. Vous retrouvez le document dans le dossier du module.",
+      "warning": "Vérifiez le compte utilisé avant de déposer un travail."
+    },
+    "Protéger la session et le travail": {
+      "example": "Vous quittez le poste pour aider un collègue. Vous verrouillez l’écran avant de partir.",
+      "warning": "Gardez votre mot de passe pour vous.",
+      "photos": [
+        "log-804-session-photo-v014.webp"
+      ],
+      "flow": [
+        "Enregistrer",
+        "Vérifier la sauvegarde",
+        "Verrouiller la session"
+      ]
+    },
+    "Respecter le droit d’auteur et les licences": {
+      "example": "Vous choisissez une image dont la licence permet la réutilisation et vous indiquez la source.",
+      "warning": "Une image visible en ligne n’est pas toujours libre d’utilisation.",
+      "photos": [
+        "log-804-licence-photo-v014.webp"
+      ]
+    }
+  },
+  "805": {
+    "Structurer un document Word": {
+      "example": "Vous appliquez un style de titre à chaque partie du rapport. Word peut alors créer la table des matières.",
+      "warning": "Une grande taille de texte seule ne crée pas un titre dans la table des matières."
+    },
+    "Insérer des tableaux et des images lisibles": {
+      "example": "Le tableau de réception présente une ligne par article. Une photo montre le défaut signalé pour l’article B.",
+      "warning": "Vérifiez que les légendes et les unités sont lisibles.",
+      "photos": [
+        "log-805-tableau-reception-schema-v003.webp"
+      ]
+    },
+    "Préparer la version à remettre": {
+      "example": "Vous ouvrez le PDF du rapport et vérifiez la dernière page ainsi que les images.",
+      "warning": "Remettez la version demandée avec un nom de fichier clair.",
+      "photos": [
+        "log-805-bibliographie-exemple-v001.webp"
+      ],
+      "flow": [
+        "Relire",
+        "Actualiser les tables",
+        "Exporter",
+        "Ouvrir le fichier"
+      ]
+    }
+  },
+  "806": {
+    "Organiser les cellules du tableau": {
+      "example": "La cellule B3 se trouve dans la colonne B et sur la ligne 3. Vous y inscrivez la quantité reçue.",
+      "warning": "Gardez une seule donnée par cellule.",
+      "photos": [
+        "log-806-cellule-exemple-v001.webp",
+        "log-806-plage-exemple-v001.webp"
+      ]
+    },
+    "Écrire et contrôler une formule": {
+      "example": "La cellule B2 contient 12 et C2 contient 3. La formule =B2*C2 affiche 36.",
+      "warning": "Après une copie, vérifiez les cellules utilisées par la formule."
+    },
+    "Vérifier avant de partager le résultat": {
+      "example": "Le tableau contient les réceptions de janvier à mars. Vous vérifiez que le graphique montre bien les trois mois.",
+      "warning": "Un filtre peut cacher une partie des résultats.",
+      "photos": [
+        "log-806-receptions-mensuelles-schema-v002.webp"
+      ],
+      "flow": [
+        "Contrôler les valeurs",
+        "Vérifier les unités",
+        "Relire le graphique"
+      ]
+    }
+  },
+  "807": {
+    "Préparer une présentation PowerPoint": {
+      "example": "Vous présentez un incident à l’équipe. Vous préparez une page pour le problème et une autre pour la solution.",
+      "warning": "Limitez chaque diapositive à une idée importante.",
+      "photos": [
+        "log-807-disposition-exemple-v001.webp"
+      ],
+      "flow": [
+        "Public",
+        "Message",
+        "Plan",
+        "Diapositives"
+      ]
+    },
+    "Choisir les visuels et les effets": {
+      "example": "Un graphique montre le nombre de retards par semaine. Une couleur attire l’attention sur la semaine la plus chargée.",
+      "warning": "Un effet visuel doit aider le public à suivre votre explication."
+    },
+    "Tester et remettre la présentation": {
+      "example": "Vous lancez la présentation sur l’écran de la salle et testez la vidéo avant l’arrivée du groupe.",
+      "warning": "Vérifiez que le public voit les diapositives et que vos notes restent privées.",
+      "photos": [
+        "log-807-mode-presentateur-exemple-v001.webp"
+      ]
+    }
+  },
+  "808": {
+    "Organiser OneNote comme un classeur": {
+      "example": "Dans le bloc-notes « Formation », vous créez une section « Réception » puis une page « Contrôle du quai ».",
+      "warning": "Choisissez des titres que vous pourrez retrouver facilement."
+    },
+    "Prendre des notes et les retrouver": {
+      "example": "Vous notez une question sur les palettes et ajoutez une balise pour la retrouver au prochain cours.",
+      "warning": "Vérifiez que la synchronisation est terminée avant de changer d’appareil.",
+      "photos": [
+        "log-808-balise-exemple-v001.webp"
+      ],
+      "flow": [
+        "Titre",
+        "Date",
+        "Note importante",
+        "Balise"
+      ]
+    },
+    "Partager avec les bons droits": {
+      "example": "Une collègue doit seulement lire la procédure. Vous lui donnez le droit de lecture.",
+      "warning": "Vérifiez les destinataires et les pages accessibles avant de partager.",
+      "photos": [
+        "log-808-autorisation-partage-exemple-v001.webp"
+      ]
+    }
+  },
+  "809": {
+    "Comprendre le rôle du poste de contrôle": {
+      "example": "Le poste de contrôle reçoit une alerte. Trois palettes attendent devant le quai 2. Vous vérifiez la situation avec l’équipe.",
+      "warning": "Confirmez l’état réel du quai avant de donner un ordre.",
+      "photos": [
+        "log-809-poste-controle-photo-v004.webp"
+      ]
+    },
+    "Coordonner l’action": {
+      "example": "Le convoyeur est arrêté. Vous informez le responsable et transmettez aux équipes la solution autorisée.",
+      "warning": "Confirmez que chaque équipe a reçu la nouvelle consigne.",
+      "photos": [
+        "log-809-escalade-photo-v014.webp"
+      ]
+    },
+    "Garder une vue fiable": {
+      "example": "Le dernier bac a quitté la zone. Vous comparez son emplacement réel à la place affichée dans le système.",
+      "warning": "Une alerte disparue ne suffit pas pour confirmer la fin du problème.",
+      "photos": [
+        "log-809-wms-photo-v014.webp"
+      ],
+      "flow": [
+        "Vérifier sur place",
+        "Mettre à jour",
+        "Contrôler le résultat"
+      ]
+    },
+    "Option Stockage · Traiter un écart au poste": {
+      "example": "Le système indique un quai libre. Un collègue y voit une palette. Vous vérifiez sa référence et faites corriger le statut.",
+      "warning": "Attendez la confirmation du terrain avant de fermer l’alerte."
+    }
+  },
+  "901": {
+    "Vérifier si le projet est réalisable": {
+      "example": "L’équipe veut créer une zone de retour. Vous vérifiez la place disponible, le budget et le délai.",
+      "warning": "Repérez les risques avant de commencer les travaux.",
+      "photos": [
+        "log-901-faisabilite-photo-v014.webp",
+        "log-901-risque-photo-v014.webp"
+      ]
+    },
+    "Planifier les tâches et leur ordre": {
+      "example": "Le sol doit être libre avant le marquage. Le marquage doit être terminé avant l’installation des bacs.",
+      "warning": "Un retard sur la première tâche peut retarder tout le projet."
+    },
+    "Suivre puis évaluer": {
+      "example": "Le projet devait coûter 800 francs. La facture atteint 850 francs. Vous recherchez la cause des 50 francs de différence.",
+      "warning": "Notez ce que l’équipe pourra améliorer lors du prochain projet.",
+      "photos": [
+        "log-901-ecart-budgetaire-exemple-v001.webp"
+      ],
+      "flow": [
+        "Prévision",
+        "Résultat",
+        "Écart",
+        "Action"
+      ]
+    }
+  },
+  "902": {
+    "Lire la situation et préparer le calcul": {
+      "example": "Vous devez livrer 120 pièces demain. Vous relevez la quantité, le délai et les contraintes de transport avant de calculer.",
+      "warning": "Repérez les conditions à respecter dans tous les cas."
+    },
+    "Vérifier quantité, stock, coût et service": {
+      "example": "Le client demande 120 pièces. Vous avez 80 pièces disponibles. Vous vérifiez si les 40 autres peuvent arriver à temps.",
+      "warning": "Vérifiez le coût et le délai avant de proposer deux livraisons.",
+      "photos": [
+        "log-902-projection-de-stock-exemple-v001.webp"
+      ],
+      "flow": [
+        "120 demandées",
+        "− 80 disponibles",
+        "= 40 manquantes"
+      ]
+    },
+    "Décider, transmettre et vérifier": {
+      "example": "Le client accepte deux livraisons. Vous confirmez par écrit les quantités et les dates puis vérifiez les deux remises.",
+      "warning": "Gardez la trace de la décision et du résultat.",
+      "photos": [
+        "log-506-trace-photo-v002.webp"
+      ]
+    }
+  },
+  "613AFP": {
+    "Reconnaître la qualité du service": {
+      "example": "Vous accueillez le client et reformulez sa demande. Il confirme qu’il veut une preuve de livraison.",
+      "warning": "Écoutez la demande avant de proposer un service.",
+      "photos": [
+        "log-201-client-photo-v002.webp"
+      ]
+    },
+    "Assurer le suivi au client": {
+      "example": "Le suivi indique une arrivée au centre de tri. Vous expliquez au client que la livraison reste à faire.",
+      "warning": "Annoncez seulement les informations confirmées.",
+      "flow": [
+        "Numéro de suivi",
+        "Dernier événement",
+        "Réponse au client"
+      ]
+    },
+    "Comprendre les coûts et les offres": {
+      "example": "Deux services ont des prix différents. Vous indiquez le délai et la preuve de remise de chaque offre.",
+      "warning": "Vérifiez le prix total avant de confirmer le choix."
+    }
+  },
+  "614AFP": {
+    "Distinguer dépôt et enlèvement": {
+      "example": "Un client apporte un colis au guichet. Un autre demande une collecte dans son entreprise.",
+      "warning": "Contrôlez le lieu de prise en charge.",
+      "photos": [
+        "log-614-desservi-photo-v014.webp",
+        "log-614-enlevement-photo-v014.webp"
+      ]
+    },
+    "Identifier et enregistrer la collecte": {
+      "example": "Le client vous remet trois envois. Vous vérifiez que les trois figurent sur la preuve de dépôt.",
+      "warning": "Comparez le nombre de colis et le nombre de scans.",
+      "flow": [
+        "Compter",
+        "Scanner",
+        "Vérifier",
+        "Remettre la preuve"
+      ]
+    },
+    "Signaler une exception": {
+      "example": "La boîte de collecte est abîmée. Vous indiquez son numéro et décrivez le problème.",
+      "warning": "Ne forcez pas une boîte bloquée.",
+      "flow": [
+        "Repérer le problème",
+        "Noter le lieu",
+        "Prévenir le responsable"
+      ]
+    }
+  },
+  "615AFP": {
+    "Préparer les lots avant le tri": {
+      "example": "Vous placez les lettres d’une même destination dans un bac identifié.",
+      "warning": "Vérifiez l’étiquette du bac avant de fermer le lot.",
+      "photos": [
+        "log-615-contenant-collectif-photo-v014.webp"
+      ]
+    },
+    "Reconnaître un envoi à faire vérifier": {
+      "example": "Une enveloppe porte une mention spéciale. Vous la remettez à la personne chargée du contrôle.",
+      "warning": "Ne mélangez pas cet envoi aux lettres ordinaires.",
+      "photos": [
+        "log-615-envoi-special-photo-v014.webp"
+      ],
+      "flow": [
+        "Lire la mention",
+        "Mettre à part",
+        "Faire vérifier"
+      ]
+    },
+    "Identifier le support et le réseau": {
+      "example": "Le bac porte le code du prochain centre. Vous comparez ce code à la liste du départ.",
+      "warning": "Une vieille étiquette peut envoyer le bac au mauvais endroit."
+    }
+  },
+  "616AFP": {
+    "Suivre la succession des tris": {
+      "example": "Les colis pour une région arrivent au même centre. Le centre les répartit entre les tournées.",
+      "warning": "Vérifiez la destination après chaque tri.",
+      "flow": [
+        "Région",
+        "Centre de distribution",
+        "Tournée"
+      ]
+    },
+    "Traiter des lettres et des colis": {
+      "example": "Vous rangez les lettres dans l’ordre de la tournée. Vous scannez les colis pour vérifier leur destination.",
+      "warning": "Écartez les envois qui ne correspondent pas à votre tournée."
+    },
+    "Lire les codes et respecter les zones": {
+      "example": "Le code postal est difficile à lire. Vous demandez un contrôle au poste prévu.",
+      "warning": "Restez dans les zones où vous avez le droit de travailler.",
+      "photos": [
+        "log-605-npa-photo-v010.webp"
+      ]
+    }
+  }
+}

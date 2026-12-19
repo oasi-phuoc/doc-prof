@@ -28,7 +28,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, a5 = false): Wo
       ? source.items.map((_, index) => index < source.items.length - 1 && index >= firstReadingQuestions &&
         (index - firstReadingQuestions) % followingReadingQuestions === 0)
       : undefined
-    const block = { ...source, sourceBlockIndex,
+    const block = { ...source, sourceBlockIndex: source.sourceBlockIndex ?? sourceBlockIndex,
       tcfPageBreakAfter: source.tcfPageBreakAfter ?? readingBreaks,
       ...(drawing ? { columns: 2 } : ordering ? { columns: 1 } : {}),
     }

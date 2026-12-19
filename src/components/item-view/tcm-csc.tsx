@@ -57,8 +57,8 @@ export function CscLengthBlock({item,mode,children}:{item:MathItem;mode:PreviewM
   </div>
 }
 
-export function CscProblemBlock({ item, mode, draftGrid = true, marking }: {
-  item: MathItem; mode: PreviewMode; draftGrid?: boolean; marking?: string
+export function CscProblemBlock({ item, mode, draftGrid = true }: {
+  item: MathItem; mode: PreviewMode; draftGrid?: boolean
 }) {
   const parts = (item.prompt ?? '').split('\n\n')
   const question = parts.pop()
@@ -76,7 +76,6 @@ export function CscProblemBlock({ item, mode, draftGrid = true, marking }: {
       {show && calculation && !item.libreError && (
         <strong className="filled-answer draft-pad-answer">{calculation}</strong>
       )}
-      {show && marking && <p className="tcm-marking-rule csc-problem-marking">{marking}</p>}
     </div>
     <p className="csc-problem-answer">
       <span className="csc-problem-answer-label">Réponse :</span>

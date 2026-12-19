@@ -50,7 +50,7 @@ function splitNarrative(text: string, width: number, limit: number): string[] {
 
 type A5TheoryBlock = Extract<GrammarTheoryBlock, { kind: 'table' | 'list' | 'examples' | 'image-row' }>
 type FalcHeading = Extract<GrammarTheoryBlock, { kind: 'heading' }>
-type TheoryLayoutSlice = { item: MathItem; sourceIndex: number; theoryBlock?: A5TheoryBlock; falcHeading?: FalcHeading;
+type TheoryLayoutSlice = { item: MathItem; sourceIndex: number; historyComparison?: boolean; theoryBlock?: A5TheoryBlock; falcHeading?: FalcHeading;
   subquestionRange?: LogistiqueTableRange; isLast: boolean }
 
 function a5TheoryHeight(block: A5TheoryBlock, scale: number) {
@@ -95,6 +95,17 @@ function splitA5Theory(block: A5TheoryBlock, maxHeight: number, measure: (block:
 }
 
 function falcListHeight(block: Extract<A5TheoryBlock, { kind: 'list' }>, a5: boolean, scale: number) {
+  if (block.logistiqueGuide) {
+    const words = block.logistiqueGuide === 'words'
+    const width = (a5 ? 43 : 63) / scale
+    const space = block.logistiqueGuide === 'trial' ? 37 : 0
+    return 18 + space + block.items.reduce((sum, item) => {
+      const [term, meaning] = item.replace('{g}', '').split('{/g} ')
+      const lines = words ? Math.max(lineCount(term!, width * .32), lineCount(meaning!, width * .63))
+        : lineCount(item, width)
+      return sum + (words ? 12 : 4) + lines * 25 * scale
+    }, 0)
+  }
   const columns = (a5 ? 53 : 69) / scale
   return 11 + block.items.reduce((sum, text) => sum + 3 +
     26 * scale * lineCount(text.replace(/\{\/?g\}/g, ''), columns), 0)
@@ -368,6 +379,16 @@ export function splitLogistiquePages(
   }
   const a5ItemLimit = budget(0) - 56
   for (const [blockIndex, block] of page.blocks.entries()) {
+    // Chaque page illustrée reste entière et garde sa position dans une fiche mixte.
+    if (block.items[0]?.logistiqueWorkshopPage || block.items[0]?.logistiqueLesson) {
+      flush()
+      for (const [itemOffset, item] of block.items.entries()) {
+        blocks.push({ ...block, sourceBlockIndex: blockIndex, itemOffset, columns: 1, items: [item],
+          logistiqueSourceItemCount: block.items.length })
+        flush()
+      }
+      continue
+    }
     const glossary = block.items.length > 0 && block.items.every((item) => item.logistiqueGlossaryEntry)
     const glossaryHeadingHeight = glossary ? (a5 ? 29 : 34) + (fontScale - 1) * 45 : 0
     let activeFalcHeading: FalcHeading | undefined
@@ -428,6 +449,16 @@ export function splitLogistiquePages(
           return fragments
         }
       }
+      // Le tableau du cours complet illustre les six actions du schéma précédent.
+      // Les deux éléments restent éditables et un saut explicite reste prioritaire.
+      if (theory?.kind === 'image-row' && theory.headers?.length === 2 && theory.cells.length === 6) {
+        const previous = block.items[sourceIndex - 1]
+        const diagram = previous?.theoryBlock
+        if (diagram?.kind === 'image' && diagram.src.includes('log-101-avant-maintenant-schema-') &&
+            !(block.tcfPageBreakAfter?.[sourceIndex - 1] ?? previous.theoryPageBreakAfter)) {
+          return [{ item, sourceIndex, historyComparison: true, isLast: true }]
+        }
+      }
       if (a5 && (theory?.kind === 'table' || theory?.kind === 'list' ||
         (theory?.kind === 'image-row' && theory.headers?.length) || (theory?.kind === 'examples' && theory.marker !== 'numeros'))) {
         const introduction = sourceIndex === firstIdea + 1 ? frontMatter : 0
@@ -471,6 +502,7 @@ export function splitLogistiquePages(
         logistiqueSourceItemCount: block.items.length,
         itemOffset: offset,
         items: slice.map(({ item }) => item),
+        ...(slice.some(part => part.historyComparison) && { logistiqueHistoryComparison: true }),
         ...(slice[0]?.falcHeading && { logistiqueFalcContinuation: slice[0].falcHeading }),
         ...(detachedNarratives.size ? {
           logistiqueDetachedNarratives: slice.flatMap(({ sourceIndex }) => detachedNarratives.has(sourceIndex) ? [sourceIndex] : []),
@@ -533,12 +565,18 @@ export function splitLogistiquePages(
       }
       index = end - 1
     }
+    // Photos et légendes côte à côte. Réserver la place des trois rangées avec le schéma.
+    for (const [index, part] of slices.entries()) {
+      if (!part.historyComparison) continue
+      heights[index - 1] = a5 ? 132 : 154
+      heights[index] = a5 ? 244 : 262 + Math.max(0, fontScale - 1) * 260
+    }
     const withFollowing = [...heights]
     for (let index = slices.length - 2; index >= 0; index--) {
       const slice = slices[index]!
       if (breakAfter(slice)) continue
       const following = slices[index + 1]!
-      if (slice.item.theoryBlock?.kind === 'heading' || (frontMatter && slice.sourceIndex === firstIdea - 1)) {
+      if (following.historyComparison || slice.item.theoryBlock?.kind === 'heading' || (frontMatter && slice.sourceIndex === firstIdea - 1)) {
         withFollowing[index]! += withFollowing[index + 1]!
       } else if (slice.falcHeading && slice.isLast && slice.item.theoryBlock?.kind === 'list' &&
           following.falcHeading === slice.falcHeading && following.item.theoryBlock?.kind === 'image') {
@@ -571,7 +609,7 @@ export function splitLogistiquePages(
       const previous = slices[index - 1]
       const firstFollowingTitle = slice.falcHeading && previous?.item.theoryBlock === slice.falcHeading && !breakAfter(previous)
       const insideFalcIntro = frontMatter && start === 0 && index > start && slice.sourceIndex <= firstIdea
-      if (!insideFalcIntro && !firstFollowingTitle && !wrappedParagraphs.has(index) && used > 0 &&
+      if (!slice.historyComparison && !insideFalcIntro && !firstFollowingTitle && !wrappedParagraphs.has(index) && used > 0 &&
         used + overhead + withFollowing[index]! + questionReserve + (index === start ? continuation : 0) > budget()) {
         const previousHeight = heights[index - 1] ?? 0
         const balanceLastQuestion = !slice.item.theoryBlock && index === slices.length - 1 && index - start >= 3

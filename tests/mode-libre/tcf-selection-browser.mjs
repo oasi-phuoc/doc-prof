@@ -207,7 +207,7 @@ try {
   oldShorts.questions = oldShorts.questions.map(({ audio: _audio, ...question }, index) => index === 0
     ? { ...question, points: 4, libreLocked: true, libreId: 'court-temoin' } : question)
   const shortAudio = await open([config('tcf-csc', 'tcf-co-ex-1', 'tcf-co', { tcfExercise: oldShorts })])
-  await button(shortAudio.page, 'Régénérer cet exercice').click()
+  await shortAudio.page.locator('#activity-preview .a4-frame button.exercise-refresh-btn[aria-label^="Régénérer "]').first().click()
   const savedShorts = (await shortAudio.save()).tcfExercise
   assert.equal(savedShorts.support.audios[0], oldShorts.support.audios[0])
   assert(savedShorts.support.audios.slice(1).every((track) => !oldShorts.support.audios.includes(track)))
@@ -215,7 +215,7 @@ try {
   await shortAudio.page.close()
 
   const defaultDraw = await open([config('tcf-csc', 'tcf-co-ex-2', 'tcf-co')])
-  await button(defaultDraw.page, 'Régénérer cet exercice').click()
+  await defaultDraw.page.locator('#activity-preview .a4-frame button.exercise-refresh-btn[aria-label^="Régénérer "]').first().click()
   const defaultSaved = await defaultDraw.save()
   assert.equal(defaultSaved.tcfExercise, undefined)
   assert.notEqual(defaultSaved.tcfAudioPickMode, 'libre')

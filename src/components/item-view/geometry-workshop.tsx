@@ -137,13 +137,14 @@ function SymmetryGridPanel({ panel, solved, answerColor, questionNumber }: {
   </figure>
 }
 
-function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCard = false, questionNumber }: {
+function GeometryPanel({ panel, solved, answerColor, superpositionSize, angleCard = false, questionNumber, objectIndex }: {
+  objectIndex?: number
   panel: WorkshopPanel; solved: boolean; answerColor?: string; superpositionSize?: number; angleCard?: boolean; questionNumber?: number
 }) {
   const src = useMemo(() => plot(panel,solved,answerColor,superpositionSize,angleCard), [panel,solved,answerColor,superpositionSize,angleCard])
   const candidate = superpositionSize !== undefined && panel.selected !== undefined
   const caption = questionNumber ?? panel.label
-  return <figure data-selected={solved && panel.selected || undefined} data-square-cloud={panel.background ? true : undefined}
+  return <figure data-edit-object={objectIndex} data-selected={solved && panel.selected || undefined} data-square-cloud={panel.background ? true : undefined}
     style={panel.background ? { backgroundColor: panel.background } : undefined}>
     {caption && !candidate && <figcaption>{caption}</figcaption>}
     {src && <img src={src} alt={panel.points
@@ -176,7 +177,7 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor, questi
           <rect x=".3" y=".3" width="99.4" height="59.4" />
           {Array.from({ length: 19 }, (_, i) => <line key={i} x1={5 * (i + 1)} y1="0" x2={5 * (i + 1)} y2="60" />)}
           {Array.from({ length: 11 }, (_, i) => <line key={i} x1="0" y1={5 * (i + 1)} x2="100" y2={5 * (i + 1)} />)}
-          {(paths ?? (solved ? solution : undefined))?.map((path, index) => <polygon key={index}
+          {(paths ?? (solved ? solution : undefined))?.map((path, index) => <polygon key={index} data-edit-object={index} pointerEvents="all"
             points={path.map(([x, y]) => `${x},${y}`).join(' ')} stroke={(solved && !paths ? answerColor : undefined) ?? pathColors?.[index] ?? 'currentColor'} />)}
         </svg>
       </figure>)}
@@ -189,7 +190,7 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor, questi
       {workshop.panels.map(({ position, paths, closed, color, fill, outline, selected }, index) => {
         const [x, y] = position!
         const style = { left: `${x}%`, top: `${y}%`, width: `${88 / columns}%`, height: `${88 / rows}%` }
-        return <svg key={index} className="outline-search-figure" style={style}
+        return <svg key={index} data-edit-object={index} className="outline-search-figure" style={style}
           viewBox="0 0 100 100" role="img" aria-label={solved && selected ? 'Figure à entourer' : 'Figure à observer'}>
           {paths?.map((path, pathIndex) => {
             const Tag = closed ? 'polygon' : 'polyline'
@@ -212,7 +213,7 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor, questi
     {part !== 'clues' && <div className="geometry-workshop-panels">
       {workshop.panels.map((panel,i) => workshop.symmetryCard && panel.grid && panel.shape != null
         ? <SymmetryGridPanel key={i} panel={panel} solved={solved} questionNumber={questionNumber} answerColor={answerColor} />
-        : <GeometryPanel key={i} panel={panel} solved={solved} angleCard={workshop.angleCards}
+        : <GeometryPanel key={i} panel={panel} solved={solved} objectIndex={workshop.angleCards || panel.points ? i : undefined} angleCard={workshop.angleCards}
           superpositionSize={superpositionSize} questionNumber={questionNumber}
           answerColor={workshop.mosaic ? undefined : answerColor} />)}
     </div>}

@@ -108,14 +108,18 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
             <g className="math-sion-north" aria-hidden="true" transform={`translate(${w - 14} 10)`}>
               <path d="M0 23V0M-4 6L0 0L4 6" /><text y="35" textAnchor="middle">N</text>
             </g>
-            {show && routes.map(({ from, to, color }, index) => {
+            {(show || data.cfr) && routes.map(({ from, to, color }, index) => {
               const path = `M${from.x * w} ${from.y * h}L${to.x * w} ${to.y * h}`
               return <g key={index} className="math-map-route">
                 <path d={path} stroke="#fff" strokeWidth="4.6" />
-                <path d={path} stroke={color.ink} strokeWidth="2.8" />
+                <path d={path} stroke={color.ink} strokeWidth="2.8" strokeDasharray={data.cfr && index === 1 ? "5 4" : undefined} />
               </g>
             })}
             {landmarks.map(({ name, x, y }, i) => {
+              if (data.cfr) return <g key={name} transform={`translate(${x * w} ${y * h})`}>
+                <circle r="7" fill="white" stroke="#212d40" strokeWidth="1.3" />
+                <text textAnchor="middle" y="3.6" fontSize="10.5">{i + 1}</text>
+              </g>
               const label = labels[i]!
               return <g key={i} className="math-sion-place">
                 <line x1={x * w} y1={y * h} x2={label.x} y2={label.y - 4} />
@@ -144,6 +148,17 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
               </>}
         </figcaption>
       </figure>
+      {data.cfr && <div className="cfr-map-key">
+        <ol aria-label="Lieux du plan">
+          {plan.places.map(({ name }, i) => <li key={name}><b>{i + 1}</b>{name}</li>)}
+        </ol>
+        <div className="cfr-map-routes">
+          {routes.map(({ from, to, color }, i) => <div key={color.name} style={{ color: color.ink }} data-edit-question={i + 2}>
+            <strong>Trajet {i ? 'B' : 'A'}</strong>
+            <span>{plan.places.findIndex(place => place === from) + 1} → {plan.places.findIndex(place => place === to) + 1}</span>
+          </div>)}
+        </div>
+      </div>}
       {capitalMap && <ul className="real-map-capitals" aria-label="Capitales et pays">
         {plan.places.map(({ name, country }) => <li key={name}><strong>{name}</strong> · {country}</li>)}
       </ul>}
@@ -158,13 +173,13 @@ export function RealMapQuestions({ data, mode }: { data: RealMapItem; mode: Prev
     <div className="real-map-questions">
       <ol className="real-map-question-list">
         {questions.map((question, index) => (
-          <li key={index}>
+          <li key={index} data-edit-question={index}>
             <span className="map-question-number">{index + 1}.</span>
             <p><MapPrompt text={question.prompt} /></p>
             {'hint' in question && question.hint && <small><MapPrompt text={question.hint} /></small>}
             {question.kind === 'text' && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
               {question.coordinate ? <CoordinateResponse value={show ? question.coordinate : undefined} />
-                : show ? question.answer : <><span>Phrase</span><span className="answer-line-field" aria-hidden="true" /></>}
+                : show ? question.answer : <>{!data.cfr && <span>Phrase</span>}<span className="answer-line-field" aria-hidden="true" /></>}
             </div>}
             {question.kind === 'draw' && (show || question.codes) && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
               {show ? question.answer : <><span>Cases</span><span className="answer-line-field" aria-hidden="true" /></>}

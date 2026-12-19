@@ -1,0 +1,128 @@
+.fle-activity.fle-family {
+  --fv-blue: #184e77;
+  --fv-ink: #492475;
+  gap: 5mm;
+  line-height: 1.35;
+}
+.fle-family h3, .fle-family figcaption b { color: var(--fv-blue); }
+.fle-family .fv-help {
+  border-left: 1mm solid var(--fv-blue);
+  background: #f0f6fb;
+  padding: 3mm 4mm;
+}
+.fle-family .fv-blank {
+  display: inline-block;
+  min-width: 44mm;
+  border-bottom: 1px solid var(--fv-ink);
+  color: var(--fv-ink);
+  font-weight: 700;
+  text-align: center;
+  vertical-align: bottom;
+  min-height: 9mm;
+}
+.fle-family .fv-speaker, .fle-family .fv-example, .fle-family .fv-notes p {
+  display: flex;
+  gap: 5mm;
+  align-items: center;
+}
+.fle-family .fv-speaker img { width: 28mm; height: 28mm; }
+.fle-family .fv-speaker p { font-size: 17pt; }
+.fle-family .fv-generation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: .3mm solid #98b8ce;
+  padding-top: 2mm;
+}
+.fle-family .fv-generation h3 { grid-column: 1 / -1; text-align: center; }
+.fle-family .fv-generation figure { flex-direction: row; text-align: left; gap: 3mm; }
+.fle-family .fv-generation img { width: 44mm; height: 44mm; }
+.fle-family .fv-generation figcaption { font-size: 14pt; }
+.fle-family .fv-status, .fle-family .fv-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+}
+.fle-family .fv-status img { height: 40mm; }
+.fle-family .fv-status p { font-size: 13pt; margin-top: 1mm; }
+.fle-family .fv-status b, .fle-family .fv-features b { font-size: 16pt; }
+.fle-family .fv-face { position: relative; width: 100%; aspect-ratio: 1.8; flex-shrink: 0; }
+.fle-family .fv-face img { position: absolute; width: 55.5556%; height: 100%; left: 22.2222%; }
+.fle-family .fv-face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fle-family .fv-face path { stroke: currentColor; stroke-width: .48; fill: none; }
+.fle-family .fv-face circle { fill: var(--fv-ink); stroke: white; stroke-width: .48; }
+.fle-family .fv-face b { position: absolute; transform: translateY(-50%); font-size: 15pt; }
+.fle-family .fv-left { right: 79%; }
+.fle-family .fv-right { left: 79%; }
+.fle-family .fv-features img { height: 48mm; }
+.fle-family .fv-list { display: grid; gap: 4mm; }
+.fle-family .fv-list h3 { margin-bottom: 0; }
+.fle-family .fv-example img { width: 44mm; height: 44mm; flex-shrink: 0; }
+.fle-family .fv-example + .fv-example { margin-top: 4mm; }
+.fle-family > .fv-example img { width: 57mm; height: 57mm; }
+.fle-activity.fle-family[data-family="presentFamily"] { gap: 3mm; }
+.fle-family[data-family="presentFamily"] .fv-list { gap: 2mm; }
+.fle-family .fv-notes { display: grid; gap: 2mm; }
+.fle-family .fv-notes img { width: 18mm; height: 18mm; flex-shrink: 0; }
+.fle-family .fv-notes b { min-width: 14mm; }
+.fle-family .fv-lineup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.fle-family .fv-lineup img { height: 48mm; }
+.fle-family .fv-lineup figcaption { color: var(--fv-blue); font-weight: bold; }
+.fle-family .fv-match { display: grid; grid-template-columns: 6mm 1fr 16mm; gap: 2mm; }
+.fle-family .fv-match .fv-blank { min-width: 0; }
+.fle-family .fv-lines { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 4mm; }
+.fle-family .fv-lines .fv-blank { width: 67mm; }
+.fle-family .fv-tree { display: grid; gap: 9mm; }
+.fle-family .fv-tree > div { display: flex; position: relative; justify-content: center; gap: 6mm; }
+.fle-family .fv-tree figure { position: relative; width: 52mm; gap: 1mm; }
+.fle-family .fv-tree img { width: 29mm; height: 29mm; }
+.fle-family .fv-tree figcaption { display: grid; font-size: 13pt; }
+.fle-family .fv-tree > div:first-child { margin-right: 58mm; }
+/* Rosa et Jean sont les parents de Nina. La branche suivante rejoint les trois enfants. */
+.fle-family .fv-tree > div:not(:last-child)::before,
+.fle-family .fv-tree > div:not(:last-child)::after,
+.fle-family .fv-tree > div:last-child figure::before,
+.fle-family .fv-tree > div:last-child::before {
+  content: "";
+  position: absolute;
+  border-color: var(--fv-blue);
+}
+.fle-family .fv-tree > div:not(:last-child)::before { top: 21mm; width: 27mm; border-top: .45mm solid; }
+.fle-family .fv-tree > div:not(:last-child)::after { top: 21mm; bottom: -9mm; border-left: .45mm solid; }
+.fle-family .fv-tree > div:last-child::before { top: -5mm; width: 116mm; border-top: .45mm solid; }
+.fle-family .fv-tree > div:last-child figure::before { top: -5mm; height: 5mm; border-left: .45mm solid; }
+
+.fle-family .fv-duo, .fle-family .fv-objects, .fle-family .fv-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6mm;
+}
+.fle-family .fv-duo img { height: 51mm; }
+.fle-family .fv-duo b, .fle-family .fv-objects b { font-size: 15pt; }
+.fle-family .fv-voice, .fle-family .fv-quote, .fle-family .fv-wardrobe,
+.fle-family .fv-wearing, .fle-family .fv-complete {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+}
+.fle-family .fv-voice img { width: 39mm; height: 39mm; flex: none; }
+.fle-family .fv-quote b { min-width: 31mm; }
+.fle-family .fv-portrait { border: 2mm ridge #a57646; padding: 1.5mm; }
+.fle-family .fv-portrait img { display: block; height: 33mm; }
+.fle-family .fv-objects { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 9mm; }
+.fle-family .fv-objects img { height: 53mm; }
+.fle-family .fv-small { row-gap: 2mm; }
+.fle-family .fv-small figure { gap: 0; }
+.fle-family .fv-small img { height: 29mm; }
+.fle-family .fv-small b { font-size: 13pt; }
+.fle-family .fv-quiz { display: grid; row-gap: 2mm; }
+.fle-family .fv-quiz .fv-match { align-items: end; }
+.fle-family .fv-wardrobe { padding-block: 2mm; border-block: .3mm solid #98b8ce; }
+.fle-family .fv-wardrobe > img { flex: none; width: 42mm; height: 42mm; }
+.fle-family .fv-wardrobe > b { width: 25mm; text-align: center; }
+.fle-family .fv-wearing { flex: 1; min-width: 0; justify-content: space-between; }
+.fle-family .fv-wearing img { flex: 1; min-width: 0; height: 36mm; }
+.fle-family .fv-complete .fv-blank { flex: 1; text-align: left; }
+.fle-family[data-family="findOutfit"] .fv-wearing img { height: 24mm; }
+.fle-family[data-family="lifeClues"] .fv-voice img { width: 27mm; height: 27mm; }
+.fle-family[data-family="lifeClues"] .fv-list { gap: 2mm; }
+.fle-activity.fle-family:is([data-family="findOutfit"],[data-family="lifeClues"],[data-family="describeGuest"]) { gap: 3mm; }

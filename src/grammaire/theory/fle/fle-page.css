@@ -3,7 +3,7 @@
   min-height: 297mm;
   padding: 15mm;
   box-sizing: border-box;
-  font: 14pt/1.45 FleAndika, Arial, sans-serif;
+  font: 14pt/1.45 "ClairFLE Lecture", Arial, sans-serif;
   color: #15191d;
   background: white;
   display: flex;
@@ -36,3 +36,15 @@
 .fle-activity:is(.fle-images,.fle-scenes) { gap: 4mm; }
 .fle-activity.fle-scenes img { height: 33mm; }
 .fle-activity.fle-scenes figcaption { font: bold 18pt/1.1 Arial, sans-serif; color: #492475; }
+
+.worksheet-sheet.is-fle-page, .a5-half.is-fle-page {
+  padding: 0 !important; gap: 0; display: block; background: white;
+}
+.a5-half.is-fle-page > article { zoom: 0.704; }
+.activity-settings-pair .fle-word-audio {
+  display: flex; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.activity-settings-pair .fle-word-audio button {
+  padding: 5px 10px; border: 1px solid #c6b9dc; border-radius: 8px; background: white; color: #44256b; cursor: pointer;
+}
+.activity-settings-pair .fle-word-audio button[aria-pressed=true] { background: #f3ecff; }

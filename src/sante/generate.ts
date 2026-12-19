@@ -1,3 +1,4 @@
+import { guidedListening, guidedTheory } from './guided-a2'
 import { normalizeTheoryBlocks } from '@/francais/grammar-theory'
 import { theoryStudyTitle } from '@/francais/theory-study'
 import { grammarCoEntries } from '@/grammaire/exercises/co-bank'
@@ -8,12 +9,14 @@ import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
-import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType, santeAnatomyListeningTopic } from './catalog'
+import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, SANTE_BODY_STAND_TYPE, santeActivityByType, santeAnatomyListeningTopic } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
 import { santeIllustratedTheory } from './illustrated-theory'
 import { studyLessonItems, studyParagraph, studyWords } from '@/francais/study-lesson'
 import { santeListeningExercise, generateSantePractice } from './pratique'
 import { santeDefinitionFormatFor, santeDefinitionInstructions } from './pratique-catalogue'
+import { santeBankAtLevel } from './levels'
+import type { SanteLevel } from './types'
 import { BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
 import { BODY_WRITING_TYPE, drawBodyWriting } from './production-corps'
 import { drawSanteOral, santeOralBank } from './oral'
@@ -73,12 +76,18 @@ export function santeExerciseForType(typeId: string): TcfExercise | undefined {
 export function tryGenerateSanteBlock(
   config: PageConfig,
   rng: Rng,
+  level?: SanteLevel,
 ): { instruction: string; items: MathItem[]; bankQuestionCap?: number } | null {
   if (config.domain !== 'santé') return null
   const selected = normalizeLegacySanteBlock(config)
+  const bodyLevel = level === 'A2' || level === 'A1' ? level : selected.santeBodyGameLevel ?? 'A1'
   if (isSanteOrderType(selected.exerciseType)) return generateSanteOrder(selected, rng)
   const activity = santeActivityByType.get(selected.exerciseType)
   if (!activity) return null
+  if (level === 'A2' && activity.level === 'B1') {
+    const adapted = guidedTheory(activity.id)
+    if (adapted) return adapted
+  }
   const bodyListening = selected.exerciseType === SANTE_BODY_LISTEN_TYPE
   const listeningTopic = santeAnatomyListeningTopic(selected)
   if (listeningTopic) {
@@ -91,7 +100,7 @@ export function tryGenerateSanteBlock(
   }
   if (selected.exerciseType === BODY_GAME_TYPE) {
     const configured = selected.tcfExercise
-    const source = drawBodyGame(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId)
+    const source = drawBodyGame(bodyLevel, rng, selected.santeBodyTextId)
     const exercise = configured?.competence === 'CE' && configured.type_exercice === 'annonce' &&
       (!selected.santeBodyTextId || configured.id === source.id) ? configured : source
     const bank = exercise.id === source.id ? source : santeReadingBank(selected.exerciseType)?.find(({ id }) => id === exercise.id)
@@ -105,7 +114,7 @@ export function tryGenerateSanteBlock(
       bankQuestionCap: exercise.questions.length + unusedTcfBankQuestions(exercise, bank).length,
     }
   }
-  const readingBank = santeReadingBank(selected.exerciseType)
+  const readingBank = santeBankAtLevel(santeReadingBank(selected.exerciseType), level)
   if (readingBank?.length) {
     const source = drawSanteReading(readingBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     const edited = selected.tcfExercise
@@ -181,23 +190,24 @@ export function tryGenerateSanteBlock(
     }
   }
 
-  const oralBank = santeOralBank(selected.exerciseType)
-  const writingBank = santeWritingBank(selected.exerciseType)
-  const source = selected.exerciseType === BODY_WRITING_TYPE
-    ? drawBodyWriting(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
+  const oralBank = santeBankAtLevel(santeOralBank(selected.exerciseType), level)
+  const writingBank = santeBankAtLevel(santeWritingBank(selected.exerciseType), level)
+  const original = selected.exerciseType === BODY_WRITING_TYPE
+    ? drawBodyWriting(bodyLevel, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : oralBank ? drawSanteOral(oralBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : writingBank ? drawSanteWriting(writingBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
-    : santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand' ? 'sante-corps-co-a2' : selected.exerciseType)
-  if (!source) {
+    : santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand' ? SANTE_BODY_STAND_TYPE : selected.exerciseType)
+  if (!original) {
     return {
       instruction: '',
       items: [{ layout: 'text', prompt: 'Le document de cet exercice est indisponible.', answer: '', noPoints: true }],
     }
   }
+  const source = level === 'A2' ? guidedListening(activity.id, original) : original
   const edited = config.tcfExercise
   const exercise = edited?.id === source.id && edited.competence === source.competence &&
     edited.type_exercice === source.type_exercice ? edited : source
-  const instruction = exercise.consigne === source.consigne ? activity.instruction ?? exercise.consigne : exercise.consigne
+  const instruction = original === source && exercise.consigne === source.consigne ? activity.instruction ?? exercise.consigne : exercise.consigne
   if (bodyListening && exercise.type_exercice === 'complet') {
     const audioExercise = edited?.id === exercise.id ? exercise : { ...exercise, questions: exercise.questions.slice(0, selected.count) }
     return { instruction: instruction ?? '', items: listeningItems(audioExercise, rng, selected) }

@@ -1,3 +1,5 @@
+import { fleSourceDomain } from '@/fle/domains'
+import { ActivityResetButton } from './ActivityResetButton'
 import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { worksheetColumnCapacity } from '@/math/worksheet-columns'
 import { exerciseTypeById } from '@/math/catalog'
@@ -95,8 +97,8 @@ function ActivitySize({ block, update, metrics, allowWidth }: {
   return <section className="activity-layout-group">
     <div className="activity-layout-heading">
       <h4>Dimensions et position</h4>
-      <button type="button" className="button small secondary" disabled={!block.activityLayout}
-        onClick={() => update({ activityLayout: undefined })}>Rétablir la position et la taille</button>
+      <ActivityResetButton label="Rétablir la position et la taille" disabled={!block.activityLayout}
+        onReset={() => update({ activityLayout: undefined })} />
     </div>
     <div className="activity-layout-grid">
       {allowWidth && <>
@@ -172,7 +174,7 @@ export function ActivityLayoutSettings({ settings: p, showInstructionColors, vis
   const columnGapDefault = metrics?.columnGap
   const fullItems = visible ? blockItemsForConfig(p.worksheets, p.pageIndex, p.safeBlockIndex)?.items ?? [] : []
   const showEtreTheorySettings = activeBlock.exerciseType === ETRE_THEORY_TYPE && fullItems.some(item => item.grammarStudy?.spacing)
-  const studyTables = showEtreTheorySettings ? [] : studyTheoryTables(fullItems, ['algèbre', 'géométrie', 'santé'].includes(p.activeAsPage.domain))
+  const studyTables = showEtreTheorySettings ? [] : studyTheoryTables(fullItems, ['algèbre', 'géométrie', 'santé'].includes(fleSourceDomain(p.activeAsPage.domain, type)))
   // Les activités de mesure à l’échelle et les planches de cartes gardent leur largeur d’impression.
   const fixedWidth = p.isJeuxDomain || p.isCalliDomain || p.isReperage || items.some(item =>
     item.layout === 'segment-measure' || item.layout === 'coord' || item.layout === 'card-grid') ||

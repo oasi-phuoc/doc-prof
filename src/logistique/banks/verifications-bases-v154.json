@@ -1,0 +1,846 @@
+{
+  "log-100-verification-origine-1": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "Vous recevez des bouteilles en verre. Quel module explique pourquoi elles demandent une protection particulière ?",
+    "falc": "Vous recevez des bouteilles en verre.\nLe verre peut casser.\nDans quel module cherchez-vous les propriétés du verre ?",
+    "answer": "Le module 105 « Marchandises ». Il explique comment les propriétés d’un produit influencent sa manipulation."
+  },
+  "log-100-verification-origine-2": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "Vous devez attribuer une place à un article et enregistrer ses mouvements. Quel module consultez-vous ?",
+    "falc": "Vous cherchez une place pour un article.\nVous devez aussi noter ses déplacements.\nQuel module vous aide ?",
+    "answer": "Le module 110, consacré à la gestion de l’entrepôt."
+  },
+  "log-100-verification-origine-3": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous déplacez un colis au rayon B et notez sa nouvelle place. Distinguez les deux flux.",
+    "falc": "Vous portez un colis au rayon B.\nVous notez « rayon B » dans le système.\nQuel est le flux de marchandises ?\nQuel est le flux d’informations ?",
+    "answer": "Porter le colis est le flux de marchandises. Noter sa place est le flux d’informations."
+  },
+  "log-100-verification-origine-4": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "Un collègue demande l’adresse privée d’un client. Quel module vous aide à vérifier si vous pouvez la lui transmettre ?",
+    "falc": "Un collègue demande l’adresse d’un client.\nQuel module explique qui peut voir ces données ?",
+    "answer": "Le module 109 sur la protection des données et la sécurité de l’information."
+  },
+  "log-100-verification-origine-5": {
+    "theorySection": "4. Contrôler votre réponse",
+    "normal": "Votre résultat diffère de celui du corrigé. Comment trouvez-vous l’origine de l’erreur ?",
+    "falc": "Votre réponse est différente du corrigé.\nQue vérifiez-vous pour trouver l’erreur ?",
+    "answer": "Je compare les étapes une à une. Je vérifie les données, le calcul et l’unité à la première différence."
+  },
+  "log-100-verification-origine-6": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "Pour ranger une caisse fragile, comment utilisez-vous ensemble les modules 105 et 110 ?",
+    "falc": "Vous rangez une caisse fragile.\nQue cherchez-vous dans le module 105 ?\nEt dans le module 110 ?",
+    "answer": "Le 105 explique les précautions à prendre. Le 110 aide à choisir et à enregistrer un emplacement adapté."
+  },
+  "log-100-verification-v003-01": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Une palette change de rayon à 14 h. Pourquoi notez-vous l’heure et la nouvelle adresse de stockage ?",
+    "falc": "À 14 h, vous déplacez une palette.\nPourquoi notez-vous l’heure et le nouveau rayon ?",
+    "answer": "Pour retrouver la palette et savoir quand elle a changé de place."
+  },
+  "log-100-verification-v003-02": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Vous confondez souvent les grammes et les kilogrammes. Quel exercice choisissez-vous pour vous entraîner ?",
+    "falc": "Vous confondez les grammes et les kilogrammes.\nQuel exercice vous aide à changer d’unité ?",
+    "answer": "Une fiche de mathématiques sur les conversions de masses, avec un corrigé."
+  },
+  "log-100-verification-v003-03": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Sur l’écran, vous lisez « article 273, place B4 ». Que signifie chaque indication ?",
+    "falc": "L’écran indique « article 273, place B4 ».\nQuel code désigne le produit ?\nQuel code indique sa place ?",
+    "answer": "273 est la référence de l’article. B4 est son emplacement."
+  },
+  "log-100-verification-v003-04": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Vous ne connaissez pas le mot « prélèvement ». Comment vérifiez-vous que vous en avez compris le sens ?",
+    "falc": "Vous lisez le mot « prélèvement ».\nOù trouvez-vous son sens ?\nComment montrez-vous que vous avez compris ?",
+    "answer": "Je consulte le glossaire puis je donne un exemple. Je prends en rayon les articles d’une commande."
+  },
+  "log-100-verification-v003-05": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Avant de commencer une fiche, comment vérifiez-vous qu’elle correspond au cours demandé ?",
+    "falc": "Vous devez réviser un module.\nQue comparez-vous sur la fiche et dans le cours ?",
+    "answer": "Je compare le numéro du module, le titre et la tâche à apprendre."
+  },
+  "log-100-verification-v005-colis-1": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous recevez un lot de colis pour deux magasins. Que vérifiez-vous avant de les séparer ?",
+    "falc": "Deux magasins attendent des colis.\nComment savez-vous quel colis va dans quel magasin ?",
+    "answer": "Je compare le destinataire et la référence de chaque étiquette avec le bon correspondant."
+  },
+  "log-100-verification-v005-temps-1": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Vous avez 20 minutes pour réviser la réception. Proposez un programme qui inclut une vérification.",
+    "falc": "Vous avez 20 minutes.\nVous devez lire, faire un exercice et le corriger.\nCombien de minutes gardez-vous pour chaque étape ?",
+    "answer": "Par exemple, 5 minutes pour lire, 10 pour faire l’exercice et 5 pour le corriger. Le total est de 20 minutes."
+  },
+  "log-100-verification-v005-transfert-1": {
+    "theorySection": "4. Contrôler votre réponse",
+    "normal": "Vous transférez 3 cartons de 6 pièces. Sur la fiche, vous lisez « 18 cartons ». Corrigez la quantité avec son unité.",
+    "falc": "Vous déplacez 3 cartons.\nChaque carton contient 6 pièces.\nLa fiche indique 18 cartons.\nQue devez-vous écrire ?",
+    "answer": "3 cartons, soit 3 × 6 = 18 pièces."
+  },
+  "log-100-verification-v005-suivi-1": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Le suivi indique 12 colis reçus. Vous en trouvez 11 au quai. Que faites-vous avant de confirmer la réception ?",
+    "falc": "L’écran indique 12 colis.\nVous en voyez 11.\nQue faites-vous avant de valider ?",
+    "answer": "Je recompte et je compare avec le bon. Si l’écart reste, je note le colis manquant et je le signale."
+  },
+  "log-100-verification-v005-roles-1": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "Vous cherchez où les bacs attendent entre la réception et la préparation. Quel module décrit leur trajet ?",
+    "falc": "Les bacs vont du quai au poste de préparation.\nIls attendent en chemin.\nQuel module présente le trajet des marchandises ?",
+    "answer": "Le module 104 « Flux de marchandises »."
+  },
+  "log-100-verification-v005-terme-1": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Comment montrez-vous que vous maîtrisez la compétence « contrôler un colis » ?",
+    "falc": "Vous avez appris à contrôler un colis.\nQue faites-vous pour montrer que vous savez le faire ?",
+    "answer": "Je compare le colis avec le bon, je contrôle son état et j’explique ce que je fais en cas d’écart."
+  },
+  "log-100-verification-v005-colis-2": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Une commande pour Sion annonce quatre colis. Vous en trouvez quatre, dont un pour Sierre. Pouvez-vous confirmer le lot pour Sion ? Justifiez.",
+    "falc": "Le bon annonce 4 colis pour Sion.\nVous comptez 4 colis.\nUne étiquette indique Sierre.\nCombien de colis vont à Sion ?\nQue faites-vous du dernier ?",
+    "answer": "Trois colis vont à Sion. Je garde celui de Sierre à part et signale l’écart avant de valider."
+  },
+  "log-100-verification-v005-temps-2": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Sur 30 minutes de révision, la lecture prend 8 minutes et la correction 7. Combien de temps reste-t-il pour l’exercice ?",
+    "falc": "Vous avez 30 minutes.\nVous lisez pendant 8 minutes.\nVous gardez 7 minutes pour corriger.\nCombien de minutes reste-t-il pour l’exercice ?",
+    "answer": "30 − 8 − 7 = 15 minutes."
+  },
+  "log-100-verification-v005-transfert-2": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous transférez 4 des 10 bacs du rayon A au rayon B, qui était vide. Quel stock doit apparaître à chaque adresse ?",
+    "falc": "Il y a 10 bacs au rayon A.\nLe rayon B est vide.\nVous déplacez 4 bacs de A vers B.\nCombien de bacs reste-t-il en A ? Et en B ?",
+    "answer": "Il reste 6 bacs en A et il y en a 4 en B. Le total reste de 10 bacs."
+  },
+  "log-100-verification-v005-suivi-2": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "L’étiquette du colis indique 208 et le bon 280. Pourquoi devez-vous interrompre le contrôle ?",
+    "falc": "Vous lisez 208 sur le colis.\nVous lisez 280 sur le bon.\nPourquoi faut-il vérifier avant de continuer ?",
+    "answer": "Les références diffèrent. Je vérifie si le bon correspond au colis et je signale l’écart."
+  },
+  "log-100-verification-v005-roles-2": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Les bacs arrivent au quai, attendent en zone B puis partent à la préparation. Décrivez le rôle de la zone B.",
+    "falc": "Les bacs arrivent au quai.\nIls attendent en zone B.\nPuis un collègue prépare les commandes.\nÀ quoi sert la zone B ?",
+    "answer": "C’est un lieu de stockage temporaire entre la réception et la préparation."
+  },
+  "log-100-verification-v005-terme-2": {
+    "theorySection": "4. Contrôler votre réponse",
+    "normal": "Quel renseignement le corrigé donne-t-il en plus du résultat final ?",
+    "falc": "Vous utilisez un corrigé.\nQue pouvez-vous apprendre en plus de la réponse ?",
+    "answer": "Il montre les étapes du raisonnement. Je peux repérer où mon calcul a changé."
+  },
+  "log-100-verification-v005-colis-3": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous repérez sur un carton l’étiquette du lot voisin. Comment évitez-vous une erreur d’expédition ?",
+    "falc": "Un carton porte l’étiquette d’un autre lot.\nQue faites-vous avant de l’envoyer ?",
+    "answer": "Je le mets à part. Je vérifie le bon et je fais corriger l’étiquette selon la procédure du site."
+  },
+  "log-100-verification-v005-temps-3": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Votre programme prévoit la réception puis le rangement. Où ajoutez-vous la comparaison avec le bulletin de livraison ?",
+    "falc": "Vous avez prévu de recevoir et de ranger les colis.\nQuand comparez-vous les colis avec le bon de livraison ?",
+    "answer": "Je prévois le contrôle à la réception, avant de confirmer et de ranger les colis."
+  },
+  "log-100-verification-v005-transfert-3": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Un article a été rangé en C2, mais l’écran indique encore A1. Comment rétablissez-vous un suivi correct ?",
+    "falc": "L’article est en C2.\nL’écran indique A1.\nQue vérifiez-vous ?\nComment signalez-vous l’erreur ?",
+    "answer": "Je vérifie la référence, les deux emplacements et le transfert enregistré. Je signale l’écart et le fais corriger selon la procédure."
+  },
+  "log-100-verification-v005-suivi-3": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "La réception est marquée comme terminée avant le contrôle du contenu. Comment réagissez-vous ?",
+    "falc": "L’écran indique « réception terminée ».\nLe contenu reste à contrôler.\nQue faites-vous ?",
+    "answer": "Je suspends la mise à disposition, j’avertis la personne responsable et je fais vérifier le contenu et rectifier le statut."
+  },
+  "log-100-verification-v005-roles-3": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "Des bacs attendent au quai. Quels modules vous aident à suivre le trajet des bacs et à étudier leur stockage ?",
+    "falc": "Des bacs attendent au quai.\nQuel module décrit leur trajet ?\nQuel module explique le stockage ?",
+    "answer": "Le module 104 pour le trajet et le module 110 pour le stockage."
+  },
+  "log-100-verification-v005-terme-3": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "L’atelier A expédie une caisse au magasin B. Qui est le destinataire et quel est son rôle ?",
+    "falc": "L’atelier A envoie une caisse au magasin B.\nQui est le destinataire ?\nQue fait cette personne ou cette entreprise ?",
+    "answer": "Le magasin B est le destinataire. Il reçoit la caisse."
+  },
+  "log-100-verification-v005-colis-4": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Le bon 25 annonce 6 colis pour Nyon. Vous en comptez 5. Rédigez un message court pour votre collègue.",
+    "falc": "Bon 25 pour Nyon.\nLe bon indique 6 colis.\nVous trouvez 5 colis.\nÉcrivez un message à votre collègue.",
+    "answer": "Bon 25 pour Nyon. J’ai compté 5 colis sur les 6 annoncés. Il manque un colis. Merci de vérifier."
+  },
+  "log-100-verification-v005-temps-4": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Après un exercice de réception, quels éléments notez-vous pour préparer votre prochaine séance ?",
+    "falc": "Vous venez de finir un exercice.\nQue notez-vous pour savoir quoi revoir la prochaine fois ?",
+    "answer": "Je note la date, la tâche, ce que j’ai réussi et la difficulté à retravailler."
+  },
+  "log-100-verification-v005-transfert-4": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous déplacez 8 boîtes de vis de A2 vers D1. Rédigez une ligne de suivi du transfert.",
+    "falc": "Vous prenez 8 boîtes de vis en A2.\nVous les rangez en D1.\nQue notez-vous pour suivre ce déplacement ?",
+    "answer": "Boîtes de vis, 8 boîtes, départ A2, arrivée D1. J’ajoute la référence et l’heure du transfert."
+  },
+  "log-100-verification-v005-suivi-4": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Le carton 17 a un coin enfoncé. Que notez-vous pour que le collègue suivant puisse reprendre le contrôle ?",
+    "falc": "Le carton 17 a un coin enfoncé.\nVous ne voyez pas le contenu.\nQue notez-vous pour votre collègue ?",
+    "answer": "Carton 17, coin enfoncé. Contenu à vérifier. Je note l’heure et l’endroit où j’ai mis le carton à part."
+  },
+  "log-100-verification-v005-roles-4": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "La réception fournit 8 bacs par heure à la préparation, qui en traite 6. Combien de bacs supplémentaires attendent après une heure ?",
+    "falc": "En une heure, le quai envoie 8 bacs.\nLe poste suivant traite 6 bacs.\nCombien de bacs en plus attendent à la fin de l’heure ?",
+    "answer": "8 − 6 = 2 bacs de plus attendent entre les deux postes."
+  },
+  "log-100-verification-v005-terme-4": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Un collègue vous donne l’emplacement « allée 3, rayon B, niveau 2 ». À quoi sert cette indication ?",
+    "falc": "Vous lisez « allée 3, rayon B, niveau 2 ».\nQue pouvez-vous retrouver avec cette adresse ?",
+    "answer": "L’emplacement est la place précise où chercher ou ranger l’article."
+  },
+  "log-100-verification-v005-colis-5": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Deux clients ont le même nom de famille. Comment évitez-vous de remettre leur colis à la mauvaise personne ?",
+    "falc": "Deux clients portent le même nom.\nComment vérifiez-vous quel colis va à chaque client ?",
+    "answer": "Je compare le numéro d’envoi et l’adresse de livraison avec le bon. Je vérifie l’identité selon la procédure de remise."
+  },
+  "log-100-verification-v005-temps-5": {
+    "theorySection": "4. Contrôler votre réponse",
+    "normal": "Vous avez trouvé le bon total sans noter les étapes. Que manque-t-il pour que votre collègue puisse le vérifier ?",
+    "falc": "Vous avez écrit le total.\nVotre collègue veut vérifier votre réponse.\nQue lui montrez-vous ?",
+    "answer": "Je montre les données utilisées, l’opération et l’unité du résultat."
+  },
+  "log-100-verification-v005-transfert-5": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous rangez une caisse sur un nouveau rayon sans changer son adresse dans le système. Quelle difficulté aura le prochain collègue ?",
+    "falc": "La caisse change de place.\nL’écran indique encore l’ancienne place.\nQue risque de faire votre collègue ?",
+    "answer": "Il risque de chercher la caisse au mauvais endroit et de croire qu’elle manque."
+  },
+  "log-100-verification-v005-suivi-5": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Un colis porte une étiquette de départ. Est-ce une preuve que le transporteur l’a pris ? Justifiez.",
+    "falc": "L’étiquette est prête.\nLe colis est encore au quai.\nPouvez-vous déjà noter que le transporteur l’a pris ? Pourquoi ?",
+    "answer": "Non. L’étiquette identifie le colis. Je confirme la remise seulement quand le transporteur a pris le colis et que le contrôle prévu est fait."
+  },
+  "log-100-verification-v005-roles-5": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Le stock affiche 5 bacs. Aucun n’est arrivé à la préparation. Nommez deux endroits à contrôler avant de signaler une rupture.",
+    "falc": "Le système indique 5 bacs.\nLe poste de préparation n’a rien reçu.\nÀ quels endroits cherchez-vous les bacs ?\nNommez deux endroits.",
+    "answer": "Par exemple, à l’emplacement de stockage prévu et dans la zone d’attente entre les deux postes."
+  },
+  "log-100-verification-v005-terme-5": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "La commande est emballée. Quelles opérations d’expédition restent à faire avant de clôturer l’envoi ?",
+    "falc": "Le colis est emballé.\nQue faites-vous pour l’envoyer et noter son départ ?",
+    "answer": "Je vérifie l’étiquette et la destination, je remets le colis au transporteur prévu et j’enregistre le départ."
+  },
+  "log-100-verification-v005-colis-6": {
+    "theorySection": "4. Contrôler votre réponse",
+    "normal": "Vous recevez 4 lots de 5 colis et 2 colis isolés. Calculez la quantité totale à contrôler.",
+    "falc": "Vous comptez 4 groupes de 5 colis.\nIl y a aussi 2 colis seuls.\nCombien de colis contrôlez-vous en tout ?",
+    "answer": "4 × 5 + 2 = 22 colis."
+  },
+  "log-100-verification-v005-temps-6": {
+    "theorySection": "3. Organiser votre révision",
+    "normal": "Une séance dure de 9 h à 9 h 30. Vous attendez le matériel pendant 5 minutes. Calculez le temps de travail effectif.",
+    "falc": "La séance dure 30 minutes.\nVous attendez le matériel 5 minutes.\nCombien de minutes pouvez-vous travailler ?",
+    "answer": "30 − 5 = 25 minutes de travail."
+  },
+  "log-100-verification-v005-transfert-6": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Sur 14 pièces en stock, 5 sont réservées et 2 autres bloquées pour contrôle. Combien pouvez-vous préparer pour une nouvelle commande ?",
+    "falc": "Vous avez 14 pièces.\n5 sont déjà réservées.\n2 autres sont bloquées.\nCombien de pièces restent disponibles ?",
+    "answer": "14 − 5 − 2 = 7 pièces disponibles."
+  },
+  "log-100-verification-v005-suivi-6": {
+    "theorySection": "4. Contrôler votre réponse",
+    "normal": "Le lecteur affiche 12 scans. Un même colis a été scanné deux fois et tous les autres une fois. Combien de colis différents avez-vous contrôlés ?",
+    "falc": "Le lecteur indique 12 lectures.\nVous avez lu deux fois la même étiquette.\nVous avez lu les autres une fois.\nCombien de colis différents avez-vous contrôlés ?",
+    "answer": "12 − 1 = 11 colis différents. La deuxième lecture concerne le même colis."
+  },
+  "log-100-verification-v005-roles-6": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous trouvez 3 bacs en attente. Pendant l’heure suivante, 10 arrivent et 8 partent. Combien en reste-t-il ?",
+    "falc": "3 bacs attendent.\n10 bacs arrivent.\n8 bacs partent.\nCombien de bacs attendent maintenant ?",
+    "answer": "3 + 10 − 8 = 5 bacs."
+  },
+  "log-100-verification-v005-terme-6": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Donnez un exemple de flux de marchandises entre le quai et le stock.",
+    "falc": "Vous travaillez au quai.\nQuel déplacement est un flux de marchandises ?\nDonnez un exemple.",
+    "answer": "Je transporte un carton du quai à son rayon. Le flux de marchandises est le déplacement réel du produit."
+  },
+  "log-100-verification-v005-terme-7": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Quand vous envoyez au magasin un avis de départ, de quel flux s’agit-il ? Expliquez.",
+    "falc": "Vous envoyez un message au magasin.\nLe message annonce le départ du camion.\nDe quel flux s’agit-il ? Pourquoi ?",
+    "answer": "C’est un flux d’informations. Le message transmet une donnée sur le départ."
+  },
+  "log-100-verification-v005-terme-8": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "Une application réserve les adresses des clients aux personnes habilitées. Que signifie « habilitées » ?",
+    "falc": "Vous devez être habilité pour voir une adresse.\nQue veut dire « habilité » ?",
+    "answer": "Avoir reçu l’autorisation de consulter ces données pour sa tâche. Le module 109 explique les droits d’accès."
+  },
+  "log-100-verification-v005-terme-9": {
+    "theorySection": "2. Quel module consulter ?",
+    "normal": "À quoi servent le numéro et le titre d’un module dans le catalogue ? Donnez un exemple.",
+    "falc": "Un module a un numéro et un titre.\nÀ quoi servent-ils ?\nDonnez un exemple.",
+    "answer": "Ils aident à retrouver une partie du cours. Par exemple, le module 101 traite de l’histoire de la logistique."
+  },
+  "log-100-verification-acquis-v008-1": {
+    "theorySection": "1. Du quai au destinataire",
+    "normal": "Vous connaissez la date de livraison. Quel contrôle permet de vérifier que le véhicule apporte bien les colis de votre entreprise ?",
+    "falc": "Le camion arrive à la date prévue.\nOù vérifiez-vous que les colis sont bien pour votre entreprise ?",
+    "answer": "Je vérifie le destinataire et l’adresse sur les documents de livraison, puis je les compare aux étiquettes des colis."
+  },
+  "log-100-verification-acquis-v008-2": {
+    "theorySection": "4. Contrôler votre réponse",
+    "normal": "Vous obtenez 24 pièces, mais la question demande des cartons de 6 pièces. Que devez-vous encore faire ?",
+    "falc": "Vous comptez 24 pièces.\nUn carton contient 6 pièces.\nLa question demande un nombre de cartons.\nComment terminez-vous le calcul ?",
+    "answer": "Je vérifie l’unité demandée. 24 ÷ 6 = 4 cartons."
+  },
+  "log-101-verification-source-1": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Quels deux équipements ont facilité la manutention lors du débarquement en Normandie en 1944 ?",
+    "falc": "En 1944, les Alliés débarquent en Normandie.\nSur quoi regroupent-ils les caisses ?\nAvec quel engin les déplacent-ils ?",
+    "answer": "Des palettes en bois et des chariots élévateurs."
+  },
+  "log-101-verification-source-2": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Quels réseaux d’échange anciens portent le nom d’un tissu et celui d’une résine fossile ?",
+    "falc": "Deux anciennes routes portent le nom d’un produit.\nUn produit est un tissu.\nL’autre est une résine fossile.\nComment s’appellent ces routes ?",
+    "answer": "Les routes de la soie et de l’ambre."
+  },
+  "log-101-verification-source-3": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Citez quatre marchandises échangées sur les routes de la soie.",
+    "falc": "Les marchands transportaient plusieurs produits sur les routes de la soie.\nNommez quatre produits.",
+    "answer": "Par exemple, la soie, le thé, le sel et les épices."
+  },
+  "log-101-verification-source-4": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Quels mots ont servi à former le terme « informatique » ?",
+    "falc": "Le mot « informatique » vient de deux mots.\nLesquels ?",
+    "answer": "Information et automatique."
+  },
+  "log-101-verification-source-5": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Quel tunnel routier suisse a été ouvert à la circulation en 1980 ?",
+    "falc": "En 1980, un tunnel ouvre en Suisse.\nLes voitures et les camions y passent.\nQuel est son nom ?",
+    "answer": "Le tunnel routier du Gothard."
+  },
+  "log-101-verification-origine-1": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Placez dans l’ordre les trois étapes du parcours du bois, de l’achat des planches à la livraison de la caisse.",
+    "falc": "Un atelier reçoit des planches.\nIl fabrique une caisse.\nIl livre la caisse.\nNommez ces trois étapes dans l’ordre.",
+    "answer": "Approvisionnement, production, distribution."
+  },
+  "log-101-verification-origine-2": {
+    "theorySection": "Identifier et planifier les flux",
+    "normal": "Quel est le rôle du code-barres lors de la réception d’un colis ?",
+    "falc": "Vous recevez un colis.\nVous scannez son code-barres.\nQuelle information pouvez-vous retrouver ?",
+    "answer": "Le lecteur relève un code. Le système peut retrouver la fiche du colis et les données à contrôler."
+  },
+  "log-101-verification-v003-01": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Sur un trajet de plusieurs jours, pourquoi les marchands faisaient-ils sécher certains aliments ?",
+    "falc": "Le voyage dure plusieurs jours.\nPourquoi faire sécher les aliments avant de partir ?",
+    "answer": "En retirant une partie de l’eau, on ralentit la dégradation de certains aliments. Ils se gardent plus longtemps."
+  },
+  "log-101-verification-v003-02": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Pourquoi peut-on transférer un conteneur normalisé du bateau au train sans vider les cartons ?",
+    "falc": "Un bateau arrive au port.\nLe chargement doit continuer en train.\nPourquoi peut-on déplacer tout le conteneur en une fois ?",
+    "answer": "Ses dimensions et ses points de prise sont prévus pour du matériel compatible. La grue peut déplacer le conteneur fermé."
+  },
+  "log-101-verification-v003-03": {
+    "theorySection": "Organiser les envois",
+    "normal": "Quel avantage présente un même format de palettes pour plusieurs fournisseurs d’un entrepôt ?",
+    "falc": "Plusieurs fournisseurs utilisent des palettes de même taille.\nQu’est-ce que cela facilite dans votre dépôt ?",
+    "answer": "On peut prévoir des engins et des places de stockage qui conviennent à ce format."
+  },
+  "log-101-verification-v003-04": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "L’atelier achète les planches nécessaires à la fabrication de caisses. À quelle étape cette tâche appartient-elle ?",
+    "falc": "L’atelier commande du bois.\nComment s’appelle cette étape avant la fabrication ?",
+    "answer": "L’approvisionnement."
+  },
+  "log-101-verification-v003-05": {
+    "theorySection": "1.3 Les grandes étapes de la logistique",
+    "normal": "Comment distinguez-vous sur une frise deux tunnels qui portent le nom du Gothard ?",
+    "falc": "Deux tunnels portent le nom du Gothard.\nQue notez-vous pour éviter de les confondre ?",
+    "answer": "Je précise le type de tunnel et sa date. Par exemple, le premier tunnel ferroviaire ouvre en 1882 et le tunnel routier en 1980."
+  },
+  "log-101-verification-v005-relais-1": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Une caravane remet sa soie à d’autres marchands au milieu du trajet. À quoi sert ce relais ?",
+    "falc": "Des marchands arrivent à une étape.\nD’autres prennent leur soie pour continuer.\nÀ quoi sert cet arrêt ?",
+    "answer": "Le relais permet de changer de transporteur. La marchandise poursuit sa route sans que le même groupe fasse tout le voyage."
+  },
+  "log-101-verification-v005-pierre-1": {
+    "theorySection": "1.1.2 La logistique et la construction des pyramides",
+    "normal": "Dans une maquette de chantier, pourquoi pesez-vous le support vide avant de charger les pierres ?",
+    "falc": "Vous faites une maquette de pyramide.\nVous posez des pierres sur un support.\nPourquoi peser d’abord le support vide ?",
+    "answer": "Pour connaître la tare, la masse du support vide. Je peux ensuite la retirer de la masse totale pour trouver la masse des pierres."
+  },
+  "log-101-verification-v005-ravitaillement-1": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Un convoi de vivres arrive au mauvais camp à l’heure prévue. Pourquoi le ravitaillement échoue-t-il ?",
+    "falc": "Le convoi arrive à l’heure.\nIl livre la nourriture au mauvais camp.\nPourquoi la mission n’est-elle pas terminée ?",
+    "answer": "La nourriture doit arriver au bon endroit et à temps pour les personnes qui l’attendent."
+  },
+  "log-101-verification-v005-transformation-1": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Dans l’exemple de la caisse en bois, quelle opération transforme la matière reçue en produit fini ?",
+    "falc": "L’atelier reçoit des planches.\nQue fait-il pour en faire une caisse ?\nComment s’appelle cette étape ?",
+    "answer": "L’atelier assemble les planches. C’est la production."
+  },
+  "log-101-verification-v005-informatique-1": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Deux dépôts doivent consulter la même entrée de stock. Quel avantage offre une base commune par rapport à un seul cahier ?",
+    "falc": "Deux dépôts suivent le même colis.\nLe cahier reste dans un dépôt.\nQue permet un fichier partagé ?",
+    "answer": "Les personnes autorisées des deux dépôts peuvent consulter la même entrée dès qu’elle est enregistrée."
+  },
+  "log-101-verification-v005-terme-1": {
+    "theorySection": "1.2.2 La route de l'ambre",
+    "normal": "Un bijoutier commande de l’ambre. De quelle matière s’agit-il ?",
+    "falc": "Vous recevez un collier en ambre.\nD’où vient cette matière ?",
+    "answer": "L’ambre est de la résine d’arbre qui s’est fossilisée au fil du temps."
+  },
+  "log-101-verification-v005-relais-2": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Pour une reconstitution, un premier trajet dure 3 h, le relais 1 h et le second trajet 2 h. Quelle durée annoncez-vous ?",
+    "falc": "Une caravane avance pendant 3 h.\nElle s’arrête 1 h.\nPuis elle avance encore 2 h.\nCombien de temps dure le voyage en tout ?",
+    "answer": "3 + 1 + 2 = 6 h, dont 1 h au relais."
+  },
+  "log-101-verification-v005-pierre-2": {
+    "theorySection": "1.1.2 La logistique et la construction des pyramides",
+    "normal": "Dans une simulation, deux équipes comparent leur temps de transport. Que faut-il garder identique pour comparer leurs méthodes ?",
+    "falc": "Deux équipes déplacent des pierres sur une maquette.\nVous comparez les temps.\nQu’est-ce qui doit être pareil pour les deux équipes ?",
+    "answer": "Par exemple, la masse à déplacer, le parcours et le nombre de personnes. Seule la méthode étudiée change."
+  },
+  "log-101-verification-v005-ravitaillement-2": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Dans un exercice de ravitaillement, il faut 20 min pour charger, 40 min pour rouler et 10 min pour remettre les caisses. Calculez la durée totale.",
+    "falc": "Vous chargez pendant 20 minutes.\nVous roulez 40 minutes.\nVous donnez les caisses en 10 minutes.\nCombien de temps faut-il en tout ?",
+    "answer": "20 + 40 + 10 = 70 minutes, soit 1 h 10."
+  },
+  "log-101-verification-v005-transformation-2": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Un camion livre des planches puis repart avec des caisses terminées. Nommez ce qui entre dans l’atelier et ce qui en sort.",
+    "falc": "Un camion arrive à l’atelier avec des planches.\nIl repart avec des caisses.\nQu’est-ce qui entre dans l’atelier ?\nQu’est-ce qui en sort ?",
+    "answer": "Les planches entrent comme matières premières. Les caisses sortent comme produits finis."
+  },
+  "log-101-verification-v005-informatique-2": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Le scan d’une réception est plus rapide que la saisie à la main. Quel travail physique reste à faire dans les deux cas ?",
+    "falc": "Vous scannez une palette en quelques secondes.\nLa palette est toujours au quai.\nQue reste-t-il à faire ?",
+    "answer": "Je dois encore contrôler la palette, la déplacer et la ranger à la place prévue."
+  },
+  "log-101-verification-v005-terme-2": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Donnez un exemple d’approvisionnement pour une boulangerie.",
+    "falc": "Une boulangerie fabrique du pain.\nQue doit-elle recevoir avant de commencer ?\nDonnez un exemple.",
+    "answer": "La boulangerie commande et reçoit de la farine. Elle se procure ainsi une matière nécessaire à la production."
+  },
+  "log-101-verification-v005-relais-3": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Un voyage dure 8 h de marche et comprend deux relais de 30 min. Corrigez l’horaire qui prévoit seulement 8 h.",
+    "falc": "Les marchands marchent pendant 8 h.\nIls font deux arrêts de 30 minutes.\nCombien de temps faut-il prévoir avec les arrêts ?",
+    "answer": "Les deux arrêts durent 1 h en tout. Il faut prévoir 8 h + 1 h = 9 h."
+  },
+  "log-101-verification-v005-pierre-3": {
+    "theorySection": "1.1.2 La logistique et la construction des pyramides",
+    "normal": "Sur une maquette, les pierres et leur support pèsent 950 g. Le support vide pèse 150 g. Calculez la masse des pierres seules.",
+    "falc": "Le support chargé pèse 950 g.\nVide, il pèse 150 g.\nCombien pèsent les pierres seules ?",
+    "answer": "950 − 150 = 800 g de pierres."
+  },
+  "log-101-verification-v005-ravitaillement-3": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Un convoi arrive à 11 h 50. La distribution des vivres prend 25 min. À quelle heure la dernière caisse est-elle remise ?",
+    "falc": "Les vivres arrivent à 11 h 50.\nIl faut 25 minutes pour les distribuer.\nÀ quelle heure la distribution finit-elle ?",
+    "answer": "À 12 h 15. Il faut compter la distribution après l’arrivée."
+  },
+  "log-101-verification-v005-transformation-3": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Le relevé annonce 15 caisses prêtes. Vous trouvez 9 caisses finies et 6 lots de planches. Rectifiez le relevé.",
+    "falc": "Vous voyez 9 caisses terminées.\nIl reste aussi 6 lots de planches.\nCombien de caisses pouvez-vous livrer maintenant ?",
+    "answer": "9 caisses sont prêtes. Les 6 lots de planches restent des matières à transformer."
+  },
+  "log-101-verification-v005-informatique-3": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "La fiche affiche « livré » dès le scan au départ. Quel statut doit être vérifié avant de confirmer la livraison ?",
+    "falc": "Vous scannez le colis au départ.\nL’écran indique déjà « livré ».\nQue faut-il vérifier pour confirmer la livraison ?",
+    "answer": "Je vérifie si le destinataire a réellement reçu le colis. Le scan au départ prouve seulement la lecture du code à ce moment."
+  },
+  "log-101-verification-v005-terme-3": {
+    "theorySection": "Organiser les envois",
+    "normal": "À quoi sert un chariot élévateur lors de la manutention des palettes ?",
+    "falc": "Une palette doit changer de place.\nQue peut faire un chariot élévateur ?",
+    "answer": "Il peut soulever, déplacer et déposer une charge adaptée à sa capacité."
+  },
+  "log-101-verification-v005-relais-4": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Pour un trajet reconstitué sur la route de la soie, que notez-vous à chaque relais pour expliquer la durée du voyage ?",
+    "falc": "Vous préparez la liste des arrêts.\nQue notez-vous pour savoir combien de temps prend chaque arrêt ?",
+    "answer": "Le lieu, l’heure d’arrivée, l’heure de départ et la raison de l’arrêt, par exemple le changement de marchand."
+  },
+  "log-101-verification-v005-pierre-4": {
+    "theorySection": "1.1.2 La logistique et la construction des pyramides",
+    "normal": "Une classe déplace cinq petits blocs sur une maquette. Pourquoi ne peut-elle pas en déduire le temps réel du chantier de Gizeh ?",
+    "falc": "Vous déplacez cinq blocs sur une maquette.\nPouvez-vous en déduire la durée du chantier de Gizeh ?\nExpliquez votre réponse.",
+    "answer": "Non. Les masses, les distances, les moyens et les équipes de la maquette diffèrent de ceux du chantier réel."
+  },
+  "log-101-verification-v005-ravitaillement-4": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Vous organisez une livraison de vivres pour deux camps. Quelles informations distinguent les deux envois ?",
+    "falc": "Vous envoyez de la nourriture à deux camps.\nQue notez-vous sur chaque envoi pour ne pas les mélanger ?",
+    "answer": "Je note notamment le camp destinataire, le lieu de remise, le contenu, la quantité et l’heure prévue."
+  },
+  "log-101-verification-v005-transformation-4": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Un client veut savoir où en est sa caisse. Distinguez les trois états possibles du bois, de la réception à la distribution.",
+    "falc": "Le client attend une caisse.\nQue pouvez-vous lui dire quand vous recevez le bois ?\nQuand la caisse est prête ?\nQuand le camion part ?",
+    "answer": "Le bois est arrivé. Puis la caisse est fabriquée. Enfin, la caisse est expédiée vers le client."
+  },
+  "log-101-verification-v005-informatique-4": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Vous enregistrez le passage du colis 42 de A à B à 10 h. Quelles données permettent de retrouver ce mouvement ?",
+    "falc": "À 10 h, le colis 42 passe de A à B.\nÉcrivez les informations à garder dans le registre.",
+    "answer": "Colis 42, départ A, arrivée B, transfert à 10 h. J’ajoute la date du mouvement."
+  },
+  "log-101-verification-v005-terme-4": {
+    "theorySection": "Identifier et planifier les flux",
+    "normal": "Expliquez à un collègue ce qu’est un code-barres.",
+    "falc": "Vous voyez des barres sur une étiquette.\nQue peut lire le lecteur dans ces barres ?",
+    "answer": "Les barres représentent des données, par exemple le numéro du colis. Un lecteur transforme ces barres en données utilisables."
+  },
+  "log-101-verification-v005-relais-5": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Deux itinéraires demandent 6 h de marche. Le premier impose 2 h de relais et le second 30 min. Lequel est le plus rapide au total ?",
+    "falc": "Les deux trajets demandent 6 h de marche.\nSur le trajet A, vous attendez 2 h.\nSur le trajet B, vous attendez 30 minutes.\nQuel trajet finit en premier ?",
+    "answer": "Le trajet B dure 6 h 30. Le trajet A dure 8 h. B fait gagner 1 h 30."
+  },
+  "log-101-verification-v005-pierre-5": {
+    "theorySection": "1.1.2 La logistique et la construction des pyramides",
+    "normal": "Sur deux maquettes, les mêmes pierres pèsent 600 g avec le plateau A et 650 g avec le plateau B. Expliquez l’écart.",
+    "falc": "Vous pesez les mêmes pierres.\nAvec le plateau A, la balance indique 600 g.\nAvec le plateau B, elle indique 650 g.\nD’où viennent les 50 g de plus ?",
+    "answer": "Le plateau B pèse 50 g de plus que le plateau A. La masse des pierres reste la même."
+  },
+  "log-101-verification-v005-ravitaillement-5": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "La cuisine attend des vivres pour midi. Le convoi arrive à midi et doit encore être déchargé. Quel retard a été oublié ?",
+    "falc": "La cuisine a besoin des vivres à midi.\nLe camion arrive à midi.\nPourquoi les vivres ne sont-ils pas encore disponibles ?",
+    "answer": "Il faut encore décharger les vivres et les remettre à la cuisine. Le convoi doit arriver plus tôt."
+  },
+  "log-101-verification-v005-transformation-5": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Il faut 6 planches pour une caisse. Avec 14 planches, combien de caisses entières pouvez-vous fabriquer ? Combien de planches restent ?",
+    "falc": "Une caisse demande 6 planches.\nVous avez 14 planches.\nCombien de caisses complètes pouvez-vous faire ?\nCombien de planches reste-t-il ?",
+    "answer": "Je fabrique 2 caisses avec 12 planches. Il reste 14 − 12 = 2 planches."
+  },
+  "log-101-verification-v005-informatique-5": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Un lecteur saisit deux fois le code d’un même carton. Quel risque cela crée-t-il si le système ajoute une unité par lecture ?",
+    "falc": "Vous scannez deux fois le même carton.\nLe système ajoute un carton à chaque lecture.\nQuelle erreur voyez-vous dans le stock ?",
+    "answer": "Le système compte 2 cartons alors qu’il y en a 1. Il indique un carton de trop."
+  },
+  "log-101-verification-v005-terme-5": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Un conteneur passe du bateau au train puis au camion. Qu’est-ce qui reste identique pendant ces transferts ?",
+    "falc": "La marchandise voyage par bateau, par train et par camion.\nDans quoi reste-t-elle pendant ces trois trajets ?",
+    "answer": "Elle reste dans le même conteneur. Seul le moyen de transport change."
+  },
+  "log-101-verification-v005-relais-6": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Une caravane arrive au relais à 8 h 45 et repart à 9 h 15. Quelle durée ajoutez-vous au temps de marche ?",
+    "falc": "La caravane arrive à 8 h 45.\nElle repart à 9 h 15.\nCombien de minutes dure l’arrêt ?",
+    "answer": "30 minutes, de 8 h 45 à 9 h 15."
+  },
+  "log-101-verification-v005-pierre-6": {
+    "theorySection": "1.1.2 La logistique et la construction des pyramides",
+    "normal": "Pour une maquette, le chariot accepte 1 kg au maximum, support compris. Les pierres pèsent 900 g et le support 200 g. Vérifiez la charge.",
+    "falc": "Le chariot de la maquette peut porter 1 000 g.\nLes pierres pèsent 900 g.\nLe support pèse 200 g.\nPouvez-vous tout charger en une fois ? Pourquoi ?",
+    "answer": "Non. 900 + 200 = 1 100 g. La charge dépasse la limite de 100 g."
+  },
+  "log-101-verification-v005-ravitaillement-6": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Une équipe dispose de 60 min pour préparer des vivres. Elle attend les caisses vides pendant 15 min. Calculez le temps de préparation disponible.",
+    "falc": "Vous avez 60 minutes en tout.\nLes caisses vides arrivent après 15 minutes.\nCombien de minutes reste-t-il pour préparer les vivres ?",
+    "answer": "60 − 15 = 45 minutes."
+  },
+  "log-101-verification-v005-transformation-6": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Un atelier livre 5 lots de 4 caisses et 3 caisses séparées. Combien de caisses expédie-t-il ?",
+    "falc": "Vous chargez 5 lots de 4 caisses.\nVous ajoutez 3 caisses seules.\nCombien de caisses envoyez-vous en tout ?",
+    "answer": "5 × 4 + 3 = 23 caisses."
+  },
+  "log-101-verification-v005-informatique-6": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Chaque minute, 12 colis arrivent au poste de lecture et 10 sont enregistrés. Comment évolue la file d’attente ?",
+    "falc": "12 colis arrivent chaque minute.\nVous enregistrez 10 colis par minute.\nCombien de colis en plus attendent chaque minute ?",
+    "answer": "La file augmente de 12 − 10 = 2 colis par minute."
+  },
+  "log-101-verification-v005-terme-6": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "La caisse est terminée et doit rejoindre le client. Décrivez la distribution dans cet exemple.",
+    "falc": "La caisse est prête à l’atelier.\nComment arrive-t-elle chez le client ?\nComment s’appelle cette étape ?",
+    "answer": "L’atelier prépare l’envoi et fait livrer la caisse au client. C’est la distribution."
+  },
+  "log-101-verification-v005-terme-7": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Donnez un exemple de traitement automatique de l’information dans un dépôt.",
+    "falc": "Vous confirmez la sortie de 2 cartons.\nLe stock affichait 10 cartons.\nQue peut calculer le logiciel tout seul ?",
+    "answer": "Le logiciel retire les 2 cartons du stock et affiche 8 cartons. C’est un traitement automatique de l’information."
+  },
+  "log-101-verification-v005-terme-8": {
+    "theorySection": "Identifier et planifier les flux",
+    "normal": "L’atelier reçoit les planches au moment de les utiliser. Quel principe logistique reconnaissez-vous ?",
+    "falc": "Les planches arrivent juste avant la fabrication.\nL’atelier reçoit la quantité dont il a besoin.\nComment s’appelle cette organisation ?",
+    "answer": "Le juste-à-temps. Les produits arrivent au moment où on en a besoin et dans la quantité prévue."
+  },
+  "log-101-trous-v006-1": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Complétez la chaîne des activités anciennes. Après avoir chassé, on pouvait ___ la nourriture avant de la ___.",
+    "falc": "Complétez les deux mots.\nOn chassait pour obtenir de la nourriture.\nEnsuite, on pouvait la ___.\nEnfin, on pouvait la ___."
+  },
+  "log-101-trous-v006-2": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Complétez les étapes. L’___ fournit le bois. La ___ le transforme en caisse. La ___ livre la caisse au client.",
+    "falc": "Écrivez le nom de chaque étape.\nL’___ apporte le bois.\nLa ___ transforme le bois en caisse.\nLa ___ livre la caisse."
+  },
+  "log-101-trous-v006-3": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Retrouvez les deux marchandises. La route de la ___ reliait l’Asie à l’Europe. La résine fossile des bords de la Baltique s’appelle l’___.",
+    "falc": "Complétez les deux mots.\nLa route de la ___ reliait l’Asie et l’Europe.\nUne résine fossile venait de la mer Baltique.\nCette résine s’appelle l’___."
+  },
+  "log-101-verification-acquis-v008-1": {
+    "theorySection": "1.2.2 La route de l'ambre",
+    "normal": "Quelle est la nature de l’ambre et de quelle région provenait une partie de l’ambre échangé en Europe ?",
+    "falc": "Qu’est-ce que l’ambre ?\nPrès de quelle mer en trouvait-on en Europe ?",
+    "answer": "L’ambre est une résine fossile. On en trouvait notamment près de la mer Baltique."
+  },
+  "log-101-verification-acquis-v008-2": {
+    "theorySection": "Développer le rail à travers les Alpes",
+    "normal": "En quoi un tunnel de base facilite-t-il le franchissement des Alpes pour les trains de fret ?",
+    "falc": "Un train de marchandises traverse les Alpes.\nPourquoi est-il plus facile de passer par un tunnel situé plus bas ?",
+    "answer": "Le train monte moins haut et les pentes sont plus faibles. Cela facilite le transport de charges lourdes."
+  },
+  "log-101-frise-transport-v015": {
+    "theorySection": "1.3 Les grandes étapes de la logistique",
+    "normal": "Placez 1896 et 1956 aux deux endroits manquants de la frise des transports.",
+    "falc": "Lisez les événements sur la frise.\nIl manque deux années.\nÉcrivez 1896 et 1956 au bon endroit."
+  },
+  "log-101-frise-suivi-v015": {
+    "theorySection": "1.4 L’évolution de l’informatique",
+    "normal": "Complétez la frise du suivi des marchandises, du registre papier à la lecture du code-barres.",
+    "falc": "Au début, on écrivait les mouvements dans un cahier.\nComment les suit-on ensuite sur ordinateur et avec un lecteur ?\nComplétez la frise."
+  },
+  "log-101-verification-pdf-0282-v080": {
+    "theorySection": "1.3 Les grandes étapes de la logistique",
+    "normal": "Quelle invention a permis de déplacer une charge en la faisant rouler ?",
+    "falc": "Vous déplacez une charge sur un chariot.\nQuelle invention permet au chariot de rouler ?"
+  },
+  "log-101-verification-pdf-1732-v099": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Quel réseau commercial ancien reliait notamment la Chine à l’Europe par l’Asie centrale ?",
+    "falc": "Les marchands passaient par l’Asie centrale.\nQuel réseau reliait la Chine et l’Europe ?\nCochez la bonne réponse."
+  },
+  "log-101-verification-pdf-1733-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Nommez un produit courant fabriqué dans plusieurs pays. Quelle opération logistique faut-il organiser pour réunir ses pièces ?",
+    "falc": "Nommez un produit fabriqué avec des pièces de plusieurs pays.\nComment faire arriver les pièces au lieu de fabrication ?"
+  },
+  "log-101-verification-pdf-1734-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Quelle ville portuaire italienne jouait un rôle important dans les échanges au Moyen Âge ?",
+    "falc": "Au Moyen Âge, des bateaux de commerce arrivaient dans un grand port italien.\nCochez le nom de cette ville."
+  },
+  "log-101-verification-pdf-1735-v099": {
+    "theorySection": "1.2.2 La route de l'ambre",
+    "normal": "Indiquez, dans l’ordre, la région de départ et la région d’arrivée de l’ambre sur un trajet du nord au sud de l’Europe.",
+    "falc": "Les marchands transportaient l’ambre du nord au sud de l’Europe.\nDe quelle région partaient-ils ?\nDans quelle région arrivaient-ils ?"
+  },
+  "log-101-verification-pdf-1736-v099": {
+    "theorySection": "1.3 Les grandes étapes de la logistique",
+    "normal": "Associez chaque évolution de la logistique à la période correspondante.",
+    "falc": "Lisez une ligne à la fois.\nÉcrivez la période qui correspond à chaque événement."
+  },
+  "log-101-verification-pdf-1737-v099": {
+    "theorySection": "Développer le rail à travers les Alpes",
+    "normal": "Indiquez les deux territoires reliés par chaque col. Pour la Forclaz, prenez le col du Valais.",
+    "falc": "Observez les noms des cols.\nLa Forclaz est ici le col du Valais.\nQuels lieux chaque col relie-t-il ?\nComplétez le tableau."
+  },
+  "log-101-verification-pdf-1738-v099": {
+    "theorySection": "Développer le rail à travers les Alpes",
+    "normal": "À quelle époque la liaison du Gothard à travers les gorges des Schöllenen s’est-elle développée pour les mulets ?",
+    "falc": "Les mulets portaient des charges au Gothard.\nÀ quelle époque le passage s’est-il développé ?\nCochez la bonne période."
+  },
+  "log-101-verification-pdf-1740-v099": {
+    "theorySection": "Identifier et planifier les flux",
+    "normal": "Pourquoi le juste-à-temps réduit-il les stocks et quelle condition doit respecter le fournisseur ?",
+    "falc": "Les pièces arrivent quand l’atelier en a besoin.\nPourquoi gardez-vous moins de pièces en réserve ?\nQue doit faire le fournisseur pour éviter un arrêt ?"
+  },
+  "log-101-verification-pdf-1741-v099": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Pourquoi Martigny est-elle un carrefour pour le transport en Valais ? Précisez les directions possibles.",
+    "falc": "Vous partez de Martigny avec des marchandises.\nQuelle vallée pouvez-vous suivre ?\nVers quels autres passages pouvez-vous aller ?"
+  },
+  "log-101-verification-pdf-1743-v099": {
+    "theorySection": "Développer le rail à travers les Alpes",
+    "normal": "Quel col relie historiquement le nord et le sud au centre des Alpes suisses ?",
+    "falc": "Quel col permet de passer du canton d’Uri au Tessin ?\nCochez son nom."
+  },
+  "log-101-verification-pdf-1744-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Que signifie le sigle OMC dans le commerce international ?",
+    "falc": "Vous lisez les lettres OMC.\nCochez le nom complet de cette organisation."
+  },
+  "log-101-verification-pdf-1745-v099": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Donnez un exemple de norme commune à plusieurs pays qui facilite le transport des marchandises.",
+    "falc": "Des marchandises passent d’un pays à l’autre.\nQuelle règle commune facilite leur transport ?\nDonnez un exemple."
+  },
+  "log-101-verification-pdf-1746-v099": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Indiquez l’année du débarquement de Normandie et expliquez à quoi servaient les chariots élévateurs dans les dépôts.",
+    "falc": "En quelle année a eu lieu le débarquement de Normandie ?\nÀ quoi servaient les chariots élévateurs dans les dépôts ?"
+  },
+  "log-101-verification-pdf-1747-v099": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Remettez dans le temps l’emploi de la logistique par les armées et sa diffusion dans les entreprises.",
+    "falc": "Qui a utilisé la logistique en premier, les armées ou les entreprises ?\nQuand s’est-elle répandue dans les entreprises ?"
+  },
+  "log-101-verification-pdf-1749-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Expliquez comment les liaisons maritimes de Venise favorisaient le commerce au Moyen Âge.",
+    "falc": "Au Moyen Âge, de nombreux bateaux arrivaient à Venise.\nPourquoi ce port était-il important pour vendre et acheter des produits ?"
+  },
+  "log-101-verification-pdf-1750-v099": {
+    "theorySection": "1.2.2 La route de l'ambre",
+    "normal": "Nommez la route européenne liée à une résine fossile, puis précisez la matière transportée.",
+    "falc": "Une ancienne route porte le nom d’une résine fossile.\nÉcrivez le nom de cette route.\nÉcrivez ensuite le nom de la matière transportée."
+  },
+  "log-101-verification-pdf-1751-v099": {
+    "theorySection": "1.1 Activités logistiques",
+    "normal": "Quelle activité logistique ancienne permettait de garder de la nourriture pour l’hiver ?",
+    "falc": "En été, on récoltait des céréales.\nQue faisait-on pour en avoir encore en hiver ?"
+  },
+  "log-101-verification-pdf-1752-v099": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Décrivez un effet des transports sur l’environnement et une façon de le réduire.",
+    "falc": "Les marchandises voyagent de plus en plus loin.\nQuel problème cela peut-il poser pour l’environnement ?\nQue pouvez-vous faire pour le réduire ?"
+  },
+  "log-101-verification-pdf-1754-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Citez deux anciens réseaux terrestres qui servaient au commerce en Europe ou en Asie.",
+    "falc": "Les marchands transportaient leurs produits par la terre.\nÉcrivez les noms de deux anciennes routes commerciales."
+  },
+  "log-101-verification-pdf-1755-v099": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Quel auteur suisse né à Payerne a étudié la logistique des armées au XIXe siècle ?",
+    "falc": "Un auteur suisse est né à Payerne.\nIl a étudié les déplacements et les besoins des armées.\nCochez son nom."
+  },
+  "log-101-verification-pdf-1756-v099": {
+    "theorySection": "1.3 Les grandes étapes de la logistique",
+    "normal": "Pour chacun des quatre événements suisses, indiquez l’année ou le siècle correspondant.",
+    "falc": "Lisez les quatre événements.\nPour chaque ligne, écrivez l’année ou le siècle."
+  },
+  "log-101-verification-pdf-1758-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Expliquez pourquoi des marchands parcouraient de longues distances pour échanger des produits.",
+    "falc": "Les marchands voyageaient parfois très loin.\nQue pouvaient-ils trouver ailleurs ?\nPourquoi revendre ces produits chez eux ?"
+  },
+  "log-101-verification-pdf-1759-v099": {
+    "theorySection": "1. Histoire de la logistique",
+    "normal": "Associez les mots grecs et le mot français à leurs sens respectifs.",
+    "falc": "Lisez les trois mots du tableau.\nÉcrivez ce que chaque mot veut dire."
+  },
+  "log-101-verification-pdf-1761-v099": {
+    "theorySection": "1.1.1 La logistique en temps de guerre",
+    "normal": "Citez deux tâches de logistique qui aidaient une armée à se déplacer et à se ravitailler.",
+    "falc": "Une armée se déplace pendant plusieurs jours.\nQuelles tâches faut-il organiser pour l’aider ?\nDonnez deux exemples."
+  },
+  "log-101-verification-pdf-1762-v099": {
+    "theorySection": "1.2.1 La Route de la Soie",
+    "normal": "Décrivez le trajet des échanges terrestres sur les routes de la soie, de l’Asie orientale vers l’ouest.",
+    "falc": "D’où partaient les marchandises en Asie ?\nPar quelles régions passaient-elles pour aller vers l’ouest ?"
+  },
+  "log-101-verification-pdf-1763-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Expliquez la mondialisation en prenant le point de vue du commerce des marchandises.",
+    "falc": "Les pays achètent et vendent de plus en plus de produits entre eux.\nQue veut dire « mondialisation » pour ces échanges ?"
+  },
+  "log-101-verification-pdf-1764-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Nommez trois risques liés à l’augmentation des échanges de marchandises dans le monde.",
+    "falc": "Les marchandises circulent de plus en plus entre les pays.\nQuels problèmes peuvent apparaître ?\nDonnez trois exemples différents."
+  },
+  "log-101-verification-pdf-1765-v099": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Citez deux entreprises suisses qui assurent le transport ou la distribution de marchandises.",
+    "falc": "Quelles entreprises transportent ou livrent des marchandises en Suisse ?\nÉcrivez deux noms."
+  },
+  "log-101-verification-pdf-1767-v099": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Identifiez le matériel de transport sur la photo et indiquez deux de ses avantages.",
+    "falc": "Observez la photo.\nComment s’appelle cet objet ?\nDonnez deux avantages pour transporter des marchandises."
+  },
+  "log-101-verification-pdf-1769-v099": {
+    "theorySection": "Identifier et planifier les flux",
+    "normal": "Qu’est-ce qui caractérise un produit de haute technologie ?",
+    "falc": "On dit qu’un produit est « high-tech ».\nQue veut dire « haute technologie » ?"
+  },
+  "log-101-verification-pdf-1771-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Donnez un effet des échanges mondiaux sur les achats, un sur l’information et un sur l’emploi.",
+    "falc": "Les échanges entre pays changent la vie de tous les jours.\nDonnez un exemple pour les achats.\nPuis un pour les informations.\nEnfin, un pour le travail."
+  },
+  "log-101-verification-pdf-1773-v099": {
+    "theorySection": "1.3 Les grandes étapes de la logistique",
+    "normal": "Lors de la séparation des PTT en 1998, quelle activité a été confiée à Swisscom ?",
+    "falc": "En 1998, les PTT se séparent en deux entreprises.\nQuelle activité revient à Swisscom ?\nCochez la bonne réponse."
+  },
+  "log-101-verification-pdf-1774-v099": {
+    "theorySection": "1.3 Les grandes étapes de la logistique",
+    "normal": "Associez chaque événement suisse à sa date. Distinguez la création d’une entreprise de son début d’activité.",
+    "falc": "Lisez chaque événement suisse.\nCherchez la date demandée.\nÉcrivez-la sur la bonne ligne du tableau."
+  },
+  "log-101-verification-pdf-1775-v099": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Donnez deux exemples de changements à prévoir pour organiser les livraisons entre plusieurs pays.",
+    "falc": "Vos fournisseurs travaillent dans plusieurs pays.\nQue devez-vous prévoir pour organiser les livraisons ?\nDonnez deux exemples."
+  },
+  "log-101-verification-pdf-1776-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Expliquez deux changements possibles pour l’emploi quand une entreprise travaille dans plusieurs pays.",
+    "falc": "Une entreprise travaille dans plusieurs pays.\nQu’est-ce qui peut changer pour les emplois ?\nDonnez deux exemples différents."
+  },
+  "log-101-verification-pdf-1779-v099": {
+    "theorySection": "Identifier et planifier les flux",
+    "normal": "Quel effet une meilleure organisation des trajets et du stockage peut-elle avoir sur les coûts de l’entreprise ?",
+    "falc": "Une entreprise évite des trajets inutiles.\nElle range mieux les marchandises.\nQue peut-il se passer pour les dépenses ?"
+  },
+  "log-101-verification-pdf-1792-v099": {
+    "theorySection": "1.2 Produits commerciaux et circuits commerciaux",
+    "normal": "Comment reconnaissez-vous un pays industrialisé au rôle de l’industrie dans son économie ?",
+    "falc": "Qu’est-ce qu’un pays industrialisé ?\nExpliquez la place de l’industrie dans ce pays."
+  },
+  "log-101-verification-pdf-0016-v113": {
+    "theorySection": "Coordonner les modes et les sites",
+    "normal": "Dans la région de Bâle, nommez la gare où l’on trie les wagons puis l’aéroport utilisé pour le fret.",
+    "falc": "Des marchandises arrivent à Bâle.\nDans quelle gare trie-t-on les wagons ?\nDe quel aéroport peut partir la marchandise ?"
+  }
+}

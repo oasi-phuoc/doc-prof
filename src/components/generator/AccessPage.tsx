@@ -7,8 +7,8 @@ import { onlineLogistiquePath } from '@/logistique-online/model'
 import { loginStudent } from '@/logistique-online/student-api'
 
 const tabs = [
-  ['login', 'Mon compte'],
   ['legacy', 'Admin'],
+  ['login', 'Mon compte'],
   ['logistique', 'Admin LOG'],
   ['student', 'Élève LOG'],
 ] as const

@@ -15,7 +15,7 @@ export function LogistiqueResponseEditor({ response, onChange }: {
     </label>
   )
   return <>
-    <label className="libre-field is-line">
+    {response.markers ? <p>Repères du schéma · {response.markers.join(', ')}</p> : <label className="libre-field is-line">
       <span>Réponses à numéroter</span>
       <NumberEntry className="libre-line-input" min={2} max={8} value={response.answers.length} onChange={(event) => {
         const count = event.target.valueAsNumber
@@ -23,7 +23,7 @@ export function LogistiqueResponseEditor({ response, onChange }: {
           onChange({ ...response, answers: Array.from({ length: count }, (_, index) => response.answers[index] ?? '') })
         }
       }} />
-    </label>
+    </label>}
     <label className="libre-field is-line">
       <span>Colonnes de réponses</span>
       <select className="libre-line-input" value={response.columns ?? 1} onChange={(event) =>
@@ -40,7 +40,7 @@ export function LogistiqueResponseEditor({ response, onChange }: {
       </select>
     </label>
     {response.answers.map((answer, index) => <label key={index} className="libre-field is-line">
-      <span>Réponse {index + 1}</span>
+      <span>Réponse {response.markers?.[index] ?? index + 1}</span>
       <input className="libre-line-input" value={answer} onChange={(event) =>
         onChange({ ...response, answers: response.answers.with(index, event.target.value) })} />
     </label>)}

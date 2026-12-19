@@ -1,0 +1,61 @@
+.fle-activity.fle-identity {
+  --iv-blue: #184e77;
+  --iv-ink: #492475;
+  --iv-line: #98b8ce;
+  gap: 5mm;
+  line-height: 1.35;
+}
+.fle-identity h3, .fle-identity :is(figcaption,.iv-alphabet,.iv-numbers,.iv-table,.iv-lines) b {
+  color: var(--iv-blue);
+}
+.fle-identity .iv-note {
+  border-left: 1mm solid var(--iv-blue);
+  background: #f0f6fb;
+  padding: 3mm 4mm;
+}
+.fle-identity .iv-intro { display: grid; grid-template-columns: 55mm 1fr; gap: 6mm; align-items: center; }
+.fle-identity .iv-intro img { height: 47mm; }
+.fle-identity .iv-map { height: 94mm; }
+.fle-identity .iv-list { display: grid; gap: 3mm; }
+.fle-identity .iv-alphabet, .fle-identity .iv-numbers, .fle-identity .iv-objects,
+.fle-identity .iv-jobs, .fle-identity .iv-quiz {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4mm;
+}
+.fle-identity .iv-alphabet { grid-template-columns: repeat(7, 1fr); font-size: 17pt; }
+.fle-identity .iv-alphabet span { white-space: nowrap; }
+.fle-identity .iv-numbers { gap: 2mm 5mm; }
+.fle-identity .iv-numbers p { padding-bottom: 1mm; border-bottom: .3mm solid var(--iv-line); }
+.fle-identity .iv-numbers b { display: inline-block; width: 11mm; }
+.fle-identity .iv-tens { grid-template-columns: 1fr 1fr; }
+.fle-identity .iv-table p, .fle-identity .iv-lines p {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: .3mm solid var(--iv-line);
+  gap: 4mm;
+  padding: 2.5mm 0;
+}
+.fle-identity .iv-lines p { grid-template-columns: 3fr 4fr; }
+.fle-identity[data-identity="alphabetWords"] .iv-table p { grid-template-columns: 20mm 1fr 55mm; padding: 1.5mm 0; }
+.fle-identity .iv-objects { row-gap: 9mm; }
+.fle-identity .iv-objects img { height: 53mm; }
+.fle-identity .iv-jobs { grid-template-columns: 1fr 1fr; gap: 6mm; }
+.fle-identity .iv-jobs img { height: 46mm; }
+.fle-identity .iv-jobs p { font-size: 13pt; }
+.fle-identity .iv-practice { display: grid; gap: 3mm; }
+.fle-identity .iv-practice p { display: flex; align-items: end; gap: 4mm; }
+.fle-identity .fv-blank {
+  display: inline-block;
+  min-height: 10mm;
+  border-bottom: 1px solid var(--iv-ink);
+  font-weight: 700;
+  color: var(--iv-ink);
+  flex: 1;
+}
+.fle-identity .iv-quiz img { height: 36mm; }
+.fle-identity .iv-quiz .fv-blank { min-width: 50mm; }
+.fle-identity .iv-matching { display: grid; grid-template-columns: 10mm 1fr 45mm; gap: 3mm; align-items: end; }
+.fle-identity .iv-matching .fv-blank:first-child { text-align: center; }
+.fle-identity[data-identity="languageQuiz"] .iv-note { margin-bottom: 2mm; }
+.fle-activity.fle-identity[data-identity="jobQuiz"] { gap: 3mm; }

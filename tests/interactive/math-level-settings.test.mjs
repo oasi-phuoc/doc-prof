@@ -1288,7 +1288,21 @@ test('the original drawings follow Theory I and replace saved generic dot scenes
     libreItems: [{ layout: 'picture-math', answer: 'Fusée', counting: { kind: 'dots', scene: 2 } }] }
   assert.equal(pageBlocks(legacy)[0].exerciseType, CONNECT_NUMBERS)
   const drawings = ['cerf-volant', 'elephant', 'poney', 'renard-foret', 'vache']
-  assert.deepEqual(mathTopicVariants(CONNECT_NUMBERS).map(variant => variant.numberDrawingTemplateId).sort(), drawings)
+  assert.deepEqual(mathTopicVariants(CONNECT_NUMBERS), [{}])
+  const config = setPageBlock(legacy, 0, {})
+  const fox = buildWorksheets([config], 42)[0].items[0]
+  assert.equal(fox.numberDrawing.id, 'renard-foret')
+  const editor = textExerciseEditor(fox, CONNECT_NUMBERS)
+  assert.equal(editor.controls[0].options.length, 5)
+  const kite = editor.change(0, 2)
+  assert.equal(kite.numberDrawing.id, 'cerf-volant')
+  const pair = { ...config, count: 2, libreId: 'dessins', libreItems: [
+    { ...fox, libreId: 'fox' }, { ...kite, libreId: 'kite' },
+  ] }
+  const redrawn = rerollFlatActivity(pair, 0, 0, 42, 483, new Set(), 'kite')
+  assert.deepEqual(redrawn.libreItems[0], pair.libreItems[0])
+  assert.equal(redrawn.libreItems[1].numberDrawing.id, kite.numberDrawing.id)
+  assert.notEqual(redrawn.libreItems[1].numberDrawing.first, kite.numberDrawing.first)
   for (const numberDrawingTemplateId of drawings) {
     for (const numberDrawingMode of ['consecutive', 'gaps']) {
       const config = setPageBlock(legacy, 0, { numberDrawingTemplateId, numberDrawingMode })

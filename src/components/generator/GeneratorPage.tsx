@@ -1,7 +1,7 @@
+import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { mergeActivityLayout } from '@/math/activity-spacing'
 import { WorksheetMarginsFields } from './WorksheetMarginsFields'
 import type { WorksheetSettingsScope } from './FreeNumberControls'
-import { logistiquePqStandaloneDocuments } from '@/logistique-pq/catalog'
 import { GeneratorMobileToolbar, useGeneratorMobile } from './GeneratorMobileToolbar'
 import { moveActivity } from './activity-order'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
@@ -9,7 +9,7 @@ import { previewTarget, type PreviewEdit } from './preview-edit'
 import type { ActivitySection } from './ActivitySections'
 import { GeneratorWorkspace } from './GeneratorWorkspace'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import { isLogistiqueDomain } from '@/logistique/catalog'
+import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { worksheetOutputStatus } from './worksheet-output-status'
 import { OperationProgressDialog } from '@/components/OperationProgressDialog'
@@ -152,7 +152,10 @@ export function GeneratorPage({
   const [editableHalf, setEditableHalf] = useState<'left' | 'right'>('left')
   const [mode, setMode] = useState<PreviewMode>('student')
   const [institutional, setInstitutional] = useState<InstitutionalHeader>(() => {
-    const defaults = { ...DEFAULT_INSTITUTIONAL, sheetDate: currentSheetDate() }
+    const domain = pages[0]?.domain ?? initialDomain
+    const defaults = { ...DEFAULT_INSTITUTIONAL, sheetDate: currentSheetDate(),
+      ...(isFleDomain(domain) ? { course: 'Français' } : {}),
+      ...(isLogistiqueDomain(domain) || domain === LOGISTIQUE_PQ_DOMAIN ? { course: 'Logistique' } : {}) }
     if (openedFiche) return { ...defaults, ...openedFiche.recipe.institutional }
     if (initialSeries) return { ...defaults, course: 'Français', documentTitle: initialSeries.title }
     return defaults
@@ -721,7 +724,8 @@ export function GeneratorPage({
     buildValidationActivity: (recipes, index, position) => {
       const cache = { ...buildCaches.main }
       const sheets = buildWorksheets(recipes, seed, pointsPerQuestion, logisticsLayout, cache)
-      return recipes[index]?.domain === 'santé'
+      const recipe = recipes[index]
+      return recipe && fleSourceDomain(recipe.domain, pageBlocks(recipe)[position]?.exerciseType ?? '') === 'santé'
         ? cache.pages[index]?.activities[position]?.result ?? null
         : blockItemsForConfig(sheets, index, position)
     },
@@ -950,9 +954,13 @@ export function GeneratorPage({
   }
 
   const documentDomain = pages[0]?.domain ?? activePage.domain
-  const automaticLogistiqueTitle = useMemo(() => isLogistiqueDomain(documentDomain)
-    ? logistiqueDocumentTitle(previewSource ?? pages, evalMode, evalMode) : undefined,
-  [documentDomain, pages, previewSource, evalMode])
+  const automaticLogistiqueTitle = useMemo(() => {
+    if (!isLogistiqueDomain(documentDomain)) return
+    const source = previewSource ?? pages
+    const first = source[0]
+    if (first && source.length === 1 && !first.extraBlocks?.length && logistiqueType(first.exerciseType)?.kind === 'atelier') return
+    return logistiqueDocumentTitle(source, evalMode, evalMode)
+  }, [documentDomain, pages, previewSource, evalMode])
   const printInstitutional = useMemo(() => mathAssessment?.custom ? {
     ...institutional, documentTitle: `${institutional.documentTitle.trim() || mathAssessment.title} · Évaluation personnalisée`,
   } : automaticLogistiqueTitle && !institutional.documentTitle.trim()
@@ -1068,8 +1076,6 @@ export function GeneratorPage({
   const assessmentGroups = mathAssessment?.custom ? mathAssessmentBlockGroups(activePage) : []
   const assessmentGroup = assessmentGroups.findIndex((group) => group.includes(safeBlockIndex))
 
-  const canDrawActivity = activeProfile !== 'theorie' && activeProfile !== 'informations-tcf' &&
-    !logistiquePqStandaloneDocuments.has(activeBlock.exerciseType)
   const fixedOrder = ctx.isTpmLike || assessment || activePage.domain === 'tpf' && pages.some(page => tpfPlacementTask(page.exerciseType))
   const canOrderPages = assessment ? assessment.custom && pageIndex > 0 && pages.length > 2 : !fixedOrder && pages.length > 1
   const canOrderBlocks = assessment ? assessment.custom && pageIndex > 0 && assessmentGroups.length > 1
@@ -1285,7 +1291,7 @@ export function GeneratorPage({
             const config = Number.isInteger(hit.configIndex) ? hit.configIndex : pageIndex
             if (!pages[config] || !pageBlocks(pages[config])[hit.blockIndex] ||
                 (placeCoordinates && config === pageIndex && hit.blockIndex === safeBlockIndex &&
-                (event.target as Element).closest('.layout-coord, .layout-symmetry-grid'))) return
+                (event.target as Element).closest('.layout-coord .coord-grid, .layout-symmetry-grid'))) return
             if (config !== pageIndex) selectConfigPage(config)
             layoutTriggerRef.current = null
             if (doubleA5) setEditableHalf(hit.half)
@@ -1340,26 +1346,18 @@ export function GeneratorPage({
               <SheetSettings {...sheetSettings} showChromeControls={false} />
             </>}
             sheetChrome={<>
-              <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false} />
+              <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false}
+                pqHeader={activePage.domain === LOGISTIQUE_PQ_DOMAIN ? institutional.showPqHeader === true : undefined}
+                onPqHeaderChange={showPqHeader => setInstitutional(current => ({ ...current, showPqHeader }))} />
               <FooterFields {...footerFields} />
             </>}
-            activityActions={
-              (canInsertTheory || canDrawActivity) && (
+            activityActions={canInsertTheory && (
               <div className="worksheet-draw-actions" role="group" aria-label="Actions de l’activité">
-                {canDrawActivity && (
-                  <button type="button" className="button small secondary"
-                    disabled={!canRegenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined)}
-                    onClick={() => regenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined, undefined, true)}>
-                    Régénérer cet exercice
-                  </button>
-                )}
-                {canInsertTheory && (
-                  <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
-                    Ajouter la théorie avant l’exercice
-                  </button>
-                )}
-              </div>)
-            }
+                <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
+                  Ajouter la théorie avant l’exercice
+                </button>
+              </div>
+            )}
             movement={(canOrderBlocks || canOrderPages) && <section className="activity-layout-group">
               <h4>Ordre dans la fiche</h4>
               {canOrderBlocks && <div className="activity-move-controls" role="group" aria-label="Ordre des exercices">

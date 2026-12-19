@@ -1,3 +1,4 @@
+import { FrameNumber } from './math-frame-number'
 import { columnItem, fmt } from '@/math/column-arith'
 import { ADDITION_CARRY_TYPE, RULER_SEGMENT_TYPE, rulerUnitInMm, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
 import { renderMathInstruction } from '@/components/sheet-copy'
@@ -73,6 +74,7 @@ export function RulerMeasurementRow({ segment, prompt, mode }: {
     <div className="math-ruler-measurement">
       <RulerSegmentFigure segment={segment} fullWidth />
       <span className="math-ruler-answer" aria-label={mode === 'answers' ? `${length} ${unit}` : `Réponse en ${unit}`}>
+        <FrameNumber />
         {mode === 'answers' && <strong>{length}</strong>}
       </span>
       <span>{unit}</span>

@@ -56,12 +56,20 @@ export function UnlockedQuestionsRefresh({ onClick, label = 'Régénérer les qu
 
 export const ActivityQuestionsContext = createContext<{
   target: HTMLElement | null
+  instructionTarget: HTMLElement | null
   block?: WorksheetBlock
   selected: ReadonlySet<string>
   toggle: (key: string) => void
   open: (key: string) => void
   keepQuestions: (group: string, keys: readonly string[]) => void
 } | null>(null)
+
+// La consigne suit les sélecteurs de questions, juste avant les réglages du corrigé.
+export function ActivityInstruction({ children }: { children: ReactNode }) {
+  const context = useContext(ActivityQuestionsContext)
+  if (!context) return children
+  return context.instructionTarget && createPortal(children, context.instructionTarget)
+}
 
 export function ActivityQuestions<T>({ items, question, children, as: List = 'ul', className, numbered = true, selectionActions, vocabulary, objects, audio }: {
   items: readonly T[]
@@ -102,6 +110,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
   }
   if (!rows.length) return null
 
+  const singleQuestion = rows.length === 1 && !objects && !vocabulary
   const selected = rows.filter(({ key }) => context.selected.has(key))
   const audioBlock = context.block && hasMathAudioPrompts(context.block.exerciseType) ? context.block : undefined
   const showActions = rows.some(row => row.actions && Object.values(row.actions).some(Boolean))
@@ -111,10 +120,11 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
         {rows.map(({ key, id, number, locked, toggleLock, actions, item, index }) => (
           <div key={key} className="activity-question-control">
             <div className="activity-question-button" data-selected={context.selected.has(key)}>
-              <button type="button" className="activity-question-number" aria-label={`${itemLabel} ${number}`}
-                data-question-key={objects ? undefined : key} data-question-index={index} data-question-id={id}
+              <button type="button" className={singleQuestion ? 'activity-question-number is-single' : 'activity-question-number'}
+                aria-label={singleQuestion ? 'Modifier' : `${itemLabel} ${number}`}
+                data-question-key={key} data-question-object={objects ? true : undefined} data-question-index={index} data-question-id={id}
                 title={`Modifier · ${itemLabel} ${number}`} aria-expanded={context.selected.has(key)} aria-controls="activity-options-panel"
-                onClick={() => objects || vocabulary ? context.open(key) : context.toggle(key)}>{rows.length === 1 && !objects && !vocabulary ? 'Modifier la question' : number}</button>
+                onClick={() => objects || vocabulary ? context.open(key) : context.toggle(key)}>{singleQuestion ? 'Modifier' : number}</button>
               {toggleLock && (
                 <button type="button" className="activity-question-lock" aria-label={`Verrou de la question ${number}`}
                   aria-pressed={Boolean(locked)} title={locked ? `Déverrouiller la question ${number}` : `Verrouiller la question ${number}`}

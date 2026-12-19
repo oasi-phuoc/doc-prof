@@ -6,6 +6,8 @@ import { IsometryBlock } from './item-view/isometry'
 import { renderActivityPrompt, renderMathInstruction } from '@/components/sheet-copy'
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
 import { AliciaVocaView } from './item-view/alicia-voca'
+import { hasSeparateAnswerFrame } from './item-view/math-answer-frame'
+import { FrameNumber, ItemContent } from './item-view/math-frame-number'
 import { WorksheetPracticeView } from './item-view/worksheet-practice'
 import { ReadingChartView } from './item-view/reading-chart'
 import { MentalPracticeView } from './item-view/mental-practice'
@@ -144,7 +146,6 @@ export const ItemView = memo(function ItemView({
   assessmentPoints,
   itemLabel,
   seriesNumber,
-  cscProblemMarking,
   numberedSeries = false,
   centerColumnCalculation = false,
   hideNumber: hideNumberOverride = false,
@@ -208,7 +209,6 @@ export const ItemView = memo(function ItemView({
   itemLabel?: string
   /** Bandeau de série pour le rangement et la logique du TCM CSC. */
   seriesNumber?: number
-  cscProblemMarking?: string
   numberedSeries?: boolean
   centerColumnCalculation?: boolean
   hideNumber?: boolean
@@ -409,9 +409,11 @@ export const ItemView = memo(function ItemView({
     item.layout === 'audio-dictation' ||
     item.layout === 'societe-support'
     || item.layout === 'csc-task' && item.cscTask?.kind !== 'operator'
-  const itemNumber = item.coordScene || santeNumberInside || (hideNumber && itemLabel === undefined) || seriesNumber !== undefined
+  const questionLabel = item.coordScene || santeNumberInside || (hideNumber && itemLabel === undefined) || seriesNumber !== undefined
     ? null
-    : <div className="item-number">{itemLabel ?? (grammarPart?.kind === 'question' ? grammarPart.number : index + 1)}.</div>
+    : itemLabel ?? (grammarPart?.kind === 'question' ? grammarPart.number : index + 1)
+  const hasAnswerFrame = mathInstructions && questionLabel !== null && hasSeparateAnswerFrame(item, Boolean(isDraftPad))
+  const itemNumber = hasAnswerFrame || questionLabel === null ? null : <div className="item-number">{questionLabel}.</div>
   const numberBesideAlgebra = centerAlgebraNumber && item.layout === 'algebra' && item.cscTask?.kind !== 'problem'
   const hasFalcWording = (item.logistiqueWording && item.logistiqueWording.falc === item.prompt) ||
     item.logistiqueTable?.questions?.some(({ wording, prompt }) => wording?.falc === prompt && wording.falc !== wording.normal)
@@ -477,7 +479,7 @@ export const ItemView = memo(function ItemView({
       {pageBreakInPreview && pageBreakChip}
       {tcfFormsOnSheet && tcfFormIcons}
       {item.priorityResponse !== 'rewrite' && item.layout !== 'equation' && !numberBesideAlgebra && itemNumber}
-      <div className="item-content">
+      <ItemContent frameNumber={hasAnswerFrame ? questionLabel : null}>
         {item.aliciaVoca && <AliciaVocaView word={item.aliciaVoca} />}
         {item.logistiqueNarrative && <p className="logistique-narrative-passage">{item.logistiqueNarrative}</p>}
         {assessmentPoints && <p className="logistique-assessment-points">{assessmentPoints}</p>}
@@ -550,7 +552,7 @@ export const ItemView = memo(function ItemView({
           <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} mathInstructions={mathInstructions} />
         ))}
         {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} questionPadding={coordQuestionPadding} />}
-        {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} marking={cscProblemMarking} />}
+        {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} />}
         {item.layout === 'algebra' && item.cscTask?.kind !== 'problem' && (
           <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid}
             number={numberBesideAlgebra ? itemNumber : undefined} />
@@ -695,12 +697,12 @@ export const ItemView = memo(function ItemView({
           <div
             className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`}
             aria-label="Zone de brouillon"
-          />
+          ><FrameNumber /></div>
         ) : null}
         {mode === 'answers' && assessmentPoints && item.logistiqueAssessment?.criteria && (
           <p className="logistique-assessment-criteria">{item.logistiqueAssessment.criteria}</p>
         )}
-      </div>
+      </ItemContent>
     </div>
   )
 }, (previous, next) => {

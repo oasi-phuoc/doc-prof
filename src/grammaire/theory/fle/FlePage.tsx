@@ -1,6 +1,14 @@
+import { isIdentityPage } from '@/fle/vocabulaire/identite'
+import { IdentityPageView } from '@/fle/vocabulaire/IdentityPage'
+import { HealthSheet } from '@/fle/HealthPage'
+import { isFamilyPage } from '@/fle/vocabulaire/famille'
+import { FamilyPageView } from '@/fle/vocabulaire/FamilyPage'
+import { healthUnits, isHealthPage } from '@/fle/health-units'
+import { isPilotPage, people, personFor } from '@/fle/enchante/inscription'
+import { PilotPageView, RegistrationGuide } from '@/fle/enchante/RegistrationPage'
 import type { ReactNode } from 'react'
 import { choices, pages, type Course, type Page, type Sheet } from './course'
-import { FleTheorySheet } from './FleTheorySheet'
+import { FleTheorySheet, type FleFace } from './FleTheorySheet'
 import './fle-page.css'
 
 export type PageProps = {
@@ -10,6 +18,8 @@ export type PageProps = {
   correction: boolean
   variant: number
   focus?: string
+  registrationId?: string
+  face?: FleFace
 }
 
 function Box({ title, children }: { title: string; children: ReactNode }) {
@@ -127,7 +137,17 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
 
 export function FlePage(props: PageProps) {
   const { page, lesson, sheet, correction } = props
-  if (page === 'theory') return <FleTheorySheet sheet={sheet} />
+  if (isIdentityPage(page)) return <IdentityPageView page={page} correction={correction} />
+  if (isFamilyPage(page)) return <FamilyPageView page={page} correction={correction} />
+  if (isHealthPage(page) || (page === 'guide' && healthUnits[lesson.id])) {
+    return <HealthSheet lesson={lesson} page={page} correction={correction}/>
+  }
+  if (isPilotPage(page)) return <PilotPageView page={page} person={people[0]!} correction={correction}/>
+  if (lesson.id === 'a1-l01' && page === 'guide') {
+    const person = props.registrationId ? personFor(props.registrationId) : people[0]
+    if (person) return <RegistrationGuide person={person}/>
+  }
+  if (page === 'theory') return <FleTheorySheet sheet={sheet} face={props.face} />
   const title = page === 'scenes' || page === 'text' || page === 'write' ? sheet.titre : lesson.title
   return <article className={`fle-activity fle-${page}`} lang="fr">
     <header>

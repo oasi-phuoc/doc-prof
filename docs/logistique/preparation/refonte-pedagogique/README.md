@@ -1,6 +1,61 @@
 # Refonte pédagogique de Logistique AFP et CFC
 
-Ce dossier prépare la refonte. La [banque active](../../../../src/logistique/approved-banks.ts) reste intacte. Le point de départ est la publication `logistique-plans-3d-modules-v150`. Les [activités proposées](activites.json) sont des brouillons à relire avec les personnes du métier et à essayer en classe.
+La [banque active](../../../../src/logistique/approved-banks.ts) conserve les anciennes publications pour rouvrir les fiches. Les [activités proposées](activites.json) restent à relire avec des professionnels et à essayer en classe.
+
+## Théorie FALC et questions de vérification
+
+La version 153 reprend la présentation du module 101 pour les 91 cours CFC, les 63 cours AFP et les 11 compléments **FALC Stockage**. Choisissez **Théorie → FALC** pour créer une nouvelle fiche. Le haut de la page indique le module et le diplôme. Chaque page présente une notion du métier, une illustration ou un schéma, un exemple sur fond vert et un point de vigilance sur fond orange. Les mots expliqués figurent près du texte qui les utilise.
+
+Dans le module 101, le schéma et les six photos du tableau **Avant / Maintenant** restent sur la même page. Les pages suivantes montrent des trajets, des dates et des gestes du métier. Dans les autres modules, les schémas montrent notamment l’ordre des opérations, les quantités à comparer et le choix des lots.
+
+Dans **Version de la théorie**, choisissez **Normal** ou **FALC**. Les anciennes fiches en version résumée s’ouvrent en version normale. Si un complément existe, choisissez-le dans **Complément du cours**. Pour utiliser la présentation illustrée, créez une nouvelle fiche en FALC.
+
+- [Les sept pages du module 101](../../../../src/logistique/banks/falc/histoire-v153.json)
+- [Les exemples, les points de vigilance et les schémas par notion](../../../../src/logistique/banks/falc/pratique-v153.json)
+
+La version 154 reprend les **148 questions de vérification** des modules 100 et 101 pour les deux diplômes. Dans **Vérification des connaissances**, choisissez le texte en français courant ou en FALC. Le module 100 propose 52 questions sur le travail au dépôt et la façon de réviser. Le module 101 en propose 96 sur l’histoire, les transports et le suivi des marchandises. Les exercices sur les maquettes et les durées utilisent des données fictives. Les questions notées gardent leur barème. Les fiches enregistrées avec une ancienne version gardent leurs consignes.
+
+La [version 155](../../../../src/logistique/banks/verifications-flux-v155.json) reprend **220 questions** en français courant et en FALC, pour les deux diplômes.
+
+| Module | Questions revues | Exemple de tâche |
+|---|---:|---|
+| 102 · Structure de la logistique | 76 | Repérez les conséquences d’une erreur de quantité sur la livraison et la facture. |
+| 103 · Tâches et objectifs de la logistique | 62 | Comparez deux équipes qui livrent à temps avec des durées de travail différentes. |
+| 104 · Flux des marchandises | 78 | Distinguez le stock présent du stock disponible pour une commande. |
+| 616 · Centres de tri | 4 | Suivez le parcours d’un colis dont le code est illisible. |
+
+Dans six exercices des modules 104 et 616, les lignes de réponse reprennent les numéros demandés sur le schéma. Par exemple, pour compléter les étapes 1, 2, 5 et 6, les deux dernières lignes portent les numéros 5 et 6. Ces repères sont fixes dans l’éditeur. Vous pouvez modifier les réponses, le nombre de colonnes et les lignes d’écriture. Les fiches créées avec une ancienne publication gardent leur présentation.
+
+Pour retrouver les questions liées à une notion, cherchez un mot du titre du cours dans la banque. En comptant les 166 questions des modules 307, 308, 406 et 801 revues en version 151, **534 entrées sur 10 574** ont été retravaillées individuellement. Il en reste 10 040 à relire. La validation par des professionnels et les essais en classe restent à faire.
+
+- [Questions et corrigés des modules 100 et 101](../../../../src/logistique/banks/verifications-bases-v154.json)
+- [Objectifs, mots et mises en pratique par module](../../../../src/logistique/banks/theorie-pratique-v152.json)
+- [Situations de vérification, réponses et titres du cours](../../../../src/logistique/banks/verifications-pilotes-v151.json)
+
+## Logistique PQ
+
+Choisissez une des quatre situations de travail du CFC Stockage. Les 13 tâches pratiques présentent les étapes dans l’ordre, avec une photo par action. La dernière page de la tâche donne un exemple, les notions à connaître et les points que les experts observent. Le petit bloc gris **Références** indique où retrouver ces notions dans le plan de formation.
+
+Choisissez **Entretien professionnel** pour obtenir le déroulement, la liste des thèmes, le guide de l’expert et les questions du sujet choisi. La feuille de corrigé propose des pistes de réponse. Adaptez-les au travail réellement fait et aux règles du lieu de formation.
+
+## Dans le générateur
+
+Dans **Logistique AFP** ou **Logistique CFC**, choisissez un thème, puis un **Module**. Ouvrez **Type d’exercice → Atelier pratique**. Le cours normal, la théorie en FALC et les exercices restent disponibles. Les ateliers ne sont pas notés et ne font pas partie de Logistique Évaluation ou de la procédure de qualification.
+
+| Support | Travail demandé |
+|---|---|
+| Fiche recto verso | Étudier un exemple illustré en quatre étapes au recto. Au verso, retrouver deux mots, résoudre un autre cas et transmettre un message. |
+| Texte à trous | Compléter deux blancs, puis écrire les deux termes de mémoire et vérifier leur orthographe. |
+| Mini-cas professionnel | Comparer les deux documents de l’exercice, justifier une décision et écrire à un collègue. |
+| Mots croisés du thème | Retrouver six termes. Les modules du même thème partagent la même grille. |
+
+La liste de mots et les débuts de phrases sont activés par défaut en AFP. Les deux aides se règlent séparément pour les deux diplômes. Le bouton **Corrigé** affiche les réponses et des exemples de messages. D’autres réponses justifiées peuvent convenir.
+
+Dans **Contenu**, modifiez les textes de l’atelier. Vous pouvez aussi cliquer sur un texte de l’aperçu pour retrouver son champ. Le contexte du verso et les deux documents du mini-cas sont distincts. Ils partagent la question et le corrigé. Vérifiez leur cohérence après toute modification de données. Un changement de module conserve le choix du support et les aides, puis charge les textes du nouveau module. Dans une grille, les définitions sont modifiables et les mots restent fixes pour conserver les croisements.
+
+Le mode **Paysage — double A5** place deux exemplaires côte à côte, puis les deux versos sur la feuille suivante. Contrôlez l’aperçu en cas de texte personnalisé, de changement de police ou de marges. Les tests utilisent les réglages de départ.
+
+Les [repères, documents et messages](../../../../src/logistique/banks/atelier-reperes-v1.json) accompagnent les situations et les grilles du fichier d’activités. Les pièces des mini-cas sont des exemples pédagogiques fictifs. Les schémas et photographies proviennent des modules de cours. Le renvoi au cours indique où approfondir le sujet. Il ne constitue pas une validation par une personne du métier.
 
 ## Supports à télécharger
 
@@ -11,7 +66,7 @@ Ce dossier prépare la refonte. La [banque active](../../../../src/logistique/ap
 
 ## Périmètre
 
-Le catalogue actuel contient 91 modules CFC, dont 63 également disponibles en AFP. Les 11 modules 617 à 627 de l’option Distribution proposent actuellement la théorie et un cas en 3D chacun. Les options intégrées à 15 autres cours doivent être vérifiées séparément. Les questions communes aux deux diplômes ne sont comptées qu’une fois.
+Le catalogue actuel contient 91 modules CFC, dont 63 également disponibles en AFP. Les 11 modules 617 à 627 de l’option Distribution proposent la théorie, un atelier pratique et un cas en 3D chacun. Les options intégrées à 15 autres cours doivent être vérifiées séparément. Les questions communes aux deux diplômes ne sont comptées qu’une fois.
 
 | Contenu examiné | Volume | Relecture proposée |
 |---|---:|---|
@@ -44,11 +99,11 @@ Un fond clair accompagne le titre, le symbole et le texte. Les nombres sont ratt
 
 ### Énoncés et doublons
 
-La banque contient 10 574 entrées d’exercice. Parmi elles, 3 385 n’ont pas de champ `theorySection`. Sept renvois ne correspondent pas exactement à un titre normalisé, notamment les regroupements de plusieurs sections. Rechercher dans le cours applicable la règle, le tableau, la figure ou le prérequis sur lequel s’appuie chaque réponse. Un rapprochement lexical donne une piste à vérifier.
+Sur les 3 385 entrées sans champ `theorySection` dans la version 150, 34 ont reçu un renvoi au cours. Il en reste 3 351. L’audit initial signalait aussi sept renvois qui différaient d’un titre normalisé, notamment les regroupements de plusieurs sections. Rechercher dans le cours applicable la règle, le tableau, la figure ou le prérequis sur lequel s’appuie chaque réponse. Un rapprochement lexical donne une piste à vérifier.
 
-Cinq fins de consigne de vérification apparaissent 448 fois chacune. Pour chaque groupe, relever la notion, le geste attendu, la pièce à lire et la preuve demandée. Des formulations identiques sur deux photos ne justifient pas automatiquement une suppression. Deux questions qui ne changent que de valeurs peuvent partager un gabarit. Conserver les versions historiques des fiches.
+Dans la version 150, cinq fins de consigne de vérification apparaissaient 448 fois chacune. Pour chaque groupe, relever la notion, le geste attendu, la pièce à lire et la preuve demandée. Des formulations identiques sur deux photos ne justifient pas automatiquement une suppression. Deux questions qui ne changent que de valeurs peuvent partager un gabarit. Conserver les versions historiques des fiches.
 
-| Énoncé actuel | Nouvelle tâche | Critère |
+| Énoncé de départ | Nouvelle tâche | Critère |
 |---|---|---|
 | Que prouve une photographie ? | Le coin du carton est enfoncé. Que pouvez-vous affirmer sur le contenu encore fermé ? | Séparer observation et hypothèse. |
 | Comment choisir entre FIFO et FEFO ? | Le site applique FEFO. Le lot C expire le 12 juin, le D le 20 juin. Quel lot prélever le 8 juin si les deux sont disponibles ? | Lot C et échéance citée. |

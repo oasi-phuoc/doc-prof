@@ -7,10 +7,27 @@
     "n": 1,
     "titre": "La place de l’adjectif",
     "objectif": "Je décris le téléphone à renvoyer.",
-    "mot": "Un adjectif décrit un nom, comme « noir ».",
-    "rappel": "Mon téléphone ne s’allume plus.",
+    "mots": [
+      ["renvoyer", "retourner un achat"],
+      ["un adjectif", "un mot qui décrit"]
+    ],
+    "situation": "Au magasin, Karim rend un téléphone.",
     "scene": ["Quel téléphone voulez-vous renvoyer ?", "Mon [nouveau] téléphone [noir]."],
-    "regle": ["Je mets souvent [petit] et [nouveau] avant le nom.", "Je mets la couleur après le nom."],
+    "image": "/lib/images/grammaire/fle/a2-l01-1-decouverte.webp",
+    "alt": "Karim montre son téléphone noir à la vendeuse. La boîte est ouverte sur le comptoir.",
+    "methode": [
+      ["Je nomme l’objet.", "{un téléphone}"],
+      ["Je précise sa couleur après le nom.", "un {téléphone} [noir]"],
+      ["J’ajoute « nouveau » avant le nom.", "un [nouveau] {téléphone} [noir]"]
+    ],
+    "regle": "Pour la couleur, je place l’adjectif après.",
+    "schema": "phrase",
+    "reperes": [
+      ["Avant le nom", "un [petit]"],
+      ["Le nom", "{téléphone}"],
+      ["Après le nom", "[noir]"]
+    ],
+    "colonnes": ["La place", "Exemple"],
     "formes": [
       ["Avant le nom", "un [petit] écran"],
       ["Avant le nom", "un [nouveau] téléphone"],
@@ -18,19 +35,33 @@
       ["Après le nom", "un téléphone [neuf]"],
       ["Avant et après", "un [petit] téléphone [noir]"]
     ],
-    "usage": ["Mon [nouveau] téléphone est en panne.", "Je renvoie le téléphone [noir] au vendeur."],
-    "attention": "Un téléphone [neuf] n’a jamais servi.",
-    "bilan": "Je renvoie mon [nouveau] téléphone [noir].",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l01-1-usage-1.webp",
+        "alt": "Karim sort son nouveau téléphone noir de sa boîte.",
+        "quantite": 1,
+        "question": "Quel appareil renvoyez-vous ?",
+        "reponse": "Mon [nouveau] téléphone."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l01-1-usage-2.webp",
+        "alt": "Karim présente le lave-linge neuf, encore protégé pour le transport.",
+        "quantite": 1,
+        "question": "Quel appareil achetez-vous ?",
+        "reponse": "Un lave-linge [neuf]."
+      }
+    ],
+    "verification": ["Karim décrit la taille et la couleur.", "Un [petit] écran [noir].", "« Petit » vient avant. « Noir » vient après."],
+    "attention": "[Nouveau] se place avant « téléphone », [neuf] après.",
+    "bilan": "Je pars du nom. Je place chaque adjectif.",
     "qcm": [
       ["J’ai acheté un … hier.", "téléphone noir", "noir téléphone", "téléphone noire"],
-      ["Je rends ma … au magasin.", "petite coque noire", "petit coque noire", "petite noire coque"],
+      ["Je rends ma … au magasin.", "petite coque noire", "petit coque noire", "petite coque noir"],
       ["Mon … ne s’allume plus.", "nouveau téléphone noir", "nouveau noir téléphone", "nouvelle téléphone noir"]
     ],
     "phrases": ["Quel appareil est en panne ?", "C’est mon nouveau téléphone noir.", "Je voudrais un bon de retour.", "Je l’ai acheté hier."],
-    "production": ["Décris un objet du magasin avec deux adjectifs.", "Je cherche un petit téléphone noir."],
-    "contextes": ["Le nouveau lave-linge est en panne.", "Je garde mon ancien ticket de caisse.", "J’ai reçu ma nouvelle carte bancaire."],
-    "image": "/lib/images/vocabulaire/technologie/smartphone.webp",
-    "alt": "Un téléphone portable."
+    "production": ["Décris un objet avec 2 adjectifs.", "Je cherche un petit téléphone noir."],
+    "contextes": ["Le nouveau lave-linge est en panne.", "Je garde mon ancien ticket de caisse.", "J’ai reçu ma nouvelle carte bancaire."]
   },
   {
     "id": "a2-l02-1",
@@ -40,31 +71,62 @@
     "n": 2,
     "titre": "Le passé récent",
     "objectif": "Je préviens une amie d’un changement.",
-    "mot": "Un bus de remplacement prend la place du métro.",
-    "rappel": "Mon amie attend à la station Victor Hugo.",
-    "scene": ["Tu es dans le métro ?", "Non, la station [vient de fermer]."],
-    "regle": ["L’action a eu lieu il y a très peu de temps.", "Je mets [venir] au présent, [de] et l’infinitif."],
-    "formes": [
-      ["Je", "Je [viens de] sortir."],
-      ["Tu", "Tu [viens de] descendre."],
-      ["Il, elle, on", "On [vient de] changer de ligne."],
-      ["Nous", "Nous [venons de] monter."],
-      ["Vous", "Vous [venez de] partir."],
-      ["Ils, elles", "Elles [viennent de] rentrer."]
+    "mots": [
+      ["récent", "il y a peu de temps"],
+      ["une station", "un arrêt du métro"]
     ],
-    "usage": ["Le bus [vient d’arriver] à la sortie de droite.", "L’agent [vient de vérifier] mon ticket."],
-    "attention": "Devant une voyelle, [de] devient [d’].",
-    "bilan": "Le métro [vient de partir]. Il est déjà parti.",
+    "situation": "Lina téléphone juste après la fermeture du métro.",
+    "scene": ["Tu es dans le métro ?", "Non, la station [vient de fermer]."],
+    "image": "/lib/images/grammaire/fle/a2-l02-1-decouverte.webp",
+    "alt": "Lina téléphone devant la grille fermée du métro.",
+    "methode": [
+      ["L’action est déjà finie.", "{fermer} → la station est fermée"],
+      ["Je précise que c’est tout récent.", "{la station} → [vient de]"],
+      ["Je donne l’action.", "La station [vient de] {fermer}."]
+    ],
+    "regle": "[Venir de] indique un passé très proche.",
+    "schema": "temps",
+    "reperes": [
+      ["Juste avant", "La station ferme."],
+      ["Maintenant", "Elle [vient de] fermer."],
+      ["Après", "Je prends le bus."]
+    ],
+    "colonnes": ["Sujet", "Verbe", "Exemple"],
+    "formes": [
+      ["Je", "[viens de]", "Je [viens de] sortir."],
+      ["Tu", "[viens de]", "Tu [viens de] descendre."],
+      ["Il, elle, on", "[vient de]", "Elle [vient de] changer de ligne."],
+      ["Nous", "[venons de]", "Nous [venons de] monter."],
+      ["Vous", "[venez de]", "Vous [venez de] partir."],
+      ["Ils, elles", "[viennent de]", "Ils [viennent de] rentrer."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l02-1-usage-1.webp",
+        "alt": "Le bus s’éloigne de l’arrêt. Le banc est vide.",
+        "quantite": 1,
+        "question": "Où est le bus ?",
+        "reponse": "Il [vient de] partir."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l02-1-usage-2.webp",
+        "alt": "Lina vient de descendre du tram. Elle marche sur le quai.",
+        "quantite": 1,
+        "question": "Tu es dans le tram ?",
+        "reponse": "Je [viens de] descendre."
+      }
+    ],
+    "verification": ["Lina est ici depuis 1 minute.", "Elle [vient d’]arriver.", "Lina est déjà là. Son arrivée est récente."],
+    "attention": "Devant « arriver », [de] devient [d’].",
+    "bilan": "Je choisis [venir], puis [de] et l’action.",
     "qcm": [
       ["La station … de fermer.", "vient", "viens", "viennent"],
       ["Nous venons de … du métro.", "sortir", "sortons", "sorti"],
       ["Les deux bus … à la station.", "viennent d’arriver", "vient d’arriver", "viennent de arriver"]
     ],
     "phrases": ["Le bus est arrivé à l’instant. Que dis-tu ?", "Le bus vient d’arriver.", "Le bus va bientôt arriver.", "Le bus vient de partir."],
-    "production": ["Annonce un changement qui vient de se produire.", "Le métro vient de fermer."],
-    "contextes": ["Le tram vient de partir.", "Je viens de garer ma voiture.", "Je viens de faire le plein."],
-    "image": "/lib/images/vocabulaire/transports/métro.webp",
-    "alt": "Le métro."
+    "production": ["Annonce ce qui vient de se passer.", "La station vient de fermer."],
+    "contextes": ["Le tram vient de partir.", "Je viens de garer ma voiture.", "Je viens de faire le plein."]
   },
   {
     "id": "a2-l03-1",
@@ -74,31 +136,62 @@
     "n": 3,
     "titre": "Le futur proche",
     "objectif": "Je confirme la visite d’un studio.",
-    "mot": "Un studio a une seule pièce principale.",
-    "rappel": "Je travaille le matin. Je suis libre à 16 h.",
-    "scene": ["Quand [allez-vous visiter] le studio ?", "Je [vais venir] demain à 16 h."],
-    "regle": ["Je parle d’un projet ou d’une action à venir.", "Je mets [aller] au présent puis l’infinitif."],
-    "formes": [
-      ["Je", "Je [vais visiter] le studio."],
-      ["Tu", "Tu [vas venir] avec moi."],
-      ["Il, elle, on", "Elle [va ouvrir] la porte."],
-      ["Nous", "Nous [allons voir] le studio."],
-      ["Vous", "Vous [allez signer] le bail."],
-      ["Ils, elles", "Ils [vont déménager] demain."]
+    "mots": [
+      ["un studio", "un logement d’une pièce"],
+      ["un bail", "un contrat de location"]
     ],
-    "usage": ["Je [vais préparer] mon dossier ce soir.", "Demain, je [vais attendre] devant l’entrée."],
-    "attention": "Seul [aller] change. Je vais venir. Tu vas venir.",
-    "bilan": "Je [vais apporter] mon dossier demain à 16 h.",
+    "situation": "Karim téléphone pour visiter un petit logement.",
+    "scene": ["Vous [allez visiter] le studio quand ?", "Je [vais venir] demain à 16 h."],
+    "image": "/lib/images/grammaire/fle/a2-l03-1-decouverte.webp",
+    "alt": "Karim téléphone en regardant une annonce pour un studio.",
+    "methode": [
+      ["Je nomme mon projet.", "{visiter le studio}"],
+      ["Je choisis la forme de « aller ».", "{je} → [vais]"],
+      ["J’ajoute l’action prévue.", "Je [vais] {visiter le studio}."]
+    ],
+    "regle": "[Aller] et l’action annoncent un projet.",
+    "schema": "temps",
+    "reperes": [
+      ["Aujourd’hui", "Je téléphone."],
+      ["Demain", "Je [vais] visiter."],
+      ["Samedi", "Je [vais] signer."]
+    ],
+    "colonnes": ["Sujet", "Verbe", "Exemple"],
+    "formes": [
+      ["Je", "[vais visiter]", "Je [vais visiter] le studio."],
+      ["Tu", "[vas venir]", "Tu [vas venir] avec moi."],
+      ["Il, elle, on", "[va ouvrir]", "Elle [va ouvrir] la porte."],
+      ["Nous", "[allons voir]", "Nous [allons voir] le studio."],
+      ["Vous", "[allez signer]", "Vous [allez signer] le bail."],
+      ["Ils, elles", "[vont déménager]", "Ils [vont déménager] demain."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l03-1-usage-1.webp",
+        "alt": "Le propriétaire va remettre la clé à la locataire.",
+        "quantite": 1,
+        "question": "Que va faire le propriétaire ?",
+        "reponse": "Il [va] donner les clés."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l03-1-usage-2.webp",
+        "alt": "Deux femmes préparent les cartons du déménagement.",
+        "quantite": 1,
+        "question": "Et vous, samedi ?",
+        "reponse": "Nous [allons] déménager."
+      }
+    ],
+    "verification": ["La visite est demain à 16 h.", "Je [vais] visiter le studio.", "La visite est prévue. Elle aura lieu demain."],
+    "attention": "Je change [aller]. Je [vais] venir. Tu [vas] venir.",
+    "bilan": "Je change [aller]. Je garde l’action.",
     "qcm": [
       ["Demain, je … visiter un studio.", "vais", "va", "vas"],
       ["Vous allez … votre dossier.", "apporter", "apportez", "apporté"],
       ["Les locataires … demain.", "vont emménager", "va emménager", "vont emménagent"]
     ],
     "phrases": ["Tu travailles le matin. Visite à 10 h ou 16 h ?", "Je vais venir à 16 h.", "Je vais venir à 10 h.", "Je suis libre toute la matinée."],
-    "production": ["Annonce ton prochain projet de déménagement.", "Je vais visiter un studio demain."],
-    "contextes": ["Je vais chercher la clé.", "On va louer un camion.", "Nous allons installer le canapé."],
-    "image": "/lib/images/grammaire/communication/k2-02-un-homme-examine-une-annonce-de-logement.webp",
-    "alt": "Un homme lit une annonce de logement."
+    "production": ["Annonce la visite du studio.", "Je vais visiter un studio demain."],
+    "contextes": ["Je vais chercher la clé.", "On va louer un camion.", "Nous allons installer le canapé."]
   },
   {
     "id": "a2-l04-1",
@@ -108,31 +201,62 @@
     "n": 4,
     "titre": "Le passé composé avec avoir",
     "objectif": "Je dis ce que j’ai envoyé à la commune.",
-    "mot": "Le bail est le contrat de location.",
-    "rappel": "La commune demande une copie de mon bail.",
-    "scene": ["Vous [avez envoyé] la copie du bail ?", "Oui, j’[ai posté] la lettre hier."],
-    "regle": ["Je raconte une action passée.", "Je mets [avoir] au présent et un participe passé."],
-    "formes": [
-      ["Je", "J’[ai envoyé] la copie."],
-      ["Tu", "Tu [as signé] le bail."],
-      ["Il, elle, on", "On [a reçu] le formulaire."],
-      ["Nous", "Nous [avons gardé] une copie."],
-      ["Vous", "Vous [avez rempli] le dossier."],
-      ["Ils, elles", "Ils [ont lu] la lettre."]
+    "mots": [
+      ["un bail", "un contrat de location"],
+      ["une copie", "le même document en double"]
     ],
-    "usage": ["J’[ai indiqué] ma nouvelle adresse.", "Vous [avez reçu] mon courrier ?"],
-    "attention": "Dans « j’ai lu », [lu] est le participe passé.",
-    "bilan": "Hier, j’[ai envoyé] une copie de mon bail.",
+    "situation": "Au guichet, Lina parle de sa lettre.",
+    "scene": ["Vous [avez envoyé] la copie du bail ?", "Oui, j’[ai posté] la lettre hier."],
+    "image": "/lib/images/grammaire/fle/a2-l04-1-decouverte.webp",
+    "alt": "Au guichet, Lina et l’employé tiennent le reçu. La lettre est sur le comptoir.",
+    "methode": [
+      ["Je repère l’action passée.", "{hier} → poster une lettre"],
+      ["Je mets « avoir » avec « je ».", "{je} + avoir → j’[ai]"],
+      ["Je transforme « poster » en « posté ».", "J’[ai] post[é] la lettre."]
+    ],
+    "regle": "Pour raconter ici, j’utilise [avoir] et [posté].",
+    "schema": "phrase",
+    "reperes": [
+      ["Qui ?", "{J’}"],
+      ["Avoir", "[ai]"],
+      ["L’action", "[posté] la lettre."]
+    ],
+    "colonnes": ["Sujet", "Verbe", "Exemple"],
+    "formes": [
+      ["J’", "[ai envoyé]", "J’[ai envoyé] la copie."],
+      ["Tu", "[as signé]", "Tu [as signé] le bail."],
+      ["Il, elle, on", "[a reçu]", "Elle [a reçu] le formulaire."],
+      ["Nous", "[avons gardé]", "Nous [avons gardé] une copie."],
+      ["Vous", "[avez rempli]", "Vous [avez rempli] le dossier."],
+      ["Ils, elles", "[ont lu]", "Ils [ont lu] la lettre."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l04-1-usage-1.webp",
+        "alt": "Lina glisse sa lettre dans la boîte aux lettres jaune.",
+        "quantite": 1,
+        "question": "Tu as envoyé le bail ?",
+        "reponse": "J’[ai envoyé] une copie."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l04-1-usage-2.webp",
+        "alt": "L’employée pose un tampon rouge sur l’enveloppe.",
+        "quantite": 1,
+        "question": "Qui a mis le tampon ?",
+        "reponse": "L’employée [a tamponné] la lettre."
+      }
+    ],
+    "verification": ["Hier, Karim a fini sa lecture.", "Il [a lu] le bail.", "Avec « lire », le deuxième mot est « lu »."],
+    "attention": "Avec « lire », je dis « J’[ai lu] le bail ».",
+    "bilan": "Je choisis [avoir], puis la forme du passé.",
     "qcm": [
       ["La commune … reçu le formulaire.", "a", "as", "ont"],
       ["J’ai … une copie du bail.", "gardé", "garder", "garde"],
       ["Hier, nous … la lettre.", "avons envoyé", "avez envoyé", "avons envoyer"]
     ],
-    "phrases": ["Tu veux savoir si ta lettre est arrivée.", "Avez-vous reçu ma lettre ?", "Avez-vous changé d’adresse ?", "Pouvez-vous m’envoyer le formulaire ?"],
+    "phrases": ["Tu veux savoir si ta lettre est arrivée. Que demandes-tu ?", "Avez-vous reçu ma lettre ?", "Avez-vous changé d’adresse ?", "Pouvez-vous m’envoyer le formulaire ?"],
     "production": ["Indique quel document tu as envoyé.", "J’ai envoyé la copie du bail."],
-    "contextes": ["J’ai retiré de l’argent au distributeur.", "J’ai changé de carte SIM.", "La commune a mis un tampon."],
-    "image": "/lib/images/grammaire/theorie/entrer-a-la-poste-avec-une-lettre.webp",
-    "alt": "Une personne apporte une lettre à la poste."
+    "contextes": ["J’ai retiré de l’argent au distributeur.", "J’ai changé de carte SIM.", "La commune a mis un tampon."]
   },
   {
     "id": "a2-l05-1",
@@ -141,30 +265,61 @@
     "lesson": "Tu regardes les infos sur quelle chaîne ?",
     "n": 5,
     "titre": "Le passé composé avec être",
-    "objectif": "J’annonce le nouveau lieu de l’exposition.",
-    "mot": "Une exposition présente des photos ou des objets.",
-    "rappel": "L’ancienne affiche indique la gare.",
+    "objectif": "J’annonce l’arrivée des photos.",
+    "mots": [
+      ["une exposition", "des œuvres à voir"],
+      ["arriver", "être enfin sur place"]
+    ],
+    "situation": "Une équipe prépare une exposition de photos.",
     "scene": ["Les photos sont encore à la gare ?", "Non, elles [sont arrivées] à la bibliothèque."],
-    "regle": ["Pour [arriver], je mets [être] au présent.", "J’accorde le participe [arrivé] avec le sujet."],
+    "image": "/lib/images/grammaire/fle/a2-l05-1-decouverte.webp",
+    "alt": "Deux personnes sortent des photos de montagne d’un carton à la bibliothèque.",
+    "methode": [
+      ["Je repère ce qui arrive.", "les photos → {elles}"],
+      ["Je choisis la forme de « être ».", "{elles} → [sont]"],
+      ["Je regarde la fin de « arrivées ».", "Elles [sont] arrivé[es]."]
+    ],
+    "regle": "Ici, je regarde qui arrive pour écrire [arrivé].",
+    "schema": "formes",
+    "reperes": [
+      ["Une photo", "Elle est arrivé[e]."],
+      ["Des visiteurs", "Ils sont arrivé[s]."],
+      ["Des photos", "Elles sont arrivé[es]."]
+    ],
+    "colonnes": ["Qui ou quoi ?", "À l’arrivée"],
     "formes": [
       ["Le guide", "Il [est arrivé]."],
-      ["L’exposition", "Elle [est arrivée]."],
+      ["La guide", "Elle [est arrivée]."],
       ["Les visiteurs", "Ils [sont arrivés]."],
       ["Les photos", "Elles [sont arrivées]."]
     ],
-    "usage": ["L’exposition [est arrivée] à la bibliothèque.", "Les visiteurs [sont venus] samedi à 11 h."],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l05-1-usage-1.webp",
+        "alt": "À la gare, le guide salue Lina. Il tire sa valise sur le quai.",
+        "quantite": 1,
+        "question": "Où est le guide ?",
+        "reponse": "Il [est arrivé] à la gare."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l05-1-usage-2.webp",
+        "alt": "Les photos sont posées contre une étagère de la bibliothèque. Le carton est ouvert.",
+        "quantite": 1,
+        "question": "Et les photos ?",
+        "reponse": "Elles [sont arrivées] ici."
+      }
+    ],
+    "verification": ["Lina et Sara sont sur place.", "Elles [sont arrivées] à 9 h.", "Deux femmes arrivent. J’ajoute « e » et « s »."],
     "attention": "Ici, j’ajoute [e] au féminin et [s] au pluriel.",
-    "bilan": "Elle [est arrivée]. Elles [sont arrivées].",
+    "bilan": "Je choisis [être]. Je vérifie la fin du mot.",
     "qcm": [
       ["Le guide … arrivé à la bibliothèque.", "est", "a", "sont"],
-      ["L’exposition est … ce matin.", "arrivée", "arrivé", "arrivées"],
+      ["La guide est … ce matin.", "arrivée", "arrivé", "arrivées"],
       ["Les photos de la gare … hier.", "sont arrivées", "sont arrivés", "est arrivée"]
     ],
-    "phrases": ["La visite passe de 10 h à 11 h. Préviens Léa.", "La visite commencera à 11 h.", "La visite commencera à 10 h.", "La visite se terminera à 11 h."],
-    "production": ["Annonce l’arrivée de deux personnes.", "Les deux guides sont arrivés."],
-    "contextes": ["La télécommande est tombée.", "La nouvelle est passée à la radio.", "Le reportage est passé à la télévision."],
-    "image": "/lib/images/vocabulaire/loisirs/exposition.webp",
-    "alt": "Une exposition."
+    "phrases": ["Les photos sont maintenant à la bibliothèque. Préviens Léa.", "Les photos sont arrivées à la bibliothèque.", "La visite est prévue à la gare.", "Les photos sont encore à la gare."],
+    "production": ["Annonce l’arrivée de 2 personnes.", "Les deux guides sont arrivés."],
+    "contextes": ["La télécommande est tombée.", "La nouvelle est passée à la radio.", "Le reportage est passé à la télévision."]
   },
   {
     "id": "a2-l06-1",
@@ -174,30 +329,61 @@
     "n": 6,
     "titre": "Questions formelles et informelles",
     "objectif": "J’adapte ma question à la personne.",
-    "mot": "Le comité est le groupe qui organise la fête.",
-    "rappel": "Le pique-nique a lieu dimanche au parc du Lac.",
+    "mots": [
+      ["un pique-nique", "un repas dehors"],
+      ["la responsable", "elle organise la sortie"]
+    ],
+    "situation": "Deux amis organisent un repas au parc.",
     "scene": ["[Tu viens] au pique-nique ?", "Oui. [Est-ce que tu] viens aussi à midi ?"],
-    "regle": ["Avec un ami, je dis souvent [tu].", "Avec le comité, j’utilise [vous] par politesse."],
+    "image": "/lib/images/grammaire/fle/a2-l06-1-decouverte.webp",
+    "alt": "Au parc, une femme porte un panier de pique-nique. Elle parle avec un ami.",
+    "methode": [
+      ["Je choisis à qui je parle.", "{un ami} → [tu]"],
+      ["Je pose une question à mon ami.", "[Tu viens] au parc ?"],
+      ["Je parle à la responsable.", "[Est-ce que vous venez] au parc ?"]
+    ],
+    "regle": "Je choisis [tu] ou [vous] selon la personne.",
+    "schema": "formes",
+    "reperes": [
+      ["Un ami", "[Tu viens] ?"],
+      ["Un groupe", "[Vous venez] ?"],
+      ["La responsable", "[Venez-vous] ?"]
+    ],
+    "colonnes": ["Je parle…", "Je demande"],
     "formes": [
       ["À un ami", "[Tu viens] à midi ?"],
       ["À un ami", "[Est-ce que tu] viens à midi ?"],
-      ["Au comité", "[Est-ce que vous] serez là ?"],
-      ["Au comité", "[Serez-vous] au kiosque ?"],
-      ["Au comité", "[Pourriez-vous] m’attendre ?"]
+      ["À la responsable", "[Est-ce que vous] venez ?"],
+      ["À la responsable", "[Venez-vous] à midi ?"],
+      ["À la responsable", "[Pourriez-vous] m’attendre ?"]
     ],
-    "usage": ["[Tu apportes] une boisson ?", "[Puis-je] vous rejoindre au kiosque à midi ?"],
-    "attention": "Dans « [serez-vous] », je mets un trait d’union.",
-    "bilan": "Je demande « [Tu viens] ? » ou « [Venez-vous] ? »",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l06-1-usage-1.webp",
+        "alt": "Lina rejoint son amie qui lui fait signe près du banc.",
+        "quantite": 1,
+        "question": "À une amie",
+        "reponse": "[Tu viens] au parc ?"
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l06-1-usage-2.webp",
+        "alt": "Sara parle à la responsable qui tient un bouquet de fleurs.",
+        "quantite": 1,
+        "question": "À la responsable",
+        "reponse": "[Apportez-vous] les fleurs ?"
+      }
+    ],
+    "verification": ["Je parle à 2 amis.", "[Vous venez] à midi ?", "Je dis « vous » pour le groupe."],
+    "attention": "Dans « [venez-vous] », je mets un trait d’union.",
+    "bilan": "Je garde [tu] ou [vous] dans toute la question.",
     "qcm": [
       ["Tu … au parc dimanche ?", "viens", "venez", "vient"],
       ["Est-ce que … au kiosque ?", "vous serez", "serez-vous", "vous seras"],
-      ["… me dire où vous serez à midi ?", "Pourriez-vous", "Pourrais-vous", "Pourriez-tu"]
+      ["…-vous me dire où vous serez à midi ?", "Pourriez", "Pourrais", "Pourrait"]
     ],
     "phrases": ["Demande au comité si tu peux venir à midi.", "Puis-je vous rejoindre à midi ?", "Puis-je vous rejoindre à 11 h ?", "Tu veux venir chez moi à midi ?"],
-    "production": ["Invite un ami puis une responsable.", "Tu viens au parc ? Pourriez-vous venir au parc ?"],
-    "contextes": ["Tu viens au pique-nique ?", "Vous apportez un bouquet ?", "Pourriez-vous apporter des chocolats ?"],
-    "image": "/lib/images/gattegno/verbe-pique-niquer.webp",
-    "alt": "Un pique-nique."
+    "production": ["Invite un ami. Puis invite la responsable.", "Tu viens au parc ? Pourriez-vous venir au parc ?"],
+    "contextes": ["Tu viens au pique-nique ?", "Vous apportez un bouquet ?", "Pourriez-vous apporter des chocolats ?"]
   },
   {
     "id": "a2-l07-1",
@@ -206,30 +392,61 @@
     "lesson": "Aujourd’hui il y a une soirée salsa !",
     "n": 7,
     "titre": "Le pronom y pour parler d’un lieu",
-    "objectif": "Je parle du groupe sans répéter le lieu.",
-    "mot": "Au café des langues, on parle pour apprendre.",
-    "rappel": "Le groupe se réunit à la médiathèque.",
-    "scene": ["Tu vas au café des langues ?", "Oui, j’[y] vais mardi à 18 h."],
-    "regle": ["[Y] remplace ici un lieu déjà nommé.", "Au présent, je place [y] avant le verbe."],
+    "objectif": "Je parle du même lieu sans répéter son nom.",
+    "mots": [
+      ["une médiathèque", "on y emprunte des livres"],
+      ["remplacer", "mettre un mot à la place"]
+    ],
+    "situation": "Lina propose une sortie à la médiathèque.",
+    "scene": ["Tu vas à la médiathèque ?", "Oui, j’[y] vais mardi à 18 h."],
+    "image": "/lib/images/grammaire/fle/a2-l07-1-decouverte.webp",
+    "alt": "Un livre à la main, Lina montre l’entrée de la médiathèque à son amie.",
+    "methode": [
+      ["Je repère le lieu.", "Je vais {à la médiathèque}."],
+      ["Je remplace ce lieu par « y ».", "{à la médiathèque} → [y]"],
+      ["Je place « y » avant « vais ».", "J’[y] vais mardi."]
+    ],
+    "regle": "[Y] évite de répéter le même lieu.",
+    "schema": "formes",
+    "reperes": [
+      ["Je nomme le lieu", "Je vais {au parc}."],
+      ["Je le remplace", "{au parc} → [y]"],
+      ["Je réponds", "J’[y] vais."]
+    ],
+    "colonnes": ["Le lieu", "Avec « y »"],
     "formes": [
       ["À la médiathèque", "J’[y] vais à 18 h."],
       ["Au café des langues", "Tu [y] parles français."],
       ["Dans la salle", "On [y] entre gratuitement."],
       ["À la médiathèque", "Nous [y] allons ensemble."]
     ],
-    "usage": ["J’[y] rencontre d’autres débutants.", "Je peux [y] parler de mes randonnées."],
-    "attention": "Avec « pouvoir », je dis « Je peux [y] aller. »",
-    "bilan": "Je vais au café des langues. J’[y] vais mardi.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l07-1-usage-1.webp",
+        "alt": "Lina passe la grille du parc et avance sur le chemin.",
+        "quantite": 1,
+        "question": "Tu vas au parc ?",
+        "reponse": "Oui, j’[y] vais."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l07-1-usage-2.webp",
+        "alt": "Lina regarde sa montre sur le quai de la gare.",
+        "quantite": 1,
+        "question": "On se voit à la gare ?",
+        "reponse": "Je t’[y] attends."
+      }
+    ],
+    "verification": ["Nous allons au cours ensemble.", "Nous [y] allons ensemble.", "« Y » remplace « au cours »."],
+    "attention": "Je peux [y] aller. Je place [y] juste avant « aller ».",
+    "bilan": "Je cherche le lieu. Je le remplace par [y].",
     "qcm": [
       ["Tu vas à la médiathèque ? Oui, j’… vais.", "y", "en", "à"],
-      ["Au café des langues, nous … français.", "y parlons", "parlons y", "y parler"],
-      ["Le café est gratuit. Tu peux … mardi.", "y aller", "aller y", "y vas"]
+      ["Nous allons au café. Nous … français.", "y parlons", "parlons y", "y parler"],
+      ["Le café est ouvert mardi. Tu peux … ?", "y aller", "aller y", "y vas"]
     ],
-    "phrases": ["Tu débutes. Quel groupe te convient ?", "Je vais au café ouvert à tous les niveaux.", "Je choisis le club réservé aux experts.", "Je vais au cours de niveau avancé."],
+    "phrases": ["Tu débutes en français. Quel groupe choisis-tu ?", "Le café des langues est ouvert à tous. J’y vais.", "Le club est réservé aux experts. J’y vais.", "Je vais au cours de niveau avancé."],
     "production": ["Accepte une invitation en utilisant « y ».", "Au café des langues ? Oui, j’y vais."],
-    "contextes": ["Je vais au bal. J’y danse.", "Le club de cartes ? J’y joue le mardi.", "Mon téléphone ? J’y lis mes messages."],
-    "image": "/lib/images/vie-scolaire/lieux/entrer-a-la-bibliotheque.webp",
-    "alt": "L’entrée de la bibliothèque."
+    "contextes": ["Je vais au bal. J’y danse.", "Le club de cartes ? J’y joue le mardi.", "Je prends mon téléphone. J’y lis mes messages."]
   },
   {
     "id": "a2-l08-1",
@@ -239,21 +456,54 @@
     "n": 8,
     "titre": "Le futur simple",
     "objectif": "J’annonce le programme de la fête.",
-    "mot": "Une salle disponible est une salle libre.",
-    "rappel": "Nous sommes 24. La salle B a 30 places.",
-    "scene": ["À quelle heure [arriverez-vous] à la fête ?", "Nous [arriverons] vendredi à 18 h."],
-    "regle": ["Le futur simple annonce une action à venir.", "Ici, j’ajoute la terminaison à l’infinitif."],
-    "formes": [
-      ["Je", "Je danser[ai]."],
-      ["Tu", "Tu danser[as]."],
-      ["Il, elle, on", "On danser[a]."],
-      ["Nous", "Nous danser[ons]."],
-      ["Vous", "Vous danser[ez]."],
-      ["Ils, elles", "Elles danser[ont]."]
+    "mots": [
+      ["un programme", "la liste des activités"],
+      ["le futur", "le temps de ce qui viendra"]
     ],
-    "usage": ["Je réserver[ai] la salle B pour 75 francs.", "Après la fête, nous ranger[ons] les tables."],
-    "attention": "Avec « avoir », je dis « La fête [aura] lieu. »",
-    "bilan": "On manger[a] ensemble. Puis on danser[a].",
+    "situation": "Les voisins préparent une fête pour vendredi.",
+    "scene": ["Vous [arriverez] quand à la fête ?", "Nous [arriverons] vendredi à 18 h."],
+    "image": "/lib/images/grammaire/fle/a2-l08-1-decouverte.webp",
+    "alt": "Les voisins préparent la fête avec des invitations, des fanions et un ballon.",
+    "methode": [
+      ["Je nomme l’action prévue.", "{arriver}"],
+      ["Je choisis la fin pour « nous ».", "{nous} → [ons]"],
+      ["Je garde le « r » de « arriver ».", "Nous arriver[ons] vendredi."]
+    ],
+    "regle": "Avec « danser » aussi, je garde le « r ».",
+    "schema": "temps",
+    "reperes": [
+      ["Aujourd’hui", "Je prépare la fête."],
+      ["Vendredi", "Je danser[ai]."],
+      ["Samedi", "Je ranger[ai]."]
+    ],
+    "colonnes": ["Sujet", "Verbe", "Exemple"],
+    "formes": [
+      ["Je", "danser[ai]", "Je danser[ai] à la fête."],
+      ["Tu", "danser[as]", "Tu danser[as] à la fête."],
+      ["Il, elle, on", "danser[a]", "Elle danser[a] à la fête."],
+      ["Nous", "danser[ons]", "Nous danser[ons] à la fête."],
+      ["Vous", "danser[ez]", "Vous danser[ez] à la fête."],
+      ["Ils, elles", "danser[ont]", "Ils danser[ont] à la fête."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l08-1-usage-1.webp",
+        "alt": "Une femme tend un cadeau rouge avec un ruban doré.",
+        "quantite": 1,
+        "question": "Que feras-tu demain ?",
+        "reponse": "J’apporter[ai] un cadeau."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l08-1-usage-2.webp",
+        "alt": "Un voisin ouvre le barbecue. L’autre apporte les brochettes.",
+        "quantite": 1,
+        "question": "Et les voisins ?",
+        "reponse": "Ils préparer[ont] le barbecue."
+      }
+    ],
+    "verification": ["Sara parle de son arrivée.", "J’arriver[ai] à 18 h.", "Je parle de moi. J’ajoute « ai » à « arriver »."],
+    "attention": "Avec « avoir », je dis « La fête [aura] lieu vendredi. »",
+    "bilan": "Je garde le [r]. Je choisis la fin.",
     "qcm": [
       ["Vendredi, on … dans la salle B.", "dansera", "danseras", "danserai"],
       ["Vous … les tables à 18 h.", "installerez", "installerons", "installeront"],
@@ -261,9 +511,7 @@
     ],
     "phrases": ["Nous sommes 24. Quelle salle est assez grande ?", "Nous prendrons la salle B de 30 places.", "Nous prendrons la salle A de 20 places.", "Nous réserverons une salle de 15 places."],
     "production": ["Annonce une tâche après la fête.", "Nous rangerons les tables."],
-    "contextes": ["Je préparerai le cadeau.", "Les mariés arriveront à midi.", "Nous allumerons le barbecue."],
-    "image": "/lib/images/grammaire/communication/imparfait-ou-pc-07-une-femme-sert-un-gateau-dans-la-salle-commune.webp",
-    "alt": "Une fête dans une salle commune."
+    "contextes": ["Je préparerai le cadeau.", "Les mariés arriveront à midi.", "Nous allumerons le barbecue."]
   },
   {
     "id": "a2-l09-1",
@@ -273,10 +521,27 @@
     "n": 9,
     "titre": "Les pronoms relatifs qui et que",
     "objectif": "Je précise de qui ou de quoi je parle.",
-    "mot": "Réviser, c’est revoir une leçon.",
-    "rappel": "L’école propose une aide aux devoirs.",
+    "mots": [
+      ["aider", "faire quelque chose pour quelqu’un"],
+      ["préciser", "dire de qui on parle"]
+    ],
+    "situation": "À l’école, un père présente la personne qui aide son fils.",
     "scene": ["Qui est cette dame ?", "C’est la personne [qui] aide mon fils."],
-    "regle": ["C’est Léa [qui] aide. Léa fait l’action.", "C’est Léa [que] je vois. Je fais l’action."],
+    "image": "/lib/images/grammaire/fle/a2-l09-1-decouverte.webp",
+    "alt": "Un père montre la personne qui aide son fils à écrire.",
+    "methode": [
+      ["Je repère la personne.", "{Léa} aide mon fils."],
+      ["Léa fait l’action.", "{Léa} → [qui] aide mon fils"],
+      ["Je change la personne qui agit.", "C’est Léa [que] {je} remercie."]
+    ],
+    "regle": "Avec [qui], la personne fait l’action.",
+    "schema": "formes",
+    "reperes": [
+      ["Qui agit ?", "{Léa} aide."],
+      ["Léa agit", "Léa [qui] aide"],
+      ["J’agis", "Léa [que] j’aide"]
+    ],
+    "colonnes": ["Ma phrase", "Je précise"],
     "formes": [
       ["Léa aide mon fils.", "C’est Léa [qui] aide mon fils."],
       ["Je remercie Léa.", "C’est Léa [que] je remercie."],
@@ -284,9 +549,25 @@
       ["Je choisis ce cours.", "Voici le cours [que] je choisis."],
       ["Il choisit ce cours.", "Voici le cours [qu’]il choisit."]
     ],
-    "usage": ["Voici la dame [qui] organise les révisions.", "Voici l’agenda [que] je dois apporter mardi."],
-    "attention": "Devant une voyelle, [que] devient [qu’].",
-    "bilan": "Léa, c’est la personne [que] je viens voir.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l09-1-usage-1.webp",
+        "alt": "Une jeune femme fouille son sac. Son agenda rouge est sur la table.",
+        "quantite": 1,
+        "question": "Quel agenda ?",
+        "reponse": "Celui [que] je cherche."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l09-1-usage-2.webp",
+        "alt": "Un élève arrive dans la classe. Il lève la main pour dire bonjour.",
+        "quantite": 1,
+        "question": "Quel élève ?",
+        "reponse": "Celui [qui] arrive."
+      }
+    ],
+    "verification": ["Karim a choisi ce cours.", "Voici le cours [qu’]il a choisi.", "Karim choisit. « Que » devient « qu’ » devant « il »."],
+    "attention": "Je dis « [que] je choisis » et « [qu’]il choisit ».",
+    "bilan": "Je cherche qui fait l’action avant de choisir.",
     "qcm": [
       ["Voici la personne … organise les révisions.", "qui", "que", "où"],
       ["Voilà l’agenda … je dois apporter.", "que", "qui", "où"],
@@ -294,9 +575,7 @@
     ],
     "phrases": ["Qui organise les révisions ?", "C’est la dame qui aide les élèves.", "C’est l’agenda que vous devez apporter.", "C’est la salle que vous cherchez."],
     "production": ["Décris la personne qui aide les élèves.", "C’est une voisine qui aide les élèves."],
-    "contextes": ["Voici le cartable que je cherche.", "Voici le tableau que le professeur utilise.", "C’est l’élève qui a besoin d’aide."],
-    "image": "/lib/images/grammaire/communication/j7-09-une-femme-presente-le-programme-dune-sortie-a-lecole.webp",
-    "alt": "Une femme présente un programme à l’école."
+    "contextes": ["Voici le cartable que je cherche.", "Voici le tableau que le professeur utilise.", "C’est l’élève qui a besoin d’aide."]
   },
   {
     "id": "a2-l10-1",
@@ -305,32 +584,63 @@
     "lesson": "On voudrait se rendre utiles dans une association.",
     "n": 10,
     "titre": "Se renseigner au passé composé",
-    "objectif": "Je raconte ma démarche avant un don.",
-    "mot": "Se renseigner, c’est demander des informations.",
-    "rappel": "Je veux donner un vélo et des livres.",
-    "scene": ["Tu [t’es renseignée], Sara ?", "Oui, je [me suis renseignée] sur les dons."],
-    "regle": ["[Se renseigner] est un verbe pronominal.", "Au passé composé, le pronom vient avant [être]."],
-    "formes": [
-      ["Je (Sara)", "Je [me suis renseignée]."],
-      ["Tu (Paul)", "Tu [t’es renseigné]."],
-      ["Elle", "Elle [s’est renseignée]."],
-      ["Nous (Sara et Paul)", "Nous [nous sommes renseignés]."],
-      ["Vous (Sara et Léa)", "Vous [vous êtes renseignées]."],
-      ["Ils", "Ils [se sont renseignés]."]
+    "objectif": "Je raconte comment j’ai préparé un don.",
+    "mots": [
+      ["un don", "un objet que je donne"],
+      ["se renseigner", "chercher des informations"]
     ],
-    "usage": ["Paul [s’est renseigné] sur la collecte.", "Sara [s’est inscrite] pour aider samedi."],
-    "attention": "Devant « est », [se] devient [s’].",
-    "bilan": "Sara dit « Hier, je [me suis renseignée]. »",
+    "situation": "Sara veut donner un vélo à une association.",
+    "scene": ["Tu [t’es renseignée], Sara ?", "Oui, je [me suis renseignée] sur les dons."],
+    "image": "/lib/images/grammaire/fle/a2-l10-1-decouverte.webp",
+    "alt": "Sara montre son vélo à une bénévole de l’association.",
+    "methode": [
+      ["Sara parle d’elle.", "{Sara} → je [me]"],
+      ["Elle raconte une action passée.", "je me → je [me suis]"],
+      ["Elle termine la phrase.", "Je [me suis] renseigné[e]."]
+    ],
+    "regle": "Je garde le petit mot avant [être].",
+    "schema": "formes",
+    "reperes": [
+      ["Sara parle", "Je [me suis] renseignée."],
+      ["Paul répond", "Je [me suis] renseigné."],
+      ["Je parle de Paul", "Il [s’est] renseigné."]
+    ],
+    "colonnes": ["Les personnes", "Au passé"],
+    "formes": [
+      ["Sara", "Je [me suis renseignée]."],
+      ["Paul", "Tu [t’es renseigné]."],
+      ["Sara", "Elle [s’est renseignée]."],
+      ["Sara et Paul", "Nous [nous sommes renseignés]."],
+      ["Sara et Léa", "Vous [vous êtes renseignées]."],
+      ["Paul et Luc", "Ils [se sont renseignés]."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l10-1-usage-1.webp",
+        "alt": "Sara présente deux livres à un bénévole.",
+        "quantite": 1,
+        "question": "Et pour donner ces livres ?",
+        "reponse": "Je [me suis renseignée]."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l10-1-usage-2.webp",
+        "alt": "Sara et un ami se renseignent auprès d’une bénévole sur l’aide aux élèves.",
+        "quantite": 1,
+        "question": "Et pour aider les élèves ?",
+        "reponse": "Nous [nous sommes renseignés]."
+      }
+    ],
+    "verification": ["Paul a appelé l’association.", "Il [s’est renseigné] hier.", "« Se » devient « s’ » devant « est »."],
+    "attention": "Avec « est », [se] devient [s’]. Paul [s’est renseigné].",
+    "bilan": "Je [me suis] renseignée. Elle [s’est] renseignée.",
     "qcm": [
       ["Paul … renseigné sur les dons.", "s’est", "sont", "se suis"],
       ["Sara s’est … sur les horaires.", "renseignée", "renseigné", "renseigner"],
       ["Sara et Léa … pour la collecte.", "se sont inscrites", "se sont inscrits", "s’est inscrite"]
     ],
-    "phrases": ["Le vélo a un pneu usé. Que dois-tu signaler ?", "Il faut changer un pneu du vélo.", "Les deux pneus sont neufs.", "Je vais apporter des livres."],
-    "production": ["Raconte ton inscription à une activité.", "Je me suis inscrite à la collecte."],
-    "contextes": ["Je me suis inscrite à l’aide aux devoirs.", "On s’est occupé du tri des déchets.", "Je me suis mise au jardinage."],
-    "image": "/lib/images/grammaire/communication/imparfait-ou-pc-09-deux-adultes-regardent-le-frein-dun-velo.webp",
-    "alt": "Deux adultes regardent un vélo à réparer."
+    "phrases": ["Tu as appelé l’association. Elle accepte ton vélo. Que dis-tu ?", "Je me suis renseignée. Je peux donner mon vélo.", "Je ne connais pas la réponse de l’association.", "L’association ne prend plus de vélos."],
+    "production": ["Raconte comment tu as préparé un don.", "Je me suis renseignée sur les horaires."],
+    "contextes": ["Je me suis inscrite à l’aide aux devoirs.", "On s’est occupé du tri des déchets.", "Je me suis mise au jardinage."]
   },
   {
     "id": "a2-l11-1",
@@ -340,29 +650,60 @@
     "n": 11,
     "titre": "Depuis, pendant, il y a et dans",
     "objectif": "Je précise quand le repas sera prêt.",
-    "mot": "Un plat végétarien est sans viande ni poisson.",
-    "rappel": "Il est midi. Nous devons partir avant 13 h.",
-    "scene": ["Vous servez ce plat [depuis] quand ?", "[Depuis] lundi. Il sera prêt [dans] 20 minutes."],
-    "regle": ["[Depuis] marque le début. L’action continue.", "[Pendant] indique combien de temps cela dure."],
+    "mots": [
+      ["la durée", "le temps que ça prend"],
+      ["le moment", "quand ça se passe"]
+    ],
+    "situation": "À midi, un client attend son repas.",
+    "scene": ["Mon plat sera prêt [dans] combien de temps ?", "[Dans] 20 minutes."],
+    "image": "/lib/images/grammaire/fle/a2-l11-1-decouverte.webp",
+    "alt": "Le client montre sa montre. La cuisinière règle un minuteur rouge.",
+    "methode": [
+      ["Ma commande est déjà passée.", "J’ai commandé [il y a] 5 min."],
+      ["Mon attente continue.", "J’attends [depuis] 5 min."],
+      ["Je dis quand je vais manger.", "Je mangerai [dans] 20 min."]
+    ],
+    "regle": "[Pendant] donne une durée, du début à la fin.",
+    "schema": "temps",
+    "reperes": [
+      ["11 h 55", "[il y a] 5 min"],
+      ["12 h", "{maintenant}"],
+      ["12 h 20", "[dans] 20 min"]
+    ],
+    "colonnes": ["Ce que je précise", "Mon exemple"],
     "formes": [
       ["Ça continue", "On sert ce plat [depuis] lundi."],
-      ["Durée", "On a mangé [pendant] une heure."],
+      ["Durée", "On a mangé [pendant] 1 heure."],
       ["Moment passé", "J’ai commandé [il y a] 5 minutes."],
       ["Moment à venir", "On mangera [dans] 20 minutes."]
     ],
-    "usage": ["Le café sert un plat sans viande [depuis] lundi.", "Votre plat sera prêt [dans] 20 minutes."],
-    "attention": "[Il y a] parle du passé et [dans] du futur.",
-    "bilan": "Il est midi. [Dans] 20 minutes, il sera 12 h 20.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l11-1-usage-1.webp",
+        "alt": "Il est midi. La cuisinière remue le contenu de la casserole.",
+        "quantite": 1,
+        "question": "Il est midi. Et le plat ?",
+        "reponse": "Il sera prêt [dans] 20 min."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l11-1-usage-2.webp",
+        "alt": "Les légumes cuisent dans une casserole. Le minuteur indique dix minutes.",
+        "quantite": 1,
+        "question": "Combien de temps cuire ?",
+        "reponse": "Je cuis [pendant] 10 min."
+      }
+    ],
+    "verification": ["Il est midi. J’attends depuis 11 h 50.", "J’attends [depuis] 10 min.", "L’attente a commencé avant. Elle continue."],
+    "attention": "[Il y a] 5 minutes → avant. [Dans] 5 minutes → après.",
+    "bilan": "[Il y a] pour le passé. [Dans] pour le futur.",
     "qcm": [
       ["Ce plat est au menu … lundi.", "depuis", "il y a", "dans"],
       ["Le serveur est arrivé … 5 minutes.", "il y a", "dans", "pendant"],
       ["Il est midi. On mange à 12 h 20, … 20 minutes.", "dans", "depuis", "il y a"]
     ],
     "phrases": ["Il est midi. Le plat sera prêt dans 20 minutes.", "On pourra manger à 12 h 20.", "On pourra manger à 13 h 20.", "Le plat est prêt depuis 20 minutes."],
-    "production": ["Annonce dans combien de temps le plat sera prêt.", "Le plat sera prêt dans 10 minutes."],
-    "contextes": ["J’ai égoutté les pâtes il y a 2 minutes.", "Je bats les œufs depuis 1 minute.", "Le plat cuit dans la casserole depuis 1 h."],
-    "image": "/lib/images/grammaire/communication/j7-08-un-client-parle-avec-une-cuisiniere-pres-du-menu.webp",
-    "alt": "Un client s’informe sur le menu."
+    "production": ["Dis quand le plat sera prêt. Utilise « dans ».", "Le plat sera prêt dans 10 minutes."],
+    "contextes": ["J’ai égoutté les pâtes il y a 2 minutes.", "Je bats les œufs depuis 1 minute.", "Le plat cuit dans la casserole depuis 1 h."]
   },
   {
     "id": "a2-l12-1",
@@ -372,10 +713,27 @@
     "n": 12,
     "titre": "Remplacer un nom par le, la, l’ ou les",
     "objectif": "Je réserve du matériel pour la peinture.",
-    "mot": "Un pronom remplace un nom ou un groupe de mots.",
-    "rappel": "Il reste une place en peinture mercredi à 16 h.",
+    "mots": [
+      ["le matériel", "ce qu’il faut pour peindre"],
+      ["réserver", "demander de garder pour soi"]
+    ],
+    "situation": "Au club, Lina réserve son matériel de peinture.",
     "scene": ["Vous réservez le matériel pour mercredi ?", "Oui, je [le] réserve pour la séance d’essai."],
-    "regle": ["Je réserve quoi ? [Le matériel]. Je [le] réserve.", "Ici, le pronom vient avant le verbe."],
+    "image": "/lib/images/grammaire/fle/a2-l12-1-decouverte.webp",
+    "alt": "Au club de peinture, Lina montre à la responsable le matériel qu’elle souhaite réserver.",
+    "methode": [
+      ["Je trouve ce que je réserve.", "Je réserve {le matériel}."],
+      ["Je garde le petit mot.", "{le matériel} → [le]"],
+      ["Je place « le » avant « réserve ».", "Je [le] réserve."]
+    ],
+    "regle": "Je remplace la chose par [le], [la] ou [les].",
+    "schema": "formes",
+    "reperes": [
+      ["le tablier", "Je [le] prends."],
+      ["la blouse", "Je [la] prends."],
+      ["les pinceaux", "Je [les] prends."]
+    ],
+    "colonnes": ["Ce que je réserve", "Ma réponse"],
     "formes": [
       ["Le matériel", "Je [le] réserve."],
       ["La place", "Je [la] réserve."],
@@ -383,19 +741,33 @@
       ["Le tablier", "Je [l’]emprunte."],
       ["La blouse", "Je [l’]emprunte."]
     ],
-    "usage": ["Le matériel, je [le] réserve avant mardi.", "Les pinceaux, je [les] rends après le cours."],
-    "attention": "Devant une voyelle, [le] et [la] deviennent [l’].",
-    "bilan": "Je réserve ma place. Je [la] réserve lundi.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l12-1-usage-1.webp",
+        "alt": "Lina prend le pinceau par le manche.",
+        "quantite": 1,
+        "question": "Tu prends le pinceau ?",
+        "reponse": "Oui, je [le] prends."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l12-1-usage-2.webp",
+        "alt": "Lina prend les ciseaux orange posés sur la table.",
+        "quantite": 1,
+        "question": "Tu prends les ciseaux ?",
+        "reponse": "Oui, je [les] prends."
+      }
+    ],
+    "verification": ["Je veux emprunter la blouse.", "Je [l’]emprunte.", "« La » devient « l’ » devant « emprunte »."],
+    "attention": "Devant « emprunte », [le] et [la] deviennent [l’].",
+    "bilan": "Je repère la chose. Je place [le], [la] ou [les].",
     "qcm": [
-      ["La place en peinture, je … réserve.", "la", "le", "les"],
+      ["Ma place au cours, je … réserve.", "la", "le", "les"],
       ["Les pinceaux, je … rends après le cours.", "les", "la", "le"],
       ["Le tablier, je … au club.", "l’emprunte", "le emprunte", "la emprunte"]
     ],
     "phrases": ["Demande à emprunter les pinceaux mercredi.", "Pouvez-vous me les prêter mercredi ?", "Pouvez-vous me les vendre mercredi ?", "Pouvez-vous me les prêter jeudi ?"],
-    "production": ["Reprends « les pinceaux » avec un pronom.", "Les pinceaux, je les rends à midi."],
-    "contextes": ["Les échecs, je les découvre au club.", "La couture, je l’apprends le jeudi.", "La peinture, je la pratique le samedi."],
-    "image": "/lib/images/vocabulaire/ecole-bureau/pinceau.webp",
-    "alt": "Un pinceau pour l’atelier de peinture."
+    "production": ["Remplace « les pinceaux » dans « Je rends les pinceaux ».", "Je les rends."],
+    "contextes": ["Les échecs, je les découvre au club.", "La couture, je l’apprends le jeudi.", "La peinture, je la pratique le samedi."]
   },
   {
     "id": "a2-l13-1",
@@ -405,29 +777,60 @@
     "n": 13,
     "titre": "À qui ? Lui ou leur",
     "objectif": "Je propose une sortie à mes proches.",
-    "mot": "À l’atelier de dessin, on apprend à dessiner.",
-    "rappel": "Je propose un atelier à mon frère.",
+    "mots": [
+      ["un atelier", "une activité en groupe"],
+      ["proposer", "donner une idée"]
+    ],
+    "situation": "Karim cherche une sortie pour son frère.",
     "scene": ["Ton frère aime le calme ?", "Oui, je [lui] propose l’atelier de dessin."],
-    "regle": ["À une personne, [lui]. À plusieurs, [leur].", "Je [lui] parle. Je [leur] parle."],
+    "image": "/lib/images/grammaire/fle/a2-l13-1-decouverte.webp",
+    "alt": "Karim montre à son frère le dessin d’un lac et de montagnes.",
+    "methode": [
+      ["Je cherche à qui je propose la sortie.", "Je propose une sortie {à mon frère}."],
+      ["Je compte les personnes.", "{1 personne} → [lui]"],
+      ["Je place « lui » avant le verbe.", "Je [lui] propose un atelier."]
+    ],
+    "regle": "Pour plusieurs personnes, je choisis [leur].",
+    "schema": "formes",
+    "reperes": [
+      ["À mon frère", "Je [lui] parle."],
+      ["À ma sœur", "Je [lui] parle."],
+      ["À mes amis", "Je [leur] parle."]
+    ],
+    "colonnes": ["À qui ?", "Ma phrase"],
     "formes": [
       ["à mon frère", "Je [lui] propose une sortie."],
       ["à ma sœur", "Je [lui] propose une sortie."],
       ["à mes frères", "Je [leur] propose une sortie."],
       ["à mes amies", "Je [leur] propose une sortie."]
     ],
-    "usage": ["Lina aime les films. Je [lui] parle du cinéma.", "Mes amis dessinent. Je [leur] écris."],
-    "attention": "Ici, [leur] s’écrit sans s, même pour 3 amis.",
-    "bilan": "Je parle à mes amis. Je [leur] parle.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l13-1-usage-1.webp",
+        "alt": "Karim tend un crayon à sa sœur devant un dessin de fleurs.",
+        "quantite": 1,
+        "question": "Et pour ta sœur ?",
+        "reponse": "Je [lui] propose le dessin."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l13-1-usage-2.webp",
+        "alt": "Karim présente une guitare à ses deux amis.",
+        "quantite": 1,
+        "question": "Et pour tes amis ?",
+        "reponse": "Je [leur] propose la guitare."
+      }
+    ],
+    "verification": ["Je parle à Lina et Sara.", "Je [leur] propose une sortie.", "« À Lina et Sara » désigne 2 personnes."],
+    "attention": "Pour parler à 3 amis, j’écris [leur] sans s.",
+    "bilan": "À une personne, [lui]. À plusieurs, [leur].",
     "qcm": [
       ["Mon frère aime rire. Je … propose un film.", "lui", "leur", "le"],
       ["Ma sœur aime le dessin. Je … parle de l’atelier.", "lui", "la", "leur"],
       ["Mes amis sont libres. Je … propose de dessiner.", "leur", "lui", "les"]
     ],
-    "phrases": ["Mon frère veut dessiner au calme. Que faire ?", "Je lui propose l’atelier de dessin au calme.", "Je lui propose un film dans une salle bruyante.", "Je lui propose une soirée dansante."],
+    "phrases": ["Ton frère veut dessiner au calme. Que proposes-tu ?", "Je lui propose l’atelier de dessin au calme.", "Je lui propose un film dans une salle bruyante.", "Je lui propose une soirée dansante."],
     "production": ["Propose un loisir à ton frère avec « lui ».", "Je lui propose un atelier de dessin."],
-    "contextes": ["Je lui prête ma guitare.", "Je leur montre le tournage du film.", "Je lui recommande cette lecture."],
-    "image": "/lib/images/grammaire/communication/j1-07-une-femme-dessine-un-paysage-dans-un-carnet.webp",
-    "alt": "Une femme dessine un paysage."
+    "contextes": ["Je lui prête ma guitare.", "Je leur montre le tournage d’un film.", "Je lui recommande cette lecture."]
   },
   {
     "id": "a2-l14-1",
@@ -437,42 +840,90 @@
     "n": 14,
     "titre": "Si je change de programme",
     "objectif": "Je choisis une sortie selon la météo.",
-    "mot": "La météo dit le temps qu’il va faire.",
-    "rappel": "Demain, nous irons à la plage.",
-    "scene": ["Et [s’il pleut] demain ?", "[S’il pleut], nous [irons] au musée."],
-    "regle": ["Ici, la condition après [si] est au présent.", "Le futur indique ce que je ferai ensuite."],
-    "formes": [
-      ["[S’il fait beau],", "nous [irons] à la plage."],
-      ["[S’il pleut],", "nous [visiterons] le musée."],
-      ["[Si tu viens],", "je [réserverai] 3 places."],
-      ["[Si on a le temps],", "on [fera] du bateau."]
+    "mots": [
+      ["la météo", "le temps qu’il fera"],
+      ["une condition", "ce qui change le choix"]
     ],
-    "usage": ["[Si le musée est ouvert], on [ira] le voir.", "On [partira] à 11 h [s’il pleut]."],
+    "situation": "Un groupe choisit une sortie pour demain.",
+    "scene": ["Et [s’il pleut] demain ?", "[S’il pleut], nous [irons] au musée."],
+    "image": "/lib/images/grammaire/fle/a2-l14-1-decouverte.webp",
+    "alt": "Sous la pluie, deux amis s’abritent sous un parapluie et regardent la photo du musée.",
+    "methode": [
+      ["Je pose une condition.", "[Si] + il pleut → [s’il] pleut"],
+      ["Je garde le présent après « si ».", "[S’il] {pleut} demain…"],
+      ["Je donne mon projet au futur.", "S’il pleut, nous [irons] au musée."]
+    ],
+    "regle": "Ici, [si] indique ce qui peut arriver.",
+    "schema": "phrase",
+    "reperes": [
+      ["La condition", "[S’il]"],
+      ["Le présent", "{pleut},"],
+      ["Le futur", "on [ira] au musée."]
+    ],
+    "colonnes": ["La condition", "Le projet"],
+    "formes": [
+      ["[S’il fait beau]", "nous [irons] à la plage."],
+      ["[S’il pleut]", "nous [visiterons] le musée."],
+      ["[Si tu viens]", "je [réserverai] 3 places."],
+      ["[Si on a le temps]", "on [fera] du bateau."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l14-1-usage-1.webp",
+        "alt": "Au musée, deux amis observent un tableau. Leur parapluie est fermé.",
+        "quantite": 1,
+        "question": "Et s’il pleut ?",
+        "reponse": "Nous [visiterons] le musée."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l14-1-usage-2.webp",
+        "alt": "Le soleil brille. Les deux amis portent un gilet de sauvetage et naviguent sur un voilier.",
+        "quantite": 1,
+        "question": "Et s’il fait beau ?",
+        "reponse": "Nous [ferons] du bateau."
+      }
+    ],
+    "verification": ["Karim viendra peut-être avec nous.", "[Si] tu viens, je [réserverai] 3 places.", "« Viens » est au présent. « Réserverai » est au futur."],
     "attention": "Devant « il » ou « ils », [si] devient [s’].",
-    "bilan": "[Si tu viens], nous [irons] au musée ensemble.",
+    "bilan": "[Si] et le présent, puis le projet au futur.",
     "qcm": [
       ["… pleut demain, on ira au musée.", "S’il", "Si il", "Si"],
       ["Si tu …, je réserverai 3 places.", "viens", "viendras", "venir"],
       ["Si le soleil revient, nous … à la plage.", "irons", "ira", "irez"]
     ],
-    "phrases": ["Il pleut. Plage fermée et musée ouvert. Où aller ?", "S’il pleut, nous irons au musée.", "S’il pleut, nous irons à la plage.", "S’il pleut, le musée sera fermé."],
+    "phrases": ["Demain, la plage est fermée. Le musée est ouvert. Il va pleuvoir. Où irez-vous ?", "S’il pleut, nous irons au musée.", "S’il pleut, nous irons à la plage.", "S’il pleut, le musée sera fermé."],
     "production": ["Propose une autre activité en cas de pluie.", "S’il pleut, nous irons au musée."],
-    "contextes": ["S’il fait chaud, je prendrai le parasol.", "Si le vent se lève, le voilier partira.", "Si je nage, je mettrai mes palmes."],
-    "image": "/lib/images/grammaire/theorie/source/averse-parapluie.webp",
-    "alt": "Il pleut."
+    "contextes": ["S’il fait chaud, je prendrai le parasol.", "Si le vent se lève, le voilier partira.", "Si je nage, je mettrai mes palmes."]
   },
   {
     "id": "a2-l15-1",
     "course": "a2-l15",
     "level": "A2",
-    "lesson": "Comment est-ce que je dois me soigner ?",
+    "lesson": "Expliquer un souci de santé",
     "n": 15,
     "titre": "Il faut que et le subjonctif",
-    "objectif": "Je dis ce que je dois faire pour ma visite.",
-    "mot": "Confirmer, c’est dire que je viendrai.",
-    "rappel": "J’ai mal à une dent depuis hier.",
-    "scene": ["La visite est annulée. Je peux venir jeudi ?", "Oui. [Il faut que] vous [confirmiez] l’heure."],
-    "regle": ["[Il faut que] indique ici une obligation.", "Le verbe après [il faut que] est au subjonctif."],
+    "objectif": "Je confirme mon rendez-vous chez le dentiste.",
+    "mots": [
+      ["confirmer", "dire que c’est toujours prévu"],
+      ["obligatoire", "ce qu’il faut faire"]
+    ],
+    "situation": "Chez le dentiste, Sara doit confirmer l’heure.",
+    "scene": ["Je peux venir jeudi matin ?", "Oui. [Il faut que] vous [confirmiez] l’heure."],
+    "image": "/lib/images/grammaire/fle/a2-l15-1-decouverte.webp",
+    "alt": "Au cabinet dentaire, la secrétaire montre sa carte de rendez-vous à Sara.",
+    "methode": [
+      ["Je nomme ce qui est nécessaire.", "{confirmer l’heure}"],
+      ["Je précise qui doit le faire.", "[Il faut que] {vous}…"],
+      ["Je choisis la forme de « confirmer ».", "Il faut que vous [confirmiez] l’heure."]
+    ],
+    "regle": "Ici, [confirmiez] est la forme du subjonctif.",
+    "schema": "phrase",
+    "reperes": [
+      ["Ce qui est nécessaire", "[Il faut que]"],
+      ["La personne", "{vous}"],
+      ["La forme du verbe", "[confirmiez]."]
+    ],
+    "colonnes": ["Je constate", "C’est nécessaire"],
     "formes": [
       ["Je confirme.", "Il faut que je [confirme]."],
       ["Je viens.", "Il faut que je [vienne]."],
@@ -481,19 +932,33 @@
       ["Nous rappelons.", "Il faut que nous [rappelions]."],
       ["Vous confirmez.", "Il faut que vous [confirmiez]."]
     ],
-    "usage": ["Il faut que je [vienne] jeudi à 11 h 15.", "Il faut que j’[aie] ma carte d’assurance."],
-    "attention": "Avec « je confirme », la forme reste la même.",
-    "bilan": "Je dois venir. Il faut que je [vienne].",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l15-1-usage-1.webp",
+        "alt": "Sara tient une carte avec une dent et l’heure de son rendez-vous, 11 h 15.",
+        "quantite": 1,
+        "question": "À quelle heure venir ?",
+        "reponse": "Il faut que je [vienne] à 11 h 15."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l15-1-usage-2.webp",
+        "alt": "Sara regarde la radiographie de ses dents.",
+        "quantite": 1,
+        "question": "Comment préparer la visite ?",
+        "reponse": "Il faut que j’[apporte] ma radiographie."
+      }
+    ],
+    "verification": ["Lina doit venir demain.", "Il faut [qu’]elle [vienne] demain.", "« Que » devient « qu’ » devant « elle »."],
+    "attention": "Avec « venir », la forme change. Je [viens] → que je [vienne].",
+    "bilan": "Je dis [il faut que], puis qui doit agir.",
     "qcm": [
       ["Il faut que je … jeudi matin.", "vienne", "viens", "venir"],
       ["Il faut que vous … l’heure.", "confirmiez", "confirmez", "confirmer"],
       ["Il faut que tu … ta carte d’assurance.", "aies", "as", "avoir"]
     ],
-    "phrases": ["Nora vient jeudi 14 à 11 h 15. Que dit-elle ?", "Je confirme ma visite jeudi 14 à 11 h 15.", "Je confirme ma visite vendredi 15 à 15 h 30.", "Je ne peux pas venir jeudi matin."],
+    "phrases": ["Nora a rendez-vous jeudi 14 à 11 h 15. Que dit-elle ?", "Je confirme mon rendez-vous du jeudi 14 à 11 h 15.", "Je confirme mon rendez-vous du vendredi 15 à 15 h 30.", "Je ne peux pas venir jeudi matin."],
     "production": ["Indique une obligation avec « il faut que ».", "Il faut que je confirme mon rendez-vous."],
-    "contextes": ["Il faut que je trouve le thermomètre.", "Il faut que j’apporte la radiographie.", "Il faut que je rende les béquilles."],
-    "image": "/lib/images/sante/theorie/detourees/expliquer-sa-douleur-au-dentiste.webp",
-    "alt": "Une personne parle au dentiste."
+    "contextes": ["Il faut que je trouve le thermomètre.", "Il faut que j’apporte la radiographie.", "Il faut que je rende les béquilles."]
   },
   {
     "id": "a2-l16-1",
@@ -503,31 +968,62 @@
     "n": 16,
     "titre": "L’imparfait des habitudes",
     "objectif": "Je raconte mes habitudes au club de sport.",
-    "mot": "Une habitude, c’est ce que je fais souvent.",
-    "rappel": "Maintenant, je cours le samedi.",
-    "scene": ["Avant, tu [courais] quel jour ?", "Je [courais] tous les jeudis à 18 h 30."],
-    "regle": ["Je décris une habitude passée à l’imparfait.", "Nous courons → cour + ais → je [courais]."],
-    "formes": [
-      ["Je", "Je cour[ais] le jeudi."],
-      ["Tu", "Tu cour[ais] le jeudi."],
-      ["Il, elle, on", "On cour[ait] le jeudi."],
-      ["Nous", "Nous cour[ions] le jeudi."],
-      ["Vous", "Vous cour[iez] le jeudi."],
-      ["Ils, elles", "Elles cour[aient] le jeudi."]
+    "mots": [
+      ["une habitude", "une action souvent répétée"],
+      ["avant", "dans le passé"]
     ],
-    "usage": ["Je [finissais] le travail à 18 h.", "Nous [allions] au stade après le travail."],
-    "attention": "Le verbe être change. Je dis « j’[étais] ».",
-    "bilan": "Avant, je [courais] le jeudi. Maintenant, non.",
+    "situation": "Au club, Karim raconte ses entraînements d’avant.",
+    "scene": ["Avant, tu [courais] quel jour ?", "Je [courais] tous les jeudis à 18 h 30."],
+    "image": "/lib/images/grammaire/fle/a2-l16-1-decouverte.webp",
+    "alt": "Au bord de la piste, Karim montre ses chaussures de course à une amie.",
+    "methode": [
+      ["Je pars de « nous » au présent.", "nous cour{ons}"],
+      ["J’enlève « ons ».", "cour{ons} → cour"],
+      ["Avec « je », j’ajoute « ais ».", "Je cour[ais] le jeudi."]
+    ],
+    "regle": "L’imparfait sert à raconter une habitude passée.",
+    "schema": "formes",
+    "reperes": [
+      ["Au présent", "nous cour{ons}"],
+      ["Je garde", "cour"],
+      ["Avant", "je cour[ais]"]
+    ],
+    "colonnes": ["Sujet", "Verbe", "Exemple"],
+    "formes": [
+      ["Je", "cour[ais]", "Je cour[ais] le jeudi."],
+      ["Tu", "cour[ais]", "Tu cour[ais] le jeudi."],
+      ["Il, elle, on", "cour[ait]", "Elle cour[ait] le jeudi."],
+      ["Nous", "cour[ions]", "Nous cour[ions] le jeudi."],
+      ["Vous", "cour[iez]", "Vous cour[iez] le jeudi."],
+      ["Ils, elles", "cour[aient]", "Ils cour[aient] le jeudi."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l16-1-usage-1.webp",
+        "alt": "Karim arrive au stade avec son sac de sport.",
+        "quantite": 1,
+        "question": "Tu allais où le jeudi ?",
+        "reponse": "J’all[ais] au stade."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l16-1-usage-2.webp",
+        "alt": "Sur le court de tennis, Karim frappe la balle avec sa raquette.",
+        "quantite": 1,
+        "question": "Tu faisais quel sport ?",
+        "reponse": "Je jou[ais] au tennis."
+      }
+    ],
+    "verification": ["Avant, Lina venait chaque semaine.", "Elle ven[ait] le jeudi.", "De « nous venons », je garde « ven »."],
+    "attention": "Pour « être », je dis « j’[étais] » et « nous [étions] ».",
+    "bilan": "Je pars de [nous]. Je remplace [ons].",
     "qcm": [
       ["Avant, je … le jeudi.", "courais", "courait", "couraient"],
       ["Tous les jeudis, nous … au stade.", "allions", "alliez", "allaient"],
       ["Mes amis … le travail à 18 h.", "finissaient", "finissait", "finissiez"]
     ],
-    "phrases": ["Quel jour courais-tu avant le changement ?", "Avant, je courais le jeudi.", "Maintenant, je cours le samedi.", "Demain, je vais courir avec le groupe."],
+    "phrases": ["Avant, tu courais quel jour ?", "Avant, je courais le jeudi.", "Maintenant, je cours le samedi.", "Demain, je vais courir avec le groupe."],
     "production": ["Décris une ancienne habitude sportive.", "Avant, je courais le jeudi."],
-    "contextes": ["Avant, je courais dans ce stade.", "J’utilisais cette raquette de tennis.", "Je gardais ma médaille dans une boîte."],
-    "image": "/lib/images/vie-scolaire/sport/echauffement.webp",
-    "alt": "Un groupe fait du sport."
+    "contextes": ["Avant, je courais dans ce stade.", "J’utilisais cette raquette de tennis.", "Je gardais ma médaille dans une boîte."]
   },
   {
     "id": "a2-l17-1",
@@ -537,29 +1033,60 @@
     "n": 17,
     "titre": "Donc et pour",
     "objectif": "J’explique pourquoi je vérifie le menu.",
-    "mot": "Un ingrédient est un aliment dans un plat.",
-    "rappel": "À la cantine, la salade contient des noix.",
-    "scene": ["Pourquoi demandes-tu la liste ?", "Je la demande [pour] vérifier le menu B."],
-    "regle": ["[Donc] annonce une conséquence, un résultat.", "[Pour] suivi d’un infinitif indique ici le but."],
+    "mots": [
+      ["un ingrédient", "un aliment dans le plat"],
+      ["le menu", "la liste des plats"]
+    ],
+    "situation": "Karim doit éviter les noix dans son repas.",
+    "scene": ["Pourquoi tu demandes la liste des ingrédients ?", "Je la demande [pour] vérifier le menu B."],
+    "image": "/lib/images/grammaire/fle/a2-l17-1-decouverte.webp",
+    "alt": "La cuisinière montre à Karim les noix sur la liste des ingrédients.",
+    "methode": [
+      ["Je pars d’un changement.", "{Le menu change.}"],
+      ["Je dis ce qui arrive ensuite.", "Le menu change, [donc] je vérifie."],
+      ["Je dis ce que je cherche à faire.", "Je lis [pour] vérifier le menu."]
+    ],
+    "regle": "[Donc] donne le résultat. [Pour] indique le but.",
+    "schema": "formes",
+    "reperes": [
+      ["Le changement", "Le menu change."],
+      ["Le résultat", "[Donc] je vérifie."],
+      ["Le but", "Je lis [pour] vérifier."]
+    ],
+    "colonnes": ["Le début", "La suite"],
     "formes": [
       ["Le menu change,", "[donc] je pose une question."],
-      ["Il reste un doute,", "[donc] je demande la liste."],
+      ["J’ai un doute,", "[donc] je demande la liste."],
       ["Je lis la liste", "[pour] connaître les ingrédients."],
       ["Je vais en cuisine", "[pour] vérifier le menu B."]
     ],
-    "usage": ["Il y a des noix, [donc] je demande la fiche.", "Je lis la fiche [pour] vérifier le menu B."],
-    "attention": "Le but, c’est ce que je veux faire ou obtenir.",
-    "bilan": "Je demande la liste [pour] savoir ce qui change.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l17-1-usage-1.webp",
+        "alt": "Karim vérifie l’étiquette du paquet. Le dessin d’une noix est barré.",
+        "quantite": 1,
+        "question": "Pourquoi lire la liste ?",
+        "reponse": "Je lis [pour] éviter les noix."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l17-1-usage-2.webp",
+        "alt": "Karim choisit une assiette de poisson avec des légumes.",
+        "quantite": 1,
+        "question": "Il reste du poisson ?",
+        "reponse": "Oui, [donc] je prends du poisson."
+      }
+    ],
+    "verification": ["Lina veut connaître les ingrédients.", "Elle demande la liste [pour] vérifier.", "Vérifier est son but."],
+    "attention": "Après [pour], je garde la forme « vérifier ».",
+    "bilan": "Je distingue le résultat [donc] et le but [pour].",
     "qcm": [
       ["Je lis la fiche … vérifier le menu.", "pour", "donc", "parce que"],
       ["Le menu change, … je demande la liste.", "donc", "pour", "afin de"],
       ["Je pose une question pour … la recette.", "connaître", "connais", "connaît"]
     ],
-    "phrases": ["Vous voulez savoir si le menu B contient des noix.", "Le menu B contient-il des noix ?", "Quel est le prix du menu B ?", "Le menu A contient-il des noix ?"],
-    "production": ["Donne le but de ta demande au restaurant.", "Je demande la liste pour vérifier les ingrédients."],
-    "contextes": ["Je lis l’étiquette pour choisir mes céréales.", "Il aime le poisson, donc il en commande.", "Je coupe le brocoli pour le cuire."],
-    "image": "/lib/images/grammaire/communication/k2-04-un-homme-parle-de-son-choix-devant-un-menu-illustre.webp",
-    "alt": "Un homme se renseigne devant un menu."
+    "phrases": ["Tu veux savoir si le menu B contient des noix. Que demandes-tu ?", "Il y a des noix dans le menu B ?", "Quel est le prix du menu B ?", "Il y a des noix dans le menu A ?"],
+    "production": ["Explique pourquoi tu demandes la liste. Utilise « pour ».", "Je demande la liste pour vérifier les ingrédients."],
+    "contextes": ["Je lis l’étiquette pour choisir mes céréales.", "Il aime le poisson, donc il en commande.", "Je coupe le brocoli pour le cuire."]
   },
   {
     "id": "a2-l18-1",
@@ -569,61 +1096,123 @@
     "n": 18,
     "titre": "Plus, moins ou aussi",
     "objectif": "Je compare deux lieux pour choisir où vivre.",
-    "mot": "Un trajet, c’est le chemin entre deux lieux.",
-    "rappel": "Je compare les trajets A et B.",
+    "mots": [
+      ["un trajet", "le chemin pour aller au travail"],
+      ["comparer", "chercher ce qui change"]
+    ],
+    "situation": "Deux amis comparent le trajet depuis 2 logements.",
     "scene": ["Le village est [plus] calme [que] le centre ?", "Oui, mais le trajet est [plus] long."],
-    "regle": ["Je dis [plus], [moins] ou [aussi] avant « long ».", "Je place [que] devant le 2e trajet."],
+    "image": "/lib/images/grammaire/fle/a2-l18-1-decouverte.webp",
+    "alt": "Deux amis repèrent sur une carte le trajet entre le village et la ville.",
+    "methode": [
+      ["Je lis les 2 durées.", "{A} dure 20 min. {B} dure 10 min."],
+      ["Je compare dans un sens.", "A est [plus] long [que] B."],
+      ["Je change l’ordre.", "B est [moins] long [que] A."]
+    ],
+    "regle": "Si les durées sont égales, j’utilise [aussi].",
+    "schema": "durees",
+    "reperes": [
+      ["20 et 10 min", "[plus] long"],
+      ["10 et 20 min", "[moins] long"],
+      ["10 et 10 min", "[aussi] long"]
+    ],
+    "colonnes": ["Les durées", "La comparaison"],
     "formes": [
       ["A 20 min, B 10 min", "A est [plus] long [que] B."],
       ["A 10 min, B 20 min", "A est [moins] long [que] B."],
       ["A 10 min, B 10 min", "A est [aussi] long [que] B."]
     ],
-    "usage": ["Le centre est [moins] calme [que] le village.", "Le village est [plus] calme [que] le centre."],
-    "attention": "[Aussi] indique ici le même niveau de calme.",
-    "bilan": "Ce quartier est [aussi] calme [que] le village.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l18-1-usage-1.webp",
+        "alt": "Une route déserte passe entre les maisons du village, au pied des montagnes.",
+        "quantite": 1,
+        "question": "Le village est comment ?",
+        "reponse": "Il est [plus] calme [que] la ville."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l18-1-usage-2.webp",
+        "alt": "Des piétons, des voitures et des trams circulent dans le centre-ville.",
+        "quantite": 1,
+        "question": "Et le centre-ville ?",
+        "reponse": "Il est [moins] calme [que] le village."
+      }
+    ],
+    "verification": ["Les 2 trajets durent 10 minutes.", "A est [aussi] long [que] B.", "Les 2 durées sont les mêmes."],
+    "attention": "[Aussi] indique ici que les 2 trajets durent le même temps.",
+    "bilan": "Je compare avec [plus], [moins] ou [aussi], puis [que].",
     "qcm": [
       ["20 minutes, c’est … long que 10 minutes.", "plus", "moins", "aussi"],
       ["10 minutes, c’est … long que 35 minutes.", "moins", "aussi", "plus"],
       ["A et B durent 10 min. A est … long que B.", "aussi", "plus", "moins"]
     ],
-    "phrases": ["Le village est plus calme que le centre. Donc ?", "Le centre est moins calme que le village.", "Le centre est aussi calme que le village.", "Le centre est plus calme que le village."],
+    "phrases": ["Le village est plus calme que le centre. Et le centre ?", "Le centre est moins calme que le village.", "Le centre est aussi calme que le village.", "Le centre est plus calme que le village."],
     "production": ["Compare deux lieux avec « plus… que ».", "Le village est plus calme que le centre."],
-    "contextes": ["Cet immeuble est plus haut que les autres.", "La campagne est plus calme que la ville.", "Ce pont est plus long que l’ancien."],
-    "image": "/lib/images/vocabulaire/nature/campagne.webp",
-    "alt": "Un paysage à la campagne."
+    "contextes": ["Cet immeuble est plus haut que les autres.", "La campagne est plus calme que la ville.", "Ce pont est plus long que l’ancien."]
   },
   {
     "id": "a2-l19-1",
     "course": "a2-l19",
     "level": "A2",
-    "lesson": "J’arrête de stresser et j’apprends à me détendre.",
+    "lesson": "Prendre soin de soi",
     "n": 19,
     "titre": "À ou de avant un infinitif",
-    "objectif": "Je demande un moment au calme avant un oral.",
-    "mot": "Répéter, ici, c’est s’entraîner à parler.",
-    "rappel": "Mon exposé est à 14 h. Je suis stressé.",
-    "scene": ["De quoi as-tu besoin avant ton exposé ?", "J’ai [besoin de] répéter au calme."],
-    "regle": ["J’apprends l’expression avec [à] ou [de].", "Le verbe qui suit reste à l’infinitif."],
+    "objectif": "Je dis ce que je veux faire avant mon exposé.",
+    "mots": [
+      ["un exposé", "une présentation orale"],
+      ["répéter", "s’entraîner plusieurs fois"]
+    ],
+    "situation": "Sara prépare une présentation devant sa classe.",
+    "scene": ["Tu as besoin de quoi avant ton exposé ?", "J’ai [besoin de] répéter au calme."],
+    "image": "/lib/images/grammaire/fle/a2-l19-1-decouverte.webp",
+    "alt": "Seule devant le tableau, Sara répète son exposé avec une fiche à la main.",
+    "methode": [
+      ["Je repère le début de la phrase.", "{J’ai besoin}…"],
+      ["Je retrouve le petit mot associé.", "{avoir besoin} + [de]"],
+      ["J’ajoute l’action.", "J’ai besoin [de] répéter."]
+    ],
+    "regle": "Je mémorise l’expression avec [à] ou [de].",
+    "schema": "formes",
+    "reperes": [
+      ["apprendre", "[à] lire"],
+      ["être prêt", "[à] parler"],
+      ["avoir besoin", "[de] répéter"]
+    ],
+    "colonnes": ["L’expression", "Mon exemple"],
     "formes": [
       ["apprendre à", "J’[apprends à] parler lentement."],
-      ["être prêt à", "Je suis [prêt à] commencer."],
+      ["être prête à", "Je suis [prête à] commencer."],
       ["avoir besoin de", "J’ai [besoin de] répéter."],
       ["arrêter de", "J’[arrête de] lire mes notes."],
       ["être contente de", "Je suis [contente de] venir."]
     ],
-    "usage": ["Je suis [prête à] répéter à 13 h 15.", "J’ai [besoin d’]être au calme."],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l19-1-usage-1.webp",
+        "alt": "Sara suit du doigt les mots du livre pendant qu’elle lit.",
+        "quantite": 1,
+        "question": "Comment progresser ?",
+        "reponse": "J’apprends [à] lire lentement."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l19-1-usage-2.webp",
+        "alt": "Sara est prête à présenter le graphique à sa classe.",
+        "quantite": 1,
+        "question": "Il est 13 h 15. Et toi ?",
+        "reponse": "Je suis prête [à] commencer."
+      }
+    ],
+    "verification": ["Sara veut écouter son enregistrement.", "J’ai besoin [d’]écouter ma voix.", "Devant « écouter », « de » devient « d’ »."],
     "attention": "Devant une voyelle, [de] devient [d’].",
-    "bilan": "J’[apprends à] parler. J’ai [besoin de] répéter.",
+    "bilan": "J’apprends [à] parler. J’ai besoin [de] répéter.",
     "qcm": [
       ["J’apprends … parler lentement.", "à", "de", "au"],
       ["Je suis prête … commencer mon exposé.", "à", "de", "en"],
       ["J’ai besoin … au calme avant 14 h.", "d’être", "à être", "d’étais"]
     ],
     "phrases": ["Je veux répéter avant 14 h. Que demander ?", "Puis-je répéter au calme à 13 h 15 ?", "Puis-je répéter au calme à 15 h ?", "Puis-je répéter après mon exposé de 14 h ?"],
-    "production": ["Explique ce que tu apprends à faire.", "J’apprends à parler en public."],
-    "contextes": ["J’ai besoin de changer d’oreiller.", "J’ai pensé à acheter du savon.", "J’ai oublié de prendre mon peigne."],
-    "image": "/lib/images/sante/repeter-un-expose.webp",
-    "alt": "Un élève prépare son exposé."
+    "production": ["Dis ce que tu apprends à faire.", "J’apprends à parler en public."],
+    "contextes": ["J’ai besoin de changer d’oreiller.", "J’ai pensé à acheter du savon.", "J’ai oublié de prendre mon peigne."]
   },
   {
     "id": "a2-l20-1",
@@ -632,30 +1221,61 @@
     "lesson": "J’ai envie de changer de métier.",
     "n": 20,
     "titre": "Le pronom en et les quantités",
-    "objectif": "Je dis combien de cours je suis le soir.",
-    "mot": "Suivre un cours, c’est y participer.",
-    "rappel": "La formation propose 3 cours par semaine.",
+    "objectif": "Je dis combien de cours j’ai le soir.",
+    "mots": [
+      ["une formation", "des cours pour apprendre"],
+      ["la quantité", "le nombre de cours"]
+    ],
+    "situation": "Lina explique son horaire de formation.",
     "scene": ["Il y a combien de cours le soir ?", "Il y [en] a [2] le soir et [1] le samedi."],
-    "regle": ["Ici, [en] évite de répéter le mot « cours ».", "Je mets [en] avant le verbe et garde le nombre."],
+    "image": "/lib/images/grammaire/fle/a2-l20-1-decouverte.webp",
+    "alt": "Lina montre son horaire. Deux cases sont en violet et une case est en vert.",
+    "methode": [
+      ["Je repère ce que je compte.", "J’ai 2 {cours}."],
+      ["Je garde le nombre.", "2 {cours} → [en] … 2"],
+      ["Je place « en » avant « ai ».", "J’[en] ai {2}."]
+    ],
+    "regle": "[En] remplace ce que je compte.",
+    "schema": "formes",
+    "reperes": [
+      ["Je compte", "J’ai {3 cours}."],
+      ["Le nom", "{cours} → [en]"],
+      ["Le nombre reste", "J’[en] ai 3."]
+    ],
+    "colonnes": ["La phrase complète", "Avec « en »"],
     "formes": [
-      ["Je suis 3 cours.", "J’[en] suis [3]."],
+      ["J’ai 3 cours.", "J’[en] ai [3]."],
       ["Il y a 2 cours.", "Il y [en] a [2]."],
       ["Il reste 1 cours.", "Il [en] reste [1]."],
-      ["Des questions ?", "Tu [en] as ?"]
+      ["J’ai 2 questions.", "J’[en] ai [2]."]
     ],
-    "usage": ["Des cours du soir, j’[en] ai [2].", "Des questions sur le prix, j’[en] ai [3]."],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l20-1-usage-1.webp",
+        "alt": "Lina tient deux cahiers et montre deux doigts.",
+        "quantite": 1,
+        "question": "Tu as combien de cours ?",
+        "reponse": "J’[en] ai 2."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l20-1-usage-2.webp",
+        "alt": "Lina montre un seul diplôme.",
+        "quantite": 1,
+        "question": "Tu as combien de diplômes ?",
+        "reponse": "J’[en] ai un."
+      }
+    ],
+    "verification": ["Il reste 3 places.", "Il [en] reste 3.", "« En » remplace « places ». Je garde 3."],
     "attention": "Dans « il y [en] a », [en] vient après « y ».",
-    "bilan": "Il y a 3 cours. Il y [en] a [2] le soir.",
+    "bilan": "Je remplace le nom par [en]. Je garde le nombre.",
     "qcm": [
       ["Des cours du soir, j’… 2.", "en ai", "ai en", "en as"],
       ["Des cours le samedi, il y … a 1.", "en", "les", "leur"],
       ["Tu as 2 questions. Tu … sur le prix.", "en as 2", "as en 2", "en a 2"]
     ],
-    "phrases": ["3 cours. 1 le samedi matin et 2 le lundi soir.", "Il y en a 2 le soir.", "Il y en a 3 le soir.", "Il y en a 2 le samedi."],
-    "production": ["Dis combien de cours tu suis avec « en ».", "Des cours du soir, j’en suis deux."],
-    "contextes": ["Des diplômes, j’en ai 2.", "Des salles de classe, il y en a 3.", "Des vidéoprojecteurs, il y en a un."],
-    "image": "/lib/images/grammaire/communication/k2-09-une-femme-montre-une-brochure-de-formation.webp",
-    "alt": "Une brochure de formation."
+    "phrases": ["Il y a 3 cours. Le premier est le matin, les autres le soir. Combien le soir ?", "Il y en a 2 le soir.", "Il y en a 3 le soir.", "Il y en a 1 le soir."],
+    "production": ["Utilise « en » pour compter tes cours.", "Des cours du soir, j’en ai 2."],
+    "contextes": ["Des diplômes, j’en ai 2.", "Des salles de classe, il y en a 3.", "Des vidéoprojecteurs, il y en a 1."]
   },
   {
     "id": "a2-l21-1",
@@ -665,29 +1285,60 @@
     "n": 21,
     "titre": "Ne… pas, ne… plus, ne… jamais",
     "objectif": "Je parle de mes horaires et de mon expérience.",
-    "mot": "Être disponible, c’est être libre.",
-    "rappel": "Je cherche un premier stage le matin.",
+    "mots": [
+      ["une expérience", "ce que j’ai déjà fait"],
+      ["un stage", "un temps pour apprendre au travail"]
+    ],
+    "situation": "À un entretien, Lina parle de ses horaires.",
     "scene": ["Vous avez déjà travaillé ici ?", "Non, je [n’]ai [jamais] travaillé ici."],
-    "regle": ["[Ne] et [pas] permettent de dire non.", "Je choisis [plus] ou [jamais] pour préciser."],
+    "image": "/lib/images/grammaire/fle/a2-l21-1-decouverte.webp",
+    "alt": "Pendant l’entretien, Lina lève la main pour répondre à la question du recruteur.",
+    "methode": [
+      ["Je dis non.", "Je [ne] travaille [pas] ici."],
+      ["Avant oui, maintenant non.", "Je [ne] travaille [plus] ici."],
+      ["Je dis « pas une seule fois ».", "Je [n’]ai [jamais] travaillé ici."]
+    ],
+    "regle": "Je choisis le deuxième mot selon le sens.",
+    "schema": "formes",
+    "reperes": [
+      ["Non", "[ne]… [pas]"],
+      ["Avant, oui", "[ne]… [plus]"],
+      ["Pas une seule fois", "[ne]… [jamais]"]
+    ],
+    "colonnes": ["Ce que je veux dire", "Ma phrase"],
     "formes": [
       ["Je dis non.", "Je [ne] suis [pas] libre ce soir."],
       ["Avant oui, puis non.", "Je [ne] travaille [plus] le soir."],
       ["Pas une seule fois", "Je [n’]ai [jamais] fait de stage."],
       ["Je débute.", "Je [n’]ai [pas] d’expérience."]
     ],
-    "usage": ["Il [n’]y a [plus] de place l’après-midi.", "Je [ne] suis [pas] libre l’après-midi."],
-    "attention": "Je place [jamais] entre « ai » et « fait ».",
-    "bilan": "Je [n’]ai [jamais] fait de stage. Je débute.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l21-1-usage-1.webp",
+        "alt": "Il fait nuit. Lina se repose dans son fauteuil avec une boisson chaude.",
+        "quantite": 1,
+        "question": "Tu travailles encore le soir ?",
+        "reponse": "Je [ne] travaille [plus] le soir."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l21-1-usage-2.webp",
+        "alt": "À côté de la caisse, Lina fait un signe de la main au responsable du magasin.",
+        "quantite": 1,
+        "question": "Tu as déjà travaillé en caisse ?",
+        "reponse": "Je [n’]ai [jamais] travaillé en caisse."
+      }
+    ],
+    "verification": ["Avant, je travaillais le samedi.", "Je [ne] travaille [plus] le samedi.", "Mon horaire a changé."],
+    "attention": "[Jamais] veut dire « pas une seule fois ».",
+    "bilan": "[Pas] pour dire non. [Plus] pour un changement.",
     "qcm": [
       ["Je … suis pas libre l’après-midi.", "ne", "n’", "pas"],
       ["Avant oui, maintenant non. Je … le soir.", "ne viens plus", "viens ne plus", "ne plus viens"],
       ["Pas une seule fois. Je … fait de stage.", "n’ai jamais", "n’ai plus", "ne jamais ai"]
     ],
-    "phrases": ["Premier stage. Je suis libre seulement le matin.", "Je cherche un premier stage le matin.", "J’ai déjà fait 2 stages le matin.", "Je peux travailler chaque après-midi."],
+    "phrases": ["Tu cherches ton premier stage. Tu es libre le matin. Quelle phrase choisir ?", "Je cherche un premier stage le matin.", "J’ai déjà fait 2 stages le matin.", "Je peux travailler chaque après-midi."],
     "production": ["Précise quand tu ne peux pas travailler.", "Je ne suis pas libre le soir."],
-    "contextes": ["Je ne travaille plus comme serveuse.", "Il n’a jamais travaillé comme livreur.", "Elle ne travaille pas à la caisse."],
-    "image": "/lib/images/grammaire/communication/f10-09-deux-collegues-parlent-pres-dun-bureau-et-dun-agenda.webp",
-    "alt": "Deux personnes discutent des horaires."
+    "contextes": ["Je ne travaille plus comme serveuse.", "Il n’a jamais travaillé comme livreur.", "Elle ne travaille pas à la caisse."]
   },
   {
     "id": "a2-l22-1",
@@ -697,30 +1348,61 @@
     "n": 22,
     "titre": "Parce que et à cause de",
     "objectif": "Je dis pourquoi je réponds à une offre.",
-    "mot": "Postuler, c’est demander un emploi.",
-    "rappel": "J’ai accueilli les lecteurs à la bibliothèque.",
-    "scene": ["Pourquoi postulez-vous à l’accueil ?", "[Parce que] j’aime aider les visiteurs."],
-    "regle": ["Après [parce que], je mets un sujet et un verbe.", "Après [à cause de], je mets ici un nom."],
+    "mots": [
+      ["postuler", "demander un emploi"],
+      ["une cause", "la raison d’un choix"]
+    ],
+    "situation": "Karim écrit pour un travail à l’accueil.",
+    "scene": ["Pourquoi ce poste à l’accueil ?", "[Parce que] j’aime aider les visiteurs."],
+    "image": "/lib/images/grammaire/fle/a2-l22-1-decouverte.webp",
+    "alt": "Karim prépare sa candidature sur un ordinateur, au comptoir de l’accueil.",
+    "methode": [
+      ["Je donne mon choix.", "{Je postule.}"],
+      ["Je l’explique avec une phrase.", "Je postule [parce que] {j’aime aider}."],
+      ["Je nomme aussi un problème.", "Je refuse [à cause de] {la distance}."]
+    ],
+    "regle": "Après [parce que], une phrase explique le choix.",
+    "schema": "formes",
+    "reperes": [
+      ["Une phrase", "[parce que] je travaille"],
+      ["Un problème", "[à cause du] retard"],
+      ["Plusieurs problèmes", "[à cause des] retards"]
+    ],
+    "colonnes": ["La raison", "Mon explication"],
     "formes": [
       ["J’aime aider.", "Je postule [parce que] j’aime aider."],
-      ["Il me plaît.", "Je postule [parce qu’]il me plaît."],
+      ["Le poste me plaît.", "Je postule [parce qu’]il me plaît."],
       ["la distance", "Je refuse [à cause de] la distance."],
       ["le trajet", "Je refuse [à cause du] trajet."],
       ["les horaires", "Je refuse [à cause des] horaires."]
     ],
-    "usage": ["Je postule [parce que] je connais ce métier.", "Je refuse [à cause des] horaires du soir."],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l22-1-usage-1.webp",
+        "alt": "Sur le site, Karim voit sa photo et une flèche pour envoyer son dossier.",
+        "quantite": 1,
+        "question": "Pourquoi écrire en ligne ?",
+        "reponse": "[Parce que] le site le demande."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l22-1-usage-2.webp",
+        "alt": "Karim regarde sa montre à l’arrêt. Le bus est en panne.",
+        "quantite": 1,
+        "question": "Pourquoi ce retard ?",
+        "reponse": "[À cause du] bus."
+      }
+    ],
+    "verification": ["Les horaires sont difficiles.", "Je refuse [à cause des] horaires.", "« De » et « les » donnent « des »."],
     "attention": "[À cause de] indique souvent une difficulté.",
-    "bilan": "Je postule [parce que] j’aime aider les gens.",
+    "bilan": "[Parce que] et une phrase. [À cause de] et un nom.",
     "qcm": [
       ["Je postule … j’aime accueillir les gens.", "parce que", "à cause de", "pour"],
       ["Je refuse ce poste … la distance.", "à cause de", "parce que", "à cause du"],
       ["Je refuse ce poste … horaires de nuit.", "à cause des", "à cause du", "parce que"]
     ],
     "phrases": ["Pourquoi voulez-vous travailler à l’accueil ?", "Parce que j’aime guider les visiteurs.", "Je peux commencer lundi matin.", "Vous trouverez mon CV dans le message."],
-    "production": ["Justifie ta candidature avec « parce que ».", "Je postule parce que j’aime recevoir les visiteurs."],
-    "contextes": ["J’utilise l’ordinateur parce que je rédige mon CV.", "Je téléphone parce que j’ai une question.", "Je prends une enveloppe parce que j’envoie ma lettre."],
-    "image": "/lib/images/grammaire/communication/j1-08-un-homme-ecrit-sur-un-ordinateur-au-bureau.webp",
-    "alt": "Un candidat écrit un message."
+    "production": ["Explique ton choix avec « parce que ».", "Je postule parce que j’aime recevoir les visiteurs."],
+    "contextes": ["J’écris sur l’ordinateur parce que je cherche un emploi.", "Je téléphone parce que j’ai une question.", "Je prends une enveloppe parce que j’envoie ma lettre."]
   },
   {
     "id": "a2-l23-1",
@@ -730,28 +1412,59 @@
     "n": 23,
     "titre": "D’abord, ensuite, enfin",
     "objectif": "Je raconte mon parcours dans l’ordre.",
-    "mot": "Mon parcours, ce sont mes études et mes emplois.",
-    "rappel": "En entretien, je parle de mon expérience.",
+    "mots": [
+      ["un parcours", "les étapes de ma vie"],
+      ["un stage", "une période pour apprendre un métier"]
+    ],
+    "situation": "En entretien, Sara raconte ses expériences en magasin.",
     "scene": ["Quel a été votre premier travail ?", "[D’abord], j’ai fait un stage en magasin."],
-    "regle": ["[D’abord] indique la première étape.", "[Ensuite] indique la suite, [enfin] la fin."],
+    "image": "/lib/images/grammaire/fle/a2-l23-1-decouverte.webp",
+    "alt": "Devant un portant de vêtements, Sara parle de son expérience en magasin au recruteur.",
+    "methode": [
+      ["Je commence par le premier travail.", "[D’abord], j’ai fait un stage."],
+      ["Je raconte la suite.", "[Ensuite], j’ai guidé les clients."],
+      ["Je termine par la dernière étape.", "[Enfin], j’ai travaillé à la caisse."]
+    ],
+    "regle": "Ces 3 mots donnent l’ordre des actions.",
+    "schema": "temps",
+    "reperes": [
+      ["1. Le stage", "[D’abord]"],
+      ["2. L’accueil", "[Ensuite]"],
+      ["3. La caisse", "[Enfin]"]
+    ],
+    "colonnes": ["L’étape", "Ma phrase"],
     "formes": [
       ["1. Le stage", "[D’abord], j’ai fait un stage."],
       ["2. L’accueil", "[Ensuite], j’ai guidé les clients."],
       ["3. La caisse", "[Enfin], j’ai travaillé à la caisse."]
     ],
-    "usage": ["[D’abord], j’ai suivi une formation.", "[Ensuite], j’ai travaillé à l’accueil."],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l23-1-usage-1.webp",
+        "alt": "Sara montre son CV et explique son parcours.",
+        "quantite": 1,
+        "question": "Quelle est la première étape ?",
+        "reponse": "[D’abord], je décris mon parcours."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l23-1-usage-2.webp",
+        "alt": "Sara passe un entretien. La recruteuse prend des notes.",
+        "quantite": 1,
+        "question": "Et la dernière étape ?",
+        "reponse": "[Enfin], je passe un entretien."
+      }
+    ],
+    "verification": ["Sara parle du travail après son stage.", "[Ensuite], j’ai guidé les clients.", "Cette action vient après le stage."],
     "attention": "Je peux dire « J’ai [d’abord] fait un stage ».",
-    "bilan": "[D’abord] le stage, [ensuite] l’accueil.",
+    "bilan": "[D’abord] pour commencer. [Enfin] pour terminer.",
     "qcm": [
       ["Je commence mon récit. …, j’ai fait un stage.", "D’abord", "Ensuite", "Enfin"],
       ["D’abord le stage, … l’accueil, enfin la caisse.", "ensuite", "d’abord", "enfin"],
       ["Dernière étape. …, j’ai tenu la caisse.", "Enfin", "D’abord", "Au début"]
     ],
     "phrases": ["Stage en 2023, accueil en 2024. Dans quel ordre ?", "J’ai fait un stage, puis travaillé à l’accueil.", "J’ai travaillé à l’accueil avant mon stage.", "J’ai fait les deux la même année."],
-    "production": ["Présente deux expériences dans l’ordre.", "D’abord, j’ai étudié. Ensuite, j’ai travaillé."],
-    "contextes": ["D’abord, je passe un entretien.", "Ensuite, je choisis un costume.", "Enfin, je range le contrat dans mon porte-documents."],
-    "image": "/lib/images/grammaire/theorie/source/discussion-projet.webp",
-    "alt": "Deux personnes échangent sur un projet."
+    "production": ["Présente 2 expériences dans l’ordre.", "D’abord, j’ai étudié. Ensuite, j’ai travaillé."],
+    "contextes": ["D’abord, je passe un entretien.", "Ensuite, je choisis un costume pour le travail.", "Enfin, je range mon contrat dans mon porte-documents."]
   },
   {
     "id": "a2-l24-1",
@@ -761,27 +1474,58 @@
     "n": 24,
     "titre": "Mais et en revanche",
     "objectif": "Je demande à changer d’horaire au travail.",
-    "mot": "Donner son accord, c’est dire oui.",
-    "rappel": "Vendredi, Alex travaille le matin et Lou le soir.",
+    "mots": [
+      ["un service", "un temps de travail"],
+      ["un accord", "une réponse positive"]
+    ],
+    "situation": "Au travail, Lina demande à changer d’horaire.",
     "scene": ["Lou peut prendre ton service du matin ?", "Oui, [mais] il faut l’accord de la responsable."],
-    "regle": ["[Mais] relie deux idées qui s’opposent.", "[En revanche] peut commencer la 2e phrase."],
+    "image": "/lib/images/grammaire/fle/a2-l24-1-decouverte.webp",
+    "alt": "Lina et sa collègue regardent le planning que leur montre la responsable.",
+    "methode": [
+      ["Je donne une première réponse.", "{Lou est d’accord.}"],
+      ["Je précise une limite.", "Oui, [mais] il faut votre accord."],
+      ["Je propose une autre possibilité.", "[En revanche], je suis libre ce soir."]
+    ],
+    "regle": "[Mais] relie 2 idées qui s’opposent.",
+    "schema": "formes",
+    "reperes": [
+      ["Mon horaire", "Je travaille le soir."],
+      ["Une limite", "[Mais] pas le matin."],
+      ["Une possibilité", "[En revanche], je peux venir à midi."]
+    ],
+    "colonnes": ["Première idée", "Ce que j’ajoute"],
     "formes": [
       ["Lou est d’accord.", "Oui, [mais] j’attends votre accord."],
       ["Le soir ?", "Oui, [mais] pas le matin."],
       ["Je travaille à 8 h.", "[En revanche], je suis libre à 18 h."]
     ],
-    "usage": ["Lou accepte, [mais] nous attendons votre accord.", "Pouvez-vous confirmer avant mercredi ?"],
-    "attention": "Ici, [en revanche] présente une différence.",
-    "bilan": "Je peux travailler le soir, [mais] pas le matin.",
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/a2-l24-1-usage-1.webp",
+        "alt": "Lina se lève et montre sa montre aux deux collègues qui restent à la réunion.",
+        "quantite": 1,
+        "question": "Tu viens à la réunion ?",
+        "reponse": "Oui, [mais] je pars à 10 h."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/a2-l24-1-usage-2.webp",
+        "alt": "Lina travaille à l’accueil. Dans son agenda, la case du matin est remplie et celle du soir est vide.",
+        "quantite": 1,
+        "question": "Tu travailles ce matin ?",
+        "reponse": "Oui. [En revanche], je suis libre ce soir."
+      }
+    ],
+    "verification": ["Lou est libre le soir seulement.", "Lou est libre le soir, [mais] pas le matin.", "Les 2 horaires s’opposent."],
+    "attention": "Après [en revanche], je mets ici une virgule.",
+    "bilan": "Je précise une limite avec [mais].",
     "qcm": [
       ["Je peux venir le soir, … pas le matin.", "mais", "pour", "que"],
       ["Lou accepte, … il faut encore votre accord.", "mais", "malgré", "pour"],
       ["Je suis pris à 8 h. …, je suis libre à 18 h.", "En revanche", "Malgré", "Au lieu de"]
     ],
-    "phrases": ["Lou accepte. Demandez l’accord de la responsable.", "Lou accepte, mais pouvez-vous confirmer ?", "Pouvez-vous annuler cet échange ?", "Pouvez-vous me donner le numéro de Lou ?"],
-    "production": ["Exprime un désaccord sur les horaires.", "Je peux venir le matin, mais pas le soir."],
-    "contextes": ["Je suis libre, mais la réunion est annulée.", "J’ai mon badge, mais il ne fonctionne plus.", "J’ai une tasse, mais la machine à café est en panne."],
-    "image": "/lib/images/grammaire/communication/k2-07-une-femme-montre-un-planning-a-son-groupe.webp",
-    "alt": "Une femme montre les horaires à ses collègues."
+    "phrases": ["Lou accepte. Demande l’accord de la responsable.", "Lou accepte, mais pouvez-vous confirmer ?", "Pouvez-vous annuler cet échange ?", "Pouvez-vous me donner le numéro de Lou ?"],
+    "production": ["Propose un autre horaire avec « mais ».", "Je peux venir le matin, mais pas le soir."],
+    "contextes": ["Je suis libre, mais la réunion est annulée.", "J’ai mon badge, mais il ne fonctionne plus.", "J’ai une tasse, mais la machine à café est en panne."]
   }
 ]

@@ -44,6 +44,10 @@ test('Sons en ordre, répétitions, groupes complexes et finales muettes', () =>
     guitare: 'g i t a r', bateau: 'b a t o', enfant: 'ɑ̃ f ɑ̃', montagne: 'm ɔ̃ t a ɲ',
     maison: 'm ɛ z ɔ̃', poisson: 'p wa s ɔ̃', pharmacie: 'f a r m a s i', avion: 'a v j ɔ̃',
     taxi: 't a ks i', examen: 'ɛ gz a m ɛ̃', œil: 'œ j', soleil: 's o l ɛ j', wagon: 'v a g ɔ̃',
+    éleveur: 'e l ə v œ r', liseron: 'l i z ə r ɔ̃', tisserin: 't i s ə r ɛ̃',
+    monnaie: 'm ɔ n ɛ', styliste: 's t i l i s t', papyrus: 'p a p i r y s',
+    guidon: 'g i d ɔ̃', gobelet: 'g ɔ b ə l ɛ', souvenirs: 's u v ə n i r', châtaigne: 'ʃ a t ɛ ɲ',
+    poignée: 'p wa ɲ e', grillage: 'g r i j a ʒ', physicien: 'f i z i s j ɛ̃', lycée: 'l i s e',
   })) assert.deepEqual(wordReading(word)?.item.phonemes, sounds.split(' ').map(s => '/' + s + '/'), word)
   const bank = soutienBankById
   assert.deepEqual(banks.filter(b => wordHasLessonLetter('ballon', b)).map(b => b.id).sort(), ['a', 'b', 'l', 'on'])
@@ -97,6 +101,15 @@ test('Graphies, mots des mémos, blancs, écoutes et leurres des 40 leçons', ()
   }
 })
 
+test('Chaque mot des premières fiches illustrées dispose d’un enregistrement', () => {
+  const { soutienAudioFor } = get('soutien/audio')
+  for (const word of new Set(banks.flatMap(bank => type1WordPool(bank)))) {
+    const mp3 = soutienAudioFor(word)
+    assert(mp3, word)
+    assert(statSync(root + '/public' + mp3).size > 500, word)
+  }
+})
+
 test('Chaque entrée du répertoire illustré retrouve ses sons, son image, son MP3 et ses leçons', () => {
   const { soutienImageFor } = get('soutien/images')
   const { soutienAudioFor, soutienAudioAbsoluteUrl } = get('soutien/audio')
@@ -118,6 +131,13 @@ test('Chaque entrée du répertoire illustré retrouve ses sons, son image, son 
     images.add(image)
   }
   assert.equal(images.size, expected.size)
+  for (const image of images) {
+    const webp = readFileSync(root + '/public' + image)
+    assert.equal(webp.toString('ascii', 8, 16), 'WEBPVP8X', image)
+    assert(webp[20] & 0x10, 'Canal alpha absent · ' + image)
+    assert.equal(webp.readUIntLE(24, 3) + 1, 800, image)
+    assert.equal(webp.readUIntLE(27, 3) + 1, 600, image)
+  }
   const pools = banks.map(bank => [bank.id, new Set(type1WordPool(bank))])
   const recordings = new Set()
   for (const [word, lessons] of expected) {
@@ -128,6 +148,17 @@ test('Chaque entrée du répertoire illustré retrouve ses sons, son image, son 
     assert(statSync(root + '/public' + mp3).size > 500, word)
     assert(!recordings.has(mp3), word)
     recordings.add(mp3)
+  }
+})
+
+test('Les pluriels en s et en x muets conservent les sons et changent d’illustration', () => {
+  const { soutienImageFor } = get('soutien/images')
+  for (const word of ['brindille', 'papillote', 'étoile', 'flamant', 'gagnant', 'insecte', 'châtaigne', 'gâteau', 'cadeau']) {
+    const plural = word + (word.endsWith('eau') ? 'x' : 's')
+    assert.deepEqual(wordReading(word).item.phonemes, wordReading(plural).item.phonemes, word)
+    assert(soutienImageFor(word), word)
+    assert(soutienImageFor(plural), plural)
+    assert.notEqual(soutienImageFor(word), soutienImageFor(plural), word)
   }
 })
 
@@ -245,4 +276,26 @@ test('Une syllabe isolée utilise sa propre piste et garde le son de la leçon',
     assert.equal(page.items.length, Math.min(2, Math.floor(choices.length / 4)))
   }
   assert(!audioOrderChoices(soutienBankById('s-z'), 'associer-syllabe').some(c => c.word === 'si'))
+})
+
+
+test('Les 40 sons proposent cinq cartes mémo et douze autres mots avec images et audios', () => {
+  const { soundMemoBatch } = get('soutien/sound-memo')
+  for (const bank of banks) {
+    const { rows } = soundMemoBatch(bank).items[0].soundMemo
+    const memo = new Set(rows.map(row => row.word.toLowerCase()))
+    assert.equal(memo.size, 5, bank.id)
+    assert(rows.every(row => row.imageSrc && row.wordStart >= 0), bank.id)
+    for (const seed of [1, 42, 123]) {
+      for (const generate of [genKind, generateAlphaLetterKind]) {
+        const cards = generate('mots', bank, 12, createRng(seed), 'facile').items[0].vocabEntries
+        assert.equal(cards.length, 12, bank.id)
+        assert.equal(new Set(cards.map(card => card.imageSrc)).size, 12, bank.id)
+        assert.equal(new Set(cards.map(card => card.label)).size, 12, bank.id)
+        for (const { label, imageSrc, audioSrc } of cards) {
+          assert(imageSrc && audioSrc && !memo.has(label.toLowerCase()), bank.id + ' · ' + label)
+        }
+      }
+    }
+  }
 })

@@ -1,3 +1,4 @@
+import { FLE_DOMAIN_OPTIONS, isFleSection } from '../../../src/fle/domains'
 import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../../../src/fiches/libre-metadata'
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
 import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '../../../src/logistique/domains'
@@ -68,13 +69,11 @@ const ALL_DOMAINS = [
   'gattegno',
   'jeux',
   'calligraphie',
+  ...FLE_DOMAIN_OPTIONS.map(({ id }) => id),
   'grammaire',
   'logique',
   ...LOGISTIQUE_DOMAIN_OPTIONS.map(({ id }) => id),
   'vocabulaire',
-  'société',
-  'vie-scolaire',
-  'santé',
   'acm',
   'tpm',
   'tcm-csc',
@@ -171,7 +170,7 @@ function parseDomainCsv(raw: string | undefined): string[] {
   for (const part of raw.split(/[,;|]/)) {
     const token = migrateTpmToken(part.trim())
     const domain = canonicalLogistiqueDomain(token) ?? (token === 'tcf' ? 'tpf' : token)
-    if (!domain || seen.has(domain)) continue
+    if (!domain || isFleSection(domain) || seen.has(domain)) continue
     seen.add(domain)
     out.push(domain)
   }
@@ -194,7 +193,7 @@ function allowedDomains(account: Account, env: Env): Set<string> {
 }
 
 function canAccess(account: Account, domains: string[], env: Env, personalDomains?: ReadonlySet<string>): boolean {
-  if (domains.length === 0) return false
+  if (domains.length === 0 || domains.some(isFleSection)) return false
   const allowed = personalDomains ?? allowedDomains(account, env)
   return domains.every((domain) => {
     if (account === 'full' && !fullDomainAllowed(domain)) return false

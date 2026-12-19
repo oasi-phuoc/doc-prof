@@ -84,6 +84,9 @@ import { allSoutienBankDefs } from '@/francais/soutien/themes'
 import { defaultCalliText } from '@/calligraphie/defaults'
 import { DEFAULT_CALLI_FONT, DEFAULT_CALLI_SIZE } from '@/calligraphie/fonts'
 import { CALLI_LIBRE_TOPIC, calligraphieTopics as calliTopicList } from '@/calligraphie/topics'
+import { fleTopics, fleTypes } from '@/fle/catalog'
+import { fleCurriculumTopics, fleTypeAtLevel, lessonActivities } from '@/fle/curriculum'
+import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
 import { GRAMMAIRE_EXERCISE_TYPES, GRAMMAIRE_TOPICS } from '@/grammaire/catalog'
 import { defaultEntriesFor } from '@/jeux/defaults'
 import { entriesToText } from '@/jeux/parse'
@@ -162,6 +165,7 @@ export const topics: Topic[] = [
   { id: 'phrase-tableaux', label: 'Tableaux Gattegno', domain: 'gattegno' },
   ...PHRASE_THEME_DEFS.map(theme => ({ id: theme.topic, label: theme.label, domain: 'gattegno' as const })),
   // —— Grammaire FALC (théorie SCAI) ——
+  ...fleTopics,
   ...GRAMMAIRE_TOPICS,
   // —— Vocabulaire / Société / Santé / ACM (squelettes) ——
   ...VOCABULAIRE_TOPICS,
@@ -213,6 +217,9 @@ export const tpmTopics = [
 
 /** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
 export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
+  if (domain === 'soutien-fr') return [...soutienFrTopics,
+    ...grammaireTopics.filter(t => isSchoolGrammar(t.id)).map(t => ({ ...t, domain, label: 'HarmoS · ' + t.label }))]
+  if (isFleDomain(domain)) return [...fleTopics.filter(topic => topic.domain === domain), ...fleCurriculumTopics(domain)]
   if (isTpfFamilyDomain(domain)) return tcfTopics
   const currentTopic = currentType ? exerciseTypeById[currentType]?.topic : undefined
   if ((domain === 'algèbre' || domain === 'tpm') && currentTopic === OPERATION_PROPERTIES_TOPIC) {
@@ -309,11 +316,11 @@ const archivedMathPractices = [
   t('conversions-durees-composees', 'conversions', 'Composer et décomposer des durées', 'Passer des heures et minutes aux minutes ou des minutes et secondes aux secondes.', 'Convertissez chaque durée dans les unités demandées.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
   t('transformations-tracer-axes', 'transformations', 'Trouver les axes de symétrie', 'Tracer tous les axes d’une figure, si elle en a.', 'Tracez les axes et écrivez leur nombre.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('transformations-axiale-placer', 'transformations', 'Type 3 — Placer puis symétrie axiale',
-    'Un seul point est placé : colonne 1 = points à placer, colonne 2 = coordonnées des images (jusqu’à 10 points).',
-    'Colonne 1 : placez les points et formez la figure. Colonne 2 : écrivez les coordonnées des nouveaux points.', 'geo', { preferredColumns: 1 }),
+    'Un point est déjà placé. Retrouvez les coordonnées des points symétriques.',
+    'Placez les points, reliez-les puis écrivez les coordonnées de leurs symétriques.', 'geo', { preferredColumns: 1 }),
   t('transformations-centrale-placer', 'transformations', 'Type 4 — Placer puis symétrie centrale',
-    'Un seul point est placé : colonne 1 = points à placer, colonne 2 = coordonnées des images (jusqu’à 10 points).',
-    'Colonne 1 : placez les points et formez la figure. Colonne 2 : écrivez les coordonnées des nouveaux points.', 'geo', { preferredColumns: 1 }),
+    'Un point est déjà placé. Retrouvez les coordonnées des points symétriques.',
+    'Placez les points, reliez-les puis écrivez les coordonnées de leurs symétriques.', 'geo', { preferredColumns: 1 }),
   t('conversions-lire-doseur', 'conversions', 'Lire un verre doseur et convertir', 'Lire une contenance en millilitres et l’exprimer en litres.', 'Lisez le niveau du liquide, puis convertissez la quantité en litres.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   t('mesures-etalon', 'conversions', 'Comparer avec un étalon', 'Reporter un étalon de longueur et comparer les mesures obtenues.', 'Reportez le modèle le long des bandes A et B, par exemple avec une bande de papier.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('conversions-lire-balance', 'conversions', 'Lire une balance et convertir', 'Lire une masse en kilogrammes et l’exprimer en grammes.', 'Lisez la masse sur le cadran, puis convertissez-la en grammes.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
@@ -1335,6 +1342,7 @@ export const exerciseTypes: ExerciseType[] = [
   ),
   ...TCF_EXERCISE_TYPES,
   ...TPF_PLACEMENT_TYPES,
+  ...fleTypes,
   ...GRAMMAIRE_EXERCISE_TYPES,
   ...VOCABULAIRE_EXERCISE_TYPES,
   ALICIA_VOCA_TYPE,
@@ -1380,7 +1388,7 @@ for (const def of allSoutienBankDefs()) {
         kind.description.replace('le son', `le son ${def.sound.phoneme}`),
         kind.instruction,
         'texte',
-        { preferredColumns: kind.preferredColumns, ...(kind.id === 'memo-son' && {
+        { preferredColumns: kind.preferredColumns, ...(kind.id === 'mots' && { preferredCount: 12 }), ...(kind.id === 'memo-son' && {
           preferredCount: 1, maxCount: 1, supportsNumberRange: false,
         }) },
       ),
@@ -1479,6 +1487,12 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
   }
   const choices = exerciseTypes.filter((type) => type.topic === topic && (track == null || type.track === track) &&
     (topic !== 'figures' || !hiddenFigureTypes.has(type.id)))
+  const linked = lessonActivities(topic)
+  if (linked.length && topic === 'fle-b1-communication') return [...choices, ...linked.map(row => row.type)]
+  if (linked.length) {
+    // Les quatre compétences de synthèse terminent toujours la leçon.
+    return [...choices.slice(0, -4), ...linked.map(row => row.type), ...choices.slice(-4)]
+  }
   const units = track == null && Object.hasOwn(mathTheoryUnitsByTopic, topic) ? mathTheoryUnitsByTopic[topic] : undefined
   if (!units) return choices
 
@@ -1536,6 +1550,9 @@ export function isDraftPadExercise(typeId: string): boolean {
 export function firstTypeFor(domain: Domain, topic?: string, track?: FrenchTrack): ExerciseType {
   const firstTopic = topicsForDomain(domain)[0]!.id
   const selectedTopic = topic ?? firstTopic
+  if (isFleDomain(domain)) {
+    return typesForTopic(selectedTopic).find(type => fleTypeAtLevel(domain, type.id)) ?? typesForTopic(firstTopic)[0]!
+  }
   if (domain === LOGISTIQUE_EVALUATION_DOMAIN) {
     return logistiqueTypes.find((type) => type.topic === selectedTopic && !isLogistiqueReferenceType(type.id) && logistiqueEligibleCount(type.id) > 0)
       ?? logistiqueTypes.find((type) => type.diploma === 'AFP' && type.kind === 'maths')!
@@ -1558,7 +1575,7 @@ export function defaultPage(domain: Domain = 'algèbre'): PageConfigLike {
     domain === 'calligraphie' ||
     domain === 'alicia' ||
     isTpfFamilyDomain(domain) ||
-    domain === 'grammaire' ||
+    isFleDomain(domain) || domain === 'grammaire' ||
     isLogistiqueDomain(domain) ||
     domain === 'vocabulaire' ||
     domain === 'société' ||

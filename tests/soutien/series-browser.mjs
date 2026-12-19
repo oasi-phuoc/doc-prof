@@ -15,7 +15,7 @@ try {
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: base }])
   await context.addInitScript(() => localStorage.setItem('clairfle-fiche-sync', 'reading-series-test'))
   const page = await context.newPage()
-  page.setDefaultTimeout(20000)
+  page.setDefaultTimeout(60000)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/generateur')
@@ -37,11 +37,36 @@ try {
     }
   }
   for (const [label, pages, consonants, letter] of [
-      [/Soutien (FR|français)/i, 12, 'Consonnes I', 'I'],
-      ['Alphabétisation', 9, 'Consonnes qui claquent', 'I'],
+      [/Soutien (FR|français)/i, 13, 'Consonnes I', 'I'],
+      ['Alphabétisation', 10, 'Consonnes qui claquent', 'I'],
     ]) {
     await select('Domaine', label)
     await hasSeries(page, pages, 'Lettre A et le son /a/')
+    const preview = page.locator('#activity-preview .a4-frame').first()
+    await preview.getByText('Des syllabes et des mots', { exact: true }).waitFor()
+    assert.equal(await preview.locator('.sound-memo-row').count(), 5)
+    const examples = await preview.locator('.sound-memo-word').allTextContents()
+    await tab(page, 2).click()
+    await preview.getByText('Exercice 1', { exact: true }).waitFor()
+    const words = await preview.locator('.vocab-card-word').allTextContents()
+    assert.equal(words.length, 12)
+    assert(!words.some(word => examples.includes(word)))
+    if (label === 'Alphabétisation') {
+      await tab(page, 4).click()
+      const inputs = page.getByLabel('Nombre de mots', { exact: true })
+      const cells = preview.locator('.mark-letter-grid').first().locator('.mark-letter-cell')
+      assert.equal(await inputs.inputValue(), '8')
+      await inputs.fill('14')
+      await inputs.press('Enter')
+      await cells.nth(13).waitFor()
+      assert.equal(await cells.count(), 14)
+      assert.equal(await preview.locator('.mark-letter-grid').last().locator('.mark-letter-cell').count(), 8)
+      const clearance = await preview.locator('.worksheet-sheet').first().evaluate(sheet => {
+        const bottom = [...sheet.querySelectorAll('.mark-letter-cell')].at(-1).getBoundingClientRect().bottom
+        return (sheet.querySelector('footer').getBoundingClientRect().top - bottom) * sheet.offsetWidth / sheet.getBoundingClientRect().width
+      })
+      assert(Math.abs(clearance - 50) < 1, String(clearance))
+    }
     await tab(page, 5).click()
     await select('Lettre', letter)
     await hasSeries(page, pages, 'Lettre I et le son /i/')

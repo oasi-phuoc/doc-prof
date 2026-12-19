@@ -1,0 +1,137 @@
+{
+  "source": "ImageGen · illustrations indépendantes sur fond transparent",
+  "format": "WebP, côté long de 900 px, sans découpe",
+  "supports": [
+    {
+      "src": "/lib/images/grammaire/fle/famille/mila.webp",
+      "alt": "Mila porte les cheveux en chignon.",
+      "sha256Original": "10fdd7f8971f61d8f51c24ad02e7756559c1941eb143b719c1f2229c581a209d"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/jean.webp",
+      "alt": "Jean, le grand-père de Mila, a une moustache blanche.",
+      "sha256Original": "2712f63a4f79d88638ee36e29ae317b27999323710a0e1b498e30b72bff1df99"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/rosa.webp",
+      "alt": "Rosa, la grand-mère de Mila, porte des lunettes rondes.",
+      "sha256Original": "7add841638530897c144c80d54ca652b299382c74f487854b0eb50da93506097"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/marc.webp",
+      "alt": "Marc, le père de Mila, a une barbe poivre et sel.",
+      "sha256Original": "1d25e2a17c2b23209f8877136d863e71b13d7ff9b6faa8cd5fb75001ab74da59"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/nina.webp",
+      "alt": "Nina, la mère de Mila, porte des lunettes rectangulaires.",
+      "sha256Original": "c569fcf6bb9ae35b689189a0cd96b74a7ac327020e46ffd6aa6c80108fb047a0"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/leo.webp",
+      "alt": "Léo, le frère de Mila, a les cheveux courts et des lunettes.",
+      "sha256Original": "64aefaa4614fcb5659e7caa1b2d0386bb9729f2b92505bc9de6a8acc0dd95cf4"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/ines.webp",
+      "alt": "Inès, la sœur de Mila, a les cheveux longs et bouclés.",
+      "sha256Original": "ec526b93e5cf9d350571047e2453214692fc0201d52b327fee40f84b761d2f74"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/emma.webp",
+      "alt": "Emma, la tante de Mila, porte un foulard à pois.",
+      "sha256Original": "fa49acd41c402acce4a6e87bbc42aa33b56df5c824a8305242e926585be4c7ea",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/paul.webp",
+      "alt": "Paul, l’oncle de Mila, a une barbe et des lunettes rondes.",
+      "sha256Original": "42482168c37de99a422301e02e41eda3f1edb47f1971b002bd64e20ee2883dd2",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/twins.webp",
+      "alt": "Adam et Sami, les frères jumeaux, portent les mêmes lunettes.",
+      "sha256Original": "1f7c14faf8b468b605a5a87693d909a42a1d7b171ba09236479727e8b00c3a15",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/cousins.webp",
+      "alt": "Eva et Ali, les cousins de Mila, portent des casquettes.",
+      "sha256Original": "5fd39b33e3684713e49e2cf378c3dad43b76fdc3dc2326871b0c3006712e053a",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/ana.webp",
+      "alt": "Ana, une amie de Mila, porte un bandeau sur ses cheveux raides.",
+      "sha256Original": "2c4739b4956859d8b9cd7b8335be4e5be125a1c31fd579b6bc034226c40a9fa6",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/voisins.webp",
+      "alt": "Deux voisins se parlent sur le palier.",
+      "sha256Original": "164843623618e153e3100b2d6886d7f4ef85f67f9e70561ef6134cd65d4efce6",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/maries.webp",
+      "alt": "Les mariés se regardent le jour de leur mariage.",
+      "sha256Original": "972a2c4b8edb33b52d4229b3485d68f02b957c1143e72e768508b9bff77ecf30",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/enfant.webp",
+      "alt": "Tom, un enfant de sept ans, pose avec un ballon.",
+      "sha256Original": "29da78592566111986094ea0b750e961f4747cb8f9f81d9d4b67e0ba3a9839bf",
+      "categorie": "Entourage"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/veste.webp",
+      "alt": "Une veste à revers et à deux boutons.",
+      "sha256Original": "e6acee20df28c2e6a7485fb086b57accfd1d101787128cf6134b7a3d474ddf94",
+      "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/cravate.webp",
+      "alt": "Une cravate à rayures.",
+      "sha256Original": "4bad0e2d3828f929298c48744cadfce55fbc68fa3599423faf4bc2b915f45d35",
+      "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/casquette.webp",
+      "alt": "Une casquette à visière.",
+      "sha256Original": "df4ada6b92b612d9be14076fcf37b61ef06939a969c910cbb1038e1d9080e09d",
+      "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/echarpe.webp",
+      "alt": "Une écharpe en laine à franges.",
+      "sha256Original": "5e2a6288087e5e790a914a1c4c177a6447d0e896d9cbfb967202c06078474971",
+      "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/bandeau.webp",
+      "alt": "Un bandeau pour les cheveux.",
+      "sha256Original": "ed068d6e7b4ac3c4cef37ddb6fc79b2ba166ab476c6bfe4e5f5f764b908d5bb1",
+      "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/boucles.webp",
+      "alt": "Deux boucles d’oreilles avec des pierres vertes.",
+      "sha256Original": "1e0c86444f247a4333effbe06e67589b056b785b22f79e422e6f2e82984e9fb7",
+      "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/alliances.webp",
+      "alt": "Deux alliances en or.",
+      "sha256Original": "03474a914b6dd1fedf3c04aa78dbd72f76b44be1dcf143ced8729c5c43982d1e",
+      "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/ceinture.webp",
+      "alt": "Une ceinture en cuir avec une boucle en métal.",
+      "sha256Original": "a7def7a9ee59b8fb7a918d15cc344a1b5f1572eef1e2c904463ee0f4c0007d25",
+      "categorie": "Accessoires et vêtements"
+    }
+  ]
+}

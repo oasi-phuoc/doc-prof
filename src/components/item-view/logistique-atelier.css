@@ -1,0 +1,83 @@
+/* Une activité occupe sa propre face. Le schéma s’adapte à la place laissée par le texte. */
+.sheet-body:has(> .has-log-atelier) { margin-block-end: 27px; }
+.sheet-body > .exercise-block.has-log-atelier {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  padding-top: 5px;
+  min-width: 0;
+  min-height: 0;
+}
+.log-atelier[data-face="recto"] { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+.log-atelier[data-face="recto"] > :not(figure) { flex: none; }
+@media screen { .has-log-atelier .log-atelier .atelier-head > div { padding-inline-end: 84px; } }
+.log-atelier {
+  --blue: #125388;
+  --green: #046455;
+  --orange: #8f4707;
+  --violet: #613994;
+  display: grid;
+  gap: .68em;
+  font-size: min(16px, 1em);
+  line-height: 1.34;
+  color: #192237;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+.log-atelier :is(figure, h3, h4, p) { margin: 0; }
+.log-atelier .atelier-head > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--blue);
+  font-size: .84em;
+  font-weight: 650;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 .42em;
+}
+.log-atelier .atelier-head h3 { margin-top: .42em; font-size: 1.38em; line-height: 1.14; text-align: left; color: inherit; }
+.log-atelier .atelier-figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; flex: 1 1 0; min-height: 6em; justify-items: center; gap: .33em; }
+.log-atelier .atelier-figure img { height: 100%; min-height: 0; width: 100%; object-fit: contain; }
+.log-atelier figcaption, .log-atelier .atelier-source { color: #435266; font-size: .82em; line-height: 1.22; }
+.log-atelier figcaption { text-align: center; }
+.log-atelier .atelier-band { padding: .57em .86em; border-radius: .45em; border-left: .26em solid var(--tone); background: var(--tint); }
+.log-atelier .is-meaning { --tone: var(--blue); --tint: #eff6fc; }
+.log-atelier .is-action { --tone: var(--green); --tint: #ecf8f4; }
+.log-atelier .is-check { --tone: var(--orange); --tint: #fff5e6; }
+.log-atelier .is-trace { --tone: var(--violet); --tint: #f7f2fd; }
+.log-atelier h4 { font-size: 1.04em; color: var(--tone, var(--blue)); display: flex; gap: .45em; align-items: center; margin-bottom: .25em; }
+.log-atelier .atelier-band h4 span { display: inline-grid; place-items: center; border: 1px solid; border-radius: 50%; width: 1.23em; height: 1.23em; line-height: 1; }
+.log-atelier :is(h3, h4) { font-weight: 700; }
+.log-atelier .atelier-documents { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .72em; }
+.log-atelier .atelier-documents section { border: 1px solid #a6bed2; border-radius: .55em; overflow: hidden; }
+.log-atelier .atelier-documents h4 { background: #eff6fc; margin: 0; padding: .43em .66em; }
+.log-atelier .atelier-documents b { background: var(--blue); color: white; border-radius: .25em; padding: .14em .39em; }
+.log-atelier .atelier-documents p { padding: .68em; white-space: pre-line; }
+.log-atelier .atelier-task { padding: .9em 1em; border: 1px solid #acbbca; border-radius: .55em; }
+.log-atelier .atelier-task + .atelier-task { --tone: var(--green); }
+.log-atelier .atelier-task:last-child { --tone: var(--violet); }
+.log-atelier .atelier-task p + p { margin-top: .42em; }
+.log-atelier .atelier-words { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .5em; }
+.log-atelier .atelier-words span { background: #f1f6fa; border: 1px solid #c1d1df; border-radius: .35em; padding: .15em .65em; }
+.log-atelier .atelier-gap-text { margin-top: .65em; line-height: 1.95; }
+.log-atelier .atelier-blank { display: inline-block; min-width: min(100%,10em); min-height: 1.3em; line-height: 1.3; border-bottom: 1px solid var(--purple); color: var(--purple); font-weight: 650; text-align: center; }
+.log-atelier .atelier-lines span, .log-atelier .atelier-starters span { display: flex; align-items: end; gap: .6em; height: 2.15em; }
+.log-atelier .atelier-lines span::after, .log-atelier .atelier-starters span::after { content: ''; flex: 1; border-bottom: 1px solid var(--purple); }
+.log-atelier .atelier-starters span { height: 2.8em; }
+.log-atelier .atelier-task .atelier-solution { margin-top: .6em; padding: .6em .8em; color: var(--violet); background: #f7f2fd; border-radius: .4em; }
+.log-atelier .atelier-key { color: var(--violet); }
+.log-atelier .atelier-crossword { display: grid; margin: .3em auto; border: 1px solid #536176; background: #536176; gap: 1px; }
+.log-atelier .atelier-crossword span { aspect-ratio: 1; position: relative; display: grid; place-items: center; font-weight: 650; background: white; color: var(--violet); }
+.log-atelier .atelier-crossword .is-empty { background: #dae1e8; }
+.log-atelier .atelier-crossword small { font-size: .58em; line-height: 1; position: absolute; inset: 2px auto auto 2px; color: #14202e; }
+.log-atelier .atelier-clues { display: grid; gap: 1.2em; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.log-atelier .atelier-clues p { margin-top: .53em; font-size: .93em; }
+.a5-half .sheet-body:has(> .has-log-atelier) { margin-block-end: 30px; }
+.a5-half .log-atelier { --atelier-cell: 1.86em; font-size: min(13px, 1em); gap: .49em; line-height: 1.25; }
+.a5-half .log-atelier .atelier-task { padding: .62em .75em; }
+.a5-half .log-atelier .atelier-lines span { height: 1.8em; }
+.a5-half .log-atelier[data-face="situation"] .atelier-lines span:nth-child(n+4) { display: none; }
+.a5-half .log-atelier .atelier-band { padding: .5em .7em; }
+@media screen and (hover: hover) {
+  #activity-preview .log-atelier [data-atelier-field]:hover { cursor: pointer; outline: 1.5px dashed var(--purple); outline-offset: 1px; }
+}

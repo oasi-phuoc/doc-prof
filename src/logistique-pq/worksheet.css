@@ -19,7 +19,7 @@
 
 .is-logistique-pq .exercise-document {
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: none;
 }
 
 .is-logistique-pq .exercise-document-text {
@@ -62,45 +62,103 @@
   display: grid;
   gap: 8px;
   margin: 4px 0 12px;
-  padding-left: 1.7em;
-  font-size: 11pt;
+  padding: 0;
+  font-size: 11.5pt;
+  list-style: none;
 }
-
 .pq-work-actions li {
-  min-height: 104px;
-  padding-left: 4px;
+  display: grid;
+  grid-template-columns: 8.8em 1fr;
+  gap: .85em;
+  align-items: center;
+  position: relative;
   break-inside: avoid;
 }
-
-.pq-work-actions li::marker {
-  color: var(--purple);
-  font-weight: 700;
+.pq-work-actions li + li {
+  border-top: 1px solid #d3dfec;
+  padding-top: 8px;
 }
-
-.pq-work-actions figure {
-  float: left;
-  width: 134px;
-  margin: 0 11px 0 0;
-}
-
-.pq-work-actions img {
+.pq-work-actions figure { margin: 0; }
+.pq-work-actions img { display: block; width: 100%; height: 5.85em; object-fit: contain; }
+.pq-work-actions li > p { margin: 0; line-height: 1.28; }
+.pq-work-actions li > p > strong:first-child,
+.pq-work-actions li > p > .sheet-copy-line > strong:first-child {
   display: block;
-  width: 100%;
-  height: 76px;
-  object-fit: contain;
+  color: #145b8e;
+  margin-bottom: .18em;
+  font-size: 1.06em;
 }
+.pq-work-actions li::before {
+  content: attr(data-step);
+  position: absolute;
+  top: 10px;
+  left: 0;
+  background: #145b8e;
+  border-radius: 50%;
+  width: 1.7em;
+  line-height: 1.7em;
+  text-align: center;
+  font-weight: bold;
+  color: white;
+  print-color-adjust: exact;
+}
+.pq-review {
+  display: grid;
+  gap: 7px;
+  font-size: 11pt;
+  line-height: 1.27;
+  margin-bottom: 8px;
+}
+.pq-review > div {
+  padding: .4em .75em;
+  border-left: 4px solid var(--pq-ink);
+  border-radius: 6px;
+  background: var(--pq-fill);
+  print-color-adjust: exact;
+}
+.pq-review p { margin: 0; }
+.pq-review strong { display: block; color: var(--pq-ink); margin-bottom: .15em; }
+.pq-example { --pq-ink: #08604f; --pq-fill: #eaf7f2; }
+.pq-knowledge { --pq-ink: #5e3798; --pq-fill: #f4effb; }
+.pq-observed { --pq-ink: #894206; --pq-fill: #fff4df; }
+.is-logistique-pq .exercise-document > .lesson-flow {
+  --blue: #165e92;
+  --violet: #5e3798;
+  margin: 8px 0 14px;
+  padding: 0;
+  font-size: 11pt;
+  print-color-adjust: exact;
+}
+.is-logistique-pq .pq-reference {
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 8.5pt;
+  line-height: 1.32;
+  text-align: left;
+  color: #455466;
+  background: #f3f5f8;
+  print-color-adjust: exact;
+}
+.pq-reference strong { display: block; margin-bottom: 2px; }
 
-.pq-work-actions figcaption {
-  margin-top: 2px;
-  font-size: 8pt;
-  line-height: 1.05;
+.pq-oral-step {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: .6em .8em;
+  font-size: 11.5pt;
+  line-height: 1.35;
+  text-align: left;
+  border-left: 4px solid #145b8e;
+  border-radius: 6px;
+  background: #eef6fc;
+  break-after: avoid;
+  print-color-adjust: exact;
 }
-
-.pq-work-actions li > p {
-  margin: 0;
-  line-height: 1.25;
-}
-
-.pq-work-actions + .exercise-document-text .sheet-copy-line:not(:first-child) {
-  margin-top: 4px;
-}
+.pq-oral-step:not(:first-child) { margin-top: 1em; }
+.pq-oral-step img { width: 8.4em; height: 5.6em; object-fit: contain; }
+.pq-oral-step h4 { margin: 0 0 .4em; font-size: 1.1em; color: #145b8e; }
+.pq-oral-step p { margin: 0; }
+.pq-oral-step strong { color: #08604f; }

@@ -1,3 +1,5 @@
+import { CONNECT_NUMBERS, numberDrawingItems } from '@/math/number-reading'
+import { numberRangeFrom } from '@/math/difficulty'
 import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem, LEGACY_EQUAL_RESULTS_INSTRUCTION } from '@/math/worksheet-practice'
 import { hasFlatRegeneration, isTestColumnType, liveEditorProfile } from './profiles'
 import { illustratedVocabCandidates } from './illustrated-vocab'
@@ -115,6 +117,26 @@ export function rerollFlatActivity(
     : !item.logistiqueRetained)
   if (!items.some(eligible)) return page
 
+  if (block.exerciseType === CONNECT_NUMBERS) {
+    const rng = createRng(pageSeed + newSeed)
+    const range = numberRangeFrom(block)
+    const next = items.map(item => {
+      const drawing = item.numberDrawing
+      if (!eligible(item) || !drawing) return item
+      for (let attempt = 0; attempt < 12; attempt++) {
+        const [fresh] = numberDrawingItems(1, rng, drawing.numbers ? 'gaps' : 'consecutive', drawing.id, range)
+        const candidate = fresh?.numberDrawing
+        if (candidate?.id === drawing.id && (candidate.first !== drawing.first ||
+            candidate.numbers?.some((number, i) => number !== drawing.numbers?.[i]))) return { ...item, ...fresh }
+      }
+      return item
+    })
+    const previousInstruction = instruction ?? previous().instruction
+    return setPageBlock(page, blockIndex, right
+      ? { a5RightLibre: { id: activityId, items: next, instruction: previousInstruction, count: next.length } }
+      : { libreId: activityId, libreItems: next, libreInstruction: previousInstruction })
+  }
+
   if (block.exerciseType === MIXED_PROPERTIES) {
     const next = redrawMixedProperties(items, block.propertyShapes, block.difficulty, createRng(pageSeed + newSeed), eligible)
     const previousInstruction = instruction ?? previous().instruction
@@ -180,7 +202,7 @@ export function rerollFlatActivity(
   const raw = vocab || freshScene ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
   const schoolVocab = isSchoolKind(block.exerciseType, 'lexique')
   let generated = freshScene ? [freshScene] : vocab
-    ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
+    ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall), page.domain) : raw?.items ?? []
   if (isSharedExpression(block.exerciseType)) {
     const givens = previous().givens ?? []
     const nextGivens = raw?.blocks[0]?.givens ?? []

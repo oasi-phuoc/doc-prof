@@ -1,4 +1,5 @@
 import type { ExerciseBlock, ExerciseType, LogistiquePhotoPresentation, LogistiquePresentation, LogistiqueQuestionImage, Topic } from '@/math/types'
+import { validWorkshopOptions } from './atelier'
 import curriculum from './curriculum.generated.json'
 import { distributionCurriculum } from './distribution-curriculum'
 import { validLogistiqueGaps } from './gaps'
@@ -18,6 +19,13 @@ export type LogistiqueBankDomain = (typeof LOGISTIQUE_BANKS)[number]['id']
 export type LogistiqueDomain = LogistiqueBankDomain | typeof LOGISTIQUE_EVALUATION_DOMAIN
 export type LogistiqueDiploma = (typeof LOGISTIQUE_BANKS)[number]['diploma']
 
+// Les publications archivées contiennent encore les deux anciennes vues résumées.
+export function normalizeLogistiqueTheory<T extends ExerciseBlock>(block: T): T {
+  const view = block.logistiqueTheoryView
+  if (view !== 'resume' && view !== 'resume-distribution') return block
+  return { ...block, logistiqueTheoryView: view === 'resume' ? 'complet' : 'option-distribution' }
+}
+
 export const logistiqueTheoryOptions = ['option-stockage', 'falc-stockage', 'option-distribution', 'resume-distribution'] as const
 export type LogistiqueTheoryOption = (typeof logistiqueTheoryOptions)[number]
 
@@ -35,6 +43,7 @@ export function isLogistiqueTheoryOption(value: unknown): value is LogistiqueThe
 const kinds = [
   { id: 'objectifs-apercu', label: 'Objectifs et aperçu', instruction: '' },
   { id: 'theorie', label: 'Théorie', instruction: '' },
+  { id: 'atelier', label: 'Atelier pratique', instruction: '' },
   { id: 'maths', label: 'Mathématiques', instruction: 'Écrivez votre calcul et formulez votre réponse.' },
   { id: 'verification', label: 'Vérification des connaissances', instruction: 'Répondez aux questions.' },
   { id: 'situation', label: 'Mises en situation', instruction: 'Lisez les situations et justifiez vos réponses.' },
@@ -83,7 +92,7 @@ export const logistiqueTopics: Topic[] = LOGISTIQUE_BANKS.flatMap(({ id: domain,
 )
 
 function supportsKind(module: { distributionOption: boolean }, kind: LogistiqueKind) {
-  return !module.distributionOption || kind === 'theorie' || kind === 'situation'
+  return !module.distributionOption || kind === 'atelier' || kind === 'theorie' || kind === 'situation'
 }
 
 export const logistiqueTypes: LogistiqueType[] = subthemes.flatMap((subtheme) =>
@@ -150,7 +159,7 @@ export function logistiqueTypeChoices(topic: string, typeId: string) {
 
 export function isLogistiqueReferenceType(typeId: string) {
   const kind = logistiqueType(typeId)?.kind
-  return kind === 'objectifs-apercu' || kind === 'theorie' || kind === 'glossaire'
+  return kind === 'atelier' || kind === 'objectifs-apercu' || kind === 'theorie' || kind === 'glossaire'
 }
 
 export function logistiqueModulesForKind(type: Pick<LogistiqueType, 'domain' | 'kind'>) {
@@ -280,6 +289,7 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
   const validBlock = (block: unknown) => {
     if (!block || typeof block !== 'object' || !('exerciseType' in block) || !('topic' in block)) return false
     const type = typeof block.exerciseType === 'string' ? logistiqueTypeForDomain(block.exerciseType, domain) : undefined
+    const workshop = 'logistiqueWorkshop' in block ? block.logistiqueWorkshop : undefined
     const view = 'logistiqueTheoryView' in block ? block.logistiqueTheoryView : undefined
     const selection = 'logistiqueSelection' in block ? block.logistiqueSelection : undefined
     const gapMode = 'logistiqueGapMode' in block ? block.logistiqueGapMode : undefined
@@ -291,6 +301,8 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
     const items = right && typeof right === 'object' && 'items' in right && Array.isArray(right.items)
       ? [...leftItems, ...right.items] : leftItems
     return type?.diploma === firstType.diploma && type.topic === block.topic &&
+      (workshop === undefined || (type.kind === 'atelier' && validWorkshopOptions(workshop))) &&
+      (type.kind !== 'atelier' || items.length === 0) &&
       validLogistiqueSelection(type, selection) &&
       validLogistiqueGapMode(type, gapMode) &&
       validLogistiqueFormatSelection(type, presentation) &&

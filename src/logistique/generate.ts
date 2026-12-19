@@ -1,3 +1,5 @@
+import { illustratedLessons } from './illustrated-course'
+import { workshopItems } from './atelier-content'
 import { pageBlocks } from '@/math/page-model'
 import { createRng, shuffle, type Rng } from '@/math/rng'
 import type { LogistiqueFormatSelection, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
@@ -13,7 +15,7 @@ import { logistiqueStoryModules, logistiqueStoryQuestions, logistiqueStorySelect
   type LogistiqueEvaluation } from './evaluation'
 import {
   isLogistiqueReferenceType, isLogistiqueTheoryOption, logistiquePhotoPath, logistiquePresentationFor, logistiquePresentationLabels, logistiqueType,
-  logistiqueTheoryOptionLabels, type LogistiqueDiploma, type LogistiqueTheoryOption,
+  logistiqueTheoryOptionLabels, normalizeLogistiqueTheory, type LogistiqueDiploma, type LogistiqueTheoryOption,
   logistiqueTypeForDomain, logistiqueVisualPath, validLogistiqueFormatSelection, validLogistiquePresentation, validLogistiqueSelection, type LogistiqueType,
 } from './catalog'
 
@@ -25,14 +27,16 @@ function withAssetBase<T extends { src: string }>(figure: T): T {
 
 function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'], diploma: LogistiqueDiploma,
   presentation?: LogistiquePresentation, presentationRng?: Rng): MathItem[] {
-  const logistiqueSource = { id: unit.id, module: unit.module, revision: unit.revision }
+  const logistiqueSource = { id: unit.id, module: unit.module, revision: unit.revision,
+    ...('theorySection' in unit && unit.theorySection && { theorySection: unit.theorySection }) }
   const documentPoints = 'table' in unit ? logistiqueCasePoints(unit.table) : undefined
   if (unit.kind === 'verification' && unit.photoTask) {
-    const { presentation: photoPresentation, image, lines } = unit.photoTask
+    const { presentation: photoPresentation, image, lines, markers } = unit.photoTask
     return [{ logistiqueSource, layout: 'text', prompt: unit.prompt, answer: unit.answer,
       logistiquePhotoPresentation: photoPresentation, logistiqueImage: image,
       logistiqueResponseLines: unit.numberedAnswers
         ? { kind: 'numbered', answers: [...unit.numberedAnswers], ordered: unit.orderedAnswers,
+          ...(markers && { markers: [...markers] }),
           ...(unit.numberedLinesPerAnswer && { linesPerAnswer: unit.numberedLinesPerAnswer }),
           ...(unit.shortAnswers && { columns: 2 }) }
         : { kind: 'simple', count: lines } }]
@@ -40,6 +44,11 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
   switch (unit.kind) {
     case 'objectifs-apercu':
     case 'theorie': {
+      if (unit.kind === 'theorie' && unit.falcLayout === 'illustre' && (view === 'falc' || view === 'falc-stockage')) {
+        return illustratedLessons(unit, diploma, view).map((logistiqueLesson, index) => ({
+          layout: 'theory', prompt: `${unit.id}:${index}`, answer: '', noPoints: true, logistiqueLesson,
+        }))
+      }
       const blocks = unit.kind === 'objectifs-apercu' ? unit.blocks
         : view === 'resume' ? unit.summaryBlocks ?? []
         : view === 'falc' ? unit.falcBlocks?.[diploma] ?? []
@@ -177,6 +186,8 @@ function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], m
 
 export function logistiqueEligibleCount(typeId: string): number {
   const type = logistiqueType(typeId)
+  if (type?.kind === 'atelier') return Number(currentLogistiquePublication.units.some(unit =>
+    unit.kind === 'theorie' && unit.module === type.module && unit.approvedFor.includes(type.diploma)))
   return type ? eligibleUnits(type, currentLogistiquePublication.units).length : 0
 }
 
@@ -302,7 +313,6 @@ export function logistiqueDocumentTitle(pages: readonly PageConfig[], evalMode =
   if (!dedicated && activities.every(({ type }) => type.kind === first.kind)) {
     label = first.label
     if (first.kind === 'glossaire') label = 'Glossaire'
-    if (first.kind === 'theorie' && activities.every(({ view }) => view === 'resume')) label = 'Théorie résumée'
     if (first.kind === 'theorie' && activities.every(({ view }) => view === 'falc')) label = 'Théorie FALC'
     const view = activities[0]?.view
     if (first.kind === 'theorie' && isLogistiqueTheoryOption(view) && activities.every((entry) => entry.view === view)) {
@@ -327,6 +337,11 @@ export function generateLogistique(
     return { title: 'Logistique', instruction: 'Sélection indisponible.', items: [], bankQuestionCap: 0 }
   }
 
+  if (type.kind === 'atelier') {
+    const items = workshopItems(type, config.logistiqueWorkshop, seed, units)
+    return { title: logistiqueDocumentTitle([config]), instruction: type.description, items,
+      bankQuestionCap: items.length ? undefined : 0 }
+  }
   const modules = config.logistiqueSelection?.modules ?? [type.module]
   const quantities = config.logistiqueSelection?.quantities
   const count = Number.isFinite(config.count) ? Math.max(1, Math.floor(config.count)) : 1
@@ -345,7 +360,10 @@ export function generateLogistique(
       items: quantities ? items : items.slice(0, count), bankQuestionCap: modules.length,
     }
   }
-  const view = config.logistiqueTheoryView
+  // Seule une lecture directe des banques archivées peut encore demander un ancien résumé.
+  // Les fiches enregistrées sont déjà normalisées à l’ouverture, quelle que soit leur révision.
+  const archive = config.logistiqueBankRevision && config.logistiqueBankRevision !== currentLogistiquePublication.revision
+  const view = (archive ? config : normalizeLogistiqueTheory(config)).logistiqueTheoryView
   const eligible = eligibleUnits(type, units, modules, presentation).filter((unit) =>
     view === 'falc' ? unit.kind === 'theorie' && unit.falcBlocks?.[type.diploma]?.length
     : !isLogistiqueTheoryOption(view) ||
@@ -365,8 +383,8 @@ export function generateLogistique(
       ? reference ? type.description
         : mixed ? 'Suivez la consigne de chaque question.'
         : presentation === 'sans-liste' || presentation === 'avec-liste' ? 'Complétez les textes.' : type.instruction
-      : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un sous-thème.',
-    items: selected.flatMap(({ unit, format }) => unitItems(unit, config.logistiqueTheoryView, type.diploma, format,
+      : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un module.',
+    items: selected.flatMap(({ unit, format }) => unitItems(unit, view, type.diploma, format,
       randomizePresentation(format) ? rng : undefined,
       logistiqueWordingMode(config, type.diploma))),
     bankQuestionCap: reference && eligible.length ? undefined : eligible.length,

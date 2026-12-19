@@ -12,7 +12,7 @@ function MarkedWord({ row }: { row: Row }) {
 
 function Puzzle({ row }: { row: Row }) {
   return <div className="sound-memo-puzzle" aria-label={row.left + ' et ' + row.right}>
-    <svg viewBox="0 0 104 40" aria-hidden="true">
+    <svg viewBox="0 0 104 40" preserveAspectRatio="none" aria-hidden="true">
       <path d="M2 3 H49 V13 C59 11 62 28 49 27 V37 H2 Z" />
       <path d="M53 3 H102 V37 H53 V30 C65 27 64 12 53 10 Z" />
     </svg>
@@ -22,7 +22,6 @@ function Puzzle({ row }: { row: Row }) {
 }
 
 export function SoundMemoView({ memo }: { memo: SoundMemo }) {
-  const [example] = memo.rows
   const upper = memo.spelling.toLocaleUpperCase('fr-FR')
   return <article className="sound-memo" aria-label={'Mémo du son ' + memo.sound}>
     <header className="sound-memo-banner">
@@ -43,41 +42,16 @@ export function SoundMemoView({ memo }: { memo: SoundMemo }) {
       </div>
     </header>
 
-    {example && <div className="sound-memo-key">
-      <div>
-        <p><MarkedWord row={example} /></p>
-        <p className="sound-memo-cursive"><MarkedWord row={example} /></p>
-      </div>
-      {example.imageSrc && <WorksheetImage src={example.imageSrc} alt="" />}
-    </div>}
-
-    <section>
-      <h3 className="sound-memo-section-title">{memo.spellingCombinations ? 'Des combinaisons, des mots' : 'Des syllabes, des mots'}</h3>
-      <div className="sound-memo-main">
-        <ol className="sound-memo-rows" role="list">
-          {memo.rows.map(row => <li className="sound-memo-row" key={row.word}>
-            <Puzzle row={row} />
-            <span className="sound-memo-arrow" aria-hidden="true" />
-            <b className="sound-memo-combination"><span className={row.focus === 'left' ? 'is-target' : undefined}>{row.left}</span><span className={row.focus === 'right' ? 'is-target' : undefined}>{row.right}</span></b>
-            <span className="sound-memo-arrow" aria-hidden="true" />
-            <span className="sound-memo-word"><MarkedWord row={row} /></span>
-            {row.imageSrc && <WorksheetImage className="sound-memo-picture" src={row.imageSrc} alt="" />}
-          </li>)}
-        </ol>
-        <aside className="sound-memo-reading">
-          <h4>Je sais lire</h4>
-          <p>{memo.reading.join(', ')}</p>
-          <p>{memo.rows.slice(0, 3).map(row => row.word).join(', ')}</p>
-          {memo.note && <p className="sound-memo-note">{memo.note}</p>}
-        </aside>
-      </div>
-    </section>
-
-    <section>
-      <h3 className="sound-memo-section-title">Les mots de la classe</h3>
-      <div className="sound-memo-lines" aria-label="Cinq lignes pour écrire les mots de la classe">
-        {Array.from({ length: 5 }, (_, index) => <span key={index} aria-hidden="true" />)}
-      </div>
-    </section>
+    <h3 className="sound-memo-section-title">Des syllabes et des mots</h3>
+    <ol className="sound-memo-rows" role="list">
+      {memo.rows.map(row => <li className="sound-memo-row" key={row.word}>
+        <Puzzle row={row} />
+        <span className="sound-memo-arrow" aria-hidden="true" />
+        <b className="sound-memo-combination"><span className={row.focus === 'left' ? 'is-target' : undefined}>{row.left}</span><span className={row.focus === 'right' ? 'is-target' : undefined}>{row.right}</span></b>
+        <span className="sound-memo-arrow" aria-hidden="true" />
+        <span className="sound-memo-word"><MarkedWord row={row} /></span>
+        {row.imageSrc && <WorksheetImage className="sound-memo-picture" src={row.imageSrc} alt="" />}
+      </li>)}
+    </ol>
   </article>
 }

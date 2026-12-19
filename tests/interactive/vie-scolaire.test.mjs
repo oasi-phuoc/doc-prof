@@ -156,7 +156,8 @@ test('après les lieux, les deux thèmes A1 proposent le lexique complet et les 
     assert.equal(phrases.length, 5)
     assert(phrases.every(({ layout, answer, responseAnswer }) => layout === 'phrase-order' && answer === responseAnswer))
     const oral = schoolCommunicationBank(topic, 'po')
-    assert.equal(oral.length, 10)
+    assert.equal(oral.length, 25)
+    assert.equal(new Set(oral.map(({ exercise }) => exercise.id)).size, oral.length)
     for (const { exercise } of oral) {
       assert.equal(exercise.type_exercice, 'image_interaction')
       assert.equal(new Set(exercise.support.images).size, 4)
@@ -241,6 +242,11 @@ test('les scénarios originaux donnent une tâche orale et un modèle de dialogu
     const config = { ...defaultPage('vie-scolaire'), topic, exerciseType: `${topic}-po`, schoolSupportId: exercise.id }
     const pages = buildWorksheets([config], 42)
     assert(pages.some(({ blocks }) => blocks.some(({ instruction }) => instruction.includes(exercise.support.vous_voulez))))
-    assert.equal(exercise.support.repliques.length, 2)
+    const { repliques } = exercise.support
+    assert.ok(repliques.length >= 2)
+    for (const [i, line] of repliques.entries()) {
+      assert.equal(line.locuteur, i % 2 === 0 ? 'eleve' : 'examinateur')
+      assert.ok(line.texte.trim())
+    }
   }
 })

@@ -39,15 +39,15 @@ function page(
   }
 }
 
-/** Fiche lettre / son avec le mémo après les mots illustrés. */
+/** Fiche lettre / son avec le mémo avant les mots illustrés. */
 export function buildAlphaLetterSeriesPages(bankId: string, themeId: string): PageConfig[] {
   const b = (kind: AlphaKindId, count: number, columns = 1) =>
     block(bankId, themeId, kind, count, columns)
   return [
-    page(bankId, themeId, 'mots', 9, 3),
     page(bankId, themeId, 'memo-son', 1),
+    page(bankId, themeId, 'mots', 12, 3),
     page(bankId, themeId, 'lettres-maj', 5, 1, [b('lettres-min', 5)]),
-    page(bankId, themeId, 'souligner-maj', 12, 1, [b('souligner-min', 12)]),
+    page(bankId, themeId, 'souligner-maj', 8, 1, [b('souligner-min', 8)]),
     page(bankId, themeId, 'ecouter', 8, 2, [b('ecouter-image', 12, 4)]),
     page(bankId, themeId, 'syllabe-son-qr', 18, 3),
     page(bankId, themeId, 'syllabe-son', 18, 3),

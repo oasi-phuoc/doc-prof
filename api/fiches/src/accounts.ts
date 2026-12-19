@@ -1,3 +1,4 @@
+import { isFleSection } from '../../../src/fle/domains'
 import { logistiqueAccessDomains } from '../../../src/logistique/domains'
 
 export interface AccountsDB {
@@ -29,7 +30,7 @@ export async function passwordHash(password: string, salt: string) {
  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits'])
  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 100000, salt: encoder.encode(salt) }, key, 256))
 }
-export const profile = (r: UserRow): PersonalUser => ({ id: r.id, givenName: r.given_name, familyName: r.family_name, email: r.email, account: r.account, domains: [...new Set<string>(JSON.parse(r.domains))], manageStudents: r.account === 'admin' || r.manage_students === 1, createFiches: r.account === 'admin' || r.create_fiches !== 0 })
+export const profile = (r: UserRow): PersonalUser => ({ id: r.id, givenName: r.given_name, familyName: r.family_name, email: r.email, account: r.account, domains: [...new Set<string>(JSON.parse(r.domains))].filter(domain => !isFleSection(domain)), manageStudents: r.account === 'admin' || r.manage_students === 1, createFiches: r.account === 'admin' || r.create_fiches !== 0 })
 const validEmail = (s: string) => s.length <= 254 && /^[a-z0-9]+(?:[.!#$%&'*+/=?^_`{|}~-][a-z0-9]+)*@admin\.vs\.ch$/i.test(s)
 export const managedProfile = (r: UserRow) => ({ ...profile(r), manageStudents: r.manage_students === 1, createFiches: r.create_fiches !== 0, active: Boolean(r.verified_at) })
 export const validPassword = (s: string) => s.length >= 8 && s.length <= 128 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s) && /[^\p{L}\p{N}\s]/u.test(s)

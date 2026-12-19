@@ -1,3 +1,5 @@
+import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
+import { ActivityInstruction } from '@/components/generator/ActivityQuestions'
 import { mathInstructionLines, removePrintScaleInstruction } from '@/math/instructions'
 import { isFishingPractice, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { decimalBoundsExerciseType } from '@/math/number-intervals'
@@ -32,9 +34,6 @@ import { GameContentPanel } from '@/jeux/GameContentPanel'
 import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
 import { TcfExerciseEditor } from '@/tcf/TcfExerciseEditor'
 import { REGLEMENT_IMAGE_CHOICES, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
-import { isTcfConsignesType } from '@/tcf/catalog'
-import { isTpmFamilyConsignesType } from '@/tpm/informations'
-import { mathCorrectionInstruction } from '@/tpm/correction'
 import { cfrMatchingFor } from '@/tcf/cfr-ce-documents'
 import type { TcfExercise, TcfNiveau } from '@/tcf/types'
 import { isLogistiqueReferenceType, logistiqueModules, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
@@ -288,18 +287,6 @@ export function LibreActivityEditor({
     },
   } : undefined
   const renderedBlock = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
-  const correctionField = ((isTpmLike && !isTpmFamilyConsignesType(activeBlock.exerciseType)) ||
-    (isTcf && !isTcfConsignesType(activeBlock.exerciseType))) && (
-    <label className="libre-field is-line">
-      <span>Consigne de correction</span>
-      <textarea className="libre-line-input is-textarea" rows={3}
-        value={activeBlock.correctionInstruction ?? ''}
-        placeholder={isTpmLike
-          ? mathCorrectionInstruction(activeBlock.exerciseType, activeBlock.pointsPerQuestion ?? assessmentDefaultPoints ?? 1)
-          : 'Facultatif, visible uniquement sur le corrigé.'}
-        onChange={event => updatePage({ correctionInstruction: event.currentTarget.value || undefined })} />
-    </label>
-  )
   const countCollections = activeBlock.exerciseType === COUNT_COLLECTIONS
   const santeMatch = renderedBlock?.items.find(({ santePractice }) =>
     santePractice?.kind === 'match' && santePractice.left.some(({ id }) => id),
@@ -307,7 +294,7 @@ export function LibreActivityEditor({
   const activeItems = activeBlock.libreItems ?? genericContent?.items ?? renderedBlock?.items ?? []
   const mapItem = renderedBlock?.items[0] ?? activeItems[0]
   const townMap = activeBlock.exerciseType === TOWN_MAP ? mapItem?.townMap : undefined
-  const realMap = activeBlock.exerciseType === REAL_MAP_TYPE ? mapItem?.sionMap : undefined
+  const realMap = activeBlock.exerciseType === REAL_MAP_TYPE || activeBlock.exerciseType === CFR_PLAN_TYPE ? mapItem?.sionMap : undefined
   const phraseItems = gattegnoContent?.items ?? activeBlock.phraseItems ?? []
   const rightHalf = halfEditor?.value === 'right'
   const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
@@ -337,7 +324,9 @@ export function LibreActivityEditor({
     count: rightHalf ? activeBlock.a5RightLibre?.count ?? activeBlock.count : activeBlock.count,
     domain: activeSheet?.domain ?? logistiqueQuestionType?.domain ?? 'logistique-eva' }
   const compositionElsewhere = logistiqueItemsOnSheet?.filter((item) => !logistiqueActiveItems?.includes(item)) ?? []
-  const questionInstruction = questions?.instruction ?? ''
+  const questionInstruction = logistiqueQuestionType && !questions?.items.length
+    ? activeBlock.libreInstruction ?? logistiqueQuestionType.instruction
+    : questions?.instruction ?? ''
   const wordListContent = letterGrid && (halfEditor?.content ?? letterGrid)
   const orderedPhrases = phraseOrder && (halfEditor?.content ?? phraseOrder)
   const syllables = syllableContent && (halfEditor?.content ?? syllableContent)
@@ -463,8 +452,8 @@ export function LibreActivityEditor({
     <>
       {santeMatch?.kind === 'match' && !textExercise && (
         <div className="quad-libre-block" aria-label="Paires à relier">
-          <TextField label="Consigne" value={activeBlock.libreInstruction ?? renderedBlock?.instruction ?? ''} multiline rows={2}
-            onChange={(libreInstruction) => updatePage({ libreInstruction, libreItems: undefined })} />
+          <ActivityInstruction><TextField label="Consigne" value={activeBlock.libreInstruction ?? renderedBlock?.instruction ?? ''} multiline rows={2}
+            onChange={(libreInstruction) => updatePage({ libreInstruction, libreItems: undefined })} /></ActivityInstruction>
           {santeMatch.left.map(({ id, image }, index) => {
             if (!id || !image) return null
             const number = (santeMatch.offset ?? 0) + index + 1
@@ -512,7 +501,6 @@ export function LibreActivityEditor({
       ) : null}
       {measuredFigures?.items.length ? (
         <FigureMeasureEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} variant={activeBlock.numeracyVariant} difficulty={activeBlock.difficulty}
-          correctionField={correctionField}
           items={identifyItems(measuredFigures.items, editedActivityId)} instruction={measuredFigures.instruction}
           fields={transientFields} writeField={onTransientField}
           onInstruction={(instruction) => editActivityItems(identifyItems(measuredFigures.items, editedActivityId), instruction)}
@@ -633,7 +621,6 @@ export function LibreActivityEditor({
       ) : questions && (questions.items.length > 0 || logistiqueEditor) ? (
         <GenericLibreEditor
           key={editedActivityId}
-          correctionField={correctionField}
           direct
           maxQuestions={maxQuestions}
           instruction={questionInstruction}
@@ -674,18 +661,18 @@ export function LibreActivityEditor({
         />
       ) : null}
       {(townMap || realMap) && <>
-        <label className="libre-field is-line">
+        <ActivityInstruction><label className="libre-field is-line">
           <span>Consigne</span>
-          <textarea className="libre-line-input is-textarea" rows={2} value={arithmeticInstruction}
-            onChange={event => editActivityItems(arithmeticItems, event.currentTarget.value, true)} />
-        </label>
+          <textarea className="libre-line-input is-textarea" rows={2} value={realMap?.cfr ? renderedBlock?.instruction : arithmeticInstruction}
+            onChange={event => realMap?.cfr ? updatePage({ libreInstruction: event.currentTarget.value })
+              : editActivityItems(arithmeticItems, event.currentTarget.value, true)} />
+        </label></ActivityInstruction>
         {townMap && <TownMapQuestionSettings key={editedActivityId} practice={townMap} block={activeBlock} updatePage={updatePage} />}
         {realMap && <RealMapQuestionSettings key={editedActivityId} data={realMap} update={updatePage} />}
       </>}
       {!townMap && !realMap && !theory && !measuredFigures && !questions && (isNumberLibreDomain || isTpmLike) && !isDroites && !isConstruire ? (
         <TpmLibreEditor
           key={editedActivityId}
-          correctionField={correctionField}
           liveArithmetic={liveArithmetic}
           fixedTest={isTpmLike && mathAssessment !== 'custom'}
           assessmentPoints={mathAssessment === 'custom' ? activeBlock.pointsPerQuestion ?? assessmentDefaultPoints : undefined}
@@ -694,7 +681,7 @@ export function LibreActivityEditor({
           onChangeParkQuestion={selection => updatePage({ ...selection, libreItems: undefined, a5RightLibre: undefined })}
           problemDecimalPlaces={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType)
             ? activeBlock.numberDecimals ? freeDecimalPlaces(activeBlock.numberDecimalPlaces ?? 2) : 0 : undefined}
-          problemBounds={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType) &&
+          problemBounds={activeBlock.numberLibre && (isGroupedProblem(activeBlock.exerciseType) || isGeometryStoryProblem(activeBlock.exerciseType)) &&
             (activeBlock.numberMin != null || activeBlock.numberMax != null)
             ? { min: activeBlock.numberMin, max: activeBlock.numberMax } : undefined}
           instruction={isNumberLibreDomain && !activeBlock.libreInstruction && activeBlock.exerciseType !== PETANQUE ? mathInstructionLines(arithmeticInstruction).join('\n') : arithmeticInstruction}
@@ -860,9 +847,8 @@ export function LibreActivityEditor({
       )}
       {reglement?.kind === 'ce_reglement' ? (
         <section className="quad-libre-block" aria-label="Images et phrases du règlement">
-          <TextField label="Consigne" value={activeBlock.libreInstruction ?? ''} placeholder={TCF_REGLEMENT_INSTRUCTION}
-            onChange={value => updatePage({ libreInstruction: value || undefined })} />
-          {correctionField}
+          <ActivityInstruction><TextField label="Consigne" value={activeBlock.libreInstruction ?? ''} placeholder={TCF_REGLEMENT_INSTRUCTION}
+            onChange={value => updatePage({ libreInstruction: value || undefined })} /></ActivityInstruction>
           {reglement.signs.map((sign, index) => <div className="tcf-editor-card" key={sign.id}>
             <ImageField label={`Image ${index + 1}`} value={sign.src} durable imageChoices={REGLEMENT_IMAGE_CHOICES}
               onChange={src => updatePage({ tcfReglementImages: { ...activeBlock.tcfReglementImages, [sign.id]: src } })} />
@@ -874,7 +860,6 @@ export function LibreActivityEditor({
       {isTcf && !liveTcfInformation && activeBlock.exerciseType !== TCF_REGLEMENT_TYPE ? (
         <TcfExerciseEditor
           live={liveTcf}
-          correctionField={correctionField}
           scored={evalMode}
           niveau={tcfNiveau}
           typeId={activeBlock.exerciseType}
@@ -953,7 +938,7 @@ export function LibreActivityEditor({
           instruction={vocabContent.instruction}
           onChange={(items, instruction) => editActivityItems(items, instruction,
             isSocieteVocabType(activeBlock.exerciseType), schoolVocabulary && rightHalf ? items.length : undefined)}
-          onRegenerate={onRegenerateBlock && illustratedVocabCandidates(activeBlock.exerciseType, 0, false).some(({ grammarWordVocab: card }) =>
+          onRegenerate={onRegenerateBlock && illustratedVocabCandidates(activeBlock.exerciseType, 0, false, activeSheet?.domain).some(({ grammarWordVocab: card }) =>
             vocabContent.items.every((item) => item.grammarWordVocab?.id !== card?.id))
             ? (id) => onRegenerateBlock(safeBlockIndex, schoolVocabulary ? halfEditor?.value : undefined, id) : undefined}
           onReset={rightHalf && schoolVocabulary

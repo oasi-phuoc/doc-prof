@@ -872,3 +872,83 @@
   :is(.fraction-stack:is(.fraction-answer,.fraction-answer-blank), :is(.filled-answer,.answer-line-field.filled,.fraction-priority-working .is-final) .fraction-stack){
   --fraction-bar-color:var(--purple)
 }
+
+.is-logistique .logistique-study {
+  display: grid;
+  gap: 3px;
+  line-height: 1.35;
+  padding: 5px 9px;
+  border: 1px solid #c4d0dc;
+  border-radius: 5px;
+  print-color-adjust: exact;
+}
+.is-logistique .logistique-study[data-step="goal"] { background: #fff2cc }
+.is-logistique .logistique-study[data-step="warning"] { background: #fff5e4 }
+.is-logistique .logistique-study[data-step="summary"] { background: #edf7ee }
+.is-logistique .logistique-study[data-step="words"] { padding: 0; gap: 0 }
+.logistique-study-word { display: grid; grid-template-columns: 34% 1fr; overflow-wrap: anywhere }
+.logistique-study-word + .logistique-study-word { border-top: 1px solid #c4d0dc }
+.logistique-study-word > * { padding: 4px 7px }
+.logistique-study-word strong { color: #20557e; border-right: 1px solid #c4d0dc }
+.logistique-study-line { height: 28px; border-bottom: 1px solid var(--purple, #53338a) }
+
+/* Module 101. Les deux colonnes reprennent les couleurs du schéma. */
+.theory-grid[data-history-comparison] {
+  --history-photo: 110px;
+  --history-diagram: 135px;
+  --history-text: min(var(--theory-size), 19px);
+}
+.a5-half .theory-grid[data-history-comparison] {
+  --history-photo: 92px;
+  --history-diagram: 138px;
+  --history-text: min(var(--theory-size), 15px);
+}
+.is-logistique .theory-grid[data-history-comparison] .grammar-support-image:has(img[src*="log-101-avant-maintenant-"]) {
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+}
+.theory-grid[data-history-comparison] img[src*="log-101-avant-maintenant-"] {
+  display: block;
+  max-height: var(--history-diagram);
+  margin: auto;
+}
+.is-logistique .theory-grid[data-history-comparison] .theory-image-table.has-column-headings {
+  margin: 0;
+  font-size: var(--history-text);
+  print-color-adjust: exact;
+}
+.theory-grid[data-history-comparison] .theory-image-table :is(th, td):first-child {
+  --history-ink: #593792;
+  --history-background: #eee7fa;
+}
+.theory-grid[data-history-comparison] .theory-image-table :is(th, td):last-child {
+  --history-ink: #195d90;
+  --history-background: #e2effb;
+}
+.theory-grid[data-history-comparison] .theory-image-table.has-column-headings > thead > tr > th {
+  color: var(--history-ink);
+  background: var(--history-background);
+  padding: 3px;
+}
+.theory-grid[data-history-comparison] .theory-image-table td {
+  padding: 4px;
+  vertical-align: middle;
+}
+.theory-grid[data-history-comparison] .theory-image-table figure {
+  display: grid;
+  grid-template-columns: var(--history-photo) minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+}
+.theory-grid[data-history-comparison] .theory-image-table.has-column-headings figure img {
+  height: calc(var(--history-photo) * 2 / 3);
+}
+.theory-grid[data-history-comparison] .theory-image-table.has-column-headings figure figcaption {
+  line-height: 1.2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.theory-grid[data-history-comparison] .theory-image-table figcaption strong {
+  color: var(--history-ink);
+}

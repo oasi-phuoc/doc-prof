@@ -1,4 +1,6 @@
+import { withEncounterReadings, withShoppingReadings } from '@/fle/enchante/grammar-readings'
 import raw from './data/etre.json'
+import { flePracticeBanks } from './fle-practice'
 import specialEr from './data/er-particuliers.json'
 import pastContrast from './data/imparfait-ou-pc.json'
 import directObjects from './data/i4.json'
@@ -153,7 +155,8 @@ const previousOralBanks = priorAdditionalBanks.map(bank => {
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-3`, units: [...bank.units, ...units] } : bank
 })
 const illustratedOralA1SeriesUnits = illustratedOralA1Series as Partial<Record<string, GrammarBank['units']>>
-export const GRAMMAR_PILOT_BANKS = previousOralBanks.map(bank => {
+const previousReadingBanks = previousOralBanks.map(withEncounterReadings)
+export const GRAMMAR_PILOT_BANKS = previousReadingBanks.map(withShoppingReadings).map(bank => {
   const units = bank.level === 'A1' ? illustratedOralA1SeriesUnits[bank.activityId] : undefined
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-4`, units: [...bank.units, ...units] } : bank
 })
@@ -161,7 +164,7 @@ export const GRAMMAR_ACTIVE_BANKS = [
   ...GRAMMAR_PILOT_BANKS,
   // Ces quatre séries illustrées A2 complètent les 601 offres du programme pilote.
   ...newIllustratedOralA2.additional as GrammarBank[],
-  ...pdfExerciseBanks,
+  ...pdfExerciseBanks, ...flePracticeBanks,
   ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
   ...foundationDecks, ...practiceDecks, ...bonjourDecks,
   ...progressiveA1, ...progressiveA2Forms, ...progressiveA2Sentences, ...progressiveB1,
@@ -178,11 +181,11 @@ export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: s
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
   if (!revision || current?.revision === revision || !current) return current
   const matchesRevision = (bank: GrammarBank) => bank.activityId === typeId && bank.level === level && bank.revision === revision
-  return previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
+  return previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
     previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
 }
-export function defaultGrammarPilot(typeId: string) {
-  const bank=grammarBanksForType(typeId)[0]
+export function defaultGrammarPilot(typeId: string, level?: GrammarLevel) {
+  const bank = level ? grammarBankFor(typeId, level) : grammarBanksForType(typeId)[0]
   if (!bank) return {}
   const negativeOnly = bank.presentations[0] === 'order' && bank.units.every(isNegativeGrammarOrder)
   const mixedByDefault = ['gram-ex-e4-curriculum-o','gram-ex-f3-curriculum-o','gram-ex-pc-pronominaux-curriculum-o'].includes(typeId)

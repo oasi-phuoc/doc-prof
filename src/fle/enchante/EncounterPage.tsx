@@ -1,0 +1,232 @@
+import { FamilyPicture } from '../vocabulaire/FamilyPicture'
+import { healthUnits } from '../health-units'
+import { isPilotPage, people, personFor } from './inscription'
+import { PilotPageView, RegistrationPage } from './RegistrationPage'
+import { ateliers } from '../ateliers'
+import type { ReactNode } from 'react'
+import { accordPages, type AccordPage } from './accords'
+import { fleSkills } from '../catalog'
+import { choices, pages, fleSheets } from '@/grammaire/theory/fle/course'
+import { bankOf, skills, type Draw, type Practice } from './bank'
+import { Dialogue } from './Dialogue'
+import './encounter.css'
+
+function Lines({ count }: { count: number }) {
+  return <div aria-hidden="true">{Array.from({ length: count }, (_, i) => <div className="fle-line" key={i} />)}</div>
+}
+
+function Part({ title, children }: { title: string; children: ReactNode }) {
+  return <section><h3>{title}</h3>{children}</section>
+}
+
+function Correction({ text }: { text: string }) {
+  return <p className="fle-solution">{text.split(/(\[[^\]]+\])/).map((part, i) =>
+    part.startsWith('[') ? <strong key={i}>{part.slice(1, -1)}</strong> : part)}</p>
+}
+
+const familyContext: Record<string, string> = {
+  'la fille': 'de Nina', 'le couple': 'formé par Ana et Léo', 'la famille': 'de Mila',
+}
+
+function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
+  const { images, pairs, practiceRows, pictureOptions, questionRow } = bankOf(draw)
+  const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
+  const shopping = draw.topic === 'fle-a1-l10'
+  const { selection, exercise, avoir, seed } = draw
+  const rows = selection.rows!
+  const illustration = (entry: typeof images[number]) => draw.topic === 'fle-a1-l02'
+    ? <FamilyPicture word={entry.word} image={entry.image} />
+    : <img src={entry.image} alt={entry.word} />
+  const prompts = practiceRows(exercise, avoir)
+  const atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
+  if (atelier) {
+    const questions = rows.map(i => questionRow(draw, i))
+    const hints = [...new Set(questions.map(row => row[1]!))].sort((a,b) => a.localeCompare(b, 'fr'))
+    return <div className="fle-workshop">
+      <Part title="1. Complète les deux phrases.">
+        <p className="fle-help">{hints.length === 1 ? 'Utilise le même mot deux fois.' : 'Aide · ' + hints.join(' / ')}</p>
+        {questions.map(([prompt, answer], i) => <div className="fle-try" key={i}>
+          {correction ? <Correction text={prompt!.replace('…', '[' + answer! + ']')}/> :
+            <><p>{prompt}</p><Lines count={1}/></>}
+        </div>)}
+      </Part>
+      <div className="fle-document"><b>La situation</b><p>{atelier.situation}</p></div>
+      <Part title="2. Utilise la règle.">
+        <p>{atelier.consigne}</p>
+        {correction ? <Correction text={atelier.reponse}/> : <Lines count={2}/>}
+      </Part>
+      <Part title="3. À toi de répondre.">
+        <p>{atelier.action}</p>
+        {correction ? <><p><b>Exemple de réponse</b></p><Correction text={atelier.exemple}/></> : <Lines count={3}/>}
+      </Part>
+    </div>
+  }
+  const countries = draw.accord === 'nationalites'
+  if (pairs && exercise === 'words') return <>
+    <Part title="Observe les images. Lis les deux phrases de chaque ligne.">
+      <table className="fle-accords">
+        <thead><tr><th>{countries ? 'Pays' : 'Métier'}</th><th>Masculin</th><th>Féminin</th></tr></thead>
+        <tbody>{rows.map(i => {
+          const entry = pairs[i]!
+          return <tr key={i}>
+            <th scope="row"><img src={entry.image} alt={countries ? '' : entry.word}/>{countries && entry.word}</th>
+            <td>Il est <b>{entry.masculine}</b>.</td>
+            <td>Elle est <b>{entry.feminine}</b>.</td>
+          </tr>
+        })}</tbody>
+      </table>
+    </Part>
+    <Part title="Je retiens">
+      {countries ? <>
+        <p>Pour dire ma nationalité, j’utilise le verbe <b>être</b>.</p>
+        <p>Il est italien. Elle est italienne. Le mot change.</p>
+        <p>Il est suisse. Elle est suisse. Le mot reste le même.</p>
+      </> : <>
+        <p>Un vendeur, une vendeuse. Il est <b>vendeur</b>. Elle est <b>vendeuse</b>.</p>
+        <p>Un dentiste, une dentiste. Le mot <b>dentiste</b> reste le même.</p>
+      </>}
+    </Part>
+    <Part title="À deux"><p>Cache la colonne de droite. Ton partenaire lit la phrase avec « il ».
+      Dis la phrase avec « elle ». Puis changez de rôle.</p></Part>
+  </>
+  if (exercise === 'words') return <>
+    <Part title="Regarde les images. Lis les mots à voix haute.">
+      <div className="fle-pictures">{rows.map(i => {
+        const entry = images[i]!
+        return <figure key={i}>{illustration(entry)}<figcaption>{entry.word}</figcaption></figure>
+      })}</div>
+    </Part>
+    <Part title="Lis les phrases. Retrouve le mot de chaque image.">
+      {rows.map((i, n) => <p key={i}>{n + 1}. {images[i]!.sentence}</p>)}
+    </Part>
+    <Part title="Cache les mots. Écris le mot de chaque image.">
+      {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? images[i]!.word : <span />}</p>)}
+    </Part>
+    <Part title="À deux"><p>Choisis une image. {other ? 'Décris ce que tu vois.' : shopping ? 'Fais une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Fais une phrase avec « être » ou « avoir ».'} Ton partenaire montre l’image.</p></Part>
+  </>
+  if (exercise === 'scenes' || exercise === 'images') return <>
+    {draw.topic === 'fle-a1-l02' && rows.some(i => i < 20) && <p>Pour les liens de famille, utilise l’album de Mila.</p>}
+    <p><b>Coche</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
+    {rows.map((i, n) => <Part key={i} title={`${n + 1}. ${prompts[i]}` +
+      (draw.topic === 'fle-a1-l02' && familyContext[prompts[i]] ? ' ' + familyContext[prompts[i]] : '')}>
+      <div className="fle-pictures">{pictureOptions(draw, i).map(option => <figure key={option.word}>
+        {illustration(option)}
+        <figcaption>{correction && option === images[i] ? '✓' : '□'}</figcaption>
+      </figure>)}</div>
+    </Part>)}
+  </>
+  const write = exercise === 'write'
+  const dialogue = exercise === 'dialogue'
+  return <>
+    {pairs && <div className="fle-document">
+      <p>{countries ? 'Les deux personnes ont la même nationalité.' : 'Les deux personnes font le même métier.'}</p>
+      <p><b>Exemple</b> · {countries ? 'Il est australien. Elle est australienne.' : 'Elle est musicienne. Il est musicien.'}</p>
+    </div>}
+    <p>{write ? <><b>Complète</b> puis <b>écris</b> chaque phrase en entier.</>
+      : <><b>Coche</b> {dialogue ? 'la réponse adaptée.' : pairs ? 'le mot qui convient.' : shopping || other ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
+    {rows.map((i, n) => {
+      const { prompt, options, answer } = choices(questionRow(draw, i), Math.abs(seed) + n)
+      return <Part key={i} title={`${n + 1}. ${prompt}`}>
+        {write ? correction ? <p className="fle-solution">{prompt!.replace('…', pairs ? answer! + '.' : answer!).replace(/’ +/g, '’')}</p> : <Lines count={2} />
+          : <div className="fle-options">{options.map(option => <p key={option}>
+            <span>{correction && answer === option ? '✓' : '□'}</span>{option}
+          </p>)}</div>}
+      </Part>
+    })}
+    {dialogue && <Part title="À deux"><p>Choisis un échange. Joue les deux rôles avec ton partenaire. {other ? 'Change un détail et recommence.' : shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}
+  </>
+}
+
+function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
+  const { skill, selection } = draw
+  const { id } = selection
+  const { situation, message, reading } = bankOf(draw)
+  const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
+  const shopping = draw.topic === 'fle-a1-l10'
+  const scene = situation(id)
+  const multi = draw.exercise === 'task'
+  if (skill === 'CO' || skill === 'CE') {
+    const listening = skill === 'CO'
+    const source = listening ? message(id) : reading(id)
+    return <>
+      {listening && multi && scene.image && <figure className="fle-opening">
+        <img src={scene.image} alt={scene.alt} />
+        <figcaption>{scene.intro}</figcaption>
+      </figure>}
+      {listening ? correction
+        ? <Part title="Message à lire deux fois"><p className="fle-document">{source.text}</p></Part>
+        : <p><b>Écoute</b> le message deux fois. <b>Réponds</b> aux questions.</p>
+        : <Part title={reading(id).genre}><p className="fle-document">{source.text}</p></Part>}
+      {!listening && <p><b>Lis</b> le document. <b>Réponds</b> avec les informations du texte.</p>}
+      {selection[skill]!.map((index, n) => {
+        const [question, answer] = source.questions[index]!
+        return <Part title={`${n + 1}. ${question}`} key={index}>
+          {correction ? <p className="fle-solution">{answer}</p> : <Lines count={1}/>}
+        </Part>
+      })}
+    </>
+  }
+  const roles = <div className="fle-roles">
+    <Part title="Rôle A"><p>{scene.roleA}</p></Part>
+    <Part title="Rôle B"><p>{scene.roleB}</p></Part>
+  </div>
+  const introductions = draw.topic === 'fle-a1-l01'
+  if (introductions && skill === 'PO' && correction) {
+    return <>
+      <p>{scene.intro}</p>
+      {roles}
+      <Part title="Exemple de dialogue"><Dialogue text={scene.oralModel}/></Part>
+    </>
+  }
+  return <>
+    <div className="fle-recap">
+      {scene.image && <img src={scene.image} alt={scene.alt} />}
+      <p>{scene.intro}</p>
+    </div>
+    {!multi && <div className="fle-document">
+      <p><b>Message</b> · {message(id).text}</p>
+      <p><b>{reading(id).genre}</b> · {reading(id).text}</p>
+    </div>}
+    {skill === 'PO' ? <>
+      <Part title="1. Préparez la rencontre"><p>Choisissez un rôle chacun. Inventez les informations qui manquent.</p></Part>
+      {roles}
+      <Part title="2. Jouez la scène"><p>Saluez votre partenaire. Écoutez sa réponse et posez une question. Puis échangez les rôles.</p></Part>
+      {correction ? <Part title="Exemple de dialogue"><p className="fle-solution">{scene.oralModel}</p></Part>
+        : <Part title="Notes pour parler"><Lines count={multi ? 3 : 1}/></Part>}
+      {shopping ? <Part title="3. Confirmez votre choix"><p>Répétez la demande avec « Je voudrais » ou « Pourriez-vous ». Précisez un détail et remerciez votre partenaire.</p></Part>
+        : <Part title="3. Vérifiez"><p>Répétez les informations de votre partenaire. Demandez si vous avez bien compris.</p></Part>}
+    </> : <>
+      <Part title="1. Préparez votre réponse"><p>{scene.writing}</p></Part>
+      <Part title="2. Écrivez"><p>{other ? "Écrivez des phrases courtes." : shopping ? <>Faites une demande polie avec <b>je voudrais</b> ou <b>pourriez-vous</b>.</> : <>Utilisez une forme d’<b>être</b> et une forme d’<b>avoir</b>.</>} Vous pouvez inventer les informations qui manquent.</p>
+        {correction ? <p className="fle-solution"><b>Exemple possible</b> · {scene.writtenModel}</p> : <Lines count={multi ? 9 : 5}/>}
+      </Part>
+      <Part title="3. Relisez"><p>□ J’ai donné les informations demandées.</p><p>□ {other ? 'J’ai vérifié les mots de la leçon.' : shopping ? 'Ma demande est polie et précise.' : 'J’ai vérifié les noms et les deux verbes.'}</p></Part>
+    </>}
+  </>
+}
+
+export function EncounterPage({ draw, correction }: { draw: Draw; correction: boolean }) {
+  const { skill, exercise, selection, avoir } = draw
+  const person = personFor(selection.id)
+  if (isPilotPage(exercise)) return <PilotPageView page={exercise} person={person ?? people[0]!} correction={correction}/>
+  if (person && skill) return <RegistrationPage person={person} draw={draw} correction={correction}/>
+  const { title, message, reading, grammar: notion } = bankOf(draw)
+  const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
+  const health = healthUnits[draw.topic.slice(4)]
+  const enrichedA1 = draw.topic?.startsWith('fle-a1-') && !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
+  const sheet = enrichedA1 && draw.sheetId
+    ? fleSheets.find(s => s.id === draw.sheetId) : undefined
+  const grammar = notion ?? sheet?.titre ?? (!['fle-a1-l01','fle-a1-l10'].includes(draw.topic) ? title : draw.topic === 'fle-a1-l10' ? 'Demander poliment en magasin' : `Le verbe ${avoir ? 'avoir' : 'être'} au présent`)
+  const heading = draw.accord ? exercise === 'images' ? title : 'Le masculin et le féminin'
+    : draw.topic === 'fle-a1-l01' && (exercise === 'words' || exercise === 'images') ? 'L’identité'
+    : (skill === 'CO' || skill === 'CE') && (enrichedA1 || notion) ? title
+    : skill === 'CO' ? message(selection.id).title
+    : skill ? reading(selection.id).title : ['text', 'write', 'scenes'].includes(exercise) ? grammar : title
+  return <article className={`fle-activity fle-encounter fle-${exercise}`} lang="fr">
+    <header><b>FLE {notion ? 'A2' : 'A1'} · {health ? Number(draw.topic.slice(-2)) : title}　/　{label}</b>
+      <b>{correction && 'Corrigé '}{!health && skill && exercise === 'task' && `${skills.indexOf(skill) + 1} / 4`}</b>
+    </header>
+    <h2>{heading}</h2>
+    {skill ? <SkillPage draw={draw} correction={correction}/> : <ShortExercises draw={draw} correction={correction}/>}
+  </article>
+}

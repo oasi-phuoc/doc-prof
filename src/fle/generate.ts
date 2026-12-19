@@ -1,0 +1,97 @@
+import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
+import type { MathItem, PageConfig } from '@/math/types'
+import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
+import { createGrammarQuestion } from '@/grammaire/curriculum/questions'
+import { defaultGrammarPilot } from '@/grammaire/curriculum/registry'
+import { communicationChoices, grammarChoices, type FleChoice } from '@/grammaire/theory/fle/banks'
+import { lessonBank, exerciseOf, skills, type Draw } from './enchante/bank'
+import { healthUnits } from './health-units'
+import { fleActivity, type FleActivity } from './catalog'
+
+export function fleResources(activity: FleActivity, selected?: string): FleChoice[] {
+  if (activity.kind === 'skill') {
+    const choices = communicationChoices(activity.lesson, activity.skill)
+    if (!selected || choices.some(c => c.key === selected)) return choices
+    const extra = communicationChoices(activity.lesson, activity.skill, true).find(c => c.key === selected)
+    return extra ? [extra, ...choices] : choices
+  }
+  if (activity.kind === 'drill') return grammarChoices(activity.sheet, selected)
+  return []
+}
+
+function sourceConfig(page: PageConfig, choice: FleChoice): PageConfig {
+  const type = choice.kind === 'grammar' ? choice.type : choice.source.type
+  const base: PageConfig = {
+    ...page, domain: 'grammaire', exerciseType: type.id, topic: type.topic,
+    grammarSupportId: undefined, grammarSnapshot: undefined,
+  }
+  if (choice.kind === 'communication' && choice.support.kind === 'audio') {
+    const { level, id, entry } = choice.support
+    const statements = page.grammarCoFormat === 'true-false' ? grammarCoStatements(entry.exercise).length : 0
+    return { ...base, grammarCoLevel: level, grammarCoAudioId: id,
+      grammarCoFormat: statements ? 'true-false' : 'questions',
+      count: Math.max(1, statements || entry.exercise.questions.length) }
+  }
+  const bank = choice.kind === 'grammar' ? choice.bank : choice.support.kind === 'graded' ? choice.support.bank : undefined
+  if (!bank) return choice.kind === 'communication' ? { ...base, grammarSupportId: choice.support.id, count: 1 } : base
+  return {
+    ...base, ...defaultGrammarPilot(type.id),
+    grammarActivityId: bank.activityId, grammarLevel: bank.level, grammarBankRevision: bank.revision,
+    grammarPresentation: bank.presentations[0], grammarDocumentCount: bank.presentations.includes('document-set') ? 1 : undefined,
+    grammarSupportId: choice.kind === 'communication' ? choice.support.id : undefined,
+    count: choice.kind === 'grammar' ? Math.min(page.count, bank.units.length) : 1,
+  }
+}
+
+export function generateFle(page: PageConfig, seed: number): {
+  title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
+} {
+  const activity = fleActivity(page.exerciseType)
+  const exercise = activity && exerciseOf(activity)
+  if (activity && exercise && !page.fleResourceKey) {
+    const avoir = activity.kind === 'page' && activity.sheet.id === 'a1-l01-2'
+    const sheetId = activity.kind === 'page' ? activity.sheet.id : undefined
+    const bank = lessonBank(activity.topic, activity.accord, sheetId)!
+    const health = activity.lesson !== 'B1' && healthUnits[activity.lesson.id]
+    const opening = bank.opening(exercise, avoir)
+    const firstDraw = (activity.topic.startsWith('fle-a1-') || health) && page.contentSeed == null
+    const selection = bank.drawSelection(exercise, seed, page.fleSelection ?? (firstDraw ? opening : undefined))
+    const draw: Draw = { sheetId, topic: activity.topic, accord: activity.accord, exercise, avoir, selection, seed }
+    const faces = exercise === 'task' ? skills : [activity.kind === 'skill' ? activity.skill : undefined]
+    const items = faces.map<MathItem>(skill => ({
+      layout: 'theory', noPoints: true, answer: '', prompt: activity.label,
+      flePage: { typeId: activity.id, variant: seed, encounter: { ...draw, skill } },
+    }))
+    return { title: activity.label, instruction: '', items }
+  }
+  if (activity?.kind === 'page') {
+    const title = activity.category === 'Grammaire' ? activity.sheet.titre : activity.lesson.title
+    const faces = activity.page === 'theory' ? [1, 2] as const : [undefined]
+    const items = faces.map<MathItem>(face => ({
+      layout: 'theory', answer: '', noPoints: true, prompt: title,
+      flePage: { typeId: activity.id, variant: Math.abs(seed) % 3, face },
+    }))
+    return { title, instruction: '', items }
+  }
+  if (activity) {
+    const resources = fleResources(activity, page.fleResourceKey)
+    const choice = page.fleResourceKey ? resources.find(item => item.key === page.fleResourceKey) : resources[0]
+    if (choice) {
+      const result = tryGenerateGrammaireBlock(sourceConfig(page, choice), seed)
+      const pinned = page.fleSelection?.drill
+      if (result && choice.kind === 'grammar' && lessonBank(activity.topic) && pinned?.length) {
+        const { units, presentations } = choice.bank
+        const byId = new Map(units.map(unit => [unit.id, unit]))
+        const ids = new Set([...pinned, ...result.items.map(item => item.grammar!.id)])
+        result.items = Array.from(ids).flatMap(id => byId.get(id) ?? []).slice(0, result.items.length).map(unit => ({
+          layout: 'grammar', prompt: unit.prompt, answer: unit.answers[0]!,
+          grammar: createGrammarQuestion(unit, presentations[0]!, seed),
+        }))
+      }
+      if (result) return { title: choice.kind === 'grammar' ? choice.bank.label : activity.label, ...result }
+    }
+  }
+  return { title: 'FLE', instruction: '', items: [
+    { layout: 'text', answer: '', prompt: 'Ce support est indisponible. Choisis un autre support.' },
+  ] }
+}

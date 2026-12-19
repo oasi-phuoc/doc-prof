@@ -123,10 +123,10 @@ function* variants(domain, typeId, modules) {
   if (modules.logistics.logistiqueType(typeId)?.kind === 'theorie') {
     yield { dimensions: { theoryView: 'complet' }, patch: { logistiqueTheoryView: 'complet' } }
     yield {
-      dimensions: { theoryView: 'resume' },
-      patch: { logistiqueTheoryView: 'resume' },
-      excluded: modules.logisticsGeneration.logistiqueHasSummary(typeId)
-        ? undefined : 'résumé non publié',
+      dimensions: { theoryView: 'falc' },
+      patch: { logistiqueTheoryView: 'falc' },
+      excluded: modules.logisticsGeneration.logistiqueHasFalc(typeId)
+        ? undefined : 'version FALC non publiée',
     }
     return
   }

@@ -1,3 +1,7 @@
+import { guidedLogistiqueTheory } from './banks/theorie-pratique-v152'
+import flowQuestions from './banks/verifications-flux-v155.json'
+import foundationQuestions from './banks/verifications-bases-v154.json'
+import pilotQuestions from './banks/verifications-pilotes-v151.json'
 import { module100 } from './banks/module-100-v001.generated.ts'
 import { module101 } from './banks/module-101-v001.generated.ts'
 import { module102 } from './banks/module-102-v001.generated.ts'
@@ -483,7 +487,7 @@ type ReferenceBlock = Exclude<GrammarTheoryBlock, { kind: 'page' }>
 type UnitContent =
   | { kind: 'objectifs-apercu'; blocks: ReferenceBlock[] }
   | { kind: 'glossaire'; blocks: ReferenceBlock[]; illustrations?: Record<string, LogistiqueGlossaryFigure>; illustrationsVersioned?: true }
-  | { kind: 'theorie'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[];
+  | { kind: 'theorie'; falcLayout?: 'illustre'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[];
       falcBlocks?: Partial<Record<LogistiqueDiploma, ReferenceBlock[]>>;
       optionBlocks?: Partial<Record<LogistiqueTheoryOption, ReferenceBlock[]>> }
   | { kind: 'maths'; prompt: string; calculation: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
@@ -492,7 +496,7 @@ type UnitContent =
       numberedAnswers?: readonly string[]; orderedAnswers?: boolean; responseLineCount?: number; shortAnswers?: true;
       numberedLinesPerAnswer?: 2 | 3;
       choice?: LogistiqueChoice; pairs?: readonly LogistiquePair[];
-      photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number };
+      photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number; markers?: readonly number[] };
       visualExercise?: LogistiqueVisualExercise }
   | { kind: 'situation'; prompt: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
 
@@ -1789,6 +1793,34 @@ const spatialModulesPublication: LogistiquePublication = {
   units: [...spatialPilotsPublication.units, ...logistiquePlans3DModules],
 }
 
+function reviewQuestions(
+  publication: LogistiquePublication,
+  revision: string,
+  questions: Readonly<Record<string, { normal: string; falc: string; theorySection: string; answer?: string; markers?: readonly number[] }>>,
+): LogistiquePublication {
+  return {
+    revision,
+    units: publication.units.map(unit => {
+      if (unit.kind !== 'verification' || !Object.hasOwn(questions, unit.id)) return unit
+      const { normal, falc, answer, theorySection, markers } = questions[unit.id]!
+      // Les tableaux, les QCM et les questions évaluées conservent leur corrigé et leur barème.
+      return {
+        ...unit, revision, prompt: normal, wording: { normal, falc }, answer: answer ?? unit.answer, theorySection,
+        ...(markers && unit.photoTask && { photoTask: { ...unit.photoTask, markers } }),
+      }
+    }),
+  }
+}
+
+const pilotPublication = reviewQuestions(spatialModulesPublication, 'logistique-verifications-pilotes-v151', pilotQuestions)
+// La mise en page illustrée repart du texte par notion, avant les rubriques de la v152.
+const illustratedCoursePublication: LogistiquePublication = {
+  revision: 'logistique-falc-illustre-v153',
+  units: pilotPublication.units.map(unit => unit.kind === 'theorie' ? { ...unit, falcLayout: 'illustre' } : unit),
+}
+
+const foundationPublication = reviewQuestions(illustratedCoursePublication, 'logistique-verifications-bases-v154', foundationQuestions)
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -2019,6 +2051,11 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   diagramCoveragePublication,
   spatialPilotsPublication,
   spatialModulesPublication,
+  pilotPublication,
+  { revision: 'logistique-theorie-pratique-v152', units: pilotPublication.units.map(guidedLogistiqueTheory) },
+  illustratedCoursePublication,
+  foundationPublication,
+  reviewQuestions(foundationPublication, 'logistique-verifications-flux-v155', flowQuestions),
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

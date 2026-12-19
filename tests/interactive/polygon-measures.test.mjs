@@ -81,7 +81,11 @@ try {
         assert.deepEqual(buildWorksheets(recipe.pages, seed), paper)
       }
     }
-    assert.ok(accepted > 4000); assert.ok(rejected > 0, 'rounded triangle areas are not treated as exact')
+    assert.equal(accepted + rejected, 4800)
+    assert.equal(accepted, 4800, 'the current generator produces exact measurements')
+    // Check rejection explicitly instead of relying on random generation of a rounded area.
+    const rounded = geo('triangle', { base: 1.1, height: 1.1, unit: 'cm' }, 'Calculez l’aire.', '0,61 cm²')
+    assert.equal(gameFor(rounded).questions.length, 0, 'rounded triangle areas are not treated as exact')
   })
 
   await test('known decimals, large exact areas and all seven units produce the independently calculated target', () => {
@@ -116,6 +120,7 @@ try {
   await test('invalid triangles, stale keys, conflicting givens, hidden targets and approximate answers are rejected', () => {
     const triangle = examples[0], inverse = examples[6], para = examples[5]
     const invalid = [
+      { ...examples[4], dims: { ...examples[4].dims, perimeter: 13 } },
       { ...triangle, dims: { ...triangle.dims, c: 7 }, answer: '14 cm', responseAnswer: '14 cm' },
       { ...triangle, dims: { ...triangle.dims, c: 8 }, answer: '15 cm', responseAnswer: '15 cm' },
       { ...triangle, answer: '13 cm' }, { ...triangle, responseAnswer: '13 cm' },

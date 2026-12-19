@@ -1,5 +1,12 @@
 import type { ExerciseBlock, PageConfig } from '@/math/types'
 
+// Avant l’intégration, les sélecteurs des fiches FLE mélangeaient les niveaux.
+// Conserver uniquement le support déjà choisi en plus des choix du niveau actuel.
+export function retainedSchoolSupport(block: ExerciseBlock) {
+  if (!block.topic.startsWith('vie-scolaire-')) return
+  return block.exerciseType.endsWith('-co') ? block.grammarCoAudioId : block.schoolSupportId
+}
+
 const scheduleDefaults: Readonly<Record<string, string>> = {
   ce: 'vie-scolaire-horaires-ce',
   pe: 'vie-scolaire-horaires-pe',

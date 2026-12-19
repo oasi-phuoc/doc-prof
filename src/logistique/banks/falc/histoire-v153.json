@@ -1,0 +1,283 @@
+[
+  {
+    "title": "L’histoire de la logistique",
+    "subtitle": "1.1 Les activités d’hier et d’aujourd’hui",
+    "lead": "La {g}logistique{/g} permet d’avoir le bon matériel au bon endroit et au bon moment.",
+    "example": {
+      "title": "Exemple professionnel",
+      "body": "Un client commande une caisse en bois pour vendredi.\nL’atelier reçoit les planches lundi et fabrique la caisse mercredi."
+    },
+    "warning": {
+      "title": "Et si les planches arrivent jeudi ?",
+      "body": "L’équipe a moins de temps pour fabriquer la caisse.\nLe client risque de recevoir sa caisse en retard."
+    },
+    "diagram": "log-101-avant-maintenant-schema-v148.webp",
+    "comparison": [
+      {
+        "picture": "log-101-chasser-photo-v003.webp",
+        "title": "Chasser",
+        "text": "Le groupe chasse pour se nourrir."
+      },
+      {
+        "picture": "log-101-approvisionnement-photo-v004.webp",
+        "title": "Approvisionnement",
+        "text": "L’atelier commande le bois et reçoit les planches."
+      },
+      {
+        "picture": "log-101-transformer-photo-v003.webp",
+        "title": "Transformer",
+        "text": "Le groupe prépare la viande et la fait cuire."
+      },
+      {
+        "picture": "log-101-production-photo-v004.webp",
+        "title": "Production",
+        "text": "L’équipe assemble les planches pour fabriquer une caisse."
+      },
+      {
+        "picture": "log-101-consommer-photo-v003.webp",
+        "title": "Consommer",
+        "text": "Le groupe mange la viande."
+      },
+      {
+        "picture": "log-101-distribution-photo-v004.webp",
+        "title": "Distribution",
+        "text": "Une personne livre la caisse au client."
+      }
+    ]
+  },
+  {
+    "title": "Organiser les livraisons",
+    "subtitle": "1.1 Nourrir une armée et livrer des pierres sur un chantier",
+    "lead": "Pour préparer une livraison, il faut connaître la {g}quantité{/g} à transporter,\nle {g}lieu{/g} de livraison et la {g}date{/g} d’arrivée prévue.",
+    "example": {
+      "title": "Une livraison sur un chantier",
+      "body": "Une équipe utilise 30 sacs de ciment par jour.\nPour 2 jours de travail, il faut {g}30 × 2 = 60 sacs{/g}."
+    },
+    "warning": {
+      "title": "Et si les sacs prennent la pluie ?",
+      "body": "Le ciment peut durcir dans les sacs. Même si les 60 sacs arrivent à temps,\nle chantier risque de manquer de ciment. Il faut le garder au sec."
+    },
+    "rows": [
+      {
+        "style": "scene",
+        "title": "1.1.1 Les besoins de l’armée",
+        "picture": "log-101-napoleon-photo-v003.webp",
+        "caption": "Un convoi de ravitaillement. Reconstitution.",
+        "text": "À l’époque de Napoléon, des chariots apportent de la nourriture aux soldats.\nLes chevaux ont aussi besoin de {g}fourrage{/g}.\nLe foin est un exemple de fourrage.\nLe {g}ravitaillement{/g} consiste à apporter régulièrement ce dont le groupe a besoin."
+      },
+      {
+        "style": "scene",
+        "title": "1.1.2 Les pyramides de Gizeh",
+        "picture": "log-101-pyramides-photo-v003.webp",
+        "caption": "Une façon possible de déplacer les blocs.",
+        "text": "En Égypte, les ouvriers doivent déplacer de très gros blocs de pierre.\nCertains blocs pèsent plusieurs dizaines de tonnes. Ils viennent d’Assouan, à plusieurs centaines de kilomètres de Gizeh.\nLes équipes organisent le {g}transport{/g} et le {g}déchargement{/g}. Elles ont peut-être utilisé des rampes pour monter les blocs."
+      }
+    ]
+  },
+  {
+    "title": "Les grandes routes du commerce",
+    "subtitle": "1.2 La route de la soie et la route de l’ambre",
+    "lead": "Une {g}route commerciale{/g} relie des lieux où les gens achètent et vendent des marchandises. Un même produit peut passer par plusieurs chemins.",
+    "example": {
+      "title": "Une étape du trajet",
+      "body": "Un {g}relais{/g} est un lieu où les voyageurs font une pause. Ils peuvent aussi y confier leurs marchandises à une autre équipe."
+    },
+    "warning": {
+      "title": "Au moment de remettre la marchandise",
+      "body": "Le document indique 12 colis. L’équipe en compte 11.\nElle vérifie le nombre avec le transporteur et signale le colis manquant."
+    },
+    "rows": [
+      {
+        "style": "route",
+        "title": "1.2.1 La soie",
+        "picture": "log-101-carte-soie-v004.webp",
+        "caption": "De la Chine vers la mer Méditerranée.",
+        "text": "Il y a plus de 2 000 ans, des marchands partent de Chine et traversent l’Asie centrale.\nIls transportent de la {g}soie{/g}, du thé, du sel, des épices et de la porcelaine.\nDans le désert, les chameaux portent les marchandises."
+      },
+      {
+        "style": "route",
+        "title": "1.2.2 L’ambre",
+        "picture": "log-101-carte-ambre-v004.webp",
+        "caption": "De la mer Baltique vers la mer Adriatique.",
+        "text": "L’{g}ambre{/g} est une résine d’arbre qui a durci pendant des millions d’années.\nOn en trouve sur les plages de la mer Baltique, au nord de l’Europe.\nLes marchands vendent des morceaux d’ambre ou des bijoux jusque dans le sud de l’Europe."
+      }
+    ]
+  },
+  {
+    "title": "Du train à vapeur à l’avion",
+    "subtitle": "1.3 Les grandes étapes du transport",
+    "example": {
+      "title": "Un chargement sur palettes",
+      "body": "Le dépôt reçoit 4 palettes. Il y a 8 caisses sur chaque palette.\nLe dépôt reçoit donc {g}4 × 8 = 32 caisses{/g}."
+    },
+    "warning": {
+      "title": "Que faut-il compter ?",
+      "body": "Le bon de livraison indique 32 caisses. Le nombre de palettes ne suffit pas.\nL’équipe vérifie aussi le nombre de caisses sur chaque palette."
+    },
+    "note": "Les images montrent des reconstitutions historiques.",
+    "rows": [
+      {
+        "style": "event",
+        "title": "La locomotive à vapeur",
+        "date": "1804",
+        "picture": "log-101-1804-photo-v003.webp",
+        "text": "Richard Trevithick fait rouler une locomotive sur des rails.\nElle tire des wagons chargés de marchandises."
+      },
+      {
+        "style": "event",
+        "title": "Le moteur à combustion",
+        "date": "Années 1870",
+        "picture": "log-101-1870-photo-v003.webp",
+        "text": "Le moteur brûle du carburant pour faire tourner les roues.\nCe type de moteur va équiper des camions."
+      },
+      {
+        "style": "event",
+        "title": "Les premiers camions",
+        "date": "1896",
+        "picture": "log-101-1896-photo-v003.webp",
+        "text": "Les premiers camions à moteur transportent des caisses."
+      },
+      {
+        "style": "event",
+        "title": "La livraison de colis",
+        "date": "1907",
+        "picture": "log-101-1907-photo-v003.webp",
+        "text": "À Seattle, aux États-Unis, une entreprise livre des messages et des colis. Elle deviendra {g}UPS{/g}."
+      },
+      {
+        "style": "event",
+        "title": "La palette et le chariot élévateur",
+        "date": "1944",
+        "picture": "log-101-1944-photo-v003.webp",
+        "text": "En Normandie, les Alliés utilisent des {g}palettes{/g}. Un chariot élévateur peut soulever plusieurs caisses en une fois."
+      },
+      {
+        "style": "event",
+        "title": "L’aéroport de Zurich-Kloten",
+        "date": "1948",
+        "picture": "log-101-1948-photo-v003.webp",
+        "text": "L’aéroport ouvre en Suisse. Les avions permettent de transporter des marchandises très loin en peu de temps."
+      }
+    ]
+  },
+  {
+    "title": "Organiser le travail au dépôt",
+    "subtitle": "1.3 Identifier les produits et préparer les livraisons",
+    "example": {
+      "title": "Une commande de roues",
+      "body": "Un atelier fabrique 10 vélos cet après-midi. Chaque vélo a 2 roues.\nL’atelier prévoit la livraison de {g}20 roues{/g} avant le début du travail."
+    },
+    "warning": {
+      "title": "Et si le camion a du retard ?",
+      "body": "Sans roues en réserve, l’équipe ne peut pas terminer les vélos.\nLe dépôt prévient l’atelier dès qu’il connaît le retard."
+    },
+    "note": "Les images montrent des reconstitutions historiques.",
+    "rows": [
+      {
+        "style": "event",
+        "title": "Le code-barres",
+        "date": "1949",
+        "picture": "log-101-1949-photo-v003.webp",
+        "text": "Woodland et Silver déposent une demande de brevet pour protéger leur invention. Aujourd’hui, un lecteur lit le {g}code-barres{/g} et retrouve le numéro de l’article."
+      },
+      {
+        "style": "event",
+        "title": "Le juste-à-temps",
+        "date": "Années 1950",
+        "picture": "log-101-1950s-photo-v003.webp",
+        "text": "Chez Toyota, les pièces arrivent au moment où l’équipe en a besoin pour fabriquer les voitures. Cette méthode réduit la quantité de pièces à stocker."
+      },
+      {
+        "style": "event",
+        "title": "Le conteneur",
+        "date": "1956",
+        "picture": "log-101-1956-photo-v003.webp",
+        "text": "Malcom McLean développe le transport de {g}conteneurs{/g} par bateau. Un conteneur est une grande caisse solide. Il peut passer du bateau au train, puis au camion."
+      },
+      {
+        "style": "event",
+        "title": "Les équipes travaillent ensemble",
+        "date": "Années 1960",
+        "picture": "log-101-1960s-photo-v003.webp",
+        "text": "Aux États-Unis, les entreprises coordonnent les achats, la production et les livraisons dès les années 1950. En Europe, cette méthode se répand dans les années 1960."
+      }
+    ]
+  },
+  {
+    "title": "Traverser les Alpes en Suisse",
+    "subtitle": "1.3 Deux moyens de transport, la route et le train",
+    "example": {
+      "title": "Un trajet de Bâle à Lugano",
+      "body": "Un camion amène un conteneur au terminal de Bâle. Au {g}terminal{/g}, l’équipe le place sur un train. Au Tessin, un autre camion le livre au client."
+    },
+    "warning": {
+      "title": "Quel véhicule passe dans quel tunnel ?",
+      "body": "Les camions utilisent le tunnel {g}routier{/g} du Gothard.\nLes trains utilisent le tunnel {g}ferroviaire{/g} du Ceneri."
+    },
+    "rows": [
+      {
+        "style": "event",
+        "title": "Le tunnel routier du Gothard",
+        "date": "1980",
+        "picture": "log-101-1980-photo-v003.webp",
+        "text": "Le tunnel ouvre à la circulation. Les camions peuvent passer sous la montagne pour relier le nord et le sud des Alpes."
+      },
+      {
+        "style": "event",
+        "title": "Un vote pour le train",
+        "date": "1992",
+        "picture": "log-101-1992-photo-v003.webp",
+        "text": "La population suisse accepte le projet de {g}nouvelle ligne ferroviaire à travers les Alpes{/g}. On l’appelle la {g}NLFA{/g}. Une ligne ferroviaire est une voie pour les trains."
+      },
+      {
+        "style": "event",
+        "title": "Le tunnel de base du Ceneri",
+        "date": "Décembre 2020",
+        "picture": "log-101-2020-photo-v003.webp",
+        "text": "Au Tessin, les trains commencent à utiliser le nouveau tunnel. Il fait partie de la NLFA. Il permet aux trains de traverser la montagne avec moins de pente."
+      },
+      {
+        "style": "transfer",
+        "title": "Du camion au train",
+        "picture": "log-101-conteneur-iso-photo-v099.webp",
+        "text": "Le {g}conteneur{/g} a des dimensions précises. Des engins adaptés peuvent le soulever et le poser sur un wagon.\nLes marchandises restent à l’intérieur."
+      }
+    ]
+  },
+  {
+    "title": "Suivre une marchandise",
+    "subtitle": "1.4 Du registre papier au suivi informatique",
+    "lead": "Le mot {g}informatique{/g} vient des mots « information » et « automatique ».\nLa {g}traçabilité{/g} permet de retrouver le trajet d’une marchandise.",
+    "example": {
+      "title": "Où se trouve la caisse 24 ?",
+      "body": "{g}8 h 00{/g}   La caisse 24 arrive au quai de réception.\n{g}8 h 15{/g}   L’équipe range la caisse à la place B3 et enregistre ce déplacement.\n{g}9 h 00{/g}   Une collègue cherche la caisse 24. L’ordinateur indique {g}B3{/g}."
+    },
+    "warning": {
+      "title": "Et si l’équipe oublie de scanner la place B3 ?",
+      "body": "L’ordinateur peut encore indiquer le quai de réception.\nLa collègue risque de chercher la caisse au mauvais endroit."
+    },
+    "rows": [
+      {
+        "style": "scene",
+        "title": "Le registre papier",
+        "picture": "log-101-registre-photo-v003.webp",
+        "caption": "Une personne note une entrée.",
+        "text": "Un {g}registre{/g} est un cahier où l’équipe note les entrées et les sorties de marchandises.\nPour retrouver une caisse, il faut lire le cahier."
+      },
+      {
+        "style": "scene",
+        "title": "La base de données",
+        "picture": "log-101-ordinateur-photo-v003.webp",
+        "caption": "La recherche sur un ordinateur.",
+        "text": "Une {g}base de données{/g} regroupe des informations sur les marchandises.\nPlusieurs personnes peuvent rechercher le numéro de la même caisse sur leur ordinateur."
+      },
+      {
+        "style": "scene",
+        "title": "Le scan",
+        "picture": "log-101-suivi-photo-v003.webp",
+        "caption": "La lecture du code sur l’étiquette.",
+        "text": "L’équipe {g}scanne{/g} le code de la caisse, puis le code de la place de rangement.\nLe système enregistre le lieu et l’heure du déplacement."
+      }
+    ]
+  }
+]

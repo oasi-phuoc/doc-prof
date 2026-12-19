@@ -22,7 +22,7 @@ function term(
 ): AnatomyTerm {
   return {
     id, singular, plural, article, gender, shownPlural,
-    image: image.startsWith('+') ? ANATOMY_IMAGES + image.slice(1) + '.webp' : corpusImages + image + '.webp',
+    image: image.startsWith('/') ? image : image.startsWith('+') ? ANATOMY_IMAGES + image.slice(1) + '.webp' : corpusImages + image + '.webp',
     audio: audio ? vocabularyAudio + audio + '.mp3' : undefined,
     action, definitions,
   }
@@ -44,7 +44,7 @@ export const anatomyVocabulary: Record<AnatomyTopic, readonly AnatomyTerm[]> = {
     term('coude', 'coude', 'coudes', 'le', 'm', '+vocab/coude', 'corps/coude', 'Je plie|le coude.', [
       'Cette articulation permet de plier le bras.', 'On le pose parfois sur la table en s’appuyant.', 'Il se trouve entre le haut du bras et l’avant-bras.',
     ]),
-    term('main', 'main', 'mains', 'la', 'f', '+vocab/main', 'corps/main', 'Je salue|avec la main.', [
+    term('main', 'main', 'mains', 'la', 'f', '/lib/images/grammaire/fle/parcours/a2-mot-main.webp', 'corps/main', 'Je salue|avec la main.', [
       'Elle se trouve au bout du bras.', 'On l’ouvre pour prendre un objet.', 'Elle comprend la paume et les doigts.',
     ]),
     term('doigt', 'doigt', 'doigts', 'le', 'm', '+vocab/doigt', 'corps/doigt', 'Je montre|avec le doigt.', [
@@ -59,7 +59,7 @@ export const anatomyVocabulary: Record<AnatomyTopic, readonly AnatomyTerm[]> = {
     term('jambe', 'jambe', 'jambes', 'la', 'f', '+vocab/jambe', 'corps/jambe', 'Je tends|la jambe.', [
       'On s’appuie dessus pour marcher.', 'Le genou permet de plier cette partie.', 'Cette partie relie la hanche au pied.',
     ]),
-    term('genou', 'genou', 'genoux', 'le', 'm', '+vocab/genou', 'corps/genou', 'Je plie|le genou.', [
+    term('genou', 'genou', 'genoux', 'le', 'm', '/lib/images/fle/parcours/sante-genou.webp', 'corps/genou', 'Je plie|le genou.', [
       'Cette articulation permet de plier la jambe.', 'Elle se trouve entre la cuisse et le bas de la jambe.', 'Elle touche le sol quand on s’agenouille.',
     ]),
     term('pied', 'pied', 'pieds', 'le', 'm', '+vocab/pied', 'corps/pied', 'Je pose|le pied par terre.', [
@@ -104,7 +104,7 @@ export const anatomyVocabulary: Record<AnatomyTopic, readonly AnatomyTerm[]> = {
     term('bouche', 'bouche', 'bouches', 'la', 'f', '+vocab/bouche', 'corps/bouche', 'Je parle|avec la bouche.', [
       'Je l’ouvre pour parler et manger.', 'La langue et les dents se trouvent à l’intérieur.', 'On peut l’ouvrir très grand en bâillant.',
     ]),
-    term('dents', 'dent', 'dents', 'la', 'f', '+vocab/dents', 'corps/dent', 'Je mords|avec les dents.', [
+    term('dents', 'dent', 'dents', 'la', 'f', '/lib/images/fle/parcours/sante-dents.webp', 'corps/dent', 'Je mords|avec les dents.', [
       'Elles servent à mordre et à mâcher.', 'On les brosse avec du dentifrice.', 'Le dentiste les contrôle.',
     ], true),
     term('langue', 'langue', 'langues', 'la', 'f', '+vocab/langue', 'objets/langue', 'Je goûte|avec la langue.', [

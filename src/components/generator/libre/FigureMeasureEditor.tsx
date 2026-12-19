@@ -1,4 +1,4 @@
-import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import { NumberEntry } from '../NumberEntry'
 import {
   areaChoices, areaInputs, editArea, editPerimeter, editVolume,
@@ -15,14 +15,13 @@ const editors = {
   volumes: { title: 'Volumes', choices: volumeChoices, inputs: volumeInputs, edit: editVolume, choose: withVolumeFigure },
 }
 
-export function FigureMeasureEditor({ type, variant, difficulty, items, instruction, correctionField, fields, writeField, onInstruction, onChange, onRegenerate, maxQuestions }: {
+export function FigureMeasureEditor({ type, variant, difficulty, items, instruction, fields, writeField, onInstruction, onChange, onRegenerate, maxQuestions }: {
   type: string
   variant?: string
   difficulty: Difficulty
   maxQuestions?: number
   items: MathItem[]
   instruction: string
-  correctionField?: React.ReactNode
   fields: Record<string, string>
   writeField: (id: string, value: string | null) => void
   onInstruction: (value: string) => void
@@ -50,12 +49,11 @@ export function FigureMeasureEditor({ type, variant, difficulty, items, instruct
         <b>Questions</b>
         {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => regenerate()} />}
       </div>
-      <label className="libre-field is-line">
+      <ActivityInstruction><label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onInstruction(event.target.value)} />
-      </label>
-      {correctionField}
+      </label></ActivityInstruction>
       <ActivityQuestions as="div" items={items}
         question={(_, index) => editableItemQuestion(items, index, onChange, maxQuestions)}>
         {(item, index) => {

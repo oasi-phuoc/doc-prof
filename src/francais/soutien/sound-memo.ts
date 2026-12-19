@@ -17,27 +17,26 @@ export type SoundMemo = {
   sound: string
   spelling: string
   otherSpellings: string[]
-  reading: string[]
   rows: SoundMemoRow[]
-  note?: string
-  spellingCombinations: boolean
 }
 
 const rightHandSounds = new Set(['a', 'o', 'i', 'u', 'e', 'y', 'ou', 'oi', 'an', 'in', 'on', 'au', 'x-ks', 'x-gz'])
 
-const notes: Readonly<Partial<Record<string, string>>> = {
-  e: 'Dans cheval, e représente [ə]. Dans feu, eu représente [ø]. Dans sœur, œu représente [œ].',
-  y: 'Dans « pyramide », le y se lit [i]. Dans « crayon », il se lit [j], comme « ill » dans « fille ».',
-  h: 'La lettre h reste silencieuse dans ces mots.',
-  'c-k': 'Dans ces mots, c donne le son [k].',
-  'c-s': 'Devant e ou i, c donne le son [s]. La cédille permet aussi de lire [s] devant o, a ou u.',
-  'g-g': 'Dans guitare, le u aide le g à garder le son [g] devant i.',
-  'g-j': 'Dans pigeon, le e aide le g à garder le son [ʒ] devant o.',
-  q: 'Dans ces mots, les lettres qu donnent le son [k].',
-  's-z': 'Entre deux voyelles, s donne souvent le son [z].',
-  'x-ks': 'Dans ces exemples, x se lit [ks], comme dans taxi.',
-  'x-gz': 'Dans ces exemples, x se lit [gz], comme dans examen.',
-  ill: 'On entend [j] dans fille et soleil. Deux groupes de lettres peuvent écrire le même son.',
+// Le son /gz/ a peu de mots enregistrés. Ces exemples restent réservés au mémo.
+function memoIllustration(word: string) {
+  if (word === 'Xavier') return resolveGameImageSrc('garçon')
+  if (word === 'examiner') return resolveGameImageSrc('médecin')
+  if (word === 'exotique') return resolveGameImageSrc('ananas')
+  if (word === 'exact' || word === 'inexact') {
+    const exact = word === 'exact'
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60">
+      <text x="60" y="27" text-anchor="middle" font-family="sans-serif" font-size="25">2 + 2 = ${exact ? 4 : 5}</text>
+      <path fill="none" stroke="${exact ? '#137449' : '#ab283b'}" stroke-linecap="round" stroke-width="5"
+        d="${exact ? 'M48 44l8 8 16-16' : 'M52 36l16 16m-16 0 16-16'}"/>
+    </svg>`
+    return 'data:image/svg+xml,' + encodeURIComponent(svg)
+  }
+  return resolveGameImageSrc(word)
 }
 
 export function soundMemoBatch(bank: SoutienVowelBank): {
@@ -48,21 +47,18 @@ export function soundMemoBatch(bank: SoutienVowelBank): {
 } {
   const rows = (SOUND_MEMO_EXAMPLES[bank.id] ?? []).map<SoundMemoRow>(([left, right, word]) => ({
     left, right, word,
-    focus: rightHandSounds.has(bank.id) || bank.id === 'ill' && left !== 'ill' ? 'right' : 'left',
+    focus: rightHandSounds.has(bank.id) && left !== 'X' || bank.id === 'ill' && left !== 'ill' ? 'right' : 'left',
     wordStart: word.indexOf(left + right),
-    imageSrc: resolveGameImageSrc(word),
+    imageSrc: memoIllustration(word),
   }))
   const spelling = bank.letterLower
-  const otherSpellings = [...new Set(rows.map(row => row[row.focus]).filter(part => part !== spelling))]
+  const otherSpellings = [...new Set(rows.map(row => row[row.focus]).filter(part => part.toLowerCase() !== spelling))]
   const sound = bank.id === 'h' ? 'Lettre H' : bank.id === 'e' ? '[ə] · [ø] · [œ]' : bank.sound.replace(/^\/(.+)\/$/u, '[$1]')
   const soundMemo: SoundMemo = {
     sound,
     spelling,
     otherSpellings,
-    reading: [...new Set(rows.map(({ left, right }) => left + right))],
     rows,
-    note: notes[bank.id],
-    spellingCombinations: bank.id === 'h' || bank.id.startsWith('x-') || bank.id === 'ill',
   }
   return {
     instruction: SOUND_MEMO_KIND.instruction,

@@ -1,3 +1,5 @@
+import { fleTypeDefaults } from '@/fle/curriculum'
+import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
 import { PRIORITY_PLACE_GROUPS } from '@/math/priority-calculation'
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
 import { ADDITION_THEORY, isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
@@ -147,7 +149,7 @@ export function buildTopicWorksheetPages(
   }
   const expandVariants = domain === 'algèbre' || domain === 'géométrie'
   return [...ordered.values()].flatMap(type => {
-    const config = { ...defaults, ...applyType(type, block), ...spacingForType(type.id, domain), difficulty: block.difficulty }
+    const config = { ...defaults, ...applyType(type, block), ...fleTypeDefaults(domain, type.id), ...spacingForType(type.id, domain), difficulty: block.difficulty }
     if (!expandVariants) return [config]
     return mathTopicVariants(type.id).map(variant => {
       const page = { ...config, ...variant }
@@ -269,6 +271,7 @@ export function usePageNavigation({
   /** Prochain type du même thème (même logique que « + Exercice »). */
   const createNextExerciseBlock = (): ExerciseBlock | null => {
     const currentTypes =
+      isFleDomain(activePage.domain) ||
       activePage.domain === 'grammaire' ||
       activePage.domain === 'algèbre' ||
       activePage.domain === 'géométrie' ||
@@ -295,7 +298,7 @@ export function usePageNavigation({
       : nextChoice
     const fields = applyType(nextType, activeBlock)
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = nextType.id === PRIORITY_PLACE_GROUPS || nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
+    const count = isFleDomain(activePage.domain) || nextType.id === PRIORITY_PLACE_GROUPS || nextType.topic === 'puissances' || isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
       isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id) || isProblemStudyType(nextType.id)
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
@@ -318,6 +321,7 @@ export function usePageNavigation({
       difficulty: activeBlock.difficulty,
       count,
       ...spacingForType(nextType.id),
+      ...fleTypeDefaults(activePage.domain, nextType.id),
       columns: fields.columns ?? nextType.preferredColumns ?? 2,
       track: nextType.track,
       verbGroup: activeBlock.verbGroup,
@@ -492,7 +496,8 @@ export function usePageNavigation({
           ? 'Remplacer la fiche et ses questions verrouillées ?'
           : 'Changer de domaine remplacera cette page et ses questions verrouillées. Continuer ?')
         if (!confirmed) return
-      } else if (switchesLogistics && (worksheets.length > 1 || pageExerciseBlocks.length > 1 || activeBlock.libreItems?.length) &&
+      } else if (switchesLogistics && (worksheets.length > 1 || pageExerciseBlocks.length > 1 || activeBlock.libreItems?.length ||
+          Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length) &&
         !window.confirm('Changer de domaine remplacera les activités de la fiche en cours. Continuer ?')) return
     }
     if (switchesLogistics) {
@@ -527,34 +532,32 @@ export function usePageNavigation({
     if (
       next === 'français' ||
       next === 'gattegno' ||
-      next === 'grammaire' ||
+      isFleDomain(next) || next === 'grammaire' ||
       next === 'vocabulaire' ||
-      next === 'société' ||
-      next === 'vie-scolaire' ||
       next === 'acm' ||
       next === 'jeux' ||
       next === 'calligraphie'
     ) {
       setInstitutional((current) =>
-        current.course === 'Mathématiques' ? { ...current, course: 'Français' } : current,
+        current.course === 'Mathématiques' || current.course === 'Logistique' || isFleDomain(next) && current.course === 'Sciences et santé' ? { ...current, course: 'Français' } : current,
       )
     }
-    if (next === 'santé') {
-      setInstitutional((current) => ({ ...current, course: 'Sciences et santé' }))
+    if (isLogistiqueDomain(next) || next === LOGISTIQUE_PQ_DOMAIN) {
+      setInstitutional(current => ['Mathématiques', 'Français', 'Sciences et santé'].includes(current.course)
+        ? { ...current, course: 'Logistique' } : current)
     }
     if (next === LOGISTIQUE_PQ_DOMAIN) {
-      setInstitutional((current) => ({ ...current, course: 'Logistique' }))
       setEvalMode(false)
       setMode('student')
     }
-    if (next === 'logique') {
+    if (next === 'logique' || next === 'algèbre' || next === 'géométrie') {
       setInstitutional((current) =>
-        current.course === 'Français' ? { ...current, course: 'Mathématiques' } : current,
+        current.course === 'Logistique' || (next === 'logique' && current.course === 'Français')
+          ? { ...current, course: 'Mathématiques' } : current,
       )
     }
     if (
       next === 'acm' ||
-      next === 'société' ||
       next === 'jeux' ||
       next === 'calligraphie' ||
       next === 'grammaire'
@@ -575,7 +578,7 @@ export function usePageNavigation({
 
   // Soutien FR : migrer les anciens topics voyelle (soutien-a…) vers le thème Voyelles.
   useEffect(() => {
-    if (activePage.domain !== 'soutien-fr') return
+    if (activePage.domain !== 'soutien-fr' || isSchoolGrammar(activeBlock.topic)) return
     const sel = resolveSoutienSelection(activeBlock.topic, activeBlock.exerciseType)
     if (!sel) return
     if (activeBlock.topic === sel.theme.id) return
@@ -606,7 +609,8 @@ export function usePageNavigation({
       const subtheme = logistiqueSubthemes(topic).find((entry) => entry.domain === source?.domain)
       const type = subtheme && logistiqueTypeForSubtheme(subtheme.id, activeBlock.exerciseType)
       if (!type) return
-      if (activeBlock.libreItems?.length && !window.confirm('Changer de thème remplacera les modifications de cette activité. Continuer ?')) return
+      if ((activeBlock.libreItems?.length || Object.keys(activeBlock.logistiqueWorkshop?.edits ?? {}).length) &&
+        !window.confirm('Changer de thème remplacera les modifications de cette activité. Continuer ?')) return
       updatePage(applyType(type, activeBlock))
       return
     }
@@ -629,6 +633,10 @@ export function usePageNavigation({
         topic,
         ...applyType(type, { ...activeBlock, topic, gameTopic: undefined, gameEntries: undefined, gameText: undefined, gameSelectedIds: undefined }),
       })
+      return
+    }
+    if (activePage.domain === 'soutien-fr' && isSchoolGrammar(topic)) {
+      updatePage(applyType(firstTypeFor('grammaire', topic), activeBlock))
       return
     }
     if (activePage.domain === 'soutien-fr' || activePage.domain === 'alphabetisation') {
@@ -655,6 +663,11 @@ export function usePageNavigation({
       updatePage({ topic, ...applyType(type) })
       return
     }
+    if (isFleDomain(activePage.domain)) {
+      const type = firstTypeFor(activePage.domain, topic)
+      updatePage({ ...applyType(type), ...fleTypeDefaults(activePage.domain, type.id) })
+      return
+    }
     const type =
       typesForTopic(topic, activePage.domain === 'français' ? (activeBlock.track ?? 'voc') : undefined)[0] ??
       firstTypeFor(activePage.domain, topic, activeBlock.track)
@@ -662,7 +675,7 @@ export function usePageNavigation({
   }
 
   function changeGramSubtheme(subId: string) {
-    if (activePage.domain !== 'grammaire') return
+    if (activePage.domain !== 'grammaire' && !isSchoolGrammar(activeBlock.topic)) return
     const found =
       subthemesForTopicAll(activeBlock.topic).find((s) => s.id === subId) ??
       resolveGramSubthemeAll(activeBlock.topic, `gram-ex-${subId}-fill-conj`)

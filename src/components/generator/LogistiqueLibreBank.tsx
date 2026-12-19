@@ -43,12 +43,13 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
   const label = activeModule?.label ?? ''
   const words = searchText(query).split(/\s+/).filter(Boolean)
   const matches = available.filter((item) => {
-    const searchable = searchText(`${label} ${item.prompt ?? ''}`)
+    const searchable = searchText(`${label} ${item.logistiqueSource?.theorySection ?? ''} ${item.prompt ?? ''}`)
     return words.every((word) => searchable.includes(word))
   })
   const slots = remainingSlots && code ? Math.max(0, remainingSlots[code] ?? 0) : undefined
   const maxAdd = Math.min(available.length, slots ?? available.length)
-  const lotSize = Math.max(1, Math.min(quantity, maxAdd))
+  const matchingSlots = Math.min(matches.length, maxAdd)
+  const lotSize = Math.max(1, Math.min(quantity, matchingSlots))
 
   function add(added: MathItem[]) {
     if (!added.length || added.length > maxAdd) return
@@ -60,7 +61,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
   return (
     <details className="quad-libre-block logistique-bank">
       <summary>Banque de questions</summary>
-      {!code ? <p className="muted">Sélectionnez un sous-thème pour accéder à sa banque.</p> : <>
+      {!code ? <p className="muted">Sélectionnez un module pour accéder à sa banque.</p> : <>
       <SelectBox label="Module de la banque" value={code} onChange={(next) => {
         setModule(next)
         setLimit(PAGE_SIZE)
@@ -71,7 +72,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
       </SelectBox>
       <label className="libre-field is-line">
         <span>Rechercher une question</span>
-        <input className="libre-line-input" type="search" value={query} onChange={(event) => {
+        <input className="libre-line-input" type="search" placeholder="Mot ou chapitre du cours" value={query} onChange={(event) => {
           setQuery(event.target.value)
           setLimit(PAGE_SIZE)
         }} />
@@ -96,6 +97,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
                 {(presentation === 'tous' || Array.isArray(presentation)) && <small className="muted">
                   {format ? logistiquePresentationLabels[format] : item.calcAnswer !== undefined ? 'Calcul' : 'Réponse ouverte'}
                 </small>}
+                {item.logistiqueSource?.theorySection && <small className="muted">Cours · {item.logistiqueSource.theorySection}</small>}
                 <details>
                   <summary>Corrigé</summary>
                   {item.logistiqueTable && <LogistiqueTableView table={item.logistiqueTable} mode="answers" />}
@@ -114,11 +116,11 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
       <div className="logistique-bank-lot">
         <label className="libre-field is-line">
           <span>Quantité du lot</span>
-          <NumberEntry className="pill-input" min={1} max={Math.max(1, maxAdd)} disabled={!maxAdd}
+          <NumberEntry className="pill-input" min={1} max={Math.max(1, matchingSlots)} disabled={!matchingSlots}
             value={lotSize} onChange={(event) => setQuantity(Math.max(1, Math.floor(Number(event.target.value) || 1)))} />
         </label>
-        <button type="button" className="button small secondary" disabled={!maxAdd}
-          onClick={() => add(selectLogistiqueLot(available, lotSize, randomSeed()))}>Ajouter un lot</button>
+        <button type="button" className="button small secondary" disabled={!matchingSlots}
+          onClick={() => add(selectLogistiqueLot(matches, lotSize, randomSeed()))}>Ajouter un lot</button>
       </div>
       </>}
       {onReroll && <button type="button" className="button small secondary"

@@ -102,15 +102,23 @@ export function PageStructureTabs({
 }: PageStructureTabsProps) {
   const navigation = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    for (const button of navigation.current?.parentElement?.querySelectorAll<HTMLElement>('.page-tabs button.active') ?? []) {
-      const row = button.parentElement!
-      if (row.scrollWidth <= row.clientWidth) continue
-      const left = button.getBoundingClientRect().left - row.getBoundingClientRect().left
-      const remove = row.querySelector<HTMLElement>('.tab-remove')
-      const available = row.clientWidth - (remove ? remove.offsetWidth + 6 : 0)
-      if (left < 0 || left + button.offsetWidth > available) row.scrollLeft += left - (available - button.offsetWidth) / 2
+    const controls = navigation.current
+    if (!controls) return
+    const revealActive = () => {
+      for (const button of controls.querySelectorAll<HTMLElement>('.tab-strip button.active')) {
+        const row = button.parentElement!
+        if (row.scrollWidth <= row.clientWidth) continue
+        const left = button.getBoundingClientRect().left - row.getBoundingClientRect().left
+        if (left < 0 || left + button.offsetWidth > row.clientWidth) {
+          row.scrollLeft += left - (row.clientWidth - button.offsetWidth) / 2
+        }
+      }
     }
-  }, [safeSheetIndex, safeBlockIndex, mobileStructureTarget])
+    revealActive()
+    const observer = new ResizeObserver(revealActive)
+    controls.querySelectorAll('.tab-strip').forEach(row => observer.observe(row))
+    return () => observer.disconnect()
+  }, [safeSheetIndex, safeBlockIndex, mobileStructureTarget, pageExerciseBlocks.length, pages.length])
 
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
   const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
@@ -133,14 +141,14 @@ export function PageStructureTabs({
 
   const entries = worksheetPageEntries(worksheets)
   const exercises = pageExerciseBlocks.map((block, index) => {
-    const number = renderedBlocks.get(index)?.exerciseIndex ?? firstExerciseNo + index
+    const number = renderedBlocks.get(index)?.exerciseIndex || firstExerciseNo + index
     const domain = pages[pageIndex]?.domain
     const theory = domain && isTheoryMenuType(block.exerciseType)
       ? typeMenuChoicesForBlock(domain, block).find(type => type.id === block.exerciseType)?.label ?? 'Théorie I' : undefined
     return { index, label: theory ?? `Exercice ${number}`, short: theory ?? number }
   })
   const canRemoveExercise = exercises.length > 1 && !fixedStructure
-  const canAddExercise = pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' &&
+  const canAddExercise = !fixedStructure && pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' &&
     pages[pageIndex]?.domain !== LOGISTIQUE_PQ_DOMAIN
 
   return (
@@ -165,37 +173,37 @@ export function PageStructureTabs({
           )}
         </>
       ) : (
-        <>
-          <div className="page-navigation-controls" ref={navigation}>
-            <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`}
-              role="group" aria-label="Feuilles">
+        <div className="page-navigation-controls" ref={navigation}>
+          {!fixedStructure && <button className="button secondary" type="button" onClick={addPage}>+ Page</button>}
+          <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`}
+            role="group" aria-label="Feuilles">
+            <div className="tab-strip">
               {entries.map(entry => (
                 <PageTab key={entry.index} index={entry.index} label={entry.label} short={entry.short} title={entry.title}
                   active={isWorksheetPageEntryActive(entry, safeSheetIndex, activeConfig)} onSelect={selectPage} />
               ))}
-              {!fixedStructure && pages.length > 1 && (
-                <TabRemoveButton label="Retirer cette page" onRemove={() => removePage(pageIndex)} />
-              )}
             </div>
-            {!fixedStructure && (
-              <div className="page-structure-actions">
-                <button className="button secondary" type="button" onClick={addPage}>+ Page</button>
-                {canAddExercise && <button className="button secondary" type="button" onClick={addExerciseOnPage}>+ Exercice</button>}
-              </div>
+            {!fixedStructure && pages.length > 1 && (
+              <TabRemoveButton label="Retirer cette page" onRemove={() => removePage(pageIndex)} />
             )}
           </div>
-          {exercises.length > 1 && (
+          {canAddExercise && (
+            <button className="button secondary" type="button" onClick={addExerciseOnPage}>+ Exercice</button>
+          )}
+          {(canAddExercise || exercises.length > 1) && (
             <div className="mode-toggle is-tabs page-tabs exercise-tabs" role="group" aria-label="Exercices de la page">
-              {exercises.map(({ index, label, short }) => (
-                <button key={index} type="button" className={safeBlockIndex === index ? 'active' : ''} onClick={() => setBlockIndex(index)}
-                  aria-pressed={safeBlockIndex === index} aria-label={label}>
-                  <span className="tab-number">{short}</span>
-                </button>
-              ))}
+              <div className="tab-strip">
+                {exercises.map(({ index, label, short }) => (
+                  <button key={index} type="button" className={safeBlockIndex === index ? 'active' : ''} onClick={() => setBlockIndex(index)}
+                    aria-pressed={safeBlockIndex === index} aria-label={label}>
+                    <span className="tab-number">{short}</span>
+                  </button>
+                ))}
+              </div>
               {canRemoveExercise && <TabRemoveButton label="Retirer cet exercice" onRemove={() => removeExercise(safeBlockIndex)} />}
             </div>
           )}
-        </>
+        </div>
       )}
     </>
   )
