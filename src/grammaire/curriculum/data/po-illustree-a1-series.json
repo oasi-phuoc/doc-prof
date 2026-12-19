@@ -22195,6 +22195,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une photo pour le groupe\nUne personne prépare une photo de groupe.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez ce qu’il va faire juste avant la photo.",
+      "answers": [
+        "Il installe l’appareil, rassemble les participants, puis le groupe se place. Il prend la photo.",
+        "— Il va prendre une photo du groupe."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 22,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/39ce1d40904b65a4317e025476bf67db4421337e9d3d697954c7cf3cf60593e1.webp",
+          "sha256": "39ce1d40904b65a4317e025476bf67db4421337e9d3d697954c7cf3cf60593e1",
+          "alt": "Il installe son appareil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/dfd6877cf924a9b41b2f981fd4208806c411270807326ee947b8c17baf10319a.webp",
+          "sha256": "dfd6877cf924a9b41b2f981fd4208806c411270807326ee947b8c17baf10319a",
+          "alt": "Il appelle les participants.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d0829fdccf7c1cf112c408b51c4332dd552e1c2b4a7c704802217828ed0c8ae1.webp",
+          "sha256": "d0829fdccf7c1cf112c408b51c4332dd552e1c2b4a7c704802217828ed0c8ae1",
+          "alt": "Le groupe se place.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/868f19796c7415b82ad9116788e9133e34e426bed481e0c80362f1185e2cbffb.webp",
+          "sha256": "868f19796c7415b82ad9116788e9133e34e426bed481e0c80362f1185e2cbffb",
+          "alt": "Il prend la photo.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Retrouver le groupe par téléphone\nUne personne cherche ses amis près d’une entrée.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites qui elle va appeler avant de composer le numéro.",
+      "answers": [
+        "Elle regarde l’entrée vide, sort son téléphone et appelle ses amis. Ils la retrouvent.",
+        "— Elle va appeler ses amis."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 23,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9d1b062b8d87901fd42004ec77355662870b465d012e98420abb6111f5a451ac.webp",
+          "sha256": "9d1b062b8d87901fd42004ec77355662870b465d012e98420abb6111f5a451ac",
+          "alt": "Elle regarde l’entrée vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/ee40253081c9e4cab33126ac65b58bfd46d0eee25cdd543b71d4c42af0d1d0cd.webp",
+          "sha256": "ee40253081c9e4cab33126ac65b58bfd46d0eee25cdd543b71d4c42af0d1d0cd",
+          "alt": "Elle sort son téléphone.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d839055120b22f410a7392d200708426ed809ee8df1546dd085b44ecd31e0f39.webp",
+          "sha256": "d839055120b22f410a7392d200708426ed809ee8df1546dd085b44ecd31e0f39",
+          "alt": "Elle appelle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/20afdd06b0cc154af94bb9efa8b52e3f182d2106ad3905a4c132b8f4b2b31e5d.webp",
+          "sha256": "20afdd06b0cc154af94bb9efa8b52e3f182d2106ad3905a4c132b8f4b2b31e5d",
+          "alt": "Ses amis la rejoignent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

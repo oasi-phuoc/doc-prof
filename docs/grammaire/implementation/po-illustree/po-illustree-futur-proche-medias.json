@@ -168,6 +168,90 @@
           "sha256": "c9e72e4a8170a6ba3a7ba284e3015a2735de25aaa92edabf48be133e7201bc9e"
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-06",
+      "niveau": "A1",
+      "titre": "Une photo pour le groupe",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-01.webp",
+          "alt": "Il installe son appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "39ce1d40904b65a4317e025476bf67db4421337e9d3d697954c7cf3cf60593e1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-02.webp",
+          "alt": "Il appelle les participants.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dfd6877cf924a9b41b2f981fd4208806c411270807326ee947b8c17baf10319a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-03.webp",
+          "alt": "Le groupe se place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d0829fdccf7c1cf112c408b51c4332dd552e1c2b4a7c704802217828ed0c8ae1"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-06-04.webp",
+          "alt": "Il prend la photo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "868f19796c7415b82ad9116788e9133e34e426bed481e0c80362f1185e2cbffb"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-07",
+      "niveau": "A1",
+      "titre": "Retrouver le groupe par téléphone",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-01.webp",
+          "alt": "Elle regarde l’entrée vide.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9d1b062b8d87901fd42004ec77355662870b465d012e98420abb6111f5a451ac"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-02.webp",
+          "alt": "Elle sort son téléphone.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ee40253081c9e4cab33126ac65b58bfd46d0eee25cdd543b71d4c42af0d1d0cd"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-03.webp",
+          "alt": "Elle appelle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d839055120b22f410a7392d200708426ed809ee8df1546dd085b44ecd31e0f39"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-07-04.webp",
+          "alt": "Ses amis la rejoignent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "20afdd06b0cc154af94bb9efa8b52e3f182d2106ad3905a4c132b8f4b2b31e5d"
+        }
+      ]
     }
   ]
 }
