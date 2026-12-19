@@ -22559,6 +22559,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Nettoyer les tables ensemble\nDeux bénévoles préparent le nettoyage des tables.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Annoncez comment ils vont se répartir les tables.",
+      "answers": [
+        "Ils préparent les chiffons, se répartissent les tables, les essuient et rangent le matériel.",
+        "— Nous allons nettoyer les tables. Tu vas prendre celle près de la fenêtre."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie aller suivi de l’infinitif pour annoncer un projet immédiat."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 26,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2d755cba52266092bdb7195bcb0ece1cea0eec9d29780bd9f36acd3c1328e2ee.webp",
+          "sha256": "2d755cba52266092bdb7195bcb0ece1cea0eec9d29780bd9f36acd3c1328e2ee",
+          "alt": "Ils préparent les chiffons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd9aa5c573193b12602f21877cfff6c528af5ba09345a2c07bae702614748a80.webp",
+          "sha256": "dd9aa5c573193b12602f21877cfff6c528af5ba09345a2c07bae702614748a80",
+          "alt": "Ils se répartissent les tables.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/20c8645e40a1b23772d84901b60685dd9db1f1a451ddd7528030872a5485930f.webp",
+          "sha256": "20c8645e40a1b23772d84901b60685dd9db1f1a451ddd7528030872a5485930f",
+          "alt": "Ils essuient les tables.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/54b19e2a83198aa1699693376ff0bca8df90b0474ced9210c0ad8259cfb504e4.webp",
+          "sha256": "54b19e2a83198aa1699693376ff0bca8df90b0474ced9210c0ad8259cfb504e4",
+          "alt": "Ils rangent le matériel.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-futur-proche-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

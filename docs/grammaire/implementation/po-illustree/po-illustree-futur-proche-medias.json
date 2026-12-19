@@ -336,6 +336,48 @@
           "sha256": "143c64e69485c8eadd26c86297588b1b29dc3599b661dceade12aea754ab37c3"
         }
       ]
+    },
+    {
+      "id": "gram-po-futur-proche-10",
+      "niveau": "A1",
+      "titre": "Nettoyer les tables ensemble",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-01.webp",
+          "alt": "Ils préparent les chiffons.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2d755cba52266092bdb7195bcb0ece1cea0eec9d29780bd9f36acd3c1328e2ee"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-02.webp",
+          "alt": "Ils se répartissent les tables.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dd9aa5c573193b12602f21877cfff6c528af5ba09345a2c07bae702614748a80"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-03.webp",
+          "alt": "Ils essuient les tables.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "20c8645e40a1b23772d84901b60685dd9db1f1a451ddd7528030872a5485930f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-futur-proche-10-04.webp",
+          "alt": "Ils rangent le matériel.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "54b19e2a83198aa1699693376ff0bca8df90b0474ced9210c0ad8259cfb504e4"
+        }
+      ]
     }
   ]
 }
