@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { readingBank, formats, formatNames } from '@/fle/lectures/bank'
 import { WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
@@ -60,6 +61,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   })
   const [counts,setCounts] = useState({CO:Number(current.skill === 'CO'),CE:Number(current.skill === 'CE'),
     PO:Number(current.skill === 'PO'),PE:Number(current.skill === 'PE')})
+  const hasReadings = !!readingBank(unit)
+  const [format,setFormat] = useState<typeof formats[number]>()
   const [advanced,setAdvanced] = useState(!!block.fleDossier?.advanced)
   const [banks] = useState(()=>({
     PO:comprehensionPicks(menu,block,'PO'), PE:comprehensionPicks(menu,block,'PE'),
@@ -81,7 +84,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       const ordered = skills.map(skill=>banks[skill].slice().sort((a,b)=>rank(a)-rank(b)))
       for (let i=0;i<Math.max(...Object.values(counts));i++) {
         skills.forEach((skill,index)=>{
-          if (i<counts[skill] && ordered[index][i]) picks.push({...ordered[index][i],advanced})
+          if (i<counts[skill] && ordered[index][i]) picks.push({...ordered[index][i],advanced,format:skill==='CE' ? format : undefined})
         })
       }
     }
@@ -135,7 +138,13 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             <strong>Nombre sur la fiche</strong>
             {items.some(i=>i.options?.scenario != null) && <label>Niveau de l’écrit
               <select aria-label="Niveau de l’écrit" value={advanced?'plus':'normal'} onChange={e=>setAdvanced(e.target.value==='plus')}>
-                <option value="normal">Standard</option><option value="plus">Renforcé</option>
+                <option value="normal">{hasReadings ? 'Facile' : 'Standard'}</option><option value="plus">{hasReadings ? 'Avancé' : 'Renforcé'}</option>
+              </select>
+            </label>}
+            {hasReadings && numbers.includes('CE') && <label>Réponses en lecture
+              <select value={format ?? 'mixte'} onChange={e=>setFormat(formats.find(f=>f===e.target.value))}>
+                <option value="mixte">Mixte</option>
+                {formats.map(f=><option key={f} value={f}>{formatNames[f]}</option>)}
               </select>
             </label>}
             {numbers.map(skill=>{

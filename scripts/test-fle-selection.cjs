@@ -7,6 +7,7 @@ const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {tracks} = get('fle/dossier/ecoutes')
 const {programme} = get('fle/b1/programme')
+const {readingBank} = get('fle/lectures/bank')
 const {scenarios,sceneCount} = get('fle/scenarios/scenes')
 const {suites} = get('fle/scenarios/ecoutes')
 const {selectionFor,selectedFlePages,comprehensionPicks} = get('components/generator/fle-selection')
@@ -40,8 +41,15 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       if (unit) assert.equal(audio.length,tracks[unit].length,key)
       audios+=audio.length
       for(const list of skills.slice(1)) {
-        assert.equal(list.length,20,key)
-        assert.equal(new Set(list.map(p=>p.scenario)).size,20,key)
+        const total = list === skills[1] && readingBank(key) ? 25 : 20
+        assert.equal(list.length,total,key)
+        assert.equal(new Set(list.map(p=>p.scenario)).size,total,key)
+      }
+      if (readingBank(key)) {
+        const pages = generate(skills[1].map(p=>({...p,advanced:true,format:'qcm_image'})))
+        assert.equal(pages.length,25)
+        assert.deepEqual(pages.map(p=>p.fleDossier.scenario),skills[1].map(p=>p.scenario))
+        assert.ok(pages.every(p=>p.tcfFormModes?.length===7 && p.tcfFormModes.every(m=>m==='qcm_image')))
       }
       const stories = scenarios(key)
       assert.equal(stories.length,sceneCount,key)
@@ -76,7 +84,8 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
         const standard=render(part,false,false), advanced=render(part,true,false)
         assert.notEqual(standard,advanced,unit)
         assert.equal(standard.includes('fd-key'),false)
-        assert.ok(advanced.includes(part==='CE'?scene[2]:scene[8]),unit+' · '+part+' '+scenario)
+        const text = part==='CE' ? readingBank(unit)?.[scenario]?.[2] ?? scene[2] : scene[8]
+        assert.ok(advanced.includes(text),unit+' · '+part+' '+scenario)
         assert.ok(render(part,true,true).includes('fd-key'),unit)
       }
     }
@@ -229,11 +238,11 @@ const {picked}=get('fle/comprehension/questions')
 const {bankPool}=get('fle/comprehension/resources')
 const {fleResources,generateFle}=get('fle/generate')
 
-test('CE · cinq questions choisies par défaut, une sixième en renforcé et un corrigé par choix',()=>{
+test('CE · cinq questions choisies par défaut, des questions avancées et un corrigé par choix',()=>{
   for(const unit of ['identite',...Object.keys(suites)]) {
     for(let i=0;i<sceneCount;i++) for(const advanced of [false,true]) {
       const pool=scenePool(unit,i,advanced)
-      assert.equal(pool.questions.length,advanced?6:5,pool.key)
+      assert.equal(pool.questions.length,advanced?(readingBank(unit)?7:6):5,pool.key)
       assert.equal(picked(pool).length,5)
       for(const q of pool.questions){
         assert.ok(q.prompt && q.answer && q.choices.length>=2,pool.key+' '+q.prompt)

@@ -1,6 +1,7 @@
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { pairedTasks } from '@/fle/entrainement/progression'
+import { readingBank, type formats } from '@/fle/lectures/bank'
 import { sceneCount } from '@/fle/scenarios/scenes'
 import { fleResources } from '@/fle/generate'
 import { tracks } from '@/fle/dossier/ecoutes'
@@ -26,7 +27,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...(item.id === 'roles' && before?.part === 'PO' && before.scenario == null &&
       {draw:before.draw, draws:before.draws}),
     questions: before?.part === initial.part ? before.questions : undefined,
-    ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 : before?.scenario ?? before?.track ?? 0}),
+    ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
+      (before?.scenario ?? before?.track ?? 0) % (initial.part === 'CE' && unit ? readingBank(unitFor(unit))?.length ?? sceneCount : sceneCount)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.ids?.includes(initial.training.ids![0]) &&
         {help:before.training.help,textIndex:before.training.textIndex}),
@@ -63,7 +65,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const byId = new Map(menu.items.map(item=>[item.id,item]))
   const lexiconGroup = domain==='fle-a1' ? randomSeed() : undefined
   const task = (i:number)=>byId.get(selected[i]?.id)?.options?.training
-  return selected.flatMap(({id,key,track,advanced,scenario,aid},index)=>{
+  return selected.flatMap(({id,key,track,advanced,scenario,aid,format},index)=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -97,6 +99,10 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
         (scenario!=null && block.fleDossier && scenario!==block.fleDossier.scenario)) {
       config.tcfFormModes=undefined
     }
+    if (id === 'CE' && scenario != null) {
+      const lecture = readingBank(menu.unit)?.[scenario]
+      if (lecture) config.tcfFormModes = format ? Array(lecture.length-3).fill(format) : undefined
+    }
     const activity = fleActivity(item.type.id)
     if (!patch.fleDossier || !activity || activity.lesson === 'B1') return [config]
     const options:Options = {...patch.fleDossier, group:randomSeed(),
@@ -107,7 +113,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   })
 }
 
-export type FlePick = {id:string, aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
+export type FlePick = {id:string, format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.
@@ -125,7 +131,8 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
     if (options) {
       if (skill !== 'CO') {
         const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
-        for (let i=0; i<sceneCount; i++) picks.push({id,scenario:(start+i)%sceneCount})
+        const total = skill === 'CE' ? readingBank(menu.unit)?.length ?? sceneCount : sceneCount
+        for (let i=0; i<total; i++) picks.push({id,scenario:(start+i)%total})
       } else {
         const available = tracks[menu.unit] ?? []
         available.forEach((_,i)=>{

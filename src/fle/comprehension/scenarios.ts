@@ -1,3 +1,5 @@
+import { formats, questionsOf, readingBank } from '../lectures/bank'
+import { visual } from '../lectures/visual'
 import alternatives from './alternatives.json'
 import { scenarios } from '../scenarios/scenes'
 import { contextes } from '../scenarios/contextes'
@@ -62,6 +64,15 @@ const follow = [
 const contextKeys = ['@lieu','@projet','@objet','@incident','@solution']
 const objects=Object.values(contextes).map(entry=>entry[2])
 export function scenePool(unit:string,index:number,advanced:boolean):Pool {
+  const lecture = readingBank(unit)?.[index]
+  if (lecture) {
+    const questions = questionsOf(lecture, advanced).map(([prompt,model,...choices],i) => {
+      const q = question([prompt,...choices],lecture[advanced ? 2 : 1],formats[i%formats.length])
+      const images = q.choices.map(c=>({...c,image:visual(c.text) ?? c.image}))
+      return {...q,answer:model.replace('~',choices[0]),images}
+    })
+    return {key:[unit,'lecture',index,advanced].join('/'),questions,defaults:advanced?[0,1,2,5,6]:undefined}
+  }
   const [title,text,more,q1,q2,q3]=scenarios(unit)[index]
   const key=unit as keyof typeof contextes
   const pair=suites[key]?.[index]

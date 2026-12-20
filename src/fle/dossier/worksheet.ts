@@ -1,3 +1,4 @@
+import { readingBank } from '../lectures/bank'
 import { sceneCount } from '../scenarios/scenes'
 import type { PageConfig } from '@/math/types'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -174,19 +175,20 @@ export function canDraw(options: Options) {
 
 // Le numéro du tirage est enregistré sur la page, jamais déduit de sa position.
 // Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
-export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string) {
+export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
   const single = !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0
+  const total = (options.part === 'CE' && readingBank(unit)?.length) || sceneCount
   // Alterner la parité garantit un autre ordre, même avec deux cartes.
   const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
   return {
     ...options, ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
-      scenario:(options.scenario+1+draw%(sceneCount-1))%sceneCount,
+      scenario:(options.scenario+1+draw%(total-1))%total,
     }),
     ...(listening && trackCount > 1 &&
       { track: (track + 1 + draw % (trackCount - 1)) % trackCount,

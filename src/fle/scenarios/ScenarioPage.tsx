@@ -3,6 +3,7 @@ import { FleQuestions } from '../comprehension/QuestionList'
 import type { Face } from '../dossier/parcours'
 import { chapter, parts } from '../dossier/parcours'
 import { lessonB1 } from '../b1/programme'
+import { readingBank } from '../lectures/bank'
 import { scenarios } from './scenes'
 
 function Lines({n}:{n:number}) {
@@ -12,22 +13,33 @@ function Lines({n}:{n:number}) {
 export function ScenarioPage({face,level,correction}:{face:Face,level:string,correction:boolean}) {
   const {unit,part,options} = face
   const index = options.scenario ?? 0
-  const [title,text,more,q1,q2,q3,task,model,extra,example] = scenarios(unit)[index]
+  const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
+  const [title,text,more] = document ?? scenarios(unit)[index]
   const advanced = options.advanced
-  const questions = advanced ? [q1,q2,q3] : [q1,q2]
+  const content = advanced ? (document ? more : text+'\n'+more) : text
   const oral = part === 'PO'
   const reading = part === 'CE'
   const lesson = chapter(unit)?.title ?? lessonB1(unit)?.title
-  const response = model + (advanced ? ' '+example : '')
+  const levelLabel = document ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
   return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} lang="fr">
     <header><b>{level} · {lesson}</b><span>{correction && 'Corrigé · '}{parts[part]}</span></header>
     <h2>{title}</h2>
-    <b className="fd-level">Situation {index+1}{!oral && (advanced ? ' · Écrit renforcé' : ' · Écrit standard')}</b>
-    <p className="fd-note fd-text">{text}{advanced && '\n'+more}</p>
+    <b className="fd-level">Situation {index+1}{!oral && ' · '+levelLabel}</b>
+    <p className="fd-note fd-text">{content}</p>
     {reading ? <>
       <p><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
-    </> : oral ? <>
+    </> : <Production scene={scenarios(unit)[index]} advanced={!!advanced} oral={oral} correction={correction}/>}
+  </article>
+}
+
+function Production({scene,advanced,oral,correction}:{
+  scene:ReturnType<typeof scenarios>[number],advanced:boolean,oral:boolean,correction:boolean
+}) {
+  const [,,,q1,q2,q3,task,model,extra,example] = scene
+  const questions = advanced ? [q1,q2,q3] : [q1,q2]
+  const response = model + (advanced ? ' '+example : '')
+  return oral ? <>
       <h3>Jouez la scène à deux.</h3>
       <section><h3>Rôle A</h3><p>Présente la situation. Pose ces questions à ton partenaire.</p>
         {questions.map(([q])=><p key={q}>{q}</p>)}</section>
@@ -40,6 +52,5 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         <p>D’autres formulations sont possibles. Vérifier le destinataire et les informations demandées.</p>
       </section> : <section><Lines n={advanced ? 10 : 7}/></section>}
       <p className="fd-note">Relis ton texte. As-tu donné toutes les informations demandées ?</p>
-    </>}
-  </article>
+    </>
 }
