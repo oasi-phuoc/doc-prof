@@ -8,6 +8,8 @@ function picture(word:string) {
   if (!pictures) {
     pictures = new Map([
       ['le ballon de football','/lib/images/vocabulaire/sports/ballon-de-football.webp'],
+      ['le casque','/lib/images/maths/collections/problemes-illustres/objets/casque-velo.webp'],
+      ['le bateau','/lib/images/vocabulaire/transports/bateau.webp'],
       ['le piano','/lib/images/vocabulaire/musique/piano.webp'],
       ['le violon','/lib/images/vocabulaire/musique/violon.webp'],
     ])
