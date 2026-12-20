@@ -34,5 +34,11 @@
   "quotidien": {"goal": "Passer de toujours à ne… jamais", "changes": [["Je cuisine toujours.", "jamais", "Je ne cuisine jamais."], ["Il ne se repose jamais.", "toujours", "Il se repose toujours."]]},
   "outilsBureau": {"goal": "Dire avoir besoin de et élider", "changes": [["J’ai besoin de la clé.", "un écran", "J’ai besoin d’un écran."], ["Tu as besoin d’un stylo.", "Vous", "Vous avez besoin d’un stylo."]]},
   "a1-l09": {"goal": "Accorder l’adjectif avec le sujet", "changes": [["Il est nerveux.", "Elle", "Elle est nerveuse."], ["Elle est gentille.", "Elles", "Elles sont gentilles."]]},
-  "entreprise": {"goal": "Former le futur proche", "changes": [["Je vais visiter le bureau.", "Nous", "Nous allons visiter le bureau."], ["Ils vont arriver.", "Tu", "Tu vas arriver."]]}
+  "entreprise": {"goal": "Former le futur proche", "changes": [["Je vais visiter le bureau.", "Nous", "Nous allons visiter le bureau."], ["Ils vont arriver.", "Tu", "Tu vas arriver."]]},
+  "a1-l10": {"goal": "Demander poliment avec vouloir", "changes": [["Je voudrais une robe.", "Nous", "Nous voudrions une robe."], ["Nous voudrions essayer.", "Je", "Je voudrais essayer."]]},
+  "cadeaux": {"goal": "Accorder coûter avec le cadeau", "changes": [["Combien coûte le collier ?", "les bagues", "Combien coûtent les bagues ?"], ["Les montres coûtent dix francs.", "le bracelet", "Le bracelet coûte dix francs."]]},
+  "couleurs": {"goal": "Accorder une couleur", "changes": [["Le pull est blanc.", "la robe", "La robe est blanche."], ["La jupe est verte.", "les pantalons", "Les pantalons sont verts."]]},
+  "accessoires": {"goal": "Choisir le démonstratif de l’accessoire", "changes": [["Ce sac est à moi.", "montre", "Cette montre est à moi."], ["Je cherche cette bague.", "lunettes", "Je cherche ces lunettes."]]},
+  "matieres": {"goal": "Employer être en avec une matière", "changes": [["Ce pull est en laine.", "ces pulls", "Ces pulls sont en laine."], ["Ces robes sont en soie.", "cette robe", "Cette robe est en soie."]]},
+  "tenue": {"goal": "Conjuguer porter et accorder la couleur", "changes": [["Je porte un pull vert.", "une jupe", "Je porte une jupe verte."], ["Tu portes des gants blancs.", "Elle", "Elle porte des gants blancs."]]}
 }
