@@ -60,3 +60,8 @@
 .va-sheet :is([data-format="38"], [data-format="40"]) .va-row { padding-block: .45mm; }
 .va-sheet :is([data-format="38"], [data-format="40"]) .va-write { min-height: 7.5mm; }
 .va-sheet [data-format="50"] :is(td, th) { padding-block: 1.5mm; }
+
+/* Les définitions longues avec exemple et initiale tiennent sur la même fiche. */
+.va-sheet [data-format="11"] .va-row { padding-block:.5mm; line-height:1.2; font-size:11.5pt; }
+.va-sheet [data-format="11"] .va-row small { display:inline; margin-left:1.5mm; white-space:nowrap; }
+.va-sheet [data-format="11"] .va-write { min-width:58mm; }
