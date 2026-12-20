@@ -971,6 +971,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "les Pays-Bas": {
+      "text": "les Pays-Bas",
+      "src": "/lib/audio/vocabulaire/fle/20f4426513e867b0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8aLWTGPumkV7K6n5tJCr",
+      "sha256": "20f4426513e867b01ff226686cd6ad7664a345f0aa6160417b4ce81f68373c08",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Kosovo": {
+      "text": "le Kosovo",
+      "src": "/lib/audio/vocabulaire/fle/537fe48ea7e910b8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9t1CvL57hWfphzBYydb2",
+      "sha256": "537fe48ea7e910b838081e55967644916c54eaa93f734947c279f379f2a72e4d",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Norvège": {
+      "text": "la Norvège",
+      "src": "/lib/audio/vocabulaire/fle/ffc36b891905ac32-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "C3DCwxpJkX2rl37cBzh8",
+      "sha256": "ffc36b891905ac324e492b8859e494622e5e70a79b0e09edcce562c4a89f201b",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Grèce": {
+      "text": "la Grèce",
+      "src": "/lib/audio/vocabulaire/fle/2f5607b77deb6b29-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GGWJUH8KiWGCy2oRq0GI",
+      "sha256": "2f5607b77deb6b29d19fd8b6f90aede6fd6f470b2a941bac960caef3c5c2ad15",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Irak": {
+      "text": "l’Irak",
+      "src": "/lib/audio/vocabulaire/fle/61f1a57b8427ca1d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "L04ZcFNkLTqiObg23MAy",
+      "sha256": "61f1a57b8427ca1dcfd17f1c127e643cc77c2090cc7740ca2444a46deb655856",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Nigeria": {
+      "text": "le Nigeria",
+      "src": "/lib/audio/vocabulaire/fle/953763eb2b89a816-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OaD9fVl0cE51xSvnUtLM",
+      "sha256": "953763eb2b89a816c8a3a28b36fd8ba5e3bce651dc615d6b055cb6199b5bff25",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Pakistan": {
+      "text": "le Pakistan",
+      "src": "/lib/audio/vocabulaire/fle/22715d555ab5f809-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cviYZDtD3Ap6DqzhyD3m",
+      "sha256": "22715d555ab5f809d2322f53d660796d574efcc521acf851b8bde4ca70ba3dd4",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Irlande": {
+      "text": "l’Irlande",
+      "src": "/lib/audio/vocabulaire/fle/da89b51bebdde7f6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fd3XvJCY8uTHmKk7SnxG",
+      "sha256": "da89b51bebdde7f67ba912e0b479fc2ea9b141d19a501430707afd09155cc7da",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Mali": {
+      "text": "le Mali",
+      "src": "/lib/audio/vocabulaire/fle/fe2cf89849141296-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yVouzjP55pgLmtvHW2Vp",
+      "sha256": "fe2cf898491412963e44944ad19cd999f9f85bece8d1737129de9fae7b63ce5f",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Iran": {
+      "text": "l’Iran",
+      "src": "/lib/audio/vocabulaire/fle/fceee1eff197f816-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yfsCwhPKdhwkMNA62W0P",
+      "sha256": "fceee1eff197f816626a4c4cacbaf63d27999612e87ea6613e0b918295e20ac7",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
