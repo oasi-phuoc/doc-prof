@@ -1,0 +1,19 @@
+import type { Lesson } from '../debut'
+import type { Text } from '../ecrits'
+import type { card } from '../../vocabulaire/cartes'
+import { lesson10 } from './10'
+
+export type Unit = Lesson & {
+  cards: ReturnType<typeof card>[]
+  material: string
+  dialogue: string[]
+  readings: [Text, Text]
+}
+
+export const units = {
+  ...lesson10,
+}
+
+export const readings = Object.fromEntries(
+  Object.entries(units).map(([id, unit]) => [id, unit.readings]),
+) as Record<keyof typeof units, [Text, Text]>

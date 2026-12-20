@@ -1,0 +1,10 @@
+{
+  "tcf-gram-co-magasin-vetements-piste111-extrait-1": {
+    "enonce": "De quelle saison parle le message ?",
+    "images": {
+      "L’hiver": "/lib/images/fle/dossier/saisons-rue-en-hiver.webp",
+      "L’été": "/lib/images/fle/dossier/saisons-rue-en-ete.webp",
+      "Le printemps": "/lib/images/fle/dossier/saisons-rue-au-printemps.webp"
+    }
+  }
+}

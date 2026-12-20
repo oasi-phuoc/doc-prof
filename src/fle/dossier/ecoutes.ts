@@ -2,6 +2,11 @@ import { tcfExerciseById } from '@/tcf/loader'
 import { tcfAudioEntries } from '@/tcf/audio-bank'
 import { tcfAudioSrc } from '@/tcf/media'
 import pistes from './pistes.json'
+import selection from './questions.json'
+import illustrations from './trios.json'
+
+const prompts: Record<string, string[]> = selection
+const trios: Record<string, { enonce: string, images: Record<string, string> }> = illustrations
 
 // L’identifiant du support et le chemin de la piste résistent au reclassement
 // de la banque. La transcription et les réponses viennent de la même entrée.
@@ -14,6 +19,7 @@ function readTrack(unit: string, index: number) {
   const text = 'transcription' in source.support ? source.support.transcription : ''
   const transcription = Array.isArray(text) ? text[(row.dialogueIndex ?? 1) - 1] : text
   const questions = (row.questionPool ?? []).filter(q => q.type_reponse === 'qcm_texte')
+    .filter(q => !prompts[id] || prompts[id].includes(q.enonce))
     .filter(q => unit !== 'nationalites' || /nationalité/.test(q.enonce))
     .filter(q => unit !== 'adresse' || /comment envoyer|quelle rue|quel est le numéro|à quel numéro|où récupérer|quand est-ce/i.test(q.enonce))
     .filter(q => unit !== 'logements' || /type de logement|étage|taille|meublé|visiter/.test(q.enonce))
@@ -30,7 +36,12 @@ function readTrack(unit: string, index: number) {
       const choix = q.choix.filter(c => !c.correct)
       const answer = q.choix.find(c => c.correct)!
       choix.splice((path.length + i) % q.choix.length, 0, answer)
-      return { ...q, choix }
+      // Associer chaque illustration à son libellé, même après mélange.
+      const trio = trios[id]
+      const illustrated = trio?.enonce === q.enonce && choix.every(c => trio.images[c.texte])
+      return { ...q, illustrated, choix: choix.map(c => ({
+        ...c, image: illustrated ? trio.images[c.texte] : undefined,
+      })) }
     })
   return { id, src: tcfAudioSrc(path), transcription, questions }
 }

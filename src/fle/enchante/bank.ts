@@ -204,7 +204,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     return result
   }
   function opening(exercise: Exercise, avoir: boolean): Selection {
-    if (exercise === 'words' || (hasVocabulary(seriesId) && exercise === 'images')) return { rows: info.firstWords }
+    if (exercise === 'words' || (!openingImages && hasVocabulary(seriesId) && exercise === 'images')) return { rows: info.firstWords }
     if (openingImages) {
       if (exercise === 'images') return { rows: openingImages.slice(3, 6) }
       if (exercise === 'scenes') return { rows: openingImages.slice(6, 9) }

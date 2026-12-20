@@ -95,6 +95,16 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Métier', 'Faire connaissance'] })
   }
   add('/lib/images/grammaire/fle/identite/suisse-voisins.webp', { labels: ['La Suisse et ses cinq pays voisins'], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Carte', 'Nationalités', 'France', 'Allemagne', 'Italie', 'Autriche', 'Liechtenstein'] })
+  for (const [file, word] of Object.entries(read(root, 'src/fle/dossier/illustrations.json', {}))) {
+    add('/lib/images/grammaire/fle/lexique/' + file + '.webp', {
+      labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Lexique', word],
+    })
+  }
+  for (const { enonce, images } of Object.values(read(root, 'src/fle/dossier/trios.json', {}))) {
+    for (const [answer, image] of Object.entries(images)) {
+      add(image, { labels: [answer], types: ['Scène'], themes: ['Grammaire', 'FLE A1'], keywords: [enonce, 'Compréhension orale'] })
+    }
+  }
   const a1 = read(root, 'src/fle/parcours/lecons.json', {})
   for (const [n, lesson] of Object.entries({ 2: { alt: 'Noé montre une photo de famille.' }, ...a1 })) {
     add(`/lib/images/fle/parcours/${n}.webp`, {

@@ -67,7 +67,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <h2>{name}</h2>
         <div className="fd-note"><h3>Objectif du sous-thème</h3><p>{goal}</p></div>
         <section><h3>Situation de départ</h3><p>{scene}</p></section>
-        <section><h3>Préparation</h3><p>Prévoir un exemplaire par personne, de quoi écrire et un appareil pour écouter la piste. {first?.material} Garder cette page pour l’enseignant.</p></section>
+        <section><h3>Préparation</h3><p>Prévoir un exemplaire par personne, de quoi écrire et un appareil pour écouter la piste.{first?.material && ' ' + first.material} Garder cette page pour l’enseignant.</p></section>
         <div className="fd-table">{[
           ['5 min', 'Découvrir la situation. Faire nommer les objets ou les personnes déjà connus.'],
           ['15 min', 'Montrer les images, dire les mots, puis cacher les légendes. Faire les exercices en binômes.'],
@@ -121,7 +121,12 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <div className="fd-media" data-tcf-id={track.id}><Ecoute src={track.src} label="Compréhension orale"/>
           <p>Écoute une première fois. Lis les questions, écoute encore une fois et coche une réponse par question.</p></div>
         {track.questions.map((q,i) => <section key={i}><h3>{i+1}. {q.enonce}</h3>
-          {q.choix.map(c => <p key={c.id} className={correction && c.correct ? 'fd-key' : ''}>{correction && c.correct ? '☑' : '☐'}　{c.texte}</p>)}
+          <div className={q.illustrated ? 'fd-trio' : undefined}>
+            {q.choix.map(c => <p key={c.id} className={correction && c.correct ? 'fd-key' : ''}>
+              {c.image && <img src={c.image} alt=""/>}
+              {correction && c.correct ? '☑' : '☐'}　{c.texte}
+            </p>)}
+          </div>
         </section>)}
         {correction && track.transcription && track.transcription.length < 410 && <p className="fd-note fd-transcript">{track.transcription}</p>}
       </>
@@ -133,8 +138,10 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <h2>On joue la situation</h2><p className="fd-note">{scene}</p>
         {first ? first.roles.map((role, i) => <section key={i}><h3>Rôle {'AB'[i]}</h3><p>{role}</p></section>)
           : <section><h3>À deux</h3><p>{lesson.roles}</p></section>}
-        <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p><Lines count={4}/></section>
-        {correction && <p className="fd-key">{first?.example ?? lesson.criteria}</p>}
+        <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && first?.dialogue) && <Lines count={4}/>}</section>
+        {correction && (first?.dialogue ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>
+          {first.dialogue.map((line,i) => <p key={i}><b>{'AB'[i%2]}　</b>{line}</p>)}
+        </section> : <p className="fd-key">{first?.example ?? lesson.criteria}</p>)}
         <p className="fd-note">{first?.transfer ?? lesson.transfer}</p>
       </>
       case 'PE': return <>

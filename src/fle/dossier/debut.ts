@@ -1,3 +1,4 @@
+import { units } from './a1'
 import { thematicUnits } from '../vocabulaire/themes'
 import { homeLessons } from './logement'
 import { ecoleLessons } from './ecole'
@@ -11,7 +12,7 @@ export const subthemes = {
 export type Intro = typeof subthemes[keyof typeof subthemes][number]
 
 export type Lesson = {
-  material?: string,
+  material?: string, dialogue?: string[],
   title: string, goal: string, situation: string, roles: [string, string], example: string,
   heading: string, rule: string, phrases: [string, string][], exercises: [string, string, string][],
   check: string[], transfer: string, model: string, practice: [string, string][],
@@ -20,6 +21,7 @@ export type Lesson = {
 export const intro: Record<Intro, Lesson> = {
   ...homeLessons,
   ...immeubleLessons,
+  ...units,
   ...ecoleLessons,
   identite: {
     title: 'L’identité',

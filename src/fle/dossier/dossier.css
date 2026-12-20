@@ -24,3 +24,7 @@
 .fle-dossier :is(td,th):first-child { text-align:left; width:55%; }
 .fle-dossier .fd-map { height:90mm; }
 .fle-dossier .fd-transcript { font-size:11pt; }
+.fle-dossier .fd-trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4mm; text-align:center; font-size:11pt; }
+.fle-dossier .fd-trio img { display:block; width:100%; height:32mm; object-fit:contain; margin:1mm auto; }
+.fle-dossier .fd-dialogue { font-size:11.5pt; line-height:1.35; }
+.fle-dossier .fd-dialogue b { color:#116052; }

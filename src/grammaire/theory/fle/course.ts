@@ -50,16 +50,16 @@ export function choices(row: string[], offset: number) {
 
 export function partsFor(course: Course): typeof parts {
   const vocabulary = course.id === 'a1-l02' ? familyOrder : themeOrder[course.id]
+  if (healthUnits[course.id]) return [
+    parts[0]!,
+    { label: 'Vocabulaire', views: [...(vocabulary ?? []), 'healthWords', 'words', 'images'] },
+    { label: 'Grammaire', views: ['theory', 'scenes', 'text', 'write', 'healthForms'] },
+    { label: 'Communication', views: ['dialogue', 'healthExchange', 'task'] },
+  ]
   if (vocabulary) return [
     parts[0]!,
     { label: 'Vocabulaire', views: [...vocabulary, 'words', 'images'] },
     ...parts.slice(2),
-  ]
-  if (healthUnits[course.id]) return [
-    parts[0]!,
-    { label: 'Vocabulaire', views: ['healthWords', 'words', 'images'] },
-    { label: 'Grammaire', views: ['theory', 'scenes', 'text', 'write', 'healthForms'] },
-    { label: 'Communication', views: ['dialogue', 'healthExchange', 'task'] },
   ]
   if (course.id !== 'a1-l01') return parts
   return [

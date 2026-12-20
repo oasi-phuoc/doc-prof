@@ -17,6 +17,10 @@ const themes = [
     ['devoirs', 'Les devoirs et les examens', 'l’examen', 'le surligneur'],
     ['inscription', 'L’inscription et la carte d’étudiant', 'un formulaire', 'le passeport'],
   ]],
+  ['10. Ça me plaît !', [
+    ["a1-l10", "Essayer un vêtement", "la veste", "le pull"],
+    ["cadeaux", "Choisir un cadeau", "la montre", "la casquette"],
+  ]],
 ]
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] })
@@ -52,8 +56,8 @@ try {
       }
     })
     for (const [action, count, key] of [
-      ['Imprimer le dossier de vocabulaire', 15, false],
-      ['Imprimer les corrigés de vocabulaire', 10, true],
+      ['Imprimer le dossier de vocabulaire', 3 * units.length, false],
+      ['Imprimer les corrigés de vocabulaire', 2 * units.length, true],
     ]) {
       await page.evaluate(() => { window.flePrint = null })
       await dialog.getByRole('button', {name:action, exact:true}).click()

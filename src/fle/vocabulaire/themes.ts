@@ -1,16 +1,5 @@
-import illustrations from '../dossier/illustrations.json'
-
-function card(word: string, file: string, voice = file) {
-  return {
-    word,
-    image: '/lib/images/' + (file.startsWith('grammaire/') || file.startsWith('tcf/') ? file : 'vocabulaire/' + file) + '.webp',
-    audio: '/lib/audio/vocabulaire/' + voice + '.mp3',
-  }
-}
-
-function illustrated(id: keyof typeof illustrations, voice = 'lecture/' + id) {
-  return card(illustrations[id], 'grammaire/fle/lexique/' + id, voice)
-}
+import { card, illustrated } from './cartes'
+import { units } from '../dossier/a1'
 
 const letterBox = card('la boîte aux lettres', 'argent-administration/boîte-aux-lettres')
 const corridor = card('le couloir', 'maison/couloir')
@@ -29,12 +18,14 @@ export const thematicUnits = {
   'fle-a1-l05': ['a1-l05', 'reparateurs', 'pannes'],
   'fle-a1-l06': ['a1-l06', 'qualites', 'voisinage', 'animaux', 'vieClasse'],
   'fle-a1-l07': ['a1-l07', 'campus', 'materiel', 'devoirs', 'inscription'],
+  'fle-a1-l10': ['a1-l10', 'cadeaux'],
 } as const
 
 type Unit = typeof thematicUnits[keyof typeof thematicUnits][number]
 type Theme = { title: string, cards: ReturnType<typeof card>[] }
 
 export const themes: Record<Unit, Theme> = {
+  ...units,
   adresse: {
     title: 'L’adresse', cards: [
       card('la rue', 'ville/rue'),

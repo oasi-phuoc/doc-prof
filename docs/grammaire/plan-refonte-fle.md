@@ -8,6 +8,8 @@ Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, 
 
 Le dossier commence par le guide pédagogique. Il enchaîne le lexique modifiable, les exercices de vocabulaire, la théorie ou les expressions à retenir, les exercices de grammaire puis les quatre compétences. Il se termine par une synthèse et une autoévaluation. **Niveau de l’écrit** règle ensemble la compréhension et la production écrites. **Modifier les mots à apprendre** donne accès à la banque et à la galerie. Une nouvelle génération conserve les modifications apportées au dossier en cours.
 
+**A1.10** — [Les 2 sous-thèmes et leurs objectifs](dossiers-fle.md) sont accessibles dans le menu Vocabulaire. Choisir une situation, par exemple **Essayer un vêtement** ou **Choisir un cadeau**, puis ouvrir les cartes, la fiche ou les exercices. **Générer** reprend la situation choisie dans les quatre compétences. Les scènes illustrées des écoutes et les cartes de vocabulaire sont au format WebP.
+
 ## Utiliser les activités individuelles
 
 Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **20 leçons A1**, **24 leçons A2** et le classement provisoire des banques B1. Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.

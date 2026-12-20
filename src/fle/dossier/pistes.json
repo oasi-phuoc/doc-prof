@@ -205,6 +205,20 @@
     [
       "tcf-delf-actif-a1-050-01-01",
       "/lib/audio/tcf/co/delf-actif-a1/a1-050-01-01.mp3"
+    ],
+    [
+      "tcf-ss-a1-s50-co-3",
+      "/lib/audio/tcf/co/magasins/21-magasin-pas-comprendre-taille-des-vêtements.mp3"
+    ],
+    [
+      "tcf-gram-co-magasin-vetements-piste111-extrait-1",
+      "/lib/audio/grammaire/co/magasin-vetements/piste111.mp3"
+    ]
+  ],
+  "cadeaux": [
+    [
+      "tcf-ss-a1-s17-co-3",
+      "/lib/audio/tcf/co/loisirs/bonjour-voudrais-voir-1.mp3"
     ]
   ],
   "a1-l11": [

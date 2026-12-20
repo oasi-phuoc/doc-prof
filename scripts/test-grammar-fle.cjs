@@ -1168,6 +1168,10 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       for (const c of cards) for (const src of [c.image, c.audio]) {
         assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
       }
+      if (content.dialogue) {
+        assert.equal(content.dialogue.length, 10)
+        assert.ok(content.dialogue.every(line => line.trim().length > 0))
+      }
       assert.equal(content.practice.length, 4)
       assert.equal(content.exercises.length, 5)
       for (const [text, answer, wrong] of content.exercises) {
@@ -1219,6 +1223,7 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
   const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
   const { Dossier } = load(root + '/src/fle/dossier/Dossier')
   const texts = new Set()
+  const illustrated = new Set()
   for (const lesson of courses) {
     const domain = lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
     const topic = 'fle-' + lesson.id
@@ -1258,6 +1263,14 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
         assert.ok(entry.transcription && entry.questions.length >= 2, id)
         assert.ok(fs.statSync(root + '/public' + entry.src).size > 500, entry.src)
         for (const q of entry.questions) {
+          if (q.illustrated) {
+            illustrated.add(entry.id)
+            assert.equal(new Set(q.choix.map(c => c.image)).size, 3)
+            for (const c of q.choix) {
+              assert.match(c.image, /\.webp$/)
+              assert.equal(fs.readFileSync(root + '/public' + c.image).toString('ascii',8,12), 'WEBP')
+            }
+          }
           assert.equal(q.choix.filter(x=>x.correct).length,1)
           if (unit === 'nationalites') assert.doesNotMatch(q.enonce,/métier/)
         }
@@ -1284,5 +1297,6 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
       assert.ok(configs.every(page => items.some(item=>item.type.id === page.exerciseType)),group)
     }
   }
+  assert.equal(illustrated.size, Object.keys(require('../src/fle/dossier/trios.json')).length)
   assert.equal(texts.size, Object.keys(tracks).length * 2)
 })
