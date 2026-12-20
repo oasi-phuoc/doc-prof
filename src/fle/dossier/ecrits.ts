@@ -82,14 +82,9 @@ const first: Record<Intro, [Text, Text]> = {
   ],
 }
 
-const everyday: Record<string, Text> = {
-  'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",
-    [["Que fait Pia ?","Elle accueille les clients."],["Où est son bureau ?","À droite."]], "Présente une autre personne de l’équipe.", "Voilà Ahmed. Il est patient. Il travaille à l’accueil."],
-}
-
 export function writing(lesson: Course, unit: string, advanced: boolean): Reading {
   const pair = first[unit as keyof typeof first]
-  const selected = pair?.[advanced ? 1 : 0] ?? (!advanced && everyday[unit])
+  const selected = pair?.[advanced ? 1 : 0]
   if (selected) {
     const [genre, text, questions, task, model] = selected
     return { genre, text, questions, task, model }

@@ -10,6 +10,8 @@ Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, 
 
 Le dossier commence par le guide pédagogique. Il enchaîne le lexique modifiable, les exercices de vocabulaire, la théorie ou les expressions à retenir, les exercices de grammaire puis les quatre compétences. Il se termine par une synthèse et une autoévaluation. **Niveau de l’écrit** règle ensemble la compréhension et la production écrites. **Modifier les mots à apprendre** donne accès à la banque et à la galerie. Une nouvelle génération conserve les modifications apportées au dossier en cours.
 
+**A1.9** — Les outils du bureau, les collègues et la découverte de l’entreprise ont chacun un dossier et un dialogue de douze répliques.
+
 **A1.10 à A1.20** — [Les 22 sous-thèmes et leurs objectifs](dossiers-fle.md) sont accessibles dans le menu Vocabulaire. Choisir une situation, par exemple **Essayer un vêtement** ou **Choisir un cadeau**, puis ouvrir les cartes, la fiche ou les exercices. **Générer** reprend la situation choisie dans les quatre compétences. Les scènes illustrées des écoutes et les cartes de vocabulaire sont au format WebP.
 
 ## Utiliser les activités individuelles

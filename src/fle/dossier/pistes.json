@@ -748,5 +748,17 @@
       "tcf-ss-a1-s26-co-4",
       "/lib/audio/tcf/co/vie-quotidienne/d-habitude-fais-quoi-week-1.mp3"
     ]
+  ],
+  "outilsBureau": [
+    [
+      "tcf-ss-a1-s27-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/oh-la-la-la-1.mp3"
+    ]
+  ],
+  "entreprise": [
+    [
+      "tcf-a1-s2-co-3",
+      "/lib/audio/tcf/co/travail/le-nouveau-travail.mp3"
+    ]
   ]
 }
