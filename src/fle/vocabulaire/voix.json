@@ -3970,6 +3970,153 @@
       "levels": [
         "A1"
       ]
+    },
+    "un ventilateur": {
+      "text": "un ventilateur",
+      "src": "/lib/audio/vocabulaire/fle/39bc06ae3b97e35d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3aZigsLlkwXYzEjJbX9n",
+      "sha256": "39bc06ae3b97e35d5ec7f37ef84fbb8408ef43ad255c160a5724b3fffc56a767",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un grille-pain": {
+      "text": "un grille-pain",
+      "src": "/lib/audio/vocabulaire/fle/7c165e400f38f288-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6gOdGcHNvREmXCZ6Adae",
+      "sha256": "7c165e400f38f28801a714ee699ff633cf55adf799444bc44c36097c630a4c46",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une bouilloire": {
+      "text": "une bouilloire",
+      "src": "/lib/audio/vocabulaire/fle/91b0ceb271736683-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FzCCNXzhzCvWVAbYH9oW",
+      "sha256": "91b0ceb2717366833db1873b6ec5cd73f571d57dd17e0d4b99fbf57b5aa39a87",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un aspirateur": {
+      "text": "un aspirateur",
+      "src": "/lib/audio/vocabulaire/fle/036587f0d08b8551-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GwdnYpFNCrCw9K6HYkwl",
+      "sha256": "036587f0d08b8551d86cd8dc110c8a1606235e331eee1d01ba81d21f8c2a20fe",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un chauffe-eau": {
+      "text": "un chauffe-eau",
+      "src": "/lib/audio/vocabulaire/fle/2218015fe88ed65e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RaOzU3UBzH7FiwE6uDPx",
+      "sha256": "2218015fe88ed65e9338d2142404dcdb9b51f2e48fa97765a0bc3f7fe41ce547",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un congélateur": {
+      "text": "un congélateur",
+      "src": "/lib/audio/vocabulaire/fle/86e9dc6a82ead294-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XCy7lhq2RytBkCuEFQd2",
+      "sha256": "86e9dc6a82ead294c0440483cf2695766517cc44e25b9c6d23b555df080ce251",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un fer à repasser": {
+      "text": "un fer à repasser",
+      "src": "/lib/audio/vocabulaire/fle/63910b5c9e361125-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "eGDhh3wHqpYtHOA07hFX",
+      "sha256": "63910b5c9e3611255270b99896700153d9e08901df6fe8e1ae8a3588c2440a3f",
+      "credits": 17,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un sèche-linge": {
+      "text": "un sèche-linge",
+      "src": "/lib/audio/vocabulaire/fle/7281be82481bc6a2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "my0n9KTDkbtQppMoX9AY",
+      "sha256": "7281be82481bc6a2d7c1256d4439dddf542f7e419c144a3dbf1c75bfbce0a561",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une cafetière": {
+      "text": "une cafetière",
+      "src": "/lib/audio/vocabulaire/fle/17e94564f8ae9720-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ng60eA1pXmYaKc92vRsC",
+      "sha256": "17e94564f8ae97200ab07b1a4e97c35aceda00d0ccdbb479126b334957b7d864",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un micro-ondes": {
+      "text": "un micro-ondes",
+      "src": "/lib/audio/vocabulaire/fle/c73e499c2948df30-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rJCSgT0DDkR8LmplymlW",
+      "sha256": "c73e499c2948df30f31b1bc0b597ea7885522eb52db853311723728f8df588e0",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
