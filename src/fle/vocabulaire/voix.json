@@ -2101,6 +2101,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "une famille": {
+      "text": "une famille",
+      "src": "/lib/audio/vocabulaire/fle/4afe47c665909b92-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DIVojG7QqWMlQPKug4Os",
+      "sha256": "4afe47c665909b92053671cdd7e50fce319f8ae5ae0680f1049a8f5ca3934eed",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des grands-parents": {
+      "text": "des grands-parents",
+      "src": "/lib/audio/vocabulaire/fle/01cfe4f1c09aa4d6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "EbSn4kI0ja9sOAXhWof5",
+      "sha256": "01cfe4f1c09aa4d6c3ee4a298ebb5ed28e0c5fc902b2674dfb9ae88ada4e0886",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un portrait": {
+      "text": "un portrait",
+      "src": "/lib/audio/vocabulaire/fle/41e4477c63b8319c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NIabgPQmTWhKHSo4KxvF",
+      "sha256": "41e4477c63b8319c66203f04b5870600e97dc70371e60c1fec83246427130565",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une amie": {
+      "text": "une amie",
+      "src": "/lib/audio/vocabulaire/fle/3854dbc3c3fa5417-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "W2bYgO9u5ozwnxQcyz18",
+      "sha256": "3854dbc3c3fa541799c0d81bd2e55aadfc9918db2a15b2cd3c545b216ca030ee",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un couple": {
+      "text": "un couple",
+      "src": "/lib/audio/vocabulaire/fle/291f2de516024ab5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "evVArnGbMeuZYyvbtIMp",
+      "sha256": "291f2de516024ab556b942fbab7df067553d18a67d919111a31c7289004784c9",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un enfant": {
+      "text": "un enfant",
+      "src": "/lib/audio/vocabulaire/fle/eb3a7b9603d18634-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fEeCKlB3xg7Jea3jt3zR",
+      "sha256": "eb3a7b9603d186345c8066f7baff2bb16481852eff765be9a55a623d279d8641",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une fille": {
+      "text": "une fille",
+      "src": "/lib/audio/vocabulaire/fle/d96f91d7e562f241-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "frztduaeaP8mb3pNcNnZ",
+      "sha256": "d96f91d7e562f241ee7dcbd426242773779811052f1e345468e2cdbb45fb99dd",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des mariés": {
+      "text": "des mariés",
+      "src": "/lib/audio/vocabulaire/fle/9721fc64e74b1b61-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iv2U9EdTmrypvwebYL3m",
+      "sha256": "9721fc64e74b1b61784f102c0c837baec6ab1e3e6d3a3e9af8b25996855a2c9c",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "célibataire": {
+      "text": "célibataire",
+      "src": "/lib/audio/vocabulaire/fle/59fb8728f0bd8d6f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "m6p6nV4vt9ayapaWKu9M",
+      "sha256": "59fb8728f0bd8d6f342f74d198ed26cbf95a22719a66913d2ea75cbd5a37824b",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des voisins": {
+      "text": "des voisins",
+      "src": "/lib/audio/vocabulaire/fle/aae08202010300eb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "p0f5cJaIFCPVAfgxSvQH",
+      "sha256": "aae08202010300eb694879f8fae72bd8a7cf9f279638e1b0c6ccbe9684e2932c",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
