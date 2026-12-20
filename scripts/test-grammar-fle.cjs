@@ -370,13 +370,9 @@ test('Les prolongements de chaque leçon existent dans la bonne compétence et a
   }
 })
 
-test('Les trois domaines FLE restent distincts et chaque choix génère une activité du bon niveau', () => {
-  const { fleTopics, fleTypes } = load(root + '/src/fle/catalog')
-  const { generateFle, fleResources } = load(root + '/src/fle/generate')
+test('Les banques d’entraînement FLE ont 50 questions distinctes des exemples', () => {
   const { assertGrammarBank } = load(root + '/src/grammaire/curriculum/validation')
   const { flePracticeBanks } = load(root + '/src/grammaire/curriculum/fle-practice')
-  const { defaultPage, topicsForDomain, exerciseTypeById } = load(root + '/src/math/catalog')
-  const { buildWorksheets } = load(root + '/src/math/generate')
   assert.equal(flePracticeBanks.length, 21)
   for (const bank of flePracticeBanks) {
     assertGrammarBank(bank)
@@ -385,10 +381,17 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
     const examples = new Set(sheet.qcm.map(row => row[0]))
     for (const unit of bank.units) assert.ok(!examples.has(unit.prompt.replace('___', '…')), unit.prompt)
   }
-  assert.equal(fleTopics.length, 49)
+})
+
+test('Les trois domaines FLE restent distincts et chaque choix génère une activité du bon niveau', () => {
+  const { fleTopics, fleTypes } = load(root + '/src/fle/catalog')
+  const { generateFle, fleResources } = load(root + '/src/fle/generate')
+  const { defaultPage, topicsForDomain, exerciseTypeById } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  assert.equal(fleTopics.length, 64)
   assert.equal(fleTypes.length, new Set(fleTypes.map(t => t.id)).size)
   for (const domain of ['grammaire', 'santé', 'vie-scolaire', 'société']) assert.ok(topicsForDomain(domain).length)
-  for (const [domain, count] of [['fle-a1',24], ['fle-a2',24], ['fle-b1',1]]) {
+  for (const [domain, count] of [['fle-a1',24], ['fle-a2',24], ['fle-b1',16]]) {
     const topics = topicsForDomain(domain).filter(topic => topic.id.startsWith('fle-'))
     assert.equal(topics.length, count)
     const first = defaultPage(domain)
@@ -404,7 +407,9 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
       for (const type of types) {
         assert.equal(exerciseTypeById[type.id].topic, topic.id)
         const input = { ...first, topic: topic.id, exerciseType: type.id, count: type.preferredCount }
-        if (type.kind === 'page') {
+        if (type.kind === 'b1') {
+          assert.equal(buildWorksheets([input], 16)[0].items[0].flePage.typeId, type.id)
+        } else if (type.kind === 'page') {
           const pages = buildWorksheets([input], 16)
           if (load(root + '/src/fle/enchante/bank').lessonBank(type.topic) && type.page === 'task') {
             assert.deepEqual(pages.map(p => p.items[0].flePage.encounter.skill), ['CO', 'CE', 'PO', 'PE'])

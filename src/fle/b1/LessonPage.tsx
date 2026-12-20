@@ -1,0 +1,87 @@
+import type { FleActivity } from '../catalog'
+import { WordCards } from '../dossier/WordCards'
+import { cards } from '../dossier/a2/model'
+import { lessonB1 } from './programme'
+import './lesson.css'
+
+function Response({ correction, text, lines }: { correction: boolean, text: string, lines: number }) {
+  return correction ? <p className="fd-key">{text}</p> :
+    <div>{Array.from({ length: lines }, (_, i) => <div className="fle-line" key={i}/>)}</div>
+}
+
+export function LessonPage({ activity, correction }: {
+  activity: Extract<FleActivity, { kind: 'b1' }>, correction: boolean
+}) {
+  const lesson = lessonB1(activity.topic)!
+  const { part } = activity
+  const { words, expressions, points } = lesson
+  const list = cards(...words)
+  function body() {
+    switch (part) {
+      case 'guide': return <>
+        <h2>Guide pédagogique</h2>
+        <p className="fd-note"><b>Objectif</b><br/>{lesson.goal}</p>
+        <section><h3>Situation de départ · 10 min</h3><p>{lesson.opening}</p></section>
+        <section><h3>Vocabulaire · 15 min</h3>
+          <p>Afficher les quatre images. Faire nommer les objets, puis introduire les expressions « {expressions[0][0]} » et « {expressions[1][0]} ». Faire produire un exemple à deux.</p></section>
+        <section><h3>Grammaire · 20 min</h3>
+          <p>{points.map(p => p[0]).join(' · ')}</p>
+          <p>Lire les exemples, cacher la règle et faire expliquer les choix. Pour retravailler une difficulté, ouvrir la notion dans Grammaire.</p></section>
+        <section><h3>Écouter et lire · 15 min</h3>
+          <p>Faire écouter la piste une fois pour identifier la situation, puis une seconde fois pour relever un détail. Lire le document et faire justifier la réponse avec ses mots.</p></section>
+        <section><h3>Parler et écrire · 25 min</h3>
+          <p>Jouer la scène, puis inverser les rôles. {lesson.writing} Utiliser les quatre fiches de compétence pour prolonger le travail.</p></section>
+        <section><h3>Bilan · 5 min</h3><p>{lesson.check} Si nécessaire, refaire la tâche avec les mots illustrés.</p></section>
+      </>
+      case 'words': return <>
+        <h2>Les mots pour agir</h2>
+        <WordCards list={list} words={list}/>
+        <h3>Deux expressions utiles</h3>
+        {expressions.map(([term, meaning]) => <p className="fd-note" key={term}><b>{term}</b><br/>{meaning}</p>)}
+        <p><b>Choisis</b> une image. <b>Utilise</b> une expression pour parler de cette image.</p>
+      </>
+      case 'practice': return <>
+        <h2>Je retrouve les mots</h2>
+        <WordCards list={list} words={list} exercise correction={correction}/>
+        <section><h3>Retrouve les deux expressions</h3>
+          {expressions.slice().reverse().map(([term, meaning]) => <div key={term}>
+            <p>{meaning}</p><Response text={term} lines={1} correction={correction}/>
+          </div>)}</section>
+      </>
+      case 'point': {
+        const [name, rule, phrase, answer, example] = points[activity.index]
+        return <>
+          <h2>{name}</h2>
+          <section><h3>Observe</h3><p className="fd-note">
+            {example.split(/\[([^\]]+)\]/).map((text,i) => i%2 ? <b key={i}>{text}</b> : text)}
+          </p></section>
+          <section><h3>À retenir</h3><p>{rule}</p></section>
+          <section><h3>Complète la phrase</h3><p>{phrase}</p>
+            <Response correction={correction} text={answer} lines={2}/></section>
+          <section><h3>À toi</h3>
+            <p><b>Reprends</b> la phrase. <b>Change</b> un détail. <b>Explique</b> ton choix à une autre personne.</p>
+            <Response correction={correction} text="Accepter une autre phrase qui respecte la règle et garde un sens." lines={4}/></section>
+          <p className="b1-check">□ Je peux expliquer la règle avec mes mots.</p>
+        </>
+      }
+      case 'task': return <>
+        <h2>Je passe à l’action</h2>
+        <p><b>Mon objectif</b>　{lesson.goal}</p>
+        <section><h3>Lis le document</h3><p className="fd-note">{lesson.document}</p></section>
+        <section><p>{lesson.question}</p>
+          <Response correction={correction} text={lesson.answer} lines={2}/></section>
+        <section><h3>Jouez la scène à deux. Changez de rôle.</h3>
+          {lesson.roles.map((role,i) => <p key={role}><b>{i ? 'B' : 'A'}　</b>{role}</p>)}</section>
+        <section><h3>{lesson.writing}</h3>
+          <Response correction={correction} text={'Exemple de réponse. ' + lesson.model} lines={5}/></section>
+        <p className="b1-check">□ {lesson.check}</p>
+      </>
+    }
+  }
+  return <article lang="fr" className="fle-activity fle-dossier fle-b1" data-step={part} data-unit={activity.topic}>
+    <header><b>B1.{Number(activity.topic.slice(-2))}　·　{lesson.title}</b>
+      <span>{correction && part !== 'guide' && part !== 'words' && 'Corrigé · '}{part === 'guide' ? '90 min' : activity.category}</span>
+    </header>
+    {body()}
+  </article>
+}

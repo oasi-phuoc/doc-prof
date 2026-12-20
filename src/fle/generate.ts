@@ -1,3 +1,4 @@
+import { routeB1, situationId } from './b1/programme'
 import { dossierSteps, individualVocabulary, stepId } from './dossier/worksheet'
 import { chapter, unitFor } from './dossier/parcours'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
@@ -12,7 +13,12 @@ import { fleActivity, type FleActivity } from './catalog'
 
 export function fleResources(activity: FleActivity, selected?: string): FleChoice[] {
   if (activity.kind === 'skill') {
-    const choices = communicationChoices(activity.lesson, activity.skill)
+    const all = communicationChoices(activity.lesson, activity.skill)
+    const route = routeB1(activity.topic)
+    const choices = !route ? all : all.flatMap(choice => {
+      const rank = route.get(situationId(choice.support.id))
+      return rank == null ? [] : [{ choice, rank }]
+    }).sort((a,b) => a.rank - b.rank).map(entry => entry.choice)
     if (!selected || choices.some(c => c.key === selected)) return choices
     const extra = communicationChoices(activity.lesson, activity.skill, true).find(c => c.key === selected)
     return extra ? [extra, ...choices] : choices
@@ -49,6 +55,12 @@ export function generateFle(page: PageConfig, seed: number): {
   title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
 } {
   const activity = fleActivity(page.exerciseType)
+  if (activity?.kind === 'b1') {
+    return { title: activity.label, instruction: '', items: [{
+      layout: 'theory', answer: '', noPoints: true, prompt: activity.label,
+      flePage: { typeId: activity.id, variant: seed },
+    }] }
+  }
   const options = page.fleDossier ?? (activity && individualVocabulary(activity))
   if (activity && activity.lesson !== 'B1' && options) {
     const unit = unitFor(activity)

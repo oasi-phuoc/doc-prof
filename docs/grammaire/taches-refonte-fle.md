@@ -101,7 +101,9 @@ La validation en classe, l’écoute intégrale des pistes et un essai sur papie
 - [ ] Vérifier les 48 entrées du catalogue, les changements de partie et les ressources de Santé, Vie scolaire et Société suisse. Tester la sélection et la régénération sans perte des choix.
 - [ ] Faire valider en classe la difficulté des consignes, des documents et des distracteurs. Lancer les contrôles TypeScript, les tests de régression et la compilation finale.
 
-## B1 · Après définition du programme
+## B1 · [Programme en 15 leçons](programme-b1.md)
 
-- [ ] Définir les leçons, leurs objectifs et leurs sous-thèmes de vocabulaire.
-- [ ] Répartir les 55 banques et les 13 fiches de grammaire. Vérifier les supports des quatre compétences, les doublons et les niveaux avant de créer les dossiers.
+- [x] Donner à chaque leçon un guide de 90 minutes, quatre cartes WebP avec audio, deux expressions, des activités de grammaire et une situation de communication.
+- [x] Rattacher les 55 banques et les 13 fiches à leurs 22 notions. Conserver les identifiants d’origine.
+- [x] Répartir les 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites. Vérifier la génération de chaque support et l’accès à la bibliothèque générale.
+- [ ] Faire valider la progression et les supports en classe. Contrôler chaque piste à l’oreille et vérifier que la durée correspond au groupe.

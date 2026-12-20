@@ -1,0 +1,6 @@
+.fle-activity.fle-b1 { gap: 4.5mm; }
+.fle-b1 .b1-check { border-left: 1.2mm solid #17624b; background: #edf7f2; padding: 3mm; }
+.fle-b1[data-step="point"] .fd-note { background: #f4effa; border-color: #63378b; }
+.fle-b1[data-step="point"] .fd-note b { color: #592984; }
+.fle-b1[data-step="task"] .fle-line { height: 10mm; }
+.fle-b1[data-step="practice"] .fd-cards img { height: 30mm; }

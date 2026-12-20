@@ -46,7 +46,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const notions = new Map<string, string>()
   if (grammar) {
     if (lesson !== 'B1') for (const sheet of lesson.sheets) {
-      if (types.some(t => t.category === 'Grammaire' && t.kind !== 'skill' && t.sheet.id === sheet.id)) {
+      if (types.some(t => t.category === 'Grammaire' && notionOf(t) === sheet.id)) {
         notions.set(sheet.id, sheet.titre)
       }
     }
@@ -54,10 +54,14 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       if (item.category === category && !notions.has(item.notion)) notions.set(item.notion, item.notion)
     }
   }
-  const notion = grammar ? selectedActivity?.source ?? source?.notion ?? (activity.kind !== 'skill' ? activity.sheet.id : undefined) : undefined
+  function notionOf(type: FleActivity) {
+    if (type.kind === 'b1') return type.part === 'point' ? type.notion : undefined
+    return type.kind !== 'skill' ? type.sheet.id : undefined
+  }
+  const notion = grammar ? selectedActivity?.source ?? source?.notion ?? notionOf(activity) : undefined
   const sheet = lesson !== 'B1' ? lesson.sheets.find(s => s.id === notion) : undefined
   const local = types.filter(type => type.category === category &&
-    (!notion || type.kind !== 'skill' && type.sheet.id === notion))
+    (!notion || notionOf(type) === notion))
   const supplements = extra.filter(item => item.category === category && (!notion || item.notion === notion))
   const menu = selectedActivity ? linked.filter(h => h.source === selectedActivity.source && h.category === category)
     .map(({ type, label }) => ({ id: type.id, label })) : [
@@ -160,7 +164,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       </SelectBox>}
     {notion && notions.size + linkedGroups.size > 1 &&
       <SelectBox label="Notion" value={notion} onChange={id => change(
-        types.find(type => type.category === 'Grammaire' && type.kind === 'page' && type.sheet.id === id)?.id ??
+        types.find(type => type.category === 'Grammaire' && notionOf(type) === id)?.id ??
         extra.find(item => item.category === 'Grammaire' && item.notion === id)?.type.id ??
         linked.find(h => h.source === id && h.category === category)?.type.id)}>
         {Array.from([...notions, ...linkedGroups], ([id, label]) => <option value={id} key={id}>{label}</option>)}
@@ -175,7 +179,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       {menu.some(t => section(t.id) === 'Fiche') && <option value="Fiche">Fiches</option>}
       <option value="Exercice">Exercices</option>
     </SelectBox>}
-    <SelectBox label={group === 'Vocabulaire' ? 'Page de vocabulaire' : group === 'Fiche' ? 'Fiche' : lesson === 'B1' && !grammar && !selectedActivity ? 'Compétence' : 'Type d’exercice'}
+    <SelectBox label={group === 'Vocabulaire' ? 'Page de vocabulaire' : group === 'Fiche' ? 'Fiche' : activity.topic === 'fle-b1-communication' && !grammar && !selectedActivity ? 'Compétence' : 'Type d’exercice'}
       value={block.exerciseType} onChange={change}>
       {menu.filter(t => !group || section(t.id) === group).map(type => <option key={type.id} value={type.id}>{type.label}</option>)}
     </SelectBox>
@@ -222,14 +226,14 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       </button>
       {open && <Suspense fallback={<span>Ouverture du cours…</span>}>
         <FleCourseDialog initialLesson={lesson !== 'B1' ? lesson : undefined}
-          initialB1={lesson === 'B1' && activity.kind === 'skill' ? activity.skill : undefined} initialDraw={current} initialVocabularyPage={vocabularyPage} close={() => setOpen(false)}
+          initialB1={lesson === 'B1' ? (activity.kind === 'skill' ? activity.skill : 'CO') : undefined} initialDraw={current} initialVocabularyPage={vocabularyPage} close={() => setOpen(false)}
           onActivity={({ type }) => {
             if (!canReplaceActivitySupport(block)) return
             update({ ...applyType(type, block), ...fleTypeDefaults(domain, type.id) })
             setOpen(false)
           }}
           onUse={(choice, position) => {
-            const topic = position.b1 ? 'fle-b1-communication' : 'fle-' + position.lessonId
+            const topic = position.b1 ? activity.topic : 'fle-' + position.lessonId
             const target = fleTypes.find(type => type.topic === topic && (choice.kind === 'grammar'
               ? type.kind === 'drill' && fleResources(type).some(c => c.key === choice.key)
               : type.kind === 'skill' && type.skill === choice.skill))

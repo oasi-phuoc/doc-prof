@@ -1,0 +1,123 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const { statSync, readFileSync } = require('node:fs')
+const { createElement } = require('react')
+const { renderToStaticMarkup } = require('react-dom/server')
+const { root, load } = require('./gattegno-loader.cjs')
+const get = name => load(root + '/src/' + name)
+const { programme, situationId } = get('fle/b1/programme')
+const { LessonPage } = get('fle/b1/LessonPage')
+const { fleTypes, fleActivity } = get('fle/catalog')
+const { lessonSupplements } = get('fle/grammar')
+const { fleResources, generateFle } = get('fle/generate')
+const { communicationChoices, listeningTracks } = get('grammaire/theory/fle/banks')
+const { defaultPage, topicsForDomain } = get('math/catalog')
+const { buildWorksheets } = get('math/generate')
+const { buildTopicWorksheetPages } = get('components/generator/usePageNavigation')
+const { applyType } = get('components/generator/page-helpers')
+const words = require('../src/fle/a2/words.json')
+const domain = 'fle-b1'
+const topics = Object.keys(programme)
+const menu = topic => fleTypes.filter(t => t.topic === topic)
+const legacy = 'fle-b1-communication'
+
+test('B1 · les 22 notions, les 55 banques et les 13 références gardent leur identifiant', () => {
+  assert.equal(topics.length, 15)
+  assert.deepEqual(topicsForDomain(domain).map(t=>t.id), [...topics,legacy])
+  const resources = topics.flatMap(lessonSupplements)
+  const ids = rows => rows.map(r => r.type.id).sort()
+  assert.equal(new Set(resources.map(r => r.notion)).size, 22)
+  assert.equal(resources.filter(r => r.bank?.level === 'B1').length, 55)
+  assert.equal(resources.filter(r => r.type.id.endsWith('-theorie')).length, 13)
+  assert.deepEqual(ids(resources), ids(lessonSupplements(legacy)))
+  for (const topic of topics) {
+    const types = menu(topic)
+    assert.equal(types[0].part,'guide')
+    assert.deepEqual([...new Set(types.map(t=>t.category))], ['Vocabulaire','Grammaire','Communication'])
+    assert.deepEqual(types.slice(-4).map(t=>t.skill), ['CO','CE','PO','PE'])
+    for (const point of types.filter(t => t.part === 'point')) {
+      assert.ok(lessonSupplements(topic).some(r => r.notion === point.notion && r.bank))
+    }
+  }
+})
+
+test('B1 · chaque support est disponible dans une seule leçon et dans la bibliothèque', () => {
+  for (const [skill,count] of Object.entries({CO:42,CE:200,PO:480,PE:800})) {
+    const all = communicationChoices('B1',skill)
+    const assigned = []
+    for (const topic of topics) {
+      const type = menu(topic).find(t => t.skill === skill)
+      const choices = fleResources(type)
+      assert.ok(choices.length,topic + skill)
+      for (const choice of choices) {
+        assert.equal(choice.support.level,'B1')
+        assigned.push(choice.key)
+        if (skill === 'CO') {
+          const tracks = listeningTracks(choice.support)
+          assert.ok(tracks.length)
+          for (const file of tracks) assert.ok(statSync(root+'/public'+file).size > 500,file)
+        }
+        const result = generateFle({ ...defaultPage(domain), ...applyType(type), fleResourceKey:choice.key }, 29)
+        assert.ok(result.items.length && !result.items[0].prompt?.includes('indisponible'),choice.key)
+        if (skill !== 'CO') assert.equal(result.items[0].grammar.id, choice.support.id)
+      }
+    }
+    assert.equal(new Set(assigned).size,count)
+    assert.deepEqual(assigned.sort(),all.map(c=>c.key).sort())
+    assert.equal(fleResources(menu(legacy).find(t=>t.skill===skill)).length,count)
+  }
+})
+
+test('B1 · les fiches élève et corrigé se distinguent, les cartes ont un WebP et un son', () => {
+  for (const [topic,lesson] of Object.entries(programme)) {
+    for (const name of lesson.words) {
+      const [image,audio] = words[name]
+      assert.match(image,/\.webp$/)
+      assert.equal(readFileSync(root+'/public'+image).toString('ascii',8,12),'WEBP')
+      assert.ok(statSync(root+'/public'+audio).size > 500)
+    }
+    for (const activity of menu(topic).filter(t=>t.kind==='b1')) {
+      const render = correction => renderToStaticMarkup(createElement(LessonPage,{activity,correction}))
+      const student = render(false)
+      assert.doesNotMatch(student,/undefined|fd-key/)
+      if (activity.part === 'words') assert.equal((student.match(/<figure/g) ?? []).length,4)
+      if (['task','practice','point'].includes(activity.part)) assert.match(render(true),/fd-key/)
+      if (activity.part === 'task') {
+        assert.ok(!student.includes(lesson.model))
+        assert.ok(render(true).includes(lesson.model))
+      }
+    }
+  }
+})
+
+test('B1 · génération par thème, sélection conservée et quatre situations distinctes', () => {
+  for (const topic of topics) {
+    const type = menu(topic).find(t=>t.skill==='CO')
+    const key = fleResources(type).at(-1).key
+    const configs = buildTopicWorksheetPages(domain, { ...defaultPage(domain), ...applyType(type), fleResourceKey:key }, () => ({}))
+    assert.equal(fleActivity(configs[0].exerciseType).part,'guide')
+    assert.ok(configs.every(p => p.domain === domain && p.topic === topic))
+    const skills = configs.slice(-4)
+    assert.deepEqual(skills.map(p=>fleActivity(p.exerciseType).skill),['CO','CE','PO','PE'])
+    assert.equal(skills[0].fleResourceKey,key)
+    assert.equal(new Set(skills.map(p => situationId(p.fleResourceKey))).size,4)
+    const sheets = buildWorksheets(JSON.parse(JSON.stringify(configs)),132)
+    assert.equal(new Set(sheets.map(p => p.configIndex)).size, configs.length)
+    assert.ok(sheets.every(p=>p.items.length && !p.items[0].prompt?.includes('indisponible')))
+  }
+})
+
+test('B1 · les 68 choix de grammaire restent associés à la leçon lors de la génération', () => {
+  for (const topic of topics) {
+    for (const entry of lessonSupplements(topic)) {
+      const block = { ...defaultPage(domain), ...applyType(entry.type), topic }
+      const pages = buildTopicWorksheetPages(domain,block,()=>({}))
+      const source = pages.find(page => page.exerciseType === entry.type.id)
+      assert.equal(source?.topic, topic, entry.type.id)
+      if (entry.bank) assert.equal(source.grammarLevel,'B1')
+      const sheets = buildWorksheets([source],327)
+      assert.ok(sheets.length > 0 && sheets.every(s=>s.items.length > 0 && s.domain === domain),entry.type.id)
+      if (entry.bank) assert.ok(sheets[0].items[0].grammar,entry.type.id)
+    }
+  }
+})

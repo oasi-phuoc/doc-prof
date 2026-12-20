@@ -1,3 +1,5 @@
+import { dossierB1 } from '@/fle/b1/dossier'
+import { lessonB1 } from '@/fle/b1/programme'
 import { dossierPages, selectedWords } from '@/fle/dossier/worksheet'
 import { dossierActivity, unitFor } from '@/fle/dossier/parcours'
 import { lessonActivities, lessonTopic } from '@/fle/curriculum'
@@ -120,6 +122,13 @@ export type UsePageNavigationParams = {
 export function buildTopicWorksheetPages(
   domain: Domain, block: ExerciseBlock, spacingForType: UsePageNavigationParams['spacingForType'],
 ): PageConfig[] {
+  if (domain === 'fle-b1' && lessonB1(block.topic)) {
+    const defaults = defaultPage(domain)
+    return dossierB1(block).map(({type, options}) => ({
+      ...defaults, ...applyType(type, block), ...spacingForType(type.id, domain),
+      difficulty: block.difficulty, ...options,
+    }))
+  }
   const activity = isFleDomain(domain) && dossierActivity(block.topic, block.exerciseType)
   if (activity && activity.lesson !== 'B1') {
     return dossierPages({

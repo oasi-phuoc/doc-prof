@@ -20,7 +20,7 @@ Le dossier commence par le guide pédagogique. Il enchaîne le lexique modifiabl
 
 ## Utiliser les activités individuelles
 
-Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **24 leçons A1**, **24 leçons A2** et le classement provisoire des banques B1. Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.
+Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **24 leçons A1**, **24 leçons A2** et [15 leçons B1](programme-b1.md). Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.
 
 Dans le champ **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. En A1 et A2, choisir la leçon dans **Thème** puis la **Partie**. La première partie est Vocabulaire, suivie de Grammaire puis Communication. Une leçon peut contenir plusieurs notions grammaticales. Chaque notion dispose d’une théorie, de choix en images et en texte, de phrases à écrire et d’un entraînement dans le générateur. Les 16 séries créées pour les notions sans banque adaptée apportent 800 QCM avec explication, en complément des 90 banques retenues. La validation en classe est à faire.
 
@@ -33,7 +33,7 @@ Le guide présente le but de l’action et le message à lire à voix haute. Cho
 - **Vocabulaire** permet d’écouter les mots illustrés qui disposent d’une piste audio. Les codes QR des pistes disponibles sont cliquables à l’écran et dans le PDF du générateur.
 - **Grammaire → Entraînement** propose des séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Faire connaissance → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
 - **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). La sélection varie selon la leçon et la compétence. Les situations proches servent au réemploi. Par exemple, en A1.20, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
-- **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les supports A0–A1 se trouvent en A1. Les supports A1–A2 se trouvent aux deux niveaux. Le choix d’une écoute permet aussi le format vrai ou faux lorsque des affirmations sont disponibles. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, en attendant le découpage des leçons.
+- **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les supports A0–A1 se trouvent en A1. Les supports A1–A2 se trouvent aux deux niveaux. Le choix d’une écoute permet aussi le format vrai ou faux lorsque des affirmations sont disponibles. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, réparties entre les 15 leçons.
 - **Utiliser dans la fiche** remplace l’activité sélectionnée. Écouter, lire l’aperçu ou fermer le cours laisse la fiche intacte. Le réglage du nombre de questions, les sauts de page et l’édition se font dans le générateur. Les dossiers PDF n’incluent pas ces prolongements.
 
 Les contrôles automatiques vérifient les clés des supports, les niveaux, les compétences, l’existence des médias et la sélection dans le générateur. Il reste à écouter les enregistrements avec leur corrigé et à valider en classe la difficulté de chaque prolongement.
@@ -207,7 +207,7 @@ Une leçon correspond à un seul thème. On choisit d’abord le domaine, puis l
 |---|---|---|
 | FLE A1 | 24 thèmes, de « 1. Faire connaissance » à « 24. On va voir ce spectacle ? » | Vocabulaire, Grammaire, Communication |
 | FLE A2 | 24 thèmes, de « 1. Je préfère acheter un lave-linge d’occasion. » à « 24. Je te souhaite la bienvenue dans l’entreprise ! » | Vocabulaire, Grammaire, Communication |
-| FLE B1 | Répertoire en attente du découpage en leçons. | Communication ouvre les quatre compétences. Grammaire réunit les ressources classées B1. |
+| FLE B1 | [15 leçons et une bibliothèque](programme-b1.md). | Guide pédagogique, vocabulaire, grammaire et communication avec les quatre compétences. |
 
 ### Exemple de menu pour le premier thème
 
@@ -2975,7 +2975,7 @@ Le [bilan des exercices](bilan-exercices-fle.csv) reprend les **1 048 types** du
 | A1 et A2, entraînement | 80 | Conserver les séries adaptées à la notion. Choisir les phrases dans la fiche. |
 | A1 et A2, compléments | 71 | 41 exercices complémentaires, 17 imagiers, 11 scénarios et 2 fiches de référence. |
 | Communication | 367 | 298 types accessibles par compétence, niveau et support, y compris les supports partagés. |
-| Grammaire B1 | 68 | 55 banques et 13 fiches de référence en attente du programme. |
+| Grammaire B1 | 68 | 55 banques et 13 fiches de référence réparties entre les 15 leçons. |
 | Soutien FR | 314 | Conserver les 281 banques et 33 théories HarmoS par degré. |
 | Retirées du menu des entraînements | 26 | Les mêmes phrases ou opérations revenaient dans plusieurs formats. Rouvrir une fiche qui demandait cette série conserve sa sélection. |
 | En réserve | 228 | Garder la source pour les anciens documents. Ne pas ajouter de théorie en double, ni d’exercice trop éloigné de l’action de la leçon. |
@@ -2995,7 +2995,7 @@ L’[inventaire initial](inventaire-migration-fle.csv) couvrait **1 032 types** 
 | Réserve | 73 | Aucun rattachement principal sûr. Les conserver hors du tirage automatique. |
 | Banque | 365 | Types et niveaux des quatre compétences. Filtrer par support, au-delà du titre de la banque. |
 | Transversal | 2 | Cinq scènes présentées de deux manières. Requalifier chaque situation avant utilisation. |
-| B1 en attente | 68 | 55 banques et 13 théories sans progression par leçon. |
+| B1 | 68 | 55 banques et 13 références, pour 22 notions. |
 | Scolaire | 314 | 281 banques et 33 théories HarmoS. Ne pas déduire le niveau adulte de l’année scolaire. |
 
 Une ligne par couple type et public. La colonne « Clé de leçon proposée » décrit le rattachement principal. Les renvois sont des pistes de révision ou des thèmes à examiner pour les banques. **À rechercher** signifie qu’aucun type hors compétences n’a été rattaché dans cette rubrique. Les autres domaines et les nouvelles fiches peuvent déjà la couvrir. Les 170 correspondances directes ne constituent pas 170 validations pédagogiques.
@@ -3035,11 +3035,11 @@ Après les échanges propres à la leçon, afficher **Compréhension orale → C
 
 Les activités restent classées d’après ce que l’élève doit faire. Une image à légender peut être du vocabulaire. Une scène à raconter relève de la production orale. Un dialogue à trous destiné à travailler *avoir* relève de la grammaire. Un jeu de rôle à l’accueil peut figurer parmi les actes de communication, avec un lien vers le même support si celui-ci convient aussi à la banque de production orale.
 
-### FLE B1 · Structure d’accueil
+### FLE B1 · Programme en 15 leçons
 
-- Choisir **FLE B1 → Grammaire et communication**. Les ressources de grammaire sont regroupées par notion. L’organisation du vocabulaire et des leçons reste à définir.
-- Dans **Communication**, ouvrir directement les quatre types de compétence et reprendre les contenus déclarés B1. La progression B1 par leçon reste à définir.
-- Dans l’index actuel des compétences, les entrées déclarées B1 correspondent à **42 supports CO**, **200 CE**, **480 PO** et **800 PE**. Ce sont des comptes de supports indexés. Le dédoublonnage par identifiant de source se vérifie à la migration.
+- [Consulter les objectifs, les situations et la répartition détaillée des supports](programme-b1.md).
+- Choisir **FLE B1** puis un thème. La première page présente le guide de la leçon. Les quatre compétences terminent la partie Communication.
+- Chacun des 1 522 supports a une leçon de rattachement. Le programme regroupe 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites. La bibliothèque générale donne aussi accès aux anciens identifiants.
 - Les supports étiquetés « A0–A1 » ou « A1–A2 » gardent leur niveau d’origine jusqu’à la relecture de la tâche et de ses exigences.
 
 ## Une trame FALC commune aux 48 leçons
@@ -3079,7 +3079,7 @@ Les images montrent l’action utile à l’apprentissage. Un objet peut être d
 3. **Signaler les fiches obsolètes.** Tester une fiche utilisable, un exercice retiré et un exercice absent dans un bloc supplémentaire. En cas d’indisponibilité, afficher le motif et laisser la suppression à l’utilisateur. Aucun remplacement silencieux.
 4. **Valider les deux pilotes.** Comparer les objectifs avec les colonnes des sommaires. Faire réaliser une tâche par un élève ou un relecteur du public cible. Tester « FLE A1 → 1. Faire connaissance → Grammaire → Corriger une erreur de conjugaison » puis passer à Communication. Vérifier que le thème reste « 1. Faire connaissance » et que seules les activités correspondantes apparaissent. Poursuivre jusqu’à l’impression et au corrigé.
 5. **Déployer les autres leçons par lots.** Compléter les objectifs manquants avec des activités originales. Examiner notamment les lexiques à illustrer, les formulaires et les interactions spécialisées. Pour chaque gabarit, documenter l’objectif, la consigne, les variables, le corrigé ou les critères et le média. Faire varier les données qui peuvent changer en conservant une réponse cohérente.
-6. **Intégrer le squelette B1.** Réutiliser les quatre filtres de compétence et les supports de niveau déclaré. Vérifier les audios, les lectures et les critères de production. Reporter la progression par leçon à une phase dédiée.
+6. **Évaluer la progression B1 en classe.** Vérifier les écoutes, les lectures et les critères de production des quinze leçons.
 7. **Vérifier avant publication.** Contrôler les 24 thèmes A1 et les 24 thèmes A2. Chaque titre doit apparaître une seule fois dans son domaine. Pour chacun des 44 thèmes, vérifier que le guide du thème vient après la présentation, que le script et le corrigé restent hors des fiches élèves, puis contrôler les trois parties dans l’ordre, leurs types d’exercices et les quatre compétences en fin de Communication. Vérifier aussi le cas d’un support commun à plusieurs thèmes et le comportement du menu provisoire B1. Tester la génération, le corrigé, le mode Libre, la restauration d’une fiche, les audios et l’impression. Vérifier que tous les contenus ont une destination et que leur niveau est conservé.
 8. **Retirer les anciennes entrées de menu.** Une fois les correspondances testées, retirer Sciences et santé, Société suisse et Vie scolaire des sélecteurs, des raccourcis et des choix de création. Appliquer la règle des fiches obsolètes lorsqu’un exercice nécessaire a disparu. Contrôler le titre imprimé, les droits d’accès, les variantes, le corrigé et la restauration. Vérifier que les 428 types ont un accès ou une variante équivalente et que les 57 références hors menu restent résolues.
 

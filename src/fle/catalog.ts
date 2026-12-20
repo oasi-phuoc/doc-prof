@@ -1,3 +1,4 @@
+import { programme } from './b1/programme'
 import { accordPages, accordTopics, accordViews, type Accord } from './enchante/accords'
 import { courses, pages, partsFor, sequence, type Course, type Page, type Sheet } from '@/grammaire/theory/fle/course'
 import drills from '@/grammaire/theory/fle/entrainements.json'
@@ -14,6 +15,8 @@ type Category = 'Vocabulaire' | 'Grammaire' | 'Communication'
 type FleContent =
   | { kind: 'page'; lesson: Course; sheet: Sheet; page: Page }
   | { kind: 'drill'; lesson: Course; sheet: Sheet }
+  | { kind: 'b1'; lesson: 'B1'; part: 'guide' | 'words' | 'practice' | 'task' }
+  | { kind: 'b1'; lesson: 'B1'; part: 'point'; index: number; notion: string }
   | { kind: 'skill'; lesson: Course | 'B1'; skill: GrammarSkill }
 export type FleActivity = ExerciseType & FleContent & { category: Category; accord?: Accord }
 export const fleTopics: Topic[] = []
@@ -59,7 +62,20 @@ for (const lesson of courses) {
   addSkills(id, lesson)
 }
 
-fleTopics.push({ id: 'fle-b1-communication', domain: 'fle-b1', label: 'Grammaire et communication' })
+for (const [id, lesson] of Object.entries(programme)) {
+  fleTopics.push({ id, domain: 'fle-b1', label: Number(id.slice(-2)) + '. ' + lesson.title })
+  const content = { kind: 'b1', lesson: 'B1' } as const
+  addActivity(id, 'guide', 'Guide pédagogique', 'Vocabulaire', { ...content, part: 'guide' })
+  addActivity(id, 'words', 'Les mots pour agir', 'Vocabulaire', { ...content, part: 'words' })
+  addActivity(id, 'practice', 'Je retrouve les mots', 'Vocabulaire', { ...content, part: 'practice' })
+  lesson.points.forEach(([notion], index) =>
+    addActivity(id, 'point-' + (index+1), 'La règle en situation', 'Grammaire', { ...content, part: 'point', index, notion }))
+  addActivity(id, 'task', 'Je passe à l’action', 'Communication', { ...content, part: 'task' })
+  addSkills(id, 'B1')
+}
+
+// Les anciens identifiants et le sélecteur de ressources de tout le niveau restent disponibles.
+fleTopics.push({ id: 'fle-b1-communication', domain: 'fle-b1', label: 'Bibliothèque B1 · Toutes les ressources' })
 addSkills('fle-b1-communication', 'B1')
 
 const byId = new Map(fleTypes.map(activity => [activity.id, activity]))

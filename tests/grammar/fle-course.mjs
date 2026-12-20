@@ -316,6 +316,7 @@ try {
   await pick('Type d’exercice', 'Entraînement')
   await page.locator('[data-worksheet-domain="fle-a2"][data-worksheet-questions="6"]').first().waitFor({ timeout: 10000 })
   await pick('Domaine', 'FLE B1')
+  await pick('Thème', 'Bibliothèque B1 · Toutes les ressources')
   await pick('Sous-thème', 'Examens et résultats')
   await pick('Type d’exercice', 'Compréhension orale')
   await audio.waitFor({ timeout: 10000 })

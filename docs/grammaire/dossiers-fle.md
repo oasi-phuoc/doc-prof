@@ -102,7 +102,7 @@ Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, 
 
 Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
 
-Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 35 dossiers A2 proposent 232 lectures et 205 enregistrements distincts de la banque TCF. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 35 dossiers A2 proposent 232 lectures et 205 enregistrements distincts de la banque TCF. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
 
 ## A2 · Les achats, les transports, le logement et les démarches
 

@@ -1,3 +1,4 @@
+import { lessonB1 } from './b1/programme'
 import { GRAMMAIRE_EXERCISE_TYPES } from '@/grammaire/catalog'
 import { defaultGrammarPilot, grammarBankFor } from '@/grammaire/curriculum/registry'
 import type { FleActivity } from './catalog'
@@ -47,7 +48,9 @@ const actions: Record<string, string> = {
 // La clé de notion peut désigner une fiche existante ou une notion complémentaire.
 export function lessonSupplements(topic: string) {
   const level = topic.startsWith('fle-a1-') ? 'A1' : topic.startsWith('fle-a2-') ? 'A2' : 'B1'
-  const sections = routes[topic] ?? {}
+  const b1 = lessonB1(topic)
+  const sections: Route = b1 ? { Grammaire: Object.fromEntries(b1.points.map(([name]) =>
+    [name, paths['fle-b1-communication'].Grammaire[name]])) } : routes[topic] ?? {}
   return (Object.keys(sections) as Part[]).flatMap(category =>
     Object.entries(sections[category]!).flatMap(([notion, ids]) => ids.map(id => {
       const type = byId.get(id)!
