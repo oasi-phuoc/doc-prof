@@ -4260,6 +4260,151 @@
       "levels": [
         "A1"
       ]
+    },
+    "un robinet": {
+      "text": "un robinet",
+      "src": "/lib/audio/vocabulaire/fle/e3eb6251e0ac503a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Ng8TuWeJAYpEfh9QEq1U",
+      "sha256": "e3eb6251e0ac503a3129315a209f2c83b4474b251c023ff84730434b81918c3f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une poignée": {
+      "text": "une poignée",
+      "src": "/lib/audio/vocabulaire/fle/83a68918797b2e88-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UtLaeIZfWqkMTV9OAhjL",
+      "sha256": "83a68918797b2e885e059d83db2861d9c2589c34b5a115bf26a0092a9946f936",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un tuyau": {
+      "text": "un tuyau",
+      "src": "/lib/audio/vocabulaire/fle/773e3055371e06d5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "W6rkIYqsEIT8jla6UPdd",
+      "sha256": "773e3055371e06d5ab8d509acde59e6a2a5c544741c8906fb309018835a53fc7",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une fenêtre": {
+      "text": "une fenêtre",
+      "src": "/lib/audio/vocabulaire/fle/f8a88ff68b9c93a7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Xlrvclc0oRtxu9wCZrN7",
+      "sha256": "f8a88ff68b9c93a7117ab3d54a3b6dec6227bfd7112fb5d6b76e8d6fbfb392ac",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un radiateur": {
+      "text": "un radiateur",
+      "src": "/lib/audio/vocabulaire/fle/397b60bfffd623eb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YeFWZMo0zRHx5CE3aeWv",
+      "sha256": "397b60bfffd623eb8307fc072998166b99ac37b78543cc0ccc894562d2cc6578",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un thermostat": {
+      "text": "un thermostat",
+      "src": "/lib/audio/vocabulaire/fle/b0bc3641b7e0abf7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YmMUGD02wLPr7Uaxrjq5",
+      "sha256": "b0bc3641b7e0abf7e720c7597a292232abc4a8fb830774478fb25c4e36cc3ed0",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une ampoule": {
+      "text": "une ampoule",
+      "src": "/lib/audio/vocabulaire/fle/6d24d39491024f8a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "btTxnn6Xn34yzdWLP7Wn",
+      "sha256": "6d24d39491024f8a6d57b88f7004e55a23d9bf89c17c8ddd3fc735a5f3fa3ad4",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un interrupteur": {
+      "text": "un interrupteur",
+      "src": "/lib/audio/vocabulaire/fle/46479112c18e7259-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "eUkmogjhaOsXqZO7CvhA",
+      "sha256": "46479112c18e725968c9c968d8ae2c6365fb9c29839e806dbdd80b474e680bea",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une porte": {
+      "text": "une porte",
+      "src": "/lib/audio/vocabulaire/fle/a17c491ffafd6341-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kPwDnkLqvfLbq2MPVZ7J",
+      "sha256": "a17c491ffafd6341c73decd5c2c8b0f7fd5930a6e5de825c3ee61483aa78db26",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une prise": {
+      "text": "une prise",
+      "src": "/lib/audio/vocabulaire/fle/432c5222d7c8977f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "y5IoVls2n5uCe6X8IlB8",
+      "sha256": "432c5222d7c8977f7507a506d0a6d378986c5b6bc544a4a494e5f52273d9b0d1",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
