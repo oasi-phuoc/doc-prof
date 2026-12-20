@@ -5403,6 +5403,148 @@
         "A1",
         "A2"
       ]
+    },
+    "une serviette": {
+      "text": "une serviette",
+      "src": "/lib/audio/vocabulaire/fle/bf63209fb42f07d9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7OWymA3xe9LhnoX6i7Bm",
+      "sha256": "bf63209fb42f07d907c9e7270a1c1a3a67e4f554d4724ddf1337ed60725ae98a",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un savon": {
+      "text": "un savon",
+      "src": "/lib/audio/vocabulaire/fle/31255dbbacd7b765-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PYGP1IlJcPTsPvfvkWhD",
+      "sha256": "31255dbbacd7b765dfbb808be9e586d5c92b36b7d4d143c4e7b428392a30cb85",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un pyjama": {
+      "text": "un pyjama",
+      "src": "/lib/audio/vocabulaire/fle/7afb54ef19c39730-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SwHxn5ZedEeHNZGMVALk",
+      "sha256": "7afb54ef19c397307e040b91c3806a6dbb1bf3180ac2e92e15f94bb0df3bc285",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une douche": {
+      "text": "une douche",
+      "src": "/lib/audio/vocabulaire/fle/568256660cab5903-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TSVYYFDs0bxXy0r0vtLL",
+      "sha256": "568256660cab59030fe222e5f0a371456bc131f8091729a046ab5342d5a1d17f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un oreiller": {
+      "text": "un oreiller",
+      "src": "/lib/audio/vocabulaire/fle/8a3fc151bda580c5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fc2jJDHG6UlpgEkHibNi",
+      "sha256": "8a3fc151bda580c581301da21794ff852e66a6a06f5de694c4d1bbac572cf65a",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un lavabo": {
+      "text": "un lavabo",
+      "src": "/lib/audio/vocabulaire/fle/d6a3e7d5e447f87a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "i3mqFv8eNXkaLTqUXgb1",
+      "sha256": "d6a3e7d5e447f87a00df12bb98708c63158d9c6fe4a318cf6f65d3ada5d6679c",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un lit": {
+      "text": "un lit",
+      "src": "/lib/audio/vocabulaire/fle/46860625c5de11c0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iamBYrzuuOUqQNKOcTqV",
+      "sha256": "46860625c5de11c03d4e8d6d399e311f5091cfe8fc45370dc8cb712da64bad80",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le dentifrice": {
+      "text": "le dentifrice",
+      "src": "/lib/audio/vocabulaire/fle/7948d5388cbf5980-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ieSwtvjpKLb1185d6GQk",
+      "sha256": "7948d5388cbf59808f8a1bd0c97b16e8c4eb951fd04f0607c485fc10b138b34e",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une brosse à dents": {
+      "text": "une brosse à dents",
+      "src": "/lib/audio/vocabulaire/fle/c19e009d83d80fc0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "oSm6ZgmsBsc3tkgIfQM6",
+      "sha256": "c19e009d83d80fc060f9145060977082d65df59d523dea03441f14e2835ba966",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une couverture": {
+      "text": "une couverture",
+      "src": "/lib/audio/vocabulaire/fle/b9009d56b9e1b470-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tVmmAQQQwLL0aupNnbj8",
+      "sha256": "b9009d56b9e1b47067ab65af50046111394e41a07e1ef139b142f351cf10dd0e",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
