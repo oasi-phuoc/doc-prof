@@ -2,6 +2,7 @@ import type { Course } from '@/grammaire/theory/fle/course'
 import { lessonBank, type Draw } from '../enchante/bank'
 import { chapter, type Face } from './parcours'
 import { ordered } from './worksheet'
+import { oralArt } from './oral-art'
 import { writing } from './ecrits'
 
 export function drawContent(lesson: Course, face: Face) {
@@ -27,7 +28,9 @@ export function drawContent(lesson: Course, face: Face) {
     exercises = ordered(rows.map((_,i) => i), draw).slice(0, practice.length).map(i => bank.questionRow(test,i))
   }
   if (draw && (part === 'CE' || part === 'PO' || part === 'PE')) {
-    const supports = bank?.supports(part).filter(s => s.id !== bank.firstSituation)
+    // Avec les cartes, on renouvelle la réplique et les rôles dans la scène illustrée.
+    const illustrated = part === 'PO' && face.options.oralCards !== false && oralArt(unit)
+    const supports = illustrated ? undefined : bank?.supports(part).filter(s => s.id !== bank.firstSituation)
     if (bank && supports?.length && (!advanced || part === 'PO')) {
       const { id } = ordered(supports, draw)[0]
       const scene = bank.situation(id)

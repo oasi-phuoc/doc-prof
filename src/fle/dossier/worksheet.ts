@@ -4,12 +4,13 @@ import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { fleActivity, type FleActivity } from '../catalog'
 import { isThemePage, themeActivity } from '../vocabulaire/themes'
 import { lessonBank } from '../enchante/bank'
+import { oralArt } from './oral-art'
 import { plan, unitFor, wordBank, type Options, type Step } from './parcours'
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
-  const { words, advanced, track, training } = settings ?? {}
-  const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
+  const { words, advanced, track, training, oralCards } = settings ?? {}
+  const options = { words, advanced, track, training, oralCards, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, fleDossier: { ...options, part: step.part, step },
   }))
@@ -30,9 +31,15 @@ export function individualVocabulary(activity: FleActivity): Options | undefined
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
-  if (options.step) return [options.step]
-  const steps = plan(lesson, unit, options)
-  if (!options.view) return steps
+  const steps = options.step ? [options.step] : plan(lesson, unit, options)
+  // Une seule activité et un seul tirage pour la fiche et les deux faces.
+  if (options.training) return steps
+  if (!options.view) {
+    if (options.oralCards === false || !oralArt(unit)) return steps
+    return steps.flatMap<Step>(s => s.part === 'PO' && !s.cardSide
+      ? [s, { ...s, cardSide: 'recto' }, { ...s, cardSide: 'verso' }]
+      : [s])
+  }
   const selected = steps.filter(s => options.view === 'practice' ? s.practice === 'words' : !s.practice && !s.map)
   return selected.map(s => ({ ...s, count: selected.length, index: s.practice ? 0 : s.index }))
 }

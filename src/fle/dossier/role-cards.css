@@ -1,0 +1,54 @@
+/* Le gabarit de découpe ne dépend ni de la taille de la police de la fiche,
+   ni de la longueur des consignes au verso. */
+.rc-page {
+  --rc-ink:#192f43;
+  --rc-rule:.26mm dashed #758292;
+  position:relative;
+  width:210mm;
+  height:297mm;
+  margin:0;
+  overflow:hidden;
+  color:var(--rc-ink);
+  background:white;
+  font:normal 13pt/1.38 Arial, sans-serif;
+  text-align:left;
+  print-color-adjust:exact;
+  -webkit-print-color-adjust:exact;
+  break-inside:avoid;
+}
+.rc-page,.rc-page * { box-sizing:border-box; }
+.rc-page :is(section,h2,p,img) { padding:0; margin:0; border:0; letter-spacing:normal; font:inherit; color:inherit; }
+.rc-page [data-letter="A"] { --rc-color:#06665f; --rc-light:#e6f5f0; }
+.rc-page [data-letter="B"] { --rc-color:#974621; --rc-light:#fdf0e6; }
+.rc-heading,.rc-footer { position:absolute; left:13mm; right:13mm; display:flex; align-items:center; font-size:10pt; color:#4a596c; }
+.rc-heading { top:10mm; height:7mm; gap:4mm; justify-content:space-between; }
+.rc-heading strong { flex:none; }
+.rc-footer { bottom:10mm; height:7mm; justify-content:center; }
+.rc-grid { position:absolute; inset:20.5mm 13mm; display:grid; grid-template:128mm 128mm / 92mm 92mm; outline:var(--rc-rule); }
+.rc-page .rc-situation { grid-column:1/-1; position:relative; }
+.rc-page .rc-person { position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column; padding:7mm; gap:6mm; }
+.rc-grid::before,.rc-grid::after { content:""; position:absolute; pointer-events:none; z-index:2; }
+.rc-grid::before { top:50%; left:0; width:100%; border-top:var(--rc-rule); }
+.rc-grid::after { top:50%; left:50%; height:50%; border-left:var(--rc-rule); }
+.rc-marker svg { position:absolute; inset:0; width:100%; height:100%; color:var(--rc-color); }
+.rc-marker path { fill:none; stroke:currentColor; stroke-width:.56; stroke-linejoin:round; }
+.rc-marker circle { fill:currentColor; stroke:white; stroke-width:.5; }
+.rc-page img.rc-image { position:absolute; top:27mm; left:20mm; display:block; width:144mm; height:96mm; object-fit:contain; }
+.rc-label { display:flex; align-items:center; color:var(--rc-color); gap:3mm; font-size:14pt; font-weight:bold; }
+.rc-label span,.rc-kicker { border: .32mm solid currentColor; border-radius:2mm; padding:1.4mm 2.6mm; font-size:11pt; line-height:1.25; white-space:nowrap; }
+.rc-label span { background:var(--rc-light); }
+.rc-marker .rc-label { position:absolute; top:7mm; height:12mm; max-width:85mm; }
+.rc-marker:first-of-type .rc-label { left:5mm; }
+.rc-marker:last-of-type .rc-label { right:5mm; flex-direction:row-reverse; text-align:right; }
+.rc-portrait { position:relative; border-radius:50%; width:68mm; height:68mm; background:var(--rc-light); overflow:hidden; border:.6mm solid var(--rc-color); }
+.rc-portrait img { position:absolute; width:240%; height:160%; max-width:none; max-height:none; object-fit:contain; }
+.rc-person .rc-label { flex-direction:column; text-align:center; font-size:16pt; }
+.rc-story { height:100%; padding:10mm 13mm; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5mm; font-size:16pt; }
+.rc-kicker { color:#3d5277; font-weight:bold; background:#eff3f8; }
+.rc-story h2 { font-size:21pt; font-weight:bold; line-height:1.14; }
+.rc-goal,.rc-cue { width:100%; background:#f1f5f8; border-radius:2mm; padding:3.2mm 4mm; }
+.rc-goal { font-size:13.5pt; }
+.rc-goal strong,.rc-cue strong { display:block; font-size:11pt; margin-bottom:1.2mm; color:var(--rc-color,#3d5277); }
+.rc-page[data-side="verso"] .rc-person { gap:4mm; align-items:stretch; }
+.rc-page[data-side="verso"] .rc-person .rc-label { align-self:center; font-size:15pt; gap:2mm; }
+.rc-cue { background:var(--rc-light); font-size:12pt; }

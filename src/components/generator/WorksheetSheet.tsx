@@ -453,12 +453,12 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     return <Root className={rootClass + ' is-fle-page'} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
-      {dossier && actions.onOpenExerciseLayout && !asHalf && <button type="button"
+      {dossier && !dossier.cardSide && actions.onOpenExerciseLayout && !asHalf && <button type="button"
         className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier · ' + dossierParts[dossier.part]}
         title="Modifier cette page" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
         <span aria-hidden="true">⚙</span>
       </button>}
-      {(flePage.encounter || (dossier && canDraw({ ...dossier.options, part: dossier.part, step: dossier }))) && showExerciseRefresh && actions.onRegenerateBlock && !asHalf && <button
+      {(flePage.encounter || (dossier && !dossier.cardSide && canDraw({ ...dossier.options, part: dossier.part, step: dossier }))) && showExerciseRefresh && actions.onRegenerateBlock && !asHalf && <button
         type="button" className="no-print exercise-refresh-btn fle-refresh" title={refreshLabel} aria-label={refreshLabel}
         disabled={canRegenerateBlock?.(source, asHalf, page) === false}
         onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}

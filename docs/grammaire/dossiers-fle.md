@@ -106,6 +106,18 @@ Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations pa
 
 Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 55 dossiers A2 proposent 272 lectures et 225 enregistrements distincts. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
 
+## Imprimer le jeu de rôles
+
+La fiche **Production orale** reste la première page de l’activité. L’annexe ajoute deux pages pour une feuille A4. Elle accompagne les 81 situations des dossiers A1 et les 55 situations des dossiers A2.
+
+1. **Ouvrez** les réglages de la fiche de production orale. **Gardez** « Inclure l’annexe à découper » pour voir les cartes. Vous pouvez décocher cette option pour conserver uniquement la fiche.
+2. **Choisissez** « Imprimer les cartes seules ». **Réglez** l’imprimante sur A4, portrait, recto verso et retournement sur le bord long. Depuis un PDF, **sélectionnez** uniquement les deux pages de l’annexe. La première face doit commencer sur une nouvelle feuille.
+3. **Découpez** les trois cartes sur les pointillés. Le verso inverse les deux colonnes pour que chaque consigne corresponde au bon portrait. **Plastifiez** chaque carte séparément.
+4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos, vous trouverez la situation et son objectif. **Distribuez** un portrait à chaque personne. Chacune lit sa consigne et peut utiliser la phrase proposée pour commencer.
+5. **Échangez** les cartes et **rejouez** la scène. Dans le générateur, la flèche d’actualisation de la fiche permute les lettres A et B en conservant la même illustration et les mêmes personnages.
+
+Chaque scène est une illustration individuelle. Les portraits montrent les deux personnages en gros plan dans ce même dessin. Le [registre des originaux](illustrations-jeux-de-roles.json) associe les dessins à leur leçon et à leur sous-thème.
+
 ## Parcours d’entraînement A2
 
 Dans les 24 leçons, choisissez le sous-thème puis **Parcours de vocabulaire** ou **Parcours de grammaire**. Si vous consultez déjà un dossier, revenez aux **Activités individuelles** pour voir ces deux boutons.

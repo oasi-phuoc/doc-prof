@@ -4,6 +4,8 @@ import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { stepId } from './worksheet'
+import { CardOptions } from './CardOptions'
+import { oralArt } from './oral-art'
 import { parts, plan, resizeWords, stepTitle, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
 import { listening, tracks } from './ecoutes'
 import type { GalleryImage } from '@/gallery/catalog'
@@ -162,6 +164,8 @@ export function Reglages({ lesson, unit, options, update }: {
       <option value="normal">{lesson.level} standard</option>
       <option value="plus">{lesson.level} renforcé · fin {lesson.level}</option>
     </SelectBox>
+    {(all || part === 'PO') && oralArt(unit) &&
+      <CardOptions lesson={lesson} unit={unit} options={options} update={update}/>}
     {(all || part === 'CO' || part === 'guide') && <>
       {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
         onChange={value => update({ ...options, track:Number(value) })}>

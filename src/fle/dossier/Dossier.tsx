@@ -9,6 +9,7 @@ import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
 import { WordCards, SelectedPractice } from './WordCards'
 import { ordered } from './worksheet'
+import { rolePlay, RoleCards } from './RoleCards'
 import { drawContent } from './draw'
 import { listening } from './ecoutes'
 import { Ecoute } from './Ecoute'
@@ -27,6 +28,10 @@ function Questions({ rows, correction }: { rows: string[][], correction: boolean
 export function Dossier({ lesson, face, correction }: { lesson: Course, face: Face, correction: boolean }) {
   const { unit, options, part, index, count } = face
   const first = chapter(unit)
+  if (face.cardSide) {
+    const play = rolePlay(lesson, face)
+    if (play) return <RoleCards play={play} side={face.cardSide}/>
+  }
   const { draw } = options
   const words = options.words?.length ? options.words : vocabulary(lesson, unit)
   if (face.session && options.training && first) return <TrainingPage level={lesson.level} face={face} correction={correction} chapter={first} words={words}/>

@@ -131,7 +131,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       const target = lessonTypes.find(t => t.accord === value) ?? lessonTypes.find(t => unitFor(t) === value)
       if (!target || (!selectedActivity && unit === value) || !canReplaceActivitySupport(block)) return
       const previous = block.fleDossier
-      update({ ...applyType(target, block), fleDossier: previous && !previous.view ? { part: previous.part, advanced: previous.advanced, training: previous.training } : undefined })
+      update({ ...applyType(target, block), fleDossier: previous && !previous.view ? { part: previous.part, advanced: previous.advanced, training: previous.training, oralCards: previous.oralCards } : undefined })
     }}>
       {units.map(([id,title], i) => <option key={id} value={id}>{i+1}. {title}</option>)}
       {!block.fleDossier && Array.from(linkedGroups, ([id, label]) => <option key={id} value={id}>{label}</option>)}

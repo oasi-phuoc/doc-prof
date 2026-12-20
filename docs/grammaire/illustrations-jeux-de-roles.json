@@ -1,0 +1,818 @@
+{
+  "identite": {
+    "lesson": "a1-l01",
+    "title": "L’identité",
+    "scene": "Au secrétariat, deux personnes ont le même nom. Il faut préparer le bon badge.",
+    "sha256Png": "53e2b4bddcba72387a0654db3271546847823e4f131cf211ea69334551206580"
+  },
+  "nationalites": {
+    "lesson": "a1-l01",
+    "title": "Les nationalités",
+    "scene": "Au café des langues, chacun choisit une table de conversation et se présente.",
+    "sha256Png": "c2a12ddb878c0475be0d5a2e0b74be0c84335b21783f1bda533b62e60a9111ec"
+  },
+  "metiers": {
+    "lesson": "a1-l01",
+    "title": "Les métiers",
+    "scene": "Lors d’un forum, tu cherches la personne qui peut réparer ton vélo.",
+    "sha256Png": "5f59f29114bf1a65e65de1363d7444e1bb1b387db7925ee3094b4a17796ad9ee"
+  },
+  "a1-l02": {
+    "lesson": "a1-l02",
+    "title": "La famille",
+    "scene": "Une nouvelle personne rejoint le groupe. Tu lui présentes les personnes sur une photo de famille.",
+    "sha256Png": "7b3b118daf38fde5026e23dccf03eda84a1c0a3d62222e3852ec483672b360e1"
+  },
+  "etatCivil": {
+    "lesson": "a1-l02",
+    "title": "La situation familiale",
+    "scene": "Tu aides une personne à remplir un formulaire. Utilise des personnages imaginaires.",
+    "sha256Png": "e9317d61eed8e7b03b8ada2f1d6d1b41ca92f999a04d78a3157ec2097554a2ed"
+  },
+  "parente": {
+    "lesson": "a1-l02",
+    "title": "La famille élargie",
+    "scene": "Mila montre un arbre de famille. Son ami veut comprendre qui est qui.",
+    "sha256Png": "432cdaea3f647bc5517a710c340d67fc5a860b07f046fc73aa509222648a8629"
+  },
+  "portrait": {
+    "lesson": "a1-l21",
+    "title": "Le portrait physique",
+    "scene": "Tu vas chercher une personne à la gare. Tu ne l’as jamais vue. Au téléphone, tu demandes une description.",
+    "sha256Png": "1e0e8f46d0dbdcfd950afaf9386f289b1386987f9974ee6133cb797b70cde1df"
+  },
+  "dateInvitation": {
+    "lesson": "a1-l22",
+    "title": "Les jours, les mois et les années",
+    "scene": "Ton groupe organise une fête. Deux dates sont possibles. Il faut trouver le jour où tout le monde est libre.",
+    "sha256Png": "99db8d49fcb4c0ba70296e496b85b2d8db2aa9fa281bea9db15adc8acda47c54"
+  },
+  "saisons": {
+    "lesson": "a1-l22",
+    "title": "Les quatre saisons",
+    "scene": "Un ami veut skier à Ovronnaz en juillet. Tu consultes le programme de la station et tu lui proposes une autre sortie.",
+    "sha256Png": "394215cd9e18dfa1ce114bfc33f40fff4673e58cc6e2115a0047c2b92025a365"
+  },
+  "heureInvitation": {
+    "lesson": "a1-l22",
+    "title": "Lire l’heure sur un cadran",
+    "scene": "Un concert commence à 10 h. Il faut arriver un quart d’heure avant pour retirer les billets. Un ami confond les deux heures.",
+    "sha256Png": "20a868252be9319c6fd4331a071bf9bc1efbd16da24e1c88b4691788b76199db"
+  },
+  "a1-l03": {
+    "lesson": "a1-l03",
+    "title": "Les invitations",
+    "scene": "Tu veux partager un repas avec une amie. Elle travaille le jour proposé. Vous cherchez une autre date.",
+    "sha256Png": "dee6467091c3a695f4da6200943b49b4b1c692d88885c218a67180362ae9cfa3"
+  },
+  "buffet": {
+    "lesson": "a1-l03",
+    "title": "Le buffet",
+    "scene": "Pour le repas de la classe, trois personnes ont prévu un dessert. Il manque des boissons et du pain.",
+    "sha256Png": "58a8b744c2e473ebf239733a42e8e82bc025bd47449d0eba55b610a1001114c5"
+  },
+  "adresse": {
+    "lesson": "a1-l04",
+    "title": "L’adresse",
+    "scene": "Deux personnes habitent dans la même rue. Le livreur attend devant le mauvais numéro.",
+    "sha256Png": "57fc6b49d8835f15c7caf6cc020a1f93668f4ddb45fd817b481ee6c461ad2afb"
+  },
+  "logements": {
+    "lesson": "a1-l04",
+    "title": "Les types de logement",
+    "scene": "Une agence propose plusieurs logements. Tu veux une chambre séparée et tu as un budget à respecter.",
+    "sha256Png": "0adc3e69371be690275c0f495a63e9b7226f4530f9c957c0f119d6beed91ca12"
+  },
+  "a1-l04": {
+    "lesson": "a1-l04",
+    "title": "Les pièces et l’extérieur",
+    "scene": "Une amie arrive dans ton nouveau logement. Elle cherche la cuisine et veut savoir comment aller sur le balcon.",
+    "sha256Png": "85e4af9aed25d93da833035f3388b344bc600e8b2b9f283f9916baaf14756675"
+  },
+  "a1-l05": {
+    "lesson": "a1-l05",
+    "title": "Les appareils de la maison",
+    "scene": "Après un lavage, les assiettes sont encore sales. Tu appelles le service de réparation. La personne doit savoir de quelle machine tu parles.",
+    "sha256Png": "d476f761ecee47389633c77592cadb900b8036ff2698e7fc9471a3ad353b6ab3"
+  },
+  "reparateurs": {
+    "lesson": "a1-l05",
+    "title": "Les réparateurs",
+    "scene": "La clé entre dans la serrure, mais la porte reste fermée. Tu es devant ton logement. Tu dois appeler la bonne personne.",
+    "sha256Png": "6959cfe29aec8bbee28e3645ab1d7185ead172aa5594497b06f4284ca7adf201"
+  },
+  "pannes": {
+    "lesson": "a1-l05",
+    "title": "Les pannes et les problèmes domestiques",
+    "scene": "De l’eau coule sous le robinet. Tu appelles la régie, le service qui gère ton immeuble. Il faut convenir d’un passage avec la plombière.",
+    "sha256Png": "2bc4d5cd02833b2c7b67cd59e7b970cedb2891914095753c0220844a76dcff44"
+  },
+  "a1-l06": {
+    "lesson": "a1-l06",
+    "title": "L’immeuble",
+    "scene": "À Sion, une voisine arrive avec son vélo. Elle attend une lettre et ne trouve pas sa boîte.",
+    "sha256Png": "020353ff71acbf025bee87ec2b1bcdcbe9c44cbb4926b0e08d012ee377eeccb5"
+  },
+  "qualites": {
+    "lesson": "a1-l06",
+    "title": "Les qualités des voisins",
+    "scene": "Dans le hall, Léa attend un livreur. Un voisin lui propose de porter ses cartons. Elle raconte la rencontre à son frère.",
+    "sha256Png": "90c08a379f6241d889c917d932c36fd0ca1205948bf1dd6d0a94c1a147d53eab"
+  },
+  "voisinage": {
+    "lesson": "a1-l06",
+    "title": "Les règles de voisinage",
+    "scene": "À Martigny, la machine tourne encore. Ton tour commence dans cinq minutes. Du linge est par terre devant la porte.",
+    "sha256Png": "227ce0d4747f32d2cb7031ca1aa7d0c6bc86ae3c9e7cee5fc952fca503a76f40"
+  },
+  "animaux": {
+    "lesson": "a1-l06",
+    "title": "Les animaux domestiques",
+    "scene": "À la sortie de l’immeuble, un chien attend près du portail. Un panneau montre un chien avec une laisse. Un autre dessin est barré.",
+    "sha256Png": "cbaf3ec05fe229249ffcf8cbdfc1cc74b130cbd57a3452435153a743ceb0c885"
+  },
+  "vieClasse": {
+    "lesson": "a1-l06",
+    "title": "Les règles de la classe",
+    "scene": "Le cours de français a déjà commencé. Un nouvel élève entre avec son téléphone à la main. Il cherche une place et veut poser une question.",
+    "sha256Png": "0f5a6a851cbdba715f6a022bf423be2fa2baaf2c104993f56213f30d3311ccef"
+  },
+  "a1-l07": {
+    "lesson": "a1-l07",
+    "title": "Les cours et les horaires",
+    "scene": "Tu descends du train à Sierre. Sur ton téléphone, deux messages annoncent des heures différentes pour le cours de français.",
+    "sha256Png": "7154dc6b7f8b7d610a95d5e7e74482c72effc7937d3e1e37f8a8c031c8171ffb"
+  },
+  "campus": {
+    "lesson": "a1-l07",
+    "title": "Se repérer dans l’école",
+    "scene": "À l’université de Lausanne, tu as dix minutes pour trouver le cours d’italien. Tu es devant la bibliothèque et le bâtiment a deux entrées.",
+    "sha256Png": "ec072da27b9326c9f1a58b99c4778cc0849939aad10ee3c45f14e18071fca4eb"
+  },
+  "materiel": {
+    "lesson": "a1-l07",
+    "title": "Le matériel et les consignes",
+    "scene": "Au début du cours, tu ouvres ta trousse. Ton stylo ne marche plus et tu ne sais pas sur quelle feuille écrire.",
+    "sha256Png": "82b20313774225e0fe16ea99a12368e3367730f9d7612383301aa7e193081f8b"
+  },
+  "devoirs": {
+    "lesson": "a1-l07",
+    "title": "Les devoirs et les examens",
+    "scene": "Tu as raté le cours de lundi à Monthey. Dans le groupe de la classe, on parle de la page 18 et d’un examen. Tu ne sais pas quoi préparer.",
+    "sha256Png": "5bfd607236991d87d3cf4ce05c17033480e97e89607720a93a9509963041e0cc"
+  },
+  "inscription": {
+    "lesson": "a1-l07",
+    "title": "L’inscription et la carte d’étudiant",
+    "scene": "Au centre de formation de Sion, tu attends devant le secrétariat. Une affiche indique « Carte d’étudiant ». Tu n’as ni formulaire ni stylo.",
+    "sha256Png": "fc045b4b3b07b118980e6718f027505ac60562edf35b11c4b88cd3b0942513a0"
+  },
+  "tempsJournee": {
+    "lesson": "a1-l08",
+    "title": "Les moments de la journée",
+    "scene": "Tu veux travailler le français avec un camarade. Vous avez des horaires différents. Il faut trouver un moment pour vous voir.",
+    "sha256Png": "8fc43501c687f19662efc3b2b9b31e7268f3016b2ecd3e7ac0dcaef333937056"
+  },
+  "rituels": {
+    "lesson": "a1-l08",
+    "title": "Les habitudes du matin et du soir",
+    "scene": "Une amie arrive souvent en retard. Le soir, elle se couche tard. Elle cherche une idée pour être prête à temps.",
+    "sha256Png": "891800880675deb1b576ae1b8950268d0d97d43a0192c6bc4a3c028be48029b7"
+  },
+  "a1-l08": {
+    "lesson": "a1-l08",
+    "title": "La toilette et les vêtements",
+    "scene": "Après le sport, tu dois te laver et t’habiller. Tu ouvres ton sac. Il te manque une serviette.",
+    "sha256Png": "55f315ecb1c12484203644d91a17635ca3a578dcbf4b6a514e818a0f0c0a0418"
+  },
+  "troisRepas": {
+    "lesson": "a1-l08",
+    "title": "Les trois repas",
+    "scene": "En Suisse romande, un ami t’invite à dîner. Tu veux savoir si le repas est à midi ou le soir.",
+    "sha256Png": "3bb71b23d94853e11332cdd8f4965ddd1c7bef8268b0a2c7a6157e110ce3bea2"
+  },
+  "quotidien": {
+    "lesson": "a1-l08",
+    "title": "Les activités du quotidien",
+    "scene": "Tu rentres de cours. Il faut encore préparer le repas, passer l’aspirateur et faire les devoirs. Tu organises la soirée avec ton colocataire.",
+    "sha256Png": "80b13308b4cf671b1315d6ad84163ce89368241b4782666ffb27ff78f5c89743"
+  },
+  "outilsBureau": {
+    "lesson": "a1-l09",
+    "title": "Les outils du bureau",
+    "scene": "À la médiathèque de Sion, tu prépares une présentation et ton ordinateur ne démarre pas.",
+    "sha256Png": "1b4554cd5639886ad0e3e957d91ee6ec3c35a28e2bd9243cca3f57fe9272d9c7"
+  },
+  "a1-l09": {
+    "lesson": "a1-l09",
+    "title": "Les collègues",
+    "scene": "À l’accueil d’une association à Sierre, deux collègues se présentent à une nouvelle bénévole.",
+    "sha256Png": "ecc6be343686dc0a49660e921363446be8d91c9af2b8b027547b12e4e1afa893"
+  },
+  "entreprise": {
+    "lesson": "a1-l09",
+    "title": "Dans l’entreprise",
+    "scene": "À Martigny, tu accueilles une personne qui vient pour son premier jour dans une entreprise.",
+    "sha256Png": "73fd60966529f8ed4769fd8543bbf38f243a8e4233cee5486fd89cdc637ecaaa"
+  },
+  "a1-l10": {
+    "lesson": "a1-l10",
+    "title": "Essayer un vêtement",
+    "scene": "Dans une boutique, la veste bleue en taille S est trop petite. Ton budget est de 40 francs.",
+    "sha256Png": "091ecea49685142756eea230cbf2a00d69aa42ffb26797626331a0ca89640170"
+  },
+  "cadeaux": {
+    "lesson": "a1-l10",
+    "title": "Choisir un cadeau",
+    "scene": "Pour un anniversaire, tu cherches un cadeau noir à moins de 30 francs.",
+    "sha256Png": "2f81f1508231c29ae70292074273b2c8c4b0c36c4acbefbb3a4ffb2aa80eef65"
+  },
+  "couleurs": {
+    "lesson": "a1-l10",
+    "title": "Choisir une couleur",
+    "scene": "Dans une boutique de Martigny, tu dois trouver les couleurs demandées pour la fête de ton association.",
+    "sha256Png": "617e469a87f2662f6c6b73b8831d007e6f3faa9cdf42a0f5809b884f410d066f"
+  },
+  "accessoires": {
+    "lesson": "a1-l10",
+    "title": "Les accessoires",
+    "scene": "À la gare de Lausanne, tu cherches un accessoire oublié dans un train.",
+    "sha256Png": "1a415afb39e6de2f4a490d531b51dd89c007d3c09722cc12b45a38e7a4f5990c"
+  },
+  "matieres": {
+    "lesson": "a1-l10",
+    "title": "Les matières",
+    "scene": "Au magasin de Sierre, tu vérifies la matière d’un pull avant de choisir un cadeau.",
+    "sha256Png": "aef269e58031beac1ab0960cdeda645ed4405fa2218e2fa28c8d3ffe7593bfd1"
+  },
+  "tenue": {
+    "lesson": "a1-l10",
+    "title": "Les vêtements et les accessoires",
+    "scene": "Au vestiaire de la piscine, deux sacs se ressemblent. Tu décris ce qu’il y a dans le tien pour le récupérer.",
+    "sha256Png": "6cc977774e52fec6c1094137bf8c19cf6f2515b9b7efe4e4d531294e71c0652d"
+  },
+  "a1-l11": {
+    "lesson": "a1-l11",
+    "title": "Commander un plat sans viande",
+    "scene": "À la cantine, deux plats sont proposés. Tu ne manges ni viande ni poisson.",
+    "sha256Png": "c706c82cad74daafc44a4d7a6829bb1e0d4ee6cd51ab59baed2297d58ec4c602"
+  },
+  "boissons": {
+    "lesson": "a1-l11",
+    "title": "Choisir une boisson",
+    "scene": "À la terrasse, il manque une boisson sur votre plateau.",
+    "sha256Png": "c2a04e53e99363510b51d9f4544145a5b312baa3468e59df8dbd0dfc2678e194"
+  },
+  "marche": {
+    "lesson": "a1-l11",
+    "title": "Les fruits et les légumes",
+    "scene": "Au marché de Sion, tu achètes les fruits et les légumes pour la soupe et le dessert de la classe.",
+    "sha256Png": "cf0bbc942122801be74a9c12aecb56526d961b0f92f88efcdc5a3e633ac61fb4"
+  },
+  "a1-l12": {
+    "lesson": "a1-l12",
+    "title": "Le pain et les sandwichs",
+    "scene": "À la boulangerie de Martigny, tu commandes deux sandwichs pour le voyage. Ton amie ne mange pas de viande.",
+    "sha256Png": "b842756caffae1c043a7b5b34fe1de47c2b7e6bb4311c6817c069365c84faf32"
+  },
+  "viennoiseries": {
+    "lesson": "a1-l12",
+    "title": "Les viennoiseries",
+    "scene": "À la boulangerie de Sion, tu prépares une commande pour la pause de ton équipe.",
+    "sha256Png": "72dffd94ba5dcd5fdd257e65d172774798e6ebdbb3622493f70b03cd45fd2fce"
+  },
+  "patisseries": {
+    "lesson": "a1-l12",
+    "title": "Les pâtisseries",
+    "scene": "À Monthey, tu choisis les desserts pour un goûter de famille.",
+    "sha256Png": "2d973a9e52f7f06c8ca8e505e5d01ca0759a4a29c4ac20d6c70b0ac0a70cbb66"
+  },
+  "recette": {
+    "lesson": "a1-l12",
+    "title": "Les recettes et les quantités",
+    "scene": "Avant un atelier, il faut vérifier les provisions et partager les tâches.",
+    "sha256Png": "c2d32074eb886178c88a6fe5dc5a7f2d8f08f385abc0d97d98c58fb8a16f059b"
+  },
+  "monCorps": {
+    "lesson": "a1-l23",
+    "title": "Les parties du corps",
+    "scene": "Tu arrives à un cours de gymnastique. Une personne explique les gestes au groupe.",
+    "sha256Png": "0ac5a72ebec0dd32f68ba63a1c1750fe19c59161d013778db304bc9432f3037e"
+  },
+  "monVisage": {
+    "lesson": "a1-l23",
+    "title": "Les parties du visage",
+    "scene": "Un ami dessine un visage. Tu lui dis ce qui manque.",
+    "sha256Png": "71a756c3460b0bbb134d0bbbaddb8d39889d856e7cdfc08578a7ab644ec17103"
+  },
+  "a1-l13": {
+    "lesson": "a1-l13",
+    "title": "Dire où on a mal",
+    "scene": "Au cabinet, le médecin te demande de préciser la douleur après une chute.",
+    "sha256Png": "13a3b44fa4c5c80a42873c8f007ffdb178efce6b40b88a8ecdfa2e7d500e9973"
+  },
+  "consultation": {
+    "lesson": "a1-l13",
+    "title": "Déplacer un rendez-vous médical",
+    "scene": "Le cabinet déplace la consultation pendant tes heures de travail. Tu rappelles le secrétariat.",
+    "sha256Png": "4e331e6148cb3f9f180bdc8ff6be9bf86d6f58f3d4a2ec525201a28606a33c30"
+  },
+  "symptomes": {
+    "lesson": "a1-l13",
+    "title": "Les symptômes",
+    "scene": "À Sion, tu appelles ton cabinet pour décrire ce que tu ressens depuis hier.",
+    "sha256Png": "120a74ee9eac0b22c08c4d4b2bb2ff089a9e7ab570f28c478cd0739ceff32545"
+  },
+  "soignants": {
+    "lesson": "a1-l13",
+    "title": "Les professionnels de santé",
+    "scene": "Au centre de santé de Martigny, tu aides une personne à rejoindre le professionnel indiqué sur sa convocation.",
+    "sha256Png": "6266a01a3e4544bdcd585abda51f43deec9f485a44b6fc13764b98e56589d7b3"
+  },
+  "centres": {
+    "lesson": "a1-l13",
+    "title": "Les centres de soins",
+    "scene": "À la gare de Sion, deux amis comparent leurs courriers pour retrouver le bon centre de soins.",
+    "sha256Png": "539aedb726fec9c452ba1621a61fbd3089ed390d99ec5d5626268bc9b33a49b0"
+  },
+  "a1-l14": {
+    "lesson": "a1-l14",
+    "title": "Les documents de la pharmacie",
+    "scene": "Au comptoir, une partie de la commande est prête. Il faut organiser un deuxième passage.",
+    "sha256Png": "c15023431672c00e94643c1036e43c7033142de6232ffc061a70318eecc77118"
+  },
+  "medicaments": {
+    "lesson": "a1-l14",
+    "title": "Les médicaments",
+    "scene": "Au comptoir à Sierre, tu vérifies les produits d’une commande avec la pharmacienne.",
+    "sha256Png": "a80b66e8bb5a13e6b7b62b0c037abde0b2367730d267f3e66f759dd0b788708d"
+  },
+  "soins": {
+    "lesson": "a1-l14",
+    "title": "Les produits de soin et d’hygiène",
+    "scene": "Demain, le groupe va au lac. Tu vérifies la trousse commune et les affaires de toilette.",
+    "sha256Png": "421e0dda1b0f76bfe2c779f5ac0975f1a225ddcba64b6fbc0867689c5290441c"
+  },
+  "blessures": {
+    "lesson": "a1-l14",
+    "title": "Les blessures",
+    "scene": "À la sortie du centre sportif de Sion, tu aides un ami qui s’est blessé à retrouver son matériel.",
+    "sha256Png": "dca8e1dedf3301579eb9e382843027c3b4e5fb75450e3df41609ecfd951e22d2"
+  },
+  "garde": {
+    "lesson": "a1-l14",
+    "title": "Trouver la pharmacie de garde",
+    "scene": "Dimanche soir, la pharmacie du quartier est fermée. Tu cherches une pharmacie ouverte pour acheter un thermomètre.",
+    "sha256Png": "c581c0816488ed8393196a8e76c39e92896c658a120c30b5f861218e5960614a"
+  },
+  "a1-l15": {
+    "lesson": "a1-l15",
+    "title": "Prendre le bon bus",
+    "scene": "À la gare, tu dois rejoindre la mairie. Deux bus s’arrêtent devant toi.",
+    "sha256Png": "5f5c6360563b53d25188ff97ddd8a84d803abf5353fe4ec4af0fa1f38943a571"
+  },
+  "itineraire": {
+    "lesson": "a1-l15",
+    "title": "Indiquer un chemin à pied",
+    "scene": "Une nouvelle élève cherche la bibliothèque depuis la fontaine.",
+    "sha256Png": "9fba431f558e35cfaaa3b39807660b6860da898585f1e9d25c5d96bab19558ce"
+  },
+  "lieuxVille": {
+    "lesson": "a1-l15",
+    "title": "Les lieux en ville",
+    "scene": "À Martigny, tu dois déposer un document à la commune et retrouver un ami près du parc.",
+    "sha256Png": "00bf3e05d0bfd1e50da23b06535d6e3facc0292d2d59520a3c3b42906676b839"
+  },
+  "a1-l16": {
+    "lesson": "a1-l16",
+    "title": "Lire un horaire de train",
+    "scene": "À Sion, deux trains partent pour Lausanne. Tu dois arriver avant dix heures.",
+    "sha256Png": "c046d25e559392e48623477768b5b806eb69bdf4398602d5f6511bdc5496dd56"
+  },
+  "billets": {
+    "lesson": "a1-l16",
+    "title": "Acheter un titre de transport",
+    "scene": "Tu fais plusieurs trajets dans la journée. Au guichet, tu hésites entre des tickets et une carte.",
+    "sha256Png": "3e77e3b69150c9017f54f2b5c1fe496ce1048fadf2e2699c983f899fc4a9160c"
+  },
+  "voiture": {
+    "lesson": "a1-l16",
+    "title": "Partager un trajet en voiture",
+    "scene": "Tu finis ton cours à Sierre. Deux collègues proposent de te ramener à Sion. Tu dois partir avant 17 h.",
+    "sha256Png": "f14fc9e73abb740b96ada737c562e34a3a3288d5700ba66c8470911111f02aa9"
+  },
+  "autocar": {
+    "lesson": "a1-l16",
+    "title": "Partir en car",
+    "scene": "À la gare de Martigny, deux cars attendent la classe. Tu vas à Berne et tu ne veux pas te tromper de véhicule.",
+    "sha256Png": "fb13e4509c6e4434c0a84ea4603c557518c8ca0b8fa0eb9cdfa39b1abd84f697"
+  },
+  "a1-l17": {
+    "lesson": "a1-l17",
+    "title": "Vérifier un vol",
+    "scene": "À l’aéroport, deux vols vont à Bruxelles. Tu cherches le vol direct du matin.",
+    "sha256Png": "0413468a715cb08c825bd4a9236812c91d2526c7cae1853fd209c5ad1eb81efa"
+  },
+  "bagages": {
+    "lesson": "a1-l17",
+    "title": "Enregistrer et retrouver ses bagages",
+    "scene": "À l’arrivée, ton sac est là, mais ta valise manque sur le tapis.",
+    "sha256Png": "6ebe25897bae63e99e18dc4f431b48306cf1ccb66b403d877744b18ea90750b0"
+  },
+  "formalites": {
+    "lesson": "a1-l17",
+    "title": "Préparer ses documents de voyage",
+    "scene": "À Genève, ton nom est mal écrit sur la réservation. Au guichet, on te demande ton pays de départ et ta destination.",
+    "sha256Png": "f7285faf2405770bcd07f920a8c385bb74b4210e98af37ebc180f0ee91920e5e"
+  },
+  "a1-l18": {
+    "lesson": "a1-l18",
+    "title": "Réserver une chambre",
+    "scene": "À l’hôtel, vous êtes deux pour deux nuits. Une personne ne peut pas monter les escaliers.",
+    "sha256Png": "9ec9422238e84239bd43533167705eb969b27a7894a6b6d7f4af1d23f1c13f92"
+  },
+  "pension": {
+    "lesson": "a1-l18",
+    "title": "Choisir une formule de séjour",
+    "scene": "Au camping, tu réserves un chalet. Vous partez en randonnée chaque midi.",
+    "sha256Png": "7e8f30b6ecd7d15ac986c6bdd1666a97d9214a2a60e0de30a277d9b1bf047c02"
+  },
+  "chambre": {
+    "lesson": "a1-l18",
+    "title": "Décrire la chambre",
+    "scene": "Tu as quitté ton hôtel à Loèche-les-Bains. Dans le car, tu ne trouves plus tes lunettes. Appelle la réception.",
+    "sha256Png": "e3c250731813c4c917b7703799ac75b69d6591620ef91f6059e09aa621e138ce"
+  },
+  "paysages": {
+    "lesson": "a1-l18",
+    "title": "Explorer les paysages suisses",
+    "scene": "À l’office du tourisme de Champex-Lac, tu cherches une balade courte près de l’eau. Tu voyages avec une personne qui marche peu.",
+    "sha256Png": "6205e2b7d869478977ee5c1deb1803c4de32ea5e1cf286856b7edd03c34ffaaa"
+  },
+  "meteo": {
+    "lesson": "a1-l24",
+    "title": "Quel temps fait-il ?",
+    "scene": "Vous prévoyez une promenade, mais le temps change entre le matin et l’après-midi.",
+    "sha256Png": "28fcce0aea66345e6ace3477ff79a6a6a41897829f981eee783281f6756aff80"
+  },
+  "a1-l19": {
+    "lesson": "a1-l19",
+    "title": "Proposer une activité sportive",
+    "scene": "Ton amie veut reprendre le sport. Vous cherchez une activité possible samedi matin.",
+    "sha256Png": "6295be86a4590ed1d27919146f4754b450d95234ee31c65ab27890237c943d48"
+  },
+  "a1-l20": {
+    "lesson": "a1-l20",
+    "title": "Inviter à un spectacle",
+    "scene": "Vous avez deux invitations pour le festival. Il faut choisir un spectacle et un lieu de rendez-vous.",
+    "sha256Png": "c7f8c1b52a63491ef3b50ec4b7ffc08d2a80a2ec418dfbf28c9db8b19728a3f1"
+  },
+  "musees": {
+    "lesson": "a1-l20",
+    "title": "Organiser une visite au musée",
+    "scene": "Deux expositions sont ouvertes. Tu cherches une visite guidée pour un petit groupe.",
+    "sha256Png": "b583d588f636ac751feac522b68e0f0068bc716d6d1b71ef9ee936ed02b31185"
+  },
+  "lieuxCulturels": {
+    "lesson": "a1-l20",
+    "title": "Trouver le lieu de la sortie",
+    "scene": "À Sion, le cinéma et le théâtre donnent sur la même place. Ton ami attend devant le mauvais bâtiment. Aide-le à te rejoindre.",
+    "sha256Png": "38581c3583d591f8b5fa73b4e516d053312a768681a54dc264bdc3379ef108cd"
+  },
+  "artistes": {
+    "lesson": "a1-l20",
+    "title": "Rencontrer les artistes",
+    "scene": "À la fête de la musique à Monthey, des artistes rencontrent le public. Tu veux essayer un instrument avec une amie.",
+    "sha256Png": "bdf500f2df790426394f11bd17d3dc2616ad00ae9f6920321ac7e79ed6ca1c43"
+  },
+  "a2-l01": {
+    "lesson": "a2-l01",
+    "title": "Comparer deux offres",
+    "scene": "À Sion, ton lave-linge est en panne. Tu as 200 francs et tu ne peux pas transporter la machine.",
+    "sha256Png": "62849bc2e078352e41aacf84c96e38faa1cd4616c1a03da20ba0dbe966870d7f"
+  },
+  "achatA2": {
+    "lesson": "a2-l01",
+    "title": "Acheter en magasin",
+    "scene": "Tu as acheté une lampe à Martigny. La couleur indiquée sur la boîte ne correspond pas à ta commande.",
+    "sha256Png": "8d8c3792121ae0d98355e219f5f373874f8a3ea08aa6261d5fe3d6fd10fa70b9"
+  },
+  "paiementA2": {
+    "lesson": "a2-l01",
+    "title": "Choisir un moyen de paiement",
+    "scene": "À la caisse, ta carte est refusée. Il te reste un billet de 50 francs pour un achat de 38 francs.",
+    "sha256Png": "2c8df36963be1e770a03b98304da53d7b4dbc49d6ae2a2ec96eb39ff275af5df"
+  },
+  "livraisonA2": {
+    "lesson": "a2-l01",
+    "title": "Recevoir un colis",
+    "scene": "Tu n’étais pas chez toi à la livraison. Tu dois retrouver le colis avant la fin du délai.",
+    "sha256Png": "c201f6982c35b517208f3770df75c898e270b096bd9ea60704f242b3f82e7a03"
+  },
+  "savA2": {
+    "lesson": "a2-l01",
+    "title": "Faire réparer ou retourner un achat",
+    "scene": "Ton nouveau téléphone ne s’allume plus. Le service après-vente doit retrouver ta commande.",
+    "sha256Png": "7959011f0e79110a62399498e056d5c40186a0138fb9e96b254a5d2fafe1d870"
+  },
+  "autoA2": {
+    "lesson": "a2-l02",
+    "title": "Se déplacer en voiture",
+    "scene": "Tu dois rejoindre Sierre en voiture. Le tunnel est fermé. Une collègue t’attend sur un parking.",
+    "sha256Png": "00e365d3d1b1efe061ad540b37158afbb9338f4dff145b81dc2a82233278c9c6"
+  },
+  "a2-l02": {
+    "lesson": "a2-l02",
+    "title": "Les transports en commun",
+    "scene": "Tu viens d’arriver à Lausanne. Le métro est interrompu. Tu dois prévenir une amie du changement de trajet.",
+    "sha256Png": "8231b0aeaf4cb91318fa2f176797bbd23451badab93d9c73e082329cbfd69c0e"
+  },
+  "locationAutoA2": {
+    "lesson": "a2-l02",
+    "title": "Louer un véhicule",
+    "scene": "À Martigny, tu dois transporter un meuble. La petite voiture coûte moins cher, mais le meuble risque de ne pas entrer.",
+    "sha256Png": "533d2dfa2973cb4f2144d2118d984636dc10eb835e380e4daf83e9260815aa99"
+  },
+  "a2-l03": {
+    "lesson": "a2-l03",
+    "title": "Trouver une location",
+    "scene": "Tu cherches un logement près de la gare de Sierre. Tu travailles le matin. Tu peux consacrer 1 100 francs par mois au loyer et aux charges.",
+    "sha256Png": "30199bc420a6f4559a8c7e00ebd8238af0d5c99ab4b57b4fd53d5b1014e368c0"
+  },
+  "visiteA2": {
+    "lesson": "a2-l03",
+    "title": "Visiter un appartement",
+    "scene": "Tu visites un logement à Monthey. Tu as besoin d’un endroit calme pour étudier et d’une pièce pour ranger ton vélo.",
+    "sha256Png": "c1848122231e90ac8f91b0c93c92f5fa1cc81a378074a3affcdbab1107a3c6b5"
+  },
+  "demenagementA2": {
+    "lesson": "a2-l03",
+    "title": "Organiser un déménagement",
+    "scene": "Samedi, tu vas changer de logement à Bulle. L’ascenseur est réservé une heure et un ami doit partir tôt.",
+    "sha256Png": "65a25c68e4236284456af6a12703d30e2dfffd3fdecab4bd6ec21fde20e55e51"
+  },
+  "a2-l04": {
+    "lesson": "a2-l04",
+    "title": "Annoncer son arrivée à la commune",
+    "scene": "Tu viens d’emménager en Valais. Le contrôle des habitants de ta nouvelle commune t’a envoyé une convocation. En France, on parle souvent de la mairie.",
+    "sha256Png": "c681e8617c0c3d08e979634de6c34a47cf851551dec2998cb6ac4533624512d8"
+  },
+  "sejourA2": {
+    "lesson": "a2-l04",
+    "title": "Renouveler un titre de séjour",
+    "scene": "Ton permis de séjour arrive à échéance. Tu as reçu une lettre du service compétent. Les documents et les délais de cet exercice sont fictifs.",
+    "sha256Png": "523aec90de03542fa0bc893ea70bfe4d43d43825a704a2ab94095e0a938aa357"
+  },
+  "banqueA2": {
+    "lesson": "a2-l04",
+    "title": "Ouvrir et utiliser un compte",
+    "scene": "Tu as demandé un rendez-vous à la banque. Un document manque. Tu dois faire préciser ce que tu peux apporter.",
+    "sha256Png": "f8cbadd70d083b0a15eb2f1a97e82ee4e5c8db84be2f0458387cbe62ac8cb646"
+  },
+  "forfaitA2": {
+    "lesson": "a2-l04",
+    "title": "Choisir un abonnement de téléphone",
+    "scene": "Ton abonnement de téléphone coûte habituellement 24 francs. Ce mois-ci, la facture indique 34 francs. Tu veux comprendre la différence.",
+    "sha256Png": "78c9e313c2b3b06136a8b613c543870670d1e782656f62ebf60a7fba2ec886be"
+  },
+  "reportageA2": {
+    "lesson": "a2-l05",
+    "title": "Le reportage au marché",
+    "scene": "Une équipe doit filmer deux producteurs avant la fin du marché.",
+    "sha256Png": "fea3b457af14a864372d86512267af7bc48292793228eb1f127e8ff91966b21d"
+  },
+  "a2-l05": {
+    "lesson": "a2-l05",
+    "title": "L’exposition déplacée",
+    "scene": "Deux élèves ont des annonces différentes pour la même exposition.",
+    "sha256Png": "de937e3ccac0c5d21fd0b46202040624bcc59bcdbeff0bdcb482941871a2340d"
+  },
+  "piqueNiqueA2": {
+    "lesson": "a2-l06",
+    "title": "Pique-nique entre amis",
+    "scene": "Tu invites une amie au bord de la rivière samedi midi.",
+    "sha256Png": "82e08da6889131d7d5c803248dd5fe6ffae54d3fb58c0aab3e5c7107958646cc"
+  },
+  "a2-l06": {
+    "lesson": "a2-l06",
+    "title": "Répondre au comité",
+    "scene": "Le comité invite la classe au parc du Lac. Tu ne pourras venir qu’à midi.",
+    "sha256Png": "6da785b2cdbf2bbad29c7541cdee88b4c3faebe9ee455c9942232bcc0c4477cb"
+  },
+  "salsaA2": {
+    "lesson": "a2-l07",
+    "title": "Premiers pas de salsa",
+    "scene": "Tu veux apprendre la salsa mais tu n’as pas de partenaire.",
+    "sha256Png": "18bd88c26ccd73c05cf230598c0ae1d424e86774048dc6227a60a48f3d04b9d7"
+  },
+  "a2-l07": {
+    "lesson": "a2-l07",
+    "title": "Le café des langues",
+    "scene": "Une personne qui débute en français hésite entre deux rencontres.",
+    "sha256Png": "58118645949a86fcfbbd21224857716a69644fe457d75fa953d189c992fd84c5"
+  },
+  "preparatifsA2": {
+    "lesson": "a2-l08",
+    "title": "Préparer la fête",
+    "scene": "La salle est libre dès 15 h. La fenêtre est trop haute pour les guirlandes.",
+    "sha256Png": "a1a868ac25a959ee8d10f577a15b04c7967872e4013885fa3503fe4e37e08bec"
+  },
+  "a2-l08": {
+    "lesson": "a2-l08",
+    "title": "Réserver une salle",
+    "scene": "Il faut réunir 24 personnes vendredi pour 80 francs au maximum.",
+    "sha256Png": "cf5cb00b92ea4a5f0fd76f11bc927df1b76b52d19bd07d95b6512fb540543e76"
+  },
+  "venteLivresA2": {
+    "lesson": "a2-l09",
+    "title": "La vente de livres",
+    "scene": "L’école vend des livres pour financer une sortie en juin.",
+    "sha256Png": "f62dc3224d3131ba123728bf5f4b75e9ab65b6eb8bd21041c85b3b1c84d59d15"
+  },
+  "a2-l09": {
+    "lesson": "a2-l09",
+    "title": "L’aide aux devoirs",
+    "scene": "Tu accompagnes un enfant qui a du mal à faire ses devoirs.",
+    "sha256Png": "e2ca8e15fe82298442d8f55b4674e30841ea5a5a18919f998600d9ff632a6537"
+  },
+  "collecteA2": {
+    "lesson": "a2-l10",
+    "title": "Trier les vêtements",
+    "scene": "L’association cherche des bénévoles pour préparer des cartons.",
+    "sha256Png": "af1ce5e3b74fe620d6b201401c48ebdbaf3bb75aab79d19232348ebc084b6899"
+  },
+  "a2-l10": {
+    "lesson": "a2-l10",
+    "title": "Proposer un don",
+    "scene": "Une famille veut donner son vélo, ses livres et deux chaises.",
+    "sha256Png": "f7c1ebb7dce05c3835bb1a0fc316042c52d670c2b553e6a1a4510f37113a0c93"
+  },
+  "menuVegetarienA2": {
+    "lesson": "a2-l11",
+    "title": "Le menu végétarien",
+    "scene": "Un client ne peut pas lire les petits caractères de la carte.",
+    "sha256Png": "36f0d0b5227eec06ca51fec6c6548c74455e57eb471fff30a23048fb9e4bb548"
+  },
+  "a2-l11": {
+    "lesson": "a2-l11",
+    "title": "Déjeuner en une heure",
+    "scene": "Ton groupe est libre de midi à 13 h et une personne ne mange pas de viande.",
+    "sha256Png": "07d20545411a52fccea21766fd49f2dbb202e8640c37e600305b9869b0a83cbf"
+  },
+  "poterieA2": {
+    "lesson": "a2-l12",
+    "title": "Atelier de poterie",
+    "scene": "Il manque une information sur ton formulaire de poterie.",
+    "sha256Png": "d7b1f5ebc0ff7b323d07e71aafad4769a8e99d69b47ab12205cc97a846e09b82"
+  },
+  "a2-l12": {
+    "lesson": "a2-l12",
+    "title": "Essayer la peinture",
+    "scene": "Tu veux faire une activité après les cours avec du matériel prêté.",
+    "sha256Png": "50d314a262b075c45a54b9742cde89ae24f459858142ad8c717dc3779c90a26b"
+  },
+  "saladeA2": {
+    "lesson": "a2-l13",
+    "title": "Cuisiner entre amis",
+    "scene": "Karim et Alex préparent une salade pour des amis. Leur couteau coupe mal.",
+    "sha256Png": "8e1abba0e57add176f99749c30003d850c1ba57046790072263d373fe86c4b06"
+  },
+  "a2-l13": {
+    "lesson": "a2-l13",
+    "title": "Une sortie au calme",
+    "scene": "Ton frère préfère les petits groupes et les activités calmes.",
+    "sha256Png": "12dd24486b22aace284a2e6676b06e4b7b0878fcf8d42c15c056e3dd709f7d70"
+  },
+  "sentierA2": {
+    "lesson": "a2-l14",
+    "title": "Du bateau au sentier",
+    "scene": "Vous souhaitez rejoindre une île mais les places sont limitées.",
+    "sha256Png": "005a87a48ebf82e87f63b837b093e937162722f224f6df1725f9e42176aff99d"
+  },
+  "a2-l14": {
+    "lesson": "a2-l14",
+    "title": "Vacances sous la pluie",
+    "scene": "Une famille de quatre personnes hésite entre la plage et le musée.",
+    "sha256Png": "6dec7d7f50dd2624fb72ad52a28a2ef529ca55b44c21254806f89b78e64a9329"
+  },
+  "gardeA2": {
+    "lesson": "a2-l15",
+    "title": "Le cabinet de garde",
+    "scene": "Lina a mal à la gorge et son médecin est absent.",
+    "sha256Png": "1299ed3ed627e73c996ef7488bd854efc2cdf7c53e9cce7d7bd562df583b2d12"
+  },
+  "a2-l15": {
+    "lesson": "a2-l15",
+    "title": "Chez le dentiste",
+    "scene": "Nora a mal à une dent. Elle ne peut venir que le matin.",
+    "sha256Png": "074ed210066514674091515bc85cf18e16abcfa97e873891a1616e72a48624fa"
+  },
+  "parcoursSanteA2": {
+    "lesson": "a2-l16",
+    "title": "Courir dans le parc",
+    "scene": "Karim courait seul. Il veut rejoindre ses amis malgré la fermeture d’un sentier.",
+    "sha256Png": "4826bae12ade198daa62c871b01e1fbd1d9a5b8fc00a50bb279a226ae448d9ad"
+  },
+  "a2-l16": {
+    "lesson": "a2-l16",
+    "title": "Changer d’entraînement",
+    "scene": "Tu finis à 18 h et le cours du jeudi commence plus tôt.",
+    "sha256Png": "1049017001ecfa717e62c87910493f3c1b5251f0bd3d2b9c421e7e6b8f8e2753"
+  },
+  "coursesA2": {
+    "lesson": "a2-l17",
+    "title": "Les courses pour quatre",
+    "scene": "Deux amis préparent une soupe et un dessert pour quatre personnes.",
+    "sha256Png": "e3c19e11b6bc38d1a23b29a3c3e5e8ed9bcd7b0fc3a0beff449d484de8aeefc6"
+  },
+  "a2-l17": {
+    "lesson": "a2-l17",
+    "title": "Vérifier les ingrédients",
+    "scene": "Tu dois éviter les noix. La recette de la salade vient de changer.",
+    "sha256Png": "35b9ecfdc8450ea80b783e9196611d254ba5e16ae2ae9ee216def7f8d0145a37"
+  },
+  "loyersA2": {
+    "lesson": "a2-l18",
+    "title": "Comparer deux loyers",
+    "scene": "Tu hésites entre une maison au village et un appartement en ville.",
+    "sha256Png": "487ebc0f3d3e7bdf44a312f4eb16519d8623b28e78c00678fcfcf910812b0e25"
+  },
+  "a2-l18": {
+    "lesson": "a2-l18",
+    "title": "Le temps de trajet",
+    "scene": "Tu recherches un lieu calme à moins de 25 minutes du centre.",
+    "sha256Png": "1f75227ffabdfb7bda88c2ebe01bdcbd9bd28d3a39a4afc843777e850a4dcd66"
+  },
+  "pauseA2": {
+    "lesson": "a2-l19",
+    "title": "Une pause avant de parler",
+    "scene": "Karim veut préparer sa première phrase mais il y a du bruit dans la rue.",
+    "sha256Png": "1e4af418ec288072c7c218a1600d25612bd85d15c39f5464c7a535e99abbe318"
+  },
+  "a2-l19": {
+    "lesson": "a2-l19",
+    "title": "Demander un lieu calme",
+    "scene": "Ton exposé est à 14 h. Tu cherches une salle calme pour répéter.",
+    "sha256Png": "750f18bfa60f976023ec4cb8e9415b6462cc71c10ff4fe5da2555ac600415b01"
+  },
+  "orientationA2": {
+    "lesson": "a2-l20",
+    "title": "Changer de métier",
+    "scene": "Sara voudrait essayer la vente et la couture avant de choisir.",
+    "sha256Png": "afaf30dfec12ad1691476815f57893a7fa246376f7b0ef3077e7150386dc8223"
+  },
+  "a2-l20": {
+    "lesson": "a2-l20",
+    "title": "Une formation du soir",
+    "scene": "Tu veux apprendre le graphisme sans quitter ton travail.",
+    "sha256Png": "b5045955e2a386a22918cce4cbf50dc06a9c13ff8b354fb49696cf22034e4393"
+  },
+  "boulangerieA2": {
+    "lesson": "a2-l21",
+    "title": "Un stage en boulangerie",
+    "scene": "Lina aimerait découvrir le travail en boulangerie. Elle ne voit plus les places disponibles.",
+    "sha256Png": "4bcc31ebf8eabdff3e1a35416e1ce0e5e2fbe82dbf2b35d212e7212c008ede90"
+  },
+  "a2-l21": {
+    "lesson": "a2-l21",
+    "title": "Une offre pour débuter",
+    "scene": "Tu débutes et tu es libre uniquement le matin. Deux offres sont affichées.",
+    "sha256Png": "c87bb25dbcb573df8e205e020e7553db460cbad3108f435bd4e2ffe32d48bcaa"
+  },
+  "candidatureA2": {
+    "lesson": "a2-l22",
+    "title": "Envoyer son CV",
+    "scene": "Le site de recrutement est fermé et le clavier de Karim est bloqué.",
+    "sha256Png": "47539669d62da03697dfbebf9993a153befe3a0ced0912b07f5bc058adf13dd1"
+  },
+  "a2-l22": {
+    "lesson": "a2-l22",
+    "title": "Postuler à l’accueil",
+    "scene": "Tu as aidé à la bibliothèque et tu postules à l’accueil du centre.",
+    "sha256Png": "75b8589205e63557b0b24c90832fc819483d3d44db9b8cbe6bfd3ae59ce72a05"
+  },
+  "creationA2": {
+    "lesson": "a2-l23",
+    "title": "Présenter une création",
+    "scene": "Sara a un entretien en boutique et la photo de sa robe est floue.",
+    "sha256Png": "436d1f54f4de66c5b4b1bde0331e2de4f913eea5f37f7accdb20a53bf17f40f7"
+  },
+  "a2-l23": {
+    "lesson": "a2-l23",
+    "title": "Comprendre son salaire",
+    "scene": "En entretien, tu dois présenter deux expériences et vérifier le salaire annoncé.",
+    "sha256Png": "1a4029a6fb535e6107aca860ee87915d38fc2d57a07c4133f9b6347469a99153"
+  },
+  "depotA2": {
+    "lesson": "a2-l24",
+    "title": "Premier jour au dépôt",
+    "scene": "Lina arrive au dépôt à 8 h avec son nouveau badge.",
+    "sha256Png": "409285126a7f3d60a99cf1079f170dcd2782c7a5d659fc1ef7d9b4392d34dedd"
+  },
+  "a2-l24": {
+    "lesson": "a2-l24",
+    "title": "Échanger un horaire",
+    "scene": "Alex souhaite travailler vendredi soir à la place de Lou.",
+    "sha256Png": "4469282b659a02a27d18457dfdb91b7a886259f6284dc53d2f3efcd88d1859bb"
+  }
+}

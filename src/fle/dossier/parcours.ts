@@ -25,9 +25,9 @@ export type Part = keyof typeof parts
 export type Options = {
   part: Part | 'all', advanced?: boolean, track?: number, words?: Word[],
   group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
-  training?: Training, view?: 'lexique' | 'match' | 'practice',
+  training?: Training, oralCards?: boolean, view?: 'lexique' | 'match' | 'practice',
 }
-export type Step = { session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step) {

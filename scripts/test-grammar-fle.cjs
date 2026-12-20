@@ -1556,7 +1556,11 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
       assert.equal(new Set(pool.map(w => w.word)).size, pool.length)
       assert.ok(vocabulary(lesson,unit).every(word => pool.some(w => w.word === word.word)))
       const config = buildTopicWorksheetPages(domain, { ...initial, topic, exerciseType }, () => ({}))
-      const pages = buildWorksheets(config, 11).map(sheet => sheet.items[0].flePage.dossier)
+      const generated = buildWorksheets(config, 11)
+      const pages = generated.map(sheet => sheet.items[0].flePage.dossier).filter(face => !face.cardSide)
+      const oral = generated.filter(sheet => sheet.items[0].flePage.dossier.part === 'PO')
+      assert.deepEqual(oral.map(sheet => sheet.items[0].flePage.dossier.cardSide), [undefined, 'recto', 'verso'], unit)
+      assert.equal(new Set(oral.map(sheet => sheet.configIndex)).size, 1)
       assert.equal(config.length, pages.length)
       assert.ok(pages.every(face => face.unit === unit))
       assert.deepEqual([...new Set(pages.map(face => face.part))], [
@@ -1702,7 +1706,7 @@ test('FLE · les pages de mots du même dossier partagent la sélection, chaque 
     const exerciseType = fleTypes.find(t => t.id === activity)?.id ?? fleTypes.find(t => t.topic === topic).id
     const create = () => buildTopicWorksheetPages(domain, { ...defaultPage(domain), topic, exerciseType }, () => ({}))
     const render = (face, correction) => renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
-    const faces = pages => buildWorksheets(pages, 42).map((sheet, i) => {
+    const faces = pages => buildWorksheets(pages, 42).filter(sheet => !sheet.items[0].flePage.dossier.cardSide).map((sheet, i) => {
       assert.equal(sheet.configIndex, i)
       return sheet.items[0].flePage.dossier
     })
@@ -1791,4 +1795,55 @@ test('FLE · le lexique pilote aussi les activités individuelles et le premier 
       }
     }
   }
+})
+
+test('FLE A1 et A2 · trois cartes à découper pour chaque situation, même après échange des rôles', () => {
+  const { dossierSteps } = load(root + '/src/fle/dossier/worksheet')
+  const { unitTitles, chapter } = load(root + '/src/fle/dossier/parcours')
+  const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+  const { rolePlay } = load(root + '/src/fle/dossier/RoleCards')
+  const files = new Set()
+  for (const lesson of courses) {
+    for (const [unit] of unitTitles('fle-' + lesson.id) ?? [[lesson.id]]) {
+      const { roles, situation } = chapter(unit)
+      const options = { part:'PO' }
+      const steps = dossierSteps(lesson, unit, options)
+      const single = dossierSteps(lesson, unit, { ...options, oralCards:false })
+      assert.deepEqual(steps.map(s => s.cardSide), [undefined, 'recto', 'verso'], unit)
+      assert.deepEqual(single, [steps[0]])
+      const face = { ...steps[0], unit, options }
+      const render = (current, correction = false) => renderToStaticMarkup(React.createElement(Dossier,
+        { lesson, face:current, correction }))
+      assert.equal(render(face), render({ ...face, options:{...options, oralCards:false} }))
+      const initial = rolePlay(lesson, face)
+      assert.equal(initial.situation, situation)
+      const image = fs.readFileSync(root + '/public' + initial.src)
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP')
+      assert.ok(image.includes(Buffer.from('ALPH')), unit)
+      files.add(createHash('sha256').update(image).digest('hex'))
+      for (const draw of [0, 1]) {
+        const current = { ...face, options:{ ...options, draw } }
+        const play = rolePlay(lesson, current)
+        assert.equal(play.src, initial.src)
+        assert.deepEqual(play.actors.map(a => a.task), roles)
+        const letters = draw ? ['B','A'] : ['A','B']
+        assert.deepEqual(play.actors.map(a => a.letter), letters)
+        for (const actor of play.actors) {
+          assert.ok(actor.name && actor.cue)
+          for (const n of [actor.x, actor.y, actor.dotX, actor.dotY]) assert.ok(n > 0 && n < 100, unit)
+        }
+        for (const cardSide of ['recto','verso']) {
+          const card = { ...current, cardSide }
+          const html = render(card)
+          assert.equal(html, render(card, true))
+          const order = Array.from(html.matchAll(/class="rc-person"[^>]*data-letter="([AB])"|data-letter="([AB])" class="rc-person"/g), m => m[1] ?? m[2])
+          assert.deepEqual(order, cardSide === 'recto' ? letters : letters.slice().reverse())
+          assert.equal((html.match(/<section /g) ?? []).length, 3)
+          assert.equal((html.match(/<img /g) ?? []).length, cardSide === 'recto' ? 3 : 0)
+          assert.equal((html.match(/class="rc-task"/g) ?? []).length, cardSide === 'recto' ? 0 : 2)
+        }
+      }
+    }
+  }
+  assert.equal(files.size, Object.keys(require('../src/fle/dossier/oral-art.json')).length)
 })
