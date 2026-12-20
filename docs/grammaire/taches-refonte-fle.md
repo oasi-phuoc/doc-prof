@@ -28,7 +28,7 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 - [x] **A1.16 · Tu vas où ?** — Train · Voiture · Car
 - [x] **A1.17 · J’ai un vol pour Bruxelles.** — Voyage et formalités · Objets du voyage · Aéroport
 - [x] **A1.18 · On voudrait réserver pour 2 nuits.** — Hôtel et camping · Équipement d’une chambre · Paysage et nature
-- [ ] **A1.19 · Il fait beau, on fait du vélo !** — Sports · Météo · Saisons
+- [x] **A1.19 · Il fait beau, on fait du vélo !** — Sports · Météo · Saisons
 - [ ] **A1.20 · On va voir ce spectacle ?** — Lieux culturels · Activités culturelles · Artistes
 
 ## A2 · Après les dossiers A1

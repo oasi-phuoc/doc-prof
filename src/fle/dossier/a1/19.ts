@@ -1,4 +1,5 @@
-import { card } from '../../vocabulaire/cartes'
+import { card, illustrated } from '../../vocabulaire/cartes'
+import type { Task } from '../pratique'
 import type { Unit } from './index'
 
 export const lesson19 = {
@@ -177,4 +178,136 @@ export const lesson19 = {
       ],
     ],
   },
+  'saisons': {
+    title: 'Choisir une activité selon la saison',
+    cards: [
+      card('le printemps', 'temps-calendrier/printemps'),
+      card('l’été', 'temps-calendrier/été'),
+      card('l’automne', 'temps-calendrier/automne'),
+      card('l’hiver', 'temps-calendrier/hiver'),
+      card('la neige', 'meteo/neige'),
+      card('le soleil', 'meteo/soleil'),
+      illustrated('saison', 'journee/saison'),
+    ],
+    goal: 'Je peux dire quand pratiquer une activité et proposer une autre saison.',
+    situation: 'Un ami veut skier à Ovronnaz en juillet. Tu consultes le programme de la station et tu lui proposes une autre sortie.',
+    material: 'Quatre cartes de saison et les douze mois de l’année.',
+    heading: 'Au printemps, en été',
+    rule: 'On dit au printemps, en été, en automne et en hiver. Pour parler du sport, dis faire du ski, de la randonnée ou de l’escalade.',
+    phrases: [
+      ['Tu fais quoi au printemps ?', 'Je fais du vélo.'],
+      ['Et en été ?', 'On fait de la natation.'],
+      ['Vous sortez en automne ?', 'Oui, on fait de la randonnée.'],
+      ['Et en hiver ?', 'Je fais du ski.'],
+    ],
+    exercises: [
+      ['… printemps, on fait du vélo.', 'Au', 'En'],
+      ['… été, je nage au lac.', 'En', 'Au'],
+      ['En janvier, tu fais … ski.', 'du', 'de la'],
+      ['En automne, nous faisons … randonnée.', 'de la', 'du'],
+      ['En hiver, elle fait … escalade en salle.', 'de l’', 'du'],
+    ],
+    practice: [
+      ['Après l’hiver, quelle saison commence ?', 'Le printemps.'],
+      ['En Suisse, en quelle saison est le mois de juillet ?', 'En été.'],
+      ['Les feuilles tombent en octobre. Quelle est la saison ?', 'L’automne.'],
+      ['Que faut-il sur la piste pour skier ?', 'De la neige.'],
+    ],
+    roles: ['Tu passes une semaine à Ovronnaz en juillet. Tu aimerais skier. Demande une autre idée si les pistes sont fermées.', 'Le ski est possible en hiver. En juillet, propose une randonnée le matin et une baignade aux bains après le repas.'],
+    example: 'Je fais du vélo.',
+    dialogue: [
+      'Je prends mes skis pour juillet ?',
+      'Pour Ovronnaz ? Les pistes sont fermées !',
+      'Ah, on skie quand ?',
+      'En hiver. Tu aimes marcher ?',
+      'Oui, mais pas quand il fait trop chaud.',
+      'On part tôt le matin ?',
+      'Bonne idée. Et après le repas ?',
+      'On peut aller aux bains.',
+      'Alors je prends mon maillot.',
+      'Et tes chaussures de marche !',
+    ],
+    check: ['Je nomme les quatre saisons.', 'Je dis quel sport je pratique.', 'Je propose une autre activité et un moment précis.'],
+    transfer: 'Ton voisin veut nager dans le lac en janvier. Propose une solution en hiver et une en été.',
+    model: 'En hiver, allons à la piscine couverte. En été, on peut nager dans le lac.',
+    readings: [
+      [
+        'Carte du centre sportif',
+        'En hiver, la patinoire est ouverte le samedi matin. Au printemps, elle ferme. Les cours de vélo commencent en avril.',
+        [
+          ['Quand peut-on patiner en hiver ?', 'Le samedi matin.'],
+          ['À quelle saison ferme la patinoire ?', 'Au printemps.'],
+          ['Quel sport commence en avril ?', 'Le vélo.'],
+        ],
+        'Invite une amie à une activité du printemps et précise le mois.',
+        'Tu viens faire du vélo avec moi ? Les cours commencent en avril.',
+      ],
+      [
+        'Lettre du club de marche',
+        'Cette année, nous organisons deux week-ends en Valais. En mai, les familles suivent un chemin facile dans les vergers. En octobre, les adultes montent au refuge. Les enfants ne peuvent pas participer à cette deuxième sortie. Pour venir au printemps, inscrivez votre famille avant le 15 avril. Indiquez le nombre de marcheurs.',
+        [
+          ['Où marche-t-on en mai ?', 'Dans les vergers.'],
+          ['En quelle saison monte-t-on au refuge ?', 'En automne.'],
+          ['Qui peut y aller en octobre ?', 'Les adultes.'],
+          ['Quand inscrire une famille avec un enfant et pour quelle sortie ?', 'Avant le 15 avril, pour la marche de mai.'],
+        ],
+        'Tu viens avec tes deux enfants. Écris au club pour choisir une sortie. Justifie ton choix, indique le nombre de participants et demande le lieu de départ.',
+        'Je souhaite faire la marche de mai. Je viens avec mes deux enfants. La sortie d’octobre est réservée aux adultes. Nous sommes trois marcheurs. Où est le départ de la promenade ?',
+      ],
+    ],
+  },
 } satisfies Record<string, Unit>
+
+export const tasks19 = {
+  'a1-l19': {
+    title: 'Je trouve une activité à deux',
+    instruction: 'Tu es libre mercredi dès 15 h avec une amie. Vous voulez essayer un sport ensemble. Il vous faut deux places dans le même groupe.',
+    document: [
+      ['Sport', 'Jour', 'Début', 'Places'],
+      ['Natation', 'Mercredi', '14 h', '4'],
+      ['Yoga', 'Mercredi', '16 h', '1'],
+      ['Tennis', 'Mercredi', '17 h', '2'],
+      ['Escalade', 'Jeudi', '17 h', '3'],
+    ],
+    questions: [
+      ['Quelle activité commence trop tôt le mercredi ?', 'La natation.'],
+      ['Pourquoi écarter le yoga ?', 'Il reste une seule place.'],
+      ['Quel sport pouvez-vous faire ensemble ?', 'Du tennis.'],
+      ['Comment demander les places à l’accueil ?', 'Bonjour, il reste deux places pour le tennis à 17 h ?'],
+    ],
+  },
+  'meteo': {
+    title: 'Je change le programme de la sortie',
+    instruction: 'La classe veut faire du vélo pendant deux heures sans pluie. Le parcours est ouvert de 10 h à 16 h. Une salle est libre dès 14 h.',
+    document: [
+      ['Heure', 'Temps prévu', 'Vent'],
+      ['8 h à 10 h', 'Brouillard', 'Faible'],
+      ['10 h à 12 h', 'Soleil', 'Faible'],
+      ['12 h à 14 h', 'Pluie', 'Fort'],
+      ['14 h à 16 h', 'Orage', 'Fort'],
+    ],
+    questions: [
+      ['Quand y a-t-il du brouillard ?', 'De 8 h à 10 h.'],
+      ['À quelle heure commence la pluie ?', 'À midi.'],
+      ['Quand faire du vélo ?', 'De 10 h à midi.'],
+      ['Que peut-on proposer pour 14 h à la place du vélo ?', 'Du yoga dans la salle, par exemple.'],
+    ],
+  },
+  'saisons': {
+    title: 'Je prépare mon année de sport',
+    instruction: 'À Sion, le club prête du matériel pendant les périodes indiquées. Tu cherches une activité pour les vacances.',
+    document: [
+      ['Saison', 'Mois du stage', 'Activité', 'Prêt'],
+      ['Printemps', 'Avril', 'Vélo', 'Casque'],
+      ['Été', 'Juillet', 'Natation', 'Lunettes'],
+      ['Automne', 'Octobre', 'Randonnée', 'Bâtons'],
+      ['Hiver', 'Février', 'Ski', 'Skis'],
+    ],
+    questions: [
+      ['Quel sport est proposé en juillet ?', 'La natation.'],
+      ['Quand peux-tu emprunter des bâtons ?', 'En octobre, en automne.'],
+      ['Pour quelle activité le club prête-t-il un casque ?', 'Le vélo.'],
+      ['Comment inviter un ami au stage d’hiver ?', 'Tu viens faire du ski en février ?'],
+    ],
+  },
+} satisfies Record<keyof typeof lesson19, Task>

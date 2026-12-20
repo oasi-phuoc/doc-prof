@@ -445,6 +445,16 @@
       "/lib/audio/grammaire/co/sport/piste212.mp3"
     ]
   ],
+  "saisons": [
+    [
+      "tcf-delf-actif-a2-015-01",
+      "/lib/audio/tcf/co/delf-actif-a2/a2-015-01.mp3"
+    ],
+    [
+      "tcf-ss-a1-s9-co-4",
+      "/lib/audio/tcf/co/fetes/14-invitation-aller-à-la-montagne.mp3"
+    ]
+  ],
   "a1-l20": [
     [
       "tcf-delf-actif-a1-022-01",

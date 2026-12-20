@@ -1307,6 +1307,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **Les sports et la météo** · `a1-l19` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 119–124 · [Guide, p. 57–59](programme-fle-guides.pdf#page=57) · [Situation, p. 19](fiches-fle-eleves.pdf#page=19)
 
+**Dossiers disponibles** — Proposer une activité sportive · Adapter une sortie à la météo · Choisir une activité selon la saison.
+
 **Présentation** — Le groupe prévoit du vélo, mais le temps change. Il reste une activité en salle.
 
 #### Guide pédagogique · Adapter une activité sportive à la météo
