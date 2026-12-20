@@ -20,6 +20,14 @@ Dans **FLE A1 → 2. C’est qui ?**, choisir l’un des trois parcours ci-desso
 | Le portrait | Traits du visage et signes distinctifs | Être, avoir et porter | Demander des indices pour reconnaître quelqu’un à la gare |
 | Les vêtements et les accessoires | Sac oublié au vestiaire, vêtements et couleurs | Porter et l’accord des couleurs | Décrire le contenu d’un sac pour le récupérer |
 
+Dans **FLE A1 → 4. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les six mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Si on retire un mot de départ, les deux activités qui utilisent la liste complète disparaissent. Les pages de reconnaissance suivent la sélection.
+
+| Sous-thème A1.4 | Situation et lexique | Point de langue | Tâche pratique |
+| --- | --- | --- | --- |
+| L’adresse | Livraison, courrier, rue et localité | Introduire un nom et le reprendre | Remettre une adresse suisse dans l’ordre et vérifier le code postal |
+| Les types de logement | Recherche de logement et demande de visite | Un, une, des | Comparer trois annonces avec un budget et un besoin précis |
+| Les pièces et l’extérieur | Visite d’un appartement | Le, la, l’, les | Légender six espaces sur un plan et se repérer grâce aux meubles |
+
 Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi.
 
 | Sous-thème A1.6 | Situation et lexique | Point de langue | Tâche finale |
@@ -30,7 +38,7 @@ Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose s
 | Les animaux domestiques | Promenade et garde des animaux | Permission et interdiction | Expliquer un passage autorisé et une précaution |
 | Les règles de la classe | Premier cours et prise de parole | Impératif avec tu, vous et nous | Adapter deux consignes à un élève puis au groupe |
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1 et A1.2 ont chacune trois dossiers indépendants. A1.6 en a cinq. Les 52 parcours proposent 104 lectures et 64 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2 et A1.4 ont chacune trois dossiers indépendants. A1.6 en a cinq. Les 54 parcours proposent 108 lectures et 69 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 

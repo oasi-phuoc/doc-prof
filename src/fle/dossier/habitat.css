@@ -1,0 +1,13 @@
+.fle-dossier .fd-write { min-height:10mm; border-bottom:.3mm solid #6f8391; }
+.fle-dossier .fd-envelope {
+  position:relative; width:88%; margin:0 auto; border:.45mm solid #62768c;
+  padding:15mm 8mm 7mm 27%; border-radius:2mm;
+}
+.fle-dossier .fd-envelope::after {
+  content:""; position:absolute; right:5mm; top:4mm;
+  width:12mm; height:10mm; border:.6mm dotted #62768c;
+}
+.fle-dossier .fd-plan { width:100%; height:88mm; }
+.fle-dossier .fd-rooms { display:grid; grid-template-columns:1fr 1fr; gap:3mm 8mm; }
+.fle-dossier .fd-ads { display:grid; gap:3mm; }
+.fle-dossier .fd-ads section { padding:3mm; border:.35mm solid #aac1d3; border-radius:2mm; }

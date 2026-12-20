@@ -4,6 +4,7 @@ import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
 import { classList } from '../vocabulaire/identite'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { portrait } from '../vocabulaire/famille'
+import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 
 export type Word = { word: string, image?: string, audio?: string, note?: string }
@@ -16,7 +17,7 @@ export type Part = keyof typeof parts
 export type Options = {
   part: Part | 'all', advanced?: boolean, track?: number, words?: Word[],
 }
-export type Step = { part: Part, index: number, count: number }
+export type Step = { part: Part, index: number, count: number, application?: HomeUnit }
 export type Face = Step & { unit: string, options: Options }
 export function unitTitles(topic: string) {
   return subthemes[topic as keyof typeof subthemes]?.map(key => [key, intro[key].title] as const)
@@ -88,10 +89,14 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const words = options.words ?? defaults
   const pages = Math.ceil(words.length / 6)
   const practice = chapter(unit) && defaults.every(item => words.some(w => w.word === item.word))
+  const application = practice && Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
     const count = part === 'lexique' ? pages + Number(unit === 'nationalites')
-      : part === 'vocabulaire' ? pages + Number(!!practice)
+      : part === 'vocabulaire' ? pages + Number(!!practice) + Number(!!application)
       : part === 'theorie' || part === 'grammaire' ? chapter(unit) ? 1 : lesson.sheets.length : 1
-    return Array.from({ length: count }, (_, index) => ({ part, index, count }))
+    return Array.from({ length: count }, (_, index) => ({
+      part, index, count,
+      ...(part === 'vocabulaire' && index === count - 1 && application && { application }),
+    }))
   })
 }

@@ -1,3 +1,4 @@
+import { homeReadings } from './logement'
 import { immeubleTexts } from './immeuble'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { lessonBank } from '../enchante/bank'
@@ -9,6 +10,7 @@ export type Reading = {
 
 export type Text = [genre: string, text: string, questions: [string, string][], task: string, model: string]
 const first: Record<Intro, [Text, Text]> = {
+  ...homeReadings,
   ...immeubleTexts,
   identite: [
     ['Message à l’accueil', 'Bonjour, je m’appelle Nora Ali. J’ai dix-neuf ans. Sur mon badge, il y a un H à la fin de mon prénom. Pouvez-vous corriger mon badge ?',
@@ -75,8 +77,6 @@ const first: Record<Intro, [Text, Text]> = {
 const everyday: Record<string, Text> = {
   'a1-l03': ["Invitation", "Samedi, je prépare une soupe chez moi. Le repas commence à midi. Apporte un dessert. Tu peux venir avec un ami.",
     [["Quand mange-t-on ?","Samedi à midi."],["Que faut-il apporter ?","Un dessert."]], "Accepte et dis qui vient avec toi.", "Merci pour l’invitation. Je viens avec Ali. On apporte un gâteau."],
-  'a1-l04': ["Annonce de colocation", "Une chambre est libre au deuxième étage. Elle donne sur un jardin. La cuisine est commune. Les visites commencent mardi.",
-    [["Où est la chambre ?","Au deuxième étage."],["Quelle pièce partage-t-on ?","La cuisine."]], "Demande une visite et précise tes disponibilités.", "Je cherche une chambre. Je suis libre mardi. Puis-je visiter à 14 h ?"],
   'a1-l05': ["Note sur la porte", "La serrure est cassée. Utilisez la porte du jardin. Le serrurier arrive à onze heures.",
     [["Quelle porte utiliser ?","Celle du jardin."],["Quand vient le serrurier ?","À 11 h."]], "Préviens une voisine de la panne.", "La porte est bloquée. Passe par le jardin. Le serrurier arrive à onze heures."],
   'a1-l07': ["SMS du professeur", "Le cours de jeudi est annulé. On se retrouve vendredi à dix heures. Prenez vos cahiers.",

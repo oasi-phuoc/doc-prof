@@ -1,4 +1,5 @@
 import type { Course } from '@/grammaire/theory/fle/course'
+import { HomeTask } from './HomeTask'
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { chapter, parts, vocabulary, type Face, type Word } from './parcours'
 import { writing } from './ecrits'
@@ -84,7 +85,9 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
       </> : <><h2>Les mots à apprendre</h2><Cards list={list} words={words} exercise={false} correction={false}/></>
-      case 'vocabulaire': return list.length ? <>
+      case 'vocabulaire':
+        if (face.application) return <HomeTask unit={face.application} correction={correction}/>
+        return list.length ? <>
         <h2>Je retrouve les mots</h2><Cards list={list} words={words} exercise correction={correction}/>
         <section><h3>À deux</h3><p>Montre une image ou un indice. Ton partenaire dit le mot puis l’emploie dans une phrase. Changez de rôle.</p></section>
       </> : <>
@@ -108,7 +111,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <Questions correction={correction} rows={(first?.exercises ?? sheet.qcm).map(([prompt, answer, ...rest], i) => {
           const choices = [...rest]
           choices.splice((i + 1) % (rest.length+1), 0, answer)
-          return [prompt + '　(' + choices.join(' / ') + ')', prompt.replace('…', answer)]
+          return [prompt + '　(' + choices.join(' / ') + ')', prompt.replace('…', answer).replace(/’ /g, '’')]
         })}/>
         <section><h3>À toi</h3><p>{first?.transfer ?? sheet.objectif}</p>
           {correction ? <p className="fd-key">{first?.model ?? sheet.exemples[0].reponse.replace(/[[\]]/g,'')}</p> : <Lines count={2}/>}</section>

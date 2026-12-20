@@ -1154,7 +1154,12 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.equal(activity.category, 'Vocabulaire')
       }
       const words = vocabulary(lesson, unit)
+      const application = ['fle-a1-l04'].includes(topic)
       const { cards, title } = themeFor(unit)
+      for (const card of cards) {
+        assert.match(card.image, /\.webp$/)
+        assert.equal(fs.readFileSync(root + '/public' + card.image).toString('ascii',8,12), 'WEBP', card.word)
+      }
       const content = chapter(unit)
       assert.equal(content.title, title)
       assert.equal(words.length, 6)
@@ -1176,13 +1181,18 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.ok(advanced ? count >= 5 && count <= 7 : count >= 2 && count <= 3, reading.model)
         const options = { part:'all', advanced }
         const steps = plan(lesson, unit, options)
-        assert.equal(steps.length, 11)
+        assert.equal(steps.length, application ? 12 : 11)
+        assert.deepEqual(steps.filter(s=>s.application).map(s=>s.application), application ? [unit] : [])
         for (const step of steps) {
           const face = { unit, options, ...step }
           const render = correction => renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
           const student = render(false)
           const key = render(true)
           assert.doesNotMatch(student, /undefined|Corrigé|☑/)
+          if (step.application) {
+            assert.doesNotMatch(student, /fd-key/)
+            assert.match(key, /fd-key/)
+          }
           if (step.part === 'PE') {
             assert.ok(!student.includes(reading.model))
             assert.ok(key.includes(reading.model))
@@ -1192,7 +1202,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       const extra = [...words, cards[6]]
       const counts = list => plan(lesson, unit, { part:'all', words:list })
         .filter(s => s.part === 'lexique' || s.part === 'vocabulaire').map(s => s.part)
-      assert.deepEqual(counts(extra), ['lexique','lexique','vocabulaire','vocabulaire','vocabulaire'])
+      assert.deepEqual(counts(extra), ['lexique','lexique','vocabulaire','vocabulaire','vocabulaire',...(application ? ['vocabulaire'] : [])])
       assert.deepEqual(counts(extra.slice(1)), ['lexique','vocabulaire'])
     }
   }

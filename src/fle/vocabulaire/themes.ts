@@ -22,6 +22,7 @@ const notebook = card('le cahier', 'ecole-bureau/cahier')
 // Les six premières cartes alimentent la fiche et les exercices en situation.
 // Les suivantes sont disponibles dans le sélecteur du même sous-thème.
 export const thematicUnits = {
+  'fle-a1-l04': ['adresse', 'logements', 'a1-l04'],
   'fle-a1-l06': ['a1-l06', 'qualites', 'voisinage', 'animaux', 'vieClasse'],
 } as const
 
@@ -29,6 +30,53 @@ type Unit = typeof thematicUnits[keyof typeof thematicUnits][number]
 type Theme = { title: string, cards: ReturnType<typeof card>[] }
 
 export const themes: Record<Unit, Theme> = {
+  adresse: {
+    title: 'L’adresse', cards: [
+      card('la rue', 'ville/rue'),
+      card('la ville', 'ville/ville'),
+      card('l’enveloppe', 'argent-administration/enveloppe', 'transports/enveloppe'),
+      card('le colis', 'argent-administration/colis'),
+      card('la sonnette', 'maison/sonnette'),
+      card('l’étage', 'maison/etage'),
+      letterBox,
+      card('le village', 'ville/village'),
+      card('le rez-de-chaussée', 'maison/rez-de-chaussee'),
+      card('l’ascenseur', 'maison/ascenseur'),
+      card('l’escalier', 'maison/escalier', 'objets/escalier'),
+      card('la poste', 'ville/poste'),
+      card('le facteur', 'metiers/facteur'),
+    ],
+  },
+  logements: {
+    title: 'Les types de logement', cards: [
+      card('la maison', 'maison/maison'),
+      card('l’immeuble', 'ville/immeuble'),
+      card('l’appartement', 'maison/appartement'),
+      illustrated('studio', 'logement/studio'),
+      card('le chalet', 'maison/chalet'),
+      illustrated('pavillon', 'logement/pavillon'),
+      card('la cabane', 'maison/cabane'),
+      card('la ferme', 'animaux-ferme-compagnie/ferme', 'logement/ferme'),
+    ],
+  },
+  'a1-l04': {
+    title: 'Les pièces et l’extérieur', cards: [
+      card('le salon', 'maison/salon'),
+      card('la chambre', 'maison/chambre'),
+      card('la cuisine', 'maison/cuisine'),
+      card('la salle de bains', 'maison/salle-de-bain'),
+      card('le balcon', 'maison/balcon'),
+      card('le jardin', 'maison/jardin'),
+      illustrated('salle-a-manger', 'nourriture/salle-a-manger'),
+      illustrated('sous-sol', 'logement/sous-sol'),
+      card('les toilettes', 'maison/toilettes'),
+      card('le couloir', 'maison/couloir'),
+      card('le garage', 'maison/garage'),
+      card('la terrasse', 'ville/terrasse'),
+      card('la cave', 'maison/cave'),
+      card('le grenier', 'maison/grenier'),
+    ],
+  },
   'a1-l06': {
     title: 'L’immeuble',
     cards: [

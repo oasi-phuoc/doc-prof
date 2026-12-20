@@ -479,6 +479,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 ### 4. J’habite dans un appartement.
 
+**Dossiers dans le générateur** — [L’adresse, les types de logement, les pièces et l’extérieur](dossiers-fle.md). Chaque dossier propose deux écoutes au choix, deux niveaux d’écrit et une tâche pratique. Faire manipuler une enveloppe, comparer les loyers ou suivre le plan avant le jeu de rôles.
+
 **Le logement et l’adresse** · `a1-l04` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 29–34 · [Guide, p. 12–14](programme-fle-guides.pdf#page=12) · [Situation, p. 4](fiches-fle-eleves.pdf#page=4)
 
 **Présentation** — Le livreur ne trouve pas le bon appartement. La boîte porte deux noms.

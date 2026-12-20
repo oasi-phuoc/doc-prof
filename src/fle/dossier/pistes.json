@@ -81,6 +81,10 @@
     [
       "tcf-ss-a1-s50-co-2",
       "/lib/audio/tcf/co/logement/02-logement-description-de-l-appartement-2.mp3"
+    ],
+    [
+      "tcf-gram-co-communication-progressive-a1-066-extrait-1",
+      "/lib/audio/grammaire/co/communication-progressive-a1/piste-066-extrait-1.mp3"
     ]
   ],
   "a1-l05": [
@@ -357,6 +361,26 @@
     [
       "tcf-gram-co-integration-entreprise-a2-piste_187-extrait-1",
       "/lib/audio/grammaire/co/integration-entreprise/a2/piste_187.mp3"
+    ]
+  ],
+  "adresse": [
+    [
+      "tcf-a1-tpa-co-3",
+      "/lib/audio/tcf/co/travail/l-entretien-d-embauche.mp3"
+    ],
+    [
+      "tcf-a1j-s3-co-3",
+      "/lib/audio/tcf/co/magasins/la-reparation-du-telephone.mp3"
+    ]
+  ],
+  "logements": [
+    [
+      "tcf-ss-a1-s16-co-1",
+      "/lib/audio/tcf/co/maison/merci-bouquet-tulipes-1.mp3"
+    ],
+    [
+      "tcf-gram-co-bonjour-a12-017-extrait-1",
+      "/lib/audio/grammaire/co/bonjour/a12/piste-017-extrait-1.mp3"
     ]
   ]
 }

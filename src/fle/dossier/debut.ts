@@ -1,4 +1,5 @@
 import { thematicUnits } from '../vocabulaire/themes'
+import { homeLessons } from './logement'
 import { immeubleLessons } from './immeuble'
 
 export const subthemes = {
@@ -16,6 +17,7 @@ export type Lesson = {
 }
 
 export const intro: Record<Intro, Lesson> = {
+  ...homeLessons,
   ...immeubleLessons,
   identite: {
     title: 'L’identité',
