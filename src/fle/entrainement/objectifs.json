@@ -21,5 +21,10 @@
   "qualites": {"goal": "Accorder une qualité et donner un conseil", "changes": [["Mon voisin est gentil.", "Ma voisine", "Ma voisine est gentille."], ["Sois patient.", "vous, deux filles", "Soyez patientes."]]},
   "voisinage": {"goal": "Passer de la consigne à l’interdiction", "changes": [["Ouvre la porte.", "interdire", "N’ouvre pas la porte."], ["Bloquez le passage.", "interdire", "Ne bloquez pas le passage."]]},
   "animaux": {"goal": "Adapter une consigne au destinataire", "changes": [["Tiens ton chien.", "vous", "Tenez votre chien."], ["Ne touchez pas le chat.", "tu", "Ne touche pas le chat."]]},
-  "vieClasse": {"goal": "Passer de tu à vous à l’impératif", "changes": [["Ouvre ton livre.", "vous", "Ouvrez votre livre."], ["Éteignez vos téléphones.", "tu", "Éteins ton téléphone."]]}
+  "vieClasse": {"goal": "Passer de tu à vous à l’impératif", "changes": [["Ouvre ton livre.", "vous", "Ouvrez votre livre."], ["Éteignez vos téléphones.", "tu", "Éteins ton téléphone."]]},
+  "a1-l07": {"goal": "Interroger sur le moment", "changes": [["Quel jour as-tu cours ?", "heure", "À quelle heure as-tu cours ?"], ["À quelle heure viens-tu ?", "jour", "Quel jour viens-tu ?"]]},
+  "campus": {"goal": "Interroger sur une salle ou un étage", "changes": [["Dans quelle salle est le cours ?", "étage", "À quel étage est le cours ?"], ["À quel étage est le groupe ?", "salle", "Dans quelle salle est le groupe ?"]]},
+  "materiel": {"goal": "Demander un objet ou une personne", "changes": [["Tu cherches quoi ?", "une personne", "Tu cherches qui ?"], ["Tu attends qui ?", "une chose", "Tu attends quoi ?"]]},
+  "devoirs": {"goal": "Demander une date ou une quantité", "changes": [["Tu lis combien de pages ?", "livres", "Tu lis combien de livres ?"], ["Pour quand faut-il lire le texte ?", "finir le travail", "Pour quand faut-il finir le travail ?"]]},
+  "inscription": {"goal": "Choisir le mot interrogatif", "changes": [["Où déposez-vous le dossier ?", "moment", "Quand déposez-vous le dossier ?"], ["Quand faut-il signer ?", "lieu", "Où faut-il signer ?"]]}
 }

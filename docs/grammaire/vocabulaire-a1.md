@@ -45,3 +45,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.6 · J’habite dans un appartement. | 3 | 46 | 46–49 |
 | A1.7 · Ça ne marche pas ! | 3 | 46–49 | 47–49 |
 | A1.8 · Respectons notre immeuble ! | 5 | 41–47 | 47–49 |
+| A1.9 · Le cours commence à quelle heure ? | 5 | 46–47 | 47 |
