@@ -4546,6 +4546,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "nerveux": {
+      "text": "nerveux",
+      "src": "/lib/audio/vocabulaire/fle/e5d26cc539a86489-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AQFZJnbjxWOG4ksL5LjP",
+      "sha256": "e5d26cc539a86489eb64ffd4e6d934c99e7ab4ebd88de8a5db1485cdb39bbb01",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un chiffon": {
+      "text": "un chiffon",
+      "src": "/lib/audio/vocabulaire/fle/1991e1769f97e56e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Vf9iMtj8QMxFaB69l1aB",
+      "sha256": "1991e1769f97e56e7ed85c95a47c40dc6831198ed6ef151485ff975353a15e8f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "timide": {
+      "text": "timide",
+      "src": "/lib/audio/vocabulaire/fle/9e792a21cf10a0ae-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YomoI2mlCQQ2Hc3elh2I",
+      "sha256": "9e792a21cf10a0ae95942c325e609fc6b74bac15d334923f9fbb8f17bbb6e7b3",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un balai": {
+      "text": "un balai",
+      "src": "/lib/audio/vocabulaire/fle/3559ffbed5c90c43-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZdnoVpiPnce7iWydmPTj",
+      "sha256": "3559ffbed5c90c43c6d54949d9165d47e53c4cf35652dd06ce0c1696157e7b50",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "triste": {
+      "text": "triste",
+      "src": "/lib/audio/vocabulaire/fle/6b1bec5ac90a559b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "auNSTyTh2DbWUV5iwxq8",
+      "sha256": "6b1bec5ac90a559b911e145f35f97bd045c2ffda43df11a7f3441daf20aeb73c",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une poubelle": {
+      "text": "une poubelle",
+      "src": "/lib/audio/vocabulaire/fle/69b89138f1080d66-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dquBZcOvgQzILhMf32Jj",
+      "sha256": "69b89138f1080d66256fb53ac11a15c32a2bde33eca2dea58dc5a25ada3e96c9",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des collègues": {
+      "text": "des collègues",
+      "src": "/lib/audio/vocabulaire/fle/e1890176425e3987-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ljH9jtwsQgV146ghDWkE",
+      "sha256": "e1890176425e398704d13db5138a2375a898eba3da094ff6859ccef60c1da6f5",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "travailleur": {
+      "text": "travailleur",
+      "src": "/lib/audio/vocabulaire/fle/8040c328080045ec-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "nCM54nYl7LZeSeUP6hGN",
+      "sha256": "8040c328080045ecf08bbf566a996c3023185bd71842fdb81f6128f7a06059aa",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une machine à laver": {
+      "text": "une machine à laver",
+      "src": "/lib/audio/vocabulaire/fle/d3e6d7b1d6cf2b52-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ti5lyL4qqFBTulq4lepe",
+      "sha256": "d3e6d7b1d6cf2b52389c9f8027df4fb9f92b339d028b6573d14e6d2d237a841c",
+      "credits": 19,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la lessive": {
+      "text": "la lessive",
+      "src": "/lib/audio/vocabulaire/fle/56c8451b2a603d46-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "y7SX7Tng7OPNnL9KQsiZ",
+      "sha256": "56c8451b2a603d46246d5c0882edd369e28926c921709f0985d74e6cdfc13669",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
