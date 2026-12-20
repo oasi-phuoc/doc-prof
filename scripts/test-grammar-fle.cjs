@@ -1834,6 +1834,9 @@ test('FLE A1 et A2 · trois cartes à découper pour chaque situation, même apr
         assert.deepEqual(play.actors.map(a => a.letter), letters)
         for (const actor of play.actors) {
           assert.ok(actor.name && actor.cue)
+          assert.equal(actor.steps.length, 4, unit)
+          assert.equal(new Set(actor.steps).size, 4, unit)
+          assert.deepEqual(actor.steps, initial.actors.find(a => a.name === actor.name).steps, unit)
           for (const n of [actor.x, actor.y, actor.dotX, actor.dotY]) assert.ok(n > 0 && n < 100, unit)
         }
         for (const cardSide of ['recto','verso']) {
@@ -1844,6 +1847,7 @@ test('FLE A1 et A2 · trois cartes à découper pour chaque situation, même apr
           assert.deepEqual(order, cardSide === 'recto' ? letters : letters.slice().reverse())
           assert.equal((html.match(/<section /g) ?? []).length, 3)
           assert.equal((html.match(/<img /g) ?? []).length, cardSide === 'recto' ? 3 : 0)
+          assert.equal((html.match(/<li><strong>/g) ?? []).length, cardSide === 'recto' ? 0 : 8, unit)
           assert.equal((html.match(/class="rc-task"/g) ?? []).length, cardSide === 'recto' ? 0 : 2)
         }
       }

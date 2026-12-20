@@ -2,11 +2,12 @@ import type { Course } from '@/grammaire/theory/fle/course'
 import { chapter, type Face } from './parcours'
 import { drawContent } from './draw'
 import { oralArt } from './oral-art'
+import guides from './role-guides.json'
 import './role-cards.css'
 
 type Side = 'recto' | 'verso'
 type Actor = {
-  letter: string, name: string, task: string, cue?: string,
+  letter: string, name: string, task: string, steps: string[], cue?: string,
   x: number, y: number, dotX: number, dotY: number,
 }
 
@@ -26,6 +27,7 @@ const openings: Record<string, [string, string]> = {
   lieuxVille: ['Je dois poster une lettre avant midi. Où est la poste ?', 'Tu vois la banque ? La poste est juste à côté.'],
   chambre: ['Bonjour, j’ai oublié mes lunettes.', 'Hôtel des Bains, bonjour. Quel était votre numéro de chambre ?'],
   collecteA2: ['Je voudrais aider pour la collecte de samedi.', 'Très bien, nous cherchons trois personnes pour le matin.'],
+  depotA2: ['Bonjour, c’est mon premier jour. Où puis-je prendre mon gilet ?', 'Votre gilet est à l’accueil. Portez-le dans tout le dépôt.'],
   'a2-l10': ['Bonjour, j’aimerais donner un vélo. Acceptez-vous les vélos à réparer ?', 'Oui. Dans quel état est votre vélo ?'],
 }
 
@@ -39,6 +41,7 @@ export function rolePlay(lesson: Course, face: Face) {
   const actors = art.people.map(([name, x, y, dotX, dotY], i): Actor => ({
     name, x, y, dotX, dotY, letter: speakers[i],
     task: roles[speakers[i] === 'A' ? 0 : 1],
+    steps: guides[face.unit as keyof typeof guides]?.[i] ?? [roles[i]],
     cue: openings[face.unit]?.[i] ?? dialogue?.[i],
   }))
   return { actors, situation, title: chapterData.title, goal: chapterData.goal, src: art.src, unit: face.unit }
@@ -96,14 +99,24 @@ export function RoleCards({ play, side }: { play: Play, side: Side }) {
           <h2>{play.title}</h2>
           <p>{play.situation}</p>
           <div className="rc-goal"><strong>Objectif</strong><p>{play.goal}</p></div>
+          <div className="rc-help">
+            <strong>Si vous ne comprenez pas</strong>
+            <p>« Pouvez-vous répéter plus lentement ? »</p>
+            <p>« Si j’ai bien compris, … C’est bien ça ? »</p>
+          </div>
         </div>}
       </section>
       {actors.map(actor => <section key={actor.letter} data-letter={actor.letter}
         className="rc-person" aria-label={'Rôle ' + actor.letter + ' · ' + actor.name}>
         {front ? <Portrait actor={actor} src={play.src}/> : <>
           <Label actor={actor}/>
-          <p className="rc-task">{actor.task}</p>
           {actor.cue && <div className="rc-cue"><strong>Pour commencer</strong><p>« {actor.cue} »</p></div>}
+          <ol className="rc-task">
+            {actor.steps.map(step => {
+              const [action] = step.split(' ', 1)
+              return <li key={step}><strong>{action}</strong>{step.slice(action.length)}</li>
+            })}
+          </ol>
         </>}
       </section>)}
     </div>

@@ -112,11 +112,11 @@ Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et 
 
 La fiche **Production orale** reste la première page de l’activité. L’annexe ajoute deux pages pour une feuille A4. Elle accompagne les 81 situations des dossiers A1 et les 55 situations des dossiers A2.
 
-1. **Ouvrez** les réglages de la fiche de production orale. **Gardez** « Inclure l’annexe à découper » pour voir les cartes. Vous pouvez décocher cette option pour conserver uniquement la fiche.
+1. Dans **Communication**, **choisissez** « Jeu de rôles illustré et cartes à découper ». **Gardez** « Inclure l’annexe à découper » pour voir les cartes. Vous pouvez décocher cette option pour conserver uniquement la fiche.
 2. **Choisissez** « Imprimer les cartes seules ». **Réglez** l’imprimante sur A4, portrait, recto verso et retournement sur le bord long. Depuis un PDF, **sélectionnez** uniquement les deux pages de l’annexe. La première face doit commencer sur une nouvelle feuille.
 3. **Découpez** les trois cartes sur les pointillés. Le verso inverse les deux colonnes pour que chaque consigne corresponde au bon portrait. **Plastifiez** chaque carte séparément.
-4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos, vous trouverez la situation et son objectif. **Distribuez** un portrait à chaque personne. Chacune lit sa consigne et peut utiliser la phrase proposée pour commencer.
-5. **Échangez** les cartes et **rejouez** la scène. Dans le générateur, la flèche d’actualisation de la fiche permute les lettres A et B en conservant la même illustration et les mêmes personnages.
+4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos, vous trouverez la situation et son objectif. **Distribuez** un portrait à chaque personne. Chaque personne peut lire la phrase proposée pour commencer. Elle suit ensuite les quatre consignes de sa carte. **Laissez** à votre partenaire le temps de répondre entre deux étapes. En cas de difficulté, la grande carte propose deux phrases pour demander de répéter ou vérifier une information.
+5. **Échangez** les cartes et **rejouez** la scène. Dans le générateur, la flèche d’actualisation de la fiche permute les lettres A et B en conservant la même illustration et les mêmes personnages. Les consignes restent attachées au personnage sur les deux faces.
 
 Chaque scène est une illustration individuelle. Les portraits montrent les deux personnages en gros plan dans ce même dessin. Le [registre des originaux](illustrations-jeux-de-roles.json) associe les dessins à leur leçon et à leur sous-thème.
 

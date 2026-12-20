@@ -1,0 +1,546 @@
+{
+  "identite": [
+    ["Saluez la personne.", "Demandez son nom et son prénom.", "Demandez son âge.", "Relisez le badge avec elle."],
+    ["Dites « Inès Rey ».", "Dites que vous avez 23 ans.", "Montrez l’erreur « Ines Roy ».", "Épelez Inès avec un « è », puis Rey."]
+  ],
+  "nationalites": [
+    ["Souhaitez la bienvenue.", "Demandez le pays d’origine.", "Demandez la langue à pratiquer.", "Indiquez la bonne table."],
+    ["Dites que vous venez d’Italie.", "Nommez vos langues. Vous parlez italien et allemand.", "Demandez à parler français.", "Choisissez votre table."]
+  ],
+  "metiers": [
+    ["Demandez le métier de la vendeuse.", "Demandez où est l’atelier.", "Demandez son métier au mécanicien.", "Montrez la roue à réparer."],
+    ["Jouez la vendeuse.", "Indiquez le chemin de l’atelier.", "Jouez ensuite le mécanicien.", "Proposez de regarder la roue."]
+  ],
+  "a1-l02": [
+    ["Montrez la photo à Mila.", "Demandez qui est sur la photo.", "Demandez les prénoms.", "Répétez le nom de chaque personne."],
+    ["Montrez votre mère Nina.", "Présentez votre frère Léo.", "Présentez votre sœur Inès.", "Aidez votre ami à les reconnaître."]
+  ],
+  "etatCivil": [
+    ["Montrez le formulaire à Lina.", "Lisez les choix avec elle.", "Demandez quelle case cocher.", "Vérifiez son choix avant de cocher."],
+    ["Dites que vous avez divorcé.", "Cherchez la case « divorcée ».", "Montrez la bonne case.", "Confirmez votre choix."]
+  ],
+  "parente": [
+    ["Montrez votre mère.", "Présentez sa sœur. C’est votre tante.", "Nommez les enfants de votre tante.", "Expliquez leur lien avec vous."],
+    ["Demandez qui est près de la mère.", "Demandez le prénom de la tante.", "Demandez qui sont ses enfants.", "Répétez les liens de famille."]
+  ],
+  "portrait": [
+    ["Dites où vous attendez.", "Décrivez les deux personnes.", "Demandez la taille d’Alex.", "Demandez comment sont ses cheveux."],
+    ["Dites qu’Alex est grand.", "Décrivez ses cheveux courts.", "Précisez qu’il a les épaules larges.", "Vérifiez qui votre amie a repéré."]
+  ],
+  "dateInvitation": [
+    ["Invitez votre ami à la fête.", "Proposez le 12 ou le 14 juin.", "Expliquez que vous travaillez samedi.", "Confirmez le jour choisi."],
+    ["Dites que vous travaillez vendredi.", "Proposez samedi ou dimanche.", "Écoutez la réponse de votre amie.", "Confirmez la date de la fête."]
+  ],
+  "saisons": [
+    ["Dites que vous allez à Ovronnaz en juillet.", "Demandez si vous pouvez skier.", "Demandez une autre activité.", "Répétez le programme de la journée."],
+    ["Expliquez qu’on skie en hiver.", "Proposez une marche le matin.", "Proposez les bains après le repas.", "Demandez si cela convient."]
+  ],
+  "heureInvitation": [
+    ["Dites que vous avez les billets.", "Annoncez le concert à 10 h.", "Proposez de venir 15 minutes avant.", "Donnez rendez-vous devant la caisse."],
+    ["Dites que vous pensez venir à 10 h.", "Demandez l’heure du concert.", "Vérifiez l’heure du rendez-vous.", "Répétez le lieu et l’heure."]
+  ],
+  "a1-l03": [
+    ["Invitez votre amie à un pique-nique.", "Proposez samedi à midi au parc.", "Demandez un autre jour si besoin.", "Confirmez le rendez-vous."],
+    ["Remerciez votre ami.", "Expliquez que vous travaillez samedi.", "Proposez dimanche à midi.", "Vérifiez le lieu du pique-nique."]
+  ],
+  "buffet": [
+    ["Parlez du buffet de la classe.", "Dites qu’il y a déjà deux tartes.", "Demandez du pain et une boisson.", "Vérifiez qui apporte quoi."],
+    ["Proposez une tarte.", "Écoutez ce qui manque.", "Proposez une baguette.", "Dites quelle boisson vous apportez."]
+  ],
+  "adresse": [
+    ["Annoncez le colis pour Iryna.", "Dites que vous êtes au 18, rue du Lac.", "Demandez le numéro et le nom sur la sonnette.", "Répétez l’adresse."],
+    ["Donnez votre nom, Iryna Kovalenko.", "Corrigez le numéro. C’est le 8.", "Précisez « rue du Lac, 1950 Sion ».", "Indiquez le premier étage."]
+  ],
+  "logements": [
+    ["Demandez une chambre séparée.", "Indiquez votre limite de 1 200 francs par mois.", "Demandez le prix du logement.", "Proposez une visite."],
+    ["Proposez le studio à 800 francs.", "Présentez le logement avec chambre à 1 150 francs.", "Vérifiez le choix.", "Proposez jeudi à 15 h."]
+  ],
+  "a1-l04": [
+    ["Invitez votre amie à entrer.", "Montrez la cuisine à gauche.", "Indiquez le salon au fond.", "Passez par le salon pour aller au balcon."],
+    ["Demandez où est la cuisine.", "Demandez où se trouve le salon.", "Demandez comment aller au balcon.", "Répétez le chemin."]
+  ],
+  "a1-l05": [
+    ["Nommez le lave-vaisselle.", "Précisez qu’il est dans la cuisine.", "Expliquez le problème. Il démarre mais les assiettes restent sales.", "Demandez de l’aide."],
+    ["Vérifiez si c’est le lave-linge.", "Demandez dans quelle pièce il est.", "Demandez ce qui ne marche pas.", "Répétez les trois informations."]
+  ],
+  "reparateurs": [
+    ["Expliquez que la serrure est bloquée.", "Donnez l’adresse, 6, rue du Parc à Sierre.", "Demandez une visite avant midi.", "Répétez l’heure choisie."],
+    ["Demandez ce qui bloque la porte.", "Demandez l’adresse exacte.", "Proposez 11 h ou 14 h.", "Confirmez l’heure qui convient."]
+  ],
+  "pannes": [
+    ["Signalez la fuite dans la cuisine.", "Donnez l’adresse, rue du Pont 9 à Bulle.", "Dites que vous êtes libre mardi dès 14 h.", "Confirmez la visite."],
+    ["Demandez où se trouve la fuite.", "Proposez mardi à 9 h.", "Proposez 15 h si besoin.", "Relisez l’adresse et l’heure."]
+  ],
+  "a1-l06": [
+    ["Présentez-vous à votre voisin.", "Demandez où ranger le vélo.", "Demandez où écrire votre nom.", "Vérifiez le numéro de la boîte."],
+    ["Souhaitez la bienvenue.", "Montrez le local derrière le garage.", "Indiquez la boîte 6 à l’entrée.", "Expliquez où écrire le nom."]
+  ],
+  "qualites": [
+    ["Dites que vous voulez remercier un voisin.", "Racontez son geste.", "Donnez un indice sur son logement.", "Demandez une idée pour le remercier."],
+    ["Demandez ce qui s’est passé.", "Demandez où habite le voisin.", "Dites de qui il s’agit.", "Proposez une façon de le remercier."]
+  ],
+  "voisinage": [
+    ["Rappelez votre tour à 15 h.", "Demandez si la machine sera libre.", "Proposez votre aide.", "Demandez comment nettoyer le local."],
+    ["Annoncez la fin à 15 h 10.", "Demandez dix minutes de plus.", "Proposez d’essuyer la machine.", "Demandez qui va balayer le sol."]
+  ],
+  "animaux": [
+    ["Signalez que le parc est fermé.", "Demandez par où passer.", "Demandez si le chien peut courir sans laisse.", "Répétez la règle."],
+    ["Montrez le chemin de la cour.", "Expliquez qu’il faut garder la laisse.", "Précisez que le jardin est interdit aux chiens.", "Vérifiez le trajet."]
+  ],
+  "vieClasse": [
+    ["Dites que c’est votre premier cours.", "Demandez où vous asseoir.", "Demandez où ranger le téléphone.", "Demandez comment poser une question."],
+    ["Montrez la place libre à côté de vous.", "Indiquez où ranger le téléphone.", "Montrez comment lever la main.", "Vérifiez que tout est clair."]
+  ],
+  "a1-l07": [
+    ["Appelez votre camarade.", "Lisez vos notes. Lundi à 8 h en salle 2.", "Vérifiez le jour, l’heure et la salle.", "Proposez de vous voir avant le cours."],
+    ["Lisez le dernier message.", "Confirmez le jour. C’est lundi.", "Corrigez l’heure et la salle. C’est à 9 h en salle 5.", "Proposez de venir à 8 h 50."]
+  ],
+  "campus": [
+    ["Dites que vous êtes à la bibliothèque.", "Demandez le chemin du cours d’italien.", "Vérifiez l’entrée et l’étage.", "Répétez le numéro de la salle."],
+    ["Signalez que l’entrée A est fermée.", "Indiquez le chemin par la cantine.", "Montrez l’entrée B.", "Indiquez la salle 12 au premier étage."]
+  ],
+  "materiel": [
+    ["Expliquez que votre stylo ne marche plus.", "Demandez un stylo.", "Demandez quelle feuille prendre et quoi écrire.", "Dites quand vous rendrez le stylo."],
+    ["Prêtez le stylo bleu.", "Montrez la feuille verte.", "Demandez d’écrire le titre.", "Demandez le stylo pour la pause."]
+  ],
+  "devoirs": [
+    ["Dites que vous avez manqué le cours de lundi.", "Demandez le devoir et sa date.", "Proposez de réviser mercredi matin.", "Trouvez une heure ensemble."],
+    ["Indiquez la page 18 à lire pour jeudi.", "Rappelez le test de vendredi.", "Dites que vous travaillez mercredi matin.", "Proposez une heure après 15 h."]
+  ],
+  "inscription": [
+    ["Demandez une carte et le formulaire.", "Demandez un stylo.", "Expliquez que vous avez cours demain de 9 h à 11 h.", "Vérifiez où et quand venir."],
+    ["Prêtez un stylo.", "Indiquez où déposer la feuille. C’est au secrétariat.", "Proposez demain à 10 h en salle 4.", "Proposez 11 h si besoin."]
+  ],
+  "tempsJournee": [
+    ["Proposez de réviser ensemble.", "Expliquez que vous avez cours le matin.", "Indiquez vos heures libres, de 14 h à 16 h.", "Confirmez le début et la fin."],
+    ["Demandez quand votre camarade est libre.", "Dites que vous travaillez jusqu’à 15 h.", "Précisez que vous partez à 17 h.", "Fixez un horaire ensemble."]
+  ],
+  "rituels": [
+    ["Expliquez que vous ratez le bus de 8 h.", "Dites que vous vous couchez à minuit.", "Indiquez votre réveil à 7 h 45.", "Demandez un conseil."],
+    ["Demandez l’heure du coucher.", "Demandez l’heure du réveil.", "Proposez de changer une habitude.", "Demandez ce que votre amie va essayer demain."]
+  ],
+  "a1-l08": [
+    ["Dites que vous sortez de la douche.", "Montrez le peigne et le gel douche.", "Demandez une serviette pour vous sécher.", "Remerciez la personne."],
+    ["Demandez ce qui manque.", "Proposez une petite ou une grande serviette.", "Vérifiez la taille choisie.", "Expliquez où la rendre."]
+  ],
+  "troisRepas": [
+    ["Invitez votre ami jeudi à la cantine.", "Précisez que le dîner est à midi.", "Dites quel plat vous proposez.", "Rappelez la fin de la pause à 13 h."],
+    ["Demandez si le dîner est le soir.", "Expliquez que vous êtes libre à midi.", "Demandez quel est le plat.", "Confirmez le lieu et l’heure."]
+  ],
+  "quotidien": [
+    ["Expliquez que vous finissez vos devoirs à 18 h.", "Demandez qui passe l’aspirateur.", "Proposez de cuisiner après 18 h.", "Vérifiez l’accord."],
+    ["Dites que vous êtes libre avant 18 h.", "Rappelez votre appel à 18 h.", "Choisissez une tâche.", "Répétez qui fait quoi."]
+  ],
+  "outilsBureau": [
+    ["Dites que vous devez envoyer un fichier.", "Montrez votre ordinateur en panne.", "Demandez un autre appareil.", "Dites si vous pouvez envoyer le fichier."],
+    ["Demandez ce qui ne marche pas.", "Proposez un ordinateur de prêt.", "Montrez comment l’allumer.", "Vérifiez si le fichier est parti."]
+  ],
+  "a1-l09": [
+    ["Accueillez la nouvelle bénévole.", "Présentez un premier collègue.", "Décrivez le caractère du deuxième.", "Conseillez une personne pour l’accueil."],
+    ["Dites que vous arrivez dans l’équipe.", "Demandez comment sont vos collègues.", "Demandez qui peut aider à l’accueil.", "Répétez le nom de cette personne."]
+  ],
+  "entreprise": [
+    ["Accueillez la nouvelle collègue.", "Présentez le programme du matin.", "Indiquez le lieu de la réunion.", "Demandez si elle a des questions."],
+    ["Présentez-vous à votre arrivée.", "Demandez qui vous allez rencontrer.", "Demandez où aller ensuite.", "Répétez le programme."]
+  ],
+  "a1-l10": [
+    ["Essayez la veste.", "Expliquez ce qui ne va pas.", "Demandez une autre taille.", "Vérifiez si vous pouvez payer ce prix."],
+    ["Demandez ce qui gêne la cliente.", "Proposez la veste bleue en taille M.", "Invitez la cliente à l’essayer.", "Confirmez le prix de 35 francs."]
+  ],
+  "cadeaux": [
+    ["Dites à qui vous offrez le cadeau.", "Demandez le prix de la montre.", "Demandez le prix du bracelet.", "Choisissez le cadeau."],
+    ["Montrez la montre noire à 38 francs.", "Proposez le bracelet noir à 22 francs.", "Vérifiez la couleur voulue.", "Proposez un paquet cadeau."]
+  ],
+  "couleurs": [
+    ["Demandez une chemise blanche.", "Indiquez votre taille.", "Demandez les autres couleurs.", "Choisissez une couleur."],
+    ["Demandez la taille de la cliente.", "Expliquez que le blanc manque.", "Montrez la chemise verte et la rouge.", "Confirmez la couleur choisie."]
+  ],
+  "accessoires": [
+    ["Dites que vous avez perdu une écharpe.", "Indiquez dans quel train.", "Décrivez ses couleurs et ses motifs.", "Vérifiez si c’est la vôtre."],
+    ["Demandez où l’écharpe a été perdue.", "Montrez l’écharpe trouvée.", "Demandez un détail sur le motif.", "Vérifiez la réponse avant de la rendre."]
+  ],
+  "matieres": [
+    ["Demandez un pull sans laine.", "Demandez la matière des deux pulls.", "Lisez les étiquettes.", "Choisissez le pull qui convient."],
+    ["Présentez deux pulls.", "Montrez la laine sur une étiquette.", "Expliquez la matière de l’autre pull.", "Demandez lequel convient."]
+  ],
+  "tenue": [
+    ["Signalez la perte de votre sac à dos.", "Décrivez le pull noir et les gants blancs.", "Donnez la couleur de la casquette. Elle est verte.", "Vérifiez le sac."],
+    ["Demandez ce que contient le sac.", "Comparez les deux pulls noirs.", "Demandez si la casquette est verte ou bleue.", "Rendez le bon sac."]
+  ],
+  "a1-l11": [
+    ["Demandez le menu.", "Demandez ce qu’il y a dans la salade.", "Demandez un autre plat si besoin.", "Passez votre commande."],
+    ["Présentez la salade.", "Précisez qu’elle contient du jambon.", "Proposez une omelette au fromage.", "Répétez la commande."]
+  ],
+  "boissons": [
+    ["Regardez le plateau.", "Signalez le lait dans le café.", "Rappelez que vous avez aussi demandé un jus.", "Vérifiez les deux boissons."],
+    ["Présentez le café au lait.", "Écoutez la cliente.", "Répétez sa commande de deux boissons.", "Proposez de changer le café et d’apporter le jus."]
+  ],
+  "marche": [
+    ["Demandez un premier produit.", "Indiquez la quantité.", "Choisissez un deuxième produit et sa quantité.", "Vérifiez votre panier."],
+    ["Demandez la quantité voulue.", "Proposez un autre fruit.", "Vérifiez le choix du client.", "Répétez les deux quantités."]
+  ],
+  "a1-l12": [
+    ["Commandez deux sandwichs.", "Demandez un sandwich sans viande.", "Choisissez le pain du deuxième.", "Vérifiez le contenu du sac."],
+    ["Dites qu’il reste une seule baguette.", "Proposez du pain complet.", "Vérifiez quel sandwich est sans viande.", "Répétez la commande."]
+  ],
+  "viennoiseries": [
+    ["Annoncez une commande pour six personnes.", "Nommez les produits et les quantités.", "Ajoutez une viennoiserie.", "Comptez les produits du sac."],
+    ["Demandez le détail de la commande.", "Répétez les quantités avec l’ajout.", "Comparez avec le contenu du sac.", "Corrigez l’erreur."]
+  ],
+  "patisseries": [
+    ["Dites que vous préparez un anniversaire.", "Indiquez le nombre de personnes.", "Demandez deux idées de desserts.", "Choisissez un dessert."],
+    ["Demandez pour combien de personnes.", "Proposez un grand gâteau.", "Proposez des petites pâtisseries.", "Confirmez le choix et la quantité."]
+  ],
+  "recette": [
+    ["Lisez la recette.", "Annoncez 200 g de farine et 100 g de beurre.", "Demandez ce qu’il reste.", "Décidez qui fait les courses."],
+    ["Dites qu’il y a assez de farine.", "Indiquez qu’il reste 50 g de beurre.", "Calculez la quantité qui manque.", "Proposez de faire les courses."]
+  ],
+  "monCorps": [
+    ["Nommez une partie du corps.", "Montrez un geste lentement.", "Montrez deux autres gestes.", "Vérifiez les gestes de votre partenaire."],
+    ["Demandez si vous devez vous asseoir.", "Demandez quel côté utiliser.", "Nommez la partie du corps.", "Refaites les trois gestes."]
+  ],
+  "monVisage": [
+    ["Dessinez le contour du visage.", "Demandez où mettre les yeux.", "Ajoutez le nez et la bouche.", "Demandez ce qui manque."],
+    ["Regardez le dessin.", "Indiquez la place des yeux.", "Montrez où dessiner le nez et la bouche.", "Nommez ce qui manque."]
+  ],
+  "a1-l13": [
+    ["Racontez votre chute.", "Montrez votre genou gauche.", "Dites depuis quand vous avez mal.", "Expliquez ce qui est difficile."],
+    ["Demandez quand la chute a eu lieu.", "Demandez de quel côté se situe la douleur.", "Montrez le bon endroit.", "Vérifiez quel geste fait mal."]
+  ],
+  "consultation": [
+    ["Demandez à changer le rendez-vous de mardi.", "Donnez votre nom, Samir Ali.", "Précisez que vous êtes libre jeudi après 15 h.", "Demandez quoi apporter."],
+    ["Demandez le nom du patient.", "Proposez jeudi à 14 h ou à 16 h.", "Rappelez de prendre la carte d’assurance.", "Confirmez le rendez-vous."]
+  ],
+  "symptomes": [
+    ["Dites que vous êtes malade depuis hier.", "Décrivez un premier problème.", "Ajoutez un deuxième symptôme.", "Donnez votre température si vous la connaissez."],
+    ["Demandez ce qui ne va pas.", "Répétez les deux symptômes.", "Vérifiez depuis quand ils durent.", "Demandez la température."]
+  ],
+  "soignants": [
+    ["Montrez le message du cabinet.", "Lisez le nom de la personne à voir.", "Demandez comment la rejoindre.", "Répétez le chemin."],
+    ["Demandez à voir le message.", "Lisez le nom et le lieu.", "Expliquez quel professionnel attend le visiteur.", "Indiquez le chemin."]
+  ],
+  "centres": [
+    ["Montrez votre lettre.", "Comparez les deux adresses.", "Demandez quel bus prendre.", "Vérifiez le nom de l’arrêt."],
+    ["Demandez à voir la lettre.", "Repérez le centre de santé.", "Montrez le bon arrêt sur le plan.", "Vérifiez le trajet avec votre ami."]
+  ],
+  "a1-l14": [
+    ["Demandez les deux boîtes commandées.", "Montrez votre ordonnance.", "Vérifiez ce qui est prêt.", "Demandez quoi garder pour demain."],
+    ["Demandez l’ordonnance.", "Donnez la seule boîte prête.", "Annoncez la deuxième pour demain à midi.", "Rappelez de garder le ticket."]
+  ],
+  "medicaments": [
+    ["Montrez votre liste.", "Lisez le nom du produit.", "Demandez à voir sa forme.", "Confirmez le produit recherché."],
+    ["Lisez le nom sur la liste.", "Présentez deux produits.", "Montrez la différence de forme.", "Demandez lequel convient."]
+  ],
+  "soins": [
+    ["Préparez vos affaires pour le lac.", "Nommez les produits de toilette.", "Ouvrez la trousse de secours.", "Demandez ce qui manque."],
+    ["Ouvrez le sac.", "Nommez ce qui est déjà dedans.", "Signalez un produit manquant.", "Proposez de l’acheter."]
+  ],
+  "blessures": [
+    ["Racontez votre chute à vélo.", "Précisez le lieu et le moment.", "Montrez où vous avez mal.", "Expliquez pourquoi vous avez des béquilles."],
+    ["Demandez ce qui est arrivé à Inès.", "Demandez où elle est tombée.", "Demandez quand elle est tombée.", "Vérifiez où elle a mal."]
+  ],
+  "garde": [
+    ["Demandez un thermomètre pour ce soir.", "Vérifiez l’heure de fermeture.", "Demandez l’adresse.", "Demandez comment entrer après 20 h."],
+    ["Confirmez que la pharmacie est ouverte toute la nuit.", "Donnez l’adresse, 12, rue du Lac.", "Expliquez qu’après 20 h il faut sonner.", "Indiquez la sonnette de gauche."]
+  ],
+  "a1-l15": [
+    ["Dites que vous êtes à la gare.", "Demandez comment aller à la mairie.", "Demandez où descendre.", "Répétez le numéro du bus et l’arrêt."],
+    ["Expliquez que le 8 va à la poste.", "Conseillez le 3 vers le marché.", "Indiquez l’arrêt du parc.", "Montrez la mairie en face du parc."]
+  ],
+  "itineraire": [
+    ["Dites que vous êtes à la fontaine.", "Demandez le chemin de la bibliothèque.", "Vérifiez de quel côté tourner.", "Répétez le trajet."],
+    ["Guidez votre amie jusqu’au feu.", "Indiquez le passage pour piétons.", "Demandez de tourner à droite après la traversée.", "Montrez la bibliothèque à gauche."]
+  ],
+  "lieuxVille": [
+    ["Dites que vous devez poster une lettre.", "Demandez où est la poste.", "Proposez un lieu calme pour midi.", "Confirmez le rendez-vous."],
+    ["Indiquez la poste près de la banque.", "Signalez que le parc est fermé.", "Proposez la bibliothèque en face de la banque.", "Confirmez l’heure."]
+  ],
+  "a1-l16": [
+    ["Demandez un train pour Lausanne.", "Dites que vous devez arriver avant 10 h.", "Comparez les deux arrivées.", "Répétez l’heure et la voie choisies."],
+    ["Annoncez le départ de 8 h 20, voie 2.", "Précisez l’arrivée à 9 h 30.", "Proposez le départ de 9 h, voie 4.", "Indiquez l’arrivée à 10 h 10."]
+  ],
+  "billets": [
+    ["Annoncez quatre trajets aujourd’hui.", "Demandez les deux prix.", "Comparez les coûts pour la journée.", "Demandez comment utiliser le billet."],
+    ["Annoncez le ticket à 3 francs.", "Proposez la carte de la journée à 9 francs.", "Comparez avec quatre tickets.", "Montrez où valider la carte au premier trajet."]
+  ],
+  "voiture": [
+    ["Demandez une place pour Sion avant 17 h.", "Demandez le lieu de départ.", "Vérifiez la couleur de la voiture.", "Répétez l’heure du départ."],
+    ["Confirmez la dernière place libre.", "Décrivez votre voiture verte.", "Indiquez le parking de la gare, côté poste.", "Annoncez le départ à 16 h 45."]
+  ],
+  "autocar": [
+    ["Montrez les deux cars blancs.", "Demandez le numéro du car.", "Vérifiez sa destination.", "Demandez l’heure du départ."],
+    ["Demandez au voyageur de lire son billet.", "Indiquez que le 12 va à Berne.", "Précisez que le 21 va à Bulle.", "Annoncez le départ du 12 à 10 h 15."]
+  ],
+  "a1-l17": [
+    ["Demandez un vol direct pour la Belgique ce matin.", "Vérifiez l’heure.", "Demandez le numéro du terminal.", "Demandez quel document montrer."],
+    ["Expliquez que le vol de 8 h passe par Paris.", "Proposez le vol direct de 9 h.", "Indiquez le terminal 2.", "Demandez le passeport pour réserver."]
+  ],
+  "bagages": [
+    ["Dites que vous arrivez de Rome.", "Montrez le sac à dos que vous avez gardé.", "Décrivez la valise perdue.", "Demandez où signaler la perte."],
+    ["Demandez la ville de départ.", "Vérifiez combien de bagages manquent.", "Demandez la couleur de la valise.", "Indiquez le service des bagages près de la douane."]
+  ],
+  "formalites": [
+    ["Annoncez votre départ pour Bruxelles.", "Montrez « Peret » sur le billet.", "Montrez « Perret » sur le passeport.", "Épelez P-E-R-R-E-T."],
+    ["Demandez la destination.", "Vérifiez le passeport.", "Demandez de répéter le nom.", "Épelez le nom corrigé."]
+  ],
+  "a1-l18": [
+    ["Demandez une chambre pour deux.", "Précisez les dates, du vendredi au dimanche.", "Demandez un accès sans escalier.", "Vérifiez le prix des deux nuits."],
+    ["Vérifiez les dates.", "Proposez une chambre double au deuxième étage.", "Confirmez que l’ascenseur fonctionne.", "Annoncez 100 francs par nuit."]
+  ],
+  "pension": [
+    ["Dites que vous dormez au chalet.", "Précisez que vous mangez dehors à midi.", "Demandez une formule pour deux repas.", "Vérifiez le lieu et les heures."],
+    ["Proposez deux ou trois repas.", "Expliquez la demi-pension. Elle comprend deux repas.", "Annoncez 7 h et 19 h.", "Indiquez le restaurant du camping."]
+  ],
+  "chambre": [
+    ["Donnez le numéro de chambre, le 14.", "Signalez vos lunettes près de la lampe.", "Précisez qu’elles sont rouges.", "Demandez où les reprendre."],
+    ["Demandez le numéro de la chambre.", "Dites que vous avez deux paires.", "Vérifiez la couleur.", "Proposez de garder les lunettes à la réception jusqu’à 18 h."]
+  ],
+  "paysages": [
+    ["Demandez une promenade près de l’eau.", "Précisez votre limite de 30 minutes.", "Demandez le chemin.", "Répétez le lieu de départ."],
+    ["Proposez 50 minutes en forêt.", "Écoutez la demande du visiteur.", "Proposez 20 minutes au bord du lac.", "Indiquez le départ devant le kiosque."]
+  ],
+  "meteo": [
+    ["Proposez une promenade à 15 h.", "Demandez le temps prévu.", "Écoutez le conseil de votre ami.", "Choisissez une autre heure ensemble."],
+    ["Annoncez le soleil du matin.", "Prévenez votre amie de l’orage vers 15 h.", "Proposez de partir plus tôt.", "Confirmez la nouvelle heure."]
+  ],
+  "a1-l19": [
+    ["Proposez du vélo samedi matin.", "Proposez aussi la piscine.", "Demandez à votre amie de choisir.", "Fixez le lieu du rendez-vous."],
+    ["Expliquez que vous n’avez pas de vélo.", "Dites que vous êtes libre après 10 h.", "Proposez la piscine.", "Rappelez de prendre le maillot et la serviette."]
+  ],
+  "a1-l20": [
+    ["Dites que vous avez les billets.", "Proposez la danse à 18 h.", "Proposez aussi le concert à 20 h.", "Demandez de confirmer le choix."],
+    ["Dites que vous travaillez jusqu’à 19 h.", "Choisissez la sortie possible.", "Proposez de vous voir devant le théâtre.", "Fixez une heure ensemble."]
+  ],
+  "musees": [
+    ["Demandez une visite pour trois.", "Précisez que vous voulez voir les portraits.", "Demandez une visite en français.", "Vérifiez les places et le lieu de départ."],
+    ["Expliquez que la visite de 14 h concerne les mosaïques.", "Proposez les portraits en français à 15 h.", "Confirmez les trois places libres.", "Indiquez où attendre."]
+  ],
+  "lieuxCulturels": [
+    ["Appelez votre ami qui a les billets.", "Dites que vous êtes à la porte bleue du cinéma.", "Demandez où il attend.", "Vérifiez la bonne entrée."],
+    ["Dites que vous êtes devant le théâtre.", "Montrez le cinéma en face.", "Indiquez l’entrée à droite du guichet.", "Rappelez qu’il reste dix minutes."]
+  ],
+  "artistes": [
+    ["Demandez deux places pour le piano.", "Précisez que vous êtes libres après 15 h.", "Demandez un autre instrument si besoin.", "Vérifiez l’heure et le matériel."],
+    ["Dites que le cours de piano est complet.", "Proposez deux places pour le violon.", "Annoncez le début à 16 h.", "Expliquez que les instruments sont prêtés."]
+  ],
+  "a2-l01": [
+    ["Demandez les prix des deux lave-linge.", "Précisez votre budget de 200 francs.", "Demandez le prix du transport à Sion.", "Choisissez en comptant la livraison."],
+    ["Présentez la petite machine à 150 francs.", "Ajoutez 60 francs de livraison.", "Proposez la grande à 190 francs, livraison comprise.", "Vérifiez le choix."]
+  ],
+  "achatA2": [
+    ["Montrez la lampe noire.", "Expliquez que vous aviez choisi une lampe verte.", "Présentez le ticket.", "Demandez un échange."],
+    ["Vérifiez la couleur sur le ticket.", "Montrez la lampe verte en vitrine.", "Proposez de la tester.", "Confirmez l’échange."]
+  ],
+  "paiementA2": [
+    ["Demandez à payer les 38 francs par carte.", "Signalez que la carte ne marche pas.", "Donnez un billet de 50 francs.", "Comptez la monnaie et signalez l’erreur."],
+    ["Acceptez le billet de 50 francs.", "Rendez d’abord 10 francs.", "Refaites le calcul avec la cliente.", "Rendez la somme manquante."]
+  ],
+  "livraisonA2": [
+    ["Demandez votre colis à Sion.", "Montrez l’avis et votre carte.", "Signalez le coin abîmé du carton.", "Vérifiez la note avant de signer."],
+    ["Demandez l’avis et la carte.", "Examinez le coin du colis.", "Proposez de noter le dégât.", "Demandez la signature après la vérification."]
+  ],
+  "savA2": [
+    ["Décrivez la panne du téléphone noir.", "Donnez la référence VF3367Y.", "Dites que vous avez changé de câble.", "Demandez comment le renvoyer."],
+    ["Répétez la référence du téléphone.", "Demandez quel test a déjà été fait.", "Proposez un bon de retour.", "Vérifiez l’adresse pour l’envoyer par courriel."]
+  ],
+  "autoA2": [
+    ["Prévenez votre collègue que le tunnel est fermé.", "Annoncez 20 minutes de retard.", "Demandez un autre trajet.", "Confirmez la nouvelle heure."],
+    ["Dites que vous êtes à la gare de Sierre.", "Rappelez le rendez-vous de 9 h.", "Proposez un autre trajet.", "Vérifiez l’heure d’arrivée."]
+  ],
+  "a2-l02": [
+    ["Expliquez que le métro est arrêté.", "Demandez quel bus prendre.", "Vérifiez où et quand il part.", "Demandez si votre billet suffit."],
+    ["Indiquez le bus 4 à la place du métro.", "Montrez l’arrêt devant la poste.", "Annoncez le départ dans 10 minutes.", "Confirmez que le billet reste valable."]
+  ],
+  "locationAutoA2": [
+    ["Demandez une location pour un jour.", "Indiquez la longueur du meuble, 1,80 m.", "Demandez la place disponible.", "Signalez la rayure avant de partir."],
+    ["Comparez la voiture de 1,40 m et la camionnette de 2 m.", "Proposez la camionnette.", "Annoncez le prix de 85 francs.", "Notez la rayure avant le départ."]
+  ],
+  "a2-l03": [
+    ["Demandez le prix du studio.", "Vérifiez le total avec les charges.", "Proposez une visite jeudi après 13 h.", "Demandez quoi apporter."],
+    ["Annoncez 940 francs de loyer et 110 francs de charges.", "Proposez jeudi à 10 h.", "Proposez 15 h si besoin.", "Demandez une pièce d’identité."]
+  ],
+  "visiteA2": [
+    ["Demandez quelle pièce est calme.", "Demandez où ranger votre vélo.", "Signalez le problème de fenêtre.", "Vérifiez le jour de la réparation."],
+    ["Montrez le salon côté rue.", "Indiquez la chambre côté cour.", "Proposez la cave pour le vélo.", "Annoncez la visite de l’artisan lundi."]
+  ],
+  "demenagementA2": [
+    ["Demandez de l’aide samedi.", "Rappelez que l’ascenseur est réservé de 9 h à 10 h.", "Précisez qu’il faut deux personnes pour le canapé.", "Fixez l’ordre des tâches."],
+    ["Indiquez que vous êtes libre de 9 h 15 à 10 h.", "Proposez de commencer par le canapé.", "Prévoyez les cartons ensuite.", "Refusez de porter l’armoire dans l’escalier."]
+  ],
+  "a2-l04": [
+    ["Annoncez votre arrivée de samedi.", "Montrez votre carte et le formulaire signé.", "Expliquez que vous avez oublié le bail.", "Demandez comment le remettre."],
+    ["Demandez la date du déménagement.", "Vérifiez la carte et le formulaire.", "Demandez une copie du bail.", "Fixez le délai à demain avant midi."]
+  ],
+  "sejourA2": [
+    ["Montrez la lettre de rappel.", "Présentez la copie du passeport et la photo.", "Demandez si l’original est nécessaire.", "Demandez une preuve de l’envoi."],
+    ["Lisez la lettre avec la personne.", "Conseillez de garder le passeport original.", "Demandez un envoi en recommandé avec la copie et la photo.", "Rappelez de garder le reçu."]
+  ],
+  "banqueA2": [
+    ["Présentez votre passeport.", "Montrez la facture de janvier.", "Demandez si la facture de mai convient en juin.", "Fixez un autre rendez-vous."],
+    ["Vérifiez le passeport et la date de la facture.", "Demandez une facture de moins de trois mois.", "Vérifiez celle de mai.", "Proposez jeudi à 14 h."]
+  ],
+  "forfaitA2": [
+    ["Signalez les 34 francs payés au lieu de 24.", "Précisez que vous avez utilisé Internet une fois à l’étranger.", "Demandez la raison du supplément.", "Demandez comment l’éviter."],
+    ["Vérifiez la facture.", "Expliquez que l’option de voyage à 10 francs est active.", "Proposez de la supprimer dès le mois prochain.", "Confirmez le changement par écrit."]
+  ],
+  "reportageA2": [
+    ["Demandez où sont les producteurs.", "Vérifiez si les pommes ont été filmées.", "Cherchez une solution avec votre collègue.", "Annoncez le reportage ce soir à 19 h."],
+    ["Indiquez la fontaine du marché.", "Expliquez la panne de la caméra.", "Proposez de filmer avec un téléphone.", "Invitez votre collègue à vous suivre."]
+  ],
+  "a2-l05": [
+    ["Lisez l’annonce pour samedi.", "Vérifiez le lieu et l’heure de la visite.", "Demandez les dates des photos de la gare.", "Dites qui va prévenir la classe."],
+    ["Signalez que l’exposition a changé de lieu.", "Indiquez la bibliothèque.", "Annoncez l’ouverture à 11 h.", "Donnez les dates des photos, 1900 et 1950."]
+  ],
+  "piqueNiqueA2": [
+    ["Invitez votre amie samedi.", "Proposez le pont à midi.", "Dites qui prépare les sandwichs.", "Proposez de manger chez vous en cas de pluie."],
+    ["Demandez si votre sœur peut venir.", "Proposez un sac à dos pour le repas.", "Proposez du jus de pomme.", "Comptez les gobelets pour trois."]
+  ],
+  "a2-l06": [
+    ["Confirmez votre venue dimanche.", "Demandez à venir à midi après le travail.", "Demandez où rejoindre le groupe.", "Proposez de la citronnade."],
+    ["Indiquez le parc du Lac.", "Précisez que le repas est à midi.", "Donnez rendez-vous au kiosque.", "Demandez une boisson pour le groupe."]
+  ],
+  "salsaA2": [
+    ["Demandez à essayer la salsa vendredi.", "Demandez si vous pouvez venir seul.", "Vérifiez l’heure du cours.", "Demandez le prix et ce qu’il comprend."],
+    ["Acceptez les personnes sans partenaire.", "Proposez 30 minutes au parc à 17 h.", "Indiquez le cours au centre à 18 h.", "Annoncez 5 francs avec une boisson."]
+  ],
+  "a2-l07": [
+    ["Expliquez que vous débutez en français.", "Demandez quel groupe choisir.", "Demandez le prix du café des langues.", "Proposez de présenter un livre."],
+    ["Expliquez que le débat est difficile.", "Conseillez le café gratuit du mardi.", "Donnez rendez-vous à 18 h à la médiathèque.", "Demandez de préparer un loisir à présenter."]
+  ],
+  "preparatifsA2": [
+    ["Annoncez le début des préparatifs à 15 h.", "Signalez que la fenêtre est trop haute.", "Proposez la porte pour les guirlandes.", "Demandez qui apporte le ruban."],
+    ["Confiez le ruban et les tables à Paul.", "Demandez à Sara les guirlandes.", "Prévoyez de finir avant 17 h.", "Rappelez que le dîner est à 18 h."]
+  ],
+  "a2-l08": [
+    ["Demandez une salle pour 24 personnes.", "Annoncez votre budget de 80 francs.", "Comparez les places et les prix.", "Vérifiez si vous pouvez venir à 17 h."],
+    ["Présentez la salle A, 20 places à 50 francs.", "Proposez la salle B, 30 places à 75 francs.", "Précisez qu’elle est libre dès 18 h.", "Demandez de ranger les tables."]
+  ],
+  "venteLivresA2": [
+    ["Demandez des livres pour la fête.", "Indiquez où les donner vendredi. C’est à la bibliothèque.", "Annoncez le prix de 2 francs par livre.", "Expliquez que la vente finance une sortie."],
+    ["Demandez à quoi servira l’argent.", "Vérifiez la taille de la table.", "Proposez la grande table de la cantine.", "Demandez de l’aide pour la porter jeudi."]
+  ],
+  "a2-l09": [
+    ["Expliquez que votre fils a besoin d’aide.", "Vérifiez la salle et l’heure.", "Demandez quoi apporter.", "Demandez où inscrire votre fils."],
+    ["Annoncez la rencontre mardi à 17 h.", "Indiquez la salle 8 à la place de la 6.", "Demandez l’agenda de l’enfant.", "Présentez la personne qui organise les révisions."]
+  ],
+  "collecteA2": [
+    ["Proposez votre aide samedi.", "Vérifiez le lieu et les heures.", "Demandez où mettre les habits abîmés.", "Demandez où poser les cartons pleins."],
+    ["Indiquez le dépôt de 9 h à midi.", "Réservez le sac rouge aux habits abîmés.", "Demandez d’écrire la taille sur chaque carton.", "Montrez la place près du camion bleu."]
+  ],
+  "a2-l10": [
+    ["Proposez un vélo avec un pneu à changer.", "Demandez si les livres sont acceptés.", "Proposez deux chaises.", "Répétez ce que vous apporterez."],
+    ["Acceptez le vélo à réparer.", "Acceptez aussi les livres.", "Expliquez que le local est plein pour les meubles.", "Proposez samedi de 10 h à midi."]
+  ],
+  "menuVegetarienA2": [
+    ["Réservez pour deux près de la fenêtre.", "Demandez le menu sans viande.", "Vérifiez le prix des boissons.", "Demandez une carte en gros caractères."],
+    ["Proposez une place près de la fenêtre.", "Présentez la soupe, les légumes et le fruit.", "Annoncez 18 francs sans boisson.", "Proposez une carte en gros caractères."]
+  ],
+  "a2-l11": [
+    ["Proposez un restaurant pour midi.", "Rappelez que vous partez à 13 h.", "Demandez un plat sans viande.", "Vérifiez le temps d’attente."],
+    ["Comparez le buffet de 13 h et le café de midi.", "Confirmez le plat sans viande au café.", "Annoncez 20 minutes d’attente.", "Proposez de réserver."]
+  ],
+  "poterieA2": [
+    ["Vérifiez votre inscription en poterie.", "Proposez d’envoyer votre numéro ce soir.", "Choisissez un vase bleu ou vert.", "Demandez quand le reprendre."],
+    ["Signalez le numéro manquant.", "Demandez un tablier. Les outils sont prêtés.", "Proposez le bleu ou le vert.", "Annoncez le retrait mercredi prochain."]
+  ],
+  "a2-l12": [
+    ["Comparez la photo et la peinture.", "Demandez si le matériel est prêté.", "Choisissez un atelier.", "Réservez la place et le matériel."],
+    ["Précisez qu’il faut un appareil pour la photo.", "Proposez la dernière place en peinture mercredi à 16 h.", "Confirmez le prêt du matériel.", "Demandez de réserver les pinceaux avant mardi."]
+  ],
+  "saladeA2": [
+    ["Rappelez que les invités arrivent à 13 h.", "Vérifiez si les légumes sont lavés.", "Demandez où trouver un bon couteau.", "Confirmez le menu avec Alex."],
+    ["Expliquez que la voisine prête son couteau.", "Proposez de le prendre à midi.", "Demandez de laver les tomates.", "Proposez du pain avec la salade."]
+  ],
+  "a2-l13": [
+    ["Racontez votre sortie au cinéma.", "Décrivez le bruit dans la salle.", "Parlez du petit groupe de dessin.", "Conseillez une activité à votre frère."],
+    ["Demandez quelle sortie choisir.", "Expliquez pourquoi vous aimez le calme.", "Demandez si le groupe est grand.", "Vérifiez si vos amis peuvent venir."]
+  ],
+  "sentierA2": [
+    ["Demandez deux places sur le bateau de 9 h.", "Proposez une marche près du lac si le bateau est complet.", "Demandez où manger.", "Vérifiez le retour à 16 h."],
+    ["Annoncez que le bateau est complet.", "Proposez une pause au moulin.", "Prévoyez la plage pour le repas s’il fait beau.", "Confirmez le retour à pied."]
+  ],
+  "a2-l14": [
+    ["Proposez la plage à 10 h.", "Proposez aussi le musée.", "Vérifiez les horaires et les places pour quatre.", "Demandez quand réserver."],
+    ["Annoncez la pluie du matin.", "Indiquez la visite du musée à 11 h.", "Signalez les quatre dernières places.", "Demandez de réserver avant 9 h."]
+  ],
+  "gardeA2": [
+    ["Rappelez votre rendez-vous à 15 h.", "Demandez si l’heure change.", "Vérifiez l’adresse et le bus.", "Demandez quoi apporter."],
+    ["Expliquez que le médecin est absent.", "Confirmez 15 h au 12, rue du Lac.", "Indiquez le bus 6 et l’arrêt du Pont.", "Demandez la carte d’assurance."]
+  ],
+  "a2-l15": [
+    ["Décrivez votre mal de dent.", "Demandez une autre date.", "Précisez que vous êtes libre le matin.", "Confirmez le jour et l’heure."],
+    ["Annoncez que le rendez-vous est annulé.", "Proposez le jeudi 14 à 11 h 15.", "Proposez aussi le vendredi 15 à 15 h 30.", "Demandez de confirmer un horaire."]
+  ],
+  "parcoursSanteA2": [
+    ["Racontez votre ancien tour du parc.", "Demandez si l’entrée nord est ouverte.", "Demandez le nouveau lieu de départ.", "Vérifiez quoi emporter."],
+    ["Signalez la fermeture du sentier.", "Proposez de courir près du lac.", "Fixez le départ mercredi à 18 h à la fontaine.", "Rappelez de prendre de l’eau."]
+  ],
+  "a2-l16": [
+    ["Rappelez le cours du jeudi à 18 h 30.", "Demandez le nouvel horaire.", "Expliquez que vous finissez à 18 h.", "Demandez deux places le samedi."],
+    ["Annoncez le nouvel horaire du jeudi à 17 h 30.", "Proposez samedi à 10 h.", "Indiquez les deux places libres.", "Confirmez les inscriptions au stade."]
+  ],
+  "coursesA2": [
+    ["Proposez une soupe pour quatre.", "Vérifiez les provisions.", "Demandez des carottes et des poireaux.", "Proposez des pommes pour le dessert."],
+    ["Dites ce que vous avez trouvé.", "Annoncez votre budget de 15 francs.", "Proposez le marché à 11 h.", "Demandez s’il faut du pain."]
+  ],
+  "a2-l17": [
+    ["Signalez que vous devez éviter les noix.", "Demandez la composition du menu A.", "Demandez de vérifier aussi le menu B.", "Attendez la réponse avant de choisir."],
+    ["Expliquez le changement de recette.", "Signalez les noix dans la salade du menu A.", "Présentez le riz et les légumes du menu B.", "Proposez de vérifier la fiche en cuisine."]
+  ],
+  "loyersA2": [
+    ["Demandez des nouvelles de la visite.", "Comparez les loyers de 1 250 et 1 400 francs.", "Comparez le balcon et le jardin.", "Fixez une autre visite."],
+    ["Décrivez le bruit des bus sous le balcon.", "Comparez avec le calme de la maison.", "Proposez mercredi à 16 h.", "Donnez rendez-vous à la gare."]
+  ],
+  "a2-l18": [
+    ["Demandez un lieu calme.", "Précisez que le trajet doit durer moins de 25 minutes.", "Comparez les deux trajets.", "Vérifiez le nouvel horaire."],
+    ["Comparez le centre bruyant et le village calme.", "Annoncez les trajets de 10 et 35 minutes.", "Présentez le bus direct prévu lundi.", "Précisez le nouveau trajet de 20 minutes."]
+  ],
+  "pauseA2": [
+    ["Décrivez votre façon de respirer avant l’exposé.", "Expliquez que le bruit du camion vous gêne.", "Demandez un lieu calme.", "Demandez à votre collègue de vous écouter."],
+    ["Proposez la bibliothèque vide.", "Conseillez une courte pause.", "Montrez comment respirer lentement.", "Écoutez la première phrase de Karim."]
+  ],
+  "a2-l19": [
+    ["Annoncez votre exposé à 14 h.", "Expliquez que vous voulez répéter sans lire.", "Demandez une salle calme.", "Choisissez une heure avant l’exposé."],
+    ["Accueillez l’étudiante au bureau 5.", "Demandez quelle aide elle souhaite.", "Proposez une salle à 13 h 15 ou à 15 h.", "Confirmez la réservation."]
+  ],
+  "orientationA2": [
+    ["Présentez votre projet de stage en vente.", "Demandez aussi un stage en couture.", "Vérifiez ce qui manque au dossier.", "Proposez une copie du diplôme."],
+    ["Présentez deux offres en magasin.", "Demandez le choix de Sara.", "Signalez qu’il manque le diplôme.", "Proposez vendredi avec son agenda."]
+  ],
+  "a2-l20": [
+    ["Demandez une formation en graphisme.", "Dites que vous travaillez en journée.", "Vérifiez le nombre de cours du soir.", "Demandez le prix et les aides possibles."],
+    ["Annoncez trois cours par semaine.", "Précisez que deux cours ont lieu le soir.", "Indiquez le cours du samedi.", "Proposez la séance sur les prix mardi à 18 h."]
+  ],
+  "boulangerieA2": [
+    ["Demandez un stage en boulangerie.", "Expliquez que vous débutez.", "Demandez les jours et les horaires.", "Vérifiez où déposer le dossier."],
+    ["Proposez un stage du mardi au vendredi.", "Annoncez les horaires de 7 h à midi.", "Demandez de déposer le dossier au magasin.", "Conseillez d’appeler le responsable avant 11 h."]
+  ],
+  "a2-l21": [
+    ["Dites que vous débutez.", "Expliquez pourquoi le stage A demande trop d’expérience.", "Précisez que vous êtes libre le matin.", "Demandez si le stage B a changé."],
+    ["Rappelez que le stage B accepte les débutants.", "Annoncez son nouvel horaire du matin.", "Vérifiez si cela convient.", "Demandez une réponse avant jeudi."]
+  ],
+  "candidatureA2": [
+    ["Expliquez que le site est fermé.", "Signalez que le clavier est aussi bloqué.", "Demandez comment envoyer le dossier.", "Vérifiez le délai."],
+    ["Proposez un envoi par courriel.", "Indiquez l’ordinateur réservé à la bibliothèque à 15 h.", "Demandez le CV et la lettre en un seul fichier.", "Rappelez le délai avant vendredi."]
+  ],
+  "a2-l22": [
+    ["Présentez votre expérience en bibliothèque.", "Racontez comment vous avez aidé un lecteur.", "Indiquez vos heures libres.", "Demandez comment envoyer votre candidature."],
+    ["Demandez un exemple d’accueil du public.", "Demandez comment les dossiers sont classés.", "Précisez quoi joindre au CV.", "Expliquez la suite du recrutement."]
+  ],
+  "creationA2": [
+    ["Présentez votre dessin de la robe.", "Expliquez le choix du tissu.", "Décrivez la robe terminée.", "Vérifiez le lieu de l’entretien."],
+    ["Signalez que la photo est floue.", "Conseillez le dessin original.", "Proposez un morceau de tissu.", "Indiquez la salle au premier étage."]
+  ],
+  "a2-l23": [
+    ["Présentez votre stage en boutique.", "Décrivez ensuite votre travail à la caisse.", "Demandez le montant retiré du salaire.", "Vérifiez ce que vous recevrez sur votre compte."],
+    ["Demandez quelles tâches le candidat a faites.", "Annoncez 4 200 francs de salaire brut.", "Expliquez les 500 francs retirés.", "Confirmez les 3 700 francs versés."]
+  ],
+  "depotA2": [
+    ["Demandez où prendre votre gilet.", "Demandez quelles portes le badge ouvre.", "Vérifiez si vous pouvez aller seule au quai.", "Répétez le lieu et l’heure du rendez-vous."],
+    ["Indiquez où prendre le gilet.", "Expliquez que le badge ouvre le vestiaire.", "Demandez à Lina de vous attendre pour aller au quai.", "Fixez le rendez-vous près du bureau à 8 h 15."]
+  ],
+  "a2-l24": [
+    ["Proposez de travailler vendredi soir.", "Demandez à Lou de prendre le matin.", "Vérifiez son accord.", "Demandez qui doit confirmer le changement."],
+    ["Acceptez le service du matin.", "Vérifiez que votre collègue prend le soir.", "Demandez de prévenir la responsable.", "Rappelez qu’elle doit confirmer par écrit avant mercredi."]
+  ]
+}
