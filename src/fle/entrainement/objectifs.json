@@ -47,5 +47,7 @@
   "a1-l12": {"goal": "Choisir au, à la ou aux", "changes": [["Un sandwich au poulet.", "tomate", "Un sandwich à la tomate."], ["Une tarte à la crème.", "pommes", "Une tarte aux pommes."]]},
   "viennoiseries": {"goal": "Remplacer un nom par en et garder la quantité", "changes": [["Je prends deux croissants.", "en", "J’en prends deux."], ["Nous voulons trois brioches.", "en", "Nous en voulons trois."]]},
   "patisseries": {"goal": "Conjuguer préférer", "changes": [["Je préfère le flan.", "Nous", "Nous préférons le flan."], ["Vous préférez les tartes.", "Tu", "Tu préfères les tartes."]]},
-  "recette": {"goal": "Élider de après une quantité", "changes": [["Un litre de lait.", "eau", "Un litre d’eau."], ["Un peu d’huile.", "crème", "Un peu de crème."]]}
+  "recette": {"goal": "Élider de après une quantité", "changes": [["Un litre de lait.", "eau", "Un litre d’eau."], ["Un peu d’huile.", "crème", "Un peu de crème."]]},
+  "monCorps": {"goal": "Mettre la partie du corps au pluriel", "changes": [["Je plie le genou.", "pluriel", "Je plie les genoux."], ["Je lève les bras.", "singulier", "Je lève le bras."]]},
+  "monVisage": {"goal": "Passer de l’œil aux yeux", "changes": [["Je ferme l’œil.", "pluriel", "Je ferme les yeux."], ["Je dessine deux yeux.", "un seul", "Je dessine un œil."]]}
 }

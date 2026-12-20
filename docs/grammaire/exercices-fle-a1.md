@@ -138,3 +138,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.12 · Ça me plaît ! | 6 | 17 |
 | A1.13 · Je suis végétarien ! | 3 | 17 |
 | A1.14 · Une tarte pour combien ? | 4 | 17 |
+| A1.15 · Mon corps | 2 | 17 |
