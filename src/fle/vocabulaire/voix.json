@@ -691,6 +691,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "le Liban": {
+      "text": "le Liban",
+      "src": "/lib/audio/vocabulaire/fle/23e3f2052b9c3ccf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4sgoUgZjGVt9TGfFBTjK",
+      "sha256": "23e3f2052b9c3ccf8d786f232e4267085734d97622a0e8f8ad479829847c4570",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Mexique": {
+      "text": "le Mexique",
+      "src": "/lib/audio/vocabulaire/fle/0dde5b6f63be9616-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DFJa5S7HnmGD4DNYnTFv",
+      "sha256": "0dde5b6f63be9616ed8303aaef03f6cfe8f1e59e06717ae71eec4985aa6f822f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Japon": {
+      "text": "le Japon",
+      "src": "/lib/audio/vocabulaire/fle/63f6dc634c124007-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "M3IhqQunK1muoCHYxRGo",
+      "sha256": "63f6dc634c124007d3613eadf1cbdf45d1866da8cbb6d5ede3b246fe2e04eeb9",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Ukraine": {
+      "text": "l’Ukraine",
+      "src": "/lib/audio/vocabulaire/fle/4e063ea51ae5d1cd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UXdXmJM2oh7iXespZfwb",
+      "sha256": "4e063ea51ae5d1cdcd453fee0f271d2413ebd959648a5a8d724a2381a9e2b489",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Inde": {
+      "text": "l’Inde",
+      "src": "/lib/audio/vocabulaire/fle/6e39d9c00457c0b4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VpDegupKOHIIJbU24wEB",
+      "sha256": "6e39d9c00457c0b47e5c9469c46c733e576034f557d781ac255bbed5cbdd28fc",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Afghanistan": {
+      "text": "l’Afghanistan",
+      "src": "/lib/audio/vocabulaire/fle/846ecb8264885b23-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZscVxPUz9S54hLijXbHw",
+      "sha256": "846ecb8264885b23b0e6a2bacf4929f9422dd83f2bc06e1840a7dc822d4f0d90",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Turquie": {
+      "text": "la Turquie",
+      "src": "/lib/audio/vocabulaire/fle/56d435dbeff502cc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jtnBVIuoNxAOS6YoaqRu",
+      "sha256": "56d435dbeff502cc3933a5cb4faf7b2fb0b3521921f1271f3d10af0345c1a93b",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Sénégal": {
+      "text": "le Sénégal",
+      "src": "/lib/audio/vocabulaire/fle/a3f8ba4c0a59efd8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tJjfqjkzYx3V4dNRJRyY",
+      "sha256": "a3f8ba4c0a59efd8d6e377734866e94aa2b48df2c9702e5ffc083ac971112c4c",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Brésil": {
+      "text": "le Brésil",
+      "src": "/lib/audio/vocabulaire/fle/3cb25d7c0791761b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vOhFssi1PhP5kWUoyZni",
+      "sha256": "3cb25d7c0791761b4228ef79bcbb4e3552ecc36b6001ca4d300407d80497546a",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Chine": {
+      "text": "la Chine",
+      "src": "/lib/audio/vocabulaire/fle/37f274d39c539cfe-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wzLkdYEndr5qEoRXBKbh",
+      "sha256": "37f274d39c539cfefd107f1088f8c7dab8137161e912dc0768ea4c2db17877e3",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
