@@ -85,10 +85,37 @@ const themes = [
     ['artistes', 'Rencontrer les artistes', 'la chanteuse', 'l’actrice'],
   ]],
 ]
+const themesA2 = [
+  ['1. Je préfère acheter un lave-linge d’occasion.', [
+    ["a2-l01", "Comparer deux offres", "le lave-linge", "la bouilloire"],
+    ["achatA2", "Acheter en magasin", "le magasin", "le vélo"],
+    ["paiementA2", "Choisir un moyen de paiement", "le portefeuille", "la banque"],
+    ["livraisonA2", "Recevoir un colis", "le colis", "l’enveloppe"],
+    ["savA2", "Faire réparer ou retourner un achat", "le téléphone", "l’ordinateur"],
+  ], 'A2'],
+  ['2. C’est un ticket commun pour le parking et le tram ?', [
+    ["autoA2", "Se déplacer en voiture", "la voiture", "le pont"],
+    ["a2-l02", "Les transports en commun", "le tram", "le métro"],
+    ["locationAutoA2", "Louer un véhicule", "la camionnette", "la valise"],
+  ], 'A2'],
+  ['3. Les nouveaux locataires vont emménager demain.', [
+    ["a2-l03", "Trouver une location", "le dossier", "le formulaire"],
+    ["visiteA2", "Visiter un appartement", "le salon", "la fenêtre"],
+    ["demenagementA2", "Organiser un déménagement", "le carton", "la camionnette"],
+  ], 'A2'],
+  ['4. Je voudrais renouveler mon titre de séjour.', [
+    ["a2-l04", "Annoncer son arrivée à la commune", "la mairie", "la photocopie"],
+    ["sejourA2", "Renouveler un titre de séjour", "le permis de séjour", "le timbre"],
+    ["banqueA2", "Ouvrir et utiliser un compte", "la banque", "le reçu"],
+    ["forfaitA2", "Choisir un abonnement de téléphone", "le smartphone", "le chargeur"],
+  ], 'A2'],
+]
+
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] })
 try {
-  for (const [lesson, units] of themes) {
+  for (const [lesson, units, level = 'A1'] of [...themes, ...themesA2]) {
+    if (process.env.FLE_LEVEL && level !== process.env.FLE_LEVEL) continue
     if (process.env.FLE_LESSON && !lesson.startsWith(process.env.FLE_LESSON + '.')) continue
     const context = await browser.newContext({ viewport: { width: 1440, height: 1020 } })
     await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url }])
@@ -104,9 +131,10 @@ try {
     const sheets = page.locator('.fle-dossier:visible')
     const step = name => page.locator(`.fle-dossier[data-step="${name}"]:visible`)
     await page.goto(url + '/generateur', {waitUntil:'domcontentloaded'})
-    await pick('Domaine','FLE A1')
-    await page.locator('[data-identity="alphabetWords"]:visible').first().waitFor()
-    await pick('Thème',lesson)
+    await pick('Domaine','FLE ' + level)
+    if (level === 'A1') await page.locator('[data-identity="alphabetWords"]:visible').first().waitFor()
+    else await step('lexique').first().waitFor()
+    if (lesson !== themesA2[0][0]) await pick('Thème',lesson)
     await step('lexique').first().waitFor()
     await click('Guide et dossier de la leçon')
     const dialog = page.getByRole('dialog', {name:'Cours FLE'})
@@ -133,35 +161,52 @@ try {
     }
     await dialog.getByRole('button', {name:'Fermer',exact:true}).click()
     for (const [i,[unit, title, word, extra]] of units.entries()) {
-      if (i) await pick('Sous-thème', (i+1) + '. ' + title)
+      if (i) {
+        await page.reload({waitUntil:'domcontentloaded'})
+        await pick('Domaine','FLE ' + level)
+        if (lesson !== themesA2[0][0]) await pick('Thème',lesson)
+        await pick('Sous-thème', (i+1) + '. ' + title)
+      }
       await step('lexique').first().getByText(word, {exact:true}).waitFor()
       await pick('Rubrique','Fiches')
       await step('vocabulaire').first().getByText('Je retrouve les mots').waitFor()
       await pick('Rubrique','Exercices')
-      await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
+      await step('vocabulaire').first().getByText('Je complète les mots').waitFor()
       await click('Générer')
-      await step('bilan').first().waitFor()
-      const application = [8, 9, 10, 12, 13, 14, 18, 19, 20, 21, 22, 23, 24].includes(parseInt(lesson, 10))
-      assert.equal(await sheets.count(), application ? 12 : 11)
-      assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
-      await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))
-      assert.ok(await sheets.evaluateAll((els,key) => els.every(el => el.dataset.unit === key),unit))
-      await step('lexique').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))
-      assert.equal(await step('lexique').locator('.fle-listen a').count(),6)
+      await step('guide').first().waitFor()
+      const application = level === 'A2' || [8, 9, 10, 12, 13, 14, 18, 19, 20, 21, 22, 23, 24].includes(parseInt(lesson, 10))
+      const sequence = ['guide','lexique','vocabulaire','vocabulaire', ...(application ? ['vocabulaire'] : []),
+        'theorie','grammaire','CO','CE','PO','PE','bilan']
+      const show = async n => {
+        await click('Page ' + (n+1))
+        const sheet = step(sequence[n]).first()
+        await sheet.waitFor()
+        assert.equal(await sheet.getAttribute('data-unit'),unit)
+        await sheet.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))
+        assert.ok(await sheet.evaluate(el => el.scrollHeight <= el.clientWidth*297/210+3 && el.scrollWidth <= el.clientWidth+1), unit+' '+sequence[n])
+      }
+      for (let n=0; n<=sequence.indexOf('CO'); n++) {
+        await show(n)
+        if (n===1) assert.equal(await step('lexique').locator('.fle-listen a').count(),6)
+        if (level === 'A2' && n===3) await step('vocabulaire').getByText('Les mots en situation').waitFor()
+      }
       const listen = step('CO').locator('.fle-listen a')
       assert.equal(await listen.getAttribute('href'),await listen.locator('svg').getAttribute('data-audio-url'))
       await listen.click()
       await page.waitForFunction(() => [...document.querySelectorAll('.fle-dossier[data-step="CO"] audio')].some(a=>a.currentTime>0))
+      await show(sequence.indexOf('CE'))
       const normal = await step('CE').locator('.fd-text').innerText()
-      await pick('Niveau de l’écrit','A1 renforcé · fin A1')
+      await pick('Niveau de l’écrit',level + ' renforcé · fin ' + level)
       assert.notEqual(normal, await step('CE').locator('.fd-text').innerText())
       const overflow = await sheets.evaluateAll(els => els.filter(el =>
         el.scrollHeight > el.clientWidth*297/210+3 || el.scrollWidth > el.clientWidth+1).map(el => el.dataset.step))
       assert.deepEqual(overflow,[])
+      for (let n=sequence.indexOf('PO'); n<sequence.length; n++) await show(n)
+      await show(1)
       await click('+ Ajouter un mot')
       await pick('Banque du sous-thème',extra)
       await click('Appliquer')
-      await step('lexique').nth(1).getByText(extra,{exact:true}).waitFor()
+      await step('lexique').first().getByText(extra,{exact:true}).waitFor()
       await click('Retirer ' + extra)
       assert.equal(await step('lexique').count(),1)
       await click('Activités individuelles')

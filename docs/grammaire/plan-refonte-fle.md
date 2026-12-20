@@ -1563,6 +1563,12 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Acheter, payer et retourner un produit** · `a2-l01` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 11–16 · [Guide, p. 75–77](programme-fle-guides.pdf#page=75) · [Situation, p. 25](fiches-fle-eleves.pdf#page=25)
 
+**[Cinq dossiers de vocabulaire](dossiers-fle.md#a2--les-achats-les-transports-le-logement-et-les-démarches)** — Comparer deux offres, acheter en magasin, choisir un moyen de paiement, recevoir un colis et faire réparer ou retourner un achat.
+
+**Mise en route** — Afficher un lave-linge à 150 francs et un autre à 190 francs. Donner un budget de 200 francs. Révéler ensuite les frais de livraison et faire reformuler le choix. Chaque binôme garde le ticket et s’en sert pour expliquer une erreur ou demander un échange.
+
+**À rejouer** — Un voisin peut transporter la machine. Faire vérifier si le choix reste le même. Passer ensuite au téléphone de la situation de départ. Une personne lit le numéro de commande, l’autre le répète avec une erreur à corriger.
+
 **Présentation** — Un téléphone neuf ne s’allume plus. Il faut identifier la commande et savoir comment le renvoyer.
 
 #### Guide pédagogique · Obtenir un bon de retour
@@ -1616,6 +1622,12 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 ### 2. C’est un ticket commun pour le parking et le tram ?
 
 **Choisir un moyen de transport** · `a2-l02` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 17–22 · [Guide, p. 78–80](programme-fle-guides.pdf#page=78) · [Situation, p. 26](fiches-fle-eleves.pdf#page=26)
+
+**[Trois dossiers de vocabulaire](dossiers-fle.md#a2--les-achats-les-transports-le-logement-et-les-démarches)** — Se déplacer en voiture, prendre les transports en commun et louer un véhicule.
+
+**Mise en route** — Donner un billet à une personne et l’annonce d’une interruption à l’autre. La première demande où monter et si son billet reste valable. La seconde indique le changement avec « venir de » et donne le nouveau départ.
+
+**À rejouer** — Changer l’heure du rendez-vous ou la taille du véhicule. Demander un message court avec la cause du changement, la solution choisie et l’heure d’arrivée. Le destinataire doit pouvoir agir sans autre renseignement.
 
 **Présentation** — Une amie attend à la station Victor Hugo pour rejoindre un atelier. Des travaux changent le trajet.
 
@@ -1671,6 +1683,12 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Chercher un logement et déménager** · `a2-l03` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 23–28 · [Guide, p. 81–83](programme-fle-guides.pdf#page=81) · [Situation, p. 27](fiches-fle-eleves.pdf#page=27)
 
+**[Trois dossiers de vocabulaire](dossiers-fle.md#a2--les-achats-les-transports-le-logement-et-les-démarches)** — Trouver une location, visiter un appartement et organiser un déménagement.
+
+**Mise en route** — Partager les annonces. Une personne connaît le budget et ses horaires, l’autre connaît les charges et les dates de visite. Faire calculer le montant mensuel avant de choisir un logement. Lors de la visite, chaque élève doit vérifier deux besoins.
+
+**À rejouer** — Annoncer que le camion arrive en retard. Distribuer les nouveaux horaires des amis et de l’ascenseur. Faire expliquer au futur proche qui va porter les meubles et ce que le groupe va reporter.
+
 **Présentation** — Une personne cherche un studio. Elle travaille le matin et doit préparer son dossier.
 
 #### Guide pédagogique · Confirmer la visite d’un appartement
@@ -1724,6 +1742,12 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 ### 4. Je voudrais renouveler mon titre de séjour.
 
 **Les démarches administratives** · `a2-l04` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 29–34 · [Guide, p. 84–86](programme-fle-guides.pdf#page=84) · [Situation, p. 28](fiches-fle-eleves.pdf#page=28)
+
+**[Quatre dossiers de vocabulaire](dossiers-fle.md#a2--les-achats-les-transports-le-logement-et-les-démarches)** — Annoncer son arrivée à la commune, renouveler un titre de séjour, ouvrir et utiliser un compte et choisir un abonnement de téléphone.
+
+**Mise en route** — Donner une convocation fictive et des copies anonymes. Trier les pièces sous trois étiquettes intitulées « J’ai déjà envoyé », « Je dois encore préparer » et « Je garde chez moi ». Faire expliquer la différence entre la réception d’une demande et son acceptation. Situer le mot « préfecture » dans l’extrait français et rechercher le service compétent sur le courrier suisse.
+
+**À rejouer** — L’agent signale qu’une copie est illisible. La personne indique ce qu’elle a envoyé et à quelle date, présente sa preuve et demande comment compléter son dossier. Réutiliser cette démarche avec une facture ou un relevé fictif. Les consignes des documents s’appliquent uniquement à l’exercice.
 
 **Présentation** — La commune fictive demande un justificatif. La personne veut conserver une preuve de son envoi.
 

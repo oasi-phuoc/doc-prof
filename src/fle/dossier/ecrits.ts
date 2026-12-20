@@ -1,5 +1,6 @@
 import { familyTexts } from './famille'
 import { readings } from './a1'
+import { readingsA2 } from './a2'
 import { invitationTexts } from './invitations'
 import { homeReadings } from './logement'
 import { journeeTexts } from './journee'
@@ -22,6 +23,7 @@ const first: Record<Intro, [Text, Text]> = {
   ...journeeTexts,
   ...immeubleTexts,
   ...readings,
+  ...readingsA2,
   identite: [
     ['Message à l’accueil', 'Bonjour, je m’appelle Nora Ali. J’ai dix-neuf ans. Sur mon badge, il y a un H à la fin de mon prénom. Pouvez-vous corriger mon badge ?',
       [['Quel est le nom de famille ?', 'Ali.'], ['Quel âge a Nora ?', '19 ans.'], ['Quelle lettre faut-il enlever ?', 'Le H.']],

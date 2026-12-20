@@ -2,7 +2,7 @@
 
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Priorité** — Développer les sous-thèmes A2 et contrôler séparément les supports à imprimer et les enregistrements.
+**Priorité** — Poursuivre A2 à partir de la leçon 5. Pour les leçons déjà commencées, conserver les situations existantes et compléter les thèmes manquants.
 
 Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
 
@@ -47,14 +47,14 @@ Ce lot couvre les leçons A1.18 à A1.24 et le dossier sur les saisons, désorma
 
 Les contrôles dans le générateur ont porté sur les 21 parcours, les deux niveaux de lecture, la modification du lexique et les pages de vocabulaire à imprimer. Les 39 extraits et 158 fichiers de prononciation distincts se décodent correctement. L’écoute pédagogique intégrale et le contrôle sur papier restent à faire.
 
-## A2 · Après les dossiers A1
+## A2 · Dossiers par sous-thème
 
 Les 438 mots illustrés sont intégrés. Réutiliser ces images et adapter la progression, les documents et les tâches au niveau A2. Les intitulés ci-dessous renvoient au plan.
 
-- [ ] **A2.1 · Je préfère acheter un lave-linge d’occasion.**
-- [ ] **A2.2 · C’est un ticket commun pour le parking et le tram ?**
-- [ ] **A2.3 · Les nouveaux locataires vont emménager demain.**
-- [ ] **A2.4 · Je voudrais renouveler mon titre de séjour.**
+- [x] **A2.1 · Je préfère acheter un lave-linge d’occasion.**
+- [x] **A2.2 · C’est un ticket commun pour le parking et le tram ?**
+- [x] **A2.3 · Les nouveaux locataires vont emménager demain.**
+- [x] **A2.4 · Je voudrais renouveler mon titre de séjour.**
 - [ ] **A2.5 · Tu regardes les infos sur quelle chaîne ?**
 - [ ] **A2.6 · Ça te dit de venir pique-niquer ?**
 - [ ] **A2.7 · Aujourd’hui il y a une soirée salsa !**
@@ -75,6 +75,12 @@ Les 438 mots illustrés sont intégrés. Réutiliser ces images et adapter la pr
 - [ ] **A2.22 · Comment se passe ta recherche d’emploi ?**
 - [ ] **A2.23 · Parlez-moi de votre expérience.**
 - [ ] **A2.24 · Je te souhaite la bienvenue dans l’entreprise !**
+
+### Bilan des leçons A2.1 à A2.4
+
+Les [quinze dossiers](dossiers-fle.md#a2--les-achats-les-transports-le-logement-et-les-démarches) proposent chacun un guide, un lexique modifiable, une tâche sur document, la grammaire en contexte, les quatre compétences et une autoévaluation. Les 30 textes de lecture et les 15 dialogues écrits sont distincts des 30 enregistrements repris dans la banque TCF. Les activités de base et les banques complémentaires restent accessibles.
+
+La validation en classe, l’écoute intégrale des pistes et un essai sur papier restent à faire. Le prochain lot A2 commence par les médias et les sources d’information.
 
 ## Avant de cocher une leçon
 

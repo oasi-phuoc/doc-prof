@@ -499,21 +499,45 @@
     [
       "tcf-gram-co-faire-achats-a2-piste_001-extrait-1",
       "/lib/audio/grammaire/co/faire-achats/a2/piste_001.mp3"
+    ],
+    [
+      "tcf-gram-co-faire-achats-a2-piste_005-extrait-1",
+      "/lib/audio/grammaire/co/faire-achats/a2/piste_005.mp3"
     ]
   ],
   "a2-l02": [
     [
       "tcf-a2j-s1-co-1",
       "/lib/audio/tcf/co/radio/les-annonces-publiques-1-2.mp3"
+    ],
+    [
+      "tcf-gram-co-se-deplacer-a2-piste_014-extrait-1",
+      "/lib/audio/grammaire/co/se-deplacer/a2/piste_014.mp3"
+    ],
+    [
+      "tcf-gram-co-se-deplacer-a2-piste_016-extrait-1",
+      "/lib/audio/grammaire/co/se-deplacer/a2/piste_016.mp3"
     ]
   ],
   "a2-l03": [
+    [
+      "tcf-gram-co-logement-a2-piste_017-extrait-1",
+      "/lib/audio/grammaire/co/logement/a2/piste_017.mp3"
+    ],
+    [
+      "tcf-gram-co-logement-a2-piste_022-extrait-1",
+      "/lib/audio/grammaire/co/logement/a2/piste_022.mp3"
+    ],
     [
       "tcf-ss-a1-s10-co-3",
       "/lib/audio/tcf/co/vie-quotidienne/ca-te-dit-venir-1.mp3"
     ]
   ],
   "a2-l04": [
+    [
+      "tcf-delf-actif-a2-005-02",
+      "/lib/audio/tcf/co/delf-actif-a2/a2-005-02.mp3"
+    ],
     [
       "tcf-ss-a1-s40-co-4",
       "/lib/audio/tcf/co/vie-quotidienne/pierre-invite-chez.mp3"
@@ -927,6 +951,108 @@
     [
       "tcf-ss-a1-s31-co-2",
       "/lib/audio/tcf/co/vie-quotidienne/vous-toussez-1.mp3"
+    ]
+  ],
+  "achatA2": [
+    [
+      "tcf-ss-a2-s2-co-4",
+      "/lib/audio/tcf/co/magasins/waouh-sympa-ton-nouveau-4.mp3"
+    ],
+    [
+      "tcf-gram-co-faire-achats-a2-piste_006-extrait-1",
+      "/lib/audio/grammaire/co/faire-achats/a2/piste_006.mp3"
+    ]
+  ],
+  "paiementA2": [
+    [
+      "tcf-ss-a2-s3-co-3",
+      "/lib/audio/tcf/co/magasins/magasins-3-5.mp3"
+    ]
+  ],
+  "livraisonA2": [
+    [
+      "tcf-ss-a2-s51-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-22.mp3"
+    ],
+    [
+      "tcf-ss-a2-s49-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/excusez-moi-2.mp3"
+    ]
+  ],
+  "savA2": [
+    [
+      "tcf-gram-co-faire-achats-a2-piste_007-extrait-1",
+      "/lib/audio/grammaire/co/faire-achats/a2/piste_007.mp3"
+    ],
+    [
+      "tcf-a2j-s2b-co-3",
+      "/lib/audio/tcf/co/ecole/53-école-problème-avec-son-téléphone.mp3"
+    ]
+  ],
+  "autoA2": [
+    [
+      "tcf-gram-co-se-deplacer-a2-piste_013-extrait-1",
+      "/lib/audio/grammaire/co/se-deplacer/a2/piste_013.mp3"
+    ],
+    [
+      "tcf-ssx-a2-radio-20-3-co-3",
+      "/lib/audio/tcf/co/transports/moyen-a2__radio-20.3.mp3"
+    ]
+  ],
+  "locationAutoA2": [
+    [
+      "tcf-gram-co-se-deplacer-a2-piste_009-extrait-1",
+      "/lib/audio/grammaire/co/se-deplacer/a2/piste_009.mp3"
+    ],
+    [
+      "delf-a2-2021-co-ex4-31",
+      "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_31-5.mp3"
+    ]
+  ],
+  "visiteA2": [
+    [
+      "tcf-gram-co-logement-a2-piste_021-extrait-1",
+      "/lib/audio/grammaire/co/logement/a2/piste_021.mp3"
+    ],
+    [
+      "tcf-gram-co-logement-a2-piste_024-extrait-1",
+      "/lib/audio/grammaire/co/logement/a2/piste_024.mp3"
+    ]
+  ],
+  "demenagementA2": [
+    [
+      "tcf-gram-co-logement-a2-piste_195-extrait-1",
+      "/lib/audio/grammaire/co/logement/a2/piste_195.mp3"
+    ]
+  ],
+  "sejourA2": [
+    [
+      "tcf-gram-co-demarches-administratives-a2-piste_025-extrait-1",
+      "/lib/audio/grammaire/co/demarches-administratives/a2/piste_025.mp3"
+    ],
+    [
+      "delf-a2-2021-co-ex3-21",
+      "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_21-3.mp3"
+    ]
+  ],
+  "banqueA2": [
+    [
+      "tcf-gram-co-demarches-administratives-a2-piste_029-extrait-1",
+      "/lib/audio/grammaire/co/demarches-administratives/a2/piste_029.mp3"
+    ],
+    [
+      "tcf-ss-a2-s49-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/excusez-moi-essaie-retirer-2-1.mp3"
+    ]
+  ],
+  "forfaitA2": [
+    [
+      "tcf-gram-co-demarches-administratives-a2-piste_031-extrait-1",
+      "/lib/audio/grammaire/co/demarches-administratives/a2/piste_031.mp3"
+    ],
+    [
+      "tcf-gram-co-mobile-a2-016-extrait-1",
+      "/lib/audio/grammaire/co/mobile-a2/piste-016-extrait-1.mp3"
     ]
   ]
 }

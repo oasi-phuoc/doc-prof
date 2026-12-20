@@ -102,7 +102,22 @@ Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, 
 
 Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
 
-Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 24 dossiers A2 proposent 210 lectures et 179 enregistrements distincts. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 35 dossiers A2 proposent 232 lectures et 205 enregistrements distincts de la banque TCF. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+
+## A2 · Les achats, les transports, le logement et les démarches
+
+Dans **FLE A2**, choisir la leçon puis le sous-thème. Pour démarrer, lire la situation du guide et demander « Que faut-il réussir à faire ? ». Distribuer les deux rôles séparément. Après un premier essai, changer une contrainte et inverser les rôles. Le corrigé propose un exemple de dix répliques. Accepter toute autre réponse qui permet de réaliser la tâche.
+
+| Leçon | Sous-thèmes dans le menu | Ce que l’élève doit pouvoir faire en fin de parcours |
+| --- | --- | --- |
+| [A2.1](../../src/fle/dossier/a2/1.ts) | Comparer deux offres · Acheter en magasin · Choisir un moyen de paiement · Recevoir un colis · Faire réparer ou retourner un achat | Distinguer le prix et les frais, décrire un objet avec deux adjectifs et obtenir une solution en cas d’erreur |
+| [A2.2](../../src/fle/dossier/a2/2.ts) | Se déplacer en voiture · Les transports en commun · Louer un véhicule | Dire ce qui vient de changer, prévenir un proche et vérifier le trajet, le billet ou les conditions de location |
+| [A2.3](../../src/fle/dossier/a2/3.ts) | Trouver une location · Visiter un appartement · Organiser un déménagement | Comparer des annonces, interroger la régie et expliquer au futur proche ce que chacun va faire |
+| [A2.4](../../src/fle/dossier/a2/4.ts) | Annoncer son arrivée à la commune · Renouveler un titre de séjour · Ouvrir et utiliser un compte · Choisir un abonnement de téléphone | Raconter au passé composé les démarches effectuées, identifier une pièce manquante ou un montant inattendu et demander confirmation |
+
+Chaque dossier comprend douze pages avec les six cartes de départ. Le troisième exercice de vocabulaire fait lire un support concret et répondre à quatre questions. Le niveau standard propose trois questions de lecture et un écrit de quatre à cinq phrases. En fin d’A2, l’élève lit un autre document, répond à quatre questions et rédige sept à neuf phrases. Il doit souvent croiser deux informations pour justifier une décision.
+
+Les trente écoutes sont issues de la banque TCF. Pour exploiter un enregistrement situé en France, faire d’abord repérer les informations entendues. Comparer ensuite les termes avec ceux utilisés en Suisse romande. Les horaires, tarifs et procédures des situations écrites sont fictifs. Pour une démarche réelle, repartir du courrier officiel reçu. Utiliser des données fictives en classe.
 
 ## Ordre de production pour les prochains thèmes
 

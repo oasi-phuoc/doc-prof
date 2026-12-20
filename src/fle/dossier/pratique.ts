@@ -1,3 +1,4 @@
+import { tasksA2, type A2Unit } from './a2'
 import { tasks9 } from './a1/9'
 import { tasks11 } from './a1/11'
 import { tasks10 } from './a1/10'
@@ -21,7 +22,7 @@ type PracticeTopic = 'fle-a1-l06' | 'fle-a1-l07' | 'fle-a1-l08'
   | 'fle-a1-l23' | 'fle-a1-l13'
   | 'fle-a1-l14'
   | 'fle-a1-l15' | 'fle-a1-l16' | 'fle-a1-l17' | 'fle-a1-l18' | 'fle-a1-l19' | 'fle-a1-l20'
-export type PracticeUnit = typeof thematicUnits[PracticeTopic][number] | 'meteo' | 'saisons' | 'monVisage'
+export type PracticeUnit = A2Unit | typeof thematicUnits[PracticeTopic][number] | 'meteo' | 'saisons' | 'monVisage'
 export type Task = {
   title: string
   instruction: string
@@ -36,6 +37,7 @@ export type Task = {
 // Chaque document demande de choisir une action à partir d’indices concrets.
 // Les cartes sont identifiées par le mot, même si la personne a changé leur ordre.
 export const tasks: Record<PracticeUnit, Task> = {
+  ...tasksA2,
   ...tasks9,
   ...tasks11,
   ...tasks10,

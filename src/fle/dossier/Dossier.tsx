@@ -52,7 +52,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           ['5 min', 'Découvrir la situation. Faire nommer les objets ou les personnes déjà connus.'],
           ['15 min', 'Montrer les images, dire les mots, puis cacher les légendes. Faire les exercices en binômes.'],
           ['15 min', 'Observer les exemples et faire varier les réponses. ' + grammar + '.'],
-          ['10 min', 'Écouter une fois pour comprendre la situation et une deuxième fois pour relever les détails.'],
+          ['10 min', first?.cue ? 'Écouter deux fois. ' + first.cue : 'Écouter une fois pour comprendre la situation et une deuxième fois pour relever les détails.'],
           ['20 min', 'Lire le document, jouer les deux rôles puis écrire un message. Niveau ' + writingLevel.toLowerCase() + '.'],
           ['10 min', 'Reprendre les difficultés et compléter l’autoévaluation.'],
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
@@ -99,7 +99,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       </>
       case 'grammaire': return <>
         <h2>{first ? first.heading : sheet.titre}</h2>
-        <DossierScene lesson={draw ? '' : unit} kind="grammaire">
+        <DossierScene lesson={draw ? '' : lesson.id} unit={unit} kind="grammaire">
           <p><b>Choisissez</b> la bonne forme et <b>réécrivez</b> la phrase.</p>
         </DossierScene>
         <Questions correction={correction} rows={exercises.map(([prompt, answer, ...rest], i) => {
@@ -131,7 +131,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       case 'PO': return <>
         <h2>On joue la situation</h2>
         {picture ? <div className="fd-media">{picture.image && <img src={picture.image} alt={picture.alt}/>}<p className="fd-note">{scene}</p></div>
-          : <DossierScene lesson={unit} kind="oral"><p className="fd-note">{scene}</p></DossierScene>}
+          : <DossierScene lesson={lesson.id} unit={unit} kind="oral"><p className="fd-note">{scene}</p></DossierScene>}
         {roles ? roles.map((role, i) => <section key={i}><h3>Rôle {'AB'[i]}</h3><p>{role}</p></section>)
           : <section><h3>À deux</h3><p>{lesson.roles}</p></section>}
         <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && dialogue) && <Lines count={4}/>}</section>

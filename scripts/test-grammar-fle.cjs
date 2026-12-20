@@ -733,11 +733,22 @@ for (const [level, directory, minimum] of [
         assert.ok(titles[kind], src)
         assert.equal(gallery.get(src)?.label, titles[kind], src)
         paths.add(src)
-        const face = { unit: id, part, index: 0, count: 1, options: { part } }
+        const expected = {
+          'a2-l01': 'savA2',
+          'a2-l03': kind === 'grammaire' ? 'demenagementA2' : 'a2-l03',
+          'a2-l04': 'sejourA2',
+        }[id] ?? id
+        const units = thematicUnits['fle-' + id] ?? [id]
+        assert.ok(units.includes(expected), id)
+        for (const unit of units) {
+          const face = { unit, part, index: 0, count: 1, options: { part } }
+          for (const correction of [false, true]) {
+            const html = renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
+            assert.equal(html.includes('src="' + src + '"'), unit === expected, unit)
+            assert.equal((html.match(/<img /g) || []).length, unit === expected ? 1 : 0, unit)
+          }
+        }
         for (const correction of [false, true]) {
-          const html = renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
-          assert.ok(html.includes('src="' + src + '"'), src)
-          assert.equal((html.match(/<img /g) || []).length, 1, id)
           for (const page of kind === 'oral' ? ['dialogue', 'task'] : ['text', 'write']) {
             const props = { lesson, sheet: lesson.sheets[0], page, variant: 0, correction, focus: page === 'task' ? 'PO' : undefined }
             const activity = renderToStaticMarkup(React.createElement(FlePage, props))
@@ -1316,6 +1327,36 @@ test('A1.15 · les écoutes du corps et du visage proposent au moins deux questi
   }
 })
 
+test('A2.1 à A2.4 · les activités et les situations ouvrent leur propre dossier', () => {
+  const { dossierActivity, unitFor, chapter } = load(root + '/src/fle/dossier/parcours')
+  const { tasks } = load(root + '/src/fle/dossier/pratique')
+  const dialogs = new Set()
+  for (const [n, expected] of [[1, 5], [2, 3], [3, 3], [4, 4]]) {
+    const units = thematicUnits['fle-a2-l0' + n]
+    assert.equal(units.length, expected)
+    for (const unit of units) {
+      const content = chapter(unit)
+      assert.ok(content.cue && content.material && content.roles.length === 2, unit)
+      assert.equal(content.check.length, 3)
+      assert.ok(content.dialogue.length >= 10 && content.dialogue.length <= 16)
+      dialogs.add(content.dialogue.join(' '))
+      const { document, questions } = tasks[unit]
+      assert.ok(document.length >= 3 && document.every(row => row.length === document[0].length), unit)
+      assert.equal(questions.length, 4)
+    }
+  }
+  assert.equal(dialogs.size, 15)
+  for (const [n, id, unit] of [
+    [1, 'gram-ex-co-faire-achats-vocab-illustre', 'achatA2'],
+    [1, 'gram-parcours-retour-smartphone-a2', 'savA2'],
+    [2, 'gram-parcours-travaux-metro-a2', 'a2-l02'],
+    [2, 'gram-ex-j1-curriculum-progressive-phases-action', 'locationAutoA2'],
+    [3, 'gram-parcours-visiter-studio-a2', 'visiteA2'],
+    [4, 'gram-parcours-lettre-recommandee-a2', 'sejourA2'],
+    [4, 'gram-ex-a-la-poste-vocab-illustre', 'sejourA2'],
+  ]) assert.equal(unitFor(dossierActivity('fle-a2-l0' + n, id)), unit)
+})
+
 test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leurs corrigés', () => {
   const { fleActivity } = load(root + '/src/fle/catalog')
   const { themeActivity, themeFor, themeAudio } = load(root + '/src/fle/vocabulaire/themes')
@@ -1358,7 +1399,10 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         const reading = writing(lesson, unit, advanced)
         assert.equal(reading.questions.length, advanced ? 4 : 3)
         const count = reading.model.split(/[.!?]+/).filter(s => s.trim()).length
-        assert.ok(advanced ? count >= 5 && count <= 7 : count >= 2 && count <= 3, reading.model)
+        const [min, max] = lesson.level === 'A2'
+          ? advanced ? [7, 9] : [4, 5]
+          : advanced ? [5, 7] : [2, 3]
+        assert.ok(count >= min && count <= max, reading.model)
         const options = { part:'all', advanced }
         const steps = plan(lesson, unit, options)
         assert.equal(steps.length, 12)

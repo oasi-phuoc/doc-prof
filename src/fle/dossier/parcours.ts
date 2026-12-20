@@ -42,6 +42,7 @@ export function unitTitles(topic: string) {
 export function unitFor(activity: FleActivity) {
   if (activity.lesson === 'B1') return ''
   if (activity.kind === 'page' && isThemePage(activity.page)) return themeActivity(activity.page).unit
+  if (activity.lesson.id === 'a2-l01' && activity.category !== 'Vocabulaire') return 'savA2'
   if (activity.lesson.id === 'a1-l03' && activity.category === 'Grammaire' &&
     activity.kind !== 'skill' && activity.sheet.id === 'a1-l03-1') return 'buffet'
   if (activity.lesson.id === 'a1-l08' && activity.category === 'Communication') return 'tempsJournee'
@@ -72,6 +73,18 @@ export function unitFor(activity: FleActivity) {
 export function dossierActivity(topic: string, id: string) {
   const native = fleActivity(id)
   if (native || !id.startsWith('gram-') || !topic.startsWith('fle-')) return native
+  if (topic === 'fle-a2-l01') {
+    if (id === 'gram-parcours-retour-smartphone-a2') return fleActivity(topic + '-savA2Words')
+    if (id === 'gram-ex-co-faire-achats-vocab-illustre') return fleActivity(topic + '-achatA2Words')
+  }
+  if (topic === 'fle-a2-l02') {
+    if (id === 'gram-ex-j1-curriculum-progressive-phases-action') return fleActivity(topic + '-locationAutoA2Words')
+    if (id === 'gram-parcours-travaux-metro-a2' || id === 'gram-ex-j2-curriculum-t') return fleActivity(topic + '-a2-l02Words')
+  }
+  if (topic === 'fle-a2-l03' && id === 'gram-parcours-visiter-studio-a2') return fleActivity(topic + '-visiteA2Words')
+  if (topic === 'fle-a2-l04' && (id === 'gram-parcours-lettre-recommandee-a2' || id === 'gram-ex-a-la-poste-vocab-illustre')) {
+    return fleActivity(topic + '-sejourA2Words')
+  }
   if (topic === 'fle-a1-l01' && id === 'gram-ex-a6-prov-pays') return fleActivity(topic + '-nationalites-words')
   if (topic === 'fle-a1-l03') return fleActivity('fle-a1-l03-a1-l03Words')
   if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')
@@ -202,7 +215,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const boundTask = ['a1-l04', 'a1-l05', 'heureInvitation'].includes(unit)
   // Une page générée possède toujours un groupe. La mise en pratique d’origine
   // reste disponible tant que le lexique de départ est intact.
-  const originalTask = ['a1-l12', 'a1-l23', 'a1-l13', 'a1-l14'].includes(lesson.id)
+  const originalTask = lesson.id.startsWith('a2-') || ['a1-l12', 'a1-l23', 'a1-l13', 'a1-l14'].includes(lesson.id)
   const selected = !!options.words || !!options.view || (options.group != null && !originalTask)
   const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
