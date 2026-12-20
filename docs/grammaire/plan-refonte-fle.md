@@ -1,5 +1,7 @@
 # Plan de refonte des domaines FLE
 
+[Plan de refonte des exercices de grammaire A1, A2 et B1](plan-refonte-exercices-grammaire-fle.md)
+
 [Liste des tâches restantes et avancement par leçon](taches-refonte-fle.md)
 
 [Catalogue des 67 formats A1 avec consignes et exemples corrigés](catalogue-exercices-a1.md) · [Exercices disponibles par sous-thème](exercices-a1-par-sous-theme.md)
