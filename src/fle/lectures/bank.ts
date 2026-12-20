@@ -1,4 +1,5 @@
 import type { A2Unit } from '../dossier/a2'
+import { magasin } from './magasin'
 import { offres } from './offres'
 
 // La première proposition est la clé éditoriale, avant permutation.
@@ -7,6 +8,7 @@ export type Question = [consigne:string, phrase:string, réponse:string, distrac
 export type Lecture = [titre:string, facile:string, avancé:string, ...questions:Question[]]
 export const lectures: Partial<Record<A2Unit,Lecture[]>> = {
   'a2-l01': offres,
+  achatA2: magasin,
 }
 
 export function readingBank(unit:string) {

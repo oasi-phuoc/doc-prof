@@ -26,6 +26,8 @@ for (const [unit,bank] of Object.entries(lectures)) {
   test(unit+' · 25 situations, 50 documents, trois formats par question',()=>{
     assert.equal(bank.length,25)
     assert.equal(new Set(bank.map(d=>d[0])).size,25)
+    const prompts = bank.flatMap(d=>d.slice(3).map(([q])=>q))
+    assert.equal(new Set(prompts).size,prompts.length,'Question répétée dans '+unit)
     const texts = []
     for (const [index,[title,easy,hard]] of bank.entries()) {
       assert.ok(hard.length>easy.length && !hard.startsWith(easy),title)
