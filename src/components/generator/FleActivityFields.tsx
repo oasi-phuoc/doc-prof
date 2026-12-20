@@ -30,9 +30,9 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const types = lessonTypes.filter(type => unitFor(type) === unit)
   const { lesson } = activity
   const agreement = unit === 'nationalites' || unit === 'metiers'
-  const dossierOnly = (name: string) => unit === 'portrait' || unit === 'tenue' ||
-    (lesson !== 'B1' && !!themeFor(unit) && !types.some(type => type.category === name))
   const extra = lessonSupplements(activity.topic).filter(entry => unitFor(dossierActivity(activity.topic, entry.type.id) ?? activity) === unit)
+  const dossierOnly = (name: string) => unit === 'portrait' || unit === 'tenue' ||
+    (lesson !== 'B1' && !!themeFor(unit) && !types.some(type => type.category === name) && !extra.some(item => item.category === name))
   const linked = lessonActivities(activity.topic)
   const selectedActivity = linked.find(item => item.type.id === block.exerciseType)
   const source = extra.find(item => item.type.id === block.exerciseType)

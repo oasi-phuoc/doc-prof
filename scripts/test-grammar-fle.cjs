@@ -1135,6 +1135,13 @@ test('Vie scolaire · une ancienne sélection reste lisible sans élargir la ban
   }
 })
 
+test('Les activités existantes sur le campus et la carte ouvrent le dossier correspondant', () => {
+  const { dossierActivity, unitFor } = load(root + '/src/fle/dossier/parcours')
+  assert.equal(unitFor(dossierActivity('fle-a1-l07', 'gram-ex-co-universite-ecole-vocab-illustre')), 'campus')
+  assert.equal(unitFor(dossierActivity('fle-a1-l07', 'gram-parcours-carte-etudiant-a1')), 'inscription')
+  assert.equal(unitFor(dossierActivity('fle-a1-l06', 'gram-parcours-reglement-immeuble-a1')), 'a1-l06')
+})
+
 test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leurs corrigés', () => {
   const { fleActivity } = load(root + '/src/fle/catalog')
   const { themeActivity, themeFor, themeAudio } = load(root + '/src/fle/vocabulaire/themes')

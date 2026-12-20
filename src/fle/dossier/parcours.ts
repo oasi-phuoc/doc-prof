@@ -56,6 +56,10 @@ export function dossierActivity(topic: string, id: string) {
   if (topic === 'fle-a1-l01' && id === 'gram-ex-a6-prov-pays') return fleActivity(topic + '-nationalites-words')
   if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')
   if (topic === 'fle-a1-l05' && id === 'gram-parcours-serrure-en-panne-a1') return fleActivity('fle-a1-l05-pannesWords')
+  if (topic === 'fle-a1-l07') {
+    if (id === 'gram-ex-co-universite-ecole-vocab-illustre') return fleActivity(topic + '-campusWords')
+    if (id === 'gram-parcours-carte-etudiant-a1') return fleActivity(topic + '-inscriptionWords')
+  }
   return fleTypes.find(type => type.topic === topic)
 }
 

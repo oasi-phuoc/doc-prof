@@ -96,6 +96,12 @@ try {
       await click('Retirer ' + extra)
       assert.equal(await step('lexique').count(),1)
       await click('Activités individuelles')
+      if (unit === 'inscription') {
+        await pick('Partie','Communication')
+        await click('Dossier du sous-thème')
+        await step('bilan').first().waitFor()
+        assert.equal(await step('guide').getAttribute('data-unit'),unit)
+      }
       console.log(lesson,title,'OK')
     }
     assert.deepEqual(errors,[])
