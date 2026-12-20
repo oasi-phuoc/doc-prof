@@ -1,3 +1,5 @@
+import { WordCodes } from '../dossier/Ecoute'
+import { vocabularyAudio } from '.'
 import { identityPages, identitySection, type IdentityPage } from './identite'
 import * as Words from './IdentityWords'
 import * as Practice from './IdentityPractice'
@@ -24,5 +26,6 @@ export function IdentityPageView({ page, correction }: Answers & { page: Identit
       {correction && section !== 'Vocabulaire' && <b>Corrigé</b>}</header>
     <h2>{identityPages[page]}</h2>
     <Content correction={correction}/>
+    <WordCodes words={vocabularyAudio[page]}/>
   </article>
 }

@@ -22,7 +22,8 @@ try {
     const sheet = page.locator('.worksheet-sheet.is-fle-page:visible').first()
     if (intro) {
       await sheet.locator('[data-identity="alphabetWords"]').waitFor({ timeout: 10000 })
-      await pick('Page de vocabulaire', 'Les métiers en images')
+      await pick('Sous-thème', '3. Les métiers')
+      await pick('Rubrique', 'Pages de vocabulaire')
       await sheet.locator('[data-identity="jobWords"]').waitFor()
       assert.equal(await sheet.locator('.iv-jobs img').count(), 6)
     } else {
@@ -90,9 +91,11 @@ try {
     }
     if (intro) {
       await click('Fermer')
+      await pick('Sous-thème', '1. L’identité')
       await pick('Rubrique', 'Fiches')
       await pick('Fiche', 'Je lis un formulaire')
       await sheet.locator('[data-identity="registerSheet"]').waitFor()
+      await pick('Sous-thème', '3. Les métiers')
       await pick('Rubrique', 'Exercices')
       await pick('Type d’exercice', 'Associer une activité à un métier')
       await sheet.locator('[data-identity="jobQuiz"]').waitFor()

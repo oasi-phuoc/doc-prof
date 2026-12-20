@@ -1,3 +1,5 @@
+import recordings from './recordings.json'
+import { Ecoute } from '../dossier/Ecoute'
 import { FamilyPicture } from '../vocabulaire/FamilyPicture'
 import { healthUnits } from '../health-units'
 import { isPilotPage, people, personFor } from './inscription'
@@ -70,7 +72,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
           const entry = pairs[i]!
           return <tr key={i}>
             <th scope="row"><img src={entry.image} alt={countries ? '' : entry.word}/>{countries && entry.word}</th>
-            <td>Il est <b>{entry.masculine}</b>.</td>
+            <td>Il est <b>{entry.masculine}</b>. <Ecoute src={entry.audio} label={entry.word}/></td>
             <td>Elle est <b>{entry.feminine}</b>.</td>
           </tr>
         })}</tbody>
@@ -93,7 +95,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     <Part title="Regarde les images. Lis les mots à voix haute.">
       <div className="fle-pictures">{rows.map(i => {
         const entry = images[i]!
-        return <figure key={i}>{illustration(entry)}<figcaption>{entry.word}</figcaption></figure>
+        return <figure key={i}>{illustration(entry)}<figcaption>{entry.word}<Ecoute src={entry.audio} label={entry.word}/></figcaption></figure>
       })}</div>
     </Part>
     <Part title="Lis les phrases. Retrouve le mot de chaque image.">
@@ -176,6 +178,7 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
       <p>{scene.intro}</p>
       {roles}
       <Part title="Exemple de dialogue"><Dialogue text={scene.oralModel}/></Part>
+      {id && Object.hasOwn(recordings, id) && <Ecoute src={'/lib/audio/fle/a1/enchante/' + id + '.mp3'} label="Échange à écouter"/>}
     </>
   }
   return <>

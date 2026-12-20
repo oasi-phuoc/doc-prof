@@ -1,3 +1,4 @@
+import { CarteSuisse } from './CarteSuisse'
 import { classList, documents, objectPath, supplies } from './identite'
 
 export function AlphabetWords() {
@@ -101,7 +102,7 @@ export function DateWords() {
 
 export function CountryWords() {
   return <>
-    <img className="iv-map" src="/lib/images/societe/suisse-voisins.webp" alt="Carte de la Suisse et des cinq pays voisins."/>
+    <CarteSuisse className="iv-map"/>
     <div className="iv-lines">{[
       ['la Suisse', 'Je viens de Suisse.'], ['la France','Je viens de France.'],
       ['l’Allemagne','Je viens d’Allemagne.'], ['l’Autriche','Je viens d’Autriche.'],

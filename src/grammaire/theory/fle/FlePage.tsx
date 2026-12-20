@@ -1,3 +1,4 @@
+import { Ecoute } from '@/fle/dossier/Ecoute'
 import { isIdentityPage } from '@/fle/vocabulaire/identite'
 import { IdentityPageView } from '@/fle/vocabulaire/IdentityPage'
 import { HealthSheet } from '@/fle/HealthPage'
@@ -62,8 +63,8 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
       return <>
         <p>{l.goal}</p>
         <Box title="Regarde les images. Lis les mots.">
-          <div className="fle-pictures">{l.words.map(([word, image]) => <figure key={word}>
-            <img src={image} alt={word} /><figcaption>{word}</figcaption>
+          <div className="fle-pictures">{l.words.map(([word, image, audio]) => <figure key={word}>
+            <img src={image} alt={word} /><figcaption>{word}<Ecoute src={audio} label={word}/></figcaption>
           </figure>)}</div>
         </Box>
         <Box title="Les mots de la situation"><p>{l.lexicon}</p></Box>

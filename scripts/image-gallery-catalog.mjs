@@ -94,6 +94,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   for (const { src, alt } of read(root, 'docs/grammaire/implementation/metiers-identite-a1.json', {}).supports ?? []) {
     add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Métier', 'Faire connaissance'] })
   }
+  add('/lib/images/grammaire/fle/identite/suisse-voisins.webp', { labels: ['La Suisse et ses cinq pays voisins'], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Carte', 'Nationalités', 'France', 'Allemagne', 'Italie', 'Autriche', 'Liechtenstein'] })
   const a1 = read(root, 'src/fle/parcours/lecons.json', {})
   for (const [n, lesson] of Object.entries({ 2: { alt: 'Noé montre une photo de famille.' }, ...a1 })) {
     add(`/lib/images/fle/parcours/${n}.webp`, {

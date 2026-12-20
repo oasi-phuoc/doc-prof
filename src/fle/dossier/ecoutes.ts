@@ -1,0 +1,27 @@
+import { tcfExerciseById } from '@/tcf/loader'
+import { tcfAudioEntries } from '@/tcf/audio-bank'
+import { tcfAudioSrc } from '@/tcf/media'
+import pistes from './pistes.json'
+
+// L’identifiant du support et le chemin de la piste résistent au reclassement
+// de la banque. La transcription et les réponses viennent de la même entrée.
+export const tracks: Record<string, string[][]> = pistes
+function readTrack(unit: string, index: number) {
+  const [id, path] = tracks[unit][index]
+  const source = tcfExerciseById(id)
+  const row = source && tcfAudioEntries([source]).find(entry => entry.audio === path)
+  if (!row) throw new Error('Piste TCF introuvable · ' + id)
+  const text = 'transcription' in source.support ? source.support.transcription : ''
+  const transcription = Array.isArray(text) ? text[(row.dialogueIndex ?? 1) - 1] : text
+  const questions = (row.questionPool ?? []).filter(q => q.type_reponse === 'qcm_texte')
+    .filter(q => unit !== 'nationalites' || /nationalité/.test(q.enonce))
+    .slice(0, 3)
+  return { id, src: tcfAudioSrc(path), transcription, questions }
+}
+const cache = new Map<string, ReturnType<typeof readTrack>>()
+export function listening(unit: string, index = 0) {
+  const current = tracks[unit][index] ? index : 0
+  const key = unit + '/' + current
+  if (!cache.has(key)) cache.set(key, readTrack(unit, current))
+  return cache.get(key)!
+}

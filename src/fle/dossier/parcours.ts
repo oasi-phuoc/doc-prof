@@ -1,0 +1,74 @@
+import { fleActivity, fleTypes, type FleActivity } from '../catalog'
+import { lessonBank } from '../enchante/bank'
+import { classList } from '../vocabulaire/identite'
+import type { Course } from '@/grammaire/theory/fle/course'
+import { intro, type Intro } from './debut'
+
+export type Word = { word: string, image?: string, audio?: string, note?: string }
+export const parts = {
+  guide: 'Guide pédagogique', lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
+  theorie: 'Théorie et expressions', grammaire: 'Exercices de grammaire', CO: 'Compréhension orale',
+  CE: 'Compréhension écrite', PO: 'Production orale', PE: 'Production écrite', bilan: 'Synthèse et autoévaluation',
+}
+export type Part = keyof typeof parts
+export type Options = {
+  part: Part | 'all', advanced?: boolean, track?: number, words?: Word[],
+}
+export type Step = { part: Part, index: number, count: number }
+export type Face = Step & { unit: string, options: Options }
+export const unitTitles = Object.entries(intro).map(([key, item]) => [key, item.title] as const)
+
+export function unitFor(activity: FleActivity) {
+  if (activity.lesson === 'B1') return ''
+  if (activity.lesson.id !== 'a1-l01') return activity.lesson.id
+  if (activity.accord) return activity.accord
+  if (activity.kind === 'page') {
+    if (['countryWords','nationalityWords','originSheet','languageQuiz','neighbours'].includes(activity.page)) return 'nationalites'
+    if (['jobWords','jobQuiz','jobSheet','trades'].includes(activity.page)) return 'metiers'
+  }
+  return 'identite'
+}
+
+// Les compléments de grammaire ont un identifiant de banque à eux.
+// Retrouver la même unité depuis le menu et depuis « Générer ».
+export function dossierActivity(topic: string, id: string) {
+  const native = fleActivity(id)
+  if (native || !id.startsWith('gram-') || !topic.startsWith('fle-')) return native
+  if (topic === 'fle-a1-l01' && id === 'gram-ex-a6-prov-pays') return fleActivity(topic + '-nationalites-words')
+  return fleTypes.find(type => type.topic === topic)
+}
+
+export function chapter(unit: string) {
+  return intro[unit as Intro] as typeof intro[Intro] | undefined
+}
+
+export function vocabulary(lesson: Course, unit: string): Word[] {
+  const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
+  if (unit === 'metiers') return classList.map(p => ({
+    word: p.job, image: p.picture, note: p.action,
+    audio: bank.pairs?.find(row => row.word.endsWith(' ' + p.job))?.audio,
+  }))
+  if (unit === 'nationalites') return [0,1,2,3,4,5].map(i => {
+    const { word, image, audio, masculine, feminine } = bank.pairs![i]
+    return { word, image, audio, note: masculine === feminine ? masculine : masculine + ' / ' + feminine }
+  })
+  const indexes = unit === 'identite' ? [45,49,48,1,2,9] : unit === 'a1-l02' ? [0,1,11,10,4,3] : undefined
+  if (indexes) return indexes.map(i => {
+    const { word, image, audio } = bank.images[i]
+    return { word, image, audio }
+  })
+  return lesson.words.map(([word, image, audio]) => ({ word, image, audio }))
+}
+
+export function plan(lesson: Course, unit: string, options: Options): Step[] {
+  const defaults = vocabulary(lesson, unit)
+  const words = options.words ?? defaults
+  const pages = Math.ceil(words.length / 6)
+  const practice = chapter(unit) && defaults.every(item => words.some(w => w.word === item.word))
+  return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
+    const count = part === 'lexique' ? pages + Number(unit === 'nationalites')
+      : part === 'vocabulaire' ? pages + Number(!!practice)
+      : part === 'theorie' || part === 'grammaire' ? chapter(unit) ? 1 : lesson.sheets.length : 1
+    return Array.from({ length: count }, (_, index) => ({ part, index, count }))
+  })
+}

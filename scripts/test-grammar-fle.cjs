@@ -1133,3 +1133,80 @@ test('Vie scolaire · une ancienne sélection reste lisible sans élargir la ban
     assert.notEqual(support(config).id, expected)
   }
 })
+
+test('Générer en FLE respecte le sous-thème et la progression des 44 leçons', () => {
+  const { buildTopicWorksheetPages } = load(root + '/src/components/generator/usePageNavigation')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { lessonActivities } = load(root + '/src/fle/curriculum')
+  const { fleTypes } = load(root + '/src/fle/catalog')
+  const { vocabulary } = load(root + '/src/fle/dossier/parcours')
+  const { writing } = load(root + '/src/fle/dossier/ecrits')
+  const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
+  const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+  const texts = new Set()
+  for (const lesson of courses) {
+    const domain = lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
+    const topic = 'fle-' + lesson.id
+    const initial = defaultPage(domain)
+    const examples = lesson.n === 1 && lesson.level === 'A1' ?
+      [['identite', 'fle-a1-l01-identityWords'], ['nationalites', 'fle-a1-l01-nationalites-text'], ['metiers', 'fle-a1-l01-jobQuiz']] :
+      [[lesson.id, fleTypes.find(t => t.topic === topic).id]]
+    for (const [unit, exerciseType] of examples) {
+      const config = buildTopicWorksheetPages(domain, { ...initial, topic, exerciseType }, () => ({}))
+      const pages = buildWorksheets(config, 11).map(sheet => sheet.items[0].flePage.dossier)
+      assert.ok(pages.every(face => face.unit === unit))
+      assert.deepEqual([...new Set(pages.map(face => face.part))], [
+        'guide','lexique','vocabulaire','theorie','grammaire','CO','CE','PO','PE','bilan',
+      ])
+      const lexicon = vocabulary(lesson, unit)
+      for (const word of lexicon) {
+        assert.ok(fs.existsSync(root + '/public' + word.image),word.image)
+        if (word.audio) assert.ok(fs.existsSync(root + '/public' + word.audio),word.audio)
+      }
+      for (const face of pages) {
+        const render = correction => renderToStaticMarkup(React.createElement(Dossier, {lesson,face,correction}))
+        const sheet = render(false)
+        assert.doesNotMatch(sheet,/undefined|Corrigé|☑/)
+        if (face.part === 'CO') {
+          assert.match(sheet,/data-tcf-id=/)
+          assert.match(render(true),/☑/)
+        }
+        if (face.part === 'bilan') assert.match(sheet,/Je m’évalue/)
+        if (unit === 'nationalites' && face.part === 'lexique' && face.index === 1) assert.match(sheet,/identite\/suisse-voisins.webp/)
+      }
+      assert.ok(tracks[unit].length)
+      for (const [i,[id]] of tracks[unit].entries()) {
+        const entry = listening(unit, i)
+        assert.equal(id,entry.id)
+        assert.ok(entry.transcription && entry.questions.length >= 2, id)
+        assert.ok(fs.statSync(root + '/public' + entry.src).size > 500, entry.src)
+        for (const q of entry.questions) {
+          assert.equal(q.choix.filter(x=>x.correct).length,1)
+          if (unit === 'nationalites') assert.doesNotMatch(q.enonce,/métier/)
+        }
+      }
+      const simple = writing(lesson,unit,false)
+      const more = writing(lesson,unit,true)
+      assert.notEqual(simple.task,more.task)
+      assert.ok(more.text.length > simple.text.length,unit)
+      if (lesson.level === 'A1') {
+        const count = simple.text.split(/[.!?]/).filter(s=>s.trim()).length
+        assert.ok(count === 3 || count === 4,unit)
+      }
+      for (const entry of [simple,more]) {
+        assert.ok(entry.model && entry.questions.length >= 2)
+        assert.ok(!texts.has(entry.text),unit)
+        texts.add(entry.text)
+      }
+    }
+    const linked = lessonActivities(topic)
+    for (const group of new Set(linked.map(t => t.source))) {
+      const items = linked.filter(t=>t.source===group)
+      const configs = buildTopicWorksheetPages(domain, { ...initial, topic, exerciseType:items[0].type.id }, () => ({}))
+      assert.ok(configs.length)
+      assert.ok(configs.every(page => items.some(item=>item.type.id === page.exerciseType)),group)
+    }
+  }
+  assert.equal(texts.size,92)
+})

@@ -1,0 +1,42 @@
+# Produire un dossier FLE par sous-thème
+
+## Parcours dans le générateur
+
+Ouvrir **FLE A1 → 1. Faire connaissance**. Choisir **L’identité**, **Les nationalités** ou **Les métiers**. Le bouton **Générer** remplace la fiche par le dossier du sous-thème actif. **Dossier du sous-thème** permet de le prévisualiser dans le bloc courant. **Pages du dossier** affiche aussi une seule étape. **Activités individuelles** retrouve les banques détaillées et les anciens parcours.
+
+Le dossier partage un réglage entre ses pages. Le changement de niveau s’applique à la compréhension et à la production écrites. Le changement de sous-thème remplace les mots et les écoutes par ceux du nouveau sujet. La première page est le guide de l’enseignant. Pour distribuer le dossier, réserver cette page et le corrigé à l’enseignant.
+
+| Sous-thème A1.1 | Situation et lexique | Point de langue | Tâche finale |
+| --- | --- | --- | --- |
+| L’identité | Accueil, nom, prénom, âge et documents | Je m’appelle…, ça s’écrit…, j’ai… ans | Signaler une erreur sur un badge |
+| Les nationalités | Pays, langue, nationalité et pays voisins de la Suisse | Être et l’accord de la nationalité | Choisir une table au café des langues |
+| Les métiers | Six personnes au travail et leurs gestes | Rappel d’être, métier sans article et présentation avec c’est | Trouver la personne qui peut rendre un service |
+
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1 a trois dossiers indépendants. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+
+## Ordre de production pour les prochains thèmes
+
+1. **Guide pédagogique.** Partir d’une situation réelle du sous-thème. Préciser l’objectif observable, le matériel, les étapes, la durée de chaque étape et un critère de réussite. Conserver les solutions dans le corrigé.
+2. **Mots à apprendre.** Choisir des mots et des images utiles pour cette situation. Donner l’article et la forme à apprendre. Réserver la page au lexique. Dans **Modifier les mots à apprendre**, cliquer sur un mot pour le remplacer, rechercher une autre illustration dans la galerie ou saisir un terme. Utiliser **Ajouter un mot** ou **Retirer** selon les besoins. Les pages se répartissent par six cartes. La fiche de reconnaissance et son corrigé reprennent la sélection, y compris au-delà de six mots. Un exercice rédigé sur mesure pour la liste de départ ne doit pas imposer un mot supprimé.
+3. **Vocabulaire en pratique.** Faire d’abord reconnaître les mots puis les réutiliser dans une demande, une réponse ou une description. Mélanger les choix, vérifier les légendes et les réponses après une modification.
+4. **Théorie ou expressions utiles.** Montrer le point de grammaire dans le contexte. Si une explication formelle alourdit la leçon, proposer des questions et réponses toutes faites à mémoriser, puis faire varier une information. Lors d’une réutilisation, donner un rappel court avec un exemple nouveau.
+5. **Grammaire en pratique.** Faire choisir une forme, écrire la phrase entière puis l’employer dans la situation du sous-thème.
+6. **Compréhension orale.** Choisir un enregistrement existant de la banque TCF. Vérifier à l’écoute la situation, le niveau, la transcription, les questions et les bonnes réponses. Retirer les questions qui relèvent d’un autre sous-thème. Par exemple, pour les nationalités, conserver les questions sur les pays même si les personnes parlent aussi de leur travail.
+7. **Compréhension écrite.** Rédiger deux documents indépendants. En A1 standard, prévoir trois ou quatre phrases et des informations explicites. En fin d’A1, allonger le texte et demander de croiser plusieurs indices ou de décider quoi faire. Changer la situation, le destinataire, le support ou l’action à accomplir. Remplacer quelques noms ou quelques chiffres ne suffit pas.
+8. **Production orale.** Donner un but aux deux rôles. Prévoir un échange d’informations, une vérification et une seconde tentative avec inversion des rôles.
+9. **Production écrite.** Pour le niveau standard, guider un court message avec une intention précise. Au niveau renforcé, ajouter une justification, des contraintes ou une solution à proposer. Présenter le modèle comme un exemple et accepter d’autres formulations valides.
+10. **Synthèse et autoévaluation.** Reprendre le but, les mots utiles et une expression. Faire cocher « Seul », « Avec aide » ou « À revoir » pour chaque capacité. Laisser une place au prochain objectif.
+
+## Images et écoutes
+
+- Appliquer la [charte des images](charte-images-fle.md). Générer une illustration originale par fichier, conserver l’original et exporter le WebP transparent. Pour les cartes, dessiner une composition originale, contrôler chaque nom, chaque frontière utile et la lisibilité sur papier. Le support final des activités est une image WebP. La [carte des cinq voisins](../../public/lib/images/grammaire/fle/identite/suisse-voisins.webp) est un croquis pédagogique, sans échelle. Son original porte l’empreinte SHA-256 `e35077c6680bcd2f7cea9a920351a6610d7cdc4d2f14b9a40fe0e0938d57aa33`.
+- Réutiliser les pistes existantes. La création de nouvelles voix reste reportée. Associer à chaque mot un enregistrement qui correspond à la forme affichée. Une modification du mot retire le lien devenu inexact.
+- Le QR figure sur la fiche. Le clic lance ou suspend la lecture dans le navigateur. L’export du générateur ajoute une zone de lien PDF sur le QR. Vérifier que le QR et le lien ont la même destination publique.
+
+## Mise en œuvre et vérification
+
+- Dans [parcours.ts](../../src/fle/dossier/parcours.ts), préciser le rattachement de chaque activité au sous-thème, son lexique et les étapes. Réutiliser la même clé dans le menu, la génération, le guide, le corrigé et le bilan. Ajouter les situations du sous-thème dans [debut.ts](../../src/fle/dossier/debut.ts) selon le modèle A1.1. Ne pas faire hériter une activité d’un autre sous-thème par défaut.
+- Rédiger les tâches et les réponses des deux niveaux dans [ecrits.ts](../../src/fle/dossier/ecrits.ts) ou référencer un document déjà validé dans la banque. Dans [pistes.json](../../src/fle/dossier/pistes.json), conserver l’identifiant TCF et le chemin de chaque extrait. [ecoutes.ts](../../src/fle/dossier/ecoutes.ts) retrouve le support et ses questions dans la banque. Le rang d’une piste dans les résultats de recherche peut changer.
+- Avant publication, générer chaque sous-thème depuis plusieurs activités. Vérifier la première et la dernière page, l’absence de contenus étrangers, les deux niveaux, les quatre compétences et les réponses. Ajouter un septième mot, changer son image, relancer la génération et le retirer. Essayer la lecture, l’impression, les liens du PDF et les pages de corrigé. Contrôler les débordements sur A4 et les images sur fond clair, sombre et en niveaux de gris.
+- Exécuter `node --test scripts/test-grammar-fle.cjs`, puis `node tests/grammar/fle-dossier.mjs` et `node tests/grammar/fle-family.mjs` avec le serveur de développement sur le port 5183. Relancer TypeScript et la compilation de production.
+- Mettre à jour le plan de refonte et les contrôles du thème. À chaque thème terminé, créer un commit dédié, pousser sur `origin/main` et comparer la référence distante au commit publié.

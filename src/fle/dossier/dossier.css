@@ -1,0 +1,26 @@
+.fle-activity.fle-dossier { color:#182838; font-size:13.5pt; line-height:1.4; gap:5mm; --fle-code:21mm; }
+.fle-dossier header { font-size:11.5pt; gap:5mm; }
+.fle-dossier header span { text-align:right; }
+.fle-dossier h2 { color:#192d42; }
+.fle-dossier h3,.fle-dossier .fd-table b,.fle-dossier .fd-level { color:#215783; }
+.fle-dossier .fd-note { padding:4mm; background:#eff6fa; border-left:1.2mm solid #215783; white-space:pre-line; }
+.fle-dossier .fd-media { display:flex; align-items:center; gap:6mm; --fle-code:30mm; }
+.fle-dossier .fd-media img { width:54mm; height:46mm; }
+.fle-dossier .fd-key { font-weight:700; color:#116052; }
+.fle-dossier .fd-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5mm 8mm; }
+.fle-dossier .fd-cards figure { border-bottom:.3mm solid #acc7d5; padding:2mm 0; justify-content:space-between; }
+.fle-dossier .fd-cards img,.fle-dossier .fd-clue { height:38mm; }
+.fle-dossier .fd-cards figcaption { display:flex; align-items:center; text-align:left; gap:2mm; justify-content:space-between; width:100%; overflow-wrap:anywhere; }
+.fle-dossier .fd-cards figcaption p { font-size:11pt; }
+.fle-dossier .fd-clue { display:grid; place-items:center; overflow-wrap:anywhere; }
+.fle-dossier[data-step="vocabulaire"] .fd-cards :is(img,.fd-clue) { height:32mm; }
+.fle-dossier[data-step="vocabulaire"] .fd-cards figcaption { justify-content:center; font-size:12pt; }
+.fle-dossier .fd-table p { display:grid; grid-template-columns:1fr 1fr; gap:6mm; padding:3mm 0; border-bottom:.3mm solid #aac1d3; }
+.fle-dossier[data-step="guide"] .fd-table p { grid-template-columns:22mm 1fr; padding:2mm 0; }
+.fle-dossier .fd-questions { display:grid; gap:4mm; }
+.fle-dossier .fd-questions h3 { margin:0; }
+.fle-dossier table { border-collapse:collapse; width:100%; font-size:12pt; }
+.fle-dossier :is(td,th) { padding:3mm 2mm; border-bottom:.3mm solid #acc7d5; text-align:center; }
+.fle-dossier :is(td,th):first-child { text-align:left; width:55%; }
+.fle-dossier .fd-map { height:90mm; }
+.fle-dossier .fd-transcript { font-size:11pt; }

@@ -1,0 +1,12 @@
+.fd-editor { grid-column:1/-1; color:var(--text); min-width:0; }
+.fd-editor summary { cursor:pointer; font-weight:650; padding:.5rem 0; }
+.fd-editor button { color:inherit; background:transparent; border:1px solid #92a7bd80; padding:.4rem .65rem; border-radius:7px; cursor:pointer; }
+.fd-editor button:hover { background:#7594dd1f; }
+.fd-editor button:disabled { opacity:.5; cursor:default; }
+.fd-editor .fd-row,.fd-editor .fd-search { display:flex; gap:5px; margin:.3rem 0; align-items:center; }
+.fd-editor .fd-row button:first-child { display:flex; flex:1; align-items:center; gap:8px; text-align:left; overflow-wrap:anywhere; }
+.fd-editor .fd-row img { width:32px; height:32px; object-fit:contain; }
+.fd-editor input { width:100%; min-width:0; padding:8px; font:inherit; color:inherit; background:transparent; border:1px solid #8493ac; border-radius:6px; }
+.fd-editor .fd-preview { display:block; width:96px; height:86px; object-fit:contain; margin:8px auto; }
+.fd-editor .fd-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; max-height:250px; overflow:auto; }
+.fd-editor .fd-gallery img { width:100%; height:62px; object-fit:contain; }

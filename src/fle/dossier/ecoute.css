@@ -1,0 +1,14 @@
+.fle-activity .fle-listen { display:inline-flex; align-items:center; vertical-align:middle; flex:none; }
+.fle-activity .fle-listen a { display:block; width:var(--fle-code,20mm); height:var(--fle-code,20mm); position:relative; }
+.fle-activity .fle-listen svg { display:block; position:static; width:100%; height:100%; }
+.fle-activity .fle-listen a:focus-visible { outline:2px solid #523077; }
+.fle-activity .fle-listen a > span { position:absolute; top:-1.5mm; right:-1.5mm; color:white; background:#12554c; border-radius:50%; width:5mm; text-align:center; font:700 9pt/5mm Arial; }
+.fle-activity .fle-listen a > span::before { content:'▶'; }
+.fle-activity .fle-listen a > span[data-playing]::before { content:'Ⅱ'; }
+.fle-activity .fle-codes { display:flex; gap:1mm; justify-content:space-evenly; font-size:9pt; text-align:center; margin-top:auto; --fle-code:17mm; }
+.fle-activity .fle-codes > div { display:flex; flex-direction:column; align-items:center; max-width:30mm; }
+.fle-activity .fle-codes:has(> div:nth-child(10)) { --fle-code:16mm; gap:0; }
+.fle-activity .fle-codes:has(> div:nth-child(10)) > div { width:10%; }
+.fle-activity .fle-pictures .fle-listen { margin-left:2mm; }
+.fle-activity .fle-accords .fle-listen { --fle-code:16mm; }
+@media print { .fle-activity .fle-listen a > span {display:none} }

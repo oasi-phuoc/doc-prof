@@ -77,7 +77,18 @@ export async function createWorksheetPdfs(
         if (pdf) pdf.addPage('a4', orientation)
         else pdf = new jsPDF({ format: 'a4', orientation, unit: 'mm', compress: true })
         const number = pdf.getNumberOfPages()
+        // Le rendu de la feuille est une image. Reporter les zones d’écoute
+        // sur la page PDF à partir de la mise en page réelle d’impression.
+        const links: { url: string; x: number; y: number; width: number; height: number }[] = []
         const drawing = rasterizer.capture(sheet, stage => {
+          const bounds = stage.firstElementChild!.getBoundingClientRect()
+          for (const qr of stage.querySelectorAll<SVGElement>('.fle-activity [data-audio-url]')) {
+            const url = qr.dataset.audioUrl
+            const box = qr.getBoundingClientRect()
+            if (!url || !/^https?:\/\//i.test(url) || !box.width || !box.height) continue
+            links.push({ url, x: (box.left - bounds.left) / bounds.width, y: (box.top - bounds.top) / bounds.height,
+              width: box.width / bounds.width, height: box.height / bounds.height })
+          }
           signal.throwIfAborted()
           if (worksheetExceedsPageLimit(stage)) throw new Error(
             `La page ${number} de « ${name} » dépasse la place disponible. Réduisez le nombre de questions ou ajoutez un saut de page.`,
@@ -94,6 +105,9 @@ export async function createWorksheetPdfs(
         try {
           pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0,
             pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight())
+          const w = pdf.internal.pageSize.getWidth()
+          const h = pdf.internal.pageSize.getHeight()
+          for (const link of links) pdf.link(link.x * w, link.y * h, link.width * w, link.height * h, { url: link.url })
         } finally {
           canvas.width = 0
           canvas.height = 0

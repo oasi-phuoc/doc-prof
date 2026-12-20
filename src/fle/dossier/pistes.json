@@ -1,0 +1,306 @@
+{
+  "identite": [
+    [
+      "tcf-gram-co-bonjour-a11-045-extrait-2",
+      "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-2.mp3"
+    ],
+    [
+      "tcf-gram-co-bonjour-a11-045-extrait-1",
+      "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-1.mp3"
+    ],
+    [
+      "tcf-gram-co-bonjour-a11-045-extrait-3",
+      "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-3.mp3"
+    ],
+    [
+      "tcf-ss-a1-s51-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/repondeur-lucie-thomas.mp3"
+    ]
+  ],
+  "nationalites": [
+    [
+      "tcf-gram-co-bonjour-a11-057-extrait-1",
+      "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-1.mp3"
+    ],
+    [
+      "tcf-gram-co-bonjour-a11-057-extrait-2",
+      "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-2.mp3"
+    ]
+  ],
+  "metiers": [
+    [
+      "tcf-gram-co-bonjour-a11-068-extrait-1",
+      "/lib/audio/grammaire/co/bonjour/a11/piste-068-extrait-1.mp3"
+    ],
+    [
+      "delf-a1-2022-co-75",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_75-5.mp3"
+    ]
+  ],
+  "a1-l02": [
+    [
+      "tcf-ss-a1-s6-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/lea-j-ai-question-c-est-1.mp3"
+    ],
+    [
+      "delf-a1-2022-co-75",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_75-3.mp3"
+    ],
+    [
+      "tcf-ss-a1-s15-co-3",
+      "/lib/audio/tcf/co/maison/une-visite-d-appartement-c-est-1.mp3"
+    ]
+  ],
+  "a1-l03": [
+    [
+      "delf-a1-2022-co-ex1-02",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_02-1.mp3"
+    ]
+  ],
+  "a1-l04": [
+    [
+      "tcf-ss-a1-s50-co-2",
+      "/lib/audio/tcf/co/logement/02-logement-description-de-l-appartement-2.mp3"
+    ]
+  ],
+  "a1-l05": [
+    [
+      "tcf-ss-a1-s25-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-objet-2.mp3"
+    ]
+  ],
+  "a1-l06": [
+    [
+      "tcf-ss-a1-s42-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-monsieur-3.mp3"
+    ]
+  ],
+  "a1-l07": [
+    [
+      "tcf-ssx-a1-ecole-horaires-des-cours-co-4",
+      "/lib/audio/tcf/co/ecole/13-école-horaire-des-cours.mp3"
+    ]
+  ],
+  "a1-l08": [
+    [
+      "tcf-gram-co-bonjour-a12-001-extrait-1",
+      "/lib/audio/grammaire/co/bonjour/a12/piste-001-extrait-1.mp3"
+    ]
+  ],
+  "a1-l09": [
+    [
+      "tcf-sc-06-thibault-malade-co-4",
+      "/lib/audio/tcf/co/scènes courtes/06-travail-Thibaud-malade.mp3"
+    ]
+  ],
+  "a1-l10": [
+    [
+      "tcf-delf-actif-a1-050-01-01",
+      "/lib/audio/tcf/co/delf-actif-a1/a1-050-01-01.mp3"
+    ]
+  ],
+  "a1-l11": [
+    [
+      "tcf-ss-a1-s29-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-c-est-dejeuner-1.mp3"
+    ]
+  ],
+  "a1-l12": [
+    [
+      "tcf-a1j-s1-co-3",
+      "/lib/audio/tcf/co/maison/la-recette-1.mp3"
+    ]
+  ],
+  "a1-l13": [
+    [
+      "tcf-ss-a1-s44-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/cabinet-medical-docteurs-blanc-1.mp3"
+    ]
+  ],
+  "a1-l14": [
+    [
+      "tcf-ss-a1-s30-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-avez-ordonnance-1.mp3"
+    ]
+  ],
+  "a1-l15": [
+    [
+      "tcf-ssx-a2-transport-bus-pour-la-gare-co-4",
+      "/lib/audio/tcf/co/transports/02-transport-le-bus-va-à-la-gare.mp3"
+    ]
+  ],
+  "a1-l16": [
+    [
+      "tcf-reussir-delf-a1-05-01",
+      "/lib/audio/tcf/co/reussir-delf-a1/le-retard-du-train-de-saint-malo.mp3"
+    ]
+  ],
+  "a1-l17": [
+    [
+      "tcf-ss-a1-s45-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-quelle-votre-destination-1.mp3"
+    ]
+  ],
+  "a1-l18": [
+    [
+      "tcf-ss-a1-s33-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/beausoleil-l-hotel-villa-propose.mp3"
+    ]
+  ],
+  "a1-l19": [
+    [
+      "tcf-gram-co-communication-progressive-a1-031-extrait-1",
+      "/lib/audio/grammaire/co/communication-progressive-a1/piste-031-extrait-1.mp3"
+    ]
+  ],
+  "a1-l20": [
+    [
+      "tcf-delf-actif-a1-022-01",
+      "/lib/audio/tcf/co/delf-actif-a1/a1-022-01.mp3"
+    ]
+  ],
+  "a2-l01": [
+    [
+      "tcf-gram-co-faire-achats-a2-piste_001-extrait-1",
+      "/lib/audio/grammaire/co/faire-achats/a2/piste_001.mp3"
+    ]
+  ],
+  "a2-l02": [
+    [
+      "tcf-a2j-s1-co-1",
+      "/lib/audio/tcf/co/radio/les-annonces-publiques-1-2.mp3"
+    ]
+  ],
+  "a2-l03": [
+    [
+      "tcf-ss-a1-s10-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/ca-te-dit-venir-1.mp3"
+    ]
+  ],
+  "a2-l04": [
+    [
+      "tcf-ss-a1-s40-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/pierre-invite-chez.mp3"
+    ]
+  ],
+  "a2-l05": [
+    [
+      "tcf-ssx-a2-radio-20-2-co-3",
+      "/lib/audio/tcf/co/presenter/moyen-a2__radio-20.2.mp3"
+    ]
+  ],
+  "a2-l06": [
+    [
+      "tcf-ss-a2-s15-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-27.mp3"
+    ]
+  ],
+  "a2-l07": [
+    [
+      "delf-a2-2021-co-ex4-44",
+      "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_44-3.mp3"
+    ]
+  ],
+  "a2-l08": [
+    [
+      "tcf-a2j-s2b-co-2",
+      "/lib/audio/tcf/co/fetes/25-invitation-fête-d-anniversaire.mp3"
+    ]
+  ],
+  "a2-l09": [
+    [
+      "tcf-a2j-s2-co-1",
+      "/lib/audio/tcf/co/radio/les-annonces-publiques-2-6.mp3"
+    ]
+  ],
+  "a2-l10": [
+    [
+      "tcf-gram-co-mobile-a2-023-extrait-1",
+      "/lib/audio/grammaire/co/mobile-a2/piste-023-extrait-1.mp3"
+    ]
+  ],
+  "a2-l11": [
+    [
+      "tcf-gram-co-mobile-a2-075-extrait-1",
+      "/lib/audio/grammaire/co/mobile-a2/piste-075-extrait-1.mp3"
+    ]
+  ],
+  "a2-l12": [
+    [
+      "tcf-a2-sa-co-2",
+      "/lib/audio/tcf/co/radio/les-informations-1-3.mp3"
+    ]
+  ],
+  "a2-l13": [
+    [
+      "tcf-ssx-a2-conversation-25-co-4",
+      "/lib/audio/tcf/co/presenter/moyen-a2__conversation-25-3.mp3"
+    ]
+  ],
+  "a2-l14": [
+    [
+      "tcf-ss-a2-s49-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/julie-dois-aller-nouveau-2-4.mp3"
+    ]
+  ],
+  "a2-l15": [
+    [
+      "tcf-ss-a2-s50-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-ici-cabinet-dentaire.mp3"
+    ]
+  ],
+  "a2-l16": [
+    [
+      "tcf-ss-a2-s7-co-3",
+      "/lib/audio/tcf/co/ecole/ecole-5-5.mp3"
+    ]
+  ],
+  "a2-l17": [
+    [
+      "tcf-a2j-s1b-co-3",
+      "/lib/audio/tcf/co/ecole/52-école-frites-à-la-cantine.mp3"
+    ]
+  ],
+  "a2-l18": [
+    [
+      "tcf-gram-co-mobile-a2-033-extrait-1",
+      "/lib/audio/grammaire/co/mobile-a2/piste-033-extrait-1.mp3"
+    ]
+  ],
+  "a2-l19": [
+    [
+      "tcf-ss-a1-s20-co-1",
+      "/lib/audio/tcf/co/loisirs/nature-1.mp3"
+    ]
+  ],
+  "a2-l20": [
+    [
+      "tcf-ss-a2-s6-co-2",
+      "/lib/audio/tcf/co/travail/04-travail-confirmation-cours-d-informatique.mp3"
+    ]
+  ],
+  "a2-l21": [
+    [
+      "tcf-gram-co-chercher-emploi-a2-piste_163-extrait-1",
+      "/lib/audio/grammaire/co/chercher-emploi/a2/piste_163.mp3"
+    ]
+  ],
+  "a2-l22": [
+    [
+      "delf-a1-2022-co-ex3-36",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_36-2.mp3"
+    ]
+  ],
+  "a2-l23": [
+    [
+      "tcf-gram-co-entretien-embauche-a2-piste_179-extrait-1",
+      "/lib/audio/grammaire/co/entretien-embauche/a2/piste_179.mp3"
+    ]
+  ],
+  "a2-l24": [
+    [
+      "tcf-gram-co-integration-entreprise-a2-piste_187-extrait-1",
+      "/lib/audio/grammaire/co/integration-entreprise/a2/piste_187.mp3"
+    ]
+  ]
+}

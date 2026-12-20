@@ -1,3 +1,4 @@
+import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { jobPicture } from '../vocabulaire/identite'
 import type { ReactNode } from 'react'
 import { fleSkills } from '../catalog'
@@ -90,7 +91,7 @@ export function PilotPageView({ page, person, correction: key }: Props & { page:
     case 'neighbours':
       return <Sheet part="Vocabulaire" title="Je parle de mon pays" correction={key}>
         <Step title="1. Montre la Suisse et ses cinq voisins.">
-          <img className="reg-map" src="/lib/images/societe/suisse-voisins.webp" alt="Carte de la Suisse et des cinq pays voisins."/>
+          <CarteSuisse className="reg-map"/>
           {key && <p>France, Allemagne, Italie, Autriche et Liechtenstein.</p>}
         </Step>
         <Step title="2. Regarde la carte. Écris le pays.">

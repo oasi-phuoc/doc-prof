@@ -1,5 +1,7 @@
+import { dossierActivity } from '@/fle/dossier/parcours'
+import { lessonActivities, lessonTopic } from '@/fle/curriculum'
 import { fleTypeDefaults } from '@/fle/curriculum'
-import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
+import { fleLevelForDomain, isFleDomain, isSchoolGrammar } from '@/fle/domains'
 import { PRIORITY_PLACE_GROUPS } from '@/math/priority-calculation'
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
 import { ADDITION_THEORY, isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
@@ -117,7 +119,23 @@ export type UsePageNavigationParams = {
 export function buildTopicWorksheetPages(
   domain: Domain, block: ExerciseBlock, spacingForType: UsePageNavigationParams['spacingForType'],
 ): PageConfig[] {
+  // Une seule configuration garde le lexique, les deux niveaux et le corrigé
+  // synchronisés sur toutes les pages physiques du sous-thème.
+  const activity = isFleDomain(domain) && dossierActivity(block.topic, block.exerciseType)
+  if (activity && activity.lesson !== 'B1') {
+    return [{
+      ...defaultPage(domain), ...applyType(activity, block), ...spacingForType(activity.id, domain),
+      difficulty: block.difficulty, fleSelection: undefined, fleResourceKey: undefined,
+      fleDossier: { ...block.fleDossier, part: 'all' },
+    }]
+  }
   let choices = typeMenuChoicesForBlock(domain, block).filter(({ id }) => !isArchivedMathPractice(id))
+  if (isFleDomain(domain)) {
+    const topic = lessonTopic(fleLevelForDomain(domain), block.exerciseType, block.topic)
+    const linked = lessonActivities(topic)
+    const selected = linked.find(item => item.type.id === block.exerciseType)
+    if (selected) choices = linked.filter(item => item.source === selected.source).map(item => item.type)
+  }
   if (domain === 'santé') {
     choices = santeTypeMenuChoices(choices, block.exerciseType, santeLevelForMenu(block.exerciseType, santeMenuLevels(block.topic)))
   }

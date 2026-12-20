@@ -1,6 +1,14 @@
 # Plan de refonte des domaines FLE
 
-## Utiliser la version de travail
+## Générer les fiches par sous-thème
+
+**Référence pour chaque nouvelle leçon** — [Procédure de refonte, progression, médias et contrôles avant publication](dossiers-fle.md).
+
+Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, les dossiers **L’identité**, **Les nationalités** et **Les métiers** ont chacun leur propre guide, leurs mots, leurs exercices et leur bilan. La carte illustrée de la Suisse et de ses cinq voisins appartient aux nationalités. Les trois dossiers reprennent des enregistrements existants de la banque TCF.
+
+Le dossier commence par le guide pédagogique. Il enchaîne le lexique modifiable, les exercices de vocabulaire, la théorie ou les expressions à retenir, les exercices de grammaire puis les quatre compétences. Il se termine par une synthèse et une autoévaluation. **Niveau de l’écrit** règle ensemble la compréhension et la production écrites. **Modifier les mots à apprendre** donne accès à la banque et à la galerie. Une nouvelle génération conserve les modifications apportées au dossier en cours.
+
+## Utiliser les activités individuelles
 
 Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **20 leçons A1**, **24 leçons A2** et le classement provisoire des banques B1. Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.
 
@@ -8,11 +16,11 @@ Dans le champ **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. En A1 e
 
 Le bouton **Guide et dossier de la leçon** ouvre le parcours imprimable. Pour créer une fiche, choisir directement le niveau FLE. Les anciennes fiches de Grammaire conservent leurs identifiants. Les exercices du programme suisse de 5H à 9H sont accessibles dans **Soutien FR**, sous les trois thèmes HarmoS.
 
-Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. Le dossier exclut le guide, le script d’écoute et les corrigés. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le script du guide permet aussi à l’enseignant de lire le message à voix haute.
+Le guide présente le but de l’action et le message à lire à voix haute. Choisir une partie, parcourir les fiches avec les flèches ou imprimer directement la fiche, son corrigé ou le dossier élève. L’impression « dossier élève » de cette bibliothèque exclut le guide, le script d’écoute et les corrigés. Le bouton « Générer » du générateur suit le parcours par sous-thème décrit plus haut. On peut faire travailler isolément une des quatre compétences. Les enregistrements proposés dans la banque ont leurs propres questions. Le script du guide permet aussi à l’enseignant de lire le message à voix haute.
 
 ### Passer d’une leçon à une activité du générateur
 
-- **Vocabulaire** permet d’écouter 123 des 132 mots illustrés. Les 9 libellés sans correspondance exacte restent en images. L’écoute est réservée à l’écran.
+- **Vocabulaire** permet d’écouter 123 des 132 mots illustrés. Les 9 libellés sans correspondance exacte restent en images. Les codes QR des pistes disponibles sont cliquables à l’écran et dans le PDF du générateur.
 - **Grammaire → Entraînement** propose 80 séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Faire connaissance → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
 - **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). Les 44 leçons proposent au moins deux supports dans chaque compétence. Les 897 choix comprennent 397 écoutes, 147 lectures, 184 productions orales et 169 productions écrites. Les situations proches servent au réemploi. Par exemple, en A1.17, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
 - **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les supports A0–A1 se trouvent en A1. Les supports A1–A2 se trouvent aux deux niveaux. Le choix d’une écoute permet aussi le format vrai ou faux lorsque des affirmations sont disponibles. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, en attendant le découpage des leçons.

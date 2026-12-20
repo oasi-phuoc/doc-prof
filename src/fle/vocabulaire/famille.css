@@ -42,7 +42,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 6mm;
 }
-.fle-family .fv-status img { height: 40mm; }
+.fle-family .fv-status img { height: 34mm; }
 .fle-family .fv-status p { font-size: 13pt; margin-top: 1mm; }
 .fle-family .fv-status b, .fle-family .fv-features b { font-size: 16pt; }
 .fle-family .fv-face { position: relative; width: 100%; aspect-ratio: 1.8; flex-shrink: 0; }
@@ -53,7 +53,7 @@
 .fle-family .fv-face b { position: absolute; transform: translateY(-50%); font-size: 15pt; }
 .fle-family .fv-left { right: 79%; }
 .fle-family .fv-right { left: 79%; }
-.fle-family .fv-features img { height: 48mm; }
+.fle-family .fv-features img { height: 35mm; }
 .fle-family .fv-list { display: grid; gap: 4mm; }
 .fle-family .fv-list h3 { margin-bottom: 0; }
 .fle-family .fv-example img { width: 44mm; height: 44mm; flex-shrink: 0; }
