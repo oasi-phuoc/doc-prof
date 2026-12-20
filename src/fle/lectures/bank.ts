@@ -4,6 +4,7 @@ import { paiement } from './paiement'
 import { colis } from './colis'
 import { sav } from './sav'
 import { auto } from './auto'
+import { transports } from './transports'
 import { offres } from './offres'
 
 import { a1Readings } from './a1/index'
@@ -15,6 +16,7 @@ export type Lecture = [titre:string, facile:string, avancé:string, ...questions
 export const lectures: Partial<Record<A2Unit | keyof typeof a1Readings,Lecture[]>> = {
   ...a1Readings,
   'a2-l01': offres,
+  'a2-l02': transports,
   autoA2: auto,
   savA2: sav,
   livraisonA2: colis,
