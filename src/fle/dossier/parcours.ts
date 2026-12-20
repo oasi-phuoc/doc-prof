@@ -64,6 +64,9 @@ export function dossierActivity(topic: string, id: string) {
     if (id === 'gram-ex-co-universite-ecole-vocab-illustre') return fleActivity(topic + '-campusWords')
     if (id === 'gram-parcours-carte-etudiant-a1') return fleActivity(topic + '-inscriptionWords')
   }
+  if (topic === 'fle-a1-l17') {
+    if (id === 'gram-ex-a6-prov-prep') return fleActivity(topic + '-formalitesWords')
+  }
   return fleTypes.find(type => type.topic === topic)
 }
 

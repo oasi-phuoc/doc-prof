@@ -375,6 +375,16 @@
       "/lib/audio/tcf/co/travail/pardon-trouve-1.mp3"
     ]
   ],
+  "formalites": [
+    [
+      "tcf-ss-a1-s32-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/mesdames-messieurs-votre-attention-1.mp3"
+    ],
+    [
+      "tcf-ss-a1-s53-co-2",
+      "/lib/audio/tcf/co/transports/mesdames-messieurs-l-embarquement-vol.mp3"
+    ]
+  ],
   "a1-l18": [
     [
       "tcf-ss-a1-s33-co-3",

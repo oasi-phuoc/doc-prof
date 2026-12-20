@@ -78,14 +78,14 @@ Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dos
 | A1.14 | Retirer une commande · Il faut et l’infinitif | Trouver la pharmacie de garde · Devoir pour demander son chemin |
 | A1.15 | Prendre le bon bus · Aller à un endroit | Indiquer un chemin à pied · Pour guider quelqu’un<br>Les lieux en ville |
 | A1.16 | Lire un horaire de train · Quel ou quelle | Acheter un titre de transport · Poser une question sur le billet<br>Partager un trajet en voiture<br>Partir en car |
-| A1.17 | Vérifier un vol · À, en, au ou aux | Enregistrer et retrouver ses bagages · Dire d’où l’on vient |
+| A1.17 | Vérifier un vol · À, en, au ou aux | Enregistrer et retrouver ses bagages · Dire d’où l’on vient<br>Préparer ses documents de voyage |
 | A1.18 | Réserver une chambre · Demander où | Choisir une formule de séjour · Où et quand prendre les repas |
 | A1.19 | Proposer une activité sportive · Faire du, de la ou de l’ | Adapter une sortie à la météo · Dire le temps qu’il fait |
 | A1.20 | Inviter à un spectacle · Montrer avec ce, cet, cette et ces | Organiser une visite au musée · Désigner une œuvre ou une visite |
 
-Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes proviennent de la banque TCF. Pour 15 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
+Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes proviennent de la banque TCF. Pour 17 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6 et A1.7 en ont chacune cinq. Les 77 parcours proposent 154 lectures et 123 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6 et A1.7 en ont chacune cinq. Les 78 parcours proposent 156 lectures et 125 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 

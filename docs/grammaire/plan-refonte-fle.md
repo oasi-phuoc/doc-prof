@@ -1194,6 +1194,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **Prendre l’avion** · `a1-l17` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 107–112 · [Guide, p. 51–53](programme-fle-guides.pdf#page=51) · [Situation, p. 17](fiches-fle-eleves.pdf#page=17)
 
+**Dossiers disponibles** — Vérifier un vol · Enregistrer et retrouver ses bagages · Préparer ses documents de voyage.
+
 **Présentation** — Deux voyageurs vont en Italie. Le panneau ne correspond plus à l’annonce.
 
 #### Guide pédagogique · Rejoindre la bonne porte d’embarquement

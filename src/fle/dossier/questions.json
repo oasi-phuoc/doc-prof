@@ -72,5 +72,15 @@
     "Quels lieux est-ce que le pass permet de visiter ?",
     "Quel type de visite est-ce qu’on peut faire dans la ville ?",
     "Combien de musées sont cités dans le dialogue ?"
+  ],
+  "tcf-ss-a1-s32-co-3": [
+    "Quelle est la destination de ce vol ?",
+    "À quelle porte se présenter ?",
+    "Quel document est-ce que les passagers doivent avoir ?"
+  ],
+  "tcf-ss-a1-s53-co-2": [
+    "Dans combien de temps commence l'embarquement ?",
+    "À quelle heure est-ce qu’il part ?",
+    "Qui peut embarquer tout de suite ?"
   ]
 }

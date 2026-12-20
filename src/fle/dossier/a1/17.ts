@@ -1,4 +1,5 @@
 import { card, illustrated } from '../../vocabulaire/cartes'
+import type { Task } from '../pratique'
 import type { Unit } from './index'
 
 export const lesson17 = {
@@ -176,4 +177,132 @@ export const lesson17 = {
       ],
     ],
   },
+  'formalites': {
+    title: 'Préparer ses documents de voyage',
+    cards: [
+      card('le passeport', 'voyage/passeport'),
+      card('la carte d’identité', 'grammaire/fle/parcours/a2-mot-carte-didentite', 'presenter/carte-didentite'),
+      card('le visa', 'voyage/visa'),
+      card('le formulaire', 'grammaire/fle/parcours/a2-mot-formulaire', 'argent-administration/formulaire'),
+      card('la signature', 'argent-administration/signature'),
+      card('le guichet', 'ville/guichet'),
+      card('la carte d’embarquement', 'voyage/carte-d-embarquement'),
+    ],
+    goal: 'Je peux vérifier mes documents et signaler une erreur avant le départ.',
+    situation: 'À Genève, ton nom est mal écrit sur la réservation. Au guichet, on te demande ton pays de départ et ta destination.',
+    material: 'Une réservation fictive et une fiche avec le nom correct. Ne pas utiliser de vrais papiers.',
+    heading: 'D’où viens-tu et où vas-tu ?',
+    rule: 'Pour une ville, dis de et à. Pour un pays, apprends les deux formes ensemble. Je viens de Suisse et je vais en Suisse. Du Canada, au Canada. Des États-Unis, aux États-Unis.',
+    phrases: [
+      ['Vous venez de quelle ville ?', 'Je viens de Sion.'],
+      ['Vous partez où ?', 'Je vais en Belgique.'],
+      ['Vous venez du Maroc ?', 'Oui, je vais au Canada.'],
+      ['Et vos amis ?', 'Ils vont aux États-Unis.'],
+    ],
+    exercises: [
+      ['Nous allons … Belgique.', 'en', 'au'],
+      ['Tu viens … Canada.', 'du', 'de'],
+      ['Elle part … Maroc.', 'au', 'en'],
+      ['Vous arrivez … États-Unis.', 'des', 'du'],
+      ['Je vais … Bruxelles.', 'à', 'en'],
+    ],
+    practice: [
+      ['Où parler à un agent ?', 'Au guichet.'],
+      ['Quel petit livret sert à voyager ?', 'Le passeport.'],
+      ['Quel document comporte des cases à remplir ?', 'Le formulaire.'],
+      ['Que mets-tu en bas pour signer ?', 'Ma signature.'],
+    ],
+    roles: ['Tu pars à Bruxelles. Ton billet indique Peret, ton passeport indique Perret. Montre le bon nom et épelle-le.', 'Au guichet, vérifie la destination et le passeport. Demande au voyageur de répéter son nom. Redonne la bonne orthographe.'],
+    example: 'Je viens de Sion.',
+    dialogue: [
+      'Bonjour, il manque une lettre sur mon billet.',
+      'Vous allez où ?',
+      'À Bruxelles.',
+      'Votre passeport, s’il vous plaît.',
+      'Tenez.',
+      'Ah oui, vous pouvez épeler le nom ?',
+      'P, E, deux R, E, T.',
+      'Perret avec deux R ?',
+      'C’est ça.',
+      'Je vérifie votre dossier.',
+    ],
+    check: ['Je précise le pays de destination.', 'Je distingue deux documents.', 'Je fais corriger un nom en l’épelant.'],
+    transfer: 'Tu arrives du Maroc et tu vas en Belgique. Indique ton trajet au guichet.',
+    model: 'Je viens du Maroc et je vais en Belgique.',
+    readings: [
+      [
+        'Convocation au bureau des passeports',
+        'Votre rendez-vous est mardi à 9 h. Présentez votre ancien passeport au guichet 2. Signez le formulaire sur place.',
+        [
+          ['Quand venir ?', 'Mardi à 9 h.'],
+          ['À quel guichet aller ?', 'Au guichet 2.'],
+          ['Où signer ?', 'Sur place.'],
+        ],
+        'Rappelle à ton frère le jour, l’heure et le document à prendre.',
+        'Tu as rendez-vous mardi à 9 h. Prends ton ancien passeport.',
+      ],
+      [
+        'Courriel de l’agence de voyages',
+        'Votre groupe quitte Genève pour Lisbonne vendredi. Vérifiez le nom sur votre billet avant mercredi. Il doit être identique au nom sur votre passeport. En cas d’erreur, téléphonez à notre agence le matin. Le mercredi, notre équipe travaille à l’aéroport. Ne nous envoyez pas de copie de vos papiers par courriel.',
+        [
+          ['Vers quelle ville part le groupe ?', 'Lisbonne.'],
+          ['Quels documents comparer ?', 'Le billet et le passeport.'],
+          ['Que faut-il éviter d’envoyer ?', 'Une copie de ses papiers.'],
+          ['Pourquoi appeler mardi matin et pas mercredi ?', 'Il faut vérifier avant mercredi et appeler le matin.'],
+        ],
+        'Ce lundi soir, tu lis Lima sur ton billet et Lira sur ton passeport. Explique à ton groupe le problème et ce que tu vas faire.',
+        'Nous partons vendredi pour Lisbonne. Mon billet indique Lima. Mon nom est Lira. Je téléphone à l’agence mardi matin. Je n’envoie pas de copie de mon passeport.',
+      ],
+    ],
+  },
 } satisfies Record<string, Unit>
+
+export const tasks17 = {
+  'a1-l17': {
+    title: 'Je retrouve mon vol à Genève',
+    instruction: 'Le billet indique le vol GX 42 pour Bruxelles. Un message annonce un changement. Lis le panneau le plus récent.',
+    document: [
+      ['Vol', 'Destination', 'Heure', 'Porte'],
+      ['GX 24', 'Bruxelles', '8 h 15', 'A2'],
+      ['GX 42', 'Bruxelles', '8 h 45', 'B5'],
+      ['GX 44', 'Rome', '8 h 45', 'B6'],
+    ],
+    questions: [
+      ['Combien de vols vont à Bruxelles ?', 'Deux.'],
+      ['Pourquoi regarder aussi le numéro ?', 'Deux vols vont dans la même ville.'],
+      ['À quelle heure part ton vol ?', 'À 8 h 45.'],
+      ['Quelle porte indiques-tu à ton ami ?', 'La porte B5.'],
+    ],
+  },
+  'bagages': {
+    title: 'Je réclame ma valise',
+    instruction: 'Ton reçu indique le numéro 481. Ta valise bleue a deux roues. Compare les objets trouvés au guichet.',
+    document: [
+      ['Numéro', 'Objet', 'Couleur', 'Roues'],
+      ['418', 'Valise', 'Bleue', '4'],
+      ['481', 'Valise', 'Bleue', '2'],
+      ['814', 'Sac à dos', 'Noir', 'Aucune'],
+    ],
+    questions: [
+      ['Quelle couleur ont les deux valises ?', 'Elles sont bleues.'],
+      ['Quel objet porte le numéro 814 ?', 'Un sac à dos noir.'],
+      ['Quelle valise peux-tu réclamer ?', 'La 481, bleue à deux roues.'],
+      ['Que montres-tu pour prouver que ce bagage est à toi ?', 'Mon reçu avec le numéro 481.'],
+    ],
+  },
+  'formalites': {
+    title: 'Je vérifie les informations au guichet',
+    instruction: 'Lis les deux lignes. Le billet doit reprendre le prénom et le nom du passeport.',
+    document: [
+      ['Document', 'Prénom', 'Nom', 'Destination'],
+      ['Passeport', 'Sara', 'Morel', '—'],
+      ['Billet', 'Sara', 'Morle', 'Porto'],
+    ],
+    questions: [
+      ['Quel prénom lis-tu deux fois ?', 'Sara.'],
+      ['Quelle ville indique le billet ?', 'Porto.'],
+      ['Quelle information est différente ?', 'Le nom de famille.'],
+      ['Épelle le nom correct pour l’agent.', 'M, O, R, E, L.'],
+    ],
+  },
+} satisfies Record<keyof typeof lesson17, Task>
