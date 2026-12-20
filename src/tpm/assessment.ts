@@ -34,7 +34,7 @@ function movedBlock(block: ExerciseBlock, previousPosition: number, nextPosition
   }
 }
 
-function renumber(pages: PageConfig[]): PageConfig[] {
+export function renumberMathAssessment(pages: PageConfig[]): PageConfig[] {
   const numbers = new Map<number, number>()
   let next = 1
   return pages.map((page, pageIndex) => pageIndex === 0 ? page : pageBlocks(page).reduce<PageConfig>((result, block, index) => {
@@ -50,7 +50,7 @@ function renumber(pages: PageConfig[]): PageConfig[] {
 
 export function moveMathAssessmentPage(pages: PageConfig[], seed: number, from: number, to: number): PageConfig[] {
   const next = moveAssessmentPages(pages, seed, from, to)
-  return next === pages ? pages : renumber(next)
+  return next === pages ? pages : renumberMathAssessment(next)
 }
 
 export function moveAssessmentPages(pages: PageConfig[], seed: number, from: number, to: number): PageConfig[] {
@@ -90,6 +90,6 @@ export function moveMathAssessmentBlock(pages: PageConfig[], seed: number, pageI
   const reserved = worksheetActivityIds(pages)
   const next = order.map((previous, index) => movedBlock(blocks[previous]!, previous, index, 10007,
     arithmeticActivityId(blocks[previous]!, seed, pageIndex, previous, reserved)))
-  return { pages: renumber(pages.map((item, index) => index === pageIndex ? replacePageBlocks(page, next) : item)),
+  return { pages: renumberMathAssessment(pages.map((item, index) => index === pageIndex ? replacePageBlocks(page, next) : item)),
     blockIndex: order.indexOf(blockIndex) }
 }

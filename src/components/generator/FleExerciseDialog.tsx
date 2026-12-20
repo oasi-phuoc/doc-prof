@@ -4,10 +4,10 @@ import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from 
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
 import { comprehensionPicks, type FlePick } from './fle-selection'
-import './fle-exercise-dialog.css'
+import { ExercisePicker } from './ExercisePicker'
+import { normalizeSearch as normalize } from './worksheet-selection'
 
 const skills = ['CO','CE','PO','PE'] as const
-const normalize = (value:string) => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{M}/gu,'')
 
 function groupItems(items:FleOption[]) {
   const groups = new Map<string,FleOption[]>()
@@ -22,7 +22,7 @@ function groupItems(items:FleOption[]) {
 export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate}:{
   menu:FleMenu, block:ExerciseBlock, onClose:()=>void, onGenerate:(picks:FlePick[],block:ExerciseBlock)=>void
 }) {
-  const ref = useRef<HTMLDialogElement>(null)
+  const ref = useRef<HTMLDivElement>(null)
   const {unit,current} = original
   const lexicon = original.items.find(i=>i.options?.view==='lexique')
   const activity = lexicon && menuActivity({...source,topic:original.topic})
@@ -98,29 +98,17 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     setChecked(next)
   }
   useEffect(()=>{
-    const dialog = ref.current!
-    dialog.showModal()
-    return ()=>dialog.close()
-  },[])
-  useEffect(()=>{
-    if (!choosing) ref.current?.querySelector<HTMLElement>('.fle-pick-columns input:checked')?.scrollIntoView({block:'nearest'})
+    if (!choosing) ref.current?.querySelector<HTMLElement>('input:checked')?.scrollIntoView({block:'nearest'})
   },[choosing])
-  return <dialog ref={ref} className="fle-pick" onCancel={onClose} aria-labelledby="fle-pick-title">
-    <div className="fle-pick-top">
-      <div>{lesson && <small>Étape {choosing?1:2} sur 2</small>}
-        <h2 id="fle-pick-title">{choosing?'Choisir les mots':'Composer la fiche'}</h2>
-        <p>{menu.units.get(menu.unit)}</p>
-      </div>
-      {!choosing && <input type="search" value={search} onChange={e=>setSearch(e.target.value)}
-        placeholder="Rechercher une notion, un exercice…" aria-label="Rechercher une notion ou un exercice"/>}
-      <button type="button" onClick={onClose} aria-label="Fermer">×</button>
-    </div>
+  return <ExercisePicker className="fle-pick" title={choosing?'Choisir les mots':'Composer la fiche'}
+    subtitle={menu.units.get(menu.unit)} step={lesson ? 'Étape '+(choosing?1:2)+' sur 2' : undefined}
+    search={search} onSearch={choosing ? undefined : setSearch} onClose={onClose}>
     {choosing && lesson ? <>
       <div className="fle-choose-words">
         <p>Choisis les mots à travailler. Les exercices proposés à l’étape suivante dépendent de ta sélection.</p>
         <WordEditor unit={unit} lesson={lesson} words={words} change={changeWords} onEdit={setEditing}/>
       </div>
-      <div className="fle-pick-actions">
+      <div className="exercise-picker-actions">
         <b aria-live="polite">{words.length} mot{words.length>1?'s':''} sélectionné{words.length>1?'s':''}</b>
         <button type="button" onClick={onClose}>Annuler</button>
         <button type="button" disabled={editing || !words.length} onClick={()=>setChoosing(false)}>Choisir les exercices</button>
@@ -134,7 +122,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       <input type="checkbox" checked={checked.has(guide.id)} onChange={e=>toggle([guide],e.target.checked)}/>
       <b>Guide pédagogique</b> <span>En tête du corrigé enseignant uniquement, sans en-tête ni pied de page</span>
     </label>}
-    <div className="fle-pick-columns">
+    <div ref={ref} className="fle-pick-columns">
       {columns.map(({category,groups})=>{
         const visible = groups.map(([name,group])=>({name,group:group.filter(i=>
           normalize([name,i.stage,i.label].join(' ')).includes(filter))})).filter(g=>g.group.length)
@@ -182,7 +170,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         </section>
       })}
     </div>
-    <div className="fle-pick-actions">
+    <div className="exercise-picker-actions">
       {!!sequence.length && <button type="button" onClick={()=>toggle(defaults,!defaults.every(i=>checked.has(i.id)))}>
         {defaults.every(i=>checked.has(i.id))?'Décocher le vocabulaire':'Tout le vocabulaire'}
       </button>}
@@ -201,5 +189,5 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       <button type="button" disabled={!picks.length} onClick={()=>onGenerate(picks,block)}>Générer la fiche</button>
     </div>
     </>}
-  </dialog>
+  </ExercisePicker>
 }

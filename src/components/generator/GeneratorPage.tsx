@@ -1,5 +1,6 @@
 import { isFleGuide } from '@/fle/folio'
 import { FleExerciseDialog } from './FleExerciseDialog'
+import { WorksheetExerciseDialog } from './WorksheetExerciseDialog'
 import { selectionFor } from './fle-selection'
 import { stepId } from '@/fle/dossier/worksheet'
 import { fleSourceDomain, isFleDomain } from '@/fle/domains'
@@ -90,7 +91,7 @@ import { useLibreDraft } from '@/components/generator/libre/useLibreDraft'
 import { useLibreHistory } from '@/components/generator/libre/useLibreHistory'
 import type { LibreRevision } from '@/components/generator/libre/history'
 import { usePageConfig } from '@/components/generator/usePageConfig'
-import { usePageNavigation } from '@/components/generator/usePageNavigation'
+import { usePageNavigation, type WorksheetPlan } from '@/components/generator/usePageNavigation'
 import { readingSeries } from '@/components/generator/reading-series'
 import {
   DEFAULT_INSTITUTIONAL,
@@ -211,7 +212,7 @@ export function GeneratorPage({
   const [pdfFeedbackTarget, setPdfFeedbackTarget] = useState<HTMLDivElement | null>(null)
   const [activitySection, setActivitySection] = useState<ActivitySection>('exercise')
   const [previewEdit, setPreviewEdit] = useState<PreviewEdit>()
-  const [fleChoice,setFleChoice] = useState<ReturnType<typeof selectionFor>>()
+  const [choice, setChoice] = useState<WorksheetPlan | { kind: 'fle', menu: NonNullable<ReturnType<typeof selectionFor>> }>()
   const [activityOptionsMenu, setActivityOptionsMenu] = useState<ActivityOptionsMenu | null>(null)
   const layoutTriggerRef = useRef<HTMLElement | null>(null)
   const [exerciseNotice, setExerciseNotice] = useState('')
@@ -675,6 +676,7 @@ export function GeneratorPage({
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
+    prepareSheet,
     generateSheet,
     changeGramSubtheme,
   } = usePageNavigation({
@@ -1236,8 +1238,7 @@ export function GeneratorPage({
 
   const worksheetActions = <WorksheetActions history={libreHistory} onGenerate={()=>{
     const menu = selectionFor(activePage.domain,activeBlock)
-    if (menu) setFleChoice(menu)
-    else generateSheet()
+    setChoice(menu ? { kind: 'fle', menu } : prepareSheet())
   }} onRefresh={refreshSheet}
     documentActionsRef={setDocumentActionsTarget} optionsMenu={activityOptionsMenu}
     previewActions={showCorrectionToggle && <WorksheetCorrectionButton mode={mode}
@@ -1265,8 +1266,11 @@ export function GeneratorPage({
     >
       <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
         progress={audio.audioProgress} onCancel={audio.cancelAudio} />
-      {fleChoice && <FleExerciseDialog menu={fleChoice} block={activeBlock} onClose={()=>setFleChoice(undefined)}
-        onGenerate={(picks,block)=>{setFleChoice(undefined);generateSheet(picks,block)}}/>}
+      {choice?.kind === 'fle'
+        ? <FleExerciseDialog menu={choice.menu} block={activeBlock} onClose={() => setChoice(undefined)}
+            onGenerate={(picks, block) => { if (generateSheet({ kind: 'fle', picks, block })) setChoice(undefined) }}/>
+        : choice && <WorksheetExerciseDialog plan={choice} onClose={() => setChoice(undefined)}
+            onGenerate={plan => { if (generateSheet(plan)) setChoice(undefined) }}/>}
       {generation.dialog}
       <Header
         onCreate={() => undefined}

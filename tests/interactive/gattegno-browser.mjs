@@ -89,6 +89,7 @@ try {
     await countInPreview(page, '.phrase-color-block', 4)
     const before = await preview(page).innerText()
     await button(page, 'Générer').click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Générer la fiche' }).click()
     await page.waitForFunction((before) => document.querySelector('.sheet-stage:not(.print-only-sheets) .worksheet-sheet')?.innerText !== before, before)
     assert.notEqual(await preview(page).innerText(), before, 'A new draw changes the phrases.')
 

@@ -34,6 +34,7 @@ import {
   firstTypeFor,
   isArchivedMathPractice,
   isQuadExercise,
+  topicById,
   typesForTopic,
 } from '@/math/catalog'
 import {
@@ -207,6 +208,37 @@ export function buildTopicWorksheetPages(
   })
 }
 
+export type WorksheetPlan = {
+  kind: 'topic' | 'reading' | 'math-test' | 'french-test'
+  pages: PageConfig[]
+  title: string
+  seed: number
+}
+
+function mathAssessmentTemplate(domain: Domain) {
+  return isTpmDomain(domain) ? { pages: buildTpmTestPages(), title: TPM_DOCUMENT_TITLE }
+    : isTcmCscDomain(domain) ? { pages: buildTcmCscTestPages(), title: TCM_CSC_DOCUMENT_TITLE }
+      : isTcmCfrDomain(domain) ? { pages: buildTcmCfrTestPages(), title: TCM_CFR_DOCUMENT_TITLE } : undefined
+}
+
+// Préparer les réglages une seule fois. Les tirages des tests de français
+// affichés dans le dialogue restent les mêmes au moment de la validation.
+export function prepareWorksheetPlan(domain: Domain, block: ExerciseBlock, spacing: UsePageNavigationParams['spacingForType'],
+  reading: ReadingSeriesSelection | null, seed = randomSeed()): WorksheetPlan {
+  if (isTpfFamilyDomain(domain)) return {
+    kind: 'french-test', pages: buildTpfFamilyTestPages(domain, seed), title: tpfDocumentTitle(domain), seed,
+  }
+  const test = mathAssessmentTemplate(domain)
+  if (test) return { kind: 'math-test', ...test, seed }
+  const series = readingSeries(domain, reading ?? undefined)
+  if (series) return { kind: 'reading', title: series.title, seed, pages: readingSeriesPages(series, spacing) }
+  return { kind: 'topic', title: topicById[block.topic]?.label ?? '', seed, pages: buildTopicWorksheetPages(domain, block, spacing) }
+}
+
+function readingSeriesPages(series: NonNullable<ReturnType<typeof readingSeries>>, spacing: UsePageNavigationParams['spacingForType']) {
+  return series.pages.map(page => ({ ...page, ...spacing(page.exerciseType, page.domain) }))
+}
+
 export function usePageNavigation({
   accessAccount,
   allowedDomains,
@@ -231,10 +263,7 @@ export function usePageNavigation({
   setLibreSnapshot,
   generate,
 }: UsePageNavigationParams) {
-  const readingSeriesPages = (series: NonNullable<ReturnType<typeof readingSeries>>) =>
-    series.pages.map((page) => ({ ...page, ...spacingForType(page.exerciseType, page.domain) }))
-
-  function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>, nextSeed = randomSeed(), next = readingSeriesPages(series)) {
+  function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>, nextSeed = randomSeed(), next = readingSeriesPages(series, spacingForType)) {
     setSeed(nextSeed)
     selectConfigPage(0)
     setBlockIndex(0)
@@ -266,12 +295,6 @@ export function usePageNavigation({
     setInstitutional((current) => ({ ...current, course, documentTitle: title }))
   }
 
-  function mathAssessmentTemplate(domain: Domain) {
-    return isTpmDomain(domain) ? { pages: buildTpmTestPages(), title: TPM_DOCUMENT_TITLE }
-      : isTcmCscDomain(domain) ? { pages: buildTcmCscTestPages(), title: TCM_CSC_DOCUMENT_TITLE }
-        : isTcmCfrDomain(domain) ? { pages: buildTcmCfrTestPages(), title: TCM_CFR_DOCUMENT_TITLE } : undefined
-  }
-
   function loadMathAssessment(domain: Domain): boolean {
     const template = mathAssessmentTemplate(domain)
     if (!template) return false
@@ -279,26 +302,26 @@ export function usePageNavigation({
     return true
   }
 
-  function generateSheet(selected?:readonly FlePick[], source:ExerciseBlock=activeBlock) {
+  function prepareSheet() {
+    return prepareWorksheetPlan(activePage.domain, activeBlock, spacingForType, soutienSelection)
+  }
+
+  function generateSheet(choice: WorksheetPlan | { kind: 'fle', picks: readonly FlePick[], block: ExerciseBlock }) {
     if (pages.some((page) => pageBlocks(page).some(hasLockedItems)) &&
-        !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return
+        !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return false
     void generate(() => {
-      const domain = activePage.domain
-      const seed = randomSeed()
-      const french = isTpfFamilyDomain(domain)
-      const assessment = french
-        ? { pages: buildTpfFamilyTestPages(domain, seed), title: tpfDocumentTitle(domain) }
-        : mathAssessmentTemplate(domain)
-      if (assessment) return {
-        pages: assessment.pages, seed, evaluation: true, points: 1,
-        apply: () => loadAssessmentTemplate(assessment.pages, french ? 'Français' : 'Mathématiques', assessment.title, seed),
+      const seed = choice.kind === 'fle' ? randomSeed() : choice.seed
+      if (choice.kind === 'french-test' || choice.kind === 'math-test') {
+        const course = choice.kind === 'french-test' ? 'Français' : 'Mathématiques'
+        return { pages: choice.pages, seed, evaluation: true, points: 1,
+          apply: () => loadAssessmentTemplate(choice.pages, course, choice.title, seed) }
       }
-      const series = readingSeries(domain, soutienSelection ?? undefined)
-      if (series) {
-        const next = readingSeriesPages(series)
-        return { pages: next, seed, evaluation: false, apply: () => loadReadingSeries(series, seed, next) }
+      if (choice.kind === 'reading') return {
+        pages: choice.pages, seed, evaluation: false, apply: () => loadReadingSeries(choice, seed, choice.pages),
       }
-      const next = buildTopicWorksheetPages(domain, source, spacingForType, selected)
+      const next = choice.kind === 'fle'
+        ? buildTopicWorksheetPages(activePage.domain, choice.block, spacingForType, choice.picks)
+        : choice.pages
       return { pages: next, seed, apply: () => {
         setPages(next)
         setSeed(seed)
@@ -308,6 +331,7 @@ export function usePageNavigation({
         setLibreSnapshot(null)
       } }
     })
+    return true
   }
   /** Prochain type du même thème (même logique que « + Exercice »). */
   const createNextExerciseBlock = (): ExerciseBlock | null => {
@@ -766,6 +790,7 @@ export function usePageNavigation({
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
+    prepareSheet,
     generateSheet,
     changeGramSubtheme,
   }

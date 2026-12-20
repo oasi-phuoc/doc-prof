@@ -77,7 +77,9 @@ try{
     assert.ok(await preview(page).locator('.phrase-image-clue[data-category="pronom"] figcaption').count()>0)
     await wordToggle.getByRole('button',{name:'Sans les mots',exact:true}).click()
     const before=await preview(page).locator('.phrase-image-clue > img').evaluateAll(images=>images.map(image=>image.src).join('|'))
-    await button(page,'Générer').click();await page.waitForFunction(before=>[...document.querySelectorAll('.sheet-stage:not(.print-only-sheets) .phrase-image-clue > img')].map(image=>image.src).join('|')!==before,before)
+    await button(page,'Générer').click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Générer la fiche' }).click()
+    await page.waitForFunction(before=>[...document.querySelectorAll('.sheet-stage:not(.print-only-sheets) .phrase-image-clue > img')].map(image=>image.src).join('|')!==before,before)
     await button(page,'Personnaliser les images').click();await page.locator('.phrase-libre-editor').waitFor()
     // Author one exact example, regardless of the current bank draw.
     const firstEditor=page.locator('.phrase-libre-card').first()
