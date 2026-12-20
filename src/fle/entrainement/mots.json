@@ -530,5 +530,22 @@
   "la sécurité": ["Contrôle qui protège les passagers", "Je passe le contrôle de ~ avant le vol."],
   "les souvenirs": ["Objets rapportés d’un voyage", "Je rapporte des ~ à ma famille."],
   "le formulaire": ["Document avec des cases à remplir", "Je remplis le ~ de demande de visa."],
-  "le guichet": ["Comptoir où un employé renseigne les voyageurs", "Je parle à l’employé au ~."]
+  "le guichet": ["Comptoir où un employé renseigne les voyageurs", "Je parle à l’employé au ~."],
+  "l’hôtel": ["Établissement qui loue des chambres pour la nuit", "Je réserve trois nuits à l’~."],
+  "la chambre simple": ["Chambre pour une personne", "Je voyage seul et je réserve une ~."],
+  "la chambre double": ["Chambre pour deux personnes", "Nous sommes deux et nous réservons une ~."],
+  "le camping": ["Lieu où on dort sous une tente", "Je plante ma tente au ~."],
+  "la demi-pension": ["Séjour avec petit déjeuner et un autre repas", "Le matin et le soir, je mange à l’hôtel en ~."],
+  "la pension complète": ["Séjour avec les trois repas de la journée", "Les trois repas sont inclus dans la ~."],
+  "le refuge": ["Abri pour dormir en montagne", "Les randonneurs passent la nuit au ~."],
+  "la lampe": ["Objet qui donne de la lumière", "J’allume la ~ pour lire."],
+  "l’armoire": ["Grand meuble où on range les vêtements", "Je suspends mon manteau dans l’~."],
+  "le fauteuil": ["Siège confortable pour une personne avec deux bras", "Je m’assieds dans le ~ pour lire."],
+  "la montagne": ["Très haute élévation de terrain", "Nous montons au sommet de la ~."],
+  "le lac": ["Grande étendue d’eau entourée de terre", "Je nage dans le ~ de Genève."],
+  "la forêt": ["Grand espace couvert d’arbres", "Nous marchons entre les arbres de la ~."],
+  "la rivière": ["Cours d’eau qui traverse le paysage", "Le pont passe au-dessus de la ~."],
+  "le glacier": ["Grande masse de glace en montagne", "La glace du ~ fond en été."],
+  "la colline": ["Petite hauteur de terrain arrondie", "Le village est en haut de la ~."],
+  "le sentier": ["Petit chemin pour marcher", "Nous suivons le ~ de randonnée."]
 }

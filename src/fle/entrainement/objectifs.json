@@ -69,5 +69,9 @@
   "autocar": {"goal": "Accorder quel au pluriel", "changes": [["Quel arrêt est prévu ?", "pluriel", "Quels arrêts sont prévus ?"], ["Quelles villes visite-t-on ?", "singulier", "Quelle ville visite-t-on ?"]]},
   "a1-l17": {"goal": "Choisir la préposition de destination", "changes": [["Je vais à Paris.", "Maroc", "Je vais au Maroc."], ["On part en Suisse.", "Pays-Bas", "On part aux Pays-Bas."]]},
   "bagages": {"goal": "Dire la provenance avec de, d’, du ou des", "changes": [["Je viens du Canada.", "Italie", "Je viens d’Italie."], ["Elle arrive de Paris.", "États-Unis", "Elle arrive des États-Unis."]]},
-  "formalites": {"goal": "Distinguer provenance et destination", "changes": [["Je viens du Maroc.", "aller", "Je vais au Maroc."], ["Nous allons en Italie.", "venir", "Nous venons d’Italie."]]}
+  "formalites": {"goal": "Distinguer provenance et destination", "changes": [["Je viens du Maroc.", "aller", "Je vais au Maroc."], ["Nous allons en Italie.", "venir", "Nous venons d’Italie."]]},
+  "a1-l18": {"goal": "Poser une question de lieu au pluriel", "changes": [["Où est la clé ?", "pluriel", "Où sont les clés ?"], ["Où sont les chambres ?", "singulier", "Où est la chambre ?"]]},
+  "pension": {"goal": "Demander le lieu ou le moment", "changes": [["Où mangez-vous ?", "moment", "Quand mangez-vous ?"], ["Quand prenez-vous le repas ?", "lieu", "Où prenez-vous le repas ?"]]},
+  "chambre": {"goal": "Situer un objet par rapport à un autre", "changes": [["La lampe est à côté du lit.", "porte", "La lampe est à côté de la porte."], ["Le sac est à droite de la chaise.", "fauteuil", "Le sac est à droite du fauteuil."]]},
+  "paysages": {"goal": "Employer près de et au bord de", "changes": [["Je suis près du lac.", "forêt", "Je suis près de la forêt."], ["On marche au bord de la rivière.", "lac", "On marche au bord du lac."]]}
 }
