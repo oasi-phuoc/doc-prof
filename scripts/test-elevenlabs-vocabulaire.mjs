@@ -75,9 +75,18 @@ test('Le SDK envoie seulement le mot au format MP3 et reprend sans appeler le se
   assert.ok(!isCurrent(folder,index,pending[0]))
 })
 
+test('Les listes de vocabulaire gardent les cartes sans piste et distinguent les articles', () => {
+  const { pistesMots } = loader.load(loader.root+'/src/fle/vocabulaire/voix')
+  const { clips } = JSON.parse(readFileSync(join(loader.root,'src/fle/vocabulaire/voix.json'),'utf8'))
+  const words = [['carte sans piste','',''],["l'agenda",'image','ancien.mp3'],['un agenda','image','autre.mp3']]
+  const result = pistesMots(words)
+  assert.deepEqual(result,[words[0],["l'agenda",'image',clips['l’agenda'].src],words[2]])
+})
+
 test('Toutes les prises V4 publiées sont reliées aux bonnes cartes et au catalogue', () => {
   const read = file => JSON.parse(readFileSync(join(loader.root,file),'utf8'))
   const index = read('src/fle/vocabulaire/voix.json')
+  assert.equal(index.voiceId,'kwhMCf63M8O3rCfnQ3oQ')
   const catalog = read('src/audio-catalog/catalog.generated.json')
   const entries = new Map(catalog.entries.map(e=>[e.src,e]))
   const details = read('public/audio-catalog/vocabulaire.json')
@@ -104,6 +113,8 @@ test('Toutes les prises V4 publiées sont reliées aux bonnes cartes et au catal
     const entry = entries.get(clip.src)
     assert.equal(entry.label,word)
     assert.ok(entry.types.includes('v4'))
+    assert.ok(entry.keywords.includes('caroline'))
+    assert.ok(details[clip.src].notes.some(note=>note.includes('Caroline')))
     assert.deepEqual(entry.levels,[...new Set(items.get(word).uses.map(u=>u.split('-')[0].toUpperCase()))].sort())
     assert.ok(entry.themes.includes('Vocabulaire FLE'))
     assert.equal(details[clip.src].transcripts[0].text,clip.text)

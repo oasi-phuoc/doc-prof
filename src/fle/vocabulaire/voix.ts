@@ -12,8 +12,10 @@ export function audioMot(label: string, fallback?: string) {
 }
 
 export function pistesMots(words: string[][]) {
-  return words.flatMap(([label, image, audio]) => {
-    const src = audioMot(label, audio)
-    return src ? [[label, image, src]] : []
+  // Les numéros des cartes doivent rester stables même sans enregistrement.
+  return words.map(row => {
+    const [label, image, audio] = row
+    const src = audioMot(label)
+    return src && src !== audio ? [label, image, src, ...row.slice(3)] : row
   })
 }

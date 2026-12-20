@@ -130,7 +130,8 @@ export function buildAudioCatalog(root) {
   if(clip.tag==='v4' && clip.modelId==='eleven_v4' && clip.voiceId===fleVoices.voiceId){
    for(const level of clip.levels??[])record.entry.levels.add(level)
    record.entry.types.add('v4')
-   record.detail.notes.push('ElevenLabs · v4')
+   record.detail.notes.push(['ElevenLabs','v4',fleVoices.voiceName].filter(Boolean).join(' · '))
+   record.voiceName=fleVoices.voiceName
   }
   addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
  }
@@ -151,7 +152,7 @@ export function buildAudioCatalog(root) {
  }
  for(const [src,prompt] of Object.entries(read(root,'src/audio-catalog/prompts.json',{}))){const record=records.get(src);if(record){addTranscript(record,prompt,'Texte de consigne enregistré');record.entry.label=prompt.length>90?prompt.slice(0,87)+'…':prompt}}
  const details={},entries=[]
- for(const [src,{entry,detail}] of records){
+ for(const [src,{entry,detail,voiceName}] of records){
   const curatedTitle=audioTitles[src]
   if(curatedTitle)entry.label=curatedTitle
   const length=lengthTags.get(src)
@@ -161,7 +162,7 @@ export function buildAudioCatalog(root) {
   if(!entry.themes.size)entry.themes.add(pretty(src.split('/').at(-2)??'Autres audios'))
   const questions=detail.blocks.flatMap(b=>b.questions),key=src.split('/')[3]
   ;(details[key]??={})[src]=detail
-  entries.push({...entry,themes:[...entry.themes].sort(),types:[...entry.types].sort(),levels:[...entry.levels].sort(),transcriptCount:detail.transcripts.length,questionCount:questions.length,variantCount:questions.reduce((n,q)=>n+q.formats.length,0),keywords:unique(norm([entry.label,src,...detail.transcripts.map(t=>t.text),...questions.map(q=>q.prompt)].join(' ')).split(/\s+/)).join(' ')})
+  entries.push({...entry,themes:[...entry.themes].sort(),types:[...entry.types].sort(),levels:[...entry.levels].sort(),transcriptCount:detail.transcripts.length,questionCount:questions.length,variantCount:questions.reduce((n,q)=>n+q.formats.length,0),keywords:unique(norm([entry.label,src,voiceName,...detail.transcripts.map(t=>t.text),...questions.map(q=>q.prompt)].join(' ')).split(/\s+/)).join(' ')})
  }
  entries.sort((a,b)=>Number(b.questionCount>0)-Number(a.questionCount>0)||a.label.localeCompare(b.label,'fr',{numeric:true})||a.id.localeCompare(b.id))
  return {entries,details}

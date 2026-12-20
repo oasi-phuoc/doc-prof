@@ -1,15 +1,97 @@
 {
-  "voiceId": "GMnbCorylw9pWfMRDndi",
+  "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+  "voiceName": "Caroline",
   "modelId": "eleven_v4",
   "clips": {
-    "le lave-linge": {
-      "text": "le lave-linge",
-      "src": "/lib/audio/vocabulaire/fle/b485b6a8cc44e78b-v4.mp3",
+    "la carte d’identité": {
+      "text": "la carte d’identité",
+      "src": "/lib/audio/vocabulaire/fle/b29108d2ee46c3d0-v4.mp3",
       "tag": "v4",
       "modelId": "eleven_v4",
-      "voiceId": "GMnbCorylw9pWfMRDndi",
-      "generationId": "AClBCkPK81dSssOCg0Cs",
-      "sha256": "b485b6a8cc44e78bbbb98b04b38b8c74a96896b66bf3df522ad436bd1d0f7187",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9xOhjzuZvemCCGDVwyPG",
+      "sha256": "b29108d2ee46c3d0260453712be38a15a114b76f9f7b72c00708ce021c8c851c",
+      "credits": 19,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le prénom": {
+      "text": "le prénom",
+      "src": "/lib/audio/vocabulaire/fle/232bf764b0a4f39f-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mbqbWcdDrXKgrxuG8bL3",
+      "sha256": "232bf764b0a4f39f11021de08a246a39f697a24152ea019816675d1c4febc1a6",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le nom de famille": {
+      "text": "le nom de famille",
+      "src": "/lib/audio/vocabulaire/fle/88f392965fe89f30-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "nbQEHvmSdKFIJYeKLF5B",
+      "sha256": "88f392965fe89f30be44488dab2299ac9386f6bcd97a840c7b7f3c639a44f177",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la nationalité": {
+      "text": "la nationalité",
+      "src": "/lib/audio/vocabulaire/fle/f6306d0968f64c23-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FIPx94mksrJIlmw87AHf",
+      "sha256": "f6306d0968f64c235cf22fb430206a07233577069e3a90f42616ee35fae0606c",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’agenda": {
+      "text": "l’agenda",
+      "src": "/lib/audio/vocabulaire/fle/f1ac200bcecc8905-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "B9wdO9QwIjcsyzzp3pOQ",
+      "sha256": "f1ac200bcecc890519b16be738159c830e11504a57e5c078bfe91826d19f18bb",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le stylo": {
+      "text": "le stylo",
+      "src": "/lib/audio/vocabulaire/fle/d21c7d4bc96a6136-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KtfiOGTNYGEs1Br8diUt",
+      "sha256": "d21c7d4bc96a61360b31df54d4bacd8494f3dabe2a1190a9a477606e38b0d0d1",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le lave-linge": {
+      "text": "le lave-linge",
+      "src": "/lib/audio/vocabulaire/fle/b9d98ae92bbf2a81-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "c2oRqGR8TRDlBOtw72zt",
+      "sha256": "b9d98ae92bbf2a815669ad495da3193e1b725bc397ae50d4e492a4b97e09413a",
       "credits": 13,
       "levels": [
         "A1",
@@ -18,12 +100,12 @@
     },
     "le prix": {
       "text": "le prix",
-      "src": "/lib/audio/vocabulaire/fle/778ef528b5e336db-v4.mp3",
+      "src": "/lib/audio/vocabulaire/fle/104a84465e72c8df-v4.mp3",
       "tag": "v4",
       "modelId": "eleven_v4",
-      "voiceId": "GMnbCorylw9pWfMRDndi",
-      "generationId": "oKn8NaCnnZRAMusLjYyN",
-      "sha256": "778ef528b5e336dbc1c95bc223b4335e46161cf3321bbe877d244b3b8271af32",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AK3KyqUtU9VvNj8O7vQt",
+      "sha256": "104a84465e72c8df9ab57384770920f4df06aab429e61e3d10818a95d7b5a913",
       "credits": 7,
       "levels": [
         "A2"
