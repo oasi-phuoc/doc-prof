@@ -8,6 +8,8 @@ Les 44 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les
 
 ## A1 · Dossiers par sous-thème
 
+**A1.10 à A1.20 en cours.** Les [22 dossiers en situation](dossiers-fle.md) proposent chacun six cartes de départ, une sélection modifiable, deux lectures et un jeu de rôles. Les 38 écoutes réutilisent des pistes TCF. Treize questions proposent trois scènes WebP chacune. Les cases restent ouvertes tant que tous les sous-thèmes indiqués ci-dessous ne disposent pas de leur propre parcours vérifié.
+
 - [x] **A1.1 · Faire connaissance** — L’identité · Les nationalités · Les métiers
 - [x] **A1.2 · C’est qui ?** — La famille · Le portrait · Les vêtements et les accessoires
 - [x] **A1.3 · Je vous invite.** — Les jours et la date · L’heure du rendez-vous · Le buffet · Les invitations
