@@ -3532,6 +3532,151 @@
         "A1",
         "A2"
       ]
+    },
+    "un immeuble": {
+      "text": "un immeuble",
+      "src": "/lib/audio/vocabulaire/fle/708fd61f848c16fd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "2Ihi5jJmnBRkPnSWWoJM",
+      "sha256": "708fd61f848c16fd582f4302a1905f49ddcfc9a5bab8731b546d0d60f75f0ed4",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une maison": {
+      "text": "une maison",
+      "src": "/lib/audio/vocabulaire/fle/bcc064f235107feb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KzOxYtPrgxSgCj9cwVZ2",
+      "sha256": "bcc064f235107feb7fd26ba35fcb4faed84f986eab324c5f6e04a6446cc82a86",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un studio": {
+      "text": "un studio",
+      "src": "/lib/audio/vocabulaire/fle/cd85857928dada68-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QgJLPTJ6B4ebO6pBK0cP",
+      "sha256": "cd85857928dada6805e98783c38f7f95671b80e128bf81056af8924a8b8066de",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la poste": {
+      "text": "la poste",
+      "src": "/lib/audio/vocabulaire/fle/9b0a9a86edaf4f76-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UMgNwtHqL4HnOuqeLGO7",
+      "sha256": "9b0a9a86edaf4f76c84ea5544cdc6bda3a99df4f1dc8d50054edf61673f72695",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un escalier": {
+      "text": "un escalier",
+      "src": "/lib/audio/vocabulaire/fle/ca53d2d8719da26b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VXufr0EfPdjO4YSeSSYP",
+      "sha256": "ca53d2d8719da26b71586d2aee39dd036479c19e02d713782262fb4e663cf207",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un rez-de-chaussée": {
+      "text": "un rez-de-chaussée",
+      "src": "/lib/audio/vocabulaire/fle/649cc727066ec6ae-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XNBmqjqNpbyoWIGayeu8",
+      "sha256": "649cc727066ec6aeda043fe870719c9452524d5ce32e0c7c567ef611e981dbe7",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un appartement": {
+      "text": "un appartement",
+      "src": "/lib/audio/vocabulaire/fle/289407168fd83c9e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "i0grpcV5g3S7Yyn9nNFk",
+      "sha256": "289407168fd83c9e6ada0e0d8dbffe5083ac84017abbebae7a89630cc39cda61",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un pavillon": {
+      "text": "un pavillon",
+      "src": "/lib/audio/vocabulaire/fle/e2baefa41ea3c617-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kAhlrFoifbtWTgrkjgSB",
+      "sha256": "e2baefa41ea3c61745bd666b59a7dea3e4a406bbe14904bc0c702e24509f423c",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un chalet": {
+      "text": "un chalet",
+      "src": "/lib/audio/vocabulaire/fle/607e55d365ac04b6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kvO8UiYmRnvlK8iQHrDj",
+      "sha256": "607e55d365ac04b61d484a228b665c11b598bbb06028eb0c58cf8a1c0524249e",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un ascenseur": {
+      "text": "un ascenseur",
+      "src": "/lib/audio/vocabulaire/fle/458f686ba4757f2a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xtuJu3u3f9z6MABVVNkz",
+      "sha256": "458f686ba4757f2ad2d68a64633ed7e292b9aef0a1dd28c4ea920cb45c9481c1",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
