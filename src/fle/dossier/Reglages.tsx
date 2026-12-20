@@ -58,7 +58,12 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
   const matches = pool.filter(item => normalize(item.word).includes(normalize(filter.trim())))
   // Saisir « 13 » passe d’abord par « 1 ». Garder les choix faits avant la saisie.
   const beforeInput = useRef<Word[]>(words)
-  const resize = (n: number, from = words) => change(resizeWords(from, pool, n))
+  // Pour agrandir la liste, proposer les mots encore inutilisés avant ceux que l’on a décochés.
+  const removed = useRef(new Set<string>())
+  function resize(n: number, from = words) {
+    const priority = (item: Word) => Number(removed.current.has(key(item)))
+    change(resizeWords(from, [...pool].sort((a,b) => priority(a)-priority(b)), n))
+  }
   const full = words.length >= pool.length
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
   const duplicate = words.some((w,i) => i !== editing && w.word.toLowerCase() === draft.word.trim().toLowerCase())
@@ -83,7 +88,11 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
             const checked = index != null
             return <div key={key(item)}><label>
               <input type="checkbox" checked={checked} disabled={checked && words.length === 1}
-                onChange={() => change(checked ? words.filter(w => key(w) !== key(item)) : [...words, item])}/>
+                onChange={() => {
+                  if (checked) removed.current.add(key(item))
+                  else removed.current.delete(key(item))
+                  change(checked ? words.filter(w => key(w) !== key(item)) : [...words, item])
+                }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
               <span>{item.word}</span>
             </label>
@@ -99,9 +108,9 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
         </div>
       </div>
       <div className="fd-search">
-        {pool.length>wordsPerPage && <button type="button" onClick={()=>change(shuffle(createRng(randomSeed()),pool).slice(0,wordsPerPage))}>12 mots au hasard</button>}
+        {pool.length>wordsPerPage && <button type="button" onClick={()=>change(shuffle(createRng(randomSeed()),pool).slice(0,wordsPerPage))}>{wordsPerPage} mots au hasard</button>}
         <button type="button" onClick={() => change(pool)}>Tous les mots</button>
-        <button type="button" onClick={() => change()}>Rétablir le lexique</button>
+        <button type="button" onClick={() => { removed.current.clear(); change() }}>Rétablir le lexique</button>
       </div>
       <p className="fd-limit">Les exercices de vocabulaire utilisent uniquement les mots choisis.</p>
       <button type="button" disabled={full} onClick={() => start(words.length)}>+ Ajouter un mot</button>

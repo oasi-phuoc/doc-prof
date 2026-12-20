@@ -1,5 +1,6 @@
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
+import { objectives } from '../entrainement/plan'
 import { describe } from '../entrainement/lexique'
 import { TrainingPage } from '../entrainement/Fiche'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -67,6 +68,19 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           ['10 min', 'Reprendre les difficultés et compléter l’autoévaluation.'],
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
         <div className="fd-media"><Ecoute src={track.src} label="Support du sous-thème"/><div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
+      </>
+      case 'objectifs': return <>
+        <h2>Ce que je vais apprendre</h2>
+        <p className="fd-note">{goal}</p>
+        <section><h3>La situation</h3><p>{scene}</p></section>
+        <section><h3>À la fin du cours</h3>
+          <ul className="fd-goals">{check.filter(point=>point!==goal).map(point => <li key={point}>{point}</li>)}</ul>
+        </section>
+        <section><h3>Les mots et la grammaire</h3>
+          <p>{objectives.get(unit)?.goal ?? grammar}</p>
+          <div className="fd-table">{phrases.slice(0,2).map(([q,a],i) =>
+            <p key={i}><span>{q}</span><b>{a}</b></p>)}</div>
+        </section>
       </>
       case 'lexique': return options.view === 'explanation' ? <>
         <h2>Les mots en situation</h2>

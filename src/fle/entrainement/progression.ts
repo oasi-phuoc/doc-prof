@@ -2,6 +2,8 @@ import type { Step, Word } from '../dossier/parcours'
 import type { Training } from './catalogue'
 import { describe, type Card, vowel } from './lexique'
 
+export const wordsPerPage = 15
+
 // Identifiants stables pour conserver les anciennes fiches et les autres niveaux.
 export const progression = [
   ['Je découvre', [[5,'Recopie chaque mot sous son image.']]],
@@ -96,7 +98,7 @@ export function a1Batches(cards:Card[],id:number) {
   if (!pool.length) return []
   if (id === 50 || id === 49) return [pool]
   if ([7,9,16].includes(id) && pool.length < 2) return []
-  const count = Math.ceil(pool.length/12)
+  const count = Math.ceil(pool.length/wordsPerPage)
   // Répartir un surplus de cartes pour éviter une page de reliage avec un seul mot.
   return Array.from({length:count},(_,i)=>pool.slice(Math.ceil(i*pool.length/count),Math.ceil((i+1)*pool.length/count)))
 }

@@ -94,16 +94,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const views = new Set(items.map(i=>i.options?.view))
   if (!views.has('lexique')) add('lexique','J’apprends les mots','Vocabulaire',pages,{part:'lexique',view:'lexique'})
   else items.find(i=>i.options?.view === 'lexique')!.label = 'J’apprends les mots'
-  const specific = unit === 'identite' ? 'identityWords' : unit === 'nationalites' ? 'nationalityWords' : unit === 'metiers' ? 'jobWords' : undefined
-  const explanation = items.find(i=>i.section === pages && !i.options && (!specific || i.id.endsWith('-'+specific)))
-  if (explanation) explanation.explanation = true
-  else {
-    add('explanation','Fiche explicative des mots','Vocabulaire',pages,{part:'lexique',view:'explanation'})
-    items[items.length-1].explanation = true
-  }
+  add('explanation','Fiche explicative des mots','Vocabulaire',pages,{part:'lexique',view:'explanation'})
+  items[items.length-1].explanation = true
   if (!views.has('match')) add('match','Je retrouve les mots','Vocabulaire','Fiches',{part:'vocabulaire',view:'match'})
   if (!views.has('practice')) add('practice','Je complète les mots','Vocabulaire','Exercices',{part:'vocabulaire',view:'practice'})
   add('guide',parts.guide,'Vocabulaire',pages,{part:'guide'})
+  add('objectifs',parts.objectifs,'Vocabulaire',pages,{part:'objectifs'})
   if (unit === 'nationalites' && plan(lesson,unit,{part:'lexique',words}).some(s=>s.map)) add('map','La Suisse et ses voisins','Vocabulaire',pages,{part:'lexique',view:'map'})
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation','Vocabulaire','Exercices',{part:'vocabulaire',view:'application'})
@@ -135,7 +131,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     }
   }
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
-  // Le lexique ouvre la partie élève, devant les fiches de travail.
+  // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
   const rank = (item:FleOption) => item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
   return items.filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||

@@ -25,7 +25,7 @@ const pairs = [
   ...accordEntries('metiers'),
   ...['couturier/couturière','serrurier/serrurière','technicien/technicienne','pharmacien/pharmacienne',
     'chanteur/chanteuse','danseur/danseuse','acteur/actrice','photographe','médecin','urgentiste',
-    'content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
+    'joyeux/joyeuse','paresseux/paresseuse','méchant/méchante','content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
     'sociable','timide','travailleur/travailleuse','nerveux/nerveuse','rouge','bleu/bleue','jaune',
     'vert/verte','noir/noire','blanc/blanche','célibataire','fiancé/fiancée','marié/mariée','divorcé/divorcée',
     'voisin/voisine','cousin/cousine','ami/amie','voyageur/voyageuse','journaliste','secrétaire','élève','collègue',

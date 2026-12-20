@@ -170,7 +170,7 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
 
 export function canDraw(options: Options) {
   const { part, step } = options
-  return !step?.map && !['guide', 'theorie', 'bilan'].includes(part)
+  return !step?.map && !['guide', 'objectifs', 'theorie', 'bilan'].includes(part)
 }
 
 // Le numéro du tirage est enregistré sur la page, jamais déduit de sa position.

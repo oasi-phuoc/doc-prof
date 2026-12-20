@@ -1,4 +1,5 @@
 import type { Training, Session } from '../entrainement/catalogue'
+import { wordsPerPage } from '../entrainement/progression'
 import { trainingPlan, objectives } from '../entrainement/plan'
 import { fleActivity, fleTypes, type FleActivity } from '../catalog'
 import { lessonBank } from '../enchante/bank'
@@ -17,7 +18,8 @@ import { intro, subthemes, type Intro } from './debut'
 
 export type Word = { word: string, image?: string, audio?: string, note?: string, clue?: string }
 export const parts = {
-  guide: 'Guide pédagogique', lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
+  guide: 'Guide pédagogique', objectifs: 'Objectifs du cours',
+  lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
   theorie: 'Théorie et expressions', grammaire: 'Exercices de grammaire', CO: 'Compréhension orale',
   CE: 'Compréhension écrite', PO: 'Production orale', PE: 'Production écrite', bilan: 'Synthèse et autoévaluation',
 }
@@ -225,7 +227,7 @@ function originalBank(lesson: Course, unit: string): Word[] {
   return [...entries.values()]
 }
 
-export const wordsPerPage = 12
+export { wordsPerPage }
 const reviewLists = new Map(Object.entries(revisions))
 let referenceCards: Map<string,Word> | undefined
 
@@ -242,6 +244,10 @@ function reviewCards() {
     }
     for (const [word,file] of Object.entries(gallery)) {
       cards.set(word,{word,image:'/lib/images/vocabulaire/' + file + '.webp'})
+    }
+    for (const id of ['joyeux','paresseux','mechant'] as const) {
+      const card = illustrated(id)
+      cards.set(card.word,card)
     }
     referenceCards = cards
   }

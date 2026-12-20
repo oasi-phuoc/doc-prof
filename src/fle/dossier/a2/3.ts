@@ -6,7 +6,7 @@ export const lesson3 = {
     cards: cards(
       "le dossier", "l’attestation", "la photocopie", "la signature", "la clé", "le calendrier",
       "le formulaire", "le stylo", "l’agenda", "le prix", "la maison", "l’immeuble",
-      "la carte d’identité", "le téléphone",
+      "la carte d’identité", "le téléphone", "la photo",
     ),
     goal: "Je peux lire une annonce et convenir d’une visite avec la régie.",
     situation: "Tu cherches un logement près de la gare de Sierre. Tu travailles le matin. Tu peux consacrer 1 100 francs par mois au loyer et aux charges.",
@@ -203,7 +203,7 @@ export const lesson3 = {
     cards: cards(
       "le carton", "le canapé", "l’armoire", "l’escalier", "l’ascenseur", "le camion",
       "la camionnette", "le miroir", "la commode", "le lit", "le tabouret", "la clé",
-      "la table", "le fauteuil",
+      "la table", "le fauteuil", "la chaise",
     ),
     goal: "Je peux répartir les tâches d’un déménagement et réagir à un imprévu.",
     situation: "Samedi, tu vas changer de logement à Bulle. L’ascenseur est réservé une heure et un ami doit partir tôt.",

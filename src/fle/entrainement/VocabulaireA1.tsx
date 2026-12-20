@@ -7,7 +7,7 @@ import { cloze, example, definition } from './textes'
 import { mix } from './Exercices'
 import './vocabulaire-a1.css'
 
-const letters = 'ABCDEFGHIJKL'
+const letters = 'ABCDEFGHIJKLMNO'
 function picture(c:Card) {
   return c.clue ? <IllustratedClue card={c}/> : <img alt="" src={c.image}/>
 }

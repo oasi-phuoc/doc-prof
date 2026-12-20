@@ -54,6 +54,25 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
   return activity && fleMenu(activity,block)
 }
 
+// L’éditeur individuel connaît aussi les anciens supports de toute la leçon.
+// Pour composer un dossier, ne proposer que le lexique et la grammaire du chapitre.
+export function fleExerciseChoices(menu:FleMenu) {
+  const objectives = menu.items.find(item=>item.options?.part==='objectifs')
+  const items = objectives
+    ? menu.items.filter(item=>item.options || item.category==='Communication')
+    : menu.items
+  const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation ||
+    item.options?.training?.sequence==='a1')
+  const initial = new Set<string>()
+  if (objectives) {
+    initial.add(objectives.id)
+    for (const item of vocabulary) initial.add(item.id)
+    for (const item of items) if (item.options?.part==='grammaire') initial.add(item.id)
+  }
+  if (!menu.current.skill && items.includes(menu.current)) initial.add(menu.current.id)
+  return {items,objectives,vocabulary,initial}
+}
+
 // Un groupe par type. Seules les pages divisées en plusieurs lots de mots
 // partagent leurs réglages. Remplacer un type ne touche jamais les voisins.
 export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:readonly FlePick[],
@@ -63,13 +82,13 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   if (!menu) return
   const base = defaultPage(domain)
   const byId = new Map(menu.items.map(item=>[item.id,item]))
-  const lexiconGroup = domain==='fle-a1' ? randomSeed() : undefined
+  const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   const task = (i:number)=>byId.get(selected[i]?.id)?.options?.training
   return selected.flatMap(({id,key,track,advanced,scenario,aid,format},index)=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
-    if (lexiconGroup && item.category==='Vocabulaire' && !item.guide) {
+    if (lexiconGroup && item.category==='Vocabulaire' && !item.guide && item.options?.part!=='objectifs') {
       if (patch.fleDossier) patch.fleDossier.lexiconGroup = lexiconGroup
       else patch.fleVocabulary = {...patch.fleVocabulary,unit:menu.unit,lexiconGroup}
     }

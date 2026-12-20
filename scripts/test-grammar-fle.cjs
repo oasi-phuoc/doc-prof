@@ -1387,7 +1387,7 @@ test('A2 · le sélecteur propose les entraînements des 55 sous-thèmes', () =>
         assert.ok(subject === 'grammaire' ? choices.length === 17 : choices.length >= 35,unit)
         const controls = render(choices[0].options)
         assert.match(controls, /Retrait progressif/)
-        if (subject === 'vocabulaire') assert.match(controls,/Mots à apprendre \(12\)/)
+        if (subject === 'vocabulaire') assert.match(controls,/Mots à apprendre \(15\)/)
       }
       checked.add(unit)
     }
@@ -1420,7 +1420,7 @@ test('A2 · les sous-thèmes gardent leurs situations et leurs corrigés après 
       assert.ok(table.length >= 3 && table.every(row => row.length === table[0].length), unit)
       assert.equal(tasks[unit].questions.length, 4)
       const steps = plan(lesson, unit, { part: 'all', group: 123 })
-      assert.equal(steps.length, 12, unit)
+      assert.equal(steps.length, 13, unit)
       assert.ok(steps.some(s => s.application === unit && !s.adapted), unit)
       assert.ok(steps.some(s => s.practice === 'words' && !s.adapted), unit)
       situations.add(content.situation)
@@ -1478,7 +1478,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       }
       const content = chapter(unit)
       assert.equal(content.title, title)
-      assert.equal(words.length, 12)
+      assert.equal(words.length, 15)
       assert.deepEqual(themeAudio[selected[0]], words.slice(0,6).map(w => [w.word, w.image, w.audio]))
       assert.equal(new Set(cards.map(c => c.word)).size, cards.length)
       for (const c of cards) for (const src of [c.image, c.audio]) {
@@ -1500,7 +1500,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.ok(count >= min && count <= max, reading.model)
         const options = { part:'all', advanced }
         const steps = plan(lesson, unit, options)
-        assert.equal(steps.length, 12)
+        assert.equal(steps.length, 13)
         assert.deepEqual(steps.filter(s=>s.application).map(s=>s.application), [unit])
         for (const step of steps) {
           const face = { unit, options, ...step }
@@ -1568,7 +1568,7 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
       assert.equal(config.length, pages.length)
       assert.ok(pages.every(face => face.unit === unit))
       assert.deepEqual([...new Set(pages.map(face => face.part))], [
-        'guide','lexique','vocabulaire','theorie','grammaire','CO','CE','PO','PE','bilan',
+        'guide','objectifs','lexique','vocabulaire','theorie','grammaire','CO','CE','PO','PE','bilan',
       ])
       const lexicon = vocabulary(lesson, unit)
       for (const word of lexicon) {
@@ -1722,7 +1722,7 @@ test('FLE · les pages de mots du même dossier partagent la sélection, chaque 
     assert.notEqual(group, other[0].fleDossier.group)
     const selected = [words.at(-1), ...words.slice(1, 4)]
     const set = (i, words) => editDossier(pages, i, { ...pages[i].fleDossier, words })
-    for (const n of [12, 13, words.length, 12, 4]) {
+    for (const n of [12, 13, words.length, 15, 4]) {
       const list = resizeWords(selected, words, n)
       assert.equal(list.length, n)
       assert.deepEqual(list.slice(0,selected.length), selected)
@@ -1734,7 +1734,7 @@ test('FLE · les pages de mots du même dossier partagent la sélection, chaque 
       const generated = faces(pages.filter(p => p.fleDossier.group === group))
       for (const part of ['lexique', 'vocabulaire']) {
         const cards = generated.filter(s => s.part === part && !s.practice)
-        assert.equal(cards.length, Math.ceil(n / 12))
+        assert.equal(cards.length, Math.ceil(n / 15))
         assert.equal(cards.map(s => render(s,false)).join('').match(/<figure/g).length, n)
       }
     }
@@ -1770,12 +1770,12 @@ test('FLE · le lexique pilote aussi les activités individuelles et le premier 
   const pool = wordBank(lesson,lesson.id)
   const render = (lesson, face, correction = false) =>
     renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
-  const options = { part:'vocabulaire', view:'match', words:pool.slice(1,14) }
+  const options = { part:'vocabulaire', view:'match', words:[...pool.slice(1,15),...vocabulary(lesson,'pannes').slice(0,2)] }
   const pages = fleDossier => generateFle({ exerciseType:'fle-a1-l04-a1-l04Sheet', fleDossier }, 11)
     .items.map(item => render(lesson,item.flePage.dossier,true))
   const first = pages(options)
   assert.equal(first.length,2)
-  assert.equal((first[0].match(/<figure/g) ?? []).length,12)
+  assert.equal((first[0].match(/<figure/g) ?? []).length,15)
   assert.equal((first[1].match(/<figure/g) ?? []).length,1)
   const next = pages(redrawDossier(options, 9999, 1, 'fle:vocabulaire-0'))
   assert.notEqual(next[0],first[0])
@@ -1783,8 +1783,8 @@ test('FLE · le lexique pilote aussi les activités individuelles et le premier 
   assert.ok(next.every(page => !page.includes(pool[0].word)))
   for (const [id,unit,excluded] of [['a1-l04','dateInvitation','dimanche'],['a1-l05','buffet','tartelette']]) {
     const lesson = courses.find(l => l.id === id)
-    const words = vocabulary(lesson,unit)
-    const options = {part:'vocabulaire',group:123}
+    const words = vocabulary(lesson,unit).filter(w=>!w.word.includes(excluded))
+    const options = {part:'vocabulaire',group:123,words}
     for (const step of plan(lesson,unit,options)) {
       const key = render(lesson, { ...step, options, unit }, true)
       assert.ok(!key.includes(excluded))

@@ -37,5 +37,12 @@
   "le ski": "sports/ski",
   "le ballon": "sports/ballon",
   "la raquette": "sports/raquette-de-tennis",
-  "la peinture": "loisirs/peinture"
+  "la peinture": "loisirs/peinture",
+  "le mixeur": "electromenager/mixeur",
+  "le climatiseur": "electromenager/climatiseur",
+  "la fenêtre": "maison/fenêtre",
+  "le tournevis": "outils/tournevis",
+  "la chèvre": "animaux-ferme-compagnie/chèvre",
+  "le verre": "cuisine/verre",
+  "le pont": "ville/pont"
 }

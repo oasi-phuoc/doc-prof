@@ -6,7 +6,7 @@ export const lesson4 = {
     cards: cards(
       "la mairie", "le guichet", "la carte d’identité", "le formulaire", "l’attestation", "le stylo",
       "la photocopie", "le tampon", "le dossier", "la signature", "le passeport", "le permis de séjour",
-      "la photo", "l’enveloppe",
+      "la photo", "l’enveloppe", "le calendrier",
     ),
     goal: "Je peux annoncer mon arrivée à la commune et vérifier si mon dossier est complet.",
     situation: "Tu viens d’emménager en Valais. Le contrôle des habitants de ta nouvelle commune t’a envoyé une convocation. En France, on parle souvent de la mairie.",
@@ -104,7 +104,7 @@ export const lesson4 = {
     cards: cards(
       "le permis de séjour", "le passeport", "la photo", "la photocopie", "l’enveloppe", "le reçu",
       "le timbre", "la signature", "le visa", "le formulaire", "le guichet", "l’attestation",
-      "le dossier", "le calendrier",
+      "le dossier", "le calendrier", "le tampon",
     ),
     goal: "Je peux demander des précisions sur un renouvellement et garder une preuve d’envoi.",
     situation: "Ton permis de séjour arrive à échéance. Tu as reçu une lettre du service compétent. Les documents et les délais de cet exercice sont fictifs.",
@@ -203,7 +203,7 @@ export const lesson4 = {
     cards: cards(
       "la banque", "le distributeur de billets", "la carte bancaire", "la facture", "le passeport", "la signature",
       "le reçu", "la pièce de monnaie", "la carte de crédit", "le billet de banque", "le guichet", "le formulaire",
-      "le stylo", "le portefeuille",
+      "le stylo", "le portefeuille", "la monnaie",
     ),
     goal: "Je peux vérifier les pièces demandées pour un compte et expliquer un problème de retrait.",
     situation: "Tu as demandé un rendez-vous à la banque. Un document manque. Tu dois faire préciser ce que tu peux apporter.",
@@ -301,7 +301,7 @@ export const lesson4 = {
     cards: cards(
       "le smartphone", "le téléphone", "la tablette", "la facture", "le calendrier", "l’écran",
       "le chargeur", "le câble", "le casque audio", "le prix", "le magasin", "la signature",
-      "la carte d’identité", "le reçu",
+      "la carte d’identité", "le reçu", "la carte bancaire",
     ),
     goal: "Je peux comparer deux abonnements et demander une explication sur ma facture.",
     situation: "Ton abonnement de téléphone coûte habituellement 24 francs. Ce mois-ci, la facture indique 34 francs. Tu veux comprendre la différence.",

@@ -85,3 +85,21 @@
   column-gap: 6mm;
 }
 .fle-sheet-content .fd-definitions section { gap: 2.5mm; line-height: 1.3; }
+
+.fle-dossier .fd-goals { padding-left: 6mm; list-style: disc; }
+.fle-dossier .fd-goals li { padding: 1.5mm 0 1.5mm 1mm; }
+.fle-dossier .fd-goals li::marker { color: #215783; }
+.fle-dossier[data-step="objectifs"] .fd-table { margin-top: 2mm; }
+
+/* Les légendes gardent leur hauteur. Le reste de la page revient aux cinq rangées d’images. */
+.fle-sheet-content [data-step="lexique"] .fd-cards:has(> figure:nth-child(13)) {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 2mm 5mm;
+}
+.fle-sheet-content [data-step="lexique"] .fd-cards:has(> figure:nth-child(13)) figure {
+  gap: 1mm;
+  padding: 1mm .5mm;
+}
+.fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) { row-gap: 2mm; }
+.fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) :is(img,.fd-clue) { height: 21mm; }
+.fle-dossier .fd-definitions:has(> section:nth-child(13)) { row-gap: 2mm; }
