@@ -43,3 +43,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.4 · Le temps | 3 | 36–47 | 37–48 |
 | A1.5 · Les invitations | 2 | 46–48 | 48 |
 | A1.6 · J’habite dans un appartement. | 3 | 46 | 46–49 |
+| A1.7 · Ça ne marche pas ! | 3 | 46–49 | 47–49 |
