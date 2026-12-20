@@ -21,7 +21,9 @@ export function dossierB1(block: ExerciseBlock) {
       if (choice) used.add(situationId(choice.key))
       pages.push({ type, options: { fleResourceKey: choice?.key } })
     } else {
-      pages.push({ type })
+      pages.push(type.kind === 'b1' && type.part === 'point' && type.topic === 'fle-b1-l01'
+        ? { type, options:{ fleDossier:{part:'grammaire', grammarRevision:1} } }
+        : { type })
       if (type.kind !== 'b1' || type.part !== 'point') continue
       const group = extras.filter(entry => entry.notion === type.notion)
       const chosen = group.find(entry => entry.type.id === block.exerciseType)

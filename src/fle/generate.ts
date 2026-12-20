@@ -71,9 +71,12 @@ export function generateFle(page: PageConfig, seed: number): {
     return {title:b1.title, instruction:'', items}
   }
   if (activity?.kind === 'b1') {
+    const point = activity.part === 'point' && settings?.part === 'grammaire' && settings.grammarRevision
+      ? { part: settings.part, unit:'b1-l01-' + (activity.index + 1), options:settings, index:0, count:1 }
+      : undefined
     return { title: activity.label, instruction: '', items: [{
       layout: 'theory', answer: '', noPoints: true, prompt: activity.label,
-      flePage: { typeId: activity.id, variant: seed },
+      flePage: { typeId: activity.id, variant: seed, dossier:point },
     }] }
   }
   const options = page.fleDossier ?? (activity && individualVocabulary(activity))
@@ -83,7 +86,9 @@ export function generateFle(page: PageConfig, seed: number): {
     const items = dossierSteps(activity.lesson, unit, options).map<MathItem>(step => ({
       layout: 'theory', noPoints: true, answer: '', prompt: title,
       flePage: { typeId: activity.id, variant: seed, dossier: {
-        ...step, unit, options: options.draws ? { ...options, draw: options.draws[stepId(step)] ?? options.draw } : options,
+        ...step, unit, options: options.grammarRevision
+          ? { ...options, draw: options.draws?.[stepId(step)] ?? options.draw ?? options.group ?? seed }
+          : options.draws ? { ...options, draw: options.draws[stepId(step)] ?? options.draw } : options,
       } },
     }))
     return { title, instruction: '', items }

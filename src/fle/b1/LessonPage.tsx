@@ -2,6 +2,8 @@ import type { FleActivity } from '../catalog'
 import { WordCards } from '../dossier/WordCards'
 import { cards } from '../dossier/a2/model'
 import { lessonB1 } from './programme'
+import { situationBanks } from '../grammaire/banks'
+import { Practice } from '../grammaire/Practice'
 import scenes from './dossier-images.json'
 import './lesson.css'
 
@@ -16,8 +18,8 @@ function Response({ correction, text, lines }: { correction: boolean, text: stri
     <div>{Array.from({ length: lines }, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
 
-export function LessonPage({ activity, correction }: {
-  activity: Extract<FleActivity, { kind: 'b1' }>, correction: boolean
+export function LessonPage({ activity, correction, draw }: {
+  activity: Extract<FleActivity, { kind: 'b1' }>, correction: boolean, draw?: number
 }) {
   const lesson = lessonB1(activity.topic)!
   const { part } = activity
@@ -57,6 +59,7 @@ export function LessonPage({ activity, correction }: {
       </>
       case 'point': {
         const [name, rule, phrase, answer, example] = points[activity.index]
+        const bank = draw != null && situationBanks.get(activity.topic.slice(4) + '-' + (activity.index + 1))
         return <>
           <h2>{name}</h2>
           <section><h3>Observe</h3>
@@ -67,12 +70,17 @@ export function LessonPage({ activity, correction }: {
               </p>
             </div>
           </section>
-          <section><h3>À retenir</h3><p>{rule}</p></section>
+          <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>
+          {bank ? <>
+            <p><b>Lis</b> la question. <b>Choisis</b> la bonne forme pour la réponse.</p>
+            <Practice bank={bank} draw={draw!} correction={correction} story/>
+          </> : <>
           <section><h3>Complète la phrase</h3><p>{phrase}</p>
             <Response correction={correction} text={answer} lines={2}/></section>
           <section><h3>À toi</h3>
             <p><b>Reprends</b> la phrase. <b>Change</b> un détail. <b>Explique</b> ton choix à une autre personne.</p>
             <Response correction={correction} text="Accepter une autre phrase qui respecte la règle et garde un sens." lines={4}/></section>
+          </>}
           <p className="b1-check">□ Je peux expliquer la règle avec mes mots.</p>
         </>
       }

@@ -6,6 +6,34 @@
 
 Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
 
+## Grammaire · Lot 1
+
+[Plan de refonte](plan-refonte-exercices-grammaire-fle.md) · [Banques du générateur](../../src/fle/grammaire/banks.ts)
+
+**500 situations rédigées et intégrées.** Pour chaque situation, le professeur dispose d’une phrase cible, d’une question en contexte, de deux choix incorrects, d’une transformation et d’une proposition de réponse. Un QCM, une dictée et une transformation tirés du même cas comptent une seule fois. La révision 1 conserve les positions des cas dans chaque banque.
+
+| Leçon | Banque | Ce que l’élève apprend à faire | Cas distincts |
+| --- | --- | --- | ---: |
+| A1.1 | [Identité](../../src/fle/grammaire/identite.ts) | Se présenter, demander un nom ou un âge et identifier une personne | 50 |
+| A1.5 | [Invitations](../../src/fle/grammaire/invitations.ts) | Répondre avec ne ou n’ et pas | 50 |
+| A2.4 | [Arrivée à la commune](../../src/fle/grammaire/commune.ts) | Raconter une démarche avec avoir | 50 |
+| A2.4 | [Titre de séjour](../../src/fle/grammaire/sejour.ts) | Employer les participes passés dans les démarches du quotidien | 50 |
+| A2.4 | [Compte bancaire](../../src/fle/grammaire/banque.ts) | Dire ce qui n’a pas eu lieu | 50 |
+| A2.4 | [Téléphone](../../src/fle/grammaire/forfait.ts) | Raconter les étapes du choix ou de l’utilisation d’un forfait | 50 |
+| A2.12 | [Poterie](../../src/fle/grammaire/poterie.ts) | Reprendre le nom d’un objet par un pronom | 50 |
+| A2.12 | [Peinture](../../src/fle/grammaire/peinture.ts) | Placer le, la, l’ ou les devant le verbe | 50 |
+| B1.1 | [Souvenirs](../../src/fle/grammaire/anteriorite.ts) | Expliquer un fait passé par un événement plus ancien | 50 |
+| B1.1 | [Accord du participe](../../src/fle/grammaire/accord.ts) | Repérer la place du complément direct avant de faire l’accord avec avoir | 50 |
+
+Dans **FLE → Grammaire**, choisir la leçon et le sous-thème. En A1 et A2, ouvrir **Choisir et réécrire la phrase** ou sélectionner des activités G01 à G17. La première fiche et les activités sélectionnées ensemble utilisent des situations différentes. En B1.1, ouvrir **Plus-que-parfait** ou **Accord du participe passé**. Les productions admettent d’autres formulations si elles répondent à la question et respectent la consigne grammaticale.
+
+Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. Les dix banques de situations s’ajoutent au travail sur les parcours. La relecture des autres séries spécialisées du catalogue reste suivie dans les lots 2 à 4.
+
+- [x] Contrôler les réponses, les choix, les tirages et les anciennes sélections avec `node scripts/test-fle-grammaire-situations.cjs`.
+- [x] Vérifier les 81 parcours A1 et les 55 parcours A2 avec `node scripts/test-fle-parcours.cjs A1` et `node scripts/test-fle-parcours.cjs A2`.
+- [x] Contrôler l’impression A4 avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage de contrôle couvre 472 pages, fiches élèves et corrigés compris. Aucun débordement ni image manquante. Le nombre de pages du PDF est conforme.
+- [ ] Tester une séance de chaque niveau en classe. Noter les autres réponses pertinentes et les consignes à simplifier.
+
 ## A1 · Dossiers par sous-thème
 
 Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cases restent ouvertes tant que chaque sous-thème prévu ne dispose pas de son propre parcours vérifié.

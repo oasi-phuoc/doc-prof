@@ -8,6 +8,7 @@ import { individualVocabulary } from './dossier/worksheet'
 import { progression } from './entrainement/progression'
 import { catalogue, type Subject } from './entrainement/catalogue'
 import { objectives, trainingPlan } from './entrainement/plan'
+import { grammarVersion } from './grammaire/banks'
 import { isVocabularyPage, vocabularySection } from './vocabulaire'
 import type { LessonActivity } from './lesson-activity'
 
@@ -53,7 +54,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
   const items: FleOption[] = types.map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
-    options:individualVocabulary(type),
+    options: type.kind === 'b1' && type.part === 'point' && topic === 'fle-b1-l01'
+      ? { part:'grammaire', grammarRevision:1 } : individualVocabulary(type),
     guide:type.kind === 'b1' && type.part === 'guide',
     skill:type.kind === 'skill' && (type.skill === 'CO' || type.skill === 'CE' || type.skill === 'PO' || type.skill === 'PE') ? type.skill : undefined,
   }))
@@ -105,7 +107,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     add('application','Application en situation','Vocabulaire','Exercices',{part:'vocabulaire',view:'application'})
   }
   add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie'})
-  add('grammaire','Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire'})
+  add('grammaire','Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
@@ -128,7 +130,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         items.push({
           id:subject+'-'+id, label:title, stage:grammar ? stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
-          options:{part:subject,training:{subject,ids:[id]}},
+          options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit))},
         })
       }
     }
@@ -143,7 +145,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
-  if (!d) return items.find(item=>item.id === block.exerciseType)
+  if (!d || (d.part === 'grammaire' && block.topic === 'fle-b1-l01')) return items.find(item=>item.id === block.exerciseType)
   if (d.part==='PO' && d.scenario==null) return items.find(item=>item.id==='roles')
   if (d.training) {
     const id = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]

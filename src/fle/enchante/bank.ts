@@ -4,6 +4,7 @@ import { registrationImage } from '../vocabulaire/identite'
 import { healthUnits, isHealthPage } from '../health-units'
 import { isPilotPage, people, personFor, registration, type PilotPage } from './inscription'
 import { a2Content } from '../a2/practice'
+import { lessonSituations } from '../grammaire/banks'
 import { parcours } from '../parcours'
 import { accordEntries, accordTitles, type Accord } from './accords'
 import { createRng, shuffle } from '@/math/rng'
@@ -28,6 +29,7 @@ export const skills = ['CO', 'CE', 'PO', 'PE'] as const
 export type Practice = PilotPage | 'words' | 'images' | 'scenes' | 'text' | 'write' | 'dialogue'
 export type Exercise = Practice | 'task' | GrammarSkill
 export type Selection = {
+  grammarRevision?: 1
   id?: string
   rows?: number[]
   drill?: string[]
@@ -76,6 +78,12 @@ type Content = {
 }
 
 function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content, seriesId = '') {
+  const grammar = lessonSituations(seriesId)
+  function casesFor(exercise: Exercise, selection?: Selection) {
+    if (exercise !== 'text' && exercise !== 'write') return
+    if (selection?.rows && !selection.grammarRevision) return
+    return grammar?.cases
+  }
   const health = healthUnits[seriesId.slice(4)]
   const openingImages = health?.practice.map(([word]) => images.findIndex(img => img.word === word))
   if (health && openingImages) {
@@ -119,7 +127,9 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
 
   const forms = [['suis', 'es', 'est', 'sommes', 'êtes', 'sont'], ['ai', 'as', 'a', 'avons', 'avez', 'ont']]
 
-  function practiceRows(exercise: Exercise, avoir: boolean): string[] {
+  function practiceRows(exercise: Exercise, avoir: boolean, selection?: Selection): string[] {
+    const cases = casesFor(exercise, selection)
+    if (cases) return cases.map(c => c.prompt)
     if (exercise === 'dialogue') return dialogues.map(([prompt]) => prompt!)
     if (exercise === 'images' || exercise === 'words') return images.map(image => image.word)
     if (exercise === 'scenes') return images.map(image => avoir && image.secondSentence ? image.secondSentence : image.sentence)
@@ -129,6 +139,8 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   }
 
   function questionRow(draw: Draw, index: number) {
+    const item = casesFor(draw.exercise, draw.selection)?.[index]
+    if (item) return [item.prompt, item.answer, item.wrong, item.other]
     if (draw.exercise === 'dialogue') return dialogues[index]!
     if (pairs) return agreementRow(draw.exercise, index)
     if (grammarRows) return grammarRows[index]!
@@ -159,13 +171,14 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   function drawSelection(exercise: Exercise, seed: number, saved: Selection = {}, previous: Selection = {}): Selection {
     const sources = supports(exercise)
     if (!sources.length) {
-      const length = practiceRows(exercise, false).length
+      const length = practiceRows(exercise, false, saved).length
       const rows = saved.rows
       // Conserver les quatre lignes des fiches déjà personnalisées.
       const count = exercise !== 'write' ? 3 : pairs || rows?.length === 4 ? 4 : 2
       const valid = rows?.length === count && new Set(rows).size === count &&
         rows.every(i => Number.isInteger(i) && i >= 0 && i < length)
-      if (valid) return { rows }
+      if (valid) return saved.grammarRevision ? { rows, grammarRevision:1 } : { rows }
+      const cases = casesFor(exercise)
       if (!pairs && (exercise === 'text' || exercise === 'write')) {
         // Le QCM et le réemploi ne doivent pas demander deux fois la même phrase.
         // Dans les séries par blocs, varier à la fois la construction et le vocabulaire.
@@ -179,11 +192,12 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
         }
         // Avec une seule réponse possible (p. ex. « en »), l’aide donnerait la solution.
         // Varier les deux réponses lorsque la notion le permet.
-        if (grammarRows && grammarRows[distinct[3]!]![1] === grammarRows[distinct[4]!]![1]) {
-          const swap = distinct.findIndex(i => grammarRows[i]![1] !== grammarRows[distinct[3]!]![1])
+        const answer = (i:number) => cases?.[i].answer ?? grammarRows?.[i]?.[1]
+        if (grammarRows && answer(distinct[3]) === answer(distinct[4])) {
+          const swap = distinct.findIndex(i => answer(i) !== answer(distinct[3]))
           if (swap >= 0) [distinct[swap], distinct[4]] = [distinct[4]!, distinct[swap]!]
         }
-        return { rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
+        return { ...(cases && { grammarRevision:1 as const }), rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
       }
       // Les cartes déplacées vers un autre sous-thème restent accessibles aux anciennes sélections.
       const vocabulary = exercise === 'words' || exercise === 'images' || exercise === 'scenes'
@@ -204,6 +218,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     return result
   }
   function opening(exercise: Exercise, avoir: boolean): Selection {
+    if (casesFor(exercise)) return {}
     if (exercise === 'words' || (!openingImages && hasVocabulary(seriesId) && exercise === 'images')) return { rows: info.firstWords }
     if (openingImages) {
       if (exercise === 'images') return { rows: openingImages.slice(3, 6) }
@@ -217,7 +232,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     const rows = info.firstRows?.(exercise, avoir)
     return rows ? { rows } : {}
   }
-  return { ...info, comprehension, opening, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
+  return { ...info, comprehension, opening, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection, casesFor }
 }
 
 const registrations = people.map(registration)

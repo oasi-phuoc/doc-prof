@@ -473,7 +473,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     return <Root style={customStyles as CSSProperties} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
-      {dossier && !dossier.cardSide && actions.onOpenExerciseLayout && !asHalf && <button type="button"
+      {dossier && !dossier.cardSide && !(activity.kind === 'b1' && activity.part === 'point') && actions.onOpenExerciseLayout && !asHalf && <button type="button"
         className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier · ' + dossierParts[dossier.part]}
         title="Modifier cette page" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
         <span aria-hidden="true">⚙</span>
@@ -493,7 +493,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       {dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
         : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
-        : activity.kind === 'b1' ? <LessonPage activity={activity} correction={mode === 'answers'}/>
+        : activity.kind === 'b1' ? <LessonPage activity={activity} correction={mode === 'answers'}
+            draw={dossier?.options.grammarRevision ? dossier.options.draw ?? flePage.variant : undefined}/>
         : flePage.dossier && activity.lesson !== 'B1' ? <Dossier lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
         : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}

@@ -25,11 +25,43 @@ const { unitFor, unitTitles } = source('fle/dossier/parcours')
 const { dossierPages } = source('fle/dossier/worksheet')
 const { tracks } = source('fle/dossier/ecoutes')
 const { formats, readingBank } = source('fle/lectures/bank')
+const { situationBanks } = source('fle/grammaire/banks')
 
 const full = process.argv.includes('--complet')
 const pdf = process.argv.includes('--pdf')
+const grammarOnly = process.argv.includes('--situations')
 const seed = Number(process.env.FLE_SEED ?? 27)
 const institutional = { ...DEFAULT_INSTITUTIONAL, course: 'Français' }
+
+function* grammarExercises(lesson) {
+  const topic = 'fle-' + lesson.id
+  const domain = 'fle-' + lesson.level.toLowerCase()
+  const types = fleTypes.filter(t => t.topic === topic)
+  const base = { ...defaultPage(domain), topic, contentSeed:seed }
+  if (lesson.level === 'B1') {
+    for (const t of types.filter(t => t.part === 'point')) {
+      yield [t.id, selectedFlePages(domain, {...base, exerciseType:t.id}, [{id:t.id}], () => ({}))]
+    }
+    return
+  }
+  for (const t of types.filter(t => ['text','write'].includes(t.page) && situationBanks.has(unitFor(t)))) {
+    yield [t.id, [{...base, exerciseType:t.id}]]
+  }
+  for (const [unit] of unitTitles(topic)) {
+    if (!situationBanks.has(unit)) continue
+    const page = {...base, exerciseType:types.find(t => unitFor(t) === unit).id}
+    const picks = selectionFor(domain,page).items.filter(i => i.options?.part === 'grammaire')
+    const selected = selectedFlePages(domain,page,picks.map(({id}) => ({id})), () => ({}))
+    const sessions = dossierPages(page, lesson, unit, {training:{subject:'grammaire'}})
+    for (const config of [...selected, ...sessions]) {
+      const d = config.fleDossier
+      if (d.part !== 'grammaire') continue
+      assert.equal(d.grammarRevision,1)
+      const ids = d.step.session?.tasks.map(t => t.id).join('-') ?? 'fiche'
+      yield [unit + '/' + ids, [{...config, fleDossier:{...d, draw:seed}}]]
+    }
+  }
+}
 
 // Un exercice seul réserve l’en-tête. Dans un dossier, seule la première page le porte.
 function* exercises(lesson) {
@@ -87,7 +119,7 @@ function* exercises(lesson) {
 }
 
 function* sheets(lesson) {
-  for (const [name, configs] of exercises(lesson)) {
+  for (const [name, configs] of grammarOnly ? grammarExercises(lesson) : exercises(lesson)) {
     const pages = buildWorksheets(configs, seed)
     assert.ok(pages.length, 'Fiche vide ' + name)
     const total = pages.filter(p => !isFleGuide(p)).length
@@ -99,7 +131,8 @@ function* sheets(lesson) {
         const props = { page, mode, institutional, evalMode: false, total, pageNumber,
           sheetIndex: pageNumber, documentTotalPoints: 0 }
         const html = renderToStaticMarkup(React.createElement(WorksheetSheet, props))
-          .replace(/<link [^>]*>/g, '').replaceAll('src="' + root + '/src/', 'src="/src/')
+          .replace(/<link [^>]*>/g, '').replace(/src="([^"]+)"/g, (attr, src) =>
+            src.startsWith(root + path.sep) ? 'src="/' + path.relative(root,src).split(path.sep).join('/') + '"' : attr)
         // Les images vérifiées sont normalement chargées par un effet React après montage.
         const media = page.items.flatMap(item => item.grammar?.unit?.imageSupports ?? [])
           .map(currentGrammarImageSupport).map(({ id, src }) => [id, src])
@@ -150,7 +183,8 @@ async function inspect(group) {
     const body = sheet.querySelector(':scope > .sheet-body, :scope > .fle-sheet-content, :scope > article')
     if (!body || !body.textContent.trim()) { fail('Page vide'); continue }
     if (Math.abs(bounds.height - 297 * 96 / 25.4) > 1 || Math.abs(bounds.width - 210 * 96 / 25.4) > 1) fail('Format A4')
-    if (Array.from(sheet.querySelectorAll('img')).some(img => !img.naturalWidth)) fail('Image manquante')
+    const missing = Array.from(sheet.querySelectorAll('img')).find(img => !img.naturalWidth)
+    if (missing) fail('Image manquante · ' + missing.getAttribute('src'))
     if (body.matches('.rc-page')) {
       const [a, b] = ['A', 'B'].map(letter => body.querySelector('.rc-grid > [data-letter="' + letter + '"]').getBoundingClientRect())
       if ((a.x < b.x) !== (body.dataset.side === 'recto') || Math.abs(a.width - b.width) > 1) fail('Alignement recto verso')
@@ -171,7 +205,9 @@ async function inspect(group) {
 }
 
 async function main() {
-  const selected = courses.filter(c => !process.env.FLE_LESSON || c.id === process.env.FLE_LESSON)
+  const lessons = grammarOnly ? [...courses.filter(c => unitTitles('fle-' + c.id)?.some(([unit]) => situationBanks.has(unit))),
+    {id:'b1-l01', level:'B1', n:1, title:'Les souvenirs et les récits'}] : courses
+  const selected = lessons.filter(c => !process.env.FLE_LESSON || c.id === process.env.FLE_LESSON)
   assert.ok(selected.length, 'Identifiant de leçon inconnu')
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   let count = 0, failures = 0

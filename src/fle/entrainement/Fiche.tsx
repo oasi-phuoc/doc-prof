@@ -25,7 +25,7 @@ export function TrainingPage({level, face, correction, chapter, words}: {level:s
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
       return <section key={id} data-format={id}>
         <h3><b>{String(id).padStart(2,'0')}</b>{titles.find(t => t.id === id)?.title}</h3>
-        {grammar ? <Grammar {...props} chapter={chapter} unit={face.unit}/>
+        {grammar ? <Grammar {...props} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
           : <Vocabulary {...props} cards={batches(cards,id)[batch]}/>}
       </section>
     })}

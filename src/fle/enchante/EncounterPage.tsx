@@ -11,7 +11,7 @@ import type { ReactNode } from 'react'
 import { accordPages, type AccordPage } from './accords'
 import { fleSkills } from '../catalog'
 import { choices, courses, pages, fleSheets } from '@/grammaire/theory/fle/course'
-import { bankOf, skills, type Draw, type Practice } from './bank'
+import { bankOf, sample, skills, type Draw, type Practice } from './bank'
 import { Dialogue } from './Dialogue'
 import './encounter.css'
 
@@ -33,7 +33,7 @@ const familyContext: Record<string, string> = {
 }
 
 function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
-  const { images, pairs, practiceRows, pictureOptions, questionRow } = bankOf(draw)
+  const { images, pairs, practiceRows, pictureOptions, questionRow, casesFor } = bankOf(draw)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const shopping = draw.topic === 'fle-a1-l10'
   const { selection, exercise, avoir, seed } = draw
@@ -41,8 +41,14 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   const illustration = (entry: typeof images[number]) => draw.topic === 'fle-a1-l02'
     ? <FamilyPicture word={entry.word} image={entry.image} />
     : <img src={entry.image} alt={libelleMot(entry.word)} />
-  const prompts = practiceRows(exercise, avoir)
-  const atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
+  const prompts = practiceRows(exercise, avoir, selection)
+  const cases = casesFor(exercise, selection)
+  let atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
+  if (exercise === 'write' && cases && rows.length === 2) {
+    const [transform, reuse] = sample(cases.length, 2, rows[0]*cases.length + rows[1], rows).map(i => cases[i])
+    atelier = { situation:transform.source, consigne:transform.change, reponse:transform.marked,
+      action:reuse.production, exemple:reuse.marked }
+  }
   if (atelier) {
     const questions = rows.map(i => questionRow(draw, i))
     const hints = [...new Set(questions.map(row => row[1]!))].sort((a,b) => a.localeCompare(b, 'fr'))
@@ -50,7 +56,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       <Part title="1. Complète les deux phrases.">
         <p className="fle-help">{hints.length === 1 ? 'Utilise le même mot deux fois.' : 'Aide · ' + hints.join(' / ')}</p>
         {questions.map(([prompt, answer], i) => <div className="fle-try" key={i}>
-          {correction ? <Correction text={prompt!.replace('…', '[' + answer! + ']')}/> :
+          {correction ? <Correction text={cases?.[rows[i]].marked ?? prompt!.replace('…', '[' + answer! + ']')}/> :
             <><p>{prompt}</p><Lines count={1}/></>}
         </div>)}
       </Part>
@@ -135,6 +141,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
           : <div className="fle-options">{options.map(option => <p key={option}>
             <span>{correction && answer === option ? '✓' : '□'}</span>{option}
           </p>)}</div>}
+        {correction && cases && <p className="fle-solution">{cases[i].reason}</p>}
       </Part>
     })}
     {dialogue && <Part title="À deux"><p>Choisis un échange. Joue les deux rôles avec ton partenaire. {other ? 'Change un détail et recommence.' : shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}

@@ -2,7 +2,9 @@
 
 Périmètre du générateur au commit `5d11d04aa75` · **FLE A1, A2 et B1**. La refonte couvre les exercices de la partie **Grammaire**, les parcours par sous-thème et leur reprise dans les dossiers. Les tâches d’écoute, de lecture, d’oral et d’écrit servent au réemploi quand elles travaillent la notion de la leçon. L’ordre des leçons et les intitulés suivants sont ceux du générateur.
 
-## État du générateur
+**Lot 1 intégré** · 500 situations originales dans dix banques. [Suivi par sous-thème et contrôles](taches-refonte-fle.md#grammaire--lot-1)
+
+## État du générateur avant la refonte
 
 | Niveau | Leçons | Notions de référence | Parcours par sous-thème | Banques d’entraînement reliées au catalogue |
 | --- | ---: | ---: | ---: | ---: |
@@ -159,7 +161,7 @@ Les pages sont les numéros dans le PDF. Les manuels servent à choisir les noti
 | Lot | Contenu à livrer | Validation avant de passer au suivant |
 | --- | --- | --- |
 | 0 · Inventaire par banque | Relier toutes les entrées FLE à l’activité, au sous-thème et à sa source de contenu. Indiquer le nombre brut, le nombre de cas relus, les chevauchements, les formats et les corrections à faire. Recenser aussi les banques spéciales de la première leçon et les séries du dossier. | Chaque entrée de la cartographie mène à une source identifiée et chaque banque reçoit un statut. Les raccourcis qui ouvrent la même banque partagent le même identifiant. |
-| 1 · Premier lot | A1.1 identité, A1.5 négation, A2.4 passé composé avec `avoir`, A2.12 pronoms directs, B1.1 antériorité et accord. Appliquer la méthode aux cas fermés, aux transformations et à la production guidée. | Au moins 50 phrases validées par banque du lot. Contrôle du tirage, du corrigé et de l’impression à partir du générateur. La méthode de comptage donne le même résultat pour une banque qui a plusieurs présentations. |
+| 1 · [Intégré](taches-refonte-fle.md#grammaire--lot-1) | A1.1 identité, A1.5 négation, A2.4 passé composé avec `avoir`, A2.12 pronoms directs, B1.1 antériorité et accord. Cas fermés, transformations et production guidée. | 50 situations par banque. Les présentations partagent le même identifiant de cas. La validation en classe reste au lot 5. |
 | 2 · A1 | Compléter les 81 parcours et reprendre les banques de leçon ou du catalogue accessibles à ce niveau. Commencer par l’identité, la question, la négation, les déterminants, le présent et les consignes. | Les banques A1 respectent le minimum et le vocabulaire de la leçon. Les exemples illustrés et les consignes sont vérifiés à la taille imprimée. |
 | 3 · A2 | Remplacer les séries à substitutions par des phrases rédigées, puis compléter les 55 parcours et leurs entraînements. Commencer par les temps du récit, les pronoms, la durée, la comparaison et les liens logiques. | Les indices de temps, de lieu ou de destinataire justifient la réponse. Les sous-thèmes tirent leurs exemples de la bonne banque. |
 | 4 · B1 | Auditer et compléter les 55 banques existantes sur les 22 notions. Veiller notamment à la diversité des documents, des registres et des intentions dans les tâches plus longues. | Les exercices fermés ont une correction justifiée. Les exercices ouverts ont des critères et des exemples acceptables. Les révisions s’ouvrent depuis leur leçon et la bibliothèque du niveau. |
