@@ -17,7 +17,7 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 - [x] **A1.5 · Ça ne marche pas !** — Les appareils de la maison · Les réparateurs · Les pannes et les problèmes domestiques
 - [x] **A1.6 · Respectons notre immeuble !** — L’immeuble · Les qualités des voisins · Les règles de voisinage · Les animaux domestiques · Les règles de la classe
 - [x] **A1.7 · Le cours commence à quelle heure ?** — Les cours et les horaires · Se repérer dans l’école · Le matériel et les consignes · Les devoirs et les examens · L’inscription et la carte d’étudiant
-- [ ] **A1.8 · Je me couche tôt.** — Organisation du temps · Rituels du matin et du soir · Se préparer · Trois repas · Activités du quotidien
+- [x] **A1.8 · Je me couche tôt.** — Les moments de la journée · Les habitudes du matin et du soir · La toilette et les vêtements · Les trois repas · Les activités du quotidien
 - [ ] **A1.9 · C’est une collègue sérieuse.** — Outils de bureau · Collègues · Entreprise
 - [ ] **A1.10 · Ça me plaît !** — Couleurs · Matières · Vêtements · Accessoires
 - [ ] **A1.11 · Je suis végétarien !** — Légumes et fruits · Menu · Boissons

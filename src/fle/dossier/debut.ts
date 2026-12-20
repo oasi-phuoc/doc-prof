@@ -2,6 +2,7 @@ import { units } from './a1'
 import { thematicUnits } from '../vocabulaire/themes'
 import { invitationLessons } from './invitations'
 import { homeLessons } from './logement'
+import { journeeLessons } from './journee'
 import { ecoleLessons } from './ecole'
 import { immeubleLessons } from './immeuble'
 
@@ -25,6 +26,7 @@ export const intro: Record<Intro, Lesson> = {
   ...immeubleLessons,
   ...units,
   ...ecoleLessons,
+  ...journeeLessons,
   identite: {
     title: 'L’identité',
     goal: 'Je peux donner mon nom, épeler mon prénom et dire mon âge.',

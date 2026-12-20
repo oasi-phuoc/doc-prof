@@ -65,7 +65,17 @@ Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de
 | Les devoirs et les examens | Cours manqué et révisions | Qui, quoi, pour quand | Vérifier le devoir et organiser une révision |
 | L’inscription et la carte d’étudiant | Demande au secrétariat et retrait de carte | Combien, où, quand, comment | Confirmer le jour, l’heure et le lieu de retrait |
 
-Les dix dossiers A1.6 et A1.7 font chacun douze pages avec le lexique de départ. Pour conserver les exercices en situation et la page pratique, garder les six mots et en ajouter si nécessaire. Si on en retire un, les pages de reconnaissance suivent la nouvelle liste et les deux activités qui dépendent du lexique initial sont retirées. **Rétablir le lexique** les fait réapparaître.
+Dans **FLE A1 → 8. Je me couche tôt.**, choisir un sous-thème selon la tâche à réaliser. En binômes, faire comparer les réponses et changer un horaire, un objet ou un rôle pour rejouer la scène sans modèle.
+
+| Sous-thème A1.8 | Situation et lexique | Point de langue | Tâche pratique |
+| --- | --- | --- | --- |
+| Les moments de la journée | Deux élèves comparent leurs horaires | D’abord, ensuite, puis, enfin | Repérer une heure libre en commun et proposer un rendez-vous |
+| Les habitudes du matin et du soir | Un réveil et des gestes à remettre dans l’ordre | Je me lève, tu te lèves, elle se lève | Reconstituer la journée de Jo et proposer un conseil pour partir à temps |
+| La toilette et les vêtements | Préparation du sac de sport | Je me lave, je m’habille | Trouver les objets manquants et raconter les gestes après la douche |
+| Les trois repas | Deux menus à Sion et à Lyon | Déjeuner, dîner et souper selon le lieu | Comparer les heures et demander une précision sur une invitation |
+| Les activités du quotidien | Préparatifs avant l’arrivée des invités | Toujours, souvent, parfois, ne… jamais | Répartir les tâches selon les heures de présence et expliquer leur ordre |
+
+Les quinze dossiers A1.6, A1.7 et A1.8 font chacun douze pages avec le lexique de départ. Pour conserver les exercices en situation et la page pratique, garder les six mots et en ajouter si nécessaire. Si on en retire un, les pages de reconnaissance suivent la nouvelle liste et les deux activités qui dépendent du lexique initial sont retirées. **Rétablir le lexique** les fait réapparaître.
 
 Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
 
@@ -85,7 +95,7 @@ Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dos
 
 Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes proviennent de la banque TCF. Pour 17 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6 et A1.7 en ont chacune cinq. Les 78 parcours proposent 156 lectures et 125 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6, A1.7 et A1.8 en ont chacune cinq. Les 82 parcours proposent 164 lectures et 134 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 

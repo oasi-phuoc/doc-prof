@@ -30,6 +30,7 @@ export function unitFor(activity: FleActivity) {
   if (activity.kind === 'page' && isThemePage(activity.page)) return themeActivity(activity.page).unit
   if (activity.lesson.id === 'a1-l03' && activity.category === 'Grammaire' &&
     activity.kind !== 'skill' && activity.sheet.id === 'a1-l03-1') return 'buffet'
+  if (activity.lesson.id === 'a1-l08' && activity.category === 'Communication') return 'tempsJournee'
   if (activity.lesson.id === 'a1-l05') {
     if (activity.category === 'Communication') return 'pannes'
     if (activity.kind !== 'skill' && activity.category === 'Grammaire') {
@@ -60,6 +61,11 @@ export function dossierActivity(topic: string, id: string) {
   if (topic === 'fle-a1-l03') return fleActivity('fle-a1-l03-a1-l03Words')
   if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')
   if (topic === 'fle-a1-l05' && id === 'gram-parcours-serrure-en-panne-a1') return fleActivity('fle-a1-l05-pannesWords')
+  if (topic === 'fle-a1-l08') {
+    if (id === 'gram-ex-e4-curriculum-a') return fleActivity(topic + '-quotidienWords')
+    if (id === 'gram-ex-pronominaux-vocab-illustre') return fleActivity(topic + '-a1-l08Words')
+    if (id === 'gram-ex-e5-curriculum-o') return fleActivity(topic + '-tempsJourneeWords')
+  }
   if (topic === 'fle-a1-l07') {
     if (id === 'gram-ex-co-universite-ecole-vocab-illustre') return fleActivity(topic + '-campusWords')
     if (id === 'gram-parcours-carte-etudiant-a1') return fleActivity(topic + '-inscriptionWords')

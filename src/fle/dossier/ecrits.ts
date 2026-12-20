@@ -1,6 +1,7 @@
 import { readings } from './a1'
 import { invitationTexts } from './invitations'
 import { homeReadings } from './logement'
+import { journeeTexts } from './journee'
 import { ecoleTexts } from './ecole'
 import { immeubleTexts } from './immeuble'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -16,6 +17,7 @@ const first: Record<Intro, [Text, Text]> = {
   ...invitationTexts,
   ...homeReadings,
   ...ecoleTexts,
+  ...journeeTexts,
   ...immeubleTexts,
   ...readings,
   identite: [
@@ -81,8 +83,6 @@ const first: Record<Intro, [Text, Text]> = {
 }
 
 const everyday: Record<string, Text> = {
-  'a1-l08': ["Petit mot de nuit", "Je rentre tard ce soir. Demain, je me lève à huit heures. Ne me réveille pas à six heures !",
-    [["Quand rentre la personne ?","Tard ce soir."],["À quelle heure se lève-t-elle ?","À 8 h."]], "Décris ton matin en trois étapes.", "Je me lève à sept heures. Je me lave. Je pars à huit heures."],
   'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",
     [["Que fait Pia ?","Elle accueille les clients."],["Où est son bureau ?","À droite."]], "Présente une autre personne de l’équipe.", "Voilà Ahmed. Il est patient. Il travaille à l’accueil."],
 }

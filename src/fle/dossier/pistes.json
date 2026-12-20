@@ -195,8 +195,12 @@
   ],
   "a1-l08": [
     [
-      "tcf-gram-co-bonjour-a12-001-extrait-1",
-      "/lib/audio/grammaire/co/bonjour/a12/piste-001-extrait-1.mp3"
+      "delf-a1-2022-co-ex5-49-2",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_49-2.mp3"
+    ],
+    [
+      "tcf-ss-a1-s21-co-2",
+      "/lib/audio/tcf/co/maison/le-lundi-n-est-journee-1.mp3"
     ]
   ],
   "a1-l09": [
@@ -653,6 +657,46 @@
     [
       "tcf-a1j-s2-co-5",
       "/lib/audio/tcf/co/fetes/18-fêtes-chez-Elise.mp3"
+    ]
+  ],
+  "tempsJournee": [
+    [
+      "delf-a1-2022-co-74",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_74-3.mp3"
+    ],
+    [
+      "tcf-ss-a1-s27-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/ponctualite-christian.mp3"
+    ]
+  ],
+  "rituels": [
+    [
+      "tcf-ss-a1-s26-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/sacha-retard-1.mp3"
+    ],
+    [
+      "tcf-gram-co-bonjour-a12-001-extrait-1",
+      "/lib/audio/grammaire/co/bonjour/a12/piste-001-extrait-1.mp3"
+    ]
+  ],
+  "troisRepas": [
+    [
+      "tcf-ss-a1-s27-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/catherine-prend-petit-dejeuner-1.mp3"
+    ],
+    [
+      "tcf-edito-csc-037",
+      "/lib/audio/tcf/co/edito-csc/037-preparer-le-diner-a-la-maison.mp3"
+    ]
+  ],
+  "quotidien": [
+    [
+      "tcf-reussir-delf-a1-29-02",
+      "/lib/audio/tcf/co/reussir-delf-a1/repartir-le-menage-avant-larrivee-des-invites.mp3"
+    ],
+    [
+      "tcf-ss-a1-s26-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/d-habitude-fais-quoi-week-1.mp3"
     ]
   ]
 }

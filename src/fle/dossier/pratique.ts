@@ -3,7 +3,7 @@ import { tasks16 } from './a1/16'
 import { tasks17 } from './a1/17'
 import type { thematicUnits } from '../vocabulaire/themes'
 
-type PracticeTopic = 'fle-a1-l06' | 'fle-a1-l07' | 'fle-a1-l15' | 'fle-a1-l16' | 'fle-a1-l17'
+type PracticeTopic = 'fle-a1-l06' | 'fle-a1-l07' | 'fle-a1-l08' | 'fle-a1-l15' | 'fle-a1-l16' | 'fle-a1-l17'
 export type PracticeUnit = typeof thematicUnits[PracticeTopic][number]
 export type Task = {
   title: string
@@ -172,6 +172,81 @@ export const tasks: Record<PracticeUnit, Task> = {
       ['Cours et moment de la journée', 'Français, le soir.'],
       ['Adresse de courriel', 'hana.alves@example.org'],
       ['Jour et heure de retrait possibles', 'Vendredi à 10 h.'],
+    ],
+  },
+  tempsJournee: {
+    title: 'Je trouve une heure en commun',
+    instruction: 'Linh et Adam veulent étudier ensemble pendant une heure. Ils restent à l’école. Compare leurs journées.',
+    document: [
+      ['Heure', 'Linh', 'Adam'],
+      ['9 h à 10 h', 'Cours', 'Libre'],
+      ['12 h à 13 h', 'Repas en famille', 'Cours'],
+      ['14 h à 15 h', 'Libre', 'Libre'],
+      ['16 h à 17 h', 'Libre', 'Travail'],
+    ],
+    questions: [
+      ['Qui est libre le matin à 9 h ?', 'Adam.'],
+      ['Pourquoi midi ne convient-il pas ?', 'Linh mange en famille et Adam a cours.'],
+      ['À quel moment de la journée sont-ils libres ensemble ?', 'L’après-midi, de 14 h à 15 h.'],
+      ['Écris un message pour proposer le rendez-vous.', 'On se voit à l’école de 14 h à 15 h ?'],
+    ],
+  },
+  rituels: {
+    title: 'Je remets les gestes dans l’ordre',
+    instruction: 'Lis les notes de Jo. Les lignes sont mélangées. Commence par le premier geste du matin.',
+    document: [
+      ['Lettre', 'Heure', 'Activité'],
+      ['A', '21 h 30', 'Je me couche.'],
+      ['B', '7 h 15', 'Je me brosse les dents.'],
+      ['C', '6 h 45', 'Je me lève.'],
+      ['D', '21 h', 'Je mets mon pyjama.'],
+      ['E', '7 h', 'Je prends mon petit déjeuner.'],
+    ],
+    questions: [
+      ['Écris les cinq lettres dans l’ordre de la journée.', 'C → E → B → D → A.'],
+      ['Que fait Jo juste après le petit déjeuner ?', 'Jo se brosse les dents.'],
+      ['Quels gestes fait Jo le soir ?', 'Jo met son pyjama et se couche.'],
+      ['Demain, Jo doit partir à 7 h. Quel conseil peux-tu donner ?', 'Tu peux te lever plus tôt, par exemple à 6 h 15.'],
+    ],
+  },
+  'a1-l08': {
+    title: 'Je vérifie mon sac de sport',
+    instruction: 'Lis la liste de Lina. Compare ce qu’elle doit faire et les objets déjà dans son sac.',
+    message: 'Après le sport, je me douche, je me sèche et je me coiffe. Puis je mets une chemise propre. Dans mon sac, il y a déjà du gel douche et une chemise.',
+    notice: 'Le vestiaire a des douches et des miroirs. Il ne prête aucun objet.',
+    questions: [
+      ['Quels objets sont déjà dans le sac ?', 'Le gel douche et la chemise.'],
+      ['Que manque-t-il pour se sécher ?', 'Une serviette.'],
+      ['Que faut-il ajouter pour se coiffer ?', 'Un peigne ou une brosse à cheveux.'],
+      ['Tu es Lina. Dis ce que tu fais après la douche avec « je » et « me ».', 'Je me sèche et je me coiffe.'],
+    ],
+  },
+  troisRepas: {
+    title: 'Je lis deux menus',
+    instruction: 'Un restaurant à Sion et un autre à Lyon proposent le même menu. Observe les heures et les noms des repas.',
+    document: [
+      ['Heure', 'À Sion', 'À Lyon', 'Menu'],
+      ['7 h', 'Déjeuner', 'Petit déjeuner', 'Tartines et lait'],
+      ['12 h', 'Dîner', 'Déjeuner', 'Poisson et riz'],
+      ['19 h', 'Souper', 'Dîner', 'Soupe et pain'],
+    ],
+    questions: [
+      ['Dans ces deux menus, à quelle heure sert-on le poisson ?', 'À midi.'],
+      ['À Sion, comment s’appelle le repas avec la soupe ?', 'Le souper.'],
+      ['Le dîner a-t-il lieu à la même heure dans ces deux restaurants ?', 'Non. À 12 h à Sion et à 19 h à Lyon.'],
+      ['Un ami propose un dîner sans préciser l’heure. Quelle question poses-tu ?', 'Tu veux dire à midi ou le soir ?'],
+    ],
+  },
+  quotidien: {
+    title: 'Nous partageons les tâches',
+    instruction: 'Les invités arrivent à 19 h. Les trois tâches doivent être terminées avant leur arrivée. Utilise les disponibilités indiquées.',
+    message: 'Marta rentre à 17 h et repart à 18 h. Otis rentre à 18 h. Il prépare le repas. Le linge est prêt à plier à 17 h. Le sol est sec à 17 h 30.',
+    notice: 'Plier le linge, passer l’aspirateur et cuisiner, dans cet ordre.',
+    questions: [
+      ['Qui peut plier le linge à 17 h ?', 'Marta.'],
+      ['Qui peut passer l’aspirateur à 17 h 30 ?', 'Marta.'],
+      ['À quelle heure Otis peut-il commencer à cuisiner ?', 'À 18 h.'],
+      ['Tu es Marta. Récapitule tes deux tâches dans l’ordre.', 'D’abord, je plie le linge. Ensuite, je passe l’aspirateur.'],
     ],
   },
 }

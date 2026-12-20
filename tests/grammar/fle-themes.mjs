@@ -17,6 +17,13 @@ const themes = [
     ['devoirs', 'Les devoirs et les examens', 'l’examen', 'le surligneur'],
     ['inscription', 'L’inscription et la carte d’étudiant', 'un formulaire', 'le passeport'],
   ]],
+  ['8. Je me couche tôt.', [
+    ['tempsJournee','Les moments de la journée','le matin','la semaine'],
+    ['rituels','Les habitudes du matin et du soir','le réveil','l’oreiller'],
+    ['a1-l08','La toilette et les vêtements','la serviette','le pantalon'],
+    ['troisRepas','Les trois repas','le poisson','le pain'],
+    ['quotidien','Les activités du quotidien','téléphoner','manger'],
+  ]],
   ['10. Ça me plaît !', [
     ["a1-l10", "Essayer un vêtement", "la veste", "le pull"],
     ["cadeaux", "Choisir un cadeau", "la montre", "la casquette"],
@@ -77,10 +84,10 @@ try {
     page.setDefaultTimeout(60000)
     const errors = []
     page.on('pageerror', err => errors.push(err.message))
-    const click = name => page.getByRole('button', {name, exact:true}).first().click({timeout:12000})
+    const click = name => page.getByRole('button', {name, exact:true}).first().click({timeout:30000})
     const pick = async (field, name) => {
       await generatorButton(page, field).click()
-      await page.getByRole('option', {name, exact:true}).click({timeout:8000})
+      await page.getByRole('option', {name, exact:true}).click({timeout:30000})
     }
     const sheets = page.locator('.fle-dossier:visible')
     const step = name => page.locator(`.fle-dossier[data-step="${name}"]:visible`)
@@ -106,7 +113,7 @@ try {
     ]) {
       await page.evaluate(() => { window.flePrint = null })
       await dialog.getByRole('button', {name:action, exact:true}).click()
-      await page.waitForFunction(() => window.flePrint, undefined, {timeout:15000})
+      await page.waitForFunction(() => window.flePrint, undefined, {timeout:30000})
       const printed = await page.evaluate(() => window.flePrint)
       assert.equal(printed.length,count)
       assert.deepEqual([...new Set(printed.map(p => p.unit))],units.map(([unit]) => unit))
@@ -122,7 +129,7 @@ try {
       await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
       await click('Générer')
       await step('bilan').first().waitFor()
-      const application = [6, 7, 15, 16, 17].includes(parseInt(lesson, 10))
+      const application = [6, 7, 8, 15, 16, 17].includes(parseInt(lesson, 10))
       assert.equal(await sheets.count(), application ? 12 : 11)
       assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
       await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))

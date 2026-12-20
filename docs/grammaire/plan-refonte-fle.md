@@ -710,6 +710,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 ### 8. Je me couche tôt.
 
+**[Cinq dossiers de vocabulaire](dossiers-fle.md)** — Les moments de la journée, les habitudes du matin et du soir, la toilette et les vêtements, les trois repas et les activités du quotidien. Pour préparer le partage de la salle de bains, commencer par remettre les gestes dans l’ordre, puis comparer les horaires et jouer la demande d’un objet manquant.
+
 **La journée et les habitudes** · `a1-l08` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 53–58 · [Guide, p. 24–26](programme-fle-guides.pdf#page=24) · [Situation, p. 8](fiches-fle-eleves.pdf#page=8)
 
 **Présentation** — Deux personnes partagent la salle de bains. Elles doivent convenir d’un ordre de passage.
