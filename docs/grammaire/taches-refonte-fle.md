@@ -2,7 +2,7 @@
 
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Priorité** — Terminer les dossiers ouverts du niveau A1 avant de passer aux sous-thèmes A2. Pour les leçons déjà commencées, conserver les situations existantes et compléter les thèmes manquants.
+**Priorité** — Développer les sous-thèmes A2 et contrôler séparément les supports à imprimer et les enregistrements.
 
 Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
 
@@ -23,10 +23,10 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 - [x] **A1.11 · C’est une collègue sérieuse.** — Les outils du bureau · Les collègues · Dans l’entreprise
 - [x] **A1.12 · Ça me plaît !** — Essayer un vêtement · Choisir un cadeau · Choisir une couleur · Les accessoires · Les matières · Les vêtements et les accessoires
 - [x] **A1.13 · Je suis végétarien !** — Commander un plat sans viande · Choisir une boisson · Les fruits et les légumes
-- [x] **A1.14 · Une tarte pour combien ?** — Le pain et les sandwichs · Préparer un gâteau · Les pâtisseries · Les viennoiseries
+- [x] **A1.14 · Une tarte pour combien ?** — Le pain et les sandwichs · Les viennoiseries · Les pâtisseries · Les recettes et les quantités
 - [x] **A1.15 · Mon corps** — Les parties du corps · Les parties du visage
-- [ ] **A1.16 · Chez le médecin** — Dire où on a mal · Déplacer un rendez-vous médical
-- [ ] **A1.17 · À la pharmacie** — Retirer une commande · Trouver la pharmacie de garde
+- [x] **A1.16 · Chez le médecin** — Dire où on a mal · Déplacer un rendez-vous médical · Les symptômes · Les professionnels de santé · Les centres de soins
+- [x] **A1.17 · À la pharmacie** — Les documents de la pharmacie · Les médicaments · Les produits de soin et d’hygiène · Les blessures · Trouver la pharmacie de garde
 - [x] **A1.18 · Quel bus va à la mairie ?** — Prendre le bon bus · Indiquer un chemin à pied · Les lieux en ville
 - [x] **A1.19 · Tu vas où ?** — Lire un horaire de train · Acheter un titre de transport · Partager un trajet en voiture · Partir en car
 - [x] **A1.20 · J’ai un vol pour Bruxelles.** — Vérifier un vol · Enregistrer et retrouver ses bagages · Préparer ses documents de voyage
@@ -34,13 +34,6 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 - [x] **A1.22 · La météo** — Quel temps fait-il ?
 - [x] **A1.23 · Les activités sportives** — Proposer une activité sportive
 - [x] **A1.24 · On va voir ce spectacle ?** — Inviter à un spectacle · Organiser une visite au musée · Trouver le lieu de la sortie · Rencontrer les artistes
-
-### Pour reprendre les leçons ouvertes
-
-| Leçon | Point de départ | Travail à poursuivre |
-| --- | --- | --- |
-| A1.16 | Expliquer une douleur et déplacer un rendez-vous | Relier les ressources de « Mon corps » (A1.15) aux symptômes, puis distinguer les professionnels et les centres de soins. |
-| A1.17 | Retirer une commande et trouver la pharmacie de garde | Compléter les documents à présenter, le choix des produits et les situations de blessure. |
 
 ### Bilan du lot transports, voyages, météo, sports et culture
 

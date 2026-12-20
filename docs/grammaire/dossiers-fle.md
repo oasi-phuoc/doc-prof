@@ -86,10 +86,10 @@ Pour **A1.12 à A1.24**, choisir le dossier de la situation à travailler.
 | --- | --- | --- |
 | A1.12 · Ça me plaît ! | Essayer un vêtement · Choisir un cadeau · Choisir une couleur · Les accessoires · Les matières · Les vêtements et les accessoires | Demander poliment, demander le prix et la couleur |
 | A1.13 · Je suis végétarien ! | Commander un plat sans viande · Choisir une boisson · Les fruits et les légumes | Du, de la, de l’ ou de · Avec ou sans |
-| A1.14 · Une tarte pour combien ? | Le pain et les sandwichs · Préparer un gâteau · Les pâtisseries · Les viennoiseries | Au fromage ou à la tomate ? · Exprimer une quantité |
-| A1.15 · Mon corps | Les parties du corps · Les parties du visage | Nommer et montrer les parties du corps |
-| A1.16 · Chez le médecin | Dire où on a mal · Déplacer un rendez-vous médical | Avoir mal au, à la, à l’, aux · Proposer un autre moment |
-| A1.17 · À la pharmacie | Retirer une commande · Trouver la pharmacie de garde | Il faut et l’infinitif · Devoir pour demander son chemin |
+| A1.14 · Une tarte pour combien ? | Le pain et les sandwichs · Les viennoiseries · Les pâtisseries · Les recettes et les quantités | Garniture · En et quantité · Préférence · Unités de mesure |
+| A1.15 · Mon corps | Les parties du corps · Les parties du visage | Nommer les parties du corps, suivre des consignes et vérifier un dessin |
+| A1.16 · Chez le médecin | Dire où on a mal · Déplacer un rendez-vous médical · Les symptômes · Les professionnels de santé · Les centres de soins | Avoir mal · Déplacer un rendez-vous · Avoir ou être · Chez et à |
+| A1.17 · À la pharmacie | Les documents de la pharmacie · Les médicaments · Les produits de soin et d’hygiène · Les blessures · Trouver la pharmacie de garde | Il faut · Quel et quelle · Il manque · Raconter une chute · Devoir |
 | A1.18 · Quel bus va à la mairie ? | Prendre le bon bus · Indiquer un chemin à pied · Les lieux en ville | Aller à un endroit · Guider quelqu’un |
 | A1.19 · Tu vas où ? | Lire un horaire de train · Acheter un titre de transport · Partager un trajet en voiture · Partir en car | Quel ou quelle · Poser une question sur le billet |
 | A1.20 · J’ai un vol pour Bruxelles. | Vérifier un vol · Enregistrer et retrouver ses bagages · Préparer ses documents de voyage | À, en, au ou aux · Dire d’où l’on vient |
@@ -98,11 +98,11 @@ Pour **A1.12 à A1.24**, choisir le dossier de la situation à travailler.
 | A1.23 · Les activités sportives | Proposer une activité sportive | Faire du, de la ou de l’ |
 | A1.24 · On va voir ce spectacle ? | Inviter à un spectacle · Organiser une visite au musée · Trouver le lieu de la sortie · Rencontrer les artistes | Montrer avec ce, cet, cette et ces · Désigner une œuvre |
 
-Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes proviennent de la banque TCF. Pour 19 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
+Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes viennent de la banque TCF et de Sciences et santé. Pour certaines pistes, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
 Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
 
-Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 75 dossiers A1 et les 24 dossiers A2 proposent 198 lectures et 155 enregistrements distincts de la banque TCF. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 24 dossiers A2 proposent 210 lectures et 179 enregistrements distincts. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 

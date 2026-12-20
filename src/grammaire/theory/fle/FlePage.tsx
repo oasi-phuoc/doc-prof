@@ -147,6 +147,7 @@ export function FlePage(props: PageProps) {
     const part = section === 'Vocabulaire' ? 'lexique' : 'vocabulaire'
     return <Dossier lesson={lesson} correction={correction} face={{
       unit, part, index: section === 'Exercice' ? 1 : 0, count: part === 'lexique' ? 1 : 2, options: { part },
+      ...(section === 'Exercice' && { practice: 'words' as const }),
     }}/>
   }
   if (isFamilyPage(page)) return <FamilyPageView lesson={props.lesson} page={page} correction={correction} />

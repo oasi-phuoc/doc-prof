@@ -1303,6 +1303,19 @@ test('A1.4 et A1.14 à A1.24 · chaque parcours propose une situation, un dialog
   }
 })
 
+test('A1.15 · les écoutes du corps et du visage proposent au moins deux questions par piste', () => {
+  const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
+  for (const [unit, count] of [['monCorps', 7], ['monVisage', 6]]) {
+    assert.equal(tracks[unit].length, count)
+    for (let i = 0; i < count; i++) {
+      const entry = listening(unit, i)
+      assert.ok(entry.transcription)
+      assert.ok(entry.questions.length >= 2)
+      for (const q of entry.questions) assert.equal(q.choix.filter(c => c.correct).length, 1)
+    }
+  }
+})
+
 test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leurs corrigés', () => {
   const { fleActivity } = load(root + '/src/fle/catalog')
   const { themeActivity, themeFor, themeAudio } = load(root + '/src/fle/vocabulaire/themes')

@@ -198,7 +198,10 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   // Dans la fiche générée, seules ces applications demandent exactement
   // les noms des six cartes (ou les heures indiquées sur leurs cadrans).
   const boundTask = ['a1-l04', 'a1-l05', 'heureInvitation'].includes(unit)
-  const selected = !!options.words || options.group != null || !!options.view
+  // Une page générée possède toujours un groupe. La mise en pratique d’origine
+  // reste disponible tant que le lexique de départ est intact.
+  const originalTask = ['a1-l12', 'a1-l23', 'a1-l13', 'a1-l14'].includes(lesson.id)
+  const selected = !!options.words || !!options.view || (options.group != null && !originalTask)
   const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
