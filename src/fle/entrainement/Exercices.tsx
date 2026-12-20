@@ -5,7 +5,6 @@ import { vowel, type Card } from './lexique'
 
 export type ExerciseProps = { id:number, correction:boolean, draw:number, hints:boolean }
 const letters = 'ABCDEF'
-export const cap = (text:string) => text.charAt(0).toUpperCase() + text.slice(1)
 export function mix<T>(a:T[], seed:number) {
   const b = ordered(a, seed || 7)
   if (b.every((v,i) => v === a[i])) b.push(b.shift()!)
@@ -24,7 +23,8 @@ function wrong(word:string) {
 function agreement(c: Card) {
   if (c.pair) return ['Elle est (' + c.pair.masculine + ').', c.pair.feminine]
   const adjective = 'petit' + (c.gender === 'féminin' ? 'e' : '') + (c.definite === 'les ' ? 's' : '')
-  return [c.definite + '(petit) ' + c.bare, adjective]
+  const article = c.definite === 'l’' ? c.gender === 'féminin' ? 'la ' : 'le ' : c.definite
+  return [article + '(petit) ' + c.bare, adjective]
 }
 export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps & {cards:Card[]}) {
   const rows = ordered(cards,draw)
@@ -60,7 +60,7 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
       return <figure key={i}><div>
         {imageOf(c,i)}
       </div>
-      {(id === 1 || id === 5) && <b>{c.label}</b>}
+      {(id === 1 || id === 5) && <b>{c.word}</b>}
       {id === 8 && <span>{ordered([c.label,distractor.label],i+draw).map((label,j) =>
         <span key={j} className={correction && label === c.label ? 'ft-correct' : ''}>{j ? ' / ' : ''}{label}</span>)}</span>}
       {id === 10 && <span>{exact ? c.label : distractor.label}<br/>{key(exact ? 'Vrai' : 'Faux') || 'Vrai / Faux'}</span>}

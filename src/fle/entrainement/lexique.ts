@@ -5,6 +5,10 @@ import entries from './mots.json'
 
 // Découpages contrôlés pour la lecture et la reconstruction écrite.
 const syllables = new Map((
+  'col-line brouil-lard ten-nis ran-don-née des-sin al-ler-gie li-mo-nade ci-tron-nade vi-o-let mar-ron ma-riés sand-wich crois-sant son-nette vil-lage as-cen-seur im-meuble ap-par-te-ment pa-vil-lon ter-rasse bouil-loire ' +
+  'ser-ru-rier ser-rure in-ter-rup-teur tu-yau pous-sette chif-fon les-sive pois-son clas-seur dic-tion-naire cour-riel ' +
+  'col-lègues col-lier chaus-sures al-liances bon-net des-sert brioche bat-teur or-don-nance pom-made bles-sure pis-cine ' +
+  'car-re-four trot-toir ar-ri-vée cor-res-pon-dance tun-nel vo-ya-geur gym-nase dé-part ' +
   'dos-sier at-tes-ta-tion porte-feuille an-ni-ver-saire ca-len-drier an-née pâ-tis-sier cais-sier coif-feur ré-cep-tion-niste ' +
   'I-ta-lie Es-pagne Por-tu-gal Al-le-magne Bel-gique Ma-roc Tu-ni-sie Al-gé-rie Ca-na-da Ja-pon Bré-sil Sé-né-gal ' +
   'Tur-quie U-kraine Li-ban Mex-ique Af-gha-nis-tan Al-ba-nie Au-triche Bang-la-desh Ca-me-roun Co-lom-bie Cro-a-tie ' +
@@ -18,18 +22,18 @@ const pairs = [
   ...accordEntries('metiers'),
   ...['couturier/couturière','serrurier/serrurière','technicien/technicienne','pharmacien/pharmacienne',
     'chanteur/chanteuse','danseur/danseuse','acteur/actrice','photographe','médecin','urgentiste',
-    'poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
+    'content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
     'sociable','timide','travailleur/travailleuse','nerveux/nerveuse','rouge','bleu/bleue','jaune',
     'vert/verte','noir/noire','blanc/blanche','célibataire','fiancé/fiancée','marié/mariée','divorcé/divorcée',
-    'voisin/voisine','cousin/cousine','ami/amie','voyageur/voyageuse','marié/mariée','élève','collègue',
+    'voisin/voisine','cousin/cousine','ami/amie','voyageur/voyageuse','élève','collègue',
   ].map(pair => {
     const [masculine, feminine = masculine] = pair.split('/')
     return { masculine, feminine }
   }),
 ]
-const feminine = new Set(('année amie épaule invitation enveloppe électricienne ampoule horloge école université écharpe omelette oreille infirmière ambulance ordonnance arrivée avenue autoroute escale armoire averse escalade exposition aquarelle actrice Italie Espagne Allemagne Algérie Inde Ukraine Albanie Autriche Érythrée Irlande Éthiopie').split(' '))
+const feminine = new Set(('allergie année amie épaule invitation enveloppe électricienne ampoule horloge école université écharpe omelette oreille infirmière ambulance ordonnance arrivée avenue autoroute escale armoire averse escalade exposition aquarelle actrice Italie Espagne Allemagne Algérie Inde Ukraine Albanie Autriche Érythrée Irlande Éthiopie').split(' '))
 const either = new Set(['enfant','élève','urgentiste','collègues','après-midi'])
-const mass = new Set('neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire']))
+const mass = new Set('peinture neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire','thé','chocolat chaud','citronnade','limonade']))
 const noNumber = new Set(['parents','grands-parents','toilettes','lunettes de soleil','devoirs','béquilles','midi','poste','mairie','toux','grippe','fièvre','nausée','douane','sécurité','natation','tennis','escalade','yoga','football','judo','patinage','ciel couvert'])
 const numbers = new Map([
   ['cheveux','cheveu'],['yeux','œil'],['jumeaux','jumeau'],['gants','gant'],['chaussures','chaussure'],
@@ -38,7 +42,14 @@ const numbers = new Map([
   ['boucles d’oreilles','boucle d’oreille'],['billets de spectacle','billet de spectacle'],
 ])
 const irregular = new Map([
-  ['œil','yeux'],['genou','genoux'],['travail','travaux'],['grand-père','grands-pères'],['grand-mère','grands-mères'],
+  ['cheval','chevaux'],['arc-en-ciel','arcs-en-ciel'],['mal de tête','maux de tête'],['mal de ventre','maux de ventre'],
+  ['week-end','week-ends'],['pique-nique','pique-niques'],['sous-sol','sous-sols'],['rez-de-chaussée','rez-de-chaussée'],
+  ['lave-linge','lave-linge'],['lave-vaisselle','lave-vaisselle'],['sèche-linge','sèche-linge'],['micro-ondes','micro-ondes'],
+  ['grille-pain','grille-pain'],['chauffe-eau','chauffe-eau'],['porte-monnaie','porte-monnaie'],['tee-shirt','tee-shirts'],
+  ['petit déjeuner','petits déjeuners'],['gel douche','gels douche'],['salle informatique','salles informatiques'],
+  ['emploi du temps','emplois du temps'],['centre-ville','centres-villes'],['rond-point','ronds-points'],
+  ['aller-retour','allers-retours'],['station-service','stations-service'],['demi-pension','demi-pensions'],
+  ['pension complète','pensions complètes'],['automate à billets','automates à billets'],['œil','yeux'],['genou','genoux'],['travail','travaux'],['grand-père','grands-pères'],['grand-mère','grands-mères'],
   ['salle de bains','salles de bains'],['salle à manger','salles à manger'],['boîte aux lettres','boîtes aux lettres'],
   ['carte d’identité','cartes d’identité'],['carte d’étudiant','cartes d’étudiant'],['permis de séjour','permis de séjour'],
   ['feuille de papier','feuilles de papier'],['salle de classe','salles de classe'],['chauffeur de bus','chauffeurs de bus'],
@@ -71,7 +82,7 @@ export function describe(w: Word) {
   const pair = country ?? (known && pairs.find(p => p.masculine === one || p.feminine === one))
   const job = !prefix && pair && ['couturière','mécanicien','vendeuse','boulanger','infirmière','jardinier'].includes(bare)
   const noun = !!prefix || job
-  const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && feminine.has(bare)) ||
+  const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'eau gazeuse')) ||
     (many && ['chaussures','baskets','alliances','boucles d’oreilles','lunettes de soleil','béquilles','toilettes','Philippines'].includes(bare)) ||
     (job && pair?.feminine === bare)
   const gender = !noun || either.has(bare) ? '' : female ? 'féminin' : 'masculin'

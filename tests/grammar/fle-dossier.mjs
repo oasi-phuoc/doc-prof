@@ -39,7 +39,7 @@ try {
     await listen.click()
     await page.waitForFunction(() => [...document.querySelectorAll('.fle-dossier[data-step="CO"] audio')].some(a=>a.currentTime>0))
     assert.equal(await lex.locator('audio, .fle-listen, .fle-codes').count(),0)
-    assert.equal(await lex.locator('figcaption b').count(),6)
+    assert.equal(await lex.locator('figcaption b').count(),12)
     if (unit === 'metiers') assert.match(await lex.innerText(), /couturière/)
     if (unit === 'nationalites') {
       await part('lexique').locator('img[src$="suisse-voisins.webp"]').waitFor()

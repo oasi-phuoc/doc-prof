@@ -10,8 +10,7 @@ const different = (cards: Card[], key: (c: Card) => string) =>
 
 function accepts(c: Card, id: number) {
   switch (id) {
-    case 1: case 9: case 46: return c.image
-    case 5: case 6: case 7: case 8: case 10: case 41: return c.image
+    case 1: case 9: case 46: case 5: case 6: case 7: case 8: case 10: case 41: return c.image
     case 3: case 16: case 18: return c.parts.length
     case 17: return new Set(c.parts).size > 1
     case 11: case 12: case 15: case 47: return c.gloss
@@ -64,9 +63,13 @@ export function trainingPlan(words: Word[], training: Training): Step[] {
     const active = tasks.filter(t => ids.includes(t.id))
     for (let batch = 0; batch < Math.max(...active.map(t => t.count)); batch++) {
       const tasks = active.filter(t => batch < t.count).map(({id}) => ({id,batch}))
-      for (let i = 0; i < tasks.length; i += 2) {
-        // Garder le modèle hors des pages de rappel.
-        sessions.push({stage, tasks:tasks.slice(i,i+2)})
+      for (let i = 0; i < tasks.length;) {
+        // Ne pas mettre sur la même page les deux sens d’une transformation,
+        // ni une dictée et sa liste de mots.
+        const separate = part === 'vocabulaire' && [31,32,33,34,43,44,45,48].includes(tasks[i].id)
+        const length = separate ? 1 : 2
+        sessions.push({stage, tasks:tasks.slice(i,i+length)})
+        i += length
       }
     }
   })

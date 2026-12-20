@@ -31,6 +31,12 @@ for (const l of courses.filter(l => l.level === 'A1' && (!target || l.n===target
     assert.ok(goal.changes.every(([a,b,c]) => a && b && c && a!==c))
     assert.ok(chapter(unit).exercises.every(([p,a,b]) => p.split('…').length===2 && a && b && a!==b))
     const bank = wordBank(l,unit)
+    const initial = vocabulary(l,unit)
+    assert.equal(initial.length,12,unit)
+    assert.equal(new Set(initial.map(w => w.image)).size,12,unit)
+    assert.equal(new Set(bank.map(w => w.word)).size,bank.length,unit)
+    assert.ok(initial.every(w => w.image),unit)
+    assert.ok(bank.length>12,unit)
     for (const w of bank.map(describe)) {
       assert.ok(w.gloss && w.phrase?.split('~').length===2,unit+' · '+w.label)
       if (w.parts.length) assert.equal(w.parts.join(''),w.bare.replaceAll(' ',''))
@@ -67,8 +73,8 @@ for (const l of courses.filter(l => l.level === 'A1' && (!target || l.n===target
       assert.equal(pages.length,steps.length)
       const first = pages[0].fleDossier
       const after = editDossier([...pages,{topic:'autre'}],0,{...first,training:{subject,ids:[formats[0]]}})
-      assert.equal(after.pages.length,2)
-      assert.equal(after.pages[1].topic,'autre')
+      assert.equal(after.pages.length,1 + steps.filter(s => s.session.tasks.some(t => t.id === formats[0])).length)
+      assert.equal(after.pages.at(-1).topic,'autre')
       const fresh = redrawDossier(first,285,0)
       assert.notEqual(fresh.draw,first.draw)
       for (const step of steps) {

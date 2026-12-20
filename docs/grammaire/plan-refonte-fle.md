@@ -34,7 +34,7 @@ Le guide présente le but de l’action et le message à lire à voix haute. Cho
 
 ### Passer d’une leçon à une activité du générateur
 
-- **Vocabulaire** permet d’écouter les mots illustrés qui disposent d’une piste audio. Les codes QR des pistes disponibles sont cliquables à l’écran et dans le PDF du générateur.
+- **Vocabulaire** affiche les mots et les illustrations sans lecteur ni code QR, y compris quand une piste existe. Les douze cartes de départ du FLE A1 sont modifiables. La compréhension orale conserve ses lecteurs et ses codes QR.
 - **Grammaire → Entraînement** propose des séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Faire connaissance → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
 - **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). La sélection varie selon la leçon et la compétence. Les situations proches servent au réemploi. Par exemple, en A1.20, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
 - **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les supports A0–A1 se trouvent en A1. Les supports A1–A2 se trouvent aux deux niveaux. Le choix d’une écoute permet aussi le format vrai ou faux lorsque des affirmations sont disponibles. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, réparties entre les 15 leçons.
@@ -152,7 +152,7 @@ Le [script de vocabulaire](../../scripts/elevenlabs-vocabulaire.mjs) utilise le 
 
 1. Estimer le lot hors ligne avec `npm run elevenlabs:vocabulaire -- --lesson a1-l01 --lesson a1-l02`. Utiliser `--all` pour recenser tous les dossiers A1 et A2. Ajouter `--missing` pour ne retenir que les cartes dépourvues d’enregistrement.
 2. Après vérification du coût, ajouter `--generate` à la commande de la leçon à traiter. Le script déduplique les libellés, contrôle les fichiers MP3 avec FFmpeg et FFprobe, puis enregistre chaque résultat et son coût lorsqu’il est transmis. La reprise ignore les prises déjà indexées. Les originaux restent disponibles.
-3. Écouter chaque nouvelle piste et vérifier l’article, la clarté, l’accent, le volume et la correspondance entre le mot, le bouton et le QR. Lancer `npm run audio:index`, `node --test scripts/test-elevenlabs-vocabulaire.mjs` et `node tests/grammar/fle-dossier.mjs`. Publier ensemble les MP3 du thème, l’index et le catalogue mis à jour.
+3. Écouter chaque nouvelle piste et vérifier l’article, la clarté, l’accent, le volume et la correspondance entre le mot et le fichier archivé. Lancer `npm run audio:index`, `node --test scripts/test-elevenlabs-vocabulaire.mjs` et `node tests/grammar/fle-dossier.mjs`. Publier ensemble les MP3 du thème, l’index et le catalogue mis à jour.
 
 ### Interprétation et génération avec ElevenLabs V4
 

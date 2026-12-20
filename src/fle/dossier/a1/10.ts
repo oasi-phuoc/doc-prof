@@ -396,7 +396,7 @@ export const lesson10 = {
     example: "C’est du coton.",
     transfer: "Demande le même pull dans une autre couleur en précisant la matière.",
     model: "Je cherche ce pull en coton. Vous l’avez en rouge ?",
-    check: ["Je reconnais les six mots sur les images.", "Je pose la question « C’est quelle matière ? »", "Je peux demander la matière d’un vêtement."],
+    check: ["Je reconnais les mots sur les images.", "Je pose la question « C’est quelle matière ? »", "Je peux demander la matière d’un vêtement."],
     readings: [
       [
         "Étiquette de vente",

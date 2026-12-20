@@ -287,7 +287,7 @@ export const lesson12 = {
     example: "J’en prends trois.",
     transfer: "Demande deux viennoiseries et dis quand tu passes.",
     model: "Je voudrais une brioche et un croissant. Je passe à sept heures.",
-    check: ["Je reconnais les six mots sur les images.", "Je pose la question « Combien en voulez-vous ? »", "Je peux vérifier une commande."],
+    check: ["Je reconnais les mots sur les images.", "Je pose la question « Combien en voulez-vous ? »", "Je peux vérifier une commande."],
     readings: [
       [
         "Réservation",

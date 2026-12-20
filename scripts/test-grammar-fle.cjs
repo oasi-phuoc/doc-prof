@@ -1445,8 +1445,8 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       }
       const content = chapter(unit)
       assert.equal(content.title, title)
-      assert.equal(words.length, 6)
-      assert.deepEqual(themeAudio[selected[0]], words.map(w => [w.word, w.image, w.audio]))
+      assert.equal(words.length, lesson.level === 'A1' ? 12 : 6)
+      assert.deepEqual(themeAudio[selected[0]], words.slice(0,6).map(w => [w.word, w.image, w.audio]))
       assert.equal(new Set(cards.map(c => c.word)).size, cards.length)
       for (const c of cards) for (const src of [c.image, c.audio]) {
         assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
@@ -1485,7 +1485,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
           }
         }
       }
-      const extra = [...words, cards[6]]
+      const extra = [...words.slice(0,6), cards[6]]
       const counts = list => plan(lesson, unit, { part:'all', words:list })
         .filter(s => s.part === 'lexique' || s.part === 'vocabulaire').map(s => s.part)
       assert.deepEqual(counts(extra), ['lexique','vocabulaire','vocabulaire','vocabulaire'])

@@ -61,7 +61,7 @@ try {
       assert.notEqual(application,task)
       assert.ok((await part('lexique').innerText()).includes(word))
       const images = part('lexique').locator('img')
-      assert.equal(await images.count(),6)
+      assert.equal(await images.count(),12)
       await images.evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())))
       assert.ok(await images.evaluateAll(imgs=>imgs.every(i=>i.src.endsWith('.webp') && i.naturalWidth > 0)))
       const link = part('CO').locator('.fle-listen a')

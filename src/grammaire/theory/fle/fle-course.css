@@ -17,7 +17,7 @@ body:has(.fle-modal[open]) { overflow: hidden; }
 .fle-toolbar :is(.fle-title,.fle-pager,.fle-switch) { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .fle-title strong { font-size: 21px; }
 .fle-toolbar .fle-switch button { flex: 1; text-align: center; }
-.fle-word-audio, .fle-toolbar nav { display: grid; gap: 4px; }
+.fle-toolbar nav { display: grid; gap: 4px; }
 .fle-toolbar label { display: grid; gap: 4px; font-weight: bold; }
 .fle-toolbar select { width: 100%; min-width: 0; font-weight: normal; }
 .fle-toolbar p { margin: 0; color: #444c60; }

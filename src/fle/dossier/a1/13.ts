@@ -312,7 +312,7 @@ export const lesson13 = {
     example: "Je vais chez la dentiste. J’ai rendez-vous chez madame Rey.",
     transfer: "Confirme le contrôle de Sami à la dentiste.",
     model: "Bonjour madame Rey. Sami vient jeudi à quatorze heures.",
-    check: ["Je reconnais les six mots sur les images.", "Je pose la question « Qui vous reçoit ? »", "Je peux identifier un professionnel de santé."],
+    check: ["Je reconnais les mots sur les images.", "Je pose la question « Qui vous reçoit ? »", "Je peux identifier un professionnel de santé."],
     readings: [
       [
         "Carte de rendez-vous",
@@ -391,7 +391,7 @@ export const lesson13 = {
     example: "Je vais au centre de soins. J’ai rendez-vous chez le médecin.",
     transfer: "Explique à un ami où aller pour attendre le médecin.",
     model: "Monte au premier étage. Attends à droite de l’ascenseur.",
-    check: ["Je reconnais les six mots sur les images.", "Je pose la question « Où est le cabinet ? »", "Je peux me repérer dans un centre de soins."],
+    check: ["Je reconnais les mots sur les images.", "Je pose la question « Où est le cabinet ? »", "Je peux me repérer dans un centre de soins."],
     readings: [
       [
         "Panneau du centre",

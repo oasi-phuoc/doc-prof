@@ -203,6 +203,11 @@ try {
       assert.deepEqual(overflow,[])
       for (let n=sequence.indexOf('PO'); n<sequence.length; n++) await show(n)
       await show(1)
+      if (level === 'A1') {
+        const count = page.getByRole('spinbutton', {name:'Nombre de mots', exact:true})
+        assert.equal(await count.inputValue(),'12')
+        await count.fill('6')
+      }
       await click('+ Ajouter un mot')
       await pick('Banque du sous-thème',extra)
       await click('Appliquer')

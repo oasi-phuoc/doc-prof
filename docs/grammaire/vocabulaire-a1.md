@@ -4,7 +4,7 @@ Le parcours concerne les 24 leçons et leurs 81 sous-thèmes. La même numérota
 
 ## Préparer une séance
 
-Dans le générateur, choisir **FLE A1**, le thème et le sous-thème. Ouvrir **Parcours de vocabulaire**, garder les six mots de départ ou modifier la sélection. Le parcours complet propose toutes les activités compatibles dans l’ordre ci-dessous. Pour une séance courte, choisir une durée de travail adaptée, sélectionner des activités et régler les aides. Générer, contrôler le corrigé, puis imprimer. Les dossiers ordinaires, les cartes et les exercices individuels restent disponibles.
+Dans le générateur, choisir **FLE A1**, le thème et le sous-thème. Ouvrir **Parcours de vocabulaire**, garder les douze mots de départ ou modifier la sélection. Le réglage **Nombre de mots** permet de réduire ou d’augmenter la liste. **Rétablir le lexique** remet les douze cartes. Chaque sous-thème contient aussi des mots de révision. La liste de départ privilégie les illustrations distinctes. Le parcours complet propose toutes les activités compatibles dans l’ordre ci-dessous. Pour une séance courte, choisir une durée de travail adaptée, sélectionner des activités et régler les aides. Générer, contrôler le corrigé, puis imprimer. Les dossiers ordinaires, les cartes et les exercices individuels restent disponibles.
 
 Présenter les images et prononcer les mots. Les cartes affichent les mots avec ou sans enregistrement, sans lecteur ni QR code. Les pistes de compréhension orale restent disponibles. Pour les activités 09, 42, 43, 46 et 48, le professeur lit les mots dans l’ordre du corrigé. Passer ensuite de la reconnaissance au rappel sans modèle. Dans le corrigé, une production personnelle reçoit un exemple ou des critères de réussite. Les élèves peuvent proposer d’autres formulations correctes.
 
@@ -35,29 +35,29 @@ Présenter les images et prononcer les mots. Les cartes affichent les mots avec 
 
 Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans les sous-thèmes de la leçon. La répétition d’un exercice sur plusieurs pages compte une seule fois. Les numéros suivent le menu, indépendamment des identifiants historiques.
 
-| Leçon | Sous-thèmes | Six mots de départ | Banque entière |
+| Leçon | Sous-thèmes | Douze mots de départ | Banque entière |
 | --- | ---: | ---: | ---: |
-| A1.1 · Faire connaissance | 3 | 44–47 | 45–49 |
-| A1.2 · Parler de sa famille | 3 | 42–49 | 49 |
+| A1.1 · Faire connaissance | 3 | 45–49 | 45–49 |
+| A1.2 · Parler de sa famille | 3 | 49 | 49 |
 | A1.3 · Décrire une personne | 1 | 47 | 47 |
-| A1.4 · Le temps | 3 | 36–47 | 37–48 |
-| A1.5 · Les invitations | 2 | 46–48 | 48 |
-| A1.6 · J’habite dans un appartement. | 3 | 46 | 46–49 |
-| A1.7 · Ça ne marche pas ! | 3 | 46–49 | 47–49 |
-| A1.8 · Respectons notre immeuble ! | 5 | 41–47 | 47–49 |
-| A1.9 · Le cours commence à quelle heure ? | 5 | 46–47 | 47 |
-| A1.10 · Je me couche tôt. | 5 | 38–47 | 46–48 |
-| A1.11 · C’est une collègue sérieuse. | 3 | 40–48 | 40–48 |
-| A1.12 · Ça me plaît ! | 6 | 36–46 | 43–47 |
-| A1.13 · Je suis végétarien ! | 3 | 46–48 | 46–48 |
-| A1.14 · Une tarte pour combien ? | 4 | 46–49 | 46–49 |
-| A1.15 · Mon corps | 2 | 44–46 | 47 |
-| A1.16 · Chez le médecin | 5 | 45–48 | 46–49 |
-| A1.17 · À la pharmacie | 5 | 46–49 | 46–49 |
-| A1.18 · Quel bus va à la mairie ? | 3 | 46–47 | 46–47 |
-| A1.19 · Tu vas où ? | 4 | 46–47 | 47–49 |
-| A1.20 · J’ai un vol pour Bruxelles. | 3 | 45–47 | 46–47 |
-| A1.21 · On voudrait réserver pour 2 nuits. | 4 | 45–47 | 45–47 |
-| A1.22 · La météo | 1 | 47 | 48 |
-| A1.23 · Les activités sportives | 1 | 46 | 47 |
-| A1.24 · On va voir ce spectacle ? | 4 | 45–48 | 46–49 |
+| A1.4 · Le temps | 3 | 37–48 | 47–48 |
+| A1.5 · Les invitations | 2 | 48–50 | 48–50 |
+| A1.6 · J’habite dans un appartement. | 3 | 46–47 | 46–49 |
+| A1.7 · Ça ne marche pas ! | 3 | 47–49 | 47–49 |
+| A1.8 · Respectons notre immeuble ! | 5 | 47–50 | 47–50 |
+| A1.9 · Le cours commence à quelle heure ? | 5 | 47 | 47 |
+| A1.10 · Je me couche tôt. | 5 | 47–48 | 47–48 |
+| A1.11 · C’est une collègue sérieuse. | 3 | 41–49 | 47–49 |
+| A1.12 · Ça me plaît ! | 6 | 46–48 | 46–48 |
+| A1.13 · Je suis végétarien ! | 3 | 46–48 | 47–48 |
+| A1.14 · Une tarte pour combien ? | 4 | 47–49 | 47–49 |
+| A1.15 · Mon corps | 2 | 47 | 47 |
+| A1.16 · Chez le médecin | 5 | 47–49 | 47–49 |
+| A1.17 · À la pharmacie | 5 | 47–50 | 47–50 |
+| A1.18 · Quel bus va à la mairie ? | 3 | 46–47 | 47 |
+| A1.19 · Tu vas où ? | 4 | 47–49 | 47–49 |
+| A1.20 · J’ai un vol pour Bruxelles. | 3 | 47 | 47 |
+| A1.21 · On voudrait réserver pour 2 nuits. | 4 | 46–47 | 46–49 |
+| A1.22 · La météo | 1 | 48 | 48 |
+| A1.23 · Les activités sportives | 1 | 47 | 47 |
+| A1.24 · On va voir ce spectacle ? | 4 | 47–50 | 47–50 |

@@ -5,7 +5,9 @@ import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
 import { illustrated } from '../vocabulaire/cartes'
 import { classList } from '../vocabulaire/identite'
-import type { Course } from '@/grammaire/theory/fle/course'
+import revisions from './revisions-a1.json'
+import gallery from './galerie-a1.json'
+import { courses, type Course } from '@/grammaire/theory/fle/course'
 import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
 import { familyCards } from '../vocabulaire/famille-cartes'
 import { isTask, type PracticeUnit } from './pratique'
@@ -118,7 +120,7 @@ export function chapter(unit: string) {
   return intro[unit as Intro] as typeof intro[Intro] | undefined
 }
 
-export function vocabulary(lesson: Course, unit: string): Word[] {
+function coreWords(lesson: Course, unit: string): Word[] {
   const theme = themeFor(unit)
   if (theme) return theme.cards.slice(0, 6)
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
@@ -165,8 +167,8 @@ export function vocabulary(lesson: Course, unit: string): Word[] {
 
 // La banque est propre au sous-thème. Les cartes du dossier passent en premier
 // pour conserver leurs images, leurs enregistrements et leurs indices.
-export function wordBank(lesson: Course, unit: string): Word[] {
-  const defaults = vocabulary(lesson, unit)
+function originalBank(lesson: Course, unit: string): Word[] {
+  const defaults = coreWords(lesson, unit)
   const theme = themeFor(unit)
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)
   function extras(): Word[] {
@@ -199,6 +201,44 @@ export function wordBank(lesson: Course, unit: string): Word[] {
 }
 
 export const wordsPerPage = 12
+const reviewLists = new Map(Object.entries(revisions))
+let referenceCards: Map<string,Word> | undefined
+
+// Retrouver les cartes d’origine par libellé, sans dupliquer les chemins des médias.
+function reviewCards() {
+  if (!referenceCards) {
+    const cards = new Map<string,Word>()
+    for (const lesson of courses.filter(c => c.level === 'A1')) {
+      for (const [unit] of unitTitles('fle-' + lesson.id)) {
+        for (const card of originalBank(lesson,unit)) {
+          if (!cards.has(card.word)) cards.set(card.word,card)
+        }
+      }
+    }
+    for (const [word,file] of Object.entries(gallery)) {
+      cards.set(word,{word,image:'/lib/images/vocabulaire/' + file + '.webp'})
+    }
+    referenceCards = cards
+  }
+  return referenceCards
+}
+
+export function wordBank(lesson: Course, unit: string): Word[] {
+  const bank = originalBank(lesson,unit)
+  const more = lesson.level === 'A1' && reviewLists.get(unit)
+  if (!more) return bank
+  const cards = reviewCards()
+  return [...bank,...more.flatMap(label => cards.get(label) ?? [])]
+}
+
+export function vocabulary(lesson: Course, unit: string): Word[] {
+  if (lesson.level !== 'A1') return coreWords(lesson,unit)
+  const bank = wordBank(lesson,unit)
+  // Certaines cartes de parenté partagent le même portrait. Les garder dans
+  // la banque, mais prendre douze illustrations différentes pour la découverte.
+  return bank.filter((card,i) => bank.findIndex(c => c.image === card.image) === i).slice(0,wordsPerPage)
+}
+
 export function resizeWords(words: Word[], pool: Word[], count: number) {
   const selected = new Set(words.map(w => w.word.toLocaleLowerCase('fr')))
   const more = pool.filter(w => !selected.has(w.word.toLocaleLowerCase('fr')))
@@ -210,7 +250,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const words = options.words?.length ? options.words : defaults
   if (options.training && lesson.level === 'A1' && objectives.has(unit)) return trainingPlan(words, options.training)
   const pages = Math.ceil(words.length / wordsPerPage)
-  const complete = defaults.every(item => words.some(w => w.word === item.word))
+  const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)
   // Les anciens documents en situation sont aussi proposés séparément.
   // Dans la fiche générée, seules ces applications demandent exactement
@@ -231,7 +271,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
       ...(part === 'lexique' && index === pages && { map: true }),
       ...(part === 'vocabulaire' && index >= pages && {
         practice: index === pages ? 'words' : 'task',
-        ...(selected && (index === pages || !boundTask || !complete || words.length !== defaults.length)
+        ...(selected && (index === pages || !boundTask || !complete)
           && { adapted: true }),
         ...(complete && index === count - 1 && application && { application }),
       }),
