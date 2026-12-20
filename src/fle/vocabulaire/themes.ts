@@ -9,11 +9,11 @@ const letterBox = card('la boîte aux lettres', 'argent-administration/boîte-au
 const corridor = card('le couloir', 'maison/couloir')
 const book = card('le livre', 'ecole-bureau/livre')
 const classroom = card('la salle de classe', 'ecole-bureau/salle-de-classe')
-const pen = card('le stylo', 'ecole-bureau/stylo')
+const pen = illustrated('stylo', 'ecole-bureau/stylo')
 const notebook = card('le cahier', 'ecole-bureau/cahier')
 
 const agenda = illustrated('agenda', 'ecole-bureau/agenda')
-const library = card('la bibliothèque', 'tcf/co/bg/bibliotheque', 'loisirs/bibliotheque')
+const library = illustrated('bibliotheque', 'loisirs/bibliotheque')
 
 // Les six premières cartes alimentent la fiche et les exercices en situation.
 // Les suivantes sont disponibles dans le sélecteur du même sous-thème.
@@ -88,7 +88,7 @@ export const themes: Record<Unit, Theme> = {
       card('le biscuit', 'desserts/biscuit'),
       card('le croissant', 'aliments/croissant'),
       card('la grenadine', 'boissons/grenadine'),
-      card('le chocolat', 'desserts/chocolat'),
+      illustrated('chocolat', 'desserts/chocolat'),
     ],
   },
   'a1-l03': {
@@ -243,7 +243,7 @@ export const themes: Record<Unit, Theme> = {
     title: 'Les règles de la classe',
     cards: [
       classroom, card('lever la main', 'actions/lever-la-main'), card('le téléphone portable', 'technologie/telephone-portable'),
-      book, card('le tableau blanc', 'ecole-bureau/tableau-blanc'), card('le casier', 'ecole-bureau/casier'),
+      book, illustrated('tableau-blanc', 'ecole-bureau/tableau-blanc'), card('le casier', 'ecole-bureau/casier'),
       card('l’élève', 'ecole-bureau/élève'), pen, notebook, card('la chaise', 'maison/chaise'),
     ],
   },
@@ -259,8 +259,8 @@ export const themes: Record<Unit, Theme> = {
   campus: {
     title: 'Se repérer dans l’école',
     cards: [
-      card('l’école', 'ville/école'), card('l’université', 'ville/université'), classroom,
-      library, card('la cantine', 'tcf/co/bg/cantine', 'ecole-bureau/cantine'), card('le gymnase', 'ville/gymnase'),
+      card('l’école', 'ville/école'), illustrated('universite', 'ville/université'), classroom,
+      library, card('la cantine', 'tcf/co/bg/cantine', 'ecole-bureau/cantine'), illustrated('gymnase', 'ville/gymnase'),
       corridor, card('l’escalier', 'maison/escalier', 'objets/escalier'), card('l’ascenseur', 'maison/ascenseur'),
     ],
   },
@@ -268,7 +268,7 @@ export const themes: Record<Unit, Theme> = {
     title: 'Le matériel et les consignes',
     cards: [
       illustrated('trousse', 'ecole-bureau/trousse'), pen, illustrated('crayon', 'ecole-bureau/crayon'),
-      card('la gomme', 'ecole-bureau/gomme'), card('la feuille de papier', 'ecole-bureau/feuille-de-papier'),
+      illustrated('gomme', 'ecole-bureau/gomme'), card('la feuille de papier', 'ecole-bureau/feuille-de-papier'),
       illustrated('classeur', 'ecole-bureau/classeur'), illustrated('intercalaire', 'ecole-bureau/intercalaire'),
       card('le sac', 'grammaire/fle/lexique/sac', 'ecole/sac-a-dos'), notebook, book, card('le compas', 'ecole-bureau/compas'),
     ],
@@ -276,7 +276,7 @@ export const themes: Record<Unit, Theme> = {
   devoirs: {
     title: 'Les devoirs et les examens',
     cards: [
-      card('les devoirs', 'ecole-bureau/devoirs'), notebook, book,
+      illustrated('devoirs', 'ecole-bureau/devoirs'), notebook, book,
       card('le dictionnaire', 'ecole-bureau/dictionnaire', 'ecole/dictionnaire'),
       card('l’examen', 'ecole-bureau/examen'), card('le diplôme', 'ecole-bureau/diplôme'),
       card('le surligneur', 'ecole-bureau/surligneur'), agenda, library,
@@ -317,7 +317,7 @@ export const themes: Record<Unit, Theme> = {
       card('le dentifrice', 'hygiene/dentifrice', 'sante/dentifrice'),
       card('le lavabo', 'hygiene/lavabo'),
       card('l’oreiller', 'maison/oreiller'),
-      card('la couverture', 'maison/couverture'),
+      illustrated('couverture', 'maison/couverture'),
     ],
   },
   'a1-l08': {
@@ -346,7 +346,7 @@ export const themes: Record<Unit, Theme> = {
       card('le poisson', 'aliments/poisson'),
       card('le repas', 'aliments/repas', 'nourriture/repas'),
       card('la confiture', 'aliments/confiture'),
-      card('le pain', 'aliments/pain'),
+      illustrated('pain', 'aliments/pain'),
       card('le café au lait', 'boissons/café-au-lait'),
     ],
   },

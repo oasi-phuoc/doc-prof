@@ -1,6 +1,7 @@
 import { fleActivity, fleTypes, type FleActivity } from '../catalog'
 import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
+import { illustrated } from '../vocabulaire/cartes'
 import { classList } from '../vocabulaire/identite'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
@@ -132,6 +133,7 @@ export function vocabulary(lesson: Course, unit: string): Word[] {
   if (unit === 'monVisage') return ['les yeux', 'le nez', 'la bouche', 'l’oreille', 'la joue', 'le menton']
     .map((word, i) => {
       const file = ['yeux', 'nez', 'bouche', 'oreille', 'joue', 'menton'][i]
+      if (file === 'oreille') return illustrated('oreille', 'corps/oreille')
       return { word, image: '/lib/images/vocabulaire/corps/' + file + '.webp',
         audio: '/lib/audio/vocabulaire/' + (i === 0 ? 'objets/' : 'corps/') + file + '.mp3' }
     })

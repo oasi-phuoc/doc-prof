@@ -6,8 +6,8 @@ export const lesson13 = {
   "a1-l13": {
     title: "Dire où on a mal",
     cards: [
-      card("le genou", 'grammaire/fle/parcours/a2-mot-genou', 'corps/genou'),
-      card("l’oreille", 'fle/parcours/sante-oreille', 'corps/oreille'),
+      illustrated('genou', 'corps/genou'),
+      illustrated('oreille', 'corps/oreille'),
       card("la main", 'grammaire/fle/parcours/a2-mot-main', 'corps/main'),
       card("la tête", 'grammaire/fle/parcours/a2-mot-tete', 'sante/tete'),
       card("le dos", 'grammaire/fle/parcours/a2-mot-dos', 'corps/dos'),
@@ -95,14 +95,14 @@ export const lesson13 = {
   "consultation": {
     title: "Déplacer un rendez-vous médical",
     cards: [
-      card("le médecin", 'grammaire/fle/parcours/a2-mot-medecin', 'sante/medecin'),
+      illustrated('medecin', 'sante/medecin'),
       illustrated('rendez-vous', 'sante/rendez-vous'),
-      card("la carte d’assurance", 'grammaire/fle/parcours/a2-mot-carte-dassurance', 'sante/carte-d-assurance'),
+      illustrated('carte-dassurance', 'sante/carte-d-assurance'),
       illustrated('toux', 'sante/toux'),
       illustrated('rhume', 'sante/rhume'),
-      card("le thermomètre", 'grammaire/fle/parcours/a2-mot-thermometre', 'sante/thermometre'),
-      card("l’infirmière", 'metiers/infirmière', 'sante/infirmière'),
-      card("le genou", 'grammaire/fle/parcours/a2-mot-genou', 'corps/genou'),
+      illustrated('thermometre', 'sante/thermometre'),
+      illustrated('infirmiere', 'sante/infirmière'),
+      illustrated('genou', 'corps/genou'),
       card("la tête", 'grammaire/fle/parcours/a2-mot-tete', 'sante/tete'),
       card("le ventre", 'sante/anatomie/texte/transparent/ventre-03', 'corps/ventre'),
       card("le dos", 'grammaire/fle/parcours/a2-mot-dos', 'corps/dos'),

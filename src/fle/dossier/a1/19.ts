@@ -94,8 +94,8 @@ export const lesson19 = {
   "meteo": {
     title: "Quel temps fait-il ?",
     cards: [
-      card("la pluie", 'grammaire/fle/parcours/a2-mot-pluie', 'meteo/pluie'),
-      card("le soleil", 'grammaire/fle/parcours/a2-mot-soleil', 'meteo/soleil'),
+      illustrated('pluie', 'meteo/pluie'),
+      illustrated('soleil', 'meteo/soleil'),
       card("le vent", 'grammaire/fle/parcours/a2-mot-vent', 'meteo/vent'),
       card("la neige", 'grammaire/fle/parcours/a2-mot-neige', 'meteo/neige'),
       card("le brouillard", 'grammaire/fle/parcours/a2-mot-brouillard', 'meteo/brouillard'),
@@ -186,7 +186,7 @@ export const lesson19 = {
       card('l’automne', 'temps-calendrier/automne'),
       card('l’hiver', 'temps-calendrier/hiver'),
       card('la neige', 'meteo/neige'),
-      card('le soleil', 'meteo/soleil'),
+      illustrated('soleil', 'meteo/soleil'),
       illustrated('saison', 'journee/saison'),
     ],
     goal: 'Je peux dire quand pratiquer une activité et proposer une autre saison.',

@@ -1,4 +1,4 @@
-import { card } from '../../vocabulaire/cartes'
+import { card, illustrated } from '../../vocabulaire/cartes'
 import type { Task } from '../pratique'
 import type { Unit } from './index'
 
@@ -7,7 +7,7 @@ export const body = {
     title: 'Les parties du corps',
     cards: [
       card('le bras', 'corps/bras'), card('la main', 'corps/main'), card('le dos', 'corps/dos'),
-      card('la jambe', 'corps/jambe'), card('le genou', 'corps/genou'), card('le pied', 'corps/pied'),
+      card('la jambe', 'corps/jambe'), illustrated('genou', 'corps/genou'), card('le pied', 'corps/pied'),
       card('la tête', 'corps/tête', 'sante/tete'), card('le cou', 'corps/cou'),
       card('l’épaule', 'corps/épaule', 'sante/epaule'), card('le ventre', 'corps/ventre'),
       card('le coude', 'corps/coude'), card('le poignet', 'corps/poignet'),

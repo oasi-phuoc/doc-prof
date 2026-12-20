@@ -32,7 +32,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
   const recap = words.map(w => w.word).join('　·　')
   const name = first?.title ?? lesson.title
   const goal = first?.goal ?? lesson.goal
-  const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue } = drawContent(lesson, face)
+  const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
   const track = listening(unit, options.track)
   const grammar = first?.heading ?? sheet.titre
@@ -136,7 +136,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           : <section><h3>À deux</h3><p>{lesson.roles}</p></section>}
         <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && dialogue) && <Lines count={4}/>}</section>
         {correction && (dialogue ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>
-          {dialogue.map((line,i) => <p key={i}><b>{'AB'[i%2]}　</b>{line}</p>)}
+          {dialogue.map((line,i) => <p key={i}><b>{speakers[i%2]}　</b>{line}</p>)}
         </section> : <p className="fd-key">{model}</p>)}
         <p className="fd-note">{transfer}</p>
       </>

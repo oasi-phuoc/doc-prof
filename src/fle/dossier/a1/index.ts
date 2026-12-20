@@ -18,7 +18,6 @@ import { lesson20 } from './20'
 export type Unit = Lesson & {
   cards: ReturnType<typeof card>[]
   material: string
-  dialogue: string[]
   readings: [Text, Text]
 }
 

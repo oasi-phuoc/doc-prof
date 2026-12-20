@@ -1348,10 +1348,6 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       for (const c of cards) for (const src of [c.image, c.audio]) {
         assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
       }
-      if (content.dialogue) {
-        assert.ok(content.dialogue.length >= 10 && content.dialogue.length <= 16, unit)
-        assert.ok(content.dialogue.every(line => line.trim().length > 0))
-      }
       assert.equal(content.practice.length, 4)
       assert.equal(content.exercises.length, 5)
       for (const [text, answer, wrong] of content.exercises) {
@@ -1373,11 +1369,6 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
           const student = render(false)
           const key = render(true)
           assert.doesNotMatch(student, /undefined|Corrigé|☑/)
-          if (step.part === 'PO' && content.dialogue) {
-            assert.doesNotMatch(student, /fd-dialogue/)
-            assert.match(key, /fd-dialogue/)
-            assert.equal((key.match(/<b>[AB]\s*<\/b>/g) ?? []).length, content.dialogue.length)
-          }
           if (step.application) {
             assert.doesNotMatch(student, /fd-key/)
             assert.match(key, /fd-key/)
@@ -1405,11 +1396,12 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
   const { buildWorksheets } = load(root + '/src/math/generate')
   const { lessonActivities } = load(root + '/src/fle/curriculum')
   const { fleTypes } = load(root + '/src/fle/catalog')
-  const { vocabulary, unitFor, unitTitles, wordBank } = load(root + '/src/fle/dossier/parcours')
+  const { chapter, vocabulary, unitFor, unitTitles, wordBank } = load(root + '/src/fle/dossier/parcours')
   const { writing } = load(root + '/src/fle/dossier/ecrits')
   const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
   const { Dossier } = load(root + '/src/fle/dossier/Dossier')
   const texts = new Set()
+  const dialogues = new Set()
   const illustrated = new Set()
   for (const lesson of courses) {
     const domain = lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
@@ -1444,6 +1436,18 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
         const render = correction => renderToStaticMarkup(React.createElement(Dossier, {lesson,face,correction}))
         const sheet = render(false)
         assert.doesNotMatch(sheet,/undefined|Corrigé|☑/)
+        if (lesson.level === 'A1' && face.part === 'PO') {
+          const { dialogue } = chapter(unit)
+          assert.ok(dialogue.length >= 10 && dialogue.length <= 16, unit)
+          assert.ok(dialogue.every(line => line.trim().length > 0), unit)
+          assert.ok(!dialogues.has(dialogue.join(' ')), unit)
+          dialogues.add(dialogue.join(' '))
+          assert.doesNotMatch(sheet, /fd-dialogue/, unit)
+          const key = render(true)
+          assert.match(key, /fd-dialogue/, unit)
+          const speakers = Array.from(key.matchAll(/<b>([AB])\s*<\/b>/g), match => match[1])
+          assert.deepEqual(speakers, dialogue.map((_, i) => 'AB'[i % 2]), unit)
+        }
         if (face.part === 'CO') {
           assert.match(sheet,/data-tcf-id=/)
           assert.match(render(true),/☑/)
@@ -1494,6 +1498,56 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
   }
   assert.equal(illustrated.size, Object.keys(require('../src/fle/dossier/trios.json')).length)
   assert.equal(texts.size, Object.keys(tracks).length * 2)
+})
+
+test('FLE A1 · inverser les rôles garde le dialogue et change les lettres des interlocuteurs', () => {
+  const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+  const { chapter } = load(root + '/src/fle/dossier/parcours')
+  const lesson = courses.find(c => c.id === 'a1-l07')
+  const face = { unit: 'campus', part: 'PO', index: 0, count: 1, options: { part: 'PO', draw: 1 } }
+  const { roles, dialogue } = chapter(face.unit)
+  const render = correction => renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
+  const sheet = render(false)
+  assert.ok(sheet.includes(roles[1]) && sheet.indexOf(roles[1]) < sheet.indexOf(roles[0]))
+  assert.doesNotMatch(sheet, /fd-dialogue/)
+  const key = render(true)
+  const turns = Array.from(key.matchAll(/<b>([AB])\s*<\/b>([^<]+)<\/p>/g), match => match.slice(1))
+  assert.deepEqual(turns, dialogue.map((line, i) => ['BA'[i % 2], line]))
+})
+
+test('FLE A1 · les illustrations du lexique sont proposées avec leur mot et leur audio', () => {
+  const { unitTitles, wordBank } = load(root + '/src/fle/dossier/parcours')
+  const labels = require('../src/fle/dossier/illustrations.json')
+  const expected = {
+    vieClasse: ['tableau-blanc', 'stylo'],
+    campus: ['universite', 'bibliotheque', 'gymnase'],
+    materiel: ['gomme'],
+    devoirs: ['devoirs'],
+    rituels: ['couverture'],
+    troisRepas: ['pain'],
+    patisseries: ['tartelette', 'gaufre', 'macaron', 'flan'],
+    viennoiseries: ['brioche', 'pain-au-chocolat', 'chocolat', 'boulanger'],
+    monCorps: ['genou'],
+    monVisage: ['oreille'],
+    consultation: ['medecin', 'carte-dassurance', 'thermometre', 'infirmiere'],
+    soignants: ['dentiste', 'stethoscope'],
+    centres: ['salle-dattente', 'ambulance'],
+    paysages: ['montagne', 'lac', 'foret'],
+    meteo: ['pluie', 'soleil'],
+    artistes: ['pianiste', 'violoniste', 'chanteur', 'danseur'],
+  }
+  for (const [unit, ids] of Object.entries(expected)) {
+    const lesson = courses.find(l => l.level === 'A1' && unitTitles('fle-' + l.id)?.some(([id]) => id === unit))
+    const pool = wordBank(lesson, unit)
+    for (const id of ids) {
+      const word = pool.find(card => card.word === labels[id])
+      assert.ok(word, unit + ' / ' + id)
+      assert.equal(word.image, '/lib/images/grammaire/fle/lexique/' + id + '.webp')
+      const bytes = fs.readFileSync(root + '/public' + word.image)
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+      assert.ok(fs.statSync(root + '/public' + word.audio).size > 500, word.audio)
+    }
+  }
 })
 
 test('FLE · les pages de mots du même dossier partagent la sélection, chaque exercice garde son tirage', () => {

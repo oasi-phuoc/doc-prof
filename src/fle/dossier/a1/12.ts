@@ -79,7 +79,7 @@ export const lesson12 = {
       card("le lait", 'grammaire/fle/parcours/a2-mot-lait', 'boissons/lait'),
       card("la balance de cuisine", 'electromenager/balance-de-cuisine'),
       card("le batteur", 'electromenager/batteur'),
-      card("le chocolat", 'grammaire/fle/parcours/a2-mot-chocolat', 'desserts/chocolat'),
+      illustrated('chocolat', 'desserts/chocolat'),
       card("la crème", 'aliments/creme'),
       illustrated('confiture', 'aliments/confiture'),
     ],

@@ -186,7 +186,7 @@ export const lesson18 = {
       card('le fauteuil', 'maison/fauteuil'),
       card('l’oreiller', 'maison/oreiller'),
       card('le miroir', 'maison/miroir'),
-      card('la couverture', 'maison/couverture'),
+      illustrated('couverture', 'maison/couverture'),
     ],
     goal: 'Je peux situer un objet oublié dans une chambre.',
     situation: 'Tu as quitté ton hôtel à Loèche-les-Bains. Dans le car, tu ne trouves plus tes lunettes. Appelle la réception.',
@@ -258,9 +258,9 @@ export const lesson18 = {
   'paysages': {
     title: 'Explorer les paysages suisses',
     cards: [
-      card('la montagne', 'nature/montagne'),
-      card('le lac', 'nature/lac'),
-      card('la forêt', 'nature/forêt'),
+      illustrated('montagne', 'nature/montagne'),
+      illustrated('lac', 'nature/lac'),
+      illustrated('foret', 'nature/forêt'),
       card('la rivière', 'nature/rivière'),
       card('le glacier', 'grammaire/fle/parcours/a2-mot-glacier', 'nature/glacier'),
       card('la colline', 'nature/colline'),

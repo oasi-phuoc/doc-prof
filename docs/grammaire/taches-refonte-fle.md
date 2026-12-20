@@ -35,6 +35,12 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 - [x] **A1.23 · Les activités sportives** — Proposer une activité sportive
 - [x] **A1.24 · On va voir ce spectacle ?** — Inviter à un spectacle · Organiser une visite au musée · Trouver le lieu de la sortie · Rencontrer les artistes
 
+### Dialogues et cartes des 81 dossiers A1
+
+Les 81 corrigés de production orale proposent chacun un dialogue modèle de 10 ou 12 répliques. Les élèves disposent de la situation et des deux rôles. Si les rôles sont inversés pour rejouer la même scène, les lettres A et B changent aussi dans le corrigé. Les modèles écrits sont distincts des enregistrements de compréhension orale.
+
+Les 36 illustrations WebP de la galerie sont associées à 63 cartes dans 31 sous-thèmes. Pour choisir une carte en dehors des six mots de départ, ouvrir **Modifier les mots à apprendre**, puis **Choisir dans la banque du sous-thème**. Par exemple, dans **Rencontrer les artistes**, on peut ajouter le chanteur et le danseur. **Rétablir le lexique** remet les six mots de départ.
+
 ### Bilan du lot transports, voyages, météo, sports et culture
 
 Ce lot couvre les leçons A1.18 à A1.24 et le dossier sur les saisons, désormais dans A1.4. Il comprend 21 dossiers, dont 9 nouveaux parcours et 12 situations complétées. Chaque dossier comprend une page de mise en pratique avec quatre questions, un dialogue de dix répliques dans le corrigé et deux lectures indépendantes. Les 39 écoutes sont des extraits existants du TCF. Les dialogues écrits restent distincts de ces enregistrements.

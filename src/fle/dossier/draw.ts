@@ -20,7 +20,7 @@ export function drawContent(lesson: Course, face: Face) {
   let roles = first?.roles
   const model = first?.example ?? lesson.criteria
   let transfer = first?.transfer ?? lesson.transfer
-  let dialogue = first?.dialogue
+  let speakers = 'AB'
   if (draw && part === 'grammaire' && bank && (lesson.level === 'A2' || bank.pairs)) {
     const test: Draw = { topic, exercise: 'text', avoir: false, seed: draw, selection: {} }
     const rows = bank.practiceRows('text', false)
@@ -35,7 +35,7 @@ export function drawContent(lesson: Course, face: Face) {
       return {
         exercises, situation: scene.intro, roles: [scene.roleA, scene.roleB],
         model: scene.oralModel, transfer: 'Échangez les rôles. Rejouez la scène avec une autre proposition.',
-        picture: scene, dialogue: undefined,
+        picture: scene, dialogue: undefined, speakers,
         reading: {
           genre: document.genre, text: document.text,
           questions: ordered(document.questions, draw).slice(0,reading.questions.length),
@@ -47,7 +47,7 @@ export function drawContent(lesson: Course, face: Face) {
       // Pour les dossiers qui ont un seul dialogue, faire varier le point de départ.
       if (roles && draw % 2) {
         roles = [roles[1], roles[0]]
-        dialogue = undefined
+        speakers = 'BA'
       }
       const exchange = first?.phrases
       if (exchange?.length) {
@@ -66,5 +66,5 @@ export function drawContent(lesson: Course, face: Face) {
     }
     reading.questions = ordered(reading.questions, draw)
   }
-  return { exercises, situation, roles, model, transfer, picture: undefined, dialogue, reading }
+  return { exercises, situation, roles, model, transfer, picture: undefined, dialogue: first?.dialogue, speakers, reading }
 }
