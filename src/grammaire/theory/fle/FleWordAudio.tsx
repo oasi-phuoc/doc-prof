@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
+import { pistesMots } from '@/fle/vocabulaire/voix'
 import type { Course } from './course'
 
 export function FleWordAudio({ words }: Pick<Course, 'words'>) {
   const player = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState('')
   const [error, setError] = useState(false)
-  const clips = words.filter(([, , audio]) => audio)
+  const clips = pistesMots(words)
   if (!clips.length) return null
 
   function listen(src: string) {

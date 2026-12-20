@@ -96,7 +96,7 @@ export function vocabulary(lesson: Course, unit: string): Word[] {
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
   if (unit === 'metiers') return classList.map(p => ({
     word: p.job, image: p.picture, note: p.action,
-    audio: bank.pairs?.find(row => row.word.endsWith(' ' + p.job))?.audio,
+    audio: p.audio,
   }))
   if (unit === 'nationalites') return [0,1,2,3,4,5].map(i => {
     const { word, image, audio, masculine, feminine } = bank.pairs![i]

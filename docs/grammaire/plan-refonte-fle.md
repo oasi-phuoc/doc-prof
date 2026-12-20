@@ -133,7 +133,15 @@ Chaque rôle apporte une information utile. L’élève peut ensuite rejouer la 
 
 Le SDK officiel est installé par `npm ci`. Dans les secrets de l’environnement cloud, associer `ELEVENLABS_API_KEY` au seul domaine `api.elevenlabs.io`. Garder cette clé hors du dépôt, des variables publiques `VITE_*` et des fiches. Avec Node 24.5 ou plus récent, lancer `npm run elevenlabs:check` pour vérifier la connexion. La commande demande uniquement la liste des modèles par `GET /v1/models`. Le droit de lecture des modèles suffit pour ce contrôle. Aucun texte à prononcer n’est transmis.
 
-La génération de nouvelles pistes est en attente. Avant toute reprise, contrôler la disponibilité de la version V4 dans la liste du compte et utiliser l’identifiant exact retourné par l’API. Si elle est absente, conserver les audios existants.
+### Voix de référence pour les mots de vocabulaire
+
+Employer **une seule voix féminine adulte francophone** pour tous les mots, avec une diction claire et naturelle. Privilégier une voix romande disponible. Conserver la même voix pour les niveaux A1 et A2, y compris pour les mots masculins. Lire le mot avec son article quand il apparaît sur la carte. Pour les doublets homophones comme « marié / mariée », prononcer le mot une seule fois. Les dialogues et les écoutes TCF sont hors de ce lot.
+
+Le [script de vocabulaire](../../scripts/elevenlabs-vocabulaire.mjs) utilise le modèle V4 de synthèse en français et les voix féminines francophones du compte. Avant la première prise, vérifier les modèles, les voix et le solde de crédits. La clé doit permettre la lecture des modèles et des voix ainsi que la synthèse vocale. Après la première prise, [l’index](../../src/fle/vocabulaire/voix.json) conserve les identifiants exacts de la voix et du modèle. S’ils deviennent indisponibles, le lot s’arrête. Conserver les pistes existantes pendant la transition.
+
+1. Estimer le lot hors ligne avec `npm run elevenlabs:vocabulaire -- --lesson a1-l01 --lesson a1-l02`. Utiliser `--all` pour recenser tous les dossiers A1 et A2. Ajouter `--missing` pour ne retenir que les cartes dépourvues d’enregistrement.
+2. Après vérification du coût, ajouter `--generate` à la commande de la leçon à traiter. Le script déduplique les libellés, contrôle les fichiers MP3 avec FFmpeg et FFprobe, puis enregistre chaque résultat et son coût lorsqu’il est transmis. La reprise ignore les prises déjà indexées. Les originaux restent disponibles.
+3. Écouter chaque nouvelle piste et vérifier l’article, la clarté, l’accent, le volume et la correspondance entre le mot, le bouton et le QR. Lancer `npm run audio:index`, `node --test scripts/test-elevenlabs-vocabulaire.mjs` et `node tests/grammar/fle-dossier.mjs`. Publier ensemble les MP3 du thème, l’index et le catalogue mis à jour.
 
 ### Interprétation et génération avec ElevenLabs V4
 

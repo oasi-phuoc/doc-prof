@@ -115,7 +115,7 @@ Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1
 ## Images et écoutes
 
 - Appliquer la [charte des images](charte-images-fle.md). Générer une illustration originale par fichier, conserver l’original et exporter le WebP transparent. Pour les cartes, dessiner une composition originale, contrôler chaque nom, chaque frontière utile et la lisibilité sur papier. Le support final des activités est une image WebP. La [carte des cinq voisins](../../public/lib/images/grammaire/fle/identite/suisse-voisins.webp) est un croquis pédagogique, sans échelle. Son original porte l’empreinte SHA-256 `e35077c6680bcd2f7cea9a920351a6610d7cdc4d2f14b9a40fe0e0938d57aa33`.
-- Réutiliser les pistes existantes. La création de nouvelles voix reste reportée. Associer à chaque mot un enregistrement qui correspond à la forme affichée. Une modification du mot retire le lien devenu inexact.
+- Pour le vocabulaire, suivre la [règle de la voix féminine de référence](plan-refonte-fle.md#voix-de-référence-pour-les-mots-de-vocabulaire). Conserver les pistes existantes pour les mots en attente et les écoutes TCF. Associer à chaque mot un enregistrement qui correspond à la forme affichée. Une modification du mot retire le lien devenu inexact.
 - Le QR figure sur la fiche. Le clic lance ou suspend la lecture dans le navigateur. L’export du générateur ajoute une zone de lien PDF sur le QR. Vérifier que le QR et le lien ont la même destination publique.
 
 ## Mise en œuvre et vérification

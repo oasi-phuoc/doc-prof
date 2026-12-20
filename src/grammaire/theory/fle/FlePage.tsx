@@ -1,7 +1,7 @@
 import { Dossier } from '@/fle/dossier/Dossier'
 import { DossierScene } from '@/fle/a2/DossierScene'
 import { isThemePage, themeActivity } from '@/fle/vocabulaire/themes'
-import { Ecoute } from '@/fle/dossier/Ecoute'
+import { EcouteMot } from '@/fle/dossier/Ecoute'
 import { isIdentityPage } from '@/fle/vocabulaire/identite'
 import { IdentityPageView } from '@/fle/vocabulaire/IdentityPage'
 import { HealthSheet } from '@/fle/HealthPage'
@@ -67,7 +67,7 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
         <p>{l.goal}</p>
         <Box title="Regarde les images. Lis les mots.">
           <div className="fle-pictures">{l.words.map(([word, image, audio]) => <figure key={word}>
-            <img src={image} alt={word} /><figcaption>{word}<Ecoute src={audio} label={word}/></figcaption>
+            <img src={image} alt={word} /><figcaption>{word}<EcouteMot src={audio} label={word}/></figcaption>
           </figure>)}</div>
         </Box>
         <Box title="Les mots de la situation"><p>{l.lexicon}</p></Box>

@@ -8,7 +8,7 @@ import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { chapter, parts, vocabulary, type Face, type Word } from './parcours'
 import { writing } from './ecrits'
 import { listening } from './ecoutes'
-import { Ecoute } from './Ecoute'
+import { Ecoute, EcouteMot } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import './dossier.css'
 
@@ -43,7 +43,7 @@ function Cards({ list, words, exercise, correction }: {list: Word[], words: Word
         <p className="fd-clue">{exercise ? w.word.slice(0, 1) + ' ' + '• '.repeat(Math.max(1,w.word.length - 1)) : w.word}</p>}
       {exercise ? <figcaption>{'ABCDEF'[i]}　{correction ?
         <b className="fd-key">{choices.indexOf(w)+1}. {w.word}</b> : '_______'}</figcaption>
-        : <figcaption><div><b>{w.word}</b>{w.note && <p>{w.note}</p>}</div><Ecoute src={w.audio} label={w.word}/></figcaption>}
+        : <figcaption><div><b>{w.word}</b>{w.note && <p>{w.note}</p>}</div><EcouteMot src={w.audio} label={w.word}/></figcaption>}
     </figure>)}</div>
   </>
 }

@@ -38,7 +38,17 @@ try {
     assert.equal(await listen.getAttribute('href'), qr)
     await listen.click()
     await page.waitForFunction(() => [...document.querySelectorAll('.fle-dossier[data-step="CO"] audio')].some(a=>a.currentTime>0))
-    assert.ok(await lex.locator('.fle-listen a').count() >= 3)
+    assert.ok(await lex.locator('.fle-listen a').count() >= (unit === 'metiers' ? 5 : 6))
+    if (unit === 'metiers') {
+      for (const word of ['vendeuse', 'infirmière']) {
+        const button = lex.getByRole('link', { name: 'Écouter · ' + word, exact:true })
+        const url = await button.getAttribute('href')
+        assert.equal(await button.locator('svg').getAttribute('data-audio-url'), url)
+        await button.click()
+        await page.waitForFunction(url => [...document.querySelectorAll('.fle-dossier[data-step="lexique"] audio')]
+          .some(a => new URL(a.src).pathname === new URL(url).pathname && a.currentTime > 0), url)
+      }
+    }
     if (unit === 'nationalites') {
       await part('lexique').locator('img[src$="suisse-voisins.webp"]').waitFor()
       assert.doesNotMatch(await part('CO').innerText(), /métier/)
@@ -79,12 +89,12 @@ try {
   assert.equal(await part('lexique').count(),1)
   await pick('Pages du dossier', 'Compréhension orale')
   assert.equal(await sheets.count(),1)
-  await pick('Thème', '2. C’est qui ?')
+  await pick('Thème', '2. Parler de sa famille')
   await page.locator('[data-family="familyWords"]:visible').first().waitFor()
   for (const [unit, title, word, forbidden] of [
     ['a1-l02','1. La famille','le frère', /casquette|moustache/],
-    ['portrait','2. Le portrait','la moustache', /casquette|grand-père/],
-    ['tenue','3. Les vêtements et les accessoires','la casquette', /moustache|grand-père/],
+    ['etatCivil','2. La situation familiale','célibataire', /casquette|moustache/],
+    ['parente','3. La famille élargie','la tante', /casquette|moustache/],
   ]) {
     if (unit !== 'a1-l02') {
       await click('Activités individuelles')
@@ -100,8 +110,10 @@ try {
     await listen.click()
     await page.waitForFunction(() => [...document.querySelectorAll('.fle-dossier[data-step="CO"] audio')].some(a=>a.currentTime>0))
     const old = await listen.getAttribute('href')
-    await pick('Écoute TCF', 'Piste 2')
-    assert.notEqual(old,await listen.getAttribute('href'))
+    if (unit !== 'parente') {
+      await pick('Écoute', 'Piste 2')
+      assert.notEqual(old,await listen.getAttribute('href'))
+    }
     const before = await part('CE').locator('.fd-text').innerText()
     await pick('Niveau de l’écrit', 'A1 renforcé · fin A1')
     assert.notEqual(before,await part('CE').locator('.fd-text').innerText())

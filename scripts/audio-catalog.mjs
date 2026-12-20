@@ -121,6 +121,14 @@ export function buildAudioCatalog(root) {
    if(record){record.entry.label=label;addTranscript(record,label,file)}
   }
  }
+ const fleVoices=read(root,'src/fle/vocabulaire/voix.json',{})
+ for(const [word,clip] of Object.entries(fleVoices.clips??{})){
+  const record=records.get(clip.src)
+  if(!record)continue
+  record.entry.label=word
+  record.entry.themes.add('Vocabulaire FLE')
+  addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
+ }
  for(const lesson of read(root,'src/grammaire/theory/fle/cours.json')){
   for(const [word,picture,src] of lesson.words){
    if(!src?.startsWith('/lib/audio/vocabulaire/fle-a2/'))continue

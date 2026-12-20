@@ -78,10 +78,16 @@ const clips = (names: string[]) => names.flatMap(name => {
   const entry = images.find(row => noun(row.word) === noun(name))
   return entry ? [[entry.word, '', entry.audio]] : []
 })
+const jobRecordings: Record<string, string> = {
+  'vendeuse': 'achats/vendeuse', 'infirmière': 'sante/infirmière', 'mécanicien': 'metiers/mécanicien',
+  'boulanger': 'metiers/boulanger', 'jardinier': 'metiers/jardinier',
+}
+export const classList = people.map(p => ({
+  ...p, ...jobs[p.job], audio: jobRecordings[p.job] ? '/lib/audio/vocabulaire/' + jobRecordings[p.job] + '.mp3' : undefined,
+}))
 export const identityAudio: Partial<Record<IdentityPage, string[][]>> = {
   alphabetWords: clips(['l’alphabet']),
   documentWords: clips(Object.keys(documents)),
   schoolWords: clips(Object.keys(supplies)),
+  jobWords: classList.map(p => [p.job, p.picture, p.audio ?? '']),
 }
-
-export const classList = people.map(p => ({ ...p, ...jobs[p.job] }))
