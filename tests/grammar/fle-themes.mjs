@@ -45,6 +45,8 @@ const themes = [
   ['16. Tu vas où ?', [
     ["a1-l16", "Lire un horaire de train", "le train", "le wagon"],
     ["billets", "Acheter un titre de transport", "le guichet de gare", "le tram"],
+    ['voiture', 'Partager un trajet en voiture', 'la voiture', 'l’embouteillage'],
+    ['autocar', 'Partir en car', 'l’autocar', 'le voyageur'],
   ]],
   ['17. J’ai un vol pour Bruxelles.', [
     ["a1-l17", "Vérifier un vol", "l’avion", "le visa"],
@@ -119,7 +121,7 @@ try {
       await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
       await click('Générer')
       await step('bilan').first().waitFor()
-      const application = [6, 7, 15].includes(parseInt(lesson, 10))
+      const application = [6, 7, 15, 16].includes(parseInt(lesson, 10))
       assert.equal(await sheets.count(), application ? 12 : 11)
       assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
       await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))

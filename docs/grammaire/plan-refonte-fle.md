@@ -1139,6 +1139,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **Les villes, les trajets et les horaires** · `a1-l16` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 101–106 · [Guide, p. 48–50](programme-fle-guides.pdf#page=48) · [Situation, p. 16](fiches-fle-eleves.pdf#page=16)
 
+**Dossiers disponibles** — Lire un horaire de train · Acheter un titre de transport · Partager un trajet en voiture · Partir en car.
+
 **Présentation** — Un proche attend à Fribourg avant 11 h. Un train est retardé.
 
 #### Guide pédagogique · Choisir un train et prévenir un proche
