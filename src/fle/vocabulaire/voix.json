@@ -2956,6 +2956,148 @@
       "levels": [
         "A1"
       ]
+    },
+    "quatre heures": {
+      "text": "quatre heures",
+      "src": "/lib/audio/vocabulaire/fle/93aa9f408c69514c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LyVS3jgX9vxgSxRlKtYn",
+      "sha256": "93aa9f408c69514c3f3c155d701e1331ba3226a4041f4d33b96419bdd7e2beed",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "six heures vingt": {
+      "text": "six heures vingt",
+      "src": "/lib/audio/vocabulaire/fle/f15d7b29af008ad9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "M3eELo8Uhz3aP0ntnUQM",
+      "sha256": "f15d7b29af008ad9fb8087e9b9e750e3792bff0b846ac6d1b540b4c90c695041",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
+    },
+    "douze heures": {
+      "text": "douze heures",
+      "src": "/lib/audio/vocabulaire/fle/7292c0f6df63b916-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MZQt7RsgfTtks6Wz1RPc",
+      "sha256": "7292c0f6df63b91603448c8156f9ba00efadda1a23e21438a366999896f5fae9",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un pique-nique": {
+      "text": "un pique-nique",
+      "src": "/lib/audio/vocabulaire/fle/6f10ba429da7ba0f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "N7hKm3jR0f67vqog6Gmz",
+      "sha256": "6f10ba429da7ba0f38385c1b81a4a9bacd6046cfc0118fb6a86e7f56e87f9d59",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une montre": {
+      "text": "une montre",
+      "src": "/lib/audio/vocabulaire/fle/c9f72f43b1946e9c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OYfrCv1mmanYdi5RMZ8E",
+      "sha256": "c9f72f43b1946e9c84db1a4b3f6762cd95f35ed130eac8dbe50d4b5e02bf9f07",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une horloge": {
+      "text": "une horloge",
+      "src": "/lib/audio/vocabulaire/fle/a4960c439b1473de-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZdbEplrUg8J1b12LytDi",
+      "sha256": "a4960c439b1473def7c09e0c92a1431707c2530633b43aa30f26b4eb2eaf6425",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "sept heures trente": {
+      "text": "sept heures trente",
+      "src": "/lib/audio/vocabulaire/fle/f05d0fd63c082fba-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pqyubKxsHgzI0OGjBQ8O",
+      "sha256": "f05d0fd63c082fba76856b1a7f5abe397948a2e6f512791f72c954396d2ab348",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "trois heures": {
+      "text": "trois heures",
+      "src": "/lib/audio/vocabulaire/fle/1be3c3231ebe5cd5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "r7eQgfDK0uPJHs8uPR1t",
+      "sha256": "1be3c3231ebe5cd57c5f73f836d3e8b40a70a72ac70f9e5503148186bf731177",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "onze heures": {
+      "text": "onze heures",
+      "src": "/lib/audio/vocabulaire/fle/fa4c80e3b6badaab-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "s83UEEqLUH3NDxGiGv72",
+      "sha256": "fa4c80e3b6badaabafadc648cb4fc082e0eac339cccbf45cf070a587448d74b6",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "sept heures": {
+      "text": "sept heures",
+      "src": "/lib/audio/vocabulaire/fle/07577ecf96becf82-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "urrN4wDBLAqp8mdIxzyn",
+      "sha256": "07577ecf96becf82ed7cd67de1642f7fe43d2df3c788e6b6493d941eac6974e3",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
