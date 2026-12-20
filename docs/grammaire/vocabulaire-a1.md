@@ -58,3 +58,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.19 · Tu vas où ? | 4 | 46–47 | 47–49 |
 | A1.20 · J’ai un vol pour Bruxelles. | 3 | 45–47 | 46–47 |
 | A1.21 · On voudrait réserver pour 2 nuits. | 4 | 45–47 | 45–47 |
+| A1.22 · La météo | 1 | 47 | 48 |

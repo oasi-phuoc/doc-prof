@@ -73,5 +73,6 @@
   "a1-l18": {"goal": "Poser une question de lieu au pluriel", "changes": [["Où est la clé ?", "pluriel", "Où sont les clés ?"], ["Où sont les chambres ?", "singulier", "Où est la chambre ?"]]},
   "pension": {"goal": "Demander le lieu ou le moment", "changes": [["Où mangez-vous ?", "moment", "Quand mangez-vous ?"], ["Quand prenez-vous le repas ?", "lieu", "Où prenez-vous le repas ?"]]},
   "chambre": {"goal": "Situer un objet par rapport à un autre", "changes": [["La lampe est à côté du lit.", "porte", "La lampe est à côté de la porte."], ["Le sac est à droite de la chaise.", "fauteuil", "Le sac est à droite du fauteuil."]]},
-  "paysages": {"goal": "Employer près de et au bord de", "changes": [["Je suis près du lac.", "forêt", "Je suis près de la forêt."], ["On marche au bord de la rivière.", "lac", "On marche au bord du lac."]]}
+  "paysages": {"goal": "Employer près de et au bord de", "changes": [["Je suis près du lac.", "forêt", "Je suis près de la forêt."], ["On marche au bord de la rivière.", "lac", "On marche au bord du lac."]]},
+  "meteo": {"goal": "Distinguer il fait et il y a", "changes": [["Il fait beau.", "du vent", "Il y a du vent."], ["Il y a du soleil.", "chaud", "Il fait chaud."]]}
 }

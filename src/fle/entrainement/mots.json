@@ -547,5 +547,13 @@
   "la rivière": ["Cours d’eau qui traverse le paysage", "Le pont passe au-dessus de la ~."],
   "le glacier": ["Grande masse de glace en montagne", "La glace du ~ fond en été."],
   "la colline": ["Petite hauteur de terrain arrondie", "Le village est en haut de la ~."],
-  "le sentier": ["Petit chemin pour marcher", "Nous suivons le ~ de randonnée."]
+  "le sentier": ["Petit chemin pour marcher", "Nous suivons le ~ de randonnée."],
+  "la pluie": ["Eau qui tombe des nuages", "J’ouvre mon parapluie à cause de la ~."],
+  "le vent": ["Air qui bouge et fait voler les feuilles", "Le ~ souffle très fort."],
+  "le brouillard": ["Nuage au ras du sol qui empêche de voir", "On ne voit pas la route dans le ~."],
+  "l’orage": ["Il apporte du tonnerre et des éclairs", "J’entends le tonnerre pendant l’~."],
+  "le nuage": ["Masse blanche ou grise dans le ciel", "Un gros ~ cache le soleil."],
+  "l’averse": ["Pluie forte et courte", "Cette ~ ne dure que cinq minutes."],
+  "le ciel couvert": ["Ciel rempli de nuages", "Le soleil est caché par le ~."],
+  "la température": ["Mesure du chaud et du froid", "La ~ est de vingt degrés."]
 }
