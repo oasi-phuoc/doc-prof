@@ -4117,6 +4117,149 @@
       "levels": [
         "A1"
       ]
+    },
+    "un serrurier": {
+      "text": "un serrurier",
+      "src": "/lib/audio/vocabulaire/fle/cbc239b5885b0b71-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1zNwYEjrBnk9v4x9duSp",
+      "sha256": "cbc239b5885b0b715ee4154d6354ebdf4c28425c767def958b1d64a20e764ddd",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une clé": {
+      "text": "une clé",
+      "src": "/lib/audio/vocabulaire/fle/b6bcc28f2456f7c9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "23hAZCU7FTKPigGZ4Chp",
+      "sha256": "b6bcc28f2456f7c9760ed331687bb2fa4c99ac1eb2238867271b0d0b5a6d4ba8",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un mixeur": {
+      "text": "un mixeur",
+      "src": "/lib/audio/vocabulaire/fle/b96e807b111c9543-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5zCdDYUVNSNhew7hvIgw",
+      "sha256": "b96e807b111c95435a65b0fea9fec327b3f2eccae651e29e4d09be95ce221266",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un technicien": {
+      "text": "un technicien",
+      "src": "/lib/audio/vocabulaire/fle/c1a261c7e3bc180d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UTuCw95uGIdZ64KMvlPO",
+      "sha256": "c1a261c7e3bc180d7063bf454f46625ee41262539c17c2b1a082d0d5a6fab725",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une plombière": {
+      "text": "une plombière",
+      "src": "/lib/audio/vocabulaire/fle/b8f6e793833963b0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Yl8iPHbZXzR0b521bmKt",
+      "sha256": "b8f6e793833963b0e3c912641edb6c3d3b815ce98e68cb32ae0a3656ee96e552",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une électricienne": {
+      "text": "une électricienne",
+      "src": "/lib/audio/vocabulaire/fle/d33b5e65d27cf286-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fHwHZLtEWtPxZA0pQ2X6",
+      "sha256": "d33b5e65d27cf286f8c099984742c57c2fb925220ecca6ad4f32f822a45b7fad",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un climatiseur": {
+      "text": "un climatiseur",
+      "src": "/lib/audio/vocabulaire/fle/bf3249a4c31049f6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "j7ExxXbJbZmUEFSdtYYu",
+      "sha256": "bf3249a4c31049f6d5dfd876dfde7522aa822ca900cacc2f2e617b2872db9ea2",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une serrure": {
+      "text": "une serrure",
+      "src": "/lib/audio/vocabulaire/fle/c6dfba43d8db30e9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ln2awJG64wgj8QJNAhF3",
+      "sha256": "c6dfba43d8db30e97b71f0b30438c12ed32966d88ef1426583b682ca95b75b83",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une panne": {
+      "text": "une panne",
+      "src": "/lib/audio/vocabulaire/fle/5ecfbbb8d66e2175-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qNYr6EXq3MkVjK6XpsuJ",
+      "sha256": "5ecfbbb8d66e217530b332448939e3252d4987b0b0482546ce73ea0c7b7075fd",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une fuite": {
+      "text": "une fuite",
+      "src": "/lib/audio/vocabulaire/fle/1988df6c7d9beaa6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rwbK8B0InfExQBZnNfyc",
+      "sha256": "1988df6c7d9beaa6b653c6e785b5a0871d5fbe967efc87ee0cd9844f44ec944e",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
