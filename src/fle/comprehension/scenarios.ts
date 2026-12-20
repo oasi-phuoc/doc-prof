@@ -1,35 +1,12 @@
 import { formats, questionsOf, readingBank } from '../lectures/bank'
+import { a1Readings } from '../lectures/a1/index'
+import { a1Choices } from '../lectures/a1/choices'
 import { visual } from '../lectures/visual'
 import alternatives from './alternatives.json'
 import { scenarios } from '../scenarios/scenes'
 import { contextes } from '../scenarios/contextes'
 import { suites } from '../scenarios/ecoutes'
 import { objectQuestion, question, type Pool } from './questions'
-
-// Les trois détails sont présents dès le texte court. L’inférence sur la suite
-// est réservée au niveau renforcé. Chaque ligne commence par la bonne réponse.
-const identity = [
-  ['Quel âge a Lina ?|26 ans|16 ans|36 ans','Quand a lieu le cours ?|Le matin|À midi|Le soir','Quel objet porte le nom de Lina ?|Le badge|Le passeport|La carte d’identité'],
-  ['Quel âge a Élodie ?|21 ans|24 ans|19 ans','Où les deux personnes veulent-elles aller ?|Au café des langues|Au musée|À la gare','Que veulent-elles faire ensemble ?|Se présenter|Déjeuner|Travailler'],
-  ['Quel âge a Tom Beck ?|32 ans|25 ans|23 ans','Combien de Tom y a-t-il au club ?|Deux|Trois|Quatre','Quel âge a le nouveau joueur ?|25 ans|32 ans|20 ans'],
-  ['Qui écrit la note ?|Maksym|Thomas|Lucie','Où faut-il laisser le message ?|Sur le répondeur|À la poste|Sur la porte','Quel numéro faut-il appeler ?|01 39 10 22 50|01 93 10 22 50|01 39 10 20 52'],
-  ['Est-ce un renouvellement ?|Non, une première demande|Oui, la carte est perdue|Oui, la carte est périmée','Quelle ville faut-il indiquer ?|La ville où on habite|La ville de naissance|La ville du dernier voyage','Que faut-il donner avec le nom ?|Le prénom|La profession|L’âge'],
-  ['Quel est le nom de Jo ?|Novak|Nova|Novik','Que devient le premier message ?|Il n’arrive pas|Il est imprimé|Il arrive deux fois','Où Jo a-t-il écrit son adresse ?|Sur un formulaire|Sur un billet|Sur un colis'],
-  ['Quel nom figure sur la carte ?|Rossi|Russo|Rosa','Par quelle lettre commence le prénom ?|M|N|R','Dans quelle rubrique est publiée la note ?|Objets trouvés|Offres d’emploi|Petites ventes'],
-  ['Quel est le nom de famille de Mei ?|Chen|Chin|Chan','Où habite Mei ?|Martigny|Genève|Berne','Qui présente Mei ?|Le journal de l’école|La radio|La mairie'],
-  ['Quel est son prénom ?|Danylo|Damien|Danilo','Quelle langue parle-t-il déjà ?|L’ukrainien|Le polonais|Le portugais','Quel type de texte lisez-vous ?|Une petite annonce|Une facture|Un menu'],
-  ['Qui écrit à Amal ?|La commune|Une école|La banque','Quel document faut-il renouveler ?|Le permis de séjour|Le passeport|La carte bancaire','Comment doit être la photo ?|Récente|Ancienne|Prise en groupe'],
-  ['Quel nom est déjà sur le billet ?|Lopez|Ruiz|Lopez Ruiz','Où voit-on les deux noms ?|Sur le passeport|Sur le billet|Sur la valise','Combien de noms faut-il sur le billet ?|Deux|Un|Trois'],
-  ['Quel est le nom de famille d’Idris ?|Bah|Bao|Bas','Quand commence son apprentissage ?|Aujourd’hui|Demain|Dans une semaine','Quel moyen de transport est cité dans le nom de l’atelier ?|Le vélo|La voiture|Le train'],
-  ['À qui Yara écrit-elle ?|À ses amis|À la banque|À son médecin','Quel est le nouveau numéro ?|077 000 00 02|077 000 00 20|077 000 02 00','Que faire de l’ancien numéro ?|Le supprimer|Le garder|Le transmettre'],
-  ['Quel est l’âge maximum ?|25 ans|26 ans|24 ans','Quel âge a Aïcha ?|17 ans|18 ans|19 ans','Quelle activité concerne le concours ?|Le dessin|La danse|Le chant'],
-  ['Où habitait Léa ?|Lausanne|Fribourg|Sion','Quel est son nom de famille ?|Martin|Marin|Marti','Qu’est-ce qui a changé ?|Son adresse|Son nom|Sa nationalité'],
-  ['Quel est le nom de famille d’Anne ?|Morel|Pinto|Keller','Combien de casiers sont libres ?|Trois|Deux|Quatre','Quel casier est pour Anne ?|Le 10|Le 9|Le 8'],
-  ['Quel est le nom de famille de Noah ?|Roy|Rey|Ray','Quel âge a Noah ?|22 ans|20 ans|32 ans','Quelles langues parle-t-il ?|Anglais et français|Anglais et italien|Français et allemand'],
-  ['Pourquoi faut-il montrer sa carte ?|Pour voter|Pour manger|Pour voyager','Que vérifie le responsable ?|Le nom et le prénom|La date de naissance|Le numéro de téléphone','Comment se passe le vote ?|Il est secret|Il se fait à main levée|Il est public'],
-  ['Pour qui est le paquet ?|Yuna|Min|Le livreur','Qui apporte le paquet ?|Le livreur|La voisine|La concierge','Qui habite au rez-de-chaussée ?|Min|Yuna|Le livreur'],
-  ['Quel est le nom de famille de Nadia ?|Bensaïd|Benali|Bensa','Quel type de carte prépare-t-elle ?|Une carte de visite|Une carte postale|Une carte bancaire','Quelle adresse faut-il imprimer ?|studio@example.org|photo@example.org|studio@example.com'],
-]
 
 const shared:Record<string,string[]> = {
   'Un objet retrouvé':['Où a-t-on trouvé l’objet ?|@lieu','Que faut-il préciser ?|Le jour de la perte|Le prix de l’objet|La couleur du sac','Où demander Idris ?|À la réception|Au parking|Au restaurant'],
@@ -68,6 +45,9 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
   if (lecture) {
     const questions = questionsOf(lecture, advanced).map(([prompt,model,...choices],i) => {
       const q = question([prompt,...choices],lecture[advanced ? 2 : 1],formats[i%formats.length])
+      const a1 = Object.hasOwn(a1Readings,unit)
+      if (a1) return {...q, answer:model.replace('~',choices[0]), images:a1Choices(prompt,q.choices),
+        initial:i===0?'qcm_image' as const:i===1?'lignes' as const:'qcm_texte' as const}
       const images = q.choices.map(c=>({...c,image:visual(c.text) ?? c.image}))
       return {...q,answer:model.replace('~',choices[0]),images}
     })
@@ -76,7 +56,7 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
   const [title,text,more,q1,q2,q3]=scenarios(unit)[index]
   const key=unit as keyof typeof contextes
   const pair=suites[key]?.[index]
-  const extras=unit==='identite'?identity[index]:pair?follow[index]:shared[title]
+  const extras=pair?follow[index]:shared[title]
   const support=advanced?text+' '+more:text
   const context=contextes[key]
   const fields:Record<string,string>={'@titre':text.match(/« ([^»]+) »/)?.[1]??title,'@fait':pair?.[0],'@action':pair?.[1]}
