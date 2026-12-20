@@ -2,6 +2,9 @@ import { tasks9 } from './a1/9'
 import { tasks11 } from './a1/11'
 import { tasks10 } from './a1/10'
 import { tasks12 } from './a1/12'
+import { bodyTasks } from './a1/corps'
+import { tasks13 } from './a1/13'
+import { tasks14 } from './a1/14'
 import { tasks15 } from './a1/15'
 import { tasks16 } from './a1/16'
 import { tasks17 } from './a1/17'
@@ -15,8 +18,10 @@ type PracticeTopic = 'fle-a1-l06' | 'fle-a1-l07' | 'fle-a1-l08'
   | 'fle-a1-l11'
   | 'fle-a1-l10'
   | 'fle-a1-l12'
+  | 'fle-a1-l23' | 'fle-a1-l13'
+  | 'fle-a1-l14'
   | 'fle-a1-l15' | 'fle-a1-l16' | 'fle-a1-l17' | 'fle-a1-l18' | 'fle-a1-l19' | 'fle-a1-l20'
-export type PracticeUnit = typeof thematicUnits[PracticeTopic][number] | 'meteo' | 'saisons'
+export type PracticeUnit = typeof thematicUnits[PracticeTopic][number] | 'meteo' | 'saisons' | 'monVisage'
 export type Task = {
   title: string
   instruction: string
@@ -35,6 +40,9 @@ export const tasks: Record<PracticeUnit, Task> = {
   ...tasks11,
   ...tasks10,
   ...tasks12,
+  ...bodyTasks,
+  ...tasks13,
+  ...tasks14,
   ...tasks15,
   ...tasks16,
   ...tasks17,

@@ -251,16 +251,12 @@
   ],
   "a1-l12": [
     [
+      "tcf-ss-a1-s43-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/c-est-qui-3.mp3"
+    ],
+    [
       "tcf-ss-a1-s22-co-2",
       "/lib/audio/tcf/co/maison/mesdames-messieurs-bienvenue-bord.mp3"
-    ],
-    [
-      "tcf-gram-co-boulangerie-piste127-extrait-1",
-      "/lib/audio/grammaire/co/boulangerie/piste127.mp3"
-    ],
-    [
-      "tcf-gram-co-communication-progressive-a1-002-extrait-1",
-      "/lib/audio/grammaire/co/communication-progressive-a1/piste-002-extrait-1.mp3"
     ]
   ],
   "recette": [
@@ -291,8 +287,8 @@
   ],
   "a1-l14": [
     [
-      "tcf-ss-a1-s30-co-4",
-      "/lib/audio/tcf/co/vie-quotidienne/bonjour-avez-ordonnance-1.mp3"
+      "tcf-ss-a1-s54-co-4",
+      "/lib/audio/tcf/co/travail/bonjour-week-end-1.mp3"
     ]
   ],
   "garde": [
@@ -809,6 +805,30 @@
     [
       "sante-corps-co-a1",
       "/lib/audio/sante/les-gestes-de-l-echauffement.mp3"
+    ],
+    [
+      "sante-corps-bras",
+      "/lib/audio/sante/anatomie/phrase-bras.mp3"
+    ],
+    [
+      "sante-corps-main",
+      "/lib/audio/sante/anatomie/phrase-main.mp3"
+    ],
+    [
+      "sante-corps-dos",
+      "/lib/audio/sante/anatomie/phrase-dos.mp3"
+    ],
+    [
+      "sante-corps-jambe",
+      "/lib/audio/sante/anatomie/phrase-jambe.mp3"
+    ],
+    [
+      "sante-corps-genou",
+      "/lib/audio/sante/anatomie/phrase-genou.mp3"
+    ],
+    [
+      "sante-corps-pied",
+      "/lib/audio/sante/anatomie/phrase-pied.mp3"
     ]
   ],
   "monVisage": [
@@ -823,18 +843,90 @@
     [
       "sante-visage-bouche",
       "/lib/audio/sante/anatomie/phrase-bouche.mp3"
+    ],
+    [
+      "sante-visage-oreilles",
+      "/lib/audio/sante/anatomie/phrase-oreilles.mp3"
+    ],
+    [
+      "sante-visage-joues",
+      "/lib/audio/sante/anatomie/phrase-joues.mp3"
+    ],
+    [
+      "sante-visage-menton",
+      "/lib/audio/sante/anatomie/phrase-menton.mp3"
     ]
   ],
   "patisseries": [
     [
       "tcf-ss-a1-s30-co-1",
       "/lib/audio/tcf/co/vie-quotidienne/vous-adorez-croissants-macaron-1.mp3"
+    ],
+    [
+      "tcf-gram-co-boulangerie-piste127-extrait-1",
+      "/lib/audio/grammaire/co/boulangerie/piste127.mp3"
     ]
   ],
   "viennoiseries": [
     [
       "tcf-ss-a1-s57-co-2",
       "/lib/audio/tcf/co/magasins/c-est-question-d-equilibre-1.mp3"
+    ],
+    [
+      "tcf-gram-co-communication-progressive-a1-002-extrait-1",
+      "/lib/audio/grammaire/co/communication-progressive-a1/piste-002-extrait-1.mp3"
+    ]
+  ],
+  "symptomes": [
+    [
+      "tcf-ss-a1-s38-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/allo-mathilde.mp3"
+    ],
+    [
+      "tcf-ss-a1-s22-co-1",
+      "/lib/audio/tcf/co/maison/vous-avez-mal-ou-3.mp3"
+    ]
+  ],
+  "soignants": [
+    [
+      "tcf-a1-sem1-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/rendez-vous-medecin-travail.mp3"
+    ],
+    [
+      "tcf-ss-a1-s31-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/les-pharmaciens-sont-professionnels-1.mp3"
+    ]
+  ],
+  "centres": [
+    [
+      "tcf-ss-a1-s44-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/cabinet-medical-docteurs-blanc-1.mp3"
+    ]
+  ],
+  "soins": [
+    [
+      "tcf-delf-actif-a1-048-01",
+      "/lib/audio/tcf/co/delf-actif-a1/a1-048-01.mp3"
+    ],
+    [
+      "tcf-a1-s1-co-5",
+      "/lib/audio/tcf/co/vacances/01-vacances-le-sac-de-voyage.mp3"
+    ]
+  ],
+  "blessures": [
+    [
+      "tcf-ss-a1-s30-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/allo-papa-ca-va-1.mp3"
+    ]
+  ],
+  "medicaments": [
+    [
+      "tcf-ss-a1-s30-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-avez-ordonnance-1.mp3"
+    ],
+    [
+      "tcf-ss-a1-s31-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/vous-toussez-1.mp3"
     ]
   ]
 }

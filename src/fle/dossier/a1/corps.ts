@@ -1,4 +1,5 @@
 import { card } from '../../vocabulaire/cartes'
+import type { Task } from '../pratique'
 import type { Unit } from './index'
 
 export const body = {
@@ -45,3 +46,40 @@ export const body = {
     ],
   },
 } satisfies Record<string, Unit>
+
+export const bodyTasks = {
+  monCorps: {
+    title: 'Je guide une pause en classe',
+    instruction: 'Lis la fiche. Donne les consignes à ton partenaire. Il peut montrer les gestes sur un dessin.',
+    document: [
+      ['Étape', 'Consigne', 'Détail'],
+      ['1', 'Pose les pieds au sol.', 'Les deux pieds'],
+      ['2', 'Lève un bras.', 'Le bras gauche'],
+      ['3', 'Pose une main sur un genou.', 'La main droite sur le genou droit'],
+      ['4', 'Baisse le bras.', 'Le bras gauche'],
+    ],
+    questions: [
+      ['Que faut-il poser au sol pour commencer ?', 'Les deux pieds.'],
+      ['Quel bras faut-il lever ?', 'Le bras gauche.'],
+      ['Où poser la main droite ?', 'Sur le genou droit.'],
+      ['Ton partenaire garde le bras levé à la fin. Que lui dis-tu ?', 'Baisse le bras gauche.'],
+    ],
+  },
+  monVisage: {
+    title: 'Je vérifie le portrait',
+    instruction: 'Compare la liste de Lina avec le dessin de Noé. Dis à Noé ce qu’il doit changer, puis dessine le visage.',
+    document: [
+      ['Partie', 'Lina demande', 'Noé a dessiné'],
+      ['Yeux', 'Deux yeux', 'Deux yeux'],
+      ['Nez', 'Sous les yeux', 'Sous les yeux'],
+      ['Bouche', 'Sous le nez', 'Au-dessus du nez'],
+      ['Oreilles', 'Deux oreilles', 'Une oreille à gauche'],
+    ],
+    questions: [
+      ['Combien d’yeux Noé a-t-il dessinés ?', 'Deux.'],
+      ['Le nez est-il à la bonne place ?', 'Oui, sous les yeux.'],
+      ['Où faut-il dessiner la bouche ?', 'Sous le nez.'],
+      ['Que faut-il ajouter à droite ?', 'Une oreille.'],
+    ],
+  },
+} satisfies Record<'monCorps' | 'monVisage', Task>

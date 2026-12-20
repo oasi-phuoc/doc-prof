@@ -1269,10 +1269,14 @@ test('A1.10 ouvre le dossier correspondant aux exercices de fréquence, de toile
   }
 })
 
-test('A1.4 et A1.18 à A1.24 · chaque parcours propose une situation, un dialogue et quatre questions pratiques', () => {
-  const { intro } = load(root + '/src/fle/dossier/debut')
+test('A1.4 et A1.14 à A1.24 · chaque parcours propose une situation, un dialogue et quatre questions pratiques', () => {
+  const { intro, subthemes } = load(root + '/src/fle/dossier/debut')
   const { tasks } = load(root + '/src/fle/dossier/pratique')
   const topics = {
+    'fle-a1-l12': ['a1-l12', 'viennoiseries', 'patisseries', 'recette'],
+    'fle-a1-l23': ['monCorps', 'monVisage'],
+    'fle-a1-l13': ['a1-l13', 'consultation', 'symptomes', 'soignants', 'centres'],
+    'fle-a1-l14': ['a1-l14', 'medicaments', 'soins', 'blessures', 'garde'],
     'fle-a1-l15': ['a1-l15', 'itineraire', 'lieuxVille'],
     'fle-a1-l16': ['a1-l16', 'billets', 'voiture', 'autocar'],
     'fle-a1-l17': ['a1-l17', 'bagages', 'formalites'],
@@ -1284,7 +1288,7 @@ test('A1.4 et A1.18 à A1.24 · chaque parcours propose une situation, un dialog
   }
   const dialogues = new Set()
   for (const [topic, units] of Object.entries(topics)) {
-    assert.deepEqual(thematicUnits[topic], units)
+    assert.deepEqual(subthemes[topic], units)
     for (const unit of units) {
       if (topic === 'fle-a1-l22' && unit !== 'saisons') continue // Les invitations ont leur propre activité.
       const { dialogue } = intro[unit]
@@ -1318,7 +1322,6 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.equal(activity.category, 'Vocabulaire')
       }
       const words = vocabulary(lesson, unit)
-      const application = ['fle-a1-l22','fle-a1-l24','fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l09','fle-a1-l11','fle-a1-l10','fle-a1-l12','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18','fle-a1-l19','fle-a1-l20'].includes(topic)
       const { cards, title } = themeFor(unit)
       for (const card of cards) {
         assert.match(card.image, /\.webp$/)
@@ -1349,8 +1352,8 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.ok(advanced ? count >= 5 && count <= 7 : count >= 2 && count <= 3, reading.model)
         const options = { part:'all', advanced }
         const steps = plan(lesson, unit, options)
-        assert.equal(steps.length, application ? 12 : 11)
-        assert.deepEqual(steps.filter(s=>s.application).map(s=>s.application), application ? [unit] : [])
+        assert.equal(steps.length, 12)
+        assert.deepEqual(steps.filter(s=>s.application).map(s=>s.application), [unit])
         for (const step of steps) {
           const face = { unit, options, ...step }
           const render = correction => renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
@@ -1375,7 +1378,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       const extra = [...words, cards[6]]
       const counts = list => plan(lesson, unit, { part:'all', words:list })
         .filter(s => s.part === 'lexique' || s.part === 'vocabulaire').map(s => s.part)
-      assert.deepEqual(counts(extra), ['lexique','vocabulaire','vocabulaire',...(application ? ['vocabulaire'] : [])])
+      assert.deepEqual(counts(extra), ['lexique','vocabulaire','vocabulaire','vocabulaire'])
       assert.deepEqual(counts(extra.slice(1)), counts(extra))
       const changed = plan(lesson,unit,{part:'vocabulaire',words:extra.slice(1)})
       assert.ok(changed.slice(1).every(step => step.adapted && !step.application))

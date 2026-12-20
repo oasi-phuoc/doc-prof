@@ -1,6 +1,7 @@
 import { tcfExerciseById } from '@/tcf/loader'
 import { tcfAudioEntries } from '@/tcf/audio-bank'
 import { tcfAudioSrc } from '@/tcf/media'
+import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import sequences from '@/sante/sequences.json'
 import pistes from './pistes.json'
 import selection from './questions.json'
@@ -14,22 +15,31 @@ const trios: Record<string, { enonce: string, images: Record<string, string> }> 
 export const tracks: Record<string, string[][]> = pistes
 // Les pistes du corps restent celles de Sciences et santé. On réutilise
 // les consignes de l’échauffement et les phrases courtes de l’anatomie.
+function bodyQuestions(id: string, src: string) {
+  if (id === 'sante-corps-co-a1') return sequences.find(s => s.topic === 'corps' && s.level === 'A1')!.co!
+  const topic = id.startsWith('sante-visage-') ? 'visage' : 'corps'
+  const entries = anatomyVocabulary[topic]
+  const term = entries.find(t => id === 'sante-' + topic + '-' + t.id)
+  if (!term || !src.endsWith('/phrase-' + term.id + '.mp3')) throw new Error('Piste d’anatomie introuvable · ' + id)
+  // Chaque trio travaille trois gestes différents avec le lexique de la fiche.
+  const group = [
+    ['nez', 'yeux', 'bouche'], ['oreilles', 'joues', 'menton'],
+    ['bras', 'main', 'dos'], ['jambe', 'genou', 'pied'],
+  ].find(ids => ids.includes(term.id))!
+  const choices = [term, ...group.filter(k => k !== term.id).map(k => entries.find(t => t.id === k)!)]
+  return {
+    text: term.action.replace('|', ' '),
+    questions: [
+      ['Quel début de phrase entends-tu ?', ...choices.map(t => t.action.split('|')[0])],
+      ['Quelle partie du ' + topic + ' est nommée ?', ...choices.map(t => anatomyLabel(t))],
+    ],
+  }
+}
 function bodyTrack(id: string, src: string) {
-  const warmup = sequences.find(s => s.topic === 'corps' && s.level === 'A1')!.co!
-  const face = [
-    ['nez', 'Je sens', 'avec le nez', 'Le nez'],
-    ['yeux', 'Je regarde', 'avec les yeux', 'Les yeux'],
-    ['bouche', 'Je parle', 'avec la bouche', 'La bouche'],
-  ]
-  const word = face.find(([key]) => id === 'sante-visage-' + key)
-  const rows = word ? [
-    ['Quel geste entends-tu ?', word[1], ...face.filter(f => f !== word).map(f => f[1])],
-    ['Quelle partie du visage est nommée ?', word[3], ...face.filter(f => f !== word).map(f => f[3])],
-  ] : warmup.questions
-  const transcription = word ? word[1] + ' ' + word[2] + '.' : warmup.text
+  const { text: transcription, questions: rows } = bodyQuestions(id, src)
   return { id, src, transcription, questions: rows.map(([enonce, ...options], i) => {
     const choix = options.map((texte, k) => ({ id: String(k), texte, correct: k === 0, image: undefined }))
-    choix.splice((i + 1) % choix.length, 0, choix.shift()!)
+    choix.splice((src.length + i) % choix.length, 0, choix.shift()!)
     return { enonce, illustrated: false, choix }
   }) }
 }

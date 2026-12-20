@@ -71,7 +71,7 @@ export const lesson12 = {
     ],
   },
   "recette": {
-    title: "Préparer un gâteau",
+    title: "Les recettes et les quantités",
     cards: [
       card("la farine", 'grammaire/fle/parcours/a2-mot-farine', 'aliments/farine'),
       card("le beurre", 'grammaire/fle/parcours/a2-mot-beurre', 'aliments/beurre'),
@@ -370,7 +370,7 @@ export const tasks12 = {
   },
   'recette': {
     title: "Je prépare le matériel",
-    instruction: "Tu prépares deux gâteaux. La liste donne les quantités pour un gâteau. Une seule balance est nécessaire.",
+    instruction: "Tu prépares deux gâteaux. La liste donne les quantités pour un gâteau. Vérifie les quantités avant de commencer.",
     document: [
       ["Produit", "Pour un gâteau", "Dans le placard"],
       ["Farine", "100 g", "250 g"],

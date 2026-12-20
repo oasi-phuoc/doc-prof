@@ -42,6 +42,14 @@ export const relatives = {
     title: 'Les parties du visage',
     goal: 'Je peux montrer et nommer les parties du visage.',
     situation: 'Un ami dessine un visage. Tu lui dis ce qui manque.',
+    material: 'Préparer un portrait incomplet et un crayon par binôme.',
+    dialogue: [
+      'J’ai dessiné un grand cercle. Et maintenant ?', 'Dessine deux yeux.',
+      'Comme ça ?', 'Oui. Ajoute le nez sous les yeux.',
+      'Et la bouche ?', 'Dessine-la sous le nez.',
+      'J’ajoute une oreille à gauche.', 'Il en manque une à droite.',
+      'Je dois dessiner le menton aussi ?', 'Oui, tout en bas, sous la bouche.',
+    ],
     heading: 'Le nez, la bouche, les yeux',
     rule: 'Je dis un œil et deux yeux. Je dis une oreille et deux oreilles. Pour les deux, je dis les.',
     phrases: [['Avec quoi tu vois ?', 'Avec les yeux.'], ['Et pour entendre ?', 'Avec les oreilles.'],
@@ -53,7 +61,7 @@ export const relatives = {
     roles: ['Dis où dessiner le nez et la bouche.', 'Dessine le visage. Demande ce qui manque.'],
     example: '– Je dessine le nez ici ? – Oui, sous les yeux. – Et la bouche ? – Sous le nez.',
     check: ['Je nomme les parties du visage.', 'Je dis un œil et deux yeux.', 'Je peux décrire un dessin.'],
-    transfer: 'Montre les parties du visage sur un portrait.',
+    transfer: 'Décris un portrait où il manque une partie du visage.',
     model: 'Il manque une oreille. La bouche est sous le nez.',
   },
 } satisfies Record<string, Lesson>
@@ -80,7 +88,7 @@ export const familyTexts: Record<keyof typeof relatives, [Text, Text]> = {
   monVisage: [
     ['Le dessin de Lina', 'Lina dessine deux yeux et un nez. Elle ajoute les oreilles. Il manque la bouche.',
       [['Qui dessine ?', 'Lina.'], ['Combien d’yeux voit-on ?', 'Deux.'], ['Que manque-t-il ?', 'La bouche.']],
-      'Nomme deux parties du visage. Dis ce qui manque.', 'Je vois le nez et la bouche. Il manque les yeux.'],
+      'Nomme deux parties du visage. Dis ce qui manque.', 'Je vois les yeux et le nez. Il manque la bouche.'],
     ['Un portrait à deux', 'Samir commence un portrait. Il dessine un grand cercle. Lina ajoute les yeux et les sourcils. Samir place le nez entre les yeux et la bouche. Lina ajoute deux oreilles. À la fin, Samir dessine les cheveux.',
       [['Qui commence ?', 'Samir.'], ['Qui dessine les yeux ?', 'Lina.'], ['Où est le nez ?', 'Entre les yeux et la bouche.'], ['Que dessine Samir à la fin ?', 'Les cheveux.']],
       'Explique à un ami comment dessiner un visage en cinq étapes.',
