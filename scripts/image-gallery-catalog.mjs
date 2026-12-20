@@ -127,7 +127,11 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       labels: [label], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Lexique', label],
     })
   }
-  for (const [word, [image]] of Object.entries(read(root, 'src/fle/a2/words.json', {}))) {
+  const vocabularyA2 = Object.entries(read(root, 'src/fle/a2/words.json', {})).map(([word, [image]]) => [word, image])
+  for (const lesson of read(root, 'src/grammaire/theory/fle/cours.json')) {
+    if (lesson.level === 'A2') vocabularyA2.push(...lesson.words)
+  }
+  for (const [word, image] of vocabularyA2) {
     if (image.startsWith('/lib/images/grammaire/fle/parcours/a2-mot-')) {
       add(image, { labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A2'], keywords: ['Vocabulaire'] })
     }
