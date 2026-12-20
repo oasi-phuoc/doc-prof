@@ -5,6 +5,7 @@ export const lesson13 = {
     title: "Cuisiner entre amis",
     cards: cards(
       "le couteau", "la tomate", "la salade", "le pain", "le saladier", "la fourchette",
+      "le concombre", "la carotte", "le citron", "le poivron", "l’oignon", "la cuillère",
       "la guitare", "la randonnée", "la photographie", "le puzzle", "le tricot", "le dessin",
       "le jardinage", "le jeu de société", "la tasse", "la louche", "l’assiette", "la lecture",
       "la peinture", "le jeu de cartes", "le bricolage", "le karaoké", "le riz", "la soupe",
@@ -19,6 +20,8 @@ export const lesson13 = {
     phrases: [
       ["Qui va demander le couteau à la voisine ?", "Je vais lui téléphoner."],
       ["Que sert-on aux amis ?", "On leur sert une salade."],
+      ["Que proposes-tu à Alex ?", "Je lui propose de laver les tomates."],
+      ["Tes amis savent quand venir ?", "Oui, je leur ai envoyé un message."],
     ],
     exercises: [
       ["J’appelle la voisine et je … demande un couteau.", "lui", "leur"],
@@ -101,11 +104,11 @@ export const lesson13 = {
     title: "Une sortie au calme",
     cards: cards(
       "le dessin", "le cinéma", "le crayon", "la feuille de papier", "la peinture", "le théâtre",
+      "le livre", "la bibliothèque", "la promenade", "le parc", "la lecture", "le musée",
       "le couteau", "la corde", "la carte", "le chargeur", "la table", "le pull",
       "la gomme", "la pluie", "la farine", "le dé", "la cuillère", "la casserole",
       "le verre", "le bol", "la poêle", "la danse", "la couture", "le billard",
-      "la promenade", "le pique-nique", "le poulet", "le fromage", "les pâtes", "le sandwich",
-      "le miel",
+      "le pique-nique", "le poulet", "le fromage", "les pâtes", "le sandwich", "le miel",
     ),
     goal: "Je conseille une activité en tenant compte des goûts de quelqu’un.",
     situation: "Ton frère préfère les petits groupes et les activités calmes.",
@@ -116,6 +119,8 @@ export const lesson13 = {
     phrases: [
       ["Tu lui conseilles quelle activité ?", "Je lui conseille le dessin."],
       ["Que dis-tu à tes amis ?", "Je leur propose de venir dimanche."],
+      ["Ton frère connaît déjà l’atelier ?", "Non, je vais lui donner l’adresse."],
+      ["Tes amis connaissent ses goûts ?", "Oui, je leur ai parlé de ses loisirs."],
     ],
     exercises: [
       ["Mon frère hésite. Je … parle de l’atelier.", "lui", "leur"],

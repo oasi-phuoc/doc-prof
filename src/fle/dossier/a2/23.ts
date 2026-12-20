@@ -5,10 +5,11 @@ export const lesson23 = {
     title: "Présenter une création",
     cards: cards(
       "la robe", "le dessin", "la couture", "le dossier", "la photo", "le magasin",
-      "la chemise", "la gare", "la tablette", "le restaurant", "le jardin", "le carnet",
-      "le téléphone", "la veste", "le pull", "le short", "le manteau", "l’écharpe",
-      "le formulaire", "le timbre", "la photocopie", "le classeur", "l’agenda", "la vendeuse",
-      "le médecin", "la journaliste", "le facteur", "le jardinier",
+      "la chemise", "le bouton", "la vitrine", "le crayon", "le carnet", "les ciseaux",
+      "la gare", "la tablette", "le restaurant", "le jardin", "le téléphone", "la veste",
+      "le pull", "le short", "le manteau", "l’écharpe", "le formulaire", "le timbre",
+      "la photocopie", "le classeur", "l’agenda", "la vendeuse", "le médecin", "la journaliste",
+      "le facteur", "le jardinier",
     ),
     goal: "Je présente un projet en suivant l’ordre des étapes.",
     situation: "Sara a un entretien en boutique et la photo de sa robe est floue.",
@@ -19,6 +20,8 @@ export const lesson23 = {
     phrases: [
       ["Que montreras-tu d’abord ?", "D’abord, je présenterai le dessin."],
       ["Et pour finir ?", "Je montrerai la robe terminée."],
+      ["Pourquoi ne pas commencer par la photo ?", "Elle est floue. Je montrerai d’abord le dessin."],
+      ["Que ferez-vous après le dessin ?", "Ensuite, je présenterai le tissu."],
     ],
     exercises: [
       ["Première étape. …, je montre le dessin.", "D’abord", "Enfin"],
@@ -97,11 +100,11 @@ export const lesson23 = {
     title: "Comprendre son salaire",
     cards: cards(
       "le reçu", "la calculatrice", "la carte bancaire", "la banque", "le dossier", "la réunion",
-      "la photo", "le diplôme", "le bouton", "le train", "le chargeur", "le menu",
-      "la pluie", "le stylo", "la vitrine", "la rue", "le pantalon", "les chaussures",
-      "la casquette", "les gants", "le bonnet", "l’enveloppe", "la signature", "le tampon",
-      "le calendrier", "le crayon", "le boulanger", "le serveur", "le cuisinier", "le menuisier",
-      "le peintre",
+      "le diplôme", "la signature", "le formulaire", "le calendrier", "l’ordinateur", "le stylo",
+      "la photo", "le bouton", "le train", "le chargeur", "le menu", "la pluie",
+      "la vitrine", "la rue", "le pantalon", "les chaussures", "la casquette", "les gants",
+      "le bonnet", "l’enveloppe", "le tampon", "le crayon", "le boulanger", "le serveur",
+      "le cuisinier", "le menuisier", "le peintre",
     ),
     goal: "Je distingue le salaire brut du montant versé.",
     situation: "En entretien, tu dois présenter deux expériences et vérifier le salaire annoncé.",
@@ -112,6 +115,8 @@ export const lesson23 = {
     phrases: [
       ["Quel salaire est annoncé ?", "Le montant brut."],
       ["Et après les retenues ?", "Il reste 3 700 francs nets."],
+      ["Par quoi commencerez-vous ?", "D’abord, je parlerai de mon stage."],
+      ["Et après votre deuxième expérience ?", "Enfin, je poserai une question sur le salaire."],
     ],
     exercises: [
       ["Je présente … mon stage, puis mon emploi.", "d’abord", "enfin"],

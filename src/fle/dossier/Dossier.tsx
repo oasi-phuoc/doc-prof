@@ -29,7 +29,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
   const first = chapter(unit)
   const { draw } = options
   const words = options.words?.length ? options.words : vocabulary(lesson, unit)
-  if (face.session && options.training && first) return <TrainingPage face={face} correction={correction} chapter={first} words={words}/>
+  if (face.session && options.training && first) return <TrainingPage level={lesson.level} face={face} correction={correction} chapter={first} words={words}/>
   const list = words.slice(index * wordsPerPage, (index + 1) * wordsPerPage)
   const recap = words.map(w => w.word).join('　·　')
   const name = first?.title ?? lesson.title

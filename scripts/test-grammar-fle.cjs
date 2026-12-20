@@ -1366,6 +1366,31 @@ test('A2.1 à A2.4 · les activités et les situations ouvrent leur propre dossi
   ]) assert.equal(unitFor(dossierActivity('fle-a2-l0' + n, id)), unit)
 })
 
+test('A2 · les deux parcours sont accessibles depuis chacun des 55 sous-thèmes', () => {
+  const { fleTypes } = load(root + '/src/fle/catalog')
+  const { unitFor, unitTitles } = load(root + '/src/fle/dossier/parcours')
+  const { FleActivityFields } = load(root + '/src/components/generator/FleActivityFields')
+  const checked = new Set()
+  for (const lesson of courses.filter(c => c.level === 'A2')) {
+    const topic = 'fle-' + lesson.id
+    for (const [unit] of unitTitles(topic)) {
+      const activity = fleTypes.find(t => t.topic === topic && unitFor(t) === unit)
+      const render = fleDossier => renderToStaticMarkup(React.createElement(FleActivityFields, {
+        activity, block: { exerciseType: activity.id, topic, fleDossier }, update: () => {},
+      }))
+      const fields = render()
+      for (const subject of ['grammaire','vocabulaire']) {
+        assert.ok(fields.includes('Parcours de ' + subject), unit)
+        const controls = render({ part: subject, training: { subject } })
+        assert.match(controls, /Retrait progressif/)
+        assert.ok(controls.includes(subject === 'grammaire' ? '17 / 17 exercices' : 'Mots à apprendre (12)'), unit)
+      }
+      checked.add(unit)
+    }
+  }
+  assert.equal(checked.size, 55)
+})
+
 test('A2 · les sous-thèmes gardent leurs situations et leurs corrigés après un nouveau tirage', () => {
   const { unitTitles, chapter, plan, vocabulary, wordBank } = load(root + '/src/fle/dossier/parcours')
   const { drawContent } = load(root + '/src/fle/dossier/draw')
@@ -1449,7 +1474,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       }
       const content = chapter(unit)
       assert.equal(content.title, title)
-      assert.equal(words.length, lesson.level === 'A1' ? 12 : 6)
+      assert.equal(words.length, 12)
       assert.deepEqual(themeAudio[selected[0]], words.slice(0,6).map(w => [w.word, w.image, w.audio]))
       assert.equal(new Set(cards.map(c => c.word)).size, cards.length)
       for (const c of cards) for (const src of [c.image, c.audio]) {
@@ -1748,14 +1773,22 @@ test('FLE · le lexique pilote aussi les activités individuelles et le premier 
   assert.notEqual(next[0],first[0])
   assert.equal(next[1],first[1])
   assert.ok(next.every(page => !page.includes(pool[0].word)))
-  for (const [id,unit,excluded] of [['a1-l22','dateInvitation','dimanche'],['a1-l03','buffet','biscuit']]) {
+  for (const [id,unit,excluded] of [['a1-l04','dateInvitation','dimanche'],['a1-l05','buffet','tartelette']]) {
     const lesson = courses.find(l => l.id === id)
-    const options = {part:'vocabulaire',group:123}
     const words = vocabulary(lesson,unit)
+    const options = {part:'vocabulaire',group:123}
     for (const step of plan(lesson,unit,options)) {
       const key = render(lesson, { ...step, options, unit }, true)
       assert.ok(!key.includes(excluded))
       assert.ok(words.some(w => key.includes(w.word)))
+    }
+    // Le biscuit est la septième carte du buffet. Garder le cas des anciennes fiches à six mots.
+    if (unit === 'buffet') {
+      assert.equal(words[6].word,'le biscuit')
+      const short = {...options,words:words.slice(0,6)}
+      for (const step of plan(lesson,unit,short)) {
+        assert.doesNotMatch(render(lesson, { ...step, options:short, unit }, true), /biscuit/)
+      }
     }
   }
 })

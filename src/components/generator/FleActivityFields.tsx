@@ -143,7 +143,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   </>
   return <>
     {subtheme}
-    {lesson !== 'B1' && lesson.level === 'A1' && objectives.has(unit) && <>
+    {lesson !== 'B1' && objectives.has(unit) && <>
       <button type="button" className="button secondary" onClick={() => configure({part:'vocabulaire',words:chosenWords,training:{subject:'vocabulaire'}})}>Parcours de vocabulaire</button>
       <button type="button" className="button secondary" onClick={() => configure({part:'grammaire',training:{subject:'grammaire'}})}>Parcours de grammaire</button>
     </>}

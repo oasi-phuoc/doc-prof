@@ -10,11 +10,13 @@ function compare(text:string, other:string, correction:boolean) {
   </span>)
 }
 function complete(q:string,a:string) {
-  const full = q.replace('…',a).replaceAll('’ ','’')
+  // L’indication de temps sert à choisir la forme, elle ne se dicte pas.
+  const full = q.replace(/\s+\([^()]+\)$/, '').replace('…',a).replaceAll('’ ','’')
   return /[.?!]$/.test(full) ? full : full + '.'
 }
 export function Grammar({id, correction, draw, hints, chapter, unit}: ExerciseProps & {chapter:Lesson,unit:string}) {
-  const { goal, changes } = objectives.get(unit)!
+  const { goal, changes: models } = objectives.get(unit)!
+  const changes = ordered(models,draw)
   const key = (text:string) => correction ? text : undefined
   const rows = ordered(chapter.exercises,draw)
   const forms = (list:typeof rows) => <div className="ft-model">

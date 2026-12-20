@@ -39,7 +39,7 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 
 Les 81 corrigés de production orale proposent chacun un dialogue modèle de 10 ou 12 répliques. Les élèves disposent de la situation et des deux rôles. Si les rôles sont inversés pour rejouer la même scène, les lettres A et B changent aussi dans le corrigé. Les modèles écrits sont distincts des enregistrements de compréhension orale.
 
-Les 36 illustrations WebP de la galerie sont associées à 63 cartes dans 31 sous-thèmes. Pour choisir une carte en dehors des six mots de départ, ouvrir **Modifier les mots à apprendre**, puis **Choisir dans la banque du sous-thème**. Par exemple, dans **Rencontrer les artistes**, on peut ajouter le chanteur et le danseur. **Rétablir le lexique** remet les six mots de départ.
+Les 36 illustrations WebP de la galerie sont associées à 63 cartes dans 31 sous-thèmes. Pour choisir une carte en dehors des douze mots de départ, ouvrir **Modifier les mots à apprendre**, puis **Choisir dans la banque du sous-thème**. Par exemple, dans **Rencontrer les artistes**, on peut ajouter le chanteur et le danseur. **Rétablir le lexique** remet les douze mots de départ.
 
 ### Bilan du lot transports, voyages, météo, sports et culture
 
@@ -49,7 +49,11 @@ Les contrôles dans le générateur ont porté sur les 21 parcours, les deux niv
 
 ## A2 · Dossiers par sous-thème
 
-Les 24 leçons donnent accès à 55 dossiers. Les six mots de départ de chaque dossier sont modifiables. La banque A2 contient 438 mots illustrés.
+Les 24 leçons donnent accès à 55 dossiers. Chacun propose les deux [parcours d’entraînement](dossiers-fle.md#parcours-dentraînement-a2) et douze cartes modifiables. Les six premières restent liées aux activités de la situation.
+
+- [x] Associer une définition et une phrase à compléter aux **438 mots illustrés**. Les banques contiennent 14 à 36 mots selon le sous-thème. Les 50 formats sont disponibles sur l’ensemble du niveau.
+- [x] Proposer les **17 formats de grammaire** en dix étapes dans chacun des 55 sous-thèmes. Le niveau réunit 110 transformations corrigées et 220 échanges courts pour le réemploi.
+- [x] Vérifier le **choix des exercices**, les séances courtes, les tirages, la pagination des cartes et les deux versions de chaque fiche. Les commandes `node scripts/test-fle-parcours.cjs A2` et `node scripts/test-fle-parcours.cjs A1` permettent de répéter le contrôle.
 
 - [x] **A2.1 · Je préfère acheter un lave-linge d’occasion.**
 - [x] **A2.2 · C’est un ticket commun pour le parking et le tram ?**
@@ -89,7 +93,7 @@ Les 40 dossiers ajoutés comprennent 40 tableaux à exploiter, 200 questions de 
 ## Avant de cocher une leçon
 
 - [ ] Vérifier pour chaque sous-thème le guide, la situation de vie en Suisse, la progression et le bilan.
-- [ ] Contrôler les six mots initiaux, le choix des images et le son. Modifier, ajouter un septième mot, régénérer puis retirer un mot. Vérifier les exercices et le corrigé.
+- [ ] Contrôler les douze mots initiaux, le choix des images et le son. Modifier, ajouter un treizième mot, régénérer puis retirer un mot. Vérifier les exercices et le corrigé.
 - [ ] Tester la reconnaissance, le réemploi en situation et la grammaire en contexte depuis les activités concernées.
 - [ ] Écouter les extraits TCF, comparer les transcriptions et les réponses, puis tester les liens et les codes QR.
 - [ ] Vérifier les deux lectures indépendantes, les productions écrites standard et renforcée et le jeu de rôles avec échange des rôles.

@@ -5,7 +5,8 @@ export const lesson3 = {
     title: "Trouver une location",
     cards: cards(
       "le dossier", "l’attestation", "la photocopie", "la signature", "la clé", "le calendrier",
-      "le formulaire", "le stylo", "l’agenda",
+      "le formulaire", "le stylo", "l’agenda", "le prix", "la maison", "l’immeuble",
+      "la carte d’identité", "le téléphone",
     ),
     goal: "Je peux lire une annonce et convenir d’une visite avec la régie.",
     situation: "Tu cherches un logement près de la gare de Sierre. Tu travailles le matin. Tu peux consacrer 1 100 francs par mois au loyer et aux charges.",
@@ -102,9 +103,8 @@ export const lesson3 = {
     title: "Visiter un appartement",
     cards: cards(
       "le salon", "la cuisine", "le balcon", "la chambre", "la cave", "le radiateur",
-      "la fenêtre", "le garage", "le couloir", "le placard",
-      "la prise", "la serrure", "la clôture", "le portail", "le volet",
-      "le plancher", "la cheminée",
+      "la fenêtre", "le garage", "le couloir", "le placard", "la prise", "la serrure",
+      "la clôture", "le portail", "le volet", "le plancher", "la cheminée",
     ),
     goal: "Je peux décrire un appartement et demander des précisions pendant une visite.",
     situation: "Tu visites un logement à Monthey. Tu as besoin d’un endroit calme pour étudier et d’une pièce pour ranger ton vélo.",
@@ -202,8 +202,8 @@ export const lesson3 = {
     title: "Organiser un déménagement",
     cards: cards(
       "le carton", "le canapé", "l’armoire", "l’escalier", "l’ascenseur", "le camion",
-      "la camionnette", "le miroir", "la commode",
-      "le lit", "le tabouret",
+      "la camionnette", "le miroir", "la commode", "le lit", "le tabouret", "la clé",
+      "la table", "le fauteuil",
     ),
     goal: "Je peux répartir les tâches d’un déménagement et réagir à un imprévu.",
     situation: "Samedi, tu vas changer de logement à Bulle. L’ascenseur est réservé une heure et un ami doit partir tôt.",

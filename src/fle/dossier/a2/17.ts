@@ -5,10 +5,10 @@ export const lesson17 = {
     title: "Les courses pour quatre",
     cards: cards(
       "la carotte", "le poireau", "la soupe", "la pomme", "le panier", "le marché",
-      "le sandwich", "le poisson", "le lait", "le riz", "la banane", "les pâtes",
-      "la poire", "le raisin", "l’orange", "la mangue", "l’abricot", "le citron",
-      "le concombre", "la courgette", "le poivron", "l’aubergine", "le café", "le jus d’orange",
-      "la tisane", "l’eau gazeuse", "la limonade",
+      "le pain", "le poisson", "le lait", "le riz", "la banane", "les pâtes",
+      "le sandwich", "la poire", "le raisin", "l’orange", "la mangue", "l’abricot",
+      "le citron", "le concombre", "la courgette", "le poivron", "l’aubergine", "le café",
+      "le jus d’orange", "la tisane", "l’eau gazeuse", "la limonade",
     ),
     goal: "Je prépare une liste de courses selon les besoins du repas.",
     situation: "Deux amis préparent une soupe et un dessert pour quatre personnes.",
@@ -19,6 +19,8 @@ export const lesson17 = {
     phrases: [
       ["Que manque-t-il pour la soupe ?", "Des carottes et des poireaux."],
       ["On achète du pain ?", "Non, il en reste assez."],
+      ["On prend combien de pommes ?", "On est quatre, donc j’en prends quatre."],
+      ["Pourquoi ces pommes ?", "C’est pour préparer le dessert."],
     ],
     exercises: [
       ["Il reste du pain, … je n’en achète pas.", "donc", "pour"],
@@ -101,10 +103,11 @@ export const lesson17 = {
     title: "Vérifier les ingrédients",
     cards: cards(
       "le menu", "la salade", "le riz", "le pain", "le cuisinier", "l’assiette",
-      "le biscuit", "le yaourt", "la carotte", "le four", "le chocolat", "le brocoli",
-      "le sac à dos", "la tomate", "le gâteau", "la fraise", "le kiwi", "le melon",
-      "la cerise", "l’ananas", "la pomme de terre", "l’oignon", "le chou", "le radis",
-      "le champignon", "le thé", "la citronnade", "le chocolat chaud", "le sirop", "le smoothie",
+      "le biscuit", "le yaourt", "la farine", "le beurre", "le chocolat", "le lait",
+      "la carotte", "le four", "le brocoli", "le sac à dos", "la tomate", "le gâteau",
+      "la fraise", "le kiwi", "le melon", "la cerise", "l’ananas", "la pomme de terre",
+      "l’oignon", "le chou", "le radis", "le champignon", "le thé", "la citronnade",
+      "le chocolat chaud", "le sirop", "le smoothie",
     ),
     goal: "Je demande la liste des ingrédients avant de choisir un plat.",
     situation: "Tu dois éviter les noix. La recette de la salade vient de changer.",
@@ -115,6 +118,8 @@ export const lesson17 = {
     phrases: [
       ["Est-ce que la salade contient des noix ?", "Oui, la recette a changé."],
       ["Et pour le riz ?", "Je vais vérifier avec la cuisine."],
+      ["Pourquoi parlez-vous au cuisinier ?", "Pour vérifier la nouvelle recette."],
+      ["Vous prenez la salade ?", "Elle contient des noix, donc je ne la prends pas."],
     ],
     exercises: [
       ["Je vérifie la recette … éviter les noix.", "pour", "donc"],

@@ -19,6 +19,8 @@ export const lesson19 = {
     phrases: [
       ["De quoi as-tu besoin ?", "J’ai besoin de calme."],
       ["Qu’essaies-tu de faire ?", "J’essaie de respirer lentement."],
+      ["Pourquoi fermes-tu la fenêtre ?", "Le bruit m’empêche de réfléchir."],
+      ["Tu es prêt à commencer ?", "Oui, je vais essayer de parler lentement."],
     ],
     exercises: [
       ["Karim décide … faire une pause.", "de", "à"],
@@ -100,11 +102,11 @@ export const lesson19 = {
     title: "Demander un lieu calme",
     cards: cards(
       "le bureau", "l’agenda", "l’horloge", "la chaise", "la feuille de papier", "le stylo",
-      "le camion", "le casque audio", "la pluie", "le crayon", "le coussin", "le livre",
-      "la bouilloire", "le banc", "le tapis", "la rue", "la peinture", "la couture",
-      "le puzzle", "le billard", "le karaoké", "le football", "le tennis", "le judo",
-      "le cyclisme", "le hockey", "le lac", "la rivière", "la plage", "la colline",
-      "le champ",
+      "le casque audio", "le crayon", "le coussin", "le livre", "la bibliothèque", "la porte",
+      "le camion", "la pluie", "la bouilloire", "le banc", "le tapis", "la rue",
+      "la peinture", "la couture", "le puzzle", "le billard", "le karaoké", "le football",
+      "le tennis", "le judo", "le cyclisme", "le hockey", "le lac", "la rivière",
+      "la plage", "la colline", "le champ",
     ),
     goal: "Je demande un rendez-vous avant un exposé.",
     situation: "Ton exposé est à 14 h. Tu cherches une salle calme pour répéter.",
@@ -115,6 +117,8 @@ export const lesson19 = {
     phrases: [
       ["Qu’aimerais-tu faire ?", "J’aimerais m’entraîner à parler."],
       ["De quoi as-tu besoin ?", "J’ai besoin de répéter au calme."],
+      ["Pourquoi cherches-tu une salle ?", "Je tiens à répéter avant mon exposé."],
+      ["Que fais-tu à quatorze heures ?", "Je commence à présenter mon projet."],
     ],
     exercises: [
       ["Je cherche … réserver une salle.", "à", "de"],

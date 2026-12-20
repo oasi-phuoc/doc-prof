@@ -5,10 +5,11 @@ export const lesson10 = {
     title: "Trier les vêtements",
     cards: cards(
       "le pull", "le pantalon", "le carton", "le camion", "la veste", "l’étiquette",
+      "le short", "la chemise", "le manteau", "la robe", "les chaussures", "les gants",
       "la soupe", "le vélo", "le livre", "la couverture", "le jardin", "le jouet",
-      "la table", "le pain", "la promenade", "la chemise", "le short", "le manteau",
-      "l’écharpe", "la vendeuse", "le médecin", "la journaliste", "le facteur", "le jardinier",
-      "la poste", "la mairie", "la bibliothèque", "la piscine", "l’école",
+      "la table", "le pain", "la promenade", "l’écharpe", "la vendeuse", "le médecin",
+      "la journaliste", "le facteur", "le jardinier", "la poste", "la mairie", "la bibliothèque",
+      "la piscine", "l’école",
     ),
     goal: "Je suis les étapes d’une collecte de vêtements.",
     situation: "L’association cherche des bénévoles pour préparer des cartons.",
@@ -19,6 +20,8 @@ export const lesson10 = {
     phrases: [
       ["Sur quoi vous êtes-vous renseigné ?", "Sur le tri des vêtements."],
       ["Que faut-il noter ?", "Écrivez la taille sur chaque carton."],
+      ["Lina a déjà demandé comment faire ?", "Oui, elle s’est renseignée sur le tri."],
+      ["Et les autres bénévoles ?", "Ils se sont renseignés sur les cartons."],
     ],
     exercises: [
       ["Lina … renseignée sur le tri.", "s’est", "a"],
@@ -100,10 +103,11 @@ export const lesson10 = {
     title: "Proposer un don",
     cards: cards(
       "le vélo", "le pneu", "le livre", "la chaise", "le camion", "le carton",
-      "la casserole", "l’étagère", "le sac de course", "la pelle", "la pile", "la camionnette",
-      "la boulangerie", "le parc", "le pantalon", "les chaussures", "la casquette", "les gants",
-      "le bonnet", "le boulanger", "le serveur", "le cuisinier", "le menuisier", "le peintre",
-      "la banque", "la pharmacie", "le cinéma", "la fontaine", "l’hôpital",
+      "la casserole", "l’étagère", "le sac de course", "le jouet", "la couverture", "la camionnette",
+      "la pelle", "la pile", "la boulangerie", "le parc", "le pantalon", "les chaussures",
+      "la casquette", "les gants", "le bonnet", "le boulanger", "le serveur", "le cuisinier",
+      "le menuisier", "le peintre", "la banque", "la pharmacie", "le cinéma", "la fontaine",
+      "l’hôpital",
     ),
     goal: "Je vérifie quels dons une association accepte.",
     situation: "Une famille veut donner son vélo, ses livres et deux chaises.",
@@ -114,6 +118,8 @@ export const lesson10 = {
     phrases: [
       ["Vous prenez les vélos abîmés ?", "Oui, signalez la réparation à faire."],
       ["Et les chaises ?", "Nous manquons de place."],
+      ["Qui a appelé pour le vélo ?", "Mon frère s’est renseigné hier."],
+      ["Vous avez demandé pour les chaises ?", "Oui, nous nous sommes renseignés ce matin."],
     ],
     exercises: [
       ["Les voisins … renseignés sur les vélos.", "se sont", "ont se"],

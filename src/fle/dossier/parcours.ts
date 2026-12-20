@@ -240,7 +240,6 @@ export function wordBank(lesson: Course, unit: string): Word[] {
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
-  if (lesson.level !== 'A1') return coreWords(lesson,unit)
   const bank = wordBank(lesson,unit)
   return bank.slice(0,wordsPerPage)
 }
@@ -254,7 +253,7 @@ export function resizeWords(words: Word[], pool: Word[], count: number) {
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
-  if (options.training && lesson.level === 'A1' && objectives.has(unit)) return trainingPlan(words, options.training)
+  if (options.training && objectives.has(unit)) return trainingPlan(words, options.training)
   const pages = Math.ceil(words.length / wordsPerPage)
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)

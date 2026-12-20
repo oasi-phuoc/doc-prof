@@ -19,6 +19,8 @@ export const lesson8 = {
     phrases: [
       ["Qui apportera les guirlandes ?", "Sara les apportera."],
       ["Où mangerons-nous ?", "Dans le jardin si le temps le permet."],
+      ["Quand pourrez-vous entrer dans la salle ?", "On pourra entrer à quinze heures."],
+      ["La fenêtre est trop haute. Que ferez-vous ?", "Nous accrocherons les guirlandes à la porte."],
     ],
     exercises: [
       ["J’… le ruban. (apporter au futur)", "apporterai", "apportais"],
@@ -97,11 +99,11 @@ export const lesson8 = {
     title: "Réserver une salle",
     cards: cards(
       "la chaise", "la table", "la fête", "le prix", "le calendrier", "le reçu",
-      "la fenêtre", "le four", "la corde", "le vent", "le verre", "le bois",
-      "la scène", "l’appareil photo", "le saladier", "l’enveloppe", "la trompette", "la flûte",
-      "le saxophone", "la harpe", "le tambourin", "le café", "la citronnade", "le chocolat chaud",
-      "le sirop", "le smoothie", "la cuillère", "la louche", "la fourchette", "l’assiette",
-      "la spatule",
+      "l’invitation", "la cuisine", "le four", "la décoration de fête", "le verre", "la clé",
+      "la fenêtre", "la corde", "le vent", "le bois", "la scène", "l’appareil photo",
+      "le saladier", "l’enveloppe", "la trompette", "la flûte", "le saxophone", "la harpe",
+      "le tambourin", "le café", "la citronnade", "le chocolat chaud", "le sirop", "le smoothie",
+      "la cuillère", "la louche", "la fourchette", "l’assiette", "la spatule",
     ),
     goal: "Je choisis une salle adaptée au groupe et au budget.",
     situation: "Il faut réunir 24 personnes vendredi pour 80 francs au maximum.",
@@ -112,6 +114,8 @@ export const lesson8 = {
     phrases: [
       ["Combien de places y aura-t-il ?", "La salle B aura trente places."],
       ["Qui rangera les tables ?", "Nous les rangerons après la fête."],
+      ["Combien serez-vous vendredi ?", "Nous serons vingt-quatre."],
+      ["Quel sera votre budget ?", "Nous ne dépasserons pas huitante francs."],
     ],
     exercises: [
       ["Nous … la salle B. (réserver au futur)", "réserverons", "réservez"],

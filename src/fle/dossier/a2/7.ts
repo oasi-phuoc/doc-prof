@@ -5,10 +5,11 @@ export const lesson7 = {
     title: "Premiers pas de salsa",
     cards: cards(
       "la danse", "la musique", "la salle de sport", "le parc", "le prix", "le verre",
-      "le jeu de cartes", "le football", "la lecture", "la chanteuse", "le vélo", "la peinture",
-      "la promenade", "le billard", "la natation", "la poste", "la mairie", "le cinéma",
-      "la boulangerie", "le dessin", "la couture", "le puzzle", "le karaoké", "le jeu de société",
-      "la guitare", "la trompette", "la flûte", "le saxophone", "la harpe",
+      "la scène", "les chaussures", "la chanteuse", "le concert", "la guitare", "le tambour",
+      "le jeu de cartes", "le football", "la lecture", "le vélo", "la peinture", "la promenade",
+      "le billard", "la natation", "la poste", "la mairie", "le cinéma", "la boulangerie",
+      "le dessin", "la couture", "le puzzle", "le karaoké", "le jeu de société", "la trompette",
+      "la flûte", "le saxophone", "la harpe",
     ),
     goal: "Je me renseigne sur une soirée dansante.",
     situation: "Tu veux apprendre la salsa mais tu n’as pas de partenaire.",
@@ -19,6 +20,8 @@ export const lesson7 = {
     phrases: [
       ["On peut y aller seul ?", "Oui, on y apprend les premiers pas."],
       ["On répète où ?", "Au parc, on y reste trente minutes."],
+      ["Tu connais déjà le parc ?", "Oui, j’y vais souvent."],
+      ["Il faut venir à deux ?", "Non, on peut y aller sans partenaire."],
     ],
     exercises: [
       ["On va au parc. On … répète.", "y", "en"],
@@ -96,10 +99,11 @@ export const lesson7 = {
     title: "Le café des langues",
     cards: cards(
       "la bibliothèque", "le café", "le livre", "le jeu de cartes", "la lecture", "la guitare",
-      "la salle de sport", "la table", "le stade", "le concert", "le casque", "le pinceau",
-      "la pluie", "la piscine", "la banque", "la pharmacie", "la fontaine", "l’école",
-      "l’hôpital", "le jardinage", "le tricot", "le bricolage", "la photographie", "le pique-nique",
-      "le piano", "le violon", "le tambour", "la batterie", "l’accordéon",
+      "la table", "le jeu de société", "le magazine", "le journal", "le thé", "la tasse",
+      "la salle de sport", "le stade", "le concert", "le casque", "le pinceau", "la pluie",
+      "la piscine", "la banque", "la pharmacie", "la fontaine", "l’école", "l’hôpital",
+      "le jardinage", "le tricot", "le bricolage", "la photographie", "le pique-nique", "le piano",
+      "le violon", "le tambour", "la batterie", "l’accordéon",
     ),
     goal: "Je choisis une rencontre adaptée à mon niveau.",
     situation: "Une personne qui débute en français hésite entre deux rencontres.",
@@ -110,12 +114,14 @@ export const lesson7 = {
     phrases: [
       ["On peut y aller quand on débute ?", "Oui, tous les niveaux sont acceptés."],
       ["Qu’est-ce qu’on y fait ?", "On y parle de nos loisirs."],
+      ["Tu connais le café des langues ?", "Oui, j’y ai rencontré deux voisins."],
+      ["On doit parler tout le temps ?", "Non, tu peux aussi y aller pour écouter."],
     ],
     exercises: [
       ["Tu vas au club ? J’… vais jeudi.", "y", "en"],
       ["Nous allons à la médiathèque. Nous … parlons français.", "y", "la"],
-      ["Tu vas à la médiathèque ? Oui, j’… vais.", "y", "en"],
-      ["Nous allons au café. Nous … français.", "y parlons", "parlons y"],
+      ["Tu retournes à la bibliothèque ? Oui, j’… retourne jeudi.", "y", "en"],
+      ["Nous allons au café. Nous … des amis.", "y retrouvons", "retrouvons y"],
       ["Le café est ouvert mardi. Tu peux … ?", "y aller", "aller y"],
     ],
     practice: [

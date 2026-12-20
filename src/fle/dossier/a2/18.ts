@@ -5,8 +5,8 @@ export const lesson18 = {
     title: "Comparer deux loyers",
     cards: cards(
       "la maison", "l’immeuble", "le jardin", "le balcon", "la fenêtre", "le bus",
-      "la gare", "l’école", "la forêt", "le vélo", "la bibliothèque", "le marché",
-      "le parc", "le garage", "la cave", "la cuisine", "la chambre", "le mur",
+      "la gare", "l’école", "la cave", "la chambre", "la cuisine", "le garage",
+      "la forêt", "le vélo", "la bibliothèque", "le marché", "le parc", "le mur",
       "la poste", "la mairie", "le cinéma", "la fontaine", "l’hôpital", "le métro",
       "le tram", "le bateau", "le camion", "le scooter",
     ),
@@ -19,12 +19,14 @@ export const lesson18 = {
     phrases: [
       ["La maison est-elle plus grande ?", "Non, les deux logements ont la même taille."],
       ["Pourquoi la rue est-elle bruyante ?", "Les bus passent sous les fenêtres."],
+      ["Quel logement coûte le moins cher ?", "L’appartement est moins cher que la maison."],
+      ["Et le calme ?", "Le village est plus calme que la ville."],
     ],
     exercises: [
-      ["La maison coûte … cher que l’appartement.", "plus", "moins"],
+      ["À 1 400 francs, la maison coûte … cher que le studio à 950 francs.", "plus", "moins"],
       ["Les surfaces sont égales. La maison est … grande que l’appartement.", "aussi", "plus"],
       ["Les bus passent en ville. La rue y est … bruyante qu’au village calme.", "plus", "moins"],
-      ["Les surfaces sont identiques. Les logements sont … grands l’un que l’autre.", "aussi", "moins"],
+      ["Un balcon de 3 m² est … grand que celui de 6 m².", "moins", "plus"],
       ["La maison coûte 1 400 francs. À 1 250 francs, l’appartement est … cher.", "moins", "plus"],
     ],
     practice: [
@@ -99,10 +101,11 @@ export const lesson18 = {
     title: "Le temps de trajet",
     cards: cards(
       "le bus", "l’arrêt de bus", "la rue", "l’horloge", "l’immeuble", "la gare",
-      "le balcon", "le train", "le sentier", "la piste cyclable", "le livre", "la voiture",
-      "le banc", "le parking", "le salon", "le toit", "la porte", "le couloir",
-      "le grenier", "la banque", "la pharmacie", "la piscine", "la boulangerie", "le restaurant",
-      "le taxi", "la moto", "la trottinette", "le téléphérique", "la camionnette",
+      "le train", "le sentier", "la piste cyclable", "le vélo", "la voiture", "le tram",
+      "le balcon", "le livre", "le banc", "le parking", "le salon", "le toit",
+      "la porte", "le couloir", "le grenier", "la banque", "la pharmacie", "la piscine",
+      "la boulangerie", "le restaurant", "le taxi", "la moto", "la trottinette", "le téléphérique",
+      "la camionnette",
     ),
     goal: "Je compare deux trajets avant et après un changement.",
     situation: "Tu recherches un lieu calme à moins de 25 minutes du centre.",
@@ -113,13 +116,15 @@ export const lesson18 = {
     phrases: [
       ["Quel trajet est le plus court ?", "Celui du centre, dix minutes."],
       ["Et dès lundi ?", "Le bus direct mettra vingt minutes depuis le village."],
+      ["Quel est l’avantage du village ?", "Il est plus calme que le centre."],
+      ["Et avec le bus direct ?", "Le trajet sera moins long qu’avant."],
     ],
     exercises: [
       ["Le village est … calme que le centre bruyant.", "plus", "moins"],
-      ["Avec le bus direct, le trajet sera … long qu’avant.", "moins", "plus"],
+      ["On gagne quinze minutes. Le trajet sera … long qu’avant.", "moins", "plus"],
       ["20 minutes, c’est … long que 10 minutes.", "plus", "moins"],
       ["10 minutes, c’est … long que 35 minutes.", "moins", "aussi"],
-      ["A et B durent 10 min. A est … long que B.", "aussi", "plus"],
+      ["À pied ou à vélo, je mets dix minutes. Le trajet est … long à pied qu’à vélo.", "aussi", "plus"],
     ],
     practice: [
       ["Quel mot de la fiche correspond à « prendre le transport collectif sur la route » ?", "le bus"],

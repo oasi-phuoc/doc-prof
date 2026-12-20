@@ -7,14 +7,14 @@ import { Vocabulary } from './Exercices'
 import { Grammar } from './Grammaire'
 import './fiche.css'
 
-export function TrainingPage({face, correction, chapter, words}: {face:Face, correction:boolean, chapter:Lesson, words:Word[]}) {
+export function TrainingPage({level, face, correction, chapter, words}: {level:string, face:Face, correction:boolean, chapter:Lesson, words:Word[]}) {
   const { stage, tasks } = face.session!
   const { subject, help } = face.options.training!
   const { name, titles } = catalogue(subject)[stage]
   const grammar = subject === 'grammaire'
   const cards = grammar ? [] : words.map(describe)
   return <article className="fle-activity fle-dossier fle-training" data-unit={face.unit} data-step={subject}>
-    <header><b>A1 · {grammar ? 'Grammaire' : 'Vocabulaire'} · {chapter.title}</b>
+    <header><b>{level} · {grammar ? 'Grammaire' : 'Vocabulaire'} · {chapter.title}</b>
       <span>{correction && 'Corrigé · '}{face.index+1} / {face.count}</span></header>
     <h2>{stage+1} · {name}</h2>
     {grammar && <p className="ft-goal">{objectives.get(face.unit)?.goal}</p>}

@@ -3,7 +3,7 @@
 ## Parcours dans le générateur
 
 1. **Choisissez le sous-thème.** Dans **FLE A1 → 1. Faire connaissance**, vous pouvez choisir **L’identité**, **Les nationalités** ou **Les métiers**. Chaque sous-thème a sa propre banque.
-2. **Choisissez les mots.** Dans **J’apprends les mots** ou **Je retrouve les mots**, ouvrez **Choisir dans la banque du sous-thème**. Recherchez et cochez les mots utiles. Vous pouvez saisir le **Nombre de mots**, utiliser les boutons **−** et **+** ou prendre **Tous les mots**. La limite correspond à la taille de la banque. Le FLE A1 propose douze mots au départ. Les cartes affichent le mot et son image sans lecteur ni QR. Les fichiers audio déjà disponibles sont conservés.
+2. **Choisissez les mots.** Dans **J’apprends les mots** ou **Je retrouve les mots**, ouvrez **Choisir dans la banque du sous-thème**. Recherchez et cochez les mots utiles. Vous pouvez saisir le **Nombre de mots**, utiliser les boutons **−** et **+** ou prendre **Tous les mots**. La limite correspond à la taille de la banque. En A1 et en A2, la sélection de départ contient douze mots. Les cartes affichent le mot et son image sans lecteur ni QR. Les fichiers audio déjà disponibles sont conservés.
 3. **Générez le dossier.** **Générer** remplace la fiche par les pages du sous-thème dans l’ordre du cours. Le premier onglet contient le guide de l’enseignant. Sélectionnez un numéro de page pour la modifier. Réservez le guide et les corrigés à l’enseignant.
 4. **Modifiez une page.** La roue dentée ouvre les réglages de cette page. Vous pouvez changer son contenu. La sélection des mots est commune au dossier. À partir du 13ᵉ mot, une nouvelle page de lexique et une nouvelle fiche de reconnaissance apparaissent. Avec 25 mots, chaque série contient trois pages de 12, 12 et 1 mot. Retirer des mots ajuste ces pages automatiquement. Les questions de vocabulaire, les choix et le corrigé suivent la même liste. Le niveau de l’écrit s’applique aux deux activités écrites.
 5. **Renouvelez les exercices.** La flèche circulaire sur une page renouvelle uniquement son exercice. **Actualiser** renouvelle les activités du dossier en gardant la sélection. Les autres activités utilisent les ressources du sous-thème. Quand il n’y a qu’un seul support, l’ordre des questions, les rôles ou les consignes varient. Le guide, la théorie et le bilan restent en place.
@@ -32,7 +32,7 @@ Les leçons A1.2 à A1.5 séparent la famille, le portrait, les repères dans le
 
 Le dossier sur les vêtements et les accessoires est en A1.12. Les activités Santé sur le visage et le corps se trouvent en A1.15.
 
-Dans **FLE A1 → 6. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les six mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Quand vous modifiez la liste, les activités de vocabulaire s’adaptent aux mots choisis.
+Dans **FLE A1 → 6. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les douze mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Quand vous modifiez la liste, les activités de vocabulaire s’adaptent aux mots choisis.
 
 | Sous-thème A1.6 | Situation et lexique | Point de langue | Tâche pratique |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Dans **FLE A1 → 7. Ça ne marche pas !**, partir de ce que la personne observe
 | Les réparateurs | Identifier la personne à contacter | Venir au présent | Lire un planning et confirmer le métier et l’heure |
 | Les pannes et les problèmes domestiques | Décrire une fuite, une panne de courant ou un problème de serrure | Prendre rendez-vous et prendre note | Remettre un appel à la régie dans l’ordre et noter le rendez-vous |
 
-Dans **FLE A1 → 8. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
+Dans **FLE A1 → 8. Respectons notre immeuble !**, chaque sous-thème propose douze cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
 
 | Sous-thème A1.8 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
@@ -104,6 +104,16 @@ Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations pa
 
 Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 55 dossiers A2 proposent 272 lectures et 225 enregistrements distincts. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
 
+## Parcours d’entraînement A2
+
+Dans les 24 leçons, choisissez le sous-thème puis **Parcours de vocabulaire** ou **Parcours de grammaire**. Si vous consultez déjà un dossier, revenez aux **Activités individuelles** pour voir ces deux boutons.
+
+- Pour une première séance de **vocabulaire**, choisissez **5 activités** ou **10 activités**. Pour cibler un besoin précis, ouvrez la liste des exercices et cochez les formats souhaités. Les douze cartes initiales permettent de travailler avec 46 à 50 des [50 formats](vocabulaire-a1.md#répertoire-des-formats). La liste dépend des mots retenus. Par exemple, le passage du masculin au féminin nécessite un mot dont les deux formes sont connues.
+- En **grammaire**, les [17 formats](exercices-fle-a1.md) suivent dix étapes, de la découverte au bilan. Le sous-thème fournit cinq phrases à travailler, deux transformations corrigées, quatre échanges dont trois sont proposés à chaque tirage et une production en contexte.
+- Dans **Aides**, choisissez **Découverte guidée**, **Retrait progressif** ou **Autonomie**. Pour une dictée, lisez la liste du corrigé dans l’ordre. Pour une production libre, acceptez les autres formulations qui respectent la consigne.
+
+Par exemple, dans **A2.2 → Les transports en commun**, choisissez **Parcours de grammaire → Entraînement**. Faites reformuler « Le tram vient d’arriver » avec « Les deux trains ». Le corrigé donne « Les deux trains viennent d’arriver ». Demandez ensuite à l’élève de prévenir un proche après avoir raté le bus.
+
 ## A2 · Les achats, les transports, le logement et les démarches
 
 Dans **FLE A2**, choisir la leçon puis le sous-thème. Pour démarrer, lire la situation du guide et demander « Que faut-il réussir à faire ? ». Distribuer les deux rôles séparément. Après un premier essai, changer une contrainte et inverser les rôles. Le corrigé propose un exemple de dix répliques. Accepter toute autre réponse qui permet de réaliser la tâche.
@@ -115,7 +125,7 @@ Dans **FLE A2**, choisir la leçon puis le sous-thème. Pour démarrer, lire la 
 | [A2.3](../../src/fle/dossier/a2/3.ts) | Trouver une location · Visiter un appartement · Organiser un déménagement | Comparer des annonces, interroger la régie et expliquer au futur proche ce que chacun va faire |
 | [A2.4](../../src/fle/dossier/a2/4.ts) | Annoncer son arrivée à la commune · Renouveler un titre de séjour · Ouvrir et utiliser un compte · Choisir un abonnement de téléphone | Raconter au passé composé les démarches effectuées, identifier une pièce manquante ou un montant inattendu et demander confirmation |
 
-Chaque dossier comprend douze pages avec les six cartes de départ. Le troisième exercice de vocabulaire fait lire un support concret et répondre à quatre questions. Le niveau standard propose trois questions de lecture et un écrit de quatre à cinq phrases. En fin d’A2, l’élève lit un autre document, répond à quatre questions et rédige sept à neuf phrases. Il doit souvent croiser deux informations pour justifier une décision.
+Chaque dossier comprend douze pages avec les douze cartes de départ. Le troisième exercice de vocabulaire fait lire un support concret et répondre à quatre questions. Le niveau standard propose trois questions de lecture et un écrit de quatre à cinq phrases. En fin d’A2, l’élève lit un autre document, répond à quatre questions et rédige sept à neuf phrases. Il doit souvent croiser deux informations pour justifier une décision.
 
 Les trente écoutes sont issues de la banque TCF. Pour exploiter un enregistrement situé en France, faire d’abord repérer les informations entendues. Comparer ensuite les termes avec ceux utilisés en Suisse romande. Les horaires, tarifs et procédures des situations écrites sont fictifs. Pour une démarche réelle, repartir du courrier officiel reçu. Utiliser des données fictives en classe.
 
@@ -123,7 +133,7 @@ Les trente écoutes sont issues de la banque TCF. Pour exploiter un enregistreme
 
 Pour les leçons A2.5 à A2.24, choisir l’un des deux sous-thèmes dans le générateur. Par exemple, **Le reportage au marché** fait préparer le tournage puis résoudre une panne de caméra. **L’exposition déplacée** fait comparer une affiche et un avis pour transmettre le bon rendez-vous.
 
-Chaque dossier de douze pages commence par six cartes modifiables. La fiche d’application comporte un tableau et quatre questions. La grammaire, le jeu de rôles et le bilan reprennent la situation. Le corrigé de production orale propose dix répliques. L’écoute s’appuie sur un enregistrement existant du même domaine.
+Chaque dossier de douze pages commence par douze cartes modifiables. La fiche d’application comporte un tableau et quatre questions. La grammaire, le jeu de rôles et le bilan reprennent la situation. Le corrigé de production orale propose dix répliques. L’écoute s’appuie sur un enregistrement existant du même domaine.
 
 En standard, l’élève lit le document de départ, répond à trois questions et rédige quatre ou cinq phrases. En renforcé, un message apporte une contrainte ou une information supplémentaire. L’élève répond à quatre questions et rédige sept à neuf phrases pour expliquer sa décision. Le choix du niveau modifie la consigne et le corrigé ensemble.
 

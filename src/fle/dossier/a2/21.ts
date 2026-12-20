@@ -5,10 +5,11 @@ export const lesson21 = {
     title: "Un stage en boulangerie",
     cards: cards(
       "la boulangerie", "le boulanger", "le pain", "le croissant", "le dossier", "le téléphone",
-      "l’enveloppe", "l’hôpital", "le restaurant", "le magasin", "la bibliothèque", "l’école",
-      "la pharmacie", "le musée", "la vendeuse", "le médecin", "le cuisinier", "le menuisier",
-      "le peintre", "le clavier", "l’imprimante", "le chargeur", "le casque audio", "l’appareil photo",
-      "la poste", "la mairie", "la piscine", "le parc", "la librairie",
+      "la farine", "le beurre", "le four", "le tablier", "le gâteau", "le magasin",
+      "l’enveloppe", "l’hôpital", "le restaurant", "la bibliothèque", "l’école", "la pharmacie",
+      "le musée", "la vendeuse", "le médecin", "le cuisinier", "le menuisier", "le peintre",
+      "le clavier", "l’imprimante", "le chargeur", "le casque audio", "l’appareil photo", "la poste",
+      "la mairie", "la piscine", "le parc", "la librairie",
     ),
     goal: "Je postule à un premier stage sans expérience.",
     situation: "Lina aimerait découvrir le travail en boulangerie. Elle ne voit plus les places disponibles.",
@@ -19,6 +20,8 @@ export const lesson21 = {
     phrases: [
       ["Faut-il déjà avoir travaillé ici ?", "Non, les débutants sont acceptés."],
       ["Vous recrutez encore le samedi ?", "Non, nous ne cherchons plus personne ce jour-là."],
+      ["Tu as déjà fait du pain en magasin ?", "Non, je n’en ai jamais fait."],
+      ["Tu vois les offres sur le site ?", "Non, elles ne sont plus visibles."],
     ],
     exercises: [
       ["Avant oui, aujourd’hui non. On ne recrute … le samedi.", "plus", "jamais"],
@@ -100,10 +103,11 @@ export const lesson21 = {
     title: "Une offre pour débuter",
     cards: cards(
       "le calendrier", "l’horloge", "le dossier", "le formulaire", "le diplôme", "le stylo",
-      "la photo", "le timbre", "le bus", "le serveur", "la porte", "le livre",
-      "le téléphone", "le panneau", "le boulanger", "la journaliste", "le facteur", "le jardinier",
-      "la secrétaire", "la clé USB", "la tablette", "la caméra", "la télévision", "l’écran",
-      "la banque", "le cinéma", "la fontaine", "le théâtre", "le stade",
+      "la photo", "le serveur", "le téléphone", "l’enveloppe", "le panneau", "le journal",
+      "le timbre", "le bus", "la porte", "le livre", "le boulanger", "la journaliste",
+      "le facteur", "le jardinier", "la secrétaire", "la clé USB", "la tablette", "la caméra",
+      "la télévision", "l’écran", "la banque", "le cinéma", "la fontaine", "le théâtre",
+      "le stade",
     ),
     goal: "Je vérifie si mon profil correspond à une offre de stage.",
     situation: "Tu débutes et tu es libre uniquement le matin. Deux offres sont affichées.",
@@ -114,6 +118,8 @@ export const lesson21 = {
     phrases: [
       ["Avez-vous déjà fait un stage ?", "Non, jamais."],
       ["Il reste une place l’après-midi ?", "Non, il n’y en a plus."],
+      ["Pouvez-vous venir le soir ?", "Non, je ne suis pas libre le soir."],
+      ["Vous connaissez déjà ce métier ?", "Non, je n’ai jamais travaillé dans ce domaine."],
     ],
     exercises: [
       ["Je … peux pas venir le soir.", "ne", "n’"],

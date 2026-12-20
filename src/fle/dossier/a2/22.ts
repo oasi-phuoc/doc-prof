@@ -5,10 +5,10 @@ export const lesson22 = {
     title: "Envoyer son CV",
     cards: cards(
       "l’ordinateur", "le clavier", "la clé USB", "la bibliothèque", "le dossier", "l’imprimante",
-      "le journal", "l’enveloppe", "le téléphone", "le formulaire", "la feuille de papier", "le train",
-      "la photo", "le bureau", "le stylo", "le tampon", "l’agenda", "le carnet",
-      "l’agrafeuse", "la vendeuse", "le médecin", "la journaliste", "le facteur", "le jardinier",
-      "le casque audio", "l’appareil photo", "le câble", "la radio",
+      "le journal", "l’enveloppe", "le téléphone", "le formulaire", "la feuille de papier", "le diplôme",
+      "le train", "la photo", "le bureau", "le stylo", "le tampon", "l’agenda",
+      "le carnet", "l’agrafeuse", "la vendeuse", "le médecin", "la journaliste", "le facteur",
+      "le jardinier", "le casque audio", "l’appareil photo", "le câble", "la radio",
     ),
     goal: "Je trouve une solution pour envoyer une candidature malgré une panne.",
     situation: "Le site de recrutement est fermé et le clavier de Karim est bloqué.",
@@ -19,12 +19,14 @@ export const lesson22 = {
     phrases: [
       ["Pourquoi écris-tu par courriel ?", "Parce que le site est en panne."],
       ["As-tu ton CV avec toi ?", "Oui, sur ma clé USB."],
+      ["Pourquoi vas-tu à la bibliothèque ?", "Parce que mon clavier est bloqué."],
+      ["Pourquoi ce retard ?", "À cause d’un problème informatique."],
     ],
     exercises: [
       ["J’écris … le site ne fonctionne pas.", "parce que", "à cause de"],
-      ["Je change de poste … la panne.", "à cause de", "parce que"],
+      ["Je change d’ordinateur … la panne.", "à cause de", "parce que"],
       ["J’emporte ma clé … mon CV est dessus.", "parce que", "à cause de"],
-      ["Le site est fermé … la panne.", "à cause de", "parce que"],
+      ["La candidature est en retard … la coupure de courant.", "à cause de", "parce que"],
       ["Je vais partir … la salle ferme bientôt.", "parce que", "à cause de"],
     ],
     practice: [
@@ -100,10 +102,11 @@ export const lesson22 = {
     title: "Postuler à l’accueil",
     cards: cards(
       "la réceptionniste", "le dossier", "la bibliothèque", "le classeur", "le téléphone", "le bureau",
-      "le clavier", "les lunettes", "la rue", "le chargeur", "la signature", "la photocopie",
-      "l’imprimante", "la gare", "la caméra", "le calendrier", "le timbre", "le crayon",
-      "la colle", "le surligneur", "le boulanger", "le serveur", "le cuisinier", "le menuisier",
-      "le peintre", "la tablette", "la télévision", "l’écran", "la souris d’ordinateur", "le smartphone",
+      "le clavier", "la signature", "la photocopie", "l’ordinateur", "le badge", "l’agenda",
+      "les lunettes", "la rue", "le chargeur", "l’imprimante", "la gare", "la caméra",
+      "le calendrier", "le timbre", "le crayon", "la colle", "le surligneur", "le boulanger",
+      "le serveur", "le cuisinier", "le menuisier", "le peintre", "la tablette", "la télévision",
+      "l’écran", "la souris d’ordinateur", "le smartphone",
     ),
     goal: "Je relie une expérience à un poste d’accueil.",
     situation: "Tu as aidé à la bibliothèque et tu postules à l’accueil du centre.",
@@ -114,6 +117,8 @@ export const lesson22 = {
     phrases: [
       ["Pourquoi voulez-vous ce poste ?", "Parce que j’aime orienter les visiteurs."],
       ["Quand êtes-vous disponible ?", "Je suis libre le matin."],
+      ["Pourquoi parlez-vous de la bibliothèque ?", "Parce que j’y ai aidé des visiteurs."],
+      ["Pourquoi choisir ce centre ?", "Parce que je connais bien le quartier."],
     ],
     exercises: [
       ["J’aime l’accueil … je rencontre du monde.", "parce que", "à cause de"],

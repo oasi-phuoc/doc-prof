@@ -5,10 +5,10 @@ export const lesson6 = {
     title: "Pique-nique entre amis",
     cards: cards(
       "le pique-nique", "le pont", "la rivière", "le sandwich", "le panier", "le jus d’orange",
-      "la terrasse", "le barbecue", "le gâteau", "le café", "le cinéma", "le parc",
-      "le restaurant", "la fête", "la piscine", "le lait", "la tisane", "l’eau gazeuse",
-      "la limonade", "la cuillère", "la casserole", "le couteau", "la fourchette", "l’assiette",
-      "le pain", "le poulet", "le fromage", "les pâtes",
+      "le parc", "le barbecue", "le gâteau", "la salade", "le verre", "le fromage",
+      "la terrasse", "le café", "le cinéma", "le restaurant", "la fête", "la piscine",
+      "le lait", "la tisane", "l’eau gazeuse", "la limonade", "la cuillère", "la casserole",
+      "le couteau", "la fourchette", "l’assiette", "le pain", "le poulet", "les pâtes",
     ),
     goal: "Je propose une sortie et je répartis les courses.",
     situation: "Tu invites une amie au bord de la rivière samedi midi.",
@@ -19,6 +19,8 @@ export const lesson6 = {
     phrases: [
       ["Ça te dit de venir samedi ?", "Oui, avec plaisir !"],
       ["Tu apportes quoi ?", "Du jus de pomme et des gobelets."],
+      ["Tu préfères qu’on se retrouve où ?", "On se retrouve près du pont ?"],
+      ["À quelle heure tu arrives ?", "Vers midi, ça te va ?"],
     ],
     exercises: [
       ["Lina, … peux venir ?", "tu", "vous"],
@@ -96,10 +98,10 @@ export const lesson6 = {
     title: "Répondre au comité",
     cards: cards(
       "l’invitation", "le parc", "le calendrier", "le banc", "la citronnade", "le verre",
-      "le panier", "la pluie", "le jardin", "la bougie", "la tasse", "le billet",
-      "le menu", "le maillot de bain", "le thé", "le chocolat chaud", "le sirop", "le smoothie",
-      "le saladier", "la louche", "le bol", "la poêle", "le riz", "la soupe",
-      "le poisson", "le yaourt", "le beurre",
+      "le panier", "la pluie", "le jardin", "la tasse", "la table", "le gâteau",
+      "la bougie", "le billet", "le menu", "le maillot de bain", "le thé", "le chocolat chaud",
+      "le sirop", "le smoothie", "le saladier", "la louche", "le bol", "la poêle",
+      "le riz", "la soupe", "le poisson", "le yaourt", "le beurre",
     ),
     goal: "Je réponds poliment à une invitation collective.",
     situation: "Le comité invite la classe au parc du Lac. Tu ne pourras venir qu’à midi.",
@@ -110,6 +112,8 @@ export const lesson6 = {
     phrases: [
       ["Puis-je venir à midi ?", "Oui, rejoignez-nous au kiosque."],
       ["Que souhaitez-vous que j’apporte ?", "Une boisson serait bienvenue."],
+      ["Pourriez-vous me préciser le lieu ?", "Nous serons au parc du Lac."],
+      ["Acceptez-vous les personnes qui arrivent plus tard ?", "Oui, pouvez-vous nous prévenir ?"],
     ],
     exercises: [
       ["Madame, … acceptez les retardataires ?", "vous", "tu"],

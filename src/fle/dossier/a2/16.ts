@@ -5,10 +5,11 @@ export const lesson16 = {
     title: "Courir dans le parc",
     cards: cards(
       "la course", "le parc", "le sentier", "la fontaine", "le lac", "les chaussures",
+      "la montagne", "le pied", "la jambe", "le genou", "la cheville", "la casquette",
       "la natation", "le football", "le vélo", "la gymnastique", "la randonnée", "le tennis",
       "le ski", "le yoga", "le judo", "le cyclisme", "l’escalade", "le patinage",
       "le basketball", "la veste", "la chemise", "le short", "le manteau", "l’écharpe",
-      "le cou", "la bouche", "le pied", "le bras", "la dent",
+      "le cou", "la bouche", "le bras", "la dent",
     ),
     goal: "Je décris une ancienne habitude et un nouveau parcours.",
     situation: "Karim courait seul. Il veut rejoindre ses amis malgré la fermeture d’un sentier.",
@@ -19,6 +20,8 @@ export const lesson16 = {
     phrases: [
       ["Où courais-tu avant ?", "Je faisais le tour du parc."],
       ["Et maintenant, où vas-tu ?", "Je cours près du lac."],
+      ["Avant, tu courais avec tes amis ?", "Non, je courais seul."],
+      ["Par où passais-tu ?", "Je prenais le sentier du parc."],
     ],
     exercises: [
       ["Avant, Karim … seul. (courir à l’imparfait)", "courait", "courais"],
@@ -114,12 +117,14 @@ export const lesson16 = {
     phrases: [
       ["À quelle heure venais-tu ?", "Je venais à 18 h 30."],
       ["Reste-t-il de la place samedi ?", "Oui, pour deux personnes."],
+      ["Pourquoi le jeudi ne va plus ?", "Avant, le cours commençait plus tard."],
+      ["Tu finissais à quelle heure ?", "Je finissais à dix-huit heures."],
     ],
     exercises: [
       ["Le jeudi, nous … au stade. (aller à l’imparfait)", "allions", "allez"],
       ["Avant, le cours … à 18 h 30. (commencer à l’imparfait)", "commençait", "commence"],
       ["Avant, je … le jeudi.", "courais", "courait"],
-      ["Tous les jeudis, nous … au stade.", "allions", "alliez"],
+      ["Après le travail, nous … ensemble.", "courions", "couriez"],
       ["Mes amis … le travail à 18 h.", "finissaient", "finissait"],
     ],
     practice: [

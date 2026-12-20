@@ -5,10 +5,10 @@ export const lesson24 = {
     title: "Premier jour au dépôt",
     cards: cards(
       "le badge", "le carton", "l’étagère", "le bureau", "le quai", "le camion",
-      "l’armoire", "la réunion", "la cuisine", "la photocopie", "la camionnette", "le colis",
-      "l’ordinateur", "la porte", "le stylo", "le formulaire", "le timbre", "le tampon",
-      "l’agenda", "le clavier", "l’imprimante", "la tablette", "la caméra", "la télévision",
-      "la veste", "la chemise", "les chaussures", "la casquette", "les gants",
+      "l’armoire", "la camionnette", "le colis", "la clé", "les gants", "les chaussures",
+      "la réunion", "la cuisine", "la photocopie", "l’ordinateur", "la porte", "le stylo",
+      "le formulaire", "le timbre", "le tampon", "l’agenda", "le clavier", "l’imprimante",
+      "la tablette", "la caméra", "la télévision", "la veste", "la chemise", "la casquette",
     ),
     goal: "Je vérifie les règles de sécurité et les accès au dépôt.",
     situation: "Lina arrive au dépôt à 8 h avec son nouveau badge.",
@@ -19,6 +19,8 @@ export const lesson24 = {
     phrases: [
       ["Mon badge ouvre-t-il le vestiaire ?", "Oui, mais il n’ouvre pas le quai."],
       ["Où dois-je vous attendre ?", "Près du bureau à 8 h 15."],
+      ["Tu as pu entrer partout ?", "Au vestiaire, oui. En revanche, le quai est fermé."],
+      ["On peut commencer ?", "J’ai mon badge, mais j’attends le responsable."],
     ],
     exercises: [
       ["Je peux ouvrir le vestiaire, … pas le quai.", "mais", "donc"],
@@ -100,10 +102,11 @@ export const lesson24 = {
     title: "Échanger un horaire",
     cards: cards(
       "l’agenda", "le calendrier", "l’horloge", "la signature", "la secrétaire", "la réunion",
-      "le badge", "la chaise", "la clé", "le frigo", "le papier", "le parking",
-      "l’étiquette", "la souris d’ordinateur", "le panneau", "le dossier", "l’enveloppe", "le classeur",
-      "le crayon", "la clé USB", "le téléphone", "le chargeur", "le casque audio", "l’appareil photo",
-      "le pantalon", "le pull", "le short", "le manteau", "l’écharpe",
+      "le badge", "le téléphone", "l’ordinateur", "le bureau", "le stylo", "le formulaire",
+      "la chaise", "la clé", "le frigo", "le papier", "le parking", "l’étiquette",
+      "la souris d’ordinateur", "le panneau", "le dossier", "l’enveloppe", "le classeur", "le crayon",
+      "la clé USB", "le chargeur", "le casque audio", "l’appareil photo", "le pantalon", "le pull",
+      "le short", "le manteau", "l’écharpe",
     ),
     goal: "Je demande une autorisation écrite pour échanger deux horaires.",
     situation: "Alex souhaite travailler vendredi soir à la place de Lou.",
@@ -114,6 +117,8 @@ export const lesson24 = {
     phrases: [
       ["Lou, tu peux prendre le matin ?", "Oui, mais il faut prévenir la responsable."],
       ["Un accord oral suffit-il ?", "Non, demande une confirmation écrite."],
+      ["Tu peux faire les deux horaires ?", "Non, mais je peux prendre celui du soir."],
+      ["L’échange est confirmé ?", "Lou a accepté. En revanche, la responsable n’a pas encore répondu."],
     ],
     exercises: [
       ["Lou accepte, … il manque une autorisation.", "mais", "donc"],

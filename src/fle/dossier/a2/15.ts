@@ -5,10 +5,11 @@ export const lesson15 = {
     title: "Le cabinet de garde",
     cards: cards(
       "le médecin", "la carte d’assurance", "le bus", "l’arrêt de bus", "le thermomètre", "la toux",
-      "le cou", "la cheville", "la dent", "la fièvre", "la main", "le dos",
-      "la pharmacie", "le genou", "l’hôpital", "la pommade", "le masque", "la seringue",
-      "le pilulier", "la trousse de secours", "la bouche", "le nez", "le coude", "la jambe",
-      "la tête", "la vendeuse", "le serveur", "le cuisinier", "le menuisier", "le peintre",
+      "la fièvre", "l’ordonnance", "le stéthoscope", "la boîte de médicaments", "la pharmacie", "le comprimé",
+      "le cou", "la cheville", "la dent", "la main", "le dos", "le genou",
+      "l’hôpital", "la pommade", "le masque", "la seringue", "le pilulier", "la trousse de secours",
+      "la bouche", "le nez", "le coude", "la jambe", "la tête", "la vendeuse",
+      "le serveur", "le cuisinier", "le menuisier", "le peintre",
     ),
     goal: "Je vérifie un changement de cabinet médical.",
     situation: "Lina a mal à la gorge et son médecin est absent.",
@@ -19,6 +20,8 @@ export const lesson15 = {
     phrases: [
       ["Faut-il que je change d’heure ?", "Non, venez à 15 h."],
       ["Que faut-il que j’apporte ?", "Votre carte d’assurance."],
+      ["Votre médecin est là ?", "Non, il faut que je voie le médecin de garde."],
+      ["Vous avez rendez-vous ?", "Oui, il faut que je sois là à quinze heures."],
     ],
     exercises: [
       ["Il faut que Lina … au cabinet.", "aille", "va"],
@@ -100,10 +103,10 @@ export const lesson15 = {
     title: "Chez le dentiste",
     cards: cards(
       "le dentiste", "la dent", "la carte d’assurance", "le téléphone", "l’agenda", "la bouche",
-      "le médecin", "les béquilles", "le thermomètre", "le pansement", "la chaise", "l’ordonnance",
-      "la radiographie", "la boîte de médicaments", "le comprimé", "le plâtre", "la bouillotte", "le stéthoscope",
-      "le pied", "le bras", "le poignet", "l’épaule", "les yeux", "le boulanger",
-      "la journaliste", "le facteur", "le jardinier", "la secrétaire",
+      "la radiographie", "la secrétaire", "l’ordonnance", "le comprimé", "le fauteuil", "le médecin",
+      "les béquilles", "le thermomètre", "le pansement", "la chaise", "la boîte de médicaments", "le plâtre",
+      "la bouillotte", "le stéthoscope", "le pied", "le bras", "le poignet", "l’épaule",
+      "les yeux", "le boulanger", "la journaliste", "le facteur", "le jardinier",
     ),
     goal: "Je remplace un rendez-vous annulé.",
     situation: "Nora a mal à une dent. Elle ne peut venir que le matin.",
@@ -114,6 +117,8 @@ export const lesson15 = {
     phrases: [
       ["Faut-il que je rappelle ?", "Oui, confirmez votre choix."],
       ["Et si la ligne est occupée ?", "Envoyez-nous un SMS."],
+      ["Vous pouvez venir après le repas ?", "Non, il faut que je vienne le matin."],
+      ["De quel document ai-je besoin ?", "Il faut que vous ayez votre carte d’assurance."],
     ],
     exercises: [
       ["Il faut que Nora … le cabinet.", "appelle", "appeler"],

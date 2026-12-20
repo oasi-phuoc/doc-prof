@@ -5,10 +5,11 @@ export const lesson11 = {
     title: "Le menu végétarien",
     cards: cards(
       "le menu", "la soupe", "la pomme", "le serveur", "les lunettes", "la fenêtre",
-      "la pizza", "le café", "le poisson", "la salade", "la terrasse", "le dessert",
-      "l’addition", "le sandwich", "le saladier", "la louche", "le verre", "le bol",
-      "la poêle", "le riz", "le fromage", "le yaourt", "le miel", "le croissant",
-      "le lait", "le jus d’orange", "la tisane", "l’eau gazeuse", "la limonade",
+      "la pizza", "la salade", "la tomate", "le riz", "la carotte", "le poireau",
+      "le café", "le poisson", "la terrasse", "le dessert", "l’addition", "le sandwich",
+      "le saladier", "la louche", "le verre", "le bol", "la poêle", "le fromage",
+      "le yaourt", "le miel", "le croissant", "le lait", "le jus d’orange", "la tisane",
+      "l’eau gazeuse", "la limonade",
     ),
     goal: "Je demande ce que comprend un menu et je réserve une table.",
     situation: "Un client ne peut pas lire les petits caractères de la carte.",
@@ -19,6 +20,8 @@ export const lesson11 = {
     phrases: [
       ["Depuis quand proposez-vous ce menu ?", "Depuis lundi."],
       ["Les boissons sont comprises ?", "Non, elles sont en supplément."],
+      ["Vous attendez depuis longtemps ?", "Depuis quelques minutes seulement."],
+      ["Quand avez-vous perdu vos lunettes ?", "Il y a deux jours."],
     ],
     exercises: [
       ["Le menu existe … lundi.", "depuis", "dans"],
@@ -101,10 +104,11 @@ export const lesson11 = {
     title: "Déjeuner en une heure",
     cards: cards(
       "le restaurant", "le menu", "l’horloge", "la salade", "l’assiette", "l’addition",
+      "le serveur", "le dessert", "le café", "le verre", "la fourchette", "le couteau",
       "les lunettes", "le four", "la cuillère", "la tasse", "le citron", "la tomate",
-      "la pluie", "le chocolat", "la carte bancaire", "le pain", "la casserole", "le couteau",
-      "la fourchette", "la spatule", "le poulet", "les pâtes", "le beurre", "les frites",
-      "le saumon", "le thé", "la citronnade", "le chocolat chaud", "le sirop", "le smoothie",
+      "la pluie", "le chocolat", "la carte bancaire", "le pain", "la casserole", "la spatule",
+      "le poulet", "les pâtes", "le beurre", "les frites", "le saumon", "le thé",
+      "la citronnade", "le chocolat chaud", "le sirop", "le smoothie",
     ),
     goal: "Je choisis où déjeuner selon le temps disponible.",
     situation: "Ton groupe est libre de midi à 13 h et une personne ne mange pas de viande.",
@@ -115,12 +119,14 @@ export const lesson11 = {
     phrases: [
       ["Dans combien de temps le plat sera-t-il prêt ?", "Dans vingt minutes."],
       ["Depuis quand figure-t-il au menu ?", "Depuis lundi."],
+      ["Combien de temps avez-vous pour manger ?", "Nous sommes libres pendant une heure."],
+      ["Vous êtes arrivés à quelle heure ?", "Il y a cinq minutes, à midi."],
     ],
     exercises: [
       ["Le buffet ouvrira … une heure.", "dans", "depuis"],
       ["Le plat est proposé … lundi.", "depuis", "pendant"],
-      ["Ce plat est au menu … lundi.", "depuis", "il y a"],
-      ["Le serveur est arrivé … 5 minutes.", "il y a", "dans"],
+      ["Hier, nous avons attendu … une demi-heure.", "pendant", "depuis"],
+      ["Le serveur est arrivé … cinq minutes.", "il y a", "dans"],
       ["Il est midi. On mange à 12 h 20, … 20 minutes.", "dans", "depuis"],
     ],
     practice: [

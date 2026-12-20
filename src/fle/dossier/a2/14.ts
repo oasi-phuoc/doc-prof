@@ -5,10 +5,11 @@ export const lesson14 = {
     title: "Du bateau au sentier",
     cards: cards(
       "le bateau", "l’île", "le sentier", "le lac", "la plage", "le sandwich",
-      "la montagne", "le camping", "le château", "la forêt", "le musée", "la cascade",
-      "la gare", "le vélo", "la rivière", "la colline", "le glacier", "la grotte",
-      "le potager", "la neige", "la pluie", "la grêle", "l’éclair", "le flocon",
-      "le bus", "le tram", "la moto", "la trottinette", "le téléphérique",
+      "la montagne", "le camping", "la forêt", "la cascade", "le ponton", "la carte",
+      "le château", "le musée", "la gare", "le vélo", "la rivière", "la colline",
+      "le glacier", "la grotte", "le potager", "la neige", "la pluie", "la grêle",
+      "l’éclair", "le flocon", "le bus", "le tram", "la moto", "la trottinette",
+      "le téléphérique",
     ),
     goal: "Je prépare un itinéraire de remplacement.",
     situation: "Vous souhaitez rejoindre une île mais les places sont limitées.",
@@ -19,6 +20,8 @@ export const lesson14 = {
     phrases: [
       ["Si le bateau est complet, que fera-t-on ?", "On prendra le sentier du lac."],
       ["Et si le ciel reste clair ?", "On mangera sur la plage."],
+      ["Et si on trouve deux places ?", "On prendra le bateau."],
+      ["Que ferez-vous si vous avez faim ?", "Nous mangerons nos sandwichs."],
     ],
     exercises: [
       ["Si le bateau … complet, nous marcherons.", "est", "sera"],
@@ -100,8 +103,8 @@ export const lesson14 = {
     title: "Vacances sous la pluie",
     cards: cards(
       "la plage", "le musée", "la pluie", "le soleil", "le nuage", "le calendrier",
-      "le bateau", "le vent", "le brouillard", "la tente", "le pont", "l’orage",
-      "le billet", "le sentier", "le taxi", "le pneu", "la mer", "le champ",
+      "le bateau", "le vent", "le brouillard", "la tente", "l’orage", "la mer",
+      "le pont", "le billet", "le sentier", "le taxi", "le pneu", "le champ",
       "l’île", "le rocher", "le ponton", "l’arc-en-ciel", "la tempête", "le givre",
       "le métro", "la voiture", "le train", "le camion", "le scooter",
     ),
@@ -114,6 +117,8 @@ export const lesson14 = {
     phrases: [
       ["S’il pleut, où irons-nous ?", "Nous irons au musée."],
       ["Quand faut-il réserver ?", "Avant 9 h."],
+      ["Et si le soleil revient ?", "On ira à la plage."],
+      ["Combien de billets faudra-t-il ?", "Si nous y allons tous, il en faudra quatre."],
     ],
     exercises: [
       ["S’il …, nous irons au musée.", "pleut", "pleuvra"],

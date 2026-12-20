@@ -5,10 +5,11 @@ export const lesson9 = {
     title: "La vente de livres",
     cards: cards(
       "le livre", "la bibliothèque", "la table", "l’école", "la kermesse", "le prix",
-      "le dessin", "le journal", "le théâtre", "le concert", "la photo", "le gâteau",
-      "le ballon", "la trousse", "le cahier", "le cartable", "la calculatrice", "la craie",
-      "le stylo", "le formulaire", "le timbre", "la photocopie", "le classeur", "le clavier",
-      "le téléphone", "le chargeur", "le casque audio", "l’appareil photo",
+      "le journal", "le magazine", "le carton", "l’étagère", "la monnaie", "le billet de banque",
+      "le dessin", "le théâtre", "le concert", "la photo", "le gâteau", "le ballon",
+      "la trousse", "le cahier", "le cartable", "la calculatrice", "la craie", "le stylo",
+      "le formulaire", "le timbre", "la photocopie", "le classeur", "le clavier", "le téléphone",
+      "le chargeur", "le casque audio", "l’appareil photo",
     ),
     goal: "Je présente une vente solidaire à des familles.",
     situation: "L’école vend des livres pour financer une sortie en juin.",
@@ -19,6 +20,8 @@ export const lesson9 = {
     phrases: [
       ["Où déposer les livres que je donne ?", "À la bibliothèque vendredi."],
       ["Qui apportera la table ?", "Deux adultes iront la chercher."],
+      ["À quoi servira l’argent que vous récolterez ?", "Il paiera la sortie de juin."],
+      ["Quels livres cherches-tu ?", "Ceux qui parlent des animaux."],
     ],
     exercises: [
       ["Voici les livres … nous vendons.", "que", "qui"],
@@ -100,10 +103,11 @@ export const lesson9 = {
     title: "L’aide aux devoirs",
     cards: cards(
       "l’agenda", "le cahier", "le cartable", "l’école", "le tableau blanc", "la trousse",
+      "la règle", "la gomme", "le crayon", "le stylo", "la calculatrice", "la feuille de papier",
       "la table", "le mur", "l’imprimante", "le gymnase", "le rideau", "le piano",
-      "la maîtresse", "l’étagère", "le couteau", "le filet", "la règle", "la gomme",
-      "la feuille de papier", "le feutre", "le dossier", "l’enveloppe", "la signature", "le tampon",
-      "le calendrier", "la clé USB", "la tablette", "la caméra", "la télévision", "l’écran",
+      "la maîtresse", "l’étagère", "le couteau", "le filet", "le feutre", "le dossier",
+      "l’enveloppe", "la signature", "le tampon", "le calendrier", "la clé USB", "la tablette",
+      "la caméra", "la télévision", "l’écran",
     ),
     goal: "Je m’informe sur une inscription à l’école.",
     situation: "Tu accompagnes un enfant qui a du mal à faire ses devoirs.",
@@ -114,12 +118,14 @@ export const lesson9 = {
     phrases: [
       ["Où se tient la réunion ?", "Dans la salle 8."],
       ["Qui pourra me renseigner ?", "La personne qui organise les révisions."],
+      ["Quel enfant accompagnes-tu ?", "Celui qui a besoin d’aide en français."],
+      ["Tu as pris le cahier ?", "Oui, celui que la maîtresse a demandé."],
     ],
     exercises: [
       ["L’élève … a besoin d’aide attend.", "qui", "que"],
       ["Voici l’agenda … tu cherches.", "que", "qui"],
       ["Voici la personne … organise les révisions.", "qui", "que"],
-      ["Voilà l’agenda … je dois apporter.", "que", "qui"],
+      ["Voilà le cahier … je dois apporter.", "que", "qui"],
       ["Voici l’agenda … pour la réunion.", "qu’elle apporte", "qui elle apporte"],
     ],
     practice: [

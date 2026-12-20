@@ -2,8 +2,9 @@ import type { Step, Word } from '../dossier/parcours'
 import { catalogue, selection, type Training, type Session } from './catalogue'
 import { describe, vowel, type Card } from './lexique'
 import targets from './objectifs.json'
+import targetsA2 from './objectifs-a2.json'
 
-export const objectives = new Map(Object.entries(targets))
+export const objectives = new Map(Object.entries({ ...targets, ...targetsA2 }))
 export const initial = (c: Card) => c.bare[0].toLowerCase()
 const different = (cards: Card[], key: (c: Card) => string) =>
   cards.filter((c,i) => cards.findIndex(w => key(c) === key(w)) === i)
