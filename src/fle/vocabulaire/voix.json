@@ -409,6 +409,148 @@
         "A1",
         "A2"
       ]
+    },
+    "un élève": {
+      "text": "un élève",
+      "src": "/lib/audio/vocabulaire/fle/f350dbeb8c7df558-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "2AS8H0F8QKlqSaMRKRgm",
+      "sha256": "f350dbeb8c7df558f6fbe4699d761eefe4ddee18230297e5201af1908d354613",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un alphabet": {
+      "text": "un alphabet",
+      "src": "/lib/audio/vocabulaire/fle/c84f2c0bc599ae72-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Im72dWOGbb5Yg1HNeM9B",
+      "sha256": "c84f2c0bc599ae72d96f60f6ddb7990b4e192f138eaa83703ccfdaf416bfe2ea",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un diplôme": {
+      "text": "un diplôme",
+      "src": "/lib/audio/vocabulaire/fle/023460877456b701-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Kzmrf5v3YmYTSBjz7y0v",
+      "sha256": "023460877456b70170d5d2410d33c10686d466265f2c20a734c9e1e222565d6a",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un drapeau": {
+      "text": "un drapeau",
+      "src": "/lib/audio/vocabulaire/fle/16404bc3567756c1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NZZfDKetyKClXUttEDXQ",
+      "sha256": "16404bc3567756c1d3ff484d0fd573a5e8255e1edc3a70e6921dea896a409a58",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un calendrier": {
+      "text": "un calendrier",
+      "src": "/lib/audio/vocabulaire/fle/ff3686758ade19f3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Zez9WEw3BnmdcmPoxz9V",
+      "sha256": "ff3686758ade19f36020bdfec438e9bc7de4201a053ad23e6ef9eeb12129eb78",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un anniversaire": {
+      "text": "un anniversaire",
+      "src": "/lib/audio/vocabulaire/fle/c5a4469ce96f11b0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jxyVoH6TJRGSSDF1C7DB",
+      "sha256": "c5a4469ce96f11b058d27cb9505db127afa5ba05f76a34740ffe99a90bd10a31",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un mois": {
+      "text": "un mois",
+      "src": "/lib/audio/vocabulaire/fle/2191daeb08bf4c83-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "sJc7u91dV0Dj3vPi4rVh",
+      "sha256": "2191daeb08bf4c836fdc4c474c6f489958c0d1d1a1cf8fd69f54242dcc719c02",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une année": {
+      "text": "une année",
+      "src": "/lib/audio/vocabulaire/fle/ca0639623ee52959-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "skorRqL8mfCNrTMazM7T",
+      "sha256": "ca0639623ee52959569869f4d230b0dc56a9ec85cc3bbdc725702a7c3091c7d1",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Suisse": {
+      "text": "la Suisse",
+      "src": "/lib/audio/vocabulaire/fle/38f2a8cc6b53d811-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "v05C1YWWxYDZ06WeOo9f",
+      "sha256": "38f2a8cc6b53d811ccef87b4c23f509b633b28aebd28158c53905aebc6a283bc",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une salle de classe": {
+      "text": "une salle de classe",
+      "src": "/lib/audio/vocabulaire/fle/453dcd4c6163e107-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zoJDxI9PIp8HmJXHeOXH",
+      "sha256": "453dcd4c6163e1079bddaeaf26e3a63dd3dc20c46efb3675e450aedc3507c3f9",
+      "credits": 19,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
