@@ -1819,6 +1819,148 @@
       "levels": [
         "A1"
       ]
+    },
+    "un ouvrier": {
+      "text": "un ouvrier",
+      "src": "/lib/audio/vocabulaire/fle/b0c7515e5831c3eb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5FYTyMMc6m8xLekJrPYa",
+      "sha256": "b0c7515e5831c3ebe3369eff4eae3193f9483175172c985090fbb3355c503323",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un grand-père": {
+      "text": "un grand-père",
+      "src": "/lib/audio/vocabulaire/fle/b5a5e0cbf6cd4f9b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6BCe4OwOKUNe84j2NsQJ",
+      "sha256": "b5a5e0cbf6cd4f9b83c41f9406870cafbc1960eafdd82966aca9c41ace26613a",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un livreur": {
+      "text": "un livreur",
+      "src": "/lib/audio/vocabulaire/fle/ef9912e590ef6020-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Be1wqe4utp7iti3iAnyE",
+      "sha256": "ef9912e590ef6020a22769f12629b02b75fdf7ca91f1a09f02f91cdc593ade37",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un webmestre": {
+      "text": "un webmestre",
+      "src": "/lib/audio/vocabulaire/fle/fbd14bf9974e4b77-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KlPfJWio1gyE9dQE9vTW",
+      "sha256": "fbd14bf9974e4b77b519b749cf264b33d3d44a655c1ead641355b32f91f9e7a7",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une maîtresse": {
+      "text": "une maîtresse",
+      "src": "/lib/audio/vocabulaire/fle/73365098d64a9da7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NAEsp2bEGu8EtQIglH6p",
+      "sha256": "73365098d64a9da7e5471f67404a6045278df7d2d9c00b5c8dfd7bd3e324c07d",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un éleveur": {
+      "text": "un éleveur",
+      "src": "/lib/audio/vocabulaire/fle/3e8cdea6a36e4563-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NfNTvNBc9WXIYQzdI4w7",
+      "sha256": "3e8cdea6a36e456390edda302ac297ec365f65b3129732af46ba8a19df157edf",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un réceptionniste": {
+      "text": "un réceptionniste",
+      "src": "/lib/audio/vocabulaire/fle/25eaf12ee71a3c83-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gVxhYgqCeymEwSY8nNDy",
+      "sha256": "25eaf12ee71a3c83706287b4ba25cb988e65e92a4b640c310b49305b4cf0e309",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un menuisier": {
+      "text": "un menuisier",
+      "src": "/lib/audio/vocabulaire/fle/10ee24e106536b44-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pY8yEt8zPCZqgwTVMEsM",
+      "sha256": "10ee24e106536b445b720b31f341662623c8adb18ad3811839ef9ff1303b3e57",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un policier": {
+      "text": "un policier",
+      "src": "/lib/audio/vocabulaire/fle/4bc8b4327e435b8e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qrtC8mmUqnRoMCjCmigx",
+      "sha256": "4bc8b4327e435b8e5d74139d473813dc287651dc06604934ea6b2815edb07458",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une agente": {
+      "text": "une agente",
+      "src": "/lib/audio/vocabulaire/fle/cb789947b39d5d86-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vmrhagZIDQAWjx4HCEOu",
+      "sha256": "cb789947b39d5d8637054fc81fb0f2685eb6a6c154072b02cc686bb74c3302ca",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
