@@ -1251,6 +1251,150 @@
       "levels": [
         "A1"
       ]
+    },
+    "un berger": {
+      "text": "un berger",
+      "src": "/lib/audio/vocabulaire/fle/3a601092beba2523-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3QMAwZA4cUC6u3NrVLsM",
+      "sha256": "3a601092beba2523276f0056a1701370aebddb2d70060debf33611f0fd341f76",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un boulanger": {
+      "text": "un boulanger",
+      "src": "/lib/audio/vocabulaire/fle/fb061877a475a3e2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AJ1SU4WoDdgUuAq8BViV",
+      "sha256": "fb061877a475a3e23b741e6418abe530d1c008e20093fdb94ebe1a8bd939067e",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un chauffeur de bus": {
+      "text": "un chauffeur de bus",
+      "src": "/lib/audio/vocabulaire/fle/e8b87de209f4d4a9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "D6Fa6O0y9TQMzpIF5EIn",
+      "sha256": "e8b87de209f4d4a9a957e4ff290bb251cdeb9b77409f85df2cb3e0aa3c52251a",
+      "credits": 19,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une infirmière": {
+      "text": "une infirmière",
+      "src": "/lib/audio/vocabulaire/fle/c3d40b4b18ad6ae9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DfHFtJl6KONO4ANsuxtZ",
+      "sha256": "c3d40b4b18ad6ae95860a6a6200ea637c475e491bd456bc823675f8dfe5a51e0",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un jardinier": {
+      "text": "un jardinier",
+      "src": "/lib/audio/vocabulaire/fle/59b331f322e4fe50-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OfDascc9r4rMe7XycNDR",
+      "sha256": "59b331f322e4fe502f2f6b251542ed8eeea418461fcb8f40bf1b0492cf3309b2",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un cheminot": {
+      "text": "un cheminot",
+      "src": "/lib/audio/vocabulaire/fle/b2a8d71b798c4e6e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Zg6P2y9Kh5d2kTirJUEC",
+      "sha256": "b2a8d71b798c4e6e17c7feff0ead341da9b08c44e329e7e634240160c83fa79a",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une vendeuse": {
+      "text": "une vendeuse",
+      "src": "/lib/audio/vocabulaire/fle/fbf4bfc1f5ae546f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "h2868axhhIAcvxv6hn1c",
+      "sha256": "fbf4bfc1f5ae546f4da007f676e645c681021895d20a57fb4f71a9ac6ebfe486",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un peintre": {
+      "text": "un peintre",
+      "src": "/lib/audio/vocabulaire/fle/15d636d65776a6a9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mDBDbL8eDPEBjPTt6C9s",
+      "sha256": "15d636d65776a6a93828800e74d62b5b4c4620484363b8b048626318dcdde603",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un pâtissier": {
+      "text": "un pâtissier",
+      "src": "/lib/audio/vocabulaire/fle/43e6a0c0fd4292e7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "sBQPSevdWMlTNIAlalV4",
+      "sha256": "43e6a0c0fd4292e71099dc47ffda3253fbd5056e9523d13e3fed0f3ecb2c01ec",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un agriculteur": {
+      "text": "un agriculteur",
+      "src": "/lib/audio/vocabulaire/fle/81acb644108b9aad-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zvaiEFMqW0WTOqSj2C7R",
+      "sha256": "81acb644108b9aadc034d4da88c0ace56bfcf807ed2aa68d2fca2baace7daee9",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
