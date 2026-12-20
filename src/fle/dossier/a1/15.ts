@@ -1,4 +1,5 @@
 import { card, illustrated } from '../../vocabulaire/cartes'
+import type { Task } from '../pratique'
 import type { Unit } from './index'
 
 export const lesson15 = {
@@ -16,6 +17,9 @@ export const lesson15 = {
       card("la piscine", 'grammaire/fle/parcours/a2-mot-piscine', 'ville/piscine'),
       card("la place", 'ville/place'),
       card("le centre-ville", 'ville/centre-ville'),
+      card("le tram", 'transports/tram'),
+      card("le métro", 'transports/métro'),
+      card("le ticket de bus", 'transports/ticket-de-bus'),
     ],
     goal: "Je peux vérifier la ligne, la direction et l’arrêt où descendre.",
     situation: "À la gare, tu dois rejoindre la mairie. Deux bus s’arrêtent devant toi.",
@@ -102,6 +106,9 @@ export const lesson15 = {
       card("la place", 'ville/place'),
       illustrated('rond-point', 'ville/rond-point'),
       card("l’avenue", 'ville/avenue'),
+      card("à gauche", 'orientation/gauche'),
+      card("à droite", 'orientation/droite'),
+      card("tout droit", 'orientation/tout-droit'),
       card("le trottoir", 'grammaire/fle/parcours/a2-mot-trottoir', 'ville/trottoir'),
     ],
     goal: "Je peux guider quelqu’un avec des repères visibles.",
@@ -177,4 +184,133 @@ export const lesson15 = {
       ],
     ],
   },
+  'lieuxVille': {
+    title: 'Les lieux en ville',
+    cards: [
+      card('la mairie', 'ville/mairie'),
+      card('la poste', 'ville/poste'),
+      card('la banque', 'ville/banque'),
+      card('la pharmacie', 'ville/pharmacie'),
+      card('le parc', 'ville/parc'),
+      card('la bibliothèque', 'ville/bibliotheque'),
+      card('le marché', 'ville/marché'),
+    ],
+    goal: 'Je peux demander où faire une démarche et choisir un lieu de rendez-vous.',
+    situation: 'À Martigny, tu dois déposer un document à la commune et retrouver un ami près du parc.',
+    material: 'Des étiquettes de lieux et une enveloppe.',
+    heading: 'Je vais au parc ou à la poste ?',
+    rule: 'Devant un nom masculin, à et le donnent au. Dis à la devant un nom féminin, à l’ devant une voyelle et aux devant un pluriel.',
+    phrases: [
+      ['Tu vas au parc ?', 'Oui, je vais au parc.'],
+      ['Elle va où ?', 'Elle va à la poste.'],
+      ['Vous allez à l’école ?', 'Non, nous allons à la mairie.'],
+      ['Ils vont où ?', 'Ils vont aux guichets.'],
+    ],
+    exercises: [
+      ['Je vais … banque.', 'à la', 'au'],
+      ['Vous allez … parc.', 'au', 'à la'],
+      ['Elles … à la poste.', 'vont', 'va'],
+      ['On va … marché.', 'au', 'à la'],
+      ['Nous … à la pharmacie.', 'allons', 'allez'],
+    ],
+    practice: [
+      ['Où emprunter un roman ?', 'À la bibliothèque.'],
+      ['Où envoyer un colis ?', 'À la poste.'],
+      ['Où présenter une ordonnance ?', 'À la pharmacie.'],
+      ['Où demander une attestation à la commune ?', 'À la mairie.'],
+    ],
+    roles: ['Tu dois poster une lettre puis retrouver ton ami à midi. Propose un endroit calme.', 'La poste est près de la banque. Le parc est fermé. Propose la bibliothèque en face de la banque.'],
+    example: 'Oui, je vais au parc.',
+    dialogue: [
+      'Tu es où ?',
+      'Devant la banque.',
+      'Tu vois la poste ?',
+      'Oui, juste à côté.',
+      'Je passe y mettre une lettre.',
+      'On mange au parc après ?',
+      'Il est fermé.',
+      'Alors, devant la bibliothèque ?',
+      'En face de la banque, à midi ?',
+      'Ça marche.',
+    ],
+    check: ['Je nomme trois lieux.', 'Je dis où je vais.', 'Je fixe une heure et un endroit précis.'],
+    transfer: 'Ton ami veut emprunter un livre et envoyer un paquet. Nomme les deux lieux.',
+    model: 'Va à la bibliothèque pour le livre et à la poste pour le paquet.',
+    readings: [
+      [
+        'Avis sur la porte de la mairie',
+        'Ce jeudi, les guichets sont fermés. Déposez vos formulaires dans la boîte jaune. Elle est derrière la mairie.',
+        [
+          ['Quel jour les guichets ferment-ils ?', 'Jeudi.'],
+          ['Que peut-on déposer ?', 'Des formulaires.'],
+          ['Où est la boîte ?', 'Derrière la mairie.'],
+        ],
+        'Explique à une voisine où déposer son formulaire ce jeudi.',
+        'Les guichets sont fermés. Mets le formulaire dans la boîte jaune derrière la mairie.',
+      ],
+      [
+        'Courriel de la bibliothèque',
+        'Nous changeons les fenêtres du bâtiment. Du 3 au 8 mai, vous pouvez rendre les livres à la poste. Pour en emprunter, venez au bus de la bibliothèque. Il stationne dans le parc le mercredi matin. Le samedi, il est devant la banque. Après le 8 mai, tout reprend à la bibliothèque.',
+        [
+          ['Pourquoi le bâtiment est-il fermé ?', 'On change les fenêtres.'],
+          ['Où rapporter un livre le 5 mai ?', 'À la poste.'],
+          ['Quand le bus est-il au parc ?', 'Le mercredi matin.'],
+          ['Le samedi 6, où emprunter un livre ?', 'Dans le bus devant la banque.'],
+        ],
+        'Tu es libre le samedi 6 mai. Explique à ton frère où rendre son livre puis où en choisir un autre et pourquoi.',
+        'La bibliothèque est en travaux. Samedi, nous allons à la poste. Nous y rendons ton livre. Puis nous allons devant la banque. Tu peux choisir un livre dans le bus.',
+      ],
+    ],
+  },
 } satisfies Record<string, Unit>
+
+export const tasks15 = {
+  'a1-l15': {
+    title: 'Je lis le panneau de la gare',
+    instruction: 'Il est 8 h 05. Tu dois arriver à Hôtel de Ville avant 8 h 30. Choisis ton départ.',
+    document: [
+      ['Ligne', 'Départ', 'Arrêt demandé', 'Arrivée'],
+      ['4', '8 h 08', 'Hôpital', '8 h 17'],
+      ['8', '8 h 12', 'Hôtel de Ville', '8 h 25'],
+      ['12', '8 h 20', 'Hôtel de Ville', '8 h 35'],
+    ],
+    questions: [
+      ['Quel bus part en premier ?', 'Le 4.'],
+      ['Pourquoi ne pas le prendre ?', 'Il va à l’hôpital.'],
+      ['Quelles lignes vont à Hôtel de Ville ?', 'Le 8 et le 12.'],
+      ['Laquelle choisis-tu et à quelle heure pars-tu ?', 'Le 8 à 8 h 12.'],
+    ],
+  },
+  'itineraire': {
+    title: 'Je guide un cycliste',
+    instruction: 'Pars du pont. Lis les panneaux de haut en bas. Les flèches indiquent le chemin à suivre.',
+    document: [
+      ['Repère', '← À gauche', '↑ Tout droit', '→ À droite'],
+      ['Pont', 'Gare', 'Marché', 'École'],
+      ['Marché', 'Piscine', 'Parc', 'Stade'],
+      ['Parc', 'Lac', 'Camping', 'Port'],
+    ],
+    questions: [
+      ['Depuis le pont, comment aller à la gare ?', 'À gauche.'],
+      ['Quelle direction prendre pour le marché ?', 'Tout droit.'],
+      ['Au marché, comment rejoindre la piscine ?', 'À gauche.'],
+      ['Donne les trois directions du pont au port.', 'Tout droit, tout droit, puis à droite.'],
+    ],
+  },
+  'lieuxVille': {
+    title: 'Je lis un plan de quartier',
+    instruction: 'Chaque case représente un lieu. La rue du milieu passe devant la mairie. Observe les voisins de chaque lieu.',
+    document: [
+      ['Quartier', 'Ouest', 'Centre', 'Est'],
+      ['Rue du haut', 'École', 'Parc', 'Poste'],
+      ['Rue du milieu', 'Banque', 'Mairie', 'Café'],
+      ['Rue du bas', 'Marché', 'Pharmacie', 'Bibliothèque'],
+    ],
+    questions: [
+      ['Quel lieu se trouve entre la banque et le café ?', 'La mairie.'],
+      ['Où emprunter un livre ? Donne la rue.', 'À la bibliothèque, rue du bas.'],
+      ['Quel lieu se trouve juste au-dessus de la mairie ?', 'Le parc.'],
+      ['De la poste, descends de deux cases. Où arrives-tu ?', 'À la bibliothèque.'],
+    ],
+  },
+} satisfies Record<keyof typeof lesson15, Task>

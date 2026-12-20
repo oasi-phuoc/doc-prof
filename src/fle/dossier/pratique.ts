@@ -1,6 +1,8 @@
+import { tasks15 } from './a1/15'
 import type { thematicUnits } from '../vocabulaire/themes'
 
-export type PracticeUnit = typeof thematicUnits['fle-a1-l06' | 'fle-a1-l07'][number]
+type PracticeTopic = 'fle-a1-l06' | 'fle-a1-l07' | 'fle-a1-l15'
+export type PracticeUnit = typeof thematicUnits[PracticeTopic][number]
 export type Task = {
   title: string
   instruction: string
@@ -15,6 +17,7 @@ export type Task = {
 // Chaque document demande de choisir une action à partir d’indices concrets.
 // Les cartes sont identifiées par le mot, même si la personne a changé leur ordre.
 export const tasks: Record<PracticeUnit, Task> = {
+  ...tasks15,
   'a1-l06': {
     title: 'Je trouve la bonne entrée',
     instruction: 'Au 8, rue des Alpes, deux portes donnent sur la cour. Lis le panneau. Les numéros sont ceux des appartements.',

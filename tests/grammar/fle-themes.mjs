@@ -40,6 +40,7 @@ const themes = [
   ['15. Quel bus va à la mairie ?', [
     ["a1-l15", "Prendre le bon bus", "le bus", "le marché"],
     ["itineraire", "Indiquer un chemin à pied", "la rue", "la place"],
+    ['lieuxVille', 'Les lieux en ville', 'la mairie', 'le marché'],
   ]],
   ['16. Tu vas où ?', [
     ["a1-l16", "Lire un horaire de train", "le train", "le wagon"],
@@ -66,6 +67,7 @@ const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] })
 try {
   for (const [lesson, units] of themes) {
+    if (process.env.FLE_LESSON && !lesson.startsWith(process.env.FLE_LESSON + '.')) continue
     const context = await browser.newContext({ viewport: { width: 1440, height: 1020 } })
     await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url }])
     const page = await context.newPage()
@@ -117,7 +119,7 @@ try {
       await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
       await click('Générer')
       await step('bilan').first().waitFor()
-      const application = lesson.startsWith('6.') || lesson.startsWith('7.')
+      const application = [6, 7, 15].includes(parseInt(lesson, 10))
       assert.equal(await sheets.count(), application ? 12 : 11)
       assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
       await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))

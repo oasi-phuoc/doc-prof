@@ -309,6 +309,16 @@
       "/lib/audio/tcf/co/ecole/45-école-chercher-où-est-la-piscine.mp3"
     ]
   ],
+  "lieuxVille": [
+    [
+      "tcf-delf-actif-a1-018-05",
+      "/lib/audio/tcf/co/delf-actif-a1/a1-018-05.mp3"
+    ],
+    [
+      "tcf-ss-a1-s3-co-4",
+      "/lib/audio/tcf/co/transports/03-transport-comment-aller-chez-Magali.mp3"
+    ]
+  ],
   "a1-l16": [
     [
       "tcf-reussir-delf-a1-05-01",

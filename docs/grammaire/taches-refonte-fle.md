@@ -2,13 +2,13 @@
 
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Prochaine livraison** — A1.15, puis A1.16 à A1.20. Poursuivre aussi les leçons ouvertes d’A1.8 à A1.14.
+**Priorité** — Terminer les dossiers ouverts du niveau A1 avant de passer aux sous-thèmes A2.
 
 Les 44 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
 
 ## A1 · Dossiers par sous-thème
 
-**A1.10 à A1.20 en cours.** Les [22 dossiers en situation](dossiers-fle.md) proposent chacun six cartes de départ, une sélection modifiable, deux lectures et un jeu de rôles. Les 38 écoutes réutilisent des pistes TCF. Treize questions proposent trois scènes WebP chacune. Les cases restent ouvertes tant que tous les sous-thèmes indiqués ci-dessous ne disposent pas de leur propre parcours vérifié.
+Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cases restent ouvertes tant que chaque sous-thème prévu ne dispose pas de son propre parcours vérifié.
 
 - [x] **A1.1 · Faire connaissance** — L’identité · Les nationalités · Les métiers
 - [x] **A1.2 · C’est qui ?** — La famille · Le portrait · Les vêtements et les accessoires
@@ -24,7 +24,7 @@ Les 44 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les
 - [ ] **A1.12 · Une tarte pour combien ?** — Pain et sandwichs · Viennoiseries · Pâtisserie et gâteaux · Recette et quantités
 - [ ] **A1.13 · Chez le médecin** — Problèmes de santé · Médecins · Centres de soins · Corps humain
 - [ ] **A1.14 · À la pharmacie** — Pharmacie et documents · Médicaments et produits · Blessures
-- [ ] **A1.15 · Quel bus va à la mairie ?** — Transports publics · Directions · Lieux en ville
+- [x] **A1.15 · Quel bus va à la mairie ?** — Transports publics · Directions · Lieux en ville
 - [ ] **A1.16 · Tu vas où ?** — Train · Voiture · Car
 - [ ] **A1.17 · J’ai un vol pour Bruxelles.** — Voyage et formalités · Objets du voyage · Aéroport
 - [ ] **A1.18 · On voudrait réserver pour 2 nuits.** — Hôtel et camping · Équipement d’une chambre · Paysage et nature

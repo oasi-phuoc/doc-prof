@@ -1084,6 +1084,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **Se déplacer en ville** · `a1-l15` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 95–100 · [Guide, p. 45–47](programme-fle-guides.pdf#page=45) · [Situation, p. 15](fiches-fle-eleves.pdf#page=15)
 
+**Dossiers disponibles** — Prendre le bon bus · Indiquer un chemin à pied · Les lieux en ville.
+
 **Présentation** — Un rendez-vous approche. Le bus habituel ne passe pas aujourd’hui.
 
 #### Guide pédagogique · Trouver le bus pour la commune

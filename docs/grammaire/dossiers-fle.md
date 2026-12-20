@@ -67,25 +67,25 @@ Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de
 
 Les dix dossiers A1.6 et A1.7 font chacun douze pages avec le lexique de départ. Pour conserver les exercices en situation et la page pratique, garder les six mots et en ajouter si nécessaire. Si on en retire un, les pages de reconnaissance suivent la nouvelle liste et les deux activités qui dépendent du lexique initial sont retirées. **Rétablir le lexique** les fait réapparaître.
 
-Pour **A1.10 à A1.20**, choisir l’une des deux situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
+Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
 
-| Leçon | Premier sous-thème et point de langue | Second sous-thème et point de langue |
+| Leçon | Premier sous-thème et point de langue | Autres sous-thèmes et points de langue |
 | --- | --- | --- |
 | A1.10 | Essayer un vêtement · Demander poliment | Choisir un cadeau · Demander le prix et la couleur |
 | A1.11 | Commander un plat sans viande · Du, de la, de l’ ou de | Choisir une boisson · Avec ou sans |
 | A1.12 | Commander à la boulangerie · Combien et pour combien | Préparer un gâteau · Exprimer une quantité |
 | A1.13 | Dire où on a mal · Avoir mal au, à la, à l’, aux | Déplacer un rendez-vous médical · Proposer un autre moment |
 | A1.14 | Retirer une commande · Il faut et l’infinitif | Trouver la pharmacie de garde · Devoir pour demander son chemin |
-| A1.15 | Prendre le bon bus · Aller à un endroit | Indiquer un chemin à pied · Pour guider quelqu’un |
+| A1.15 | Prendre le bon bus · Aller à un endroit | Indiquer un chemin à pied · Pour guider quelqu’un<br>Les lieux en ville |
 | A1.16 | Lire un horaire de train · Quel ou quelle | Acheter un titre de transport · Poser une question sur le billet |
 | A1.17 | Vérifier un vol · À, en, au ou aux | Enregistrer et retrouver ses bagages · Dire d’où l’on vient |
 | A1.18 | Réserver une chambre · Demander où | Choisir une formule de séjour · Où et quand prendre les repas |
 | A1.19 | Proposer une activité sportive · Faire du, de la ou de l’ | Adapter une sortie à la météo · Dire le temps qu’il fait |
 | A1.20 | Inviter à un spectacle · Montrer avec ce, cet, cette et ces | Organiser une visite au musée · Désigner une œuvre ou une visite |
 
-Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les 22 dossiers proposent 38 extraits de la banque TCF. Pour 15 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
+Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes proviennent de la banque TCF. Pour 15 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6 et A1.7 en ont chacune cinq. Les 74 parcours proposent 148 lectures et 117 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6 et A1.7 en ont chacune cinq. Les 75 parcours proposent 150 lectures et 119 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 
