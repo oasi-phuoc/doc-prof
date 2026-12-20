@@ -23,6 +23,12 @@ Les trois illustrations ci-dessous reprennent individuellement les références 
 - **Grammaire** — Faites voir l’indice utile dans la phrase. Si deux images opposent un détail, gardez le même lieu, la même personne et le même point de vue. Changez seulement l’indice travaillé. Gardez la réponse dans le corrigé.
 - **Communication** — Montrez qui agit, avec qui et où. Orientez les regards et les mains vers l’objet du dialogue. Réutilisez le même visuel pour les pages liées au même échange. Le texte précise les détails qui ne se voient pas.
 
+## Cartes des dossiers A2
+
+Les 24 dossiers de base proposent 72 cartes de vocabulaire. Parmi elles, 39 reprennent un dessin contrôlé de la banque de 438 mots. Les 33 autres ont leur propre illustration. Les deux libellés « le tram » et « le tramway » partagent un même dessin, tout comme « le smartphone » et « le téléphone portable ». Chaque carte garde son libellé et son enregistrement lorsqu’il existe.
+
+Avant de reprendre une image de la banque, comparez-la aux trois repères visuels et vérifiez le geste ou l’objet à la taille de la carte. Si une ancienne image s’écarte de la charte, refaites-la individuellement et vérifiez toutes les cartes qui l’utilisent. Pour un même sens, utilisez le même fichier dans la banque et dans le dossier.
+
 ## Production et contrôle
 
 1. Choisissez l’un des trois repères ci-dessus comme référence graphique. Décrivez l’action, le sujet et les objets nécessaires à la nouvelle scène.

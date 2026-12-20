@@ -677,6 +677,15 @@ for (const [level, directory, minimum] of [
       assert.ok(image.startsWith(directory + 'mot-'), image)
       assert.ok(paths.has(image), image)
     }
+    for (const lesson of courses.filter(c => c.level === level)) {
+      const cards = lesson.words
+      assert.equal(new Set(cards.map(([, image]) => image)).size, cards.length, lesson.id)
+      for (const [word, image] of cards) {
+        assert.ok(image.startsWith(directory + 'mot-'), lesson.id + ' · ' + word)
+        assert.ok(gallery.get(image)?.keywords.includes(word), word)
+        paths.add(image)
+      }
+    }
   }
   for (const src of paths) {
     if (!src.startsWith(directory)) continue
