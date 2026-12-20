@@ -49,5 +49,10 @@
   "patisseries": {"goal": "Conjuguer préférer", "changes": [["Je préfère le flan.", "Nous", "Nous préférons le flan."], ["Vous préférez les tartes.", "Tu", "Tu préfères les tartes."]]},
   "recette": {"goal": "Élider de après une quantité", "changes": [["Un litre de lait.", "eau", "Un litre d’eau."], ["Un peu d’huile.", "crème", "Un peu de crème."]]},
   "monCorps": {"goal": "Mettre la partie du corps au pluriel", "changes": [["Je plie le genou.", "pluriel", "Je plie les genoux."], ["Je lève les bras.", "singulier", "Je lève le bras."]]},
-  "monVisage": {"goal": "Passer de l’œil aux yeux", "changes": [["Je ferme l’œil.", "pluriel", "Je ferme les yeux."], ["Je dessine deux yeux.", "un seul", "Je dessine un œil."]]}
+  "monVisage": {"goal": "Passer de l’œil aux yeux", "changes": [["Je ferme l’œil.", "pluriel", "Je ferme les yeux."], ["Je dessine deux yeux.", "un seul", "Je dessine un œil."]]},
+  "a1-l13": {"goal": "Choisir au, à la, à l’ ou aux", "changes": [["J’ai mal au dos.", "tête", "J’ai mal à la tête."], ["Il a mal à l’oreille.", "pieds", "Il a mal aux pieds."]]},
+  "consultation": {"goal": "Distinguer la personne et l’heure du rendez-vous", "changes": [["Je vais chez le médecin.", "la dentiste", "Je vais chez la dentiste."], ["Je viens à midi.", "dix heures", "Je viens à dix heures."]]},
+  "symptomes": {"goal": "Choisir être ou avoir", "changes": [["J’ai de la fièvre.", "malade", "Je suis malade."], ["Nous sommes malades.", "la nausée", "Nous avons la nausée."]]},
+  "soignants": {"goal": "Choisir chez ou à selon la destination", "changes": [["Je vais chez le médecin.", "pharmacie", "Je vais à la pharmacie."], ["Elle va à la pharmacie.", "dentiste", "Elle va chez le dentiste."]]},
+  "centres": {"goal": "Employer les prépositions de lieu", "changes": [["Je vais au cabinet.", "hôpital", "Je vais à l’hôpital."], ["Il attend dans la salle.", "couloir", "Il attend dans le couloir."]]}
 }
