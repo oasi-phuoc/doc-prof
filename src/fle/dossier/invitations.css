@@ -7,7 +7,7 @@
 .fle-dossier .fd-buffet td:nth-child(n) { height:22mm; }
 .fle-dossier :is(.fd-week,.fd-buffet) th { background:#eff6fa; }
 .fle-dossier .fd-clocks { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
-.fle-dossier .fd-clocks svg { width:49mm; height:49mm; }
+.fle-dossier .fd-clocks img { width:49mm; height:49mm; }
 .fle-dossier .fd-note:has(.fd-minute) b { color:#164d7c; }
 .fle-dossier .fd-note:has(.fd-minute) b.fd-minute { color:#9c4614; }
 .fle-dossier .fd-invite { border:1mm double #6983a9; padding:6mm; border-radius:3mm; }
