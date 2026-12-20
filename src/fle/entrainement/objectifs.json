@@ -10,5 +10,8 @@
   "saisons": {"goal": "Choisir la préposition de la saison", "changes": [["Je marche au printemps.", "été", "Je marche en été."], ["Elle court en hiver.", "printemps", "Elle court au printemps."]]},
   "heureInvitation": {"goal": "Accorder heure et annoncer un rendez-vous", "changes": [["Il est une heure.", "deux", "Il est deux heures."], ["Je viens à dix heures.", "une", "Je viens à une heure."]]},
   "a1-l03": {"goal": "Mettre une invitation à la forme négative", "changes": [["Je suis libre.", "non", "Je ne suis pas libre."], ["Elle invite Léo.", "non", "Elle n’invite pas Léo."]]},
-  "buffet": {"goal": "Conjuguer apporter et partager au présent", "changes": [["J’apporte une tarte.", "Vous", "Vous apportez une tarte."], ["Tu partages le pain.", "Nous", "Nous partageons le pain."]]}
+  "buffet": {"goal": "Conjuguer apporter et partager au présent", "changes": [["J’apporte une tarte.", "Vous", "Vous apportez une tarte."], ["Tu partages le pain.", "Nous", "Nous partageons le pain."]]},
+  "adresse": {"goal": "Reprendre un nom déjà présenté", "changes": [["Je vois une rue. La rue est calme.", "avenue", "Je vois une avenue. L’avenue est calme."], ["Voici un colis. Le colis est lourd.", "boîte", "Voici une boîte. La boîte est lourde."]]},
+  "logements": {"goal": "Présenter un logement avec un article indéfini", "changes": [["Je cherche un studio.", "maison", "Je cherche une maison."], ["On visite une ferme.", "appartements", "On visite des appartements."]]},
+  "a1-l04": {"goal": "Accorder l’article défini et élider", "changes": [["Je visite le salon.", "entrée", "Je visite l’entrée."], ["Je regarde la chambre.", "balcons", "Je regarde les balcons."]]}
 }
