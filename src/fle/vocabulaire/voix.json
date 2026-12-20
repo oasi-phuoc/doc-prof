@@ -1961,6 +1961,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "une mère": {
+      "text": "une mère",
+      "src": "/lib/audio/vocabulaire/fle/1ed4612075c457d7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MbP2y9AfjrW50K9ZbfKB",
+      "sha256": "1ed4612075c457d7018548066202ed73707be48af04879a9fabdda1305eb01f3",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un frère": {
+      "text": "un frère",
+      "src": "/lib/audio/vocabulaire/fle/a039a8a89e086af8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OigC4k9rOi2BeUuH6Nm1",
+      "sha256": "a039a8a89e086af8d9548d3673a107e2a1efb5a80a20b79b3ee214db833e576a",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une tante": {
+      "text": "une tante",
+      "src": "/lib/audio/vocabulaire/fle/3b8711047232032d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WUrnU7zDOeWumy0YUiFV",
+      "sha256": "3b8711047232032d884a7381622474f9021bf1174dd38d45d71123e6c8bd3b57",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un oncle": {
+      "text": "un oncle",
+      "src": "/lib/audio/vocabulaire/fle/7d3522838700545c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "bYOqePN0FHRfwmQhdM1H",
+      "sha256": "7d3522838700545c663b0fcc1f9b863e49588e8dfbad2825b979cc0be96b53e7",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des cousins": {
+      "text": "des cousins",
+      "src": "/lib/audio/vocabulaire/fle/bb002b59555f38d9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cjV2u4jnNDVv3I0J6QjH",
+      "sha256": "bb002b59555f38d98ece989969fc7ce3d84dc4719d5d8782c1f6e933b1857be2",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des parents": {
+      "text": "des parents",
+      "src": "/lib/audio/vocabulaire/fle/5029fafba0256cdc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fPIG5W234h4pjxScnPDM",
+      "sha256": "5029fafba0256cdcfd41fa8046ba05f26d891d958f6ce30055891ad6f8574c48",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une sœur": {
+      "text": "une sœur",
+      "src": "/lib/audio/vocabulaire/fle/09d8683d506b6b97-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "hcseO6ocJGlJahwEU6U9",
+      "sha256": "09d8683d506b6b9757bb2e313971de9872315b49842162ccc2b3e881e8eef32a",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un père": {
+      "text": "un père",
+      "src": "/lib/audio/vocabulaire/fle/f2df28432879e5d0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rDesjlvGd2X8NmQC8HSB",
+      "sha256": "f2df28432879e5d08734884fa08603c2cafd139ff29a6bb6107a8df492d409f9",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une grand-mère": {
+      "text": "une grand-mère",
+      "src": "/lib/audio/vocabulaire/fle/5f14f448e7fbe575-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "shOJ6nevcUzXEZVexw3K",
+      "sha256": "5f14f448e7fbe575fe5e818dde2e0c777b3a461ba7bc0ce873173af44da8a334",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des jumeaux": {
+      "text": "des jumeaux",
+      "src": "/lib/audio/vocabulaire/fle/78a2ca9a0f71cb40-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xYc3kKUeqx1Kz1S1lPWI",
+      "sha256": "78a2ca9a0f71cb40a34099b891d4dbbb3cb73b54effb9c01faf687c6b32b2425",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
