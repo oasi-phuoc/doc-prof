@@ -40,5 +40,8 @@
   "couleurs": {"goal": "Accorder une couleur", "changes": [["Le pull est blanc.", "la robe", "La robe est blanche."], ["La jupe est verte.", "les pantalons", "Les pantalons sont verts."]]},
   "accessoires": {"goal": "Choisir le démonstratif de l’accessoire", "changes": [["Ce sac est à moi.", "montre", "Cette montre est à moi."], ["Je cherche cette bague.", "lunettes", "Je cherche ces lunettes."]]},
   "matieres": {"goal": "Employer être en avec une matière", "changes": [["Ce pull est en laine.", "ces pulls", "Ces pulls sont en laine."], ["Ces robes sont en soie.", "cette robe", "Cette robe est en soie."]]},
-  "tenue": {"goal": "Conjuguer porter et accorder la couleur", "changes": [["Je porte un pull vert.", "une jupe", "Je porte une jupe verte."], ["Tu portes des gants blancs.", "Elle", "Elle porte des gants blancs."]]}
+  "tenue": {"goal": "Conjuguer porter et accorder la couleur", "changes": [["Je porte un pull vert.", "une jupe", "Je porte une jupe verte."], ["Tu portes des gants blancs.", "Elle", "Elle porte des gants blancs."]]},
+  "a1-l11": {"goal": "Remplacer le partitif après une négation", "changes": [["Je mange du jambon.", "non", "Je ne mange pas de jambon."], ["Il ajoute de l’huile.", "non", "Il n’ajoute pas d’huile."]]},
+  "boissons": {"goal": "Passer de avec à sans", "changes": [["Un café avec du sucre.", "sans", "Un café sans sucre."], ["Un thé sans lait.", "avec", "Un thé avec du lait."]]},
+  "marche": {"goal": "Exprimer la quantité avec de", "changes": [["Je prends trois tomates.", "un kilo", "Je prends un kilo de tomates."], ["Je veux des fraises.", "une barquette", "Je veux une barquette de fraises."]]}
 }
