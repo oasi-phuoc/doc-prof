@@ -140,3 +140,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.14 · Une tarte pour combien ? | 4 | 17 |
 | A1.15 · Mon corps | 2 | 17 |
 | A1.16 · Chez le médecin | 5 | 17 |
+| A1.17 · À la pharmacie | 5 | 17 |

@@ -54,5 +54,10 @@
   "consultation": {"goal": "Distinguer la personne et l’heure du rendez-vous", "changes": [["Je vais chez le médecin.", "la dentiste", "Je vais chez la dentiste."], ["Je viens à midi.", "dix heures", "Je viens à dix heures."]]},
   "symptomes": {"goal": "Choisir être ou avoir", "changes": [["J’ai de la fièvre.", "malade", "Je suis malade."], ["Nous sommes malades.", "la nausée", "Nous avons la nausée."]]},
   "soignants": {"goal": "Choisir chez ou à selon la destination", "changes": [["Je vais chez le médecin.", "pharmacie", "Je vais à la pharmacie."], ["Elle va à la pharmacie.", "dentiste", "Elle va chez le dentiste."]]},
-  "centres": {"goal": "Employer les prépositions de lieu", "changes": [["Je vais au cabinet.", "hôpital", "Je vais à l’hôpital."], ["Il attend dans la salle.", "couloir", "Il attend dans le couloir."]]}
+  "centres": {"goal": "Employer les prépositions de lieu", "changes": [["Je vais au cabinet.", "hôpital", "Je vais à l’hôpital."], ["Il attend dans la salle.", "couloir", "Il attend dans le couloir."]]},
+  "a1-l14": {"goal": "Reformuler avec devoir ou il faut", "changes": [["Il faut signer.", "Nous devons", "Nous devons signer."], ["Vous devez attendre.", "Il faut", "Il faut attendre."]]},
+  "medicaments": {"goal": "Accorder quel avec le produit", "changes": [["Quel sirop prenez-vous ?", "gélules", "Quelles gélules prenez-vous ?"], ["Quelle boîte voulez-vous ?", "produits", "Quels produits voulez-vous ?"]]},
+  "soins": {"goal": "Dire ce qui est présent ou absent", "changes": [["Il y a un savon.", "absent, il manque", "Il manque un savon."], ["Il manque une brosse.", "présente, il y a", "Il y a une brosse."]]},
+  "blessures": {"goal": "Accorder tombé avec le sujet", "changes": [["Il est tombé.", "Elle", "Elle est tombée."], ["Elle est tombée.", "Elles", "Elles sont tombées."]]},
+  "garde": {"goal": "Conjuguer devoir suivi de l’infinitif", "changes": [["Je dois appeler.", "Nous", "Nous devons appeler."], ["Vous devez sonner.", "Elle", "Elle doit sonner."]]}
 }

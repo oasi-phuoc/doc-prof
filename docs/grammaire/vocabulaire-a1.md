@@ -53,3 +53,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.14 · Une tarte pour combien ? | 4 | 46–49 | 46–49 |
 | A1.15 · Mon corps | 2 | 44–46 | 47 |
 | A1.16 · Chez le médecin | 5 | 45–48 | 46–49 |
+| A1.17 · À la pharmacie | 5 | 46–49 | 46–49 |
