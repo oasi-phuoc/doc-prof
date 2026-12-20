@@ -33,5 +33,10 @@
     "Quel rendez-vous le patient choisit-il ?",
     "Quel cabinet le patient appelle-t-il ?",
     "Quelle heure propose d’abord la secrétaire pour aujourd’hui ?"
+  ],
+  "tcf-ss-a1-s30-co-4": [
+    "Quel document est-ce que le client présente avec sa carte Vitale ?",
+    "Quel médicament est donné pour la fièvre selon le dialogue ?",
+    "Sous quelle forme est-ce que le client demande ensuite l’aspirine ?"
   ]
 }

@@ -30,5 +30,13 @@
       "Lire": "/lib/images/fle/dossier/femme-lit-devant-la-bibliotheque.webp",
       "Parler": "/lib/images/fle/dossier/femme-discute-devant-la-bibliotheque.webp"
     }
+  },
+  "tcf-gram-co-pharmacie-piste155-extrait-1": {
+    "enonce": "Quand est-ce qu’elle est ouverte ?",
+    "images": {
+      "Le jour et la nuit": "/lib/images/fle/dossier/pharmacie-ouverte-jour-et-nuit.webp",
+      "Seulement le matin": "/lib/images/fle/dossier/pharmacie-ouverte-le-matin.webp",
+      "Seulement la nuit": "/lib/images/fle/dossier/pharmacie-ouverte-la-nuit.webp"
+    }
   }
 }

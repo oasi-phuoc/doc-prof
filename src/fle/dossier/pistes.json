@@ -283,6 +283,12 @@
       "/lib/audio/tcf/co/vie-quotidienne/bonjour-avez-ordonnance-1.mp3"
     ]
   ],
+  "garde": [
+    [
+      "tcf-gram-co-pharmacie-piste155-extrait-1",
+      "/lib/audio/grammaire/co/pharmacie/piste155.mp3"
+    ]
+  ],
   "a1-l15": [
     [
       "tcf-ssx-a2-transport-bus-pour-la-gare-co-4",
