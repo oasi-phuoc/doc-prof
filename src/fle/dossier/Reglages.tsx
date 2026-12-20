@@ -1,5 +1,6 @@
 import { CardOptions } from './CardOptions'
 import { oralArt } from './oral-art'
+import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { frames } from '../entrainement/textes'
 import { trainingPlan } from '../entrainement/plan'
 import type { Training } from '../entrainement/catalogue'
@@ -41,10 +42,11 @@ function Gallery({ select }: { select: (image: string) => void }) {
   </>
 }
 
-export function WordEditor({ lesson, unit, words, change }: {
-  lesson: Course, unit: string, words: Word[], change: (words?: Word[]) => void
+export function WordEditor({ lesson, unit, words, change, onEdit }: {
+  lesson: Course, unit: string, words: Word[], change: (words?: Word[]) => void, onEdit?:(editing:boolean)=>void
 }) {
-  const [editing, edit] = useState<number>()
+  const [editing, setEditing] = useState<number>()
+  function edit(i?:number) { setEditing(i); onEdit?.(i!=null) }
   const [draft, setDraft] = useState<Word>({word:''})
   const [gallery, openGallery] = useState(false)
   const [filter, search] = useState('')
@@ -97,19 +99,22 @@ export function WordEditor({ lesson, unit, words, change }: {
         </div>
       </div>
       <div className="fd-search">
+        {pool.length>wordsPerPage && <button type="button" onClick={()=>change(shuffle(createRng(randomSeed()),pool).slice(0,wordsPerPage))}>12 mots au hasard</button>}
         <button type="button" onClick={() => change(pool)}>Tous les mots</button>
         <button type="button" onClick={() => change()}>Rétablir le lexique</button>
       </div>
       <p className="fd-limit">Les exercices de vocabulaire utilisent uniquement les mots choisis.</p>
       <button type="button" disabled={full} onClick={() => start(words.length)}>+ Ajouter un mot</button>
     </> : <>
-      <SelectBox label="Banque du sous-thème" value={draft.word} onChange={word => {
-        const item = pool.find(w => w.word === word)
-        if (item) setDraft(item)
-      }}>
-        <option value="">Choisir un mot</option>
-        {pool.map(item => <option key={item.word} value={item.word}>{item.word}</option>)}
-      </SelectBox>
+      <label>Banque du sous-thème
+        <select value={draft.word} onChange={e=>{
+          const item = pool.find(w=>w.word===e.target.value)
+          if (item) setDraft(item)
+        }}>
+          <option value="">Choisir un mot</option>
+          {pool.map(item => <option key={item.word} value={item.word}>{item.word}</option>)}
+        </select>
+      </label>
       <label>Mot ou expression
         <input value={draft.word} maxLength={54} onChange={e => {
           const word = e.target.value

@@ -58,7 +58,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const byId = new Map(menu.items.map(item=>[item.id,item]))
   const lexiconGroup = domain==='fle-a1' ? randomSeed() : undefined
   const task = (i:number)=>byId.get(selected[i]?.id)?.options?.training
-  return selected.flatMap(({id,key,track,advanced,scenario},index)=>{
+  return selected.flatMap(({id,key,track,advanced,scenario,aid},index)=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -68,6 +68,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     const training = patch.fleDossier?.training
     if (training?.sequence === 'a1') {
+      if (aid != null) training.help = aid ? 'guide' : 'autonome'
       const current = training.ids![0]
       const previous = task(index-1)?.ids?.[0]
       if (previous && pairedTasks.get(previous) === current) return []
@@ -97,7 +98,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   })
 }
 
-export type FlePick = {id:string, key?:string, track?:number, advanced?:boolean, scenario?:number}
+export type FlePick = {id:string, aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.

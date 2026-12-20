@@ -279,7 +279,7 @@ export function usePageNavigation({
     return true
   }
 
-  function generateSheet(selected?:readonly FlePick[]) {
+  function generateSheet(selected?:readonly FlePick[], source:ExerciseBlock=activeBlock) {
     if (pages.some((page) => pageBlocks(page).some(hasLockedItems)) &&
         !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return
     void generate(() => {
@@ -298,7 +298,7 @@ export function usePageNavigation({
         const next = readingSeriesPages(series)
         return { pages: next, seed, evaluation: false, apply: () => loadReadingSeries(series, seed, next) }
       }
-      const next = buildTopicWorksheetPages(domain, activeBlock, spacingForType, selected)
+      const next = buildTopicWorksheetPages(domain, source, spacingForType, selected)
       return { pages: next, seed, apply: () => {
         setPages(next)
         setSeed(seed)

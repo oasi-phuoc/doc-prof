@@ -1266,7 +1266,7 @@ export function GeneratorPage({
       <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
         progress={audio.audioProgress} onCancel={audio.cancelAudio} />
       {fleChoice && <FleExerciseDialog menu={fleChoice} block={activeBlock} onClose={()=>setFleChoice(undefined)}
-        onGenerate={picks=>{setFleChoice(undefined);generateSheet(picks)}}/>}
+        onGenerate={(picks,block)=>{setFleChoice(undefined);generateSheet(picks,block)}}/>}
       {generation.dialog}
       <Header
         onCreate={() => undefined}

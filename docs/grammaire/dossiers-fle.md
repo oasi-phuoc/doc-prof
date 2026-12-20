@@ -1,16 +1,18 @@
 # Produire un dossier FLE par sous-thème
 
-## Parcours dans le générateur
+## Composer une fiche
 
-Pour préparer une séance A1, consultez les [67 formats de vocabulaire et de grammaire avec exemples corrigés](catalogue-exercices-a1.md) et les [exercices disponibles par sous-thème](exercices-a1-par-sous-theme.md).
+1. Choisissez un **sous-thème**, puis la **thématique**, la **rubrique** et le **type d’exercice**. Par exemple, dans *Faire connaissance*, choisissez *L’identité* puis *Vocabulaire* et *J’apprends les mots*.
+2. Cliquez sur **Générer**. En A1 et A2, la première étape affiche les mots du sous-thème. Douze mots sont proposés au départ. Cochez ou décochez des mots et utilisez le crayon pour modifier une entrée. Un mot décoché reste dans la banque.
+3. Cliquez sur **Choisir les exercices**. Les exercices proposés tiennent compte des mots retenus. Avec *J’apprends les mots* en A1, les cartes, la fiche explicative et la série de vocabulaire sont déjà cochées. **Modifier les mots** permet de revenir à la première étape sans perdre les choix d’exercices compatibles.
+4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. Dans **Grammaire**, cochez les notions, la théorie et les exercices utiles. Dans **Communication**, indiquez le nombre de compréhensions et de productions orales et écrites. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
+5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
 
-1. **Choisissez le sous-thème.** Dans **FLE A1 → 1. Faire connaissance**, vous pouvez choisir **L’identité**, **Les nationalités** ou **Les métiers**. Chaque sous-thème a sa propre banque.
-2. **Choisissez les mots.** Dans **J’apprends les mots** ou **Je retrouve les mots**, ouvrez **Choisir dans la banque du sous-thème**. Recherchez et cochez les mots utiles. Vous pouvez saisir le **Nombre de mots**, utiliser les boutons **−** et **+** ou prendre **Tous les mots**. La limite correspond à la taille de la banque. En A1 et en A2, la sélection de départ contient douze mots. Les cartes affichent le mot et son image sans lecteur ni QR. Les fichiers audio déjà disponibles sont conservés.
-3. **Générez le dossier.** **Générer** remplace la fiche par les pages du sous-thème dans l’ordre du cours. Le premier onglet contient le guide de l’enseignant. Sélectionnez un numéro de page pour la modifier. Réservez le guide et les corrigés à l’enseignant.
-4. **Modifiez une page.** La roue dentée ouvre les réglages de cette page. Vous pouvez changer son contenu. La sélection des mots est commune au dossier. À partir du 13ᵉ mot, une nouvelle page de lexique et une nouvelle fiche de reconnaissance apparaissent. Avec 25 mots, chaque série contient trois pages de 12, 12 et 1 mot. Retirer des mots ajuste ces pages automatiquement. Les questions de vocabulaire, les choix et le corrigé suivent la même liste. Le niveau de l’écrit s’applique aux deux activités écrites.
-5. **Renouvelez les exercices.** La flèche circulaire sur une page renouvelle uniquement son exercice. **Actualiser** renouvelle les activités du dossier en gardant la sélection. Les autres activités utilisent les ressources du sous-thème. Quand il n’y a qu’un seul support, l’ordre des questions, les rôles ou les consignes varient. Le guide, la théorie et le bilan restent en place.
+### Exemple pour l’identité
 
-**Dossier du sous-thème** permet aussi de prévisualiser le dossier dans un seul bloc. **Pages du dossier** permet de limiter cet aperçu à une étape. **Activités individuelles** donne accès aux banques détaillées.
+Pour travailler les documents de voyage, décochez *la profession* puis cochez *un passeport*. Les cartes, les exercices de vocabulaire et les réponses utilisent cette sélection commune. Vous pouvez choisir uniquement la copie et la dictée en cliquant sur **Tout décocher**, puis en cochant ces deux activités. La liste des mots reste la même.
+
+Pour consulter les formats de référence, voir le [catalogue avec exemples corrigés](catalogue-exercices-a1.md) et les [exercices par sous-thème](exercices-a1-par-sous-theme.md). Les fiches enregistrées avant cette évolution peuvent contenir des activités absentes de la nouvelle sélection.
 
 | Sous-thème A1.1 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |

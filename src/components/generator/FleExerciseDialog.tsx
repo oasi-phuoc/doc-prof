@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import { categories, type FleMenu, type FleOption } from '@/fle/activity-menu'
-import { parts } from '@/fle/dossier/parcours'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { WordEditor } from '@/fle/dossier/Reglages'
+import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
+import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
 import { comprehensionPicks, type FlePick } from './fle-selection'
 import './fle-exercise-dialog.css'
@@ -18,17 +19,45 @@ function groupItems(items:FleOption[]) {
   return [...groups]
 }
 
-export function FleExerciseDialog({menu,block,onClose,onGenerate}:{
-  menu:FleMenu, block:ExerciseBlock, onClose:()=>void, onGenerate:(picks:FlePick[])=>void
+export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate}:{
+  menu:FleMenu, block:ExerciseBlock, onClose:()=>void, onGenerate:(picks:FlePick[],block:ExerciseBlock)=>void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  const {items,current} = menu
+  const {unit,current} = original
+  const lexicon = original.items.find(i=>i.options?.view==='lexique')
+  const activity = lexicon && menuActivity({...source,topic:original.topic})
+  const lesson = activity && activity.lesson!=='B1' ? activity.lesson : undefined
+  const [choosing,setChoosing] = useState(!!lesson)
+  const [editing,setEditing] = useState(false)
+  const [words,setWords] = useState<Word[]>(()=>source.fleDossier?.words ??
+    (source.fleVocabulary?.unit===unit ? source.fleVocabulary.words : undefined) ?? (lesson ? defaultWords(lesson,unit) : []))
+  // Conserver le brouillon dans le dialogue. « Annuler » ne touche jamais à la fiche.
+  const block = useMemo(()=>!lesson ? source : {
+    ...source, fleDossier:source.fleDossier && {...source.fleDossier,words}, fleVocabulary:{unit,words},
+  },[source,unit,words,lesson])
+  const menu = useMemo(()=>activity && lesson ? fleMenu(activity,block) : original,[original,activity,block,lesson])
+  const {items} = menu
   const initial = new Set(current.skill ? [] : [current.id])
   const vocabulary = items.filter(i=>i.options?.view === 'lexique' || i.explanation)
   const sequence = items.filter(i=>i.options?.training?.sequence === 'a1')
   const defaults = [...vocabulary,...sequence]
-  if (vocabulary.includes(current)) defaults.forEach(i=>initial.add(i.id))
+  if (vocabulary.some(item=>item.id===current.id)) defaults.forEach(i=>initial.add(i.id))
+  function changeWords(next?:Word[]) {
+    if (!lesson || !activity) return
+    const updated = next ?? defaultWords(lesson,unit)
+    const complete = defaults.every(i=>checked.has(i.id))
+    if (complete) {
+      const revised = fleMenu(activity,{...block,fleDossier:block.fleDossier && {...block.fleDossier,words:updated},
+        fleVocabulary:{unit,words:updated}})
+      setChecked(new Set([...checked,...revised.items.filter(i=>i.options?.training?.sequence==='a1').map(i=>i.id)]))
+    }
+    setWords(updated)
+  }
   const [checked,setChecked] = useState(initial)
+  const [aids,setAids] = useState<Record<string,boolean>>({
+    'vocabulaire-11': current.id==='vocabulaire-11' && block.fleDossier?.training?.help==='guide',
+    'vocabulaire-36': current.id!=='vocabulaire-36' || block.fleDossier?.training?.help!=='autonome',
+  })
   const [counts,setCounts] = useState({CO:Number(current.skill === 'CO'),CE:Number(current.skill === 'CE'),
     PO:Number(current.skill === 'PO'),PE:Number(current.skill === 'PE')})
   const [advanced,setAdvanced] = useState(!!block.fleDossier?.advanced)
@@ -56,7 +85,9 @@ export function FleExerciseDialog({menu,block,onClose,onGenerate}:{
         })
       }
     }
-    for (const [,group] of groups) for (const item of group) if (checked.has(item.id)) picks.push({id:item.id})
+    for (const [,group] of groups) for (const item of group) if (checked.has(item.id)) {
+      picks.push({id:item.id,aid:item.options?.training?.sequence==='a1' ? aids[item.id] : undefined})
+    }
   }
   function toggle(group:FleOption[],value:boolean) {
     const next = new Set(checked)
@@ -69,18 +100,36 @@ export function FleExerciseDialog({menu,block,onClose,onGenerate}:{
   useEffect(()=>{
     const dialog = ref.current!
     dialog.showModal()
-    dialog.querySelector<HTMLElement>('.fle-pick-columns input:checked')?.scrollIntoView({block:'nearest'})
     return ()=>dialog.close()
   },[])
+  useEffect(()=>{
+    if (!choosing) ref.current?.querySelector<HTMLElement>('.fle-pick-columns input:checked')?.scrollIntoView({block:'nearest'})
+  },[choosing])
   return <dialog ref={ref} className="fle-pick" onCancel={onClose} aria-labelledby="fle-pick-title">
     <div className="fle-pick-top">
-      <div><h2 id="fle-pick-title">Composer la fiche</h2>
+      <div>{lesson && <small>Étape {choosing?1:2} sur 2</small>}
+        <h2 id="fle-pick-title">{choosing?'Choisir les mots':'Composer la fiche'}</h2>
         <p>{menu.units.get(menu.unit)}</p>
       </div>
-      <input type="search" value={search} onChange={e=>setSearch(e.target.value)}
-        placeholder="Rechercher une notion, un exercice…" aria-label="Rechercher une notion ou un exercice"/>
+      {!choosing && <input type="search" value={search} onChange={e=>setSearch(e.target.value)}
+        placeholder="Rechercher une notion, un exercice…" aria-label="Rechercher une notion ou un exercice"/>}
       <button type="button" onClick={onClose} aria-label="Fermer">×</button>
     </div>
+    {choosing && lesson ? <>
+      <div className="fle-choose-words">
+        <p>Choisis les mots à travailler. Les exercices proposés à l’étape suivante dépendent de ta sélection.</p>
+        <WordEditor unit={unit} lesson={lesson} words={words} change={changeWords} onEdit={setEditing}/>
+      </div>
+      <div className="fle-pick-actions">
+        <b aria-live="polite">{words.length} mot{words.length>1?'s':''} sélectionné{words.length>1?'s':''}</b>
+        <button type="button" onClick={onClose}>Annuler</button>
+        <button type="button" disabled={editing || !words.length} onClick={()=>setChoosing(false)}>Choisir les exercices</button>
+      </div>
+    </> : <>
+    {lesson && <div className="fle-chosen">
+      <button type="button" onClick={()=>setChoosing(true)}>Modifier les mots ({words.length})</button>
+      <span title={words.map(w=>w.word).join(' · ')}>{words.map(w=>w.word).join(' · ')}</span>
+    </div>}
     {guide && <label className="fle-pick-guide">
       <input type="checkbox" checked={checked.has(guide.id)} onChange={e=>toggle([guide],e.target.checked)}/>
       <b>Guide pédagogique</b> <span>En tête du corrigé enseignant uniquement, sans en-tête ni pied de page</span>
@@ -115,10 +164,18 @@ export function FleExerciseDialog({menu,block,onClose,onGenerate}:{
             return <div className="fle-pick-group" key={name}>
               <div><strong>{name}</strong>{group.length > 1 && <button type="button" aria-label={(all?'Désélectionner ':'Sélectionner ')+name}
                 onClick={()=>toggle(group,!all)}>{all?'Aucun':'Tout'}</button>}</div>
-              {group.map(item=><label key={item.id}>
-                <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
-                {item.label}
-              </label>)}
+              {group.map(item=><Fragment key={item.id}>
+                <label>
+                  <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
+                  {item.label}
+                </label>
+                {checked.has(item.id) && item.options?.training?.sequence==='a1' && item.id in aids &&
+                  <select className="fle-pick-aid" aria-label={item.id==='vocabulaire-11'?'Aide pour les définitions':'Aide pour les phrases'}
+                    value={aids[item.id]?'yes':'no'} onChange={e=>setAids({...aids,[item.id]:e.target.value==='yes'})}>
+                    <option value="no">Sans aide</option>
+                    <option value="yes">{item.id==='vocabulaire-11'?'Avec la première lettre':'Avec l’image'}</option>
+                  </select>}
+              </Fragment>)}
             </div>
           })}
           {!visible.length && !numbers.length && <p>{filter?'Aucun résultat.':'Aucun exercice pour ce sous-thème.'}</p>}
@@ -141,7 +198,8 @@ export function FleExerciseDialog({menu,block,onClose,onGenerate}:{
       }}>Proposer une fiche</button>}
       <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CE:0,PO:0,PE:0})}}>Tout décocher</button>
       <button type="button" onClick={onClose}>Annuler</button>
-      <button type="button" disabled={!picks.length} onClick={()=>onGenerate(picks)}>Générer la fiche</button>
+      <button type="button" disabled={!picks.length} onClick={()=>onGenerate(picks,block)}>Générer la fiche</button>
     </div>
+    </>}
   </dialog>
 }

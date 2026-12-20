@@ -49,3 +49,5 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .is-fle-guide .fle-sheet-content { margin-bottom:0; }
 .fle-sheet-content > .fle-activity { width:100%; min-height:0; padding:0; }
 .a5-half .fle-sheet-content > .fle-activity { zoom:.704; }
+.worksheet-sheet.is-fle-card { padding:0 !important; }
+.worksheet-sheet.is-fle-card::before { display:none; }

@@ -94,6 +94,13 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   for (const { src, alt } of read(root, 'docs/grammaire/implementation/metiers-identite-a1.json', {}).supports ?? []) {
     add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Métier', 'Faire connaissance'] })
   }
+  for (const [file,label] of Object.entries({
+    'carte-sara':'La carte d’identité de Sara', 'nom-sara':'Le nom de famille de Sara',
+    'prenom-sara':'Le prénom de Sara', 'nationalite-sara':'La nationalité italienne',
+    'portrait-sara':'L’âge de Sara', 'ville-residence':'La ville de résidence',
+  })) add('/lib/images/grammaire/fle/identite/'+file+'.webp', {
+    labels:[label], types:['Vocabulaire'], themes:['FLE A1','Identité'], keywords:['Se présenter','Faire connaissance'],
+  })
   add('/lib/images/grammaire/fle/identite/suisse-voisins.webp', { labels: ['La Suisse et ses cinq pays voisins'], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Carte', 'Nationalités', 'France', 'Allemagne', 'Italie', 'Autriche', 'Liechtenstein'] })
   for (const { enonce, images } of Object.values(read(root, 'src/fle/dossier/trios.json', {}))) {
     for (const [answer, image] of Object.entries(images)) {
