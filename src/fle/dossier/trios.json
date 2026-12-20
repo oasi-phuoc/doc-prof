@@ -78,5 +78,13 @@
       "La demi-pension": "/lib/images/fle/dossier/hotel-formule-demi-pension.webp",
       "Le logement sans repas": "/lib/images/fle/dossier/hotel-chambre-sans-repas.webp"
     }
+  },
+  "tcf-gram-co-sport-piste212-extrait-1": {
+    "enonce": "De quelles vacances est-ce que le message parle ?",
+    "images": {
+      "Des vacances d’hiver": "/lib/images/fle/dossier/famille-vacances-hiver-au-village.webp",
+      "Des vacances d’été": "/lib/images/fle/dossier/famille-vacances-ete-au-village.webp",
+      "Des vacances de printemps": "/lib/images/fle/dossier/famille-vacances-printemps-au-village.webp"
+    }
   }
 }

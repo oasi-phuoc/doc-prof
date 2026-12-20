@@ -359,8 +359,22 @@
   ],
   "a1-l19": [
     [
-      "tcf-gram-co-communication-progressive-a1-031-extrait-1",
-      "/lib/audio/grammaire/co/communication-progressive-a1/piste-031-extrait-1.mp3"
+      "tcf-ss-a1-s14-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/journee-radio-2.mp3"
+    ],
+    [
+      "tcf-ss-a1-s19-co-3",
+      "/lib/audio/tcf/co/loisirs/bonjour-voudrais-sandwich-1-1.mp3"
+    ]
+  ],
+  "meteo": [
+    [
+      "tcf-ss-a1-s34-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/et-voici-meteo.mp3"
+    ],
+    [
+      "tcf-gram-co-sport-piste212-extrait-1",
+      "/lib/audio/grammaire/co/sport/piste212.mp3"
     ]
   ],
   "a1-l20": [

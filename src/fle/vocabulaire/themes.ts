@@ -27,6 +27,7 @@ export const thematicUnits = {
   'fle-a1-l16': ['a1-l16', 'billets'],
   'fle-a1-l17': ['a1-l17', 'bagages'],
   'fle-a1-l18': ['a1-l18', 'pension'],
+  'fle-a1-l19': ['a1-l19', 'meteo'],
 } as const
 
 type Unit = typeof thematicUnits[keyof typeof thematicUnits][number]

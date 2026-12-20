@@ -53,6 +53,10 @@ const themes = [
     ["a1-l18", "Réserver une chambre", "l’hôtel", "la valise"],
     ["pension", "Choisir une formule de séjour", "le camping", "le refuge"],
   ]],
+  ['19. Il fait beau, on fait du vélo !', [
+    ["a1-l19", "Proposer une activité sportive", "le vélo", "le football"],
+    ["meteo", "Adapter une sortie à la météo", "la pluie", "le nuage"],
+  ]],
 ]
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] })
