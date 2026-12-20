@@ -343,8 +343,18 @@
   ],
   "a1-l18": [
     [
+      "tcf-ss-a1-s33-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/hotel-plage.mp3"
+    ],
+    [
       "tcf-ss-a1-s33-co-2",
       "/lib/audio/tcf/co/vie-quotidienne/beausoleil-l-hotel-villa-propose.mp3"
+    ]
+  ],
+  "pension": [
+    [
+      "tcf-gram-co-hotel-piste203-extrait-1",
+      "/lib/audio/grammaire/co/hotel/piste203.mp3"
     ]
   ],
   "a1-l19": [

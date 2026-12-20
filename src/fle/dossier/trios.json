@@ -70,5 +70,13 @@
       "Au service bagages": "/lib/images/fle/dossier/chloe-au-service-des-bagages.webp",
       "À la sortie de l'aéroport": "/lib/images/fle/dossier/chloe-sort-de-l-aeroport.webp"
     }
+  },
+  "tcf-gram-co-hotel-piste203-extrait-1": {
+    "enonce": "Quelle formule est-ce que le client demande ?",
+    "images": {
+      "La pension complète": "/lib/images/fle/dossier/hotel-formule-pension-complete.webp",
+      "La demi-pension": "/lib/images/fle/dossier/hotel-formule-demi-pension.webp",
+      "Le logement sans repas": "/lib/images/fle/dossier/hotel-chambre-sans-repas.webp"
+    }
   }
 }
