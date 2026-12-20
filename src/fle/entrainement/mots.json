@@ -319,5 +319,16 @@
   "téléphoner": ["Appeler quelqu’un au téléphone", "Je vais ~ à mes parents."],
   "dormir": ["Se reposer la nuit les yeux fermés", "Je vais au lit pour ~."],
   "manger": ["Prendre des aliments", "J’ai faim, je vais ~."],
-  "boire": ["Prendre une boisson", "J’ai soif, je vais ~."]
+  "boire": ["Prendre une boisson", "J’ai soif, je vais ~."],
+  "l’ordinateur portable": ["Ordinateur que l’on peut emporter", "Je travaille dans le train avec mon ~."],
+  "l’écran": ["Surface qui affiche les images de l’ordinateur", "Je lis le texte sur l’~."],
+  "la souris d’ordinateur": ["Objet qui déplace le curseur", "Je clique avec la ~."],
+  "la clé USB": ["Petit objet pour transporter des fichiers", "Je copie le document sur ma ~."],
+  "le bureau": ["Meuble sur lequel on travaille", "Je pose mon ordinateur sur mon ~."],
+  "nerveux": ["Qui est inquiet et agité", "Il a peur avant la réunion, il est ~."],
+  "la réunion": ["Moment où l’équipe se retrouve pour parler", "Toute l’équipe participe à une ~."],
+  "les collègues": ["Personnes qui travaillent avec moi", "Je travaille avec mes ~."],
+  "l’entretien d’embauche": ["Rencontre pour obtenir un emploi", "Je rencontre mon futur employeur pour un ~."],
+  "la formation": ["Cours pour apprendre un métier ou une technique", "Je suis une ~ pour apprendre ce métier."],
+  "la salle informatique": ["Pièce équipée de plusieurs ordinateurs", "Le cours sur ordinateur a lieu dans la ~."]
 }

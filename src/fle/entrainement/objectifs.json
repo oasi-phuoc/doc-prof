@@ -31,5 +31,8 @@
   "rituels": {"goal": "Accorder le pronom et le verbe", "changes": [["Tu te lèves tôt.", "Nous", "Nous nous levons tôt."], ["Elle se couche tard.", "Ils", "Ils se couchent tard."]]},
   "a1-l08": {"goal": "Élider le pronom devant une voyelle ou un h muet", "changes": [["Je me lave.", "s’habiller", "Je m’habille."], ["Tu t’habilles.", "se coiffer", "Tu te coiffes."]]},
   "troisRepas": {"goal": "Conjuguer se mettre à table", "changes": [["Je me mets à table.", "Vous", "Vous vous mettez à table."], ["On se retrouve à midi.", "Nous", "Nous nous retrouvons à midi."]]},
-  "quotidien": {"goal": "Passer de toujours à ne… jamais", "changes": [["Je cuisine toujours.", "jamais", "Je ne cuisine jamais."], ["Il ne se repose jamais.", "toujours", "Il se repose toujours."]]}
+  "quotidien": {"goal": "Passer de toujours à ne… jamais", "changes": [["Je cuisine toujours.", "jamais", "Je ne cuisine jamais."], ["Il ne se repose jamais.", "toujours", "Il se repose toujours."]]},
+  "outilsBureau": {"goal": "Dire avoir besoin de et élider", "changes": [["J’ai besoin de la clé.", "un écran", "J’ai besoin d’un écran."], ["Tu as besoin d’un stylo.", "Vous", "Vous avez besoin d’un stylo."]]},
+  "a1-l09": {"goal": "Accorder l’adjectif avec le sujet", "changes": [["Il est nerveux.", "Elle", "Elle est nerveuse."], ["Elle est gentille.", "Elles", "Elles sont gentilles."]]},
+  "entreprise": {"goal": "Former le futur proche", "changes": [["Je vais visiter le bureau.", "Nous", "Nous allons visiter le bureau."], ["Ils vont arriver.", "Tu", "Tu vas arriver."]]}
 }

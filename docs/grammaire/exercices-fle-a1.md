@@ -134,3 +134,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.8 · Respectons notre immeuble ! | 5 | 17 |
 | A1.9 · Le cours commence à quelle heure ? | 5 | 17 |
 | A1.10 · Je me couche tôt. | 5 | 17 |
+| A1.11 · C’est une collègue sérieuse. | 3 | 17 |
