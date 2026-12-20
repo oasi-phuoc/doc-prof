@@ -8,6 +8,7 @@ import { lazy, Suspense, useState } from 'react'
 import { fleActivity, fleTypes, type FleActivity } from '@/fle/catalog'
 import { lessonActivities, fleTypeDefaults } from '@/fle/curriculum'
 import { lessonSupplements, supplementDefaults } from '@/fle/grammar'
+import { themeFor } from '@/fle/vocabulaire/themes'
 import { vocabularyAudio, vocabularySection, isVocabularyPage, isLexicon, hasVocabulary } from '@/fle/vocabulaire'
 import { fleResources } from '@/fle/generate'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
@@ -29,7 +30,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const types = lessonTypes.filter(type => unitFor(type) === unit)
   const { lesson } = activity
   const agreement = unit === 'nationalites' || unit === 'metiers'
-  const description = unit === 'portrait' || unit === 'tenue'
+  const dossierOnly = unit === 'portrait' || unit === 'tenue' || (lesson !== 'B1' && unit !== lesson.id && !!themeFor(unit))
   const extra = lessonSupplements(activity.topic).filter(entry => unitFor(dossierActivity(activity.topic, entry.type.id) ?? activity) === unit)
   const linked = lessonActivities(activity.topic)
   const selectedActivity = linked.find(item => item.type.id === block.exerciseType)
@@ -38,7 +39,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const domain = lesson === 'B1' ? 'fle-b1' : lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
   const linkedGroups = new Map(linked.filter(item => item.category === category).map(item => [item.source, item.group]))
   const groups = (['Vocabulaire', 'Grammaire', 'Communication'] as const).filter(name =>
-    description || (agreement && name === 'Communication') || types.some(type => type.category === name) || extra.some(item => item.category === name) || linked.some(item => item.category === name))
+    dossierOnly || (agreement && name === 'Communication') || types.some(type => type.category === name) || extra.some(item => item.category === name) || linked.some(item => item.category === name))
   const units = unitTitles(activity.topic)
   const grammar = !(units && selectedActivity) && !agreement && category === 'Grammaire'
   const notions = new Map<string, string>()
@@ -135,8 +136,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     </>}
     <SelectBox label="Partie" value={category} disabled={groups.length === 1}
       onChange={name => units && selectedActivity ? change(linked.find(h => h.source === selectedActivity.source && h.category === name)?.type.id)
-        : (agreement || description) && name === 'Communication' ? configure({part:'CO'})
-        : description && name === 'Grammaire' ? configure({part:'theorie'})
+        : (agreement || dossierOnly) && name === 'Communication' ? configure({part:'CO'})
+        : dossierOnly && name === 'Grammaire' ? configure({part:'theorie'})
         : change(types.find(type => type.category === name)?.id ??
         extra.find(item => item.category === name)?.type.id ?? linked.find(item => item.category === name)?.type.id)}>
       {groups.map(name => <option key={name} value={name}>{name}</option>)}

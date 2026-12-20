@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
+import { themeFor } from '../vocabulaire/themes'
 import { lessonBank } from '../enchante/bank'
 import { parts, vocabulary, type Options, type Word } from './parcours'
 import { listening, tracks } from './ecoutes'
@@ -46,7 +47,7 @@ function Editor({ lesson, unit, words, change }: {
   const groups = unit === 'a1-l02' ? ['famille-mila','groupes','proches','entourage']
     : unit === 'tenue' ? ['tenues','dehors','accessoires'] : unit === 'portrait' ? ['visage']
     : unit === 'identite' ? ['argent-administration','ecole-bureau','temps-calendrier','identité'] : undefined
-  const pool = [...vocabulary(lesson, unit), ...bank.images.filter(w => !groups || groups.includes(w.group))]
+  const pool = themeFor(unit)?.cards ?? [...vocabulary(lesson, unit), ...bank.images.filter(w => !groups || groups.includes(w.group))]
     .filter((w, i, list) => list.findIndex(item => item.word === w.word) === i)
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
   const duplicate = words.some((w,i) => i !== editing && w.word.toLowerCase() === draft.word.trim().toLowerCase())

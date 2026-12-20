@@ -15,6 +15,8 @@ function readTrack(unit: string, index: number) {
   const transcription = Array.isArray(text) ? text[(row.dialogueIndex ?? 1) - 1] : text
   const questions = (row.questionPool ?? []).filter(q => q.type_reponse === 'qcm_texte')
     .filter(q => unit !== 'nationalites' || /nationalité/.test(q.enonce))
+    .filter(q => unit !== 'a1-l06' || /nom est inscrit|local à vélos|lire le règlement/.test(q.enonce))
+    .filter(q => unit !== 'voisinage' || !q.enonce.startsWith('Qui '))
     .slice(0, 3)
     .map((q, i) => {
       // La banque range souvent la réponse correcte en tête. Ne pas modifier la source.

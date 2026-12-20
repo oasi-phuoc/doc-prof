@@ -1,16 +1,22 @@
+import { thematicUnits } from '../vocabulaire/themes'
+import { immeubleLessons } from './immeuble'
+
 export const subthemes = {
+  ...thematicUnits,
   'fle-a1-l01': ['identite', 'nationalites', 'metiers'],
   'fle-a1-l02': ['a1-l02', 'portrait', 'tenue'],
 } as const
 export type Intro = typeof subthemes[keyof typeof subthemes][number]
 
-type Lesson = {
+export type Lesson = {
+  material?: string,
   title: string, goal: string, situation: string, roles: [string, string], example: string,
   heading: string, rule: string, phrases: [string, string][], exercises: [string, string, string][],
   check: string[], transfer: string, model: string, practice: [string, string][],
 }
 
 export const intro: Record<Intro, Lesson> = {
+  ...immeubleLessons,
   identite: {
     title: 'L’identité',
     goal: 'Je peux donner mon nom, épeler mon prénom et dire mon âge.',

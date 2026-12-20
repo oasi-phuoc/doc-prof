@@ -1,3 +1,4 @@
+import { immeubleTexts } from './immeuble'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { lessonBank } from '../enchante/bank'
 import type { Intro } from './debut'
@@ -6,8 +7,9 @@ export type Reading = {
   genre: string, text: string, questions: string[][], task: string, model: string,
 }
 
-type Text = [genre: string, text: string, questions: [string, string][], task: string, model: string]
+export type Text = [genre: string, text: string, questions: [string, string][], task: string, model: string]
 const first: Record<Intro, [Text, Text]> = {
+  ...immeubleTexts,
   identite: [
     ['Message à l’accueil', 'Bonjour, je m’appelle Nora Ali. J’ai dix-neuf ans. Sur mon badge, il y a un H à la fin de mon prénom. Pouvez-vous corriger mon badge ?',
       [['Quel est le nom de famille ?', 'Ali.'], ['Quel âge a Nora ?', '19 ans.'], ['Quelle lettre faut-il enlever ?', 'Le H.']],
@@ -77,8 +79,6 @@ const everyday: Record<string, Text> = {
     [["Où est la chambre ?","Au deuxième étage."],["Quelle pièce partage-t-on ?","La cuisine."]], "Demande une visite et précise tes disponibilités.", "Je cherche une chambre. Je suis libre mardi. Puis-je visiter à 14 h ?"],
   'a1-l05': ["Note sur la porte", "La serrure est cassée. Utilisez la porte du jardin. Le serrurier arrive à onze heures.",
     [["Quelle porte utiliser ?","Celle du jardin."],["Quand vient le serrurier ?","À 11 h."]], "Préviens une voisine de la panne.", "La porte est bloquée. Passe par le jardin. Le serrurier arrive à onze heures."],
-  'a1-l06': ["Affiche de la buanderie", "Le linge sèche au sous-sol. Fermez les fenêtres le soir. Le dimanche, les machines sont à l’arrêt.",
-    [["Où sèche le linge ?","Au sous-sol."],["Quel jour ne peut-on pas laver ?","Le dimanche."]], "Écris deux règles pour la cour.", "Gardez la cour propre. Rangez les vélos. Fermez le portail."],
   'a1-l07': ["SMS du professeur", "Le cours de jeudi est annulé. On se retrouve vendredi à dix heures. Prenez vos cahiers.",
     [["Quand a lieu le prochain cours ?","Vendredi à 10 h."],["Quel matériel apporter ?","Les cahiers."]], "Transmets le changement à un camarade.", "Jeudi, il n’y a pas cours. Viens vendredi à dix heures. Prends ton cahier."],
   'a1-l08': ["Petit mot de nuit", "Je rentre tard ce soir. Demain, je me lève à huit heures. Ne me réveille pas à six heures !",

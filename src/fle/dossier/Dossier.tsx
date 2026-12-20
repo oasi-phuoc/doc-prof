@@ -66,7 +66,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <h2>{name}</h2>
         <div className="fd-note"><h3>Objectif du sous-thème</h3><p>{goal}</p></div>
         <section><h3>Situation de départ</h3><p>{scene}</p></section>
-        <section><h3>Préparation</h3><p>Prévoir un exemplaire par personne, de quoi écrire et un appareil pour écouter la piste. Garder cette page pour l’enseignant.</p></section>
+        <section><h3>Préparation</h3><p>Prévoir un exemplaire par personne, de quoi écrire et un appareil pour écouter la piste. {first?.material} Garder cette page pour l’enseignant.</p></section>
         <div className="fd-table">{[
           ['5 min', 'Découvrir la situation. Faire nommer les objets ou les personnes déjà connus.'],
           ['15 min', 'Montrer les images, dire les mots, puis cacher les légendes. Faire les exercices en binômes.'],
@@ -90,7 +90,8 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       </> : <>
         <h2>Les mots en situation</h2><p>Lis chaque phrase et écris ta réponse.</p>
         <Questions rows={first!.practice} correction={correction}/>
-        <p className="fd-note">{first!.transfer}</p><Lines count={3}/>
+        <p className="fd-note">{first!.transfer}</p>
+        {correction ? <p className="fd-key">{first!.model}</p> : <Lines count={3}/>}
       </>
       case 'theorie': return <>
         <h2>{grammar}</h2>

@@ -95,6 +95,42 @@
       "/lib/audio/tcf/co/vie-quotidienne/bonjour-monsieur-3.mp3"
     ]
   ],
+  "qualites": [
+    [
+      "tcf-ss-a1-s42-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/mon-immeuble-tres-propre-1.mp3"
+    ]
+  ],
+  "voisinage": [
+    [
+      "tcf-ss-a1-s26-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-signoret-c-est-blanc-1.mp3"
+    ],
+    [
+      "tcf-ss-a1-s42-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-garant-allez-bien-1.mp3"
+    ]
+  ],
+  "animaux": [
+    [
+      "delf-a1-2022-co-ex2-16",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_16-3.mp3"
+    ],
+    [
+      "tcf-ss-a1-s25-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/chiens-en-laisse.mp3"
+    ]
+  ],
+  "vieClasse": [
+    [
+      "tcf-delf-actif-a1-031-04",
+      "/lib/audio/tcf/co/delf-actif-a1/a1-031-04.mp3"
+    ],
+    [
+      "tcf-delf-actif-a1-050-04-02",
+      "/lib/audio/tcf/co/delf-actif-a1/a1-050-04-02.mp3"
+    ]
+  ],
   "a1-l07": [
     [
       "tcf-ssx-a1-ecole-horaires-des-cours-co-4",

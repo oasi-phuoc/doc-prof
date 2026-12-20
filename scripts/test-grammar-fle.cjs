@@ -9,6 +9,7 @@ const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/gramm
 const { isPilotPage, pilotPages, people, registration, shortCourse } = load(root + '/src/fle/enchante/inscription')
 const { identityOrder, identitySection, classList } = load(root + '/src/fle/vocabulaire/identite')
 const { isFamilyPage, familyOrder, familyAudio, isLexicon, portraits, portrait } = load(root + '/src/fle/vocabulaire/famille')
+const { thematicUnits, themeOrder } = load(root + '/src/fle/vocabulaire/themes')
 const { healthUnits, healthPages, isHealthPage } = load(root + '/src/fle/health-units')
 const extraOpenings = require('../src/fle/parcours/situations.json')
 const enrichedTopics = ['fle-a1-l01','fle-a1-l02','fle-a1-l10', ...Object.keys(require('../src/fle/parcours/lecons.json')).map(n => 'fle-a1-l'+n.padStart(2,'0'))]
@@ -30,7 +31,7 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
     assert.deepEqual(order.filter(isPilotPage), l.id === 'a1-l01' ? Object.keys(pilotPages) : [])
     assert.deepEqual(order.filter(isHealthPage), healthUnits[l.id] ? Object.keys(healthPages) : [])
     assert.deepEqual(order.filter(page => !isPilotPage(page) && !isHealthPage(page)), [
-      'guide', ...(l.id === 'a1-l02' ? familyOrder : l.id === 'a1-l01' ? identityOrder : []), 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
+      'guide', ...(l.id === 'a1-l02' ? familyOrder : l.id === 'a1-l01' ? identityOrder : themeOrder[l.id] ?? []), 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
     ])
     assert.equal(new Set(l.words.map(w => w[0])).size, 3)
     assert.equal(new Set(l.words.map(w => w[1])).size, 3)
@@ -1134,6 +1135,69 @@ test('Vie scolaire · une ancienne sélection reste lisible sans élargir la ban
   }
 })
 
+test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leurs corrigés', () => {
+  const { fleActivity } = load(root + '/src/fle/catalog')
+  const { themeActivity, themeFor, themeAudio } = load(root + '/src/fle/vocabulaire/themes')
+  const { chapter, unitFor, plan, vocabulary } = load(root + '/src/fle/dossier/parcours')
+  const { writing } = load(root + '/src/fle/dossier/ecrits')
+  const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+  for (const [topic, units] of Object.entries(thematicUnits)) {
+    const lesson = courses.find(c => 'fle-' + c.id === topic)
+    const pages = themeOrder[lesson.id]
+    assert.equal(pages.length, units.length * 3)
+    for (const unit of units) {
+      const selected = pages.filter(page => themeActivity(page).unit === unit)
+      assert.deepEqual(selected.map(page => themeActivity(page).section), ['Vocabulaire','Fiche','Exercice'])
+      for (const page of selected) {
+        const activity = fleActivity(topic + '-' + page)
+        assert.equal(unitFor(activity), unit)
+        assert.equal(activity.category, 'Vocabulaire')
+      }
+      const words = vocabulary(lesson, unit)
+      const { cards, title } = themeFor(unit)
+      const content = chapter(unit)
+      assert.equal(content.title, title)
+      assert.equal(words.length, 6)
+      assert.deepEqual(themeAudio[selected[0]], words.map(w => [w.word, w.image, w.audio]))
+      assert.equal(new Set(cards.map(c => c.word)).size, cards.length)
+      for (const c of cards) for (const src of [c.image, c.audio]) {
+        assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
+      }
+      assert.equal(content.practice.length, 4)
+      assert.equal(content.exercises.length, 5)
+      for (const [text, answer, wrong] of content.exercises) {
+        assert.equal(text.split('…').length, 2)
+        assert.notEqual(answer, wrong)
+      }
+      for (const advanced of [false, true]) {
+        const reading = writing(lesson, unit, advanced)
+        assert.equal(reading.questions.length, advanced ? 4 : 3)
+        const count = reading.model.split(/[.!?]+/).filter(s => s.trim()).length
+        assert.ok(advanced ? count >= 5 && count <= 7 : count >= 2 && count <= 3, reading.model)
+        const options = { part:'all', advanced }
+        const steps = plan(lesson, unit, options)
+        assert.equal(steps.length, 11)
+        for (const step of steps) {
+          const face = { unit, options, ...step }
+          const render = correction => renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
+          const student = render(false)
+          const key = render(true)
+          assert.doesNotMatch(student, /undefined|Corrigé|☑/)
+          if (step.part === 'PE') {
+            assert.ok(!student.includes(reading.model))
+            assert.ok(key.includes(reading.model))
+          }
+        }
+      }
+      const extra = [...words, cards[6]]
+      const counts = list => plan(lesson, unit, { part:'all', words:list })
+        .filter(s => s.part === 'lexique' || s.part === 'vocabulaire').map(s => s.part)
+      assert.deepEqual(counts(extra), ['lexique','lexique','vocabulaire','vocabulaire','vocabulaire'])
+      assert.deepEqual(counts(extra.slice(1)), ['lexique','vocabulaire'])
+    }
+  }
+})
+
 test('Générer en FLE respecte le sous-thème et la progression des 44 leçons', () => {
   const { buildTopicWorksheetPages } = load(root + '/src/components/generator/usePageNavigation')
   const { defaultPage } = load(root + '/src/math/catalog')
@@ -1152,6 +1216,7 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
     const examples = lesson.n === 1 && lesson.level === 'A1' ?
       [['identite', 'fle-a1-l01-identityWords'], ['nationalites', 'fle-a1-l01-nationalites-text'], ['metiers', 'fle-a1-l01-jobQuiz']] :
       lesson.id === 'a1-l02' ? [['a1-l02','fle-a1-l02-familyWords'], ['portrait','fle-a1-l02-labelFace'], ['tenue','fle-a1-l02-outfitSheet']] :
+      thematicUnits[topic]?.map(unit => [unit, topic + '-' + unit + 'Sheet']) ??
       [[lesson.id, fleTypes.find(t => t.topic === topic).id]]
     for (const [unit, exerciseType] of examples) {
       const config = buildTopicWorksheetPages(domain, { ...initial, topic, exerciseType }, () => ({}))
@@ -1209,5 +1274,5 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
       assert.ok(configs.every(page => items.some(item=>item.type.id === page.exerciseType)),group)
     }
   }
-  assert.equal(texts.size,96)
+  assert.equal(texts.size, Object.keys(tracks).length * 2)
 })

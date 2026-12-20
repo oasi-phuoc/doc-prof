@@ -1,5 +1,6 @@
 import { fleActivity, fleTypes, type FleActivity } from '../catalog'
 import { lessonBank } from '../enchante/bank'
+import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
 import { classList } from '../vocabulaire/identite'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { portrait } from '../vocabulaire/famille'
@@ -23,6 +24,7 @@ export function unitTitles(topic: string) {
 
 export function unitFor(activity: FleActivity) {
   if (activity.lesson === 'B1') return ''
+  if (activity.kind === 'page' && isThemePage(activity.page)) return themeActivity(activity.page).unit
   if (activity.lesson.id === 'a1-l02' && activity.kind === 'page') {
     if (['faceWords','looksWords','faceSheet','matchPortraits','labelFace'].includes(activity.page)) return 'portrait'
     if (['clothingWords','outsideWords','detailsWords','outfitSheet','clothingQuiz','outsideQuiz',
@@ -51,6 +53,8 @@ export function chapter(unit: string) {
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
+  const theme = themeFor(unit)
+  if (theme) return theme.cards.slice(0, 6)
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
   if (unit === 'metiers') return classList.map(p => ({
     word: p.job, image: p.picture, note: p.action,

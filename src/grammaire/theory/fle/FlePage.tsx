@@ -1,3 +1,5 @@
+import { Dossier } from '@/fle/dossier/Dossier'
+import { isThemePage, themeActivity } from '@/fle/vocabulaire/themes'
 import { Ecoute } from '@/fle/dossier/Ecoute'
 import { isIdentityPage } from '@/fle/vocabulaire/identite'
 import { IdentityPageView } from '@/fle/vocabulaire/IdentityPage'
@@ -139,6 +141,13 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
 export function FlePage(props: PageProps) {
   const { page, lesson, sheet, correction } = props
   if (isIdentityPage(page)) return <IdentityPageView page={page} correction={correction} />
+  if (isThemePage(page)) {
+    const { unit, section } = themeActivity(page)
+    const part = section === 'Vocabulaire' ? 'lexique' : 'vocabulaire'
+    return <Dossier lesson={lesson} correction={correction} face={{
+      unit, part, index: section === 'Exercice' ? 1 : 0, count: part === 'lexique' ? 1 : 2, options: { part },
+    }}/>
+  }
   if (isFamilyPage(page)) return <FamilyPageView page={page} correction={correction} />
   if (isHealthPage(page) || (page === 'guide' && healthUnits[lesson.id])) {
     return <HealthSheet lesson={lesson} page={page} correction={correction}/>

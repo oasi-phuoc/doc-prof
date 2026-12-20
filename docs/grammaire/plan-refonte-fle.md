@@ -4,7 +4,7 @@
 
 **Référence pour chaque nouvelle leçon** — [Procédure de refonte, progression, médias et contrôles avant publication](dossiers-fle.md).
 
-Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, les dossiers **L’identité**, **Les nationalités** et **Les métiers** ont chacun leur propre guide, leurs mots, leurs exercices et leur bilan. La carte illustrée de la Suisse et de ses cinq voisins appartient aux nationalités. Pour **A1.2**, sélectionner **La famille**, **Le portrait** ou **Les vêtements et les accessoires**. Les six dossiers reprennent des enregistrements existants de la banque TCF. L’option **Parties du visage** de la banque Santé reste disponible séparément.
+Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, les dossiers **L’identité**, **Les nationalités** et **Les métiers** ont chacun leur propre guide, leurs mots, leurs exercices et leur bilan. La carte illustrée de la Suisse et de ses cinq voisins appartient aux nationalités. Pour **A1.2**, sélectionner **La famille**, **Le portrait** ou **Les vêtements et les accessoires**. Ces dossiers reprennent des enregistrements existants de la banque TCF. L’option **Parties du visage** de la banque Santé reste disponible séparément.
 
 Le dossier commence par le guide pédagogique. Il enchaîne le lexique modifiable, les exercices de vocabulaire, la théorie ou les expressions à retenir, les exercices de grammaire puis les quatre compétences. Il se termine par une synthèse et une autoévaluation. **Niveau de l’écrit** règle ensemble la compréhension et la production écrites. **Modifier les mots à apprendre** donne accès à la banque et à la galerie. Une nouvelle génération conserve les modifications apportées au dossier en cours.
 
@@ -589,6 +589,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 ### 6. Respectons notre immeuble !
 
 **Les règles à l’école et dans l’immeuble** · `a1-l06` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 41–46 · [Guide, p. 18–20](programme-fle-guides.pdf#page=18) · [Situation, p. 6](fiches-fle-eleves.pdf#page=6)
+
+**Dossiers disponibles** — L’immeuble, les qualités des voisins, les règles de voisinage, les animaux domestiques et les règles de la classe. Les [cinq parcours](dossiers-fle.md) proposent chacun un lexique illustré modifiable, une mise en situation et deux niveaux d’écrit. Le travail sur la buanderie fait partie des règles de voisinage.
 
 **Présentation** — Une nouvelle voisine arrive à vélo. Elle demande où le ranger et comment recevoir son courrier.
 
