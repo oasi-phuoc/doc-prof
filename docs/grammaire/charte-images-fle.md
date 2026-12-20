@@ -58,6 +58,20 @@ CHROMIUM_PATH=/usr/bin/chromium node scripts/generate-fle-a1-visuals.cjs
 node --test scripts/test-fle-ce-a1.cjs scripts/test-fle-lectures.cjs
 ```
 
+## Compréhension écrite des dossiers et situations A1 et A2
+
+Le bouton **QCM image** propose trois choix illustrés. Le format initial, le texte de la question et son corrigé restent disponibles. Les passages à remettre dans l’ordre restent à lire. Une question ouverte peut aussi proposer trois images quand la réponse se prête à ce format.
+
+- Rattachez le dessin à son contexte dans [reperes.ts](../../src/fle/lectures/reperes.ts). Une fiche avec un point d’interrogation peut se trouver dans une boîte, dans une enveloppe ou sur la porte. Une légende sur la porte demande un autre dessin.
+- Réutilisez les images du vocabulaire lorsque le sens correspond. Les originaux propres à ces dossiers figurent sous `lecturesCE` dans le [registre](illustrations-fle.json). Le répertoire `public/lib/images/grammaire/fle/lectures/ce/` contient les WebP.
+- Pour distinguer 6 h et 18 h, préférez l’affichage sur 24 heures. Pour les noms, adresses et indications écrites, gardez le même type de badge, panneau ou étiquette pour les trois choix. Le générateur produit les supports graphiques et leur index [reperes.json](../../src/fle/lectures/reperes.json).
+- Si un sous-thème reçoit sa propre banque de 25 lectures, les illustrations de cette banque ont priorité. Gardez les fichiers déjà publiés pour les fiches enregistrées.
+
+```sh
+CHROMIUM_PATH=/usr/bin/chromium node scripts/generate-fle-ce-visuals.cjs
+node --test scripts/test-fle-ce-visuels.cjs scripts/test-fle-ce-a1.cjs scripts/test-fle-lectures.cjs
+```
+
 ## Production et contrôle
 
 1. Choisissez l’un des trois repères ci-dessus comme référence graphique. Décrivez l’action, le sujet et les objets nécessaires à la nouvelle scène.

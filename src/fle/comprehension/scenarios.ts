@@ -1,6 +1,8 @@
 import { formats, questionsOf, readingBank } from '../lectures/bank'
 import { a1Readings } from '../lectures/a1/index'
 import { a1Choices } from '../lectures/a1/choices'
+import { illustrateReading } from '../lectures/reperes'
+import { lessonB1 } from '../b1/programme'
 import { visual } from '../lectures/visual'
 import alternatives from './alternatives.json'
 import { scenarios } from '../scenarios/scenes'
@@ -63,7 +65,7 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
   context?.forEach((v,i)=>{fields[contextKeys[i]]=v})
   const extra=extras.map(line=>line.split('|').map(s=>fields[s]??s))
   const rows=advanced?[q1,q2,q3,...extra]:[q1,q2,...extra]
-  return {key:unit+'/'+index+'/'+Number(advanced),questions:rows.map(row=>{
+  const questions=rows.map(row=>{
     const wrong=alternatives[row[0] as keyof typeof alternatives]
     if (row.length===2 && wrong) return question([...row,...(wrong.length>2?wrong.filter(s=>!support.includes(s)):wrong).slice(0,2)],support)
     const normalized=(s:string)=>s.toLowerCase().replace(/\.$/,'')
@@ -86,5 +88,6 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
       return question([...row,others[offset][col],others[(offset+1)%others.length][col]],support)
     }
     return question(row,support)
-  })}
+  })
+  return {key:unit+'/'+index+'/'+Number(advanced),questions:lessonB1(unit)?questions:questions.map(illustrateReading)}
 }

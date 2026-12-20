@@ -80,7 +80,10 @@ const folder='/lib/images/grammaire/fle/lectures/a1/'
 const label=(text:string)=>text.replace(/\.$/,'')
 function extra(prompt:string,text:string) {
   const key=label(text).toLowerCase()
-  // La même position désigne aussi un ticket dans une autre lecture.
+  if (prompt==='Où le serveur retrouve-t-il le dernier ticket ?') {
+    const ticket:Record<string,string>={'dans sa poche':'poche','sur la table':'table','dans la caisse':'caisse'}
+    if (ticket[key]) return folder+'ticket-'+ticket[key]+'.webp'
+  }
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
   const file=objects[key]

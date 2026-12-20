@@ -5,6 +5,7 @@ import { listening } from '../dossier/ecoutes'
 import { details } from './details'
 import { writing } from '../dossier/ecrits'
 import { drawContent } from '../dossier/draw'
+import { illustrateReading } from '../lectures/reperes'
 import { scenePool } from './scenarios'
 import { complete, fromTcf, question, type Pool } from './questions'
 
@@ -34,5 +35,5 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
   if(!options.advanced && details[unit] && reading.text===writing(lesson,unit,false).text) {
     for(const line of details[unit]) rows.push(question(line.split('|'),reading.text))
   }
-  return {key:reading.text,questions:complete(reading.text,'CE',rows)}
+  return {key:reading.text,questions:complete(reading.text,'CE',rows).map(illustrateReading)}
 }

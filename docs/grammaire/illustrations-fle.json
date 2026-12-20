@@ -168,7 +168,30 @@
     "sacs": "0699131cfe7b9d390b310b0c75c8173c7eec9ec8bf6cf54dfdc75fd3da21b083",
     "telecommande-canape": "ee057cf83f5a450ee07594ac82bdc69b04cf196f6c8e505e995d002941a1027a",
     "telecommande-sac": "b08116539362a2d773f884a7c7101ff5cd593cb77bfb1444673f320170911625",
-    "telecommande-table": "f7d44f60c81ed688e20bbdda2b655a4f18ab68e0f9ee5c7a9b68ad73ac086a9d"
+    "telecommande-table": "f7d44f60c81ed688e20bbdda2b655a4f18ab68e0f9ee5c7a9b68ad73ac086a9d",
+    "ticket-caisse": "ff2fc62774eefc11c6b33e1ea11869b8c18bd56eb82f2be15c6e2936caf223eb",
+    "ticket-poche": "fccf29092f5df099db448d2ba37c0aceb60c87dbb53a95946e9fdb7d49bd6ca1",
+    "ticket-table": "a62e97c2f1119825d249dd12abda3afa1b723c99b220843bc9e6fa480bfaf66f"
+  },
+  "lecturesCE": {
+    "aide": "aeb3c9aeb48ce4f182715e5876282a91c9c1332b257506031c22fbe19a7e3769",
+    "centre": "733000e71c0267f9d008c5dc094d2b968f258d103be674e1c034841316e22a1c",
+    "echange": "e89776f4561da4ee7757790b562d0edf35cb7909d14c841c1fe0684c52855940",
+    "lettre": "b18cb552b6c1ebec9d642897194e219e75386da0afc36c798c5fc4150a991bbc",
+    "liste-courses": "3ae2f8f1748afda9fe4d235a44658e85a3449c48b326988bd5374aa72121f9cb",
+    "plan-quartier": "13118b84c7131ce82c08fcf0a12d6da48b017bb970223706cc7aa806b236c42d",
+    "question-boite": "17ba0bce3aa12f82efcacd2d714bfd0819c60d2aea6870643bc034343f1cc250",
+    "question-enveloppe": "fb7572ce4536c81f4d9564b81514cf2e7ae2585941b94b17366b874a7c006af9",
+    "question-porte": "7800fd96c81e8b9a7116a61d9545d1881d2f4557a90c0f287afb99e7cbc66642",
+    "bailler": "18ba67819005e44bee1f65a536b670bae076ba2b2c59d5fa3f678d49af8daff9",
+    "eternuer": "7595c2859b65463633074d504b1e4cddb54a337b48ed3a17bf643d56953a76f4",
+    "legende-livre": "fd33b14a0561f4a7980c3284a05149df5b5a0c1c2c7e69937e6eef041340bdea",
+    "legende-photo": "e3df3f7d65434836ce543476fca0360736b65a51c7bcaa50654a5f9abdcc1a80",
+    "legende-porte": "0a8fe0e360e79815656cc384a570f76c106a3287ce8e294934da8915970d16c0",
+    "tomates-barquette": "b6bb062d034a80d04ff04bffb189e0179fa23363f5a4d07b733fe7aad93bb8dd",
+    "tomates-kilo": "f4697f5f6d9a36a8056eb48e6f7947ca66d0abd03d113816c717e9da511af106",
+    "tomates-piece": "a064170427af69758a7aa105cfc216d086f32b498edd0d1d2f97b4f590999e17",
+    "tousser": "973cdec0176c3bdd08f52d0eb56d316e84b2799b4904b2c934404505061aa7a7"
   },
   "reemplois": {
     "a1-l21-1-decouverte": {
