@@ -1221,6 +1221,11 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
           const student = render(false)
           const key = render(true)
           assert.doesNotMatch(student, /undefined|Corrigé|☑/)
+          if (step.part === 'PO' && content.dialogue) {
+            assert.doesNotMatch(student, /fd-dialogue/)
+            assert.match(key, /fd-dialogue/)
+            assert.equal((key.match(/<b>[AB]\s*<\/b>/g) ?? []).length, content.dialogue.length)
+          }
           if (step.application) {
             assert.doesNotMatch(student, /fd-key/)
             assert.match(key, /fd-key/)
