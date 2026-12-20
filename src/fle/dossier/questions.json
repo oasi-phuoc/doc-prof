@@ -8,5 +8,15 @@
     "De quelle saison parle le message ?",
     "Quel vêtement mettre ?",
     "Quels accessoires est-ce qu’il ne faut pas oublier ?"
+  ],
+  "tcf-ss-a1-s29-co-1": [
+    "Quel régime alimentaire est-ce que l’un des clients suit ?",
+    "Quelle salade est commandée ?",
+    "Quel plat de viande est commandé pour l’autre client ?"
+  ],
+  "tcf-gram-co-restaurant-piste124-extrait-1": [
+    "Pour quel repas est-ce que le menu spécial est proposé ?",
+    "Quel aliment principal compose ce menu ?",
+    "Avec quoi est-ce que cet aliment est servi ?"
   ]
 }

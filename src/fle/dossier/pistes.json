@@ -225,6 +225,20 @@
     [
       "tcf-ss-a1-s29-co-1",
       "/lib/audio/tcf/co/vie-quotidienne/bonjour-c-est-dejeuner-1.mp3"
+    ],
+    [
+      "tcf-gram-co-restaurant-piste124-extrait-1",
+      "/lib/audio/grammaire/co/restaurant/piste124.mp3"
+    ]
+  ],
+  "boissons": [
+    [
+      "tcf-a1-s3-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/les-situations-du-quotidien-1-1.mp3"
+    ],
+    [
+      "tcf-gram-co-bonjour-a11-102-extrait-3",
+      "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-3.mp3"
     ]
   ],
   "a1-l12": [

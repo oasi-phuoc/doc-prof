@@ -85,8 +85,6 @@ const everyday: Record<string, Text> = {
     [["Quand rentre la personne ?","Tard ce soir."],["À quelle heure se lève-t-elle ?","À 8 h."]], "Décris ton matin en trois étapes.", "Je me lève à sept heures. Je me lave. Je pars à huit heures."],
   'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",
     [["Que fait Pia ?","Elle accueille les clients."],["Où est son bureau ?","À droite."]], "Présente une autre personne de l’équipe.", "Voilà Ahmed. Il est patient. Il travaille à l’accueil."],
-  'a1-l11': ["Menu de midi", "Le premier plat contient du poulet. Le deuxième est une salade de riz aux légumes. Le dessert est une pomme.",
-    [["Quel plat est sans viande ?","La salade de riz."],["Quel fruit est proposé ?","Une pomme."]], "Passe une commande végétarienne.", "Je voudrais la salade. Je ne mange pas de viande. Je prends une pomme."],
   'a1-l12': ["Liste pour le goûter", "Nous sommes six ce soir. Il reste deux parts de tarte. Achète quatre parts de plus et une bouteille de jus.",
     [["Combien de personnes viennent ?","Six."],["Combien de parts acheter ?","Quatre."]], "Commande le goûter au magasin.", "Je voudrais quatre parts de tarte. Ajoutez une bouteille de jus. Merci beaucoup."],
   'a1-l13': ["Message du cabinet", "Le médecin est absent lundi. La consultation est déplacée à mercredi matin. Apportez votre carte d’assurance.",
