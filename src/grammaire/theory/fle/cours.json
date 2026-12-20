@@ -847,8 +847,8 @@
     "title": "On voudrait se rendre utiles dans une association.",
     "topic": "S’engager dans une association",
     "words": [
-      ["l’aide aux devoirs", "/lib/images/grammaire/fle/parcours/a2-mot-aide-aux-devoirs.webp"],
-      ["le tri des déchets", "/lib/images/grammaire/fle/parcours/a2-mot-tri-des-dechets.webp"],
+      ["l’aide aux devoirs", "/lib/images/grammaire/fle/parcours/a2-mot-aide-aux-devoirs.webp", "/lib/audio/vocabulaire/fle-a2/aide-aux-devoirs.mp3"],
+      ["le tri des déchets", "/lib/images/grammaire/fle/parcours/a2-mot-tri-des-dechets.webp", "/lib/audio/vocabulaire/fle-a2/tri-des-dechets.mp3"],
       ["le jardinage", "/lib/images/grammaire/fle/parcours/a2-mot-jardinage.webp", "/lib/audio/vocabulaire/loisirs/jardinage.mp3"]
     ],
     "situation": "Une famille donne des objets. Le vélo a un pneu à changer et l’association refuse certains dons.",
@@ -935,7 +935,7 @@
     "topic": "Les loisirs et le week-end",
     "words": [
       ["la guitare", "/lib/images/grammaire/fle/parcours/a2-mot-guitare.webp", "/lib/audio/vocabulaire/loisirs/guitare.mp3"],
-      ["le tournage d’un film", "/lib/images/grammaire/fle/parcours/a2-mot-tournage-film.webp"],
+      ["le tournage d’un film", "/lib/images/grammaire/fle/parcours/a2-mot-tournage-film.webp", "/lib/audio/vocabulaire/fle-a2/tournage-film.mp3"],
       ["la lecture", "/lib/images/grammaire/fle/parcours/a2-mot-lecture.webp", "/lib/audio/vocabulaire/loisirs/lecture.mp3"]
     ],
     "situation": "Une personne raconte une sortie et veut la proposer à un ami qui préfère les activités calmes.",
@@ -1139,7 +1139,7 @@
     "words": [
       ["le diplôme", "/lib/images/grammaire/fle/parcours/a2-mot-diplome.webp", "/lib/audio/vocabulaire/ecole-bureau/diplôme.mp3"],
       ["la salle de classe", "/lib/images/grammaire/fle/parcours/a2-mot-salle-de-classe.webp", "/lib/audio/vocabulaire/ecole-bureau/salle-de-classe.mp3"],
-      ["le vidéoprojecteur", "/lib/images/grammaire/fle/parcours/a2-mot-videoprojecteur.webp"]
+      ["le vidéoprojecteur", "/lib/images/grammaire/fle/parcours/a2-mot-videoprojecteur.webp", "/lib/audio/vocabulaire/fle-a2/videoprojecteur.mp3"]
     ],
     "situation": "Une personne souhaite suivre des cours du soir. Elle doit vérifier les horaires et le coût avant de s’inscrire.",
     "goal": "Je peux me renseigner sur une formation.",
@@ -1196,7 +1196,7 @@
     "topic": "Répondre à une offre d’emploi",
     "words": [
       ["l’ordinateur", "/lib/images/grammaire/fle/parcours/a2-mot-ordinateur.webp", "/lib/audio/vocabulaire/objets/ordinateur.mp3"],
-      ["le téléphone fixe", "/lib/images/grammaire/fle/parcours/a2-mot-telephone-fixe.webp"],
+      ["le téléphone fixe", "/lib/images/grammaire/fle/parcours/a2-mot-telephone-fixe.webp", "/lib/audio/vocabulaire/fle-a2/telephone-fixe.mp3"],
       ["l’enveloppe", "/lib/images/grammaire/fle/parcours/a2-mot-enveloppe.webp", "/lib/audio/vocabulaire/transports/enveloppe.mp3"]
     ],
     "situation": "Une personne a aidé à la bibliothèque. Elle cherche une place à l’accueil et doit choisir une expérience utile.",

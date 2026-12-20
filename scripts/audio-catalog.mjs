@@ -121,6 +121,18 @@ export function buildAudioCatalog(root) {
    if(record){record.entry.label=label;addTranscript(record,label,file)}
   }
  }
+ for(const lesson of read(root,'src/grammaire/theory/fle/cours.json')){
+  for(const [word,picture,src] of lesson.words){
+   if(!src?.startsWith('/lib/audio/vocabulaire/fle-a2/'))continue
+   const record=records.get(src)
+   if(!record)continue
+   record.entry.label=word
+   record.entry.levels.add(lesson.level)
+   record.entry.themes.add(lesson.topic)
+   record.detail.images.push(image(picture))
+   addTranscript(record,word,'Lexique FLE A2')
+  }
+ }
  for(const [src,values] of Object.entries(read(root,'src/audio-catalog/spoken-texts.generated.json',{}))){
   const record=records.get(src);if(record){for(const text of values)addTranscript(record,text,'Texte de synthèse enregistré — banque Soutien');record.entry.label=values[0]??record.entry.label}
  }

@@ -144,6 +144,9 @@ test('Chaque mot écouté correspond à la transcription de la banque de vocabul
   const catalog = require(root + '/public/audio-catalog/vocabulaire.json')
   const normalize = text => text.toLowerCase().replace(/^(la |les |le |l’)/, '').normalize('NFD').replace(/[^a-z]/g, '')
   const words = courses.flatMap(l => l.words).filter(([, , url]) => url)
+  for (const lesson of courses.filter(l => l.level === 'A2')) {
+    for (const [word, , url] of lesson.words) assert.ok(url, lesson.id + ' · ' + word)
+  }
   assert.ok(words.length >= 123)
   assert.equal(Object.values(familyAudio).flat().length, 24)
   for (const [word, , url] of [...words, ...Object.values(familyAudio).flat()]) {
