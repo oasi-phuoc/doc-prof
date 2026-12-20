@@ -109,21 +109,24 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
-      if (!grammar && lesson.level === 'A1') {
-        const training = {subject,sequence:'a1'} as const
+      const core = new Set<number>()
+      if (!grammar) {
+        const training = {subject,sequence:lesson.level === 'A1' ? 'a1' : 'a2'} as const
         const available = new Set(trainingPlan(words,training).flatMap(s=>s.session!.tasks.map(t=>t.id)))
         for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
+          core.add(id)
           if (!available.has(id)) continue
           items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
             options:{part:subject,training:{...training,ids:[id]}}})
         }
-        continue
+        if (lesson.level === 'A1') continue
       }
+      // Conserver les exercices A2 supplémentaires après le parcours commun, sans doublons.
       const available = new Set(trainingPlan(words,{subject}).flatMap(s => s.session!.tasks.map(t=>t.id)))
       for (const stage of catalogue(subject)) for (const { id,title } of stage.titles) {
-        if (!available.has(id)) continue
+        if (core.has(id) || !available.has(id)) continue
         items.push({
-          id:subject+'-'+id, label:title, stage:stage.name, type:anchor,
+          id:subject+'-'+id, label:title, stage:grammar ? stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
           options:{part:subject,training:{subject,ids:[id]}},
         })

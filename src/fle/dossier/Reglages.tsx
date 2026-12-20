@@ -152,7 +152,7 @@ export function Reglages({ lesson, unit, options, update }: {
   lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
   const { part, training } = options
-  const a1 = training?.sequence==='a1'
+  const sequence = training?.sequence
   const id = training?.ids?.[0]
   const [warning, setWarning] = useState(false)
   function change(words?:Word[]) {
@@ -168,17 +168,17 @@ export function Reglages({ lesson, unit, options, update }: {
     update({...options,words})
   }
   return <>
-    {a1 && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
+    {sequence && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
       onChange={value=>update({...options,training:{...training,help:value==='guide'?'guide':'autonome'}})}>
       <option value="autonome">Sans aide</option>
       <option value="guide">{id===11?'Avec la première lettre':'Avec l’image'}</option>
     </SelectBox>}
-    {a1 && id===49 && <SelectBox label="Texte à compléter" value={String(training.textIndex ?? '')}
+    {sequence && id===49 && <SelectBox label="Texte à compléter" value={String(training.textIndex ?? '')}
       onChange={value=>update({...options,training:{...training,textIndex:value===''?undefined:Number(value)}})}>
       <option value="">Au hasard</option>
       {frames.map((_,i)=><option key={i} value={i}>Texte {i+1}</option>)}
     </SelectBox>}
-    {training && !a1 && <SelectBox label="Aides" value={training.help ?? 'progressif'}
+    {training && !sequence && <SelectBox label="Aides" value={training.help ?? 'progressif'}
       onChange={help => update({...options,training:{...training,help:help as Training['help']}})}>
       <option value="guide">Découverte guidée</option>
       <option value="progressif">Retrait progressif</option>
@@ -196,7 +196,7 @@ export function Reglages({ lesson, unit, options, update }: {
     {options.lexiconGroup != null && options.view==='lexique' && <p className="fd-limit">
       La sélection met à jour les exercices de cette fiche. Les exercices sans mot compatible disparaissent.
     </p>}
-    {a1 && options.lexiconGroup != null && <p className="fd-limit">Ici, modifier les mots adapte seulement cet exercice.</p>}
+    {sequence && options.lexiconGroup != null && <p className="fd-limit">Ici, modifier les mots adapte seulement cet exercice.</p>}
     {warning && <p role="alert">Choix conservé. Il faut davantage de mots compatibles pour cet exercice.</p>}
     {(part === 'lexique' && options.view !== 'map' || part === 'vocabulaire') &&
       <WordEditor lesson={lesson} unit={unit} words={options.words ?? vocabulary(lesson,unit)} change={change}/>}

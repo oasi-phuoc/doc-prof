@@ -3,8 +3,8 @@
 ## Composer une fiche
 
 1. Choisissez un **sous-thème**, puis la **thématique**, la **rubrique** et le **type d’exercice**. Par exemple, dans *Faire connaissance*, choisissez *L’identité* puis *Vocabulaire* et *J’apprends les mots*.
-2. Cliquez sur **Générer**. En A1 et A2, la première étape affiche les mots du sous-thème. Douze mots sont proposés au départ. Cochez ou décochez des mots et utilisez le crayon pour modifier une entrée. Un mot décoché reste dans la banque.
-3. Cliquez sur **Choisir les exercices**. Les exercices proposés tiennent compte des mots retenus. Avec *J’apprends les mots* en A1, les cartes, la fiche explicative et la série de vocabulaire sont déjà cochées. **Modifier les mots** permet de revenir à la première étape sans perdre les choix d’exercices compatibles.
+2. Cliquez sur **Générer**. En A1 et A2, la première étape affiche les mots du sous-thème. Quinze mots sont proposés au départ. Le nombre reste modifiable. Cochez ou décochez des mots et utilisez le crayon pour modifier une entrée. Un mot décoché reste dans la banque.
+3. Cliquez sur **Choisir les exercices**. Les exercices proposés tiennent compte des mots retenus. En A1 et en A2, les objectifs, les cartes, les explications et les exercices du parcours sont déjà cochés. **Modifier les mots** permet de revenir à la première étape sans perdre les choix d’exercices compatibles.
 4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. Dans **Grammaire**, cochez les notions, la théorie et les exercices utiles. Dans **Communication**, indiquez le nombre de compréhensions et de productions orales et écrites. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
 5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
 
@@ -133,13 +133,14 @@ Chaque scène est une illustration individuelle. Les portraits montrent les deux
 
 ## Parcours d’entraînement A2
 
-Dans les 24 leçons, choisissez le sous-thème puis **Parcours de vocabulaire** ou **Parcours de grammaire**. Si vous consultez déjà un dossier, revenez aux **Activités individuelles** pour voir ces deux boutons.
+[Les 67 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
 
-- Pour une première séance de **vocabulaire**, choisissez **5 activités** ou **10 activités**. Pour cibler un besoin précis, ouvrez la liste des exercices et cochez les formats souhaités. Les douze cartes initiales permettent de travailler avec 46 à 50 des [50 formats](vocabulaire-a1.md#répertoire-des-formats). La liste dépend des mots retenus. Par exemple, le passage du masculin au féminin nécessite un mot dont les deux formes sont connues.
-- En **grammaire**, les [17 formats](exercices-fle-a1.md) suivent dix étapes, de la découverte au bilan. Le sous-thème fournit cinq phrases à travailler, deux transformations corrigées, quatre échanges dont trois sont proposés à chaque tirage et une production en contexte.
-- Dans **Aides**, choisissez **Découverte guidée**, **Retrait progressif** ou **Autonomie**. Pour une dictée, lisez la liste du corrigé dans l’ordre. Pour une production libre, acceptez les autres formulations qui respectent la consigne.
+Dans **FLE A2**, choisissez une leçon et un sous-thème puis **Générer**. Sélectionnez les mots avant de cliquer sur **Choisir les exercices**. Les objectifs ouvrent la fiche élève. Pour préparer une séance courte, cliquez sur **Tout décocher** et sélectionnez les consignes utiles.
 
-Par exemple, dans **A2.2 → Les transports en commun**, choisissez **Parcours de grammaire → Entraînement**. Faites reformuler « Le tram vient d’arriver » avec « Les deux trains ». Le corrigé donne « Les deux trains viennent d’arriver ». Demandez ensuite à l’élève de prévenir un proche après avoir raté le bus.
+- Le [parcours de vocabulaire](vocabulaire-a2.md) reprend les neuf étapes du A1. Les quinze mots de départ permettent de travailler avec 21 ou 23 exercices du parcours. Avec les variantes **En plus**, 46 à 50 formats sont disponibles. Le professeur peut donner une initiale pour les définitions ou ajouter une image aux phrases à compléter.
+- Le [parcours de grammaire](exercices-fle-a2.md) propose 17 formats en dix étapes. Chaque sous-thème fournit cinq phrases, deux transformations corrigées, quatre échanges dont trois sont proposés à chaque tirage et une production en contexte.
+
+Dans **A2.2 → Les transports en commun**, cochez les deux consignes de **Je transforme**, puis **Écris à ton tour**. Faites reformuler « Le tram vient d’arriver » avec « Les deux trains ». Le corrigé donne « Les deux trains viennent d’arriver ». Demandez ensuite à l’élève d’annoncer un changement qui vient de se produire.
 
 ## A2 · Les achats, les transports, le logement et les démarches
 
@@ -152,7 +153,7 @@ Dans **FLE A2**, choisir la leçon puis le sous-thème. Pour démarrer, lire la 
 | [A2.3](../../src/fle/dossier/a2/3.ts) | Trouver une location · Visiter un appartement · Organiser un déménagement | Comparer des annonces, interroger la régie et expliquer au futur proche ce que chacun va faire |
 | [A2.4](../../src/fle/dossier/a2/4.ts) | Annoncer son arrivée à la commune · Renouveler un titre de séjour · Ouvrir et utiliser un compte · Choisir un abonnement de téléphone | Raconter au passé composé les démarches effectuées, identifier une pièce manquante ou un montant inattendu et demander confirmation |
 
-Chaque dossier comprend douze pages avec les douze cartes de départ. Le troisième exercice de vocabulaire fait lire un support concret et répondre à quatre questions. Le niveau standard propose trois questions de lecture et un écrit de quatre à cinq phrases. En fin d’A2, l’élève lit un autre document, répond à quatre questions et rédige sept à neuf phrases. Il doit souvent croiser deux informations pour justifier une décision.
+La sélection de départ contient quinze cartes. Le troisième exercice de vocabulaire fait lire un support concret et répondre à quatre questions. Le niveau standard propose trois questions de lecture et un écrit de quatre à cinq phrases. En fin d’A2, l’élève lit un autre document, répond à quatre questions et rédige sept à neuf phrases. Il doit souvent croiser deux informations pour justifier une décision.
 
 Les trente écoutes sont issues de la banque TCF. Pour exploiter un enregistrement situé en France, faire d’abord repérer les informations entendues. Comparer ensuite les termes avec ceux utilisés en Suisse romande. Les horaires, tarifs et procédures des situations écrites sont fictifs. Pour une démarche réelle, repartir du courrier officiel reçu. Utiliser des données fictives en classe.
 
@@ -160,7 +161,7 @@ Les trente écoutes sont issues de la banque TCF. Pour exploiter un enregistreme
 
 Pour les leçons A2.5 à A2.24, choisir l’un des deux sous-thèmes dans le générateur. Par exemple, **Le reportage au marché** fait préparer le tournage puis résoudre une panne de caméra. **L’exposition déplacée** fait comparer une affiche et un avis pour transmettre le bon rendez-vous.
 
-Chaque dossier de douze pages commence par douze cartes modifiables. La fiche d’application comporte un tableau et quatre questions. La grammaire, le jeu de rôles et le bilan reprennent la situation. Le corrigé de production orale propose dix répliques. L’écoute s’appuie sur un enregistrement existant du même domaine.
+Le lexique propose quinze cartes modifiables. La fiche d’application comporte un tableau et quatre questions. La grammaire, le jeu de rôles et le bilan reprennent la situation. Le corrigé de production orale propose dix répliques. L’écoute s’appuie sur un enregistrement existant du même domaine.
 
 En standard, l’élève lit le document de départ, répond à trois questions et rédige quatre ou cinq phrases. En renforcé, un message apporte une contrainte ou une information supplémentaire. L’élève répond à quatre questions et rédige sept à neuf phrases pour expliquer sa décision. Le choix du niveau modifie la consigne et le corrigé ensemble.
 

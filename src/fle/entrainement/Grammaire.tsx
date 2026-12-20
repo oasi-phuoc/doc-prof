@@ -9,9 +9,10 @@ function compare(text:string, other:string, correction:boolean) {
     {i > 0 && ' '}{correction && !words.includes(word) ? <u>{word}</u> : word}
   </span>)
 }
+const cuePattern = /\s+\([^()]+\)$/
 function complete(q:string,a:string) {
   // L’indication de temps sert à choisir la forme, elle ne se dicte pas.
-  const full = q.replace(/\s+\([^()]+\)$/, '').replace('…',a).replaceAll('’ ','’')
+  const full = q.replace(cuePattern, '').replace('…',a).replaceAll('’ ','’')
   return /[.?!]$/.test(full) ? full : full + '.'
 }
 export function Grammar({id, correction, draw, hints, chapter, unit}: ExerciseProps & {chapter:Lesson,unit:string}) {
@@ -56,7 +57,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit}: ExercisePr
       switch (id) {
         case 2: return <Line key={i} answer={key(a)}>{sentence}</Line>
         case 3: return <Line key={i} answer={key(a)}>{q.replace('…','(' + options.join(' / ') + ')')}</Line>
-        case 5: return <Line key={i} long answer={key(good ? 'Oui' : 'Non · ' + sentence)}>{good ? sentence : complete(q,b)}</Line>
+        case 5: return <Line key={i} long answer={key(good ? 'Oui' : 'Non · ' + sentence)}>{good ? sentence : complete(q,b)}{q.match(cuePattern)?.[0]}</Line>
         case 6: return <Line key={i} long answer={key(sentence)}>{mix(sentence.split(' '),i+draw).join(' / ')}</Line>
         case 8: return <Line key={i} long answer={key(sentence)}>{q.split('…')[0]}<b>{b}</b>{q.split('…')[1]}</Line>
         case 9: return <Line key={i} long answer={key(sentence)}>{i+1}.</Line>

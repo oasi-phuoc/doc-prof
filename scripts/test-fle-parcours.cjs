@@ -38,10 +38,10 @@ function verify(level, target) {
       assert.ok(chapter(unit).exercises.every(([p,a,b]) => p.split('…').length===2 && a && b && a!==b))
       const bank = wordBank(l,unit)
       const initial = vocabulary(l,unit)
-      assert.equal(initial.length,12,unit)
-      assert.equal(new Set(initial.map(w => w.image)).size,12,unit)
+      assert.equal(initial.length,15,unit)
+      assert.equal(new Set(initial.map(w => w.image)).size,15,unit)
       assert.equal(new Set(bank.map(w => w.word)).size,bank.length,unit)
-      assert.deepEqual(initial,bank.slice(0,12),unit)
+      assert.deepEqual(initial,bank.slice(0,15),unit)
       const pictures = new Set()
       for (const {word,image} of bank) {
         assert.match(image,/\.webp$/,unit+' · '+word)
@@ -51,7 +51,7 @@ function verify(level, target) {
         assert.ok(!pictures.has(hash),unit+' · illustration déjà utilisée pour un autre mot · '+word)
         pictures.add(hash)
       }
-      assert.ok(bank.length>12,unit)
+      assert.ok(bank.length>=15,unit)
       for (const w of bank.map(describe)) {
         assert.ok(w.gloss && w.phrase?.split('~').length===2,unit+' · '+w.label)
         if (w.parts.length) assert.equal(w.parts.join(''),w.bare.replaceAll(' ',''))
@@ -67,7 +67,7 @@ function verify(level, target) {
       const lexicon = render('lexique')
       assert.doesNotMatch(lexicon,/fle-listen|<audio|fle-codes/)
       for (const w of initial) assert.ok(lexicon.includes(w.word) && lexicon.includes(w.image),unit+' · '+w.word)
-      // Contrôler aussi les pages ajoutées quand on dépasse les douze mots de départ.
+      // Contrôler aussi les pages ajoutées quand on dépasse les quinze mots de départ.
       for (const part of ['lexique','vocabulaire']) {
         const options = {part,words:bank}
         const sheets = plan(l,unit,options).filter(s => !s.map && !s.practice)
@@ -117,6 +117,14 @@ function verify(level, target) {
             assert.equal(markup.includes('Corrigé ·'),correction)
             if (subject==='grammaire') {
               for (const {id} of step.session.tasks) {
+                if (id === 5 || id === 9) {
+                  // En G05, le temps demandé peut être le seul indice qui permette de trancher.
+                  const section = markup.split('data-format="'+id+'"')[1].split('</section>')[0]
+                  for (const [prompt] of chapter(unit).exercises) {
+                    const cue = prompt.match(/\([^()]+\)$/)?.[0]
+                    if (cue) assert.equal(section.includes(cue),id === 5,unit+' · G0'+id+' · '+cue)
+                  }
+                }
                 if (id !== 11 && id !== 12) continue
                 const answer = ordered(goal.changes,face.options.draw)[id-11][2]
                 assert.equal(markup.includes('<span class="ft-key">'+answer+'</span>'),correction,unit)
@@ -135,6 +143,11 @@ function verify(level, target) {
     assert.equal(checked.size,level === 'A1' ? 81 : 55)
     assert.equal(coverage.size,50)
     assert.equal(objectives.size,136)
+  }
+  if (level === 'A2') {
+    for (const [word, parts] of [['le ballon','bal-lon'],['le médecin','mé-de-cin'],['le taxi','ta-xi'],['le mixeur','mi-xeur'],['le saxophone','sa-xo-phone']]) {
+      assert.equal(describe({word}).parts.join('-'),parts,word)
+    }
   }
   const custom = describe({word:'xylophone'})
   assert.ok(!custom.singular && !custom.pair && !custom.audio && !custom.definite)

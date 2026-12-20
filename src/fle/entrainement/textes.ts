@@ -3,8 +3,12 @@ import type { Card } from './lexique'
 import { contextes } from '../scenarios/contextes'
 import { identityStories } from './textes-identite'
 import examples from './exemples-a1.json'
+import examplesA2 from './exemples-a2.json'
 
 const alternatives = new Map<string,string[]>(Object.entries(examples))
+for (const [word,phrases] of Object.entries(examplesA2)) {
+  alternatives.set(word,[...(alternatives.get(word) ?? []),...phrases])
+}
 function phrases(c:Card) {
   return [c.phrase,...(alternatives.get(c.word) ?? [])].filter((x):x is string=>!!x && x.includes('~'))
 }

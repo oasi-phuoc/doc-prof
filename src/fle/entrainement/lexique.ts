@@ -6,6 +6,7 @@ import entriesA2 from './mots-a2.json'
 
 // Découpages contrôlés pour la lecture et la reconstruction écrite.
 const syllables = new Map((
+  'bal-lon mé-de-cin ta-xi mi-xeur sa-xo-phone ' +
   'na-tio-na-li-té pro-fes-sion passe-port pa-rents ju-meaux poi-gnet mon-naie té-lé-com-mande tic-ket bil-let fer-ry com-mode cuil-lère cas-se-role as-siette ya-ourt pro-me-nade ' +
   'bil-lard puz-zle bat-te-rie ac-cor-dé-on piz-za ad-di-tion ta-blier hoc-key trot-ti-nette bouil-lotte cous-sin pan-neau ' +
   'col-line brouil-lard ten-nis ran-don-née des-sin al-ler-gie li-mo-nade ci-tron-nade vi-o-let mar-ron ma-riés sand-wich crois-sant son-nette vil-lage as-cen-seur im-meuble ap-par-te-ment pa-vil-lon ter-rasse bouil-loire ' +

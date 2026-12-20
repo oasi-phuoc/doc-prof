@@ -8,6 +8,10 @@
 
 [Parcours de grammaire FLE A1 et plan des 81 sous-thèmes](exercices-fle-a1.md)
 
+[Les 67 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
+
+[Progression de vocabulaire A2](vocabulaire-a2.md) · [Plan de grammaire A2](exercices-fle-a2.md)
+
 ## Ordre actuel du générateur
 
 Les 24 leçons [A1](#fle-a1--24-thèmes) et les 24 leçons [A2](#fle-a2--24-thèmes) suivent l’ordre du menu. Les clés des banques restent stables. Pour retrouver une leçon, utiliser son titre et son numéro dans le [suivi](taches-refonte-fle.md) ou le [sommaire interactif](programme-fle-guides.pdf).

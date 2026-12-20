@@ -127,10 +127,10 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-test('A1 · quinze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',81,700],['a2',55,438]]) test(level.toUpperCase()+' · quinze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
-  for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-a1-')) for (const unit of units) {
+  for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
     const {menu,activity,generate}=setup(topic,unit)
     const words=vocabulary(activity.lesson,unit)
     const cards=words.map(describe)
@@ -138,7 +138,14 @@ test('A1 · quinze mots, activités adaptées, dictée sans modèle et 20 textes
     for (const [card,pair] of pairs) assert.equal(pair.join('').replaceAll(' ',''),card.label.replaceAll(' ',''))
     assert.equal(new Set([...pairs.values()].map(p=>p[0])).size,15,unit+' débuts')
     assert.equal(new Set([...pairs.values()].map(p=>p[1])).size,15,unit+' fins')
-    const sequence=menu.items.filter(i=>i.options?.training?.sequence==='a1')
+    const sequence=menu.items.filter(i=>i.options?.training?.sequence===level)
+    const grammar=menu.items.filter(i=>i.options?.training?.subject==='grammaire')
+    assert.equal(new Set(grammar.map(i=>i.stage)).size,10,unit)
+    assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),Array.from({length:17},(_,i)=>i+1),unit)
+    const formats=menu.items.filter(i=>i.options?.training?.subject==='vocabulaire')
+    assert.equal(new Set(formats.map(i=>i.id)).size,formats.length,unit)
+    if (level==='a2') assert.ok(formats.length>=46 && formats.length<=50,unit)
+    assert.ok(sequence.every(item=>fleExerciseChoices(menu).initial.has(item.id)),unit)
     const pages=generate(sequence)
     const tasks=pages.map(p=>p.fleDossier.step.session.tasks.map(t=>t.id))
     const ids=tasks.flat()
@@ -154,6 +161,8 @@ test('A1 · quinze mots, activités adaptées, dictée sans modèle et 20 textes
       assert.equal(options.step.count,1)
       for (const correction of [false,true]) {
         const html=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,correction,face:{...options.step,unit,options}}))
+        assert.ok(html.includes('<header><b>'+level.toUpperCase()+' · Vocabulaire'),unit)
+        assert.doesNotMatch(html,/<audio|fle-listen|fle-codes/)
         if (!correction && [11,36].includes(options.training.ids[0])) {
           const assistance = options.training.ids[0]===11?'guide':'autonome'
           const change={...options,training:{...options.training,help:assistance}}
@@ -190,8 +199,8 @@ test('A1 · quinze mots, activités adaptées, dictée sans modèle et 20 textes
     }
     n++
   }
-  assert.equal(n,81)
-  assert.equal(checked.size,700)
+  assert.equal(n,count)
+  assert.equal(checked.size,wordsCount)
 })
 
 test('A1 · deux variantes, choix personnel et corrigé au pluriel',()=>{

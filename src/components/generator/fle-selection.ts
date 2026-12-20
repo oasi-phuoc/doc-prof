@@ -62,7 +62,7 @@ export function fleExerciseChoices(menu:FleMenu) {
     ? menu.items.filter(item=>item.options || item.category==='Communication')
     : menu.items
   const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation ||
-    item.options?.training?.sequence==='a1')
+    item.options?.training?.sequence)
   const initial = new Set<string>()
   if (objectives) {
     initial.add(objectives.id)
@@ -93,7 +93,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       else patch.fleVocabulary = {...patch.fleVocabulary,unit:menu.unit,lexiconGroup}
     }
     const training = patch.fleDossier?.training
-    if (training?.sequence === 'a1') {
+    if (training?.sequence) {
       if (aid != null) training.help = aid ? 'guide' : 'autonome'
       const current = training.ids![0]
       const previous = task(index-1)?.ids?.[0]
