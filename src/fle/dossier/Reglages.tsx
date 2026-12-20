@@ -1,3 +1,4 @@
+import { libelleMot } from '../vocabulaire/articles'
 import { CardOptions } from './CardOptions'
 import { oralArt } from './oral-art'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -55,7 +56,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
   const selected = new Map(words.map((w,i) => [key(w),i]))
   const pool = [...new Map([...bank,...words].map(w => [key(w),w])).values()]
   const normalize = (value: string) => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{M}/gu, '')
-  const matches = pool.filter(item => normalize(item.word).includes(normalize(filter.trim())))
+  const matches = pool.filter(item => normalize(item.word + " " + libelleMot(item.word)).includes(normalize(filter.trim())))
   // Saisir « 13 » passe d’abord par « 1 ». Garder les choix faits avant la saisie.
   const beforeInput = useRef<Word[]>(words)
   // Pour agrandir la liste, proposer les mots encore inutilisés avant ceux que l’on a décochés.
@@ -66,7 +67,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
   }
   const full = words.length >= pool.length
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
-  const duplicate = words.some((w,i) => i !== editing && w.word.toLowerCase() === draft.word.trim().toLowerCase())
+  const duplicate = words.some((w,i) => i !== editing && libelleMot(w.word).toLowerCase() === libelleMot(draft.word).toLowerCase())
   return <details className="fd-editor" open>
     <summary>Mots à apprendre ({words.length})</summary>
     {editing == null ? <>
@@ -94,9 +95,9 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
                   change(checked ? words.filter(w => key(w) !== key(item)) : [...words, item])
                 }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
-              <span>{item.word}</span>
+              <span>{libelleMot(item.word)}</span>
             </label>
-            <button type="button" aria-label={checked ? 'Modifier le mot ' + (index+1) : 'Modifier et ajouter ' + item.word}
+            <button type="button" aria-label={checked ? 'Modifier le mot ' + (index+1) : 'Modifier et ajouter ' + libelleMot(item.word)}
               title={checked ? 'Modifier le mot et son image' : 'Modifier et ajouter ce mot'}
               onClick={() => { start(index ?? words.length); setDraft(item) }}>
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
@@ -121,13 +122,13 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
           if (item) setDraft(item)
         }}>
           <option value="">Choisir un mot</option>
-          {pool.map(item => <option key={item.word} value={item.word}>{item.word}</option>)}
+          {pool.map(item => <option key={item.word} value={item.word}>{libelleMot(item.word)}</option>)}
         </select>
       </label>
       <label>Mot ou expression
-        <input value={draft.word} maxLength={54} onChange={e => {
+        <input value={pool.some(w => w.word === draft.word) ? libelleMot(draft.word) : draft.word} maxLength={54} onChange={e => {
           const word = e.target.value
-          const exact = pool.find(w => w.word === word.trim())
+          const exact = pool.find(w => w.word === word.trim() || libelleMot(w.word) === word.trim())
           setDraft(exact ?? { word, image: draft.image })
         }}/>
       </label>

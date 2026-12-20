@@ -1,3 +1,4 @@
+import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import recordings from './recordings.json'
 import { Ecoute } from '../dossier/Ecoute'
@@ -39,7 +40,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   const rows = selection.rows!
   const illustration = (entry: typeof images[number]) => draw.topic === 'fle-a1-l02'
     ? <FamilyPicture word={entry.word} image={entry.image} />
-    : <img src={entry.image} alt={entry.word} />
+    : <img src={entry.image} alt={libelleMot(entry.word)} />
   const prompts = practiceRows(exercise, avoir)
   const atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
   if (atelier) {
@@ -96,14 +97,14 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     <Part title="Regarde les images. Lis les mots à voix haute.">
       <div className="fle-pictures">{rows.map(i => {
         const entry = images[i]!
-        return <figure key={i}>{illustration(entry)}<figcaption>{entry.word}</figcaption></figure>
+        return <figure key={i}>{illustration(entry)}<figcaption>{libelleMot(entry.word)}</figcaption></figure>
       })}</div>
     </Part>
     <Part title="Lis les phrases. Retrouve le mot de chaque image.">
       {rows.map((i, n) => <p key={i}>{n + 1}. {images[i]!.sentence}</p>)}
     </Part>
     <Part title="Cache les mots. Écris le mot de chaque image.">
-      {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? images[i]!.word : <span />}</p>)}
+      {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? libelleMot(images[i]!.word) : <span />}</p>)}
     </Part>
     <Part title="À deux"><p>Choisis une image. {other ? 'Décris ce que tu vois.' : shopping ? 'Fais une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Fais une phrase avec « être » ou « avoir ».'} Ton partenaire montre l’image.</p></Part>
   </>

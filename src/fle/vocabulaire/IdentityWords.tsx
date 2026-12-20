@@ -1,3 +1,4 @@
+import { libelleMot } from './articles'
 import { CarteSuisse } from './CarteSuisse'
 import { classList, documents, objectPath, supplies } from './identite'
 
@@ -12,7 +13,7 @@ export function AlphabetWords() {
       <div className="iv-table">{[
         ['é','l’accent aigu','Noé'], ['è','l’accent grave','Inès'], ['ô','l’accent circonflexe','Jérôme'],
         ['ë','le tréma','Noël'], ['ç','la cédille','François'], ['-','le trait d’union','Anne-Marie'],
-      ].map(([sign,name,example]) => <p key={name}><b>{sign}</b><span>{name}</span><span>{example}</span></p>)}</div>
+      ].map(([sign,name,example]) => <p key={name}><b>{sign}</b><span>{libelleMot(name)}</span><span>{example}</span></p>)}</div>
     </section>
     <p className="iv-note"><b>Épeler</b>, c’est dire les lettres une par une.<br/>Noé　N · O · É　« N, O, E accent aigu. »</p>
   </>
@@ -47,7 +48,7 @@ export function IdentityWords() {
         ['la ville de résidence','Sion'], ['le pays d’origine','l’Italie'], ['la nationalité','italienne'],
         ['la langue parlée','l’italien'], ['la profession','couturière'],
         ['le courriel (l’e-mail)','sara@example.org'], ['le numéro de téléphone','077 000 00 00'],
-      ].map(([field, value]) => <p key={field}><b>{field}</b><span>{value}</span></p>)}</div>
+      ].map(([field, value]) => <p key={field}><b>{libelleMot(field)}</b><span>{value}</span></p>)}</div>
     </section>
     <section><h3>Les documents de Sara</h3>
       <p>Avec sa carte d’identité, Sara montre qui elle est.</p>
@@ -59,18 +60,18 @@ export function IdentityWords() {
 export function ContactWords() {
   return <>
     <div className="iv-intro"><img src={objectPath('enveloppe')} alt=""/>
-      <div><h3>l’adresse postale</h3><p>Lina Dias<br/>Rue des Lilas 8<br/>1920 Martigny</p></div></div>
+      <div><h3>une adresse postale</h3><p>Lina Dias<br/>Rue des Lilas 8<br/>1920 Martigny</p></div></div>
     <div className="iv-lines">
-      <p><b>la rue</b><span>Rue des Lilas</span></p>
-      <p><b>le numéro de la maison</b><span>8</span></p>
-      <p><b>le code postal (NPA)</b><span>1920</span></p>
-      <p><b>la localité</b><span>Martigny</span></p>
+      <p><b>une rue</b><span>Rue des Lilas</span></p>
+      <p><b>un numéro de la maison</b><span>8</span></p>
+      <p><b>un code postal (NPA)</b><span>1920</span></p>
+      <p><b>une localité</b><span>Martigny</span></p>
     </div>
     <div className="iv-intro"><img src={objectPath('telephone')} alt=""/>
-      <div><h3>le numéro de téléphone</h3><p>079 000 12 34</p><p>zéro sept neuf · zéro zéro zéro · douze · trente-quatre</p></div>
+      <div><h3>un numéro de téléphone</h3><p>079 000 12 34</p><p>zéro sept neuf · zéro zéro zéro · douze · trente-quatre</p></div>
     </div>
     <div className="iv-intro"><img src={objectPath('ordinateur')} alt=""/>
-      <div><h3>l’adresse e-mail</h3><p>lina.dias@example.org</p><p><b>@</b>　arobase　　 <b>.</b>　point</p></div>
+      <div><h3>une adresse e-mail</h3><p>lina.dias@example.org</p><p><b>@</b>　arobase　　 <b>.</b>　point</p></div>
     </div>
     <p className="iv-note">Les coordonnées sont fictives.</p>
   </>
@@ -78,13 +79,13 @@ export function ContactWords() {
 
 export function ObjectGrid({ school = false }: { school?: boolean }) {
   return <div className="iv-objects">{Object.entries(school ? supplies : documents).map(([label, file]) =>
-    <figure key={file}><img src={objectPath(file)} alt=""/><figcaption><b>{label}</b></figcaption></figure>)}</div>
+    <figure key={file}><img src={objectPath(file)} alt=""/><figcaption><b>{libelleMot(label)}</b></figcaption></figure>)}</div>
 }
 
 export function DateWords() {
   return <>
     <div className="iv-intro"><img src={objectPath('calendrier')} alt=""/>
-      <div><h3>le calendrier</h3><p>un jour · une semaine</p><p>un mois · une année</p></div></div>
+      <div><h3>un calendrier</h3><p>un jour · une semaine</p><p>un mois · une année</p></div></div>
     <section><h3>Les sept jours de la semaine</h3>
       <p>lundi · mardi · mercredi · jeudi · vendredi · samedi · dimanche</p></section>
     <section><h3>Les douze mois de l’année</h3>
@@ -136,6 +137,6 @@ export function NationalityWords() {
 
 export function JobWords() {
   return <div className="iv-jobs">{classList.map(p => <figure key={p.id}>
-    <img src={p.picture} alt={p.action}/><figcaption><b>{p.first} · {p.job}</b><p>{p.action}</p></figcaption>
+    <img src={p.picture} alt={p.action}/><figcaption><b>{p.first} · {libelleMot(p.job)}</b><p>{p.action}</p></figcaption>
   </figure>)}</div>
 }

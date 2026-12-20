@@ -1,3 +1,4 @@
+import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { readingBank, formats, formatNames } from '@/fle/lectures/bank'
 import { WordEditor } from '@/fle/dossier/Reglages'
@@ -119,7 +120,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     </> : <>
     {lesson && <div className="fle-chosen">
       <button type="button" onClick={()=>setChoosing(true)}>Modifier les mots ({words.length})</button>
-      <span title={words.map(w=>w.word).join(' · ')}>{words.map(w=>w.word).join(' · ')}</span>
+      <span title={words.map(w=>libelleMot(w.word)).join(' · ')}>{words.map(w=>libelleMot(w.word)).join(' · ')}</span>
     </div>}
     {objectives && <label className="fle-pick-guide">
       <input type="checkbox" checked={checked.has(objectives.id)} onChange={e=>toggle([objectives],e.target.checked)}/>

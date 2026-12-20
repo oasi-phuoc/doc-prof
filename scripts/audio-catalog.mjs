@@ -108,7 +108,7 @@ export function buildAudioCatalog(root) {
  // labels. Resolve only files that exist, keeping the original spelling.
  for(const file of walk(root,'src/francais/vocab-banks').filter(file=>file.endsWith('.ts'))){
   const text=readFileSync(path.join(root,file),'utf8')
-  for(const match of text.matchAll(/"label"\s*:\s*"([^"\n]+)"[\s\S]*?"imageSrc"\s*:\s*"(\/lib\/images\/vocabulaire\/[^"\n]+)"/g)){
+  for(const match of text.matchAll(/"label"\s*:\s*"([^"\n]+)"[^{}]*?"imageSrc"\s*:\s*"(\/lib\/images\/vocabulaire\/[^"\n]+)"/g)){
    const label=match[1],img=match[2],record=records.get(img.replace('/images/','/audio/').replace(/\.[^.]+$/,'.mp3'))
    if(record){record.entry.label=label;addTranscript(record,label,file);if(!record.detail.images.some(i=>i.src===img))record.detail.images.push(image(img))}
   }
@@ -122,7 +122,7 @@ export function buildAudioCatalog(root) {
   }
  }
  const fleVoices=read(root,'src/fle/vocabulaire/voix.json',{})
- for(const [word,clip] of Object.entries(fleVoices.clips??{})){
+ for(const [word,clip] of Object.entries({...fleVoices.archives,...fleVoices.clips})){
   const record=records.get(clip.src)
   if(!record)continue
   record.entry.label=word
@@ -130,7 +130,9 @@ export function buildAudioCatalog(root) {
   if(clip.tag==='v4' && clip.modelId==='eleven_v4' && clip.voiceId===fleVoices.voiceId){
    for(const level of clip.levels??[])record.entry.levels.add(level)
    record.entry.types.add('v4')
-   record.detail.notes.push(['ElevenLabs','v4',fleVoices.voiceName].filter(Boolean).join(' · '))
+   const label=['v4',fleVoices.voiceName,clip.speed===0.7?'lent':''].filter(Boolean).join(' ')
+   if(clip.speed===0.7)record.entry.types.add(label)
+   record.detail.notes.push('ElevenLabs · '+label)
    record.voiceName=fleVoices.voiceName
   }
   addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
@@ -151,6 +153,17 @@ export function buildAudioCatalog(root) {
   const record=records.get(src);if(record){for(const text of values)addTranscript(record,text,'Texte de synthèse enregistré — banque Soutien');record.entry.label=values[0]??record.entry.label}
  }
  for(const [src,prompt] of Object.entries(read(root,'src/audio-catalog/prompts.json',{}))){const record=records.get(src);if(record){addTranscript(record,prompt,'Texte de consigne enregistré');record.entry.label=prompt.length>90?prompt.slice(0,87)+'…':prompt}}
+ // Les copies lentes de la banque ne sont pas des prises ElevenLabs V4.
+ for(const [source,src] of Object.entries(read(root,'src/fle/vocabulaire/ralentis.json',{}))){
+  const original=records.get(source),copy=records.get(src)
+  if(!original||!copy)continue
+  copy.entry.label=audioTitles[source]??original.entry.label
+  copy.entry.types.add('Lent')
+  copy.entry.themes.add('Vocabulaire FLE')
+  copy.detail.transcripts=original.detail.transcripts
+  copy.detail.images=original.detail.images
+  copy.detail.notes.push('Piste de la banque ralentie à 70 %')
+ }
  const details={},entries=[]
  for(const [src,{entry,detail,voiceName}] of records){
   const curatedTitle=audioTitles[src]

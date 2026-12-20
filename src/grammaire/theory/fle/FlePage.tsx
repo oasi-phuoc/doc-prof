@@ -1,3 +1,4 @@
+import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Dossier } from '@/fle/dossier/Dossier'
 import { DossierScene } from '@/fle/a2/DossierScene'
 import { isThemePage, themeActivity } from '@/fle/vocabulaire/themes'
@@ -66,7 +67,7 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
         <p>{l.goal}</p>
         <Box title="Regarde les images. Lis les mots.">
           <div className="fle-pictures">{l.words.map(([word, image]) => <figure key={word}>
-            <img src={image} alt={word} /><figcaption>{word}</figcaption>
+            <img src={image} alt={libelleMot(word)} /><figcaption>{libelleMot(word)}</figcaption>
           </figure>)}</div>
         </Box>
         <Box title="Les mots de la situation"><p>{l.lexicon}</p></Box>
@@ -78,13 +79,13 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
       return <>
         <p><b>Coche</b> l’image {page === 'images' ? 'qui correspond au mot.' : 'qui va avec la phrase.'}</p>
         {l.words.map(([word], i) => {
-          const prompt = page === 'scenes' ? sheet.contextes[i] : word
+          const prompt = page === 'scenes' ? sheet.contextes[i] : libelleMot(word)
           const options = choices([word, ...l.words.map(([, path]) => path)], offset + (page === 'scenes' ? 1 : 0) + 2 * i).options
           return <Box key={word} title={`${i + 1}. ${prompt}`}><div className="fle-pictures">
             {options.map(path => {
               const label = l.words.find(([, src]) => src === path)![0]
               return <figure key={path}>
-                <img src={path} alt={label} />
+                <img src={path} alt={libelleMot(label)} />
                 <figcaption>{correction && label === word ? '✓' : '□'}</figcaption>
               </figure>
             })}

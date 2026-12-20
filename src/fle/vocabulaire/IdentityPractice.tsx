@@ -1,3 +1,4 @@
+import { libelleMot } from './articles'
 import { classList, objectPath } from './identite'
 import { Blank, type Answers } from './Blank'
 
@@ -10,7 +11,7 @@ function Lines({ rows, correction }: Answers & { rows: string[][] }) {
 function Profile({ index }: { index: number }) {
   const person = classList[index]
   return <div className="iv-intro"><img src={person.picture} alt={person.first}/>
-    <div><h3>{person.first} {person.last}</h3><p>{person.age} ans　·　{person.job}</p>
+    <div><h3>{person.first} {person.last}</h3><p>{person.age} ans　·　{libelleMot(person.job)}</p>
       <p>{person.country}　·　{person.nationality}</p><p>Langue parlée　{person.language}</p>
     </div>
   </div>
@@ -137,11 +138,11 @@ export function DocumentQuiz({ correction }: Answers) {
   ]
   return <>
     <p>Nomme les six objets. Utilise chaque mot une fois et garde son article.</p>
-    <p className="iv-note">le badge · le formulaire · le dossier · le passeport · l’enveloppe · le stylo</p>
+    <p className="iv-note">un badge · un formulaire · un dossier · un passeport · une enveloppe · un stylo</p>
     <div className="iv-quiz">{cards.map(([file,label]) => <figure key={file}>
-      <img src={objectPath(file)} alt=""/><figcaption><Blank correction={correction} answer={label}/></figcaption></figure>)}</div>
+      <img src={objectPath(file)} alt=""/><figcaption><Blank correction={correction} answer={libelleMot(label)}/></figcaption></figure>)}</div>
     <h3>Qu’est-ce que tu utilises ?</h3>
-    <Lines correction={correction} rows={[['Pour écrire à la main','le stylo'],['Pour envoyer une lettre','l’enveloppe']]}/>
+    <Lines correction={correction} rows={[['Pour écrire à la main','un stylo'],['Pour envoyer une lettre','une enveloppe']]}/>
   </>
 }
 
@@ -180,10 +181,10 @@ export function JobQuiz({ correction }: Answers) {
     <p>Écris la lettre de la scène qui correspond à la phrase. Complète avec le métier.</p>
     <div className="iv-quiz">{order.map((n,i) => <figure key={n}>
       <img src={classList[n].picture} alt=""/><figcaption><b>{'ABCDEF'[i]}</b></figcaption></figure>)}</div>
-    <p className="iv-note">{order.map(n => classList[n].job).join(' · ')}</p>
+    <p className="iv-note">{order.map(n => libelleMot(classList[n].job)).join(' · ')}</p>
     <div className="iv-list">{classList.map((p,i) => <p className="iv-matching" key={p.id}>
       <Blank correction={correction} answer={'ABCDEF'[order.indexOf(i)]}/><span>{p.action}</span>
-      <Blank correction={correction} answer={p.job}/></p>)}</div>
+      <Blank correction={correction} answer={libelleMot(p.job)}/></p>)}</div>
   </>
 }
 

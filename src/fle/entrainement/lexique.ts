@@ -1,3 +1,4 @@
+import { feminine, libelleMot } from '../vocabulaire/articles'
 import type { Word } from '../dossier/parcours'
 import { accordEntries } from '../enchante/accords'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
@@ -35,7 +36,6 @@ const pairs = [
     return { masculine, feminine }
   }),
 ]
-const feminine = new Set(('attestation imprimante assiette étagère étiquette addition île orange aubergine agrafeuse allergie année amie épaule invitation enveloppe électricienne ampoule horloge école université écharpe omelette oreille infirmière ambulance ordonnance arrivée avenue autoroute escale armoire averse escalade exposition aquarelle actrice Italie Espagne Allemagne Algérie Inde Ukraine Albanie Autriche Érythrée Irlande Éthiopie').split(' '))
 const either = new Set(['enfant','élève','urgentiste','collègues','après-midi'])
 const mass = new Set('miel fromage bois givre grêle colle papier raisin peinture neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire','thé','chocolat chaud','citronnade','limonade']))
 const noNumber = new Set(['monnaie','pâtes','lunettes','ciseaux','lecture','couture','jardinage','tricot','bricolage','photographie','cyclisme','gymnastique','boxe','hockey','basketball','rugby','karaté','parents','grands-parents','toilettes','lunettes de soleil','devoirs','béquilles','midi','poste','mairie','toux','grippe','fièvre','nausée','douane','sécurité','natation','tennis','escalade','yoga','football','judo','patinage','ciel couvert'])
@@ -82,17 +82,15 @@ export function describe(w: Word) {
   const country = countries.find(e => e.word === w.word)
   const entry = meanings.get(w.word)
   const known = country || entry
-  const label = w.word.split(' / ')[0]
+  const label = libelleMot(w.word).split(' / ')[0]
   const prefix = known && label !== 'une heure' && label.match(/^(?:l’|(?:le|la|les|un|une|des) )/)?.[0] || ''
   const bare = label.slice(prefix.length)
   const many = prefix === 'les ' || prefix === 'des '
   const one = many ? numbers.get(bare) : bare
   const pair = country ?? (known && pairs.find(p => p.masculine === one || p.feminine === one))
-  const job = !prefix && pair && ['couturière','mécanicien','vendeuse','boulanger','infirmière','jardinier'].includes(bare)
-  const noun = !!prefix || job
+  const noun = !!prefix
   const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'eau gazeuse')) ||
-    (many && ['pâtes','lunettes','frites','chaussures','baskets','alliances','boucles d’oreilles','lunettes de soleil','béquilles','toilettes','Philippines'].includes(bare)) ||
-    (job && pair?.feminine === bare)
+    (many && ['pâtes','lunettes','frites','chaussures','baskets','alliances','boucles d’oreilles','lunettes de soleil','béquilles','toilettes','Philippines'].includes(bare))
   const gender = !noun || either.has(bare) ? '' : female ? 'féminin' : 'masculin'
   const definite = !noun ? '' : many ? 'les ' : elide(bare) ? 'l’' : female ? 'la ' : 'le '
   const indefinite = !noun || country || mass.has(bare) || noNumber.has(bare) || (!gender && prefix === 'l’') ? ''

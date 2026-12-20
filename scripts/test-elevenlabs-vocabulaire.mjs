@@ -8,6 +8,7 @@ import { ElevenLabsClient } from '@elevenlabs/elevenlabs-js'
 import { inventory, selectProfile, record, isCurrent } from './elevenlabs-vocabulaire.mjs'
 import loader from './gattegno-loader.cjs'
 
+const { libelleMot } = loader.load(loader.root+'/src/fle/vocabulaire/articles')
 const french = { voiceId:'fr', labels:{ language:'fr', gender:'female' } }
 const swiss = { voiceId:'ch', labels:{ language:'fr', gender:'female', accent:'Swiss French' } }
 const v4 = { modelId:'eleven_v4', canDoTextToSpeech:true, languages:[{languageId:'fr'}] }
@@ -17,7 +18,7 @@ test('Un seul libellé par mot, y compris les doublets homophones', () => {
   assert.equal(words.length, new Set(words.map(w => w.word)).size)
   assert.ok(words.every(i => !i.text.includes('/')))
   assert.equal(words.find(i => i.word === 'marié / mariée').text, 'marié')
-  assert.ok(words.find(i => i.word === 'les yeux').uses.length > 1)
+  assert.ok(words.find(i => i.word === 'des yeux').uses.length > 1)
   assert.throws(() => inventory(['a1-l99']), /inconnue/)
 })
 
@@ -41,18 +42,18 @@ test('Le SDK envoie seulement le mot au format MP3 et reprend sans appeler le se
     assert.equal(new URL(url).pathname,'/v1/text-to-speech/ch')
     assert.equal(new URL(url).searchParams.get('output_format'),'mp3_44100_128')
     assert.equal(init.method,'POST')
-    assert.deepEqual(JSON.parse(init.body),{text:'vendeuse',model_id:'eleven_v4',language_code:'fr'})
+    assert.deepEqual(JSON.parse(init.body),{text:'une vendeuse',model_id:'eleven_v4',language_code:'fr'})
     return new Response(bytes,{headers:{'content-type':'audio/mpeg','character-cost':'8'}})
   })
   const client = new ElevenLabsClient({apiKey:'local-test-only'})
   const profile = {voice:swiss,model:v4}
-  const pending = inventory(['a1-l01']).filter(i => i.word === 'vendeuse')
-  const index = {clips:{}}
+  const pending = inventory(['a1-l01']).filter(i => i.word === 'une vendeuse')
+  const index = {clips:{},voiceName:'Caroline'}
   await record({client, folder, profile, index, pending})
   const saved = JSON.parse(readFileSync(manifest,'utf8'))
-  assert.equal(saved.clips.vendeuse.credits,8)
+  assert.equal(saved.clips['une vendeuse'].credits,8)
   assert.equal(saved.voiceId,'ch')
-  const clip = saved.clips.vendeuse
+  const clip = saved.clips['une vendeuse']
   assert.equal(clip.tag,'v4')
   assert.equal(clip.modelId,'eleven_v4')
   assert.match(clip.src,/-v4\.mp3$/)
@@ -60,13 +61,21 @@ test('Le SDK envoie seulement le mot au format MP3 et reprend sans appeler le se
   const tags = JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','format_tags','-of','json',path])).format.tags
   assert.equal(tags.version,'v4')
   assert.equal(tags.model,'eleven_v4')
-  assert.equal(tags.title,'vendeuse')
-  const frames = input => execFileSync('ffmpeg',['-v','error','-i','pipe:0','-map','0:a:0','-c:a','copy','-f','data','pipe:1'],{input})
-  assert.deepEqual(frames(readFileSync(path)),frames(bytes))
+  assert.equal(tags.title,'une vendeuse')
+  assert.equal(tags.genre,'v4 Caroline lent')
+  assert.equal(tags.artist,'Caroline')
+  assert.equal(tags.speed,'0.7')
+  const seconds = input => execFileSync('ffmpeg',['-v','error','-i','pipe:0','-ac','1','-ar','16000','-f','s16le','pipe:1'],{input}).length / 32000
+  const duration = seconds(readFileSync(path))
+  assert.ok(Math.abs(duration - (seconds(bytes)/0.7+0.5)) < 0.15)
+  assert.equal(clip.speed,0.7)
+  index.clips['une vendeuse'].speed=1
+  assert.ok(!isCurrent(folder,index,pending[0]))
+  index.clips['une vendeuse'].speed=0.7
   assert.ok(isCurrent(folder,index,pending[0]))
   await record({client, folder, profile, index, pending})
   assert.equal(fetch.mock.callCount(),1)
-  delete index.clips.vendeuse.tag
+  delete index.clips['une vendeuse'].tag
   assert.ok(!isCurrent(folder,index,pending[0]))
   await record({client, folder, profile, index, pending})
   assert.equal(fetch.mock.callCount(),2)
@@ -78,9 +87,27 @@ test('Le SDK envoie seulement le mot au format MP3 et reprend sans appeler le se
 test('Les listes de vocabulaire gardent les cartes sans piste et distinguent les articles', () => {
   const { pistesMots } = loader.load(loader.root+'/src/fle/vocabulaire/voix')
   const { clips } = JSON.parse(readFileSync(join(loader.root,'src/fle/vocabulaire/voix.json'),'utf8'))
-  const words = [['carte sans piste','',''],["l'agenda",'image','ancien.mp3'],['un agenda','image','autre.mp3']]
+  const words = [['carte sans piste','',''],['la profession','image','ancien.mp3'],['une profession','image','autre.mp3']]
   const result = pistesMots(words)
-  assert.deepEqual(result,[words[0],["l'agenda",'image',clips['l’agenda'].src],words[2]])
+  assert.deepEqual(result,[words[0],...Array(2).fill(['une profession','image',clips['une profession'].src])])
+  assert.equal(libelleMot("l'école"), 'une école')
+  assert.equal(libelleMot('le rendez-vous'), 'un rendez-vous')
+  assert.equal(libelleMot('les yeux'), 'des yeux')
+  for (const word of ['la Suisse','l’eau gazeuse','le lait','lire','une heure','rouge']) assert.equal(libelleMot(word),word)
+})
+
+test('Les pistes lentes de la banque sont séparées des prises Caroline', () => {
+  const read = file => JSON.parse(readFileSync(join(loader.root,file),'utf8'))
+  const copies = read('src/fle/vocabulaire/ralentis.json')
+  const catalog = new Map(read('src/audio-catalog/catalog.generated.json').entries.map(e => [e.src,e]))
+  for (const [source,src] of Object.entries(copies)) {
+    const entry=catalog.get(src)
+    assert.notEqual(source,src)
+    assert.equal(catalog.get(source).label,entry.label)
+    assert.ok(entry.types.includes('Lent'))
+    assert.ok(!entry.types.includes('v4 Caroline lent'))
+    assert.equal(readFileSync(join(loader.root,'public',src)).length,entry.bytes)
+  }
 })
 
 test('Toutes les prises V4 publiées sont reliées aux bonnes cartes et au catalogue', () => {
@@ -97,7 +124,7 @@ test('Toutes les prises V4 publiées sont reliées aux bonnes cartes et au catal
   for (const lesson of courses) {
     for (const [unit] of unitTitles('fle-'+lesson.id)) {
       for (const card of wordBank(lesson,unit)) {
-        const word = card.word.trim().normalize('NFC').replaceAll("'",'’')
+        const word = libelleMot(card.word)
         assert.ok(items.has(word),word)
         const clip = index.clips[word]
         if (clip?.tag !== 'v4') continue
@@ -113,6 +140,11 @@ test('Toutes les prises V4 publiées sont reliées aux bonnes cartes et au catal
     const entry = entries.get(clip.src)
     assert.equal(entry.label,word)
     assert.ok(entry.types.includes('v4'))
+    assert.ok(entry.types.includes('v4 Caroline lent'))
+    const tags=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','format_tags','-of','json',join(loader.root,'public',clip.src)])).format.tags
+    assert.equal(tags.genre,'v4 Caroline lent')
+    assert.equal(tags.title,clip.text)
+    assert.equal(tags.speed,'0.7')
     assert.ok(entry.keywords.includes('caroline'))
     assert.ok(details[clip.src].notes.some(note=>note.includes('Caroline')))
     assert.deepEqual(entry.levels,[...new Set(items.get(word).uses.map(u=>u.split('-')[0].toUpperCase()))].sort())

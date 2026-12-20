@@ -1,3 +1,4 @@
+import { libelleMot } from './articles'
 import { Photo } from './FamilyPicture'
 import { Blank, type Answers } from './Blank'
 
@@ -5,12 +6,12 @@ export function KinWords() {
   return <>
     <div className="fv-speaker"><Photo id="mila"/><p>Je suis <b>Mila</b>, la fille de Nina et de Marc.</p></div>
     <div className="fv-duo">
-      <figure><Photo id="emma"/><figcaption><b>la tante</b><p>Emma est la sœur de Nina.</p></figcaption></figure>
-      <figure><Photo id="paul"/><figcaption><b>l’oncle</b><p>Paul est le mari d’Emma.</p></figcaption></figure>
+      <figure><Photo id="emma"/><figcaption><b>{libelleMot('la tante')}</b><p>Emma est la sœur de Nina.</p></figcaption></figure>
+      <figure><Photo id="paul"/><figcaption><b>{libelleMot('l’oncle')}</b><p>Paul est le mari d’Emma.</p></figcaption></figure>
     </div>
     <div className="fv-example">
       <Photo id="cousins"/>
-      <div><h3>les cousins</h3>
+      <div><h3>{libelleMot('les cousins')}</h3>
         <p>Eva et Ali sont les enfants d’Emma et de Paul.</p>
         <p>Eva est ma <b>cousine</b>.</p>
         <p>Ali est mon <b>cousin</b>.</p>
@@ -24,18 +25,18 @@ export function KinWords() {
         <p>Ce sont les enfants de ma sœur Nina.</p>
       </div>
     </div>
-    <p className="fv-help"><b>la fille · le fils</b>　Eva est la fille d’Emma. Ali est le fils d’Emma.</p>
+    <p className="fv-help"><b>une fille · un fils</b>　Eva est la fille d’Emma. Ali est le fils d’Emma.</p>
   </>
 }
 
 export function CircleWords() {
   return <div className="fv-status">
-    <figure><Photo id="ana"/><figcaption><b>l’amie</b><p>Ana est une amie de Mila.</p></figcaption></figure>
-    <figure><Photo id="voisins"/><figcaption><b>les voisins</b><p>Ils habitent dans le même immeuble.</p></figcaption></figure>
-    <figure><Photo id="twins"/><figcaption><b>les jumeaux</b><p>Adam et Sami sont deux frères nés le même jour.</p></figcaption></figure>
-    <figure><Photo id="enfant"/><figcaption><b>l’enfant</b><p>Tom a sept ans.</p></figcaption></figure>
-    <figure><Photo id="maries"/><figcaption><b>les mariés</b><p>Le jour de leur mariage, ils font une photo.</p></figcaption></figure>
-    <figure><div className="fv-portrait"><Photo id="mila"/></div><figcaption><b>le portrait</b><p>Sur cette image, on voit le visage de Mila.</p></figcaption></figure>
+    <figure><Photo id="ana"/><figcaption><b>{libelleMot('l’amie')}</b><p>Ana est une amie de Mila.</p></figcaption></figure>
+    <figure><Photo id="voisins"/><figcaption><b>{libelleMot('les voisins')}</b><p>Ils habitent dans le même immeuble.</p></figcaption></figure>
+    <figure><Photo id="twins"/><figcaption><b>{libelleMot('les jumeaux')}</b><p>Adam et Sami sont deux frères nés le même jour.</p></figcaption></figure>
+    <figure><Photo id="enfant"/><figcaption><b>{libelleMot('l’enfant')}</b><p>Tom a sept ans.</p></figcaption></figure>
+    <figure><Photo id="maries"/><figcaption><b>{libelleMot('les mariés')}</b><p>Le jour de leur mariage, ils font une photo.</p></figcaption></figure>
+    <figure><div className="fv-portrait"><Photo id="mila"/></div><figcaption><b>{libelleMot('le portrait')}</b><p>Sur cette image, on voit le visage de Mila.</p></figcaption></figure>
   </div>
 }
 
@@ -43,15 +44,15 @@ export function LooksWords() {
   return <>
     <div className="fv-voice">
       <Photo id="nina"/>
-      <div><h3>le visage · les yeux</h3>
+      <div><h3>un visage · des yeux</h3>
         <p>Nina a le visage ovale.</p><p>Elle a les yeux marron.</p><p>Elle a les cheveux lisses.</p>
       </div>
     </div>
     <div className="fv-status">
-      <figure><Photo id="ines"/><figcaption><b>les cheveux longs</b><p>Inès a les cheveux longs et bouclés.</p></figcaption></figure>
-      <figure><Photo id="leo"/><figcaption><b>les cheveux courts</b><p>Léo a les cheveux courts et bouclés.</p></figcaption></figure>
-      <figure><Photo id="ana"/><figcaption><b>les cheveux raides</b><p>Ana a les cheveux noirs et raides.</p></figcaption></figure>
-      <figure><Photo id="rosa"/><figcaption><b>les cheveux gris</b><p>Rosa a les cheveux gris et ondulés.</p></figcaption></figure>
+      <figure><Photo id="ines"/><figcaption><b>{libelleMot('les cheveux longs')}</b><p>Inès a les cheveux longs et bouclés.</p></figcaption></figure>
+      <figure><Photo id="leo"/><figcaption><b>{libelleMot('les cheveux courts')}</b><p>Léo a les cheveux courts et bouclés.</p></figcaption></figure>
+      <figure><Photo id="ana"/><figcaption><b>{libelleMot('les cheveux raides')}</b><p>Ana a les cheveux noirs et raides.</p></figcaption></figure>
+      <figure><Photo id="rosa"/><figcaption><b>{libelleMot('les cheveux gris')}</b><p>Rosa a les cheveux gris et ondulés.</p></figcaption></figure>
     </div>
     <section className="fv-help"><b>un œil · deux yeux</b><p>Nina a les yeux marron. Paul aussi.</p></section>
   </>
@@ -60,11 +61,11 @@ export function LooksWords() {
 export function LifeWords() {
   return <>
     <div className="fv-duo">
-      <figure><Photo id="paul"/><figcaption><b>le mari</b><p>Paul est le mari d’Emma.</p></figcaption></figure>
-      <figure><Photo id="emma"/><figcaption><b>la femme</b><p>Emma est la femme de Paul.</p></figcaption></figure>
+      <figure><Photo id="paul"/><figcaption><b>{libelleMot('le mari')}</b><p>Paul est le mari d’Emma.</p></figcaption></figure>
+      <figure><Photo id="emma"/><figcaption><b>{libelleMot('la femme')}</b><p>Emma est la femme de Paul.</p></figcaption></figure>
     </div>
     <div className="fv-voice"><Photo id="ana"/>
-      <div><h3>le compagnon · la compagne</h3><p>« Léo est mon compagnon. Je suis sa compagne. Nous vivons ensemble. »</p></div>
+      <div><h3>un compagnon · une compagne</h3><p>« Léo est mon compagnon. Je suis sa compagne. Nous vivons ensemble. »</p></div>
     </div>
     <section className="fv-list"><h3>Les enfants</h3>
       <p>Emma et Paul <b>ont deux enfants</b>, une fille et un fils.</p>

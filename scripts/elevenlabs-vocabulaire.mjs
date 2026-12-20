@@ -10,6 +10,7 @@ import loader from './gattegno-loader.cjs'
 const { root, load } = loader
 const modelId = 'eleven_v4'
 const tag = 'v4'
+const speed = 0.7
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 const options = { timeoutInSeconds: 45, maxRetries: 0 }
 const clean = word => word.trim().normalize('NFC').replaceAll("'", '’')
@@ -19,6 +20,7 @@ const homophones = new Set(['fiancé / fiancée', 'marié / mariée', 'divorcé 
 export function inventory(lessons = []) {
   const { courses } = load(root + '/src/grammaire/theory/fle/course')
   const { wordBank, unitTitles } = load(root + '/src/fle/dossier/parcours')
+  const { libelleMot } = load(root + '/src/fle/vocabulaire/articles')
   const items = new Map()
   for (const id of lessons) {
     if (!courses.some(l => l.id === id)) throw new Error('Leçon inconnue · ' + id)
@@ -26,7 +28,7 @@ export function inventory(lessons = []) {
   for (const lesson of courses) {
     for (const [unit] of unitTitles('fle-' + lesson.id) ?? [[lesson.id]]) {
       for (const card of wordBank(lesson, unit)) {
-        const word = clean(card.word)
+        const word = clean(libelleMot(card.word))
         const text = homophones.has(word) ? word.split(' / ')[0] : word
         const item = items.get(word) ?? { word, text, uses: [], missing: false }
         item.uses.push(lesson.id + '/' + unit)
@@ -38,7 +40,8 @@ export function inventory(lessons = []) {
   }
   // Un libellé commun conserve tous ses niveaux même si le lot porte sur une seule leçon.
   return [...items.values()].filter(i => !lessons.length || i.uses.some(u => lessons.includes(u.split('/')[0])))
-    .sort((a, b) => Number(b.missing) - Number(a.missing))
+    .sort((a, b) => Number(b.uses.some(u => u.startsWith('a1-'))) - Number(a.uses.some(u => u.startsWith('a1-'))) ||
+      Number(b.missing) - Number(a.missing))
 }
 
 function femaleFrench(voice) {
@@ -62,19 +65,23 @@ export function selectProfile(models, voices, previous) {
   return { voice, model }
 }
 
-// Garder les trames MP3 d’origine. Le tag décrit uniquement une nouvelle prise V4.
-function taggedMp3(bytes, text) {
+// Un seul ralentissement dans le fichier pour la lecture, le téléchargement et le ZIP.
+// Les prises précédentes gardent leur voix et leur provenance.
+export function slowMp3(bytes, text, voice) {
+  const label = voice ? [tag, voice, 'lent'].join(' ') : 'lent'
   return execFileSync('ffmpeg', ['-v','error','-xerror','-f','mp3','-i','pipe:0','-map','0:a:0',
-    '-c:a','copy','-map_metadata','-1','-id3v2_version','3','-metadata','title=' + text,
-    '-metadata','artist=ElevenLabs','-metadata','version=' + tag,'-metadata','model=' + modelId,
+    '-af','rubberband=tempo=' + speed + ':pitch=1,adelay=180:all=1,apad=pad_dur=0.32,asetpts=N/SR/TB',
+    '-ar','44100','-c:a','libmp3lame','-b:a','128k','-map_metadata','-1','-id3v2_version','3',
+    '-metadata','title=' + text,'-metadata','genre=' + label,'-metadata','speed=' + speed,
+    ...(voice ? ['-metadata','artist=' + voice,'-metadata','version=' + tag,'-metadata','model=' + modelId] : []),
     '-f','mp3','pipe:1'], { input:bytes })
 }
 
 function checkMp3(bytes) {
   const { streams, format } = JSON.parse(execFileSync('ffprobe', ['-v','error','-select_streams','a:0',
-    '-show_entries','stream=codec_name:format_tags=version,model','-of','json','-i','pipe:0'], { input:bytes }))
+    '-show_entries','stream=codec_name:format_tags=version,model,speed','-of','json','-i','pipe:0'], { input:bytes }))
   if (streams[0]?.codec_name !== 'mp3') throw new Error('Format audio inattendu.')
-  if (format.tags?.version !== tag || format.tags?.model !== modelId) throw new Error('Tag V4 absent.')
+  if (Number(format.tags?.speed) !== speed || format.tags?.version !== tag || format.tags?.model !== modelId) throw new Error('Tag V4 absent.')
   const samples = execFileSync('ffmpeg', ['-v','error','-xerror','-i','pipe:0','-ac','1','-ar','16000','-f','s16le','pipe:1'],
     { input:bytes, maxBuffer:1024*1024 })
   const duration = samples.length / 32000
@@ -85,7 +92,7 @@ function checkMp3(bytes) {
 export function isCurrent(folder, index, { word, text }) {
   const clip = index.clips[word]
   if (!index.voiceId || index.modelId !== modelId || clip?.tag !== tag || clip.modelId !== modelId ||
-      clip.voiceId !== index.voiceId || clip.text !== text || !clip.sha256 ||
+      clip.voiceId !== index.voiceId || clip.speed !== speed || clip.text !== text || !clip.sha256 ||
       clip.src !== clipPath(clip.sha256)) return false
   const file = join(folder,'public',clip.src)
   // L’empreinte porte sur le MP3 après vérification des métadonnées et du décodage.
@@ -100,7 +107,7 @@ function clipPath(hash) {
 export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:sourceModel, generationId, credits, uses = [] }) {
   if (sourceModel !== modelId || !voiceId) throw new Error('Prise ElevenLabs V4 attendue.')
   if (index.voiceId && voiceId !== index.voiceId) throw new Error('Changement de voix.')
-  const tagged = taggedMp3(bytes, text)
+  const tagged = slowMp3(bytes, text, index.voiceName || voiceId)
   checkMp3(tagged)
   const sha256 = digest(tagged)
   const src = clipPath(sha256)
@@ -111,7 +118,7 @@ export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:so
   index.voiceId = voiceId
   index.modelId = modelId
   const levels = [...new Set(uses.map(unit => unit.split('-')[0].toUpperCase()))].sort()
-  index.clips[word] = { text, src, tag, modelId, voiceId, generationId, sha256, credits, levels }
+  index.clips[word] = { text, src, tag, speed, modelId, voiceId, generationId, sha256, credits, levels }
   const manifest = join(folder, 'src/fle/vocabulaire/voix.json')
   writeFileSync(manifest + '.part', JSON.stringify(index,null,2) + '\n')
   renameSync(manifest + '.part', manifest)

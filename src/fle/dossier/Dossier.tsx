@@ -1,3 +1,4 @@
+import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
 import { objectives } from '../entrainement/plan'
@@ -40,7 +41,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
   const words = options.words?.length ? options.words : vocabulary(lesson, unit)
   if (face.session && options.training && first) return <TrainingPage level={lesson.level} face={face} correction={correction} chapter={first} words={words}/>
   const list = words.slice(index * wordsPerPage, (index + 1) * wordsPerPage)
-  const recap = words.map(w => w.word).join('　·　')
+  const recap = words.map(w => libelleMot(w.word)).join('　·　')
   const name = first?.title ?? lesson.title
   const goal = first?.goal ?? lesson.goal
   const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
@@ -86,7 +87,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <h2>Les mots en situation</h2>
         <div className="fd-definitions">{list.map(describe).map(card=><section key={card.word}>
           {card.image && <img alt="" src={card.image}/>}
-          <div><h3>{card.word}</h3>
+          <div><h3>{libelleMot(card.word)}</h3>
             <p>{card.gloss ?? card.note ?? card.clue}</p>
             {card.phrase && <p>{card.phrase.replace('~',card.bare)}</p>}
           </div>

@@ -3,6 +3,238 @@
   "voiceName": "Caroline",
   "modelId": "eleven_v4",
   "clips": {
+    "une carte d’identité": {
+      "text": "une carte d’identité",
+      "src": "/lib/audio/vocabulaire/fle/d5a906d340197fe4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QjgKqlmD3zn97ks5NQi1",
+      "sha256": "d5a906d340197fe43b5b729c5adc85cd47d89436f77806970fcf764f768996cd",
+      "credits": 20,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un âge": {
+      "text": "un âge",
+      "src": "/lib/audio/vocabulaire/fle/5d8a6edcd011d8fd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RXPgTonoL7ehIhFTm12p",
+      "sha256": "5d8a6edcd011d8fdb85da638f06490af93c82e32f6f0e59a501a637cb90062c1",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un pays d’origine": {
+      "text": "un pays d’origine",
+      "src": "/lib/audio/vocabulaire/fle/8d8fca448d1917e5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VglLvdt5LEyNiQ0RWzHI",
+      "sha256": "8d8fca448d1917e588ca57adf889bb02b5d90b62de5f38dcd08a1ab25d75f4a9",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une nationalité": {
+      "text": "une nationalité",
+      "src": "/lib/audio/vocabulaire/fle/5ce4b5b678d14ad3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XUkLD0otk2Oz3R4DrjOJ",
+      "sha256": "5ce4b5b678d14ad3e1d3522b2bb09e4d25d3ee91a15c804115a724c70345ea36",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un nom de famille": {
+      "text": "un nom de famille",
+      "src": "/lib/audio/vocabulaire/fle/7d64d6a1174d3614-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "bVIkxVtqZZiHmALhKMug",
+      "sha256": "7d64d6a1174d36145d8b40095e9289d3a1adf5bfdb5b66c29bc64b9256c84e56",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un prénom": {
+      "text": "un prénom",
+      "src": "/lib/audio/vocabulaire/fle/de5d08e86f8ee182-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wY0sT3hvGIJhVvFybYoo",
+      "sha256": "de5d08e86f8ee182eaf29292c54ca29eef6de6663f7e025897acec312869820d",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un passeport": {
+      "text": "un passeport",
+      "src": "/lib/audio/vocabulaire/fle/b148b59d7ce64e6e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "EhG9jGr7FUMrNP1MeXlB",
+      "sha256": "b148b59d7ce64e6e1f629a6d4710da2cbf8c9a1905e305bb8ea9aa15a27fb968",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une ville de résidence": {
+      "text": "une ville de résidence",
+      "src": "/lib/audio/vocabulaire/fle/167466875e9bfa7e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MDFlOS33ZHj3ypVsntqB",
+      "sha256": "167466875e9bfa7e54b4bbb28db2f357b54e242ef023b51605d3a20c23fd3800",
+      "credits": 21.999999999999996,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une profession": {
+      "text": "une profession",
+      "src": "/lib/audio/vocabulaire/fle/8801d8b8dd26d0d9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PyOQrSMqxiVvFdNlzsBg",
+      "sha256": "8801d8b8dd26d0d96dceea4766580e35e6e77f84e68141d7f2793a5d1f820c17",
+      "credits": 14.000000000000002,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un dossier": {
+      "text": "un dossier",
+      "src": "/lib/audio/vocabulaire/fle/dcd695be78971668-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "R6AVXbpyLPuklE61fq7C",
+      "sha256": "dcd695be78971668512b06bd9f94eb8dd0b0d87d112e2b93ae0374ef6e2faada",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un numéro de téléphone": {
+      "text": "un numéro de téléphone",
+      "src": "/lib/audio/vocabulaire/fle/fdce82cec2c0be8e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Z32TU26ve3nyQZNdvsWO",
+      "sha256": "fdce82cec2c0be8e1bd466abd60e0b1fcf17bc28fafec95ef4394aa737337c3f",
+      "credits": 21.999999999999996,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un formulaire": {
+      "text": "un formulaire",
+      "src": "/lib/audio/vocabulaire/fle/2cb26a31850629fa-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZZf1YyQsiezlbkFiY9ax",
+      "sha256": "2cb26a31850629faf5bdeb4f2915f6b3b0a2d63c3f04a388e3e799bd1bfcb2ae",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un courriel": {
+      "text": "un courriel",
+      "src": "/lib/audio/vocabulaire/fle/bde35c292b30b132-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "esbhPtqFAfOkRC15vSk1",
+      "sha256": "bde35c292b30b13234df791fecb397cca64967e1311c7ccc098fd3cb9c90921e",
+      "credits": 10.999999999999998,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une langue parlée": {
+      "text": "une langue parlée",
+      "src": "/lib/audio/vocabulaire/fle/979fced11962af2c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kDqGcDRA34rTWm1ad9Iy",
+      "sha256": "979fced11962af2c8963e8339b436c05217ec561d9342348cb1a0e4d1f77510b",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un permis de séjour": {
+      "text": "un permis de séjour",
+      "src": "/lib/audio/vocabulaire/fle/f9e2495e2df8881a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kTqJtuX0m26WFtnuVZMI",
+      "sha256": "f9e2495e2df8881a12806247ef79684a61ef9174901fbbfa2258567248d26306",
+      "credits": 19,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un badge": {
+      "text": "un badge",
+      "src": "/lib/audio/vocabulaire/fle/9a67e3a9e8e339d4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xmx5pqo6Qf2pgMBlIeL3",
+      "sha256": "9a67e3a9e8e339d4dcfffdde79beaf50b65933411e646876c3fe2d63577bc93a",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    }
+  },
+  "archives": {
     "la carte d’identité": {
       "text": "la carte d’identité",
       "src": "/lib/audio/vocabulaire/fle/b29108d2ee46c3d0-v4.mp3",

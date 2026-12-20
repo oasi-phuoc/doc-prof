@@ -5,6 +5,7 @@ const { createHash } = require('node:crypto')
 const React = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
+const { libelleMot } = load(root + '/src/fle/vocabulaire/articles')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
 const { isPilotPage, pilotPages, people, registration, shortCourse } = load(root + '/src/fle/enchante/inscription')
 const { identityOrder, identitySection, classList } = load(root + '/src/fle/vocabulaire/identite')
@@ -297,7 +298,7 @@ test('A1.2, A1.3, A1.12 et A1.15 · dix pages de vocabulaire, cinq fiches et tre
   }
   assert.deepEqual(lexiconImages, paths)
   assert.deepEqual(practiceImages, paths)
-  for (const { word } of familyCards) assert.ok(labels.some(line => line.includes(word)), word)
+  for (const { word } of familyCards) assert.ok(labels.some(line => line.includes(libelleMot(word))), word)
 })
 
 test('A1.2 · la fiche et le QCM reprennent les portraits de la famille de Mila', () => {
@@ -1526,7 +1527,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       const content = chapter(unit)
       assert.equal(content.title, title)
       assert.equal(words.length, 15)
-      assert.deepEqual(vocabularyAudio[selected[0]], words.slice(0,6).map(w => [w.word, w.image, w.audio]))
+      assert.deepEqual(vocabularyAudio[selected[0]], words.slice(0,6).map(w => [libelleMot(w.word), w.image, w.audio]))
       assert.equal(new Set(cards.map(c => c.word)).size, cards.length)
       for (const c of cards) for (const src of [c.image, c.audio]) {
         assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
@@ -1798,7 +1799,7 @@ test('FLE · les pages de mots du même dossier partagent la sélection, chaque 
       for (const w of vocabulary(lesson,unit)) {
         if (!selected.some(s => s.word === w.word)) {
           assert.ok(!html.includes(w.image), w.word)
-          assert.ok(!render(face,true).includes(w.word), w.word)
+          assert.ok(!render(face,true).includes(libelleMot(w.word)), w.word)
         }
       }
       assert.doesNotMatch(html, /undefined|fd-key/)
@@ -1827,7 +1828,7 @@ test('FLE · le lexique pilote aussi les activités individuelles et le premier 
   const next = pages(redrawDossier(options, 9999, 1, 'fle:vocabulaire-0'))
   assert.notEqual(next[0],first[0])
   assert.equal(next[1],first[1])
-  assert.ok(next.every(page => !page.includes(pool[0].word)))
+  assert.ok(next.every(page => !page.includes(libelleMot(pool[0].word))))
   for (const [id,unit,excluded] of [['a1-l04','dateInvitation','dimanche'],['a1-l05','buffet','tartelette']]) {
     const lesson = courses.find(l => l.id === id)
     const words = vocabulary(lesson,unit).filter(w=>!w.word.includes(excluded))
@@ -1835,7 +1836,7 @@ test('FLE · le lexique pilote aussi les activités individuelles et le premier 
     for (const step of plan(lesson,unit,options)) {
       const key = render(lesson, { ...step, options, unit }, true)
       assert.ok(!key.includes(excluded))
-      assert.ok(words.some(w => key.includes(w.word)))
+      assert.ok(words.some(w => key.includes(libelleMot(w.word))))
     }
     // Le biscuit est la septième carte du buffet. Garder le cas des anciennes fiches à six mots.
     if (unit === 'buffet') {
