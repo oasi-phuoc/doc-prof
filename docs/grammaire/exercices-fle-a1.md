@@ -143,3 +143,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.17 · À la pharmacie | 5 | 17 |
 | A1.18 · Quel bus va à la mairie ? | 3 | 17 |
 | A1.19 · Tu vas où ? | 4 | 17 |
+| A1.20 · J’ai un vol pour Bruxelles. | 3 | 17 |

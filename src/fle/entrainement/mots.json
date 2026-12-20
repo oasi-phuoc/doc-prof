@@ -514,5 +514,21 @@
   "l’autoroute": ["Grande route rapide à plusieurs voies", "Je prends l’~ pour aller plus vite."],
   "la valise": ["Bagage rigide ou souple avec une poignée", "Je range mes vêtements dans la ~."],
   "le tunnel": ["Passage sous une montagne", "Le car passe sous la montagne dans un ~."],
-  "le voyageur": ["Personne qui fait un voyage", "Le ~ montre son billet au conducteur."]
+  "le voyageur": ["Personne qui fait un voyage", "Le ~ montre son billet au conducteur."],
+  "l’avion": ["Appareil qui transporte des passagers dans les airs", "Je prends l’~ pour traverser l’océan."],
+  "l’aéroport": ["Lieu où les avions décollent", "Je vais à l’~ deux heures avant le vol."],
+  "le vol": ["Trajet effectué par un avion", "Mon ~ pour Rome dure une heure."],
+  "le terminal": ["Bâtiment de départ ou d’arrivée à l’aéroport", "Mon avion part du ~ deux."],
+  "l’escale": ["Arrêt de l’avion entre deux destinations", "Le vol fait une ~ à Doha."],
+  "le visa": ["Autorisation pour entrer dans un pays", "Je demande un ~ pour entrer dans ce pays."],
+  "l’embarquement": ["Moment où les passagers montent à bord", "L’~ commence à la porte huit."],
+  "la réservation": ["Action de garder une place à l’avance", "Je confirme ma ~ en ligne."],
+  "le bagage": ["Sac ou valise pour voyager", "Je garde un ~ à main en cabine."],
+  "la carte d’embarquement": ["Document à montrer pour monter dans l’avion", "Je présente ma ~ à la porte de l’avion."],
+  "l’enregistrement": ["Étape où on dépose sa valise avant le vol", "Je dépose ma valise au comptoir de l’~."],
+  "la douane": ["Service qui contrôle les marchandises à la frontière", "Je déclare mes achats à la ~."],
+  "la sécurité": ["Contrôle qui protège les passagers", "Je passe le contrôle de ~ avant le vol."],
+  "les souvenirs": ["Objets rapportés d’un voyage", "Je rapporte des ~ à ma famille."],
+  "le formulaire": ["Document avec des cases à remplir", "Je remplis le ~ de demande de visa."],
+  "le guichet": ["Comptoir où un employé renseigne les voyageurs", "Je parle à l’employé au ~."]
 }

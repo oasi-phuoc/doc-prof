@@ -66,5 +66,8 @@
   "a1-l16": {"goal": "Accorder quel avec le nom du trajet", "changes": [["Quel train arrive ?", "voies, sont libres", "Quelles voies sont libres ?"], ["Quelle ligne est directe ?", "trains", "Quels trains sont directs ?"]]},
   "billets": {"goal": "Accorder quel dans une demande", "changes": [["Quel billet voulez-vous ?", "carte", "Quelle carte voulez-vous ?"], ["Quelle zone traversez-vous ?", "pluriel", "Quelles zones traversez-vous ?"]]},
   "voiture": {"goal": "Interroger sur le véhicule ou la place", "changes": [["Quel parking choisis-tu ?", "voiture", "Quelle voiture choisis-tu ?"], ["Quelle place est libre ?", "pluriel", "Quelles places sont libres ?"]]},
-  "autocar": {"goal": "Accorder quel au pluriel", "changes": [["Quel arrêt est prévu ?", "pluriel", "Quels arrêts sont prévus ?"], ["Quelles villes visite-t-on ?", "singulier", "Quelle ville visite-t-on ?"]]}
+  "autocar": {"goal": "Accorder quel au pluriel", "changes": [["Quel arrêt est prévu ?", "pluriel", "Quels arrêts sont prévus ?"], ["Quelles villes visite-t-on ?", "singulier", "Quelle ville visite-t-on ?"]]},
+  "a1-l17": {"goal": "Choisir la préposition de destination", "changes": [["Je vais à Paris.", "Maroc", "Je vais au Maroc."], ["On part en Suisse.", "Pays-Bas", "On part aux Pays-Bas."]]},
+  "bagages": {"goal": "Dire la provenance avec de, d’, du ou des", "changes": [["Je viens du Canada.", "Italie", "Je viens d’Italie."], ["Elle arrive de Paris.", "États-Unis", "Elle arrive des États-Unis."]]},
+  "formalites": {"goal": "Distinguer provenance et destination", "changes": [["Je viens du Maroc.", "aller", "Je vais au Maroc."], ["Nous allons en Italie.", "venir", "Nous venons d’Italie."]]}
 }

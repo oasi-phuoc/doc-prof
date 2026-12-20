@@ -56,3 +56,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.17 · À la pharmacie | 5 | 46–49 | 46–49 |
 | A1.18 · Quel bus va à la mairie ? | 3 | 46–47 | 46–47 |
 | A1.19 · Tu vas où ? | 4 | 46–47 | 47–49 |
+| A1.20 · J’ai un vol pour Bruxelles. | 3 | 45–47 | 46–47 |
