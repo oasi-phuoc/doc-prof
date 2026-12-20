@@ -128,3 +128,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.2 · Parler de sa famille | 3 | 17 |
 | A1.3 · Décrire une personne | 1 | 17 |
 | A1.4 · Le temps | 3 | 17 |
+| A1.5 · Les invitations | 2 | 17 |
