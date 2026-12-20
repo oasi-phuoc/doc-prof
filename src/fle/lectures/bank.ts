@@ -2,6 +2,7 @@ import type { A2Unit } from '../dossier/a2'
 import { a1Readings } from './a1/index'
 import { logement } from './logement'
 import { visite } from './visite'
+import { demenagement } from './demenagement'
 import { offres } from './offres'
 import { magasin } from './magasin'
 import { paiement } from './paiement'
@@ -18,6 +19,7 @@ export type Lecture = [titre:string, facile:string, avancé:string, ...questions
 export const lectures: Partial<Record<A2Unit | keyof typeof a1Readings,Lecture[]>> = {
   ...a1Readings,
   'a2-l01': offres,
+  demenagementA2: demenagement,
   visiteA2: visite,
   'a2-l03': logement,
   achatA2: magasin,
