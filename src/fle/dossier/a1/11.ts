@@ -1,4 +1,4 @@
-import { card } from '../../vocabulaire/cartes'
+import { card, illustrated } from '../../vocabulaire/cartes'
 import type { Unit } from './index'
 
 export const lesson11 = {
@@ -6,9 +6,9 @@ export const lesson11 = {
     title: "Commander un plat sans viande",
     cards: [
       card("le menu", 'grammaire/fle/parcours/a2-mot-menu', 'aliments/menu'),
-      card("la salade composée", 'aliments/salade-composée'),
+      illustrated('salade-composee', 'aliments/salade-composée'),
       card("le jambon", 'aliments/jambon'),
-      card("l’omelette", 'aliments/omelette'),
+      illustrated('omelette', 'aliments/omelette'),
       card("le fromage de chèvre", 'aliments/fromage-de-chevre'),
       card("le poisson", 'grammaire/fle/parcours/a2-mot-poisson', 'aliments/poisson'),
       card("la quiche", 'aliments/quiche'),
@@ -95,7 +95,7 @@ export const lesson11 = {
     cards: [
       card("l’eau gazeuse", 'grammaire/fle/parcours/a2-mot-eau-gazeuse', 'boissons/eau-gazeuse'),
       card("le jus d’orange", 'grammaire/fle/parcours/a2-mot-jus-dorange', 'boissons/jus-d-orange'),
-      card("le café au lait", 'boissons/café-au-lait'),
+      illustrated('cafe-au-lait', 'boissons/café-au-lait'),
       card("la carafe", 'boissons/carafe'),
       card("le lait", 'grammaire/fle/parcours/a2-mot-lait', 'boissons/lait'),
       card("le café", 'boissons/expresso', 'ville/café'),

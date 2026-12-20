@@ -1,4 +1,4 @@
-import { card } from '../../vocabulaire/cartes'
+import { card, illustrated } from '../../vocabulaire/cartes'
 import type { Unit } from './index'
 
 export const lesson18 = {
@@ -93,7 +93,7 @@ export const lesson18 = {
     title: "Choisir une formule de séjour",
     cards: [
       card("le camping", 'grammaire/fle/parcours/a2-mot-camping', 'loisirs/camping'),
-      card("le chalet", 'maison/chalet'),
+      illustrated('chalet', 'maison/chalet'),
       card("la demi-pension", 'voyage/demi-pension'),
       card("la pension complète", 'voyage/pension-complete'),
       card("le petit déjeuner", 'aliments/petit-dejeuner'),

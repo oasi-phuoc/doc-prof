@@ -1,4 +1,4 @@
-import { card } from '../../vocabulaire/cartes'
+import { card, illustrated } from '../../vocabulaire/cartes'
 import type { Unit } from './index'
 
 export const lesson15 = {
@@ -94,13 +94,13 @@ export const lesson15 = {
     title: "Indiquer un chemin à pied",
     cards: [
       card("la rue", 'grammaire/fle/parcours/a2-mot-rue', 'ville/rue'),
-      card("le carrefour", 'ville/carrefour'),
+      illustrated('carrefour', 'ville/carrefour'),
       card("le passage piéton", 'grammaire/fle/parcours/a2-mot-passage-pieton', 'ville/passage-pieton'),
-      card("le feu rouge", 'ville/feu-rouge'),
+      illustrated('feu-rouge', 'ville/feu-rouge'),
       card("la fontaine", 'grammaire/fle/parcours/a2-mot-fontaine', 'ville/fontaine'),
       card("la bibliothèque", 'grammaire/fle/parcours/a2-mot-bibliotheque', 'ville/bibliotheque'),
       card("la place", 'ville/place'),
-      card("le rond-point", 'ville/rond-point'),
+      illustrated('rond-point', 'ville/rond-point'),
       card("l’avenue", 'ville/avenue'),
       card("le trottoir", 'grammaire/fle/parcours/a2-mot-trottoir', 'ville/trottoir'),
     ],

@@ -1,18 +1,18 @@
-import { card } from '../../vocabulaire/cartes'
+import { card, illustrated } from '../../vocabulaire/cartes'
 import type { Unit } from './index'
 
 export const lesson12 = {
   "a1-l12": {
     title: "Commander à la boulangerie",
     cards: [
-      card("la baguette", 'aliments/baguette'),
+      illustrated('baguette', 'aliments/baguette'),
       card("le croissant", 'grammaire/fle/parcours/a2-mot-croissant', 'aliments/croissant'),
-      card("la tarte", 'desserts/tarte'),
+      illustrated('tarte', 'desserts/tarte'),
       card("la brioche", 'tcf/co/qcm/ecoutes-a1/extra-brioche-une-brioche', 'aliments/brioche'),
       card("le pain au chocolat", 'aliments/pain-au-chocolat'),
       card("la boulangerie", 'grammaire/fle/parcours/a2-mot-boulangerie', 'ville/boulangerie'),
       card("la tartelette", 'desserts/tartelette'),
-      card("le gâteau d’anniversaire", 'desserts/gâteau-d-anniversaire'),
+      illustrated('gateau-danniversaire', 'desserts/gâteau-d-anniversaire'),
       card("la pâtisserie", 'ville/patisserie'),
       card("la caisse", 'ville/caisse'),
     ],
@@ -100,7 +100,7 @@ export const lesson12 = {
       card("le batteur", 'electromenager/batteur'),
       card("le chocolat", 'grammaire/fle/parcours/a2-mot-chocolat', 'desserts/chocolat'),
       card("la crème", 'aliments/creme'),
-      card("la confiture", 'aliments/confiture'),
+      illustrated('confiture', 'aliments/confiture'),
     ],
     goal: "Je peux lire une recette, peser les ingrédients et signaler ce qui manque.",
     situation: "Avant un atelier, il faut vérifier les provisions et partager les tâches.",

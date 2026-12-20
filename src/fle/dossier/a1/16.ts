@@ -1,4 +1,4 @@
-import { card } from '../../vocabulaire/cartes'
+import { card, illustrated } from '../../vocabulaire/cartes'
 import type { Unit } from './index'
 
 export const lesson16 = {
@@ -12,8 +12,8 @@ export const lesson16 = {
       card("l’arrivée", 'voyage/arrivee'),
       card("l’horaire", 'voyage/horaire'),
       card("le wagon", 'grammaire/fle/parcours/a2-mot-wagon', 'transports/wagon'),
-      card("le retard", 'voyage/retard'),
-      card("la correspondance", 'voyage/correspondance'),
+      illustrated('retard', 'voyage/retard'),
+      illustrated('correspondance', 'voyage/correspondance'),
       card("la destination", 'voyage/destination'),
     ],
     goal: "Je peux trouver le train qui arrive à temps et vérifier la voie.",
@@ -92,7 +92,7 @@ export const lesson16 = {
   "billets": {
     title: "Acheter un titre de transport",
     cards: [
-      card("le guichet de gare", 'transports/guichet-de-gare'),
+      illustrated('guichet-de-gare', 'transports/guichet-de-gare'),
       card("l’automate à billets", 'grammaire/fle/parcours/a2-mot-automate-a-billets', 'transports/automate-a-billets'),
       card("la carte journalière", 'fle/parcours/carte-jour', 'transports/carte-journaliere'),
       card("l’aller-retour", 'voyage/aller-retour'),

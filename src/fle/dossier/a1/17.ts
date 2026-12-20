@@ -5,7 +5,7 @@ export const lesson17 = {
   "a1-l17": {
     title: "Vérifier un vol",
     cards: [
-      card("l’avion", 'transports/avion'),
+      illustrated('avion', 'transports/avion'),
       card("l’aéroport", 'voyage/aeroport'),
       card("le vol", 'voyage/vol'),
       card("le terminal", 'voyage/terminal'),
@@ -100,7 +100,7 @@ export const lesson17 = {
       card("la douane", 'voyage/douane'),
       card("la sécurité", 'voyage/securite'),
       card("les souvenirs", 'voyage/souvenirs'),
-      card("le sac à main", 'accessoires/sac-a-main'),
+      illustrated('sac-a-main', 'accessoires/sac-a-main'),
       card("l’arrivée", 'voyage/arrivee'),
     ],
     goal: "Je peux décrire un bagage et demander où le récupérer.",

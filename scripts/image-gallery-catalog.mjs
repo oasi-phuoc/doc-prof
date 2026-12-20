@@ -95,11 +95,6 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     add(src, { labels: [alt], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Métier', 'Faire connaissance'] })
   }
   add('/lib/images/grammaire/fle/identite/suisse-voisins.webp', { labels: ['La Suisse et ses cinq pays voisins'], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Carte', 'Nationalités', 'France', 'Allemagne', 'Italie', 'Autriche', 'Liechtenstein'] })
-  for (const [file, word] of Object.entries(read(root, 'src/fle/dossier/illustrations.json', {}))) {
-    add('/lib/images/grammaire/fle/lexique/' + file + '.webp', {
-      labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Lexique', word],
-    })
-  }
   for (const { enonce, images } of Object.values(read(root, 'src/fle/dossier/trios.json', {}))) {
     for (const [answer, image] of Object.entries(images)) {
       add(image, { labels: [answer], types: ['Scène'], themes: ['Grammaire', 'FLE A1'], keywords: [enonce, 'Compréhension orale'] })
@@ -125,6 +120,11 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   for (const [name, word, level] of [['dents', 'les dents', 'A1'], ['gorge', 'la gorge', 'A2']]) {
     add(`/lib/images/fle/parcours/sante-${name}.webp`, {
       labels: [word], types: ['Partie du corps'], themes: ['Santé et corps', 'FLE ' + level], keywords: ['Vocabulaire'],
+    })
+  }
+  for (const [name, label] of Object.entries(read(root, 'src/fle/dossier/illustrations.json', {}))) {
+    add('/lib/images/grammaire/fle/lexique/' + name + '.webp', {
+      labels: [label], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Lexique', label],
     })
   }
   for (const [word, [image]] of Object.entries(read(root, 'src/fle/a2/words.json', {}))) {
