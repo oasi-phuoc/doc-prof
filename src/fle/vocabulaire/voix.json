@@ -4686,6 +4686,147 @@
       "levels": [
         "A1"
       ]
+    },
+    "un lapin": {
+      "text": "un lapin",
+      "src": "/lib/audio/vocabulaire/fle/b306dcc963e20c2d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1ALYjX6rUUWite4ozBnv",
+      "sha256": "b306dcc963e20c2dfe0978083db92c450ed3de143a6a0b034067db67fce160ee",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un poisson": {
+      "text": "un poisson",
+      "src": "/lib/audio/vocabulaire/fle/871642b7edf1083f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DaRLhuickNnBvwDDbC8P",
+      "sha256": "871642b7edf1083f1945398f8be869464673c22b822b1e69258ac16d52ffdea4",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un oiseau": {
+      "text": "un oiseau",
+      "src": "/lib/audio/vocabulaire/fle/02fe17dde26d3915-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "IO5w1UBQ5s5Z0zXZ0fXr",
+      "sha256": "02fe17dde26d391532635b8a47aa3295c64356ac8cd99439a24720b2663e0873",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un chien": {
+      "text": "un chien",
+      "src": "/lib/audio/vocabulaire/fle/4331ab5a5829d2cd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KSs39ymKBNrJ9h5tezdr",
+      "sha256": "4331ab5a5829d2cdb65dcb30c4f2a257ebebe6920d6fc2c4418bd81932b70628",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un chat": {
+      "text": "un chat",
+      "src": "/lib/audio/vocabulaire/fle/173f31b835a6e27b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NyvR2GriREnaUgAxnWMY",
+      "sha256": "173f31b835a6e27b9845b003e53230b1342658c22fcd9cec2cdb527e4d50ba05",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un chaton": {
+      "text": "un chaton",
+      "src": "/lib/audio/vocabulaire/fle/80185b3e1e2d409c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OkzUqTGLIyoKX2AN861L",
+      "sha256": "80185b3e1e2d409cfccdef44c31faba8c5408d38b63b50ca31d0a1e3c8868526",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un hamster": {
+      "text": "un hamster",
+      "src": "/lib/audio/vocabulaire/fle/111392f8d32cdb4e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VbiK1gMqWh3PQCwpB8c4",
+      "sha256": "111392f8d32cdb4e21062a842f115d3b57ff95ae92ff0d35ad234c58dac41b04",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des produits ménagers": {
+      "text": "des produits ménagers",
+      "src": "/lib/audio/vocabulaire/fle/e7a7b0e6478a0cbb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XuQekJLmumLWSC0Irr4c",
+      "sha256": "e7a7b0e6478a0cbb91f0714e0d47e19aa13640698b49ecea98cdf02ff43ca3c1",
+      "credits": 21,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une tortue": {
+      "text": "une tortue",
+      "src": "/lib/audio/vocabulaire/fle/350cc85a21d1c24f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dYR29ZSj0w1GeC3Fnsuy",
+      "sha256": "350cc85a21d1c24fbd200c4cc1dbd4ad693515c694d80cfaf53e186d780c64d9",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une balayette": {
+      "text": "une balayette",
+      "src": "/lib/audio/vocabulaire/fle/a4d08a6cb4b0d8f5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wLr2sgo2rQFV73700kSd",
+      "sha256": "a4d08a6cb4b0d8f516878be3903a59b43e5f5f10c8072cbe592b72ff13e630d4",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
