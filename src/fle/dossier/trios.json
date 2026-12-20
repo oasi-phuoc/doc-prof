@@ -38,5 +38,13 @@
       "Seulement le matin": "/lib/images/fle/dossier/pharmacie-ouverte-le-matin.webp",
       "Seulement la nuit": "/lib/images/fle/dossier/pharmacie-ouverte-la-nuit.webp"
     }
+  },
+  "tcf-gram-co-se-deplacer-piste166-extrait-1": {
+    "enonce": "Où se trouve son immeuble par rapport à l’arrêt ?",
+    "images": {
+      "En face": "/lib/images/fle/dossier/immeuble-en-face-de-l-arret.webp",
+      "Derrière": "/lib/images/fle/dossier/immeuble-derriere-l-arret.webp",
+      "Loin de l’arrêt": "/lib/images/fle/dossier/immeuble-loin-de-l-arret.webp"
+    }
   }
 }

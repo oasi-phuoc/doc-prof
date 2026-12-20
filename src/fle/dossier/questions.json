@@ -38,5 +38,9 @@
     "Quel document est-ce que le client présente avec sa carte Vitale ?",
     "Quel médicament est donné pour la fièvre selon le dialogue ?",
     "Sous quelle forme est-ce que le client demande ensuite l’aspirine ?"
+  ],
+  "tcf-gram-co-se-deplacer-piste166-extrait-1": [
+    "Quel bus permet d’aller chez Magali ?",
+    "Où se trouve son immeuble par rapport à l’arrêt ?"
   ]
 }

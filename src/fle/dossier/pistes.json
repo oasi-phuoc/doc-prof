@@ -295,6 +295,16 @@
       "/lib/audio/tcf/co/transports/02-transport-le-bus-va-à-la-gare.mp3"
     ]
   ],
+  "itineraire": [
+    [
+      "tcf-gram-co-se-deplacer-piste166-extrait-1",
+      "/lib/audio/grammaire/co/se-deplacer/piste166.mp3"
+    ],
+    [
+      "tcf-a1-tpb-co-4",
+      "/lib/audio/tcf/co/ecole/45-école-chercher-où-est-la-piscine.mp3"
+    ]
+  ],
   "a1-l16": [
     [
       "tcf-reussir-delf-a1-05-01",
