@@ -59,5 +59,8 @@
   "medicaments": {"goal": "Accorder quel avec le produit", "changes": [["Quel sirop prenez-vous ?", "gélules", "Quelles gélules prenez-vous ?"], ["Quelle boîte voulez-vous ?", "produits", "Quels produits voulez-vous ?"]]},
   "soins": {"goal": "Dire ce qui est présent ou absent", "changes": [["Il y a un savon.", "absent, il manque", "Il manque un savon."], ["Il manque une brosse.", "présente, il y a", "Il y a une brosse."]]},
   "blessures": {"goal": "Accorder tombé avec le sujet", "changes": [["Il est tombé.", "Elle", "Elle est tombée."], ["Elle est tombée.", "Elles", "Elles sont tombées."]]},
-  "garde": {"goal": "Conjuguer devoir suivi de l’infinitif", "changes": [["Je dois appeler.", "Nous", "Nous devons appeler."], ["Vous devez sonner.", "Elle", "Elle doit sonner."]]}
+  "garde": {"goal": "Conjuguer devoir suivi de l’infinitif", "changes": [["Je dois appeler.", "Nous", "Nous devons appeler."], ["Vous devez sonner.", "Elle", "Elle doit sonner."]]},
+  "a1-l15": {"goal": "Conjuguer aller au présent", "changes": [["Je vais à la gare.", "Ils", "Ils vont à la gare."], ["Tu vas au parc.", "Nous", "Nous allons au parc."]]},
+  "itineraire": {"goal": "Adapter l’impératif pour guider", "changes": [["Tourne à droite.", "vous", "Tournez à droite."], ["Allez tout droit.", "tu", "Va tout droit."]]},
+  "lieuxVille": {"goal": "Choisir au ou à la", "changes": [["Je vais au marché.", "poste", "Je vais à la poste."], ["On va à la banque.", "parc", "On va au parc."]]}
 }
