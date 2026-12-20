@@ -20,6 +20,8 @@ function illustration(text) {
   }
   const name = text.toLowerCase().replaceAll(' ','-').replace(',','-').replace('%','pourcent')
   if (/^\d+([,.]\d+)? CHF$/.test(text)) return {kind:'prix',name,text}
+  if (/^(?:[1-9]|[12]\d|3[01]) (?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)$/.test(text))
+    return {kind:'calendrier',name:name.normalize('NFD').replace(/\p{M}/gu,''),text}
   if (/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|\d+ (jour|semaine|mois|an|nuit)s?)$/.test(text))
     return {kind:'calendrier',name,text}
   if (/^\d+ minutes?$/.test(text)) return {kind:'duree',name,text:text.replace(/minutes?$/,'min')}
