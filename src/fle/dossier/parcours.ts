@@ -4,6 +4,7 @@ import { trainingPlan, objectives } from '../entrainement/plan'
 import { fleActivity, fleTypes, type FleActivity } from '../catalog'
 import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
+import { audioMot } from '../vocabulaire/voix'
 import { illustrated } from '../vocabulaire/cartes'
 import { classList } from '../vocabulaire/identite'
 import revisions from './revisions-a1.json'
@@ -257,9 +258,11 @@ function reviewCards() {
 export function wordBank(lesson: Course, unit: string): Word[] {
   const bank = originalBank(lesson,unit)
   const more = lesson.level === 'A1' && reviewLists.get(unit)
-  if (!more) return bank
-  const cards = reviewCards()
-  return [...bank,...more.flatMap(label => cards.get(label) ?? [])]
+  const words = more ? [...bank,...more.flatMap(label => reviewCards().get(label) ?? [])] : bank
+  return words.map(card => {
+    const audio = audioMot(card.word, card.audio)
+    return audio === card.audio ? card : { ...card, audio }
+  })
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {

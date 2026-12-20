@@ -1,5 +1,33 @@
 {
-  "voiceId": null,
-  "modelId": null,
-  "clips": {}
+  "voiceId": "GMnbCorylw9pWfMRDndi",
+  "modelId": "eleven_v4",
+  "clips": {
+    "le lave-linge": {
+      "text": "le lave-linge",
+      "src": "/lib/audio/vocabulaire/fle/b485b6a8cc44e78b-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "GMnbCorylw9pWfMRDndi",
+      "generationId": "AClBCkPK81dSssOCg0Cs",
+      "sha256": "b485b6a8cc44e78bbbb98b04b38b8c74a96896b66bf3df522ad436bd1d0f7187",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le prix": {
+      "text": "le prix",
+      "src": "/lib/audio/vocabulaire/fle/778ef528b5e336db-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "GMnbCorylw9pWfMRDndi",
+      "generationId": "oKn8NaCnnZRAMusLjYyN",
+      "sha256": "778ef528b5e336dbc1c95bc223b4335e46161cf3321bbe877d244b3b8271af32",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    }
+  }
 }

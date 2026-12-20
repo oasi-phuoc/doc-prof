@@ -1,11 +1,14 @@
 import index from './voix.json'
 
-const recordings = new Map<string, { src: string }>(Object.entries(index.clips))
+type Clip = { src: string, tag?: string, modelId?: string, voiceId?: string }
+const recordings = new Map<string, Clip>(Object.entries(index.clips))
 
 // Ne jamais substituer un mot voisin, un autre article ou une autre forme.
 export function audioMot(label: string, fallback?: string) {
   const key = label.trim().normalize('NFC').replaceAll("'", '’')
-  return recordings.get(key)?.src ?? fallback
+  const clip = recordings.get(key)
+  return clip?.tag === 'v4' && clip.modelId === 'eleven_v4' && clip.voiceId === index.voiceId
+    ? clip.src : fallback
 }
 
 export function pistesMots(words: string[][]) {

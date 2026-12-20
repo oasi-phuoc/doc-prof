@@ -127,6 +127,11 @@ export function buildAudioCatalog(root) {
   if(!record)continue
   record.entry.label=word
   record.entry.themes.add('Vocabulaire FLE')
+  if(clip.tag==='v4' && clip.modelId==='eleven_v4' && clip.voiceId===fleVoices.voiceId){
+   for(const level of clip.levels??[])record.entry.levels.add(level)
+   record.entry.types.add('v4')
+   record.detail.notes.push('ElevenLabs · v4')
+  }
   addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
  }
  for(const lesson of read(root,'src/grammaire/theory/fle/cours.json')){
