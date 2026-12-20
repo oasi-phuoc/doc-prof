@@ -2,6 +2,8 @@
 
 ## Parcours dans le générateur
 
+Pour préparer une séance A1, consultez les [67 formats de vocabulaire et de grammaire avec exemples corrigés](catalogue-exercices-a1.md) et les [exercices disponibles par sous-thème](exercices-a1-par-sous-theme.md).
+
 1. **Choisissez le sous-thème.** Dans **FLE A1 → 1. Faire connaissance**, vous pouvez choisir **L’identité**, **Les nationalités** ou **Les métiers**. Chaque sous-thème a sa propre banque.
 2. **Choisissez les mots.** Dans **J’apprends les mots** ou **Je retrouve les mots**, ouvrez **Choisir dans la banque du sous-thème**. Recherchez et cochez les mots utiles. Vous pouvez saisir le **Nombre de mots**, utiliser les boutons **−** et **+** ou prendre **Tous les mots**. La limite correspond à la taille de la banque. En A1 et en A2, la sélection de départ contient douze mots. Les cartes affichent le mot et son image sans lecteur ni QR. Les fichiers audio déjà disponibles sont conservés.
 3. **Générez le dossier.** **Générer** remplace la fiche par les pages du sous-thème dans l’ordre du cours. Le premier onglet contient le guide de l’enseignant. Sélectionnez un numéro de page pour la modifier. Réservez le guide et les corrigés à l’enseignant.

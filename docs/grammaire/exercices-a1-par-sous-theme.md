@@ -6,7 +6,7 @@
 
 **Vocabulaire** · Chaque colonne indique le nombre de formats disponibles sur 50 et les seuls numéros à écarter. Ainsi, **49 · sauf V30** signifie que tous les exercices sont proposés sauf les partitifs. La première sélection contient les 12 mots de départ. La seconde inclut tous les mots de révision. Modifier les cartes peut changer les résultats.
 
-**Grammaire** · Les 17 formats G01 à G17 sont disponibles dans chaque sous-thème. La dernière colonne donne les deux transformations G11 et G12 avec leur corrigé. Lire la phrase de départ, appliquer le changement en gras, puis comparer avec la réponse après la flèche.
+**Grammaire** · Les 17 formats G01 à G17 sont disponibles dans chaque sous-thème. La dernière colonne donne les deux transformations G11 et G12 avec leur corrigé dans l’ordre initial. Un nouveau tirage peut inverser les phrases. Lire la phrase de départ, appliquer le changement en gras, puis comparer avec la réponse après la flèche.
 
 ## Accès par leçon
 
