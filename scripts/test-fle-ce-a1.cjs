@@ -90,3 +90,35 @@ test('CE A1 · le contexte et les contrastes visuels déterminent le support',()
   assert.deepEqual(files('À quelle heure ?',['À midi.','À neuf heures.','À minuit.']),
     ['heure-a-midi','heure-a-neuf-heures','heure-a-minuit'])
 })
+
+test('CE A1 · les scènes du récit restent distinctes des cartes de mots et des directions',()=>{
+  const situations = new Map([
+    ['Que fait Paco quand Hugo dit son nom ?', 'paco-oreilles'],
+    ['Où Tom est-il assis par rapport à la dame ?', 'train-face'],
+    ['Que fait Bongo si le voisin lui dit « viens » en français ?', 'chien-assis'],
+    ['De quel côté est l’atelier après la poste ?', 'direction-a-gauche'],
+    ['Que font les deux hommes à midi ?', 'alpage-repas'],
+    ['Dans quelle position la musicienne joue-t-elle ?', 'assise'],
+    ['Que font les passagers pour Lausanne ?', 'voyageurs-assis'],
+    ['Que doit-elle apporter pour faire l’essai ?', 'jonglage-balles'],
+    ['Quelle table Anna réserve-t-elle ?', 'table-ronde'],
+    ['Que cherche la personne qui raconte cette histoire ?', 'parapluie-jaune'],
+    ['Comment est le parapluie retrouvé ?', 'parapluie-jaune'],
+  ])
+  const {lecturesA1}=require('../docs/grammaire/illustrations-fle.json')
+  for(const [,bank] of readings) for(const row of bank) {
+    for(const [prompt,,...values] of row.slice(3)) {
+      const file=situations.get(prompt)
+      if(!file) continue
+      const choices=a1Choices(prompt,values.map((text,i)=>({text,correct:i===0})).reverse())
+      const name=c=>c.image.split('/').pop().replace(/\.webp$/,'')
+      assert.equal(name(choices.find(c=>c.correct)),file,prompt)
+      for(const choice of choices) {
+        if(file.startsWith('direction-')) assert.match(name(choice),/^direction-/)
+        else assert.match(lecturesA1[name(choice)]??'',/^[a-f0-9]{64}$/,prompt+' · '+choice.text)
+      }
+      situations.delete(prompt)
+    }
+  }
+  assert.deepEqual([...situations.keys()],[])
+})

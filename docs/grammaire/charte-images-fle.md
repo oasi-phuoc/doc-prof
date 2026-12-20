@@ -23,6 +23,10 @@ Les trois illustrations ci-dessous reprennent individuellement les références 
 - **Grammaire** — Faites voir l’indice utile dans la phrase. Si deux images opposent un détail, gardez le même lieu, la même personne et le même point de vue. Changez seulement l’indice travaillé. Gardez la réponse dans le corrigé.
 - **Communication** — Montrez qui agit, avec qui et où. Orientez les regards et les mains vers l’objet du dialogue. Réutilisez le même visuel pour les pages liées au même échange. Le texte précise les détails qui ne se voient pas.
 
+## Compréhension écrite A1
+
+[Voir les dix questions illustrées et leurs choix](illustrations-ce-a1.md). Dans une même série, gardez les personnages et les objets reconnaissables. Vérifiez chaque position du point de vue de la personne nommée dans la question. Dans le train, c’est Tom qui doit être derrière la dame pour illustrer « Derrière ».
+
 ## Cartes des dossiers A2
 
 Les 24 dossiers de base proposent 72 cartes de vocabulaire. Parmi elles, 39 reprennent un dessin contrôlé de la banque de 438 mots. Les 33 autres ont leur propre illustration. Les deux libellés « le tram » et « le tramway » partagent un même dessin, tout comme « le smartphone » et « le téléphone portable ». Les 72 cartes ont chacune un enregistrement et un code QR. Vérifiez que le lecteur et le code QR renvoient au même fichier et que la voix prononce le mot avec son article.
