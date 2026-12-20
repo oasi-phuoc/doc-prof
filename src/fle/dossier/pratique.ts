@@ -1,5 +1,6 @@
 import { tasks9 } from './a1/9'
 import { tasks11 } from './a1/11'
+import { tasks10 } from './a1/10'
 import { tasks15 } from './a1/15'
 import { tasks16 } from './a1/16'
 import { tasks17 } from './a1/17'
@@ -11,6 +12,7 @@ import type { thematicUnits } from '../vocabulaire/themes'
 type PracticeTopic = 'fle-a1-l06' | 'fle-a1-l07' | 'fle-a1-l08'
   | 'fle-a1-l09'
   | 'fle-a1-l11'
+  | 'fle-a1-l10'
   | 'fle-a1-l15' | 'fle-a1-l16' | 'fle-a1-l17' | 'fle-a1-l18' | 'fle-a1-l19' | 'fle-a1-l20'
 export type PracticeUnit = typeof thematicUnits[PracticeTopic][number]
 export type Task = {
@@ -29,6 +31,7 @@ export type Task = {
 export const tasks: Record<PracticeUnit, Task> = {
   ...tasks9,
   ...tasks11,
+  ...tasks10,
   ...tasks15,
   ...tasks16,
   ...tasks17,

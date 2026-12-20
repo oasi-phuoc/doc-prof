@@ -25,7 +25,7 @@ export const thematicUnits = {
   'fle-a1-l07': ['a1-l07', 'campus', 'materiel', 'devoirs', 'inscription'],
   'fle-a1-l08': ['tempsJournee', 'rituels', 'a1-l08', 'troisRepas', 'quotidien'],
   'fle-a1-l09': ['outilsBureau', 'a1-l09', 'entreprise'],
-  'fle-a1-l10': ['a1-l10', 'cadeaux'],
+  'fle-a1-l10': ['a1-l10', 'cadeaux', 'couleurs', 'accessoires', 'matieres'],
   'fle-a1-l11': ['a1-l11', 'boissons', 'marche'],
   'fle-a1-l12': ['a1-l12', 'recette'],
   'fle-a1-l13': ['a1-l13', 'consultation'],

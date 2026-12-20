@@ -1222,7 +1222,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.equal(activity.category, 'Vocabulaire')
       }
       const words = vocabulary(lesson, unit)
-      const application = ['fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l09','fle-a1-l11','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18','fle-a1-l19','fle-a1-l20'].includes(topic)
+      const application = ['fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l09','fle-a1-l11','fle-a1-l10','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18','fle-a1-l19','fle-a1-l20'].includes(topic)
       const { cards, title } = themeFor(unit)
       for (const card of cards) {
         assert.match(card.image, /\.webp$/)

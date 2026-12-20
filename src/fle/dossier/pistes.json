@@ -766,5 +766,23 @@
       "tcf-ss-a1-s23-co-2",
       "/lib/audio/tcf/co/maison/maison-2.mp3"
     ]
+  ],
+  "couleurs": [
+    [
+      "tcf-ss-a1-s28-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-peux-aider-1.mp3"
+    ]
+  ],
+  "accessoires": [
+    [
+      "tcf-a1-s4-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/les-situations-du-quotidien-2-1.mp3"
+    ]
+  ],
+  "matieres": [
+    [
+      "tcf-ss-a1-s10-co-2",
+      "/lib/audio/tcf/co/fetes/17-fêtes_anniversaire-de-Margot-objets.mp3"
+    ]
   ]
 }
