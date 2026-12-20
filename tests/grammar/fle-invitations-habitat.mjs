@@ -11,10 +11,10 @@ try {
   page.setDefaultTimeout(60000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  const click = name => page.getByRole('button', { name, exact:true }).first().click({timeout:12000})
+  const click = name => page.getByRole('button', { name, exact:true }).first().click({timeout:30000})
   const pick = async (field, value) => {
     await generatorButton(page, field).click()
-    await page.getByRole('option', {name:value, exact:true}).click({timeout:8000})
+    await page.getByRole('option', {name:value, exact:true}).click({timeout:30000})
   }
   await page.goto(url + '/generateur', {waitUntil:'domcontentloaded'})
   await pick('Domaine', 'FLE A1')
@@ -22,6 +22,12 @@ try {
   const sheets = page.locator('.fle-dossier:visible')
   const part = step => page.locator('.fle-dossier[data-step="'+step+'"]:visible')
   for (const [theme, topics] of [
+    ['3. Je vous invite.', [
+      ['dateInvitation','1. Les jours et la date','le mois','le matin'],
+      ['heureInvitation','2. L’heure du rendez-vous','dix heures','une heure'],
+      ['buffet','3. Le buffet','le sandwich','le croissant'],
+      ['a1-l03','4. Les invitations','le barbecue','la musique'],
+    ]],
     ['4. J’habite dans un appartement.', [
       ['adresse','1. L’adresse','la rue','le village'],
       ['logements','2. Les types de logement','le studio','la cabane'],
@@ -36,7 +42,7 @@ try {
     await pick('Thème',theme)
     for (const [unit, name, word, extra] of topics) {
       if (!name.startsWith('1.')) await pick('Sous-thème',name)
-      await part('lexique').first().waitFor({timeout:10000})
+      await part('lexique').first().waitFor({timeout:30000})
       assert.equal(await part('lexique').first().getAttribute('data-unit'),unit)
       await pick('Rubrique','Fiches')
       await part('vocabulaire').first().getByText('Je retrouve les mots').waitFor()

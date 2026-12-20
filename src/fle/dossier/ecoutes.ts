@@ -15,6 +15,10 @@ function readTrack(unit: string, index: number) {
   const transcription = Array.isArray(text) ? text[(row.dialogueIndex ?? 1) - 1] : text
   const questions = (row.questionPool ?? []).filter(q => q.type_reponse === 'qcm_texte')
     .filter(q => unit !== 'nationalites' || /nationalité/.test(q.enonce))
+    .filter(q => unit !== 'dateInvitation' || /quel jour|quelle date|matin|quelle heure|quel événement/i.test(q.enonce))
+    .filter(q => unit !== 'heureInvitation' || /quelle heure|matin|lieu le pique-nique|propose le rendez-vous/i.test(q.enonce))
+    .filter(q => unit !== 'buffet' || /plat|gâteau|boisson|apporter|pour jouer/i.test(q.enonce))
+    .filter(q => unit !== 'a1-l03' || /quel jour|pourquoi|où est-ce|quelle heure/i.test(q.enonce))
     .filter(q => unit !== 'adresse' || /comment envoyer|quelle rue|quel est le numéro|à quel numéro|où récupérer|quand est-ce/i.test(q.enonce))
     .filter(q => unit !== 'logements' || /type de logement|étage|taille|meublé|visiter/.test(q.enonce))
     .filter(q => unit !== 'a1-l04' || /cuisine|dehors|salle de bains|chambres|balcon/i.test(q.enonce))

@@ -1,0 +1,14 @@
+.fle-dossier :is(.fd-week,.fd-buffet) { table-layout:fixed; }
+.fle-dossier :is(.fd-week,.fd-buffet) :is(th,td):nth-child(n) {
+  width:auto; height:12mm; padding:2mm .6mm; border:.35mm solid #92aaba; text-align:center;
+}
+.fle-dossier .fd-week :is(th,td) { font-size:11pt; }
+.fle-dossier .fd-week caption { padding:3mm; font-weight:bold; }
+.fle-dossier .fd-buffet td:nth-child(n) { height:22mm; }
+.fle-dossier :is(.fd-week,.fd-buffet) th { background:#eff6fa; }
+.fle-dossier .fd-clocks { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+.fle-dossier .fd-clocks svg { width:49mm; height:49mm; }
+.fle-dossier .fd-note:has(.fd-minute) b { color:#164d7c; }
+.fle-dossier .fd-note:has(.fd-minute) b.fd-minute { color:#9c4614; }
+.fle-dossier .fd-invite { border:1mm double #6983a9; padding:6mm; border-radius:3mm; }
+.fle-dossier .fd-invite p:last-child { margin-top:3mm; text-align:right; }

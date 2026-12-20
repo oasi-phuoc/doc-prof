@@ -1,4 +1,5 @@
 import { thematicUnits } from '../vocabulaire/themes'
+import { invitationLessons } from './invitations'
 import { homeLessons } from './logement'
 import { ecoleLessons } from './ecole'
 import { immeubleLessons } from './immeuble'
@@ -18,6 +19,7 @@ export type Lesson = {
 }
 
 export const intro: Record<Intro, Lesson> = {
+  ...invitationLessons,
   ...homeLessons,
   ...immeubleLessons,
   ...ecoleLessons,

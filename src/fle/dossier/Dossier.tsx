@@ -1,6 +1,8 @@
 import type { Course } from '@/grammaire/theory/fle/course'
 import { isTask, tasks } from './pratique'
 import { Support } from './Support'
+import { InvitationTask } from './InvitationTask'
+import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { chapter, parts, vocabulary, type Face, type Word } from './parcours'
@@ -89,6 +91,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       </> : <><h2>Les mots à apprendre</h2><Cards list={list} words={words} exercise={false} correction={false}/></>
       case 'vocabulaire':
         if (face.application) {
+          if (isInvitationUnit(face.application)) return <InvitationTask unit={face.application} correction={correction}/>
           if (!isTask(face.application)) return <HomeTask unit={face.application} correction={correction}/>
           const task = tasks[face.application]
           return <>

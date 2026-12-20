@@ -1,5 +1,5 @@
 import type { HomeUnit } from './logement'
-import './habitat.css'
+import { Answers } from './TaskAnswers'
 
 type TaskProps = { unit: HomeUnit, correction: boolean }
 
@@ -36,12 +36,6 @@ function Plan() {
       <g key={i}><circle cx={x} cy={y} r="16" fill="#174d72"/>
         <text x={x} y={y+6} textAnchor="middle" fill="white" fontSize="19" fontWeight="700">{i+1}</text></g>)}
   </svg>
-}
-
-function Answers({ rows, correction }: { rows: string[][], correction: boolean }) {
-  return <div className="fd-questions">{rows.map(([q, a]) => <section key={q}>
-    <h3>{q}</h3>{correction ? <p className="fd-key">{a}</p> : <div className="fd-write"/>}
-  </section>)}</div>
 }
 
 export function HomeTask({unit, correction}: TaskProps) {
