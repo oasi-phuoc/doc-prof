@@ -1149,6 +1149,7 @@ test('Les activités complémentaires ouvrent le dossier du sous-thème correspo
   assert.equal(unitFor(dossierActivity('fle-a1-l07', 'gram-ex-co-universite-ecole-vocab-illustre')), 'campus')
   assert.equal(unitFor(dossierActivity('fle-a1-l07', 'gram-parcours-carte-etudiant-a1')), 'inscription')
   assert.equal(unitFor(dossierActivity('fle-a1-l17', 'gram-ex-a6-prov-prep')), 'formalites')
+  assert.equal(unitFor(dossierActivity('fle-a1-l18', 'gram-ex-e6-qcm-verbe')), 'chambre')
   assert.equal(unitFor(dossierActivity('fle-a1-l06', 'gram-parcours-reglement-immeuble-a1')), 'a1-l06')
 })
 
@@ -1182,7 +1183,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.equal(activity.category, 'Vocabulaire')
       }
       const words = vocabulary(lesson, unit)
-      const application = ['fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l15','fle-a1-l16','fle-a1-l17'].includes(topic)
+      const application = ['fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18'].includes(topic)
       const { cards, title } = themeFor(unit)
       for (const card of cards) {
         assert.match(card.image, /\.webp$/)

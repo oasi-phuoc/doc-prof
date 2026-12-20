@@ -63,6 +63,8 @@ const themes = [
   ['18. On voudrait réserver pour 2 nuits.', [
     ["a1-l18", "Réserver une chambre", "l’hôtel", "la valise"],
     ["pension", "Choisir une formule de séjour", "le camping", "le refuge"],
+    ['chambre', 'Décrire la chambre', 'le lit', 'la couverture'],
+    ['paysages', 'Explorer les paysages suisses', 'la montagne', 'le sentier'],
   ]],
   ['19. Il fait beau, on fait du vélo !', [
     ["a1-l19", "Proposer une activité sportive", "le vélo", "le football"],
@@ -129,7 +131,7 @@ try {
       await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
       await click('Générer')
       await step('bilan').first().waitFor()
-      const application = [6, 7, 8, 15, 16, 17].includes(parseInt(lesson, 10))
+      const application = [6, 7, 8, 15, 16, 17, 18].includes(parseInt(lesson, 10))
       assert.equal(await sheets.count(), application ? 12 : 11)
       assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
       await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))

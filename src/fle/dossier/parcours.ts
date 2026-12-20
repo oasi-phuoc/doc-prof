@@ -73,6 +73,9 @@ export function dossierActivity(topic: string, id: string) {
   if (topic === 'fle-a1-l17') {
     if (id === 'gram-ex-a6-prov-prep') return fleActivity(topic + '-formalitesWords')
   }
+  if (topic === 'fle-a1-l18') {
+    if (id === 'gram-ex-e6-qcm-verbe') return fleActivity(topic + '-chambreWords')
+  }
   return fleTypes.find(type => type.topic === topic)
 }
 

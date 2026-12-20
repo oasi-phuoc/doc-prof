@@ -1251,6 +1251,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **Réserver un hébergement** · `a1-l18` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 113–118 · [Guide, p. 54–56](programme-fle-guides.pdf#page=54) · [Situation, p. 18](fiches-fle-eleves.pdf#page=18)
 
+**Dossiers disponibles** — Réserver une chambre · Choisir une formule de séjour · Décrire la chambre · Explorer les paysages suisses.
+
 **Présentation** — Deux amis arrivent à l’hôtel le 12 juin. Il n’y a plus de chambre double.
 
 #### Guide pédagogique · Réserver une nuit près d’un lac

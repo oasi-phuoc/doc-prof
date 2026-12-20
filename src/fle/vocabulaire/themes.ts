@@ -32,7 +32,7 @@ export const thematicUnits = {
   'fle-a1-l15': ['a1-l15', 'itineraire', 'lieuxVille'],
   'fle-a1-l16': ['a1-l16', 'billets', 'voiture', 'autocar'],
   'fle-a1-l17': ['a1-l17', 'bagages', 'formalites'],
-  'fle-a1-l18': ['a1-l18', 'pension'],
+  'fle-a1-l18': ['a1-l18', 'pension', 'chambre', 'paysages'],
   'fle-a1-l19': ['a1-l19', 'meteo'],
   'fle-a1-l20': ['a1-l20', 'musees'],
 } as const
