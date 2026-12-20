@@ -232,6 +232,183 @@
         "A1",
         "A2"
       ]
+    },
+    "une couturière": {
+      "text": "une couturière",
+      "src": "/lib/audio/vocabulaire/fle/b496ee337ec3f16f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8M0WLczewIle6tSgHu1X",
+      "sha256": "b496ee337ec3f16f196af5620c590e2c4ed633707625c039ca2c20ace4ff5184",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "content": {
+      "text": "content",
+      "src": "/lib/audio/vocabulaire/fle/350ae66b2d5b3ce3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "D5IdWFnbFpQ5YODU4V0i",
+      "sha256": "350ae66b2d5b3ce3de0bdc3c4e8ae1af1c6038792a95f7d53b85dab6592af826",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une feuille de papier": {
+      "text": "une feuille de papier",
+      "src": "/lib/audio/vocabulaire/fle/ce85bc5ffbad6250-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "2MDpglNXrJhQe8i3lwk0",
+      "sha256": "ce85bc5ffbad62506d0175c326f2f47ce5c9c5c8ca18f77fa1b7aa53d6477d9a",
+      "credits": 21,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une boîte aux lettres": {
+      "text": "une boîte aux lettres",
+      "src": "/lib/audio/vocabulaire/fle/8bf5fc299a69a849-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7VklGIc3Ty2Vc2mTLuAh",
+      "sha256": "8bf5fc299a69a849dd3ed7ea99c585a6d585b2acd552939733fb061a5b365ce0",
+      "credits": 21,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une carte d’étudiant": {
+      "text": "une carte d’étudiant",
+      "src": "/lib/audio/vocabulaire/fle/59721d6fed4f0df9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9NmTtIujn0jcEi6ycONL",
+      "sha256": "59721d6fed4f0df9cb6f99b23da2df86a6ad155d34152adf0a6e5f5efcaa524e",
+      "credits": 20,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un portefeuille": {
+      "text": "un portefeuille",
+      "src": "/lib/audio/vocabulaire/fle/6c811e16948cad99-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DSGqOniwICuQqKJgR0Oz",
+      "sha256": "6c811e16948cad997aeff8d2e6a55402b050eec3bfb5794b1606a603549be1c7",
+      "credits": 15,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une attestation": {
+      "text": "une attestation",
+      "src": "/lib/audio/vocabulaire/fle/d0ced396cf16b704-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "F7JQ9vNaqqOjQkTh68Vx",
+      "sha256": "d0ced396cf16b704d1abbc4115ab706bb19afb93cdd36fad4ad15fd6464e3f33",
+      "credits": 15,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un cahier": {
+      "text": "un cahier",
+      "src": "/lib/audio/vocabulaire/fle/fbc020b708115c2b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GvOe2awiaEiEFzP8MxG5",
+      "sha256": "fbc020b708115c2b32504d6fe62213971370da6662742c9356ba6dfb04dc1260",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un agenda": {
+      "text": "un agenda",
+      "src": "/lib/audio/vocabulaire/fle/7afc460659dea04c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NJGQetz6a7avrzn1NOAS",
+      "sha256": "7afc460659dea04cb93e3471715dc9498f212d4dbecd24528f044c53eaf9e662",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une photocopie": {
+      "text": "une photocopie",
+      "src": "/lib/audio/vocabulaire/fle/9d48d780f3735950-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iAXn260teq78Aw93sXtj",
+      "sha256": "9d48d780f3735950383b78bbc88e36f56a5f65d8577ae2c8effa19a3a2dab4cb",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un stylo": {
+      "text": "un stylo",
+      "src": "/lib/audio/vocabulaire/fle/cad181d10979579f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pYjSHXG8CRIxZyXa8tsp",
+      "sha256": "cad181d10979579f24b6f559dcc32a540483986fe5e422701631e8c30567d6e7",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une enveloppe": {
+      "text": "une enveloppe",
+      "src": "/lib/audio/vocabulaire/fle/52751bacd66e0fc1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "z92RmkCfvqltLdIHSvEu",
+      "sha256": "52751bacd66e0fc195a4c1ed1af74b1e5c703a1ce212c5d5544397e4dffc6ec2",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
