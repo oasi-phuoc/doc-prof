@@ -831,6 +831,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "la Corée du Sud": {
+      "text": "la Corée du Sud",
+      "src": "/lib/audio/vocabulaire/fle/8c7857bb854731a4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8oxH0o7TMO5JJFdBb3JD",
+      "sha256": "8c7857bb854731a4bc0fb40690cc6e83ee8c891d451b637b25fc44e674add95a",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Érythrée": {
+      "text": "l’Érythrée",
+      "src": "/lib/audio/vocabulaire/fle/d200319013f3d67a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ATZnk3mnZVC5F6lJZz3E",
+      "sha256": "d200319013f3d67a90a7fe7f5f135014a70e066e15ec9408012a78ba2b91169b",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Albanie": {
+      "text": "l’Albanie",
+      "src": "/lib/audio/vocabulaire/fle/ebf3cf212cc81c23-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ERosFfTJETYnIxx9M0uQ",
+      "sha256": "ebf3cf212cc81c23923da732c0958d0cc596f4aa4569546db2f2f13a6b01c907",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "les États-Unis": {
+      "text": "les États-Unis",
+      "src": "/lib/audio/vocabulaire/fle/c20b82a7de250fda-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KU5b4f2luOgAdeezaors",
+      "sha256": "c20b82a7de250fdaea497e135a92e2e5f683ea5a3bde60a8ee2d8b3991f1935e",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Bangladesh": {
+      "text": "le Bangladesh",
+      "src": "/lib/audio/vocabulaire/fle/35246b52f11da1e5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KV9zmOjijgEzcDIx9bAb",
+      "sha256": "35246b52f11da1e54aa6ac577bc12ec4b6e7ca6fba54ba6d374ec6f3f54d2df3",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Cameroun": {
+      "text": "le Cameroun",
+      "src": "/lib/audio/vocabulaire/fle/0027f18ed1d830da-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MAcqm3Dka5KiQ3aYnwL5",
+      "sha256": "0027f18ed1d830da99b6d24f98798e113aff7461d65be6b5599c613f3257d03d",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Autriche": {
+      "text": "l’Autriche",
+      "src": "/lib/audio/vocabulaire/fle/4eef5ab1d6bbf68f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YmaaU0Am040WFvTd9kq9",
+      "sha256": "4eef5ab1d6bbf68f85b8caee0c736d5573d75ed4a38ba96bfea0b9dae3d92017",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Croatie": {
+      "text": "la Croatie",
+      "src": "/lib/audio/vocabulaire/fle/403ea26bb9cabc45-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "a2sqwP5ll6TLSxAh76eF",
+      "sha256": "403ea26bb9cabc45cfc2484803c9794bd5b8c3486f739db90a6535cc5a7dc60e",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Colombie": {
+      "text": "la Colombie",
+      "src": "/lib/audio/vocabulaire/fle/a72b15c8dc0bcc76-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tCYBuMcS1RUQH8Ss6ZKW",
+      "sha256": "a72b15c8dc0bcc76c1e2faeb71683652c8f4dc72ccfe3f6f0fa33638f9a58851",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Danemark": {
+      "text": "le Danemark",
+      "src": "/lib/audio/vocabulaire/fle/884d2f41af71bcf9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tq9QVuRT89h8v5ER0muR",
+      "sha256": "884d2f41af71bcf98740ef8b5f250df0494ab60ba85c9038b5db22340e1e58ef",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
