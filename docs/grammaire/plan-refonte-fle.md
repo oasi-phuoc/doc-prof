@@ -123,6 +123,12 @@ Partir d’un besoin concret, laisser l’autre personne réagir, puis aboutir �
 
 Chaque rôle apporte une information utile. L’élève peut ensuite rejouer la scène avec une contrainte différente. Vérifier ensemble les cartes de rôle, le script, la durée de l’audio et la place du dialogue dans le corrigé imprimé avant de valider la fiche.
 
+### Connexion à ElevenLabs
+
+Le SDK officiel est installé par `npm ci`. Dans les secrets de l’environnement cloud, associer `ELEVENLABS_API_KEY` au seul domaine `api.elevenlabs.io`. Garder cette clé hors du dépôt, des variables publiques `VITE_*` et des fiches. Avec Node 24.5 ou plus récent, lancer `npm run elevenlabs:check` pour vérifier la connexion. La commande demande uniquement la liste des modèles par `GET /v1/models`. Le droit de lecture des modèles suffit pour ce contrôle. Aucun texte à prononcer n’est transmis.
+
+La génération de nouvelles pistes est en attente. Avant toute reprise, contrôler la disponibilité de la version V4 dans la liste du compte et utiliser l’identifiant exact retourné par l’API. Si elle est absente, conserver les audios existants.
+
 ### Interprétation et génération avec ElevenLabs V4
 
 - Générer les pistes avec **ElevenLabs V4**. Choisir une voix francophone distincte par rôle et conserver la même voix pour un personnage récurrent. Alterner les duos, âges, timbres et accents au fil des fiches. Privilégier les voix romandes disponibles et intelligibles, sans accent forcé.

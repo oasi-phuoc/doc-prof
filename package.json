@@ -86,6 +86,7 @@
     "test:grammar:family-completion": "node scripts/test-grammar-family-completion.cjs",
     "test:grammar:family-completion:browser": "node tests/grammar/family-completion-browser.mjs",
     "test:grammar:browser": "node tests/grammar/pagination-browser.mjs",
+    "elevenlabs:check": "node --use-env-proxy --use-system-ca scripts/elevenlabs-check.mjs",
     "audio:index": "node scripts/audio-catalog.mjs",
     "test:audio-catalog": "node --test tests/audio-catalog/catalog.test.mjs",
     "test:audio-catalog:browser": "node tests/audio-catalog/browser.mjs",
@@ -162,6 +163,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
+    "@elevenlabs/elevenlabs-js": "2.85.0",
     "@types/node": "^24.13.3",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.18",
