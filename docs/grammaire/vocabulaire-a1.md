@@ -38,3 +38,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | Leçon | Sous-thèmes | Six mots de départ | Banque entière |
 | --- | ---: | ---: | ---: |
 | A1.1 · Faire connaissance | 3 | 44–47 | 45–49 |
+| A1.2 · Parler de sa famille | 3 | 42–49 | 49 |

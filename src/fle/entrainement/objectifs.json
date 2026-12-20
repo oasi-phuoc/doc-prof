@@ -1,5 +1,8 @@
 {
   "identite": {"goal": "Dire son nom et son âge", "changes": [["Je m’appelle Paul.", "Il", "Il s’appelle Paul."], ["J’ai dix-huit ans.", "Nous", "Nous avons dix-huit ans."]]},
   "nationalites": {"goal": "Accorder être et la nationalité", "changes": [["Il est italien.", "Elle", "Elle est italienne."], ["Je suis suisse.", "Elles", "Elles sont suisses."]]},
-  "metiers": {"goal": "Accorder le métier avec la personne", "changes": [["Il est vendeur.", "Elle", "Elle est vendeuse."], ["Elle est infirmière.", "Ils", "Ils sont infirmiers."]]}
+  "metiers": {"goal": "Accorder le métier avec la personne", "changes": [["Il est vendeur.", "Elle", "Elle est vendeuse."], ["Elle est infirmière.", "Ils", "Ils sont infirmiers."]]},
+  "a1-l02": {"goal": "Choisir le possessif selon le nom", "changes": [["Voici mon frère.", "sœur", "Voici ma sœur."], ["C’est ta mère.", "parents", "Ce sont tes parents."]]},
+  "etatCivil": {"goal": "Accorder être et l’état civil", "changes": [["Ali est marié.", "Eva", "Eva est mariée."], ["Elle est célibataire.", "Ils", "Ils sont célibataires."]]},
+  "parente": {"goal": "Employer mon devant une voyelle et mes au pluriel", "changes": [["Voici ma tante.", "oncle", "Voici mon oncle."], ["Voici mon cousin.", "cousines", "Voici mes cousines."]]}
 }
