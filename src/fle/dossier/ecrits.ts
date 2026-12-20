@@ -85,8 +85,6 @@ const everyday: Record<string, Text> = {
     [["Quand rentre la personne ?","Tard ce soir."],["À quelle heure se lève-t-elle ?","À 8 h."]], "Décris ton matin en trois étapes.", "Je me lève à sept heures. Je me lave. Je pars à huit heures."],
   'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",
     [["Que fait Pia ?","Elle accueille les clients."],["Où est son bureau ?","À droite."]], "Présente une autre personne de l’équipe.", "Voilà Ahmed. Il est patient. Il travaille à l’accueil."],
-  'a1-l13': ["Message du cabinet", "Le médecin est absent lundi. La consultation est déplacée à mercredi matin. Apportez votre carte d’assurance.",
-    [["Quand venir ?","Mercredi matin."],["Quelle carte apporter ?","La carte d’assurance."]], "Demande un autre rendez-vous et explique pourquoi.", "J’ai mal au genou. Je travaille mercredi. Est-ce possible jeudi ?"],
   'a1-l14': ["Avis de retrait", "Votre commande est prête. La pharmacie ferme à dix-huit heures. Montrez ce message au comptoir.",
     [["Où aller ?","À la pharmacie."],["Que montrer ?","Ce message."]], "Demande à une amie de retirer un paquet.", "Ma commande est prête. Peux-tu passer à la pharmacie ? Elle ferme à dix-huit heures."],
   'a1-l15': ["Plan du trajet", "Prends le bus trois devant la poste. Descends au parc. La mairie est juste derrière le parc.",
@@ -120,9 +118,8 @@ export function writing(lesson: Course, unit: string, advanced: boolean): Readin
   const bank = lessonBank('fle-' + lesson.id)!
   const document = bank.reading(bank.firstSituation)
   const scene = bank.situation(bank.firstSituation)
-  const extra = unit === 'a1-l13' ? 'En cas de retard, prévenez le secrétariat par téléphone.' : ''
   return {
-    genre: document.genre, text: [document.text, extra].filter(Boolean).join(' '),
+    genre: document.genre, text: document.text,
     questions: document.questions.slice(0, 5),
     task: lesson.level === 'A1' ? scene.writing : lesson.writing + '. ' + lesson.situation + ' ' + lesson.document,
     model: lesson.level === 'A1' ? scene.writtenModel : lesson.model,

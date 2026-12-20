@@ -4,6 +4,7 @@ import type { card } from '../../vocabulaire/cartes'
 import { lesson10 } from './10'
 import { lesson11 } from './11'
 import { lesson12 } from './12'
+import { lesson13 } from './13'
 
 export type Unit = Lesson & {
   cards: ReturnType<typeof card>[]
@@ -16,6 +17,7 @@ export const units = {
   ...lesson10,
   ...lesson11,
   ...lesson12,
+  ...lesson13,
 }
 
 export const readings = Object.fromEntries(

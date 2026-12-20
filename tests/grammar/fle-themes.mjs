@@ -29,6 +29,10 @@ const themes = [
     ["a1-l12", "Commander à la boulangerie", "la baguette", "la tartelette"],
     ["recette", "Préparer un gâteau", "la farine", "le chocolat"],
   ]],
+  ['13. Chez le médecin', [
+    ["a1-l13", "Dire où on a mal", "le genou", "le ventre"],
+    ["consultation", "Déplacer un rendez-vous médical", "le médecin", "l’infirmière"],
+  ]],
 ]
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] })

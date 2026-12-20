@@ -23,5 +23,15 @@
     "Combien de croissants est-ce que le client achète ?",
     "Quel parfum de tarte est-ce qu’il choisit ?",
     "Pour combien de personnes est-ce que le client demande une tarte au citron ?"
+  ],
+  "tcf-delf-actif-a1-008-01": [
+    "Quel jour est-ce que le rendez-vous était prévu ?",
+    "À quelle heure est-ce que le rendez-vous était prévu ?",
+    "À quelle heure est-ce qu’il faut finalement venir ?"
+  ],
+  "tcf-gram-co-communication-progressive-a1-014-extrait-1": [
+    "Quel rendez-vous le patient choisit-il ?",
+    "Quel cabinet le patient appelle-t-il ?",
+    "Quelle heure propose d’abord la secrétaire pour aujourd’hui ?"
   ]
 }

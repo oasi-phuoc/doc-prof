@@ -259,8 +259,22 @@
   ],
   "a1-l13": [
     [
-      "tcf-ss-a1-s44-co-1",
-      "/lib/audio/tcf/co/vie-quotidienne/cabinet-medical-docteurs-blanc-1.mp3"
+      "tcf-gram-co-communication-progressive-a1-046-extrait-1",
+      "/lib/audio/grammaire/co/communication-progressive-a1/piste-046-extrait-1.mp3"
+    ],
+    [
+      "tcf-gram-co-medecin-piste148-extrait-1",
+      "/lib/audio/grammaire/co/medecin/piste148.mp3"
+    ]
+  ],
+  "consultation": [
+    [
+      "tcf-delf-actif-a1-008-01",
+      "/lib/audio/tcf/co/delf-actif-a1/a1-008-01.mp3"
+    ],
+    [
+      "tcf-gram-co-communication-progressive-a1-014-extrait-1",
+      "/lib/audio/grammaire/co/communication-progressive-a1/piste-014-extrait-1.mp3"
     ]
   ],
   "a1-l14": [

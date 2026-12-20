@@ -22,5 +22,13 @@
       "Pour deux personnes": "/lib/images/fle/dossier/tarte-citron-deux-parts.webp",
       "Pour huit personnes": "/lib/images/fle/dossier/tarte-citron-huit-parts.webp"
     }
+  },
+  "tcf-gram-co-medecin-piste148-extrait-1": {
+    "enonce": "Qu’est-ce qu’elle ne peut plus faire ?",
+    "images": {
+      "Marcher": "/lib/images/fle/dossier/femme-marche-devant-la-bibliotheque.webp",
+      "Lire": "/lib/images/fle/dossier/femme-lit-devant-la-bibliotheque.webp",
+      "Parler": "/lib/images/fle/dossier/femme-discute-devant-la-bibliotheque.webp"
+    }
   }
 }
