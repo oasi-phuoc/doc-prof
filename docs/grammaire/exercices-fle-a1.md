@@ -124,3 +124,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 
 | Leçon | Sous-thèmes | Formats par sous-thème |
 | --- | ---: | ---: |
+| A1.1 · Faire connaissance | 3 | 17 |

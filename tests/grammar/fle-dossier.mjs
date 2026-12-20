@@ -38,17 +38,9 @@ try {
     assert.equal(await listen.getAttribute('href'), qr)
     await listen.click()
     await page.waitForFunction(() => [...document.querySelectorAll('.fle-dossier[data-step="CO"] audio')].some(a=>a.currentTime>0))
-    assert.ok(await lex.locator('.fle-listen a').count() >= (unit === 'metiers' ? 5 : 6))
-    if (unit === 'metiers') {
-      for (const word of ['vendeuse', 'infirmière']) {
-        const button = lex.getByRole('link', { name: 'Écouter · ' + word, exact:true })
-        const url = await button.getAttribute('href')
-        assert.equal(await button.locator('svg').getAttribute('data-audio-url'), url)
-        await button.click()
-        await page.waitForFunction(url => [...document.querySelectorAll('.fle-dossier[data-step="lexique"] audio')]
-          .some(a => new URL(a.src).pathname === new URL(url).pathname && a.currentTime > 0), url)
-      }
-    }
+    assert.equal(await lex.locator('audio, .fle-listen, .fle-codes').count(),0)
+    assert.equal(await lex.locator('figcaption b').count(),6)
+    if (unit === 'metiers') assert.match(await lex.innerText(), /couturière/)
     if (unit === 'nationalites') {
       await part('lexique').locator('img[src$="suisse-voisins.webp"]').waitFor()
       assert.doesNotMatch(await part('CO').innerText(), /métier/)

@@ -1,0 +1,91 @@
+import type { Word } from '../dossier/parcours'
+import { accordEntries } from '../enchante/accords'
+import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
+import entries from './mots.json'
+
+// Découpages contrôlés pour la lecture et la reconstruction écrite.
+const syllables = new Map((
+  'dos-sier at-tes-ta-tion porte-feuille an-ni-ver-saire ca-len-drier an-née pâ-tis-sier cais-sier coif-feur ré-cep-tion-niste ' +
+  'I-ta-lie Es-pagne Por-tu-gal Al-le-magne Bel-gique Ma-roc Tu-ni-sie Al-gé-rie Ca-na-da Ja-pon Bré-sil Sé-né-gal ' +
+  'Tur-quie U-kraine Li-ban Mex-ique Af-gha-nis-tan Al-ba-nie Au-triche Bang-la-desh Ca-me-roun Co-lom-bie Cro-a-tie ' +
+  'Da-ne-mark É-ry-thrée I-rak I-ran Ir-lande Ko-so-vo Ma-li Ni-ge-ria Nor-vège Pa-kis-tan Phi-lip-pines Po-logne ' +
+  'Rou-ma-nie So-ma-lie Sou-dan Sy-rie Viet-nam É-thio-pie'
+).split(' ').map(s => [s.replaceAll('-',''),s.split('-')]))
+
+const meanings = new Map(Object.entries(entries))
+const countries = accordEntries('nationalites')
+const pairs = [
+  ...accordEntries('metiers'),
+  ...['couturier/couturière','serrurier/serrurière','technicien/technicienne','pharmacien/pharmacienne',
+    'chanteur/chanteuse','danseur/danseuse','acteur/actrice','photographe','médecin','urgentiste',
+    'poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
+    'sociable','timide','travailleur/travailleuse','nerveux/nerveuse','rouge','bleu/bleue','jaune',
+    'vert/verte','noir/noire','blanc/blanche','célibataire','fiancé/fiancée','marié/mariée','divorcé/divorcée',
+    'voisin/voisine','cousin/cousine','ami/amie','voyageur/voyageuse','marié/mariée','élève','collègue',
+  ].map(pair => {
+    const [masculine, feminine = masculine] = pair.split('/')
+    return { masculine, feminine }
+  }),
+]
+const feminine = new Set(('année amie épaule invitation enveloppe électricienne ampoule horloge école université écharpe omelette oreille infirmière ambulance ordonnance arrivée avenue autoroute escale armoire averse escalade exposition aquarelle actrice Italie Espagne Allemagne Algérie Inde Ukraine Albanie Autriche Érythrée Irlande Éthiopie').split(' '))
+const either = new Set(['enfant','élève','urgentiste','collègues','après-midi'])
+const mass = new Set('neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire']))
+const noNumber = new Set(['parents','grands-parents','toilettes','lunettes de soleil','devoirs','béquilles','midi','poste','mairie','toux','grippe','fièvre','nausée','douane','sécurité','natation','tennis','escalade','yoga','football','judo','patinage','ciel couvert'])
+const numbers = new Map([
+  ['cheveux','cheveu'],['yeux','œil'],['jumeaux','jumeau'],['gants','gant'],['chaussures','chaussure'],
+  ['baskets','basket'],['cousins','cousin'],['mariés','marié'],['voisins','voisin'],['collègues','collègue'],
+  ['souvenirs','souvenir'],['alliances','alliance'],['produits ménagers','produit ménager'],
+  ['boucles d’oreilles','boucle d’oreille'],['billets de spectacle','billet de spectacle'],
+])
+const irregular = new Map([
+  ['œil','yeux'],['genou','genoux'],['travail','travaux'],['grand-père','grands-pères'],['grand-mère','grands-mères'],
+  ['salle de bains','salles de bains'],['salle à manger','salles à manger'],['boîte aux lettres','boîtes aux lettres'],
+  ['carte d’identité','cartes d’identité'],['carte d’étudiant','cartes d’étudiant'],['permis de séjour','permis de séjour'],
+  ['feuille de papier','feuilles de papier'],['salle de classe','salles de classe'],['chauffeur de bus','chauffeurs de bus'],
+  ['employé de bureau','employés de bureau'],['aide-soignante','aides-soignantes'],['rendez-vous','rendez-vous'],
+  ['terminal','terminaux'],['hôpital','hôpitaux'],['festival','festivals'],['nez','nez'],['feu rouge','feux rouges'],
+  ['chambre double','chambres doubles'],['chambre simple','chambres simples'],['visite guidée','visites guidées'],
+  ['téléphone portable','téléphones portables'],['ordinateur portable','ordinateurs portables'],['tableau blanc','tableaux blancs'],
+  ['carte journalière','cartes journalières'],['passage piéton','passages piétons'],['salade composée','salades composées'],
+])
+function plural(noun: string) {
+  if (irregular.has(noun)) return irregular.get(noun)
+  if (noun.includes('-')) return undefined
+  const [first, ...tail] = noun.split(' ')
+  if (tail.length && !/^(de$|d’|à$|au$|USB$|en$)/.test(tail[0])) return undefined
+  const suffix = /[sxz]$/.test(first) ? '' : /eau$/.test(first) ? 'x' : 's'
+  return [first + suffix,...tail].join(' ')
+}
+
+export const vowel = /[aeiouyàâéèêëïîôöùûüœ]/i
+const elide = (s: string) => /^(?:[aeiouyàâéèêëïîôöùûüœ]|h(?!amster))/.test(s.toLowerCase())
+export function describe(w: Word) {
+  const country = countries.find(e => e.word === w.word)
+  const entry = meanings.get(w.word)
+  const known = country || entry
+  const label = w.word.split(' / ')[0]
+  const prefix = known && label !== 'une heure' && label.match(/^(?:l’|(?:le|la|les|un|une|des) )/)?.[0] || ''
+  const bare = label.slice(prefix.length)
+  const many = prefix === 'les ' || prefix === 'des '
+  const one = many ? numbers.get(bare) : bare
+  const pair = country ?? (known && pairs.find(p => p.masculine === one || p.feminine === one))
+  const job = !prefix && pair && ['couturière','mécanicien','vendeuse','boulanger','infirmière','jardinier'].includes(bare)
+  const noun = !!prefix || job
+  const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && feminine.has(bare)) ||
+    (many && ['chaussures','baskets','alliances','boucles d’oreilles','lunettes de soleil','béquilles','toilettes','Philippines'].includes(bare)) ||
+    (job && pair?.feminine === bare)
+  const gender = !noun || either.has(bare) ? '' : female ? 'féminin' : 'masculin'
+  const definite = !noun ? '' : many ? 'les ' : elide(bare) ? 'l’' : female ? 'la ' : 'le '
+  const indefinite = !noun || country || mass.has(bare) || noNumber.has(bare) || (!gender && prefix === 'l’') ? ''
+    : many ? 'des ' : female ? 'une ' : 'un '
+  const partitive = known && mass.has(bare) ? (elide(bare) ? 'de l’' : female ? 'de la ' : 'du ') : ''
+  const several = noun && one && !mass.has(bare) && !noNumber.has(bare) && !country ? many ? bare : plural(one) : undefined
+  const singular = several && one ? (elide(one) ? 'l’' : female ? 'la ' : 'le ') + one : ''
+  const gloss = country ? 'Pays d’une personne de nationalité ' + country.feminine : entry?.[0] ?? w.clue
+  const phrase = country ? 'Je suis ' + country.masculine + '. Mon pays, c’est ' + prefix + '~.' : entry?.[1]
+  const pieces = bare.includes(' ') ? bare.split(' ') : /^[a-zà-ÿœ]+$/i.test(bare) ? syllables.get(bare) ?? (country ? [] : syllabifyFr(bare)) : []
+  const parts = pieces.length > 1 && pieces.join('') === bare.replaceAll(' ','') ? pieces : []
+  return { ...w, label, bare, prefix, gloss, phrase, parts, gender, definite, indefinite, partitive, pair,
+    singular, plural: several ? 'les ' + several : '' }
+}
+export type Card = ReturnType<typeof describe>

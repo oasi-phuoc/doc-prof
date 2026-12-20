@@ -1,3 +1,4 @@
+import { TrainingOptions } from '../entrainement/Options'
 import { useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -132,6 +133,16 @@ export function Reglages({ lesson, unit, options, update }: {
   lesson: Course, unit: string, options: Options, update: (next?: Options) => void
 }) {
   const { part, step } = options
+  if (options.training) {
+    const words = options.words ?? vocabulary(lesson,unit)
+    return <>
+      <TrainingOptions options={options} words={words} update={update} unit={unit}/>
+      {options.training.subject === 'vocabulaire' && <WordEditor lesson={lesson} unit={unit}
+        words={words} change={words => update({...options,words})}/>}
+      {!step && <button type="button" className="button secondary" onClick={() => update({part:'all',words:options.words})}>Dossier du sous-thème</button>}
+      <button type="button" className="button secondary" onClick={() => update()}>Activités individuelles</button>
+    </>
+  }
   const all = part === 'all'
   const steps = step ? plan(lesson, unit, { ...options, part:'all' }) : []
   return <>

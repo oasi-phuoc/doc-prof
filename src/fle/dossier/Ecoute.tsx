@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AudioQr } from '@/components/item-view/AudioQr'
 import { soutienAudioAbsoluteUrl } from '@/francais/soutien/audio'
-import { audioMot, pistesMots } from '../vocabulaire/voix'
 import './ecoute.css'
 
 let active: HTMLAudioElement | undefined
@@ -35,15 +34,4 @@ export function Ecoute({ src, label }: { src?: string, label: string }) {
     <audio ref={player} preload="none" src={src} onPlay={() => play(true)} onPause={() => play(false)} onEnded={() => play(false)}/>
     {error && <span className="no-print" role="alert">Audio indisponible</span>}
   </span>
-}
-
-export function EcouteMot({ src, label }: { src?: string, label: string }) {
-  return <Ecoute src={audioMot(label, src)} label={label}/>
-}
-
-export function WordCodes({ words }: { words?: string[][] }) {
-  const tracks = pistesMots(words ?? [])
-  if (!tracks.length) return null
-  return <div className="fle-codes">{tracks.map(([label,,src]) =>
-    <div key={label}><Ecoute src={src} label={label}/><span>{label}</span></div>)}</div>
 }

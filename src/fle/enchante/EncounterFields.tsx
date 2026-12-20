@@ -1,7 +1,6 @@
 import recordings from './recordings.json'
 import { useEffect, useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
-import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
 import { randomSeed } from '@/math/rng'
 import { bankOf, sample, type Draw, type Selection } from './bank'
 import { isPilotPage, nextPerson, personFor, spellingScript } from './inscription'
@@ -104,7 +103,7 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
   const player = useRef<HTMLAudioElement>(null)
   const [stopMessage, setStopMessage] = useState(0)
   const [stopModel, setStopModel] = useState(0)
-  const { drawSelection, images, message, practiceRows, reading, supports, situation, questionRow } = bankOf(draw)
+  const { drawSelection, message, practiceRows, reading, supports, situation, questionRow } = bankOf(draw)
   const { exercise, selection, avoir } = draw
   const { rows, id } = selection
   const profile = personFor(id)
@@ -138,10 +137,6 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
       }, compact)}
     {!otherKey && <>
       {rows && <RowFields rows={rows} prompts={prompts} label={label} compact={compact} onChange={next => onChange({ rows: next })}/>}
-      {exercise === 'words' && rows && <FleWordAudio key={rows.join('-')} words={rows.map(i => {
-        const item = images[i]!
-        return [item.word, item.image, item.audio]
-      })}/>}
       {exercise === 'spelling' && profile && <Listen key={id} text={spellingScript(nextPerson(profile))}/>}
       {selection.CO && <Listen key={id + '-' + stopMessage} text={message(id).text} onStart={() => {
         player.current?.pause()

@@ -8,14 +8,15 @@ import { plan, unitFor, wordBank, type Options, type Step } from './parcours'
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
-  const { words, advanced, track } = settings ?? {}
-  const options = { words, advanced, track, group: randomSeed(), part: 'all' } as const
+  const { words, advanced, track, training } = settings ?? {}
+  const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, fleDossier: { ...options, part: step.part, step },
   }))
 }
 
 export function stepId(step: Step) {
+  if (step.session) return step.part + '-session-' + step.session.tasks.map(t => t.id + '.' + t.batch).join('-')
   return step.part + '-' + (step.map ? 'map' : step.practice ?? step.index)
 }
 
@@ -46,6 +47,26 @@ export function editDossier(pages: PageConfig[], index: number, next: Options) {
   const resized = next.words !== before.words
   const linked = (p: PageConfig) => p.fleDossier?.group === before.group && p.fleDossier?.step &&
     p.exerciseType === source.exerciseType && p.topic === source.topic
+  if (before.training && next.training) {
+    const group = pages.filter(linked)
+    const steps = plan(lesson, unit, next)
+    const activeId = stepId(before.step)
+    const saved = new Map(group.map(p => [stepId(p.fleDossier!.step!),p]))
+    const rebuilt = steps.map(step => {
+      const old = saved.get(stepId(step))
+      return { ...(old ?? {...source,extraBlocks:undefined}), fleDossier:{
+        ...next, step, draw:old?.fleDossier?.draw, draws:undefined,
+      }}
+    })
+    let cursor = 0
+    const result = pages.flatMap(page => {
+      if (!linked(page)) return [page]
+      const start = cursor++
+      return rebuilt.slice(start,cursor === group.length ? rebuilt.length : cursor)
+    })
+    const current = rebuilt.find(p => stepId(p.fleDossier.step) === activeId) ?? rebuilt[Math.min(group.indexOf(source),rebuilt.length-1)]
+    return {pages:result,index:result.indexOf(current)}
+  }
   const shared = {
     ...(resized && { words: next.words }),
     ...(next.track !== before.track && { track: next.track }),

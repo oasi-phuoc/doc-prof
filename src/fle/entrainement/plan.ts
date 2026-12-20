@@ -1,0 +1,74 @@
+import type { Step, Word } from '../dossier/parcours'
+import { catalogue, selection, type Training, type Session } from './catalogue'
+import { describe, vowel, type Card } from './lexique'
+import targets from './objectifs.json'
+
+export const objectives = new Map(Object.entries(targets))
+export const initial = (c: Card) => c.bare[0].toLowerCase()
+const different = (cards: Card[], key: (c: Card) => string) =>
+  cards.filter((c,i) => cards.findIndex(w => key(c) === key(w)) === i)
+
+function accepts(c: Card, id: number) {
+  switch (id) {
+    case 1: case 9: case 46: return c.image
+    case 5: case 6: case 7: case 8: case 10: case 41: return c.image
+    case 3: case 16: case 18: return c.parts.length
+    case 17: return new Set(c.parts).size > 1
+    case 11: case 12: case 15: case 47: return c.gloss
+    case 19: case 24: return /^[\p{L}]{3,}$/u.test(c.bare) && new Set(c.bare).size > 1
+    case 20: return c.label.includes(' ')
+    case 21: return vowel.test(c.bare)
+    case 22: return [...c.bare].some(x => /\p{L}/u.test(x) && !vowel.test(x))
+    case 23: return c.bare.length > 2
+    case 26: return c.definite
+    case 27: case 28: return c.indefinite
+    case 29: return c.gender
+    case 30: return c.partitive
+    case 31: case 32: return c.pair
+    case 33: case 34: return c.singular && c.plural
+    case 35: return c.gender || c.pair
+    case 36: case 38: case 39: case 49: return c.phrase
+    case 37: return c.phrase && c.image
+    case 43: return c.prefix || c.indefinite
+    default: return true
+  }
+}
+export function batches(all: Card[], id: number) {
+  let cards = all.filter(c => accepts(c,id))
+  if ([6,7,8,9,10,46].includes(id)) cards = different(cards, c => c.image!)
+  if (id === 15) cards = different(cards, c => c.gloss!)
+  if (id === 16) cards = different(different(cards, c => c.parts[0]), c => c.parts.slice(1).join(''))
+  if (id === 13) {
+    const groups = different(cards,initial).map(c => cards.filter(w => initial(w) === initial(c)))
+    return groups.flatMap((g,i) => g.length < 2 || groups.length < 2 ? [] : [[g[0],g[1],groups[(i+1)%groups.length][0]]])
+  }
+  if (id === 14 && new Set(cards.map(c => vowel.test(initial(c)))).size < 2) return []
+  if (id === 50) return cards.length ? [cards] : []
+  const min = [6,7,8,9,10,14,15,16,20,44,46,49].includes(id) ? 2 : 1
+  if (cards.length < min) return []
+  const size = [36,37,38,39,40,49].includes(id) || cards.some(c => c.word.length > 26) ? 4 : 6
+  const groups = Array.from({length:Math.ceil(cards.length/size)}, (_,i) => cards.slice(i*size,i*size+size))
+  if (groups.length > 1 && groups.at(-1)!.length < min) groups.at(-1)!.unshift(groups.at(-2)!.pop()!)
+  return groups
+}
+
+export function trainingPlan(words: Word[], training: Training): Step[] {
+  const part = training.subject
+  const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
+  const stages = catalogue(part).map(({titles}) => titles.map(({id}) => ({
+    id, count: part === 'grammaire' ? 1 : batches(cards,id).length,
+  })).filter(t => t.count))
+  const ids = selection(training, stages.flat().map(t => t.id))
+  const sessions: Session[] = []
+  stages.forEach((tasks,stage) => {
+    const active = tasks.filter(t => ids.includes(t.id))
+    for (let batch = 0; batch < Math.max(...active.map(t => t.count)); batch++) {
+      const tasks = active.filter(t => batch < t.count).map(({id}) => ({id,batch}))
+      for (let i = 0; i < tasks.length; i += 2) {
+        // Garder le modèle hors des pages de rappel.
+        sessions.push({stage, tasks:tasks.slice(i,i+2)})
+      }
+    }
+  })
+  return sessions.map((session,index) => ({part, index, count:sessions.length, session}))
+}

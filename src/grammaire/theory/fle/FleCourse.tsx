@@ -1,6 +1,6 @@
 import { accordPages, accordTitles, accordTopics, accordViews, type Accord, type AccordPage } from '@/fle/enchante/accords'
 import { lessonBank, skills as encounterSkills, type Draw, type Exercise } from '@/fle/enchante/bank'
-import { vocabularyAudio, vocabularySection, isVocabularyPage, isLexicon, hasVocabulary, type VocabularyPage } from '@/fle/vocabulaire'
+import { vocabularySection, isVocabularyPage, isLexicon, hasVocabulary, type VocabularyPage } from '@/fle/vocabulaire'
 import { healthActivities } from '@/fle/health'
 import { schoolActivities } from '@/fle/school'
 import type { LessonActivity } from '@/fle/lesson-activity'
@@ -13,7 +13,6 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { courses, pages, partsFor, sequence, type Course, type Page, type Sheet } from './course'
 import { FlePage } from './FlePage'
-import { FleWordAudio } from './FleWordAudio'
 import { FleBank } from './FleBank'
 import { grammarChoices, skills, type FleChoice } from './banks'
 import type { GrammarSkill } from '../../exercises/skill-banks'
@@ -317,8 +316,6 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
                 ...current, selection, seed: renew ? randomSeed() : current.seed,
               } }))
             }} />}
-            {isLexicon(page) && <FleWordAudio key={page} words={vocabularyAudio[page] ?? []} />}
-            {!current && page === 'words' && <FleWordAudio key={lesson.id} words={lesson.words} />}
             {isQuestion(page) && <button type="button" aria-pressed={showAnswers} onClick={() => setCorrection(!correction)}>
               {showAnswers ? 'Voir la fiche élève' : 'Voir le corrigé'}
             </button>}

@@ -1,3 +1,4 @@
+import { TrainingPage } from '../entrainement/Fiche'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { isTask, tasks } from './pratique'
 import { Support } from './Support'
@@ -28,6 +29,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
   const first = chapter(unit)
   const { draw } = options
   const words = options.words?.length ? options.words : vocabulary(lesson, unit)
+  if (face.session && options.training && first) return <TrainingPage face={face} correction={correction} chapter={first} words={words}/>
   const list = words.slice(index * wordsPerPage, (index + 1) * wordsPerPage)
   const recap = words.map(w => w.word).join('　·　')
   const name = first?.title ?? lesson.title

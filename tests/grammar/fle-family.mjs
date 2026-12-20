@@ -32,9 +32,8 @@ try {
       await pick('Thème', '15. Mon corps')
       await pick('Sous-thème', '2. Les parties du visage')
       await sheet.locator('[data-family="faceWords"]').waitFor()
-      await page.getByRole('button', { name: /le menton/ }).first().click()
-      await page.waitForFunction(() => [...document.querySelectorAll('.fle-word-audio audio')]
-        .some(audio => audio.src.endsWith('/menton.mp3') && audio.readyState >= 2))
+      assert.match(await sheet.innerText(), /menton/)
+      assert.equal(await sheet.locator('.fle-listen, .fle-codes, audio').count(),0)
       await pick('Thème', '2. Parler de sa famille')
     }
     await page.getByRole('button', { name: 'Guide et dossier de la leçon' }).click()

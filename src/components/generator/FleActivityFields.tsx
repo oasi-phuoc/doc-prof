@@ -1,3 +1,4 @@
+import { objectives } from '@/fle/entrainement/plan'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { individualVocabulary, selectedWords } from '@/fle/dossier/worksheet'
 import { Reglages, WordEditor } from '@/fle/dossier/Reglages'
@@ -9,10 +10,9 @@ import { lazy, Suspense, useState } from 'react'
 import { fleActivity, fleTypes, type FleActivity } from '@/fle/catalog'
 import { lessonActivities, fleTypeDefaults } from '@/fle/curriculum'
 import { lessonSupplements, supplementDefaults } from '@/fle/grammar'
-import { vocabularyAudio, vocabularySection, isVocabularyPage, isLexicon, hasVocabulary } from '@/fle/vocabulaire'
+import { vocabularySection, isVocabularyPage, hasVocabulary } from '@/fle/vocabulaire'
 import { fleResources } from '@/fle/generate'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
-import { FleWordAudio } from '@/grammaire/theory/fle/FleWordAudio'
 import type { ExerciseBlock, MathItem } from '@/math/types'
 import { SelectBox } from './SelectBox'
 import { applyType, clearLibreContentFreeze } from './page-helpers'
@@ -131,7 +131,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       const target = lessonTypes.find(t => t.accord === value) ?? lessonTypes.find(t => unitFor(t) === value)
       if (!target || (!selectedActivity && unit === value) || !canReplaceActivitySupport(block)) return
       const previous = block.fleDossier
-      update({ ...applyType(target, block), fleDossier: previous && !previous.view ? { part: previous.part, advanced: previous.advanced } : undefined })
+      update({ ...applyType(target, block), fleDossier: previous && !previous.view ? { part: previous.part, advanced: previous.advanced, training: previous.training } : undefined })
     }}>
       {units.map(([id,title], i) => <option key={id} value={id}>{i+1}. {title}</option>)}
       {!block.fleDossier && Array.from(linkedGroups, ([id, label]) => <option key={id} value={id}>{label}</option>)}
@@ -143,6 +143,10 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   </>
   return <>
     {subtheme}
+    {lesson !== 'B1' && lesson.level === 'A1' && objectives.has(unit) && <>
+      <button type="button" className="button secondary" onClick={() => configure({part:'vocabulaire',words:chosenWords,training:{subject:'vocabulaire'}})}>Parcours de vocabulaire</button>
+      <button type="button" className="button secondary" onClick={() => configure({part:'grammaire',training:{subject:'grammaire'}})}>Parcours de grammaire</button>
+    </>}
     {lesson !== 'B1' && !selectedActivity && <>
       <button type="button" className="button secondary" onClick={() => configure({part:'lexique',words:chosenWords})}>Modifier les mots à apprendre</button>
       <button type="button" className="button secondary" onClick={() => configure({part:'all',words:chosenWords})}>Dossier du sous-thème</button>
@@ -191,7 +195,6 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     {individual && lesson !== 'B1' && <WordEditor key={unit} lesson={lesson} unit={unit}
       words={individual.words ?? defaultWords(lesson,unit)}
       change={words => configure({ ...individual, words })}/>}
-    {!individual && vocabularyPage && isLexicon(vocabularyPage) && <FleWordAudio key={vocabularyPage} words={vocabularyAudio[vocabularyPage] ?? []} />}
     {draw && <EncounterFields draw={draw} otherKey={selected?.key}
       other={choices.map(c => ({ value: c.key, label: c.kind === 'grammar' ? c.bank.label : c.support.label }))}
       onOther={key => replace(key)} onChange={(selection, renew) => replace(undefined, selection, renew)} />}
@@ -219,7 +222,6 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         <option value="true-false">Vrai ou faux</option>
       </SelectBox>}
     {tracks.map((src, i) => <audio key={src} controls preload="none" src={src} style={{ width: '100%' }} aria-label={`Écoute ${i + 1}`} />)}
-    {!source && !selectedActivity && !draw && activity.kind === 'page' && activity.page === 'words' && <FleWordAudio key={activity.topic} words={activity.lesson.words} />}
     {(lesson !== 'B1' || !grammar) && <>
       <button type="button" className="button secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
         {lesson === 'B1' ? 'Rechercher un support' : 'Guide et dossier de la leçon'}

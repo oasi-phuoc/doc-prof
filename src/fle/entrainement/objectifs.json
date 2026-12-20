@@ -1,0 +1,5 @@
+{
+  "identite": {"goal": "Dire son nom et son âge", "changes": [["Je m’appelle Paul.", "Il", "Il s’appelle Paul."], ["J’ai dix-huit ans.", "Nous", "Nous avons dix-huit ans."]]},
+  "nationalites": {"goal": "Accorder être et la nationalité", "changes": [["Il est italien.", "Elle", "Elle est italienne."], ["Je suis suisse.", "Elles", "Elles sont suisses."]]},
+  "metiers": {"goal": "Accorder le métier avec la personne", "changes": [["Il est vendeur.", "Elle", "Elle est vendeuse."], ["Elle est infirmière.", "Ils", "Ils sont infirmiers."]]}
+}

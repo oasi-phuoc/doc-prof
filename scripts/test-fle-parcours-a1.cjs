@@ -1,0 +1,93 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const {root,load} = require('./gattegno-loader.cjs')
+const {courses} = load(root+'/src/grammaire/theory/fle/course')
+const {fleTypes} = load(root+'/src/fle/catalog')
+const {plan,unitFor,unitTitles,vocabulary,wordBank,chapter} = load(root+'/src/fle/dossier/parcours')
+const {dossierPages,editDossier,stepId,redrawDossier} = load(root+'/src/fle/dossier/worksheet')
+const {objectives} = load(root+'/src/fle/entrainement/plan')
+const {describe} = load(root+'/src/fle/entrainement/lexique')
+const {presets} = load(root+'/src/fle/entrainement/catalogue')
+const React = require('react')
+const {renderToStaticMarkup} = require('react-dom/server')
+const {Dossier} = load(root+'/src/fle/dossier/Dossier')
+
+const ids = steps => [...new Set(steps.flatMap(s => s.session.tasks.map(t => t.id)))]
+const range = a => Math.min(...a) === Math.max(...a) ? a[0] : Math.min(...a)+'–'+Math.max(...a)
+const target = Number(process.argv[2])
+const checked = new Set()
+const coverage = new Set()
+for (const l of courses.filter(l => l.level === 'A1' && (!target || l.n===target))) {
+  const topic = 'fle-'+l.id
+  const units = unitTitles(topic)
+  if (!target && !objectives.has(units[0][0])) continue
+  const short = [], full = []
+  for (const [unit] of units) {
+    const activity = fleTypes.find(t => t.topic===topic && unitFor(t)===unit)
+    assert.ok(activity,unit)
+    checked.add(unit)
+    const goal = objectives.get(unit)
+    assert.equal(goal.changes.length,2)
+    assert.ok(goal.changes.every(([a,b,c]) => a && b && c && a!==c))
+    assert.ok(chapter(unit).exercises.every(([p,a,b]) => p.split('…').length===2 && a && b && a!==b))
+    const bank = wordBank(l,unit)
+    for (const w of bank.map(describe)) {
+      assert.ok(w.gloss && w.phrase?.split('~').length===2,unit+' · '+w.label)
+      if (w.parts.length) assert.equal(w.parts.join(''),w.bare.replaceAll(' ',''))
+      if (w.image) assert.match(w.image,/\.webp$/)
+      for (const path of [w.image,w.audio].filter(Boolean)) assert.ok(fs.existsSync(root+'/public'+path),path)
+    }
+    const render = part => renderToStaticMarkup(React.createElement(Dossier,{
+      lesson:l, correction:false, face:{...plan(l,unit,{part})[0],unit,options:{part}},
+    }))
+    const lexicon = render('lexique')
+    assert.doesNotMatch(lexicon,/fle-listen|<audio|fle-codes/)
+    for (const w of vocabulary(l,unit)) assert.ok(lexicon.includes(w.word),w.word)
+    assert.match(render('CO'),/fle-listen/)
+    for (const subject of ['vocabulaire','grammaire']) {
+      const options = {part:subject,training:{subject}}
+      const steps = plan(l,unit,options)
+      const formats = ids(steps)
+      assert.equal(new Set(steps.map(stepId)).size,steps.length)
+      assert.ok(steps.every((s,i) => !i || s.session.stage>=steps[i-1].session.stage))
+      if (subject==='grammaire') assert.equal(formats.length,17)
+      else {
+        short.push(formats.length)
+        const all = ids(plan(l,unit,{...options,words:bank}))
+        full.push(all.length)
+        for (const id of all) coverage.add(id)
+        assert.ok(formats.length>=10)
+      }
+      for (const preset of Object.keys(presets[subject])) {
+        const selected = ids(plan(l,unit,{...options,training:{subject,preset}}))
+        assert.ok(selected.length && selected.every(i=>formats.includes(i)))
+        if (parseInt(preset)) assert.equal(selected.length,Math.min(parseInt(preset),formats.length))
+      }
+      const pages = dossierPages({topic,exerciseType:activity.id},l,unit,options)
+      assert.equal(pages.length,steps.length)
+      const first = pages[0].fleDossier
+      const after = editDossier([...pages,{topic:'autre'}],0,{...first,training:{subject,ids:[formats[0]]}})
+      assert.equal(after.pages.length,2)
+      assert.equal(after.pages[1].topic,'autre')
+      const fresh = redrawDossier(first,285,0)
+      assert.notEqual(fresh.draw,first.draw)
+      for (const step of steps) {
+        for (const correction of [false,true]) {
+          const face = {...step,unit,options:{...options,draw:7}}
+          const markup = renderToStaticMarkup(React.createElement(Dossier,{lesson:l,face,correction}))
+          assert.equal(markup.includes('Corrigé ·'),correction)
+          assert.doesNotMatch(markup,/fle-listen|<audio|fle-codes|undefined|NaN|<img[^>]+src=""/)
+          assert.equal((markup.match(/data-format=/g)||[]).length,step.session.tasks.length)
+        }
+      }
+    }
+  }
+  console.log('| A1.'+l.n+' · '+l.title+' | '+units.length+' | '+range(short)+' | '+range(full)+' |')
+}
+assert.ok(checked.size)
+if (!target) {
+  assert.equal(checked.size,objectives.size)
+  if (checked.size===81) assert.equal(coverage.size,50)
+}
+const custom = describe({word:'xylophone'})
+assert.ok(!custom.singular && !custom.pair && !custom.audio && !custom.definite)

@@ -56,12 +56,7 @@ try {
   await click('Imprimer le guide et le corrigé du parcours')
   await dialog.locator('[data-printed="10"][data-script="true"]').waitFor()
   await click('Vocabulaire')
-  await dialog.getByRole('button', { name: /l’alphabet/ }).click()
-  await dialog.locator('.fle-word-audio audio').evaluate(audio => new Promise((resolve, reject) => {
-    if (audio.readyState >= 2) return resolve()
-    audio.onloadeddata = resolve
-    audio.onerror = () => reject(new Error(audio.src))
-  }))
+  assert.equal(await dialog.locator('.fle-word-audio, .fle-codes').count(),0)
   await choose('Leçon', 'a1-l05')
   assert.equal(await dialog.locator('.fle-word-audio').count(), 0)
   await click('Grammaire')

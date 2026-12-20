@@ -1,3 +1,5 @@
+import type { Training, Session } from '../entrainement/catalogue'
+import { trainingPlan, objectives } from '../entrainement/plan'
 import { fleActivity, fleTypes, type FleActivity } from '../catalog'
 import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
@@ -21,9 +23,9 @@ export type Part = keyof typeof parts
 export type Options = {
   part: Part | 'all', advanced?: boolean, track?: number, words?: Word[],
   group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
-  view?: 'lexique' | 'match' | 'practice',
+  training?: Training, view?: 'lexique' | 'match' | 'practice',
 }
-export type Step = { part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step) {
@@ -206,6 +208,7 @@ export function resizeWords(words: Word[], pool: Word[], count: number) {
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
+  if (options.training && lesson.level === 'A1' && objectives.has(unit)) return trainingPlan(words, options.training)
   const pages = Math.ceil(words.length / wordsPerPage)
   const complete = defaults.every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)

@@ -1,5 +1,3 @@
-import { WordCodes } from '../dossier/Ecoute'
-import { vocabularyAudio } from '.'
 import { Photo } from './FamilyPicture'
 import * as Album from './Album'
 import * as Tenues from './Tenues'
@@ -235,6 +233,5 @@ export function FamilyPageView({ page, correction, lesson }: Answers & { page: F
       <b>{correction && !isLexicon(page) && 'Corrigé'}</b></header>
     <h2>{familyPages[page]}</h2>
     <Content correction={correction} />
-    <WordCodes words={vocabularyAudio[page]}/>
   </article>
 }

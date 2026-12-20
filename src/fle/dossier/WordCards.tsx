@@ -1,4 +1,3 @@
-import { EcouteMot } from './Ecoute'
 import type { Word } from './parcours'
 import { ordered } from './worksheet'
 
@@ -29,7 +28,7 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
         {exercise && ambiguous && w.image && <small>{prompt(w.word)}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+i)}　{correction ?
           <b className="fd-key">{choices.indexOf(w)+1}. {w.word}</b> : '_______'}</figcaption>
-          : <figcaption><div><b>{w.word}</b>{w.note && <p>{w.note}</p>}</div><EcouteMot src={w.audio} label={w.word}/></figcaption>}
+          : <figcaption><div><b>{w.word}</b>{w.note && <p>{w.note}</p>}</div></figcaption>}
       </figure>
     })}</div>
     {exercise && !compact && <section><h3>À deux</h3><p><b>Montrez</b> une image ou un indice. Votre partenaire dit le mot et l’emploie dans une phrase. <b>Changez</b> de rôle.</p></section>}
