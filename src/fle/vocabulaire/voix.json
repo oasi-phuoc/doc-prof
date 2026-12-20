@@ -3243,6 +3243,152 @@
       "levels": [
         "A1"
       ]
+    },
+    "un biscuit": {
+      "text": "un biscuit",
+      "src": "/lib/audio/vocabulaire/fle/659083ac13f62786-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8TCFuQ4hCMaIzBl1llk6",
+      "sha256": "659083ac13f627860c6d32f3a4439717691a9c565fedf7b319d7175adc862ad4",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une salade composée": {
+      "text": "une salade composée",
+      "src": "/lib/audio/vocabulaire/fle/a2b04c23cd0056dd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "EiZGy7SvjdJTex0H4Cky",
+      "sha256": "a2b04c23cd0056dd1042f452206cd30825ed3f54ffd28c4e59c6e80b14a5e358",
+      "credits": 19,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la grenadine": {
+      "text": "la grenadine",
+      "src": "/lib/audio/vocabulaire/fle/5779f3dba6459686-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Mt5aE0QF2aryzQziOVt6",
+      "sha256": "5779f3dba6459686264f47d2c64e847e16f493e18245b62e4c04eacbb65e369a",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un sandwich": {
+      "text": "un sandwich",
+      "src": "/lib/audio/vocabulaire/fle/9d4dd16a4e64192c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NF9NGCDvOryBQSnWlUnE",
+      "sha256": "9d4dd16a4e64192cb5a083d14d1b5a519a5135fdb019229e72a63554d3bd1f89",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une tarte": {
+      "text": "une tarte",
+      "src": "/lib/audio/vocabulaire/fle/10b8c8c5102e8cb2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VGveuIZRYOh3MUEwsKOL",
+      "sha256": "10b8c8c5102e8cb2e206eeffee5533875bb9f40a886ee75c20f53c1154598e76",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un croissant": {
+      "text": "un croissant",
+      "src": "/lib/audio/vocabulaire/fle/bfd79d979b75117c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gzpQM8Tkj8p9AOLs284X",
+      "sha256": "bfd79d979b75117ce2af88baad5c0f43844f4dee75d7f3a706b5177bc6953126",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le chocolat": {
+      "text": "le chocolat",
+      "src": "/lib/audio/vocabulaire/fle/4935c7baa7523ed4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "hHY8YcJ7A0IdfMTDptQ6",
+      "sha256": "4935c7baa7523ed482fa1ce3c386ee038132daf6d7d2d61d43ad54286bf33537",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "l’eau gazeuse": {
+      "text": "l’eau gazeuse",
+      "src": "/lib/audio/vocabulaire/fle/a4a8b5b6e48da872-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "s8BgcCYezH1Ari0Fi0Ts",
+      "sha256": "a4a8b5b6e48da872bb2e50b29e7e09a347d602e1ea4e50898b167a377820f7ff",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une quiche": {
+      "text": "une quiche",
+      "src": "/lib/audio/vocabulaire/fle/2278bef99e8ca551-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "v4jEHCEMJlvozzJ11szl",
+      "sha256": "2278bef99e8ca5513bcfbea81e7d119f3b1bc503ed26f90e653131c2177273ea",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un jus d’orange": {
+      "text": "un jus d’orange",
+      "src": "/lib/audio/vocabulaire/fle/35f3c84bb6684b1f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ycuXcj73d0fM4bu4kWfN",
+      "sha256": "35f3c84bb6684b1f2773c80a8b37885ed8a0b72a7a427ed8fd7855c601d40917",
+      "credits": 15,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
