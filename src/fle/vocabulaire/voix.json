@@ -4827,6 +4827,147 @@
       "levels": [
         "A1"
       ]
+    },
+    "lever la main": {
+      "text": "lever la main",
+      "src": "/lib/audio/vocabulaire/fle/e5947c18bc38dcf7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "35hKx8emU8XO99iGRIk9",
+      "sha256": "e5947c18bc38dcf76d922489e372e9dfdb9ef35365f1f6b2fb6e2ed40cf05822",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une chèvre": {
+      "text": "une chèvre",
+      "src": "/lib/audio/vocabulaire/fle/61c1292d0ce26fbb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5Sg4CUd8bBnPMRgDPdZ1",
+      "sha256": "61c1292d0ce26fbb55fbc84b2a91790277fb7ed79939667a4536a60fcf5782ba",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une poule": {
+      "text": "une poule",
+      "src": "/lib/audio/vocabulaire/fle/4d7ffe0691ad589b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5pRfWlYKbH4pwvTDgWvO",
+      "sha256": "4d7ffe0691ad589b5a61e9b4f4b5d2604217ef242e3fed78efa0ff7615f773e9",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un téléphone portable": {
+      "text": "un téléphone portable",
+      "src": "/lib/audio/vocabulaire/fle/15546bc9ef8dfec6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "CDpFM22rnEl0Hxaxx0R1",
+      "sha256": "15546bc9ef8dfec65b4a988ac084ae3f940af48ba002e943d267de63aa657484",
+      "credits": 21,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un mouton": {
+      "text": "un mouton",
+      "src": "/lib/audio/vocabulaire/fle/f4645cfb53453bc2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "L4GSEHSJgvv41pzCaKPe",
+      "sha256": "f4645cfb53453bc27949ce72fd2dd159441723a2e8a4d3f0b252a6ce1e5632cd",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un canard": {
+      "text": "un canard",
+      "src": "/lib/audio/vocabulaire/fle/15bd954b0429714d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "U4EFzpdlTbKuCiLLeAVG",
+      "sha256": "15bd954b0429714d542af6886ebc65bb92d924375ef55a57012a0f6ed3aa879f",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un livre": {
+      "text": "un livre",
+      "src": "/lib/audio/vocabulaire/fle/7ac7d49d7d6f1170-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UyS42yd4Rt8dX9doE3vq",
+      "sha256": "7ac7d49d7d6f1170a1c37cb8837f14fdda59913d38d41d6a21a47dbe6136c0ab",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un cheval": {
+      "text": "un cheval",
+      "src": "/lib/audio/vocabulaire/fle/faa7263179942789-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cWW2kWN9kvG4r757V9yr",
+      "sha256": "faa7263179942789e52f632de7c045a4f8027e4f66084893bc19e93650268071",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une vache": {
+      "text": "une vache",
+      "src": "/lib/audio/vocabulaire/fle/16164074c5323a9d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dl4C5FJUUUCUN5PT0rUR",
+      "sha256": "16164074c5323a9d77a67bcaccf0d30a14265d9039137e10b425b9136133e678",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une souris": {
+      "text": "une souris",
+      "src": "/lib/audio/vocabulaire/fle/09f4974151833755-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "o3dTPzgBZ3UGsYjsFVyP",
+      "sha256": "09f49741518337551a38c8aba65777d5815f8b1948f2388c7fc8be7c12ba3b39",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
