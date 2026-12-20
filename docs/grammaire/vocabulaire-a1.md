@@ -40,3 +40,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.1 · Faire connaissance | 3 | 44–47 | 45–49 |
 | A1.2 · Parler de sa famille | 3 | 42–49 | 49 |
 | A1.3 · Décrire une personne | 1 | 47 | 47 |
+| A1.4 · Le temps | 3 | 36–47 | 37–48 |

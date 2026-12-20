@@ -5,5 +5,8 @@
   "a1-l02": {"goal": "Choisir le possessif selon le nom", "changes": [["Voici mon frère.", "sœur", "Voici ma sœur."], ["C’est ta mère.", "parents", "Ce sont tes parents."]]},
   "etatCivil": {"goal": "Accorder être et l’état civil", "changes": [["Ali est marié.", "Eva", "Eva est mariée."], ["Elle est célibataire.", "Ils", "Ils sont célibataires."]]},
   "parente": {"goal": "Employer mon devant une voyelle et mes au pluriel", "changes": [["Voici ma tante.", "oncle", "Voici mon oncle."], ["Voici mon cousin.", "cousines", "Voici mes cousines."]]},
-  "portrait": {"goal": "Choisir être ou avoir pour décrire", "changes": [["Elle est grande.", "Elles", "Elles sont grandes."], ["Il a les yeux verts.", "Nous", "Nous avons les yeux verts."]]}
+  "portrait": {"goal": "Choisir être ou avoir pour décrire", "changes": [["Elle est grande.", "Elles", "Elles sont grandes."], ["Il a les yeux verts.", "Nous", "Nous avons les yeux verts."]]},
+  "dateInvitation": {"goal": "Distinguer le jour du mois et de l’année", "changes": [["Je pars en juin.", "3 juin", "Je pars le 3 juin."], ["Le cours commence le 4 mai.", "septembre", "Le cours commence en septembre."]]},
+  "saisons": {"goal": "Choisir la préposition de la saison", "changes": [["Je marche au printemps.", "été", "Je marche en été."], ["Elle court en hiver.", "printemps", "Elle court au printemps."]]},
+  "heureInvitation": {"goal": "Accorder heure et annoncer un rendez-vous", "changes": [["Il est une heure.", "deux", "Il est deux heures."], ["Je viens à dix heures.", "une", "Je viens à une heure."]]}
 }
