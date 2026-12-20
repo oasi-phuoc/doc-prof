@@ -1,5 +1,7 @@
 # Les exercices de grammaire du FLE A1
 
+[Les 17 consignes avec exemples corrigés](catalogue-exercices-a1.md#grammaire) · [Les deux transformations corrigées de chaque sous-thème](exercices-a1-par-sous-theme.md)
+
 Dans le générateur, ouvrir un sous-thème puis **Parcours de grammaire**. L’enseignant peut imprimer le parcours, choisir une séance courte ou ne garder que certains exercices. Les numéros sont stables. Les exemples suivent la notion du sous-thème. Le dossier ordinaire garde sa fiche de grammaire courte.
 
 | Étape | Activités | Ce que fait l’élève |

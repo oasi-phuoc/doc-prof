@@ -2,6 +2,8 @@
 
 Le parcours concerne les 24 leçons et leurs 81 sous-thèmes. La même numérotation et les mêmes verbes de consigne aident les élèves à retrouver leurs habitudes. Une étape peut comporter plusieurs fiches. Le nombre de formats disponibles dépend des mots choisis.
 
+[Les 50 consignes avec conditions et exemples corrigés](catalogue-exercices-a1.md#vocabulaire) · [Formats disponibles avec 12 mots et avec la banque entière](exercices-a1-par-sous-theme.md)
+
 ## Préparer une séance
 
 Dans le générateur, choisir **FLE A1**, le thème et le sous-thème. Ouvrir **Parcours de vocabulaire**, garder les douze mots de départ ou modifier la sélection. Le réglage **Nombre de mots** permet de réduire ou d’augmenter la liste. **Rétablir le lexique** remet les douze cartes. Chaque sous-thème contient aussi des mots de révision. Chaque mot de la banque d’un sous-thème a une illustration WebP distincte, y compris au-delà des douze premières cartes. Le parcours complet propose toutes les activités compatibles dans l’ordre ci-dessous. Pour une séance courte, choisir une durée de travail adaptée, sélectionner des activités et régler les aides. Générer, contrôler le corrigé, puis imprimer. Les dossiers ordinaires, les cartes et les exercices individuels restent disponibles.
