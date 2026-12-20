@@ -1,4 +1,5 @@
 import { Dossier } from '@/fle/dossier/Dossier'
+import { DossierScene } from '@/fle/a2/DossierScene'
 import { isThemePage, themeActivity } from '@/fle/vocabulaire/themes'
 import { Ecoute } from '@/fle/dossier/Ecoute'
 import { isIdentityPage } from '@/fle/vocabulaire/identite'
@@ -93,12 +94,12 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
       </>
     case 'text':
       return <>
-        <p><b>Coche</b> la bonne réponse.</p>
+        <DossierScene lesson={l.id} kind="grammaire"><p><b>Coche</b> la bonne réponse.</p></DossierScene>
         {sheet.qcm.map((row, i) => <Question key={i} n={i + 1} row={row} variant={offset} correction={correction} />)}
       </>
     case 'write':
       return <>
-        <p><b>Écris</b> chaque phrase en entier.</p>
+        <DossierScene lesson={l.id} kind="grammaire"><p><b>Écris</b> chaque phrase en entier.</p></DossierScene>
         {sheet.qcm.map(([prompt, answer], i) => <Box key={i} title={`${i + 1}. ${prompt}`}>
           {correction ? <p>Exemple possible · {prompt.replace('…', answer)}</p> : <WritingLines count={2} />}
         </Box>)}
@@ -110,11 +111,11 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
       return <>
         <p><b>Choisis</b> la réponse adaptée.</p>
         {l.sheets.map((item, i) => <Question key={item.id} row={item.phrases} n={i + 1} variant={offset} correction={correction} />)}
-        <Box title="À deux"><p>{l.roles}</p></Box>
+        <Box title="À deux"><DossierScene lesson={l.id} kind="oral"><p>{l.roles}</p></DossierScene></Box>
       </>
     case 'task':
       return <>
-        <p>{l.situation}</p>
+        {focus === 'PO' ? <DossierScene lesson={l.id} kind="oral"><p>{l.situation}</p></DossierScene> : <p>{l.situation}</p>}
         {focus && ['PE', 'PO'].includes(focus) && <p>{l.audio}</p>}
         {focus && focus !== 'CE' && <p className="fle-document">{l.document}</p>}
         {(!focus || focus === 'CO') && <Box title="1. Compréhension orale">

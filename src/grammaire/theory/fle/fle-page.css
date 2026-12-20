@@ -26,6 +26,10 @@
 .fle-activity .fle-pictures { display: grid; grid-template-columns: repeat(3,1fr); gap: 3mm; }
 .fle-activity figure { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2mm; }
 .fle-activity img { width: 100%; height: 39mm; object-fit: contain; }
+.fle-dossier-scene { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 5mm; break-inside: avoid; }
+.fle-activity .fle-dossier-scene img { height: 46mm; min-width: 0; }
+.fle-activity.fle-dossier .fle-dossier-scene img { height: 53mm; }
+.fle-activity:is(.fle-text, .fle-write):has(.fle-dossier-scene) { gap: 5mm; }
 .fle-activity.fle-words img { height: 48mm; }
 .fle-activity .fle-line { height: 11mm; border-bottom: 1px solid #63378b; }
 .fle-activity .fle-document { padding: 2mm 4mm; border: 1px solid #243956; border-radius: 2mm; background: #f0f6fb; margin: 2mm 0; }

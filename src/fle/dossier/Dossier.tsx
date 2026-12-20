@@ -9,6 +9,7 @@ import { chapter, parts, vocabulary, type Face, type Word } from './parcours'
 import { writing } from './ecrits'
 import { listening } from './ecoutes'
 import { Ecoute } from './Ecoute'
+import { DossierScene } from '../a2/DossierScene'
 import './dossier.css'
 
 function Lines({ count = 1 }: { count?: number }) {
@@ -121,7 +122,9 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       </>
       case 'grammaire': return <>
         <h2>{first ? first.heading : sheet.titre}</h2>
-        <p>Choisis la bonne forme et réécris la phrase.</p>
+        <DossierScene lesson={unit} kind="grammaire">
+          <p>Choisis la bonne forme et réécris la phrase.</p>
+        </DossierScene>
         <Questions correction={correction} rows={(first?.exercises ?? sheet.qcm).map(([prompt, answer, ...rest], i) => {
           const choices = [...rest]
           choices.splice((i + 1) % (rest.length+1), 0, answer)
@@ -149,7 +152,8 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <p>Réponds à partir du texte.</p><Questions rows={reading.questions} correction={correction}/>
       </>
       case 'PO': return <>
-        <h2>On joue la situation</h2><p className="fd-note">{scene}</p>
+        <h2>On joue la situation</h2>
+        <DossierScene lesson={unit} kind="oral"><p className="fd-note">{scene}</p></DossierScene>
         {first ? first.roles.map((role, i) => <section key={i}><h3>Rôle {'AB'[i]}</h3><p>{role}</p></section>)
           : <section><h3>À deux</h3><p>{lesson.roles}</p></section>}
         <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && first?.dialogue) && <Lines count={4}/>}</section>

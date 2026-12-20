@@ -673,6 +673,24 @@ for (const [level, directory, minimum] of [
     for (const { id } of bank.supports('task')) paths.add(bank.situation(id).image)
   }
   if (level === 'A2') {
+    const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+    const scenes = require('../src/fle/a2/dossier-images.json')
+    for (const [id, titles] of Object.entries(scenes)) {
+      const lesson = courses.find(c => c.id === id && c.level === level)
+      assert.ok(lesson, id)
+      for (const [kind, part] of [['grammaire', 'grammaire'], ['oral', 'PO']]) {
+        const src = directory + id.slice(3) + '-' + kind + '.webp'
+        assert.ok(titles[kind], src)
+        assert.equal(gallery.get(src)?.label, titles[kind], src)
+        paths.add(src)
+        const face = { unit: id, part, index: 0, count: 1, options: { part } }
+        for (const correction of [false, true]) {
+          const html = renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
+          assert.ok(html.includes('src="' + src + '"'), src)
+          assert.equal((html.match(/<img /g) || []).length, 1, id)
+        }
+      }
+    }
     const words = Object.values(require('../src/fle/a2/words.json'))
     const images = new Set(words.map(([image]) => image))
     assert.equal(images.size, words.length)
