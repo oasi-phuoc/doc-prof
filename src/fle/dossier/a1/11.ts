@@ -1,3 +1,4 @@
+import type { Task } from '../pratique'
 import { card, illustrated } from '../../vocabulaire/cartes'
 import type { Unit } from './index'
 
@@ -177,4 +178,137 @@ export const lesson11 = {
       ],
     ],
   },
+  'marche': {
+    title: "Les fruits et les légumes",
+    cards: [
+      illustrated('carotte', 'legumes/carotte'),
+      illustrated('tomate', 'legumes/tomate'),
+      illustrated('poire', 'fruits/poire'),
+      illustrated('pomme', 'fruits/pomme'),
+      illustrated('fraise', 'nourriture/fraise'),
+      illustrated('banane', 'nourriture/banane'),
+      illustrated('salade-composee', 'aliments/salade-composée'),
+    ],
+    goal: "Je peux acheter au marché.",
+    situation: "Au marché de Sion, tu achètes les fruits et les légumes pour la soupe et le dessert de la classe.",
+    material: "Préparer un panier et des étiquettes avec les prix au kilo.",
+    heading: "Acheter au marché",
+    rule: "Après un kilo, une barquette ou un panier, utilise « de ».",
+    phrases: [
+      ["Vous voulez combien de carottes ?", "Un kilo, merci."],
+      ["Et pour les pommes ?", "Un panier de pommes rouges."],
+      ["Autre chose ?", "Oui, deux poires."],
+    ],
+    exercises: [
+      ["Un kilo … tomates, merci.", "de", "des"],
+      ["Je voudrais … poires.", "trois", "trois de"],
+      ["Vous avez une barquette … fraises ?", "de", "du"],
+      ["Il reste une caisse … bananes.", "de", "des"],
+      ["Je prends … tomates.", "deux", "deux de"],
+    ],
+    practice: [
+      ["Une racine orange.", "la carotte"],
+      ["Un petit fruit rouge avec des graines à l’extérieur.", "la fraise"],
+      ["Un fruit jaune et courbé.", "la banane"],
+      ["Un fruit plus étroit en haut qu’en bas, souvent vert ou jaune.", "la poire"],
+    ],
+    roles: ["Achète deux produits en précisant les quantités.", "Propose un autre fruit et confirme les quantités."],
+    example: "– Bonjour, vous avez des tomates ? – Oui, des rouges et des jaunes.",
+    transfer: "Demande deux produits avec leur quantité.",
+    model: "Je voudrais un kilo de tomates. Et deux barquettes de fraises, merci.",
+    check: ["Je reconnais et je nomme la carotte et la fraise.", "Je sais répondre à la demande « Vous voulez combien de carottes ? »", "Je peux acheter au marché."],
+    readings: [
+      [
+        "Étal du marché",
+        "Les tomates coûtent trois francs le kilo. Les fraises sont en barquettes. Le marché ferme à midi.",
+        [
+          ["Quel est le prix d’un kilo de tomates ?", "Trois francs."],
+          ["Comment sont vendues les fraises ?", "En barquettes."],
+          ["À quelle heure ferme le marché ?", "À midi."],
+        ],
+        "Demande deux produits avec leur quantité.",
+        "Je voudrais un kilo de tomates. Et deux barquettes de fraises, merci.",
+      ],
+      [
+        "Liste de courses",
+        "Pour la salade de fruits, il faut quatre pommes, deux bananes et trois poires. Il y a déjà deux pommes et trois poires dans le panier. Il ne reste aucune banane. Le marché est fermé cet après-midi. Merci de passer avant le repas de midi.",
+        [
+          ["Que veut-on préparer ?", "Une salade de fruits."],
+          ["À quel moment faut-il faire les courses ?", "Le matin."],
+          ["Quels fruits sont déjà en quantité suffisante ?", "Les poires."],
+          ["Que faut-il acheter ?", "Deux pommes et deux bananes."],
+        ],
+        "Écris à la personne qui fait les courses pour expliquer les quantités et l’horaire.",
+        "Il reste trois poires. Nous avons aussi deux pommes. Achète deux autres pommes et deux bananes. Passe ce matin. Le marché ferme à midi.",
+      ],
+    ],
+    dialogue: [
+      "Bonjour, vous avez des tomates ?",
+      "Oui, des rouges et des jaunes.",
+      "Je voudrais un kilo de rouges pour la soupe.",
+      "Et avec ça ?",
+      "Quatre carottes et six poires, s’il vous plaît.",
+      "Je n’ai plus que trois poires.",
+      "Ah, nous sommes six pour le dessert.",
+      "Je peux ajouter trois pommes ?",
+      "Oui, trois poires et trois pommes, merci.",
+      "Je mets les fruits avec les légumes ?",
+      "Non, dans deux sacs différents, s’il vous plaît.",
+      "Voici vos deux sacs. Bonne journée !",
+    ],
+  },
 } satisfies Record<string, Unit>
+
+export const tasks11 = {
+  'marche': {
+    title: "Je complète mon panier",
+    instruction: "La classe prépare une salade et un dessert pour quatre personnes. Regarde le panier avant de faire les achats.",
+    document: [
+      ["Produit", "Il faut", "Dans le panier"],
+      ["Tomates", "6", "2"],
+      ["Carottes", "4", "4"],
+      ["Poires", "4", "1"],
+      ["Pommes", "2", "0"],
+    ],
+    questions: [
+      ["Quels légumes sont déjà en quantité suffisante ?", "Les carottes."],
+      ["Combien de tomates faut-il encore acheter ?", "Quatre."],
+      ["Combien de poires manque-t-il ?", "Trois."],
+      ["Demande les deux fruits au marché.", "Trois poires et deux pommes, s’il vous plaît."],
+    ],
+  },
+  'a1-l11': {
+    title: "Je vérifie les ingrédients",
+    instruction: "À la cantine, tu ne manges ni viande ni poisson. Tu as 12 francs et tu veux un plat et un fruit.",
+    document: [
+      ["Plat", "Ingrédients", "Prix"],
+      ["Salade", "Tomate et jambon", "8 francs"],
+      ["Omelette", "Œufs et fromage", "10 francs"],
+      ["Quiche", "Poisson et légumes", "9 francs"],
+      ["Dessert", "Poire", "2 francs"],
+    ],
+    questions: [
+      ["Quel plat contient du jambon ?", "La salade."],
+      ["Pourquoi ne pas choisir la quiche ?", "Elle contient du poisson."],
+      ["Quel plat convient ?", "L’omelette."],
+      ["Peux-tu aussi prendre une poire ?", "Oui, le repas coûte 12 francs."],
+    ],
+  },
+  'boissons': {
+    title: "Je choisis pour la table",
+    instruction: "Omar préfère une boisson chaude sans lait. Mei veut une boisson froide sans bulles. Tu commandes les deux boissons avec 6 francs.",
+    document: [
+      ["Boisson", "Service", "Prix"],
+      ["Café au lait", "Chaud", "4 francs"],
+      ["Café noir", "Chaud", "3 francs"],
+      ["Eau gazeuse", "Froid", "2 francs"],
+      ["Jus d’orange", "Froid", "3 francs"],
+    ],
+    questions: [
+      ["Que choisir pour Omar ?", "Un café noir."],
+      ["Pourquoi éviter l’eau gazeuse pour Mei ?", "Elle ne veut pas de bulles."],
+      ["Que choisir pour Mei ?", "Un jus d’orange."],
+      ["Combien coûtent les deux boissons ?", "6 francs."],
+    ],
+  },
+} satisfies Record<keyof typeof lesson11, Task>

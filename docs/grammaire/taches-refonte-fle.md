@@ -20,7 +20,7 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 - [x] **A1.8 · Je me couche tôt.** — Les moments de la journée · Les habitudes du matin et du soir · La toilette et les vêtements · Les trois repas · Les activités du quotidien
 - [x] **A1.9 · C’est une collègue sérieuse.** — Outils de bureau · Collègues · Entreprise
 - [ ] **A1.10 · Ça me plaît !** — Couleurs · Matières · Vêtements · Accessoires
-- [ ] **A1.11 · Je suis végétarien !** — Légumes et fruits · Menu · Boissons
+- [x] **A1.11 · Je suis végétarien !** — Légumes et fruits · Menu · Boissons
 - [ ] **A1.12 · Une tarte pour combien ?** — Pain et sandwichs · Viennoiseries · Pâtisserie et gâteaux · Recette et quantités
 - [ ] **A1.13 · Chez le médecin** — Problèmes de santé · Médecins · Centres de soins · Corps humain
 - [ ] **A1.14 · À la pharmacie** — Pharmacie et documents · Médicaments et produits · Blessures
@@ -36,7 +36,6 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 | Leçon | Point de départ | Travail à poursuivre |
 | --- | --- | --- |
 | A1.10 | Essayer un vêtement et choisir un cadeau | Isoler les couleurs et les matières. Distinguer les vêtements des accessoires. |
-| A1.11 | Commander un plat et choisir une boisson | Ajouter les fruits et légumes. Vérifier que la lecture du menu et les boissons ont chacune leurs exercices. |
 | A1.12 | Acheter à la boulangerie et préparer un gâteau | Séparer le pain et les sandwichs, les viennoiseries et les pâtisseries. Conserver le travail sur les quantités. |
 | A1.13 | Expliquer une douleur et déplacer un rendez-vous | Relier les ressources sur le corps aux symptômes, puis distinguer les professionnels et les centres de soins. |
 | A1.14 | Retirer une commande et trouver la pharmacie de garde | Compléter les documents à présenter, le choix des produits et les situations de blessure. |
