@@ -1,3 +1,4 @@
+import { selectedPracticeBank } from '@/grammaire/curriculum/fle-practice'
 import { QuestionPicker } from '@/fle/comprehension/QuestionList'
 import { dossierPool } from '@/fle/comprehension/dossier'
 import { bankPool } from '@/fle/comprehension/resources'
@@ -55,7 +56,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const exercise = settings || source || selectedActivity ? undefined : exerciseOf(activity)
   const selected = settings || source || selectedActivity ? undefined : choices.find(c => c.key === block.fleResourceKey) ?? (exercise ? undefined : choices[0])
   const current = items[0]?.flePage?.encounter
-  const drill = bank && selected?.kind === 'grammar' ? selected.bank : undefined
+  const drill = bank && selected?.kind === 'grammar' ? selectedPracticeBank(selected.bank, block.fleSelection?.drill) : undefined
   const drillRows = drill && items.map(item => drill.units.findIndex(unit => unit.id === item.grammar?.id))
   const draw: Draw | undefined = bank && exercise && (current ?? {
     sheetId: sheet?.id, topic: activity.topic, accord: activity.accord, exercise, selection: bank.drawSelection(exercise, 0, block.fleSelection), seed: 0, avoir: sheet?.id === 'a1-l01-2',

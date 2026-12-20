@@ -48,7 +48,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision}: 
   if (id === 11 || id === 12) {
     const [a,change,b] = changes[cases ? 0 : id-11]
     return <><div className="ft-model">{a}　→　<b>{change}</b></div>
-      {hints && id === 11 && <p>Commence par « {b.split(' ')[0]}… »</p>}
+      {hints && id === 11 && !cases && <p>Commence par « {b.split(' ')[0]}… »</p>}
       <Line long answer={key(b)}/>{cases ? correction && <p>{cases[0].reason}</p> : <Line>Autre exemple</Line>}</>
   }
   if (id === 13 && cases && bank) return <>
@@ -72,14 +72,16 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision}: 
       const sentence = item?.full ?? complete(q,a)
       const good = (draw+i)%2 === 0
       const options = ordered([a,b],draw+i)
+      // Garder un espace après un distracteur non élidé devant une voyelle.
+      const space = a.endsWith('’') && !b.endsWith('’') ? ' ' : ''
       switch (id) {
         case 2: return <Line key={i} answer={key(a)}>{sentence}</Line>
         case 3: return <Line key={i} answer={key(a)}>{q.replace('…','(' + options.join(' / ') + ')')}</Line>
         case 5: return <Line key={i} long answer={key((good ? 'Oui' : 'Non · ' + sentence) + (item ? ' · '+item.reason : ''))}>
           {item?.hint && item.hint + ' → '}
-          {good ? sentence : complete(item?.gap ?? q,b + (a === 'l’' ? ' ' : ''))}{q.match(cuePattern)?.[0]}</Line>
+          {good ? sentence : complete(item?.gap ?? q,b + space)}{q.match(cuePattern)?.[0]}</Line>
         case 6: return <Line key={i} long answer={key(sentence)}>{mix(sentence.split(' '),i+draw).join(' / ')}</Line>
-        case 8: return <Line key={i} long answer={key(sentence)}>{q.split('…')[0]}<b>{b}</b>{a === 'l’' && ' '}{q.split('…')[1]}</Line>
+        case 8: return <Line key={i} long answer={key(sentence)}>{q.split('…')[0]}<b>{b}</b>{space}{q.split('…')[1]}</Line>
         case 9: return <Line key={i} long answer={key(sentence)}>{i+1}.</Line>
         case 15: return <Line key={i} long answer={key(sentence)}>{sentence}</Line>
         default: return <Line key={i} answer={key(a)}>{q.replace('…','________')}</Line>

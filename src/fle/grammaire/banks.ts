@@ -1,3 +1,4 @@
+import { a1Banks, a1Lesson } from './a1'
 import { makeBank, type SituationBank } from './model'
 import { identity } from './identite'
 import { invitations } from './invitations'
@@ -14,6 +15,7 @@ const pronouns = 'Remplace le nom par le, la ou les. Devant une voyelle ou un h 
 const reuse = 'Réponds avec le, la, l’ ou les. Ne répète pas le nom.'
 const past = 'Raconte ce qui s’est passé. Utilise le passé composé avec avoir.'
 const banks = [
+  ...a1Banks,
   makeBank('identite', 'Regarde de qui on parle. Pour le nom, tu peux dire « je m’appelle ». Pour l’âge, dis « j’ai ».', 'Écris une phrase. Tu peux inventer.', identity),
   makeBank('a1-l03', 'Place ne avant le verbe et pas après. Devant une voyelle, ne devient n’. Je viens → Je ne viens pas.', 'Réponds par une phrase avec ne … pas.', invitations),
   makeBank('a2-l04', 'Mets avoir au présent. Ajoute le participe passé du verbe. Je signe → J’ai signé.', past, commune),
@@ -37,4 +39,5 @@ export function lessonSituations(series: string): SituationBank | undefined {
   // La première fiche d’invitations traite les verbes du buffet.
   if (series === 'fle-a1-l03-2') return situationBanks.get('a1-l03')
   if (series === 'fle-a2-l04' || series === 'fle-a2-l12') return situationBanks.get(series.slice(4))
+  return a1Lesson(series.slice(4))
 }

@@ -27,12 +27,29 @@ Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les
 
 Dans **FLE → Grammaire**, choisir la leçon et le sous-thème. En A1 et A2, ouvrir **Choisir et réécrire la phrase** ou sélectionner des activités G01 à G17. La première fiche et les activités sélectionnées ensemble utilisent des situations différentes. En B1.1, ouvrir **Plus-que-parfait** ou **Accord du participe passé**. Les productions admettent d’autres formulations si elles répondent à la question et respectent la consigne grammaticale.
 
-Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. Les dix banques de situations s’ajoutent au travail sur les parcours. La relecture des autres séries spécialisées du catalogue reste suivie dans les lots 2 à 4.
+Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. Les dix banques de situations s’ajoutent au travail sur les parcours. Le bilan A1 figure au lot 2. Les autres niveaux relèvent des lots 3 et 4.
 
 - [x] Contrôler les réponses, les choix, les tirages et les anciennes sélections avec `node scripts/test-fle-grammaire-situations.cjs`.
 - [x] Vérifier les 81 parcours A1 et les 55 parcours A2 avec `node scripts/test-fle-parcours.cjs A1` et `node scripts/test-fle-parcours.cjs A2`.
-- [x] Contrôler l’impression A4 avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage de contrôle couvre 472 pages, fiches élèves et corrigés compris. Aucun débordement ni image manquante. Le nombre de pages du PDF est conforme.
+- [x] Contrôler l’impression A4 avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage initial du lot 1 couvrait 472 pages, fiches élèves et corrigés compris. Aucun débordement ni image manquante. Le nombre de pages du PDF est conforme.
 - [ ] Tester une séance de chaque niveau en classe. Noter les autres réponses pertinentes et les consignes à simplifier.
+
+## Grammaire · Lot 2
+
+**A1 · 24 leçons, 81 sous-thèmes, 4 050 situations.** Le lot 2 ajoute 79 banques de 50 situations aux deux banques A1 du lot 1. Chaque ligne du [tableau des sous-thèmes](exercices-a1-par-sous-theme.md) donne le nombre de situations et deux exemples de transformation avec leur corrigé. Le tableau suit les tirages du générateur.
+
+| Accès | Contenu intégré | Vérification |
+| --- | --- | --- |
+| [Parcours par sous-thème](../../src/fle/grammaire/a1) | 81 banques de 50 situations, une fiche courte et les formats G01 à G17 | Identifiants stables, correction, deux distracteurs, transformation et réponse possible. Les cas du tirage sont répartis entre les formats. |
+| [Fiches de leçon](../../src/fle/grammaire/a1/index.ts) | 33 séries avec QCM et réemploi écrit, dont le portrait, la date, l’heure, le corps et la météo | 29 séries reprennent une banque du parcours. Quatre séries de 50 cas travaillent séparément être, avoir, faire et les partitifs. |
+| [Catalogue](../../src/grammaire/curriculum/registry.ts) | 62 banques A1 de 50 à 66 exercices, soit 3 159 entrées | 13 séries de leçon reliées aux nouvelles situations et 6 banques enrichies de contextes sur être, avoir, aller, la négation et le pluriel. Les 43 autres conservent leur contenu. Les exercices partagés ne s’ajoutent pas au total des parcours. |
+
+- [x] Vérifier avec `node scripts/test-fle-grammaire-situations.cjs` les phrases et contextes normalisés, les paires proches, les corrigés, le renouvellement et les anciennes sélections. Dans le catalogue, comparer les éléments à associer ou à remettre en ordre quand la consigne est commune.
+- [x] Contrôler les 15 mots de départ et les exemples G11 et G12 avec `node scripts/documenter-parcours-fle-a1.cjs`.
+- [x] Contrôler les fiches élèves et les corrigés dans Chromium avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage 27 couvre **4 826 pages A1** et 348 pages témoins A2 et B1. Le format A4, les limites de page, le chargement des illustrations et le nombre de pages PDF sont conformes sur ce tirage.
+- [ ] Faire relire en classe les consignes en langage simple et les situations. Noter la banque et le numéro du cas quand une autre réponse est possible. Les contrôles automatiques signalent des ressemblances de forme. L’enseignant valide le sens et le niveau du vocabulaire.
+
+**Suite du plan** · Lot 3 pour les 55 parcours A2, lot 4 pour les 55 banques B1, puis lot 5 pour les essais en classe.
 
 ## A1 · Dossiers par sous-thème
 
@@ -67,7 +84,7 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 
 Les 81 corrigés de production orale proposent chacun un dialogue modèle de 10 ou 12 répliques. Les élèves disposent de la situation et des deux rôles. Si les rôles sont inversés pour rejouer la même scène, les lettres A et B changent aussi dans le corrigé. Les modèles écrits sont distincts des enregistrements de compréhension orale.
 
-Les 36 illustrations WebP de la galerie sont associées à 63 cartes dans 31 sous-thèmes. Pour choisir une carte en dehors des douze mots de départ, ouvrir **Modifier les mots à apprendre**, puis **Choisir dans la banque du sous-thème**. Par exemple, dans **Rencontrer les artistes**, on peut ajouter le chanteur et le danseur. **Rétablir le lexique** remet les douze mots de départ.
+Les 36 illustrations WebP de la galerie sont associées à 63 cartes dans 31 sous-thèmes. Pour choisir une carte en dehors des quinze mots de départ, ouvrir **Modifier les mots à apprendre**, puis **Choisir dans la banque du sous-thème**. Par exemple, dans **Rencontrer les artistes**, on peut ajouter le chanteur et le danseur. **Rétablir le lexique** remet les quinze mots de départ.
 
 ### Bilan du lot transports, voyages, météo, sports et culture
 
@@ -77,7 +94,7 @@ Les contrôles dans le générateur ont porté sur les 21 parcours, les deux niv
 
 ## A2 · Dossiers par sous-thème
 
-Les 24 leçons donnent accès à 55 dossiers. Chacun propose les deux [parcours d’entraînement](dossiers-fle.md#parcours-dentraînement-a2) et douze cartes modifiables. Les six premières restent liées aux activités de la situation.
+Les 24 leçons donnent accès à 55 dossiers. Chacun propose les deux [parcours d’entraînement](dossiers-fle.md#parcours-dentraînement-a2) et quinze cartes modifiables. Les six premières restent liées aux activités de la situation.
 
 - [x] Associer une définition et une phrase à compléter aux **438 mots illustrés**. Les banques contiennent 14 à 36 mots selon le sous-thème. Les 50 formats sont disponibles sur l’ensemble du niveau.
 - [x] Proposer les **17 formats de grammaire** en dix étapes dans chacun des 55 sous-thèmes. Le niveau réunit 110 transformations corrigées et 220 échanges courts pour le réemploi.
@@ -121,7 +138,7 @@ Les 40 dossiers ajoutés comprennent 40 tableaux à exploiter, 200 questions de 
 ## Avant de cocher une leçon
 
 - [ ] Vérifier pour chaque sous-thème le guide, la situation de vie en Suisse, la progression et le bilan.
-- [ ] Contrôler les douze mots initiaux, le choix des images et le son. Modifier, ajouter un treizième mot, régénérer puis retirer un mot. Vérifier les exercices et le corrigé.
+- [ ] Contrôler les quinze mots initiaux, le choix des images et le son. Modifier, ajouter un seizième mot, régénérer puis retirer un mot. Vérifier les exercices et le corrigé.
 - [ ] Tester la reconnaissance, le réemploi en situation et la grammaire en contexte depuis les activités concernées.
 - [ ] Écouter les extraits TCF, comparer les transcriptions et les réponses, puis tester les liens et les codes QR.
 - [ ] Vérifier les deux lectures indépendantes, les productions écrites standard et renforcée et le jeu de rôles avec échange des rôles.

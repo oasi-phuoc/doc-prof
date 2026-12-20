@@ -24,8 +24,14 @@ function render(view, props, correction) {
 
 test('Une situation compte une fois, même avec plusieurs présentations', () => {
   const all = new Set()
-  assert.equal(situationBanks.size, 10)
-  for (const [unit, bank] of situationBanks) {
+  const units = Object.keys(require('../src/fle/entrainement/objectifs.json')).filter(unit => !unit.endsWith('A2') && !unit.startsWith('a2-'))
+  assert.equal(units.length,81)
+  for (const unit of units) assert.ok(situationBanks.has(unit),unit)
+  const {shortSeries} = get('grammaire/a1/lecons')
+  assert.equal(shortSeries.length,4)
+  const banks = new Map(situationBanks)
+  for(const bank of shortSeries) banks.set(bank.unit,bank)
+  for (const [unit, bank] of banks) {
     const { cases } = bank
     assert.ok(cases.length >= 50, unit)
     assert.equal(new Set(cases.map(c => c.id)).size, cases.length)
@@ -121,7 +127,9 @@ test('B1.1 · une réponse guidée, une transformation et une production avec mo
 })
 
 test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les nouvelles', () => {
-  for (const id of ['a1-l03-2','a2-l04-1','a2-l12-1']) {
+  const series = fleTypes.filter(t=>t.page === 'text' && t.topic.startsWith('fle-a1-')).map(t=>t.id.slice(4,-5))
+  assert.equal(series.length,33)
+  for (const id of [...series,'a2-l04-1','a2-l12-1']) {
     const taken = new Set()
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
@@ -134,10 +142,68 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
       const saved = generateFle({...page,fleSelection:draw.selection},99).items[0].flePage.encounter
       assert.deepEqual(saved.selection,draw.selection)
       assert.ok(render(EncounterPage,{draw},true).includes('Corrigé'))
-      const old = {rows:exercise === 'write' ? [0,1] : [0,1,2]}
+      if (/^a1-l2[1-4]-/.test(id)) continue // ces pages n'avaient aucun tirage
+      const old = {rows:exercise === 'write' ? (/nationalites|metiers/.test(id)?[0,1,2,3]:[0,1]) : [0,1,2]}
       const oldDraw = generateFle({...page,fleSelection:old},99).items[0].flePage.encounter
       assert.deepEqual(oldDraw.selection,old)
       assert.notEqual(render(EncounterPage,{draw},false),render(EncounterPage,{draw:oldDraw},false))
     }
+  }
+})
+
+test('Catalogue A1 · 62 banques, avec leurs corrections et leurs anciennes révisions', () => {
+  const {grammarBankFor} = load(root + '/src/grammaire/curriculum/registry')
+  const {a1Lesson} = get('grammaire/a1')
+  const links = require('../src/grammaire/theory/fle/entrainements.json')
+  const extras = require('../src/fle/grammar-paths.json')
+  const ids = new Set([
+    ...Object.entries(links).filter(([sheet])=>sheet.startsWith('a1-')).flatMap(([,ids])=>ids),
+    ...Object.entries(extras).filter(([topic])=>topic.startsWith('fle-a1-')).flatMap(([,paths])=>Object.values(paths.Grammaire ?? {}).flat()),
+  ])
+  const banks = [...ids].map(id=>grammarBankFor(id,'A1')).filter(Boolean)
+  assert.equal(banks.length,62)
+  let lessons = 0, contextual = 0
+  for(const {activityId,revision,units} of banks) {
+    const stimuli = units.map(u => {
+      assert.ok(u.answers.length && u.explanation, u.id)
+      const text = u.kind==='match' ? u.pairs.map(p=>p.left).sort().join(' ')
+        : u.kind==='order' ? u.answers[0] : [u.cue,u.prompt].join(' ')
+      return text.toLowerCase().replace(/\d+/g,'#').replace(/[^\p{L}#]/gu,'')
+    })
+    assert.ok(new Set(stimuli).size >= 50,activityId)
+    const sheet = activityId.split('-curriculum-fle-')[1]
+    if (sheet) {
+      lessons++
+      const {cases} = a1Lesson(sheet)
+      assert.equal(units.length,cases.length)
+      assert.equal(grammarBankFor(activityId,'A1','fle-'+sheet+'-1')?.revision,'fle-'+sheet+'-1')
+      for(const [i,u] of units.entries()) {
+        assert.equal(u.prompt.replace('___','…'),cases[i].prompt)
+        assert.deepEqual(u.answers,[cases[i].answer])
+        assert.equal(u.options.filter(o=>o.text===cases[i].answer).length,1)
+      }
+    }
+    if (revision.endsWith('-situations-1')) {
+      contextual++
+      const old = revision.replace(/-situations-1$/,'')
+      assert.equal(grammarBankFor(activityId,'A1',old)?.revision,old)
+    }
+  }
+  assert.equal(lessons,13)
+  assert.equal(contextual,6)
+})
+
+test('Les questions du catalogue choisies avant le lot 2 gardent leur texte et leur corrigé', () => {
+  const {previousFlePracticeBanks} = load(root + '/src/grammaire/curriculum/fle-practice')
+  for (const bank of previousFlePracticeBanks.filter(b=>b.level==='A1')) {
+    const sheet = bank.activityId.split('-curriculum-fle-')[1]
+    const page = {exerciseType:'fle-'+sheet+'-drill',fleResourceKey:bank.activityId,count:2}
+    const ids = [bank.units[5].id,bank.units[0].id]
+    const frozen = generateFle({...page,fleSelection:{drill:ids}},54).items
+    assert.deepEqual(frozen.map(item=>item.grammar.id),ids,sheet)
+    assert.equal(frozen[0].grammar.unit.prompt,bank.units[5].prompt,sheet)
+    assert.deepEqual(frozen[1].grammar.unit.answers,bank.units[0].answers,sheet)
+    const current = generateFle(page,54).items
+    assert.ok(current.every(item=>item.grammar.id.startsWith('fle-'+sheet+'-2-')),sheet)
   }
 })

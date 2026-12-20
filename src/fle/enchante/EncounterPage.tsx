@@ -128,7 +128,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   const write = exercise === 'write'
   const dialogue = exercise === 'dialogue'
   return <>
-    {pairs && <div className="fle-document">
+    {pairs && !cases && <div className="fle-document">
       <p>{countries ? 'Les deux personnes ont la même nationalité.' : 'Les deux personnes font le même métier.'}</p>
       <p><b>Exemple</b> · {countries ? 'Il est australien. Elle est australienne.' : 'Elle est musicienne. Il est musicien.'}</p>
     </div>}

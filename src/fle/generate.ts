@@ -1,3 +1,4 @@
+import { selectedPracticeBank } from '@/grammaire/curriculum/fle-practice'
 import { audioItems, readingItems } from './comprehension/resources'
 import { lessonB1, routeB1, situationId } from './b1/programme'
 import { dossierSteps, individualVocabulary, stepId, withRoleCards } from './dossier/worksheet'
@@ -121,7 +122,9 @@ export function generateFle(page: PageConfig, seed: number): {
   }
   if (activity) {
     const resources = fleResources(activity, page.fleResourceKey)
-    const choice = page.fleResourceKey ? resources.find(item => item.key === page.fleResourceKey) : resources[0]
+    const current = page.fleResourceKey ? resources.find(item => item.key === page.fleResourceKey) : resources[0]
+    const choice = current?.kind === 'grammar'
+      ? {...current, bank:selectedPracticeBank(current.bank, page.fleSelection?.drill)} : current
     if (choice) {
       if(choice.kind==='communication') {
         const audio=audioItems(choice,page,seed)
@@ -133,7 +136,7 @@ export function generateFle(page: PageConfig, seed: number): {
         if(items)result.items=items
       }
       const pinned = page.fleSelection?.drill
-      if (result && choice.kind === 'grammar' && lessonBank(activity.topic) && pinned?.length) {
+      if (result && choice.kind === 'grammar' && activity.kind === 'drill' && lessonBank(activity.topic, activity.accord, activity.sheet.id) && pinned?.length) {
         const { units, presentations } = choice.bank
         const byId = new Map(units.map(unit => [unit.id, unit]))
         const ids = new Set([...pinned, ...result.items.map(item => item.grammar!.id)])

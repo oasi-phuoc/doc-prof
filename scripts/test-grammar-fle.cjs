@@ -559,8 +559,18 @@ test('Faire connaissance · les nationalités et les métiers ont leurs propres 
         assert.equal((render(true).match(/✓/g) ?? []).length, 3)
         assert.doesNotMatch(render(false), /✓/)
       }
+      if (type.page === 'text') {
+        const cases = bank.casesFor('text',draw.selection)
+        assert.equal(cases.length,50)
+        for(const [i,c] of cases.entries()) {
+          const [prompt,answer,b,d] = bank.questionRow(draw,i)
+          assert.equal(prompt.replace('…',answer),c.hint?c.hint+' → '+c.full:c.full)
+          assert.equal(new Set([answer,b,d]).size,3)
+        }
+      }
+      // Les séries sauvegardées sans révision restent rattachées à la paire d’origine.
       if (type.page === 'text') for (const [i, pair] of bank.pairs.entries()) {
-        const [prompt, answer, other, plural] = bank.questionRow(draw, i)
+        const [prompt, answer, other, plural] = bank.questionRow({ ...draw, selection:{rows:[i]} }, i)
         assert.equal(new Set([answer, other, plural]).size, 3)
         assert.equal(answer, prompt.startsWith('Il est') ? pair.feminine : pair.masculine)
       }

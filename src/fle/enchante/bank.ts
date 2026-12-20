@@ -48,6 +48,7 @@ export type Draw = {
 }
 
 export function exerciseOf(activity: FleActivity): Exercise | undefined {
+  if (activity.kind === 'page' && (activity.page === 'text' || activity.page === 'write') && shortOnly.has(activity.sheet.id)) return activity.page
   if (!lessonBank(activity.topic)) return
   if (activity.kind === 'skill') return activity.skill
   if (activity.kind === 'page' && !isVocabularyPage(activity.page) && !isHealthPage(activity.page) && activity.page !== 'guide' && activity.page !== 'theory') return activity.page
@@ -174,26 +175,26 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
       const length = practiceRows(exercise, false, saved).length
       const rows = saved.rows
       // Conserver les quatre lignes des fiches déjà personnalisées.
-      const count = exercise !== 'write' ? 3 : pairs || rows?.length === 4 ? 4 : 2
+      const count = exercise !== 'write' ? 3 : (pairs && !casesFor(exercise,saved)) || rows?.length === 4 ? 4 : 2
       const valid = rows?.length === count && new Set(rows).size === count &&
         rows.every(i => Number.isInteger(i) && i >= 0 && i < length)
       if (valid) return saved.grammarRevision ? { rows, grammarRevision:1 } : { rows }
       const cases = casesFor(exercise)
-      if (!pairs && (exercise === 'text' || exercise === 'write')) {
+      if ((!pairs || cases) && (exercise === 'text' || exercise === 'write')) {
         // Le QCM et le réemploi ne doivent pas demander deux fois la même phrase.
         // Dans les séries par blocs, varier à la fois la construction et le vocabulaire.
         const pool = shuffle(createRng(seed + seriesOffset), Array.from({ length }, (_, i) => i))
         const distinct: number[] = []
         for (const row of pool) {
           if (previous.rows?.includes(row)) continue
-          if (grammarRows && distinct.some(i => Math.floor(i / 10) === Math.floor(row / 10) || i % 10 === row % 10)) continue
+          if ((!cases || seriesId.startsWith('fle-a2-')) && grammarRows && distinct.some(i => Math.floor(i / 10) === Math.floor(row / 10) || i % 10 === row % 10)) continue
           distinct.push(row)
           if (distinct.length === 5) break
         }
         // Avec une seule réponse possible (p. ex. « en »), l’aide donnerait la solution.
         // Varier les deux réponses lorsque la notion le permet.
         const answer = (i:number) => cases?.[i].answer ?? grammarRows?.[i]?.[1]
-        if (grammarRows && answer(distinct[3]) === answer(distinct[4])) {
+        if ((cases || grammarRows) && answer(distinct[3]) === answer(distinct[4])) {
           const swap = distinct.findIndex(i => answer(i) !== answer(distinct[3]))
           if (swap >= 0) [distinct[swap], distinct[4]] = [distinct[4]!, distinct[swap]!]
         }
@@ -236,7 +237,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
 }
 
 const registrations = people.map(registration)
-export const introductions = createBank({
+const introductionContent: Content = {
   title: 'Faire connaissance', dialogues,
   readings: [...registrations.map(r => r.reading), ...readings],
   messages: [...registrations.map(r => r.message), ...messages],
@@ -258,14 +259,16 @@ export const introductions = createBank({
       case 'dialogue': return [0, 34, 8]
     }
   },
-})
+}
+export const introductions = createBank(introductionContent, 'fle-a1-l01-1')
+const withAvoir = createBank(introductionContent, 'fle-a1-l01-2')
 
 const shopping = createBank({
   title: 'Ça me plaît !', dialogues: shopDialogues, grammarRows: shopPhrases,
   readings: shopReadings, messages: shopMessages, situations: shopScenes,
   images: shopImages.map(entry => ({ ...entry, group: 'achats' })),
   firstWords: [0, 1, 2], firstSituation: 'veste',
-})
+}, 'fle-a1-l10')
 
 function agreementBank(accord: Accord) {
   const entries = accordEntries(accord)
@@ -279,10 +282,14 @@ function agreementBank(accord: Accord) {
       if (exercise === 'text') return jobs ? [17, 8, 3] : [1, 2, 0]
       if (exercise === 'write') return jobs ? [7, 14, 21, 11] : [3, 5, 4, 8]
     },
-  })
+  }, 'fle-'+accord)
 }
 
 const agreements = { nationalites: agreementBank('nationalites'), metiers: agreementBank('metiers') }
+
+// Ces leçons ont un dossier complet mais pas de banque de dialogues courts.
+const shortOnly = new Map(['a1-l21-1','a1-l22-1','a1-l22-2','a1-l23-1','a1-l24-1'].map(id =>
+  [id, createBank({ title:courses.find(course=>course.sheets.some(s=>s.id===id))!.title, images:[], dialogues:[], readings:[], messages:[], situations:[], firstWords:[], firstSituation:'' }, 'fle-'+id)]))
 
 const otherBanks = Object.fromEntries(Object.entries(parcours).map(([topic, data]) => [topic, createBank(data, topic)]))
 
@@ -297,8 +304,9 @@ export function lessonBank(topic: string, accord?: Accord, sheetId?: string) {
     }
     return a2Banks.get(topic)
   }
-  if (topic === 'fle-a1-l01') return accord ? agreements[accord] : introductions
+  if (topic === 'fle-a1-l01') return accord ? agreements[accord] : sheetId === 'a1-l01-2' ? withAvoir : introductions
   if (topic === 'fle-a1-l10') return shopping
+  if (sheetId && shortOnly.has(sheetId)) return shortOnly.get(sheetId)
   return (sheetId && otherBanks['fle-' + sheetId]) || otherBanks[topic]
 }
 

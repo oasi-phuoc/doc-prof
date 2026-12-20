@@ -47,6 +47,15 @@ function* grammarExercises(lesson) {
   for (const t of types.filter(t => ['text','write'].includes(t.page) && situationBanks.has(unitFor(t)))) {
     yield [t.id, [{...base, exerciseType:t.id}]]
   }
+  // Inclure les banques de leçon, dont les activités illustrées du catalogue.
+  if (lesson.level === 'A1') {
+    for (const type of types.filter(t => t.kind === 'drill')) {
+      for (const choice of fleResources(type)) {
+        if (choice.kind !== 'grammar' || choice.bank.level !== 'A1') continue
+        yield [choice.key, [{...base,exerciseType:type.id,fleResourceKey:choice.key,count:4,columns:1}]]
+      }
+    }
+  }
   for (const [unit] of unitTitles(topic)) {
     if (!situationBanks.has(unit)) continue
     const page = {...base, exerciseType:types.find(t => unitFor(t) === unit).id}

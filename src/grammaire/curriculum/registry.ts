@@ -1,6 +1,7 @@
+import { contextualA1 } from './fle-a1-contexts'
 import { withEncounterReadings, withShoppingReadings } from '@/fle/enchante/grammar-readings'
 import raw from './data/etre.json'
-import { flePracticeBanks } from './fle-practice'
+import { flePracticeBanks, previousFlePracticeBanks } from './fle-practice'
 import specialEr from './data/er-particuliers.json'
 import pastContrast from './data/imparfait-ou-pc.json'
 import directObjects from './data/i4.json'
@@ -160,7 +161,7 @@ export const GRAMMAR_PILOT_BANKS = previousReadingBanks.map(withShoppingReadings
   const units = bank.level === 'A1' ? illustratedOralA1SeriesUnits[bank.activityId] : undefined
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-4`, units: [...bank.units, ...units] } : bank
 })
-export const GRAMMAR_ACTIVE_BANKS = [
+const beforeA1Situations = [
   ...GRAMMAR_PILOT_BANKS,
   // Ces quatre séries illustrées A2 complètent les 601 offres du programme pilote.
   ...newIllustratedOralA2.additional as GrammarBank[],
@@ -171,6 +172,7 @@ export const GRAMMAR_ACTIVE_BANKS = [
   mobileA2ServiceBank,
   ...harmosBanks,
 ]
+export const GRAMMAR_ACTIVE_BANKS = beforeA1Situations.map(contextualA1)
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 
 export function grammarBanksForType(typeId: string): GrammarBank[] {
@@ -181,7 +183,7 @@ export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: s
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
   if (!revision || current?.revision === revision || !current) return current
   const matchesRevision = (bank: GrammarBank) => bank.activityId === typeId && bank.level === level && bank.revision === revision
-  return previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
+  return previousFlePracticeBanks.find(matchesRevision) ?? beforeA1Situations.find(matchesRevision) ?? previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
     previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
 }
 export function defaultGrammarPilot(typeId: string, level?: GrammarLevel) {
