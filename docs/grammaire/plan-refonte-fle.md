@@ -2,6 +2,8 @@
 
 [Liste des tâches restantes et avancement par leçon](taches-refonte-fle.md)
 
+[Parcours de vocabulaire A1 et catalogue des 50 exercices](vocabulaire-a1.md)
+
 ## Ordre actuel du générateur
 
 Les 24 leçons [A1](#fle-a1--24-thèmes) et les 24 leçons [A2](#fle-a2--24-thèmes) suivent l’ordre du menu. Les clés des banques restent stables. Pour retrouver une leçon, utiliser son titre et son numéro dans le [suivi](taches-refonte-fle.md) ou le [sommaire interactif](programme-fle-guides.pdf).
