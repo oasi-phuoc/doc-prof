@@ -69,6 +69,7 @@ type Content = {
   messages: typeof messages
   situations: Scene[]
   grammarRows?: string[][]
+  automaticCards?: number
   firstWords: number[]
   firstRows?: (exercise: Exercise, avoir: boolean) => number[] | undefined
   firstSituation: string
@@ -184,7 +185,9 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
         }
         return { rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
       }
-      return { rows: sample(length, count, seed, previous.rows) }
+      // Les cartes déplacées vers un autre sous-thème restent accessibles aux anciennes sélections.
+      const vocabulary = exercise === 'words' || exercise === 'images' || exercise === 'scenes'
+      return { rows: sample(vocabulary ? info.automaticCards ?? length : length, count, seed, previous.rows) }
     }
     const keepRegistration = personFor(info.firstSituation) && personFor(previous.id)
     const options = sources.filter(row => row.id !== previous.id && (!keepRegistration || personFor(row.id)))

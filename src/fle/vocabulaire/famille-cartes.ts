@@ -99,3 +99,6 @@ export const familyCards = mots[2].map(([label, , audio]) => {
   const group = Object.hasOwn(clothing, word) ? 'tenues' : Object.hasOwn(outside, word) ? 'dehors' : 'accessoires'
   return { word, audio, image: objectImage(item), group, sentence: objects[item][1] }
 })
+
+// Les autres cartes de la banque historique appartiennent au visage et à la tenue.
+export const familyAlbum = familyCards.filter(c => ['famille-mila', 'proches', 'groupes', 'entourage'].includes(c.group))

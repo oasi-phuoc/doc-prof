@@ -11,7 +11,7 @@ import revisions from './revisions-a1.json'
 import gallery from './galerie-a1.json'
 import { courses, type Course } from '@/grammaire/theory/fle/course'
 import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
-import { familyCards, scenes } from '../vocabulaire/famille-cartes'
+import { familyAlbum, familyCards, scenes } from '../vocabulaire/famille-cartes'
 import { isTask, type PracticeUnit } from './pratique'
 import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
@@ -214,6 +214,7 @@ function originalBank(lesson: Course, unit: string): Word[] {
         ...features,
       ]
     }
+    if (unit === 'a1-l02') return familyAlbum
     if (unit === 'tenue') return familyCards.filter(w => ['tenues','dehors','accessoires'].includes(w.group))
     if (unit === 'parente') return familyCards.filter(w => ['proches','groupes'].includes(w.group))
     if (unit === 'identite') return (bank?.images ?? []).filter(w =>

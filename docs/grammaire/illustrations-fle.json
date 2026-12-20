@@ -169,5 +169,67 @@
     "telecommande-canape": "ee057cf83f5a450ee07594ac82bdc69b04cf196f6c8e505e995d002941a1027a",
     "telecommande-sac": "b08116539362a2d773f884a7c7101ff5cd593cb77bfb1444673f320170911625",
     "telecommande-table": "f7d44f60c81ed688e20bbdda2b655a4f18ab68e0f9ee5c7a9b68ad73ac086a9d"
+  },
+  "reemplois": {
+    "a1-l21-1-decouverte": {
+      "image": "/lib/images/grammaire/fle/famille/ines.webp",
+      "sha256WebP": "c79a916cf5ab69520e036ab232c210f859b674fde4cf2b55ff540358e2211c24"
+    },
+    "a1-l21-1-usage-1": {
+      "image": "/lib/images/grammaire/fle/famille/leo.webp",
+      "sha256WebP": "a1086e51188d97095bff13fcf23f42a56f20e4e90efdce13853406d27cc010ca"
+    },
+    "a1-l21-1-usage-2": {
+      "image": "/lib/images/grammaire/fle/famille/marc.webp",
+      "sha256WebP": "42ed9f4f77d71fa21e12111e50d0d89969d477937213d2c56dc7a68a373d52f3"
+    },
+    "a1-l22-1-decouverte": {
+      "image": "/lib/images/vocabulaire/temps-calendrier/calendrier.webp",
+      "sha256WebP": "8d9833bf608042ac8826bc3bc37ddc9cdf9597c80a4cd699d2cd7dc60aa405c2"
+    },
+    "a1-l22-1-usage-1": {
+      "image": "/lib/images/vocabulaire/temps-calendrier/semaine.webp",
+      "sha256WebP": "3a31eccafc21e27b75cfaba2dad322a320049d5de40f13f8b7a2ba97bdee9d0a"
+    },
+    "a1-l22-1-usage-2": {
+      "image": "/lib/images/vocabulaire/temps-calendrier/année.webp",
+      "sha256WebP": "94ed3517d4965825f607c88b4202727ccbe1da4f8323e1b78294f24cbf8a25ef"
+    },
+    "a1-l22-2-decouverte": {
+      "image": "/lib/images/vocabulaire/heure-horloge/huit-heures-quinze.webp",
+      "sha256WebP": "6f7c983605c5444b0bcc4c09c1932a18fc0c09a25f79a51d881cb59dcaab692e"
+    },
+    "a1-l22-2-usage-1": {
+      "image": "/lib/images/vocabulaire/heure-horloge/deux-heures-trente.webp",
+      "sha256WebP": "7bce513d3f75ad0f9d4e1128bb2f53ed40cec7ec2cf2d2ba85e878bf8ad8973f"
+    },
+    "a1-l22-2-usage-2": {
+      "image": "/lib/images/vocabulaire/heure-horloge/neuf-heures-quarante-cinq.webp",
+      "sha256WebP": "66e6dc7796616467345055b8aedd6f06f55e7da97145ddff145696237964e094"
+    },
+    "a1-l23-1-decouverte": {
+      "image": "/lib/images/sante/anatomie/corps-avant.webp",
+      "sha256WebP": "df6b969c0c75e75a96a40c384ff0877c591e9cc5643ca228e0d9c0c32f80c0ee"
+    },
+    "a1-l23-1-usage-1": {
+      "image": "/lib/images/vocabulaire/corps/main.webp",
+      "sha256WebP": "ed7ce0fdba08692380189352b7ac376a179d64b3494506b39c7ba5d901e3c87d"
+    },
+    "a1-l23-1-usage-2": {
+      "image": "/lib/images/sante/anatomie/visage-adulte.webp",
+      "sha256WebP": "a07f24466696332ddc3482de1618aa725b6b71fe25bdb8dc36c96229d0225575"
+    },
+    "a1-l24-1-decouverte": {
+      "image": "/lib/images/grammaire/fle/parcours/a2-mot-pluie.webp",
+      "sha256WebP": "b24f8228df5cc023e8445c3ea382f1b55167a5b3ac1aacce486c147f006f2f3b"
+    },
+    "a1-l24-1-usage-1": {
+      "image": "/lib/images/grammaire/fle/parcours/a2-mot-soleil.webp",
+      "sha256WebP": "8915bb6a2d53b5331ad6f08b422f9e11e50aa64da8bd4a6de2b0983df86a764d"
+    },
+    "a1-l24-1-usage-2": {
+      "image": "/lib/images/grammaire/fle/parcours/a2-mot-vent.webp",
+      "sha256WebP": "91f88db756e104c73f0845a94c616b2926f09cd16218ed6cedbad336418322de"
+    }
   }
 }

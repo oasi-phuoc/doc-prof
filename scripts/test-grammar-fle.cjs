@@ -94,11 +94,11 @@ test('Les en-têtes des fiches, des corrigés et des dossiers suivent le numéro
 
 test('Les scènes FLE ont chacune un fichier individuel, une source distincte et une description', () => {
   const directory = '/lib/images/grammaire/fle/'
-  const originals = require(root + '/docs/grammaire/illustrations-fle.json').originaux
+  const { originaux: originals, reemplois } = require(root + '/docs/grammaire/illustrations-fle.json')
   const gallery = new Map(require(root + '/src/gallery/catalog.generated.json')
-    .filter(entry => entry.src.startsWith(directory))
     .map(entry => [entry.src, entry]))
   const files = new Set()
+  const reused = new Set()
   const hashes = new Set()
   const counts = { A1: 0, A2: 0 }
   for (const sheet of fleSheets) {
@@ -110,23 +110,34 @@ test('Les scènes FLE ont chacune un fichier individuel, une source distincte et
     }
     for (const [i, { image, alt }] of visuals.entries()) {
       const name = sheet.id + (i ? '-usage-' + i : '-decouverte')
-      assert.equal(image, directory + name + '.webp')
       assert.ok(alt.trim().split(/\s+/).length >= 3, image)
       const bytes = fs.readFileSync(root + '/public' + image)
       assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', image)
-      assert.equal(bytes.toString('ascii', 12, 16), 'VP8X', image)
-      assert.ok(bytes[20] & 0x10, 'Fond transparent attendu pour ' + image)
-      assert.equal(gallery.get(image)?.label, alt, image)
+      const hash = createHash('sha256').update(bytes).digest('hex')
+      hashes.add(hash)
       assert.equal(gallery.get(image)?.bytes, bytes.length, image)
-      assert.match(originals[name] ?? '', /^[a-f0-9]{64}$/, name)
-      hashes.add(createHash('sha256').update(bytes).digest('hex'))
-      files.add(name)
+      if (dossierOnlyA1.some(id => sheet.id.startsWith(id + '-'))) {
+        // Le dossier réutilise des cartes existantes avec une description propre à la leçon.
+        assert.deepEqual(reemplois[name], { image, sha256WebP: hash }, name)
+        assert.ok(gallery.get(image)?.label.trim(), image)
+        reused.add(name)
+      } else {
+        assert.equal(image, directory + name + '.webp')
+        assert.equal(bytes.toString('ascii', 12, 16), 'VP8X', image)
+        assert.ok(bytes[20] & 0x10, 'Fond transparent attendu pour ' + image)
+        assert.equal(gallery.get(image)?.label, alt, image)
+        assert.match(originals[name] ?? '', /^[a-f0-9]{64}$/, name)
+        files.add(name)
+      }
     }
   }
-  assert.deepEqual(counts, { A1: 79, A2: 72 })
+  assert.deepEqual(counts, { A1: 94, A2: 72 })
+  assert.equal(files.size, 151)
+  assert.equal(reused.size, 15)
+  assert.deepEqual(new Set(Object.keys(reemplois)), reused)
   assert.deepEqual(new Set(Object.keys(originals)), files)
   assert.equal(new Set(Object.values(originals)).size, files.size, 'Un PNG original par scène')
-  assert.equal(hashes.size, files.size, 'Un WebP différent par scène')
+  assert.equal(hashes.size, files.size + reused.size, 'Un WebP différent par scène')
 })
 
 test('Les QCM ont trois choix distincts et chaque clé suit les permutations', () => {
@@ -312,6 +323,7 @@ test('A1.2 · les 50 mots conservent leur position, leur piste et trois choix il
   const bank = load(root + '/src/fle/enchante/bank').lessonBank('fle-a1-l02')
   const previous = require('../src/fle/parcours/mots.json')[2]
   const { FamilyPicture } = load(root + '/src/fle/vocabulaire/FamilyPicture')
+  assert.equal(bank.images.length, 50)
   for (const [index, entry] of bank.images.entries()) {
     assert.equal(entry.word.replace(/^(?:la |les |le |l’)/, ''), previous[index][0])
     assert.equal(entry.audio, previous[index][2])
@@ -323,6 +335,30 @@ test('A1.2 · les 50 mots conservent leur position, leur piste et trois choix il
         assert.equal(new Set(display).size, 3, entry.word)
         assert.ok(options.every(o => o.group === entry.group))
         assert.equal(options.filter(o => o === entry).length, 1)
+      }
+    }
+  }
+})
+
+test('Les fiches de famille et de sport réservent les cartes des autres thèmes au choix manuel', () => {
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const { wordBank } = load(root + '/src/fle/dossier/parcours')
+  const { familyAlbum } = load(root + '/src/fle/vocabulaire/famille-cartes')
+  for (const [id, count] of [['a1-l02', 20], ['a1-l19', 33]]) {
+    const lesson = courses.find(c => c.id === id)
+    const bank = lessonBank('fle-' + id)
+    const active = id === 'a1-l02' ? familyAlbum : bank.images.filter(c => c.group === id)
+    assert.equal(active.length, count)
+    assert.deepEqual(bank.images.slice(0, count), active)
+    const excluded = new Set(bank.images.slice(count).map(c => c.word))
+    assert.ok(wordBank(lesson, id).every(c => !excluded.has(c.word)), id)
+    for (const exercise of ['words', 'images', 'scenes']) {
+      const manual = { rows: [count, 48, 49] }
+      assert.deepEqual(bank.drawSelection(exercise, 1, manual), manual)
+      for (let seed = 1; seed <= 30; seed++) {
+        const { rows } = bank.drawSelection(exercise, seed)
+        assert.equal(new Set(rows).size, 3)
+        assert.ok(rows.every(i => i < count), id + ' ' + exercise)
       }
     }
   }
@@ -575,6 +611,10 @@ for (const topic of [...enrichedTopics, ...enrichedA2]) {
     }
     assert.equal(new Set(situations.map(scene => scene.image)).size, opening || topic === 'fle-a1-l01' ? 21 : 20)
     for (const scene of situations) {
+      if (topic === 'fle-a1-l02') {
+        assert.ok(fs.statSync(root + '/public' + scene.image).size > 500, scene.image)
+        assert.ok(scene.alt.trim(), scene.id)
+      }
       const selection = { id: scene.id, CE: [2, 0], CO: [0, 2] }
       const { items } = generateFle({ exerciseType: topic + '-task', fleSelection: selection }, 42)
       const draws = items.map(item => item.flePage.encounter)
