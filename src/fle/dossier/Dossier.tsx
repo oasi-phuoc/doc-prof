@@ -1,3 +1,4 @@
+import { describe } from '../entrainement/lexique'
 import { TrainingPage } from '../entrainement/Fiche'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { isTask, tasks } from './pratique'
@@ -65,7 +66,16 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
         <div className="fd-media"><Ecoute src={track.src} label="Support du sous-thème"/><div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
       </>
-      case 'lexique': return face.map || !list.length ? <>
+      case 'lexique': return options.view === 'explanation' ? <>
+        <h2>Les mots en situation</h2>
+        <div className="fd-definitions">{list.map(describe).map(card=><section key={card.word}>
+          {card.image && <img alt="" src={card.image}/>}
+          <div><h3>{card.word}</h3>
+            <p>{card.gloss ?? card.note ?? card.clue}</p>
+            {card.phrase && <p>{card.phrase.replace('~',card.bare)}</p>}
+          </div>
+        </section>)}</div>
+      </> : face.map || !list.length ? <>
         <h2>La Suisse et ses cinq voisins</h2><CarteSuisse className="fd-map"/>
         <div className="fd-table">{[['la Suisse','Je viens de Suisse.'],['la France','Je viens de France.'],['l’Allemagne','Je viens d’Allemagne.'],
           ['l’Italie','Je viens d’Italie.'],['l’Autriche','Je viens d’Autriche.'],['le Liechtenstein','Je viens du Liechtenstein.']].map(([country,ex]) =>
@@ -119,6 +129,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       </>
       case 'CO': return <>
         <h2>J’écoute et je comprends</h2>
+        {options.scenario != null && <b className="fd-level">Situation {options.scenario+1}</b>}
         <div className="fd-media" data-tcf-id={track.id}><Ecoute src={track.src} label="Compréhension orale"/>
           <p>Écoute une première fois. Lis les questions, écoute encore une fois et coche une réponse par question.</p></div>
         {ordered([...track.questions], draw).map((q,i) => <section key={i}><h3>{i+1}. {q.enonce}</h3>

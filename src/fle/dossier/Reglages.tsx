@@ -1,12 +1,13 @@
-import { TrainingOptions } from '../entrainement/Options'
+import { CardOptions } from './CardOptions'
+import { oralArt } from './oral-art'
+import { frames } from '../entrainement/textes'
+import { trainingPlan } from '../entrainement/plan'
+import type { Training } from '../entrainement/catalogue'
 import { useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
-import { stepId } from './worksheet'
-import { CardOptions } from './CardOptions'
-import { oralArt } from './oral-art'
-import { parts, plan, resizeWords, stepTitle, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
+import { resizeWords, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
 import { listening, tracks } from './ecoutes'
 import type { GalleryImage } from '@/gallery/catalog'
 import './reglages.css'
@@ -47,8 +48,10 @@ export function WordEditor({ lesson, unit, words, change }: {
   const [draft, setDraft] = useState<Word>({word:''})
   const [gallery, openGallery] = useState(false)
   const [filter, search] = useState('')
-  const pool = wordBank(lesson, unit)
-  const selected = new Set(words.map(w => w.word.toLocaleLowerCase('fr')))
+  const bank = wordBank(lesson, unit)
+  const key = (w:Word) => w.word.toLocaleLowerCase('fr')
+  const selected = new Map(words.map((w,i) => [key(w),i]))
+  const pool = [...new Map([...bank,...words].map(w => [key(w),w])).values()]
   const normalize = (value: string) => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{M}/gu, '')
   const matches = pool.filter(item => normalize(item.word).includes(normalize(filter.trim())))
   // Saisir « 13 » passe d’abord par « 1 ». Garder les choix faits avant la saisie.
@@ -69,35 +72,35 @@ export function WordEditor({ lesson, unit, words, change }: {
         <button type="button" aria-label="Ajouter un mot de la banque" disabled={full} onClick={() => resize(words.length + 1)}>+</button>
       </div>
       <p className="fd-limit">{pool.length} mots dans la banque · {Math.ceil(words.length / wordsPerPage)} {words.length > wordsPerPage ? 'pages' : 'page'} · {wordsPerPage} mots par page au maximum</p>
-      <details className="fd-pool">
-        <summary>Choisir dans la banque du sous-thème</summary>
+      <div className="fd-pool">
         <input type="search" placeholder="Rechercher un mot" aria-label="Rechercher un mot" value={filter}
           onChange={event => search(event.currentTarget.value)}/>
         <div className="fd-choices">
           {matches.map(item => {
-            const checked = selected.has(item.word.toLocaleLowerCase('fr'))
-            return <label key={item.word}>
-              <input type="checkbox" checked={checked} disabled={checked ? words.length === 1 : full}
-                onChange={() => change(checked ? words.filter(w => w.word.toLocaleLowerCase('fr') !== item.word.toLocaleLowerCase('fr')) : [...words, item])}/>
-              {item.image && <img src={item.image} alt="" loading="lazy"/>}
+            const index = selected.get(key(item))
+            const checked = index != null
+            return <div key={key(item)}><label>
+              <input type="checkbox" checked={checked} disabled={checked && words.length === 1}
+                onChange={() => change(checked ? words.filter(w => key(w) !== key(item)) : [...words, item])}/>
+              {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
               <span>{item.word}</span>
             </label>
+            <button type="button" aria-label={checked ? 'Modifier le mot ' + (index+1) : 'Modifier et ajouter ' + item.word}
+              title={checked ? 'Modifier le mot et son image' : 'Modifier et ajouter ce mot'}
+              onClick={() => { start(index ?? words.length); setDraft(item) }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+                <path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/>
+              </svg>
+            </button></div>
           })}
           {!matches.length && <p>Aucun mot trouvé.</p>}
         </div>
-      </details>
+      </div>
       <div className="fd-search">
         <button type="button" onClick={() => change(pool)}>Tous les mots</button>
         <button type="button" onClick={() => change()}>Rétablir le lexique</button>
       </div>
       <p className="fd-limit">Les exercices de vocabulaire utilisent uniquement les mots choisis.</p>
-      {words.map((w,i) => <div key={i} className="fd-row">
-        <button type="button" onClick={() => start(i)} aria-label={'Modifier le mot ' + (i+1)}>
-          {w.image && <img src={w.image} alt=""/>}<span>{w.word}</span>
-        </button>
-        <button type="button" aria-label={'Retirer ' + w.word} disabled={words.length === 1}
-          onClick={() => change(words.filter((_,n) => n !== i))}>×</button>
-      </div>)}
       <button type="button" disabled={full} onClick={() => start(words.length)}>+ Ajouter un mot</button>
     </> : <>
       <SelectBox label="Banque du sous-thème" value={draft.word} onChange={word => {
@@ -132,49 +135,56 @@ export function WordEditor({ lesson, unit, words, change }: {
 }
 
 export function Reglages({ lesson, unit, options, update }: {
-  lesson: Course, unit: string, options: Options, update: (next?: Options) => void
+  lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
-  const { part, step } = options
-  if (options.training) {
-    const words = options.words ?? vocabulary(lesson,unit)
-    return <>
-      <TrainingOptions options={options} words={words} update={update} unit={unit}/>
-      {options.training.subject === 'vocabulaire' && <WordEditor lesson={lesson} unit={unit}
-        words={words} change={words => update({...options,words})}/>}
-      {!step && <button type="button" className="button secondary" onClick={() => update({part:'all',words:options.words})}>Dossier du sous-thème</button>}
-      <button type="button" className="button secondary" onClick={() => update()}>Activités individuelles</button>
-    </>
+  const { part, training } = options
+  const a1 = training?.sequence==='a1'
+  const id = training?.ids?.[0]
+  const [warning, setWarning] = useState(false)
+  function change(words?:Word[]) {
+    if (training?.ids?.length) {
+      const steps = trainingPlan(words ?? vocabulary(lesson,unit), {subject:training.subject,sequence:training.sequence})
+      const possible = new Set(steps.flatMap(s => s.session!.tasks.map(t => t.id)))
+      if (!training.ids.some(id=>possible.has(id))) {
+        setWarning(true)
+        return
+      }
+    }
+    setWarning(false)
+    update({...options,words})
   }
-  const all = part === 'all'
-  const steps = step ? plan(lesson, unit, { ...options, part:'all' }) : []
   return <>
-    {step ? <SelectBox label="Contenu de cette page" value={stepId(step)}
-      onChange={value => {
-        const target = steps.find(s => stepId(s) === value)
-        if (target) update({ ...options, part:target.part, step:target, draw:undefined })
-      }}>
-      {steps.map(s => <option key={stepId(s)} value={stepId(s)}>{stepTitle(s)}</option>)}
-    </SelectBox> : <SelectBox label="Pages du dossier" value={part}
-      onChange={value => update({ ...options, part:value as Options['part'] })}>
-      <option value="all">Tout le sous-thème</option>
-      {Object.entries(parts).map(([id,label]) => <option key={id} value={id}>{label}</option>)}
+    {a1 && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
+      onChange={value=>update({...options,training:{...training,help:value==='guide'?'guide':'autonome'}})}>
+      <option value="autonome">Sans aide</option>
+      <option value="guide">{id===11?'Avec la première lettre':'Avec l’image'}</option>
     </SelectBox>}
-    <SelectBox label="Niveau de l’écrit" value={options.advanced ? 'plus' : 'normal'}
-      onChange={value => update({ ...options, advanced:value === 'plus' })}>
-      <option value="normal">{lesson.level} standard</option>
-      <option value="plus">{lesson.level} renforcé · fin {lesson.level}</option>
-    </SelectBox>
-    {(all || part === 'PO') && oralArt(unit) &&
+    {a1 && id===49 && <SelectBox label="Texte à compléter" value={String(training.textIndex ?? '')}
+      onChange={value=>update({...options,training:{...training,textIndex:value===''?undefined:Number(value)}})}>
+      <option value="">Au hasard</option>
+      {frames.map((_,i)=><option key={i} value={i}>Texte {i+1}</option>)}
+    </SelectBox>}
+    {training && !a1 && <SelectBox label="Aides" value={training.help ?? 'progressif'}
+      onChange={help => update({...options,training:{...training,help:help as Training['help']}})}>
+      <option value="guide">Découverte guidée</option>
+      <option value="progressif">Retrait progressif</option>
+      <option value="autonome">Autonomie</option>
+    </SelectBox>}
+    {(part==='all' || part==='PO') && options.scenario==null && oralArt(unit) &&
       <CardOptions lesson={lesson} unit={unit} options={options} update={update}/>}
-    {(all || part === 'CO' || part === 'guide') && <>
+    {part === 'CO' && <>
       {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
-        onChange={value => update({ ...options, track:Number(value) })}>
+        onChange={value => update({ ...options, track:Number(value), scenario:Number(value) })}>
         {tracks[unit].map(([id],i) => <option key={id} value={i}>Piste {i+1}</option>)}
       </SelectBox>}
       <audio aria-label="Préécoute" controls preload="none" style={{width:'100%'}} src={listening(unit, options.track).src}/>
     </>}
-    {(all || part === 'lexique' || part === 'vocabulaire' || part === 'guide') && <WordEditor lesson={lesson} unit={unit}
-      words={options.words ?? vocabulary(lesson,unit)} change={words => update({...options,words})}/>}
-    <button type="button" className="button secondary" onClick={() => update()}>Activités individuelles</button>
+    {options.lexiconGroup != null && options.view==='lexique' && <p className="fd-limit">
+      La sélection met à jour les exercices de cette fiche. Les exercices sans mot compatible disparaissent.
+    </p>}
+    {a1 && options.lexiconGroup != null && <p className="fd-limit">Ici, modifier les mots adapte seulement cet exercice.</p>}
+    {warning && <p role="alert">Choix conservé. Il faut davantage de mots compatibles pour cet exercice.</p>}
+    {(part === 'lexique' && options.view !== 'map' || part === 'vocabulaire') &&
+      <WordEditor lesson={lesson} unit={unit} words={options.words ?? vocabulary(lesson,unit)} change={change}/>}
   </>
 }

@@ -1,3 +1,4 @@
+import { sceneCount } from '../scenarios/scenes'
 import type { PageConfig } from '@/math/types'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -32,19 +33,56 @@ export function individualVocabulary(activity: FleActivity): Options | undefined
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
   const steps = options.step ? [options.step] : plan(lesson, unit, options)
-  // Une seule activité et un seul tirage pour la fiche et les deux faces.
-  if (options.training) return steps
+  // Les cartes illustrées correspondent au jeu de rôles de la leçon.
+  if (options.training || options.scenario != null || options.view && options.step) return steps
   if (!options.view) {
     if (options.oralCards === false || !oralArt(unit)) return steps
     return steps.flatMap<Step>(s => s.part === 'PO' && !s.cardSide
       ? [s, { ...s, cardSide: 'recto' }, { ...s, cardSide: 'verso' }]
       : [s])
   }
-  const selected = steps.filter(s => options.view === 'practice' ? s.practice === 'words' : !s.practice && !s.map)
-  return selected.map(s => ({ ...s, count: selected.length, index: s.practice ? 0 : s.index }))
+  const selected = steps.filter(s => {
+    switch (options.view) {
+      case 'practice': return s.practice === 'words'
+      case 'application': return s.practice === 'task'
+      case 'map': return s.map
+      default: return !s.practice && !s.map
+    }
+  })
+  return selected.map(s => ({ ...s, count: selected.length, index: s.practice || s.map ? 0 : s.index }))
 }
 
+// Les cartes de départ pilotent les activités de cette génération. Adapter
+// une activité seule lui donne sa propre sélection, sans modifier les autres.
 export function editDossier(pages: PageConfig[], index: number, next: Options) {
+  const before = pages[index].fleDossier!
+  if (before.lexiconGroup == null || before.words === next.words) return editGroup(pages,index,next)
+  if (before.view !== 'lexique') return editGroup(pages,index,{...next,lexiconGroup:undefined})
+
+  const lexiconGroup = before.lexiconGroup
+  const linked = new Set<number>()
+  let result = pages.map(page=>{
+    const options = page.fleDossier
+    if (options?.lexiconGroup === lexiconGroup && options.group != null && options.group !== before.group)
+      linked.add(options.group)
+    if (page.fleVocabulary?.lexiconGroup === lexiconGroup)
+      return {...page,fleVocabulary:{...page.fleVocabulary,words:next.words}}
+    return page
+  })
+  for (const group of linked) {
+    const position = result.findIndex(p=>p.fleDossier?.group===group)
+    if (position<0) continue
+    const settings = result[position].fleDossier!
+    const updated = {...settings,words:next.words}
+    const type = fleActivity(result[position].exerciseType)
+    if (settings.training && type && type.lesson !== 'B1' && !plan(type.lesson,unitFor(type),updated).length) {
+      result = result.filter(page=>page.fleDossier?.group!==group)
+    } else result = editGroup(result,position,updated).pages
+  }
+  return editGroup(result,result.indexOf(pages[index]),next)
+}
+
+function editGroup(pages: PageConfig[], index: number, next: Options) {
   const source = pages[index]
   const before = source.fleDossier!
   const activity = fleActivity(source.exerciseType)!
@@ -62,7 +100,7 @@ export function editDossier(pages: PageConfig[], index: number, next: Options) {
     const rebuilt = steps.map(step => {
       const old = saved.get(stepId(step))
       return { ...(old ?? {...source,extraBlocks:undefined}), fleDossier:{
-        ...next, step, draw:old?.fleDossier?.draw, draws:undefined,
+        ...next, step, draw:old?.fleDossier?.draw ?? next.draw, draws:undefined,
       }}
     })
     let cursor = 0
@@ -86,8 +124,8 @@ export function editDossier(pages: PageConfig[], index: number, next: Options) {
     for (const part of ['lexique', 'vocabulaire'] as const) {
       const positions = pages.flatMap((p, i) => linked(p) && p.fleDossier!.part === part ? [i] : [])
       if (!positions.length) continue
-      const steps = plan(lesson, unit, { ...next, part })
-      const oldIds = new Set(plan(lesson, unit, { ...before, part }).map(stepId))
+      const steps = dossierSteps(lesson, unit, { ...next, part, step: undefined })
+      const oldIds = new Set(dossierSteps(lesson, unit, { ...before, part, step: undefined }).map(stepId))
       const anchor = positions.findLast(i => {
         const step = pages[i].fleDossier!.step!
         return !step.map && !step.practice
@@ -138,8 +176,12 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
   return {
     ...options, ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
+    ...(options.scenario != null && !listening && {
+      scenario:(options.scenario+1+draw%(sceneCount-1))%sceneCount,
+    }),
     ...(listening && trackCount > 1 &&
-      { track: (track + 1 + draw % (trackCount - 1)) % trackCount }),
+      { track: (track + 1 + draw % (trackCount - 1)) % trackCount,
+        scenario:(track + 1 + draw % (trackCount - 1)) % trackCount }),
   }
 }
 

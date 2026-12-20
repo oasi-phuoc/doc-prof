@@ -46,11 +46,13 @@ export function IdentityWords() {
         ['le prénom','Sara'], ['le nom de famille','Ali'], ['l’âge','24 ans'],
         ['la ville de résidence','Sion'], ['le pays d’origine','l’Italie'], ['la nationalité','italienne'],
         ['la langue parlée','l’italien'], ['la profession','couturière'],
+        ['le courriel (l’e-mail)','sara@example.org'], ['le numéro de téléphone','077 000 00 00'],
       ].map(([field, value]) => <p key={field}><b>{field}</b><span>{value}</span></p>)}</div>
     </section>
-    <div className="iv-intro"><img src={objectPath('badge')} alt=""/>
-      <div><h3>le badge</h3><p>Sur un badge, on écrit souvent son prénom en grandes lettres.</p></div>
-    </div>
+    <section><h3>Les documents de Sara</h3>
+      <p>Avec sa carte d’identité, Sara montre qui elle est.</p>
+      <p>Son permis de séjour indique qu’elle peut vivre en Suisse.</p>
+    </section>
   </>
 }
 

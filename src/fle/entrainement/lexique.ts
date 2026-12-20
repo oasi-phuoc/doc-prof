@@ -6,7 +6,7 @@ import entriesA2 from './mots-a2.json'
 
 // Découpages contrôlés pour la lecture et la reconstruction écrite.
 const syllables = new Map((
-  'mon-naie té-lé-com-mande tic-ket bil-let fer-ry com-mode cuil-lère cas-se-role as-siette ya-ourt pro-me-nade ' +
+  'na-tio-na-li-té pro-fes-sion passe-port pa-rents ju-meaux poi-gnet mon-naie té-lé-com-mande tic-ket bil-let fer-ry com-mode cuil-lère cas-se-role as-siette ya-ourt pro-me-nade ' +
   'bil-lard puz-zle bat-te-rie ac-cor-dé-on piz-za ad-di-tion ta-blier hoc-key trot-ti-nette bouil-lotte cous-sin pan-neau ' +
   'col-line brouil-lard ten-nis ran-don-née des-sin al-ler-gie li-mo-nade ci-tron-nade vi-o-let mar-ron ma-riés sand-wich crois-sant son-nette vil-lage as-cen-seur im-meuble ap-par-te-ment pa-vil-lon ter-rasse bouil-loire ' +
   'ser-ru-rier ser-rure in-ter-rup-teur tu-yau pous-sette chif-fon les-sive pois-son clas-seur dic-tion-naire cour-riel ' +
@@ -45,7 +45,7 @@ const numbers = new Map([
   ['boucles d’oreilles','boucle d’oreille'],['billets de spectacle','billet de spectacle'],
 ])
 const irregular = new Map([
-  ['cheval','chevaux'],['arc-en-ciel','arcs-en-ciel'],['mal de tête','maux de tête'],['mal de ventre','maux de ventre'],
+  ['tuyau','tuyaux'],['cheval','chevaux'],['arc-en-ciel','arcs-en-ciel'],['mal de tête','maux de tête'],['mal de ventre','maux de ventre'],
   ['week-end','week-ends'],['pique-nique','pique-niques'],['sous-sol','sous-sols'],['rez-de-chaussée','rez-de-chaussée'],
   ['lave-linge','lave-linge'],['lave-vaisselle','lave-vaisselle'],['sèche-linge','sèche-linge'],['micro-ondes','micro-ondes'],
   ['grille-pain','grille-pain'],['chauffe-eau','chauffe-eau'],['porte-monnaie','porte-monnaie'],['tee-shirt','tee-shirts'],
@@ -56,6 +56,8 @@ const irregular = new Map([
   ['casque audio','casques audio'],['appareil photo','appareils photo'],['piste cyclable','pistes cyclables'],
   ['pension complète','pensions complètes'],['automate à billets','automates à billets'],['œil','yeux'],['genou','genoux'],['travail','travaux'],['grand-père','grands-pères'],['grand-mère','grands-mères'],
   ['salle de bains','salles de bains'],['salle à manger','salles à manger'],['boîte aux lettres','boîtes aux lettres'],
+  ['ville de résidence','villes de résidence'],['langue parlée','langues parlées'],['pays d’origine','pays d’origine'],
+  ['nom de famille','noms de famille'],['numéro de téléphone','numéros de téléphone'],
   ['carte d’identité','cartes d’identité'],['carte d’étudiant','cartes d’étudiant'],['permis de séjour','permis de séjour'],
   ['feuille de papier','feuilles de papier'],['salle de classe','salles de classe'],['chauffeur de bus','chauffeurs de bus'],
   ['employé de bureau','employés de bureau'],['aide-soignante','aides-soignantes'],['rendez-vous','rendez-vous'],

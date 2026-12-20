@@ -1,3 +1,4 @@
+import { selectedFlePages, selectionFor, selectFleOption, type FlePick } from './fle-selection'
 import { dossierB1 } from '@/fle/b1/dossier'
 import { lessonB1 } from '@/fle/b1/programme'
 import { dossierPages, selectedWords } from '@/fle/dossier/worksheet'
@@ -119,9 +120,22 @@ export type UsePageNavigationParams = {
   generate: StartWorksheetGeneration
 }
 
+function firstFlePage(domain:Domain,type:Parameters<typeof applyType>[0]) {
+  if (!isFleDomain(domain)) return applyType(type)
+  const block = {...defaultPage(domain),...applyType(type)}
+  const menu = selectionFor(domain,block)
+  const words = menu?.items.find(i=>i.options?.view === 'lexique')
+  return words ? selectFleOption(domain,block,words,false) : {...applyType(type),...fleTypeDefaults(domain,type.id)}
+}
+
 export function buildTopicWorksheetPages(
   domain: Domain, block: ExerciseBlock, spacingForType: UsePageNavigationParams['spacingForType'],
+  selected?:readonly FlePick[],
 ): PageConfig[] {
+  if (selected) {
+    const pages = selectedFlePages(domain,block,selected,spacingForType)
+    if (pages) return pages
+  }
   if (domain === 'fle-b1' && lessonB1(block.topic)) {
     const defaults = defaultPage(domain)
     return dossierB1(block).map(({type, options}) => ({
@@ -265,7 +279,7 @@ export function usePageNavigation({
     return true
   }
 
-  function generateSheet() {
+  function generateSheet(selected?:readonly FlePick[]) {
     if (pages.some((page) => pageBlocks(page).some(hasLockedItems)) &&
         !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return
     void generate(() => {
@@ -284,7 +298,7 @@ export function usePageNavigation({
         const next = readingSeriesPages(series)
         return { pages: next, seed, evaluation: false, apply: () => loadReadingSeries(series, seed, next) }
       }
-      const next = buildTopicWorksheetPages(domain, activeBlock, spacingForType)
+      const next = buildTopicWorksheetPages(domain, activeBlock, spacingForType, selected)
       return { pages: next, seed, apply: () => {
         setPages(next)
         setSeed(seed)
@@ -297,6 +311,15 @@ export function usePageNavigation({
   }
   /** Prochain type du même thème (même logique que « + Exercice »). */
   const createNextExerciseBlock = (): ExerciseBlock | null => {
+    const fle = selectionFor(activePage.domain,activeBlock)
+    if (fle) {
+      const index = fle.types.indexOf(fle.current)
+      const next = fle.types[index+1] ?? fle.current
+      return {
+        ...defaultPage(activePage.domain), ...selectFleOption(activePage.domain,activeBlock,next),
+        ...spacingForType(next.type.id), difficulty:activeBlock.difficulty,
+      }
+    }
     const currentTypes =
       isFleDomain(activePage.domain) ||
       activePage.domain === 'grammaire' ||
@@ -550,11 +573,12 @@ export function usePageNavigation({
     const type = next === LOGISTIQUE_EVALUATION_DOMAIN
       ? logistiqueEvaluationType(diploma ?? currentDiploma ?? 'AFP', currentDiploma ? activeBlock.exerciseType : '')
       : firstTypeFor(next)
+    const first = firstFlePage(next,type)
     if (replacesDocument) {
       selectConfigPage(0)
-      setPages([{ ...defaultPage(next), ...applyType(type), ...spacingForType(type.id, next), domain: next }])
+      setPages([{ ...defaultPage(next), ...first, ...spacingForType(type.id, next), domain: next }])
     } else {
-      updatePage({ domain: next, ...applyType(type) })
+      updatePage({ domain: next, ...first })
     }
     if (
       next === 'français' ||
@@ -692,7 +716,7 @@ export function usePageNavigation({
     }
     if (isFleDomain(activePage.domain)) {
       const type = firstTypeFor(activePage.domain, topic)
-      updatePage({ ...applyType(type), ...fleTypeDefaults(activePage.domain, type.id) })
+      updatePage(firstFlePage(activePage.domain,type))
       return
     }
     const type =

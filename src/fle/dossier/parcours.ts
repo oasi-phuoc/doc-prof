@@ -23,9 +23,9 @@ export const parts = {
 }
 export type Part = keyof typeof parts
 export type Options = {
-  part: Part | 'all', advanced?: boolean, track?: number, words?: Word[],
-  group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
-  training?: Training, oralCards?: boolean, view?: 'lexique' | 'match' | 'practice',
+  part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
+  lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
+  training?: Training, oralCards?: boolean, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
 export type Step = { cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
@@ -170,6 +170,22 @@ function coreWords(lesson: Course, unit: string): Word[] {
 
 // La banque est propre au sous-thème. Les cartes du dossier passent en premier
 // pour conserver leurs images, leurs enregistrements et leurs indices.
+const profile = '/lib/images/grammaire/fle/identite/'
+const identityWords:Word[] = [
+  {word:'la carte d’identité',image:profile+'carte-sara.webp',note:'Voici ma carte.'},
+  {word:'le prénom',image:profile+'prenom-sara.webp',note:'Je m’appelle Sara.'},
+  {word:'le nom de famille',image:profile+'nom-sara.webp',note:'Mon nom est Ali.'},
+  {word:'le pays d’origine',image:'/lib/images/vocabulaire/pays/italie.webp',note:'Je viens d’Italie.'},
+  {word:'la nationalité',image:profile+'nationalite-sara.webp',note:'Je suis italienne.'},
+  {word:'l’âge',image:profile+'portrait-sara.webp',note:'J’ai 24 ans.',clue:'24 ans',audio:'/lib/audio/vocabulaire/presenter/age.mp3'},
+  {word:'la ville de résidence',image:profile+'ville-residence.webp',note:'J’habite à Sion.'},
+  {word:'la langue parlée',image:'/lib/images/interactive/discussion.webp',note:'Je parle italien.',clue:'Je parle italien.'},
+  {word:'la profession',image:profile+'sara.webp',note:'Je suis couturière.'},
+  {word:'le courriel',image:'/lib/images/grammaire/fle/lexique/courriel.webp',note:'Mon e-mail est sara@example.org.',clue:'sara@example.org',audio:'/lib/audio/vocabulaire/technologie/courriel.mp3'},
+  {word:'le numéro de téléphone',image:'/lib/images/grammaire/fle/lexique/telephone-portable.webp',note:'Mon numéro est le 077 000 00 00.',clue:'077 000 00 00'},
+  {word:'un permis de séjour',image:'/lib/images/grammaire/fle/parcours/a2-mot-permis-de-sejour.webp',note:'Je peux vivre en Suisse.'},
+]
+
 function originalBank(lesson: Course, unit: string): Word[] {
   const defaults = coreWords(lesson, unit)
   const theme = themeFor(unit)
@@ -201,7 +217,7 @@ function originalBank(lesson: Course, unit: string): Word[] {
     return bank?.images ?? []
   }
   const entries = new Map<string, Word>()
-  for (const item of [...defaults, ...extras()]) {
+  for (const item of [...(unit === 'identite' ? identityWords : []), ...defaults, ...extras()]) {
     const key = item.word.toLocaleLowerCase('fr')
     if (!entries.has(key)) entries.set(key, { word: item.word, image: item.image, audio: item.audio, note: item.note, clue: item.clue })
   }
@@ -264,7 +280,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   // Une page générée possède toujours un groupe. La mise en pratique d’origine
   // reste disponible tant que le lexique de départ est intact.
   const originalTask = lesson.id.startsWith('a2-') || ['a1-l12', 'a1-l23', 'a1-l13', 'a1-l14'].includes(lesson.id)
-  const selected = !!options.words || (!!options.view && lesson.level !== 'A2') || (options.group != null && !originalTask)
+  const selected = !!options.words || (options.view === 'practice' && lesson.level !== 'A2') || (options.group != null && !originalTask)
   const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {

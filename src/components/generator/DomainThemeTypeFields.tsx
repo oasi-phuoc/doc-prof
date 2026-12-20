@@ -1134,7 +1134,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               isJeuxDomain ||
               isCalliDomain ||
               isVocabLearn ||
-              isGramTheory ||
+              isGramTheory || fleLevel ||
               isMathReferenceType(activeBlock.exerciseType) ||
               isGrammaireDomain ||
               logisticsDomain ||

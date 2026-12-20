@@ -1,3 +1,4 @@
+import { isFleGuide } from '@/fle/folio'
 import { Fragment, memo } from 'react'
 import { WorksheetPrintImages } from '@/components/WorksheetImage'
 import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetSheet'
@@ -88,6 +89,7 @@ export function isPqReferenceSheet(page: WorksheetPage): boolean {
 }
 
 function hasRegularCorrection(page: WorksheetPage): boolean {
+  if (isFleGuide(page)) return false
   return page.items[0]?.logistiqueWorkshopPage?.face !== 'recto' && !isPqReferenceSheet(page) && !isOralOnlyWorksheet(page)
 }
 
@@ -109,7 +111,9 @@ export function renderOralAppendix(
 export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
   revision, exporting,
 }: { revision: WorksheetPrintRevision; exporting: boolean }) {
-  const { worksheets, pairs, withCorrections, fontScale, chromeProps, imageSources, seed, issue } = revision
+  const { pairs, withCorrections, fontScale, chromeProps, imageSources, seed, issue } = revision
+  const guides = revision.worksheets.filter(isFleGuide)
+  const worksheets = guides.length ? revision.worksheets.filter(p=>!isFleGuide(p)) : revision.worksheets
   if (issue) return <section className="worksheet-sheet sheet-odd"><p>{issue}</p></section>
   const total = pairs?.length ?? worksheets.length
   const correctionData = withCorrections ? worksheetCorrectionAppendices(worksheets, pairs, fontScale) : undefined
@@ -161,6 +165,10 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
               mode="student"
             />
           ))}
+      {(withCorrections || !worksheets.length) && guides.map((page,index)=>(
+        <WorksheetSheet key={'print-guide-'+index} page={page} pageNumber={0} total={0}
+          sheetIndex={index+1} {...chromeProps} mode="student"/>
+      ))}
       {withCorrections ? (
         <>
           {pairs

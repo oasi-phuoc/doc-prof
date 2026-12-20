@@ -1,6 +1,8 @@
 export type Subject = 'grammaire' | 'vocabulaire'
 export type Training = {
   subject: Subject
+  sequence?: 'a1'
+  textIndex?: number
   help?: 'guide' | 'progressif' | 'autonome'
   preset?: string
   ids?: number[]

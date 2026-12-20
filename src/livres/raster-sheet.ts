@@ -1,3 +1,4 @@
+import { fitFleContent } from '@/fle/fit-content'
 import { fitCorrectionNotes } from '@/components/generator/correction-layout'
 /**
  * Photo d’une feuille déjà rendue, avec les mêmes règles que l’impression
@@ -115,6 +116,7 @@ export function createWorksheetRasterizer() {
     stage.append(...sheets.map(sheet => doc.importNode(sheet, true)))
     doc.body.replaceChildren(stage)
     await waitAssets(doc, stage)
+    stage.querySelectorAll<HTMLElement>('.fle-sheet-content').forEach(fitFleContent)
     stage.querySelectorAll<HTMLElement>('[data-worksheet-domain]:has(.tcm-marking-rule)').forEach(fitCorrectionNotes)
     return stage
   }

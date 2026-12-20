@@ -1,4 +1,4 @@
-import { routeB1, situationId } from './b1/programme'
+import { lessonB1, routeB1, situationId } from './b1/programme'
 import { dossierSteps, individualVocabulary, stepId } from './dossier/worksheet'
 import { chapter, unitFor } from './dossier/parcours'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
@@ -55,6 +55,17 @@ export function generateFle(page: PageConfig, seed: number): {
   title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
 } {
   const activity = fleActivity(page.exerciseType)
+  const settings = page.fleDossier
+  if (activity?.lesson === 'B1' && settings?.scenario != null &&
+      (settings.part === 'CE' || settings.part === 'PE' || settings.part === 'PO')) {
+    const title = lessonB1(page.topic)!.title
+    return {title,instruction:'',items:[{
+      layout:'theory',answer:'',noPoints:true,prompt:title,
+      flePage:{typeId:activity.id,variant:seed,dossier:{
+        unit:page.topic,part:settings.part,index:0,count:1,options:settings,
+      }},
+    }]}
+  }
   if (activity?.kind === 'b1') {
     return { title: activity.label, instruction: '', items: [{
       layout: 'theory', answer: '', noPoints: true, prompt: activity.label,

@@ -1,3 +1,4 @@
+import { isFleDomain } from '@/fle/domains'
 import type { Domain } from '@/math/types'
 
 /** Vis-à-vis (3 cm / 1 cm) ou marges égales (2 cm). */
@@ -20,12 +21,13 @@ export function isTestSheetDomain(domain: string | undefined): boolean {
   return domain != null && TEST_DOMAINS.has(domain as Domain)
 }
 
-function family(domain: string | undefined): 'test' | 'other' {
+function family(domain: string | undefined) {
+  if (isFleDomain(domain)) return 'fle'
   return isTestSheetDomain(domain) ? 'test' : 'other'
 }
 
 export function defaultPageBorder(domain?: string): boolean {
-  return isTestSheetDomain(domain)
+  return isTestSheetDomain(domain) || isFleDomain(domain)
 }
 
 export function defaultSheetMargin(domain?: string): SheetMargin {

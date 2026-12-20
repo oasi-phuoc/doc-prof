@@ -1,3 +1,4 @@
+import { studentFolios, isFleGuide } from '@/fle/folio'
 import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import type { WorksheetSheetProps } from './WorksheetSheet'
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
@@ -193,6 +194,7 @@ export function ResultPanel({
   const physicalSheets = useMemo(() => a5Pairs
     ? a5Pairs.map(({ left, right }) => [left, right].filter((sheet) => sheet !== undefined))
     : previewWorksheets.map((sheet) => [sheet]), [a5Pairs, previewWorksheets])
+  const folios = useMemo(()=>studentFolios(physicalSheets),[physicalSheets])
   const renderedSheets = useMemo(() => physicalSheets.flat(), [physicalSheets])
   const hasDomainAudio = useMemo(() => renderedSheets.some((sheet) =>
     isCurriculumSheet(sheet) && sheet.blocks.some((block) => block.corrigeAudios?.length),
@@ -347,9 +349,9 @@ export function ResultPanel({
   const renderEditableSheet = (sheet: WorksheetPage, index: number) => (
     <WorksheetSheet
       page={sheet}
-      pageNumber={previewCorrections?.[index]?.pageNumber ?? index + 1}
+      pageNumber={(previewCorrections?.[index]?.pageNumber ?? index + 1) - (folios.offsets[index] ?? 0)}
       sheetIndex={index + 1}
-      total={previewCorrections ? corrigeTotalPages : previewWorksheets.length}
+      total={(previewCorrections ? corrigeTotalPages : previewWorksheets.length) - folios.count}
       settingsTarget={settingsTarget}
       settingsBlockIndex={settingsBlockIndex}
       interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
@@ -404,7 +406,7 @@ export function ResultPanel({
     const hasThematicStudy = printWorksheets.some(({ domain, items }) =>
       (domain === 'algèbre' || domain === 'géométrie') && items.some(({ mathTheory }) => mathTheory) ||
       domain === 'grammaire' && items.some(({ grammarStudy }) => grammarStudy))
-    const computed = getComputedStyle((hasThematicStudy ? printRoot.current : null) ?? document.documentElement)
+    const computed = getComputedStyle((hasThematicStudy || printWorksheets.some(p=>isFleDomain(p.domain)) ? printRoot.current : null) ?? document.documentElement)
     const style = Object.fromEntries(Array.from(computed).filter((name) => name.startsWith('--')).map((name) =>
       [name, computed.getPropertyValue(name)]))
     if (printRoot.current) style['--tcf-object-background'] = getComputedStyle(printRoot.current).getPropertyValue('--tcf-object-background')
@@ -438,13 +440,17 @@ export function ResultPanel({
         return
       }
       const { createWorksheetPdfs, MathPdfPagination, worksheetPdfBaseName } = pdf
-      const name = worksheetPdfBaseName(printName, chromeProps.institutional.documentTitle, printWorksheets[0]?.title)
+      const firstStudent = printWorksheets.find(p=>!isFleGuide(p))
+      const firstItem = firstStudent?.items[0]
+      const name = worksheetPdfBaseName(printName, chromeProps.institutional.documentTitle,
+        firstItem?.flePage?.dossier ? firstItem.prompt : firstStudent?.title)
       let files: Awaited<ReturnType<typeof createWorksheetPdfs>>
       while (true) {
         task.signal.throwIfAborted()
         const root = capture()
         try {
-          files = await createWorksheetPdfs(root, pairs?.length ?? worksheets.length, name, task.signal, (page, total) =>
+          const students = pairs?.length ?? worksheets.filter(p=>!isFleGuide(p)).length
+          files = await createWorksheetPdfs(root, students || worksheets.length, students ? name : name + '_GUIDE', task.signal, (page, total) =>
             setPdfProgress({ page, total }))
           break
         } catch (error) {
@@ -670,9 +676,9 @@ export function ResultPanel({
                               key={previewContentKey}
                               leftPage={left}
                               rightPage={right}
-                              pageNumber={previewCorrections?.[index]?.pageNumber ?? index + 1}
+                              pageNumber={(previewCorrections?.[index]?.pageNumber ?? index + 1) - (folios.offsets[index] ?? 0)}
                               sheetIndex={index + 1}
-                              total={previewCorrections ? corrigeTotalPages : a5Pairs?.length ?? physicalPageCount}
+                              total={(previewCorrections ? corrigeTotalPages : a5Pairs?.length ?? physicalPageCount) - folios.count}
                               settingsTarget={settingsTarget}
                               settingsBlockIndex={settingsBlockIndex}
                               interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}

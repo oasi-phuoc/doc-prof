@@ -1115,6 +1115,7 @@ export type PerimeterOutlineColor = 'black' | 'blue' | 'green' | 'purple' | 'var
 
 export type ExerciseBlock = {
   fleDossier?: import('@/fle/dossier/parcours').Options
+  fleVocabulary?: { unit:string, lexiconGroup?:number, words?:import('@/fle/dossier/parcours').Word[] }
   fleResourceKey?: string
   fleSelection?: import('@/fle/enchante/bank').Selection
   countingFrenchCase?: number

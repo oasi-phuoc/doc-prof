@@ -1,0 +1,44 @@
+import type { Face } from '../dossier/parcours'
+import { chapter, parts } from '../dossier/parcours'
+import { lessonB1 } from '../b1/programme'
+import { scenarios } from './scenes'
+
+function Lines({n}:{n:number}) {
+  return Array.from({length:n},(_,i)=><div className="fle-line" key={i}/>)
+}
+
+export function ScenarioPage({face,level,correction}:{face:Face,level:string,correction:boolean}) {
+  const {unit,part,options} = face
+  const index = options.scenario ?? 0
+  const [title,text,more,q1,q2,q3,task,model,extra,example] = scenarios(unit)[index]
+  const advanced = options.advanced
+  const questions = advanced ? [q1,q2,q3] : [q1,q2]
+  const oral = part === 'PO'
+  const reading = part === 'CE'
+  const lesson = chapter(unit)?.title ?? lessonB1(unit)?.title
+  const response = model + (advanced ? ' '+example : '')
+  return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} lang="fr">
+    <header><b>{level} · {lesson}</b><span>{correction && 'Corrigé · '}{parts[part]}</span></header>
+    <h2>{title}</h2>
+    <b className="fd-level">Situation {index+1}{!oral && (advanced ? ' · Écrit renforcé' : ' · Écrit standard')}</b>
+    <p className="fd-note fd-text">{text}{advanced && '\n'+more}</p>
+    {reading ? <>
+      <h3>Lis le document. Réponds aux questions.</h3>
+      <div className="fd-questions">{questions.map(([q,a])=><section key={q}><h3>{q}</h3>
+        {correction ? <p className="fd-key">{a}</p> : <Lines n={2}/>}</section>)}</div>
+    </> : oral ? <>
+      <h3>Jouez la scène à deux.</h3>
+      <section><h3>Rôle A</h3><p>Présente la situation. Pose ces questions à ton partenaire.</p>
+        {questions.map(([q])=><p key={q}>{q}</p>)}</section>
+      <section><h3>Rôle B</h3><p>Réponds avec les informations du document. Propose la suite.</p></section>
+      <section><h3>À deux</h3><p>Mettez-vous d’accord pour préparer le message suivant.</p><p>{task}</p></section>
+      {correction ? <p className="fd-key">{questions.map(([,a])=>a).join(' ')} {response}</p> : <Lines n={3}/>}
+    </> : <>
+      <section><h3>À toi d’écrire</h3><p>{task}</p>{advanced && <p>{extra}</p>}</section>
+      {correction ? <section><h3>Exemple de réponse</h3><p className="fd-key fd-text">{response}</p>
+        <p>D’autres formulations sont possibles. Vérifier le destinataire et les informations demandées.</p>
+      </section> : <section><Lines n={advanced ? 10 : 7}/></section>}
+      <p className="fd-note">Relis ton texte. As-tu donné toutes les informations demandées ?</p>
+    </>}
+  </article>
+}

@@ -1,3 +1,6 @@
+import { fitFleContent } from '@/fle/fit-content'
+import { ScenarioPage } from '@/fle/scenarios/ScenarioPage'
+import { isFleGuide } from '@/fle/folio'
 import { canDraw } from '@/fle/dossier/worksheet'
 import { parts as dossierParts } from '@/fle/dossier/parcours'
 import { Dossier } from '@/fle/dossier/Dossier'
@@ -391,7 +394,12 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES,
         CLASSIFY_ANGLES, FIGURE_PROPERTIES, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP, geometryPractice.protractor].includes(exerciseType) ||
       isGeometryStoryProblem(exerciseType) || isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
-  const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
+  const margins = page.worksheetMargins
+  const customStyles = Object.fromEntries((['top', 'right', 'bottom', 'left'] as const).flatMap(side => {
+    const value = paperMargin(margins?.[side])
+    return value == null ? [] : [[`--worksheet-margin-${side}`, `${value}mm`]]
+  }))
+  const parity = (isFleDomain(page.domain) ? pageNumber : sheetIndex) % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
     (item) =>
       item.layout === 'equation' ||
@@ -450,8 +458,13 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   if (flePage && activity && (activity.kind === 'page' || activity.kind === 'b1' || flePage.encounter || flePage.dossier)) {
     const source = blocks[0]?.sourceBlockIndex ?? 0
     const dossier = flePage.dossier
+    if (dossier?.cardSide && activity.lesson!=='B1') return <Root className={rootClass+' is-fle-page is-fle-card'}
+      data-worksheet-domain={page.domain} data-worksheet-config={page.configIndex} data-worksheet-questions={1}>
+      <Dossier lesson={activity.lesson} face={dossier} correction={mode==='answers'}/>
+    </Root>
+    const guide = isFleGuide(page)
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
-    return <Root className={rootClass + ' is-fle-page'} data-worksheet-domain={page.domain}
+    return <Root style={customStyles as CSSProperties} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
       {dossier && !dossier.cardSide && actions.onOpenExerciseLayout && !asHalf && <button type="button"
         className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier · ' + dossierParts[dossier.part]}
@@ -462,19 +475,21 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         type="button" className="no-print exercise-refresh-btn fle-refresh" title={refreshLabel} aria-label={refreshLabel}
         disabled={canRegenerateBlock?.(source, asHalf, page) === false}
         onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}
-      {activity.kind === 'b1' ? <LessonPage activity={activity} correction={mode === 'answers'}/>
+      {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
+        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : page.title}/>}
+      <FleContent>
+      {dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
+        ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
+        : activity.kind === 'b1' ? <LessonPage activity={activity} correction={mode === 'answers'}/>
         : flePage.dossier && activity.lesson !== 'B1' ? <Dossier lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
         : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
           variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />}
+      </FleContent>
+      {!guide && showFooter && <DocumentFooter pageNumber={pageNumber} total={total} reference={institutional.reference}/>}
     </Root>
   }
   const occurrences = new Map<string, number>()
-  const margins = page.worksheetMargins
-  const customStyles = Object.fromEntries((['top', 'right', 'bottom', 'left'] as const).flatMap(side => {
-    const value = paperMargin(margins?.[side])
-    return value == null ? [] : [[`--worksheet-margin-${side}`, `${value}mm`]]
-  }))
   const sheet = (
     <Root ref={node => { sheetRef.current = node }}
       data-math-correction={mode === 'answers' && (page.domain === 'algèbre' || page.domain === 'géométrie') || undefined}
@@ -1282,3 +1297,24 @@ export const DualA5Sheet = memo(function DualA5Sheet({
     sameRegenerationButtons(next.leftPage, 'left', previous.canRegenerateBlock, next.canRegenerateBlock) &&
     sameRegenerationButtons(next.rightPage, 'right', previous.canRegenerateBlock, next.canRegenerateBlock)
   )))
+
+// Les anciennes pages ont des images de dimensions fixes. Ajuster leur contenu
+// dans la place réelle laissée par le bandeau, la reliure et le pied de page.
+function FleContent({children}:{children:React.ReactNode}) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(()=>{
+    const box = ref.current!
+    const fit = ()=>fitFleContent(box)
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(box)
+    box.addEventListener('load',fit,true)
+    document.fonts.addEventListener('loadingdone',fit)
+    return ()=>{
+      observer.disconnect()
+      box.removeEventListener('load',fit,true)
+      document.fonts.removeEventListener('loadingdone',fit)
+    }
+  },[children])
+  return <div className="fle-sheet-content" ref={ref}>{children}</div>
+}

@@ -1,3 +1,6 @@
+import { isFleGuide } from '@/fle/folio'
+import { FleExerciseDialog } from './FleExerciseDialog'
+import { selectionFor } from './fle-selection'
 import { stepId } from '@/fle/dossier/worksheet'
 import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { mergeActivityLayout } from '@/math/activity-spacing'
@@ -180,7 +183,7 @@ export function GeneratorPage({
   const [preferredSheetFormat, setSheetFormat] = useState<SheetFormat>(
     () => openedFiche?.recipe.sheetFormat ?? 'a4-portrait',
   )
-  const portraitOnly = pages.some(({ domain }) => domain === LOGISTIQUE_PQ_DOMAIN)
+  const portraitOnly = pages.some(({ domain }) => domain === LOGISTIQUE_PQ_DOMAIN || isFleDomain(domain))
   const sheetFormat = portraitOnly ? 'a4-portrait' : preferredSheetFormat
   const independentLogistique = pages[0]?.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const doubleA5 = isA5DoubleFormat(sheetFormat)
@@ -208,6 +211,7 @@ export function GeneratorPage({
   const [pdfFeedbackTarget, setPdfFeedbackTarget] = useState<HTMLDivElement | null>(null)
   const [activitySection, setActivitySection] = useState<ActivitySection>('exercise')
   const [previewEdit, setPreviewEdit] = useState<PreviewEdit>()
+  const [fleChoice,setFleChoice] = useState<ReturnType<typeof selectionFor>>()
   const [activityOptionsMenu, setActivityOptionsMenu] = useState<ActivityOptionsMenu | null>(null)
   const layoutTriggerRef = useRef<HTMLElement | null>(null)
   const [exerciseNotice, setExerciseNotice] = useState('')
@@ -1129,8 +1133,9 @@ export function GeneratorPage({
     },
   }
 
-  const oddPage = (previewSheetIndex + 1) % 2 === 1
+  const oddPage = (previewSheetIndex + 1 - previewWorksheets.slice(0,previewSheetIndex).filter(isFleGuide).length) % 2 === 1
   const marginDefaults = doubleA5 ? { top: 8, right: 9, bottom: 7, left: 9 }
+    : isFleGuide(previewSheet) ? { top: 12, right: 20, bottom: 10, left: 20 }
     : activePage.domain === 'jeux' ? { top: 10, right: 12, bottom: 8, left: 12 }
     : { top: 12, bottom: 10, left: sheetMargin === 'symmetric' ? 20 : oddPage ? 30 : 10,
       right: sheetMargin === 'symmetric' ? 20 : oddPage ? 10 : 30 }
@@ -1229,7 +1234,11 @@ export function GeneratorPage({
 
   }
 
-  const worksheetActions = <WorksheetActions history={libreHistory} onGenerate={generateSheet} onRefresh={refreshSheet}
+  const worksheetActions = <WorksheetActions history={libreHistory} onGenerate={()=>{
+    const menu = selectionFor(activePage.domain,activeBlock)
+    if (menu) setFleChoice(menu)
+    else generateSheet()
+  }} onRefresh={refreshSheet}
     documentActionsRef={setDocumentActionsTarget} optionsMenu={activityOptionsMenu}
     previewActions={showCorrectionToggle && <WorksheetCorrectionButton mode={mode}
       onToggle={() => {
@@ -1256,6 +1265,8 @@ export function GeneratorPage({
     >
       <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
         progress={audio.audioProgress} onCancel={audio.cancelAudio} />
+      {fleChoice && <FleExerciseDialog menu={fleChoice} block={activeBlock} onClose={()=>setFleChoice(undefined)}
+        onGenerate={picks=>{setFleChoice(undefined);generateSheet(picks)}}/>}
       {generation.dialog}
       <Header
         onCreate={() => undefined}

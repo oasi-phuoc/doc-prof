@@ -41,7 +41,11 @@
 .fle-activity.fle-scenes img { height: 33mm; }
 .fle-activity.fle-scenes figcaption { font: bold 18pt/1.1 Arial, sans-serif; color: #492475; }
 
-.worksheet-sheet.is-fle-page, .a5-half.is-fle-page {
-  padding: 0 !important; gap: 0; display: block; background: white;
+html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
+  border-color:var(--purple); inset:6mm;
 }
-.a5-half.is-fle-page > article { zoom: 0.704; }
+.worksheet-sheet.is-fle-guide { padding:12mm 20mm 10mm !important; }
+.is-fle-page .fle-sheet-content { flex:1 1 0; min-height:0; min-width:0; margin-bottom:25px; }
+.is-fle-guide .fle-sheet-content { margin-bottom:0; }
+.fle-sheet-content > .fle-activity { width:100%; min-height:0; padding:0; }
+.a5-half .fle-sheet-content > .fle-activity { zoom:.704; }

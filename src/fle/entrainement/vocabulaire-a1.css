@@ -1,0 +1,49 @@
+.fle-sheet-content > .va-sheet { height:100%; gap:3mm; }
+.fle-activity.va-sheet { font-size:13pt; line-height:1.32; }
+.va-sheet h2 { font-size:19pt; }
+.va-sheet section { display:flex; flex-direction:column; min-height:min-content; gap:2mm; flex:auto; }
+.va-sheet section[data-format="3"] { flex:0 0 auto; }
+.va-sheet h3 { font-size:14pt; font-weight:700; margin:0; }
+.va-sheet .va-bank { background:#eef5fa; padding:2mm 3mm; border-radius:2mm; line-height:1.5; }
+.va-sheet .va-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:8mm; }
+.va-sheet .va-pictures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); flex:1; grid-auto-rows:1fr; gap:3mm 5mm; }
+.va-sheet .va-pictures figure { display:grid; grid-template-rows:minmax(15mm,1fr) auto; justify-items:center; align-items:center; gap:1mm; font-size:12pt; min-height:0; }
+.va-sheet [data-format="5"] figure { grid-template-rows:minmax(15mm,1fr) auto auto; }
+.va-sheet .va-pictures figure > div { border-bottom:.3mm solid #7290a5; width:100%; min-height:9mm; }
+.va-sheet [data-format="9"] figure > div { border:.4mm solid #7290a5; width:11mm; border-radius:1mm; }
+.va-sheet .va-pictures img { height:100%; max-height:43mm; min-height:0; }
+.va-sheet .va-voice { padding:2mm 4mm; border-radius:2mm; gap:1.7mm 4mm; background:#eff6fa; }
+.va-sheet .va-voice span:nth-child(even) { color:#894318; }
+.va-sheet .va-voice span:nth-child(odd) { color:#154f78; }
+.va-sheet :is(.va-match,.va-lines) { display:grid; flex:auto; align-content:stretch; grid-auto-rows:auto; }
+.va-sheet .va-match > div { display:grid; grid-template-columns:minmax(0,1fr) 4mm 48mm 4mm minmax(0,1fr); align-items:center; min-height:10mm; }
+.va-sheet .va-match > div > span:nth-child(3) { text-align:center; }
+.va-sheet .va-match > div > span:last-child { display:flex; align-items:center; padding-left:3mm; gap:2mm; }
+.va-sheet .va-match img { width:30mm; height:15mm; }
+.va-sheet .va-row { display:flex; align-items:center; gap:3mm; min-height:12mm; border-bottom:.25mm solid #c3d4e3; padding:1mm 0; }
+.va-sheet .va-row > b { font-size:11pt; color:#20557b; min-width:6mm; }
+.va-sheet .va-row > div { flex:1; }
+.va-sheet .va-row small { display:block; color:#215783; }
+.va-sheet .va-row img { flex:none; width:24mm; height:16mm; }
+.va-sheet .va-write { min-height:9mm; min-width:64mm; margin-left:auto; border-bottom:.3mm solid #7290a5; }
+.va-sheet .va-mask { font-size:16pt; letter-spacing:.6mm; word-spacing:3mm; }
+.va-sheet .va-mask span { display:inline-block; min-width:5mm; text-align:center; }
+.va-sheet .va-dictation { flex:auto; font-size:11.5pt; }
+.va-sheet .va-dictation .va-row { display:grid; grid-template-columns:auto 1fr; gap:2mm; }
+.va-sheet [data-format="25"] .va-row { grid-template-columns:1fr 1fr; }
+.va-sheet [data-format="25"] .va-row > span:first-child { border-right:.3mm dashed #7290a5; padding-right:1mm; }
+.va-sheet [data-format="48"]:not(:only-of-type) { border-top:.45mm dashed #7290a5; padding-top:4mm; }
+.va-sheet :is(td,th) { padding:2.6mm 2mm; }
+.va-sheet thead { background:#eff6fa; color:#215783; }
+.va-sheet table { height:100%; }
+.va-sheet .va-check { display:inline-grid; place-items:center; width:6mm; height:6mm; vertical-align:middle; border:.4mm solid #58778f; border-radius:.8mm; color:#116052; font-weight:700; }
+.va-sheet .va-story { display:flex; flex-direction:column; gap:3mm; flex:auto; line-height:1.65; }
+.va-sheet .va-story strong { color:#215783; font-size:10pt; }
+.va-sheet .va-story .va-two { flex:auto; }
+.va-sheet [data-format="50"] { gap:4mm; }
+.va-sheet [data-format="50"] table { height:auto; flex:auto; }
+.va-sheet .va-review div { height:9mm; border-bottom:.3mm solid #a6bccd; }
+.va-sheet [data-format="38"] .va-row, .va-sheet [data-format="40"] .va-row { border:0; }
+.va-sheet .va-match .fd-illustrated-clue { overflow-wrap:anywhere; min-width:0; font-size:9pt; }
+.va-sheet .va-pictures .fd-illustrated-clue { overflow-wrap:anywhere; max-width:100%; }
+.va-sheet .va-pictures .fd-illustrated-clue img { width:16mm; max-height:24mm; }

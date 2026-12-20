@@ -1,0 +1,81 @@
+import { createRng, shuffle } from '@/math/rng'
+import type { Card } from './lexique'
+import { contextes } from '../scenarios/contextes'
+import { identityStories } from './textes-identite'
+import examples from './exemples-a1.json'
+
+const alternatives = new Map<string,string[]>(Object.entries(examples))
+function phrases(c:Card) {
+  return [c.phrase,...(alternatives.get(c.word) ?? [])].filter((x):x is string=>!!x && x.includes('~'))
+}
+
+export function example(c:Card,seed:number) {
+  const pool = phrases(c)
+  return pool[seed%pool.length] ?? ''
+}
+
+export function definition(c:Card,seed:number) {
+  const gloss = c.gloss ?? ''
+  const usage = example(c,Math.floor(seed/2))
+  if (!usage || seed%2===0) return gloss
+  return gloss+' · '+usage.replace('~','…')
+}
+
+// Une situation de classe par texte. Chaque support comporte deux prises de
+// parole qui utilisent les cartes du sous-thème, puis une action à réaliser.
+export const frames = [
+  ['Le message vocal','Je prépare une sortie %lieu. J’écoute le début du message de ma classe.','La voix de ma camarade continue.','Je rappelle le groupe pour confirmer ma venue.'],
+  ['Le carnet de sortie','Nous sommes %lieu. Je note ce que je vois et ce que j’entends.','Je tourne la page et je continue.','Ce soir, je colle une photo à côté de mes notes.'],
+  ['La radio de la classe','Notre émission commence. Le premier groupe lit ses exemples.','Le deuxième groupe prend le micro.','À la fin, les auditeurs posent leurs questions.'],
+  ['Les bulles de la bande dessinée','Nous dessinons une histoire. Voici les paroles du premier personnage.','Dans la dernière case, un autre personnage répond.','Je dessine les deux personnages dans mon cahier.'],
+  ['Le jeu de mime','Nous jouons en équipes. Une personne mime ces phrases.','Nous changeons de rôle. Voici les nouvelles phrases.','Un point par mot trouvé. Nous comptons les points.'],
+  ['Une visite en images','Notre groupe prend des photos %lieu. Voici les premières légendes.','Nous ajoutons les légendes des autres photos.','Nous envoyons notre album à une autre classe.'],
+  ['Le premier jour','Je dois %action. Je demande des exemples à une amie.','Elle m’envoie la suite par message.','Maintenant, je peux essayer sans son aide.'],
+  ['Un film sans le son','Nous regardons un film en classe. Je lis les premiers sous-titres.','Après une pause, je lis la suite.','Le professeur remet le son. Je vérifie les mots.'],
+  ['La chasse aux mots','Dans la cour, je trouve une enveloppe bleue. Elle contient quatre indices.','Sous un banc, une enveloppe jaune donne la suite.','Avec les réponses, je peux ouvrir le coffre du jeu.'],
+  ['Une répétition au théâtre','Sur scène, un élève lit son rôle.','Derrière le rideau, une autre élève répète ses phrases.','Le rideau se lève. Le spectacle commence.'],
+  ['Avant le rendez-vous','Demain, je vais %lieu. Je relis les exemples de mon cours.','Pour me préparer, je répète aussi ces phrases.','Je range mon carnet dans mon sac pour demain.'],
+  ['Les cartes de révision','Je prépare des cartes pour ma voisine. Sur les cartes vertes, j’écris des exemples.','Sur les cartes orange, je note les autres phrases.','Ma voisine lit les cartes et me pose des questions.'],
+  ['Le journal de la semaine','Notre journal présente les mots de la semaine. Voici les exemples du lundi.','Le vendredi, nous ajoutons une deuxième série.','Nous imprimons la page et la distribuons aux familles.'],
+  ['Une séance de dessin','Je travaille à deux. Je lis les phrases et mon voisin dessine.','Cette fois, je dessine et mon voisin lit.','Nous comparons les dessins avec les phrases.'],
+  ['Les deux affiches','Pour la journée portes ouvertes, notre classe prépare une affiche.','Une autre classe apporte sa propre affiche.','Nous plaçons les deux affiches à l’entrée.'],
+  ['Le défi de mémoire','Je lis ces phrases pendant une minute.','Je cache la feuille. Mon partenaire lit la suite.','Combien de mots puis-je écrire de mémoire ?'],
+  ['Le cours à distance','Je suis à la maison. Je lis les messages du professeur sur mon écran.','Dans le groupe, un élève ajoute ses exemples.','Je réponds avec un message vocal.'],
+  ['La boîte à histoires','À la bibliothèque, je tire quatre papiers dans une boîte. Je lis les phrases.','Mon amie tire quatre autres papiers.','Nous inventons une petite histoire avec ces mots.'],
+  ['Une aide pour la classe','Nous apprenons à %action. Je prépare une fiche avec des exemples.','Ma voisine complète la fiche.','Nous la donnons à un élève qui a manqué le cours.'],
+  ['Le dernier atelier','Nous passons à la première table. Une élève nous lit ses phrases.','À la deuxième table, un élève nous donne la suite.','Avant de partir, je choisis trois mots à revoir.'],
+] as const
+
+type Gap = {card:Card, phrase:string, answer:string}
+
+function classroom(unit:string,cards:Card[],seed:number,variant:number) {
+  const [where,action] = unit==='identite' ? ['au secrétariat','me présenter'] :
+    contextes[unit as keyof typeof contextes]
+  const fill = (s:string)=>s.replace('%lieu',where).replace('%action',action)
+  const [title,opening,transition,ending] = frames[variant].map(fill)
+  const selected = shuffle(createRng(seed+variant*15817),cards).slice(0,8)
+  const lines:Gap[] = selected.map((card,i)=>{
+    const pool = alternatives.get(card.word)?.filter(s=>s.includes('#') && card.plural)
+    const plural = pool?.length && (i+variant)%3===0
+    return plural ? {card,phrase:pool[(seed+i)%pool.length].replace('#','~'),answer:card.plural.slice(4)}
+      : {card,phrase:example(card,seed+i+variant),answer:card.bare}
+  })
+  return {title,opening,transition,ending,lines}
+}
+
+export function cloze(unit:string,cards:Card[],seed:number,choice?:number) {
+  const variant = choice ?? seed%frames.length
+  const story = (unit==='identite' && identityStories(cards,variant,seed)) || classroom(unit,cards,seed,variant)
+  const {title,opening,transition,ending,lines} = story
+  const gaps = lines.map(({phrase},index)=>{
+    const [before,after] = phrase.split('~')
+    return {before,after,index}
+  })
+  const answers = lines.map(l=>l.answer)
+  const bank = shuffle(createRng(seed+319),lines.map(l=>l.card.label))
+  let half = Math.ceil(gaps.length/2)
+  if (!transition) {
+    while (half < gaps.length && !/[.!?]$/.test(gaps[half-1].after)) half++
+  }
+  return {title,opening,transition,ending,paragraphs:[gaps.slice(0,half),gaps.slice(half)].filter(p=>p.length),answers,bank}
+}

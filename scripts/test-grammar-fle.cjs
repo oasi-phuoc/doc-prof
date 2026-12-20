@@ -1366,7 +1366,7 @@ test('A2.1 à A2.4 · les activités et les situations ouvrent leur propre dossi
   ]) assert.equal(unitFor(dossierActivity('fle-a2-l0' + n, id)), unit)
 })
 
-test('A2 · les deux parcours sont accessibles depuis chacun des 55 sous-thèmes', () => {
+test('A2 · le sélecteur propose les entraînements des 55 sous-thèmes', () => {
   const { fleTypes } = load(root + '/src/fle/catalog')
   const { unitFor, unitTitles } = load(root + '/src/fle/dossier/parcours')
   const { FleActivityFields } = load(root + '/src/components/generator/FleActivityFields')
@@ -1380,10 +1380,14 @@ test('A2 · les deux parcours sont accessibles depuis chacun des 55 sous-thèmes
       }))
       const fields = render()
       for (const subject of ['grammaire','vocabulaire']) {
-        assert.ok(fields.includes('Parcours de ' + subject), unit)
-        const controls = render({ part: subject, training: { subject } })
+        assert.doesNotMatch(fields,/Parcours de |Activités individuelles|Pages du dossier/)
+        const {fleMenu} = load(root + '/src/fle/activity-menu')
+        const menu = fleMenu(activity,{exerciseType:activity.id,topic})
+        const choices = menu.items.filter(i=>i.options?.training?.subject === subject)
+        assert.ok(subject === 'grammaire' ? choices.length === 17 : choices.length >= 35,unit)
+        const controls = render(choices[0].options)
         assert.match(controls, /Retrait progressif/)
-        assert.ok(controls.includes(subject === 'grammaire' ? '17 / 17 exercices' : 'Mots à apprendre (12)'), unit)
+        if (subject === 'vocabulaire') assert.match(controls,/Mots à apprendre \(12\)/)
       }
       checked.add(unit)
     }

@@ -1,0 +1,185 @@
+import { lessonB1 } from './b1/programme'
+import type { ExerciseBlock, ExerciseType } from '@/math/types'
+import { fleActivity, fleTypes, type FleActivity } from './catalog'
+import { lessonActivities } from './curriculum'
+import { lessonSupplements, type Supplement } from './grammar'
+import { chapter, dossierActivity, parts, plan, unitFor, unitTitles, vocabulary, type Options } from './dossier/parcours'
+import { individualVocabulary } from './dossier/worksheet'
+import { progression } from './entrainement/progression'
+import { catalogue, type Subject } from './entrainement/catalogue'
+import { objectives, trainingPlan } from './entrainement/plan'
+import { isVocabularyPage, vocabularySection } from './vocabulaire'
+import type { LessonActivity } from './lesson-activity'
+
+export type Category = FleActivity['category']
+export const categories: Category[] = ['Vocabulaire', 'Grammaire', 'Communication']
+const pages = 'Pages de vocabulaire'
+const skills = 'Les quatre compétences'
+const situations = 'Mises en situation'
+const sections = { Vocabulaire: pages, Fiche: 'Fiches', Exercice: 'Exercices' }
+
+export type FleOption = {
+  id: string
+  label: string
+  category: Category
+  section: string
+  type: ExerciseType
+  options?: Options
+  supplement?: Supplement
+  linked?: LessonActivity
+  stage?: string
+  guide?: boolean
+  explanation?: boolean
+  skill?: 'CO' | 'CE' | 'PO' | 'PE'
+}
+
+function sectionFor(type: FleActivity, heading: string) {
+  if (type.category === 'Vocabulaire') {
+    if (type.kind === 'b1') return type.part === 'practice' ? 'Exercices' : pages
+    if (type.kind === 'page' && isVocabularyPage(type.page)) return sections[vocabularySection(type.page)]
+    return type.kind === 'page' && type.page === 'words' ? 'Fiches' : 'Exercices'
+  }
+  if (type.category === 'Communication') return type.kind === 'skill' ? skills : situations
+  if (type.kind === 'b1' && type.part === 'point') return type.notion
+  if (type.kind === 'page' || type.kind === 'drill') return type.accord ? heading : type.sheet.titre
+  return heading
+}
+
+function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
+  const { topic, lesson } = base
+  const types = fleTypes.filter(t => t.topic === topic && unitFor(t) === unit)
+  const anchor = types[0]!
+  const first = chapter(unit)
+  const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
+  const items: FleOption[] = types.map(type => ({
+    id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
+    options:individualVocabulary(type),
+    guide:type.kind === 'b1' && type.part === 'guide',
+    skill:type.kind === 'skill' && (type.skill === 'CO' || type.skill === 'CE' || type.skill === 'PO' || type.skill === 'PE') ? type.skill : undefined,
+  }))
+  for (const entry of lessonSupplements(topic)) {
+    if (unitFor(dossierActivity(topic,entry.type.id) ?? anchor) !== unit) continue
+    const {category,notion,type,label} = entry
+    const section = category === 'Grammaire'
+      ? (lesson === 'B1' ? notion : lesson.sheets.find(s => s.id === notion)?.titre ?? notion)
+      : category === 'Vocabulaire' ? 'Exercices' : situations
+    items.push({ id:type.id, label, type, category, section, supplement:entry })
+  }
+  const courseB1 = lessonB1(topic)
+  // Les anciens supports restent disponibles à côté des activités liées.
+  if (first || courseB1) {
+    for (const item of items) {
+      if (!item.skill || courseB1 && item.skill === 'CO') continue
+      item.section = 'Autres supports de la leçon'
+      item.skill = undefined
+    }
+    for (const skill of ['CO','CE','PO','PE'] as const) {
+      if (courseB1 && skill === 'CO') continue
+      items.push({id:skill,label:parts[skill],type:anchor,category:'Communication',section:skills,
+        skill,options:{part:skill,scenario:0}})
+    }
+    items.sort((a,b)=>Number(!!b.skill)-Number(!!a.skill))
+  }
+  if (lesson === 'B1' || !first) return items
+  const words = block.fleDossier?.words ?? (block.fleVocabulary?.unit === unit ? block.fleVocabulary.words : undefined) ?? vocabulary(lesson,unit)
+  const add = (id:string, label:string, category:Category, section:string, options:Options) => {
+    items.push({id,label,category,section,type:anchor,options,guide:id === 'guide'})
+  }
+  // Les pages thématiques qui utilisent déjà les cartes restent accessibles par leur identifiant.
+  const views = new Set(items.map(i=>i.options?.view))
+  if (!views.has('lexique')) add('lexique','J’apprends les mots','Vocabulaire',pages,{part:'lexique',view:'lexique'})
+  else items.find(i=>i.options?.view === 'lexique')!.label = 'J’apprends les mots'
+  const specific = unit === 'identite' ? 'identityWords' : unit === 'nationalites' ? 'nationalityWords' : unit === 'metiers' ? 'jobWords' : undefined
+  const explanation = items.find(i=>i.section === pages && !i.options && (!specific || i.id.endsWith('-'+specific)))
+  if (explanation) explanation.explanation = true
+  else {
+    add('explanation','Fiche explicative des mots','Vocabulaire',pages,{part:'lexique',view:'explanation'})
+    items[items.length-1].explanation = true
+  }
+  if (!views.has('match')) add('match','Je retrouve les mots','Vocabulaire','Fiches',{part:'vocabulaire',view:'match'})
+  if (!views.has('practice')) add('practice','Je complète les mots','Vocabulaire','Exercices',{part:'vocabulaire',view:'practice'})
+  add('guide',parts.guide,'Vocabulaire',pages,{part:'guide'})
+  if (unit === 'nationalites' && plan(lesson,unit,{part:'lexique',words}).some(s=>s.map)) add('map','La Suisse et ses voisins','Vocabulaire',pages,{part:'lexique',view:'map'})
+  if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
+    add('application','Application en situation','Vocabulaire','Exercices',{part:'vocabulaire',view:'application'})
+  }
+  add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie'})
+  add('grammaire','Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire'})
+  if (objectives.has(unit)) {
+    for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
+      const grammar = subject === 'grammaire'
+      if (!grammar && lesson.level === 'A1') {
+        const training = {subject,sequence:'a1'} as const
+        const available = new Set(trainingPlan(words,training).flatMap(s=>s.session!.tasks.map(t=>t.id)))
+        for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
+          if (!available.has(id)) continue
+          items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
+            options:{part:subject,training:{...training,ids:[id]}}})
+        }
+        continue
+      }
+      const available = new Set(trainingPlan(words,{subject}).flatMap(s => s.session!.tasks.map(t=>t.id)))
+      for (const stage of catalogue(subject)) for (const { id,title } of stage.titles) {
+        if (!available.has(id)) continue
+        items.push({
+          id:subject+'-'+id, label:title, stage:stage.name, type:anchor,
+          category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
+          options:{part:subject,training:{subject,ids:[id]}},
+        })
+      }
+    }
+  }
+  add('roles','Jeu de rôles illustré et cartes à découper','Communication',situations,{part:'PO'})
+  add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
+  // Le lexique ouvre la partie élève, devant les fiches de travail.
+  const rank = (item:FleOption) => item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
+  // Les anciens formats restent lisibles dans les documents déjà enregistrés.
+  return items.filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
+    i.section === pages || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
+}
+
+function activeChoice(items:FleOption[], block:ExerciseBlock) {
+  const d = block.fleDossier
+  if (!d) return items.find(item=>item.id === block.exerciseType)
+  if (d.part==='PO' && d.scenario==null) return items.find(item=>item.id==='roles')
+  if (d.training) {
+    const id = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]
+    return items.find(item=>item.id === d.training!.subject+'-'+id)
+  }
+  const view = d.view ?? (d.step?.map ? 'map' : d.part === 'lexique' ? 'lexique'
+    : d.part === 'vocabulaire' ? d.step?.practice === 'task' ? 'application' : d.step?.practice === 'words' ? 'practice' : 'match' : undefined)
+  return items.find(item => view ? item.options?.view === view : item.id === d.part)
+}
+
+export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
+  const {topic} = activity
+  const linked = lessonActivities(topic)
+  const specific = linked.find(i=>i.type.id === block.exerciseType)
+  const unit = specific?.source ?? unitFor(dossierActivity(topic,block.exerciseType) ?? activity)
+  const titles = unitTitles(topic)
+  const units = new Map<string,string>(titles?.map(([id,title],i)=>[id, (i+1)+'. '+title]) ??
+    [['',lessonB1(topic)?.title ?? 'Bibliothèque B1']])
+  for (const item of linked) units.set(item.source,item.group)
+  const items = specific ? linked.filter(i=>i.source === unit).map<FleOption>(i=>({
+    id:i.type.id, label:i.label, type:i.type, category:i.category, linked:i,
+    section:i.category === 'Grammaire' ? i.group : i.category === 'Vocabulaire' ? 'Exercices' : 'Communication',
+  })) : mainChoices(activity,unit,block)
+  const current = activeChoice(items,block) ?? items[0]!
+  const groups = categories.filter(name=>items.some(i=>i.category === name))
+  const group = items.filter(i=>i.category === current.category)
+  const sections = [...new Set(group.map(i=>i.section))]
+  return {topic,units,unit,items,current,groups,sections,types:group.filter(i=>i.section === current.section)}
+}
+
+export type FleMenu = ReturnType<typeof fleMenu>
+
+export function firstInUnit(topic:string,unit:string,category:Category) {
+  const linked = lessonActivities(topic).filter(item => item.source === unit)
+  const item = linked.find(i=>i.category === category) ?? linked[0]
+  if (item) return item.type
+  return fleTypes.find(t=>t.topic === topic && unitFor(t) === unit)
+}
+
+export function menuActivity(block: ExerciseBlock) {
+  return fleActivity(block.exerciseType) ?? fleTypes.find(type=>type.topic === block.topic)
+}
