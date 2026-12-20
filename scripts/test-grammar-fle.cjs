@@ -1425,9 +1425,15 @@ test('A2 · le sélecteur propose les entraînements des 55 sous-thèmes', () =>
         const menu = fleMenu(activity,{exerciseType:activity.id,topic})
         const choices = menu.items.filter(i=>i.options?.training?.subject === subject)
         assert.ok(subject === 'grammaire' ? choices.length === 17 : choices.length >= 35,unit)
-        const controls = render(choices[0].options)
-        assert.match(controls, /Retrait progressif/)
-        if (subject === 'vocabulaire') assert.match(controls,/Mots à apprendre \(15\)/)
+        const extra = choices.find(c => !c.options.training.sequence)
+        assert.ok(extra, unit)
+        assert.match(render(extra.options), /Retrait progressif/)
+        if (subject === 'vocabulaire') {
+          const core = choices.filter(c => c.options.training.sequence === 'a2')
+          assert.match(render(core[0].options), /Mots à apprendre \(15\)/)
+          const hints = core.find(c => c.id === 'vocabulaire-11')
+          assert.match(render(hints.options), /Sans aide/)
+        }
       }
       checked.add(unit)
     }
@@ -1494,7 +1500,8 @@ test('A2 · les sous-thèmes gardent leurs situations et leurs corrigés après 
 
 test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leurs corrigés', () => {
   const { fleActivity } = load(root + '/src/fle/catalog')
-  const { themeActivity, themeFor, themeAudio } = load(root + '/src/fle/vocabulaire/themes')
+  const { themeActivity, themeFor } = load(root + '/src/fle/vocabulaire/themes')
+  const { vocabularyAudio } = load(root + '/src/fle/vocabulaire')
   const { chapter, unitFor, plan, vocabulary } = load(root + '/src/fle/dossier/parcours')
   const { writing } = load(root + '/src/fle/dossier/ecrits')
   const { Dossier } = load(root + '/src/fle/dossier/Dossier')
@@ -1519,7 +1526,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       const content = chapter(unit)
       assert.equal(content.title, title)
       assert.equal(words.length, 15)
-      assert.deepEqual(themeAudio[selected[0]], words.slice(0,6).map(w => [w.word, w.image, w.audio]))
+      assert.deepEqual(vocabularyAudio[selected[0]], words.slice(0,6).map(w => [w.word, w.image, w.audio]))
       assert.equal(new Set(cards.map(c => c.word)).size, cards.length)
       for (const c of cards) for (const src of [c.image, c.audio]) {
         assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
