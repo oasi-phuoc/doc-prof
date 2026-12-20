@@ -1,4 +1,5 @@
-import { chapter, plan, unitFor } from './dossier/parcours'
+import { dossierSteps, individualVocabulary, stepId } from './dossier/worksheet'
+import { chapter, unitFor } from './dossier/parcours'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import type { MathItem, PageConfig } from '@/math/types'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
@@ -48,13 +49,15 @@ export function generateFle(page: PageConfig, seed: number): {
   title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
 } {
   const activity = fleActivity(page.exerciseType)
-  const options = page.fleDossier
+  const options = page.fleDossier ?? (activity && individualVocabulary(activity))
   if (activity && activity.lesson !== 'B1' && options) {
     const unit = unitFor(activity)
     const title = chapter(unit)?.title ?? activity.lesson.title
-    const items = plan(activity.lesson, unit, options).map<MathItem>(step => ({
+    const items = dossierSteps(activity.lesson, unit, options).map<MathItem>(step => ({
       layout: 'theory', noPoints: true, answer: '', prompt: title,
-      flePage: { typeId: activity.id, variant: seed, dossier: { ...step, unit, options } },
+      flePage: { typeId: activity.id, variant: seed, dossier: {
+        ...step, unit, options: options.draws ? { ...options, draw: options.draws[stepId(step)] ?? options.draw } : options,
+      } },
     }))
     return { title, instruction: '', items }
   }

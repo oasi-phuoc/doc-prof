@@ -1,3 +1,4 @@
+import { stepId } from '@/fle/dossier/worksheet'
 import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { mergeActivityLayout } from '@/math/activity-spacing'
 import { WorksheetMarginsFields } from './WorksheetMarginsFields'
@@ -572,6 +573,7 @@ export function GeneratorPage({
     setAllDraftGrids,
     setAllTpmDraftGrids,
   } = usePageConfig({
+    selectConfigPage,
     pageIndex,
     safeBlockIndex,
     safeSheetIndex,
@@ -945,11 +947,12 @@ export function GeneratorPage({
     if (half) setEditableHalf(half)
     layoutTriggerRef.current = trigger
     setActivityOptionsMenu(null)
-    setActivitySection('layout')
+    const dossier = sheet.items[0]?.flePage?.dossier
+    setActivitySection(dossier ? 'exercise' : 'layout')
     setLibreView('editor')
     requestAnimationFrame(() => {
       document.querySelector('#activity-editor .side-tool-panel-body')?.scrollTo(0, 0)
-      document.getElementById('tab-layout')?.focus({ preventScroll: true })
+      document.getElementById(dossier ? 'tab-exercise' : 'tab-layout')?.focus({ preventScroll: true })
     })
   }
 
@@ -988,7 +991,8 @@ export function GeneratorPage({
     onMoveExercise: (index: number, delta: -1 | 1, sheet: WorksheetPage) =>
       swapExercise(sheet.configIndex ?? pageIndex, index, delta),
     onRegenerateBlock: (index: number, half: 'left' | 'right' | undefined, page: WorksheetPage) =>
-      regenerateBlock(index, half, undefined, true, page.configIndex ?? pageIndex),
+      regenerateBlock(index, half, page.items[0]?.flePage?.dossier ? 'fle:' + stepId(page.items[0].flePage.dossier) : undefined,
+        true, page.configIndex ?? pageIndex),
     canRegenerateBlock: (index: number, half: 'left' | 'right' | undefined, page: WorksheetPage) =>
       canRegenerateBlock(index, half, page.configIndex ?? pageIndex),
   } as const

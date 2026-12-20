@@ -2,9 +2,13 @@
 
 ## Parcours dans le générateur
 
-Ouvrir **FLE A1 → 1. Faire connaissance**. Choisir **L’identité**, **Les nationalités** ou **Les métiers**. Le bouton **Générer** remplace la fiche par le dossier du sous-thème actif. **Dossier du sous-thème** permet de le prévisualiser dans le bloc courant. **Pages du dossier** affiche aussi une seule étape. **Activités individuelles** retrouve les banques détaillées et les anciens parcours.
+1. **Choisissez le sous-thème.** Dans **FLE A1 → 1. Faire connaissance**, vous pouvez choisir **L’identité**, **Les nationalités** ou **Les métiers**. Chaque sous-thème a sa propre banque.
+2. **Choisissez les mots.** Dans **J’apprends les mots** ou **Je retrouve les mots**, ouvrez **Choisir dans la banque du sous-thème**. Recherchez et cochez les mots utiles. Vous pouvez saisir le **Nombre de mots**, utiliser les boutons **−** et **+** ou prendre **Tous les mots**. La limite correspond à la taille de la banque. Les cartes conservent leur image et leur audio quand il existe.
+3. **Générez le dossier.** **Générer** remplace la fiche par les pages du sous-thème dans l’ordre du cours. Le premier onglet contient le guide de l’enseignant. Sélectionnez un numéro de page pour la modifier. Réservez le guide et les corrigés à l’enseignant.
+4. **Modifiez une page.** La roue dentée ouvre les réglages de cette page. Vous pouvez changer son contenu. La sélection des mots est commune au dossier. À partir du 13ᵉ mot, une nouvelle page de lexique et une nouvelle fiche de reconnaissance apparaissent. Avec 25 mots, chaque série contient trois pages de 12, 12 et 1 mot. Retirer des mots ajuste ces pages automatiquement. Les questions de vocabulaire, les choix et le corrigé suivent la même liste. Le niveau de l’écrit s’applique aux deux activités écrites.
+5. **Renouvelez les exercices.** La flèche circulaire sur une page renouvelle uniquement son exercice. **Actualiser** renouvelle les activités du dossier en gardant la sélection. Les autres activités utilisent les ressources du sous-thème. Quand il n’y a qu’un seul support, l’ordre des questions, les rôles ou les consignes varient. Le guide, la théorie et le bilan restent en place.
 
-Le dossier partage un réglage entre ses pages. Le changement de niveau s’applique à la compréhension et à la production écrites. Le changement de sous-thème remplace les mots et les écoutes par ceux du nouveau sujet. La première page est le guide de l’enseignant. Pour distribuer le dossier, réserver cette page et le corrigé à l’enseignant.
+**Dossier du sous-thème** permet aussi de prévisualiser le dossier dans un seul bloc. **Pages du dossier** permet de limiter cet aperçu à une étape. **Activités individuelles** donne accès aux banques détaillées.
 
 | Sous-thème A1.1 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
@@ -29,7 +33,7 @@ Dans **FLE A1 → 3. Je vous invite.**, partir d’une fête à organiser. Les q
 | Le buffet | Proposer un plat ou une boisson | Apporter et partager au présent | Classer les produits et compléter le buffet |
 | Les invitations | Remercier, accepter ou proposer une autre date | Ne… pas et n’… pas | Distinguer un accord, un refus et une réponse en attente |
 
-Dans **FLE A1 → 4. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les six mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Si on retire un mot de départ, les deux activités qui utilisent la liste complète disparaissent. Les pages de reconnaissance suivent la sélection.
+Dans **FLE A1 → 4. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les six mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Quand vous modifiez la liste, les activités de vocabulaire s’adaptent aux mots choisis.
 
 | Sous-thème A1.4 | Situation et lexique | Point de langue | Tâche pratique |
 | --- | --- | --- | --- |
@@ -75,7 +79,7 @@ Dans **FLE A1 → 8. Je me couche tôt.**, choisir un sous-thème selon la tâch
 | Les trois repas | Deux menus à Sion et à Lyon | Déjeuner, dîner et souper selon le lieu | Comparer les heures et demander une précision sur une invitation |
 | Les activités du quotidien | Préparatifs avant l’arrivée des invités | Toujours, souvent, parfois, ne… jamais | Répartir les tâches selon les heures de présence et expliquer leur ordre |
 
-Les quinze dossiers A1.6, A1.7 et A1.8 font chacun douze pages avec le lexique de départ. Pour conserver les exercices en situation et la page pratique, garder les six mots et en ajouter si nécessaire. Si on en retire un, les pages de reconnaissance suivent la nouvelle liste et les deux activités qui dépendent du lexique initial sont retirées. **Rétablir le lexique** les fait réapparaître.
+Les quinze dossiers A1.6, A1.7 et A1.8 font chacun douze pages avec le lexique de départ. Les activités de vocabulaire suivent les modifications de la liste. **Rétablir le lexique** rétablit les mots de départ.
 
 Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
 
@@ -83,7 +87,7 @@ Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dos
 | --- | --- | --- |
 | A1.10 | Essayer un vêtement · Demander poliment | Choisir un cadeau · Demander le prix et la couleur |
 | A1.11 | Commander un plat sans viande · Du, de la, de l’ ou de | Choisir une boisson · Avec ou sans |
-| A1.12 | Commander à la boulangerie · Combien et pour combien | Préparer un gâteau · Exprimer une quantité |
+| A1.12 | Le pain et les sandwichs · Au fromage ou à la tomate ? | Préparer une recette, choisir des pâtisseries ou des viennoiseries |
 | A1.13 | Dire où on a mal · Avoir mal au, à la, à l’, aux | Déplacer un rendez-vous médical · Proposer un autre moment |
 | A1.14 | Retirer une commande · Il faut et l’infinitif | Trouver la pharmacie de garde · Devoir pour demander son chemin |
 | A1.15 | Prendre le bon bus · Aller à un endroit | Indiquer un chemin à pied · Pour guider quelqu’un<br>Les lieux en ville |
@@ -97,12 +101,12 @@ Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, 
 
 Dans **FLE A1 → 9. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6, A1.7 et A1.8 en ont chacune cinq. Les 89 parcours proposent 178 lectures et 146 sélections d’enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 24 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a deux. A1.6, A1.7 et A1.8 en ont chacune cinq. Les parcours proposent chacun deux lectures et des écoutes de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 
 1. **Guide pédagogique.** Partir d’une situation réelle du sous-thème. Préciser l’objectif observable, le matériel, les étapes, la durée de chaque étape et un critère de réussite. Conserver les solutions dans le corrigé.
-2. **Mots à apprendre.** Choisir des mots et des images utiles pour cette situation. Donner l’article et la forme à apprendre. Réserver la page au lexique. Dans **Modifier les mots à apprendre**, cliquer sur un mot pour le remplacer, rechercher une autre illustration dans la galerie ou saisir un terme. Utiliser **Ajouter un mot** ou **Retirer** selon les besoins. Les pages se répartissent par six cartes. La fiche de reconnaissance et son corrigé reprennent la sélection, y compris au-delà de six mots. Un exercice rédigé sur mesure pour la liste de départ ne doit pas imposer un mot supprimé.
+2. **Mots à apprendre.** Choisir des mots et des images utiles pour cette situation. Donner l’article et la forme à apprendre. Réserver la page au lexique. Dans **Modifier les mots à apprendre**, cliquer sur un mot pour le remplacer, rechercher une autre illustration dans la galerie ou saisir un terme. Utiliser **Ajouter un mot** ou **Retirer** selon les besoins. Chaque page contient jusqu’à douze cartes. La fiche de reconnaissance et son corrigé reprennent la sélection. Un exercice rédigé sur mesure pour la liste de départ ne doit pas imposer un mot supprimé.
 3. **Vocabulaire en pratique.** Faire d’abord reconnaître les mots puis les réutiliser dans une demande, une réponse ou une description. Mélanger les choix, vérifier les légendes et les réponses après une modification.
 4. **Théorie ou expressions utiles.** Montrer le point de grammaire dans le contexte. Si une explication formelle alourdit la leçon, proposer des questions et réponses toutes faites à mémoriser, puis faire varier une information. Lors d’une réutilisation, donner un rappel court avec un exemple nouveau.
 5. **Grammaire en pratique.** Faire choisir une forme, écrire la phrase entière puis l’employer dans la situation du sous-thème.
@@ -122,6 +126,6 @@ Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1
 
 - Dans [parcours.ts](../../src/fle/dossier/parcours.ts), préciser le rattachement de chaque activité au sous-thème, son lexique et les étapes. Réutiliser la même clé dans le menu, la génération, le guide, le corrigé et le bilan. Ajouter les situations du sous-thème dans [debut.ts](../../src/fle/dossier/debut.ts) et y déclarer les clés dans `subthemes` selon le modèle A1.1 ou A1.2. Dans le sélecteur de mots, vérifier les groupes proposés pour le sous-thème. Ne pas faire hériter une activité d’un autre sous-thème par défaut.
 - Rédiger les tâches et les réponses des deux niveaux dans [ecrits.ts](../../src/fle/dossier/ecrits.ts) ou référencer un document déjà validé dans la banque. Dans [pistes.json](../../src/fle/dossier/pistes.json), conserver l’identifiant TCF et le chemin de chaque extrait. [ecoutes.ts](../../src/fle/dossier/ecoutes.ts) retrouve le support et ses questions dans la banque. Le rang d’une piste dans les résultats de recherche peut changer. Répartir les bonnes réponses entre les différentes positions et garder le même ordre sur la fiche et son corrigé.
-- Avant publication, générer chaque sous-thème depuis plusieurs activités. Vérifier la première et la dernière page, l’absence de contenus étrangers, les deux niveaux, les quatre compétences et les réponses. Ajouter un septième mot, changer son image, relancer la génération et le retirer. Essayer la lecture, l’impression, les liens du PDF et les pages de corrigé. Contrôler les débordements sur A4 et les images sur fond clair, sombre et en niveaux de gris.
-- Exécuter `node --test scripts/test-grammar-fle.cjs`, puis `node tests/grammar/fle-dossier.mjs`, `node tests/grammar/fle-family.mjs`, `node tests/grammar/fle-themes.mjs` et `node tests/grammar/fle-invitations-habitat.mjs` avec le serveur de développement sur le port 5183. Relancer TypeScript et la compilation de production.
+- Avant publication, générer chaque sous-thème depuis plusieurs activités. Vérifier la première et la dernière page, l’absence de contenus étrangers, les deux niveaux, les quatre compétences et les réponses. Passer de 12 à 13 mots lorsque la banque le permet, changer une image, renouveler un exercice et retirer le mot ajouté. Essayer la lecture, l’impression, les liens du PDF et les pages de corrigé. Contrôler les débordements sur A4 et les images sur fond clair, sombre et en niveaux de gris.
+- Exécuter `node --test scripts/test-grammar-fle.cjs`, puis `node tests/grammar/fle-selected-words.mjs`, `node tests/grammar/fle-dossier.mjs`, `node tests/grammar/fle-family.mjs`, `node tests/grammar/fle-themes.mjs` et `node tests/grammar/fle-invitations-habitat.mjs` avec le serveur de développement sur le port 5183. Relancer TypeScript et la compilation de production.
 - Mettre à jour le plan de refonte et les contrôles du thème. À chaque thème terminé, créer un commit dédié, pousser sur `origin/main` et comparer la référence distante au commit publié.

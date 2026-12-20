@@ -1,0 +1,138 @@
+import type { PageConfig } from '@/math/types'
+import type { Course } from '@/grammaire/theory/fle/course'
+import { createRng, randomSeed, shuffle } from '@/math/rng'
+import { fleActivity, type FleActivity } from '../catalog'
+import { isThemePage, themeActivity } from '../vocabulaire/themes'
+import { lessonBank } from '../enchante/bank'
+import { plan, unitFor, wordBank, type Options, type Step } from './parcours'
+
+/** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
+export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
+  const { words, advanced, track } = settings ?? {}
+  const options = { words, advanced, track, group: randomSeed(), part: 'all' } as const
+  return plan(lesson, unit, options).map(step => ({
+    ...base, fleDossier: { ...options, part: step.part, step },
+  }))
+}
+
+export function stepId(step: Step) {
+  return step.part + '-' + (step.map ? 'map' : step.practice ?? step.index)
+}
+
+// Le menu des activités individuelles affiche aussi « Je retrouve les mots ».
+// Il utilise la même banque et la même pagination que le dossier généré.
+export function individualVocabulary(activity: FleActivity): Options | undefined {
+  if (activity.kind !== 'page' || !isThemePage(activity.page)) return
+  const { section } = themeActivity(activity.page)
+  if (section === 'Vocabulaire') return { part:'lexique', view:'lexique' }
+  return { part:'vocabulaire', view: section === 'Fiche' ? 'match' : 'practice' }
+}
+
+export function dossierSteps(lesson: Course, unit: string, options: Options) {
+  if (options.step) return [options.step]
+  const steps = plan(lesson, unit, options)
+  if (!options.view) return steps
+  const selected = steps.filter(s => options.view === 'practice' ? s.practice === 'words' : !s.practice && !s.map)
+  return selected.map(s => ({ ...s, count: selected.length, index: s.practice ? 0 : s.index }))
+}
+
+export function editDossier(pages: PageConfig[], index: number, next: Options) {
+  const source = pages[index]
+  const before = source.fleDossier!
+  const activity = fleActivity(source.exerciseType)!
+  if (!before.step || before.group == null || !activity || activity.lesson === 'B1') return { pages, index }
+  const lesson = activity.lesson
+  const unit = unitFor(activity)
+  const resized = next.words !== before.words
+  const linked = (p: PageConfig) => p.fleDossier?.group === before.group && p.fleDossier?.step &&
+    p.exerciseType === source.exerciseType && p.topic === source.topic
+  const shared = {
+    ...(resized && { words: next.words }),
+    ...(next.track !== before.track && { track: next.track }),
+    ...(next.advanced !== before.advanced && { advanced: next.advanced }),
+  }
+  // Ne recréer que les pages de cartes devenues nécessaires. Conserver les
+  // réglages et le tirage des autres exercices, même après un déplacement.
+  const changes = new Map<number, PageConfig[]>()
+  if (resized) {
+    for (const part of ['lexique', 'vocabulaire'] as const) {
+      const positions = pages.flatMap((p, i) => linked(p) && p.fleDossier!.part === part ? [i] : [])
+      if (!positions.length) continue
+      const steps = plan(lesson, unit, { ...next, part })
+      const oldIds = new Set(plan(lesson, unit, { ...before, part }).map(stepId))
+      const anchor = positions.findLast(i => {
+        const step = pages[i].fleDossier!.step!
+        return !step.map && !step.practice
+      }) ?? positions[0]
+      for (const i of positions) {
+        const page = pages[i]
+        const options = page.fleDossier!
+        const step = steps.find(s => stepId(s) === stepId(options.step!))
+        const added = i === anchor ? steps.filter(s => !oldIds.has(stepId(s))) : []
+        const result = step ? [{ ...page, fleDossier: { ...options, ...shared, step } }] : []
+        for (const s of added) result.push({
+          ...page, extraBlocks: undefined, fleDossier: { ...options, ...shared, step: s, draw: undefined },
+        })
+        changes.set(i, result)
+      }
+    }
+  }
+  const result: PageConfig[] = []
+  let active = index
+  pages.forEach((page, i) => {
+    if (i === index) active = result.length
+    const replacement = changes.get(i)
+    if (replacement) {
+      if (!replacement.length && i === index) active = Math.max(0, active - 1)
+      result.push(...replacement)
+    } else if (i === index) result.push({ ...page, fleDossier: next })
+    else if (linked(page) && Object.keys(shared).length) result.push({ ...page, fleDossier: { ...page.fleDossier!, ...shared } })
+    else result.push(page)
+  })
+  return { pages: result, index: active }
+}
+
+export function canDraw(options: Options) {
+  const { part, step } = options
+  return !step?.map && !['guide', 'theorie', 'bilan'].includes(part)
+}
+
+// Le numéro du tirage est enregistré sur la page, jamais déduit de sa position.
+// Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
+export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string) {
+  if (!canDraw(options)) return options
+  const single = !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
+  const previous = (single && options.draws?.[single]) || options.draw || 0
+  const draw = Math.abs(seed) % 2147483646 + 1
+  const track = options.track ?? 0
+  // Alterner la parité garantit un autre ordre, même avec deux cartes.
+  const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
+  const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
+  return {
+    ...options, ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
+    ...(listening && trackCount > 1 &&
+      { track: (track + 1 + draw % (trackCount - 1)) % trackCount }),
+  }
+}
+
+export function ordered<T>(values: readonly T[], draw = 0) {
+  if (!draw || values.length < 2) return values.slice()
+  const result = shuffle(createRng(draw), values)
+  const start = result.findIndex(item => values.indexOf(item) % 2 === draw % 2)
+  if (start > 0) [result[0],result[start]] = [result[start],result[0]]
+  return result
+}
+
+// Les sélecteurs « Mot 1, Mot 2… » des activités courtes peuvent aussi
+// servir de point de départ au dossier.
+export function selectedWords(activity: FleActivity, rows?: number[]) {
+  if (!rows?.length || activity.kind !== 'page' || !['words','images'].includes(activity.page)) return
+  const bank = lessonBank(activity.topic, activity.accord, activity.sheet.id)
+  if (!bank) return
+  const available = wordBank(activity.lesson, unitFor(activity))
+  const picked = [...new Set(rows)].flatMap(row => {
+    const word = bank.images[row]?.word
+    return available.find(item => item.word === word) ?? []
+  })
+  if (picked.length) return picked
+}

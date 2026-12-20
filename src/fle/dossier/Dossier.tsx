@@ -5,10 +5,12 @@ import { InvitationTask } from './InvitationTask'
 import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
-import { chapter, parts, vocabulary, type Face, type Word } from './parcours'
-import { writing } from './ecrits'
+import { chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
+import { WordCards, SelectedPractice } from './WordCards'
+import { ordered } from './worksheet'
+import { drawContent } from './draw'
 import { listening } from './ecoutes'
-import { Ecoute, EcouteMot } from './Ecoute'
+import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import './dossier.css'
 
@@ -21,44 +23,17 @@ function Questions({ rows, correction }: { rows: string[][], correction: boolean
     {correction ? <p className="fd-key">{answer}</p> : <Lines/>}
   </section>)}</div>
 }
-function Cards({ list, words, exercise, correction }: {list: Word[], words: Word[], exercise: boolean, correction: boolean}) {
-  // Compléter la dernière page avec des distracteurs du même lexique.
-  const choices = [...list, ...words.filter(w => !list.includes(w)).slice(0, Math.max(0, 4-list.length))]
-  // L’ordre reste identique quand le corrigé est rendu séparément.
-  let seed = choices.map(w => w.word).join('').split('').reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0)
-  for (let i = choices.length - 1; i > 0; i--) {
-    const j = seed % i
-    const swap = choices[i]
-    choices[i] = choices[j]
-    choices[j] = swap
-    seed = Math.floor(seed / i)
-  }
-  return <>
-    {exercise && <>
-      <p>Écris le numéro du mot sous chaque image ou indice.</p>
-      <p className="fd-note">{choices.map((w, i) => (i + 1) + '. ' + w.word).join('　 ·　 ')}</p>
-    </>}
-    <div className="fd-cards">{list.map((w,i) => <figure key={i}>
-      {exercise && w.clue ? <p className="fd-clue">{w.clue}</p> : w.image ? <img src={w.image} alt={exercise ? '' : w.word}/> :
-        <p className="fd-clue">{exercise ? w.word.slice(0, 1) + ' ' + '• '.repeat(Math.max(1,w.word.length - 1)) : w.word}</p>}
-      {exercise ? <figcaption>{'ABCDEF'[i]}　{correction ?
-        <b className="fd-key">{choices.indexOf(w)+1}. {w.word}</b> : '_______'}</figcaption>
-        : <figcaption><div><b>{w.word}</b>{w.note && <p>{w.note}</p>}</div><EcouteMot src={w.audio} label={w.word}/></figcaption>}
-    </figure>)}</div>
-  </>
-}
-
 export function Dossier({ lesson, face, correction }: { lesson: Course, face: Face, correction: boolean }) {
   const { unit, options, part, index, count } = face
   const first = chapter(unit)
-  const words = options.words ?? vocabulary(lesson, unit)
-  const list = words.slice(index*6, index*6+6)
+  const { draw } = options
+  const words = options.words?.length ? options.words : vocabulary(lesson, unit)
+  const list = words.slice(index * wordsPerPage, (index + 1) * wordsPerPage)
   const recap = words.map(w => w.word).join('　·　')
   const name = first?.title ?? lesson.title
   const goal = first?.goal ?? lesson.goal
-  const scene = first?.situation ?? lesson.situation
+  const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue } = drawContent(lesson, face)
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
-  const reading = writing(lesson, unit, !!options.advanced)
   const track = listening(unit, options.track)
   const grammar = first?.heading ?? sheet.titre
   const writingLevel = options.advanced ? 'Renforcé · fin ' + lesson.level : 'Standard · ' + lesson.level
@@ -83,14 +58,16 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
         <div className="fd-media"><Ecoute src={track.src} label="Support du sous-thème"/><div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
       </>
-      case 'lexique': return !list.length ? <>
+      case 'lexique': return face.map || !list.length ? <>
         <h2>La Suisse et ses cinq voisins</h2><CarteSuisse className="fd-map"/>
         <div className="fd-table">{[['la Suisse','Je viens de Suisse.'],['la France','Je viens de France.'],['l’Allemagne','Je viens d’Allemagne.'],
           ['l’Italie','Je viens d’Italie.'],['l’Autriche','Je viens d’Autriche.'],['le Liechtenstein','Je viens du Liechtenstein.']].map(([country,ex]) =>
           <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
-      </> : <><h2>Les mots à apprendre</h2><Cards list={list} words={words} exercise={false} correction={false}/></>
+      </> : <><h2>J’apprends les mots</h2><WordCards list={list} words={words} draw={draw}/></>
       case 'vocabulaire':
+        if (face.practice && (face.adapted || draw)) return <SelectedPractice words={words}
+          quiz={face.practice === 'task'} draw={draw} correction={correction}/>
         if (face.application) {
           if (isInvitationUnit(face.application)) return <InvitationTask unit={face.application} correction={correction}/>
           if (!isTask(face.application)) return <HomeTask unit={face.application} correction={correction}/>
@@ -102,11 +79,11 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
             <Questions rows={task.questions} correction={correction}/>
           </>
         }
-        return list.length ? <>
-        <h2>Je retrouve les mots</h2><Cards list={list} words={words} exercise correction={correction}/>
-        <section><h3>À deux</h3><p>Montre une image ou un indice. Ton partenaire dit le mot puis l’emploie dans une phrase. Changez de rôle.</p></section>
+        return !face.practice && list.length ? <>
+          <h2>Je retrouve les mots</h2>
+          <WordCards list={list} words={words} draw={draw} exercise correction={correction}/>
       </> : <>
-        <h2>Les mots en situation</h2><p>Lis chaque phrase et écris ta réponse.</p>
+        <h2>Les mots en situation</h2><p><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
         <Questions rows={first!.practice} correction={correction}/>
         <p className="fd-note">{first!.transfer}</p>
         {correction ? <p className="fd-key">{first!.model}</p> : <Lines count={3}/>}
@@ -122,12 +99,12 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       </>
       case 'grammaire': return <>
         <h2>{first ? first.heading : sheet.titre}</h2>
-        <DossierScene lesson={unit} kind="grammaire">
-          <p>Choisis la bonne forme et réécris la phrase.</p>
+        <DossierScene lesson={draw ? '' : unit} kind="grammaire">
+          <p><b>Choisissez</b> la bonne forme et <b>réécrivez</b> la phrase.</p>
         </DossierScene>
-        <Questions correction={correction} rows={(first?.exercises ?? sheet.qcm).map(([prompt, answer, ...rest], i) => {
+        <Questions correction={correction} rows={exercises.map(([prompt, answer, ...rest], i) => {
           const choices = [...rest]
-          choices.splice((i + 1) % (rest.length+1), 0, answer)
+          choices.splice((i + 1 + (draw ?? 0)) % (rest.length+1), 0, answer)
           return [prompt + '　(' + choices.join(' / ') + ')', prompt.replace('…', answer).replace(/’ /g, '’')]
         })}/>
         <section><h3>À toi</h3><p>{first?.transfer ?? sheet.objectif}</p>
@@ -137,9 +114,9 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <h2>J’écoute et je comprends</h2>
         <div className="fd-media" data-tcf-id={track.id}><Ecoute src={track.src} label="Compréhension orale"/>
           <p>Écoute une première fois. Lis les questions, écoute encore une fois et coche une réponse par question.</p></div>
-        {track.questions.map((q,i) => <section key={i}><h3>{i+1}. {q.enonce}</h3>
+        {ordered([...track.questions], draw).map((q,i) => <section key={i}><h3>{i+1}. {q.enonce}</h3>
           <div className={q.illustrated ? 'fd-trio' : undefined}>
-            {q.choix.map(c => <p key={c.id} className={correction && c.correct ? 'fd-key' : ''}>
+            {ordered([...q.choix], draw && draw + i).map(c => <p key={c.id} className={correction && c.correct ? 'fd-key' : ''}>
               {c.image && <img src={c.image} alt=""/>}
               {correction && c.correct ? '☑' : '☐'}　{c.texte}
             </p>)}
@@ -153,14 +130,15 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       </>
       case 'PO': return <>
         <h2>On joue la situation</h2>
-        <DossierScene lesson={unit} kind="oral"><p className="fd-note">{scene}</p></DossierScene>
-        {first ? first.roles.map((role, i) => <section key={i}><h3>Rôle {'AB'[i]}</h3><p>{role}</p></section>)
+        {picture ? <div className="fd-media">{picture.image && <img src={picture.image} alt={picture.alt}/>}<p className="fd-note">{scene}</p></div>
+          : <DossierScene lesson={unit} kind="oral"><p className="fd-note">{scene}</p></DossierScene>}
+        {roles ? roles.map((role, i) => <section key={i}><h3>Rôle {'AB'[i]}</h3><p>{role}</p></section>)
           : <section><h3>À deux</h3><p>{lesson.roles}</p></section>}
-        <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && first?.dialogue) && <Lines count={4}/>}</section>
-        {correction && (first?.dialogue ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>
-          {first.dialogue.map((line,i) => <p key={i}><b>{'AB'[i%2]}　</b>{line}</p>)}
-        </section> : <p className="fd-key">{first?.example ?? lesson.criteria}</p>)}
-        <p className="fd-note">{first?.transfer ?? lesson.transfer}</p>
+        <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && dialogue) && <Lines count={4}/>}</section>
+        {correction && (dialogue ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>
+          {dialogue.map((line,i) => <p key={i}><b>{'AB'[i%2]}　</b>{line}</p>)}
+        </section> : <p className="fd-key">{model}</p>)}
+        <p className="fd-note">{transfer}</p>
       </>
       case 'PE': return <>
         <h2>Je passe à l’écrit</h2><p className="fd-note">{reading.task}</p>
@@ -175,7 +153,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
       case 'bilan': return <>
         <h2>Ce que j’ai appris</h2><div className="fd-note"><h3>{name}</h3><p>{goal}</p></div>
         <section><h3>Mes mots utiles</h3><p>{recap.length <= 180 ? recap : 'Relis les pages de vocabulaire.'}</p>
-          <p>J’écris les trois mots que je veux retenir.</p><Lines count={2}/></section>
+          <p>{words.length < 3 ? 'Je recopie les mots à retenir.' : 'J’écris les trois mots que je veux retenir.'}</p><Lines count={2}/></section>
         <section><h3>Mon rappel</h3><p>{first?.phrases[0].join('　—　') ?? sheet.bilan.replace(/[[\]]/g,'')}</p></section>
         <section><h3>Je m’évalue</h3><table><thead><tr><th>Je sais faire</th><th>Seul</th><th>Avec aide</th><th>À revoir</th></tr></thead>
           <tbody>{check.map(point => <tr key={point}><td>{point}</td><td>☐</td><td>☐</td><td>☐</td></tr>)}</tbody></table></section>

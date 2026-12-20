@@ -1,3 +1,4 @@
+import { editDossier } from '@/fle/dossier/worksheet'
 import type { ApplyMathValues } from './FreeNumberControls'
 import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
 import { compatibleWorksheetValues, worksheetValueError } from '@/math/worksheet-values'
@@ -93,6 +94,7 @@ import type {
 } from '@/math/types'
 
 export type UsePageConfigParams = {
+  selectConfigPage: (index: number) => void
   pageIndex: number
   safeBlockIndex: number
   safeSheetIndex: number
@@ -113,6 +115,7 @@ export type UsePageConfigParams = {
 }
 
 export function usePageConfig({
+  selectConfigPage,
   pageIndex,
   safeBlockIndex,
   safeSheetIndex,
@@ -270,6 +273,13 @@ export function usePageConfig({
           return
         }
       }
+    }
+    if (!safeBlockIndex && change.fleDossier?.step && activeBlock.fleDossier?.group != null &&
+        activeBlock.fleDossier.group === change.fleDossier.group) {
+      const updated = editDossier(pages, pageIndex, change.fleDossier)
+      setPages(updated.pages)
+      if (pageIndex !== updated.index) selectConfigPage(updated.index)
+      return
     }
     let patch = writesNativePayload(editorProfile, change)
       ? { ...change, libreItems: undefined, libreInstruction: undefined }

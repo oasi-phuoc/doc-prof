@@ -42,3 +42,21 @@
 .fle-dossier .fd-signs img { width:29mm; height:29mm; object-fit:contain; }
 .fle-dossier .fd-ban { position:relative; border:1.7mm solid #ae2837; border-radius:50%; }
 .fle-dossier .fd-ban::after { content:''; position:absolute; width:100%; border-top:1.7mm solid #ae2837; transform:rotate(-45deg); }
+.worksheet-sheet.is-fle-page:has(> .fle-edit) { position:relative; }
+.is-fle-page > .fle-edit { position:absolute; top:3mm; right:14mm; width:32px; height:32px; z-index:1; }
+.fle-dossier .fd-choices-list { display:flex; flex-wrap:wrap; gap:1mm 5mm; }
+.fle-dossier .fd-practice { display:grid; grid-template-columns:35% 1fr; align-items:center; gap:6mm; padding:2mm; border-bottom:.3mm solid #acc7d5; }
+.fle-dossier .fd-practice img { height:32mm; }
+.fle-dossier .fd-cards.fd-compact { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3mm 5mm; --fle-code:16mm; }
+.fle-dossier .fd-compact figure { gap:1mm; padding:1mm 0; min-width:0; }
+.fle-dossier .fd-compact :is(img,.fd-clue) { height:30mm; }
+.fle-dossier .fd-compact figcaption { font-size:11pt; line-height:1.18; }
+.fle-dossier .fd-compact figcaption p { font-size:9.5pt; }
+.fle-dossier .fd-compact figcaption > div { min-width:0; }
+.fle-dossier[data-step="vocabulaire"]:has(.fd-compact) { gap:3mm; }
+.fle-dossier[data-step="vocabulaire"] .fd-compact :is(img,.fd-clue) { height:27mm; }
+.fle-dossier[data-step="vocabulaire"] .fd-compact figcaption { font-size:10.5pt; }
+.fle-dossier:has(.fd-compact) .fd-choices-list { font-size:11.5pt; padding:2.5mm; }
+.fle-dossier:is([data-step="PE"],[data-step="PO"]) { gap:3.5mm; }
+.fle-dossier[data-step="PE"] .fle-line { height:10mm; }
+.fle-dossier[data-step="PO"] .fd-media img { max-height:38mm; }

@@ -19,9 +19,21 @@ export const parts = {
 export type Part = keyof typeof parts
 export type Options = {
   part: Part | 'all', advanced?: boolean, track?: number, words?: Word[],
+  group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
+  view?: 'lexique' | 'match' | 'practice',
 }
-export type Step = { part: Part, index: number, count: number, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
+
+export function stepTitle(step: Step) {
+  const title = step.map ? 'La Suisse et ses voisins'
+    : step.practice === 'words' ? step.adapted ? 'Je complète les mots' : 'Les mots en situation'
+    : step.practice === 'task' ? step.adapted ? 'Je reconnais les mots' : 'Application'
+    : step.part === 'vocabulaire' ? 'Je retrouve les mots'
+    : step.part === 'lexique' ? 'J’apprends les mots' : parts[step.part]
+  return title + (step.count > 1 ? ' · ' + (step.index + 1) : '')
+}
+
 export function unitTitles(topic: string) {
   return subthemes[topic as keyof typeof subthemes]?.map(key => [key, intro[key].title] as const)
 }
@@ -134,20 +146,74 @@ export function vocabulary(lesson: Course, unit: string): Word[] {
   return lesson.words.map(([word, image, audio]) => ({ word, image, audio }))
 }
 
+// La banque est propre au sous-thème. Les cartes du dossier passent en premier
+// pour conserver leurs images, leurs enregistrements et leurs indices.
+export function wordBank(lesson: Course, unit: string): Word[] {
+  const defaults = vocabulary(lesson, unit)
+  const theme = themeFor(unit)
+  const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)
+  function extras(): Word[] {
+    if (theme) return theme.cards
+    if (unit === 'etatCivil') return []
+    if (unit === 'nationalites' || unit === 'metiers') {
+      return (bank?.pairs ?? []).filter(p => !defaults.some(d => d.word === p.masculine || d.word === p.feminine))
+        .map(({ word, image, audio, masculine, feminine }) => ({
+          word, image, audio, note: masculine === feminine ? masculine : masculine + ' / ' + feminine,
+        }))
+    }
+    if (unit === 'monVisage') return [
+      { word: 'l’œil', image: '/lib/images/vocabulaire/corps/œil.webp', audio: '/lib/audio/vocabulaire/sante/oeil.mp3' },
+      { word: 'les cheveux', image: '/lib/images/vocabulaire/corps/cheveux.webp', audio: '/lib/audio/vocabulaire/objets/cheveux.mp3' },
+      ...familyCards.filter(w => w.group === 'visage'),
+    ]
+    if (unit === 'portrait') return familyCards.filter(w => w.group === 'visage')
+    if (unit === 'tenue') return familyCards.filter(w => ['tenues','dehors','accessoires'].includes(w.group))
+    if (unit === 'parente') return familyCards.filter(w => ['proches','groupes'].includes(w.group))
+    if (unit === 'identite') return (bank?.images ?? []).filter(w =>
+      ['argent-administration','ecole-bureau','temps-calendrier','identité'].includes(w.group))
+    return bank?.images ?? []
+  }
+  const entries = new Map<string, Word>()
+  for (const item of [...defaults, ...extras()]) {
+    const key = item.word.toLocaleLowerCase('fr')
+    if (!entries.has(key)) entries.set(key, { word: item.word, image: item.image, audio: item.audio, note: item.note, clue: item.clue })
+  }
+  return [...entries.values()]
+}
+
+export const wordsPerPage = 12
+export function resizeWords(words: Word[], pool: Word[], count: number) {
+  const selected = new Set(words.map(w => w.word.toLocaleLowerCase('fr')))
+  const more = pool.filter(w => !selected.has(w.word.toLocaleLowerCase('fr')))
+  return [...words, ...more].slice(0, Math.max(1, Math.min(pool.length, Math.floor(count))))
+}
+
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
-  const words = options.words ?? defaults
-  const pages = Math.ceil(words.length / 6)
-  const practice = chapter(unit) && defaults.every(item => words.some(w => w.word === item.word))
-  const application = !practice ? undefined : isTask(unit) || isInvitationUnit(unit) ? unit
+  const words = options.words?.length ? options.words : defaults
+  const pages = Math.ceil(words.length / wordsPerPage)
+  const complete = defaults.every(item => words.some(w => w.word === item.word))
+  const practice = !!chapter(unit)
+  // Les anciens documents en situation sont aussi proposés séparément.
+  // Dans la fiche générée, seules ces applications demandent exactement
+  // les noms des six cartes (ou les heures indiquées sur leurs cadrans).
+  const boundTask = ['a1-l04', 'a1-l05', 'heureInvitation'].includes(unit)
+  const selected = !!options.words || options.group != null || !!options.view
+  const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
-    const count = part === 'lexique' ? pages + Number(unit === 'nationalites')
-      : part === 'vocabulaire' ? pages + Number(!!practice) + Number(!!application)
+    const count = part === 'lexique' ? pages + Number(unit === 'nationalites' && complete)
+      : part === 'vocabulaire' ? pages + Number(practice) + Number(!!application)
       : part === 'theorie' || part === 'grammaire' ? chapter(unit) ? 1 : lesson.sheets.length : 1
-    return Array.from({ length: count }, (_, index) => ({
+    return Array.from({ length: count }, (_, index): Step => ({
       part, index, count,
-      ...(part === 'vocabulaire' && index === count - 1 && application && { application }),
+      ...(part === 'lexique' && index === pages && { map: true }),
+      ...(part === 'vocabulaire' && index >= pages && {
+        practice: index === pages ? 'words' : 'task',
+        ...(selected && (index === pages || !boundTask || !complete || words.length !== defaults.length)
+          && { adapted: true }),
+        ...(complete && index === count - 1 && application && { application }),
+      }),
     }))
   })
 }

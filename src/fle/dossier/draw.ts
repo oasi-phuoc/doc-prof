@@ -1,0 +1,70 @@
+import type { Course } from '@/grammaire/theory/fle/course'
+import { lessonBank, type Draw } from '../enchante/bank'
+import { chapter, type Face } from './parcours'
+import { ordered } from './worksheet'
+import { writing } from './ecrits'
+
+export function drawContent(lesson: Course, face: Face) {
+  const { unit, part, index, options: { draw, advanced } } = face
+  const first = chapter(unit)
+  const sheet = lesson.sheets[index] ?? lesson.sheets[0]
+  const topic = 'fle-' + lesson.id
+  // Une banque de leçon ne s’applique pas à ses autres sous-thèmes.
+  const bank = draw && (unit === lesson.id || unit === 'identite' || unit === 'nationalites' || unit === 'metiers')
+    ? lessonBank(topic, unit === 'nationalites' || unit === 'metiers' ? unit : undefined, sheet.id)
+    : undefined
+  const reading = writing(lesson, unit, !!advanced)
+  const practice = first?.exercises ?? sheet.qcm
+  let exercises: string[][] = ordered(practice, draw)
+  const situation = first?.situation ?? lesson.situation
+  let roles = first?.roles
+  const model = first?.example ?? lesson.criteria
+  let transfer = first?.transfer ?? lesson.transfer
+  let dialogue = first?.dialogue
+  if (draw && part === 'grammaire' && bank && (lesson.level === 'A2' || bank.pairs)) {
+    const test: Draw = { topic, exercise: 'text', avoir: false, seed: draw, selection: {} }
+    const rows = bank.practiceRows('text', false)
+    exercises = ordered(rows.map((_,i) => i), draw).slice(0, practice.length).map(i => bank.questionRow(test,i))
+  }
+  if (draw && (part === 'CE' || part === 'PO' || part === 'PE')) {
+    const supports = bank?.supports(part).filter(s => s.id !== bank.firstSituation)
+    if (bank && supports?.length && (!advanced || part === 'PO')) {
+      const { id } = ordered(supports, draw)[0]
+      const scene = bank.situation(id)
+      const document = bank.reading(id)
+      return {
+        exercises, situation: scene.intro, roles: [scene.roleA, scene.roleB],
+        model: scene.oralModel, transfer: 'Échangez les rôles. Rejouez la scène avec une autre proposition.',
+        picture: scene, dialogue: undefined,
+        reading: {
+          genre: document.genre, text: document.text,
+          questions: ordered(document.questions, draw).slice(0,reading.questions.length),
+          task: scene.writing, model: scene.writtenModel,
+        },
+      }
+    }
+    if (part === 'PO') {
+      // Pour les dossiers qui ont un seul dialogue, faire varier le point de départ.
+      if (roles && draw % 2) {
+        roles = [roles[1], roles[0]]
+        dialogue = undefined
+      }
+      const exchange = first?.phrases
+      if (exchange?.length) {
+        const [question, answer] = ordered(exchange, draw)[0]
+        transfer = 'Utilisez cet échange dans votre dialogue. « ' + question + ' — ' + answer + ' »'
+      }
+    }
+    if (part === 'PE') {
+      if (first && !advanced && draw % 2) {
+        reading.task = first.transfer
+        reading.model = first.model
+      } else {
+        const hints = first?.phrases ?? sheet.exemples.map(e => [e.question, e.reponse.replace(/[[\]]/g,'')])
+        if (hints.length) reading.task += ' Vous pouvez reprendre cette expression. « ' + ordered(hints, draw)[0][1] + ' »'
+      }
+    }
+    reading.questions = ordered(reading.questions, draw)
+  }
+  return { exercises, situation, roles, model, transfer, picture: undefined, dialogue, reading }
+}

@@ -1,6 +1,7 @@
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
-import { Reglages } from '@/fle/dossier/Reglages'
-import { chapter, dossierActivity, unitFor, unitTitles, type Options } from '@/fle/dossier/parcours'
+import { individualVocabulary, selectedWords } from '@/fle/dossier/worksheet'
+import { Reglages, WordEditor } from '@/fle/dossier/Reglages'
+import { chapter, dossierActivity, unitFor, unitTitles, vocabulary as defaultWords, type Options } from '@/fle/dossier/parcours'
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
 import { lessonBank, exerciseOf, type Draw } from '@/fle/enchante/bank'
 import { randomSeed } from '@/math/rng'
@@ -97,6 +98,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     const target = dossierActivity(activity.topic, block.exerciseType)
     update({ ...clearLibreContentFreeze(), ...(target && target.id !== block.exerciseType && applyType(target, block)), fleDossier: options })
   }
+  const individual = block.fleDossier?.view ? block.fleDossier : individualVocabulary(activity)
+  const chosenWords = individual?.words ?? selectedWords(activity, block.fleSelection?.rows)
   function change(id?: string) {
     if (!id || id === block.exerciseType || !canReplaceActivitySupport(block)) return
     const linkedType = linked.find(item => item.type.id === id)?.type
@@ -112,7 +115,9 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       if (!type) return
       const keepWords = vocabulary && (draw?.exercise === 'words' || draw?.exercise === 'images') &&
         type.kind === 'page' && (type.page === 'words' || type.page === 'images')
-      const direct = type.kind === 'skill' && lesson !== 'B1' ? { part: type.skill } : undefined
+      const direct = type.kind === 'skill' && lesson !== 'B1' ? { part: type.skill }
+        : individual?.words && unitFor(type) === unit && individualVocabulary(type)
+          ? { ...individualVocabulary(type)!, words: individual.words } : undefined
       update({ ...applyType(type, block), fleDossier: direct, ...(keepWords && { fleSelection: draw.selection }) })
     }
   }
@@ -122,21 +127,21 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       const target = lessonTypes.find(t => t.accord === value) ?? lessonTypes.find(t => unitFor(t) === value)
       if (!target || (!selectedActivity && unit === value) || !canReplaceActivitySupport(block)) return
       const previous = block.fleDossier
-      update({ ...applyType(target, block), fleDossier: previous && { part: previous.part, advanced: previous.advanced } })
+      update({ ...applyType(target, block), fleDossier: previous && !previous.view ? { part: previous.part, advanced: previous.advanced } : undefined })
     }}>
       {units.map(([id,title], i) => <option key={id} value={id}>{i+1}. {title}</option>)}
       {!block.fleDossier && Array.from(linkedGroups, ([id, label]) => <option key={id} value={id}>{label}</option>)}
     </SelectBox>
   )
-  if (block.fleDossier && lesson !== 'B1') return <>
+  if (block.fleDossier && !block.fleDossier.view && lesson !== 'B1') return <>
     {subtheme}
     <Reglages key={unit} lesson={lesson} unit={unit} options={block.fleDossier} update={configure}/>
   </>
   return <>
     {subtheme}
     {lesson !== 'B1' && !selectedActivity && <>
-      <button type="button" className="button secondary" onClick={() => configure({part:'lexique'})}>Modifier les mots à apprendre</button>
-      <button type="button" className="button secondary" onClick={() => configure({part:'all'})}>Dossier du sous-thème</button>
+      <button type="button" className="button secondary" onClick={() => configure({part:'lexique',words:chosenWords})}>Modifier les mots à apprendre</button>
+      <button type="button" className="button secondary" onClick={() => configure({part:'all',words:chosenWords})}>Dossier du sous-thème</button>
     </>}
     <SelectBox label="Partie" value={category} disabled={groups.length === 1}
       onChange={name => units && selectedActivity ? change(linked.find(h => h.source === selectedActivity.source && h.category === name)?.type.id)
@@ -179,7 +184,10 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     {selectedActivity?.use === 'adaptation' && (selectedActivity.type.id.includes('-co-') ||
       selectedActivity.type.id.endsWith('-co') && (!block.grammarCoAudioId || block.grammarCoAudioId.endsWith('-guide-a2'))) &&
       <p>Écoute guidée A2 sur un enregistrement B1. Faites écouter deux fois.</p>}
-    {vocabularyPage && isLexicon(vocabularyPage) && <FleWordAudio key={vocabularyPage} words={vocabularyAudio[vocabularyPage] ?? []} />}
+    {individual && lesson !== 'B1' && <WordEditor key={unit} lesson={lesson} unit={unit}
+      words={individual.words ?? defaultWords(lesson,unit)}
+      change={words => configure({ ...individual, words })}/>}
+    {!individual && vocabularyPage && isLexicon(vocabularyPage) && <FleWordAudio key={vocabularyPage} words={vocabularyAudio[vocabularyPage] ?? []} />}
     {draw && <EncounterFields draw={draw} otherKey={selected?.key}
       other={choices.map(c => ({ value: c.key, label: c.kind === 'grammar' ? c.bank.label : c.support.label }))}
       onOther={key => replace(key)} onChange={(selection, renew) => replace(undefined, selection, renew)} />}

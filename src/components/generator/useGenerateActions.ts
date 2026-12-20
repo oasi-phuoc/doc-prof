@@ -1,3 +1,6 @@
+import { canDraw, redrawDossier, individualVocabulary } from '@/fle/dossier/worksheet'
+import { tracks } from '@/fle/dossier/ecoutes'
+import { unitFor } from '@/fle/dossier/parcours'
 import { fleActivity } from '@/fle/catalog'
 import { lessonBank, exerciseOf } from '@/fle/enchante/bank'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
@@ -213,6 +216,8 @@ export function useGenerateActions({
     const block = pageBlocks(page)[targetBlock]
     if (!block) return false
     const fle = fleActivity(block.exerciseType)
+    const dossier = block.fleDossier ?? (fle && individualVocabulary(fle))
+    if (dossier) return !half && canDraw(dossier) && !hasLockedItems(block)
     if (fle && exerciseOf(fle) && !block.fleResourceKey) return !hasLockedItems(block)
     if (hasTcfLockedQuestions(block.tcfExercise)) {
       return !half && isTpfFamilyDomain(page.domain) && !tpfPlacementTask(block.exerciseType) &&
@@ -367,6 +372,13 @@ export function useGenerateActions({
     const drawSeed = wholeSheet ? nextSeed + index * 7919 + targetBlock * 10007 : nextSeed
     const math = page.domain === 'algèbre' || page.domain === 'géométrie'
     const fle = fleActivity(block.exerciseType)
+    const dossier = block.fleDossier ?? (fle && individualVocabulary(fle))
+    if (fle && dossier) {
+      if (half || hasLockedItems(block)) return page
+      const options = redrawDossier(dossier, drawSeed, tracks[unitFor(fle)]?.length ?? 0,
+        typeof target === 'string' ? target : undefined)
+      return options === dossier ? page : setPageBlock(page, targetBlock, { fleDossier: options, libreItems: undefined })
+    }
     if (fle?.kind === 'drill' && block.fleSelection?.drill && !hasLockedItems(block) && !half) {
       return setPageBlock(page, targetBlock, { contentSeed: drawSeed, fleSelection: undefined, libreItems: undefined })
     }

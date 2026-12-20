@@ -1,3 +1,4 @@
+import { stepTitle } from '@/fle/dossier/parcours'
 import { memo, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { isTheoryMenuType, typeMenuChoicesForBlock } from './generator-derived'
@@ -47,6 +48,7 @@ export function worksheetPageEntries(worksheets: readonly WorksheetPage[]): read
     if (sheet.isContinuation) return []
     const config = sheet.configIndex ?? index
     const isJeux = sheet.domain === 'jeux'
+    const dossier = sheet.items[0]?.flePage?.dossier
     const sideLabel = isJeux && sheet.title?.includes('—') ? sheet.title.split('—').pop()?.trim() : undefined
     const lotoGrid = isJeux ? sheet.items[0]?.gameBoard?.panels?.[0]?.title : undefined
     const lotoPage = lotoGrid ? Math.ceil(Number(lotoGrid.match(/\d+$/)?.[0]) / 3) : 0
@@ -55,7 +57,8 @@ export function worksheetPageEntries(worksheets: readonly WorksheetPage[]): read
       index, config, isJeux,
       label: isJeux && cue ? cue : `Page ${config + 1}`,
       short: isJeux ? cue ?? String(index + 1) : String(config + 1),
-      title: sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined,
+      title: dossier ? stepTitle(dossier)
+        : sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined,
     }]
   })
   pageEntriesByWorksheet.set(worksheets, entries)

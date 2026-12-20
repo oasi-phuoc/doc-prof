@@ -1306,8 +1306,10 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
       const extra = [...words, cards[6]]
       const counts = list => plan(lesson, unit, { part:'all', words:list })
         .filter(s => s.part === 'lexique' || s.part === 'vocabulaire').map(s => s.part)
-      assert.deepEqual(counts(extra), ['lexique','lexique','vocabulaire','vocabulaire','vocabulaire',...(application ? ['vocabulaire'] : [])])
-      assert.deepEqual(counts(extra.slice(1)), ['lexique','vocabulaire'])
+      assert.deepEqual(counts(extra), ['lexique','vocabulaire','vocabulaire',...(application ? ['vocabulaire'] : [])])
+      assert.deepEqual(counts(extra.slice(1)), counts(extra))
+      const changed = plan(lesson,unit,{part:'vocabulaire',words:extra.slice(1)})
+      assert.ok(changed.slice(1).every(step => step.adapted && !step.application))
     }
   }
 })
@@ -1318,7 +1320,7 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
   const { buildWorksheets } = load(root + '/src/math/generate')
   const { lessonActivities } = load(root + '/src/fle/curriculum')
   const { fleTypes } = load(root + '/src/fle/catalog')
-  const { vocabulary, unitFor, unitTitles } = load(root + '/src/fle/dossier/parcours')
+  const { vocabulary, unitFor, unitTitles, wordBank } = load(root + '/src/fle/dossier/parcours')
   const { writing } = load(root + '/src/fle/dossier/ecrits')
   const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
   const { Dossier } = load(root + '/src/fle/dossier/Dossier')
@@ -1338,8 +1340,12 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
       }) ??
       [[lesson.id, fleTypes.find(t => t.topic === topic).id]]
     for (const [unit, exerciseType] of examples) {
+      const pool = wordBank(lesson,unit)
+      assert.equal(new Set(pool.map(w => w.word)).size, pool.length)
+      assert.ok(vocabulary(lesson,unit).every(word => pool.some(w => w.word === word.word)))
       const config = buildTopicWorksheetPages(domain, { ...initial, topic, exerciseType }, () => ({}))
       const pages = buildWorksheets(config, 11).map(sheet => sheet.items[0].flePage.dossier)
+      assert.equal(config.length, pages.length)
       assert.ok(pages.every(face => face.unit === unit))
       assert.deepEqual([...new Set(pages.map(face => face.part))], [
         'guide','lexique','vocabulaire','theorie','grammaire','CO','CE','PO','PE','bilan',
@@ -1403,4 +1409,104 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
   }
   assert.equal(illustrated.size, Object.keys(require('../src/fle/dossier/trios.json')).length)
   assert.equal(texts.size, Object.keys(tracks).length * 2)
+})
+
+test('FLE · les pages de mots du même dossier partagent la sélection, chaque exercice garde son tirage', () => {
+  const { buildTopicWorksheetPages } = load(root + '/src/components/generator/usePageNavigation')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { fleTypes } = load(root + '/src/fle/catalog')
+  const { resizeWords, wordBank, vocabulary } = load(root + '/src/fle/dossier/parcours')
+  const { editDossier, redrawDossier } = load(root + '/src/fle/dossier/worksheet')
+  const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+  for (const [unit, domain, topic, activity] of [
+    ['a1-l04', 'fle-a1', 'fle-a1-l04', 'fle-a1-l04-a1-l04Words'],
+    ['a2-l01', 'fle-a2', 'fle-a2-l01', 'fle-a2-l01-words'],
+  ]) {
+    const lesson = courses.find(l => 'fle-' + l.id === topic)
+    const words = wordBank(lesson, unit)
+    const exerciseType = fleTypes.find(t => t.id === activity)?.id ?? fleTypes.find(t => t.topic === topic).id
+    const create = () => buildTopicWorksheetPages(domain, { ...defaultPage(domain), topic, exerciseType }, () => ({}))
+    const render = (face, correction) => renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
+    const faces = pages => buildWorksheets(pages, 42).map((sheet, i) => {
+      assert.equal(sheet.configIndex, i)
+      return sheet.items[0].flePage.dossier
+    })
+    const original = create()
+    assert.ok(original.length >= 10)
+    const other = create()
+    let pages = [...original, ...other]
+    const group = pages[0].fleDossier.group
+    assert.notEqual(group, other[0].fleDossier.group)
+    const selected = [words.at(-1), ...words.slice(1, 4)]
+    const set = (i, words) => editDossier(pages, i, { ...pages[i].fleDossier, words })
+    for (const n of [12, 13, words.length, 12, 4]) {
+      const list = resizeWords(selected, words, n)
+      assert.equal(list.length, n)
+      assert.deepEqual(list.slice(0,selected.length), selected)
+      const i = pages.findIndex(p => p.fleDossier.part === 'vocabulaire')
+      const edited = set(i, list)
+      pages = edited.pages
+      assert.equal(pages[edited.index].fleDossier.part, 'vocabulaire')
+      assert.ok(other.every((p,j) => p === pages[pages.length - other.length + j]))
+      const generated = faces(pages.filter(p => p.fleDossier.group === group))
+      for (const part of ['lexique', 'vocabulaire']) {
+        const cards = generated.filter(s => s.part === part && !s.practice)
+        assert.equal(cards.length, Math.ceil(n / 12))
+        assert.equal(cards.map(s => render(s,false)).join('').match(/<figure/g).length, n)
+      }
+    }
+    const target = pages.findIndex(p => p.fleDossier.part === 'vocabulaire')
+    const before = faces(pages).map(s => render(s,false))
+    const current = pages[target]
+    pages[target] = { ...current, fleDossier: redrawDossier(current.fleDossier, 13579, 1) }
+    const generated = faces(JSON.parse(JSON.stringify(pages)))
+    generated.forEach((face,i) => {
+      const html = render(face,false)
+      if (i === target) assert.notEqual(html, before[i])
+      else assert.equal(html, before[i])
+      if (face.part !== 'vocabulaire' || face.options.group !== group) return
+      for (const w of vocabulary(lesson,unit)) {
+        if (!selected.some(s => s.word === w.word)) {
+          assert.ok(!html.includes(w.image), w.word)
+          assert.ok(!render(face,true).includes(w.word), w.word)
+        }
+      }
+      assert.doesNotMatch(html, /undefined|fd-key/)
+      assert.match(render(face,true), /fd-key/)
+    })
+    assert.equal(resizeWords(selected, words, words.length + 1).length, words.length)
+  }
+})
+
+test('FLE · le lexique pilote aussi les activités individuelles et le premier tirage du dossier', () => {
+  const { generateFle } = load(root + '/src/fle/generate')
+  const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+  const { wordBank, vocabulary, plan } = load(root + '/src/fle/dossier/parcours')
+  const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
+  const lesson = courses.find(l => l.id === 'a1-l04')
+  const pool = wordBank(lesson,lesson.id)
+  const render = (lesson, face, correction = false) =>
+    renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
+  const options = { part:'vocabulaire', view:'match', words:pool.slice(1,14) }
+  const pages = fleDossier => generateFle({ exerciseType:'fle-a1-l04-a1-l04Sheet', fleDossier }, 11)
+    .items.map(item => render(lesson,item.flePage.dossier,true))
+  const first = pages(options)
+  assert.equal(first.length,2)
+  assert.equal((first[0].match(/<figure/g) ?? []).length,12)
+  assert.equal((first[1].match(/<figure/g) ?? []).length,1)
+  const next = pages(redrawDossier(options, 9999, 1, 'fle:vocabulaire-0'))
+  assert.notEqual(next[0],first[0])
+  assert.equal(next[1],first[1])
+  assert.ok(next.every(page => !page.includes(pool[0].word)))
+  for (const [id,unit,excluded] of [['a1-l22','dateInvitation','dimanche'],['a1-l03','buffet','biscuit']]) {
+    const lesson = courses.find(l => l.id === id)
+    const options = {part:'vocabulaire',group:123}
+    const words = vocabulary(lesson,unit)
+    for (const step of plan(lesson,unit,options)) {
+      const key = render(lesson, { ...step, options, unit }, true)
+      assert.ok(!key.includes(excluded))
+      assert.ok(words.some(w => key.includes(w.word)))
+    }
+  }
 })

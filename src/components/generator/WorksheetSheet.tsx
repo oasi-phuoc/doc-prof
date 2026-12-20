@@ -1,3 +1,5 @@
+import { canDraw } from '@/fle/dossier/worksheet'
+import { parts as dossierParts } from '@/fle/dossier/parcours'
 import { Dossier } from '@/fle/dossier/Dossier'
 import { realMapPlan } from '@/math/real-map-catalog'
 import { fleActivity } from '@/fle/catalog'
@@ -446,10 +448,16 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const activity = flePage && fleActivity(flePage.typeId)
   if (flePage && activity && (activity.kind === 'page' || flePage.encounter || flePage.dossier)) {
     const source = blocks[0]?.sourceBlockIndex ?? 0
-    const refreshLabel = flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
+    const dossier = flePage.dossier
+    const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     return <Root className={rootClass + ' is-fle-page'} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
-      {flePage.encounter && showExerciseRefresh && actions.onRegenerateBlock && !asHalf && <button
+      {dossier && actions.onOpenExerciseLayout && !asHalf && <button type="button"
+        className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier · ' + dossierParts[dossier.part]}
+        title="Modifier cette page" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
+        <span aria-hidden="true">⚙</span>
+      </button>}
+      {(flePage.encounter || (dossier && canDraw({ ...dossier.options, part: dossier.part, step: dossier }))) && showExerciseRefresh && actions.onRegenerateBlock && !asHalf && <button
         type="button" className="no-print exercise-refresh-btn fle-refresh" title={refreshLabel} aria-label={refreshLabel}
         disabled={canRegenerateBlock?.(source, asHalf, page) === false}
         onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}

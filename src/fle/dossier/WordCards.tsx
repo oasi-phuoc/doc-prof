@@ -1,0 +1,64 @@
+import { EcouteMot } from './Ecoute'
+import type { Word } from './parcours'
+import { ordered } from './worksheet'
+
+type Props = { list: Word[], words: Word[], exercise?: boolean, draw?: number, correction?: boolean }
+
+function prompt(word: string) {
+  return word.replace(/\p{L}+/gu, value => value[0] + '•'.repeat(value.length - 1))
+}
+
+export function WordCards({ list, words, exercise, draw, correction }: Props) {
+  // Sur la dernière page, les choix supplémentaires viennent exclusivement des
+  // pages déjà apprises. La clé utilise exactement la même permutation.
+  const cards = ordered(list, draw)
+  const extra = ordered(words.filter(w => !list.includes(w)), draw).slice(0, Math.max(0, 4 - list.length))
+  const choices = ordered([...list, ...extra], draw ? draw + 173 : 9137)
+  const compact = list.length > 6
+  return <>
+    {exercise && <>
+      <p><b>Écrivez</b> le numéro du mot sous chaque image ou indice.</p>
+      <div className="fd-note fd-choices-list">{choices.map((w, i) =>
+        <span key={i}><b>{i+1}.</b> {w.word}</span>)}</div>
+    </>}
+    <div className={'fd-cards' + (compact ? ' fd-compact' : '')}>{cards.map((w,i) => {
+      const ambiguous = choices.some(c => c !== w && c.image === w.image)
+      return <figure key={i}>
+        {exercise && w.clue ? <p className="fd-clue">{w.clue}</p> : w.image ?
+          <img src={w.image} alt={exercise ? '' : w.word}/> : <p className="fd-clue">{exercise ? prompt(w.word) : w.word}</p>}
+        {exercise && ambiguous && w.image && <small>{prompt(w.word)}</small>}
+        {exercise ? <figcaption>{String.fromCharCode(65+i)}　{correction ?
+          <b className="fd-key">{choices.indexOf(w)+1}. {w.word}</b> : '_______'}</figcaption>
+          : <figcaption><div><b>{w.word}</b>{w.note && <p>{w.note}</p>}</div><EcouteMot src={w.audio} label={w.word}/></figcaption>}
+      </figure>
+    })}</div>
+    {exercise && !compact && <section><h3>À deux</h3><p><b>Montrez</b> une image ou un indice. Votre partenaire dit le mot et l’emploie dans une phrase. <b>Changez</b> de rôle.</p></section>}
+  </>
+}
+
+// En cas de remplacement d’un prérequis, les documents fixes ne correspondent
+// plus à la classe. Produire les indices et toutes les réponses à partir du lexique.
+export function SelectedPractice({ words, draw, correction, quiz }: Pick<Props, 'words' | 'draw' | 'correction'> & { quiz: boolean }) {
+  const cards = ordered(words, draw ?? (quiz ? 220 : 730)).slice(0, 5)
+  const choose = quiz && words.length > 1
+  return <>
+    <h2>{choose ? 'Je reconnais les mots' : 'Je complète les mots'}</h2>
+    <p>{choose ? <><b>Cochez</b> le mot qui correspond à chaque image ou indice.</> :
+      <><b>Retrouvez</b> les lettres manquantes et <b>écrivez</b> le mot en entier.</>}</p>
+    {cards.map((w,i) => {
+      const seed = (draw ?? 71) + 2131*i
+      const others = ordered(words.filter(other => other !== w), seed).slice(0, 2)
+      const sameImage = others.some(other => w.image && other.image === w.image)
+      return <section className="fd-practice" key={i}>
+        {w.clue ? <p>{w.clue}</p> : w.image ? <img src={w.image} alt=""/> : <p>{i+1}.</p>}
+        <div>
+          {choose && (!w.image || sameImage) && !w.clue && <p>{prompt(w.word)}</p>}
+          {choose ? ordered([w,...others],seed+57).map(option =>
+            <p className={correction && w === option ? 'fd-key' : undefined} key={option.word}>
+              {correction && w === option ? '☑' : '☐'}　{option.word}</p>)
+            : <><p>{prompt(w.word)}</p>{correction ? <p className="fd-key">{w.word}</p> : <div className="fle-line"/>}</>}
+        </div>
+      </section>
+    })}
+  </>
+}
