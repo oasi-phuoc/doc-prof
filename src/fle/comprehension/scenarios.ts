@@ -2,7 +2,7 @@ import alternatives from './alternatives.json'
 import { scenarios } from '../scenarios/scenes'
 import { contextes } from '../scenarios/contextes'
 import { suites } from '../scenarios/ecoutes'
-import { question, type Pool } from './questions'
+import { objectQuestion, question, type Pool } from './questions'
 
 // Les trois détails sont présents dès le texte court. L’inférence sur la suite
 // est réservée au niveau renforcé. Chaque ligne commence par la bonne réponse.
@@ -60,6 +60,7 @@ const follow = [
   ['À quel moment sommes-nous ?|En fin de séance|Au début|À la pause du matin','Que faut-il penser à faire ?|@action','Quelle partie du corps est nommée ?|Le pied|Le bras|La tête'],
 ]
 const contextKeys = ['@lieu','@projet','@objet','@incident','@solution']
+const objects=Object.values(contextes).map(entry=>entry[2])
 export function scenePool(unit:string,index:number,advanced:boolean):Pool {
   const [title,text,more,q1,q2,q3]=scenarios(unit)[index]
   const key=unit as keyof typeof contextes
@@ -85,6 +86,10 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
     }
     const col=context?.findIndex(v=>v.toLowerCase().replace(/\.$/,'')===row[1].toLowerCase().replace(/\.$/,''))
     if(col>=0 && row.length===2){
+      if(col===2) {
+        const illustrated=objectQuestion(row,support,objects)
+        if(illustrated)return illustrated
+      }
       const others=Object.values(contextes).filter(x=>x!==context && !support.toLowerCase().includes(x[col].toLowerCase()))
       const offset=(index+unit.length)%others.length
       return question([...row,others[offset][col],others[(offset+1)%others.length][col]],support)

@@ -571,7 +571,7 @@ for (const topic of [...enrichedTopics, ...enrichedA2]) {
     for (const doc of readings) {
       assert.equal(message(doc.id).id, doc.id)
       assert.equal(new Set(doc.questions.map(q => q[0])).size, 5)
-      assert.equal(new Set(message(doc.id).questions.map(q => q[0])).size, 4)
+      assert.equal(new Set(message(doc.id).questions.map(q => q[0])).size, people.some(p => p.id === doc.id) ? 5 : 4)
     }
     assert.equal(new Set(situations.map(scene => scene.image)).size, opening || topic === 'fle-a1-l01' ? 21 : 20)
     for (const scene of situations) {

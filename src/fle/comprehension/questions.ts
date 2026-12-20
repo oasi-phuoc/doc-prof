@@ -71,6 +71,23 @@ function imageChoices(choices:Choice[]) {
   if(new Set(keys).size===choices.length)return choices
 }
 
+// Pour les objets des situations, préférer les autres objets illustrés de la
+// banque. Un même dessin ne peut pas représenter deux choix dans un QCM.
+export function objectQuestion(row:readonly string[],text:string,objects:string[]) {
+  const target=picture.get(noun(row[1]))
+  if(!target)return
+  const possible=new Map<string,string>()
+  const corpus=clean(text)
+  for(const word of objects){
+    const token=noun(word)
+    const src=picture.get(token)
+    if(src && src!==target && !inside(corpus,token))possible.set(src,word)
+  }
+  if(possible.size<2)return
+  const others=shuffle(createRng(seedOf(text)),Array.from(possible.values())).slice(0,2)
+  return question([...row,...others],text)
+}
+
 export function question(row:readonly string[], text:string, initial:TcfTypeReponse='lignes'):Question {
   const [prompt,answer,...alternatives]=row
   const distractors=alternatives.length ? alternatives : optionsFor(prompt,answer,text)
