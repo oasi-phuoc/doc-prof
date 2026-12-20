@@ -51,6 +51,26 @@
       "/lib/audio/tcf/co/maison/une-visite-d-appartement-c-est-1.mp3"
     ]
   ],
+  "portrait": [
+    [
+      "tcf-ss-a1-s47-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/excusez-moi-essaie-retirer-1-1.mp3"
+    ],
+    [
+      "tcf-ssx-a2-famille-copine-de-nathan-co-4",
+      "/lib/audio/tcf/co/famille/03-famille-comment-est-la-copine-de-Nathan.mp3"
+    ]
+  ],
+  "tenue": [
+    [
+      "delf-a1-2022-co-ex5-58-1",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_58-1.mp3"
+    ],
+    [
+      "tcf-edito-csc-056",
+      "/lib/audio/tcf/co/edito-csc/056-faire-sa-valise-pour-nice.mp3"
+    ]
+  ],
   "a1-l03": [
     [
       "delf-a1-2022-co-ex1-02",

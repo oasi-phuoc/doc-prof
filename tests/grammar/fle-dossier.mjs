@@ -79,6 +79,34 @@ try {
   assert.equal(await part('lexique').count(),1)
   await pick('Pages du dossier', 'Compréhension orale')
   assert.equal(await sheets.count(),1)
+  await pick('Thème', '2. C’est qui ?')
+  await page.locator('[data-family="familyWords"]:visible').first().waitFor()
+  for (const [unit, title, word, forbidden] of [
+    ['a1-l02','1. La famille','le frère', /casquette|moustache/],
+    ['portrait','2. Le portrait','la moustache', /casquette|grand-père/],
+    ['tenue','3. Les vêtements et les accessoires','la casquette', /moustache|grand-père/],
+  ]) {
+    if (unit !== 'a1-l02') {
+      await click('Activités individuelles')
+      await pick('Sous-thème', title)
+    }
+    await click('Générer')
+    await part('bilan').first().waitFor()
+    assert.equal(await sheets.count(),11)
+    assert.ok(await sheets.evaluateAll((els,unit)=>els.every(e=>e.dataset.unit===unit),unit))
+    assert.match(await part('lexique').innerText(),new RegExp(word))
+    assert.doesNotMatch((await sheets.allTextContents()).join(' '),forbidden)
+    const listen = part('CO').locator('.fle-listen a')
+    await listen.click()
+    await page.waitForFunction(() => [...document.querySelectorAll('.fle-dossier[data-step="CO"] audio')].some(a=>a.currentTime>0))
+    const old = await listen.getAttribute('href')
+    await pick('Écoute TCF', 'Piste 2')
+    assert.notEqual(old,await listen.getAttribute('href'))
+    const before = await part('CE').locator('.fd-text').innerText()
+    await pick('Niveau de l’écrit', 'A1 renforcé · fin A1')
+    assert.notEqual(before,await part('CE').locator('.fd-text').innerText())
+    console.log(unit, await sheets.count(), 'pages')
+  }
   assert.deepEqual(errors,[])
   console.log('Édition, ajout, galerie, pagination, nouvelle génération et retrait vérifiés.')
 } finally {

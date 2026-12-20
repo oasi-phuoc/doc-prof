@@ -43,7 +43,10 @@ function Editor({ lesson, unit, words, change }: {
   const [draft, setDraft] = useState<Word>({word:''})
   const [gallery, openGallery] = useState(false)
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
-  const pool = [...vocabulary(lesson, unit), ...bank.images]
+  const groups = unit === 'a1-l02' ? ['famille-mila','groupes','proches','entourage']
+    : unit === 'tenue' ? ['tenues','dehors','accessoires'] : unit === 'portrait' ? ['visage']
+    : unit === 'identite' ? ['argent-administration','ecole-bureau','temps-calendrier','identité'] : undefined
+  const pool = [...vocabulary(lesson, unit), ...bank.images.filter(w => !groups || groups.includes(w.group))]
     .filter((w, i, list) => list.findIndex(item => item.word === w.word) === i)
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
   const duplicate = words.some((w,i) => i !== editing && w.word.toLowerCase() === draft.word.trim().toLowerCase())

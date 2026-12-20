@@ -2,7 +2,8 @@ import { fleActivity, fleTypes, type FleActivity } from '../catalog'
 import { lessonBank } from '../enchante/bank'
 import { classList } from '../vocabulaire/identite'
 import type { Course } from '@/grammaire/theory/fle/course'
-import { intro, type Intro } from './debut'
+import { portrait } from '../vocabulaire/famille'
+import { intro, subthemes, type Intro } from './debut'
 
 export type Word = { word: string, image?: string, audio?: string, note?: string }
 export const parts = {
@@ -16,10 +17,17 @@ export type Options = {
 }
 export type Step = { part: Part, index: number, count: number }
 export type Face = Step & { unit: string, options: Options }
-export const unitTitles = Object.entries(intro).map(([key, item]) => [key, item.title] as const)
+export function unitTitles(topic: string) {
+  return subthemes[topic as keyof typeof subthemes]?.map(key => [key, intro[key].title] as const)
+}
 
 export function unitFor(activity: FleActivity) {
   if (activity.lesson === 'B1') return ''
+  if (activity.lesson.id === 'a1-l02' && activity.kind === 'page') {
+    if (['faceWords','looksWords','faceSheet','matchPortraits','labelFace'].includes(activity.page)) return 'portrait'
+    if (['clothingWords','outsideWords','detailsWords','outfitSheet','clothingQuiz','outsideQuiz',
+      'detailsQuiz','findOutfit','describeGuest'].includes(activity.page)) return 'tenue'
+  }
   if (activity.lesson.id !== 'a1-l01') return activity.lesson.id
   if (activity.accord) return activity.accord
   if (activity.kind === 'page') {
@@ -52,9 +60,20 @@ export function vocabulary(lesson: Course, unit: string): Word[] {
     const { word, image, audio, masculine, feminine } = bank.pairs![i]
     return { word, image, audio, note: masculine === feminine ? masculine : masculine + ' / ' + feminine }
   })
-  const indexes = unit === 'identite' ? [45,49,48,1,2,9] : unit === 'a1-l02' ? [0,1,11,10,4,3] : undefined
-  if (indexes) return indexes.map(i => {
-    const { word, image, audio } = bank.images[i]
+  if (unit === 'portrait') return [
+    { word:'les cheveux', image:'/lib/images/vocabulaire/corps/cheveux.webp', audio:'/lib/audio/vocabulaire/objets/cheveux.mp3' },
+    { word:'les yeux', image:'/lib/images/vocabulaire/corps/yeux.webp', audio:'/lib/audio/vocabulaire/objets/yeux.mp3' },
+    { word:'les lunettes', image:portrait('leo'), audio:'/lib/audio/vocabulaire/accessoires/lunettes.mp3' },
+    ...['barbe','moustache','chignon'].map(name => ({
+      word: (name === 'chignon' ? 'le ' : 'la ') + name, image: '/lib/images/vocabulaire/corps/' + name + '.webp',
+      audio:'/lib/audio/vocabulaire/corps/' + name + '.mp3',
+    })),
+  ]
+  const selection = unit === 'identite' ? ['la carte d’identité','un badge','un passeport','un formulaire','un dossier','un stylo']
+    : unit === 'a1-l02' ? ['le grand-père','la grand-mère','le père','la mère','le frère','la sœur']
+    : unit === 'tenue' ? ['le pull','la chemise','les chaussures','les gants','la casquette','le sac à dos'] : undefined
+  if (selection) return selection.map(label => {
+    const { word, image, audio } = bank.images.find(entry => entry.word === label)!
     return { word, image, audio }
   })
   return lesson.words.map(([word, image, audio]) => ({ word, image, audio }))

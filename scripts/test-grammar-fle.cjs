@@ -1151,6 +1151,7 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
     const initial = defaultPage(domain)
     const examples = lesson.n === 1 && lesson.level === 'A1' ?
       [['identite', 'fle-a1-l01-identityWords'], ['nationalites', 'fle-a1-l01-nationalites-text'], ['metiers', 'fle-a1-l01-jobQuiz']] :
+      lesson.id === 'a1-l02' ? [['a1-l02','fle-a1-l02-familyWords'], ['portrait','fle-a1-l02-labelFace'], ['tenue','fle-a1-l02-outfitSheet']] :
       [[lesson.id, fleTypes.find(t => t.topic === topic).id]]
     for (const [unit, exerciseType] of examples) {
       const config = buildTopicWorksheetPages(domain, { ...initial, topic, exerciseType }, () => ({}))
@@ -1208,5 +1209,5 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
       assert.ok(configs.every(page => items.some(item=>item.type.id === page.exerciseType)),group)
     }
   }
-  assert.equal(texts.size,92)
+  assert.equal(texts.size,96)
 })

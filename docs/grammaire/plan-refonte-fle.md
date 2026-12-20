@@ -4,7 +4,7 @@
 
 **Référence pour chaque nouvelle leçon** — [Procédure de refonte, progression, médias et contrôles avant publication](dossiers-fle.md).
 
-Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, les dossiers **L’identité**, **Les nationalités** et **Les métiers** ont chacun leur propre guide, leurs mots, leurs exercices et leur bilan. La carte illustrée de la Suisse et de ses cinq voisins appartient aux nationalités. Les trois dossiers reprennent des enregistrements existants de la banque TCF.
+Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, les dossiers **L’identité**, **Les nationalités** et **Les métiers** ont chacun leur propre guide, leurs mots, leurs exercices et leur bilan. La carte illustrée de la Suisse et de ses cinq voisins appartient aux nationalités. Pour **A1.2**, sélectionner **La famille**, **Le portrait** ou **Les vêtements et les accessoires**. Les six dossiers reprennent des enregistrements existants de la banque TCF. L’option **Parties du visage** de la banque Santé reste disponible séparément.
 
 Le dossier commence par le guide pédagogique. Il enchaîne le lexique modifiable, les exercices de vocabulaire, la théorie ou les expressions à retenir, les exercices de grammaire puis les quatre compétences. Il se termine par une synthèse et une autoévaluation. **Niveau de l’écrit** règle ensemble la compréhension et la production écrites. **Modifier les mots à apprendre** donne accès à la banque et à la galerie. Une nouvelle génération conserve les modifications apportées au dossier en cours.
 

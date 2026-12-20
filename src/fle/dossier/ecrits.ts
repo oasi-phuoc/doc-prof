@@ -7,7 +7,7 @@ export type Reading = {
 }
 
 type Text = [genre: string, text: string, questions: [string, string][], task: string, model: string]
-const first: Record<Intro | 'a1-l02', [Text, Text]> = {
+const first: Record<Intro, [Text, Text]> = {
   identite: [
     ['Message à l’accueil', 'Bonjour, je m’appelle Nora Ali. J’ai dix-neuf ans. Sur mon badge, il y a un H à la fin de mon prénom. Pouvez-vous corriger mon badge ?',
       [['Quel est le nom de famille ?', 'Ali.'], ['Quel âge a Nora ?', '19 ans.'], ['Quelle lettre faut-il enlever ?', 'Le H.']],
@@ -39,14 +39,34 @@ const first: Record<Intro | 'a1-l02', [Text, Text]> = {
       'À neuf heures, allons voir le jardinier. Il va nous montrer comment planter des fleurs. Prenez des gants. À onze heures, nous allons au garage. Le mécanicien change une roue devant nous.'],
   ],
   'a1-l02': [
-    ['Photo de vacances', 'Voici mon frère Léo. Il porte des lunettes. La femme à côté de lui est notre tante Emma. Elle a un foulard à pois.',
-      [['Qui est Léo pour la personne qui écrit ?', 'Son frère.'], ['Qui porte un foulard ?', 'Emma.'], ['Comment reconnaître Léo ?', 'Il porte des lunettes.']],
-      'Légende une photo de deux proches. Précise le lien de famille et un signe pour reconnaître chacun.',
-      'Voici ma sœur. Elle a les cheveux longs. Mon père porte des lunettes.'],
-    ['Message avant un départ en train', 'Mon père Marc ne peut pas venir à la gare. Ma tante Emma vient à sa place avec ses deux fils. Ils sont jumeaux et portent tous les deux des lunettes. Adam porte une veste bleue et Sami une veste verte. Emma a un foulard rouge. Mon oncle Paul les attend au café en face de la gare. Si tu ne trouves personne sur le quai, va au café.',
-      [['Qui remplace Marc ?', 'Emma.'], ['Quel est le lien entre les garçons ?', 'Ils sont frères jumeaux.'], ['Comment reconnaître Sami ?', 'Il porte une veste verte.'], ['Où aller si le quai est vide ?', 'Au café en face de la gare.']],
-      'Écris à un proche qui vient à une fête. Présente trois personnes, distingue deux tenues et donne un point de rendez-vous.',
-      'Ma mère Nina est à l’entrée. Elle porte une veste rouge. Mon frère Léo a des lunettes. Ma sœur Inès porte une veste bleue. Retrouve-les devant le buffet.'],
+    ['Légende d’une photo de famille', 'Je m’appelle Mila. Voici ma mère Nina et mon père Marc. Entre eux, il y a ma sœur Inès. Mon frère Léo prend la photo.',
+      [['Qui est Nina pour Mila ?', 'Sa mère.'], ['Qui est entre les parents ?', 'Inès.'], ['Pourquoi Léo n’est-il pas sur la photo ?', 'Il prend la photo.']],
+      'Écris la légende d’une photo de famille imaginaire. Présente deux personnes avec leur prénom et leur lien avec toi.',
+      'Voici mon frère Léo. À côté de lui, c’est ma sœur Inès.'],
+    ['Invitation de Léo à sa grand-mère', 'Dimanche, nous préparons une surprise pour les trente ans de ma sœur Inès. Mon père Marc vient te chercher à onze heures. À midi, nous mangeons chez ma mère Nina. Ma sœur Mila apporte le gâteau. Inès pense que nous sommes tous au travail. Elle arrive chez maman à une heure. Appelle Marc si tu as un problème et ne dis rien à Inès !',
+      [['Qui fête son anniversaire ?', 'Inès.'], ['Quel est le lien entre Mila et Inès ?', 'Elles sont sœurs.'], ['Qui accompagne la grand-mère et à quelle heure ?', 'Marc, à 11 h.'], ['Pourquoi faut-il appeler Marc et non Inès ?', 'Pour garder la surprise.']],
+      'Réponds à Léo à la place de sa grand-mère. Confirme ta venue, dis qui vient te chercher, propose une aide à Mila et explique comment garder le secret.',
+      'Merci Léo, je viens dimanche. Marc passe me chercher à onze heures. Je peux aider Mila à préparer le gâteau. Je ne vais pas appeler Inès parce que c’est une surprise. À dimanche !'],
+  ],
+  portrait: [
+    ['Message à l’accueil du centre', 'Votre guide s’appelle Alice. Elle a les cheveux bruns. Elle porte des lunettes rondes. Elle vous attend près de la porte.',
+      [['Comment s’appelle la guide ?', 'Alice.'], ['Comment sont ses lunettes ?', 'Rondes.'], ['Où faut-il la retrouver ?', 'Près de la porte.']],
+      'Un ami ne te connaît pas encore et vient te chercher. Décris tes cheveux et un autre détail de ton visage. Tu peux inventer.',
+      'J’ai les cheveux courts. Je porte des lunettes. J’ai aussi une petite barbe.'],
+    ['Consignes pour une exposition de portraits', 'Trois dessins attendent une étiquette. Sur le premier, un homme a une barbe et les cheveux courts. Sur le deuxième, un homme a une moustache et des lunettes rondes. Le dernier montre une femme avec un chignon. Le portrait de Nora va près de la fenêtre. Malik ne porte jamais de lunettes et il a une barbe. Le dessin de Paul doit rester à côté de celui de Malik.',
+      [['Sur quel dessin voit-on un chignon ?', 'Sur le dernier.'], ['Quel dessin représente Malik ? Donne deux indices.', 'Le premier. Il a une barbe et ne porte pas de lunettes.'], ['Qui porte des lunettes rondes ?', 'Paul.'], ['Quel dessin va près de la fenêtre ?', 'Le dernier, celui de Nora.']],
+      'Écris à la personne qui expose tes dessins. Présente deux portraits, donne deux indices pour chacun et précise où placer les dessins.',
+      'Le premier portrait montre Ali. Il a une barbe et les cheveux courts. Sur le deuxième, on voit Nina. Elle porte des lunettes et elle a un chignon. Place Ali près de la porte et Nina près de la fenêtre.'],
+  ],
+  tenue: [
+    ['Annonce des objets trouvés', 'Nous avons trouvé une casquette verte dans le bus. Il y a aussi un sac à dos noir. Dans le sac, il y a des gants blancs. Les objets sont à la gare.',
+      [['De quelle couleur est la casquette ?', 'Verte.'], ['Que contient le sac ?', 'Des gants blancs.'], ['Où peut-on récupérer les objets ?', 'À la gare.']],
+      'Tu as oublié un sac à dos. Écris au bureau des objets trouvés. Précise sa couleur et nomme deux vêtements dans le sac.',
+      'Je cherche mon sac à dos bleu. Il contient un pull et une chemise. Est-il chez vous ?'],
+    ['Courriel avant la fête du quartier', 'Samedi, les bénévoles portent une chemise blanche et des chaussures noires. Le matin, l’équipe de l’entrée reçoit une casquette verte. À midi, les bénévoles de la cuisine prennent une casquette bleue. Le centre prête les casquettes. Chacun apporte ses chaussures. Si tu n’as pas de chemise blanche, appelle Lina avant jeudi. Rends ta casquette en partant.',
+      [['Quelles chaussures faut-il apporter ?', 'Des chaussures noires.'], ['À quelle équipe appartient une personne avec une casquette verte ?', 'À l’équipe de l’entrée.'], ['Que faire sans chemise blanche ?', 'Appeler Lina avant jeudi.'], ['Pourquoi rendre la casquette ?', 'Elle est prêtée par le centre.']],
+      'Tu aides à la cuisine et tu n’as pas toute la tenue. Écris à Lina. Indique ton équipe, l’heure, ce que tu as, ce qui te manque et demande une solution.',
+      'Bonjour Lina, je travaille à la cuisine samedi. Je commence à midi. J’ai des chaussures noires mais je n’ai pas de chemise blanche. Peux-tu me prêter une chemise ? Je prendrai une casquette bleue sur place.'],
   ],
 }
 

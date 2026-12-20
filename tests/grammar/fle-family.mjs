@@ -29,7 +29,7 @@ try {
     } else {
       await sheet.locator('[data-family="familyWords"]').waitFor({ timeout: 10000 })
       assert.equal(await sheet.locator('.fv-blank').count(), 0)
-      await pick('Page de vocabulaire', 'Le visage et la description physique')
+      await pick('Sous-thème', '2. Le portrait')
       await sheet.locator('[data-family="faceWords"]').waitFor()
       await page.getByRole('button', { name: /le menton/ }).first().click()
       await page.waitForFunction(() => [...document.querySelectorAll('.fle-word-audio audio')]
@@ -113,6 +113,7 @@ try {
     await pick('Rubrique', 'Exercices')
     await pick('Type d’exercice', 'Associer une description à un portrait')
     await sheet.locator('[data-family="matchPortraits"]').waitFor()
+    await pick('Sous-thème', '1. La famille')
     await pick('Rubrique', 'Fiches')
     await pick('Fiche', 'Les mots en images')
     const words = sheet.locator('.fle-words figcaption')

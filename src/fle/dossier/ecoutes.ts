@@ -16,6 +16,13 @@ function readTrack(unit: string, index: number) {
   const questions = (row.questionPool ?? []).filter(q => q.type_reponse === 'qcm_texte')
     .filter(q => unit !== 'nationalites' || /nationalité/.test(q.enonce))
     .slice(0, 3)
+    .map((q, i) => {
+      // La banque range souvent la réponse correcte en tête. Ne pas modifier la source.
+      const choix = q.choix.filter(c => !c.correct)
+      const answer = q.choix.find(c => c.correct)!
+      choix.splice((path.length + i) % q.choix.length, 0, answer)
+      return { ...q, choix }
+    })
   return { id, src: tcfAudioSrc(path), transcription, questions }
 }
 const cache = new Map<string, ReturnType<typeof readTrack>>()

@@ -12,7 +12,15 @@ Le dossier partage un réglage entre ses pages. Le changement de niveau s’appl
 | Les nationalités | Pays, langue, nationalité et pays voisins de la Suisse | Être et l’accord de la nationalité | Choisir une table au café des langues |
 | Les métiers | Six personnes au travail et leurs gestes | Rappel d’être, métier sans article et présentation avec c’est | Trouver la personne qui peut rendre un service |
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1 a trois dossiers indépendants. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Dans **FLE A1 → 2. C’est qui ?**, choisir l’un des trois parcours ci-dessous. La banque de Santé **Parties du visage** reste accessible dans les activités individuelles. Les portraits de Mila et de ses proches restent disponibles dans les pages illustrées de la leçon.
+
+| Sous-thème A1.2 | Situation et lexique | Point de langue | Tâche finale |
+| --- | --- | --- | --- |
+| La famille | Photo, parents, grands-parents, frère et sœur | Mon, ma, mes | Présenter des proches et leur lien avec soi |
+| Le portrait | Traits du visage et signes distinctifs | Être, avoir et porter | Demander des indices pour reconnaître quelqu’un à la gare |
+| Les vêtements et les accessoires | Sac oublié au vestiaire, vêtements et couleurs | Porter et l’accord des couleurs | Décrire le contenu d’un sac pour le récupérer |
+
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1 et A1.2 ont chacune trois dossiers indépendants. Les 48 parcours proposent 96 lectures et 57 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 
@@ -35,8 +43,8 @@ Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1 a trois d
 
 ## Mise en œuvre et vérification
 
-- Dans [parcours.ts](../../src/fle/dossier/parcours.ts), préciser le rattachement de chaque activité au sous-thème, son lexique et les étapes. Réutiliser la même clé dans le menu, la génération, le guide, le corrigé et le bilan. Ajouter les situations du sous-thème dans [debut.ts](../../src/fle/dossier/debut.ts) selon le modèle A1.1. Ne pas faire hériter une activité d’un autre sous-thème par défaut.
-- Rédiger les tâches et les réponses des deux niveaux dans [ecrits.ts](../../src/fle/dossier/ecrits.ts) ou référencer un document déjà validé dans la banque. Dans [pistes.json](../../src/fle/dossier/pistes.json), conserver l’identifiant TCF et le chemin de chaque extrait. [ecoutes.ts](../../src/fle/dossier/ecoutes.ts) retrouve le support et ses questions dans la banque. Le rang d’une piste dans les résultats de recherche peut changer.
+- Dans [parcours.ts](../../src/fle/dossier/parcours.ts), préciser le rattachement de chaque activité au sous-thème, son lexique et les étapes. Réutiliser la même clé dans le menu, la génération, le guide, le corrigé et le bilan. Ajouter les situations du sous-thème dans [debut.ts](../../src/fle/dossier/debut.ts) et y déclarer les clés dans `subthemes` selon le modèle A1.1 ou A1.2. Dans le sélecteur de mots, vérifier les groupes proposés pour le sous-thème. Ne pas faire hériter une activité d’un autre sous-thème par défaut.
+- Rédiger les tâches et les réponses des deux niveaux dans [ecrits.ts](../../src/fle/dossier/ecrits.ts) ou référencer un document déjà validé dans la banque. Dans [pistes.json](../../src/fle/dossier/pistes.json), conserver l’identifiant TCF et le chemin de chaque extrait. [ecoutes.ts](../../src/fle/dossier/ecoutes.ts) retrouve le support et ses questions dans la banque. Le rang d’une piste dans les résultats de recherche peut changer. Répartir les bonnes réponses entre les différentes positions et garder le même ordre sur la fiche et son corrigé.
 - Avant publication, générer chaque sous-thème depuis plusieurs activités. Vérifier la première et la dernière page, l’absence de contenus étrangers, les deux niveaux, les quatre compétences et les réponses. Ajouter un septième mot, changer son image, relancer la génération et le retirer. Essayer la lecture, l’impression, les liens du PDF et les pages de corrigé. Contrôler les débordements sur A4 et les images sur fond clair, sombre et en niveaux de gris.
 - Exécuter `node --test scripts/test-grammar-fle.cjs`, puis `node tests/grammar/fle-dossier.mjs` et `node tests/grammar/fle-family.mjs` avec le serveur de développement sur le port 5183. Relancer TypeScript et la compilation de production.
 - Mettre à jour le plan de refonte et les contrôles du thème. À chaque thème terminé, créer un commit dédié, pousser sur `origin/main` et comparer la référence distante au commit publié.
