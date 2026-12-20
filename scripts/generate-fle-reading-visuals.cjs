@@ -121,6 +121,10 @@ function render({kind,ink,text,count,hour,minute}) {
     rect(28,25,144,82,15,'white')
     for(let i=0;i<=8;i++) rect(40+i*14,32,6,8,2,i<Number.parseInt(text)/5?red:'#cad7e3')
     label(text,100,70,33,134)
+  } else if(kind==='mesure' && text.endsWith('%')) {
+    rect(8,12,184,96,10,'#f6fbff',blue,2)
+    for(let i=0;i<4;i++) rect(19+41*i,23,37,32,3,i<Number.parseInt(text)/25?teal:'#dae2ea')
+    label(text,100,78,30,148)
   } else if(kind==='mesure') {
     rect(6,18,188,85,8,gradient('#eaf9fd','#bde4f4'),teal,2)
     for(let i=0;i<=16;i++) rect(19+i*10,18,2,i%4===0?18:10,1,teal)

@@ -1,13 +1,13 @@
 import type { A2Unit } from '../dossier/a2'
+import { a1Readings } from './a1/index'
+import { offres } from './offres'
 import { magasin } from './magasin'
 import { paiement } from './paiement'
 import { colis } from './colis'
 import { sav } from './sav'
 import { auto } from './auto'
 import { transports } from './transports'
-import { offres } from './offres'
-
-import { a1Readings } from './a1/index'
+import { location } from './location'
 
 // La première proposition est la clé éditoriale, avant permutation.
 // Le signe ~ insère cette proposition dans la phrase du corrigé.
@@ -16,12 +16,13 @@ export type Lecture = [titre:string, facile:string, avancé:string, ...questions
 export const lectures: Partial<Record<A2Unit | keyof typeof a1Readings,Lecture[]>> = {
   ...a1Readings,
   'a2-l01': offres,
-  'a2-l02': transports,
-  autoA2: auto,
-  savA2: sav,
-  livraisonA2: colis,
-  paiementA2: paiement,
   achatA2: magasin,
+  paiementA2: paiement,
+  livraisonA2: colis,
+  savA2: sav,
+  autoA2: auto,
+  'a2-l02': transports,
+  locationAutoA2: location,
 }
 
 export function readingBank(unit:string) {
