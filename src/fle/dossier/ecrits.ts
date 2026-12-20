@@ -85,8 +85,6 @@ const everyday: Record<string, Text> = {
     [["Quand rentre la personne ?","Tard ce soir."],["À quelle heure se lève-t-elle ?","À 8 h."]], "Décris ton matin en trois étapes.", "Je me lève à sept heures. Je me lave. Je pars à huit heures."],
   'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",
     [["Que fait Pia ?","Elle accueille les clients."],["Où est son bureau ?","À droite."]], "Présente une autre personne de l’équipe.", "Voilà Ahmed. Il est patient. Il travaille à l’accueil."],
-  'a1-l20': ["Programme culturel", "Une chanteuse vient au parc dimanche. Le concert commence à seize heures. Les enfants entrent gratuitement.",
-    [["Quand a lieu le concert ?","Dimanche à 16 h."],["Qui ne paie pas ?","Les enfants."]], "Invite une famille au concert.", "Venez dimanche au parc. Le concert est à seize heures. Les enfants ne paient pas."],
 }
 
 export function writing(lesson: Course, unit: string, advanced: boolean): Reading {

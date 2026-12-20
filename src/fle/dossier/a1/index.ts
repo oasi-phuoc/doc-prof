@@ -11,6 +11,7 @@ import { lesson16 } from './16'
 import { lesson17 } from './17'
 import { lesson18 } from './18'
 import { lesson19 } from './19'
+import { lesson20 } from './20'
 
 export type Unit = Lesson & {
   cards: ReturnType<typeof card>[]
@@ -30,6 +31,7 @@ export const units = {
   ...lesson17,
   ...lesson18,
   ...lesson19,
+  ...lesson20,
 }
 
 export const readings = Object.fromEntries(

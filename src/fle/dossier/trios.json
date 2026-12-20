@@ -86,5 +86,21 @@
       "Des vacances d’été": "/lib/images/fle/dossier/famille-vacances-ete-au-village.webp",
       "Des vacances de printemps": "/lib/images/fle/dossier/famille-vacances-printemps-au-village.webp"
     }
+  },
+  "tcf-gram-co-lieux-culturels-piste222-extrait-1": {
+    "enonce": "À quelle saison est-ce que ce programme correspond ?",
+    "images": {
+      "L’été": "/lib/images/fle/dossier/rue-culturelle-l-ete.webp",
+      "L’hiver": "/lib/images/fle/dossier/rue-culturelle-l-hiver.webp",
+      "L’automne": "/lib/images/fle/dossier/rue-culturelle-l-automne.webp"
+    }
+  },
+  "tcf-gram-co-lieux-culturels-piste226-extrait-1": {
+    "enonce": "Combien de musées sont cités dans le dialogue ?",
+    "images": {
+      "Deux musées": "/lib/images/fle/dossier/culture-plan-deux-musees.webp",
+      "Un musée": "/lib/images/fle/dossier/culture-plan-un-musee.webp",
+      "Trois musées": "/lib/images/fle/dossier/culture-plan-trois-musees.webp"
+    }
   }
 }

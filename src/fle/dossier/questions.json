@@ -62,5 +62,15 @@
     "De quelle saison est-ce que le bulletin parle ?",
     "Quel temps est-ce qu’il fait à Paris ?",
     "Quel temps est-ce qu’il fait à Bordeaux ?"
+  ],
+  "tcf-gram-co-lieux-culturels-piste222-extrait-1": [
+    "Quelle ville présente son programme culturel ?",
+    "À quelle saison est-ce que ce programme correspond ?",
+    "Où est-ce qu’on peut écouter ces concerts ?"
+  ],
+  "tcf-gram-co-lieux-culturels-piste226-extrait-1": [
+    "Quels lieux est-ce que le pass permet de visiter ?",
+    "Quel type de visite est-ce qu’on peut faire dans la ville ?",
+    "Combien de musées sont cités dans le dialogue ?"
   ]
 }

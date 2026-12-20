@@ -381,6 +381,20 @@
     [
       "tcf-delf-actif-a1-022-01",
       "/lib/audio/tcf/co/delf-actif-a1/a1-022-01.mp3"
+    ],
+    [
+      "tcf-gram-co-lieux-culturels-piste222-extrait-1",
+      "/lib/audio/grammaire/co/lieux-culturels/piste222.mp3"
+    ]
+  ],
+  "musees": [
+    [
+      "tcf-gram-co-lieux-culturels-piste226-extrait-1",
+      "/lib/audio/grammaire/co/lieux-culturels/piste226.mp3"
+    ],
+    [
+      "tcf-ss-a1-s36-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-voudrais-huit-billets.mp3"
     ]
   ],
   "a2-l01": [

@@ -56,7 +56,7 @@ Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de
 | Les devoirs et les examens | Cours manqué et révisions | Qui, quoi, pour quand | Vérifier le devoir et organiser une révision |
 | L’inscription et la carte d’étudiant | Demande au secrétariat et retrait de carte | Combien, où, quand, comment | Confirmer le jour, l’heure et le lieu de retrait |
 
-Pour **A1.10 à A1.19**, choisir l’une des deux situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
+Pour **A1.10 à A1.20**, choisir l’une des deux situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
 
 | Leçon | Premier sous-thème et point de langue | Second sous-thème et point de langue |
 | --- | --- | --- |
@@ -70,10 +70,11 @@ Pour **A1.10 à A1.19**, choisir l’une des deux situations de la leçon. Chaqu
 | A1.17 | Vérifier un vol · À, en, au ou aux | Enregistrer et retrouver ses bagages · Dire d’où l’on vient |
 | A1.18 | Réserver une chambre · Demander où | Choisir une formule de séjour · Où et quand prendre les repas |
 | A1.19 | Proposer une activité sportive · Faire du, de la ou de l’ | Adapter une sortie à la météo · Dire le temps qu’il fait |
+| A1.20 | Inviter à un spectacle · Montrer avec ce, cet, cette et ces | Organiser une visite au musée · Désigner une œuvre ou une visite |
 
-Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Pour les 34 extraits de ces dossiers, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 11 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
+Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Pour les 38 extraits de ces dossiers, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.6 et A1.7 en ont chacune cinq. Les 70 parcours proposent 140 lectures et 107 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.6 et A1.7 en ont chacune cinq. Les 71 parcours proposent 142 lectures et 110 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 
