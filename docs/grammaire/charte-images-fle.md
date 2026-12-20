@@ -25,9 +25,21 @@ Les trois illustrations ci-dessous reprennent individuellement les références 
 
 ## Cartes des dossiers A2
 
-Les 24 dossiers de base proposent 72 cartes de vocabulaire. Parmi elles, 39 reprennent un dessin contrôlé de la banque de 438 mots. Les 33 autres ont leur propre illustration. Les deux libellés « le tram » et « le tramway » partagent un même dessin, tout comme « le smartphone » et « le téléphone portable ». Chaque carte garde son libellé et son enregistrement lorsqu’il existe.
+Les 24 dossiers de base proposent 72 cartes de vocabulaire. Parmi elles, 39 reprennent un dessin contrôlé de la banque de 438 mots. Les 33 autres ont leur propre illustration. Les deux libellés « le tram » et « le tramway » partagent un même dessin, tout comme « le smartphone » et « le téléphone portable ». Les 72 cartes ont chacune un enregistrement et un code QR. Vérifiez que le lecteur et le code QR renvoient au même fichier et que la voix prononce le mot avec son article.
 
 Avant de reprendre une image de la banque, comparez-la aux trois repères visuels et vérifiez le geste ou l’objet à la taille de la carte. Si une ancienne image s’écarte de la charte, refaites-la individuellement et vérifiez toutes les cartes qui l’utilisent. Pour un même sens, utilisez le même fichier dans la banque et dans le dossier.
+
+## Grammaire et communication A2
+
+Chacune des 24 leçons utilise trois scènes distinctes. Dans les noms de fichiers, remplacez `NN` par le numéro de la leçon sur deux chiffres.
+
+| Fichier dans `grammaire/fle/parcours` | Situation à illustrer | Exemple pour la leçon 15 |
+| --- | --- | --- |
+| `a2-lNN-grammaire.webp` | Un indice concret lié aux phrases du dossier | La patiente présente sa carte d’assurance au cabinet dentaire. |
+| `a2-lNN-oral.webp` | Le dialogue et le jeu de rôles du dossier | Nora téléphone au cabinet dentaire en se tenant la joue. |
+| `a2-lNN.webp` | La situation d’ouverture du parcours de communication | Lina montre au médecin qu’elle a mal à la gorge. |
+
+Décrivez les deux scènes du dossier dans `src/fle/a2/dossier-images.json` et la scène d’ouverture dans `src/fle/a2/lessons.json`. Décrivez ce qui est visible sans donner la réponse. Quand un autre tirage change le contexte, utilisez l’image liée à cette nouvelle situation.
 
 ## Production et contrôle
 
