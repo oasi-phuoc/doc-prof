@@ -24,3 +24,17 @@
 .fle-dossier :is(td,th):first-child { text-align:left; width:55%; }
 .fle-dossier .fd-map { height:90mm; }
 .fle-dossier .fd-transcript { font-size:11pt; }
+.fle-dossier .fd-schedule :is(td,th) { width:auto; text-align:left; vertical-align:top; }
+.fle-dossier .fd-schedule thead { color:#174d72; background:#e5f0f5; }
+.fle-dossier .fd-schedule tbody th { min-width:29mm; }
+.fle-dossier .fd-campus,.fle-dossier .fd-signs { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
+.fle-dossier .fd-campus { border:.5mm solid #304658; font-size:12pt; }
+.fle-dossier .fd-campus > div,.fle-dossier .fd-campus strong { display:grid; place-items:center; padding:1mm; border:.25mm solid #304658; }
+.fle-dossier .fd-campus img { height:23mm; width:45mm; object-fit:contain; }
+.fle-dossier .fd-campus span { grid-column:1/-1; padding:2mm; }
+.fle-dossier .fd-campus strong,.fle-dossier .fd-campus span { background:#e5f0f5; }
+.fle-dossier .fd-signs figure { display:grid; justify-items:center; gap:2mm; }
+.fle-dossier .fd-signs figure div { display:grid; place-items:center; width:42mm; height:42mm; }
+.fle-dossier .fd-signs img { width:29mm; height:29mm; object-fit:contain; }
+.fle-dossier .fd-ban { position:relative; border:1.7mm solid #ae2837; border-radius:50%; }
+.fle-dossier .fd-ban::after { content:''; position:absolute; width:100%; border-top:1.7mm solid #ae2837; transform:rotate(-45deg); }

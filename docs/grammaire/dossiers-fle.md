@@ -36,7 +36,7 @@ Dans **FLE A1 → 5. Ça ne marche pas !**, partir de ce que la personne observe
 | Les réparateurs | Identifier la personne à contacter | Venir au présent | Lire un planning et confirmer le métier et l’heure |
 | Les pannes et les problèmes domestiques | Décrire une fuite, une panne de courant ou un problème de serrure | Prendre rendez-vous et prendre note | Remettre un appel à la régie dans l’ordre et noter le rendez-vous |
 
-Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi.
+Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
 
 | Sous-thème A1.6 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose s
 | Les animaux domestiques | Promenade et garde des animaux | Permission et interdiction | Expliquer un passage autorisé et une précaution |
 | Les règles de la classe | Premier cours et prise de parole | Impératif avec tu, vous et nous | Adapter deux consignes à un élève puis au groupe |
 
-Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de l’élève. Chaque dossier propose deux écoutes au choix. Dans le dernier, l’élève doit distinguer l’heure proposée au début de la conversation de celle qui est finalement convenue.
+Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de l’élève. La page pratique propose de lire un emploi du temps, de repérer les lieux sur un plan, de vérifier sa trousse, de comparer des devoirs avec un agenda ou de remplir une demande de carte. Chaque dossier propose deux écoutes au choix. Dans le dernier, l’élève doit distinguer l’heure proposée au début de la conversation de celle qui est finalement convenue.
 
 | Sous-thème A1.7 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
@@ -55,6 +55,8 @@ Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de
 | Le matériel et les consignes | Stylo en panne et prêt de matériel | Quoi, avec quoi, combien de | Emprunter un objet et préciser quand le rendre |
 | Les devoirs et les examens | Cours manqué et révisions | Qui, quoi, pour quand | Vérifier le devoir et organiser une révision |
 | L’inscription et la carte d’étudiant | Demande au secrétariat et retrait de carte | Combien, où, quand, comment | Confirmer le jour, l’heure et le lieu de retrait |
+
+Les dix dossiers A1.6 et A1.7 font chacun douze pages avec le lexique de départ. Pour conserver les exercices en situation et la page pratique, garder les six mots et en ajouter si nécessaire. Si on en retire un, les pages de reconnaissance suivent la nouvelle liste et les deux activités qui dépendent du lexique initial sont retirées. **Rétablir le lexique** les fait réapparaître.
 
 Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.6 et A1.7 en ont chacune cinq. Les 60 parcours proposent 120 lectures et 83 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
