@@ -253,14 +253,14 @@ export function RegistrationPage({ draw, person: p, correction: key }: Props & {
     const badge = <Card><b>Français　·　{p.town}</b>
       <Line label="Prénom" value={key && p.first}/><Line label="Nom de famille" value={key && p.last}/>
     </Card>
-    if (key) return <Sheet part={part} title="Je demande mon badge" correction>
+    if (key) return <Sheet part={part} title={p.title} correction>
       {badge}
       <Step title="Exemple de dialogue">
         <p>A　Élève du cours de français　　B　Accueil</p>
         <Dialogue text={situation.oralModel}/>
       </Step>
     </Sheet>
-    return <Sheet part={part} title="Je demande mon badge">
+    return <Sheet part={part} title={p.title}>
       <p>À deux, jouez la scène du cours de {p.town}. Chacun lit son rôle.</p>
       <Step title="A　Tu arrives au cours.">
         <Identity p={p}/>
