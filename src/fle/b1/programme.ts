@@ -185,7 +185,7 @@ export const programme: Record<keyof typeof situations, LessonB1> = {
     document: 'Message du cabinet pour Dany. Votre rendez-vous de jeudi est avancé de 16 h à 14 h. Apportez votre carte d’assurance et la liste des médicaments que vous prenez. En cas d’empêchement, rappelez le secrétariat dès ce matin.',
     question: 'Dany travaille jusqu’à 15 h. Que doit-il faire maintenant ? Pourquoi ?',
     answer: 'Il doit rappeler le secrétariat ce matin. Son rendez-vous a été avancé et il travaille encore à 14 h.',
-    roles: ['Tu appelles le secrétariat pour un personnage fictif. Explique la difficulté et demande un autre horaire.','Tu proposes vendredi à 10 h. Rappelle les deux choses à apporter et demande une confirmation.'],
+    roles: ['Tu joues le rôle de Dany. Tu travailles jusqu’à 15 h. Explique la difficulté et demande un autre horaire.','Tu proposes vendredi à 10 h. Rappelle les deux choses à apporter et demande une confirmation.'],
     writing: 'Transmets à Dany la réponse du secrétariat et les deux consignes.',
     model: 'Dany, le secrétariat propose vendredi à 10 h. La secrétaire demande si tu es disponible. Elle précise que tu dois apporter ta carte d’assurance et la liste de tes médicaments. Peux-tu confirmer ?',
     check: 'L’heure et les deux documents sont transmis sans erreur.',

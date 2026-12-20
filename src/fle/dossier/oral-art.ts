@@ -2,7 +2,7 @@ import pictures from './oral-art.json'
 
 // Pour chaque personne, positions en pourcentage du centre du portrait
 // et de l’extrémité du trait de légende sur l’illustration originale.
-type Person = [string, number, number, number, number]
+export type Person = [string, number, number, number, number]
 type Art = { src: string, people: [Person, Person] }
 
 export function oralArt(unit: string): Art | undefined {

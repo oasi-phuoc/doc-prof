@@ -1,5 +1,5 @@
 import { lessonB1, routeB1, situationId } from './b1/programme'
-import { dossierSteps, individualVocabulary, stepId } from './dossier/worksheet'
+import { dossierSteps, individualVocabulary, stepId, withRoleCards } from './dossier/worksheet'
 import { chapter, unitFor } from './dossier/parcours'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import type { MathItem, PageConfig } from '@/math/types'
@@ -56,15 +56,18 @@ export function generateFle(page: PageConfig, seed: number): {
 } {
   const activity = fleActivity(page.exerciseType)
   const settings = page.fleDossier
-  if (activity?.lesson === 'B1' && settings?.scenario != null &&
-      (settings.part === 'CE' || settings.part === 'PE' || settings.part === 'PO')) {
-    const title = lessonB1(page.topic)!.title
-    return {title,instruction:'',items:[{
-      layout:'theory',answer:'',noPoints:true,prompt:title,
-      flePage:{typeId:activity.id,variant:seed,dossier:{
-        unit:page.topic,part:settings.part,index:0,count:1,options:settings,
+  const b1 = activity?.lesson === 'B1' && lessonB1(activity.topic)
+  if (b1 && settings && (settings.part === 'PO' ||
+      settings.scenario != null && (settings.part === 'CE' || settings.part === 'PE'))) {
+    const steps = withRoleCards([{part:settings.part, index:0, count:1}], settings)
+    const items = steps.map<MathItem>(step => ({
+      layout:'theory', answer:'', noPoints:true, prompt:b1.title,
+      flePage:{typeId:activity.id, variant:seed, dossier:{
+        ...step, unit:activity.topic, options:settings.draws
+          ? {...settings, draw:settings.draws[stepId(step)] ?? settings.draw} : settings,
       }},
-    }]}
+    }))
+    return {title:b1.title, instruction:'', items}
   }
   if (activity?.kind === 'b1') {
     return { title: activity.label, instruction: '', items: [{

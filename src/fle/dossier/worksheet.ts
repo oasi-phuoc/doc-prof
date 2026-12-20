@@ -31,16 +31,18 @@ export function individualVocabulary(activity: FleActivity): Options | undefined
   return { part:'vocabulaire', view: section === 'Fiche' ? 'match' : 'practice' }
 }
 
+export function withRoleCards(steps: Step[], options: Options) {
+  if (options.oralCards === false || options.scenario != null) return steps
+  return steps.flatMap<Step>(s => s.part === 'PO' && !s.cardSide
+    ? [s, { ...s, cardSide: 'recto' }, { ...s, cardSide: 'verso' }]
+    : [s])
+}
+
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
   const steps = options.step ? [options.step] : plan(lesson, unit, options)
   // Les cartes illustrées correspondent au jeu de rôles de la leçon.
   if (options.training || options.scenario != null || options.view && options.step) return steps
-  if (!options.view) {
-    if (options.oralCards === false || !oralArt(unit)) return steps
-    return steps.flatMap<Step>(s => s.part === 'PO' && !s.cardSide
-      ? [s, { ...s, cardSide: 'recto' }, { ...s, cardSide: 'verso' }]
-      : [s])
-  }
+  if (!options.view) return oralArt(unit) ? withRoleCards(steps, options) : steps
   const selected = steps.filter(s => {
     switch (options.view) {
       case 'practice': return s.practice === 'words'

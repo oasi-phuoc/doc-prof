@@ -135,10 +135,11 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     })
   }
   const oralScenes = read(root, 'docs/grammaire/illustrations-jeux-de-roles.json', {})
-  for (const [unit, { lesson, title, scene }] of Object.entries(oralScenes)) {
-    add('/lib/images/grammaire/fle/roles/' + unit + '.webp', {
-      labels: [title], types: ['Scène'], themes: ['Grammaire', 'FLE ' + lesson.slice(0, 2).toUpperCase()],
-      keywords: ['Production orale', 'Jeu de rôles', scene],
+  for (const [unit, { lesson, title, scene, src }] of Object.entries(oralScenes)) {
+    // Les cartes qui reprennent l’image de la leçon gardent sa légende dans la galerie.
+    add(src ?? '/lib/images/grammaire/fle/roles/' + unit + '.webp', {
+      labels: src ? [] : [title], types: ['Scène'], themes: ['Grammaire', 'FLE ' + lesson.slice(0, 2).toUpperCase()],
+      keywords: ['Production orale', 'Jeu de rôles', src ? title : scene],
     })
   }
   const vocabularyA2 = Object.entries(read(root, 'src/fle/a2/words.json', {})).map(([word, [image]]) => [word, image])

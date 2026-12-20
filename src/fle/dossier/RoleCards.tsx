@@ -3,6 +3,7 @@ import { chapter, type Face } from './parcours'
 import { drawContent } from './draw'
 import { oralArt } from './oral-art'
 import guides from './role-guides.json'
+import { rolePlayB1 } from '../b1/role-plays'
 import './role-cards.css'
 
 type Side = 'recto' | 'verso'
@@ -31,7 +32,8 @@ const openings: Record<string, [string, string]> = {
   'a2-l10': ['Bonjour, j’aimerais donner un vélo. Acceptez-vous les vélos à réparer ?', 'Oui. Dans quel état est votre vélo ?'],
 }
 
-export function rolePlay(lesson: Course, face: Face) {
+export function rolePlay(lesson: Course | 'B1', face: Face) {
+  if (lesson === 'B1') return rolePlayB1(face.unit, face.options.draw)
   const chapterData = chapter(face.unit)
   const art = oralArt(face.unit)
   if (!art || !chapterData) return

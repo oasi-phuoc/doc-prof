@@ -110,7 +110,7 @@ Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et 
 
 ## Imprimer le jeu de rôles
 
-La fiche **Production orale** reste la première page de l’activité. L’annexe ajoute deux pages pour une feuille A4. Elle accompagne les 81 situations des dossiers A1 et les 55 situations des dossiers A2.
+Cette activité existe pour les 81 dossiers A1, les 55 dossiers A2 et les 15 leçons B1. La fiche **Production orale** précède les deux faces de l’annexe à imprimer sur une feuille A4.
 
 1. Dans **Communication**, **choisissez** « Jeu de rôles illustré et cartes à découper ». **Gardez** « Inclure l’annexe à découper » pour voir les cartes. Vous pouvez décocher cette option pour conserver uniquement la fiche.
 2. **Choisissez** « Imprimer les cartes seules ». **Réglez** l’imprimante sur A4, portrait, recto verso et retournement sur le bord long. Depuis un PDF, **sélectionnez** uniquement les deux pages de l’annexe. La première face doit commencer sur une nouvelle feuille.

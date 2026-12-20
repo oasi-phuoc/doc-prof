@@ -80,6 +80,11 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     }
     items.sort((a,b)=>Number(!!b.skill)-Number(!!a.skill))
   }
+  if (courseB1 || first) {
+    const type = types.find(t=>t.kind === 'b1' && t.part === 'task') ?? anchor
+    items.push({id:'roles',label:'Jeu de rôles illustré et cartes à découper',
+      category:'Communication',section:situations,type,options:{part:'PO'}})
+  }
   if (lesson === 'B1' || !first) return items
   const words = block.fleDossier?.words ?? (block.fleVocabulary?.unit === unit ? block.fleVocabulary.words : undefined) ?? vocabulary(lesson,unit)
   const add = (id:string, label:string, category:Category, section:string, options:Options) => {
@@ -129,7 +134,6 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       }
     }
   }
-  add('roles','Jeu de rôles illustré et cartes à découper','Communication',situations,{part:'PO'})
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
   // Le lexique ouvre la partie élève, devant les fiches de travail.
   const rank = (item:FleOption) => item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2

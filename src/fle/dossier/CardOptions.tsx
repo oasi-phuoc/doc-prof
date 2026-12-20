@@ -40,7 +40,7 @@ async function printPair(play: NonNullable<ReturnType<typeof rolePlay>>) {
 }
 
 export function CardOptions({ lesson, unit, options, update }: {
-  lesson: Course, unit: string, options: Options, update: (next: Options) => void
+  lesson: Course | 'B1', unit: string, options: Options, update: (next: Options) => void
 }) {
   const [printing, setPrinting] = useState(false)
   const [error, setError] = useState(false)

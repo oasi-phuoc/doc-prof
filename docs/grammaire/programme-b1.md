@@ -12,6 +12,12 @@ Le fil conducteur est une action à réussir. Les premiers thèmes font raconter
 
 La dernière entrée, **Bibliothèque B1 · Toutes les ressources**, permet de retrouver une ancienne activité, les sélections santé et vie scolaire et la banque complète du niveau.
 
+## Jouer à deux
+
+Dans **Communication → Mises en situation**, choisir **Jeu de rôles illustré et cartes à découper**. Chaque leçon propose un jeu en lien avec son document. Les 20 autres situations de production orale restent dans **Les quatre compétences**.
+
+Utiliser **Imprimer les cartes seules** et suivre les [consignes d’impression recto verso](dossiers-fle.md#imprimer-le-jeu-de-rôles). Poser la carte de situation au centre et distribuer les deux portraits. Chaque personne dispose d’une phrase pour commencer et de quatre consignes. Après un premier échange, inverser les rôles et introduire la contrainte en bas de la fiche. Le corrigé propose un exemple de dialogue en dix répliques.
+
 ## Organiser les 90 minutes
 
 | Durée | Travail | Trace attendue |

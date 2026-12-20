@@ -814,5 +814,109 @@
     "title": "Échanger un horaire",
     "scene": "Alex souhaite travailler vendredi soir à la place de Lou.",
     "sha256Png": "4469282b659a02a27d18457dfdb91b7a886259f6284dc53d2f3efcd88d1859bb"
+  },
+  "b1-l01": {
+    "lesson": "b1-l01",
+    "title": "La légende de la photo",
+    "scene": "Deux anciens camarades regardent une photo de classe retrouvée dans une boîte.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l01-oral.webp",
+    "sha256Png": "a131c98c7abdbf625631149fc06f7de94c184d00c7b0390b68ed60a6ca7715d9"
+  },
+  "b1-l02": {
+    "lesson": "b1-l02",
+    "title": "S’inscrire aux cours du soir",
+    "scene": "Une candidate présente son diplôme au secrétariat de l’école.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l02-oral.webp",
+    "sha256Png": "f058ce272ae87482a0a08b405f890e963af6e69dcfadbdf5ad181ebb3327e297"
+  },
+  "b1-l03": {
+    "lesson": "b1-l03",
+    "title": "Le billet pour Brigue",
+    "scene": "Deux voyageurs essaient d’acheter un billet par carte à un automate.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l03-oral.webp",
+    "sha256Png": "0d54abefde6ebdcb3f91c12c6fe9250333f38cdcc976027d57def3766f151c08"
+  },
+  "b1-l04": {
+    "lesson": "b1-l04",
+    "title": "Une visite avant le train",
+    "scene": "Un touriste montre la brochure du château à son amie qui regarde sa montre.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l04-oral.webp",
+    "sha256Png": "06ff8903775d46a6ba5efd485e9c15cf1ddbc2130afa8bec39e1ba642de4cefc"
+  },
+  "b1-l05": {
+    "lesson": "b1-l05",
+    "title": "Un écran à remplacer",
+    "scene": "Une cliente montre l’écran cassé de son téléphone au réparateur.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l05-oral.webp",
+    "sha256Png": "07d8251a6f01dab8c1f0dbf34e523a2661f03153c74d3e4312b88de15e28053a"
+  },
+  "b1-l06": {
+    "lesson": "b1-l06",
+    "title": "Un emploi à la bibliothèque",
+    "scene": "Un candidat présente son expérience à la personne qui étudie son CV.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l06-oral.webp",
+    "sha256Png": "402a6c42424a04f939b0c9d092516b1a3ee4c81d19668a80a0e283f9a0e9f90d"
+  },
+  "b1-l07": {
+    "lesson": "b1-l07",
+    "title": "Une chambre ou un studio ?",
+    "scene": "Deux personnes discutent de la cuisine à partager en colocation.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l07-oral.webp",
+    "sha256Png": "83304331e65ba3edcb655b515473e43e84915464d5ee7ca0023b026adad6ecbe"
+  },
+  "b1-l08": {
+    "lesson": "b1-l08",
+    "title": "Une salle pour quinze personnes",
+    "scene": "Deux bénévoles vérifient leur agenda et leur budget pour organiser une réunion.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l08-oral.webp",
+    "sha256Png": "90226c0e90d72bd5f331cca3b31fa840bda17942c1b436c327adac26fcb7c1ec"
+  },
+  "b1-l09": {
+    "lesson": "b1-l09",
+    "title": "Déplacer un rendez-vous",
+    "scene": "Dany téléphone à la secrétaire médicale pour déplacer son rendez-vous.",
+    "sha256Png": "1fafe6e53de21d4c56da7330e95c7493e2c736edd60fe3fd9af5dfbc33b408e8"
+  },
+  "b1-l10": {
+    "lesson": "b1-l10",
+    "title": "Une pause sans écran",
+    "scene": "En promenade avec un collègue, Sofia range son téléphone dans son sac.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l10-oral.webp",
+    "sha256Png": "ce61ce372fc5b11c38e59f377710b6baf720d2c188fd3452caad3ec889c95125"
+  },
+  "b1-l11": {
+    "lesson": "b1-l11",
+    "title": "Un repas pour tout le groupe",
+    "scene": "Deux amis consultent le menu et discutent du prix du repas végétarien.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l11-oral.webp",
+    "sha256Png": "ff19694d275c8fc873ea28dc7167113025f9f442cf7d96aac8aac205d0b130cd"
+  },
+  "b1-l12": {
+    "lesson": "b1-l12",
+    "title": "La lampe qui s’éteint",
+    "scene": "Un inventeur montre à une lectrice comment fonctionne une lampe à détecteur de mouvement.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l12-oral.webp",
+    "sha256Png": "5c2c7accb324c182acf409bbb88d604b7943fb7c1d5ddbed7b9b004f5269605a"
+  },
+  "b1-l13": {
+    "lesson": "b1-l13",
+    "title": "La bibliothèque va-t-elle fermer ?",
+    "scene": "Deux personnes comparent un message sur téléphone avec le site de la commune.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l13-oral.webp",
+    "sha256Png": "762ec08ae067201df12e233aad763633c606c0c7ee7f631b4f40310b50573f0e"
+  },
+  "b1-l14": {
+    "lesson": "b1-l14",
+    "title": "La plantation au bord de la rivière",
+    "scene": "Deux bénévoles préparent un jeune arbre et une remorque de vélo pour transporter les outils.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l14-oral.webp",
+    "sha256Png": "07d9b95c0206538b6d19a6e33a7c4a8f9177577197b36848cd9f677840c0b2a0"
+  },
+  "b1-l15": {
+    "lesson": "b1-l15",
+    "title": "Un jardin et des livraisons",
+    "scene": "Une habitante et un commerçant examinent une maquette du jardin partagé et des places de livraison.",
+    "src": "/lib/images/grammaire/fle/parcours/b1-l15-oral.webp",
+    "sha256Png": "bb1243a4552fa104805d24a2eb61063abfedeee0b573bb5835afa13ae7b48d23"
   }
 }

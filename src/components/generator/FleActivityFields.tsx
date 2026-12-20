@@ -3,6 +3,7 @@ import { firstInUnit, fleMenu, type FleOption } from '@/fle/activity-menu'
 import { selectFleOption } from './fle-selection'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { Reglages } from '@/fle/dossier/Reglages'
+import { CardOptions } from '@/fle/dossier/CardOptions'
 import { type Options } from '@/fle/dossier/parcours'
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
 import { lessonBank, exerciseOf, type Draw } from '@/fle/enchante/bank'
@@ -85,6 +86,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     {settings && settings.scenario!=null && ['CE','PO','PE'].includes(settings.part) &&
       <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
     {settings && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} update={configure}/>}
+    {settings && lesson === 'B1' && item.id === 'roles' &&
+      <CardOptions lesson={lesson} unit={activity.topic} options={settings} update={configure}/>}
     {selectedActivity?.use === 'rappel' && <p>Rappel des mots utiles pour décrire une douleur.</p>}
     {selectedActivity?.source.startsWith('vie-scolaire-') && <p>{selectedActivity.type.description}</p>}
     {selectedActivity?.use === 'adaptation' && (selectedActivity.type.id.includes('-co-') ||

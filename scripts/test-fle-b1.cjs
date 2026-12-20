@@ -151,3 +151,66 @@ test('B1 · les 68 choix de grammaire restent associés à la leçon lors de la 
     }
   }
 })
+
+test('B1 · les 15 jeux de rôles associent les portraits, les missions et le dialogue sur les deux faces', () => {
+  const { selectionFor, selectedFlePages } = get('components/generator/fle-selection')
+  const { redrawDossier } = get('fle/dossier/worksheet')
+  const { rolePlay } = get('fle/dossier/RoleCards')
+  const { RolePlayPage } = get('fle/b1/RolePlayPage')
+  const { isFleGuide } = get('fle/folio')
+  const render = (face, correction = false) => renderToStaticMarkup(createElement(RolePlayPage, {face, correction}))
+  const letters = html => [...html.matchAll(/data-letter="([AB])" class="rc-person"/g)].map(m=>m[1])
+  const images = new Set()
+  const gallery = new Map(require('../src/gallery/catalog.generated.json').map(entry => [entry.src, entry]))
+  for (const topic of topics) {
+    const block = {...defaultPage(domain), topic, exerciseType:menu(topic)[0].id}
+    const choose = (source, pick = {id:'roles'}) => selectedFlePages(domain,source,[pick],()=>({}))[0]
+    const page = choose(block)
+    const current = selectionFor(domain,page).current
+    assert.equal(current.id,'roles')
+    assert.equal(current.section,'Mises en situation')
+    const sheets = buildWorksheets([page],42)
+    assert.deepEqual(sheets.map(s=>s.items[0].flePage.dossier.cardSide), [undefined,'recto','verso'])
+    assert.ok(sheets.every(s=>!isFleGuide(s)))
+    const swapped = choose({...page, fleDossier:redrawDossier(page.fleDossier,42,0,'fle:PO-0')})
+    for (const [source, speakers] of [[page,'AB'],[swapped,'BA']]) {
+      const [face,front,back] = generateFle(source,1).items.map(i=>i.flePage.dossier)
+      const play = rolePlay('B1',face)
+      assert.equal(play.speakers,speakers)
+      assert.equal(play.dialogue.length,10)
+      assert.equal(play.situation,programme[topic].document)
+      const image = readFileSync(root+'/public'+play.src)
+      assert.equal(image.toString('ascii',8,16),'WEBPVP8X')
+      assert.ok(image[20] & 0x10)
+      assert.ok(gallery.get(play.src).keywords.includes('Jeu de rôles'))
+      images.add(play.src)
+      const student = render(face)
+      const model = render(face,true)
+      assert.ok(!student.includes('Exemple d’échange') && model.includes('Exemple d’échange'))
+      assert.equal((student.match(/class="fle-line"/g)||[]).length,4)
+      for (const [i,line] of play.dialogue.entries()) {
+        assert.ok(model.includes('<b>'+speakers[i%2]+'　</b>'+line),line)
+      }
+      const recto = render(front), verso = render(back)
+      assert.deepEqual(letters(recto),play.actors.map(a=>a.letter))
+      assert.deepEqual(letters(verso),letters(recto).reverse())
+      assert.equal(recto.split('<img ').length-1,3)
+      for (const actor of play.actors) {
+        assert.equal(actor.task,programme[topic].roles[speakers.indexOf(actor.letter)])
+        assert.ok(student.includes(actor.task) && recto.includes(actor.name))
+        assert.equal(new Set(actor.steps).size,4)
+        assert.ok(verso.includes(actor.cue))
+        const card = verso.split('class="rc-person"').find(s=>s.startsWith(' aria-label="Rôle '+actor.letter))
+        for (const step of actor.steps) assert.ok(card.split('</section>')[0].replace(/<\/?strong>/g,'').includes(step))
+      }
+      assert.equal(render(front,true),recto)
+      assert.equal(render(back,true),verso)
+    }
+    const solo = choose({...page, fleDossier:{...page.fleDossier,oralCards:false}})
+    assert.equal(buildWorksheets([solo],42).length,1)
+    const scenario = choose(page,{id:'PO',scenario:7})
+    assert.equal(selectionFor(domain,scenario).current.id,'PO')
+    assert.equal(buildWorksheets([scenario],42).length,1)
+  }
+  assert.equal(images.size,15)
+})

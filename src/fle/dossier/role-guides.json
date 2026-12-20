@@ -542,5 +542,65 @@
   "a2-l24": [
     ["Proposez de travailler vendredi soir.", "Demandez à Lou de prendre le matin.", "Vérifiez son accord.", "Demandez qui doit confirmer le changement."],
     ["Acceptez le service du matin.", "Vérifiez que votre collègue prend le soir.", "Demandez de prévenir la responsable.", "Rappelez qu’elle doit confirmer par écrit avant mercredi."]
+  ],
+  "fle-b1-l01": [
+    ["Demandez où la photo a été prise.", "Proposez une date à vérifier.", "Demandez ce qui s’était passé juste avant.", "Lisez votre légende et demandez un avis."],
+    ["Montrez où vous êtes sur la photo.", "Précisez le lieu et corrigez la date.", "Racontez la préparation de la fête.", "Proposez un détail à ajouter à la légende."]
+  ],
+  "fle-b1-l02": [
+    ["Expliquez vos horaires de travail.", "Présentez votre formation et votre expérience.", "Demandez si le diplôme original est nécessaire.", "Vérifiez les deux dates importantes."],
+    ["Présentez le cours du soir.", "Renseignez-vous sur le parcours de la candidate.", "Expliquez comment déposer la demande avec un diplôme.", "Précisez les dates et proposez d’envoyer les horaires."]
+  ],
+  "fle-b1-l03": [
+    ["Rappelez l’heure du départ.", "Proposez de passer au guichet.", "Trouvez une autre solution pour payer les deux billets.", "Vérifiez que votre ami est d’accord."],
+    ["Expliquez pourquoi le paiement a échoué.", "Montrez pourquoi le guichet vous ferait manquer le train.", "Demandez une avance et convenez du remboursement.", "Vérifiez la destination et le nombre de billets."]
+  ],
+  "fle-b1-l04": [
+    ["Proposez la visite guidée du château.", "Demandez pourquoi votre amie hésite.", "Calculez l’heure d’arrivée à la gare.", "Mettez-vous d’accord sur une autre visite."],
+    ["Rappelez l’heure du rendez-vous à la gare.", "Expliquez le problème en comptant le trajet à pied.", "Proposez une visite du musée.", "Vérifiez l’heure de départ du musée avec votre ami."]
+  ],
+  "fle-b1-l05": [
+    ["Décrivez la chute du téléphone et les dégâts.", "Demandez le prix avec la pose.", "Vérifiez si le diagnostic est à payer en plus.", "Comparez avec l’occasion et annoncez votre décision."],
+    ["Indiquez le prix du diagnostic.", "Expliquez ce que comprend le devis.", "Précisez comment les 20 francs seront déduits.", "Demandez l’accord de la cliente avant de commander."]
+  ],
+  "fle-b1-l06": [
+    ["Précisez le poste qui vous intéresse.", "Racontez une expérience d’accueil.", "Expliquez comment vous avez aidé une personne en difficulté.", "Indiquez vos disponibilités et fixez un entretien."],
+    ["Interrogez le candidat sur son expérience.", "Demandez un exemple de situation difficile.", "Présentez une tâche à la bibliothèque.", "Proposez un entretien et précisez quoi apporter."]
+  ],
+  "fle-b1-l07": [
+    ["Demandez ce que comprend le loyer de la chambre.", "Calculez le coût avec les charges.", "Présentez le studio et comparez les trajets.", "Justifiez votre préférence."],
+    ["Précisez le montant des charges.", "Expliquez comment vous partagez la cuisine.", "Demandez la durée du trajet depuis le studio.", "Montrez ce que la chambre fait gagner chaque jour."]
+  ],
+  "fle-b1-l08": [
+    ["Rappelez combien de personnes viendront.", "Comparez les salles en tenant compte du budget.", "Confiez la réservation à votre partenaire.", "Répartissez la préparation et le compte rendu."],
+    ["Vérifiez si tout le monde aura une place.", "Proposez de réserver la salle lundi.", "Demandez qui prépare l’ordre du jour.", "Précisez quand vous confirmerez la réservation."]
+  ],
+  "fle-b1-l09": [
+    ["Présentez-vous au téléphone.", "Rappelez les deux horaires annoncés pour jeudi.", "Expliquez que vous travaillez jusqu’à 15 h et demandez un autre horaire.", "Confirmez la nouvelle date et les documents à apporter."],
+    ["Vérifiez que Dany a reçu le message.", "Proposez vendredi à 10 h.", "Indiquez les deux documents à apporter.", "Demandez une confirmation avant de noter le rendez-vous."]
+  ],
+  "fle-b1-l10": [
+    ["Comparez vos pauses de lundi et de mardi.", "Expliquez pourquoi vous devez rester joignable.", "Proposez un essai de trois jours.", "Fixez un moment pour en reparler."],
+    ["Demandez à Sofia ce qu’elle veut changer.", "Expliquez pourquoi vous attendez un appel.", "Suggérez un réglage qui limite les distractions.", "Décidez ensemble comment gérer un appel urgent."]
+  ],
+  "fle-b1-l11": [
+    ["Demandez où votre ami aimerait manger.", "Rappelez le budget et le régime alimentaire.", "Comparez les deux prix avec la boisson.", "Proposez un choix qui convient à tout le groupe."],
+    ["Défendez votre préférence pour le Café du Port.", "Vérifiez si la boisson est comprise.", "Calculez le total et comparez-le au budget.", "Donnez votre avis sur la seconde proposition."]
+  ],
+  "fle-b1-l12": [
+    ["Proposez une démonstration.", "Expliquez ce que détecte le capteur.", "Précisez quand la lumière s’éteint.", "Montrez comment laisser la lampe allumée."],
+    ["Demandez comment allumer la lampe.", "Vérifiez combien de temps elle reste allumée.", "Décrivez le problème quand vous lisez sans bouger.", "Demandez une démonstration et résumez la solution."]
+  ],
+  "fle-b1-l13": [
+    ["Rapportez le message reçu sans date.", "Demandez quelle information est confirmée.", "Vérifiez si vous pouvez emprunter un livre.", "Proposez une correction à envoyer au groupe."],
+    ["Demandez d’où vient le premier message.", "Citez la source officielle et la date.", "Précisez quel espace sera fermé et quand.", "Expliquez quel service restera disponible."]
+  ],
+  "fle-b1-l14": [
+    ["Présentez le résultat de samedi.", "Expliquez pourquoi il reste six arbres à planter.", "Demandez de l’aide pour transporter les outils mercredi.", "Proposez une heure et un lieu de rendez-vous."],
+    ["Demandez si la plantation est terminée.", "Vérifiez quand l’eau sera disponible.", "Proposez votre vélo et expliquez ce que la remorque peut porter.", "Cherchez une deuxième personne et confirmez le rendez-vous."]
+  ],
+  "fle-b1-l15": [
+    ["Présentez le projet avant le vote.", "Expliquez un avantage pour les habitants.", "Demandez combien de places il faut conserver.", "Proposez un partage de l’espace et des horaires."],
+    ["Demandez ce que deviendront les six places.", "Décrivez les besoins des fournisseurs.", "Précisez le nombre de places et les horaires nécessaires.", "Négociez un accord à présenter vendredi."]
   ]
 }

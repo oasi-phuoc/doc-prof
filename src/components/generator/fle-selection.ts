@@ -23,6 +23,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
     ...initial, words, oralCards:block.fleDossier?.oralCards, track:before?.track, advanced:before?.advanced,
+    ...(item.id === 'roles' && before?.part === 'PO' && before.scenario == null &&
+      {draw:before.draw, draws:before.draws}),
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 : before?.scenario ?? before?.track ?? 0}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.ids?.includes(initial.training.ids![0]) &&

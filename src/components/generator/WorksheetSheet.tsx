@@ -8,6 +8,7 @@ import { realMapPlan } from '@/math/real-map-catalog'
 import { fleActivity } from '@/fle/catalog'
 import { EncounterPage } from '@/fle/enchante/EncounterPage'
 import { LessonPage } from '@/fle/b1/LessonPage'
+import { RolePlayPage } from '@/fle/b1/RolePlayPage'
 import { FlePage } from '@/grammaire/theory/fle/FlePage'
 import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { isReadingChartExercise } from '@/math/reading-charts'
@@ -458,9 +459,10 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   if (flePage && activity && (activity.kind === 'page' || activity.kind === 'b1' || flePage.encounter || flePage.dossier)) {
     const source = blocks[0]?.sourceBlockIndex ?? 0
     const dossier = flePage.dossier
-    if (dossier?.cardSide && activity.lesson!=='B1') return <Root className={rootClass+' is-fle-page is-fle-card'}
+    if (dossier?.cardSide) return <Root className={rootClass+' is-fle-page is-fle-card'}
       data-worksheet-domain={page.domain} data-worksheet-config={page.configIndex} data-worksheet-questions={1}>
-      <Dossier lesson={activity.lesson} face={dossier} correction={mode==='answers'}/>
+      {activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode==='answers'}/>
+        : <Dossier lesson={activity.lesson} face={dossier} correction={mode==='answers'}/>}
     </Root>
     const guide = isFleGuide(page)
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
@@ -480,6 +482,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       <FleContent>
       {dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
+        : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
         : activity.kind === 'b1' ? <LessonPage activity={activity} correction={mode === 'answers'}/>
         : flePage.dossier && activity.lesson !== 'B1' ? <Dossier lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
