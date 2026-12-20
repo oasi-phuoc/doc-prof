@@ -14,5 +14,13 @@
       "Le dîner": "/lib/images/fle/dossier/restaurant-atlantique-service-du-diner.webp",
       "Le petit déjeuner": "/lib/images/fle/dossier/restaurant-atlantique-service-du-petit-dejeuner.webp"
     }
+  },
+  "tcf-gram-co-boulangerie-piste127-extrait-1": {
+    "enonce": "Pour combien de personnes est-ce que le client demande une tarte au citron ?",
+    "images": {
+      "Pour six personnes": "/lib/images/fle/dossier/tarte-citron-six-parts.webp",
+      "Pour deux personnes": "/lib/images/fle/dossier/tarte-citron-deux-parts.webp",
+      "Pour huit personnes": "/lib/images/fle/dossier/tarte-citron-huit-parts.webp"
+    }
   }
 }

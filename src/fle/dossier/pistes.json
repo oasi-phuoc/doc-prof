@@ -243,6 +243,16 @@
   ],
   "a1-l12": [
     [
+      "tcf-gram-co-boulangerie-piste127-extrait-1",
+      "/lib/audio/grammaire/co/boulangerie/piste127.mp3"
+    ],
+    [
+      "tcf-gram-co-communication-progressive-a1-002-extrait-1",
+      "/lib/audio/grammaire/co/communication-progressive-a1/piste-002-extrait-1.mp3"
+    ]
+  ],
+  "recette": [
+    [
       "tcf-a1j-s1-co-3",
       "/lib/audio/tcf/co/maison/la-recette-1.mp3"
     ]
