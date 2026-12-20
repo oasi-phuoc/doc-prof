@@ -3677,6 +3677,153 @@
         "A1",
         "A2"
       ]
+    },
+    "un balcon": {
+      "text": "un balcon",
+      "src": "/lib/audio/vocabulaire/fle/7b736998a174a813-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8L2gRxtgIlvnj8deKvta",
+      "sha256": "7b736998a174a81364416ae4dd91490df0cc82e2b62bd492ccef739a445f9ee0",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une cabane": {
+      "text": "une cabane",
+      "src": "/lib/audio/vocabulaire/fle/c94ab37695dfad41-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8jW8PV0lFduUTiddBsCp",
+      "sha256": "c94ab37695dfad41456526dba64554b09114304ef63d79d12ee48a2e0da56d65",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un jardin": {
+      "text": "un jardin",
+      "src": "/lib/audio/vocabulaire/fle/f881b4fac0694900-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9xJdNUMlkLPsrAwkd4Am",
+      "sha256": "f881b4fac069490049394aa5ea58dddec2e0cb480b3c67225047080e70ee9f33",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un salon": {
+      "text": "un salon",
+      "src": "/lib/audio/vocabulaire/fle/cdb4fb6476f0d866-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HAb9SKSjzhPT9b8y1Nbi",
+      "sha256": "cdb4fb6476f0d866f8f186656192e89fcf9e11d5445c504bb52ffba88b560bb8",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une ferme": {
+      "text": "une ferme",
+      "src": "/lib/audio/vocabulaire/fle/895fede8cb9d5ca9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LwKA1HRbhXLxC0m3bshh",
+      "sha256": "895fede8cb9d5ca920abbac333dd8ff7a68e56976d229989a4de7a846697c33c",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une terrasse": {
+      "text": "une terrasse",
+      "src": "/lib/audio/vocabulaire/fle/2eea4d6cb9983da9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fvwTpZds5SSlaeTlns3R",
+      "sha256": "2eea4d6cb9983da9e81f1f6c2b38817723d1f760a169f10eecb32b1bd0f0ef25",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une chambre": {
+      "text": "une chambre",
+      "src": "/lib/audio/vocabulaire/fle/b36f3dab45171f66-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gF4xiCvgeyH3LCf1iyaK",
+      "sha256": "b36f3dab45171f66a5a902bfb8ab47669d7dc3b9ad16167ef9ad9de09eb6dc82",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une salle de bains": {
+      "text": "une salle de bains",
+      "src": "/lib/audio/vocabulaire/fle/2f165b62b9fe97ef-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jT1tdsLFT7vVsbWDnxQb",
+      "sha256": "2f165b62b9fe97ef30d63e84ce5d85e3b2c4ec66db9fa6e8abd9250dc13036b8",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un garage": {
+      "text": "un garage",
+      "src": "/lib/audio/vocabulaire/fle/4fe0bfe406d5bdbd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "r7Rgrr7B2W7OpgiR0pRA",
+      "sha256": "4fe0bfe406d5bdbd60ef6a1eb6a78b92f40f583ebe59ad38e9ac853b2061a55e",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une cuisine": {
+      "text": "une cuisine",
+      "src": "/lib/audio/vocabulaire/fle/77baa2a86f1e8523-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "uSfKhFHqK8qroTZpg1y8",
+      "sha256": "77baa2a86f1e8523df3c4b91ec193137b6f81dec2ca33a36ae66025c0d147889",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
