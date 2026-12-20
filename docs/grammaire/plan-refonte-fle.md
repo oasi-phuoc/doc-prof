@@ -4,7 +4,7 @@
 
 [Parcours de vocabulaire A1 et catalogue des 50 exercices](vocabulaire-a1.md)
 
-[Parcours de grammaire FLE A1 et catalogue des 14 exercices](exercices-fle-a1.md)
+[Parcours de grammaire FLE A1 et plan des 81 sous-thèmes](exercices-fle-a1.md)
 
 ## Ordre actuel du générateur
 
