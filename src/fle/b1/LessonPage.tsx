@@ -2,7 +2,14 @@ import type { FleActivity } from '../catalog'
 import { WordCards } from '../dossier/WordCards'
 import { cards } from '../dossier/a2/model'
 import { lessonB1 } from './programme'
+import scenes from './dossier-images.json'
 import './lesson.css'
+
+function Scene({ topic, kind }: { topic: string, kind: 'oral' | `grammaire-${number}` }) {
+  const lesson = topic.slice(4) as keyof typeof scenes
+  const images: Record<string, string> = scenes[lesson]
+  return <img src={`/lib/images/grammaire/fle/parcours/${lesson}-${kind}.webp`} alt={images[kind]}/>
+}
 
 function Response({ correction, text, lines }: { correction: boolean, text: string, lines: number }) {
   return correction ? <p className="fd-key">{text}</p> :
@@ -52,9 +59,14 @@ export function LessonPage({ activity, correction }: {
         const [name, rule, phrase, answer, example] = points[activity.index]
         return <>
           <h2>{name}</h2>
-          <section><h3>Observe</h3><p className="fd-note">
-            {example.split(/\[([^\]]+)\]/).map((text,i) => i%2 ? <b key={i}>{text}</b> : text)}
-          </p></section>
+          <section><h3>Observe</h3>
+            <div className="fle-dossier-scene">
+              <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>
+              <p className="fd-note">
+                {example.split(/\[([^\]]+)\]/).map((text,i) => i%2 ? <b key={i}>{text}</b> : text)}
+              </p>
+            </div>
+          </section>
           <section><h3>À retenir</h3><p>{rule}</p></section>
           <section><h3>Complète la phrase</h3><p>{phrase}</p>
             <Response correction={correction} text={answer} lines={2}/></section>
@@ -71,7 +83,11 @@ export function LessonPage({ activity, correction }: {
         <section><p>{lesson.question}</p>
           <Response correction={correction} text={lesson.answer} lines={2}/></section>
         <section><h3>Jouez la scène à deux. Changez de rôle.</h3>
-          {lesson.roles.map((role,i) => <p key={role}><b>{i ? 'B' : 'A'}　</b>{role}</p>)}</section>
+          <div className="fle-dossier-scene">
+            <Scene topic={activity.topic} kind="oral"/>
+            <div>{lesson.roles.map((role,i) => <p key={role}><b>{i ? 'B' : 'A'}　</b>{role}</p>)}</div>
+          </div>
+        </section>
         <section><h3>{lesson.writing}</h3>
           <Response correction={correction} text={'Exemple de réponse. ' + lesson.model} lines={5}/></section>
         <p className="b1-check">□ {lesson.check}</p>

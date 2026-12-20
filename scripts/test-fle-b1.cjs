@@ -90,6 +90,36 @@ test('B1 · les fiches élève et corrigé se distinguent, les cartes ont un Web
   }
 })
 
+test('B1 · une scène WebP transparente par jeu de rôles et par notion, sur les deux fiches', () => {
+  const scenes = require('../src/fle/b1/dossier-images.json')
+  const gallery = new Map(require('../src/gallery/catalog.generated.json').map(entry => [entry.src, entry]))
+  const paths = new Set()
+  for (const topic of topics) {
+    const lesson = topic.slice(4)
+    const activities = menu(topic).filter(t => t.kind === 'b1' && ['task','point'].includes(t.part))
+    assert.equal(activities.length, programme[topic].points.length + 1)
+    for (const activity of activities) {
+      const kind = activity.part === 'task' ? 'oral' : 'grammaire-' + (activity.index + 1)
+      const src = '/lib/images/grammaire/fle/parcours/' + lesson + '-' + kind + '.webp'
+      const alt = scenes[lesson][kind]
+      assert.ok(alt?.trim(), src)
+      for (const correction of [false,true]) {
+        const html = renderToStaticMarkup(createElement(LessonPage,{activity,correction}))
+        const images = html.match(/<img [^>]+>/g) ?? []
+        assert.equal(images.length, 1, src)
+        assert.ok(images[0].includes(`src="${src}"`) && images[0].includes(`alt="${alt}"`), src)
+      }
+      const data = readFileSync(root + '/public' + src)
+      assert.equal(data.toString('ascii',8,16), 'WEBPVP8X', src)
+      assert.ok(data[20] & 0x10, src)
+      assert.equal(gallery.get(src)?.label, alt, src)
+      assert.ok(gallery.get(src).themes.includes('FLE B1'), src)
+      paths.add(src)
+    }
+  }
+  assert.equal(paths.size, 37)
+})
+
 test('B1 · génération par thème, sélection conservée et quatre situations distinctes', () => {
   for (const topic of topics) {
     const type = menu(topic).find(t=>t.skill==='CO')
