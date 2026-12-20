@@ -5259,6 +5259,150 @@
         "A1",
         "A2"
       ]
+    },
+    "un examen": {
+      "text": "un examen",
+      "src": "/lib/audio/vocabulaire/fle/1df6adc1244c6b4b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7ybaJ6D3e6UFmqPcm1H3",
+      "sha256": "1df6adc1244c6b4b7d78fa257ff77f0b09dd69ebce48d727738319fc44dd10ff",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une signature": {
+      "text": "une signature",
+      "src": "/lib/audio/vocabulaire/fle/18ded36e3bf1418f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9jJMMreTLLKlc86Ube2i",
+      "sha256": "18ded36e3bf1418fe223474433de745c182b2b71b3c5e4f820a91316d2d3590e",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un dictionnaire": {
+      "text": "un dictionnaire",
+      "src": "/lib/audio/vocabulaire/fle/fe5f4c2610e4ed1a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AsNm5TWfCOkLFeh0WWtp",
+      "sha256": "fe5f4c2610e4ed1a7ee9513ba8ae89b05f7879d351892678476a59c114927391",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un ordinateur portable": {
+      "text": "un ordinateur portable",
+      "src": "/lib/audio/vocabulaire/fle/79f77a8aca5be64f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GzSfDpDzAoEHdPSNsedn",
+      "sha256": "79f77a8aca5be64f9513c99ad96d3535f65c0bf18f756cf5c91963f82294c3d7",
+      "credits": 22,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un surligneur": {
+      "text": "un surligneur",
+      "src": "/lib/audio/vocabulaire/fle/832432eab96daf81-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HwnQEuzBBRJsq0U0YDNR",
+      "sha256": "832432eab96daf81c6961aa600fea3747100d591af83d6b090c8bc3eb7e0dcd3",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "des devoirs": {
+      "text": "des devoirs",
+      "src": "/lib/audio/vocabulaire/fle/c932e9b606f8c245-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JvHhlcDht1kU9A9Q7NQH",
+      "sha256": "c932e9b606f8c245fc04265f7582a48a489240c99852473fdd63f0f1b64e6741",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un petit déjeuner": {
+      "text": "un petit déjeuner",
+      "src": "/lib/audio/vocabulaire/fle/463c3983ab35ab6d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Stsk68kiTLczNrsw0rYA",
+      "sha256": "463c3983ab35ab6d3c5797785dc676f2f66ab0a2d4ccf80bde4fa7dbc4835fd8",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un réveil": {
+      "text": "un réveil",
+      "src": "/lib/audio/vocabulaire/fle/2166891db997709e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VwbW2gGm4x2qVNCpfU0S",
+      "sha256": "2166891db997709e9654f899382d803f9b15a9cf44fadff185e4e7acf3b5c8fe",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un guichet": {
+      "text": "un guichet",
+      "src": "/lib/audio/vocabulaire/fle/f015d70a66a7042a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YodinbaldSjwUpw8dU0h",
+      "sha256": "f015d70a66a7042a92ee4aa0c3bedc186f75bf0e5be5f68407e14e0e97c5d67f",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une règle": {
+      "text": "une règle",
+      "src": "/lib/audio/vocabulaire/fle/546bc517cc380f9f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jSuoVhVusifPsikmRYHE",
+      "sha256": "546bc517cc380f9f1d767b2ed63103bc332b63bf79399bea3717c1946af09a50",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
