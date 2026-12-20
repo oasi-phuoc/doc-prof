@@ -62,5 +62,9 @@
   "garde": {"goal": "Conjuguer devoir suivi de l’infinitif", "changes": [["Je dois appeler.", "Nous", "Nous devons appeler."], ["Vous devez sonner.", "Elle", "Elle doit sonner."]]},
   "a1-l15": {"goal": "Conjuguer aller au présent", "changes": [["Je vais à la gare.", "Ils", "Ils vont à la gare."], ["Tu vas au parc.", "Nous", "Nous allons au parc."]]},
   "itineraire": {"goal": "Adapter l’impératif pour guider", "changes": [["Tourne à droite.", "vous", "Tournez à droite."], ["Allez tout droit.", "tu", "Va tout droit."]]},
-  "lieuxVille": {"goal": "Choisir au ou à la", "changes": [["Je vais au marché.", "poste", "Je vais à la poste."], ["On va à la banque.", "parc", "On va au parc."]]}
+  "lieuxVille": {"goal": "Choisir au ou à la", "changes": [["Je vais au marché.", "poste", "Je vais à la poste."], ["On va à la banque.", "parc", "On va au parc."]]},
+  "a1-l16": {"goal": "Accorder quel avec le nom du trajet", "changes": [["Quel train arrive ?", "voies, sont libres", "Quelles voies sont libres ?"], ["Quelle ligne est directe ?", "trains", "Quels trains sont directs ?"]]},
+  "billets": {"goal": "Accorder quel dans une demande", "changes": [["Quel billet voulez-vous ?", "carte", "Quelle carte voulez-vous ?"], ["Quelle zone traversez-vous ?", "pluriel", "Quelles zones traversez-vous ?"]]},
+  "voiture": {"goal": "Interroger sur le véhicule ou la place", "changes": [["Quel parking choisis-tu ?", "voiture", "Quelle voiture choisis-tu ?"], ["Quelle place est libre ?", "pluriel", "Quelles places sont libres ?"]]},
+  "autocar": {"goal": "Accorder quel au pluriel", "changes": [["Quel arrêt est prévu ?", "pluriel", "Quels arrêts sont prévus ?"], ["Quelles villes visite-t-on ?", "singulier", "Quelle ville visite-t-on ?"]]}
 }
