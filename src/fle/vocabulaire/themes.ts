@@ -1,6 +1,10 @@
 import { card, illustrated } from './cartes'
 import { units } from '../dossier/a1'
 
+function clock(label: string, id: string) {
+  return card(label, 'heure-horloge/' + id)
+}
+
 const letterBox = card('la boîte aux lettres', 'argent-administration/boîte-aux-lettres')
 const corridor = card('le couloir', 'maison/couloir')
 const book = card('le livre', 'ecole-bureau/livre')
@@ -14,6 +18,7 @@ const library = card('la bibliothèque', 'tcf/co/bg/bibliotheque', 'loisirs/bibl
 // Les six premières cartes alimentent la fiche et les exercices en situation.
 // Les suivantes sont disponibles dans le sélecteur du même sous-thème.
 export const thematicUnits = {
+  'fle-a1-l03': ['dateInvitation', 'heureInvitation', 'buffet', 'a1-l03'],
   'fle-a1-l04': ['adresse', 'logements', 'a1-l04'],
   'fle-a1-l05': ['a1-l05', 'reparateurs', 'pannes'],
   'fle-a1-l06': ['a1-l06', 'qualites', 'voisinage', 'animaux', 'vieClasse'],
@@ -36,6 +41,66 @@ type Theme = { title: string, cards: ReturnType<typeof card>[] }
 
 export const themes: Record<Unit, Theme> = {
   ...units,
+  dateInvitation: {
+    title: 'Les jours et la date',
+    cards: [
+      card('le calendrier', 'temps-calendrier/calendrier'),
+      card('le jour', 'temps-calendrier/jour'),
+      card('la semaine', 'temps-calendrier/semaine'),
+      card('le week-end', 'temps-calendrier/week-end'),
+      card('le mois', 'temps-calendrier/mois'),
+      card('l’année', 'temps-calendrier/année'),
+      card('le matin', 'temps-calendrier/matin'),
+      card('l’après-midi', 'temps-calendrier/après-midi'),
+      card('le soir', 'temps-calendrier/soir'),
+      card('la nuit', 'temps-calendrier/nuit'),
+    ],
+  },
+  heureInvitation: {
+    title: 'L’heure du rendez-vous',
+    cards: [
+      clock('huit heures', 'huit-heures'),
+      clock('dix heures', 'dix-heures'),
+      clock('deux heures et demie', 'deux-heures-et-demie'),
+      clock('cinq heures dix', 'cinq-heures-dix'),
+      clock('huit heures quinze', 'huit-heures-quinze'),
+      clock('neuf heures quarante-cinq', 'neuf-heures-quarante-cinq'),
+      clock('une heure', 'une-heure'),
+      clock('six heures vingt', 'six-heures-vingt'),
+      clock('sept heures trente', 'sept-heures-trente'),
+      clock('douze heures', 'douze-heures'),
+    ],
+  },
+  buffet: {
+    title: 'Le buffet',
+    cards: [
+      card('la baguette', 'aliments/baguette'),
+      card('le sandwich', 'aliments/sandwich'),
+      card('la salade composée', 'aliments/salade-composée'),
+      card('la tarte', 'desserts/tarte'),
+      card('le jus d’orange', 'boissons/jus-d-orange'),
+      card('l’eau gazeuse', 'boissons/eau-gazeuse'),
+      card('le biscuit', 'desserts/biscuit'),
+      card('le croissant', 'aliments/croissant'),
+      card('la grenadine', 'boissons/grenadine'),
+      card('le chocolat', 'desserts/chocolat'),
+    ],
+  },
+  'a1-l03': {
+    title: 'Les invitations',
+    cards: [
+      card('l’invitation', 'ecole-bureau/invitation', 'inviter/invitation'),
+      card('la fête', 'temps-calendrier/fête'),
+      card('l’anniversaire', 'temps-calendrier/anniversaire'),
+      card('le pique-nique', 'loisirs/pique-nique'),
+      card('le barbecue', 'loisirs/barbecue'),
+      card('le restaurant', 'ville/restaurant'),
+      card('le parc', 'ville/parc'),
+      card('la musique', 'musique/musique'),
+      card('la danse', 'loisirs/danse'),
+      card('la boîte de chocolats', 'desserts/boite-de-chocolats'),
+    ],
+  },
   adresse: {
     title: 'L’adresse', cards: [
       card('la rue', 'ville/rue'),

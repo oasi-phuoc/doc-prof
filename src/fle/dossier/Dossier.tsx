@@ -1,4 +1,8 @@
 import type { Course } from '@/grammaire/theory/fle/course'
+import { isTask, tasks } from './pratique'
+import { Support } from './Support'
+import { InvitationTask } from './InvitationTask'
+import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { chapter, parts, vocabulary, type Face, type Word } from './parcours'
@@ -86,7 +90,17 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
       </> : <><h2>Les mots à apprendre</h2><Cards list={list} words={words} exercise={false} correction={false}/></>
       case 'vocabulaire':
-        if (face.application) return <HomeTask unit={face.application} correction={correction}/>
+        if (face.application) {
+          if (isInvitationUnit(face.application)) return <InvitationTask unit={face.application} correction={correction}/>
+          if (!isTask(face.application)) return <HomeTask unit={face.application} correction={correction}/>
+          const task = tasks[face.application]
+          return <>
+            <h2>{task.title}</h2>
+            <p>{task.instruction}</p>
+            <Support task={task} words={words}/>
+            <Questions rows={task.questions} correction={correction}/>
+          </>
+        }
         return list.length ? <>
         <h2>Je retrouve les mots</h2><Cards list={list} words={words} exercise correction={correction}/>
         <section><h3>À deux</h3><p>Montre une image ou un indice. Ton partenaire dit le mot puis l’emploie dans une phrase. Changez de rôle.</p></section>

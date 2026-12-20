@@ -20,6 +20,15 @@ Dans **FLE A1 → 2. C’est qui ?**, choisir l’un des trois parcours ci-desso
 | Le portrait | Traits du visage et signes distinctifs | Être, avoir et porter | Demander des indices pour reconnaître quelqu’un à la gare |
 | Les vêtements et les accessoires | Sac oublié au vestiaire, vêtements et couleurs | Porter et l’accord des couleurs | Décrire le contenu d’un sac pour le récupérer |
 
+Dans **FLE A1 → 3. Je vous invite.**, partir d’une fête à organiser. Les quatre sous-thèmes peuvent être travaillés séparément. Les six mots de départ donnent un dossier de douze pages. Chaque sous-thème propose deux écoutes au choix.
+
+| Sous-thème A1.3 | Situation et lexique | Point de langue | Tâche pratique |
+| --- | --- | --- | --- |
+| Les jours et la date | Trouver un jour libre en commun | Travailler au présent et dire la date | Compléter un calendrier et reporter une fête |
+| L’heure du rendez-vous | Arriver avant le début du spectacle | Il est… et rendez-vous à… | Lire les deux aiguilles sur quatre cadrans |
+| Le buffet | Proposer un plat ou une boisson | Apporter et partager au présent | Classer les produits et compléter le buffet |
+| Les invitations | Remercier, accepter ou proposer une autre date | Ne… pas et n’… pas | Distinguer un accord, un refus et une réponse en attente |
+
 Dans **FLE A1 → 4. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les six mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Si on retire un mot de départ, les deux activités qui utilisent la liste complète disparaissent. Les pages de reconnaissance suivent la sélection.
 
 | Sous-thème A1.4 | Situation et lexique | Point de langue | Tâche pratique |
@@ -36,7 +45,7 @@ Dans **FLE A1 → 5. Ça ne marche pas !**, partir de ce que la personne observe
 | Les réparateurs | Identifier la personne à contacter | Venir au présent | Lire un planning et confirmer le métier et l’heure |
 | Les pannes et les problèmes domestiques | Décrire une fuite, une panne de courant ou un problème de serrure | Prendre rendez-vous et prendre note | Remettre un appel à la régie dans l’ordre et noter le rendez-vous |
 
-Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi.
+Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
 
 | Sous-thème A1.6 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
@@ -46,7 +55,7 @@ Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose s
 | Les animaux domestiques | Promenade et garde des animaux | Permission et interdiction | Expliquer un passage autorisé et une précaution |
 | Les règles de la classe | Premier cours et prise de parole | Impératif avec tu, vous et nous | Adapter deux consignes à un élève puis au groupe |
 
-Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de l’élève. Chaque dossier propose deux écoutes au choix. Dans le dernier, l’élève doit distinguer l’heure proposée au début de la conversation de celle qui est finalement convenue.
+Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de l’élève. La page pratique propose de lire un emploi du temps, de repérer les lieux sur un plan, de vérifier sa trousse, de comparer des devoirs avec un agenda ou de remplir une demande de carte. Chaque dossier propose deux écoutes au choix. Dans le dernier, l’élève doit distinguer l’heure proposée au début de la conversation de celle qui est finalement convenue.
 
 | Sous-thème A1.7 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
@@ -55,6 +64,8 @@ Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de
 | Le matériel et les consignes | Stylo en panne et prêt de matériel | Quoi, avec quoi, combien de | Emprunter un objet et préciser quand le rendre |
 | Les devoirs et les examens | Cours manqué et révisions | Qui, quoi, pour quand | Vérifier le devoir et organiser une révision |
 | L’inscription et la carte d’étudiant | Demande au secrétariat et retrait de carte | Combien, où, quand, comment | Confirmer le jour, l’heure et le lieu de retrait |
+
+Les dix dossiers A1.6 et A1.7 font chacun douze pages avec le lexique de départ. Pour conserver les exercices en situation et la page pratique, garder les six mots et en ajouter si nécessaire. Si on en retire un, les pages de reconnaissance suivent la nouvelle liste et les deux activités qui dépendent du lexique initial sont retirées. **Rétablir le lexique** les fait réapparaître.
 
 Pour **A1.10 à A1.20**, choisir l’une des deux situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
 
@@ -74,7 +85,7 @@ Pour **A1.10 à A1.20**, choisir l’une des deux situations de la leçon. Chaqu
 
 Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Pour les 38 extraits de ces dossiers, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.6 et A1.7 en ont chacune cinq. Les 71 parcours proposent 142 lectures et 110 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6 et A1.7 en ont chacune cinq. Les 74 parcours proposent 148 lectures et 117 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 
@@ -100,5 +111,5 @@ Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1
 - Dans [parcours.ts](../../src/fle/dossier/parcours.ts), préciser le rattachement de chaque activité au sous-thème, son lexique et les étapes. Réutiliser la même clé dans le menu, la génération, le guide, le corrigé et le bilan. Ajouter les situations du sous-thème dans [debut.ts](../../src/fle/dossier/debut.ts) et y déclarer les clés dans `subthemes` selon le modèle A1.1 ou A1.2. Dans le sélecteur de mots, vérifier les groupes proposés pour le sous-thème. Ne pas faire hériter une activité d’un autre sous-thème par défaut.
 - Rédiger les tâches et les réponses des deux niveaux dans [ecrits.ts](../../src/fle/dossier/ecrits.ts) ou référencer un document déjà validé dans la banque. Dans [pistes.json](../../src/fle/dossier/pistes.json), conserver l’identifiant TCF et le chemin de chaque extrait. [ecoutes.ts](../../src/fle/dossier/ecoutes.ts) retrouve le support et ses questions dans la banque. Le rang d’une piste dans les résultats de recherche peut changer. Répartir les bonnes réponses entre les différentes positions et garder le même ordre sur la fiche et son corrigé.
 - Avant publication, générer chaque sous-thème depuis plusieurs activités. Vérifier la première et la dernière page, l’absence de contenus étrangers, les deux niveaux, les quatre compétences et les réponses. Ajouter un septième mot, changer son image, relancer la génération et le retirer. Essayer la lecture, l’impression, les liens du PDF et les pages de corrigé. Contrôler les débordements sur A4 et les images sur fond clair, sombre et en niveaux de gris.
-- Exécuter `node --test scripts/test-grammar-fle.cjs`, puis `node tests/grammar/fle-dossier.mjs`, `node tests/grammar/fle-family.mjs` et `node tests/grammar/fle-themes.mjs` et `node tests/grammar/fle-habitat.mjs` avec le serveur de développement sur le port 5183. Relancer TypeScript et la compilation de production.
+- Exécuter `node --test scripts/test-grammar-fle.cjs`, puis `node tests/grammar/fle-dossier.mjs`, `node tests/grammar/fle-family.mjs`, `node tests/grammar/fle-themes.mjs` et `node tests/grammar/fle-invitations-habitat.mjs` avec le serveur de développement sur le port 5183. Relancer TypeScript et la compilation de production.
 - Mettre à jour le plan de refonte et les contrôles du thème. À chaque thème terminé, créer un commit dédié, pousser sur `origin/main` et comparer la référence distante au commit publié.

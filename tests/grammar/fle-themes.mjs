@@ -117,7 +117,10 @@ try {
       await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
       await click('Générer')
       await step('bilan').first().waitFor()
-      assert.equal(await sheets.count(),11)
+      const application = lesson.startsWith('6.') || lesson.startsWith('7.')
+      assert.equal(await sheets.count(), application ? 12 : 11)
+      assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
+      await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))
       assert.ok(await sheets.evaluateAll((els,key) => els.every(el => el.dataset.unit === key),unit))
       await step('lexique').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))
       assert.equal(await step('lexique').locator('.fle-listen a').count(),6)
@@ -138,6 +141,12 @@ try {
       await click('Retirer ' + extra)
       assert.equal(await step('lexique').count(),1)
       await click('Activités individuelles')
+      if (unit === 'inscription') {
+        await pick('Partie','Communication')
+        await click('Dossier du sous-thème')
+        await step('bilan').first().waitFor()
+        assert.equal(await step('guide').getAttribute('data-unit'),unit)
+      }
       console.log(lesson,title,'OK')
     }
     assert.deepEqual(errors,[])

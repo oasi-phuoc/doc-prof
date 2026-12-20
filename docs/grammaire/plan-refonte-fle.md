@@ -427,6 +427,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 ### 3. Je vous invite.
 
+**Dossiers dans le générateur** — [Les jours et la date, l’heure du rendez-vous, le buffet, les invitations](dossiers-fle.md). Partir d’une fête de classe. Faire choisir le jour sur le calendrier, vérifier l’heure sur un cadran, répartir les plats et confirmer les présences.
+
 **Les invitations** · `a1-l03` · Sommaire A1 p. 1 (imprimée 4) · Leçon annoncée p. 23–28 · [Guide, p. 9–11](programme-fle-guides.pdf#page=9) · [Situation, p. 3](fiches-fle-eleves.pdf#page=3)
 
 **Présentation** — Une voisine organise un buffet. La salle ferme plus tôt que prévu.

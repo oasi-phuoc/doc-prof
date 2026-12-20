@@ -75,6 +75,10 @@
     [
       "delf-a1-2022-co-ex1-02",
       "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_02-1.mp3"
+    ],
+    [
+      "tcf-ss-a1-s3-co-1",
+      "/lib/audio/tcf/co/fetes/22-invitation-apéro-à-la-maison.mp3"
     ]
   ],
   "a1-l04": [
@@ -579,6 +583,36 @@
     [
       "tcf-ss-a1-s41-co-2",
       "/lib/audio/tcf/co/vie-quotidienne/sos-depannage-j-ecoute-1.mp3"
+    ]
+  ],
+  "dateInvitation": [
+    [
+      "tcf-ss-a1-s8-co-4",
+      "/lib/audio/tcf/co/fetes/15-invitation-sortie-avec-l-école.mp3"
+    ],
+    [
+      "tcf-ss-a1-s13-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/salut-c-est-lea.mp3"
+    ]
+  ],
+  "heureInvitation": [
+    [
+      "tcf-a1-s4-co-1",
+      "/lib/audio/tcf/co/loisirs/le-pique-nique.mp3"
+    ],
+    [
+      "tcf-ss-a1-s8-co-2",
+      "/lib/audio/tcf/co/travail/01-travail-répondeur-planning-du-jour.mp3"
+    ]
+  ],
+  "buffet": [
+    [
+      "tcf-ss-a1-s7-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/l-anniversaire-chanez-lieu-samedi.mp3"
+    ],
+    [
+      "tcf-a1j-s2-co-5",
+      "/lib/audio/tcf/co/fetes/18-fêtes-chez-Elise.mp3"
     ]
   ]
 }

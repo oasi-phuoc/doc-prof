@@ -4,6 +4,8 @@ import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
 import { classList } from '../vocabulaire/identite'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { portrait } from '../vocabulaire/famille'
+import { isTask, type PracticeUnit } from './pratique'
+import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 
@@ -17,7 +19,7 @@ export type Part = keyof typeof parts
 export type Options = {
   part: Part | 'all', advanced?: boolean, track?: number, words?: Word[],
 }
-export type Step = { part: Part, index: number, count: number, application?: HomeUnit }
+export type Step = { part: Part, index: number, count: number, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 export function unitTitles(topic: string) {
   return subthemes[topic as keyof typeof subthemes]?.map(key => [key, intro[key].title] as const)
@@ -26,6 +28,8 @@ export function unitTitles(topic: string) {
 export function unitFor(activity: FleActivity) {
   if (activity.lesson === 'B1') return ''
   if (activity.kind === 'page' && isThemePage(activity.page)) return themeActivity(activity.page).unit
+  if (activity.lesson.id === 'a1-l03' && activity.category === 'Grammaire' &&
+    activity.kind !== 'skill' && activity.sheet.id === 'a1-l03-1') return 'buffet'
   if (activity.lesson.id === 'a1-l05') {
     if (activity.category === 'Communication') return 'pannes'
     if (activity.kind !== 'skill' && activity.category === 'Grammaire') {
@@ -53,8 +57,13 @@ export function dossierActivity(topic: string, id: string) {
   const native = fleActivity(id)
   if (native || !id.startsWith('gram-') || !topic.startsWith('fle-')) return native
   if (topic === 'fle-a1-l01' && id === 'gram-ex-a6-prov-pays') return fleActivity(topic + '-nationalites-words')
+  if (topic === 'fle-a1-l03') return fleActivity('fle-a1-l03-a1-l03Words')
   if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')
   if (topic === 'fle-a1-l05' && id === 'gram-parcours-serrure-en-panne-a1') return fleActivity('fle-a1-l05-pannesWords')
+  if (topic === 'fle-a1-l07') {
+    if (id === 'gram-ex-co-universite-ecole-vocab-illustre') return fleActivity(topic + '-campusWords')
+    if (id === 'gram-parcours-carte-etudiant-a1') return fleActivity(topic + '-inscriptionWords')
+  }
   return fleTypes.find(type => type.topic === topic)
 }
 
@@ -98,7 +107,8 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const words = options.words ?? defaults
   const pages = Math.ceil(words.length / 6)
   const practice = chapter(unit) && defaults.every(item => words.some(w => w.word === item.word))
-  const application = practice && Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
+  const application = !practice ? undefined : isTask(unit) || isInvitationUnit(unit) ? unit
+    : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
     const count = part === 'lexique' ? pages + Number(unit === 'nationalites')
       : part === 'vocabulaire' ? pages + Number(!!practice) + Number(!!application)
