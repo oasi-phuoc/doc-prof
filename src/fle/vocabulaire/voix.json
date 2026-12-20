@@ -4405,6 +4405,147 @@
         "A1",
         "A2"
       ]
+    },
+    "poli": {
+      "text": "poli",
+      "src": "/lib/audio/vocabulaire/fle/1570d2f7bb8318c9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "36QsD6soM4Lf1aQ4zj9r",
+      "sha256": "1570d2f7bb8318c9553112394eddf538482f4da601ebc99c99829af2132d503b",
+      "credits": 4,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un vélo": {
+      "text": "un vélo",
+      "src": "/lib/audio/vocabulaire/fle/d3c7ce0e06e9bee9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FeLipMMrRwMqDPCVmlsa",
+      "sha256": "d3c7ce0e06e9bee9d5ac8a43b4da4bf34ad8729e6ce0dcbf16369d9381a54ef5",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un tournevis": {
+      "text": "un tournevis",
+      "src": "/lib/audio/vocabulaire/fle/1ae9feb04a08393d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NbN99rJIki8mOWelKJJJ",
+      "sha256": "1ae9feb04a08393d1661141db43d0cd1312c372243e22009c189d2d15871eb98",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "patient": {
+      "text": "patient",
+      "src": "/lib/audio/vocabulaire/fle/af9d14fd42ca3f7a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Qgf4olKmSaUxF0149yRU",
+      "sha256": "af9d14fd42ca3f7a494c4c07af8cd6dd0b19c7d9db9b89f6ac107d8fceea7afa",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "impatient": {
+      "text": "impatient",
+      "src": "/lib/audio/vocabulaire/fle/eef597501bd0735d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WnlrnQKx8K5663pxTmwd",
+      "sha256": "eef597501bd0735d7613627f330b82eca7ab5eda5f3ce1f8b230493496e6ccc2",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "impoli": {
+      "text": "impoli",
+      "src": "/lib/audio/vocabulaire/fle/1ef93d8aad871be3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "X7vylrVq5EFFzAApvBhA",
+      "sha256": "1ef93d8aad871be36013f169b63ca0817cb6ca20b58c620af4b8a19fcacc92a7",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "sociable": {
+      "text": "sociable",
+      "src": "/lib/audio/vocabulaire/fle/e339d9ba03b02053-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Xso0cIM9wVRqt1iwfWEY",
+      "sha256": "e339d9ba03b020535573018f32feabcda4a0f37ccbd2c7ce3e60ab9530ce1783",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "gentil": {
+      "text": "gentil",
+      "src": "/lib/audio/vocabulaire/fle/5fa6102bfcb37195-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "azcKn7JM9e2fvubQ9u1S",
+      "sha256": "5fa6102bfcb3719553c3dc7c98fee379fb2cb431390c7ade2aa0236d379da267",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une poussette": {
+      "text": "une poussette",
+      "src": "/lib/audio/vocabulaire/fle/964195b5434d35e9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "eXRQJdcsOyvQVC9e4W3p",
+      "sha256": "964195b5434d35e9fcafbbfcd76fe72f78750d7b68b015a4455a6afac882ef00",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "calme": {
+      "text": "calme",
+      "src": "/lib/audio/vocabulaire/fle/4720326806bc59e0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mcyHTCq60MbpzNYIlT3x",
+      "sha256": "4720326806bc59e006f13798c30fcd70ac92baf6cbf201f81c832b9efa9bf741",
+      "credits": 5,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
