@@ -14,6 +14,7 @@ import { location } from './location'
 import { commune } from './commune'
 import { sejour } from './sejour'
 import { banque } from './banque'
+import { forfait } from './forfait'
 
 // La première proposition est la clé éditoriale, avant permutation.
 // Le signe ~ insère cette proposition dans la phrase du corrigé.
@@ -35,6 +36,7 @@ export const lectures: Partial<Record<A2Unit | keyof typeof a1Readings,Lecture[]
   'a2-l04': commune,
   sejourA2: sejour,
   banqueA2: banque,
+  forfaitA2: forfait,
 }
 
 export function readingBank(unit:string) {
