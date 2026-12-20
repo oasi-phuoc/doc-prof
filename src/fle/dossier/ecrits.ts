@@ -87,17 +87,11 @@ const first: Record<Intro, [Text, Text]> = {
 }
 
 export function writing(lesson: Course, unit: string, advanced: boolean): Reading {
-  const pair = first[unit as keyof typeof first]
+  const pair = first[unit as Intro] ?? first[lesson.id as Intro]
   const selected = pair?.[advanced ? 1 : 0]
   if (selected) {
     const [genre, text, questions, task, model] = selected
     return { genre, text, questions, task, model }
-  }
-  if (lesson.level === 'A2' && advanced) return {
-    genre: 'Dossier de correspondance', text: [lesson.situation, lesson.document, lesson.audio].join('\n'),
-    questions: [[lesson.reading, lesson.ceAnswer], [lesson.listening, lesson.coAnswer]],
-    task: lesson.writing + '. ' + lesson.situation + ' ' + lesson.document +
-      ' Explique la difficulté, justifie ta demande et propose une autre solution.', model: lesson.model,
   }
   // Les documents de départ ont été rédigés individuellement pour chaque leçon.
   const bank = lessonBank('fle-' + lesson.id)!
@@ -106,7 +100,7 @@ export function writing(lesson: Course, unit: string, advanced: boolean): Readin
   return {
     genre: document.genre, text: document.text,
     questions: document.questions.slice(0, 5),
-    task: lesson.level === 'A1' ? scene.writing : lesson.writing + '. ' + lesson.situation + ' ' + lesson.document,
-    model: lesson.level === 'A1' ? scene.writtenModel : lesson.model,
+    task: scene.writing,
+    model: scene.writtenModel,
   }
 }

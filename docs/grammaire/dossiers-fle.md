@@ -102,7 +102,7 @@ Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, 
 
 Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
 
-Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 35 dossiers A2 proposent 232 lectures et 205 enregistrements distincts de la banque TCF. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
+Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 55 dossiers A2 proposent 272 lectures et 225 enregistrements distincts. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
 
 ## A2 · Les achats, les transports, le logement et les démarches
 
@@ -118,6 +118,16 @@ Dans **FLE A2**, choisir la leçon puis le sous-thème. Pour démarrer, lire la 
 Chaque dossier comprend douze pages avec les six cartes de départ. Le troisième exercice de vocabulaire fait lire un support concret et répondre à quatre questions. Le niveau standard propose trois questions de lecture et un écrit de quatre à cinq phrases. En fin d’A2, l’élève lit un autre document, répond à quatre questions et rédige sept à neuf phrases. Il doit souvent croiser deux informations pour justifier une décision.
 
 Les trente écoutes sont issues de la banque TCF. Pour exploiter un enregistrement situé en France, faire d’abord repérer les informations entendues. Comparer ensuite les termes avec ceux utilisés en Suisse romande. Les horaires, tarifs et procédures des situations écrites sont fictifs. Pour une démarche réelle, repartir du courrier officiel reçu. Utiliser des données fictives en classe.
+
+## A2 · Des médias à la vie au travail
+
+Pour les leçons A2.5 à A2.24, choisir l’un des deux sous-thèmes dans le générateur. Par exemple, **Le reportage au marché** fait préparer le tournage puis résoudre une panne de caméra. **L’exposition déplacée** fait comparer une affiche et un avis pour transmettre le bon rendez-vous.
+
+Chaque dossier de douze pages commence par six cartes modifiables. La fiche d’application comporte un tableau et quatre questions. La grammaire, le jeu de rôles et le bilan reprennent la situation. Le corrigé de production orale propose dix répliques. L’écoute s’appuie sur un enregistrement existant du même domaine.
+
+En standard, l’élève lit le document de départ, répond à trois questions et rédige quatre ou cinq phrases. En renforcé, un message apporte une contrainte ou une information supplémentaire. L’élève répond à quatre questions et rédige sept à neuf phrases pour expliquer sa décision. Le choix du niveau modifie la consigne et le corrigé ensemble.
+
+Les [sous-thèmes A2](taches-refonte-fle.md#a2--dossiers-par-sous-thème) sont classés dans l’ordre du menu. Les fichiers de [contenu pédagogique](../../src/fle/dossier/a2) sont numérotés par leçon.
 
 ## Ordre de production pour les prochains thèmes
 

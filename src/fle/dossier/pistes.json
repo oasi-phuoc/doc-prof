@@ -557,38 +557,38 @@
   ],
   "a2-l07": [
     [
-      "delf-a2-2021-co-ex4-44",
-      "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_44-3.mp3"
+      "tcf-ss-a2-s26-co-1",
+      "/lib/audio/tcf/co/maison/maison-1-1.mp3"
     ]
   ],
   "a2-l08": [
     [
-      "tcf-a2j-s2b-co-2",
-      "/lib/audio/tcf/co/fetes/25-invitation-fête-d-anniversaire.mp3"
+      "tcf-a2-sb-co-1",
+      "/lib/audio/tcf/co/radio/les-annonces-publiques-6-6.mp3"
     ]
   ],
   "a2-l09": [
     [
-      "tcf-a2j-s2-co-1",
-      "/lib/audio/tcf/co/radio/les-annonces-publiques-2-6.mp3"
+      "tcf-ss-a2-s48-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-21-6.mp3"
     ]
   ],
   "a2-l10": [
     [
-      "tcf-gram-co-mobile-a2-023-extrait-1",
-      "/lib/audio/grammaire/co/mobile-a2/piste-023-extrait-1.mp3"
+      "tcf-gram-co-vie-associative-a2-piste_074-extrait-1",
+      "/lib/audio/grammaire/co/vie-associative/a2/piste_074.mp3"
     ]
   ],
   "a2-l11": [
     [
-      "tcf-gram-co-mobile-a2-075-extrait-1",
-      "/lib/audio/grammaire/co/mobile-a2/piste-075-extrait-1.mp3"
+      "tcf-gram-co-cuisine-a2-piste_082-extrait-1",
+      "/lib/audio/grammaire/co/cuisine/a2/piste_082.mp3"
     ]
   ],
   "a2-l12": [
     [
-      "tcf-a2-sa-co-2",
-      "/lib/audio/tcf/co/radio/les-informations-1-3.mp3"
+      "delf-a2-2021-co-ex2-38",
+      "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_38-1.mp3"
     ]
   ],
   "a2-l13": [
@@ -623,14 +623,14 @@
   ],
   "a2-l18": [
     [
-      "tcf-gram-co-mobile-a2-033-extrait-1",
-      "/lib/audio/grammaire/co/mobile-a2/piste-033-extrait-1.mp3"
+      "tcf-gram-co-ville-campagne-a2-piste_139-extrait-1",
+      "/lib/audio/grammaire/co/ville-campagne/a2/piste_139.mp3"
     ]
   ],
   "a2-l19": [
     [
-      "tcf-ss-a1-s20-co-1",
-      "/lib/audio/tcf/co/loisirs/nature-1.mp3"
+      "tcf-gram-co-prendre-soin-a2-piste_147-extrait-1",
+      "/lib/audio/grammaire/co/prendre-soin/a2/piste_147.mp3"
     ]
   ],
   "a2-l20": [
@@ -641,8 +641,8 @@
   ],
   "a2-l21": [
     [
-      "tcf-gram-co-chercher-emploi-a2-piste_163-extrait-1",
-      "/lib/audio/grammaire/co/chercher-emploi/a2/piste_163.mp3"
+      "tcf-gram-co-chercher-emploi-a2-piste_199-extrait-1",
+      "/lib/audio/grammaire/co/chercher-emploi/a2/piste_199.mp3"
     ]
   ],
   "a2-l22": [
@@ -659,8 +659,8 @@
   ],
   "a2-l24": [
     [
-      "tcf-gram-co-integration-entreprise-a2-piste_187-extrait-1",
-      "/lib/audio/grammaire/co/integration-entreprise/a2/piste_187.mp3"
+      "tcf-gram-co-integration-entreprise-a2-piste_191-extrait-1",
+      "/lib/audio/grammaire/co/integration-entreprise/a2/piste_191.mp3"
     ]
   ],
   "adresse": [
@@ -1053,6 +1053,126 @@
     [
       "tcf-gram-co-mobile-a2-016-extrait-1",
       "/lib/audio/grammaire/co/mobile-a2/piste-016-extrait-1.mp3"
+    ]
+  ],
+  "reportageA2": [
+    [
+      "tcf-gram-co-actualite-a2-piste_033-extrait-1",
+      "/lib/audio/grammaire/co/actualite/a2/piste_033.mp3"
+    ]
+  ],
+  "piqueNiqueA2": [
+    [
+      "tcf-sc-10-fete-de-la-nature-co-2",
+      "/lib/audio/tcf/co/scènes courtes/10-fêtes-annonce-fête-de-la-nature.mp3"
+    ]
+  ],
+  "salsaA2": [
+    [
+      "delf-a2-2021-co-ex4-44",
+      "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_44-3.mp3"
+    ]
+  ],
+  "preparatifsA2": [
+    [
+      "tcf-a2j-s2b-co-2",
+      "/lib/audio/tcf/co/fetes/25-invitation-fête-d-anniversaire.mp3"
+    ]
+  ],
+  "venteLivresA2": [
+    [
+      "tcf-delf-actif-a2-003-08",
+      "/lib/audio/tcf/co/delf-actif-a2/a2-003-08.mp3"
+    ]
+  ],
+  "collecteA2": [
+    [
+      "tcf-gram-co-mobile-a2-023-extrait-1",
+      "/lib/audio/grammaire/co/mobile-a2/piste-023-extrait-1.mp3"
+    ]
+  ],
+  "menuVegetarienA2": [
+    [
+      "tcf-gram-co-mobile-a2-075-extrait-1",
+      "/lib/audio/grammaire/co/mobile-a2/piste-075-extrait-1.mp3"
+    ]
+  ],
+  "poterieA2": [
+    [
+      "tcf-gram-co-loisirs-a2-piste_090-extrait-1",
+      "/lib/audio/grammaire/co/loisirs/a2/piste_090.mp3"
+    ]
+  ],
+  "saladeA2": [
+    [
+      "tcf-ss-a2-s2-co-4",
+      "/lib/audio/tcf/co/magasins/waouh-sympa-ton-nouveau-2.mp3"
+    ]
+  ],
+  "sentierA2": [
+    [
+      "tcf-gram-co-loisirs-a2-piste_197-extrait-1",
+      "/lib/audio/grammaire/co/loisirs/a2/piste_197.mp3"
+    ]
+  ],
+  "gardeA2": [
+    [
+      "tcf-gram-co-sante-a2-piste_114-extrait-1",
+      "/lib/audio/grammaire/co/sante/a2/piste_114.mp3"
+    ]
+  ],
+  "parcoursSanteA2": [
+    [
+      "tcf-a2-sa-co-2",
+      "/lib/audio/tcf/co/radio/les-informations-1-3.mp3"
+    ]
+  ],
+  "coursesA2": [
+    [
+      "tcf-gram-co-manger-equilibre-a2-piste_131-extrait-1",
+      "/lib/audio/grammaire/co/manger-equilibre/a2/piste_131.mp3"
+    ]
+  ],
+  "loyersA2": [
+    [
+      "tcf-gram-co-mobile-a2-033-extrait-1",
+      "/lib/audio/grammaire/co/mobile-a2/piste-033-extrait-1.mp3"
+    ]
+  ],
+  "pauseA2": [
+    [
+      "tcf-gram-co-mobile-a2-046-extrait-2",
+      "/lib/audio/grammaire/co/mobile-a2/piste-046-extrait-2.mp3"
+    ]
+  ],
+  "orientationA2": [
+    [
+      "tcf-gram-co-formation-a2-piste_155-extrait-1",
+      "/lib/audio/grammaire/co/formation/a2/piste_155.mp3"
+    ]
+  ],
+  "boulangerieA2": [
+    [
+      "tcf-gram-co-chercher-emploi-a2-piste_163-extrait-1",
+      "/lib/audio/grammaire/co/chercher-emploi/a2/piste_163.mp3"
+    ]
+  ],
+  "candidatureA2": [
+    [
+      "tcf-gram-co-candidater-a2-piste_171-extrait-1",
+      "/lib/audio/grammaire/co/candidater/a2/piste_171.mp3"
+    ]
+  ],
+  "creationA2": [
+    [
+      "tcf-gram-co-entretien-embauche-a2-piste_185-extrait-1",
+      "/lib/audio/grammaire/co/entretien-embauche/a2/piste_185.mp3"
+    ]
+  ],
+  "depotA2": [
+    [
+      "tcf-gram-co-integration-entreprise-a2-piste_187-extrait-1",
+      "/lib/audio/grammaire/co/integration-entreprise/a2/piste_187.mp3"
     ]
   ]
 }

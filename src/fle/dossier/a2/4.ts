@@ -106,7 +106,7 @@ export const lesson4 = {
     ),
     goal: "Je peux demander des précisions sur un renouvellement et garder une preuve d’envoi.",
     situation: "Ton permis de séjour arrive à échéance. Tu as reçu une lettre du service compétent. Les documents et les délais de cet exercice sont fictifs.",
-    material: "Comparer le vocabulaire de la préfecture en France et celui du service cantonal en Suisse. Pour une démarche réelle, vérifier le courrier officiel reçu.",
+    material: "Comparer les termes français et suisses. Pour une démarche réelle, vérifier le courrier officiel.",
     heading: "J’ai reçu, j’ai fait, j’ai envoyé",
     rule: "Certains participes passés ont une forme particulière. Recevoir donne reçu, faire donne fait et prendre donne pris. Utilise avoir pour dire ce qui est terminé.",
     example: "J’ai reçu le courrier et j’ai fait une copie de mon passeport.",
@@ -194,7 +194,7 @@ export const lesson4 = {
         "Vous avez demandé une copie de mon passeport avant le 20 juin. Je l’ai envoyée en recommandé le 12 juin. La poste a livré la lettre le 14 juin. J’ai reçu un rappel le 16 juin. Aujourd’hui, la copie manque encore dans mon dossier. Je joins la preuve de distribution. Pouvez-vous vérifier si je dois renvoyer la copie ?",
       ],
     ],
-    cue: "Repérer la démarche et les pièces. Distinguer les indications de l’extrait français des consignes du courrier fictif suisse.",
+    cue: "Repérer la démarche et les pièces. Comparer l’extrait français au courrier fictif suisse.",
   },
   "banqueA2": {
     title: "Ouvrir et utiliser un compte",

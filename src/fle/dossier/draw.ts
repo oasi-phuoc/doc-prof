@@ -10,7 +10,7 @@ export function drawContent(lesson: Course, face: Face) {
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
   const topic = 'fle-' + lesson.id
   // Une banque de leçon ne s’applique pas à ses autres sous-thèmes.
-  const bank = draw && (unit === lesson.id || unit === 'identite' || unit === 'nationalites' || unit === 'metiers')
+  const bank = draw && lesson.level !== 'A2' && (unit === lesson.id || unit === 'identite' || unit === 'nationalites' || unit === 'metiers')
     ? lessonBank(topic, unit === 'nationalites' || unit === 'metiers' ? unit : undefined, sheet.id)
     : undefined
   const reading = writing(lesson, unit, !!advanced)
@@ -21,7 +21,7 @@ export function drawContent(lesson: Course, face: Face) {
   const model = first?.example ?? lesson.criteria
   let transfer = first?.transfer ?? lesson.transfer
   let speakers = 'AB'
-  if (draw && part === 'grammaire' && bank && (lesson.level === 'A2' || bank.pairs)) {
+  if (draw && part === 'grammaire' && bank?.pairs) {
     const test: Draw = { topic, exercise: 'text', avoir: false, seed: draw, selection: {} }
     const rows = bank.practiceRows('text', false)
     exercises = ordered(rows.map((_,i) => i), draw).slice(0, practice.length).map(i => bank.questionRow(test,i))
@@ -56,7 +56,7 @@ export function drawContent(lesson: Course, face: Face) {
       }
     }
     if (part === 'PE') {
-      if (first && !advanced && draw % 2) {
+      if (first && lesson.level !== 'A2' && !advanced && draw % 2) {
         reading.task = first.transfer
         reading.model = first.model
       } else {

@@ -2,7 +2,7 @@
 
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Priorité** — Poursuivre A2 à partir de la leçon 5. Pour les leçons déjà commencées, conserver les situations existantes et compléter les thèmes manquants.
+**Priorité** — Contrôler les supports à imprimer et vérifier les écoutes en classe.
 
 Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
 
@@ -49,38 +49,42 @@ Les contrôles dans le générateur ont porté sur les 21 parcours, les deux niv
 
 ## A2 · Dossiers par sous-thème
 
-Les 438 mots illustrés sont intégrés. Réutiliser ces images et adapter la progression, les documents et les tâches au niveau A2. Les intitulés ci-dessous renvoient au plan.
+Les 24 leçons donnent accès à 55 dossiers. Les six mots de départ de chaque dossier sont modifiables. La banque A2 contient 438 mots illustrés.
 
 - [x] **A2.1 · Je préfère acheter un lave-linge d’occasion.**
 - [x] **A2.2 · C’est un ticket commun pour le parking et le tram ?**
 - [x] **A2.3 · Les nouveaux locataires vont emménager demain.**
 - [x] **A2.4 · Je voudrais renouveler mon titre de séjour.**
-- [ ] **A2.5 · Tu regardes les infos sur quelle chaîne ?**
-- [ ] **A2.6 · Ça te dit de venir pique-niquer ?**
-- [ ] **A2.7 · Aujourd’hui il y a une soirée salsa !**
-- [ ] **A2.8 · On mangera et on dansera dehors !**
-- [ ] **A2.9 · C’est une fête que nous organisons en fin d’année.**
-- [ ] **A2.10 · On voudrait se rendre utiles dans une association.**
-- [ ] **A2.11 · On y mange quels types de plats ?**
-- [ ] **A2.12 · Je peux m’inscrire pour samedi prochain ?**
-- [ ] **A2.13 · J’adore cuisiner ! Ça me détend.**
-- [ ] **A2.14 · Alors, tu passes de bonnes vacances ?**
-- [ ] **A2.15 · Expliquer un souci de santé**
-- [ ] **A2.16 · Alors le parcours santé, c’était comment ?**
-- [ ] **A2.17 · Il ne faut pas manger trop d’aliments gras.**
-- [ ] **A2.18 · C’est aussi vert et calme qu’un village.**
-- [ ] **A2.19 · Prendre soin de soi**
-- [ ] **A2.20 · J’ai envie de changer de métier.**
-- [ ] **A2.21 · Je voudrais m’inscrire à Pôle Emploi.**
-- [ ] **A2.22 · Comment se passe ta recherche d’emploi ?**
-- [ ] **A2.23 · Parlez-moi de votre expérience.**
-- [ ] **A2.24 · Je te souhaite la bienvenue dans l’entreprise !**
+- [x] **A2.5 · Tu regardes les infos sur quelle chaîne ?** — Le reportage au marché · L’exposition déplacée
+- [x] **A2.6 · Ça te dit de venir pique-niquer ?** — Pique-nique entre amis · Répondre au comité
+- [x] **A2.7 · Aujourd’hui il y a une soirée salsa !** — Premiers pas de salsa · Le café des langues
+- [x] **A2.8 · On mangera et on dansera dehors !** — Préparer la fête · Réserver une salle
+- [x] **A2.9 · C’est une fête que nous organisons en fin d’année.** — La vente de livres · L’aide aux devoirs
+- [x] **A2.10 · On voudrait se rendre utiles dans une association.** — Trier les vêtements · Proposer un don
+- [x] **A2.11 · On y mange quels types de plats ?** — Le menu végétarien · Déjeuner en une heure
+- [x] **A2.12 · Je peux m’inscrire pour samedi prochain ?** — Atelier de poterie · Essayer la peinture
+- [x] **A2.13 · J’adore cuisiner ! Ça me détend.** — Cuisiner entre amis · Une sortie au calme
+- [x] **A2.14 · Alors, tu passes de bonnes vacances ?** — Du bateau au sentier · Vacances sous la pluie
+- [x] **A2.15 · Expliquer un souci de santé** — Le cabinet de garde · Chez le dentiste
+- [x] **A2.16 · Alors le parcours santé, c’était comment ?** — Courir dans le parc · Changer d’entraînement
+- [x] **A2.17 · Il ne faut pas manger trop d’aliments gras.** — Les courses pour quatre · Vérifier les ingrédients
+- [x] **A2.18 · C’est aussi vert et calme qu’un village.** — Comparer deux loyers · Le temps de trajet
+- [x] **A2.19 · Prendre soin de soi** — Une pause avant de parler · Demander un lieu calme
+- [x] **A2.20 · J’ai envie de changer de métier.** — Changer de métier · Une formation du soir
+- [x] **A2.21 · Je voudrais m’inscrire à Pôle Emploi.** — Un stage en boulangerie · Une offre pour débuter
+- [x] **A2.22 · Comment se passe ta recherche d’emploi ?** — Envoyer son CV · Postuler à l’accueil
+- [x] **A2.23 · Parlez-moi de votre expérience.** — Présenter une création · Comprendre son salaire
+- [x] **A2.24 · Je te souhaite la bienvenue dans l’entreprise !** — Premier jour au dépôt · Échanger un horaire
 
 ### Bilan des leçons A2.1 à A2.4
 
 Les [quinze dossiers](dossiers-fle.md#a2--les-achats-les-transports-le-logement-et-les-démarches) proposent chacun un guide, un lexique modifiable, une tâche sur document, la grammaire en contexte, les quatre compétences et une autoévaluation. Les 30 textes de lecture et les 15 dialogues écrits sont distincts des 30 enregistrements repris dans la banque TCF. Les activités de base et les banques complémentaires restent accessibles.
 
-La validation en classe, l’écoute intégrale des pistes et un essai sur papier restent à faire. Le prochain lot A2 commence par les médias et les sources d’information.
+La validation en classe, l’écoute intégrale des pistes et un essai sur papier restent à faire.
+
+### Bilan des leçons A2.5 à A2.24
+
+Les 40 dossiers ajoutés comprennent 40 tableaux à exploiter, 200 questions de grammaire, 40 dialogues modèles et 80 productions écrites corrigées. Les niveaux standard et renforcé utilisent deux consignes et deux réponses distinctes. Les 40 écoutes proviennent de la banque existante. La validation en classe et l’écoute intégrale restent à faire.
 
 ## Avant de cocher une leçon
 

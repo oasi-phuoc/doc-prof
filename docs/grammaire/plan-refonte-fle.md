@@ -1807,6 +1807,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une classe prépare une sortie sur l’histoire suisse. Une ancienne annonce circule encore.
 
+**Sous-thèmes du générateur** — Le reportage au marché · L’exposition déplacée
+
 #### Guide pédagogique · Corriger une information sur une exposition
 
 **Objectif de la leçon** — Je peux corriger une information sur une exposition.
@@ -1859,6 +1861,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **Inviter et répondre à une invitation** · `a2-l06` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 41–46 · [Guide, p. 90–92](programme-fle-guides.pdf#page=90) · [Situation, p. 30](fiches-fle-eleves.pdf#page=30)
 
 **Présentation** — Un voisin invite la classe à un pique-nique. L’élève ne peut arriver qu’à midi.
+
+**Sous-thèmes du générateur** — Pique-nique entre amis · Répondre au comité
 
 #### Guide pédagogique · Répondre à une invitation selon le destinataire
 
@@ -1913,6 +1917,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une personne veut pratiquer le français et cherche une rencontre ouverte aux débutants.
 
+**Sous-thèmes du générateur** — Premiers pas de salsa · Le café des langues
+
 #### Guide pédagogique · Rejoindre un groupe de conversation
 
 **Objectif de la leçon** — Je peux rejoindre un groupe de conversation.
@@ -1965,6 +1971,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **Organiser une fête ou une sortie** · `a2-l08` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 53–58 · [Guide, p. 96–98](programme-fle-guides.pdf#page=96) · [Situation, p. 32](fiches-fle-eleves.pdf#page=32)
 
 **Présentation** — La classe attend 24 personnes et dispose de 80 CHF. Il faut annoncer un choix réaliste.
+
+**Sous-thèmes du générateur** — Préparer la fête · Réserver une salle
 
 #### Guide pédagogique · Choisir une salle pour la fête de classe
 
@@ -2019,6 +2027,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une personne accompagne un élève qui a besoin d’aide pour ses devoirs. Elle doit comprendre un avis de l’école.
 
+**Sous-thèmes du générateur** — La vente de livres · L’aide aux devoirs
+
 #### Guide pédagogique · Préparer une rencontre à l’école
 
 **Objectif de la leçon** — Je peux préparer une rencontre à l’école.
@@ -2071,6 +2081,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **S’engager dans une association** · `a2-l10` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 65–70 · [Guide, p. 102–104](programme-fle-guides.pdf#page=102) · [Situation, p. 34](fiches-fle-eleves.pdf#page=34)
 
 **Présentation** — Une famille donne des objets. Le vélo a un pneu à changer et l’association refuse certains dons.
+
+**Sous-thèmes du générateur** — Trier les vêtements · Proposer un don
 
 #### Guide pédagogique · Organiser un don à une association
 
@@ -2126,6 +2138,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Un groupe sort à midi. Une participante doit repartir à 13 h et cherche un repas sans viande.
 
+**Sous-thèmes du générateur** — Le menu végétarien · Déjeuner en une heure
+
 #### Guide pédagogique · Conseiller un restaurant à un groupe
 
 **Objectif de la leçon** — Je peux conseiller un restaurant à un groupe.
@@ -2178,6 +2192,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **S’inscrire à une activité de loisir** · `a2-l12` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 77–82 · [Guide, p. 108–110](programme-fle-guides.pdf#page=108) · [Situation, p. 36](fiches-fle-eleves.pdf#page=36)
 
 **Présentation** — Une élève souhaite essayer une activité après les cours sans acheter de matériel.
+
+**Sous-thèmes du générateur** — Atelier de poterie · Essayer la peinture
 
 #### Guide pédagogique · Demander une séance d’essai
 
@@ -2232,6 +2248,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une personne raconte une sortie et veut la proposer à un ami qui préfère les activités calmes.
 
+**Sous-thèmes du générateur** — Cuisiner entre amis · Une sortie au calme
+
 #### Guide pédagogique · Proposer une activité après le week-end
 
 **Objectif de la leçon** — Je peux proposer une activité après le week-end.
@@ -2285,6 +2303,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une famille hésite entre la plage et un musée. Elle veut garder une solution en cas de mauvais temps.
 
+**Sous-thèmes du générateur** — Du bateau au sentier · Vacances sous la pluie
+
 #### Guide pédagogique · Préparer une sortie de vacances malgré la pluie
 
 **Objectif de la leçon** — Je peux préparer une sortie de vacances malgré la pluie.
@@ -2337,6 +2357,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **Expliquer un souci de santé** · `a2-l15` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 95–100 · [Guide, p. 117–119](programme-fle-guides.pdf#page=117) · [Situation, p. 39](fiches-fle-eleves.pdf#page=39)
 
 **Présentation** — Nora a mal à une dent depuis hier. Son rendez-vous est annulé. Elle est disponible le matin.
+
+**Sous-thèmes du générateur** — Le cabinet de garde · Chez le dentiste
 
 #### Guide pédagogique · Décrire une douleur et déplacer un rendez-vous
 
@@ -2392,6 +2414,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une personne allait au stade après le travail. Elle finit à 18 h et l’entraînement change.
 
+**Sous-thèmes du générateur** — Courir dans le parc · Changer d’entraînement
+
 #### Guide pédagogique · Prévenir son club après un changement d’horaire
 
 **Objectif de la leçon** — Je peux prévenir mon club après un changement d’horaire.
@@ -2444,6 +2468,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **Manger équilibré** · `a2-l17` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 107–112 · [Guide, p. 123–125](programme-fle-guides.pdf#page=123) · [Situation, p. 41](fiches-fle-eleves.pdf#page=41)
 
 **Présentation** — Un personnage doit éviter les noix. La liste des ingrédients d’un plat a changé. Il veut poser la question à la cantine.
+
+**Sous-thèmes du générateur** — Les courses pour quatre · Vérifier les ingrédients
 
 #### Guide pédagogique · Vérifier un menu à la cantine
 
@@ -2498,6 +2524,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une personne cherche un endroit calme avec un trajet de moins de 25 minutes. Une nouvelle liaison est annoncée.
 
+**Sous-thèmes du générateur** — Comparer deux loyers · Le temps de trajet
+
 #### Guide pédagogique · Choisir un quartier pour se loger
 
 **Objectif de la leçon** — Je peux choisir un quartier pour me loger.
@@ -2551,6 +2579,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Un personnage se sent stressé avant un exposé fictif à 14 h. Il aimerait répéter à l’écart.
 
+**Sous-thèmes du générateur** — Une pause avant de parler · Demander un lieu calme
+
 #### Guide pédagogique · Demander un moment au calme avant un oral
 
 **Objectif de la leçon** — Je peux demander un moment au calme avant un oral.
@@ -2603,6 +2633,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **Choisir une formation** · `a2-l20` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 125–130 · [Guide, p. 132–134](programme-fle-guides.pdf#page=132) · [Situation, p. 44](fiches-fle-eleves.pdf#page=44)
 
 **Présentation** — Une personne souhaite suivre des cours du soir. Elle doit vérifier les horaires et le coût avant de s’inscrire.
+
+**Sous-thèmes du générateur** — Changer de métier · Une formation du soir
 
 #### Guide pédagogique · Se renseigner sur une formation
 
@@ -2658,6 +2690,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Un candidat sans expérience peut travailler le matin. Une des deux offres vient de changer.
 
+**Sous-thèmes du générateur** — Un stage en boulangerie · Une offre pour débuter
+
 #### Guide pédagogique · Sélectionner un stage accessible
 
 **Objectif de la leçon** — Je peux sélectionner un stage accessible.
@@ -2710,6 +2744,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **Répondre à une offre d’emploi** · `a2-l22` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 137–142 · [Guide, p. 138–140](programme-fle-guides.pdf#page=138) · [Situation, p. 46](fiches-fle-eleves.pdf#page=46)
 
 **Présentation** — Une personne a aidé à la bibliothèque. Elle cherche une place à l’accueil et doit choisir une expérience utile.
+
+**Sous-thèmes du générateur** — Envoyer son CV · Postuler à l’accueil
 
 #### Guide pédagogique · Envoyer une candidature ciblée
 
@@ -2764,6 +2800,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Présentation** — Une personne prépare un entretien. Elle confond le salaire annoncé et le montant versé sur une fiche fictive.
 
+**Sous-thèmes du générateur** — Présenter une création · Comprendre son salaire
+
 #### Guide pédagogique · Demander une précision sur le salaire
 
 **Objectif de la leçon** — Je peux demander une précision sur le salaire.
@@ -2816,6 +2854,8 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 **S’intégrer dans une entreprise** · `a2-l24` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 149–154 · [Guide, p. 144–146](programme-fle-guides.pdf#page=144) · [Situation, p. 48](fiches-fle-eleves.pdf#page=48)
 
 **Présentation** — Un nouveau collègue souhaite échanger son horaire du vendredi. Il doit obtenir un accord écrit.
+
+**Sous-thèmes du générateur** — Premier jour au dépôt · Échanger un horaire
 
 #### Guide pédagogique · Demander un changement de service
 

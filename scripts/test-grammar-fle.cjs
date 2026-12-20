@@ -1362,6 +1362,63 @@ test('A2.1 à A2.4 · les activités et les situations ouvrent leur propre dossi
   ]) assert.equal(unitFor(dossierActivity('fle-a2-l0' + n, id)), unit)
 })
 
+test('A2 · les sous-thèmes gardent leurs situations et leurs corrigés après un nouveau tirage', () => {
+  const { unitTitles, chapter, plan, vocabulary, wordBank } = load(root + '/src/fle/dossier/parcours')
+  const { drawContent } = load(root + '/src/fle/dossier/draw')
+  const { tasks } = load(root + '/src/fle/dossier/pratique')
+  const { writing } = load(root + '/src/fle/dossier/ecrits')
+  const { tracks } = load(root + '/src/fle/dossier/ecoutes')
+  const models = new Set(), situations = new Set(), words = new Set(), tracksUsed = new Set()
+  for (const lesson of courses.filter(c => c.level === 'A2')) {
+    const units = unitTitles('fle-' + lesson.id)
+    assert.ok(units.length >= 2)
+    assert.ok(units.some(([id]) => id === lesson.id), lesson.id)
+    const cards = new Set()
+    for (const [unit] of units) {
+      const content = chapter(unit)
+      const initial = vocabulary(lesson, unit).map(c => c.word)
+      cards.add(initial.join('|'))
+      wordBank(lesson, unit).forEach(c => words.add(c.word))
+      assert.ok(content.cue && content.material && content.check.length === 3, unit)
+      if (lesson.n > 4) assert.ok(content.practice.every(([, answer]) => initial.includes(answer)), unit)
+      const completed = content.exercises.map(([prompt, answer]) => prompt.replace('…', answer))
+      assert.equal(new Set(completed).size, 5, unit)
+      const table = tasks[unit].document
+      assert.ok(table.length >= 3 && table.every(row => row.length === table[0].length), unit)
+      assert.equal(tasks[unit].questions.length, 4)
+      const steps = plan(lesson, unit, { part: 'all', group: 123 })
+      assert.equal(steps.length, 12, unit)
+      assert.ok(steps.some(s => s.application === unit && !s.adapted), unit)
+      assert.ok(steps.some(s => s.practice === 'words' && !s.adapted), unit)
+      situations.add(content.situation)
+      tracksUsed.add(tracks[unit][0][1])
+      const face = (part, draw, advanced = false) => drawContent(lesson, {
+        unit, ...steps.find(s => s.part === part), options: { part, draw, advanced },
+      })
+      const oral = face('PO', 1)
+      assert.deepEqual(oral.roles, [...content.roles].reverse())
+      assert.equal(oral.speakers, 'BA')
+      assert.deepEqual(oral.dialogue, content.dialogue)
+      for (const advanced of [false, true]) {
+        const reading = writing(lesson, unit, advanced)
+        models.add(reading.model)
+        for (const draw of [0, 1, 2, 13579]) {
+          const question = face('PE', draw, advanced).reading
+          assert.equal(question.model, reading.model, unit)
+          assert.ok(question.task.startsWith(reading.task), unit)
+          assert.equal(face('CE', draw, advanced).reading.text, reading.text, unit)
+          assert.equal(face('PO', draw, advanced).situation, content.situation, unit)
+        }
+      }
+    }
+    assert.equal(cards.size, units.length, lesson.id)
+  }
+  assert.equal(situations.size, 55)
+  assert.equal(tracksUsed.size, 55)
+  assert.equal(models.size, 110)
+  assert.equal(words.size, 438)
+})
+
 test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leurs corrigés', () => {
   const { fleActivity } = load(root + '/src/fle/catalog')
   const { themeActivity, themeFor, themeAudio } = load(root + '/src/fle/vocabulaire/themes')
@@ -1485,7 +1542,7 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
         const render = correction => renderToStaticMarkup(React.createElement(Dossier, {lesson,face,correction}))
         const sheet = render(false)
         assert.doesNotMatch(sheet,/undefined|Corrigé|☑/)
-        if (lesson.level === 'A1' && face.part === 'PO') {
+        if (face.part === 'PO') {
           const { dialogue } = chapter(unit)
           assert.ok(dialogue.length >= 10 && dialogue.length <= 16, unit)
           assert.ok(dialogue.every(line => line.trim().length > 0), unit)

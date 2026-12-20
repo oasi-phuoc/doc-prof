@@ -216,7 +216,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   // Une page générée possède toujours un groupe. La mise en pratique d’origine
   // reste disponible tant que le lexique de départ est intact.
   const originalTask = lesson.id.startsWith('a2-') || ['a1-l12', 'a1-l23', 'a1-l13', 'a1-l14'].includes(lesson.id)
-  const selected = !!options.words || !!options.view || (options.group != null && !originalTask)
+  const selected = !!options.words || (!!options.view && lesson.level !== 'A2') || (options.group != null && !originalTask)
   const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {

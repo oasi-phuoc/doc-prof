@@ -66,7 +66,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
       </> : <><h2>J’apprends les mots</h2><WordCards list={list} words={words} draw={draw}/></>
       case 'vocabulaire':
-        if (face.practice && (face.adapted || draw)) return <SelectedPractice words={words}
+        if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice words={words}
           quiz={face.practice === 'task'} draw={draw} correction={correction}/>
         if (face.application) {
           if (isInvitationUnit(face.application)) return <InvitationTask unit={face.application} correction={correction}/>
@@ -76,7 +76,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
             <h2>{task.title}</h2>
             <p>{task.instruction}</p>
             <Support task={task} words={words}/>
-            <Questions rows={task.questions} correction={correction}/>
+            <Questions rows={ordered(task.questions, draw)} correction={correction}/>
           </>
         }
         return !face.practice && list.length ? <>
@@ -84,7 +84,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           <WordCards list={list} words={words} draw={draw} exercise correction={correction}/>
       </> : <>
         <h2>Les mots en situation</h2><p><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
-        <Questions rows={first!.practice} correction={correction}/>
+        <Questions rows={ordered(first!.practice, draw)} correction={correction}/>
         <p className="fd-note">{first!.transfer}</p>
         {correction ? <p className="fd-key">{first!.model}</p> : <Lines count={3}/>}
       </>
