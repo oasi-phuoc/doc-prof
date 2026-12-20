@@ -79,8 +79,6 @@ const first: Record<Intro, [Text, Text]> = {
 const everyday: Record<string, Text> = {
   'a1-l03': ["Invitation", "Samedi, je prépare une soupe chez moi. Le repas commence à midi. Apporte un dessert. Tu peux venir avec un ami.",
     [["Quand mange-t-on ?","Samedi à midi."],["Que faut-il apporter ?","Un dessert."]], "Accepte et dis qui vient avec toi.", "Merci pour l’invitation. Je viens avec Ali. On apporte un gâteau."],
-  'a1-l05': ["Note sur la porte", "La serrure est cassée. Utilisez la porte du jardin. Le serrurier arrive à onze heures.",
-    [["Quelle porte utiliser ?","Celle du jardin."],["Quand vient le serrurier ?","À 11 h."]], "Préviens une voisine de la panne.", "La porte est bloquée. Passe par le jardin. Le serrurier arrive à onze heures."],
   'a1-l08': ["Petit mot de nuit", "Je rentre tard ce soir. Demain, je me lève à huit heures. Ne me réveille pas à six heures !",
     [["Quand rentre la personne ?","Tard ce soir."],["À quelle heure se lève-t-elle ?","À 8 h."]], "Décris ton matin en trois étapes.", "Je me lève à sept heures. Je me lave. Je pars à huit heures."],
   'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",

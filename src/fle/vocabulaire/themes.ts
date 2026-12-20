@@ -26,6 +26,7 @@ const library = card('la bibliothèque', 'tcf/co/bg/bibliotheque', 'loisirs/bibl
 // Les suivantes sont disponibles dans le sélecteur du même sous-thème.
 export const thematicUnits = {
   'fle-a1-l04': ['adresse', 'logements', 'a1-l04'],
+  'fle-a1-l05': ['a1-l05', 'reparateurs', 'pannes'],
   'fle-a1-l06': ['a1-l06', 'qualites', 'voisinage', 'animaux', 'vieClasse'],
   'fle-a1-l07': ['a1-l07', 'campus', 'materiel', 'devoirs', 'inscription'],
 } as const
@@ -79,6 +80,55 @@ export const themes: Record<Unit, Theme> = {
       card('la terrasse', 'ville/terrasse'),
       card('la cave', 'maison/cave'),
       card('le grenier', 'maison/grenier'),
+    ],
+  },
+  'a1-l05': {
+    title: 'Les appareils de la maison',
+    cards: [
+      card('le lave-linge', 'electromenager/lave-linge'),
+      card('le réfrigérateur', 'electromenager/refrigerateur'),
+      card('le lave-vaisselle', 'electromenager/lave-vaisselle', 'electromenager/lave-vaiselle'),
+      card('l’aspirateur', 'electromenager/aspirateur'),
+      card('la bouilloire', 'electromenager/bouilloire'),
+      card('la cafetière', 'electromenager/cafetiere'),
+      card('le sèche-linge', 'electromenager/sèche-linge'),
+      card('le fer à repasser', 'electromenager/fer-a-repasser'),
+      card('le congélateur', 'electromenager/congelateur'),
+      card('le ventilateur', 'electromenager/ventilateur'),
+      card('le micro-ondes', 'electromenager/micro-ondes'),
+      card('le grille-pain', 'electromenager/grille-pain'),
+      card('le chauffe-eau', 'electromenager/chauffe-eau'),
+    ],
+  },
+  reparateurs: {
+    title: 'Les réparateurs',
+    cards: [
+      card('la plombière', 'metiers/plombière', 'travail/plombière'),
+      card('l’électricienne', 'metiers/électricienne', 'travail/électricienne'),
+      card('le serrurier', 'grammaire/fle/a1-l05-1-decouverte', 'logement/serrurier'),
+      card('le menuisier', 'metiers/menuisier'),
+      card('le technicien', 'metiers/technicien', 'objets/technicien'),
+      card('le peintre', 'metiers/peintre'),
+      card('le plombier', 'metiers/plombier'),
+      card('l’électricien', 'metiers/électricien'),
+    ],
+  },
+  pannes: {
+    title: 'Les pannes et les problèmes domestiques',
+    cards: [
+      card('la panne', 'tcf/po/a1/coupure-courant-1', 'logement/panne'),
+      card('la fuite', 'tcf/po/a1/fuite-d-eau-1', 'logement/fuite'),
+      card('la clé', 'objets/cle'),
+      card('la serrure', 'maison/serrure'),
+      card('le radiateur', 'maison/radiateur'),
+      card('le robinet', 'hygiene/robinet'),
+      card('la porte', 'maison/porte'),
+      card('la prise', 'maison/prise'),
+      card('l’interrupteur', 'maison/interrupteur'),
+      card('l’ampoule', 'objets/ampoule'),
+      card('le tuyau', 'outils/tuyau'),
+      card('la poignée', 'maison/poignée'),
+      card('le thermostat', 'maison/thermostat'),
     ],
   },
   'a1-l06': {

@@ -46,6 +46,53 @@ function Answers({ rows, correction }: { rows: string[][], correction: boolean }
 
 export function HomeTask({unit, correction}: TaskProps) {
   switch (unit) {
+    case 'a1-l05': return <>
+      <h2>Quel appareil ne marche plus ?</h2>
+      <p>Lis les messages. Écris le nom de chaque appareil avec son article. Utilise chaque mot une fois.</p>
+      <div className="fd-note">la bouilloire　·　le réfrigérateur　·　la cafetière　·　le lave-linge　·　l’aspirateur　·　le lave-vaisselle</div>
+      <Answers correction={correction} rows={[
+        ['1. Le café ne coule plus dans le pot.', 'La cafetière.'],
+        ['2. Je lance le programme. Les assiettes restent sales.', 'Le lave-vaisselle.'],
+        ['3. Le lait et le fromage ne restent plus au frais.', 'Le réfrigérateur.'],
+        ['4. Le tambour ne tourne plus. Le linge reste mouillé.', 'Le lave-linge.'],
+        ['5. L’eau pour mon thé reste froide dans le récipient électrique.', 'La bouilloire.'],
+        ['6. La poussière reste sur le tapis. La machine n’aspire plus.', 'L’aspirateur.'],
+      ]}/>
+      <p>À deux, explique une panne sans nommer l’appareil. Ton partenaire doit trouver son nom.</p>
+    </>
+    case 'reparateurs': return <>
+      <h2>Qui peut venir ?</h2>
+      <p>Lis la liste des personnes disponibles. Pour chaque problème, écris le métier et l’heure de passage.</p>
+      <div className="fd-table">{[
+        ['8 h', 'Nina, électricienne'], ['9 h', 'Léo, menuisier'], ['10 h', 'Yuna, plombière'],
+        ['11 h', 'Oscar, peintre'], ['14 h', 'Amir, serrurier'], ['16 h', 'Paul, technicien en informatique'],
+      ].map(([time,job]) => <p key={time}><b>{time}</b><span>{job}</span></p>)}</div>
+      <Answers correction={correction} rows={[
+        ['La clé est cassée dans la serrure.', 'Le serrurier vient à 14 h.'],
+        ['Un tuyau laisse passer de l’eau.', 'La plombière vient à 10 h.'],
+        ['La prise électrique doit être remplacée.', 'L’électricienne vient à 8 h.'],
+        ['L’ordinateur ne démarre plus.', 'Le technicien vient à 16 h.'],
+      ]}/>
+      <p>Pour les deux métiers qui restent, imagine un problème et dis à quelle heure la personne vient.</p>
+      {correction && <p className="fd-key">Le menuisier répare une table à 9 h. Le peintre repeint le mur à 11 h.</p>}
+    </>
+    case 'pannes': return <>
+      <h2>Je prends rendez-vous</h2>
+      <p>La régie répond au téléphone. Remets la conversation dans l’ordre. Commence par la lettre D.</p>
+      <div className="fd-ads">
+        <section>A　– C’est rue des Fleurs 3, à Sion.</section>
+        <section>B　– Oui, je confirme mardi à 14 h. Merci, au revoir.</section>
+        <section>C　– Bonjour, le radiateur de ma chambre reste froid.</section>
+        <section>D　– Régie du Parc, bonjour. Quel est le problème ?</section>
+        <section>E　– Merci pour l’adresse. Mardi à 14 h, c’est possible ?</section>
+        <section>F　– Je note le problème de chauffage. Quelle est votre adresse ?</section>
+      </div>
+      <p>Ordre　{correction ? <b className="fd-key">D → C → F → A → E → B</b> : 'D → ___ → ___ → ___ → ___ → ___'}</p>
+      <Answers correction={correction} rows={[
+        ['Quel appareil faut-il réparer et dans quelle pièce ?', 'Le radiateur de la chambre.'],
+        ['Écris le lieu, le jour et l’heure dans ton agenda.', 'Rue des Fleurs 3 à Sion, mardi à 14 h.'],
+      ]}/>
+    </>
     case 'adresse': return <>
       <h2>J’envoie une lettre en Suisse</h2>
       <p>Ces informations sont dans le désordre. Écris l’adresse sur les trois lignes de l’enveloppe.</p>

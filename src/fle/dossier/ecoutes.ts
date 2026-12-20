@@ -18,6 +18,8 @@ function readTrack(unit: string, index: number) {
     .filter(q => unit !== 'adresse' || /comment envoyer|quelle rue|quel est le numéro|à quel numéro|où récupérer|quand est-ce/i.test(q.enonce))
     .filter(q => unit !== 'logements' || /type de logement|étage|taille|meublé|visiter/.test(q.enonce))
     .filter(q => unit !== 'a1-l04' || /cuisine|dehors|salle de bains|chambres|balcon/i.test(q.enonce))
+    .filter(q => unit !== 'pannes' || /équipement|toilettes|fuite|cliente appelle|aujourd.hui|quelle adresse/i.test(q.enonce))
+    .filter(q => unit !== 'reparateurs' || /problème|serrurier|professionnel|technicien|déplace/i.test(q.enonce))
     .filter(q => unit !== 'a1-l06' || /nom est inscrit|local à vélos|lire le règlement/.test(q.enonce))
     .filter(q => unit !== 'voisinage' || !q.enonce.startsWith('Qui '))
     .filter(q => unit !== 'inscription' || id !== 'tcf-ss-a1-s6-co-3' ||

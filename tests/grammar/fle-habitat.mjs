@@ -27,6 +27,11 @@ try {
       ['logements','2. Les types de logement','le studio','la cabane'],
       ['a1-l04','3. Les pièces et l’extérieur','la cuisine','le sous-sol'],
     ]],
+    ['5. Ça ne marche pas !', [
+      ['a1-l05','1. Les appareils de la maison','le réfrigérateur','le ventilateur'],
+      ['reparateurs','2. Les réparateurs','le serrurier','le plombier'],
+      ['pannes','3. Les pannes et les problèmes domestiques','la fuite','la prise'],
+    ]],
   ]) {
     await pick('Thème',theme)
     for (const [unit, name, word, extra] of topics) {

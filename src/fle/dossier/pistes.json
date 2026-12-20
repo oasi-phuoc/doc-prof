@@ -89,8 +89,12 @@
   ],
   "a1-l05": [
     [
-      "tcf-ss-a1-s25-co-2",
-      "/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-objet-2.mp3"
+      "tcf-ss-a1-s25-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/la-societe-allo-paul-1.mp3"
+    ],
+    [
+      "tcf-ss-a1-s28-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-viens-reparer-1.mp3"
     ]
   ],
   "a1-l06": [
@@ -425,6 +429,26 @@
     [
       "tcf-gram-co-bonjour-a12-017-extrait-1",
       "/lib/audio/grammaire/co/bonjour/a12/piste-017-extrait-1.mp3"
+    ]
+  ],
+  "reparateurs": [
+    [
+      "tcf-ss-a1-s25-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/repar-serrure-1.mp3"
+    ],
+    [
+      "tcf-ss-a1-s7-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/01-quotidien-problème-avec-la-box.mp3"
+    ]
+  ],
+  "pannes": [
+    [
+      "tcf-ss-a1-s25-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-objet-2.mp3"
+    ],
+    [
+      "tcf-ss-a1-s41-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/sos-depannage-j-ecoute-1.mp3"
     ]
   ]
 }

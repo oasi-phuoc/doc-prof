@@ -534,6 +534,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 ### 5. Ça ne marche pas !
 
+**Dossiers dans le générateur** — [Les appareils de la maison, les réparateurs, les pannes et les problèmes domestiques](dossiers-fle.md). Faire décrire un appareil, consulter un planning, puis convenir d’une visite avec la régie. Utiliser une adresse fictive.
+
 **Les pannes à la maison** · `a1-l05` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 35–40 · [Guide, p. 15–17](programme-fle-guides.pdf#page=15) · [Situation, p. 5](fiches-fle-eleves.pdf#page=5)
 
 **Présentation** — La porte reste bloquée. La personne attend dehors sans savoir où aller.

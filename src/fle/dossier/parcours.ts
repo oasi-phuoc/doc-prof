@@ -26,6 +26,13 @@ export function unitTitles(topic: string) {
 export function unitFor(activity: FleActivity) {
   if (activity.lesson === 'B1') return ''
   if (activity.kind === 'page' && isThemePage(activity.page)) return themeActivity(activity.page).unit
+  if (activity.lesson.id === 'a1-l05') {
+    if (activity.category === 'Communication') return 'pannes'
+    if (activity.kind !== 'skill' && activity.category === 'Grammaire') {
+      if (activity.sheet.id === 'a1-l05-1') return 'reparateurs'
+      if (activity.sheet.id === 'a1-l05-3') return 'pannes'
+    }
+  }
   if (activity.lesson.id === 'a1-l02' && activity.kind === 'page') {
     if (['faceWords','looksWords','faceSheet','matchPortraits','labelFace'].includes(activity.page)) return 'portrait'
     if (['clothingWords','outsideWords','detailsWords','outfitSheet','clothingQuiz','outsideQuiz',
@@ -46,6 +53,8 @@ export function dossierActivity(topic: string, id: string) {
   const native = fleActivity(id)
   if (native || !id.startsWith('gram-') || !topic.startsWith('fle-')) return native
   if (topic === 'fle-a1-l01' && id === 'gram-ex-a6-prov-pays') return fleActivity(topic + '-nationalites-words')
+  if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')
+  if (topic === 'fle-a1-l05' && id === 'gram-parcours-serrure-en-panne-a1') return fleActivity('fle-a1-l05-pannesWords')
   return fleTypes.find(type => type.topic === topic)
 }
 

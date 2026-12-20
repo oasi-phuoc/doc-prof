@@ -30,7 +30,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const types = lessonTypes.filter(type => unitFor(type) === unit)
   const { lesson } = activity
   const agreement = unit === 'nationalites' || unit === 'metiers'
-  const dossierOnly = unit === 'portrait' || unit === 'tenue' || (lesson !== 'B1' && unit !== lesson.id && !!themeFor(unit))
+  const dossierOnly = (name: string) => unit === 'portrait' || unit === 'tenue' ||
+    (lesson !== 'B1' && !!themeFor(unit) && !types.some(type => type.category === name))
   const extra = lessonSupplements(activity.topic).filter(entry => unitFor(dossierActivity(activity.topic, entry.type.id) ?? activity) === unit)
   const linked = lessonActivities(activity.topic)
   const selectedActivity = linked.find(item => item.type.id === block.exerciseType)
@@ -39,12 +40,16 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const domain = lesson === 'B1' ? 'fle-b1' : lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
   const linkedGroups = new Map(linked.filter(item => item.category === category).map(item => [item.source, item.group]))
   const groups = (['Vocabulaire', 'Grammaire', 'Communication'] as const).filter(name =>
-    dossierOnly || (agreement && name === 'Communication') || types.some(type => type.category === name) || extra.some(item => item.category === name) || linked.some(item => item.category === name))
+    dossierOnly(name) || (agreement && name === 'Communication') || types.some(type => type.category === name) || extra.some(item => item.category === name) || linked.some(item => item.category === name))
   const units = unitTitles(activity.topic)
   const grammar = !(units && selectedActivity) && !agreement && category === 'Grammaire'
   const notions = new Map<string, string>()
   if (grammar) {
-    if (lesson !== 'B1') for (const sheet of lesson.sheets) notions.set(sheet.id, sheet.titre)
+    if (lesson !== 'B1') for (const sheet of lesson.sheets) {
+      if (types.some(t => t.category === 'Grammaire' && t.kind !== 'skill' && t.sheet.id === sheet.id)) {
+        notions.set(sheet.id, sheet.titre)
+      }
+    }
     for (const item of extra) {
       if (item.category === category && !notions.has(item.notion)) notions.set(item.notion, item.notion)
     }
@@ -136,8 +141,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     </>}
     <SelectBox label="Partie" value={category} disabled={groups.length === 1}
       onChange={name => units && selectedActivity ? change(linked.find(h => h.source === selectedActivity.source && h.category === name)?.type.id)
-        : (agreement || dossierOnly) && name === 'Communication' ? configure({part:'CO'})
-        : dossierOnly && name === 'Grammaire' ? configure({part:'theorie'})
+        : (agreement || dossierOnly(name)) && name === 'Communication' ? configure({part:'CO'})
+        : dossierOnly(name) && name === 'Grammaire' ? configure({part:'theorie'})
         : change(types.find(type => type.category === name)?.id ??
         extra.find(item => item.category === name)?.type.id ?? linked.find(item => item.category === name)?.type.id)}>
       {groups.map(name => <option key={name} value={name}>{name}</option>)}
