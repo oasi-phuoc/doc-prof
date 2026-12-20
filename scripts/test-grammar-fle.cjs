@@ -675,11 +675,12 @@ for (const [level, directory, minimum] of [
   if (level === 'A2') {
     const { Dossier } = load(root + '/src/fle/dossier/Dossier')
     const scenes = require('../src/fle/a2/dossier-images.json')
+    assert.deepEqual(Object.keys(scenes).sort(), courses.filter(c => c.level === level).map(c => c.id).sort())
     for (const [id, titles] of Object.entries(scenes)) {
       const lesson = courses.find(c => c.id === id && c.level === level)
       assert.ok(lesson, id)
       for (const [kind, part] of [['grammaire', 'grammaire'], ['oral', 'PO']]) {
-        const src = directory + id.slice(3) + '-' + kind + '.webp'
+        const src = `/lib/images/grammaire/fle/parcours/${id}-${kind}.webp`
         assert.ok(titles[kind], src)
         assert.equal(gallery.get(src)?.label, titles[kind], src)
         paths.add(src)
@@ -688,6 +689,11 @@ for (const [level, directory, minimum] of [
           const html = renderToStaticMarkup(React.createElement(Dossier, { lesson, face, correction }))
           assert.ok(html.includes('src="' + src + '"'), src)
           assert.equal((html.match(/<img /g) || []).length, 1, id)
+          for (const page of kind === 'oral' ? ['dialogue', 'task'] : ['text', 'write']) {
+            const props = { lesson, sheet: lesson.sheets[0], page, variant: 0, correction, focus: page === 'task' ? 'PO' : undefined }
+            const activity = renderToStaticMarkup(React.createElement(FlePage, props))
+            assert.ok(activity.includes('src="' + src + '"'), id + ' · ' + page)
+          }
         }
       }
     }
