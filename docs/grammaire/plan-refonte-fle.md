@@ -1,5 +1,7 @@
 # Plan de refonte des domaines FLE
 
+[Liste des tâches restantes et avancement par leçon](taches-refonte-fle.md)
+
 ## Générer les fiches par sous-thème
 
 **Référence pour chaque nouvelle leçon** — [Procédure de refonte, progression, médias et contrôles avant publication](dossiers-fle.md).
