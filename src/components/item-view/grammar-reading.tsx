@@ -1,3 +1,7 @@
+import { useContext } from 'react'
+import { FleForms } from '@/fle/comprehension/forms'
+import { FleQuestion } from '@/fle/comprehension/QuestionList'
+import { readingQuestion } from '@/fle/comprehension/resources'
 import type {PreviewMode} from '@/math/types'
 import type {GrammarQuestion} from '@/grammaire/curriculum/types'
 import {grammarReadingChild} from '@/grammaire/curriculum/items'
@@ -6,6 +10,7 @@ import { GrammarSentence } from './grammar-fields'
 import { renderActivityPrompt } from '@/components/sheet-copy'
 
 export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;mode:PreviewMode}) {
+  const forms=useContext(FleForms)
   const u=q.unit,corrected=mode==='answers'
   if (u.kind!=='reading') return null
   const illustrated = u.source.partition === 'daily-illustrated'
@@ -16,6 +21,10 @@ export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;m
     {u.supportLayout==='image-left'?<div className="grammar-reading-image-left"><GrammarImageSupports supports={u.imageSupports}/><div className="grammar-reading-text">{u.text}</div></div>:<>
       <div className="grammar-reading-text">{u.text}</div><GrammarImageSupports supports={u.imageSupports}/>
     </>}
+  </div>
+  if(forms && !child.writingTask)return <div className="grammar-question grammar-reading-question" data-reading-question-id={child.id}>
+    <FleQuestion q={readingQuestion(child,u.text)} slot={0} correction={corrected}/>
+    {corrected && <p className="grammar-explanation">{child.explanation}</p>}
   </div>
   const options=q.readingOptions?.[child.id]
   return <div className={`grammar-question grammar-reading-question${u.responseLines===1?'':' grammar-two-lines'}${child.writingTask?' grammar-reading-writing':''}`} data-reading-question-id={child.id}>

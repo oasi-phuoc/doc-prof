@@ -1,0 +1,210 @@
+import recordings from './ecoutes.json'
+import trios from '../dossier/trios.json'
+import { createRng, shuffle } from '@/math/rng'
+import { groups, pictures } from './images.json'
+import type { TcfCoComplet, TcfCoAssociation, TcfCoImages, TcfQuestion, TcfQuestionQcmTexte, TcfTypeReponse } from '@/tcf/types'
+
+export type Skill = 'CE' | 'CO'
+export type Choice = { text: string, correct: boolean, image?: string }
+export type Question = {
+  prompt: string, answer: string, choices: Choice[], initial: TcfTypeReponse
+  images?: Choice[]
+}
+export type Picked = { key: string, ids: number[] }
+export type Pool = { key: string, questions: Question[], defaults?: number[] }
+export function picked(pool: Pool, saved?: Picked) {
+  const ids = saved?.key === pool.key ? [...new Set(saved.ids)].filter(i => Number.isInteger(i) && pool.questions[i]) : []
+  if (ids.length) return ids
+  return pool.defaults ?? pool.questions.slice(0,5).map((_,i) => i)
+}
+
+const clean = (value: string) => value.toLowerCase().replace(/['’]/g,' ').replace(/[^\p{L}\d]+/gu,' ').trim()
+const noun = (value: string) => clean(value).replace(/^(?:à |dans |sur |de |c est )?(?:au |du |aux |le |la |les |l |un |une |des )?/,'')
+const inside = (text: string, word: string) => !!word && (' '+text+' ').includes(' '+word+' ')
+const picture = new Map(Object.entries(pictures).map(([word,path])=>[noun(word),path]))
+picture.set('joues',pictures['la joue'])
+picture.set('oreilles',pictures['l’oreille'])
+const days = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche']
+const families = [...groups, ['Quel jour',...days],
+  ['Quel mois','janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+  ['Quelle saison','le printemps','l’été','l’automne','l’hiver'],
+  ['Quelle langue','le français','l’italien','l’espagnol','l’allemand','l’anglais','le portugais'],
+  ['Quel moment de la journée','le matin','le soir','l’après-midi','la nuit'],
+  ['Quelle ville','Lausanne','Sion','Berne','Genève','Martigny','Fribourg','Neuchâtel','Zurich','Paris'],
+  ['Quel prénom','Lina','Sofia','Mei','Ana','Rui','Léo','Inès','Dany','Léa','Nora','Mila','Paul','Nadia','Lucas','Noé','Tom','Olena','Idris','Zoé','Samira','Maksym','Bilal','Yara','Carlos'],
+].map(([category,...words])=>({ category, entries:words.map(word=>({word,token:noun(word)})) }))
+
+function seedOf(text:string) {
+  let n=17
+  for (const c of text) n=(Math.imul(n,31)+c.charCodeAt(0))>>>0
+  return n
+}
+
+function optionsFor(prompt:string,answer:string,source:string) {
+  const token = noun(answer)
+  const corpus = clean(source)
+  const rng = createRng(seedOf(prompt+answer))
+  for (const {entries} of families) {
+    if (!entries.some(e=>e.token===token)) continue
+    const other = entries.filter(e=>e.token!==token && !inside(corpus,e.token))
+    if (other.length>=2) return shuffle(rng,other).slice(0,2).map(e=>e.word)
+  }
+  const number = answer.match(/\d+/)
+  if (number && number[0].length<=3) {
+    const n=Number(number[0])
+    const limit=/\d\s*h\b/.test(answer)?23:999
+    const values=[n-1,n+1,n+2,n-2,n+3,n-3].filter(k=>k>0&&k<=limit && !inside(corpus,String(k)))
+    if(values.length>=2)return values.slice(0,2).map(k=>answer.replace(/\d+/,String(k)))
+  }
+  if (/^qui |prénom|quel nom/i.test(prompt) && /^[\p{Lu}][\p{L}’'-]+(?: [\p{Lu}][\p{L}’'-]+)?\.?$/u.test(answer))
+    return shuffle(rng,['Jules','Yasmine','Amélie','Samir','Maya','Benoît'].filter(v=>!inside(corpus,clean(v)) && clean(v)!==clean(answer))).slice(0,2)
+  return []
+}
+
+// Deux heures séparées de douze heures ont le même cadran.
+function imageChoices(choices:Choice[]) {
+  if(choices.length<3 || choices.some(c=>!c.image))return
+  const keys=choices.map(c=>{
+    const hour=noun(c.text).match(/^(\d+) h(?: (\d+))?$/)
+    return hour ? Number(hour[1])%12+':'+(hour[2]??'00') : c.image
+  })
+  if(new Set(keys).size===choices.length)return choices
+}
+
+export function question(row:readonly string[], text:string, initial:TcfTypeReponse='lignes'):Question {
+  const [prompt,answer,...alternatives]=row
+  const distractors=alternatives.length ? alternatives : optionsFor(prompt,answer,text)
+  const values=[answer,...distractors].filter((v,i,all)=>v && all.findIndex(a=>clean(a)===clean(v))===i)
+  const choices=values.length<2?[]:shuffle(createRng(seedOf(prompt+answer)),values.map((v,i)=>({
+    text:v,correct:i===0,image:picture.get(noun(v)),
+  })))
+  const images=imageChoices(choices)
+  return {prompt,answer,choices,images,initial}
+}
+
+// Compléments vérifiables dans le support. On exclut les familles ambiguës
+// et tout autre choix présent dans le document ou dans la transcription.
+export function complete(text:string, skill:Skill, base:Question[]):Question[] {
+  if (base.length>=5 || !text) return base
+  const rows=[...base]
+  const corpus=clean(text)
+  const spoken=skill==='CO'
+  const seen=clean(base.map(q=>q.answer).join(' '))
+  function add(row:string[]) {
+    if(rows.length<5 && !rows.some(q=>clean(q.prompt)===clean(row[0]) || noun(q.answer)===noun(row[1]))) {
+      rows.push(question(row,text,'qcm_texte'))
+    }
+  }
+  for(const {category,entries} of families){
+    if(rows.length>=5) break
+    const hits=entries.filter(e=>inside(corpus,e.token))
+    if(hits.length!==1 || inside(seen,hits[0].token))continue
+    const {word,token}=hits[0]
+    if(category==='Quelle heure' && !new RegExp('(?:^|\\D)'+word.replaceAll(' ','\\s*')+'(?!\\s*\\d)').test(text))continue
+    if(['porte','livre','montre','marche','dos','français','café','suisse'].includes(token) &&
+      !new RegExp('(?:^| )(?:le|la|un|une|ce|cette|ma|mon|sa|son|votre|ton|ta|du|au|en) '+token+'(?: |$)').test(corpus))continue
+    if(category==='Quel prénom' && !text.includes(word))continue
+    if(category==='Quel métier' && token==='photographe' && /photographie/i.test(text) && !/photographe\b/i.test(text))continue
+    const wrong=shuffle(createRng(seedOf(text+word)),entries.filter(e=>e.token!==token&&!inside(corpus,e.token)))
+    if(wrong.length>=2)add([category+(spoken?' entendez-vous ?':category.startsWith('Quelle ')?' est citée dans le texte ?':' est cité dans le texte ?'),word,wrong[0].word,wrong[1].word])
+  }
+  // Un repérage de quantité, seulement lorsque l’unité n’apparaît qu’une fois.
+  for(const [pattern,prompt] of [
+    [/\b\d{1,2}\s+ans\b/gi,'Quel âge est indiqué ?'],
+    [/\b\d+\s+(?:francs|euros)\b/gi,'Quel montant est indiqué ?'],
+    [/\b\d+\s+minutes\b/gi,'Quelle durée est indiquée ?'],
+  ] as const) {
+    const match=text.match(pattern)
+    if(match?.length===1&&!inside(seen,clean(match[0])))add([prompt,match[0]])
+  }
+  addSequenceQuestions(text,spoken,rows,add)
+  return rows
+}
+
+export function fromTcf(q:TcfQuestionQcmTexte, illustrated=false):Question {
+  const choices=q.choix.map(c=>({text:c.texte,correct:!!c.correct,image:picture.get(noun(c.texte))}))
+  const stock=q.formes?.qcm_image?.choix
+  const images=stock?.length && stock.every(c=>c.image) && stock.filter(c=>c.correct).length===1
+    ? stock.map(c=>({text:c.alt??'',image:c.image,correct:!!c.correct}))
+    : imageChoices(choices)
+  return {prompt:q.enonce,choices,images,initial:illustrated && images?'qcm_image':'qcm_texte',
+    answer:q.formes?.lignes?.reponse_modele || choices.find(c=>c.correct)?.text || ''}
+}
+
+export function asTcf(q:Question):TcfQuestionQcmTexte {
+  return { enonce:q.prompt,type_reponse:'qcm_texte',
+    choix:q.choices.map((c,i)=>({id:String(i+1),texte:c.text,correct:c.correct})),
+    formes:{lignes:{nb_lignes:1,reponse_modele:q.answer},
+      ...(q.images && {qcm_image:{choix:q.images.map((c,i)=>({id:String(i+1),image:c.image!,alt:c.text,correct:c.correct}))}}),
+    },
+  }
+}
+
+const additions:Record<string,string[]> = recordings
+const illustrations:Record<string,{enonce:string, images:Record<string,string>}> = trios
+
+export function audioQuestions(text:string, pool:TcfQuestion[], path='', id='') {
+  const originals=pool.filter((q):q is TcfQuestionQcmTexte=>q.type_reponse==='qcm_texte')
+  const base=originals.map(q=>fromTcf(q))
+  const rows=[...base]
+  for(const line of additions[path]??[]) {
+    const row=line.split('|')
+    if(!rows.some(q=>q.prompt===row[0])) rows.push(question(row,text,'qcm_texte'))
+  }
+  const extra=complete(text,'CO',rows).slice(base.length).filter(q=>q.choices.length===3)
+  return [...pool.map(q=>{
+    if(q.type_reponse!=='qcm_texte' || q.formes?.qcm_image) return q
+    const row=fromTcf(q)
+    const trio=illustrations[id]
+    if(trio?.enonce===q.enonce && row.choices.every(c=>trio.images[c.text])) {
+      row.images=row.choices.map(c=>({...c,image:trio.images[c.text]}))
+    }
+    return row.images ? {...q,formes:{...q.formes,qcm_image:asTcf(row).formes!.qcm_image}} : q
+  }),...extra.map(asTcf)]
+}
+
+export function listeningPool(ex:TcfCoComplet|TcfCoAssociation|TcfCoImages) {
+  const {support}=ex
+  const audio='audios' in support && support.audios?.length?support.audios:[support.audio]
+  const implicit=audio.length>1 && ex.questions.length===audio.length && ex.questions.every(q=>q.audio==null)
+  return audio.flatMap((path,i)=>{
+    const transcript=Array.isArray(support.transcription)?support.transcription[i]:audio.length===1?support.transcription:''
+    const original=implicit?[ex.questions[i]]:ex.questions.filter(q=>(q.audio??1)===i+1)
+    if(!original.length)return []
+    return audioQuestions(transcript??'',original,path,ex.id).map(q=>audio.length>1?{...q,audio:i+1}:q)
+  })
+}
+
+// Repérer l’ordre des informations sans inventer de détails. Ces propositions
+// sont des extraits distincts d’un même support, jamais d’une autre écoute.
+function addSequenceQuestions(text:string,spoken:boolean,rows:Question[],add:(row:string[])=>void) {
+  if(rows.length>=5)return
+  const body=text.replace(/^.*?Documents? [A-Z]\.\s*/i,'').replace(/^\s*(?:Page \d+\.?\s*)?(?:(?:Exercice|Activité|Piste) \d+\.?\s*)?/i,'')
+  const parts=body.split(/\n+|[.?!;…]+(?:\s+|$)/u)
+    .map(line=>line.replace(/^[-–—\s«]+|[»\s]+$/gu,'').replace(/^[\p{Lu}][\p{Ll}]+\s*:\s*/u,''))
+    .filter(p=>p.split(/\s+/).length>=2 && p.length<=95 && !/^(?:page|exercice|piste|activité) \d/i.test(p))
+  const vocab=Array.from(new Set(body.match(/(?<![\p{L}’'])[\p{Ll}]{5,}(?!\p{L})/gu)??[]))
+  const rng=createRng(seedOf(text))
+  const medium=spoken?'dans l’enregistrement':'dans le texte'
+  if(parts.length>=3 && new Set(parts.map(clean)).size===parts.length){
+    const quote=(s:string)=>'« '+s+' »'
+    const choices=parts.length>3?parts.slice(1,4):parts
+    add(['Parmi ces passages, lequel vient en premier '+medium+' ?',...choices.map(quote)])
+  }
+  // Une phrase à compléter avec trois mots du support de même nature apparente.
+  // Les noms propres, adresses et numéros ne sont jamais découpés.
+  if(rows.length>=5 || vocab.length<3)return
+  const used=clean(rows.map(q=>q.answer).join(' '))
+  const candidates=shuffle(rng,Array.from(body.matchAll(/\b(le|la|les|des|une?|du|au|aux|mon|ma|mes|son|sa|ses|votre|notre|cette|ce) ([\p{Ll}]{4,})(?=[\s.,!?;:]|$)/gu)))
+  for(const match of candidates){
+    const word=match[2]
+    if(inside(used,word) || ['petit','grand','autre','nouveau','premier','dernier','jeune','même','bonne','petite','grande','autres'].includes(word))continue
+    const before=body.slice(0,match.index).split(/[.?!;\n]/).at(-1)!.trim().split(/\s+/).slice(-5).join(' ')
+    const prefix=(before+' '+match[1]).trim()
+    if(!before||prefix.length<10 ||prefix.length>50 || body.split(prefix+' ').length!==2)continue
+    const wrong=shuffle(rng,vocab.filter(v=>v!==word && !prefix.includes(v) && !inside(used,v)))
+    if(wrong.length<2)continue
+    add(['Quel mot vient après « '+prefix+' » ?',word,...wrong.slice(0,2)])
+    break
+  }
+}

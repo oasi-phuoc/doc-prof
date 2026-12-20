@@ -13,7 +13,8 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
   const { words, advanced, track, training, oralCards } = settings ?? {}
   const options = { words, advanced, track, training, oralCards, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
-    ...base, fleDossier: { ...options, part: step.part, step },
+    ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
+    fleDossier: { ...options, part: step.part, step, questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
 
@@ -153,8 +154,14 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
     if (replacement) {
       if (!replacement.length && i === index) active = Math.max(0, active - 1)
       result.push(...replacement)
-    } else if (i === index) result.push({ ...page, fleDossier: next })
-    else if (linked(page) && Object.keys(shared).length) result.push({ ...page, fleDossier: { ...page.fleDossier!, ...shared } })
+    } else if (i === index || (linked(page) && Object.keys(shared).length)) {
+      const old = page.fleDossier!
+      const options = i === index ? next : {...old,...shared}
+      const changed = options.scenario!==old.scenario ||
+        (old.part==='CE' && old.advanced!==options.advanced) ||
+        (old.part==='CO' && old.track!==options.track)
+      result.push({...page, fleDossier:options, ...(changed && {tcfFormModes:undefined})})
+    }
     else result.push(page)
   })
   return { pages: result, index: active }

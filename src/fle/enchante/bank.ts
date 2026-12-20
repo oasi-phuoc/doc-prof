@@ -1,3 +1,4 @@
+import { complete, question, type Skill } from '../comprehension/questions'
 import { isVocabularyPage, hasVocabulary } from '../vocabulaire'
 import { registrationImage } from '../vocabulaire/identite'
 import { healthUnits, isHealthPage } from '../health-units'
@@ -100,6 +101,12 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   const message = (id?: string) => messages.find(r => r.id === id) ?? messages[0]!
   const situation = (id?: string) => situations.find(r => r.id === id) ?? situations[0]!
 
+  function comprehension(skill:Skill, id?:string) {
+    const source=skill==='CO'?message(id):reading(id)
+    const rows=source.questions.map(row=>question(row,source.text))
+    return complete(source.text,skill,rows)
+  }
+
   function supports(exercise: Exercise) {
     if (isPilotPage(exercise)) return people.map(p => ({ id: p.id, title: p.town, genre: '' }))
     if (exercise === 'CO') return messages.map(m => ({ id: m.id, title: m.title, genre: '' }))
@@ -185,11 +192,11 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     const result: Selection = { id }
     for (const skill of ['CO', 'CE'] as const) {
       if (exercise !== 'task' && exercise !== skill) continue
-      const length = (skill === 'CO' ? message(id) : reading(id)).questions.length
+      const length = comprehension(skill,id).length
       const picked = [...new Set(saved[skill])].filter(i => Number.isInteger(i) && i >= 0 && i < length)
       result[skill] = picked.length ? picked : personFor(id)
-        ? Array.from({ length: length - 1 }, (_, i) => i)
-        : sample(length, length - 1, seed + length * 293)
+        ? Array.from({ length: Math.min(5,length) }, (_, i) => i)
+        : sample(length, Math.min(5,length), seed + length * 293)
     }
     return result
   }
@@ -207,7 +214,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     const rows = info.firstRows?.(exercise, avoir)
     return rows ? { rows } : {}
   }
-  return { ...info, opening, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
+  return { ...info, comprehension, opening, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
 }
 
 const registrations = people.map(registration)

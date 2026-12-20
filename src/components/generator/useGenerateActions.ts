@@ -377,7 +377,9 @@ export function useGenerateActions({
       if (half || hasLockedItems(block)) return page
       const options = redrawDossier(dossier, drawSeed, tracks[unitFor(fle)]?.length ?? 0,
         typeof target === 'string' ? target : undefined)
-      return options === dossier ? page : setPageBlock(page, targetBlock, { fleDossier: options, libreItems: undefined })
+      return options === dossier ? page : setPageBlock(page, targetBlock, { fleDossier: options, libreItems: undefined,
+        ...((dossier.scenario!==options.scenario || dossier.track!==options.track) && { tcfFormModes:undefined }),
+      })
     }
     if (fle?.kind === 'drill' && block.fleSelection?.drill && !hasLockedItems(block) && !half) {
       return setPageBlock(page, targetBlock, { contentSeed: drawSeed, fleSelection: undefined, libreItems: undefined })
@@ -388,7 +390,7 @@ export function useGenerateActions({
       const previous = renderedActivity(page, index, targetBlock)?.items[0]?.flePage?.encounter?.selection
         ?? bank.drawSelection(exercise, seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP + (block.contentSeed ?? 0), block.fleSelection)
       return setPageBlock(page, targetBlock, {
-        contentSeed: drawSeed, fleSelection: bank.drawSelection(exercise, drawSeed, {}, previous), libreItems: undefined,
+        contentSeed: drawSeed, fleSelection: bank.drawSelection(exercise, drawSeed, {}, previous), libreItems: undefined, tcfFormModes:undefined,
       })
     }
     const variedSeed = () => {

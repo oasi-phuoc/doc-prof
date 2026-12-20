@@ -220,3 +220,90 @@ test('Changer la banque de départ après génération garde les variantes et le
   assert.equal(reset.pages.length,5)
   assert.equal(reset.pages[2].fleDossier.words.length,9)
 })
+
+const {scenePool}=get('fle/comprehension/scenarios')
+const {dossierPool}=get('fle/comprehension/dossier')
+const {FleForms}=get('fle/comprehension/forms')
+const {FleQuestions}=get('fle/comprehension/QuestionList')
+const {picked}=get('fle/comprehension/questions')
+const {bankPool}=get('fle/comprehension/resources')
+const {fleResources,generateFle}=get('fle/generate')
+
+test('CE · cinq questions choisies par défaut, une sixième en renforcé et un corrigé par choix',()=>{
+  for(const unit of ['identite',...Object.keys(suites)]) {
+    for(let i=0;i<sceneCount;i++) for(const advanced of [false,true]) {
+      const pool=scenePool(unit,i,advanced)
+      assert.equal(pool.questions.length,advanced?6:5,pool.key)
+      assert.equal(picked(pool).length,5)
+      for(const q of pool.questions){
+        assert.ok(q.prompt && q.answer && q.choices.length>=2,pool.key+' '+q.prompt)
+        assert.equal(q.choices.filter(c=>c.correct).length,1)
+        if(q.images) {
+          assert.equal(q.images.filter(c=>c.correct).length,1)
+          assert.equal(new Set(q.images.map(c=>c.image)).size,q.images.length)
+        }
+      }
+    }
+  }
+})
+
+test('CE · cocher dans un ordre différent conserve la forme de chaque question et masque les solutions',()=>{
+  const pool=scenePool('identite',6,false)
+  const selection={key:pool.key,ids:[4,0,1,0,100]}
+  assert.deepEqual(picked(pool,selection),[4,0,1])
+  assert.deepEqual(picked(scenePool('identite',7,false),selection),[0,1,2,3,4])
+  const modes=['qcm_image','lignes',undefined,undefined,'qcm_texte']
+  const render=correction=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes,change:()=>{}}},
+    createElement(FleQuestions,{pool,selection,correction})))
+  const student=render(false)
+  assert.deepEqual([...student.matchAll(/data-format="([^"]+)"/g)].map(m=>m[1]),['qcm_texte','qcm_image','lignes'])
+  assert.equal((student.match(/<img /g)??[]).length,3)
+  assert.doesNotMatch(student,/fd-key|☑/)
+  const answers=render(true)
+  assert.equal((answers.match(/☑/g)??[]).length,2)
+  assert.ok(answers.includes(pool.questions[1].answer))
+  assert.doesNotMatch(answers,/<button/)
+})
+
+test('Dossiers · les lectures et les écoutes gardent leurs propres sélections après génération et sauvegarde',()=>{
+  const {menu,block,generate,activity}=setup('fle-a1-l01','identite')
+  const [reading]=comprehensionPicks(menu,block,'CE')
+  const pool=scenePool('identite',0,false)
+  block.fleDossier={part:'CE',scenario:0,questions:{key:pool.key,ids:[3,1]}}
+  const pages=JSON.parse(JSON.stringify(generate([reading,{...reading,scenario:1}])))
+  const [first,second]=pages.map(p=>generateFle(p,7).items[0].flePage.dossier)
+  assert.deepEqual(picked(dossierPool(activity.lesson,first),first.options.questions),[3,1])
+  assert.equal(picked(dossierPool(activity.lesson,second),second.options.questions).length,5)
+  const listening=dossierPool(activity.lesson,{unit:'identite',part:'CO',options:{track:0}})
+  assert.equal(listening.questions.length,5)
+  const {listening:track}=get('fle/dossier/ecoutes')
+  const {tcfExerciseById}=get('tcf/loader')
+  const ex=tcfExerciseById(track('identite',0).id)
+  for(const row of listening.questions){
+    const source=ex.questions.find(q=>q.enonce===row.prompt)
+    assert.ok(source)
+    assert.equal(row.choices.find(c=>c.correct).text,source.choix.find(c=>c.correct).texte)
+  }
+  for(const [unit,entries] of Object.entries(tracks)) for(const [i] of entries.entries()) {
+    const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
+    assert.equal(picked(pool).length,Math.min(pool.questions.length,5))
+    for(const q of pool.questions){
+      assert.ok(q.answer && q.prompt,unit)
+      assert.equal(q.choices.filter(c=>c.correct).length,1)
+      if(q.images)assert.ok(q.images.every(c=>c.image))
+    }
+  }
+})
+
+test('FLE · les pistes de la bibliothèque utilisent le même indice pour la sélection et le format TCF',()=>{
+  const activity=fleTypes.find(a=>a.kind==='skill' && a.lesson==='B1' && a.skill==='CO')
+  const choice=fleResources(activity)[0]
+  const pool=bankPool(choice)
+  const config={exerciseType:activity.id,topic:activity.topic,fleResourceKey:choice.key,
+    fleQuestions:{key:pool.key,ids:[3,0]},tcfFormModes:[undefined,'lignes','qcm_texte']}
+  const rows=generateFle(config,42).items.flatMap(i=>i.tcf?.kind==='audio_cadre'?i.tcf.questions:[])
+  assert.deepEqual(rows.map(q=>q.enonce),[pool.questions[3].prompt,pool.questions[0].prompt])
+  assert.deepEqual(rows.map(q=>q.formModeIndex),[1,2])
+  assert.equal(rows[0].kind,'lignes')
+  assert.equal(rows[1].kind,'qcm')
+})

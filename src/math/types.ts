@@ -1114,6 +1114,7 @@ export type RealMapSettings = {
 export type PerimeterOutlineColor = 'black' | 'blue' | 'green' | 'purple' | 'varied'
 
 export type ExerciseBlock = {
+  fleQuestions?: import('@/fle/comprehension/questions').Picked
   fleDossier?: import('@/fle/dossier/parcours').Options
   fleVocabulary?: { unit:string, lexiconGroup?:number, words?:import('@/fle/dossier/parcours').Word[] }
   fleResourceKey?: string

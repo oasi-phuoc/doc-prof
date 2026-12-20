@@ -16,7 +16,13 @@ export const tracks: Record<string, string[][]> = pistes
 // Les pistes du corps restent celles de Sciences et santé. On réutilise
 // les consignes de l’échauffement et les phrases courtes de l’anatomie.
 function bodyQuestions(id: string, src: string) {
-  if (id === 'sante-corps-co-a1') return sequences.find(s => s.topic === 'corps' && s.level === 'A1')!.co!
+  if (id === 'sante-corps-co-a1') {
+    const source = sequences.find(s => s.topic === 'corps' && s.level === 'A1')!.co!
+    return { ...source, questions: [...source.questions,
+      ['Quelle partie du corps faut-il plier ?', 'Les genoux', 'Les bras', 'Les doigts'],
+      ['Avec quoi faut-il toucher le nez ?', 'Un doigt', 'Un coude', 'Un genou'],
+    ] }
+  }
   const topic = id.startsWith('sante-visage-') ? 'visage' : 'corps'
   const entries = anatomyVocabulary[topic]
   const term = entries.find(t => id === 'sante-' + topic + '-' + t.id)
@@ -30,7 +36,7 @@ function bodyQuestions(id: string, src: string) {
   return {
     text: term.action.replace('|', ' '),
     questions: [
-      ['Quel début de phrase entends-tu ?', ...choices.map(t => t.action.split('|')[0])],
+      ['Quel début de phrase entendez-vous ?', ...choices.map(t => t.action.split('|')[0])],
       ['Quelle partie du ' + topic + ' est nommée ?', ...choices.map(t => anatomyLabel(t))],
     ],
   }
@@ -51,7 +57,9 @@ function readTrack(unit: string, index: number) {
   if (!row) throw new Error('Piste TCF introuvable · ' + id)
   const text = 'transcription' in source.support ? source.support.transcription : ''
   const transcription = Array.isArray(text) ? text[(row.dialogueIndex ?? 1) - 1] : text
-  const questions = (row.questionPool ?? []).filter(q => q.type_reponse === 'qcm_texte')
+  const pool = (row.questionPool ?? []).filter(q => q.type_reponse === 'qcm_texte').filter(q =>
+    (unit !== 'nationalites' || !/métier/.test(q.enonce)))
+  const priority = pool
     .filter(q => !prompts[id] || prompts[id].includes(q.enonce))
     .filter(q => unit !== 'nationalites' || /nationalité/.test(q.enonce))
     .filter(q => unit !== 'dateInvitation' || /quel jour|quelle date|matin|quelle heure|quel événement/i.test(q.enonce))
@@ -67,7 +75,8 @@ function readTrack(unit: string, index: number) {
     .filter(q => unit !== 'voisinage' || !q.enonce.startsWith('Qui '))
     .filter(q => unit !== 'inscription' || id !== 'tcf-ss-a1-s6-co-3' ||
       /document|horaire|finalement/.test(q.enonce))
-    .slice(0, 3)
+  const questions = [...priority,...pool.filter(q=>!priority.includes(q))]
+    .filter((q,i,all)=>all.findIndex(other=>other.enonce===q.enonce)===i)
     .map((q, i) => {
       // La banque range souvent la réponse correcte en tête. Ne pas modifier la source.
       const choix = q.choix.filter(c => !c.correct)

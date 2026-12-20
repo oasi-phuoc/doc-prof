@@ -41,7 +41,7 @@ export function drawContent(lesson: Course, face: Face) {
         picture: scene, dialogue: undefined, speakers,
         reading: {
           genre: document.genre, text: document.text,
-          questions: ordered(document.questions, draw).slice(0,reading.questions.length),
+          questions: ordered(document.questions, draw),
           task: scene.writing, model: scene.writtenModel,
         },
       }

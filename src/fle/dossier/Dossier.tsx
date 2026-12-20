@@ -1,3 +1,5 @@
+import { FleQuestions } from '../comprehension/QuestionList'
+import { dossierPool } from '../comprehension/dossier'
 import { describe } from '../entrainement/lexique'
 import { TrainingPage } from '../entrainement/Fiche'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -131,20 +133,14 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <h2>J’écoute et je comprends</h2>
         {options.scenario != null && <b className="fd-level">Situation {options.scenario+1}</b>}
         <div className="fd-media" data-tcf-id={track.id}><Ecoute src={track.src} label="Compréhension orale"/>
-          <p>Écoute une première fois. Lis les questions, écoute encore une fois et coche une réponse par question.</p></div>
-        {ordered([...track.questions], draw).map((q,i) => <section key={i}><h3>{i+1}. {q.enonce}</h3>
-          <div className={q.illustrated ? 'fd-trio' : undefined}>
-            {ordered([...q.choix], draw && draw + i).map(c => <p key={c.id} className={correction && c.correct ? 'fd-key' : ''}>
-              {c.image && <img src={c.image} alt=""/>}
-              {correction && c.correct ? '☑' : '☐'}　{c.texte}
-            </p>)}
-          </div>
-        </section>)}
+          <p><b>Écoutez</b> deux fois. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p></div>
+        <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
         {correction && track.transcription && track.transcription.length < 410 && <p className="fd-note fd-transcript">{track.transcription}</p>}
       </>
       case 'CE': return <>
         <h2>Je lis et je comprends</h2><section><h3>{reading.genre}</h3><p className="fd-note fd-text">{reading.text}</p></section>
-        <p>Réponds à partir du texte.</p><Questions rows={reading.questions} correction={correction}/>
+        <p><b>Cochez</b> ou <b>écrivez</b> la réponse à partir du texte.</p>
+        <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
       </>
       case 'PO': return <>
         <h2>On joue la situation</h2>

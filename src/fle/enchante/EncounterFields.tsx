@@ -1,3 +1,4 @@
+import { QuestionPicker } from '../comprehension/QuestionList'
 import recordings from './recordings.json'
 import { useEffect, useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -103,7 +104,7 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
   const player = useRef<HTMLAudioElement>(null)
   const [stopMessage, setStopMessage] = useState(0)
   const [stopModel, setStopModel] = useState(0)
-  const { drawSelection, message, practiceRows, reading, supports, situation, questionRow } = bankOf(draw)
+  const { drawSelection, message, practiceRows, comprehension, supports, situation, questionRow } = bankOf(draw)
   const { exercise, selection, avoir } = draw
   const { rows, id } = selection
   const profile = personFor(id)
@@ -167,14 +168,11 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
       {(['CO', 'CE'] as const).map(skill => {
         const picked = selection[skill]
         if (!picked) return null
-        const source = skill === 'CO' ? message(id) : reading(id)
+        const source = { questions:comprehension(skill,id) }
         return <fieldset key={skill}>
           <legend>{skill === 'CO' ? 'Questions d’écoute' : 'Questions de lecture'} · {picked.length}/{source.questions.length}</legend>
-          {source.questions.map(([q], i) => <label key={i}>
-            <input type="checkbox" checked={picked.includes(i)} disabled={picked.length === 1 && picked.includes(i)}
-              onChange={() => onChange({ ...selection, [skill]: picked.includes(i) ? picked.filter(n => n !== i) : [...picked, i] })}/>
-            <span>{picked.includes(i) && <b>{picked.indexOf(i) + 1}. </b>}{q}</span>
-          </label>)}
+          <QuestionPicker pool={{key:skill,questions:source.questions}} value={{key:skill,ids:picked}}
+            change={({ids})=>onChange({...selection,[skill]:ids})}/>
           <button type="button" className="button secondary" onClick={() => onChange({
             ...selection, [skill]: sample(source.questions.length, picked.length, randomSeed(), picked),
           })}>Mélanger les questions {skill === 'CO' ? 'd’écoute' : 'de lecture'}</button>

@@ -25,6 +25,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...initial, words, oralCards:block.fleDossier?.oralCards, track:before?.track, advanced:before?.advanced,
     ...(item.id === 'roles' && before?.part === 'PO' && before.scenario == null &&
       {draw:before.draw, draws:before.draws}),
+    questions: before?.part === initial.part ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 : before?.scenario ?? before?.track ?? 0}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.ids?.includes(initial.training.ids![0]) &&
@@ -38,6 +39,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   return {
     ...clearLibreContentFreeze(), ...applyType(item.type,block), ...fleTypeDefaults(domain,item.type.id),
     ...(item.supplement && { ...supplementDefaults(item.supplement), topic:block.topic }),
+    fleQuestions: sameUnit && block.exerciseType===item.type.id ? block.fleQuestions : undefined,
+    tcfFormModes: sameUnit && block.exerciseType===item.type.id && before?.part===initial?.part ? block.tcfFormModes : undefined,
     fleDossier, fleVocabulary:!initial && words && unit ? {unit:unitFor(unit),words} : undefined, fleSelection:sameCards ? block.fleSelection : undefined, fleResourceKey:undefined,
   }
 }
@@ -89,6 +92,10 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
         grammarSupportId:block.grammarSupportId, grammarCoAudioId:block.grammarCoAudioId,
       }),
       ...(key && { fleResourceKey:key }),
+    }
+    if ((key && key!==block.fleResourceKey) ||
+        (scenario!=null && block.fleDossier && scenario!==block.fleDossier.scenario)) {
+      config.tcfFormModes=undefined
     }
     const activity = fleActivity(item.type.id)
     if (!patch.fleDossier || !activity || activity.lesson === 'B1') return [config]

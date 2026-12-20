@@ -8,6 +8,17 @@
 4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. Dans **Grammaire**, cochez les notions, la théorie et les exercices utiles. Dans **Communication**, indiquez le nombre de compréhensions et de productions orales et écrites. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
 5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
 
+### Choisir les questions d’une lecture ou d’une écoute
+
+Dans **Communication**, ouvrez **Compréhension écrite** ou **Compréhension orale**. Choisissez la situation ou la piste. Sur une fiche déjà générée, ouvrez les paramètres de la page à modifier.
+
+- Dans **Questions**, utilisez **−** et **+** ou saisissez le nombre de questions. La valeur de départ est cinq si le support le permet. Une piste de quelques mots peut proposer moins de questions.
+- **Cochez** les questions que vous souhaitez garder. Le numéro indique leur ordre sur la fiche. Pour déplacer une question à la fin, décochez-la puis cochez-la à nouveau. Gardez au moins une question.
+- Dans la marge de la fiche élève, choisissez **Texte** pour un QCM écrit, **Image** pour un QCM illustré ou **Phrase** pour une réponse sur une ligne. Les boutons sont disponibles quand les réponses correspondantes sont prêtes. Le mode image nécessite une illustration pour chaque choix.
+- **Vérifiez** le corrigé. Il reprend la sélection et le format de chaque question. Les commandes de la marge ne sont pas imprimées.
+
+Le nombre d’activités de la fenêtre **Générer** détermine combien de documents ou d’écoutes vous ajoutez. Le nombre de questions se règle ensuite pour chaque support. Un changement de document, de piste ou de niveau utilise les questions du nouveau support. Les exercices distincts de type *Vrai ou faux* conservent leur présentation.
+
 ### Exemple pour l’identité
 
 Pour travailler les documents de voyage, décochez *la profession* puis cochez *un passeport*. Les cartes, les exercices de vocabulaire et les réponses utilisent cette sélection commune. Vous pouvez choisir uniquement la copie et la dictée en cliquant sur **Tout décocher**, puis en cochant ces deux activités. La liste des mots reste la même.

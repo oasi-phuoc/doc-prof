@@ -1,3 +1,5 @@
+import { scenePool } from '../comprehension/scenarios'
+import { FleQuestions } from '../comprehension/QuestionList'
 import type { Face } from '../dossier/parcours'
 import { chapter, parts } from '../dossier/parcours'
 import { lessonB1 } from '../b1/programme'
@@ -23,9 +25,8 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
     <b className="fd-level">Situation {index+1}{!oral && (advanced ? ' · Écrit renforcé' : ' · Écrit standard')}</b>
     <p className="fd-note fd-text">{text}{advanced && '\n'+more}</p>
     {reading ? <>
-      <h3>Lis le document. Réponds aux questions.</h3>
-      <div className="fd-questions">{questions.map(([q,a])=><section key={q}><h3>{q}</h3>
-        {correction ? <p className="fd-key">{a}</p> : <Lines n={2}/>}</section>)}</div>
+      <p><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
+      <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : oral ? <>
       <h3>Jouez la scène à deux.</h3>
       <section><h3>Rôle A</h3><p>Présente la situation. Pose ces questions à ton partenaire.</p>

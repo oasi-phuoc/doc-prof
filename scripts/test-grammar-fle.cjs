@@ -1000,7 +1000,7 @@ test('Faire connaissance · six inscriptions cohérentes, des activités distinc
     const selection = { id: p.id }
     const task = generateFle({ exerciseType: topic + '-task', fleSelection: selection }, 12).items
     const draw = task[0].flePage.encounter
-    assert.deepEqual(draw.selection, { ...selection, CO: [0, 1, 2], CE: [0, 1, 2, 3] })
+    assert.deepEqual(draw.selection, { ...selection, CO: [0, 1, 2, 3, 4], CE: [0, 1, 2, 3, 4] })
     assert.notEqual(bank.drawSelection('task', 1, {}, draw.selection).id, p.id)
     for (const item of [...task, ...types.map(t => generateFle({ exerciseType: t.id, fleSelection: selection }, 12).items[0])]) {
       const encounter = item.flePage.encounter

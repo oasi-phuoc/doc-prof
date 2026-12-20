@@ -1,3 +1,4 @@
+import { audioItems, readingItems } from './comprehension/resources'
 import { lessonB1, routeB1, situationId } from './b1/programme'
 import { dossierSteps, individualVocabulary, stepId, withRoleCards } from './dossier/worksheet'
 import { chapter, unitFor } from './dossier/parcours'
@@ -117,7 +118,15 @@ export function generateFle(page: PageConfig, seed: number): {
     const resources = fleResources(activity, page.fleResourceKey)
     const choice = page.fleResourceKey ? resources.find(item => item.key === page.fleResourceKey) : resources[0]
     if (choice) {
+      if(choice.kind==='communication') {
+        const audio=audioItems(choice,page,seed)
+        if(audio)return audio
+      }
       const result = tryGenerateGrammaireBlock(sourceConfig(page, choice), seed)
+      if(result && choice.kind==='communication' && result.items[0]?.grammar) {
+        const items=readingItems(choice,page,result.items[0].grammar)
+        if(items)result.items=items
+      }
       const pinned = page.fleSelection?.drill
       if (result && choice.kind === 'grammar' && lessonBank(activity.topic) && pinned?.length) {
         const { units, presentations } = choice.bank
