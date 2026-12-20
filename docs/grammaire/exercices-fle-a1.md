@@ -131,3 +131,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.5 · Les invitations | 2 | 17 |
 | A1.6 · J’habite dans un appartement. | 3 | 17 |
 | A1.7 · Ça ne marche pas ! | 3 | 17 |
+| A1.8 · Respectons notre immeuble ! | 5 | 17 |

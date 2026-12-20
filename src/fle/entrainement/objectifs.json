@@ -16,5 +16,10 @@
   "a1-l04": {"goal": "Accorder l’article défini et élider", "changes": [["Je visite le salon.", "entrée", "Je visite l’entrée."], ["Je regarde la chambre.", "balcons", "Je regarde les balcons."]]},
   "a1-l05": {"goal": "Conjuguer pouvoir et garder l’infinitif", "changes": [["Je peux laver le linge.", "Nous", "Nous pouvons laver le linge."], ["Elle peut démarrer.", "Vous", "Vous pouvez démarrer."]]},
   "reparateurs": {"goal": "Conjuguer venir au présent", "changes": [["Il vient demain.", "Ils", "Ils viennent demain."], ["Tu viens à midi.", "Nous", "Nous venons à midi."]]},
-  "pannes": {"goal": "Conjuguer prendre au présent", "changes": [["Je prends rendez-vous.", "Nous", "Nous prenons rendez-vous."], ["Il prend mon numéro.", "Ils", "Ils prennent mon numéro."]]}
+  "pannes": {"goal": "Conjuguer prendre au présent", "changes": [["Je prends rendez-vous.", "Nous", "Nous prenons rendez-vous."], ["Il prend mon numéro.", "Ils", "Ils prennent mon numéro."]]},
+  "a1-l06": {"goal": "Donner une consigne avec vous", "changes": [["Ferme la porte.", "vous", "Fermez la porte."], ["Prends l’escalier.", "vous", "Prenez l’escalier."]]},
+  "qualites": {"goal": "Accorder une qualité et donner un conseil", "changes": [["Mon voisin est gentil.", "Ma voisine", "Ma voisine est gentille."], ["Sois patient.", "vous, deux filles", "Soyez patientes."]]},
+  "voisinage": {"goal": "Passer de la consigne à l’interdiction", "changes": [["Ouvre la porte.", "interdire", "N’ouvre pas la porte."], ["Bloquez le passage.", "interdire", "Ne bloquez pas le passage."]]},
+  "animaux": {"goal": "Adapter une consigne au destinataire", "changes": [["Tiens ton chien.", "vous", "Tenez votre chien."], ["Ne touchez pas le chat.", "tu", "Ne touche pas le chat."]]},
+  "vieClasse": {"goal": "Passer de tu à vous à l’impératif", "changes": [["Ouvre ton livre.", "vous", "Ouvrez votre livre."], ["Éteignez vos téléphones.", "tu", "Éteins ton téléphone."]]}
 }
