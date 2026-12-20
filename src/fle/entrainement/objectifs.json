@@ -75,5 +75,9 @@
   "chambre": {"goal": "Situer un objet par rapport à un autre", "changes": [["La lampe est à côté du lit.", "porte", "La lampe est à côté de la porte."], ["Le sac est à droite de la chaise.", "fauteuil", "Le sac est à droite du fauteuil."]]},
   "paysages": {"goal": "Employer près de et au bord de", "changes": [["Je suis près du lac.", "forêt", "Je suis près de la forêt."], ["On marche au bord de la rivière.", "lac", "On marche au bord du lac."]]},
   "meteo": {"goal": "Distinguer il fait et il y a", "changes": [["Il fait beau.", "du vent", "Il y a du vent."], ["Il y a du soleil.", "chaud", "Il fait chaud."]]},
-  "a1-l19": {"goal": "Choisir du, de la ou de l’ après faire", "changes": [["Je fais du vélo.", "natation", "Je fais de la natation."], ["Nous faisons de la randonnée.", "escalade", "Nous faisons de l’escalade."]]}
+  "a1-l19": {"goal": "Choisir du, de la ou de l’ après faire", "changes": [["Je fais du vélo.", "natation", "Je fais de la natation."], ["Nous faisons de la randonnée.", "escalade", "Nous faisons de l’escalade."]]},
+  "a1-l20": {"goal": "Accorder le démonstratif", "changes": [["Ce concert est gratuit.", "entrée", "Cette entrée est gratuite."], ["Je prends ce billet.", "pluriel", "Je prends ces billets."]]},
+  "musees": {"goal": "Distinguer ce, cet et cette", "changes": [["Je vois ce portrait.", "atelier", "Je vois cet atelier."], ["J’aime cet atelier.", "exposition", "J’aime cette exposition."]]},
+  "lieuxCulturels": {"goal": "Employer cet devant une voyelle", "changes": [["Je connais ce théâtre.", "escalier", "Je connais cet escalier."], ["Regarde cet escalier.", "portes", "Regarde ces portes."]]},
+  "artistes": {"goal": "Accorder le démonstratif avec la personne", "changes": [["Ce chanteur arrive.", "artiste, un homme", "Cet artiste arrive."], ["Cette danseuse arrive.", "pluriel", "Ces danseuses arrivent."]]}
 }
