@@ -2527,6 +2527,148 @@
         "A1",
         "A2"
       ]
+    },
+    "une fête": {
+      "text": "une fête",
+      "src": "/lib/audio/vocabulaire/fle/5702b1d87e8ec551-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ClLcG8HRRq24NHURzdRM",
+      "sha256": "5702b1d87e8ec551da3ff8cd7429acb9dc84538874a70cd570a1a75cdf88e77d",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une nuit": {
+      "text": "une nuit",
+      "src": "/lib/audio/vocabulaire/fle/f05c854e376ca3e4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NG2Q3McCzdHZl4wQLRLX",
+      "sha256": "f05c854e376ca3e41f393d7de660516d84f6f64c05c9eb54bc791d57aca49447",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un jour": {
+      "text": "un jour",
+      "src": "/lib/audio/vocabulaire/fle/354a3b8d96061ca8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OpyrX5M74BM4KQonb7j5",
+      "sha256": "354a3b8d96061ca80f73c4b89a1bd61b2bb13e35889e43ce067b98b3a6e12e4a",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un week-end": {
+      "text": "un week-end",
+      "src": "/lib/audio/vocabulaire/fle/039b8a3542c74f19-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PvOdkz7n2ynjJJEQzPWe",
+      "sha256": "039b8a3542c74f19a2d50cad956a503ed45863fa1a8e152fb441da755a6ee21f",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un soir": {
+      "text": "un soir",
+      "src": "/lib/audio/vocabulaire/fle/482b0db9e950ad56-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PzlvvH6Ik6NITFKM4duR",
+      "sha256": "482b0db9e950ad565c4decb62347decfda739ce9169df0a3f131d40e32ea1932",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un matin": {
+      "text": "un matin",
+      "src": "/lib/audio/vocabulaire/fle/813feabf864cc903-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Ry0mWPmcCNoVbmqJJG6t",
+      "sha256": "813feabf864cc9038805e515a8f0464017e9f6b007510f695a7feb9c7a56c06d",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une invitation": {
+      "text": "une invitation",
+      "src": "/lib/audio/vocabulaire/fle/d7ba2901392468eb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TjncsMJtxCtpIbOgJwLg",
+      "sha256": "d7ba2901392468eb39a7cc55711c9a8ec20aa74e554b9b70eae44ca8e1dee448",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un après-midi": {
+      "text": "un après-midi",
+      "src": "/lib/audio/vocabulaire/fle/e9752dd8a7790e75-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "eCRWrGCve1mtUDsJrLcT",
+      "sha256": "e9752dd8a7790e750cc6e2f0d2ebb5629eaa59cd705f580096af7fd5f2da8c12",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une semaine": {
+      "text": "une semaine",
+      "src": "/lib/audio/vocabulaire/fle/78ea1778767133ad-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "odgHRIVZVu1vwED5vXH8",
+      "sha256": "78ea1778767133ad4b55c64069112b2700bad02f0c35ce55f384c1962fda57f3",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un rendez-vous": {
+      "text": "un rendez-vous",
+      "src": "/lib/audio/vocabulaire/fle/35955032e1a5ceb8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qPJxbzTWJFpxukE1CQbc",
+      "sha256": "35955032e1a5ceb80eb0198c2e7859ac9554848c9afbce1d7165fc3d1dcc7070",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
