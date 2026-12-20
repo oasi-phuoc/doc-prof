@@ -48,6 +48,15 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       if (readingBank(key)) {
         const pages = generate(skills[1].map(p=>({...p,advanced:true,format:'qcm_image'})))
         assert.equal(pages.length,25)
+        const generated = buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
+        assert.equal(generated.length,25)
+        assert.deepEqual(generated.map(s=>s.items[0].flePage.dossier.options.scenario),skills[1].map(p=>p.scenario))
+        for (const s of generated) {
+          const face = s.items[0].flePage.dossier
+          assert.equal(face.unit,key)
+          const html = renderToStaticMarkup(createElement(ScenarioPage,{face,level:topic.startsWith('fle-a2')?'A2':'A1',correction:false}))
+          assert.ok(html.includes(readingBank(key)[face.options.scenario][2]),key+' · '+face.options.scenario)
+        }
         assert.deepEqual(pages.map(p=>p.fleDossier.scenario),skills[1].map(p=>p.scenario))
         assert.ok(pages.every(p=>p.tcfFormModes?.length===7 && p.tcfFormModes.every(m=>m==='qcm_image')))
       }

@@ -14,7 +14,8 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
   const {unit,part,options} = face
   const index = options.scenario ?? 0
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
-  const [title,text,more] = document ?? scenarios(unit)[index]
+  const legacy = document ? [] : scenarios(unit)
+  const [title,text,more] = document ?? legacy[index]
   const advanced = options.advanced
   const content = advanced ? (document ? more : text+'\n'+more) : text
   const oral = part === 'PO'
@@ -29,7 +30,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
     {reading ? <>
       <p><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
-    </> : <Production scene={scenarios(unit)[index]} advanced={!!advanced} oral={oral} correction={correction}/>}
+    </> : <Production scene={legacy[index]} advanced={!!advanced} oral={oral} correction={correction}/>}
   </article>
 }
 
