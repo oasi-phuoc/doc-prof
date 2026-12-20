@@ -879,9 +879,14 @@ test('Chaque notion mène à une transformation et à une production distinctes 
       assert.ok(!answers.has(sentence), sheet.id + ' · ' + sentence)
       answers.add(sentence)
       if (sheet.level === 'A2') {
-        assert.equal(new Set(all.map(i => Math.floor(i / 10))).size, 5)
-        assert.equal(new Set(all.map(i => i % 10)).size, 5)
-        assert.doesNotMatch(sentence, /%|je aille|de un |de une |à se reposer|stage pour demander un stage/)
+        // Les anciennes fiches combinaient cinq modèles et dix mots.
+        // Vérifier maintenant les cinq actions réellement proposées.
+        const cases = bank.casesFor('text', bank.drawSelection('text', seed))
+        assert.equal(cases.length, 50, sheet.id)
+        for (const key of ['full', 'source', 'production']) {
+          assert.equal(new Set(all.map(i => cases[i][key])).size, 5, sheet.id)
+        }
+        assert.doesNotMatch(sentence, /%|je aille|\bde une? |à se reposer|stage pour demander un stage/)
       }
     }
     const old = { rows: [2, 7, 4, 17] }

@@ -24,8 +24,12 @@ function render(view, props, correction) {
 
 test('Une situation compte une fois, même avec plusieurs présentations', () => {
   const all = new Set()
-  const units = Object.keys(require('../src/fle/entrainement/objectifs.json')).filter(unit => !unit.endsWith('A2') && !unit.startsWith('a2-'))
-  assert.equal(units.length,81)
+  const units = [...get('entrainement/plan').objectives.keys()]
+  assert.equal(units.length,81+55)
+  const {a2Banks}=get('grammaire/a2')
+  assert.equal(a2Banks.length,55)
+  assert.equal(new Set(a2Banks.map(b=>b.unit)).size,55)
+  for (const bank of a2Banks) assert.equal(situationBanks.get(bank.unit), bank)
   for (const unit of units) assert.ok(situationBanks.has(unit),unit)
   const {shortSeries} = get('grammaire/a1/lecons')
   assert.equal(shortSeries.length,4)
@@ -50,6 +54,9 @@ test('Une situation compte une fois, même avec plusieurs présentations', () =>
       }
     })
     for (const c of cases) {
+      for (const field of ['source','full','prompt','change','reason','production']) {
+        assert.doesNotMatch(c[field], /undefined|NaN|\bne (allons|allez)\b|\bde une? /, c.id+' '+field)
+      }
       assert.ok(!all.has(c.full), c.full)
       all.add(c.full)
       assert.equal(c.gap.split('…').length, 2)
@@ -63,6 +70,25 @@ test('Une situation compte une fois, même avec plusieurs présentations', () =>
         assert.ok(c.source.includes(c.change.split('« ')[1].split(' »')[0]))
       }
     }
+  }
+})
+
+test('A2 · les indices justifient les formes du corrigé', () => {
+  const cases = unit => situationBanks.get(unit).cases
+  const bookmark = cases('venteLivresA2').find(c=>c.source.includes('marque-page'))
+  assert.ok(bookmark.source.includes('Tu fabriques le marque-page à la main.'))
+  assert.ok(bookmark.full.includes('le marque-page que tu fabriques à la main.'))
+  for(const c of cases('demenagementA2').filter(c=>c.hint==='À éviter')) {
+    assert.match(c.answer,/^(ne (vais|vas|va|vont)|n’(allons|allez)) pas$/)
+  }
+  for (const c of [...cases('loyersA2'),...cases('a2-l18')]) {
+    const [a,b] = c.hint.split(' puis ').map(parseFloat)
+    assert.equal(c.answer==='aussi',a===b,c.id)
+    if (c.full.includes(' rapide que ')) assert.equal(c.answer,a===b?'aussi':a<b?'plus':'moins',c.id)
+  }
+  for (const c of [...cases('menuVegetarienA2'),...cases('a2-l11')]) {
+    const words = {'Moment à venir':'dans','Moment passé':'il y a','Ça continue':'depuis','Durée terminée':'pendant'}
+    assert.equal(c.answer,words[c.hint],c.id)
   }
 })
 
@@ -129,7 +155,9 @@ test('B1.1 · une réponse guidée, une transformation et une production avec mo
 test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les nouvelles', () => {
   const series = fleTypes.filter(t=>t.page === 'text' && t.topic.startsWith('fle-a1-')).map(t=>t.id.slice(4,-5))
   assert.equal(series.length,33)
-  for (const id of [...series,'a2-l04-1','a2-l12-1']) {
+  const a2 = fleTypes.filter(t=>t.page === 'text' && t.topic.startsWith('fle-a2-')).map(t=>t.id.slice(4,-5))
+  assert.equal(a2.length,24)
+  for (const id of [...series,...a2]) {
     const taken = new Set()
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
@@ -151,17 +179,19 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
   }
 })
 
-test('Catalogue A1 · 62 banques, avec leurs corrections et leurs anciennes révisions', () => {
-  const {grammarBankFor} = load(root + '/src/grammaire/curriculum/registry')
-  const {a1Lesson} = get('grammaire/a1')
+for(const [level,count,linked,extra] of [['A1',62,13,6],['A2',47,8,7]]) {
+test('Catalogue '+level+' · '+count+' banques, avec leurs corrections et leurs anciennes révisions', () => {
+  const key = level.toLowerCase()
+  const {grammarBankFor,selectedPracticeBank} = load(root + '/src/grammaire/curriculum/registry')
+  const lesson = get('grammaire/'+key)[key+'Lesson']
   const links = require('../src/grammaire/theory/fle/entrainements.json')
   const extras = require('../src/fle/grammar-paths.json')
   const ids = new Set([
-    ...Object.entries(links).filter(([sheet])=>sheet.startsWith('a1-')).flatMap(([,ids])=>ids),
-    ...Object.entries(extras).filter(([topic])=>topic.startsWith('fle-a1-')).flatMap(([,paths])=>Object.values(paths.Grammaire ?? {}).flat()),
+    ...Object.entries(links).filter(([sheet])=>sheet.startsWith(key+'-')).flatMap(([,ids])=>ids),
+    ...Object.entries(extras).filter(([topic])=>topic.startsWith('fle-'+key+'-')).flatMap(([,paths])=>Object.values(paths.Grammaire ?? {}).flat()),
   ])
-  const banks = [...ids].map(id=>grammarBankFor(id,'A1')).filter(Boolean)
-  assert.equal(banks.length,62)
+  const banks = [...ids].map(id=>grammarBankFor(id,level)).filter(Boolean)
+  assert.equal(banks.length,count)
   let lessons = 0, contextual = 0
   for(const {activityId,revision,units} of banks) {
     const stimuli = units.map(u => {
@@ -174,9 +204,9 @@ test('Catalogue A1 · 62 banques, avec leurs corrections et leurs anciennes rév
     const sheet = activityId.split('-curriculum-fle-')[1]
     if (sheet) {
       lessons++
-      const {cases} = a1Lesson(sheet)
+      const {cases} = lesson(sheet)
       assert.equal(units.length,cases.length)
-      assert.equal(grammarBankFor(activityId,'A1','fle-'+sheet+'-1')?.revision,'fle-'+sheet+'-1')
+      assert.equal(grammarBankFor(activityId,level,'fle-'+sheet+'-1')?.revision,'fle-'+sheet+'-1')
       for(const [i,u] of units.entries()) {
         assert.equal(u.prompt.replace('___','…'),cases[i].prompt)
         assert.deepEqual(u.answers,[cases[i].answer])
@@ -186,16 +216,24 @@ test('Catalogue A1 · 62 banques, avec leurs corrections et leurs anciennes rév
     if (revision.endsWith('-situations-1')) {
       contextual++
       const old = revision.replace(/-situations-1$/,'')
-      assert.equal(grammarBankFor(activityId,'A1',old)?.revision,old)
+      const previous = grammarBankFor(activityId,level,old)
+      assert.equal(previous?.revision,old)
+      if (level==='A2') {
+        const active=grammarBankFor(activityId,level)
+        assert.equal(new Set(units.map(u=>u.cue)).size,units.length,activityId)
+        assert.equal(selectedPracticeBank(active,[previous.units[2].id]),previous)
+        assert.equal(selectedPracticeBank(active,[units[2].id]),active)
+      }
     }
   }
-  assert.equal(lessons,13)
-  assert.equal(contextual,6)
+  assert.equal(lessons,linked)
+  assert.equal(contextual,extra)
 })
+}
 
-test('Les questions du catalogue choisies avant le lot 2 gardent leur texte et leur corrigé', () => {
+test('Les questions du catalogue choisies avant la refonte gardent leur texte et leur corrigé', () => {
   const {previousFlePracticeBanks} = load(root + '/src/grammaire/curriculum/fle-practice')
-  for (const bank of previousFlePracticeBanks.filter(b=>b.level==='A1')) {
+  for (const bank of previousFlePracticeBanks.filter(b=>['A1','A2'].includes(b.level))) {
     const sheet = bank.activityId.split('-curriculum-fle-')[1]
     const page = {exerciseType:'fle-'+sheet+'-drill',fleResourceKey:bank.activityId,count:2}
     const ids = [bank.units[5].id,bank.units[0].id]

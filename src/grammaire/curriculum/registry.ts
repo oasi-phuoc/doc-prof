@@ -1,3 +1,4 @@
+import { contextualA2 } from './fle-a2-contexts'
 import { contextualA1 } from './fle-a1-contexts'
 import { withEncounterReadings, withShoppingReadings } from '@/fle/enchante/grammar-readings'
 import raw from './data/etre.json'
@@ -161,7 +162,7 @@ export const GRAMMAR_PILOT_BANKS = previousReadingBanks.map(withShoppingReadings
   const units = bank.level === 'A1' ? illustratedOralA1SeriesUnits[bank.activityId] : undefined
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-4`, units: [...bank.units, ...units] } : bank
 })
-const beforeA1Situations = [
+const beforeSituations = [
   ...GRAMMAR_PILOT_BANKS,
   // Ces quatre séries illustrées A2 complètent les 601 offres du programme pilote.
   ...newIllustratedOralA2.additional as GrammarBank[],
@@ -172,8 +173,16 @@ const beforeA1Situations = [
   mobileA2ServiceBank,
   ...harmosBanks,
 ]
-export const GRAMMAR_ACTIVE_BANKS = beforeA1Situations.map(contextualA1)
+export const GRAMMAR_ACTIVE_BANKS = beforeSituations.map(contextualA1).map(contextualA2)
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
+
+// Les premiers tirages FLE ne conservaient que les identifiants.
+export function selectedPracticeBank(bank: GrammarBank, pinned?: string[]) {
+  if (!pinned?.length || bank.units.some(unit => pinned.includes(unit.id))) return bank
+  const matches = (previous: GrammarBank) => previous.level === bank.level &&
+    previous.activityId === bank.activityId && previous.units.some(unit => pinned.includes(unit.id))
+  return previousFlePracticeBanks.find(matches) ?? beforeSituations.find(matches) ?? bank
+}
 
 export function grammarBanksForType(typeId: string): GrammarBank[] {
   if (isProtectedGrammarCo(typeId)) return []
@@ -183,7 +192,7 @@ export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: s
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
   if (!revision || current?.revision === revision || !current) return current
   const matchesRevision = (bank: GrammarBank) => bank.activityId === typeId && bank.level === level && bank.revision === revision
-  return previousFlePracticeBanks.find(matchesRevision) ?? beforeA1Situations.find(matchesRevision) ?? previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
+  return previousFlePracticeBanks.find(matchesRevision) ?? beforeSituations.find(matchesRevision) ?? previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
     previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
 }
 export function defaultGrammarPilot(typeId: string, level?: GrammarLevel) {

@@ -53,7 +53,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     const questions = rows.map(i => questionRow(draw, i))
     const hints = [...new Set(questions.map(row => row[1]!))].sort((a,b) => a.localeCompare(b, 'fr'))
     return <div className="fle-workshop">
-      <Part title="1. Complète les deux phrases.">
+      <Part title={cases && draw.topic === 'fle-a2-l23' ? '1. Complète les deux textes.' : '1. Complète les deux phrases.'}>
         <p className="fle-help">{hints.length === 1 ? 'Utilise le même mot deux fois.' : 'Aide · ' + hints.join(' / ')}</p>
         {questions.map(([prompt, answer], i) => <div className="fle-try" key={i}>
           {correction ? <Correction text={cases?.[rows[i]].marked ?? prompt!.replace('…', '[' + answer! + ']')}/> :

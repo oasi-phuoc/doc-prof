@@ -6,6 +6,8 @@ Périmètre du générateur au commit `5d11d04aa75` · **FLE A1, A2 et B1**. La 
 
 **Lot 2 intégré · A1** · Les 81 parcours disposent chacun de 50 situations. Les 33 séries de leçon et les 62 banques du catalogue sont contrôlées séparément. [Suivi et limites des contrôles](taches-refonte-fle.md#grammaire--lot-2) · [Exemples corrigés par sous-thème](exercices-a1-par-sous-theme.md)
 
+**Lot 3 intégré · A2** · Les 55 parcours disposent chacun de 50 situations. Les 24 séries de leçon et les 47 banques du catalogue ont été vérifiées séparément. [Suivi et limites des contrôles](taches-refonte-fle.md#grammaire--lot-3) · [Exemples corrigés par sous-thème](exercices-a2-par-sous-theme.md)
+
 ## État du générateur avant la refonte
 
 | Niveau | Leçons | Notions de référence | Parcours par sous-thème | Banques d’entraînement reliées au catalogue |
@@ -165,7 +167,7 @@ Les pages sont les numéros dans le PDF. Les manuels servent à choisir les noti
 | 0 · Inventaire par banque | Relier toutes les entrées FLE à l’activité, au sous-thème et à sa source de contenu. Indiquer le nombre brut, le nombre de cas relus, les chevauchements, les formats et les corrections à faire. Recenser aussi les banques spéciales de la première leçon et les séries du dossier. | Chaque entrée de la cartographie mène à une source identifiée et chaque banque reçoit un statut. Les raccourcis qui ouvrent la même banque partagent le même identifiant. |
 | 1 · [Intégré](taches-refonte-fle.md#grammaire--lot-1) | A1.1 identité, A1.5 négation, A2.4 passé composé avec `avoir`, A2.12 pronoms directs, B1.1 antériorité et accord. Cas fermés, transformations et production guidée. | 50 situations par banque. Les présentations partagent le même identifiant de cas. La validation en classe reste au lot 5. |
 | 2 · [A1 intégré](taches-refonte-fle.md#grammaire--lot-2) | Compléter les 81 parcours et reprendre les banques de leçon ou du catalogue accessibles à ce niveau. Commencer par l’identité, la question, la négation, les déterminants, le présent et les consignes. | Les banques A1 respectent le minimum et le vocabulaire de la leçon. Les exemples illustrés et les consignes sont vérifiés à la taille imprimée. |
-| 3 · A2 | Remplacer les séries à substitutions par des phrases rédigées, puis compléter les 55 parcours et leurs entraînements. Commencer par les temps du récit, les pronoms, la durée, la comparaison et les liens logiques. | Les indices de temps, de lieu ou de destinataire justifient la réponse. Les sous-thèmes tirent leurs exemples de la bonne banque. |
+| 3 · [A2 intégré](taches-refonte-fle.md#grammaire--lot-3) | Remplacer les séries à substitutions par des phrases rédigées, puis compléter les 55 parcours et leurs entraînements. Commencer par les temps du récit, les pronoms, la durée, la comparaison et les liens logiques. | Les indices de temps, de lieu ou de destinataire justifient la réponse. Les sous-thèmes tirent leurs exemples de la bonne banque. |
 | 4 · B1 | Auditer et compléter les 55 banques existantes sur les 22 notions. Veiller notamment à la diversité des documents, des registres et des intentions dans les tâches plus longues. | Les exercices fermés ont une correction justifiée. Les exercices ouverts ont des critères et des exemples acceptables. Les révisions s’ouvrent depuis leur leçon et la bibliothèque du niveau. |
 | 5 · Vérification en classe | Préparer une séance courte de chacun des trois niveaux avec dossiers élèves et corrigés. Relever les consignes ambiguës, les règles difficiles à transférer et les débordements à l’impression. | Suivre les retours par banque. Rattacher toute correction éditoriale au scénario concerné pour la retrouver à l’écran et sur la fiche. |
 
@@ -181,4 +183,4 @@ Une banque passe à **Validée** avec au moins **50 phrases distinctes relues**,
 
 ### Contrôles réalisés pour ce plan
 
-Les leçons, sous-thèmes et nombres d’entrées ont été relevés directement dans le catalogue. La génération de la documentation A2 concorde avec le dépôt après normalisation des fins de ligne. Le script de documentation A1 lit désormais les banques de situations et contrôle les 15 mots proposés par défaut. Les exemples G11 et G12 viennent du même tirage que la fiche.
+Les leçons, sous-thèmes et nombres d’entrées ont été relevés directement dans le catalogue. Les scripts de documentation A1 et A2 lisent les banques de situations et contrôlent les 15 mots proposés par défaut. Les exemples G11 et G12, ainsi que les productions G14 en A2, viennent du même tirage que la fiche.

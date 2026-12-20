@@ -1,3 +1,4 @@
+import { a2Lesson } from '@/fle/grammaire/a2'
 import { a1Lesson } from '@/fle/grammaire/a1'
 import { additionalPractice } from '@/fle/parcours/notions'
 import data from './data/fle-practice.json'
@@ -26,24 +27,17 @@ export const previousFlePracticeBanks = [...data, ...additionalPractice].map<Gra
 
 // Les fiches existantes gardent leurs positions et leurs réponses de révision 1.
 export const flePracticeBanks = previousFlePracticeBanks.map<GrammarBank>(bank => {
-  if (bank.level !== 'A1') return bank
+  if (bank.level !== 'A1' && bank.level !== 'A2') return bank
   const sheet = bank.activityId.split('-curriculum-fle-')[1]
-  const situations = a1Lesson(sheet)
-  if (!situations) throw Error('Série A1 introuvable • '+sheet)
+  const situations = bank.level === 'A2' ? a2Lesson(sheet) : a1Lesson(sheet)
+  if (!situations) throw Error('Série FLE introuvable • '+sheet)
   return {
     ...bank, revision: 'fle-'+sheet+'-2',
     units: situations.cases.map((item,position) => ({
       id: 'fle-'+sheet+'-2-'+(position+1), kind: 'completion',
       prompt: item.prompt.replace('…','___'), answers: [item.answer], explanation: item.reason,
       options: [item.answer,item.wrong,item.other].map((text,i) => ({id:String(i+1),text})),
-      source: {path:'src/fle/grammaire/a1/index.ts',typeId:bank.activityId,position,partition:'fle'},
+      source: {path:'src/fle/grammaire/'+bank.level.toLowerCase()+'/index.ts',typeId:bank.activityId,position,partition:'fle'},
     })),
   }
 })
-
-// Les sélections FLE de la première révision ne stockaient que les identifiants.
-export function selectedPracticeBank(bank: GrammarBank, pinned?: string[]) {
-  if (bank.level !== 'A1' || !pinned?.length || bank.units.some(unit => pinned.includes(unit.id))) return bank
-  return previousFlePracticeBanks.find(previous =>
-    previous.activityId === bank.activityId && previous.units.some(unit => pinned.includes(unit.id))) ?? bank
-}

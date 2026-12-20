@@ -1,4 +1,4 @@
-import { selectedPracticeBank } from '@/grammaire/curriculum/fle-practice'
+import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { QuestionPicker } from '@/fle/comprehension/QuestionList'
 import { dossierPool } from '@/fle/comprehension/dossier'
 import { bankPool } from '@/fle/comprehension/resources'

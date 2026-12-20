@@ -27,7 +27,7 @@ Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les
 
 Dans **FLE → Grammaire**, choisir la leçon et le sous-thème. En A1 et A2, ouvrir **Choisir et réécrire la phrase** ou sélectionner des activités G01 à G17. La première fiche et les activités sélectionnées ensemble utilisent des situations différentes. En B1.1, ouvrir **Plus-que-parfait** ou **Accord du participe passé**. Les productions admettent d’autres formulations si elles répondent à la question et respectent la consigne grammaticale.
 
-Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. Les dix banques de situations s’ajoutent au travail sur les parcours. Le bilan A1 figure au lot 2. Les autres niveaux relèvent des lots 3 et 4.
+Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. Les dix banques de situations s’ajoutent au travail sur les parcours. Les bilans A1 et A2 figurent aux lots 2 et 3. Le lot 4 concerne le B1.
 
 - [x] Contrôler les réponses, les choix, les tirages et les anciennes sélections avec `node scripts/test-fle-grammaire-situations.cjs`.
 - [x] Vérifier les 81 parcours A1 et les 55 parcours A2 avec `node scripts/test-fle-parcours.cjs A1` et `node scripts/test-fle-parcours.cjs A2`.
@@ -49,7 +49,24 @@ Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. L
 - [x] Contrôler les fiches élèves et les corrigés dans Chromium avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage 27 couvre **4 826 pages A1** et 348 pages témoins A2 et B1. Le format A4, les limites de page, le chargement des illustrations et le nombre de pages PDF sont conformes sur ce tirage.
 - [ ] Faire relire en classe les consignes en langage simple et les situations. Noter la banque et le numéro du cas quand une autre réponse est possible. Les contrôles automatiques signalent des ressemblances de forme. L’enseignant valide le sens et le niveau du vocabulaire.
 
-**Suite du plan** · Lot 3 pour les 55 parcours A2, lot 4 pour les 55 banques B1, puis lot 5 pour les essais en classe.
+## Grammaire · Lot 3
+
+**A2 · 24 leçons, 55 sous-thèmes et 2 750 situations.** Les 49 nouvelles banques apportent 2 450 cas. Les six banques du lot 1 restent disponibles en A2.4 et A2.12. Le [tableau des 55 sous-thèmes](exercices-a2-par-sous-theme.md) donne pour chacun l’objectif, les mots de départ, deux transformations et un exemple de production avec corrigé.
+
+Pour essayer, ouvre **FLE → A2 → Grammaire**. Dans **Organiser un déménagement**, distingue les projets des actions à éviter. Dans **Le temps de trajet**, compare deux durées. Un trajet de 15 minutes est plus rapide qu’un trajet de 21 minutes. Dans **Comprendre son salaire**, raconte une démarche dans l’ordre.
+
+| Accès | État | Ce que le contrôle couvre |
+| --- | --- | --- |
+| [Parcours et dossiers](../../src/fle/grammaire/a2) | 55 banques de 50 situations | Une fiche courte et 17 activités par sous-thème. Le tirage répartit les situations entre les activités. Chaque cas possède une réponse, deux choix incorrects, une explication et une production possible. |
+| [Fiches de leçon](../../src/fle/enchante/bank.ts) | 24 séries | Le QCM et la fiche écrite puisent dans la banque de la leçon. Les tirages enregistrés avant la refonte conservent leurs anciens énoncés. |
+| [Catalogue](../../src/grammaire/curriculum/registry.ts) | 47 banques, de 50 à 60 entrées chacune | 8 séries reliées aux parcours, [7 séries enrichies de 351 mises en situation](../../src/grammaire/curriculum/fle-a2-contexts.ts) et 32 séries conservées. Certaines séries reprennent une même construction pour travailler deux opérations différentes. Les 2 451 entrées du catalogue ne s’ajoutent pas aux 2 750 situations des parcours. |
+
+- [x] Vérifier les phrases, les indices, les transformations, les modèles, la sélection et la réouverture avec `node scripts/test-fle-grammaire-situations.cjs`. Les contrôles couvrent notamment les élisions, les noms composés, les durées et le sens des comparaisons.
+- [x] Vérifier les 55 parcours avec `node scripts/test-fle-parcours.cjs A2` et les exemples G11, G12 et G14 avec `node scripts/documenter-parcours-fle-a2.cjs`.
+- [x] Contrôler le tirage 27 avec `FLE_LEVEL=A2 node scripts/audit-impression-fle.cjs --situations --pdf`. Sur les **3 300 pages A4** des fiches et corrigés, aucun débordement, aucune illustration manquante et aucun écart de pagination PDF détectés.
+- [ ] **À relire en classe** · Les contrôles de proximité signalent les formulations proches. Ils ne valident ni le sens ni le niveau de langue. Relever les autres réponses acceptables et les mots à simplifier dans les consignes FALC. Noter le sous-thème et l’identifiant de la situation.
+
+**Suite du plan** · Lot 4 pour les 55 banques B1, puis lot 5 pour les essais en classe.
 
 ## A1 · Dossiers par sous-thème
 

@@ -187,7 +187,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
         const distinct: number[] = []
         for (const row of pool) {
           if (previous.rows?.includes(row)) continue
-          if ((!cases || seriesId.startsWith('fle-a2-')) && grammarRows && distinct.some(i => Math.floor(i / 10) === Math.floor(row / 10) || i % 10 === row % 10)) continue
+          if (!cases && grammarRows && distinct.some(i => Math.floor(i / 10) === Math.floor(row / 10) || i % 10 === row % 10)) continue
           distinct.push(row)
           if (distinct.length === 5) break
         }

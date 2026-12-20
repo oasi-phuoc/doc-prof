@@ -48,10 +48,10 @@ function* grammarExercises(lesson) {
     yield [t.id, [{...base, exerciseType:t.id}]]
   }
   // Inclure les banques de leçon, dont les activités illustrées du catalogue.
-  if (lesson.level === 'A1') {
+  if (lesson.level === 'A1' || lesson.level === 'A2') {
     for (const type of types.filter(t => t.kind === 'drill')) {
       for (const choice of fleResources(type)) {
-        if (choice.kind !== 'grammar' || choice.bank.level !== 'A1') continue
+        if (choice.kind !== 'grammar' || choice.bank.level !== lesson.level) continue
         yield [choice.key, [{...base,exerciseType:type.id,fleResourceKey:choice.key,count:4,columns:1}]]
       }
     }
@@ -216,7 +216,8 @@ async function inspect(group) {
 async function main() {
   const lessons = grammarOnly ? [...courses.filter(c => unitTitles('fle-' + c.id)?.some(([unit]) => situationBanks.has(unit))),
     {id:'b1-l01', level:'B1', n:1, title:'Les souvenirs et les récits'}] : courses
-  const selected = lessons.filter(c => !process.env.FLE_LESSON || c.id === process.env.FLE_LESSON)
+  const selected = lessons.filter(c => (!process.env.FLE_LEVEL || c.level === process.env.FLE_LEVEL) &&
+    (!process.env.FLE_LESSON || c.id === process.env.FLE_LESSON))
   assert.ok(selected.length, 'Identifiant de leçon inconnu')
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   let count = 0, failures = 0

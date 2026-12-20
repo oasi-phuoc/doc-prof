@@ -5,7 +5,9 @@ const { root, load } = require('./gattegno-loader.cjs')
 const { courses } = load(root+'/src/grammaire/theory/fle/course')
 const { fleTypes } = load(root+'/src/fle/catalog')
 const { fleMenu } = load(root+'/src/fle/activity-menu')
-const { unitTitles, unitFor, vocabulary, wordBank, chapter } = load(root+'/src/fle/dossier/parcours')
+const { unitTitles, unitFor, vocabulary, wordBank } = load(root+'/src/fle/dossier/parcours')
+const { situationBanks } = load(root+'/src/fle/grammaire/banks')
+const { trainingCases } = load(root+'/src/fle/entrainement/Grammaire')
 const { objectives } = load(root+'/src/fle/entrainement/plan')
 const { catalogue } = load(root+'/src/fle/entrainement/catalogue')
 const { progression } = load(root+'/src/fle/entrainement/progression')
@@ -30,7 +32,7 @@ const lines = [
   '# Exercices et corrigés des 55 sous-thèmes A2','',
   '[Les 67 consignes avec exemples](catalogue-exercices-a2.md) · [Méthode de vocabulaire](vocabulaire-a2.md) · [Plan de grammaire](exercices-fle-a2.md)','',
   'Les nombres indiquent les formats de vocabulaire disponibles sur 50, y compris les compléments. Seuls les codes absents sont indiqués. La colonne « Parcours » compte les exercices de la progression commune sur 23, avec les quinze mots de départ. Les autres formats se trouvent dans les groupes « En plus ».','',
-  'Les 17 exercices de grammaire sont proposés partout. Pour chaque sous-thème, lire la consigne en gras puis comparer la réponse avec le modèle. Un nouveau tirage peut inverser les deux transformations. En production libre, accepter les autres réponses qui respectent la situation et la règle.','',
+  'Les 17 exercices de grammaire sont proposés partout. Pour chaque sous-thème, lire la consigne en gras puis comparer la réponse avec le modèle. Les exemples G11, G12 et G14 viennent du tirage 0. Un nouveau tirage change les situations. En production libre, accepter les autres réponses qui respectent la situation et la règle.','',
 ]
 for(let i=0;i<lessons.length;i+=6) lines.push(lessons.slice(i,i+6).map(l=>'[A2.'+l.n+'](#a2'+l.n+')').join(' · '),'')
 const seen=new Set()
@@ -59,11 +61,14 @@ for(const lesson of lessons) {
     }
     const start=summary(initial), full=summary(bank)
     lines.push('| '+title+' | '+start.count+'/23 | '+start.label+' | '+bank.length+' mots · '+full.label+' |')
-    const {goal,changes}=objectives.get(unit)
-    const {transfer,model}=chapter(unit)
-    examples.push('### '+title,'','**15 mots** · '+initial.map(w=>w.word).join(' · '),'','**Objectif** · '+goal,'',
-      ...changes.map(([a,b,c],i)=>'- G'+(11+i)+' · '+a+' (**'+b+'**) → '+c),
-      '- G14 · **'+transfer+'** → '+model,'')
+    const {goal}=objectives.get(unit)
+    const situations=situationBanks.get(unit)
+    assert.ok(situations?.cases.length >= 50,unit)
+    const changes=[11,12].map(id=>trainingCases(situations,0,id)[0])
+    const [{production,full:model}]=trainingCases(situations,0,14)
+    examples.push('### '+title,'','**15 mots** · '+initial.map(w=>w.word).join(' · '),'','**Objectif** · '+goal+' · '+situations.cases.length+' situations','',
+      ...changes.map(({source:a,change:b,full:c},i)=>'- G'+(11+i)+' · '+a+' (**'+b+'**) → '+c),
+      '- G14 · **'+production+'** → '+model,'')
   }
   lines.push('',...examples)
 }

@@ -1,4 +1,4 @@
-import { selectedPracticeBank } from '@/grammaire/curriculum/fle-practice'
+import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { audioItems, readingItems } from './comprehension/resources'
 import { lessonB1, routeB1, situationId } from './b1/programme'
 import { dossierSteps, individualVocabulary, stepId, withRoleCards } from './dossier/worksheet'
