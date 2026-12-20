@@ -46,3 +46,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.7 · Ça ne marche pas ! | 3 | 46–49 | 47–49 |
 | A1.8 · Respectons notre immeuble ! | 5 | 41–47 | 47–49 |
 | A1.9 · Le cours commence à quelle heure ? | 5 | 46–47 | 47 |
+| A1.10 · Je me couche tôt. | 5 | 38–47 | 46–48 |

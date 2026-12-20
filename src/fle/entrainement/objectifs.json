@@ -26,5 +26,10 @@
   "campus": {"goal": "Interroger sur une salle ou un étage", "changes": [["Dans quelle salle est le cours ?", "étage", "À quel étage est le cours ?"], ["À quel étage est le groupe ?", "salle", "Dans quelle salle est le groupe ?"]]},
   "materiel": {"goal": "Demander un objet ou une personne", "changes": [["Tu cherches quoi ?", "une personne", "Tu cherches qui ?"], ["Tu attends qui ?", "une chose", "Tu attends quoi ?"]]},
   "devoirs": {"goal": "Demander une date ou une quantité", "changes": [["Tu lis combien de pages ?", "livres", "Tu lis combien de livres ?"], ["Pour quand faut-il lire le texte ?", "finir le travail", "Pour quand faut-il finir le travail ?"]]},
-  "inscription": {"goal": "Choisir le mot interrogatif", "changes": [["Où déposez-vous le dossier ?", "moment", "Quand déposez-vous le dossier ?"], ["Quand faut-il signer ?", "lieu", "Où faut-il signer ?"]]}
+  "inscription": {"goal": "Choisir le mot interrogatif", "changes": [["Où déposez-vous le dossier ?", "moment", "Quand déposez-vous le dossier ?"], ["Quand faut-il signer ?", "lieu", "Où faut-il signer ?"]]},
+  "tempsJournee": {"goal": "Ordonner les actions avec un connecteur", "changes": [["D’abord, je mange.", "dernière étape, enfin", "Enfin, je mange."], ["Puis, je marche.", "première étape", "D’abord, je marche."]]},
+  "rituels": {"goal": "Accorder le pronom et le verbe", "changes": [["Tu te lèves tôt.", "Nous", "Nous nous levons tôt."], ["Elle se couche tard.", "Ils", "Ils se couchent tard."]]},
+  "a1-l08": {"goal": "Élider le pronom devant une voyelle ou un h muet", "changes": [["Je me lave.", "s’habiller", "Je m’habille."], ["Tu t’habilles.", "se coiffer", "Tu te coiffes."]]},
+  "troisRepas": {"goal": "Conjuguer se mettre à table", "changes": [["Je me mets à table.", "Vous", "Vous vous mettez à table."], ["On se retrouve à midi.", "Nous", "Nous nous retrouvons à midi."]]},
+  "quotidien": {"goal": "Passer de toujours à ne… jamais", "changes": [["Je cuisine toujours.", "jamais", "Je ne cuisine jamais."], ["Il ne se repose jamais.", "toujours", "Il se repose toujours."]]}
 }
