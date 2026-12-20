@@ -48,6 +48,7 @@ try {
   await dialog.getByRole('button',{name:'Choisir les exercices'}).click()
   const count = dialog.getByRole('spinbutton',{name:'Compréhension écrite'})
   assert.equal(await count.getAttribute('max'),'25')
+  await dialog.getByRole('button',{name:'Tout décocher'}).click()
   await count.fill('2')
   await dialog.getByRole('combobox',{name:'Réponses en lecture'}).selectOption('qcm_image')
   await dialog.getByRole('button',{name:'Générer la fiche'}).click()

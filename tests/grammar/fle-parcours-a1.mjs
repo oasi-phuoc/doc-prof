@@ -50,6 +50,12 @@ try {
   assert.ok(await goals.isChecked())
   assert.equal(await dialog.locator('section[aria-label="Grammaire"] input:checked').count(),18)
   assert.equal(await dialog.getByText('Les mots de l’identité',{exact:true}).count(),0)
+  const counts = () => dialog.locator('.fle-pick-counts input').evaluateAll(inputs=>inputs.map(i=>Number(i.value)))
+  assert.deepEqual(await counts(),[1,1,1,1])
+  await dialog.getByRole('button',{name:'Tout décocher'}).click()
+  assert.deepEqual(await counts(),[0,0,0,0])
+  await dialog.getByRole('button',{name:'Proposer une fiche'}).click()
+  assert.deepEqual(await counts(),[1,1,1,1])
   await dialog.getByRole('button',{name:'Tout décocher'}).click()
   await dialog.getByRole('checkbox',{name:'J’apprends les mots',exact:true}).check()
   await goals.check()
@@ -83,8 +89,8 @@ try {
     const part = ['CO','CE','PO','PE'][i%4]
     await sheet.locator('[data-step='+part+']').waitFor()
     assert.match(await sheet.innerText(),new RegExp('Situation '+(1+Math.floor(i/4))))
-    if (part === 'CE') assert.match(await sheet.innerText(),/Avancé/)
-    if (part === 'PE') assert.match(await sheet.innerText(),/Écrit renforcé/)
+    if (part === 'CE') assert.match(await sheet.locator('.fd-level').innerText(), /Avancé/)
+    if (part === 'PE') assert.match(await sheet.locator('.fd-level').innerText(), /Écrit renforcé/)
     assert.ok(await sheet.evaluate(el=>{
       const a=el.querySelector('article').getBoundingClientRect()
       const footer=el.querySelector('.doc-footer').getBoundingClientRect()
