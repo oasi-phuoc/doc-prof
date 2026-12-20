@@ -10,28 +10,60 @@ const themes = [
     ['animaux', 'Les animaux domestiques', 'le lapin', 'le chaton'],
     ['vieClasse', 'Les règles de la classe', 'lever la main', 'le cahier'],
   ]],
+  ['7. Le cours commence à quelle heure ?', [
+    ['a1-l07', 'Les cours et les horaires', 'l’emploi du temps', 'la semaine'],
+    ['campus', 'Se repérer dans l’école', 'la cantine', 'l’escalier'],
+    ['materiel', 'Le matériel et les consignes', 'la trousse', 'le compas'],
+    ['devoirs', 'Les devoirs et les examens', 'l’examen', 'le surligneur'],
+    ['inscription', 'L’inscription et la carte d’étudiant', 'un formulaire', 'le passeport'],
+  ]],
 ]
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] })
 try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1020 } })
-  await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url }])
-  const page = await context.newPage()
-  page.setDefaultTimeout(60000)
-  const errors = []
-  page.on('pageerror', err => errors.push(err.message))
-  const click = name => page.getByRole('button', {name, exact:true}).first().click({timeout:12000})
-  const pick = async (field, name) => {
-    await generatorButton(page, field).click()
-    await page.getByRole('option', {name, exact:true}).click({timeout:8000})
-  }
-  const sheets = page.locator('.fle-dossier:visible')
-  const step = name => page.locator(`.fle-dossier[data-step="${name}"]:visible`)
-  await page.goto(url + '/generateur', {waitUntil:'domcontentloaded'})
-  await pick('Domaine','FLE A1')
-  await page.locator('[data-identity="alphabetWords"]:visible').first().waitFor()
   for (const [lesson, units] of themes) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1020 } })
+    await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url }])
+    const page = await context.newPage()
+    page.setDefaultTimeout(60000)
+    const errors = []
+    page.on('pageerror', err => errors.push(err.message))
+    const click = name => page.getByRole('button', {name, exact:true}).first().click({timeout:12000})
+    const pick = async (field, name) => {
+      await generatorButton(page, field).click()
+      await page.getByRole('option', {name, exact:true}).click({timeout:8000})
+    }
+    const sheets = page.locator('.fle-dossier:visible')
+    const step = name => page.locator(`.fle-dossier[data-step="${name}"]:visible`)
+    await page.goto(url + '/generateur', {waitUntil:'domcontentloaded'})
+    await pick('Domaine','FLE A1')
+    await page.locator('[data-identity="alphabetWords"]:visible').first().waitFor()
     await pick('Thème',lesson)
+    await step('lexique').first().waitFor()
+    await click('Guide et dossier de la leçon')
+    const dialog = page.getByRole('dialog', {name:'Cours FLE'})
+    await dialog.evaluate(el => {
+      window.print = () => {
+        window.flePrint = [...el.querySelectorAll('.fle-stack > article')].map(sheet => ({
+          unit:sheet.dataset.unit, key:sheet.innerText.includes('Corrigé'),
+          missing:[...sheet.querySelectorAll('img')].some(img => !img.naturalWidth),
+          overflow:sheet.scrollHeight > sheet.clientWidth*297/210+3 || sheet.scrollWidth > sheet.clientWidth+1,
+        }))
+      }
+    })
+    for (const [action, count, key] of [
+      ['Imprimer le dossier de vocabulaire', 15, false],
+      ['Imprimer les corrigés de vocabulaire', 10, true],
+    ]) {
+      await page.evaluate(() => { window.flePrint = null })
+      await dialog.getByRole('button', {name:action, exact:true}).click()
+      await page.waitForFunction(() => window.flePrint, undefined, {timeout:15000})
+      const printed = await page.evaluate(() => window.flePrint)
+      assert.equal(printed.length,count)
+      assert.deepEqual([...new Set(printed.map(p => p.unit))],units.map(([unit]) => unit))
+      assert.deepEqual(printed.filter(p => p.missing || p.overflow || p.key !== key),[])
+    }
+    await dialog.getByRole('button', {name:'Fermer',exact:true}).click()
     for (const [i,[unit, title, word, extra]] of units.entries()) {
       if (i) await pick('Sous-thème', (i+1) + '. ' + title)
       await step('lexique').first().getByText(word, {exact:true}).waitFor()
@@ -64,8 +96,9 @@ try {
       await click('Activités individuelles')
       console.log(lesson,title,'OK')
     }
+    assert.deepEqual(errors,[])
+    await context.close()
   }
-  assert.deepEqual(errors,[])
 } finally {
   await browser.close()
 }

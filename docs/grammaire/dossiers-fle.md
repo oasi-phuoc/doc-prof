@@ -38,7 +38,17 @@ Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose s
 | Les animaux domestiques | Promenade et garde des animaux | Permission et interdiction | Expliquer un passage autorisé et une précaution |
 | Les règles de la classe | Premier cours et prise de parole | Impératif avec tu, vous et nous | Adapter deux consignes à un élève puis au groupe |
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2 et A1.4 ont chacune trois dossiers indépendants. A1.6 en a cinq. Les 54 parcours proposent 108 lectures et 69 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de l’élève. Chaque dossier propose deux écoutes au choix. Dans le dernier, l’élève doit distinguer l’heure proposée au début de la conversation de celle qui est finalement convenue.
+
+| Sous-thème A1.7 | Situation et lexique | Point de langue | Tâche finale |
+| --- | --- | --- | --- |
+| Les cours et les horaires | Deux messages contradictoires sur un cours | Quand, à quelle heure, combien de temps | Confirmer le cours et fixer un rendez-vous |
+| Se repérer dans l’école | Lieux et trajet sur le campus | Où, à quel étage, comment | Guider un camarade malgré une entrée fermée |
+| Le matériel et les consignes | Stylo en panne et prêt de matériel | Quoi, avec quoi, combien de | Emprunter un objet et préciser quand le rendre |
+| Les devoirs et les examens | Cours manqué et révisions | Qui, quoi, pour quand | Vérifier le devoir et organiser une révision |
+| L’inscription et la carte d’étudiant | Demande au secrétariat et retrait de carte | Combien, où, quand, comment | Confirmer le jour, l’heure et le lieu de retrait |
+
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2 et A1.4 ont chacune trois dossiers indépendants. A1.6 et A1.7 en ont chacune cinq. Les 58 parcours proposent 116 lectures et 78 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 

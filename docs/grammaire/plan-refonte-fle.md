@@ -648,6 +648,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **L’école et l’université** · `a1-l07` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 47–52 · [Guide, p. 21–23](programme-fle-guides.pdf#page=21) · [Situation, p. 7](fiches-fle-eleves.pdf#page=7)
 
+**Dossiers disponibles** — Les cours et les horaires, se repérer dans l’école, le matériel et les consignes, les devoirs et les examens, l’inscription et la carte d’étudiant. Dans ces [cinq parcours](dossiers-fle.md), les réponses donnent des indices de lieu, d’heure, de personne ou de quantité pour construire une question.
+
 **Présentation** — Un nouvel élève se perd entre l’accueil et le secrétariat. Il n’a pas de stylo.
 
 #### Guide pédagogique · Retirer sa carte d’élève

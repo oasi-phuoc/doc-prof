@@ -139,6 +139,50 @@
     [
       "tcf-ssx-a1-ecole-horaires-des-cours-co-4",
       "/lib/audio/tcf/co/ecole/13-école-horaire-des-cours.mp3"
+    ],
+    [
+      "delf-a1-2022-co-ex4-47",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_47-2.mp3"
+    ]
+  ],
+  "campus": [
+    [
+      "tcf-a1-s4-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/les-situations-du-quotidien-2-2.mp3"
+    ],
+    [
+      "tcf-ss-a1-s26-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/salut-cherche-bureau-1.mp3"
+    ]
+  ],
+  "materiel": [
+    [
+      "tcf-ss-a1-s47-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/excusez-moi-essaie-retirer-1-3.mp3"
+    ],
+    [
+      "tcf-ssx-a1-ecole-livre-de-maths-co-4",
+      "/lib/audio/tcf/co/ecole/04-école-oublier-le-livre-de-math.mp3"
+    ]
+  ],
+  "devoirs": [
+    [
+      "tcf-ss-a1-s48-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-c-est-baptiste.mp3"
+    ],
+    [
+      "delf-a1-2022-co-ex4-45",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_45-3.mp3"
+    ]
+  ],
+  "inscription": [
+    [
+      "tcf-ss-a1-s6-co-3",
+      "/lib/audio/tcf/co/vie-quotidienne/bonjour-nouvelle-2.mp3"
+    ],
+    [
+      "tcf-a1-s1-co-4",
+      "/lib/audio/tcf/co/bibliotheque/03-bibliothèque-inscription.mp3"
     ]
   ],
   "a1-l08": [

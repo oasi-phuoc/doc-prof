@@ -20,6 +20,8 @@ function readTrack(unit: string, index: number) {
     .filter(q => unit !== 'a1-l04' || /cuisine|dehors|salle de bains|chambres|balcon/i.test(q.enonce))
     .filter(q => unit !== 'a1-l06' || /nom est inscrit|local à vélos|lire le règlement/.test(q.enonce))
     .filter(q => unit !== 'voisinage' || !q.enonce.startsWith('Qui '))
+    .filter(q => unit !== 'inscription' || id !== 'tcf-ss-a1-s6-co-3' ||
+      /document|horaire|finalement/.test(q.enonce))
     .slice(0, 3)
     .map((q, i) => {
       // La banque range souvent la réponse correcte en tête. Ne pas modifier la source.

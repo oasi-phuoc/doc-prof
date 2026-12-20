@@ -3,7 +3,7 @@ import illustrations from '../dossier/illustrations.json'
 function card(word: string, file: string, voice = file) {
   return {
     word,
-    image: '/lib/images/' + (file.startsWith('grammaire/') ? file : 'vocabulaire/' + file) + '.webp',
+    image: '/lib/images/' + (file.startsWith('grammaire/') || file.startsWith('tcf/') ? file : 'vocabulaire/' + file) + '.webp',
     audio: '/lib/audio/vocabulaire/' + voice + '.mp3',
   }
 }
@@ -19,11 +19,15 @@ const classroom = card('la salle de classe', 'ecole-bureau/salle-de-classe')
 const pen = card('le stylo', 'ecole-bureau/stylo')
 const notebook = card('le cahier', 'ecole-bureau/cahier')
 
+const agenda = illustrated('agenda', 'ecole-bureau/agenda')
+const library = card('la bibliothèque', 'tcf/co/bg/bibliotheque', 'loisirs/bibliotheque')
+
 // Les six premières cartes alimentent la fiche et les exercices en situation.
 // Les suivantes sont disponibles dans le sélecteur du même sous-thème.
 export const thematicUnits = {
   'fle-a1-l04': ['adresse', 'logements', 'a1-l04'],
   'fle-a1-l06': ['a1-l06', 'qualites', 'voisinage', 'animaux', 'vieClasse'],
+  'fle-a1-l07': ['a1-l07', 'campus', 'materiel', 'devoirs', 'inscription'],
 } as const
 
 type Unit = typeof thematicUnits[keyof typeof thematicUnits][number]
@@ -120,6 +124,52 @@ export const themes: Record<Unit, Theme> = {
       classroom, card('lever la main', 'actions/lever-la-main'), card('le téléphone portable', 'technologie/telephone-portable'),
       book, card('le tableau blanc', 'ecole-bureau/tableau-blanc'), card('le casier', 'ecole-bureau/casier'),
       card('l’élève', 'ecole-bureau/élève'), pen, notebook, card('la chaise', 'maison/chaise'),
+    ],
+  },
+  'a1-l07': {
+    title: 'Les cours et les horaires',
+    cards: [
+      card('l’horloge', 'heure-horloge/horloge'), card('le calendrier', 'temps-calendrier/calendrier'),
+      agenda, card('le matin', 'temps-calendrier/matin'), card('midi', 'heure-horloge/midi'),
+      card('l’emploi du temps', 'heure-horloge/emploi-du-temps'), card('la semaine', 'temps-calendrier/semaine'),
+      card('l’après-midi', 'temps-calendrier/après-midi'), card('le soir', 'temps-calendrier/soir'), classroom,
+    ],
+  },
+  campus: {
+    title: 'Se repérer dans l’école',
+    cards: [
+      card('l’école', 'ville/école'), card('l’université', 'ville/université'), classroom,
+      library, card('la cantine', 'tcf/co/bg/cantine', 'ecole-bureau/cantine'), card('le gymnase', 'ville/gymnase'),
+      corridor, card('l’escalier', 'maison/escalier', 'objets/escalier'), card('l’ascenseur', 'maison/ascenseur'),
+    ],
+  },
+  materiel: {
+    title: 'Le matériel et les consignes',
+    cards: [
+      illustrated('trousse', 'ecole-bureau/trousse'), pen, illustrated('crayon', 'ecole-bureau/crayon'),
+      card('la gomme', 'ecole-bureau/gomme'), card('la feuille de papier', 'ecole-bureau/feuille-de-papier'),
+      illustrated('classeur', 'ecole-bureau/classeur'), illustrated('intercalaire', 'ecole-bureau/intercalaire'),
+      card('le sac', 'grammaire/fle/lexique/sac', 'ecole/sac-a-dos'), notebook, book, card('le compas', 'ecole-bureau/compas'),
+    ],
+  },
+  devoirs: {
+    title: 'Les devoirs et les examens',
+    cards: [
+      card('les devoirs', 'ecole-bureau/devoirs'), notebook, book,
+      card('le dictionnaire', 'ecole-bureau/dictionnaire', 'ecole/dictionnaire'),
+      card('l’examen', 'ecole-bureau/examen'), card('le diplôme', 'ecole-bureau/diplôme'),
+      card('le surligneur', 'ecole-bureau/surligneur'), agenda, library,
+    ],
+  },
+  inscription: {
+    title: 'L’inscription et la carte d’étudiant',
+    cards: [
+      card('un formulaire', 'grammaire/fle/parcours/a2-mot-formulaire', 'argent-administration/formulaire'),
+      card('la carte d’identité', 'grammaire/fle/parcours/a2-mot-carte-didentite', 'presenter/carte-didentite'),
+      card('un dossier', 'grammaire/fle/parcours/a2-mot-dossier', 'argent-administration/dossier'),
+      card('la carte d’étudiant', 'argent-administration/carte-detudiant', 'travail/carte-detudiant'),
+      card('le courriel', 'technologie/courriel'), pen, card('le passeport', 'voyage/passeport'),
+      card('le badge', 'objets/badge'), agenda,
     ],
   },
 }

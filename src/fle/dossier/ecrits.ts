@@ -1,4 +1,5 @@
 import { homeReadings } from './logement'
+import { ecoleTexts } from './ecole'
 import { immeubleTexts } from './immeuble'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { lessonBank } from '../enchante/bank'
@@ -11,6 +12,7 @@ export type Reading = {
 export type Text = [genre: string, text: string, questions: [string, string][], task: string, model: string]
 const first: Record<Intro, [Text, Text]> = {
   ...homeReadings,
+  ...ecoleTexts,
   ...immeubleTexts,
   identite: [
     ['Message à l’accueil', 'Bonjour, je m’appelle Nora Ali. J’ai dix-neuf ans. Sur mon badge, il y a un H à la fin de mon prénom. Pouvez-vous corriger mon badge ?',
@@ -79,8 +81,6 @@ const everyday: Record<string, Text> = {
     [["Quand mange-t-on ?","Samedi à midi."],["Que faut-il apporter ?","Un dessert."]], "Accepte et dis qui vient avec toi.", "Merci pour l’invitation. Je viens avec Ali. On apporte un gâteau."],
   'a1-l05': ["Note sur la porte", "La serrure est cassée. Utilisez la porte du jardin. Le serrurier arrive à onze heures.",
     [["Quelle porte utiliser ?","Celle du jardin."],["Quand vient le serrurier ?","À 11 h."]], "Préviens une voisine de la panne.", "La porte est bloquée. Passe par le jardin. Le serrurier arrive à onze heures."],
-  'a1-l07': ["SMS du professeur", "Le cours de jeudi est annulé. On se retrouve vendredi à dix heures. Prenez vos cahiers.",
-    [["Quand a lieu le prochain cours ?","Vendredi à 10 h."],["Quel matériel apporter ?","Les cahiers."]], "Transmets le changement à un camarade.", "Jeudi, il n’y a pas cours. Viens vendredi à dix heures. Prends ton cahier."],
   'a1-l08': ["Petit mot de nuit", "Je rentre tard ce soir. Demain, je me lève à huit heures. Ne me réveille pas à six heures !",
     [["Quand rentre la personne ?","Tard ce soir."],["À quelle heure se lève-t-elle ?","À 8 h."]], "Décris ton matin en trois étapes.", "Je me lève à sept heures. Je me lave. Je pars à huit heures."],
   'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",
@@ -126,8 +126,7 @@ export function writing(lesson: Course, unit: string, advanced: boolean): Readin
   const bank = lessonBank('fle-' + lesson.id)!
   const document = bank.reading(bank.firstSituation)
   const scene = bank.situation(bank.firstSituation)
-  const extra = unit === 'a1-l07' ? 'Pour retirer votre carte, présentez une pièce d’identité.'
-    : unit === 'a1-l13' ? 'En cas de retard, prévenez le secrétariat par téléphone.' : ''
+  const extra = unit === 'a1-l13' ? 'En cas de retard, prévenez le secrétariat par téléphone.' : ''
   return {
     genre: document.genre, text: [document.text, extra].filter(Boolean).join(' '),
     questions: document.questions.slice(0, 5),
