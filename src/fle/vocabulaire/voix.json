@@ -2669,6 +2669,151 @@
       "levels": [
         "A1"
       ]
+    },
+    "le brouillard": {
+      "text": "le brouillard",
+      "src": "/lib/audio/vocabulaire/fle/2de47bb3ea5bdc42-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1QGBfwWT9uFs9qv15hd7",
+      "sha256": "2de47bb3ea5bdc42559b62616c1fa6e3163ec5b1578fddcfe3b663e1f5e41d9b",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "la neige": {
+      "text": "la neige",
+      "src": "/lib/audio/vocabulaire/fle/ee5981820fcd79dd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4DaZbexpgONsPakjhN7H",
+      "sha256": "ee5981820fcd79ddddcb3c1ceead6078903506fdb8fb236df3b50008185345e8",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un hiver": {
+      "text": "un hiver",
+      "src": "/lib/audio/vocabulaire/fle/0e132d9c7e5f47dd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ECvzbs7k9zb0bCJeKIQZ",
+      "sha256": "0e132d9c7e5f47dd9a3cd7c012d2f7aa9ad5a9cb2b892bdc9fbe33432ae24a6d",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un été": {
+      "text": "un été",
+      "src": "/lib/audio/vocabulaire/fle/6c3100d55a817c7b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ESkGBNyNvEtwtoq2yWPT",
+      "sha256": "6c3100d55a817c7bf9be42cfbae30b4b1e5729594551be842fcb7f9285895b45",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la pluie": {
+      "text": "la pluie",
+      "src": "/lib/audio/vocabulaire/fle/92451f8138d6a232-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZXsjlwg2DrXPFxlPjD5a",
+      "sha256": "92451f8138d6a23214f17599e80d77a9c2cdc51e91def3808b3308b33d701b12",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le vent": {
+      "text": "le vent",
+      "src": "/lib/audio/vocabulaire/fle/b034af9c59e2e27b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZZntmzGoMTjtTY1ExdnG",
+      "sha256": "b034af9c59e2e27bcd10270e0bc3dff44c34bc831db1d9423145c93e22b9ef2f",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un soleil": {
+      "text": "un soleil",
+      "src": "/lib/audio/vocabulaire/fle/ea1018dabfb0cf96-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "avvk8YKpwAXDHWAxEwLW",
+      "sha256": "ea1018dabfb0cf96bfb70a53ecca8afb65201c21a97e2f6a0b7cff9bfe4088dd",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un printemps": {
+      "text": "un printemps",
+      "src": "/lib/audio/vocabulaire/fle/d38cf0188c9162ae-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "eZLkYXZTSkWFVNbKLJvl",
+      "sha256": "d38cf0188c9162ae87c6714ab6f221a4868e4be3bb81ea11f7c69c8bdec5592a",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un automne": {
+      "text": "un automne",
+      "src": "/lib/audio/vocabulaire/fle/e4b888aade1f30ad-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "feQIgSyRO5EifHmk09bj",
+      "sha256": "e4b888aade1f30adc62c6cbd4426ef4781d771a54729d44821fe13e93cb0582a",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une saison": {
+      "text": "une saison",
+      "src": "/lib/audio/vocabulaire/fle/61a009ccc2b8878d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "n21kZ8S7VtFysHUah68W",
+      "sha256": "61a009ccc2b8878db1c2ecfb19fc8f6f2d8fa2f2f43b46dfaf1cd23c2af4a300",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
