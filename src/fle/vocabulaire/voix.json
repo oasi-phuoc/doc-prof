@@ -1395,6 +1395,149 @@
       "levels": [
         "A1"
       ]
+    },
+    "un dentiste": {
+      "text": "un dentiste",
+      "src": "/lib/audio/vocabulaire/fle/3a82d68be959fd67-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3PWXJkYiFZUcdRBzYrim",
+      "sha256": "3a82d68be959fd67915b2349e210f1637bb1320a564849f4812f5588fdf5ff45",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un cuisinier": {
+      "text": "un cuisinier",
+      "src": "/lib/audio/vocabulaire/fle/06ddd9e59004d26a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4P9SkJ1vXZSrpNdxaII6",
+      "sha256": "06ddd9e59004d26a2da10062d92664839f16c2dbb0d35becb17134fc7fecdd13",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un vigneron": {
+      "text": "un vigneron",
+      "src": "/lib/audio/vocabulaire/fle/3e9d33a0a659e0c5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4XJLUdBIZGQaOLzJjDXt",
+      "sha256": "3e9d33a0a659e0c578fc6a39fdd2f42902d9b00584009f83b2a95ca7cee12b69",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un fromager": {
+      "text": "un fromager",
+      "src": "/lib/audio/vocabulaire/fle/0ee7b4fc869511f5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5ZaybLHLojgDwXzmbAOW",
+      "sha256": "0ee7b4fc869511f5d70a80102b80dd63ea5fe8e7deaf580c7712b8ba9028d6d5",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un déménageur": {
+      "text": "un déménageur",
+      "src": "/lib/audio/vocabulaire/fle/65f9d9455b878bd1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5d8RWUqPgunxyV7P70Cs",
+      "sha256": "65f9d9455b878bd1efdfeb7a0a3ca2cb390b48e80c6c0dc6c15151d65466011c",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un horloger": {
+      "text": "un horloger",
+      "src": "/lib/audio/vocabulaire/fle/8f285aefc0ca38d9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9Dd13SW6N04hy38PE2bX",
+      "sha256": "8f285aefc0ca38d90b60b223edf4c502d344bee0b8770524f02dfe6d9da6fdaf",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une jongleuse": {
+      "text": "une jongleuse",
+      "src": "/lib/audio/vocabulaire/fle/bed5f22e73bced45-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "BUZxPY99bS9xMzVX7fzF",
+      "sha256": "bed5f22e73bced4575772ba5ebfa2a090fab75ef14e1e86c8303131b447e94cd",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un pianiste": {
+      "text": "un pianiste",
+      "src": "/lib/audio/vocabulaire/fle/58d3e517f6f066e3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VBWOs2ptJtE8KFKx1bY0",
+      "sha256": "58d3e517f6f066e35ca918714f588a041de20f8e5e583436bbbd7deccc779b73",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un funambule": {
+      "text": "un funambule",
+      "src": "/lib/audio/vocabulaire/fle/53c54c684ceaf296-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kYc5Ba4gYovfpiAB5XHZ",
+      "sha256": "53c54c684ceaf296fc77c1d6c55a0e0716cf5f36c0196c86565a2c713dc38310",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un facteur": {
+      "text": "un facteur",
+      "src": "/lib/audio/vocabulaire/fle/9b075f11ec213a24-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ux9NsT2E8PJOG74H5pfU",
+      "sha256": "9b075f11ec213a2477bbe1e7b3521422fa4335a0beb58b9efdbf91027cae468b",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
