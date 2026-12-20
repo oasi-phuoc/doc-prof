@@ -2814,6 +2814,148 @@
       "levels": [
         "A1"
       ]
+    },
+    "une température": {
+      "text": "une température",
+      "src": "/lib/audio/vocabulaire/fle/69760986d3bc6807-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1PRO01HJm0qwDPm9bf9E",
+      "sha256": "69760986d3bc6807ee4332eb9a35899e14598b5a73246573e11932371cb4cc9a",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "neuf heures quarante-cinq": {
+      "text": "neuf heures quarante-cinq",
+      "src": "/lib/audio/vocabulaire/fle/11f22f7dbe0dd3fa-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "28qUuPpI68Pr19yIKpv3",
+      "sha256": "11f22f7dbe0dd3fa55f25441c58925ab5ded40c310ee50ca53de824fb0c9cba0",
+      "credits": 25,
+      "levels": [
+        "A1"
+      ]
+    },
+    "huit heures": {
+      "text": "huit heures",
+      "src": "/lib/audio/vocabulaire/fle/b47e14fe1856d034-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "2MMmqLnR2A8i8KFzvzzW",
+      "sha256": "b47e14fe1856d034d09c2f96532c48c5bbd26dae2425ee70b41dd69709bff234",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "cinq heures dix": {
+      "text": "cinq heures dix",
+      "src": "/lib/audio/vocabulaire/fle/781536040cb20630-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "A3g111tr09wpDPr0eA3O",
+      "sha256": "781536040cb2063092c8086d9c0f49b5795961f41c5f81f23f5b5c935837cd07",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la natation": {
+      "text": "la natation",
+      "src": "/lib/audio/vocabulaire/fle/a12d63f028f11a3d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GUbk1uXm3z7WizNYMNWY",
+      "sha256": "a12d63f028f11a3d987fc04b6aeca6739ed5ed111d484fa15728b903065fabaa",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "dix heures": {
+      "text": "dix heures",
+      "src": "/lib/audio/vocabulaire/fle/fcfbd57d36a5b8fe-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JVFuJGdtMSYSvzY86t2l",
+      "sha256": "fcfbd57d36a5b8feedb1723acaece852c71b9c235b6c8c35a32a656b6f468b2f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "deux heures et demie": {
+      "text": "deux heures et demie",
+      "src": "/lib/audio/vocabulaire/fle/e593a9ae505f9b2f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "f7Ec9PxE3cucdYKcs98n",
+      "sha256": "e593a9ae505f9b2fd67f7ef3c9d3fc5c982213f3b55e093112a6d277783c1158",
+      "credits": 20,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une randonnée": {
+      "text": "une randonnée",
+      "src": "/lib/audio/vocabulaire/fle/b7ec4266a8bccb46-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fILFw7utxfHNfh9YAQzk",
+      "sha256": "b7ec4266a8bccb46ee15afdd4ce1bb70b651c84785d3c9c435145a85982e6535",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une heure": {
+      "text": "une heure",
+      "src": "/lib/audio/vocabulaire/fle/c763f0599b003011-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iTxAuN5my6XoCzZayPap",
+      "sha256": "c763f0599b003011680d1ba88ffcd4ee679a41f868ed11d52794fa30cd5d139f",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "huit heures quinze": {
+      "text": "huit heures quinze",
+      "src": "/lib/audio/vocabulaire/fle/6c6926e5361bd1ff-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tnecK9cwPXQUO87zSYxu",
+      "sha256": "6c6926e5361bd1ff79135c8dfaac5ff42009a433b6aef775dc0b2fc3e476fbaf",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
