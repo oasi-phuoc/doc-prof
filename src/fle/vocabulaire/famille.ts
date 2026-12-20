@@ -3,7 +3,7 @@ export const lexiques = {
   familyWords: 'Les membres de la famille',
   kinWords: 'La famille élargie',
   circleWords: 'Les personnes autour de Mila',
-  faceWords: 'Le visage et la description physique',
+  faceWords: 'Les parties du visage',
   looksWords: 'Les cheveux et les yeux',
   statusWords: 'La situation familiale',
   lifeWords: 'La vie de famille',
@@ -36,6 +36,30 @@ export const exercices = {
 export const familyPages = { ...lexiques, ...fiches, ...exercices }
 export type FamilyPage = keyof typeof familyPages
 export const familyOrder = Object.keys(familyPages) as FamilyPage[]
+// Les portraits de Mila sont communs à quatre leçons. Une page appartient
+// à un seul dossier, quelle que soit la façon dont on l’ouvre.
+export const familySections = {
+  'a1-l02': ['familyWords', 'circleWords', 'familySheet', 'askSheet', 'familyTree', 'circleClues', 'familyLinks', 'presentFamily'],
+  etatCivil: ['statusWords', 'lifeWords', 'lifeClues'],
+  parente: ['kinWords', 'kinSheet', 'kinLinks'],
+  portrait: ['looksWords', 'faceSheet', 'matchPortraits'],
+  monVisage: ['faceWords', 'labelFace'],
+  tenue: ['clothingWords', 'outsideWords', 'detailsWords', 'outfitSheet', 'clothingQuiz', 'outsideQuiz', 'detailsQuiz', 'findOutfit', 'describeGuest'],
+} as const satisfies Record<string, readonly FamilyPage[]>
+export const familyTopics = {
+  'a1-l02': ['a1-l02', 'etatCivil', 'parente'],
+  'a1-l21': ['portrait'],
+  'a1-l23': ['monVisage'],
+  'a1-l10': ['tenue'],
+} as const
+export function familyUnit(page: FamilyPage) {
+  return (Object.keys(familySections) as (keyof typeof familySections)[])
+    .find(key => (familySections[key] as readonly FamilyPage[]).includes(page))!
+}
+export function familyViews(id: string) {
+  const units: readonly string[] = familyTopics[id as keyof typeof familyTopics] ?? []
+  return familyOrder.filter(page => units.includes(familyUnit(page)))
+}
 export const isFamilyPage = (id: string): id is FamilyPage => Object.hasOwn(familyPages, id)
 export const isLexicon = (id: string): id is keyof typeof lexiques => Object.hasOwn(lexiques, id)
 export const familySection = (id: FamilyPage) =>
@@ -74,7 +98,7 @@ export const landmarks = [
 ]
 export const features = [
   ['jean', 'la moustache', 'corps/moustache'], ['marc', 'la barbe', 'corps/barbe'],
-  ['leo', 'les lunettes', 'accessoires/lunettes'], ['mila', 'le chignon', 'corps/chignon'],
+  ['leo', 'les cheveux', 'objets/cheveux'], ['mila', 'le chignon', 'corps/chignon'],
 ] as const
 
 // La situation est déclarée par la personne. Elle ne se déduit pas de son portrait.

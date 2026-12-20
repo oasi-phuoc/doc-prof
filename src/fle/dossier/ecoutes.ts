@@ -1,6 +1,7 @@
 import { tcfExerciseById } from '@/tcf/loader'
 import { tcfAudioEntries } from '@/tcf/audio-bank'
 import { tcfAudioSrc } from '@/tcf/media'
+import sequences from '@/sante/sequences.json'
 import pistes from './pistes.json'
 import selection from './questions.json'
 import illustrations from './trios.json'
@@ -11,8 +12,30 @@ const trios: Record<string, { enonce: string, images: Record<string, string> }> 
 // L’identifiant du support et le chemin de la piste résistent au reclassement
 // de la banque. La transcription et les réponses viennent de la même entrée.
 export const tracks: Record<string, string[][]> = pistes
+// Les pistes du corps restent celles de Sciences et santé. On réutilise
+// les consignes de l’échauffement et les phrases courtes de l’anatomie.
+function bodyTrack(id: string, src: string) {
+  const warmup = sequences.find(s => s.topic === 'corps' && s.level === 'A1')!.co!
+  const face = [
+    ['nez', 'Je sens', 'avec le nez', 'Le nez'],
+    ['yeux', 'Je regarde', 'avec les yeux', 'Les yeux'],
+    ['bouche', 'Je parle', 'avec la bouche', 'La bouche'],
+  ]
+  const word = face.find(([key]) => id === 'sante-visage-' + key)
+  const rows = word ? [
+    ['Quel geste entends-tu ?', word[1], ...face.filter(f => f !== word).map(f => f[1])],
+    ['Quelle partie du visage est nommée ?', word[3], ...face.filter(f => f !== word).map(f => f[3])],
+  ] : warmup.questions
+  const transcription = word ? word[1] + ' ' + word[2] + '.' : warmup.text
+  return { id, src, transcription, questions: rows.map(([enonce, ...options], i) => {
+    const choix = options.map((texte, k) => ({ id: String(k), texte, correct: k === 0, image: undefined }))
+    choix.splice((i + 1) % choix.length, 0, choix.shift()!)
+    return { enonce, illustrated: false, choix }
+  }) }
+}
 function readTrack(unit: string, index: number) {
   const [id, path] = tracks[unit][index]
+  if (id.startsWith('sante-')) return bodyTrack(id, path)
   const source = tcfExerciseById(id)
   const row = source && tcfAudioEntries([source]).find(entry => entry.audio === path)
   if (!row) throw new Error('Piste TCF introuvable · ' + id)

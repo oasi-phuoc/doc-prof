@@ -3,13 +3,14 @@ import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
 import { classList } from '../vocabulaire/identite'
 import type { Course } from '@/grammaire/theory/fle/course'
-import { portrait } from '../vocabulaire/famille'
+import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
+import { familyCards } from '../vocabulaire/famille-cartes'
 import { isTask, type PracticeUnit } from './pratique'
 import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 
-export type Word = { word: string, image?: string, audio?: string, note?: string }
+export type Word = { word: string, image?: string, audio?: string, note?: string, clue?: string }
 export const parts = {
   guide: 'Guide pédagogique', lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
   theorie: 'Théorie et expressions', grammaire: 'Exercices de grammaire', CO: 'Compréhension orale',
@@ -38,11 +39,12 @@ export function unitFor(activity: FleActivity) {
       if (activity.sheet.id === 'a1-l05-3') return 'pannes'
     }
   }
-  if (activity.lesson.id === 'a1-l02' && activity.kind === 'page') {
-    if (['faceWords','looksWords','faceSheet','matchPortraits','labelFace'].includes(activity.page)) return 'portrait'
-    if (['clothingWords','outsideWords','detailsWords','outfitSheet','clothingQuiz','outsideQuiz',
-      'detailsQuiz','findOutfit','describeGuest'].includes(activity.page)) return 'tenue'
-  }
+  if (activity.kind === 'page' && isFamilyPage(activity.page)) return familyUnit(activity.page)
+  if (activity.lesson.id === 'a1-l21') return 'portrait'
+  if (activity.lesson.id === 'a1-l22') return activity.kind !== 'skill' && activity.sheet.id === 'a1-l22-2'
+    ? 'heureInvitation' : 'dateInvitation'
+  if (activity.lesson.id === 'a1-l23') return 'monCorps'
+  if (activity.lesson.id === 'a1-l24') return 'meteo'
   if (activity.lesson.id !== 'a1-l01') return activity.lesson.id
   if (activity.accord) return activity.accord
   if (activity.kind === 'page') {
@@ -76,10 +78,8 @@ export function dossierActivity(topic: string, id: string) {
   if (topic === 'fle-a1-l18') {
     if (id === 'gram-ex-e6-qcm-verbe') return fleActivity(topic + '-chambreWords')
   }
-  if (topic === 'fle-a1-l19') {
-    if (id === 'gram-ex-f4-curriculum-a') return fleActivity(topic + '-meteoWords')
-    if (id === 'gram-ex-meteo-saisons-vocab-illustre') return fleActivity(topic + '-saisonsWords')
-  }
+  if (topic === 'fle-a1-l24') return fleActivity(topic + '-meteoWords')
+  if (topic === 'fle-a1-l22' && id === 'gram-ex-meteo-saisons-vocab-illustre') return fleActivity(topic + '-saisonsWords')
   if (topic === 'fle-a1-l20') {
     if (id === 'gram-ex-co-lieux-culturels-vocab-illustre') return fleActivity(topic + '-lieuxCulturelsWords')
   }
@@ -105,17 +105,30 @@ export function vocabulary(lesson: Course, unit: string): Word[] {
   if (unit === 'portrait') return [
     { word:'les cheveux', image:'/lib/images/vocabulaire/corps/cheveux.webp', audio:'/lib/audio/vocabulaire/objets/cheveux.mp3' },
     { word:'les yeux', image:'/lib/images/vocabulaire/corps/yeux.webp', audio:'/lib/audio/vocabulaire/objets/yeux.mp3' },
-    { word:'les lunettes', image:portrait('leo'), audio:'/lib/audio/vocabulaire/accessoires/lunettes.mp3' },
+    { word:'l’épaule', image:'/lib/images/vocabulaire/corps/épaule.webp', audio:'/lib/audio/vocabulaire/sante/epaule.mp3' },
     ...['barbe','moustache','chignon'].map(name => ({
       word: (name === 'chignon' ? 'le ' : 'la ') + name, image: '/lib/images/vocabulaire/corps/' + name + '.webp',
       audio:'/lib/audio/vocabulaire/corps/' + name + '.mp3',
     })),
   ]
+  if (unit === 'etatCivil') return statuses.map(([id, word, voice, note], i) => ({
+    word, image: portrait(id), note,
+    clue: ['Je vis sans partenaire.', 'Nous sommes ensemble, sans projet de mariage.', 'Nous allons nous marier.',
+      'Nous nous sommes mariés et nous sommes toujours ensemble.', 'Notre mariage est terminé par un divorce.', 'Deux personnes qui partagent leur vie.'][i],
+    audio: '/lib/audio/vocabulaire/' + (voice === 'couple' ? 'famille-personnes/' : 'famille/') + voice + '.mp3',
+  }))
+  if (unit === 'monVisage') return ['les yeux', 'le nez', 'la bouche', 'l’oreille', 'la joue', 'le menton']
+    .map((word, i) => {
+      const file = ['yeux', 'nez', 'bouche', 'oreille', 'joue', 'menton'][i]
+      return { word, image: '/lib/images/vocabulaire/corps/' + file + '.webp',
+        audio: '/lib/audio/vocabulaire/' + (i === 0 ? 'objets/' : 'corps/') + file + '.mp3' }
+    })
   const selection = unit === 'identite' ? ['la carte d’identité','un badge','un passeport','un formulaire','un dossier','un stylo']
     : unit === 'a1-l02' ? ['le grand-père','la grand-mère','le père','la mère','le frère','la sœur']
+    : unit === 'parente' ? ['l’oncle','la tante','les cousins','la fille','les grands-parents','les parents']
     : unit === 'tenue' ? ['le pull','la chemise','les chaussures','les gants','la casquette','le sac à dos'] : undefined
   if (selection) return selection.map(label => {
-    const { word, image, audio } = bank.images.find(entry => entry.word === label)!
+    const { word, image, audio } = (unit === 'tenue' || unit === 'parente' ? familyCards : bank.images).find(entry => entry.word === label)!
     return { word, image, audio }
   })
   return lesson.words.map(([word, image, audio]) => ({ word, image, audio }))

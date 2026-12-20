@@ -1,0 +1,47 @@
+import { card } from '../../vocabulaire/cartes'
+import type { Unit } from './index'
+
+export const body = {
+  monCorps: {
+    title: 'Les parties du corps',
+    cards: [
+      card('le bras', 'corps/bras'), card('la main', 'corps/main'), card('le dos', 'corps/dos'),
+      card('la jambe', 'corps/jambe'), card('le genou', 'corps/genou'), card('le pied', 'corps/pied'),
+      card('la tête', 'corps/tête', 'sante/tete'), card('le cou', 'corps/cou'),
+      card('l’épaule', 'corps/épaule', 'sante/epaule'), card('le ventre', 'corps/ventre'),
+      card('le coude', 'corps/coude'), card('le poignet', 'corps/poignet'),
+      card('le doigt', 'corps/doigt'), card('la cheville', 'corps/cheville'),
+    ],
+    goal: 'Je peux nommer les parties du corps et comprendre un geste.',
+    situation: 'Tu arrives à un cours de gymnastique. Une personne explique les gestes au groupe.',
+    material: 'Montrer les gestes sur soi ou sur une silhouette. Proposer de rester assis.',
+    heading: 'Une partie, plusieurs parties',
+    rule: 'Pour une partie, je dis le, la ou l’. Pour plusieurs parties, je dis les. Je lève le bras. Je lève les bras.',
+    phrases: [['Tu lèves quoi ?', 'Je lève la main.'], ['Et maintenant ?', 'Je lève les mains.'],
+      ['Tu plies quoi ?', 'Je plie les genoux.'], ['Où sont tes pieds ?', 'Je pose les pieds au sol.'],
+      ['Et ton dos ?', 'Je garde le dos droit.']],
+    exercises: [['Je lève … main.', 'la', 'le'], ['Je plie … genoux.', 'les', 'le'],
+      ['Je garde … dos droit.', 'le', 'la'], ['Je tends … jambe.', 'la', 'le'], ['Je pose … pieds au sol.', 'les', 'la']],
+    practice: [['Je peux le plier entre la cuisse et le pied.', 'Le genou.'],
+      ['Je tiens un stylo avec cette partie du corps.', 'La main.'],
+      ['Je la tends pour faire un pas.', 'La jambe.'], ['Je le pose dans ma chaussure.', 'Le pied.']],
+    roles: ['Montre trois gestes simples. Nomme les parties du corps.', 'Demande quel côté utiliser. Répète les gestes.'],
+    example: '– Lève le bras. – Lequel ? – Le bras droit.',
+    dialogue: ['On commence ?', 'Oui. Je reste assis ?', 'Oui. Pose les pieds au sol.', 'Les deux pieds ?',
+      'Oui. Garde le dos droit.', 'Comme ça ?', 'Oui. Lève le bras.', 'Le bras droit ou gauche ?',
+      'Le bras droit. Puis baisse le bras.', 'D’accord. Maintenant, à moi !'],
+    check: ['Je nomme six parties du corps.', 'Je distingue un bras et deux bras.', 'Je comprends trois gestes.'],
+    model: 'Je lève les bras. Je plie les genoux.',
+    transfer: 'Propose au groupe deux gestes pour faire une pause.',
+    readings: [
+      ['Pause au travail', 'Assieds-toi sur une chaise. Pose les pieds au sol. Garde le dos droit. Lève les bras.',
+        [['Où faut-il s’asseoir ?', 'Sur une chaise.'], ['Où poser les pieds ?', 'Au sol.'], ['Que faut-il lever ?', 'Les bras.']],
+        'Écris deux gestes pour une pause.', 'Je garde le dos droit. Je lève les mains.'],
+      ['Une pause à deux', 'Au début, reste assis sur ta chaise. Pose les deux pieds au sol. Lève le bras gauche. Pose la main droite sur le genou droit. Baisse le bras gauche. Change de côté. À la fin, explique les gestes à ton voisin.',
+        [['Quelle est la position de départ ?', 'Assis.'], ['Quel bras lever en premier ?', 'Le gauche.'],
+          ['Où poser la main droite ?', 'Sur le genou droit.'], ['À qui expliquer les gestes ?', 'Au voisin.']],
+        'Explique à un ami comment faire une pause sur une chaise. Précise le côté.',
+        'Assieds-toi sur une chaise. Pose les pieds au sol. Lève la main gauche. Baisse la main gauche. Change de côté.'],
+    ],
+  },
+} satisfies Record<string, Unit>

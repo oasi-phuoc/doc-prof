@@ -1,6 +1,6 @@
 import { identityOrder, identityPages } from '@/fle/vocabulaire/identite'
 import { themeOrder, themePages } from '@/fle/vocabulaire/themes'
-import { familyOrder, familyPages } from '@/fle/vocabulaire/famille'
+import { familyViews, familyPages } from '@/fle/vocabulaire/famille'
 import { healthPages, healthUnits } from '@/fle/health-units'
 import { pilotPages } from '@/fle/enchante/inscription'
 import lessons from './cours.json'
@@ -49,14 +49,14 @@ export function choices(row: string[], offset: number) {
 }
 
 export function partsFor(course: Course): typeof parts {
-  const vocabulary = course.id === 'a1-l02' ? familyOrder : themeOrder[course.id]
+  const vocabulary = [...(themeOrder[course.id] ?? []), ...familyViews(course.id)]
   if (healthUnits[course.id]) return [
     parts[0]!,
-    { label: 'Vocabulaire', views: [...(vocabulary ?? []), 'healthWords', 'words', 'images'] },
+    { label: 'Vocabulaire', views: [...vocabulary, 'healthWords', 'words', 'images'] },
     { label: 'Grammaire', views: ['theory', 'scenes', 'text', 'write', 'healthForms'] },
     { label: 'Communication', views: ['dialogue', 'healthExchange', 'task'] },
   ]
-  if (vocabulary) return [
+  if (vocabulary.length) return [
     parts[0]!,
     { label: 'Vocabulaire', views: [...vocabulary, 'words', 'images'] },
     ...parts.slice(2),

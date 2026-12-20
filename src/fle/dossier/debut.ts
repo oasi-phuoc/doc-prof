@@ -1,3 +1,5 @@
+import { relatives } from './famille'
+import { familyTopics } from '../vocabulaire/famille'
 import { units } from './a1'
 import { thematicUnits } from '../vocabulaire/themes'
 import { invitationLessons } from './invitations'
@@ -9,7 +11,10 @@ import { immeubleLessons } from './immeuble'
 export const subthemes = {
   ...thematicUnits,
   'fle-a1-l01': ['identite', 'nationalites', 'metiers'],
-  'fle-a1-l02': ['a1-l02', 'portrait', 'tenue'],
+  'fle-a1-l02': familyTopics['a1-l02'],
+  'fle-a1-l21': familyTopics['a1-l21'],
+  'fle-a1-l23': [...thematicUnits['fle-a1-l23'], ...familyTopics['a1-l23']],
+  'fle-a1-l10': [...thematicUnits['fle-a1-l10'], ...familyTopics['a1-l10']],
 } as const
 export type Intro = typeof subthemes[keyof typeof subthemes][number]
 
@@ -21,6 +26,7 @@ export type Lesson = {
 }
 
 export const intro: Record<Intro, Lesson> = {
+  ...relatives,
   ...invitationLessons,
   ...homeLessons,
   ...immeubleLessons,
@@ -115,25 +121,25 @@ export const intro: Record<Intro, Lesson> = {
     model: 'Je m’appelle Tao. Voici mon père et ma mère. Voici aussi ma sœur Mei.',
   },
   portrait: {
-    title: 'Le portrait',
+    title: 'Le portrait physique',
     goal: 'Je peux décrire un visage et reconnaître quelqu’un à partir de quelques indices.',
     situation: 'Tu vas chercher une personne à la gare. Tu ne l’as jamais vue. Au téléphone, tu demandes une description.',
-    heading: 'Décrire avec être, avoir et porter',
-    rule: 'Pour la taille, je dis « il est grand ». Pour les cheveux ou les yeux, je dis « il a les yeux verts ». Pour les lunettes, je dis « il porte des lunettes ».',
+    heading: 'Les adjectifs avec être et avoir',
+    rule: 'Pour la taille, je dis « il est grand ». Pour les cheveux ou les yeux, je dis « il a les yeux verts ». Pour la carrure, je dis « il a les épaules larges ».',
     phrases: [['Elle est comment ?', 'Elle est grande.'], ['Il a les cheveux courts ?', 'Non, il a les cheveux longs.'],
-      ['De quelle couleur sont ses yeux ?', 'Il a les yeux marron.'], ['Elle porte des lunettes ?', 'Oui, des lunettes rondes.'],
+      ['De quelle couleur sont ses yeux ?', 'Il a les yeux marron.'], ['Il est comment ?', 'Il est petit et mince.'],
       ['Comment le reconnaître ?', 'Il a une moustache.']],
     exercises: [['Mina … grande.', 'est', 'a'], ['Il … les yeux bleus.', 'a', 'est'],
-      ['Tu … des lunettes.', 'portes', 'porte'], ['Elle … les cheveux bruns.', 'a', 'est'],
+      ['Ses épaules sont …', 'larges', 'large'], ['Elle … les cheveux bruns.', 'a', 'est'],
       ['Je … petit.', 'suis', 'ai'], ['Il … une barbe.', 'a', 'est']],
     practice: [['Je les attache pour faire un chignon. Ce sont…', 'mes cheveux.'], ['Ils peuvent être bleus, verts ou marron. Ce sont…', 'les yeux.'],
-      ['Elle pousse au-dessus de la bouche. C’est…', 'la moustache.'], ['Je les mets pour mieux voir. Ce sont…', 'mes lunettes.']],
-    roles: ['Deux personnes attendent à la gare. L’une porte des lunettes rondes, l’autre a une moustache. Pose deux questions pour reconnaître Alex.',
-      'Tu connais Alex. Il est grand, il a les cheveux courts et porte des lunettes rondes. Donne les indices demandés.'],
-    example: '– Alex a une moustache ? – Non. – Il porte des lunettes ? – Oui, elles sont rondes. – Je le vois !',
+      ['Elle pousse au-dessus de la bouche. C’est…', 'la moustache.'], ['Elles sont en haut de mes bras. Ce sont…', 'mes épaules.']],
+    roles: ['Deux personnes attendent à la gare. L’une a les épaules larges, l’autre a une moustache. Pose deux questions pour reconnaître Alex.',
+      'Tu connais Alex. Il est grand, il a les cheveux courts et les épaules larges. Donne les indices demandés.'],
+    example: '– Alex a une moustache ? – Non. – Il a les épaules larges ? – Oui. – Je le vois !',
     check: ['Je nomme les traits du visage.', 'Je sais dire « elle est » et « elle a ».', 'Je reconnais une personne grâce à deux indices.'],
     transfer: 'Choisis une personne imaginaire. Donne trois indices pour que ton partenaire dessine son portrait.',
-    model: 'Elle a les cheveux longs. Elle a les yeux bleus. Elle porte des lunettes rondes.',
+    model: 'Elle a les cheveux longs. Elle a les yeux bleus. Elle est petite.',
   },
   tenue: {
     title: 'Les vêtements et les accessoires',

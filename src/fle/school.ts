@@ -29,7 +29,7 @@ const routes: Record<string, Route> = {
     other: ['co'],
   },
   heure: {
-    A1: [3, 'Invitez une personne au cours et montrez l’heure du rendez-vous sur une horloge.'],
+    A1: [22, 'Montrez l’heure du rendez-vous sur une horloge.'],
     A2: [9, 'Un horaire change. Distinguez l’heure habituelle de celle annoncée pour aujourd’hui.'],
     other: ['co'], b1: ['co'],
   },
@@ -39,11 +39,11 @@ const routes: Record<string, Route> = {
     other: ['co'], b1: ['co'],
   },
   'jours-mois': {
-    A1: [3, 'Choisissez un jour et un mois. Écrivez la date sur une invitation.'],
+    A1: [22, 'Choisissez un jour et un mois. Écrivez la date complète.'],
     other: [],
   },
   'temps-saisons': {
-    A1: [19, 'Regardez la météo. Choisissez une tenue pour sortir et nommez la saison.'],
+    A1: [24, 'Regardez la météo. Dites quel temps il fait.'],
     A2: [14, 'La météo change pendant les vacances. Proposez une autre activité.'],
     other: ['co'],
   },

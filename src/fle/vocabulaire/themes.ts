@@ -18,7 +18,9 @@ const library = card('la bibliothèque', 'tcf/co/bg/bibliotheque', 'loisirs/bibl
 // Les six premières cartes alimentent la fiche et les exercices en situation.
 // Les suivantes sont disponibles dans le sélecteur du même sous-thème.
 export const thematicUnits = {
-  'fle-a1-l03': ['dateInvitation', 'heureInvitation', 'buffet', 'a1-l03'],
+  'fle-a1-l22': ['dateInvitation', 'saisons', 'heureInvitation'],
+  'fle-a1-l03': ['a1-l03', 'buffet'],
+  'fle-a1-l23': ['monCorps'],
   'fle-a1-l04': ['adresse', 'logements', 'a1-l04'],
   'fle-a1-l05': ['a1-l05', 'reparateurs', 'pannes'],
   'fle-a1-l06': ['a1-l06', 'qualites', 'voisinage', 'animaux', 'vieClasse'],
@@ -34,7 +36,8 @@ export const thematicUnits = {
   'fle-a1-l16': ['a1-l16', 'billets', 'voiture', 'autocar'],
   'fle-a1-l17': ['a1-l17', 'bagages', 'formalites'],
   'fle-a1-l18': ['a1-l18', 'pension', 'chambre', 'paysages'],
-  'fle-a1-l19': ['a1-l19', 'meteo', 'saisons'],
+  'fle-a1-l24': ['meteo'],
+  'fle-a1-l19': ['a1-l19'],
   'fle-a1-l20': ['a1-l20', 'musees', 'lieuxCulturels', 'artistes'],
 } as const
 
@@ -44,7 +47,7 @@ type Theme = { title: string, cards: ReturnType<typeof card>[] }
 export const themes: Record<Unit, Theme> = {
   ...units,
   dateInvitation: {
-    title: 'Les jours et la date',
+    title: 'Les jours, les mois et les années',
     cards: [
       card('le calendrier', 'temps-calendrier/calendrier'),
       card('le jour', 'temps-calendrier/jour'),
@@ -59,7 +62,7 @@ export const themes: Record<Unit, Theme> = {
     ],
   },
   heureInvitation: {
-    title: 'L’heure du rendez-vous',
+    title: 'Lire l’heure sur un cadran',
     cards: [
       clock('huit heures', 'huit-heures'),
       clock('dix heures', 'dix-heures'),

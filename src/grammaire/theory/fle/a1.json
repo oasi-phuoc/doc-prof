@@ -140,10 +140,10 @@
     "id": "a1-l02-1",
     "course": "a1-l02",
     "level": "A1",
-    "lesson": "C’est qui ?",
+    "lesson": "Parler de sa famille",
     "n": 2,
-    "titre": "Mon, ma, mes et les autres formes",
-    "objectif": "Je présente ma famille.",
+    "titre": "Les déterminants possessifs",
+    "objectif": "Je dis mon frère, ma sœur, mes parents.",
     "mots": [
       ["les parents", "le père et la mère"],
       ["les jumeaux", "2 enfants nés ensemble"]
@@ -190,23 +190,213 @@
       }
     ],
     "verification": ["Lina et Luc ont les mêmes parents.", "Voici [leurs] parents.", "« Parents » désigne plusieurs personnes."],
-    "attention": "Devant « amie », je dis [mon] amie.",
+    "attention": "Devant « oncle », je dis [mon] oncle.",
     "bilan": "Pour ma famille, je dis [mon], [ma] ou [mes].",
     "qcm": [
       ["Voici … sœur Lina.", "ma", "mon", "mes"],
       ["Luc est … frère ?", "ton", "ta", "tes"],
-      ["Lina porte … lunettes.", "ses", "sa", "son"]
+      ["Lina présente … cousins.", "ses", "sa", "son"]
     ],
-    "phrases": ["Noé, qui est Lina pour toi ?", "C’est ma sœur.", "Elle porte ses lunettes.", "Voici mon frère Luc."],
+    "phrases": ["Noé, qui est Lina pour toi ?", "C’est ma sœur.", "Ce sont mes parents.", "Voici mon frère Luc."],
     "production": ["Présente une personne de ta famille imaginaire.", "Voici mon frère Noé."],
     "contextes": ["Voici mon grand-père.", "Voici ma grand-mère.", "Voici mes frères jumeaux."]
+  },
+  {
+    "id": "a1-l21-1",
+    "course": "a1-l21",
+    "level": "A1",
+    "lesson": "Décrire une personne",
+    "n": 3,
+    "titre": "Les adjectifs du portrait",
+    "objectif": "Je décris la taille et le visage.",
+    "mots": [
+      ["la carrure", "la largeur des épaules"],
+      ["bouclés", "qui font des boucles"]
+    ],
+    "situation": "Tu cherches Inès à la gare.",
+    "scene": ["Comment sont ses cheveux ?", "Ils sont [longs] et [bouclés]."],
+    "image": "/lib/images/grammaire/fle/famille/ines.webp",
+    "alt": "Inès a les cheveux longs et bouclés.",
+    "methode": [
+      ["Je dis la taille.", "Il est [grand]."],
+      ["Je parle d’Inès.", "Elle est [grande]."],
+      ["Je décris ses cheveux.", "Elle a les cheveux [longs]."]
+    ],
+    "regle": "L’adjectif donne un détail sur une personne.",
+    "schema": "formes",
+    "reperes": [
+      ["La taille", "Elle est [petite]."],
+      ["La carrure", "Il a les épaules [larges]."],
+      ["Les cheveux", "Ils sont [courts]."]
+    ],
+    "colonnes": ["Il est…", "Elle est…", "Exemple"],
+    "formes": [
+      ["[grand]", "[grande]", "Inès est [grande]."],
+      ["[petit]", "[petite]", "Léo est [petit]."],
+      ["[mince]", "[mince]", "Elle est [mince]."],
+      ["[brun]", "[brune]", "Il est [brun]."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/famille/leo.webp",
+        "alt": "Léo a les cheveux courts et bouclés.",
+        "quantite": 1,
+        "question": "Comment sont ses cheveux ?",
+        "reponse": "Ils sont [courts]."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/famille/marc.webp",
+        "alt": "Marc a une barbe grise.",
+        "quantite": 1,
+        "question": "Comment est sa barbe ?",
+        "reponse": "Elle est [grise]."
+      }
+    ],
+    "verification": ["Je parle des épaules de Marc.", "Il a les épaules [larges].", "Je parle des 2 épaules."],
+    "attention": "Un cheveu [long], des cheveux [longs].",
+    "bilan": "Elle [est] grande. Elle [a] les cheveux longs.",
+    "qcm": [
+      ["Mila est …", "grande", "grand", "grands"],
+      ["Marc a les épaules …", "larges", "large", "grand"],
+      ["Inès a les cheveux …", "longs", "long", "longue"]
+    ],
+    "phrases": ["Il est comment ?", "Il est grand.", "Il habite ici.", "Il est huit heures."],
+    "production": ["Décris les cheveux de Léo.", "Il a les cheveux courts."],
+    "contextes": ["Elle a les cheveux longs.", "Il a les yeux marron.", "Il a une barbe."]
+  },
+  {
+    "id": "a1-l22-1",
+    "course": "a1-l22",
+    "level": "A1",
+    "lesson": "Le temps",
+    "n": 4,
+    "titre": "Dire la date",
+    "objectif": "Je lis une date sur un calendrier.",
+    "mots": [
+      ["un mois", "janvier, février…"],
+      ["une année", "12 mois"]
+    ],
+    "situation": "Tu notes le premier jour du cours.",
+    "scene": ["On commence quel jour ?", "[Le] lundi 8 juin 2026."],
+    "image": "/lib/images/vocabulaire/temps-calendrier/calendrier.webp",
+    "alt": "Un calendrier avec les jours du mois.",
+    "methode": [
+      ["Je lis le jour.", "{lundi}"],
+      ["Je lis le nombre et le mois.", "[8 juin]"],
+      ["Je lis l’année.", "[2026]"]
+    ],
+    "regle": "Je dis le jour, le nombre, le mois et l’année.",
+    "schema": "formes",
+    "reperes": [
+      ["Un jour", "[le] 8 juin"],
+      ["Un mois", "[en] juin"],
+      ["Une année", "[en] 2026"]
+    ],
+    "colonnes": ["Quand ?", "Exemple"],
+    "formes": [
+      ["Un jour précis", "[le] lundi 8 juin"],
+      ["Les mois", "[en] janvier, [en] mai"],
+      ["Les années", "[en] 2026, [en] 2027"],
+      ["Les saisons", "[au] printemps, [en] été"],
+      ["", "[en] automne, [en] hiver"]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/vocabulaire/temps-calendrier/semaine.webp",
+        "alt": "Un agenda montre les sept jours de la semaine.",
+        "quantite": 1,
+        "question": "Combien de jours par semaine ?",
+        "reponse": "Il y a [7 jours]."
+      },
+      {
+        "image": "/lib/images/vocabulaire/temps-calendrier/année.webp",
+        "alt": "Les douze mois de l’année.",
+        "quantite": 1,
+        "question": "Combien de mois par an ?",
+        "reponse": "Il y a [12 mois]."
+      }
+    ],
+    "verification": ["Le cours commence le 1er juin.", "Le [premier] juin.", "Le 1 se lit « premier » ici."],
+    "attention": "Je dis [au] printemps et [en] été.",
+    "bilan": "[Le] 8 juin, [en] juin, [en] 2026.",
+    "qcm": [
+      ["Le cours commence … 8 juin.", "le", "en", "au"],
+      ["Il arrive … avril.", "en", "au", "le"],
+      ["Les fleurs poussent … printemps.", "au", "en", "à"]
+    ],
+    "phrases": ["On est quel jour ?", "On est lundi.", "Il est midi.", "Je suis ici."],
+    "production": ["Note la date de ton cours.", "Le lundi 8 juin 2026."],
+    "contextes": ["Je regarde le calendrier.", "Une semaine a 7 jours.", "Une année a 12 mois."]
+  },
+  {
+    "id": "a1-l22-2",
+    "course": "a1-l22",
+    "level": "A1",
+    "lesson": "Le temps",
+    "n": 4,
+    "titre": "Lire l’heure sur un cadran",
+    "objectif": "Je lis les heures et les minutes.",
+    "mots": [
+      ["le cadran", "le cercle de l’horloge"],
+      ["les aiguilles", "les 2 traits qui tournent"]
+    ],
+    "situation": "Tu regardes l’horloge avant le cours.",
+    "scene": ["Il est quelle heure ?", "Il est [8 h 15]."],
+    "image": "/lib/images/vocabulaire/heure-horloge/huit-heures-quinze.webp",
+    "alt": "La petite aiguille vient de passer le 8. La grande pointe sur le 3.",
+    "methode": [
+      ["Je lis la petite aiguille.", "Elle a passé le 8 → [8 h]."],
+      ["Je pars du 12 et je compte.", "[0], 5, 10, 15 minutes."],
+      ["Je lis la grande aiguille.", "Sur le 3 → [15 minutes]."]
+    ],
+    "regle": "Entre deux chiffres, je garde l’heure déjà passée.",
+    "schema": "formes",
+    "reperes": [
+      ["Sur le 12", "[0 minute]"],
+      ["Sur le 3", "[15 minutes]"],
+      ["Sur le 6", "[30 minutes]"]
+    ],
+    "colonnes": ["Grande aiguille", "Je lis", "Je dis"],
+    "formes": [
+      ["12", "[8 h 00]", "huit heures"],
+      ["3", "[8 h 15]", "huit heures et quart"],
+      ["6", "[8 h 30]", "huit heures et demie"],
+      ["9", "[8 h 45]", "neuf heures moins le quart"]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/vocabulaire/heure-horloge/deux-heures-trente.webp",
+        "alt": "Le cadran montre deux heures et demie.",
+        "quantite": 1,
+        "question": "Il est quelle heure ?",
+        "reponse": "Il est [2 h 30]."
+      },
+      {
+        "image": "/lib/images/vocabulaire/heure-horloge/neuf-heures-quarante-cinq.webp",
+        "alt": "La petite aiguille est entre 9 et 10. La grande pointe sur le 9.",
+        "quantite": 1,
+        "question": "Il est quelle heure ?",
+        "reponse": "Il est [9 h 45]."
+      }
+    ],
+    "verification": ["La grande aiguille est sur le 3.", "Je lis [15 minutes].", "Je compte de 5 en 5 depuis le 12."],
+    "attention": "Sur le 12, je compte [0 minute].",
+    "bilan": "[Petite] aiguille pour les heures, [grande] pour les minutes.",
+    "qcm": [
+      ["La petite aiguille indique les …", "heures", "jours", "mois"],
+      ["Sur le 6, la grande indique … minutes.", "30", "6", "15"],
+      ["8 h 15 se dit huit heures …", "et quart", "et demie", "moins cinq"]
+    ],
+    "phrases": ["Il est quelle heure ?", "Il est huit heures.", "On est jeudi.", "En juin."],
+    "production": ["Écris 8 h 30 en lettres.", "Huit heures et demie."],
+    "contextes": ["Il est huit heures et quart.", "Il est deux heures et demie.", "Il est neuf heures quarante-cinq."]
   },
   {
     "id": "a1-l03-1",
     "course": "a1-l03",
     "level": "A1",
-    "lesson": "Je vous invite.",
-    "n": 3,
+    "lesson": "Les invitations",
+    "n": 5,
     "titre": "Les verbes en -er au présent",
     "objectif": "Je dis ce que j’apporte au repas.",
     "mots": [
@@ -270,8 +460,8 @@
     "id": "a1-l03-2",
     "course": "a1-l03",
     "level": "A1",
-    "lesson": "Je vous invite.",
-    "n": 3,
+    "lesson": "Les invitations",
+    "n": 5,
     "titre": "Dire non avec ne… pas",
     "objectif": "Je refuse une invitation.",
     "mots": [
@@ -334,7 +524,7 @@
     "course": "a1-l04",
     "level": "A1",
     "lesson": "J’habite dans un appartement.",
-    "n": 4,
+    "n": 6,
     "titre": "Un, une, des puis le, la, les",
     "objectif": "Je décris mon logement à un livreur.",
     "mots": [
@@ -399,7 +589,7 @@
     "course": "a1-l05",
     "level": "A1",
     "lesson": "Ça ne marche pas !",
-    "n": 5,
+    "n": 7,
     "titre": "Le verbe venir au présent",
     "objectif": "Je dis à quelle heure le serrurier arrive.",
     "mots": [
@@ -464,7 +654,7 @@
     "course": "a1-l05",
     "level": "A1",
     "lesson": "Ça ne marche pas !",
-    "n": 5,
+    "n": 7,
     "titre": "Le verbe pouvoir au présent",
     "objectif": "Je demande de l’aide pour ouvrir ma porte.",
     "mots": [
@@ -529,7 +719,7 @@
     "course": "a1-l05",
     "level": "A1",
     "lesson": "Ça ne marche pas !",
-    "n": 5,
+    "n": 7,
     "titre": "Le verbe prendre au présent",
     "objectif": "Je prends rendez-vous pour une réparation.",
     "mots": [
@@ -594,7 +784,7 @@
     "course": "a1-l06",
     "level": "A1",
     "lesson": "Respectons notre immeuble !",
-    "n": 6,
+    "n": 8,
     "titre": "L’impératif pour donner une consigne",
     "objectif": "Je dis à ma voisine où ranger son vélo.",
     "mots": [
@@ -658,7 +848,7 @@
     "course": "a1-l07",
     "level": "A1",
     "lesson": "Le cours commence à quelle heure ?",
-    "n": 7,
+    "n": 9,
     "titre": "Les mots pour poser une question",
     "objectif": "Je demande où et quand retirer ma carte.",
     "mots": [
@@ -723,7 +913,7 @@
     "course": "a1-l08",
     "level": "A1",
     "lesson": "Je me couche tôt.",
-    "n": 8,
+    "n": 10,
     "titre": "Les verbes pronominaux du matin",
     "objectif": "Je dis à quelle heure je me prépare.",
     "mots": [
@@ -788,7 +978,7 @@
     "course": "a1-l09",
     "level": "A1",
     "lesson": "C’est une collègue sérieuse.",
-    "n": 9,
+    "n": 11,
     "titre": "Les adjectifs au féminin",
     "objectif": "Je décris ma nouvelle collègue.",
     "mots": [
@@ -852,7 +1042,7 @@
     "course": "a1-l10",
     "level": "A1",
     "lesson": "Ça me plaît !",
-    "n": 10,
+    "n": 12,
     "titre": "Le conditionnel pour une demande polie",
     "objectif": "Je demande à essayer une veste à ma taille.",
     "mots": [
@@ -915,7 +1105,7 @@
     "course": "a1-l11",
     "level": "A1",
     "lesson": "Je suis végétarien !",
-    "n": 11,
+    "n": 13,
     "titre": "Du, de la, de l’",
     "objectif": "Je commande un repas à la cantine.",
     "mots": [
@@ -978,7 +1168,7 @@
     "course": "a1-l11",
     "level": "A1",
     "lesson": "Je suis végétarien !",
-    "n": 11,
+    "n": 13,
     "titre": "Pas de, pas d’",
     "objectif": "Je dis ce que je ne mange pas.",
     "mots": [
@@ -1041,7 +1231,7 @@
     "course": "a1-l12",
     "level": "A1",
     "lesson": "Une tarte pour combien ?",
-    "n": 12,
+    "n": 14,
     "titre": "Les quantités à la boulangerie",
     "objectif": "Je commande du pain et des parts de tarte.",
     "mots": [
@@ -1101,11 +1291,76 @@
     "contextes": ["Je prends une demi-baguette.", "Je voudrais 2 croissants.", "Je voudrais une part de tarte."]
   },
   {
+    "id": "a1-l23-1",
+    "course": "a1-l23",
+    "level": "A1",
+    "lesson": "Mon corps",
+    "n": 15,
+    "titre": "Un bras, deux bras",
+    "objectif": "Je nomme les parties du corps.",
+    "mots": [
+      ["le visage", "les yeux, le nez, la bouche…"],
+      ["plier", "faire un angle"]
+    ],
+    "situation": "Le groupe fait un échauffement.",
+    "scene": ["Tu montres [les] bras ?", "Oui, et je plie [les] genoux."],
+    "image": "/lib/images/sante/anatomie/corps-avant.webp",
+    "alt": "Une femme debout montre ses bras et ses jambes.",
+    "methode": [
+      ["Je montre une partie.", "[la] main, [le] bras"],
+      ["Je montre les deux.", "[les] mains, [les] bras"],
+      ["Je fais le geste.", "Je lève [les] mains."]
+    ],
+    "regle": "Pour plusieurs parties, je dis [les].",
+    "schema": "formes",
+    "reperes": [
+      ["Une main", "[la] main"],
+      ["Un bras", "[le] bras"],
+      ["Deux bras", "[les] bras"]
+    ],
+    "colonnes": ["Une partie", "Deux parties"],
+    "formes": [
+      ["[le] bras", "[les] bras"],
+      ["[la] main", "[les] mains"],
+      ["[la] jambe", "[les] jambes"],
+      ["[le] pied", "[les] pieds"],
+      ["[l’]oreille", "[les] oreilles"],
+      ["[l’]œil", "[les] yeux"]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/vocabulaire/corps/main.webp",
+        "alt": "Une main ouverte avec cinq doigts.",
+        "quantite": 1,
+        "question": "Tu lèves quoi ?",
+        "reponse": "Je lève [la] main."
+      },
+      {
+        "image": "/lib/images/sante/anatomie/visage-adulte.webp",
+        "alt": "Un visage de face, les yeux ouverts.",
+        "quantite": 1,
+        "question": "Tu ouvres quoi ?",
+        "reponse": "J’ouvre [les] yeux."
+      }
+    ],
+    "verification": ["Je parle de mes deux jambes.", "Je plie [les] jambes.", "Il y a 2 jambes."],
+    "attention": "Un [œil], deux [yeux].",
+    "bilan": "Je montre [le] nez, [la] bouche et [les] yeux.",
+    "qcm": [
+      ["Je ferme … yeux.", "les", "le", "la"],
+      ["Je lève … main.", "la", "le", "les"],
+      ["Je touche … nez.", "le", "la", "l’"]
+    ],
+    "phrases": ["Que fais-tu avec tes yeux ?", "Je regarde.", "Je marche.", "Je parle."],
+    "production": ["Nomme deux parties du visage.", "Le nez et la bouche."],
+    "contextes": ["Je montre mon bras.", "Je lève la main.", "J’ouvre les yeux."]
+  },
+  {
     "id": "a1-l13-1",
     "course": "a1-l13",
     "level": "A1",
     "lesson": "Chez le médecin",
-    "n": 13,
+    "n": 16,
     "titre": "J’ai mal au genou",
     "objectif": "Je dis au médecin où j’ai mal.",
     "mots": [
@@ -1168,7 +1423,7 @@
     "course": "a1-l14",
     "level": "A1",
     "lesson": "À la pharmacie",
-    "n": 14,
+    "n": 17,
     "titre": "Il faut et devoir",
     "objectif": "Je demande quoi apporter à la pharmacie.",
     "mots": [
@@ -1233,7 +1488,7 @@
     "course": "a1-l15",
     "level": "A1",
     "lesson": "Quel bus va à la mairie ?",
-    "n": 15,
+    "n": 18,
     "titre": "Aller au présent",
     "objectif": "Je dis où je vais en bus.",
     "mots": [
@@ -1298,7 +1553,7 @@
     "course": "a1-l16",
     "level": "A1",
     "lesson": "Tu vas où ?",
-    "n": 16,
+    "n": 19,
     "titre": "Quel, quelle, quels, quelles",
     "objectif": "Je pose une question sur mon trajet.",
     "mots": [
@@ -1361,7 +1616,7 @@
     "course": "a1-l17",
     "level": "A1",
     "lesson": "J’ai un vol pour Bruxelles.",
-    "n": 17,
+    "n": 20,
     "titre": "En, au, aux devant un pays",
     "objectif": "Je dis dans quel pays je vais.",
     "mots": [
@@ -1425,7 +1680,7 @@
     "course": "a1-l18",
     "level": "A1",
     "lesson": "On voudrait réserver pour 2 nuits.",
-    "n": 18,
+    "n": 21,
     "titre": "Où est ma chambre ?",
     "objectif": "Je dis où est ma chambre.",
     "mots": [
@@ -1486,11 +1741,76 @@
     "contextes": ["Je pose mon sac devant la tente.", "Ma chambre est à côté de l’ascenseur.", "Je marche à côté du lac."]
   },
   {
+    "id": "a1-l24-1",
+    "course": "a1-l24",
+    "level": "A1",
+    "lesson": "La météo",
+    "n": 22,
+    "titre": "Quel temps fait-il ?",
+    "objectif": "Je dis le temps qu’il fait.",
+    "mots": [
+      ["la météo", "le temps qu’il fait"],
+      ["la température", "le nombre de degrés"]
+    ],
+    "situation": "Tu regardes le ciel avant de sortir.",
+    "scene": ["Il fait beau ce matin ?", "Non, [il pleut]."],
+    "image": "/lib/images/grammaire/fle/parcours/a2-mot-pluie.webp",
+    "alt": "De la pluie tombe de gros nuages gris.",
+    "methode": [
+      ["Je regarde le ciel.", "{la pluie} → [il pleut]"],
+      ["Je sens le vent.", "[Il y a] du vent."],
+      ["Je regarde la température.", "[Il fait] 5 degrés."]
+    ],
+    "regle": "Pour la météo, je commence par [il].",
+    "schema": "formes",
+    "reperes": [
+      ["La neige", "[Il neige.]"],
+      ["Le soleil", "[Il y a] du soleil."],
+      ["Le froid", "[Il fait] froid."]
+    ],
+    "colonnes": ["Ce que je vois ou ressens", "Ce que je dis"],
+    "formes": [
+      ["la pluie", "[Il pleut.]"],
+      ["la neige", "[Il neige.]"],
+      ["des nuages", "[Il y a] des nuages."],
+      ["le vent", "[Il y a] du vent."],
+      ["la chaleur", "[Il fait] chaud."],
+      ["le froid", "[Il fait] froid."]
+    ],
+    "exemples": [
+      {
+        "image": "/lib/images/grammaire/fle/parcours/a2-mot-soleil.webp",
+        "alt": "Le soleil brille dans le ciel.",
+        "quantite": 1,
+        "question": "Quel temps fait-il ?",
+        "reponse": "[Il y a] du soleil."
+      },
+      {
+        "image": "/lib/images/grammaire/fle/parcours/a2-mot-vent.webp",
+        "alt": "Le vent plie un arbre et emporte les feuilles.",
+        "quantite": 1,
+        "question": "Pourquoi les feuilles volent ?",
+        "reponse": "[Il y a] du vent."
+      }
+    ],
+    "verification": ["Le thermomètre indique 10 degrés.", "[Il fait] 10 degrés.", "Je donne la température avec « il fait »."],
+    "attention": "Je dis [il pleut] ou [il y a] de la pluie.",
+    "bilan": "[Il fait] froid. [Il y a] du vent. [Il pleut.]",
+    "qcm": [
+      ["Ce matin, il … chaud.", "fait", "a", "y a"],
+      ["À Sion, il … du vent.", "y a", "fait", "est"],
+      ["En ville, il …", "pleut", "pluie", "neigeux"]
+    ],
+    "phrases": ["Quel temps fait-il à Sion ?", "Il neige.", "Il est midi.", "C’est jeudi."],
+    "production": ["Décris le ciel de ta ville.", "Il y a des nuages."],
+    "contextes": ["Il pleut.", "Il y a du soleil.", "Il y a du vent."]
+  },
+  {
     "id": "a1-l19-1",
     "course": "a1-l19",
     "level": "A1",
-    "lesson": "Il fait beau, on fait du vélo !",
-    "n": 19,
+    "lesson": "Les activités sportives",
+    "n": 23,
     "titre": "Faire au présent",
     "objectif": "Je dis qui fait du sport.",
     "mots": [
@@ -1498,7 +1818,7 @@
       ["la gym", "la gymnastique"]
     ],
     "situation": "Deux amis parlent du sport prévu ce matin.",
-    "scene": ["Vous [faites] du vélo ce matin ?", "Non, il pleut. On [fait] de la gymnastique."],
+    "scene": ["Vous [faites] du vélo ce matin ?", "Non, on [fait] de la gymnastique."],
     "image": "/lib/images/grammaire/fle/a1-l19-1-decouverte.webp",
     "alt": "Il pleut dehors. Deux amis font de la gymnastique à l’intérieur.",
     "methode": [
@@ -1554,8 +1874,8 @@
     "id": "a1-l19-2",
     "course": "a1-l19",
     "level": "A1",
-    "lesson": "Il fait beau, on fait du vélo !",
-    "n": 19,
+    "lesson": "Les activités sportives",
+    "n": 23,
     "titre": "Faire du vélo, faire de la gym",
     "objectif": "Je dis quel sport je fais.",
     "mots": [
@@ -1617,7 +1937,7 @@
     "course": "a1-l20",
     "level": "A1",
     "lesson": "On va voir ce spectacle ?",
-    "n": 20,
+    "n": 24,
     "titre": "Ce, cet, cette, ces",
     "objectif": "Je montre le spectacle que je choisis.",
     "mots": [

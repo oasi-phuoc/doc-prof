@@ -7,7 +7,7 @@ import mots from './mots.json'
 import cours from '@/grammaire/theory/fle/cours.json'
 
 function family(i: number) {
-  const [name, link, sign, activity, place, item] = famille[i]! as string[]
+  const [name, link, , activity, place, item] = famille[i]! as string[]
   const plural = name!.includes(' et ')
   const feminine = ['sœur','grand-mère','tante','fille','mère','cousine','femme','nièce'].includes(link!)
   const pos = plural ? 2 : feminine ? 1 : 0
@@ -21,7 +21,7 @@ function family(i: number) {
   const title = 'La photo de ' + name
   const question = name + ', c’est qui pour toi ?'
   const reply = subject + ' ' + who + '.'
-  const text = `Bonjour, c’est Noé. Tu connais ${name} ? ${reply} Regarde la photo. Tu vois ${sign} ? ${name} arrive${plural ? 'nt' : ''} ${transport} à ${time} heures.`
+  const text = `Bonjour, c’est Noé. Tu connais ${name} ? ${reply} On se retrouve ${day} ${place}. ${name} arrive${plural ? 'nt' : ''} ${transport} à ${time} heures.`
   const writtenModel = `Salut ! Voici ${who}, ${name}. On se retrouve ${day} ${place} pour ${activity}.`
   const choices = [['mon','ma','mes'],['ton','ta','tes'],['son','sa','ses']][Math.floor(i / 10) % 3]!
   const owner = ['Je présente','Tu présentes','Noé présente'][Math.floor(i / 10) % 3]
@@ -125,9 +125,11 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
   }
 }
 
-const familyPictures = [0,4,0,1,2,5,6,7,8,9,26,11,12,13,14,23,37,21,35,34]
+// L’identifiant reste stable quand on insère une leçon dans la progression.
+const courseFor = (n: number) => cours.find(c => c.id === 'a1-l' + String(n).padStart(2, '0'))!
+const familyPictures = [0,4,0,1,2,5,6,7,8,9,13,11,12,13,17,6,14,15,18,19]
 function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType<typeof family>, alt: string) {
-  const course = cours[n - 1]!
+  const course = courseFor(n)
   const lesson = lessons[String(n) as keyof typeof lessons]
   const images = rows.map(([label,image,audio],i) => {
     const word = n === 2 ? familyCards[i]!.word : label!
@@ -157,7 +159,8 @@ function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType
     situations.unshift(scene)
   }
   // Les scènes de Noé conservent leurs propres supports, indépendants de l’album de Mila.
-  const cards = n === 2 ? familyCards : images
+  const cards = n === 2 ? familyCards.filter(c => ['famille-mila', 'proches', 'groupes', 'entourage'].includes(c.group))
+    : n === 19 ? images.filter((_, i) => i < 28 || i >= 45) : images
   return {
     title:course.title, firstWords:n === 2 ? [0, 1, 3] : [0,1,2], firstSituation:situations[0]!.id,
     images: cards, grammarRows:cases.map(c => c.grammar), dialogues: n === 11 ? restaurant : cases.map(c => c.dialogue),
@@ -170,7 +173,7 @@ export const parcours: Record<string, ReturnType<typeof makeLesson>> = {
 }
 for (const [key, lesson] of Object.entries(lessons)) {
   const n = Number(key)
-  const topic = 'fle-' + cours[n-1]!.id
+  const topic = 'fle-' + courseFor(n).id
   lesson.grammar.forEach((_, sheet) => {
     parcours[sheet ? topic + '-' + (sheet+1) : topic] = makeLesson(n, mots[key as keyof typeof mots],
       i => scenario(n, lesson, i, sheet), lesson.alt)

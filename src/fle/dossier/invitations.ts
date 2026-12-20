@@ -2,7 +2,7 @@ import { themes, type thematicUnits } from '../vocabulaire/themes'
 import type { Lesson } from './debut'
 import type { Text } from './ecrits'
 
-export type InvitationUnit = typeof thematicUnits['fle-a1-l03'][number]
+export type InvitationUnit = typeof thematicUnits['fle-a1-l03'][number] | 'dateInvitation' | 'heureInvitation'
 
 export function isInvitationUnit(unit: string): unit is InvitationUnit {
   return Object.hasOwn(invitationLessons, unit)
@@ -11,19 +11,19 @@ export function isInvitationUnit(unit: string): unit is InvitationUnit {
 export const invitationLessons: Record<InvitationUnit, Lesson> = {
   dateInvitation: {
     title: themes.dateInvitation.title,
-    goal: 'Je peux choisir un jour et confirmer la date d’une fête.',
+    goal: 'Je peux lire et écrire une date complète.',
     situation: 'Ton groupe organise une fête. Deux dates sont possibles. Il faut trouver le jour où tout le monde est libre.',
     material: 'Montrer une semaine sur un calendrier. Distribuer deux agendas avec des jours occupés différents. Faire entourer la date choisie.',
-    heading: 'Travailler au présent et donner une date',
-    rule: 'Enlève « er » de « travailler ». Ajoute la fin qui va avec la personne. Dans « je travaille », « tu travailles » et « ils travaillent », la fin ne s’entend pas.',
-    phrases: [['Tu travailles quel jour ?', 'Je travaille lundi.'],
-      ['Elle travaille ce week-end ?', 'Oui, elle travaille samedi.'],
-      ['Vous travaillez demain ?', 'Nous travaillons mercredi.'],
-      ['Et tes amis ?', 'Ils travaillent jeudi.'],
-      ['On se voit quand ?', 'Le vendredi 12 juin.']],
-    exercises: [['Je … le lundi.', 'travaille', 'travailles'], ['Tu … samedi ?', 'travailles', 'travaillez'],
-      ['Nous … vendredi.', 'travaillons', 'travaillez'], ['Vous … demain ?', 'travaillez', 'travaillons'],
-      ['Mes amis … le matin.', 'travaillent', 'travaille']],
+    heading: 'Dire le jour, le mois et l’année',
+    rule: 'Une semaine a 7 jours. Une année a 12 mois. Pour donner la date, dis le jour, le nombre, le mois et l’année.',
+    phrases: [['Les 7 jours', 'lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche'],
+      ['Les mois 1 à 4', 'janvier, février, mars, avril'],
+      ['Les mois 5 à 8', 'mai, juin, juillet, août'],
+      ['Les mois 9 à 12', 'septembre, octobre, novembre, décembre'],
+      ['On est quel jour ?', 'On est le vendredi 12 juin 2026.']],
+    exercises: [['Le cours commence … 12 juin.', 'le', 'en'], ['Je pars … avril.', 'en', 'le'],
+      ['Je suis né … 2001.', 'en', 'le'], ['Le 1er mai se lit le … mai.', 'premier', 'un'],
+      ['Après décembre, c’est …', 'janvier', 'novembre']],
     practice: [['Quel jour vient après mercredi ?', 'Jeudi.'], ['Quels jours forment le week-end ?', 'Samedi et dimanche.'],
       ['Combien de jours y a-t-il dans une semaine ?', 'Sept jours.'],
       ['Dans « dimanche 14 juin », quel mot indique le mois ?', 'Juin.']],
@@ -52,7 +52,7 @@ export const invitationLessons: Record<InvitationUnit, Lesson> = {
     situation: 'Un concert commence à 10 h. Il faut arriver un quart d’heure avant pour retirer les billets. Un ami confond les deux heures.',
     material: 'Montrer les deux aiguilles. Faire compter de cinq en cinq sur un cadran. Donner un billet fictif avec une heure de début.',
     heading: 'Dire l’heure et fixer un rendez-vous',
-    rule: 'Pour lire le cadran, dis « Il est huit heures ». Pour donner un rendez-vous, ajoute « à » devant l’heure. Un quart d’heure dure 15 minutes. Une demi-heure dure 30 minutes.',
+    rule: 'La petite aiguille donne les heures. La grande donne les minutes. Pars du 12 et compte de 5 en 5. Sur le 3, lis 15 minutes. Sur le 6, lis 30 minutes.',
     phrases: [['Quelle heure est-il ?', 'Il est huit heures.'],
       ['Tu arrives à quelle heure ?', 'J’arrive à huit heures quinze.'],
       ['Il est deux heures et demie ?', 'Oui, il est deux heures trente.'],
@@ -125,14 +125,14 @@ export const invitationLessons: Record<InvitationUnit, Lesson> = {
     goal: 'Je peux inviter une personne, accepter ou refuser poliment.',
     situation: 'Tu veux partager un repas avec une amie. Elle travaille le jour proposé. Vous cherchez une autre date.',
     material: 'Donner une carte avec un lieu, un jour et une heure. Distribuer en secret une consigne par binôme, accepter ou proposer un autre jour.',
-    heading: 'Accepter ou refuser avec ne… pas',
-    rule: 'Pour dire non, place « ne » avant le verbe et « pas » après. Devant une voyelle, « ne » devient « n’ ». Pour refuser une invitation, remercie la personne et propose une autre date.',
+    heading: 'Inviter, accepter ou refuser',
+    rule: '« Par » indique qui invite. « Pour » indique la raison. Pour refuser, dis « Merci, je ne peux pas venir ».',
     phrases: [['Tu es libre samedi ?', 'Non, je ne suis pas libre.'],
-      ['Tu travailles dimanche ?', 'Non, je ne travaille pas.'],
-      ['On organise une fête ?', 'Non, on n’organise pas de fête.'],
+      ['Qui t’invite ?', 'Je suis invité par Noé.'],
+      ['Pour quelle fête ?', 'Il m’invite pour son anniversaire.'],
       ['Tu viens au pique-nique ?', 'Oui, avec plaisir !'],
       ['On se voit vendredi ?', 'Merci, je ne peux pas. Et samedi ?']],
-    exercises: [['Je … travaille pas samedi.', 'ne', 'pas'], ['Tu ne viens … ce soir ?', 'pas', 'ne'],
+    exercises: [['Je suis invitée … Sara.', 'par', 'pour'], ['Sara m’invite … son anniversaire.', 'pour', 'par'],
       ['Elle … est pas libre.', 'n’', 'ne'], ['Nous … au restaurant.', 'ne mangeons pas', 'pas mangeons'],
       ['Ils … pas de fête.', 'n’organisent', 'ne organisent']],
     practice: [['Je reçois une carte avec une date et un lieu pour une fête. Qu’est-ce que c’est ?', 'Une invitation.'],

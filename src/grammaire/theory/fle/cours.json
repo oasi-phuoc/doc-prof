@@ -32,36 +32,94 @@
     "id": "a1-l02",
     "level": "A1",
     "n": 2,
-    "title": "C’est qui ?",
-    "topic": "La famille",
+    "title": "Parler de sa famille",
+    "topic": "Les liens et la situation familiale",
     "words": [
       ["le grand-père", "/lib/images/vocabulaire/famille-personnes/grand-pere.webp", "/lib/audio/vocabulaire/famille-personnes/grand-pere.mp3"],
       ["la grand-mère", "/lib/images/vocabulaire/famille-personnes/grand-mere.webp", "/lib/audio/vocabulaire/famille-personnes/grand-mere.mp3"],
       ["les jumeaux", "/lib/images/vocabulaire/famille-personnes/jumeaux.webp", "/lib/audio/vocabulaire/famille-personnes/jumeaux.mp3"]
     ],
-    "situation": "Un camarade cherche la sœur de Noé sur un dessin de famille.",
-    "goal": "Je peux présenter un proche sur une photo.",
-    "material": "Trois portraits, un arbre et des étiquettes du visage",
-    "lexicon": "la sœur, le frère, les lunettes, les cheveux",
-    "example": "Voici ma sœur. Elle porte ses lunettes.",
-    "document": "Famille de Noé • Lina, ma sœur • Luc, mon frère",
-    "reading": "Qui sont Lina et Luc pour Noé ?",
-    "audio": "Ma sœur porte des lunettes. Elle a les cheveux courts. Mon frère a les cheveux longs.",
-    "listening": "Comment reconnais-tu Lina sur le dessin ?",
-    "roles": "Noé décrit sa sœur. Le camarade montre le portrait et vérifie le lien familial.",
-    "writing": "Légender le portrait de Lina",
-    "model": "Lina est ma sœur. Elle porte des lunettes.",
-    "help": "Masquer un portrait et proposer « Voici ma… ».",
-    "criteria": "Le partenaire identifie Lina et comprend son lien avec Noé.",
-    "transfer": "Échanger les portraits et faire retrouver le frère sans dire son prénom.",
-    "ceAnswer": "Lina est sa sœur. Luc est son frère.",
-    "coAnswer": "Elle a les cheveux courts et porte des lunettes."
+    "situation": "Noé présente une famille imaginaire sur une photo.",
+    "goal": "Je peux dire qui est qui dans une famille.",
+    "material": "Une photo, un arbre de famille et des étiquettes",
+    "lexicon": "mon frère, ma sœur, mes parents, mon oncle, ma cousine, célibataire, marié, divorcé",
+    "example": "Voici mon frère Luc et ma sœur Lina.",
+    "document": "Je suis Noé. Lina est ma sœur. Luc est mon frère. Mon oncle Paul a une fille, Emma.",
+    "reading": "Qui est Emma pour Noé ?",
+    "audio": "Ma sœur Lina est mariée. Mon frère Luc est célibataire. Mon oncle Paul est divorcé.",
+    "listening": "Qui est marié ?",
+    "roles": "Présenter les personnes de la photo. Demander qui est Paul.",
+    "writing": "Présente deux personnes de cette famille.",
+    "model": "Voici mon oncle Paul. Emma est ma cousine.",
+    "help": "Pointer chaque personne avant de dire son lien avec Noé.",
+    "criteria": "Le partenaire comprend les liens de famille.",
+    "transfer": "Inventer une famille et la présenter sans parler de sa vie privée.",
+    "ceAnswer": "C’est sa cousine.",
+    "coAnswer": "Lina est mariée."
+  },
+  {
+    "id": "a1-l21",
+    "level": "A1",
+    "n": 3,
+    "title": "Décrire une personne",
+    "topic": "Le portrait physique",
+    "words": [
+      ["les cheveux", "/lib/images/vocabulaire/corps/cheveux.webp", "/lib/audio/vocabulaire/objets/cheveux.mp3"],
+      ["les yeux", "/lib/images/vocabulaire/corps/yeux.webp", "/lib/audio/vocabulaire/objets/yeux.mp3"],
+      ["la barbe", "/lib/images/vocabulaire/corps/barbe.webp", "/lib/audio/vocabulaire/corps/barbe.mp3"]
+    ],
+    "situation": "À la gare, tu cherches une personne que tu ne connais pas.",
+    "goal": "Je peux décrire une personne pour la reconnaître.",
+    "material": "Des portraits et des photos en pied",
+    "lexicon": "grand, petite, mince, les épaules larges, les cheveux courts ou longs",
+    "example": "Elle est grande. Elle a les cheveux longs.",
+    "document": "Inès est grande. Elle a les cheveux longs et bouclés. Léo est petit. Il a les cheveux courts.",
+    "reading": "Qui a les cheveux courts ?",
+    "audio": "Marc est grand. Il a les épaules larges. Il a une barbe grise.",
+    "listening": "Comment est la barbe de Marc ?",
+    "roles": "Décrire une personne. Faire retrouver son portrait.",
+    "writing": "Décris Inès avec deux indices.",
+    "model": "Elle est grande. Elle a les cheveux longs.",
+    "help": "Montrer la taille avec la main, puis les épaules et les cheveux.",
+    "criteria": "Le partenaire retrouve le bon portrait.",
+    "transfer": "Décrire un personnage imaginaire pour le faire dessiner.",
+    "ceAnswer": "Léo.",
+    "coAnswer": "Elle est grise."
+  },
+  {
+    "id": "a1-l22",
+    "level": "A1",
+    "n": 4,
+    "title": "Le temps",
+    "topic": "Le calendrier et l’heure",
+    "words": [
+      ["le calendrier", "/lib/images/vocabulaire/temps-calendrier/calendrier.webp", "/lib/audio/vocabulaire/temps-calendrier/calendrier.mp3"],
+      ["la semaine", "/lib/images/vocabulaire/temps-calendrier/semaine.webp", "/lib/audio/vocabulaire/temps-calendrier/semaine.mp3"],
+      ["huit heures quinze", "/lib/images/vocabulaire/heure-horloge/huit-heures-quinze.webp", "/lib/audio/vocabulaire/heure-horloge/huit-heures-quinze.mp3"]
+    ],
+    "situation": "Tu notes la date et l’heure du prochain cours.",
+    "goal": "Je peux lire une date et une heure.",
+    "material": "Un calendrier et une horloge à aiguilles",
+    "lexicon": "le jour, la semaine, le mois, l’année, la saison, l’heure, la minute",
+    "example": "Le cours commence le lundi 8 juin à 8 h 15.",
+    "document": "Cours de français • lundi 8 juin 2026 • de 8 h 15 à 10 h",
+    "reading": "Quel jour commence le cours ?",
+    "audio": "Le cours commence à huit heures et quart. La pause est à neuf heures et demie.",
+    "listening": "À quelle heure est la pause ?",
+    "roles": "Demander la date, puis montrer l’heure sur un cadran.",
+    "writing": "Note la date et l’heure du cours.",
+    "model": "Lundi 8 juin 2026 à 8 h 15.",
+    "help": "Lire le dernier chiffre passé par la petite aiguille. Compter les minutes de cinq en cinq.",
+    "criteria": "La date et les deux aiguilles correspondent au rendez-vous.",
+    "transfer": "Retrouver la saison et l’heure de son prochain cours.",
+    "ceAnswer": "Le lundi 8 juin 2026.",
+    "coAnswer": "À 9 h 30."
   },
   {
     "id": "a1-l03",
     "level": "A1",
-    "n": 3,
-    "title": "Je vous invite.",
+    "n": 5,
+    "title": "Les invitations",
     "topic": "Les invitations",
     "words": [
       ["le gâteau d’anniversaire", "/lib/images/vocabulaire/temps-calendrier/anniversaire.webp", "/lib/audio/vocabulaire/desserts/gâteau-d-anniversaire.mp3"],
@@ -69,10 +127,10 @@
       ["l’horloge", "/lib/images/vocabulaire/heure-horloge/horloge.webp", "/lib/audio/vocabulaire/heure-horloge/horloge.mp3"]
     ],
     "situation": "Une voisine organise un buffet. La salle ferme plus tôt que prévu.",
-    "goal": "Je peux confirmer ma participation à un repas.",
+    "goal": "Je peux inviter, accepter ou refuser une invitation.",
     "material": "Un calendrier, une horloge et trois aliments illustrés",
-    "lexicon": "l’heure, le buffet, apporter, le pain",
-    "example": "J’apporte du pain. Je n’apporte pas de jus.",
+    "lexicon": "inviter, être invité par, pour, accepter, refuser, le buffet",
+    "example": "Je suis invité par Léo pour son anniversaire.",
     "document": "Repas des voisins • samedi 12 avril • 19 h • salle du quartier",
     "reading": "Quelle heure est écrite sur l’invitation ? Où est le repas ?",
     "audio": "Bonjour ! On commence à 18 h samedi. Tu peux apporter du pain ? Nous avons déjà du jus.",
@@ -89,7 +147,7 @@
   {
     "id": "a1-l04",
     "level": "A1",
-    "n": 4,
+    "n": 6,
     "title": "J’habite dans un appartement.",
     "topic": "Le logement et l’adresse",
     "words": [
@@ -118,7 +176,7 @@
   {
     "id": "a1-l05",
     "level": "A1",
-    "n": 5,
+    "n": 7,
     "title": "Ça ne marche pas !",
     "topic": "Les pannes à la maison",
     "words": [
@@ -147,7 +205,7 @@
   {
     "id": "a1-l06",
     "level": "A1",
-    "n": 6,
+    "n": 8,
     "title": "Respectons notre immeuble !",
     "topic": "Les règles à l’école et dans l’immeuble",
     "words": [
@@ -176,7 +234,7 @@
   {
     "id": "a1-l07",
     "level": "A1",
-    "n": 7,
+    "n": 9,
     "title": "Le cours commence à quelle heure ?",
     "topic": "L’école et l’université",
     "words": [
@@ -205,7 +263,7 @@
   {
     "id": "a1-l08",
     "level": "A1",
-    "n": 8,
+    "n": 10,
     "title": "Je me couche tôt.",
     "topic": "La journée et les habitudes",
     "words": [
@@ -234,7 +292,7 @@
   {
     "id": "a1-l09",
     "level": "A1",
-    "n": 9,
+    "n": 11,
     "title": "C’est une collègue sérieuse.",
     "topic": "Le travail et les collègues",
     "words": [
@@ -263,9 +321,9 @@
   {
     "id": "a1-l10",
     "level": "A1",
-    "n": 10,
+    "n": 12,
     "title": "Ça me plaît !",
-    "topic": "Les achats en magasin",
+    "topic": "Les achats, les vêtements et les accessoires",
     "words": [
       ["la robe", "/lib/images/vocabulaire/vetements/robe.webp", "/lib/audio/vocabulaire/vetements/robe.mp3"],
       ["le pantalon", "/lib/images/vocabulaire/vetements/pantalon.webp", "/lib/audio/vocabulaire/vetements/pantalon.mp3"],
@@ -292,7 +350,7 @@
   {
     "id": "a1-l11",
     "level": "A1",
-    "n": 11,
+    "n": 13,
     "title": "Je suis végétarien !",
     "topic": "Commander au restaurant",
     "words": [
@@ -321,7 +379,7 @@
   {
     "id": "a1-l12",
     "level": "A1",
-    "n": 12,
+    "n": 14,
     "title": "Une tarte pour combien ?",
     "topic": "À la boulangerie",
     "words": [
@@ -348,9 +406,38 @@
     "coAnswer": "Il faut 5 parts de tarte. On garde un seul pain."
   },
   {
+    "id": "a1-l23",
+    "level": "A1",
+    "n": 15,
+    "title": "Mon corps",
+    "topic": "Le corps, le visage et les gestes",
+    "words": [
+      ["le bras", "/lib/images/vocabulaire/corps/bras.webp", "/lib/audio/vocabulaire/corps/bras.mp3"],
+      ["la main", "/lib/images/vocabulaire/corps/main.webp", "/lib/audio/vocabulaire/corps/main.mp3"],
+      ["le pied", "/lib/images/vocabulaire/corps/pied.webp", "/lib/audio/vocabulaire/corps/pied.mp3"]
+    ],
+    "situation": "Au début du cours, le groupe fait quelques gestes simples.",
+    "goal": "Je peux nommer les parties du corps et du visage.",
+    "material": "Une silhouette, un visage et des étiquettes",
+    "lexicon": "les bras, les jambes, les mains, les pieds, les yeux, le nez, la bouche",
+    "example": "Je lève les bras. Je ferme les yeux.",
+    "document": "Je lève une main. Je touche mon nez. Je baisse la main.",
+    "reading": "Que touche la personne ?",
+    "audio": "Ferme les yeux. Ouvre les yeux. Lève les deux bras.",
+    "listening": "Que faut-il lever ?",
+    "roles": "Nommer une partie du corps. Le partenaire la montre sur un dessin.",
+    "writing": "Écris deux gestes simples.",
+    "model": "Je lève la main. Je plie les genoux.",
+    "help": "Montrer les gestes sur soi ou sur une silhouette.",
+    "criteria": "Le partenaire montre les bonnes parties du corps.",
+    "transfer": "Préparer un petit échauffement à deux.",
+    "ceAnswer": "Son nez.",
+    "coAnswer": "Les deux bras."
+  },
+  {
     "id": "a1-l13",
     "level": "A1",
-    "n": 13,
+    "n": 16,
     "title": "Chez le médecin",
     "topic": "Chez le médecin",
     "words": [
@@ -379,7 +466,7 @@
   {
     "id": "a1-l14",
     "level": "A1",
-    "n": 14,
+    "n": 17,
     "title": "À la pharmacie",
     "topic": "À la pharmacie",
     "words": [
@@ -408,7 +495,7 @@
   {
     "id": "a1-l15",
     "level": "A1",
-    "n": 15,
+    "n": 18,
     "title": "Quel bus va à la mairie ?",
     "topic": "Se déplacer en ville",
     "words": [
@@ -437,7 +524,7 @@
   {
     "id": "a1-l16",
     "level": "A1",
-    "n": 16,
+    "n": 19,
     "title": "Tu vas où ?",
     "topic": "Les villes, les trajets et les horaires",
     "words": [
@@ -466,7 +553,7 @@
   {
     "id": "a1-l17",
     "level": "A1",
-    "n": 17,
+    "n": 20,
     "title": "J’ai un vol pour Bruxelles.",
     "topic": "Prendre l’avion",
     "words": [
@@ -495,7 +582,7 @@
   {
     "id": "a1-l18",
     "level": "A1",
-    "n": 18,
+    "n": 21,
     "title": "On voudrait réserver pour 2 nuits.",
     "topic": "Réserver un hébergement",
     "words": [
@@ -522,38 +609,67 @@
     "coAnswer": "Deux chambres simples, au même étage, à côté de l’ascenseur."
   },
   {
+    "id": "a1-l24",
+    "level": "A1",
+    "n": 22,
+    "title": "La météo",
+    "topic": "Le temps qu’il fait",
+    "words": [
+      ["le soleil", "/lib/images/vocabulaire/meteo/soleil.webp", "/lib/audio/vocabulaire/meteo/soleil.mp3"],
+      ["la pluie", "/lib/images/vocabulaire/meteo/pluie.webp", "/lib/audio/vocabulaire/meteo/pluie.mp3"],
+      ["le vent", "/lib/images/vocabulaire/meteo/vent.webp", "/lib/audio/vocabulaire/meteo/vent.mp3"]
+    ],
+    "situation": "Tu regardes la météo avant de sortir.",
+    "goal": "Je peux dire quel temps il fait.",
+    "material": "Trois images du ciel et un bulletin météo",
+    "lexicon": "le soleil, la pluie, le vent, la neige, chaud, froid",
+    "example": "Il pleut. Il fait froid.",
+    "document": "À Sion, il y a du soleil le matin. L’après-midi, il pleut.",
+    "reading": "Quand pleut-il ?",
+    "audio": "Ce matin, il y a du brouillard à Lausanne. À midi, il y a du soleil.",
+    "listening": "Quel temps fait-il à midi ?",
+    "roles": "Demander et donner la météo de deux villes.",
+    "writing": "Écris la météo du matin.",
+    "model": "Ce matin, il y a du brouillard.",
+    "help": "Associer une image du ciel à chaque phrase.",
+    "criteria": "Le partenaire choisit le bon bulletin.",
+    "transfer": "Dire le temps qu’il fait aujourd’hui.",
+    "ceAnswer": "L’après-midi.",
+    "coAnswer": "Il y a du soleil."
+  },
+  {
     "id": "a1-l19",
     "level": "A1",
-    "n": 19,
-    "title": "Il fait beau, on fait du vélo !",
-    "topic": "Les sports et la météo",
+    "n": 23,
+    "title": "Les activités sportives",
+    "topic": "Les sports et les loisirs actifs",
     "words": [
-      ["le vélo", "/lib/images/vocabulaire/transports/vélo.webp", "/lib/audio/vocabulaire/transports/vélo.mp3"],
-      ["la neige", "/lib/images/vocabulaire/meteo/neige.webp", "/lib/audio/vocabulaire/meteo/neige.mp3"],
-      ["le soleil", "/lib/images/vocabulaire/meteo/soleil.webp", "/lib/audio/vocabulaire/meteo/soleil.mp3"]
+      ["le vélo", "/lib/images/grammaire/fle/parcours/a2-mot-velo.webp", "/lib/audio/vocabulaire/transports/vélo.mp3"],
+      ["la natation", "/lib/images/grammaire/fle/parcours/a2-mot-natation.webp", "/lib/audio/vocabulaire/sports/natation.mp3"],
+      ["le tennis", "/lib/images/grammaire/fle/parcours/a2-mot-tennis.webp", "/lib/audio/vocabulaire/sports/tennis.mp3"]
     ],
-    "situation": "Le groupe prévoit du vélo, mais le temps change. Il reste une activité en salle.",
-    "goal": "Je peux adapter une activité sportive à la météo.",
-    "material": "Des pictogrammes météo, une tenue de sport et deux horaires",
-    "lexicon": "la pluie, la salle, les chaussures, faire du sport",
-    "example": "On fait de la gymnastique. On ne fait pas de vélo.",
-    "document": "Samedi • vélo au parc à 10 h • gymnastique en salle à 11 h",
-    "reading": "Quelles activités sont prévues ? À quelle heure ?",
-    "audio": "Il va pleuvoir samedi matin. La sortie à vélo est annulée. Prenez vos chaussures de salle.",
-    "listening": "Quelle activité est annulée ? Que faut-il apporter ?",
-    "roles": "Une personne propose une activité. L’autre donne son avis et vérifie le lieu.",
-    "writing": "Informer le groupe de la modification",
-    "model": "Samedi, gymnastique en salle à 11 h. Prenez vos chaussures.",
-    "help": "Associer le nuage à l’annulation et choisir une tenue entre deux images.",
-    "criteria": "Le groupe sait où se rendre à 11 h et quoi apporter.",
-    "transfer": "Par temps chaud, organiser une séance à la piscine et préparer le sac.",
-    "ceAnswer": "Le vélo à 10 h et la gymnastique à 11 h.",
-    "coAnswer": "Le vélo est annulé. Il faut des chaussures de salle."
+    "situation": "Au club, deux amis choisissent une activité.",
+    "goal": "Je peux dire quel sport je pratique.",
+    "material": "Le programme du club et des photos de sports",
+    "lexicon": "faire du vélo, de la natation, de l’escalade",
+    "example": "Je fais du tennis le samedi.",
+    "document": "Club • mardi à 18 h, natation • samedi à 10 h, tennis",
+    "reading": "Quel sport peut-on faire mardi ?",
+    "audio": "Je fais du vélo le matin. Le samedi, je fais du tennis avec Luc.",
+    "listening": "Quel sport fait la personne avec Luc ?",
+    "roles": "Proposer un sport et choisir un horaire.",
+    "writing": "Écris au club pour essayer un sport.",
+    "model": "Bonjour, je voudrais faire du tennis samedi.",
+    "help": "Associer faire du, de la ou de l’ à chaque sport.",
+    "criteria": "Le partenaire identifie le sport et le moment.",
+    "transfer": "Demander le programme du club.",
+    "ceAnswer": "De la natation.",
+    "coAnswer": "Du tennis."
   },
   {
     "id": "a1-l20",
     "level": "A1",
-    "n": 20,
+    "n": 24,
     "title": "On va voir ce spectacle ?",
     "topic": "Les sorties culturelles",
     "words": [

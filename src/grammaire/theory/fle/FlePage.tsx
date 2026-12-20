@@ -149,7 +149,7 @@ export function FlePage(props: PageProps) {
       unit, part, index: section === 'Exercice' ? 1 : 0, count: part === 'lexique' ? 1 : 2, options: { part },
     }}/>
   }
-  if (isFamilyPage(page)) return <FamilyPageView page={page} correction={correction} />
+  if (isFamilyPage(page)) return <FamilyPageView lesson={props.lesson} page={page} correction={correction} />
   if (isHealthPage(page) || (page === 'guide' && healthUnits[lesson.id])) {
     return <HealthSheet lesson={lesson} page={page} correction={correction}/>
   }

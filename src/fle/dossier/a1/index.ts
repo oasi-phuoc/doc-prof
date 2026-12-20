@@ -1,3 +1,4 @@
+import { body } from './corps'
 import type { Lesson } from '../debut'
 import type { Text } from '../ecrits'
 import type { card } from '../../vocabulaire/cartes'
@@ -22,6 +23,7 @@ export type Unit = Lesson & {
 }
 
 export const units = {
+  ...body,
   ...lesson9,
   ...lesson10,
   ...lesson11,

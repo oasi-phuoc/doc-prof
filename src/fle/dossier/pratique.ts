@@ -14,7 +14,7 @@ type PracticeTopic = 'fle-a1-l06' | 'fle-a1-l07' | 'fle-a1-l08'
   | 'fle-a1-l11'
   | 'fle-a1-l10'
   | 'fle-a1-l15' | 'fle-a1-l16' | 'fle-a1-l17' | 'fle-a1-l18' | 'fle-a1-l19' | 'fle-a1-l20'
-export type PracticeUnit = typeof thematicUnits[PracticeTopic][number]
+export type PracticeUnit = typeof thematicUnits[PracticeTopic][number] | 'meteo' | 'saisons'
 export type Task = {
   title: string
   instruction: string

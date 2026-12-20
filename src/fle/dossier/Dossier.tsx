@@ -39,7 +39,7 @@ function Cards({ list, words, exercise, correction }: {list: Word[], words: Word
       <p className="fd-note">{choices.map((w, i) => (i + 1) + '. ' + w.word).join('　 ·　 ')}</p>
     </>}
     <div className="fd-cards">{list.map((w,i) => <figure key={i}>
-      {w.image ? <img src={w.image} alt={exercise ? '' : w.word}/> :
+      {exercise && w.clue ? <p className="fd-clue">{w.clue}</p> : w.image ? <img src={w.image} alt={exercise ? '' : w.word}/> :
         <p className="fd-clue">{exercise ? w.word.slice(0, 1) + ' ' + '• '.repeat(Math.max(1,w.word.length - 1)) : w.word}</p>}
       {exercise ? <figcaption>{'ABCDEF'[i]}　{correction ?
         <b className="fd-key">{choices.indexOf(w)+1}. {w.word}</b> : '_______'}</figcaption>

@@ -1784,11 +1784,11 @@
   },
   "19": {
     "alt": "Une femme fait du vélo au soleil.",
-    "roleA": "Proposez une activité et indiquez le temps prévu.",
-    "roleB": "Demandez quel temps il fera.",
-    "writing": "Propose une activité. Indique le lieu et la météo.",
+    "roleA": "Proposez un sport et un horaire.",
+    "roleB": "Demandez ce qu’il faut apporter.",
+    "writing": "Propose un sport. Indique le lieu et ce qu’il faut apporter.",
     "question": "Tu veux essayer",
-    "extra": "La météo annonce",
+    "extra": "Pense à prendre",
     "places": [
       "devant le club",
       "à la gare",
@@ -1797,11 +1797,11 @@
       "au centre sportif"
     ],
     "details": [
-      "du soleil",
-      "du vent",
-      "de la pluie",
-      "des nuages",
-      "du beau temps"
+      "une bouteille d’eau",
+      "une serviette",
+      "un sac de sport",
+      "ta carte du club",
+      "une gourde"
     ],
     "subjects": [
       "le vélo",
@@ -1825,11 +1825,11 @@
       "le cyclisme",
       "l’athlétisme"
     ],
-    "ask": "Quel temps est prévu ?",
-    "response": "On annonce #.",
+    "ask": "Que faut-il apporter ?",
+    "response": "Il faut prendre #.",
     "bad": [
       "Au club.",
-      "À vélo."
+      "À midi."
     ],
     "grammar": [
       [
@@ -1937,7 +1937,7 @@
         "Pour la première fois, mes amis font [du/de la/de l’] hockey."
       ]
     ],
-    "listeningQuestion": "Quel temps est prévu ?"
+    "listeningQuestion": "Que faut-il apporter ?"
   },
   "20": {
     "alt": "Deux amis écoutent une chanteuse sur scène.",

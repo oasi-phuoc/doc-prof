@@ -44,7 +44,7 @@ export function LooksWords() {
     <div className="fv-voice">
       <Photo id="nina"/>
       <div><h3>le visage · les yeux</h3>
-        <p>Nina a le visage ovale.</p><p>Elle a les yeux marron.</p><p>Elle porte des lunettes.</p>
+        <p>Nina a le visage ovale.</p><p>Elle a les yeux marron.</p><p>Elle a les cheveux lisses.</p>
       </div>
     </div>
     <div className="fv-status">
@@ -103,7 +103,7 @@ export function AskSheet({ correction }: Answers) {
   return <>
     <div className="fv-example">
       <Photo id="leo"/><div><h3>À la fête de quartier</h3>
-        <p>– C’est qui, le jeune homme à lunettes ?</p>
+        <p>– Mila, qui est ce jeune homme ?</p>
         <p>– C’est mon frère. Il s’appelle Léo.</p>
         <p>– Il est marié ?</p><p>– Non, il est en couple avec Ana.</p>
       </div>
@@ -146,12 +146,12 @@ export function KinLinks({ correction }: Answers) {
 export function CircleClues({ correction }: Answers) {
   const guests = ['voisins', 'ana', 'twins', 'maries', 'enfant', 'cousins'] as const
   const clues = [
-    ['Ils portent des casquettes. Ce sont les cousins de Mila.', 'F'],
+    ['Ce sont les enfants d’Emma et de Paul.', 'F'],
     ['Tom joue avec un ballon. C’est le seul enfant du groupe.', 'E'],
     ['Les mariés posent le jour de leur mariage.', 'D'],
     ['Ana, une amie de Mila, a les cheveux raides.', 'B'],
     ['Les voisins discutent devant leurs portes.', 'A'],
-    ['Les jumeaux portent les mêmes lunettes.', 'C'],
+    ['Les deux frères sont nés le même jour.', 'C'],
   ]
   return <>
     <p>Lis les phrases. Écris la lettre de chaque portrait.</p>

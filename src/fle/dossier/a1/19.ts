@@ -92,7 +92,7 @@ export const lesson19 = {
     ],
   },
   "meteo": {
-    title: "Adapter une sortie à la météo",
+    title: "Quel temps fait-il ?",
     cards: [
       card("la pluie", 'grammaire/fle/parcours/a2-mot-pluie', 'meteo/pluie'),
       card("le soleil", 'grammaire/fle/parcours/a2-mot-soleil', 'meteo/soleil'),
@@ -179,7 +179,7 @@ export const lesson19 = {
     ],
   },
   'saisons': {
-    title: 'Choisir une activité selon la saison',
+    title: 'Les quatre saisons',
     cards: [
       card('le printemps', 'temps-calendrier/printemps'),
       card('l’été', 'temps-calendrier/été'),

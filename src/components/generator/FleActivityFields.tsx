@@ -1,6 +1,6 @@
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { Reglages } from '@/fle/dossier/Reglages'
-import { dossierActivity, unitFor, unitTitles, type Options } from '@/fle/dossier/parcours'
+import { chapter, dossierActivity, unitFor, unitTitles, type Options } from '@/fle/dossier/parcours'
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
 import { lessonBank, exerciseOf, type Draw } from '@/fle/enchante/bank'
 import { randomSeed } from '@/math/rng'
@@ -8,7 +8,6 @@ import { lazy, Suspense, useState } from 'react'
 import { fleActivity, fleTypes, type FleActivity } from '@/fle/catalog'
 import { lessonActivities, fleTypeDefaults } from '@/fle/curriculum'
 import { lessonSupplements, supplementDefaults } from '@/fle/grammar'
-import { themeFor } from '@/fle/vocabulaire/themes'
 import { vocabularyAudio, vocabularySection, isVocabularyPage, isLexicon, hasVocabulary } from '@/fle/vocabulaire'
 import { fleResources } from '@/fle/generate'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
@@ -31,8 +30,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const { lesson } = activity
   const agreement = unit === 'nationalites' || unit === 'metiers'
   const extra = lessonSupplements(activity.topic).filter(entry => unitFor(dossierActivity(activity.topic, entry.type.id) ?? activity) === unit)
-  const dossierOnly = (name: string) => unit === 'portrait' || unit === 'tenue' ||
-    (lesson !== 'B1' && !!themeFor(unit) && !types.some(type => type.category === name) && !extra.some(item => item.category === name))
+  const dossierOnly = (name: string) =>
+    (lesson !== 'B1' && !!chapter(unit) && !agreement && unit !== 'identite' && !types.some(type => type.category === name) && !extra.some(item => item.category === name))
   const linked = lessonActivities(activity.topic)
   const selectedActivity = linked.find(item => item.type.id === block.exerciseType)
   const source = extra.find(item => item.type.id === block.exerciseType)

@@ -10,7 +10,7 @@ function lessonFor(source: string, level: SanteLevel, id: string) {
   if (level === 'B1') return 'fle-b1-communication'
   if (level === 'A1') {
     switch (source) {
-      case 'visage': return 'fle-a1-l02'
+      case 'visage': case 'corps': return 'fle-a1-l23'
       case 'hygiene': return 'fle-a1-l08'
       case 'alimentation': return 'fle-a1-l11'
       case 'pharmacie': return 'fle-a1-l14'

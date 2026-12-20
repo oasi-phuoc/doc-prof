@@ -1,3 +1,4 @@
+import { familyTexts } from './famille'
 import { readings } from './a1'
 import { invitationTexts } from './invitations'
 import { homeReadings } from './logement'
@@ -14,6 +15,7 @@ export type Reading = {
 
 export type Text = [genre: string, text: string, questions: [string, string][], task: string, model: string]
 const first: Record<Intro, [Text, Text]> = {
+  ...familyTexts,
   ...invitationTexts,
   ...homeReadings,
   ...ecoleTexts,
@@ -61,14 +63,14 @@ const first: Record<Intro, [Text, Text]> = {
       'Merci Léo, je viens dimanche. Marc passe me chercher à onze heures. Je peux aider Mila à préparer le gâteau. Je ne vais pas appeler Inès parce que c’est une surprise. À dimanche !'],
   ],
   portrait: [
-    ['Message à l’accueil du centre', 'Votre guide s’appelle Alice. Elle a les cheveux bruns. Elle porte des lunettes rondes. Elle vous attend près de la porte.',
-      [['Comment s’appelle la guide ?', 'Alice.'], ['Comment sont ses lunettes ?', 'Rondes.'], ['Où faut-il la retrouver ?', 'Près de la porte.']],
+    ['Message à l’accueil du centre', 'Votre guide s’appelle Alice. Elle a les cheveux bruns. Elle est grande. Elle vous attend près de la porte.',
+      [['Comment s’appelle la guide ?', 'Alice.'], ['Elle est grande ou petite ?', 'Grande.'], ['Où faut-il la retrouver ?', 'Près de la porte.']],
       'Un ami ne te connaît pas encore et vient te chercher. Décris tes cheveux et un autre détail de ton visage. Tu peux inventer.',
-      'J’ai les cheveux courts. Je porte des lunettes. J’ai aussi une petite barbe.'],
-    ['Consignes pour une exposition de portraits', 'Trois dessins attendent une étiquette. Sur le premier, un homme a une barbe et les cheveux courts. Sur le deuxième, un homme a une moustache et des lunettes rondes. Le dernier montre une femme avec un chignon. Le portrait de Nora va près de la fenêtre. Malik ne porte jamais de lunettes et il a une barbe. Le dessin de Paul doit rester à côté de celui de Malik.',
-      [['Sur quel dessin voit-on un chignon ?', 'Sur le dernier.'], ['Quel dessin représente Malik ? Donne deux indices.', 'Le premier. Il a une barbe et ne porte pas de lunettes.'], ['Qui porte des lunettes rondes ?', 'Paul.'], ['Quel dessin va près de la fenêtre ?', 'Le dernier, celui de Nora.']],
+      'J’ai les cheveux courts. J’ai les yeux bleus. J’ai aussi une petite barbe.'],
+    ['Consignes pour une exposition de portraits', 'Trois dessins attendent une étiquette. Sur le premier, un homme a une barbe et les cheveux courts. Sur le deuxième, un homme a une moustache et les cheveux longs. Le dernier montre une femme avec un chignon. Le portrait de Nora va près de la fenêtre. Malik a les cheveux courts et une barbe. Le dessin de Paul doit rester à côté de celui de Malik.',
+      [['Sur quel dessin voit-on un chignon ?', 'Sur le dernier.'], ['Quel dessin représente Malik ? Donne deux indices.', 'Le premier. Il a une barbe et les cheveux courts.'], ['Qui a les cheveux longs ?', 'Paul.'], ['Quel dessin va près de la fenêtre ?', 'Le dernier, celui de Nora.']],
       'Écris à la personne qui expose tes dessins. Présente deux portraits, donne deux indices pour chacun et précise où placer les dessins.',
-      'Le premier portrait montre Ali. Il a une barbe et les cheveux courts. Sur le deuxième, on voit Nina. Elle porte des lunettes et elle a un chignon. Place Ali près de la porte et Nina près de la fenêtre.'],
+      'Le premier portrait montre Ali. Il a une barbe et les cheveux courts. Sur le deuxième, on voit Nina. Elle a les yeux bruns et un chignon. Place Ali près de la porte et Nina près de la fenêtre.'],
   ],
   tenue: [
     ['Annonce des objets trouvés', 'Nous avons trouvé une casquette verte dans le bus. Il y a aussi un sac à dos noir. Dans le sac, il y a des gants blancs. Les objets sont à la gare.',

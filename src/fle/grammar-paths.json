@@ -14,8 +14,12 @@
   },
   "fle-a1-l02": {
     "Vocabulaire": {
-      "Description physique": ["gram-ex-description-physique-curriculum-a"],
       "Parler de sa famille": ["gram-ex-famille-curriculum-a"]
+    }
+  },
+  "fle-a1-l21": {
+    "Vocabulaire": {
+      "Description physique": ["gram-ex-description-physique-curriculum-a"]
     },
     "Grammaire": {
       "C’est, il est, il y a": ["gram-f5-theorie", "gram-ex-f5-curriculum-t", "gram-ex-f5-curriculum-c"]
@@ -134,8 +138,16 @@
   },
   "fle-a1-l19": {
     "Vocabulaire": {
-      "La météo": ["gram-ex-f4-curriculum-a"],
-      "Le sport": ["gram-ex-co-sport-vocab-illustre"],
+      "Le sport": ["gram-ex-co-sport-vocab-illustre"]
+    }
+  },
+  "fle-a1-l24": {
+    "Vocabulaire": {
+      "La météo": ["gram-ex-f4-curriculum-a"]
+    }
+  },
+  "fle-a1-l22": {
+    "Vocabulaire": {
       "Météo et saisons": ["gram-ex-meteo-saisons-vocab-illustre"]
     }
   },

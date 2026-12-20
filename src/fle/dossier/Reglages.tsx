@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
+import { familyCards } from '../vocabulaire/famille-cartes'
 import { themeFor } from '../vocabulaire/themes'
 import { lessonBank } from '../enchante/bank'
 import { parts, vocabulary, type Options, type Word } from './parcours'
@@ -44,10 +45,11 @@ function Editor({ lesson, unit, words, change }: {
   const [draft, setDraft] = useState<Word>({word:''})
   const [gallery, openGallery] = useState(false)
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
-  const groups = unit === 'a1-l02' ? ['famille-mila','groupes','proches','entourage']
+  const groups = unit === 'monVisage' ? ['visage'] : unit === 'etatCivil' ? []
+    : unit === 'a1-l02' ? ['famille-mila','groupes','proches','entourage']
     : unit === 'tenue' ? ['tenues','dehors','accessoires'] : unit === 'portrait' ? ['visage']
     : unit === 'identite' ? ['argent-administration','ecole-bureau','temps-calendrier','identité'] : undefined
-  const pool = themeFor(unit)?.cards ?? [...vocabulary(lesson, unit), ...bank.images.filter(w => !groups || groups.includes(w.group))]
+  const pool = themeFor(unit)?.cards ?? [...vocabulary(lesson, unit), ...(unit === 'tenue' ? familyCards : bank?.images ?? []).filter(w => !groups || groups.includes(w.group))]
     .filter((w, i, list) => list.findIndex(item => item.word === w.word) === i)
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
   const duplicate = words.some((w,i) => i !== editing && w.word.toLowerCase() === draft.word.trim().toLowerCase())
@@ -112,11 +114,11 @@ export function Reglages({ lesson, unit, options, update }: {
       <option value="plus">{lesson.level} renforcé · fin {lesson.level}</option>
     </SelectBox>
     {(all || part === 'CO' || part === 'guide') && <>
-      {tracks[unit].length > 1 && <SelectBox label="Écoute TCF" value={String(options.track ?? 0)}
+      {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
         onChange={value => update({ ...options, track:Number(value) })}>
         {tracks[unit].map(([id],i) => <option key={id} value={i}>Piste {i+1}</option>)}
       </SelectBox>}
-      <audio aria-label="Préécoute TCF" controls preload="none" style={{width:'100%'}} src={listening(unit, options.track).src}/>
+      <audio aria-label="Préécoute" controls preload="none" style={{width:'100%'}} src={listening(unit, options.track).src}/>
     </>}
     {(all || part === 'lexique' || part === 'vocabulaire') && <Editor lesson={lesson} unit={unit}
       words={options.words ?? vocabulary(lesson,unit)} change={words => update({...options,words})}/>}

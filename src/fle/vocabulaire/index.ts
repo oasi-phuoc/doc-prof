@@ -1,4 +1,4 @@
-import { familyAudio, familySection, isFamilyPage, type FamilyPage } from './famille'
+import { familyAudio, familyTopics, familySection, isFamilyPage, type FamilyPage } from './famille'
 import { identityAudio, identitySection, isIdentityPage, type IdentityPage } from './identite'
 import { isThemePage, themeActivity, themeAudio, thematicUnits, type ThemePage } from './themes'
 
@@ -9,4 +9,4 @@ export const vocabularySection = (page: VocabularyPage) =>
 export const isLexicon = (page: string): page is VocabularyPage =>
   isVocabularyPage(page) && vocabularySection(page) === 'Vocabulaire'
 export const vocabularyAudio: Partial<Record<VocabularyPage, string[][]>> = { ...themeAudio, ...familyAudio, ...identityAudio }
-export const hasVocabulary = (topic: string) => topic === 'fle-a1-l01' || topic === 'fle-a1-l02' || Object.hasOwn(thematicUnits, topic)
+export const hasVocabulary = (topic: string) => topic === 'fle-a1-l01' || Object.hasOwn(familyTopics, topic.slice(4)) || Object.hasOwn(thematicUnits, topic)

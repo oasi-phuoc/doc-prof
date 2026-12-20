@@ -53,10 +53,6 @@
   ],
   "portrait": [
     [
-      "tcf-ss-a1-s47-co-2",
-      "/lib/audio/tcf/co/vie-quotidienne/excusez-moi-essaie-retirer-1-1.mp3"
-    ],
-    [
       "tcf-ssx-a2-famille-copine-de-nathan-co-4",
       "/lib/audio/tcf/co/famille/03-famille-comment-est-la-copine-de-Nathan.mp3"
     ]
@@ -69,6 +65,10 @@
     [
       "tcf-edito-csc-056",
       "/lib/audio/tcf/co/edito-csc/056-faire-sa-valise-pour-nice.mp3"
+    ],
+    [
+      "tcf-ss-a1-s47-co-2",
+      "/lib/audio/tcf/co/vie-quotidienne/excusez-moi-essaie-retirer-1-1.mp3"
     ]
   ],
   "a1-l03": [
@@ -783,6 +783,42 @@
     [
       "tcf-ss-a1-s10-co-2",
       "/lib/audio/tcf/co/fetes/17-fêtes_anniversaire-de-Margot-objets.mp3"
+    ]
+  ],
+  "etatCivil": [
+    [
+      "tcf-ss-a1-s5-co-4",
+      "/lib/audio/tcf/co/vie-quotidienne/regarde-j-ai-photo-mariage-1.mp3"
+    ],
+    [
+      "tcf-ss-a1-s6-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/lea-j-ai-question-c-est-1.mp3"
+    ]
+  ],
+  "parente": [
+    [
+      "tcf-ss-a1-s49-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/salut-c-est-adil.mp3"
+    ]
+  ],
+  "monCorps": [
+    [
+      "sante-corps-co-a1",
+      "/lib/audio/sante/les-gestes-de-l-echauffement.mp3"
+    ]
+  ],
+  "monVisage": [
+    [
+      "sante-visage-nez",
+      "/lib/audio/sante/anatomie/phrase-nez.mp3"
+    ],
+    [
+      "sante-visage-yeux",
+      "/lib/audio/sante/anatomie/phrase-yeux.mp3"
+    ],
+    [
+      "sante-visage-bouche",
+      "/lib/audio/sante/anatomie/phrase-bouche.mp3"
     ]
   ]
 }

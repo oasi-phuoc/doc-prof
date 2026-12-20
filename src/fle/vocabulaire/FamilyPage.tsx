@@ -109,20 +109,20 @@ function FaceSheet({ correction }: Answers) {
     <div className="fv-example">
       <Photo id="mila" />
       <div><h3>Voici Mila.</h3>
-        <p>Elle a les cheveux bouclés.</p><p>Elle porte un chignon.</p><p>Elle ne porte pas de lunettes.</p>
+        <p>Elle a les cheveux bouclés.</p><p>Elle porte un chignon.</p><p>Elle a les cheveux bruns.</p>
       </div>
     </div>
     <section className="fv-list">
       <h3>Pour décrire une personne</h3>
       <p><b>Il a</b> une barbe.　<b>Elle a</b> les cheveux longs.</p>
-      <p><b>Il porte</b> des lunettes.　<b>Elle porte</b> un chignon.</p>
+      <p><b>Il est</b> grand.　<b>Elle est</b> petite.</p>
     </section>
     <section>
-      <h3>Complète avec « barbe » ou « lunettes ».</h3>
+      <h3>Complète avec « barbe » ou « yeux ».</h3>
       <div className="fv-example"><Photo id="marc" />
         <p>Marc a une <Blank correction={correction} answer="barbe" />.</p></div>
       <div className="fv-example"><Photo id="nina" />
-        <p>Nina porte des <Blank correction={correction} answer="lunettes" />.</p></div>
+        <p>Nina a les <Blank correction={correction} answer="yeux" /> marron.</p></div>
     </section>
     <section><h3>À deux</h3>
       <p>Choisis une personne sur la fiche. Décris-la sans dire son prénom. Ton partenaire montre son portrait.</p>
@@ -131,12 +131,12 @@ function FaceSheet({ correction }: Answers) {
 }
 
 const descriptions = [
-  ['marc', 'Il a une barbe et ne porte pas de lunettes.'],
-  ['ines', 'Elle a les cheveux longs et bouclés. Elle ne porte pas de lunettes.'],
+  ['marc', 'Il a une barbe grise.'],
+  ['ines', 'Elle a les cheveux longs et bouclés.'],
   ['jean', 'Il a une moustache blanche et pas de barbe.'],
   ['mila', 'Elle porte un chignon.'],
-  ['leo', 'Il porte des lunettes. Il n’a pas de barbe.'],
-  ['rosa', 'Elle a les cheveux gris et porte des lunettes.'],
+  ['leo', 'Il a les cheveux courts et bouclés. Il n’a pas de barbe.'],
+  ['rosa', 'Elle a les cheveux gris.'],
 ] as const
 const lineup: Person[] = ['leo', 'jean', 'mila', 'rosa', 'marc', 'ines']
 
@@ -228,10 +228,10 @@ const contents = {
   labelFace: LabelFace, familyLinks: FamilyLinks, presentFamily: PresentFamily,
 }
 
-export function FamilyPageView({ page, correction }: Answers & { page: FamilyPage }) {
+export function FamilyPageView({ page, correction, lesson }: Answers & { page: FamilyPage, lesson: { n: number, title: string } }) {
   const Content = contents[page]
   return <article className="fle-activity fle-family" data-family={page} lang="fr">
-    <header><b>FLE A1 · 2. C’est qui ?　/　{familySection(page)}</b>
+    <header><b>FLE A1 · {lesson.n}. {lesson.title}　/　{familySection(page)}</b>
       <b>{correction && !isLexicon(page) && 'Corrigé'}</b></header>
     <h2>{familyPages[page]}</h2>
     <Content correction={correction} />
