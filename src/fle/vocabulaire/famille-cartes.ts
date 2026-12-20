@@ -52,12 +52,14 @@ export type ObjectWord = keyof typeof clothing | keyof typeof outside | keyof ty
 const objects = { ...clothing, ...outside, ...details }
 export const objectImage = (word: ObjectWord) => objects[word][0] + '.webp'
 
-// Les combinaisons de portraits sont composées dans la fiche, sans modifier les originaux.
-export const pairs = {
-  'les parents': [portrait('nina'), portrait('marc')],
-  'les grands-parents': [portrait('rosa'), portrait('jean')],
-  'le couple': [portrait('leo'), guestImage('ana')],
-  'la famille': [portrait('ines'), portrait('mila'), portrait('leo')],
+// Les cartes imprimées et les QCM utilisent le même fichier pour chaque groupe.
+export const scenes = {
+  parents: local + 'parents.webp',
+  grandparents: local + 'grands-parents.webp',
+  couple: local + 'couple.webp',
+  siblings: local + 'famille.webp',
+  framed: local + 'portrait.webp',
+  engagement: local + 'fiancee.webp',
 }
 const people: Record<string, [string, string, string]> = {
   'la tante': [guestImage('emma'), 'proches', 'Emma est la tante de Mila.'],
@@ -67,13 +69,13 @@ const people: Record<string, [string, string, string]> = {
   'l’enfant': [guestImage('enfant'), 'proches', 'Tom est encore un enfant. Il a sept ans.'],
   'les jumeaux': [guestImage('twins'), 'groupes', 'Adam et Sami sont des frères jumeaux.'],
   'les cousins': [guestImage('cousins'), 'groupes', 'Eva et Ali sont les cousins de Mila.'],
-  'les parents': [portrait('nina'), 'groupes', 'Nina et Marc sont les parents de Mila.'],
-  'les grands-parents': [portrait('rosa'), 'groupes', 'Rosa et Jean sont les grands-parents de Mila.'],
-  'le couple': [portrait('leo'), 'groupes', 'Léo et Ana forment un couple.'],
+  'les parents': [scenes.parents, 'groupes', 'Nina et Marc sont les parents de Mila.'],
+  'les grands-parents': [scenes.grandparents, 'groupes', 'Rosa et Jean sont les grands-parents de Mila.'],
+  'le couple': [scenes.couple, 'groupes', 'Léo et Ana forment un couple.'],
   'les mariés': [guestImage('maries'), 'entourage', 'Les mariés posent ensemble le jour du mariage.'],
   'les voisins': [guestImage('voisins'), 'entourage', 'Les voisins habitent sur le même palier.'],
-  'la famille': [portrait('ines'), 'entourage', 'Voici trois enfants de la même famille.'],
-  'le portrait': [portrait('mila'), 'entourage', 'C’est le portrait de Mila dans un cadre.'],
+  'la famille': [scenes.siblings, 'entourage', 'Voici trois enfants de la même famille.'],
+  'le portrait': [scenes.framed, 'entourage', 'C’est le portrait de Mila dans un cadre.'],
   'la barbe': [portrait('marc'), 'visage', 'Marc a une barbe.'],
   'la moustache': [portrait('jean'), 'visage', 'Jean a une moustache blanche.'],
   'le chignon': [portrait('mila'), 'visage', 'Mila porte un chignon.'],

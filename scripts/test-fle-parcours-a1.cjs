@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
+const {createHash} = require('node:crypto')
 const {root,load} = require('./gattegno-loader.cjs')
 const {courses} = load(root+'/src/grammaire/theory/fle/course')
 const {fleTypes} = load(root+'/src/fle/catalog')
@@ -35,20 +36,41 @@ for (const l of courses.filter(l => l.level === 'A1' && (!target || l.n===target
     assert.equal(initial.length,12,unit)
     assert.equal(new Set(initial.map(w => w.image)).size,12,unit)
     assert.equal(new Set(bank.map(w => w.word)).size,bank.length,unit)
-    assert.ok(initial.every(w => w.image),unit)
+    assert.deepEqual(initial,bank.slice(0,12),unit)
+    const pictures = new Set()
+    for (const {word,image} of bank) {
+      assert.match(image,/\.webp$/,unit+' · '+word)
+      const bytes = fs.readFileSync(root+'/public'+image)
+      assert.equal(bytes.toString('ascii',8,12),'WEBP',image)
+      const hash = createHash('sha256').update(bytes).digest('hex')
+      assert.ok(!pictures.has(hash),unit+' · illustration déjà utilisée pour un autre mot · '+word)
+      pictures.add(hash)
+    }
     assert.ok(bank.length>12,unit)
     for (const w of bank.map(describe)) {
       assert.ok(w.gloss && w.phrase?.split('~').length===2,unit+' · '+w.label)
       if (w.parts.length) assert.equal(w.parts.join(''),w.bare.replaceAll(' ',''))
-      if (w.image) assert.match(w.image,/\.webp$/)
-      for (const path of [w.image,w.audio].filter(Boolean)) assert.ok(fs.existsSync(root+'/public'+path),path)
+      if (w.audio) assert.ok(fs.existsSync(root+'/public'+w.audio),w.audio)
     }
     const render = part => renderToStaticMarkup(React.createElement(Dossier,{
       lesson:l, correction:false, face:{...plan(l,unit,{part})[0],unit,options:{part}},
     }))
     const lexicon = render('lexique')
     assert.doesNotMatch(lexicon,/fle-listen|<audio|fle-codes/)
-    for (const w of vocabulary(l,unit)) assert.ok(lexicon.includes(w.word),w.word)
+    for (const w of initial) assert.ok(lexicon.includes(w.word) && lexicon.includes(w.image),unit+' · '+w.word)
+    // Contrôler aussi les pages ajoutées quand on dépasse les douze mots de départ.
+    for (const part of ['lexique','vocabulaire']) {
+      const options = {part,words:bank}
+      const sheets = plan(l,unit,options).filter(s => !s.map && !s.practice)
+      const html = sheets.map(step => renderToStaticMarkup(React.createElement(Dossier,{
+        lesson:l, correction:false, face:{...step,unit,options},
+      }))).join('')
+      const sources = [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1])
+      assert.deepEqual(sources.sort(),bank.map(w => w.image).sort(),unit+' · '+part)
+      if (part==='vocabulaire') for (const w of bank) {
+        if (w.clue) assert.ok(html.includes(w.clue),unit+' · '+w.word)
+      }
+    }
     assert.match(render('CO'),/fle-listen/)
     for (const subject of ['vocabulaire','grammaire']) {
       const options = {part:subject,training:{subject}}

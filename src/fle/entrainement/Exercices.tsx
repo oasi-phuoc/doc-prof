@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { IllustratedClue } from '../dossier/WordCards'
 import { ordered } from '../dossier/worksheet'
 import { initial } from './plan'
 import { vowel, type Card } from './lexique'
@@ -14,7 +15,8 @@ export function Line({answer, children, long}: {answer?:string, children?:ReactN
   return <div className={'ft-line' + (long ? ' ft-long' : '')}>{children}<span className="ft-key">{answer}</span></div>
 }
 function imageOf(card:Card, key:number) {
-  return <img src={card.image} alt={'Illustration ' + (key+1)}/>
+  const alt = 'Illustration ' + (key+1)
+  return card.clue ? <IllustratedClue card={card} alt={alt}/> : <img src={card.image} alt={alt}/>
 }
 function wrong(word:string) {
   const i = [...word].findIndex((x,i) => i > 0 && word[i-1] !== x)

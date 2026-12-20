@@ -132,6 +132,42 @@
       "alt": "Une ceinture en cuir avec une boucle en métal.",
       "sha256Original": "a7def7a9ee59b8fb7a918d15cc344a1b5f1572eef1e2c904463ee0f4c0007d25",
       "categorie": "Accessoires et vêtements"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/parents.webp",
+      "alt": "Nina et Marc, les parents de Mila, posent côte à côte.",
+      "sha256Original": "4688975e16e892f7dfb58950ec562efa51978e14c1c2939b851436cb66e337fd",
+      "categorie": "Cartes de vocabulaire"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/grands-parents.webp",
+      "alt": "Rosa et Jean, les grands-parents de Mila, sourient ensemble.",
+      "sha256Original": "8742ec9ae0352b6279e263f907c68845f2c111b0eaa689bc9ea19854c89ffe59",
+      "categorie": "Cartes de vocabulaire"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/couple.webp",
+      "alt": "Léo et Ana forment un couple. Ana pose sa tête contre celle de Léo.",
+      "sha256Original": "14619c486f2e1d48c37d0d70630b16dc16335ba23a7e808c29fe03d6d1a527b3",
+      "categorie": "Cartes de vocabulaire"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/famille.webp",
+      "alt": "Inès, Mila et Léo sont les trois enfants de la famille.",
+      "sha256Original": "096807cd5d8506f10e28c5576268ee93a432299a1acea8e5be10f50e5db704af",
+      "categorie": "Cartes de vocabulaire"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/portrait.webp",
+      "alt": "Le portrait de Mila est dans un cadre en bois.",
+      "sha256Original": "d4ed91a76ef8d168045354ecc226a4540a95718d657ca04c8c3abac874262f7d",
+      "categorie": "Cartes de vocabulaire"
+    },
+    {
+      "src": "/lib/images/grammaire/fle/famille/fiancee.webp",
+      "alt": "Mila, la fiancée, montre sa bague de fiançailles dans un écrin bleu.",
+      "sha256Original": "3a9814550a9ad97053a8600f3f0d17b0f394bed7be4847c9de14a1eae233b775",
+      "categorie": "Cartes de vocabulaire"
     }
   ]
 }

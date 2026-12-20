@@ -247,10 +247,14 @@ test('A1.2, A1.3, A1.12 et A1.15 · dix pages de vocabulaire, cinq fiches et tre
     'lifeClues', 'clothingQuiz', 'outsideQuiz', 'detailsQuiz', 'findOutfit', 'describeGuest',
   ].sort())
   const manifest = require(root + '/docs/grammaire/implementation/portraits-famille-a1.json').supports
-  const { familyCards } = load(root + '/src/fle/vocabulaire/famille-cartes')
-  const paths = new Set([...Object.keys(portraits).map(portrait), ...familyCards.map(c => c.image)])
-  assert.equal(new Set(manifest.map(row => row.sha256Original)).size, 23)
-  assert.deepEqual(new Set([...paths].filter(path => path.includes('/fle/famille/'))), new Set(manifest.map(row => row.src)))
+  const { familyCards, scenes } = load(root + '/src/fle/vocabulaire/famille-cartes')
+  const all = new Set([...Object.keys(portraits).map(portrait), ...familyCards.map(c => c.image), scenes.engagement])
+  assert.equal(new Set(manifest.map(row => row.sha256Original)).size, 29)
+  assert.deepEqual(new Set([...all].filter(path => path.includes('/fle/famille/'))), new Set(manifest.map(row => row.src)))
+  // Les 28 pages de l’album conservent les portraits individuels et les repères du visage.
+  const cards = new Set(manifest.filter(row => row.categorie === 'Cartes de vocabulaire').map(row => row.src))
+  assert.deepEqual(cards, new Set(Object.values(scenes)))
+  const paths = new Set([...all].filter(src => !cards.has(src)))
   const lexiconImages = new Set()
   const practiceImages = new Set()
   const labels = []

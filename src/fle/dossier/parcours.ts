@@ -9,7 +9,7 @@ import revisions from './revisions-a1.json'
 import gallery from './galerie-a1.json'
 import { courses, type Course } from '@/grammaire/theory/fle/course'
 import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
-import { familyCards } from '../vocabulaire/famille-cartes'
+import { familyCards, scenes } from '../vocabulaire/famille-cartes'
 import { isTask, type PracticeUnit } from './pratique'
 import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
@@ -142,7 +142,10 @@ function coreWords(lesson: Course, unit: string): Word[] {
     })),
   ]
   if (unit === 'etatCivil') return statuses.map(([id, word, voice, note], i) => ({
-    word, image: portrait(id), note,
+    word, note,
+    // Léo parle d’Ana, Rosa de Jean. Les indices précisent la situation de chacun.
+    image: voice === 'en-couple' ? scenes.couple : voice === 'couple' ? scenes.grandparents
+      : voice === 'fiance' ? scenes.engagement : portrait(id),
     clue: ['Je vis sans partenaire.', 'Nous sommes ensemble, sans projet de mariage.', 'Nous allons nous marier.',
       'Nous nous sommes mariés et nous sommes toujours ensemble.', 'Notre mariage est terminé par un divorce.', 'Deux personnes qui partagent leur vie.'][i],
     audio: '/lib/audio/vocabulaire/' + (voice === 'couple' ? 'famille-personnes/' : 'famille/') + voice + '.mp3',
@@ -180,12 +183,17 @@ function originalBank(lesson: Course, unit: string): Word[] {
           word, image, audio, note: masculine === feminine ? masculine : masculine + ' / ' + feminine,
         }))
     }
-    if (unit === 'monVisage') return [
-      { word: 'l’œil', image: '/lib/images/vocabulaire/corps/œil.webp', audio: '/lib/audio/vocabulaire/sante/oeil.mp3' },
-      { word: 'les cheveux', image: '/lib/images/vocabulaire/corps/cheveux.webp', audio: '/lib/audio/vocabulaire/objets/cheveux.mp3' },
-      ...familyCards.filter(w => w.group === 'visage'),
-    ]
-    if (unit === 'portrait') return familyCards.filter(w => w.group === 'visage')
+    if (unit === 'monVisage' || unit === 'portrait') {
+      // Les cartes sans flèche ont besoin d’un gros plan du trait à identifier.
+      const features = familyCards.filter(w => w.group === 'visage').map(w =>
+        w.word === 'le visage' ? w : { ...w, image: '/lib/images/vocabulaire/corps/' + w.word.replace(/^(le|la) /,'') + '.webp' })
+      if (unit === 'portrait') return features
+      return [
+        { word: 'l’œil', image: '/lib/images/vocabulaire/corps/œil.webp', audio: '/lib/audio/vocabulaire/sante/oeil.mp3' },
+        { word: 'les cheveux', image: '/lib/images/vocabulaire/corps/cheveux.webp', audio: '/lib/audio/vocabulaire/objets/cheveux.mp3' },
+        ...features,
+      ]
+    }
     if (unit === 'tenue') return familyCards.filter(w => ['tenues','dehors','accessoires'].includes(w.group))
     if (unit === 'parente') return familyCards.filter(w => ['proches','groupes'].includes(w.group))
     if (unit === 'identite') return (bank?.images ?? []).filter(w =>
@@ -234,9 +242,7 @@ export function wordBank(lesson: Course, unit: string): Word[] {
 export function vocabulary(lesson: Course, unit: string): Word[] {
   if (lesson.level !== 'A1') return coreWords(lesson,unit)
   const bank = wordBank(lesson,unit)
-  // Certaines cartes de parenté partagent le même portrait. Les garder dans
-  // la banque, mais prendre douze illustrations différentes pour la découverte.
-  return bank.filter((card,i) => bank.findIndex(c => c.image === card.image) === i).slice(0,wordsPerPage)
+  return bank.slice(0,wordsPerPage)
 }
 
 export function resizeWords(words: Word[], pool: Word[], count: number) {

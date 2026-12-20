@@ -1,5 +1,5 @@
 import { portrait, portraits, type Person } from './famille'
-import { entourage, guestImage, pairs, type Guest } from './famille-cartes'
+import { entourage, guestImage, type Guest } from './famille-cartes'
 
 export function Photo({ id }: { id: Person | Guest }) {
   return id in entourage
@@ -14,11 +14,6 @@ const pointers: Record<string, [number, number]> = {
 
 // Même rendu dans le lexique, les fiches à tirage et les deux QCM.
 export function FamilyPicture({ word, image }: { word: string; image: string }) {
-  const pictures = pairs[word as keyof typeof pairs]
-  if (pictures) return <span className="fv-group">
-    {pictures.map(src => <img key={src} src={src} alt="" />)}
-  </span>
-  if (word === 'le portrait') return <img src={image} className="fv-frame" alt="" />
   if (pointers[word] || word === 'le visage') {
     const target = pointers[word]
     return <span className="fv-pointer">

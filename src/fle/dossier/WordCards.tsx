@@ -7,6 +7,14 @@ function prompt(word: string) {
   return word.replace(/\p{L}+/gu, value => value[0] + '•'.repeat(value.length - 1))
 }
 
+// La situation familiale ne se devine pas à partir d’un visage.
+export function IllustratedClue({ card, alt = '' }: { card: Word, alt?: string }) {
+  return <span className="fd-illustrated-clue">
+    {card.image && <img src={card.image} alt={alt}/>}
+    {card.clue}
+  </span>
+}
+
 export function WordCards({ list, words, exercise, draw, correction }: Props) {
   // Sur la dernière page, les choix supplémentaires viennent exclusivement des
   // pages déjà apprises. La clé utilise exactement la même permutation.
@@ -23,7 +31,7 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
     <div className={'fd-cards' + (compact ? ' fd-compact' : '')}>{cards.map((w,i) => {
       const ambiguous = choices.some(c => c !== w && c.image === w.image)
       return <figure key={i}>
-        {exercise && w.clue ? <p className="fd-clue">{w.clue}</p> : w.image ?
+        {exercise && w.clue ? <IllustratedClue card={w}/> : w.image ?
           <img src={w.image} alt={exercise ? '' : w.word}/> : <p className="fd-clue">{exercise ? prompt(w.word) : w.word}</p>}
         {exercise && ambiguous && w.image && <small>{prompt(w.word)}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+i)}　{correction ?
@@ -49,7 +57,7 @@ export function SelectedPractice({ words, draw, correction, quiz }: Pick<Props, 
       const others = ordered(words.filter(other => other !== w), seed).slice(0, 2)
       const sameImage = others.some(other => w.image && other.image === w.image)
       return <section className="fd-practice" key={i}>
-        {w.clue ? <p>{w.clue}</p> : w.image ? <img src={w.image} alt=""/> : <p>{i+1}.</p>}
+        {w.clue ? <IllustratedClue card={w}/> : w.image ? <img src={w.image} alt=""/> : <p>{i+1}.</p>}
         <div>
           {choose && (!w.image || sameImage) && !w.clue && <p>{prompt(w.word)}</p>}
           {choose ? ordered([w,...others],seed+57).map(option =>

@@ -15,6 +15,8 @@
 .fle-dossier .fd-clue { display:grid; place-items:center; overflow-wrap:anywhere; }
 .fle-dossier[data-step="vocabulaire"] .fd-cards :is(img,.fd-clue) { height:32mm; }
 .fle-dossier[data-step="vocabulaire"] .fd-cards figcaption { justify-content:center; font-size:12pt; }
+.fle-activity .fd-illustrated-clue { display:flex; align-items:center; gap:2mm; font-size:10pt; line-height:1.22; text-align:left; }
+.fle-activity .fd-illustrated-clue img { flex:none; width:17mm; max-height:19mm; }
 .fle-dossier .fd-table p { display:grid; grid-template-columns:1fr 1fr; gap:6mm; padding:3mm 0; border-bottom:.3mm solid #aac1d3; }
 .fle-dossier[data-step="guide"] .fd-table p { grid-template-columns:22mm 1fr; padding:2mm 0; }
 .fle-dossier .fd-questions { display:grid; gap:4mm; }
