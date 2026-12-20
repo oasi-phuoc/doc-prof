@@ -1679,6 +1679,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "un enseignant": {
+      "text": "un enseignant",
+      "src": "/lib/audio/vocabulaire/fle/37773e4d948d5ae1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4sTkS4COaqvphLg0KZe8",
+      "sha256": "37773e4d948d5ae1773b035156d0d898283a21cb70d612e731448953a84b56ca",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un employé de bureau": {
+      "text": "un employé de bureau",
+      "src": "/lib/audio/vocabulaire/fle/7a7aba09b2a703f6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AhqQ4X1BlNapnw10kotY",
+      "sha256": "7a7aba09b2a703f64f56e610240bde4855c9a1e8e6095629f8720668aa6190d6",
+      "credits": 20,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un coiffeur": {
+      "text": "un coiffeur",
+      "src": "/lib/audio/vocabulaire/fle/afae58d68e251b21-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "BYJMX3Ulb76pkHIuImLq",
+      "sha256": "afae58d68e251b21b270f4d70d2539f0f9911a8f43720da4b564dcf4449b1a74",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un informaticien": {
+      "text": "un informaticien",
+      "src": "/lib/audio/vocabulaire/fle/0900fed9dfeab37e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "EdZObNdDPc4InOxYQRq9",
+      "sha256": "0900fed9dfeab37e93b1c162ee3abd591e0218e51271fee6cb0438a1b1cca7ce",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un explorateur": {
+      "text": "un explorateur",
+      "src": "/lib/audio/vocabulaire/fle/9f1508610ab2e716-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QWsCg1wKWSMvdJQPvXr5",
+      "sha256": "9f1508610ab2e7169504ece5e15cd31df39e86515dec12677fd0d47c6ff44bff",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un contrôleur": {
+      "text": "un contrôleur",
+      "src": "/lib/audio/vocabulaire/fle/7b7b9b7fc419119e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dxzXk3XTheomOKOrAFfG",
+      "sha256": "7b7b9b7fc419119ec21c866996fed44a2a53109dc9573bd233f3713e01d49b5c",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un garagiste": {
+      "text": "un garagiste",
+      "src": "/lib/audio/vocabulaire/fle/5f39a812c103d1aa-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "f3f99i3ktE654RQH8Iyz",
+      "sha256": "5f39a812c103d1aa1c669e665d6f0989f06c196a0143404d92e9a811cf8c932a",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un gantier": {
+      "text": "un gantier",
+      "src": "/lib/audio/vocabulaire/fle/2d564411d7e59634-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kOF8ymjf3tI3ZB2K9x2H",
+      "sha256": "2d564411d7e596343c0708e35b163e14c0d7e22244541aa1312738ba48fb723f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un gendarme": {
+      "text": "un gendarme",
+      "src": "/lib/audio/vocabulaire/fle/2c12860b1694e371-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "z9SiVYbqoUWnvc1gfh1l",
+      "sha256": "2c12860b1694e3711d454b9af7a5ff7ec113fe724294509d47f71c0fa512fb43",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un comptable": {
+      "text": "un comptable",
+      "src": "/lib/audio/vocabulaire/fle/7b18cbcf4f737736-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zykB8FCpPJiZo27sSDV1",
+      "sha256": "7b18cbcf4f737736fbaab59a3dffb1bf907dfe987a3248079fd479ce15110cbc",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
