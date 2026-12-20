@@ -39,8 +39,7 @@ const scripts: Record<string, typeof listening['a2-l01']> = listening
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 function card(word: string, sentence: string) {
   const [image, audio] = media[word]!
-  const group = image.startsWith('/lib/images/grammaire/fle/parcours/') ? 'illustrations' : 'lexique'
-  return { word, image, audio, sentence, group }
+  return { word, image, audio, sentence, group: 'illustrations' }
 }
 
 // Chaque dossier se travaille en cinq étapes indépendantes. Les dix premiers

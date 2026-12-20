@@ -669,6 +669,15 @@ for (const [level, directory, minimum] of [
     for (const { image } of bank.images) paths.add(image)
     for (const { id } of bank.supports('task')) paths.add(bank.situation(id).image)
   }
+  if (level === 'A2') {
+    const words = Object.values(require('../src/fle/a2/words.json'))
+    const images = new Set(words.map(([image]) => image))
+    assert.equal(images.size, words.length)
+    for (const image of images) {
+      assert.ok(image.startsWith(directory + 'mot-'), image)
+      assert.ok(paths.has(image), image)
+    }
+  }
   for (const src of paths) {
     if (!src.startsWith(directory)) continue
     const data = fs.readFileSync(root + '/public' + src)
