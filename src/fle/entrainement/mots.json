@@ -555,5 +555,14 @@
   "le nuage": ["Masse blanche ou grise dans le ciel", "Un gros ~ cache le soleil."],
   "l’averse": ["Pluie forte et courte", "Cette ~ ne dure que cinq minutes."],
   "le ciel couvert": ["Ciel rempli de nuages", "Le soleil est caché par le ~."],
-  "la température": ["Mesure du chaud et du froid", "La ~ est de vingt degrés."]
+  "la température": ["Mesure du chaud et du froid", "La ~ est de vingt degrés."],
+  "la natation": ["Sport où on nage", "Je fais de la ~ à la piscine."],
+  "le tennis": ["Sport où on frappe une balle avec une raquette au-dessus d’un filet", "Je joue au ~ avec ma raquette."],
+  "l’escalade": ["Sport où on grimpe sur une paroi", "Je fais de l’~ sur un mur."],
+  "le yoga": ["Activité avec des postures et des exercices de respiration", "Je fais du ~ sur mon tapis."],
+  "la randonnée": ["Longue marche dans la nature", "Nous partons en ~ sur les sentiers."],
+  "le football": ["Sport où on marque des buts avec les pieds", "Je joue au ~ avec onze joueurs par équipe."],
+  "le judo": ["Sport de combat pratiqué en kimono sur un tatami", "Je fais du ~ et je porte une ceinture jaune."],
+  "le patinage": ["Sport où on glisse avec des patins", "Je fais du ~ sur la glace."],
+  "le tapis de yoga": ["Support que l’on déroule pour faire ses postures", "Je déroule mon ~ avant la séance."]
 }
