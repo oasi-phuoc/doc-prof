@@ -177,16 +177,6 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
         }
         return { rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
       }
-      if (images.some(img => img.group === 'illustrations')
-          && (exercise === 'images' || exercise === 'scenes' || exercise === 'words')) {
-        // Les fiches enregistrées gardent leur sélection. Pour un tirage,
-        // privilégier trois dessins différents de ceux de la fiche précédente.
-        const first = previous.rows?.length ? images[sample(images.length, 1, seed)[0]].group : 'illustrations'
-        for (const group of [first, first === 'illustrations' ? 'lexique' : 'illustrations']) {
-          const pool = images.flatMap((img, i) => img.group === group && !previous.rows?.includes(i) ? [i] : [])
-          if (pool.length >= count) return { rows: shuffle(createRng(seed), pool).slice(0, count) }
-        }
-      }
       return { rows: sample(length, count, seed, previous.rows) }
     }
     const keepRegistration = personFor(info.firstSituation) && personFor(previous.id)
