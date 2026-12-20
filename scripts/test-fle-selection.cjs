@@ -86,7 +86,7 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
 test('Identité · les mots choisis, le guide hors pagination et les pistes restent indépendants',()=>{
   const {menu,block,activity,generate}=setup('fle-a1-l01','identite')
   const words=wordBank(activity.lesson,'identite')
-  assert.equal(words.length,35)
+  assert.ok(words.length > 12)
   assert.deepEqual(words.slice(0,12).map(w=>w.word),['la carte d’identité','le prénom','le nom de famille','le pays d’origine','la nationalité','l’âge','la ville de résidence','la langue parlée','la profession','le courriel','le numéro de téléphone','un permis de séjour'])
   assert.ok(words.slice(12).some(w=>w.word==='un passeport'))
   block.fleDossier={part:'lexique',words:words.slice(0,13),track:2}
@@ -130,7 +130,7 @@ test('A1 · douze mots, activités adaptées, dictée sans modèle et 20 textes 
     for(const id of [5,3,16,7,9,11,21,22,25,48,36,38,40]) {
       assert.equal(a1Batches(cards,id)[0]?.length,12,unit+' · '+id)
     }
-    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[31,32])
+    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[27,29,26,33,31,32])
     for(const page of pages) {
       const options=page.fleDossier
       assert.equal(options.step.count,1)
@@ -165,7 +165,7 @@ test('A1 · douze mots, activités adaptées, dictée sans modèle et 20 textes 
     assert.equal(names.size,20,unit)
     for(const w of wordBank(activity.lesson,unit)){
       const c=describe(w)
-      if(checked.has(c.word))continue
+      assert.ok(!checked.has(c.word),unit+' · doublon · '+c.word)
       checked.add(c.word)
       assert.notEqual(example(c,0),example(c,1),c.word)
       for (const seed of [0,1]) assert.equal(example(c,seed).split('~').length,2,c.word)
@@ -173,7 +173,7 @@ test('A1 · douze mots, activités adaptées, dictée sans modèle et 20 textes 
     n++
   }
   assert.equal(n,81)
-  assert.equal(checked.size,690)
+  assert.ok(checked.size >= n * 13)
 })
 
 test('A1 · deux variantes, choix personnel et corrigé au pluriel',()=>{

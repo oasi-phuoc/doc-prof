@@ -3,6 +3,7 @@ import { accordEntries } from '../enchante/accords'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
 import entries from './mots.json'
 import entriesA2 from './mots-a2.json'
+import complements from './complements.json'
 
 // Découpages contrôlés pour la lecture et la reconstruction écrite.
 const syllables = new Map((
@@ -19,13 +20,13 @@ const syllables = new Map((
   'Rou-ma-nie So-ma-lie Sou-dan Sy-rie Viet-nam É-thio-pie'
 ).split(' ').map(s => [s.replaceAll('-',''),s.split('-')]))
 
-const meanings = new Map(Object.entries({ ...entries, ...entriesA2 }))
+const meanings = new Map(Object.entries({ ...entries, ...entriesA2, ...complements }))
 const countries = accordEntries('nationalites')
 const pairs = [
   ...accordEntries('metiers'),
   ...['couturier/couturière','serrurier/serrurière','technicien/technicienne','pharmacien/pharmacienne',
     'chanteur/chanteuse','danseur/danseuse','acteur/actrice','photographe','médecin','urgentiste',
-    'content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
+    'petit/petite','grand/grande','blond/blonde','brun/brune','jeune','malade','turquoise','kaki','content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
     'sociable','timide','travailleur/travailleuse','nerveux/nerveuse','rouge','bleu/bleue','jaune',
     'vert/verte','noir/noire','blanc/blanche','célibataire','fiancé/fiancée','marié/mariée','divorcé/divorcée',
     'voisin/voisine','cousin/cousine','ami/amie','voyageur/voyageuse','journaliste','secrétaire','élève','collègue',
@@ -34,17 +35,21 @@ const pairs = [
     return { masculine, feminine }
   }),
 ]
-const feminine = new Set(('attestation imprimante assiette étagère étiquette addition île orange aubergine agrafeuse allergie année amie épaule invitation enveloppe électricienne ampoule horloge école université écharpe omelette oreille infirmière ambulance ordonnance arrivée avenue autoroute escale armoire averse escalade exposition aquarelle actrice Italie Espagne Allemagne Algérie Inde Ukraine Albanie Autriche Érythrée Irlande Éthiopie').split(' '))
-const either = new Set(['enfant','élève','urgentiste','collègues','après-midi'])
-const mass = new Set('miel fromage bois givre grêle colle papier raisin peinture neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire','thé','chocolat chaud','citronnade','limonade']))
-const noNumber = new Set(['monnaie','pâtes','lunettes','ciseaux','lecture','couture','jardinage','tricot','bricolage','photographie','cyclisme','gymnastique','boxe','hockey','basketball','rugby','karaté','parents','grands-parents','toilettes','lunettes de soleil','devoirs','béquilles','midi','poste','mairie','toux','grippe','fièvre','nausée','douane','sécurité','natation','tennis','escalade','yoga','football','judo','patinage','ciel couvert'])
+const feminine = new Set(('adresse affiche aiguille ambassade annonce annulation argile arène assurance aube auberge autorisation eau encyclopédie entreprise entrée excursion huile hélice infection infusion usine église épargne épicerie éponge équipe attestation imprimante assiette étagère étiquette addition île orange aubergine agrafeuse allergie année amie épaule invitation enveloppe électricienne ampoule horloge école université écharpe omelette oreille infirmière ambulance ordonnance arrivée avenue autoroute escale armoire averse escalade exposition aquarelle actrice Italie Espagne Allemagne Algérie Inde Ukraine Albanie Autriche Érythrée Irlande Éthiopie').split(' '))
+const either = new Set(['artiste','enfant','élève','urgentiste','collègues','après-midi'])
+const mass = new Set('eau bruit silence colle satin coton nylon plastique dentelle viande mayonnaise moutarde ketchup thon huile ail vinaigre sel poivre sang shampoing argile céramique gouache vaisselle miel fromage bois givre grêle colle papier raisin peinture neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire','thé','chocolat chaud','citronnade','limonade']))
+const noNumber = new Set(['amour','colère','crépuscule','minuit','recyclage','presse','épargne','respiration','concentration','salsa','calme','matériel','monnaie','pâtes','lunettes','ciseaux','lecture','couture','jardinage','tricot','bricolage','photographie','cyclisme','gymnastique','boxe','hockey','basketball','rugby','karaté','parents','grands-parents','toilettes','lunettes de soleil','devoirs','béquilles','midi','poste','mairie','toux','grippe','fièvre','nausée','douane','sécurité','natation','tennis','escalade','yoga','football','judo','patinage','ciel couvert'])
 const numbers = new Map([
-  ['frites','frite'],['cheveux','cheveu'],['yeux','œil'],['jumeaux','jumeau'],['gants','gant'],['chaussures','chaussure'],
+  ['bottes','botte'],['chaussettes','chaussette'],['sandales','sandale'],['lèvres','lèvre'],
+  ['gouttes','goutte'],['mouchoirs','mouchoir'],['heures supplémentaires','heure supplémentaire'],
+  ['chaussures de sécurité','chaussure de sécurité'],['frites','frite'],['cheveux','cheveu'],['yeux','œil'],['jumeaux','jumeau'],['gants','gant'],['chaussures','chaussure'],
   ['baskets','basket'],['cousins','cousin'],['mariés','marié'],['voisins','voisin'],['collègues','collègue'],
   ['souvenirs','souvenir'],['alliances','alliance'],['produits ménagers','produit ménager'],
   ['boucles d’oreilles','boucle d’oreille'],['billets de spectacle','billet de spectacle'],
 ])
 const irregular = new Map([
+  ['terminal de paiement','terminaux de paiement'],['bail','baux'],['signal','signaux'],
+  ['gâteau','gâteaux'],['lieu','lieux'],['neveu','neveux'],['vœu','vœux'],['jeu','jeux'],
   ['tuyau','tuyaux'],['cheval','chevaux'],['arc-en-ciel','arcs-en-ciel'],['mal de tête','maux de tête'],['mal de ventre','maux de ventre'],
   ['week-end','week-ends'],['pique-nique','pique-niques'],['sous-sol','sous-sols'],['rez-de-chaussée','rez-de-chaussée'],
   ['lave-linge','lave-linge'],['lave-vaisselle','lave-vaisselle'],['sèche-linge','sèche-linge'],['micro-ondes','micro-ondes'],
@@ -76,7 +81,7 @@ function plural(noun: string) {
 }
 
 export const vowel = /[aeiouyàâéèêëïîôöùûüœ]/i
-const elide = (s: string) => /^(?:y(?!aourt|oga)|[aeiouàâéèêëïîôöùûüœ]|h(?!amster|arpe|ockey))/.test(s.toLowerCase())
+const elide = (s: string) => /^(?:y(?!aourt|oga)|[aeiouàâéèêëïîôöùûüœ]|h(?!all|ameau|angar|arpe|amster|aut-|ockey|ublot))/.test(s.toLowerCase())
 export function describe(w: Word) {
   const country = countries.find(e => e.word === w.word)
   const entry = meanings.get(w.word)
@@ -89,8 +94,8 @@ export function describe(w: Word) {
   const pair = country ?? (known && pairs.find(p => p.masculine === one || p.feminine === one))
   const job = !prefix && pair && ['couturière','mécanicien','vendeuse','boulanger','infirmière','jardinier'].includes(bare)
   const noun = !!prefix || job
-  const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'eau gazeuse')) ||
-    (many && ['pâtes','lunettes','frites','chaussures','baskets','alliances','boucles d’oreilles','lunettes de soleil','béquilles','toilettes','Philippines'].includes(bare)) ||
+  const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'eau gazeuse' || bare === 'aire de repos')) ||
+    (many && ['bottes','charges','chaussettes','chaussures de sécurité','chips','céréales','espèces','gouttes','heures supplémentaires','lèvres','sandales','urgences','vacances','pâtes','lunettes','frites','chaussures','baskets','alliances','boucles d’oreilles','lunettes de soleil','béquilles','toilettes','Philippines'].includes(bare)) ||
     (job && pair?.feminine === bare)
   const gender = !noun || either.has(bare) ? '' : female ? 'féminin' : 'masculin'
   const definite = !noun ? '' : many ? 'les ' : elide(bare) ? 'l’' : female ? 'la ' : 'le '

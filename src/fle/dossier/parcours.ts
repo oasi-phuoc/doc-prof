@@ -5,9 +5,9 @@ import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
 import { illustrated } from '../vocabulaire/cartes'
 import { classList } from '../vocabulaire/identite'
-import revisions from './revisions-a1.json'
-import gallery from './galerie-a1.json'
-import { courses, type Course } from '@/grammaire/theory/fle/course'
+import vocabularyBanks from './banques.json'
+import { audioMot } from '../vocabulaire/voix'
+import type { Course } from '@/grammaire/theory/fle/course'
 import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
 import { familyCards, scenes } from '../vocabulaire/famille-cartes'
 import { isTask, type PracticeUnit } from './pratique'
@@ -168,91 +168,15 @@ function coreWords(lesson: Course, unit: string): Word[] {
   return lesson.words.map(([word, image, audio]) => ({ word, image, audio }))
 }
 
-// La banque est propre au sous-thème. Les cartes du dossier passent en premier
-// pour conserver leurs images, leurs enregistrements et leurs indices.
-const profile = '/lib/images/grammaire/fle/identite/'
-const identityWords:Word[] = [
-  {word:'la carte d’identité',image:profile+'carte-sara.webp',note:'Voici ma carte.'},
-  {word:'le prénom',image:profile+'prenom-sara.webp',note:'Je m’appelle Sara.'},
-  {word:'le nom de famille',image:profile+'nom-sara.webp',note:'Mon nom est Ali.'},
-  {word:'le pays d’origine',image:'/lib/images/vocabulaire/pays/italie.webp',note:'Je viens d’Italie.'},
-  {word:'la nationalité',image:profile+'nationalite-sara.webp',note:'Je suis italienne.'},
-  {word:'l’âge',image:profile+'portrait-sara.webp',note:'J’ai 24 ans.',clue:'24 ans',audio:'/lib/audio/vocabulaire/presenter/age.mp3'},
-  {word:'la ville de résidence',image:profile+'ville-residence.webp',note:'J’habite à Sion.'},
-  {word:'la langue parlée',image:'/lib/images/interactive/discussion.webp',note:'Je parle italien.',clue:'Je parle italien.'},
-  {word:'la profession',image:profile+'sara.webp',note:'Je suis couturière.'},
-  {word:'le courriel',image:'/lib/images/grammaire/fle/lexique/courriel.webp',note:'Mon e-mail est sara@example.org.',clue:'sara@example.org',audio:'/lib/audio/vocabulaire/technologie/courriel.mp3'},
-  {word:'le numéro de téléphone',image:'/lib/images/grammaire/fle/lexique/telephone-portable.webp',note:'Mon numéro est le 077 000 00 00.',clue:'077 000 00 00'},
-  {word:'un permis de séjour',image:'/lib/images/grammaire/fle/parcours/a2-mot-permis-de-sejour.webp',note:'Je peux vivre en Suisse.'},
-]
-
-function originalBank(lesson: Course, unit: string): Word[] {
-  const defaults = coreWords(lesson, unit)
-  const theme = themeFor(unit)
-  const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)
-  function extras(): Word[] {
-    if (theme) return theme.cards
-    if (unit === 'etatCivil') return []
-    if (unit === 'nationalites' || unit === 'metiers') {
-      return (bank?.pairs ?? []).filter(p => !defaults.some(d => d.word === p.masculine || d.word === p.feminine))
-        .map(({ word, image, audio, masculine, feminine }) => ({
-          word, image, audio, note: masculine === feminine ? masculine : masculine + ' / ' + feminine,
-        }))
-    }
-    if (unit === 'monVisage' || unit === 'portrait') {
-      // Les cartes sans flèche ont besoin d’un gros plan du trait à identifier.
-      const features = familyCards.filter(w => w.group === 'visage').map(w =>
-        w.word === 'le visage' ? w : { ...w, image: '/lib/images/vocabulaire/corps/' + w.word.replace(/^(le|la) /,'') + '.webp' })
-      if (unit === 'portrait') return features
-      return [
-        { word: 'l’œil', image: '/lib/images/vocabulaire/corps/œil.webp', audio: '/lib/audio/vocabulaire/sante/oeil.mp3' },
-        { word: 'les cheveux', image: '/lib/images/vocabulaire/corps/cheveux.webp', audio: '/lib/audio/vocabulaire/objets/cheveux.mp3' },
-        ...features,
-      ]
-    }
-    if (unit === 'tenue') return familyCards.filter(w => ['tenues','dehors','accessoires'].includes(w.group))
-    if (unit === 'parente') return familyCards.filter(w => ['proches','groupes'].includes(w.group))
-    if (unit === 'identite') return (bank?.images ?? []).filter(w =>
-      ['argent-administration','ecole-bureau','temps-calendrier','identité'].includes(w.group))
-    return bank?.images ?? []
-  }
-  const entries = new Map<string, Word>()
-  for (const item of [...(unit === 'identite' ? identityWords : []), ...defaults, ...extras()]) {
-    const key = item.word.toLocaleLowerCase('fr')
-    if (!entries.has(key)) entries.set(key, { word: item.word, image: item.image, audio: item.audio, note: item.note, clue: item.clue })
-  }
-  return [...entries.values()]
-}
-
 export const wordsPerPage = 12
-const reviewLists = new Map(Object.entries(revisions))
-let referenceCards: Map<string,Word> | undefined
+const banks: Readonly<Record<string, readonly Word[]>> = vocabularyBanks
 
-// Retrouver les cartes d’origine par libellé, sans dupliquer les chemins des médias.
-function reviewCards() {
-  if (!referenceCards) {
-    const cards = new Map<string,Word>()
-    for (const lesson of courses.filter(c => c.level === 'A1')) {
-      for (const [unit] of unitTitles('fle-' + lesson.id)) {
-        for (const card of originalBank(lesson,unit)) {
-          if (!cards.has(card.word)) cards.set(card.word,card)
-        }
-      }
-    }
-    for (const [word,file] of Object.entries(gallery)) {
-      cards.set(word,{word,image:'/lib/images/vocabulaire/' + file + '.webp'})
-    }
-    referenceCards = cards
-  }
-  return referenceCards
-}
-
+// Les douze premières entrées forment la fiche initiale. Les options suivantes
+// appartiennent au même sous-thème, sans ajout automatique de révisions.
 export function wordBank(lesson: Course, unit: string): Word[] {
-  const bank = originalBank(lesson,unit)
-  const more = lesson.level === 'A1' && reviewLists.get(unit)
-  if (!more) return bank
-  const cards = reviewCards()
-  return [...bank,...more.flatMap(label => cards.get(label) ?? [])]
+  const cards = banks[unit]
+  if (!cards) return coreWords(lesson, unit)
+  return cards.map(card => ({ ...card, audio: audioMot(card.word, card.audio) }))
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
@@ -271,6 +195,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const words = options.words?.length ? options.words : defaults
   if (options.training && objectives.has(unit)) return trainingPlan(words, options.training)
   const pages = Math.ceil(words.length / wordsPerPage)
+  // Les documents historiques contiennent des questions sur six mots précis.
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)
   // Les anciens documents en situation sont aussi proposés séparément.
@@ -292,7 +217,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
       ...(part === 'lexique' && index === pages && { map: true }),
       ...(part === 'vocabulaire' && index >= pages && {
         practice: index === pages ? 'words' : 'task',
-        ...(selected && (index === pages || !boundTask || !complete)
+        ...((!complete || (selected && (index === pages || !boundTask)))
           && { adapted: true }),
         ...(complete && index === count - 1 && application && { application }),
       }),

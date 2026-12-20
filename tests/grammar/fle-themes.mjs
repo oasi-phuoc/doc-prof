@@ -187,7 +187,7 @@ try {
       }
       for (let n=0; n<=sequence.indexOf('CO'); n++) {
         await show(n)
-        if (n===1) assert.equal(await step('lexique').locator('.fle-listen a, audio').count(),0)
+        if (n===1) assert.equal(await step('lexique').locator('h2 .fle-listen a').count(),1)
         if (level === 'A2' && n===3) await step('vocabulaire').getByText('Les mots en situation').waitFor()
       }
       const listen = step('CO').locator('.fle-listen a')

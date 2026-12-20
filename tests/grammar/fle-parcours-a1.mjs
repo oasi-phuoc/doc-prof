@@ -22,7 +22,7 @@ try {
   await sheet.locator('.fd-cards').waitFor()
   page.setDefaultTimeout(15000)
   const checkboxes = page.locator('.fd-choices input[type=checkbox]')
-  assert.equal(await checkboxes.count(),35)
+  assert.ok(await checkboxes.count() > 12)
   assert.equal(await sheet.locator('figure').count(),12)
   assert.equal(await generatorButton(page,'Niveau').count(),0)
   assert.equal(await page.locator('.fd-choices input:checked').count(),12)

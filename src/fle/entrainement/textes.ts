@@ -4,7 +4,12 @@ import { contextes } from '../scenarios/contextes'
 import { identityStories } from './textes-identite'
 import examples from './exemples-a1.json'
 
+import complements from './complements.json'
+
 const alternatives = new Map<string,string[]>(Object.entries(examples))
+for (const [word, phrases] of Object.entries(complements)) {
+  if (phrases.length > 2) alternatives.set(word, phrases.slice(2))
+}
 function phrases(c:Card) {
   return [c.phrase,...(alternatives.get(c.word) ?? [])].filter((x):x is string=>!!x && x.includes('~'))
 }

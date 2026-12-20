@@ -78,3 +78,6 @@
 .fd-definitions section { display:flex; align-items:center; gap:5mm; padding-bottom:2mm; border-bottom:1px solid #ccd7e4; font-size:11.5pt; }
 .fle-dossier .fd-definitions img { flex:none; height:14mm; width:18mm; }
 .fle-dossier .fd-definitions h3 { margin:0; }
+.fle-dossier .fd-lexicon-title { display:flex; align-items:center; justify-content:space-between; gap:3mm; --fle-code:20mm; }
+.fle-dossier .fd-lexicon-title .fle-listen a[aria-busy=true] > span::before { content:'…'; }
+.fle-dossier .fd-lexicon-title [role=alert] { font-size:10pt; }

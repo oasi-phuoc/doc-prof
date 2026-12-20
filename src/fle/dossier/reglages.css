@@ -33,3 +33,7 @@
 }
 .fd-editor .fd-choices :is(img,.fd-empty-image) { flex:none; width:38px; height:38px; object-fit:contain; }
 .fd-editor .fd-choices button { flex:none; display:grid; place-items:center; padding:7px; }
+.fd-preview-audio { flex:none; }
+.fd-preview-audio a { display:grid; place-items:center; width:30px; height:30px; color:#12554c; border-radius:50%; background:#e2f3ed; text-decoration:none; }
+.fd-preview-audio a > span::before { content:'▶'; }
+.fd-preview-audio a > span[data-playing]::before { content:'Ⅱ'; }

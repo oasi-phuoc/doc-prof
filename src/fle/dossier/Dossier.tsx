@@ -13,6 +13,7 @@ import { ordered } from './worksheet'
 import { rolePlay, RoleCards } from './RoleCards'
 import { drawContent } from './draw'
 import { listening } from './ecoutes'
+import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import './dossier.css'
@@ -81,7 +82,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           ['l’Italie','Je viens d’Italie.'],['l’Autriche','Je viens d’Autriche.'],['le Liechtenstein','Je viens du Liechtenstein.']].map(([country,ex]) =>
           <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
-      </> : <><h2>J’apprends les mots</h2><WordCards list={list} words={words} draw={draw}/></>
+      </> : <><h2 className="fd-lexicon-title">J’apprends les mots{index === 0 && <GroupQr unit={unit} words={words}/>}</h2><WordCards list={list} words={words} draw={draw}/></>
       case 'vocabulaire':
         if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice words={words}
           quiz={face.practice === 'task'} draw={draw} correction={correction}/>

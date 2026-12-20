@@ -1,0 +1,9 @@
+body:has(.fle-reader), #root:has(.fle-reader) { overflow:auto; height:auto; background:#edf4f5; }
+.fle-reader { max-width:36rem; margin:4vh auto; padding:clamp(1.2rem,5vw,2.5rem); background:white; color:#193447; border-radius:16px; line-height:1.55; }
+.fle-reader h1 { font-size:1.9rem; font-weight:700; margin:.3em 0 .6em; }
+.fle-reader p:first-child { color:#126a60; font-weight:700; }
+.fle-reader audio { display:block; width:100%; margin:1.2rem 0; }
+.fle-reader ol { margin-top:1em; padding-left:1.8rem; list-style:decimal; font-size:1.13rem; }
+.fle-reader li { padding:.28em 0; border-bottom:1px solid #e3eaef; }
+.fle-reader li::marker { color:#126a60; }
+.fle-reader button { padding:.6rem 1rem; color:white; background:#12554c; border-radius:8px; }

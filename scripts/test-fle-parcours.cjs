@@ -55,8 +55,8 @@ function verify(level, target) {
       for (const w of bank.map(describe)) {
         assert.ok(w.gloss && w.phrase?.split('~').length===2,unit+' · '+w.label)
         if (w.parts.length) assert.equal(w.parts.join(''),w.bare.replaceAll(' ',''))
+        assert.ok(w.audio,unit+' · '+w.label)
         if (level === 'A2') {
-          assert.ok(w.audio,unit+' · '+w.label)
           assert.equal(w.definite+w.bare,w.label)
         }
         if (w.audio) assert.ok(fs.existsSync(root+'/public'+w.audio),w.audio)
@@ -65,7 +65,9 @@ function verify(level, target) {
         lesson:l, correction:false, face:{...plan(l,unit,{part})[0],unit,options:{part}},
       }))
       const lexicon = render('lexique')
-      assert.doesNotMatch(lexicon,/fle-listen|<audio|fle-codes/)
+      assert.equal((lexicon.match(/<audio /g) ?? []).length,1,unit)
+      assert.ok(lexicon.includes('/?lexique='+unit+'.'),unit)
+      assert.doesNotMatch(lexicon,/<figure>[^]*?fle-listen/)
       for (const w of initial) assert.ok(lexicon.includes(w.word) && lexicon.includes(w.image),unit+' · '+w.word)
       // Contrôler aussi les pages ajoutées quand on dépasse les douze mots de départ.
       for (const part of ['lexique','vocabulaire']) {

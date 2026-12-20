@@ -1,3 +1,5 @@
+import { GroupDownload } from '../vocabulaire/AudioGroupe'
+import { Ecoute } from './Ecoute'
 import { CardOptions } from './CardOptions'
 import { oralArt } from './oral-art'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -74,6 +76,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
         <button type="button" aria-label="Ajouter un mot de la banque" disabled={full} onClick={() => resize(words.length + 1)}>+</button>
       </div>
       <p className="fd-limit">{pool.length} mots dans la banque · {Math.ceil(words.length / wordsPerPage)} {words.length > wordsPerPage ? 'pages' : 'page'} · {wordsPerPage} mots par page au maximum</p>
+      <GroupDownload unit={unit} words={words}/>
       <div className="fd-pool">
         <input type="search" placeholder="Rechercher un mot" aria-label="Rechercher un mot" value={filter}
           onChange={event => search(event.currentTarget.value)}/>
@@ -87,6 +90,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
               <span>{item.word}</span>
             </label>
+            <Ecoute compact label={item.word} src={item.audio}/>
             <button type="button" aria-label={checked ? 'Modifier le mot ' + (index+1) : 'Modifier et ajouter ' + item.word}
               title={checked ? 'Modifier le mot et son image' : 'Modifier et ajouter ce mot'}
               onClick={() => { start(index ?? words.length); setDraft(item) }}>
@@ -104,7 +108,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
         <button type="button" onClick={() => change()}>Rétablir le lexique</button>
       </div>
       <p className="fd-limit">Les exercices de vocabulaire utilisent uniquement les mots choisis.</p>
-      <button type="button" disabled={full} onClick={() => start(words.length)}>+ Ajouter un mot</button>
+      <button type="button" onClick={() => start(words.length)}>+ Ajouter un mot</button>
     </> : <>
       <label>Banque du sous-thème
         <select value={draft.word} onChange={e=>{
