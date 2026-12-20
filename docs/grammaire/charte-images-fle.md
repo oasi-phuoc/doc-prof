@@ -41,6 +41,23 @@ Chacune des 24 leçons utilise trois scènes distinctes. Dans les noms de fichie
 
 Décrivez les deux scènes du dossier dans `src/fle/a2/dossier-images.json` et la scène d’ouverture dans `src/fle/a2/lessons.json`. Décrivez ce qui est visible sans donner la réponse. Quand un autre tirage change le contexte, utilisez l’image liée à cette nouvelle situation.
 
+## QCM de lecture A1
+
+Les quatre banques *Identité*, *Nationalités*, *Métiers* et *Famille* proposent chacune 25 lectures. Chaque lecture comporte cinq questions dans la version facile et deux questions supplémentaires dans la version avancée. Les 700 questions proposent chacune trois choix en WebP.
+
+- Pour un objet, une personne ou un geste, préférez le dessin du lexique. Quand une seule caractéristique change, gardez les autres indices stables. Par exemple, la même violoniste joue assise, debout ou couchée. La télécommande se trouve sous le canapé, sur la table ou dans le sac.
+- Pour les heures et les quantités, utilisez un cadran, un afficheur ou des points. Un afficheur sur 24 heures permet de distinguer midi et minuit.
+- Quand l’élève doit comparer l’orthographe de prénoms, choisir un accord ou reconnaître une phrase, conservez le texte sur un badge, une étiquette ou dans une bulle.
+
+Les associations se trouvent dans [choices.ts](../../src/fle/lectures/a1/choices.ts). Gardez le même type de support pour les trois choix. L’ordre des réponses change lors de la composition de la fiche. Le champ `lecturesA1` du [registre des originaux](illustrations-fle.json) répertorie les dessins créés pour ces lectures. Chaque clé correspond au nom du WebP dans `public/lib/images/grammaire/fle/lectures/a1/`.
+
+Après une modification des propositions, régénérez les supports graphiques et vérifiez les fiches et les corrigés. Les dessins originaux sont conservés.
+
+```sh
+CHROMIUM_PATH=/usr/bin/chromium node scripts/generate-fle-a1-visuals.cjs
+node --test scripts/test-fle-ce-a1.cjs scripts/test-fle-lectures.cjs
+```
+
 ## Production et contrôle
 
 1. Choisissez l’un des trois repères ci-dessus comme référence graphique. Décrivez l’action, le sujet et les objets nécessaires à la nouvelle scène.

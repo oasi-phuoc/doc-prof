@@ -29,36 +29,105 @@ function plain(word:string) {
   return word.toLowerCase().replace(/\.$/,'').replace(/^(dès|à|dans|au|à la|au bout de) /,'')
 }
 
-// Les réponses écrites (orthographe, accords, prénoms) se lisent sur le support
-// de la situation. Un nom se lit sur un badge, une réplique dans une bulle.
-function card(value:string, kind:'badge'|'speech'|'city'|'date') {
-  const text=value.replace(/\.$/,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-  const parts=text.split(' ')
-  const lines:string[]=[]
-  for(const part of parts){
-    if(!lines.length || lines.at(-1)!.length+part.length>13)lines.push(part)
-    else lines[lines.length-1]+=' '+part
-  }
-  const size=Math.min(24,Math.floor(56/lines.length),Math.floor(202/Math.max(...lines.map(l=>l.length))))
-  const drawings={
-    badge:'<rect x="4" y="14" width="152" height="78" rx="8" fill="#f2faff" stroke="#24698a" stroke-width="2"/><path fill="#24698a" d="M50 10h60v12H50z"/><path fill="#f0b94b" d="M75 2h10v15H75z"/>',
-    speech:'<path d="M16 5H144Q157 5 157 18V66Q157 79 144 79H56L35 94L39 79H16Q3 79 3 66V18Q3 5 16 5Z" fill="#e9f5ee" stroke="#2b765c" stroke-width="2"/>',
-    city:'<path stroke="#626779" stroke-width="7" d="M80 72V96"/><rect x="3" y="15" width="154" height="62" rx="4" fill="white" stroke="#b63434" stroke-width="4"/>',
-    date:'<rect x="8" y="10" width="144" height="80" rx="7" fill="#fff" stroke="#60667a" stroke-width="2"/><path fill="#b43a42" d="M8 10h144v15H8z"/><path stroke="#4f5460" stroke-width="5" d="M30 3v15M130 3v15"/>',
-  }
-  const y=kind==='speech'?43:kind==='city'?47:56
-  const labels=lines.map((line,i)=>'<text x="80" y="'+(y+size*(i-(lines.length-1)/2+.32))+'">'+line+'</text>').join('')
-  return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 98" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="'+size+'" fill="#18283e">'+drawings[kind]+labels+'</svg>')
+// Une image concrète est retenue seulement si les trois propositions ont une
+// illustration distincte. Les formes de langue (ex. « suis », « es ») restent à lire.
+const objects:Record<string,string> = {
+  'un sourire':'/lib/images/grammaire/fle/parcours/a2-mot-bouche',
+  'un nez':'/lib/images/grammaire/fle/parcours/a2-mot-nez', 'une oreille':'/lib/images/grammaire/fle/lexique/oreille',
+  'la secrétaire':'metiers/secrétaire', 'une élève':'/lib/images/grammaire/fle/lexique/eleve',
+  'la professeure':'metiers/professeure', 'vendeur':'metiers/vendeur',
+  'mécanicienne':'metiers/mécanicienne',
+  'au parc':'ville/parc', 'à l’école':'ville/école', 'chez lui':'maison/maison',
+  'un match':'sports/football', 'un cours':'actions/cours-au-tableau-blanc',
+  'un concert':'/lib/images/grammaire/fle/parcours/a2-l07-concert',
+  'le quartier':'ville/quartier', 'la classe':'ecole-bureau/salle-de-classe',
+  'la famille':'famille-personnes/famille', 'une fille':'famille-personnes/fille',
+  'les étoiles':'ciel-espace/étoiles', 'un film':'actions/tournage-de-film',
+  'des animaux':'animaux-ferme-compagnie/animaux', 'des maisons':'maison/maison',
+  'des timbres':'argent-administration/timbre', 'des cartes':'voyage/cartes-postales',
+  'des chapeaux':'vetements/chapeau', 'une fleur':'plantes/fleur', 'un oiseau':'oiseaux/oiseau',
+  'à son chapeau':'vetements/chapeau', 'à sa valise':'voyage/valise', 'à sa chemise':'vetements/chemise',
+  'du citron':'fruits/citron', 'du sel':'epices-herbes/sel', 'du lait':'boissons/lait',
+  'de la farine':'/lib/images/grammaire/fle/parcours/a2-mot-farine', 'du jus':'boissons/jus-d-orange',
+  'de la crème':'aliments/creme', 'de l’eau':'boissons/eau', 'du pain':'/lib/images/grammaire/fle/lexique/pain',
+  'du raisin':'fruits/raisin', 'des pommes':'fruits/pomme', 'des poires':'fruits/poire',
+  'une pizza':'aliments/pizza', 'une salade':'aliments/salade-composée', 'une soupe':'aliments/soupe',
+  'un vrai chat':'animaux-ferme-compagnie/chat', 'une chanson':'musique/chanson',
+  'un téléphone':'technologie/téléphone', 'les livres':'ecole-bureau/livre',
+  'les journaux':'objets/journaux', 'l’étagère':'maison/etagere',
+  'des bagues':'/lib/images/grammaire/fle/lexique/bague', 'des vélos':'transports/vélo', 'des montres':'accessoires/montre',
+  'à pied':'actions/marcher', 'en marchant':'actions/marcher', 'en courant':'actions/courir',
+  'en voiture':'/lib/images/grammaire/fle/lexique/voiture', 'en bus':'transports/bus', 'à vélo':'transports/vélo',
+  'dans un magasin':'ville/magasin', 'dans une école':'ville/école', 'à la poste':'ville/poste',
+  'des fleurs':'plantes/bouquet', 'le gâteau':'desserts/gâteau', 'les chaises':'maison/chaise',
+  'leur mariage':'famille-personnes/mariés', 'une naissance':'famille-personnes/bébé',
+  'un anniversaire':'/lib/images/grammaire/fle/lexique/gateau-danniversaire',
+}
+const drawings:Record<string,string> = {
+  'les pépins':'pepins', 'les assiettes':'assiettes', 'les sacs':'sacs', 'une compote':'compote',
+  'un parapluie jaune':'parapluie-jaune', 'un parapluie bleu':'parapluie-bleu', 'un parapluie vert':'parapluie-vert',
+  'sous le canapé':'telecommande-canape', 'dans le sac':'telecommande-sac',
+  'assise':'assise', 'debout':'debout', 'couchée':'couchee',
+}
+const signs:Record<string,string> = {
+  'le jaune':'jaune', 'le vert':'vert', 'le bleu':'bleu',
+  'deux':'2', 'un':'1', 'trois':'3', 'cinq':'5',
+  'rien':'0 chf', 'cinq francs':'5 chf', 'dix francs':'10 chf',
+  'à midi':'12 h', 'à dix heures':'10 h', 'à quatorze heures':'14 h',
+}
+
+const folder='/lib/images/grammaire/fle/lectures/a1/'
+const label=(text:string)=>text.replace(/\.$/,'')
+function extra(prompt:string,text:string) {
+  const key=label(text).toLowerCase()
+  // La même position désigne aussi un ticket dans une autre lecture.
+  if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
+  if (drawings[key]) return folder+drawings[key]+'.webp'
+  const file=objects[key]
+  if (file) return (file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp'
+  const bare=key.replace(/^(un|une|le|la) /,'')
+  return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)
+}
+
+function supportKind(prompt:string,values:string[]) {
+  if (values.every(v=>/^(À gauche|À droite|En face)$/.test(v))) return 'direction'
+  if (values.every(v=>/^(Au rez-de-chaussée|Au premier étage|Au troisième étage)$/.test(v))) return 'etage'
+  if (values.every(v=>/^(À midi|À minuit|À neuf heures)$/.test(v))) return 'heure'
+  if (values.every(v=>/^(Dix minutes|Une heure|Cinquante minutes)$/.test(v))) return 'duree'
+  if (values.every(v=>/^(Un an|(Deux|Sept|Huit|Neuf|Dix) ans)$/.test(v))) return 'annees'
+  if (values.every(v=>/^(De )?(Sion|Sierre|Nyon|Lausanne|Genève|Neuchâtel|Zurich)$/.test(v))) return 'ville'
+  if (values.every(v=>/^(En )?(janvier|mars|avril|mai|juin|juillet)$/i.test(v))) return 'mois'
+  if (values.every(v=>/^\d+$/.test(v))) return 'nombre'
+  if (values.every(v=>/^[A-Z]$/.test(v))) return 'lettre'
+  if (values.every(v=>/^\.[a-z]+$/.test(v))) return 'adresse'
+  if (values.every(v=>/^\p{Ll}+$/u.test(v))) return 'mot'
+  if (values.every(v=>/^(Mercredi à|Demain|Ce soir|Le (8|9|10)$|À midi|Le (premier|deuxième) (samedi|dimanche)|Dans une semaine|Dimanche dernier)/.test(v))) return 'date'
+  if (values.every(v=>/^[\p{Lu}][\p{L}-]+( [\p{Lu}][\p{L}-]+)?$/u.test(v))
+    && /prénom|nom|appelle|[Qq]ui |[Qq]uelle personne|carte|écrire|signature|badge|[Qq]uel mot/.test(prompt)) return 'badge'
+  return 'bulle'
+}
+
+// Une carte par libellé et par usage. La permutation des choix n’intervient
+// jamais dans le nom du fichier ni dans la présentation de la bonne réponse.
+export function a1Visuals(prompt:string,values:string[]) {
+  const nouns=values.map(text=>picture(text) ?? picture(plain(text)) ?? picture('le '+plain(text)) ?? picture('la '+plain(text)))
+  const complete=(paths:(string|undefined)[])=>paths.every(Boolean) && new Set(paths).size===values.length
+  if (complete(nouns)) return {images:nouns}
+  const symbols=values.map(text=>visual(plain(text)))
+  if (complete(symbols)) return {images:symbols}
+  const pictures=values.map((text,i)=>extra(prompt,text) ?? nouns[i] ?? symbols[i])
+  if (complete(pictures)) return {images:pictures}
+  const labels=values.map(label)
+  const kind=supportKind(prompt,labels)
+  const images=labels.map(v=>{
+    const slug=v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/œ/g,'oe')
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+    return folder+kind+'-'+slug+'.webp'
+  })
+  return {images,kind,labels}
 }
 
 export function a1Choices(prompt:string,choices:Choice[]) {
-  const objects=choices.map(({text})=>picture(text) ?? picture(plain(text)) ?? picture('le '+plain(text)) ?? picture('la '+plain(text)))
-  if(objects.every(Boolean) && new Set(objects).size===3)
-    return choices.map((c,i)=>({...c,image:objects[i]}))
-  const symbols=choices.map(c=>visual(plain(c.text)))
-  if(symbols.every(Boolean) && new Set(symbols).size===3)
-    return choices.map((c,i)=>({...c,image:symbols[i]}))
-  const kind=/ville|déménage|studio/.test(prompt)?'city':/mois|samedi|horaire|date|jour |Quand/.test(prompt)?'date':
-    choices.every(c=>c.text.split(' ').length<3) && /prénom|nom |appelle|lettre|correspond|personne|Qui |carte|écrire/.test(prompt)?'badge':'speech'
-  return choices.map(c=>({...c,image:card(c.text,kind)}))
+  const {images}=a1Visuals(prompt,choices.map(c=>c.text))
+  return choices.map((choice,i)=>({...choice,image:images[i]}))
 }

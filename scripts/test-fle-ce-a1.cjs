@@ -3,6 +3,7 @@ const assert = require('node:assert/strict')
 const {load,root} = require('./gattegno-loader.cjs')
 const get = id => load(root+'/src/'+id)
 const {a1Readings} = get('fle/lectures/a1/index')
+const {a1Choices} = get('fle/lectures/a1/choices')
 const readings = Object.entries(a1Readings)
 const {redrawDossier} = get('fle/dossier/worksheet')
 const {selectionFor,comprehensionPicks,selectedFlePages}=get('components/generator/fle-selection')
@@ -63,4 +64,29 @@ test('CE A1 · déceler les reprises de scénario même si les noms et les nombr
     }
     seen.push({title:r[0],triples})
   }
+})
+
+test('CE A1 · chaque image reste associée à son choix, quel que soit l’ordre des réponses',()=>{
+  for(const [,bank] of readings) for(const row of bank) {
+    for(const [prompt,,...values] of row.slice(3)) {
+      const choices=values.map((text,i)=>({text,correct:i===0}))
+      const images=a1Choices(prompt,choices)
+      for(const permutation of [[1,2,0],[2,0,1],[2,1,0]]) {
+        assert.deepEqual(a1Choices(prompt,permutation.map(i=>choices[i])),permutation.map(i=>images[i]),prompt)
+      }
+    }
+  }
+})
+
+test('CE A1 · le contexte et les contrastes visuels déterminent le support',()=>{
+  function files(prompt,values) {
+    return a1Choices(prompt,values.map((text,i)=>({text,correct:i===0})))
+      .map(c=>c.image.split('/').pop().replace(/\.webp$/,''))
+  }
+  assert.deepEqual(files('Où Jason trouve-t-il la télécommande ?',['Sous le canapé.','Sur la table.','Dans le sac.']),
+    ['telecommande-canape','telecommande-table','telecommande-sac'])
+  assert.ok(!files('Où est le ticket ?',['Dans sa poche.','Sur la table.','Dans la caisse.']).includes('telecommande-table'))
+  assert.deepEqual(files('Comment joue-t-elle ?',['Debout.','Couchée.','Assise.']),['debout','couchee','assise'])
+  assert.deepEqual(files('À quelle heure ?',['À midi.','À neuf heures.','À minuit.']),
+    ['heure-a-midi','heure-a-neuf-heures','heure-a-minuit'])
 })

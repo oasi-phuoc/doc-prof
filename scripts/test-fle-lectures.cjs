@@ -1,16 +1,32 @@
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
+const {createHash} = require('node:crypto')
 const {root,load} = require('./gattegno-loader.cjs')
 const get = name => load(root+'/src/fle/'+name)
 const {lectures, formats} = get('lectures/bank')
-const {a1Readings} = get('lectures/a1/index')
 const {scenePool} = get('comprehension/scenarios')
 const {picked} = get('comprehension/questions')
 const {FleQuestions} = get('comprehension/QuestionList')
 const {FleForms} = get('comprehension/forms')
 const {createElement} = require('react')
 const {renderToStaticMarkup} = require('react-dom/server')
+
+const fingerprints = new Map()
+function fingerprint(url,label) {
+  assert.match(url??'',/^\/lib\/images\/.+\.webp$/i,label)
+  if(!fingerprints.has(url)) {
+    const image=fs.readFileSync(root+'/public'+url)
+    assert.equal(image.toString('ascii',0,4),'RIFF',label)
+    assert.equal(image.toString('ascii',8,12),'WEBP',label)
+    if(url.startsWith('/lib/images/grammaire/fle/lectures/a1/')) {
+      assert.equal(image.toString('ascii',12,16),'VP8X',label)
+      assert.ok(image[20]&0x10,'Fond transparent attendu pour '+label)
+    }
+    fingerprints.set(url,createHash('sha256').update(image).digest('hex'))
+  }
+  return fingerprints.get(url)
+}
 
 // Une substitution de prénoms et de chiffres ne doit pas créer une nouvelle lecture.
 function groups(text) {
@@ -50,12 +66,9 @@ for (const [unit,bank] of Object.entries(lectures)) {
           assert.equal(choices.filter(c=>c.correct).length,1,what)
           assert.equal(new Set(images.map(c=>c.image)).size,3,what)
           assert.deepEqual(choices.map(c=>c.correct),images.map(c=>c.correct))
-          for (const c of images) {
-            const label = what+' · '+c.text
-            if (!Object.hasOwn(a1Readings,unit)) assert.match(c.image??'',/\.webp$/i,label)
-            assert.ok(c.image && (c.image.startsWith('data:image/svg+xml,') ||
-              fs.existsSync(root+'/public'+c.image)),label)
-          }
+          assert.deepEqual(choices.map(c=>c.text),images.map(c=>c.text),what)
+          const hashes=images.map(c=>fingerprint(c.image,what+' · '+c.text))
+          assert.equal(new Set(hashes).size,3,what)
         }
         const ids = pool.questions.map((_,i)=>i)
         for(const mode of formats) for(const correction of [false,true]) {
