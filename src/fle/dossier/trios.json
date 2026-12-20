@@ -54,5 +54,21 @@
       "Au guichet de la gare": "/lib/images/fle/dossier/claire-achete-billet-au-guichet.webp",
       "Par téléphone": "/lib/images/fle/dossier/claire-reserve-billet-par-telephone.webp"
     }
+  },
+  "tcf-gram-co-aeroport-piste189-extrait-1": {
+    "enonce": "Comment est-ce que le vol pour Boston est décrit ?",
+    "images": {
+      "Direct": "/lib/images/fle/dossier/aeroport-vol-direct.webp",
+      "Avec une escale": "/lib/images/fle/dossier/aeroport-vol-une-escale.webp",
+      "Avec deux escales": "/lib/images/fle/dossier/aeroport-vol-deux-escales.webp"
+    }
+  },
+  "tcf-gram-co-aeroport-piste191-extrait-1": {
+    "enonce": "Où est-ce qu’elle doit aller ?",
+    "images": {
+      "Au comptoir d'enregistrement": "/lib/images/fle/dossier/chloe-enregistre-deux-valises.webp",
+      "Au service bagages": "/lib/images/fle/dossier/chloe-au-service-des-bagages.webp",
+      "À la sortie de l'aéroport": "/lib/images/fle/dossier/chloe-sort-de-l-aeroport.webp"
+    }
   }
 }

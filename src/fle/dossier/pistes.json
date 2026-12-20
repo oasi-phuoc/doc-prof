@@ -323,8 +323,22 @@
   ],
   "a1-l17": [
     [
+      "tcf-gram-co-aeroport-piste189-extrait-1",
+      "/lib/audio/grammaire/co/aeroport/piste189.mp3"
+    ],
+    [
       "tcf-ss-a1-s45-co-4",
       "/lib/audio/tcf/co/vie-quotidienne/bonjour-quelle-votre-destination-1.mp3"
+    ]
+  ],
+  "bagages": [
+    [
+      "tcf-gram-co-aeroport-piste191-extrait-1",
+      "/lib/audio/grammaire/co/aeroport/piste191.mp3"
+    ],
+    [
+      "tcf-ss-a1-s56-co-1",
+      "/lib/audio/tcf/co/travail/pardon-trouve-1.mp3"
     ]
   ],
   "a1-l18": [
