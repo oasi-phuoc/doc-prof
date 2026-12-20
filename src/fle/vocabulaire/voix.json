@@ -3824,6 +3824,152 @@
         "A1",
         "A2"
       ]
+    },
+    "une salle à manger": {
+      "text": "une salle à manger",
+      "src": "/lib/audio/vocabulaire/fle/0390f8aae8f3d10d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "A5GFMt777JcL38FQdNOr",
+      "sha256": "0390f8aae8f3d10d9884df724fd55e978a93fa69694fec461a9d2142f257c527",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un sous-sol": {
+      "text": "un sous-sol",
+      "src": "/lib/audio/vocabulaire/fle/afacc787c93101f4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MoFPpwBGGkVZN1U9fzXB",
+      "sha256": "afacc787c93101f48fdc3888b0a1d49e84924d508ce4e23e9efb467f8af8bb66",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un lave-vaisselle": {
+      "text": "un lave-vaisselle",
+      "src": "/lib/audio/vocabulaire/fle/e98f35cdd152ad3f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Os7OvZxbTQq6SZCDQW12",
+      "sha256": "e98f35cdd152ad3fac7a55a7cb034b4165073d430e81d064ca094f5f3ef6d894",
+      "credits": 17,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un couloir": {
+      "text": "un couloir",
+      "src": "/lib/audio/vocabulaire/fle/86ae4d0e821c2273-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PNpo7XLijhRQHmCIic6b",
+      "sha256": "86ae4d0e821c22739d2a1d34cfe9ceefbe38749da6cf72a154fa2edaa750c690",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une cave": {
+      "text": "une cave",
+      "src": "/lib/audio/vocabulaire/fle/0c0e5979db7f3bd3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "bbqPSnxe6ecYXFDktbkU",
+      "sha256": "0c0e5979db7f3bd3335f3f40c7203ada5c4d1addc75935d8bd1963768488075f",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un bureau": {
+      "text": "un bureau",
+      "src": "/lib/audio/vocabulaire/fle/e09b47ed1d77073d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cPN2HURb0MySb86LmpsT",
+      "sha256": "e09b47ed1d77073d79e928556db20d0aa6ca62efc47acb426b1d7d6cd047a30b",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un lave-linge": {
+      "text": "un lave-linge",
+      "src": "/lib/audio/vocabulaire/fle/494abb95ff354844-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iSOrOT3H0pumhwVCKn3q",
+      "sha256": "494abb95ff354844ec98655818c5ecfe975465cf292369ac37a5a11602903548",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un réfrigérateur": {
+      "text": "un réfrigérateur",
+      "src": "/lib/audio/vocabulaire/fle/2cbabfcce90d46e7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jUXlE0mvKVSS76PHuPiw",
+      "sha256": "2cbabfcce90d46e7563c3270b8a8ad28d1f04624ee090727ca215a2c3f83e481",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un grenier": {
+      "text": "un grenier",
+      "src": "/lib/audio/vocabulaire/fle/dc74ee7ee9090aec-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "t99nkvbHhbMTYHYi1Vbx",
+      "sha256": "dc74ee7ee9090aec0a8500f59ce60360b0d08b86d33c157ad59bdf2750ed9cc3",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "des toilettes": {
+      "text": "des toilettes",
+      "src": "/lib/audio/vocabulaire/fle/fdb0881f620205e0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zpkKfkmZ8CTij7YbMvBz",
+      "sha256": "fdb0881f620205e0ccd7ee437555f973294a1c2fa1d89d2fb4c01d910abf19df",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
