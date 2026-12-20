@@ -1111,6 +1111,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "la Suède": {
+      "text": "la Suède",
+      "src": "/lib/audio/vocabulaire/fle/917dd8086e99e701-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4YPS50lphRUvv6fkkKwh",
+      "sha256": "917dd8086e99e701e6de6a50cd632fb855ded2b8d902decaaaedfa04ca1a58be",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Pologne": {
+      "text": "la Pologne",
+      "src": "/lib/audio/vocabulaire/fle/1be5a2a6e64c2741-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6vHkeKJYLPi6IThXM6e3",
+      "sha256": "1be5a2a6e64c2741845e1bb6d88a734d27a2e24a443682e4ad22e730080fcba7",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "l’Éthiopie": {
+      "text": "l’Éthiopie",
+      "src": "/lib/audio/vocabulaire/fle/4257bdd1c7907a0c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Bgw5XlhkEz1XIZINVP9p",
+      "sha256": "4257bdd1c7907a0c3851e13f8bfbbdc8f9443710d9639832f3352d200c11ee67",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un mécanicien": {
+      "text": "un mécanicien",
+      "src": "/lib/audio/vocabulaire/fle/9d205845b31743f0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "I02SW9pwX4NkBNQGrVn1",
+      "sha256": "9d205845b31743f061a1e91d01b95a1bd2620cb1c7f9b14c980404da07ef3519",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Vietnam": {
+      "text": "le Vietnam",
+      "src": "/lib/audio/vocabulaire/fle/88d7b7e6f9c651ca-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Ja4IJlLT7N7hCizBRcaY",
+      "sha256": "88d7b7e6f9c651cadb5afce27c21cf34cb34ef89ea89b1f1179d3834fc82647b",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Roumanie": {
+      "text": "la Roumanie",
+      "src": "/lib/audio/vocabulaire/fle/ac135913ce9f36e8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JsF9iq0nIhvK8LI4cJXw",
+      "sha256": "ac135913ce9f36e8c7bba07c736e7f81fce2725526f55f6fd58d46ea949d5cb1",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "les Philippines": {
+      "text": "les Philippines",
+      "src": "/lib/audio/vocabulaire/fle/9cf8b120fee65a8e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LZP2yYjSV5a9KPvEFM94",
+      "sha256": "9cf8b120fee65a8e1f62932bc079a8cf7f443a380076620713722bce2ada9ec0",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le Soudan": {
+      "text": "le Soudan",
+      "src": "/lib/audio/vocabulaire/fle/d0ba54d08ac31631-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LhpJ7AffoQIzXpC5L3uo",
+      "sha256": "d0ba54d08ac3163141ee7eba3f2a33d62b15a40dea0d19ab9b16d7114dccc023",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Somalie": {
+      "text": "la Somalie",
+      "src": "/lib/audio/vocabulaire/fle/bdec0a90b7ccad2a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "v4Z12JbBeghaZRqhReGU",
+      "sha256": "bdec0a90b7ccad2a060199737114d4972f865fcd3927413cd57f4ae3c2394774",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la Syrie": {
+      "text": "la Syrie",
+      "src": "/lib/audio/vocabulaire/fle/cab15efe4df90e6a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xxwvcNv4zQCFtdIaB7ui",
+      "sha256": "cab15efe4df90e6aefbd51952b3d92538aea8e120f5b4f30625a39c0af9d8fb6",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
