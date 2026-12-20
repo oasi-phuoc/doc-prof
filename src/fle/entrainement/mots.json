@@ -99,5 +99,13 @@
   "en couple": ["Avec un partenaire dans sa vie", "Nous vivons ensemble, nous sommes ~."],
   "fiancé / fiancée": ["Qui a promis de se marier", "Il va se marier, il est ~."],
   "marié / mariée": ["Qui a un époux ou une épouse", "Il porte une alliance, il est ~."],
-  "divorcé / divorcée": ["Dont le mariage a pris fin par un divorce", "Son mariage est terminé, il est ~."]
+  "divorcé / divorcée": ["Dont le mariage a pris fin par un divorce", "Son mariage est terminé, il est ~."],
+  "les cheveux": ["Ils poussent sur la tête", "Je me lave les ~."],
+  "les yeux": ["Ils servent à voir", "Je ferme les ~ pour dormir."],
+  "l’épaule": ["Entre le cou et le bras", "Je porte le sac sur l’~."],
+  "la barbe": ["Poils qui poussent sur le menton", "Il se rase la ~."],
+  "la moustache": ["Poils au-dessus de la lèvre", "Il porte une ~ sous le nez."],
+  "le chignon": ["Cheveux attachés en boule", "Elle attache ses cheveux en ~."],
+  "le visage": ["Partie de la tête où se trouvent les yeux", "Je me lave le ~."],
+  "le nez": ["Il sert à sentir les odeurs", "Je respire par le ~."]
 }

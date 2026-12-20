@@ -126,3 +126,4 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | --- | ---: | ---: |
 | A1.1 · Faire connaissance | 3 | 17 |
 | A1.2 · Parler de sa famille | 3 | 17 |
+| A1.3 · Décrire une personne | 1 | 17 |
