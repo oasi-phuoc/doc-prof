@@ -46,5 +46,13 @@
       "Derrière": "/lib/images/fle/dossier/immeuble-derriere-l-arret.webp",
       "Loin de l’arrêt": "/lib/images/fle/dossier/immeuble-loin-de-l-arret.webp"
     }
+  },
+  "tcf-gram-co-gare-piste171-extrait-1": {
+    "enonce": "Comment est-ce que les personnes disent acheter leurs billets ?",
+    "images": {
+      "Sur l’application de la SNCF": "/lib/images/fle/dossier/claire-achete-billet-application-train.webp",
+      "Au guichet de la gare": "/lib/images/fle/dossier/claire-achete-billet-au-guichet.webp",
+      "Par téléphone": "/lib/images/fle/dossier/claire-reserve-billet-par-telephone.webp"
+    }
   }
 }

@@ -85,8 +85,6 @@ const everyday: Record<string, Text> = {
     [["Quand rentre la personne ?","Tard ce soir."],["À quelle heure se lève-t-elle ?","À 8 h."]], "Décris ton matin en trois étapes.", "Je me lève à sept heures. Je me lave. Je pars à huit heures."],
   'a1-l09': ["Journal de l’équipe", "Notre nouvelle collègue s’appelle Pia. Elle accueille les clients. Elle est calme et souriante. Son bureau est à droite.",
     [["Que fait Pia ?","Elle accueille les clients."],["Où est son bureau ?","À droite."]], "Présente une autre personne de l’équipe.", "Voilà Ahmed. Il est patient. Il travaille à l’accueil."],
-  'a1-l16': ["Billet de train", "Le train part de Sion à neuf heures. Il arrive à Lausanne à dix heures. Le billet est valable seulement ce matin.",
-    [["Où arrive le train ?","À Lausanne."],["Quand utiliser le billet ?","Ce matin."]], "Annonce ton arrivée et propose un lieu de rendez-vous.", "Je viens en train. J’arrive à dix heures. Attends-moi au café de la gare."],
   'a1-l17': ["Annonce de départ", "Le vol pour Bruxelles change de porte. Allez à la porte huit. Préparez votre passeport.",
     [["Quelle est la destination ?","Bruxelles."],["Quelle est la nouvelle porte ?","La porte 8."]], "Préviens la personne qui voyage avec toi.", "La porte a changé. Viens à la porte huit. Prends ton passeport."],
   'a1-l18': ["Carte de bienvenue", "Votre chambre est au premier étage. Le petit déjeuner est inclus. Il est servi au jardin de sept à neuf heures.",

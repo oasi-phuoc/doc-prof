@@ -41,6 +41,10 @@ const themes = [
     ["a1-l15", "Prendre le bon bus", "le bus", "le marché"],
     ["itineraire", "Indiquer un chemin à pied", "la rue", "la place"],
   ]],
+  ['16. Tu vas où ?', [
+    ["a1-l16", "Lire un horaire de train", "le train", "le wagon"],
+    ["billets", "Acheter un titre de transport", "le guichet de gare", "le tram"],
+  ]],
 ]
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] })
