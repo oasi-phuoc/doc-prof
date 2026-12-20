@@ -392,5 +392,19 @@
   "la carotte": ["Légume orange qui pousse dans la terre", "Je râpe une ~ orange."],
   "la pomme": ["Fruit rond qui pousse sur un pommier", "Je croque une ~ rouge."],
   "la fraise": ["Petit fruit rouge avec des graines à la surface", "Je décore le gâteau avec une ~."],
-  "la banane": ["Fruit jaune et courbé", "Je retire la peau de la ~."]
+  "la banane": ["Fruit jaune et courbé", "Je retire la peau de la ~."],
+  "la boulangerie": ["Magasin où on achète du pain", "J’achète une baguette à la ~."],
+  "le boulanger": ["Il fabrique le pain", "Le ~ sort le pain du four."],
+  "le beurre": ["Produit à base de crème que l’on tartine", "Je mets du ~ sur le pain."],
+  "la brioche": ["Pain très tendre avec du beurre et des œufs", "Au goûter, je mange une tranche de ~."],
+  "le pain au chocolat": ["Viennoiserie avec des barres de chocolat", "Je voudrais un ~ et deux croissants."],
+  "la tartelette": ["Petite tarte pour une seule personne", "Je choisis une ~ aux fraises."],
+  "la gaufre": ["Dessert à petits carrés cuits dans un moule", "Je mets du sucre sur ma ~ chaude."],
+  "le macaron": ["Petit gâteau rond à deux coques aux amandes", "Je choisis un ~ à la pistache."],
+  "le flan": ["Dessert tendre à base de lait et d’œufs", "Je prends un ~ au caramel."],
+  "le gâteau d’anniversaire": ["Dessert sur lequel on pose des bougies", "Je pose les bougies sur le ~."],
+  "la farine": ["Poudre de céréales pour faire du pain", "Je pèse un kilo de ~."],
+  "la balance de cuisine": ["Objet pour peser les ingrédients", "Je pèse le sucre avec la ~."],
+  "le batteur": ["Appareil pour battre les œufs", "Je monte les blancs en neige avec le ~ électrique."],
+  "la crème": ["Partie grasse du lait", "J’ajoute une cuillère de ~ fraîche."]
 }

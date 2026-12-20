@@ -50,3 +50,4 @@ Chaque ligne indique la plage des nombres de **formats distincts** obtenus dans 
 | A1.11 · C’est une collègue sérieuse. | 3 | 40–48 | 40–48 |
 | A1.12 · Ça me plaît ! | 6 | 36–46 | 43–47 |
 | A1.13 · Je suis végétarien ! | 3 | 46–48 | 46–48 |
+| A1.14 · Une tarte pour combien ? | 4 | 46–49 | 46–49 |

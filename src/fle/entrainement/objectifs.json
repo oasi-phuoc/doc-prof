@@ -43,5 +43,9 @@
   "tenue": {"goal": "Conjuguer porter et accorder la couleur", "changes": [["Je porte un pull vert.", "une jupe", "Je porte une jupe verte."], ["Tu portes des gants blancs.", "Elle", "Elle porte des gants blancs."]]},
   "a1-l11": {"goal": "Remplacer le partitif après une négation", "changes": [["Je mange du jambon.", "non", "Je ne mange pas de jambon."], ["Il ajoute de l’huile.", "non", "Il n’ajoute pas d’huile."]]},
   "boissons": {"goal": "Passer de avec à sans", "changes": [["Un café avec du sucre.", "sans", "Un café sans sucre."], ["Un thé sans lait.", "avec", "Un thé avec du lait."]]},
-  "marche": {"goal": "Exprimer la quantité avec de", "changes": [["Je prends trois tomates.", "un kilo", "Je prends un kilo de tomates."], ["Je veux des fraises.", "une barquette", "Je veux une barquette de fraises."]]}
+  "marche": {"goal": "Exprimer la quantité avec de", "changes": [["Je prends trois tomates.", "un kilo", "Je prends un kilo de tomates."], ["Je veux des fraises.", "une barquette", "Je veux une barquette de fraises."]]},
+  "a1-l12": {"goal": "Choisir au, à la ou aux", "changes": [["Un sandwich au poulet.", "tomate", "Un sandwich à la tomate."], ["Une tarte à la crème.", "pommes", "Une tarte aux pommes."]]},
+  "viennoiseries": {"goal": "Remplacer un nom par en et garder la quantité", "changes": [["Je prends deux croissants.", "en", "J’en prends deux."], ["Nous voulons trois brioches.", "en", "Nous en voulons trois."]]},
+  "patisseries": {"goal": "Conjuguer préférer", "changes": [["Je préfère le flan.", "Nous", "Nous préférons le flan."], ["Vous préférez les tartes.", "Tu", "Tu préfères les tartes."]]},
+  "recette": {"goal": "Élider de après une quantité", "changes": [["Un litre de lait.", "eau", "Un litre d’eau."], ["Un peu d’huile.", "crème", "Un peu de crème."]]}
 }
