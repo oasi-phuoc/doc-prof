@@ -2383,6 +2383,150 @@
       "levels": [
         "A1"
       ]
+    },
+    "une tête": {
+      "text": "une tête",
+      "src": "/lib/audio/vocabulaire/fle/a4bd6cb3154e94ff-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FGpeBogqbg24iNdWmmd4",
+      "sha256": "a4bd6cb3154e94ffcf7995d69a481d806626bfa88716496966bc4ff8a8f92534",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un œil": {
+      "text": "un œil",
+      "src": "/lib/audio/vocabulaire/fle/0f52df14f5c50ee3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LEaFHowpAMc2cv3qblbq",
+      "sha256": "0f52df14f5c50ee391a93e2e877f9961b5f2148cfee87fca02d9bfbe40c90ea9",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une joue": {
+      "text": "une joue",
+      "src": "/lib/audio/vocabulaire/fle/24f5d726e0b0f7a7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LqoUV5HpCTw2R2MMrDmI",
+      "sha256": "24f5d726e0b0f7a78a8c5784fc7cd542f7fa126cddb954f1f9c2b7732ba83b63",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une bouche": {
+      "text": "une bouche",
+      "src": "/lib/audio/vocabulaire/fle/42a75fd144c6ee87-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Qgr5pWeS5Ww0qv4WS7wg",
+      "sha256": "42a75fd144c6ee876660e569e71a37d61f4bda861e544ead8202d611a95a5846",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un menton": {
+      "text": "un menton",
+      "src": "/lib/audio/vocabulaire/fle/b5046aaa32e82ba5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RGhAEEaLOQxJsejyc46l",
+      "sha256": "b5046aaa32e82ba50d543bb8e240ce6b1b2a8f3cddb954759a699c9a5ff2c7e9",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une oreille": {
+      "text": "une oreille",
+      "src": "/lib/audio/vocabulaire/fle/80de1207773a18a8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SKYi6n6BD1BdOkT0KQ4L",
+      "sha256": "80de1207773a18a8392b741dd7eed826b9f317afd964eb158cb59747c29ccae6",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un chignon": {
+      "text": "un chignon",
+      "src": "/lib/audio/vocabulaire/fle/b1d700827f87e8c7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WI1gfPKSFsjLrzZ8Wqhn",
+      "sha256": "b1d700827f87e8c7d315ab5cf2a9e794e5d7ef536c46eaaa028706a5729eb2a7",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un visage": {
+      "text": "un visage",
+      "src": "/lib/audio/vocabulaire/fle/de6d8962085ae351-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XuppLdpqCwfPFlGQyBur",
+      "sha256": "de6d8962085ae351472341d45147eda0da5cc2bb95f11b14c09d952e304aef25",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un cou": {
+      "text": "un cou",
+      "src": "/lib/audio/vocabulaire/fle/d5fb11f37d8e06a4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZwngUxUS97SgcFOKKbhq",
+      "sha256": "d5fb11f37d8e06a4ff2def73c1e65018a3a7ce9474b734e2e2064fb68246a147",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un nez": {
+      "text": "un nez",
+      "src": "/lib/audio/vocabulaire/fle/bd616c8891a6a47f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dPwrCz1cDdeQbCLTQQrn",
+      "sha256": "bd616c8891a6a47ff4539edb0c9e849d4404a47be501e7d9595aff51bb5e017e",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
