@@ -1152,6 +1152,7 @@ test('Les activités complémentaires ouvrent le dossier du sous-thème correspo
   assert.equal(unitFor(dossierActivity('fle-a1-l18', 'gram-ex-e6-qcm-verbe')), 'chambre')
   assert.equal(unitFor(dossierActivity('fle-a1-l19', 'gram-ex-f4-curriculum-a')), 'meteo')
   assert.equal(unitFor(dossierActivity('fle-a1-l19', 'gram-ex-meteo-saisons-vocab-illustre')), 'saisons')
+  assert.equal(unitFor(dossierActivity('fle-a1-l20', 'gram-ex-co-lieux-culturels-vocab-illustre')), 'lieuxCulturels')
   assert.equal(unitFor(dossierActivity('fle-a1-l06', 'gram-parcours-reglement-immeuble-a1')), 'a1-l06')
 })
 
@@ -1163,6 +1164,33 @@ test('A1.8 ouvre le dossier correspondant aux exercices de fréquence, de toilet
     ['gram-ex-e5-curriculum-o', 'tempsJournee'],
   ]) {
     assert.equal(unitFor(dossierActivity('fle-a1-l08', id)), unit)
+  }
+})
+
+test('A1.15 à A1.20 · chaque parcours propose une situation, un dialogue et quatre questions pratiques', () => {
+  const { intro } = load(root + '/src/fle/dossier/debut')
+  const { tasks } = load(root + '/src/fle/dossier/pratique')
+  const topics = {
+    'fle-a1-l15': ['a1-l15', 'itineraire', 'lieuxVille'],
+    'fle-a1-l16': ['a1-l16', 'billets', 'voiture', 'autocar'],
+    'fle-a1-l17': ['a1-l17', 'bagages', 'formalites'],
+    'fle-a1-l18': ['a1-l18', 'pension', 'chambre', 'paysages'],
+    'fle-a1-l19': ['a1-l19', 'meteo', 'saisons'],
+    'fle-a1-l20': ['a1-l20', 'musees', 'lieuxCulturels', 'artistes'],
+  }
+  const dialogues = new Set()
+  for (const [topic, units] of Object.entries(topics)) {
+    assert.deepEqual(thematicUnits[topic], units)
+    for (const unit of units) {
+      const { dialogue } = intro[unit]
+      assert.ok(dialogue.length >= 10 && dialogue.length <= 16, unit)
+      assert.ok(!dialogues.has(dialogue.join(' ')), unit)
+      dialogues.add(dialogue.join(' '))
+      const { document, questions } = tasks[unit]
+      assert.ok(document.length > 1 && document.every(row => row.length === document[0].length), unit)
+      assert.equal(questions.length, 4, unit)
+      assert.ok(questions.every(([prompt, answer]) => prompt.trim() && answer.trim()), unit)
+    }
   }
 })
 
@@ -1185,7 +1213,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.equal(activity.category, 'Vocabulaire')
       }
       const words = vocabulary(lesson, unit)
-      const application = ['fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18','fle-a1-l19'].includes(topic)
+      const application = ['fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18','fle-a1-l19','fle-a1-l20'].includes(topic)
       const { cards, title } = themeFor(unit)
       for (const card of cards) {
         assert.match(card.image, /\.webp$/)
@@ -1200,7 +1228,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.ok(fs.statSync(root + '/public' + src).size > 500, src)
       }
       if (content.dialogue) {
-        assert.equal(content.dialogue.length, 10)
+        assert.ok(content.dialogue.length >= 10 && content.dialogue.length <= 16, unit)
         assert.ok(content.dialogue.every(line => line.trim().length > 0))
       }
       assert.equal(content.practice.length, 4)

@@ -91,11 +91,11 @@ Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dos
 | A1.17 | Vérifier un vol · À, en, au ou aux | Enregistrer et retrouver ses bagages · Dire d’où l’on vient<br>Préparer ses documents de voyage |
 | A1.18 | Réserver une chambre · Demander où | Choisir une formule de séjour · Où et quand prendre les repas<br>Décrire la chambre<br>Explorer les paysages suisses |
 | A1.19 | Proposer une activité sportive · Faire du, de la ou de l’ | Adapter une sortie à la météo · Dire le temps qu’il fait<br>Choisir une activité selon la saison |
-| A1.20 | Inviter à un spectacle · Montrer avec ce, cet, cette et ces | Organiser une visite au musée · Désigner une œuvre ou une visite |
+| A1.20 | Inviter à un spectacle · Montrer avec ce, cet, cette et ces | Organiser une visite au musée · Désigner une œuvre ou une visite<br>Trouver le lieu de la sortie<br>Rencontrer les artistes |
 
 Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes proviennent de la banque TCF. Pour 19 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
-Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6, A1.7 et A1.8 en ont chacune cinq. Les 85 parcours proposent 170 lectures et 140 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre les 20 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a quatre. A1.6, A1.7 et A1.8 en ont chacune cinq. Les 87 parcours proposent 174 lectures et 144 enregistrements existants de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 

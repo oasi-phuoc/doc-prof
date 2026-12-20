@@ -475,6 +475,26 @@
       "/lib/audio/tcf/co/vie-quotidienne/bonjour-voudrais-huit-billets.mp3"
     ]
   ],
+  "lieuxCulturels": [
+    [
+      "tcf-ss-a1-s37-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/alors-va-cinema-ou.mp3"
+    ],
+    [
+      "delf-a1-2022-co-ex1-10",
+      "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_10-3.mp3"
+    ]
+  ],
+  "artistes": [
+    [
+      "tcf-reussir-delf-a1-49-01",
+      "/lib/audio/tcf/co/reussir-delf-a1/le-concert-de-calogero-au-bataclan.mp3"
+    ],
+    [
+      "tcf-gram-co-lieux-culturels-piste224-extrait-1",
+      "/lib/audio/grammaire/co/lieux-culturels/piste224.mp3"
+    ]
+  ],
   "a2-l01": [
     [
       "tcf-gram-co-faire-achats-a2-piste_001-extrait-1",

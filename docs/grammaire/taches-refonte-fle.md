@@ -2,7 +2,7 @@
 
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Priorité** — Terminer les dossiers ouverts du niveau A1 avant de passer aux sous-thèmes A2.
+**Priorité** — Terminer les dossiers ouverts du niveau A1 avant de passer aux sous-thèmes A2. Pour les leçons déjà commencées, conserver les situations existantes et compléter les thèmes manquants.
 
 Les 44 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
 
@@ -29,7 +29,24 @@ Les [dossiers en situation](dossiers-fle.md) réutilisent la banque TCF. Les cas
 - [x] **A1.17 · J’ai un vol pour Bruxelles.** — Voyage et formalités · Objets du voyage · Aéroport
 - [x] **A1.18 · On voudrait réserver pour 2 nuits.** — Hôtel et camping · Équipement d’une chambre · Paysage et nature
 - [x] **A1.19 · Il fait beau, on fait du vélo !** — Sports · Météo · Saisons
-- [ ] **A1.20 · On va voir ce spectacle ?** — Lieux culturels · Activités culturelles · Artistes
+- [x] **A1.20 · On va voir ce spectacle ?** — Lieux culturels · Activités culturelles · Artistes
+
+### Pour reprendre les leçons ouvertes
+
+| Leçon | Point de départ | Travail à poursuivre |
+| --- | --- | --- |
+| A1.9 | Dossier général | Séparer les outils de bureau, les échanges entre collègues et la découverte de l’entreprise. |
+| A1.10 | Essayer un vêtement et choisir un cadeau | Isoler les couleurs et les matières. Distinguer les vêtements des accessoires. |
+| A1.11 | Commander un plat et choisir une boisson | Ajouter les fruits et légumes. Vérifier que la lecture du menu et les boissons ont chacune leurs exercices. |
+| A1.12 | Acheter à la boulangerie et préparer un gâteau | Séparer le pain et les sandwichs, les viennoiseries et les pâtisseries. Conserver le travail sur les quantités. |
+| A1.13 | Expliquer une douleur et déplacer un rendez-vous | Relier les ressources sur le corps aux symptômes, puis distinguer les professionnels et les centres de soins. |
+| A1.14 | Retirer une commande et trouver la pharmacie de garde | Compléter les documents à présenter, le choix des produits et les situations de blessure. |
+
+### Bilan des leçons A1.15 à A1.20
+
+Les six leçons proposent 21 dossiers, dont 9 nouveaux parcours et 12 situations complétées. Chaque dossier comprend une page de mise en pratique avec quatre questions, un dialogue de dix répliques dans le corrigé et deux lectures indépendantes. Les 39 écoutes sont des extraits existants du TCF. Les dialogues écrits restent distincts de ces enregistrements.
+
+Les contrôles dans le générateur ont porté sur les 21 parcours, les deux niveaux de lecture, la modification du lexique et les pages de vocabulaire à imprimer. Les 39 extraits et 158 fichiers de prononciation distincts se décodent correctement. L’écoute pédagogique intégrale et le contrôle sur papier restent à faire.
 
 ## A2 · Après les dossiers A1
 

@@ -74,6 +74,8 @@ const themes = [
   ['20. On va voir ce spectacle ?', [
     ["a1-l20", "Inviter à un spectacle", "le concert", "la danse"],
     ["musees", "Organiser une visite au musée", "le musée", "le dessin"],
+    ['lieuxCulturels', 'Trouver le lieu de la sortie', 'le cinéma', 'le cinéma en plein air'],
+    ['artistes', 'Rencontrer les artistes', 'la chanteuse', 'l’actrice'],
   ]],
 ]
 const url = process.env.GRAMMAR_TEST_URL ?? 'http://127.0.0.1:5183'
@@ -132,7 +134,7 @@ try {
       await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
       await click('Générer')
       await step('bilan').first().waitFor()
-      const application = [6, 7, 8, 15, 16, 17, 18, 19].includes(parseInt(lesson, 10))
+      const application = [6, 7, 8, 15, 16, 17, 18, 19, 20].includes(parseInt(lesson, 10))
       assert.equal(await sheets.count(), application ? 12 : 11)
       assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
       await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))

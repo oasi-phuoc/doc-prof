@@ -80,6 +80,9 @@ export function dossierActivity(topic: string, id: string) {
     if (id === 'gram-ex-f4-curriculum-a') return fleActivity(topic + '-meteoWords')
     if (id === 'gram-ex-meteo-saisons-vocab-illustre') return fleActivity(topic + '-saisonsWords')
   }
+  if (topic === 'fle-a1-l20') {
+    if (id === 'gram-ex-co-lieux-culturels-vocab-illustre') return fleActivity(topic + '-lieuxCulturelsWords')
+  }
   return fleTypes.find(type => type.topic === topic)
 }
 

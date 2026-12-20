@@ -1363,6 +1363,8 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **Les sorties culturelles** · `a1-l20` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 125–130 · [Guide, p. 60–62](programme-fle-guides.pdf#page=60) · [Situation, p. 20](fiches-fle-eleves.pdf#page=20)
 
+**Dossiers disponibles** — Inviter à un spectacle · Organiser une visite au musée · Trouver le lieu de la sortie · Rencontrer les artistes.
+
 **Présentation** — Un groupe souhaite voir un spectacle. Une seule séance a encore des places.
 
 #### Guide pédagogique · S’inscrire à une sortie culturelle
