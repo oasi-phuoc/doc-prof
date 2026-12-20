@@ -4968,6 +4968,152 @@
       "levels": [
         "A1"
       ]
+    },
+    "une chaise": {
+      "text": "une chaise",
+      "src": "/lib/audio/vocabulaire/fle/07cce4a645bfa1d3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1Kz2aNya2oA12ZhioTNA",
+      "sha256": "07cce4a645bfa1d38cbfccabd79616cb99afe1fcebda4f22c56be269624d9c34",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un crayon": {
+      "text": "un crayon",
+      "src": "/lib/audio/vocabulaire/fle/9c1e1945942a72b9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8QVYRVUi3sPL7NLpKjJg",
+      "sha256": "9c1e1945942a72b9ac7ec50790664077a250ad12aa9e1b525f9bd7bd523ec54e",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une trousse": {
+      "text": "une trousse",
+      "src": "/lib/audio/vocabulaire/fle/61524affd0b4d931-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8p1PS6xViQyjc9a4xk17",
+      "sha256": "61524affd0b4d9310ede599489a99326b79998e3c73f0f73b30797decbb4c2a5",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une université": {
+      "text": "une université",
+      "src": "/lib/audio/vocabulaire/fle/7addc61e0d3bc8ee-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "BeUowowKhJicNVMPNY1M",
+      "sha256": "7addc61e0d3bc8ee295520460d3c4c1c69e3e82d5e30dd98ec543287bd8c7e5a",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un emploi du temps": {
+      "text": "un emploi du temps",
+      "src": "/lib/audio/vocabulaire/fle/1861b1ba60efe25c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "L2WO7vyz57Cfqtke39bY",
+      "sha256": "1861b1ba60efe25c5299a1d020ec2b45236a0751a7e90423b2c6247cf2684582",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un casier": {
+      "text": "un casier",
+      "src": "/lib/audio/vocabulaire/fle/f41984fbfda3a9a8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "hRXvbxlAWClww6sBbot4",
+      "sha256": "f41984fbfda3a9a8b19f59d24a4ad0d8f8d87ce98dfc9977b7fea9e606d9153c",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une gomme": {
+      "text": "une gomme",
+      "src": "/lib/audio/vocabulaire/fle/f8aaa3fa5709942a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pyacWXUtht9HgQhq13PN",
+      "sha256": "f8aaa3fa5709942ac2b16cc53a2de93db264789369b25d23ec9678892c655975",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "midi": {
+      "text": "midi",
+      "src": "/lib/audio/vocabulaire/fle/bfe3951fe356a420-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "uqR5Am0er3RpIX6Ho1MZ",
+      "sha256": "bfe3951fe356a42040276f92012d8e2e065438fbd452c8d454c6772acad3f00b",
+      "credits": 4,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une école": {
+      "text": "une école",
+      "src": "/lib/audio/vocabulaire/fle/6301a40ead051f31-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yXnFwRUZ3jGwcovV8LAP",
+      "sha256": "6301a40ead051f3160408211206ea67101924aeccfc6fa3fe853c1e4d2fe1b1d",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un tableau blanc": {
+      "text": "un tableau blanc",
+      "src": "/lib/audio/vocabulaire/fle/63e1cc81002fa668-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "z5kO2rjJbzjdf2JojriB",
+      "sha256": "63e1cc81002fa6689b4d9f4cac3c2bd69030350d14232307568903deb03766fd",
+      "credits": 16,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
