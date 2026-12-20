@@ -2241,6 +2241,148 @@
       "levels": [
         "A1"
       ]
+    },
+    "fiancé / fiancée": {
+      "text": "fiancé",
+      "src": "/lib/audio/vocabulaire/fle/4a149069ad284bd6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Fl3XjIsDP4dEENP9ZmKs",
+      "sha256": "4a149069ad284bd669f0481f445cc469b381fc1d88a915e5d3c8d0319b0d0abe",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des yeux": {
+      "text": "des yeux",
+      "src": "/lib/audio/vocabulaire/fle/1c553521434a95da-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LJi8lJJJDvFfmSxOQBP1",
+      "sha256": "1c553521434a95daf5a8b030e700fc2c7010657655a1ce2eff5ea6291909c59f",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "des cheveux": {
+      "text": "des cheveux",
+      "src": "/lib/audio/vocabulaire/fle/eb392c1ba0b018fa-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Qa1jPR0RBVYsRd6DkGSt",
+      "sha256": "eb392c1ba0b018fa97938f24220f7947b5da79617f68ba3bd46d73c0b0c7b455",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une épaule": {
+      "text": "une épaule",
+      "src": "/lib/audio/vocabulaire/fle/e68c8715c8d8da2c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TtjqPCQLnkk1KHyO0pYx",
+      "sha256": "e68c8715c8d8da2c94d3c94e0a073b78919b700bc8f0a0a5340af56dea33104f",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une moustache": {
+      "text": "une moustache",
+      "src": "/lib/audio/vocabulaire/fle/413da451f2c53b20-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XeTQVZedpD39BPxhi1bw",
+      "sha256": "413da451f2c53b20ba9dd577a074043a6f2bfc700af86a9f9faba03110c883a0",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "divorcé / divorcée": {
+      "text": "divorcé",
+      "src": "/lib/audio/vocabulaire/fle/4a1b95f4169970f5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dQkZ1IuSa8H0Dcm9KuH4",
+      "sha256": "4a1b95f4169970f5c7f021fe50e2ce44ed295176f2d389b205083a3853ba5d85",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "marié / mariée": {
+      "text": "marié",
+      "src": "/lib/audio/vocabulaire/fle/56b1bd0b61a7e487-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "egZkMloXoRJGlr4FFnlg",
+      "sha256": "56b1bd0b61a7e48700dde8efde04f88e066456e86d881efdd2e617d3b2cb3d76",
+      "credits": 5,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une barbe": {
+      "text": "une barbe",
+      "src": "/lib/audio/vocabulaire/fle/0e90c67ded7861d9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ldWtMf5mumklLMCSK8mn",
+      "sha256": "0e90c67ded7861d95bcef2286512e9e54981b31bd9570c9b5b91b696069c2275",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des alliances": {
+      "text": "des alliances",
+      "src": "/lib/audio/vocabulaire/fle/64c987c95ca3d12a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ldwGjQzkWqdhUPhLVXzp",
+      "sha256": "64c987c95ca3d12a27d013729011c0bde7549e786cac24e1765be2499ad981a9",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "en couple": {
+      "text": "en couple",
+      "src": "/lib/audio/vocabulaire/fle/30063d2713b139cc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "sXEKaSQfEAaafGPpTukv",
+      "sha256": "30063d2713b139cc42deba2ef3e7c9075ec23fcc46d5e916e26376aa419ca685",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
