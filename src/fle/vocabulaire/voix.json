@@ -3389,6 +3389,149 @@
         "A1",
         "A2"
       ]
+    },
+    "une tartelette": {
+      "text": "une tartelette",
+      "src": "/lib/audio/vocabulaire/fle/aaa47c7b950b4935-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8gA46yigwEMHfajb8oAx",
+      "sha256": "aaa47c7b950b4935843bfbdee4e50d203c82f4ed6d3f7ea2e928091cd77d763d",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une tomate": {
+      "text": "une tomate",
+      "src": "/lib/audio/vocabulaire/fle/fb3ff6506e7b5869-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DiKXilPEzkiG32sKeCCp",
+      "sha256": "fb3ff6506e7b5869180bd3b4c77bc8e9946a3303f561ad1d2728cfc4c114efbb",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une ville": {
+      "text": "une ville",
+      "src": "/lib/audio/vocabulaire/fle/1e5a1ba124a9e3b8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "EcYgJclu3epCyUupZLJ5",
+      "sha256": "1e5a1ba124a9e3b8fbf326411e43eb88de7d13fd377394d3c05aa933fbca474c",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un village": {
+      "text": "un village",
+      "src": "/lib/audio/vocabulaire/fle/9f0d4cdcdcdddf40-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "InKw5lWaoLaxgugfWM2U",
+      "sha256": "9f0d4cdcdcdddf408bdc70fe630a3377407d0d50433a45b25e4137ae8e326bdd",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un étage": {
+      "text": "un étage",
+      "src": "/lib/audio/vocabulaire/fle/e7fda7521121db94-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Jy6qui02CHm6PMw5GiBx",
+      "sha256": "e7fda7521121db94069e6ec26967ec86b5edc871ed1422dadee7f348c94142e6",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une sonnette": {
+      "text": "une sonnette",
+      "src": "/lib/audio/vocabulaire/fle/d20172334f727ffc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KgNmEJnscEPCm1bj0MXp",
+      "sha256": "d20172334f727ffc7719737c731fbca484648fa3c401239261f083e6b22dc12c",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une carafe": {
+      "text": "une carafe",
+      "src": "/lib/audio/vocabulaire/fle/1b754acd28104871-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KrRTE6M8Fy6yCko9fLC4",
+      "sha256": "1b754acd2810487195a97f54c2a557d473330b61ba13f874b1786503c79ead23",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le fromage de chèvre": {
+      "text": "le fromage de chèvre",
+      "src": "/lib/audio/vocabulaire/fle/9276a8bec6ba357a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OBMc505hV6HnokHwmldr",
+      "sha256": "9276a8bec6ba357a122c170abb8b291a9e64175adabcd4b8d70b58cf49810fad",
+      "credits": 20,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un colis": {
+      "text": "un colis",
+      "src": "/lib/audio/vocabulaire/fle/3c3259c156535d97-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OyF2tyhNlqvdtog3vdSf",
+      "sha256": "3c3259c156535d9754bd5f5006c221bd4ee0c6436b6ae7024f9751b6f83ea397",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une rue": {
+      "text": "une rue",
+      "src": "/lib/audio/vocabulaire/fle/c218dc286001fdde-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tPMMjvPtBrwrovbQ75E1",
+      "sha256": "c218dc286001fdde743376cbc176c5e8f77152d96e6f8ae168133b4504697295",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
