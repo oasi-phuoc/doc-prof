@@ -41,6 +41,15 @@ test('CE A1 · 25 lectures indépendantes, sans modifier les supports des autres
 })
 
 test('CE A1 · déceler les reprises de scénario même si les noms et les nombres changent',()=>{
+  const prompts=new Set(), titles=new Set()
+  for(const [,bank] of readings) for(const [title,,, ...questions] of bank) {
+    assert.ok(!titles.has(title),title)
+    titles.add(title)
+    for(const [prompt] of questions){
+      assert.ok(!prompts.has(prompt),prompt)
+      prompts.add(prompt)
+    }
+  }
   const seen=[]
   for(const [,bank] of readings) for(const r of bank) for(const version of [1,2]){
     const words=r[version].replace(/\p{Lu}\p{L}*|\d+/gu,'#').toLowerCase().match(/[\p{L}#]+/gu)

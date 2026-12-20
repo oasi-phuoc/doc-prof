@@ -6,7 +6,7 @@ export const nationalites: Lecture[] = [
     "Au café, Paolo dit « Je suis italien. Je viens de Rome. Je cherche une personne pour parler français. » Une femme lui répond « Moi, c’est Inès. Je viens de Belgique. Cette chaise est libre ! »",
     "Il reste une place à la table d’Inès, une jeune femme de Belgique. Paolo, un Italien de Rome, arrive avec son dictionnaire. Il se présente en italien. « Vous voulez pratiquer le français ? Pour parler français, asseyez-vous ici. À la table du fond, on parle anglais. » Paolo range son livre et s’assoit près d’Inès.",
     ["De quel pays vient Paolo ?", "Paolo vient d’Italie.", "l’Italie", "le Portugal", "l’Espagne"],
-    ["Quelle langue veut-il pratiquer ?", "Il veut pratiquer le français.", "Le français.", "L’anglais.", "L’italien."],
+    ["Quelle langue Paolo veut-il pratiquer ?", "Il veut pratiquer le français.", "Le français.", "L’anglais.", "L’italien."],
     ["D’où vient Inès ?", "Inès vient de Belgique.", "la Belgique", "la France", "la Suisse"],
     ["Qui propose une place ?", "Inès propose une place.", "Inès.", "Paolo.", "Le serveur."],
     ["Comment Paolo complète-t-il « Je … italien » ?", "Paolo dit « Je suis italien ».", "suis", "es", "sommes"],
