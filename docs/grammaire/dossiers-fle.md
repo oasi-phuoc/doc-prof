@@ -16,42 +16,41 @@
 | Les nationalités | Pays, langue, nationalité et pays voisins de la Suisse | Être et l’accord de la nationalité | Choisir une table au café des langues |
 | Les métiers | Six personnes au travail et leurs gestes | Rappel d’être, métier sans article et présentation avec c’est | Trouver la personne qui peut rendre un service |
 
-Dans **FLE A1 → 2. C’est qui ?**, choisir l’un des trois parcours ci-dessous. La banque de Santé **Parties du visage** reste accessible dans les activités individuelles. Les portraits de Mila et de ses proches restent disponibles dans les pages illustrées de la leçon.
+Les leçons A1.2 à A1.5 séparent la famille, le portrait, les repères dans le temps et les invitations. Chaque ligne ci-dessous correspond à un choix du générateur.
 
-| Sous-thème A1.2 | Situation et lexique | Point de langue | Tâche finale |
-| --- | --- | --- | --- |
-| La famille | Photo, parents, grands-parents, frère et sœur | Mon, ma, mes | Présenter des proches et leur lien avec soi |
-| Le portrait | Traits du visage et signes distinctifs | Être, avoir et porter | Demander des indices pour reconnaître quelqu’un à la gare |
-| Les vêtements et les accessoires | Sac oublié au vestiaire, vêtements et couleurs | Porter et l’accord des couleurs | Décrire le contenu d’un sac pour le récupérer |
+| Leçon | Sous-thème | Tâche pratique |
+| --- | --- | --- |
+| A1.2 · Parler de sa famille | La famille | Présenter ses proches sur une photo avec mon, ma, mes. |
+| A1.2 | La situation familiale | Présenter la situation familiale d’une personne. |
+| A1.2 | La famille élargie | Retrouver les liens de parenté sur un arbre. |
+| A1.3 · Décrire une personne | Le portrait physique | Donner des indices pour reconnaître quelqu’un à la gare. |
+| A1.4 · Le temps | Les jours, les mois et les années | Trouver un jour libre et reporter une fête. |
+| A1.4 | Les quatre saisons | Situer une activité dans l’année. |
+| A1.4 | Lire l’heure sur un cadran | Vérifier l’heure d’un rendez-vous. |
+| A1.5 · Les invitations | Les invitations | Distinguer un accord, un refus et une réponse en attente. |
+| A1.5 | Le buffet | Répartir les plats et les boissons entre les invités. |
 
-Dans **FLE A1 → 3. Je vous invite.**, partir d’une fête à organiser. Les quatre sous-thèmes peuvent être travaillés séparément. Les six mots de départ donnent un dossier de douze pages. Chaque sous-thème propose deux écoutes au choix.
+Le dossier sur les vêtements et les accessoires est en A1.12. Les activités Santé sur le visage et le corps se trouvent en A1.15.
 
-| Sous-thème A1.3 | Situation et lexique | Point de langue | Tâche pratique |
-| --- | --- | --- | --- |
-| Les jours et la date | Trouver un jour libre en commun | Travailler au présent et dire la date | Compléter un calendrier et reporter une fête |
-| L’heure du rendez-vous | Arriver avant le début du spectacle | Il est… et rendez-vous à… | Lire les deux aiguilles sur quatre cadrans |
-| Le buffet | Proposer un plat ou une boisson | Apporter et partager au présent | Classer les produits et compléter le buffet |
-| Les invitations | Remercier, accepter ou proposer une autre date | Ne… pas et n’… pas | Distinguer un accord, un refus et une réponse en attente |
+Dans **FLE A1 → 6. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les six mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Quand vous modifiez la liste, les activités de vocabulaire s’adaptent aux mots choisis.
 
-Dans **FLE A1 → 4. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les six mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Quand vous modifiez la liste, les activités de vocabulaire s’adaptent aux mots choisis.
-
-| Sous-thème A1.4 | Situation et lexique | Point de langue | Tâche pratique |
+| Sous-thème A1.6 | Situation et lexique | Point de langue | Tâche pratique |
 | --- | --- | --- | --- |
 | L’adresse | Livraison, courrier, rue et localité | Introduire un nom et le reprendre | Remettre une adresse suisse dans l’ordre et vérifier le code postal |
 | Les types de logement | Recherche de logement et demande de visite | Un, une, des | Comparer trois annonces avec un budget et un besoin précis |
 | Les pièces et l’extérieur | Visite d’un appartement | Le, la, l’, les | Légender six espaces sur un plan et se repérer grâce aux meubles |
 
-Dans **FLE A1 → 5. Ça ne marche pas !**, partir de ce que la personne observe. Montrer une photo, faire nommer le problème, puis simuler l’appel. Chaque dossier comprend douze pages avec le lexique initial et laisse le choix entre deux pistes TCF.
+Dans **FLE A1 → 7. Ça ne marche pas !**, partir de ce que la personne observe. Montrer une photo, faire nommer le problème, puis simuler l’appel. Chaque dossier comprend douze pages avec le lexique initial et laisse le choix entre deux pistes TCF.
 
-| Sous-thème A1.5 | Situation et lexique | Point de langue | Tâche pratique |
+| Sous-thème A1.7 | Situation et lexique | Point de langue | Tâche pratique |
 | --- | --- | --- | --- |
 | Les appareils de la maison | Dire à quoi sert une machine et ce qui ne fonctionne plus | Pouvoir et infinitif | Identifier six appareils à partir de messages |
 | Les réparateurs | Identifier la personne à contacter | Venir au présent | Lire un planning et confirmer le métier et l’heure |
 | Les pannes et les problèmes domestiques | Décrire une fuite, une panne de courant ou un problème de serrure | Prendre rendez-vous et prendre note | Remettre un appel à la régie dans l’ordre et noter le rendez-vous |
 
-Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
+Dans **FLE A1 → 8. Respectons notre immeuble !**, chaque sous-thème propose six cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
 
-| Sous-thème A1.6 | Situation et lexique | Point de langue | Tâche finale |
+| Sous-thème A1.8 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
 | L’immeuble | Arrivée à vélo et courrier | Impératif avec vous | Guider une voisine jusqu’au local et à sa boîte |
 | Les qualités des voisins | Rencontre dans le hall, gestes et qualités | Il est, elle est, sois, soyez | Décrire une personne à partir d’un geste |
@@ -59,9 +58,9 @@ Dans **FLE A1 → 6. Respectons notre immeuble !**, chaque sous-thème propose s
 | Les animaux domestiques | Promenade et garde des animaux | Permission et interdiction | Expliquer un passage autorisé et une précaution |
 | Les règles de la classe | Premier cours et prise de parole | Impératif avec tu, vous et nous | Adapter deux consignes à un élève puis au groupe |
 
-Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de l’élève. La page pratique propose de lire un emploi du temps, de repérer les lieux sur un plan, de vérifier sa trousse, de comparer des devoirs avec un agenda ou de remplir une demande de carte. Chaque dossier propose deux écoutes au choix. Dans le dernier, l’élève doit distinguer l’heure proposée au début de la conversation de celle qui est finalement convenue.
+Dans **FLE A1 → 9. Le cours commence à quelle heure ?**, choisir le besoin de l’élève. La page pratique propose de lire un emploi du temps, de repérer les lieux sur un plan, de vérifier sa trousse, de comparer des devoirs avec un agenda ou de remplir une demande de carte. Chaque dossier propose deux écoutes au choix. Dans le dernier, l’élève doit distinguer l’heure proposée au début de la conversation de celle qui est finalement convenue.
 
-| Sous-thème A1.7 | Situation et lexique | Point de langue | Tâche finale |
+| Sous-thème A1.9 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
 | Les cours et les horaires | Deux messages contradictoires sur un cours | Quand, à quelle heure, combien de temps | Confirmer le cours et fixer un rendez-vous |
 | Se repérer dans l’école | Lieux et trajet sur le campus | Où, à quel étage, comment | Guider un camarade malgré une entrée fermée |
@@ -69,9 +68,9 @@ Dans **FLE A1 → 7. Le cours commence à quelle heure ?**, choisir le besoin de
 | Les devoirs et les examens | Cours manqué et révisions | Qui, quoi, pour quand | Vérifier le devoir et organiser une révision |
 | L’inscription et la carte d’étudiant | Demande au secrétariat et retrait de carte | Combien, où, quand, comment | Confirmer le jour, l’heure et le lieu de retrait |
 
-Dans **FLE A1 → 8. Je me couche tôt.**, choisir un sous-thème selon la tâche à réaliser. En binômes, faire comparer les réponses et changer un horaire, un objet ou un rôle pour rejouer la scène sans modèle.
+Dans **FLE A1 → 10. Je me couche tôt.**, choisir un sous-thème selon la tâche à réaliser. En binômes, faire comparer les réponses et changer un horaire, un objet ou un rôle pour rejouer la scène sans modèle.
 
-| Sous-thème A1.8 | Situation et lexique | Point de langue | Tâche pratique |
+| Sous-thème A1.10 | Situation et lexique | Point de langue | Tâche pratique |
 | --- | --- | --- | --- |
 | Les moments de la journée | Deux élèves comparent leurs horaires | D’abord, ensuite, puis, enfin | Repérer une heure libre en commun et proposer un rendez-vous |
 | Les habitudes du matin et du soir | Un réveil et des gestes à remettre dans l’ordre | Je me lève, tu te lèves, elle se lève | Reconstituer la journée de Jo et proposer un conseil pour partir à temps |
@@ -79,29 +78,31 @@ Dans **FLE A1 → 8. Je me couche tôt.**, choisir un sous-thème selon la tâch
 | Les trois repas | Deux menus à Sion et à Lyon | Déjeuner, dîner et souper selon le lieu | Comparer les heures et demander une précision sur une invitation |
 | Les activités du quotidien | Préparatifs avant l’arrivée des invités | Toujours, souvent, parfois, ne… jamais | Répartir les tâches selon les heures de présence et expliquer leur ordre |
 
-Les quinze dossiers A1.6, A1.7 et A1.8 font chacun douze pages avec le lexique de départ. Les activités de vocabulaire suivent les modifications de la liste. **Rétablir le lexique** rétablit les mots de départ.
+Les quinze dossiers A1.8, A1.9 et A1.10 font chacun douze pages avec le lexique de départ. Les activités de vocabulaire suivent les modifications de la liste. **Rétablir le lexique** rétablit les mots de départ.
 
-Pour **A1.10 à A1.20**, choisir l’une des situations de la leçon. Chaque dossier propose six cartes de départ et une réserve de mots, deux lectures de difficulté progressive et un dialogue de dix répliques dans le corrigé de production orale. Les activités Santé restent accessibles séparément.
+Pour **A1.12 à A1.24**, choisir le dossier de la situation à travailler.
 
-| Leçon | Premier sous-thème et point de langue | Autres sous-thèmes et points de langue |
+| Leçon | Dossiers disponibles | Points de langue |
 | --- | --- | --- |
-| A1.10 | Essayer un vêtement · Demander poliment | Choisir un cadeau · Demander le prix et la couleur |
-| A1.11 | Commander un plat sans viande · Du, de la, de l’ ou de | Choisir une boisson · Avec ou sans |
-| A1.12 | Le pain et les sandwichs · Au fromage ou à la tomate ? | Préparer une recette, choisir des pâtisseries ou des viennoiseries |
-| A1.13 | Dire où on a mal · Avoir mal au, à la, à l’, aux | Déplacer un rendez-vous médical · Proposer un autre moment |
-| A1.14 | Retirer une commande · Il faut et l’infinitif | Trouver la pharmacie de garde · Devoir pour demander son chemin |
-| A1.15 | Prendre le bon bus · Aller à un endroit | Indiquer un chemin à pied · Pour guider quelqu’un<br>Les lieux en ville |
-| A1.16 | Lire un horaire de train · Quel ou quelle | Acheter un titre de transport · Poser une question sur le billet<br>Partager un trajet en voiture<br>Partir en car |
-| A1.17 | Vérifier un vol · À, en, au ou aux | Enregistrer et retrouver ses bagages · Dire d’où l’on vient<br>Préparer ses documents de voyage |
-| A1.18 | Réserver une chambre · Demander où | Choisir une formule de séjour · Où et quand prendre les repas<br>Décrire la chambre<br>Explorer les paysages suisses |
-| A1.19 | Proposer une activité sportive · Faire du, de la ou de l’ | Adapter une sortie à la météo · Dire le temps qu’il fait<br>Choisir une activité selon la saison |
-| A1.20 | Inviter à un spectacle · Montrer avec ce, cet, cette et ces | Organiser une visite au musée · Désigner une œuvre ou une visite<br>Trouver le lieu de la sortie<br>Rencontrer les artistes |
+| A1.12 · Ça me plaît ! | Essayer un vêtement · Choisir un cadeau · Choisir une couleur · Les accessoires · Les matières · Les vêtements et les accessoires | Demander poliment, demander le prix et la couleur |
+| A1.13 · Je suis végétarien ! | Commander un plat sans viande · Choisir une boisson · Les fruits et les légumes | Du, de la, de l’ ou de · Avec ou sans |
+| A1.14 · Une tarte pour combien ? | Le pain et les sandwichs · Préparer un gâteau · Les pâtisseries · Les viennoiseries | Au fromage ou à la tomate ? · Exprimer une quantité |
+| A1.15 · Mon corps | Les parties du corps · Les parties du visage | Nommer et montrer les parties du corps |
+| A1.16 · Chez le médecin | Dire où on a mal · Déplacer un rendez-vous médical | Avoir mal au, à la, à l’, aux · Proposer un autre moment |
+| A1.17 · À la pharmacie | Retirer une commande · Trouver la pharmacie de garde | Il faut et l’infinitif · Devoir pour demander son chemin |
+| A1.18 · Quel bus va à la mairie ? | Prendre le bon bus · Indiquer un chemin à pied · Les lieux en ville | Aller à un endroit · Guider quelqu’un |
+| A1.19 · Tu vas où ? | Lire un horaire de train · Acheter un titre de transport · Partager un trajet en voiture · Partir en car | Quel ou quelle · Poser une question sur le billet |
+| A1.20 · J’ai un vol pour Bruxelles. | Vérifier un vol · Enregistrer et retrouver ses bagages · Préparer ses documents de voyage | À, en, au ou aux · Dire d’où l’on vient |
+| A1.21 · On voudrait réserver pour 2 nuits. | Réserver une chambre · Choisir une formule de séjour · Décrire la chambre · Explorer les paysages suisses | Demander où et quand prendre les repas |
+| A1.22 · La météo | Quel temps fait-il ? | Dire le temps qu’il fait |
+| A1.23 · Les activités sportives | Proposer une activité sportive | Faire du, de la ou de l’ |
+| A1.24 · On va voir ce spectacle ? | Inviter à un spectacle · Organiser une visite au musée · Trouver le lieu de la sortie · Rencontrer les artistes | Montrer avec ce, cet, cette et ces · Désigner une œuvre |
 
 Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, les textes et les réponses de chaque leçon. Les écoutes proviennent de la banque TCF. Pour 19 extraits, [questions.json](../../src/fle/dossier/questions.json) sélectionne les questions pertinentes dans la banque TCF. Pour 13 de ces écoutes, [trios.json](../../src/fle/dossier/trios.json) associe trois scènes WebP aux libellés des réponses. Chaque scène suit sa réponse lors du mélange.
 
-Dans **FLE A1 → 9. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
+Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
 
-Le parcours commun couvre les 24 leçons A1 et les 24 leçons A2. A1.1, A1.2, A1.4 et A1.5 ont chacune trois dossiers indépendants. A1.3 en a deux. A1.6, A1.7 et A1.8 en ont chacune cinq. Les parcours proposent chacun deux lectures et des écoutes de la banque TCF. Une leçon sans découpage spécifique conserve son propre dossier. Les sélections spécialisées importées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
+Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 75 dossiers A1 et les 24 dossiers A2 proposent 198 lectures et 155 enregistrements distincts de la banque TCF. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. B1 reste organisé par compétence en attendant le découpage en leçons.
 
 ## Ordre de production pour les prochains thèmes
 

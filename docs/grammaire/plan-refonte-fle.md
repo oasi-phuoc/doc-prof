@@ -4,48 +4,23 @@
 
 ## Ordre actuel du générateur
 
-Les identifiants historiques des leçons restent stables pour les fiches enregistrées. Les 24 parcours A1 ci-dessous suivent l’ordre du menu. Les références des anciens volumes imprimés gardent leur numérotation d’origine.
-
-### 1. Faire connaissance
-### 2. Parler de sa famille
-### 3. Décrire une personne
-### 4. Le temps
-### 5. Les invitations
-### 6. J’habite dans un appartement.
-### 7. Ça ne marche pas !
-### 8. Respectons notre immeuble !
-### 9. Le cours commence à quelle heure ?
-### 10. Je me couche tôt.
-### 11. C’est une collègue sérieuse.
-### 12. Ça me plaît !
-### 13. Je suis végétarien !
-### 14. Une tarte pour combien ?
-### 15. Mon corps
-### 16. Chez le médecin
-### 17. À la pharmacie
-### 18. Quel bus va à la mairie ?
-### 19. Tu vas où ?
-### 20. J’ai un vol pour Bruxelles.
-### 21. On voudrait réserver pour 2 nuits.
-### 22. La météo
-### 23. Les activités sportives
-### 24. On va voir ce spectacle ?
+Les 24 leçons [A1](#fle-a1--24-thèmes) et les 24 leçons [A2](#fle-a2--24-thèmes) suivent l’ordre du menu. Les clés des banques restent stables. Pour retrouver une leçon, utiliser son titre et son numéro dans le [suivi](taches-refonte-fle.md) ou le [sommaire interactif](programme-fle-guides.pdf).
 
 ## Générer les fiches par sous-thème
 
 **Référence pour chaque nouvelle leçon** — [Procédure de refonte, progression, médias et contrôles avant publication](dossiers-fle.md).
 
-Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, les dossiers **L’identité**, **Les nationalités** et **Les métiers** ont chacun leur propre guide, leurs mots, leurs exercices et leur bilan. La carte illustrée de la Suisse et de ses cinq voisins appartient aux nationalités. Pour **A1.2**, sélectionner **La famille**, **Le portrait** ou **Les vêtements et les accessoires**. Ces dossiers reprennent des enregistrements existants de la banque TCF. L’option **Parties du visage** de la banque Santé reste disponible séparément.
+Dans le générateur, choisir le sous-thème puis **Générer**. Pour **A1.1**, les dossiers **L’identité**, **Les nationalités** et **Les métiers** ont chacun leur propre guide, leurs mots, leurs exercices et leur bilan. La carte illustrée de la Suisse et de ses cinq voisins appartient aux nationalités. En **A1.2**, choisir la famille, la situation familiale ou la famille élargie. Les portraits sont en **A1.3**, les dates, les saisons et l’heure en **A1.4**, les invitations et le buffet en **A1.5**. Les vêtements et les accessoires sont en **A1.12**. Les activités Santé sur le corps et le visage sont en **A1.15**.
 
 Le dossier commence par le guide pédagogique. Il enchaîne le lexique modifiable, les exercices de vocabulaire, la théorie ou les expressions à retenir, les exercices de grammaire puis les quatre compétences. Il se termine par une synthèse et une autoévaluation. **Niveau de l’écrit** règle ensemble la compréhension et la production écrites. **Modifier les mots à apprendre** donne accès à la banque et à la galerie. Une nouvelle génération conserve les modifications apportées au dossier en cours.
 
-**A1.9** — Les outils du bureau, les collègues et la découverte de l’entreprise ont chacun un dossier et un dialogue de douze répliques.
+**A1.11** — Les outils du bureau, les collègues et la découverte de l’entreprise ont chacun un dossier et un dialogue de douze répliques.
 
-**A1.10 à A1.20** — [Les 22 sous-thèmes et leurs objectifs](dossiers-fle.md) sont accessibles dans le menu Vocabulaire. Choisir une situation, par exemple **Essayer un vêtement** ou **Choisir un cadeau**, puis ouvrir les cartes, la fiche ou les exercices. **Générer** reprend la situation choisie dans les quatre compétences. Les scènes illustrées des écoutes et les cartes de vocabulaire sont au format WebP.
+**A1.12 à A1.24** — [Les dossiers par sous-thème](dossiers-fle.md) sont accessibles dans le menu Vocabulaire. Choisir une situation, par exemple **Essayer un vêtement** ou **Choisir un cadeau**, puis ouvrir les cartes, la fiche ou les exercices. **Générer** reprend la situation choisie dans les quatre compétences. Les scènes illustrées des écoutes et les cartes de vocabulaire sont au format WebP.
 
 ## Utiliser les activités individuelles
 
-Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **20 leçons A1**, **24 leçons A2** et le classement provisoire des banques B1. Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.
+Cette révision prolonge les six documents du commit `c2d82983f`. Elle couvre **24 leçons A1**, **24 leçons A2** et le classement provisoire des banques B1. Les deux sommaires fournis comptent 4 et 5 pages. Les plages 11–16, 17–22 et suivantes désignent les pages annoncées du livre. Seuls les sommaires ont été fournis pour le programme. Les dialogues, exemples, distracteurs et fiches de classe sont des créations pédagogiques.
 
 Dans le champ **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. En A1 et A2, choisir la leçon dans **Thème** puis la **Partie**. La première partie est Vocabulaire, suivie de Grammaire puis Communication. Une leçon peut contenir plusieurs notions grammaticales. Chaque notion dispose d’une théorie, de choix en images et en texte, de phrases à écrire et d’un entraînement dans le générateur. Les 16 séries créées pour les notions sans banque adaptée apportent 800 QCM avec explication, en complément des 90 banques retenues. La validation en classe est à faire.
 
@@ -55,9 +30,9 @@ Le guide présente le but de l’action et le message à lire à voix haute. Cho
 
 ### Passer d’une leçon à une activité du générateur
 
-- **Vocabulaire** permet d’écouter les 72 mots illustrés des dossiers A2 et 56 des 60 mots des dossiers A1. Les quatre cartes A1 restantes gardent leur illustration. Les codes QR des pistes disponibles sont cliquables à l’écran et dans le PDF du générateur.
-- **Grammaire → Entraînement** propose 80 séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Faire connaissance → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
-- **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). Les 44 leçons proposent au moins deux supports dans chaque compétence. Les 897 choix comprennent 397 écoutes, 147 lectures, 184 productions orales et 169 productions écrites. Les situations proches servent au réemploi. Par exemple, en A1.17, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
+- **Vocabulaire** permet d’écouter les mots illustrés qui disposent d’une piste audio. Les codes QR des pistes disponibles sont cliquables à l’écran et dans le PDF du générateur.
+- **Grammaire → Entraînement** propose des séries [rattachées aux notions](../../src/grammaire/theory/fle/entrainements.json). Les [compléments](../../src/fle/grammar-paths.json) s’ouvrent dans la partie et la leçon concernées. Pour travailler les pronoms, choisir par exemple **FLE A1 → 1. Faire connaissance → Grammaire → Pronoms sujet → Remplacer le sujet par un pronom**.
+- **Communication → Supports de la leçon** ouvre les [sélections par leçon](../../src/grammaire/theory/fle/supports.json). La sélection varie selon la leçon et la compétence. Les situations proches servent au réemploi. Par exemple, en A1.20, les documents de voyage et les bagages prolongent le travail sur l’aéroport. Les écoutes ne remplacent pas mot pour mot les dialogues du guide.
 - **Tous les thèmes du niveau** donne accès à la recherche dans la compétence choisie. Les supports A0–A1 se trouvent en A1. Les supports A1–A2 se trouvent aux deux niveaux. Le choix d’une écoute permet aussi le format vrai ou faux lorsque des affirmations sont disponibles. **FLE B1** donne accès aux 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites du niveau, en attendant le découpage des leçons.
 - **Utiliser dans la fiche** remplace l’activité sélectionnée. Écouter, lire l’aperçu ou fermer le cours laisse la fiche intacte. Le réglage du nombre de questions, les sauts de page et l’édition se font dans le générateur. Les dossiers PDF n’incluent pas ces prolongements.
 
@@ -75,14 +50,14 @@ Les signets des PDF permettent de choisir directement une leçon. Chaque dossier
 
 | Niveau | Fiches élèves | Guides et corrigés |
 |---|---|---|
-| A1 | [20 leçons · 241 pages](cours-fle/eleve-a1.pdf) | [201 pages](cours-fle/enseignant-a1.pdf) |
+| A1 | [24 leçons · 282 pages](cours-fle/eleve-a1.pdf) | [236 pages](cours-fle/enseignant-a1.pdf) |
 | A2 | [24 leçons · 228 pages](cours-fle/eleve-a2.pdf) | [186 pages](cours-fle/enseignant-a2.pdf) |
 
-[Les 50 fiches de théorie · 100 pages](cours-fle/theorie.pdf) permettent de revoir une notion sans activité. Pour la première séance, imprimer le [parcours élève de 75 minutes](cours-fle/faire-connaissance-eleve.pdf) et le [guide avec corrigé](cours-fle/faire-connaissance-enseignant.pdf). Les prolongements de la leçon 1 occupent les pages 1 à 33 du dossier élève et 1 à 35 du dossier enseignant, parcours inclus.
+[Les 55 fiches de théorie · 110 pages](cours-fle/theorie.pdf) permettent de revoir une notion sans activité. Pour la première séance, imprimer le [parcours élève de 75 minutes](cours-fle/faire-connaissance-eleve.pdf) et le [guide avec corrigé](cours-fle/faire-connaissance-enseignant.pdf). Les prolongements de la leçon 1 occupent les pages 1 à 33 du dossier élève et 1 à 35 du dossier enseignant, parcours inclus.
 
 ### Enseigner une notion sur deux pages
 
-Dans **FLE A1** ou **FLE A2**, choisir la leçon, puis **Grammaire → Théorie**. Le générateur crée les deux pages ensemble. Le même contenu est accessible par **Guide et dossier de la leçon**. Les 26 notions A1 et les 24 notions A2 utilisent les cadres des fiches de maths. La démarche reprend les exemples résolus de Logistique en mode FALC.
+Dans **FLE A1** ou **FLE A2**, choisir la leçon, puis **Grammaire → Théorie**. Le générateur crée les deux pages ensemble. Le même contenu est accessible par **Guide et dossier de la leçon**. Les 31 notions A1 et les 24 notions A2 utilisent les cadres des fiches de maths. La démarche reprend les exemples résolus de Logistique en mode FALC.
 
 1. **Objectif et Mots** annoncent une action concrète et expliquent deux mots utiles.
 2. **Je découvre** montre une scène et un échange. Lire les répliques à deux. Faire montrer dans l’image ce que les personnes disent.
@@ -98,42 +73,45 @@ Dans **Guide et dossier de la leçon**, choisir **Grammaire**, puis **Présenter
 | A1 · 1 · Être | Sara coud un vêtement. Karim attend sur le quai entre le train et la gare. Sara sourit. | 1–2 |
 | A1 · 1 · Avoir | Faire montrer le stylo de Karim, puis compter les badges de Sara et de Karim. | 3–4 |
 | A1 · 2 · Les possessifs | Noé présente sa famille. Faire dire « mon grand-père » puis « ma grand-mère ». | 5–6 |
-| A1 · 3 · Les verbes en -er | Un voisin apporte du pain. Deux voisines apportent un gâteau. Jouer les deux réponses avec « je » puis « nous ». | 7–8 |
-| A1 · 3 · La négation | Repérer la main levée de Lina. Demander pourquoi elle refuse le repas du soir. | 9–10 |
-| A1 · 4 · Les articles | Repérer un ascenseur, puis dire où se trouve l’ascenseur. Refaire le dialogue avec la cuisine et le balcon. | 11–12 |
-| A1 · 5 · Venir | Repérer les clés et les outils du serrurier. Demander quand il vient et comment on peut venir. | 13–14 |
-| A1 · 5 · Pouvoir | Lina est devant une porte fermée. Jouer la demande d’aide, puis répondre en nommant l’action. | 15–16 |
-| A1 · 5 · Prendre | Comparer « prendre rendez-vous », « prendre une clé » et « prendre un stylo ». Montrer ce qui change le sens. | 17–18 |
-| A1 · 6 · L’impératif | Faire donner trois consignes à partir du vélo, de l’ascenseur et de la poubelle. | 19–20 |
-| A1 · 7 · Poser une question | Demander où se trouve le secrétariat. Montrer l’heure et le livre pour faire choisir « quand » ou « quoi ». | 21–22 |
-| A1 · 8 · Les verbes pronominaux | Décrire le matin de Lina avec « elle se… ». Faire raconter son propre matin avec « je me… ». | 23–24 |
-| A1 · 9 · Les adjectifs au féminin | Comparer deux personnes qui rangent des dossiers. À l’écrit, montrer le « e » de « organisée ». | 25–26 |
-| A1 · 10 · La demande polie | Jouer la scène du magasin avec la veste. Reprendre « je voudrais » avec la robe et le pantalon. | 27–28 |
-| A1 · 11 · Du, de la, de l’ | Montrer le riz et la salade. Jouer la commande à la cantine. Ajouter une boisson pour faire dire « de l’eau ». | 29–30 |
-| A1 · 11 · Pas de, pas d’ | Comparer les gestes de Karim quand il accepte puis refuse la soupe. Transformer « je prends de la soupe » en « je ne prends pas de soupe ». | 31–32 |
-| A1 · 12 · Les quantités | Faire compter les parts de tarte. Jouer la commande en changeant la quantité. Lire le poids du pain sur la balance. | 33–34 |
-| A1 · 13 · La douleur | Montrer le genou, l’oreille et la main. Jouer une consultation et demander à l’autre personne de montrer où elle a mal. | 35–36 |
-| A1 · 14 · Il faut et devoir | Faire distinguer le ticket bleu, l’ordonnance et la carte d’identité. À deux, dire ce qu’il faut apporter puis ce que je dois montrer. | 37–38 |
-| A1 · 15 · Aller | Repérer le numéro du bus. Choisir une destination et répondre à « Tu vas où ? ». Faire parler deux voyageurs avec « nous ». | 39–40 |
-| A1 · 16 · Quel, quelle, quels, quelles | Nommer le train, la voiture et l’autocar. Poser une question pour chaque véhicule. Passer ensuite au pluriel avec « les places ». | 41–42 |
-| A1 · 17 · Les pays | Nommer les trois pays à partir des drapeaux. Jouer le départ au guichet avec « en Italie », « au Canada » puis « en Suisse ». | 43–44 |
-| A1 · 18 · Situer un objet | Situer la porte par rapport à l’ascenseur. Faire placer un sac devant une porte puis à côté d’une chaise. | 45–46 |
-| A1 · 19 · Le verbe faire | Nommer le sport de chaque personne. Poser la même question à une personne puis à un groupe. Écouter la différence entre « je fais » et « ils font ». | 47–48 |
-| A1 · 19 · Les sports | Choisir une activité selon la météo. Répondre avec « du vélo », « de la gym » ou « de la natation ». | 49–50 |
-| A1 · 20 · Ce, cet, cette, ces | Montrer le spectacle, la chanteuse et les billets. Demander deux places au guichet. Faire désigner les deux billets avec « ces ». | 51–52 |
-| A2 · 7 · Y | Je vais à la médiathèque → J’y vais. | 65–66 |
-| A2 · 11 · Les repères de temps | À midi, situer 11 h 55 et 12 h 20 sur la ligne du temps. | 73–74 |
-| A2 · 18 · Comparer | Lire les durées de deux trajets. Inverser leur ordre. Comparer deux durées identiques. | 87–88 |
-
-La [charte graphique des exercices FLE](charte-images-fle.md) s’applique au vocabulaire, à la grammaire et à la communication. Les illustrations existantes des pages de théorie sont conservées.
+| A1 · 3 · Les adjectifs du portrait | Je décris la taille et le visage. | 7–8 |
+| A1 · 4 · Dire la date | Je lis une date sur un calendrier. | 9–10 |
+| A1 · 4 · Lire l’heure sur un cadran | Je lis les heures et les minutes. | 11–12 |
+| A1 · 5 · Les verbes en -er | Un voisin apporte du pain. Deux voisines apportent un gâteau. Jouer les deux réponses avec « je » puis « nous ». | 13–14 |
+| A1 · 5 · La négation | Repérer la main levée de Lina. Demander pourquoi elle refuse le repas du soir. | 15–16 |
+| A1 · 6 · Les articles | Repérer un ascenseur, puis dire où se trouve l’ascenseur. Refaire le dialogue avec la cuisine et le balcon. | 17–18 |
+| A1 · 7 · Venir | Repérer les clés et les outils du serrurier. Demander quand il vient et comment on peut venir. | 19–20 |
+| A1 · 7 · Pouvoir | Lina est devant une porte fermée. Jouer la demande d’aide, puis répondre en nommant l’action. | 21–22 |
+| A1 · 7 · Prendre | Comparer « prendre rendez-vous », « prendre une clé » et « prendre un stylo ». Montrer ce qui change le sens. | 23–24 |
+| A1 · 8 · L’impératif | Faire donner trois consignes à partir du vélo, de l’ascenseur et de la poubelle. | 25–26 |
+| A1 · 9 · Poser une question | Demander où se trouve le secrétariat. Montrer l’heure et le livre pour faire choisir « quand » ou « quoi ». | 27–28 |
+| A1 · 10 · Les verbes pronominaux | Décrire le matin de Lina avec « elle se… ». Faire raconter son propre matin avec « je me… ». | 29–30 |
+| A1 · 11 · Les adjectifs au féminin | Comparer deux personnes qui rangent des dossiers. À l’écrit, montrer le « e » de « organisée ». | 31–32 |
+| A1 · 12 · La demande polie | Jouer la scène du magasin avec la veste. Reprendre « je voudrais » avec la robe et le pantalon. | 33–34 |
+| A1 · 13 · Du, de la, de l’ | Montrer le riz et la salade. Jouer la commande à la cantine. Ajouter une boisson pour faire dire « de l’eau ». | 35–36 |
+| A1 · 13 · Pas de, pas d’ | Comparer les gestes de Karim quand il accepte puis refuse la soupe. Transformer « je prends de la soupe » en « je ne prends pas de soupe ». | 37–38 |
+| A1 · 14 · Les quantités | Faire compter les parts de tarte. Jouer la commande en changeant la quantité. Lire le poids du pain sur la balance. | 39–40 |
+| A1 · 15 · Un bras, deux bras | Je nomme les parties du corps. | 41–42 |
+| A1 · 16 · La douleur | Montrer le genou, l’oreille et la main. Jouer une consultation et demander à l’autre personne de montrer où elle a mal. | 43–44 |
+| A1 · 17 · Il faut et devoir | Faire distinguer le ticket bleu, l’ordonnance et la carte d’identité. À deux, dire ce qu’il faut apporter puis ce que je dois montrer. | 45–46 |
+| A1 · 18 · Aller | Repérer le numéro du bus. Choisir une destination et répondre à « Tu vas où ? ». Faire parler deux voyageurs avec « nous ». | 47–48 |
+| A1 · 19 · Quel, quelle, quels, quelles | Nommer le train, la voiture et l’autocar. Poser une question pour chaque véhicule. Passer ensuite au pluriel avec « les places ». | 49–50 |
+| A1 · 20 · Les pays | Nommer les trois pays à partir des drapeaux. Jouer le départ au guichet avec « en Italie », « au Canada » puis « en Suisse ». | 51–52 |
+| A1 · 21 · Situer un objet | Situer la porte par rapport à l’ascenseur. Faire placer un sac devant une porte puis à côté d’une chaise. | 53–54 |
+| A1 · 22 · Quel temps fait-il ? | Je dis le temps qu’il fait. | 55–56 |
+| A1 · 23 · Le verbe faire | Nommer le sport de chaque personne. Poser la même question à une personne puis à un groupe. Écouter la différence entre « je fais » et « ils font ». | 57–58 |
+| A1 · 23 · Les sports | Choisir une activité selon la météo. Répondre avec « du vélo », « de la gym » ou « de la natation ». | 59–60 |
+| A1 · 24 · Ce, cet, cette, ces | Montrer le spectacle, la chanteuse et les billets. Demander deux places au guichet. Faire désigner les deux billets avec « ces ». | 61–62 |
+| A2 · 7 · Y | Je vais à la médiathèque → J’y vais. | 75–76 |
+| A2 · 11 · Les repères de temps | À midi, situer 11 h 55 et 12 h 20 sur la ligne du temps. | 83–84 |
+| A2 · 18 · Comparer | Lire les durées de deux trajets. Inverser leur ordre. Comparer deux durées identiques. | 97–98 |
 
 ### Suivi des illustrations de théorie
 
-Les **20 leçons A1** couvrent 26 notions sur 52 pages. Chaque notion présente une situation dans « Je découvre » puis deux ou trois exemples dans « J’utilise ». Les **79 illustrations** ont été créées séparément, avec un fond transparent. Les répliques restent dans la fiche. Pour faire parler le groupe, masquer les réponses lors de la présentation et demander quel détail de l’image aide à choisir les mots.
+Les **24 leçons A1** couvrent 31 notions sur 62 pages. Chaque notion présente une situation dans « Je découvre » puis deux ou trois exemples dans « J’utilise ». Les 26 notions initiales comptent 79 illustrations individuelles sur fond transparent. Les cinq nouvelles notions réutilisent aussi des illustrations de la banque. Les répliques restent dans la fiche. Pour faire parler le groupe, masquer les réponses lors de la présentation et demander quel détail de l’image aide à choisir les mots.
 
 Le [registre des originaux](illustrations-fle.json) conserve une empreinte SHA-256 par PNG. Le nom du fichier commence par l’identifiant de la notion. Le suffixe `-decouverte` correspond à **Je découvre** et `-usage-1`, `-usage-2` ou `-usage-3` indique l’ordre des exemples de **J’utilise**. Le [contenu des fiches A1](../../src/grammaire/theory/fle/a1.json) associe chaque WebP à sa description et à la phrase étudiée.
 
-Les [24 leçons A2](../../src/grammaire/theory/fle/a2.json) couvrent 24 notions sur 48 pages, de la page 53 à la page 100 du recueil. Chaque leçon comporte une scène de découverte et deux exemples. Les **72 illustrations** suivent la [règle de génération individuelle](cahier-des-charges-theorie-falc.md#4-illustrations-utiles-et-personnages-variés). Une scène montre l’action complète, même quand il y a plusieurs objets.
+Les [24 leçons A2](../../src/grammaire/theory/fle/a2.json) couvrent 24 notions sur 48 pages, de la page 63 à la page 110 du recueil. Chaque leçon comporte une scène de découverte et deux exemples. Les **72 illustrations** suivent la [règle de génération individuelle](cahier-des-charges-theorie-falc.md#4-illustrations-utiles-et-personnages-variés). Une scène montre l’action complète, même quand il y a plusieurs objets.
 
 Pour vérifier la compréhension, cacher la réponse et inviter le groupe à décrire ce qu’il voit. Dans la leçon 2, le bus s’éloigne de l’arrêt. Que vient-il de faire ? Dans la leçon 10, Sara tend deux livres à un bénévole. Que veut-elle donner ? Dans la leçon 15, quelle heure indique la carte de rendez-vous de Sara ?
 
@@ -198,14 +176,14 @@ Associer chaque piste à sa situation. Après un changement de fiche ou un tirag
 | 7 · Dialogue | Choisir la réplique pertinente, puis jouer la scène à deux. | Chaque distracteur peut être correct dans une autre situation. Le contexte rend le choix unique. |
 | 8 · Communication | Compréhension orale, compréhension écrite, production orale et production écrite. | Distinguer les informations imposées, les réponses possibles et le résultat attendu. Relire le modèle seulement après l’essai. |
 
-Les formats reprennent [les conventions du TCF](../../src/tcf/catalog.ts) pour les choix texte, les choix en images et les lignes de réponse. Le choix de répliques complète la progression. Mélanger les choix change leur place sur la fiche et sur le corrigé ensemble. La fiche ouverte ne doit pas remplacer les questions par celles d’un autre niveau. Une leçon peut contenir plusieurs notions. La leçon A1.5 enchaîne venir, pouvoir et prendre, puis réunit les trois dans le même échange.
+Les formats reprennent [les conventions du TCF](../../src/tcf/catalog.ts) pour les choix texte, les choix en images et les lignes de réponse. Le choix de répliques complète la progression. Mélanger les choix change leur place sur la fiche et sur le corrigé ensemble. La fiche ouverte ne doit pas remplacer les questions par celles d’un autre niveau. Une leçon peut contenir plusieurs notions. La leçon A1.7 enchaîne venir, pouvoir et prendre, puis réunit les trois dans le même échange.
 
-**Comment utiliser les 50 ateliers**
+**Comment utiliser les 55 ateliers**
 
-Chaque notion propose 50 phrases. Dans le dossier, le QCM en sélectionne trois et l’atelier en propose deux autres. En A2, ces cinq phrases utilisent cinq constructions et cinq éléments de contexte différents. Les 2 500 phrases comprennent des variations de vocabulaire et de sujet. Il y a une [situation d’écriture par notion](../../src/fle/ateliers.ts). Renouveler les phrases garde cette situation pour permettre un second essai.
+Les banques enrichies proposent 50 phrases par notion. Dans ces dossiers, le QCM en sélectionne trois et l’atelier en propose deux autres. En A2, ces cinq phrases utilisent cinq constructions et cinq éléments de contexte différents. Les 2 500 phrases comprennent des variations de vocabulaire et de sujet. Il y a une [situation d’écriture par notion](../../src/fle/ateliers.ts). Renouveler les phrases garde cette situation pour permettre un second essai.
 
 1. **Repérer**. Faire lire les deux phrases. Laisser l’élève repérer le sujet, le lieu ou l’indice de temps avant de lire l’aide.
-2. **Transformer**. Jouer la situation à l’oral. En A1.5, la clé ne tourne plus. L’élève transforme « Tu peux ouvrir la porte ? » en une demande avec « vous ».
+2. **Transformer**. Jouer la situation à l’oral. En A1.7, la clé ne tourne plus. L’élève transforme « Tu peux ouvrir la porte ? » en une demande avec « vous ».
 3. **Agir**. L’élève demande une autre aide à son voisin. Accepter « Vous pouvez appeler le serrurier ? » ou toute autre demande pertinente avec *pouvoir*.
 4. **Vérifier**. Lire le modèle après la production. Demander à l’élève de montrer le mot qu’il a changé. Rejouer la scène avec un autre interlocuteur. En A2.22, changer la cause du retard et faire choisir entre « parce que » et « à cause de ».
 
@@ -227,7 +205,7 @@ Une leçon correspond à un seul thème. On choisit d’abord le domaine, puis l
 
 | Domaine | Thèmes proposés | Parties dans chaque thème |
 |---|---|---|
-| FLE A1 | 20 thèmes, de « 1. Faire connaissance » à « 20. On va voir ce spectacle ? » | Vocabulaire, Grammaire, Communication |
+| FLE A1 | 24 thèmes, de « 1. Faire connaissance » à « 24. On va voir ce spectacle ? » | Vocabulaire, Grammaire, Communication |
 | FLE A2 | 24 thèmes, de « 1. Je préfère acheter un lave-linge d’occasion. » à « 24. Je te souhaite la bienvenue dans l’entreprise ! » | Vocabulaire, Grammaire, Communication |
 | FLE B1 | Répertoire en attente du découpage en leçons. | Communication ouvre les quatre compétences. Grammaire réunit les ressources classées B1. |
 
@@ -257,20 +235,20 @@ FLE A1
       Compréhension écrite
       Production orale
       Production écrite
-  2. C’est qui ?
+  2. Parler de sa famille
     Présentation du thème
     Guide pédagogique
     Vocabulaire
     Grammaire
     Communication
-  3. Je vous invite.
+  3. Décrire une personne
     Présentation du thème
     Guide pédagogique
     Vocabulaire
     Grammaire
     Communication
   …
-  20. On va voir ce spectacle ?
+  24. On va voir ce spectacle ?
 ```
 
 ### Lecture des fiches de thème
@@ -295,7 +273,7 @@ Dans le thème, une présentation de quelques lignes pose la situation. **Guide 
 | Évaluation formative | Observer ce que l’interlocuteur a compris, les informations utilisées et la vérification finale. Pour chaque critère, noter « seul », « avec aide » ou « à reprendre ». Distinguer le résultat de l’action d’une correction grammaticale ciblée. Une formulation différente est valable si le message passe. |
 | Trace et transfert | L’élève conserve un exemple daté dans son dossier d’apprentissage. Il indique l’aide utile et choisit une prochaine action. Refaire la démarche dans un autre lieu ou avec un imprévu. Au cours suivant, essayer sans le modèle et comparer les deux traces. |
 
-Les 44 guides sont des propositions pédagogiques originales. Les mini-documents et les messages oraux sont des supports de simulation. Les messages sont à lire par l’enseignant. Onze guides signalent également un parcours du catalogue réutilisable avec ses propres documents et ses propres enregistrements. Utiliser la version complète du parcours ou le scénario court ci-dessous, en gardant leurs données cohérentes. Pour un document réel, contrôler la date, le canton et l’organisme. Les exemples de tarifs, de démarches et d’horaires ne valent pas information administrative ou médicale.
+Les 48 guides sont des propositions pédagogiques originales. Les mini-documents et les messages oraux sont des supports de simulation. Les messages sont à lire par l’enseignant. Onze guides signalent également un parcours du catalogue réutilisable avec ses propres documents et ses propres enregistrements. Utiliser la version complète du parcours ou le scénario court ci-dessous, en gardant leurs données cohérentes. Pour un document réel, contrôler la date, le canton et l’organisme. Les exemples de tarifs, de démarches et d’horaires ne valent pas information administrative ou médicale.
 
 **Repères de conception** — [Parcours existants](implementation/parcours-situations.md), [Sciences et santé](../sciences-sante/cahier-des-charges.md), [Vie scolaire](../vie-scolaire/cahier-des-charges.md), [Société suisse](../societe/cahier-des-charges.md). Le [portail fide](https://fide-info.ch/fr) est un repère pour la vérification externe. L’accès en ligne a échoué pendant cette préparation. Ces guides n’ont pas de validation officielle fide.
 
@@ -305,12 +283,12 @@ Les [179 types d’exercice](sante-179-exercices.xlsx) sont accessibles dans dix
 
 | Leçon | Vocabulaire | Grammaire | Communication | Types à cet endroit |
 |---|---:|---:|---:|---:|
-| A1.2 · C’est qui ? | 7 | 6 | 4 | 17 |
-| A1.8 · Je me couche tôt. | 0 | 0 | 5 | 5 |
-| A1.11 · Je suis végétarien ! | 0 | 0 | 6 | 6 |
-| A1.13 · Chez le médecin | 20 | 18 | 35 | 73 |
-| A1.14 · À la pharmacie | 3 | 0 | 6 | 9 |
-| A1.19 · Il fait beau, on fait du vélo ! | 0 | 0 | 1 | 1 |
+| A1.10 · Je me couche tôt. | 0 | 0 | 5 | 5 |
+| A1.13 · Je suis végétarien ! | 0 | 0 | 6 | 6 |
+| A1.15 · Mon corps | 13 | 12 | 8 | 33 |
+| A1.16 · Chez le médecin | 14 | 12 | 31 | 57 |
+| A1.17 · À la pharmacie | 3 | 0 | 6 | 9 |
+| A1.23 · Les activités sportives | 0 | 0 | 1 | 1 |
 | A2.11 · On y mange quels types de plats ? | 0 | 0 | 3 | 3 |
 | A2.15 · Expliquer un souci de santé | 17 | 7 | 32 | 56 |
 | A2.17 · Il ne faut pas manger trop d’aliments gras. | 0 | 0 | 10 | 10 |
@@ -318,27 +296,28 @@ Les [179 types d’exercice](sante-179-exercices.xlsx) sont accessibles dans dix
 
 Ce tableau compte uniquement les activités issues de Sciences et santé. Les autres activités de la leçon restent disponibles. Pour chaque groupe, choisir **Sous-thème** en Vocabulaire et en Communication, ou **Notion** en Grammaire. Depuis le guide, le sélecteur **Exercices de santé** permet aussi de remplacer l’exercice actif dans la fiche.
 
-Les quatre parcours de 75 minutes concernent A1.13, A1.14, A2.15 et A2.19. Imprimer les [7 pages élève par séance](cours-fle/sante-eleve.pdf) et les [guides et corrigés](cours-fle/sante-enseignant.pdf). Le guide donne le matériel, la durée de chaque étape, un message à lire deux fois, les critères d’observation et un réemploi. Le dossier complet propose des exercices supplémentaires. La numérotation des leçons et les identifiants des anciennes fiches sont conservés.
+Les quatre parcours de 75 minutes concernent A1.16, A1.17, A2.15 et A2.19. Imprimer les [7 pages élève par séance](cours-fle/sante-eleve.pdf) et les [guides et corrigés](cours-fle/sante-enseignant.pdf). Le guide donne le matériel, la durée de chaque étape, un message à lire deux fois, les critères d’observation et un réemploi. Le dossier complet propose des exercices supplémentaires. Le numéro imprimé correspond à la leçon du menu. Les identifiants des fiches restent inchangés.
 
 En A2, 18 pistes B1 sont réutilisées avec deux questions ciblées par écoute. Trois ateliers préparent à demander un entretien, à expliquer un besoin et à préparer un oral. En B1, les originaux restent dans Communication avec les autres supports de ce niveau. La difficulté des enregistrements reste à vérifier avec les élèves.
 
 ### Progression pour expliquer un souci de santé
 
-1. **A1.2 · La famille** — Partir d’un portrait pour apprendre les yeux, le nez, la bouche et les oreilles.
-2. **A1.13 · Chez le médecin** — Montrer puis nommer les parties du corps et du visage sur une silhouette. Travailler ensuite « au bras », « à la tête », « à l’oreille » et « aux dents ». Décrire la douleur, reconnaître un symptôme et prendre rendez-vous.
-3. **A1.14 · À la pharmacie** — Identifier le document ou le produit demandé et faire répéter une consigne.
+1. **A1.15 · Mon corps** — Montrer puis nommer les parties du corps et du visage sur une silhouette.
+2. **A1.16 · Chez le médecin** — Travailler « au bras », « à la tête », « à l’oreille » et « aux dents ». Décrire la douleur, reconnaître un symptôme et prendre rendez-vous.
+
+3. **A1.17 · À la pharmacie** — Identifier le document ou le produit demandé et faire répéter une consigne.
 4. **A2.15 · Expliquer un souci de santé** — Commencer par un rappel visuel dans Vocabulaire, accessible même à un élève qui débute directement en A2. Réutiliser le schéma A1 sans sa légende. Introduire ensuite les organes, les symptômes et les maladies. Dans Grammaire, préciser où et depuis quand avant de travailler « il faut que ». Dans Communication, jouer la consultation puis demander une explication sur un document.
 5. **A2.17 et A2.19** — Réinvestir les mots des repas, de l’hygiène, du sommeil, du stress et des émotions. Pour les sujets personnels, donner un personnage et une situation fictive.
 
 **Exemple de passage entre les trois parties** — L’élève repère le genou sur le schéma. Il complète « J’ai mal au genou depuis hier ». Il explique ensuite la situation dans un échange avec le cabinet. Le corrigé distingue le mot, la construction de la phrase et la clarté de l’explication.
 
-## FLE A1 · 20 thèmes
+## FLE A1 · 24 thèmes
 
-Source des contenus — *GRAM FLE A1.pdf*, sommaire, pages imprimées 4 à 7.
+Source des contenus — *GRAM FLE A1.pdf*, sommaire, pages imprimées 4 à 7. Les numéros suivent le menu du générateur. Les clés entre accents graves identifient les banques et les pages du livre renvoient au sommaire original.
 
-### Fiche A1.1 · Faire connaissance
+### 1. Faire connaissance
 
-**FLE A1** · `a1-l01` · Sommaire A1 p. 1, « Enchanté ! », p. 11–16 du manuel
+**FLE A1** · `a1-l01` · Sommaire A1 p. 1, « Enchanté ! », p. 11–16 du manuel · [Guide, p. 3–5](programme-fle-guides.pdf#page=3) · [Situation, p. 1](fiches-fle-eleves.pdf#page=1)
 
 #### Dossier de vocabulaire · À l’accueil du cours
 
@@ -401,7 +380,7 @@ Dans **Guide et dossier de la leçon**, choisir **Lieu du cours**. Le lieu déte
 | **Grammaire** | Être et avoir au présent | Associer un sujet à la forme correcte du verbe être ou avoir<br>Compléter une présentation<br>Corriger une erreur de conjugaison |
 | **Communication** | Saluer et répondre à une salutation · Se présenter · Répondre aux questions sur l’identité · S’informer sur une personne et répondre à une demande d’information | Associer une salutation à sa réponse<br>Remettre une rencontre dans l’ordre<br>Poser la question qui manque sur l’identité<br>Demander le pays d’origine et la langue parlée<br>**Compréhension orale** — Retrouver le prénom et l’âge entendus<br>**Compréhension écrite** — Associer un portrait à une fiche de cours<br>**Production orale** — Se présenter et demander son badge<br>**Production écrite** — Remplir un formulaire d’inscription |
 
-### Fiche A1.2 · C’est qui ?
+### 2. Parler de sa famille
 
 **La famille** · `a1-l02` · Sommaire A1 p. 1 (imprimée 4) · Leçon annoncée p. 17–22 · [Guide, p. 6–8](programme-fle-guides.pdf#page=6) · [Situation, p. 2](fiches-fle-eleves.pdf#page=2)
 
@@ -409,15 +388,9 @@ Dans **Guide et dossier de la leçon**, choisir **Lieu du cours**. Le lieu déte
 
 #### Dossier de vocabulaire · La famille de Mila
 
-Dans le générateur, ouvrir **FLE A1 → 2. C’est qui ? → Vocabulaire**. Le menu **Rubrique** sépare les trois usages.
+Dans **FLE A1 → 2. Parler de sa famille → Vocabulaire**, présenter ses proches, préciser la situation familiale et retrouver les liens de parenté sur l’arbre de Mila. Les [illustrations de la famille](implementation/portraits-famille-a1.json) sont communes aux différentes activités.
 
-- **10 pages de vocabulaire** — Famille proche et élargie, entourage, visage, cheveux et yeux, situation familiale, vie de famille, vêtements, accessoires pour sortir et bijoux. Ces pages ne contiennent aucune question. Les écoutes déjà disponibles restent accessibles.
-- **5 fiches** — Lire l’arbre de Mila, changer de point de vue, décrire une personne et sa tenue, poser des questions sur la famille.
-- **13 exercices** — Reconstituer l’arbre, identifier les liens de parenté, reconnaître les invités, légender le visage, comprendre des situations familiales, associer les vêtements et les accessoires à leur description, présenter une personne à l’écrit et à l’oral.
-
-Les [illustrations de la famille](implementation/portraits-famille-a1.json) restent les mêmes dans tout le dossier. La banque conserve l’ordre des 50 mots et les pistes des fiches enregistrées. Pour le QCM, choisir trois mots dans **Les mots en images**, puis passer à **Exercices** pour garder la sélection. L’activité de communication sur la famille de Noé reste indépendante.
-
-Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubrique séparément, le dossier élève de 28 pages ou les 18 corrigés. La fiche et le QCM à tirage variable s’impriment séparément.
+Pour décrire une personne, ouvrir A1.3. Pour décrire sa tenue, choisir A1.12. Les exercices sur les parties du visage sont regroupés avec le corps en A1.15.
 
 #### Guide pédagogique · Présenter un proche sur une photo
 
@@ -466,11 +439,76 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Adjectifs possessifs au singulier et au pluriel | Choisir entre « mon », « ma » et « mes »<br>Changer la personne qui parle et adapter les possessifs<br>Choisir l’article des parties du visage |
 | **Communication** | Présenter sa famille · Décrire simplement une personne · Demander et donner des informations sur les relations familiales | Relier des questions aux réponses sur la famille<br>Présenter deux personnes et préciser leur lien<br>Décrire un visage pour retrouver la personne<br>**Compréhension orale** — Repérer qui est la sœur de la personne qui parle<br>**Compréhension écrite** — Retrouver une famille à partir d’un court texte<br>**Production orale** — Décrire un membre d’une famille fictive<br>**Production écrite** — Légender une photo de famille |
 
-### Fiche A1.3 · Je vous invite.
+### 3. Décrire une personne
 
-**Dossiers dans le générateur** — [Les jours et la date, l’heure du rendez-vous, le buffet, les invitations](dossiers-fle.md). Partir d’une fête de classe. Faire choisir le jour sur le calendrier, vérifier l’heure sur un cadran, répartir les plats et confirmer les présences.
+**Le portrait physique** · `a1-l21` · [Guide, p. 9–11](programme-fle-guides.pdf#page=9) · [Situation, p. 3](fiches-fle-eleves.pdf#page=3)
 
-**Les invitations** · `a1-l03` · Sommaire A1 p. 1 (imprimée 4) · Leçon annoncée p. 23–28 · [Guide, p. 9–11](programme-fle-guides.pdf#page=9) · [Situation, p. 3](fiches-fle-eleves.pdf#page=3)
+**Présentation** — À la gare, tu cherches une personne que tu ne connais pas.
+
+**Dossiers dans le générateur** — Le portrait physique
+
+#### Guide pédagogique · Décrire une personne
+
+**Objectif de la leçon** — Je peux décrire une personne pour la reconnaître.
+
+- **Matériel à préparer** — Des portraits et des photos en pied
+- **Mots utiles** — grand, petite, mince, les épaules larges, les cheveux courts ou longs
+- **Exemple** — Elle est grande. Elle a les cheveux longs.
+- **Document à donner** — Inès est grande. Elle a les cheveux longs et bouclés. Léo est petit. Il a les cheveux courts.
+- **Question sur le document** — Qui a les cheveux courts ?
+- **Réponse attendue** — Léo.
+- **Message à lire à voix haute, enseignant uniquement** — Marc est grand. Il a les épaules larges. Il a une barbe grise.
+- **Question après écoute** — Comment est la barbe de Marc ?
+- **Réponse attendue** — Elle est grise.
+- **Production orale** — Décrire une personne. Faire retrouver son portrait.
+- **Production écrite** — Décris Inès avec deux indices.
+- **Exemple de réponse** — Elle est grande. Elle a les cheveux longs.
+- **Aide** — Montrer la taille avec la main, puis les épaules et les cheveux.
+- **Critère de réussite** — Le partenaire retrouve le bon portrait.
+- **Réemploi** — Décrire un personnage imaginaire pour le faire dessiner.
+
+#### Grammaire
+
+- **Les adjectifs du portrait** — Je décris la taille et le visage.
+
+### 4. Le temps
+
+**Le calendrier et l’heure** · `a1-l22` · [Guide, p. 12–14](programme-fle-guides.pdf#page=12) · [Situation, p. 4](fiches-fle-eleves.pdf#page=4)
+
+**Présentation** — Tu notes la date et l’heure du prochain cours.
+
+**Dossiers dans le générateur** — Les jours, les mois et les années · Les quatre saisons · Lire l’heure sur un cadran
+
+#### Guide pédagogique · Le temps
+
+**Objectif de la leçon** — Je peux lire une date et une heure.
+
+- **Matériel à préparer** — Un calendrier et une horloge à aiguilles
+- **Mots utiles** — le jour, la semaine, le mois, l’année, la saison, l’heure, la minute
+- **Exemple** — Le cours commence le lundi 8 juin à 8 h 15.
+- **Document à donner** — Cours de français • lundi 8 juin 2026 • de 8 h 15 à 10 h
+- **Question sur le document** — Quel jour commence le cours ?
+- **Réponse attendue** — Le lundi 8 juin 2026.
+- **Message à lire à voix haute, enseignant uniquement** — Le cours commence à huit heures et quart. La pause est à neuf heures et demie.
+- **Question après écoute** — À quelle heure est la pause ?
+- **Réponse attendue** — À 9 h 30.
+- **Production orale** — Demander la date, puis montrer l’heure sur un cadran.
+- **Production écrite** — Note la date et l’heure du cours.
+- **Exemple de réponse** — Lundi 8 juin 2026 à 8 h 15.
+- **Aide** — Lire le dernier chiffre passé par la petite aiguille. Compter les minutes de cinq en cinq.
+- **Critère de réussite** — La date et les deux aiguilles correspondent au rendez-vous.
+- **Réemploi** — Retrouver la saison et l’heure de son prochain cours.
+
+#### Grammaire
+
+- **Dire la date** — Je lis une date sur un calendrier.
+- **Lire l’heure sur un cadran** — Je lis les heures et les minutes.
+
+### 5. Les invitations
+
+**Dossiers dans le générateur** — [Les invitations et le buffet](dossiers-fle.md). Partir d’une fête de classe. Reprendre la date et l’heure vues en A1.4, répartir les plats et confirmer les présences.
+
+**Les invitations** · `a1-l03` · Sommaire A1 p. 1 (imprimée 4) · Leçon annoncée p. 23–28 · [Guide, p. 15–17](programme-fle-guides.pdf#page=15) · [Situation, p. 5](fiches-fle-eleves.pdf#page=5)
 
 **Présentation** — Une voisine organise un buffet. La salle ferme plus tôt que prévu.
 
@@ -522,11 +560,11 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Verbes en -er au présent, dont apporter, inviter, travailler et partager · Négation | Conjuguer les verbes en -er d’une invitation<br>Transformer une réponse affirmative en réponse négative |
 | **Communication** | Inviter · Accepter ou refuser poliment · Comprendre et dire l’heure et la date · Proposer de participer à l’organisation d’un repas | Reconstituer une invitation<br>Choisir une formule pour accepter ou refuser<br>Répartir les préparatifs<br>Indiquer l’heure d’un cours et prévenir d’un retard<br>**Compréhension orale** — Noter le jour et l’heure du repas<br>**Compréhension écrite** — Trouver l’adresse sur un carton d’invitation<br>**Production orale** — Inviter une personne et lui proposer d’apporter un plat<br>**Production écrite** — Répondre à une invitation par un message court |
 
-### Fiche A1.4 · J’habite dans un appartement.
+### 6. J’habite dans un appartement.
 
 **Dossiers dans le générateur** — [L’adresse, les types de logement, les pièces et l’extérieur](dossiers-fle.md). Chaque dossier propose deux écoutes au choix, deux niveaux d’écrit et une tâche pratique. Faire manipuler une enveloppe, comparer les loyers ou suivre le plan avant le jeu de rôles.
 
-**Le logement et l’adresse** · `a1-l04` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 29–34 · [Guide, p. 12–14](programme-fle-guides.pdf#page=12) · [Situation, p. 4](fiches-fle-eleves.pdf#page=4)
+**Le logement et l’adresse** · `a1-l04` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 29–34 · [Guide, p. 18–20](programme-fle-guides.pdf#page=18) · [Situation, p. 6](fiches-fle-eleves.pdf#page=6)
 
 **Présentation** — Le livreur ne trouve pas le bon appartement. La boîte porte deux noms.
 
@@ -577,11 +615,11 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Articles définis et indéfinis au singulier et au pluriel | Compléter avec « un », « une » ou « des »<br>Reprendre le même nom avec un article défini |
 | **Communication** | Dire où on habite · Décrire son logement · Demander des renseignements simples sur le logement | Associer une question à une description de logement<br>Compléter un dialogue sur l’adresse<br>Demander dans quelle langue le service peut répondre<br>**Compréhension orale** — Repérer le numéro et le nom de la rue<br>**Compréhension écrite** — Associer une petite annonce à un plan<br>**Production orale** — Présenter son logement à partir d’un dessin<br>**Production écrite** — Écrire une adresse sur une enveloppe |
 
-### Fiche A1.5 · Ça ne marche pas !
+### 7. Ça ne marche pas !
 
 **Dossiers dans le générateur** — [Les appareils de la maison, les réparateurs, les pannes et les problèmes domestiques](dossiers-fle.md). Faire décrire un appareil, consulter un planning, puis convenir d’une visite avec la régie. Utiliser une adresse fictive.
 
-**Les pannes à la maison** · `a1-l05` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 35–40 · [Guide, p. 15–17](programme-fle-guides.pdf#page=15) · [Situation, p. 5](fiches-fle-eleves.pdf#page=5)
+**Les pannes à la maison** · `a1-l05` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 35–40 · [Guide, p. 21–23](programme-fle-guides.pdf#page=21) · [Situation, p. 7](fiches-fle-eleves.pdf#page=7)
 
 **Présentation** — La porte reste bloquée. La personne attend dehors sans savoir où aller.
 
@@ -635,9 +673,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Venir, pouvoir et prendre au présent | Choisir entre « venir », « pouvoir » et « prendre »<br>Conjuguer le verbe dans un échange téléphonique |
 | **Communication** | Expliquer un problème domestique · Prendre rendez-vous et donner son adresse | Mettre en ordre un appel de dépannage<br>Proposer et confirmer un rendez-vous<br>**Compréhension orale** — Repérer l’heure de passage du réparateur<br>**Compréhension écrite** — Identifier la panne dans un message<br>**Production orale** — Appeler pour signaler une fuite et donner son adresse<br>**Production écrite** — Confirmer la date du rendez-vous |
 
-### Fiche A1.6 · Respectons notre immeuble !
+### 8. Respectons notre immeuble !
 
-**Les règles à l’école et dans l’immeuble** · `a1-l06` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 41–46 · [Guide, p. 18–20](programme-fle-guides.pdf#page=18) · [Situation, p. 6](fiches-fle-eleves.pdf#page=6)
+**Les règles à l’école et dans l’immeuble** · `a1-l06` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 41–46 · [Guide, p. 24–26](programme-fle-guides.pdf#page=24) · [Situation, p. 8](fiches-fle-eleves.pdf#page=8)
 
 **Dossiers disponibles** — L’immeuble, les qualités des voisins, les règles de voisinage, les animaux domestiques et les règles de la classe. Les [cinq parcours](dossiers-fle.md) proposent chacun un lexique illustré modifiable, une mise en situation et deux niveaux d’écrit. Le travail sur la buanderie fait partie des règles de voisinage.
 
@@ -691,9 +729,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Impératif pour donner un conseil ou un ordre | Transformer un conseil en consigne de classe à l’impératif<br>Adapter la consigne à « tu » ou « vous » |
 | **Communication** | S’informer sur un fonctionnement · Comprendre et donner des instructions simples · Échanger sur un règlement | Associer un pictogramme à une règle<br>Demander comment utiliser la buanderie<br>Expliquer une règle de classe à un nouvel élève<br>**Compréhension orale** — Identifier la consigne donnée par le concierge<br>**Compréhension écrite** — Repérer les horaires autorisés dans un règlement<br>**Production orale** — Expliquer une règle à un nouveau voisin<br>**Production écrite** — Rédiger une consigne pour le hall |
 
-### Fiche A1.7 · Le cours commence à quelle heure ?
+### 9. Le cours commence à quelle heure ?
 
-**L’école et l’université** · `a1-l07` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 47–52 · [Guide, p. 21–23](programme-fle-guides.pdf#page=21) · [Situation, p. 7](fiches-fle-eleves.pdf#page=7)
+**L’école et l’université** · `a1-l07` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 47–52 · [Guide, p. 27–29](programme-fle-guides.pdf#page=27) · [Situation, p. 9](fiches-fle-eleves.pdf#page=9)
 
 **Dossiers disponibles** — Les cours et les horaires, se repérer dans l’école, le matériel et les consignes, les devoirs et les examens, l’inscription et la carte d’étudiant. Dans ces [cinq parcours](dossiers-fle.md), les réponses donnent des indices de lieu, d’heure, de personne ou de quantité pour construire une question.
 
@@ -747,11 +785,11 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Mots interrogatifs qui, quoi, où, quelle, quand, combien, comment | Choisir le mot interrogatif adapté<br>Construire une question à partir de sa réponse |
 | **Communication** | Demander des explications simples · S’orienter et orienter quelqu’un dans un lieu d’études · Comprendre et expliquer l’organisation de ses études | Compléter un échange au secrétariat<br>Guider une personne jusqu’à sa salle<br>Emprunter un objet ou demander de l’aide pour un devoir<br>**Compréhension orale** — Retrouver le numéro de la salle annoncée<br>**Compréhension écrite** — Repérer une salle et un cours sur un emploi du temps<br>**Production orale** — Demander le lieu et l’heure d’un cours<br>**Production écrite** — Écrire une question au secrétariat |
 
-### Fiche A1.8 · Je me couche tôt.
+### 10. Je me couche tôt.
 
 **[Cinq dossiers de vocabulaire](dossiers-fle.md)** — Les moments de la journée, les habitudes du matin et du soir, la toilette et les vêtements, les trois repas et les activités du quotidien. Pour préparer le partage de la salle de bains, commencer par remettre les gestes dans l’ordre, puis comparer les horaires et jouer la demande d’un objet manquant.
 
-**La journée et les habitudes** · `a1-l08` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 53–58 · [Guide, p. 24–26](programme-fle-guides.pdf#page=24) · [Situation, p. 8](fiches-fle-eleves.pdf#page=8)
+**La journée et les habitudes** · `a1-l08` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 53–58 · [Guide, p. 30–32](programme-fle-guides.pdf#page=30) · [Situation, p. 10](fiches-fle-eleves.pdf#page=10)
 
 **Présentation** — Deux personnes partagent la salle de bains. Elles doivent convenir d’un ordre de passage.
 
@@ -802,9 +840,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Verbes pronominaux, dont se préparer et s’habiller | Relier chaque sujet au bon pronom réfléchi<br>Compléter une routine avec des verbes pronominaux<br>Conjuguer « se laver » et « se brosser les dents » |
 | **Communication** | Parler de sa journée · Demander et donner des informations sur ses habitudes · Demander et donner des conseils sur l’organisation du temps | Reconstituer un échange sur les habitudes<br>Donner un conseil pour arriver à l’heure<br>Expliquer sa routine avant et après l’école<br>**Compréhension orale** — Repérer l’ordre des activités du matin<br>**Compréhension écrite** — Comparer deux emplois du temps simples<br>**Production orale** — Raconter sa matinée avec trois images<br>**Production écrite** — Écrire trois phrases sur sa journée |
 
-### Fiche A1.9 · C’est une collègue sérieuse.
+### 11. C’est une collègue sérieuse.
 
-**Le travail et les collègues** · `a1-l09` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 59–64 · [Guide, p. 27–29](programme-fle-guides.pdf#page=27) · [Situation, p. 9](fiches-fle-eleves.pdf#page=9)
+**Le travail et les collègues** · `a1-l09` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 59–64 · [Guide, p. 33–35](programme-fle-guides.pdf#page=33) · [Situation, p. 11](fiches-fle-eleves.pdf#page=11)
 
 **Présentation** — Le bureau accueille Maya. L’équipe doit lui montrer son poste.
 
@@ -855,9 +893,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Accord des adjectifs au féminin | Passer un adjectif au féminin<br>Corriger l’accord dans un portrait de collègue |
 | **Communication** | Comprendre une annonce d’emploi · Parler de soi et de ses collègues · Parler de son travail et de son environnement professionnel | Associer un profil à un poste<br>Compléter un dialogue d’accueil au travail<br>**Compréhension orale** — Identifier la fonction d’une collègue<br>**Compréhension écrite** — Trouver le lieu de travail dans une annonce<br>**Production orale** — Présenter une collègue à l’équipe<br>**Production écrite** — Décrire un poste de travail en deux phrases |
 
-### Fiche A1.10 · Ça me plaît !
+### 12. Ça me plaît !
 
-**Les achats en magasin** · `a1-l10` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 65–70 · [Guide, p. 30–32](programme-fle-guides.pdf#page=30) · [Situation, p. 10](fiches-fle-eleves.pdf#page=10)
+**Les achats en magasin** · `a1-l10` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 65–70 · [Guide, p. 36–38](programme-fle-guides.pdf#page=36) · [Situation, p. 12](fiches-fle-eleves.pdf#page=12)
 
 **Présentation** — La veste de la vitrine est trop petite. Le client dispose de 40 francs.
 
@@ -908,9 +946,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Politesse avec le conditionnel | Repérer une demande polie<br>Reformuler une demande avec « je voudrais » ou « pourriez-vous » |
 | **Communication** | S’informer sur un article · Demander et dire la taille ou la pointure · Formuler une demande polie · Exprimer son appréciation | Choisir une réponse sur la taille ou la pointure<br>Reconstituer un échange en boutique<br>Repérer une réduction en magasin ou en papeterie<br>**Compréhension orale** — Identifier l’article et la taille demandés<br>**Compréhension écrite** — Lire le prix et la matière sur une étiquette<br>**Production orale** — Demander à essayer un vêtement et donner son avis<br>**Production écrite** — Demander si une taille est disponible |
 
-### Fiche A1.11 · Je suis végétarien !
+### 13. Je suis végétarien !
 
-**Commander au restaurant** · `a1-l11` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 71–76 · [Guide, p. 33–35](programme-fle-guides.pdf#page=33) · [Situation, p. 11](fiches-fle-eleves.pdf#page=11)
+**Commander au restaurant** · `a1-l11` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 71–76 · [Guide, p. 39–41](programme-fle-guides.pdf#page=39) · [Situation, p. 13](fiches-fle-eleves.pdf#page=13)
 
 **Présentation** — La personne veut un repas sans viande et une boisson. Un plat est épuisé.
 
@@ -962,9 +1000,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Articles partitifs du, de la, de l’ · Négation avec pas de | Choisir « du », « de la » ou « de l’ »<br>Transformer une commande avec « pas de » |
 | **Communication** | Commander à manger et à boire · Demander l’addition et le prix d’un repas · Donner son appréciation | Remettre les étapes du service dans l’ordre<br>Compléter une commande et demander l’addition<br>Indiquer ses jours de cantine et signaler une allergie fictive<br>**Compréhension orale** — Identifier les plats commandés<br>**Compréhension écrite** — Retrouver le prix d’un repas sur la carte<br>**Production orale** — Commander une boisson et un plat<br>**Production écrite** — Écrire un avis simple sur le repas |
 
-### Fiche A1.12 · Une tarte pour combien ?
+### 14. Une tarte pour combien ?
 
-**À la boulangerie** · `a1-l12` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 77–82 · [Guide, p. 36–38](programme-fle-guides.pdf#page=36) · [Situation, p. 12](fiches-fle-eleves.pdf#page=12)
+**À la boulangerie** · `a1-l12` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 77–82 · [Guide, p. 42–44](programme-fle-guides.pdf#page=42) · [Situation, p. 14](fiches-fle-eleves.pdf#page=14)
 
 **Présentation** — Le groupe partage un goûter. Une personne supplémentaire arrive.
 
@@ -1015,9 +1053,41 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Expression de la quantité | Compléter avec une expression de quantité<br>Reformuler avec « un kilo de » ou « un peu de » |
 | **Communication** | Échanger à la boulangerie · Comprendre et exprimer des quantités · Comprendre une recette simple | Associer chaque demande à sa quantité<br>Remettre une recette simple dans l’ordre<br>**Compréhension orale** — Noter le nombre de pains demandés<br>**Compréhension écrite** — Repérer les ingrédients dans une recette<br>**Production orale** — Commander un gâteau pour plusieurs personnes<br>**Production écrite** — Préparer une liste de courses avec les quantités |
 
-### Fiche A1.13 · Chez le médecin
+### 15. Mon corps
 
-**Chez le médecin** · `a1-l13` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 83–88 · [Guide, p. 39–41](programme-fle-guides.pdf#page=39) · [Situation, p. 13](fiches-fle-eleves.pdf#page=13)
+**Le corps, le visage et les gestes** · `a1-l23` · [Guide, p. 45–47](programme-fle-guides.pdf#page=45) · [Situation, p. 15](fiches-fle-eleves.pdf#page=15)
+
+**Présentation** — Au début du cours, le groupe fait quelques gestes simples.
+
+**Dossiers dans le générateur** — Les parties du corps · Les parties du visage
+
+#### Guide pédagogique · Mon corps
+
+**Objectif de la leçon** — Je peux nommer les parties du corps et du visage.
+
+- **Matériel à préparer** — Une silhouette, un visage et des étiquettes
+- **Mots utiles** — les bras, les jambes, les mains, les pieds, les yeux, le nez, la bouche
+- **Exemple** — Je lève les bras. Je ferme les yeux.
+- **Document à donner** — Je lève une main. Je touche mon nez. Je baisse la main.
+- **Question sur le document** — Que touche la personne ?
+- **Réponse attendue** — Son nez.
+- **Message à lire à voix haute, enseignant uniquement** — Ferme les yeux. Ouvre les yeux. Lève les deux bras.
+- **Question après écoute** — Que faut-il lever ?
+- **Réponse attendue** — Les deux bras.
+- **Production orale** — Nommer une partie du corps. Le partenaire la montre sur un dessin.
+- **Production écrite** — Écris deux gestes simples.
+- **Exemple de réponse** — Je lève la main. Je plie les genoux.
+- **Aide** — Montrer les gestes sur soi ou sur une silhouette.
+- **Critère de réussite** — Le partenaire montre les bonnes parties du corps.
+- **Réemploi** — Préparer un petit échauffement à deux.
+
+#### Grammaire
+
+- **Un bras, deux bras** — Je nomme les parties du corps.
+
+### 16. Chez le médecin
+
+**Chez le médecin** · `a1-l13` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 83–88 · [Guide, p. 48–50](programme-fle-guides.pdf#page=48) · [Situation, p. 16](fiches-fle-eleves.pdf#page=16)
 
 **Présentation** — Un personnage a mal au genou. Il peut venir au cabinet uniquement le matin.
 
@@ -1025,7 +1095,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 
 **Objectif de la leçon** — Je peux dire où j’ai mal et obtenir un rendez-vous.
 
-- **Point de départ** — Montrer le corps et le visage sur une silhouette. Au besoin, reprendre les images de la leçon A1.2.
+- **Point de départ** — Montrer le corps et le visage sur une silhouette. Au besoin, reprendre les images de la leçon A1.15.
 - **Matériel à préparer** — Une silhouette, une carte de douleur et un agenda de jeu
 - **Document à donner** — Cabinet du Parc • consultation sur rendez-vous • téléphone le matin
 - **Questions sur le document** — Où va le personnage ? Comment prendre rendez-vous ?
@@ -1068,9 +1138,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Articles contractés et formes avec à, au, à la, aux | Compléter « j’ai mal » avec « au », « à la », « à l’ » ou « aux »<br>Corriger les formes contractées<br>Distinguer « au cabinet » et « chez le médecin » |
 | **Communication** | Expliquer un problème simple · Donner des informations sur son état de santé · Comprendre un conseil | Relier un symptôme à une réplique<br>Reconstituer une consultation<br>Dire « J’ai mal aux dents » puis répondre au dentiste<br>**Compréhension orale** — Repérer l’heure du rendez-vous au cabinet<br>**Compréhension écrite** — Identifier le lieu sur une confirmation de visite<br>**Production orale** — Dire où on a mal à partir d’un dessin<br>**Production écrite** — Écrire un message de demande de rendez-vous |
 
-### Fiche A1.14 · À la pharmacie
+### 17. À la pharmacie
 
-**À la pharmacie** · `a1-l14` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 89–94 · [Guide, p. 42–44](programme-fle-guides.pdf#page=42) · [Situation, p. 14](fiches-fle-eleves.pdf#page=14)
+**À la pharmacie** · `a1-l14` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 89–94 · [Guide, p. 51–53](programme-fle-guides.pdf#page=51) · [Situation, p. 17](fiches-fle-eleves.pdf#page=17)
 
 **Présentation** — Un message indique que le produit est prêt. La personne ignore ce qu’elle doit apporter.
 
@@ -1121,9 +1191,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Obligation avec il faut et devoir | Compléter avec « il faut » et un infinitif<br>Reformuler une obligation avec « devoir » |
 | **Communication** | Comprendre une instruction · S’informer sur la manière de procéder · Demander des précisions | Mettre en ordre un dialogue à la pharmacie<br>Demander de répéter une instruction<br>Trouver la nouvelle adresse d’une pharmacie de garde<br>**Compréhension orale** — Identifier le document demandé au comptoir<br>**Compréhension écrite** — Repérer l’heure d’ouverture sur une affiche<br>**Production orale** — Demander une précision au pharmacien<br>**Production écrite** — Écrire une question sur une consigne |
 
-### Fiche A1.15 · Quel bus va à la mairie ?
+### 18. Quel bus va à la mairie ?
 
-**Se déplacer en ville** · `a1-l15` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 95–100 · [Guide, p. 45–47](programme-fle-guides.pdf#page=45) · [Situation, p. 15](fiches-fle-eleves.pdf#page=15)
+**Se déplacer en ville** · `a1-l15` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 95–100 · [Guide, p. 54–56](programme-fle-guides.pdf#page=54) · [Situation, p. 18](fiches-fle-eleves.pdf#page=18)
 
 **Dossiers disponibles** — Prendre le bon bus · Indiquer un chemin à pied · Les lieux en ville.
 
@@ -1176,9 +1246,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Aller au présent | Compléter les formes du verbe « aller »<br>Changer le sujet dans une indication de trajet |
 | **Communication** | Demander son chemin · Aborder quelqu’un pour demander de l’aide · S’orienter dans les transports publics | Choisir une formule pour aborder quelqu’un<br>Remettre les indications d’un trajet dans l’ordre<br>Expliquer où descendre à partir de l’annonce du tram<br>**Compréhension orale** — Reconnaître le prochain arrêt annoncé<br>**Compréhension écrite** — Suivre un itinéraire sur un plan de bus<br>**Production orale** — Demander son chemin vers la mairie<br>**Production écrite** — Envoyer deux indications pour rejoindre un lieu |
 
-### Fiche A1.16 · Tu vas où ?
+### 19. Tu vas où ?
 
-**Les villes, les trajets et les horaires** · `a1-l16` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 101–106 · [Guide, p. 48–50](programme-fle-guides.pdf#page=48) · [Situation, p. 16](fiches-fle-eleves.pdf#page=16)
+**Les villes, les trajets et les horaires** · `a1-l16` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 101–106 · [Guide, p. 57–59](programme-fle-guides.pdf#page=57) · [Situation, p. 19](fiches-fle-eleves.pdf#page=19)
 
 **Dossiers disponibles** — Lire un horaire de train · Acheter un titre de transport · Partager un trajet en voiture · Partir en car.
 
@@ -1231,9 +1301,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Adjectif interrogatif quel, quelle, quels, quelles | Choisir « quel », « quelle », « quels » ou « quelles »<br>Reconstituer une question sur un trajet |
 | **Communication** | Demander et indiquer des trajets et des horaires · S’informer sur les prix · Comparer les modes de transport | Associer chaque question au bon horaire<br>Comparer deux options au guichet<br>Montrer les villes de départ et d’arrivée sur une carte muette<br>**Compréhension orale** — Repérer la voie et l’heure de départ<br>**Compréhension écrite** — Comparer deux horaires et deux prix entre deux villes suisses<br>**Production orale** — Demander le tarif d’un billet<br>**Production écrite** — Indiquer son heure d’arrivée dans un message |
 
-### Fiche A1.17 · J’ai un vol pour Bruxelles.
+### 20. J’ai un vol pour Bruxelles.
 
-**Prendre l’avion** · `a1-l17` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 107–112 · [Guide, p. 51–53](programme-fle-guides.pdf#page=51) · [Situation, p. 17](fiches-fle-eleves.pdf#page=17)
+**Prendre l’avion** · `a1-l17` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 107–112 · [Guide, p. 60–62](programme-fle-guides.pdf#page=60) · [Situation, p. 20](fiches-fle-eleves.pdf#page=20)
 
 **Dossiers disponibles** — Vérifier un vol · Enregistrer et retrouver ses bagages · Préparer ses documents de voyage.
 
@@ -1286,9 +1356,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Prépositions de lieu avec les pays, en, au, aux | Classer les pays selon la préposition<br>Compléter un itinéraire avec « en », « au » ou « aux » |
 | **Communication** | S’orienter dans l’aéroport · Suivre des instructions · Présenter les documents nécessaires · Se repérer dans une réservation en ligne | Ordonner les étapes de l’embarquement<br>Choisir le document à présenter<br>Vérifier une liste pour préparer sa valise<br>**Compréhension orale** — Repérer la porte d’embarquement annoncée<br>**Compréhension écrite** — Retrouver un vol sur une réservation<br>**Production orale** — Répondre aux questions à l’enregistrement<br>**Production écrite** — Compléter les champs d’une réservation |
 
-### Fiche A1.18 · On voudrait réserver pour 2 nuits.
+### 21. On voudrait réserver pour 2 nuits.
 
-**Réserver un hébergement** · `a1-l18` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 113–118 · [Guide, p. 54–56](programme-fle-guides.pdf#page=54) · [Situation, p. 18](fiches-fle-eleves.pdf#page=18)
+**Réserver un hébergement** · `a1-l18` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 113–118 · [Guide, p. 63–65](programme-fle-guides.pdf#page=63) · [Situation, p. 21](fiches-fle-eleves.pdf#page=21)
 
 **Dossiers disponibles** — Réserver une chambre · Choisir une formule de séjour · Décrire la chambre · Explorer les paysages suisses.
 
@@ -1342,9 +1412,41 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Prépositions de lieu devant, derrière, à côté de, entre, à gauche de, à droite de | Localiser des objets sur un plan<br>Compléter avec « devant », « derrière » ou « entre »<br>Situer un camping près d’un lac |
 | **Communication** | Réserver par téléphone · Comprendre des informations sur les lieux d’un hôtel · Localiser un endroit | Reconstituer un appel de réservation<br>Indiquer un lieu dans l’hôtel<br>Choisir un hébergement à partir de deux paysages<br>**Compréhension orale** — Repérer le nombre de nuits et le tarif<br>**Compréhension écrite** — Vérifier les équipements sur une offre<br>**Production orale** — Réserver une chambre par téléphone<br>**Production écrite** — Écrire une demande de réservation |
 
-### Fiche A1.19 · Il fait beau, on fait du vélo !
+### 22. La météo
 
-**Les sports et la météo** · `a1-l19` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 119–124 · [Guide, p. 57–59](programme-fle-guides.pdf#page=57) · [Situation, p. 19](fiches-fle-eleves.pdf#page=19)
+**Le temps qu’il fait** · `a1-l24` · [Guide, p. 66–68](programme-fle-guides.pdf#page=66) · [Situation, p. 22](fiches-fle-eleves.pdf#page=22)
+
+**Présentation** — Tu regardes la météo avant de sortir.
+
+**Dossiers dans le générateur** — Quel temps fait-il ?
+
+#### Guide pédagogique · La météo
+
+**Objectif de la leçon** — Je peux dire quel temps il fait.
+
+- **Matériel à préparer** — Trois images du ciel et un bulletin météo
+- **Mots utiles** — le soleil, la pluie, le vent, la neige, chaud, froid
+- **Exemple** — Il pleut. Il fait froid.
+- **Document à donner** — À Sion, il y a du soleil le matin. L’après-midi, il pleut.
+- **Question sur le document** — Quand pleut-il ?
+- **Réponse attendue** — L’après-midi.
+- **Message à lire à voix haute, enseignant uniquement** — Ce matin, il y a du brouillard à Lausanne. À midi, il y a du soleil.
+- **Question après écoute** — Quel temps fait-il à midi ?
+- **Réponse attendue** — Il y a du soleil.
+- **Production orale** — Demander et donner la météo de deux villes.
+- **Production écrite** — Écris la météo du matin.
+- **Exemple de réponse** — Ce matin, il y a du brouillard.
+- **Aide** — Associer une image du ciel à chaque phrase.
+- **Critère de réussite** — Le partenaire choisit le bon bulletin.
+- **Réemploi** — Dire le temps qu’il fait aujourd’hui.
+
+#### Grammaire
+
+- **Quel temps fait-il ?** — Je dis le temps qu’il fait.
+
+### 23. Les activités sportives
+
+**Les activités sportives** · `a1-l19` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 119–124 · [Guide, p. 69–71](programme-fle-guides.pdf#page=69) · [Situation, p. 23](fiches-fle-eleves.pdf#page=23)
 
 **Dossiers disponibles** — Proposer une activité sportive · Adapter une sortie à la météo · Choisir une activité selon la saison.
 
@@ -1398,9 +1500,9 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Faire au présent avec du, de la, de l’ | Conjuguer « faire » au présent<br>Choisir le partitif qui convient à chaque sport<br>Choisir l’article des mots de la météo |
 | **Communication** | Informer et s’informer sur le temps · Parler d’un sport qu’on pratique · Exprimer son désaccord | Associer une activité à une prévision<br>Choisir une réponse pour exprimer son désaccord<br>Suivre les consignes à la piscine ou au stade<br>**Compréhension orale** — Identifier le temps prévu pour samedi<br>**Compréhension écrite** — Choisir un créneau sur un bulletin météo<br>**Production orale** — Proposer un sport et réagir à une autre idée<br>**Production écrite** — Écrire un court message pour organiser une sortie |
 
-### Fiche A1.20 · On va voir ce spectacle ?
+### 24. On va voir ce spectacle ?
 
-**Les sorties culturelles** · `a1-l20` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 125–130 · [Guide, p. 60–62](programme-fle-guides.pdf#page=60) · [Situation, p. 20](fiches-fle-eleves.pdf#page=20)
+**Les sorties culturelles** · `a1-l20` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 125–130 · [Guide, p. 72–74](programme-fle-guides.pdf#page=72) · [Situation, p. 24](fiches-fle-eleves.pdf#page=24)
 
 **Dossiers disponibles** — Inviter à un spectacle · Organiser une visite au musée · Trouver le lieu de la sortie · Rencontrer les artistes.
 
@@ -1459,7 +1561,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 1. Je préfère acheter un lave-linge d’occasion.
 
-**Acheter, payer et retourner un produit** · `a2-l01` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 11–16 · [Guide, p. 63–65](programme-fle-guides.pdf#page=63) · [Situation, p. 21](fiches-fle-eleves.pdf#page=21)
+**Acheter, payer et retourner un produit** · `a2-l01` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 11–16 · [Guide, p. 75–77](programme-fle-guides.pdf#page=75) · [Situation, p. 25](fiches-fle-eleves.pdf#page=25)
 
 **Présentation** — Un téléphone neuf ne s’allume plus. Il faut identifier la commande et savoir comment le renvoyer.
 
@@ -1513,7 +1615,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 2. C’est un ticket commun pour le parking et le tram ?
 
-**Choisir un moyen de transport** · `a2-l02` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 17–22 · [Guide, p. 66–68](programme-fle-guides.pdf#page=66) · [Situation, p. 22](fiches-fle-eleves.pdf#page=22)
+**Choisir un moyen de transport** · `a2-l02` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 17–22 · [Guide, p. 78–80](programme-fle-guides.pdf#page=78) · [Situation, p. 26](fiches-fle-eleves.pdf#page=26)
 
 **Présentation** — Une amie attend à la station Victor Hugo pour rejoindre un atelier. Des travaux changent le trajet.
 
@@ -1567,7 +1669,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 3. Les nouveaux locataires vont emménager demain.
 
-**Chercher un logement et déménager** · `a2-l03` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 23–28 · [Guide, p. 69–71](programme-fle-guides.pdf#page=69) · [Situation, p. 23](fiches-fle-eleves.pdf#page=23)
+**Chercher un logement et déménager** · `a2-l03` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 23–28 · [Guide, p. 81–83](programme-fle-guides.pdf#page=81) · [Situation, p. 27](fiches-fle-eleves.pdf#page=27)
 
 **Présentation** — Une personne cherche un studio. Elle travaille le matin et doit préparer son dossier.
 
@@ -1621,7 +1723,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 4. Je voudrais renouveler mon titre de séjour.
 
-**Les démarches administratives** · `a2-l04` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 29–34 · [Guide, p. 72–74](programme-fle-guides.pdf#page=72) · [Situation, p. 24](fiches-fle-eleves.pdf#page=24)
+**Les démarches administratives** · `a2-l04` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 29–34 · [Guide, p. 84–86](programme-fle-guides.pdf#page=84) · [Situation, p. 28](fiches-fle-eleves.pdf#page=28)
 
 **Présentation** — La commune fictive demande un justificatif. La personne veut conserver une preuve de son envoi.
 
@@ -1675,7 +1777,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 5. Tu regardes les infos sur quelle chaîne ?
 
-**L’actualité et les repères historiques** · `a2-l05` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 35–40 · [Guide, p. 75–77](programme-fle-guides.pdf#page=75) · [Situation, p. 25](fiches-fle-eleves.pdf#page=25)
+**L’actualité et les repères historiques** · `a2-l05` · Sommaire A2 p. 1 (imprimée 5) · Leçon annoncée p. 35–40 · [Guide, p. 87–89](programme-fle-guides.pdf#page=87) · [Situation, p. 29](fiches-fle-eleves.pdf#page=29)
 
 **Présentation** — Une classe prépare une sortie sur l’histoire suisse. Une ancienne annonce circule encore.
 
@@ -1728,7 +1830,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 6. Ça te dit de venir pique-niquer ?
 
-**Inviter et répondre à une invitation** · `a2-l06` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 41–46 · [Guide, p. 78–80](programme-fle-guides.pdf#page=78) · [Situation, p. 26](fiches-fle-eleves.pdf#page=26)
+**Inviter et répondre à une invitation** · `a2-l06` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 41–46 · [Guide, p. 90–92](programme-fle-guides.pdf#page=90) · [Situation, p. 30](fiches-fle-eleves.pdf#page=30)
 
 **Présentation** — Un voisin invite la classe à un pique-nique. L’élève ne peut arriver qu’à midi.
 
@@ -1781,7 +1883,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 7. Aujourd’hui il y a une soirée salsa !
 
-**Faire de nouvelles rencontres** · `a2-l07` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 47–52 · [Guide, p. 81–83](programme-fle-guides.pdf#page=81) · [Situation, p. 27](fiches-fle-eleves.pdf#page=27)
+**Faire de nouvelles rencontres** · `a2-l07` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 47–52 · [Guide, p. 93–95](programme-fle-guides.pdf#page=93) · [Situation, p. 31](fiches-fle-eleves.pdf#page=31)
 
 **Présentation** — Une personne veut pratiquer le français et cherche une rencontre ouverte aux débutants.
 
@@ -1834,7 +1936,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 8. On mangera et on dansera dehors !
 
-**Organiser une fête ou une sortie** · `a2-l08` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 53–58 · [Guide, p. 84–86](programme-fle-guides.pdf#page=84) · [Situation, p. 28](fiches-fle-eleves.pdf#page=28)
+**Organiser une fête ou une sortie** · `a2-l08` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 53–58 · [Guide, p. 96–98](programme-fle-guides.pdf#page=96) · [Situation, p. 32](fiches-fle-eleves.pdf#page=32)
 
 **Présentation** — La classe attend 24 personnes et dispose de 80 CHF. Il faut annoncer un choix réaliste.
 
@@ -1887,7 +1989,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 9. C’est une fête que nous organisons en fin d’année.
 
-**Participer à la vie scolaire** · `a2-l09` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 59–64 · [Guide, p. 87–89](programme-fle-guides.pdf#page=87) · [Situation, p. 29](fiches-fle-eleves.pdf#page=29)
+**Participer à la vie scolaire** · `a2-l09` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 59–64 · [Guide, p. 99–101](programme-fle-guides.pdf#page=99) · [Situation, p. 33](fiches-fle-eleves.pdf#page=33)
 
 **Présentation** — Une personne accompagne un élève qui a besoin d’aide pour ses devoirs. Elle doit comprendre un avis de l’école.
 
@@ -1940,7 +2042,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 10. On voudrait se rendre utiles dans une association.
 
-**S’engager dans une association** · `a2-l10` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 65–70 · [Guide, p. 90–92](programme-fle-guides.pdf#page=90) · [Situation, p. 30](fiches-fle-eleves.pdf#page=30)
+**S’engager dans une association** · `a2-l10` · Sommaire A2 p. 2 (imprimée 6) · Leçon annoncée p. 65–70 · [Guide, p. 102–104](programme-fle-guides.pdf#page=102) · [Situation, p. 34](fiches-fle-eleves.pdf#page=34)
 
 **Présentation** — Une famille donne des objets. Le vélo a un pneu à changer et l’association refuse certains dons.
 
@@ -1994,7 +2096,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 11. On y mange quels types de plats ?
 
-**Parler de cuisine et de restaurants** · `a2-l11` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 71–76 · [Guide, p. 93–95](programme-fle-guides.pdf#page=93) · [Situation, p. 31](fiches-fle-eleves.pdf#page=31)
+**Parler de cuisine et de restaurants** · `a2-l11` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 71–76 · [Guide, p. 105–107](programme-fle-guides.pdf#page=105) · [Situation, p. 35](fiches-fle-eleves.pdf#page=35)
 
 **Présentation** — Un groupe sort à midi. Une participante doit repartir à 13 h et cherche un repas sans viande.
 
@@ -2047,7 +2149,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 12. Je peux m’inscrire pour samedi prochain ?
 
-**S’inscrire à une activité de loisir** · `a2-l12` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 77–82 · [Guide, p. 96–98](programme-fle-guides.pdf#page=96) · [Situation, p. 32](fiches-fle-eleves.pdf#page=32)
+**S’inscrire à une activité de loisir** · `a2-l12` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 77–82 · [Guide, p. 108–110](programme-fle-guides.pdf#page=108) · [Situation, p. 36](fiches-fle-eleves.pdf#page=36)
 
 **Présentation** — Une élève souhaite essayer une activité après les cours sans acheter de matériel.
 
@@ -2100,7 +2202,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 13. J’adore cuisiner ! Ça me détend.
 
-**Les loisirs et le week-end** · `a2-l13` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 83–88 · [Guide, p. 99–101](programme-fle-guides.pdf#page=99) · [Situation, p. 33](fiches-fle-eleves.pdf#page=33)
+**Les loisirs et le week-end** · `a2-l13` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 83–88 · [Guide, p. 111–113](programme-fle-guides.pdf#page=111) · [Situation, p. 37](fiches-fle-eleves.pdf#page=37)
 
 **Présentation** — Une personne raconte une sortie et veut la proposer à un ami qui préfère les activités calmes.
 
@@ -2153,7 +2255,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 14. Alors, tu passes de bonnes vacances ?
 
-**Les vacances et les sorties** · `a2-l14` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 89–94 · [Guide, p. 102–104](programme-fle-guides.pdf#page=102) · [Situation, p. 34](fiches-fle-eleves.pdf#page=34)
+**Les vacances et les sorties** · `a2-l14` · Sommaire A2 p. 3 (imprimée 7) · Leçon annoncée p. 89–94 · [Guide, p. 114–116](programme-fle-guides.pdf#page=114) · [Situation, p. 38](fiches-fle-eleves.pdf#page=38)
 
 **Présentation** — Une famille hésite entre la plage et un musée. Elle veut garder une solution en cas de mauvais temps.
 
@@ -2206,7 +2308,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 15. Expliquer un souci de santé
 
-**Expliquer un souci de santé** · `a2-l15` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 95–100 · [Guide, p. 105–107](programme-fle-guides.pdf#page=105) · [Situation, p. 35](fiches-fle-eleves.pdf#page=35)
+**Expliquer un souci de santé** · `a2-l15` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 95–100 · [Guide, p. 117–119](programme-fle-guides.pdf#page=117) · [Situation, p. 39](fiches-fle-eleves.pdf#page=39)
 
 **Présentation** — Nora a mal à une dent depuis hier. Son rendez-vous est annulé. Elle est disponible le matin.
 
@@ -2214,7 +2316,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 **Objectif de la leçon** — Je peux décrire une douleur et déplacer un rendez-vous.
 
-- **Point de départ** — Reprendre sans légende la silhouette A1.13 avant de nommer une douleur ou un symptôme.
+- **Point de départ** — Reprendre sans légende la silhouette A1.15 avant de nommer une douleur ou un symptôme.
 - **Matériel à préparer** — Une silhouette, un schéma du visage, un agenda et une carte d’assurance fictive
 - **Document à donner** — Cabinet dentaire • aujourd’hui à 15 h 30 • apporter la carte d’assurance • SMS si la ligne est occupée
 - **Questions sur le document** — À quelle heure était la visite ? Que faut-il apporter ? Comment laisser un message ?
@@ -2260,7 +2362,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 16. Alors le parcours santé, c’était comment ?
 
-**Faire du sport et donner son avis** · `a2-l16` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 101–106 · [Guide, p. 108–110](programme-fle-guides.pdf#page=108) · [Situation, p. 36](fiches-fle-eleves.pdf#page=36)
+**Faire du sport et donner son avis** · `a2-l16` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 101–106 · [Guide, p. 120–122](programme-fle-guides.pdf#page=120) · [Situation, p. 40](fiches-fle-eleves.pdf#page=40)
 
 **Présentation** — Une personne allait au stade après le travail. Elle finit à 18 h et l’entraînement change.
 
@@ -2313,7 +2415,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 17. Il ne faut pas manger trop d’aliments gras.
 
-**Manger équilibré** · `a2-l17` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 107–112 · [Guide, p. 111–113](programme-fle-guides.pdf#page=111) · [Situation, p. 37](fiches-fle-eleves.pdf#page=37)
+**Manger équilibré** · `a2-l17` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 107–112 · [Guide, p. 123–125](programme-fle-guides.pdf#page=123) · [Situation, p. 41](fiches-fle-eleves.pdf#page=41)
 
 **Présentation** — Un personnage doit éviter les noix. La liste des ingrédients d’un plat a changé. Il veut poser la question à la cantine.
 
@@ -2366,7 +2468,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 18. C’est aussi vert et calme qu’un village.
 
-**Comparer la ville et la campagne** · `a2-l18` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 113–118 · [Guide, p. 114–116](programme-fle-guides.pdf#page=114) · [Situation, p. 38](fiches-fle-eleves.pdf#page=38)
+**Comparer la ville et la campagne** · `a2-l18` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 113–118 · [Guide, p. 126–128](programme-fle-guides.pdf#page=126) · [Situation, p. 42](fiches-fle-eleves.pdf#page=42)
 
 **Présentation** — Une personne cherche un endroit calme avec un trajet de moins de 25 minutes. Une nouvelle liaison est annoncée.
 
@@ -2419,7 +2521,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 19. Prendre soin de soi
 
-**Prendre soin de soi** · `a2-l19` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 119–124 · [Guide, p. 117–119](programme-fle-guides.pdf#page=117) · [Situation, p. 39](fiches-fle-eleves.pdf#page=39)
+**Prendre soin de soi** · `a2-l19` · Sommaire A2 p. 4 (imprimée 8) · Leçon annoncée p. 119–124 · [Guide, p. 129–131](programme-fle-guides.pdf#page=129) · [Situation, p. 43](fiches-fle-eleves.pdf#page=43)
 
 **Présentation** — Un personnage se sent stressé avant un exposé fictif à 14 h. Il aimerait répéter à l’écart.
 
@@ -2472,7 +2574,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 20. J’ai envie de changer de métier.
 
-**Choisir une formation** · `a2-l20` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 125–130 · [Guide, p. 120–122](programme-fle-guides.pdf#page=120) · [Situation, p. 40](fiches-fle-eleves.pdf#page=40)
+**Choisir une formation** · `a2-l20` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 125–130 · [Guide, p. 132–134](programme-fle-guides.pdf#page=132) · [Situation, p. 44](fiches-fle-eleves.pdf#page=44)
 
 **Présentation** — Une personne souhaite suivre des cours du soir. Elle doit vérifier les horaires et le coût avant de s’inscrire.
 
@@ -2526,7 +2628,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 21. Je voudrais m’inscrire à Pôle Emploi.
 
-**Chercher un stage ou un emploi** · `a2-l21` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 131–136 · [Guide, p. 123–125](programme-fle-guides.pdf#page=123) · [Situation, p. 41](fiches-fle-eleves.pdf#page=41)
+**Chercher un stage ou un emploi** · `a2-l21` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 131–136 · [Guide, p. 135–137](programme-fle-guides.pdf#page=135) · [Situation, p. 45](fiches-fle-eleves.pdf#page=45)
 
 **Présentation** — Un candidat sans expérience peut travailler le matin. Une des deux offres vient de changer.
 
@@ -2579,7 +2681,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 22. Comment se passe ta recherche d’emploi ?
 
-**Répondre à une offre d’emploi** · `a2-l22` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 137–142 · [Guide, p. 126–128](programme-fle-guides.pdf#page=126) · [Situation, p. 42](fiches-fle-eleves.pdf#page=42)
+**Répondre à une offre d’emploi** · `a2-l22` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 137–142 · [Guide, p. 138–140](programme-fle-guides.pdf#page=138) · [Situation, p. 46](fiches-fle-eleves.pdf#page=46)
 
 **Présentation** — Une personne a aidé à la bibliothèque. Elle cherche une place à l’accueil et doit choisir une expérience utile.
 
@@ -2632,7 +2734,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 23. Parlez-moi de votre expérience.
 
-**Passer un entretien** · `a2-l23` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 143–148 · [Guide, p. 129–131](programme-fle-guides.pdf#page=129) · [Situation, p. 43](fiches-fle-eleves.pdf#page=43)
+**Passer un entretien** · `a2-l23` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 143–148 · [Guide, p. 141–143](programme-fle-guides.pdf#page=141) · [Situation, p. 47](fiches-fle-eleves.pdf#page=47)
 
 **Présentation** — Une personne prépare un entretien. Elle confond le salaire annoncé et le montant versé sur une fiche fictive.
 
@@ -2685,7 +2787,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ### 24. Je te souhaite la bienvenue dans l’entreprise !
 
-**S’intégrer dans une entreprise** · `a2-l24` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 149–154 · [Guide, p. 132–134](programme-fle-guides.pdf#page=132) · [Situation, p. 44](fiches-fle-eleves.pdf#page=44)
+**S’intégrer dans une entreprise** · `a2-l24` · Sommaire A2 p. 5 (imprimée 9) · Leçon annoncée p. 149–154 · [Guide, p. 144–146](programme-fle-guides.pdf#page=144) · [Situation, p. 48](fiches-fle-eleves.pdf#page=48)
 
 **Présentation** — Un nouveau collègue souhaite échanger son horaire du vendredi. Il doit obtenir un accord écrit.
 
@@ -2738,7 +2840,7 @@ Source des contenus — *GRAM FLE A2.pdf*, sommaire, pages imprimées 5 à 9.
 
 ## Intégration des trois domaines dans le FLE
 
-Les intitulés A1.6, A1.7, A1.10, A1.16, A2.5, A2.8, A2.13 et A2.14 sont élargis pour rendre les nouveaux usages visibles. La numérotation reste stable.
+Les intitulés A1.8, A1.9, A1.12, A1.19, A2.5, A2.8, A2.13 et A2.14 sont élargis pour rendre les nouveaux usages visibles. Les clés de banque restent stables. Le numéro affiché suit la position dans le catalogue.
 
 Le relevé des [types et fiches](rattachements-fle.csv) propose une destination principale pour chacun des **428 types de menu**, dont 118 en Vocabulaire, 33 en Grammaire et 277 en Communication. Les 57 références supplémentaires du registre Santé sont marquées « Hors menu ». Elles restent récupérables pour les fiches sauvegardées. Conserver une activité par source et proposer ses formats comme variantes. Les thèmes d’origine de Santé et de Vie scolaire servent à grouper les choix dans chaque partie de la leçon. Les deux classeurs indiquent les intitulés du générateur.
 
@@ -2766,19 +2868,19 @@ Les numéros indiquent les thèmes FLE recommandés. Un tiret indique qu’aucun
 
 | Contenu source | A1 | A2, avec adaptation des ressources B1 |
 |---|---|---|
-| Parties du corps | **A1.13** — Légender le corps avant de dire où on a mal. | **A2.15** — Montrer la zone sur une silhouette et préciser le côté. |
-| Parties du visage | **A1.2** — Nommer les parties du visage et décrire un portrait. | **A2.15** — Reprendre ces mots pour localiser une gêne au visage. |
-| Blessures et douleurs | **A1.13** — Montrer une douleur et dire « J’ai mal au bras ». | **A2.15** — Raconter une chute et préciser depuis quand on a mal. |
-| Maladies et symptômes | **A1.13** — Relier les symptômes aux images après le travail sur le corps. | **A2.15** — Distinguer le nom d’une maladie et un symptôme décrit. |
+| Parties du corps | **A1.15** — Légender le corps avant de dire où on a mal. | **A2.15** — Montrer la zone sur une silhouette et préciser le côté. |
+| Parties du visage | **A1.15** — Nommer les parties du visage et décrire un portrait. | **A2.15** — Reprendre ces mots pour localiser une gêne au visage. |
+| Blessures et douleurs | **A1.16** — Montrer une douleur et dire « J’ai mal au bras ». | **A2.15** — Raconter une chute et préciser depuis quand on a mal. |
+| Maladies et symptômes | **A1.16** — Relier les symptômes aux images après le travail sur le corps. | **A2.15** — Distinguer le nom d’une maladie et un symptôme décrit. |
 | Organes et tissus | — | **A2.15** — Placer des mots sur un schéma des organes et des tissus. |
-| Spécialistes de la santé | **A1.13** — Distinguer le lieu et la personne avec « à » et « chez ». | **A2.15** — Identifier un spécialiste et trouver son service. |
-| Chez le médecin | **A1.13** — Prendre ou déplacer un rendez-vous au cabinet. | **A2.15** — Décrire une situation et faire reformuler un conseil. |
-| Chez le dentiste | **A1.13** — Dire quelle dent fait mal et répondre au dentiste. | **A2.15** — Expliquer le motif de la visite et confirmer un changement. |
-| À la pharmacie | **A1.14** — Nommer les produits et comprendre une instruction. | **A2.15** — Reformuler un conseil reçu à la pharmacie. |
-| Hygiène corporelle | **A1.8** — Ordonner les gestes de toilette du matin. | **A2.19** — Préparer une trousse et expliquer une habitude d’hygiène. |
-| Habitudes alimentaires | **A1.11** — Lire un menu et commander à la cantine. | **A2.17** — Comparer deux menus et décrire ses habitudes alimentaires. |
+| Spécialistes de la santé | **A1.16** — Distinguer le lieu et la personne avec « à » et « chez ». | **A2.15** — Identifier un spécialiste et trouver son service. |
+| Chez le médecin | **A1.16** — Prendre ou déplacer un rendez-vous au cabinet. | **A2.15** — Décrire une situation et faire reformuler un conseil. |
+| Chez le dentiste | **A1.16** — Dire quelle dent fait mal et répondre au dentiste. | **A2.15** — Expliquer le motif de la visite et confirmer un changement. |
+| À la pharmacie | **A1.17** — Nommer les produits et comprendre une instruction. | **A2.15** — Reformuler un conseil reçu à la pharmacie. |
+| Hygiène corporelle | **A1.10** — Ordonner les gestes de toilette du matin. | **A2.19** — Préparer une trousse et expliquer une habitude d’hygiène. |
+| Habitudes alimentaires | **A1.13** — Lire un menu et commander à la cantine. | **A2.17** — Comparer deux menus et décrire ses habitudes alimentaires. |
 | Santé mentale | — | **A2.19** — Demander à parler à quelqu’un dans une situation fictive. |
-| Bien-être et mal-être | **A1.19** — Repérer les affaires à prendre pour faire du sport. | **A2.19** — Dire comment on se sent et proposer une pause. |
+| Bien-être et mal-être | **A1.23** — Repérer les affaires à prendre pour faire du sport. | **A2.19** — Dire comment on se sent et proposer une pause. |
 | Gestion du stress | — | **A2.19** — Reconnaître le stress avant un oral et demander un essai. |
 
 #### Société suisse
@@ -2786,15 +2888,15 @@ Les numéros indiquent les thèmes FLE recommandés. Un tiret indique qu’aucun
 | Contenu source | A1 | A2, avec adaptation des ressources B1 |
 |---|---|---|
 | La Suisse et ses voisins | **A1.1** — Montrer la Suisse et nommer les pays voisins. | **A2.2** — Comprendre une annonce de trajet vers la Suisse. |
-| Cantons et villes | **A1.16** — Lire les sigles, écussons et chefs-lieux sur la carte des 26 cantons. | — |
-| Les paysages suisses | **A1.18** — Reconnaître le Jura, le Plateau et les Alpes autour d’un hébergement. | — |
-| Lacs et cours d’eau | **A1.18** — Situer un camping près d’un lac ou d’un cours d’eau. | — |
-| Les langues et l’adresse | **A1.4** — Lire une adresse suisse et demander la langue du service. | **A2.7** — Dire quelles langues on parle lors d’une rencontre. |
+| Cantons et villes | **A1.19** — Lire les sigles, écussons et chefs-lieux sur la carte des 26 cantons. | — |
+| Les paysages suisses | **A1.21** — Reconnaître le Jura, le Plateau et les Alpes autour d’un hébergement. | — |
+| Lacs et cours d’eau | **A1.21** — Situer un camping près d’un lac ou d’un cours d’eau. | — |
+| Les langues et l’adresse | **A1.6** — Lire une adresse suisse et demander la langue du service. | **A2.7** — Dire quelles langues on parle lors d’une rencontre. |
 | Quelques repères d’histoire | — | **A2.5** — Lire une frise suisse et raconter un changement dans le temps. |
-| À la commune | **A1.20** — S’inscrire à une activité de loisirs proposée par la commune. | **A2.4** — Annoncer un déménagement à la commune. |
-| Se déplacer | **A1.15** — Lire l’annonce d’un nouveau tram et repérer les arrêts. | **A2.2** — Comparer deux horaires et annoncer un retard. |
-| Le logement et le voisinage | **A1.4** — Lire une adresse et compléter une demande de logement. | **A2.3** — Comprendre un avis de la régie et signaler un problème. |
-| École et formation | **A1.7** — Repérer les modalités d’inscription à un cours de langue. | **A2.20** — Lire une invitation et se renseigner sur une formation. |
+| À la commune | **A1.24** — S’inscrire à une activité de loisirs proposée par la commune. | **A2.4** — Annoncer un déménagement à la commune. |
+| Se déplacer | **A1.18** — Lire l’annonce d’un nouveau tram et repérer les arrêts. | **A2.2** — Comparer deux horaires et annoncer un retard. |
+| Le logement et le voisinage | **A1.6** — Lire une adresse et compléter une demande de logement. | **A2.3** — Comprendre un avis de la régie et signaler un problème. |
+| École et formation | **A1.9** — Repérer les modalités d’inscription à un cours de langue. | **A2.20** — Lire une invitation et se renseigner sur une formation. |
 | La caisse maladie | — | **A2.15** — Repérer la date et le montant sur un décompte simplifié de la caisse maladie. |
 | Les trois piliers | — | **A2.24** — Associer chaque pilier à une phrase simple sur la prévoyance en Suisse. |
 | Les niveaux et les pouvoirs | — | **A2.4** — Distinguer commune, canton et Confédération, puis relier chaque pouvoir à une action. |
@@ -2805,7 +2907,7 @@ Les numéros indiquent les thèmes FLE recommandés. Un tiret indique qu’aucun
 
 Le [guide à imprimer](vie-scolaire-guide.pdf) présente les 39 situations de départ et les parties correspondantes sur quatre pages.
 
-Les [149 types d’exercice](vie-scolaire-149-exercices.xlsx) des 20 thèmes d’origine se trouvent dans **huit leçons A1 et huit leçons A2**. Chaque type a une destination principale, avec 51 types en Vocabulaire, 3 en Grammaire et 95 en Communication. Les banques mixtes donnent 28 accès complémentaires en A1 et A2. Les 32 accès B1 conservent les activités d’origine.
+Les [149 types d’exercice](vie-scolaire-149-exercices.xlsx) des 20 thèmes d’origine se trouvent dans **neuf leçons A1 et huit leçons A2**. Chaque type a une destination principale, avec 51 types en Vocabulaire, 3 en Grammaire et 95 en Communication. Les banques mixtes donnent 28 accès complémentaires en A1 et A2. Les 32 accès B1 conservent les activités d’origine.
 
 Dans une leçon, choisir la partie, puis **Sous-thème** ou **Notion** en Grammaire. Dans le **Guide et dossier de la leçon**, choisir **Exercices de vie scolaire** pour lire la situation de départ et envoyer l’exercice dans la fiche. Le guide réunit les trois parties. Les autres pages proposent les exercices de la partie ouverte. Les quatre compétences de synthèse restent à la fin de chaque leçon.
 
@@ -2815,26 +2917,26 @@ Les 2 009 supports d’origine se répartissent entre 894 supports A1, 821 suppo
 
 | Contenu source | A1 | A2, avec adaptation des ressources B1 |
 |---|---|---|
-| Règlement de l’école | **A1.6** — Associer une règle de classe à une image. | **A2.9** — Expliquer une règle et demander une précision. |
-| Consignes de classe | **A1.7** — Relier les verbes de consigne aux gestes de classe. | **A2.9** — Reformuler les étapes d’une consigne avant un oral. |
-| Matériel scolaire | **A1.7** — Nommer le matériel et demander à emprunter un objet. | **A2.9** — Proposer une solution après l’oubli d’un livre. |
-| Lire et dire l’heure | **A1.3** — Lire une horloge et dire l’heure d’une invitation ou d’un cours. | **A2.9** — Distinguer horaire habituel et changement exceptionnel. |
-| Se repérer dans l’école | **A1.7** — Se repérer dans l’école et demander où se trouve la salle. | **A2.9** — Guider un nouvel élève dans l’établissement. |
-| Jours et mois | **A1.3** — Classer les jours et les mois, puis écrire une date sur une invitation. | — |
-| Temps et saisons | **A1.19** — Associer une saison, une météo et une tenue. | **A2.14** — Adapter une sortie de vacances à la météo. |
-| Une journée à la maison | **A1.8** — Décrire une journée à la maison, du réveil au coucher. | **A2.13** — Comparer deux journées et leurs temps de loisir. |
-| Les devoirs et les révisions | **A1.7** — Demander une explication sur un devoir. | **A2.9** — Lire un agenda et organiser les révisions. |
-| S’inscrire à l’école ou à l’université | **A1.7** — Repérer un lieu, une date ou un justificatif pour une inscription. | **A2.9** — Vérifier les documents pour une inscription scolaire ou universitaire. |
-| À la papeterie | **A1.10** — Comprendre une réduction annoncée sur du matériel. | **A2.1** — Comparer les formats et les prix, puis contrôler le ticket. |
-| Les tâches domestiques | **A1.8** — Nommer les tâches simples d’une journée à la maison. | **A2.3** — Répartir les tâches domestiques et proposer un échange. |
-| Le règlement de l’immeuble | **A1.6** — Associer une règle d’immeuble à l’action attendue. | **A2.3** — Comprendre un avis et proposer une solution au voisin. |
-| Les activités après l’école | **A1.20** — Repérer les informations d’une invitation à une activité. | **A2.12** — Comparer les clubs après l’école et demander un essai. |
-| Faire du sport | **A1.19** — Suivre une consigne au stade ou à la piscine. | **A2.16** — Préparer une séance et prévenir en cas d’absence. |
-| Raconter son week-end | **A1.8** — Distinguer les habitudes de la semaine et du week-end. | **A2.13** — Raconter son week-end dans l’ordre et poser une question. |
-| Les vacances | **A1.17** — Préparer la valise et repérer la date du départ. | **A2.14** — Lire le programme de vacances et proposer un autre projet. |
-| Examens et résultats | **A1.7** — Relever l’heure et la salle d’une épreuve. | **A2.9** — Lire une convocation courte et repérer le résultat annoncé. |
-| Mieux vivre ensemble en classe | **A1.6** — Identifier une règle de vie en classe. | **A2.9** — Comparer deux avis courts et suggérer une règle commune. |
-| Organiser une sortie | **A1.20** — Repérer le lieu et l’heure d’une sortie scolaire. | **A2.8** — Comparer deux offres courtes et annoncer la sortie retenue. |
+| Règlement de l’école | **A1.8** — Associer une règle de classe à une image. | **A2.9** — Expliquer une règle et demander une précision. |
+| Consignes de classe | **A1.9** — Relier les verbes de consigne aux gestes de classe. | **A2.9** — Reformuler les étapes d’une consigne avant un oral. |
+| Matériel scolaire | **A1.9** — Nommer le matériel et demander à emprunter un objet. | **A2.9** — Proposer une solution après l’oubli d’un livre. |
+| Lire et dire l’heure | **A1.4** — Lire une horloge et dire l’heure d’une invitation ou d’un cours. | **A2.9** — Distinguer horaire habituel et changement exceptionnel. |
+| Se repérer dans l’école | **A1.9** — Se repérer dans l’école et demander où se trouve la salle. | **A2.9** — Guider un nouvel élève dans l’établissement. |
+| Jours et mois | **A1.4** — Classer les jours et les mois, puis écrire une date sur une invitation. | — |
+| Temps et saisons | **A1.22** — Associer une saison, une météo et une tenue. | **A2.14** — Adapter une sortie de vacances à la météo. |
+| Une journée à la maison | **A1.10** — Décrire une journée à la maison, du réveil au coucher. | **A2.13** — Comparer deux journées et leurs temps de loisir. |
+| Les devoirs et les révisions | **A1.9** — Demander une explication sur un devoir. | **A2.9** — Lire un agenda et organiser les révisions. |
+| S’inscrire à l’école ou à l’université | **A1.9** — Repérer un lieu, une date ou un justificatif pour une inscription. | **A2.9** — Vérifier les documents pour une inscription scolaire ou universitaire. |
+| À la papeterie | **A1.12** — Comprendre une réduction annoncée sur du matériel. | **A2.1** — Comparer les formats et les prix, puis contrôler le ticket. |
+| Les tâches domestiques | **A1.10** — Nommer les tâches simples d’une journée à la maison. | **A2.3** — Répartir les tâches domestiques et proposer un échange. |
+| Le règlement de l’immeuble | **A1.8** — Associer une règle d’immeuble à l’action attendue. | **A2.3** — Comprendre un avis et proposer une solution au voisin. |
+| Les activités après l’école | **A1.24** — Repérer les informations d’une invitation à une activité. | **A2.12** — Comparer les clubs après l’école et demander un essai. |
+| Faire du sport | **A1.23** — Suivre une consigne au stade ou à la piscine. | **A2.16** — Préparer une séance et prévenir en cas d’absence. |
+| Raconter son week-end | **A1.10** — Distinguer les habitudes de la semaine et du week-end. | **A2.13** — Raconter son week-end dans l’ordre et poser une question. |
+| Les vacances | **A1.20** — Préparer la valise et repérer la date du départ. | **A2.14** — Lire le programme de vacances et proposer un autre projet. |
+| Examens et résultats | **A1.9** — Relever l’heure et la salle d’une épreuve. | **A2.9** — Lire une convocation courte et repérer le résultat annoncé. |
+| Mieux vivre ensemble en classe | **A1.8** — Identifier une règle de vie en classe. | **A2.9** — Comparer deux avis courts et suggérer une règle commune. |
+| Organiser une sortie | **A1.24** — Repérer le lieu et l’heure d’une sortie scolaire. | **A2.8** — Comparer deux offres courtes et annoncer la sortie retenue. |
 
 ### Réutilisation et contrôle des sources
 
@@ -2854,7 +2956,7 @@ Le [bilan des exercices](bilan-exercices-fle.csv) reprend les **1 048 types** du
 | Retirées du menu des entraînements | 26 | Les mêmes phrases ou opérations revenaient dans plusieurs formats. Rouvrir une fiche qui demandait cette série conserve sa sélection. |
 | En réserve | 228 | Garder la source pour les anciens documents. Ne pas ajouter de théorie en double, ni d’exercice trop éloigné de l’action de la leçon. |
 
-**Exemples de tri.** En A1.7, transformer une phrase en question avec « est-ce que » apporte une étape utile. Reconstituer la même question avec des mots mélangés est écarté. En A2.7, travailler le lieu avec « y » avant d’introduire « en » pour les quantités en A2.20. Le bilan des pronoms arrive après les deux notions. Le travail sur l’accord des nationalités et des métiers se fait avec les images du premier thème.
+**Exemples de tri.** En A1.9, transformer une phrase en question avec « est-ce que » apporte une étape utile. Reconstituer la même question avec des mots mélangés est écarté. En A2.7, travailler le lieu avec « y » avant d’introduire « en » pour les quantités en A2.20. Le bilan des pronoms arrive après les deux notions. Le travail sur l’accord des nationalités et des métiers se fait avec les images du premier thème.
 
 ### Historique du premier inventaire
 
@@ -2885,14 +2987,14 @@ Les **9 248 sélections** ne sont pas des médias distincts. La clé est le type
 
 Les 485 références externes et les 4 139 liens indexés ont été rapprochés des catalogues. Parmi ces liens, 92 utilisent 86 chemins audio de Grammaire. Sur ces 92, 19 ont un nombre de questions différent et 5 un niveau différent. Les 42 correspondances supplémentaires par suffixe restent à vérifier. Une source commune peut servir deux objectifs distincts. Les 756 liens externes de niveau B1 restent en B1. L’indication A2 dans la proposition d’adaptation ne qualifie aucune version comme prête pour A2.
 
-**Ordre des travaux** — Tester en classe A1.1 et A2.3. Traiter ensuite les leçons sans source grammaticale directe (A1.10, 13, 14 et 17, A2.3, 4, 6, 15, 20 et 23), puis avancer dans l’ordre des sommaires. Pour chaque thème, renseigner la révision et les unités retenues, vérifier les choix, les variantes et les visuels, contrôler la fiche élève et le corrigé, puis noter le commit dans le suivi. La relecture par le public cible reste à faire.
+**Ordre des travaux** — Tester en classe A1.1 et A2.3. Traiter ensuite les leçons sans source grammaticale directe (A1.12, 13, 14 et 17, A2.3, 4, 6, 15, 20 et 23), puis avancer dans l’ordre des sommaires. Pour chaque thème, renseigner la révision et les unités retenues, vérifier les choix, les variantes et les visuels, contrôler la fiche élève et le corrigé, puis noter le commit dans le suivi. La relecture par le public cible reste à faire.
 
 | Contenu existant | Règle de reprise | Premières correspondances |
 |---|---|---|
-| Cartes de vocabulaire et exercices de repérage | Classer selon les mots à apprendre. Garder ensemble la liste illustrée, l’association et le rappel actif. | A1.1 identité, nationalités et métiers · A1.2 famille et description · A1.10 vêtements · A1.11 restaurant · A1.12 boulangerie · A1.13–14 santé et pharmacie · A1.19 météo, saisons et sports |
-| Fiches et séries grammaticales | Rattacher la règle à la leçon qui l’enseigne. Conserver les types de question et les variantes de la banque. Relier les formes déjà vues depuis une activité de révision. | A1.1 être et avoir · A1.2 possessifs · A1.3 verbes en -er et négation · A1.4 articles · A1.6 impératif · A1.8 pronominaux · A2.1 place de l’adjectif · A2.2 passé récent · A2.4–5 passé composé · A2.12–13 COD et COI |
-| Modèles d’échange et parcours | Placer un dialogue guidé ou une simulation sous l’action travaillée. Un parcours garde son enchaînement même s’il mobilise plusieurs compétences. | Réserver une nuit à l’hôtel en A1.18 · Retourner un téléphone en panne en A2.1 · Adapter un trajet en métro en A2.2 · Préparer la visite d’un studio en A2.3 · S’informer sur une formation en A2.20 |
-| Documents à lire, écoutes et productions autonomes | Associer les supports au domaine et au thème, puis les proposer à la fin de la partie Communication sous la compétence correspondante. | Portrait et formulaire en A1.1 · Invitation en A1.3 ou A2.6 selon le support · Candidature en A2.22 · Entretien d’embauche en A2.23 |
+| Cartes de vocabulaire et exercices de repérage | Classer selon les mots à apprendre. Garder ensemble la liste illustrée, l’association et le rappel actif. | A1.1 identité, nationalités et métiers · A1.2 famille et description · A1.12 vêtements · A1.13 restaurant · A1.14 boulangerie · A1.16–14 santé et pharmacie · A1.22 météo, saisons et sports |
+| Fiches et séries grammaticales | Rattacher la règle à la leçon qui l’enseigne. Conserver les types de question et les variantes de la banque. Relier les formes déjà vues depuis une activité de révision. | A1.1 être et avoir · A1.2 possessifs · A1.5 verbes en -er et négation · A1.6 articles · A1.8 impératif · A1.10 pronominaux · A2.1 place de l’adjectif · A2.2 passé récent · A2.4–5 passé composé · A2.12–13 COD et COI |
+| Modèles d’échange et parcours | Placer un dialogue guidé ou une simulation sous l’action travaillée. Un parcours garde son enchaînement même s’il mobilise plusieurs compétences. | Réserver une nuit à l’hôtel en A1.21 · Retourner un téléphone en panne en A2.1 · Adapter un trajet en métro en A2.2 · Préparer la visite d’un studio en A2.3 · S’informer sur une formation en A2.20 |
+| Documents à lire, écoutes et productions autonomes | Associer les supports au domaine et au thème, puis les proposer à la fin de la partie Communication sous la compétence correspondante. | Portrait et formulaire en A1.1 · Invitation en A1.5 ou A2.6 selon le support · Candidature en A2.22 · Entretien d’embauche en A2.23 |
 | Notions de l’ancien catalogue hors sommaire | Ajouter au thème en tant que rappel si elles en facilitent l’apprentissage. Garder le reste en fonds de ressources et conserver l’accès depuis les fiches existantes. | Le pronom sujet peut servir de rappel avec être en A1.1 · Les relatifs composés et le subjonctif passé restent dans le fonds de leur niveau en attendant une progression |
 | Contenus scolaires HarmoS 5H–9H | Conserver le fonds et ses liens. Référencer un support depuis le FLE si son objectif et sa charge de lecture conviennent après relecture. | Des exercices de déterminants et d’adjectifs peuvent fournir de l’entraînement. Le niveau de lecture de ces banques décrit une difficulté de lecture. |
 
@@ -2916,7 +3018,7 @@ Les activités restent classées d’après ce que l’élève doit faire. Une i
 - Dans l’index actuel des compétences, les entrées déclarées B1 correspondent à **42 supports CO**, **200 CE**, **480 PO** et **800 PE**. Ce sont des comptes de supports indexés. Le dédoublonnage par identifiant de source se vérifie à la migration.
 - Les supports étiquetés « A0–A1 » ou « A1–A2 » gardent leur niveau d’origine jusqu’à la relecture de la tâche et de ses exigences.
 
-## Une trame FALC commune aux 44 leçons
+## Une trame FALC commune aux 48 leçons
 
 | Étape fixe | Vocabulaire | Grammaire | Communication |
 |---|---|---|---|
@@ -2954,7 +3056,7 @@ Les images montrent l’action utile à l’apprentissage. Un objet peut être d
 4. **Valider les deux pilotes.** Comparer les objectifs avec les colonnes des sommaires. Faire réaliser une tâche par un élève ou un relecteur du public cible. Tester « FLE A1 → 1. Faire connaissance → Grammaire → Corriger une erreur de conjugaison » puis passer à Communication. Vérifier que le thème reste « 1. Faire connaissance » et que seules les activités correspondantes apparaissent. Poursuivre jusqu’à l’impression et au corrigé.
 5. **Déployer les autres leçons par lots.** Compléter les objectifs manquants avec des activités originales. Examiner notamment les lexiques à illustrer, les formulaires et les interactions spécialisées. Pour chaque gabarit, documenter l’objectif, la consigne, les variables, le corrigé ou les critères et le média. Faire varier les données qui peuvent changer en conservant une réponse cohérente.
 6. **Intégrer le squelette B1.** Réutiliser les quatre filtres de compétence et les supports de niveau déclaré. Vérifier les audios, les lectures et les critères de production. Reporter la progression par leçon à une phase dédiée.
-7. **Vérifier avant publication.** Contrôler les 20 thèmes A1 et les 24 thèmes A2. Chaque titre doit apparaître une seule fois dans son domaine. Pour chacun des 44 thèmes, vérifier que le guide du thème vient après la présentation, que le script et le corrigé restent hors des fiches élèves, puis contrôler les trois parties dans l’ordre, leurs types d’exercices et les quatre compétences en fin de Communication. Vérifier aussi le cas d’un support commun à plusieurs thèmes et le comportement du menu provisoire B1. Tester la génération, le corrigé, le mode Libre, la restauration d’une fiche, les audios et l’impression. Vérifier que tous les contenus ont une destination et que leur niveau est conservé.
+7. **Vérifier avant publication.** Contrôler les 24 thèmes A1 et les 24 thèmes A2. Chaque titre doit apparaître une seule fois dans son domaine. Pour chacun des 44 thèmes, vérifier que le guide du thème vient après la présentation, que le script et le corrigé restent hors des fiches élèves, puis contrôler les trois parties dans l’ordre, leurs types d’exercices et les quatre compétences en fin de Communication. Vérifier aussi le cas d’un support commun à plusieurs thèmes et le comportement du menu provisoire B1. Tester la génération, le corrigé, le mode Libre, la restauration d’une fiche, les audios et l’impression. Vérifier que tous les contenus ont une destination et que leur niveau est conservé.
 8. **Retirer les anciennes entrées de menu.** Une fois les correspondances testées, retirer Sciences et santé, Société suisse et Vie scolaire des sélecteurs, des raccourcis et des choix de création. Appliquer la règle des fiches obsolètes lorsqu’un exercice nécessaire a disparu. Contrôler le titre imprimé, les droits d’accès, les variantes, le corrigé et la restauration. Vérifier que les 428 types ont un accès ou une variante équivalente et que les 57 références hors menu restent résolues.
 
 Les fiches du module de cours sont disponibles dans la version de travail. La répartition fine des banques, la validation en classe et le remplacement des anciens menus restent à réaliser.

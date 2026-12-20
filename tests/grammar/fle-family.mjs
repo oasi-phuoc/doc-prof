@@ -18,7 +18,7 @@ try {
   }
   await pick('Domaine', 'FLE A1')
   for (const intro of [true, false]) {
-    if (!intro) await pick('Thème', '2. C’est qui ?')
+    if (!intro) await pick('Thème', '2. Parler de sa famille')
     const sheet = page.locator('.worksheet-sheet.is-fle-page:visible').first()
     if (intro) {
       await sheet.locator('[data-identity="alphabetWords"]').waitFor({ timeout: 10000 })
@@ -29,17 +29,19 @@ try {
     } else {
       await sheet.locator('[data-family="familyWords"]').waitFor({ timeout: 10000 })
       assert.equal(await sheet.locator('.fv-blank').count(), 0)
-      await pick('Sous-thème', '2. Le portrait')
+      await pick('Thème', '15. Mon corps')
+      await pick('Sous-thème', '2. Les parties du visage')
       await sheet.locator('[data-family="faceWords"]').waitFor()
       await page.getByRole('button', { name: /le menton/ }).first().click()
       await page.waitForFunction(() => [...document.querySelectorAll('.fle-word-audio audio')]
         .some(audio => audio.src.endsWith('/menton.mp3') && audio.readyState >= 2))
+      await pick('Thème', '2. Parler de sa famille')
     }
     await page.getByRole('button', { name: 'Guide et dossier de la leçon' }).click()
     const dialog = page.getByRole('dialog', { name: 'Cours FLE' })
     const click = name => dialog.getByRole('button', { name, exact: true }).click()
     const select = dialog.getByRole('combobox', { name: 'Fiche', exact: true })
-    assert.equal(await select.inputValue(), intro ? 'jobWords' : 'faceWords')
+    assert.equal(await select.inputValue(), intro ? 'jobWords' : 'familyWords')
     await page.evaluate(() => {
       window.print = () => {
         const stack = document.querySelector('.fle-stack')
@@ -54,13 +56,13 @@ try {
       }
     })
     const groups = {}
-    const n = intro ? 12 : 13
+    const [pages, sheets, n] = intro ? [10, 5, 12] : [5, 3, 6]
     for (const [action, count, file] of [
-      ['Imprimer les 10 pages de vocabulaire', 10, 'lexique'],
-      ['Imprimer les fiches de vocabulaire', 5, 'fiches'],
+      ['Imprimer les ' + pages + ' pages de vocabulaire', pages, 'lexique'],
+      ['Imprimer les fiches de vocabulaire', sheets, 'fiches'],
       ['Imprimer les exercices de vocabulaire', n, 'exercices'],
-      ['Imprimer le dossier de vocabulaire', 15 + n, 'eleve'],
-      ['Imprimer les corrigés de vocabulaire', 5 + n, 'corriges'],
+      ['Imprimer le dossier de vocabulaire', pages + sheets + n, 'eleve'],
+      ['Imprimer les corrigés de vocabulaire', sheets + n, 'corriges'],
     ]) {
       await page.evaluate(() => { window.metrics = null })
       await click(action)
@@ -101,19 +103,25 @@ try {
       await sheet.locator('[data-identity="jobQuiz"]').waitFor()
       continue
     }
+    const lesson = dialog.getByRole('combobox', { name: 'Leçon', exact: true })
+    await lesson.selectOption('a1-l10')
+    await click('Vocabulaire')
     await select.selectOption('detailsQuiz')
     await click('Voir le corrigé')
     assert.deepEqual(await dialog.locator('.fv-blank').allTextContents(), ['F','H','D','B','G','A','C','E'])
     await click('Voir la fiche élève')
+    await lesson.selectOption('a1-l23')
+    await click('Vocabulaire')
     await select.selectOption('labelFace')
     await click('Voir le corrigé')
     assert.equal(await dialog.locator('.fv-blank').count(), 6)
     assert.match(await dialog.innerText(), /le menton/)
     await click('Fermer')
+    await pick('Thème', '3. Décrire une personne')
     await pick('Rubrique', 'Exercices')
     await pick('Type d’exercice', 'Associer une description à un portrait')
     await sheet.locator('[data-family="matchPortraits"]').waitFor()
-    await pick('Sous-thème', '1. La famille')
+    await pick('Thème', '2. Parler de sa famille')
     await pick('Rubrique', 'Fiches')
     await pick('Fiche', 'Les mots en images')
     const words = sheet.locator('.fle-words figcaption')

@@ -1,18 +1,20 @@
 # FLE A1 · État des banques de questions
 
-## Les 20 leçons dans le générateur
+## Les 24 leçons dans le générateur
+
+Le [suivi des 24 leçons](taches-refonte-fle.md) indique les dossiers disponibles. Cet audit porte sur les 20 banques de parcours illustrés d’origine. A1.3, A1.4, A1.15 et A1.22 disposent de dossiers distincts et ne sont pas incluses dans les totaux de cet audit.
 
 Dans **FLE A1**, choisissez une leçon, puis **Communication** et **Les quatre compétences**. La première page présente une image, la situation et les questions d’écoute. Les pages suivantes proposent la lecture, le jeu de rôle et l’écriture. Pour changer les quatre pages ensemble, choisissez une autre **Situation de départ** ou utilisez **Renouveler la fiche**. Le corrigé donne le texte à lire, les réponses et des exemples de production.
 
 | Leçons | Parcours illustrés par leçon | Supports de lecture et d’écoute par leçon |
 | --- | ---: | ---: |
 | 1 | 26 | 56 de chaque |
-| 2 et 10 | 20 | 50 de chaque |
-| 3 à 9 et 11 à 20 | 21 | 51 de chaque |
+| 2 et 12 | 20 | 50 de chaque |
+| 5 à 11, 13 à 14, 16 à 21 et 23 à 24 | 21 | 51 de chaque |
 
 Les 423 parcours sélectionnables utilisent aussi des images de la médiathèque. Les 17 nouvelles scènes de départ ont été illustrées individuellement. Chaque scène est associée à une situation rédigée spécialement pour elle, avec quatre questions d’écoute et cinq questions de lecture. Par exemple, dans la leçon 11, la cliente cherche un repas végétarien et apprend que la soupe est épuisée. Elle consulte le menu, commande un autre plat et envoie ses choix à un collègue.
 
-## Contrôle visuel des 20 leçons
+## Contrôle visuel des 20 banques d’origine
 
 Avant l’ajout des six inscriptions, les 417 parcours, les 26 notions de grammaire et les listes de vocabulaire ont affiché 771 images distinctes. Aucune image manquante ni aucun débordement de page n’a été relevé sur les 2 094 pages A4 contrôlées. Les aperçus des supports de communication ont affiché 126 images supplémentaires.
 
@@ -20,12 +22,12 @@ La revue a aussi porté sur 1 314 fichiers complémentaires des banques de quest
 
 | Leçon | Image corrigée | Correction |
 | --- | --- | --- |
-| 9 | [Classement du dossier bleu](../../public/lib/images/grammaire/fle/a1-l09-1-usage-2.webp) | La main droite saisit le dossier. La boîte masque la main gauche. |
-| 13 | [Consultation](../../public/lib/images/grammaire/fle/a1-l13-1-usage-2.webp) | Le bandage est au poignet droit de la patiente. La médecin soutient sa main. |
-| 13 | [La peau](../../public/lib/images/vocabulaire/corps/peau.webp) | La main qui touche la peau est reliée à son poignet. |
-| 13 | [Le bras cassé](../../public/lib/images/tcf/co/qcm/ecoutes-a1/090-a-platre-au-bras-droit-vu-de-dos.webp) | La main supplémentaire a été retirée. Le patient vu de dos porte le plâtre à droite. |
-| 15 | [Le colis moyen](../../public/lib/images/tcf/co/qcm/ecoutes-a1/093-b-main-prenant-la-boite-moyenne.webp) | La main droite soutient le carton et la gauche le stabilise par le dessus. |
-| 16 | [Présentation de la voiture](../../public/lib/images/grammaire/fle/a1-l16-1-usage-1.webp) | La femme présente la voiture de la main gauche, paume ouverte. |
+| 11 | [Classement du dossier bleu](../../public/lib/images/grammaire/fle/a1-l09-1-usage-2.webp) | La main droite saisit le dossier. La boîte masque la main gauche. |
+| 16 | [Consultation](../../public/lib/images/grammaire/fle/a1-l13-1-usage-2.webp) | Le bandage est au poignet droit de la patiente. La médecin soutient sa main. |
+| 16 | [La peau](../../public/lib/images/vocabulaire/corps/peau.webp) | La main qui touche la peau est reliée à son poignet. |
+| 16 | [Le bras cassé](../../public/lib/images/tcf/co/qcm/ecoutes-a1/090-a-platre-au-bras-droit-vu-de-dos.webp) | La main supplémentaire a été retirée. Le patient vu de dos porte le plâtre à droite. |
+| 18 | [Le colis moyen](../../public/lib/images/tcf/co/qcm/ecoutes-a1/093-b-main-prenant-la-boite-moyenne.webp) | La main droite soutient le carton et la gauche le stabilise par le dessus. |
+| 19 | [Présentation de la voiture](../../public/lib/images/grammaire/fle/a1-l16-1-usage-1.webp) | La femme présente la voiture de la main gauche, paume ouverte. |
 
 ### Vérifier les deux QCM d’écoute illustrés
 
@@ -35,10 +37,10 @@ Avec toutes les questions, ces deux supports dépassent une page A4 dans la pré
 
 | Support | Question à passer en images | Sauts de page |
 | --- | --- | --- |
-| Leçon 13 · Parler d’un accident et proposer de l’aide | Question 7 | Avant les questions 2 et 5 |
-| Leçon 15 · Trouver la poste et envoyer un paquet | Question 5 de l’audio 2 | Avant la question 3 de chaque audio |
+| Leçon 16 · Parler d’un accident et proposer de l’aide | Question 7 | Avant les questions 2 et 5 |
+| Leçon 18 · Trouver la poste et envoyer un paquet | Question 5 de l’audio 2 | Avant la question 3 de chaque audio |
 
-## Bilan des leçons 2 à 9 et 11 à 20
+## Bilan des 18 banques complémentaires
 
 Les 18 leçons suivent le même ordre que les deux leçons de référence. Chaque élève découvre les mots, travaille une notion à la fois, puis utilise la langue dans une situation de communication.
 
@@ -62,11 +64,11 @@ La revue des vignettes a permis de corriger les mots ambigus. La cuisinière est
 
 Le test `node scripts/test-grammar-fle.cjs` contrôle les ressources, les tirages, les questions et la séparation des corrigés. Il vérifie aussi la présence des 46 visuels de cette série dans la galerie, leur transparence et l’absence de fichiers identiques.
 
-Le test `tests/grammar/fle-a1-print.mjs` ouvre le générateur dans Chromium et contrôle les dossiers élèves au moment de l’impression. Définir `GRAMMAR_TEST_URL` avec l’adresse du serveur de développement pour le lancer. Le tirage contrôlé comprend 286 pages pour les 20 leçons. Chaque dossier présente les quatre compétences et deux faces de théorie par notion. Aucune image manquante, réponse réservée au corrigé ou page débordante n’a été détectée sur ce tirage.
+Le test `tests/grammar/fle-a1-print.mjs` ouvre le générateur dans Chromium et contrôle les dossiers élèves au moment de l’impression. Définir `GRAMMAR_TEST_URL` avec l’adresse du serveur de développement pour le lancer. Le tirage historique de 286 pages a été contrôlé avant le passage à 24 leçons. Chaque dossier présente les quatre compétences et deux faces de théorie par notion. Aucune image manquante, réponse réservée au corrigé ou page débordante n’a été détectée sur ce tirage.
 
 Le parcours de 75 minutes et les six inscriptions appartiennent à la leçon 1. Les autres leçons suivent la progression commune. Une validation avec les élèves reste à faire.
 
-## Leçon 10 · Ça me plaît !
+## Leçon 12 · Ça me plaît !
 
 Le thème est celui des achats. La notion de grammaire est la demande polie avec « Je voudrais » et « Pourriez-vous ». Les documents sont des créations pédagogiques de niveau A1. Les prix, adresses et commerces servent à jouer la situation.
 
@@ -113,15 +115,48 @@ Les chiffres de production comptent les supports sélectionnables. Un même cont
 
 ## Utilisation dans le générateur
 
-- Dans **FLE A1**, choisir **1. Faire connaissance**, puis le **Sous-thème**, la **Partie** et le **Type d’exercice**. Les activités de communication restent dans **L’identité**. Pour les achats, choisir **10. Ça me plaît !**.
-- Dans **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. Les [179 types de Sciences et santé](sante-179-exercices.xlsx) sont répartis dans dix leçons A1 et A2, dont **13. Chez le médecin** en A1. Les supports B1 se trouvent en Communication. Les [149 types de Vie scolaire](vie-scolaire-149-exercices.xlsx) sont intégrés dans seize leçons A1 et A2. Dans **7. Le cours commence à quelle heure ?**, choisir **Vocabulaire**, **Matériel scolaire**, puis **Vocabulaire illustré**. **Société suisse** se trouve en dernier dans **FLE A2**. Ses 15 sous-thèmes indiquent leur niveau d’origine.
+- Dans **FLE A1**, choisir **1. Faire connaissance**, puis le **Sous-thème**, la **Partie** et le **Type d’exercice**. Les activités de communication restent dans **L’identité**. Pour les achats, choisir **12. Ça me plaît !**.
+- Dans **Domaine**, choisir **FLE A1**, **FLE A2** ou **FLE B1**. Les [179 types de Sciences et santé](sante-179-exercices.xlsx) sont répartis dans dix leçons A1 et A2, dont **16. Chez le médecin** en A1. Les supports B1 se trouvent en Communication. Les [149 types de Vie scolaire](vie-scolaire-149-exercices.xlsx) sont intégrés dans dix-sept leçons A1 et A2. Dans **9. Le cours commence à quelle heure ?**, choisir **Vocabulaire**, **Matériel scolaire**, puis **Vocabulaire illustré**. **Société suisse** se trouve en dernier dans **FLE A2**. Ses 15 sous-thèmes indiquent leur niveau d’origine.
 - Pour donner accès à ces thèmes dans la gestion des comptes, cocher le ou les niveaux FLE souhaités. Les trois thèmes n’ont plus de droits séparés.
 - Pour les fiches courtes et les entraînements, choisir chaque question dans sa liste. La flèche sur une ligne remplace cette seule question. **Renouveler la fiche** tire une autre série.
 - Pour les quatre compétences, choisir la situation et cocher les questions de lecture et d’écoute à imprimer. Une question au minimum reste active dans chaque compétence. Les numéros indiquent l’ordre sur la fiche.
 - Pour les nouveaux messages de chaque leçon, utiliser la lecture vocale du navigateur ou lire le script à voix haute. La voix disponible dépend de l’appareil.
 - Les fiches de théorie conservent leurs exemples de référence.
 
-## Inventaire initial des 20 thèmes
+## Inventaire des 24 leçons
+
+Les colonnes CO, CE, PO et PE comptent les supports distincts du sélecteur de chaque leçon. Les dossiers par sous-thème ont leurs propres écoutes et lectures.
+
+| Leçon | Mots illustrés | Notions | Échanges | CO | CE | PO | PE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1. Faire connaissance | 3 | 2 | 2 | 17 | 54 | 52 | 95 |
+| 2. Parler de sa famille | 3 | 1 | 1 | 10 | 3 | 3 | 2 |
+| 3. Décrire une personne | 3 | 1 | 1 | 1 | 1 | 12 | 4 |
+| 4. Le temps | 3 | 2 | 2 | 4 | 4 | 6 | 5 |
+| 5. Les invitations | 3 | 2 | 2 | 16 | 4 | 5 | 4 |
+| 6. J’habite dans un appartement. | 3 | 1 | 1 | 9 | 3 | 4 | 4 |
+| 7. Ça ne marche pas ! | 3 | 3 | 3 | 7 | 3 | 4 | 4 |
+| 8. Respectons notre immeuble ! | 3 | 1 | 1 | 6 | 4 | 5 | 4 |
+| 9. Le cours commence à quelle heure ? | 3 | 1 | 1 | 14 | 4 | 5 | 5 |
+| 10. Je me couche tôt. | 3 | 1 | 1 | 11 | 4 | 4 | 4 |
+| 11. C’est une collègue sérieuse. | 3 | 1 | 1 | 17 | 4 | 4 | 4 |
+| 12. Ça me plaît ! | 3 | 1 | 1 | 17 | 52 | 4 | 4 |
+| 13. Je suis végétarien ! | 3 | 2 | 2 | 12 | 4 | 5 | 4 |
+| 14. Une tarte pour combien ? | 3 | 1 | 1 | 8 | 4 | 5 | 4 |
+| 15. Mon corps | 3 | 1 | 1 | 1 | 1 | 2 | 2 |
+| 16. Chez le médecin | 3 | 1 | 1 | 15 | 4 | 5 | 4 |
+| 17. À la pharmacie | 3 | 1 | 1 | 7 | 3 | 5 | 2 |
+| 18. Quel bus va à la mairie ? | 3 | 1 | 1 | 15 | 3 | 5 | 4 |
+| 19. Tu vas où ? | 3 | 1 | 1 | 12 | 4 | 5 | 4 |
+| 20. J’ai un vol pour Bruxelles. | 3 | 1 | 1 | 7 | 2 | 4 | 4 |
+| 21. On voudrait réserver pour 2 nuits. | 3 | 1 | 1 | 9 | 2 | 4 | 4 |
+| 22. La météo | 3 | 1 | 1 | 2 | 2 | 12 | 1 |
+| 23. Les activités sportives | 3 | 2 | 2 | 15 | 4 | 5 | 5 |
+| 24. On va voir ce spectacle ? | 3 | 1 | 1 | 14 | 4 | 5 | 4 |
+
+## Archive de l’inventaire initial des 20 thèmes
+
+Les numéros ci-dessous sont ceux de la révision historique. Le tableau précédent donne les numéros actuels.
 
 Relevé avant cette livraison, sur la révision `11ce4baf`. Les colonnes CO, CE, PO et PE comptent les références distinctes proposées par le sélecteur de la leçon. Elles indiquent respectivement la compréhension orale, la compréhension écrite, la production orale et la production écrite. Ce relevé ne compte ni les permutations de réponses ni les ressources accessibles seulement en élargissant la recherche à tout le niveau. Il ne constitue pas une relecture intégrale de chaque enregistrement.
 
@@ -135,10 +170,10 @@ Dans les données initiales, chaque notion contient 3 phrases illustrées et 3 p
 | 4. J’habite dans un appartement. | 3 | 1 | 1 | 9 | 3 | 4 | 4 |
 | 5. Ça ne marche pas ! | 3 | 3 | 3 | 7 | 3 | 4 | 4 |
 | 6. Respectons notre immeuble ! | 3 | 1 | 1 | 6 | 4 | 5 | 4 |
-| 7. Le cours commence à quelle heure ? | 3 | 1 | 1 | 14 | 4 | 5 | 5 |
+| 9. Le cours commence à quelle heure ? | 3 | 1 | 1 | 14 | 4 | 5 | 5 |
 | 8. Je me couche tôt. | 3 | 1 | 1 | 11 | 4 | 4 | 4 |
 | 9. C’est une collègue sérieuse. | 3 | 1 | 1 | 17 | 4 | 4 | 4 |
-| 10. Ça me plaît ! | 3 | 1 | 1 | 17 | 2 | 4 | 4 |
+| 12. Ça me plaît ! | 3 | 1 | 1 | 17 | 2 | 4 | 4 |
 | 11. Je suis végétarien ! | 3 | 2 | 2 | 12 | 4 | 5 | 4 |
 | 12. Une tarte pour combien ? | 3 | 1 | 1 | 8 | 4 | 5 | 4 |
 | 13. J’ai mal à la gorge ! | 3 | 1 | 1 | 15 | 4 | 5 | 4 |

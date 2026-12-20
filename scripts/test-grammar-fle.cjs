@@ -12,6 +12,7 @@ const { isFamilyPage, familyViews, familyAudio, isLexicon, portraits, portrait }
 const { thematicUnits, themeOrder } = load(root + '/src/fle/vocabulaire/themes')
 const { healthUnits, healthPages, isHealthPage } = load(root + '/src/fle/health-units')
 const extraOpenings = require('../src/fle/parcours/situations.json')
+const dossierOnlyA1 = ['a1-l21', 'a1-l22', 'a1-l23', 'a1-l24']
 const enrichedTopics = ['fle-a1-l01','fle-a1-l02','fle-a1-l10', ...Object.keys(require('../src/fle/parcours/lecons.json')).map(n => 'fle-a1-l'+n.padStart(2,'0'))]
 const { FlePage } = load(root + '/src/grammaire/theory/fle/FlePage')
 
@@ -19,6 +20,12 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
   const plan = fs.readFileSync(root + '/docs/grammaire/plan-refonte-fle.md', 'utf8')
   const headings = Array.from(plan.matchAll(/^### (\d+\. .+)$/gm), m => m[1])
   assert.deepEqual(headings, courses.map(l => l.n + '. ' + l.title))
+  const { fleTopics } = load(root + '/src/fle/catalog')
+  const followUp = fs.readFileSync(root + '/docs/grammaire/taches-refonte-fle.md', 'utf8')
+  const items = Array.from(followUp.matchAll(/^- \[[ x]\] \*\*(A[12]\.\d+ · .+?)\*\*/gm), m => m[1])
+  assert.deepEqual(items, courses.map(c => c.level + '.' + c.n + ' · ' + c.title))
+  assert.deepEqual(fleTopics.filter(t => t.domain !== 'fle-b1').map(t => [t.id, t.label]),
+    courses.map(c => ['fle-' + c.id, c.n + '. ' + c.title]))
   assert.deepEqual(parts.map(p => p.label), ['Présentation', 'Vocabulaire', 'Grammaire', 'Communication'])
   for (const [level, count] of [['A1', 24], ['A2', 24]]) {
     assert.deepEqual(courses.filter(l => l.level === level).map(l => l.n), Array.from({ length: count }, (_, i) => i + 1))
@@ -42,6 +49,44 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
       for (const url of [s.image, ...l.words.map(w => w[1])]) {
         assert.ok(url.startsWith('/lib/images/'))
         assert.ok(fs.statSync(root + '/public' + url).size > 200, url)
+      }
+    }
+  }
+})
+
+test('Les en-têtes des fiches, des corrigés et des dossiers suivent le numéro du menu', () => {
+  const { unitTitles, plan } = load(root + '/src/fle/dossier/parcours')
+  const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+  const { lessonBank } = load(root + '/src/fle/enchante/bank')
+  const { EncounterPage } = load(root + '/src/fle/enchante/EncounterPage')
+  for (const lesson of courses) {
+    const topic = 'fle-' + lesson.id
+    const expected = lesson.level + '.' + lesson.n
+    function check(component, props) {
+      for (const correction of [false, true]) {
+        const html = renderToStaticMarkup(React.createElement(component, { ...props, correction }))
+        const headers = [...html.matchAll(/<header[^>]*>(.*?)<\/header>/gs)]
+        assert.ok(headers.length, topic)
+        for (const [, content] of headers) {
+          const header = content.replace(/<[^>]*>/g, ' ').trim()
+          const match = header.match(/^(?:FLE )?(A[12])(?: · |\.)(\d+)\b/)
+          assert.equal(match && match[1] + '.' + match[2], expected, topic + ' · ' + header)
+        }
+      }
+    }
+    for (const step of sequence(lesson)) check(FlePage, { lesson, ...step, variant: 0 })
+    const options = { part: 'all' }
+    for (const [unit] of unitTitles(topic) ?? [[lesson.id]]) {
+      for (const step of plan(lesson, unit, options)) {
+        check(Dossier, { lesson, face: { ...step, unit, options } })
+      }
+    }
+    const bank = lessonBank(topic)
+    if (healthUnits[lesson.id]) assert.ok(bank, topic)
+    if (bank) {
+      const selection = bank.drawSelection('task', 42)
+      for (const skill of ['CO', 'CE', 'PO', 'PE']) {
+        check(EncounterPage, { draw: { topic, exercise: 'task', skill, selection, seed: 42, avoir: false } })
       }
     }
   }
@@ -191,16 +236,16 @@ test('A1.1 · lexiques, fiches, exercices et illustrations au travail', () => {
   }
 })
 
-test('A1.2 · dix pages de vocabulaire, cinq fiches et treize exercices avec corrigés séparés', () => {
-  const lesson = courses.find(l => l.id === 'a1-l02')
-  const steps = sequence(lesson).filter(s => isFamilyPage(s.page))
-  assert.deepEqual(steps.map(s => s.page), [
+test('A1.2, A1.3, A1.12 et A1.15 · dix pages de vocabulaire, cinq fiches et treize exercices avec corrigés séparés', () => {
+  const steps = courses.flatMap(lesson => sequence(lesson).filter(s => isFamilyPage(s.page)).map(s => ({ ...s, lesson })))
+  assert.equal(steps.length, 28)
+  assert.deepEqual(steps.map(s => s.page).sort(), [
     'familyWords', 'kinWords', 'circleWords', 'faceWords', 'looksWords', 'statusWords', 'lifeWords',
     'clothingWords', 'outsideWords', 'detailsWords',
     'familySheet', 'kinSheet', 'faceSheet', 'outfitSheet', 'askSheet',
     'familyTree', 'kinLinks', 'circleClues', 'matchPortraits', 'labelFace', 'familyLinks', 'presentFamily',
     'lifeClues', 'clothingQuiz', 'outsideQuiz', 'detailsQuiz', 'findOutfit', 'describeGuest',
-  ])
+  ].sort())
   const manifest = require(root + '/docs/grammaire/implementation/portraits-famille-a1.json').supports
   const { familyCards } = load(root + '/src/fle/vocabulaire/famille-cartes')
   const paths = new Set([...Object.keys(portraits).map(portrait), ...familyCards.map(c => c.image)])
@@ -216,7 +261,7 @@ test('A1.2 · dix pages de vocabulaire, cinq fiches et treize exercices avec cor
     assert.ok(bytes[20] & 0x10, src)
     assert.equal(gallery.find(item => item.src === src)?.label, alt)
   }
-  for (const { page, sheet } of steps) {
+  for (const { lesson, page, sheet } of steps) {
     const render = correction => renderToStaticMarkup(React.createElement(FlePage, { lesson, page, sheet, correction, variant: 0 }))
     const student = render(false)
     const key = render(true)
@@ -332,7 +377,7 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
   const { flePracticeBanks } = load(root + '/src/grammaire/curriculum/fle-practice')
   const { defaultPage, topicsForDomain, exerciseTypeById } = load(root + '/src/math/catalog')
   const { buildWorksheets } = load(root + '/src/math/generate')
-  assert.equal(flePracticeBanks.length, 16)
+  assert.equal(flePracticeBanks.length, 21)
   for (const bank of flePracticeBanks) {
     assertGrammarBank(bank)
     assert.equal(bank.units.length, 50)
@@ -340,7 +385,7 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
     const examples = new Set(sheet.qcm.map(row => row[0]))
     for (const unit of bank.units) assert.ok(!examples.has(unit.prompt.replace('___', '…')), unit.prompt)
   }
-  assert.equal(fleTopics.length, 45)
+  assert.equal(fleTopics.length, 49)
   assert.equal(fleTypes.length, new Set(fleTypes.map(t => t.id)).size)
   for (const domain of ['grammaire', 'santé', 'vie-scolaire', 'société']) assert.ok(topicsForDomain(domain).length)
   for (const [domain, count] of [['fle-a1',24], ['fle-a2',24], ['fle-b1',1]]) {
@@ -564,20 +609,20 @@ test('Achats · les productions isolées ont 50 sujets et gardent le contexte du
 
 test('A1 · chaque notion a ses propres phrases, sans doublons de calendrier', () => {
   const { lessonBank } = load(root + '/src/fle/enchante/bank')
-  const lessons = courses.filter(course => course.level === 'A1')
+  const lessons = courses.filter(course => enrichedTopics.includes('fle-' + course.id))
   assert.equal(lessons.length, 20)
   for (const course of lessons) {
     const topic = 'fle-' + course.id
     const bank = lessonBank(topic)
     assert.ok(bank, topic)
     const illustrated = bank.supports('task')
-    assert.equal(illustrated.length, course.n === 1 ? 20 + people.length : extraOpenings[course.n] ? 21 : 20)
+    assert.equal(illustrated.length, course.n === 1 ? 20 + people.length : extraOpenings[Number(course.id.slice(-2))] ? 21 : 20)
     for (const { id } of illustrated) {
       const scene = bank.situation(id)
       assert.ok(scene.alt.trim())
       assert.ok(fs.statSync(root + '/public' + scene.image).size > 500, scene.image)
     }
-    if ([1, 10].includes(course.n)) continue
+    if (['a1-l01', 'a1-l10'].includes(course.id)) continue
     const prompts = new Set()
     for (const { id } of course.sheets) {
       const source = lessonBank(topic, undefined, id)
@@ -594,7 +639,7 @@ test('A1 · chaque notion a ses propres phrases, sans doublons de calendrier', (
     }
     assert.equal(prompts.size, 50 * course.sheets.length)
     for (const { id } of bank.supports('PE')) {
-      if (course.n !== 2) {
+      if (course.id !== 'a1-l02') {
         const message = bank.message(id)
         for (const [,answer] of message.questions) {
           assert.ok(message.text.includes(answer), id + ' · ' + answer)
@@ -669,6 +714,10 @@ for (const [level, directory, minimum] of [
   const hashes = new Set()
   for (const { id } of courses.filter(c => c.level === level)) {
     const bank = lessonBank('fle-' + id)
+    if (!bank) {
+      assert.ok(dossierOnlyA1.includes(id), id)
+      continue
+    }
     for (const { image } of bank.images) paths.add(image)
     for (const { id } of bank.supports('task')) paths.add(bank.situation(id).image)
   }
@@ -737,6 +786,17 @@ test('Chaque notion mène à une transformation et à une production distinctes 
   for (const sheet of fleSheets) {
     const topic = 'fle-' + sheet.course
     const bank = lessonBank(topic, undefined, sheet.id)
+    if (dossierOnlyA1.includes(sheet.course)) {
+      // Ces leçons proposent une fiche écrite dans FlePage, sans tirage EncounterPage.
+      const lesson = courses.find(c => c.id === sheet.course)
+      const render = correction => renderToStaticMarkup(React.createElement(FlePage, {
+        lesson, sheet, page: 'write', correction, variant: 0,
+      }))
+      assert.ok(render(false).includes(sheet.production[0]), sheet.id)
+      assert.doesNotMatch(render(false), /Exemple possible/)
+      assert.equal((render(true).match(/Exemple possible/g) ?? []).length, 4)
+      continue
+    }
     for (let seed = 0; seed < 50; seed++) {
       const quiz = bank.drawSelection('text', seed).rows
       const writing = bank.drawSelection('write', seed).rows
@@ -946,6 +1006,12 @@ test('Faire connaissance · six inscriptions cohérentes, des activités distinc
   }
 })
 
+function topicByMenuLabel(level, label) {
+  const course = courses.find(c => c.level === level && c.n + '. ' + c.title === label)
+  assert.ok(course, level + ' · ' + label)
+  return 'fle-' + course.id
+}
+
 test('Santé · chaque type au programme génère une fiche dans la bonne leçon et au bon niveau', () => {
   const { fleTopics } = load(root + '/src/fle/catalog')
   const { healthActivities } = load(root + '/src/fle/health')
@@ -1002,7 +1068,7 @@ test('Santé · chaque type au programme génère une fiche dans la bonne leçon
   for (const line of menu) {
     const [level, lesson, category] = line.split(';')
     const id = line.match(/;(sante-[a-z0-9-]+);/)[1]
-    const topic = 'fle-' + level.toLowerCase() + '-l' + lesson.split('.')[0].padStart(2, '0')
+    const topic = topicByMenuLabel(level, lesson)
     assert.ok(scheduled.has([topic, category, id].join('/')), id)
   }
 })
@@ -1154,7 +1220,7 @@ test('Vie scolaire · les 149 types du plan se génèrent dans leurs leçons, le
   for (const line of menu) {
     const [level, lesson, category] = line.split(';')
     const id = line.match(/;(vie-scolaire-[a-z0-9-]+);/)[1]
-    const topic = 'fle-' + level.toLowerCase() + '-l' + lesson.split('.')[0].padStart(2, '0')
+    const topic = topicByMenuLabel(level, lesson)
     assert.ok(scheduled.has([topic, category, id].join('/')), id)
   }
 })
@@ -1186,13 +1252,13 @@ test('Les activités complémentaires ouvrent le dossier du sous-thème correspo
   assert.equal(unitFor(dossierActivity('fle-a1-l07', 'gram-parcours-carte-etudiant-a1')), 'inscription')
   assert.equal(unitFor(dossierActivity('fle-a1-l17', 'gram-ex-a6-prov-prep')), 'formalites')
   assert.equal(unitFor(dossierActivity('fle-a1-l18', 'gram-ex-e6-qcm-verbe')), 'chambre')
-  assert.equal(unitFor(dossierActivity('fle-a1-l19', 'gram-ex-f4-curriculum-a')), 'meteo')
-  assert.equal(unitFor(dossierActivity('fle-a1-l19', 'gram-ex-meteo-saisons-vocab-illustre')), 'saisons')
+  assert.equal(unitFor(dossierActivity('fle-a1-l24', 'gram-ex-f4-curriculum-a')), 'meteo')
+  assert.equal(unitFor(dossierActivity('fle-a1-l22', 'gram-ex-meteo-saisons-vocab-illustre')), 'saisons')
   assert.equal(unitFor(dossierActivity('fle-a1-l20', 'gram-ex-co-lieux-culturels-vocab-illustre')), 'lieuxCulturels')
   assert.equal(unitFor(dossierActivity('fle-a1-l06', 'gram-parcours-reglement-immeuble-a1')), 'a1-l06')
 })
 
-test('A1.8 ouvre le dossier correspondant aux exercices de fréquence, de toilette et de chronologie', () => {
+test('A1.10 ouvre le dossier correspondant aux exercices de fréquence, de toilette et de chronologie', () => {
   const { dossierActivity, unitFor } = load(root + '/src/fle/dossier/parcours')
   for (const [id, unit] of [
     ['gram-ex-e4-curriculum-a', 'quotidien'],
@@ -1203,7 +1269,7 @@ test('A1.8 ouvre le dossier correspondant aux exercices de fréquence, de toilet
   }
 })
 
-test('A1.15 à A1.20 · chaque parcours propose une situation, un dialogue et quatre questions pratiques', () => {
+test('A1.4 et A1.18 à A1.24 · chaque parcours propose une situation, un dialogue et quatre questions pratiques', () => {
   const { intro } = load(root + '/src/fle/dossier/debut')
   const { tasks } = load(root + '/src/fle/dossier/pratique')
   const topics = {
@@ -1211,13 +1277,16 @@ test('A1.15 à A1.20 · chaque parcours propose une situation, un dialogue et qu
     'fle-a1-l16': ['a1-l16', 'billets', 'voiture', 'autocar'],
     'fle-a1-l17': ['a1-l17', 'bagages', 'formalites'],
     'fle-a1-l18': ['a1-l18', 'pension', 'chambre', 'paysages'],
-    'fle-a1-l19': ['a1-l19'], 'fle-a1-l24': ['meteo'],
+    'fle-a1-l22': ['dateInvitation', 'saisons', 'heureInvitation'],
+    'fle-a1-l24': ['meteo'],
+    'fle-a1-l19': ['a1-l19'],
     'fle-a1-l20': ['a1-l20', 'musees', 'lieuxCulturels', 'artistes'],
   }
   const dialogues = new Set()
   for (const [topic, units] of Object.entries(topics)) {
     assert.deepEqual(thematicUnits[topic], units)
     for (const unit of units) {
+      if (topic === 'fle-a1-l22' && unit !== 'saisons') continue // Les invitations ont leur propre activité.
       const { dialogue } = intro[unit]
       assert.ok(dialogue.length >= 10 && dialogue.length <= 16, unit)
       assert.ok(!dialogues.has(dialogue.join(' ')), unit)

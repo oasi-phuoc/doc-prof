@@ -22,18 +22,21 @@ try {
   const sheets = page.locator('.fle-dossier:visible')
   const part = step => page.locator('.fle-dossier[data-step="'+step+'"]:visible')
   for (const [theme, topics] of [
-    ['3. Je vous invite.', [
-      ['dateInvitation','1. Les jours et la date','le mois','le matin'],
-      ['heureInvitation','2. L’heure du rendez-vous','dix heures','une heure'],
-      ['buffet','3. Le buffet','le sandwich','le croissant'],
-      ['a1-l03','4. Les invitations','le barbecue','la musique'],
+    ['4. Le temps', [
+      ['dateInvitation','1. Les jours, les mois et les années','le calendrier','la nuit'],
+      ['saisons','2. Les quatre saisons','le printemps','la saison'],
+      ['heureInvitation','3. Lire l’heure sur un cadran','huit heures','douze heures'],
     ]],
-    ['4. J’habite dans un appartement.', [
+    ['5. Les invitations', [
+      ['a1-l03','1. Les invitations','l’invitation','la boîte de chocolats'],
+      ['buffet','2. Le buffet','la baguette','le chocolat'],
+    ]],
+    ['6. J’habite dans un appartement.', [
       ['adresse','1. L’adresse','la rue','le village'],
       ['logements','2. Les types de logement','le studio','la cabane'],
       ['a1-l04','3. Les pièces et l’extérieur','la cuisine','le sous-sol'],
     ]],
-    ['5. Ça ne marche pas !', [
+    ['7. Ça ne marche pas !', [
       ['a1-l05','1. Les appareils de la maison','le réfrigérateur','le ventilateur'],
       ['reparateurs','2. Les réparateurs','le serrurier','le plombier'],
       ['pannes','3. Les pannes et les problèmes domestiques','la fuite','la prise'],

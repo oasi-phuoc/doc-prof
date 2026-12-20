@@ -8,7 +8,7 @@ import { ateliers } from '../ateliers'
 import type { ReactNode } from 'react'
 import { accordPages, type AccordPage } from './accords'
 import { fleSkills } from '../catalog'
-import { choices, pages, fleSheets } from '@/grammaire/theory/fle/course'
+import { choices, courses, pages, fleSheets } from '@/grammaire/theory/fle/course'
 import { bankOf, skills, type Draw, type Practice } from './bank'
 import { Dialogue } from './Dialogue'
 import './encounter.css'
@@ -215,7 +215,10 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
   if (person && skill) return <RegistrationPage person={person} draw={draw} correction={correction}/>
   const { title, message, reading, grammar: notion } = bankOf(draw)
   const label = draw.accord ? accordPages[exercise as AccordPage] : skill ? fleSkills[skill] : pages[exercise as Practice]
-  const health = healthUnits[draw.topic.slice(4)]
+  // Les identifiants de banque restent stables quand une leçon change de position.
+  const course = courses.find(c => 'fle-' + c.id === draw.topic)
+  const health = course && healthUnits[course.id]
+  const reference = course ? (health ? course.n : course.n + '. ' + title) : title
   const enrichedA1 = draw.topic?.startsWith('fle-a1-') && !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const sheet = enrichedA1 && draw.sheetId
     ? fleSheets.find(s => s.id === draw.sheetId) : undefined
@@ -226,7 +229,7 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
     : skill === 'CO' ? message(selection.id).title
     : skill ? reading(selection.id).title : ['text', 'write', 'scenes'].includes(exercise) ? grammar : title
   return <article className={`fle-activity fle-encounter fle-${exercise}`} lang="fr">
-    <header><b>FLE {notion ? 'A2' : 'A1'} · {health ? Number(draw.topic.slice(-2)) : title}　/　{label}</b>
+    <header><b>FLE {course?.level ?? (notion ? 'A2' : 'A1')} · {reference}　/　{label}</b>
       <b>{correction && 'Corrigé '}{!health && skill && exercise === 'task' && `${skills.indexOf(skill) + 1} / 4`}</b>
     </header>
     <h2>{heading}</h2>

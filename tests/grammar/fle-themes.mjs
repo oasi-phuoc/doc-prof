@@ -3,75 +3,82 @@ import { chromium } from 'playwright'
 import { generatorButton } from '../generator-controls.mjs'
 
 const themes = [
-  ['6. Respectons notre immeuble !', [
+  ['8. Respectons notre immeuble !', [
     ['a1-l06', 'L’immeuble', 'la boîte aux lettres', 'le couloir'],
     ['qualites', 'Les qualités des voisins', 'patient', 'timide'],
     ['voisinage', 'Les règles de voisinage', 'la machine à laver', 'la balayette'],
     ['animaux', 'Les animaux domestiques', 'le lapin', 'le chaton'],
     ['vieClasse', 'Les règles de la classe', 'lever la main', 'le cahier'],
   ]],
-  ['7. Le cours commence à quelle heure ?', [
+  ['9. Le cours commence à quelle heure ?', [
     ['a1-l07', 'Les cours et les horaires', 'l’emploi du temps', 'la semaine'],
     ['campus', 'Se repérer dans l’école', 'la cantine', 'l’escalier'],
     ['materiel', 'Le matériel et les consignes', 'la trousse', 'le compas'],
     ['devoirs', 'Les devoirs et les examens', 'l’examen', 'le surligneur'],
     ['inscription', 'L’inscription et la carte d’étudiant', 'un formulaire', 'le passeport'],
   ]],
-  ['8. Je me couche tôt.', [
+  ['10. Je me couche tôt.', [
     ['tempsJournee','Les moments de la journée','le matin','la semaine'],
     ['rituels','Les habitudes du matin et du soir','le réveil','l’oreiller'],
     ['a1-l08','La toilette et les vêtements','la serviette','le pantalon'],
     ['troisRepas','Les trois repas','le poisson','le pain'],
     ['quotidien','Les activités du quotidien','téléphoner','manger'],
   ]],
-  ['10. Ça me plaît !', [
+  ['12. Ça me plaît !', [
     ["a1-l10", "Essayer un vêtement", "la veste", "le pull"],
     ["cadeaux", "Choisir un cadeau", "la montre", "la casquette"],
+    ["couleurs", "Choisir une couleur", "rouge", "la robe"],
+    ["accessoires", "Les accessoires", "le sac à main", "les chaussures"],
+    ["matieres", "Les matières", "le coton", "le pull"],
   ]],
-  ['11. Je suis végétarien !', [
+  ['13. Je suis végétarien !', [
     ["a1-l11", "Commander un plat sans viande", "le menu", "la quiche"],
     ["boissons", "Choisir une boisson", "l’eau gazeuse", "le sucre"],
+    ["marche", "Les fruits et les légumes", "la carotte", "la salade composée"],
   ]],
-  ['12. Une tarte pour combien ?', [
-    ["a1-l12", "Commander à la boulangerie", "la baguette", "la tartelette"],
+  ['14. Une tarte pour combien ?', [
+    ["a1-l12", "Le pain et les sandwichs", "le pain", "la salade composée"],
     ["recette", "Préparer un gâteau", "la farine", "le chocolat"],
+    ["patisseries", "Les pâtisseries", "la tarte", "le croissant"],
+    ["viennoiseries", "Les viennoiseries", "le croissant", "la boulangerie"],
   ]],
-  ['13. Chez le médecin', [
+  ['16. Chez le médecin', [
     ["a1-l13", "Dire où on a mal", "le genou", "le ventre"],
     ["consultation", "Déplacer un rendez-vous médical", "le médecin", "l’infirmière"],
   ]],
-  ['14. À la pharmacie', [
+  ['17. À la pharmacie', [
     ["a1-l14", "Retirer une commande", "l’ordonnance", "le sirop"],
     ["garde", "Trouver la pharmacie de garde", "la pharmacie", "la carte d’assurance"],
   ]],
-  ['15. Quel bus va à la mairie ?', [
+  ['18. Quel bus va à la mairie ?', [
     ["a1-l15", "Prendre le bon bus", "le bus", "le marché"],
     ["itineraire", "Indiquer un chemin à pied", "la rue", "la place"],
     ['lieuxVille', 'Les lieux en ville', 'la mairie', 'le marché'],
   ]],
-  ['16. Tu vas où ?', [
+  ['19. Tu vas où ?', [
     ["a1-l16", "Lire un horaire de train", "le train", "le wagon"],
     ["billets", "Acheter un titre de transport", "le guichet de gare", "le tram"],
     ['voiture', 'Partager un trajet en voiture', 'la voiture', 'l’embouteillage'],
     ['autocar', 'Partir en car', 'l’autocar', 'le voyageur'],
   ]],
-  ['17. J’ai un vol pour Bruxelles.', [
+  ['20. J’ai un vol pour Bruxelles.', [
     ["a1-l17", "Vérifier un vol", "l’avion", "le visa"],
     ["bagages", "Enregistrer et retrouver ses bagages", "la valise", "la sécurité"],
     ['formalites', 'Préparer ses documents de voyage', 'le passeport', 'la carte d’embarquement'],
   ]],
-  ['18. On voudrait réserver pour 2 nuits.', [
+  ['21. On voudrait réserver pour 2 nuits.', [
     ["a1-l18", "Réserver une chambre", "l’hôtel", "la valise"],
     ["pension", "Choisir une formule de séjour", "le camping", "le refuge"],
     ['chambre', 'Décrire la chambre', 'le lit', 'la couverture'],
     ['paysages', 'Explorer les paysages suisses', 'la montagne', 'le sentier'],
   ]],
-  ['19. Il fait beau, on fait du vélo !', [
-    ["a1-l19", "Proposer une activité sportive", "le vélo", "le football"],
-    ["meteo", "Adapter une sortie à la météo", "la pluie", "le nuage"],
-    ['saisons', 'Choisir une activité selon la saison', 'le printemps', 'la saison'],
+  ['22. La météo', [
+    ['meteo', 'Quel temps fait-il ?', 'la pluie', 'la température'],
   ]],
-  ['20. On va voir ce spectacle ?', [
+  ['23. Les activités sportives', [
+    ["a1-l19", "Proposer une activité sportive", "le vélo", "le football"],
+  ]],
+  ['24. On va voir ce spectacle ?', [
     ["a1-l20", "Inviter à un spectacle", "le concert", "la danse"],
     ["musees", "Organiser une visite au musée", "le musée", "le dessin"],
     ['lieuxCulturels', 'Trouver le lieu de la sortie', 'le cinéma', 'le cinéma en plein air'],
@@ -134,7 +141,7 @@ try {
       await step('vocabulaire').first().getByText('Les mots en situation').waitFor()
       await click('Générer')
       await step('bilan').first().waitFor()
-      const application = [6, 7, 8, 15, 16, 17, 18, 19, 20].includes(parseInt(lesson, 10))
+      const application = [8, 9, 10, 12, 13, 14, 18, 19, 20, 21, 22, 23, 24].includes(parseInt(lesson, 10))
       assert.equal(await sheets.count(), application ? 12 : 11)
       assert.equal(await step('vocabulaire').count(), application ? 3 : 2)
       await step('vocabulaire').locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))
