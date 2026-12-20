@@ -3098,6 +3098,151 @@
       "levels": [
         "A1"
       ]
+    },
+    "un gâteau d’anniversaire": {
+      "text": "un gâteau d’anniversaire",
+      "src": "/lib/audio/vocabulaire/fle/a78ff02ec3354897-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "0SDZKTLymC9kciPs8iZe",
+      "sha256": "a78ff02ec33548979edce218e8b0791a5744d4a7eb244a108c238ed7ad6571b5",
+      "credits": 24,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un repas": {
+      "text": "un repas",
+      "src": "/lib/audio/vocabulaire/fle/5b014a0a0f85ca46-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4lZohIRJ59uZOIAvRbjy",
+      "sha256": "5b014a0a0f85ca463284f1f1ffca15e86b3c35e498f51a6d7d8eb9de3aae5b73",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un barbecue": {
+      "text": "un barbecue",
+      "src": "/lib/audio/vocabulaire/fle/da14b0106d8adb8a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6Gz1sbrBsy5ShcHZoksf",
+      "sha256": "da14b0106d8adb8a447763304f40eb3165ec46d8e30366875ef27272474f5918",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un parc": {
+      "text": "un parc",
+      "src": "/lib/audio/vocabulaire/fle/dbff1828dab40d42-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "89CS2o8LuTjUWpuBbyk1",
+      "sha256": "dbff1828dab40d420f840c7f27cce3a4de628f9fb2be3739abc02d910a0d6322",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une danse": {
+      "text": "une danse",
+      "src": "/lib/audio/vocabulaire/fle/92a9a50d92dba011-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AZiHz8BAcdxmXx6LiFaW",
+      "sha256": "92a9a50d92dba0114e10475b4328cb5729d512a102a8ab8341aff36683dc5b1f",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un restaurant": {
+      "text": "un restaurant",
+      "src": "/lib/audio/vocabulaire/fle/eade9732d5577f27-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GNH3En4hWRII3jtZ4cyk",
+      "sha256": "eade9732d5577f2727e66efaee3e8ce1b58d9b7bba04da5adb3bd01747a931c3",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "la musique": {
+      "text": "la musique",
+      "src": "/lib/audio/vocabulaire/fle/26c84d06aef3e55c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "V9tOuejVAA2gZkpBQelP",
+      "sha256": "26c84d06aef3e55ce28d0a950efce6c2efb1fae891e1b5b8d50b279ca9e5fd1e",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un cadeau": {
+      "text": "un cadeau",
+      "src": "/lib/audio/vocabulaire/fle/01ffb4399614e5d4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "aAFnINbHGDU7HtHSfBkm",
+      "sha256": "01ffb4399614e5d48a2aa3cc2ab8fa83e3315bd2214bf4eb69c95fb1069c6cab",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une baguette": {
+      "text": "une baguette",
+      "src": "/lib/audio/vocabulaire/fle/6d2c167a218141ee-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tTGhOWrII5ISz9U5gEQH",
+      "sha256": "6d2c167a218141eeeb7c94432c9a13e85c7a96b420c7b1a99ba7d18cda007147",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une boîte de chocolats": {
+      "text": "une boîte de chocolats",
+      "src": "/lib/audio/vocabulaire/fle/b520cf3b37828d13-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yMBaAJefpRZ2vnqBgVUT",
+      "sha256": "b520cf3b37828d138a245300cb9d1cb0388e814b4f684baf94156043109719a9",
+      "credits": 22,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
