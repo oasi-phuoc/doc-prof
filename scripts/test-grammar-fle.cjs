@@ -8,7 +8,7 @@ const { root, load } = require('./gattegno-loader.cjs')
 const { courses, fleSheets, parts, choices, sequence } = load(root + '/src/grammaire/theory/fle/course')
 const { isPilotPage, pilotPages, people, registration, shortCourse } = load(root + '/src/fle/enchante/inscription')
 const { identityOrder, identitySection, classList } = load(root + '/src/fle/vocabulaire/identite')
-const { isFamilyPage, familyOrder, familyAudio, isLexicon, portraits, portrait } = load(root + '/src/fle/vocabulaire/famille')
+const { isFamilyPage, familyViews, familyAudio, isLexicon, portraits, portrait } = load(root + '/src/fle/vocabulaire/famille')
 const { thematicUnits, themeOrder } = load(root + '/src/fle/vocabulaire/themes')
 const { healthUnits, healthPages, isHealthPage } = load(root + '/src/fle/health-units')
 const extraOpenings = require('../src/fle/parcours/situations.json')
@@ -20,18 +20,18 @@ test('Le plan, le menu et les fiches suivent les mêmes leçons', () => {
   const headings = Array.from(plan.matchAll(/^### (\d+\. .+)$/gm), m => m[1])
   assert.deepEqual(headings, courses.map(l => l.n + '. ' + l.title))
   assert.deepEqual(parts.map(p => p.label), ['Présentation', 'Vocabulaire', 'Grammaire', 'Communication'])
-  for (const [level, count] of [['A1', 20], ['A2', 24]]) {
+  for (const [level, count] of [['A1', 24], ['A2', 24]]) {
     assert.deepEqual(courses.filter(l => l.level === level).map(l => l.n), Array.from({ length: count }, (_, i) => i + 1))
   }
   assert.deepEqual(courses.flatMap(l => l.sheets), fleSheets)
-  assert.equal(new Set(fleSheets.map(s => s.id)).size, 50)
+  assert.equal(new Set(fleSheets.map(s => s.id)).size, 55)
   for (const l of courses) {
     assert.ok(l.sheets.length)
     const order = sequence(l).map(s => s.page)
     assert.deepEqual(order.filter(isPilotPage), l.id === 'a1-l01' ? Object.keys(pilotPages) : [])
     assert.deepEqual(order.filter(isHealthPage), healthUnits[l.id] ? Object.keys(healthPages) : [])
     assert.deepEqual(order.filter(page => !isPilotPage(page) && !isHealthPage(page)), [
-      'guide', ...(l.id === 'a1-l02' ? familyOrder : l.id === 'a1-l01' ? identityOrder : themeOrder[l.id] ?? []), 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
+      'guide', ...(l.id === 'a1-l01' ? identityOrder : themeOrder[l.id] ?? []), ...familyViews(l.id), 'words', 'images', ...l.sheets.flatMap(() => ['theory', 'scenes', 'text', 'write']), 'dialogue', 'task',
     ])
     assert.equal(new Set(l.words.map(w => w[0])).size, 3)
     assert.equal(new Set(l.words.map(w => w[1])).size, 3)
@@ -343,7 +343,7 @@ test('Les trois domaines FLE restent distincts et chaque choix génère une acti
   assert.equal(fleTopics.length, 45)
   assert.equal(fleTypes.length, new Set(fleTypes.map(t => t.id)).size)
   for (const domain of ['grammaire', 'santé', 'vie-scolaire', 'société']) assert.ok(topicsForDomain(domain).length)
-  for (const [domain, count] of [['fle-a1',20], ['fle-a2',24], ['fle-b1',1]]) {
+  for (const [domain, count] of [['fle-a1',24], ['fle-a2',24], ['fle-b1',1]]) {
     const topics = topicsForDomain(domain).filter(topic => topic.id.startsWith('fle-'))
     assert.equal(topics.length, count)
     const first = defaultPage(domain)
@@ -1211,7 +1211,7 @@ test('A1.15 à A1.20 · chaque parcours propose une situation, un dialogue et qu
     'fle-a1-l16': ['a1-l16', 'billets', 'voiture', 'autocar'],
     'fle-a1-l17': ['a1-l17', 'bagages', 'formalites'],
     'fle-a1-l18': ['a1-l18', 'pension', 'chambre', 'paysages'],
-    'fle-a1-l19': ['a1-l19', 'meteo', 'saisons'],
+    'fle-a1-l19': ['a1-l19'], 'fle-a1-l24': ['meteo'],
     'fle-a1-l20': ['a1-l20', 'musees', 'lieuxCulturels', 'artistes'],
   }
   const dialogues = new Set()
@@ -1249,7 +1249,7 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
         assert.equal(activity.category, 'Vocabulaire')
       }
       const words = vocabulary(lesson, unit)
-      const application = ['fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l09','fle-a1-l11','fle-a1-l10','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18','fle-a1-l19','fle-a1-l20'].includes(topic)
+      const application = ['fle-a1-l22','fle-a1-l24','fle-a1-l03','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l07','fle-a1-l08','fle-a1-l09','fle-a1-l11','fle-a1-l10','fle-a1-l12','fle-a1-l15','fle-a1-l16','fle-a1-l17','fle-a1-l18','fle-a1-l19','fle-a1-l20'].includes(topic)
       const { cards, title } = themeFor(unit)
       for (const card of cards) {
         assert.match(card.image, /\.webp$/)
@@ -1312,13 +1312,13 @@ test('Les sous-thèmes illustrés gardent leurs mots, leurs deux niveaux et leur
   }
 })
 
-test('Générer en FLE respecte le sous-thème et la progression des 44 leçons', () => {
+test('Générer en FLE respecte le sous-thème et la progression des 48 leçons', () => {
   const { buildTopicWorksheetPages } = load(root + '/src/components/generator/usePageNavigation')
   const { defaultPage } = load(root + '/src/math/catalog')
   const { buildWorksheets } = load(root + '/src/math/generate')
   const { lessonActivities } = load(root + '/src/fle/curriculum')
   const { fleTypes } = load(root + '/src/fle/catalog')
-  const { vocabulary } = load(root + '/src/fle/dossier/parcours')
+  const { vocabulary, unitFor, unitTitles } = load(root + '/src/fle/dossier/parcours')
   const { writing } = load(root + '/src/fle/dossier/ecrits')
   const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
   const { Dossier } = load(root + '/src/fle/dossier/Dossier')
@@ -1330,8 +1330,12 @@ test('Générer en FLE respecte le sous-thème et la progression des 44 leçons'
     const initial = defaultPage(domain)
     const examples = lesson.n === 1 && lesson.level === 'A1' ?
       [['identite', 'fle-a1-l01-identityWords'], ['nationalites', 'fle-a1-l01-nationalites-text'], ['metiers', 'fle-a1-l01-jobQuiz']] :
-      lesson.id === 'a1-l02' ? [['a1-l02','fle-a1-l02-familyWords'], ['portrait','fle-a1-l02-labelFace'], ['tenue','fle-a1-l02-outfitSheet']] :
-      thematicUnits[topic]?.map(unit => [unit, topic + '-' + unit + 'Sheet']) ??
+      unitTitles(topic)?.map(([unit]) => {
+        const activity = fleTypes.find(t => t.topic === topic && t.id === topic + '-' + unit + 'Sheet') ??
+          fleTypes.find(t => t.topic === topic && t.category === 'Vocabulaire' && unitFor(t) === unit)
+        assert.ok(activity, topic + ' / ' + unit)
+        return [unit, activity.id]
+      }) ??
       [[lesson.id, fleTypes.find(t => t.topic === topic).id]]
     for (const [unit, exerciseType] of examples) {
       const config = buildTopicWorksheetPages(domain, { ...initial, topic, exerciseType }, () => ({}))

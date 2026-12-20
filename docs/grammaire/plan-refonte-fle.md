@@ -2,6 +2,35 @@
 
 [Liste des tâches restantes et avancement par leçon](taches-refonte-fle.md)
 
+## Ordre actuel du générateur
+
+Les identifiants historiques des leçons restent stables pour les fiches enregistrées. Les 24 parcours A1 ci-dessous suivent l’ordre du menu. Les références des anciens volumes imprimés gardent leur numérotation d’origine.
+
+### 1. Faire connaissance
+### 2. Parler de sa famille
+### 3. Décrire une personne
+### 4. Le temps
+### 5. Les invitations
+### 6. J’habite dans un appartement.
+### 7. Ça ne marche pas !
+### 8. Respectons notre immeuble !
+### 9. Le cours commence à quelle heure ?
+### 10. Je me couche tôt.
+### 11. C’est une collègue sérieuse.
+### 12. Ça me plaît !
+### 13. Je suis végétarien !
+### 14. Une tarte pour combien ?
+### 15. Mon corps
+### 16. Chez le médecin
+### 17. À la pharmacie
+### 18. Quel bus va à la mairie ?
+### 19. Tu vas où ?
+### 20. J’ai un vol pour Bruxelles.
+### 21. On voudrait réserver pour 2 nuits.
+### 22. La météo
+### 23. Les activités sportives
+### 24. On va voir ce spectacle ?
+
 ## Générer les fiches par sous-thème
 
 **Référence pour chaque nouvelle leçon** — [Procédure de refonte, progression, médias et contrôles avant publication](dossiers-fle.md).
@@ -307,7 +336,7 @@ En A2, 18 pistes B1 sont réutilisées avec deux questions ciblées par écoute.
 
 Source des contenus — *GRAM FLE A1.pdf*, sommaire, pages imprimées 4 à 7.
 
-### 1. Faire connaissance
+### Fiche A1.1 · Faire connaissance
 
 **FLE A1** · `a1-l01` · Sommaire A1 p. 1, « Enchanté ! », p. 11–16 du manuel
 
@@ -372,7 +401,7 @@ Dans **Guide et dossier de la leçon**, choisir **Lieu du cours**. Le lieu déte
 | **Grammaire** | Être et avoir au présent | Associer un sujet à la forme correcte du verbe être ou avoir<br>Compléter une présentation<br>Corriger une erreur de conjugaison |
 | **Communication** | Saluer et répondre à une salutation · Se présenter · Répondre aux questions sur l’identité · S’informer sur une personne et répondre à une demande d’information | Associer une salutation à sa réponse<br>Remettre une rencontre dans l’ordre<br>Poser la question qui manque sur l’identité<br>Demander le pays d’origine et la langue parlée<br>**Compréhension orale** — Retrouver le prénom et l’âge entendus<br>**Compréhension écrite** — Associer un portrait à une fiche de cours<br>**Production orale** — Se présenter et demander son badge<br>**Production écrite** — Remplir un formulaire d’inscription |
 
-### 2. C’est qui ?
+### Fiche A1.2 · C’est qui ?
 
 **La famille** · `a1-l02` · Sommaire A1 p. 1 (imprimée 4) · Leçon annoncée p. 17–22 · [Guide, p. 6–8](programme-fle-guides.pdf#page=6) · [Situation, p. 2](fiches-fle-eleves.pdf#page=2)
 
@@ -437,7 +466,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Adjectifs possessifs au singulier et au pluriel | Choisir entre « mon », « ma » et « mes »<br>Changer la personne qui parle et adapter les possessifs<br>Choisir l’article des parties du visage |
 | **Communication** | Présenter sa famille · Décrire simplement une personne · Demander et donner des informations sur les relations familiales | Relier des questions aux réponses sur la famille<br>Présenter deux personnes et préciser leur lien<br>Décrire un visage pour retrouver la personne<br>**Compréhension orale** — Repérer qui est la sœur de la personne qui parle<br>**Compréhension écrite** — Retrouver une famille à partir d’un court texte<br>**Production orale** — Décrire un membre d’une famille fictive<br>**Production écrite** — Légender une photo de famille |
 
-### 3. Je vous invite.
+### Fiche A1.3 · Je vous invite.
 
 **Dossiers dans le générateur** — [Les jours et la date, l’heure du rendez-vous, le buffet, les invitations](dossiers-fle.md). Partir d’une fête de classe. Faire choisir le jour sur le calendrier, vérifier l’heure sur un cadran, répartir les plats et confirmer les présences.
 
@@ -493,7 +522,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Verbes en -er au présent, dont apporter, inviter, travailler et partager · Négation | Conjuguer les verbes en -er d’une invitation<br>Transformer une réponse affirmative en réponse négative |
 | **Communication** | Inviter · Accepter ou refuser poliment · Comprendre et dire l’heure et la date · Proposer de participer à l’organisation d’un repas | Reconstituer une invitation<br>Choisir une formule pour accepter ou refuser<br>Répartir les préparatifs<br>Indiquer l’heure d’un cours et prévenir d’un retard<br>**Compréhension orale** — Noter le jour et l’heure du repas<br>**Compréhension écrite** — Trouver l’adresse sur un carton d’invitation<br>**Production orale** — Inviter une personne et lui proposer d’apporter un plat<br>**Production écrite** — Répondre à une invitation par un message court |
 
-### 4. J’habite dans un appartement.
+### Fiche A1.4 · J’habite dans un appartement.
 
 **Dossiers dans le générateur** — [L’adresse, les types de logement, les pièces et l’extérieur](dossiers-fle.md). Chaque dossier propose deux écoutes au choix, deux niveaux d’écrit et une tâche pratique. Faire manipuler une enveloppe, comparer les loyers ou suivre le plan avant le jeu de rôles.
 
@@ -548,7 +577,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Articles définis et indéfinis au singulier et au pluriel | Compléter avec « un », « une » ou « des »<br>Reprendre le même nom avec un article défini |
 | **Communication** | Dire où on habite · Décrire son logement · Demander des renseignements simples sur le logement | Associer une question à une description de logement<br>Compléter un dialogue sur l’adresse<br>Demander dans quelle langue le service peut répondre<br>**Compréhension orale** — Repérer le numéro et le nom de la rue<br>**Compréhension écrite** — Associer une petite annonce à un plan<br>**Production orale** — Présenter son logement à partir d’un dessin<br>**Production écrite** — Écrire une adresse sur une enveloppe |
 
-### 5. Ça ne marche pas !
+### Fiche A1.5 · Ça ne marche pas !
 
 **Dossiers dans le générateur** — [Les appareils de la maison, les réparateurs, les pannes et les problèmes domestiques](dossiers-fle.md). Faire décrire un appareil, consulter un planning, puis convenir d’une visite avec la régie. Utiliser une adresse fictive.
 
@@ -606,7 +635,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Venir, pouvoir et prendre au présent | Choisir entre « venir », « pouvoir » et « prendre »<br>Conjuguer le verbe dans un échange téléphonique |
 | **Communication** | Expliquer un problème domestique · Prendre rendez-vous et donner son adresse | Mettre en ordre un appel de dépannage<br>Proposer et confirmer un rendez-vous<br>**Compréhension orale** — Repérer l’heure de passage du réparateur<br>**Compréhension écrite** — Identifier la panne dans un message<br>**Production orale** — Appeler pour signaler une fuite et donner son adresse<br>**Production écrite** — Confirmer la date du rendez-vous |
 
-### 6. Respectons notre immeuble !
+### Fiche A1.6 · Respectons notre immeuble !
 
 **Les règles à l’école et dans l’immeuble** · `a1-l06` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 41–46 · [Guide, p. 18–20](programme-fle-guides.pdf#page=18) · [Situation, p. 6](fiches-fle-eleves.pdf#page=6)
 
@@ -662,7 +691,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Impératif pour donner un conseil ou un ordre | Transformer un conseil en consigne de classe à l’impératif<br>Adapter la consigne à « tu » ou « vous » |
 | **Communication** | S’informer sur un fonctionnement · Comprendre et donner des instructions simples · Échanger sur un règlement | Associer un pictogramme à une règle<br>Demander comment utiliser la buanderie<br>Expliquer une règle de classe à un nouvel élève<br>**Compréhension orale** — Identifier la consigne donnée par le concierge<br>**Compréhension écrite** — Repérer les horaires autorisés dans un règlement<br>**Production orale** — Expliquer une règle à un nouveau voisin<br>**Production écrite** — Rédiger une consigne pour le hall |
 
-### 7. Le cours commence à quelle heure ?
+### Fiche A1.7 · Le cours commence à quelle heure ?
 
 **L’école et l’université** · `a1-l07` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 47–52 · [Guide, p. 21–23](programme-fle-guides.pdf#page=21) · [Situation, p. 7](fiches-fle-eleves.pdf#page=7)
 
@@ -718,7 +747,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Mots interrogatifs qui, quoi, où, quelle, quand, combien, comment | Choisir le mot interrogatif adapté<br>Construire une question à partir de sa réponse |
 | **Communication** | Demander des explications simples · S’orienter et orienter quelqu’un dans un lieu d’études · Comprendre et expliquer l’organisation de ses études | Compléter un échange au secrétariat<br>Guider une personne jusqu’à sa salle<br>Emprunter un objet ou demander de l’aide pour un devoir<br>**Compréhension orale** — Retrouver le numéro de la salle annoncée<br>**Compréhension écrite** — Repérer une salle et un cours sur un emploi du temps<br>**Production orale** — Demander le lieu et l’heure d’un cours<br>**Production écrite** — Écrire une question au secrétariat |
 
-### 8. Je me couche tôt.
+### Fiche A1.8 · Je me couche tôt.
 
 **[Cinq dossiers de vocabulaire](dossiers-fle.md)** — Les moments de la journée, les habitudes du matin et du soir, la toilette et les vêtements, les trois repas et les activités du quotidien. Pour préparer le partage de la salle de bains, commencer par remettre les gestes dans l’ordre, puis comparer les horaires et jouer la demande d’un objet manquant.
 
@@ -773,7 +802,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Verbes pronominaux, dont se préparer et s’habiller | Relier chaque sujet au bon pronom réfléchi<br>Compléter une routine avec des verbes pronominaux<br>Conjuguer « se laver » et « se brosser les dents » |
 | **Communication** | Parler de sa journée · Demander et donner des informations sur ses habitudes · Demander et donner des conseils sur l’organisation du temps | Reconstituer un échange sur les habitudes<br>Donner un conseil pour arriver à l’heure<br>Expliquer sa routine avant et après l’école<br>**Compréhension orale** — Repérer l’ordre des activités du matin<br>**Compréhension écrite** — Comparer deux emplois du temps simples<br>**Production orale** — Raconter sa matinée avec trois images<br>**Production écrite** — Écrire trois phrases sur sa journée |
 
-### 9. C’est une collègue sérieuse.
+### Fiche A1.9 · C’est une collègue sérieuse.
 
 **Le travail et les collègues** · `a1-l09` · Sommaire A1 p. 2 (imprimée 5) · Leçon annoncée p. 59–64 · [Guide, p. 27–29](programme-fle-guides.pdf#page=27) · [Situation, p. 9](fiches-fle-eleves.pdf#page=9)
 
@@ -826,7 +855,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Accord des adjectifs au féminin | Passer un adjectif au féminin<br>Corriger l’accord dans un portrait de collègue |
 | **Communication** | Comprendre une annonce d’emploi · Parler de soi et de ses collègues · Parler de son travail et de son environnement professionnel | Associer un profil à un poste<br>Compléter un dialogue d’accueil au travail<br>**Compréhension orale** — Identifier la fonction d’une collègue<br>**Compréhension écrite** — Trouver le lieu de travail dans une annonce<br>**Production orale** — Présenter une collègue à l’équipe<br>**Production écrite** — Décrire un poste de travail en deux phrases |
 
-### 10. Ça me plaît !
+### Fiche A1.10 · Ça me plaît !
 
 **Les achats en magasin** · `a1-l10` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 65–70 · [Guide, p. 30–32](programme-fle-guides.pdf#page=30) · [Situation, p. 10](fiches-fle-eleves.pdf#page=10)
 
@@ -879,7 +908,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Politesse avec le conditionnel | Repérer une demande polie<br>Reformuler une demande avec « je voudrais » ou « pourriez-vous » |
 | **Communication** | S’informer sur un article · Demander et dire la taille ou la pointure · Formuler une demande polie · Exprimer son appréciation | Choisir une réponse sur la taille ou la pointure<br>Reconstituer un échange en boutique<br>Repérer une réduction en magasin ou en papeterie<br>**Compréhension orale** — Identifier l’article et la taille demandés<br>**Compréhension écrite** — Lire le prix et la matière sur une étiquette<br>**Production orale** — Demander à essayer un vêtement et donner son avis<br>**Production écrite** — Demander si une taille est disponible |
 
-### 11. Je suis végétarien !
+### Fiche A1.11 · Je suis végétarien !
 
 **Commander au restaurant** · `a1-l11` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 71–76 · [Guide, p. 33–35](programme-fle-guides.pdf#page=33) · [Situation, p. 11](fiches-fle-eleves.pdf#page=11)
 
@@ -933,7 +962,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Articles partitifs du, de la, de l’ · Négation avec pas de | Choisir « du », « de la » ou « de l’ »<br>Transformer une commande avec « pas de » |
 | **Communication** | Commander à manger et à boire · Demander l’addition et le prix d’un repas · Donner son appréciation | Remettre les étapes du service dans l’ordre<br>Compléter une commande et demander l’addition<br>Indiquer ses jours de cantine et signaler une allergie fictive<br>**Compréhension orale** — Identifier les plats commandés<br>**Compréhension écrite** — Retrouver le prix d’un repas sur la carte<br>**Production orale** — Commander une boisson et un plat<br>**Production écrite** — Écrire un avis simple sur le repas |
 
-### 12. Une tarte pour combien ?
+### Fiche A1.12 · Une tarte pour combien ?
 
 **À la boulangerie** · `a1-l12` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 77–82 · [Guide, p. 36–38](programme-fle-guides.pdf#page=36) · [Situation, p. 12](fiches-fle-eleves.pdf#page=12)
 
@@ -986,7 +1015,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Expression de la quantité | Compléter avec une expression de quantité<br>Reformuler avec « un kilo de » ou « un peu de » |
 | **Communication** | Échanger à la boulangerie · Comprendre et exprimer des quantités · Comprendre une recette simple | Associer chaque demande à sa quantité<br>Remettre une recette simple dans l’ordre<br>**Compréhension orale** — Noter le nombre de pains demandés<br>**Compréhension écrite** — Repérer les ingrédients dans une recette<br>**Production orale** — Commander un gâteau pour plusieurs personnes<br>**Production écrite** — Préparer une liste de courses avec les quantités |
 
-### 13. Chez le médecin
+### Fiche A1.13 · Chez le médecin
 
 **Chez le médecin** · `a1-l13` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 83–88 · [Guide, p. 39–41](programme-fle-guides.pdf#page=39) · [Situation, p. 13](fiches-fle-eleves.pdf#page=13)
 
@@ -1039,7 +1068,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Articles contractés et formes avec à, au, à la, aux | Compléter « j’ai mal » avec « au », « à la », « à l’ » ou « aux »<br>Corriger les formes contractées<br>Distinguer « au cabinet » et « chez le médecin » |
 | **Communication** | Expliquer un problème simple · Donner des informations sur son état de santé · Comprendre un conseil | Relier un symptôme à une réplique<br>Reconstituer une consultation<br>Dire « J’ai mal aux dents » puis répondre au dentiste<br>**Compréhension orale** — Repérer l’heure du rendez-vous au cabinet<br>**Compréhension écrite** — Identifier le lieu sur une confirmation de visite<br>**Production orale** — Dire où on a mal à partir d’un dessin<br>**Production écrite** — Écrire un message de demande de rendez-vous |
 
-### 14. À la pharmacie
+### Fiche A1.14 · À la pharmacie
 
 **À la pharmacie** · `a1-l14` · Sommaire A1 p. 3 (imprimée 6) · Leçon annoncée p. 89–94 · [Guide, p. 42–44](programme-fle-guides.pdf#page=42) · [Situation, p. 14](fiches-fle-eleves.pdf#page=14)
 
@@ -1092,7 +1121,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Obligation avec il faut et devoir | Compléter avec « il faut » et un infinitif<br>Reformuler une obligation avec « devoir » |
 | **Communication** | Comprendre une instruction · S’informer sur la manière de procéder · Demander des précisions | Mettre en ordre un dialogue à la pharmacie<br>Demander de répéter une instruction<br>Trouver la nouvelle adresse d’une pharmacie de garde<br>**Compréhension orale** — Identifier le document demandé au comptoir<br>**Compréhension écrite** — Repérer l’heure d’ouverture sur une affiche<br>**Production orale** — Demander une précision au pharmacien<br>**Production écrite** — Écrire une question sur une consigne |
 
-### 15. Quel bus va à la mairie ?
+### Fiche A1.15 · Quel bus va à la mairie ?
 
 **Se déplacer en ville** · `a1-l15` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 95–100 · [Guide, p. 45–47](programme-fle-guides.pdf#page=45) · [Situation, p. 15](fiches-fle-eleves.pdf#page=15)
 
@@ -1147,7 +1176,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Aller au présent | Compléter les formes du verbe « aller »<br>Changer le sujet dans une indication de trajet |
 | **Communication** | Demander son chemin · Aborder quelqu’un pour demander de l’aide · S’orienter dans les transports publics | Choisir une formule pour aborder quelqu’un<br>Remettre les indications d’un trajet dans l’ordre<br>Expliquer où descendre à partir de l’annonce du tram<br>**Compréhension orale** — Reconnaître le prochain arrêt annoncé<br>**Compréhension écrite** — Suivre un itinéraire sur un plan de bus<br>**Production orale** — Demander son chemin vers la mairie<br>**Production écrite** — Envoyer deux indications pour rejoindre un lieu |
 
-### 16. Tu vas où ?
+### Fiche A1.16 · Tu vas où ?
 
 **Les villes, les trajets et les horaires** · `a1-l16` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 101–106 · [Guide, p. 48–50](programme-fle-guides.pdf#page=48) · [Situation, p. 16](fiches-fle-eleves.pdf#page=16)
 
@@ -1202,7 +1231,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Adjectif interrogatif quel, quelle, quels, quelles | Choisir « quel », « quelle », « quels » ou « quelles »<br>Reconstituer une question sur un trajet |
 | **Communication** | Demander et indiquer des trajets et des horaires · S’informer sur les prix · Comparer les modes de transport | Associer chaque question au bon horaire<br>Comparer deux options au guichet<br>Montrer les villes de départ et d’arrivée sur une carte muette<br>**Compréhension orale** — Repérer la voie et l’heure de départ<br>**Compréhension écrite** — Comparer deux horaires et deux prix entre deux villes suisses<br>**Production orale** — Demander le tarif d’un billet<br>**Production écrite** — Indiquer son heure d’arrivée dans un message |
 
-### 17. J’ai un vol pour Bruxelles.
+### Fiche A1.17 · J’ai un vol pour Bruxelles.
 
 **Prendre l’avion** · `a1-l17` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 107–112 · [Guide, p. 51–53](programme-fle-guides.pdf#page=51) · [Situation, p. 17](fiches-fle-eleves.pdf#page=17)
 
@@ -1257,7 +1286,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Prépositions de lieu avec les pays, en, au, aux | Classer les pays selon la préposition<br>Compléter un itinéraire avec « en », « au » ou « aux » |
 | **Communication** | S’orienter dans l’aéroport · Suivre des instructions · Présenter les documents nécessaires · Se repérer dans une réservation en ligne | Ordonner les étapes de l’embarquement<br>Choisir le document à présenter<br>Vérifier une liste pour préparer sa valise<br>**Compréhension orale** — Repérer la porte d’embarquement annoncée<br>**Compréhension écrite** — Retrouver un vol sur une réservation<br>**Production orale** — Répondre aux questions à l’enregistrement<br>**Production écrite** — Compléter les champs d’une réservation |
 
-### 18. On voudrait réserver pour 2 nuits.
+### Fiche A1.18 · On voudrait réserver pour 2 nuits.
 
 **Réserver un hébergement** · `a1-l18` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 113–118 · [Guide, p. 54–56](programme-fle-guides.pdf#page=54) · [Situation, p. 18](fiches-fle-eleves.pdf#page=18)
 
@@ -1313,7 +1342,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Prépositions de lieu devant, derrière, à côté de, entre, à gauche de, à droite de | Localiser des objets sur un plan<br>Compléter avec « devant », « derrière » ou « entre »<br>Situer un camping près d’un lac |
 | **Communication** | Réserver par téléphone · Comprendre des informations sur les lieux d’un hôtel · Localiser un endroit | Reconstituer un appel de réservation<br>Indiquer un lieu dans l’hôtel<br>Choisir un hébergement à partir de deux paysages<br>**Compréhension orale** — Repérer le nombre de nuits et le tarif<br>**Compréhension écrite** — Vérifier les équipements sur une offre<br>**Production orale** — Réserver une chambre par téléphone<br>**Production écrite** — Écrire une demande de réservation |
 
-### 19. Il fait beau, on fait du vélo !
+### Fiche A1.19 · Il fait beau, on fait du vélo !
 
 **Les sports et la météo** · `a1-l19` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 119–124 · [Guide, p. 57–59](programme-fle-guides.pdf#page=57) · [Situation, p. 19](fiches-fle-eleves.pdf#page=19)
 
@@ -1369,7 +1398,7 @@ Depuis **Guide et dossier de la leçon → Vocabulaire**, imprimer chaque rubriq
 | **Grammaire** | Faire au présent avec du, de la, de l’ | Conjuguer « faire » au présent<br>Choisir le partitif qui convient à chaque sport<br>Choisir l’article des mots de la météo |
 | **Communication** | Informer et s’informer sur le temps · Parler d’un sport qu’on pratique · Exprimer son désaccord | Associer une activité à une prévision<br>Choisir une réponse pour exprimer son désaccord<br>Suivre les consignes à la piscine ou au stade<br>**Compréhension orale** — Identifier le temps prévu pour samedi<br>**Compréhension écrite** — Choisir un créneau sur un bulletin météo<br>**Production orale** — Proposer un sport et réagir à une autre idée<br>**Production écrite** — Écrire un court message pour organiser une sortie |
 
-### 20. On va voir ce spectacle ?
+### Fiche A1.20 · On va voir ce spectacle ?
 
 **Les sorties culturelles** · `a1-l20` · Sommaire A1 p. 4 (imprimée 7) · Leçon annoncée p. 125–130 · [Guide, p. 60–62](programme-fle-guides.pdf#page=60) · [Situation, p. 20](fiches-fle-eleves.pdf#page=20)
 

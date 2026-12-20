@@ -251,6 +251,10 @@
   ],
   "a1-l12": [
     [
+      "tcf-ss-a1-s22-co-2",
+      "/lib/audio/tcf/co/maison/mesdames-messieurs-bienvenue-bord.mp3"
+    ],
+    [
       "tcf-gram-co-boulangerie-piste127-extrait-1",
       "/lib/audio/grammaire/co/boulangerie/piste127.mp3"
     ],
@@ -819,6 +823,18 @@
     [
       "sante-visage-bouche",
       "/lib/audio/sante/anatomie/phrase-bouche.mp3"
+    ]
+  ],
+  "patisseries": [
+    [
+      "tcf-ss-a1-s30-co-1",
+      "/lib/audio/tcf/co/vie-quotidienne/vous-adorez-croissants-macaron-1.mp3"
+    ]
+  ],
+  "viennoiseries": [
+    [
+      "tcf-ss-a1-s57-co-2",
+      "/lib/audio/tcf/co/magasins/c-est-question-d-equilibre-1.mp3"
     ]
   ]
 }
