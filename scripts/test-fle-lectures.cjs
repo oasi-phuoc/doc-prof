@@ -4,6 +4,7 @@ const fs = require('node:fs')
 const {root,load} = require('./gattegno-loader.cjs')
 const get = name => load(root+'/src/fle/'+name)
 const {lectures, formats} = get('lectures/bank')
+const {a1Readings} = get('lectures/a1/index')
 const {scenePool} = get('comprehension/scenarios')
 const {picked} = get('comprehension/questions')
 const {FleQuestions} = get('comprehension/QuestionList')
@@ -50,8 +51,10 @@ for (const [unit,bank] of Object.entries(lectures)) {
           assert.equal(new Set(images.map(c=>c.image)).size,3,what)
           assert.deepEqual(choices.map(c=>c.correct),images.map(c=>c.correct))
           for (const c of images) {
+            const label = what+' · '+c.text
+            if (!Object.hasOwn(a1Readings,unit)) assert.match(c.image??'',/\.webp$/i,label)
             assert.ok(c.image && (c.image.startsWith('data:image/svg+xml,') ||
-              fs.existsSync(root+'/public'+c.image)),what+' · '+c.text)
+              fs.existsSync(root+'/public'+c.image)),label)
           }
         }
         const ids = pool.questions.map((_,i)=>i)
