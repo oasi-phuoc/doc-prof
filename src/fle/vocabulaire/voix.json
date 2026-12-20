@@ -1538,6 +1538,147 @@
         "A1",
         "A2"
       ]
+    },
+    "une aide-soignante": {
+      "text": "une aide-soignante",
+      "src": "/lib/audio/vocabulaire/fle/88e1e270ebc1775e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Dwz6NMQlQClOFeDtySiP",
+      "sha256": "88e1e270ebc1775e343bbcc65a4dd741b60454b48611e6ce53837be6ac264590",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une bijoutière": {
+      "text": "une bijoutière",
+      "src": "/lib/audio/vocabulaire/fle/2e0c03781a7f11f3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KJ2UHsc2pvD9iZ9bWSPR",
+      "sha256": "2e0c03781a7f11f3f11962d02e23002436038b0cc3f73f1f74595be31e5d08f4",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une violoniste": {
+      "text": "une violoniste",
+      "src": "/lib/audio/vocabulaire/fle/b025fd8cff6e3157-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LqZTnxtFpK8KPCQa2Dz6",
+      "sha256": "b025fd8cff6e31579f045404c0f9c65cb8d5856983bc7e8a4bd1e05281f1972d",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un boucher": {
+      "text": "un boucher",
+      "src": "/lib/audio/vocabulaire/fle/f97532e8cc1a111b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RvB7dktr7EjKXMTpsMK9",
+      "sha256": "f97532e8cc1a111b757f41b802bab3ee2b5c72ff5ade2f22354de4895285eb10",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un matelot": {
+      "text": "un matelot",
+      "src": "/lib/audio/vocabulaire/fle/9493ac1ff7053feb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SuYY2fr946rL9ghE85Ku",
+      "sha256": "9493ac1ff7053feb1340bd6c202c0b11b11b72910721e0f716be5297bc1fbe24",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un plombier": {
+      "text": "un plombier",
+      "src": "/lib/audio/vocabulaire/fle/a88dec864c39eb6f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "W9HLf4NLgUYpcpWvvV5N",
+      "sha256": "a88dec864c39eb6fd4413a4af02e2d6dc667651f01e5d4f4e006aabd1058c4f8",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un caissier": {
+      "text": "un caissier",
+      "src": "/lib/audio/vocabulaire/fle/8d2ccd3a4b535dee-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cdytEuyowFK1yKfMnEeR",
+      "sha256": "8d2ccd3a4b535deeb4d820b1bf0ec0840b98455f3ac30847f67462a013e473ca",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un pompier": {
+      "text": "un pompier",
+      "src": "/lib/audio/vocabulaire/fle/bdc73b9a2ec0b574-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dxGz4OA7qhSROm9l7BXy",
+      "sha256": "bdc73b9a2ec0b5748a2647da9c73b9ce22b9b4ddff87586565f81cedc25b7e6b",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un serveur": {
+      "text": "un serveur",
+      "src": "/lib/audio/vocabulaire/fle/32018207088701aa-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "i3y5OHTA8DpaMOAUR4Fw",
+      "sha256": "32018207088701aac1f4e7eb4453bfa1b3de415ae6a27b69dfea60fc02c7cf41",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un électricien": {
+      "text": "un électricien",
+      "src": "/lib/audio/vocabulaire/fle/6aac0535b1a74bab-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ulFrQ68Idl2pwVxl7Ha6",
+      "sha256": "6aac0535b1a74bab5d1c5d32cdfea1f647a527c46ca4a7d29686bf43a591d725",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
