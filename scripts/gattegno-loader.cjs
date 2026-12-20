@@ -39,4 +39,4 @@ function load(file) {
 }
 const get = name => load(path.join(root,'src/francais',name))
 
-module.exports = { load, get, root }
+module.exports = { load, get, root, styles: () => [...cache.keys()].filter(file => file.endsWith(".css")) }

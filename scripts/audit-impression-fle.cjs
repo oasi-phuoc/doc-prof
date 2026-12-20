@@ -1,0 +1,221 @@
+/** Contrôle A4 hors ligne. Exemples dans docs/grammaire/impression-fle.md. */
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const { chromium } = require('playwright')
+const React = require('react')
+const { renderToStaticMarkup } = require('react-dom/server')
+const { root, load, styles } = require('./gattegno-loader.cjs')
+const source = name => load(path.join(root, 'src', name))
+const { WorksheetSheet } = source('components/generator/WorksheetSheet')
+const { DEFAULT_INSTITUTIONAL } = source('components/math/PrintDocumentChrome')
+const { selectionFor, selectedFlePages, comprehensionPicks } = source('components/generator/fle-selection')
+const { isFleGuide } = source('fle/folio')
+const { fitFleContent } = source('fle/fit-content')
+const { currentGrammarImageSupport } = source('grammaire/curriculum/image-support')
+const { defaultPage } = source('math/catalog')
+const { buildWorksheets } = source('math/generate')
+const { courses } = source('grammaire/theory/fle/course')
+const { fleTypes } = source('fle/catalog')
+const { fleResources } = source('fle/generate')
+const { lessonBank, exerciseOf } = source('fle/enchante/bank')
+const { lessonActivities, fleTypeDefaults } = source('fle/curriculum')
+const { SOCIETE_EXERCISE_TYPES } = source('societe/catalog')
+const { unitFor, unitTitles } = source('fle/dossier/parcours')
+const { dossierPages } = source('fle/dossier/worksheet')
+const { tracks } = source('fle/dossier/ecoutes')
+const { formats, readingBank } = source('fle/lectures/bank')
+
+const full = process.argv.includes('--complet')
+const pdf = process.argv.includes('--pdf')
+const seed = Number(process.env.FLE_SEED ?? 27)
+const institutional = { ...DEFAULT_INSTITUTIONAL, course: 'Français' }
+
+// Un exercice seul réserve l’en-tête. Dans un dossier, seule la première page le porte.
+function* exercises(lesson) {
+  const domain = 'fle-' + lesson.level.toLowerCase()
+  const topic = 'fle-' + lesson.id
+  const base = { ...defaultPage(domain), topic }
+  const config = type => ({ ...base, exerciseType: type.id, count: type.preferredCount ?? 1,
+    columns: type.preferredColumns ?? 1, ...fleTypeDefaults(domain, type.id) })
+  const types = fleTypes.filter(t => t.topic === topic)
+  for (const t of types) {
+    const page = config(t)
+    yield [t.id, [page]]
+    if (!full) continue
+    for (const { key } of fleResources(t)) yield [t.id + '/' + key, [{ ...page, fleResourceKey: key }]]
+    const exercise = exerciseOf(t)
+    if (exercise) {
+      const bank = lessonBank(topic, t.accord, t.sheet?.id)
+      for (const { id } of bank.supports(exercise)) yield [t.id + '/' + id, [{ ...page, fleSelection: { id } }]]
+    }
+  }
+  for (const { type } of lessonActivities(topic)) yield [type.id, [config(type)]]
+  if (lesson.level === 'A2' && lesson.n === 24) {
+    for (const t of SOCIETE_EXERCISE_TYPES) yield [t.id, [{ ...config(t), topic: t.topic }]]
+  }
+  for (const [unit] of unitTitles(topic)) {
+    const page = config(types.find(t => unitFor(t) === unit))
+    const menu = selectionFor(domain, page)
+    assert.equal(menu.unit, unit)
+    yield [unit + '/dossier', dossierPages(page, lesson, unit)]
+    for (const item of menu.items) {
+      if (types.some(t => t.id === item.id)) continue
+      const picks = full && item.skill ? comprehensionPicks(menu, page, item.skill) : [{ id: item.id }]
+      for (const pick of picks) {
+        if (pick.key) continue // Ressources déjà vérifiées par fleResources.
+        for (const advanced of full && ['CE','PE'].includes(item.skill) ? [false,true] : [false]) {
+          const modes = full && item.skill === 'CE' && readingBank(unit) ? [undefined, ...formats] : [undefined]
+          for (const format of modes) {
+            yield [[unit, item.id, pick.scenario, advanced, format].join('/'),
+              selectedFlePages(domain, page, [{ ...pick, advanced, format }], () => ({}))]
+          }
+        }
+      }
+    }
+    if (!full) continue
+    for (const subject of ['grammaire','vocabulaire']) {
+      yield [unit + '/' + subject, dossierPages(page, lesson, unit, { training: { subject } })]
+    }
+    const parts = (options, wanted) => dossierPages(page, lesson, unit, options)
+      .filter(p => wanted.includes(p.fleDossier.step.part))
+    yield [unit + '/renforce', parts({ advanced: true }, ['CE','PE'])]
+    for (let track = 1; track < tracks[unit].length; track++) {
+      yield [unit + '/ecoute/' + track, parts({ track }, ['CO'])]
+    }
+  }
+}
+
+function* sheets(lesson) {
+  for (const [name, configs] of exercises(lesson)) {
+    const pages = buildWorksheets(configs, seed)
+    assert.ok(pages.length, 'Fiche vide ' + name)
+    const total = pages.filter(p => !isFleGuide(p)).length
+    let number = 0
+    for (const page of pages) {
+      const guide = isFleGuide(page)
+      const pageNumber = guide ? 0 : ++number
+      for (const mode of guide ? ['student'] : ['student', 'answers']) {
+        const props = { page, mode, institutional, evalMode: false, total, pageNumber,
+          sheetIndex: pageNumber, documentTotalPoints: 0 }
+        const html = renderToStaticMarkup(React.createElement(WorksheetSheet, props))
+          .replace(/<link [^>]*>/g, '').replaceAll('src="' + root + '/src/', 'src="/src/')
+        // Les images vérifiées sont normalement chargées par un effet React après montage.
+        const media = page.items.flatMap(item => item.grammar?.unit?.imageSupports ?? [])
+          .map(currentGrammarImageSupport).map(({ id, src }) => [id, src])
+        yield { id: [lesson.id, name, pageNumber, mode].join('/'), html, media }
+      }
+    }
+  }
+}
+
+function cssText() {
+  const read = file => fs.readFileSync(file, 'utf8')
+  const files = ['src/index.css', 'src/App.css'].map(f => path.join(root, f)).concat(styles())
+  return files.map(file => read(file)
+    .replace('@import "tailwindcss";', '@layer base {' + read(path.join(root, 'node_modules/tailwindcss/preflight.css')) + '}')
+    .replace(/@import ['"](.+?)['"];/g, (_, name) => read(path.resolve(path.dirname(file), name)))
+  ).join('\n')
+}
+
+// Fonction exécutée dans Chromium. Les masques circulaires des portraits de rôles
+// coupent intentionnellement la photo, jamais les consignes ni le bord des cartes.
+async function inspect(group) {
+  const stage = document.querySelector('.print-only-sheets')
+  stage.innerHTML = group.map(g => g.html).join('')
+  const panels = Array.from(stage.children)
+  if (panels.length !== group.length) throw Error('Nombre de pages incorrect')
+  for (const [i, panel] of panels.entries()) {
+    const media = new Map(group[i].media)
+    for (const img of panel.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager'
+    for (const status of panel.querySelectorAll('.grammar-media-status')) {
+      const figure = status.closest('[data-support-id]')
+      const image = new Image()
+      image.src = media.get(figure.dataset.supportId)
+      if (figure.querySelector('.grammar-support-step')) {
+        const button = document.createElement('button')
+        button.className = 'ci-image-zoom'
+        button.append(image)
+        status.replaceWith(button)
+      } else status.replaceWith(image)
+    }
+  }
+  await Promise.all(Array.from(document.images, image => image.decode().catch(() => {})))
+  await document.fonts.ready
+  stage.querySelectorAll('.fle-sheet-content').forEach(window.fitFleContent)
+  const failures = []
+  for (const [index, sheet] of panels.entries()) {
+    const bounds = sheet.getBoundingClientRect()
+    const fail = reason => failures.push([group[index].id, reason])
+    const body = sheet.querySelector(':scope > .sheet-body, :scope > .fle-sheet-content, :scope > article')
+    if (!body || !body.textContent.trim()) { fail('Page vide'); continue }
+    if (Math.abs(bounds.height - 297 * 96 / 25.4) > 1 || Math.abs(bounds.width - 210 * 96 / 25.4) > 1) fail('Format A4')
+    if (Array.from(sheet.querySelectorAll('img')).some(img => !img.naturalWidth)) fail('Image manquante')
+    if (body.matches('.rc-page')) {
+      const [a, b] = ['A', 'B'].map(letter => body.querySelector('.rc-grid > [data-letter="' + letter + '"]').getBoundingClientRect())
+      if ((a.x < b.x) !== (body.dataset.side === 'recto') || Math.abs(a.width - b.width) > 1) fail('Alignement recto verso')
+    }
+    const maxY = Math.min(body.getBoundingClientRect().bottom, bounds.bottom)
+    if (body.scrollHeight > body.clientHeight + 2 || sheet.scrollHeight > sheet.clientHeight + 2) fail('Hauteur utile')
+    for (const el of body.querySelectorAll('*')) {
+      if (!(el instanceof HTMLElement) || !el.offsetWidth || el.closest('.rc-portrait')) continue
+      const box = el.getBoundingClientRect()
+      if (box.left < bounds.left - 2 || box.right > bounds.right + 2 || box.bottom > maxY + 2 ||
+        (el.clientWidth && el.scrollWidth > el.clientWidth + 2)) {
+        fail('Débordement ' + el.tagName + '.' + el.className)
+        break
+      }
+    }
+  }
+  return failures
+}
+
+async function main() {
+  const selected = courses.filter(c => !process.env.FLE_LESSON || c.id === process.env.FLE_LESSON)
+  assert.ok(selected.length, 'Identifiant de leçon inconnu')
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  let count = 0, failures = 0
+  try {
+    const page = await browser.newPage()
+    const style = cssText()
+    await page.emulateMedia({ media: 'print' })
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url())
+      if (url.origin !== 'http://fle.test') return route.abort()
+      if (url.pathname === '/') return route.fulfill({ contentType: 'text/html',
+        body: '<!doctype html><html lang="fr"><meta charset="utf-8"><style>' + style +
+          '</style><body><main id="root"><div class="sheet-stage print-only-sheets"></div></main></body></html>' })
+      const file = decodeURIComponent(url.pathname)
+      if (!/^\/(fonts|lib\/images|src\/assets)\//.test(file) || file.includes('..')) return route.abort()
+      const target = path.join(root, file.startsWith('/src/') ? '' : 'public', file)
+      return fs.existsSync(target) ? route.fulfill({ path: target }) : route.abort()
+    })
+    await page.goto('http://fle.test/')
+    await page.addScriptTag({ content: 'window.fitFleContent = ' + fitFleContent.toString() })
+    async function check(group) {
+      const errors = await page.evaluate(inspect, group)
+      for (const [id, reason] of errors) console.error(id, reason)
+      failures += errors.length
+      if (pdf) {
+        const bytes = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: false })
+        const n = bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length
+        assert.equal(n, group.length, 'Pages PDF inattendues à partir de ' + group[0].id)
+      }
+      count += group.length
+    }
+    for (const lesson of selected) {
+      const group = []
+      for (const sheet of sheets(lesson)) {
+        group.push(sheet)
+        if (group.length === 80) await check(group.splice(0))
+      }
+      if (group.length) await check(group)
+      console.log(lesson.level, lesson.n, lesson.title, '· cumul', count, 'pages,', failures, 'anomalies')
+    }
+    if (failures) process.exitCode = 1
+  } finally {
+    await browser.close()
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1 })

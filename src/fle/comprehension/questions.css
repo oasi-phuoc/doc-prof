@@ -16,3 +16,14 @@
 .fq-question .tcf-margin-form-icons.is-cadre-q { position:absolute; top:0; left:-10mm; right:auto; transform:none; display:flex; flex-direction:column; gap:1px; }
 .fq-question .tcf-form-icon-btn { box-sizing:border-box; width:20px; height:20px; padding:2px; }
 @media print { .fq-question .tcf-margin-form-icons.is-cadre-q {display:none} }
+
+/* Lecture avec plusieurs QCM illustrés. La case reste à côté de son image. */
+.fle-scenario[data-step="CE"] .fq-list:has(.fq-question:nth-child(4)) .fq-images > div {
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: 2mm;
+}
+.fle-scenario[data-step="CE"] .fq-list:has(.fq-question:nth-child(4)) .fq-images img {
+  width: 65%;
+  height: 14mm;
+}

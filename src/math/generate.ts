@@ -141,6 +141,7 @@ import { collectCorrigeAudioSrcs } from '@/tcf/download-audios'
 import { grammarScenarioFor, paginateGrammarScenario } from '@/grammaire/exercises/parcours'
 import { fleLevelForDomain, fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { generateFle } from '@/fle/generate'
+import { fleAudioCuts } from '@/fle/pagination'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { splitGradedGrammarPages } from '@/grammaire/curriculum/pagination'
@@ -1594,6 +1595,10 @@ export function buildPage(
       bankQuestionCap: result.bankQuestionCap,
       grammarPageBreakAfterQuestionIds: block.grammarPageBreakAfterQuestionIds,
       corrigeAudios: corrigeAudios.length ? corrigeAudios : undefined,
+    }
+    // Calculer les coupures avant que chaque banque ne pagine ses cadres audio.
+    if ((page.domain === 'fle-a1' || page.domain === 'fle-a2') && items.some(item => item.tcf?.kind === 'audio_cadre')) {
+      rendered.tcfQuestionPageBreakBefore = [...fleAudioCuts(rendered)]
     }
     activityCache?.activities.push({ block, input: single, seed: activitySeed, worksheetSeed, start, end: exerciseCursor, draw: result, result: rendered })
     return rendered

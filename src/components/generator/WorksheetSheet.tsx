@@ -483,7 +483,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         disabled={canRegenerateBlock?.(source, asHalf, page) === false}
         onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}
       {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
-        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : page.title}/>}
+        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : activity.lesson === 'B1' ? page.title : undefined}/>}
       <FleForms.Provider value={{
         modes:blocks[0]?.tcfFormModes ?? page.tcfFormModes, start:formStart,
         change:interactiveTcfOptions && actions.onSelectTcfForm

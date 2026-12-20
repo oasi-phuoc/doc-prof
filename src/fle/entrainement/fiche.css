@@ -9,7 +9,8 @@
 .fle-training .ft-pair { padding:4mm; margin:5mm 0; display:grid; gap:3mm; }
 .fle-training .ft-line { min-height:13mm; display:flex; align-items:center; gap:2mm; border-bottom:.25mm solid #bfd1de; padding:1mm 0; }
 .fle-training .ft-line img { height:18mm; width:22mm; }
-.fle-training .ft-key { color:#126052; font-weight:600; flex:1; min-width:19mm; text-align:right; }
+.fle-training .ft-key { color:#126052; font-weight:600; flex:1; min-width:19mm; overflow-wrap:normal; text-align:right; }
+.fle-training .ft-line:not(.ft-long) .ft-key { flex:1 0 auto; max-width:48%; }
 .fle-training .ft-long { display:block; }
 .fle-training .ft-long .ft-key { display:block; min-height:10mm; text-align:left; }
 .fle-training .ft-text { line-height:1.9; }

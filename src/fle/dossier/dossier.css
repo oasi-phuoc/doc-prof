@@ -10,7 +10,7 @@
 .fle-dossier .fd-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5mm 8mm; }
 .fle-dossier .fd-cards figure { border-bottom:.3mm solid #acc7d5; padding:2mm 0; justify-content:space-between; }
 .fle-dossier .fd-cards img,.fle-dossier .fd-clue { height:38mm; }
-.fle-dossier .fd-cards figcaption { display:flex; align-items:center; text-align:left; gap:2mm; justify-content:space-between; width:100%; overflow-wrap:anywhere; }
+.fle-dossier .fd-cards figcaption { display:flex; align-items:center; text-align:left; gap:2mm; justify-content:space-between; width:100%; overflow-wrap:normal; }
 .fle-dossier .fd-cards figcaption p { font-size:11pt; }
 .fle-dossier .fd-clue { display:grid; place-items:center; overflow-wrap:anywhere; }
 .fle-dossier[data-step="vocabulaire"] .fd-cards :is(img,.fd-clue) { height:32mm; }
@@ -78,3 +78,10 @@
 .fd-definitions section { display:flex; align-items:center; gap:5mm; padding-bottom:2mm; border-bottom:1px solid #ccd7e4; font-size:11.5pt; }
 .fle-dossier .fd-definitions img { flex:none; height:14mm; width:18mm; }
 .fle-dossier .fd-definitions h3 { margin:0; }
+
+/* Les définitions suivent la hauteur du texte, sans la grille d’images du lexique. */
+.fle-sheet-content .fd-definitions:has(> section:nth-child(8)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6mm;
+}
+.fle-sheet-content .fd-definitions section { gap: 2.5mm; line-height: 1.3; }

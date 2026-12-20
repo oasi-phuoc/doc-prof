@@ -1855,3 +1855,39 @@ test('FLE A1 et A2 · trois cartes à découper pour chaque situation, même apr
   }
   assert.equal(files.size, Object.keys(require('../src/fle/dossier/oral-art.json')).length)
 })
+
+test('Impression FLE · conserver les questions, les corrigés et les sauts manuels sur A4', () => {
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { buildWorksheets } = load(root + '/src/math/generate')
+  const { fleTypes } = load(root + '/src/fle/catalog')
+  const { fleResources } = load(root + '/src/fle/generate')
+  const { grammarPageBreakQuestionId } = load(root + '/src/grammaire/curriculum/pagination')
+  const sheet = id => {
+    const type = fleTypes.find(t => t.id === id)
+    return { ...defaultPage(type.topic.slice(0, 6)), topic: type.topic, exerciseType: id,
+      count: type.preferredCount, fleResourceKey: fleResources(type)[0].key }
+  }
+  const drill = sheet('fle-a2-l11-1-drill')
+  const questions = pages => pages.flatMap(p => p.items.map(i => [grammarPageBreakQuestionId(i), i.answer]))
+  const pages = buildWorksheets([drill], 27)
+  assert.deepEqual(pages.map(p => p.items.length), [2, 2, 2])
+  const expected = questions(pages)
+  assert.equal(new Set(expected.map(([id]) => id)).size, 6)
+  const split = buildWorksheets([{ ...drill, grammarPageBreakAfterQuestionIds: [expected[0][0]] }], 27)
+  assert.equal(split[0].items.length, 1)
+  assert.deepEqual(questions(split), expected)
+  assert.ok(split.slice(1).every(p => p.isContinuation && !p.blocks[0].instruction))
+
+  const reading = buildWorksheets([sheet('fle-a1-l24-ce')], 27)
+  assert.equal(reading.length, 2)
+  assert.ok(reading.every(p => p.items[0].grammar.readingPart.kind === 'support'))
+  assert.ok(reading[1].items[0].grammar.readingPart.continued)
+  assert.equal(reading[1].blocks[0].itemOffset + 1, reading[0].items.length)
+  assert.deepEqual(reading.flatMap(p => p.items.slice(1).map(i => i.grammar.readingPart.number)), [1, 2, 3, 4, 5])
+
+  const audio = buildWorksheets([sheet('fle-a2-l24-co')], 27)
+  assert.equal(audio.length, 2)
+  const frames = audio.flatMap(p => p.items.filter(i => i.tcf?.kind === 'audio_cadre'))
+  assert.deepEqual(frames.flatMap(i => i.tcf.questions.map(q => q.formModeIndex)), [1, 2, 3, 4, 5])
+  assert.equal(frames.reduce((sum, item) => sum + item.points, 0), 5)
+})

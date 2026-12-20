@@ -1,3 +1,4 @@
+import { fleGrammarCuts } from '@/fle/pagination'
 import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import { headingForSlice } from '@/math/page-break-heading'
@@ -23,25 +24,31 @@ function repeatedSupport(block: WorksheetBlock, start: number): MathItem[] {
   return []
 }
 
-/** Keep the whole exercise together, even when it exceeds A4. Only user cuts split it. */
+/** Les fiches FLE A1 et A2 réservent la place du corrigé. Les autres gardent les seuls sauts manuels. */
 export function splitGradedGrammarPages(page: WorksheetPage): WorksheetPage[] | null {
   if (page.domain!=='grammaire' && !isFleDomain(page.domain) &&
       !(page.domain === 'soutien-fr' && page.blocks.some(b => isSchoolGrammar(b.exerciseType)))) return null
+  const fle = page.domain === 'fle-a1' || page.domain === 'fle-a2'
   const groups: WorksheetBlock[][]=[]
   let current: WorksheetBlock[]=[]
   for (const [blockIndex,block] of page.blocks.entries()) {
     const isExercise=block.exerciseType.startsWith('gram-ex-') || isFleDomain(page.domain)
-    const cuts=isExercise?block.items.flatMap((item,index)=>{
+    if (fle && current.length) { groups.push(current); current=[] }
+    const manual=isExercise?block.items.flatMap((item,index)=>{
       const id=grammarPageBreakQuestionId(item)
       const selected=id&&block.grammarPageBreakAfterQuestionIds?.includes(id)
       return selected?[index+1]:[]
     }):[]
+    const cuts = fle ? fleGrammarCuts(block, manual) : manual
     let start=0
     for (const end of [...new Set([...cuts,block.items.length])]) {
       if (end<=start) continue
-      const items=[...repeatedSupport(block,start),...block.items.slice(start,end)]
+      const support = repeatedSupport(block, start)
+      const items = [...support, ...block.items.slice(start, end)]
+      // Les formats de réponse FLE sont indexés sur la fiche d’origine.
+      const itemOffset = (block.itemOffset ?? 0) + start - (fle ? support.length : 0)
       current.push({...block,...headingForSlice(block,start,block.items),sourceBlockIndex:block.sourceBlockIndex??blockIndex,
-        itemOffset:(block.itemOffset??0)+start,items})
+        itemOffset,items})
       if (cuts.includes(end)) {groups.push(current);current=[]}
       start=end
     }

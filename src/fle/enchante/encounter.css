@@ -12,6 +12,15 @@
 .fle-encounter .fle-opening { align-items: stretch; gap: 4mm; }
 .fle-encounter .fle-opening img { height: 65mm; }
 .fle-encounter .fle-opening figcaption { text-align: left; padding: 2.5mm 4mm; background: #f4f0fa; border-left: 3pt solid #63378b; }
+/* Les scènes d’écoute laissent la place au message complet du corrigé. */
+.fle-task > header b + b { white-space: nowrap; margin-left: 3mm; }
+.fle-task .fq-list { gap: 2mm; }
+.fle-sheet-content .fle-task .fle-opening {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  align-items: center;
+}
+.fle-sheet-content .fle-task .fle-opening img { height: 45mm; }
 .fle-encounter .fle-recap { display: flex; align-items: center; gap: 5mm; }
 .fle-encounter .fle-recap img { width: 47mm; height: 32mm; }
 .fle-encounter .fle-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }

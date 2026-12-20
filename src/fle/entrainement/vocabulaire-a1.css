@@ -47,3 +47,16 @@
 .va-sheet .va-match .fd-illustrated-clue { overflow-wrap:anywhere; min-width:0; font-size:9pt; }
 .va-sheet .va-pictures .fd-illustrated-clue { overflow-wrap:anywhere; max-width:100%; }
 .va-sheet .va-pictures .fd-illustrated-clue img { width:16mm; max-height:24mm; }
+
+/* Douze vignettes doivent laisser la place au mot et à la ligne de copie. */
+.va-sheet .va-pictures:has(> figure:nth-child(10)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3mm;
+}
+.va-sheet .va-pictures:has(> figure:nth-child(10)) img { max-height: 29mm; }
+
+/* Garder une ligne manuscrite sous chacune des douze phrases. */
+.va-sheet [data-format="36"] .va-row img { height: 11mm; }
+.va-sheet :is([data-format="38"], [data-format="40"]) .va-row { padding-block: .45mm; }
+.va-sheet :is([data-format="38"], [data-format="40"]) .va-write { min-height: 7.5mm; }
+.va-sheet [data-format="50"] :is(td, th) { padding-block: 1.5mm; }
