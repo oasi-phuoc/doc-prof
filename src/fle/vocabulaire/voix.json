@@ -5114,6 +5114,151 @@
         "A1",
         "A2"
       ]
+    },
+    "une piscine": {
+      "text": "une piscine",
+      "src": "/lib/audio/vocabulaire/fle/637a6a63455e22ae-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3pUlLVbQFroi4ehCGwEQ",
+      "sha256": "637a6a63455e22ae16fb0175746071252d6d27c548132b7470634360ab0b4a7c",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une bibliothèque": {
+      "text": "une bibliothèque",
+      "src": "/lib/audio/vocabulaire/fle/7b3fbdff4898e231-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7Q9zrnZlNOKnzkvtgQ5E",
+      "sha256": "7b3fbdff4898e23149a262a497e76b1dd3977b12c087c603a1c6fff02c8ec0d3",
+      "credits": 16,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un classeur": {
+      "text": "un classeur",
+      "src": "/lib/audio/vocabulaire/fle/8e3ea5008402debb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Edua1OZ7qoQxlJpu7AHR",
+      "sha256": "8e3ea5008402debbda5f4c2f6214d37dbd8dac0d1ee81742903cf58b4e97a883",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une cantine": {
+      "text": "une cantine",
+      "src": "/lib/audio/vocabulaire/fle/1d098be2211f0013-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "L8fhkWlIhGry4T69hlTK",
+      "sha256": "1d098be2211f00137cfbc9e3552148243c06e461f88d670d7e5fe30a87fa9f5c",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un sac": {
+      "text": "un sac",
+      "src": "/lib/audio/vocabulaire/fle/f177da6683d7051c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NRZFT785bJ7je3e4lsRs",
+      "sha256": "f177da6683d7051cb835b66d18b079943d594763090fb14442d0895f245977ca",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un compas": {
+      "text": "un compas",
+      "src": "/lib/audio/vocabulaire/fle/a2265aebbf39f929-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SxPJls5oUR3u3Xhl9Yfj",
+      "sha256": "a2265aebbf39f929703d99c77bf46247e395623c795bed6e26e2f861e020a054",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un parking": {
+      "text": "un parking",
+      "src": "/lib/audio/vocabulaire/fle/8b5d7f1948cd6746-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dWVKSeGTYguZlbsxxrA3",
+      "sha256": "8b5d7f1948cd67464644a0100b6cf9f5d1fef97707df056ceeea32971c4a24d9",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un intercalaire": {
+      "text": "un intercalaire",
+      "src": "/lib/audio/vocabulaire/fle/5f8973ce793a7793-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kTEPnibhrni9Bfy5TaZ0",
+      "sha256": "5f8973ce793a7793d0db7493dde22e93785250007360d7e47d9ed7084923022f",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une salle informatique": {
+      "text": "une salle informatique",
+      "src": "/lib/audio/vocabulaire/fle/67ee777ef2a9b15e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wVlBPxGQVLJBxuqWvMqi",
+      "sha256": "67ee777ef2a9b15e5f4a22401d6a37af53b3d04920b2fcf1ce09a4c38f2c171e",
+      "credits": 22,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un gymnase": {
+      "text": "un gymnase",
+      "src": "/lib/audio/vocabulaire/fle/4f46b9a20fcb5610-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yU37U1eG4T8dWwyssBoz",
+      "sha256": "4f46b9a20fcb56101a08c2971f81bdd035898534a5682cc4fd2d12302d3c49e8",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
