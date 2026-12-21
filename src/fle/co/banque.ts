@@ -40,6 +40,7 @@ import a2_13 from './a2-13.json'
 import a2_14 from './a2-14.json'
 import a2_15 from './a2-15.json'
 import a2_16 from './a2-16.json'
+import a2_17 from './a2-17.json'
 import retraits from './retraits.json'
 
 export type ScriptCO = {
@@ -56,7 +57,7 @@ export const scripts: Record<string, ScriptCO[]> = {
   ...a1_19, ...a1_20, ...a1_21, ...a1_22, ...a1_23, ...a1_24,
   ...a2_01, ...a2_02, ...a2_03, ...a2_04, ...a2_05, ...a2_06,
   ...a2_07, ...a2_08, ...a2_09, ...a2_10, ...a2_11, ...a2_12,
-  ...a2_13, ...a2_14, ...a2_15, ...a2_16,
+  ...a2_13, ...a2_14, ...a2_15, ...a2_16, ...a2_17,
 }
 
 type Support = { id: string, title: string, source?: number, script?: ScriptCO }
