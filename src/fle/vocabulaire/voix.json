@@ -10507,6 +10507,174 @@
       "levels": [
         "A1"
       ]
+    },
+    "paresseux": {
+      "text": "paresseux",
+      "src": "/lib/audio/vocabulaire/fle/db5186db3e7690a0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tCpxWwWNmLOjrNQjrSVj",
+      "sha256": "db5186db3e7690a09ee67bc547dc3420df705c12aa7ba91aed3cdac929661fa8",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "méchant": {
+      "text": "méchant",
+      "src": "/lib/audio/vocabulaire/fle/90fb464ce58cd1e7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ee69ElA402ugSS7u0dS5",
+      "sha256": "90fb464ce58cd1e7c8722962cca8bf1d1a1da5b077958977a7d388db1bd3f824",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un entretien d’embauche": {
+      "text": "un entretien d’embauche",
+      "src": "/lib/audio/vocabulaire/fle/a7cb2d634189a1f7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cFC6JEB15MqWbsjVUsRV",
+      "sha256": "a7cb2d634189a1f75d93cc9d5811827aa2fd2706e46e9c4913b7cd0ec242a95b",
+      "credits": 23,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une formation": {
+      "text": "une formation",
+      "src": "/lib/audio/vocabulaire/fle/8f1ce0b2b8f90ce6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gBO3yZPRoM4vpNyplvVz",
+      "sha256": "8f1ce0b2b8f90ce696f400a1266a87743d43ea81c97c611c9fdcc4a721590f8d",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une taille": {
+      "text": "une taille",
+      "src": "/lib/audio/vocabulaire/fle/cf8aeb900f3c6555-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QKOamCwZDIvPYKAEwtwj",
+      "sha256": "cf8aeb900f3c655599986330dde9af8a918aaa9fd5fa9062318e8cea075765bd",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une cabine d’essayage": {
+      "text": "une cabine d’essayage",
+      "src": "/lib/audio/vocabulaire/fle/5142afcdae6999bf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WQIVUhBUDrJvVA5yKoOQ",
+      "sha256": "5142afcdae6999bff4fd2364408aa27c6dd1c8f644acd55210ad6155150fe1dc",
+      "credits": 21,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une jupe": {
+      "text": "une jupe",
+      "src": "/lib/audio/vocabulaire/fle/55d2c652f460dd71-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Zl5J8lU3mweHcokHINUJ",
+      "sha256": "55d2c652f460dd71e85484f392222a8f8537e122cab7f70517336b8fa6f205a2",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un tee-shirt": {
+      "text": "un tee-shirt",
+      "src": "/lib/audio/vocabulaire/fle/2fedd8ddc4d8af3a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "S2iDI2ycMFDx4kYvMzvl",
+      "sha256": "2fedd8ddc4d8af3a3fcac115d8d114585ffa7b0a34a9f6433549c1d436a5deef",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des baskets": {
+      "text": "des baskets",
+      "src": "/lib/audio/vocabulaire/fle/077ed1a7f55b9f3a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "g1cVx4iOFSmLria4UfhU",
+      "sha256": "077ed1a7f55b9f3a0d689f2685ec997a5bd0adc223d15b7d4f90e92283de21a1",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un imperméable": {
+      "text": "un imperméable",
+      "src": "/lib/audio/vocabulaire/fle/fa7fdeebac859898-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "O1yx3vkPyyVSThWt87fE",
+      "sha256": "fa7fdeebac859898c687de2355398eadfc13490422c82b6da86b7ddece6059ce",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une ceinture": {
+      "text": "une ceinture",
+      "src": "/lib/audio/vocabulaire/fle/ad894ed5ef2fd84d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "139UQ74eyT1ZFb4uBpmS",
+      "sha256": "ad894ed5ef2fd84dbb8d7799fd9b6894d08754508db10a40cd46556f0d765b50",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une cravate": {
+      "text": "une cravate",
+      "src": "/lib/audio/vocabulaire/fle/c48e2b75e725b0f4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "53maEQaULWchDeKeWJnb",
+      "sha256": "c48e2b75e725b0f4a2dd18aad1580b49915749a1cfe0c8be82c3dbd196e84626",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
