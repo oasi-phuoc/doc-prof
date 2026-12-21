@@ -25,7 +25,7 @@ Le nombre d’activités de la fenêtre **Générer** détermine combien de docu
 
 Dans **Communication → Production écrite**, sélectionnez la **Situation** et le **Niveau de l’écrit**. Dans **Générer**, choisissez le nombre de productions voulues. Pour n’imprimer que ces pages, décochez les autres activités et mettez les autres compétences à zéro.
 
-Les sept premiers thèmes A1 proposent chacun 25 situations **par sous-thème**. En **facile**, l’élève rédige par exemple une étiquette ou un court message. En **avancé**, il doit prendre en compte plusieurs informations, justifier un choix ou proposer une solution. Le corrigé donne une réponse possible. Acceptez aussi une autre formulation si elle respecte le destinataire, l’intention et les informations demandées.
+Les huit premiers thèmes A1 proposent chacun 25 situations **par sous-thème**. En **facile**, l’élève rédige par exemple une étiquette ou un court message. En **avancé**, il doit prendre en compte plusieurs informations, justifier un choix ou proposer une solution. Le corrigé donne une réponse possible. Acceptez aussi une autre formulation si elle respecte le destinataire, l’intention et les informations demandées.
 
 | Thème | Sous-thèmes | Situations | Exemple de tâche avancée |
 | --- | --- | ---: | --- |
@@ -36,6 +36,7 @@ Les sept premiers thèmes A1 proposent chacun 25 situations **par sous-thème**.
 | A1.5 · Les invitations | Invitations, buffet | 50 | Décliner une invitation et proposer un autre soir. |
 | A1.6 · J’habite dans un appartement. | L’adresse, les types de logement, les pièces et l’extérieur | 75 | Vérifier une adresse de livraison, comparer deux loyers ou guider un invité dans la maison. |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison, les réparateurs, les pannes et les problèmes domestiques | 75 | Décrire une panne, choisir un professionnel et fixer une visite selon deux agendas. |
+| A1.8 · Respectons notre immeuble ! | L’immeuble, les qualités des voisins, les règles de voisinage, les animaux domestiques, les règles de la classe | 125 | Accueillir un nouvel arrivant et formuler une demande adaptée à une personne ou à un groupe. |
 
 Pour enchaîner lecture et écriture sur un même document, choisissez **L’identité**, **Les nationalités**, **Les métiers** ou **La famille**. Le même numéro de situation reprend la lecture du niveau choisi. Dans les autres sous-thèmes du tableau, les productions disposent de leur propre contexte. Les numéros des pistes audio et des jeux de rôles restent indépendants.
 

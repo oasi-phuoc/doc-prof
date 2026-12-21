@@ -478,7 +478,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(new Set(draws).size,24,unit)
     assert.ok(!draws.includes(0) && draws.includes(24),unit)
   }
-  const lessons = ['01','02','21','22','03','04','05']
+  const lessons = ['01','02','21','22','03','04','05','06']
   for (const lesson of lessons) {
     for (const unit of subthemes['fle-a1-l'+lesson]) assert.ok(writingBank(unit),unit)
   }

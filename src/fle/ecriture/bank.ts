@@ -17,6 +17,11 @@ import { pieces } from './a1/pieces'
 import { appareils } from './a1/appareils'
 import { reparateurs } from './a1/reparateurs'
 import { pannes } from './a1/pannes'
+import { immeuble } from './a1/immeuble'
+import { qualites } from './a1/qualites'
+import { voisinage } from './a1/voisinage'
+import { animaux } from './a1/animaux'
+import { vieClasse } from './a1/vieClasse'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
@@ -50,6 +55,11 @@ const banks: Record<string, Ecrit[]> = {
   'a1-l05': appareils,
   reparateurs,
   pannes,
+  'a1-l06': immeuble,
+  qualites,
+  voisinage,
+  animaux,
+  vieClasse,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {
