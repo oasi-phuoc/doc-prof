@@ -141,14 +141,14 @@ export const collegues: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Un prénom à bien dire",
       "Au salon de coiffure de Sion, la nouvelle apprentie s’appelle Yara. Ses collègues disent parfois Lara. Jules lui demande de répéter son prénom. Il écoute et dit enfin « Yara ». Elle sourit.",
-      "« À Sion, je commence mon apprentissage de coiffure. Je m’appelle Yara. Plusieurs collègues m’appellent Lara. Jules me demande de redire mon prénom. Il écoute et réussit à dire Yara. Ça me fait sourire. » Avec son accord, Jules écrit le prénom sur son badge. Les clients peuvent aussi le lire.",
+      "« À Sion, je commence mon apprentissage de coiffure. Je m’appelle Yara. Plusieurs collègues m’appellent Lara. Jules me demande de redire mon prénom. Il écoute et réussit à dire Yara. Ça me fait sourire. » Jules demande à Yara son accord, puis il écrit son prénom sur le badge de la jeune fille. Les clients peuvent aussi le lire.",
       ["Quel métier Yara apprend-elle à Sion ?", "La coiffure.", "La coiffure", "La vente de fleurs", "La cuisine"],
       ["Quel est le vrai prénom de la nouvelle apprentie ?", "Yara.", "Yara", "Lara", "Sara"],
       ["Comment certains collègues appellent-ils Yara par erreur ?", "Lara.", "Lara", "Sara", "Yara"],
       ["Que demande Jules à la nouvelle apprentie ?", "De répéter son prénom.", "De répéter son prénom", "De changer de prénom", "De couper ses cheveux"],
       ["Comment Yara réagit-elle quand Jules prononce bien son prénom ?", "Elle sourit.", "Elle sourit", "Elle sort", "Elle se fâche"],
       ["Sur quoi Jules écrit-il le prénom de Yara ?", "Sur son badge.", "Sur son badge", "Sur le miroir", "Sur une chaise"],
-      ["Qui peut aussi lire le prénom sur le badge au salon ?", "Les clients.", "Les clients", "Les parents de Yara chez eux", "Les voisins de Jules au téléphone"],
+      ["Que fait Jules avant d’écrire le prénom sur le badge de Yara ?", "Il demande son accord à Yara.", "Il demande son accord à Yara", "Il appelle l’école", "Il vérifie le planning"],
     ],
   },
   {

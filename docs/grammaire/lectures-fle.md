@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 35 | 46 | 875 | 1750 |
+| A1 | 24 | 81 | 36 | 45 | 900 | 1800 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -28,7 +28,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage (texte seul)<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
-| A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul) | Dans l’entreprise |
+| A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | — | Essayer un vêtement<br>Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
@@ -645,6 +645,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Une chaise libre pour Karim | À Bienne, Nora fait signe à Karim de prendre la chaise libre près de la fenêtre de la cantine. Il arrive avec son plateau. |
 | 24. Une erreur sur la commande | Dans une librairie de Sierre, Elsa et Amir vérifient ensemble la quantité sur un bon de commande pendant un appel au vendeur. |
 | 25. Le tour des langues | Au centre de quartier de Renens, Ada accueille une famille avec un carnet de dessin. Jo montre aux parents la direction d’une salle. |
+
+### A1.11 · Dans l’entreprise
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. La première matinée de Nadège | À l’accueil d’une entreprise de Martigny, Nadège reçoit un badge. Une collègue l’attend près d’un couloir avec plusieurs portes de bureau. |
+| 2. Le téléphone de Yann au bureau | À Genève, Yann consulte une note d’accueil près du téléphone posé sur son bureau et d’un ordinateur dont l’écran est noir. |
+| 3. Le rendez-vous de la candidate | Devant un garage à Sierre, une candidate avec une chemise de documents gare son vélo près de l’entrée vitrée des clients, loin de la porte de l’atelier. |
+| 4. La visite du dépôt | À l’entrée du dépôt d’Aigle, Malik donne deux gilets jaunes à des apprentis. Une galerie vitrée permet de voir les cartons et les camions au loin. |
+| 5. Le repas du personnel | À Montreux, une réceptionniste en uniforme montre son badge au comptoir du restaurant du personnel de l’hôtel, son plateau prêt à côté de la caisse. |
+| 6. La formation passe en ligne | À Viège, une employée consulte une invitation sur son ordinateur de bureau. Dans la salle informatique voisine, des techniciens installent des écrans. |
+| 7. Les souliers du premier jour | Au magasin d’une scierie de Bulle, Ana essaie des chaussures de sécurité assise sur un banc. Paul attend avec une boîte d’une autre pointure. |
+| 8. Un appel pour annoncer une absence | Chez elle à Lausanne, Amel téléphone en consultant la fiche de son entreprise sur la table, à côté d’une horloge et d’une tasse de tisane. |
+| 9. À la bonne porte pour la farine | À l’arrière d’une boulangerie de Sion, la boulangère ouvre une porte bleue au livreur de farine qui attend avec un chariot de sacs fermés. |
+| 10. Le rendez-vous qui change de ville | À la gare de Vevey, Maya attend Luc devant le quai avec deux billets. Luc arrive avec une chemise contenant des photos de projet. |
+| 11. Le planning des congés | Dans le bureau d’un magasin de Nyon, Lou indique deux semaines sur un calendrier près d’une feuille de congés et d’une brochure de vacances. |
+| 12. Les frais de train de l’équipe | Au bureau des comptes à Sion, Jo glisse deux billets de train dans une enveloppe devant Léa, avec le troisième billet ouvert sur son téléphone. |
+| 13. Des travaux dans la cuisine du dépôt | Dans un dépôt à Renens, une employée prend un café à l’accueil tandis qu’une collègue lui indique la salle de réunion aménagée pour les pauses. |
+| 14. Une journée pour essayer le métier | Dans la boutique d’un fleuriste à Monthey, Inès en tablier observe le patron qui lui montre comment tenir et assembler les fleurs pour former un bouquet. |
+| 15. Un accueil en deux langues | Dans le hall d’une usine à Bienne, Nora salue un groupe de visiteurs adultes pendant que Léo dispose des badges sur un comptoir d’accueil. |
+| 16. Les cartons du deuxième étage | Dans un bureau à Fribourg, Hugo compare ses étiquettes avec un plan des nouveaux locaux devant des cartons de déménagement fermés. |
+| 17. Le bilan du stage | Dans une ferme à Conthey, Ana montre à son formateur des caisses de pommes rangées dans un local, son carnet de stage à la main. |
+| 18. Le signal pendant la réunion | Dans une banque à Sion, Malik accompagne deux visiteurs vers l’escalier tandis que des collègues quittent calmement une salle de réunion. |
+| 19. Le stand de la foire | À la foire de Martigny, Mia montre une liste à une cliente près d’un stand de vélos. À l’extérieur, David présente un vélo sur une piste d’essai. |
+| 20. Le vestiaire des nouveaux | Dans le vestiaire de la clinique de Vevey, Yanis en tenue de ville tient une petite clé devant un casier métallique ouvert et vide. |
+| 21. Un essai pour le covoiturage | Au petit matin à Vouvry, Zoé attend au volant d’une voiture garée devant la poste. Ses deux collègues arrivent avec leurs sacs de travail. |
+| 22. La commande de tabliers | Dans la cuisine d’un restaurant à Nyon, Sara présente deux tabliers de tailles différentes à Alain près d’une pile de tabliers usés. |
+| 23. Une idée dans la boîte | À la sortie d’un centre de tri à Lausanne, Lina glisse une proposition écrite dans une boîte à fente. Deux collègues en tenue de travail se tiennent près d’elle. |
+| 24. Une réunion entre deux sites | À Neuchâtel, Nadia règle le son dans une salle informatique. Une collègue de Genève apparaît à l’écran au bout de la table de réunion. |
+| 25. Le dernier jour de l’apprenti | Dans un bureau à Berne, la responsable présente un certificat à Karim assis face à elle. Une collègue passe discrètement dans le couloir avec une boîte à gâteau. |
 
 ## Actualiser le suivi
 

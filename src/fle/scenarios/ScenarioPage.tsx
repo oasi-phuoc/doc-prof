@@ -92,6 +92,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'quotidien' && 'Cherchez qui fait chaque activité. Est-ce tous les jours ou seulement parfois ? '}
         {unit === 'outilsBureau' && 'Repérez le matériel. De quoi la personne a-t-elle besoin ? '}
         {unit === 'a1-l09' && 'Cherchez qui fait chaque action. Que montre cette action ? '}
+        {unit === 'entreprise' && 'Repérez les personnes et les lieux. Que va-t-il se passer ensuite ? '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
