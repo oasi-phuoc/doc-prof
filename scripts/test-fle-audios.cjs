@@ -1,0 +1,90 @@
+const assert = require('node:assert/strict')
+const { test } = require('node:test')
+const { createHash } = require('node:crypto')
+const { readFileSync, existsSync } = require('node:fs')
+const { root, load } = require('./gattegno-loader.cjs')
+const { courses } = load(root + '/src/grammaire/theory/fle/course')
+const { unitTitles, wordBank } = load(root + '/src/fle/dossier/parcours')
+const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
+const { libelleMot } = load(root + '/src/fle/vocabulaire/articles')
+const { audioSelection, groupUrl, audioGroup, comprehension } = load(root + '/src/fle/vocabulaire/groupe')
+const { consignesCO, annonce } = load(root + '/src/fle/vocabulaire/annonces')
+const voices = require('../src/fle/vocabulaire/voix.json')
+const temporary = require('../src/fle/vocabulaire/provisoires.json')
+const titles = require('../src/fle/dossier/titres-ecoutes.json')
+const catalog = new Map(require('../src/audio-catalog/catalog.generated.json').entries.map(e => [e.src,e]))
+const current = new Set([...Object.values(voices.clips),...Object.values(require('../src/fle/vocabulaire/annonces.json').clips)].map(clip => clip.src))
+const publicFile = src => root + '/public' + src
+
+for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes et lecture du QR dans l’ordre de la sélection', () => {
+  const words = new Set(), recordings = new Set()
+  for (const lesson of courses.filter(l => l.level === level)) {
+    for (const [unit,title] of unitTitles('fle-'+lesson.id)) {
+      const cards = wordBank(lesson,unit)
+      for (const {word,audio} of cards) {
+        const key = libelleMot(word).toLowerCase().replace(/^(?:(?:une?|des|les?|la) |l’)/u,'')
+          .normalize('NFD').replace(/\p{M}/gu,'')
+        assert.ok(!words.has(key),level+' · '+unit+' · '+word)
+        words.add(key)
+        const hash = createHash('sha256').update(readFileSync(publicFile(audio))).digest('hex')
+        assert.ok(!recordings.has(hash),unit+' · '+audio)
+        recordings.add(hash)
+        const entry = catalog.get(audio)
+        assert.ok(entry.levels.includes(level),unit+' · '+audio)
+        assert.equal(entry.types.includes('À remplacer'),!current.has(audio),word)
+      }
+      for (const selection of [cards,cards.slice(0,15),[cards.at(-1),cards[0]]]) {
+        const code = audioSelection(unit,selection)
+        const group = audioGroup(new URL(groupUrl(code),'https://example.org').searchParams.get('audio-fle'))
+        assert.equal(group.title,title)
+        assert.deepEqual(group.labels,selection.map(c => libelleMot(c.word)))
+        assert.deepEqual(group.tracks.slice(2),selection.map(c => c.audio))
+        assert.equal(group.tracks.length,selection.length+2)
+        assert.ok(group.tracks.every(src => existsSync(publicFile(src))))
+      }
+      assert.equal(audioSelection(unit,[{word:'mot personnel sans piste'}]),undefined)
+      assert.equal(audioGroup(unit+'.AA'),undefined)
+      assert.equal(audioGroup(unit+'.A.autre'),undefined)
+    }
+  }
+})
+
+test('Les prises Jessica restent identifiées et seules les prises actives sont à remplacer', () => {
+  const used = new Set()
+  for (const l of courses) for (const [unit] of unitTitles('fle-'+l.id)) {
+    const group = audioGroup(audioSelection(unit,wordBank(l,unit)))
+    for (const src of group.tracks) used.add(src)
+  }
+  for (const clip of [...Object.values(temporary.clips),...Object.values(temporary.annonces)]) {
+    const entry = catalog.get(clip.src)
+    assert.equal(clip.tag,'V4 Jessica')
+    assert.equal(clip.status,'À remplacer')
+    assert.ok(entry.types.includes(clip.tag))
+    assert.equal(entry.types.includes(clip.status),used.has(clip.src))
+    assert.equal(entry.bytes,readFileSync(publicFile(clip.src)).length)
+  }
+})
+
+test('CO · titres et deux écoutes du support exact avec la sonnerie TCF', () => {
+  const codes = new Set()
+  for (const [unit,items] of Object.entries(tracks)) {
+    for (let i=0;i<items.length;i++) {
+      const {src} = listening(unit,i)
+      const {code,title} = comprehension(src)
+      const group = audioGroup(code)
+      assert.equal(group.title,title)
+      assert.doesNotMatch(title,/^(?:piste|audio|écoute|extrait)\s*(?:n°)?\s*\d+/iu)
+      const bell = '/lib/audio/tcf/consignes/bip-d-annonce.mp3'
+      assert.deepEqual(group.tracks,[
+        annonce(consignesCO.intro),annonce(title),
+        annonce(consignesCO.instruction,'/lib/audio/tcf/consignes/ex3-lisez.mp3'),
+        annonce(consignesCO.first,'/lib/audio/tcm-csc/denise/ecoute-1.mp3'),bell,src,
+        annonce(consignesCO.second,'/lib/audio/tcm-csc/denise/ecoute-2.mp3'),bell,src,
+      ].filter(Boolean))
+      assert.ok(group.tracks.every(s => existsSync(publicFile(s))))
+      codes.add(code)
+    }
+  }
+  assert.equal(codes.size,Object.keys(titles).length)
+  assert.equal(audioGroup('co.000'),undefined)
+})

@@ -45,6 +45,15 @@ export function inventory(lessons = []) {
       Number(b.missing) - Number(a.missing))
 }
 
+export function announcements(kind) {
+  const { consignesCO, annoncesVocabulaire } = load(root+'/src/fle/vocabulaire/annonces')
+  const titles = load(root+'/src/fle/dossier/titres-ecoutes.json')
+  const texts = kind === 'co' ? Object.values(consignesCO) :
+    kind === 'titres-co' ? Object.values(titles).map(t => t.title) :
+    [...annoncesVocabulaire.values()].map(t => t.text)
+  return [...new Set(texts)].map(text => ({word:text, text, uses:[], announcement:true}))
+}
+
 export function selectProfile(models, voices, previous) {
   const model = models.find(m => m.canDoTextToSpeech &&
     m.modelId === modelId &&
@@ -95,7 +104,7 @@ function clipPath(hash) {
 }
 
 // Point d’entrée commun au SDK et aux prises téléchargées depuis le connecteur ElevenLabs.
-export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:sourceModel, generationId, credits, uses = [] }) {
+export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:sourceModel, generationId, credits, uses = [], announcement = false }) {
   if (sourceModel !== modelId || voiceId !== caroline) throw new Error('Prise ElevenLabs V4 attendue.')
   if (index.voiceId && voiceId !== index.voiceId) throw new Error('Changement de voix.')
   const tagged = slowMp3(bytes, text, 'Caroline')
@@ -111,7 +120,7 @@ export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:so
   index.modelId = modelId
   const levels = [...new Set(uses.map(unit => unit.split('-')[0].toUpperCase()))].sort()
   index.clips[word] = { text, src, tag, speed, modelId, voiceId, generationId, sha256, credits, levels }
-  const manifest = join(folder, 'src/fle/vocabulaire/voix.json')
+  const manifest = join(folder, 'src/fle/vocabulaire', announcement ? 'annonces.json' : 'voix.json')
   writeFileSync(manifest + '.part', JSON.stringify(index,null,2) + '\n')
   renameSync(manifest + '.part', manifest)
 }
@@ -120,7 +129,7 @@ export async function record({ client, folder, profile, index, pending }) {
   const { voice, model } = profile
   if (model.modelId !== modelId || voice.voiceId !== caroline || index.voiceId && voice.voiceId !== index.voiceId)
     throw new Error('Voix ou modèle incompatible avec le lot V4.')
-  for (const { word, text, uses } of pending) {
+  for (const { word, text, uses, announcement } of pending) {
     if (isCurrent(folder, index, { word, text })) continue
     const { data, rawResponse } = await client.textToSpeech.convert(voice.voiceId, {
       modelId, languageCode:'fr', outputFormat:'mp3_44100_128', text,
@@ -128,19 +137,24 @@ export async function record({ client, folder, profile, index, pending }) {
     const bytes = Buffer.from(await new Response(data).arrayBuffer())
     const cost = rawResponse.headers.get('character-cost')
     const credits = cost != null && Number.isFinite(Number(cost)) ? Number(cost) : undefined
-    saveClip({ folder, index, word, text, uses, bytes, voiceId:voice.voiceId, modelId, credits })
+    saveClip({ folder, index, word, text, uses, announcement, bytes, voiceId:voice.voiceId, modelId, credits })
     console.log(word, credits == null ? '' : credits + ' crédits')
   }
 }
 
 async function run() {
   const { values:args } = parseArgs({ options:{
+    co:{type:'boolean'}, 'titres-co':{type:'boolean'}, 'titres-vocabulaire':{type:'boolean'},
     lesson:{type:'string',multiple:true}, all:{type:'boolean'}, list:{type:'boolean'}, generate:{type:'boolean'}, missing:{type:'boolean'},
   } })
+  const kinds = ['co','titres-co','titres-vocabulaire'].filter(key => args[key])
+  if (kinds.length > 1 || kinds.length && (args.lesson || args.all || args.missing))
+    throw new Error('Choisir un seul lot d’annonces ou un lot de vocabulaire.')
+  const kind = kinds[0]
   if (args.all && args.lesson) throw new Error('Choisir --all ou --lesson.')
-  if (args.generate && !args.all && !args.lesson) throw new Error('Préciser --lesson a1-l01 ou --all avant génération.')
-  const cards = inventory(args.lesson)
-  const index = JSON.parse(readFileSync(join(root,'src/fle/vocabulaire/voix.json'), 'utf8'))
+  if (args.generate && !kind && !args.all && !args.lesson) throw new Error('Préciser --lesson a1-l01 ou --all avant génération.')
+  const cards = kind ? announcements(kind) : inventory(args.lesson)
+  const index = JSON.parse(readFileSync(join(root,'src/fle/vocabulaire',kind ? 'annonces.json' : 'voix.json'), 'utf8'))
   const pending = cards.filter(item => (!args.missing || item.missing) && !isCurrent(root, index, item))
   if (args.list) {
     if (args.generate) throw new Error('Choisir --list ou --generate.')
@@ -149,7 +163,7 @@ async function run() {
   }
   const chars = pending.reduce((n, item) => n + item.text.length, 0)
   const uses = cards.flatMap(w => w.uses).filter(unit => !args.lesson || args.lesson.includes(unit.split('/')[0]))
-  console.log(uses.length, 'cartes,', cards.length, 'libellés distincts.')
+  if (!kind) console.log(uses.length, 'cartes,', cards.length, 'libellés distincts.')
   console.log(pending.length, pending.length === 1 ? 'prise à réaliser,' : 'prises à réaliser,', chars, 'caractères.')
   if (!args.generate || !pending.length) return
   if (!process.env.ELEVENLABS_API_KEY?.trim()) throw new Error('Secret ELEVENLABS_API_KEY absent de l’environnement.')
@@ -163,6 +177,15 @@ async function run() {
     const rate = rates?.characterCostMultiplier ?? profile.model.tokenCostFactor
     console.log('Voix',profile.voice.name, '· modèle',profile.model.modelId)
     if (rate != null) console.log('Estimation hors remises éventuelles', Math.ceil(chars * rate), 'crédits.')
+    if (kind) {
+      const subscription = await client.user.subscription.get(options)
+      const balance = subscription.characterLimit - subscription.characterCount
+      if (!Number.isFinite(balance) || balance < Math.ceil(chars * (rate ?? 1))) {
+        console.error('Crédits inclus insuffisants pour ce lot. Aucune synthèse lancée.')
+        process.exitCode = 1
+        return
+      }
+    }
     await record({ client, folder:root, profile, index, pending })
   } catch (e) {
     if (e.statusCode) throw new Error('ElevenLabs a répondu HTTP ' + e.statusCode + '. Vérifier les droits et les crédits.')

@@ -8,6 +8,11 @@ const secondsBetweenWords = 2
 // en mono à la même fréquence avant de produire un unique flux lisible partout.
 function speech(buffer: AudioBuffer) {
   const samples = buffer.getChannelData(0)
+  // Des interlocuteurs peuvent être enregistrés sur des canaux différents.
+  for (let channel = 1; channel < buffer.numberOfChannels; channel++) {
+    const other = buffer.getChannelData(channel)
+    for (let i = 0; i < samples.length; i++) samples[i] = (samples[i] * channel + other[i]) / (channel + 1)
+  }
   let start = 0, end = samples.length
   while (start < end && Math.abs(samples[start]) < 0.006) start++
   while (end > start && Math.abs(samples[end - 1]) < 0.006) end--

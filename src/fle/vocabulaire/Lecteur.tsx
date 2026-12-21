@@ -1,3 +1,4 @@
+import { consignesCO } from './annonces'
 import { useEffect, useState } from 'react'
 import { audioGroup } from './groupe'
 import { groupMp3 } from './mp3'
@@ -31,7 +32,7 @@ export default function Lecteur({ selection }: { selection: string }) {
     {failed ? <button onClick={() => retry(attempt+1)}>Réessayer de charger l’audio</button>
       : src ? <audio src={src} controls aria-label={group.title}/>
       : <p role="status">Préparation de l’audio…</p>}
-    <p>{group.oral ? 'Écoute le document deux fois. Chaque écoute commence après la sonnerie.' :
+    <p>{group.oral ? consignesCO.instruction + ' Deux écoutes, chacune après la sonnerie.' :
       'Écoute chaque mot, puis répète-le pendant la pause.'}</p>
     <ol>{group.labels.map(label => <li key={label}>{label}</li>)}</ol>
   </main>

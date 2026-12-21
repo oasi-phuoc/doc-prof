@@ -47,7 +47,7 @@ Les leçons A1.2 à A1.5 séparent la famille, le portrait, les repères dans le
 
 Le dossier sur les vêtements et les accessoires est en A1.12. Les activités Santé sur le visage et le corps se trouvent en A1.15.
 
-Dans **FLE A1 → 6. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les douze mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Quand vous modifiez la liste, les activités de vocabulaire s’adaptent aux mots choisis.
+Dans **FLE A1 → 6. J’habite dans un appartement.**, choisir un des trois sous-thèmes. Le dossier comporte douze pages avec les quinze mots de départ. Une tâche pratique suit la reconnaissance et le réemploi des mots. Quand vous modifiez la liste, les activités de vocabulaire s’adaptent aux mots choisis.
 
 | Sous-thème A1.6 | Situation et lexique | Point de langue | Tâche pratique |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Dans **FLE A1 → 7. Ça ne marche pas !**, partir de ce que la personne observe
 | Les réparateurs | Identifier la personne à contacter | Venir au présent | Lire un planning et confirmer le métier et l’heure |
 | Les pannes et les problèmes domestiques | Décrire une fuite, une panne de courant ou un problème de serrure | Prendre rendez-vous et prendre note | Remettre un appel à la régie dans l’ordre et noter le rendez-vous |
 
-Dans **FLE A1 → 8. Respectons notre immeuble !**, chaque sous-thème propose douze cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
+Dans **FLE A1 → 8. Respectons notre immeuble !**, chaque sous-thème propose quinze cartes de départ, une fiche de reconnaissance et un exercice en situation. Les mots supplémentaires restent dans la banque du sujet choisi. La troisième page d’exercices de vocabulaire fait lire un panneau d’entrée, choisir une réponse polie, réserver la buanderie ou interpréter les pictogrammes des animaux et de la classe.
 
 | Sous-thème A1.8 | Situation et lexique | Point de langue | Tâche finale |
 | --- | --- | --- | --- |
@@ -170,7 +170,7 @@ Les [sous-thèmes A2](taches-refonte-fle.md#a2--dossiers-par-sous-thème) sont c
 ## Ordre de production pour les prochains thèmes
 
 1. **Guide pédagogique.** Partir d’une situation réelle du sous-thème. Préciser l’objectif observable, le matériel, les étapes, la durée de chaque étape et un critère de réussite. Conserver les solutions dans le corrigé.
-2. **Mots à apprendre.** Choisir des mots et des images utiles pour cette situation. Donner l’article et la forme à apprendre. Réserver la page au lexique. Dans **Modifier les mots à apprendre**, cliquer sur un mot pour le remplacer, rechercher une autre illustration dans la galerie ou saisir un terme. Utiliser **Ajouter un mot** ou **Retirer** selon les besoins. Chaque page contient jusqu’à douze cartes. La fiche de reconnaissance et son corrigé reprennent la sélection. Un exercice rédigé sur mesure pour la liste de départ ne doit pas imposer un mot supprimé.
+2. **Mots à apprendre.** Choisir des mots et des images utiles pour cette situation. Donner l’article et la forme à apprendre. Réserver la page au lexique. Dans **Modifier les mots à apprendre**, cliquer sur un mot pour le remplacer, rechercher une autre illustration dans la galerie ou saisir un terme. Utiliser **Ajouter un mot** ou **Retirer** selon les besoins. Chaque page contient jusqu’à quinze cartes. Chaque mot appartient à un seul sous-thème dans un niveau, options comprises. La fiche de reconnaissance et son corrigé reprennent la sélection. Un exercice rédigé sur mesure pour la liste de départ ne doit pas imposer un mot supprimé.
 3. **Vocabulaire en pratique.** Faire d’abord reconnaître les mots puis les réutiliser dans une demande, une réponse ou une description. Mélanger les choix, vérifier les légendes et les réponses après une modification.
 4. **Théorie ou expressions utiles.** Montrer le point de grammaire dans le contexte. Si une explication formelle alourdit la leçon, proposer des questions et réponses toutes faites à mémoriser, puis faire varier une information. Lors d’une réutilisation, donner un rappel court avec un exemple nouveau.
 5. **Grammaire en pratique.** Faire choisir une forme, écrire la phrase entière puis l’employer dans la situation du sous-thème.
@@ -184,7 +184,8 @@ Les [sous-thèmes A2](taches-refonte-fle.md#a2--dossiers-par-sous-thème) sont c
 
 - Appliquer la [charte des images](charte-images-fle.md). Générer une illustration originale par fichier, conserver l’original et exporter le WebP transparent. Pour les cartes, dessiner une composition originale, contrôler chaque nom, chaque frontière utile et la lisibilité sur papier. Le support final des activités est une image WebP. La [carte des cinq voisins](../../public/lib/images/grammaire/fle/identite/suisse-voisins.webp) est un croquis pédagogique, sans échelle. Son original porte l’empreinte SHA-256 `e35077c6680bcd2f7cea9a920351a6610d7cdc4d2f14b9a40fe0e0938d57aa33`.
 - Pour le vocabulaire, suivre la [règle de la voix féminine de référence](plan-refonte-fle.md#voix-de-référence-pour-les-mots-de-vocabulaire). Conserver les pistes existantes pour les mots en attente et les écoutes TCF. Associer à chaque mot un enregistrement qui correspond à la forme affichée. Une modification du mot retire le lien devenu inexact.
-- Le QR figure sur la fiche. Le clic lance ou suspend la lecture dans le navigateur. L’export du générateur ajoute une zone de lien PDF sur le QR. Vérifier que le QR et le lien ont la même destination publique.
+- Appliquer les [règles des écoutes groupées](plan-refonte-fle.md#écoutes-groupées-des-dossiers-a1-et-a2). Le bouton des paramètres télécharge la sélection de mots ou les deux écoutes du document en un seul MP3. Vérifier le titre de la situation et la consigne. Garder deux secondes entre les mots et entre chaque bloc de la compréhension orale.
+- Placer un QR dans le titre de la première page de vocabulaire et un dans celui de chaque exercice de compréhension orale. Les cartes individuelles restent sans QR. Le clic lance ou suspend la lecture dans le navigateur. L’export du générateur ajoute une zone de lien PDF sur le QR. Vérifier que le QR et le lien ont la même destination publique.
 
 ## Mise en œuvre et vérification
 

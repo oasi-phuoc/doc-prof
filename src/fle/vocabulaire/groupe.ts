@@ -1,12 +1,11 @@
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
-import voice from './provisoires.json'
+import { annoncesVocabulaire, blocsCO, consignesCO } from './annonces'
 import { libelleMot } from './articles'
 import { audioMot } from './voix'
 
 type Entry = { code: string, word: string, audio?: string }
 const lists = new Map<string, Entry[]>(Object.entries(banks))
-const announcements = new Map<string, { text: string, src: string }>(Object.entries(voice.annonces))
 
 const bySource = new Map(Object.entries(titles))
 const byCode = new Map(Object.entries(titles).map(([src,t]) => [t.code, { ...t, src }]))
@@ -16,7 +15,6 @@ export function comprehension(src: string) {
   return item
 }
 
-const bell = '/lib/audio/tcf/consignes/bip-d-annonce.mp3'
 export const oralPauses = 2
 
 // Le code court est permanent dans son sous-thème. Le QR imprimé reste
@@ -33,22 +31,15 @@ export function audioSelection(unit: string, words: { word: string }[]) {
 export function audioGroup(selection: string) {
   const oral = byCode.get(selection)
   if (oral) {
-    const { title, src, code } = oral
-    const announcementsCO = announcements.get('co')
-    const name = announcements.get(code)
-    const tracks = [
-      ...(announcementsCO ? [announcementsCO.src] : []),
-      ...(name?.text === title ? [name.src] : []),
-      '/lib/audio/tcm-csc/denise/ecoute-1.mp3', bell, src,
-      '/lib/audio/tcm-csc/denise/ecoute-2.mp3', bell, src,
-    ]
-    return { subject: 'Compréhension orale', title, tracks, labels: [] as string[], oral: true }
+    const { title, src } = oral
+    return { subject: consignesCO.intro, title, tracks: blocsCO(title,src), labels: [] as string[], oral: true }
   }
   const [unit, codes, extra] = selection.split('.')
   const entries = lists.get(unit)
-  const header = announcements.get(unit)
-  if (!entries || !header || !codes || extra != null || new Set(codes).size !== codes.length) return
-  const tracks = [voice.annonces.intro.src, header.src]
+  const intro = annoncesVocabulaire.get('intro')
+  const header = annoncesVocabulaire.get(unit)
+  if (!entries || !intro || !header || !codes || extra != null || new Set(codes).size !== codes.length) return
+  const tracks = [intro.src, header.src]
   const labels: string[] = []
   for (const code of codes) {
     const entry = entries.find(e => e.code === code)

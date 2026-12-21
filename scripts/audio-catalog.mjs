@@ -83,6 +83,20 @@ export function buildAudioCatalog(root) {
  }
  for(const file of walk(root,'src/tcf/content').filter(file=>/\/(a0-a1|a1-a2|a2-b1)\/(ce|co|pe|po)\.json$/.test(file)))for(const ex of read(root,file))addExercise(ex,file)
  for(const row of read(root,'src/grammaire/exercises/co-bank.json'))addExercise(row.exercise,'src/grammaire/exercises/co-bank.json')
+ // Les écoutes de grammaire intégrées au TCF sont aussi utilisées en FLE.
+ // Employer la même durée validée et la même classification que le sélecteur.
+ if(existsSync(path.join(root,'src/tcf/grammar-listening.ts'))){
+  const {grammarListeningForTcf,grammarListeningDuration}=loader.load(path.join(root,'src/tcf/grammar-listening'))
+  const {tcfTagForAudioDuration,tcfTagForQuestionPoolSize}=loader.load(path.join(root,'src/tcf/audio-tags'))
+  for(const ex of grammarListeningForTcf){
+   const src=ex.support.audio,record=records.get(src)
+   if(!record)continue
+   const seconds=grammarListeningDuration(src)??durations[src]
+   if(seconds)record.entry.duration=seconds
+   const tag=reviewedPools[src]?.tag??tcfTagForAudioDuration(seconds)??tcfTagForQuestionPoolSize(ex.questions.length)
+   if(tag)lengthTags.set(src,tag)
+  }
+ }
  // The canonical image bank supplies the exact word spelling (including accents).
  const vocab=path.join(root,'src/jeux/vocab-images.ts')
  if(existsSync(vocab)){
@@ -168,6 +182,20 @@ export function buildAudioCatalog(root) {
  // Déduire les niveaux des sélections du générateur. Une prise peut servir aux
  // deux niveaux et une ancienne version doit sortir de la liste des reprises.
  const temporary=read(root,'src/fle/vocabulaire/provisoires.json',{})
+ const announcements=read(root,'src/fle/vocabulaire/annonces.json',{}).clips??{}
+ for(const clip of Object.values(announcements)){
+  const record=records.get(clip.src)
+  if(!record)continue
+  record.entry.label=clip.text
+  record.entry.types.delete('Mot')
+  record.entry.types.add('Annonce')
+  record.entry.types.add('v4')
+  record.entry.types.add('v4 Caroline lent')
+  record.voiceName='Caroline'
+  record.entry.themes.add('Annonces FLE')
+  record.detail.notes.push('ElevenLabs · v4 Caroline lent')
+  addTranscript(record,clip.text,'Annonce FLE · ElevenLabs')
+ }
  for(const [key,clip] of Object.entries({...temporary.clips,...temporary.annonces})){
   const record=records.get(clip.src)
   if(!record)continue
@@ -185,12 +213,21 @@ export function buildAudioCatalog(root) {
  if(existsSync(path.join(root,'src/fle/dossier/banques.json'))){
   const {courses}=loader.load(path.join(root,'src/grammaire/theory/fle/course'))
   const {wordBank,unitTitles}=loader.load(path.join(root,'src/fle/dossier/parcours'))
-  const current=new Set(Object.values(fleVoices.clips??{}).map(clip=>clip.src))
+  const {annoncesVocabulaire,blocsCO}=loader.load(path.join(root,'src/fle/vocabulaire/annonces'))
+  const titles=read(root,'src/fle/dossier/titres-ecoutes.json',{})
+  const tracks=read(root,'src/fle/dossier/pistes.json',{})
+  const current=new Set([...Object.values(fleVoices.clips??{}),...Object.values(announcements)].map(clip=>clip.src))
   const used=new Set()
   for(const lesson of courses){
    for(const [unit] of unitTitles('fle-'+lesson.id)??[[lesson.id]]){
     const sources=wordBank(lesson,unit).map(card=>card.audio)
-    sources.push(temporary.annonces?.intro?.src,temporary.annonces?.[unit]?.src)
+    sources.push(annoncesVocabulaire.get('intro')?.src,annoncesVocabulaire.get(unit)?.src)
+    for(const [,src] of tracks[unit]??[]){
+     if(!titles[src])continue
+     for(const audio of blocsCO(titles[src].title,src)){
+      if(current.has(audio))records.get(audio)?.entry.levels.add(lesson.level)
+     }
+    }
     for(const src of sources){
      const record=records.get(src)
      if(!record)continue
@@ -201,7 +238,7 @@ export function buildAudioCatalog(root) {
     }
    }
   }
-  for(const clip of [...Object.values(fleVoices.clips??{}),...Object.values(temporary.clips??{})]){
+  for(const clip of [...Object.values(fleVoices.clips??{}),...Object.values(temporary.clips??{}),...Object.values(temporary.annonces??{})]){
    if(!used.has(clip.src))records.get(clip.src)?.entry.types.add('Ancienne piste')
   }
  }

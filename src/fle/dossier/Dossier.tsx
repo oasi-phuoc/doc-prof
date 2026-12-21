@@ -1,3 +1,4 @@
+import { consignesCO } from '../vocabulaire/annonces'
 import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
@@ -162,7 +163,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         </h2>
         {options.scenario != null && <b className="fd-level">Situation {options.scenario+1}</b>}
         <div className="fd-media" data-tcf-id={track.id}>
-          <p><b>{oral.title}</b> · Écoutez deux fois après la sonnerie. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p></div>
+          <p><b>{oral.title}</b> · {consignesCO.instruction} Deux écoutes, chacune après la sonnerie.</p></div>
         <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
         {correction && track.transcription && track.transcription.length < 410 && <p className="fd-note fd-transcript">{track.transcription}</p>}
       </>

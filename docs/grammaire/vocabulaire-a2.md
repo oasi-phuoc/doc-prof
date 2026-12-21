@@ -9,7 +9,7 @@ Dans les 24 leçons, l’élève retrouve les neuf étapes du parcours A1. Il re
 1. Dans **FLE A2**, choisir le thème et le sous-thème, puis **Générer**. Dans **Choisir les mots**, conserver les 15 cartes proposées ou ajuster **Nombre de mots**. Pour travailler sur 12 mots, saisir 12. Pour remplacer un mot, le décocher et en choisir un autre. **Rétablir le lexique** rétablit la liste initiale.
 2. Cliquer sur **Choisir les exercices**. La fiche proposée commence par les objectifs, les cartes illustrées et les explications. Elle inclut les exercices compatibles du parcours et la grammaire du sous-thème. **Tout décocher** permet de préparer une séance ciblée.
 3. Pour travailler uniquement le vocabulaire après avoir tout décoché, sélectionner **Parcours de vocabulaire**. Ajouter les variantes voulues dans **En plus**. Une recherche par mot de la consigne permet de retrouver une activité.
-4. Choisir **Générer la fiche**. Vérifier le corrigé avant l’impression. Pendant la dictée, cacher la partie qui présente les modèles. Le professeur lit les mots dans l’ordre indiqué. Les cartes restent lisibles sans lecteur ni QR code. Les pistes de compréhension orale sont séparées.
+4. Choisir **Générer la fiche**. Vérifier le corrigé avant l’impression. Pendant la dictée, cacher la partie qui présente les modèles. Le professeur lit les mots dans l’ordre indiqué. Le [QR du titre](plan-refonte-fle.md#écoutes-groupées-des-dossiers-a1-et-a2) lit la sélection avec deux secondes de pause entre les mots. Les paramètres proposent le même MP3 en téléchargement. Chaque compréhension orale possède son propre QR pour les deux écoutes.
 
 ## La même routine en neuf étapes
 
