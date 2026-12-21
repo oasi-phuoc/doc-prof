@@ -1,3 +1,4 @@
+import { lexiconOrder } from './worksheet'
 import { comprehension } from '../vocabulaire/groupe'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
@@ -48,7 +49,8 @@ function Gallery({ select }: { select: (image: string) => void }) {
   </>
 }
 
-export function WordEditor({ lesson, unit, words, change, onEdit }: {
+export function WordEditor({ lesson, unit, words, change, onEdit, options }: {
+  options?: Options
   lesson: Course, unit: string, words: Word[], change: (words?: Word[]) => void, onEdit?:(editing:boolean)=>void
 }) {
   const [editing, setEditing] = useState<number>()
@@ -85,7 +87,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
         <button type="button" aria-label="Ajouter un mot de la banque" disabled={full} onClick={() => resize(words.length + 1)}>+</button>
       </div>
       <p className="fd-limit">{pool.length} mots dans la banque · {Math.ceil(words.length / wordsPerPage)} {words.length > wordsPerPage ? 'pages' : 'page'} · {wordsPerPage} mots par page au maximum</p>
-      <GroupDownload unit={unit} words={words}/>
+      <GroupDownload unit={unit} words={options ? lexiconOrder(words,options) : words}/>
       <div className="fd-pool">
         <input type="search" placeholder="Rechercher un mot" aria-label="Rechercher un mot" value={filter}
           onChange={event => search(event.currentTarget.value)}/>
@@ -248,6 +250,6 @@ export function Reglages({ lesson, unit, options, update }: {
     {sequence && options.lexiconGroup != null && <p className="fd-limit">Ici, modifier les mots adapte seulement cet exercice.</p>}
     {warning && <p role="alert">Choix conservé. Il faut davantage de mots compatibles pour cet exercice.</p>}
     {(part === 'lexique' && options.view !== 'map' || part === 'vocabulaire') &&
-      <WordEditor lesson={lesson} unit={unit} words={options.words ?? vocabulary(lesson,unit)} change={change}/>}
+      <WordEditor lesson={lesson} unit={unit} options={part === 'lexique' ? options : undefined} words={options.words ?? vocabulary(lesson,unit)} change={change}/>}
   </>
 }

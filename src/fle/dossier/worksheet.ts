@@ -9,7 +9,7 @@ import { fleActivity, type FleActivity } from '../catalog'
 import { isThemePage, themeActivity } from '../vocabulaire/themes'
 import { lessonBank } from '../enchante/bank'
 import { oralArt } from './oral-art'
-import { plan, unitFor, wordBank, type Options, type Step } from './parcours'
+import { plan, unitFor, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
@@ -216,6 +216,16 @@ export function ordered<T>(values: readonly T[], draw = 0) {
   const result = shuffle(createRng(draw), values)
   const start = result.findIndex(item => values.indexOf(item) % 2 === draw % 2)
   if (start > 0) [result[0],result[start]] = [result[start],result[0]]
+  return result
+}
+
+// Le QR et le téléchargement suivent la pagination et les tirages de l’imagier.
+export function lexiconOrder(words: Word[], options: Options) {
+  const result: Word[] = []
+  for (let i = 0; i < words.length; i += wordsPerPage) {
+    const draw = options.draws?.['lexique-' + i / wordsPerPage] ?? options.draw
+    result.push(...ordered(words.slice(i,i+wordsPerPage),draw))
+  }
   return result
 }
 

@@ -88,3 +88,14 @@ test('CO · titres et deux écoutes du support exact avec la sonnerie TCF', () =
   assert.equal(codes.size,Object.keys(titles).length)
   assert.equal(audioGroup('co.000'),undefined)
 })
+
+test('Le QR suit le tirage de chaque page et omet les ajouts sans enregistrement', () => {
+  const { lexiconOrder, ordered } = load(root + '/src/fle/dossier/worksheet')
+  const lesson = courses.find(l => l.id === 'a1-l01')
+  const words = wordBank(lesson,'identite')
+  const order = lexiconOrder(words,{part:'lexique',draw:123,draws:{'lexique-1':85}})
+  const displayed = [...ordered(words.slice(0,15),123),...ordered(words.slice(15),85)]
+  assert.deepEqual(order,displayed)
+  const code = audioSelection('identite',[...order,{word:'ajout personnel'}])
+  assert.deepEqual(audioGroup(code).tracks.slice(2),displayed.map(w => w.audio))
+})
