@@ -7238,6 +7238,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "un jeu de cartes": {
+      "text": "un jeu de cartes",
+      "src": "/lib/audio/vocabulaire/fle/3dd7c440f80a4f2f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LwzOlT7agYZnQDjERzu1",
+      "sha256": "3dd7c440f80a4f2f366d4e6ad1a7fb4c3d3b5c36359b9a238e78615d408efa7a",
+      "credits": 16,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la lecture": {
+      "text": "la lecture",
+      "src": "/lib/audio/vocabulaire/fle/2dd1a085684b877b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "EasG5wqlzmimQdTzzuqw",
+      "sha256": "2dd1a085684b877ba3f12c74f1a6c95f16487053e3cf7b2b794e3f957bf2ec9e",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une promenade": {
+      "text": "une promenade",
+      "src": "/lib/audio/vocabulaire/fle/c01a35e04714cee9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9N0cuVk0IjB2sxf4eHdm",
+      "sha256": "c01a35e04714cee9fae21ab3bcf40ba68a8c761993e830278edce7db5394d1d3",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un billard": {
+      "text": "un billard",
+      "src": "/lib/audio/vocabulaire/fle/dcaa721769b56e0c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "oHxsGnaLti2a3gwfF7h1",
+      "sha256": "dcaa721769b56e0c230ca28263f74545bf336981e61382c9d68f9d8a56b6637c",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la couture": {
+      "text": "la couture",
+      "src": "/lib/audio/vocabulaire/fle/d367b8799d6f6416-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yLB9Q3KfNHdwphtfDPul",
+      "sha256": "d367b8799d6f6416a5b6595ef9476d733448106d85bf9d1bb5549559fffb5553",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un puzzle": {
+      "text": "un puzzle",
+      "src": "/lib/audio/vocabulaire/fle/d124565f1addc0a3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dhHMMaxKDuax3QsDoh1x",
+      "sha256": "d124565f1addc0a3f2e2e341c2e801317589957f87a69fbf1d228dd4e1eb98b1",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un karaoké": {
+      "text": "un karaoké",
+      "src": "/lib/audio/vocabulaire/fle/c1b0d1a649f53697-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DR3c10Qcyqt07wGDwRIB",
+      "sha256": "c1b0d1a649f536970fb787aa7e1b09e4681959bfb1ad2c4daa569fa05cd6a838",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un jeu de société": {
+      "text": "un jeu de société",
+      "src": "/lib/audio/vocabulaire/fle/d612b655f9dd08b6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ssJLWaT4GANU19IHeK5V",
+      "sha256": "d612b655f9dd08b68dc6c600b714229b60593dc5fe19184cb766750d282b1682",
+      "credits": 17,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une trompette": {
+      "text": "une trompette",
+      "src": "/lib/audio/vocabulaire/fle/ee9e907e7d60bb33-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "so2prO87Ish9puaTwtss",
+      "sha256": "ee9e907e7d60bb33482280f2e5df424dcf7ced12778062e530d1c745789ec3a1",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une flûte": {
+      "text": "une flûte",
+      "src": "/lib/audio/vocabulaire/fle/53f5c320542720dd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Zy6OEzvGQK8jIwHlEL7x",
+      "sha256": "53f5c320542720dd5ec1c55e0b7d416a70743ec808c5edb9e1fd211087b2a279",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un saxophone": {
+      "text": "un saxophone",
+      "src": "/lib/audio/vocabulaire/fle/3117afbec53ca3ae-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UHyMKQSDf6hT5SbB6QAj",
+      "sha256": "3117afbec53ca3ae8fd05bd2eef7688f871f183c4759e42d3e167b2c5183893d",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une harpe": {
+      "text": "une harpe",
+      "src": "/lib/audio/vocabulaire/fle/c132668f0df982c5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "X51LbPSXsCMNfe99EjRt",
+      "sha256": "c132668f0df982c5da7064bd55ae1b095c4ea5e8707de5e575e52f71e13b31ce",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
