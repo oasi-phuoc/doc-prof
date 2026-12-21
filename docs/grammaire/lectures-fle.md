@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 39 | 42 | 975 | 1950 |
+| A1 | 24 | 81 | 40 | 41 | 1000 | 2000 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -29,7 +29,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
-| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul) | Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
+| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul) | Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
@@ -765,6 +765,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. La bouée de Luan | Luan ajuste à sa taille la sangle d’une bouée jaune sur le ponton d’un lac bleu. |
 | 24. Le portrait du chat | Une artiste peint un chat au dos noir et au ventre blanc sur un fond jaune. Joëlle pose une photo du chat près du chevalet. |
 | 25. Les deux portes de la crèche | Tom se dirige vers une porte verte sous un auvent blanc. Un livreur avec un carton attend devant la porte rouge de la crèche. |
+
+### A1.12 · Les accessoires
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Le dernier wagon | Sous un siège du dernier wagon, un sac à dos gris orné d’une étoile jaune est resté dans le train à quai. |
+| 2. Le parapluie du café | Paul et Zoé échangent un parapluie noir et un parapluie à pois près du porte-parapluies d’une terrasse de café. |
+| 3. La bague dans la pâte | Mireille retrouve un anneau argenté entre deux morceaux de pâte à pain sur une table farinée, à côté d’une tasse. |
+| 4. Un verre rayé | Un employé de cinéma montre à Jules deux paires de lunettes. Jules désigne les lunettes de soleil à branches bleues. |
+| 5. Le gant sur la barrière | Un enfant pose un gant violet avec un flocon blanc sur une barrière en bois au sommet de la piste de luge. |
+| 6. La montre de piscine | Elsa tend à la maîtresse de natation une montre ronde à bracelet orange devant les bancs du vestiaire. |
+| 7. L’alarme du portique | Un agent de musée lève une ceinture marron restée dans un bac près du portique. Pierre se retourne avec ses clés. |
+| 8. Une seule boucle à l’oreille | La coiffeuse secoue une serviette au-dessus d’un fauteuil et aperçoit une minuscule boucle d’oreille dorée en forme de cœur. |
+| 9. Le sac de courses du tram | Rita frappe doucement à la vitre du tram en montrant un cabas à carreaux rempli de courses à un passager sur le quai. |
+| 10. Le foulard dans la roue | Anas debout à côté du vélo arrêté montre un foulard vert coincé dans les rayons de la roue arrière près d’un pont. |
+| 11. Des chaussures dépareillées | Au vestiaire du studio de yoga, Manon compare les semelles de deux baskets blanches de pointures différentes. |
+| 12. Le collier du chien | Daniel tient délicatement la médaille ronde du collier rouge d’un chien près des balançoires d’une place de jeux. |
+| 13. Le sac du vestiaire surveillé | Au vestiaire du théâtre, un employé vérifie une carte près d’un sac en cuir à deux poignées rouges devant Amal. |
+| 14. La casquette au large | Tim à bord d’un bateau montre à une employée une casquette bleue flottant sur le lac à distance du pont. |
+| 15. Le bracelet du festival | Sofia montre deux morceaux d’un bracelet vert et son téléphone à une employée du guichet d’un festival en plein air. |
+| 16. Le bonnet des triplés | Une mère retourne le bord de deux bonnets identiques pour vérifier les initiales cousues près des casiers de la crèche. |
+| 17. Un indice dans le journal | Idriss téléphone devant un journal ouvert sur la table. Il montre l’annonce à un ami assis en face de lui. |
+| 18. Le chapeau de la choriste | Un pianiste soulève un chapeau de paille oublié sur un piano à queue après le départ des choristes. |
+| 19. Le chat et le chouchou | Sara tend une balle à un chat couché sous un canapé près d’un chouchou rose en velours. |
+| 20. Le panier du télésiège | Jules prend un masque de ski à verre orange et sangle jaune dans un panier d’objets égarés au pied du télésiège. |
+| 21. Le badge du salon | Au point d’information d’une foire, Irma présente sa carte d’identité à un agent qui prépare un badge avec photo. |
+| 22. La broche de la grand-mère | Yan montre à sa grand-mère une petite broche en forme de feuille sortie de la doublure d’une veste bleue. |
+| 23. Le retour du taxi | Au pied d’un hôtel, une conductrice de taxi tend une écharpe à franges vertes à Lucie venue la récupérer. |
+| 24. Un mousqueton ouvert | Une marcheuse ramasse une gourde métallique décorée d’une vache au bord d’une fontaine sur un chemin de montagne. |
+| 25. Le foulard du vide-dressing | Une cliente tient une veste ouverte et rend à Nadia un foulard de soie près d’un portant de vêtements d’occasion. |
 
 ## Actualiser le suivi
 
