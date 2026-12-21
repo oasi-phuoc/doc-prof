@@ -10395,6 +10395,118 @@
         "A1",
         "A2"
       ]
+    },
+    "cuisiner": {
+      "text": "cuisiner",
+      "src": "/lib/audio/vocabulaire/fle/862bad440bdb5185-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4s5qhXMI4XIgyNsibtQ1",
+      "sha256": "862bad440bdb518531cacb772de2063fdacabc4820590d36c3006c474ec56e5e",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "téléphoner": {
+      "text": "téléphoner",
+      "src": "/lib/audio/vocabulaire/fle/c3c6485f6e35dedc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JPmhJ7Dyq53uurgFiMiB",
+      "sha256": "c3c6485f6e35dedc43d0d50437e7ddb05497ab63d3bca13e5bb45d0b7c47da47",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "dormir": {
+      "text": "dormir",
+      "src": "/lib/audio/vocabulaire/fle/54fd699c8caa85d6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "e6FjXQhm6Cc6DOAIofUy",
+      "sha256": "54fd699c8caa85d67efc0ff5847e6cc3903e7881780a72bb5073c5a6ceb3fb6f",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "manger": {
+      "text": "manger",
+      "src": "/lib/audio/vocabulaire/fle/c048bde2cf43455d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "nI4IdF0YHUJ1JSunyzLu",
+      "sha256": "c048bde2cf43455da7dfa8e84653ed42bd5219c4cb864fcbb322345bdfcfb111",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "boire": {
+      "text": "boire",
+      "src": "/lib/audio/vocabulaire/fle/c203146410cbce3f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rHzhaayV6fLluuuKV8Ft",
+      "sha256": "c203146410cbce3f985521f158fd26b64aacc5515bccda32b5b7363bff411e74",
+      "credits": 5,
+      "levels": [
+        "A1"
+      ]
+    },
+    "courir": {
+      "text": "courir",
+      "src": "/lib/audio/vocabulaire/fle/d3201d9b6093dbc7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "r5WTCEbQubILSKvTEuCN",
+      "sha256": "d3201d9b6093dbc77623fc9c914f40ce872450ad55abdb0bd9352e3782ac557d",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "écrire": {
+      "text": "écrire",
+      "src": "/lib/audio/vocabulaire/fle/fbf30aec62709bda-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vUx5zasY2VOvSAOtAhVV",
+      "sha256": "fbf30aec62709bdadbd1fc92b76e3f7232d0f31cd31ce35da6e5527e331c71f5",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "joyeux": {
+      "text": "joyeux",
+      "src": "/lib/audio/vocabulaire/fle/95fb367c7f9ea640-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VYQGMVsYSv8Q2v5R8f8e",
+      "sha256": "95fb367c7f9ea64065155158055ec49af36de51f865315a770b6eade60366c15",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
