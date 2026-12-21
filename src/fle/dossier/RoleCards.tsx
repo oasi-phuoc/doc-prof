@@ -5,6 +5,7 @@ import { oralArt } from './oral-art'
 import guides from './role-guides.json'
 import { production, scenarios } from '../scenarios/scenes'
 import { oralGame } from '../scenarios/oral'
+import { scenarioArt } from '../scenarios/scenario-art'
 import { rolePlayB1 } from '../b1/role-plays'
 import './role-cards.css'
 
@@ -61,7 +62,7 @@ export function scenarioPlay(face: Face) {
   const scenario = options.scenario ?? 0
   const {title,content,questions} = production(scenarios(unit)[scenario],options.advanced)
   const {image,goal,missions} = oralGame(title)
-  const art = oralArt(image ?? unit)
+  const art = scenarioArt(unit,scenario,title) ?? oralArt(image ?? unit)
   const speakers = (options.draw ?? 0) % 2 ? 'BA' : 'AB'
   const scene = art ? {
     src:art.src,

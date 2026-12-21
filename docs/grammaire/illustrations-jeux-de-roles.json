@@ -918,5 +918,45 @@
     "scene": "Une habitante et un commerçant examinent une maquette du jardin partagé et des places de livraison.",
     "src": "/lib/images/grammaire/fle/parcours/b1-l15-oral.webp",
     "sha256Png": "bb1243a4552fa104805d24a2eb61063abfedeee0b573bb5835afa13ae7b48d23"
+  },
+  "identite/01": {
+    "lesson": "a1-l01",
+    "title": "Le badge de Lina",
+    "scene": "Au secrétariat, Lina indique du doigt l’erreur sur le badge que tient l’agent d’accueil.",
+    "src": "/lib/images/grammaire/fle/po/identite/01.webp",
+    "sha256Png": "a9c25e751b1c4ca7ae605735424fd59aed5eac937ae812e373b366ec3bf0c502",
+    "sha256Webp": "80c7e92659d29d4691aeda745670a4962eeeda04c0f9efd417273473cf790dfa"
+  },
+  "identite/02": {
+    "lesson": "a1-l01",
+    "title": "Un premier échange",
+    "scene": "Au café des langues, Élodie se présente à Jillian autour de deux tasses de café.",
+    "src": "/lib/images/grammaire/fle/po/identite/02.webp",
+    "sha256Png": "667b438e5f8adbeca764f72a43efe371915801df23c0a290d994e49fd5655071",
+    "sha256Webp": "8c3757b6834aa685f0dc5302c5ff7c6f9ad9ff604c1d3ea96d992be89d202e67"
+  },
+  "identite/03": {
+    "lesson": "a1-l01",
+    "title": "Deux personnes sur la liste",
+    "scene": "Le responsable du club hésite entre deux noms sur sa liste. Le coéquipier, ballon sous le bras, lui montre la ligne du nouveau joueur.",
+    "src": "/lib/images/grammaire/fle/po/identite/03.webp",
+    "sha256Png": "cd8fe7df2dc64e2be5ff3a6d258e3a22b275dd5692a1bd72e0f592fc5d7d5c51",
+    "sha256Webp": "1dd2e3e6d7f03778a294f83c55d11d0a3ba150fe1da10bd09b48cdade4440674"
+  },
+  "identite/04": {
+    "lesson": "a1-l01",
+    "title": "Le répondeur de Lucie et Thomas",
+    "scene": "Maksym enregistre son message. Lucie l’écoute au téléphone, un crayon à la main pour noter ses coordonnées.",
+    "src": "/lib/images/grammaire/fle/po/identite/04.webp",
+    "sha256Png": "88b75fad6a77e5e9f21d77d496d7b4489bc5b25b0db948d58fbd2c52a14a2c0b",
+    "sha256Webp": "eb71811cdfaa369fd2e681b084abd935e69ba5817de6b40b90ab18839f15b47a"
+  },
+  "identite/05": {
+    "lesson": "a1-l01",
+    "title": "La carte de bibliothèque",
+    "scene": "La lectrice tient deux livres contre elle. Au comptoir de prêt, le bibliothécaire lui tend sa première carte.",
+    "src": "/lib/images/grammaire/fle/po/identite/05.webp",
+    "sha256Png": "9e30a737fd862bd4fae1078c729c302b944748ab1806852fb704525705feee50",
+    "sha256Webp": "0a138ef236b3002fb8711998217d6e62eab1f2a68180defc896379a03e217027"
   }
 }

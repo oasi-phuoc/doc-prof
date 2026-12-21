@@ -193,7 +193,11 @@ Les 81 dossiers A1, les 55 dossiers A2 et les 15 leçons B1 proposent chacun 20 
 4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos figurent la situation et son objectif. **Distribuez** un portrait à chaque personne. Chacun peut commencer avec la réplique proposée et suivre les indications de sa carte.
 5. **Échangez** les cartes et **rejouez** la scène. Pour une situation numérotée, l’actualisation propose une autre situation et met à jour l’ensemble. Pour le jeu du sous-thème, elle permute les rôles. Les consignes restent attachées au bon portrait sur les deux faces.
 
-Les [missions orales](../../src/fle/scenarios/oral.ts) associent chaque scénario à une illustration de la galerie avec deux portraits repérés. Les situations communes à plusieurs leçons peuvent utiliser la même illustration. Leur texte et les questions de préparation reprennent les éléments du sous-thème.
+Pour chaque situation numérotée, créer un dessin original qui montre le geste et les objets utiles aux deux [missions orales](../../src/fle/scenarios/oral.ts). Prendre [le secrétariat de la leçon Identité](../../public/lib/images/grammaire/fle/roles/identite.webp) comme référence graphique. Garder le grain du dessin, les couleurs mates, les proportions adultes et le fond transparent.
+
+Enregistrer le WebP dans `public/lib/images/grammaire/fle/po/<sous-thème>/<numéro>.webp`. Dans le [répertoire des situations](../../src/fle/scenarios/illustrations.json), relever pour chaque personnage, de gauche à droite, le nom du rôle, le centre du visage et le point où le trait rejoint l’épaule, en pourcentages de la largeur et de la hauteur. Vérifier le titre exact et les deux empreintes SHA-256 dans le registre. Le sous-thème et le numéro permettent de distinguer des situations de même titre. Pendant la production, les situations qui attendent leur dessin conservent leur ancienne illustration.
+
+Lancer `node --test scripts/test-fle-po-images.cjs scripts/test-fle-selection.cjs` pour contrôler les dessins, la galerie, la sélection, la restauration et la correspondance des cartes. Vérifier à l’impression que les deux visages sont centrés et que les traits rejoignent les bonnes épaules.
 
 Chaque scène est une illustration individuelle. Les portraits montrent les deux personnages en gros plan dans ce même dessin. Le [registre des originaux](illustrations-jeux-de-roles.json) associe les dessins à leur leçon et à leur sous-thème.
 
