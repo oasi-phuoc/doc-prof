@@ -8414,6 +8414,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "une mangue": {
+      "text": "une mangue",
+      "src": "/lib/audio/vocabulaire/fle/1b950692cb5f2787-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1dpvA8uu8LCFL0j3X7at",
+      "sha256": "1b950692cb5f27877a1f48f8027f8bc0684456f86893918ea5e801b428efee9a",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un abricot": {
+      "text": "un abricot",
+      "src": "/lib/audio/vocabulaire/fle/c3f047080f41bb08-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dpWlAfUVPeheaqQS7Mhb",
+      "sha256": "c3f047080f41bb08dad4ae2dfae3efe631f8e85ba14718586587134094034cf2",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une aubergine": {
+      "text": "une aubergine",
+      "src": "/lib/audio/vocabulaire/fle/f144960628d4c2b9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "lIf4Nrb9vLlj4PYMsPQ8",
+      "sha256": "f144960628d4c2b945f32f794d517a2251cdae7e56299856b5fa79cf16a0e82f",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un toit": {
+      "text": "un toit",
+      "src": "/lib/audio/vocabulaire/fle/bbe11566c42a7455-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GFj6x10WPpVymC4OMZav",
+      "sha256": "bbe11566c42a745570d4b1d91293de6f1f198dc0ce738c114a51bb77492857c0",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un coussin": {
+      "text": "un coussin",
+      "src": "/lib/audio/vocabulaire/fle/af4debbc523c8e4e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cXZ2mIw0mUy2TziagjCU",
+      "sha256": "af4debbc523c8e4ea4a13031badf1c560f628a753e2814b54530829be0127f89",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une réceptionniste": {
+      "text": "une réceptionniste",
+      "src": "/lib/audio/vocabulaire/fle/97a52e4da6bc34c5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7kxwpZvZ22i1pxed5VeS",
+      "sha256": "97a52e4da6bc34c51f14d8d8e98664b0e0450901215fd8e63bb7552e6215e71a",
+      "credits": 18,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un panneau": {
+      "text": "un panneau",
+      "src": "/lib/audio/vocabulaire/fle/0f489296a3663da7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LWTehozpwc8otA8NELta",
+      "sha256": "0f489296a3663da75423fe12be14b31e31c9bcf0b3b1168b7a2e7f3fc7e8113b",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une librairie": {
+      "text": "une librairie",
+      "src": "/lib/audio/vocabulaire/fle/57f6cc4679ab6d70-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wj1jyRF5ibcySuIaHx9k",
+      "sha256": "57f6cc4679ab6d70ccf1f38a358283bf3630f1bed651799915f76710dd6cd299",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la colle": {
+      "text": "la colle",
+      "src": "/lib/audio/vocabulaire/fle/1db48aaa459b9939-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yiIbNuJ3HRuHdhT5W2ze",
+      "sha256": "1db48aaa459b9939ee51bf90a0f362a48cd982485665ceb4e06182179b422dc7",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un carnet": {
+      "text": "un carnet",
+      "src": "/lib/audio/vocabulaire/fle/2bbfca573c22501a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3yKjRCCl1iTGJGGALtub",
+      "sha256": "2bbfca573c22501ac4b013f7d30760fe0f06703db2007ada59273e4267345b72",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une agrafeuse": {
+      "text": "une agrafeuse",
+      "src": "/lib/audio/vocabulaire/fle/3885c01df0dd5981-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mEZWfjEGMgL9w7KpDSqX",
+      "sha256": "3885c01df0dd59816075ec4914ad1d096960e5ad38338039b9a83a6d5354dc5e",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un bouton": {
+      "text": "un bouton",
+      "src": "/lib/audio/vocabulaire/fle/f0f1c049acd9f705-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "96cLMMWnhfZhR4xoad9r",
+      "sha256": "f0f1c049acd9f70503c461b0cef2581e98091a9f9885accbd467edaaa6f5459c",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
