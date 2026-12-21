@@ -7910,6 +7910,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "une mer": {
+      "text": "une mer",
+      "src": "/lib/audio/vocabulaire/fle/1e7d34e2e22a1cfd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "O7SuVSV8AVutCX25QcYC",
+      "sha256": "1e7d34e2e22a1cfddd32db43f0fcb174a115d01a7d7698b5c902ffa92c097f30",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un taxi": {
+      "text": "un taxi",
+      "src": "/lib/audio/vocabulaire/fle/4ade9832914650de-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iFFSpyzAU7teyB5KSxFO",
+      "sha256": "4ade9832914650de7c9161ea1fa8dba9c4c7e1a36f0b858412285f957a0780d6",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un champ": {
+      "text": "un champ",
+      "src": "/lib/audio/vocabulaire/fle/c92f8614cb6b23f3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "51aPvxm8dqkydc65fwvD",
+      "sha256": "c92f8614cb6b23f389ef2766f6604cf4f15575318e48daa84c0a54587f4c51af",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un rocher": {
+      "text": "un rocher",
+      "src": "/lib/audio/vocabulaire/fle/8280a65908375f6d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HM9wn22K6Jtd1d4n4xLx",
+      "sha256": "8280a65908375f6d151e007f3267a18ee66494af593641da3fb57c58b3a1b6ca",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le givre": {
+      "text": "le givre",
+      "src": "/lib/audio/vocabulaire/fle/b5de0ab5058fd0e1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yzqlAfbXQ4AFiDPvhc6z",
+      "sha256": "b5de0ab5058fd0e1a705637a69928b2bd70c9c3708bf7b6c692240c79bdcb299",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un scooter": {
+      "text": "un scooter",
+      "src": "/lib/audio/vocabulaire/fle/36c75771d6715118-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LsU8TRGMo9o11an4kKXL",
+      "sha256": "36c75771d67151184af244fe3f3d13a7122a04f5d5b3fb3285280d365f5c066a",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un bateau": {
+      "text": "un bateau",
+      "src": "/lib/audio/vocabulaire/fle/a3617d0fe20fbea5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UTrli2UpSPbzM9vtwlyj",
+      "sha256": "a3617d0fe20fbea537894ad179e94d8d07749e67ffe37c899d9b12b66a000905",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une île": {
+      "text": "une île",
+      "src": "/lib/audio/vocabulaire/fle/37dbdbd0b32a5330-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ytGzaizYEfwQSzkbbn1T",
+      "sha256": "37dbdbd0b32a533079df8843e41e34e89301b593e3190bf21c4678b000a806b2",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une plage": {
+      "text": "une plage",
+      "src": "/lib/audio/vocabulaire/fle/f88a6b3b494af4ca-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yTDz3valWlKEAOLEtOvW",
+      "sha256": "f88a6b3b494af4ca94e0af96fe920b1d32353ab103a504b7cd71e1a1787b3306",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une cascade": {
+      "text": "une cascade",
+      "src": "/lib/audio/vocabulaire/fle/d59c015eed97515d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "IM9NFAjgyu3w29C6Qseu",
+      "sha256": "d59c015eed97515dd4f2ab2dbe7de7cf98d45530de9b2796fb973bbd58b24ac5",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un ponton": {
+      "text": "un ponton",
+      "src": "/lib/audio/vocabulaire/fle/b0b2341e4e99f085-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NFZ1znaHU3HGymBu7Txw",
+      "sha256": "b0b2341e4e99f085c067afd867b2acf753de81a0473afff78eb15ad2eba7a97a",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une grotte": {
+      "text": "une grotte",
+      "src": "/lib/audio/vocabulaire/fle/94a80a9d022ed0a7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1OLVGPd89s40fztrAUra",
+      "sha256": "94a80a9d022ed0a738d07af142956e1dfacc566441266d57e5767aa297fedcee",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
