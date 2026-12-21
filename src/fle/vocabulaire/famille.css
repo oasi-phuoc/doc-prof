@@ -46,6 +46,10 @@
 .fle-family .fv-status p { font-size: 13pt; margin-top: 1mm; }
 .fle-family .fv-status b, .fle-family .fv-features b { font-size: 16pt; }
 .fle-family .fv-face { position: relative; width: 100%; aspect-ratio: 1.8; flex-shrink: 0; }
+/* La hauteur du portrait doit rester stable quand les légendes passent à la ligne. */
+.fle-sheet-content .fv-face { max-width: 168mm; align-self: center; }
+.fle-sheet-content .fv-features { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+.fle-sheet-content .fv-features b { font-size: 13pt; }
 .fle-family .fv-face img { position: absolute; width: 55.5556%; height: 100%; left: 22.2222%; }
 .fle-family .fv-face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fle-family .fv-face path { stroke: currentColor; stroke-width: .48; fill: none; }

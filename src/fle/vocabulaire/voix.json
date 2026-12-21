@@ -1,5 +1,5 @@
 {
-  "voiceId": "cgSgspJ2msm6clMCkdW9",
+  "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
   "modelId": "eleven_v4",
   "clips": {
     "couturière": {
@@ -8,7 +8,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le prénom": {
       "text": "le prénom",
@@ -16,7 +17,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le nom de famille": {
       "text": "le nom de famille",
@@ -24,7 +26,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pays d’origine": {
       "text": "le pays d’origine",
@@ -32,7 +35,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la nationalité": {
       "text": "la nationalité",
@@ -40,7 +44,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la ville de résidence": {
       "text": "la ville de résidence",
@@ -48,7 +53,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la langue parlée": {
       "text": "la langue parlée",
@@ -56,7 +62,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la profession": {
       "text": "la profession",
@@ -64,7 +71,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le numéro de téléphone": {
       "text": "le numéro de téléphone",
@@ -72,7 +80,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le mariage": {
       "text": "le mariage",
@@ -80,7 +89,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la marraine": {
       "text": "la marraine",
@@ -88,7 +98,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bonhomme de neige": {
       "text": "le bonhomme de neige",
@@ -96,7 +107,8 @@
       "credits": 20,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la carte postale": {
       "text": "la carte postale",
@@ -104,7 +116,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la serviette en papier": {
       "text": "la serviette en papier",
@@ -112,7 +125,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le numéro de rue": {
       "text": "le numéro de rue",
@@ -120,7 +134,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la villa": {
       "text": "la villa",
@@ -128,7 +143,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la cave à vélos": {
       "text": "la cave à vélos",
@@ -136,7 +152,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la façade": {
       "text": "la façade",
@@ -144,7 +161,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le hall": {
       "text": "le hall !",
@@ -152,7 +170,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le digicode": {
       "text": "le digicode",
@@ -160,7 +179,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le silence": {
       "text": "le silence",
@@ -168,7 +188,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sourire": {
       "text": "le sourire",
@@ -176,7 +197,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la colère": {
       "text": "la colère",
@@ -184,7 +206,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la serpillière": {
       "text": "la serpillière",
@@ -192,7 +215,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "écouter": {
       "text": "écouter",
@@ -200,7 +224,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pause": {
       "text": "la pause",
@@ -208,7 +233,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le cours de français": {
       "text": "le cours de français",
@@ -216,7 +242,8 @@
       "credits": 20,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la récréation": {
       "text": "la récréation",
@@ -224,7 +251,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la leçon": {
       "text": "La leçon.",
@@ -232,7 +260,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la rentrée": {
       "text": "la rentrée",
@@ -240,7 +269,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le laboratoire": {
       "text": "le laboratoire",
@@ -248,7 +278,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le préau": {
       "text": "le préau",
@@ -256,7 +287,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la carte de bibliothèque": {
       "text": "la carte de bibliothèque",
@@ -264,7 +296,8 @@
       "credits": 24,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le lever du soleil": {
       "text": "le lever du soleil",
@@ -272,7 +305,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le coucher du soleil": {
       "text": "le coucher du soleil",
@@ -280,7 +314,8 @@
       "credits": 20,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le crépuscule": {
       "text": "le crépuscule",
@@ -288,7 +323,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "faire du vélo": {
       "text": "faire du vélo",
@@ -296,7 +332,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "content": {
       "text": "content",
@@ -304,7 +341,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pause-café": {
       "text": "la pause-café",
@@ -312,7 +350,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la discussion": {
       "text": "la discussion",
@@ -320,7 +359,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’atelier": {
       "text": "l’atelier",
@@ -328,7 +368,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les soldes": {
       "text": "les soldes",
@@ -336,7 +377,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la valisette": {
       "text": "la valisette",
@@ -344,7 +386,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la broche": {
       "text": "la broche",
@@ -352,7 +395,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la sacoche": {
       "text": "la sacoche",
@@ -360,7 +404,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pochette de soirée": {
       "text": "la pochette de soirée",
@@ -368,7 +413,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la soupe de légumes": {
       "text": "la soupe de légumes",
@@ -376,7 +422,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pain de mie": {
       "text": "le pain de mie",
@@ -384,7 +431,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chausson aux pommes": {
       "text": "le chausson aux pommes",
@@ -392,7 +440,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la nuque": {
       "text": "la nuque",
@@ -400,7 +449,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’assurance": {
       "text": "l’assurance",
@@ -408,7 +458,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le cabinet médical": {
       "text": "le cabinet médical",
@@ -416,7 +467,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’appel": {
       "text": "l’appel",
@@ -424,7 +476,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le message": {
       "text": "le message",
@@ -432,7 +485,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la date": {
       "text": "la date",
@@ -440,7 +494,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le carnet de santé": {
       "text": "le carnet de santé",
@@ -448,7 +503,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la secrétaire médicale": {
       "text": "la secrétaire médicale",
@@ -456,7 +512,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’annulation": {
       "text": "l’annulation",
@@ -464,7 +521,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la chambre d’hôpital": {
       "text": "la chambre d’hôpital",
@@ -472,7 +530,8 @@
       "credits": 20,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le lit médicalisé": {
       "text": "le lit médicalisé",
@@ -480,7 +539,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les urgences": {
       "text": "les urgences",
@@ -488,7 +548,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la clinique": {
       "text": "la clinique",
@@ -496,7 +557,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le laboratoire d’analyses": {
       "text": "le laboratoire d’analyses",
@@ -504,7 +566,8 @@
       "credits": 25,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la maternité": {
       "text": "la maternité",
@@ -512,7 +575,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’accueil": {
       "text": "l’accueil",
@@ -520,7 +584,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le service de pédiatrie": {
       "text": "le service de pédiatrie",
@@ -528,7 +593,8 @@
       "credits": 23,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chèque": {
       "text": "le chèque",
@@ -536,7 +602,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le paiement": {
       "text": "le paiement",
@@ -544,7 +611,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les gouttes": {
       "text": "les gouttes",
@@ -552,7 +620,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la trousse de toilette": {
       "text": "la trousse de toilette",
@@ -560,7 +629,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bandage": {
       "text": "le bandage",
@@ -568,7 +638,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la plaie": {
       "text": "la plaie",
@@ -576,7 +647,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la croix verte": {
       "text": "la croix verte",
@@ -584,7 +656,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’affiche": {
       "text": "l’affiche",
@@ -592,7 +665,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le numéro d’urgence": {
       "text": "le numéro d’urgence",
@@ -600,7 +674,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la garde de nuit": {
       "text": "la garde de nuit",
@@ -608,7 +683,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la file d’attente": {
       "text": "la file d’attente",
@@ -616,7 +692,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le terminus": {
       "text": "le terminus",
@@ -624,7 +701,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le plan du réseau": {
       "text": "le plan du réseau",
@@ -632,7 +710,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le tableau des départs": {
       "text": "le tableau des départs",
@@ -640,7 +719,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le parcmètre": {
       "text": "le parcmètre",
@@ -648,7 +728,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le siège": {
       "text": "le siège",
@@ -656,7 +737,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la carte routière": {
       "text": "la carte routière",
@@ -664,7 +746,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la gare routière": {
       "text": "la gare routière",
@@ -672,7 +755,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le passager": {
       "text": "le passager",
@@ -680,7 +764,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la tour de contrôle": {
       "text": "la tour de contrôle",
@@ -688,7 +773,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sac de voyage": {
       "text": "le sac de voyage",
@@ -696,7 +782,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le tapis roulant": {
       "text": "le tapis roulant",
@@ -704,7 +791,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bagage à main": {
       "text": "le bagage à main",
@@ -712,7 +800,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’autorisation": {
       "text": "l’autorisation",
@@ -720,7 +809,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le document": {
       "text": "le document",
@@ -728,7 +818,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le certificat": {
       "text": "le certificat",
@@ -736,7 +827,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’ambassade": {
       "text": "l’ambassade",
@@ -744,7 +836,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le billet d’avion": {
       "text": "le billet d’avion",
@@ -752,7 +845,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’adresse": {
       "text": "l’adresse",
@@ -760,7 +854,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la date de naissance": {
       "text": "la date de naissance",
@@ -768,7 +863,8 @@
       "credits": 20,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pochette": {
       "text": "la pochette",
@@ -776,7 +872,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le contrôle": {
       "text": "le contrôle",
@@ -784,7 +881,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la clé de chambre": {
       "text": "la clé de chambre",
@@ -792,7 +890,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la nuitée": {
       "text": "la nuitée",
@@ -800,7 +899,8 @@
       "credits": 52,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la salle de douche": {
       "text": "la salle de douche",
@@ -808,7 +908,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le minibar": {
       "text": "le minibar",
@@ -816,7 +917,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le personnel": {
       "text": "le personnel",
@@ -824,7 +926,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la climatisation": {
       "text": "la climatisation",
@@ -832,7 +935,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la suite": {
       "text": "la suite",
@@ -840,7 +944,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’auberge": {
       "text": "l’auberge",
@@ -848,7 +953,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la piscine couverte": {
       "text": "la piscine couverte",
@@ -856,7 +962,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’excursion": {
       "text": "l’excursion",
@@ -864,7 +971,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le micro": {
       "text": "le micro",
@@ -872,7 +980,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le haut-parleur": {
       "text": "le haut-parleur",
@@ -880,7 +989,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la salle de concert": {
       "text": "la salle de concert",
@@ -888,7 +998,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la patinoire": {
       "text": "la patinoire",
@@ -896,7 +1007,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la place de spectacle": {
       "text": "la place de spectacle",
@@ -904,7 +1016,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le port": {
       "text": "le port",
@@ -912,7 +1025,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le guitariste": {
       "text": "le guitariste",
@@ -920,7 +1034,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sculpteur": {
       "text": "le sculpteur",
@@ -928,7 +1043,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le réalisateur": {
       "text": "le réalisateur",
@@ -936,7 +1052,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le passage à niveau": {
       "text": "le passage à niveau",
@@ -944,7 +1061,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’aire de repos": {
       "text": "l’aire de repos",
@@ -952,7 +1070,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chariot de courses": {
       "text": "le chariot de courses",
@@ -960,7 +1079,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le terminal de paiement": {
       "text": "le terminal de paiement",
@@ -968,7 +1088,8 @@
       "credits": 23,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le code secret": {
       "text": "le code secret",
@@ -976,7 +1097,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le ruban adhésif": {
       "text": "le ruban adhésif",
@@ -984,7 +1106,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la livraison": {
       "text": "la livraison",
@@ -992,7 +1115,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le code postal": {
       "text": "le code postal",
@@ -1000,7 +1124,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la garantie": {
       "text": "la garantie",
@@ -1008,7 +1133,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la réparation": {
       "text": "la réparation",
@@ -1016,7 +1142,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pièce détachée": {
       "text": "la pièce détachée",
@@ -1024,7 +1151,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le remboursement": {
       "text": "le remboursement",
@@ -1032,7 +1160,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le permis de conduire": {
       "text": "le permis de conduire",
@@ -1040,7 +1169,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la remorque": {
       "text": "la remorque",
@@ -1048,7 +1178,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le contrat de location": {
       "text": "le contrat de location",
@@ -1056,7 +1187,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la régie": {
       "text": "la régie",
@@ -1064,7 +1196,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le propriétaire": {
       "text": "le propriétaire",
@@ -1072,7 +1205,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le locataire": {
       "text": "le locataire",
@@ -1080,7 +1214,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bail": {
       "text": "le bail",
@@ -1088,7 +1223,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’annonce": {
       "text": "l’annonce",
@@ -1096,7 +1232,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le compte": {
       "text": "le compte",
@@ -1104,7 +1241,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le virement": {
       "text": "le virement",
@@ -1112,7 +1250,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le guichet automatique": {
       "text": "le guichet automatique",
@@ -1120,7 +1259,8 @@
       "credits": 22,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le relevé": {
       "text": "le relevé",
@@ -1128,7 +1268,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le retrait": {
       "text": "le retrait",
@@ -1136,7 +1277,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le crédit": {
       "text": "le crédit",
@@ -1144,7 +1286,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le conseiller": {
       "text": "le conseiller",
@@ -1152,7 +1295,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’épargne": {
       "text": "l’épargne",
@@ -1160,7 +1304,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’abonnement": {
       "text": "l’abonnement",
@@ -1168,7 +1313,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le forfait": {
       "text": "le forfait",
@@ -1176,7 +1322,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la connexion": {
       "text": "la connexion",
@@ -1184,7 +1331,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chargeur sans fil": {
       "text": "le chargeur sans fil",
@@ -1192,7 +1340,8 @@
       "credits": 20,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le reportage": {
       "text": "le reportage",
@@ -1200,7 +1349,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le micro-trottoir": {
       "text": "le micro-trottoir",
@@ -1208,7 +1358,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la presse": {
       "text": "la presse",
@@ -1216,7 +1367,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la galerie": {
       "text": "la galerie",
@@ -1224,7 +1376,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le comité": {
       "text": "le comité",
@@ -1232,7 +1385,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la réponse": {
       "text": "la réponse",
@@ -1240,7 +1394,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bénévole": {
       "text": "le bénévole",
@@ -1248,7 +1403,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pas": {
       "text": "le pas",
@@ -1256,7 +1412,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la salsa": {
       "text": "la salsa",
@@ -1264,7 +1421,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la chaussure de danse": {
       "text": "la chaussure de danse",
@@ -1272,7 +1430,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la conversation": {
       "text": "la conversation",
@@ -1280,7 +1439,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les confettis": {
       "text": "les confettis",
@@ -1288,7 +1448,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la salle de réunion": {
       "text": "la salle de réunion",
@@ -1296,7 +1457,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le micro sans fil": {
       "text": "le micro sans fil",
@@ -1304,7 +1466,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le vestiaire": {
       "text": "le vestiaire",
@@ -1312,7 +1475,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la capacité": {
       "text": "la capacité",
@@ -1320,7 +1484,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la bande dessinée": {
       "text": "la bande dessinée",
@@ -1328,7 +1493,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le marque-page": {
       "text": "le marque-page",
@@ -1336,7 +1502,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la vente": {
       "text": "la vente",
@@ -1344,7 +1511,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la couverture de bébé": {
       "text": "la couverture de bébé",
@@ -1352,7 +1520,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la vaisselle": {
       "text": "la vaisselle",
@@ -1360,7 +1529,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le carton de livres": {
       "text": "le carton de livres",
@@ -1368,7 +1538,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le plat du jour": {
       "text": "le plat du jour",
@@ -1376,7 +1547,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la poterie": {
       "text": "la poterie",
@@ -1384,7 +1556,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le four de potier": {
       "text": "le four de potier",
@@ -1392,7 +1565,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le jogging": {
       "text": "le jogging",
@@ -1400,7 +1574,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le souffle": {
       "text": "le souffle",
@@ -1408,7 +1583,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le coureur": {
       "text": "le coureur",
@@ -1416,7 +1592,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le loyer": {
       "text": "le loyer",
@@ -1424,7 +1601,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le garage à vélos": {
       "text": "le garage à vélos",
@@ -1432,7 +1610,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les charges": {
       "text": "les charges",
@@ -1440,7 +1619,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la durée": {
       "text": "la durée",
@@ -1448,7 +1628,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la respiration": {
       "text": "la respiration",
@@ -1456,7 +1637,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le fauteuil de bureau": {
       "text": "le fauteuil de bureau",
@@ -1464,7 +1646,8 @@
       "credits": 21,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le paravent": {
       "text": "le paravent",
@@ -1472,7 +1655,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le canapé-lit": {
       "text": "le canapé-lit",
@@ -1480,7 +1664,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la concentration": {
       "text": "la concentration",
@@ -1488,7 +1673,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le poste de travail": {
       "text": "le poste de travail",
@@ -1496,7 +1682,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la couturière": {
       "text": "la couturière",
@@ -1504,7 +1691,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le métier": {
       "text": "le métier",
@@ -1512,7 +1700,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le contrat": {
       "text": "le contrat",
@@ -1520,7 +1709,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le stage": {
       "text": "le stage",
@@ -1528,7 +1718,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’entreprise": {
       "text": "l’entreprise",
@@ -1536,7 +1727,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le CV": {
       "text": "le CV",
@@ -1544,7 +1736,8 @@
       "credits": 5,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la candidature": {
       "text": "la candidature",
@@ -1552,7 +1745,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le fichier": {
       "text": "le fichier",
@@ -1560,7 +1754,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pièce jointe": {
       "text": "la pièce jointe",
@@ -1568,7 +1763,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la lettre de motivation": {
       "text": "la lettre de motivation",
@@ -1576,7 +1772,8 @@
       "credits": 23,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le visiteur": {
       "text": "le visiteur",
@@ -1584,7 +1781,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la sonnette de comptoir": {
       "text": "la sonnette de comptoir",
@@ -1592,7 +1790,8 @@
       "credits": 23,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le client": {
       "text": "le client",
@@ -1600,7 +1799,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la langue étrangère": {
       "text": "la langue étrangère",
@@ -1608,7 +1808,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le registre": {
       "text": "le registre",
@@ -1616,7 +1817,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la carte de visite": {
       "text": "la carte de visite",
@@ -1624,7 +1826,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’aiguille": {
       "text": "l’aiguille",
@@ -1632,7 +1835,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le fil": {
       "text": "le fil",
@@ -1640,7 +1844,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le salaire": {
       "text": "le salaire",
@@ -1648,7 +1853,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la fiche de paie": {
       "text": "la fiche de paie",
@@ -1656,7 +1862,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la prime": {
       "text": "la prime",
@@ -1664,7 +1871,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les heures supplémentaires": {
       "text": "les heures supplémentaires",
@@ -1672,7 +1880,8 @@
       "credits": 26,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la cotisation": {
       "text": "la cotisation",
@@ -1680,7 +1889,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’impôt": {
       "text": "l’impôt",
@@ -1688,7 +1898,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le montant net": {
       "text": "le montant net",
@@ -1696,7 +1907,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pourcentage": {
       "text": "le pourcentage",
@@ -1704,7 +1916,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le dépôt": {
       "text": "le dépôt",
@@ -1712,7 +1925,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la palette en bois": {
       "text": "la palette en bois",
@@ -1720,7 +1934,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le matériel": {
       "text": "le matériel",
@@ -1728,7 +1943,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’âge": {
       "text": "l’âge",
@@ -1736,7 +1952,8 @@
       "credits": 5,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Bangladesh": {
       "text": "le Bangladesh",
@@ -1744,7 +1961,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un cheminot": {
       "text": "un cheminot",
@@ -1752,7 +1970,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un boucher": {
       "text": "un boucher",
@@ -1760,7 +1979,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un coiffeur": {
       "text": "un coiffeur",
@@ -1768,7 +1988,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "une agente": {
       "text": "une agente",
@@ -1776,7 +1997,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "infirmière": {
       "text": "infirmière",
@@ -1784,7 +2006,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le grand-père": {
       "text": "le grand-père",
@@ -1792,7 +2015,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la grand-mère": {
       "text": "la grand-mère",
@@ -1800,7 +2024,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bébé": {
       "text": "le bébé",
@@ -1808,7 +2033,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la fille": {
       "text": "la fille",
@@ -1816,7 +2042,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’oncle": {
       "text": "l’oncle",
@@ -1824,7 +2051,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les grands-parents": {
       "text": "les grands-parents",
@@ -1832,7 +2060,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "blond": {
       "text": "blond",
@@ -1840,7 +2069,8 @@
       "credits": 5,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "brun": {
       "text": "brun",
@@ -1848,7 +2078,8 @@
       "credits": 4,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le mois": {
       "text": "le mois",
@@ -1856,7 +2087,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "lundi": {
       "text": "lundi",
@@ -1864,7 +2096,8 @@
       "credits": 5,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la fête": {
       "text": "la fête",
@@ -1872,7 +2105,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pique-nique": {
       "text": "le pique-nique",
@@ -1880,7 +2114,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bonbon": {
       "text": "le bonbon",
@@ -1888,7 +2123,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la rue": {
       "text": "la rue",
@@ -1896,7 +2132,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le hameau": {
       "text": "le hameau",
@@ -1904,7 +2141,8 @@
       "credits": 46,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le gratte-ciel": {
       "text": "le gratte-ciel",
@@ -1912,7 +2150,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le lave-vaisselle": {
       "text": "le lave-vaisselle",
@@ -1920,7 +2159,8 @@
       "credits": 17,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le grille-pain": {
       "text": "le grille-pain",
@@ -1928,7 +2168,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chauffe-eau": {
       "text": "Le chauffe-eau.",
@@ -1936,7 +2177,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un ouvrier": {
       "text": "un ouvrier",
@@ -1944,7 +2186,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le marteau": {
       "text": "le marteau",
@@ -1952,7 +2195,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la clé": {
       "text": "la clé",
@@ -1960,7 +2204,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bruit": {
       "text": "le bruit",
@@ -1968,7 +2213,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la laverie": {
       "text": "la laverie",
@@ -1976,7 +2222,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’élève": {
       "text": "l’élève",
@@ -1984,7 +2231,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le cours d’anglais": {
       "text": "le cours d’anglais",
@@ -1992,7 +2240,8 @@
       "credits": 18,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la minute": {
       "text": "la minute",
@@ -2000,7 +2249,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la cour": {
       "text": "la cour",
@@ -2008,7 +2258,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sac": {
       "text": "le sac",
@@ -2016,7 +2267,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le taille-crayon": {
       "text": "le taille-crayon",
@@ -2024,7 +2276,8 @@
       "credits": 16,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la colle": {
       "text": "la colle",
@@ -2032,7 +2285,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le cahier": {
       "text": "le cahier",
@@ -2040,7 +2294,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bain": {
       "text": "le bain",
@@ -2048,7 +2303,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le rasoir": {
       "text": "le rasoir",
@@ -2056,7 +2312,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le fil dentaire": {
       "text": "le fil dentaire",
@@ -2064,7 +2321,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "ronfler": {
       "text": "ronfler",
@@ -2072,7 +2330,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la lotion": {
       "text": "la lotion",
@@ -2080,7 +2339,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le riz": {
       "text": "le riz",
@@ -2088,7 +2348,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les pâtes": {
       "text": "les pâtes",
@@ -2096,7 +2357,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "courir": {
       "text": "Courir.",
@@ -2104,7 +2366,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la clé USB": {
       "text": "la clé USB",
@@ -2112,7 +2375,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le casque audio": {
       "text": "le casque audio",
@@ -2120,7 +2384,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le trombone": {
       "text": "le trombone",
@@ -2128,7 +2393,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’équipe": {
       "text": "l’équipe",
@@ -2136,7 +2402,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le jouet": {
       "text": "le jouet",
@@ -2144,7 +2411,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "kaki": {
       "text": "kaki",
@@ -2152,7 +2420,8 @@
       "credits": 4,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pull": {
       "text": "le pull",
@@ -2160,7 +2429,8 @@
       "credits": 35,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le wrap": {
       "text": "le wrap",
@@ -2168,7 +2438,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le raisin": {
       "text": "le raisin",
@@ -2176,7 +2447,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la galette": {
       "text": "la galette",
@@ -2184,7 +2456,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le brownie": {
       "text": "le brownie",
@@ -2192,7 +2465,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le batteur": {
       "text": "le batteur",
@@ -2200,7 +2474,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’œuf": {
       "text": "l’œuf",
@@ -2208,7 +2483,8 @@
       "credits": 5,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’huile": {
       "text": "l’huile",
@@ -2216,7 +2492,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les yeux": {
       "text": "les yeux",
@@ -2224,7 +2501,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le muscle": {
       "text": "le muscle",
@@ -2232,7 +2510,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le cœur": {
       "text": "le cœur",
@@ -2240,7 +2519,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la seringue": {
       "text": "la seringue",
@@ -2248,7 +2528,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le reçu": {
       "text": "le reçu",
@@ -2256,7 +2537,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les béquilles": {
       "text": "les béquilles",
@@ -2264,7 +2546,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le plâtre": {
       "text": "le plâtre",
@@ -2272,7 +2555,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sang": {
       "text": "le sang",
@@ -2280,7 +2564,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le feu rouge": {
       "text": "le feu rouge",
@@ -2288,7 +2573,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le rond-point": {
       "text": "le rond-point",
@@ -2296,7 +2582,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "à gauche": {
       "text": "à gauche",
@@ -2304,7 +2591,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "à droite": {
       "text": "à droite",
@@ -2312,7 +2600,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pont": {
       "text": "le pont",
@@ -2320,7 +2609,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la mairie": {
       "text": "la mairie",
@@ -2328,7 +2618,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la boucherie": {
       "text": "la boucherie",
@@ -2336,7 +2627,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le quai": {
       "text": "le quai",
@@ -2344,7 +2636,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le rail": {
       "text": "le rail",
@@ -2352,7 +2645,8 @@
       "credits": 48,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le hublot": {
       "text": "le hublot",
@@ -2360,7 +2654,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le lit": {
       "text": "le lit",
@@ -2368,7 +2663,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’oreiller": {
       "text": "l’oreiller",
@@ -2376,7 +2672,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le rideau": {
       "text": "le rideau",
@@ -2384,7 +2681,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la vallée": {
       "text": "la vallée",
@@ -2392,7 +2690,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le champ": {
       "text": "le champ",
@@ -2400,7 +2699,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pluie": {
       "text": "la pluie",
@@ -2408,7 +2708,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le givre": {
       "text": "le givre",
@@ -2416,7 +2717,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’arène": {
       "text": "l’arène",
@@ -2424,7 +2726,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le clown": {
       "text": "le clown",
@@ -2432,7 +2735,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le frigo": {
       "text": "le frigo",
@@ -2440,7 +2744,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le vendeur": {
       "text": "le vendeur",
@@ -2448,7 +2753,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le ferry": {
       "text": "le ferry",
@@ -2456,7 +2762,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chéquier": {
       "text": "le chéquier",
@@ -2464,7 +2771,8 @@
       "credits": 44,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le réseau": {
       "text": "le réseau",
@@ -2472,7 +2780,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le banc": {
       "text": "le banc",
@@ -2480,7 +2789,8 @@
       "credits": 42,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le don": {
       "text": "le don",
@@ -2488,7 +2798,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’argile": {
       "text": "l’argile",
@@ -2496,7 +2807,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pot": {
       "text": "le pot",
@@ -2504,7 +2816,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’île": {
       "text": "l’île",
@@ -2512,7 +2825,8 @@
       "credits": 5,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la noix": {
       "text": "la noix",
@@ -2520,7 +2834,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’infirmière": {
       "text": "l’infirmière",
@@ -2528,7 +2843,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le coiffeur": {
       "text": "le coiffeur",
@@ -2536,7 +2852,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le boucher": {
       "text": "le boucher",
@@ -2544,7 +2861,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’étudiant": {
       "text": "l’étudiant",
@@ -2552,7 +2870,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le hangar": {
       "text": "le hangar",
@@ -2560,7 +2879,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le gilet": {
       "text": "le gilet",
@@ -2568,7 +2888,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’horloge": {
       "text": "L’horloge.",
@@ -2576,7 +2897,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le livre": {
       "text": "Le livre.",
@@ -2584,7 +2906,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le guichet": {
       "text": "Le guichet.",
@@ -2592,7 +2915,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’écharpe": {
       "text": "L’écharpe.",
@@ -2600,7 +2924,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le tensiomètre": {
       "text": "Le tensiomètre.",
@@ -2608,7 +2933,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le rayon": {
       "text": "Le rayon.",
@@ -2616,7 +2942,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la ligne": {
       "text": "La ligne.",
@@ -2624,7 +2951,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sac à dos": {
       "text": "Le sac à dos.",
@@ -2632,7 +2960,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la douane": {
       "text": "La douane.",
@@ -2640,7 +2969,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le glacier": {
       "text": "Le glacier.",
@@ -2648,7 +2978,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le marqueur": {
       "text": "Le marqueur.",
@@ -2656,7 +2987,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le courriel": {
       "text": "le courriel",
@@ -2664,7 +2996,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la carte d’identité": {
       "text": "la carte d’identité",
@@ -2672,7 +3005,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un permis de séjour": {
       "text": "un permis de séjour",
@@ -2680,7 +3014,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un passeport": {
       "text": "un passeport",
@@ -2688,7 +3023,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’alphabet": {
       "text": "l’alphabet",
@@ -2696,7 +3032,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un drapeau": {
       "text": "un drapeau",
@@ -2704,7 +3041,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Suisse": {
       "text": "la Suisse",
@@ -2712,7 +3050,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Italie": {
       "text": "l’Italie",
@@ -2720,7 +3059,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la France": {
       "text": "la France",
@@ -2728,7 +3068,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Espagne": {
       "text": "l’Espagne",
@@ -2736,7 +3077,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Portugal": {
       "text": "le Portugal",
@@ -2744,7 +3086,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Allemagne": {
       "text": "l’Allemagne",
@@ -2752,7 +3095,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Belgique": {
       "text": "la Belgique",
@@ -2760,7 +3104,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Maroc": {
       "text": "le Maroc",
@@ -2768,7 +3113,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Tunisie": {
       "text": "la Tunisie",
@@ -2776,7 +3122,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Algérie": {
       "text": "l’Algérie",
@@ -2784,7 +3131,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Canada": {
       "text": "le Canada",
@@ -2792,7 +3140,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Japon": {
       "text": "le Japon",
@@ -2800,7 +3149,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Chine": {
       "text": "la Chine",
@@ -2808,7 +3158,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Brésil": {
       "text": "le Brésil",
@@ -2816,7 +3167,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Sénégal": {
       "text": "le Sénégal",
@@ -2824,7 +3176,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Turquie": {
       "text": "la Turquie",
@@ -2832,7 +3185,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Inde": {
       "text": "l’Inde",
@@ -2840,7 +3194,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Ukraine": {
       "text": "l’Ukraine",
@@ -2848,7 +3203,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Liban": {
       "text": "le Liban",
@@ -2856,7 +3212,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Mexique": {
       "text": "le Mexique",
@@ -2864,7 +3221,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Afghanistan": {
       "text": "l’Afghanistan",
@@ -2872,7 +3230,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Albanie": {
       "text": "l’Albanie",
@@ -2880,7 +3239,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Autriche": {
       "text": "l’Autriche",
@@ -2888,7 +3248,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Cameroun": {
       "text": "le Cameroun",
@@ -2896,7 +3257,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Colombie": {
       "text": "la Colombie",
@@ -2904,7 +3266,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Corée du Sud": {
       "text": "la Corée du Sud",
@@ -2912,7 +3275,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Croatie": {
       "text": "la Croatie",
@@ -2920,7 +3284,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Danemark": {
       "text": "le Danemark",
@@ -2928,7 +3293,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Érythrée": {
       "text": "l’Érythrée",
@@ -2936,7 +3302,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les États-Unis": {
       "text": "les États-Unis",
@@ -2944,7 +3311,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Grèce": {
       "text": "la Grèce",
@@ -2952,7 +3320,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Irak": {
       "text": "l’Irak",
@@ -2960,7 +3329,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Iran": {
       "text": "l’Iran",
@@ -2968,7 +3338,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Irlande": {
       "text": "l’Irlande",
@@ -2976,7 +3347,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Kosovo": {
       "text": "le Kosovo",
@@ -2984,7 +3356,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Mali": {
       "text": "le Mali",
@@ -2992,7 +3365,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Nigeria": {
       "text": "le Nigeria",
@@ -3000,7 +3374,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Norvège": {
       "text": "la Norvège",
@@ -3008,7 +3383,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Pakistan": {
       "text": "le Pakistan",
@@ -3016,7 +3392,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les Pays-Bas": {
       "text": "les Pays-Bas",
@@ -3024,7 +3401,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les Philippines": {
       "text": "les Philippines",
@@ -3032,7 +3410,8 @@
       "credits": 15,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Pologne": {
       "text": "la Pologne",
@@ -3040,7 +3419,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Roumanie": {
       "text": "la Roumanie",
@@ -3048,7 +3428,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Somalie": {
       "text": "la Somalie",
@@ -3056,7 +3437,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Soudan": {
       "text": "le Soudan",
@@ -3064,7 +3446,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Suède": {
       "text": "la Suède",
@@ -3072,7 +3455,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la Syrie": {
       "text": "la Syrie",
@@ -3080,7 +3464,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Vietnam": {
       "text": "le Vietnam",
@@ -3088,7 +3473,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’Éthiopie": {
       "text": "l’Éthiopie",
@@ -3096,7 +3482,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "mécanicien": {
       "text": "mécanicien",
@@ -3104,7 +3491,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "vendeuse": {
       "text": "vendeuse",
@@ -3112,7 +3500,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "boulanger": {
       "text": "boulanger",
@@ -3120,7 +3509,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "jardinier": {
       "text": "jardinier",
@@ -3128,7 +3518,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un agriculteur": {
       "text": "un agriculteur",
@@ -3136,7 +3527,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un berger": {
       "text": "un berger",
@@ -3144,7 +3536,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un chauffeur de bus": {
       "text": "un chauffeur de bus",
@@ -3152,7 +3545,8 @@
       "credits": 19,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un pâtissier": {
       "text": "un pâtissier",
@@ -3160,7 +3554,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un déménageur": {
       "text": "un déménageur",
@@ -3168,7 +3563,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un cuisinier": {
       "text": "un cuisinier",
@@ -3176,7 +3572,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un funambule": {
       "text": "un funambule",
@@ -3184,7 +3581,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un fromager": {
       "text": "un fromager",
@@ -3192,7 +3590,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un vigneron": {
       "text": "un vigneron",
@@ -3200,7 +3599,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "une jongleuse": {
       "text": "une jongleuse",
@@ -3208,7 +3608,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un pompier": {
       "text": "un pompier",
@@ -3216,7 +3617,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un matelot": {
       "text": "un matelot",
@@ -3224,7 +3626,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un serveur": {
       "text": "un serveur",
@@ -3232,7 +3635,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "une bijoutière": {
       "text": "une bijoutière",
@@ -3240,7 +3644,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un comptable": {
       "text": "un comptable",
@@ -3248,7 +3653,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un caissier": {
       "text": "un caissier",
@@ -3256,7 +3662,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un contrôleur": {
       "text": "un contrôleur",
@@ -3264,7 +3671,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un employé de bureau": {
       "text": "un employé de bureau",
@@ -3272,7 +3680,8 @@
       "credits": 20,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un enseignant": {
       "text": "un enseignant",
@@ -3280,7 +3689,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un explorateur": {
       "text": "un explorateur",
@@ -3288,7 +3698,8 @@
       "credits": 14,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un gantier": {
       "text": "un gantier",
@@ -3296,7 +3707,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un gendarme": {
       "text": "un gendarme",
@@ -3304,7 +3716,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un livreur": {
       "text": "un livreur",
@@ -3312,7 +3725,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un policier": {
       "text": "un policier",
@@ -3320,7 +3734,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un webmestre": {
       "text": "un webmestre",
@@ -3328,7 +3743,8 @@
       "credits": 12,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un éleveur": {
       "text": "un éleveur",
@@ -3336,7 +3752,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "une maîtresse": {
       "text": "une maîtresse",
@@ -3344,7 +3761,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le père": {
       "text": "le père",
@@ -3352,7 +3770,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la mère": {
       "text": "la mère",
@@ -3360,7 +3779,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le frère": {
       "text": "le frère",
@@ -3368,7 +3788,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les jumeaux": {
       "text": "les jumeaux",
@@ -3376,7 +3797,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la sœur": {
       "text": "la sœur",
@@ -3384,7 +3806,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les parents": {
       "text": "les parents",
@@ -3392,7 +3815,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’enfant": {
       "text": "l’enfant",
@@ -3400,7 +3824,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la famille": {
       "text": "la famille",
@@ -3408,7 +3833,8 @@
       "credits": 10,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le garçon": {
       "text": "le garçon",
@@ -3416,7 +3842,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "en couple": {
       "text": "en couple",
@@ -3424,7 +3851,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "célibataire": {
       "text": "célibataire",
@@ -3432,7 +3860,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "fiancé / fiancée": {
       "text": "fiancé",
@@ -3440,7 +3869,8 @@
       "credits": 6,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "marié / mariée": {
       "text": "marié",
@@ -3448,7 +3878,8 @@
       "credits": 5,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "divorcé / divorcée": {
       "text": "divorcé",
@@ -3456,7 +3887,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le couple": {
       "text": "le couple",
@@ -3464,7 +3896,8 @@
       "credits": 9,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les alliances": {
       "text": "les alliances",
@@ -3472,7 +3905,8 @@
       "credits": 13,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la femme": {
       "text": "la femme",
@@ -3480,7 +3914,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’homme": {
       "text": "l’homme",
@@ -3488,7 +3923,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bisou": {
       "text": "le bisou",
@@ -3496,7 +3932,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le câlin": {
       "text": "le câlin",
@@ -3504,7 +3941,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’amour": {
       "text": "l’amour",
@@ -3512,7 +3950,8 @@
       "credits": 7,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la tante": {
       "text": "la tante",
@@ -3520,7 +3959,8 @@
       "credits": 8,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les cousins": {
       "text": "les cousins",
@@ -3528,7 +3968,8 @@
       "credits": 11,
       "voiceId": "cgSgspJ2msm6clMCkdW9",
       "modelId": "eleven_v4",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la petite-fille": {
       "text": "la petite-fille",
@@ -3536,7 +3977,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le petit-fils": {
       "text": "le petit-fils",
@@ -3544,7 +3986,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la nièce": {
       "text": "la nièce",
@@ -3552,7 +3995,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le neveu": {
       "text": "le neveu",
@@ -3560,7 +4004,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’adolescent": {
       "text": "l’adolescent",
@@ -3568,7 +4013,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’amie": {
       "text": "l’amie",
@@ -3576,7 +4022,8 @@
       "credits": 6,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la personne âgée": {
       "text": "la personne âgée",
@@ -3584,7 +4031,8 @@
       "credits": 16,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le copain": {
       "text": "le copain",
@@ -3592,7 +4040,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les cheveux": {
       "text": "les cheveux",
@@ -3600,7 +4049,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’épaule": {
       "text": "l’épaule",
@@ -3608,7 +4058,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la barbe": {
       "text": "la barbe",
@@ -3616,7 +4067,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la moustache": {
       "text": "la moustache",
@@ -3624,7 +4076,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chignon": {
       "text": "le chignon",
@@ -3632,7 +4085,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le visage": {
       "text": "le visage",
@@ -3640,7 +4094,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les lunettes": {
       "text": "les lunettes",
@@ -3648,7 +4103,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la taille": {
       "text": "la taille",
@@ -3656,7 +4112,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "jeune": {
       "text": "jeune",
@@ -3664,7 +4121,8 @@
       "credits": 5,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "grand": {
       "text": "grand",
@@ -3672,7 +4130,8 @@
       "credits": 5,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "petit": {
       "text": "petit",
@@ -3680,7 +4139,8 @@
       "credits": 5,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le calendrier": {
       "text": "le calendrier",
@@ -3688,7 +4148,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le jour": {
       "text": "le jour",
@@ -3696,7 +4157,8 @@
       "credits": 7,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la semaine": {
       "text": "la semaine",
@@ -3704,7 +4166,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le week-end": {
       "text": "le week-end",
@@ -3712,7 +4175,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’année": {
       "text": "l’année",
@@ -3720,7 +4184,8 @@
       "credits": 7,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "mardi": {
       "text": "mardi",
@@ -3728,7 +4193,8 @@
       "credits": 5,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "mercredi": {
       "text": "mercredi",
@@ -3736,7 +4202,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "jeudi": {
       "text": "jeudi",
@@ -3744,7 +4211,8 @@
       "credits": 5,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "vendredi": {
       "text": "vendredi",
@@ -3752,7 +4220,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "samedi": {
       "text": "samedi",
@@ -3760,7 +4229,8 @@
       "credits": 6,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "dimanche": {
       "text": "dimanche",
@@ -3768,7 +4238,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le printemps": {
       "text": "le printemps",
@@ -3776,7 +4247,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’été": {
       "text": "l’été",
@@ -3784,7 +4256,8 @@
       "credits": 5,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’automne": {
       "text": "l’automne",
@@ -3792,7 +4265,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’hiver": {
       "text": "l’hiver",
@@ -3800,7 +4274,8 @@
       "credits": 7,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la saison": {
       "text": "la saison",
@@ -3808,7 +4283,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "Noël": {
       "text": "Noël",
@@ -3816,7 +4292,8 @@
       "credits": 4,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "Pâques": {
       "text": "Pâques",
@@ -3824,7 +4301,8 @@
       "credits": 6,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le Nouvel An": {
       "text": "le Nouvel An",
@@ -3832,7 +4310,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la feuille": {
       "text": "la feuille",
@@ -3840,7 +4319,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la fleur": {
       "text": "la fleur",
@@ -3848,7 +4328,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la plage": {
       "text": "la plage",
@@ -3856,7 +4337,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la luge": {
       "text": "la luge",
@@ -3864,7 +4346,8 @@
       "credits": 7,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "huit heures": {
       "text": "huit heures",
@@ -3872,7 +4355,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "dix heures": {
       "text": "dix heures",
@@ -3880,7 +4364,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "deux heures et demie": {
       "text": "deux heures et demie",
@@ -3888,7 +4373,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "cinq heures dix": {
       "text": "cinq heures dix",
@@ -3896,7 +4382,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "huit heures quinze": {
       "text": "huit heures quinze",
@@ -3904,7 +4391,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "neuf heures quarante-cinq": {
       "text": "neuf heures quarante-cinq",
@@ -3912,7 +4400,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "une heure": {
       "text": "une heure",
@@ -3920,7 +4409,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "six heures vingt": {
       "text": "six heures vingt",
@@ -3928,7 +4418,8 @@
       "credits": 16,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "sept heures trente": {
       "text": "sept heures trente",
@@ -3936,7 +4427,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "douze heures": {
       "text": "douze heures",
@@ -3944,7 +4436,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "trois heures": {
       "text": "trois heures",
@@ -3952,7 +4445,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "onze heures": {
       "text": "onze heures",
@@ -3960,7 +4454,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "quatre heures": {
       "text": "quatre heures",
@@ -3968,7 +4463,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "sept heures": {
       "text": "sept heures",
@@ -3976,7 +4472,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’invitation": {
       "text": "l’invitation",
@@ -3984,7 +4481,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’anniversaire": {
       "text": "l’anniversaire",
@@ -3992,7 +4490,8 @@
       "credits": 14,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le barbecue": {
       "text": "le barbecue",
@@ -4000,7 +4499,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le restaurant": {
       "text": "le restaurant",
@@ -4008,7 +4508,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la musique": {
       "text": "la musique",
@@ -4016,7 +4517,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le gâteau": {
       "text": "le gâteau",
@@ -4024,7 +4526,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la boîte de chocolats": {
       "text": "la boîte de chocolats",
@@ -4032,7 +4535,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la bougie": {
       "text": "la bougie",
@@ -4040,7 +4544,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la décoration de fête": {
       "text": "la décoration de fête",
@@ -4048,7 +4553,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la grenadine": {
       "text": "la grenadine",
@@ -4056,7 +4562,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le biscuit": {
       "text": "le biscuit",
@@ -4064,7 +4571,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le plateau": {
       "text": "le plateau",
@@ -4072,7 +4580,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le verre": {
       "text": "le verre",
@@ -4080,7 +4589,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la fourchette": {
       "text": "la fourchette",
@@ -4088,7 +4598,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le couteau": {
       "text": "le couteau",
@@ -4096,7 +4607,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’assiette": {
       "text": "l’assiette",
@@ -4104,7 +4616,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le saladier": {
       "text": "le saladier",
@@ -4112,7 +4625,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la nappe": {
       "text": "la nappe",
@@ -4120,7 +4634,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les chips": {
       "text": "les chips",
@@ -4128,7 +4643,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la salade de fruits": {
       "text": "la salade de fruits",
@@ -4136,7 +4652,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la pizza": {
       "text": "la pizza",
@@ -4144,7 +4661,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la ville": {
       "text": "la ville",
@@ -4152,7 +4670,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’enveloppe": {
       "text": "l’enveloppe",
@@ -4160,7 +4679,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le colis": {
       "text": "le colis",
@@ -4168,7 +4688,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la sonnette": {
       "text": "la sonnette",
@@ -4176,7 +4697,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’étage": {
       "text": "l’étage",
@@ -4184,7 +4706,8 @@
       "credits": 7,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le village": {
       "text": "le village",
@@ -4192,7 +4715,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le rez-de-chaussée": {
       "text": "le rez-de-chaussée",
@@ -4200,7 +4724,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le timbre": {
       "text": "le timbre",
@@ -4208,7 +4733,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le quartier": {
       "text": "le quartier",
@@ -4216,7 +4742,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le facteur": {
       "text": "le facteur",
@@ -4224,7 +4751,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la maison": {
       "text": "la maison",
@@ -4232,7 +4760,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’appartement": {
       "text": "l’appartement",
@@ -4240,7 +4769,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le studio": {
       "text": "le studio",
@@ -4248,7 +4778,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le pavillon": {
       "text": "le pavillon",
@@ -4256,7 +4787,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la cabane": {
       "text": "la cabane",
@@ -4264,7 +4796,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la ferme": {
       "text": "la ferme",
@@ -4272,7 +4805,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la caravane": {
       "text": "la caravane",
@@ -4280,7 +4814,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la tente": {
       "text": "la tente",
@@ -4288,7 +4823,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le château": {
       "text": "le château",
@@ -4296,7 +4832,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le bâtiment": {
       "text": "le bâtiment",
@@ -4304,7 +4841,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le chalet": {
       "text": "le chalet",
@@ -4312,7 +4850,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le salon": {
       "text": "le salon",
@@ -4320,7 +4859,8 @@
       "credits": 8,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la chambre": {
       "text": "la chambre",
@@ -4328,7 +4868,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la cuisine": {
       "text": "la cuisine",
@@ -4336,7 +4877,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la salle de bains": {
       "text": "la salle de bains",
@@ -4344,7 +4886,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le balcon": {
       "text": "le balcon",
@@ -4352,7 +4895,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le jardin": {
       "text": "le jardin",
@@ -4360,7 +4904,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la salle à manger": {
       "text": "la salle à manger",
@@ -4368,7 +4913,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sous-sol": {
       "text": "le sous-sol",
@@ -4376,7 +4922,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "les toilettes": {
       "text": "les toilettes",
@@ -4384,7 +4931,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la cave": {
       "text": "la cave",
@@ -4392,7 +4940,8 @@
       "credits": 7,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le grenier": {
       "text": "le grenier",
@@ -4400,7 +4949,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la terrasse": {
       "text": "la terrasse",
@@ -4408,7 +4958,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le toit": {
       "text": "le toit",
@@ -4416,15 +4967,23 @@
       "credits": 7,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le lave-linge": {
       "text": "le lave-linge",
-      "src": "/lib/audio/vocabulaire/fle/0c5ca1f9f942770a.mp3",
-      "credits": 13,
+      "src": "/lib/audio/vocabulaire/fle/b485b6a8cc44e78b-v4.mp3",
+      "tag": "v4",
       "modelId": "eleven_v4",
-      "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "voiceId": "GMnbCorylw9pWfMRDndi",
+      "generationId": "AClBCkPK81dSssOCg0Cs",
+      "sha256": "b485b6a8cc44e78bbbb98b04b38b8c74a96896b66bf3df522ad436bd1d0f7187",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ],
+      "status": "À remplacer"
     },
     "le réfrigérateur": {
       "text": "le réfrigérateur",
@@ -4432,7 +4991,8 @@
       "credits": 16,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’aspirateur": {
       "text": "l’aspirateur",
@@ -4440,7 +5000,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la bouilloire": {
       "text": "la bouilloire",
@@ -4448,7 +5009,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la cafetière": {
       "text": "la cafetière",
@@ -4456,7 +5018,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le sèche-linge": {
       "text": "le sèche-linge",
@@ -4464,7 +5027,8 @@
       "credits": 14,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le fer à repasser": {
       "text": "le fer à repasser",
@@ -4472,7 +5036,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le congélateur": {
       "text": "le congélateur",
@@ -4480,7 +5045,8 @@
       "credits": 14,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le ventilateur": {
       "text": "le ventilateur",
@@ -4488,7 +5054,8 @@
       "credits": 14,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le micro-ondes": {
       "text": "le micro-ondes",
@@ -4496,7 +5063,8 @@
       "credits": 14,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "la plombière": {
       "text": "la plombière",
@@ -4504,7 +5072,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "l’électricienne": {
       "text": "l’électricienne",
@@ -4512,7 +5081,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le serrurier": {
       "text": "le serrurier",
@@ -4520,7 +5090,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le menuisier": {
       "text": "le menuisier",
@@ -4528,7 +5099,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le technicien": {
       "text": "le technicien",
@@ -4536,7 +5108,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "le peintre": {
       "text": "le peintre",
@@ -4544,7 +5117,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un garagiste": {
       "text": "un garagiste",
@@ -4552,7 +5126,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "un horloger": {
       "text": "un horloger",
@@ -4560,7 +5135,22 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le prix": {
+      "text": "le prix",
+      "src": "/lib/audio/vocabulaire/fle/778ef528b5e336db-v4.mp3",
+      "tag": "v4",
+      "modelId": "eleven_v4",
+      "voiceId": "GMnbCorylw9pWfMRDndi",
+      "generationId": "oKn8NaCnnZRAMusLjYyN",
+      "sha256": "778ef528b5e336dbc1c95bc223b4335e46161cf3321bbe877d244b3b8271af32",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ],
+      "status": "À remplacer"
     }
   },
   "annonces": {
@@ -4570,7 +5160,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "identite": {
       "text": "L’identité",
@@ -4578,7 +5169,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "nationalites": {
       "text": "Les nationalités",
@@ -4586,7 +5178,8 @@
       "credits": 16,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "metiers": {
       "text": "Les métiers",
@@ -4594,7 +5187,8 @@
       "credits": 11,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l02": {
       "text": "La famille",
@@ -4602,7 +5196,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "etatCivil": {
       "text": "La situation familiale",
@@ -4610,7 +5205,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "parente": {
       "text": "La famille élargie",
@@ -4618,7 +5214,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "portrait": {
       "text": "Le portrait physique",
@@ -4626,7 +5223,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "dateInvitation": {
       "text": "Les jours, les mois et les années",
@@ -4634,7 +5232,8 @@
       "credits": 33,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "saisons": {
       "text": "Les quatre saisons",
@@ -4642,7 +5241,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "heureInvitation": {
       "text": "Lire l’heure sur un cadran",
@@ -4650,7 +5250,8 @@
       "credits": 26,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l03": {
       "text": "Les invitations",
@@ -4658,7 +5259,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "buffet": {
       "text": "Le buffet",
@@ -4666,7 +5268,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "adresse": {
       "text": "L’adresse",
@@ -4674,7 +5277,8 @@
       "credits": 9,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "logements": {
       "text": "Les types de logement",
@@ -4682,7 +5286,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l04": {
       "text": "Les pièces et l’extérieur",
@@ -4690,7 +5295,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l05": {
       "text": "Les appareils de la maison",
@@ -4698,7 +5304,8 @@
       "credits": 26,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "reparateurs": {
       "text": "Les réparateurs",
@@ -4706,7 +5313,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "pannes": {
       "text": "Les pannes et les problèmes domestiques",
@@ -4714,7 +5322,8 @@
       "credits": 39,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l06": {
       "text": "L’immeuble",
@@ -4722,7 +5331,8 @@
       "credits": 10,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "qualites": {
       "text": "Les qualités des voisins",
@@ -4730,7 +5340,8 @@
       "credits": 24,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "voisinage": {
       "text": "Les règles de voisinage",
@@ -4738,7 +5349,8 @@
       "credits": 23,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "animaux": {
       "text": "Les animaux domestiques",
@@ -4746,7 +5358,8 @@
       "credits": 23,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "vieClasse": {
       "text": "Les règles de la classe",
@@ -4754,7 +5367,8 @@
       "credits": 23,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l07": {
       "text": "Les cours et les horaires",
@@ -4762,7 +5376,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "campus": {
       "text": "Se repérer dans l’école",
@@ -4770,7 +5385,8 @@
       "credits": 23,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "materiel": {
       "text": "Le matériel et les consignes",
@@ -4778,7 +5394,8 @@
       "credits": 28,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "devoirs": {
       "text": "Les devoirs et les examens",
@@ -4786,7 +5403,8 @@
       "credits": 26,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "inscription": {
       "text": "L’inscription et la carte d’étudiant",
@@ -4794,7 +5412,8 @@
       "credits": 36,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "tempsJournee": {
       "text": "Les moments de la journée",
@@ -4802,7 +5421,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "rituels": {
       "text": "Les habitudes du matin et du soir",
@@ -4810,7 +5430,8 @@
       "credits": 33,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l08": {
       "text": "La toilette et les vêtements",
@@ -4818,7 +5439,8 @@
       "credits": 28,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "troisRepas": {
       "text": "Les trois repas",
@@ -4826,7 +5448,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "quotidien": {
       "text": "Les activités du quotidien",
@@ -4834,7 +5457,8 @@
       "credits": 26,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "outilsBureau": {
       "text": "Les outils du bureau",
@@ -4842,7 +5466,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l09": {
       "text": "Les collègues",
@@ -4850,7 +5475,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "entreprise": {
       "text": "Dans l’entreprise",
@@ -4858,7 +5484,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l10": {
       "text": "Essayer un vêtement",
@@ -4866,7 +5493,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "cadeaux": {
       "text": "Choisir un cadeau",
@@ -4874,7 +5502,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "couleurs": {
       "text": "Choisir une couleur",
@@ -4882,7 +5511,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "accessoires": {
       "text": "Les accessoires",
@@ -4890,7 +5520,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "matieres": {
       "text": "Les matières",
@@ -4898,7 +5529,8 @@
       "credits": 12,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "tenue": {
       "text": "Les vêtements et les accessoires",
@@ -4906,7 +5538,8 @@
       "credits": 32,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l11": {
       "text": "Commander un plat sans viande",
@@ -4914,7 +5547,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "boissons": {
       "text": "Choisir une boisson",
@@ -4922,7 +5556,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "marche": {
       "text": "Les fruits et les légumes",
@@ -4930,7 +5565,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l12": {
       "text": "Le pain et les sandwichs",
@@ -4938,7 +5574,8 @@
       "credits": 24,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "viennoiseries": {
       "text": "Les viennoiseries",
@@ -4946,7 +5583,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "patisseries": {
       "text": "Les pâtisseries",
@@ -4954,7 +5592,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "recette": {
       "text": "Les recettes et les quantités",
@@ -4962,7 +5601,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "monCorps": {
       "text": "Les parties du corps",
@@ -4970,7 +5610,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "monVisage": {
       "text": "Les parties du visage",
@@ -4978,7 +5619,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l13": {
       "text": "Dire où on a mal",
@@ -4986,7 +5628,8 @@
       "credits": 16,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "consultation": {
       "text": "Déplacer un rendez-vous médical",
@@ -4994,7 +5637,8 @@
       "credits": 31,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "symptomes": {
       "text": "Les symptômes",
@@ -5002,7 +5646,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "soignants": {
       "text": "Les professionnels de santé",
@@ -5010,7 +5655,8 @@
       "credits": 27,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "centres": {
       "text": "Les centres de soins",
@@ -5018,7 +5664,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l14": {
       "text": "Les documents de la pharmacie",
@@ -5026,7 +5673,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "medicaments": {
       "text": "Les médicaments",
@@ -5034,7 +5682,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "soins": {
       "text": "Les produits de soin et d’hygiène",
@@ -5042,7 +5691,8 @@
       "credits": 33,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "blessures": {
       "text": "Les blessures",
@@ -5050,7 +5700,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "garde": {
       "text": "Trouver la pharmacie de garde",
@@ -5058,7 +5709,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l15": {
       "text": "Prendre le bon bus",
@@ -5066,7 +5718,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "itineraire": {
       "text": "Indiquer un chemin à pied",
@@ -5074,7 +5727,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "lieuxVille": {
       "text": "Les lieux en ville",
@@ -5082,7 +5736,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l16": {
       "text": "Lire un horaire de train",
@@ -5090,7 +5745,8 @@
       "credits": 24,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "billets": {
       "text": "Acheter un titre de transport",
@@ -5098,7 +5754,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "voiture": {
       "text": "Partager un trajet en voiture",
@@ -5106,7 +5763,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "autocar": {
       "text": "Partir en car",
@@ -5114,7 +5772,8 @@
       "credits": 13,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l17": {
       "text": "Vérifier un vol",
@@ -5122,7 +5781,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "bagages": {
       "text": "Enregistrer et retrouver ses bagages",
@@ -5130,7 +5790,8 @@
       "credits": 36,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "formalites": {
       "text": "Préparer ses documents de voyage",
@@ -5138,7 +5799,8 @@
       "credits": 32,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l18": {
       "text": "Réserver une chambre",
@@ -5146,7 +5808,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "pension": {
       "text": "Choisir une formule de séjour",
@@ -5154,7 +5817,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "chambre": {
       "text": "Décrire la chambre",
@@ -5162,7 +5826,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "paysages": {
       "text": "Explorer les paysages suisses",
@@ -5170,7 +5835,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "meteo": {
       "text": "Quel temps fait-il ?",
@@ -5178,7 +5844,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l19": {
       "text": "Proposer une activité sportive",
@@ -5186,7 +5853,8 @@
       "credits": 30,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a1-l20": {
       "text": "Inviter à un spectacle",
@@ -5194,7 +5862,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "musees": {
       "text": "Organiser une visite au musée",
@@ -5202,7 +5871,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "lieuxCulturels": {
       "text": "Trouver le lieu de la sortie",
@@ -5210,7 +5880,8 @@
       "credits": 28,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "artistes": {
       "text": "Rencontrer les artistes",
@@ -5218,7 +5889,8 @@
       "credits": 23,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l01": {
       "text": "Comparer deux offres",
@@ -5226,7 +5898,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "achatA2": {
       "text": "Acheter en magasin",
@@ -5234,7 +5907,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "paiementA2": {
       "text": "Choisir un moyen de paiement",
@@ -5242,7 +5916,8 @@
       "credits": 28,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "livraisonA2": {
       "text": "Recevoir un colis",
@@ -5250,7 +5925,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "savA2": {
       "text": "Faire réparer ou retourner un achat",
@@ -5258,7 +5934,8 @@
       "credits": 35,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "autoA2": {
       "text": "Se déplacer en voiture",
@@ -5266,7 +5943,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l02": {
       "text": "Les transports en commun",
@@ -5274,7 +5952,8 @@
       "credits": 24,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "locationAutoA2": {
       "text": "Louer un véhicule",
@@ -5282,7 +5961,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l03": {
       "text": "Trouver une location",
@@ -5290,7 +5970,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "visiteA2": {
       "text": "Visiter un appartement",
@@ -5298,7 +5979,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "demenagementA2": {
       "text": "Organiser un déménagement",
@@ -5306,7 +5988,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l04": {
       "text": "Annoncer son arrivée à la commune",
@@ -5314,7 +5997,8 @@
       "credits": 33,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "sejourA2": {
       "text": "Renouveler un titre de séjour",
@@ -5322,7 +6006,8 @@
       "credits": 29,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "banqueA2": {
       "text": "Ouvrir et utiliser un compte",
@@ -5330,7 +6015,8 @@
       "credits": 28,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "forfaitA2": {
       "text": "Choisir un abonnement de téléphone",
@@ -5338,7 +6024,8 @@
       "credits": 34,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "reportageA2": {
       "text": "Le reportage au marché",
@@ -5346,7 +6033,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l05": {
       "text": "L’exposition déplacée",
@@ -5354,7 +6042,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "piqueNiqueA2": {
       "text": "Pique-nique entre amis",
@@ -5362,7 +6051,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l06": {
       "text": "Répondre au comité",
@@ -5370,7 +6060,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "salsaA2": {
       "text": "Premiers pas de salsa",
@@ -5378,7 +6069,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l07": {
       "text": "Le café des langues",
@@ -5386,7 +6078,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "preparatifsA2": {
       "text": "Préparer la fête",
@@ -5394,7 +6087,8 @@
       "credits": 16,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l08": {
       "text": "Réserver une salle",
@@ -5402,7 +6096,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "venteLivresA2": {
       "text": "La vente de livres",
@@ -5410,7 +6105,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l09": {
       "text": "L’aide aux devoirs",
@@ -5418,7 +6114,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "collecteA2": {
       "text": "Trier les vêtements",
@@ -5426,7 +6123,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l10": {
       "text": "Proposer un don",
@@ -5434,7 +6132,8 @@
       "credits": 15,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "menuVegetarienA2": {
       "text": "Le menu végétarien",
@@ -5442,7 +6141,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l11": {
       "text": "Déjeuner en une heure",
@@ -5450,7 +6150,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "poterieA2": {
       "text": "Atelier de poterie",
@@ -5458,7 +6159,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l12": {
       "text": "Essayer la peinture",
@@ -5466,7 +6168,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "saladeA2": {
       "text": "Cuisiner entre amis",
@@ -5474,7 +6177,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l13": {
       "text": "Une sortie au calme",
@@ -5482,7 +6186,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "sentierA2": {
       "text": "Du bateau au sentier",
@@ -5490,7 +6195,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l14": {
       "text": "Vacances sous la pluie",
@@ -5498,7 +6204,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "gardeA2": {
       "text": "Le cabinet de garde",
@@ -5506,7 +6213,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l15": {
       "text": "Chez le dentiste",
@@ -5514,7 +6222,8 @@
       "credits": 16,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "parcoursSanteA2": {
       "text": "Courir dans le parc",
@@ -5522,7 +6231,8 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l16": {
       "text": "Changer d’entraînement",
@@ -5530,7 +6240,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "coursesA2": {
       "text": "Les courses pour quatre",
@@ -5538,7 +6249,8 @@
       "credits": 23,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l17": {
       "text": "Vérifier les ingrédients",
@@ -5546,7 +6258,8 @@
       "credits": 24,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "loyersA2": {
       "text": "Comparer deux loyers",
@@ -5554,7 +6267,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l18": {
       "text": "Le temps de trajet",
@@ -5562,7 +6276,8 @@
       "credits": 18,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "pauseA2": {
       "text": "Une pause avant de parler",
@@ -5570,7 +6285,8 @@
       "credits": 25,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l19": {
       "text": "Demander un lieu calme",
@@ -5578,7 +6294,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "orientationA2": {
       "text": "Changer de métier",
@@ -5586,7 +6303,8 @@
       "credits": 17,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l20": {
       "text": "Une formation du soir",
@@ -5594,7 +6312,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "boulangerieA2": {
       "text": "Un stage en boulangerie",
@@ -5602,7 +6321,8 @@
       "credits": 23,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l21": {
       "text": "Une offre pour débuter",
@@ -5610,7 +6330,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "candidatureA2": {
       "text": "Envoyer son CV",
@@ -5618,7 +6339,8 @@
       "credits": 14,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l22": {
       "text": "Postuler à l’accueil",
@@ -5626,7 +6348,8 @@
       "credits": 20,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "creationA2": {
       "text": "Présenter une création",
@@ -5634,7 +6357,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l23": {
       "text": "Comprendre son salaire",
@@ -5642,7 +6366,8 @@
       "credits": 22,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "depotA2": {
       "text": "Premier jour au dépôt",
@@ -5650,7 +6375,8 @@
       "credits": 21,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     },
     "a2-l24": {
       "text": "Échanger un horaire",
@@ -5658,7 +6384,19 @@
       "credits": 19,
       "modelId": "eleven_v4",
       "voiceId": "cgSgspJ2msm6clMCkdW9",
-      "tag": "V4 Jessica"
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    }
+  },
+  "archives": {
+    "le lave-linge": {
+      "text": "le lave-linge",
+      "src": "/lib/audio/vocabulaire/fle/0c5ca1f9f942770a.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
     }
   }
 }

@@ -1,0 +1,29 @@
+.fq-picker .fq-picks { display:grid; gap:3px; max-height:20rem; overflow:auto; }
+.fd-editor.fq-picker .fq-picks label { display:flex; flex-direction:row; gap:8px; align-items:flex-start; padding:7px; font-size:.9rem; line-height:1.35; cursor:pointer; }
+.fq-picker .fq-picks label:has(:checked) { background:color-mix(in srgb,var(--purple) 6%,transparent); border-radius:5px; }
+.fq-picker .fq-picks input { width:17px; height:17px; flex:none; margin:1px 0 0; accent-color:var(--purple); }
+.fq-picker .fq-picks b { color:var(--purple); }
+.fq-list { display:grid; gap:3mm; }
+.fq-question { position:relative; break-inside:avoid; text-align:left; min-width:0; min-height:18mm; }
+.fq-question h3 { font:inherit; font-weight:700; margin:0 0 1.3mm; }
+.fq-list .fq-question { font-size:12pt; line-height:1.28; }
+.fq-question .fq-write { min-height:9mm; padding:1mm 0; border-bottom:1px solid var(--theme-color,#67529a); }
+.fq-question .fq-options { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:1.5mm 4mm; }
+.fq-question .fq-stack { grid-auto-flow:row; gap:.6mm; }
+.fq-question .fq-images > div { display:flex; flex-direction:column; align-items:center; }
+.fq-question .fq-images img { display:block; height:20mm; width:100%; max-width:40mm; object-fit:contain; }
+.fq-question .fd-key { color:#116052; font-weight:700; }
+.fq-question .tcf-margin-form-icons.is-cadre-q { position:absolute; top:0; left:-10mm; right:auto; transform:none; display:flex; flex-direction:column; gap:1px; }
+.fq-question .tcf-form-icon-btn { box-sizing:border-box; width:20px; height:20px; padding:2px; }
+@media print { .fq-question .tcf-margin-form-icons.is-cadre-q {display:none} }
+
+/* Lecture avec plusieurs QCM illustrés. La case reste à côté de son image. */
+.fle-scenario[data-step="CE"] .fq-list:has(.fq-question:nth-child(4)) .fq-images > div {
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: 2mm;
+}
+.fle-scenario[data-step="CE"] .fq-list:has(.fq-question:nth-child(4)) .fq-images img {
+  width: 65%;
+  height: 14mm;
+}

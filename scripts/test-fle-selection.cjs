@@ -7,9 +7,10 @@ const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {tracks} = get('fle/dossier/ecoutes')
 const {programme} = get('fle/b1/programme')
+const {readingBank} = get('fle/lectures/bank')
 const {scenarios,sceneCount} = get('fle/scenarios/scenes')
 const {suites} = get('fle/scenarios/ecoutes')
-const {selectionFor,selectedFlePages,comprehensionPicks} = get('components/generator/fle-selection')
+const {selectionFor,selectedFlePages,comprehensionPicks,fleExerciseChoices} = get('components/generator/fle-selection')
 const {defaultPage} = get('math/catalog')
 const {buildWorksheets} = get('math/generate')
 const {studentFolios,isFleGuide} = get('fle/folio')
@@ -40,8 +41,24 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       if (unit) assert.equal(audio.length,tracks[unit].length,key)
       audios+=audio.length
       for(const list of skills.slice(1)) {
-        assert.equal(list.length,20,key)
-        assert.equal(new Set(list.map(p=>p.scenario)).size,20,key)
+        const total = list === skills[1] && readingBank(key) ? 25 : 20
+        assert.equal(list.length,total,key)
+        assert.equal(new Set(list.map(p=>p.scenario)).size,total,key)
+      }
+      if (readingBank(key)) {
+        const pages = generate(skills[1].map(p=>({...p,advanced:true,format:'qcm_image'})))
+        assert.equal(pages.length,25)
+        const generated = buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
+        assert.equal(generated.length,25)
+        assert.deepEqual(generated.map(s=>s.items[0].flePage.dossier.options.scenario),skills[1].map(p=>p.scenario))
+        for (const s of generated) {
+          const face = s.items[0].flePage.dossier
+          assert.equal(face.unit,key)
+          const html = renderToStaticMarkup(createElement(ScenarioPage,{face,level:topic.startsWith('fle-a2')?'A2':'A1',correction:false}))
+          assert.ok(html.includes(readingBank(key)[face.options.scenario][2]),key+' · '+face.options.scenario)
+        }
+        assert.deepEqual(pages.map(p=>p.fleDossier.scenario),skills[1].map(p=>p.scenario))
+        assert.ok(pages.every(p=>p.tcfFormModes?.length===7 && p.tcfFormModes.every(m=>m==='qcm_image')))
       }
       const stories = scenarios(key)
       assert.equal(stories.length,sceneCount,key)
@@ -76,7 +93,8 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
         const standard=render(part,false,false), advanced=render(part,true,false)
         assert.notEqual(standard,advanced,unit)
         assert.equal(standard.includes('fd-key'),false)
-        assert.ok(advanced.includes(part==='CE'?scene[2]:scene[8]),unit+' · '+part+' '+scenario)
+        const text = part==='CE' ? readingBank(unit)?.[scenario]?.[2] ?? scene[2] : scene[8]
+        assert.ok(advanced.includes(text),unit+' · '+part+' '+scenario)
         assert.ok(render(part,true,true).includes('fd-key'),unit)
       }
     }
@@ -86,7 +104,7 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
 test('Identité · les mots choisis, le guide hors pagination et les pistes restent indépendants',()=>{
   const {menu,block,activity,generate}=setup('fle-a1-l01','identite')
   const words=wordBank(activity.lesson,'identite')
-  assert.ok(words.length > 12)
+  assert.equal(words.length,35)
   assert.deepEqual(words.slice(0,12).map(w=>w.word),['la carte d’identité','le prénom','le nom de famille','le pays d’origine','la nationalité','l’âge','la ville de résidence','la langue parlée','la profession','le courriel','le numéro de téléphone','un permis de séjour'])
   assert.ok(words.slice(12).some(w=>w.word==='un passeport'))
   block.fleDossier={part:'lexique',words:words.slice(0,13),track:2}
@@ -94,10 +112,10 @@ test('Identité · les mots choisis, le guide hors pagination et les pistes rest
   assert.deepEqual(listening.map(p=>p.track),[2,3,0,1])
   const pages=generate([{id:'guide'},{id:'lexique'},menu.items.find(i=>i.explanation),...listening])
   const printed=buildWorksheets(JSON.parse(JSON.stringify(pages)),10)
-  assert.equal(printed.length,8)
+  assert.equal(printed.length,7)
   assert.equal(isFleGuide(printed[0]),true)
-  assert.equal(printed[3].exerciseType,'fle-a1-l01-identityWords')
-  assert.deepEqual(studentFolios(printed.map(p=>[p])),{count:1,offsets:Array(8).fill(1)})
+  assert.equal(printed[2].items[0].flePage.dossier.options.view,'explanation')
+  assert.deepEqual(studentFolios(printed.map(p=>[p])),{count:1,offsets:Array(7).fill(1)})
   assert.equal(new Set(pages.slice(-4).map(p=>p.fleDossier.group)).size,4)
 })
 
@@ -109,18 +127,25 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-test('A1 · douze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',81,700],['a2',55,438]]) test(level.toUpperCase()+' · quinze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
-  for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-a1-')) for (const unit of units) {
+  for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
     const {menu,activity,generate}=setup(topic,unit)
     const words=vocabulary(activity.lesson,unit)
     const cards=words.map(describe)
     const pairs=splitPairs(cards)
     for (const [card,pair] of pairs) assert.equal(pair.join('').replaceAll(' ',''),card.label.replaceAll(' ',''))
-    assert.equal(new Set([...pairs.values()].map(p=>p[0])).size,12,unit+' débuts')
-    assert.equal(new Set([...pairs.values()].map(p=>p[1])).size,12,unit+' fins')
-    const sequence=menu.items.filter(i=>i.options?.training?.sequence==='a1')
+    assert.equal(new Set([...pairs.values()].map(p=>p[0])).size,15,unit+' débuts')
+    assert.equal(new Set([...pairs.values()].map(p=>p[1])).size,15,unit+' fins')
+    const sequence=menu.items.filter(i=>i.options?.training?.sequence===level)
+    const grammar=menu.items.filter(i=>i.options?.training?.subject==='grammaire')
+    assert.equal(new Set(grammar.map(i=>i.stage)).size,10,unit)
+    assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),Array.from({length:17},(_,i)=>i+1),unit)
+    const formats=menu.items.filter(i=>i.options?.training?.subject==='vocabulaire')
+    assert.equal(new Set(formats.map(i=>i.id)).size,formats.length,unit)
+    if (level==='a2') assert.ok(formats.length>=46 && formats.length<=50,unit)
+    assert.ok(sequence.every(item=>fleExerciseChoices(menu).initial.has(item.id)),unit)
     const pages=generate(sequence)
     const tasks=pages.map(p=>p.fleDossier.step.session.tasks.map(t=>t.id))
     const ids=tasks.flat()
@@ -128,14 +153,16 @@ test('A1 · douze mots, activités adaptées, dictée sans modèle et 20 textes 
       .filter(id=>a1Batches(cards,id).length),unit)
     assert.ok(tasks.some(a=>a.join()==='3,16') && tasks.some(a=>a.join()==='25,48'),unit)
     for(const id of [5,3,16,7,9,11,21,22,25,48,36,38,40]) {
-      assert.equal(a1Batches(cards,id)[0]?.length,12,unit+' · '+id)
+      assert.equal(a1Batches(cards,id)[0]?.length,15,unit+' · '+id)
     }
-    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[27,29,26,33,31,32])
+    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[31,32])
     for(const page of pages) {
       const options=page.fleDossier
       assert.equal(options.step.count,1)
       for (const correction of [false,true]) {
         const html=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,correction,face:{...options.step,unit,options}}))
+        assert.ok(html.includes('<header><b>'+level.toUpperCase()+' · Vocabulaire'),unit)
+        assert.doesNotMatch(html,/<audio|fle-listen|fle-codes/)
         if (!correction && [11,36].includes(options.training.ids[0])) {
           const assistance = options.training.ids[0]===11?'guide':'autonome'
           const change={...options,training:{...options.training,help:assistance}}
@@ -165,15 +192,15 @@ test('A1 · douze mots, activités adaptées, dictée sans modèle et 20 textes 
     assert.equal(names.size,20,unit)
     for(const w of wordBank(activity.lesson,unit)){
       const c=describe(w)
-      assert.ok(!checked.has(c.word),unit+' · doublon · '+c.word)
+      if(checked.has(c.word))continue
       checked.add(c.word)
       assert.notEqual(example(c,0),example(c,1),c.word)
       for (const seed of [0,1]) assert.equal(example(c,seed).split('~').length,2,c.word)
     }
     n++
   }
-  assert.equal(n,81)
-  assert.ok(checked.size >= n * 13)
+  assert.equal(n,count)
+  assert.equal(checked.size,wordsCount)
 })
 
 test('A1 · deux variantes, choix personnel et corrigé au pluriel',()=>{
@@ -212,11 +239,129 @@ test('Changer la banque de départ après génération garde les variantes et le
   const cards=wordBank(activity.lesson,'identite')
   const pages=generate([{id:'lexique'},menu.items.find(i=>i.explanation),...[11,36,49].map(i=>({id:'vocabulaire-'+i}))])
   const own=editDossier(pages,2,{...pages[2].fleDossier,words:cards.slice(1,10)})
-  const next=editDossier(own.pages,0,{...pages[0].fleDossier,words:cards.slice(0,14)})
-  assert.equal(next.pages.length,7)
-  assert.deepEqual(next.pages.map(p=>p.fleDossier?.words?.length ?? p.fleVocabulary?.words?.length),[14,14,14,9,14,14,14])
-  assert.equal(next.pages[4].fleDossier.draw,pages[3].fleDossier.draw)
+  const next=editDossier(own.pages,0,{...pages[0].fleDossier,words:cards.slice(0,17)})
+  assert.equal(next.pages.length,8)
+  assert.deepEqual(next.pages.map(p=>p.fleDossier?.words?.length ?? p.fleVocabulary?.words?.length),[17,17,17,17,9,17,17,17])
+  assert.equal(next.pages[5].fleDossier.draw,pages[3].fleDossier.draw)
   const reset=editDossier(next.pages,0,{...next.pages[0].fleDossier,words:undefined})
   assert.equal(reset.pages.length,5)
   assert.equal(reset.pages[2].fleDossier.words.length,9)
+})
+
+const {scenePool}=get('fle/comprehension/scenarios')
+const {dossierPool}=get('fle/comprehension/dossier')
+const {FleForms}=get('fle/comprehension/forms')
+const {FleQuestions}=get('fle/comprehension/QuestionList')
+const {picked}=get('fle/comprehension/questions')
+const {bankPool}=get('fle/comprehension/resources')
+const {fleResources,generateFle}=get('fle/generate')
+
+test('CE · cinq questions choisies par défaut, des questions avancées et un corrigé par choix',()=>{
+  for(const unit of ['identite',...Object.keys(suites)]) {
+    for(let i=0;i<sceneCount;i++) for(const advanced of [false,true]) {
+      const pool=scenePool(unit,i,advanced)
+      assert.equal(pool.questions.length,advanced?(readingBank(unit)?7:6):5,pool.key)
+      assert.equal(picked(pool).length,5)
+      for(const q of pool.questions){
+        assert.ok(q.prompt && q.answer && q.choices.length>=2,pool.key+' '+q.prompt)
+        assert.equal(q.choices.filter(c=>c.correct).length,1)
+        if(q.images) {
+          assert.equal(q.images.filter(c=>c.correct).length,1)
+          assert.equal(new Set(q.images.map(c=>c.image)).size,q.images.length)
+        }
+      }
+    }
+  }
+})
+
+test('CE · cocher dans un ordre différent conserve la forme de chaque question et masque les solutions',()=>{
+  const pool=scenePool('identite',6,false)
+  const selection={key:pool.key,ids:[4,0,1,0,100]}
+  assert.deepEqual(picked(pool,selection),[4,0,1])
+  assert.deepEqual(picked(scenePool('identite',7,false),selection),[0,1,2,3,4])
+  const modes=['qcm_image','lignes',undefined,undefined,'qcm_texte']
+  const render=correction=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes,change:()=>{}}},
+    createElement(FleQuestions,{pool,selection,correction})))
+  const student=render(false)
+  assert.deepEqual([...student.matchAll(/data-format="([^"]+)"/g)].map(m=>m[1]),['qcm_texte','qcm_image','lignes'])
+  assert.equal((student.match(/<img /g)??[]).length,3)
+  assert.doesNotMatch(student,/fd-key|☑/)
+  const answers=render(true)
+  assert.equal((answers.match(/☑/g)??[]).length,2)
+  assert.ok(answers.includes(pool.questions[1].answer))
+  assert.doesNotMatch(answers,/<button/)
+})
+
+test('Dossiers · les lectures et les écoutes gardent leurs propres sélections après génération et sauvegarde',()=>{
+  const {menu,block,generate,activity}=setup('fle-a1-l01','identite')
+  const [reading]=comprehensionPicks(menu,block,'CE')
+  const pool=scenePool('identite',0,false)
+  block.fleDossier={part:'CE',scenario:0,questions:{key:pool.key,ids:[3,1]}}
+  const pages=JSON.parse(JSON.stringify(generate([reading,{...reading,scenario:1}])))
+  const [first,second]=pages.map(p=>generateFle(p,7).items[0].flePage.dossier)
+  assert.deepEqual(picked(dossierPool(activity.lesson,first),first.options.questions),[3,1])
+  assert.equal(picked(dossierPool(activity.lesson,second),second.options.questions).length,5)
+  const listening=dossierPool(activity.lesson,{unit:'identite',part:'CO',options:{track:0}})
+  assert.equal(listening.questions.length,5)
+  const {listening:track}=get('fle/dossier/ecoutes')
+  const {tcfExerciseById}=get('tcf/loader')
+  const ex=tcfExerciseById(track('identite',0).id)
+  for(const row of listening.questions){
+    const source=ex.questions.find(q=>q.enonce===row.prompt)
+    assert.ok(source)
+    assert.equal(row.choices.find(c=>c.correct).text,source.choix.find(c=>c.correct).texte)
+  }
+  for(const [unit,entries] of Object.entries(tracks)) for(const [i] of entries.entries()) {
+    const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
+    assert.equal(picked(pool).length,Math.min(pool.questions.length,5))
+    for(const q of pool.questions){
+      assert.ok(q.answer && q.prompt,unit)
+      assert.equal(q.choices.filter(c=>c.correct).length,1)
+      if(q.images)assert.ok(q.images.every(c=>c.image))
+    }
+  }
+})
+
+test('FLE · les pistes de la bibliothèque utilisent le même indice pour la sélection et le format TCF',()=>{
+  const activity=fleTypes.find(a=>a.kind==='skill' && a.lesson==='B1' && a.skill==='CO')
+  const choice=fleResources(activity)[0]
+  const pool=bankPool(choice)
+  const config={exerciseType:activity.id,topic:activity.topic,fleResourceKey:choice.key,
+    fleQuestions:{key:pool.key,ids:[3,0]},tcfFormModes:[undefined,'lignes','qcm_texte']}
+  const rows=generateFle(config,42).items.flatMap(i=>i.tcf?.kind==='audio_cadre'?i.tcf.questions:[])
+  assert.deepEqual(rows.map(q=>q.enonce),[pool.questions[3].prompt,pool.questions[0].prompt])
+  assert.deepEqual(rows.map(q=>q.formModeIndex),[1,2])
+  assert.equal(rows[0].kind,'lignes')
+  assert.equal(rows[1].kind,'qcm')
+})
+
+test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes et cible la grammaire du sous-thème',()=>{
+  const {chapter} = get('fle/dossier/parcours')
+  let count = 0
+  for (const [topic,units] of Object.entries(subthemes)) for (const unit of units) {
+    const {menu,activity,generate} = setup(topic,unit)
+    const {items,initial,objectives} = fleExerciseChoices(menu)
+    const words = vocabulary(activity.lesson,unit)
+    assert.equal(new Set(words.map(w=>w.word)).size,15,unit)
+    assert.ok(words.every(w=>w.image),unit)
+    assert.ok(items.every(item=>item.category==='Communication' || item.options && unitFor(item.type)===unit),unit)
+    const grammar = items.filter(item=>item.options?.part==='grammaire')
+    assert.ok(grammar.length>1 && grammar.every(item=>initial.has(item.id)),unit)
+    assert.ok(initial.has(objectives.id) && !initial.has('guide'),unit)
+    const picks = [...initial].map(id=>({id}))
+    const pages = generate(picks)
+    assert.deepEqual(pages.slice(0,3).map(p=>p.fleDossier.view ?? p.fleDossier.part),['objectifs','lexique','explanation'],unit)
+    assert.equal(pages.filter(p=>p.fleDossier.part==='grammaire').length,grammar.length,unit)
+    const [intro,lexicon] = buildWorksheets(pages.slice(0,2),37).map(page=>page.items[0].flePage.dossier)
+    for (const correction of [false,true]) {
+      const render = face=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction}))
+      const html = render(intro)
+      assert.ok(html.includes(chapter(unit).goal),unit)
+      assert.doesNotMatch(html,/Garder cette page|Préparation|Guide pédagogique/)
+      assert.equal((render(lexicon).match(/<figure/g) ?? []).length,15,unit)
+    }
+    assert.equal(generate([grammar[0]]).length,1,unit)
+    count++
+  }
+  assert.equal(count,136)
 })

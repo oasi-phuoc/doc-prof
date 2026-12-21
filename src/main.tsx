@@ -8,7 +8,7 @@ applyBaseFontSize(readBaseFontSize(), false)
 applyBaseFontSize(readBaseFontSize('tcm-csc'), false, 'tcm-csc')
 applyBaseFontSize(readBaseFontSize('tcm-cfr'), false, 'tcm-cfr')
 
-const selection = new URLSearchParams(window.location.search).get('lexique')
+const selection = new URLSearchParams(window.location.search).get('audio-fle')
 const Lecteur = lazy(() => import('./fle/vocabulaire/Lecteur'))
 
 createRoot(document.getElementById('root')!).render(

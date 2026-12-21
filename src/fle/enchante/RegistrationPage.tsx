@@ -2,7 +2,8 @@ import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { jobPicture } from '../vocabulaire/identite'
 import type { ReactNode } from 'react'
 import { fleSkills } from '../catalog'
-import type { Draw } from './bank'
+import { FleQuestions } from '../comprehension/QuestionList'
+import { bankOf, type Draw } from './bank'
 import { nextPerson, portrait, portraitPrompt, registration, spell, spellingScript, type Person, type PilotPage } from './inscription'
 import { Dialogue } from './Dialogue'
 import './registration.css'
@@ -232,21 +233,18 @@ export function RegistrationPage({ draw, person: p, correction: key }: Props & {
           <img src={situation.image} alt={situation.alt}/><figcaption>{situation.intro}</figcaption>
         </figure>
         {key ? <Card><b>Message à lire deux fois</b><p>{message.text}</p></Card> :
-          <p>Écoute une première fois. À la deuxième écoute, écris tes réponses.</p>}
+          <p><b>Écoutez</b> deux fois. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>}
       </> : <>
-        <p>Lis la fiche du cours. Réponds aux questions.</p>
+        <p><b>Lisez</b> la fiche du cours. <b>Répondez</b> aux questions.</p>
         <Card><b>{reading.genre}</b>
           {reading.text.split('\n').map(line => <p key={line}>{line}</p>)}
         </Card>
       </>}
-      <div className="reg-questions">{picked.map((index, i) => {
-        const [prompt, answer] = source.questions[index]!
-        return <Step key={index} title={i + 1 + '. ' + prompt}>
-          {prompt === portraitPrompt ? peopleWithJobs(p).map(a =>
-            <p key={a.id}>{key && portrait(a) === answer ? '✓' : '□'}　{portrait(a)}</p>
-          ) : <Line value={key && answer!}/>}
-        </Step>
-      })}</div>
+      <FleQuestions pool={{key:source.text,questions:bankOf(draw).comprehension(skill,p.id).map(q=>{
+        if(q.prompt!==portraitPrompt)return q
+        return {...q,initial:'qcm_texte',prompt:'Quelle phrase correspond à la fiche ?',
+          choices:peopleWithJobs(p).map(a=>({text:portrait(a),correct:portrait(a)===q.answer}))}
+      })}} order={picked} correction={key}/>
     </Sheet>
   }
   if (skill === 'PO') {

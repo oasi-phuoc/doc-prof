@@ -166,6 +166,7 @@ export function registration(p: Person) {
       ['Quel âge a cette personne ?', age + ' ans.'],
       ['De quel pays vient cette personne ?', country + '.'],
       ['Sur quel objet manque le prénom ?', 'Sur le badge.'],
+      ['Quel mot ouvre le message ?', p.message.split(',')[0], ...['Bonjour','Salut','Allô'].filter(word=>!p.message.startsWith(word))],
     ] }
   const reading = { id, title, genre: 'Liste du cours de français · ' + town,
     text: `Groupe du ${day} à ${time}\nNom de famille • ${last}\nMétier • ${job}\nLangue parlée • ${language}\nPrénom • à compléter`,

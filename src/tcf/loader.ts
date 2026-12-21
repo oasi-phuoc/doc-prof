@@ -1,3 +1,5 @@
+import { listeningPool } from '@/fle/comprehension/questions'
+import fleTracks from '@/fle/dossier/pistes.json'
 import { normalizeEditorialBank } from './editorial-json.mjs'
 import { TCF_CFR_DOMAIN, TCF_CSC_DOMAIN, TCF_NIVEAUX, tcfPosition, tcfSlotShownInMenu, type TcfSlotMeta } from './catalog'
 import { cfrMatchingPrimaryId, cfrPreparedMatching } from './cfr-ce-documents'
@@ -11,7 +13,7 @@ import {
 } from './content-tags'
 import { isTcfExerciseShape, validateTcfExercise } from './validate'
 import { tcfFalcExercise, tcfFalcQuestion } from './question-wording'
-import { grammarListeningForTcf } from './grammar-listening'
+import { grammarListeningForTcf, isGrammarListening } from './grammar-listening'
 import type { TcfCompetence, TcfExercise, TcfNiveau, TcfQuestion, TcfTypeExercice } from './types'
 
 /**
@@ -54,7 +56,15 @@ function loadAll(): TcfExercise[] {
   return out
 }
 
-const BANK: readonly TcfExercise[] = loadAll()
+// Les pistes communes gardent le même texte, les mêmes choix et le même corrigé.
+const usedByFle = new Set(Object.values(fleTracks).flat().map(([id])=>id))
+const BANK: readonly TcfExercise[] = loadAll().map(exercise=>{
+  if (exercise.competence !== 'CO' || !(usedByFle.has(exercise.id) || isGrammarListening(exercise))) return exercise
+  if (exercise.type_exercice !== 'complet' && exercise.type_exercice !== 'association_images' &&
+      exercise.type_exercice !== 'images_a_reconnaitre') return exercise
+  const expanded = { ...exercise, questions: listeningPool(exercise) }
+  return validateTcfExercise(expanded).errors.length ? exercise : expanded
+})
 const cscQuestions = CSC_QUESTIONS as Readonly<Partial<Record<string, {
   tag?: TcfCeTag
   questions: TcfQuestion[]

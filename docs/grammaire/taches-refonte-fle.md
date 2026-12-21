@@ -102,6 +102,8 @@ Les 40 dossiers ajoutés comprennent 40 tableaux à exploiter, 200 questions de 
 
 ## Contrôles transversaux
 
+Le [bilan de l’impression A4](impression-fle.md) détaille le contrôle des fiches A1 et A2, des corrigés et des cartes recto verso.
+
 - [ ] Relire les dialogues A1 avec 10 à 16 répliques, des intentions et des imprévus différents. Privilégier le Valais et les situations du quotidien en Suisse.
 - [ ] Distinguer les pistes TCF réutilisées des dialogues originaux à enregistrer. Pour les prochains lots ElevenLabs, vérifier le modèle V4 et les crédits disponibles, varier les voix, limiter à une prise par voix et contrôler la prononciation.
 - [ ] Examiner les images en contexte, notamment les gestes et les mains, ainsi que le contraste à l’impression. Remplacer les visuels incorrects individuellement.

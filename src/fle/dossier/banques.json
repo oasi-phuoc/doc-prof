@@ -12,9 +12,11 @@
     {"code": "J", "word": "le courriel", "image": "/lib/images/grammaire/fle/lexique/courriel.webp", "note": "Mon e-mail est sara@example.org.", "clue": "sara@example.org"},
     {"code": "K", "word": "le numéro de téléphone", "image": "/lib/images/grammaire/fle/lexique/telephone-portable.webp", "note": "Mon numéro est le 077 000 00 00.", "clue": "077 000 00 00"},
     {"code": "L", "word": "un permis de séjour", "image": "/lib/images/grammaire/fle/parcours/a2-mot-permis-de-sejour.webp", "note": "Je peux vivre en Suisse."},
-    {"code": "M", "word": "un passeport", "image": "/lib/images/grammaire/fle/parcours/a2-mot-passeport.webp"},
     {"code": "N", "word": "l’alphabet", "image": "/lib/images/vocabulaire/ecole-bureau/alphabet.webp"},
-    {"code": "O", "word": "un drapeau", "image": "/lib/images/vocabulaire/pays/drapeau.webp"}
+    {"code": "O", "word": "un drapeau", "image": "/lib/images/vocabulaire/pays/drapeau.webp"},
+    {"code": "P", "word": "la personne", "image": "/lib/images/vocabulaire/famille-personnes/homme.webp", "audio": "/lib/audio/vocabulaire/objets/personne.mp3"},
+    {"code": "Q", "word": "la carte de visite", "image": "/lib/images/societe/ce-documents/societe-cantons-ce-lucerne-toponyme.webp"},
+    {"code": "M", "word": "un passeport", "image": "/lib/images/grammaire/fle/parcours/a2-mot-passeport.webp"}
   ],
   "nationalites": [
     {"code": "A", "word": "la Suisse", "image": "/lib/images/vocabulaire/pays/suisse.webp", "note": "suisse"},
@@ -73,6 +75,7 @@
     {"code": "B", "word": "mécanicien", "image": "/lib/images/grammaire/fle/identite/noe.webp", "note": "Il répare des voitures."},
     {"code": "C", "word": "vendeuse", "image": "/lib/images/grammaire/fle/identite/lina.webp", "note": "Elle vend des articles dans un magasin."},
     {"code": "D", "word": "boulanger", "image": "/lib/images/grammaire/fle/identite/sami.webp", "note": "Il prépare du pain."},
+    {"code": "k", "word": "infirmière", "image": "/lib/images/grammaire/fle/identite/mila.webp", "note": "Elle soigne des patients."},
     {"code": "E", "word": "jardinier", "image": "/lib/images/grammaire/fle/identite/alex.webp", "note": "Il plante des fleurs."},
     {"code": "F", "word": "un agriculteur", "image": "/lib/images/vocabulaire/metiers/agriculteur.webp", "note": "agriculteur / agricultrice"},
     {"code": "G", "word": "un berger", "image": "/lib/images/vocabulaire/metiers/berger.webp", "note": "berger / bergère"},
@@ -104,8 +107,7 @@
     {"code": "g", "word": "un webmestre", "image": "/lib/images/vocabulaire/metiers/webmestre.webp", "note": "webmestre"},
     {"code": "h", "word": "un éleveur", "image": "/lib/images/vocabulaire/metiers/éleveur.webp", "note": "éleveur / éleveuse"},
     {"code": "i", "word": "une maîtresse", "image": "/lib/images/vocabulaire/metiers/maîtresse.webp", "note": "maître / maîtresse"},
-    {"code": "j", "word": "une agente", "image": "/lib/images/vocabulaire/metiers/agente.webp", "note": "agent / agente"},
-    {"code": "k", "word": "infirmière", "image": "/lib/images/grammaire/fle/identite/mila.webp", "note": "Elle soigne des patients."}
+    {"code": "j", "word": "une agente", "image": "/lib/images/vocabulaire/metiers/agente.webp", "note": "agent / agente"}
   ],
   "a1-l02": [
     {"code": "A", "word": "le grand-père", "image": "/lib/images/grammaire/fle/famille/jean.webp"},
@@ -120,7 +122,9 @@
     {"code": "J", "word": "la famille", "image": "/lib/images/grammaire/fle/famille/famille.webp"},
     {"code": "K", "word": "le bébé", "image": "/lib/images/vocabulaire/famille-personnes/bébé.webp"},
     {"code": "L", "word": "le garçon", "image": "/lib/images/vocabulaire/famille-personnes/garçon.webp"},
-    {"code": "M", "word": "la fille", "image": "/lib/images/grammaire/fle/famille/mila.webp"}
+    {"code": "M", "word": "la fille", "image": "/lib/images/grammaire/fle/famille/mila.webp"},
+    {"code": "N", "word": "le berceau", "image": "/lib/images/vocabulaire/maison/berceau.webp", "audio": "/lib/audio/vocabulaire/nourriture/berceau.mp3"},
+    {"code": "O", "word": "le biberon", "image": "/lib/images/vocabulaire/objets/biberon.webp", "audio": "/lib/audio/vocabulaire/objets/biberon.mp3"}
   ],
   "etatCivil": [
     {"code": "A", "word": "célibataire", "image": "/lib/images/grammaire/fle/famille/ines.webp", "note": "Je suis célibataire. Je ne suis pas en couple.", "clue": "Je vis sans partenaire."},
@@ -135,7 +139,9 @@
     {"code": "J", "word": "l’homme", "image": "/lib/images/vocabulaire/famille-personnes/homme.webp"},
     {"code": "K", "word": "le bisou", "image": "/lib/images/vocabulaire/actions/bisou.webp"},
     {"code": "L", "word": "le câlin", "image": "/lib/images/vocabulaire/actions/câlin.webp"},
-    {"code": "M", "word": "l’amour", "image": "/lib/images/vocabulaire/corps/coeur.webp"}
+    {"code": "M", "word": "l’amour", "image": "/lib/images/vocabulaire/corps/coeur.webp"},
+    {"code": "N", "word": "le foyer", "image": "/lib/images/vocabulaire/maison/foyer.webp", "audio": "/lib/audio/vocabulaire/objets/foyer.mp3"},
+    {"code": "O", "word": "le déménagement", "image": "/lib/images/vocabulaire/actions/demenagement.webp", "audio": "/lib/audio/vocabulaire/actions/demenagement.mp3"}
   ],
   "parente": [
     {"code": "A", "word": "l’oncle", "image": "/lib/images/grammaire/fle/famille/paul.webp"},
@@ -150,7 +156,9 @@
     {"code": "J", "word": "l’amie", "image": "/lib/images/grammaire/fle/famille/ana.webp"},
     {"code": "K", "word": "la personne âgée", "image": "/lib/images/vocabulaire/famille-personnes/personne-âgée.webp"},
     {"code": "L", "word": "le copain", "image": "/lib/images/vocabulaire/famille-personnes/copain.webp"},
-    {"code": "M", "word": "la marraine", "image": "/lib/images/vocabulaire/famille-personnes/femme.webp"}
+    {"code": "M", "word": "la marraine", "image": "/lib/images/vocabulaire/famille-personnes/femme.webp"},
+    {"code": "N", "word": "l’album", "image": "/lib/images/vocabulaire/loisirs/album.webp", "audio": "/lib/audio/vocabulaire/objets/album.mp3"},
+    {"code": "O", "word": "le baby-sitting", "image": "/lib/images/vocabulaire/actions/baby-sitting.webp", "audio": "/lib/audio/vocabulaire/actions/baby-sitting.mp3"}
   ],
   "portrait": [
     {"code": "A", "word": "les cheveux", "image": "/lib/images/vocabulaire/corps/cheveux.webp"},
@@ -165,7 +173,9 @@
     {"code": "J", "word": "grand", "image": "/lib/images/grammaire/fle/lexique/grand.webp"},
     {"code": "K", "word": "petit", "image": "/lib/images/grammaire/fle/famille/enfant.webp"},
     {"code": "L", "word": "blond", "image": "/lib/images/grammaire/fle/lexique/blond.webp"},
-    {"code": "M", "word": "brun", "image": "/lib/images/grammaire/fle/lexique/brun.webp"}
+    {"code": "M", "word": "brun", "image": "/lib/images/grammaire/fle/lexique/brun.webp"},
+    {"code": "N", "word": "le géant", "image": "/lib/images/vocabulaire/famille-personnes/géant.webp", "audio": "/lib/audio/vocabulaire/objets/géant.mp3"},
+    {"code": "O", "word": "neutre", "image": "/lib/images/vocabulaire/famille-personnes/neutre.webp", "audio": "/lib/audio/vocabulaire/famille-personnes/neutre.mp3"}
   ],
   "dateInvitation": [
     {"code": "A", "word": "le calendrier", "image": "/lib/images/vocabulaire/temps-calendrier/calendrier.webp"},
@@ -180,7 +190,9 @@
     {"code": "J", "word": "jeudi", "image": "/lib/images/vocabulaire/temps-calendrier/jeudi.webp"},
     {"code": "K", "word": "vendredi", "image": "/lib/images/vocabulaire/temps-calendrier/vendredi.webp"},
     {"code": "L", "word": "samedi", "image": "/lib/images/vocabulaire/temps-calendrier/samedi.webp"},
-    {"code": "M", "word": "dimanche", "image": "/lib/images/vocabulaire/temps-calendrier/dimanche.webp"}
+    {"code": "M", "word": "dimanche", "image": "/lib/images/vocabulaire/temps-calendrier/dimanche.webp"},
+    {"code": "N", "word": "janvier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-neige.webp", "audio": "/lib/audio/vocabulaire/journee/janvier.mp3"},
+    {"code": "O", "word": "février", "image": "/lib/images/grammaire/fle/parcours/a2-mot-flocon.webp", "audio": "/lib/audio/vocabulaire/journee/fevrier.mp3"}
   ],
   "saisons": [
     {"code": "A", "word": "le printemps", "image": "/lib/images/vocabulaire/temps-calendrier/printemps.webp"},
@@ -195,7 +207,9 @@
     {"code": "J", "word": "la fleur", "image": "/lib/images/vocabulaire/plantes/fleur.webp"},
     {"code": "K", "word": "le bonhomme de neige", "image": "/lib/images/grammaire/fle/parcours/a2-mot-neige.webp"},
     {"code": "L", "word": "la plage", "image": "/lib/images/grammaire/fle/parcours/a2-mot-plage.webp"},
-    {"code": "M", "word": "la luge", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/027-a-luge.webp"}
+    {"code": "M", "word": "la luge", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/027-a-luge.webp"},
+    {"code": "N", "word": "le flocon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-flocon.webp", "audio": "/lib/audio/vocabulaire/objets/flocon.mp3"},
+    {"code": "O", "word": "la canicule", "image": "/lib/images/vocabulaire/meteo/canicule.webp", "audio": "/lib/audio/vocabulaire/meteo/canicule.mp3"}
   ],
   "heureInvitation": [
     {"code": "A", "word": "huit heures", "image": "/lib/images/vocabulaire/heure-horloge/huit-heures.webp"},
@@ -211,7 +225,8 @@
     {"code": "K", "word": "trois heures", "image": "/lib/images/vocabulaire/heure-horloge/trois-heures.webp"},
     {"code": "L", "word": "onze heures", "image": "/lib/images/vocabulaire/heure-horloge/onze-heures.webp"},
     {"code": "M", "word": "quatre heures", "image": "/lib/images/vocabulaire/heure-horloge/quatre-heures.webp"},
-    {"code": "N", "word": "sept heures", "image": "/lib/images/vocabulaire/heure-horloge/sept-heures.webp"}
+    {"code": "N", "word": "sept heures", "image": "/lib/images/vocabulaire/heure-horloge/sept-heures.webp"},
+    {"code": "O", "word": "midi et quart", "image": "/lib/images/vocabulaire/heure-horloge/midi-et-quart.webp", "audio": "/lib/audio/vocabulaire/heure-horloge/midi-et-quart.mp3"}
   ],
   "a1-l03": [
     {"code": "A", "word": "l’invitation", "image": "/lib/images/vocabulaire/ecole-bureau/invitation.webp"},
@@ -226,7 +241,9 @@
     {"code": "J", "word": "la bougie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bougie.webp"},
     {"code": "K", "word": "la décoration de fête", "image": "/lib/images/grammaire/fle/parcours/a2-mot-decoration-de-fete.webp"},
     {"code": "L", "word": "la carte postale", "image": "/lib/images/societe/ce-documents/societe-voisins-ce-carte-postale-vaduz.webp"},
-    {"code": "M", "word": "le bonbon", "image": "/lib/images/vocabulaire/desserts/bonbon.webp"}
+    {"code": "M", "word": "le bonbon", "image": "/lib/images/vocabulaire/desserts/bonbon.webp"},
+    {"code": "N", "word": "le jeu de société", "image": "/lib/images/grammaire/fle/parcours/a2-mot-jeu-de-societe.webp", "audio": "/lib/audio/vocabulaire/loisirs/jeu-de-société.mp3"},
+    {"code": "O", "word": "la promenade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-promenade.webp", "audio": "/lib/audio/vocabulaire/loisirs/promenade.mp3"}
   ],
   "buffet": [
     {"code": "A", "word": "le biscuit", "image": "/lib/images/vocabulaire/desserts/biscuit.webp"},
@@ -241,7 +258,9 @@
     {"code": "J", "word": "la nappe", "image": "/lib/images/vocabulaire/cuisine/nappe.webp"},
     {"code": "K", "word": "les chips", "image": "/lib/images/vocabulaire/aliments/chips.webp"},
     {"code": "L", "word": "la salade de fruits", "image": "/lib/images/vocabulaire/desserts/salade-de-fruits.webp"},
-    {"code": "M", "word": "la pizza", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pizza.webp"}
+    {"code": "M", "word": "la pizza", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pizza.webp"},
+    {"code": "N", "word": "le panier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-panier.webp", "audio": "/lib/audio/vocabulaire/objets/panier.mp3"},
+    {"code": "O", "word": "la portion", "image": "/lib/images/vocabulaire/aliments/portion.webp", "audio": "/lib/audio/vocabulaire/objets/portion.mp3"}
   ],
   "adresse": [
     {"code": "A", "word": "la rue", "image": "/lib/images/vocabulaire/ville/rue.webp"},
@@ -256,7 +275,9 @@
     {"code": "J", "word": "le quartier", "image": "/lib/images/vocabulaire/ville/quartier.webp"},
     {"code": "K", "word": "le hameau", "image": "/lib/images/vocabulaire/ville/hameau.webp"},
     {"code": "L", "word": "le facteur", "image": "/lib/images/vocabulaire/metiers/facteur.webp"},
-    {"code": "M", "word": "le numéro de rue", "image": "/lib/images/grammaire/fle/roles/adresse.webp"}
+    {"code": "M", "word": "le numéro de rue", "image": "/lib/images/grammaire/fle/roles/adresse.webp"},
+    {"code": "N", "word": "le code postal", "image": "/lib/images/grammaire/fle/parcours/a2-mot-enveloppe.webp"},
+    {"code": "O", "word": "la commune", "image": "/lib/images/societe/theorie/demarche-commune.webp", "audio": "/lib/audio/vocabulaire/objets/commune.mp3"}
   ],
   "logements": [
     {"code": "A", "word": "la maison", "image": "/lib/images/vocabulaire/maison/maison.webp"},
@@ -271,7 +292,9 @@
     {"code": "J", "word": "le château", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chateau.webp"},
     {"code": "K", "word": "le bâtiment", "image": "/lib/images/vocabulaire/ville/bâtiment.webp"},
     {"code": "L", "word": "le chalet", "image": "/lib/images/vocabulaire/maison/chalet.webp"},
-    {"code": "M", "word": "la villa", "image": "/lib/images/grammaire/fle/parcours/a2-mot-maison.webp"}
+    {"code": "M", "word": "la villa", "image": "/lib/images/grammaire/fle/parcours/a2-mot-maison.webp"},
+    {"code": "N", "word": "la chaumière", "image": "/lib/images/vocabulaire/maison/chaumière.webp", "audio": "/lib/audio/vocabulaire/maison/chaumière.mp3"},
+    {"code": "O", "word": "l’igloo", "image": "/lib/images/vocabulaire/maison/igloo.webp", "audio": "/lib/audio/vocabulaire/objets/igloo.mp3"}
   ],
   "a1-l04": [
     {"code": "A", "word": "le salon", "image": "/lib/images/vocabulaire/maison/salon.webp"},
@@ -286,7 +309,9 @@
     {"code": "J", "word": "la cave", "image": "/lib/images/vocabulaire/maison/cave.webp"},
     {"code": "K", "word": "le grenier", "image": "/lib/images/vocabulaire/maison/grenier.webp"},
     {"code": "L", "word": "la terrasse", "image": "/lib/images/vocabulaire/ville/terrasse.webp"},
-    {"code": "M", "word": "le toit", "image": "/lib/images/grammaire/fle/parcours/a2-mot-toit.webp"}
+    {"code": "M", "word": "le toit", "image": "/lib/images/grammaire/fle/parcours/a2-mot-toit.webp"},
+    {"code": "N", "word": "la cheminée", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cheminee.webp", "audio": "/lib/audio/vocabulaire/transports/cheminée.mp3"},
+    {"code": "O", "word": "le potager", "image": "/lib/images/grammaire/fle/parcours/a2-mot-potager.webp", "audio": "/lib/audio/vocabulaire/objets/potager.mp3"}
   ],
   "a1-l05": [
     {"code": "A", "word": "le lave-linge", "image": "/lib/images/vocabulaire/electromenager/lave-linge.webp"},
@@ -301,7 +326,9 @@
     {"code": "J", "word": "le ventilateur", "image": "/lib/images/vocabulaire/electromenager/ventilateur.webp"},
     {"code": "K", "word": "le micro-ondes", "image": "/lib/images/vocabulaire/electromenager/micro-ondes.webp"},
     {"code": "L", "word": "le grille-pain", "image": "/lib/images/vocabulaire/electromenager/grille-pain.webp"},
-    {"code": "M", "word": "le chauffe-eau", "image": "/lib/images/vocabulaire/electromenager/chauffe-eau.webp"}
+    {"code": "M", "word": "le chauffe-eau", "image": "/lib/images/vocabulaire/electromenager/chauffe-eau.webp"},
+    {"code": "N", "word": "le four", "image": "/lib/images/grammaire/fle/parcours/a2-mot-four.webp", "audio": "/lib/audio/vocabulaire/electromenager/four.mp3"},
+    {"code": "O", "word": "le mixeur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mixeur.webp", "audio": "/lib/audio/vocabulaire/objets/mixeur.mp3"}
   ],
   "reparateurs": [
     {"code": "A", "word": "la plombière", "image": "/lib/images/vocabulaire/metiers/plombière.webp"},
@@ -316,7 +343,9 @@
     {"code": "J", "word": "un informaticien", "image": "/lib/images/vocabulaire/metiers/informaticien.webp", "audio": "/lib/audio/vocabulaire/metiers/informaticien.mp3", "note": "informaticien / informaticienne"},
     {"code": "K", "word": "le marteau", "image": "/lib/images/vocabulaire/outils/marteau.webp"},
     {"code": "L", "word": "le tournevis", "image": "/lib/images/vocabulaire/outils/tournevis.webp", "audio": "/lib/audio/vocabulaire/objets/tournevis.mp3"},
-    {"code": "M", "word": "la perceuse", "image": "/lib/images/vocabulaire/outils/perceuse.webp", "audio": "/lib/audio/vocabulaire/outils/perceuse.mp3"}
+    {"code": "M", "word": "la perceuse", "image": "/lib/images/vocabulaire/outils/perceuse.webp", "audio": "/lib/audio/vocabulaire/outils/perceuse.mp3"},
+    {"code": "N", "word": "la scie", "image": "/lib/images/vocabulaire/outils/scie.webp", "audio": "/lib/audio/vocabulaire/outils/scie.mp3"},
+    {"code": "O", "word": "l’échelle", "image": "/lib/images/vocabulaire/outils/échelle.webp", "audio": "/lib/audio/vocabulaire/objets/échelle.mp3"}
   ],
   "pannes": [
     {"code": "A", "word": "la panne", "image": "/lib/images/tcf/po/a1/coupure-courant-1.webp", "audio": "/lib/audio/vocabulaire/logement/panne.mp3"},
@@ -331,7 +360,9 @@
     {"code": "J", "word": "l’ampoule", "image": "/lib/images/vocabulaire/objets/ampoule.webp", "audio": "/lib/audio/vocabulaire/objets/ampoule.mp3"},
     {"code": "K", "word": "le tuyau", "image": "/lib/images/vocabulaire/outils/tuyau.webp", "audio": "/lib/audio/vocabulaire/outils/tuyau.mp3"},
     {"code": "L", "word": "la poignée", "image": "/lib/images/vocabulaire/maison/poignée.webp", "audio": "/lib/audio/vocabulaire/maison/poignée.mp3"},
-    {"code": "M", "word": "le thermostat", "image": "/lib/images/vocabulaire/maison/thermostat.webp", "audio": "/lib/audio/vocabulaire/maison/thermostat.mp3"}
+    {"code": "M", "word": "le thermostat", "image": "/lib/images/vocabulaire/maison/thermostat.webp", "audio": "/lib/audio/vocabulaire/maison/thermostat.mp3"},
+    {"code": "N", "word": "le verrou", "image": "/lib/images/vocabulaire/maison/verrou.webp", "audio": "/lib/audio/vocabulaire/objets/verrou.mp3"},
+    {"code": "O", "word": "la charnière", "image": "/lib/images/vocabulaire/maison/charnière.webp", "audio": "/lib/audio/vocabulaire/maison/charnière.mp3"}
   ],
   "a1-l06": [
     {"code": "A", "word": "l’immeuble", "image": "/lib/images/vocabulaire/ville/immeuble.webp", "audio": "/lib/audio/vocabulaire/ville/immeuble.mp3"},
@@ -346,7 +377,9 @@
     {"code": "J", "word": "le volet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-volet.webp", "audio": "/lib/audio/vocabulaire/maison/volet.mp3"},
     {"code": "K", "word": "la façade", "image": "/lib/images/tcf/qcm-audit/cfr/facade-dune-mairie-043c.webp"},
     {"code": "L", "word": "le hall", "image": "/lib/images/maths/reperage/scenes/hall.webp"},
-    {"code": "M", "word": "le digicode", "image": "/lib/images/grammaire/fle/parcours/a2-mot-clavier.webp"}
+    {"code": "M", "word": "le digicode", "image": "/lib/images/grammaire/fle/parcours/a2-mot-clavier.webp"},
+    {"code": "N", "word": "le mur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mur.webp", "audio": "/lib/audio/vocabulaire/objets/mur.mp3"},
+    {"code": "O", "word": "la clôture", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cloture.webp", "audio": "/lib/audio/vocabulaire/objets/clôture.mp3"}
   ],
   "qualites": [
     {"code": "A", "word": "poli", "image": "/lib/images/grammaire/fle/lexique/poli.webp", "audio": "/lib/audio/vocabulaire/lecture/poli.mp3"},
@@ -361,7 +394,9 @@
     {"code": "J", "word": "bonjour", "image": "/lib/images/vocabulaire/actions/bonjour.webp", "audio": "/lib/audio/vocabulaire/presenter/bonjour.mp3"},
     {"code": "K", "word": "le sourire", "image": "/lib/images/grammaire/falc/etre/lea-sourire.webp"},
     {"code": "L", "word": "la colère", "image": "/lib/images/tcf/qcm-audit/cfr/visage-en-colere-107b.webp"},
-    {"code": "M", "word": "se serrer la main", "image": "/lib/images/vocabulaire/actions/se-serrer-la-main.webp", "audio": "/lib/audio/vocabulaire/actions/se-serrer-la-main.mp3"}
+    {"code": "M", "word": "se serrer la main", "image": "/lib/images/vocabulaire/actions/se-serrer-la-main.webp", "audio": "/lib/audio/vocabulaire/actions/se-serrer-la-main.mp3"},
+    {"code": "N", "word": "joyeux", "image": "/lib/images/grammaire/fle/lexique/joyeux.webp", "audio": "/lib/audio/vocabulaire/lecture/joyeux.mp3"},
+    {"code": "O", "word": "méchant", "image": "/lib/images/grammaire/fle/lexique/mechant.webp", "audio": "/lib/audio/vocabulaire/lecture/mechant.mp3"}
   ],
   "voisinage": [
     {"code": "A", "word": "le couloir", "image": "/lib/images/vocabulaire/maison/couloir.webp", "audio": "/lib/audio/vocabulaire/maison/couloir.mp3"},
@@ -376,7 +411,9 @@
     {"code": "J", "word": "l’éponge", "image": "/lib/images/vocabulaire/objets/éponge.webp", "audio": "/lib/audio/vocabulaire/objets/éponge.mp3"},
     {"code": "K", "word": "la serpillière", "image": "/lib/images/maths/grandeurs/choisir-une-unite/serpilliere.webp"},
     {"code": "L", "word": "la pelle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pelle.webp", "audio": "/lib/audio/vocabulaire/objets/pelle.mp3"},
-    {"code": "M", "word": "le recyclage", "image": "/lib/images/vocabulaire/autre/recyclage.webp", "audio": "/lib/audio/vocabulaire/presenter/recyclage.mp3"}
+    {"code": "M", "word": "le recyclage", "image": "/lib/images/vocabulaire/autre/recyclage.webp", "audio": "/lib/audio/vocabulaire/presenter/recyclage.mp3"},
+    {"code": "N", "word": "le ménage", "image": "/lib/images/vocabulaire/maison/ménage.webp", "audio": "/lib/audio/vocabulaire/maison/ménage.mp3"},
+    {"code": "O", "word": "les déchets", "image": "/lib/images/vocabulaire/maison/déchets.webp", "audio": "/lib/audio/vocabulaire/objets/dechets.mp3"}
   ],
   "animaux": [
     {"code": "A", "word": "le chien", "image": "/lib/images/vocabulaire/animaux-ferme-compagnie/chien.webp", "audio": "/lib/audio/vocabulaire/animaux-ferme-compagnie/chien.mp3"},
@@ -391,7 +428,9 @@
     {"code": "J", "word": "la poule", "image": "/lib/images/vocabulaire/animaux-ferme-compagnie/poule.webp", "audio": "/lib/audio/vocabulaire/animaux/poule.mp3"},
     {"code": "K", "word": "le cheval", "image": "/lib/images/vocabulaire/animaux-ferme-compagnie/cheval.webp", "audio": "/lib/audio/vocabulaire/animaux/cheval.mp3"},
     {"code": "L", "word": "le mouton", "image": "/lib/images/vocabulaire/animaux-ferme-compagnie/mouton.webp", "audio": "/lib/audio/vocabulaire/animaux/mouton.mp3"},
-    {"code": "M", "word": "la vache", "image": "/lib/images/vocabulaire/animaux-ferme-compagnie/vache.webp", "audio": "/lib/audio/vocabulaire/animaux/vache.mp3"}
+    {"code": "M", "word": "la vache", "image": "/lib/images/vocabulaire/animaux-ferme-compagnie/vache.webp", "audio": "/lib/audio/vocabulaire/animaux/vache.mp3"},
+    {"code": "N", "word": "la niche", "image": "/lib/images/vocabulaire/animaux-ferme-compagnie/niche.webp", "audio": "/lib/audio/vocabulaire/objets/niche.mp3"},
+    {"code": "O", "word": "l’aquarium", "image": "/lib/images/vocabulaire/objets/aquarium.webp", "audio": "/lib/audio/vocabulaire/objets/aquarium.mp3"}
   ],
   "vieClasse": [
     {"code": "A", "word": "la salle de classe", "image": "/lib/images/vocabulaire/ecole-bureau/salle-de-classe.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/salle-de-classe.mp3"},
@@ -406,7 +445,9 @@
     {"code": "J", "word": "rendre un cahier", "image": "/lib/images/vocabulaire/actions/rendre-un-cahier.webp", "audio": "/lib/audio/vocabulaire/actions/rendre-un-cahier.mp3"},
     {"code": "K", "word": "partager un livre", "image": "/lib/images/vocabulaire/actions/partager-un-livre.webp", "audio": "/lib/audio/vocabulaire/actions/partager-un-livre.mp3"},
     {"code": "L", "word": "arriver en retard", "image": "/lib/images/vocabulaire/actions/arriver-en-retard.webp", "audio": "/lib/audio/vocabulaire/actions/arriver-en-retard.mp3"},
-    {"code": "M", "word": "écouter", "image": "/lib/images/grammaire/theorie/ecouter-la-radio-en-cuisinant.webp"}
+    {"code": "M", "word": "écouter", "image": "/lib/images/grammaire/theorie/ecouter-la-radio-en-cuisinant.webp"},
+    {"code": "N", "word": "aider aux devoirs", "image": "/lib/images/vocabulaire/actions/aider-aux-devoirs.webp", "audio": "/lib/audio/vocabulaire/actions/aider-aux-devoirs.mp3"},
+    {"code": "O", "word": "expliquer un exercice", "image": "/lib/images/vocabulaire/actions/expliquer-un-exercice.webp", "audio": "/lib/audio/vocabulaire/actions/expliquer-un-exercice.mp3"}
   ],
   "a1-l07": [
     {"code": "A", "word": "l’horloge", "image": "/lib/images/vocabulaire/heure-horloge/horloge.webp"},
@@ -421,7 +462,9 @@
     {"code": "J", "word": "la leçon", "image": "/lib/images/vocabulaire/actions/cours-au-tableau-blanc.webp"},
     {"code": "K", "word": "la rentrée", "image": "/lib/images/vocabulaire/actions/rencontre-devant-l-ecole.webp"},
     {"code": "L", "word": "le retard", "image": "/lib/images/grammaire/fle/lexique/retard.webp", "audio": "/lib/audio/vocabulaire/voyage/retard.mp3"},
-    {"code": "M", "word": "la sortie", "image": "/lib/images/vocabulaire/ville/sortie.webp", "audio": "/lib/audio/vocabulaire/ville/sortie.mp3"}
+    {"code": "M", "word": "la sortie", "image": "/lib/images/vocabulaire/ville/sortie.webp", "audio": "/lib/audio/vocabulaire/ville/sortie.mp3"},
+    {"code": "N", "word": "lire l’emploi du temps", "image": "/lib/images/vocabulaire/actions/lire-l-emploi-du-temps.webp", "audio": "/lib/audio/vocabulaire/actions/lire-l-emploi-du-temps.mp3"},
+    {"code": "O", "word": "le cours au tableau blanc", "image": "/lib/images/tcf/catalogue/objets/formes/rectangle-tableau-blanc.webp", "audio": "/lib/audio/vocabulaire/actions/cours-au-tableau-blanc.mp3"}
   ],
   "campus": [
     {"code": "A", "word": "l’école", "image": "/lib/images/vocabulaire/ville/école.webp", "audio": "/lib/audio/vocabulaire/ville/école.mp3"},
@@ -436,7 +479,9 @@
     {"code": "J", "word": "le secrétariat", "image": "/lib/images/tcf/co/bg/secretariat.webp", "audio": "/lib/audio/vocabulaire/ecole/secretariat.mp3"},
     {"code": "K", "word": "la salle de sport", "image": "/lib/images/grammaire/fle/parcours/a2-mot-salle-de-sport.webp", "audio": "/lib/audio/vocabulaire/ville/salle-de-sport.mp3"},
     {"code": "L", "word": "le laboratoire", "image": "/lib/images/vocabulaire/sante/blouse-de-laboratoire.webp"},
-    {"code": "M", "word": "le préau", "image": "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-preau-03.webp"}
+    {"code": "M", "word": "le préau", "image": "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-preau-03.webp"},
+    {"code": "N", "word": "chercher une salle", "image": "/lib/images/vocabulaire/actions/chercher-une-salle.webp", "audio": "/lib/audio/vocabulaire/actions/chercher-une-salle.mp3"},
+    {"code": "O", "word": "demander à l’accueil", "image": "/lib/images/vocabulaire/actions/demander-a-l-accueil.webp", "audio": "/lib/audio/vocabulaire/actions/demander-a-l-accueil.mp3"}
   ],
   "materiel": [
     {"code": "A", "word": "la trousse", "image": "/lib/images/grammaire/fle/lexique/trousse.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/trousse.mp3"},
@@ -451,7 +496,9 @@
     {"code": "J", "word": "la règle", "image": "/lib/images/vocabulaire/ecole-bureau/règle.webp", "audio": "/lib/audio/vocabulaire/ecole/regle.mp3"},
     {"code": "K", "word": "le taille-crayon", "image": "/lib/images/vocabulaire/ecole-bureau/taille-crayon.webp"},
     {"code": "L", "word": "les ciseaux", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ciseaux.webp", "audio": "/lib/audio/vocabulaire/nourriture/ciseaux.mp3"},
-    {"code": "M", "word": "la colle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-colle.webp"}
+    {"code": "M", "word": "la colle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-colle.webp"},
+    {"code": "N", "word": "le cartable", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cartable.webp", "audio": "/lib/audio/vocabulaire/ecole/cartable.mp3"},
+    {"code": "O", "word": "le feutre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-feutre.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/feutre.mp3"}
   ],
   "devoirs": [
     {"code": "A", "word": "les devoirs", "image": "/lib/images/grammaire/fle/lexique/devoirs.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/devoirs.mp3"},
@@ -466,7 +513,9 @@
     {"code": "J", "word": "l’exercice", "image": "/lib/images/vocabulaire/ecole-bureau/exercice.webp", "audio": "/lib/audio/vocabulaire/objets/exercice.mp3"},
     {"code": "K", "word": "le brouillon", "image": "/lib/images/vocabulaire/ecole-bureau/brouillon.webp", "audio": "/lib/audio/vocabulaire/objets/brouillon.mp3"},
     {"code": "L", "word": "l’exemple", "image": "/lib/images/vocabulaire/ecole-bureau/exemple.webp", "audio": "/lib/audio/vocabulaire/objets/exemple.mp3"},
-    {"code": "M", "word": "l’encyclopédie", "image": "/lib/images/vocabulaire/ecole-bureau/encyclopédie.webp", "audio": "/lib/audio/vocabulaire/objets/encyclopédie.mp3"}
+    {"code": "M", "word": "l’encyclopédie", "image": "/lib/images/vocabulaire/ecole-bureau/encyclopédie.webp", "audio": "/lib/audio/vocabulaire/objets/encyclopédie.mp3"},
+    {"code": "N", "word": "la lecture", "image": "/lib/images/grammaire/fle/parcours/a2-mot-lecture.webp", "audio": "/lib/audio/vocabulaire/loisirs/lecture.mp3"},
+    {"code": "O", "word": "le roman", "image": "/lib/images/vocabulaire/ecole-bureau/roman.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/roman.mp3"}
   ],
   "inscription": [
     {"code": "A", "word": "le formulaire", "image": "/lib/images/grammaire/fle/parcours/a2-mot-formulaire.webp", "audio": "/lib/audio/vocabulaire/argent-administration/formulaire.mp3"},
@@ -481,7 +530,9 @@
     {"code": "J", "word": "le porte-documents", "image": "/lib/images/vocabulaire/ecole-bureau/porte-documents.webp", "audio": "/lib/audio/vocabulaire/objets/porte-documents.mp3"},
     {"code": "K", "word": "signer", "image": "/lib/images/vocabulaire/actions/signer.webp", "audio": "/lib/audio/vocabulaire/objets/signer.mp3"},
     {"code": "L", "word": "s’inscrire au guichet", "image": "/lib/images/vocabulaire/actions/s-inscrire-au-guichet.webp", "audio": "/lib/audio/vocabulaire/actions/s-inscrire-au-guichet.mp3"},
-    {"code": "M", "word": "la carte de bibliothèque", "image": "/lib/images/tcf/qcm-audit/cfr/carte-de-bibliotheque-051b.webp"}
+    {"code": "M", "word": "la carte de bibliothèque", "image": "/lib/images/tcf/qcm-audit/cfr/carte-de-bibliotheque-051b.webp"},
+    {"code": "N", "word": "le guichet de commune", "image": "/lib/images/vocabulaire/ville/guichet-de-commune.webp", "audio": "/lib/audio/vocabulaire/ville/guichet-de-commune.mp3"},
+    {"code": "O", "word": "le dossier administratif", "image": "/lib/images/vocabulaire/argent-administration/dossier-administratif.webp", "audio": "/lib/audio/vocabulaire/argent-administration/dossier-administratif.mp3"}
   ],
   "tempsJournee": [
     {"code": "A", "word": "le matin", "image": "/lib/images/vocabulaire/temps-calendrier/matin.webp", "audio": "/lib/audio/vocabulaire/temps-calendrier/matin.mp3"},
@@ -496,7 +547,9 @@
     {"code": "J", "word": "le crépuscule", "image": "/lib/images/tcf/qcm-audit/cfr/elephants-dans-un-parc-au-crepuscule-052b.webp"},
     {"code": "K", "word": "le déjeuner", "image": "/lib/images/vocabulaire/aliments/déjeuner.webp", "audio": "/lib/audio/vocabulaire/presenter/déjeuner.mp3"},
     {"code": "L", "word": "le dîner", "image": "/lib/images/vocabulaire/aliments/dîner.webp", "audio": "/lib/audio/vocabulaire/aliments/dîner.mp3"},
-    {"code": "M", "word": "le goûter", "image": "/lib/images/grammaire/fle/lexique/gouter.webp", "audio": "/lib/audio/vocabulaire/nourriture/gouter.mp3"}
+    {"code": "M", "word": "le goûter", "image": "/lib/images/grammaire/fle/lexique/gouter.webp", "audio": "/lib/audio/vocabulaire/nourriture/gouter.mp3"},
+    {"code": "N", "word": "le ciel", "image": "/lib/images/grammaire/fle/parcours/a2-mot-nuage.webp", "audio": "/lib/audio/vocabulaire/journee/ciel.mp3"},
+    {"code": "O", "word": "la lumière", "image": "/lib/images/vocabulaire/maison/lumière.webp", "audio": "/lib/audio/vocabulaire/maison/lumière.mp3"}
   ],
   "rituels": [
     {"code": "A", "word": "le réveil", "image": "/lib/images/vocabulaire/objets/réveil.webp", "audio": "/lib/audio/vocabulaire/journee/réveil.mp3"},
@@ -511,7 +564,9 @@
     {"code": "J", "word": "le fil dentaire", "image": "/lib/images/vocabulaire/hygiene/fil-dentaire.webp"},
     {"code": "K", "word": "la baignoire", "image": "/lib/images/vocabulaire/hygiene/baignoire.webp", "audio": "/lib/audio/vocabulaire/couleurs/baignoire.mp3"},
     {"code": "L", "word": "le sèche-cheveux", "image": "/lib/images/vocabulaire/hygiene/sèche-cheveux.webp", "audio": "/lib/audio/vocabulaire/objets/sèche-cheveux.mp3"},
-    {"code": "M", "word": "ronfler", "image": "/lib/images/vocabulaire/actions/ronfler.webp"}
+    {"code": "M", "word": "ronfler", "image": "/lib/images/vocabulaire/actions/ronfler.webp"},
+    {"code": "N", "word": "les chaussons", "image": "/lib/images/vocabulaire/vetements/chaussons.webp", "audio": "/lib/audio/vocabulaire/vetements/chaussons.mp3"},
+    {"code": "O", "word": "le matelas", "image": "/lib/images/vocabulaire/maison/matelas.webp", "audio": "/lib/audio/vocabulaire/lecture/matelas.mp3"}
   ],
   "a1-l08": [
     {"code": "A", "word": "la douche", "image": "/lib/images/vocabulaire/hygiene/douche.webp", "audio": "/lib/audio/vocabulaire/objets/douche.mp3"},
@@ -526,7 +581,9 @@
     {"code": "J", "word": "la pince à épiler", "image": "/lib/images/vocabulaire/hygiene/pince-à-épiler.webp", "audio": "/lib/audio/vocabulaire/hygiene/pince-à-épiler.mp3"},
     {"code": "K", "word": "le peignoir", "image": "/lib/images/vocabulaire/vetements/peignoir.webp", "audio": "/lib/audio/vocabulaire/vetements/peignoir.mp3"},
     {"code": "L", "word": "le coupe-ongles", "image": "/lib/images/vocabulaire/hygiene/coupe-ongles.webp", "audio": "/lib/audio/vocabulaire/hygiene/coupe-ongles.mp3"},
-    {"code": "M", "word": "la lotion", "image": "/lib/images/vocabulaire/hygiene/lotion.webp"}
+    {"code": "M", "word": "la lotion", "image": "/lib/images/vocabulaire/hygiene/lotion.webp"},
+    {"code": "N", "word": "le cintre", "image": "/lib/images/vocabulaire/vetements/cintre.webp", "audio": "/lib/audio/vocabulaire/vetements/cintre.mp3"},
+    {"code": "O", "word": "le chemisier", "image": "/lib/images/vocabulaire/vetements/chemisier.webp", "audio": "/lib/audio/vocabulaire/vetements/chemisier.mp3"}
   ],
   "troisRepas": [
     {"code": "A", "word": "le petit déjeuner", "image": "/lib/images/vocabulaire/aliments/petit-dejeuner.webp", "audio": "/lib/audio/vocabulaire/aliments/petit-dejeuner.mp3"},
@@ -541,7 +598,9 @@
     {"code": "J", "word": "les céréales", "image": "/lib/images/vocabulaire/aliments/céréales.webp", "audio": "/lib/audio/vocabulaire/aliments/céréales.mp3"},
     {"code": "K", "word": "les pâtes", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pates.webp"},
     {"code": "L", "word": "le poulet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-poulet.webp", "audio": "/lib/audio/vocabulaire/animaux/poulet.mp3"},
-    {"code": "M", "word": "la viande", "image": "/lib/images/vocabulaire/aliments/viande.webp", "audio": "/lib/audio/vocabulaire/nourriture/viande.mp3"}
+    {"code": "M", "word": "la viande", "image": "/lib/images/vocabulaire/aliments/viande.webp", "audio": "/lib/audio/vocabulaire/nourriture/viande.mp3"},
+    {"code": "N", "word": "le saumon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-saumon.webp", "audio": "/lib/audio/vocabulaire/aliments/saumon.mp3"},
+    {"code": "O", "word": "la fondue", "image": "/lib/images/vocabulaire/aliments/fondue.webp", "audio": "/lib/audio/vocabulaire/objets/fondue.mp3"}
   ],
   "quotidien": [
     {"code": "A", "word": "marcher", "image": "/lib/images/vocabulaire/actions/marcher.webp", "audio": "/lib/audio/vocabulaire/actions/marcher.mp3"},
@@ -556,7 +615,9 @@
     {"code": "J", "word": "écrire", "image": "/lib/images/vocabulaire/actions/ecrire.webp", "audio": "/lib/audio/vocabulaire/actions/ecrire.mp3"},
     {"code": "K", "word": "faire du vélo", "image": "/lib/images/vocabulaire/actions/faire-du-velo.webp"},
     {"code": "L", "word": "rentrer à pied", "image": "/lib/images/vocabulaire/actions/rentrer-a-pied.webp", "audio": "/lib/audio/vocabulaire/actions/rentrer-a-pied.mp3"},
-    {"code": "M", "word": "lire dans un fauteuil", "image": "/lib/images/vocabulaire/actions/lire-dans-un-fauteuil.webp", "audio": "/lib/audio/vocabulaire/actions/lire-dans-un-fauteuil.mp3"}
+    {"code": "M", "word": "lire dans un fauteuil", "image": "/lib/images/vocabulaire/actions/lire-dans-un-fauteuil.webp", "audio": "/lib/audio/vocabulaire/actions/lire-dans-un-fauteuil.mp3"},
+    {"code": "N", "word": "aller à la bibliothèque", "image": "/lib/images/vocabulaire/actions/aller-a-la-bibliotheque.webp", "audio": "/lib/audio/vocabulaire/actions/aller-a-la-bibliotheque.mp3"},
+    {"code": "O", "word": "aller à la piscine", "image": "/lib/images/vocabulaire/actions/aller-a-la-piscine.webp", "audio": "/lib/audio/vocabulaire/actions/aller-a-la-piscine.mp3"}
   ],
   "outilsBureau": [
     {"code": "A", "word": "l’ordinateur portable", "image": "/lib/images/grammaire/fle/lexique/ordinateur-portable.webp", "audio": "/lib/audio/vocabulaire/technologie/ordinateur-portable.mp3"},
@@ -571,7 +632,9 @@
     {"code": "J", "word": "le trombone", "image": "/lib/images/tcf/catalogue/objets/ecole/trombone.webp"},
     {"code": "K", "word": "la tablette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tablette.webp", "audio": "/lib/audio/vocabulaire/objets/tablette.mp3"},
     {"code": "L", "word": "le câble", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cable.webp", "audio": "/lib/audio/vocabulaire/technologie/câble.mp3"},
-    {"code": "M", "word": "la perforatrice", "image": "/lib/images/vocabulaire/ecole-bureau/perforatrice.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/perforatrice.mp3"}
+    {"code": "M", "word": "la perforatrice", "image": "/lib/images/vocabulaire/ecole-bureau/perforatrice.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/perforatrice.mp3"},
+    {"code": "N", "word": "la télécommande", "image": "/lib/images/grammaire/fle/parcours/a2-mot-telecommande.webp", "audio": "/lib/audio/vocabulaire/objets/télécommande.mp3"},
+    {"code": "O", "word": "le chargeur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chargeur.webp", "audio": "/lib/audio/vocabulaire/objets/chargeur.mp3"}
   ],
   "a1-l09": [
     {"code": "A", "word": "gentil", "image": "/lib/images/grammaire/fle/lexique/gentil.webp", "audio": "/lib/audio/vocabulaire/lecture/gentil.mp3"},
@@ -586,7 +649,9 @@
     {"code": "J", "word": "le groupe", "image": "/lib/images/vocabulaire/actions/groupe-d-etudiants.webp", "audio": "/lib/audio/vocabulaire/objets/groupe.mp3"},
     {"code": "K", "word": "l’équipe", "image": "/lib/images/vocabulaire/sports/équipe.webp"},
     {"code": "L", "word": "la pause-café", "image": "/lib/images/tcf/po/a1/pause-cafe-travail-1.webp"},
-    {"code": "M", "word": "la discussion", "image": "/lib/images/vocabulaire/actions/discuter-entre-amies.webp"}
+    {"code": "M", "word": "la discussion", "image": "/lib/images/vocabulaire/actions/discuter-entre-amies.webp"},
+    {"code": "N", "word": "paresseux", "image": "/lib/images/grammaire/fle/lexique/paresseux.webp", "audio": "/lib/audio/vocabulaire/lecture/paresseux.mp3"},
+    {"code": "O", "word": "discuter entre amies", "image": "/lib/images/vocabulaire/actions/discuter-assises.webp", "audio": "/lib/audio/vocabulaire/actions/discuter-entre-amies.mp3"}
   ],
   "entreprise": [
     {"code": "A", "word": "la réunion", "image": "/lib/images/grammaire/fle/lexique/reunion.webp", "audio": "/lib/audio/vocabulaire/actions/reunion.mp3"},
@@ -601,7 +666,9 @@
     {"code": "J", "word": "l’atelier", "image": "/lib/images/maths/reperage/scenes/atelier.webp"},
     {"code": "K", "word": "l’étagère", "image": "/lib/images/grammaire/fle/parcours/a2-mot-etagere.webp", "audio": "/lib/audio/vocabulaire/maison/etagere.mp3"},
     {"code": "L", "word": "le téléphone", "image": "/lib/images/grammaire/fle/parcours/a2-mot-telephone.webp", "audio": "/lib/audio/vocabulaire/objets/téléphone.mp3"},
-    {"code": "M", "word": "le tableau", "image": "/lib/images/vocabulaire/ecole-bureau/tableau.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/tableau.mp3"}
+    {"code": "M", "word": "le tableau", "image": "/lib/images/vocabulaire/ecole-bureau/tableau.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/tableau.mp3"},
+    {"code": "N", "word": "la candidature", "image": "/lib/images/grammaire/fle/parcours/a2-l22.webp"},
+    {"code": "O", "word": "le contrat", "image": "/lib/images/tcf/qcm-audit/grammaire-entretien-signer-contrat.webp"}
   ],
   "a1-l10": [
     {"code": "A", "word": "la veste", "image": "/lib/images/grammaire/fle/parcours/a2-mot-veste.webp", "audio": "/lib/audio/vocabulaire/vetements/veste.mp3"},
@@ -616,7 +683,9 @@
     {"code": "J", "word": "le jean", "image": "/lib/images/vocabulaire/vetements/jean.webp", "audio": "/lib/audio/vocabulaire/vetements/jean.mp3"},
     {"code": "K", "word": "les soldes", "image": "/lib/images/vocabulaire/actions/soldes-de-chaussures.webp"},
     {"code": "L", "word": "le prix", "image": "/lib/images/grammaire/fle/parcours/a2-mot-prix.webp", "audio": "/lib/audio/vocabulaire/achats/prix.mp3"},
-    {"code": "M", "word": "l’étiquette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-etiquette.webp", "audio": "/lib/audio/vocabulaire/objets/étiquette.mp3"}
+    {"code": "M", "word": "l’étiquette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-etiquette.webp", "audio": "/lib/audio/vocabulaire/objets/étiquette.mp3"},
+    {"code": "N", "word": "le collant", "image": "/lib/images/vocabulaire/vetements/collant.webp", "audio": "/lib/audio/vocabulaire/vetements/collant.mp3"},
+    {"code": "O", "word": "le gilet", "image": "/lib/images/vocabulaire/vetements/gilet.webp"}
   ],
   "cadeaux": [
     {"code": "A", "word": "la montre", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/montre.webp", "audio": "/lib/audio/vocabulaire/accessoires/montre.mp3"},
@@ -631,7 +700,9 @@
     {"code": "J", "word": "le vase", "image": "/lib/images/grammaire/fle/parcours/a2-mot-vase.webp", "audio": "/lib/audio/vocabulaire/objets/vase.mp3"},
     {"code": "K", "word": "le portefeuille", "image": "/lib/images/vocabulaire/argent-administration/portefeuille.webp", "audio": "/lib/audio/vocabulaire/argent-administration/portefeuille.mp3"},
     {"code": "L", "word": "le jouet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-jouet.webp"},
-    {"code": "M", "word": "la peluche", "image": "/lib/images/vocabulaire/loisirs/peluche.webp", "audio": "/lib/audio/vocabulaire/objets/peluche.mp3"}
+    {"code": "M", "word": "la peluche", "image": "/lib/images/vocabulaire/loisirs/peluche.webp", "audio": "/lib/audio/vocabulaire/objets/peluche.mp3"},
+    {"code": "N", "word": "le bijou", "image": "/lib/images/vocabulaire/accessoires/bijou.webp", "audio": "/lib/audio/vocabulaire/vetements/bijou.mp3"},
+    {"code": "O", "word": "la poupée", "image": "/lib/images/vocabulaire/loisirs/poupée.webp", "audio": "/lib/audio/vocabulaire/objets/poupée.mp3"}
   ],
   "couleurs": [
     {"code": "A", "word": "rouge", "image": "/lib/images/grammaire/fle/lexique/rouge.webp", "audio": "/lib/audio/vocabulaire/couleurs/rouge.mp3"},
@@ -646,7 +717,9 @@
     {"code": "J", "word": "beige", "image": "/lib/images/vocabulaire/couleurs/beige.webp", "audio": "/lib/audio/vocabulaire/couleurs/beige.mp3"},
     {"code": "K", "word": "marron", "image": "/lib/images/vocabulaire/couleurs/marron.webp", "audio": "/lib/audio/vocabulaire/couleurs/marron.mp3"},
     {"code": "L", "word": "turquoise", "image": "/lib/images/vocabulaire/couleurs/turquoise.webp", "audio": "/lib/audio/vocabulaire/couleurs/turquoise.mp3"},
-    {"code": "M", "word": "kaki", "image": "/lib/images/vocabulaire/couleurs/kaki.webp"}
+    {"code": "M", "word": "kaki", "image": "/lib/images/vocabulaire/couleurs/kaki.webp"},
+    {"code": "N", "word": "bordeaux", "image": "/lib/images/vocabulaire/couleurs/bordeaux.webp", "audio": "/lib/audio/vocabulaire/nourriture/bordeaux.mp3"},
+    {"code": "O", "word": "azur", "image": "/lib/images/vocabulaire/couleurs/azur.webp", "audio": "/lib/audio/vocabulaire/objets/azur.mp3"}
   ],
   "accessoires": [
     {"code": "A", "word": "le sac à main", "image": "/lib/images/grammaire/fle/lexique/sac-a-main.webp", "audio": "/lib/audio/vocabulaire/accessoires/sac-a-main.mp3"},
@@ -661,7 +734,9 @@
     {"code": "J", "word": "la sacoche", "image": "/lib/images/tcf/qcm-audit/grammaire-arriver-au-travail.webp"},
     {"code": "K", "word": "la pochette de soirée", "image": "/lib/images/tcf/catalogue/quotidien/accessoires/pochette-de-soiree.webp"},
     {"code": "L", "word": "les sandales", "image": "/lib/images/vocabulaire/vetements/sandales.webp", "audio": "/lib/audio/vocabulaire/vetements/sandales.mp3"},
-    {"code": "M", "word": "les bottes", "image": "/lib/images/vocabulaire/vetements/bottes.webp", "audio": "/lib/audio/vocabulaire/vetements/bottes.mp3"}
+    {"code": "M", "word": "les bottes", "image": "/lib/images/vocabulaire/vetements/bottes.webp", "audio": "/lib/audio/vocabulaire/vetements/bottes.mp3"},
+    {"code": "N", "word": "la barrette", "image": "/lib/images/vocabulaire/accessoires/barrette.webp", "audio": "/lib/audio/vocabulaire/accessoires/barrette.mp3"},
+    {"code": "O", "word": "le béret", "image": "/lib/images/vocabulaire/vetements/béret.webp", "audio": "/lib/audio/vocabulaire/vetements/béret.mp3"}
   ],
   "matieres": [
     {"code": "A", "word": "le coton", "image": "/lib/images/grammaire/fle/lexique/coton.webp", "audio": "/lib/audio/vocabulaire/materiaux/coton.mp3"},
@@ -676,7 +751,9 @@
     {"code": "J", "word": "le tissu", "image": "/lib/images/vocabulaire/materiaux/tissu.webp", "audio": "/lib/audio/vocabulaire/objets/tissu.mp3"},
     {"code": "K", "word": "le plastique", "image": "/lib/images/vocabulaire/materiaux/plastique.webp", "audio": "/lib/audio/vocabulaire/vetements/plastique.mp3"},
     {"code": "L", "word": "la dentelle", "image": "/lib/images/vocabulaire/materiaux/dentelle.webp", "audio": "/lib/audio/vocabulaire/sante/dentelle.mp3"},
-    {"code": "M", "word": "le satin", "image": "/lib/images/vocabulaire/materiaux/satin.webp", "audio": "/lib/audio/vocabulaire/objets/satin.mp3"}
+    {"code": "M", "word": "le satin", "image": "/lib/images/vocabulaire/materiaux/satin.webp", "audio": "/lib/audio/vocabulaire/objets/satin.mp3"},
+    {"code": "N", "word": "le bois", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bois.webp", "audio": "/lib/audio/vocabulaire/materiaux/bois.mp3"},
+    {"code": "O", "word": "le métal", "image": "/lib/images/vocabulaire/materiaux/metal.webp", "audio": "/lib/audio/vocabulaire/vetements/metal.mp3"}
   ],
   "tenue": [
     {"code": "A", "word": "le pull", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pull.webp"},
@@ -691,7 +768,9 @@
     {"code": "J", "word": "les chaussettes", "image": "/lib/images/vocabulaire/vetements/chaussettes.webp", "audio": "/lib/audio/vocabulaire/vetements/chaussettes.mp3"},
     {"code": "K", "word": "le maillot de bain", "image": "/lib/images/grammaire/fle/parcours/a2-mot-maillot-de-bain.webp", "audio": "/lib/audio/vocabulaire/vetements/maillot-de-bain.mp3"},
     {"code": "L", "word": "le survêtement", "image": "/lib/images/vocabulaire/vetements/survêtement.webp", "audio": "/lib/audio/vocabulaire/vetements/survêtement.mp3"},
-    {"code": "M", "word": "le costume", "image": "/lib/images/vocabulaire/vetements/costume.webp", "audio": "/lib/audio/vocabulaire/objets/costume.mp3"}
+    {"code": "M", "word": "le costume", "image": "/lib/images/vocabulaire/vetements/costume.webp", "audio": "/lib/audio/vocabulaire/objets/costume.mp3"},
+    {"code": "N", "word": "la doudoune", "image": "/lib/images/vocabulaire/vetements/doudoune.webp", "audio": "/lib/audio/vocabulaire/vetements/doudoune.mp3"},
+    {"code": "O", "word": "le caleçon", "image": "/lib/images/vocabulaire/vetements/caleçon.webp", "audio": "/lib/audio/vocabulaire/vetements/caleçon.mp3"}
   ],
   "a1-l11": [
     {"code": "A", "word": "le menu", "image": "/lib/images/grammaire/fle/parcours/a2-mot-menu.webp", "audio": "/lib/audio/vocabulaire/aliments/menu.mp3"},
@@ -706,7 +785,9 @@
     {"code": "J", "word": "le gratin", "image": "/lib/images/vocabulaire/aliments/gratin.webp", "audio": "/lib/audio/vocabulaire/objets/gratin.mp3"},
     {"code": "K", "word": "les frites", "image": "/lib/images/grammaire/fle/parcours/a2-mot-frites.webp", "audio": "/lib/audio/vocabulaire/objets/frites.mp3"},
     {"code": "L", "word": "la salade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-salade.webp", "audio": "/lib/audio/vocabulaire/legumes/salade.mp3"},
-    {"code": "M", "word": "la purée", "image": "/lib/images/vocabulaire/aliments/purée.webp", "audio": "/lib/audio/vocabulaire/objets/purée.mp3"}
+    {"code": "M", "word": "la purée", "image": "/lib/images/vocabulaire/aliments/purée.webp", "audio": "/lib/audio/vocabulaire/objets/purée.mp3"},
+    {"code": "N", "word": "le champignon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-champignon.webp", "audio": "/lib/audio/vocabulaire/legumes/champignon.mp3"},
+    {"code": "O", "word": "le brocoli", "image": "/lib/images/grammaire/fle/parcours/a2-mot-brocoli.webp", "audio": "/lib/audio/vocabulaire/legumes/brocoli.mp3"}
   ],
   "boissons": [
     {"code": "A", "word": "l’eau gazeuse", "image": "/lib/images/grammaire/fle/parcours/a2-mot-eau-gazeuse.webp", "audio": "/lib/audio/vocabulaire/boissons/eau-gazeuse.mp3"},
@@ -721,6 +802,9 @@
     {"code": "J", "word": "la citronnade", "image": "/lib/images/vocabulaire/boissons/citronnade.webp", "audio": "/lib/audio/vocabulaire/objets/citronnade.mp3"},
     {"code": "K", "word": "le soda", "image": "/lib/images/vocabulaire/boissons/soda.webp", "audio": "/lib/audio/vocabulaire/objets/soda.mp3"},
     {"code": "L", "word": "l’infusion", "image": "/lib/images/vocabulaire/boissons/infusion.webp", "audio": "/lib/audio/vocabulaire/objets/infusion.mp3"},
+    {"code": "N", "word": "le smoothie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-smoothie.webp", "audio": "/lib/audio/vocabulaire/objets/smoothie.mp3"},
+    {"code": "O", "word": "la tisane", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tisane.webp", "audio": "/lib/audio/vocabulaire/objets/tisane.mp3"},
+    {"code": "P", "word": "le jus", "image": "/lib/images/vocabulaire/boissons/jus.webp", "audio": "/lib/audio/vocabulaire/objets/jus.mp3"},
     {"code": "M", "word": "l’eau", "image": "/lib/images/vocabulaire/boissons/eau.webp", "audio": "/lib/audio/vocabulaire/nourriture/eau.mp3"}
   ],
   "marche": [
@@ -736,7 +820,9 @@
     {"code": "J", "word": "l’orange", "image": "/lib/images/grammaire/fle/parcours/a2-mot-orange.webp", "audio": "/lib/audio/vocabulaire/fruits/orange.mp3"},
     {"code": "K", "word": "l’aubergine", "image": "/lib/images/grammaire/fle/parcours/a2-mot-aubergine.webp", "audio": "/lib/audio/vocabulaire/legumes/aubergine.mp3"},
     {"code": "L", "word": "la cerise", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cerise.webp", "audio": "/lib/audio/vocabulaire/fruits/cerise.mp3"},
-    {"code": "M", "word": "l’ananas", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ananas.webp", "audio": "/lib/audio/vocabulaire/fruits/ananas.mp3"}
+    {"code": "M", "word": "l’ananas", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ananas.webp", "audio": "/lib/audio/vocabulaire/fruits/ananas.mp3"},
+    {"code": "N", "word": "le poivron", "image": "/lib/images/grammaire/fle/parcours/a2-mot-poivron.webp", "audio": "/lib/audio/vocabulaire/legumes/poivron.mp3"},
+    {"code": "O", "word": "le radis", "image": "/lib/images/grammaire/fle/parcours/a2-mot-radis.webp", "audio": "/lib/audio/vocabulaire/legumes/radis.mp3"}
   ],
   "a1-l12": [
     {"code": "A", "word": "le pain", "image": "/lib/images/grammaire/fle/lexique/pain.webp", "audio": "/lib/audio/vocabulaire/aliments/pain.mp3"},
@@ -751,7 +837,9 @@
     {"code": "J", "word": "le wrap", "image": "/lib/images/vocabulaire/aliments/wrap.webp"},
     {"code": "K", "word": "le cornichon", "image": "/lib/images/vocabulaire/legumes/cornichon.webp", "audio": "/lib/audio/vocabulaire/objets/cornichon.mp3"},
     {"code": "L", "word": "le ketchup", "image": "/lib/images/vocabulaire/aliments/ketchup.webp", "audio": "/lib/audio/vocabulaire/objets/ketchup.mp3"},
-    {"code": "M", "word": "la tranche", "image": "/lib/images/vocabulaire/autre/tranche.webp", "audio": "/lib/audio/vocabulaire/nourriture/tranche.mp3"}
+    {"code": "M", "word": "la tranche", "image": "/lib/images/vocabulaire/autre/tranche.webp", "audio": "/lib/audio/vocabulaire/nourriture/tranche.mp3"},
+    {"code": "N", "word": "le kebab", "image": "/lib/images/vocabulaire/aliments/kebab.webp", "audio": "/lib/audio/vocabulaire/aliments/kebab.mp3"},
+    {"code": "O", "word": "le chorizo", "image": "/lib/images/vocabulaire/aliments/chorizo.webp", "audio": "/lib/audio/vocabulaire/nourriture/chorizo.mp3"}
   ],
   "viennoiseries": [
     {"code": "A", "word": "le croissant", "image": "/lib/images/grammaire/fle/lexique/croissant.webp", "audio": "/lib/audio/vocabulaire/aliments/croissant.mp3"},
@@ -766,7 +854,9 @@
     {"code": "J", "word": "le miel", "image": "/lib/images/grammaire/fle/parcours/a2-mot-miel.webp", "audio": "/lib/audio/vocabulaire/objets/miel.mp3"},
     {"code": "K", "word": "le chausson aux pommes", "image": "/lib/images/grammaire/fle/lexique/chausson.webp"},
     {"code": "L", "word": "le donut", "image": "/lib/images/vocabulaire/desserts/donut.webp", "audio": "/lib/audio/vocabulaire/animaux/donut.mp3"},
-    {"code": "M", "word": "la galette", "image": "/lib/images/vocabulaire/desserts/galette.webp"}
+    {"code": "M", "word": "la galette", "image": "/lib/images/vocabulaire/desserts/galette.webp"},
+    {"code": "N", "word": "l’avoine", "image": "/lib/images/vocabulaire/aliments/avoine.webp", "audio": "/lib/audio/vocabulaire/objets/avoine.mp3"},
+    {"code": "O", "word": "la vanille", "image": "/lib/images/vocabulaire/epices-herbes/vanille.webp", "audio": "/lib/audio/vocabulaire/objets/vanille.mp3"}
   ],
   "patisseries": [
     {"code": "A", "word": "la tarte", "image": "/lib/images/grammaire/fle/lexique/tarte.webp", "audio": "/lib/audio/vocabulaire/desserts/tarte.mp3"},
@@ -781,7 +871,9 @@
     {"code": "J", "word": "le tiramisu", "image": "/lib/images/vocabulaire/desserts/tiramisu.webp", "audio": "/lib/audio/vocabulaire/objets/tiramisu.mp3"},
     {"code": "K", "word": "la glace", "image": "/lib/images/vocabulaire/desserts/glace.webp", "audio": "/lib/audio/vocabulaire/nature/glace.mp3"},
     {"code": "L", "word": "le brownie", "image": "/lib/images/vocabulaire/desserts/brownie.webp"},
-    {"code": "M", "word": "le cookie", "image": "/lib/images/vocabulaire/desserts/cookie.webp", "audio": "/lib/audio/vocabulaire/animaux/cookie.mp3"}
+    {"code": "M", "word": "le cookie", "image": "/lib/images/vocabulaire/desserts/cookie.webp", "audio": "/lib/audio/vocabulaire/animaux/cookie.mp3"},
+    {"code": "N", "word": "le nougat", "image": "/lib/images/vocabulaire/desserts/nougat.webp", "audio": "/lib/audio/vocabulaire/objets/nougat.mp3"},
+    {"code": "O", "word": "le cupcake", "image": "/lib/images/vocabulaire/desserts/cupcake.webp", "audio": "/lib/audio/vocabulaire/animaux/cupcake.mp3"}
   ],
   "recette": [
     {"code": "A", "word": "la farine", "image": "/lib/images/grammaire/fle/parcours/a2-mot-farine.webp", "audio": "/lib/audio/vocabulaire/aliments/farine.mp3"},
@@ -796,7 +888,9 @@
     {"code": "J", "word": "l’huile", "image": "/lib/images/vocabulaire/aliments/huile.webp"},
     {"code": "K", "word": "le sel", "image": "/lib/images/vocabulaire/epices-herbes/sel.webp", "audio": "/lib/audio/vocabulaire/nourriture/sel.mp3"},
     {"code": "L", "word": "le poivre", "image": "/lib/images/vocabulaire/epices-herbes/poivre.webp", "audio": "/lib/audio/vocabulaire/nourriture/poivre.mp3"},
-    {"code": "M", "word": "la casserole", "image": "/lib/images/grammaire/fle/parcours/a2-mot-casserole.webp", "audio": "/lib/audio/vocabulaire/cuisine/casserole.mp3"}
+    {"code": "M", "word": "la casserole", "image": "/lib/images/grammaire/fle/parcours/a2-mot-casserole.webp", "audio": "/lib/audio/vocabulaire/cuisine/casserole.mp3"},
+    {"code": "N", "word": "la spatule", "image": "/lib/images/grammaire/fle/parcours/a2-mot-spatule.webp", "audio": "/lib/audio/vocabulaire/cuisine/spatule.mp3"},
+    {"code": "O", "word": "le tablier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tablier.webp", "audio": "/lib/audio/vocabulaire/cuisine/tablier.mp3"}
   ],
   "monCorps": [
     {"code": "A", "word": "le bras", "image": "/lib/images/vocabulaire/corps/bras.webp", "audio": "/lib/audio/vocabulaire/corps/bras.mp3"},
@@ -811,7 +905,9 @@
     {"code": "J", "word": "l’orteil", "image": "/lib/images/vocabulaire/corps/orteil.webp", "audio": "/lib/audio/vocabulaire/corps/orteil.mp3"},
     {"code": "K", "word": "le poing", "image": "/lib/images/vocabulaire/corps/poing.webp", "audio": "/lib/audio/vocabulaire/objets/poing.mp3"},
     {"code": "L", "word": "l’ongle", "image": "/lib/images/vocabulaire/corps/ongle.webp", "audio": "/lib/audio/vocabulaire/corps/ongle.mp3"},
-    {"code": "M", "word": "la peau", "image": "/lib/images/vocabulaire/corps/peau.webp", "audio": "/lib/audio/vocabulaire/corps/peau.mp3"}
+    {"code": "M", "word": "la peau", "image": "/lib/images/vocabulaire/corps/peau.webp", "audio": "/lib/audio/vocabulaire/corps/peau.mp3"},
+    {"code": "N", "word": "le cerveau", "image": "/lib/images/vocabulaire/corps/cerveau.webp", "audio": "/lib/audio/vocabulaire/nourriture/cerveau.mp3"},
+    {"code": "O", "word": "l’index", "image": "/lib/images/vocabulaire/corps/index.webp", "audio": "/lib/audio/vocabulaire/objets/index.mp3"}
   ],
   "monVisage": [
     {"code": "A", "word": "les yeux", "image": "/lib/images/vocabulaire/corps/yeux.webp"},
@@ -826,7 +922,9 @@
     {"code": "J", "word": "la langue", "image": "/lib/images/vocabulaire/corps/langue.webp", "audio": "/lib/audio/vocabulaire/objets/langue.mp3"},
     {"code": "K", "word": "la narine", "image": "/lib/images/vocabulaire/corps/narine.webp", "audio": "/lib/audio/vocabulaire/corps/narine.mp3"},
     {"code": "L", "word": "l’oreille", "image": "/lib/images/grammaire/fle/lexique/oreille.webp", "audio": "/lib/audio/vocabulaire/corps/oreille.mp3"},
-    {"code": "M", "word": "la dent", "image": "/lib/images/grammaire/fle/parcours/a2-mot-dent.webp", "audio": "/lib/audio/vocabulaire/corps/dent.mp3"}
+    {"code": "M", "word": "la dent", "image": "/lib/images/grammaire/fle/parcours/a2-mot-dent.webp", "audio": "/lib/audio/vocabulaire/corps/dent.mp3"},
+    {"code": "N", "word": "le dentier", "image": "/lib/images/vocabulaire/sante/dentier.webp", "audio": "/lib/audio/vocabulaire/sante/dentier.mp3"},
+    {"code": "O", "word": "la larme", "image": "/lib/images/vocabulaire/actions/pleurer.webp", "audio": "/lib/audio/vocabulaire/objets/larme.mp3"}
   ],
   "a1-l13": [
     {"code": "A", "word": "le genou", "image": "/lib/images/grammaire/fle/lexique/genou.webp", "audio": "/lib/audio/vocabulaire/corps/genou.mp3"},
@@ -841,7 +939,9 @@
     {"code": "J", "word": "le talon", "image": "/lib/images/vocabulaire/vetements/talon.webp", "audio": "/lib/audio/vocabulaire/vetements/talon.mp3"},
     {"code": "K", "word": "la poitrine", "image": "/lib/images/tcf/catalogue/maladies/mal-a-la-poitrine.webp", "audio": "/lib/audio/vocabulaire/objets/poitrine.mp3"},
     {"code": "L", "word": "la nuque", "image": "/lib/images/tcf/catalogue/maladies/mal-a-la-nuque.webp"},
-    {"code": "M", "word": "avoir mal aux pieds", "image": "/lib/images/vocabulaire/actions/avoir-mal-aux-pieds.webp", "audio": "/lib/audio/vocabulaire/actions/avoir-mal-aux-pieds.mp3"}
+    {"code": "M", "word": "avoir mal aux pieds", "image": "/lib/images/vocabulaire/actions/avoir-mal-aux-pieds.webp", "audio": "/lib/audio/vocabulaire/actions/avoir-mal-aux-pieds.mp3"},
+    {"code": "N", "word": "le choc", "image": "/lib/images/grammaire/fle/lexique/fracture.webp", "audio": "/lib/audio/vocabulaire/objets/choc.mp3"},
+    {"code": "O", "word": "le foie", "image": "/lib/images/sante/anatomie/foie.webp", "audio": "/lib/audio/vocabulaire/corps/foie.mp3"}
   ],
   "consultation": [
     {"code": "A", "word": "le médecin", "image": "/lib/images/grammaire/fle/lexique/medecin.webp", "audio": "/lib/audio/vocabulaire/sante/medecin.mp3"},
@@ -856,7 +956,9 @@
     {"code": "J", "word": "le téléphone fixe", "image": "/lib/images/grammaire/fle/parcours/a2-mot-telephone-fixe.webp", "audio": "/lib/audio/vocabulaire/fle-a2/telephone-fixe.mp3"},
     {"code": "K", "word": "le carnet de santé", "image": "/lib/images/tcf/qcm-audit/extension573-carnet-sante.webp"},
     {"code": "L", "word": "la secrétaire médicale", "image": "/lib/images/grammaire/fle/parcours/a2-mot-secretaire.webp"},
-    {"code": "M", "word": "l’annulation", "image": "/lib/images/grammaire/fle/parcours/a2-mot-agenda.webp"}
+    {"code": "M", "word": "l’annulation", "image": "/lib/images/grammaire/fle/parcours/a2-mot-agenda.webp"},
+    {"code": "N", "word": "le docteur", "image": "/lib/images/vocabulaire/metiers/docteur.webp", "audio": "/lib/audio/vocabulaire/sante/docteur.mp3"},
+    {"code": "O", "word": "le smartphone", "image": "/lib/images/grammaire/fle/parcours/a2-mot-smartphone.webp", "audio": "/lib/audio/vocabulaire/objets/smartphone.mp3"}
   ],
   "symptomes": [
     {"code": "A", "word": "le rhume", "image": "/lib/images/grammaire/fle/lexique/rhume.webp", "audio": "/lib/audio/vocabulaire/sante/rhume.mp3"},
@@ -871,7 +973,9 @@
     {"code": "J", "word": "le virus", "image": "/lib/images/vocabulaire/sante/virus.webp", "audio": "/lib/audio/vocabulaire/sante/virus.mp3"},
     {"code": "K", "word": "l’infection", "image": "/lib/images/vocabulaire/sante/infection.webp", "audio": "/lib/audio/vocabulaire/sante/infection.mp3"},
     {"code": "L", "word": "le frisson", "image": "/lib/images/vocabulaire/actions/frisson.webp", "audio": "/lib/audio/vocabulaire/objets/frisson.mp3"},
-    {"code": "M", "word": "malade", "image": "/lib/images/vocabulaire/sante/malade.webp", "audio": "/lib/audio/vocabulaire/sante/malade.mp3"}
+    {"code": "M", "word": "malade", "image": "/lib/images/vocabulaire/sante/malade.webp", "audio": "/lib/audio/vocabulaire/sante/malade.mp3"},
+    {"code": "N", "word": "chaud", "image": "/lib/images/vocabulaire/meteo/chaud.webp", "audio": "/lib/audio/vocabulaire/meteo/chaud.mp3"},
+    {"code": "O", "word": "froid", "image": "/lib/images/vocabulaire/meteo/froid.webp", "audio": "/lib/audio/vocabulaire/meteo/froid.mp3"}
   ],
   "soignants": [
     {"code": "A", "word": "le dentiste", "image": "/lib/images/grammaire/fle/lexique/dentiste.webp", "audio": "/lib/audio/vocabulaire/metiers/dentiste.mp3"},
@@ -886,7 +990,9 @@
     {"code": "J", "word": "le brassard", "image": "/lib/images/vocabulaire/sante/brassard.webp", "audio": "/lib/audio/vocabulaire/sante/brassard.mp3"},
     {"code": "K", "word": "le vaccin", "image": "/lib/images/vocabulaire/sante/vaccin.webp", "audio": "/lib/audio/vocabulaire/sante/vaccin.mp3"},
     {"code": "L", "word": "la radiographie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-radiographie.webp", "audio": "/lib/audio/vocabulaire/sante/radiographie.mp3"},
-    {"code": "M", "word": "soigner", "image": "/lib/images/vocabulaire/actions/soigner.webp", "audio": "/lib/audio/vocabulaire/objets/soigner.mp3"}
+    {"code": "M", "word": "soigner", "image": "/lib/images/vocabulaire/actions/soigner.webp", "audio": "/lib/audio/vocabulaire/objets/soigner.mp3"},
+    {"code": "N", "word": "la blouse de laboratoire", "image": "/lib/images/vocabulaire/sante/blouse-de-laboratoire.webp", "audio": "/lib/audio/vocabulaire/sante/blouse-de-laboratoire.mp3"},
+    {"code": "O", "word": "les soins", "image": "/lib/images/grammaire/fle/roles/soins.webp", "audio": "/lib/audio/vocabulaire/objets/soins.mp3"}
   ],
   "centres": [
     {"code": "A", "word": "l’hôpital", "image": "/lib/images/grammaire/fle/lexique/hopital.webp", "audio": "/lib/audio/vocabulaire/ville/hopital.mp3"},
@@ -901,7 +1007,9 @@
     {"code": "J", "word": "la maternité", "image": "/lib/images/vocabulaire/famille-personnes/bébé.webp"},
     {"code": "K", "word": "l’accueil", "image": "/assets/logistique/pq/accueil.webp"},
     {"code": "L", "word": "le panneau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-panneau.webp", "audio": "/lib/audio/vocabulaire/ville/panneau.mp3"},
-    {"code": "M", "word": "le service de pédiatrie", "image": "/lib/images/sante/cabinet/specialistes/pediatre.webp"}
+    {"code": "M", "word": "le service de pédiatrie", "image": "/lib/images/sante/cabinet/specialistes/pediatre.webp"},
+    {"code": "N", "word": "le chirurgien", "image": "/lib/images/sante/cabinet/specialistes/chirurgien.webp", "audio": "/lib/audio/vocabulaire/sante/chirurgien.mp3"},
+    {"code": "O", "word": "le pédiatre", "image": "/lib/images/tcf/po/a1/chez-le-pediatre-3.webp", "audio": "/lib/audio/vocabulaire/sante/pediatre.mp3"}
   ],
   "a1-l14": [
     {"code": "A", "word": "l’ordonnance", "image": "/lib/images/grammaire/fle/lexique/ordonnance.webp", "audio": "/lib/audio/vocabulaire/sante/ordonnance.mp3"},
@@ -916,7 +1024,9 @@
     {"code": "J", "word": "la monnaie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-monnaie.webp", "audio": "/lib/audio/vocabulaire/argent-administration/monnaie.mp3"},
     {"code": "K", "word": "le chèque", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cheque-neutre.webp"},
     {"code": "L", "word": "la caisse", "image": "/lib/images/vocabulaire/objets/caisse.webp", "audio": "/lib/audio/vocabulaire/achats/caisse.mp3"},
-    {"code": "M", "word": "le paiement", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/carte-paiement-neutre.webp"}
+    {"code": "M", "word": "le paiement", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/carte-paiement-neutre.webp"},
+    {"code": "N", "word": "le chéquier", "image": "/lib/images/vocabulaire/argent-administration/chequier.webp"},
+    {"code": "O", "word": "la taxe", "image": "/lib/images/vocabulaire/argent-administration/taxe.webp", "audio": "/lib/audio/vocabulaire/objets/taxe.mp3"}
   ],
   "medicaments": [
     {"code": "A", "word": "le comprimé", "image": "/lib/images/grammaire/fle/lexique/comprime.webp", "audio": "/lib/audio/vocabulaire/sante/comprime.mp3"},
@@ -931,7 +1041,9 @@
     {"code": "J", "word": "le spray", "image": "/lib/images/vocabulaire/hygiene/spray.webp", "audio": "/lib/audio/vocabulaire/sante/spray.mp3"},
     {"code": "K", "word": "la pastille", "image": "/lib/images/vocabulaire/desserts/pastille.webp", "audio": "/lib/audio/vocabulaire/desserts/pastille.mp3"},
     {"code": "L", "word": "les gouttes", "image": "/lib/images/tcf/qcm-audit/co306-gouttes-medicales-dessine.webp"},
-    {"code": "M", "word": "la dose", "image": "/lib/images/vocabulaire/cuisine/doseur.webp", "audio": "/lib/audio/vocabulaire/objets/dose.mp3"}
+    {"code": "M", "word": "la dose", "image": "/lib/images/vocabulaire/cuisine/doseur.webp", "audio": "/lib/audio/vocabulaire/objets/dose.mp3"},
+    {"code": "N", "word": "le flacon", "image": "/lib/images/vocabulaire/objets/flacon.webp", "audio": "/lib/audio/vocabulaire/objets/flaçon.mp3"},
+    {"code": "O", "word": "le sachet", "image": "/lib/images/vocabulaire/objets/sachet.webp", "audio": "/lib/audio/vocabulaire/objets/sachet.mp3"}
   ],
   "soins": [
     {"code": "A", "word": "le pansement", "image": "/lib/images/grammaire/fle/lexique/pansement.webp", "audio": "/lib/audio/vocabulaire/sante/pansement.mp3"},
@@ -946,7 +1058,9 @@
     {"code": "J", "word": "la douchette", "image": "/lib/images/vocabulaire/hygiene/douchette.webp", "audio": "/lib/audio/vocabulaire/hygiene/douchette.mp3"},
     {"code": "K", "word": "la bouillotte", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bouillotte.webp", "audio": "/lib/audio/vocabulaire/sante/bouillotte.mp3"},
     {"code": "L", "word": "le thermomètre", "image": "/lib/images/grammaire/fle/lexique/thermometre.webp", "audio": "/lib/audio/vocabulaire/sante/thermometre.mp3"},
-    {"code": "M", "word": "la trousse de toilette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-trousse.webp"}
+    {"code": "M", "word": "la trousse de toilette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-trousse.webp"},
+    {"code": "N", "word": "l’hygiène", "image": "/lib/images/vocabulaire/hygiene/hygiène.webp", "audio": "/lib/audio/vocabulaire/objets/hygiène.mp3"},
+    {"code": "O", "word": "les ciseaux de coiffure", "image": "/lib/images/vocabulaire/hygiene/ciseaux-de-coiffure.webp", "audio": "/lib/audio/vocabulaire/hygiene/ciseaux-de-coiffure.mp3"}
   ],
   "blessures": [
     {"code": "A", "word": "les béquilles", "image": "/lib/images/grammaire/fle/lexique/bequilles.webp"},
@@ -961,7 +1075,9 @@
     {"code": "J", "word": "la bosse", "image": "/lib/images/sante/blessures/bosse.webp", "audio": "/lib/audio/vocabulaire/objets/bosse.mp3"},
     {"code": "K", "word": "la plaie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pansement.webp"},
     {"code": "L", "word": "la chute", "image": "/lib/images/sante/blessures/chute.webp", "audio": "/lib/audio/vocabulaire/objets/chute.mp3"},
-    {"code": "M", "word": "le sang", "image": "/lib/images/grammaire/fle/roles/blessures.webp"}
+    {"code": "M", "word": "le sang", "image": "/lib/images/grammaire/fle/roles/blessures.webp"},
+    {"code": "N", "word": "la trousse de soins", "image": "/lib/images/vocabulaire/sante/trousse-de-soins.webp", "audio": "/lib/audio/vocabulaire/sante/trousse-de-soins.mp3"},
+    {"code": "O", "word": "le casque", "image": "/lib/images/grammaire/fle/parcours/a2-mot-casque.webp", "audio": "/lib/audio/vocabulaire/vetements/casque.mp3"}
   ],
   "garde": [
     {"code": "A", "word": "la pharmacie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pharmacie.webp", "audio": "/lib/audio/vocabulaire/ville/pharmacie.mp3"},
@@ -976,7 +1092,9 @@
     {"code": "J", "word": "la garde de nuit", "image": "/lib/images/vocabulaire/temps-calendrier/nuit.webp"},
     {"code": "K", "word": "le comptoir", "image": "/lib/images/vocabulaire/ville/comptoir.webp", "audio": "/lib/audio/vocabulaire/objets/comptoir.mp3"},
     {"code": "L", "word": "le rayon", "image": "/lib/images/vocabulaire/actions/indiquer-un-rayon.webp"},
-    {"code": "M", "word": "la file d’attente", "image": "/lib/images/tcf/reglement/file.webp"}
+    {"code": "M", "word": "la file d’attente", "image": "/lib/images/tcf/reglement/file.webp"},
+    {"code": "N", "word": "l’avis", "image": "/lib/images/vocabulaire/argent-administration/avis.webp", "audio": "/lib/audio/vocabulaire/argent-administration/avis.mp3"},
+    {"code": "O", "word": "le lampadaire", "image": "/lib/images/vocabulaire/ville/lampadaire.webp", "audio": "/lib/audio/vocabulaire/ville/lampadaire.mp3"}
   ],
   "a1-l15": [
     {"code": "A", "word": "le bus", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bus.webp", "audio": "/lib/audio/vocabulaire/transports/bus.mp3"},
@@ -991,7 +1109,9 @@
     {"code": "J", "word": "la station", "image": "/lib/images/vocabulaire/ville/station.webp", "audio": "/lib/audio/vocabulaire/objets/station.mp3"},
     {"code": "K", "word": "le plan du réseau", "image": "/lib/images/grammaire/communication/plan-du-reseau-a-larret.webp"},
     {"code": "L", "word": "le trajet", "image": "/lib/images/vie-scolaire/lexique/trajet.webp", "audio": "/lib/audio/vocabulaire/objets/trajet.mp3"},
-    {"code": "M", "word": "la navette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-navette.webp", "audio": "/lib/audio/vocabulaire/objets/navette.mp3"}
+    {"code": "M", "word": "la navette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-navette.webp", "audio": "/lib/audio/vocabulaire/objets/navette.mp3"},
+    {"code": "N", "word": "la direction", "image": "/lib/images/grammaire/fle/parcours/a2-mot-panneau.webp", "audio": "/lib/audio/vocabulaire/transports/direction.mp3"},
+    {"code": "O", "word": "courir vers le bus", "image": "/lib/images/vocabulaire/actions/courir-vers-le-bus.webp", "audio": "/lib/audio/vocabulaire/actions/courir-vers-le-bus.mp3"}
   ],
   "itineraire": [
     {"code": "A", "word": "le carrefour", "image": "/lib/images/grammaire/fle/lexique/carrefour.webp", "audio": "/lib/audio/vocabulaire/ville/carrefour.mp3"},
@@ -1006,7 +1126,9 @@
     {"code": "J", "word": "tout droit", "image": "/lib/images/vocabulaire/orientation/tout-droit.webp", "audio": "/lib/audio/vocabulaire/orientation/tout-droit.mp3"},
     {"code": "K", "word": "le trottoir", "image": "/lib/images/grammaire/fle/parcours/a2-mot-trottoir.webp", "audio": "/lib/audio/vocabulaire/ville/trottoir.mp3"},
     {"code": "L", "word": "le pont", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pont.webp"},
-    {"code": "M", "word": "le panneau stop", "image": "/lib/images/vocabulaire/transports/panneau-stop.webp", "audio": "/lib/audio/vocabulaire/transports/panneau-stop.mp3"}
+    {"code": "M", "word": "le panneau stop", "image": "/lib/images/vocabulaire/transports/panneau-stop.webp", "audio": "/lib/audio/vocabulaire/transports/panneau-stop.mp3"},
+    {"code": "N", "word": "le banc", "image": "/lib/images/grammaire/fle/parcours/a2-mot-banc.webp"},
+    {"code": "O", "word": "la piste cyclable", "image": "/lib/images/grammaire/fle/parcours/a2-mot-piste-cyclable.webp", "audio": "/lib/audio/vocabulaire/ville/piste-cyclable.mp3"}
   ],
   "lieuxVille": [
     {"code": "A", "word": "la mairie", "image": "/lib/images/vocabulaire/ville/mairie.webp"},
@@ -1021,7 +1143,9 @@
     {"code": "J", "word": "le salon de coiffure", "image": "/lib/images/vocabulaire/ville/salon-de-coiffure.webp", "audio": "/lib/audio/vocabulaire/ville/salon-de-coiffure.mp3"},
     {"code": "K", "word": "l’épicerie", "image": "/lib/images/vocabulaire/ville/épicerie.webp", "audio": "/lib/audio/vocabulaire/ville/épicerie.mp3"},
     {"code": "L", "word": "le tribunal", "image": "/lib/images/vocabulaire/ville/tribunal.webp", "audio": "/lib/audio/vocabulaire/transports/tribunal.mp3"},
-    {"code": "M", "word": "la boutique", "image": "/lib/images/vocabulaire/ville/boutique.webp", "audio": "/lib/audio/vocabulaire/achats/boutique.mp3"}
+    {"code": "M", "word": "la boutique", "image": "/lib/images/vocabulaire/ville/boutique.webp", "audio": "/lib/audio/vocabulaire/achats/boutique.mp3"},
+    {"code": "N", "word": "la papeterie", "image": "/lib/images/vocabulaire/ville/papeterie.webp", "audio": "/lib/audio/vocabulaire/transports/papeterie.mp3"},
+    {"code": "O", "word": "la mosquée", "image": "/lib/images/vocabulaire/ville/mosquée.webp", "audio": "/lib/audio/vocabulaire/ville/mosquée.mp3"}
   ],
   "a1-l16": [
     {"code": "A", "word": "le train", "image": "/lib/images/grammaire/fle/parcours/a2-mot-train.webp", "audio": "/lib/audio/vocabulaire/transports/train.mp3"},
@@ -1036,7 +1160,9 @@
     {"code": "J", "word": "l’express", "image": "/lib/images/vocabulaire/transports/express.webp", "audio": "/lib/audio/vocabulaire/transports/express.mp3"},
     {"code": "K", "word": "le passage à niveau", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/train-qui-part.webp"},
     {"code": "L", "word": "le rail", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/train-immobile.webp"},
-    {"code": "M", "word": "le tableau des départs", "image": "/lib/images/grammaire/fle/gare-train-quai.webp"}
+    {"code": "M", "word": "le tableau des départs", "image": "/lib/images/grammaire/fle/gare-train-quai.webp"},
+    {"code": "N", "word": "le ticket", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ticket.webp", "audio": "/lib/audio/vocabulaire/lecture/ticket.mp3"},
+    {"code": "O", "word": "l’omnibus", "image": "/lib/images/vocabulaire/transports/omnibus.webp", "audio": "/lib/audio/vocabulaire/transports/omnibus.mp3"}
   ],
   "billets": [
     {"code": "A", "word": "le guichet de gare", "image": "/lib/images/grammaire/fle/lexique/guichet-de-gare.webp", "audio": "/lib/audio/vocabulaire/transports/guichet-de-gare.mp3"},
@@ -1051,7 +1177,9 @@
     {"code": "J", "word": "le billet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-billet.webp", "audio": "/lib/audio/vocabulaire/argent-administration/billet.mp3"},
     {"code": "K", "word": "le distributeur de billets", "image": "/lib/images/grammaire/fle/parcours/a2-mot-distributeur-de-billets.webp", "audio": "/lib/audio/vocabulaire/argent-administration/distributeur-de-billets.mp3"},
     {"code": "L", "word": "acheter un billet au guichet", "image": "/lib/images/vocabulaire/actions/acheter-un-billet-au-guichet.webp", "audio": "/lib/audio/vocabulaire/actions/acheter-un-billet-au-guichet.mp3"},
-    {"code": "M", "word": "montrer son billet", "image": "/lib/images/vocabulaire/actions/montrer-son-billet.webp", "audio": "/lib/audio/vocabulaire/actions/montrer-son-billet.mp3"}
+    {"code": "M", "word": "montrer son billet", "image": "/lib/images/vocabulaire/actions/montrer-son-billet.webp", "audio": "/lib/audio/vocabulaire/actions/montrer-son-billet.mp3"},
+    {"code": "N", "word": "le guichet automatique", "image": "/lib/images/vocabulaire/ville/caisse-automatique.webp"},
+    {"code": "O", "word": "la caisse automatique", "image": "/lib/images/vocabulaire/ville/distributeur-automatique.webp", "audio": "/lib/audio/vocabulaire/ville/caisse-automatique.mp3"}
   ],
   "voiture": [
     {"code": "A", "word": "la voiture", "image": "/lib/images/grammaire/fle/lexique/voiture.webp", "audio": "/lib/audio/vocabulaire/transports/voiture.mp3"},
@@ -1066,7 +1194,9 @@
     {"code": "J", "word": "le klaxon", "image": "/lib/images/vocabulaire/transports/klaxon.webp", "audio": "/lib/audio/vocabulaire/objets/klaxon.mp3"},
     {"code": "K", "word": "le parcmètre", "image": "/lib/images/tcf/po/a2/parcmetre.webp"},
     {"code": "L", "word": "la dépanneuse", "image": "/lib/images/vocabulaire/transports/dépanneuse.webp", "audio": "/lib/audio/vocabulaire/transports/dépanneuse.mp3"},
-    {"code": "M", "word": "le péage", "image": "/lib/images/grammaire/fle/parcours/a2-mot-peage.webp", "audio": "/lib/audio/vocabulaire/transports/péage.mp3"}
+    {"code": "M", "word": "le péage", "image": "/lib/images/grammaire/fle/parcours/a2-mot-peage.webp", "audio": "/lib/audio/vocabulaire/transports/péage.mp3"},
+    {"code": "N", "word": "la camionnette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-camionnette.webp", "audio": "/lib/audio/vocabulaire/transports/camionnette.mp3"},
+    {"code": "O", "word": "la moto", "image": "/lib/images/grammaire/fle/parcours/a2-mot-moto.webp", "audio": "/lib/audio/vocabulaire/transports/moto.mp3"}
   ],
   "autocar": [
     {"code": "A", "word": "l’autocar", "image": "/lib/images/grammaire/fle/lexique/autocar.webp", "audio": "/lib/audio/vocabulaire/transports/autocar.mp3"},
@@ -1081,7 +1211,9 @@
     {"code": "J", "word": "la carte routière", "image": "/lib/images/tcf/qcm-audit/b1-lecture/carte-routiere-pliee.webp"},
     {"code": "K", "word": "le paysage", "image": "/lib/images/vocabulaire/nature/paysage.webp", "audio": "/lib/audio/vocabulaire/presenter/paysage.mp3"},
     {"code": "L", "word": "les travaux", "image": "/lib/images/vocabulaire/ville/travaux.webp", "audio": "/lib/audio/vocabulaire/ville/travaux.mp3"},
-    {"code": "M", "word": "la gare routière", "image": "/lib/images/grammaire/fle/parcours/a2-mot-arret-de-bus.webp"}
+    {"code": "M", "word": "la gare routière", "image": "/lib/images/grammaire/fle/parcours/a2-mot-arret-de-bus.webp"},
+    {"code": "N", "word": "le camion", "image": "/lib/images/grammaire/fle/parcours/a2-mot-camion.webp", "audio": "/lib/audio/vocabulaire/transports/camion.mp3"},
+    {"code": "O", "word": "l’abri", "image": "/lib/images/vocabulaire/ville/abri.webp", "audio": "/lib/audio/vocabulaire/objets/abri.mp3"}
   ],
   "a1-l17": [
     {"code": "A", "word": "l’avion", "image": "/lib/images/grammaire/fle/lexique/avion.webp", "audio": "/lib/audio/vocabulaire/transports/avion.mp3"},
@@ -1096,7 +1228,9 @@
     {"code": "J", "word": "le passager", "image": "/lib/images/vocabulaire/actions/passagers-d-avion.webp"},
     {"code": "K", "word": "la piste", "image": "/lib/images/vocabulaire/sports/piste.webp", "audio": "/lib/audio/vocabulaire/objets/piste.mp3"},
     {"code": "L", "word": "le pilote", "image": "/lib/images/vocabulaire/metiers/pilote.webp", "audio": "/lib/audio/vocabulaire/objets/pilote.mp3"},
-    {"code": "M", "word": "la tour de contrôle", "image": "/lib/images/fle/dossier/chloe-sort-de-l-aeroport.webp"}
+    {"code": "M", "word": "la tour de contrôle", "image": "/lib/images/fle/dossier/chloe-sort-de-l-aeroport.webp"},
+    {"code": "N", "word": "l’hydravion", "image": "/lib/images/vocabulaire/transports/hydravion.webp", "audio": "/lib/audio/vocabulaire/transports/hydravion.mp3"},
+    {"code": "O", "word": "les passagers d’avion", "image": "/lib/images/tcf/co/scenes/voyages/passagers-d-avion.webp", "audio": "/lib/audio/vocabulaire/actions/passagers-d-avion.mp3"}
   ],
   "bagages": [
     {"code": "A", "word": "la valise", "image": "/lib/images/grammaire/fle/parcours/a2-mot-valise.webp", "audio": "/lib/audio/vocabulaire/voyage/valise.mp3"},
@@ -1111,7 +1245,9 @@
     {"code": "J", "word": "le chariot", "image": "/lib/images/vocabulaire/objets/chariot.webp", "audio": "/lib/audio/vocabulaire/objets/chariot.mp3"},
     {"code": "K", "word": "le tapis roulant", "image": "/lib/images/grammaire/fle/roles/bagages.webp"},
     {"code": "L", "word": "le cadenas", "image": "/lib/images/vocabulaire/objets/cadenas.webp", "audio": "/lib/audio/vocabulaire/objets/cadenas.mp3"},
-    {"code": "M", "word": "le bagage à main", "image": "/lib/images/grammaire/fle/lexique/sac-a-main.webp"}
+    {"code": "M", "word": "le bagage à main", "image": "/lib/images/grammaire/fle/lexique/sac-a-main.webp"},
+    {"code": "N", "word": "montrer son sac", "image": "/lib/images/vocabulaire/actions/montrer-son-sac.webp", "audio": "/lib/audio/vocabulaire/actions/montrer-son-sac.mp3"},
+    {"code": "O", "word": "chercher dans son sac", "image": "/lib/images/vocabulaire/actions/chercher-dans-son-sac.webp", "audio": "/lib/audio/vocabulaire/actions/chercher-dans-son-sac.mp3"}
   ],
   "formalites": [
     {"code": "A", "word": "le visa", "image": "/lib/images/vocabulaire/voyage/visa.webp", "audio": "/lib/audio/vocabulaire/voyage/visa.mp3"},
@@ -1126,7 +1262,9 @@
     {"code": "J", "word": "la date de naissance", "image": "/lib/images/vocabulaire/temps-calendrier/anniversaire.webp"},
     {"code": "K", "word": "le tampon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tampon.webp", "audio": "/lib/audio/vocabulaire/argent-administration/tampon.mp3"},
     {"code": "L", "word": "la pochette", "image": "/lib/images/maths/grandeurs/choisir-une-unite/pochette-plastique.webp"},
-    {"code": "M", "word": "le contrôle", "image": "/lib/images/vocabulaire/voyage/douane.webp"}
+    {"code": "M", "word": "le contrôle", "image": "/lib/images/vocabulaire/voyage/douane.webp"},
+    {"code": "N", "word": "le permis de conduire", "image": "/lib/images/tcf/qcm-audit/cfr/permis-de-conduire-162b.webp"},
+    {"code": "O", "word": "la carte", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carte.webp", "audio": "/lib/audio/vocabulaire/administration/carte.mp3"}
   ],
   "a1-l18": [
     {"code": "A", "word": "l’hôtel", "image": "/lib/images/grammaire/fle/parcours/a2-mot-hotel.webp", "audio": "/lib/audio/vocabulaire/ville/hôtel.mp3"},
@@ -1141,7 +1279,9 @@
     {"code": "J", "word": "le personnel", "image": "/lib/images/grammaire/fle/lexique/collegues.webp"},
     {"code": "K", "word": "la climatisation", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ventilateur.webp"},
     {"code": "L", "word": "la réceptionniste", "image": "/lib/images/grammaire/fle/parcours/a2-mot-receptionniste.webp", "audio": "/lib/audio/vocabulaire/logement/receptionniste.mp3"},
-    {"code": "M", "word": "la suite", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chambre.webp"}
+    {"code": "M", "word": "la suite", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chambre.webp"},
+    {"code": "N", "word": "le taxi", "image": "/lib/images/grammaire/fle/parcours/a2-mot-taxi.webp", "audio": "/lib/audio/vocabulaire/transports/taxi.mp3"},
+    {"code": "O", "word": "le porte-clés", "image": "/lib/images/vocabulaire/objets/porte-cles.webp", "audio": "/lib/audio/vocabulaire/objets/porte-cles.mp3"}
   ],
   "pension": [
     {"code": "A", "word": "le camping", "image": "/lib/images/grammaire/fle/parcours/a2-mot-camping.webp", "audio": "/lib/audio/vocabulaire/loisirs/camping.mp3"},
@@ -1156,7 +1296,9 @@
     {"code": "J", "word": "le séjour", "image": "/lib/images/grammaire/fle/parcours/a2-mot-hotel.webp", "audio": "/lib/audio/vocabulaire/objets/séjour.mp3"},
     {"code": "K", "word": "les vacances", "image": "/lib/images/fle/dossier/famille-vacances-ete-au-village.webp", "audio": "/lib/audio/vocabulaire/loisirs/vacances.mp3"},
     {"code": "L", "word": "le bateau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bateau.webp", "audio": "/lib/audio/vocabulaire/transports/bateau.mp3"},
-    {"code": "M", "word": "l’excursion", "image": "/lib/images/grammaire/fle/parcours/a2-l14.webp"}
+    {"code": "M", "word": "l’excursion", "image": "/lib/images/grammaire/fle/parcours/a2-l14.webp"},
+    {"code": "N", "word": "la mer", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mer.webp", "audio": "/lib/audio/vocabulaire/nature/mer.mp3"},
+    {"code": "O", "word": "l’île", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ile.webp"}
   ],
   "chambre": [
     {"code": "A", "word": "le lit", "image": "/lib/images/vocabulaire/maison/lit.webp"},
@@ -1171,7 +1313,9 @@
     {"code": "J", "word": "le tapis", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tapis.webp", "audio": "/lib/audio/vocabulaire/objets/tapis.mp3"},
     {"code": "K", "word": "le rideau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-rideau.webp"},
     {"code": "L", "word": "le placard", "image": "/lib/images/grammaire/fle/parcours/a2-mot-placard.webp", "audio": "/lib/audio/vocabulaire/objets/placard.mp3"},
-    {"code": "M", "word": "la table", "image": "/lib/images/grammaire/fle/parcours/a2-mot-table.webp", "audio": "/lib/audio/vocabulaire/maison/table.mp3"}
+    {"code": "M", "word": "la table", "image": "/lib/images/grammaire/fle/parcours/a2-mot-table.webp", "audio": "/lib/audio/vocabulaire/maison/table.mp3"},
+    {"code": "N", "word": "le canapé", "image": "/lib/images/grammaire/fle/parcours/a2-mot-canape.webp", "audio": "/lib/audio/vocabulaire/maison/canape.mp3"},
+    {"code": "O", "word": "la table de nuit", "image": "/lib/images/vocabulaire/maison/table-de-nuit.webp", "audio": "/lib/audio/vocabulaire/objets/table-de-nuit.mp3"}
   ],
   "paysages": [
     {"code": "A", "word": "la montagne", "image": "/lib/images/grammaire/fle/lexique/montagne.webp", "audio": "/lib/audio/vocabulaire/nature/montagne.mp3"},
@@ -1186,7 +1330,9 @@
     {"code": "J", "word": "la cascade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cascade.webp", "audio": "/lib/audio/vocabulaire/nature/cascade.mp3"},
     {"code": "K", "word": "la vallée", "image": "/lib/images/vocabulaire/nature/vallee.webp"},
     {"code": "L", "word": "le champ", "image": "/lib/images/grammaire/fle/parcours/a2-mot-champ.webp"},
-    {"code": "M", "word": "la prairie", "image": "/lib/images/vocabulaire/nature/prairie.webp", "audio": "/lib/audio/vocabulaire/objets/prairie.mp3"}
+    {"code": "M", "word": "la prairie", "image": "/lib/images/vocabulaire/nature/prairie.webp", "audio": "/lib/audio/vocabulaire/objets/prairie.mp3"},
+    {"code": "N", "word": "le fleuve", "image": "/lib/images/vocabulaire/nature/fleuve.webp", "audio": "/lib/audio/vocabulaire/transports/fleuve.mp3"},
+    {"code": "O", "word": "le ruisseau", "image": "/lib/images/vocabulaire/nature/ruisseau.webp", "audio": "/lib/audio/vocabulaire/nourriture/ruisseau.mp3"}
   ],
   "meteo": [
     {"code": "A", "word": "la pluie", "image": "/lib/images/grammaire/fle/lexique/pluie.webp"},
@@ -1202,7 +1348,8 @@
     {"code": "K", "word": "la tempête", "image": "/lib/images/vocabulaire/meteo/tempête.webp", "audio": "/lib/audio/vocabulaire/objets/tempête.mp3"},
     {"code": "L", "word": "l’arc-en-ciel", "image": "/lib/images/vocabulaire/meteo/arc-en-ciel.webp", "audio": "/lib/audio/vocabulaire/meteo/arc-en-ciel.mp3"},
     {"code": "M", "word": "la grêle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-grele.webp", "audio": "/lib/audio/vocabulaire/journee/grele.mp3"},
-    {"code": "N", "word": "le givre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-givre.webp"}
+    {"code": "N", "word": "le givre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-givre.webp"},
+    {"code": "O", "word": "l’éclair", "image": "/lib/images/grammaire/fle/parcours/a2-mot-eclair.webp", "audio": "/lib/audio/vocabulaire/meteo/eclair.mp3"}
   ],
   "a1-l19": [
     {"code": "A", "word": "le vélo", "image": "/lib/images/grammaire/fle/parcours/a2-mot-velo.webp", "audio": "/lib/audio/vocabulaire/transports/vélo.mp3"},
@@ -1217,7 +1364,9 @@
     {"code": "J", "word": "le tapis de yoga", "image": "/lib/images/vocabulaire/sports/tapis-de-yoga.webp", "audio": "/lib/audio/vocabulaire/sports/tapis-de-yoga.mp3"},
     {"code": "K", "word": "le ski", "image": "/lib/images/vocabulaire/sports/ski.webp", "audio": "/lib/audio/vocabulaire/sports/ski.mp3"},
     {"code": "L", "word": "le ballon", "image": "/lib/images/vocabulaire/sports/ballon.webp", "audio": "/lib/audio/vocabulaire/objets/ballon.mp3"},
-    {"code": "M", "word": "la raquette", "image": "/lib/images/vocabulaire/sports/raquette-de-tennis.webp", "audio": "/lib/audio/vocabulaire/objets/raquette.mp3"}
+    {"code": "M", "word": "la raquette", "image": "/lib/images/vocabulaire/sports/raquette-de-tennis.webp", "audio": "/lib/audio/vocabulaire/objets/raquette.mp3"},
+    {"code": "N", "word": "le cyclisme", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cyclisme.webp", "audio": "/lib/audio/vocabulaire/sports/cyclisme.mp3"},
+    {"code": "O", "word": "le kayak", "image": "/lib/images/grammaire/fle/parcours/a2-mot-kayak.webp", "audio": "/lib/audio/vocabulaire/objets/kayak.mp3"}
   ],
   "a1-l20": [
     {"code": "A", "word": "le concert", "image": "/lib/images/grammaire/fle/parcours/a2-mot-concert.webp", "audio": "/lib/audio/vocabulaire/musique/concert.mp3"},
@@ -1232,7 +1381,9 @@
     {"code": "J", "word": "la batterie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-batterie.webp", "audio": "/lib/audio/vocabulaire/objets/batterie.mp3"},
     {"code": "K", "word": "la flûte", "image": "/lib/images/grammaire/fle/parcours/a2-mot-flute.webp", "audio": "/lib/audio/vocabulaire/objets/flûte.mp3"},
     {"code": "L", "word": "le micro", "image": "/lib/images/tcf/qcm-audit/b1-lecture/micro-emission-radio.webp"},
-    {"code": "M", "word": "le haut-parleur", "image": "/lib/images/tcf/reglement/haut-parleur.webp"}
+    {"code": "M", "word": "le haut-parleur", "image": "/lib/images/tcf/reglement/haut-parleur.webp"},
+    {"code": "N", "word": "la chanson", "image": "/lib/images/vocabulaire/musique/chanson.webp", "audio": "/lib/audio/vocabulaire/musique/chanson.mp3"},
+    {"code": "O", "word": "la fanfare", "image": "/lib/images/vocabulaire/musique/fanfare.webp", "audio": "/lib/audio/vocabulaire/objets/fanfare.mp3"}
   ],
   "musees": [
     {"code": "A", "word": "le musée", "image": "/lib/images/grammaire/fle/parcours/a2-mot-musee.webp", "audio": "/lib/audio/vocabulaire/ville/musee.mp3"},
@@ -1247,7 +1398,9 @@
     {"code": "J", "word": "le pinceau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pinceau.webp", "audio": "/lib/audio/vocabulaire/nourriture/pinceau.mp3"},
     {"code": "K", "word": "la statue", "image": "/lib/images/grammaire/fle/parcours/a2-mot-statue.webp", "audio": "/lib/audio/vocabulaire/objets/statue.mp3"},
     {"code": "L", "word": "la photographie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-photographie.webp", "audio": "/lib/audio/vocabulaire/objets/photographie.mp3"},
-    {"code": "M", "word": "le cadre", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tableau-minimaliste.webp", "audio": "/lib/audio/vocabulaire/objets/cadre.mp3"}
+    {"code": "M", "word": "le cadre", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tableau-minimaliste.webp", "audio": "/lib/audio/vocabulaire/objets/cadre.mp3"},
+    {"code": "N", "word": "la statuette", "image": "/lib/images/vocabulaire/objets/statuette.webp", "audio": "/lib/audio/vocabulaire/objets/statuette.mp3"},
+    {"code": "O", "word": "la céramique", "image": "/lib/images/vocabulaire/materiaux/céramique.webp", "audio": "/lib/audio/vocabulaire/materiaux/céramique.mp3"}
   ],
   "lieuxCulturels": [
     {"code": "A", "word": "le cinéma", "image": "/lib/images/grammaire/fle/lexique/cinema.webp", "audio": "/lib/audio/vocabulaire/ville/cinema.mp3"},
@@ -1262,7 +1415,9 @@
     {"code": "J", "word": "le parc d’attractions", "image": "/lib/images/vocabulaire/loisirs/parc-d-attractions.webp", "audio": "/lib/audio/vocabulaire/loisirs/parc-d-attractions.mp3"},
     {"code": "K", "word": "le palais", "image": "/lib/images/vocabulaire/ville/palais.webp", "audio": "/lib/audio/vocabulaire/ville/palais.mp3"},
     {"code": "L", "word": "la place de spectacle", "image": "/lib/images/fle/parcours/billets-spectacle.webp"},
-    {"code": "M", "word": "le port", "image": "/lib/images/tcf/co/bg/port.webp"}
+    {"code": "M", "word": "le port", "image": "/lib/images/tcf/co/bg/port.webp"},
+    {"code": "N", "word": "la discothèque", "image": "/lib/images/vocabulaire/loisirs/discotheque.webp", "audio": "/lib/audio/vocabulaire/loisirs/discotheque.mp3"},
+    {"code": "O", "word": "le manège", "image": "/lib/images/vocabulaire/loisirs/manege.webp", "audio": "/lib/audio/vocabulaire/loisirs/manege.mp3"}
   ],
   "artistes": [
     {"code": "A", "word": "la chanteuse", "image": "/lib/images/vocabulaire/metiers/chanteuse.webp", "audio": "/lib/audio/vocabulaire/objets/chanteuse.mp3"},
@@ -1277,7 +1432,9 @@
     {"code": "J", "word": "le sculpteur", "image": "/lib/images/tcf/catalogue/metiers/sculpteur.webp"},
     {"code": "K", "word": "le réalisateur", "image": "/lib/images/tcf/catalogue/metiers/realisateur.webp"},
     {"code": "L", "word": "le magicien", "image": "/lib/images/vocabulaire/metiers/magicien.webp", "audio": "/lib/audio/vocabulaire/objets/magicien.mp3"},
-    {"code": "M", "word": "l’artiste", "image": "/lib/images/vocabulaire/metiers/artiste.webp", "audio": "/lib/audio/vocabulaire/objets/artiste.mp3"}
+    {"code": "M", "word": "l’artiste", "image": "/lib/images/vocabulaire/metiers/artiste.webp", "audio": "/lib/audio/vocabulaire/objets/artiste.mp3"},
+    {"code": "N", "word": "le violon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-violon.webp", "audio": "/lib/audio/vocabulaire/objets/violon.mp3"},
+    {"code": "O", "word": "le piano", "image": "/lib/images/grammaire/fle/parcours/a2-mot-piano.webp", "audio": "/lib/audio/vocabulaire/objets/piano.mp3"}
   ],
   "a2-l01": [
     {"code": "A", "word": "le lave-linge", "image": "/lib/images/grammaire/fle/parcours/a2-mot-lave-linge.webp"},
@@ -1293,7 +1450,8 @@
     {"code": "K", "word": "le mixeur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mixeur.webp", "audio": "/lib/audio/vocabulaire/objets/mixeur.mp3"},
     {"code": "L", "word": "l’aspirateur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-aspirateur.webp"},
     {"code": "M", "word": "le fer à repasser", "image": "/lib/images/grammaire/fle/parcours/a2-mot-fer-a-repasser.webp"},
-    {"code": "N", "word": "le ventilateur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ventilateur.webp"}
+    {"code": "N", "word": "le ventilateur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ventilateur.webp"},
+    {"code": "O", "word": "le sèche-linge", "image": "/lib/images/vocabulaire/electromenager/sèche-linge.webp"}
   ],
   "achatA2": [
     {"code": "A", "word": "le magasin", "image": "/lib/images/grammaire/fle/parcours/a2-mot-magasin.webp", "audio": "/lib/audio/vocabulaire/ville/magasin.mp3"},
@@ -1308,7 +1466,9 @@
     {"code": "J", "word": "le chariot de courses", "image": "/lib/images/vocabulaire/objets/chariot.webp"},
     {"code": "K", "word": "le vendeur", "image": "/lib/images/vocabulaire/metiers/vendeur.webp"},
     {"code": "L", "word": "la vitrine", "image": "/lib/images/grammaire/fle/parcours/a2-mot-vitrine.webp", "audio": "/lib/audio/vocabulaire/objets/vitrine.mp3"},
-    {"code": "M", "word": "les soldes", "image": "/lib/images/vocabulaire/actions/soldes-de-chaussures.webp"}
+    {"code": "M", "word": "les soldes", "image": "/lib/images/vocabulaire/actions/soldes-de-chaussures.webp"},
+    {"code": "N", "word": "le comptoir", "image": "/lib/images/vocabulaire/ville/comptoir.webp", "audio": "/lib/audio/vocabulaire/objets/comptoir.mp3"},
+    {"code": "O", "word": "le caddie", "image": "/lib/images/vocabulaire/objets/caddie.webp", "audio": "/lib/audio/vocabulaire/objets/caddie.mp3"}
   ],
   "paiementA2": [
     {"code": "A", "word": "le portefeuille", "image": "/lib/images/grammaire/fle/parcours/a2-mot-portefeuille.webp", "audio": "/lib/audio/vocabulaire/argent-administration/portefeuille.mp3"},
@@ -1323,7 +1483,9 @@
     {"code": "J", "word": "le terminal de paiement", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carte-de-credit.webp"},
     {"code": "K", "word": "le code secret", "image": "/lib/images/grammaire/fle/parcours/a2-mot-clavier.webp"},
     {"code": "L", "word": "la tirelire", "image": "/lib/images/vocabulaire/argent-administration/tirelire.webp", "audio": "/lib/audio/vocabulaire/argent-administration/tirelire.mp3"},
-    {"code": "M", "word": "le coffre-fort", "image": "/lib/images/vocabulaire/argent-administration/coffre-fort.webp", "audio": "/lib/audio/vocabulaire/presenter/coffre-fort.mp3"}
+    {"code": "M", "word": "le coffre-fort", "image": "/lib/images/vocabulaire/argent-administration/coffre-fort.webp", "audio": "/lib/audio/vocabulaire/presenter/coffre-fort.mp3"},
+    {"code": "N", "word": "le ticket", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ticket.webp", "audio": "/lib/audio/vocabulaire/lecture/ticket.mp3"},
+    {"code": "O", "word": "le porte-monnaie", "image": "/lib/images/vocabulaire/accessoires/porte-monnaie.webp", "audio": "/lib/audio/vocabulaire/accessoires/porte-monnaie.mp3"}
   ],
   "livraisonA2": [
     {"code": "A", "word": "le colis", "image": "/lib/images/grammaire/fle/parcours/a2-mot-colis.webp"},
@@ -1338,7 +1500,9 @@
     {"code": "J", "word": "le timbre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-timbre.webp"},
     {"code": "K", "word": "la camionnette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-camionnette.webp", "audio": "/lib/audio/vocabulaire/transports/camionnette.mp3"},
     {"code": "L", "word": "le livreur", "image": "/lib/images/vocabulaire/metiers/livreur.webp", "audio": "/lib/audio/vocabulaire/metiers/livreur.mp3"},
-    {"code": "M", "word": "la sonnette", "image": "/lib/images/vocabulaire/maison/sonnette.webp"}
+    {"code": "M", "word": "la sonnette", "image": "/lib/images/vocabulaire/maison/sonnette.webp"},
+    {"code": "N", "word": "le paquet", "image": "/lib/images/vocabulaire/objets/paquet.webp", "audio": "/lib/audio/vocabulaire/objets/paquet.mp3"},
+    {"code": "O", "word": "le lecteur de code-barres", "image": "/lib/images/vocabulaire/technologie/lecteur-de-code-barres.webp", "audio": "/lib/audio/vocabulaire/technologie/lecteur-de-code-barres.mp3"}
   ],
   "savA2": [
     {"code": "A", "word": "le chargeur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chargeur.webp", "audio": "/lib/audio/vocabulaire/objets/chargeur.mp3"},
@@ -1353,7 +1517,9 @@
     {"code": "J", "word": "la pile", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pile.webp", "audio": "/lib/audio/vocabulaire/objets/pile.mp3"},
     {"code": "K", "word": "la pièce détachée", "image": "/lib/images/maths/collections/problemes-illustres/objets/vis.webp"},
     {"code": "L", "word": "le retour", "image": "/lib/images/grammaire/fle/parcours/a2-mot-colis.webp", "audio": "/lib/audio/vocabulaire/objets/retour.mp3"},
-    {"code": "M", "word": "le remboursement", "image": "/lib/images/grammaire/fle/parcours/a2-mot-billet-de-banque.webp"}
+    {"code": "M", "word": "le remboursement", "image": "/lib/images/grammaire/fle/parcours/a2-mot-billet-de-banque.webp"},
+    {"code": "N", "word": "la télécommande", "image": "/lib/images/grammaire/fle/parcours/a2-mot-telecommande.webp", "audio": "/lib/audio/vocabulaire/objets/télécommande.mp3"},
+    {"code": "O", "word": "la boîte", "image": "/lib/images/vocabulaire/objets/boîte.webp", "audio": "/lib/audio/vocabulaire/objets/boîte.mp3"}
   ],
   "autoA2": [
     {"code": "A", "word": "la voiture", "image": "/lib/images/grammaire/fle/parcours/a2-mot-voiture.webp", "audio": "/lib/audio/vocabulaire/transports/voiture.mp3"},
@@ -1368,7 +1534,9 @@
     {"code": "J", "word": "le clignotant", "image": "/lib/images/vocabulaire/transports/clignotant.webp", "audio": "/lib/audio/vocabulaire/transports/clignotant.mp3"},
     {"code": "K", "word": "le feu rouge", "image": "/lib/images/grammaire/fle/lexique/feu-rouge.webp"},
     {"code": "L", "word": "le rond-point", "image": "/lib/images/grammaire/fle/lexique/rond-point.webp"},
-    {"code": "M", "word": "le carrefour", "image": "/lib/images/grammaire/fle/lexique/carrefour.webp", "audio": "/lib/audio/vocabulaire/ville/carrefour.mp3"}
+    {"code": "M", "word": "le carrefour", "image": "/lib/images/grammaire/fle/lexique/carrefour.webp", "audio": "/lib/audio/vocabulaire/ville/carrefour.mp3"},
+    {"code": "N", "word": "le klaxon", "image": "/lib/images/vocabulaire/transports/klaxon.webp", "audio": "/lib/audio/vocabulaire/objets/klaxon.mp3"},
+    {"code": "O", "word": "le panneau stop", "image": "/lib/images/vocabulaire/transports/panneau-stop.webp", "audio": "/lib/audio/vocabulaire/transports/panneau-stop.mp3"}
   ],
   "a2-l02": [
     {"code": "A", "word": "le tram", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tram.webp", "audio": "/lib/audio/vocabulaire/transports/tram.mp3"},
@@ -1383,7 +1551,9 @@
     {"code": "J", "word": "le valideur", "image": "/lib/images/vocabulaire/transports/valideur.webp", "audio": "/lib/audio/vocabulaire/transports/valideur.mp3"},
     {"code": "K", "word": "la gare", "image": "/lib/images/grammaire/fle/parcours/a2-mot-gare.webp", "audio": "/lib/audio/vocabulaire/ville/gare.mp3"},
     {"code": "L", "word": "la carte journalière", "image": "/lib/images/fle/parcours/carte-jour.webp", "audio": "/lib/audio/vocabulaire/transports/carte-journaliere.mp3"},
-    {"code": "M", "word": "le guichet de gare", "image": "/lib/images/grammaire/fle/lexique/guichet-de-gare.webp", "audio": "/lib/audio/vocabulaire/transports/guichet-de-gare.mp3"}
+    {"code": "M", "word": "le guichet de gare", "image": "/lib/images/grammaire/fle/lexique/guichet-de-gare.webp", "audio": "/lib/audio/vocabulaire/transports/guichet-de-gare.mp3"},
+    {"code": "N", "word": "le billet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-billet.webp", "audio": "/lib/audio/vocabulaire/argent-administration/billet.mp3"},
+    {"code": "O", "word": "la station", "image": "/lib/images/vocabulaire/ville/station.webp", "audio": "/lib/audio/vocabulaire/objets/station.mp3"}
   ],
   "locationAutoA2": [
     {"code": "A", "word": "la clé", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cle.webp"},
@@ -1396,9 +1566,11 @@
     {"code": "H", "word": "la moto", "image": "/lib/images/grammaire/fle/parcours/a2-mot-moto.webp", "audio": "/lib/audio/vocabulaire/transports/moto.mp3"},
     {"code": "I", "word": "le scooter", "image": "/lib/images/grammaire/fle/parcours/a2-mot-scooter.webp", "audio": "/lib/audio/vocabulaire/transports/scooter.mp3"},
     {"code": "J", "word": "le casque", "image": "/lib/images/grammaire/fle/parcours/a2-mot-casque.webp", "audio": "/lib/audio/vocabulaire/vetements/casque.mp3"},
-    {"code": "K", "word": "la remorque", "image": "/lib/images/vocabulaire/transports/caravane.webp"},
+    {"code": "K", "word": "la remorque", "image": "/lib/images/grammaire/fle/parcours/b1-l14-oral.webp"},
     {"code": "L", "word": "le contrat de location", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-contrat-location.webp"},
-    {"code": "M", "word": "le kilomètre", "image": "/lib/images/tcf/qcm-audit/b1-lecture/carte-routiere-pliee.webp", "audio": "/lib/audio/vocabulaire/objets/kilomètre.mp3"}
+    {"code": "M", "word": "le kilomètre", "image": "/lib/images/tcf/qcm-audit/b1-lecture/carte-routiere-pliee.webp", "audio": "/lib/audio/vocabulaire/objets/kilomètre.mp3"},
+    {"code": "N", "word": "la dépanneuse", "image": "/lib/images/vocabulaire/transports/dépanneuse.webp", "audio": "/lib/audio/vocabulaire/transports/dépanneuse.mp3"},
+    {"code": "O", "word": "la caravane", "image": "/lib/images/vocabulaire/transports/caravane.webp"}
   ],
   "a2-l03": [
     {"code": "A", "word": "le dossier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-dossier.webp", "audio": "/lib/audio/vocabulaire/argent-administration/dossier.mp3"},
@@ -1413,7 +1585,9 @@
     {"code": "J", "word": "le studio", "image": "/lib/images/grammaire/fle/lexique/studio.webp"},
     {"code": "K", "word": "l’appartement", "image": "/lib/images/vocabulaire/maison/appartement.webp"},
     {"code": "L", "word": "l’annonce", "image": "/lib/images/societe/ce-documents/societe-logement-ce-tcf-a2p-s4-ce-1.webp"},
-    {"code": "M", "word": "la caution", "image": "/lib/images/grammaire/fle/parcours/a2-mot-billet-de-banque.webp", "audio": "/lib/audio/vocabulaire/objets/caution.mp3"}
+    {"code": "M", "word": "la caution", "image": "/lib/images/grammaire/fle/parcours/a2-mot-billet-de-banque.webp", "audio": "/lib/audio/vocabulaire/objets/caution.mp3"},
+    {"code": "N", "word": "le pavillon", "image": "/lib/images/grammaire/fle/lexique/pavillon.webp"},
+    {"code": "O", "word": "la villa", "image": "/lib/images/grammaire/fle/parcours/a2-mot-maison.webp"}
   ],
   "visiteA2": [
     {"code": "A", "word": "le salon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-salon.webp"},
@@ -1429,7 +1603,8 @@
     {"code": "K", "word": "le portail", "image": "/lib/images/grammaire/fle/parcours/a2-mot-portail.webp", "audio": "/lib/audio/vocabulaire/objets/portail.mp3"},
     {"code": "L", "word": "le volet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-volet.webp", "audio": "/lib/audio/vocabulaire/maison/volet.mp3"},
     {"code": "M", "word": "le plancher", "image": "/lib/images/grammaire/fle/parcours/a2-mot-plancher.webp", "audio": "/lib/audio/vocabulaire/objets/plancher.mp3"},
-    {"code": "N", "word": "la cheminée", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cheminee.webp", "audio": "/lib/audio/vocabulaire/transports/cheminée.mp3"}
+    {"code": "N", "word": "la cheminée", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cheminee.webp", "audio": "/lib/audio/vocabulaire/transports/cheminée.mp3"},
+    {"code": "O", "word": "le mur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mur.webp", "audio": "/lib/audio/vocabulaire/objets/mur.mp3"}
   ],
   "demenagementA2": [
     {"code": "A", "word": "le carton", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carton.webp", "audio": "/lib/audio/vocabulaire/objets/carton.mp3"},
@@ -1444,7 +1619,9 @@
     {"code": "J", "word": "le déménagement", "image": "/lib/images/vocabulaire/actions/demenagement.webp", "audio": "/lib/audio/vocabulaire/actions/demenagement.mp3"},
     {"code": "K", "word": "la table", "image": "/lib/images/grammaire/fle/parcours/a2-mot-table.webp", "audio": "/lib/audio/vocabulaire/maison/table.mp3"},
     {"code": "L", "word": "le fauteuil", "image": "/lib/images/grammaire/fle/parcours/a2-mot-fauteuil.webp", "audio": "/lib/audio/vocabulaire/maison/fauteuil.mp3"},
-    {"code": "M", "word": "le tapis", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tapis.webp", "audio": "/lib/audio/vocabulaire/objets/tapis.mp3"}
+    {"code": "M", "word": "le tapis", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tapis.webp", "audio": "/lib/audio/vocabulaire/objets/tapis.mp3"},
+    {"code": "N", "word": "le buffet", "image": "/lib/images/vocabulaire/maison/buffet.webp", "audio": "/lib/audio/vocabulaire/objets/buffet.mp3"},
+    {"code": "O", "word": "la penderie", "image": "/lib/images/vocabulaire/maison/penderie.webp", "audio": "/lib/audio/vocabulaire/objets/penderie.mp3"}
   ],
   "a2-l04": [
     {"code": "A", "word": "la mairie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mairie.webp"},
@@ -1459,7 +1636,9 @@
     {"code": "J", "word": "la nationalité", "image": "/lib/images/grammaire/fle/identite/nationalite-sara.webp", "note": "Je suis italienne."},
     {"code": "K", "word": "le nom de famille", "image": "/lib/images/grammaire/fle/identite/nom-sara.webp", "note": "Mon nom est Ali."},
     {"code": "L", "word": "le prénom", "image": "/lib/images/grammaire/fle/identite/prenom-sara.webp", "note": "Je m’appelle Sara."},
-    {"code": "M", "word": "la ville", "image": "/lib/images/vocabulaire/ville/ville.webp"}
+    {"code": "M", "word": "la ville", "image": "/lib/images/vocabulaire/ville/ville.webp"},
+    {"code": "N", "word": "le village", "image": "/lib/images/vocabulaire/ville/village.webp"},
+    {"code": "O", "word": "le guichet de commune", "image": "/lib/images/vocabulaire/ville/guichet-de-commune.webp", "audio": "/lib/audio/vocabulaire/ville/guichet-de-commune.mp3"}
   ],
   "sejourA2": [
     {"code": "A", "word": "le permis de séjour", "image": "/lib/images/grammaire/fle/parcours/a2-mot-permis-de-sejour.webp", "audio": "/lib/audio/vocabulaire/argent-administration/permis-de-sejour.mp3"},
@@ -1474,7 +1653,9 @@
     {"code": "J", "word": "le document", "image": "/lib/images/grammaire/fle/parcours/a2-mot-formulaire.webp"},
     {"code": "K", "word": "l’autorisation", "image": "/lib/images/vie-scolaire/lexique/autorisation.webp"},
     {"code": "L", "word": "le délai", "image": "/lib/images/vie-scolaire/lexique/delai.webp", "audio": "/lib/audio/vocabulaire/objets/délai.mp3"},
-    {"code": "M", "word": "le tampon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tampon.webp", "audio": "/lib/audio/vocabulaire/argent-administration/tampon.mp3"}
+    {"code": "M", "word": "le tampon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tampon.webp", "audio": "/lib/audio/vocabulaire/argent-administration/tampon.mp3"},
+    {"code": "N", "word": "la pochette", "image": "/lib/images/maths/grandeurs/choisir-une-unite/pochette-plastique.webp"},
+    {"code": "O", "word": "la carte", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carte.webp", "audio": "/lib/audio/vocabulaire/administration/carte.mp3"}
   ],
   "banqueA2": [
     {"code": "A", "word": "la banque", "image": "/lib/images/grammaire/fle/parcours/a2-mot-banque.webp", "audio": "/lib/audio/vocabulaire/ville/banque.mp3"},
@@ -1489,7 +1670,9 @@
     {"code": "J", "word": "la taxe", "image": "/lib/images/vocabulaire/argent-administration/taxe.webp", "audio": "/lib/audio/vocabulaire/objets/taxe.mp3"},
     {"code": "K", "word": "le conseiller", "image": "/lib/images/vocabulaire/metiers/employe-de-bureau.webp"},
     {"code": "L", "word": "le franc", "image": "/lib/images/grammaire/fle/parcours/a2-mot-piece-de-monnaie.webp", "audio": "/lib/audio/vocabulaire/objets/franc.mp3"},
-    {"code": "M", "word": "l’épargne", "image": "/lib/images/vocabulaire/argent-administration/tirelire.webp"}
+    {"code": "M", "word": "l’épargne", "image": "/lib/images/vocabulaire/argent-administration/tirelire.webp"},
+    {"code": "N", "word": "le RIB", "image": "/lib/images/vocabulaire/argent-administration/rib.webp", "audio": "/lib/audio/vocabulaire/argent-administration/rib.mp3"},
+    {"code": "O", "word": "le distributeur automatique", "image": "/lib/images/vocabulaire/ville/distributeur-automatique.webp", "audio": "/lib/audio/vocabulaire/ville/distributeur-automatique.mp3"}
   ],
   "forfaitA2": [
     {"code": "A", "word": "le smartphone", "image": "/lib/images/grammaire/fle/parcours/a2-mot-smartphone.webp", "audio": "/lib/audio/vocabulaire/objets/smartphone.mp3"},
@@ -1504,7 +1687,9 @@
     {"code": "J", "word": "la connexion", "image": "/lib/images/vocabulaire/technologie/internet.webp"},
     {"code": "K", "word": "le chargeur sans fil", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chargeur.webp"},
     {"code": "L", "word": "le numéro d’urgence", "image": "/lib/images/grammaire/fle/lexique/ambulance.webp"},
-    {"code": "M", "word": "la batterie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-batterie.webp", "audio": "/lib/audio/vocabulaire/objets/batterie.mp3"}
+    {"code": "M", "word": "la batterie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-batterie.webp", "audio": "/lib/audio/vocabulaire/objets/batterie.mp3"},
+    {"code": "N", "word": "le SMS", "image": "/lib/images/tcf/qcm-audit/cfr/conversation-sms-sur-telephone-047a.webp", "audio": "/lib/audio/vocabulaire/technologie/sms.mp3"},
+    {"code": "O", "word": "la sonnerie", "image": "/lib/images/grammaire/theorie/source/lecture-sonnerie.webp", "audio": "/lib/audio/vocabulaire/ecole/sonnerie.mp3"}
   ],
   "reportageA2": [
     {"code": "A", "word": "la journaliste", "image": "/lib/images/grammaire/fle/parcours/a2-mot-journaliste.webp", "audio": "/lib/audio/vocabulaire/actualite/journaliste.mp3"},
@@ -1519,7 +1704,9 @@
     {"code": "J", "word": "la presse", "image": "/lib/images/vocabulaire/ecole-bureau/gazette.webp"},
     {"code": "K", "word": "la pomme", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pomme.webp", "audio": "/lib/audio/vocabulaire/fruits/pomme.mp3"},
     {"code": "L", "word": "le fromage", "image": "/lib/images/grammaire/fle/parcours/a2-mot-fromage.webp", "audio": "/lib/audio/vocabulaire/nourriture/fromage.mp3"},
-    {"code": "M", "word": "la balance de cuisine", "image": "/lib/images/vocabulaire/electromenager/balance-de-cuisine.webp", "audio": "/lib/audio/vocabulaire/electromenager/balance-de-cuisine.mp3"}
+    {"code": "M", "word": "la balance de cuisine", "image": "/lib/images/vocabulaire/electromenager/balance-de-cuisine.webp", "audio": "/lib/audio/vocabulaire/electromenager/balance-de-cuisine.mp3"},
+    {"code": "N", "word": "le magazine", "image": "/lib/images/grammaire/fle/parcours/a2-mot-magazine.webp", "audio": "/lib/audio/vocabulaire/objets/magazine.mp3"},
+    {"code": "O", "word": "la balance commerciale", "image": "/lib/images/vocabulaire/objets/balance-commerciale.webp", "audio": "/lib/audio/vocabulaire/objets/balance-commerciale.mp3"}
   ],
   "a2-l05": [
     {"code": "A", "word": "l’exposition", "image": "/lib/images/grammaire/fle/parcours/a2-mot-exposition.webp", "audio": "/lib/audio/vocabulaire/loisirs/exposition.mp3"},
@@ -1534,7 +1721,9 @@
     {"code": "J", "word": "l’affiche", "image": "/lib/images/sante/symptomes/affiche-grippe.webp"},
     {"code": "K", "word": "la salle", "image": "/lib/images/maths/reperage/scenes/salle-fete.webp", "audio": "/lib/audio/vocabulaire/logement/salle.mp3"},
     {"code": "L", "word": "la sortie", "image": "/lib/images/vocabulaire/ville/sortie.webp", "audio": "/lib/audio/vocabulaire/ville/sortie.mp3"},
-    {"code": "M", "word": "la galerie", "image": "/lib/images/vocabulaire/actions/regarder-une-peinture.webp"}
+    {"code": "M", "word": "la galerie", "image": "/lib/images/vocabulaire/actions/regarder-une-peinture.webp"},
+    {"code": "N", "word": "la statuette", "image": "/lib/images/vocabulaire/objets/statuette.webp", "audio": "/lib/audio/vocabulaire/objets/statuette.mp3"},
+    {"code": "O", "word": "le château", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chateau.webp"}
   ],
   "piqueNiqueA2": [
     {"code": "A", "word": "le pique-nique", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pique-nique.webp"},
@@ -1549,7 +1738,9 @@
     {"code": "J", "word": "la salade de fruits", "image": "/lib/images/vocabulaire/desserts/salade-de-fruits.webp"},
     {"code": "K", "word": "les chips", "image": "/lib/images/vocabulaire/aliments/chips.webp"},
     {"code": "L", "word": "le biscuit", "image": "/lib/images/vocabulaire/desserts/biscuit.webp"},
-    {"code": "M", "word": "la limonade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-limonade.webp", "audio": "/lib/audio/vocabulaire/objets/limonade.mp3"}
+    {"code": "M", "word": "la limonade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-limonade.webp", "audio": "/lib/audio/vocabulaire/objets/limonade.mp3"},
+    {"code": "N", "word": "l’eau gazeuse", "image": "/lib/images/grammaire/fle/parcours/a2-mot-eau-gazeuse.webp", "audio": "/lib/audio/vocabulaire/boissons/eau-gazeuse.mp3"},
+    {"code": "O", "word": "le poulet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-poulet.webp", "audio": "/lib/audio/vocabulaire/animaux/poulet.mp3"}
   ],
   "a2-l06": [
     {"code": "A", "word": "l’invitation", "image": "/lib/images/grammaire/fle/parcours/a2-mot-invitation.webp"},
@@ -1564,7 +1755,9 @@
     {"code": "J", "word": "la place", "image": "/lib/images/vocabulaire/ville/place.webp", "audio": "/lib/audio/vocabulaire/ville/place.mp3"},
     {"code": "K", "word": "le bénévole", "image": "/lib/images/societe/po/b1/participer-stand-benevoles.webp"},
     {"code": "L", "word": "le voisin", "image": "/lib/images/grammaire/fle/famille/voisins.webp", "audio": "/lib/audio/vocabulaire/objets/voisin.mp3"},
-    {"code": "M", "word": "la fontaine", "image": "/lib/images/grammaire/fle/parcours/a2-mot-fontaine.webp", "audio": "/lib/audio/vocabulaire/ville/fontaine.mp3"}
+    {"code": "M", "word": "la fontaine", "image": "/lib/images/grammaire/fle/parcours/a2-mot-fontaine.webp", "audio": "/lib/audio/vocabulaire/ville/fontaine.mp3"},
+    {"code": "N", "word": "le maillot de bain", "image": "/lib/images/grammaire/fle/parcours/a2-mot-maillot-de-bain.webp", "audio": "/lib/audio/vocabulaire/vetements/maillot-de-bain.mp3"},
+    {"code": "O", "word": "le sirop", "image": "/lib/images/grammaire/fle/parcours/a2-mot-sirop.webp", "audio": "/lib/audio/vocabulaire/sante/sirop.mp3"}
   ],
   "salsaA2": [
     {"code": "A", "word": "la danse", "image": "/lib/images/grammaire/fle/parcours/a2-mot-danse.webp", "audio": "/lib/audio/vocabulaire/loisirs/danse.mp3"},
@@ -1579,7 +1772,9 @@
     {"code": "J", "word": "le pas", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pied.webp"},
     {"code": "K", "word": "la salsa", "image": "/lib/images/grammaire/fle/roles/salsaA2.webp"},
     {"code": "L", "word": "la chaussure de danse", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chaussures.webp"},
-    {"code": "M", "word": "le professeur", "image": "/lib/images/grammaire/falc/etre/professeur.webp", "audio": "/lib/audio/vocabulaire/travail/professeur.mp3"}
+    {"code": "M", "word": "le professeur", "image": "/lib/images/grammaire/falc/etre/professeur.webp", "audio": "/lib/audio/vocabulaire/travail/professeur.mp3"},
+    {"code": "N", "word": "le tambour", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tambour.webp", "audio": "/lib/audio/vocabulaire/objets/tambour.mp3"},
+    {"code": "O", "word": "la trompette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-trompette.webp", "audio": "/lib/audio/vocabulaire/objets/trompette.mp3"}
   ],
   "a2-l07": [
     {"code": "A", "word": "la bibliothèque", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bibliotheque.webp", "audio": "/lib/audio/vocabulaire/ville/bibliotheque.mp3"},
@@ -1594,7 +1789,9 @@
     {"code": "J", "word": "la tasse", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tasse.webp", "audio": "/lib/audio/vocabulaire/cuisine/tasse.mp3"},
     {"code": "K", "word": "le jeu de société", "image": "/lib/images/grammaire/fle/parcours/a2-mot-jeu-de-societe.webp", "audio": "/lib/audio/vocabulaire/loisirs/jeu-de-société.mp3"},
     {"code": "L", "word": "le groupe", "image": "/lib/images/vocabulaire/actions/groupe-d-etudiants.webp", "audio": "/lib/audio/vocabulaire/objets/groupe.mp3"},
-    {"code": "M", "word": "la conversation", "image": "/lib/images/tcf/co/scenes/mobile-a2/004-2-une-conversation-au-cafe.webp"}
+    {"code": "M", "word": "la conversation", "image": "/lib/images/tcf/co/scenes/mobile-a2/004-2-une-conversation-au-cafe.webp"},
+    {"code": "N", "word": "la tisane", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tisane.webp", "audio": "/lib/audio/vocabulaire/objets/tisane.mp3"},
+    {"code": "O", "word": "le jeu", "image": "/lib/images/vocabulaire/loisirs/jeu.webp", "audio": "/lib/audio/vocabulaire/presenter/jeu.mp3"}
   ],
   "preparatifsA2": [
     {"code": "A", "word": "la décoration de fête", "image": "/lib/images/grammaire/fle/parcours/a2-mot-decoration-de-fete.webp"},
@@ -1609,7 +1806,9 @@
     {"code": "J", "word": "la guirlande", "image": "/lib/images/vocabulaire/maison/guirlande.webp", "audio": "/lib/audio/vocabulaire/objets/guirlande.mp3"},
     {"code": "K", "word": "le ruban", "image": "/lib/images/vocabulaire/objets/ruban.webp", "audio": "/lib/audio/vocabulaire/objets/ruban.mp3"},
     {"code": "L", "word": "les confettis", "image": "/lib/images/tcf/catalogue/quotidien/fetes/confetti.webp"},
-    {"code": "M", "word": "le dessert", "image": "/lib/images/grammaire/fle/parcours/a2-mot-dessert.webp", "audio": "/lib/audio/vocabulaire/desserts/dessert.mp3"}
+    {"code": "M", "word": "le dessert", "image": "/lib/images/grammaire/fle/parcours/a2-mot-dessert.webp", "audio": "/lib/audio/vocabulaire/desserts/dessert.mp3"},
+    {"code": "N", "word": "le chocolat chaud", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chocolat-chaud.webp", "audio": "/lib/audio/vocabulaire/objets/chocolat-chaud.mp3"},
+    {"code": "O", "word": "le karaoké", "image": "/lib/images/grammaire/fle/parcours/a2-mot-karaoke.webp", "audio": "/lib/audio/vocabulaire/objets/karaoké.mp3"}
   ],
   "a2-l08": [
     {"code": "A", "word": "la chaise", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chaise.webp", "audio": "/lib/audio/vocabulaire/maison/chaise.mp3"},
@@ -1624,7 +1823,9 @@
     {"code": "J", "word": "la terrasse", "image": "/lib/images/vocabulaire/ville/terrasse.webp"},
     {"code": "K", "word": "le vestiaire", "image": "/lib/images/maths/reperage/scenes/vestiaire.webp"},
     {"code": "L", "word": "les toilettes", "image": "/lib/images/vocabulaire/maison/toilettes.webp"},
-    {"code": "M", "word": "la capacité", "image": "/lib/images/vocabulaire/actions/groupe-d-etudiants.webp"}
+    {"code": "M", "word": "la capacité", "image": "/lib/images/vocabulaire/actions/groupe-d-etudiants.webp"},
+    {"code": "N", "word": "la corde", "image": "/lib/images/grammaire/fle/parcours/a2-mot-corde.webp", "audio": "/lib/audio/vocabulaire/objets/corde.mp3"},
+    {"code": "O", "word": "le vidéoprojecteur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-videoprojecteur.webp", "audio": "/lib/audio/vocabulaire/fle-a2/videoprojecteur.mp3"}
   ],
   "venteLivresA2": [
     {"code": "A", "word": "le livre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-livre.webp"},
@@ -1639,7 +1840,9 @@
     {"code": "J", "word": "le marque-page", "image": "/lib/images/tcf/catalogue/objets/formes/dart-marque-page-carton.webp"},
     {"code": "K", "word": "la vente", "image": "/lib/images/grammaire/fle/roles/venteLivresA2.webp"},
     {"code": "L", "word": "la caisse", "image": "/lib/images/vocabulaire/objets/caisse.webp", "audio": "/lib/audio/vocabulaire/achats/caisse.mp3"},
-    {"code": "M", "word": "le recueil", "image": "/lib/images/vocabulaire/ecole-bureau/recueil.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/recueil.mp3"}
+    {"code": "M", "word": "le recueil", "image": "/lib/images/vocabulaire/ecole-bureau/recueil.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/recueil.mp3"},
+    {"code": "N", "word": "les journaux", "image": "/lib/images/vocabulaire/objets/journaux.webp", "audio": "/lib/audio/vocabulaire/objets/journaux.mp3"},
+    {"code": "O", "word": "la gazette", "image": "/lib/images/vocabulaire/ecole-bureau/gazette.webp", "audio": "/lib/audio/vocabulaire/objets/gazette.mp3"}
   ],
   "a2-l09": [
     {"code": "A", "word": "le cahier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cahier.webp"},
@@ -1654,7 +1857,9 @@
     {"code": "J", "word": "la gomme", "image": "/lib/images/grammaire/fle/parcours/a2-mot-gomme.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/gomme.mp3"},
     {"code": "K", "word": "le crayon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-crayon.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/crayon.mp3"},
     {"code": "L", "word": "le compas", "image": "/lib/images/vocabulaire/ecole-bureau/compas.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/compas.mp3"},
-    {"code": "M", "word": "le brouillon", "image": "/lib/images/vocabulaire/ecole-bureau/brouillon.webp", "audio": "/lib/audio/vocabulaire/objets/brouillon.mp3"}
+    {"code": "M", "word": "le brouillon", "image": "/lib/images/vocabulaire/ecole-bureau/brouillon.webp", "audio": "/lib/audio/vocabulaire/objets/brouillon.mp3"},
+    {"code": "N", "word": "la craie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-craie.webp", "audio": "/lib/audio/vocabulaire/ecole/craie.mp3"},
+    {"code": "O", "word": "l’ardoise", "image": "/lib/images/vocabulaire/ecole-bureau/ardoise.webp", "audio": "/lib/audio/vocabulaire/objets/ardoise.mp3"}
   ],
   "collecteA2": [
     {"code": "A", "word": "le pull", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pull.webp"},
@@ -1669,7 +1874,9 @@
     {"code": "J", "word": "le blouson", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/veste-noire.webp", "audio": "/lib/audio/vocabulaire/vetements/blouson.mp3"},
     {"code": "K", "word": "la jupe", "image": "/lib/images/grammaire/fle/lexique/jupe.webp", "audio": "/lib/audio/vocabulaire/vetements/jupe.mp3"},
     {"code": "L", "word": "le tee-shirt", "image": "/lib/images/vocabulaire/vetements/t-shirt.webp", "audio": "/lib/audio/vocabulaire/vetements/t-shirt.mp3"},
-    {"code": "M", "word": "le foulard", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/076-c-echarpe.webp", "audio": "/lib/audio/vocabulaire/vetements/foulard.mp3"}
+    {"code": "M", "word": "le foulard", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/076-c-echarpe.webp", "audio": "/lib/audio/vocabulaire/vetements/foulard.mp3"},
+    {"code": "N", "word": "la casquette", "image": "/lib/images/grammaire/fle/parcours/a2-mot-casquette.webp", "audio": "/lib/audio/vocabulaire/vetements/casquette.mp3"},
+    {"code": "O", "word": "les bottes", "image": "/lib/images/vocabulaire/vetements/bottes.webp", "audio": "/lib/audio/vocabulaire/vetements/bottes.mp3"}
   ],
   "a2-l10": [
     {"code": "A", "word": "le vélo", "image": "/lib/images/grammaire/fle/parcours/a2-mot-velo.webp", "audio": "/lib/audio/vocabulaire/transports/velo.mp3"},
@@ -1684,7 +1891,9 @@
     {"code": "J", "word": "la montre", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/montre.webp", "audio": "/lib/audio/vocabulaire/accessoires/montre.mp3"},
     {"code": "K", "word": "la vaisselle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-assiette.webp"},
     {"code": "L", "word": "le don", "image": "/lib/images/grammaire/fle/roles/a2-l10.webp"},
-    {"code": "M", "word": "le carton de livres", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carton.webp"}
+    {"code": "M", "word": "le carton de livres", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carton.webp"},
+    {"code": "N", "word": "la poupée", "image": "/lib/images/vocabulaire/loisirs/poupée.webp", "audio": "/lib/audio/vocabulaire/objets/poupée.mp3"},
+    {"code": "O", "word": "le bricolage", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bricolage.webp", "audio": "/lib/audio/vocabulaire/loisirs/bricolage.mp3"}
   ],
   "menuVegetarienA2": [
     {"code": "A", "word": "le menu", "image": "/lib/images/grammaire/fle/parcours/a2-mot-menu.webp", "audio": "/lib/audio/vocabulaire/aliments/menu.mp3"},
@@ -1699,7 +1908,9 @@
     {"code": "J", "word": "le brocoli", "image": "/lib/images/grammaire/fle/parcours/a2-mot-brocoli.webp", "audio": "/lib/audio/vocabulaire/legumes/brocoli.mp3"},
     {"code": "K", "word": "le champignon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-champignon.webp", "audio": "/lib/audio/vocabulaire/legumes/champignon.mp3"},
     {"code": "L", "word": "le chou", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chou.webp", "audio": "/lib/audio/vocabulaire/legumes/chou.mp3"},
-    {"code": "M", "word": "la salade composée", "image": "/lib/images/vocabulaire/aliments/salade-composée.webp", "audio": "/lib/audio/vocabulaire/aliments/salade-composée.mp3"}
+    {"code": "M", "word": "la salade composée", "image": "/lib/images/vocabulaire/aliments/salade-composée.webp", "audio": "/lib/audio/vocabulaire/aliments/salade-composée.mp3"},
+    {"code": "N", "word": "la louche", "image": "/lib/images/grammaire/fle/parcours/a2-mot-louche.webp", "audio": "/lib/audio/vocabulaire/cuisine/louche.mp3"},
+    {"code": "O", "word": "la poêle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-poele.webp", "audio": "/lib/audio/vocabulaire/cuisine/poele.mp3"}
   ],
   "a2-l11": [
     {"code": "A", "word": "le restaurant", "image": "/lib/images/grammaire/fle/parcours/a2-mot-restaurant.webp"},
@@ -1714,7 +1925,9 @@
     {"code": "J", "word": "le plat du jour", "image": "/lib/images/grammaire/fle/parcours/a2-mot-menu.webp"},
     {"code": "K", "word": "le déjeuner", "image": "/lib/images/vocabulaire/aliments/déjeuner.webp", "audio": "/lib/audio/vocabulaire/presenter/déjeuner.mp3"},
     {"code": "L", "word": "la serviette", "image": "/lib/images/vocabulaire/hygiene/serviette.webp", "audio": "/lib/audio/vocabulaire/hygiene/serviette.mp3"},
-    {"code": "M", "word": "la pause", "image": "/lib/images/sante/pause-endroit-calme.webp"}
+    {"code": "M", "word": "la pause", "image": "/lib/images/sante/pause-endroit-calme.webp"},
+    {"code": "N", "word": "l’expresso", "image": "/lib/images/vocabulaire/boissons/expresso.webp", "audio": "/lib/audio/vocabulaire/boissons/expresso.mp3"},
+    {"code": "O", "word": "la boisson", "image": "/lib/images/vocabulaire/boissons/boisson.webp", "audio": "/lib/audio/vocabulaire/animaux/boisson.mp3"}
   ],
   "poterieA2": [
     {"code": "A", "word": "le vase", "image": "/lib/images/grammaire/fle/parcours/a2-mot-vase.webp", "audio": "/lib/audio/vocabulaire/objets/vase.mp3"},
@@ -1729,7 +1942,9 @@
     {"code": "J", "word": "le pichet", "image": "/lib/images/vocabulaire/cuisine/pichet.webp", "audio": "/lib/audio/vocabulaire/cuisine/pichet.mp3"},
     {"code": "K", "word": "la poterie", "image": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/lot06-poterie-gobelets-don.webp"},
     {"code": "L", "word": "le rouleau", "image": "/lib/images/vocabulaire/cuisine/rouleau.webp", "audio": "/lib/audio/vocabulaire/nourriture/rouleau.mp3"},
-    {"code": "M", "word": "le four de potier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-four.webp"}
+    {"code": "M", "word": "le four de potier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-four.webp"},
+    {"code": "N", "word": "la soucoupe", "image": "/lib/images/vocabulaire/cuisine/soucoupe.webp", "audio": "/lib/audio/vocabulaire/cuisine/soucoupe.mp3"},
+    {"code": "O", "word": "la cruche", "image": "/lib/images/vocabulaire/boissons/carafe.webp", "audio": "/lib/audio/vocabulaire/objets/cruche.mp3"}
   ],
   "a2-l12": [
     {"code": "A", "word": "le pinceau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pinceau.webp", "audio": "/lib/audio/vocabulaire/nourriture/pinceau.mp3"},
@@ -1744,7 +1959,9 @@
     {"code": "J", "word": "le cadre", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tableau-minimaliste.webp", "audio": "/lib/audio/vocabulaire/objets/cadre.mp3"},
     {"code": "K", "word": "la palette", "image": "/lib/images/vocabulaire/objets/palette.webp", "audio": "/lib/audio/vocabulaire/objets/palette.mp3"},
     {"code": "L", "word": "la gouache", "image": "/lib/images/grammaire/fle/parcours/a2-mot-peinture.webp", "audio": "/lib/audio/vocabulaire/objets/gouache.mp3"},
-    {"code": "M", "word": "le fusain", "image": "/lib/images/vocabulaire/ecole-bureau/fusain.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/fusain.mp3"}
+    {"code": "M", "word": "le fusain", "image": "/lib/images/vocabulaire/ecole-bureau/fusain.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/fusain.mp3"},
+    {"code": "N", "word": "la spatule", "image": "/lib/images/grammaire/fle/parcours/a2-mot-spatule.webp", "audio": "/lib/audio/vocabulaire/cuisine/spatule.mp3"},
+    {"code": "O", "word": "l’encre", "image": "/lib/images/vocabulaire/ecole-bureau/encre.webp", "audio": "/lib/audio/vocabulaire/objets/encre.mp3"}
   ],
   "saladeA2": [
     {"code": "A", "word": "le couteau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-couteau.webp"},
@@ -1759,7 +1976,9 @@
     {"code": "J", "word": "l’huile", "image": "/lib/images/vocabulaire/aliments/huile.webp"},
     {"code": "K", "word": "le vinaigre", "image": "/lib/images/vocabulaire/aliments/vinaigre.webp", "audio": "/lib/audio/vocabulaire/objets/vinaigre.mp3"},
     {"code": "L", "word": "l’ail", "image": "/lib/images/vocabulaire/legumes/ail.webp", "audio": "/lib/audio/vocabulaire/travail/ail.mp3"},
-    {"code": "M", "word": "l’oignon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-oignon.webp", "audio": "/lib/audio/vocabulaire/legumes/oignon.mp3"}
+    {"code": "M", "word": "l’oignon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-oignon.webp", "audio": "/lib/audio/vocabulaire/legumes/oignon.mp3"},
+    {"code": "N", "word": "le citron", "image": "/lib/images/grammaire/fle/parcours/a2-mot-citron.webp", "audio": "/lib/audio/vocabulaire/fruits/citron.mp3"},
+    {"code": "O", "word": "le poivron", "image": "/lib/images/grammaire/fle/parcours/a2-mot-poivron.webp", "audio": "/lib/audio/vocabulaire/legumes/poivron.mp3"}
   ],
   "a2-l13": [
     {"code": "A", "word": "le dessin", "image": "/lib/images/grammaire/fle/parcours/a2-mot-dessin.webp", "audio": "/lib/audio/vocabulaire/loisirs/dessin.mp3"},
@@ -1774,7 +1993,9 @@
     {"code": "J", "word": "le jardinage", "image": "/lib/images/grammaire/fle/parcours/a2-mot-jardinage.webp", "audio": "/lib/audio/vocabulaire/loisirs/jardinage.mp3"},
     {"code": "K", "word": "le piano", "image": "/lib/images/grammaire/fle/parcours/a2-mot-piano.webp", "audio": "/lib/audio/vocabulaire/objets/piano.mp3"},
     {"code": "L", "word": "le concert", "image": "/lib/images/grammaire/fle/parcours/a2-mot-concert.webp", "audio": "/lib/audio/vocabulaire/musique/concert.mp3"},
-    {"code": "M", "word": "la flûte", "image": "/lib/images/grammaire/fle/parcours/a2-mot-flute.webp", "audio": "/lib/audio/vocabulaire/objets/flûte.mp3"}
+    {"code": "M", "word": "la flûte", "image": "/lib/images/grammaire/fle/parcours/a2-mot-flute.webp", "audio": "/lib/audio/vocabulaire/objets/flûte.mp3"},
+    {"code": "N", "word": "le billard", "image": "/lib/images/grammaire/fle/parcours/a2-mot-billard.webp", "audio": "/lib/audio/vocabulaire/objets/billard.mp3"},
+    {"code": "O", "word": "le violon", "image": "/lib/images/grammaire/fle/parcours/a2-mot-violon.webp", "audio": "/lib/audio/vocabulaire/objets/violon.mp3"}
   ],
   "sentierA2": [
     {"code": "A", "word": "le bateau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bateau.webp", "audio": "/lib/audio/vocabulaire/transports/bateau.mp3"},
@@ -1789,7 +2010,9 @@
     {"code": "J", "word": "la forêt", "image": "/lib/images/grammaire/fle/parcours/a2-mot-foret.webp", "audio": "/lib/audio/vocabulaire/nature/forêt.mp3"},
     {"code": "K", "word": "la randonnée", "image": "/lib/images/grammaire/fle/parcours/a2-mot-randonnee.webp", "audio": "/lib/audio/vocabulaire/loisirs/randonnee.mp3"},
     {"code": "L", "word": "la boussole", "image": "/lib/images/vocabulaire/voyage/boussole.webp", "audio": "/lib/audio/vocabulaire/objets/boussole.mp3"},
-    {"code": "M", "word": "le paysage", "image": "/lib/images/vocabulaire/nature/paysage.webp", "audio": "/lib/audio/vocabulaire/presenter/paysage.mp3"}
+    {"code": "M", "word": "le paysage", "image": "/lib/images/vocabulaire/nature/paysage.webp", "audio": "/lib/audio/vocabulaire/presenter/paysage.mp3"},
+    {"code": "N", "word": "la cascade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cascade.webp", "audio": "/lib/audio/vocabulaire/nature/cascade.mp3"},
+    {"code": "O", "word": "le ponton", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ponton.webp", "audio": "/lib/audio/vocabulaire/objets/ponton.mp3"}
   ],
   "a2-l14": [
     {"code": "A", "word": "la plage", "image": "/lib/images/grammaire/fle/parcours/a2-mot-plage.webp"},
@@ -1804,7 +2027,9 @@
     {"code": "J", "word": "le givre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-givre.webp"},
     {"code": "K", "word": "la grêle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-grele.webp", "audio": "/lib/audio/vocabulaire/journee/grele.mp3"},
     {"code": "L", "word": "le parapluie", "image": "/lib/images/grammaire/fle/lexique/parapluie.webp", "audio": "/lib/audio/vocabulaire/objets/parapluie.mp3"},
-    {"code": "M", "word": "l’imperméable", "image": "/lib/images/vocabulaire/vetements/imperméable.webp", "audio": "/lib/audio/vocabulaire/vetements/imperméable.mp3"}
+    {"code": "M", "word": "l’imperméable", "image": "/lib/images/vocabulaire/vetements/imperméable.webp", "audio": "/lib/audio/vocabulaire/vetements/imperméable.mp3"},
+    {"code": "N", "word": "le vent", "image": "/lib/images/grammaire/fle/parcours/a2-mot-vent.webp", "audio": "/lib/audio/vocabulaire/meteo/vent.mp3"},
+    {"code": "O", "word": "la mer", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mer.webp", "audio": "/lib/audio/vocabulaire/nature/mer.mp3"}
   ],
   "gardeA2": [
     {"code": "A", "word": "le médecin", "image": "/lib/images/grammaire/fle/parcours/a2-mot-medecin.webp", "audio": "/lib/audio/vocabulaire/sante/medecin.mp3"},
@@ -1837,7 +2062,9 @@
     {"code": "J", "word": "la joue", "image": "/lib/images/vocabulaire/corps/joue.webp", "audio": "/lib/audio/vocabulaire/corps/joue.mp3"},
     {"code": "K", "word": "la langue", "image": "/lib/images/vocabulaire/corps/langue.webp", "audio": "/lib/audio/vocabulaire/objets/langue.mp3"},
     {"code": "L", "word": "la douleur", "image": "/lib/images/grammaire/fle/lexique/douleur.webp", "audio": "/lib/audio/vocabulaire/sante/douleur.mp3"},
-    {"code": "M", "word": "la salle d’attente", "image": "/lib/images/grammaire/fle/lexique/salle-dattente.webp", "audio": "/lib/audio/vocabulaire/ville/salle-d-attente.mp3"}
+    {"code": "M", "word": "la salle d’attente", "image": "/lib/images/grammaire/fle/lexique/salle-dattente.webp", "audio": "/lib/audio/vocabulaire/ville/salle-d-attente.mp3"},
+    {"code": "N", "word": "le comprimé", "image": "/lib/images/grammaire/fle/parcours/a2-mot-comprime.webp", "audio": "/lib/audio/vocabulaire/sante/comprime.mp3"},
+    {"code": "O", "word": "l’hygiène", "image": "/lib/images/vocabulaire/hygiene/hygiène.webp", "audio": "/lib/audio/vocabulaire/objets/hygiène.mp3"}
   ],
   "parcoursSanteA2": [
     {"code": "A", "word": "la course", "image": "/lib/images/grammaire/fle/parcours/a2-mot-course.webp", "audio": "/lib/audio/vocabulaire/sports/course.mp3"},
@@ -1852,7 +2079,9 @@
     {"code": "J", "word": "la gourde", "image": "/lib/images/tcf/reglement/gourde.webp", "audio": "/lib/audio/vocabulaire/objets/gourde.mp3"},
     {"code": "K", "word": "le jogging", "image": "/lib/images/tcf/catalogue/quotidien/vetements/jogging.webp"},
     {"code": "L", "word": "le souffle", "image": "/lib/images/maths/collections/souffler-bulles.webp"},
-    {"code": "M", "word": "le coureur", "image": "/lib/images/vocabulaire/actions/courir.webp"}
+    {"code": "M", "word": "le coureur", "image": "/lib/images/vocabulaire/actions/courir.webp"},
+    {"code": "N", "word": "le bras", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bras.webp", "audio": "/lib/audio/vocabulaire/corps/bras.mp3"},
+    {"code": "O", "word": "la gymnastique", "image": "/lib/images/grammaire/fle/parcours/a2-mot-gymnastique.webp", "audio": "/lib/audio/vocabulaire/sports/gymnastique.mp3"}
   ],
   "a2-l16": [
     {"code": "A", "word": "le stade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-stade.webp", "audio": "/lib/audio/vocabulaire/objets/stade.mp3"},
@@ -1868,7 +2097,8 @@
     {"code": "K", "word": "le tennis", "image": "/lib/images/grammaire/fle/parcours/a2-mot-tennis.webp", "audio": "/lib/audio/vocabulaire/sports/tennis.mp3"},
     {"code": "L", "word": "l’escalade", "image": "/lib/images/grammaire/fle/parcours/a2-mot-escalade.webp", "audio": "/lib/audio/vocabulaire/sports/escalade.mp3"},
     {"code": "M", "word": "la raquette", "image": "/lib/images/vocabulaire/sports/raquette-de-tennis.webp", "audio": "/lib/audio/vocabulaire/objets/raquette.mp3"},
-    {"code": "N", "word": "le gymnase", "image": "/lib/images/grammaire/fle/lexique/gymnase.webp", "audio": "/lib/audio/vocabulaire/ville/gymnase.mp3"}
+    {"code": "N", "word": "le gymnase", "image": "/lib/images/grammaire/fle/lexique/gymnase.webp", "audio": "/lib/audio/vocabulaire/ville/gymnase.mp3"},
+    {"code": "O", "word": "la piscine", "image": "/lib/images/grammaire/fle/parcours/a2-mot-piscine.webp", "audio": "/lib/audio/vocabulaire/ville/piscine.mp3"}
   ],
   "coursesA2": [
     {"code": "A", "word": "la carotte", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carotte.webp", "audio": "/lib/audio/vocabulaire/legumes/carotte.mp3"},
@@ -1901,7 +2131,9 @@
     {"code": "J", "word": "le beurre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-beurre.webp", "audio": "/lib/audio/vocabulaire/aliments/beurre.mp3"},
     {"code": "K", "word": "l’allergie", "image": "/lib/images/vocabulaire/sante/allergie.webp", "audio": "/lib/audio/vocabulaire/sante/allergie.mp3"},
     {"code": "L", "word": "la viande", "image": "/lib/images/vocabulaire/aliments/viande.webp", "audio": "/lib/audio/vocabulaire/nourriture/viande.mp3"},
-    {"code": "M", "word": "le poisson", "image": "/lib/images/vocabulaire/animaux-aquatiques/poisson.webp", "audio": "/lib/audio/vocabulaire/nourriture/poisson.mp3"}
+    {"code": "M", "word": "le poisson", "image": "/lib/images/vocabulaire/animaux-aquatiques/poisson.webp", "audio": "/lib/audio/vocabulaire/nourriture/poisson.mp3"},
+    {"code": "N", "word": "le chocolat", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chocolat.webp", "audio": "/lib/audio/vocabulaire/desserts/chocolat.mp3"},
+    {"code": "O", "word": "le yaourt", "image": "/lib/images/grammaire/fle/parcours/a2-mot-yaourt.webp", "audio": "/lib/audio/vocabulaire/objets/yaourt.mp3"}
   ],
   "loyersA2": [
     {"code": "A", "word": "la maison", "image": "/lib/images/grammaire/fle/parcours/a2-mot-maison.webp"},
@@ -1916,7 +2148,9 @@
     {"code": "J", "word": "le garage à vélos", "image": "/lib/images/tcf/co/qcm/mobile-a2/garage-a-velos.webp"},
     {"code": "K", "word": "le grenier", "image": "/lib/images/vocabulaire/maison/grenier.webp"},
     {"code": "L", "word": "les charges", "image": "/lib/images/societe/ce-documents/societe-logement-ce-decompte-charges.webp"},
-    {"code": "M", "word": "la surface", "image": "/lib/images/maths/parc-perimetres/plan.webp", "audio": "/lib/audio/vocabulaire/objets/surface.mp3"}
+    {"code": "M", "word": "la surface", "image": "/lib/images/maths/parc-perimetres/plan.webp", "audio": "/lib/audio/vocabulaire/objets/surface.mp3"},
+    {"code": "N", "word": "le chalet", "image": "/lib/images/vocabulaire/maison/chalet.webp"},
+    {"code": "O", "word": "la salle de bains", "image": "/lib/images/vocabulaire/maison/salle-de-bain.webp"}
   ],
   "a2-l18": [
     {"code": "A", "word": "le bus", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bus.webp", "audio": "/lib/audio/vocabulaire/transports/bus.mp3"},
@@ -1931,7 +2165,9 @@
     {"code": "J", "word": "l’embouteillage", "image": "/lib/images/vocabulaire/transports/embouteillage.webp", "audio": "/lib/audio/vocabulaire/transports/embouteillage.mp3"},
     {"code": "K", "word": "l’autoroute", "image": "/lib/images/grammaire/fle/lexique/autoroute.webp", "audio": "/lib/audio/vocabulaire/transports/autoroute.mp3"},
     {"code": "L", "word": "la piste cyclable", "image": "/lib/images/grammaire/fle/parcours/a2-mot-piste-cyclable.webp", "audio": "/lib/audio/vocabulaire/ville/piste-cyclable.mp3"},
-    {"code": "M", "word": "la durée", "image": "/lib/images/grammaire/theorie/duree-de-neuf-a-onze-heures.webp"}
+    {"code": "M", "word": "la durée", "image": "/lib/images/grammaire/theorie/duree-de-neuf-a-onze-heures.webp"},
+    {"code": "N", "word": "le taxi", "image": "/lib/images/grammaire/fle/parcours/a2-mot-taxi.webp", "audio": "/lib/audio/vocabulaire/transports/taxi.mp3"},
+    {"code": "O", "word": "le téléphérique", "image": "/lib/images/grammaire/fle/parcours/a2-mot-telepherique.webp", "audio": "/lib/audio/vocabulaire/objets/téléphérique.mp3"}
   ],
   "pauseA2": [
     {"code": "A", "word": "la main", "image": "/lib/images/grammaire/fle/parcours/a2-mot-main.webp", "audio": "/lib/audio/vocabulaire/corps/main.mp3"},
@@ -1946,7 +2182,9 @@
     {"code": "J", "word": "la peur", "image": "/lib/images/vocabulaire/actions/frisson.webp", "audio": "/lib/audio/vocabulaire/objets/peur.mp3"},
     {"code": "K", "word": "la larme", "image": "/lib/images/vocabulaire/actions/pleurer.webp", "audio": "/lib/audio/vocabulaire/objets/larme.mp3"},
     {"code": "L", "word": "le geste", "image": "/lib/images/vocabulaire/actions/lever-la-main.webp", "audio": "/lib/audio/vocabulaire/objets/geste.mp3"},
-    {"code": "M", "word": "la voix", "image": "/lib/images/vocabulaire/autre/voix.webp", "audio": "/lib/audio/vocabulaire/objets/voix.mp3"}
+    {"code": "M", "word": "la voix", "image": "/lib/images/vocabulaire/autre/voix.webp", "audio": "/lib/audio/vocabulaire/objets/voix.mp3"},
+    {"code": "N", "word": "la tristesse", "image": "/lib/images/vocabulaire/famille-personnes/triste.webp", "audio": "/lib/audio/vocabulaire/presenter/tristesse.mp3"},
+    {"code": "O", "word": "la joie", "image": "/lib/images/vocabulaire/famille-personnes/contente.webp", "audio": "/lib/audio/vocabulaire/presenter/joie.mp3"}
   ],
   "a2-l19": [
     {"code": "A", "word": "le bureau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bureau.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/bureau.mp3"},
@@ -1961,7 +2199,9 @@
     {"code": "J", "word": "le calme", "image": "/lib/images/grammaire/fle/lexique/calme.webp", "audio": "/lib/audio/vocabulaire/presenter/calme.mp3"},
     {"code": "K", "word": "la concentration", "image": "/lib/images/vocabulaire/actions/lire-a-la-bibliotheque.webp"},
     {"code": "L", "word": "le poste de travail", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ordinateur.webp"},
-    {"code": "M", "word": "le panneau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-panneau.webp", "audio": "/lib/audio/vocabulaire/ville/panneau.mp3"}
+    {"code": "M", "word": "le panneau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-panneau.webp", "audio": "/lib/audio/vocabulaire/ville/panneau.mp3"},
+    {"code": "N", "word": "la lumière", "image": "/lib/images/vocabulaire/maison/lumière.webp", "audio": "/lib/audio/vocabulaire/maison/lumière.mp3"},
+    {"code": "O", "word": "la cloison", "image": "/lib/images/grammaire/fle/parcours/a2-mot-mur.webp", "audio": "/lib/audio/vocabulaire/objets/cloison.mp3"}
   ],
   "orientationA2": [
     {"code": "A", "word": "le diplôme", "image": "/lib/images/grammaire/fle/parcours/a2-mot-diplome.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/diplôme.mp3"},
@@ -1976,7 +2216,9 @@
     {"code": "J", "word": "le coiffeur", "image": "/lib/images/vocabulaire/metiers/coiffeur.webp"},
     {"code": "K", "word": "le boucher", "image": "/lib/images/vocabulaire/metiers/boucher.webp"},
     {"code": "L", "word": "le plombier", "image": "/lib/images/vocabulaire/metiers/plombier.webp", "audio": "/lib/audio/vocabulaire/metiers/plombier.mp3"},
-    {"code": "M", "word": "le peintre", "image": "/lib/images/vocabulaire/metiers/peintre.webp"}
+    {"code": "M", "word": "le peintre", "image": "/lib/images/vocabulaire/metiers/peintre.webp"},
+    {"code": "N", "word": "le menuisier", "image": "/lib/images/vocabulaire/metiers/menuisier.webp"},
+    {"code": "O", "word": "le pâtissier", "image": "/lib/images/vocabulaire/metiers/pâtissier.webp", "audio": "/lib/audio/vocabulaire/metiers/pâtissier.mp3"}
   ],
   "a2-l20": [
     {"code": "A", "word": "l’ordinateur", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ordinateur.webp", "audio": "/lib/audio/vocabulaire/objets/ordinateur.mp3"},
@@ -1991,7 +2233,9 @@
     {"code": "J", "word": "le rapporteur", "image": "/lib/images/vocabulaire/ecole-bureau/rapporteur.webp", "audio": "/lib/audio/vocabulaire/objets/rapporteur.mp3"},
     {"code": "K", "word": "la carte d’étudiant", "image": "/lib/images/vocabulaire/argent-administration/carte-detudiant.webp", "audio": "/lib/audio/vocabulaire/travail/carte-detudiant.mp3"},
     {"code": "L", "word": "le surligneur", "image": "/lib/images/vocabulaire/ecole-bureau/surligneur.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/surligneur.mp3"},
-    {"code": "M", "word": "l’étudiant", "image": "/lib/images/vocabulaire/metiers/étudiant.webp"}
+    {"code": "M", "word": "l’étudiant", "image": "/lib/images/vocabulaire/metiers/étudiant.webp"},
+    {"code": "N", "word": "le carnet", "image": "/lib/images/grammaire/fle/parcours/a2-mot-carnet.webp", "audio": "/lib/audio/vocabulaire/objets/carnet.mp3"},
+    {"code": "O", "word": "le polycopié", "image": "/lib/images/vocabulaire/ecole-bureau/polycopié.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/polycopié.mp3"}
   ],
   "boulangerieA2": [
     {"code": "A", "word": "la boulangerie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-boulangerie.webp", "audio": "/lib/audio/vocabulaire/ville/boulangerie.mp3"},
@@ -2006,7 +2250,9 @@
     {"code": "J", "word": "la pâtisserie", "image": "/lib/images/vocabulaire/ville/patisserie.webp", "audio": "/lib/audio/vocabulaire/ville/patisserie.mp3"},
     {"code": "K", "word": "la viennoiserie", "image": "/lib/images/vocabulaire/aliments/viennoiserie.webp", "audio": "/lib/audio/vocabulaire/animaux/viennoiserie.mp3"},
     {"code": "L", "word": "la confiture", "image": "/lib/images/vocabulaire/aliments/confiture.webp", "audio": "/lib/audio/vocabulaire/aliments/confiture.mp3"},
-    {"code": "M", "word": "le batteur", "image": "/lib/images/vocabulaire/electromenager/batteur.webp"}
+    {"code": "M", "word": "le batteur", "image": "/lib/images/vocabulaire/electromenager/batteur.webp"},
+    {"code": "N", "word": "la galette", "image": "/lib/images/vocabulaire/desserts/galette.webp"},
+    {"code": "O", "word": "le chausson aux pommes", "image": "/lib/images/grammaire/fle/lexique/chausson.webp"}
   ],
   "a2-l21": [
     {"code": "A", "word": "l’entretien d’embauche", "image": "/lib/images/grammaire/fle/lexique/entretien-dembauche.webp", "audio": "/lib/audio/vocabulaire/actions/entretien-d-embauche.mp3"},
@@ -2021,7 +2267,9 @@
     {"code": "J", "word": "la cantine", "image": "/lib/images/tcf/co/bg/cantine.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/cantine.mp3"},
     {"code": "K", "word": "le chauffeur de bus", "image": "/lib/images/vocabulaire/metiers/chauffeur-de-bus.webp", "audio": "/lib/audio/vocabulaire/metiers/chauffeur-de-bus.mp3"},
     {"code": "L", "word": "le caissier", "image": "/lib/images/vocabulaire/metiers/caissier.webp", "audio": "/lib/audio/vocabulaire/metiers/caissier.mp3"},
-    {"code": "M", "word": "le garagiste", "image": "/lib/images/vocabulaire/metiers/garagiste.webp", "audio": "/lib/audio/vocabulaire/metiers/garagiste.mp3"}
+    {"code": "M", "word": "le garagiste", "image": "/lib/images/vocabulaire/metiers/garagiste.webp", "audio": "/lib/audio/vocabulaire/metiers/garagiste.mp3"},
+    {"code": "N", "word": "l’atelier", "image": "/lib/images/maths/reperage/scenes/atelier.webp"},
+    {"code": "O", "word": "l’ouvrier", "image": "/lib/images/vocabulaire/metiers/ouvrier.webp", "audio": "/lib/audio/vocabulaire/metiers/ouvrier.mp3"}
   ],
   "candidatureA2": [
     {"code": "A", "word": "le clavier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-clavier.webp", "audio": "/lib/audio/vocabulaire/objets/clavier.mp3"},
@@ -2036,7 +2284,9 @@
     {"code": "J", "word": "la pièce jointe", "image": "/lib/images/grammaire/fle/parcours/a2-mot-photocopie.webp"},
     {"code": "K", "word": "le trombone", "image": "/lib/images/tcf/catalogue/objets/ecole/trombone.webp"},
     {"code": "L", "word": "l’envoi", "image": "/lib/images/grammaire/fle/parcours/a2-mot-enveloppe.webp", "audio": "/lib/audio/vocabulaire/objets/envoi.mp3"},
-    {"code": "M", "word": "la lettre de motivation", "image": "/lib/images/tcf/qcm-audit/extension573-lettre-motivation.webp"}
+    {"code": "M", "word": "la lettre de motivation", "image": "/lib/images/tcf/qcm-audit/extension573-lettre-motivation.webp"},
+    {"code": "N", "word": "le papier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-papier.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/papier.mp3"},
+    {"code": "O", "word": "la colle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-colle.webp"}
   ],
   "a2-l22": [
     {"code": "A", "word": "la réceptionniste", "image": "/lib/images/grammaire/fle/parcours/a2-mot-receptionniste.webp", "audio": "/lib/audio/vocabulaire/logement/receptionniste.mp3"},
@@ -2051,7 +2301,9 @@
     {"code": "J", "word": "le client", "image": "/lib/images/vocabulaire/voyage/voyageur.webp"},
     {"code": "K", "word": "la langue étrangère", "image": "/lib/images/vocabulaire/actions/cours-d-anglais.webp"},
     {"code": "L", "word": "le registre", "image": "/lib/images/grammaire/fle/parcours/a2-mot-cahier.webp"},
-    {"code": "M", "word": "la carte de visite", "image": "/lib/images/societe/ce-documents/societe-cantons-ce-lucerne-toponyme.webp"}
+    {"code": "M", "word": "la carte de visite", "image": "/lib/images/societe/ce-documents/societe-cantons-ce-lucerne-toponyme.webp"},
+    {"code": "N", "word": "les lunettes", "image": "/lib/images/grammaire/fle/parcours/a2-mot-lunettes.webp"},
+    {"code": "O", "word": "le hall", "image": "/lib/images/maths/reperage/scenes/hall.webp"}
   ],
   "creationA2": [
     {"code": "A", "word": "la robe", "image": "/lib/images/grammaire/fle/parcours/a2-mot-robe.webp", "audio": "/lib/audio/vocabulaire/vetements/robe.mp3"},
@@ -2067,7 +2319,8 @@
     {"code": "K", "word": "le satin", "image": "/lib/images/vocabulaire/materiaux/satin.webp", "audio": "/lib/audio/vocabulaire/objets/satin.mp3"},
     {"code": "L", "word": "les ciseaux", "image": "/lib/images/grammaire/fle/parcours/a2-mot-ciseaux.webp", "audio": "/lib/audio/vocabulaire/nourriture/ciseaux.mp3"},
     {"code": "M", "word": "l’aiguille", "image": "/lib/images/vie-scolaire/lexique/aiguille.webp"},
-    {"code": "N", "word": "le fil", "image": "/lib/images/vocabulaire/objets/bobine.webp"}
+    {"code": "N", "word": "le fil", "image": "/lib/images/vocabulaire/objets/bobine.webp"},
+    {"code": "O", "word": "le bouton", "image": "/lib/images/grammaire/fle/parcours/a2-mot-bouton.webp", "audio": "/lib/audio/vocabulaire/vetements/bouton.mp3"}
   ],
   "a2-l23": [
     {"code": "A", "word": "la calculatrice", "image": "/lib/images/grammaire/fle/parcours/a2-mot-calculatrice.webp", "audio": "/lib/audio/vocabulaire/objets/calculatrice.mp3"},
@@ -2082,7 +2335,9 @@
     {"code": "J", "word": "la somme", "image": "/lib/images/grammaire/fle/parcours/a2-mot-monnaie.webp", "audio": "/lib/audio/vocabulaire/objets/somme.mp3"},
     {"code": "K", "word": "le montant net", "image": "/lib/images/grammaire/fle/parcours/a2-mot-portefeuille.webp"},
     {"code": "L", "word": "le pourcentage", "image": "/lib/images/vocabulaire/nombres-mesures/pour-cent.webp"},
-    {"code": "M", "word": "le comptable", "image": "/lib/images/vocabulaire/metiers/comptable.webp", "audio": "/lib/audio/vocabulaire/metiers/comptable.mp3"}
+    {"code": "M", "word": "le comptable", "image": "/lib/images/vocabulaire/metiers/comptable.webp", "audio": "/lib/audio/vocabulaire/metiers/comptable.mp3"},
+    {"code": "N", "word": "la fiche", "image": "/lib/images/grammaire/fle/parcours/a2-mot-feuille-de-papier.webp", "audio": "/lib/audio/vocabulaire/objets/fiche.mp3"},
+    {"code": "O", "word": "l’avis", "image": "/lib/images/vocabulaire/argent-administration/avis.webp", "audio": "/lib/audio/vocabulaire/argent-administration/avis.mp3"}
   ],
   "depotA2": [
     {"code": "A", "word": "le badge", "image": "/lib/images/grammaire/fle/parcours/a2-mot-badge.webp", "audio": "/lib/audio/vocabulaire/objets/badge.mp3"},
@@ -2097,7 +2352,9 @@
     {"code": "J", "word": "le casque de chantier", "image": "/lib/images/vocabulaire/outils/casque-de-chantier.webp", "audio": "/lib/audio/vocabulaire/outils/casque-de-chantier.mp3"},
     {"code": "K", "word": "le diable", "image": "/lib/images/vocabulaire/outils/diable.webp", "audio": "/lib/audio/vocabulaire/objets/diable.mp3"},
     {"code": "L", "word": "le fourgon", "image": "/lib/images/vocabulaire/transports/fourgon.webp", "audio": "/lib/audio/vocabulaire/transports/fourgon.mp3"},
-    {"code": "M", "word": "le matériel", "image": "/lib/images/grammaire/fle/roles/materiel.webp"}
+    {"code": "M", "word": "le matériel", "image": "/lib/images/grammaire/fle/roles/materiel.webp"},
+    {"code": "N", "word": "la salopette", "image": "/lib/images/vocabulaire/vetements/salopette.webp", "audio": "/lib/audio/vocabulaire/vetements/salopette.mp3"},
+    {"code": "O", "word": "l’extincteur", "image": "/lib/images/vocabulaire/objets/extincteur.webp", "audio": "/lib/audio/vocabulaire/objets/extincteur.mp3"}
   ],
   "a2-l24": [
     {"code": "A", "word": "la secrétaire", "image": "/lib/images/grammaire/fle/parcours/a2-mot-secretaire.webp", "audio": "/lib/audio/vocabulaire/travail/secretaire.mp3"},
@@ -2112,6 +2369,8 @@
     {"code": "J", "word": "la nuit", "image": "/lib/images/vocabulaire/temps-calendrier/nuit.webp", "audio": "/lib/audio/vocabulaire/temps-calendrier/nuit.mp3"},
     {"code": "K", "word": "le week-end", "image": "/lib/images/vocabulaire/temps-calendrier/week-end.webp"},
     {"code": "L", "word": "les collègues", "image": "/lib/images/grammaire/fle/lexique/collegues.webp", "audio": "/lib/audio/vocabulaire/famille-personnes/collègues.mp3"},
-    {"code": "M", "word": "la réunion", "image": "/lib/images/grammaire/fle/parcours/a2-mot-reunion.webp", "audio": "/lib/audio/vocabulaire/actions/reunion.mp3"}
+    {"code": "M", "word": "la réunion", "image": "/lib/images/grammaire/fle/parcours/a2-mot-reunion.webp", "audio": "/lib/audio/vocabulaire/actions/reunion.mp3"},
+    {"code": "N", "word": "midi", "image": "/lib/images/grammaire/theorie/detourees/manger-a-midi.webp", "audio": "/lib/audio/vocabulaire/heure-horloge/midi.mp3"},
+    {"code": "O", "word": "le réveil", "image": "/lib/images/vocabulaire/objets/réveil.webp", "audio": "/lib/audio/vocabulaire/journee/réveil.mp3"}
   ]
 }

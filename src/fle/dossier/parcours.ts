@@ -1,12 +1,13 @@
 import type { Training, Session } from '../entrainement/catalogue'
+import { wordsPerPage } from '../entrainement/progression'
 import { trainingPlan, objectives } from '../entrainement/plan'
 import { fleActivity, fleTypes, type FleActivity } from '../catalog'
 import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
+import { audioMot } from '../vocabulaire/voix'
 import { illustrated } from '../vocabulaire/cartes'
 import { classList } from '../vocabulaire/identite'
 import vocabularyBanks from './banques.json'
-import { audioMot } from '../vocabulaire/voix'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
 import { familyCards, scenes } from '../vocabulaire/famille-cartes'
@@ -17,12 +18,14 @@ import { intro, subthemes, type Intro } from './debut'
 
 export type Word = { word: string, image?: string, audio?: string, note?: string, clue?: string }
 export const parts = {
-  guide: 'Guide pédagogique', lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
+  guide: 'Guide pédagogique', objectifs: 'Objectifs du cours',
+  lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
   theorie: 'Théorie et expressions', grammaire: 'Exercices de grammaire', CO: 'Compréhension orale',
   CE: 'Compréhension écrite', PO: 'Production orale', PE: 'Production écrite', bilan: 'Synthèse et autoévaluation',
 }
 export type Part = keyof typeof parts
 export type Options = {
+  questions?: import('../comprehension/questions').Picked
   part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, oralCards?: boolean, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
@@ -168,10 +171,10 @@ function coreWords(lesson: Course, unit: string): Word[] {
   return lesson.words.map(([word, image, audio]) => ({ word, image, audio }))
 }
 
-export const wordsPerPage = 12
+export { wordsPerPage }
 const banks: Readonly<Record<string, readonly Word[]>> = vocabularyBanks
 
-// Les douze premières entrées forment la fiche initiale. Les options suivantes
+// Les quinze premières entrées forment la fiche initiale. Les options suivantes
 // appartiennent au même sous-thème, sans ajout automatique de révisions.
 export function wordBank(lesson: Course, unit: string): Word[] {
   const cards = banks[unit]
@@ -195,7 +198,6 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const words = options.words?.length ? options.words : defaults
   if (options.training && objectives.has(unit)) return trainingPlan(words, options.training)
   const pages = Math.ceil(words.length / wordsPerPage)
-  // Les documents historiques contiennent des questions sur six mots précis.
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)
   // Les anciens documents en situation sont aussi proposés séparément.

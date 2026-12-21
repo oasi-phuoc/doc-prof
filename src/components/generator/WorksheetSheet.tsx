@@ -1,3 +1,4 @@
+import { FleForms } from '@/fle/comprehension/forms'
 import { fitFleContent } from '@/fle/fit-content'
 import { ScenarioPage } from '@/fle/scenarios/ScenarioPage'
 import { isFleGuide } from '@/fle/folio'
@@ -464,6 +465,10 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       {activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode==='answers'}/>
         : <Dossier lesson={activity.lesson} face={dossier} correction={mode==='answers'}/>}
     </Root>
+    const offset = blocks[0]?.itemOffset ?? 0
+    // Les anciennes tâches en quatre pages partagent un bloc. Réserver des positions
+    // distinctes aux formats de chaque page, même pour une sélection partielle.
+    const formStart = offset * 32
     const guide = isFleGuide(page)
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     return <Root style={customStyles as CSSProperties} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
@@ -478,7 +483,12 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         disabled={canRegenerateBlock?.(source, asHalf, page) === false}
         onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}
       {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
-        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : page.title}/>}
+        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : activity.lesson === 'B1' ? page.title : undefined}/>}
+      <FleForms.Provider value={{
+        modes:blocks[0]?.tcfFormModes ?? page.tcfFormModes, start:formStart,
+        change:interactiveTcfOptions && actions.onSelectTcfForm
+          ? (i,form)=>actions.onSelectTcfForm!(i-offset,form,source) : undefined,
+      }}>
       <FleContent>
       {dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
@@ -489,6 +499,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
           variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />}
       </FleContent>
+      </FleForms.Provider>
       {!guide && showFooter && <DocumentFooter pageNumber={pageNumber} total={total} reference={institutional.reference}/>}
     </Root>
   }
@@ -1239,6 +1250,12 @@ const WorksheetExercise = memo(function WorksheetExercise({
               coordEdit={item.layout === 'coord' ? coordEdit : undefined}
             />
           )
+          if (isFleDomain(domain) && item.grammar?.unit.kind==='reading' && item.grammar.readingPart?.kind==='question') {
+            return <FleForms.Provider key={question.key} value={{
+              modes:block.tcfFormModes ?? pageTcfForms, start:sourceIndex,
+              change:controls.selectFormAt,
+            }}>{question}</FleForms.Provider>
+          }
           const step = interview && item.logistiquePqStep
           if (!step || block.items[index - 1]?.logistiquePqStep?.number === step.number) return question
           return (

@@ -688,5 +688,15 @@
   "violet": ["Le mélange de rouge et de bleu donne du ~."],
   "à droite": ["Regarde ~, du côté de ta main droite."],
   "à gauche": ["Tourne ~, du côté de ta main gauche."],
-  "écrire": ["Je prends mon stylo pour ~."]
+  "écrire": ["Je prends mon stylo pour ~."],
+  "le mixeur": ["Je mets les fruits dans le ~."],
+  "la fenêtre": ["La poignée de la ~ est cassée."],
+  "le pont": ["À pied, je passe sur le ~."],
+  "le verre": ["Je bois un ~ d’eau."],
+  "la chèvre": ["On fait du fromage avec le lait de la ~."],
+  "le tournevis": ["Pour changer les piles, il faut un ~."],
+  "le climatiseur": ["Il fait chaud dans le bureau. Allume le ~."],
+  "joyeux": ["Mon collègue est très ~ ce matin."],
+  "paresseux": ["Il ne veut jamais nous aider. Il est ~."],
+  "méchant": ["Il se moque de moi. Je le trouve ~."]
 }

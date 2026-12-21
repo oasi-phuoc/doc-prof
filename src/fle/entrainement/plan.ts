@@ -54,7 +54,7 @@ export function batches(all: Card[], id: number) {
 }
 
 export function trainingPlan(words: Word[], training: Training): Step[] {
-  if (training.sequence === 'a1') return a1Plan(words, training)
+  if (training.sequence) return a1Plan(words, training)
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
   const stages = catalogue(part).map(({titles}) => titles.map(({id}) => ({

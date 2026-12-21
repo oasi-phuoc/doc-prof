@@ -6,7 +6,7 @@ export const lesson1 = {
     cards: cards(
       "le lave-linge", "le prix", "le frigo", "le four", "la cafetière", "la télévision",
       "la bouilloire", "le grille-pain", "le congélateur", "le lave-vaisselle", "le mixeur", "l’aspirateur",
-      "le fer à repasser", "le ventilateur",
+      "le fer à repasser", "le ventilateur", "le magasin",
     ),
     goal: "Je peux comparer deux appareils et expliquer mon choix avec le prix total.",
     situation: "À Sion, ton lave-linge est en panne. Tu as 200 francs et tu ne peux pas transporter la machine.",
@@ -201,7 +201,7 @@ export const lesson1 = {
     cards: cards(
       "le portefeuille", "la carte bancaire", "le billet de banque", "la pièce de monnaie", "la monnaie", "le reçu",
       "la banque", "le distributeur de billets", "la carte de crédit", "le prix", "le ticket de caisse", "la facture",
-      "la caisse enregistreuse", "la vendeuse",
+      "la caisse enregistreuse", "la vendeuse", "le magasin",
     ),
     goal: "Je peux choisir une façon de payer et vérifier la monnaie rendue.",
     situation: "À la caisse, ta carte est refusée. Il te reste un billet de 50 francs pour un achat de 38 francs.",
@@ -299,7 +299,7 @@ export const lesson1 = {
     cards: cards(
       "le colis", "le camion", "la poste", "la signature", "la carte d’identité", "la boîte aux lettres",
       "l’enveloppe", "le timbre", "le guichet", "le facteur", "le carton", "la camionnette",
-      "le reçu", "le téléphone",
+      "le reçu", "le téléphone", "le stylo",
     ),
     goal: "Je peux retirer une commande et vérifier ce que je reçois.",
     situation: "Tu n’étais pas chez toi à la livraison. Tu dois retrouver le colis avant la fin du délai.",
@@ -397,7 +397,7 @@ export const lesson1 = {
     cards: cards(
       "le téléphone", "le chargeur", "l’écran", "le câble", "la facture", "le formulaire",
       "l’ordinateur", "le clavier", "la télécommande", "le reçu", "le ticket de caisse", "le magasin",
-      "la vendeuse", "le colis",
+      "la vendeuse", "le colis", "le smartphone",
     ),
     goal: "Je peux signaler une panne et obtenir une solution précise.",
     situation: "Ton nouveau téléphone ne s’allume plus. Le service après-vente doit retrouver ta commande.",

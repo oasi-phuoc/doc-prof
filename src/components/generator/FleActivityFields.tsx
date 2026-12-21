@@ -1,3 +1,7 @@
+import { QuestionPicker } from '@/fle/comprehension/QuestionList'
+import { dossierPool } from '@/fle/comprehension/dossier'
+import { bankPool } from '@/fle/comprehension/resources'
+import { picked } from '@/fle/comprehension/questions'
 import { ScenarioFields } from '@/fle/scenarios/ScenarioFields'
 import { firstInUnit, fleMenu, type FleOption } from '@/fle/activity-menu'
 import { selectFleOption } from './fle-selection'
@@ -59,16 +63,26 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   function replace(key: string | undefined, selection?: Draw['selection'], renew = false) {
     if (!canReplaceActivitySupport(block)) return
     update({
-      ...clearLibreContentFreeze(), fleResourceKey: key, fleSelection: selection,
+      ...clearLibreContentFreeze(), fleQuestions:undefined, fleResourceKey: key, fleSelection: selection,
       ...(renew && { contentSeed: randomSeed() }),
-      grammarPageBreakAfterQuestionIds: undefined, tcfFormModes: undefined,
+      grammarPageBreakAfterQuestionIds: undefined,
+      tcfFormModes: selection && draw && selection.id===draw.selection.id && key===block.fleResourceKey
+        ? block.tcfFormModes : undefined,
       tcfPageBreakAfter: undefined, tcfQuestionPageBreakBefore: undefined,
     })
   }
   const tracks = selected?.kind === 'communication' ? listeningTracks(selected.support) : []
   function configure(options:Options) {
-    if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:options })
+    const different=options.scenario!==settings?.scenario || options.track!==settings?.track ||
+      options.advanced!==settings?.advanced
+    if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:options,
+      ...(different && {tcfFormModes:undefined}) })
   }
+  const pool=settings && (settings.part==='CE'||settings.part==='CO') && !settings.training
+    ? dossierPool(lesson,{part:settings.part,index:0,count:1,unit:unit||activity.topic,
+      options:{...settings,draw:settings.draws?.[settings.part+'-0']??settings.draw}})
+    : selected?.kind==='communication' && !(selected.skill==='CO' && block.grammarCoFormat==='true-false')
+      ? bankPool(selected) : undefined
   return <>
     <SelectBox label="Sous-thème" value={unit} onChange={changeUnit}>
       {Array.from(units,([id,label])=><option key={id} value={id}>{label}</option>)}
@@ -119,6 +133,17 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         <option value="questions">Questions</option>
         <option value="true-false">Vrai ou faux</option>
       </SelectBox>}
+    {pool && <QuestionPicker pool={pool} value={settings?.questions ?? block.fleQuestions} change={next=>{
+      if(settings) return configure({...settings,questions:next})
+      const previous=picked(pool,block.fleQuestions)
+      // Le support occupe la première position en lecture comme en écoute.
+      const modes=next.ids.map(id=>{
+        const index=previous.indexOf(id)
+        return index<0?undefined:block.tcfFormModes?.[index+1]
+      })
+      update({...clearLibreContentFreeze(),fleQuestions:next,tcfFormModes:[undefined,...modes],
+        tcfQuestionPageBreakBefore:undefined,grammarPageBreakAfterQuestionIds:undefined})
+    }}/>}
     {tracks.map((src, i) => <audio key={src} controls preload="none" src={src} style={{ width: '100%' }} aria-label={`Écoute ${i + 1}`} />)}
   </>
 }

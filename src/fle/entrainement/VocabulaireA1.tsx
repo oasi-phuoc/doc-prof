@@ -7,7 +7,7 @@ import { cloze, example, definition } from './textes'
 import { mix } from './Exercices'
 import './vocabulaire-a1.css'
 
-const letters = 'ABCDEFGHIJKL'
+const letters = 'ABCDEFGHIJKLMNO'
 function picture(c:Card) {
   return c.clue ? <IllustratedClue card={c}/> : <img alt="" src={c.image}/>
 }
@@ -120,12 +120,12 @@ function Exercise({id,cards,correction,draw,face}:{id:number,cards:Card[],correc
   })}</div>
 }
 
-export function VocabulaireA1({face,correction,cards,title}:{face:Face,correction:boolean,cards:Card[],title:string}) {
+export function VocabulaireA1({level,face,correction,cards,title}:{level:string,face:Face,correction:boolean,cards:Card[],title:string}) {
   const {stage,tasks} = face.session!
   const [heading,definitions] = progression[stage]
   const draw = face.options.draw ?? 0
   return <article className="fle-activity fle-dossier va-sheet" data-unit={face.unit} data-step="vocabulaire">
-    <header><b>A1 · Vocabulaire · {title}</b><span>{correction && 'Corrigé'} {face.count>1 && (face.index+1)+' / '+face.count}</span></header>
+    <header><b>{level} · Vocabulaire · {title}</b><span>{correction && 'Corrigé'} {face.count>1 && (face.index+1)+' / '+face.count}</span></header>
     <h2>{heading}</h2>
     {tasks.map(({id,batch})=><section key={id} data-format={id}>
       <h3>{definitions.find(t=>t[0]===id)?.[1]}</h3>

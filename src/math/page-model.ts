@@ -181,6 +181,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     grammarPresentation: page.grammarPresentation,
     grammarBankRevision: page.grammarBankRevision,
     fleResourceKey: page.fleResourceKey,
+    fleQuestions: page.fleQuestions,
     fleDossier: page.fleDossier,
     fleSelection: page.fleSelection,
     grammarSupportId: page.grammarSupportId,

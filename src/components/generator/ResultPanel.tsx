@@ -357,7 +357,7 @@ export function ResultPanel({
       interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
       interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
       interactiveTcfOptions={
-        isTcf || isCurriculumSheet(sheet) || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
+        isTcf || isFleDomain(sheet.domain) || isCurriculumSheet(sheet) || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
       }
       interactiveTcfPageBreaks={
         isFleDomain(sheet.domain) || sheet.domain === 'grammaire' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || sheet.domain === 'santé' || isLogistiqueDomain(sheet.domain) || isTcf ||
@@ -683,7 +683,7 @@ export function ResultPanel({
                               settingsBlockIndex={settingsBlockIndex}
                               interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
                               interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
-                              interactiveTcfOptions={isTcf || isCurriculumSheet(left) || isCurriculumSheet(right) ||
+                              interactiveTcfOptions={isTcf || isFleDomain(left?.domain) || isFleDomain(right?.domain) || isCurriculumSheet(left) || isCurriculumSheet(right) ||
                                 (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)}
                               interactiveTcfPageBreaks={isFleDomain(domain) || domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
                                 isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||

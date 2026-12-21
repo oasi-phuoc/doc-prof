@@ -10,7 +10,7 @@
 .fle-dossier .fd-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5mm 8mm; }
 .fle-dossier .fd-cards figure { border-bottom:.3mm solid #acc7d5; padding:2mm 0; justify-content:space-between; }
 .fle-dossier .fd-cards img,.fle-dossier .fd-clue { height:38mm; }
-.fle-dossier .fd-cards figcaption { display:flex; align-items:center; text-align:left; gap:2mm; justify-content:space-between; width:100%; overflow-wrap:anywhere; }
+.fle-dossier .fd-cards figcaption { display:flex; align-items:center; text-align:left; gap:2mm; justify-content:space-between; width:100%; overflow-wrap:normal; }
 .fle-dossier .fd-cards figcaption p { font-size:11pt; }
 .fle-dossier .fd-clue { display:grid; place-items:center; overflow-wrap:anywhere; }
 .fle-dossier[data-step="vocabulaire"] .fd-cards :is(img,.fd-clue) { height:32mm; }
@@ -78,6 +78,32 @@
 .fd-definitions section { display:flex; align-items:center; gap:5mm; padding-bottom:2mm; border-bottom:1px solid #ccd7e4; font-size:11.5pt; }
 .fle-dossier .fd-definitions img { flex:none; height:14mm; width:18mm; }
 .fle-dossier .fd-definitions h3 { margin:0; }
+
+/* Les définitions suivent la hauteur du texte, sans la grille d’images du lexique. */
+.fle-sheet-content .fd-definitions:has(> section:nth-child(8)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6mm;
+}
+.fle-sheet-content .fd-definitions section { gap: 2.5mm; line-height: 1.3; }
+
+.fle-dossier .fd-goals { padding-left: 6mm; list-style: disc; }
+.fle-dossier .fd-goals li { padding: 1.5mm 0 1.5mm 1mm; }
+.fle-dossier .fd-goals li::marker { color: #215783; }
+.fle-dossier[data-step="objectifs"] .fd-table { margin-top: 2mm; }
+
+/* Les légendes gardent leur hauteur. Le reste de la page revient aux cinq rangées d’images. */
+.fle-sheet-content [data-step="lexique"] .fd-cards:has(> figure:nth-child(13)) {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 2mm 5mm;
+}
+.fle-sheet-content [data-step="lexique"] .fd-cards:has(> figure:nth-child(13)) figure {
+  gap: 1mm;
+  padding: 1mm .5mm;
+}
+.fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) { row-gap: 2mm; }
+.fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) :is(img,.fd-clue) { height: 21mm; }
+.fle-dossier .fd-definitions:has(> section:nth-child(13)) { row-gap: 2mm; }
+
 .fle-dossier .fd-lexicon-title { display:flex; align-items:center; justify-content:space-between; gap:3mm; --fle-code:20mm; }
 .fle-dossier .fd-lexicon-title .fle-listen a[aria-busy=true] > span::before { content:'…'; }
 .fle-dossier .fd-lexicon-title [role=alert] { font-size:10pt; }

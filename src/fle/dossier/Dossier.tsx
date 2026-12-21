@@ -1,3 +1,6 @@
+import { FleQuestions } from '../comprehension/QuestionList'
+import { dossierPool } from '../comprehension/dossier'
+import { objectives } from '../entrainement/plan'
 import { describe } from '../entrainement/lexique'
 import { TrainingPage } from '../entrainement/Fiche'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -13,6 +16,7 @@ import { ordered } from './worksheet'
 import { rolePlay, RoleCards } from './RoleCards'
 import { drawContent } from './draw'
 import { listening } from './ecoutes'
+import { comprehension, groupUrl } from '../vocabulaire/groupe'
 import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
@@ -44,6 +48,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
   const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
   const track = listening(unit, options.track)
+  const oral = comprehension(track.src)
   const grammar = first?.heading ?? sheet.titre
   const writingLevel = options.advanced ? 'Renforcé · fin ' + lesson.level : 'Standard · ' + lesson.level
   const writingCount = lesson.level === 'A1' ? options.advanced ? '5 à 7' : '2 à 3' : options.advanced ? '7 à 9' : '4 à 5'
@@ -66,6 +71,19 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           ['10 min', 'Reprendre les difficultés et compléter l’autoévaluation.'],
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
         <div className="fd-media"><Ecoute src={track.src} label="Support du sous-thème"/><div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
+      </>
+      case 'objectifs': return <>
+        <h2>Ce que je vais apprendre</h2>
+        <p className="fd-note">{goal}</p>
+        <section><h3>La situation</h3><p>{scene}</p></section>
+        <section><h3>À la fin du cours</h3>
+          <ul className="fd-goals">{check.filter(point=>point!==goal).map(point => <li key={point}>{point}</li>)}</ul>
+        </section>
+        <section><h3>Les mots et la grammaire</h3>
+          <p>{objectives.get(unit)?.goal ?? grammar}</p>
+          <div className="fd-table">{phrases.slice(0,2).map(([q,a],i) =>
+            <p key={i}><span>{q}</span><b>{a}</b></p>)}</div>
+        </section>
       </>
       case 'lexique': return options.view === 'explanation' ? <>
         <h2>Les mots en situation</h2>
@@ -129,23 +147,19 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           {correction ? <p className="fd-key">{first?.model ?? sheet.exemples[0].reponse.replace(/[[\]]/g,'')}</p> : <Lines count={2}/>}</section>
       </>
       case 'CO': return <>
-        <h2>J’écoute et je comprends</h2>
+        <h2 className="fd-lexicon-title">J’écoute et je comprends
+          <Ecoute key={oral.code} src={groupUrl(oral.code)} selection={oral.code} label={oral.title}/>
+        </h2>
         {options.scenario != null && <b className="fd-level">Situation {options.scenario+1}</b>}
-        <div className="fd-media" data-tcf-id={track.id}><Ecoute src={track.src} label="Compréhension orale"/>
-          <p>Écoute une première fois. Lis les questions, écoute encore une fois et coche une réponse par question.</p></div>
-        {ordered([...track.questions], draw).map((q,i) => <section key={i}><h3>{i+1}. {q.enonce}</h3>
-          <div className={q.illustrated ? 'fd-trio' : undefined}>
-            {ordered([...q.choix], draw && draw + i).map(c => <p key={c.id} className={correction && c.correct ? 'fd-key' : ''}>
-              {c.image && <img src={c.image} alt=""/>}
-              {correction && c.correct ? '☑' : '☐'}　{c.texte}
-            </p>)}
-          </div>
-        </section>)}
+        <div className="fd-media" data-tcf-id={track.id}>
+          <p><b>{oral.title}</b> · Écoutez deux fois après la sonnerie. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p></div>
+        <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
         {correction && track.transcription && track.transcription.length < 410 && <p className="fd-note fd-transcript">{track.transcription}</p>}
       </>
       case 'CE': return <>
         <h2>Je lis et je comprends</h2><section><h3>{reading.genre}</h3><p className="fd-note fd-text">{reading.text}</p></section>
-        <p>Réponds à partir du texte.</p><Questions rows={reading.questions} correction={correction}/>
+        <p><b>Cochez</b> ou <b>écrivez</b> la réponse à partir du texte.</p>
+        <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
       </>
       case 'PO': return <>
         <h2>On joue la situation</h2>

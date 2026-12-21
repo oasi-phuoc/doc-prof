@@ -19,6 +19,13 @@
   font-variant-ligatures: none;
   break-inside: avoid;
 }
+/* Dans le générateur, la feuille fournit déjà les marges et le pied de page. */
+.fle-sheet-content > .addition-theory.study-theory.fle-theory-sheet[data-math-model] {
+  width: 100%;
+  min-height: 100%;
+  padding: 0;
+  gap: 4mm;
+}
 .fle-theory-sheet * { box-sizing: border-box; }
 .fle-theory-sheet .addition-theory-step.is-summary { --addition-fill: #f5e4ee; }
 .fle-theory-sheet .addition-theory-step.is-summary p { font-weight: 700; }

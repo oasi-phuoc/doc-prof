@@ -1,3 +1,4 @@
+import { comprehension } from '../vocabulaire/groupe'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { CardOptions } from './CardOptions'
@@ -60,7 +61,12 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
   const matches = pool.filter(item => normalize(item.word).includes(normalize(filter.trim())))
   // Saisir « 13 » passe d’abord par « 1 ». Garder les choix faits avant la saisie.
   const beforeInput = useRef<Word[]>(words)
-  const resize = (n: number, from = words) => change(resizeWords(from, pool, n))
+  // Pour agrandir la liste, proposer les mots encore inutilisés avant ceux que l’on a décochés.
+  const removed = useRef(new Set<string>())
+  function resize(n: number, from = words) {
+    const priority = (item: Word) => Number(removed.current.has(key(item)))
+    change(resizeWords(from, [...pool].sort((a,b) => priority(a)-priority(b)), n))
+  }
   const full = words.length >= pool.length
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
   const duplicate = words.some((w,i) => i !== editing && w.word.toLowerCase() === draft.word.trim().toLowerCase())
@@ -86,7 +92,11 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
             const checked = index != null
             return <div key={key(item)}><label>
               <input type="checkbox" checked={checked} disabled={checked && words.length === 1}
-                onChange={() => change(checked ? words.filter(w => key(w) !== key(item)) : [...words, item])}/>
+                onChange={() => {
+                  if (checked) removed.current.add(key(item))
+                  else removed.current.delete(key(item))
+                  change(checked ? words.filter(w => key(w) !== key(item)) : [...words, item])
+                }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
               <span>{item.word}</span>
             </label>
@@ -103,9 +113,9 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
         </div>
       </div>
       <div className="fd-search">
-        {pool.length>wordsPerPage && <button type="button" onClick={()=>change(shuffle(createRng(randomSeed()),pool).slice(0,wordsPerPage))}>12 mots au hasard</button>}
+        {pool.length>wordsPerPage && <button type="button" onClick={()=>change(shuffle(createRng(randomSeed()),pool).slice(0,wordsPerPage))}>{wordsPerPage} mots au hasard</button>}
         <button type="button" onClick={() => change(pool)}>Tous les mots</button>
-        <button type="button" onClick={() => change()}>Rétablir le lexique</button>
+        <button type="button" onClick={() => { removed.current.clear(); change() }}>Rétablir le lexique</button>
       </div>
       <p className="fd-limit">Les exercices de vocabulaire utilisent uniquement les mots choisis.</p>
       <button type="button" onClick={() => start(words.length)}>+ Ajouter un mot</button>
@@ -147,7 +157,7 @@ export function Reglages({ lesson, unit, options, update }: {
   lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
   const { part, training } = options
-  const a1 = training?.sequence==='a1'
+  const sequence = training?.sequence
   const id = training?.ids?.[0]
   const [warning, setWarning] = useState(false)
   function change(words?:Word[]) {
@@ -163,17 +173,17 @@ export function Reglages({ lesson, unit, options, update }: {
     update({...options,words})
   }
   return <>
-    {a1 && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
+    {sequence && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
       onChange={value=>update({...options,training:{...training,help:value==='guide'?'guide':'autonome'}})}>
       <option value="autonome">Sans aide</option>
       <option value="guide">{id===11?'Avec la première lettre':'Avec l’image'}</option>
     </SelectBox>}
-    {a1 && id===49 && <SelectBox label="Texte à compléter" value={String(training.textIndex ?? '')}
+    {sequence && id===49 && <SelectBox label="Texte à compléter" value={String(training.textIndex ?? '')}
       onChange={value=>update({...options,training:{...training,textIndex:value===''?undefined:Number(value)}})}>
       <option value="">Au hasard</option>
       {frames.map((_,i)=><option key={i} value={i}>Texte {i+1}</option>)}
     </SelectBox>}
-    {training && !a1 && <SelectBox label="Aides" value={training.help ?? 'progressif'}
+    {training && !sequence && <SelectBox label="Aides" value={training.help ?? 'progressif'}
       onChange={help => update({...options,training:{...training,help:help as Training['help']}})}>
       <option value="guide">Découverte guidée</option>
       <option value="progressif">Retrait progressif</option>
@@ -184,14 +194,15 @@ export function Reglages({ lesson, unit, options, update }: {
     {part === 'CO' && <>
       {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
         onChange={value => update({ ...options, track:Number(value), scenario:Number(value) })}>
-        {tracks[unit].map(([id],i) => <option key={id} value={i}>Piste {i+1}</option>)}
+        {tracks[unit].map(([, src],i) => <option key={src} value={i}>{comprehension(src).title}</option>)}
       </SelectBox>}
+      <GroupDownload unit={unit} source={listening(unit, options.track).src}/>
       <audio aria-label="Préécoute" controls preload="none" style={{width:'100%'}} src={listening(unit, options.track).src}/>
     </>}
     {options.lexiconGroup != null && options.view==='lexique' && <p className="fd-limit">
       La sélection met à jour les exercices de cette fiche. Les exercices sans mot compatible disparaissent.
     </p>}
-    {a1 && options.lexiconGroup != null && <p className="fd-limit">Ici, modifier les mots adapte seulement cet exercice.</p>}
+    {sequence && options.lexiconGroup != null && <p className="fd-limit">Ici, modifier les mots adapte seulement cet exercice.</p>}
     {warning && <p role="alert">Choix conservé. Il faut davantage de mots compatibles pour cet exercice.</p>}
     {(part === 'lexique' && options.view !== 'map' || part === 'vocabulaire') &&
       <WordEditor lesson={lesson} unit={unit} words={options.words ?? vocabulary(lesson,unit)} change={change}/>}

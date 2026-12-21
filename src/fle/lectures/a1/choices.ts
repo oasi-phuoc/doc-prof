@@ -1,0 +1,133 @@
+import { courses } from '@/grammaire/theory/fle/course'
+import { wordBank, unitTitles } from '../../dossier/parcours'
+import type { Choice } from '../../comprehension/questions'
+import { visual } from '../visual'
+
+let pictures:Map<string,string> | undefined
+function picture(word:string) {
+  if (!pictures) {
+    pictures = new Map([
+      ['le ballon de football','/lib/images/vocabulaire/sports/ballon-de-football.webp'],
+      ['le casque','/lib/images/maths/collections/problemes-illustres/objets/casque-velo.webp'],
+      ['le bateau','/lib/images/vocabulaire/transports/bateau.webp'],
+      ['le piano','/lib/images/vocabulaire/musique/piano.webp'],
+      ['le violon','/lib/images/vocabulaire/musique/violon.webp'],
+    ])
+    for (const lesson of courses) {
+      if (lesson.level !== 'A1') continue
+      for (const [unit] of unitTitles('fle-'+lesson.id) ?? []) {
+        for (const card of wordBank(lesson,unit)) {
+          if (card.image && !pictures.has(card.word)) pictures.set(card.word,card.image)
+        }
+      }
+    }
+  }
+  return pictures.get(word)
+}
+
+function plain(word:string) {
+  return word.toLowerCase().replace(/\.$/,'').replace(/^(dès|à|dans|au|à la|au bout de) /,'')
+}
+
+// Une image concrète est retenue seulement si les trois propositions ont une
+// illustration distincte. Les formes de langue (ex. « suis », « es ») restent à lire.
+const objects:Record<string,string> = {
+  'un sourire':'/lib/images/grammaire/fle/parcours/a2-mot-bouche',
+  'un nez':'/lib/images/grammaire/fle/parcours/a2-mot-nez', 'une oreille':'/lib/images/grammaire/fle/lexique/oreille',
+  'la secrétaire':'metiers/secrétaire', 'une élève':'/lib/images/grammaire/fle/lexique/eleve',
+  'la professeure':'metiers/professeure', 'vendeur':'metiers/vendeur',
+  'mécanicienne':'metiers/mécanicienne',
+  'au parc':'ville/parc', 'à l’école':'ville/école', 'chez lui':'maison/maison',
+  'un match':'sports/football', 'un cours':'actions/cours-au-tableau-blanc',
+  'un concert':'/lib/images/grammaire/fle/parcours/a2-l07-concert',
+  'le quartier':'ville/quartier', 'la classe':'ecole-bureau/salle-de-classe',
+  'la famille':'famille-personnes/famille', 'une fille':'famille-personnes/fille',
+  'les étoiles':'ciel-espace/étoiles', 'un film':'actions/tournage-de-film',
+  'des animaux':'animaux-ferme-compagnie/animaux', 'des maisons':'maison/maison',
+  'des timbres':'argent-administration/timbre', 'des cartes':'voyage/cartes-postales',
+  'des chapeaux':'vetements/chapeau', 'une fleur':'plantes/fleur', 'un oiseau':'oiseaux/oiseau',
+  'à son chapeau':'vetements/chapeau', 'à sa valise':'voyage/valise', 'à sa chemise':'vetements/chemise',
+  'du citron':'fruits/citron', 'du sel':'epices-herbes/sel', 'du lait':'boissons/lait',
+  'de la farine':'/lib/images/grammaire/fle/parcours/a2-mot-farine', 'du jus':'boissons/jus-d-orange',
+  'de la crème':'aliments/creme', 'de l’eau':'boissons/eau', 'du pain':'/lib/images/grammaire/fle/lexique/pain',
+  'du raisin':'fruits/raisin', 'des pommes':'fruits/pomme', 'des poires':'fruits/poire',
+  'une pizza':'aliments/pizza', 'une salade':'aliments/salade-composée', 'une soupe':'aliments/soupe',
+  'un vrai chat':'animaux-ferme-compagnie/chat', 'une chanson':'musique/chanson',
+  'un téléphone':'technologie/téléphone', 'les livres':'ecole-bureau/livre',
+  'les journaux':'objets/journaux', 'l’étagère':'maison/etagere',
+  'des bagues':'/lib/images/grammaire/fle/lexique/bague', 'des vélos':'transports/vélo', 'des montres':'accessoires/montre',
+  'à pied':'actions/marcher', 'en marchant':'actions/marcher', 'en courant':'actions/courir',
+  'en voiture':'/lib/images/grammaire/fle/lexique/voiture', 'en bus':'transports/bus', 'à vélo':'transports/vélo',
+  'dans un magasin':'ville/magasin', 'dans une école':'ville/école', 'à la poste':'ville/poste',
+  'des fleurs':'plantes/bouquet', 'le gâteau':'desserts/gâteau', 'les chaises':'maison/chaise',
+  'leur mariage':'famille-personnes/mariés', 'une naissance':'famille-personnes/bébé',
+  'un anniversaire':'/lib/images/grammaire/fle/lexique/gateau-danniversaire',
+}
+const drawings:Record<string,string> = {
+  'les pépins':'pepins', 'les assiettes':'assiettes', 'les sacs':'sacs', 'une compote':'compote',
+  'un parapluie jaune':'parapluie-jaune', 'un parapluie bleu':'parapluie-bleu', 'un parapluie vert':'parapluie-vert',
+  'sous le canapé':'telecommande-canape', 'dans le sac':'telecommande-sac',
+  'assise':'assise', 'debout':'debout', 'couchée':'couchee',
+}
+const signs:Record<string,string> = {
+  'le jaune':'jaune', 'le vert':'vert', 'le bleu':'bleu',
+  'deux':'2', 'un':'1', 'trois':'3', 'cinq':'5',
+  'rien':'0 chf', 'cinq francs':'5 chf', 'dix francs':'10 chf',
+  'à midi':'12 h', 'à dix heures':'10 h', 'à quatorze heures':'14 h',
+}
+
+const folder='/lib/images/grammaire/fle/lectures/a1/'
+const label=(text:string)=>text.replace(/\.$/,'')
+function extra(prompt:string,text:string) {
+  const key=label(text).toLowerCase()
+  // La même position désigne aussi un ticket dans une autre lecture.
+  if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
+  if (drawings[key]) return folder+drawings[key]+'.webp'
+  const file=objects[key]
+  if (file) return (file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp'
+  const bare=key.replace(/^(un|une|le|la) /,'')
+  return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)
+}
+
+function supportKind(prompt:string,values:string[]) {
+  if (values.every(v=>/^(À gauche|À droite|En face)$/.test(v))) return 'direction'
+  if (values.every(v=>/^(Au rez-de-chaussée|Au premier étage|Au troisième étage)$/.test(v))) return 'etage'
+  if (values.every(v=>/^(À midi|À minuit|À neuf heures)$/.test(v))) return 'heure'
+  if (values.every(v=>/^(Dix minutes|Une heure|Cinquante minutes)$/.test(v))) return 'duree'
+  if (values.every(v=>/^(Un an|(Deux|Sept|Huit|Neuf|Dix) ans)$/.test(v))) return 'annees'
+  if (values.every(v=>/^(De )?(Sion|Sierre|Nyon|Lausanne|Genève|Neuchâtel|Zurich)$/.test(v))) return 'ville'
+  if (values.every(v=>/^(En )?(janvier|mars|avril|mai|juin|juillet)$/i.test(v))) return 'mois'
+  if (values.every(v=>/^\d+$/.test(v))) return 'nombre'
+  if (values.every(v=>/^[A-Z]$/.test(v))) return 'lettre'
+  if (values.every(v=>/^\.[a-z]+$/.test(v))) return 'adresse'
+  if (values.every(v=>/^\p{Ll}+$/u.test(v))) return 'mot'
+  if (values.every(v=>/^(Mercredi à|Demain|Ce soir|Le (8|9|10)$|À midi|Le (premier|deuxième) (samedi|dimanche)|Dans une semaine|Dimanche dernier)/.test(v))) return 'date'
+  if (values.every(v=>/^[\p{Lu}][\p{L}-]+( [\p{Lu}][\p{L}-]+)?$/u.test(v))
+    && /prénom|nom|appelle|[Qq]ui |[Qq]uelle personne|carte|écrire|signature|badge|[Qq]uel mot/.test(prompt)) return 'badge'
+  return 'bulle'
+}
+
+// Une carte par libellé et par usage. La permutation des choix n’intervient
+// jamais dans le nom du fichier ni dans la présentation de la bonne réponse.
+export function a1Visuals(prompt:string,values:string[]) {
+  const nouns=values.map(text=>picture(text) ?? picture(plain(text)) ?? picture('le '+plain(text)) ?? picture('la '+plain(text)))
+  const complete=(paths:(string|undefined)[])=>paths.every(Boolean) && new Set(paths).size===values.length
+  if (complete(nouns)) return {images:nouns}
+  const symbols=values.map(text=>visual(plain(text)))
+  if (complete(symbols)) return {images:symbols}
+  const pictures=values.map((text,i)=>extra(prompt,text) ?? nouns[i] ?? symbols[i])
+  if (complete(pictures)) return {images:pictures}
+  const labels=values.map(label)
+  const kind=supportKind(prompt,labels)
+  const images=labels.map(v=>{
+    const slug=v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/œ/g,'oe')
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+    return folder+kind+'-'+slug+'.webp'
+  })
+  return {images,kind,labels}
+}
+
+export function a1Choices(prompt:string,choices:Choice[]) {
+  const {images}=a1Visuals(prompt,choices.map(c=>c.text))
+  return choices.map((choice,i)=>({...choice,image:images[i]}))
+}

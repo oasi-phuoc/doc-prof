@@ -24,14 +24,15 @@ export default function Lecteur({ selection }: { selection: string }) {
       if (url) URL.revokeObjectURL(url)
     }
   }, [selection, attempt])
-  if (!group) return <main className="fle-reader">Ce code ne correspond à aucune sélection de vocabulaire.</main>
+  if (!group) return <main className="fle-reader">Ce code ne correspond à aucune écoute.</main>
   return <main className="fle-reader" lang="fr">
-    <p>Vocabulaire · FLE</p>
+    <p>{group.subject} · FLE</p>
     <h1>{group.title}</h1>
     {failed ? <button onClick={() => retry(attempt+1)}>Réessayer de charger l’audio</button>
       : src ? <audio src={src} controls aria-label={group.title}/>
       : <p role="status">Préparation de l’audio…</p>}
-    <p>Écoute chaque mot, puis répète-le pendant la pause.</p>
+    <p>{group.oral ? 'Écoute le document deux fois. Chaque écoute commence après la sonnerie.' :
+      'Écoute chaque mot, puis répète-le pendant la pause.'}</p>
     <ol>{group.labels.map(label => <li key={label}>{label}</li>)}</ol>
   </main>
 }

@@ -13,7 +13,7 @@ export function TrainingPage({level, face, correction, chapter, words}: {level:s
   const { subject, help } = face.options.training!
   const grammar = subject === 'grammaire'
   const cards = grammar ? [] : words.map(describe)
-  if (face.options.training?.sequence === 'a1') return <VocabulaireA1 face={face} correction={correction} cards={cards} title={chapter.title}/>
+  if (face.options.training?.sequence) return <VocabulaireA1 level={level} face={face} correction={correction} cards={cards} title={chapter.title}/>
   const { name, titles } = catalogue(subject)[stage]
   return <article className="fle-activity fle-dossier fle-training" data-unit={face.unit} data-step={subject}>
     <header><b>{level} · {grammar ? 'Grammaire' : 'Vocabulaire'} · {chapter.title}</b>

@@ -638,5 +638,11 @@
   "le ski": ["Sport de glisse sur la neige avec deux planches", "Je fais du ~ sur la neige."],
   "le ballon": ["Objet rond que les joueurs se passent", "Je passe le ~ à mon équipe."],
   "la raquette": ["Objet pour frapper la balle de tennis", "Je frappe la balle avec ma ~."],
-  "la peinture": ["Art de créer une image avec des pinceaux", "Au musée, je regarde une ~ sur toile."]
+  "la peinture": ["Art de créer une image avec des pinceaux", "Au musée, je regarde une ~ sur toile."],
+  "le climatiseur": ["Appareil qui refroidit une pièce", "En été, je mets le ~ en marche."],
+  "le tournevis": ["Outil pour serrer une vis", "Je répare la poignée avec un ~."],
+  "la chèvre": ["Animal de la ferme qui donne du lait et qui a souvent des cornes", "La ~ mange de l’herbe."],
+  "joyeux": ["Qui est de bonne humeur", "Il rit et il chante. Il est ~."],
+  "paresseux": ["Qui ne veut pas faire d’efforts", "Le chat est ~. Il dort toute la journée."],
+  "méchant": ["Qui fait du mal aux autres", "Le garçon est ~ avec son frère."]
 }

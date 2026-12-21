@@ -175,7 +175,7 @@ try {
       await click('Générer')
       await step('guide').first().waitFor()
       const application = level === 'A2' || [8, 9, 10, 12, 13, 14, 18, 19, 20, 21, 22, 23, 24].includes(parseInt(lesson, 10))
-      const sequence = ['guide','lexique','vocabulaire','vocabulaire', ...(application ? ['vocabulaire'] : []),
+      const sequence = ['guide','objectifs','lexique','vocabulaire','vocabulaire', ...(application ? ['vocabulaire'] : []),
         'theorie','grammaire','CO','CE','PO','PE','bilan']
       const show = async n => {
         await click('Page ' + (n+1))
@@ -187,8 +187,8 @@ try {
       }
       for (let n=0; n<=sequence.indexOf('CO'); n++) {
         await show(n)
-        if (n===1) assert.equal(await step('lexique').locator('h2 .fle-listen a').count(),1)
-        if (level === 'A2' && n===3) await step('vocabulaire').getByText('Les mots en situation').waitFor()
+        if (n===sequence.indexOf('lexique')) assert.equal(await step('lexique').locator('h2 .fle-listen a').count(),1)
+        if (level === 'A2' && n===sequence.indexOf('vocabulaire')+1) await step('vocabulaire').getByText('Les mots en situation').waitFor()
       }
       const listen = step('CO').locator('.fle-listen a')
       assert.equal(await listen.getAttribute('href'),await listen.locator('svg').getAttribute('data-audio-url'))
@@ -202,12 +202,10 @@ try {
         el.scrollHeight > el.clientWidth*297/210+3 || el.scrollWidth > el.clientWidth+1).map(el => el.dataset.step))
       assert.deepEqual(overflow,[])
       for (let n=sequence.indexOf('PO'); n<sequence.length; n++) await show(n)
-      await show(1)
-      if (level === 'A1') {
-        const count = page.getByRole('spinbutton', {name:'Nombre de mots', exact:true})
-        assert.equal(await count.inputValue(),'12')
-        await count.fill('6')
-      }
+      await show(sequence.indexOf('lexique'))
+      const count = page.getByRole('spinbutton', {name:'Nombre de mots', exact:true})
+      assert.equal(await count.inputValue(),'15')
+      await count.fill('6')
       await click('+ Ajouter un mot')
       await pick('Banque du sous-thème',extra)
       await click('Appliquer')

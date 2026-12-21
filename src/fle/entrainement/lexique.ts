@@ -7,6 +7,7 @@ import complements from './complements.json'
 
 // Découpages contrôlés pour la lecture et la reconstruction écrite.
 const syllables = new Map((
+  'bal-lon mé-de-cin ta-xi mi-xeur sa-xo-phone ' +
   'na-tio-na-li-té pro-fes-sion passe-port pa-rents ju-meaux poi-gnet mon-naie té-lé-com-mande tic-ket bil-let fer-ry com-mode cuil-lère cas-se-role as-siette ya-ourt pro-me-nade ' +
   'bil-lard puz-zle bat-te-rie ac-cor-dé-on piz-za ad-di-tion ta-blier hoc-key trot-ti-nette bouil-lotte cous-sin pan-neau ' +
   'col-line brouil-lard ten-nis ran-don-née des-sin al-ler-gie li-mo-nade ci-tron-nade vi-o-let mar-ron ma-riés sand-wich crois-sant son-nette vil-lage as-cen-seur im-meuble ap-par-te-ment pa-vil-lon ter-rasse bouil-loire ' +
@@ -26,7 +27,7 @@ const pairs = [
   ...accordEntries('metiers'),
   ...['couturier/couturière','serrurier/serrurière','technicien/technicienne','pharmacien/pharmacienne',
     'chanteur/chanteuse','danseur/danseuse','acteur/actrice','photographe','médecin','urgentiste',
-    'petit/petite','grand/grande','blond/blonde','brun/brune','jeune','malade','turquoise','kaki','content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
+    'joyeux/joyeuse','paresseux/paresseuse','méchant/méchante','petit/petite','grand/grande','blond/blonde','brun/brune','jeune','malade','turquoise','kaki','content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
     'sociable','timide','travailleur/travailleuse','nerveux/nerveuse','rouge','bleu/bleue','jaune',
     'vert/verte','noir/noire','blanc/blanche','célibataire','fiancé/fiancée','marié/mariée','divorcé/divorcée',
     'voisin/voisine','cousin/cousine','ami/amie','voyageur/voyageuse','journaliste','secrétaire','élève','collègue',

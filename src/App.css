@@ -2292,11 +2292,12 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   }
   .print-only-sheets .worksheet-sheet.is-ce-poster-landscape{page:ce-poster-landscape}
   .print-only-sheets .worksheet-sheet:last-child{break-after:auto;page-break-after:auto}
-  /* Impression : vis-à-vis 3 cm / 1 cm, ou 2 cm des deux côtés. */
-  .print-only-sheets .worksheet-sheet.sheet-odd{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,1cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,3cm)!important}
-  .print-only-sheets .worksheet-sheet.sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,3cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,1cm)!important}
-  html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-odd,
-  html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,2cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,2cm)!important}
+  /* Les cartes de rôles et les guides FLE définissent leurs propres marges.
+     Les autres feuilles gardent la reliure ou les marges symétriques. */
+  .print-only-sheets .worksheet-sheet:where(:not(.is-fle-card, .is-fle-guide)).sheet-odd{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,1cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,3cm)!important}
+  .print-only-sheets .worksheet-sheet:where(:not(.is-fle-card, .is-fle-guide)).sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,3cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,1cm)!important}
+  html.is-margin-symmetric .print-only-sheets .worksheet-sheet:where(:not(.is-fle-card, .is-fle-guide)).sheet-odd,
+  html.is-margin-symmetric .print-only-sheets .worksheet-sheet:where(:not(.is-fle-card, .is-fle-guide)).sheet-even{padding:var(--worksheet-margin-top,12mm) var(--worksheet-margin-right,2cm) var(--worksheet-margin-bottom,10mm) var(--worksheet-margin-left,2cm)!important}
   .print-only-sheets .worksheet-sheet.is-a5-double.sheet-odd,
   .print-only-sheets .worksheet-sheet.is-a5-double.sheet-even,
   html.is-margin-symmetric .print-only-sheets .worksheet-sheet.is-a5-double.sheet-odd,
@@ -7562,6 +7563,78 @@ textarea.pill-input,
     min-width: 0;
     flex-wrap: wrap;
     justify-content: center;
+  }
+}
+
+/* FLE A1 et A2. La place du corrigé est réservée dès la pagination du sujet. */
+:is([data-worksheet-domain="fle-a1"], [data-worksheet-domain="fle-a2"]) {
+  & .layout-grammar { --ex-pad-y: 4px; }
+  & .grammar-question, & .grammar-production-model { line-height: 1.38; }
+  & .grammar-question > :last-child { margin-bottom: 0; }
+  & .grammar-choices { margin-block: 1mm; }
+  & .grammar-stimulus:has(+ .grammar-choices) { margin-bottom: 1mm; }
+  & .grammar-explanation { margin-top: 1mm !important; }
+  & .grammar-reading-text { line-height: 1.36; text-align: start; }
+  & .grammar-reading-support :is(h3, p), & .grammar-reading-question > p { margin-bottom: 1mm; }
+  & [data-exercise-type$="-ce"] .exercise-grid { --exercise-default-row-gap: 1.5mm; }
+  & .grammar-reading-question .grammar-written-response .answer-line-field.filled {
+    min-height: 8mm;
+    background: none;
+  }
+  & .grammar-support-image img { margin-inline: auto; }
+  & :is([data-exercise-type$="-drill"], [data-exercise-type^="gram-ex-"]) .grammar-support-image img { max-height: 26mm; }
+  & :is([data-exercise-type$="-drill"], [data-exercise-type^="gram-ex-"]) .grammar-question:has(.grammar-match-columns) .grammar-support-images {
+    float: left;
+    width: 24mm;
+    margin-right: 4mm;
+  }
+  & .grammar-match-columns { clear: both; }
+  & [data-exercise-type^="gram-ex-"] .grammar-match-columns {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 4mm;
+  }
+  & .grammar-scenario-open:not(.grammar-production-sequence) .grammar-support-images {
+    float: left;
+    width: 35%;
+    margin-right: 7mm;
+  }
+  & .grammar-scenario-open .grammar-model-label { clear: both; }
+  & .grammar-scenario-open .grammar-rubric li { margin-block: 1mm; }
+  & .sante-listen .print-audio-qr { width: 26mm; height: 26mm; }
+  & [data-exercise-type^="sante-"] .layout-phrase-order { --ex-pad-y: 1px; }
+  & [data-exercise-type^="sante-"] .exercise-grid:has(.tcf-chat) {
+    padding-bottom: 3mm;
+    --exercise-default-row-gap: 1mm;
+    --ex-pad-y: 2px;
+  }
+  & [data-exercise-type^="sante-"] .tcf-chat-bubble { padding-block: 2px; }
+  & [data-exercise-type^="sante-"] .tcf-dialogue.is-chat .tcf-chat-row.is-eleve .tcf-chat-bubble {
+    padding-bottom: 1mm;
+  }
+  & [data-exercise-type^="sante-"] .tcf-chat-line { height: 7mm; }
+  & [data-exercise-type^="sante-"] .tcf-chat { gap: 4px; }
+  & [data-exercise-type^="sante-"] .tcf-chat-line:last-child { margin-bottom: 1mm; }
+  & .tcf-timeline.is-csc { width: 94%; margin-inline: auto; }
+  & [data-exercise-type^="vie-scolaire-"]:has(.tcf-ce-doc) .exercise-grid { --exercise-default-row-gap: 2px; }
+  & [data-exercise-type^="vie-scolaire-"]:has(.tcf-ce-doc) .layout-tcf { --ex-pad-y: 4px; }
+  & [data-exercise-type^="societe-"] .tcf-pe-image {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 5mm;
+  }
+  & [data-exercise-type^="societe-"] .tcf-pe-image img { height: 42mm; }
+  & [data-exercise-type^="societe-"][data-exercise-type*="-carte-"] .societe-support figure img {
+    max-height: 70mm;
+    object-position: center;
+  }
+  & [data-exercise-type$="-co"] .tcf-co-excerpt-images:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  & [data-exercise-type$="-co"] .tcf-co-excerpt-images.is-1 .tcf-image { height: 37mm; }
+  & [data-exercise-type$="-co"] .item-content > .tcf-image.is-large { height: 42mm; }
+  & [data-exercise-type$="-co"] .tcf-audio-cadre-body {
+    --tcf-audio-body-pad-y: 2mm;
+    gap: calc(var(--question-gap, 14px) + var(--worksheet-question-padding, 0px));
   }
 }
 

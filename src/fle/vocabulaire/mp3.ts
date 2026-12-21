@@ -1,5 +1,5 @@
 import { Mp3Encoder } from '@breezystack/lamejs'
-import { audioGroup } from './groupe'
+import { audioGroup, oralPauses } from './groupe'
 
 const rate = 44100
 const secondsBetweenWords = 2
@@ -29,15 +29,24 @@ export async function groupMp3(selection: string, signal: AbortSignal) {
     const block = encoder.encodeBuffer(pcm)
     if (block.length) chunks.push(new Uint8Array(block))
   }
-  const pause = new Int16Array(secondsBetweenWords * rate)
+  const pause = new Int16Array((group.oral ? oralPauses : secondsBetweenWords) * rate)
+  const repeated = new Map<string, Int16Array>()
   for (const [i, src] of group.tracks.entries()) {
     signal.throwIfAborted()
-    const response = await fetch(src, { signal })
-    if (!response.ok) throw new Error('Enregistrement indisponible')
-    const decoded = await context.decodeAudioData(await response.arrayBuffer())
-    signal.throwIfAborted()
-    if (i > 0) encode(i === 1 ? pause.subarray(0, rate / 2) : i === 2 ? pause.subarray(0, rate) : pause)
-    encode(speech(decoded))
+    let samples = repeated.get(src)
+    if (!samples) {
+      const response = await fetch(src, { signal })
+      if (!response.ok) throw new Error('Enregistrement indisponible')
+      samples = speech(await context.decodeAudioData(await response.arrayBuffer()))
+      if (group.tracks.includes(src, i + 1)) repeated.set(src, samples)
+    }
+    if (i > 0) encode(group.oral || i > 2 ? pause : pause.subarray(0, i === 1 ? rate / 2 : rate))
+    // Laisser le navigateur répondre pendant les dialogues longs.
+    for (let j = 0; j < samples.length; j += rate * 3) {
+      signal.throwIfAborted()
+      encode(samples.subarray(j, j + rate * 3))
+      await new Promise(resolve => setTimeout(resolve, 0))
+    }
   }
   chunks.push(new Uint8Array(encoder.flush()))
   return new Blob(chunks, { type: 'audio/mpeg' })

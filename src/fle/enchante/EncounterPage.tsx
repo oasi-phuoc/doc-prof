@@ -1,3 +1,4 @@
+import { FleQuestions } from '../comprehension/QuestionList'
 import recordings from './recordings.json'
 import { Ecoute } from '../dossier/Ecoute'
 import { FamilyPicture } from '../vocabulaire/FamilyPicture'
@@ -157,15 +158,11 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
       </figure>}
       {listening ? correction
         ? <Part title="Message à lire deux fois"><p className="fle-document">{source.text}</p></Part>
-        : <p><b>Écoute</b> le message deux fois. <b>Réponds</b> aux questions.</p>
+        : <p><b>Écoutez</b> le message deux fois. <b>Répondez</b> aux questions.</p>
         : <Part title={reading(id).genre}><p className="fle-document">{source.text}</p></Part>}
-      {!listening && <p><b>Lis</b> le document. <b>Réponds</b> avec les informations du texte.</p>}
-      {selection[skill]!.map((index, n) => {
-        const [question, answer] = source.questions[index]!
-        return <Part title={`${n + 1}. ${question}`} key={index}>
-          {correction ? <p className="fle-solution">{answer}</p> : <Lines count={1}/>}
-        </Part>
-      })}
+      {!listening && <p><b>Lisez</b> le document. <b>Répondez</b> avec les informations du texte.</p>}
+      <FleQuestions pool={{key:source.text,questions:bankOf(draw).comprehension(skill,id)}}
+        order={selection[skill]} correction={correction}/>
     </>
   }
   const roles = <div className="fle-roles">

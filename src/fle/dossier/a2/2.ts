@@ -6,7 +6,7 @@ export const lesson2 = {
     cards: cards(
       "la voiture", "le parking", "la ceinture de sécurité", "le pneu", "le tunnel", "le garage",
       "le pont", "le péage", "le passage piéton", "le trottoir", "la rue", "la piste cyclable",
-      "le vélo", "le camion",
+      "le vélo", "le camion", "la moto",
     ),
     goal: "Je peux expliquer un incident sur la route et proposer un autre trajet.",
     situation: "Tu dois rejoindre Sierre en voiture. Le tunnel est fermé. Une collègue t’attend sur un parking.",
@@ -204,7 +204,7 @@ export const lesson2 = {
     cards: cards(
       "la camionnette", "la voiture", "la clé", "le guichet", "la carte de crédit", "la signature",
       "la valise", "le parking", "la facture", "le passeport", "le pneu", "le camion",
-      "le prix", "la ceinture de sécurité",
+      "le prix", "la ceinture de sécurité", "la carte d’identité",
     ),
     goal: "Je peux choisir un véhicule de location et vérifier les conditions avant de signer.",
     situation: "À Martigny, tu dois transporter un meuble. La petite voiture coûte moins cher, mais le meuble risque de ne pas entrer.",

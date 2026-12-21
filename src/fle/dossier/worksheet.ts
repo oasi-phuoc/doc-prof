@@ -1,3 +1,4 @@
+import { readingBank } from '../lectures/bank'
 import { sceneCount } from '../scenarios/scenes'
 import type { PageConfig } from '@/math/types'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -13,7 +14,8 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
   const { words, advanced, track, training, oralCards } = settings ?? {}
   const options = { words, advanced, track, training, oralCards, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
-    ...base, fleDossier: { ...options, part: step.part, step },
+    ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
+    fleDossier: { ...options, part: step.part, step, questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
 
@@ -153,8 +155,14 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
     if (replacement) {
       if (!replacement.length && i === index) active = Math.max(0, active - 1)
       result.push(...replacement)
-    } else if (i === index) result.push({ ...page, fleDossier: next })
-    else if (linked(page) && Object.keys(shared).length) result.push({ ...page, fleDossier: { ...page.fleDossier!, ...shared } })
+    } else if (i === index || (linked(page) && Object.keys(shared).length)) {
+      const old = page.fleDossier!
+      const options = i === index ? next : {...old,...shared}
+      const changed = options.scenario!==old.scenario ||
+        (old.part==='CE' && old.advanced!==options.advanced) ||
+        (old.part==='CO' && old.track!==options.track)
+      result.push({...page, fleDossier:options, ...(changed && {tcfFormModes:undefined})})
+    }
     else result.push(page)
   })
   return { pages: result, index: active }
@@ -162,24 +170,25 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
 
 export function canDraw(options: Options) {
   const { part, step } = options
-  return !step?.map && !['guide', 'theorie', 'bilan'].includes(part)
+  return !step?.map && !['guide', 'objectifs', 'theorie', 'bilan'].includes(part)
 }
 
 // Le numéro du tirage est enregistré sur la page, jamais déduit de sa position.
 // Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
-export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string) {
+export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
   const single = !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0
+  const total = (options.part === 'CE' && readingBank(unit)?.length) || sceneCount
   // Alterner la parité garantit un autre ordre, même avec deux cartes.
   const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
   return {
     ...options, ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
-      scenario:(options.scenario+1+draw%(sceneCount-1))%sceneCount,
+      scenario:(options.scenario+1+draw%(total-1))%total,
     }),
     ...(listening && trackCount > 1 &&
       { track: (track + 1 + draw % (trackCount - 1)) % trackCount,
