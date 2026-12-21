@@ -1,6 +1,7 @@
 {
   "la carte de visite": {"source": "societe/ce-documents/societe-cantons-ce-lucerne-toponyme", "dessin": "vocabulaire/carte-visite"},
   "la carte postale": {"source": "societe/ce-documents/societe-voisins-ce-carte-postale-vaduz", "dessin": "vocabulaire/carte-postale"},
+  "la chambre d’hôpital": {"source": "grammaire/fle/parcours/a2-mot-hopital", "dessin": "vocabulaire/chambre-hopital"},
   "la climatisation": {"source": "grammaire/fle/parcours/a2-mot-ventilateur", "dessin": "vocabulaire/climatisation"},
   "la femme": {"source": "vocabulaire/famille-personnes/femme", "dessin": "famille/nina"},
   "la marraine": {"source": "vocabulaire/famille-personnes/femme", "dessin": "vocabulaire/marraine"},
@@ -20,6 +21,7 @@
   "le déménagement": {"source": "vocabulaire/actions/demenagement", "dessin": "roles/demenagementA2"},
   "le foyer": {"source": "vocabulaire/maison/foyer", "dessin": "vocabulaire/foyer"},
   "le garçon": {"source": "vocabulaire/famille-personnes/garçon", "dessin": "vocabulaire/garcon"},
+  "le lit médicalisé": {"source": "grammaire/fle/parcours/a2-mot-lit", "dessin": "vocabulaire/lit-medicalise"},
   "le mariage": {"source": "tcf/co/qcm/ecoutes-a1/suite/mariage", "dessin": "famille/maries"},
   "le neveu": {"source": "vocabulaire/famille-personnes/lycéen", "dessin": "vocabulaire/neveu"},
   "le petit-fils": {"source": "vocabulaire/famille-personnes/garçon", "dessin": "vocabulaire/petit-fils"},
