@@ -6,11 +6,15 @@ import { famille } from './a1/famille'
 import { etatCivil } from './a1/etatCivil'
 import { parente } from './a1/parente'
 import { portrait } from './a1/portrait'
+import { dateInvitation } from './a1/dateInvitation'
+import { saisons } from './a1/saisons'
+import { heureInvitation } from './a1/heureInvitation'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
 export type Missions = [consigne: string, exemple: string, consigneAvancee: string, exempleAvance: string]
-export type Ecrit = [titre: string, situation: string, situationAvancee: string, ...missions: Missions]
+type Cadran = '2h30' | '5h10' | '8h15' | '9h45'
+export type Ecrit = [titre: string, situation: string, situationAvancee: string, ...suite: [...Missions, cadran?: Cadran]]
 
 function fromReadings(unit: string, tasks: Record<string, Missions>): Ecrit[] {
   return readingBank(unit)!.map(([title, easy, advanced]) => {
@@ -27,6 +31,9 @@ const banks: Record<string, Ecrit[]> = {
   etatCivil,
   parente,
   portrait,
+  dateInvitation,
+  saisons,
+  heureInvitation,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {

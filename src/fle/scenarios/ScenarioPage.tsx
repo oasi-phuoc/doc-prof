@@ -29,7 +29,12 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
     <header><b>{level} · {lesson}</b><span>{correction && 'Corrigé · '}{parts[part]}</span></header>
     <h2>{title}</h2>
     <b className="fd-level">Situation {index+1}{!oral && ' · '+levelLabel}</b>
-    <p className="fd-note fd-text">{content}</p>
+    <p className="fd-note fd-text">
+      {writing?.[7] && <img className="fd-writing-clock"
+        src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
+        alt="Lis la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>}
+      {content}
+    </p>
     {writing ? <Writing task={writing[advanced ? 5 : 3]} response={writing[advanced ? 6 : 4]}
       advanced={!!advanced} correction={correction}/> : reading ? <>
       <p><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>

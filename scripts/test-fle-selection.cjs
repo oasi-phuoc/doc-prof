@@ -423,6 +423,12 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         answers.add(answer)
         assert.ok(student.includes(advanced ? 'Avancé' : 'Facile'),note)
         assert.ok(student.includes(advanced ? plus : easy),note)
+        const clock = bank[i][7]
+        if (clock) {
+          const src = '/lib/images/grammaire/fle/supports/horloge-'+clock+'.webp'
+          assert.ok(require('node:fs').existsSync(root+'/public'+src),note)
+          assert.ok(student.includes(src) && key.includes(src),note)
+        }
         assert.ok(student.includes(instruction) && key.includes(instruction),note)
         assert.doesNotMatch(student,/Exemple de réponse|fd-key|undefined/)
         assert.ok(key.includes(answer),note)
@@ -442,7 +448,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(new Set(draws).size,24,unit)
     assert.ok(!draws.includes(0) && draws.includes(24),unit)
   }
-  for (const unit of ['identite','nationalites','metiers','a1-l02','etatCivil','parente','portrait']) assert.ok(writingBank(unit),unit)
+  for (const unit of ['identite','nationalites','metiers','a1-l02','etatCivil','parente','portrait','dateInvitation','saisons','heureInvitation']) assert.ok(writingBank(unit),unit)
 })
 
 test('Productions écrites · repérer les doublons après retrait des prénoms et nombres',()=>{
