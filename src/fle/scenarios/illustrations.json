@@ -13,5 +13,10 @@
   "identite/12": {"title":"Le nouvel apprenti","people":[["Le responsable",20,22,8,48],["Idris",78,24,91,52]]},
   "identite/13": {"title":"Un nouveau numéro","people":[["L’amie de Yara",22,24,10,54],["Le coéquipier",71,23,90,53]]},
   "identite/14": {"title":"Un concours de dessin","people":[["Paul",21,21,8,48],["La responsable",81,26,93,54]]},
-  "identite/15": {"title":"Un déménagement","people":[["L’agent communal",27,22,12,45],["Léa Martin",72,24,92,49]]}
+  "identite/15": {"title":"Un déménagement","people":[["L’agent communal",27,22,12,45],["Léa Martin",72,24,92,49]]},
+  "identite/16": {"title":"Les étiquettes du vestiaire","people":[["Le responsable",20,23,8,49],["Anna Keller",79,26,92,55]]},
+  "identite/17": {"title":"Une famille d’accueil","people":[["Noah",23,21,10,45],["L’hôte",77,26,87,48]]},
+  "identite/18": {"title":"Le bureau de vote fictif","people":[["L’étudiante",22,22,9,48],["Le responsable",79,23,92,46]]},
+  "identite/19": {"title":"Une livraison pour la voisine","people":[["Le livreur",21,22,9,47],["La voisine",76,27,86,56]]},
+  "identite/20": {"title":"La carte de visite","people":[["Nadia",24,23,10,48],["La graphiste",75,24,93,48]]}
 }

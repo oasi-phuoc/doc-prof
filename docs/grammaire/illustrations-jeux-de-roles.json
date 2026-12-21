@@ -1038,5 +1038,45 @@
     "src": "/lib/images/grammaire/fle/po/identite/15.webp",
     "sha256Png": "87a843cb2bc61315b4063fa187a7cbcee00dd6909555c8c34561a17e89b4881d",
     "sha256Webp": "1257cc961abb18065efc5f09114b369240aa7237dbaa127582f22f90e65b1197"
+  },
+  "identite/16": {
+    "lesson": "a1-l01",
+    "title": "Les étiquettes du vestiaire",
+    "scene": "Anna signale l’erreur sur l’étiquette de son casier. Le responsable tient les clés et une autre étiquette.",
+    "src": "/lib/images/grammaire/fle/po/identite/16.webp",
+    "sha256Png": "dbeae3e7f9c9821784b2b5b794671f9e79ec17b117580793d968ccda6392e74f",
+    "sha256Webp": "6d8a99df53c2595413c1dbd3db79f09d9c461afdf110094b9ff34b508eb83256"
+  },
+  "identite/17": {
+    "lesson": "a1-l01",
+    "title": "Une famille d’accueil",
+    "scene": "Noah arrive avec son sac et sa valise. Son hôte l’accueille à la porte en ouvrant les bras.",
+    "src": "/lib/images/grammaire/fle/po/identite/17.webp",
+    "sha256Png": "660a9a164d667ac5177d636515af180c87e6154f8691edf3ae6e55ca67b896a4",
+    "sha256Webp": "385eb50c21c78e7128b3fdb036b71a0952a88ee8f700193093e40d15fe8098f5"
+  },
+  "identite/18": {
+    "lesson": "a1-l01",
+    "title": "Le bureau de vote fictif",
+    "scene": "Lors du vote de la classe, l’étudiante présente sa carte au responsable qui vérifie la liste à côté de l’urne.",
+    "src": "/lib/images/grammaire/fle/po/identite/18.webp",
+    "sha256Png": "44fd98cedfb2e5e2a97924ae5239d75c9c5e4ee994054c9b75f4ecc663d66789",
+    "sha256Webp": "3dd483e51d9b27b0b305df12653da286be75ee89d30d17aff80b2dbd09edc633"
+  },
+  "identite/19": {
+    "lesson": "a1-l01",
+    "title": "Une livraison pour la voisine",
+    "scene": "Le livreur désigne le nom sur le colis et la voisine lui indique l’étage de la destinataire.",
+    "src": "/lib/images/grammaire/fle/po/identite/19.webp",
+    "sha256Png": "756dfd631925c9aaa1f36b217939a9c74c8df85bedd05c743de58025c5cec9e3",
+    "sha256Webp": "49dc418f7961b57079bec80aeca62030f7774861aa75ea2ce71409110625673d"
+  },
+  "identite/20": {
+    "lesson": "a1-l01",
+    "title": "La carte de visite",
+    "scene": "Nadia, son appareil photo en bandoulière, vérifie une ligne sur les maquettes de cartes de visite que lui présente la graphiste.",
+    "src": "/lib/images/grammaire/fle/po/identite/20.webp",
+    "sha256Png": "8e6e739b2afc5271e57472ce4ec09ef5de1b14e45b07b61dabb8e991a4899500",
+    "sha256Webp": "f64807300cf886d5f6c4d0c63105cf7d37bcb70f59162fda89426e0f4ea8cdcd"
   }
 }
