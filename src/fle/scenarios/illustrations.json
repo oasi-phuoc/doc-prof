@@ -38,5 +38,15 @@
   "nationalites/17": {"title":"La boîte à questions","people":[["Le camarade",25,23,10,50],["Mariam",80,26,94,53]]},
   "nationalites/18": {"title":"La relève","people":[["L’équipe du matin",24,20,10,45],["L’équipe suivante",81,23,94,51]]},
   "nationalites/19": {"title":"Un enregistrement pour la classe","people":[["La présentatrice",20,28,8,54],["L’invité",79,23,93,49]]},
-  "nationalites/20": {"title":"Un bilan de fin de semaine","people":[["La débutante",22,28,12,54],["Léna",78,23,92,49]]}
+  "nationalites/20": {"title":"Un bilan de fin de semaine","people":[["La débutante",22,28,12,54],["Léna",78,23,92,49]]},
+  "metiers/01": {"title":"Une demande d’aide","people":[["L’apprenante",25,24,11,49],["Le camarade",78,22,92,49]]},
+  "metiers/02": {"title":"Un objet retrouvé","people":[["La propriétaire",21,20,10,47],["Idris",81,18,94,45]]},
+  "metiers/03": {"title":"Un changement de programme","people":[["Le messager",23,21,9,49],["L’amie",64,26,74,50]]},
+  "metiers/04": {"title":"La permanence du quartier","people":[["La visiteuse",24,20,9,48],["L’accueil",77,23,93,47]]},
+  "metiers/05": {"title":"Une petite annonce","people":[["Le destinataire",21,20,9,49],["Samira",84,22,92,50]]},
+  "metiers/06": {"title":"Un message à traduire","people":[["Mila",24,21,10,48],["Le voisin",76,22,92,46]]},
+  "metiers/07": {"title":"Un rendez-vous à deux","people":[["Daria",20,23,9,49],["L’invité",79,18,92,45]]},
+  "metiers/08": {"title":"Le cahier de liaison","people":[["Zoé",21,20,10,48],["Léo",78,19,92,45]]},
+  "metiers/09": {"title":"Une visite de groupe","people":[["Le visiteur",24,20,9,46],["La guide",69,19,72,42]]},
+  "metiers/10": {"title":"Un échange de services","people":[["Rui",25,20,10,46],["La partenaire",79,23,92,48]]}
 }

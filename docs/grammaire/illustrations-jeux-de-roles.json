@@ -1238,5 +1238,85 @@
     "src": "/lib/images/grammaire/fle/po/nationalites/20.webp",
     "sha256Png": "6174f65dd4b8ab6582e0d44099a79826a2bd44cbf6e8aada160f49a03ed20263",
     "sha256Webp": "779f0f4bd4d70a6dce8fb1fd76a5b4ee7bf1fe26be6609247a519542aa691368"
+  },
+  "metiers/01": {
+    "lesson": "a1-l01",
+    "title": "Une demande d’aide",
+    "scene": "L’apprenante prépare une question avec son camarade qui lui montre le dépliant sur le métier de chirurgien.",
+    "src": "/lib/images/grammaire/fle/po/metiers/01.webp",
+    "sha256Png": "711f49b7caf5e9dd0c6cb7064fd14c469bd0d64822987a617ec2384c272c7363",
+    "sha256Webp": "50871b8efdd1b36321d498d432b65e32bb5b4d1eec0e0b79324fce0fd77b0d78"
+  },
+  "metiers/02": {
+    "lesson": "a1-l01",
+    "title": "Un objet retrouvé",
+    "scene": "La propriétaire reconnaît la blouse de travail bleu clair qu’Idris lui présente aux objets trouvés.",
+    "src": "/lib/images/grammaire/fle/po/metiers/02.webp",
+    "sha256Png": "ad5257b67f52325f53909f5543fbb4207a76ae5f4578951d0169c6e02c0f7609",
+    "sha256Webp": "8cb54a3f1a37f8b1eaa46ef3a73e0f9c19823c108be658ac70fe6d090567b00f"
+  },
+  "metiers/03": {
+    "lesson": "a1-l01",
+    "title": "Un changement de programme",
+    "scene": "Le messager montre sur son téléphone la photo de l’atelier de Noé. Son amie propose un autre point de rendez-vous.",
+    "src": "/lib/images/grammaire/fle/po/metiers/03.webp",
+    "sha256Png": "6e179d553874e5a08f984eddec6901c0652c8504b6a6138c5b7c66e9c7a71346",
+    "sha256Webp": "6f2b0b591c5ce9c2a15f8718197fcf7342fdb1c536e3c47078a8a1797fb955c0"
+  },
+  "metiers/04": {
+    "lesson": "a1-l01",
+    "title": "La permanence du quartier",
+    "scene": "La visiteuse présente une illustration de pâtisserie. La bénévole lui propose un créneau dans son agenda.",
+    "src": "/lib/images/grammaire/fle/po/metiers/04.webp",
+    "sha256Png": "758335049ee0a3f2ef38fde517868b1b75ce621a2f8ee7c8a0922735ddca255c",
+    "sha256Webp": "cf4c3dedd94450a5dd62d0f8bece4157bb0e342368b293a2e6fc27e29118a67d"
+  },
+  "metiers/05": {
+    "lesson": "a1-l01",
+    "title": "Une petite annonce",
+    "scene": "Le destinataire ouvre son cabas pour y glisser la blouse de travail que lui offre Samira.",
+    "src": "/lib/images/grammaire/fle/po/metiers/05.webp",
+    "sha256Png": "28fa37196c71754493a7004e9e0568af359d2f4703331ac8861cc314737e9e8a",
+    "sha256Webp": "a7fcdf79f5b649fa6ddc9fec01e90dfe395f30fbccee581dfce5901b3af5dc85"
+  },
+  "metiers/06": {
+    "lesson": "a1-l01",
+    "title": "Un message à traduire",
+    "scene": "Mila s’entraîne à téléphoner avec son voisin. La case du métier de fleuriste est vide sur le panneau.",
+    "src": "/lib/images/grammaire/fle/po/metiers/06.webp",
+    "sha256Png": "14865fc04c0ed589455c9e2ad6e6817bea300a4152ca9204041bd7c963fd6af4",
+    "sha256Webp": "f37a794f4c10b7145aad8ddb0d35452a57c0fbbd43f3bfaa98c412795b6dfd25"
+  },
+  "metiers/07": {
+    "lesson": "a1-l01",
+    "title": "Un rendez-vous à deux",
+    "scene": "Daria vérifie l’heure au téléphone. Son invité en retard a bien pris sa blouse de travail.",
+    "src": "/lib/images/grammaire/fle/po/metiers/07.webp",
+    "sha256Png": "34ecf57baa83e519b37460e7e049930ce07890220d40579e8fd915a766b85a48",
+    "sha256Webp": "44900cae5b1d6657b5c150ec34a806b44f2856b245da3a541e5b355014865ba4"
+  },
+  "metiers/08": {
+    "lesson": "a1-l01",
+    "title": "Le cahier de liaison",
+    "scene": "Zoé prend son téléphone pour prévenir la responsable. Léo lui montre la photo de son atelier au-dessus du cahier de liaison.",
+    "src": "/lib/images/grammaire/fle/po/metiers/08.webp",
+    "sha256Png": "b9e86f12bd40d917d3d766cea0b054a0f00eded6aff31019bf131e05f942938c",
+    "sha256Webp": "7712d76b5ea22ef2c04c8a384728c964a6bc891d54128774e37577ff56a9f9bf"
+  },
+  "metiers/09": {
+    "lesson": "a1-l01",
+    "title": "Une visite de groupe",
+    "scene": "Le visiteur prend des notes pendant que la guide lui présente une blouse verte sur un cintre.",
+    "src": "/lib/images/grammaire/fle/po/metiers/09.webp",
+    "sha256Png": "f158649e168775e238d875cb348f35c519b0f48111f1d5b491212ec3f19ef74f",
+    "sha256Webp": "2283b3f36929b5a6b4763a653efff9c413321d05498a19d75780d91a82d42045"
+  },
+  "metiers/10": {
+    "lesson": "a1-l01",
+    "title": "Un échange de services",
+    "scene": "Rui montre une photo de mécanicien à sa partenaire qui note leur rendez-vous de conversation au café.",
+    "src": "/lib/images/grammaire/fle/po/metiers/10.webp",
+    "sha256Png": "2c3b7b8882b7f9c7f0b6abd6a341a4bdbf80f1cee0017736754fab62a431384d",
+    "sha256Webp": "f54568401fbd50b3314faf871e7ca9abd7934582c86ae6ae67efeb1409d7469c"
   }
 }
