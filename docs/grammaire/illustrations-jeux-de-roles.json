@@ -1398,5 +1398,45 @@
     "src": "/lib/images/grammaire/fle/po/metiers/20.webp",
     "sha256Png": "d865673842a3f7630ee8fd272e49509484407249220b0eb5572e187b4ca4af51",
     "sha256Webp": "608e90bb0c923204251125c90769f608922614651e7a2ca2cf86dbb332190025"
+  },
+  "a1-l02/01": {
+    "lesson": "a1-l02",
+    "title": "Une demande d’aide",
+    "scene": "L’apprenante montre à son camarade l’invitation aux trente ans de la sœur de Léa. Les enveloppes et une photo de famille sont sur la table.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/01.webp",
+    "sha256Png": "4cc68b6bc2128f14fcdad3805ae379095cb5389786838ae70cde4cd2433e1f3d",
+    "sha256Webp": "1331a09d386837e6b4e8ac4303039ee0aa8e2faddada0d2b4073884bc8d33835"
+  },
+  "a1-l02/02": {
+    "lesson": "a1-l02",
+    "title": "Le rendez-vous décalé",
+    "scene": "L’organisatrice indique onze heures sur le réveil. L’invité présente les portraits de Louise et André sur l’arbre familial.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/02.webp",
+    "sha256Png": "3d73a853c7c6e2b0890714cfad5a12c261519640d5a66af93126ae9c9094b303",
+    "sha256Webp": "1e4eb9fed8ece1e705ec3035d4c9d766adb1ee02c8d60a2b6cb9bc41684f066b"
+  },
+  "a1-l02/03": {
+    "lesson": "a1-l02",
+    "title": "Un rappel au groupe",
+    "scene": "Le groupe A prépare la légende de la photo de la jeune femme blonde. Le groupe B présente les deux fiches de questions.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/03.webp",
+    "sha256Png": "58f47f190b3255fe00467c7d0f172f873dae87ae666ed19d3b7343a44831b5b8",
+    "sha256Webp": "209e7f4a587a2fdec53b37b70ae3e882d5fd8a496c14553c228267c68508731f"
+  },
+  "a1-l02/04": {
+    "lesson": "a1-l02",
+    "title": "La permanence du quartier",
+    "scene": "La visiteuse montre un portrait de ses parents. La bénévole de l’accueil lui propose une heure dans son agenda.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/04.webp",
+    "sha256Png": "7054984396bdacc148e46e70e2139aa37258cc3ca78bc9172e543a0c2877d670",
+    "sha256Webp": "5f2472761202a71c3254a7e4b3bda100ae352d03fbe63288830c0a82ce5e0094"
+  },
+  "a1-l02/05": {
+    "lesson": "a1-l02",
+    "title": "Une petite annonce",
+    "scene": "Le destinataire ouvre sa sacoche pour emporter la photo de famille ancienne que lui tend Samira.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/05.webp",
+    "sha256Png": "1986a009f7ff6edf66af2248c6328457df98af6710239cfcd4404ee7e66e26e6",
+    "sha256Webp": "454c096d4f691387f5b42b9659a15d40b8283742a431de1e72a4af4ee71c2624"
   }
 }
