@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 37 | 44 | 925 | 1850 |
+| A1 | 24 | 81 | 38 | 43 | 950 | 1900 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -29,7 +29,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
-| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul) | Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
+| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul) | Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
@@ -705,6 +705,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Les pointures du bowling | Lucie rend ses chaussures de bowling au comptoir. Derrière elle, des amis attendent près des boules de couleur. |
 | 24. La ceinture du kimono | Salma en kimono blanc tient les longs bouts de sa ceinture sur un tapis de judo. Son professeur ouvre un placard. |
 | 25. Le dernier train de Paul | Paul en costume devant un miroir regarde sa montre et rend la veste au vendeur qui prépare une housse. |
+
+### A1.12 · Choisir un cadeau
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. La retraite du chauffeur | Cinq employés d’un dépôt de bus comparent une montre et un sac de randonnée posé sur une table. |
+| 2. Des oreilles sans trous | Eva observe un bracelet argenté présenté sur un coussin près de petites boucles d’oreilles en vitrine. |
+| 3. L’enveloppe pour Lisbonne | Devant le guichet postal, Rui glisse une cravate bleue dans une enveloppe. Une casquette reste à côté. |
+| 4. Deux pochettes pour les jumelles | Une artisane emballe deux pochettes ornées du même chat brodé, l’une grise et l’autre rose. |
+| 5. La pendule ou la montre | Hugo compare le petit cadran d’une montre et les grands chiffres contrastés d’une pendule chez l’horloger. |
+| 6. Un nom sur le cuir | Une artisane marque le devant d’un porte-monnaie en cuir avec un petit outil sous les yeux de Nora. |
+| 7. Le cadeau du tirage au sort | Tao cache un marque-page illustré entre les pages d’un gros dictionnaire sur une table de classe. |
+| 8. Un bon qui expire | Emma présente un bon cadeau devant la caisse d’une boutique. Un foulard en soie est déplié sur le comptoir. |
+| 9. Le premier salaire | Amina tend un étui ouvert avec des lunettes de soleil à son frère assis près d’une voiture à l’arrêt. |
+| 10. Un sac pour la piscine | Luc vérifie la doublure d’un sac imperméable à côté d’un maillot et d’un bonnet de bain. |
+| 11. La bague surprise | Une bijoutière montre à Jo la petite ouverture d’une bague réglable au-dessus d’un écrin. |
+| 12. La vente de l’école | Basile choisit trois bracelets tressés sur le stand d’une école où des élèves comptent la monnaie. |
+| 13. Un cadeau avant le train | Une voyageuse avec sa valise achète un petit porte-clés en forme d’ours au kiosque d’une gare. |
+| 14. La liste de naissance de Léo | Anna montre à la vendeuse une paire de minuscules chaussons jaunes près de plusieurs bonnets pour bébé. |
+| 15. Le fan de hockey | Un supporter déplie une écharpe de hockey signée devant Noa près de l’entrée d’une patinoire. |
+| 16. Pas de cuir pour Jules | Une cliente compare une ceinture tissée avec une boucle en métal et une ceinture en cuir sur un comptoir. |
+| 17. La boîte aux lettres de Lise | Kim dépose un savon emballé avec un brin de lavande et un mot dans une boîte aux lettres. |
+| 18. Le parapluie du guide | Deux élèves déploient ensemble un grand parapluie noir devant un guide à l’entrée d’un musée. |
+| 19. La liste en double | L’oncle de Malo regarde une casquette sur un présentoir en lisant un message sur son portable. Des ballons sont en rayon. |
+| 20. Un souvenir de la vigne | Ella noue un torchon illustré de vignes autour d’un panier de raisins près des rangs de vigne. |
+| 21. Une fête avancée | Une amie de Zoé choisit des boucles d’oreilles dans une boutique de rue en consultant une alerte de livraison. |
+| 22. Le tablier des bénévoles | Des bénévoles dans une cuisine collective déplient un tablier vert avec de grandes poches près d’une marmite. |
+| 23. Un cadeau à partager | Mei hésite devant la vitrine d’une pâtisserie entre de petites tartelettes et une grande tarte déjà découpée. |
+| 24. Le tirage photo | Alice place une photo d’adultes en classe dans un cadre en bois pendant que ses amis attendent avec un feutre. |
+| 25. Le billet pour la voisine | Ida glisse un billet de concert dans une carte illustrée d’un piano à côté de pots de fleurs sur un balcon. |
 
 ## Actualiser le suivi
 
