@@ -6902,6 +6902,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "un gâteau": {
+      "text": "un gâteau",
+      "src": "/lib/audio/vocabulaire/fle/50cc2bfcfbe42f77-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9V8VhSiSUXKuKvUOshA6",
+      "sha256": "50cc2bfcfbe42f77fa2adbbe1e14041d985054cba553f0b9404d5b11a68846be",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une salade": {
+      "text": "une salade",
+      "src": "/lib/audio/vocabulaire/fle/61b9634ed92015df-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iq6kxy1yHMyBuMNvw1jr",
+      "sha256": "61b9634ed92015df8aad5896b96118e46ec9204c16ed9f419acf82e7c186ffb9",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le fromage": {
+      "text": "le fromage",
+      "src": "/lib/audio/vocabulaire/fle/969ca84e4c9bf2cb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YDWltj3dF5Naqwvz3xnX",
+      "sha256": "969ca84e4c9bf2cba79adbae2000b22447aa2ad3d301698c481778e664a74156",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une tisane": {
+      "text": "une tisane",
+      "src": "/lib/audio/vocabulaire/fle/d6b6b5e6ad4db335-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mmeK0Ke4gNCtzxmPFdac",
+      "sha256": "d6b6b5e6ad4db3357657f5845fac7bae72555473b89f9250ef7d620d6eb6efc8",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une cuillère": {
+      "text": "une cuillère",
+      "src": "/lib/audio/vocabulaire/fle/dee969f69357dc9f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "oMIhrZlQ2h1gQXBv1239",
+      "sha256": "dee969f69357dc9f3bf21d9a25ec9aef208bd80561aac82a66bce16333ea7bd5",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une casserole": {
+      "text": "une casserole",
+      "src": "/lib/audio/vocabulaire/fle/5845174042509d4a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ho5fpQU1Kd7UQJ5mDa9D",
+      "sha256": "5845174042509d4a6312982b8bae371856d3733cdc421170697c9f5c890bcabc",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un couteau": {
+      "text": "un couteau",
+      "src": "/lib/audio/vocabulaire/fle/f4df1da18ef6f280-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "d5913DQ5gUXK8TyZC899",
+      "sha256": "f4df1da18ef6f2808438b9cc3afc04134a54cc7477e94a3815ee6d5444ea970d",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une fourchette": {
+      "text": "une fourchette",
+      "src": "/lib/audio/vocabulaire/fle/ec69e483402b56e5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OcYCFBK21kzF8lq7nLYZ",
+      "sha256": "ec69e483402b56e5f8a12f97437703955b8dfee295e5a40846bc912e47c2b04d",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une assiette": {
+      "text": "une assiette",
+      "src": "/lib/audio/vocabulaire/fle/ba3be039a38271b2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "t2NEuL2avNGCLs3himUG",
+      "sha256": "ba3be039a38271b23cb82d00aa67c4512df0a7d89a102956dacb854cd2013baf",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un poulet": {
+      "text": "un poulet",
+      "src": "/lib/audio/vocabulaire/fle/832b65e1e9a82a83-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MaXzubaZweyYa924HyvW",
+      "sha256": "832b65e1e9a82a8344660aac078105a31754860022fd0167f54424a8cda79857",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "des pâtes": {
+      "text": "des pâtes",
+      "src": "/lib/audio/vocabulaire/fle/a36f9d51c766c52b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KaBlAW3ViAwK8V8EsYxA",
+      "sha256": "a36f9d51c766c52bb8140421595fc7a64b92cc163376cb103a8df27c99da4f6b",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un stade": {
+      "text": "un stade",
+      "src": "/lib/audio/vocabulaire/fle/f54c2096471de5ed-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JFfDtwleb4GqtvDWAD4J",
+      "sha256": "f54c2096471de5ed0d6fe3ce424a730d1968b409df04977fc2e268d8dc202d7f",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
