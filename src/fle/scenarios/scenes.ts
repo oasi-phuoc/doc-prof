@@ -12,6 +12,16 @@ export type Scene = [
   consigne:string, modele:string, precision:string, complement:string,
 ]
 
+// La consigne et les questions des cartes suivent la fiche, y compris en mode renforcé.
+export function production(scene:Scene, advanced = false) {
+  const [title,text,more,q1,q2,q3,task,model,extra,example] = scene
+  return {
+    title, content: advanced ? text+'\n'+more : text,
+    questions: advanced ? [q1,q2,q3] : [q1,q2],
+    task, model, extra, example,
+  }
+}
+
 export const sceneCount = 20
 export function scenarios(unit:string):Scene[] {
   if (unit === 'identite') return identite

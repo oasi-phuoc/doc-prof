@@ -1,11 +1,14 @@
-import { RoleCards } from '../dossier/RoleCards'
+import { RoleCards, rolePlay } from '../dossier/RoleCards'
 import type { Face } from '../dossier/parcours'
 import { rolePlayB1 } from './role-plays'
 
 export function RolePlayPage({ face, correction }: { face: Face, correction: boolean }) {
+  if (face.cardSide) {
+    const cards = rolePlay('B1',face)
+    return cards ? <RoleCards play={cards} side={face.cardSide}/> : null
+  }
   const play = rolePlayB1(face.unit, face.options.draw)
   if (!play) return null
-  if (face.cardSide) return <RoleCards play={play} side={face.cardSide}/>
   const { actors, title, situation, goal, src, speakers, dialogue, challenge } = play
   return <article className="fle-activity fle-dossier fle-b1" lang="fr" data-unit={face.unit} data-step="PO">
     <header><b>B1.{Number(face.unit.slice(-2))}　·　{title}</b>

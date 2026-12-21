@@ -23,7 +23,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const saved = unit && block.fleVocabulary?.unit === unitFor(unit) ? block.fleVocabulary : undefined
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
-    ...initial, words, oralCards:block.fleDossier?.oralCards, track:before?.track, advanced:before?.advanced,
+    ...initial, words, track:before?.track, advanced:before?.advanced,
+    ...(initial.part==='PO' && {oralCards:before?.oralCards}),
     ...(item.id === 'roles' && before?.part === 'PO' && before.scenario == null &&
       {draw:before.draw, draws:before.draws}),
     questions: before?.part === initial.part ? before.questions : undefined,
@@ -54,6 +55,14 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
   return activity && fleMenu(activity,block)
 }
 
+// Une page de règle par sous-thème A1/A2 ou par notion B1.
+export function theoryFor(items:FleOption[], exercise:FleOption) {
+  if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie')
+  if (exercise.category==='Grammaire' && exercise.supplement) {
+    return items.find(i=>i.section===exercise.section && fleActivity(i.id)?.kind==='b1')
+  }
+}
+
 // L’éditeur individuel connaît aussi les anciens supports de toute la leçon.
 // Pour composer un dossier, ne proposer que le lexique et la grammaire du chapitre.
 export function fleExerciseChoices(menu:FleMenu) {
@@ -67,9 +76,18 @@ export function fleExerciseChoices(menu:FleMenu) {
   if (objectives) {
     initial.add(objectives.id)
     for (const item of vocabulary) initial.add(item.id)
-    for (const item of items) if (item.options?.part==='grammaire') initial.add(item.id)
+    for (const item of items) {
+      if (item.options?.part==='theorie' || item.options?.part==='grammaire') initial.add(item.id)
+    }
   }
-  if (!menu.current.skill && items.includes(menu.current)) initial.add(menu.current.id)
+  // Les quatre compteurs fournissent déjà les compétences à l’ouverture.
+  // Les anciens supports de communication restent disponibles sur demande.
+  const current = menu.current
+  if (!current.skill && items.includes(current) && fleActivity(current.id)?.kind!=='skill') {
+    const theory = theoryFor(items,current)
+    if (theory) initial.add(theory.id)
+    initial.add(current.id)
+  }
   return {items,objectives,vocabulary,initial}
 }
 

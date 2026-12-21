@@ -6,7 +6,7 @@ import { WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
-import { comprehensionPicks, fleExerciseChoices, type FlePick } from './fle-selection'
+import { comprehensionPicks, fleExerciseChoices, theoryFor, type FlePick } from './fle-selection'
 import { ExercisePicker } from './ExercisePicker'
 import { normalizeSearch as normalize } from './worksheet-selection'
 
@@ -40,7 +40,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   },[source,unit,words,lesson])
   const menu = useMemo(()=>activity && lesson ? fleMenu(activity,block) : original,[original,activity,block,lesson])
   const {items,objectives,vocabulary,initial} = fleExerciseChoices(menu)
-  const grammar = items.filter(i=>i.options?.training?.subject==='grammaire')
+  const grammar = objectives ? items.filter(i=>i.options?.part==='theorie' || i.options?.part==='grammaire') : []
   function changeWords(next?:Word[]) {
     if (!lesson || !activity) return
     const updated = next ?? defaultWords(lesson,unit)
@@ -92,21 +92,36 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       const ordered = skills.map(skill=>banks[skill].slice().sort((a,b)=>rank(a)-rank(b)))
       for (let i=0;i<Math.max(...Object.values(counts));i++) {
         skills.forEach((skill,index)=>{
-          if (i<counts[skill] && ordered[index][i]) picks.push({...ordered[index][i],advanced,format:skill==='CE' ? format : undefined})
+          if (i>=counts[skill] || !ordered[index][i]) return
+          if (skill==='PO' && i===0 && checked.has('roles')) picks.push({id:'roles'})
+          else picks.push({...ordered[index][i],advanced,format:skill==='CE' ? format : undefined})
         })
       }
     }
-    for (const [,group] of groups) for (const item of group) if (checked.has(item.id)) {
+    for (const [,group] of groups) for (const item of group) if (item.id!=='roles' && checked.has(item.id)) {
       picks.push({id:item.id,aid:item.options?.training?.sequence ? aids[item.id] : undefined})
     }
   }
   function toggle(group:FleOption[],value:boolean) {
     const next = new Set(checked)
     for (const item of group) {
-      if (value) next.add(item.id)
-      else next.delete(item.id)
+      if (value) {
+        const theory = theoryFor(items,item)
+        if (theory && !items.some(i=>checked.has(i.id) && theoryFor(items,i)===theory)) next.add(theory.id)
+        if (item.id==='roles' && !counts.PO) setCounts({...counts,PO:1})
+        next.add(item.id)
+      } else next.delete(item.id)
     }
     setChecked(next)
+  }
+  function changeCount(skill:typeof skills[number], amount:number) {
+    const count = Math.max(0,Math.min(banks[skill].length,Math.trunc(amount || 0)))
+    if (skill==='PO' && !count && checked.has('roles')) {
+      const next = new Set(checked)
+      next.delete('roles')
+      setChecked(next)
+    }
+    setCounts({...counts,[skill]:count})
   }
   useEffect(()=>{
     if (!choosing) ref.current?.querySelector<HTMLElement>('input:checked')?.scrollIntoView({block:'nearest'})
@@ -142,7 +157,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         const visible = groups.map(([name,group])=>({name,group:group.filter(i=>
           normalize([name,i.stage,i.label].join(' ')).includes(filter))})).filter(g=>g.group.length)
         const numbers = category === 'Communication' ? skills.filter(s=>banks[s].length && normalize(parts[s]).includes(filter)) : []
-        const total = groups.flatMap(([,g])=>g).filter(i=>checked.has(i.id)).length +
+        const total = groups.flatMap(([,g])=>g).filter(i=>i.id!=='roles' && checked.has(i.id)).length +
           (category === 'Communication' ? counts.CO+counts.CE+counts.PO+counts.PE : 0)
         return <section key={category} aria-label={category}>
           <h3>{category}<span>{total}</span></h3>
@@ -164,7 +179,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               return <label key={skill}>
                 <span>{parts[skill]}<small>{max} support{max>1?'s':''} disponible{max>1?'s':''}</small></span>
                 <input type="number" min={0} max={max} step={1} aria-label={parts[skill]} value={counts[skill] || ''}
-                  placeholder="0" onChange={e=>setCounts({...counts,[skill]:Math.max(0,Math.min(max,Math.trunc(e.target.valueAsNumber || 0)))})}/>
+                  placeholder="0" onChange={e=>changeCount(skill,e.target.valueAsNumber)}/>
               </label>
             })}
           </div>}
@@ -178,6 +193,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
                   {item.label}
                 </label>
+                {item.id==='roles' && <small>Ce jeu remplace la première production orale. Chaque production orale inclut ses cartes recto verso.</small>}
                 {checked.has(item.id) && item.options?.training?.sequence && item.id in aids &&
                   <select className="fle-pick-aid" aria-label={item.id==='vocabulaire-11'?'Aide pour les définitions':'Aide pour les phrases'}
                     value={aids[item.id]?'yes':'no'} onChange={e=>setAids({...aids,[item.id]:e.target.value==='yes'})}>

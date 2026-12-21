@@ -126,8 +126,8 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         {correction ? <p className="fd-key">{first!.model}</p> : <Lines count={3}/>}
       </>
       case 'theorie': return <>
-        <h2>{grammar}</h2>
-        <p className="fd-note">{first?.rule ?? sheet.regle.replace(/[[\]]/g,'')}</p>
+        <h2>{grammar === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? grammar : grammar}</h2>
+        <p className="fd-note">{bank?.rule ?? first?.rule ?? sheet.regle.replace(/[[\]]/g,'')}</p>
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
         <h3>Les expressions à mémoriser</h3>
         <div className="fd-table">{phrases.map(([q, a],i) => <p key={i}><span>{q}</span><b>{a}</b></p>)}</div>

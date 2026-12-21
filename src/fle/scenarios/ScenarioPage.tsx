@@ -5,7 +5,7 @@ import { chapter, parts } from '../dossier/parcours'
 import { lessonB1 } from '../b1/programme'
 import { writingBank } from '../ecriture/bank'
 import { readingBank } from '../lectures/bank'
-import { scenarios } from './scenes'
+import { production, scenarios } from './scenes'
 
 function Lines({n}:{n:number}) {
   return Array.from({length:n},(_,i)=><div className="fle-line" key={i}/>)
@@ -17,10 +17,10 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
   const writing = part === 'PE' && options.writingRevision ? writingBank(unit)?.[index] : undefined
   const source = document ?? writing
-  const legacy = source ? [] : scenarios(unit)
-  const [title,text,more] = source ?? legacy[index]
   const advanced = options.advanced
-  const content = advanced ? (source ? more : text+'\n'+more) : text
+  const scene = source ? undefined : production(scenarios(unit)[index],advanced)
+  const title = source ? source[0] : scene!.title
+  const content = source ? source[advanced ? 2 : 1] : scene!.content
   const oral = part === 'PO'
   const reading = part === 'CE'
   const lesson = chapter(unit)?.title ?? lessonB1(unit)?.title
@@ -39,15 +39,14 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
       advanced={!!advanced} correction={correction}/> : reading ? <>
       <p><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
-    </> : <Production scene={legacy[index]} advanced={!!advanced} oral={oral} correction={correction}/>}
+    </> : <Production scene={scene!} advanced={!!advanced} oral={oral} correction={correction}/>}
   </article>
 }
 
 function Production({scene,advanced,oral,correction}:{
-  scene:ReturnType<typeof scenarios>[number],advanced:boolean,oral:boolean,correction:boolean
+  scene:ReturnType<typeof production>,advanced:boolean,oral:boolean,correction:boolean
 }) {
-  const [,,,q1,q2,q3,task,model,extra,example] = scene
-  const questions = advanced ? [q1,q2,q3] : [q1,q2]
+  const {questions,task,model,extra,example} = scene
   const response = model + (advanced ? ' '+example : '')
   return oral ? <>
       <h3>Jouez la scène à deux.</h3>

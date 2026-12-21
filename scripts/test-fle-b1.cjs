@@ -210,7 +210,7 @@ test('B1 · les 15 jeux de rôles associent les portraits, les missions et le di
     assert.equal(buildWorksheets([solo],42).length,1)
     const scenario = choose(page,{id:'PO',scenario:7})
     assert.equal(selectionFor(domain,scenario).current.id,'PO')
-    assert.equal(buildWorksheets([scenario],42).length,1)
+    assert.deepEqual(buildWorksheets([scenario],42).map(s=>s.items[0].flePage.dossier.cardSide),[undefined,'recto','verso'])
   }
   assert.equal(images.size,15)
 })

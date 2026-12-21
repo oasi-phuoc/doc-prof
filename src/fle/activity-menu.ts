@@ -107,7 +107,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation','Vocabulaire','Exercices',{part:'vocabulaire',view:'application'})
   }
-  add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie'})
+  add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   add('grammaire','Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {

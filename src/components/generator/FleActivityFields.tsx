@@ -101,7 +101,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     {settings && settings.scenario!=null && ['CE','PO','PE'].includes(settings.part) &&
       <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
     {settings && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} update={configure}/>}
-    {settings && lesson === 'B1' && item.id === 'roles' &&
+    {settings && lesson === 'B1' && settings.part === 'PO' &&
       <CardOptions lesson={lesson} unit={activity.topic} options={settings} update={configure}/>}
     {selectedActivity?.use === 'rappel' && <p>Rappel des mots utiles pour décrire une douleur.</p>}
     {selectedActivity?.source.startsWith('vie-scolaire-') && <p>{selectedActivity.type.description}</p>}

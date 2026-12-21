@@ -67,9 +67,13 @@ try {
   await click('Générer')
   const modal=page.locator('dialog.fle-pick')
   assert.ok(await modal.getByRole('checkbox',{name:'Jeu de rôles illustré et cartes à découper'}).isChecked())
-  for (const count of await modal.getByRole('spinbutton').all()) await count.fill('0')
+  for (const name of ['Compréhension orale','Compréhension écrite','Production écrite']) {
+    await modal.getByRole('spinbutton',{name}).fill('0')
+  }
+  assert.equal(await modal.getByRole('spinbutton',{name:'Production orale'}).inputValue(),'1')
   await modal.getByRole('button',{name:'Générer la fiche'}).click()
   await sheet('PO').getByText('Rôle B · Dany').waitFor()
+  assert.equal(await page.locator('.rc-page').count(),2)
   await page.locator('.rc-page[data-side="recto"] .rc-person[data-letter="B"]').getByText('Dany').first().waitFor({state:'attached'})
   await page.locator('.rc-page[data-side="verso"] .rc-person[data-letter="B"]').getByText('Dany').first().waitFor({state:'attached'})
   await pick('Rubrique','Les quatre compétences')

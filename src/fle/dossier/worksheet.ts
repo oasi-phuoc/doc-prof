@@ -16,7 +16,7 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
   const options = { words, advanced, track, training, oralCards, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
-    fleDossier: { ...options, part: step.part, step, ...(step.part === 'grammaire' && grammarVersion(unit)),
+    fleDossier: { ...options, part: step.part, step, ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
       questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
@@ -36,7 +36,7 @@ export function individualVocabulary(activity: FleActivity): Options | undefined
 }
 
 export function withRoleCards(steps: Step[], options: Options) {
-  if (options.oralCards === false || options.scenario != null) return steps
+  if (options.oralCards === false) return steps
   return steps.flatMap<Step>(s => s.part === 'PO' && !s.cardSide
     ? [s, { ...s, cardSide: 'recto' }, { ...s, cardSide: 'verso' }]
     : [s])
@@ -44,8 +44,8 @@ export function withRoleCards(steps: Step[], options: Options) {
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
   const steps = options.step ? [options.step] : plan(lesson, unit, options)
-  // Les cartes illustrées correspondent au jeu de rôles de la leçon.
-  if (options.training || options.scenario != null || options.view && options.step) return steps
+  // La fiche et les deux faces partagent la même configuration de PO.
+  if (options.training || options.view && options.step) return steps
   if (!options.view) return oralArt(unit) ? withRoleCards(steps, options) : steps
   const selected = steps.filter(s => {
     switch (options.view) {

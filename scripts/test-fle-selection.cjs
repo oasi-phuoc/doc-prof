@@ -18,6 +18,8 @@ const {studentFolios,isFleGuide} = get('fle/folio')
 const {createElement} = require('react')
 const {renderToStaticMarkup} = require('react-dom/server')
 const {ScenarioPage} = get('fle/scenarios/ScenarioPage')
+const {rolePlay,RoleCards} = get('fle/dossier/RoleCards')
+const {situationBanks} = get('fle/grammaire/banks')
 
 function setup(topic,unit) {
   const domain = topic.slice(0,6)
@@ -33,7 +35,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
   for (const [topic,ids] of Object.entries({...subthemes,...Object.fromEntries(Object.keys(programme).map(k=>[k,['']]))})) {
     for (const unit of ids) {
       const key = unit || topic
-      const {menu,block,generate} = setup(topic,unit)
+      const {menu,block,generate,activity} = setup(topic,unit)
       assert.deepEqual(menu.groups,['Vocabulaire','Grammaire','Communication'],key)
       assert.equal(new Set(menu.items.map(i=>i.id)).size,menu.items.length,key)
       const skills = ['CO','CE','PO','PE'].map(s=>comprehensionPicks(menu,block,s))
@@ -66,6 +68,26 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
         }
       }
       const stories = scenarios(key)
+      const pick=skills[2][0]
+      const configs=generate([{...pick,advanced:true}])
+      assert.equal(configs.length,1,key)
+      const faces=buildWorksheets(JSON.parse(JSON.stringify(configs)),37).map(page=>page.items[0].flePage.dossier)
+      assert.deepEqual(faces.map(face=>face.cardSide),[undefined,'recto','verso'],key)
+      const letters=rolePlay(activity.lesson,faces[0]).actors.map(a=>a.letter)
+      for (const face of faces.slice(1)) {
+        const play=rolePlay(activity.lesson,face)
+        const [title,text,more,q1,q2,q3,task]=stories[pick.scenario]
+        assert.equal(play.title,title,key)
+        assert.equal(play.situation,text+'\n'+more,key)
+        assert.equal(play.goal,task,key)
+        assert.deepEqual(play.actors.find(actor=>actor.letter==='A').steps.slice(0,3),[q1[0],q2[0],q3[0]],key)
+        const html=renderToStaticMarkup(createElement(RoleCards,{play,side:face.cardSide}))
+        assert.deepEqual([...html.matchAll(/data-letter="([AB])" class="rc-person"/g)].map(m=>m[1]),
+          face.cardSide==='recto'?letters:[...letters].reverse(),key)
+        assert.doesNotMatch(html,/undefined|\[object Object\]/)
+      }
+      const solo={...configs[0],fleDossier:{...configs[0].fleDossier,oralCards:false}}
+      assert.equal(buildWorksheets([solo],37).length,1,key)
       assert.equal(stories.length,sceneCount,key)
       for (const j of [0,1,6,7]) assert.equal(new Set(stories.map(s=>s[j])).size,sceneCount,key+' champ '+j)
       assert.doesNotMatch(JSON.stringify(stories),/undefined|\[object Object\]/)
@@ -357,6 +379,12 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes 
     const pages = generate(picks)
     assert.deepEqual(pages.slice(0,3).map(p=>p.fleDossier.view ?? p.fleDossier.part),['objectifs','lexique','explanation'],unit)
     assert.equal(pages.filter(p=>p.fleDossier.part==='grammaire').length,grammar.length,unit)
+    assert.equal(pages.filter(p=>p.fleDossier.part==='theorie').length,1,unit)
+    const theory=pages[pages.findIndex(p=>p.fleDossier.part==='grammaire')-1]
+    assert.equal(theory.fleDossier.part,'theorie',unit)
+    const face=buildWorksheets([theory],37)[0].items[0].flePage.dossier
+    const rule=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:false}))
+    assert.ok(rule.includes(renderToStaticMarkup(situationBanks.get(unit)?.rule ?? chapter(unit).rule)),unit)
     const [intro,lexicon] = buildWorksheets(pages.slice(0,2),37).map(page=>page.items[0].flePage.dossier)
     for (const correction of [false,true]) {
       const render = face=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction}))

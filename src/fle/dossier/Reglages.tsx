@@ -185,7 +185,7 @@ export function Reglages({ lesson, unit, options, update }: {
       <option value="progressif">Retrait progressif</option>
       <option value="autonome">Autonomie</option>
     </SelectBox>}
-    {(part==='all' || part==='PO') && options.scenario==null && oralArt(unit) &&
+    {(part==='all' || part==='PO') && oralArt(unit) &&
       <CardOptions lesson={lesson} unit={unit} options={options} update={update}/>}
     {part === 'CO' && <>
       {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}

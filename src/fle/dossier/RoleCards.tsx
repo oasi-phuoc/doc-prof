@@ -3,6 +3,7 @@ import { chapter, type Face } from './parcours'
 import { drawContent } from './draw'
 import { oralArt } from './oral-art'
 import guides from './role-guides.json'
+import { production, scenarios } from '../scenarios/scenes'
 import { rolePlayB1 } from '../b1/role-plays'
 import './role-cards.css'
 
@@ -32,7 +33,7 @@ const openings: Record<string, [string, string]> = {
   'a2-l10': ['Bonjour, j’aimerais donner un vélo. Acceptez-vous les vélos à réparer ?', 'Oui. Dans quel état est votre vélo ?'],
 }
 
-export function rolePlay(lesson: Course | 'B1', face: Face) {
+function illustratedPlay(lesson: Course | 'B1', face: Face) {
   if (lesson === 'B1') return rolePlayB1(face.unit, face.options.draw)
   const chapterData = chapter(face.unit)
   const art = oralArt(face.unit)
@@ -49,7 +50,29 @@ export function rolePlay(lesson: Course | 'B1', face: Face) {
   return { actors, situation, title: chapterData.title, goal: chapterData.goal, src: art.src, unit: face.unit }
 }
 
-type Play = NonNullable<ReturnType<typeof rolePlay>>
+type Play = {
+  unit:string, title:string, situation:string, goal:string, src:string, actors:Actor[], scenario?:number,
+}
+
+export function rolePlay(lesson: Course | 'B1', face: Face): Play | undefined {
+  const play = illustratedPlay(lesson,face)
+  const {scenario,advanced} = face.options
+  if (!play || scenario == null) return play
+  // Les partenaires discutent du document. Ils peuvent parler de personnes
+  // différentes des personnages du jeu de rôles indépendant.
+  const {title,content,questions,task} = production(scenarios(face.unit)[scenario],advanced)
+  const actors = play.actors.map((actor):Actor => actor.letter === 'A' ? {
+    ...actor, name:'Je questionne', task:'Présente la situation et pose les questions.',
+    cue:'On regarde le document ensemble ?',
+    steps:[...questions.map(([question])=>question), 'Demande à ton partenaire ce qu’il propose.'],
+  } : {
+    ...actor, name:'Je réponds', task:'Réponds et propose la suite.',
+    cue:'D’après le document, …',
+    steps:['Lis le document sur la carte centrale.', 'Réponds à chaque question avec une information du texte.',
+      'Propose une idée pour le message.', 'Vérifie que ton partenaire est d’accord.'],
+  })
+  return {unit:face.unit, title, scenario, situation:content, goal:task, src:play.src, actors}
+}
 
 function Label({ actor }: { actor: Actor }) {
   return <div className="rc-label" data-letter={actor.letter}>
@@ -90,22 +113,22 @@ export function RoleCards({ play, side }: { play: Play, side: Side }) {
   const front = side === 'recto'
   // Retournement sur le bord long. Le texte reste à l’endroit.
   const actors = front ? play.actors : [...play.actors].reverse()
-  return <article className="rc-page" data-side={side} data-unit={play.unit} lang="fr">
-    <div className="rc-heading"><span>Production orale　·　{play.title}</span>
+  return <article className="rc-page" data-side={side} data-unit={play.unit} data-scenario={play.scenario} lang="fr">
+    <div className="rc-heading"><span>Production orale　·　{play.scenario != null && 'Situation '+(play.scenario+1)+'　·　'}{play.title}</span>
       <strong>{front ? 'Recto　/　Images' : 'Verso　/　Consignes'}</strong>
     </div>
     <div className="rc-grid">
       <section className="rc-situation">
         {front ? <Scene play={play}/> : <div className="rc-story">
-          <span className="rc-kicker">La situation</span>
+          <span className="rc-kicker">{play.scenario == null ? 'La situation' : 'Document à lire à deux'}</span>
           <h2>{play.title}</h2>
           <p>{play.situation}</p>
-          <div className="rc-goal"><strong>Objectif</strong><p>{play.goal}</p></div>
-          <div className="rc-help">
+          <div className="rc-goal"><strong>{play.scenario == null ? 'Objectif' : 'Préparez ce message à deux'}</strong><p>{play.goal}</p></div>
+          {play.scenario == null && <div className="rc-help">
             <strong>Si vous ne comprenez pas</strong>
             <p>« Pouvez-vous répéter plus lentement ? »</p>
             <p>« Si j’ai bien compris, … C’est bien ça ? »</p>
-          </div>
+          </div>}
         </div>}
       </section>
       {actors.map(actor => <section key={actor.letter} data-letter={actor.letter}
