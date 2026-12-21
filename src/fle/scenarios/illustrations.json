@@ -3,5 +3,10 @@
   "identite/02": {"title":"Un premier échange","people":[["Élodie",26,25,14,50],["Jillian",76,26,90,50]]},
   "identite/03": {"title":"Deux personnes sur la liste","people":[["Le responsable",30,22,12,46],["Le coéquipier",68,23,86,44]]},
   "identite/04": {"title":"Le répondeur de Lucie et Thomas","people":[["Maksym",23,23,8,50],["Lucie",80,26,92,51]]},
-  "identite/05": {"title":"La carte de bibliothèque","people":[["La lectrice",21,26,9,54],["Le bibliothécaire",77,22,92,46]]}
+  "identite/05": {"title":"La carte de bibliothèque","people":[["La lectrice",21,26,9,54],["Le bibliothécaire",77,22,92,46]]},
+  "identite/06": {"title":"Une adresse qui ne marche pas","people":[["Jo Novak",27,24,12,49],["Le conseiller",62,23,74,34]]},
+  "identite/07": {"title":"La carte retrouvée","people":[["Marco Rossi",22,21,7,49],["L’employée",79,26,92,52]]},
+  "identite/08": {"title":"Un portrait pour le journal","people":[["La journaliste",23,27,8,54],["Le collègue",76,23,92,50]]},
+  "identite/09": {"title":"Un tandem pour parler","people":[["La partenaire",24,25,10,54],["Danylo",74,22,91,49]]},
+  "identite/10": {"title":"Le permis à renouveler","people":[["Amal",24,24,8,52],["Le conseiller",79,24,93,44]]}
 }

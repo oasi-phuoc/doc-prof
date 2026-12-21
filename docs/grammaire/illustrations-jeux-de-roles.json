@@ -958,5 +958,45 @@
     "src": "/lib/images/grammaire/fle/po/identite/05.webp",
     "sha256Png": "9e30a737fd862bd4fae1078c729c302b944748ab1806852fb704525705feee50",
     "sha256Webp": "0a138ef236b3002fb8711998217d6e62eab1f2a68180defc896379a03e217027"
+  },
+  "identite/06": {
+    "lesson": "a1-l01",
+    "title": "Une adresse qui ne marche pas",
+    "scene": "Jo montre son adresse sur le formulaire. Le conseiller lui montre le message d’échec d’envoi à l’écran.",
+    "src": "/lib/images/grammaire/fle/po/identite/06.webp",
+    "sha256Png": "042d7bf2ab02bac6ee79917e073d2d884660941918c7a9082ffda22bc605170f",
+    "sha256Webp": "6a7b218d3d3001a4fb996312a0a7df625d5040da5741d4132546168d205c1834"
+  },
+  "identite/07": {
+    "lesson": "a1-l01",
+    "title": "La carte retrouvée",
+    "scene": "À la piscine, Marco se présente au guichet des objets trouvés. L’employée vérifie la photo de sa carte d’identité.",
+    "src": "/lib/images/grammaire/fle/po/identite/07.webp",
+    "sha256Png": "8c2bde7c1b9f9e73ed99b1904673631b29ae7ef2956ddc62e8a8e0e92f4c7460",
+    "sha256Webp": "f1e066878c81b269f8363dcad05e5e0818e54219b5e8cd0949e438163fbae818"
+  },
+  "identite/08": {
+    "lesson": "a1-l01",
+    "title": "Un portrait pour le journal",
+    "scene": "La journaliste interroge le collègue de Mei. Il lui montre une photo de la mécanicienne pour le journal de l’école.",
+    "src": "/lib/images/grammaire/fle/po/identite/08.webp",
+    "sha256Png": "b029c3b819e35fd14c43c5b287750006a155e24ac9836104bcba4b321ddf3d53",
+    "sha256Webp": "466d9d1ffd871dacbe0a363e9a6247b3f8b25d08e65c2e2b6c4035cb983287e6"
+  },
+  "identite/09": {
+    "lesson": "a1-l01",
+    "title": "Un tandem pour parler",
+    "scene": "La partenaire montre l’annonce à Danylo. Il se présente, son carnet de vocabulaire ouvert sur les genoux.",
+    "src": "/lib/images/grammaire/fle/po/identite/09.webp",
+    "sha256Png": "d66096ceccd11add59d8bb370ab105f5fe100d58e45c174eae898ea78c9c988a",
+    "sha256Webp": "e65bb59be4b53c8573e239df8f3a36ab877fd4530a71acd85d4a92d7cf7c310a"
+  },
+  "identite/10": {
+    "lesson": "a1-l01",
+    "title": "Le permis à renouveler",
+    "scene": "Amal apporte son passeport et ses photos. Le conseiller lui propose une date sur le calendrier.",
+    "src": "/lib/images/grammaire/fle/po/identite/10.webp",
+    "sha256Png": "3eecea2e310ed4ef9061c358db6a02f50d98ee5106f2934e76e75672c30b4725",
+    "sha256Webp": "59997b0c060db818f3137296550e6fea3d1ec185259269290de857edd8b01fc1"
   }
 }
