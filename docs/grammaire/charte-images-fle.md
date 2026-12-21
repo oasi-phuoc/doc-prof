@@ -26,6 +26,8 @@ Pour les cartes de vocabulaire et les scènes de lecture A1, prenez comme modèl
 - Générez chaque scène séparément. Conservez le PNG original et inscrivez son empreinte dans le registre. Exportez en WebP sans découper de planche.
 - Pour réutiliser un dessin, vérifiez le sens, l’action, les accords et les indices de la phrase. Le [tableau de correspondances](../../src/fle/vocabulaire/dessins.json) relie le chemin précis de l’ancien visuel au dessin validé. Le mot « terminal » peut désigner un bâtiment de l’aéroport ou un appareil de paiement.
 
+Quand plusieurs mots utilisent le même fichier, vérifiez le sens de chaque carte. Dans le [registre par mot](../../src/fle/vocabulaire/dessins-mots.json), associez le libellé exact et le chemin d’origine au nouveau dessin. Cette association corrige aussi les fiches enregistrées et conserve les images personnalisées. Par exemple, les crayons restent dans la trousse scolaire et la trousse de toilette contient des produits d’hygiène.
+
 ## Dessin et couleurs
 
 - Visez le réalisme d’une illustration éditoriale pour adultes. Dessinez des corps proportionnés, des visages expressifs et des gestes possibles. Préservez le grain fin du papier, les traits délicats, les matières et les ombres douces. Évitez les traits noirs épais, les yeux agrandis et les effets de figurine 3D.

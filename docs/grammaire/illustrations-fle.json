@@ -279,6 +279,8 @@
     }
   },
   "vocabulaireA1": {
+    "trousse-soins": "ddb99b6bceed61c379efc7d06a747b4e5e2175d2df54c9e12e4638b26ff3e482",
+    "trousse-toilette": "920e8469846833ac914a557775754b09b7b8eddfe528ea46be092ee1b0dbb1ad",
     "metier-agriculteur": "2b37623ca5eebe8509524b62137d449b4d89a06379dad0f8a0c5ec5b46c80ee5",
     "metier-berger": "2ae0ad6163505dc25f8c1425fa7440f7956978c05ddfe0a533db50b2a9b26177",
     "metier-patissier": "149e8b9da86961a88894f84500a033461d69c949b634a3e936aabd6cecd2a6c2",

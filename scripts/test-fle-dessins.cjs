@@ -6,6 +6,7 @@ const {illustratedCard,flePicture}=load(root+'/src/fle/vocabulaire/dessins')
 const {unitTitles,wordBank}=load(root+'/src/fle/dossier/parcours')
 const {courses}=load(root+'/src/grammaire/theory/fle/course')
 const drawings=require('../src/fle/vocabulaire/dessins.json')
+const wordDrawings=require('../src/fle/vocabulaire/dessins-mots.json')
 
 test('FLE · les cartes anciennes et les nouvelles utilisent les mêmes dessins sans modifier les réponses ni les sons',()=>{
   for(const [file,drawing] of Object.entries(drawings)){
@@ -34,10 +35,27 @@ test('FLE · les mots qui ont plusieurs sens gardent le dessin de leur situation
   ])assert.notEqual(flePicture('/lib/images/vocabulaire/'+before+'.webp'),'/lib/images/grammaire/fle/'+wrong+'.webp')
 })
 
+test('FLE · un visuel partagé ne change que pour le mot prévu, y compris dans une ancienne fiche',()=>{
+  const cards=courses.filter(l=>['A1','A2'].includes(l.level)).flatMap(lesson=>
+    (unitTitles('fle-'+lesson.id)??[[lesson.id]]).flatMap(([unit])=>wordBank(lesson,unit)))
+  for(const [word,{source,dessin}] of Object.entries(wordDrawings)){
+    const image='/lib/images/'+source+'.webp'
+    const expected='/lib/images/grammaire/fle/'+dessin+'.webp'
+    const card={word,image,audio:'/voix.mp3',code:'M'}
+    assert.deepEqual(illustratedCard(card),{...card,image:expected})
+    assert.equal(illustratedCard({word:'autre terme',image}).image,flePicture(image))
+    const custom={...card,image:'/mes-images/photo.webp'}
+    assert.equal(illustratedCard(custom),custom)
+    assert.ok(cards.some(c=>c.word===word&&c.image===expected),word)
+  }
+  assert.ok(cards.some(c=>c.word==='la trousse'&&c.image.endsWith('/a2-mot-trousse.webp')))
+})
+
 test('FLE · chaque dessin inédit du lexique a un canal alpha et son propre original',()=>{
   const {vocabulaireA1}=require('../docs/grammaire/illustrations-fle.json')
   const originals=new Set()
   const paths=new Set(Object.values(drawings))
+  for(const {dessin} of Object.values(wordDrawings))paths.add(dessin)
   for (const [name,sha] of Object.entries(vocabulaireA1)){
     assert.match(sha,/^[a-f0-9]{64}$/)
     assert.ok(!originals.has(sha),name)
