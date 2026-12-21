@@ -10843,6 +10843,174 @@
       "levels": [
         "A1"
       ]
+    },
+    "vert": {
+      "text": "vert",
+      "src": "/lib/audio/vocabulaire/fle/c2682285228610c2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jpop59FviSXDJlHJOyS5",
+      "sha256": "c2682285228610c268024cc9925f5817ce819059725d28b4ee2e535d3b66ab89",
+      "credits": 4,
+      "levels": [
+        "A1"
+      ]
+    },
+    "noir": {
+      "text": "noir",
+      "src": "/lib/audio/vocabulaire/fle/d5613c0016822406-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "0V4PHWGWTuFtaZp8juAV",
+      "sha256": "d5613c0016822406867f2f5ba38fcfdfebd6fc9b7908bc65dd30dfb6ca39ddcf",
+      "credits": 4,
+      "levels": [
+        "A1"
+      ]
+    },
+    "blanc": {
+      "text": "blanc",
+      "src": "/lib/audio/vocabulaire/fle/fb60bb50bccfbb82-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FjRcYo1eNzXAFeYovMNt",
+      "sha256": "fb60bb50bccfbb829000e3bc6a171df139c2f621583c64aa442f66816d795af2",
+      "credits": 5,
+      "levels": [
+        "A1"
+      ]
+    },
+    "gris": {
+      "text": "gris",
+      "src": "/lib/audio/vocabulaire/fle/26f59db93dea0208-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Wfej8c5BaT2h9GtbQdN9",
+      "sha256": "26f59db93dea0208d00568546ec0cbe7ca5352e6f49d002aa0b0efff820e2da8",
+      "credits": 4,
+      "levels": [
+        "A1"
+      ]
+    },
+    "rose": {
+      "text": "rose",
+      "src": "/lib/audio/vocabulaire/fle/ae794cb7d479e023-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FcB2NLMXUZHNdFbZTgBT",
+      "sha256": "ae794cb7d479e023840e300da1755dc054dce68e93f90fbdfac1adbc556acd83",
+      "credits": 4,
+      "levels": [
+        "A1"
+      ]
+    },
+    "violet": {
+      "text": "violet",
+      "src": "/lib/audio/vocabulaire/fle/402a7d066122d0cb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vAN2vHBXIM4AMVdrQjL7",
+      "sha256": "402a7d066122d0cbbb807a59cd9ffc917e9095fe486cc3800fb0fb7719307852",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "beige": {
+      "text": "beige",
+      "src": "/lib/audio/vocabulaire/fle/241a29f564f57b71-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4CxZYlBisvhPR6HXJqyD",
+      "sha256": "241a29f564f57b71c341fcc55e595d8a38c05495707a64f6efbe316f9efcf811",
+      "credits": 5,
+      "levels": [
+        "A1"
+      ]
+    },
+    "marron": {
+      "text": "marron",
+      "src": "/lib/audio/vocabulaire/fle/ad321546b3565be6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PZ5hAD2JoWzecj09hoH7",
+      "sha256": "ad321546b3565be6df4bfd87cedab3c702608658f1c19f96d1200215a577a077",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un parapluie": {
+      "text": "un parapluie",
+      "src": "/lib/audio/vocabulaire/fle/064b27d8ab355870-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "detE7Y6KNWGg32cF3JPj",
+      "sha256": "064b27d8ab3558702421aafd1ddc5c7970f83833dfbaf619682d43d6c62d2a0f",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le coton": {
+      "text": "le coton",
+      "src": "/lib/audio/vocabulaire/fle/376c6f09867e4e8c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "CKPuUCvF0TT5s2PGYPDG",
+      "sha256": "376c6f09867e4e8cd26aa82a4df8746fd3cff986237fbec124817825329ab2b9",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le cuir": {
+      "text": "le cuir",
+      "src": "/lib/audio/vocabulaire/fle/a18ecb6ea4d776e6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JXcVV1PmHdyaUZfY5dfl",
+      "sha256": "a18ecb6ea4d776e68e5553904c010ab509cb875970a614e9b2db19a2147d0b20",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la laine": {
+      "text": "la laine",
+      "src": "/lib/audio/vocabulaire/fle/5f4b39624bf4c875-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Ib4KQxdD2ehCQIVKDyQU",
+      "sha256": "5f4b39624bf4c8752b7d3387f740de88597ddf42e163848972bfa1e198f2de94",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
