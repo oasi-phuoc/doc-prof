@@ -9,7 +9,6 @@ export const troisRepas: Ecrit[] = [
     "8 h 30, c’est trop tôt pour moi. On prend le petit déjeuner à 9 h ?",
     "Explique pourquoi tu ne peux pas venir à 8 h 30. Propose une heure après ton trajet et avant la fin du service.",
     "Mon train arrive à 8 h 55. Je marche dix minutes jusqu’au café. On peut prendre le petit déjeuner à 9 h 15 ? Le service finit à 10 h.",
-    "",
   ],
   [
     "Une omelette à midi",
@@ -19,7 +18,6 @@ export const troisRepas: Ecrit[] = [
     "Il reste des œufs. On mange une omelette à midi pour le dîner ?",
     "Réponds à ton frère. Nomme le repas et le plat. Explique si les œufs suffisent et propose un accompagnement.",
     "Pour le dîner de midi, on fait une omelette. On a six œufs, deux par personne. Pas besoin d’en acheter. On peut manger la salade avec.",
-    "",
   ],
   [
     "Le dîner de Camille à Lyon",
@@ -29,7 +27,6 @@ export const troisRepas: Ecrit[] = [
     "Camille, pour le dîner, tu m’invites à midi ou le soir ?",
     "Explique ton hésitation à Camille. Précise quand tu es libre et vérifie l’heure exacte du repas.",
     "Chez moi, à Sion, je dis « dîner » à midi. Vendredi, je suis libre seulement le soir. Tu m’invites pour le soir ? À quelle heure ?",
-    "",
   ],
   [
     "Le goûter avant le souper",
@@ -39,7 +36,6 @@ export const troisRepas: Ecrit[] = [
     "Il mange une pomme au goûter. Nous soupons à 19 h.",
     "Prépare les instructions pour sa grand-mère. Distingue les deux moments. Indique les aliments et précise qui mange ensemble le soir.",
     "À 16 h, donne-lui une pomme et une tartine pour le goûter. À 19 h, nous prenons le souper en famille.",
-    "",
   ],
   [
     "Le menu du matin à Sion",
@@ -49,7 +45,6 @@ export const troisRepas: Ecrit[] = [
     "Ici, le déjeuner est le repas du matin. On peut manger de 7 h à 9 h.",
     "Explique au client le nom des deux repas de l’hôtel. Dis quel repas il peut prendre avant son départ et à quelle heure.",
     "Ici, le déjeuner est le repas du matin. Vous pouvez déjeuner à 7 h avant votre départ à 8 h. Le dîner est à midi.",
-    "",
   ],
   [
     "Les tartines du buffet",
@@ -59,7 +54,6 @@ export const troisRepas: Ecrit[] = [
     "Tartine au beurre.\nTartine à la confiture.",
     "Indique pour chaque personne ce qu’il faut mettre sur le pain. Précise aussi ce que Rami et Mei ne veulent pas.",
     "Rami – du beurre sans confiture.\nMei – de la confiture sans beurre.\nPour moi – du beurre et de la confiture ensemble.",
-    "",
   ],
   [
     "La boisson du réveil",
@@ -69,7 +63,6 @@ export const troisRepas: Ecrit[] = [
     "Un café au lait et du pain, s’il vous plaît.",
     "Prépare une ligne par personne pour le serveur. Garde les quantités et indique quelle boisson est sans lait.",
     "Pour moi, un café au lait et deux tranches de pain.\nPour mon amie, un thé sans lait et une tartine à la confiture.",
-    "",
   ],
   [
     "Le repas de midi au chantier",
@@ -79,7 +72,6 @@ export const troisRepas: Ecrit[] = [
     "Je mange mon sandwich sur le chantier à midi.",
     "Préviens ta collègue du problème pour sa soupe. Propose un repas froid avec les aliments disponibles et dis quand vous mangez.",
     "On ne peut pas chauffer ta soupe sur le chantier. À midi, on peut préparer des sandwichs avec mon pain, mon fromage et mes tomates. Je partage avec toi.",
-    "",
   ],
   [
     "Le souper du club",
@@ -89,7 +81,6 @@ export const troisRepas: Ecrit[] = [
     "Je viens au souper samedi à 18 h 30 avec mon voisin.",
     "Envoie la réservation au club. Précise le repas, le nombre de personnes et le plat de chacune.",
     "Pour le souper de samedi, nous sommes deux. Je prends le poisson. Mon voisin choisit le riz avec les légumes. Merci !",
-    "",
   ],
   [
     "Les repas sur la route",
@@ -99,7 +90,6 @@ export const troisRepas: Ecrit[] = [
     "Je prends le petit déjeuner chez moi. À midi, je mange dans le train.",
     "Écris trois lignes avec « déjeuner », « dîner » et « souper » comme à Genève. Indique un plat et un lieu par repas.",
     "Déjeuner – une tartine à la maison.\nDîner – une salade dans le train.\nSouper – une pizza à Genève.",
-    "",
   ],
   [
     "Le mot « souper » sur le carton",
@@ -109,7 +99,6 @@ export const troisRepas: Ecrit[] = [
     "Le souper, c’est le repas du soir. Il est à 19 h.",
     "Explique le programme à ton ami. Fais correspondre les deux noms qu’il connaît aux deux repas du centre et précise les heures.",
     "Ici, le dîner de midi correspond à ton déjeuner. Notre souper de 19 h correspond à ton dîner. Il y a un seul repas le soir.",
-    "",
   ],
   [
     "Le matin sans pain",
@@ -119,7 +108,6 @@ export const troisRepas: Ecrit[] = [
     "Ce matin, on peut manger des céréales avec du lait.",
     "Écris à ton colocataire. Explique pourquoi tu changes le menu. Propose une boisson ou un aliment à partager et répartis les fruits.",
     "La boulangerie est fermée et il n’y a plus de pain. On peut partager les céréales et le lait pour le déjeuner. On a une banane chacun.",
-    "",
   ],
   [
     "Le choix à la cantine",
@@ -129,7 +117,6 @@ export const troisRepas: Ecrit[] = [
     "Je prends les lentilles parce que je ne mange pas de viande.",
     "Écris à la cantine pour le dîner de midi. Demande un autre plat et pose une question sur la soupe.",
     "Bonjour, je ne mange pas de viande. Pour le dîner de midi, est-ce que je peux avoir des lentilles à la place du poulet ? Il y a de la viande dans la soupe ?",
-    "",
   ],
   [
     "Le repas le plus important pour moi",
@@ -139,7 +126,6 @@ export const troisRepas: Ecrit[] = [
     "Je préfère le souper parce que je mange avec ma famille.",
     "Rédige un avis pour le journal. Compare les deux repas proposés et donne une raison de préférer l’un des deux.",
     "Le matin, je mange vite et je suis seul. À midi, je mange avec les autres élèves. Je préfère le repas de midi parce que nous avons le temps de parler.",
-    "",
   ],
   [
     "Un pique-nique pour la classe",
@@ -149,7 +135,6 @@ export const troisRepas: Ecrit[] = [
     "J’apporte le pain pour notre repas de midi au parc.",
     "Résume les trois contributions dans le groupe. Cherche une personne pour ce qui manque et donne le délai des courses.",
     "Olha apporte le pain et Idris les boissons. Je prends les fruits. Qui peut apporter les serviettes ? Faisons les achats avant le jour de la sortie.",
-    "",
   ],
   [
     "Le ticket du restaurant",
@@ -159,7 +144,6 @@ export const troisRepas: Ecrit[] = [
     "Il y a deux cafés sur le ticket. J’ai bu un seul café.",
     "Écris au serveur ce que tu as pris au déjeuner. Demande de retirer une boisson et donne le bon total.",
     "J’ai pris un café au lait à 4 francs et une tartine à 3 francs. Pouvez-vous retirer le deuxième café au lait ? Le total est de 7 francs.",
-    "",
   ],
   [
     "Le dernier service du soir",
@@ -169,7 +153,6 @@ export const troisRepas: Ecrit[] = [
     "Bonjour, je voudrais une table pour souper à 19 h 30. C’est possible ?",
     "Préviens ton ami de ton heure d’arrivée. Demande-lui de commander un plat de ton choix avant la fermeture de la cuisine.",
     "Je finis à 19 h 30. J’arrive à 19 h 50. La cuisine ferme à 20 h. Tu peux commander une soupe de légumes pour moi avant la fermeture ?",
-    "",
   ],
   [
     "La boîte pour demain",
@@ -179,7 +162,6 @@ export const troisRepas: Ecrit[] = [
     "Riz pour demain à midi.",
     "Étiquette les deux boîtes avec le jour, le repas et le contenu. Ajoute une consigne pour ton frère.",
     "Bleue – riz, mardi à midi.\nVerte – légumes, mardi soir.\nPour notre souper en famille, prends la boîte verte.",
-    "",
   ],
   [
     "Un menu à traduire pour Lyon",
@@ -189,7 +171,6 @@ export const troisRepas: Ecrit[] = [
     "Le matin, tu dis « petit déjeuner ». Moi, à Sion, je dis « déjeuner ».",
     "Réécris le menu de Lyon avec les mots de tes parents. Garde exactement les mêmes heures.",
     "7 h – déjeuner.\n12 h – dîner.\n19 h – souper.",
-    "",
   ],
   [
     "Le repas pendant le cours du soir",
@@ -199,7 +180,6 @@ export const troisRepas: Ecrit[] = [
     "Je finis les cours à 20 h. Je voudrais souper après le cours.",
     "Écris à ta famille pour le jeudi. Explique ton absence au souper et demande de garder une part pour ton retour avec l’heure.",
     "Jeudi à 19 h, je suis encore en cours. Je ne peux pas souper avec vous. Gardez-moi une part de tarte aux légumes, s’il vous plaît. Je rentre à 20 h 30.",
-    "",
   ],
   [
     "Une livraison à la mauvaise heure",
@@ -209,7 +189,6 @@ export const troisRepas: Ecrit[] = [
     "J’ai demandé le repas pour midi. Pouvez-vous livrer à 12 h au lieu de 19 h ?",
     "Corrige le lieu et l’heure. Précise ce que tu gardes de la commande et donne la durée de ta pause.",
     "Je garde le même repas. Pour moi, le dîner est à midi. Livrez au bureau à 12 h, s’il vous plaît. Ma pause dure seulement trente minutes.",
-    "",
   ],
   [
     "Deux sacs chez le boulanger",
@@ -219,7 +198,6 @@ export const troisRepas: Ecrit[] = [
     "Un petit pain pour le déjeuner et un grand pain pour le souper, s’il vous plaît.",
     "Écris la commande du matin avec le contenu de chaque sac, les quantités et l’heure du retrait.",
     "Bonjour, préparez un sac avec trois petits pains pour le déjeuner et un autre avec un pain complet pour le souper. Je prends les deux sacs à 7 h. Merci.",
-    "",
   ],
   [
     "Le tour de table du dimanche",
@@ -229,7 +207,6 @@ export const troisRepas: Ecrit[] = [
     "Dimanche, je fais la vaisselle après le dîner de midi.",
     "Rédige un plan pour le repas en nommant les deux plats et les deux tâches dont tu t’occupes. Utilise « avant » et « après ».",
     "Papa prépare la soupe et ma sœur fait la salade. Avant le dîner, je mets la table. Après le repas, je fais la vaisselle.",
-    "",
   ],
   [
     "Le portrait d’un autre matin",
@@ -239,7 +216,6 @@ export const troisRepas: Ecrit[] = [
     "Le matin, je mange du pain et du fromage.",
     "Compare vos petits déjeuners. Dis ce qui est commun puis ce qui change pour la boisson et la garniture.",
     "On mange du pain tous les deux. Lucía met de la confiture sur ses tartines et boit du café. Moi, je prends du fromage et je bois du thé.",
-    "",
   ],
   [
     "Le menu à afficher au foyer",

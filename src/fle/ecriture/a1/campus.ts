@@ -9,7 +9,6 @@ export const campus: Ecrit[] = [
     "Marta, l’italien est au premier étage, en salle 12.",
     "Guide Marta depuis l’entrée. Donne l’étage, la direction et un repère avant sa salle.",
     "Prends l’escalier jusqu’au premier étage. Tourne à droite. Passe devant la salle 11. L’italien est dans la salle 12.",
-    "",
   ],
   [
     "Le bureau du professeur Martin",
@@ -19,7 +18,6 @@ export const campus: Ecrit[] = [
     "Bonjour, où est le bureau du professeur Martin ?",
     "Explique ce que tu cherches. Demande le chemin entre les bâtiments, puis le numéro du bureau.",
     "Bonjour, je cherche le professeur Martin. Comment aller du bâtiment A au bâtiment B ? Quel est le numéro de son bureau ?",
-    "",
   ],
   [
     "La porte de la bibliothèque",
@@ -29,7 +27,6 @@ export const campus: Ecrit[] = [
     "Porte fermée. Entrez dans la bibliothèque par la cour.",
     "Une étudiante pense que la bibliothèque est fermée. Rassure-la et explique le détour depuis la rue.",
     "La bibliothèque est ouverte. Seule la porte côté rue est fermée pour les travaux. Prends le passage à gauche et entre par la cour.",
-    "",
   ],
   [
     "L’ascenseur derrière les plantes",
@@ -39,7 +36,6 @@ export const campus: Ecrit[] = [
     "J’ai une valise lourde. Où est l’ascenseur, s’il vous plaît ?",
     "Écris au visiteur un trajet sans escalier. Donne un repère dans le hall, l’étage et la place de la réception.",
     "Dans le hall, passez derrière les grandes plantes. Prenez l’ascenseur jusqu’au deuxième étage. La réception est juste en face.",
-    "",
   ],
   [
     "Une table pour midi",
@@ -49,7 +45,6 @@ export const campus: Ecrit[] = [
     "Iryna, on mange à midi à la cantine à côté du gymnase.",
     "Iryna est à la gare. Dis-lui quelle cantine éviter, où aller et comment te trouver à l’intérieur.",
     "Ne va pas à la grande cantine près de la gare. Viens à la petite cantine près du gymnase. Je suis au fond, près des fenêtres.",
-    "",
   ],
   [
     "Des flèches pour la fête",
@@ -59,7 +54,6 @@ export const campus: Ecrit[] = [
     "À gauche – la fête.\nÀ droite – les toilettes.",
     "Prépare un panneau pour les familles. Indique la salle de fête, les toilettes avec un repère et la partie fermée.",
     "Fête à gauche.\nToilettes à droite, après le vestiaire.\nLes classes à l’étage sont fermées.",
-    "",
   ],
   [
     "Le ballon oublié",
@@ -69,7 +63,6 @@ export const campus: Ecrit[] = [
     "J’ai oublié mon ballon. Comment entrer dans le gymnase ?",
     "Réponds au concierge. Donne le lieu précis du ballon et distingue les deux bancs.",
     "Mon ballon est dans le gymnase, sous le banc près de la porte du fond. Le banc de l’entrée est pour les sacs. Merci !",
-    "",
   ],
   [
     "La cour des vélos",
@@ -79,7 +72,6 @@ export const campus: Ecrit[] = [
     "Où est-ce que je peux garer mon vélo à l’école ?",
     "Préviens ta camarade. Explique quelle cour éviter et donne le chemin jusqu’aux places couvertes.",
     "La cour devant l’école est pour les piétons. Suis le mur de droite. Gare ton vélo derrière l’école, sous le toit.",
-    "",
   ],
   [
     "Le couloir des langues",
@@ -89,7 +81,6 @@ export const campus: Ecrit[] = [
     "La salle de français est entre la salle d’allemand et la salle d’italien.",
     "Prépare les trois étiquettes dans l’ordre. Ajoute une phrase pour un élève qui cherche l’italien.",
     "1. Allemand\n2. Français\n3. Italien\nPour l’italien, va à la dernière porte, après le français.",
-    "",
   ],
   [
     "Le livre à rendre",
@@ -99,7 +90,6 @@ export const campus: Ecrit[] = [
     "Dépose ton livre dans la boîte devant la bibliothèque.",
     "Explique à Yasmin comment rendre le livre après la fermeture. Précise la fonction de chaque boîte.",
     "À 18 h, la bibliothèque est fermée. Mets ton livre dans la boîte à droite de la porte. La boîte à gauche est pour le courrier.",
-    "",
   ],
   [
     "Le bâtiment vu du tram",
@@ -109,7 +99,6 @@ export const campus: Ecrit[] = [
     "L’école est jaune. Elle est en face de l’arrêt de tram.",
     "Évite à un ami de se tromper de bâtiment. Décris la bonne façade et donne l’étage du cours.",
     "Ne va pas au bâtiment avec la pharmacie. Choisis le bâtiment jaune en face de l’arrêt. Il a une grande horloge au-dessus de la porte. Le cours est au rez-de-chaussée.",
-    "",
   ],
   [
     "La livraison des repas",
@@ -119,7 +108,6 @@ export const campus: Ecrit[] = [
     "La cuisine de la cantine est au sous-sol.",
     "Rédige les instructions de livraison. Donne un trajet pour le chariot et précise où sonner.",
     "Passez derrière le bâtiment avec votre chariot. Descendez la rampe jusqu’à la cuisine. Sonnez à la porte verte.",
-    "",
   ],
   [
     "Le point de rencontre",
@@ -129,7 +117,6 @@ export const campus: Ecrit[] = [
     "Groupes A et B, rendez-vous à 13 h près de la fontaine dans la cour.",
     "Écris aux deux groupes. Situe la fontaine par rapport aux deux bâtiments et indique le lieu prévu s’il pleut.",
     "Retrouvons-nous à la fontaine entre l’école et la salle de sport. S’il pleut, allons dans le hall de l’école.",
-    "",
   ],
   [
     "Le plan à l’envers",
@@ -139,7 +126,6 @@ export const campus: Ecrit[] = [
     "Pouvez-vous me montrer où je suis sur ce plan ?",
     "Écris une légende en trois lignes. Pour chaque lieu, nomme la forme et la couleur du signe.",
     "Point rouge – tu es ici, dans le hall.\nCarré bleu – bibliothèque.\nTriangle vert – sortie.",
-    "",
   ],
   [
     "Deux salles numéro 6",
@@ -149,7 +135,6 @@ export const campus: Ecrit[] = [
     "J’ai cours en salle 6. Il y a deux salles 6. Dans quel bâtiment est mon cours ?",
     "Écris au groupe qui attend devant la mauvaise porte. Utilise le bruit comme indice et donne la bonne adresse dans l’école.",
     "Vous entendez un piano ? Vous êtes devant la salle de musique du bâtiment A. Pour l’informatique, allez au bâtiment B, en salle 6 au rez-de-chaussée.",
-    "",
   ],
   [
     "Le chemin de retour",
@@ -159,7 +144,6 @@ export const campus: Ecrit[] = [
     "Traversez la cour. La sortie est près du préau.",
     "Écris les trois repères que le visiteur rencontre en quittant la classe pour rejoindre l’entrée.",
     "Passez d’abord devant l’escalier, puis devant la bibliothèque. Après l’accueil, vous arrivez à l’entrée.",
-    "",
   ],
   [
     "Le silence à l’étage",
@@ -169,7 +153,6 @@ export const campus: Ecrit[] = [
     "Je vais dans la salle de lecture au dernier étage pour travailler au calme.",
     "Répartis les deux groupes. Donne une destination et un étage pour chaque activité. Rappelle la règle de la salle de lecture.",
     "Pour lire, montez au dernier étage. Gardez le silence dans la salle de lecture. Pour répéter le dialogue, allez dans la salle de groupe au premier étage.",
-    "",
   ],
   [
     "Le guichet des objets trouvés",
@@ -179,7 +162,6 @@ export const campus: Ecrit[] = [
     "J’ai perdu mes clés. Où se trouve le guichet des objets trouvés ?",
     "Explique à ton camarade où chercher ses clés avant midi. Ajoute une solution s’il arrive à 14 h.",
     "Avant midi, va au guichet des objets trouvés au rez-de-chaussée, après le bureau du directeur. À 14 h, le guichet est fermé. Va à l’accueil.",
-    "",
   ],
   [
     "Une nouvelle salle de prière",
@@ -189,7 +171,6 @@ export const campus: Ecrit[] = [
     "Bonjour, à quel étage est la salle de prière ?",
     "Rédige l’avis sur l’ancienne porte. Explique le nouvel usage du local et situe la nouvelle salle de prière.",
     "Ici, c’est maintenant la salle de réunion. La salle de prière est au deuxième étage, au bout du couloir.",
-    "",
   ],
   [
     "La photo du jardin",
@@ -199,7 +180,6 @@ export const campus: Ecrit[] = [
     "On peut prendre la photo du jardin depuis le balcon du premier étage.",
     "Confie une photo à chaque personne. Donne le sujet, le lieu et l’étage pour chacune.",
     "Danylo, photographie le potager depuis le balcon du premier étage. Lina, prends le portail en photo depuis la fenêtre du couloir au deuxième étage.",
-    "",
   ],
   [
     "La machine à café déplacée",
@@ -209,7 +189,6 @@ export const campus: Ecrit[] = [
     "La machine à café est maintenant dans le hall, près de l’escalier.",
     "Prépare un message pour la pause. Dis pourquoi le foyer est fermé, où prendre le café et où s’asseoir.",
     "On peint le foyer. Prenez votre café dans le hall, sous l’escalier. Jusqu’à vendredi, les tables sont dans la cour.",
-    "",
   ],
   [
     "Un étage sans numéro",
@@ -219,7 +198,6 @@ export const campus: Ecrit[] = [
     "La classe est au deuxième étage. La porte est bleue.",
     "Indique à ton camarade comment aller directement du rez-de-chaussée au laboratoire. Explique l’erreur à éviter.",
     "Monte au premier étage. Le laboratoire est en face de l’escalier. Ne monte pas jusqu’à la porte bleue. Elle est un étage trop haut.",
-    "",
   ],
   [
     "Le stand de l’école",
@@ -229,7 +207,6 @@ export const campus: Ecrit[] = [
     "Notre stand est dans le gymnase, près de la sortie.",
     "Écris une invitation pour guider les visiteurs. Utilise « entre » et donne un signe pour reconnaître votre stand.",
     "Venez nous voir au gymnase ! Notre stand est entre le stand des métiers et la scène. Cherchez la bannière orange avec notre nom.",
-    "",
   ],
   [
     "Une salle pour le bébé",
@@ -239,7 +216,6 @@ export const campus: Ecrit[] = [
     "La table à langer est près des toilettes du hall.",
     "Explique à l’étudiante les deux passages à l’accueil et le chemin jusqu’au local.",
     "Demandez la clé à l’accueil. Prenez le couloir de droite. Le local est au bout. Après, rapportez la clé à l’accueil.",
-    "",
   ],
   [
     "Le parcours des nouveaux",

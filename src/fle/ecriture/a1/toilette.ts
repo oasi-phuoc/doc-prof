@@ -9,7 +9,6 @@ export const toilette: Ecrit[] = [
     "Je peux me brosser les dents avant ta douche de 7 h ?",
     "Écris au groupe familial. Propose cinq minutes pour toi entre les deux occupations et précise ce que tu vas faire.",
     "Papa finit de se raser à 7 h. Je peux me brosser les dents de 7 h à 7 h 05 ? La salle de bains reste libre pour la douche de 7 h 10.",
-    "",
   ],
   [
     "Le dimanche devant l’armoire",
@@ -19,7 +18,6 @@ export const toilette: Ecrit[] = [
     "Le dimanche soir, je prépare mon pantalon et ma chemise pour lundi.",
     "Rédige ton aide-mémoire du dimanche soir. Indique les couleurs, où trouver les deux vêtements et pourquoi les préparer.",
     "Prendre le pantalon noir dans l’armoire. Vérifier que la chemise blanche est sèche. Préparer les deux ce soir pour m’habiller vite lundi matin.",
-    "",
   ],
   [
     "La serviette de piscine",
@@ -29,7 +27,6 @@ export const toilette: Ecrit[] = [
     "J’ai oublié ma serviette à la maison. Est-ce que je peux en emprunter une ?",
     "Explique à ton ami comment obtenir une serviette pour la douche et récupérer sa carte après.",
     "Laisse ta carte à l’accueil. On te prête une serviette. Après ta douche, rapporte la serviette et reprends ta carte.",
-    "",
   ],
   [
     "Le dessin sur les mains",
@@ -39,7 +36,6 @@ export const toilette: Ecrit[] = [
     "Avant de manger, je me lave les mains avec du savon.",
     "Présente les gestes d’Aya dans l’ordre. Dis quel vêtement elle garde jusqu’à la fin.",
     "Aya garde sa blouse. Elle se lave les mains avec de l’eau et du savon. Elle se sèche les mains. Enfin, elle enlève sa blouse.",
-    "",
   ],
   [
     "Une chemise à changer",
@@ -49,7 +45,6 @@ export const toilette: Ecrit[] = [
     "Je change de chemise parce que j’ai une tache de café.",
     "Préviens ta collègue. Explique l’incident et la solution. Dis où et dans combien de temps tu la retrouves.",
     "J’ai du café sur ma chemise. J’en ai une propre dans mon sac. Je me change et je te retrouve dans le hall dans dix minutes.",
-    "",
   ],
   [
     "Les deux paniers de linge",
@@ -59,7 +54,6 @@ export const toilette: Ecrit[] = [
     "Linge blanc.\nLinge de couleur.",
     "Rédige une consigne pour les enfants. Indique dans quel panier ranger chaque objet avec un repère dans la pièce.",
     "Ramassez le linge. Mettez le pantalon bleu dans le panier près de la porte. Mettez les deux serviettes blanches dans celui près du lavabo.",
-    "",
   ],
   [
     "Le peigne de la coiffeuse",
@@ -69,7 +63,6 @@ export const toilette: Ecrit[] = [
     "Je me coiffe avec un peigne. Je préfère le peigne, merci.",
     "Décris tes deux habitudes à la coiffeuse. Demande quel outil utiliser juste après la douche.",
     "Je me coiffe avec un peigne quand mes cheveux sont humides. Quand ils sont secs, je prends une brosse. Que me conseillez-vous après la douche ?",
-    "",
   ],
   [
     "Un sac pour le vestiaire",
@@ -79,7 +72,6 @@ export const toilette: Ecrit[] = [
     "J’ai ma serviette. Il manque le gel douche.",
     "Prépare deux listes pour ton sac. Range les quatre affaires sous « déjà dans le sac » et « à ajouter ».",
     "Déjà dans le sac – une serviette et un pantalon propre.\nÀ ajouter – du gel douche et un tee-shirt propre.",
-    "",
   ],
   [
     "De la buée sur le miroir",
@@ -89,7 +81,6 @@ export const toilette: Ecrit[] = [
     "Après ma douche, il y a de la buée sur le miroir. Je ne vois plus mon visage.",
     "Raconte comment Natacha résout le problème. Utilise « elle s’habille » et « elle se coiffe ».",
     "Natacha ouvre la fenêtre parce que le miroir est couvert de buée. Elle s’habille. Quand elle voit son visage, elle se coiffe.",
-    "",
   ],
   [
     "Les chaussures de sécurité",
@@ -99,7 +90,6 @@ export const toilette: Ecrit[] = [
     "Je suis en baskets. Où puis-je trouver des chaussures de sécurité pour entrer dans l’atelier ?",
     "Préviens le nouveau collègue. Explique où laisser ses baskets et dans quel ordre s’habiller avant d’entrer.",
     "N’entre pas en baskets. Laisse-les dans ton casier. Mets ton pantalon de travail puis tes chaussures de sécurité. Tu peux ensuite entrer dans l’atelier.",
-    "",
   ],
   [
     "Le bouton de la manche",
@@ -109,7 +99,6 @@ export const toilette: Ecrit[] = [
     "Il manque un bouton à ma chemise. Le bouton est dans la poche.",
     "Demande une réparation à la couturière. Précise le vêtement, la manche, la place du bouton et ton délai.",
     "Pouvez-vous remettre le bouton sur la manche droite de ma chemise bleue ? Il est dans la poche. J’ai besoin de la chemise pour la fête de demain.",
-    "",
   ],
   [
     "La douche au camping",
@@ -119,7 +108,6 @@ export const toilette: Ecrit[] = [
     "Bonjour, où est-ce que je peux prendre un jeton pour me doucher ?",
     "Demande de la monnaie à l’accueil. Donne le prix des deux jetons, le type de pièce et le temps de douche obtenu.",
     "Je voudrais deux jetons pour dix minutes de douche. Cela coûte 4 francs. Pouvez-vous changer mon billet de 10 francs ? Il me faut deux pièces de 2 francs.",
-    "",
   ],
   [
     "Une douche ou un bain",
@@ -129,7 +117,6 @@ export const toilette: Ecrit[] = [
     "Je me douche le matin. Mon fils prend un bain le soir.",
     "Explique à ta fille ce qui change pour elle et ce qui reste pareil pour toi. Propose de garder son heure habituelle.",
     "Moi, je me douche toujours le matin. Ici, il n’y a pas de baignoire. Tu peux te doucher le soir à l’heure de ton bain.",
-    "",
   ],
   [
     "La trousse dans le car",
@@ -139,7 +126,6 @@ export const toilette: Ecrit[] = [
     "Ma trousse de toilette est verte. Il y a un savon et un peigne dedans.",
     "Réponds à la compagnie avec les deux objets précis et le signe à l’extérieur. Demande où récupérer la trousse.",
     "Dans ma trousse, il y a un peigne noir et un petit savon rond. Sur le côté, il y a les lettres N et B. Où puis-je venir la chercher ?",
-    "",
   ],
   [
     "La photo du passeport",
@@ -149,7 +135,6 @@ export const toilette: Ecrit[] = [
     "Je voudrais me coiffer avant la photo. Où est le miroir ?",
     "Écris à ton amie. Explique les deux problèmes et demande uniquement l’objet qui te manque.",
     "Mes cheveux cachent mes yeux et le miroir est trop haut. J’ai mon peigne. Tu peux me prêter ton petit miroir pour me coiffer ?",
-    "",
   ],
   [
     "Après la course dans la boue",
@@ -159,7 +144,6 @@ export const toilette: Ecrit[] = [
     "Je me lave les jambes avant de mettre mon pantalon propre.",
     "Décris ton retour en trois étapes. Dis où tu nettoies les chaussures, où tu te douches et où tu t’habilles.",
     "Dehors, je brosse mes chaussures pour garder le sol propre. À l’intérieur, je me douche. Ensuite, je m’habille au vestiaire.",
-    "",
   ],
   [
     "Deux gants de toilette",
@@ -169,7 +153,6 @@ export const toilette: Ecrit[] = [
     "Ton gant de toilette est blanc. Le mien est bleu.",
     "Propose une couleur de fil par personne. Explique le but de tes trois marques sur les gants.",
     "Du fil bleu pour Lou, du jaune pour Kim et du vert pour João. Avec ces marques, chacun reconnaît son gant de toilette.",
-    "",
   ],
   [
     "Le froid sur le quai",
@@ -179,7 +162,6 @@ export const toilette: Ecrit[] = [
     "Il fait froid sur le quai. Mets un pull sur ta chemise.",
     "Explique comment tu t’habilles pour le quai et ce que tu changes dans le train. Donne une raison pour chaque choix.",
     "Sur le quai, il fait froid. Je mets ma chemise, mon pull et ma veste. Dans le train, j’enlève ma veste parce qu’il fait chaud.",
-    "",
   ],
   [
     "La chemise prêtée",
@@ -189,7 +171,6 @@ export const toilette: Ecrit[] = [
     "Merci pour ta chemise, Leandro ! Elle est propre. Je te la rapporte lundi.",
     "Choisis un retour à temps pour Leandro. Explique où en est la chemise et vérifie s’il est chez lui.",
     "Merci pour la chemise ! Je l’ai lavée. Elle sèche aujourd’hui. Tu es chez toi dimanche à 17 h ? Je te la rapporte pour lundi matin.",
-    "",
   ],
   [
     "Un panneau près du savon",
@@ -199,7 +180,6 @@ export const toilette: Ecrit[] = [
     "Plus de savon à gauche. Prenez le savon à droite, s’il vous plaît.",
     "Écris deux messages. Guide les usagers vers le savon disponible. Puis demande au responsable de remplir le bon distributeur.",
     "Pour vous laver les mains, utilisez le savon à droite.\nPouvez-vous remplir le distributeur de gauche dans les toilettes du premier étage ?",
-    "",
   ],
   [
     "La bonne taille du pantalon",
@@ -209,7 +189,6 @@ export const toilette: Ecrit[] = [
     "Mon pantalon de service est trop long. Est-ce que je peux le changer ?",
     "Présente les deux problèmes à la responsable. Propose un échange avec les tailles et demande son accord.",
     "Mon pantalon 44 est trop large. Mon collègue a un 42 trop petit pour lui. Je peux prendre le 42 et lui donner le 44 ? Pouvez-vous noter l’échange ?",
-    "",
   ],
   [
     "L’habillage en images",
@@ -219,7 +198,6 @@ export const toilette: Ecrit[] = [
     "Elle enfile son manteau puis elle ferme les boutons.",
     "Classe les trois photos. Écris une légende courte à côté de chaque numéro dans le bon ordre.",
     "Photo 3 – elle enfile son manteau.\nPhoto 1 – elle ferme son manteau.\nPhoto 2 – elle prend son sac pour partir.",
-    "",
   ],
   [
     "Une serviette à faire sécher",
@@ -229,7 +207,6 @@ export const toilette: Ecrit[] = [
     "Ma serviette est encore humide. Je peux la faire sécher sur le balcon ?",
     "Laisse un mot à ton invité. Dis où retirer sa serviette, où la suspendre et pourquoi le balcon ne convient pas.",
     "Enlève ta serviette du lit, s’il te plaît. Suspends-la sur la barre dans la salle de bains. Ici, on ne peut pas mettre de linge sur le balcon.",
-    "",
   ],
   [
     "Le sac de l’hôpital",
@@ -239,7 +216,6 @@ export const toilette: Ecrit[] = [
     "À apporter – un pyjama et une trousse de toilette.",
     "Confirme à ton père par message les trois objets que tu apportes. Explique pourquoi tu ne prends pas d’autres vêtements.",
     "Papa, je t’apporte ton pyjama bleu, ta brosse à dents et ton peigne. Je laisse les autres vêtements à la maison. Tu as déjà tes affaires pour demain.",
-    "",
   ],
   [
     "Trois personnes avant la fête",

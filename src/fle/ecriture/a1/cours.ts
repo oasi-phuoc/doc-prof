@@ -9,7 +9,6 @@ export const cours: Ecrit[] = [
     "On a quel cours après les maths ? À quelle heure ?",
     "Préviens ton voisin avant son départ. Dis pourquoi il peut venir plus tard. Donne le nouvel horaire et le lieu.",
     "Les maths de 8 h sont annulées. Le professeur est absent. Viens mardi à 9 h en salle 5 pour le français.",
-    "",
   ],
   [
     "Le modèle de dessin",
@@ -19,7 +18,6 @@ export const cours: Ecrit[] = [
     "Mon cours de dessin finit à 15 h. Tu peux venir à 15 h.",
     "Réponds à la proposition. Explique les deux étapes du cours et donne le bon rendez-vous.",
     "À 14 h 45, je finis mon dessin. Ensuite, je range pendant 15 minutes. Retrouve-moi à 15 h devant l’école.",
-    "",
   ],
   [
     "Deux messages à Sierre",
@@ -29,7 +27,6 @@ export const cours: Ecrit[] = [
     "Bonjour, le français commence à 9 h ou à 10 h ?",
     "Ton groupe a seulement le premier message. Écris la mise à jour et propose de vous retrouver dix minutes avant le cours.",
     "Le message de ce matin change l’horaire. Le cours commence à 10 h en salle 3. On se retrouve à 9 h 50 devant la salle ?",
-    "",
   ],
   [
     "La garde du mercredi",
@@ -39,7 +36,6 @@ export const cours: Ecrit[] = [
     "Je cherche une personne pour garder mon fils le mercredi de 13 h à 16 h.",
     "Propose une heure de début et de fin à chaque personne. Explique pourquoi tu as besoin des deux.",
     "J’ai trois heures de cours en ligne mercredi. Léa, tu peux garder mon fils de 13 h à 15 h ? Sami, tu peux prendre la suite de 15 h à 16 h ?",
-    "",
   ],
   [
     "Une place en cours du soir",
@@ -49,7 +45,6 @@ export const cours: Ecrit[] = [
     "Bonjour, quel jour a lieu le cours du soir ?",
     "Choisis le soir possible et explique ton choix. Pose une question pour savoir si tu peux prendre ton dernier bus.",
     "Je voudrais venir le jeudi à 18 h. Le lundi, je travaille jusqu’à 19 h. À quelle heure finit le cours ? Mon dernier bus part à 20 h 30.",
-    "",
   ],
   [
     "Une horloge en retard",
@@ -59,7 +54,6 @@ export const cours: Ecrit[] = [
     "L’horloge de la classe indique 10 h. Il est 10 h 10.",
     "Explique l’erreur à l’élève. Indique le retard de l’horloge et le temps avant la pause.",
     "L’horloge a dix minutes de retard. Il est déjà 10 h 10. La pause est à 10 h 15. Il reste cinq minutes.",
-    "",
   ],
   [
     "Le cours à la radio",
@@ -69,7 +63,6 @@ export const cours: Ecrit[] = [
     "À quelle heure passe la leçon de français le dimanche matin ?",
     "Propose à ton père un moment pour écouter la leçon ensemble. Indique la durée et explique pourquoi cette heure convient.",
     "Papa, tu travailles le matin. On peut écouter la même leçon dimanche à 19 h. Elle dure vingt minutes. Tu es libre ?",
-    "",
   ],
   [
     "La piscine une semaine sur deux",
@@ -79,7 +72,6 @@ export const cours: Ecrit[] = [
     "Piscine le 3 juin et le 17 juin.",
     "Préviens ton amie pour le 10. Donne les deux dates de piscine et explique le rythme des séances.",
     "Le 10 juin, on fait du sport en salle. La piscine, c’est le 3 et le 17 juin. On y va une semaine sur deux.",
-    "",
   ],
   [
     "Un retard sur la ligne 4",
@@ -89,7 +81,6 @@ export const cours: Ecrit[] = [
     "Bonjour, mon bus a du retard. Je vais arriver à 8 h 20.",
     "Écris au professeur. Donne la cause et la durée du retard. Demande à quel moment reprendre l’exercice.",
     "Bonjour, le bus de 7 h 40 ne passe pas. Je vais avoir vingt minutes de retard. Quand est-ce que je peux faire l’exercice de lecture ?",
-    "",
   ],
   [
     "Le rendez-vous avec la formatrice",
@@ -99,7 +90,6 @@ export const cours: Ecrit[] = [
     "Bonjour, je confirme notre entretien de lundi à midi.",
     "Accepte un rendez-vous et refuse l’autre avec une raison. Vérifie si tu seras à l’heure au cours suivant.",
     "Lundi à midi, c’est parfait. Mardi à 15 h, je suis en cours. Combien de temps dure l’entretien ? J’ai cours lundi à 12 h 30.",
-    "",
   ],
   [
     "La semaine des ateliers",
@@ -109,7 +99,6 @@ export const cours: Ecrit[] = [
     "Je choisis la cuisine le jeudi après-midi.",
     "Remplis le billet. Indique l’atelier utile, les heures et ce que tu souhaites apprendre.",
     "Je choisis l’atelier de couture du vendredi de 9 h à 11 h. Je voudrais apprendre à réparer mes vêtements.",
-    "",
   ],
   [
     "Une visite avant midi",
@@ -119,7 +108,6 @@ export const cours: Ecrit[] = [
     "9 h 30 – rendez-vous devant l’école.\n10 h – visite du musée.",
     "Rédige le programme de la matinée. Donne le lieu et l’heure du rendez-vous, le départ et les heures de visite.",
     "9 h 30 – rendez-vous devant l’école.\n9 h 35 – départ du bus.\nDe 10 h à 11 h – visite du musée.",
-    "",
   ],
   [
     "Le changement de groupe",
@@ -129,7 +117,6 @@ export const cours: Ecrit[] = [
     "Est-ce que je peux venir au cours de calcul le mardi au lieu du lundi ?",
     "Écris une demande au secrétariat. Donne ton groupe, le nouveau groupe, la date et la raison.",
     "Bonjour, je suis dans le groupe A. Je travaille maintenant le lundi. Est-ce que je peux rejoindre le groupe B le mardi dès le 4 mars ?",
-    "",
   ],
   [
     "La pause assez longue",
@@ -139,7 +126,6 @@ export const cours: Ecrit[] = [
     "Notre pause de dix minutes commence à quelle heure ?",
     "Une amie propose d’aller à la poste à la pause. Compare les durées et propose un autre moment.",
     "La pause dure dix minutes. Il faut vingt minutes pour aller à la poste et revenir. Allons-y à midi après le cours. La poste ferme à 13 h.",
-    "",
   ],
   [
     "Le lien de la visioconférence",
@@ -149,7 +135,6 @@ export const cours: Ecrit[] = [
     "Merci pour le lien. À quelle heure commence le cours en ligne jeudi ?",
     "Explique à ton camarade à quoi servent les quinze minutes. Propose de vous connecter ensemble et demande la durée de la leçon.",
     "À 17 h 45, on vérifie le son. Le cours commence à 18 h. On se connecte ensemble à 17 h 45 ? Tu sais combien de temps dure le cours ?",
-    "",
   ],
   [
     "Le calendrier des vacances",
@@ -159,7 +144,6 @@ export const cours: Ecrit[] = [
     "Notre dernier cours est le 12 avril. Quand est-ce que les cours reprennent ?",
     "Ton camarade a entouré le 22. Explique à qui correspond cette date et donne le jour de votre retour.",
     "Le 22 avril, c’est la rentrée du groupe du mardi. Nous sommes dans le groupe du jeudi. On revient le jeudi 24 avril.",
-    "",
   ],
   [
     "Deux cours à la même heure",
@@ -169,7 +153,6 @@ export const cours: Ecrit[] = [
     "J’ai une leçon de conduite à 14 h. Je ne peux pas venir à l’atelier de lecture à cette heure.",
     "Demande à déplacer ta séance de lecture. Explique le conflit et vérifie s’il reste une place à l’autre horaire.",
     "Ma leçon de conduite est de 14 h à 15 h. Je voudrais déplacer ma séance de lecture. Est-ce qu’il reste une place à 16 h ?",
-    "",
   ],
   [
     "Un horaire pour le patron",
@@ -179,7 +162,6 @@ export const cours: Ecrit[] = [
     "J’ai cours tous les vendredis matin.",
     "Écris à ton responsable. Donne l’horaire de formation, la durée du trajet et l’heure possible de début du travail.",
     "Le vendredi, j’ai cours de 8 h à midi. Le trajet prend trente minutes. Je peux commencer le travail à 12 h 30.",
-    "",
   ],
   [
     "La séance de rattrapage",
@@ -189,7 +171,6 @@ export const cours: Ecrit[] = [
     "J’ai manqué le cours de lundi. Quel jour a lieu le rattrapage ?",
     "Indique quelle séance tu peux suivre en entier. Donne l’heure de fin et explique pourquoi l’autre jour ne va pas.",
     "Je peux suivre le cours mercredi de 16 h à 17 h. J’ai une heure et demie de libre. Samedi, je travaille.",
-    "",
   ],
   [
     "La cloche de la rentrée",
@@ -199,7 +180,6 @@ export const cours: Ecrit[] = [
     "7 h 45 – ouverture des portes.\n8 h – sonnerie.",
     "Présente l’ouverture et les deux sonneries aux nouveaux élèves. Donne une action pour chaque sonnerie.",
     "Les portes ouvrent à 7 h 45. À la première cloche, à 7 h 55, entrez en classe. À 8 h, à la deuxième cloche, commencez le travail.",
-    "",
   ],
   [
     "Le café des langues",
@@ -209,7 +189,6 @@ export const cours: Ecrit[] = [
     "Quel jour est le café des langues ? Combien de temps dure la rencontre ?",
     "Explique pourquoi tu veux venir le week-end. Demande le jour précis et les heures de début et de fin.",
     "En semaine, je travaille jusqu’à 18 h. Je voudrais venir le week-end. Quel jour a lieu la rencontre ? À quelle heure commence-t-elle et à quelle heure finit-elle ?",
-    "",
   ],
   [
     "La salle à libérer",
@@ -219,7 +198,6 @@ export const cours: Ecrit[] = [
     "Le cours de danse dure une heure.",
     "Demande la réservation complète. Précise les heures d’entrée et de sortie. Explique le temps en plus.",
     "Pouvons-nous réserver la salle de 17 h 50 à 19 h 15 ? Il faut dix minutes avant la danse pour préparer la salle et quinze minutes après pour ranger.",
-    "",
   ],
   [
     "La fiche de présence",
@@ -229,7 +207,6 @@ export const cours: Ecrit[] = [
     "Lecture – arrivée à 9 h, départ à 11 h.",
     "Demande une correction avant de signer. Indique l’heure de départ, la durée réelle du cours pour toi et la raison de ton départ.",
     "Je suis parti à 10 h 30 pour un rendez-vous. J’ai suivi une heure et demie de lecture. Pouvez-vous corriger ma fiche avant ma signature ?",
-    "",
   ],
   [
     "Une heure de conversation",
@@ -239,7 +216,6 @@ export const cours: Ecrit[] = [
     "On peut parler français ensemble samedi à 9 h ?",
     "Trouve l’heure libre en commun. Écris à Oleksii avec le jour, le lieu et la durée. Demande sa confirmation.",
     "Oleksii, on est libres samedi de 10 h à 11 h. On peut parler français pendant une heure au café de la gare. Ça te va ?",
-    "",
   ],
   [
     "Une émission pour les parents",

@@ -9,7 +9,6 @@ export const inscription: Ecrit[] = [
     "Bonjour, je dois déposer ma demande ce matin. À quelle heure fermez-vous ?",
     "Réponds à ta sœur. Compare l’heure limite et la fermeture du bureau. Propose un rendez-vous possible.",
     "Les demandes sont pour midi mais le bureau ferme à 11 h 30. À 11 h 45, il est déjà fermé. Retrouvons-nous à 11 h devant le bureau.",
-    "",
   ],
   [
     "Les documents pour la carte",
@@ -19,7 +18,6 @@ export const inscription: Ecrit[] = [
     "Bonjour, quels documents faut-il pour obtenir ma carte d’étudiant ?",
     "Dis ce que tu peux déjà présenter. Vérifie si le courriel sur ton téléphone convient pour le dernier document.",
     "J’ai une photo et mon passeport. Pour la preuve d’inscription, est-ce que je peux vous montrer le courriel de l’école sur mon téléphone ?",
-    "",
   ],
   [
     "Un prénom avec un trait d’union",
@@ -29,7 +27,6 @@ export const inscription: Ecrit[] = [
     "Pouvez-vous corriger mon prénom ? Il s’écrit Anne-Marie, avec un trait d’union.",
     "Écris au secrétariat comme Anne-Marie. Identifie le document à refaire. Précise ce qui change et ce qui est juste.",
     "Ma carte de ce matin indique Anne Marie. Sur mon formulaire, mon prénom est Anne-Marie. Mon nom Petit est juste. Pouvez-vous refaire la carte avec le trait d’union ?",
-    "",
   ],
   [
     "La case du domicile",
@@ -39,7 +36,6 @@ export const inscription: Ecrit[] = [
     "Sur le formulaire, que veut dire « domicile » ?",
     "Montre à ton camarade comment compléter les deux cases avec ton exemple. Explique « domicile » simplement.",
     "Le domicile, c’est l’endroit où j’habite. J’écris Sierre pour le domicile et Sion pour la ville du cours.",
-    "",
   ],
   [
     "Le formulaire sans imprimante",
@@ -49,7 +45,6 @@ export const inscription: Ecrit[] = [
     "Je n’ai pas d’imprimante. Je peux avoir le formulaire sur papier, s’il vous plaît ?",
     "Propose à l’école une façon de remplir et de signer le formulaire. Donne ton moment de passage et demande l’accord du bureau.",
     "Je n’ai pas d’imprimante. Je passe près de l’école jeudi matin. Est-ce que je peux prendre un formulaire au secrétariat, le remplir et le signer sur place ?",
-    "",
   ],
   [
     "L’inscription au cours de natation",
@@ -59,7 +54,6 @@ export const inscription: Ecrit[] = [
     "Prénom – Oksana.\nNiveau – débutant.",
     "Explique pourquoi aucun des deux cours ne convient. Demande une place sur la liste pour un autre groupe.",
     "Je ne sais pas encore nager. Le samedi, le cours est pour les nageurs. Le mercredi, je travaille. Pouvez-vous me mettre sur la liste pour un autre groupe de débutants ?",
-    "",
   ],
   [
     "Le prix de la carte",
@@ -69,7 +63,6 @@ export const inscription: Ecrit[] = [
     "Combien coûte la nouvelle carte d’étudiant ?",
     "Vérifie le montant à payer dans ton cas. Explique ton calcul et demande si tu peux payer par carte bancaire.",
     "J’apporte ma photo. Je ne dois donc pas payer les 5 francs pour la photo. C’est bien 15 francs en tout ? Je peux payer par carte bancaire ?",
-    "",
   ],
   [
     "Deux cours sur le même formulaire",
@@ -79,7 +72,6 @@ export const inscription: Ecrit[] = [
     "Je veux suivre le français et le calcul. Il faut un formulaire ou deux ?",
     "Fais la liste du dossier avec les bonnes quantités. Précise quel formulaire il te reste à remplir et à quel horaire.",
     "Il me faut deux formulaires et une seule copie de ma carte d’identité. Le formulaire de français est prêt. Je dois encore remplir celui du calcul du soir.",
-    "",
   ],
   [
     "La carte perdue dans le train",
@@ -89,7 +81,6 @@ export const inscription: Ecrit[] = [
     "J’ai perdu ma carte d’étudiant dans le train ce matin. Comment avoir une nouvelle carte ?",
     "Signale la perte avec le trajet. Demande de bloquer la carte et propose une solution pour entrer ce soir.",
     "J’ai perdu ma carte ce matin dans le train entre Martigny et Sion. Pouvez-vous la bloquer ? J’ai cours ce soir. Je peux emprunter un badge pour entrer ?",
-    "",
   ],
   [
     "Le dernier message du bureau",
@@ -99,7 +90,6 @@ export const inscription: Ecrit[] = [
     "Merci pour votre message. Où est-ce que je peux retirer ma carte ?",
     "Confirme le dernier rendez-vous avec le jour, l’heure et le lieu. Précise ce que tu viens chercher et annule l’ancien passage.",
     "Merci, je viens chercher ma carte vendredi à 10 h à l’accueil. Je ne passe donc pas jeudi à 14 h au secrétariat.",
-    "",
   ],
   [
     "Une place sur la liste d’attente",
@@ -109,7 +99,6 @@ export const inscription: Ecrit[] = [
     "Bonjour, je voudrais être sur la liste d’attente pour le cours de français, s’il vous plaît.",
     "Réponds à l’offre. Remercie le bureau, explique ta disponibilité et précise sur quelle liste tu veux rester.",
     "Merci pour la place. Je travaille le matin. Je suis libre dès 17 h. Je voudrais rester sur la liste d’attente du cours du soir.",
-    "",
   ],
   [
     "Une nouvelle adresse pour l’école",
@@ -119,7 +108,6 @@ export const inscription: Ecrit[] = [
     "Pouvez-vous changer mon adresse ? J’habite maintenant rue du Lac 12, 1800 Vevey.",
     "Avant l’envoi de lundi, signale le changement précis. Indique la rue et la localité avec le numéro postal.",
     "Pour ma carte de lundi, changez le numéro 3 en 8, s’il vous plaît. Mon nom est le même. Voici ma nouvelle adresse.\nRue des Fleurs 8\n1950 Sion",
-    "",
   ],
   [
     "La photo trop ancienne",
@@ -129,7 +117,6 @@ export const inscription: Ecrit[] = [
     "Ma photo a cinq ans. Est-ce que je peux l’utiliser pour ma carte ?",
     "Écris à la personne qui t’aide à préparer le dossier. Choisis la bonne photo et explique pourquoi tu laisses les deux autres.",
     "Je prends la photo de ce matin sur fond blanc. Celle de cinq ans est trop vieille. L’autre a un fond noir. Il faut un fond clair.",
-    "",
   ],
   [
     "Le courriel sans confirmation",
@@ -139,7 +126,6 @@ export const inscription: Ecrit[] = [
     "Bonjour, avez-vous reçu mon inscription envoyée hier ?",
     "Écris une relance polie. Donne l’activité, la date de l’atelier et le jour de ton envoi. Demande si tu as une place.",
     "Bonjour, mardi, j’ai envoyé mon inscription à l’atelier de cuisine du 15 juin. Nous sommes vendredi et je n’ai pas de réponse. Est-ce que j’ai une place ? Merci.",
-    "",
   ],
   [
     "La signature oubliée",
@@ -149,7 +135,6 @@ export const inscription: Ecrit[] = [
     "Signer en bas de la page 2 avant de rendre le dossier.",
     "Dis au bureau ce que tu as corrigé. Propose un moment pour apporter la pièce manquante et demande si cela convient.",
     "J’ai signé la page 2. Je peux vous apporter la copie du passeport demain avant midi. Est-ce que cela vous convient ?",
-    "",
   ],
   [
     "Une carte pour deux services",
@@ -159,7 +144,6 @@ export const inscription: Ecrit[] = [
     "Je peux emprunter des livres avec ma carte d’étudiant ?",
     "Un camarade veut demander une deuxième carte. Explique les deux usages de la carte actuelle et ce qu’il doit faire à la bibliothèque.",
     "Ta carte ouvre déjà la porte de l’école. Tu peux aussi l’utiliser pour les livres. Va à la bibliothèque avec ton numéro d’étudiant. Demande le service de prêt sur ta carte.",
-    "",
   ],
   [
     "Un désistement avant la rentrée",
@@ -169,7 +153,6 @@ export const inscription: Ecrit[] = [
     "Bonjour, je ne peux plus venir au dessin. Merci d’annuler mon inscription à ce cours.",
     "Demande une seule annulation. Donne la raison et confirme le cours que tu souhaites garder.",
     "Je commence un travail le 1er septembre. Annulez mon inscription au dessin du mardi matin, s’il vous plaît. Je garde le cours de peinture du samedi.",
-    "",
   ],
   [
     "L’âge pour l’atelier",
@@ -179,7 +162,6 @@ export const inscription: Ecrit[] = [
     "Mon fils a 15 ans. Est-ce qu’il peut s’inscrire à l’atelier de cuisine ?",
     "Choisis une date possible. Justifie le choix avec l’anniversaire et demande s’il reste une place pour ta fille.",
     "Ma fille a 16 ans le 18 août. Le 12 août, elle a encore 15 ans. Il lui faut le cours du 20 août. Est-ce qu’il reste une place ?",
-    "",
   ],
   [
     "Le prénom dans la bonne case",
@@ -189,7 +171,6 @@ export const inscription: Ecrit[] = [
     "Écris Kim dans la case « Nom de famille ».",
     "Prépare un exemple avec les trois cases remplies. Respecte le choix de Yuna pour le badge.",
     "Nom de famille – Kim.\nPrénom – Yuna.\nSur le badge – Yuna.",
-    "",
   ],
   [
     "Le choix de la langue",
@@ -199,7 +180,6 @@ export const inscription: Ecrit[] = [
     "Je parle deux langues à la maison. Est-ce que je peux écrire les deux sur le formulaire ?",
     "Remplis les deux rubriques sans les mélanger. Ajoute une demande au bureau pour les prochains messages.",
     "À la maison – ukrainien et polonais.\nMessages de l’école – français.\nMerci de m’envoyer les prochains messages en français.",
-    "",
   ],
   [
     "Un dossier à envoyer en ligne",
@@ -209,7 +189,6 @@ export const inscription: Ecrit[] = [
     "À quelle adresse puis-je envoyer mon dossier d’inscription par courriel ?",
     "Prépare le courriel avec le bon destinataire, un objet court et une phrase qui annonce les deux documents.",
     "À – cartes@ecole.example\nObjet – Première carte d’étudiant\nBonjour, voici mon formulaire et ma photo pour ma première carte. Merci.",
-    "",
   ],
   [
     "La preuve pour l’employeur",
@@ -219,7 +198,6 @@ export const inscription: Ecrit[] = [
     "Bonjour, je voudrais une attestation d’inscription à mon cours de français, s’il vous plaît.",
     "Précise au bureau pourquoi tu demandes l’attestation. Indique l’information à ajouter, le délai et le moyen d’envoi.",
     "Mon employeur prépare mon horaire. Pouvez-vous m’envoyer par courriel une attestation avec mes jours de formation ? Il me la faut avant vendredi. Merci.",
-    "",
   ],
   [
     "Une erreur de numéro",
@@ -229,7 +207,6 @@ export const inscription: Ecrit[] = [
     "Mon numéro finit par 81. Sur la fiche, remplacez 18 par 81, s’il vous plaît.",
     "Écris le numéro corrigé en entier. Rappelle ton choix pour les messages et précise quelle autre information garder.",
     "Mon numéro est le 077 000 00 81. Envoyez les rappels de cours par SMS, s’il vous plaît. Gardez la même adresse électronique.",
-    "",
   ],
   [
     "La date sur le badge",
@@ -239,7 +216,6 @@ export const inscription: Ecrit[] = [
     "Mon badge indique le 30 juin. Est-ce que je peux entrer avec ce badge en juillet ?",
     "Demande une prolongation avec les deux dates utiles. Propose de montrer le document demandé.",
     "Mon badge fonctionne jusqu’au 30 juin. Mes cours finissent le 12 juillet. Pouvez-vous prolonger mon badge jusqu’au 12 juillet ? Je peux vous montrer mon horaire demain.",
-    "",
   ],
   [
     "Un accueil en deux étapes",

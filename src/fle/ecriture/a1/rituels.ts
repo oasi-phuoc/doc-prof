@@ -9,7 +9,6 @@ export const rituels: Ecrit[] = [
     "Je prépare la table le soir pour gagner du temps le matin.",
     "Propose un partage des préparatifs du soir. Précise ce que vous gardez pour le matin et pourquoi vous changez vos habitudes.",
     "Le soir, je pose les bols et les cuillères. Tu mets les verres ? Le matin, on sort le lait. Comme ça, on a le temps de prendre le bus.",
-    "",
   ],
   [
     "Le réveil de 6 h 15",
@@ -19,7 +18,6 @@ export const rituels: Ecrit[] = [
     "Jo se lève à 6 h 15. Il choisit ses vêtements avant la douche.",
     "Explique à Jo ce qui prend du temps. Propose un autre ordre dès son réveil. Utilise « tu » pour lui parler.",
     "Tu perds du temps à chercher ta chemise après la douche. Demain, tu te lèves à 6 h 15. Tu prépares tes vêtements et ensuite tu te douches.",
-    "",
   ],
   [
     "Le réveil qui ne sonne plus",
@@ -29,7 +27,6 @@ export const rituels: Ecrit[] = [
     "Tu peux me réveiller à 7 h demain ? Mon réveil ne sonne plus.",
     "Demande à ta sœur de te réveiller avant son départ. Donne une heure possible et explique comment tu vas régler le problème le soir.",
     "Mon réveil est en panne. Tu peux me réveiller à 6 h 40 avant de partir ? Demain soir, je vais acheter des piles.",
-    "",
   ],
   [
     "Un lit à préparer",
@@ -39,7 +36,6 @@ export const rituels: Ecrit[] = [
     "Le soir, il met son pyjama puis il se couche.",
     "Écris à la personne qui garde ton neveu. Donne les étapes de sa soirée et indique quand il va au lit.",
     "Il se met en pyjama et choisit un livre. Lis-lui une histoire comme sa maman. Il se couche à 20 h.",
-    "",
   ],
   [
     "La chambre partagée",
@@ -49,7 +45,6 @@ export const rituels: Ecrit[] = [
     "Je ferme doucement la porte quand je me lève. Mon camarade dort encore.",
     "Écris à ton camarade. Compare vos heures de lever. Propose un geste pour le matin et un pour le soir.",
     "Je me lève à 5 h et toi, tu te lèves à 8 h. Le matin, je coupe le réveil dès la première sonnerie. Le soir, tu peux écouter ta musique avec un casque ?",
-    "",
   ],
   [
     "Le dentifrice du voyage",
@@ -59,7 +54,6 @@ export const rituels: Ecrit[] = [
     "J’ai oublié mon dentifrice. Tu peux me donner un peu de dentifrice avant que je me couche ?",
     "Explique à la réception ce que tu as et ce qui manque. Demande un tube pour tes deux prochains brossages.",
     "J’ai ma brosse à dents mais mon tube est vide. Pour me brosser les dents ce soir et demain matin, je peux avoir un petit tube de dentifrice ?",
-    "",
   ],
   [
     "Un conseil pour les clés",
@@ -69,7 +63,6 @@ export const rituels: Ecrit[] = [
     "Mila, mets tes clés dans la boîte près de la porte chaque soir.",
     "Raconte à Mila ce que tu fais le soir. Propose-lui d’essayer ton habitude et explique le résultat attendu le matin.",
     "Le soir, je rentre et je mets mes clés dans la boîte près de la porte. Essaie aussi. Le matin, tu trouves tes clés tout de suite et tu peux prendre ton bus.",
-    "",
   ],
   [
     "La lecture sous la couverture",
@@ -79,7 +72,6 @@ export const rituels: Ecrit[] = [
     "Chaque soir, je lis dix minutes au lit. Ensuite, j’éteins la lampe.",
     "Prépare le rappel pour ta fille. Écris l’heure du coucher, le temps de lecture et l’heure où elle éteint la lampe.",
     "À 20 h 30, tu te couches. Tu lis pendant quinze minutes. À 20 h 45, éteins ta lampe. Bonne nuit !",
-    "",
   ],
   [
     "Un matin sans café",
@@ -89,7 +81,6 @@ export const rituels: Ecrit[] = [
     "Le matin, je bois du café. Ce matin, je bois du thé.",
     "Laisse un mot à ton ami pour son réveil. Explique ce qui change, propose une boisson et dis quand tu vas faire les courses.",
     "Ce matin, je ne fais pas notre café. La boîte est vide. Il reste du thé pour ton réveil. J’achète du café après le travail.",
-    "",
   ],
   [
     "Le dimanche sans réveil",
@@ -99,7 +90,6 @@ export const rituels: Ecrit[] = [
     "La semaine, je me réveille à 6 h. Le dimanche, je me réveille à 9 h.",
     "Demande à tes parents de t’appeler plus tard dimanche. Compare vos habitudes de réveil et propose une heure.",
     "Vous vous réveillez à 6 h. Le dimanche, je me réveille à 9 h. Pour parler du repas, vous pouvez m’appeler à 9 h 30 ?",
-    "",
   ],
   [
     "Le calendrier du brossage",
@@ -109,7 +99,6 @@ export const rituels: Ecrit[] = [
     "Le matin, je me brosse les dents.\nLe soir, je me brosse les dents.",
     "Décris à Nora ce que tu vois pour les deux jours. Pose une question sur mardi soir sans deviner ce qu’elle a fait.",
     "Lundi, tu as deux cases cochées. Mardi, seule la case du matin est cochée. Tu t’es brossé les dents mardi soir ?",
-    "",
   ],
   [
     "L’oreiller de la chambre d’amis",
@@ -119,7 +108,6 @@ export const rituels: Ecrit[] = [
     "Tu peux me donner un oreiller pour la nuit ? Merci !",
     "Remercie ton ami. Explique ton habitude avec les oreillers et demande ce qui peut t’aider à avoir moins froid.",
     "Merci pour le lit ! Je dors avec un seul oreiller. Tu peux reprendre l’autre. J’ai souvent froid la nuit. Est-ce que tu as une deuxième couverture ?",
-    "",
   ],
   [
     "Les rideaux de l’été",
@@ -129,7 +117,6 @@ export const rituels: Ecrit[] = [
     "Le soir, je ferme les rideaux. Le soleil me réveille trop tôt.",
     "Préviens le grand-père du problème. Compare les deux heures et rappelle un geste du soir.",
     "Avec le soleil, les enfants se réveillent à 5 h. D’habitude, ils se lèvent à 7 h. Ferme bien les rideaux ce soir, s’il te plaît.",
-    "",
   ],
   [
     "Une chanson pour commencer",
@@ -139,7 +126,6 @@ export const rituels: Ecrit[] = [
     "Quand je me lève, j’écoute une chanson. J’ai envie de bouger.",
     "Présente deux habitudes à la classe. Dis ce que fait Yuki et ce que tu fais. Pose une question aux autres élèves.",
     "Yuki chante quand elle se douche. Moi, j’écoute de la musique quand je prépare le petit déjeuner. Et vous, vous écoutez quoi le matin ?",
-    "",
   ],
   [
     "Le téléphone sur la table de nuit",
@@ -149,7 +135,6 @@ export const rituels: Ecrit[] = [
     "Ce soir, je pose mon téléphone et je me couche plus tôt.",
     "Explique à un ami ton habitude actuelle et la nouvelle organisation des deux appareils. Donne l’heure de coucher souhaitée.",
     "Je lis mes messages au lit jusqu’à 23 h. Ce soir, je laisse le téléphone au salon. Je pose le réveil près du lit. Je veux me coucher à 22 h.",
-    "",
   ],
   [
     "Les chaussures trop vite enfilées",
@@ -159,7 +144,6 @@ export const rituels: Ecrit[] = [
     "Mets d’abord tes chaussettes, puis tes chaussures.",
     "Indique à Elias ce qu’il peut garder et ce qu’il doit enlever. Donne la suite dans le bon ordre.",
     "Garde ton manteau. Enlève tes chaussures. Mets tes chaussettes et remets tes chaussures. Tu as encore cinq minutes.",
-    "",
   ],
   [
     "Après le travail de nuit",
@@ -169,7 +153,6 @@ export const rituels: Ecrit[] = [
     "Je rentre à 7 h. Je mets mon pyjama et je me couche.",
     "Compare vos journées. Dis ce que chacun fait à 8 h puis donne vos deux heures de coucher.",
     "À 8 h, ma collègue se couche et moi, je commence le travail. Elle se couche le matin à 8 h. Je me couche le soir à 22 h.",
-    "",
   ],
   [
     "Le premier geste du chat",
@@ -179,7 +162,6 @@ export const rituels: Ecrit[] = [
     "Mon chat me réveille le matin. Je me lève et je lui donne à manger.",
     "Écris un rappel à ton frère. Donne vos habitudes avec les deux heures et explique le geste à éviter.",
     "Le chat me réveille à 6 h 30. Je lui donne déjà à manger. Quand tu te lèves à 7 h, ne lui donne pas un deuxième repas.",
-    "",
   ],
   [
     "La chambre du matin",
@@ -189,7 +171,6 @@ export const rituels: Ecrit[] = [
     "Après mon réveil, j’ouvre la fenêtre et je fais mon lit.",
     "Rassure ton colocataire. Indique qui s’occupe de la fenêtre et les heures d’ouverture et de fermeture.",
     "Tu peux partir à 7 h. Je m’occupe de la fenêtre. Je l’ouvre quand je me lève à 7 h 15. Je la ferme à 7 h 25.",
-    "",
   ],
   [
     "Deux minutes devant le miroir",
@@ -199,7 +180,6 @@ export const rituels: Ecrit[] = [
     "Je me regarde dans le miroir et je me coiffe.",
     "Écris le petit programme du miroir pour ton frère. Indique les deux gestes, leur horaire et le départ commun.",
     "Tu te rases de 7 h à 7 h 10. Je me coiffe de 7 h 10 à 7 h 12. Nous partons ensemble à 7 h 15.",
-    "",
   ],
   [
     "La valise de la première nuit",
@@ -209,7 +189,6 @@ export const rituels: Ecrit[] = [
     "Ma brosse à dents et mon pyjama sont dans la petite valise.",
     "Évite à ta compagne d’ouvrir les cartons. Dis où prendre chaque chose et propose l’ordre des préparatifs du coucher.",
     "Laisse les cartons fermés. On prend les pyjamas dans la valise bleue. Puis on se brosse les dents avec les brosses et le dentifrice du sac vert.",
-    "",
   ],
   [
     "Le défi du bus de 7 h 40",
@@ -219,7 +198,6 @@ export const rituels: Ecrit[] = [
     "Demain, je me lève à 7 h pour prendre le bus de 7 h 40.",
     "Calcule l’heure de lever la plus tardive. Explique pourquoi 7 h 15 est trop tard et note ton nouveau réglage.",
     "À 7 h 15, j’ai seulement quinze minutes pour me préparer. Il me faut trente minutes. Je règle mon réveil à 7 h pour partir à 7 h 30.",
-    "",
   ],
   [
     "Le soir chez les grands-parents",
@@ -229,7 +207,6 @@ export const rituels: Ecrit[] = [
     "Avant de manger, il se lave les mains. Après le repas, il se brosse les dents.",
     "Écris comme Léo aux grands-parents. Rappelle le rituel après le repas et demande d’ajouter l’habitude de la maison.",
     "Après le repas, je me brosse les dents. À la maison, je lis ensuite une histoire. Est-ce que je peux aussi lire une histoire chez vous ?",
-    "",
   ],
   [
     "Le message du matin pour papa",
@@ -239,7 +216,6 @@ export const rituels: Ecrit[] = [
     "Papa, tes lunettes sont sur la table près de ton lit. Bonne journée !",
     "Évite à ton père de chercher dans deux pièces. Nomme les anciennes places et le nouvel endroit commun.",
     "Papa, tes lunettes étaient dans la cuisine et ton journal sur le canapé. J’ai mis les deux sur la table près du lit. Tu peux lire dès ton réveil.",
-    "",
   ],
   [
     "Le rituel préféré du groupe",

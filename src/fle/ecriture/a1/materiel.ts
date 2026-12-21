@@ -9,7 +9,6 @@ export const materiel: Ecrit[] = [
     "Prenez une feuille chacun. Écrivez votre prénom.",
     "Demande au professeur le nombre de feuilles qui manque. Puis écris la consigne complète pour la classe.",
     "Il manque deux feuilles. Pouvez-vous me les donner ?\nPrenez une feuille par personne. Écrivez votre prénom en haut à droite.",
-    "",
   ],
   [
     "Le premier calcul de la page",
@@ -19,7 +18,6 @@ export const materiel: Ecrit[] = [
     "Ouvre ton livre de maths à la page 54, pas à la page 45.",
     "Explique à ton voisin son erreur. Donne la bonne page, le travail exact et l’endroit où écrire.",
     "Tu as changé l’ordre des chiffres. Regarde la page 54. Fais seulement le premier calcul. Écris dans ton cahier de maths.",
-    "",
   ],
   [
     "Une panne d’encre",
@@ -29,7 +27,6 @@ export const materiel: Ecrit[] = [
     "Tu peux me prêter un stylo, s’il te plaît ? Le mien ne marche plus.",
     "Demande la bonne couleur. Explique la panne et précise quand tu vas rendre le stylo.",
     "Mon stylo ne marche plus. Tu peux me prêter le noir ? Je te le rends après la dictée. Tu gardes le rouge pour la correction.",
-    "",
   ],
   [
     "Le cercle de géométrie",
@@ -39,7 +36,6 @@ export const materiel: Ecrit[] = [
     "Avec quoi est-ce que je trace le cercle ?",
     "Dis ce que tu peux déjà tracer. Demande l’outil qui te manque et précise son usage.",
     "Avec ma règle et mon crayon, je peux tracer le trait droit. Pouvez-vous me prêter un compas pour faire le cercle de la roue ?",
-    "",
   ],
   [
     "Le classeur de Malika",
@@ -49,7 +45,6 @@ export const materiel: Ecrit[] = [
     "Bleu – français.\nJaune – maths.",
     "Explique à Malika où ranger les trois fiches. Propose un titre pour le dernier intercalaire.",
     "Range la dictée derrière le bleu et le calcul derrière le jaune. Écris « Dessin » sur le blanc. Mets la nouvelle fiche derrière cet intercalaire.",
-    "",
   ],
   [
     "La trousse sans nom",
@@ -59,7 +54,6 @@ export const materiel: Ecrit[] = [
     "J’ai trouvé une trousse rouge sur le bureau. À qui est-elle ?",
     "Écris à la bonne personne. Explique comment tu reconnais sa trousse et propose un lieu pour la rendre.",
     "Elena, je pense que cette trousse rouge est à toi. Il y a une petite règle et deux crayons dedans. Je te la donne devant la classe à la pause.",
-    "",
   ],
   [
     "Les ciseaux pour gaucher",
@@ -69,7 +63,6 @@ export const materiel: Ecrit[] = [
     "Est-ce que vous avez des ciseaux pour la main gauche ?",
     "Prépare la demande de matériel pour demain. Indique l’activité, le nombre de paires à apporter et la raison.",
     "Pour le collage de demain, apportez deux paires de ciseaux pour la main gauche, s’il vous plaît. Deux personnes en ont besoin. Ici, nous avons seulement des ciseaux pour la main droite.",
-    "",
   ],
   [
     "Le mot à effacer",
@@ -79,7 +72,6 @@ export const materiel: Ecrit[] = [
     "J’ai fait une erreur dans mon prénom. Tu as une gomme ?",
     "Propose une solution qui garde la feuille. Nomme l’outil, la partie à corriger et la partie à conserver.",
     "Je garde ma feuille et mon nom au stylo. Avec une gomme, je peux effacer la lettre dans mon prénom. Ensuite, je la réécris au crayon.",
-    "",
   ],
   [
     "Le sac pour la sortie",
@@ -89,7 +81,6 @@ export const materiel: Ecrit[] = [
     "Prends un petit cahier et un crayon. Laisse le grand livre en classe.",
     "Écris aux participants de la sortie. Donne la liste à apporter, le matériel prêté et l’objet à laisser en classe.",
     "Apportez du papier et des crayons de couleur pour dessiner. L’école prête les planches. Laissez le gros classeur en classe.",
-    "",
   ],
   [
     "Une règle trop courte",
@@ -99,7 +90,6 @@ export const materiel: Ecrit[] = [
     "Tu peux me prêter une règle plus longue pour tracer un trait de 20 cm ?",
     "Demande à ton amie de choisir la bonne règle. Explique pourquoi les deux autres ne conviennent pas.",
     "Prends la règle de 30 cm. Je dois tracer 20 cm en une seule fois. Les règles de 10 et de 15 cm sont trop courtes.",
-    "",
   ],
   [
     "Les photocopies du groupe",
@@ -109,7 +99,6 @@ export const materiel: Ecrit[] = [
     "Bonjour, il nous faut dix copies pour la classe, s’il vous plaît.",
     "Passe la commande au secrétariat. Donne le nombre de copies par fiche et le total. Explique le calcul.",
     "Il faut dix copies de chaque fiche pour les dix élèves. Cela fait vingt copies. La professeure a déjà ses fiches.",
-    "",
   ],
   [
     "La consigne du surligneur",
@@ -119,7 +108,6 @@ export const materiel: Ecrit[] = [
     "Quels mots est-ce que je dois surligner ?",
     "Réponds à Amir. Explique le rôle des deux couleurs et indique ce qu’il faut laisser sans couleur.",
     "Surligne les dates en jaune et les noms en vert. Laisse les heures sans couleur.",
-    "",
   ],
   [
     "Une commande à la papeterie",
@@ -129,7 +117,6 @@ export const materiel: Ecrit[] = [
     "Combien coûtent deux cahiers à carreaux, s’il vous plaît ?",
     "Rédige ta commande pour la papeterie. Donne la quantité de chaque modèle et vérifie le total avec une question.",
     "Bonjour, je voudrais deux cahiers à carreaux et un cahier à lignes. Cela fait 6 francs et 4 francs. C’est bien 10 francs en tout ?",
-    "",
   ],
   [
     "Les étiquettes du cartable",
@@ -139,7 +126,6 @@ export const materiel: Ecrit[] = [
     "Sofia – classe 4.",
     "Prépare l’étiquette avec des informations inventées. Puis explique à une amie comment reconnaître ton sac parmi les autres.",
     "Milan – classe 2.\nMon sac est noir avec une poche bleue. Mon prénom et ma classe sont sur l’étiquette.",
-    "",
   ],
   [
     "La feuille pliée",
@@ -149,7 +135,6 @@ export const materiel: Ecrit[] = [
     "Pouvez-vous montrer encore une fois comment plier la feuille ?",
     "Ton binôme te demande la suite. Rappelle les étapes déjà faites et précise où écrire le message.",
     "On a plié la feuille en deux. Tu as dessiné devant. Maintenant, ouvre la carte et écris le message à l’intérieur.",
-    "",
   ],
   [
     "Le bâton de colle vide",
@@ -159,7 +144,6 @@ export const materiel: Ecrit[] = [
     "Tu peux me passer de la colle pour mon image ? Mon bâton est vide.",
     "Demande le matériel au groupe voisin pour la fin de son travail. Explique la quantité de travail qui reste et donne l’heure limite.",
     "Quand vous avez fini, pouvez-vous nous prêter votre colle ? Il reste trois photos à coller. Notre affiche doit être prête à 11 h.",
-    "",
   ],
   [
     "Les deux faces de la feuille",
@@ -169,7 +153,6 @@ export const materiel: Ecrit[] = [
     "Est-ce que je dois aussi écrire au dos de la feuille ?",
     "Explique les deux mots à l’élève avec « devant » et « derrière ». Associe une action à chaque côté.",
     "Le recto, c’est devant. Dessine la maison devant. Le verso, c’est derrière. Écris l’adresse derrière.",
-    "",
   ],
   [
     "La boîte des crayons cassés",
@@ -179,7 +162,6 @@ export const materiel: Ecrit[] = [
     "Mets les crayons cassés dans la boîte rouge. Garde les autres dans ta trousse.",
     "Partage le travail à deux. Donne le nombre de crayons à tailler, le lieu de l’outil et une tâche pour l’autre personne.",
     "Je taille les six crayons de la boîte rouge avec le taille-crayon du bureau. Toi, range les deux bons crayons dans la trousse.",
-    "",
   ],
   [
     "La table des dictionnaires",
@@ -189,7 +171,6 @@ export const materiel: Ecrit[] = [
     "Il faut deux dictionnaires pour quatre élèves. On partage un dictionnaire à deux.",
     "Demande seulement les livres manquants au professeur. Explique le partage et ce que vous avez déjà.",
     "Nous sommes six. Il faut trois dictionnaires, un pour deux personnes. Nous en avons déjà un. Pouvez-vous nous en donner deux autres ?",
-    "",
   ],
   [
     "Les trous sur le dessin",
@@ -199,7 +180,6 @@ export const materiel: Ecrit[] = [
     "Mets ton dessin dans une pochette pour le ranger dans le classeur.",
     "Choisis le matériel qui protège le dessin. Explique ton choix et les deux gestes pour le ranger.",
     "Les trous peuvent abîmer le dessin au bord de la feuille. Glisse le dessin dans la pochette transparente. Puis mets la pochette dans le classeur.",
-    "",
   ],
   [
     "Le livre de prêt abîmé",
@@ -209,7 +189,6 @@ export const materiel: Ecrit[] = [
     "Bonjour, une page de mon livre de prêt est déchirée. Que dois-je faire ?",
     "Demande un échange à la bibliothèque. Précise le numéro du livre, les deux problèmes et le jour où tu as besoin du livre.",
     "Bonjour, dans le livre 32, la page 9 est déchirée et la page 10 manque. Je peux changer de livre aujourd’hui ? J’en ai besoin demain.",
-    "",
   ],
   [
     "Des lettres assez grandes",
@@ -219,7 +198,6 @@ export const materiel: Ecrit[] = [
     "Je vois mal les mots sur l’affiche. Vous pouvez écrire plus grand ?",
     "Propose une autre façon de présenter le titre. Donne le matériel et explique comment vérifier le résultat.",
     "Écrivons le titre en grand sur la feuille blanche avec le gros feutre noir. Ensuite, allons au fond de la classe pour voir si on peut lire.",
-    "",
   ],
   [
     "La consigne en trois dessins",
@@ -229,7 +207,6 @@ export const materiel: Ecrit[] = [
     "Pour souligner le mot « sac », trace un trait sous ce mot.",
     "Écris les trois consignes qui vont avec les dessins. Utilise « souligne », « entoure » et « coche ».",
     "Souligne le mot « sac ».\nEntoure le mot « livre ».\nCoche la case à côté du mot « stylo ».",
-    "",
   ],
   [
     "Un prêt pour la maison",
@@ -239,7 +216,6 @@ export const materiel: Ecrit[] = [
     "Je peux emporter le compas ce soir ? Je vous le rapporte demain.",
     "Complète le cahier de prêt avec les trois renseignements. Choisis une heure de retour possible avant la limite.",
     "Compas numéro 5.\nPour finir mon dessin à la maison.\nRetour demain à 8 h 30.",
-    "",
   ],
   [
     "Le rangement de l’atelier",

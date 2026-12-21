@@ -9,7 +9,6 @@ export const devoirs: Ecrit[] = [
     "On révise le français ensemble mardi à 16 h ?",
     "Fixe un rendez-vous d’une heure avec Mariam. Donne le lieu et les horaires. Propose un travail à faire ensemble.",
     "Mariam, on peut se voir mardi de 16 h à 17 h à la bibliothèque. On prépare ensemble le test de français de mercredi ?",
-    "",
   ],
   [
     "Les cartes de Clémence",
@@ -19,7 +18,6 @@ export const devoirs: Ecrit[] = [
     "Clémence, je peux venir à la bibliothèque avec toi pour préparer le test d’anglais ?",
     "Propose à Clémence un jeu avec tes cartes. Dis qui montre l’image, qui donne le mot et comment vérifier.",
     "Clémence, on joue avec mes cartes ? Tu me montres une image. Je dis le mot en anglais. Puis on retourne la carte pour vérifier.",
-    "",
   ],
   [
     "La page 18 après une absence",
@@ -29,7 +27,6 @@ export const devoirs: Ecrit[] = [
     "Quel exercice de la page 18 faut-il faire ? Pour quand ?",
     "Écris les trois questions qui te manquent pour commencer. Demande le livre, les exercices et la façon de travailler.",
     "Dans quel livre faut-il prendre la page 18 ? Quels exercices faut-il faire pour jeudi ? On travaille seul ou à deux ?",
-    "",
   ],
   [
     "Le cahier resté à l’école",
@@ -39,7 +36,6 @@ export const devoirs: Ecrit[] = [
     "J’ai oublié mon cahier à l’école. Qui a noté les devoirs ? Qui peut me les envoyer ?",
     "Demande à ton voisin une aide possible avant son départ. Indique où trouver le travail et rappelle la règle.",
     "Mon cahier est dans mon casier fermé. Tu peux recopier les consignes du tableau et me les envoyer avant de partir ? Ne prends pas de photo en classe.",
-    "",
   ],
   [
     "Une semaine bien remplie",
@@ -49,7 +45,6 @@ export const devoirs: Ecrit[] = [
     "Mardi – lire le poème.\nJeudi – apprendre cinq mots.",
     "Prépare ton programme du soir. Pour chaque travail, indique le jour de préparation et le jour du cours. Explique pourquoi tu laisses mardi soir libre de devoirs.",
     "Lundi soir, je prépare le poème pour mardi. Mardi soir, je travaille. Mercredi soir, j’apprends les cinq mots pour la dictée de jeudi.",
-    "",
   ],
   [
     "La phrase sans verbe",
@@ -59,7 +54,6 @@ export const devoirs: Ecrit[] = [
     "Mon frère habite à Sion.",
     "Corrige ta phrase et ajoute le renseignement sur l’ami. Puis demande au professeur si ta réponse est complète.",
     "Mon frère habite à Sion. Il vit avec un ami. Est-ce que ma réponse est complète maintenant ?",
-    "",
   ],
   [
     "Des mots permis pendant le test",
@@ -69,7 +63,6 @@ export const devoirs: Ecrit[] = [
     "Bonjour, est-ce que je peux utiliser mon dictionnaire pendant le test ?",
     "Un camarade veut traduire sur son téléphone. Explique les règles pour le téléphone, la lecture et la dictée.",
     "Le téléphone est interdit. Pour la lecture, prends un dictionnaire en papier. Pour la dictée, laisse le dictionnaire dans ton sac.",
-    "",
   ],
   [
     "Un fichier qui ne part pas",
@@ -79,7 +72,6 @@ export const devoirs: Ecrit[] = [
     "Mon devoir est fini. Le site ne marche pas. Comment vous donner mon travail ?",
     "Rédige le courriel qui accompagne ton devoir. Explique l’envoi par courriel et demande si le professeur a reçu le fichier.",
     "Bonjour, le site refuse mon fichier. Je vous envoie mon texte par courriel avant 20 h. Il est avec ce message. Pouvez-vous confirmer que vous avez reçu mon devoir ?",
-    "",
   ],
   [
     "La question numéro quatre",
@@ -89,7 +81,6 @@ export const devoirs: Ecrit[] = [
     "Je comprends les trois premières questions. Pouvez-vous m’aider pour la question 4 ?",
     "Écris une demande d’aide précise. Cite le mot difficile et propose un exemple pour comprendre.",
     "À la question 4, je comprends les heures. Que veut dire « comparer » ? Pouvez-vous donner un exemple avec deux trains ?",
-    "",
   ],
   [
     "Un exposé à trois",
@@ -99,7 +90,6 @@ export const devoirs: Ecrit[] = [
     "Je veux présenter la gare de notre ville.",
     "Répartis les sujets entre les trois personnes. Donne le nombre de phrases par personne et le délai.",
     "Je présente la gare avec mes photos. Dima, tu présentes le musée. Nour, tu parles du marché. Préparons deux phrases chacun pour vendredi.",
-    "",
   ],
   [
     "Le diplôme à montrer",
@@ -109,7 +99,6 @@ export const devoirs: Ecrit[] = [
     "Bonne nouvelle ! J’ai réussi mon examen !",
     "Annonce le résultat à ton frère. Remercie-le pour son aide et invite-le à la remise des diplômes avec les informations pratiques.",
     "J’ai réussi mon examen de français ! Merci de ton aide pour les révisions. Tu viens avec moi vendredi à 17 h dans le hall de l’école pour mon diplôme ?",
-    "",
   ],
   [
     "Une note à comprendre",
@@ -119,7 +108,6 @@ export const devoirs: Ecrit[] = [
     "J’ai 8 sur 10. Quelles réponses dois-je corriger ?",
     "Demande à revoir ta copie au bon moment. Indique l’erreur que tu comprends et celle pour laquelle tu as besoin d’aide.",
     "Je comprends mon erreur à la réponse 9. Je ne comprends pas la correction de la réponse 3. Est-ce qu’on peut regarder ma copie après le cours ?",
-    "",
   ],
   [
     "Une répétition à distance",
@@ -129,7 +117,6 @@ export const devoirs: Ecrit[] = [
     "Tu veux préparer l’oral avec moi au téléphone à 19 h ?",
     "Propose un entraînement à distance. Donne l’heure, les deux rôles et le matériel à garder près du téléphone.",
     "Je reste chez moi ce soir. On s’appelle à 19 h ? Je fais le client. Tu fais la vendeuse. Garde ta liste de prix près du téléphone.",
-    "",
   ],
   [
     "Une deuxième chance",
@@ -139,7 +126,6 @@ export const devoirs: Ecrit[] = [
     "Je n’ai pas réussi le test de calcul. Est-ce que je peux le refaire ?",
     "Explique comment tu vas te préparer. Demande une place à la prochaine date et vérifie la démarche pour t’inscrire.",
     "Je vais refaire les additions de la page 11. Je voudrais une place pour le test du 6 mai. Comment faire pour m’inscrire ?",
-    "",
   ],
   [
     "La veille de l’examen",
@@ -149,7 +135,6 @@ export const devoirs: Ecrit[] = [
     "Pour demain – une pièce d’identité et un stylo.",
     "Préviens ton amie des deux erreurs. Donne la liste complète et distingue l’heure d’arrivée du début de l’épreuve.",
     "Prends ta pièce d’identité et deux stylos noirs. Un crayon ne suffit pas. Viens à 8 h 15. L’examen commence à 8 h 30.",
-    "",
   ],
   [
     "Pas de calme à la maison",
@@ -159,7 +144,6 @@ export const devoirs: Ecrit[] = [
     "Je fais mes devoirs à la bibliothèque. Il y a trop de bruit chez moi.",
     "Choisis un lieu pour les deux heures et invite ton ami. Explique pourquoi les deux autres lieux ne conviennent pas.",
     "On révise de 16 h à 18 h dans la salle d’étude ? Chez moi, il y a des travaux. La bibliothèque ferme déjà à 17 h.",
-    "",
   ],
   [
     "Les mots de la dictée",
@@ -169,7 +153,6 @@ export const devoirs: Ecrit[] = [
     "Je connais six mots. Il me reste quatre mots à apprendre.",
     "Demande à ta fille de dicter seulement les mots difficiles. Donne la liste et explique comment corriger après la dictée.",
     "Ce soir, dicte-moi ces quatre mots, s’il te plaît. Feuille, crayon, bureau et cahier. Ensuite, on compare mes mots avec la liste.",
-    "",
   ],
   [
     "Une page du livre manque",
@@ -179,7 +162,6 @@ export const devoirs: Ecrit[] = [
     "Le devoir est à la page 27. Mon livre passe de la page 26 à la page 29. Il manque la page du devoir.",
     "Demande les informations nécessaires pour faire le devoir ce soir. Indique la page, le numéro et les éléments à recopier.",
     "La page 27 manque dans mon livre. Tu peux m’envoyer la consigne et les trois phrases de l’exercice 2 ? C’est pour demain. Merci !",
-    "",
   ],
   [
     "Le délai du vendredi",
@@ -189,7 +171,6 @@ export const devoirs: Ecrit[] = [
     "Est-ce que je peux rendre mon travail lundi au lieu de vendredi, s’il vous plaît ?",
     "Explique le besoin de temps. Propose une date pour chaque partie et demande l’accord du professeur.",
     "Je déménage jeudi et vendredi. Mon texte est prêt. Je peux vous envoyer le texte vendredi et le dessin lundi ?",
-    "",
   ],
   [
     "Le bon groupe sur la liste",
@@ -199,7 +180,6 @@ export const devoirs: Ecrit[] = [
     "Bonjour, mon nom ne figure sur aucune des deux listes de l’examen. Pouvez-vous vérifier ?",
     "Écris au responsable comme Olena. Donne ton nom et la salle attendue. Explique le problème et indique ta preuve d’inscription.",
     "Bonjour, je m’appelle Olena Moroz. Mon nom commence par M. Je dois être en salle 2. Je ne suis pas sur la liste. J’ai mon courriel d’inscription. Pouvez-vous vérifier ?",
-    "",
   ],
   [
     "Le panier de correction",
@@ -209,7 +189,6 @@ export const devoirs: Ecrit[] = [
     "Travail terminé.\nTravail à corriger.",
     "Laisse une note au professeur. Répartis tes trois copies par couleur et précise où tu souhaites son aide.",
     "J’ai mis la lecture dans le panier bleu. Le calcul et la dictée sont dans le panier rouge. Je voudrais les revoir avec vous.",
-    "",
   ],
   [
     "Le journal de lecture",
@@ -219,7 +198,6 @@ export const devoirs: Ecrit[] = [
     "Un garçon perd son sac dans le bus.",
     "Note ce qui arrive au sac et ce que fait le garçon. Ajoute une question pour la prochaine lecture.",
     "Le garçon oublie son sac dans le bus. Une passagère le donne au chauffeur. Le garçon attend au dernier arrêt. Est-ce qu’il va retrouver son sac demain ?",
-    "",
   ],
   [
     "Un exercice en trop",
@@ -229,7 +207,6 @@ export const devoirs: Ecrit[] = [
     "Pour les devoirs, le professeur demande les exercices 1 et 2.",
     "Rassure ton ami. Distingue les exercices obligatoires du travail au choix et conseille-lui quoi faire ce soir.",
     "Ce soir, fais les exercices 1 et 2. Ils sont obligatoires. Le 3 est au choix. Tu peux le faire un autre jour pour t’entraîner.",
-    "",
   ],
   [
     "Une question pour la classe",
@@ -239,7 +216,6 @@ export const devoirs: Ecrit[] = [
     "Quand est-ce qu’on reçoit un diplôme ?",
     "Prépare les deux côtés de la carte. Fais deviner le document sans donner son nom dans la question. Invente un exemple au dos.",
     "Devant – Quel document reçoit-on à la fin d’une formation réussie ?\nDerrière – Un diplôme. Youssef reçoit son diplôme de cuisinier.",
-    "",
   ],
   [
     "Le bilan du vendredi soir",

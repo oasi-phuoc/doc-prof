@@ -9,7 +9,6 @@ export const tempsJournee: Ecrit[] = [
     "D’abord, je déjeune. Ensuite, je prépare mon sac.",
     "Écris ton programme à partir de 7 h avec les trois activités. Indique le temps libre avant ton départ.",
     "À 7 h, je déjeune. À 7 h 20, je prépare mon sac. À 7 h 30, je lis. Je finis à 7 h 45. Il me reste quinze minutes avant le départ.",
-    "",
   ],
   [
     "Le réveil de la maison",
@@ -19,7 +18,6 @@ export const tempsJournee: Ecrit[] = [
     "Je me réveille à 6 h 30. Je prends une douche, puis je m’habille.",
     "Propose à ton frère un horaire pour la salle de bains. Explique où tu vas après la douche et donne ton heure de départ.",
     "Je prends la douche de 6 h 30 à 6 h 50. Puis je m’habille dans ma chambre. La salle de bains est libre pour toi à 7 h. Je pars à 7 h 30.",
-    "",
   ],
   [
     "Le colis de midi",
@@ -29,7 +27,6 @@ export const tempsJournee: Ecrit[] = [
     "À midi, je ne suis pas chez moi. Vous pouvez passer ce soir ?",
     "Écris à ta voisine. Demande un service pour le colis. Explique ton absence et propose un moment pour venir le chercher.",
     "Je travaille jusqu’à 16 h. Tu peux prendre mon colis entre midi et 13 h ? Je passe le chercher chez toi après 17 h, si tu es là.",
-    "",
   ],
   [
     "Deux façons de dire huit heures",
@@ -39,7 +36,6 @@ export const tempsJournee: Ecrit[] = [
     "Tu veux dire huit heures du matin ou huit heures du soir ?",
     "Vérifie l’heure avec ton amie. Propose celle qui te convient en chiffres et explique ton choix.",
     "Tu parles de 8 h ou de 20 h ? Je préfère 20 h. Le matin, je suis dans le bus. Le soir, je suis au calme à la maison.",
-    "",
   ],
   [
     "La boulangerie de nuit",
@@ -49,7 +45,6 @@ export const tempsJournee: Ecrit[] = [
     "Ma sœur travaille la nuit à la boulangerie. Elle dort le matin.",
     "Réponds aux amis. Donne les heures de travail de ta sœur, explique pourquoi 9 h ne convient pas et propose une heure de visite.",
     "Ma sœur travaille de 22 h à 5 h. À 9 h, elle dort encore. Elle se lève à midi. Vous pouvez venir cet après-midi à 15 h ?",
-    "",
   ],
   [
     "Aujourd’hui, le marché",
@@ -59,7 +54,6 @@ export const tempsJournee: Ecrit[] = [
     "Le matin, j’étudie. Ce matin, je vais au marché.",
     "Écris dans ton journal ce qui change ce mardi et pourquoi. Ajoute ce qui reste comme d’habitude l’après-midi.",
     "Le mardi matin, j’ai français. Ce matin, l’école est fermée. Je vais au marché. Cet après-midi, je travaille comme d’habitude.",
-    "",
   ],
   [
     "La promenade de la pause",
@@ -69,7 +63,6 @@ export const tempsJournee: Ecrit[] = [
     "Lina, tu viens marcher avec moi pendant la pause à 12 h 15 ?",
     "Trouve vos trente minutes en commun. Propose à Lina le lieu, l’heure de départ et celle du retour.",
     "Lina, on est libres de 12 h 30 à 13 h. On part à 12 h 30 pour marcher au bord du Rhône ? On revient à 13 h.",
-    "",
   ],
   [
     "Trois images dans le désordre",
@@ -79,7 +72,6 @@ export const tempsJournee: Ecrit[] = [
     "Le matin, le soleil se lève. À midi, on mange. Le soir, le soleil se couche.",
     "Indique à ton ami dans quel ordre publier ses photos. Utilise leurs numéros et donne une raison pour chaque place.",
     "D’abord, mets la photo 2 avec le lever du soleil. Puis la 3 pour le repas de midi. Enfin, la 1 avec le soleil du soir.",
-    "",
   ],
   [
     "La gare au petit matin",
@@ -89,7 +81,6 @@ export const tempsJournee: Ecrit[] = [
     "J’arrive à 6 h du matin. Il faut attendre une heure avant l’ouverture du café.",
     "Indique les deux endroits où te retrouver selon l’heure. Précise quand tu dois repartir.",
     "De 6 h à 7 h, je suis dans la salle d’attente de la gare. À 7 h, retrouvons-nous au café. Mon bus part à 7 h 30.",
-    "",
   ],
   [
     "Une sortie après la pluie",
@@ -99,7 +90,6 @@ export const tempsJournee: Ecrit[] = [
     "Il pleut ce matin. On joue dehors cet après-midi ?",
     "Explique à ton colocataire comment tu changes l’ordre des tâches. Précise quand la pluie s’arrête.",
     "Il pleut jusqu’à midi. Je range d’abord la cuisine ce matin. Cet après-midi, je lave les vitres quand il fait sec.",
-    "",
   ],
   [
     "La permanence du samedi",
@@ -109,7 +99,6 @@ export const tempsJournee: Ecrit[] = [
     "Je peux aider à l’accueil samedi matin. Dimanche, je ne suis pas libre.",
     "Choisis une permanence avec ses heures. Explique ton absence pour l’autre et demande qui peut venir.",
     "Je prends l’accueil samedi de 9 h à midi. Dimanche, je garde mon neveu. Qui peut venir dimanche de 14 h à 17 h ?",
-    "",
   ],
   [
     "Un film entre le souper et le retour à pied",
@@ -119,7 +108,6 @@ export const tempsJournee: Ecrit[] = [
     "Viens regarder un film chez moi ce soir après le souper.",
     "Propose l’heure de début la plus tardive pour voir tout le film. Indique l’heure de fin et le temps pour rentrer.",
     "Commençons à 19 h 30, juste après le souper. Le film finit à 21 h. Tu as quinze minutes pour rentrer chez toi à 21 h 15.",
-    "",
   ],
   [
     "La pharmacie avant midi",
@@ -129,7 +117,6 @@ export const tempsJournee: Ecrit[] = [
     "Je passe à la pharmacie puis je te retrouve à midi.",
     "Prépare une note pour ta mère. Donne l’heure de fin du cours, ton passage à la pharmacie et votre rendez-vous précis.",
     "Mon cours finit à 11 h 30. Ensuite, je vais à la pharmacie avant la fermeture. Je te retrouve à midi devant la pharmacie.",
-    "",
   ],
   [
     "Le cahier de la crèche",
@@ -139,7 +126,6 @@ export const tempsJournee: Ecrit[] = [
     "Arrivée le matin. Départ au milieu de l’après-midi.",
     "Préviens la crèche du changement pour aujourd’hui. Écris qui vient d’habitude et qui vient ce mercredi, avec les heures.",
     "Le mercredi, sa tante vient à 15 h. Elle est absente aujourd’hui. J’amène mon enfant à 8 h et je viens le chercher à 16 h.",
-    "",
   ],
   [
     "Un appel à l’étranger",
@@ -149,7 +135,6 @@ export const tempsJournee: Ecrit[] = [
     "Je t’appelle à midi chez moi. Chez toi, il est 13 h.",
     "Propose un début d’appel possible en donnant les deux heures locales. Dis à quelle heure l’appel finit chez ton ami.",
     "Je peux t’appeler à 17 h 30 chez moi. Chez toi, il est 18 h 30. On parle vingt minutes et on finit à 18 h 50 chez toi.",
-    "",
   ],
   [
     "Le programme de la ferme",
@@ -159,7 +144,6 @@ export const tempsJournee: Ecrit[] = [
     "Le matin, je nourris les poules. Le soir, je ferme la porte du poulailler.",
     "Décris ta journée à la ferme en quatre étapes avec « d’abord », « ensuite », « à midi » et « enfin ».",
     "D’abord, j’ouvre le poulailler à 7 h. Ensuite, je nourris les poules. À midi, je ramasse les œufs. Enfin, le soir, je ferme la porte quand toutes les poules sont là.",
-    "",
   ],
   [
     "Une commande de fleurs",
@@ -169,7 +153,6 @@ export const tempsJournee: Ecrit[] = [
     "Bonjour, pouvez-vous livrer les fleurs chez ma grand-mère le matin ?",
     "Choisis une des trois heures pour la livraison. Explique au fleuriste pourquoi les deux autres heures ne vont pas.",
     "Merci de livrer les fleurs à midi. À 10 h, ma grand-mère est dehors. À 14 h, elle dort.",
-    "",
   ],
   [
     "Le parc au fil du jour",
@@ -179,7 +162,6 @@ export const tempsJournee: Ecrit[] = [
     "Le matin, on court au parc. Le soir, les familles se promènent.",
     "Raconte les trois moments du parc sans écrire de chiffres. Donne les personnes et les activités.",
     "Tôt le matin, deux personnes courent. À midi, des employés mangent sur un banc. En début de soirée, une famille joue au ballon.",
-    "",
   ],
   [
     "Un repas après minuit",
@@ -189,7 +171,6 @@ export const tempsJournee: Ecrit[] = [
     "Je commence à dix heures du soir. Je fais une pause à minuit.",
     "Écris les deux lignes de l’agenda avec les jours. Place le début du travail, la pause et la fin au bon endroit.",
     "Lundi – début du travail à 22 h.\nMardi – pause à 0 h 30 et fin du travail à 6 h.",
-    "",
   ],
   [
     "Les deux parties de la balade",
@@ -199,7 +180,6 @@ export const tempsJournee: Ecrit[] = [
     "On marche jusqu’à midi. Puis on mange au bord du lac. Enfin, on rentre.",
     "Préviens le groupe que tu ne pars pas avec lui. Propose un lieu et une heure de rencontre juste avant le repas. Demande si tu peux rester jusqu’au départ.",
     "Je ne pars pas de la gare à 9 h. Je peux vous retrouver au lac à 11 h 45 pour manger à midi ? Je peux rester avec vous jusqu’à 13 h ?",
-    "",
   ],
   [
     "Des heures pour le silence",
@@ -209,7 +189,6 @@ export const tempsJournee: Ecrit[] = [
     "Le bébé dort de 13 h à 15 h. Faites moins de bruit, s’il vous plaît.",
     "Indique à ton frère quand il peut jouer. Explique ce qui limite le début et la fin de ce moment.",
     "Tu peux jouer de 15 h à 16 h 30. Avant 15 h, le bébé dort. À 16 h 30, j’ai mon cours en ligne.",
-    "",
   ],
   [
     "Une carte pour la radio",
@@ -219,7 +198,6 @@ export const tempsJournee: Ecrit[] = [
     "À midi, je mange dehors avec un collègue.",
     "Écris ton petit texte pour la radio. Garde la même heure et montre ce qui change entre la semaine et le week-end.",
     "Le mercredi à midi, je mange un sandwich devant l’atelier. Le dimanche à midi, je suis en famille. On prépare le repas ensemble.",
-    "",
   ],
   [
     "Les billets de la matinée",
@@ -229,7 +207,6 @@ export const tempsJournee: Ecrit[] = [
     "Je voudrais une place pour la séance de 10 h du matin.",
     "Écris à la personne qui vient avec toi. Explique le problème du matin et propose la bonne séance avec le nombre de places libres.",
     "À 10 h, il reste une seule place pour nous deux. Allons à la séance de 17 h. Il reste trois places en fin d’après-midi.",
-    "",
   ],
   [
     "La liste avant de fermer",
@@ -239,7 +216,6 @@ export const tempsJournee: Ecrit[] = [
     "D’abord, je range la caisse. Ensuite, je ferme la porte.",
     "Laisse le programme de fermeture à Zoé. Indique le moment, les deux tâches en même temps et le dernier geste ensemble.",
     "À 18 h, après le départ des clients, je range la caisse. Pendant ce temps, tu éteins les lumières. Enfin, vérifions ensemble la porte avant de partir.",
-    "",
   ],
   [
     "Le carnet d’une journée libre",

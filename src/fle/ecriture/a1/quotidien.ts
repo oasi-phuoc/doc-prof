@@ -9,7 +9,6 @@ export const quotidien: Ecrit[] = [
     "Avant la visite, je range la chambre et je fais le lit.",
     "Écris à ton frère. Répartis les tâches selon vos heures de présence et indique quand la chambre doit être prête.",
     "Dès 16 h, je range la chambre et je fais le lit. À ton retour à 17 h, tu peux passer l’aspirateur ? Tout doit être prêt pour 18 h.",
-    "",
   ],
   [
     "Le week-end au grand air",
@@ -19,7 +18,6 @@ export const quotidien: Ecrit[] = [
     "On va se promener après le repas de midi ce week-end ?",
     "Propose une sortie au parc avec des heures de début et de fin. Explique pourquoi le moment convient à toute la famille.",
     "On se lève tard le samedi. Allons au parc de 14 h à 14 h 30, après le repas. Maman peut marcher trente minutes et mon frère est libre pour le foot à 15 h.",
-    "",
   ],
   [
     "Le chemin des cours",
@@ -29,7 +27,6 @@ export const quotidien: Ecrit[] = [
     "Je vais toujours en cours à pied parce que l’école est près de chez moi.",
     "Décris les trois moyens de transport avec « souvent », « parfois » et « jamais ». Explique le rôle de la pluie.",
     "Je vais souvent en cours à pied. Parfois, je prends le bus quand il pleut. Je ne viens jamais en voiture.",
-    "",
   ],
   [
     "L’appel du dimanche",
@@ -39,7 +36,6 @@ export const quotidien: Ecrit[] = [
     "Je téléphone à mon père tous les dimanches.",
     "Propose à ton père de déplacer seulement l’heure de votre appel. Explique ce qui change cette semaine et ce qui reste pareil.",
     "Papa, on se téléphone toujours le dimanche à 18 h. Cette semaine, je travaille à 18 h. On garde dimanche et on s’appelle à 10 h du matin ?",
-    "",
   ],
   [
     "Le tour de l’aspirateur",
@@ -49,7 +45,6 @@ export const quotidien: Ecrit[] = [
     "Inès, je passe l’aspirateur le jeudi. Tu peux le faire pour moi cette semaine ?",
     "Propose un échange de tâches à Inès en donnant les deux jours. Montre pourquoi l’échange vous aide tous les deux.",
     "Tu as un rendez-vous mardi. Je peux faire ta vaisselle ce jour-là. Je rentre tard jeudi. Tu peux passer l’aspirateur à ma place jeudi ?",
-    "",
   ],
   [
     "Le linge de l’équipe",
@@ -59,7 +54,6 @@ export const quotidien: Ecrit[] = [
     "Après les matchs, je lave toujours les maillots dans le lave-linge du club.",
     "Préviens l’équipe du changement. Explique la panne et la solution. Dis quand les joueurs retrouvent les maillots.",
     "D’habitude, je lave les maillots au club. Aujourd’hui, le lave-linge est en panne. Mon voisin va les laver chez lui. Je les rapporte demain à l’entraînement.",
-    "",
   ],
   [
     "Le carnet de marche",
@@ -69,7 +63,6 @@ export const quotidien: Ecrit[] = [
     "Chaque soir, je marche vingt minutes.",
     "Présente les deux durées selon les jours de marche. Propose à ton amie de venir le bon jour et précise ce que tu fais dimanche.",
     "Je marche vingt minutes lundi, mercredi et vendredi. Samedi, je marche quarante minutes. Tu viens avec moi samedi ? Dimanche, je reste à la maison.",
-    "",
   ],
   [
     "Qui cuisine ce soir ?",
@@ -79,7 +72,6 @@ export const quotidien: Ecrit[] = [
     "Mon père cuisine souvent. Parfois, je prépare le repas.",
     "Propose à ton père un programme de cuisine pour les deux soirs. Explique chaque choix avec vos horaires.",
     "Papa, tu peux cuisiner lundi ? J’ai cours de 18 h à 20 h. Mardi, tu travailles le soir. Je rentre à 16 h et je prépare le repas.",
-    "",
   ],
   [
     "La radio pendant le ménage",
@@ -89,7 +81,6 @@ export const quotidien: Ecrit[] = [
     "J’écoute parfois la radio pendant le ménage. Je ne l’écoute jamais pendant mes devoirs.",
     "Explique tes habitudes au colocataire. Demande le silence maintenant et propose un moment pour écouter les informations ensemble.",
     "J’aime écouter la radio quand je fais le ménage. Pour mes devoirs, il me faut du silence. Tu peux éteindre la radio ? On écoute les informations ensemble après mes devoirs.",
-    "",
   ],
   [
     "Le pain du voisin",
@@ -99,7 +90,6 @@ export const quotidien: Ecrit[] = [
     "Chaque samedi, j’achète du pain pour mon voisin.",
     "Écris au voisin. Rappelle sa commande habituelle, explique le changement et demande son accord avant d’acheter.",
     "Je vous apporte d’habitude deux petits pains. Ce samedi, la boulangerie est fermée. Au magasin, il y a seulement du pain complet. Je vous en prends ?",
-    "",
   ],
   [
     "Un message sans sonnerie",
@@ -109,7 +99,6 @@ export const quotidien: Ecrit[] = [
     "Je ne réponds jamais en cours. Je te rappelle à midi.",
     "Prépare ton message d’absence. Donne les heures de cours et distingue le moment où tu lis les messages de celui où tu rappelles.",
     "Je suis en cours de 8 h à midi. Laissez-moi un message écrit. Je lis les messages à la pause de 10 h et je rappelle après midi.",
-    "",
   ],
   [
     "Les plantes du balcon",
@@ -119,7 +108,6 @@ export const quotidien: Ecrit[] = [
     "J’arrose les plantes le soir. Demain, je ne suis pas là. Tu peux les arroser pour moi ?",
     "Prépare les consignes de vendredi à dimanche. Distingue les fleurs du cactus et remercie ton amie.",
     "Merci pour ton aide ! Arrose les fleurs vendredi, samedi et dimanche soir. Pour le cactus, donne de l’eau seulement dimanche.",
-    "",
   ],
   [
     "Les gestes de la vaisselle",
@@ -129,7 +117,6 @@ export const quotidien: Ecrit[] = [
     "Après le repas, je lave les assiettes. Mon ami les sèche.",
     "Propose à Adam une autre façon de participer ce soir. Compare le partage habituel et le changement.",
     "Adam, d’habitude je lave les assiettes et tu les sèches. Ce soir, je fais les deux. Tu as mal à la main. Dis-moi seulement où ranger la vaisselle.",
-    "",
   ],
   [
     "Le rendez-vous avec les livres",
@@ -139,7 +126,6 @@ export const quotidien: Ecrit[] = [
     "J’emprunte un livre par mois. Je lis souvent dans le train.",
     "Donne une idée à ton amie à partir de tes trajets. Indique ce que tu fais dans le train et dans le bus et explique la différence.",
     "Dans le train, je lis souvent quelques pages. Je ne lis jamais dans le bus parce que le trajet est trop court. Essaie de lire pendant ton trajet en train.",
-    "",
   ],
   [
     "Un verre à chaque repas",
@@ -149,7 +135,6 @@ export const quotidien: Ecrit[] = [
     "Je bois toujours de l’eau à table. Parfois, je prends du thé après le repas.",
     "Réponds à l’enquête en trois lignes. Pour chaque boisson, précise sa fréquence. Fais une phrase négative pour le café.",
     "Je bois toujours de l’eau pendant les repas.\nJe bois parfois du thé après le repas.\nJe ne bois jamais de café.",
-    "",
   ],
   [
     "La sieste de grand-papa",
@@ -159,7 +144,6 @@ export const quotidien: Ecrit[] = [
     "Mon grand-père dort souvent sur le canapé après le repas.",
     "Écris à ta cousine. Explique pourquoi il vaut mieux changer l’heure. Trouve une heure entière entre le repos et la promenade.",
     "À 13 h 30, grand-papa dort souvent. Viens de 14 h à 15 h. Tu as une heure avec lui avant sa promenade de 15 h.",
-    "",
   ],
   [
     "Le verre à recycler",
@@ -169,7 +153,6 @@ export const quotidien: Ecrit[] = [
     "Je porte les bouteilles au point de collecte le vendredi. Tu viens avec moi ?",
     "Refuse le dimanche en donnant la raison. Propose au voisin ton moment habituel et une deuxième possibilité.",
     "Le point de collecte est fermé le dimanche. Je vais souvent déposer le verre le vendredi après le travail. On peut aussi y aller samedi matin.",
-    "",
   ],
   [
     "La musique de la cour",
@@ -179,7 +162,6 @@ export const quotidien: Ecrit[] = [
     "Je joue parfois de la guitare dans la cour. Tu veux venir écouter ?",
     "Propose de décaler ta séance une fois pour ta voisine. Compare les horaires et respecte l’heure de fin autorisée.",
     "Je joue souvent de 17 h à 17 h 30. Pour toi, je peux commencer à 17 h 30 aujourd’hui. Je finis à 18 h, comme le demande le règlement.",
-    "",
   ],
   [
     "Le lendemain du marché",
@@ -189,7 +171,6 @@ export const quotidien: Ecrit[] = [
     "Le mardi, je fais les courses. Le mercredi, je prépare la soupe de légumes.",
     "Propose de changer un geste de ta routine. Garde le jour du marché et explique ce que tu fais chaque soir pour manger plus vite mercredi.",
     "Le mardi, je vais au marché comme d’habitude. Mardi soir, je prépare la soupe. Mercredi, je rentre tard du cours. Je peux simplement réchauffer la soupe.",
-    "",
   ],
   [
     "Le groupe de conversation en ligne",
@@ -199,7 +180,6 @@ export const quotidien: Ecrit[] = [
     "Je participe deux fois par semaine. Je parle avec un camarade.",
     "Réponds au nouvel élève. Donne tes jours de présence, explique ton absence du mardi et pose au groupe une question pour l’aider.",
     "Je participe le lundi et le jeudi. Je ne viens jamais le mardi parce que je travaille. Qui peut parler français avec le nouvel élève le mardi ?",
-    "",
   ],
   [
     "Mettre la table à tour de rôle",
@@ -209,7 +189,6 @@ export const quotidien: Ecrit[] = [
     "Je mets toujours la table. On peut le faire à tour de rôle ?",
     "Demande à Yan de prendre deux jours fixes. Explique pourquoi et précise ce que tu gardes pour toi.",
     "Yan, tu peux mettre la table le lundi et le mercredi ? J’ai cours jusqu’à 19 h ces deux jours. Je mets la table les autres soirs.",
-    "",
   ],
   [
     "Les photos du mois",
@@ -219,7 +198,6 @@ export const quotidien: Ecrit[] = [
     "Je cuisine du riz aux légumes pour mes amis.",
     "Choisis la photo qui convient au club. Écris sa légende. Explique pourquoi les deux autres activités sont moins adaptées.",
     "À la patinoire, une fois par an ! Je choisis cette photo parce que je patine rarement. Je marche tous les jours et je cuisine souvent.",
-    "",
   ],
   [
     "Les courses sans voiture",
@@ -229,7 +207,6 @@ export const quotidien: Ecrit[] = [
     "Je vais au magasin à pied. Je ne prends jamais la voiture pour faire les courses.",
     "Réponds à ton voisin. Remercie-le et explique comment tu fais pour les petites courses et les achats lourds.",
     "Merci pour ta voiture ! Demain, je vais à pied parce que je prends seulement du pain. Pour les produits lourds, je commande une livraison une fois par mois.",
-    "",
   ],
   [
     "La maison avant les vacances",
@@ -239,7 +216,6 @@ export const quotidien: Ecrit[] = [
     "Je ferme toujours les fenêtres. Mon frère vérifie la porte.",
     "Explique à ton frère le changement de samedi. Précise sa tâche, les deux tiennes et vos heures de départ.",
     "D’habitude, tu fermes la porte. Samedi, tu pars à 9 h avec les sacs. Je vérifie les fenêtres et je ferme la porte avant de partir à 10 h.",
-    "",
   ],
   [
     "Mon petit changement de la semaine",
