@@ -2,6 +2,10 @@ import { readingBank } from '../lectures/bank'
 import { identite } from './a1/identite'
 import { nationalites } from './a1/nationalites'
 import { metiers } from './a1/metiers'
+import { famille } from './a1/famille'
+import { etatCivil } from './a1/etatCivil'
+import { parente } from './a1/parente'
+import { portrait } from './a1/portrait'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
@@ -19,6 +23,10 @@ const banks: Record<string, Ecrit[]> = {
   identite: fromReadings('identite', identite),
   nationalites: fromReadings('nationalites', nationalites),
   metiers: fromReadings('metiers', metiers),
+  'a1-l02': fromReadings('a1-l02', famille),
+  etatCivil,
+  parente,
+  portrait,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {

@@ -420,5 +420,27 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(new Set(draws).size,24,unit)
     assert.ok(!draws.includes(0) && draws.includes(24),unit)
   }
-  for (const unit of ['identite','nationalites','metiers']) assert.ok(writingBank(unit),unit)
+  for (const unit of ['identite','nationalites','metiers','a1-l02','etatCivil','parente','portrait']) assert.ok(writingBank(unit),unit)
+})
+
+test('Productions écrites · repérer les doublons après retrait des prénoms et nombres',()=>{
+  const titles = new Set(), seen = []
+  for (const unit of new Set(Object.values(subthemes).flat())) {
+    for (const [title,easy,advanced,task,,challenge] of writingBank(unit) ?? []) {
+      assert.ok(!titles.has(title),title)
+      titles.add(title)
+      for (const text of [easy+' '+task,advanced+' '+challenge]) {
+        const words = text.replace(/\p{Lu}\p{L}*|\d+/gu,'#').toLowerCase().match(/[\p{L}#]+/gu)
+        const triples = new Set(words.slice(2).map((_,i)=>words.slice(i,i+3).join(' ')))
+        for (const other of seen) {
+          if (other.title===title) continue
+          let common=0
+          for (const t of triples) if (other.triples.has(t)) common++
+          const similarity=2*common/(triples.size+other.triples.size)
+          assert.ok(similarity<.45,other.title+' / '+title+' · '+similarity)
+        }
+        seen.push({title,triples})
+      }
+    }
+  }
 })
