@@ -23,8 +23,8 @@ export function drawContent(lesson: Course, face: Face) {
   let transfer = first?.transfer ?? lesson.transfer
   let speakers = 'AB'
   if (draw && part === 'grammaire' && bank?.pairs) {
-    const test: Draw = { topic, exercise: 'text', avoir: false, seed: draw, selection: {} }
-    const rows = bank.practiceRows('text', false)
+    const test: Draw = { topic, exercise: 'text', avoir: false, seed: draw, selection: face.options.grammarRevision ? {grammarRevision:1} : {rows:[]} }
+    const rows = bank.practiceRows('text', false, test.selection)
     exercises = ordered(rows.map((_,i) => i), draw).slice(0, practice.length).map(i => bank.questionRow(test,i))
   }
   if (draw && (part === 'CE' || part === 'PO' || part === 'PE')) {

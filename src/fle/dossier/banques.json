@@ -1688,8 +1688,9 @@
     {"code": "K", "word": "le chargeur sans fil", "image": "/lib/images/grammaire/fle/parcours/a2-mot-chargeur.webp"},
     {"code": "L", "word": "le numéro d’urgence", "image": "/lib/images/grammaire/fle/lexique/ambulance.webp"},
     {"code": "M", "word": "la batterie", "image": "/lib/images/grammaire/fle/parcours/a2-mot-batterie.webp", "audio": "/lib/audio/vocabulaire/objets/batterie.mp3"},
-    {"code": "N", "word": "le SMS", "image": "/lib/images/tcf/qcm-audit/cfr/conversation-sms-sur-telephone-047a.webp", "audio": "/lib/audio/vocabulaire/technologie/sms.mp3"},
-    {"code": "O", "word": "la sonnerie", "image": "/lib/images/grammaire/theorie/source/lecture-sonnerie.webp", "audio": "/lib/audio/vocabulaire/ecole/sonnerie.mp3"}
+    {"code": "P", "word": "le routeur", "image": "/lib/images/vocabulaire/technologie/routeur.webp", "audio": "/lib/audio/vocabulaire/technologie/routeur.mp3"},
+    {"code": "O", "word": "la sonnerie", "image": "/lib/images/grammaire/theorie/source/lecture-sonnerie.webp", "audio": "/lib/audio/vocabulaire/ecole/sonnerie.mp3"},
+    {"code": "N", "word": "le SMS", "image": "/lib/images/tcf/qcm-audit/cfr/conversation-sms-sur-telephone-047a.webp", "audio": "/lib/audio/vocabulaire/technologie/sms.mp3"}
   ],
   "reportageA2": [
     {"code": "A", "word": "la journaliste", "image": "/lib/images/grammaire/fle/parcours/a2-mot-journaliste.webp", "audio": "/lib/audio/vocabulaire/actualite/journaliste.mp3"},
@@ -1936,7 +1937,7 @@
     {"code": "D", "word": "l’argile", "image": "/lib/images/vocabulaire/materiaux/argile.webp"},
     {"code": "E", "word": "la céramique", "image": "/lib/images/vocabulaire/materiaux/céramique.webp", "audio": "/lib/audio/vocabulaire/materiaux/céramique.mp3"},
     {"code": "F", "word": "l’éponge", "image": "/lib/images/vocabulaire/objets/éponge.webp", "audio": "/lib/audio/vocabulaire/objets/éponge.mp3"},
-    {"code": "G", "word": "l’eau", "image": "/lib/images/vocabulaire/boissons/eau.webp", "audio": "/lib/audio/vocabulaire/nourriture/eau.mp3"},
+    {"code": "P", "word": "le seau", "image": "/lib/images/vocabulaire/objets/seau.webp", "audio": "/lib/audio/vocabulaire/nourriture/seau.mp3"},
     {"code": "H", "word": "le pot", "image": "/lib/images/vocabulaire/objets/pot.webp"},
     {"code": "I", "word": "le tour", "image": "/lib/images/grammaire/fle/roles/poterieA2.webp", "audio": "/lib/audio/vocabulaire/objets/tour.mp3"},
     {"code": "J", "word": "le pichet", "image": "/lib/images/vocabulaire/cuisine/pichet.webp", "audio": "/lib/audio/vocabulaire/cuisine/pichet.mp3"},
@@ -1944,7 +1945,8 @@
     {"code": "L", "word": "le rouleau", "image": "/lib/images/vocabulaire/cuisine/rouleau.webp", "audio": "/lib/audio/vocabulaire/nourriture/rouleau.mp3"},
     {"code": "M", "word": "le four de potier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-four.webp"},
     {"code": "N", "word": "la soucoupe", "image": "/lib/images/vocabulaire/cuisine/soucoupe.webp", "audio": "/lib/audio/vocabulaire/cuisine/soucoupe.mp3"},
-    {"code": "O", "word": "la cruche", "image": "/lib/images/vocabulaire/boissons/carafe.webp", "audio": "/lib/audio/vocabulaire/objets/cruche.mp3"}
+    {"code": "O", "word": "la cruche", "image": "/lib/images/vocabulaire/boissons/carafe.webp", "audio": "/lib/audio/vocabulaire/objets/cruche.mp3"},
+    {"code": "G", "word": "l’eau", "image": "/lib/images/vocabulaire/boissons/eau.webp", "audio": "/lib/audio/vocabulaire/nourriture/eau.mp3"}
   ],
   "a2-l12": [
     {"code": "A", "word": "le pinceau", "image": "/lib/images/grammaire/fle/parcours/a2-mot-pinceau.webp", "audio": "/lib/audio/vocabulaire/nourriture/pinceau.mp3"},
@@ -2277,7 +2279,7 @@
     {"code": "C", "word": "l’imprimante", "image": "/lib/images/grammaire/fle/parcours/a2-mot-imprimante.webp", "audio": "/lib/audio/vocabulaire/objets/imprimante.mp3"},
     {"code": "D", "word": "l’agrafeuse", "image": "/lib/images/grammaire/fle/parcours/a2-mot-agrafeuse.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/agrafeuse.mp3"},
     {"code": "E", "word": "le courriel", "image": "/lib/images/grammaire/fle/lexique/courriel.webp", "note": "Mon e-mail est sara@example.org.", "clue": "sara@example.org"},
-    {"code": "F", "word": "le CV", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/cv-en-papier-162a.webp"},
+    {"code": "P", "word": "le disque dur", "image": "/lib/images/vocabulaire/technologie/disque-dur.webp", "audio": "/lib/audio/vocabulaire/technologie/disque-dur.mp3"},
     {"code": "G", "word": "la candidature", "image": "/lib/images/grammaire/fle/parcours/a2-l22.webp"},
     {"code": "H", "word": "l’ordinateur portable", "image": "/lib/images/grammaire/fle/lexique/ordinateur-portable.webp", "audio": "/lib/audio/vocabulaire/technologie/ordinateur-portable.mp3"},
     {"code": "I", "word": "le fichier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-dossier.webp"},
@@ -2286,7 +2288,8 @@
     {"code": "L", "word": "l’envoi", "image": "/lib/images/grammaire/fle/parcours/a2-mot-enveloppe.webp", "audio": "/lib/audio/vocabulaire/objets/envoi.mp3"},
     {"code": "M", "word": "la lettre de motivation", "image": "/lib/images/tcf/qcm-audit/extension573-lettre-motivation.webp"},
     {"code": "N", "word": "le papier", "image": "/lib/images/grammaire/fle/parcours/a2-mot-papier.webp", "audio": "/lib/audio/vocabulaire/ecole-bureau/papier.mp3"},
-    {"code": "O", "word": "la colle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-colle.webp"}
+    {"code": "O", "word": "la colle", "image": "/lib/images/grammaire/fle/parcours/a2-mot-colle.webp"},
+    {"code": "F", "word": "le CV", "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/cv-en-papier-162a.webp"}
   ],
   "a2-l22": [
     {"code": "A", "word": "la réceptionniste", "image": "/lib/images/grammaire/fle/parcours/a2-mot-receptionniste.webp", "audio": "/lib/audio/vocabulaire/logement/receptionniste.mp3"},

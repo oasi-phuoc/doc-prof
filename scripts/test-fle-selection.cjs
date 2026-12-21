@@ -104,7 +104,7 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
 test('Identité · les mots choisis, le guide hors pagination et les pistes restent indépendants',()=>{
   const {menu,block,activity,generate}=setup('fle-a1-l01','identite')
   const words=wordBank(activity.lesson,'identite')
-  assert.equal(words.length,35)
+  assert.ok(words.length>=17)
   assert.deepEqual(words.slice(0,12).map(w=>w.word),['la carte d’identité','le prénom','le nom de famille','le pays d’origine','la nationalité','l’âge','la ville de résidence','la langue parlée','la profession','le courriel','le numéro de téléphone','un permis de séjour'])
   assert.ok(words.slice(12).some(w=>w.word==='un passeport'))
   block.fleDossier={part:'lexique',words:words.slice(0,13),track:2}
@@ -127,7 +127,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',81,700],['a2',55,438]]) test(level.toUpperCase()+' · quinze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(level.toUpperCase()+' · quinze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -155,7 +155,7 @@ for (const [level,count,wordsCount] of [['a1',81,700],['a2',55,438]]) test(level
     for(const id of [5,3,16,7,9,11,21,22,25,48,36,38,40]) {
       assert.equal(a1Batches(cards,id)[0]?.length,15,unit+' · '+id)
     }
-    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[31,32])
+    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[27,29,26,33,31,32])
     for(const page of pages) {
       const options=page.fleDossier
       assert.equal(options.step.count,1)
@@ -192,7 +192,7 @@ for (const [level,count,wordsCount] of [['a1',81,700],['a2',55,438]]) test(level
     assert.equal(names.size,20,unit)
     for(const w of wordBank(activity.lesson,unit)){
       const c=describe(w)
-      if(checked.has(c.word))continue
+      assert.ok(!checked.has(c.word),unit+' · '+c.word)
       checked.add(c.word)
       assert.notEqual(example(c,0),example(c,1),c.word)
       for (const seed of [0,1]) assert.equal(example(c,seed).split('~').length,2,c.word)

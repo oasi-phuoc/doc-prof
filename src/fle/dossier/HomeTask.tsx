@@ -3,41 +3,6 @@ import { Answers } from './TaskAnswers'
 
 type TaskProps = { unit: HomeUnit, correction: boolean }
 
-function Plan() {
-  return <svg className="fd-plan" viewBox="0 0 540 325" role="img" aria-label="Plan d’un logement avec six zones numérotées">
-    <g fill="none" stroke="#304658" strokeWidth="3" strokeLinejoin="round">
-      {/* Jardin, clôture et pas japonais */}
-      <path fill="#e8f1dc" d="M8 8H532V317H8Z"/>
-      {[53, 135, 220].map(y => <g key={y}>
-        <circle cx="482" cy={y} r="26" fill="#c2dcaa"/><circle cx="482" cy={y} r="10"/>
-      </g>)}
-      <path d="M18 18H425V256H18Z" fill="#fff"/>
-      <path d="M172 18V100M172 133V256M18 148H108M140 148H172" strokeWidth="5"/>
-      {/* Lit, tables de nuit, baignoire et lavabo */}
-      <path d="M32 34H129V125H32Z" fill="#dceafa"/>
-      <path d="M61 34V125M37 43H55V71H37ZM37 87H55V115H37Z" fill="white"/>
-      <rect x="32" y="167" width="43" height="78" rx="18" fill="#d4edf2"/>
-      <circle cx="54" cy="178" r="4"/><ellipse cx="115" cy="231" rx="20" ry="12"/>
-      {/* Cuisine ouverte et coin repas */}
-      <path d="M190 19H424V117H391V53H190Z" fill="#e5eded"/>
-      <rect x="219" y="25" width="46" height="21" rx="6"/>
-      {[327, 343].map(x => <g key={x}><circle cx={x} cy="29" r="5"/><circle cx={x} cy="43" r="5"/></g>)}
-      <rect x="267" y="79" width="74" height="35" rx="7" fill="#f4e2c9"/>
-      <path d="M282 65h44v14h-44zM282 114h44v14h-44z"/>
-      {/* Canapé, table basse et porte-fenêtre */}
-      <rect x="200" y="174" width="105" height="54" rx="11" fill="#dae9f6"/>
-      <path d="M212 178v37h81v-37M252 178v37"/>
-      <rect x="329" y="175" width="52" height="40" rx="9" fill="#f4e2c9"/>
-      <path d="M266 256V305H422V256" fill="#edf1f4"/>
-      {Array.from({length: 10}, (_,i) => <path key={i} d={`M${275 + 15*i} 290v15`}/>)}
-      <path d="M266 290H422M300 254H385M300 260H385"/>
-    </g>
-    {[[144,53],[139,185],[200,85],[389,231],[343,276],[482,280]].map(([x,y],i) =>
-      <g key={i}><circle cx={x} cy={y} r="16" fill="#174d72"/>
-        <text x={x} y={y+6} textAnchor="middle" fill="white" fontSize="19" fontWeight="700">{i+1}</text></g>)}
-  </svg>
-}
-
 export function HomeTask({unit, correction}: TaskProps) {
   switch (unit) {
     case 'a1-l05': return <>
@@ -122,7 +87,7 @@ export function HomeTask({unit, correction}: TaskProps) {
     case 'a1-l04': return <>
       <h2>Je me repère sur un plan</h2>
       <p>Observe les meubles et les objets. Écris le nom de chaque endroit avec son article.</p>
-      <Plan/>
+      <img className="fd-plan" src="/lib/images/grammaire/fle/supports/plan-logement.webp" alt="Plan d’un logement avec six zones numérotées"/>
       <div className="fd-rooms">{['la chambre', 'la salle de bains', 'la cuisine', 'le salon', 'le balcon', 'le jardin'].map((room,i) =>
         <div key={room} className="fd-write">{i+1}. {correction && <b className="fd-key">{room}</b>}</div>)}</div>
       <Answers correction={correction} rows={[

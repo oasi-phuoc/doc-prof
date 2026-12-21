@@ -115,7 +115,7 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
   const exchanges = exercise === 'dialogue' && rows
     ? rows.map(i => questionRow(draw, i).slice(0, 2).join(' — ')).join(' — ')
     : ''
-  const prompts = rows ? practiceRows(exercise, avoir) : []
+  const prompts = rows ? practiceRows(exercise, avoir, selection) : []
   const label = exercise === 'words' ? 'Mot' : exercise === 'write' && !draw.accord ? 'Phrase' : 'Question'
   function renew() {
     const next = drawSelection(exercise, randomSeed(), {}, selection)
@@ -137,7 +137,7 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
         else onChange(drawSelection(exercise, randomSeed(), { id: key }))
       }, compact)}
     {!otherKey && <>
-      {rows && <RowFields rows={rows} prompts={prompts} label={label} compact={compact} onChange={next => onChange({ rows: next })}/>}
+      {rows && <RowFields rows={rows} prompts={prompts} label={label} compact={compact} onChange={next => onChange({ ...selection, rows: next })}/>}
       {exercise === 'spelling' && profile && <Listen key={id} text={spellingScript(nextPerson(profile))}/>}
       {selection.CO && <Listen key={id + '-' + stopMessage} text={message(id).text} onStart={() => {
         player.current?.pause()

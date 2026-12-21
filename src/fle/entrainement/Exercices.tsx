@@ -1,3 +1,4 @@
+import { libelleMot } from '../vocabulaire/articles'
 import type { ReactNode } from 'react'
 import { IllustratedClue } from '../dossier/WordCards'
 import { ordered } from '../dossier/worksheet'
@@ -62,7 +63,7 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
       return <figure key={i}><div>
         {imageOf(c,i)}
       </div>
-      {(id === 1 || id === 5) && <b>{c.word}</b>}
+      {(id === 1 || id === 5) && <b>{libelleMot(c.word)}</b>}
       {id === 8 && <span>{ordered([c.label,distractor.label],i+draw).map((label,j) =>
         <span key={j} className={correction && label === c.label ? 'ft-correct' : ''}>{j ? ' / ' : ''}{label}</span>)}</span>}
       {id === 10 && <span>{exact ? c.label : distractor.label}<br/>{key(exact ? 'Vrai' : 'Faux') || 'Vrai / Faux'}</span>}

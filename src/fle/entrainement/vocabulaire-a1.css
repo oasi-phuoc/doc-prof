@@ -54,6 +54,8 @@
   gap: 3mm;
 }
 .va-sheet .va-pictures:has(> figure:nth-child(10)) img { max-height: 29mm; }
+/* À partir de quatre rangées, réserver la place des légendes et du pied de page. */
+.va-sheet .va-pictures:has(> figure:nth-child(13)) img { max-height: 23mm; }
 
 /* Garder une ligne manuscrite sous chacune des phrases. */
 .va-sheet [data-format="36"] .va-row img { height: 11mm; }

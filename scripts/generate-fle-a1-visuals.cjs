@@ -105,7 +105,17 @@ function render({kind,text}) {
     if(!digital) box(80,7,40,15,4,teal,navy)
     box(6,17,188,86,16,navy)
     box(13,24,174,72,10,'#e2f4e9')
-    fontSize=label(digital?clock[text]:timer[text],59,164,68,52)
+    fontSize=label((digital?clock[text]:timer[text]) ?? text,59,164,68,52)
+  } else if(kind==='poids') {
+    box(38,7,124,11,5,teal,navy)
+    box(78,18,44,12,3,navy)
+    box(20,28,160,80,12,teal,navy)
+    box(29,37,142,62,8,paper,navy)
+    fontSize=label(text,67,132,52,34)
+  } else if(kind==='prix') {
+    box(7,21,186,78,12,'#ffedba',navy,3)
+    box(16,31,168,58,7,paper,teal,1.5)
+    fontSize=label(text,60,159,54,40)
   } else if(kind==='ville') {
     box(95,80,10,37,1,'#677686',navy)
     box(4,15,192,76,5,'white',red,5)
@@ -115,7 +125,7 @@ function render({kind,text}) {
     box(5,14,190,100,9,paper,navy)
     box(5,14,190,20,[8,8,0,0],red,navy)
     for(const x of [32,160]) box(x,4,8,19,4,navy)
-    fontSize=label(kind==='annees'?years[text]:text,72,177,73,42)
+    fontSize=label(kind==='annees'?(years[text]??text):text,72,177,73,42)
   } else if(kind==='badge') {
     box(4,21,192,88,9,'#edf7fb',teal,3)
     box(72,16,56,14,5,teal)
@@ -143,8 +153,7 @@ function render({kind,text}) {
   return {webp:canvas.toDataURL('image/webp',.95).split(',')[1],fontSize}
 }
 
-async function main() {
-  const jobs=supports()
+async function generate(jobs) {
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
   try {
     const page=await browser.newPage()
@@ -166,4 +175,5 @@ async function main() {
     console.log(jobs.size+' supports WebP, taille minimale '+minSize+' px sur 200 px de large')
   } finally {await browser.close()}
 }
-main().catch(err=>{console.error(err);process.exitCode=1})
+module.exports={generate}
+if(require.main===module) generate(supports()).catch(err=>{console.error(err);process.exitCode=1})

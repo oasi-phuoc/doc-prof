@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const {createHash} = require('node:crypto')
 const {root,load} = require('./gattegno-loader.cjs')
+const { libelleMot } = load(root + '/src/fle/vocabulaire/articles')
 const {courses} = load(root+'/src/grammaire/theory/fle/course')
 const {fleTypes} = load(root+'/src/fle/catalog')
 const {plan,unitFor,unitTitles,vocabulary,wordBank,chapter} = load(root+'/src/fle/dossier/parcours')
@@ -57,7 +58,9 @@ function verify(level, target) {
         if (w.parts.length) assert.equal(w.parts.join(''),w.bare.replaceAll(' ',''))
         assert.ok(w.audio,unit+' · '+w.label)
         if (level === 'A2') {
-          assert.equal(w.definite+w.bare,w.label)
+          assert.ok(w.audio,unit+' · '+w.label)
+          assert.equal(w.prefix+w.bare,w.label)
+          assert.equal(w.definite+w.bare,w.word)
         }
         if (w.audio) assert.ok(fs.existsSync(root+'/public'+w.audio),w.audio)
       }
@@ -68,7 +71,7 @@ function verify(level, target) {
       assert.equal((lexicon.match(/<audio /g) ?? []).length,1,unit)
       assert.ok(lexicon.includes('/?audio-fle='+unit+'.'),unit)
       assert.doesNotMatch(lexicon,/<figure>[^]*?fle-listen/)
-      for (const w of initial) assert.ok(lexicon.includes(w.word) && lexicon.includes(w.image),unit+' · '+w.word)
+      for (const w of initial) assert.ok(lexicon.includes(libelleMot(w.word)) && lexicon.includes(w.image),unit+' · '+w.word)
       // Contrôler aussi les pages ajoutées quand on dépasse les quinze mots de départ.
       for (const part of ['lexique','vocabulaire']) {
         const options = {part,words:bank}

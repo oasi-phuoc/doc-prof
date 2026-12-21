@@ -1,3 +1,4 @@
+import { libelleMot } from './articles'
 import { Photo } from './FamilyPicture'
 import * as Album from './Album'
 import * as Tenues from './Tenues'
@@ -10,12 +11,12 @@ import './famille.css'
 
 function FamilyWords() {
   return <>
-    <div className="fv-speaker"><Photo id="mila" /><p>Je m’appelle <b>Mila</b>. Voici ma famille.</p></div>
+    <div className="fv-speaker"><Photo id="mila" /><p>Je m’appelle <b>Mila</b>. Voici ma famille. <b>Une famille</b> peut être petite ou grande.</p></div>
     {generations.map(([label, , a, b]) => <section className="fv-generation" key={label}>
-      <h3>{label}</h3>
+      <h3>{label === "la sœur et le frère" ? "une sœur et un frère" : libelleMot(label)}</h3>
       {[a, b].map(id => <figure key={id}>
         <Photo id={id} />
-        <figcaption><b>{relatives[id][0]}</b><br/>{portraits[id]}</figcaption>
+        <figcaption><b>{libelleMot(relatives[id][0])}</b><br/>{portraits[id]}</figcaption>
       </figure>)}
     </section>)}
   </>
@@ -31,7 +32,7 @@ function Face({ numbered = false }: { numbered?: boolean }) {
       </g>)}
     </svg>
     {landmarks.map(({ label, line, left }, i) =>
-      <b key={label} className={left ? 'fv-left' : 'fv-right'} style={{ top: line + '%' }}>{numbered ? i + 1 : label}</b>)}
+      <b key={label} className={left ? 'fv-left' : 'fv-right'} style={{ top: line + '%' }}>{numbered ? i + 1 : libelleMot(label)}</b>)}
   </div>
 }
 
@@ -40,7 +41,7 @@ function FaceWords() {
     <Face />
     <div className="fv-features">
       {features.map(([id, label]) => <figure key={id}>
-        <Photo id={id} /><figcaption><b>{label}</b></figcaption>
+        <Photo id={id} /><figcaption><b>{libelleMot(label)}</b></figcaption>
       </figure>)}
     </div>
   </>
@@ -50,7 +51,7 @@ function StatusWords() {
   return <div className="fv-status">
     {statuses.map(([id, label, , sentence]) => <figure key={id}>
       <Photo id={id} />
-      <figcaption><b>{label}</b><p>{portraits[id]} · « {sentence} »</p></figcaption>
+      <figcaption><b>{libelleMot(label)}</b><p>{portraits[id]} · « {sentence} »</p></figcaption>
     </figure>)}
   </div>
 }
@@ -60,8 +61,8 @@ function Tree({ practice, correction }: Answers & { practice: boolean }) {
     return <figure>
       <Photo id={id} /><figcaption><b>{portraits[id]}</b>
         {id === 'mila' ? <span>moi</span> : practice
-          ? <Blank answer={relatives[id][0]} correction={correction} />
-          : <span>{relatives[id][0]}</span>}
+          ? <Blank answer={libelleMot(relatives[id][0])} correction={correction} />
+          : <span>{libelleMot(relatives[id][0])}</span>}
       </figcaption>
     </figure>
   }
@@ -92,7 +93,7 @@ function FamilySheet({ correction }: Answers) {
 function FamilyTree({ correction }: Answers) {
   return <>
     <p>Mila présente sa famille. Écris le lien de parenté sous chaque prénom. Utilise chaque mot une fois.</p>
-    <div className="fv-help">le père · la sœur · le grand-père · le frère · la mère · la grand-mère</div>
+    <div className="fv-help">un père · une sœur · un grand-père · un frère · une mère · une grand-mère</div>
     <Tree practice correction={correction} />
     <section className="fv-list">
       <h3>Qui parle ? Écris le prénom.</h3>
@@ -153,10 +154,10 @@ function MatchPortraits({ correction }: Answers) {
 function LabelFace({ correction }: Answers) {
   return <>
     <p>Regarde le portrait de Mila. Écris chaque mot à côté du bon numéro.</p>
-    <div className="fv-help">la bouche · le nez · les cheveux · le menton · l’oreille · l’œil</div>
+    <div className="fv-help">une bouche · un nez · des cheveux · un menton · une oreille · un œil</div>
     <Face numbered />
     <div className="fv-lines">{landmarks.map(({ label }, i) =>
-      <p key={label}><b>{i + 1}.</b> <Blank answer={label} correction={correction} /></p>)}</div>
+      <p key={label}><b>{i + 1}.</b> <Blank answer={libelleMot(label)} correction={correction} /></p>)}</div>
   </>
 }
 

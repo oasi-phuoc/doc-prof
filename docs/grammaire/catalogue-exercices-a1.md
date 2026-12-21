@@ -7,7 +7,7 @@ Les deux parcours suivent dix étapes, de la découverte au bilan. La fiche él�
 ## Préparer une fiche
 
 1. Dans **FLE A1**, choisir le thème et le sous-thème. Ouvrir **Parcours de vocabulaire** ou **Parcours de grammaire**. Si un dossier est déjà ouvert, revenir aux **Activités individuelles** pour retrouver les deux boutons.
-2. En vocabulaire, partir des **12 mots** proposés ou modifier **Nombre de mots** et les cartes. Le générateur recalcule les exercices possibles. **Rétablir le lexique** remet les douze mots de départ. La grammaire suit l’objectif du sous-thème, indépendamment de ce réglage.
+2. En vocabulaire, partir des **15 mots** proposés ou modifier **Nombre de mots** et les cartes. Le générateur recalcule les exercices possibles. **Rétablir le lexique** remet les quinze mots de départ. La grammaire suit l’objectif du sous-thème, indépendamment de ce réglage.
 3. Dans **Parcours**, garder **Toutes les activités compatibles** ou choisir une [séance proposée](#séances-proposées). Pour personnaliser la séance, ouvrir le compteur d’exercices, déplier une étape et cocher les consignes voulues.
 4. Régler **Aides**, générer les fiches et vérifier le corrigé avant d’imprimer. Un même format peut revenir sur plusieurs fiches pour couvrir les mots choisis.
 

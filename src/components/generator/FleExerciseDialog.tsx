@@ -1,3 +1,4 @@
+import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { readingBank, formats, formatNames } from '@/fle/lectures/bank'
 import { WordEditor } from '@/fle/dossier/Reglages'
@@ -55,8 +56,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     'vocabulaire-11': current.id==='vocabulaire-11' && block.fleDossier?.training?.help==='guide',
     'vocabulaire-36': current.id!=='vocabulaire-36' || block.fleDossier?.training?.help!=='autonome',
   })
-  const [counts,setCounts] = useState({CO:Number(current.skill === 'CO'),CE:Number(current.skill === 'CE'),
-    PO:Number(current.skill === 'PO'),PE:Number(current.skill === 'PE')})
   const hasReadings = !!readingBank(unit)
   const [format,setFormat] = useState<typeof formats[number]>()
   const [advanced,setAdvanced] = useState(!!block.fleDossier?.advanced)
@@ -64,6 +63,11 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     PO:comprehensionPicks(menu,block,'PO'), PE:comprehensionPicks(menu,block,'PE'),
     CO:comprehensionPicks(menu,block,'CO'), CE:comprehensionPicks(menu,block,'CE'),
   }))
+  const defaultCounts = {
+    CO:Math.min(1,banks.CO.length), CE:Math.min(1,banks.CE.length),
+    PO:Math.min(1,banks.PO.length), PE:Math.min(1,banks.PE.length),
+  }
+  const [counts,setCounts] = useState(defaultCounts)
   const [search,setSearch] = useState('')
   const filter = normalize(search.trim())
   const guide = items.find(i=>i.guide)
@@ -116,7 +120,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     </> : <>
     {lesson && <div className="fle-chosen">
       <button type="button" onClick={()=>setChoosing(true)}>Modifier les mots ({words.length})</button>
-      <span title={words.map(w=>w.word).join(' · ')}>{words.map(w=>w.word).join(' · ')}</span>
+      <span title={words.map(w=>libelleMot(w.word)).join(' · ')}>{words.map(w=>libelleMot(w.word)).join(' · ')}</span>
     </div>}
     {objectives && <label className="fle-pick-guide">
       <input type="checkbox" checked={checked.has(objectives.id)} onChange={e=>toggle([objectives],e.target.checked)}/>
@@ -194,7 +198,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             ['theorie','grammaire','bilan'].includes(item.id)) suggested.add(item.id)
         }
         setChecked(suggested)
-        setCounts({CO:1,CE:1,PO:1,PE:1})
+        setCounts(defaultCounts)
         setSearch('')
       }}>Proposer une fiche</button>}
       <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CE:0,PO:0,PE:0})}}>Tout décocher</button>

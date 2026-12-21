@@ -25,6 +25,7 @@ try {
   assert.equal(await dialog.locator('.fd-choices input:checked').count(),15)
   await dialog.getByRole('spinbutton',{name:'Nombre de mots'}).fill('12')
   await click('Choisir les exercices')
+  assert.deepEqual(await dialog.locator('.fle-pick-counts input').evaluateAll(inputs=>inputs.map(i=>Number(i.value))),[1,1,1,1])
   assert.equal(await dialog.locator('section[aria-label="Grammaire"] input:checked').count(),18)
   assert.ok(await dialog.getByRole('checkbox',{name:/Recopie chaque mot sous son image/}).isChecked())
   await click('Tout décocher')

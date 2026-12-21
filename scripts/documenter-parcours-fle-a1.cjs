@@ -3,9 +3,11 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses } = load(root + '/src/grammaire/theory/fle/course')
-const { unitTitles, vocabulary, wordBank } = load(root + '/src/fle/dossier/parcours')
+const { unitTitles, vocabulary, wordBank, wordsPerPage } = load(root + '/src/fle/dossier/parcours')
 const { objectives, trainingPlan } = load(root + '/src/fle/entrainement/plan')
 const { catalogue, presets } = load(root + '/src/fle/entrainement/catalogue')
+const { situationBanks } = load(root + '/src/fle/grammaire/banks')
+const { trainingCases } = load(root + '/src/fle/entrainement/Grammaire')
 const docs = root + '/docs/grammaire/'
 const output = docs + 'exercices-a1-par-sous-theme.md'
 const guide = fs.readFileSync(docs + 'catalogue-exercices-a1.md', 'utf8').split('\n')
@@ -47,8 +49,8 @@ const lines = [
   '# Exercices disponibles dans les 81 sous-thèmes A1', '',
   '[Les 67 consignes et leurs exemples corrigés](catalogue-exercices-a1.md) · [Guide de vocabulaire](vocabulaire-a1.md) · [Plan de grammaire](exercices-fle-a1.md)', '',
   '## Lire le tableau', '',
-  '**Vocabulaire** · Chaque colonne indique le nombre de formats disponibles sur 50 et les seuls numéros à écarter. Ainsi, **49 · sauf V30** signifie que tous les exercices sont proposés sauf les partitifs. La première sélection contient les 12 mots de départ. La seconde inclut tous les mots de révision. Modifier les cartes peut changer les résultats.', '',
-  '**Grammaire** · Les 17 formats G01 à G17 sont disponibles dans chaque sous-thème. La dernière colonne donne les deux transformations G11 et G12 avec leur corrigé dans l’ordre initial. Un nouveau tirage peut inverser les phrases. Lire la phrase de départ, appliquer le changement en gras, puis comparer avec la réponse après la flèche.', '',
+  '**Vocabulaire** · Chaque colonne indique le nombre de formats disponibles sur 50 et les seuls numéros à écarter. Ainsi, **49 · sauf V30** signifie que tous les exercices sont proposés sauf les partitifs. La première sélection contient les 15 mots de départ. La seconde inclut tous les mots de révision. Modifier les cartes peut changer les résultats.', '',
+  '**Grammaire** · Les 17 formats G01 à G17 sont disponibles dans chaque sous-thème. La dernière colonne donne les deux transformations G11 et G12 avec leur corrigé dans l’ordre initial. Un nouveau tirage change les situations. Lire la phrase de départ, appliquer le changement en gras, puis comparer avec la réponse après la flèche.', '',
   '## Accès par leçon', '',
 ]
 for (let i = 0; i < lessons.length; i += 6) {
@@ -58,20 +60,23 @@ for (let i = 0; i < lessons.length; i += 6) {
 const seen = new Set()
 for (const lesson of lessons) {
   lines.push('## A1.' + lesson.n, '', '**' + lesson.title + '**', '',
-    '| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |',
+    '| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |',
     '| --- | --- | --- | --- |')
   for (const [unit, title] of unitTitles('fle-' + lesson.id)) {
     assert.ok(!seen.has(unit), unit)
     seen.add(unit)
     const initial = vocabulary(lesson, unit)
     const bank = wordBank(lesson, unit)
-    assert.equal(initial.length, 12, title)
+    assert.equal(initial.length, wordsPerPage, title)
     assert.deepEqual(available(initial, 'grammaire'), new Set(grammar), title)
-    const {goal, changes} = objectives.get(unit)
-    assert.equal(changes.length, 2, title)
-    const examples = changes.map(([from, change, answer], i) =>
-      'G' + (11 + i) + ' · ' + from + ' (**' + change + '**) → ' + answer)
-    const cells = [title, summary(initial), bank.length + ' mots<br>' + summary(bank), [goal, ...examples].join('<br>')]
+    const {goal} = objectives.get(unit)
+    const situations = situationBanks.get(unit)
+    assert.ok(situations?.cases.length >= 50, unit)
+    const examples = [11,12].map(id => {
+      const [{ source,change,full }] = trainingCases(situations,0,id)
+      return 'G' + id + ' · ' + source + ' (**' + change + '**) → ' + full
+    })
+    const cells = [title, summary(initial), bank.length + ' mots<br>' + summary(bank), [goal+' · '+situations.cases.length+' situations', ...examples].join('<br>')]
     lines.push('| ' + cells.map(s => s.replaceAll('|', '\\|')).join(' | ') + ' |')
   }
   lines.push('')

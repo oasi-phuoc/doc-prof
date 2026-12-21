@@ -37,3 +37,7 @@
 .fd-preview-audio a { display:grid; place-items:center; width:30px; height:30px; color:#12554c; border-radius:50%; background:#e2f3ed; text-decoration:none; }
 .fd-preview-audio a > span::before { content:'▶'; }
 .fd-preview-audio a > span[data-playing]::before { content:'Ⅱ'; }
+.fd-group-download { grid-column:1/-1; margin-block:.5rem; }
+.fd-group-download button { width:100%; padding:.55rem; cursor:pointer; font-weight:600; color:inherit; border:1px solid #92a7bd80; border-radius:.5rem; }
+.fd-group-download button:disabled { cursor:wait; opacity:.65; }
+.fd-group-download [role=alert] { color:var(--danger,#a33128); }

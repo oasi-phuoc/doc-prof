@@ -3,23 +3,6 @@ import { Answers } from './TaskAnswers'
 import './invitations.css'
 
 const times = [[8, 15], [2, 30], [5, 10], [9, 45]] as const
-const ticks = Array.from({ length: 60 }, (_, i) => i)
-
-function Clock({ hour, minute, index }: { hour: number, minute: number, index: number }) {
-  return <svg viewBox="0 0 140 140" role="img" aria-label={'Horloge ' + (index + 1)}>
-    <circle cx="70" cy="70" r="68" fill="white" stroke="#283444" strokeWidth="2"/>
-    {ticks.map(i => <g key={i} transform={`rotate(${6*i} 70 70)`}>
-      <path d={i % 5 ? 'M70 5v3' : 'M70 4v7'} stroke="#36475a" strokeWidth={i % 5 ? 1 : 2}/>
-      {i%5 === 0 && <text x="70" y="24" textAnchor="middle" fontSize="14" fontWeight="bold"
-        transform={`rotate(${-6*i} 70 19)`} fill="#182838">{i / 5 || 12}</text>}
-    </g>)}
-    <g strokeLinecap="round">
-      <path d="M70 70V28" stroke="#9c4614" strokeWidth="2.5" transform={`rotate(${minute*6} 70 70)`}/>
-      <path d="M70 70V41" stroke="#164d7c" strokeWidth="5" transform={`rotate(${hour*30+minute/2} 70 70)`}/>
-    </g>
-    <circle cx="70" cy="70" r="3.5" fill="#243240"/>
-  </svg>
-}
 
 export function InvitationTask({unit, correction}: {unit: InvitationUnit, correction: boolean}) {
   switch (unit) {
@@ -47,7 +30,7 @@ export function InvitationTask({unit, correction}: {unit: InvitationUnit, correc
         <p><b className="fd-minute">Grande aiguille orange</b> · Pars de 12 et compte de 5 en 5. Sur le 12, il y a zéro minute.</p></div>
       <p>Écris l’heure et les minutes sous chaque cadran.</p>
       <div className="fd-clocks">{times.map(([hour,minute],index) =>
-        <figure key={hour}><Clock hour={hour} minute={minute} index={index}/>
+        <figure key={hour}><img src={`/lib/images/grammaire/fle/supports/horloge-${hour}h${minute}.webp`} alt={'Horloge ' + (index + 1)}/>
           <figcaption>{index + 1}. {correction ? <b className="fd-key">{hour} h {minute}</b> : '_____ h _____'}</figcaption>
         </figure>)}</div>
       <Answers correction={correction} rows={[

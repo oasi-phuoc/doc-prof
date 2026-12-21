@@ -1,0 +1,70 @@
+import { shortSeries } from './lecons'
+import { culture } from './culture'
+import { town } from './ville'
+import { trip } from './voyage'
+import { health } from './sante'
+import { anatomy } from './corps'
+import { food } from './table'
+import { shopping } from './achats'
+import { persons } from './personnes'
+import { home } from './maison'
+import { daily } from './journee'
+import { school, times } from './temps'
+import { instructions } from './actions'
+
+export const a1Banks = [
+  ...persons,
+  ...home,
+  ...daily,
+  ...school,
+  ...times,
+  ...shopping,
+  ...food,
+  ...anatomy,
+  ...health,
+  ...trip,
+  ...town,
+  ...culture,
+  ...instructions,
+]
+
+const byUnit = new Map([...a1Banks, ...shortSeries].map((bank) => [bank.unit, bank]))
+const units: Record<string, string> = {
+  'a1-l01-1': 'etreA1',
+  'a1-l01-2': 'avoirA1',
+  nationalites: 'nationalites',
+  metiers: 'metiers',
+  'a1-l02': 'a1-l02',
+  'a1-l03': 'buffet',
+  'a1-l03-2': 'a1-l03',
+  'a1-l04': 'logements',
+  'a1-l05': 'reparateurs',
+  'a1-l05-2': 'a1-l05',
+  'a1-l05-3': 'pannes',
+  'a1-l06': 'a1-l06',
+  'a1-l07': 'inscription',
+  'a1-l08': 'rituels',
+  'a1-l09': 'a1-l09',
+  'a1-l10': 'a1-l10',
+  'a1-l11': 'partitifsA1',
+  'a1-l11-2': 'a1-l11',
+  'a1-l12': 'marche',
+  'a1-l13': 'a1-l13',
+  'a1-l14': 'a1-l14',
+  'a1-l15': 'a1-l15',
+  'a1-l16': 'a1-l16',
+  'a1-l17': 'a1-l17',
+  'a1-l18': 'paysages',
+  'a1-l19': 'faireA1',
+  'a1-l19-2': 'a1-l19',
+  'a1-l20': 'a1-l20',
+  'a1-l21': 'portrait',
+  'a1-l22': 'dateInvitation',
+  'a1-l22-2': 'heureInvitation',
+  'a1-l23': 'monCorps',
+  'a1-l24': 'meteo',
+}
+
+export function a1Lesson(sheet: string) {
+  return byUnit.get(units[sheet] ?? units[sheet.replace(/-1$/, '')])
+}

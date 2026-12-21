@@ -234,11 +234,9 @@
       "gram-ex-famille-co-theme:A1:gram-co-famille-piste024",
       "gram-ex-famille-co-theme:A1:gram-co-famille-piste025",
       "gram-ex-famille-co-theme:A1:gram-co-famille-piste026",
-      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste227",
       "gram-ex-famille-co-theme:A1:tcf-edito-csc-027-2",
       "gram-ex-famille-co-theme:A1:tcf-edito-csc-027-4",
-      "gram-ex-famille-co-theme:A1:gram-co-bonjour-a12-043",
-      "gram-ex-f7-co-theme:A1:gram-co-communication-progressive-a1-053"
+      "gram-ex-famille-co-theme:A1:gram-co-bonjour-a12-043"
     ],
     "CE": [
       "gram-ex-famille-fam-photo:A1:famille-fam-photo-album",
@@ -346,7 +344,6 @@
       "gram-ex-c2-curriculum-p:A1:gram-ex-c2-curriculum-p-a1-25"
     ],
     "PE": [
-      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-rendezvous",
       "gram-ex-modaux-communication-pe:A1:modaux-a1-production-027",
       "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-ordinateur-lent",
       "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-telephone"
@@ -399,7 +396,6 @@
       "gram-ex-re-oir-co-theme:A1:gram-co-bonjour-a12-100"
     ],
     "CE": [
-      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-inscriptions",
       "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-01",
       "gram-ex-e1-communication-ce:A1:gram-ex-e1-communication-ce-a1-accueil",
       "gram-ex-c3-curriculum-bonjour-a12-l7:A1:gram-ex-c3-curriculum-bonjour-a12-l7-1"
@@ -414,7 +410,6 @@
     "PE": [
       "gram-ex-a1-formulaire:A1:a1-formulaire-cours-francais",
       "gram-ex-b2-ecrire:A1:b2-a1-production-001",
-      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-cours-matin",
       "gram-ex-modaux-communication-pe:A1:modaux-a1-production-043",
       "gram-ex-f7-curriculum-e:A1:gram-ex-f7-curriculum-e-a1-carte-perdue"
     ]
@@ -424,11 +419,7 @@
       "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste083",
       "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste089",
       "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste090",
-      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste091",
-      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste092",
-      "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste093",
       "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste229",
-      "gram-ex-co-quotidien-co-theme:A1:gram-co-bonjour-a12-001",
       "gram-ex-co-quotidien-co-theme:A1:gram-co-bonjour-a12-010",
       "gram-ex-futur-proche-co-theme:A1:gram-co-bonjour-a12-064",
       "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-052"
@@ -649,8 +640,6 @@
       "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste138",
       "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste144",
       "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste145",
-      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste146",
-      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste147",
       "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste148",
       "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste231",
       "gram-ex-f11-co-theme:A1:gram-co-bonjour-a12-030",
@@ -762,7 +751,6 @@
       "gram-ex-aller-destination-co-theme:A1:gram-co-bonjour-a12-084"
     ],
     "CE": [
-      "gram-ex-e2-communication-ce:A1:gram-ex-e2-communication-ce-a1-train",
       "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-09",
       "gram-ex-famille-fam-email:A1:famille-fam-email-train",
       "gram-ex-e2-communication-ce:A1:word-horaires-annonces-gare-105"
@@ -775,7 +763,6 @@
       "gram-ex-e5-curriculum-p:A1:gram-ex-e5-curriculum-p-a1-train"
     ],
     "PE": [
-      "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-train",
       "gram-ex-e2-communication-pe:A1:gram-ex-e2-communication-pe-a1-arrivee",
       "gram-ex-modaux-communication-pe:A1:modaux-a1-production-022",
       "gram-ex-c3-question-quel-response:A1:gram-ex-c3-question-quel-response-a1-23"
@@ -857,7 +844,6 @@
     ],
     "CE": [
       "gram-ex-d1-communication-ce:A1:gram-ex-d1-communication-ce-a1-sortie-escalade",
-      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-04",
       "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-16",
       "gram-ex-d1-communication-ce:A1:gram-ex-d1-communication-ce-a1-invitation"
     ],
@@ -1568,10 +1554,13 @@
   },
   "a1-l21": {
     "CO": [
-      "gram-ex-famille-co-theme:A1:gram-co-famille-piste023"
+      "gram-ex-famille-co-theme:A1:gram-co-famille-piste023",
+      "gram-ex-a1-co-theme:A1:gram-co-presenter-piste227",
+      "gram-ex-f7-co-theme:A1:gram-co-communication-progressive-a1-053"
     ],
     "CE": [
-      "gram-ex-description-physique-communication-ce:A1:gram-ex-description-physique-communication-ce-a1-cours-coiffure"
+      "gram-ex-description-physique-communication-ce:A1:gram-ex-description-physique-communication-ce-a1-cours-coiffure",
+      "gram-ex-description-physique-communication-ce:A1:gram-ex-description-physique-communication-ce-a1-accueil-atelier"
     ],
     "PO": [
       "gram-ex-description-physique-communication-po:A1:gram-ex-description-physique-communication-po-a1-ana-cheveux-longueur",
@@ -1590,8 +1579,7 @@
     "PE": [
       "gram-ex-description-physique-communication-pe:A1:gram-ex-description-physique-communication-pe-a1-ana-cheveux-longueur",
       "gram-ex-description-physique-communication-pe:A1:gram-ex-description-physique-communication-pe-a1-ana-cheveux-couleur",
-      "gram-ex-description-physique-communication-pe:A1:gram-ex-description-physique-communication-pe-a1-ana-cheveux-texture",
-      "gram-ex-description-physique-communication-pe:A1:gram-ex-description-physique-communication-pe-a1-nadia-visage"
+      "gram-ex-description-physique-communication-pe:A1:gram-ex-description-physique-communication-pe-a1-ana-cheveux-texture"
     ]
   },
   "a1-l22": {
@@ -1625,10 +1613,12 @@
   },
   "a1-l23": {
     "CO": [
-      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste146"
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste146",
+      "gram-ex-co-medecin-co-theme:A1:gram-co-medecin-piste147"
     ],
     "CE": [
-      "gram-ex-d2-curriculum-quotidien:A1:gram-ex-d2-curriculum-quotidien-4"
+      "gram-ex-d2-curriculum-quotidien:A1:gram-ex-d2-curriculum-quotidien-4",
+      "gram-ex-f3-communication-ce:A1:gram-ex-f3-communication-ce-a1-place"
     ],
     "PO": [
       "gram-ex-d2-curriculum-p:A1:gram-po-d2-08",
@@ -1645,8 +1635,8 @@
       "gram-ex-co-sport-co-theme:A1:gram-co-sport-piste212"
     ],
     "CE": [
-      "gram-ex-a1-ce-texte:A1:achats-pluie",
-      "gram-ex-a1-ce-texte:A1:achats-parapluie"
+      "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-04",
+      "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-13"
     ],
     "PO": [
       "gram-ex-f4-curriculum-p:A1:gram-ex-f4-curriculum-p-a1-soleil-parc",
@@ -1663,7 +1653,9 @@
       "gram-ex-f4-curriculum-p:A1:gram-ex-f4-curriculum-p-a1-chaud-ville"
     ],
     "PE": [
-      "gram-ex-futur-proche-communication-pe:A1:gram-ex-futur-proche-communication-pe-a1-parapluie-hall"
+      "gram-ex-futur-proche-communication-pe:A1:gram-ex-futur-proche-communication-pe-a1-parapluie-hall",
+      "gram-ex-c2-question-open-response:A1:gram-ex-c2-question-open-response-a1-18",
+      "gram-ex-c2-question-open-response:A1:gram-ex-c2-question-open-response-a1-19"
     ]
   }
 }

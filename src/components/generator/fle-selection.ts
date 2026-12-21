@@ -83,6 +83,8 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const base = defaultPage(domain)
   const byId = new Map(menu.items.map(item=>[item.id,item]))
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
+  // Toutes les présentations de la même banque se partagent un tirage sans remise.
+  const grammarDraw = randomSeed()
   const task = (i:number)=>byId.get(selected[i]?.id)?.options?.training
   return selected.flatMap(({id,key,track,advanced,scenario,aid,format},index)=>{
     const item = byId.get(id)
@@ -93,6 +95,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       else patch.fleVocabulary = {...patch.fleVocabulary,unit:menu.unit,lexiconGroup}
     }
     const training = patch.fleDossier?.training
+    if (patch.fleDossier?.grammarRevision) patch.fleDossier.draw = grammarDraw
     if (training?.sequence) {
       if (aid != null) training.help = aid ? 'guide' : 'autonome'
       const current = training.ids![0]

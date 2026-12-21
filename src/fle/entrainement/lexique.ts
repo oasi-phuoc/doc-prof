@@ -1,3 +1,4 @@
+import { feminine, libelleMot } from '../vocabulaire/articles'
 import type { Word } from '../dossier/parcours'
 import { accordEntries } from '../enchante/accords'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
@@ -36,7 +37,6 @@ const pairs = [
     return { masculine, feminine }
   }),
 ]
-const feminine = new Set(('adresse affiche aiguille ambassade annonce annulation argile arène assurance aube auberge autorisation eau encyclopédie entreprise entrée excursion huile hélice infection infusion usine église épargne épicerie éponge équipe attestation imprimante assiette étagère étiquette addition île orange aubergine agrafeuse allergie année amie épaule invitation enveloppe électricienne ampoule horloge école université écharpe omelette oreille infirmière ambulance ordonnance arrivée avenue autoroute escale armoire averse escalade exposition aquarelle actrice Italie Espagne Allemagne Algérie Inde Ukraine Albanie Autriche Érythrée Irlande Éthiopie').split(' '))
 const either = new Set(['artiste','enfant','élève','urgentiste','collègues','après-midi'])
 const mass = new Set('eau bruit silence colle satin coton nylon plastique dentelle viande mayonnaise moutarde ketchup thon huile ail vinaigre sel poivre sang shampoing argile céramique gouache vaisselle miel fromage bois givre grêle colle papier raisin peinture neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire','thé','chocolat chaud','citronnade','limonade']))
 const noNumber = new Set(['amour','colère','crépuscule','minuit','recyclage','presse','épargne','respiration','concentration','salsa','calme','matériel','monnaie','pâtes','lunettes','ciseaux','lecture','couture','jardinage','tricot','bricolage','photographie','cyclisme','gymnastique','boxe','hockey','basketball','rugby','karaté','parents','grands-parents','toilettes','lunettes de soleil','devoirs','béquilles','midi','poste','mairie','toux','grippe','fièvre','nausée','douane','sécurité','natation','tennis','escalade','yoga','football','judo','patinage','ciel couvert'])
@@ -87,7 +87,7 @@ export function describe(w: Word) {
   const country = countries.find(e => e.word === w.word)
   const entry = meanings.get(w.word)
   const known = country || entry
-  const label = w.word.split(' / ')[0]
+  const label = libelleMot(w.word).split(' / ')[0]
   const prefix = known && label !== 'une heure' && label.match(/^(?:l’|(?:le|la|les|un|une|des) )/)?.[0] || ''
   const bare = label.slice(prefix.length)
   const many = prefix === 'les ' || prefix === 'des '

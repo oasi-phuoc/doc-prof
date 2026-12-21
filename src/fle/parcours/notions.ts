@@ -24,8 +24,8 @@ export const gestures = [
   ['Je tends', 'la', 'jambe'], ['Je plie', 'le', 'genou'], ['Je pose', 'le', 'pied'],
   ['Je tourne', 'la', 'tête'], ['Je montre', 'le', 'cou'], ['Je hausse', 'l’', 'épaule'],
   ['Je rentre', 'le', 'ventre'], ['Je plie', 'le', 'coude'], ['Je tourne', 'le', 'poignet'],
-  ['Je lève', 'le', 'doigt'], ['Je montre', 'la', 'cheville'], ['Je ferme', 'les', 'yeux'],
-  ['Je touche', 'le', 'nez'], ['J’ouvre', 'la', 'bouche'], ['Je montre', 'l’', 'oreille'],
+  ['Je lève', 'le', 'doigt'], ['Je montre', 'la', 'cheville'], ['J’ouvre', 'les', 'yeux'],
+  ['Je montre', 'le', 'nez'], ['J’ouvre', 'la', 'bouche'], ['Je montre', 'l’', 'oreille'],
   ['Je gonfle', 'la', 'joue'], ['Je baisse', 'le', 'menton'],
 ] as const
 export const gesture = (i: number) => {
@@ -53,7 +53,7 @@ const clock = [
 const portrait = [
   ...profiles.map(([name, pronoun, size]) => [name + ' mesure ' + (size.startsWith('grand') ? '1,95 m' : '1,50 m') + '. ' + (pronoun === 'elle' ? 'Elle' : 'Il') + ' est …',
     size, pronoun === 'elle' ? size.slice(0, -1) : size + 'e', size + 's', 'Avec « elle », on dit « grande » ou « petite ». Avec « il », « grand » ou « petit ».']),
-  ...profiles.map(([name, , , length]) => [name + ' a les cheveux …', length, length.slice(0,-1), length.slice(0,-1) + 'e', 'Cheveux est au pluriel. Ajoute un s.']),
+  ...profiles.map(([name, , , length]) => ['Sur ce portrait, ' + name + ' a les cheveux …', length, length.slice(0,-1), length.slice(0,-1) + 'e', 'Cheveux est au pluriel. Ajoute un s.']),
   ...profiles.map(([name, , , , hair]) => [name + ' a les cheveux ' + hair + ' et les épaules …', 'larges', 'large', 'largement', 'L’adjectif « larges » décrit les deux épaules.']),
   ...profiles.map(([name, , , , hair]) => [name + ' … les cheveux ' + hair + '.', 'a', 'est', 'ont', 'Pour les cheveux, on utilise « avoir ».']),
   ...profiles.map(([name]) => [name + ' … mince.', 'est', 'a', 'sont', 'Pour décrire la silhouette, on utilise « être ».']),
@@ -68,7 +68,7 @@ const body = [
 ]
 const forecast = cities.flatMap((city, i) => [
   ['À ' + city + ', il … ' + (i + 5) + ' degrés.', 'fait', 'a', 'est', 'On donne la température avec « il fait ».'],
-  ['À ' + city + ', il … du vent.', 'y a', 'fait', 'est', 'On dit « il y a du vent ».'],
+  ['Ce soir, à ' + city + ', il … du vent.', 'y a', 'fait', 'est', 'On dit « il y a du vent ».'],
   ['À ' + city + ', il … ce matin.', 'pleut', 'pluie', 'pluvieux', 'On dit « il pleut ».'],
   ['À ' + city + ', le ciel … couvert.', 'est', 'a', 'fait', 'On dit « le ciel est couvert ».'],
   ['Cet hiver, à ' + city + ', il … souvent.', 'neige', 'neiger', 'neigeux', 'On dit « il neige ».'],

@@ -67,7 +67,7 @@
   "a1-l20": ["le cinéma", "le musée", "le chanteur", "la danseuse"],
   "musees": ["la peinture", "le photographe", "les billets de spectacle", "la scène", "le théâtre"],
   "lieuxCulturels": ["le festival", "le concert", "l’exposition", "la visite guidée", "le spectacle", "les billets de spectacle", "le parc", "la musique"],
-  "artistes": ["un pianiste", "une violoniste", "l’orchestre", "la guitare", "le groupe de rock", "la scène"],
+  "artistes": ["un pianiste", "le concert", "l’orchestre", "la guitare", "le groupe de rock", "la scène"],
   "adresse": ["la maison", "l’immeuble"],
   "a1-l04": ["le bureau"],
   "a1-l05": ["le mixeur", "le climatiseur"],

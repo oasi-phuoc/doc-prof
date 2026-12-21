@@ -1,3 +1,4 @@
+import { libelleMot } from './articles'
 import { objectImage, outfits, type ObjectWord, type Outfit } from './famille-cartes'
 import { Photo } from './FamilyPicture'
 import { Blank, type Answers } from './Blank'
@@ -7,8 +8,8 @@ export function Grid({ group, hide = false }: { group: Outfit; hide?: boolean })
   const words = Object.keys(outfits[group]) as ObjectWord[]
   return <div className={'fv-objects' + (hide ? ' fv-small' : '')}>
     {words.map((word, i) => <figure key={word}>
-      <img src={objectImage(word)} alt={hide ? '' : word}/>
-      <figcaption><b>{hide ? letters[i] : word}</b></figcaption>
+      <img src={objectImage(word)} alt={hide ? '' : libelleMot(word)}/>
+      <figcaption><b>{hide ? letters[i] : libelleMot(word)}</b></figcaption>
     </figure>)}
   </div>
 }

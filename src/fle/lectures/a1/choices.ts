@@ -69,6 +69,35 @@ const drawings:Record<string,string> = {
   'sous le canapé':'telecommande-canape', 'dans le sac':'telecommande-sac',
   'assise':'assise', 'debout':'debout', 'couchée':'couchee',
 }
+// Une même réponse peut décrire plusieurs situations (« En face » dans le train
+// ou dans la rue). Associer le dessin au document et au libellé avant le mélange.
+const scenes:Record<string,Record<string,string>> = {
+  'Que fait Paco quand Hugo dit son nom ?': {
+    'Il lève les oreilles.':'paco-oreilles', 'Il se cache.':'paco-cache', 'Il entre dans la pharmacie.':'paco-pharmacie',
+  },
+  'Où Tom est-il assis par rapport à la dame ?': {
+    'En face.':'train-face', 'À côté.':'train-cote', 'Derrière.':'train-derriere',
+  },
+  'Que fait Bongo si le voisin lui dit « viens » en français ?': {
+    'Il reste assis.':'chien-assis', 'Il court.':'chien-course', 'Il aboie.':'chien-aboie',
+  },
+  'Que font les deux hommes à midi ?': {
+    'Ils mangent ensemble.':'alpage-repas', 'Ils dorment.':'alpage-sieste', 'Ils ouvrent la barrière.':'alpage-barriere',
+  },
+  'Que font les passagers pour Lausanne ?': {
+    'Ils restent assis.':'voyageurs-assis', 'Ils descendent.':'voyageurs-descendent', 'Ils prennent un bus.':'voyageurs-bus',
+  },
+  'Que doit-elle apporter pour faire l’essai ?': {
+    'Trois balles.':'jonglage-balles', 'Un gant.':'jonglage-gant', 'Deux billets.':'jonglage-billets',
+  },
+  'Quelle table Anna réserve-t-elle ?': {
+    'La table ronde du fond.':'table-ronde', 'La grande table carrée.':'table-carree', 'La table de la terrasse.':'table-terrasse',
+  },
+  'Comment est le parapluie retrouvé ?': {
+    'Sec.':'parapluie-jaune', 'Mouillé.':'parapluie-mouille', 'Cassé.':'parapluie-casse',
+  },
+}
+
 const signs:Record<string,string> = {
   'le jaune':'jaune', 'le vert':'vert', 'le bleu':'bleu',
   'deux':'2', 'un':'1', 'trois':'3', 'cinq':'5',
@@ -80,7 +109,10 @@ const folder='/lib/images/grammaire/fle/lectures/a1/'
 const label=(text:string)=>text.replace(/\.$/,'')
 function extra(prompt:string,text:string) {
   const key=label(text).toLowerCase()
-  // La même position désigne aussi un ticket dans une autre lecture.
+  if (prompt==='Où le serveur retrouve-t-il le dernier ticket ?') {
+    const ticket:Record<string,string>={'dans sa poche':'poche','sur la table':'table','dans la caisse':'caisse'}
+    if (ticket[key]) return folder+'ticket-'+ticket[key]+'.webp'
+  }
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
   const file=objects[key]
@@ -110,6 +142,9 @@ function supportKind(prompt:string,values:string[]) {
 // Une carte par libellé et par usage. La permutation des choix n’intervient
 // jamais dans le nom du fichier ni dans la présentation de la bonne réponse.
 export function a1Visuals(prompt:string,values:string[]) {
+  const scene=scenes[prompt]
+  if (scene && values.every(value=>scene[value]))
+    return {images:values.map(value=>folder+scene[value]+'.webp')}
   const nouns=values.map(text=>picture(text) ?? picture(plain(text)) ?? picture('le '+plain(text)) ?? picture('la '+plain(text)))
   const complete=(paths:(string|undefined)[])=>paths.every(Boolean) && new Set(paths).size===values.length
   if (complete(nouns)) return {images:nouns}

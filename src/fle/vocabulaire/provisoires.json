@@ -1,0 +1,6369 @@
+{
+  "clips": {
+    "couturière": {
+      "text": "couturière",
+      "src": "/lib/audio/vocabulaire/fle/f47e4fe22ae829d0.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le prénom": {
+      "text": "le prénom",
+      "src": "/lib/audio/vocabulaire/fle/63e258fdeab7f032.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le nom de famille": {
+      "text": "le nom de famille",
+      "src": "/lib/audio/vocabulaire/fle/00774084d4d1494b.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pays d’origine": {
+      "text": "le pays d’origine",
+      "src": "/lib/audio/vocabulaire/fle/aedd208bfbaeff6a.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la nationalité": {
+      "text": "la nationalité",
+      "src": "/lib/audio/vocabulaire/fle/18bb0986fc866198.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la ville de résidence": {
+      "text": "la ville de résidence",
+      "src": "/lib/audio/vocabulaire/fle/4e67aaab3799d089.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la langue parlée": {
+      "text": "la langue parlée",
+      "src": "/lib/audio/vocabulaire/fle/6c559c3c862da0b8.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la profession": {
+      "text": "la profession",
+      "src": "/lib/audio/vocabulaire/fle/aaa764a753b42273.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le numéro de téléphone": {
+      "text": "le numéro de téléphone",
+      "src": "/lib/audio/vocabulaire/fle/dc77b7b8c2ca7e93.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le mariage": {
+      "text": "le mariage",
+      "src": "/lib/audio/vocabulaire/fle/af09610ef3f4cf3c.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la marraine": {
+      "text": "la marraine",
+      "src": "/lib/audio/vocabulaire/fle/883a27c06826a223.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bonhomme de neige": {
+      "text": "le bonhomme de neige",
+      "src": "/lib/audio/vocabulaire/fle/4d03c71b448ac6b1.mp3",
+      "credits": 20,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la carte postale": {
+      "text": "la carte postale",
+      "src": "/lib/audio/vocabulaire/fle/b33380f9940e3110.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la serviette en papier": {
+      "text": "la serviette en papier",
+      "src": "/lib/audio/vocabulaire/fle/d0894603662f5bb3.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le numéro de rue": {
+      "text": "le numéro de rue",
+      "src": "/lib/audio/vocabulaire/fle/e34da73be5076e05.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la villa": {
+      "text": "la villa",
+      "src": "/lib/audio/vocabulaire/fle/14d55499a19177ce.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la cave à vélos": {
+      "text": "la cave à vélos",
+      "src": "/lib/audio/vocabulaire/fle/84e340a5911762f6.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la façade": {
+      "text": "la façade",
+      "src": "/lib/audio/vocabulaire/fle/9054f82338ba3a03.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le hall": {
+      "text": "le hall !",
+      "src": "/lib/audio/vocabulaire/fle/03961a84db4501e8.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le digicode": {
+      "text": "le digicode",
+      "src": "/lib/audio/vocabulaire/fle/06a1d4032cacc8aa.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le silence": {
+      "text": "le silence",
+      "src": "/lib/audio/vocabulaire/fle/26d0eb88a8e78a0c.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sourire": {
+      "text": "le sourire",
+      "src": "/lib/audio/vocabulaire/fle/a39e4013c40b8224.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la colère": {
+      "text": "la colère",
+      "src": "/lib/audio/vocabulaire/fle/54455cb745bfe14f.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la serpillière": {
+      "text": "la serpillière",
+      "src": "/lib/audio/vocabulaire/fle/571759c718dee47b.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "écouter": {
+      "text": "écouter",
+      "src": "/lib/audio/vocabulaire/fle/de9eddb01809c332.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pause": {
+      "text": "la pause",
+      "src": "/lib/audio/vocabulaire/fle/10b2e034b96412eb.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le cours de français": {
+      "text": "le cours de français",
+      "src": "/lib/audio/vocabulaire/fle/2630b54beeedef44.mp3",
+      "credits": 20,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la récréation": {
+      "text": "la récréation",
+      "src": "/lib/audio/vocabulaire/fle/68316d168f27387e.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la leçon": {
+      "text": "La leçon.",
+      "src": "/lib/audio/vocabulaire/fle/014cee2d6ac0875f.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la rentrée": {
+      "text": "la rentrée",
+      "src": "/lib/audio/vocabulaire/fle/b888a480f36e4b1e.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le laboratoire": {
+      "text": "le laboratoire",
+      "src": "/lib/audio/vocabulaire/fle/629a1f0f2f3339d1.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le préau": {
+      "text": "le préau",
+      "src": "/lib/audio/vocabulaire/fle/6fa61b10830fd866.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la carte de bibliothèque": {
+      "text": "la carte de bibliothèque",
+      "src": "/lib/audio/vocabulaire/fle/1824faef73b8e414.mp3",
+      "credits": 24,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le lever du soleil": {
+      "text": "le lever du soleil",
+      "src": "/lib/audio/vocabulaire/fle/c3c74d6a49fb3466.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le coucher du soleil": {
+      "text": "le coucher du soleil",
+      "src": "/lib/audio/vocabulaire/fle/5f96aba8b934b6fc.mp3",
+      "credits": 20,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le crépuscule": {
+      "text": "le crépuscule",
+      "src": "/lib/audio/vocabulaire/fle/8b7a0910ce80744a.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "faire du vélo": {
+      "text": "faire du vélo",
+      "src": "/lib/audio/vocabulaire/fle/78433cf1a5d86a7f.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "content": {
+      "text": "content",
+      "src": "/lib/audio/vocabulaire/fle/e1e97843a3fa1d6d.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pause-café": {
+      "text": "la pause-café",
+      "src": "/lib/audio/vocabulaire/fle/d5228cfdc9ae304d.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la discussion": {
+      "text": "la discussion",
+      "src": "/lib/audio/vocabulaire/fle/5c78ec2a902ba16c.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’atelier": {
+      "text": "l’atelier",
+      "src": "/lib/audio/vocabulaire/fle/4fe5575d34b645cd.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les soldes": {
+      "text": "les soldes",
+      "src": "/lib/audio/vocabulaire/fle/942761c41daf82a2.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la valisette": {
+      "text": "la valisette",
+      "src": "/lib/audio/vocabulaire/fle/3ae059c19e0287d1.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la broche": {
+      "text": "la broche",
+      "src": "/lib/audio/vocabulaire/fle/72ae95a568fa3e69.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la sacoche": {
+      "text": "la sacoche",
+      "src": "/lib/audio/vocabulaire/fle/8a3e61049dc2faf9.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pochette de soirée": {
+      "text": "la pochette de soirée",
+      "src": "/lib/audio/vocabulaire/fle/f280395a60b110ab.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la soupe de légumes": {
+      "text": "la soupe de légumes",
+      "src": "/lib/audio/vocabulaire/fle/f778c476a36d052e.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pain de mie": {
+      "text": "le pain de mie",
+      "src": "/lib/audio/vocabulaire/fle/ba46ac4534f27cb3.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chausson aux pommes": {
+      "text": "le chausson aux pommes",
+      "src": "/lib/audio/vocabulaire/fle/37036b39475ad95e.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la nuque": {
+      "text": "la nuque",
+      "src": "/lib/audio/vocabulaire/fle/c49fe9062a724a44.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’assurance": {
+      "text": "l’assurance",
+      "src": "/lib/audio/vocabulaire/fle/2bc4c521161b436a.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le cabinet médical": {
+      "text": "le cabinet médical",
+      "src": "/lib/audio/vocabulaire/fle/bde675cfa521e4da.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’appel": {
+      "text": "l’appel",
+      "src": "/lib/audio/vocabulaire/fle/70a78aa267169592.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le message": {
+      "text": "le message",
+      "src": "/lib/audio/vocabulaire/fle/4ce3f9343ff12759.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la date": {
+      "text": "la date",
+      "src": "/lib/audio/vocabulaire/fle/7ebe91d5b2c73b9e.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le carnet de santé": {
+      "text": "le carnet de santé",
+      "src": "/lib/audio/vocabulaire/fle/de72e393b522cf99.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la secrétaire médicale": {
+      "text": "la secrétaire médicale",
+      "src": "/lib/audio/vocabulaire/fle/9f94ef5d2b63273e.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’annulation": {
+      "text": "l’annulation",
+      "src": "/lib/audio/vocabulaire/fle/116ff7e28cb5d78e.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la chambre d’hôpital": {
+      "text": "la chambre d’hôpital",
+      "src": "/lib/audio/vocabulaire/fle/ec8aff4c437839cb.mp3",
+      "credits": 20,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le lit médicalisé": {
+      "text": "le lit médicalisé",
+      "src": "/lib/audio/vocabulaire/fle/b96ed2b2549cd440.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les urgences": {
+      "text": "les urgences",
+      "src": "/lib/audio/vocabulaire/fle/842d7cc357658338.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la clinique": {
+      "text": "la clinique",
+      "src": "/lib/audio/vocabulaire/fle/fa6e6617b5a6e3e8.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le laboratoire d’analyses": {
+      "text": "le laboratoire d’analyses",
+      "src": "/lib/audio/vocabulaire/fle/3846ace036f1cd97.mp3",
+      "credits": 25,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la maternité": {
+      "text": "la maternité",
+      "src": "/lib/audio/vocabulaire/fle/d6ce40c6097a619f.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’accueil": {
+      "text": "l’accueil",
+      "src": "/lib/audio/vocabulaire/fle/c445c693de63ae5c.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le service de pédiatrie": {
+      "text": "le service de pédiatrie",
+      "src": "/lib/audio/vocabulaire/fle/25874b41cf04e340.mp3",
+      "credits": 23,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chèque": {
+      "text": "le chèque",
+      "src": "/lib/audio/vocabulaire/fle/45bbf339b7cb3241.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le paiement": {
+      "text": "le paiement",
+      "src": "/lib/audio/vocabulaire/fle/b1ff81e8a83c32df.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les gouttes": {
+      "text": "les gouttes",
+      "src": "/lib/audio/vocabulaire/fle/81a7a18d70637b77.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la trousse de toilette": {
+      "text": "la trousse de toilette",
+      "src": "/lib/audio/vocabulaire/fle/d7b603879be6fd90.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bandage": {
+      "text": "le bandage",
+      "src": "/lib/audio/vocabulaire/fle/1bc66add78b170f4.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la plaie": {
+      "text": "la plaie",
+      "src": "/lib/audio/vocabulaire/fle/011df04b24d30717.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la croix verte": {
+      "text": "la croix verte",
+      "src": "/lib/audio/vocabulaire/fle/554d6704851c1881.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’affiche": {
+      "text": "l’affiche",
+      "src": "/lib/audio/vocabulaire/fle/47bdeb43e2d7499c.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le numéro d’urgence": {
+      "text": "le numéro d’urgence",
+      "src": "/lib/audio/vocabulaire/fle/7c9440a96ed6f320.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la garde de nuit": {
+      "text": "la garde de nuit",
+      "src": "/lib/audio/vocabulaire/fle/b7893132fd892107.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la file d’attente": {
+      "text": "la file d’attente",
+      "src": "/lib/audio/vocabulaire/fle/27a8809faa929ce9.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le terminus": {
+      "text": "le terminus",
+      "src": "/lib/audio/vocabulaire/fle/79b77256c9d488dd.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le plan du réseau": {
+      "text": "le plan du réseau",
+      "src": "/lib/audio/vocabulaire/fle/09c0efdc8802d5b2.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le tableau des départs": {
+      "text": "le tableau des départs",
+      "src": "/lib/audio/vocabulaire/fle/fff96be1edb7f561.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le parcmètre": {
+      "text": "le parcmètre",
+      "src": "/lib/audio/vocabulaire/fle/1c3fe33a792af53f.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le siège": {
+      "text": "le siège",
+      "src": "/lib/audio/vocabulaire/fle/f839026bd9ed4118.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la carte routière": {
+      "text": "la carte routière",
+      "src": "/lib/audio/vocabulaire/fle/4df4a6f875bcf72a.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la gare routière": {
+      "text": "la gare routière",
+      "src": "/lib/audio/vocabulaire/fle/b2a5a98e1d44e961.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le passager": {
+      "text": "le passager",
+      "src": "/lib/audio/vocabulaire/fle/8ecd689b6144e8fb.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la tour de contrôle": {
+      "text": "la tour de contrôle",
+      "src": "/lib/audio/vocabulaire/fle/60aa34adfc5b424b.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sac de voyage": {
+      "text": "le sac de voyage",
+      "src": "/lib/audio/vocabulaire/fle/92ffec7b39760c57.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le tapis roulant": {
+      "text": "le tapis roulant",
+      "src": "/lib/audio/vocabulaire/fle/9f7d4e5e7e783ee3.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bagage à main": {
+      "text": "le bagage à main",
+      "src": "/lib/audio/vocabulaire/fle/eeda6b3a375480fe.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’autorisation": {
+      "text": "l’autorisation",
+      "src": "/lib/audio/vocabulaire/fle/28d291ea5ff43ed3.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le document": {
+      "text": "le document",
+      "src": "/lib/audio/vocabulaire/fle/2b5c6768fef38701.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le certificat": {
+      "text": "le certificat",
+      "src": "/lib/audio/vocabulaire/fle/7e4403aed605501c.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’ambassade": {
+      "text": "l’ambassade",
+      "src": "/lib/audio/vocabulaire/fle/0fa4cfa08a4ce281.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le billet d’avion": {
+      "text": "le billet d’avion",
+      "src": "/lib/audio/vocabulaire/fle/1c4223ab8a9f64dc.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’adresse": {
+      "text": "l’adresse",
+      "src": "/lib/audio/vocabulaire/fle/d4b81cc729fddef9.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la date de naissance": {
+      "text": "la date de naissance",
+      "src": "/lib/audio/vocabulaire/fle/eb51d8ddb2f90d32.mp3",
+      "credits": 20,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pochette": {
+      "text": "la pochette",
+      "src": "/lib/audio/vocabulaire/fle/aefb189192a72caf.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le contrôle": {
+      "text": "le contrôle",
+      "src": "/lib/audio/vocabulaire/fle/17e0bde55ec15116.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la clé de chambre": {
+      "text": "la clé de chambre",
+      "src": "/lib/audio/vocabulaire/fle/dc73d98c48adad5b.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la nuitée": {
+      "text": "la nuitée",
+      "src": "/lib/audio/vocabulaire/fle/b9065ecf8f18918f.mp3",
+      "credits": 52,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la salle de douche": {
+      "text": "la salle de douche",
+      "src": "/lib/audio/vocabulaire/fle/1ec65da4b0465eb4.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le minibar": {
+      "text": "le minibar",
+      "src": "/lib/audio/vocabulaire/fle/436cc1080a04a001.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le personnel": {
+      "text": "le personnel",
+      "src": "/lib/audio/vocabulaire/fle/a6522574ad3f1251.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la climatisation": {
+      "text": "la climatisation",
+      "src": "/lib/audio/vocabulaire/fle/44a4b993ddd04e8b.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la suite": {
+      "text": "la suite",
+      "src": "/lib/audio/vocabulaire/fle/2894289fe81cf275.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’auberge": {
+      "text": "l’auberge",
+      "src": "/lib/audio/vocabulaire/fle/a089c801ca076afb.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la piscine couverte": {
+      "text": "la piscine couverte",
+      "src": "/lib/audio/vocabulaire/fle/da15f7e2a55449b3.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’excursion": {
+      "text": "l’excursion",
+      "src": "/lib/audio/vocabulaire/fle/1afdc7562ed5f5aa.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le micro": {
+      "text": "le micro",
+      "src": "/lib/audio/vocabulaire/fle/4f70bb0623a02191.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le haut-parleur": {
+      "text": "le haut-parleur",
+      "src": "/lib/audio/vocabulaire/fle/7c6f0d95542b0778.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la salle de concert": {
+      "text": "la salle de concert",
+      "src": "/lib/audio/vocabulaire/fle/42b466d6348c386b.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la patinoire": {
+      "text": "la patinoire",
+      "src": "/lib/audio/vocabulaire/fle/85ead8114b7d8233.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la place de spectacle": {
+      "text": "la place de spectacle",
+      "src": "/lib/audio/vocabulaire/fle/11806795458b1b46.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le port": {
+      "text": "le port",
+      "src": "/lib/audio/vocabulaire/fle/cf6b6361501d56ce.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le guitariste": {
+      "text": "le guitariste",
+      "src": "/lib/audio/vocabulaire/fle/5873891228bf3cc5.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sculpteur": {
+      "text": "le sculpteur",
+      "src": "/lib/audio/vocabulaire/fle/f39bbc12057325dc.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le réalisateur": {
+      "text": "le réalisateur",
+      "src": "/lib/audio/vocabulaire/fle/71101308e57c58dd.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le passage à niveau": {
+      "text": "le passage à niveau",
+      "src": "/lib/audio/vocabulaire/fle/02d6cd6e4a4778d4.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’aire de repos": {
+      "text": "l’aire de repos",
+      "src": "/lib/audio/vocabulaire/fle/ba9e144b83975b7e.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chariot de courses": {
+      "text": "le chariot de courses",
+      "src": "/lib/audio/vocabulaire/fle/ca9c964d32787136.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le terminal de paiement": {
+      "text": "le terminal de paiement",
+      "src": "/lib/audio/vocabulaire/fle/6a908711a07abca0.mp3",
+      "credits": 23,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le code secret": {
+      "text": "le code secret",
+      "src": "/lib/audio/vocabulaire/fle/99f8e3928f8bd90b.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le ruban adhésif": {
+      "text": "le ruban adhésif",
+      "src": "/lib/audio/vocabulaire/fle/b066f7817f035a60.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la livraison": {
+      "text": "la livraison",
+      "src": "/lib/audio/vocabulaire/fle/d107de945a02ddc3.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le code postal": {
+      "text": "le code postal",
+      "src": "/lib/audio/vocabulaire/fle/d9b40f5fac9f3c25.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la garantie": {
+      "text": "la garantie",
+      "src": "/lib/audio/vocabulaire/fle/88e7b36f9000b4da.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la réparation": {
+      "text": "la réparation",
+      "src": "/lib/audio/vocabulaire/fle/efea469ffb1fc188.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pièce détachée": {
+      "text": "la pièce détachée",
+      "src": "/lib/audio/vocabulaire/fle/b84ab3bcf37c908d.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le remboursement": {
+      "text": "le remboursement",
+      "src": "/lib/audio/vocabulaire/fle/aea8ac9264d71500.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le permis de conduire": {
+      "text": "le permis de conduire",
+      "src": "/lib/audio/vocabulaire/fle/8be018c46496be83.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la remorque": {
+      "text": "la remorque",
+      "src": "/lib/audio/vocabulaire/fle/d94c1cb6723a4722.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le contrat de location": {
+      "text": "le contrat de location",
+      "src": "/lib/audio/vocabulaire/fle/9eeee645a0c543e3.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la régie": {
+      "text": "la régie",
+      "src": "/lib/audio/vocabulaire/fle/48793ad47bf64768.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le propriétaire": {
+      "text": "le propriétaire",
+      "src": "/lib/audio/vocabulaire/fle/c2c21d72462416a1.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le locataire": {
+      "text": "le locataire",
+      "src": "/lib/audio/vocabulaire/fle/6193ecdebefa501b.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bail": {
+      "text": "le bail",
+      "src": "/lib/audio/vocabulaire/fle/9296541ac6c35680.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’annonce": {
+      "text": "l’annonce",
+      "src": "/lib/audio/vocabulaire/fle/6dbf09b018dfd236.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le compte": {
+      "text": "le compte",
+      "src": "/lib/audio/vocabulaire/fle/770ebea7b97f936e.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le virement": {
+      "text": "le virement",
+      "src": "/lib/audio/vocabulaire/fle/d958f7453c97fa8f.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le guichet automatique": {
+      "text": "le guichet automatique",
+      "src": "/lib/audio/vocabulaire/fle/b8a242591dbeae76.mp3",
+      "credits": 22,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le relevé": {
+      "text": "le relevé",
+      "src": "/lib/audio/vocabulaire/fle/843bae43009f6808.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le retrait": {
+      "text": "le retrait",
+      "src": "/lib/audio/vocabulaire/fle/a965e8acb19c396b.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le crédit": {
+      "text": "le crédit",
+      "src": "/lib/audio/vocabulaire/fle/28aba205bfe45370.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le conseiller": {
+      "text": "le conseiller",
+      "src": "/lib/audio/vocabulaire/fle/621eaedeb63ce9fe.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’épargne": {
+      "text": "l’épargne",
+      "src": "/lib/audio/vocabulaire/fle/8ab8e10d9dcee818.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’abonnement": {
+      "text": "l’abonnement",
+      "src": "/lib/audio/vocabulaire/fle/935a830b7bcff4d4.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le forfait": {
+      "text": "le forfait",
+      "src": "/lib/audio/vocabulaire/fle/6556586652cebce6.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la connexion": {
+      "text": "la connexion",
+      "src": "/lib/audio/vocabulaire/fle/857eccbcab80dc4d.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chargeur sans fil": {
+      "text": "le chargeur sans fil",
+      "src": "/lib/audio/vocabulaire/fle/443ab2baa04345b4.mp3",
+      "credits": 20,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le reportage": {
+      "text": "le reportage",
+      "src": "/lib/audio/vocabulaire/fle/98e0f61bea0b5126.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le micro-trottoir": {
+      "text": "le micro-trottoir",
+      "src": "/lib/audio/vocabulaire/fle/ef12e3645bac3d30.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la presse": {
+      "text": "la presse",
+      "src": "/lib/audio/vocabulaire/fle/ac4054901041aac4.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la galerie": {
+      "text": "la galerie",
+      "src": "/lib/audio/vocabulaire/fle/cf4472705ea5fc00.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le comité": {
+      "text": "le comité",
+      "src": "/lib/audio/vocabulaire/fle/840280daaf0905ef.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la réponse": {
+      "text": "la réponse",
+      "src": "/lib/audio/vocabulaire/fle/e875f1091b5cbe09.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bénévole": {
+      "text": "le bénévole",
+      "src": "/lib/audio/vocabulaire/fle/4e178893d520ea81.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pas": {
+      "text": "le pas",
+      "src": "/lib/audio/vocabulaire/fle/ce9dec8c6375d324.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la salsa": {
+      "text": "la salsa",
+      "src": "/lib/audio/vocabulaire/fle/9f7d348b3b0d9c97.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la chaussure de danse": {
+      "text": "la chaussure de danse",
+      "src": "/lib/audio/vocabulaire/fle/9056ca19747f11b4.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la conversation": {
+      "text": "la conversation",
+      "src": "/lib/audio/vocabulaire/fle/2fc27477d5510552.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les confettis": {
+      "text": "les confettis",
+      "src": "/lib/audio/vocabulaire/fle/0403b56265f20ae4.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la salle de réunion": {
+      "text": "la salle de réunion",
+      "src": "/lib/audio/vocabulaire/fle/8fd1e9faa30ced6a.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le micro sans fil": {
+      "text": "le micro sans fil",
+      "src": "/lib/audio/vocabulaire/fle/1f9d8947d7a455bd.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le vestiaire": {
+      "text": "le vestiaire",
+      "src": "/lib/audio/vocabulaire/fle/f02e3c5d5c5c4467.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la capacité": {
+      "text": "la capacité",
+      "src": "/lib/audio/vocabulaire/fle/87ad44ca83773ef8.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la bande dessinée": {
+      "text": "la bande dessinée",
+      "src": "/lib/audio/vocabulaire/fle/8abced2a00052cd5.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le marque-page": {
+      "text": "le marque-page",
+      "src": "/lib/audio/vocabulaire/fle/0fd6be353545358c.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la vente": {
+      "text": "la vente",
+      "src": "/lib/audio/vocabulaire/fle/7a254004996910f0.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la couverture de bébé": {
+      "text": "la couverture de bébé",
+      "src": "/lib/audio/vocabulaire/fle/1ca39d2872f1e073.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la vaisselle": {
+      "text": "la vaisselle",
+      "src": "/lib/audio/vocabulaire/fle/baa085f9c1f72f47.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le carton de livres": {
+      "text": "le carton de livres",
+      "src": "/lib/audio/vocabulaire/fle/26d0f78e9aa0c7e9.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le plat du jour": {
+      "text": "le plat du jour",
+      "src": "/lib/audio/vocabulaire/fle/051e728d4236a7cb.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la poterie": {
+      "text": "la poterie",
+      "src": "/lib/audio/vocabulaire/fle/71276942b81d901e.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le four de potier": {
+      "text": "le four de potier",
+      "src": "/lib/audio/vocabulaire/fle/a431dcd5d1bcd60a.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le jogging": {
+      "text": "le jogging",
+      "src": "/lib/audio/vocabulaire/fle/bb6642f8fab449ee.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le souffle": {
+      "text": "le souffle",
+      "src": "/lib/audio/vocabulaire/fle/0da44119ee6be219.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le coureur": {
+      "text": "le coureur",
+      "src": "/lib/audio/vocabulaire/fle/4113e7d017ee0b49.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le loyer": {
+      "text": "le loyer",
+      "src": "/lib/audio/vocabulaire/fle/d35230ec1621b3c8.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le garage à vélos": {
+      "text": "le garage à vélos",
+      "src": "/lib/audio/vocabulaire/fle/2cc30454a6b2c762.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les charges": {
+      "text": "les charges",
+      "src": "/lib/audio/vocabulaire/fle/8b0b43f97cdbff3f.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la durée": {
+      "text": "la durée",
+      "src": "/lib/audio/vocabulaire/fle/d05cbb5fd2731abd.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la respiration": {
+      "text": "la respiration",
+      "src": "/lib/audio/vocabulaire/fle/8adada69205469f5.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le fauteuil de bureau": {
+      "text": "le fauteuil de bureau",
+      "src": "/lib/audio/vocabulaire/fle/657b326db8e36599.mp3",
+      "credits": 21,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le paravent": {
+      "text": "le paravent",
+      "src": "/lib/audio/vocabulaire/fle/621439f533256aae.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le canapé-lit": {
+      "text": "le canapé-lit",
+      "src": "/lib/audio/vocabulaire/fle/8c46954f91fc43cb.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la concentration": {
+      "text": "la concentration",
+      "src": "/lib/audio/vocabulaire/fle/53a60f5cc1ff216e.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le poste de travail": {
+      "text": "le poste de travail",
+      "src": "/lib/audio/vocabulaire/fle/bbe380cb31d7edca.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la couturière": {
+      "text": "la couturière",
+      "src": "/lib/audio/vocabulaire/fle/99380e4396259544.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le métier": {
+      "text": "le métier",
+      "src": "/lib/audio/vocabulaire/fle/98b96661067c764c.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le contrat": {
+      "text": "le contrat",
+      "src": "/lib/audio/vocabulaire/fle/b2eb3ac67173fe40.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le stage": {
+      "text": "le stage",
+      "src": "/lib/audio/vocabulaire/fle/9912ae5e487fd4ea.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’entreprise": {
+      "text": "l’entreprise",
+      "src": "/lib/audio/vocabulaire/fle/782791eebc9f9682.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le CV": {
+      "text": "le CV",
+      "src": "/lib/audio/vocabulaire/fle/9ab9a450ec07cbff.mp3",
+      "credits": 5,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la candidature": {
+      "text": "la candidature",
+      "src": "/lib/audio/vocabulaire/fle/d8432b5bb1048451.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le fichier": {
+      "text": "le fichier",
+      "src": "/lib/audio/vocabulaire/fle/c5aafdefd29a50ac.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pièce jointe": {
+      "text": "la pièce jointe",
+      "src": "/lib/audio/vocabulaire/fle/7e80f0f277179569.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la lettre de motivation": {
+      "text": "la lettre de motivation",
+      "src": "/lib/audio/vocabulaire/fle/dce9db0c4f5884e5.mp3",
+      "credits": 23,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le visiteur": {
+      "text": "le visiteur",
+      "src": "/lib/audio/vocabulaire/fle/fa0a00607303fc14.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la sonnette de comptoir": {
+      "text": "la sonnette de comptoir",
+      "src": "/lib/audio/vocabulaire/fle/eaaa42416f3753df.mp3",
+      "credits": 23,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le client": {
+      "text": "le client",
+      "src": "/lib/audio/vocabulaire/fle/b7754319089535c8.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la langue étrangère": {
+      "text": "la langue étrangère",
+      "src": "/lib/audio/vocabulaire/fle/a57ed2a34c774bd9.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le registre": {
+      "text": "le registre",
+      "src": "/lib/audio/vocabulaire/fle/3d0fcd515fb6590b.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la carte de visite": {
+      "text": "la carte de visite",
+      "src": "/lib/audio/vocabulaire/fle/7b49361644f655fe.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’aiguille": {
+      "text": "l’aiguille",
+      "src": "/lib/audio/vocabulaire/fle/09beb8ec2656ab05.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le fil": {
+      "text": "le fil",
+      "src": "/lib/audio/vocabulaire/fle/0dd96b2ccaa55e4f.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le salaire": {
+      "text": "le salaire",
+      "src": "/lib/audio/vocabulaire/fle/1a2eaadfa2c90d73.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la fiche de paie": {
+      "text": "la fiche de paie",
+      "src": "/lib/audio/vocabulaire/fle/02ec7700ee29f640.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la prime": {
+      "text": "la prime",
+      "src": "/lib/audio/vocabulaire/fle/2c8fde9193895175.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les heures supplémentaires": {
+      "text": "les heures supplémentaires",
+      "src": "/lib/audio/vocabulaire/fle/66565d6d6af57e16.mp3",
+      "credits": 26,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la cotisation": {
+      "text": "la cotisation",
+      "src": "/lib/audio/vocabulaire/fle/0b1148a1a36be502.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’impôt": {
+      "text": "l’impôt",
+      "src": "/lib/audio/vocabulaire/fle/cf4a02c3cb1d4ab1.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le montant net": {
+      "text": "le montant net",
+      "src": "/lib/audio/vocabulaire/fle/2bd3d89f3ab30546.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pourcentage": {
+      "text": "le pourcentage",
+      "src": "/lib/audio/vocabulaire/fle/2f987268a2e221e1.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le dépôt": {
+      "text": "le dépôt",
+      "src": "/lib/audio/vocabulaire/fle/2fa713e0e36132ab.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la palette en bois": {
+      "text": "la palette en bois",
+      "src": "/lib/audio/vocabulaire/fle/5b9a2aa5e537d107.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le matériel": {
+      "text": "le matériel",
+      "src": "/lib/audio/vocabulaire/fle/4a48b4462590095a.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’âge": {
+      "text": "l’âge",
+      "src": "/lib/audio/vocabulaire/fle/aee4fd2e12e62417.mp3",
+      "credits": 5,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Bangladesh": {
+      "text": "le Bangladesh",
+      "src": "/lib/audio/vocabulaire/fle/da15576d44856da7.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un cheminot": {
+      "text": "un cheminot",
+      "src": "/lib/audio/vocabulaire/fle/ed0f1a102e10f23e.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un boucher": {
+      "text": "un boucher",
+      "src": "/lib/audio/vocabulaire/fle/2042d72d5e10ef92.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un coiffeur": {
+      "text": "un coiffeur",
+      "src": "/lib/audio/vocabulaire/fle/8628a3ac216119fd.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "une agente": {
+      "text": "une agente",
+      "src": "/lib/audio/vocabulaire/fle/e3cf857a36044d4c.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "infirmière": {
+      "text": "infirmière",
+      "src": "/lib/audio/vocabulaire/fle/ad9901db27e75265.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le grand-père": {
+      "text": "le grand-père",
+      "src": "/lib/audio/vocabulaire/fle/f9635d609df346ea.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la grand-mère": {
+      "text": "la grand-mère",
+      "src": "/lib/audio/vocabulaire/fle/d1e77f30d9d59932.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bébé": {
+      "text": "le bébé",
+      "src": "/lib/audio/vocabulaire/fle/036443eef94cc718.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la fille": {
+      "text": "la fille",
+      "src": "/lib/audio/vocabulaire/fle/f2f7782ec4450cf8.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’oncle": {
+      "text": "l’oncle",
+      "src": "/lib/audio/vocabulaire/fle/a68ab3f3cb373cac.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les grands-parents": {
+      "text": "les grands-parents",
+      "src": "/lib/audio/vocabulaire/fle/16a71afd14e6fa23.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "blond": {
+      "text": "blond",
+      "src": "/lib/audio/vocabulaire/fle/d181cb9eb74b6a41.mp3",
+      "credits": 5,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "brun": {
+      "text": "brun",
+      "src": "/lib/audio/vocabulaire/fle/af632e6346f1debf.mp3",
+      "credits": 4,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le mois": {
+      "text": "le mois",
+      "src": "/lib/audio/vocabulaire/fle/55f06f1dbf59dc30.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "lundi": {
+      "text": "lundi",
+      "src": "/lib/audio/vocabulaire/fle/eab5894e34ccec1e.mp3",
+      "credits": 5,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la fête": {
+      "text": "la fête",
+      "src": "/lib/audio/vocabulaire/fle/1ed1e3c4a9c0796b.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pique-nique": {
+      "text": "le pique-nique",
+      "src": "/lib/audio/vocabulaire/fle/f03a1795dfaa8a86.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bonbon": {
+      "text": "le bonbon",
+      "src": "/lib/audio/vocabulaire/fle/3ee5055aaa4f01c9.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la rue": {
+      "text": "la rue",
+      "src": "/lib/audio/vocabulaire/fle/9e33eb4ca4c0d1aa.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le hameau": {
+      "text": "le hameau",
+      "src": "/lib/audio/vocabulaire/fle/000b8083aa3a4d2b.mp3",
+      "credits": 46,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le gratte-ciel": {
+      "text": "le gratte-ciel",
+      "src": "/lib/audio/vocabulaire/fle/2b909c4a4ec0ec5d.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le lave-vaisselle": {
+      "text": "le lave-vaisselle",
+      "src": "/lib/audio/vocabulaire/fle/9d3d07ab3e5620df.mp3",
+      "credits": 17,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le grille-pain": {
+      "text": "le grille-pain",
+      "src": "/lib/audio/vocabulaire/fle/67fe6b542b31d8d1.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chauffe-eau": {
+      "text": "Le chauffe-eau.",
+      "src": "/lib/audio/vocabulaire/fle/6e85a28f8d2c59a4.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un ouvrier": {
+      "text": "un ouvrier",
+      "src": "/lib/audio/vocabulaire/fle/f41b9636ed134395.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le marteau": {
+      "text": "le marteau",
+      "src": "/lib/audio/vocabulaire/fle/15511b380925b51f.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la clé": {
+      "text": "la clé",
+      "src": "/lib/audio/vocabulaire/fle/01015a5cc27f279c.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bruit": {
+      "text": "le bruit",
+      "src": "/lib/audio/vocabulaire/fle/1e6eb020e2348cde.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la laverie": {
+      "text": "la laverie",
+      "src": "/lib/audio/vocabulaire/fle/e1d5b19d7b298882.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’élève": {
+      "text": "l’élève",
+      "src": "/lib/audio/vocabulaire/fle/cfd3dade4de7fad6.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le cours d’anglais": {
+      "text": "le cours d’anglais",
+      "src": "/lib/audio/vocabulaire/fle/05b63b0c7ac2e6d3.mp3",
+      "credits": 18,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la minute": {
+      "text": "la minute",
+      "src": "/lib/audio/vocabulaire/fle/93e3b45fb306e7ea.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la cour": {
+      "text": "la cour",
+      "src": "/lib/audio/vocabulaire/fle/90fbd02ddc4e8736.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sac": {
+      "text": "le sac",
+      "src": "/lib/audio/vocabulaire/fle/6219968722897b23.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le taille-crayon": {
+      "text": "le taille-crayon",
+      "src": "/lib/audio/vocabulaire/fle/4827892131beec40.mp3",
+      "credits": 16,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la colle": {
+      "text": "la colle",
+      "src": "/lib/audio/vocabulaire/fle/51e3250624f6a11f.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le cahier": {
+      "text": "le cahier",
+      "src": "/lib/audio/vocabulaire/fle/5ab58f1ef71db4f1.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bain": {
+      "text": "le bain",
+      "src": "/lib/audio/vocabulaire/fle/2bb55b7b9377564a.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le rasoir": {
+      "text": "le rasoir",
+      "src": "/lib/audio/vocabulaire/fle/e4b400080d2485cb.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le fil dentaire": {
+      "text": "le fil dentaire",
+      "src": "/lib/audio/vocabulaire/fle/a0a9ac126589f0cb.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "ronfler": {
+      "text": "ronfler",
+      "src": "/lib/audio/vocabulaire/fle/5c62a9180dbeb16f.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la lotion": {
+      "text": "la lotion",
+      "src": "/lib/audio/vocabulaire/fle/8d91cd52aeca5722.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le riz": {
+      "text": "le riz",
+      "src": "/lib/audio/vocabulaire/fle/ccd95d027175dd92.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les pâtes": {
+      "text": "les pâtes",
+      "src": "/lib/audio/vocabulaire/fle/2e7237511eb92ac8.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "courir": {
+      "text": "Courir.",
+      "src": "/lib/audio/vocabulaire/fle/f60aa82db93a5697.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la clé USB": {
+      "text": "la clé USB",
+      "src": "/lib/audio/vocabulaire/fle/f0006c0e232f0961.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le casque audio": {
+      "text": "le casque audio",
+      "src": "/lib/audio/vocabulaire/fle/dac734968469cc1b.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le trombone": {
+      "text": "le trombone",
+      "src": "/lib/audio/vocabulaire/fle/406ef07f7408dc6a.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’équipe": {
+      "text": "l’équipe",
+      "src": "/lib/audio/vocabulaire/fle/edea47e4736305ed.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le jouet": {
+      "text": "le jouet",
+      "src": "/lib/audio/vocabulaire/fle/6387c981c6fda113.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "kaki": {
+      "text": "kaki",
+      "src": "/lib/audio/vocabulaire/fle/f90bd49fb43b8ffe.mp3",
+      "credits": 4,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pull": {
+      "text": "le pull",
+      "src": "/lib/audio/vocabulaire/fle/7dd9c870560cc996.mp3",
+      "credits": 35,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le wrap": {
+      "text": "le wrap",
+      "src": "/lib/audio/vocabulaire/fle/1892be0216530e4e.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le raisin": {
+      "text": "le raisin",
+      "src": "/lib/audio/vocabulaire/fle/e41fc44c6934997e.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la galette": {
+      "text": "la galette",
+      "src": "/lib/audio/vocabulaire/fle/ba2767acd4abd9d6.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le brownie": {
+      "text": "le brownie",
+      "src": "/lib/audio/vocabulaire/fle/1fd6e148f3766e80.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le batteur": {
+      "text": "le batteur",
+      "src": "/lib/audio/vocabulaire/fle/704e1e1466f72c1e.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’œuf": {
+      "text": "l’œuf",
+      "src": "/lib/audio/vocabulaire/fle/5500ec23b9d2b87f.mp3",
+      "credits": 5,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’huile": {
+      "text": "l’huile",
+      "src": "/lib/audio/vocabulaire/fle/82cdfe3f19ac6f99.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les yeux": {
+      "text": "les yeux",
+      "src": "/lib/audio/vocabulaire/fle/6a188ea6af5ce86a.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le muscle": {
+      "text": "le muscle",
+      "src": "/lib/audio/vocabulaire/fle/a7847ebb8a6bb149.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le cœur": {
+      "text": "le cœur",
+      "src": "/lib/audio/vocabulaire/fle/31f84d0c9d09f75d.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la seringue": {
+      "text": "la seringue",
+      "src": "/lib/audio/vocabulaire/fle/bbd7ecb46040fa67.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le reçu": {
+      "text": "le reçu",
+      "src": "/lib/audio/vocabulaire/fle/ad2a9bec05d9e088.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les béquilles": {
+      "text": "les béquilles",
+      "src": "/lib/audio/vocabulaire/fle/7efa7bcf573f397d.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le plâtre": {
+      "text": "le plâtre",
+      "src": "/lib/audio/vocabulaire/fle/738fc1cef5b5162e.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sang": {
+      "text": "le sang",
+      "src": "/lib/audio/vocabulaire/fle/48164dc34630d7d5.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le feu rouge": {
+      "text": "le feu rouge",
+      "src": "/lib/audio/vocabulaire/fle/4370d4d9aeae5ae2.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le rond-point": {
+      "text": "le rond-point",
+      "src": "/lib/audio/vocabulaire/fle/f6701f0e5a84bc66.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "à gauche": {
+      "text": "à gauche",
+      "src": "/lib/audio/vocabulaire/fle/5694ab254c64f7a2.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "à droite": {
+      "text": "à droite",
+      "src": "/lib/audio/vocabulaire/fle/0fbda77ca9820960.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pont": {
+      "text": "le pont",
+      "src": "/lib/audio/vocabulaire/fle/3406fa003d109032.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la mairie": {
+      "text": "la mairie",
+      "src": "/lib/audio/vocabulaire/fle/3466138c8a3adba7.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la boucherie": {
+      "text": "la boucherie",
+      "src": "/lib/audio/vocabulaire/fle/aa926b7bcc1fe8f5.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le quai": {
+      "text": "le quai",
+      "src": "/lib/audio/vocabulaire/fle/8f0114256a421b88.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le rail": {
+      "text": "le rail",
+      "src": "/lib/audio/vocabulaire/fle/71eebbda679e0de6.mp3",
+      "credits": 48,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le hublot": {
+      "text": "le hublot",
+      "src": "/lib/audio/vocabulaire/fle/1321bf370a624e46.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le lit": {
+      "text": "le lit",
+      "src": "/lib/audio/vocabulaire/fle/b35388c79b4467db.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’oreiller": {
+      "text": "l’oreiller",
+      "src": "/lib/audio/vocabulaire/fle/3553b489e801ef2b.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le rideau": {
+      "text": "le rideau",
+      "src": "/lib/audio/vocabulaire/fle/ea14dc76bf0e2693.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la vallée": {
+      "text": "la vallée",
+      "src": "/lib/audio/vocabulaire/fle/efe885ce7af59bd4.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le champ": {
+      "text": "le champ",
+      "src": "/lib/audio/vocabulaire/fle/24bb599d4250ab10.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pluie": {
+      "text": "la pluie",
+      "src": "/lib/audio/vocabulaire/fle/9ad4a5b3584064e2.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le givre": {
+      "text": "le givre",
+      "src": "/lib/audio/vocabulaire/fle/37579504967d6423.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’arène": {
+      "text": "l’arène",
+      "src": "/lib/audio/vocabulaire/fle/b4e411a589355e48.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le clown": {
+      "text": "le clown",
+      "src": "/lib/audio/vocabulaire/fle/6309cfa0bae5e1e1.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le frigo": {
+      "text": "le frigo",
+      "src": "/lib/audio/vocabulaire/fle/1d544a44ad441a6a.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le vendeur": {
+      "text": "le vendeur",
+      "src": "/lib/audio/vocabulaire/fle/27f5fad60d76ef3d.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le ferry": {
+      "text": "le ferry",
+      "src": "/lib/audio/vocabulaire/fle/940dcd93c77db7a7.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chéquier": {
+      "text": "le chéquier",
+      "src": "/lib/audio/vocabulaire/fle/b895b32829acda25.mp3",
+      "credits": 44,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le réseau": {
+      "text": "le réseau",
+      "src": "/lib/audio/vocabulaire/fle/17fac03ad34a89f3.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le banc": {
+      "text": "le banc",
+      "src": "/lib/audio/vocabulaire/fle/03b078dcefaaa907.mp3",
+      "credits": 42,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le don": {
+      "text": "le don",
+      "src": "/lib/audio/vocabulaire/fle/21d02b50eae5268b.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’argile": {
+      "text": "l’argile",
+      "src": "/lib/audio/vocabulaire/fle/e7d75fb598afccb5.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pot": {
+      "text": "le pot",
+      "src": "/lib/audio/vocabulaire/fle/2c8c682c2bb07517.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’île": {
+      "text": "l’île",
+      "src": "/lib/audio/vocabulaire/fle/121d402d57db8e9a.mp3",
+      "credits": 5,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la noix": {
+      "text": "la noix",
+      "src": "/lib/audio/vocabulaire/fle/097dbef0c01d9ca6.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’infirmière": {
+      "text": "l’infirmière",
+      "src": "/lib/audio/vocabulaire/fle/c0a30201621bc8b8.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le coiffeur": {
+      "text": "le coiffeur",
+      "src": "/lib/audio/vocabulaire/fle/37bc6c71c1239741.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le boucher": {
+      "text": "le boucher",
+      "src": "/lib/audio/vocabulaire/fle/cd0895d0207a923b.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’étudiant": {
+      "text": "l’étudiant",
+      "src": "/lib/audio/vocabulaire/fle/7daa5bb27f7e640a.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le hangar": {
+      "text": "le hangar",
+      "src": "/lib/audio/vocabulaire/fle/1b538c9157471c80.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le gilet": {
+      "text": "le gilet",
+      "src": "/lib/audio/vocabulaire/fle/226d9f61c2bff643.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’horloge": {
+      "text": "L’horloge.",
+      "src": "/lib/audio/vocabulaire/fle/05fa0fbce13006f8.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le livre": {
+      "text": "Le livre.",
+      "src": "/lib/audio/vocabulaire/fle/5f83faa26fd9edd3.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le guichet": {
+      "text": "Le guichet.",
+      "src": "/lib/audio/vocabulaire/fle/257e7c688b7cfbc4.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’écharpe": {
+      "text": "L’écharpe.",
+      "src": "/lib/audio/vocabulaire/fle/71f0ce438ca22027.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le tensiomètre": {
+      "text": "Le tensiomètre.",
+      "src": "/lib/audio/vocabulaire/fle/3f2ab61aeb9bb211.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le rayon": {
+      "text": "Le rayon.",
+      "src": "/lib/audio/vocabulaire/fle/d7830f7d02ec5baf.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la ligne": {
+      "text": "La ligne.",
+      "src": "/lib/audio/vocabulaire/fle/757b5558601c3d04.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sac à dos": {
+      "text": "Le sac à dos.",
+      "src": "/lib/audio/vocabulaire/fle/ce50b6881a475737.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la douane": {
+      "text": "La douane.",
+      "src": "/lib/audio/vocabulaire/fle/13ae9370aa5086e4.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le glacier": {
+      "text": "Le glacier.",
+      "src": "/lib/audio/vocabulaire/fle/fd9ad070b0fc18b8.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le marqueur": {
+      "text": "Le marqueur.",
+      "src": "/lib/audio/vocabulaire/fle/2ad17a68ee3dbc62.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le courriel": {
+      "text": "le courriel",
+      "src": "/lib/audio/vocabulaire/fle/f395d8eae963db45.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la carte d’identité": {
+      "text": "la carte d’identité",
+      "src": "/lib/audio/vocabulaire/fle/4a25be9db17554cf.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un permis de séjour": {
+      "text": "un permis de séjour",
+      "src": "/lib/audio/vocabulaire/fle/6668f3d931100ffa.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un passeport": {
+      "text": "un passeport",
+      "src": "/lib/audio/vocabulaire/fle/bbe7186e2b571375.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’alphabet": {
+      "text": "l’alphabet",
+      "src": "/lib/audio/vocabulaire/fle/d1944ca392d60813.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un drapeau": {
+      "text": "un drapeau",
+      "src": "/lib/audio/vocabulaire/fle/6116ce5700c3b73f.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Suisse": {
+      "text": "la Suisse",
+      "src": "/lib/audio/vocabulaire/fle/ca47c0bb9767d193.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Italie": {
+      "text": "l’Italie",
+      "src": "/lib/audio/vocabulaire/fle/f6d8fb153cc36198.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la France": {
+      "text": "la France",
+      "src": "/lib/audio/vocabulaire/fle/3f1965f1a2bac23f.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Espagne": {
+      "text": "l’Espagne",
+      "src": "/lib/audio/vocabulaire/fle/dcebf041ab8fb40c.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Portugal": {
+      "text": "le Portugal",
+      "src": "/lib/audio/vocabulaire/fle/22514c909cb6248b.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Allemagne": {
+      "text": "l’Allemagne",
+      "src": "/lib/audio/vocabulaire/fle/6bb2821c689d523d.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Belgique": {
+      "text": "la Belgique",
+      "src": "/lib/audio/vocabulaire/fle/2e2a21da8d5e9ff2.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Maroc": {
+      "text": "le Maroc",
+      "src": "/lib/audio/vocabulaire/fle/6d97d1c4974a8589.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Tunisie": {
+      "text": "la Tunisie",
+      "src": "/lib/audio/vocabulaire/fle/4d4371656a66db42.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Algérie": {
+      "text": "l’Algérie",
+      "src": "/lib/audio/vocabulaire/fle/c45ca0ad91b4e2b4.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Canada": {
+      "text": "le Canada",
+      "src": "/lib/audio/vocabulaire/fle/a7f68432c6f89cf5.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Japon": {
+      "text": "le Japon",
+      "src": "/lib/audio/vocabulaire/fle/2557717de7cb31f0.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Chine": {
+      "text": "la Chine",
+      "src": "/lib/audio/vocabulaire/fle/293a356f3cf99a43.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Brésil": {
+      "text": "le Brésil",
+      "src": "/lib/audio/vocabulaire/fle/cfb072f0663849cd.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Sénégal": {
+      "text": "le Sénégal",
+      "src": "/lib/audio/vocabulaire/fle/20ed7342d803fcb5.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Turquie": {
+      "text": "la Turquie",
+      "src": "/lib/audio/vocabulaire/fle/46581f5d50f5e833.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Inde": {
+      "text": "l’Inde",
+      "src": "/lib/audio/vocabulaire/fle/6a1c8aaf9be0ca12.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Ukraine": {
+      "text": "l’Ukraine",
+      "src": "/lib/audio/vocabulaire/fle/a2f2e1fd61164bb4.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Liban": {
+      "text": "le Liban",
+      "src": "/lib/audio/vocabulaire/fle/33bc430831e61d1f.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Mexique": {
+      "text": "le Mexique",
+      "src": "/lib/audio/vocabulaire/fle/1e4b1feeb25bdbf0.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Afghanistan": {
+      "text": "l’Afghanistan",
+      "src": "/lib/audio/vocabulaire/fle/e9c0ba72159a99ec.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Albanie": {
+      "text": "l’Albanie",
+      "src": "/lib/audio/vocabulaire/fle/c4488fbe7a836873.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Autriche": {
+      "text": "l’Autriche",
+      "src": "/lib/audio/vocabulaire/fle/075e7eba4dc39ea0.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Cameroun": {
+      "text": "le Cameroun",
+      "src": "/lib/audio/vocabulaire/fle/98aaefffc136b607.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Colombie": {
+      "text": "la Colombie",
+      "src": "/lib/audio/vocabulaire/fle/414ebf43aaaa38ac.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Corée du Sud": {
+      "text": "la Corée du Sud",
+      "src": "/lib/audio/vocabulaire/fle/9297ee59930ba6b5.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Croatie": {
+      "text": "la Croatie",
+      "src": "/lib/audio/vocabulaire/fle/2e3826d0c8ff586a.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Danemark": {
+      "text": "le Danemark",
+      "src": "/lib/audio/vocabulaire/fle/7cdadda0d0b0bb2c.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Érythrée": {
+      "text": "l’Érythrée",
+      "src": "/lib/audio/vocabulaire/fle/f6e8788907d89ee8.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les États-Unis": {
+      "text": "les États-Unis",
+      "src": "/lib/audio/vocabulaire/fle/914de5e4c3a2b5da.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Grèce": {
+      "text": "la Grèce",
+      "src": "/lib/audio/vocabulaire/fle/076480dac361fe5c.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Irak": {
+      "text": "l’Irak",
+      "src": "/lib/audio/vocabulaire/fle/bd0a8b05e0f1e562.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Iran": {
+      "text": "l’Iran",
+      "src": "/lib/audio/vocabulaire/fle/b61a052c27594de9.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Irlande": {
+      "text": "l’Irlande",
+      "src": "/lib/audio/vocabulaire/fle/a96fc62021e3f12d.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Kosovo": {
+      "text": "le Kosovo",
+      "src": "/lib/audio/vocabulaire/fle/059b67ac90875e2e.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Mali": {
+      "text": "le Mali",
+      "src": "/lib/audio/vocabulaire/fle/c3c4fa4b1b21518b.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Nigeria": {
+      "text": "le Nigeria",
+      "src": "/lib/audio/vocabulaire/fle/2704877482be2829.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Norvège": {
+      "text": "la Norvège",
+      "src": "/lib/audio/vocabulaire/fle/9f799a36d5dbc12e.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Pakistan": {
+      "text": "le Pakistan",
+      "src": "/lib/audio/vocabulaire/fle/78f5469e812984de.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les Pays-Bas": {
+      "text": "les Pays-Bas",
+      "src": "/lib/audio/vocabulaire/fle/bc85f5d6a35f0a26.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les Philippines": {
+      "text": "les Philippines",
+      "src": "/lib/audio/vocabulaire/fle/2a99e5614f43e374.mp3",
+      "credits": 15,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Pologne": {
+      "text": "la Pologne",
+      "src": "/lib/audio/vocabulaire/fle/11870aa201c68aa6.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Roumanie": {
+      "text": "la Roumanie",
+      "src": "/lib/audio/vocabulaire/fle/2ea8f290ca3aedf4.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Somalie": {
+      "text": "la Somalie",
+      "src": "/lib/audio/vocabulaire/fle/fe5f352dba62bb04.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Soudan": {
+      "text": "le Soudan",
+      "src": "/lib/audio/vocabulaire/fle/d086b574b133ca18.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Suède": {
+      "text": "la Suède",
+      "src": "/lib/audio/vocabulaire/fle/e67df8b7905dd7b8.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la Syrie": {
+      "text": "la Syrie",
+      "src": "/lib/audio/vocabulaire/fle/6db887d49c28d82a.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Vietnam": {
+      "text": "le Vietnam",
+      "src": "/lib/audio/vocabulaire/fle/df65fb1e4fa01162.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’Éthiopie": {
+      "text": "l’Éthiopie",
+      "src": "/lib/audio/vocabulaire/fle/86d5ee7d2fcb9688.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "mécanicien": {
+      "text": "mécanicien",
+      "src": "/lib/audio/vocabulaire/fle/ef811221de847045.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "vendeuse": {
+      "text": "vendeuse",
+      "src": "/lib/audio/vocabulaire/fle/cb94e585b18bbfde.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "boulanger": {
+      "text": "boulanger",
+      "src": "/lib/audio/vocabulaire/fle/967c9b21deea89ec.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "jardinier": {
+      "text": "jardinier",
+      "src": "/lib/audio/vocabulaire/fle/4bfa2c38573e308a.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un agriculteur": {
+      "text": "un agriculteur",
+      "src": "/lib/audio/vocabulaire/fle/82842346bac98112.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un berger": {
+      "text": "un berger",
+      "src": "/lib/audio/vocabulaire/fle/f4947b1e1f4f3efb.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un chauffeur de bus": {
+      "text": "un chauffeur de bus",
+      "src": "/lib/audio/vocabulaire/fle/e742c2aeadbb5918.mp3",
+      "credits": 19,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un pâtissier": {
+      "text": "un pâtissier",
+      "src": "/lib/audio/vocabulaire/fle/94bfe840e2de98a3.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un déménageur": {
+      "text": "un déménageur",
+      "src": "/lib/audio/vocabulaire/fle/876cdb90cd9854dd.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un cuisinier": {
+      "text": "un cuisinier",
+      "src": "/lib/audio/vocabulaire/fle/6f9ffa55bfd33558.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un funambule": {
+      "text": "un funambule",
+      "src": "/lib/audio/vocabulaire/fle/5f09c1f9d1fbb688.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un fromager": {
+      "text": "un fromager",
+      "src": "/lib/audio/vocabulaire/fle/6c5e97609d523279.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un vigneron": {
+      "text": "un vigneron",
+      "src": "/lib/audio/vocabulaire/fle/6d0ec4b16032d54c.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "une jongleuse": {
+      "text": "une jongleuse",
+      "src": "/lib/audio/vocabulaire/fle/0610d30f0671d405.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un pompier": {
+      "text": "un pompier",
+      "src": "/lib/audio/vocabulaire/fle/85004ac6719c2d9d.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un matelot": {
+      "text": "un matelot",
+      "src": "/lib/audio/vocabulaire/fle/1a7586dbefa9e838.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un serveur": {
+      "text": "un serveur",
+      "src": "/lib/audio/vocabulaire/fle/65610fb187461fdd.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "une bijoutière": {
+      "text": "une bijoutière",
+      "src": "/lib/audio/vocabulaire/fle/dd224624bc0e1162.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un comptable": {
+      "text": "un comptable",
+      "src": "/lib/audio/vocabulaire/fle/e08f5f3cbf42f288.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un caissier": {
+      "text": "un caissier",
+      "src": "/lib/audio/vocabulaire/fle/018147a8a8ce34f5.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un contrôleur": {
+      "text": "un contrôleur",
+      "src": "/lib/audio/vocabulaire/fle/70e95fbafd721ce8.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un employé de bureau": {
+      "text": "un employé de bureau",
+      "src": "/lib/audio/vocabulaire/fle/a0bb97efc983c7bd.mp3",
+      "credits": 20,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un enseignant": {
+      "text": "un enseignant",
+      "src": "/lib/audio/vocabulaire/fle/d13d5e95a2e5e056.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un explorateur": {
+      "text": "un explorateur",
+      "src": "/lib/audio/vocabulaire/fle/93ee388cb5d11a7c.mp3",
+      "credits": 14,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un gantier": {
+      "text": "un gantier",
+      "src": "/lib/audio/vocabulaire/fle/15ff8a059b4f1d24.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un gendarme": {
+      "text": "un gendarme",
+      "src": "/lib/audio/vocabulaire/fle/84d56bd2ae949638.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un livreur": {
+      "text": "un livreur",
+      "src": "/lib/audio/vocabulaire/fle/589a9754ab302dff.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un policier": {
+      "text": "un policier",
+      "src": "/lib/audio/vocabulaire/fle/674cbd6157350349.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un webmestre": {
+      "text": "un webmestre",
+      "src": "/lib/audio/vocabulaire/fle/9b2d47c86ad7d133.mp3",
+      "credits": 12,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un éleveur": {
+      "text": "un éleveur",
+      "src": "/lib/audio/vocabulaire/fle/587ced9cef7c52fd.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "une maîtresse": {
+      "text": "une maîtresse",
+      "src": "/lib/audio/vocabulaire/fle/ed885064ebae4a62.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le père": {
+      "text": "le père",
+      "src": "/lib/audio/vocabulaire/fle/0c7b993d21432a75.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la mère": {
+      "text": "la mère",
+      "src": "/lib/audio/vocabulaire/fle/8fa7fe249cc67902.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le frère": {
+      "text": "le frère",
+      "src": "/lib/audio/vocabulaire/fle/431f0fcff10d4a5c.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les jumeaux": {
+      "text": "les jumeaux",
+      "src": "/lib/audio/vocabulaire/fle/2776e5665a6e45a0.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la sœur": {
+      "text": "la sœur",
+      "src": "/lib/audio/vocabulaire/fle/5ced7c748e1514e5.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les parents": {
+      "text": "les parents",
+      "src": "/lib/audio/vocabulaire/fle/eba60fcff46eb6a8.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’enfant": {
+      "text": "l’enfant",
+      "src": "/lib/audio/vocabulaire/fle/01e315d2c5f20e8f.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la famille": {
+      "text": "la famille",
+      "src": "/lib/audio/vocabulaire/fle/0be3e2ba9cc71b89.mp3",
+      "credits": 10,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le garçon": {
+      "text": "le garçon",
+      "src": "/lib/audio/vocabulaire/fle/5348b8dd72ccd7cf.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "en couple": {
+      "text": "en couple",
+      "src": "/lib/audio/vocabulaire/fle/1f0f22b710669209.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "célibataire": {
+      "text": "célibataire",
+      "src": "/lib/audio/vocabulaire/fle/8c55003e149d1bfa.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "fiancé / fiancée": {
+      "text": "fiancé",
+      "src": "/lib/audio/vocabulaire/fle/57a35f9fd8426e88.mp3",
+      "credits": 6,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "marié / mariée": {
+      "text": "marié",
+      "src": "/lib/audio/vocabulaire/fle/2ebeb799e208c9fd.mp3",
+      "credits": 5,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "divorcé / divorcée": {
+      "text": "divorcé",
+      "src": "/lib/audio/vocabulaire/fle/b791cbf11e8d2f98.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le couple": {
+      "text": "le couple",
+      "src": "/lib/audio/vocabulaire/fle/02a0029226748f35.mp3",
+      "credits": 9,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les alliances": {
+      "text": "les alliances",
+      "src": "/lib/audio/vocabulaire/fle/85b8d68aa61e5653.mp3",
+      "credits": 13,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la femme": {
+      "text": "la femme",
+      "src": "/lib/audio/vocabulaire/fle/fad76eb36d78c350.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’homme": {
+      "text": "l’homme",
+      "src": "/lib/audio/vocabulaire/fle/7cca9c4df5ecbc47.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bisou": {
+      "text": "le bisou",
+      "src": "/lib/audio/vocabulaire/fle/a26db31882ef8b2d.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le câlin": {
+      "text": "le câlin",
+      "src": "/lib/audio/vocabulaire/fle/a3090c9079f351ac.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’amour": {
+      "text": "l’amour",
+      "src": "/lib/audio/vocabulaire/fle/fedb5aba706425b0.mp3",
+      "credits": 7,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la tante": {
+      "text": "la tante",
+      "src": "/lib/audio/vocabulaire/fle/f25f25edc884f361.mp3",
+      "credits": 8,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les cousins": {
+      "text": "les cousins",
+      "src": "/lib/audio/vocabulaire/fle/761211fe0ef061f7.mp3",
+      "credits": 11,
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "modelId": "eleven_v4",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la petite-fille": {
+      "text": "la petite-fille",
+      "src": "/lib/audio/vocabulaire/fle/390112f12e0755ee.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le petit-fils": {
+      "text": "le petit-fils",
+      "src": "/lib/audio/vocabulaire/fle/d6d1c6e19350017c.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la nièce": {
+      "text": "la nièce",
+      "src": "/lib/audio/vocabulaire/fle/150432916267ef29.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le neveu": {
+      "text": "le neveu",
+      "src": "/lib/audio/vocabulaire/fle/bcde4f2a38fc02df.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’adolescent": {
+      "text": "l’adolescent",
+      "src": "/lib/audio/vocabulaire/fle/8a1ddb321bfc4d19.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’amie": {
+      "text": "l’amie",
+      "src": "/lib/audio/vocabulaire/fle/cdb5792271ac49ec.mp3",
+      "credits": 6,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la personne âgée": {
+      "text": "la personne âgée",
+      "src": "/lib/audio/vocabulaire/fle/c0cb2e9a0cfe97cf.mp3",
+      "credits": 16,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le copain": {
+      "text": "le copain",
+      "src": "/lib/audio/vocabulaire/fle/a08f6ca727ee02ba.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les cheveux": {
+      "text": "les cheveux",
+      "src": "/lib/audio/vocabulaire/fle/398a86102e6f388b.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’épaule": {
+      "text": "l’épaule",
+      "src": "/lib/audio/vocabulaire/fle/77a7ffedcdd657cd.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la barbe": {
+      "text": "la barbe",
+      "src": "/lib/audio/vocabulaire/fle/6cb240a9a840bc4b.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la moustache": {
+      "text": "la moustache",
+      "src": "/lib/audio/vocabulaire/fle/22510013c0537f00.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chignon": {
+      "text": "le chignon",
+      "src": "/lib/audio/vocabulaire/fle/be83bbf971b9b685.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le visage": {
+      "text": "le visage",
+      "src": "/lib/audio/vocabulaire/fle/3ec9fec13aac84d0.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les lunettes": {
+      "text": "les lunettes",
+      "src": "/lib/audio/vocabulaire/fle/e142f25ddc57d478.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la taille": {
+      "text": "la taille",
+      "src": "/lib/audio/vocabulaire/fle/38351845f0e99dc5.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "jeune": {
+      "text": "jeune",
+      "src": "/lib/audio/vocabulaire/fle/bb4601dbe9099de8.mp3",
+      "credits": 5,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "grand": {
+      "text": "grand",
+      "src": "/lib/audio/vocabulaire/fle/15882cca7c6fec78.mp3",
+      "credits": 5,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "petit": {
+      "text": "petit",
+      "src": "/lib/audio/vocabulaire/fle/0840777b80b24d3d.mp3",
+      "credits": 5,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le calendrier": {
+      "text": "le calendrier",
+      "src": "/lib/audio/vocabulaire/fle/1344165cb8f5f19e.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le jour": {
+      "text": "le jour",
+      "src": "/lib/audio/vocabulaire/fle/7f7b0238bb41272b.mp3",
+      "credits": 7,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la semaine": {
+      "text": "la semaine",
+      "src": "/lib/audio/vocabulaire/fle/e1fa95c209c90724.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le week-end": {
+      "text": "le week-end",
+      "src": "/lib/audio/vocabulaire/fle/1204ab744c8c828a.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’année": {
+      "text": "l’année",
+      "src": "/lib/audio/vocabulaire/fle/42385396767d27ba.mp3",
+      "credits": 7,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "mardi": {
+      "text": "mardi",
+      "src": "/lib/audio/vocabulaire/fle/ae7e83a276709f6a.mp3",
+      "credits": 5,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "mercredi": {
+      "text": "mercredi",
+      "src": "/lib/audio/vocabulaire/fle/be00df9d7d393212.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "jeudi": {
+      "text": "jeudi",
+      "src": "/lib/audio/vocabulaire/fle/80c899f6e7d47bd1.mp3",
+      "credits": 5,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "vendredi": {
+      "text": "vendredi",
+      "src": "/lib/audio/vocabulaire/fle/e6e005da5bbd06c4.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "samedi": {
+      "text": "samedi",
+      "src": "/lib/audio/vocabulaire/fle/8c853b021c28c31f.mp3",
+      "credits": 6,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "dimanche": {
+      "text": "dimanche",
+      "src": "/lib/audio/vocabulaire/fle/721b89994df6c68c.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le printemps": {
+      "text": "le printemps",
+      "src": "/lib/audio/vocabulaire/fle/9f054db111adb68a.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’été": {
+      "text": "l’été",
+      "src": "/lib/audio/vocabulaire/fle/af816759e4016011.mp3",
+      "credits": 5,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’automne": {
+      "text": "l’automne",
+      "src": "/lib/audio/vocabulaire/fle/fe9727863d62b7bb.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’hiver": {
+      "text": "l’hiver",
+      "src": "/lib/audio/vocabulaire/fle/cb3f16faf24ad622.mp3",
+      "credits": 7,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la saison": {
+      "text": "la saison",
+      "src": "/lib/audio/vocabulaire/fle/d4ddb86f647bb11d.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "Noël": {
+      "text": "Noël",
+      "src": "/lib/audio/vocabulaire/fle/f83b098def23c0c3.mp3",
+      "credits": 4,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "Pâques": {
+      "text": "Pâques",
+      "src": "/lib/audio/vocabulaire/fle/e18a46a8702c5dac.mp3",
+      "credits": 6,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le Nouvel An": {
+      "text": "le Nouvel An",
+      "src": "/lib/audio/vocabulaire/fle/5ca66a0ab7afe825.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la feuille": {
+      "text": "la feuille",
+      "src": "/lib/audio/vocabulaire/fle/bf70122a2d2ebd58.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la fleur": {
+      "text": "la fleur",
+      "src": "/lib/audio/vocabulaire/fle/0f4f0afd8191f098.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la plage": {
+      "text": "la plage",
+      "src": "/lib/audio/vocabulaire/fle/708f1eea87090089.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la luge": {
+      "text": "la luge",
+      "src": "/lib/audio/vocabulaire/fle/2422cba43f791baf.mp3",
+      "credits": 7,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "huit heures": {
+      "text": "huit heures",
+      "src": "/lib/audio/vocabulaire/fle/a453b64b450695a3.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "dix heures": {
+      "text": "dix heures",
+      "src": "/lib/audio/vocabulaire/fle/8091b10480b7060d.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "deux heures et demie": {
+      "text": "deux heures et demie",
+      "src": "/lib/audio/vocabulaire/fle/c187b9b8970423ab.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "cinq heures dix": {
+      "text": "cinq heures dix",
+      "src": "/lib/audio/vocabulaire/fle/0dc3367d86db6dbe.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "huit heures quinze": {
+      "text": "huit heures quinze",
+      "src": "/lib/audio/vocabulaire/fle/6e0af2e8e93f4403.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "neuf heures quarante-cinq": {
+      "text": "neuf heures quarante-cinq",
+      "src": "/lib/audio/vocabulaire/fle/6bbbaf8789c73a9e.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "une heure": {
+      "text": "une heure",
+      "src": "/lib/audio/vocabulaire/fle/9961cc03f9b91574.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "six heures vingt": {
+      "text": "six heures vingt",
+      "src": "/lib/audio/vocabulaire/fle/d59becfeddbcadf9.mp3",
+      "credits": 16,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "sept heures trente": {
+      "text": "sept heures trente",
+      "src": "/lib/audio/vocabulaire/fle/c9bd0783aba8441e.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "douze heures": {
+      "text": "douze heures",
+      "src": "/lib/audio/vocabulaire/fle/261a0788132b122e.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "trois heures": {
+      "text": "trois heures",
+      "src": "/lib/audio/vocabulaire/fle/3584af73a93dea36.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "onze heures": {
+      "text": "onze heures",
+      "src": "/lib/audio/vocabulaire/fle/5d47046d8824b715.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "quatre heures": {
+      "text": "quatre heures",
+      "src": "/lib/audio/vocabulaire/fle/dbf1f6a1a4113dd7.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "sept heures": {
+      "text": "sept heures",
+      "src": "/lib/audio/vocabulaire/fle/024e812368a8e40e.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’invitation": {
+      "text": "l’invitation",
+      "src": "/lib/audio/vocabulaire/fle/635e6c6fe70ac791.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’anniversaire": {
+      "text": "l’anniversaire",
+      "src": "/lib/audio/vocabulaire/fle/fa7b719a735f605b.mp3",
+      "credits": 14,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le barbecue": {
+      "text": "le barbecue",
+      "src": "/lib/audio/vocabulaire/fle/01623c0d6c529404.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le restaurant": {
+      "text": "le restaurant",
+      "src": "/lib/audio/vocabulaire/fle/3ee99f11ebc7d788.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la musique": {
+      "text": "la musique",
+      "src": "/lib/audio/vocabulaire/fle/6c4cc6d1bed1de6f.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le gâteau": {
+      "text": "le gâteau",
+      "src": "/lib/audio/vocabulaire/fle/c4a7e68b30dc9a93.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la boîte de chocolats": {
+      "text": "la boîte de chocolats",
+      "src": "/lib/audio/vocabulaire/fle/551d8f5a11337943.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la bougie": {
+      "text": "la bougie",
+      "src": "/lib/audio/vocabulaire/fle/0854b4182ac72f30.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la décoration de fête": {
+      "text": "la décoration de fête",
+      "src": "/lib/audio/vocabulaire/fle/359b951761b9661c.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la grenadine": {
+      "text": "la grenadine",
+      "src": "/lib/audio/vocabulaire/fle/83561a82c50e4888.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le biscuit": {
+      "text": "le biscuit",
+      "src": "/lib/audio/vocabulaire/fle/3ae54572f85f140e.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le plateau": {
+      "text": "le plateau",
+      "src": "/lib/audio/vocabulaire/fle/7263516fa16bd6f7.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le verre": {
+      "text": "le verre",
+      "src": "/lib/audio/vocabulaire/fle/ea1fca9afc55cfaf.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la fourchette": {
+      "text": "la fourchette",
+      "src": "/lib/audio/vocabulaire/fle/f3814cd5159e60c2.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le couteau": {
+      "text": "le couteau",
+      "src": "/lib/audio/vocabulaire/fle/f0a39069102173e1.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’assiette": {
+      "text": "l’assiette",
+      "src": "/lib/audio/vocabulaire/fle/b774b93080d636c3.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le saladier": {
+      "text": "le saladier",
+      "src": "/lib/audio/vocabulaire/fle/c2b01bf0308e12d9.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la nappe": {
+      "text": "la nappe",
+      "src": "/lib/audio/vocabulaire/fle/6b7fcace4d36f9f3.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les chips": {
+      "text": "les chips",
+      "src": "/lib/audio/vocabulaire/fle/f7cdda4a4356a674.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la salade de fruits": {
+      "text": "la salade de fruits",
+      "src": "/lib/audio/vocabulaire/fle/28ed811372cef721.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la pizza": {
+      "text": "la pizza",
+      "src": "/lib/audio/vocabulaire/fle/5a9275cc782ac621.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la ville": {
+      "text": "la ville",
+      "src": "/lib/audio/vocabulaire/fle/876cd593ec7451fa.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’enveloppe": {
+      "text": "l’enveloppe",
+      "src": "/lib/audio/vocabulaire/fle/83f2c9da3da0b8b5.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le colis": {
+      "text": "le colis",
+      "src": "/lib/audio/vocabulaire/fle/da2deaa66629117d.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la sonnette": {
+      "text": "la sonnette",
+      "src": "/lib/audio/vocabulaire/fle/5e4f31d0e8d9b53a.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’étage": {
+      "text": "l’étage",
+      "src": "/lib/audio/vocabulaire/fle/04e82c1081a49eb5.mp3",
+      "credits": 7,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le village": {
+      "text": "le village",
+      "src": "/lib/audio/vocabulaire/fle/aa29b49556ad7405.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le rez-de-chaussée": {
+      "text": "le rez-de-chaussée",
+      "src": "/lib/audio/vocabulaire/fle/ffe1cb1ff2d32f29.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le timbre": {
+      "text": "le timbre",
+      "src": "/lib/audio/vocabulaire/fle/67bb0067227f4170.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le quartier": {
+      "text": "le quartier",
+      "src": "/lib/audio/vocabulaire/fle/c78f2e721f0c56bf.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le facteur": {
+      "text": "le facteur",
+      "src": "/lib/audio/vocabulaire/fle/ee90dc1bd499c04a.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la maison": {
+      "text": "la maison",
+      "src": "/lib/audio/vocabulaire/fle/82fa483e46f12b7e.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’appartement": {
+      "text": "l’appartement",
+      "src": "/lib/audio/vocabulaire/fle/f5df3205f7901800.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le studio": {
+      "text": "le studio",
+      "src": "/lib/audio/vocabulaire/fle/59e289d7b71eb3c5.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le pavillon": {
+      "text": "le pavillon",
+      "src": "/lib/audio/vocabulaire/fle/f0f236349b05be4b.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la cabane": {
+      "text": "la cabane",
+      "src": "/lib/audio/vocabulaire/fle/c2af9e547efabeb3.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la ferme": {
+      "text": "la ferme",
+      "src": "/lib/audio/vocabulaire/fle/1879e49a53174fd6.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la caravane": {
+      "text": "la caravane",
+      "src": "/lib/audio/vocabulaire/fle/e156c3772a531c42.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la tente": {
+      "text": "la tente",
+      "src": "/lib/audio/vocabulaire/fle/e7fb31c238e2f624.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le château": {
+      "text": "le château",
+      "src": "/lib/audio/vocabulaire/fle/9c7d2726e0ba0169.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le bâtiment": {
+      "text": "le bâtiment",
+      "src": "/lib/audio/vocabulaire/fle/ece1a15293ba464d.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le chalet": {
+      "text": "le chalet",
+      "src": "/lib/audio/vocabulaire/fle/0c93b106b905f38f.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le salon": {
+      "text": "le salon",
+      "src": "/lib/audio/vocabulaire/fle/b89abba230075ba7.mp3",
+      "credits": 8,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la chambre": {
+      "text": "la chambre",
+      "src": "/lib/audio/vocabulaire/fle/7b65c03cefd73c7f.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la cuisine": {
+      "text": "la cuisine",
+      "src": "/lib/audio/vocabulaire/fle/51613e64d6a4f6fe.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la salle de bains": {
+      "text": "la salle de bains",
+      "src": "/lib/audio/vocabulaire/fle/6f4b582f1fa2e1b2.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le balcon": {
+      "text": "le balcon",
+      "src": "/lib/audio/vocabulaire/fle/b4686cc8ff1f0f9a.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le jardin": {
+      "text": "le jardin",
+      "src": "/lib/audio/vocabulaire/fle/c87a5abfecf16ad0.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la salle à manger": {
+      "text": "la salle à manger",
+      "src": "/lib/audio/vocabulaire/fle/4106bfa9c5ac421f.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sous-sol": {
+      "text": "le sous-sol",
+      "src": "/lib/audio/vocabulaire/fle/5f6ce37a07e79df6.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "les toilettes": {
+      "text": "les toilettes",
+      "src": "/lib/audio/vocabulaire/fle/f408c81594b26b03.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la cave": {
+      "text": "la cave",
+      "src": "/lib/audio/vocabulaire/fle/720fbadf717f2c90.mp3",
+      "credits": 7,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le grenier": {
+      "text": "le grenier",
+      "src": "/lib/audio/vocabulaire/fle/6f2faf6e9863f988.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la terrasse": {
+      "text": "la terrasse",
+      "src": "/lib/audio/vocabulaire/fle/c6e02e8856750cfe.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le toit": {
+      "text": "le toit",
+      "src": "/lib/audio/vocabulaire/fle/2d754a99d18c83ae.mp3",
+      "credits": 7,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le lave-linge": {
+      "text": "le lave-linge",
+      "src": "/lib/audio/vocabulaire/fle/0c5ca1f9f942770a.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le réfrigérateur": {
+      "text": "le réfrigérateur",
+      "src": "/lib/audio/vocabulaire/fle/d54e75b57ee42c69.mp3",
+      "credits": 16,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’aspirateur": {
+      "text": "l’aspirateur",
+      "src": "/lib/audio/vocabulaire/fle/21485674355689b4.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la bouilloire": {
+      "text": "la bouilloire",
+      "src": "/lib/audio/vocabulaire/fle/5e3eaca46c43d539.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la cafetière": {
+      "text": "la cafetière",
+      "src": "/lib/audio/vocabulaire/fle/a58cb278881393a1.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le sèche-linge": {
+      "text": "le sèche-linge",
+      "src": "/lib/audio/vocabulaire/fle/9ebd2a9e4efef695.mp3",
+      "credits": 14,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le fer à repasser": {
+      "text": "le fer à repasser",
+      "src": "/lib/audio/vocabulaire/fle/8151cf3d09ce52c6.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le congélateur": {
+      "text": "le congélateur",
+      "src": "/lib/audio/vocabulaire/fle/4bb6a74f4f701eac.mp3",
+      "credits": 14,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le ventilateur": {
+      "text": "le ventilateur",
+      "src": "/lib/audio/vocabulaire/fle/03609effe51afa4a.mp3",
+      "credits": 14,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le micro-ondes": {
+      "text": "le micro-ondes",
+      "src": "/lib/audio/vocabulaire/fle/8ac0c190a3c078c4.mp3",
+      "credits": 14,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "la plombière": {
+      "text": "la plombière",
+      "src": "/lib/audio/vocabulaire/fle/9d8050f1b9c082a6.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "l’électricienne": {
+      "text": "l’électricienne",
+      "src": "/lib/audio/vocabulaire/fle/13b4f308f89a29c5.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le serrurier": {
+      "text": "le serrurier",
+      "src": "/lib/audio/vocabulaire/fle/8c4fc14dd5a75091.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le menuisier": {
+      "text": "le menuisier",
+      "src": "/lib/audio/vocabulaire/fle/ff456f272a7160f3.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le technicien": {
+      "text": "le technicien",
+      "src": "/lib/audio/vocabulaire/fle/4eefbd95216ff472.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "le peintre": {
+      "text": "le peintre",
+      "src": "/lib/audio/vocabulaire/fle/2dbcd752909c6ee9.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un garagiste": {
+      "text": "un garagiste",
+      "src": "/lib/audio/vocabulaire/fle/cbfffb67c5c146fa.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "un horloger": {
+      "text": "un horloger",
+      "src": "/lib/audio/vocabulaire/fle/3c27c39df629a521.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    }
+  },
+  "annonces": {
+    "intro": {
+      "text": "Vocabulaire",
+      "src": "/lib/audio/vocabulaire/fle/8768439938095d27.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "identite": {
+      "text": "L’identité",
+      "src": "/lib/audio/vocabulaire/fle/d1926c5f50120d82.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "nationalites": {
+      "text": "Les nationalités",
+      "src": "/lib/audio/vocabulaire/fle/cb98c1fb84457c39.mp3",
+      "credits": 16,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "metiers": {
+      "text": "Les métiers",
+      "src": "/lib/audio/vocabulaire/fle/2f6231837b1036b4.mp3",
+      "credits": 11,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l02": {
+      "text": "La famille",
+      "src": "/lib/audio/vocabulaire/fle/a9d3de539e583806.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "etatCivil": {
+      "text": "La situation familiale",
+      "src": "/lib/audio/vocabulaire/fle/4405e54376892dca.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "parente": {
+      "text": "La famille élargie",
+      "src": "/lib/audio/vocabulaire/fle/f7b643018173ce26.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "portrait": {
+      "text": "Le portrait physique",
+      "src": "/lib/audio/vocabulaire/fle/d0d2834d64ca7c5b.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "dateInvitation": {
+      "text": "Les jours, les mois et les années",
+      "src": "/lib/audio/vocabulaire/fle/47477d5deab253a7.mp3",
+      "credits": 33,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "saisons": {
+      "text": "Les quatre saisons",
+      "src": "/lib/audio/vocabulaire/fle/5b1a651cf29f76d6.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "heureInvitation": {
+      "text": "Lire l’heure sur un cadran",
+      "src": "/lib/audio/vocabulaire/fle/1ca43b9c6c589cd7.mp3",
+      "credits": 26,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l03": {
+      "text": "Les invitations",
+      "src": "/lib/audio/vocabulaire/fle/1338dc93ea07fb24.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "buffet": {
+      "text": "Le buffet",
+      "src": "/lib/audio/vocabulaire/fle/44c1d4bbeb52d3cb.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "adresse": {
+      "text": "L’adresse",
+      "src": "/lib/audio/vocabulaire/fle/185129f86d29ab99.mp3",
+      "credits": 9,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "logements": {
+      "text": "Les types de logement",
+      "src": "/lib/audio/vocabulaire/fle/355768682cf418d4.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l04": {
+      "text": "Les pièces et l’extérieur",
+      "src": "/lib/audio/vocabulaire/fle/332a2177f22d0989.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l05": {
+      "text": "Les appareils de la maison",
+      "src": "/lib/audio/vocabulaire/fle/3a06826f18dd0acb.mp3",
+      "credits": 26,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "reparateurs": {
+      "text": "Les réparateurs",
+      "src": "/lib/audio/vocabulaire/fle/30028d455deaefd5.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "pannes": {
+      "text": "Les pannes et les problèmes domestiques",
+      "src": "/lib/audio/vocabulaire/fle/03efb4e8352d64f0.mp3",
+      "credits": 39,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l06": {
+      "text": "L’immeuble",
+      "src": "/lib/audio/vocabulaire/fle/b9b7cbf506084dc7.mp3",
+      "credits": 10,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "qualites": {
+      "text": "Les qualités des voisins",
+      "src": "/lib/audio/vocabulaire/fle/538c60f7b3ce4f4c.mp3",
+      "credits": 24,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "voisinage": {
+      "text": "Les règles de voisinage",
+      "src": "/lib/audio/vocabulaire/fle/3a270825bd39d430.mp3",
+      "credits": 23,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "animaux": {
+      "text": "Les animaux domestiques",
+      "src": "/lib/audio/vocabulaire/fle/8ec463ccb1491c5c.mp3",
+      "credits": 23,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "vieClasse": {
+      "text": "Les règles de la classe",
+      "src": "/lib/audio/vocabulaire/fle/d81abe9c2cce6902.mp3",
+      "credits": 23,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l07": {
+      "text": "Les cours et les horaires",
+      "src": "/lib/audio/vocabulaire/fle/449bb00f63b2da2d.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "campus": {
+      "text": "Se repérer dans l’école",
+      "src": "/lib/audio/vocabulaire/fle/b033c7912bb9d80a.mp3",
+      "credits": 23,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "materiel": {
+      "text": "Le matériel et les consignes",
+      "src": "/lib/audio/vocabulaire/fle/44ae7e7d1b95b528.mp3",
+      "credits": 28,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "devoirs": {
+      "text": "Les devoirs et les examens",
+      "src": "/lib/audio/vocabulaire/fle/67263f25e0446ae7.mp3",
+      "credits": 26,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "inscription": {
+      "text": "L’inscription et la carte d’étudiant",
+      "src": "/lib/audio/vocabulaire/fle/13d886d39cc08e9a.mp3",
+      "credits": 36,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "tempsJournee": {
+      "text": "Les moments de la journée",
+      "src": "/lib/audio/vocabulaire/fle/f0a829bd8ba7489b.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "rituels": {
+      "text": "Les habitudes du matin et du soir",
+      "src": "/lib/audio/vocabulaire/fle/ada1c5c161c6408c.mp3",
+      "credits": 33,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l08": {
+      "text": "La toilette et les vêtements",
+      "src": "/lib/audio/vocabulaire/fle/a49d35423952b5e4.mp3",
+      "credits": 28,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "troisRepas": {
+      "text": "Les trois repas",
+      "src": "/lib/audio/vocabulaire/fle/190d054d24855779.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "quotidien": {
+      "text": "Les activités du quotidien",
+      "src": "/lib/audio/vocabulaire/fle/1f97449531d62dca.mp3",
+      "credits": 26,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "outilsBureau": {
+      "text": "Les outils du bureau",
+      "src": "/lib/audio/vocabulaire/fle/50d703642ff0956b.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l09": {
+      "text": "Les collègues",
+      "src": "/lib/audio/vocabulaire/fle/0aef3e09c62f6227.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "entreprise": {
+      "text": "Dans l’entreprise",
+      "src": "/lib/audio/vocabulaire/fle/5473f9fbe1432a91.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l10": {
+      "text": "Essayer un vêtement",
+      "src": "/lib/audio/vocabulaire/fle/c4ce8350c8f10bf4.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "cadeaux": {
+      "text": "Choisir un cadeau",
+      "src": "/lib/audio/vocabulaire/fle/45468d924af6ae2b.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "couleurs": {
+      "text": "Choisir une couleur",
+      "src": "/lib/audio/vocabulaire/fle/c0e08f082bcc3430.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "accessoires": {
+      "text": "Les accessoires",
+      "src": "/lib/audio/vocabulaire/fle/83c74e1e179dd825.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "matieres": {
+      "text": "Les matières",
+      "src": "/lib/audio/vocabulaire/fle/5f1f58a97aca90a1.mp3",
+      "credits": 12,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "tenue": {
+      "text": "Les vêtements et les accessoires",
+      "src": "/lib/audio/vocabulaire/fle/3cd3ff30a2470f72.mp3",
+      "credits": 32,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l11": {
+      "text": "Commander un plat sans viande",
+      "src": "/lib/audio/vocabulaire/fle/86c3e3885cd1e0f9.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "boissons": {
+      "text": "Choisir une boisson",
+      "src": "/lib/audio/vocabulaire/fle/6ee9c20e2f650d8d.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "marche": {
+      "text": "Les fruits et les légumes",
+      "src": "/lib/audio/vocabulaire/fle/52e54f5268c45bf6.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l12": {
+      "text": "Le pain et les sandwichs",
+      "src": "/lib/audio/vocabulaire/fle/b9cc0bb939d9b7fa.mp3",
+      "credits": 24,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "viennoiseries": {
+      "text": "Les viennoiseries",
+      "src": "/lib/audio/vocabulaire/fle/034d2fd4e132b932.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "patisseries": {
+      "text": "Les pâtisseries",
+      "src": "/lib/audio/vocabulaire/fle/b71ee2d9e3631b19.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "recette": {
+      "text": "Les recettes et les quantités",
+      "src": "/lib/audio/vocabulaire/fle/eb52963618cf2935.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "monCorps": {
+      "text": "Les parties du corps",
+      "src": "/lib/audio/vocabulaire/fle/5142f0e49de27583.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "monVisage": {
+      "text": "Les parties du visage",
+      "src": "/lib/audio/vocabulaire/fle/bed9b1ff1d1794f1.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l13": {
+      "text": "Dire où on a mal",
+      "src": "/lib/audio/vocabulaire/fle/85a0ec7805758516.mp3",
+      "credits": 16,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "consultation": {
+      "text": "Déplacer un rendez-vous médical",
+      "src": "/lib/audio/vocabulaire/fle/ca2399dc7af40014.mp3",
+      "credits": 31,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "symptomes": {
+      "text": "Les symptômes",
+      "src": "/lib/audio/vocabulaire/fle/f45b1f75058008f0.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "soignants": {
+      "text": "Les professionnels de santé",
+      "src": "/lib/audio/vocabulaire/fle/221e8916bfcc75bb.mp3",
+      "credits": 27,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "centres": {
+      "text": "Les centres de soins",
+      "src": "/lib/audio/vocabulaire/fle/0bbd368f4cadff6e.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l14": {
+      "text": "Les documents de la pharmacie",
+      "src": "/lib/audio/vocabulaire/fle/7ceb703e4f74bb25.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "medicaments": {
+      "text": "Les médicaments",
+      "src": "/lib/audio/vocabulaire/fle/ca9dee71c5876183.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "soins": {
+      "text": "Les produits de soin et d’hygiène",
+      "src": "/lib/audio/vocabulaire/fle/70497e2789eb9eef.mp3",
+      "credits": 33,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "blessures": {
+      "text": "Les blessures",
+      "src": "/lib/audio/vocabulaire/fle/c1ce9fa2132d1d7b.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "garde": {
+      "text": "Trouver la pharmacie de garde",
+      "src": "/lib/audio/vocabulaire/fle/3f3307f386780b00.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l15": {
+      "text": "Prendre le bon bus",
+      "src": "/lib/audio/vocabulaire/fle/eb5f31178a9bf39e.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "itineraire": {
+      "text": "Indiquer un chemin à pied",
+      "src": "/lib/audio/vocabulaire/fle/3b608eba5d91485e.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "lieuxVille": {
+      "text": "Les lieux en ville",
+      "src": "/lib/audio/vocabulaire/fle/5054a8c17aa2cdb5.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l16": {
+      "text": "Lire un horaire de train",
+      "src": "/lib/audio/vocabulaire/fle/3ffd13034826cdd5.mp3",
+      "credits": 24,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "billets": {
+      "text": "Acheter un titre de transport",
+      "src": "/lib/audio/vocabulaire/fle/2a24582e4842359c.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "voiture": {
+      "text": "Partager un trajet en voiture",
+      "src": "/lib/audio/vocabulaire/fle/57389d32c205ac68.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "autocar": {
+      "text": "Partir en car",
+      "src": "/lib/audio/vocabulaire/fle/9e9b64759902e97e.mp3",
+      "credits": 13,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l17": {
+      "text": "Vérifier un vol",
+      "src": "/lib/audio/vocabulaire/fle/0a1a7cb5dacd52ec.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "bagages": {
+      "text": "Enregistrer et retrouver ses bagages",
+      "src": "/lib/audio/vocabulaire/fle/96f743319c27ccc4.mp3",
+      "credits": 36,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "formalites": {
+      "text": "Préparer ses documents de voyage",
+      "src": "/lib/audio/vocabulaire/fle/d87aed4c412e974f.mp3",
+      "credits": 32,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l18": {
+      "text": "Réserver une chambre",
+      "src": "/lib/audio/vocabulaire/fle/c5b5ade13d86c63f.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "pension": {
+      "text": "Choisir une formule de séjour",
+      "src": "/lib/audio/vocabulaire/fle/763169e2ee9690c5.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "chambre": {
+      "text": "Décrire la chambre",
+      "src": "/lib/audio/vocabulaire/fle/df1bccbb6b196543.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "paysages": {
+      "text": "Explorer les paysages suisses",
+      "src": "/lib/audio/vocabulaire/fle/4bde501d04c0865c.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "meteo": {
+      "text": "Quel temps fait-il ?",
+      "src": "/lib/audio/vocabulaire/fle/4e67b6782d4ec7e3.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l19": {
+      "text": "Proposer une activité sportive",
+      "src": "/lib/audio/vocabulaire/fle/32b79e52910f7e16.mp3",
+      "credits": 30,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a1-l20": {
+      "text": "Inviter à un spectacle",
+      "src": "/lib/audio/vocabulaire/fle/12d7a340d603d190.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "musees": {
+      "text": "Organiser une visite au musée",
+      "src": "/lib/audio/vocabulaire/fle/52e6f6a493482756.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "lieuxCulturels": {
+      "text": "Trouver le lieu de la sortie",
+      "src": "/lib/audio/vocabulaire/fle/5a21d418c3028656.mp3",
+      "credits": 28,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "artistes": {
+      "text": "Rencontrer les artistes",
+      "src": "/lib/audio/vocabulaire/fle/02ffa497d2c02c4a.mp3",
+      "credits": 23,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l01": {
+      "text": "Comparer deux offres",
+      "src": "/lib/audio/vocabulaire/fle/3adf42f83694dee3.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "achatA2": {
+      "text": "Acheter en magasin",
+      "src": "/lib/audio/vocabulaire/fle/3cf1dd7d07ce1c7e.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "paiementA2": {
+      "text": "Choisir un moyen de paiement",
+      "src": "/lib/audio/vocabulaire/fle/0b33271fccdc3a8b.mp3",
+      "credits": 28,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "livraisonA2": {
+      "text": "Recevoir un colis",
+      "src": "/lib/audio/vocabulaire/fle/d7a8e9dd31356313.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "savA2": {
+      "text": "Faire réparer ou retourner un achat",
+      "src": "/lib/audio/vocabulaire/fle/23a3007c234772e2.mp3",
+      "credits": 35,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "autoA2": {
+      "text": "Se déplacer en voiture",
+      "src": "/lib/audio/vocabulaire/fle/2d14c164a42a39ab.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l02": {
+      "text": "Les transports en commun",
+      "src": "/lib/audio/vocabulaire/fle/774b33534abb3913.mp3",
+      "credits": 24,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "locationAutoA2": {
+      "text": "Louer un véhicule",
+      "src": "/lib/audio/vocabulaire/fle/20d6a2bad408ec1d.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l03": {
+      "text": "Trouver une location",
+      "src": "/lib/audio/vocabulaire/fle/130ebcc7f36c0574.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "visiteA2": {
+      "text": "Visiter un appartement",
+      "src": "/lib/audio/vocabulaire/fle/89be8f280487c7da.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "demenagementA2": {
+      "text": "Organiser un déménagement",
+      "src": "/lib/audio/vocabulaire/fle/675f22ae479c8e3f.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l04": {
+      "text": "Annoncer son arrivée à la commune",
+      "src": "/lib/audio/vocabulaire/fle/f6325a823452d653.mp3",
+      "credits": 33,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "sejourA2": {
+      "text": "Renouveler un titre de séjour",
+      "src": "/lib/audio/vocabulaire/fle/869e512fb256ba7f.mp3",
+      "credits": 29,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "banqueA2": {
+      "text": "Ouvrir et utiliser un compte",
+      "src": "/lib/audio/vocabulaire/fle/bbfb8dcd4c0914b7.mp3",
+      "credits": 28,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "forfaitA2": {
+      "text": "Choisir un abonnement de téléphone",
+      "src": "/lib/audio/vocabulaire/fle/568e16263bceffa2.mp3",
+      "credits": 34,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "reportageA2": {
+      "text": "Le reportage au marché",
+      "src": "/lib/audio/vocabulaire/fle/3091f10a69572bf2.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l05": {
+      "text": "L’exposition déplacée",
+      "src": "/lib/audio/vocabulaire/fle/a5fa88c4398bd9a3.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "piqueNiqueA2": {
+      "text": "Pique-nique entre amis",
+      "src": "/lib/audio/vocabulaire/fle/eb672119dc865a85.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l06": {
+      "text": "Répondre au comité",
+      "src": "/lib/audio/vocabulaire/fle/66f6efe45a175c8e.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "salsaA2": {
+      "text": "Premiers pas de salsa",
+      "src": "/lib/audio/vocabulaire/fle/c6b6d8ac122cc647.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l07": {
+      "text": "Le café des langues",
+      "src": "/lib/audio/vocabulaire/fle/8aa5970e5324cfa5.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "preparatifsA2": {
+      "text": "Préparer la fête",
+      "src": "/lib/audio/vocabulaire/fle/ad4bd9135d0fa9a2.mp3",
+      "credits": 16,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l08": {
+      "text": "Réserver une salle",
+      "src": "/lib/audio/vocabulaire/fle/9cd4aa4bce8a75a9.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "venteLivresA2": {
+      "text": "La vente de livres",
+      "src": "/lib/audio/vocabulaire/fle/36b8173aa3f74728.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l09": {
+      "text": "L’aide aux devoirs",
+      "src": "/lib/audio/vocabulaire/fle/1be3dadb8aa1d249.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "collecteA2": {
+      "text": "Trier les vêtements",
+      "src": "/lib/audio/vocabulaire/fle/4a96bf0d76b00a23.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l10": {
+      "text": "Proposer un don",
+      "src": "/lib/audio/vocabulaire/fle/9231cba63c973573.mp3",
+      "credits": 15,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "menuVegetarienA2": {
+      "text": "Le menu végétarien",
+      "src": "/lib/audio/vocabulaire/fle/5d5156ae08e47a7b.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l11": {
+      "text": "Déjeuner en une heure",
+      "src": "/lib/audio/vocabulaire/fle/4db9f94a32177e29.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "poterieA2": {
+      "text": "Atelier de poterie",
+      "src": "/lib/audio/vocabulaire/fle/361e84b586293b75.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l12": {
+      "text": "Essayer la peinture",
+      "src": "/lib/audio/vocabulaire/fle/3366669d0452561a.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "saladeA2": {
+      "text": "Cuisiner entre amis",
+      "src": "/lib/audio/vocabulaire/fle/83ceb46bc6b1ba30.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l13": {
+      "text": "Une sortie au calme",
+      "src": "/lib/audio/vocabulaire/fle/06666630d73bbd7b.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "sentierA2": {
+      "text": "Du bateau au sentier",
+      "src": "/lib/audio/vocabulaire/fle/638c198decaac9e2.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l14": {
+      "text": "Vacances sous la pluie",
+      "src": "/lib/audio/vocabulaire/fle/156e8a46f317d948.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "gardeA2": {
+      "text": "Le cabinet de garde",
+      "src": "/lib/audio/vocabulaire/fle/25201d1e3e6ee52d.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l15": {
+      "text": "Chez le dentiste",
+      "src": "/lib/audio/vocabulaire/fle/420d4fce169d7afb.mp3",
+      "credits": 16,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "parcoursSanteA2": {
+      "text": "Courir dans le parc",
+      "src": "/lib/audio/vocabulaire/fle/6cd945b3a1e135aa.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l16": {
+      "text": "Changer d’entraînement",
+      "src": "/lib/audio/vocabulaire/fle/07b24bac566c5b12.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "coursesA2": {
+      "text": "Les courses pour quatre",
+      "src": "/lib/audio/vocabulaire/fle/f04a680793ebaff0.mp3",
+      "credits": 23,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l17": {
+      "text": "Vérifier les ingrédients",
+      "src": "/lib/audio/vocabulaire/fle/4018c0ebf9224bdb.mp3",
+      "credits": 24,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "loyersA2": {
+      "text": "Comparer deux loyers",
+      "src": "/lib/audio/vocabulaire/fle/3e8582b522de19cf.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l18": {
+      "text": "Le temps de trajet",
+      "src": "/lib/audio/vocabulaire/fle/15070af0f8c09beb.mp3",
+      "credits": 18,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "pauseA2": {
+      "text": "Une pause avant de parler",
+      "src": "/lib/audio/vocabulaire/fle/dcd037bfd8d1f5f5.mp3",
+      "credits": 25,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l19": {
+      "text": "Demander un lieu calme",
+      "src": "/lib/audio/vocabulaire/fle/223cf7f12e8af10d.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "orientationA2": {
+      "text": "Changer de métier",
+      "src": "/lib/audio/vocabulaire/fle/6e178c8a98e1bc1f.mp3",
+      "credits": 17,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l20": {
+      "text": "Une formation du soir",
+      "src": "/lib/audio/vocabulaire/fle/a89f0e71e30233fc.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "boulangerieA2": {
+      "text": "Un stage en boulangerie",
+      "src": "/lib/audio/vocabulaire/fle/27df08014267cec5.mp3",
+      "credits": 23,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l21": {
+      "text": "Une offre pour débuter",
+      "src": "/lib/audio/vocabulaire/fle/8608282ca56ff7dc.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "candidatureA2": {
+      "text": "Envoyer son CV",
+      "src": "/lib/audio/vocabulaire/fle/9822d7532bb7857c.mp3",
+      "credits": 14,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l22": {
+      "text": "Postuler à l’accueil",
+      "src": "/lib/audio/vocabulaire/fle/9de254ce74f48fbf.mp3",
+      "credits": 20,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "creationA2": {
+      "text": "Présenter une création",
+      "src": "/lib/audio/vocabulaire/fle/df8116cfbe0e0f14.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l23": {
+      "text": "Comprendre son salaire",
+      "src": "/lib/audio/vocabulaire/fle/35604b19841fd832.mp3",
+      "credits": 22,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "depotA2": {
+      "text": "Premier jour au dépôt",
+      "src": "/lib/audio/vocabulaire/fle/7ad4e2c11aa8832c.mp3",
+      "credits": 21,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    },
+    "a2-l24": {
+      "text": "Échanger un horaire",
+      "src": "/lib/audio/vocabulaire/fle/906d3ca08da16630.mp3",
+      "credits": 19,
+      "modelId": "eleven_v4",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "tag": "V4 Jessica",
+      "status": "À remplacer"
+    }
+  }
+}

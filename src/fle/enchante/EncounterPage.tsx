@@ -1,3 +1,4 @@
+import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import recordings from './recordings.json'
 import { Ecoute } from '../dossier/Ecoute'
@@ -10,7 +11,7 @@ import type { ReactNode } from 'react'
 import { accordPages, type AccordPage } from './accords'
 import { fleSkills } from '../catalog'
 import { choices, courses, pages, fleSheets } from '@/grammaire/theory/fle/course'
-import { bankOf, skills, type Draw, type Practice } from './bank'
+import { bankOf, sample, skills, type Draw, type Practice } from './bank'
 import { Dialogue } from './Dialogue'
 import './encounter.css'
 
@@ -32,24 +33,30 @@ const familyContext: Record<string, string> = {
 }
 
 function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
-  const { images, pairs, practiceRows, pictureOptions, questionRow } = bankOf(draw)
+  const { images, pairs, practiceRows, pictureOptions, questionRow, casesFor } = bankOf(draw)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const shopping = draw.topic === 'fle-a1-l10'
   const { selection, exercise, avoir, seed } = draw
   const rows = selection.rows!
   const illustration = (entry: typeof images[number]) => draw.topic === 'fle-a1-l02'
     ? <FamilyPicture word={entry.word} image={entry.image} />
-    : <img src={entry.image} alt={entry.word} />
-  const prompts = practiceRows(exercise, avoir)
-  const atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
+    : <img src={entry.image} alt={libelleMot(entry.word)} />
+  const prompts = practiceRows(exercise, avoir, selection)
+  const cases = casesFor(exercise, selection)
+  let atelier = exercise === 'write' && !pairs && rows.length === 2 && draw.sheetId && ateliers[draw.sheetId]
+  if (exercise === 'write' && cases && rows.length === 2) {
+    const [transform, reuse] = sample(cases.length, 2, rows[0]*cases.length + rows[1], rows).map(i => cases[i])
+    atelier = { situation:transform.source, consigne:transform.change, reponse:transform.marked,
+      action:reuse.production, exemple:reuse.marked }
+  }
   if (atelier) {
     const questions = rows.map(i => questionRow(draw, i))
     const hints = [...new Set(questions.map(row => row[1]!))].sort((a,b) => a.localeCompare(b, 'fr'))
     return <div className="fle-workshop">
-      <Part title="1. Complète les deux phrases.">
+      <Part title={cases && draw.topic === 'fle-a2-l23' ? '1. Complète les deux textes.' : '1. Complète les deux phrases.'}>
         <p className="fle-help">{hints.length === 1 ? 'Utilise le même mot deux fois.' : 'Aide · ' + hints.join(' / ')}</p>
         {questions.map(([prompt, answer], i) => <div className="fle-try" key={i}>
-          {correction ? <Correction text={prompt!.replace('…', '[' + answer! + ']')}/> :
+          {correction ? <Correction text={cases?.[rows[i]].marked ?? prompt!.replace('…', '[' + answer! + ']')}/> :
             <><p>{prompt}</p><Lines count={1}/></>}
         </div>)}
       </Part>
@@ -96,14 +103,14 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     <Part title="Regarde les images. Lis les mots à voix haute.">
       <div className="fle-pictures">{rows.map(i => {
         const entry = images[i]!
-        return <figure key={i}>{illustration(entry)}<figcaption>{entry.word}</figcaption></figure>
+        return <figure key={i}>{illustration(entry)}<figcaption>{libelleMot(entry.word)}</figcaption></figure>
       })}</div>
     </Part>
     <Part title="Lis les phrases. Retrouve le mot de chaque image.">
       {rows.map((i, n) => <p key={i}>{n + 1}. {images[i]!.sentence}</p>)}
     </Part>
     <Part title="Cache les mots. Écris le mot de chaque image.">
-      {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? images[i]!.word : <span />}</p>)}
+      {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? libelleMot(images[i]!.word) : <span />}</p>)}
     </Part>
     <Part title="À deux"><p>Choisis une image. {other ? 'Décris ce que tu vois.' : shopping ? 'Fais une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Fais une phrase avec « être » ou « avoir ».'} Ton partenaire montre l’image.</p></Part>
   </>
@@ -121,7 +128,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   const write = exercise === 'write'
   const dialogue = exercise === 'dialogue'
   return <>
-    {pairs && <div className="fle-document">
+    {pairs && !cases && <div className="fle-document">
       <p>{countries ? 'Les deux personnes ont la même nationalité.' : 'Les deux personnes font le même métier.'}</p>
       <p><b>Exemple</b> · {countries ? 'Il est australien. Elle est australienne.' : 'Elle est musicienne. Il est musicien.'}</p>
     </div>}
@@ -134,6 +141,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
           : <div className="fle-options">{options.map(option => <p key={option}>
             <span>{correction && answer === option ? '✓' : '□'}</span>{option}
           </p>)}</div>}
+        {correction && cases && <p className="fle-solution">{cases[i].reason}</p>}
       </Part>
     })}
     {dialogue && <Part title="À deux"><p>Choisis un échange. Joue les deux rôles avec ton partenaire. {other ? 'Change un détail et recommence.' : shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}

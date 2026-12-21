@@ -1,19 +1,28 @@
+import temporary from './provisoires.json'
 import index from './voix.json'
+import copies from './ralentis.json'
+import complements from './complements.json'
+import { libelleMot } from './articles'
 
-type Clip = { src: string, tag?: string, modelId?: string, voiceId?: string }
+type Clip = { src: string, tag?: string, modelId?: string, voiceId?: string, speed?: number }
 const recordings = new Map<string, Clip>(Object.entries(index.clips))
+const temporaryClips = new Map<string, Clip>(Object.entries(temporary.clips))
+const supplements = new Map<string, string>(Object.entries(complements))
+const slow = new Map<string, string>(Object.entries(copies))
 
-// Ne jamais substituer un mot voisin, un autre article ou une autre forme.
+// Une nouvelle prise correspond au libellé entier, y compris son article.
+// À défaut, ralentir uniquement la piste de la carte, sans changer la banque partagée.
 export function audioMot(label: string, fallback?: string) {
-  const key = label.trim().normalize('NFC').replaceAll("'", '’')
+  const key = libelleMot(label)
   const clip = recordings.get(key)
-  // Une prise à remplacer reste jouable jusqu’à la publication de sa remplaçante.
-  return clip?.modelId === 'eleven_v4' && clip.voiceId ? clip.src : fallback
+  const previous = temporaryClips.get(key) ?? temporaryClips.get(label)
+  const source = previous?.src ?? fallback ?? supplements.get(key)
+  return clip?.tag === 'v4' && clip.speed === 0.7 && clip.modelId === 'eleven_v4' && clip.voiceId === index.voiceId
+    ? clip.src : source && (slow.get(source) ?? source)
 }
 
 export function pistesMots(words: string[][]) {
-  return words.flatMap(([label, image, audio]) => {
-    const src = audioMot(label, audio)
-    return src ? [[label, image, src]] : []
-  })
+  // Les numéros des cartes doivent rester stables même sans enregistrement.
+  return words.map(([label, image, audio, ...rest]) =>
+    [libelleMot(label), image, audioMot(label, audio) ?? '', ...rest])
 }

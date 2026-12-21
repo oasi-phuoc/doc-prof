@@ -1,3 +1,4 @@
+import loader from './gattegno-loader.cjs'
 import { normalizeEditorialBank, parseEditorialJson } from '../src/tcf/editorial-json.mjs'
 import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -108,7 +109,7 @@ export function buildAudioCatalog(root) {
  // labels. Resolve only files that exist, keeping the original spelling.
  for(const file of walk(root,'src/francais/vocab-banks').filter(file=>file.endsWith('.ts'))){
   const text=readFileSync(path.join(root,file),'utf8')
-  for(const match of text.matchAll(/"label"\s*:\s*"([^"\n]+)"[\s\S]*?"imageSrc"\s*:\s*"(\/lib\/images\/vocabulaire\/[^"\n]+)"/g)){
+  for(const match of text.matchAll(/"label"\s*:\s*"([^"\n]+)"[^{}]*?"imageSrc"\s*:\s*"(\/lib\/images\/vocabulaire\/[^"\n]+)"/g)){
    const label=match[1],img=match[2],record=records.get(img.replace('/images/','/audio/').replace(/\.[^.]+$/,'.mp3'))
    if(record){record.entry.label=label;addTranscript(record,label,file);if(!record.detail.images.some(i=>i.src===img))record.detail.images.push(image(img))}
   }
@@ -122,15 +123,18 @@ export function buildAudioCatalog(root) {
   }
  }
  const fleVoices=read(root,'src/fle/vocabulaire/voix.json',{})
- for(const [word,clip] of Object.entries(fleVoices.clips??{})){
+ for(const [word,clip] of Object.entries({...fleVoices.archives,...fleVoices.clips})){
   const record=records.get(clip.src)
   if(!record)continue
   record.entry.label=word
   record.entry.themes.add('Vocabulaire FLE')
   if(clip.tag==='v4' && clip.modelId==='eleven_v4' && clip.voiceId===fleVoices.voiceId){
-   for(const level of clip.levels??[])record.entry.levels.add(level)
+   if(!fleVoices.clips?.[word])record.entry.types.add('Ancienne piste')
    record.entry.types.add('v4')
-   record.detail.notes.push('ElevenLabs · v4')
+   const label=['v4',fleVoices.voiceName,clip.speed===0.7?'lent':''].filter(Boolean).join(' ')
+   if(clip.speed===0.7)record.entry.types.add(label)
+   record.detail.notes.push('ElevenLabs · '+label)
+   record.voiceName=fleVoices.voiceName
   }
   addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
  }
@@ -150,8 +154,59 @@ export function buildAudioCatalog(root) {
   const record=records.get(src);if(record){for(const text of values)addTranscript(record,text,'Texte de synthèse enregistré — banque Soutien');record.entry.label=values[0]??record.entry.label}
  }
  for(const [src,prompt] of Object.entries(read(root,'src/audio-catalog/prompts.json',{}))){const record=records.get(src);if(record){addTranscript(record,prompt,'Texte de consigne enregistré');record.entry.label=prompt.length>90?prompt.slice(0,87)+'…':prompt}}
+ // Les copies lentes de la banque ne sont pas des prises ElevenLabs V4.
+ for(const [source,src] of Object.entries(read(root,'src/fle/vocabulaire/ralentis.json',{}))){
+  const original=records.get(source),copy=records.get(src)
+  if(!original||!copy)continue
+  copy.entry.label=audioTitles[source]??original.entry.label
+  copy.entry.types.add('Lent')
+  copy.entry.themes.add('Vocabulaire FLE')
+  copy.detail.transcripts=original.detail.transcripts
+  copy.detail.images=original.detail.images
+  copy.detail.notes.push('Piste de la banque ralentie à 70 %')
+ }
+ // Déduire les niveaux des sélections du générateur. Une prise peut servir aux
+ // deux niveaux et une ancienne version doit sortir de la liste des reprises.
+ const temporary=read(root,'src/fle/vocabulaire/provisoires.json',{})
+ for(const [key,clip] of Object.entries({...temporary.clips,...temporary.annonces})){
+  const record=records.get(clip.src)
+  if(!record)continue
+  record.entry.label=clip.text
+  record.entry.types.add(clip.tag)
+  if(temporary.annonces[key]){
+   record.entry.types.delete('Mot')
+   record.entry.types.add('Annonce')
+  }
+  record.entry.themes.add('Vocabulaire FLE')
+  record.detail.notes.push('ElevenLabs · '+clip.tag)
+  record.voiceName='Jessica'
+  addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
+ }
+ if(existsSync(path.join(root,'src/fle/dossier/banques.json'))){
+  const {courses}=loader.load(path.join(root,'src/grammaire/theory/fle/course'))
+  const {wordBank,unitTitles}=loader.load(path.join(root,'src/fle/dossier/parcours'))
+  const current=new Set(Object.values(fleVoices.clips??{}).map(clip=>clip.src))
+  const used=new Set()
+  for(const lesson of courses){
+   for(const [unit] of unitTitles('fle-'+lesson.id)??[[lesson.id]]){
+    const sources=wordBank(lesson,unit).map(card=>card.audio)
+    sources.push(temporary.annonces?.intro?.src,temporary.annonces?.[unit]?.src)
+    for(const src of sources){
+     const record=records.get(src)
+     if(!record)continue
+     used.add(src)
+     record.entry.levels.add(lesson.level)
+     record.entry.themes.add('Vocabulaire FLE')
+     if(!current.has(src))record.entry.types.add('À remplacer')
+    }
+   }
+  }
+  for(const clip of [...Object.values(fleVoices.clips??{}),...Object.values(temporary.clips??{})]){
+   if(!used.has(clip.src))records.get(clip.src)?.entry.types.add('Ancienne piste')
+  }
+ }
  const details={},entries=[]
- for(const [src,{entry,detail}] of records){
+ for(const [src,{entry,detail,voiceName}] of records){
   const curatedTitle=audioTitles[src]
   if(curatedTitle)entry.label=curatedTitle
   const length=lengthTags.get(src)
@@ -161,7 +216,7 @@ export function buildAudioCatalog(root) {
   if(!entry.themes.size)entry.themes.add(pretty(src.split('/').at(-2)??'Autres audios'))
   const questions=detail.blocks.flatMap(b=>b.questions),key=src.split('/')[3]
   ;(details[key]??={})[src]=detail
-  entries.push({...entry,themes:[...entry.themes].sort(),types:[...entry.types].sort(),levels:[...entry.levels].sort(),transcriptCount:detail.transcripts.length,questionCount:questions.length,variantCount:questions.reduce((n,q)=>n+q.formats.length,0),keywords:unique(norm([entry.label,src,...detail.transcripts.map(t=>t.text),...questions.map(q=>q.prompt)].join(' ')).split(/\s+/)).join(' ')})
+  entries.push({...entry,themes:[...entry.themes].sort(),types:[...entry.types].sort(),levels:[...entry.levels].sort(),transcriptCount:detail.transcripts.length,questionCount:questions.length,variantCount:questions.reduce((n,q)=>n+q.formats.length,0),keywords:unique(norm([entry.label,src,voiceName,...detail.transcripts.map(t=>t.text),...questions.map(q=>q.prompt)].join(' ')).split(/\s+/)).join(' ')})
  }
  entries.sort((a,b)=>Number(b.questionCount>0)-Number(a.questionCount>0)||a.label.localeCompare(b.label,'fr',{numeric:true})||a.id.localeCompare(b.id))
  return {entries,details}

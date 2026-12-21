@@ -23,6 +23,10 @@ Les trois illustrations ci-dessous reprennent individuellement les références 
 - **Grammaire** — Faites voir l’indice utile dans la phrase. Si deux images opposent un détail, gardez le même lieu, la même personne et le même point de vue. Changez seulement l’indice travaillé. Gardez la réponse dans le corrigé.
 - **Communication** — Montrez qui agit, avec qui et où. Orientez les regards et les mains vers l’objet du dialogue. Réutilisez le même visuel pour les pages liées au même échange. Le texte précise les détails qui ne se voient pas.
 
+## Compréhension écrite A1
+
+[Voir les dix questions illustrées et leurs choix](illustrations-ce-a1.md). Dans une même série, gardez les personnages et les objets reconnaissables. Vérifiez chaque position du point de vue de la personne nommée dans la question. Dans le train, c’est Tom qui doit être derrière la dame pour illustrer « Derrière ».
+
 ## Cartes des dossiers A2
 
 Les 24 dossiers de base proposent 72 cartes de vocabulaire. Parmi elles, 39 reprennent un dessin contrôlé de la banque de 438 mots. Les 33 autres ont leur propre illustration. Les deux libellés « le tram » et « le tramway » partagent un même dessin, tout comme « le smartphone » et « le téléphone portable ». Les 72 cartes ont chacune un enregistrement et un code QR. Vérifiez que le lecteur et le code QR renvoient au même fichier et que la voix prononce le mot avec son article.
@@ -56,6 +60,20 @@ Après une modification des propositions, régénérez les supports graphiques e
 ```sh
 CHROMIUM_PATH=/usr/bin/chromium node scripts/generate-fle-a1-visuals.cjs
 node --test scripts/test-fle-ce-a1.cjs scripts/test-fle-lectures.cjs
+```
+
+## Compréhension écrite des dossiers et situations A1 et A2
+
+Le bouton **QCM image** propose trois choix illustrés. Le format initial, le texte de la question et son corrigé restent disponibles. Les passages à remettre dans l’ordre restent à lire. Une question ouverte peut aussi proposer trois images quand la réponse se prête à ce format.
+
+- Rattachez le dessin à son contexte dans [reperes.ts](../../src/fle/lectures/reperes.ts). Une fiche avec un point d’interrogation peut se trouver dans une boîte, dans une enveloppe ou sur la porte. Une légende sur la porte demande un autre dessin.
+- Réutilisez les images du vocabulaire lorsque le sens correspond. Les originaux propres à ces dossiers figurent sous `lecturesCE` dans le [registre](illustrations-fle.json). Le répertoire `public/lib/images/grammaire/fle/lectures/ce/` contient les WebP.
+- Pour distinguer 6 h et 18 h, préférez l’affichage sur 24 heures. Pour les noms, adresses et indications écrites, gardez le même type de badge, panneau ou étiquette pour les trois choix. Le générateur produit les supports graphiques et leur index [reperes.json](../../src/fle/lectures/reperes.json).
+- Si un sous-thème reçoit sa propre banque de 25 lectures, les illustrations de cette banque ont priorité. Gardez les fichiers déjà publiés pour les fiches enregistrées.
+
+```sh
+CHROMIUM_PATH=/usr/bin/chromium node scripts/generate-fle-ce-visuals.cjs
+node --test scripts/test-fle-ce-visuels.cjs scripts/test-fle-ce-a1.cjs scripts/test-fle-lectures.cjs
 ```
 
 ## Production et contrôle

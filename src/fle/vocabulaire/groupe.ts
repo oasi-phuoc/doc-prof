@@ -1,6 +1,7 @@
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
-import voice from './voix.json'
+import voice from './provisoires.json'
+import { libelleMot } from './articles'
 import { audioMot } from './voix'
 
 type Entry = { code: string, word: string, audio?: string }
@@ -54,7 +55,7 @@ export function audioGroup(selection: string) {
     if (!entry) return
     const src = audioMot(entry.word, entry.audio)
     if (!src) return
-    labels.push(entry.word)
+    labels.push(libelleMot(entry.word))
     tracks.push(src)
   }
   return { subject: 'Vocabulaire', title: header.text, tracks, labels, oral: false }

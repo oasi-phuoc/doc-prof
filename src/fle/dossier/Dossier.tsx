@@ -1,3 +1,4 @@
+import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
 import { objectives } from '../entrainement/plan'
@@ -20,6 +21,8 @@ import { comprehension, groupUrl } from '../vocabulaire/groupe'
 import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
+import { situationBanks } from '../grammaire/banks'
+import { Practice } from '../grammaire/Practice'
 import './dossier.css'
 
 function Lines({ count = 1 }: { count?: number }) {
@@ -39,10 +42,11 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
     if (play) return <RoleCards play={play} side={face.cardSide}/>
   }
   const { draw } = options
+  const bank = options.grammarRevision && situationBanks.get(unit)
   const words = options.words?.length ? options.words : vocabulary(lesson, unit)
   if (face.session && options.training && first) return <TrainingPage level={lesson.level} face={face} correction={correction} chapter={first} words={words}/>
   const list = words.slice(index * wordsPerPage, (index + 1) * wordsPerPage)
-  const recap = words.map(w => w.word).join('　·　')
+  const recap = words.map(w => libelleMot(w.word)).join('　·　')
   const name = first?.title ?? lesson.title
   const goal = first?.goal ?? lesson.goal
   const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
@@ -89,7 +93,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <h2>Les mots en situation</h2>
         <div className="fd-definitions">{list.map(describe).map(card=><section key={card.word}>
           {card.image && <img alt="" src={card.image}/>}
-          <div><h3>{card.word}</h3>
+          <div><h3>{libelleMot(card.word)}</h3>
             <p>{card.gloss ?? card.note ?? card.clue}</p>
             {card.phrase && <p>{card.phrase.replace('~',card.bare)}</p>}
           </div>
@@ -133,7 +137,13 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <section><h3>À deux</h3><p>Cache les réponses. Écoute une question et réponds. Change un détail à chaque tour.</p></section>
         <p className="fd-note">{first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}</p>
       </>
-      case 'grammaire': return <>
+      case 'grammaire': return bank ? <>
+        <h2>{grammar}</h2>
+        <DossierScene lesson={lesson.id} unit={unit} kind="grammaire">
+          <p><b>Choisis</b> la bonne forme. <b>Écris</b> la phrase.<br/>{bank.rule}</p>
+        </DossierScene>
+        <Practice bank={bank} correction={correction} draw={draw ?? 0}/>
+      </> : <>
         <h2>{first ? first.heading : sheet.titre}</h2>
         <DossierScene lesson={draw ? '' : lesson.id} unit={unit} kind="grammaire">
           <p><b>Choisissez</b> la bonne forme et <b>réécrivez</b> la phrase.</p>

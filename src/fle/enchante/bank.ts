@@ -4,6 +4,7 @@ import { registrationImage } from '../vocabulaire/identite'
 import { healthUnits, isHealthPage } from '../health-units'
 import { isPilotPage, people, personFor, registration, type PilotPage } from './inscription'
 import { a2Content } from '../a2/practice'
+import { lessonSituations } from '../grammaire/banks'
 import { parcours } from '../parcours'
 import { accordEntries, accordTitles, type Accord } from './accords'
 import { createRng, shuffle } from '@/math/rng'
@@ -28,6 +29,7 @@ export const skills = ['CO', 'CE', 'PO', 'PE'] as const
 export type Practice = PilotPage | 'words' | 'images' | 'scenes' | 'text' | 'write' | 'dialogue'
 export type Exercise = Practice | 'task' | GrammarSkill
 export type Selection = {
+  grammarRevision?: 1
   id?: string
   rows?: number[]
   drill?: string[]
@@ -46,6 +48,7 @@ export type Draw = {
 }
 
 export function exerciseOf(activity: FleActivity): Exercise | undefined {
+  if (activity.kind === 'page' && (activity.page === 'text' || activity.page === 'write') && shortOnly.has(activity.sheet.id)) return activity.page
   if (!lessonBank(activity.topic)) return
   if (activity.kind === 'skill') return activity.skill
   if (activity.kind === 'page' && !isVocabularyPage(activity.page) && !isHealthPage(activity.page) && activity.page !== 'guide' && activity.page !== 'theory') return activity.page
@@ -69,12 +72,19 @@ type Content = {
   messages: typeof messages
   situations: Scene[]
   grammarRows?: string[][]
+  automaticCards?: number
   firstWords: number[]
   firstRows?: (exercise: Exercise, avoir: boolean) => number[] | undefined
   firstSituation: string
 }
 
 function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content, seriesId = '') {
+  const grammar = lessonSituations(seriesId)
+  function casesFor(exercise: Exercise, selection?: Selection) {
+    if (exercise !== 'text' && exercise !== 'write') return
+    if (selection?.rows && !selection.grammarRevision) return
+    return grammar?.cases
+  }
   const health = healthUnits[seriesId.slice(4)]
   const openingImages = health?.practice.map(([word]) => images.findIndex(img => img.word === word))
   if (health && openingImages) {
@@ -118,7 +128,9 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
 
   const forms = [['suis', 'es', 'est', 'sommes', 'êtes', 'sont'], ['ai', 'as', 'a', 'avons', 'avez', 'ont']]
 
-  function practiceRows(exercise: Exercise, avoir: boolean): string[] {
+  function practiceRows(exercise: Exercise, avoir: boolean, selection?: Selection): string[] {
+    const cases = casesFor(exercise, selection)
+    if (cases) return cases.map(c => c.prompt)
     if (exercise === 'dialogue') return dialogues.map(([prompt]) => prompt!)
     if (exercise === 'images' || exercise === 'words') return images.map(image => image.word)
     if (exercise === 'scenes') return images.map(image => avoir && image.secondSentence ? image.secondSentence : image.sentence)
@@ -128,6 +140,8 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   }
 
   function questionRow(draw: Draw, index: number) {
+    const item = casesFor(draw.exercise, draw.selection)?.[index]
+    if (item) return [item.prompt, item.answer, item.wrong, item.other]
     if (draw.exercise === 'dialogue') return dialogues[index]!
     if (pairs) return agreementRow(draw.exercise, index)
     if (grammarRows) return grammarRows[index]!
@@ -158,33 +172,37 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   function drawSelection(exercise: Exercise, seed: number, saved: Selection = {}, previous: Selection = {}): Selection {
     const sources = supports(exercise)
     if (!sources.length) {
-      const length = practiceRows(exercise, false).length
+      const length = practiceRows(exercise, false, saved).length
       const rows = saved.rows
       // Conserver les quatre lignes des fiches déjà personnalisées.
-      const count = exercise !== 'write' ? 3 : pairs || rows?.length === 4 ? 4 : 2
+      const count = exercise !== 'write' ? 3 : (pairs && !casesFor(exercise,saved)) || rows?.length === 4 ? 4 : 2
       const valid = rows?.length === count && new Set(rows).size === count &&
         rows.every(i => Number.isInteger(i) && i >= 0 && i < length)
-      if (valid) return { rows }
-      if (!pairs && (exercise === 'text' || exercise === 'write')) {
+      if (valid) return saved.grammarRevision ? { rows, grammarRevision:1 } : { rows }
+      const cases = casesFor(exercise)
+      if ((!pairs || cases) && (exercise === 'text' || exercise === 'write')) {
         // Le QCM et le réemploi ne doivent pas demander deux fois la même phrase.
         // Dans les séries par blocs, varier à la fois la construction et le vocabulaire.
         const pool = shuffle(createRng(seed + seriesOffset), Array.from({ length }, (_, i) => i))
         const distinct: number[] = []
         for (const row of pool) {
           if (previous.rows?.includes(row)) continue
-          if (grammarRows && distinct.some(i => Math.floor(i / 10) === Math.floor(row / 10) || i % 10 === row % 10)) continue
+          if (!cases && grammarRows && distinct.some(i => Math.floor(i / 10) === Math.floor(row / 10) || i % 10 === row % 10)) continue
           distinct.push(row)
           if (distinct.length === 5) break
         }
         // Avec une seule réponse possible (p. ex. « en »), l’aide donnerait la solution.
         // Varier les deux réponses lorsque la notion le permet.
-        if (grammarRows && grammarRows[distinct[3]!]![1] === grammarRows[distinct[4]!]![1]) {
-          const swap = distinct.findIndex(i => grammarRows[i]![1] !== grammarRows[distinct[3]!]![1])
+        const answer = (i:number) => cases?.[i].answer ?? grammarRows?.[i]?.[1]
+        if ((cases || grammarRows) && answer(distinct[3]) === answer(distinct[4])) {
+          const swap = distinct.findIndex(i => answer(i) !== answer(distinct[3]))
           if (swap >= 0) [distinct[swap], distinct[4]] = [distinct[4]!, distinct[swap]!]
         }
-        return { rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
+        return { ...(cases && { grammarRevision:1 as const }), rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
       }
-      return { rows: sample(length, count, seed, previous.rows) }
+      // Les cartes déplacées vers un autre sous-thème restent accessibles aux anciennes sélections.
+      const vocabulary = exercise === 'words' || exercise === 'images' || exercise === 'scenes'
+      return { rows: sample(vocabulary ? info.automaticCards ?? length : length, count, seed, previous.rows) }
     }
     const keepRegistration = personFor(info.firstSituation) && personFor(previous.id)
     const options = sources.filter(row => row.id !== previous.id && (!keepRegistration || personFor(row.id)))
@@ -201,6 +219,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     return result
   }
   function opening(exercise: Exercise, avoir: boolean): Selection {
+    if (casesFor(exercise)) return {}
     if (exercise === 'words' || (!openingImages && hasVocabulary(seriesId) && exercise === 'images')) return { rows: info.firstWords }
     if (openingImages) {
       if (exercise === 'images') return { rows: openingImages.slice(3, 6) }
@@ -214,11 +233,11 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     const rows = info.firstRows?.(exercise, avoir)
     return rows ? { rows } : {}
   }
-  return { ...info, comprehension, opening, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection }
+  return { ...info, comprehension, opening, images, pairs, reading, message, situation, supports, practiceRows, questionRow, pictureOptions, drawSelection, casesFor }
 }
 
 const registrations = people.map(registration)
-export const introductions = createBank({
+const introductionContent: Content = {
   title: 'Faire connaissance', dialogues,
   readings: [...registrations.map(r => r.reading), ...readings],
   messages: [...registrations.map(r => r.message), ...messages],
@@ -240,14 +259,16 @@ export const introductions = createBank({
       case 'dialogue': return [0, 34, 8]
     }
   },
-})
+}
+export const introductions = createBank(introductionContent, 'fle-a1-l01-1')
+const withAvoir = createBank(introductionContent, 'fle-a1-l01-2')
 
 const shopping = createBank({
   title: 'Ça me plaît !', dialogues: shopDialogues, grammarRows: shopPhrases,
   readings: shopReadings, messages: shopMessages, situations: shopScenes,
   images: shopImages.map(entry => ({ ...entry, group: 'achats' })),
   firstWords: [0, 1, 2], firstSituation: 'veste',
-})
+}, 'fle-a1-l10')
 
 function agreementBank(accord: Accord) {
   const entries = accordEntries(accord)
@@ -261,10 +282,14 @@ function agreementBank(accord: Accord) {
       if (exercise === 'text') return jobs ? [17, 8, 3] : [1, 2, 0]
       if (exercise === 'write') return jobs ? [7, 14, 21, 11] : [3, 5, 4, 8]
     },
-  })
+  }, 'fle-'+accord)
 }
 
 const agreements = { nationalites: agreementBank('nationalites'), metiers: agreementBank('metiers') }
+
+// Ces leçons ont un dossier complet mais pas de banque de dialogues courts.
+const shortOnly = new Map(['a1-l21-1','a1-l22-1','a1-l22-2','a1-l23-1','a1-l24-1'].map(id =>
+  [id, createBank({ title:courses.find(course=>course.sheets.some(s=>s.id===id))!.title, images:[], dialogues:[], readings:[], messages:[], situations:[], firstWords:[], firstSituation:'' }, 'fle-'+id)]))
 
 const otherBanks = Object.fromEntries(Object.entries(parcours).map(([topic, data]) => [topic, createBank(data, topic)]))
 
@@ -279,8 +304,9 @@ export function lessonBank(topic: string, accord?: Accord, sheetId?: string) {
     }
     return a2Banks.get(topic)
   }
-  if (topic === 'fle-a1-l01') return accord ? agreements[accord] : introductions
+  if (topic === 'fle-a1-l01') return accord ? agreements[accord] : sheetId === 'a1-l01-2' ? withAvoir : introductions
   if (topic === 'fle-a1-l10') return shopping
+  if (sheetId && shortOnly.has(sheetId)) return shortOnly.get(sheetId)
   return (sheetId && otherBanks['fle-' + sheetId]) || otherBanks[topic]
 }
 

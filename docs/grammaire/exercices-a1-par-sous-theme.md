@@ -4,9 +4,9 @@
 
 ## Lire le tableau
 
-**Vocabulaire** · Chaque colonne indique le nombre de formats disponibles sur 50 et les seuls numéros à écarter. Ainsi, **49 · sauf V30** signifie que tous les exercices sont proposés sauf les partitifs. La première sélection contient les 12 mots de départ. La seconde inclut tous les mots de révision. Modifier les cartes peut changer les résultats.
+**Vocabulaire** · Chaque colonne indique le nombre de formats disponibles sur 50 et les seuls numéros à écarter. Ainsi, **49 · sauf V30** signifie que tous les exercices sont proposés sauf les partitifs. La première sélection contient les 15 mots de départ. La seconde inclut tous les mots de révision. Modifier les cartes peut changer les résultats.
 
-**Grammaire** · Les 17 formats G01 à G17 sont disponibles dans chaque sous-thème. La dernière colonne donne les deux transformations G11 et G12 avec leur corrigé dans l’ordre initial. Un nouveau tirage peut inverser les phrases. Lire la phrase de départ, appliquer le changement en gras, puis comparer avec la réponse après la flèche.
+**Grammaire** · Les 17 formats G01 à G17 sont disponibles dans chaque sous-thème. La dernière colonne donne les deux transformations G11 et G12 avec leur corrigé dans l’ordre initial. Un nouveau tirage change les situations. Lire la phrase de départ, appliquer le changement en gras, puis comparer avec la réponse après la flèche.
 
 ## Accès par leçon
 
@@ -22,249 +22,249 @@
 
 **Faire connaissance**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| L’identité | **47** · sauf V30, V31, V32 | 25 mots<br>**49** · sauf V30 | Dire son nom et son âge<br>G11 · Je m’appelle Paul. (**Il**) → Il s’appelle Paul.<br>G12 · J’ai dix-huit ans. (**Nous**) → Nous avons dix-huit ans. |
-| Les nationalités | **45** · sauf V27, V28, V30, V33, V34 | 50 mots<br>**45** · sauf V27, V28, V30, V33, V34 | Accorder être et la nationalité<br>G11 · Il est italien. (**Elle**) → Elle est italienne.<br>G12 · Je suis suisse. (**Elles**) → Elles sont suisses. |
-| Les métiers | **49** · sauf V30 | 51 mots<br>**49** · sauf V30 | Accorder le métier avec la personne<br>G11 · Il est vendeur. (**Elle**) → Elle est vendeuse.<br>G12 · Elle est infirmière. (**Ils**) → Ils sont infirmiers. |
+| L’identité | **47** · sauf V30, V31, V32 | 35 mots<br>**49** · sauf V30 | Dire son nom et son âge · 50 situations<br>G11 · Il manque une lettre à son prénom. (**Parle de ton prénom.**) → Il manque une lettre à mon prénom.<br>G12 · Quel âge avez-vous ? (**Pose la question avec tu.**) → Quel âge as-tu ? |
+| Les nationalités | **45** · sauf V27, V28, V30, V33, V34 | 50 mots<br>**45** · sauf V27, V28, V30, V33, V34 | Accorder être et la nationalité · 50 situations<br>G11 · Il ouvre une boutique. Il est pakistanais. (**Parle d’une femme. Commence par Elle.**) → Elle ouvre une boutique. Elle est pakistanaise.<br>G12 · Elle écrit au journal. Elle est libanaise. (**Parle d’un homme. Commence par Il.**) → Il écrit au journal. Il est libanais. |
+| Les métiers | **49** · sauf V30 | 51 mots<br>**49** · sauf V30 | Accorder le métier avec la personne · 50 situations<br>G11 · Il classe les dossiers. Il est assistant. (**Parle d’une femme. Commence par Elle.**) → Elle classe les dossiers. Elle est assistante.<br>G12 · Elle joue un rôle. Elle est actrice. (**Parle d’un homme. Commence par Il.**) → Il joue un rôle. Il est acteur. |
 
 ## A1.2
 
 **Parler de sa famille**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| La famille | **49** · sauf V30 | 20 mots<br>**49** · sauf V30 | Choisir le possessif selon le nom<br>G11 · Voici mon frère. (**sœur**) → Voici ma sœur.<br>G12 · C’est ta mère. (**parents**) → Ce sont tes parents. |
-| La situation familiale | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder être et l’état civil<br>G11 · Ali est marié. (**Eva**) → Eva est mariée.<br>G12 · Elle est célibataire. (**Ils**) → Ils sont célibataires. |
-| La famille élargie | **49** · sauf V30 | 17 mots<br>**49** · sauf V30 | Employer mon devant une voyelle et mes au pluriel<br>G11 · Voici ma tante. (**oncle**) → Voici mon oncle.<br>G12 · Voici mon cousin. (**cousines**) → Voici mes cousines. |
+| La famille | **49** · sauf V30 | 20 mots<br>**49** · sauf V30 | Choisir le possessif selon le nom · 50 situations<br>G11 · Tes sœurs arrosent les fleurs. (**Parle de ta famille. Utilise mon, ma ou mes.**) → Mes sœurs arrosent les fleurs.<br>G12 · Ton fils reçoit un diplôme. (**Parle de ta famille. Utilise mon, ma ou mes.**) → Mon fils reçoit un diplôme. |
+| La situation familiale | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder être et l’état civil · 50 situations<br>G11 · Elle écrit à son mari. Il est marié. (**Dans la deuxième phrase, parle aussi de cette femme.**) → Elle écrit à son mari. Elle est mariée.<br>G12 · Il remplit la déclaration du couple. Elle est mariée. (**Dans la deuxième phrase, parle aussi de lui.**) → Il remplit la déclaration du couple. Il est marié. |
+| La famille élargie | **49** · sauf V30 | 17 mots<br>**49** · sauf V30 | Employer mon devant une voyelle et mes au pluriel · 50 situations<br>G11 · Tes grands-parents jouent avec le chat. (**Parle de ta famille. Utilise mon, ma ou mes.**) → Mes grands-parents jouent avec le chat.<br>G12 · Ton grand-père chante pour le bébé. (**Parle de ta famille. Utilise mon, ma ou mes.**) → Mon grand-père chante pour le bébé. |
 
 ## A1.3
 
 **Décrire une personne**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Le portrait physique | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir être ou avoir pour décrire<br>G11 · Elle est grande. (**Elles**) → Elles sont grandes.<br>G12 · Il a les yeux verts. (**Nous**) → Nous avons les yeux verts. |
+| Le portrait physique | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir être ou avoir pour décrire · 50 situations<br>G11 · Il • être • musclé des bras (**Fais une phrase au présent.**) → Il est musclé des bras.<br>G12 · Elle • être • pâle ce matin (**Fais une phrase au présent.**) → Elle est pâle ce matin. |
 
 ## A1.4
 
 **Le temps**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les jours, les mois et les années | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Distinguer le jour du mois et de l’année<br>G11 · Je pars en juin. (**3 juin**) → Je pars le 3 juin.<br>G12 · Le cours commence le 4 mai. (**septembre**) → Le cours commence en septembre. |
-| Les quatre saisons | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Choisir la préposition de la saison<br>G11 · Je marche au printemps. (**été**) → Je marche en été.<br>G12 · Elle court en hiver. (**printemps**) → Elle court au printemps. |
-| Lire l’heure sur un cadran | **37** · sauf V19, V24, V26, V27, V28, V29, V30, V31, V32, V33, V34, V35, V43 | 16 mots<br>**47** · sauf V30, V31, V32 | Accorder heure et annoncer un rendez-vous<br>G11 · Il est une heure. (**deux**) → Il est deux heures.<br>G12 · Je viens à dix heures. (**une**) → Je viens à une heure. |
+| Les jours, les mois et les années | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Distinguer le jour du mois et de l’année · 50 situations<br>G11 · Je choisis le film. La sortie au cinéma • janvier (**Annonce la date avec « est prévu » ou « est prévue ».**) → Je choisis le film. La sortie au cinéma est prévue en janvier.<br>G12 · La famille achète une poussette. La naissance du bébé • décembre (**Annonce la date avec « est prévu » ou « est prévue ».**) → La famille achète une poussette. La naissance du bébé est prévue en décembre. |
+| Les quatre saisons | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Choisir la préposition de la saison · 50 situations<br>G11 · On prépare le sapin. Saison • hiver. (**Ajoute la saison à la fin.**) → On prépare le sapin en hiver.<br>G12 · Tu plantes des fleurs. Saison • printemps. (**Ajoute la saison à la fin.**) → Tu plantes des fleurs au printemps. |
+| Lire l’heure sur un cadran | **47** · sauf V30, V31, V32 | 16 mots<br>**47** · sauf V30, V31, V32 | Accorder heure et annoncer un rendez-vous · 50 situations<br>G11 · Je choisis le film à 6 h. (**Écris l’heure en lettres.**) → Je choisis le film à six heures.<br>G12 · La famille achète une poussette à 9 h. (**Écris l’heure en lettres.**) → La famille achète une poussette à neuf heures. |
 
 ## A1.5
 
 **Les invitations**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les invitations | **50** · tous | 16 mots<br>**50** · tous | Mettre une invitation à la forme négative<br>G11 · Je suis libre. (**non**) → Je ne suis pas libre.<br>G12 · Elle invite Léo. (**non**) → Elle n’invite pas Léo. |
-| Le buffet | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Conjuguer apporter et partager au présent<br>G11 · J’apporte une tarte. (**Vous**) → Vous apportez une tarte.<br>G12 · Tu partages le pain. (**Nous**) → Nous partageons le pain. |
+| Les invitations | **50** · tous | 16 mots<br>**50** · tous | Mettre une invitation à la forme négative · 50 situations<br>G11 · J’écris les invitations à la main. (**Dis le contraire avec « ne … pas ».**) → Je n’écris pas les invitations à la main.<br>G12 · Les enfants chantent sur scène. (**Dis le contraire avec « ne … pas ».**) → Les enfants ne chantent pas sur scène. |
+| Le buffet | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Conjuguer apporter et partager au présent · 50 situations<br>G11 · Elles • apporter des glaçons dans un sac (**Mets « apporter » au présent.**) → Elles apportent des glaçons dans un sac.<br>G12 · Elles • partager un ananas au dessert (**Mets « partager » au présent.**) → Elles partagent un ananas au dessert. |
 
 ## A1.6
 
 **J’habite dans un appartement.**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| L’adresse | **47** · sauf V30, V31, V32 | 13 mots<br>**49** · sauf V30 | Reprendre un nom déjà présenté<br>G11 · Je vois une rue. La rue est calme. (**avenue**) → Je vois une avenue. L’avenue est calme.<br>G12 · Voici un colis. Le colis est lourd. (**boîte**) → Voici une boîte. La boîte est lourde. |
-| Les types de logement | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Présenter un logement avec un article indéfini<br>G11 · Je cherche un studio. (**maison**) → Je cherche une maison.<br>G12 · On visite une ferme. (**appartements**) → On visite des appartements. |
-| Les pièces et l’extérieur | **46** · sauf V14, V30, V31, V32 | 14 mots<br>**46** · sauf V14, V30, V31, V32 | Accorder l’article défini et élider<br>G11 · Je visite le salon. (**entrée**) → Je visite l’entrée.<br>G12 · Je regarde la chambre. (**balcons**) → Je regarde les balcons. |
+| L’adresse | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Reprendre un nom déjà présenté · 50 situations<br>G11 · Voici des cadres. Nous posons des cadres. (**Change le petit mot devant le nom dans la deuxième phrase.**) → Voici des cadres. Nous posons les cadres.<br>G12 · Voici un salon. Tu dessines un salon. (**Change le petit mot devant le nom dans la deuxième phrase.**) → Voici un salon. Tu dessines le salon. |
+| Les types de logement | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Présenter un logement avec un article indéfini · 50 situations<br>G11 · Le couple quitte le village de montagne. (**Présente cette chose pour la première fois. Utilise un, une ou des.**) → Le couple quitte un village de montagne.<br>G12 · On repeint la façade en blanc. (**Présente cette chose pour la première fois. Utilise un, une ou des.**) → On repeint une façade en blanc. |
+| Les pièces et l’extérieur | **46** · sauf V14, V30, V31, V32 | 15 mots<br>**46** · sauf V14, V30, V31, V32 | Accorder l’article défini et élider · 50 situations<br>G11 · Nous posons des cadres. (**On connaît déjà cet objet ou ce lieu. Utilise le, la, l’ ou les.**) → Nous posons les cadres.<br>G12 · Tu dessines un salon. (**On connaît déjà cet objet ou ce lieu. Utilise le, la, l’ ou les.**) → Tu dessines le salon. |
 
 ## A1.7
 
 **Ça ne marche pas !**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les appareils de la maison | **47** · sauf V30, V31, V32 | 13 mots<br>**47** · sauf V30, V31, V32 | Conjuguer pouvoir et garder l’infinitif<br>G11 · Je peux laver le linge. (**Nous**) → Nous pouvons laver le linge.<br>G12 · Elle peut démarrer. (**Vous**) → Vous pouvez démarrer. |
-| Les réparateurs | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Conjuguer venir au présent<br>G11 · Il vient demain. (**Ils**) → Ils viennent demain.<br>G12 · Tu viens à midi. (**Nous**) → Nous venons à midi. |
-| Les pannes et les problèmes domestiques | **47** · sauf V30, V31, V32 | 13 mots<br>**47** · sauf V30, V31, V32 | Conjuguer prendre au présent<br>G11 · Je prends rendez-vous. (**Nous**) → Nous prenons rendez-vous.<br>G12 · Il prend mon numéro. (**Ils**) → Ils prennent mon numéro. |
+| Les appareils de la maison | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Conjuguer pouvoir et garder l’infinitif · 50 situations<br>G11 · Vous • pouvoir nettoyer la cheminée (**Mets « pouvoir » au présent.**) → Vous pouvez nettoyer la cheminée.<br>G12 · Elles • pouvoir essayer la machine (**Mets « pouvoir » au présent.**) → Elles peuvent essayer la machine. |
+| Les réparateurs | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Conjuguer venir au présent · 50 situations<br>G11 · Je • venir nettoyer la cheminée (**Mets « venir » au présent.**) → Je viens nettoyer la cheminée.<br>G12 · Tu • venir essayer la machine (**Mets « venir » au présent.**) → Tu viens essayer la machine. |
+| Les pannes et les problèmes domestiques | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Conjuguer prendre au présent · 50 situations<br>G11 · Vous • prendre le premier créneau libre (**Mets « prendre » au présent.**) → Vous prenez le premier créneau libre.<br>G12 · Elles • prendre un mètre pour la porte (**Mets « prendre » au présent.**) → Elles prennent un mètre pour la porte. |
 
 ## A1.8
 
 **Respectons notre immeuble !**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| L’immeuble | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Donner une consigne avec vous<br>G11 · Ferme la porte. (**vous**) → Fermez la porte.<br>G12 · Prends l’escalier. (**vous**) → Prenez l’escalier. |
-| Les qualités des voisins | **48** · sauf V20, V30 | 15 mots<br>**49** · sauf V30 | Accorder une qualité et donner un conseil<br>G11 · Mon voisin est gentil. (**Ma voisine**) → Ma voisine est gentille.<br>G12 · Sois patient. (**vous, deux filles**) → Soyez patientes. |
-| Les règles de voisinage | **50** · tous | 15 mots<br>**50** · tous | Passer de la consigne à l’interdiction<br>G11 · Ouvre la porte. (**interdire**) → N’ouvre pas la porte.<br>G12 · Bloquez le passage. (**interdire**) → Ne bloquez pas le passage. |
-| Les animaux domestiques | **47** · sauf V30, V31, V32 | 14 mots<br>**47** · sauf V30, V31, V32 | Adapter une consigne au destinataire<br>G11 · Tiens ton chien. (**vous**) → Tenez votre chien.<br>G12 · Ne touchez pas le chat. (**tu**) → Ne touche pas le chat. |
-| Les règles de la classe | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Passer de tu à vous à l’impératif<br>G11 · Ouvre ton livre. (**vous**) → Ouvrez votre livre.<br>G12 · Éteignez vos téléphones. (**tu**) → Éteins ton téléphone. |
+| L’immeuble | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Donner une consigne avec vous · 50 situations<br>G11 · Pose le tapis ! (**Donne la consigne au groupe.**) → Posez le tapis !<br>G12 · Aére la cuisine ! (**Donne la consigne au groupe.**) → Aérez la cuisine ! |
+| Les qualités des voisins | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder une qualité et donner un conseil · 50 situations<br>G11 · Ton amie se déplace sans aide. Tu dois être autonome aussi. (**Donne le même conseil à ton amie. Utilise « Sois ».**) → Ton amie se déplace sans aide. Sois autonome aussi !<br>G12 · Ton voisin raconte des blagues. Tu dois être amusant aussi. (**Donne le même conseil à ton voisin. Utilise « Sois ».**) → Ton voisin raconte des blagues. Sois amusant aussi ! |
+| Les règles de voisinage | **50** · tous | 15 mots<br>**50** · tous | Passer de la consigne à l’interdiction · 50 situations<br>G11 · Rangez les outils dehors ! (**Dis le contraire avec ne et pas.**) → Ne rangez pas les outils dehors !<br>G12 · Nourrissez les pigeons ! (**Dis le contraire avec ne et pas.**) → Ne nourrissez pas les pigeons ! |
+| Les animaux domestiques | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Adapter une consigne au destinataire · 50 situations<br>G11 · Visitez le refuge ! (**Donne la consigne à ton ami.**) → Visite le refuge !<br>G12 · Vérifie la clôture ! (**Donne la consigne au groupe.**) → Vérifiez la clôture ! |
+| Les règles de la classe | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Passer de tu à vous à l’impératif · 50 situations<br>G11 · Pose une question ! (**Donne la consigne au groupe.**) → Posez une question !<br>G12 · Cherche la différence ! (**Donne la consigne au groupe.**) → Cherchez la différence ! |
 
 ## A1.9
 
 **Le cours commence à quelle heure ?**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les cours et les horaires | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Interroger sur le moment<br>G11 · Quel jour as-tu cours ? (**heure**) → À quelle heure as-tu cours ?<br>G12 · À quelle heure viens-tu ? (**jour**) → Quel jour viens-tu ? |
-| Se repérer dans l’école | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Interroger sur une salle ou un étage<br>G11 · Dans quelle salle est le cours ? (**étage**) → À quel étage est le cours ?<br>G12 · À quel étage est le groupe ? (**salle**) → Dans quelle salle est le groupe ? |
-| Le matériel et les consignes | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Demander un objet ou une personne<br>G11 · Tu cherches quoi ? (**une personne**) → Tu cherches qui ?<br>G12 · Tu attends qui ? (**une chose**) → Tu attends quoi ? |
-| Les devoirs et les examens | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Demander une date ou une quantité<br>G11 · Tu lis combien de pages ? (**livres**) → Tu lis combien de livres ?<br>G12 · Pour quand faut-il lire le texte ? (**finir le travail**) → Pour quand faut-il finir le travail ? |
-| L’inscription et la carte d’étudiant | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir le mot interrogatif<br>G11 · Où déposez-vous le dossier ? (**moment**) → Quand déposez-vous le dossier ?<br>G12 · Quand faut-il signer ? (**lieu**) → Où faut-il signer ? |
+| Les cours et les horaires | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Interroger sur le moment · 50 situations<br>G11 · La météo est bonne. Il faut partir en excursion à 12 h. (**Pose une question sur l’heure. Utilise « faut-il ».**) → La météo est bonne. À quelle heure faut-il partir en excursion ?<br>G12 · On apprend à nager. Il faut aller à la piscine lundi. (**Pose une question sur le jour. Utilise « faut-il ».**) → On apprend à nager. Quel jour faut-il aller à la piscine ? |
+| Se repérer dans l’école | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Interroger sur une salle ou un étage · 50 situations<br>G11 · La météo est bonne. Il faut écouter le guide dans la salle 36. (**Pose une question sur la salle. Utilise « faut-il ».**) → La météo est bonne. Dans quelle salle faut-il écouter le guide ?<br>G12 · On apprend à nager. Il faut retirer les entrées pour la piscine au troisième étage. (**Pose une question sur l’étage. Utilise « faut-il ».**) → On apprend à nager. À quel étage faut-il retirer les entrées pour la piscine ? |
+| Le matériel et les consignes | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Demander un objet ou une personne · 50 situations<br>G11 · Pour partir en excursion, tu cherches mon sac. (**Demande ce qui remplace « mon sac ».**) → Pour partir en excursion, tu cherches quoi ?<br>G12 · Pour aller à la piscine, tu cherches le maître de nage. (**Demande ce qui remplace « le maître de nage ».**) → Pour aller à la piscine, tu cherches qui ? |
+| Les devoirs et les examens | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Demander une date ou une quantité · 50 situations<br>G11 · La météo est bonne. Il faut vingt minutes pour préparer la sortie. (**Demande la durée avec « combien ».**) → La météo est bonne. Combien de temps faut-il pour préparer la sortie ?<br>G12 · On apprend à nager. Il faut rendre le formulaire de natation pour lundi. (**Pose une question sur la date limite. Utilise « faut-il ».**) → On apprend à nager. Pour quand faut-il rendre le formulaire de natation ? |
+| L’inscription et la carte d’étudiant | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir le mot interrogatif · 50 situations<br>G11 · Il faut vérifier son nom demain. (**Pose une question sur le moment. Utilise « faut-il ».**) → Quand faut-il vérifier son nom ?<br>G12 · Il faut commander une photo avec de l’aide. (**Pose une question sur la façon de faire. Utilise « faut-il ».**) → Comment faut-il commander une photo ? |
 
 ## A1.10
 
 **Je me couche tôt.**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les moments de la journée | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Ordonner les actions avec un connecteur<br>G11 · D’abord, je mange. (**dernière étape, enfin**) → Enfin, je mange.<br>G12 · Puis, je marche. (**première étape**) → D’abord, je marche. |
-| Les habitudes du matin et du soir | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Accorder le pronom et le verbe<br>G11 · Tu te lèves tôt. (**Nous**) → Nous nous levons tôt.<br>G12 · Elle se couche tard. (**Ils**) → Ils se couchent tard. |
-| La toilette et les vêtements | **47** · sauf V14, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Élider le pronom devant une voyelle ou un h muet<br>G11 · Je me lave. (**s’habiller**) → Je m’habille.<br>G12 · Tu t’habilles. (**se coiffer**) → Tu te coiffes. |
-| Les trois repas | **47** · sauf V14, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Conjuguer se mettre à table<br>G11 · Je me mets à table. (**Vous**) → Vous vous mettez à table.<br>G12 · On se retrouve à midi. (**Nous**) → Nous nous retrouvons à midi. |
-| Les activités du quotidien | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Passer de toujours à ne… jamais<br>G11 · Je cuisine toujours. (**jamais**) → Je ne cuisine jamais.<br>G12 · Il ne se repose jamais. (**toujours**) → Il se repose toujours. |
+| Les moments de la journée | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Ordonner les actions avec un connecteur · 50 situations<br>G11 · Suite • Je dîne avec mes amis. (**Ajoute le mot qui indique cette étape.**) → Puis, je dîne avec mes amis.<br>G12 · Fin • Je nettoie le comptoir. (**Ajoute le mot qui indique cette étape.**) → Enfin, je nettoie le comptoir. |
+| Les habitudes du matin et du soir | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Accorder le pronom et le verbe · 50 situations<br>G11 · Il s’éloigne du bruit. (**Commence par « Tu ».**) → Tu t’éloignes du bruit.<br>G12 · Je me concentre sur la lecture. (**Commence par « Il ».**) → Il se concentre sur la lecture. |
+| La toilette et les vêtements | **47** · sauf V14, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Élider le pronom devant une voyelle ou un h muet · 50 situations<br>G11 · Il s’abrite sous un parapluie. (**Commence par « Tu ».**) → Tu t’abrites sous un parapluie.<br>G12 · Je m’équipe pour la randonnée. (**Commence par « Il ».**) → Il s’équipe pour la randonnée. |
+| Les trois repas | **47** · sauf V14, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Conjuguer se mettre à table · 50 situations<br>G11 · On ouvre le carton. La pizza arrive. Vous • se mettre à table. (**Conjugue se mettre au présent.**) → On ouvre le carton. La pizza arrive. Vous vous mettez à table.<br>G12 · La cabane est chaude. Le feu est allumé. Elles • se mettre à table. (**Conjugue se mettre au présent.**) → La cabane est chaude. Le feu est allumé. Elles se mettent à table. |
+| Les activités du quotidien | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Passer de toujours à ne… jamais · 50 situations<br>G11 · Je dîne toujours avec mes amis. (**Remplace toujours par ne … jamais.**) → Je ne dîne jamais avec mes amis.<br>G12 · Je nettoie toujours le comptoir. (**Remplace toujours par ne … jamais.**) → Je ne nettoie jamais le comptoir. |
 
 ## A1.11
 
 **C’est une collègue sérieuse.**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les outils du bureau | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Dire avoir besoin de et élider<br>G11 · J’ai besoin de la clé. (**un écran**) → J’ai besoin d’un écran.<br>G12 · Tu as besoin d’un stylo. (**Vous**) → Vous avez besoin d’un stylo. |
-| Les collègues | **41** · sauf V20, V26, V27, V28, V29, V30, V33, V34, V43 | 14 mots<br>**49** · sauf V30 | Accorder l’adjectif avec le sujet<br>G11 · Il est nerveux. (**Elle**) → Elle est nerveuse.<br>G12 · Elle est gentille. (**Elles**) → Elles sont gentilles. |
-| Dans l’entreprise | **49** · sauf V30 | 14 mots<br>**49** · sauf V30 | Former le futur proche<br>G11 · Je vais visiter le bureau. (**Nous**) → Nous allons visiter le bureau.<br>G12 · Ils vont arriver. (**Tu**) → Tu vas arriver. |
+| Les outils du bureau | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Dire avoir besoin de et élider · 50 situations<br>G11 · La cliente a des sacs pour le papier. (**Ajoute « besoin » après le verbe.**) → La cliente a besoin de sacs pour le papier.<br>G12 · On a une échelle pour atteindre les cartons. (**Ajoute « besoin » après le verbe.**) → On a besoin d’une échelle pour atteindre les cartons. |
+| Les collègues | **41** · sauf V20, V26, V27, V28, V29, V30, V33, V34, V43 | 17 mots<br>**49** · sauf V30 | Accorder l’adjectif avec le sujet · 50 situations<br>G11 · Il se déplace sans aide. Il est autonome. (**Parle d’une femme. Commence par Elle.**) → Elle se déplace sans aide. Elle est autonome.<br>G12 · Elle raconte des blagues. Elle est amusante. (**Parle d’un homme. Commence par Il.**) → Il raconte des blagues. Il est amusant. |
+| Dans l’entreprise | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Former le futur proche · 50 situations<br>G11 · Vous • aller visiter le dépôt (**Annonce le projet. Utilise aller au présent.**) → Vous allez visiter le dépôt.<br>G12 · Elles • aller compter les cartons (**Annonce le projet. Utilise aller au présent.**) → Elles vont compter les cartons. |
 
 ## A1.12
 
 **Ça me plaît !**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Essayer un vêtement | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Demander poliment avec vouloir<br>G11 · Je voudrais une robe. (**Nous**) → Nous voudrions une robe.<br>G12 · Nous voudrions essayer. (**Je**) → Je voudrais essayer. |
-| Choisir un cadeau | **46** · sauf V14, V30, V31, V32 | 16 mots<br>**46** · sauf V14, V30, V31, V32 | Accorder coûter avec le cadeau<br>G11 · Combien coûte le collier ? (**les bagues**) → Combien coûtent les bagues ?<br>G12 · Les montres coûtent dix francs. (**le bracelet**) → Le bracelet coûte dix francs. |
-| Choisir une couleur | **47** · sauf V14, V20, V30 | 15 mots<br>**48** · sauf V14, V30 | Accorder une couleur<br>G11 · Le pull est blanc. (**la robe**) → La robe est blanche.<br>G12 · La jupe est verte. (**les pantalons**) → Les pantalons sont verts. |
-| Les accessoires | **46** · sauf V14, V30, V31, V32 | 14 mots<br>**46** · sauf V14, V30, V31, V32 | Choisir le démonstratif de l’accessoire<br>G11 · Ce sac est à moi. (**montre**) → Cette montre est à moi.<br>G12 · Je cherche cette bague. (**lunettes**) → Je cherche ces lunettes. |
-| Les matières | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Employer être en avec une matière<br>G11 · Ce pull est en laine. (**ces pulls**) → Ces pulls sont en laine.<br>G12 · Ces robes sont en soie. (**cette robe**) → Cette robe est en soie. |
-| Les vêtements et les accessoires | **46** · sauf V14, V30, V31, V32 | 25 mots<br>**47** · sauf V30, V31, V32 | Conjuguer porter et accorder la couleur<br>G11 · Je porte un pull vert. (**une jupe**) → Je porte une jupe verte.<br>G12 · Tu portes des gants blancs. (**Elle**) → Elle porte des gants blancs. |
+| Essayer un vêtement | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Demander poliment avec vouloir · 50 situations<br>G11 · Je dois me changer. Je veux utiliser la cabine. (**Demande la même chose avec politesse.**) → Je dois me changer. Je voudrais utiliser la cabine, s’il vous plaît.<br>G12 · Ma montre est arrêtée. Je veux remplacer la pile. (**Demande la même chose avec politesse.**) → Ma montre est arrêtée. Je voudrais remplacer la pile, s’il vous plaît. |
+| Choisir un cadeau | **46** · sauf V14, V30, V31, V32 | 16 mots<br>**46** · sauf V14, V30, V31, V32 | Accorder coûter avec le cadeau · 50 situations<br>G11 · Je dois me changer. La tunique • 110 francs (**Fais une phrase avec coûter.**) → Je dois me changer. La tunique coûte 110 francs.<br>G12 · Ma montre est arrêtée. La montre • 113 francs (**Fais une phrase avec coûter.**) → Ma montre est arrêtée. La montre coûte 113 francs. |
+| Choisir une couleur | **48** · sauf V14, V30 | 15 mots<br>**48** · sauf V14, V30 | Accorder une couleur · 50 situations<br>G11 · La tunique • vert (**Fais une phrase avec être et la couleur.**) → La tunique au yoga est verte.<br>G12 · La montre • noir (**Fais une phrase avec être et la couleur.**) → La montre pour lire l’heure est noire. |
+| Les accessoires | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir le démonstratif de l’accessoire · 50 situations<br>G11 · Montrez-moi la tunique au yoga. (**Montre la chose. Utilise ce, cet, cette ou ces.**) → Montrez-moi cette tunique au yoga.<br>G12 · Elle choisit la montre pour lire l’heure. (**Montre la chose. Utilise ce, cet, cette ou ces.**) → Elle choisit cette montre pour lire l’heure. |
+| Les matières | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Employer être en avec une matière · 50 situations<br>G11 · Je dois me changer. La tunique • lin (**Fais une phrase avec être en.**) → Je dois me changer. La tunique est en lin.<br>G12 · Ma montre est arrêtée. La montre • métal (**Fais une phrase avec être en.**) → Ma montre est arrêtée. La montre est en métal. |
+| Les vêtements et les accessoires | **47** · sauf V30, V31, V32 | 25 mots<br>**47** · sauf V30, V31, V32 | Conjuguer porter et accorder la couleur · 50 situations<br>G11 · Vous • porter une tunique • vert • au yoga (**Écris la phrase. Accorde la couleur.**) → Vous portez une tunique verte au yoga.<br>G12 · Elles • porter une montre • noir • pour lire l’heure (**Écris la phrase. Accorde la couleur.**) → Elles portent une montre noire pour lire l’heure. |
 
 ## A1.13
 
 **Je suis végétarien !**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Commander un plat sans viande | **48** · sauf V31, V32 | 16 mots<br>**48** · sauf V31, V32 | Remplacer le partitif après une négation<br>G11 · Je mange du jambon. (**non**) → Je ne mange pas de jambon.<br>G12 · Il ajoute de l’huile. (**non**) → Il n’ajoute pas d’huile. |
-| Choisir une boisson | **48** · sauf V31, V32 | 14 mots<br>**48** · sauf V31, V32 | Passer de avec à sans<br>G11 · Un café avec du sucre. (**sans**) → Un café sans sucre.<br>G12 · Un thé sans lait. (**avec**) → Un thé avec du lait. |
-| Les fruits et les légumes | **46** · sauf V14, V30, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Exprimer la quantité avec de<br>G11 · Je prends trois tomates. (**un kilo**) → Je prends un kilo de tomates.<br>G12 · Je veux des fraises. (**une barquette**) → Je veux une barquette de fraises. |
+| Commander un plat sans viande | **48** · sauf V31, V32 | 16 mots<br>**48** · sauf V31, V32 | Remplacer le partitif après une négation · 50 situations<br>G11 · Il demande des glaçons dans la glacière. (**Dis le contraire avec ne … pas.**) → Il ne demande pas de glaçons dans la glacière.<br>G12 · Je prends de l’ananas avec le poulet. (**Dis le contraire avec ne … pas.**) → Je ne prends pas d’ananas avec le poulet. |
+| Choisir une boisson | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Passer de avec à sans · 50 situations<br>G11 · Elle demande un jus de poire avec du jus de pomme. (**Remplace avec par sans.**) → Elle demande un jus de poire sans jus de pomme.<br>G12 · Servez-moi un thé à la menthe avec des biscuits. (**Remplace avec par sans.**) → Servez-moi un thé à la menthe sans biscuits. |
+| Les fruits et les légumes | **47** · sauf V14, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Exprimer la quantité avec de · 50 situations<br>G11 · Elle demande un bac • glaçons dans la glacière. (**Relie la quantité et le produit avec de ou d’.**) → Elle demande un bac de glaçons dans la glacière.<br>G12 · Servez-moi une tranche • ananas avec le poulet. (**Relie la quantité et le produit avec de ou d’.**) → Servez-moi une tranche d’ananas avec le poulet. |
 
 ## A1.14
 
 **Une tarte pour combien ?**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Le pain et les sandwichs | **49** · sauf V14 | 14 mots<br>**49** · sauf V14 | Choisir au, à la ou aux<br>G11 · Un sandwich au poulet. (**tomate**) → Un sandwich à la tomate.<br>G12 · Une tarte à la crème. (**pommes**) → Une tarte aux pommes. |
-| Les viennoiseries | **49** · sauf V14 | 14 mots<br>**49** · sauf V14 | Remplacer un nom par en et garder la quantité<br>G11 · Je prends deux croissants. (**en**) → J’en prends deux.<br>G12 · Nous voulons trois brioches. (**en**) → Nous en voulons trois. |
-| Les pâtisseries | **47** · sauf V14, V31, V32 | 14 mots<br>**47** · sauf V14, V31, V32 | Conjuguer préférer<br>G11 · Je préfère le flan. (**Nous**) → Nous préférons le flan.<br>G12 · Vous préférez les tartes. (**Tu**) → Tu préfères les tartes. |
-| Les recettes et les quantités | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Élider de après une quantité<br>G11 · Un litre de lait. (**eau**) → Un litre d’eau.<br>G12 · Un peu d’huile. (**crème**) → Un peu de crème. |
+| Le pain et les sandwichs | **49** · sauf V14 | 15 mots<br>**49** · sauf V14 | Choisir au, à la ou aux · 50 situations<br>G11 · Elle demande des gâteaus • carottes à partager. (**Relie le produit et son goût.**) → Elle demande des gâteaus aux carottes à partager.<br>G12 · Servez-moi des biscuits • épices dans ma boîte. (**Relie le produit et son goût.**) → Servez-moi des biscuits aux épices dans ma boîte. |
+| Les viennoiseries | **49** · sauf V14 | 15 mots<br>**49** · sauf V14 | Remplacer un nom par en et garder la quantité · 50 situations<br>G11 · Elles commandent quatre gâteaus aux carottes à partager. (**Remplace « gâteaus aux carottes » par en.**) → Elles en commandent quatre à partager.<br>G12 · Je prépare cinq biscuits aux épices dans ma boîte. (**Remplace « biscuits aux épices » par en.**) → J’en prépare cinq dans ma boîte. |
+| Les pâtisseries | **47** · sauf V14, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Conjuguer préférer · 50 situations<br>G11 · Vous • préférer les gâteaus aux carottes à partager (**Mets « préférer » au présent.**) → Vous préférez les gâteaus aux carottes à partager.<br>G12 · Elles • préférer les biscuits aux épices dans ma boîte (**Mets « préférer » au présent.**) → Elles préfèrent les biscuits aux épices dans ma boîte. |
+| Les recettes et les quantités | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Élider de après une quantité · 50 situations<br>G11 · Prends un bac • glaçons dans la glacière. (**Relie la quantité et le produit avec de ou d’.**) → Prends un bac de glaçons dans la glacière.<br>G12 · Ajoute une tranche • ananas avec le poulet. (**Relie la quantité et le produit avec de ou d’.**) → Ajoute une tranche d’ananas avec le poulet. |
 
 ## A1.15
 
 **Mon corps**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les parties du corps | **47** · sauf V30, V31, V32 | 14 mots<br>**47** · sauf V30, V31, V32 | Mettre la partie du corps au pluriel<br>G11 · Je plie le genou. (**pluriel**) → Je plie les genoux.<br>G12 · Je lève les bras. (**singulier**) → Je lève le bras. |
-| Les parties du visage | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Passer de l’œil aux yeux<br>G11 · Je ferme l’œil. (**pluriel**) → Je ferme les yeux.<br>G12 · Je dessine deux yeux. (**un seul**) → Je dessine un œil. |
+| Les parties du corps | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Mettre la partie du corps au pluriel · 50 situations<br>G11 · Je passe le doigt dans mes cheveux. (**Mets « le doigt » au pluriel.**) → Je passe les doigts dans mes cheveux.<br>G12 · Je montre la dent au dentiste. (**Mets « la dent » au pluriel.**) → Je montre les dents au dentiste. |
+| Les parties du visage | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Passer de l’œil aux yeux · 50 situations<br>G11 · Le client ferme l’œil chez le coiffeur. (**Parle des deux yeux.**) → Le client ferme les yeux chez le coiffeur.<br>G12 · La frange cache l’œil sur le portrait de Léa. (**Parle des deux yeux.**) → La frange cache les yeux sur le portrait de Léa. |
 
 ## A1.16
 
 **Chez le médecin**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Dire où on a mal | **47** · sauf V30, V31, V32 | 13 mots<br>**47** · sauf V30, V31, V32 | Choisir au, à la, à l’ ou aux<br>G11 · J’ai mal au dos. (**tête**) → J’ai mal à la tête.<br>G12 · Il a mal à l’oreille. (**pieds**) → Il a mal aux pieds. |
-| Déplacer un rendez-vous médical | **49** · sauf V30 | 16 mots<br>**49** · sauf V30 | Distinguer la personne et l’heure du rendez-vous<br>G11 · Je vais chez le médecin. (**la dentiste**) → Je vais chez la dentiste.<br>G12 · Je viens à midi. (**dix heures**) → Je viens à dix heures. |
-| Les symptômes | **47** · sauf V30, V31, V32 | 14 mots<br>**49** · sauf V30 | Choisir être ou avoir<br>G11 · J’ai de la fièvre. (**malade**) → Je suis malade.<br>G12 · Nous sommes malades. (**la nausée**) → Nous avons la nausée. |
-| Les professionnels de santé | **49** · sauf V30 | 14 mots<br>**49** · sauf V30 | Choisir chez ou à selon la destination<br>G11 · Je vais chez le médecin. (**pharmacie**) → Je vais à la pharmacie.<br>G12 · Elle va à la pharmacie. (**dentiste**) → Elle va chez le dentiste. |
-| Les centres de soins | **49** · sauf V30 | 14 mots<br>**49** · sauf V30 | Employer les prépositions de lieu<br>G11 · Je vais au cabinet. (**hôpital**) → Je vais à l’hôpital.<br>G12 · Il attend dans la salle. (**couloir**) → Il attend dans le couloir. |
+| Dire où on a mal | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir au, à la, à l’ ou aux · 50 situations<br>G11 · Dans un trou, elle a mal • doigts (**Complète avec au, à la, à l’ ou aux.**) → Dans un trou, elle a mal aux doigts.<br>G12 · En descendant du bateau, tu as mal • dent (**Complète avec au, à la, à l’ ou aux.**) → En descendant du bateau, tu as mal à la dent. |
+| Déplacer un rendez-vous médical | **49** · sauf V30 | 16 mots<br>**49** · sauf V30 | Distinguer la personne et l’heure du rendez-vous · 50 situations<br>G11 · La jambe est guérie. Il faut retirer le plâtre avec le chirurgien. (**Pose une question sur la personne. Utilise « faut-il ».**) → La jambe est guérie. Avec qui faut-il retirer le plâtre ?<br>G12 · La peau est encore rouge. Il faut vérifier la cicatrice après mon opération à 13 heures. (**Pose une question sur l’heure. Utilise « faut-il ».**) → La peau est encore rouge. À quelle heure faut-il vérifier la cicatrice après mon opération ? |
+| Les symptômes | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Choisir être ou avoir · 50 situations<br>G11 · Vous • le bras cassé (**Ajoute être ou avoir au présent.**) → Vous avez le bras cassé.<br>G12 · Il • en pleine forme après la marche (**Ajoute être ou avoir au présent.**) → Il est en pleine forme après la marche. |
+| Les professionnels de santé | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Choisir chez ou à selon la destination · 50 situations<br>G11 · Retirer le plâtre • la consultation (**Indique la destination. Utilise aller.**) → Je vais à la consultation pour retirer le plâtre.<br>G12 · Vérifier la cicatrice après mon opération • le chirurgien (**Indique la destination. Utilise aller.**) → Je vais chez le chirurgien pour vérifier la cicatrice après mon opération. |
+| Les centres de soins | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Employer les prépositions de lieu · 50 situations<br>G11 · Retirer le plâtre • la consultation (**Indique la destination. Utilise aller.**) → Pour retirer le plâtre, mes parents vont à la consultation.<br>G12 · Vérifier la cicatrice après mon opération • le cabinet (**Indique la destination. Utilise aller.**) → Pour vérifier la cicatrice après mon opération, on va au cabinet. |
 
 ## A1.17
 
 **À la pharmacie**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les documents de la pharmacie | **49** · sauf V30 | 14 mots<br>**49** · sauf V30 | Reformuler avec devoir ou il faut<br>G11 · Il faut signer. (**Nous devons**) → Nous devons signer.<br>G12 · Vous devez attendre. (**Il faut**) → Il faut attendre. |
-| Les médicaments | **50** · tous | 14 mots<br>**50** · tous | Accorder quel avec le produit<br>G11 · Quel sirop prenez-vous ? (**gélules**) → Quelles gélules prenez-vous ?<br>G12 · Quelle boîte voulez-vous ? (**produits**) → Quels produits voulez-vous ? |
-| Les produits de soin et d’hygiène | **47** · sauf V14, V31, V32 | 14 mots<br>**48** · sauf V31, V32 | Dire ce qui est présent ou absent<br>G11 · Il y a un savon. (**absent, il manque**) → Il manque un savon.<br>G12 · Il manque une brosse. (**présente, il y a**) → Il y a une brosse. |
-| Les blessures | **47** · sauf V30, V31, V32 | 14 mots<br>**47** · sauf V30, V31, V32 | Accorder tombé avec le sujet<br>G11 · Il est tombé. (**Elle**) → Elle est tombée.<br>G12 · Elle est tombée. (**Elles**) → Elles sont tombées. |
-| Trouver la pharmacie de garde | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Conjuguer devoir suivi de l’infinitif<br>G11 · Je dois appeler. (**Nous**) → Nous devons appeler.<br>G12 · Vous devez sonner. (**Elle**) → Elle doit sonner. |
+| Les documents de la pharmacie | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Reformuler avec devoir ou il faut · 50 situations<br>G11 · Il faut retirer le plâtre. (**Utilise devoir avec « Vous ».**) → Vous devez retirer le plâtre.<br>G12 · Elles doivent vérifier la cicatrice après mon opération. (**Commence par « Il ». Utilise falloir.**) → Il faut vérifier la cicatrice après mon opération. |
+| Les médicaments | **50** · tous | 15 mots<br>**50** · tous | Accorder quel avec le produit · 50 situations<br>G11 · Écharpe • soutenir le bras (**Pose la question avec choisir et quel.**) → Quelle écharpe choisir pour soutenir le bras ?<br>G12 · Ruban • fixer la gaze (**Pose la question avec choisir et quel.**) → Quel ruban choisir pour fixer la gaze ? |
+| Les produits de soin et d’hygiène | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Dire ce qui est présent ou absent · 50 situations<br>G11 · Soutenir le bras • Il y a une écharpe. (**Dis le contraire.**) → Soutenir le bras • Il n’y a pas d’écharpe.<br>G12 · Fixer la gaze • Il n’y a pas de ruban. (**Dis le contraire.**) → Fixer la gaze • Il y a un ruban. |
+| Les blessures | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder tombé avec le sujet · 50 situations<br>G11 · Les enfants tombent dans un trou. (**Raconte la chute au passé.**) → Les enfants sont tombés dans un trou.<br>G12 · Mes sœurs tombent en descendant du bateau. (**Raconte la chute au passé.**) → Mes sœurs sont tombées en descendant du bateau. |
+| Trouver la pharmacie de garde | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Conjuguer devoir suivi de l’infinitif · 50 situations<br>G11 · Vous • devoir soutenir le bras (**Mets « devoir » au présent.**) → Vous devez soutenir le bras.<br>G12 · Elles • devoir fixer la gaze (**Mets « devoir » au présent.**) → Elles doivent fixer la gaze. |
 
 ## A1.18
 
 **Quel bus va à la mairie ?**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Prendre le bon bus | **47** · sauf V30, V31, V32 | 14 mots<br>**47** · sauf V30, V31, V32 | Conjuguer aller au présent<br>G11 · Je vais à la gare. (**Ils**) → Ils vont à la gare.<br>G12 · Tu vas au parc. (**Nous**) → Nous allons au parc. |
-| Indiquer un chemin à pied | **47** · sauf V30, V31, V32 | 13 mots<br>**47** · sauf V30, V31, V32 | Adapter l’impératif pour guider<br>G11 · Tourne à droite. (**vous**) → Tournez à droite.<br>G12 · Allez tout droit. (**tu**) → Va tout droit. |
-| Les lieux en ville | **46** · sauf V14, V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir au ou à la<br>G11 · Je vais au marché. (**poste**) → Je vais à la poste.<br>G12 · On va à la banque. (**parc**) → On va au parc. |
+| Prendre le bon bus | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Conjuguer aller au présent · 50 situations<br>G11 · Vous • aller au château visiter la tour (**Mets « aller » au présent.**) → Vous allez au château visiter la tour.<br>G12 · Elles • aller à la pharmacie retirer un médicament (**Mets « aller » au présent.**) → Elles vont à la pharmacie retirer un médicament. |
+| Indiquer un chemin à pied | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Adapter l’impératif pour guider · 50 situations<br>G11 · Laisse le musée à droite ! (**Donne la consigne au groupe.**) → Laissez le musée à droite !<br>G12 · Évitez le tunnel ! (**Donne la consigne à ton ami.**) → Évite le tunnel ! |
+| Les lieux en ville | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir au ou à la · 50 situations<br>G11 · Visiter la tour • le château (**Indique la destination avec aller.**) → Pour visiter la tour, tu vas au château.<br>G12 · Retirer un médicament • la pharmacie (**Indique la destination avec aller.**) → Pour retirer un médicament, elle va à la pharmacie. |
 
 ## A1.19
 
 **Tu vas où ?**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Lire un horaire de train | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder quel avec le nom du trajet<br>G11 · Quel train arrive ? (**voies, sont libres**) → Quelles voies sont libres ?<br>G12 · Quelle ligne est directe ? (**trains**) → Quels trains sont directs ? |
-| Acheter un titre de transport | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Accorder quel dans une demande<br>G11 · Quel billet voulez-vous ? (**carte**) → Quelle carte voulez-vous ?<br>G12 · Quelle zone traversez-vous ? (**pluriel**) → Quelles zones traversez-vous ? |
-| Partager un trajet en voiture | **47** · sauf V30, V31, V32 | 14 mots<br>**47** · sauf V30, V31, V32 | Interroger sur le véhicule ou la place<br>G11 · Quel parking choisis-tu ? (**voiture**) → Quelle voiture choisis-tu ?<br>G12 · Quelle place est libre ? (**pluriel**) → Quelles places sont libres ? |
-| Partir en car | **49** · sauf V30 | 14 mots<br>**49** · sauf V30 | Accorder quel au pluriel<br>G11 · Quel arrêt est prévu ? (**pluriel**) → Quels arrêts sont prévus ?<br>G12 · Quelles villes visite-t-on ? (**singulier**) → Quelle ville visite-t-on ? |
+| Lire un horaire de train | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder quel avec le nom du trajet · 50 situations<br>G11 · Le tunnel passe sous la montagne. (**Pose la question avec une forme de quel.**) → Quel tunnel passe sous la montagne ?<br>G12 · La direction est indiquée en bleu. (**Pose la question avec une forme de quel.**) → Quelle direction est indiquée en bleu ? |
+| Acheter un titre de transport | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Accorder quel dans une demande · 50 situations<br>G11 · Présenter pour le remboursement • le document (**Pose la question avec une forme de quel.**) → Quel document présenter pour le remboursement ?<br>G12 · Envoyer pour la carte • la photo (**Pose la question avec une forme de quel.**) → Quelle photo envoyer pour la carte ? |
+| Partager un trajet en voiture | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Interroger sur le véhicule ou la place · 50 situations<br>G11 · La clé ouvre le coffre. (**Pose la question avec une forme de quel.**) → Quelle clé ouvre le coffre ?<br>G12 · Le siège avance tout seul. (**Pose la question avec une forme de quel.**) → Quel siège avance tout seul ? |
+| Partir en car | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder quel au pluriel · 50 situations<br>G11 · Les voyageurs attendent le deuxième car. (**Pose la question avec une forme de quel.**) → Quels voyageurs attendent le deuxième car ?<br>G12 · Les équipes viennent au tournoi. (**Pose la question avec une forme de quel.**) → Quelles équipes viennent au tournoi ? |
 
 ## A1.20
 
 **J’ai un vol pour Bruxelles.**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Vérifier un vol | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir la préposition de destination<br>G11 · Je vais à Paris. (**Maroc**) → Je vais au Maroc.<br>G12 · On part en Suisse. (**Pays-Bas**) → On part aux Pays-Bas. |
-| Enregistrer et retrouver ses bagages | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Dire la provenance avec de, d’, du ou des<br>G11 · Je viens du Canada. (**Italie**) → Je viens d’Italie.<br>G12 · Elle arrive de Paris. (**États-Unis**) → Elle arrive des États-Unis. |
-| Préparer ses documents de voyage | **47** · sauf V30, V31, V32 | 14 mots<br>**47** · sauf V30, V31, V32 | Distinguer provenance et destination<br>G11 · Je viens du Maroc. (**aller**) → Je vais au Maroc.<br>G12 · Nous allons en Italie. (**venir**) → Nous venons d’Italie. |
+| Vérifier un vol | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir la préposition de destination · 50 situations<br>G11 · Il part • Turquie pour faire des achats. (**Ajoute le mot qui indique la destination.**) → Il part en Turquie pour faire des achats.<br>G12 · Nous allons • Luxembourg pour signer un contrat. (**Ajoute le mot qui indique la destination.**) → Nous allons au Luxembourg pour signer un contrat. |
+| Enregistrer et retrouver ses bagages | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Dire la provenance avec de, d’, du ou des · 50 situations<br>G11 · Vous ramenez un panier • Turquie. (**Ajoute le mot qui indique l’origine.**) → Vous ramenez un panier de Turquie.<br>G12 · Je rapporte une mallette • Luxembourg. (**Ajoute le mot qui indique l’origine.**) → Je rapporte une mallette du Luxembourg. |
+| Préparer ses documents de voyage | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Distinguer provenance et destination · 50 situations<br>G11 · Le groupe rentre • Turquie. Je transporte un panier. (**Ajoute le mot qui indique l’origine.**) → Le groupe rentre de Turquie. Je transporte un panier.<br>G12 · Je pars • Luxembourg pour signer un contrat. (**Ajoute le mot qui indique la destination.**) → Je pars au Luxembourg pour signer un contrat. |
 
 ## A1.21
 
 **On voudrait réserver pour 2 nuits.**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Réserver une chambre | **47** · sauf V30, V31, V32 | 15 mots<br>**49** · sauf V30 | Poser une question de lieu au pluriel<br>G11 · Où est la clé ? (**pluriel**) → Où sont les clés ?<br>G12 · Où sont les chambres ? (**singulier**) → Où est la chambre ? |
-| Choisir une formule de séjour | **46** · sauf V14, V30, V31, V32 | 15 mots<br>**46** · sauf V14, V30, V31, V32 | Demander le lieu ou le moment<br>G11 · Où mangez-vous ? (**moment**) → Quand mangez-vous ?<br>G12 · Quand prenez-vous le repas ? (**lieu**) → Où prenez-vous le repas ? |
-| Décrire la chambre | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Situer un objet par rapport à un autre<br>G11 · La lampe est à côté du lit. (**porte**) → La lampe est à côté de la porte.<br>G12 · Le sac est à droite de la chaise. (**fauteuil**) → Le sac est à droite du fauteuil. |
-| Explorer les paysages suisses | **47** · sauf V14, V31, V32 | 14 mots<br>**47** · sauf V14, V31, V32 | Employer près de et au bord de<br>G11 · Je suis près du lac. (**forêt**) → Je suis près de la forêt.<br>G12 · On marche au bord de la rivière. (**lac**) → On marche au bord du lac. |
+| Réserver une chambre | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Poser une question de lieu au pluriel · 50 situations<br>G11 · Je dois me changer. Les vêtements sont dans la malle. (**Demande le lieu. Commence par « Les vêtements ».**) → Je dois me changer. Les vêtements sont où ?<br>G12 · Mon nez coule. Les mouchoirs sont dans la poche. (**Demande le lieu. Commence par « Où ».**) → Mon nez coule. Où sont les mouchoirs ? |
+| Choisir une formule de séjour | **46** · sauf V14, V30, V31, V32 | 15 mots<br>**46** · sauf V14, V30, V31, V32 | Demander le lieu ou le moment · 50 situations<br>G11 · Réserver une nuit de plus • le moment (**Demande le moment avec « doit-on ».**) → Quand doit-on réserver une nuit de plus ?<br>G12 · Régler la taxe • le lieu (**Demande le lieu avec « peut-on ».**) → Où peut-on régler la taxe ? |
+| Décrire la chambre | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Situer un objet par rapport à un autre · 50 situations<br>G11 · Les vêtements • dans la malle (**Fais une phrase avec sont.**) → Les vêtements sont dans la malle.<br>G12 · Les mouchoirs • dans la poche (**Fais une phrase avec sont.**) → Les mouchoirs sont dans la poche. |
+| Explorer les paysages suisses | **47** · sauf V14, V31, V32 | 15 mots<br>**47** · sauf V14, V31, V32 | Employer près de et au bord de · 50 situations<br>G11 · La buvette sert des glaces • le plan d’eau (**Ajoute le lieu avec « au bord ».**) → La buvette sert des glaces au bord du plan d’eau.<br>G12 · Un tracteur passe • la ferme (**Ajoute le lieu avec « près ».**) → Un tracteur passe près de la ferme. |
 
 ## A1.22
 
 **La météo**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Quel temps fait-il ? | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Distinguer il fait et il y a<br>G11 · Il fait beau. (**du vent**) → Il y a du vent.<br>G12 · Il y a du soleil. (**chaud**) → Il fait chaud. |
+| Quel temps fait-il ? | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Distinguer il fait et il y a · 50 situations<br>G11 · Météo • mauvais pour le vélo. (**Fais une phrase avec « Il fait » ou « Il y a ».**) → Il fait mauvais pour le vélo.<br>G12 · Météo • des flaques dans la rue. (**Fais une phrase avec « Il fait » ou « Il y a ».**) → Il y a des flaques dans la rue. |
 
 ## A1.23
 
 **Les activités sportives**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Proposer une activité sportive | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir du, de la ou de l’ après faire<br>G11 · Je fais du vélo. (**natation**) → Je fais de la natation.<br>G12 · Nous faisons de la randonnée. (**escalade**) → Nous faisons de l’escalade. |
+| Proposer une activité sportive | **47** · sauf V30, V31, V32 | 15 mots<br>**47** · sauf V30, V31, V32 | Choisir du, de la ou de l’ après faire · 50 situations<br>G11 · Vous faites • canoë en famille. (**Ajoute du, de la ou de l’.**) → Vous faites du canoë en famille.<br>G12 · Elles font • ski de fond dans la vallée. (**Ajoute du, de la ou de l’.**) → Elles font du ski de fond dans la vallée. |
 
 ## A1.24
 
 **On va voir ce spectacle ?**
 
-| Sous-thème | Vocabulaire · 12 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
+| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Inviter à un spectacle | **47** · sauf V30, V31, V32 | 15 mots<br>**49** · sauf V30 | Accorder le démonstratif<br>G11 · Ce concert est gratuit. (**entrée**) → Cette entrée est gratuite.<br>G12 · Je prends ce billet. (**pluriel**) → Je prends ces billets. |
-| Organiser une visite au musée | **50** · tous | 15 mots<br>**50** · tous | Distinguer ce, cet et cette<br>G11 · Je vois ce portrait. (**atelier**) → Je vois cet atelier.<br>G12 · J’aime cet atelier. (**exposition**) → J’aime cette exposition. |
-| Trouver le lieu de la sortie | **47** · sauf V30, V31, V32 | 14 mots<br>**47** · sauf V30, V31, V32 | Employer cet devant une voyelle<br>G11 · Je connais ce théâtre. (**escalier**) → Je connais cet escalier.<br>G12 · Regarde cet escalier. (**portes**) → Regarde ces portes. |
-| Rencontrer les artistes | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder le démonstratif avec la personne<br>G11 · Ce chanteur arrive. (**artiste, un homme**) → Cet artiste arrive.<br>G12 · Cette danseuse arrive. (**pluriel**) → Ces danseuses arrivent. |
+| Inviter à un spectacle | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder le démonstratif · 50 situations<br>G11 · Le groupe chante en allemand. (**Remplace l’article par ce, cet, cette ou ces.**) → Ce groupe chante en allemand.<br>G12 · La carte donne une réduction. (**Remplace l’article par ce, cet, cette ou ces.**) → Cette carte donne une réduction. |
+| Organiser une visite au musée | **50** · tous | 15 mots<br>**50** · tous | Distinguer ce, cet et cette · 50 situations<br>G11 · La famille attend l’ascenseur près des casiers. (**Remplace l’article par ce, cet, cette ou ces.**) → La famille attend cet ascenseur près des casiers.<br>G12 · Nous comparons la peinture avec une photo. (**Remplace l’article par ce, cet, cette ou ces.**) → Nous comparons cette peinture avec une photo. |
+| Trouver le lieu de la sortie | **48** · sauf V31, V32 | 15 mots<br>**48** · sauf V31, V32 | Employer cet devant une voyelle · 50 situations<br>G11 · L’espace vert accueille le festival. (**Remplace l’article par ce, cet, cette ou ces.**) → Cet espace vert accueille le festival.<br>G12 · L’atelier de dessin manque de papier. (**Remplace l’article par ce, cet, cette ou ces.**) → Cet atelier de dessin manque de papier. |
+| Rencontrer les artistes | **49** · sauf V30 | 15 mots<br>**49** · sauf V30 | Accorder le démonstratif avec la personne · 50 situations<br>G11 · Le magicien cache une carte. (**Remplace l’article par ce, cet, cette ou ces.**) → Ce magicien cache une carte.<br>G12 · La décoratrice place les fleurs. (**Remplace l’article par ce, cet, cette ou ces.**) → Cette décoratrice place les fleurs. |
 
 <!-- Mise à jour avec node scripts/documenter-parcours-fle-a1.cjs --write -->

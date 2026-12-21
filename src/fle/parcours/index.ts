@@ -1,4 +1,5 @@
-import { familyCards } from '../vocabulaire/famille-cartes'
+import { portrait } from '../vocabulaire/famille'
+import { familyAlbum, familyCards, guestImage, scenes } from '../vocabulaire/famille-cartes'
 import lessons from './lecons.json'
 import openings from './situations.json'
 import restaurant from './restaurant.json'
@@ -127,7 +128,17 @@ function scenario(n: number, l: Lesson, i: number, sheet: number) {
 
 // L’identifiant reste stable quand on insère une leçon dans la progression.
 const courseFor = (n: number) => cours.find(c => c.id === 'a1-l' + String(n).padStart(2, '0'))!
-const familyPictures = [0,4,0,1,2,5,6,7,8,9,13,11,12,13,17,6,14,15,18,19]
+// Les photos de Noé suivent le lien de parenté, pas l’ordre des cartes de vocabulaire.
+const familyPhoto = (name: string) => '/lib/images/vocabulaire/famille-personnes/' + name + '.webp'
+const familyPictures: Record<string, string> = {
+  frère: portrait('leo'), 'grand-père': portrait('jean'), 'grand-mère': portrait('rosa'),
+  'frères jumeaux': guestImage('twins'), parents: scenes.parents, cousins: guestImage('cousins'),
+  tante: guestImage('emma'), oncle: portrait('marc'), fille: familyPhoto('fille'), fils: familyPhoto('garçon'),
+  mère: portrait('nina'), père: familyPhoto('pere'), 'grands-parents': scenes.grandparents,
+  enfants: familyPhoto('cousins'), cousine: guestImage('ana'), mari: guestImage('paul'),
+  femme: portrait('mila'), neveu: guestImage('enfant'), nièce: portrait('ines'),
+}
+
 function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType<typeof family>, alt: string) {
   const course = courseFor(n)
   const lesson = lessons[String(n) as keyof typeof lessons]
@@ -139,16 +150,21 @@ function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType
       : n === 2 ? `Sur la photo, je vois ${word}.` : [
       `Je reconnais ${word}.`, `Tu vois ${word} ?`, `Voici ${word}.`, `Je montre ${word}.`, `Où est ${word} ?`,
     ][word.startsWith('les ') ? i%4 : i%5]!
-    return {word, image:image!, audio:audio!, group:course.id, sentence}
+    // Dans la banque historique du sport, les cartes 29 à 45 appartiennent désormais à la météo.
+    const group = n === 19 && i >= 28 && i < 45 ? 'a1-l24' : course.id
+    return {word, image:image!, audio:audio!, group, sentence}
   })
   const cases = images.map((_, i) => build(i))
   const readings = cases.map(c => c.reading)
   const messages = cases.map(c => c.message)
   const situations = cases.map(({situation}, i) => {
-    const pic = images[n === 2 ? familyPictures[i]! : i]!
-    return { ...situation,
-      image: i === 0 ? `/lib/images/fle/parcours/${n}.webp` : i < 20 ? pic.image : '',
-      alt: i === 0 ? alt : i < 20 ? pic.word : '' }
+    if (!i) return { ...situation, image: `/lib/images/fle/parcours/${n}.webp`, alt }
+    if (i >= 20) return { ...situation, image: '', alt: '' }
+    if (n === 2) {
+      const [name, link] = famille[i]!
+      return { ...situation, image: familyPictures[link!]!, alt: 'Photo de ' + name }
+    }
+    return { ...situation, image: images[i]!.image, alt: images[i]!.word }
   })
   // La scène d’ouverture conserve le même identifiant pour les quatre compétences.
   const opening = openings[String(n) as keyof typeof openings]
@@ -158,12 +174,12 @@ function makeLesson(n: number, rows: string[][], build: (i:number) => ReturnType
     messages.unshift({ id: scene.id, title, ...message })
     situations.unshift(scene)
   }
-  // Les scènes de Noé conservent leurs propres supports, indépendants de l’album de Mila.
-  const cards = n === 2 ? familyCards.filter(c => ['famille-mila', 'proches', 'groupes', 'entourage'].includes(c.group))
-    : n === 19 ? images.filter((_, i) => i < 28 || i >= 45) : images
+  // Conserver les indices des fiches enregistrées et proposer les autres cartes en choix manuel.
+  const active = n === 2 ? familyAlbum : images.filter(c => c.group === course.id)
+  const cards = n === 2 ? familyCards : [...active, ...images.filter(c => c.group !== course.id)]
   return {
     title:course.title, firstWords:n === 2 ? [0, 1, 3] : [0,1,2], firstSituation:situations[0]!.id,
-    images: cards, grammarRows:cases.map(c => c.grammar), dialogues: n === 11 ? restaurant : cases.map(c => c.dialogue),
+    images: cards, automaticCards: active.length, grammarRows:cases.map(c => c.grammar), dialogues: n === 11 ? restaurant : cases.map(c => c.dialogue),
     readings, messages, situations,
   }
 }

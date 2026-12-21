@@ -12,7 +12,13 @@ function load(file) {
   }
   if (cache.has(file)) return cache.get(file).exports
   const module = { exports: {} }; cache.set(file, module)
-  if (file.endsWith('.json')) { const raw=JSON.parse(fs.readFileSync(file,'utf8')); module.exports=/\/src\/(?:tcf\/content\/[^/]+\/(?:ce|co)\.json|grammaire\/exercises\/co-bank\.json)$/.test(file)?load(path.join(root,'src/tcf/editorial-json.mjs')).normalizeEditorialBank(raw):raw; return module.exports }
+  if (file.endsWith('.json')) {
+    const raw = JSON.parse(fs.readFileSync(file,'utf8'))
+    // Vite utilise aussi les barres obliques sur Windows.
+    const editorial = /\/src\/(?:tcf\/content\/[^/]+\/(?:ce|co)\.json|grammaire\/exercises\/co-bank\.json)$/.test(file.replaceAll('\\','/'))
+    module.exports = editorial ? load(path.join(root,'src/tcf/editorial-json.mjs')).normalizeEditorialBank(raw) : raw
+    return module.exports
+  }
   if (file.endsWith('.css')) return module.exports
   if (/\.(?:webp|svg|png|jpg)(?:\?inline)?$/.test(file)) { module.exports=file; return file }
   const globImport = /import\.meta\.glob(?:<[^>]+>)?\(\s*('[^']+'|\[[^\]]+\])\s*,\s*\{[^}]*\}\)/g
@@ -32,7 +38,7 @@ function load(file) {
   }).outputText
   const env = Object.fromEntries(Object.entries(process.env).filter(([name])=>name.startsWith('VITE_')))
   new Function('require','module','exports','__testViteEnv', code)(id => {
-    if(id.startsWith('__eager_glob__:')) return Object.fromEntries(fs.globSync(id.slice(15),{cwd:path.dirname(file)}).map(name=>['./'+name,load(path.join(path.dirname(file),name))]))
+    if(id.startsWith('__eager_glob__:')) return Object.fromEntries(fs.globSync(id.slice(15),{cwd:path.dirname(file)}).map(name=>['./'+name.replaceAll('\\','/'),load(path.join(path.dirname(file),name))]))
     return id.startsWith('@/') ? load(path.join(root,'src',id.slice(2))) : id.startsWith('.') ? load(path.resolve(path.dirname(file),id)) : require(id)
   },module,module.exports,{...env,MODE:'test',DEV:false,PROD:false,SSR:false,BASE_URL:'/'})
   return module.exports

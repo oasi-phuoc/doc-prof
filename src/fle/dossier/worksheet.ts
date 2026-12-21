@@ -1,4 +1,5 @@
 import { readingBank } from '../lectures/bank'
+import { grammarVersion } from '../grammaire/banks'
 import { sceneCount } from '../scenarios/scenes'
 import type { PageConfig } from '@/math/types'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -15,7 +16,8 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
   const options = { words, advanced, track, training, oralCards, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
-    fleDossier: { ...options, part: step.part, step, questions:settings?.part===step.part ? settings.questions : undefined },
+    fleDossier: { ...options, part: step.part, step, ...(step.part === 'grammaire' && grammarVersion(unit)),
+      questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
 
@@ -186,7 +188,8 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
   return {
-    ...options, ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
+    ...options, ...(options.part === 'grammaire' && grammarVersion(unit)),
+    ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
       scenario:(options.scenario+1+draw%(total-1))%total,
     }),

@@ -20,9 +20,12 @@ function illustration(text) {
   }
   const name = text.toLowerCase().replaceAll(' ','-').replace(',','-').replace('%','pourcent')
   if (/^\d+([,.]\d+)? CHF$/.test(text)) return {kind:'prix',name,text}
+  if (/^(?:[1-9]|[12]\d|3[01]) (?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)$/.test(text))
+    return {kind:'calendrier',name:name.normalize('NFD').replace(/\p{M}/gu,''),text}
   if (/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|\d+ (jour|semaine|mois|an|nuit)s?)$/.test(text))
     return {kind:'calendrier',name,text}
   if (/^\d+ minutes?$/.test(text)) return {kind:'duree',name,text:text.replace(/minutes?$/,'min')}
+  if (/^\d+ go$/.test(text)) return {kind:'donnees',name,text:text.replace(/go$/,'Go')}
   if (/^\d+ kg$/.test(text)) return {kind:'poids',name,text}
   if (/^\d+ (cm|litres?|km|m|watts?|places?|%)$/.test(text)) return {kind:'mesure',name,text}
   if (/^[1-9]$/.test(text)) return {kind:'quantite',name,count:Number(text)}
@@ -110,6 +113,16 @@ function render({kind,ink,text,count,hour,minute}) {
       rect(x-3,3,6,23,3,steel)
     }
     label(text,100,73,31,160)
+  } else if(kind==='donnees') {
+    rect(21,6,158,108,15,blue)
+    rect(26,11,148,98,11,gradient('#f8fcff','#d9eef5'))
+    rect(81,10,38,6,3,blue)
+    // Les flèches indiquent les données mobiles, indépendamment du forfait.
+    shape([[85,27],[85,54]],null,teal,5)
+    shape([[75,37],[85,27],[95,37]],null,teal,5)
+    shape([[115,27],[115,54]],null,blue,5)
+    shape([[105,44],[115,54],[125,44]],null,blue,5)
+    label(text,100,80,33,135)
   } else if(kind==='poids') {
     rect(72,7,56,38,17,null,steel,10)
     shape([[36,33],[164,33],[183,109],[17,109]],gradient('#577490','#1c344b'),blue,2)
