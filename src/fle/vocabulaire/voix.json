@@ -8582,6 +8582,184 @@
       "levels": [
         "A2"
       ]
+    },
+    "une facture": {
+      "text": "une facture",
+      "src": "/lib/audio/vocabulaire/fle/70d5b1745eb11921-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "N0IUUHnft0rSIkUnkf5H",
+      "sha256": "70d5b1745eb11921dd80f758ba1df735a671a31f2df21dbec6ca25f3b754139f",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une banque": {
+      "text": "une banque",
+      "src": "/lib/audio/vocabulaire/fle/e8898e674210dac3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WV6KMglozsajcOviAsOH",
+      "sha256": "e8898e674210dac3e8effca8847b52507d09bb99f81dc197089547a1a787eb25",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un écran": {
+      "text": "un écran",
+      "src": "/lib/audio/vocabulaire/fle/1f9cfa1e7390fa03-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NyDiKixHEhsLvo9H8Pog",
+      "sha256": "1f9cfa1e7390fa03b51a9fc517a298e0ae1ff0e4225d34dba43332a52ee86a16",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un bus": {
+      "text": "un bus",
+      "src": "/lib/audio/vocabulaire/fle/32bb965331789930-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "IGoqMLVV9QwGjFufB2K5",
+      "sha256": "32bb9653317899307314d3f82900d5c77721c048551b061ba6934799462a7ab9",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un arrêt de bus": {
+      "text": "un arrêt de bus",
+      "src": "/lib/audio/vocabulaire/fle/f20b715b9682c827-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pMushPjfpNuOQgWx0mRG",
+      "sha256": "f20b715b9682c8273e0611db1fd015da5746c603a2e362c958da4bdff5479324",
+      "credits": 15,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une gare": {
+      "text": "une gare",
+      "src": "/lib/audio/vocabulaire/fle/4bb979aa5f8731b0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PwYVCvHYF3llkPTgYEro",
+      "sha256": "4bb979aa5f8731b0f2404f268ae7d6e97d3746593d053a35c4487d4e87ffb685",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un tram": {
+      "text": "un tram",
+      "src": "/lib/audio/vocabulaire/fle/ed1d62ec840e4344-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xNA8YgHzF1olYJa3HD86",
+      "sha256": "ed1d62ec840e4344a39044d727ee90c64a4ffe6a9bd404ee21ecc47271de469a",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un métro": {
+      "text": "un métro",
+      "src": "/lib/audio/vocabulaire/fle/b940126e73dfc69b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HSmwQweSO8QqBXl7R1KO",
+      "sha256": "b940126e73dfc69b633c6d52306d244a452c365bc596bca7df9d4ac668049d27",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un ticket de bus": {
+      "text": "un ticket de bus",
+      "src": "/lib/audio/vocabulaire/fle/268efc8a286524fd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vpRI4w9KOLMeDh4L0EhV",
+      "sha256": "268efc8a286524fd25cd7cda99409938249484fdd990026cca6ef38e639ea591",
+      "credits": 16,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un train": {
+      "text": "un train",
+      "src": "/lib/audio/vocabulaire/fle/35b2a10eb3e1e602-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "66YiC0sGWm84oKPfbccy",
+      "sha256": "35b2a10eb3e1e602a5b74fa083615922c96e427fc4f62881cf81a5b1736fbbfc",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une vitrine": {
+      "text": "une vitrine",
+      "src": "/lib/audio/vocabulaire/fle/cd4c69fd2c0eb4b9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MwQaWVkhORQS3Pqp4Kpd",
+      "sha256": "cd4c69fd2c0eb4b94c9599ef62b6ffdc5942a1f7c6069a663a22944701a2a945",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le papier": {
+      "text": "le papier",
+      "src": "/lib/audio/vocabulaire/fle/8d45f73905ba03a1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UTo2xXna4S03CnrKuL1Z",
+      "sha256": "8d45f73905ba03a1a67da414f390e300582272fd88d9909f0c0a3248242138c2",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
