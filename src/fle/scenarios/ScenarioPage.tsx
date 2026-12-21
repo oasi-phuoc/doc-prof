@@ -64,6 +64,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'buffet' && 'Repérez les aliments et les tâches de chacun. '}
         {unit === 'adresse' && 'Vérifiez les noms, les numéros et les lieux. '}
         {unit === 'logements' && 'Repérez le type de logement et les besoins de la personne. '}
+        {unit === 'a1-l04' && 'Suivez les indications pour retrouver les pièces et les objets. '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
