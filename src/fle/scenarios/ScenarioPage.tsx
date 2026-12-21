@@ -63,6 +63,10 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
     {writing ? <Writing task={writing[advanced ? 5 : 3]} response={writing[advanced ? 6 : 4]}
       advanced={!!advanced} correction={correction}/> : reading ? <>
       <p><b>Lisez</b> le document.{' '}
+        {unit === 'portrait' && 'Repérez les mots qui décrivent la personne. '}
+        {unit === 'dateInvitation' && 'Cherchez les jours, les mois et les années. '}
+        {unit === 'saisons' && 'Repérez la saison et les activités. '}
+        {unit === 'heureInvitation' && 'Cherchez les heures. Que se passe-t-il à chaque heure ? '}
         {unit === 'a1-l03' && 'Repérez les personnes, le motif de l’invitation et la réponse. '}
         {unit === 'buffet' && 'Repérez les aliments et les tâches de chacun. '}
         {unit === 'adresse' && 'Vérifiez les noms, les numéros et les lieux. '}
