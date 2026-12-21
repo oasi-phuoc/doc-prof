@@ -68,11 +68,13 @@ test('FLE A1.2 · chaque sous-thème garde ses quinze dessins détourés et dist
 })
 
 test('FLE · chaque dessin inédit du lexique a un canal alpha et son propre original',()=>{
-  const {vocabulaireA1}=require('../docs/grammaire/illustrations-fle.json')
+  const {vocabulaireA1,vocabulaireA2}=require('../docs/grammaire/illustrations-fle.json')
   const originals=new Set()
   const paths=new Set(Object.values(drawings))
   for(const {dessin} of Object.values(wordDrawings))paths.add(dessin)
-  for (const [name,sha] of Object.entries(vocabulaireA1)){
+  const entries=[...Object.entries(vocabulaireA1),...Object.entries(vocabulaireA2)]
+  assert.equal(new Set(entries.map(([name])=>name)).size,entries.length)
+  for (const [name,sha] of entries){
     assert.match(sha,/^[a-f0-9]{64}$/)
     assert.ok(!originals.has(sha),name)
     originals.add(sha)

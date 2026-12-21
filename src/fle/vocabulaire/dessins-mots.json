@@ -1,5 +1,6 @@
 {
   "la carte de visite": {"source": "societe/ce-documents/societe-cantons-ce-lucerne-toponyme", "dessin": "vocabulaire/carte-visite"},
+  "la carte postale": {"source": "societe/ce-documents/societe-voisins-ce-carte-postale-vaduz", "dessin": "vocabulaire/carte-postale"},
   "la climatisation": {"source": "grammaire/fle/parcours/a2-mot-ventilateur", "dessin": "vocabulaire/climatisation"},
   "la femme": {"source": "vocabulaire/famille-personnes/femme", "dessin": "famille/nina"},
   "la marraine": {"source": "vocabulaire/famille-personnes/femme", "dessin": "vocabulaire/marraine"},
@@ -24,5 +25,6 @@
   "l’adolescent": {"source": "vocabulaire/famille-personnes/adolescent", "dessin": "lexique/jeune"},
   "l’album": {"source": "vocabulaire/loisirs/album", "dessin": "roles/a1-l02"},
   "l’amour": {"source": "vocabulaire/corps/coeur", "dessin": "vocabulaire/amour"},
+  "l’annonce": {"source": "societe/ce-documents/societe-logement-ce-tcf-a2p-s4-ce-1", "dessin": "vocabulaire/annonce-location"},
   "l’homme": {"source": "vocabulaire/famille-personnes/homme", "dessin": "famille/paul"}
 }

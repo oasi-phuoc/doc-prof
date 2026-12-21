@@ -279,6 +279,7 @@
     }
   },
   "vocabulaireA1": {
+    "carte-postale": "865191f442b4937b931fb073c6476c352dcc82b4e75980eb1fd58cb91308878e",
     "neveu": "b7792d74165215d15b91b5456698a94494701647a63d2e4250671b94ba21d0ff",
     "niece": "cbd6847aeaa858e64be97a496dd431d7a14d28aedae2b126215c6c2a036689d1",
     "marraine": "4fe5776542e8acd111c891b957ce3442fdee594d13918233291e6b3ef9376582",
@@ -368,6 +369,9 @@
     "visite-guidee": "73a8d495df5027d2a54e877c5cb37f62fcb8c60ee6994c88408828c816b4aa66",
     "groupe-de-rock": "96e990e441f723d39ce209868a31c3b6268094bc8c26dab2789689b6afb5bc19",
     "orchestre": "73ce4747fb90ae0850ebc357afde59365202ffbbcb0f5529d42eb9ca6c081eb8"
+  },
+  "vocabulaireA2": {
+    "annonce-location": "bff7d8105ac5358ebccd81f07117d7e347c90659ffb9a818b6912f7efa81e6cb"
   },
   "scenesA1": {
     "identite-01": "cdae465bf8bb9b63bd4b125323116aad181b7ced99d4032d5a459c1b8fdac5d3",
