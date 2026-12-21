@@ -48,7 +48,9 @@ Le [tableau des 48 leçons](lectures-fle.md) distingue les banques dédiées des
 - [ ] **Images A1.9 · Les devoirs et les examens** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
 - [x] **A1.9 · L’inscription et la carte d’étudiant** · 25 situations, 50 textes et 175 questions corrigées. Les élèves suivent les démarches de Yoko, vérifient des justificatifs et distinguent le dépôt du dossier du retrait de la carte. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
 - [ ] **Images A1.9 · L’inscription et la carte d’étudiant** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
-- [ ] **[A1](lectures-fle.md#a1)** · 53 sous-thèmes à reprendre sur 81. Continuer en A1.10 avec les moments de la journée.
+- [x] **A1.10 · Les moments de la journée** · 25 situations, 50 textes et 175 questions corrigées. Les élèves comparent des emplois du temps, distinguent une habitude d’une exception et trouvent un moment libre. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
+- [ ] **Images A1.10 · Les moments de la journée** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
+- [ ] **[A1](lectures-fle.md#a1)** · 52 sous-thèmes à reprendre sur 81. Continuer en A1.10 avec *Les habitudes du matin et du soir*.
 - [ ] **[A2](lectures-fle.md#a2)** · 40 sous-thèmes à reprendre sur 55. Les quinze banques d’A2.1 à A2.4 sont en place. Commencer en A2.5 par *Le reportage au marché* et *L’exposition déplacée*.
 
 Pour chaque sous-thème, rédiger 25 situations du quotidien en Suisse avec deux textes par situation. Varier les intentions, les interlocuteurs et les supports. Prévoir cinq questions en langage facile à lire et à comprendre (FALC), puis deux questions supplémentaires sur les informations de la version avancée. Vérifier le corrigé, les QCM texte et image, les réponses en phrase, le tirage et l’impression. [Charte des illustrations](charte-images-fle.md)

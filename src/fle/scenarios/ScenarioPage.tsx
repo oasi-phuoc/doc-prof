@@ -85,6 +85,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'materiel' && 'Cherchez le matériel nécessaire et les gestes à faire. '}
         {unit === 'devoirs' && 'Repérez le travail demandé et le moment où il faut le terminer. '}
         {unit === 'inscription' && 'Cherchez les documents à présenter et le lieu de chaque démarche. '}
+        {unit === 'tempsJournee' && 'Cherchez les moments de la journée. Que se passe-t-il avant et après ? '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
