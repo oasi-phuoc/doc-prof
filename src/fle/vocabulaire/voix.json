@@ -7742,6 +7742,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "des ciseaux": {
+      "text": "des ciseaux",
+      "src": "/lib/audio/vocabulaire/fle/072bb83d671ea70b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rzPDOc8CNxYxe2lygrnj",
+      "sha256": "072bb83d671ea70bd2c352e255d7eef22d11c5f4ce3d629d394c089aed4c0e45",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la gymnastique": {
+      "text": "la gymnastique",
+      "src": "/lib/audio/vocabulaire/fle/7b91d97eab603dba-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FSrcaDQol8r7Z3IdrAAP",
+      "sha256": "7b91d97eab603dbab20ba33ee7313aaac3626cd795997c7d4ead99af85554435",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la boxe": {
+      "text": "la boxe",
+      "src": "/lib/audio/vocabulaire/fle/ac69fea6233a88ed-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "2MPWrLDTO43j6DP8boxK",
+      "sha256": "ac69fea6233a88ed7c341a4fff55385f16e303ad87f60b49d3f591f204247ae3",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une course": {
+      "text": "une course",
+      "src": "/lib/audio/vocabulaire/fle/6c4e500b741791c0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xQohcNgNbAOjdEDhCQ7b",
+      "sha256": "6c4e500b741791c0573efedbf21c51c58efeb4ce39c3fa649f18fdc85d26785d",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un vase": {
+      "text": "un vase",
+      "src": "/lib/audio/vocabulaire/fle/b5d8bb21bafc4650-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VqzIDPrZm7fHcxu1c15U",
+      "sha256": "b5d8bb21bafc4650b227a85bb10c5f1703c31ed6a01e63809b7489f476987648",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un tablier": {
+      "text": "un tablier",
+      "src": "/lib/audio/vocabulaire/fle/1099ab7c29c42cbe-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qGoElsug6PVYgW6TirIQ",
+      "sha256": "1099ab7c29c42cbe0a89d46cc148bec75b0e09c86cb03c43dc0405e21c881aca",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le cyclisme": {
+      "text": "le cyclisme",
+      "src": "/lib/audio/vocabulaire/fle/73b2a6cd4d6ee98b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "BPwXS1z1wfjgjFPmnxs7",
+      "sha256": "73b2a6cd4d6ee98b62864720644a1392bffa0f21de0b21dd7ca3ff111845394c",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le hockey": {
+      "text": "le hockey",
+      "src": "/lib/audio/vocabulaire/fle/91b26d048bf54170-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DV0O4Fxhgd2nuVam78gF",
+      "sha256": "91b26d048bf54170e9954e989671efebd9024f1cb6ce05d26f262dcf47879ec7",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un dé": {
+      "text": "un dé",
+      "src": "/lib/audio/vocabulaire/fle/cd89f2a09e69ea5c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LEbulX27kFi0PmwUNk7B",
+      "sha256": "cd89f2a09e69ea5c9971dac87ff8398c11bea8b380f066c25c7ec61d313e86fc",
+      "credits": 5,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un poivron": {
+      "text": "un poivron",
+      "src": "/lib/audio/vocabulaire/fle/1a5b7351b9e6768c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cL2jfJ5IRYLyEUIuMSb8",
+      "sha256": "1a5b7351b9e6768c016a0dcfe64d27a65d6a85a89f0294d89f76a90f5fec9013",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un oignon": {
+      "text": "un oignon",
+      "src": "/lib/audio/vocabulaire/fle/ea146aca53887f2e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OjiShMGtQJcYf4D4D6ZC",
+      "sha256": "ea146aca53887f2e7fd05476a5c198e7d559aa72cbbc4c2d4b254b1ae512931d",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une tente": {
+      "text": "une tente",
+      "src": "/lib/audio/vocabulaire/fle/ef77f3780191a66f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "y44a0IAu2s0TfliYhgVt",
+      "sha256": "ef77f3780191a66f454fadfd111e23a51155307eedfdee48ac92d60dd62540e7",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
