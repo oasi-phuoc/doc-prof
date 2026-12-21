@@ -138,7 +138,7 @@ export const appareils: Lecture[] = [
     "À la pension de Leysin, Alba teste le grille-pain pour le petit déjeuner. Elle met deux tranches. À gauche, le pain grille. À droite, il reste blanc. Alba met l’appareil de côté.",
     "Cahier de la pension de Leysin, 6 h 30\nAlba a fait trois essais avec le grille-pain pour le petit déjeuner. À chaque essai, elle met deux tranches. Celle de gauche grille, celle de droite reste blanche. Alba met la machine de côté. Dans la réserve, il y a un autre grille-pain. Jules peut le sortir avant l’arrivée des clients à 7 h.",
     ["Quel appareil Alba teste-t-elle ?", "Alba teste le grille-pain.", "le grille-pain", "la cafetière", "le four"],
-    ["Pour quel service fait-elle ce test ?", "Elle prépare le service du petit déjeuner.", "le petit déjeuner", "le souper", "le goûter"],
+    ["Pour quel service fait-elle ce test ?", "Elle prépare le service du petit déjeuner.", "le petit-déjeuner", "le souper", "le goûter"],
     ["Combien de tranches Alba met-elle à la fois ?", "Alba met deux tranches à la fois.", "deux", "une", "trois"],
     ["De quel côté le pain reste-t-il blanc ?", "Le pain reste blanc à droite.", "à droite", "à gauche", "des deux côtés"],
     ["Que fait Alba de la machine après le test ?", "Elle met la machine de côté.", "elle la met de côté", "elle la vend", "elle la jette"],
