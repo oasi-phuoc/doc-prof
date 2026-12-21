@@ -8078,6 +8078,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "un potager": {
+      "text": "un potager",
+      "src": "/lib/audio/vocabulaire/fle/1b11ab3032fb0a61-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8qS7enz86I2Vij05I22N",
+      "sha256": "1b11ab3032fb0a615a795b1030f1c934ea534e790dda8bc1a231e697e9813e2d",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la grêle": {
+      "text": "la grêle",
+      "src": "/lib/audio/vocabulaire/fle/4f4b7766beb5f285-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qFJusBZXh9YV9nRWB9Ra",
+      "sha256": "4f4b7766beb5f285ccf64d2fcf43bae1881b0dcb4599308993d07ad0c9068fdb",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un éclair": {
+      "text": "un éclair",
+      "src": "/lib/audio/vocabulaire/fle/c7f8d17b685fd3bc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UJf996t7kXmILo1w26hO",
+      "sha256": "c7f8d17b685fd3bc2822db8145be55e26233f51af8d4d8c22fdf81358334b1d1",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un flocon": {
+      "text": "un flocon",
+      "src": "/lib/audio/vocabulaire/fle/1a76e10d551a718c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wGQBzklzWsIPTmFwe6Wd",
+      "sha256": "1a76e10d551a718cd1531087433e6d2c146b13bea07019cf61d3438c8d18b9ae",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une trottinette": {
+      "text": "une trottinette",
+      "src": "/lib/audio/vocabulaire/fle/6eac9699a57964f8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TLCxE3FEpbSK8exr52fq",
+      "sha256": "6eac9699a57964f8b8f8d1ce2c863711b1c9a951ff914b19b493d6a1a10c9739",
+      "credits": 15,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un téléphérique": {
+      "text": "un téléphérique",
+      "src": "/lib/audio/vocabulaire/fle/aed8c94dd2fff30c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "A5JjxgJRqzwI290sAZfn",
+      "sha256": "aed8c94dd2fff30cad5f3e0851b92218a03591218997bf9ca76a5c2536018c30",
+      "credits": 15,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une radiographie": {
+      "text": "une radiographie",
+      "src": "/lib/audio/vocabulaire/fle/e11534b34e5302e3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cFDK8Xu0ddnePhjMCp9Y",
+      "sha256": "e11534b34e5302e342a576d5ef28b09bb4f6792cfd655c35bdcd9779caff8fda",
+      "credits": 16,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une secrétaire": {
+      "text": "une secrétaire",
+      "src": "/lib/audio/vocabulaire/fle/e5c25ffccfbb6034-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "I4vC1uDgXikRTRZD2oga",
+      "sha256": "e5c25ffccfbb60346b01c14609ba81426031bb4562677d6325bd30d12e77017c",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une bouillotte": {
+      "text": "une bouillotte",
+      "src": "/lib/audio/vocabulaire/fle/519e1d9b40be4343-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "v3yC0psuKG58NccuYTsQ",
+      "sha256": "519e1d9b40be4343a2fecec4aaca4a11b64523a1e092caff72169db4f87aaf3e",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une seringue": {
+      "text": "une seringue",
+      "src": "/lib/audio/vocabulaire/fle/bed79ca3c2c9bcfe-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "H1O6oTDIIupFxotERqZt",
+      "sha256": "bed79ca3c2c9bcfe1f3020b45d15c5b9faabf27b5a55fcdbe83dbbd568502cd5",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un kayak": {
+      "text": "un kayak",
+      "src": "/lib/audio/vocabulaire/fle/630e37ee457fff51-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OtI4QvYSXB8O5MEYj1Xf",
+      "sha256": "630e37ee457fff5175db19baee8aba8123fd5bb66813112a9d0d318dd2228721",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le rugby": {
+      "text": "le rugby",
+      "src": "/lib/audio/vocabulaire/fle/36edc2e046802c3c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iBuUqBHHnJJjEf9oYuME",
+      "sha256": "36edc2e046802c3c141303f5034634dfed468edb1998c5e86566d4f0845466de",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
