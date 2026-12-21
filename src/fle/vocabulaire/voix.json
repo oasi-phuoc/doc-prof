@@ -9420,6 +9420,156 @@
         "A1",
         "A2"
       ]
+    },
+    "un spectacle": {
+      "text": "un spectacle",
+      "src": "/lib/audio/vocabulaire/fle/8c0ac41c15f2df93-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "M2KFlPfREyby3EUEJLlw",
+      "sha256": "8c0ac41c15f2df93a8bee108cd2ff5a49701516987bde1a3fa9988c1c17445b2",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un théâtre": {
+      "text": "un théâtre",
+      "src": "/lib/audio/vocabulaire/fle/4539e12ae72dbc41-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QhtbnGLedlzcmRP0S5yV",
+      "sha256": "4539e12ae72dbc4194e0da40e750d6b60ae9d52daff8aada2edfea27db76cb6f",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un ballon": {
+      "text": "un ballon",
+      "src": "/lib/audio/vocabulaire/fle/784456e12d2ad789-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8PzQJ9HTMH8eHt2sONIl",
+      "sha256": "784456e12d2ad789cc60e07721021d61fbb1f32243708a12f8fbd484aa15dc29",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une casquette": {
+      "text": "une casquette",
+      "src": "/lib/audio/vocabulaire/fle/5d45f4a27f1dbdd0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7xvqwfmmSKQdvgEjHwuH",
+      "sha256": "5d45f4a27f1dbdd0954ae8474e4aa65b8c62c71c0060f03a88484187e10823ee",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un bonnet": {
+      "text": "un bonnet",
+      "src": "/lib/audio/vocabulaire/fle/d16b0ffd8de66e60-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "G9eSkiGxtW8lCyHjGqBz",
+      "sha256": "d16b0ffd8de66e60fdd458a7b8023f55b32bc293f89be38260ccab2a4f5797f2",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un manteau": {
+      "text": "un manteau",
+      "src": "/lib/audio/vocabulaire/fle/eb3b670ed5bce96c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8m0CLa3Tj6varbeDQZvo",
+      "sha256": "eb3b670ed5bce96cd99b09abbcfcb26a9cafc8301884a0d803afbbfa1870f01f",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un pull": {
+      "text": "un pull",
+      "src": "/lib/audio/vocabulaire/fle/7c2c59e0342ccb45-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "o7i4zV3SeN9IT0CaB9Q6",
+      "sha256": "7c2c59e0342ccb453fa16684e968afc3f8f0a48c01271f78a57b97491ee51c4a",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une robe": {
+      "text": "une robe",
+      "src": "/lib/audio/vocabulaire/fle/fb97b17d149f77d6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WOqmp6HPo8fRDz65FH04",
+      "sha256": "fb97b17d149f77d61cdc67084565795f74e7efe11c6ba245260087d77774ac10",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "des gants": {
+      "text": "des gants",
+      "src": "/lib/audio/vocabulaire/fle/7aa95b106ad36fd1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OG2GQ3WAlZTC4Csc3shc",
+      "sha256": "7aa95b106ad36fd11b16e911368df4eda428a4d9cc706d9636917c98f79cc02c",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une écharpe": {
+      "text": "une écharpe",
+      "src": "/lib/audio/vocabulaire/fle/5c57998a234fe9f9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qPA1cTf4vRBTUkp8WO30",
+      "sha256": "5c57998a234fe9f962eb69bc92af08e61991588051f5e07657083f4aa3780297",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
