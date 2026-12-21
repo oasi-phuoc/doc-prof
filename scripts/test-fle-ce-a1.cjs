@@ -76,6 +76,9 @@ test('CE A1 · chaque image reste associée à son choix, quel que soit l’ordr
     for(const [prompt,,...values] of row.slice(3)) {
       const choices=values.map((text,i)=>({text,correct:i===0}))
       const images=a1Choices(prompt,choices)
+      for (const {image,text} of images) {
+        assert.ok(image && require('node:fs').existsSync(root+'/public'+image),prompt+' · '+text+' · '+image)
+      }
       for(const permutation of [[1,2,0],[2,0,1],[2,1,0]]) {
         assert.deepEqual(a1Choices(prompt,permutation.map(i=>choices[i])),permutation.map(i=>images[i]),prompt)
       }

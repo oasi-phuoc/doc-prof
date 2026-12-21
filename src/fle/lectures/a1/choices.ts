@@ -7,7 +7,23 @@ import { visual } from '../visual'
 let pictures:Map<string,string> | undefined
 function picture(word:string) {
   if (!pictures) {
+    // Les QCM gardent leurs références même quand le lexique d’une leçon
+    // change de déterminant ou déplace une carte dans un autre niveau.
     pictures = new Map([
+      ['un badge','/lib/images/grammaire/fle/parcours/a2-mot-badge.webp'],
+      ['une enveloppe','/lib/images/grammaire/fle/parcours/a2-mot-enveloppe.webp'],
+      ['un cahier','/lib/images/grammaire/fle/parcours/a2-mot-cahier.webp'],
+      ['un formulaire','/lib/images/grammaire/fle/parcours/a2-mot-formulaire.webp'],
+      ['un diplôme','/lib/images/grammaire/fle/parcours/a2-mot-diplome.webp'],
+      ['un agenda','/lib/images/grammaire/fle/parcours/a2-mot-agenda.webp'],
+      ['un portefeuille','/lib/images/grammaire/fle/parcours/a2-mot-portefeuille.webp'],
+      ['un dossier','/lib/images/grammaire/fle/parcours/a2-mot-dossier.webp'],
+      ['les mariés','/lib/images/grammaire/fle/famille/maries.webp'],
+      ['une aide-soignante',flePicture('/lib/images/vocabulaire/metiers/aide-soignante.webp')],
+      ['une violoniste',flePicture('/lib/images/vocabulaire/metiers/violoniste.webp')],
+      ['un électricien',flePicture('/lib/images/vocabulaire/metiers/électricien.webp')],
+      ['un plombier',flePicture('/lib/images/vocabulaire/metiers/plombier.webp')],
+      ['le plombier',flePicture('/lib/images/vocabulaire/metiers/plombier.webp')],
       ['le ballon de football','/lib/images/vocabulaire/sports/ballon-de-football.webp'],
       ['le casque','/lib/images/maths/collections/problemes-illustres/objets/casque-velo.webp'],
       ['le bateau','/lib/images/vocabulaire/transports/bateau.webp'],
