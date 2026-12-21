@@ -9570,6 +9570,156 @@
         "A1",
         "A2"
       ]
+    },
+    "un médecin": {
+      "text": "un médecin",
+      "src": "/lib/audio/vocabulaire/fle/e4c2390c7fe64880-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gKjBVIDuaDt7Po6iP2mQ",
+      "sha256": "e4c2390c7fe64880b940e432ecaaa308e5408d447e62495d13a91e43d32b2a5b",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un dessert": {
+      "text": "un dessert",
+      "src": "/lib/audio/vocabulaire/fle/7ee1d9429fd91129-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iz8yIIE2onbt1gUqzfQh",
+      "sha256": "7ee1d9429fd911297828e2ef37112de1bacd9af603c3c1e377c4992e2607084e",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une carotte": {
+      "text": "une carotte",
+      "src": "/lib/audio/vocabulaire/fle/a4dfb645a086353c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "C2dH2sahXC5p7MSe4zvQ",
+      "sha256": "a4dfb645a086353c431ee45183756b230fdd712bec00b6bb6005141d71e022a6",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "l’escalade": {
+      "text": "l’escalade",
+      "src": "/lib/audio/vocabulaire/fle/17aaf4339430db10-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "y72ipUsYs89nsO9VHLfg",
+      "sha256": "17aaf4339430db100a3f6fb37348335aabfd17a3e101e0f9a884d7dbf13a4296",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un ski": {
+      "text": "un ski",
+      "src": "/lib/audio/vocabulaire/fle/489be1e70e42006b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vqYoaoZWjVDLWvIgTmKP",
+      "sha256": "489be1e70e42006b91c11f701efbff594ad95debccaf164b894f1f02dcb3a500",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le tennis": {
+      "text": "le tennis",
+      "src": "/lib/audio/vocabulaire/fle/57230baff09b12a3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LzTp5j04rFClxiqxswwn",
+      "sha256": "57230baff09b12a37977d7ebc728b4225cd01bebc136822946a2ff52d8333366",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le yoga": {
+      "text": "le yoga",
+      "src": "/lib/audio/vocabulaire/fle/65a63abb2a5607ca-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "v3xOU6i7ctMnANnwpu0F",
+      "sha256": "65a63abb2a5607ca64d54a932d04cd05d17ec224368b1a8ab175bc64d4bd1f12",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le judo": {
+      "text": "le judo",
+      "src": "/lib/audio/vocabulaire/fle/0053be0c265cae0e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KZRujgnSgNJRPq3Mfp9p",
+      "sha256": "0053be0c265cae0e6fbb06d22b72de41c95066b3201d3da3017e625020541254",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "la farine": {
+      "text": "la farine",
+      "src": "/lib/audio/vocabulaire/fle/742000c42ac8f3f8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RwnRnSYeiKtMkAkKNYUG",
+      "sha256": "742000c42ac8f3f89af098c5ef30ce1f9fd1ed80ee9528fbe5c2f60b41fc3b01",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un concombre": {
+      "text": "un concombre",
+      "src": "/lib/audio/vocabulaire/fle/f18b70ca83ceecbf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "EiRDCMR0xxSHQnvBKy1b",
+      "sha256": "f18b70ca83ceecbf6f691994384ad78cbeba4304f852ebd2aeeff3e13f960e29",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
