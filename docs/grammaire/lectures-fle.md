@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 41 | 40 | 1025 | 2050 |
+| A1 | 24 | 81 | 42 | 39 | 1050 | 2100 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -29,7 +29,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
-| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul) | Les vêtements et les accessoires |
+| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
@@ -701,7 +701,7 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 19. Du tissu qui gratte | Ken indique le col de son pull en laine à une vendeuse qui tient un deuxième pull en coton plié. |
 | 20. Une taille pour deux | Deux frères en combinaison de ski se tiennent côte à côte. La vendeuse montre à Yan un modèle vert plus long. |
 | 21. La photo de la cabine | Lina en robe rayée se photographie dans le miroir de la cabine. Une robe à pois pend derrière elle. |
-| 22. La manche à ouvrir | David en habits de ville passe une cape par-dessus son bras plâtré en présence de sa fille à l’hôpital. |
+| 22. Une cape pour sortir de l’hôpital | David en habits de ville passe une cape par-dessus son bras plâtré en présence de sa fille à l’hôpital. |
 | 23. Les pointures du bowling | Lucie rend ses chaussures de bowling au comptoir. Derrière elle, des amis attendent près des boules de couleur. |
 | 24. La ceinture du kimono | Salma en kimono blanc tient les longs bouts de sa ceinture sur un tapis de judo. Son professeur ouvre un placard. |
 | 25. Le dernier train de Paul | Paul en costume devant un miroir regarde sa montre et rend la veste au vendeur qui prépare une housse. |
@@ -825,6 +825,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Le sac de la boulangerie | La boulangère présente à Maya un sac à pain réutilisable en coton près de deux grandes tresses dorées. |
 | 24. Le tri des costumes | Luc sépare des robes de scène en soie et des tee-shirts de coton sur deux tables dans une salle communale. |
 | 25. Une sangle pour la guitare | Iris teste debout une sangle sur sa guitare. Deux autres sangles de matières différentes pendent au mur du magasin. |
+
+### A1.12 · Les vêtements et les accessoires
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Une cousine sur le quai | Sur un quai, Karim aperçoit une voyageuse en manteau beige et bonnet orange avec sa valise bleue près de l’horloge. |
+| 2. Un entretien à la banque | Devant la glace de l’entrée, Jade en chemise claire et pantalon noir tient son sac marron. Sa casquette est sur la patère. |
+| 3. Le départ dans le brouillard | Dans une cour brumeuse, Sami en veste bleue et gilet jaune ferme son casque blanc à côté de son vélo. |
+| 4. Sur la photo de mariage | Sur une photo de groupe à Bex, la mariée est entourée d’une femme en robe fleurie et d’un homme en costume bleu avec un enfant devant lui. |
+| 5. Les visiteurs de la fromagerie | Inès ajuste une charlotte sur ses cheveux devant l’entrée vitrée d’un atelier de fabrication de fromage. Elle porte une blouse. |
+| 6. La sortie en raquettes | Rose en pantalon chaud et chaussures montantes range des gants dans son sac près du car de la classe et de raquettes. |
+| 7. Le vendeur de journaux | Un vendeur en veste en jean, écharpe à pois et chapeau gris tend un journal à Saïd au pied d’un escalier de gare. |
+| 8. Pour entrer sur le tatami | Une enfant en pantalon de sport et tee-shirt pose ses chaussures et ses chaussettes dans un casier à côté du tatami. |
+| 9. La guide du château | Dans la cour du château, une guide en veste rouge et foulard rayé accueille des visiteurs. Un guide en chapeau rouge attend plus loin. |
+| 10. Le visage caché du carnaval | Parmi plusieurs renards masqués en cape noire près d’une fontaine, Nora salue celui qui porte des bottes jaunes. |
+| 11. Le service en terrasse | Luca en tablier vert à deux poches prend la commande d’une coupe de glace sur une terrasse à Locarno. |
+| 12. Du bureau au bal | Devant le miroir du bureau, Maya pose un châle doré sur sa robe noire. Son gilet gris est sur le dossier d’une chaise. |
+| 13. Le soleil sur le chantier | Luc en casque de chantier et pantalon long applique de la crème sur son avant-bras près de la zone de repos. |
+| 14. Les trois sœurs sur scène | Sur scène, une violoniste en jupe plissée se tient près de sa sœur au piano et d’une chanteuse en robe longue. |
+| 15. La valise de trois jours | Adam en baskets referme une petite valise contenant des tee-shirts pliés, un maillot de bain et une serviette. |
+| 16. Une lampe pour sortir le chien | Anna en imperméable et bottes ajuste sa lampe frontale devant sa porte. Un chien attend avec sa laisse. |
+| 17. À la sortie de la maternité | Mélanie ajuste un bonnet sur son bébé en pyjama et son compagnon déplie une couverture près d’une poussette à la sortie. |
+| 18. Le cours d’aquagym | Nadia en maillot une pièce et bonnet de bain prend une ceinture de flottaison des mains du professeur près du bassin. |
+| 19. Le point de rencontre du marché | Devant un étal de fleurs, une responsable en salopette rayée et grand chapeau de paille tend une clé à Rachid. |
+| 20. Une soirée au chalet | Dans l’entrée d’un chalet, Marc propose des pantoufles rouges à Saïda en gros pull et chaussettes épaisses. |
+| 21. Le jardin des petits | Yasmin distribue des gants à des enfants en bottes et pantalons usés devant de petits plants de salade dans le jardin scolaire. |
+| 22. Un duo de danse | Sur un parquet de danse, Jules en pantalon ample et Eva en jupe courte portent des tee-shirts violets et des baskets blanches assorties. |
+| 23. Après la course de l’Escalade | À l’arrivée d’une course en ville, Malo en pull sec et veste reçoit un bonnet de sa mère près de la barrière du public. |
+| 24. Le tournage à la gare | Nora en manteau long et lunettes rondes, sac à gauche, regarde une photo avec un membre de l’équipe de tournage sur le quai. |
+| 25. Le pique-nique des voisins | Dina présente un homme âgé en chemise à carreaux et bretelles qui tient une boule près d’une table de pique-nique avec son chapeau. |
 
 ## Actualiser le suivi
 

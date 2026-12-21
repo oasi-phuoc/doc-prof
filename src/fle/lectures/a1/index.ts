@@ -39,12 +39,13 @@ import { cadeaux } from './cadeaux'
 import { couleurs } from './couleurs'
 import { accessoires } from './accessoires'
 import { matieres } from './matieres'
+import { tenue } from './tenue'
 
 export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille, 'a1-l03': invitations, buffet, adresse, logements, 'a1-l04': pieces, 'a1-l05': appareils, reparateurs, pannes, 'a1-l06': immeuble, qualites,
   etatCivil: etatCivil.map(item => item.lecture),
   parente: parente.map(item => item.lecture),
 }
-const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres }
+const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue }
 export const a1Readings = {
   ...illustratedReadings,
   portrait: portrait.map(item => item.lecture),
@@ -72,6 +73,7 @@ export const a1Readings = {
   couleurs: couleurs.map(item => item.lecture),
   accessoires: accessoires.map(item => item.lecture),
   matieres: matieres.map(item => item.lecture),
+  tenue: tenue.map(item => item.lecture),
 }
 
 // L’emplacement et la lecture restent associés quand on change de niveau ou de tirage.

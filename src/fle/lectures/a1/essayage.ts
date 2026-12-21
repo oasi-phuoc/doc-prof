@@ -21,7 +21,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
     lecture: [
       "En selle devant la boutique",
       "À vélo, Marc livre des repas à Lausanne. Il teste un pantalon gris dehors. Quand il pédale, le tissu serre aux genoux. Il rend le pantalon et garde son short pour travailler.",
-      "Marc écrit au magasin de Lausanne. « Merci de me laisser essayer le pantalon gris sur mon vélo devant chez vous. Je livre des repas. Assis sur la selle, je sens que le pantalon serre aux genoux. Je vous le rends. En attendant votre modèle large de jeudi, je travaille en short. »",
+      "Marc écrit au magasin de Lausanne. « Merci de me laisser essayer le pantalon gris dehors sur mon vélo. Je livre des repas. Assis sur la selle, je sens que le pantalon serre aux genoux. Je vous le rends. En attendant votre modèle large de jeudi, je travaille en short. »",
       ["Que livre Marc à Lausanne ?", "Des repas.", "Des repas", "Des fleurs", "Des journaux"],
       ["Quel vêtement gris teste le livreur ?", "Un pantalon.", "Un pantalon", "Un short", "Un manteau"],
       ["Où Marc fait-il son essai ?", "Dehors.", "Dehors", "En cabine", "À la maison"],
@@ -35,7 +35,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
     description: "Assise sur un banc en bois, Inès enfile une botte de neige avec une chaussette épaisse. Une seconde paire attend à ses pieds.",
     lecture: [
       "Les bottes du chalet",
-      "À Evolène, Inès loue des bottes pour la neige. Elle essaie le 37 avec de grosses chaussettes. Ses orteils touchent le bout. Le 38 va bien. Elle loue les bottes pour deux jours.",
+      "À Evolène, Inès loue des bottes pour la neige. Elle essaie le 37 avec des chaussettes épaisses. Ses orteils touchent le bout. Le 38 va bien. Elle loue les bottes pour deux jours.",
       "Au chalet d’Evolène, Inès raconte son essai. « Avec mes chaussettes épaisses, mes orteils arrivent au bout des bottes de neige en 37. Je prends donc le 38 en location pour samedi et dimanche. Je dois rapporter les bottes propres avant 18 h le deuxième jour. »",
       ["Que loue Inès à Evolène ?", "Des bottes.", "Des bottes", "Des skis", "Des patins"],
       ["Comment sont les chaussettes pour cet essai ?", "Épaisses.", "Épaisses", "Fines", "Trouées"],
@@ -73,7 +73,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
       ["Quelle taille de maillot convient à Tom ?", "M.", "M", "L", "S"],
       ["Qui reçoit la taille de Tom ?", "Eva.", "Eva", "Le gardien", "Un joueur"],
       ["Quand Eva commande-t-elle les maillots ?", "Vendredi.", "Vendredi", "Mercredi", "Samedi"],
-      ["Pour quoi Tom veut-il un deuxième maillot ?", "Les entraînements.", "Les entraînements", "Les vacances", "Le travail"],
+      ["Pour quelle activité Tom veut-il un deuxième maillot ?", "Les entraînements.", "Les entraînements", "Les vacances", "Le travail"],
     ],
   },
   {
@@ -96,7 +96,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Un colis à renvoyer",
       "Lara reçoit trois jupes à Fribourg. Elle les essaie chez elle. Elle garde la jupe à fleurs. Les deux autres sont trop courtes. Lara prépare un paquet pour les renvoyer.",
-      "Retour de commande de Lara, Fribourg. « Après un essai à la maison, je garde seulement le modèle à fleurs. Les deux jupes unies sont trop courtes pour moi. Je les remets dans le carton avec le bon de retour. Mon voisin va déposer le paquet à la poste demain. »",
+      "Retour de commande de Lara, Fribourg. « J’ai essayé les trois jupes à la maison. Je garde seulement le modèle à fleurs. Les deux jupes unies sont trop courtes pour moi. Je les remets dans le carton avec le bon de retour. Mon voisin va déposer le paquet à la poste demain. »",
       ["Combien de jupes Lara reçoit-elle ?", "Trois.", "Trois", "Deux", "Une"],
       ["Où Lara essaie-t-elle ses jupes ?", "Chez elle.", "Chez elle", "À la poste", "En magasin"],
       ["Quel modèle Lara garde-t-elle ?", "À fleurs.", "À fleurs", "À pois", "Uni"],
@@ -126,7 +126,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Pas de cabine au marché",
       "À Morges, il n’y a pas de cabine au marché. Lila essaie une veste devant le stand. Le vendeur tient un miroir. La veste lui plaît. Elle paie en espèces.",
-      "« J’aime beaucoup cette veste ! Je peux l’essayer où ? » Le marchand de Morges n’a pas de cabine. Il tient une glace devant Lila au stand. Elle regarde le dos de la veste avec la caméra de son téléphone. Elle l’achète et donne un billet de 50 francs au marchand.",
+      "« J’aime beaucoup cette veste ! Je peux l’essayer où ? » Le vendeur du marché de Morges n’a pas de cabine. Il tient une glace devant Lila au stand. Elle regarde le dos de la veste avec la caméra de son téléphone. Elle l’achète et donne un billet de 50 francs au marchand.",
       ["Que manque-t-il au stand de Morges ?", "Une cabine.", "Une cabine", "Un vendeur", "Une veste"],
       ["Qu’essaie Lila au marché ?", "Une veste.", "Une veste", "Une jupe", "Une robe"],
       ["Qui tient la glace pendant l’essai ?", "Le vendeur.", "Le vendeur", "Lila", "Une amie"],
@@ -173,7 +173,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
       "Pour son apprentissage à Sierre, João essaie un tablier blanc. Les liens sont courts. Son maître lui montre un autre modèle avec des boutons. João préfère le deuxième.",
       "Premier jour dans une boulangerie de Sierre. João, l’apprenti, écrit à un ami. « Je n’arrive pas à nouer mon tablier blanc. Les liens sont trop courts. Mon maître me propose un modèle à boutons. Je préfère celui-là. Demain, je commence à cinq heures pour préparer les petits pains. »",
       ["Que commence João à Sierre ?", "Un apprentissage.", "Un apprentissage", "Un voyage", "Une course"],
-      ["Quelle est la couleur du premier tablier ?", "Blanche.", "Blanche", "Bleue", "Rouge"],
+      ["De quelle couleur est le premier tablier de João ?", "Blanc.", "Blanc", "Bleu", "Rouge"],
       ["Comment sont les liens du tablier ?", "Trop courts.", "Trop courts", "Trop longs", "Cassés"],
       ["Qui propose un autre tablier à João ?", "Son maître.", "Son maître", "Son ami", "Son frère"],
       ["Quelle fermeture plaît à João ?", "Des boutons.", "Des boutons", "Des liens", "Un zip"],
@@ -201,7 +201,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Le pied gauche de Jade",
       "À la patinoire de Genève, Jade essaie des patins. Le pied gauche lui fait mal. Elle desserre les lacets avec son père. Maintenant, elle peut patiner.",
-      "Jade va sur la glace à Genève avec son père. « Papa, les patins me font mal, surtout à gauche. On change de paire ? » Son père l’aide à desserrer les lacets. La douleur passe. Jade garde les mêmes patins et rejoint sa cousine pour un tour de piste.",
+      "Jade va à la patinoire de Genève avec son père. « Papa, les patins me font mal, surtout à gauche. On change de paire ? » Son père l’aide à desserrer les lacets. La douleur passe. Jade garde les mêmes patins et rejoint sa cousine pour un tour de piste.",
       ["Où Jade essaie-t-elle ses patins ?", "À la patinoire.", "À la patinoire", "À la piscine", "À l’école"],
       ["Quel pied fait mal à Jade ?", "Le gauche.", "Le gauche", "Le droit", "Les deux autant"],
       ["Qui aide Jade avec les lacets ?", "Son père.", "Son père", "Sa cousine", "Un vendeur"],
@@ -319,7 +319,7 @@ export const essayage: { description: string, lecture: Lecture }[] = [
   {
     description: "David en habits de ville passe une cape par-dessus son bras plâtré en présence de sa fille à l’hôpital.",
     lecture: [
-      "La manche à ouvrir",
+      "Une cape pour sortir de l’hôpital",
       "À l’hôpital de Sion, David a un plâtre au bras. Il essaie son sweat pour sortir. La manche bloque. Sa fille lui apporte une cape. David rentre avec la cape.",
       "« Papa, j’arrive à l’hôpital de Sion avec ma cape. Tu m’as dit que ton bras dans le plâtre ne passe pas dans la manche du sweat. Mets la cape pour rentrer. Je t’attends à la sortie avec la voiture bleue. » David suit le conseil de sa fille.",
       ["D’où David va-t-il sortir ?", "De l’hôpital.", "De l’hôpital", "De l’hôtel", "Du cinéma"],
@@ -365,8 +365,8 @@ export const essayage: { description: string, lecture: Lecture }[] = [
     description: "Paul en costume devant un miroir regarde sa montre et rend la veste au vendeur qui prépare une housse.",
     lecture: [
       "Le dernier train de Paul",
-      "À Zurich, Paul essaie un costume de travail. Il est déjà 19 h. Son train part à 19 h 10. Paul demande de mettre le costume de côté jusqu’à demain.",
-      "Appel du magasin de Zurich. « Monsieur Paul, hier à 19 h, vous étiez en plein essayage de votre costume de travail. Il vous restait dix minutes avant le train de 19 h 10. Comme vous l’avez demandé, le costume est réservé pour aujourd’hui. Venez avant la fermeture à 18 h avec votre bon. »",
+      "À Zurich, Paul essaie un costume de travail. Il est déjà 19 h. Son dernier train part à 19 h 10. Paul demande de mettre le costume de côté jusqu’à demain.",
+      "Appel du magasin de Zurich. « Paul, hier à 19 h, vous étiez en plein essayage de votre costume de travail. Il vous restait dix minutes avant le dernier train de 19 h 10. Comme vous l’avez demandé, le costume est réservé pour aujourd’hui. Venez avant la fermeture à 18 h avec votre bon. »",
       ["Dans quelle ville Paul essaie-t-il le costume ?", "Zurich.", "Zurich", "Genève", "Berne"],
       ["À quoi servira le costume de Paul ?", "Au travail.", "Au travail", "Au ski", "Au théâtre"],
       ["Quelle heure est-il pendant l’essayage de Paul ?", "À 19 h.", "À 19 h", "À 18 h", "À 20 h"],
