@@ -388,7 +388,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     // deux documents au même numéro pour ne pas écraser le travail de rédaction.
     const linked = ['identite','nationalites','metiers','a1-l02'].includes(unit)
     if (readings && !linked) {
-      const name = unit==='a1-l03' ? 'invitations' : unit
+      const name = {'a1-l03':'invitations','a1-l04':'pieces','a1-l05':'appareils','a1-l06':'immeuble'}[unit] ?? unit
       const originals = get('fle/ecriture/a1/'+name)[name]
       assert.deepEqual(bank, originals)
       for(const advanced of [false,true]) {
@@ -450,7 +450,10 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(new Set(draws).size,24,unit)
     assert.ok(!draws.includes(0) && draws.includes(24),unit)
   }
-  for (const unit of ['identite','nationalites','metiers','a1-l02','etatCivil','parente','portrait','dateInvitation','saisons','heureInvitation','a1-l03','buffet']) assert.ok(writingBank(unit),unit)
+  const lessons = ['01','02','21','22','03','04']
+  for (const lesson of lessons) {
+    for (const unit of subthemes['fle-a1-l'+lesson]) assert.ok(writingBank(unit),unit)
+  }
 })
 
 test('Productions écrites · repérer les doublons après retrait des prénoms et nombres',()=>{
