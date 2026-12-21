@@ -201,7 +201,8 @@ test('A1.1 · la même scène accompagne la lecture et l’écriture guidée, en
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
   const originals=new Set()
   const files=new Set()
-  for(const [scenario,[title,,,task,,challenge]] of writingBank('identite').entries()){
+  const units=['identite','nationalites']
+  for(const unit of units) for(const [scenario,[title,,,task,,challenge]] of writingBank(unit).entries()){
     for(const instruction of [task,challenge])assert.ok(instruction.split('?').length>=3,title)
     const image=readingScene(title)
     assert.ok(image,title)
@@ -215,13 +216,13 @@ test('A1.1 · la même scène accompagne la lecture et l’écriture guidée, en
     originals.add(scenesA1[name])
     files.add(require('node:crypto').createHash('sha256').update(data).digest('hex'))
     for(const part of ['CE','PE']) for(const advanced of [false,true]) for(const correction of [false,true]){
-      const face={unit:'identite',part,options:{scenario,advanced,writingRevision:1}}
+      const face={unit,part,options:{scenario,advanced,writingRevision:1}}
       const page=html(h(ScenarioPage,{face,level:'A1',correction}))
       assert.equal(page.split('class="fd-reading-scene"').length-1,1,title)
       assert.ok(page.includes(src) && page.includes(alt),title)
       assert.equal(page.includes('fd-key'),correction,title)
     }
   }
-  assert.equal(originals.size,25)
-  assert.equal(files.size,25)
+  assert.equal(originals.size,units.length*25)
+  assert.equal(files.size,units.length*25)
 })
