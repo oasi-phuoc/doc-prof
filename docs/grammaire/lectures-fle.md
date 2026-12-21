@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 15 | 66 | 375 | 750 |
+| A1 | 24 | 81 | 18 | 63 | 450 | 900 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -21,7 +21,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
 | A1.2 · Parler de sa famille | La famille<br>La situation familiale (texte seul)<br>La famille élargie (texte seul) | — |
 | A1.3 · Décrire une personne | Le portrait physique (texte seul) | — |
-| A1.4 · Le temps | — | Les jours, les mois et les années<br>Les quatre saisons<br>Lire l’heure sur un cadran |
+| A1.4 · Le temps | Les jours, les mois et les années (texte seul)<br>Les quatre saisons (texte seul)<br>Lire l’heure sur un cadran (texte seul) | — |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
@@ -165,6 +165,96 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Avant le départ en montagne | Devant la poste de Zinal, deux guides en bonnet bleu avec des sacs de randonnée. Max, mince et barbu, indique un sentier vers une cabane. |
 | 24. Le badge du premier jour | À l’accueil de l’hôpital, Mélanie, brune aux yeux verts, présente un badge avec le portrait d’une femme blonde aux yeux bleus. Aucune donnée lisible. |
 | 25. La silhouette derrière le rideau | Théâtre d’ombres à Montreux. Sur un rideau blanc, trois silhouettes dont une avec une queue de cheval bien visible de profil. Un jeune spectateur la reconnaît. |
+
+### A1.4 · Les jours, les mois et les années
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Avant le départ de Genève | Ismaïl prépare son sac de voyage à Genève avec un sandwich et le programme de la classe illustré par une palette et un rideau de théâtre, sans mots. |
+| 2. La chaise de la première rangée | À Sion, Léa à la guitare et son frère au piano répètent sur une petite scène. Au premier rang une chaise libre attend un invité. |
+| 3. Une date à entourer | Mme Leal, passeport posé à côté d’un agenda ouvert, barre une case et regarde le téléphone dans sa main. Vue sur une rue de Martigny. |
+| 4. Les deux agendas | Les deux sœurs comparent des agendas sur la table d’un café de Neuchâtel. Deux samedis libres sur le premier, une seule case libre sur l’autre. |
+| 5. Le sac de la bibliothèque | Noé glisse deux livres dans un sac ouvert. Un ticket de prêt et un calendrier mural dont la dernière case du mois est entourée se trouvent près de lui. |
+| 6. La carte de la patinoire | Une jeune fille avec des patins sur l’épaule compare deux documents au guichet de la patinoire, près d’une petite imprimante. Masquer les données personnelles. |
+| 7. Le dernier pot du frigo | Dans une cuisine de crèche, une employée range deux pots de yaourt marqués par une fraise et une poire. Deux petites cuillères attendent près du frigo. |
+| 8. La tournée de minuit | Un chauffeur souriant au volant d’un bus lausannois à l’arrêt, des passagers en tenue de fête et des lumières de ville dans la nuit. |
+| 9. Le coin des objets trouvés | À la caisse d’une piscine, une nageuse parle avec une employée. Un sac de sport fermé repose sur une étagère derrière le comptoir. |
+| 10. La tournée du pain | Une boulangère tend un pain à un habitant devant une camionnette ouverte, avec quelques chalets valaisans en arrière-plan. |
+| 11. Un samedi pour le jardin | Deux voisins devant un tableau de jardin collectif, l’une inscrit son nom, l’autre tient deux seaux. Planches de légumes et outils en arrière-plan. |
+| 12. Une photo pour papi | Un jeune homme assemble deux photos de baignade prises au même endroit sur les rives du Léman, l’une sur papier un peu passé et l’autre récente. |
+| 13. La machine du sous-sol | Dans la buanderie d’un immeuble, une habitante avec une corbeille de linge consulte le planning au mur près du lave-linge fermé. |
+| 14. Un papier sous la porte | Une voisine glisse une feuille sous une porte, des cartons de déménagement sont empilés sur le palier et un trousseau pend à son sac. |
+| 15. La petite annonce de Nora | Dans un appartement fribourgeois, un chat attend près d’un bol et d’une fenêtre. Une femme remet des clés à deux voisins. |
+| 16. Un mois très court | Un père et sa fille préparent des cartes de naissance près d’un berceau. La fillette dessine un ourson. Un calendrier est posé sur la table. |
+| 17. Le bon de la librairie | Sur une table, une lectrice vérifie un bon en papier et sort une pièce de sa poche près d’une bande dessinée aux couleurs vives. |
+| 18. Les sacs verts | Un concierge accroche une feuille dans un hall d’immeuble. Dehors, un habitant remplit un sac vert de feuilles mortes à côté d’une allée dégagée. |
+| 19. Un message pour la fanfare | Un musicien range sa trompette dans un étui devant un agenda ouvert sur deux mois. Des chaises et des pupitres entourent la salle de répétition. |
+| 20. La boîte du facteur | Une habitante ouvre sa boîte aux lettres et examine un avis postal. Dans son portefeuille entrouvert, on distingue une carte sans données lisibles. |
+| 21. Une partie de la rue fermée | Une rue en travaux dans une petite ville valaisanne, barrières sur la chaussée et trottoir libre devant une boulangerie. Un livreur décharge des sacs de farine. |
+| 22. D’un billet à l’autre | Au comptoir d’un cinéma, un frère et une sœur vérifient deux billets devant une affiche de film sans titre, un téléphone à la main. |
+| 23. Un calendrier en papier | Des enfants autour d’une table de bricolage fabriquent un calendrier collectif avec du papier rouge et blanc, de la colle et des crayons à Genève. |
+| 24. La clé du refuge | Trois amis avec des sacs de randonnée devant un refuge de montagne. Une gardienne leur remet une grosse clé en bois près de la porte. |
+| 25. Les trois lignes du carnet | Un jardinier sur un balcon valaisan consulte un carnet avec trois petits dessins successifs, des graines, deux feuilles et une tomate mûre. Un saladier est posé près du pot. |
+
+### A1.4 · Les quatre saisons
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Un message pour Camille | Aux abords de Porrentruy, trois adultes préparent des VTT près d’un pré en fleurs. Une cycliste glisse un sandwich dans sa sacoche. |
+| 2. Une place dans le train | Deux amies sur un quai de la gare de Sion avec des sacs de voyage et des bottes chaudes. Des sommets enneigés se détachent à l’arrière-plan. |
+| 3. Une idée pour Ovronnaz | Devant un chalet d’Ovronnaz, une amie montre deux chemins sur un plan à un père et à sa petite fille. Chaussures de marche et sac à dos au premier plan. |
+| 4. Des caisses à remplir | Dans les vignes en terrasses de Fully aux couleurs d’automne, une femme coupe une grappe avec un sécateur, sa tante la pose dans une caisse. |
+| 5. Le casier de la piscine | À l’entrée d’une piscine découverte, une nageuse retire une serviette d’un casier. Derrière la clôture, les bassins sont protégés par une bâche. |
+| 6. Des vêtements à donner | Une mère trie des habits avec son fils dans une chambre. Sur le lit, un manteau plié, un pull léger et un pantalon usé au genou. |
+| 7. Le chemin des grenouilles | Au crépuscule, des bénévoles en gilet jaune transportent des grenouilles dans des seaux au bord d’une route, face à un étang entouré de roseaux. |
+| 8. Un coin au frais | Deux voisins âgés lisent les journaux dans une salle ombragée de Genève. Une carafe d’eau et des verres sont posés sur une table près de stores baissés. |
+| 9. Le bateau de l’école | Des élèves en gilets de sauvetage au port de Neuchâtel. Une monitrice montre un nœud avec une corde, les drapeaux flottent au vent près des voiliers. |
+| 10. Le retour des vaches | Au village de Charmey, un fils et sa mère filment un troupeau de vaches ornées de fleurs et de grandes cloches qui descend entre les chalets. |
+| 11. Les deux paires de patins | Deux cousines devant un placard à chaussures. Une paire blanche avec des lames et une paire rouge à roulettes occupent deux étagères. Neige visible à la fenêtre. |
+| 12. Les cerisiers du village | Deux adultes devant un cerisier en fleurs près de Bâle. La sœur tient un appareil photo et un panier vide est posé devant la maison. |
+| 13. Le premier entraînement | Une joueuse de football accueille une voisine et son enfant à l’entrée du stade de Martigny. L’enfant porte un petit drapeau aux couleurs de l’équipe. |
+| 14. Un stand au bord du lac | Un jeune homme téléphone devant un kiosque à glaces au bord du lac de Morat. Une vendeuse prépare un cornet sous un grand parasol. |
+| 15. La piste de luge | Un père et sa fille posent une luge contre un chalet de Zinal. Quelques plaques de neige couvrent la pente et le chemin du village reste dégagé. |
+| 16. Le balcon de Rosa | Un citronnier en pot près d’une fenêtre donnant sur un balcon à Montreux. Un voisin vérifie la terre du bout du doigt, un petit arrosoir à côté de lui. |
+| 17. Une raquette dans le train | Dans un train valaisan, une femme avec une raquette de tennis lit un message sur son téléphone. Des vignes rousses sont visibles par la fenêtre. |
+| 18. Des lumières au village | À la tombée de la nuit, des familles marchent vers une place de village valaisan. Les enfants portent des lanternes en papier coloré éclairées par des lampes à piles. |
+| 19. Du vent sur le Rhône | Dans un pré près du Rhône, un frère et une sœur font voler un cerf-volant coloré. Deux raquettes de badminton et un volant reposent sur l’herbe. |
+| 20. Des pneus pour le col | Dans un garage de Viège, une mécanicienne fixe une roue sur une voiture. Quatre pneus sont rangés sur un support, des montagnes apparaissent par la porte ouverte. |
+| 21. La soupe des voisins | Dans une cuisine collective de Moutier, plusieurs adultes coupent une grosse courge orange autour d’une marmite. Un petit bol reçoit les graines. |
+| 22. Un cours sur la pelouse | Sous le pavillon ouvert d’un parc lausannois, une professeure déroule son tapis de yoga. Il pleut sur la pelouse, une fontaine se trouve près du chemin. |
+| 23. Les premières hirondelles | Dans une cour d’école à Estavayer, un élève dessine une hirondelle à la queue fourchue, posée sous l’avant-toit. Sa classe observe en silence. |
+| 24. Le bureau du camping | Au bureau d’un camping de montagne, un couple examine une carte de promenade près d’un présentoir de raquettes à neige et de bâtons. Caravane enneigée dehors. |
+| 25. Quatre photos pour une vitrine | Une photographe et un apprenti composent une vitrine à Sion avec des tirages du même arbre en fleurs, en feuilles vertes, en feuilles jaunes et sans feuilles. |
+
+### A1.4 · Lire l’heure sur un cadran
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Le message d’Alexia | Quatre amis préparent un pique-nique devant une maison de Sion. Un sac de boissons, une boîte de salade et des sandwichs sont visibles. Horloge à 11 h, grande aiguille sur le 12 et petite sur le 11. |
+| 2. L’agenda du bureau | Un employé lausannois consulte son agenda près d’une pendule à 10 h 30, grande aiguille sur le 6 et petite à mi-chemin entre 10 et 11. Un paquet cadeau attend sur un meuble. |
+| 3. Avant le lever du rideau | Deux amis retirent des billets de concert à un guichet de théâtre. Une horloge à 9 h 45 montre la grande aiguille sur le 9 et la petite juste avant le 10. |
+| 4. Le cadran de la cuisine | Mère et fils au petit-déjeuner dans une cuisine. Gros cadran lisible à 7 h 15, grande aiguille horizontale orientée vers la droite sur le 3, petite un quart du chemin entre le 7 et le 8. |
+| 5. Deux départs sur le quai | Deux sœurs devant un panneau ferroviaire sur un quai de Martigny. Une horloge de gare marque 14 h 10, grande aiguille sur le 2 et petite légèrement après le 2. |
+| 6. La sonnette de Karim | Une livreuse avec un carton attend à l’entrée d’un immeuble de Fribourg. Sur sa montre à 9 h 25, grande aiguille sur le 5 et petite légèrement avant le milieu entre 9 et 10. |
+| 7. Le pain du matin | Une boulangère sort des pains dorés du four avec des gants. Horloge murale à 5 h 45, grande aiguille sur le 9 et petite juste avant le 6. |
+| 8. Un appel à la grand-mère | Une jeune femme à Genève regarde sa grand-mère en appel vidéo. À côté du téléphone, une horloge indique 19 h, petite aiguille sur le 7 et grande sur le 12. |
+| 9. Une montre arrêtée | Un horloger de Neuchâtel examine une montre arrêtée à midi avec ses deux aiguilles superposées sur le 12. Une petite pile et une loupe reposent sur l’établi. |
+| 10. La répétition du chœur | Des adultes avec des partitions font une pause dans une salle de chant. Une choriste boit de l’eau sous une pendule à 19 h, grande aiguille sur le 12 et petite sur le 7. |
+| 11. Une nuit à l’hôtel | Une réceptionniste derrière le comptoir d’un hôtel de Zermatt accueille deux voyageurs de nuit. Horloge à minuit avec les deux aiguilles superposées sur le 12, clés sur un panneau. |
+| 12. Le petit bassin | Un enfant avec un bonnet de bain rejoint son groupe dans un petit bassin. Un père regarde depuis la cafétéria vitrée. Pendule à 16 h 15, grande aiguille sur le 3 et petite juste après le 4. |
+| 13. L’atelier de couture | Une couturière place une manche sur une robe dans un atelier de Vevey. Cadran rond à 8 h 30 avec la grande aiguille sur le 6 et la petite à mi-chemin entre 8 et 9. |
+| 14. Une place pour les courses | Un client règle un disque de stationnement sur 13 h 30 derrière le pare-brise d’une voiture garée près d’un magasin, chariots alignés au fond. |
+| 15. Un gâteau au four | Dans une cuisine, une femme regarde un gâteau à travers la vitre du four. Pendule à 15 h 20, grande aiguille sur le 4 et petite au tiers du trajet entre 3 et 4. |
+| 16. La croix verte | Devant une pharmacie de Conthey à la croix verte, une cliente consulte les horaires sur la porte fermée. Sa montre numérique indique 12 h 30. |
+| 17. L’écran du salon | Dans un salon, un père et son fils se préparent à regarder un match de hockey enregistré. Sur le meuble, un réveil numérique marque 20 h 30. Le téléphone est retourné. |
+| 18. Une cloche dans la ville | Un marché en plein jour à Bellinzone avec un clocher à midi, les deux aiguilles sur le 12. Une cliente choisit des poires devant une caisse de fruits. |
+| 19. L’horloge en carton | Dans un cours de français pour adultes, un élève tient un cadran en carton à 16 h 45, grande aiguille sur le 9, petite juste avant le 5. Ciseaux posés sur la table. |
+| 20. Le réveil de voyage | Une ouvrière prépare ses habits de travail sur une chaise et règle un petit réveil de voyage. L’affichage numérique final indique 05 h 10 près du lit. |
+| 21. Les clés de la salle | Dans une salle de quartier, deux amis empilent des chaises et un homme ferme les fenêtres. L’horloge indique 21 h 20, la grande aiguille sur le 4 et la petite entre le 9 et le 10. |
+| 22. Une visite à deux | Au seuil d’une chambre d’hôpital, une sœur avec un sac de cours salue son frère qui entre. Le père est assis dans un fauteuil. Cadran à 15 h 15, grande aiguille sur le 3 et petite légèrement après le 3. |
+| 23. Un bateau pour le musée | Au débarcadère de Lucerne, une passagère monte à bord. L’horloge de quai indique 9 h 50, la grande aiguille sur le 10 et la petite juste avant le 10. |
+| 24. Le terrain à partager | Sur un terrain de basket de quartier, un groupe joue tandis que des adultes attendent derrière la grille. Un panneau numérique de sport affiche 17 h 55. |
+| 25. La dernière levée | Une femme poste une enveloppe dans une boîte jaune suisse à Martigny. Sa montre marque 16 h 30, grande aiguille sur le 6 et petite à mi-chemin entre le 4 et le 5. |
 
 ## Actualiser le suivi
 

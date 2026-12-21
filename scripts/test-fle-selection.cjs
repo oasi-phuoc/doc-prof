@@ -134,6 +134,9 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
   assert.equal(audios,268)
 })
 
+// Les verbes et les nombres peuvent être balisés dans la consigne.
+const instructionText = page => page.replace(/<\/?strong>|<span class="worksheet-numeral">|<\/span>/g,'')
+
 test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
   for(const unit of ['identite',...Object.keys(suites)]) {
     const level = unit.startsWith('fle-b1') ? 'B1' : unit.endsWith('A2') || unit.startsWith('a2-') ? 'A2' : 'A1'
@@ -146,7 +149,7 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
         assert.notEqual(standard,advanced,unit)
         assert.equal(standard.includes('fd-key'),false)
         const text = part==='CE' ? readingBank(unit)?.[scenario]?.[2] ?? scene[2] : scene[8]
-        assert.ok(advanced.includes(text),unit+' · '+part+' '+scenario)
+        assert.ok(instructionText(advanced).includes(text),unit+' · '+part+' '+scenario)
         assert.ok(render(part,true,true).includes('fd-key'),unit)
       }
     }
@@ -497,8 +500,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
           assert.ok(require('node:fs').existsSync(root+'/public'+src),note)
           assert.ok(student.includes(src) && key.includes(src),note)
         }
-        // Les verbes et les nombres peuvent être balisés dans la consigne.
-        for (const page of [student,key]) assert.ok(page.replace(/<\/?strong>|<span class="worksheet-numeral">|<\/span>/g,'').includes(instruction),note)
+        for (const page of [student,key]) assert.ok(instructionText(page).includes(instruction),note)
         assert.doesNotMatch(student,/Exemple de réponse|fd-key|undefined/)
         assert.ok(key.includes(answer),note)
         assert.equal((student.match(/class="fle-line"/g)??[]).length,advanced ? 10 : 7,note)
