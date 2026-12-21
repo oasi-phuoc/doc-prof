@@ -11,6 +11,21 @@ Les trois illustrations ci-dessous reprennent individuellement les références 
 | ![Une voyageuse vérifie l’heure sur le quai.](../../public/lib/images/grammaire/fle/parcours/a2-l02-train.webp) | ![Une femme se déplace à vélo.](../../public/lib/images/grammaire/fle/parcours/a2-l02-velo.webp) | ![Deux personnes écoutent une chanteuse.](../../public/lib/images/grammaire/fle/parcours/a2-l07-concert.webp) |
 | L’horloge, le train et la valise situent la scène. Le regard de la voyageuse conduit à l’horloge. | Les roues, les mains, les pédales et les pieds sont visibles. La silhouette entière reste lisible en petit. | Les regards relient le public à la scène. Le micro et les projecteurs suffisent à faire comprendre le concert. |
 
+## Référence pour les métiers et les scènes de lecture
+
+Pour les cartes de vocabulaire et les scènes de lecture A1, prenez comme modèles les six métiers de la leçon « Faire connaissance ». Utilisez le fichier individuel le plus proche du geste à illustrer pour chaque nouvelle génération.
+
+| Travail à table | Geste technique | Échange au comptoir |
+| --- | --- | --- |
+| ![Couturière](../../public/lib/images/grammaire/fle/identite/sara.webp) | ![Mécanicien](../../public/lib/images/grammaire/fle/identite/noe.webp) | ![Vendeuse](../../public/lib/images/grammaire/fle/identite/lina.webp) |
+| ![Boulanger](../../public/lib/images/grammaire/fle/identite/sami.webp) | ![Infirmière](../../public/lib/images/grammaire/fle/identite/mila.webp) | ![Jardinier](../../public/lib/images/grammaire/fle/identite/alex.webp) |
+
+- Donnez la priorité au geste. Cadrez la personne, l’objet et juste assez du lieu pour comprendre son travail. Conservez le grain du dessin, les tons chauds et un vrai fond transparent.
+- Examinez chaque main en grand. Suivez le bras jusqu’au poignet. Vérifiez le côté du pouce, le nombre de doigts visibles et les points de contact. Une main qui porte un carton le soutient par dessous. Une main posée sur un livre suit la surface de la couverture.
+- Alignez la tête et le cou avec les épaules. Le regard se dirige vers la tâche ou vers la personne qui parle. Vérifiez ensuite la lisibilité à la taille de la carte imprimée.
+- Générez chaque scène séparément. Conservez le PNG original et inscrivez son empreinte dans le registre. Exportez en WebP sans découper de planche.
+- Pour réutiliser un dessin, vérifiez le sens, l’action, les accords et les indices de la phrase. Le [tableau de correspondances](../../src/fle/vocabulaire/dessins.json) relie le chemin précis de l’ancien visuel au dessin validé. Le mot « terminal » peut désigner un bâtiment de l’aéroport ou un appareil de paiement.
+
 ## Dessin et couleurs
 
 - Visez le réalisme d’une illustration éditoriale pour adultes. Dessinez des corps proportionnés, des visages expressifs et des gestes possibles. Préservez le grain fin du papier, les traits délicats, les matières et les ombres douces. Évitez les traits noirs épais, les yeux agrandis et les effets de figurine 3D.

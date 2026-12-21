@@ -33,3 +33,17 @@ test('FLE · les mots qui ont plusieurs sens gardent le dessin de leur situation
     ['voyage/enregistrement','lexique/enregistrement'],
   ])assert.notEqual(flePicture('/lib/images/vocabulaire/'+before+'.webp'),'/lib/images/grammaire/fle/'+wrong+'.webp')
 })
+
+test('FLE · chaque dessin inédit du lexique a un canal alpha et son propre original',()=>{
+  const {vocabulaireA1}=require('../docs/grammaire/illustrations-fle.json')
+  const originals=new Set()
+  const paths=new Set(Object.values(drawings))
+  for (const [name,sha] of Object.entries(vocabulaireA1)){
+    assert.match(sha,/^[a-f0-9]{64}$/)
+    assert.ok(!originals.has(sha),name)
+    originals.add(sha)
+    assert.ok(paths.has('vocabulaire/'+name),name)
+    const data=fs.readFileSync(root+'/public/lib/images/grammaire/fle/vocabulaire/'+name+'.webp')
+    assert.ok(data.includes(Buffer.from('ALPH')),name)
+  }
+})

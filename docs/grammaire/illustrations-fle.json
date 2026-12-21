@@ -287,6 +287,13 @@
     "metier-cheminot": "9ba9dfef1ac47b54539ba9950ba07a28da036988aec45e496b056d9778b6a817",
     "metier-pianiste": "6806b713d1d79a129a29ae832570850866e11a2920a747128d0918e3370b2416",
     "metier-demenageur": "1f5b2c6e1820dca6a2513b2f1cb41212064e826cd46cb5b06bc5ea8c9f0344c1",
-    "metier-cuisinier": "716a78b3330daa44c7f8467a366956da9226260eea8bdd29d00d9ff95e2823de"
+    "metier-cuisinier": "716a78b3330daa44c7f8467a366956da9226260eea8bdd29d00d9ff95e2823de",
+    "metier-funambule": "7dbbca790b66f8abfddcb37cf61ffeb056033c21f4d09f373539bbf528cd7715",
+    "metier-fromager": "33cbd9f09b9dd555752609c80d08226a319bcf68079711c08510cbeb39b780b4",
+    "metier-jongleuse": "b1cce4e486f99778ae5a64a4c44db70be24f3a2e47e9883db970caffa7d122bd",
+    "metier-horloger": "e0ccd94078589a2643c2db8c6b697b7d4fe6b0c5bd3c4226c9eb4f70cbce76f7",
+    "metier-vigneron": "ee520789f26bebed06f07b95d4ab8533819041e667086be01fb373f194b55731",
+    "metier-pompier": "33c8ca366639f132a1c35c3ffe4ce449796288cfe5b805d55e5e3cfe70e4157f",
+    "metier-matelot": "3891fc333a0225638ef5a599d433fdfd6cf9a92888227388ef701ca9570bfff2"
   }
 }
