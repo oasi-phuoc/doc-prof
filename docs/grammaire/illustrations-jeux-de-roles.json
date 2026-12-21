@@ -938,10 +938,10 @@
   "identite/03": {
     "lesson": "a1-l01",
     "title": "Deux personnes sur la liste",
-    "scene": "Le responsable du club hésite entre deux noms sur sa liste. Le coéquipier, ballon sous le bras, lui montre la ligne du nouveau joueur.",
+    "scene": "Le responsable du club tient la liste des deux Tom. Le coéquipier serre le ballon de son bras droit et désigne la ligne du nouveau joueur avec l’index gauche.",
     "src": "/lib/images/grammaire/fle/po/identite/03.webp",
-    "sha256Png": "3c18c0a59aa8a7910a37f544c576f4aad1bed1a4ae704d55f15f640c45c0bd17",
-    "sha256Webp": "c599a065dff9ce39cc2dda942e3bea214d8c7e630c9317ccf7aa6c2152f42f81"
+    "sha256Png": "70d7cb2a83b910ed685f350849f152f84d5a3de248f16cbbd7cf64914a11175f",
+    "sha256Webp": "f0afed583fc3e8a1e29b1f0244f0f84c65b524594ba4e08507907c84998a93de"
   },
   "identite/04": {
     "lesson": "a1-l01",
