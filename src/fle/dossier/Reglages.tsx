@@ -228,7 +228,7 @@ export function Reglages({ lesson, unit, options, update }: {
       <option value="autonome">Autonomie</option>
     </SelectBox>}
     {(part==='all' || part==='PO') && oralArt(unit) &&
-      <CardOptions lesson={lesson} unit={unit} options={options} update={update}/>}
+      <CardOptions lesson={lesson} unit={unit} options={options}/>}
     {part === 'CO' && <>
       {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
         onChange={value => update({ ...options, track:Number(value), scenario:Number(value) })}>

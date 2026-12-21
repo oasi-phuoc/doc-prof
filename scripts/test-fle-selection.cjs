@@ -44,7 +44,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       if (unit) assert.equal(audio.length,tracks[unit].length,key)
       audios+=audio.length
       for(const list of skills.slice(1)) {
-        const total = (list === skills[1] && readingBank(key)) || (list === skills[3] && writingBank(key)) ? 25 : 20
+        const total = list === skills[2] ? 21 : (list === skills[1] && readingBank(key)) || (list === skills[3] && writingBank(key)) ? 25 : 20
         assert.equal(list.length,total,key)
         assert.equal(new Set(list.map(p=>p.scenario)).size,total,key)
       }
@@ -67,6 +67,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
           assert.ok(pages.every(p=>p.tcfFormModes===undefined),key)
         }
       }
+      assert.deepEqual(menu.items.filter(i=>i.options?.part==='PO' || i.id==='roles').map(i=>i.id),['PO'],key)
       const stories = scenarios(key)
       const pick=skills[2][0]
       const configs=generate([{...pick,advanced:true}])
@@ -76,10 +77,10 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       const letters=rolePlay(activity.lesson,faces[0]).actors.map(a=>a.letter)
       for (const face of faces.slice(1)) {
         const play=rolePlay(activity.lesson,face)
-        const [title,text,more,q1,q2,q3,task]=stories[pick.scenario]
+        const [title,text,more,q1,q2,q3]=stories[pick.scenario]
         assert.equal(play.title,title,key)
         assert.equal(play.situation,text+'\n'+more,key)
-        assert.equal(play.goal,task,key)
+        assert.doesNotMatch(play.goal,/Écris|Rédige|Recopie/,key)
         assert.deepEqual(play.actors.find(actor=>actor.letter==='A').steps.slice(0,3),[q1[0],q2[0],q3[0]],key)
         const html=renderToStaticMarkup(createElement(RoleCards,{play,side:face.cardSide}))
         assert.deepEqual([...html.matchAll(/data-letter="([AB])" class="rc-person"/g)].map(m=>m[1]),
@@ -87,7 +88,31 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
         assert.doesNotMatch(html,/undefined|\[object Object\]/)
       }
       const solo={...configs[0],fleDossier:{...configs[0].fleDossier,oralCards:false}}
-      assert.equal(buildWorksheets([solo],37).length,1,key)
+      assert.equal(buildWorksheets([solo],37).length,3,key)
+      const all = generate(skills[2])
+      assert.equal(all.length,21,key)
+      const restored = buildWorksheets(JSON.parse(JSON.stringify(all)),42)
+      assert.equal(restored.length,63,key)
+      for (let i=0;i<all.length;i++) {
+        const group=restored.slice(3*i,3*i+3).map(s=>s.items[0].flePage.dossier)
+        assert.deepEqual(group.map(s=>s.cardSide),[undefined,'recto','verso'],key)
+        const [face]=group
+        const play=rolePlay(activity.lesson,face)
+        assert.ok(play.src.endsWith('.webp') && require('node:fs').existsSync(root+'/public'+play.src),play.src)
+        assert.ok(play.actors.every(a=>a.name && a.task && a.cue && a.steps.length===4),key+' '+i)
+        for(const side of group.slice(1)) assert.deepEqual(rolePlay(activity.lesson,side),play)
+        if (i===20) {
+          assert.equal(face.options.scenario,undefined)
+          assert.equal(selectionFor(all[i].domain,all[i]).current.id,'PO')
+          continue
+        }
+        assert.equal(face.options.scenario,i)
+        for (const correction of [false,true]) {
+          const html=renderToStaticMarkup(createElement(ScenarioPage,{face,level:topic.slice(4,6),correction}))
+          assert.ok(html.includes(play.src) && html.includes(play.goal),key)
+          for (const a of play.actors) assert.ok(html.includes('Rôle '+a.letter+' · '+a.name) && html.includes(a.task),key)
+        }
+      }
       assert.equal(stories.length,sceneCount,key)
       for (const j of [0,1,6,7]) assert.equal(new Set(stories.map(s=>s[j])).size,sceneCount,key+' champ '+j)
       assert.doesNotMatch(JSON.stringify(stories),/undefined|\[object Object\]/)
@@ -483,7 +508,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     for (const skill of ['CE','PO','PE']) {
       const item = menu.items.find(i=>i.id===skill)
       const next = selectFleOption(block.domain,last,item).fleDossier
-      const total = comprehensionPicks(menu,last,skill).length
+      const total = comprehensionPicks(menu,last,skill).filter(p=>p.scenario!=null).length
       assert.equal(next.scenario,24%total,unit+' '+skill)
     }
     const first = generate([picks[0]])[0].fleDossier
@@ -536,4 +561,24 @@ test('FLE · groupes, exercices et feuilles conservent des compteurs distincts',
   const reduced=buildWorksheets(pages.slice(1),42)
   assert.equal(reduced[0].fleNumbering.group,1)
   assert.equal(reduced.at(-1).fleNumbering.exercise,13)
+})
+
+test('La bordure est désactivée par défaut et reste réglable par famille',()=>{
+  const {defaultPageBorder,readPageBorder,storePageBorder}=get('components/generator/page-border')
+  const saved=global.window
+  const prefs=new Map()
+  global.window={localStorage:{getItem:k=>prefs.get(k),setItem:(k,v)=>prefs.set(k,v)}}
+  try {
+    for (const domain of [undefined,'fle-a1','fle-a2','fle-b1','tcf-cfr','tpf','algebra']) {
+      assert.equal(defaultPageBorder(domain),false)
+      assert.equal(readPageBorder(domain),false)
+    }
+    storePageBorder(true,'fle-a1')
+    assert.equal(readPageBorder('fle-a2'),true)
+    assert.equal(readPageBorder('tcf-cfr'),false)
+    assert.equal(readPageBorder('algebra'),false)
+  } finally {
+    if (saved===undefined) delete global.window
+    else global.window=saved
+  }
 })

@@ -164,11 +164,11 @@ test('B1 · les 15 jeux de rôles associent les portraits, les missions et le di
   const gallery = new Map(require('../src/gallery/catalog.generated.json').map(entry => [entry.src, entry]))
   for (const topic of topics) {
     const block = {...defaultPage(domain), topic, exerciseType:menu(topic)[0].id}
-    const choose = (source, pick = {id:'roles'}) => selectedFlePages(domain,source,[pick],()=>({}))[0]
+    const choose = (source, pick = {id:'PO'}) => selectedFlePages(domain,source,[pick],()=>({}))[0]
     const page = choose(block)
     const current = selectionFor(domain,page).current
-    assert.equal(current.id,'roles')
-    assert.equal(current.section,'Mises en situation')
+    assert.equal(current.id,'PO')
+    assert.equal(current.section,'Les quatre compétences')
     const sheets = buildWorksheets([page],42)
     assert.deepEqual(sheets.map(s=>s.items[0].flePage.dossier.cardSide), [undefined,'recto','verso'])
     assert.ok(sheets.every(s=>!isFleGuide(s)))
@@ -207,7 +207,7 @@ test('B1 · les 15 jeux de rôles associent les portraits, les missions et le di
       assert.equal(render(back,true),verso)
     }
     const solo = choose({...page, fleDossier:{...page.fleDossier,oralCards:false}})
-    assert.equal(buildWorksheets([solo],42).length,1)
+    assert.equal(buildWorksheets([solo],42).length,3)
     const scenario = choose(page,{id:'PO',scenario:7})
     assert.equal(selectionFor(domain,scenario).current.id,'PO')
     assert.deepEqual(buildWorksheets([scenario],42).map(s=>s.items[0].flePage.dossier.cardSide),[undefined,'recto','verso'])

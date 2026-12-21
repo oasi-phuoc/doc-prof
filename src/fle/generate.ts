@@ -61,7 +61,7 @@ export function generateFle(page: PageConfig, seed: number): {
   const b1 = activity?.lesson === 'B1' && lessonB1(activity.topic)
   if (b1 && settings && (settings.part === 'PO' ||
       settings.scenario != null && (settings.part === 'CE' || settings.part === 'PE'))) {
-    const steps = withRoleCards([{part:settings.part, index:0, count:1}], settings)
+    const steps = withRoleCards([{part:settings.part, index:0, count:1}])
     const items = steps.map<MathItem>(step => ({
       layout:'theory', answer:'', noPoints:true, prompt:b1.title,
       flePage:{typeId:activity.id, variant:seed, dossier:{

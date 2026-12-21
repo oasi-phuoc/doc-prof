@@ -53,7 +53,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const anchor = types[0]!
   const first = chapter(unit)
   const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
-  const items: FleOption[] = types.map(type => ({
+  const courseB1 = lessonB1(topic)
+  // Dans les leçons, le compteur PO est le seul accès aux jeux illustrés.
+  // Conserver l’ancien support quand on rouvre une fiche qui l’utilisait.
+  const visible = types.filter(t => !(first || courseB1) || t.kind !== 'skill' || t.skill !== 'PO'
+    || (!block.fleDossier && t.id === block.exerciseType))
+  const items: FleOption[] = visible.map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
     options: type.kind === 'b1' && type.part === 'point'
       ? { part:'grammaire', grammarRevision:1 } : individualVocabulary(type),
@@ -68,7 +73,6 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       : category === 'Vocabulaire' ? 'Exercices' : situations
     items.push({ id:type.id, label, type, category, section, supplement:entry })
   }
-  const courseB1 = lessonB1(topic)
   // Les anciens supports restent disponibles à côté des activités liées.
   if (first || courseB1) {
     for (const item of items) {
@@ -82,11 +86,6 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         skill,options:{part:skill,scenario:0, ...(skill==='PE' && writingVersion(unit || topic))}})
     }
     items.sort((a,b)=>Number(!!b.skill)-Number(!!a.skill))
-  }
-  if (courseB1 || first) {
-    const type = types.find(t=>t.kind === 'b1' && t.part === 'task') ?? anchor
-    items.push({id:'roles',label:'Jeu de rôles illustré et cartes à découper',
-      category:'Communication',section:situations,type,options:{part:'PO'}})
   }
   if (lesson === 'B1' || !first) return items
   const words = block.fleDossier?.words ?? (block.fleVocabulary?.unit === unit ? block.fleVocabulary.words : undefined) ?? vocabulary(lesson,unit)
@@ -148,7 +147,6 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
   if (!d || (d.part === 'grammaire' && block.topic.startsWith('fle-b1-'))) return items.find(item=>item.id === block.exerciseType)
-  if (d.part==='PO' && d.scenario==null) return items.find(item=>item.id==='roles')
   if (d.training) {
     const saved = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]
     const id = d.training.sequence && saved ? ({16:3,25:48,26:27,22:21,28:27} as Record<number,number>)[saved] ?? saved : saved

@@ -4,6 +4,7 @@ import { drawContent } from './draw'
 import { oralArt } from './oral-art'
 import guides from './role-guides.json'
 import { production, scenarios } from '../scenarios/scenes'
+import { oralGame } from '../scenarios/oral'
 import { rolePlayB1 } from '../b1/role-plays'
 import './role-cards.css'
 
@@ -54,24 +55,48 @@ type Play = {
   unit:string, title:string, situation:string, goal:string, src:string, actors:Actor[], scenario?:number,
 }
 
-export function rolePlay(lesson: Course | 'B1', face: Face): Play | undefined {
-  const play = illustratedPlay(lesson,face)
-  const {scenario,advanced} = face.options
-  if (!play || scenario == null) return play
-  // Les partenaires discutent du document. Ils peuvent parler de personnes
-  // différentes des personnages du jeu de rôles indépendant.
-  const {title,content,questions,task} = production(scenarios(face.unit)[scenario],advanced)
-  const actors = play.actors.map((actor):Actor => actor.letter === 'A' ? {
-    ...actor, name:'Je questionne', task:'Présente la situation et pose les questions.',
-    cue:'On regarde le document ensemble ?',
-    steps:[...questions.map(([question])=>question), 'Demande à ton partenaire ce qu’il propose.'],
-  } : {
-    ...actor, name:'Je réponds', task:'Réponds et propose la suite.',
-    cue:'D’après le document, …',
-    steps:['Lis le document sur la carte centrale.', 'Réponds à chaque question avec une information du texte.',
-      'Propose une idée pour le message.', 'Vérifie que ton partenaire est d’accord.'],
+// La fiche, les deux faces et l’impression des cartes utilisent la même distribution.
+export function scenarioPlay(face: Face) {
+  const {unit,options} = face
+  const scenario = options.scenario ?? 0
+  const {title,content,questions} = production(scenarios(unit)[scenario],options.advanced)
+  const {image,goal,missions} = oralGame(title)
+  const art = oralArt(image ?? unit)
+  const speakers = (options.draw ?? 0) % 2 ? 'BA' : 'AB'
+  const scene = art ? {
+    src:art.src,
+    actors:art.people.map(([name,x,y,dotX,dotY],i)=>({name,x,y,dotX,dotY,letter:speakers[i]})),
+  } : rolePlayB1(unit,options.draw)!
+  // Certains jeux B1 commencent par la personne de droite.
+  const actors = scene.actors.map((actor):Actor=>{
+    const i = speakers.indexOf(actor.letter)
+    const [role,task,cue] = missions[i]
+    const name = image ? role : actor.name
+    const steps = i===0
+      ? [...questions.map(([question])=>question),task,...(questions.length===2 ? ['Vérifie la réponse avec ton partenaire.'] : [])]
+      : [task,'Utilise un détail de la situation.', 'Pose une question à ton partenaire.', 'Assure-toi que vous êtes d’accord.']
+    return {...actor,name,task,cue,steps}
   })
-  return {unit:face.unit, title, scenario, situation:content, goal:task, src:play.src, actors}
+  return {unit,title,scenario,situation:content,goal,src:scene.src,actors,questions,speakers}
+}
+
+export function rolePlay(lesson: Course | 'B1', face: Face): Play | undefined {
+  return face.options.scenario == null ? illustratedPlay(lesson,face) : scenarioPlay(face)
+}
+
+export function PlaySituation({play}:{play:Play}) {
+  return <>
+    <div className="fle-dossier-scene">
+      <img src={play.src} alt={play.actors.map(a=>a.name).join(' et ')}/>
+      <p className="fd-note fd-text">{play.situation}</p>
+    </div>
+    <p className="fd-goal"><b>Objectif</b>　{play.goal}</p>
+    {play.actors.slice().sort((a,b)=>a.letter.localeCompare(b.letter)).map(actor=>
+      <section className="fd-role" data-letter={actor.letter} key={actor.letter}>
+        <h3>Rôle {actor.letter} · {actor.name}</h3>
+        <p>{actor.task}</p>
+      </section>)}
+  </>
 }
 
 function Label({ actor }: { actor: Actor }) {
@@ -120,10 +145,10 @@ export function RoleCards({ play, side }: { play: Play, side: Side }) {
     <div className="rc-grid">
       <section className="rc-situation">
         {front ? <Scene play={play}/> : <div className="rc-story">
-          <span className="rc-kicker">{play.scenario == null ? 'La situation' : 'Document à lire à deux'}</span>
+          <span className="rc-kicker">Mise en situation</span>
           <h2>{play.title}</h2>
           <p>{play.situation}</p>
-          <div className="rc-goal"><strong>{play.scenario == null ? 'Objectif' : 'Préparez ce message à deux'}</strong><p>{play.goal}</p></div>
+          <div className="rc-goal"><strong>Objectif</strong><p>{play.goal}</p></div>
           {play.scenario == null && <div className="rc-help">
             <strong>Si vous ne comprenez pas</strong>
             <p>« Pouvez-vous répéter plus lentement ? »</p>

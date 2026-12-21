@@ -51,6 +51,8 @@ try {
   assert.equal(await dialog.locator('section[aria-label="Grammaire"] input:checked').count(),19)
   assert.ok(await dialog.getByRole('checkbox',{name:'Théorie et expressions'}).isChecked())
   assert.equal(await dialog.getByText('Les mots de l’identité',{exact:true}).count(),0)
+  assert.equal(await dialog.getByRole('checkbox',{name:/Jeu de rôles illustré/}).count(),0)
+  assert.equal(await page.locator('html.has-page-border').count(),0)
   const counts = () => dialog.locator('.fle-pick-counts input').evaluateAll(inputs=>inputs.map(i=>Number(i.value)))
   assert.deepEqual(await counts(),[1,1,1,1])
   await dialog.getByRole('button',{name:'Tout décocher'}).click()
@@ -96,7 +98,16 @@ try {
       assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(e=>e.dataset.side)),['recto','verso'])
       assert.equal(await cards.last().locator('.rc-story h2').textContent(),await sheet.locator('h2').first().textContent())
       assert.equal(await cards.last().locator('.rc-story > p').textContent(),await sheet.locator('.fd-text').textContent())
-      assert.equal(await cards.last().locator('.rc-person[data-letter="A"] li').count(),4)
+      const scene = sheet.locator('.fle-dossier-scene img')
+      assert.equal(await scene.getAttribute('src'),await cards.first().locator('.rc-image').getAttribute('src'))
+      assert.ok(await scene.evaluate(img=>img.complete && img.naturalWidth>0))
+      for (const letter of ['A','B']) {
+        const role = sheet.locator('.fd-role[data-letter="'+letter+'"]')
+        const card = cards.last().locator('.rc-person[data-letter="'+letter+'"]')
+        assert.ok((await role.locator('h3').textContent()).includes(await card.locator('.rc-label strong').textContent()))
+        assert.ok((await card.textContent()).includes(await role.locator('p').textContent()))
+        assert.equal(await card.locator('li').count(),4)
+      }
     }
     if (part === 'CE') assert.match(await sheet.locator('.fd-level').innerText(), /Avancé/)
     if (part === 'PE') assert.match(await sheet.locator('.fd-level').innerText(), /Avancé/)

@@ -64,6 +64,16 @@
 .fle-dossier:is([data-step="PE"],[data-step="PO"]) { gap:3.5mm; }
 .fle-dossier[data-step="PE"] .fle-line { height:10mm; }
 .fle-dossier[data-step="PO"] .fd-media img { max-height:38mm; }
+.fle-activity.fle-dossier[data-step="PO"] { gap:3mm; line-height:1.3; font-size:12pt; }
+.fle-dossier[data-step="PO"] .fle-dossier-scene { grid-template-columns:39% 1fr; gap:4mm; }
+.fle-activity.fle-dossier[data-step="PO"] .fle-dossier-scene img { width:100%; height:43mm; object-fit:contain; }
+.fle-dossier[data-step="PO"] .fd-note { padding:2.5mm 3mm; }
+.fle-dossier[data-step="PO"] .fd-text { font-size:11.5pt; }
+.fle-dossier .fd-role { border-left:1.2mm solid var(--role-color); padding-left:3mm; }
+.fle-dossier .fd-role[data-letter="A"] { --role-color:#06665f; }
+.fle-dossier .fd-role[data-letter="B"] { --role-color:#974621; }
+.fle-dossier .fd-role h3 { color:var(--role-color); }
+.fle-dossier[data-step="PO"] .fle-line { height:9mm; }
 
 .fle-sheet-content .fle-dossier[data-step="lexique"]:has(.fd-cards) { height:100%; gap:4mm; }
 .fle-sheet-content [data-step="lexique"] .fd-cards {

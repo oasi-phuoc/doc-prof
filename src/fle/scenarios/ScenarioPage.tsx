@@ -7,6 +7,7 @@ import { writingBank } from '../ecriture/bank'
 import { readingScene } from '../lectures/a1/readingScene'
 import { readingBank } from '../lectures/bank'
 import { production, scenarios } from './scenes'
+import { PlaySituation, scenarioPlay } from '../dossier/RoleCards'
 
 function Lines({n}:{n:number}) {
   return Array.from({length:n},(_,i)=><div className="fle-line" key={i}/>)
@@ -14,6 +15,26 @@ function Lines({n}:{n:number}) {
 
 export function ScenarioPage({face,level,correction}:{face:Face,level:string,correction:boolean}) {
   const {unit,part,options} = face
+  const lesson = chapter(unit)?.title ?? lessonB1(unit)?.title
+  if (part==='PO') {
+    const play = scenarioPlay(face)
+    return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={play.scenario} lang="fr">
+      <header><b>{level} · {lesson}</b><span>{correction && 'Corrigé · '}{parts.PO}</span></header>
+      <div><b className="fd-level">Situation {play.scenario+1}</b>
+        <h2>{play.title}</h2></div>
+      <PlaySituation play={play}/>
+      {correction ? <section className="fd-dialogue">
+        <h3>Exemple de début d’échange</h3>
+        {[...play.actors].sort((a,b)=>play.speakers.indexOf(a.letter)-play.speakers.indexOf(b.letter)).map(a=><p key={a.letter}><b>{a.letter}　</b>{a.cue}</p>)}
+        <h3>Repères pour le dialogue</h3>
+        {play.questions.map(([q,a])=><p key={q}>{q} <b>{a}</b></p>)}
+      </section> : <section><h3>Préparation</h3>
+        <p>{play.questions.map(([question])=>question).join(' ')}</p>
+        <Lines n={3}/>
+      </section>}
+      <p className="fd-note"><b>Jouez la scène à deux.</b> Prenez chacun une carte, puis échangez les rôles.</p>
+    </article>
+  }
   const index = options.scenario ?? 0
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
   const illustration = document && readingScene(document[0])
@@ -23,14 +44,12 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
   const scene = source ? undefined : production(scenarios(unit)[index],advanced)
   const title = source ? source[0] : scene!.title
   const content = source ? source[advanced ? 2 : 1] : scene!.content
-  const oral = part === 'PO'
   const reading = part === 'CE'
-  const lesson = chapter(unit)?.title ?? lessonB1(unit)?.title
   const levelLabel = source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
   return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} lang="fr">
     <header><b>{level} · {lesson}</b><span>{correction && 'Corrigé · '}{parts[part]}</span></header>
     <h2>{title}</h2>
-    <b className="fd-level">Situation {index+1}{!oral && ' · '+levelLabel}</b>
+    <b className="fd-level">Situation {index+1} · {levelLabel}</b>
     <p className="fd-note fd-text">
       {illustration && <img className="fd-reading-scene" src={illustration[0]} alt={illustration[1]}/>}
       {writing?.[7] && <img className="fd-writing-clock"
@@ -45,23 +64,16 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'buffet' && 'Repérez les aliments et les tâches de chacun. '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
-    </> : <Production scene={scene!} advanced={!!advanced} oral={oral} correction={correction}/>}
+    </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
   </article>
 }
 
-function Production({scene,advanced,oral,correction}:{
-  scene:ReturnType<typeof production>,advanced:boolean,oral:boolean,correction:boolean
+function Production({scene,advanced,correction}:{
+  scene:ReturnType<typeof production>,advanced:boolean,correction:boolean
 }) {
-  const {questions,task,model,extra,example} = scene
+  const {task,model,extra,example} = scene
   const response = model + (advanced ? ' '+example : '')
-  return oral ? <>
-      <h3>Jouez la scène à deux.</h3>
-      <section><h3>Rôle A</h3><p>Présente la situation. Pose ces questions à ton partenaire.</p>
-        {questions.map(([q])=><p key={q}>{q}</p>)}</section>
-      <section><h3>Rôle B</h3><p>Réponds avec les informations du document. Propose la suite.</p></section>
-      <section><h3>À deux</h3><p>Mettez-vous d’accord pour préparer le message suivant.</p><p>{task}</p></section>
-      {correction ? <p className="fd-key">{questions.map(([,a])=>a).join(' ')} {response}</p> : <Lines n={3}/>}
-    </> : <Writing task={task} extra={extra} response={response} advanced={advanced} correction={correction}/>
+  return <Writing task={task} extra={extra} response={response} advanced={advanced} correction={correction}/>
 }
 
 function Writing({task,extra,response,advanced,correction}:{

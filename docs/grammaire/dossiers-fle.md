@@ -168,15 +168,19 @@ Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations pa
 
 Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 55 dossiers A2 proposent 272 lectures de base et 225 enregistrements distincts. Les [banques de compréhension écrite par sous-thème](lectures-fle.md) sont comptées séparément. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
 
-## Imprimer le jeu de rôles
+## Production orale et jeu de rôles illustré
 
-Cette activité existe pour les 81 dossiers A1, les 55 dossiers A2 et les 15 leçons B1. La fiche **Production orale** précède les deux faces de l’annexe à imprimer sur une feuille A4.
+Dans **Communication → Les quatre compétences → Production orale**, une seule activité réunit la fiche de la situation illustrée, les rôles A et B et les cartes à découper. Le compteur **Production orale** indique le nombre d’activités complètes. Deux productions donnent deux onglets. Chaque onglet contient la fiche et les deux faces de ses cartes.
 
-1. Chaque production orale comprend par défaut une carte centrale et deux cartes de rôle. Pour une situation numérotée, le verso reprend le document, les questions du rôle A et la tâche commune. Changer de situation met à jour les cartes. Dans **Communication**, cocher **Jeu de rôles illustré et cartes à découper** remplace la première production orale par le dialogue du sous-thème. Pour imprimer uniquement la fiche, décochez **Inclure l’annexe à découper** dans les réglages de la production orale.
+Les 81 dossiers A1, les 55 dossiers A2 et les 15 leçons B1 proposent chacun 20 situations numérotées et le **Jeu de rôles du sous-thème**. Choisissez la variante dans **Situation**. Le corrigé des situations numérotées donne les premières répliques et les informations attendues. Le jeu du sous-thème conserve son dialogue modèle.
+
+1. **Lisez la situation** avec les élèves. Repérez les personnages sur l’image, puis distribuez les rôles. La fiche et les cartes reprennent le même objectif et les mêmes missions.
 2. **Choisissez** « Imprimer les cartes seules ». **Réglez** l’imprimante sur A4, portrait, recto verso et retournement sur le bord long. Depuis un PDF, **sélectionnez** uniquement les deux pages de l’annexe. La première face doit commencer sur une nouvelle feuille.
 3. **Découpez** les trois cartes sur les pointillés. Le verso inverse les deux colonnes pour que chaque consigne corresponde au bon portrait. **Plastifiez** chaque carte séparément.
-4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos, vous trouverez la situation et son objectif. **Distribuez** un portrait à chaque personne. Chaque personne peut lire la phrase proposée pour commencer. Elle suit ensuite les quatre consignes de sa carte. **Laissez** à votre partenaire le temps de répondre entre deux étapes. En cas de difficulté, la grande carte propose deux phrases pour demander de répéter ou vérifier une information.
-5. **Échangez** les cartes et **rejouez** la scène. Dans le générateur, la flèche d’actualisation de la fiche permute les lettres A et B en conservant la même illustration et les mêmes personnages. Les consignes restent attachées au personnage sur les deux faces.
+4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos figurent la situation et son objectif. **Distribuez** un portrait à chaque personne. Chacun peut commencer avec la réplique proposée et suivre les indications de sa carte.
+5. **Échangez** les cartes et **rejouez** la scène. Pour une situation numérotée, l’actualisation propose une autre situation et met à jour l’ensemble. Pour le jeu du sous-thème, elle permute les rôles. Les consignes restent attachées au bon portrait sur les deux faces.
+
+Les [missions orales](../../src/fle/scenarios/oral.ts) associent chaque scénario à une illustration de la galerie avec deux portraits repérés. Les situations communes à plusieurs leçons peuvent utiliser la même illustration. Leur texte et les questions de préparation reprennent les éléments du sous-thème.
 
 Chaque scène est une illustration individuelle. Les portraits montrent les deux personnages en gros plan dans ce même dessin. Le [registre des originaux](illustrations-jeux-de-roles.json) associe les dessins à leur leçon et à leur sous-thème.
 

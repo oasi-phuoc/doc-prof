@@ -15,7 +15,7 @@ import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { definitionsPerPage, chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
 import { WordCards, SelectedPractice } from './WordCards'
 import { ordered } from './worksheet'
-import { rolePlay, RoleCards } from './RoleCards'
+import { rolePlay, PlaySituation, RoleCards } from './RoleCards'
 import { drawContent } from './draw'
 import { listening } from './ecoutes'
 import { Ecoute } from './Ecoute'
@@ -40,6 +40,7 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
     const play = rolePlay(lesson, face)
     if (play) return <RoleCards play={play} side={face.cardSide}/>
   }
+  const play = part === 'PO' ? rolePlay(lesson,face) : undefined
   const { draw } = options
   const bank = options.grammarRevision && situationBanks.get(unit)
   const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
@@ -167,10 +168,12 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
       </>
       case 'PO': return <>
         <h2>On joue la situation</h2>
+        {play ? <PlaySituation play={play}/> : <>
         {picture ? <div className="fd-media">{picture.image && <img src={picture.image} alt={picture.alt}/>}<p className="fd-note">{scene}</p></div>
           : <DossierScene lesson={lesson.id} unit={unit} kind="oral"><p className="fd-note">{scene}</p></DossierScene>}
         {roles ? roles.map((role, i) => <section key={i}><h3>Rôle {'AB'[i]}</h3><p>{role}</p></section>)
           : <section><h3>À deux</h3><p>{lesson.roles}</p></section>}
+        </>}
         <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && dialogue) && <Lines count={4}/>}</section>
         {correction && (dialogue ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>
           {dialogue.map((line,i) => <p key={i}><b>{speakers[i%2]}　</b>{line}</p>)}

@@ -13,8 +13,8 @@ import { plan, unitFor, wordBank, type Options, type Step } from './parcours'
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
-  const { words, advanced, track, training, oralCards } = settings ?? {}
-  const options = { words, advanced, track, training, oralCards, group: randomSeed(), part: 'all' } as const
+  const { words, advanced, track, training } = settings ?? {}
+  const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
     fleDossier: { ...options, part: step.part, step, ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
@@ -36,8 +36,7 @@ export function individualVocabulary(activity: FleActivity): Options | undefined
   return { part:'vocabulaire', view: section === 'Fiche' ? 'match' : 'practice' }
 }
 
-export function withRoleCards(steps: Step[], options: Options) {
-  if (options.oralCards === false) return steps
+export function withRoleCards(steps: Step[]) {
   return steps.flatMap<Step>(s => s.part === 'PO' && !s.cardSide
     ? [s, { ...s, cardSide: 'recto' }, { ...s, cardSide: 'verso' }]
     : [s])
@@ -57,7 +56,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   const steps = options.step ? [options.step] : plan(lesson, unit, options)
   // La fiche et les deux faces partagent la même configuration de PO.
   if (options.training || options.view && options.step) return steps
-  if (!options.view) return oralArt(unit) ? withRoleCards(steps, options) : steps
+  if (!options.view) return oralArt(unit) ? withRoleCards(steps) : steps
   const selected = steps.filter(s => {
     switch (options.view) {
       case 'practice': return s.practice === 'words'

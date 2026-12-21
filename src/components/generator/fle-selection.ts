@@ -23,9 +23,6 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
     ...initial, words, track:before?.track, advanced:before?.advanced,
-    ...(initial.part==='PO' && {oralCards:before?.oralCards}),
-    ...(item.id === 'roles' && before?.part === 'PO' && before.scenario == null &&
-      {draw:before.draw, draws:before.draws}),
     questions: before?.part === initial.part ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
@@ -119,6 +116,12 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       if (reconstruction) training.reconstruction = reconstruction
       patch.fleDossier!.draw = randomSeed() % 2147483646 + 1
     }
+    // Sans numéro, la PO reprend le jeu original du sous-thème.
+    if (patch.fleDossier && id === 'PO' && scenario == null) {
+      const previous = block.fleDossier
+      patch.fleDossier = {...patch.fleDossier, scenario:undefined, track:undefined,
+        ...(previous?.part==='PO' && previous.scenario==null && {draw:previous.draw,draws:previous.draws})}
+    }
     if (patch.fleDossier && scenario != null) {
       patch.fleDossier = {...patch.fleDossier,scenario,advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
     }
@@ -175,6 +178,10 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
         const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
         const total = scenarioCount(menu.unit || menu.topic, skill)
         for (let i=0; i<total; i++) picks.push({id,scenario:(start+i)%total})
+        if (skill==='PO') {
+          if (block.fleDossier?.part==='PO' && block.fleDossier.scenario==null) picks.unshift({id})
+          else picks.push({id})
+        }
       } else {
         const available = tracks[menu.unit] ?? []
         available.forEach((_,i)=>{

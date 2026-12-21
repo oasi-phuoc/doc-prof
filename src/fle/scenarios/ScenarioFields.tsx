@@ -9,6 +9,7 @@ import { tracks } from '../dossier/ecoutes'
 export function ScenarioFields({options,unit,level,update}:{
   options:Options,unit:string,level:string,update:(next:Options)=>void
 }) {
+  const oral = options.part === 'PO'
   const readings = options.part === 'CE' ? readingBank(unit) : undefined
   const writings = options.part === 'PE' ? writingBank(unit) : undefined
   const current = readings ?? (options.writingRevision ? writings : undefined)
@@ -19,8 +20,12 @@ export function ScenarioFields({options,unit,level,update}:{
       onClick={()=>update({...options, writingRevision:1, scenario:0, track:undefined})}>
       Utiliser les nouvelles productions écrites
     </button>}
-    {bank.length > 0 && <SelectBox label="Situation" value={String(options.scenario ?? 0)}
-      onChange={value=>update({...options,scenario:Number(value),track:tracks[unit]?.[Number(value)] ? Number(value) : undefined})}>
+    {bank.length > 0 && <SelectBox label="Situation" value={String(options.scenario ?? (oral ? 'original' : 0))}
+      onChange={value=>{
+        const scenario = value === 'original' ? undefined : Number(value)
+        update({...options,scenario,track:scenario!=null && tracks[unit]?.[scenario] ? scenario : undefined})
+      }}>
+      {oral && <option value="original">Jeu de rôles du sous-thème</option>}
       {bank.map(([title],i)=><option key={i} value={i}>{i+1}. {title}</option>)}
     </SelectBox>}
     {(options.part === 'CE' || options.part === 'PE') && <SelectBox label="Niveau de l’écrit"
