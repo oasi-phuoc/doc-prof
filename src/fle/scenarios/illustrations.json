@@ -68,5 +68,9 @@
   "a1-l02/07": {"title":"Un rendez-vous à deux","people":[["Daria",30,29,18,54],["L’invité",78,29,92,50]]},
   "a1-l02/08": {"title":"Le cahier de liaison","people":[["Zoé",21,21,9,48],["Léo",76,22,91,47]]},
   "a1-l02/09": {"title":"Une visite de groupe","people":[["Le visiteur",24,21,9,48],["La guide",82,23,93,52]]},
-  "a1-l02/10": {"title":"Un échange de services","people":[["Rui",24,21,9,48],["La partenaire",78,23,92,46]]}
+  "a1-l02/10": {"title":"Un échange de services","people":[["Rui",24,21,9,48],["La partenaire",78,23,92,46]]},
+  "a1-l02/11": {"title":"Une erreur sur le site","people":[["L’usager",27,24,9,46],["L’assistance",76,23,92,47]]},
+  "a1-l02/12": {"title":"Un conseil sur le forum","people":[["Le camarade",23,22,9,47],["La camarade",79,26,93,55]]},
+  "a1-l02/13": {"title":"Une question pour le journal","people":[["La journaliste",19,22,9,50],["Le témoin",74,21,92,50]]},
+  "a1-l02/14": {"title":"Le panneau des ateliers","people":[["La participante",21,23,8,54],["L’animateur",77,19,93,45]]}
 }

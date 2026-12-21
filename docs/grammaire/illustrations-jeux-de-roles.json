@@ -1478,5 +1478,37 @@
     "src": "/lib/images/grammaire/fle/po/a1-l02/10.webp",
     "sha256Png": "b1edaa0fc6456fdf3745ab76e3515340d8303a07fac37e12d04bab156992d328",
     "sha256Webp": "ca73a5e3214772d474c94aae65975ccafaaa4fbda48cb09031a00923df799e15"
+  },
+  "a1-l02/11": {
+    "lesson": "a1-l02",
+    "title": "Une erreur sur le site",
+    "scene": "L’usager cherche le courriel sur son téléphone. L’assistante lui montre le bouton vert sous le portrait des parents sur la tablette.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/11.webp",
+    "sha256Png": "cd6f1ec0a1cf5ce136a45e2cf35d9dd1f251d9828664d3cae721fc161cfbe519",
+    "sha256Webp": "a239b399e714c5872e3b4216672ac2411af96c1aaa3c2a363121ff53ecd4f5e1"
+  },
+  "a1-l02/12": {
+    "lesson": "a1-l02",
+    "title": "Un conseil sur le forum",
+    "scene": "Les deux camarades comparent les conseils du forum. Sur la photo, le crayon désigne le plus jeune des deux frères en pull vert.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/12.webp",
+    "sha256Png": "61af8a06ffb261f817c4ad916fcc0d36174057a65c9d74c3cd30a14cbe670a57",
+    "sha256Webp": "49e0f2d7c1b6593175aa5fd2dce58a378b4a879d81289aa391b7aa8cfd501639"
+  },
+  "a1-l02/13": {
+    "lesson": "a1-l02",
+    "title": "Une question pour le journal",
+    "scene": "La journaliste recueille le récit du témoin qui lui présente les personnes photographiées lors d’un pique-nique en famille.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/13.webp",
+    "sha256Png": "4f94c710a12c059bd7c402eba466acc594b96655f77faadec911f7519649fcf5",
+    "sha256Webp": "27c4cb7e3bb4e76fef9ef1566d1f40c8b9ae057fc765c63fa4907e8e83f4f733"
+  },
+  "a1-l02/14": {
+    "lesson": "a1-l02",
+    "title": "Le panneau des ateliers",
+    "scene": "La participante a apporté sa photo de famille. L’animateur présente les deux possibilités, observer un album ou présenter sa famille.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/14.webp",
+    "sha256Png": "6ae62ce0d27319e2966a09c7464125a9c5985762b578e828a8fa3e4d1e291794",
+    "sha256Webp": "8ab660b0676412f5e40757c1d655a3db881d3a5a8de114fad72a725a46c7b38b"
   }
 }
