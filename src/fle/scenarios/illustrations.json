@@ -53,5 +53,15 @@
   "metiers/12": {"title":"Un conseil sur le forum","people":[["Le camarade",25,22,10,47],["La camarade",73,22,91,47]]},
   "metiers/13": {"title":"Une question pour le journal","people":[["La journaliste",20,23,10,49],["Le témoin",74,19,92,44]]},
   "metiers/14": {"title":"Le panneau des ateliers","people":[["La participante",20,21,9,47],["L’animateur",76,19,92,45]]},
-  "metiers/15": {"title":"Une boîte à idées","people":[["Le visiteur",22,20,9,45],["La responsable",84,23,94,49]]}
+  "metiers/15": {"title":"Une boîte à idées","people":[["Le visiteur",22,20,9,45],["La responsable",84,23,94,49]]},
+  "metiers/16": {"title":"Une réclamation","people":[["L’accueil",23,20,9,45],["Carlos",80,18,93,44]]},
+  "metiers/17": {"title":"La boîte à questions","people":[["Le camarade",23,20,10,48],["Mariam",81,22,92,50]]},
+  "metiers/18": {"title":"La relève","people":[["L’équipe du matin",21,24,9,51],["L’équipe suivante",79,20,93,44]]},
+  "metiers/19": {"title":"Un enregistrement pour la classe","people":[["La présentatrice",19,25,8,53],["L’invité",79,22,93,48]]},
+  "metiers/20": {"title":"Un bilan de fin de semaine","people":[["La débutante",22,21,9,48],["Léna",76,21,92,47]]},
+  "a1-l02/01": {"title":"Une demande d’aide","people":[["L’apprenante",25,21,11,48],["Le camarade",78,20,92,42]]},
+  "a1-l02/02": {"title":"Le rendez-vous décalé","people":[["L’organisatrice",22,24,8,50],["L’invité",77,20,92,44]]},
+  "a1-l02/03": {"title":"Un rappel au groupe","people":[["Le groupe A",24,22,9,45],["Le groupe B",80,24,93,48]]},
+  "a1-l02/04": {"title":"La permanence du quartier","people":[["La visiteuse",21,21,8,50],["L’accueil",77,21,91,46]]},
+  "a1-l02/05": {"title":"Une petite annonce","people":[["Le destinataire",22,20,8,48],["Samira",80,23,93,50]]}
 }
