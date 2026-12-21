@@ -10320,6 +10320,81 @@
         "A1",
         "A2"
       ]
+    },
+    "une banane": {
+      "text": "une banane",
+      "src": "/lib/audio/vocabulaire/fle/ca599416752a552b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "0DVDijRUrznteGcTGOvm",
+      "sha256": "ca599416752a552b07945237574ac389266a50398b729b3ebe448ecb8b79d0a3",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une courgette": {
+      "text": "une courgette",
+      "src": "/lib/audio/vocabulaire/fle/50a73922ea41a995-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3oXehte34OcstetOjHgu",
+      "sha256": "50a73922ea41a99553b55c0f2dc9b7d3add1835c5dc83e65fe7b705181cdab50",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une souris d’ordinateur": {
+      "text": "une souris d’ordinateur",
+      "src": "/lib/audio/vocabulaire/fle/4367ea3b280876a2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "McRdZO0tHTxmKIW0tnAu",
+      "sha256": "4367ea3b280876a2f8569ba5d4309bcb6d940e77545ff28cd1441190cb31834c",
+      "credits": 23,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un hôtel": {
+      "text": "un hôtel",
+      "src": "/lib/audio/vocabulaire/fle/51378c9de5b1ff2e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "nQJTq02ufZNa0IOco2DG",
+      "sha256": "51378c9de5b1ff2e2ea165a88424b2f746800e4e0825b624afde25fbcf12860c",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une réunion": {
+      "text": "une réunion",
+      "src": "/lib/audio/vocabulaire/fle/a036a3f36ef084ab-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mWoZzA2s0nTHQg39Gg5v",
+      "sha256": "a036a3f36ef084abdb73c3aa255c017a5d0bedcb713b48783b8a6ad57f73f1d2",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
