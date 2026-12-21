@@ -11179,6 +11179,174 @@
       "levels": [
         "A1"
       ]
+    },
+    "un pain au chocolat": {
+      "text": "un pain au chocolat",
+      "src": "/lib/audio/vocabulaire/fle/b3241fe683989fd5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Z43NvRoB3GCWp07wLpRi",
+      "sha256": "b3241fe683989fd50334aefa70759d82ae3c6ceea9ce5b528243f2276560586a",
+      "credits": 19,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une gaufre": {
+      "text": "une gaufre",
+      "src": "/lib/audio/vocabulaire/fle/5936b129a37c1f0a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zk1npyBQF6kghSnnTZaV",
+      "sha256": "5936b129a37c1f0ab33ebf2dee5b12ce263785c4cecd3b88bd4a51f7ac9bc3df",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un macaron": {
+      "text": "un macaron",
+      "src": "/lib/audio/vocabulaire/fle/f90bcca3ede64df4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZyD4yqDIPTXFDTQxm8LO",
+      "sha256": "f90bcca3ede64df4e735d9f92edb833133ea17e16fc0703db0befa90f0c28de4",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un flan": {
+      "text": "un flan",
+      "src": "/lib/audio/vocabulaire/fle/2597729178106173-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TcpJkh8STjdYzyDeitPi",
+      "sha256": "25977291781061732a64b99b5e45ec75eb2631d7f3410469b6264e825f5f1e3f",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la crème": {
+      "text": "la crème",
+      "src": "/lib/audio/vocabulaire/fle/79032768deda50a1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7yGILWxKcdkPe7LloPq6",
+      "sha256": "79032768deda50a144574cc75dd9f9be935f46724d817b1c787f3b267a7836e7",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un batteur": {
+      "text": "un batteur",
+      "src": "/lib/audio/vocabulaire/fle/5e486474c2b61329-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4OEVMD1TA4wBdtW2FI69",
+      "sha256": "5e486474c2b6132900d968b0086ce37efe9b18479497ea7e086281c128074b14",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un œuf": {
+      "text": "un œuf",
+      "src": "/lib/audio/vocabulaire/fle/a6cefcba7c14389b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Bz4lbW6LY56rXmCuXADo",
+      "sha256": "a6cefcba7c14389ba856249d40f1f3442fc57de7151a08d11895f3c7a00eda42",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un ventre": {
+      "text": "un ventre",
+      "src": "/lib/audio/vocabulaire/fle/979621747e1b8b9d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "0qNbzju0UdkQICy0D6wB",
+      "sha256": "979621747e1b8b9d33d0a8cae9c6eb6f6d05f1f4d798a20aede0ba891a93dc06",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un doigt": {
+      "text": "un doigt",
+      "src": "/lib/audio/vocabulaire/fle/eaef71d6760ea135-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JROoQBiRKhBiQ6tvpDdX",
+      "sha256": "eaef71d6760ea135441a1429b73cce93105ba1346dc925c61c6bd3d224955cea",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un rhume": {
+      "text": "un rhume",
+      "src": "/lib/audio/vocabulaire/fle/525c9861187204a8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3FQDcGxtutbhnNHkT04q",
+      "sha256": "525c9861187204a8c9b029c515e6f39d8126ba9c5b750239bef3ded42286f6a8",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une salle d’attente": {
+      "text": "une salle d’attente",
+      "src": "/lib/audio/vocabulaire/fle/132700fea707a219-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7EfZlpet4zeo4xYyH89K",
+      "sha256": "132700fea707a219ee94617e48198675856636e5a8a25e065e5d8e1cba413128",
+      "credits": 19,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la grippe": {
+      "text": "la grippe",
+      "src": "/lib/audio/vocabulaire/fle/540416e793d58400-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "K6H3ySz8ehnuGartJ4RK",
+      "sha256": "540416e793d584009da507ac08d832fef8fd89423c616328f3447766fa62a82f",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
