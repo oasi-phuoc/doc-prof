@@ -11,7 +11,7 @@
         ],
         [
           "De quelle couleur est-il ?",
-          "Bleue"
+          "Bleu"
         ],
         [
           "Quel nom complet entend-on ?",
@@ -30,11 +30,11 @@
     {
       "type": "Dialogue",
       "titre": "Le badge de l’atelier",
-      "texte": "— Bonjour, je viens pour l’atelier de cuisine.\n— Vous avez un badge ?\n— Non, c’est mon premier jour.\n— Votre nom de famille, s’il vous plaît ?\n— Lopes, avec un S à la fin.\n— Et votre prénom ?\n— Rui. Sur le badge, je voudrais seulement mon prénom.\n— D’accord, Rui. Voici votre badge. Vous êtes à la table quatre.\n— Merci. Je garde le badge pour demain ?\n— Oui, l’atelier dure deux jours.",
+      "texte": "— Bonjour, je viens pour l’atelier de cuisine.\n— Vous avez un badge ?\n— Non, c’est mon premier jour.\n— Votre nom de famille, s’il vous plaît ?\n— Lopes, avec un S à la fin.\n— Et votre prénom ?\n— Rui. Sur le badge, je voudrais seulement mon prénom.\n— D’accord, Rui Lopes. Voici votre badge. Vous êtes à la table quatre.\n— Merci. Je garde le badge pour demain ?\n— Oui, l’atelier dure deux jours.",
       "questions": [
         [
           "À quel atelier Rui participe-t-il ?",
-          "À un atelier de cuisine"
+          "Atelier de cuisine"
         ],
         [
           "Comment s’appelle-t-il ?",
@@ -46,7 +46,7 @@
         ],
         [
           "Que veut-il sur le badge ?",
-          "Seulement son prénom"
+          "Prénom"
         ],
         [
           "Quelle est sa table ?",
@@ -73,11 +73,11 @@
         ],
         [
           "Avec qui habite-t-elle ?",
-          "Sa sœur"
+          "Sœur"
         ],
         [
           "Pourquoi suit-elle ce cours ?",
-          "Pour écrire des messages aux clients"
+          "Apprendre à écrire des messages aux clients"
         ]
       ]
     },
@@ -104,7 +104,7 @@
         ],
         [
           "Quelles langues parle-t-il ?",
-          "Le français et l’arabe"
+          "En français ou en arabe"
         ]
       ]
     },
@@ -123,7 +123,7 @@
         ],
         [
           "Qui est Clara ?",
-          "La sœur de Maya"
+          "Sœur"
         ],
         [
           "Quand Maya est-elle née ?",
@@ -142,7 +142,7 @@
       "questions": [
         [
           "Qui laisse le message ?",
-          "Le nouveau voisin"
+          "Nouveau voisin"
         ],
         [
           "Quel est son nom de famille ?",
@@ -165,7 +165,7 @@
     {
       "type": "Dialogue",
       "titre": "La photo du journal",
-      "texte": "— C’est vous sur la photo du marché ?\n— Oui, je suis à droite, avec le panier.\n— On peut mettre votre nom dans le journal ?\n— Mon prénom seulement, s’il vous plaît.\n— C’est Anna avec deux N ?\n— Non, Ana avec un seul N.\n— Et la personne à côté de vous ?\n— C’est mon père. Il préfère rester sur la photo sans son nom.",
+      "texte": "— C’est vous sur la photo prise au marché ?\n— Oui, je suis à droite, avec le panier.\n— On peut mettre votre nom dans le journal ?\n— Mon prénom seulement, s’il vous plaît.\n— C’est Anna avec deux N ?\n— Non, Ana avec un seul N.\n— Et la personne à côté de vous ?\n— C’est mon père. Il préfère rester sur la photo sans son nom.",
       "questions": [
         [
           "Où la photo a-t-elle été prise ?",
@@ -177,7 +177,7 @@
         ],
         [
           "Que porte-t-elle ?",
-          "Un panier"
+          "Panier"
         ],
         [
           "Combien de N y a-t-il dans son prénom ?",
@@ -185,14 +185,14 @@
         ],
         [
           "Qui est à côté d’elle ?",
-          "Son père"
+          "Père"
         ]
       ]
     },
     {
       "type": "Annonce",
       "titre": "Un voyageur attendu au guichet",
-      "texte": "Mesdames et messieurs, nous cherchons un voyageur. Son prénom est Louis et son nom est Marti. Monsieur Marti, votre groupe vous attend à la gare de Fribourg. Retrouvez votre guide au guichet trois. Elle porte un foulard vert. Le train pour Berne part dans quinze minutes.",
+      "texte": "Mesdames et messieurs, nous cherchons un voyageur, Louis Marti. Son prénom est Louis et son nom est Marti. Monsieur Marti, votre groupe vous attend à la gare de Fribourg. Retrouvez votre guide au guichet trois. Elle porte un foulard vert. Le train pour Berne part dans quinze minutes.",
       "questions": [
         [
           "Quel voyageur cherche-t-on ?",
@@ -200,7 +200,7 @@
         ],
         [
           "Dans quelle gare est le groupe ?",
-          "À Fribourg"
+          "Fribourg"
         ],
         [
           "Où doit-il rejoindre la guide ?",
@@ -208,22 +208,22 @@
         ],
         [
           "Comment reconnaître la guide ?",
-          "À son foulard vert"
+          "Un foulard vert"
         ],
         [
           "Où va le train ?",
-          "À Berne"
+          "Berne"
         ]
       ]
     },
     {
       "type": "Dialogue",
       "titre": "Le compte de la médiathèque",
-      "texte": "— Je n’arrive plus à ouvrir mon compte.\n— Vous avez votre carte de lecteur ?\n— Oui, voici mon numéro, le huit cent douze.\n— Merci. Vous êtes bien Hana Ali ?\n— Oui. J’ai changé d’adresse électronique hier.\n— Elle commence toujours par votre prénom ?\n— Non, maintenant, c’est mon nom, puis un point, puis mon prénom.\n— Je corrige ça. Vous allez recevoir un lien par courriel.",
+      "texte": "— Je n’arrive plus à ouvrir mon compte de la médiathèque.\n— Vous avez votre carte de lecteur ?\n— Oui, voici mon numéro, le huit cent douze.\n— Merci. Vous êtes bien Hana Ali ?\n— Oui. J’ai changé d’adresse électronique hier.\n— Elle commence toujours par votre prénom ?\n— Non, maintenant, c’est mon nom de famille, puis un point, puis mon prénom.\n— Je corrige ça. Vous allez recevoir un lien par courriel.",
       "questions": [
         [
           "Quel compte pose problème ?",
-          "Le compte de la médiathèque"
+          "Compte de la médiathèque"
         ],
         [
           "Quel numéro porte la carte ?",
@@ -235,7 +235,7 @@
         ],
         [
           "Que met-elle en premier dans son adresse ?",
-          "Son nom de famille"
+          "Nom de famille"
         ],
         [
           "Que va-t-elle recevoir ?",
@@ -262,7 +262,7 @@
         ],
         [
           "Quand peut-on l’écouter ?",
-          "Le vendredi soir"
+          "Chaque vendredi soir"
         ],
         [
           "Qui va-t-il présenter ?",
@@ -279,7 +279,7 @@
       "questions": [
         [
           "Quelle langue veut-elle pratiquer ?",
-          "L’espagnol"
+          "Espagnol"
         ],
         [
           "Quelle est sa nationalité ?",
@@ -290,8 +290,8 @@
           "À Sion"
         ],
         [
-          "Quelle est la nationalité de son camarade ?",
-          "Argentine"
+          "Comment son camarade se présente-t-il ?",
+          "Je suis argentin"
         ],
         [
           "Quel jour apprend-il le français ?",
@@ -306,7 +306,7 @@
       "questions": [
         [
           "Qui est Nora ?",
-          "Une voisine"
+          "Voisine"
         ],
         [
           "Où est-elle née ?",
@@ -322,7 +322,7 @@
         ],
         [
           "Quelle langue parle-t-elle aux voisins ?",
-          "Le français"
+          "Français"
         ]
       ]
     },
@@ -333,7 +333,7 @@
       "questions": [
         [
           "Où a lieu le tournoi ?",
-          "À Lausanne"
+          "Lausanne"
         ],
         [
           "Combien d’équipes arrivent ?",
@@ -341,11 +341,11 @@
         ],
         [
           "Qui entre en premier ?",
-          "Les Allemandes"
+          "Les joueuses allemandes"
         ],
         [
           "Qui porte du rouge ?",
-          "Les Suisses"
+          "Les joueuses suisses"
         ],
         [
           "À quelle heure est la photo ?",
@@ -364,11 +364,11 @@
         ],
         [
           "Quel pays faut-il inscrire ?",
-          "La Belgique"
+          "Belgique"
         ],
         [
           "Que demande la case de droite ?",
-          "La nationalité"
+          "Nationalité"
         ],
         [
           "Quelle est la nationalité de la dame ?",
@@ -376,14 +376,14 @@
         ],
         [
           "Quel document présente-t-elle ?",
-          "Son passeport"
+          "Passeport"
         ]
       ]
     },
     {
       "type": "Message",
       "titre": "Les élèves de l’échange",
-      "texte": "Bonjour Tom, c’est Léa. Les deux élèves de notre échange arrivent ce soir à la gare. Pablo est chilien et il vient de Santiago. Eva est portugaise et elle vit à Porto. Ils arrivent par le même train de Zurich. J’attends Pablo près de la sortie. Tu peux accueillir Eva avec une pancarte à son nom ?",
+      "texte": "Bonjour Tom, c’est Léa. Les deux élèves de notre échange arrivent ce soir à la gare. Pablo est chilien et il vient de Santiago, au Chili. Eva est portugaise et elle vit à Porto. Ils arrivent par le même train de Zurich. J’attends Pablo près de la sortie. Tu peux accueillir Eva avec une pancarte à son nom ?",
       "questions": [
         [
           "Quand arrivent les élèves ?",
@@ -391,7 +391,7 @@
         ],
         [
           "De quel pays vient Pablo ?",
-          "Du Chili"
+          "Chili"
         ],
         [
           "Quelle est la nationalité d’Eva ?",
@@ -417,8 +417,8 @@
           "Suisse"
         ],
         [
-          "De quelle nationalité est le père ?",
-          "Canadienne"
+          "Comment Sofia décrit-elle la nationalité de son père ?",
+          "Mon père est canadien"
         ],
         [
           "Combien de nationalités a Sofia ?",
@@ -430,7 +430,7 @@
         ],
         [
           "Qui voyage avec elle cette année ?",
-          "Son frère"
+          "Frère"
         ]
       ]
     },
@@ -448,39 +448,39 @@
           "Bruno"
         ],
         [
-          "De quelle nationalité est le boulanger ?",
-          "Portugaise"
+          "Quel mot indique la nationalité du boulanger ?",
+          "Portugais"
         ],
         [
           "De quel pays vient la vendeuse ?",
           "Du Brésil"
         ],
         [
-          "Quelle langue ont-ils en commun ?",
-          "Le portugais"
+          "Comment la vendeuse se présente-t-elle ?",
+          "Je suis brésilienne"
         ]
       ]
     },
     {
       "type": "Portrait",
       "titre": "Les artistes de la fresque",
-      "texte": "Regardez le mur de notre école. Une artiste japonaise a dessiné les montagnes. Elle s’appelle Yumi et elle vient de Kyoto. Karim, un peintre tunisien, a ajouté les oiseaux. Tous les deux habitent à Bâle. Ils reviennent vendredi pour peindre le lac avec notre classe.",
+      "texte": "Regardez la fresque sur le mur de notre école. Une artiste japonaise a dessiné les montagnes. Elle s’appelle Yumi et elle vient de Kyoto. Karim, un peintre tunisien, a ajouté les oiseaux. Tous les deux habitent à Bâle. Ils reviennent vendredi pour peindre le lac avec notre classe.",
       "questions": [
         [
           "Où est la fresque ?",
-          "Sur le mur de l’école"
+          "Sur le mur de notre école"
         ],
         [
           "Qui a dessiné les montagnes ?",
           "Yumi"
         ],
         [
-          "De quelle nationalité est Karim ?",
-          "Tunisienne"
+          "Quel mot indique la nationalité de Karim ?",
+          "Tunisien"
         ],
         [
           "Qu’a-t-il ajouté ?",
-          "Des oiseaux"
+          "Les oiseaux"
         ],
         [
           "Que va peindre la classe ?",
@@ -507,7 +507,7 @@
         ],
         [
           "Quelle est la bonne réponse pour Oslo ?",
-          "La Norvège"
+          "Norvège"
         ],
         [
           "Quel est le cadeau ?",
@@ -525,8 +525,8 @@
           "À la patinoire"
         ],
         [
-          "Quelle est la nationalité d’Olek ?",
-          "Polonaise"
+          "Quel mot indique la nationalité d’Olek ?",
+          "Polonais"
         ],
         [
           "Avec qui arrive-t-il ?",
@@ -538,7 +538,7 @@
         ],
         [
           "Quelle langue parlent-ils sur la glace ?",
-          "L’anglais"
+          "Anglais"
         ]
       ]
     }
@@ -551,7 +551,7 @@
       "questions": [
         [
           "Quel est le problème du vélo ?",
-          "La roue fait du bruit"
+          "La roue de mon vélo fait du bruit"
         ],
         [
           "Quel métier exerce l’homme ?",
@@ -594,7 +594,7 @@
         ],
         [
           "Qui ouvre la boutique ?",
-          "La vendeuse"
+          "Vendeuse"
         ]
       ]
     },
@@ -632,7 +632,7 @@
       "questions": [
         [
           "Que faut-il raccourcir ?",
-          "Un pantalon"
+          "Pantalon"
         ],
         [
           "Quel métier fait la tante ?",
@@ -648,7 +648,7 @@
         ],
         [
           "Que faut-il aussi apporter ?",
-          "Les chaussures"
+          "Chaussures"
         ]
       ]
     },
@@ -694,7 +694,7 @@
         ],
         [
           "À qui rend-elle visite ?",
-          "Aux personnes âgées"
+          "Les personnes âgées"
         ],
         [
           "Que change-t-elle ?",
@@ -702,7 +702,7 @@
         ],
         [
           "Comment se déplace-t-elle ?",
-          "À vélo"
+          "Vélo"
         ]
       ]
     },
@@ -717,11 +717,11 @@
         ],
         [
           "Où doit-il livrer les cartons ?",
-          "Au salon de coiffure"
+          "Salon de coiffure"
         ],
         [
           "Que contiennent les cartons ?",
-          "Du shampoing"
+          "Shampoing"
         ],
         [
           "Qui garde les cartons ?",
@@ -744,7 +744,7 @@
         ],
         [
           "Où est la conductrice ?",
-          "À l’avant du train"
+          "À l’avant"
         ],
         [
           "Combien de documents montre la personne ?",
@@ -767,7 +767,7 @@
       "questions": [
         [
           "Où se passe le reportage ?",
-          "Sous le chapiteau à Sierre"
+          "Sous le grand chapiteau à Sierre"
         ],
         [
           "Quand commence le spectacle ?",
@@ -783,14 +783,14 @@
         ],
         [
           "De quel instrument joue le musicien ?",
-          "De l’accordéon"
+          "Accordéon"
         ]
       ]
     },
     {
       "type": "Dialogue",
       "titre": "Le premier jour au supermarché",
-      "texte": "— C’est ici que je commence mon stage ?\n— Oui, je m’appelle Lucie. Je suis caissière.\n— Je vais travailler avec vous toute la journée ?\n— Ce matin seulement. Je vous montre comment rendre la monnaie.\n— Et cet après-midi ?\n— Vous allez aider Alain, le boucher.\n— Je dois mettre une blouse ?\n— Oui, prenez une blouse blanche dans le vestiaire avant de le rejoindre.",
+      "texte": "— C’est ici, au supermarché, que je commence mon stage ?\n— Oui, je m’appelle Lucie. Je suis caissière.\n— Je vais travailler avec vous toute la journée ?\n— Ce matin seulement. Je vous montre comment rendre la monnaie.\n— Et cet après-midi ?\n— Vous allez aider Alain, le boucher.\n— Je dois mettre une blouse ?\n— Oui, prenez une blouse blanche dans le vestiaire avant de le rejoindre.",
       "questions": [
         [
           "Où se déroule le stage ?",

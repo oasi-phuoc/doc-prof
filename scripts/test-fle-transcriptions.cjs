@@ -16,6 +16,11 @@ const render=(component,props)=>renderToStaticMarkup(createElement(component,pro
 
 test('CO · dix textes par sous-thème préparé, avec cinq réponses et une référence stable',()=>{
   const seen=new Set()
+  const a1=new Set()
+  for (const file of require('node:fs').readdirSync(root+'/src/fle/co').filter(f=>f.startsWith('a1-'))) {
+    for(const u of Object.keys(require('../src/fle/co/'+file))) a1.add(u)
+  }
+  const words=t=>' '+t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
   for(const [unit,bank] of Object.entries(scripts)) {
     assert.equal(bank.length,10,unit)
     assert.equal(new Set(bank.map(s=>s.titre)).size,10,unit)
@@ -32,6 +37,9 @@ test('CO · dix textes par sous-thème préparé, avec cinq réponses et une ré
       assert.ok(!seen.has(t.transcription),t.title)
       seen.add(t.transcription)
       assert.doesNotMatch(t.transcription,/undefined|\[object|\{\{|\.\.\. à compléter/)
+      if(a1.has(unit)) for (const [prompt,answer] of t.script.questions) {
+        assert.ok(words(t.transcription).includes(words(answer)), t.title+' · '+prompt+' → '+answer)
+      }
       if(t.script.type==='Dialogue'){
         const lines=t.transcription.split('\n')
         assert.ok(lines.length>=6&&lines.length<=12&&lines.every(l=>l.startsWith('— ')),t.title)
