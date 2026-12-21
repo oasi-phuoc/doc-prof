@@ -279,6 +279,7 @@
     }
   },
   "vocabulaireA1": {
+    "minibar": "060e7d8a37e298ca5e774feb73a3a9068664b16382ec91ca94dd6c39eedce4b3",
     "numero-urgence": "00b97c483ac61afb5b3548e6d07e9528ae9f823d87a8b479739374e178b0b257",
     "ambassade": "90f558f287601af5aa52c956c4552d1ba5373b441cf3cef17f76f6864df3d03e",
     "lit-medicalise": "b63a35b1d9f6bf3de520df8647881fa724831e5c6111e5282519b8d2a960c8bb",
@@ -375,6 +376,7 @@
     "orchestre": "73ce4747fb90ae0850ebc357afde59365202ffbbcb0f5529d42eb9ca6c081eb8"
   },
   "vocabulaireA2": {
+    "canape-lit": "cc17076f9f0d71f398ef6abab74be639c70cb04c9c16678d4fb04d52ba5be435",
     "piece-jointe": "c5049ac42b271b0e50d7f24768979a8f5af1f2163ffd441f7ae9e671ae477b69",
     "fichier": "061f1a67ebbc8758a2197484ff8fc55389bea45773d531ebd4012ce9105defe8",
     "terminal-paiement": "f98d7e58a7bcde0ddc87695e98e22bf2916473b8b1d888f4a3fd7ccf235a74fb",
