@@ -1,3 +1,4 @@
+import { illustratedCard } from '../vocabulaire/dessins'
 import { complete, question, type Skill } from '../comprehension/questions'
 import { isVocabularyPage, hasVocabulary } from '../vocabulaire'
 import { registrationImage } from '../vocabulaire/identite'
@@ -79,6 +80,7 @@ type Content = {
 }
 
 function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content, seriesId = '') {
+  images = images.map(illustratedCard)
   const grammar = lessonSituations(seriesId)
   function casesFor(exercise: Exercise, selection?: Selection) {
     if (exercise !== 'text' && exercise !== 'write') return
