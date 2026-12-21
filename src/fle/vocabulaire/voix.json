@@ -10170,6 +10170,156 @@
         "A1",
         "A2"
       ]
+    },
+    "un masque": {
+      "text": "un masque",
+      "src": "/lib/audio/vocabulaire/fle/e5cf72fa9533f8a2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TeMxtGX0uwOsPaSA2kV7",
+      "sha256": "e5cf72fa9533f8a2d97f43ef730a60d26539193fe2be4f665bcfb34cd62063c4",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une boîte de médicaments": {
+      "text": "une boîte de médicaments",
+      "src": "/lib/audio/vocabulaire/fle/d685b01ac0e67ee9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8jbORdujPIQyTieQm6kD",
+      "sha256": "d685b01ac0e67ee90cdff0bb2f1f771415ac4a1bb11d87aa1335aa79ff4816e9",
+      "credits": 24,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un comprimé": {
+      "text": "un comprimé",
+      "src": "/lib/audio/vocabulaire/fle/1e148d3312c44231-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HSK9nwFnPEhzkSa02lFP",
+      "sha256": "1e148d3312c4423182906c366eb8b45fecf0d06cd90b3315a389bb94a8f69bd6",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une pommade": {
+      "text": "une pommade",
+      "src": "/lib/audio/vocabulaire/fle/822ae80938c7d82a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yp9IAK0qb00PXEzsdahw",
+      "sha256": "822ae80938c7d82a0f450277c097918282fc5bc902c1263be80261d514a553d0",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un pilulier": {
+      "text": "un pilulier",
+      "src": "/lib/audio/vocabulaire/fle/a57d56a892c15018-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "CJY5mTWlAn8Uxcz5FMIR",
+      "sha256": "a57d56a892c150189d43442faf03be47661dac816067514759fe3575eebcad73",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une trousse de secours": {
+      "text": "une trousse de secours",
+      "src": "/lib/audio/vocabulaire/fle/757b63da4c420f57-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zsTcwk2BJG63FMFBwrSU",
+      "sha256": "757b63da4c420f57cdcf521814656bc021487c177b99f3f4c50a1c08bbb673e5",
+      "credits": 22,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le patinage": {
+      "text": "le patinage",
+      "src": "/lib/audio/vocabulaire/fle/ebde750902d0d6fb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DbpJbkN4n8kMImuXQWtS",
+      "sha256": "ebde750902d0d6fbc6bc3c0a5c986c16aa8af00030d419505b9bb3669f7394f1",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un sac à dos": {
+      "text": "un sac à dos",
+      "src": "/lib/audio/vocabulaire/fle/0593aad42bdbdb4e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AWKbjh9XvDbHz5ZrRu9B",
+      "sha256": "0593aad42bdbdb4eb6b01393869689e5106e337c82b0a00b9dd14528c389b6b8",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une fraise": {
+      "text": "une fraise",
+      "src": "/lib/audio/vocabulaire/fle/2d7d8f94f3b8a02f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "lq5fqBOulSaFBeE2Pzwo",
+      "sha256": "2d7d8f94f3b8a02febfa3bf2bb62717b75ce71be68bf27e76f0160e2e91c0aad",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une pomme de terre": {
+      "text": "une pomme de terre",
+      "src": "/lib/audio/vocabulaire/fle/45f6be3650292f18-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pcBhZrz4WSuh9mBvzwwT",
+      "sha256": "45f6be3650292f18729936c7253a14d9b4cc010612d3cd5dac5119fc767a3304",
+      "credits": 18,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
