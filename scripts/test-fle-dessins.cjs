@@ -38,6 +38,7 @@ test('FLE · les mots qui ont plusieurs sens gardent le dessin de leur situation
 test('FLE · un visuel partagé ne change que pour le mot prévu, y compris dans une ancienne fiche',()=>{
   const cards=courses.filter(l=>['A1','A2'].includes(l.level)).flatMap(lesson=>
     (unitTitles('fle-'+lesson.id)??[[lesson.id]]).flatMap(([unit])=>wordBank(lesson,unit)))
+  for(const {word,image} of cards)assert.doesNotMatch(image,/\/ce-documents\//,word)
   for(const [word,{source,dessin}] of Object.entries(wordDrawings)){
     const image='/lib/images/'+source+'.webp'
     const expected='/lib/images/grammaire/fle/'+dessin+'.webp'

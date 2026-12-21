@@ -28,6 +28,10 @@ Pour les cartes de vocabulaire et les scènes de lecture A1, prenez comme modèl
 
 Quand plusieurs mots utilisent le même fichier, vérifiez le sens de chaque carte. Dans le [registre par mot](../../src/fle/vocabulaire/dessins-mots.json), associez le libellé exact et le chemin d’origine au nouveau dessin. Cette association corrige aussi les fiches enregistrées et conserve les images personnalisées. Par exemple, les crayons restent dans la trousse scolaire et la trousse de toilette contient des produits d’hygiène.
 
+Pour les documents usuels, dessinez l’objet à la taille d’une carte. Le timbre et le paysage permettent de reconnaître une carte postale. Dans une annonce de location, le logement entouré dans le journal attire le regard. Gardez les captures de textes dans les exercices de compréhension écrite.
+
+Dans le [registre des originaux](illustrations-fle.json), classez le dessin sous `vocabulaireA1` ou `vocabulaireA2` selon le premier niveau qui l’utilise. En cas de réemploi, conservez une seule empreinte. Lancez `node --test scripts/test-fle-dessins.cjs` pour vérifier les fichiers et les correspondances avec les fiches enregistrées.
+
 ## Dessin et couleurs
 
 - Visez le réalisme d’une illustration éditoriale pour adultes. Dessinez des corps proportionnés, des visages expressifs et des gestes possibles. Préservez le grain fin du papier, les traits délicats, les matières et les ombres douces. Évitez les traits noirs épais, les yeux agrandis et les effets de figurine 3D.

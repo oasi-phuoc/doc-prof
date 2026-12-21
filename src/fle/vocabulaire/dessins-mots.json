@@ -22,6 +22,8 @@
   "le mariage": {"source": "tcf/co/qcm/ecoutes-a1/suite/mariage", "dessin": "famille/maries"},
   "le neveu": {"source": "vocabulaire/famille-personnes/lycéen", "dessin": "vocabulaire/neveu"},
   "le petit-fils": {"source": "vocabulaire/famille-personnes/garçon", "dessin": "vocabulaire/petit-fils"},
+  "le virement": {"source": "societe/ce-documents/societe-salaire-ce-virement-identifiant", "dessin": "vocabulaire/virement"},
+  "les charges": {"source": "societe/ce-documents/societe-logement-ce-decompte-charges", "dessin": "vocabulaire/charges"},
   "l’adolescent": {"source": "vocabulaire/famille-personnes/adolescent", "dessin": "lexique/jeune"},
   "l’album": {"source": "vocabulaire/loisirs/album", "dessin": "roles/a1-l02"},
   "l’amour": {"source": "vocabulaire/corps/coeur", "dessin": "vocabulaire/amour"},
