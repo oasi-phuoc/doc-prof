@@ -9,7 +9,7 @@ export type ExerciseProps = { id:number, correction:boolean, draw:number, hints:
 const letters = 'ABCDEF'
 export function mix<T>(a:T[], seed:number) {
   const b = ordered(a, seed || 7)
-  if (b.every((v,i) => v === a[i])) b.push(b.shift()!)
+  if (b.length>1 && b.every((v,i) => v === a[i])) b.push(b.shift()!)
   return b
 }
 export function Line({answer, children, long}: {answer?:string, children?:ReactNode, long?:boolean}) {

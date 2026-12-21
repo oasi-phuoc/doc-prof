@@ -30,7 +30,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
-      ...(before?.training?.ids?.includes(initial.training.ids![0]) &&
+      ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
         {help:before.training.help,textIndex:before.training.textIndex,quantity:before.training.quantity,reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
     }}),
   }
@@ -112,9 +112,9 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     const training = patch.fleDossier?.training
     if (patch.fleDossier?.grammarRevision) patch.fleDossier.draw = grammarDraw
+    if (training && quantity != null) training.quantity = quantity
     if (training?.sequence) {
       if (aid != null) training.help = aid ? 'guide' : 'autonome'
-      if (quantity != null) training.quantity = quantity
       if (proposals) training.proposals = proposals
       if (reconstruction) training.reconstruction = reconstruction
       patch.fleDossier!.draw = randomSeed() % 2147483646 + 1
@@ -147,7 +147,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
-    if (training?.sequence || options.view==='explanation' || options.view==='lexique')
+    if (training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},

@@ -95,7 +95,7 @@ export function a1Batches(cards:Card[],id:number,training:Training={subject:'voc
   const size = capacities[id] ?? wordsPerPage
   const count = Math.ceil(value/size)
   // Garder les lignes de lecture et de copie équilibrées sur les deux feuilles.
-  const split = (i:number)=>[3,5,7,17].includes(id) ? Math.ceil(i*value/count) : i*size
+  const split = (i:number)=>[3,5,7,9,17].includes(id) ? Math.ceil(i*value/count) : i*size
   return Array.from({length:count},(_,i)=>selected.slice(split(i),split(i+1)))
 }
 

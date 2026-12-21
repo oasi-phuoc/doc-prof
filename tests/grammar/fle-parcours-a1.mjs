@@ -99,15 +99,15 @@ try {
       assert.equal(await cards.last().locator('.rc-person[data-letter="A"] li').count(),4)
     }
     if (part === 'CE') assert.match(await sheet.locator('.fd-level').innerText(), /Avancé/)
-    if (part === 'PE') assert.match(await sheet.locator('.fd-level').innerText(), /Écrit renforcé/)
+    if (part === 'PE') assert.match(await sheet.locator('.fd-level').innerText(), /Avancé/)
     assert.ok(await sheet.evaluate(el=>{
       const a=el.querySelector('article').getBoundingClientRect()
       const footer=el.querySelector('.doc-footer').getBoundingClientRect()
       return a.bottom<=footer.top
     }))
   }
-  await pick('Niveau de l’écrit','A1 standard')
-  assert.match(await sheet.innerText(),/Écrit standard/)
+  await pick('Niveau de l’écrit','A1 facile')
+  assert.match(await sheet.innerText(),/Facile/)
   await click('Fiche élève (cliquer pour corrigé)')
   await sheet.locator('.fd-key').first().waitFor()
   await click('Page 2')
@@ -146,7 +146,7 @@ try {
   await click('Page 1')
   await pick('Sous-thème','3. Les métiers')
   await pick('Thématique','Vocabulaire')
-  await sheet.getByText('couturière',{exact:true}).first().waitFor()
+  await sheet.getByText("une couturière",{exact:true}).first().waitFor()
   assert.deepEqual(errors,[])
   console.log('Banque, sélection, marges, guide, quatre compétences et corrigé vérifiés')
 } finally {

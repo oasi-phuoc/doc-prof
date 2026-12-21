@@ -1,3 +1,4 @@
+import { progression } from '../entrainement/progression'
 import { writingVersion } from '../ecriture/bank'
 import { grammarVersion } from '../grammaire/banks'
 import { scenarioCount } from '../scenarios/count'
@@ -43,6 +44,16 @@ export function withRoleCards(steps: Step[], options: Options) {
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
+  // Les anciennes fiches conservaient la position du groupe et parfois une
+  // seconde consigne supprimée depuis. Se fier aux identifiants restés stables.
+  const saved = options.step?.session
+  if (options.training?.sequence && options.step && saved) {
+    const tasks = saved.tasks.filter(t=>t.id!==16 && t.id!==25)
+    const active = tasks.length ? tasks : saved.tasks
+    const current = active.map(t=>({...t,id:({16:3,25:48,26:28} as Record<number,number>)[t.id] ?? t.id}))
+    const stage = progression.findIndex(([,items])=>items.some(([id])=>id===current[0].id))
+    return [{...options.step,session:{stage,tasks:current}}]
+  }
   const steps = options.step ? [options.step] : plan(lesson, unit, options)
   // La fiche et les deux faces partagent la même configuration de PO.
   if (options.training || options.view && options.step) return steps
@@ -180,7 +191,7 @@ export function canDraw(options: Options) {
 // Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
-  const single = !options.training?.sequence && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
+  const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0

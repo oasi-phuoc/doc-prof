@@ -34,18 +34,25 @@ function accepts(c: Card, id: number) {
     default: return true
   }
 }
-export function batches(all: Card[], id: number) {
+export const grammarSizes = [3,3,3,3,3,3,3,3,3,2,1,1,3,1,3,3,1]
+
+export function minimumQuestions(id:number) {
+  return [6,7,8,9,10,14,15,16,20,44,46,49].includes(id) ? 2 : 1
+}
+
+export function batches(all: Card[], id: number, quantity?:number) {
   let cards = all.filter(c => accepts(c,id))
   if ([6,7,8,9,10,46].includes(id)) cards = different(cards, c => c.image!)
   if (id === 15) cards = different(cards, c => c.gloss!)
   if (id === 16) cards = different(different(cards, c => c.parts[0]), c => c.parts.slice(1).join(''))
   if (id === 13) {
     const groups = different(cards,initial).map(c => cards.filter(w => initial(w) === initial(c)))
-    return groups.flatMap((g,i) => g.length < 2 || groups.length < 2 ? [] : [[g[0],g[1],groups[(i+1)%groups.length][0]]])
+    return groups.flatMap((g,i) => g.length < 2 || groups.length < 2 ? [] : [[g[0],g[1],groups[(i+1)%groups.length][0]]]).slice(0,quantity)
   }
   if (id === 14 && new Set(cards.map(c => vowel.test(initial(c)))).size < 2) return []
   if (id === 50) return cards.length ? [cards] : []
-  const min = [6,7,8,9,10,14,15,16,20,44,46,49].includes(id) ? 2 : 1
+  const min = minimumQuestions(id)
+  if (quantity) cards = cards.slice(0,Math.max(min,quantity))
   if (cards.length < min) return []
   const size = [36,37,38,39,40,49].includes(id) || cards.some(c => c.word.length > 26) ? 4 : 6
   const groups = Array.from({length:Math.ceil(cards.length/size)}, (_,i) => cards.slice(i*size,i*size+size))
@@ -58,7 +65,7 @@ export function trainingPlan(words: Word[], training: Training): Step[] {
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
   const stages = catalogue(part).map(({titles}) => titles.map(({id}) => ({
-    id, count: part === 'grammaire' ? 1 : batches(cards,id).length,
+    id, count: part === 'grammaire' ? 1 : batches(cards,id,training.quantity).length,
   })).filter(t => t.count))
   const ids = selection(training, stages.flat().map(t => t.id))
   const sessions: Session[] = []

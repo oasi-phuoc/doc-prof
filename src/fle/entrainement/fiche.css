@@ -4,7 +4,7 @@
 .fle-training section { flex:1; overflow-wrap:anywhere; }
 .fle-training h3 { display:flex; gap:3mm; align-items:baseline; font-size:13pt; margin:0 0 3mm; }
 .fle-training[data-step="grammaire"] section { counter-reset:question; }
-.fle-training[data-step="grammaire"] section:not(:is([data-format="11"],[data-format="12"],[data-format="14"],[data-format="17"])) .ft-line::before {
+.fle-training[data-step="grammaire"] section:not([data-format="11"],[data-format="12"],[data-format="14"],[data-format="17"]) .ft-line::before {
   counter-increment:question; content:counter(question) "."; display:inline-block; font-weight:800;
   color:var(--fle-ink); min-width:7mm;
 }

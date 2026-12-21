@@ -1,7 +1,7 @@
 import type { Face } from '../dossier/parcours'
 import { SentenceOrder } from './SentenceOrder'
 import { IllustratedClue } from '../dossier/WordCards'
-import { a1Batches, groups, progression } from './progression'
+import { a1Batches, eligible, groups, progression, wordsPerPage } from './progression'
 import { type Card, vowel } from './lexique'
 import { cloze, example, definition } from './textes'
 import { mix } from './Exercices'
@@ -44,7 +44,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   const key = (s:string)=>correction ? <b className="fd-key">{s}</b> : null
   if (id===50) return <Review cards={rows}/>
   if (id===49) {
-    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,quantity)
+    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,quantity && Math.min(quantity,cards.length,8))
     return <div className="va-story">
       <p>Choisis les mots. Regarde les articles pour écrire le singulier ou le pluriel.</p>
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
@@ -121,15 +121,18 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
 export function VocabulaireA1({face,correction,cards,exerciseNo}:{exerciseNo?:number,face:Face,correction:boolean,cards:Card[]}) {
   const {tasks} = face.session!
   const training = face.options.training!
+  const saved = face.options.step && !training.quantity
   const draw = face.options.draw ?? 0
   return <article className="fle-activity fle-dossier va-sheet" data-unit={face.unit} data-step="vocabulaire">
     {tasks.map(({id,batch},i)=>{
-      const batches = a1Batches(cards,id,training,draw)
-      const offset = batches.slice(0,batch).reduce((sum,b)=>sum+b.length,0)
+      const batches = saved
+        ? [cards.slice(batch*wordsPerPage,(batch+1)*wordsPerPage).filter(card=>eligible(card,id))]
+        : a1Batches(cards,id,training,draw)
+      const offset = saved ? batch*wordsPerPage : batches.slice(0,batch).reduce((sum,b)=>sum+b.length,0)
       return <section key={id} data-format={id}>
         <h3>{exerciseNo && <span className="fle-exercise-no">Exercice {exerciseNo+i}</span>}{id===38 && training.proposals==='none' ? 'Écris les phrases dictées par le professeur.'
           : progression.flatMap(([,items])=>[...items]).find(t=>t[0]===id)?.[1]}</h3>
-        <Exercise id={id} face={face} draw={draw+id*111} correction={correction} cards={batches[batch] ?? []} offset={offset}/>
+        <Exercise id={id} face={face} draw={draw+id*111} correction={correction} cards={batches[saved?0:batch] ?? []} offset={offset}/>
       </section>
     })}
   </article>

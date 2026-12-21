@@ -88,7 +88,7 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
         </section>
       </>
       case 'lexique': return options.view === 'explanation' ? <>
-        <div className="fd-definitions">{list.map(describe).map(card=><section key={card.word}>
+        <div className="fd-definitions">{ordered(list,draw).map(describe).map(card=><section key={card.word}>
           {card.image ? <img src={card.image} alt=""/> : <span/>}
           <h3>{libelleMot(card.word)}</h3>
           <p>{(card.gloss ?? card.note ?? card.clue ?? '').split(/(?<=[.!?]) +/)[0].replace(/([^.!?])$/,'$1.')}</p>

@@ -10,7 +10,7 @@ import './fiche.css'
 
 export function TrainingPage({face, correction, chapter, words, exerciseNo}: {level?:string, exerciseNo?:number, face:Face, correction:boolean, chapter:Lesson, words:Word[]}) {
   const { stage, tasks } = face.session!
-  const { subject, help } = face.options.training!
+  const { subject, help, quantity } = face.options.training!
   const grammar = subject === 'grammaire'
   const cards = grammar ? [] : words.map(describe)
   if (face.options.training?.sequence) return <VocabulaireA1 exerciseNo={exerciseNo} face={face} correction={correction} cards={cards}/>
@@ -22,8 +22,8 @@ export function TrainingPage({face, correction, chapter, words, exerciseNo}: {le
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
       return <section key={id} data-format={id}>
         <h3>{exerciseNo && <span className="fle-exercise-no">Exercice {exerciseNo+i}</span>}{titles.find(t => t.id === id)?.title}</h3>
-        {grammar ? <Grammar {...props} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
-          : <Vocabulary {...props} cards={batches(cards,id)[batch]}/>}
+        {grammar ? <Grammar {...props} quantity={quantity} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
+          : <Vocabulary {...props} cards={batches(cards,id,quantity)[batch]}/>}
       </section>
     })}
   </article>
