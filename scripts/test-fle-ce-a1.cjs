@@ -162,13 +162,22 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const {createElement:h}=require('react')
   const {renderToStaticMarkup:html}=require('react-dom/server')
   const hashes=new Set()
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil']) {
+  const originals=new Set()
+  const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
       assert.ok(alt.length>15,title)
       const file=require('node:fs').readFileSync(root+'/public'+src)
       assert.equal(file.toString('ascii',8,12),'WEBP',title)
+      if(unit==='etatCivil' || unit==='parente') {
+        const id=require('node:path').basename(src,'.webp')
+        assert.ok(file.includes(Buffer.from('ALPH')),title)
+        assert.match(scenesA1[id],/^[a-f0-9]{64}$/,title)
+        assert.ok(!originals.has(scenesA1[id]),title)
+        originals.add(scenesA1[id])
+      }
       const hash=require('node:crypto').createHash('sha256').update(file).digest('hex')
       assert.ok(!hashes.has(hash),title)
       hashes.add(hash)
