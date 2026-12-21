@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 40 | 41 | 1000 | 2000 |
+| A1 | 24 | 81 | 41 | 40 | 1025 | 2050 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -29,7 +29,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
-| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul) | Les matières<br>Les vêtements et les accessoires |
+| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul) | Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
@@ -795,6 +795,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Le retour du taxi | Au pied d’un hôtel, une conductrice de taxi tend une écharpe à franges vertes à Lucie venue la récupérer. |
 | 24. Un mousqueton ouvert | Une marcheuse ramasse une gourde métallique décorée d’une vache au bord d’une fontaine sur un chemin de montagne. |
 | 25. Le foulard du vide-dressing | Une cliente tient une veste ouverte et rend à Nadia un foulard de soie près d’un portant de vêtements d’occasion. |
+
+### A1.12 · Les matières
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. L’étiquette qui pique | Diego examine avec la vendeuse l’étiquette cousue à l’intérieur d’un pull, près d’une table de jeans. |
+| 2. La semelle des bottes | Clara retourne une botte en caoutchouc boueuse pour montrer un trou dans la semelle à un vendeur agricole. |
+| 3. Le foulard de la vitrine | Devant un présentoir vitré, Mei effleure un foulard satiné tandis que le vendeur regarde la composition sur l’étiquette. |
+| 4. Après la neige | Yann essuie une chaussure de cuir humide avec un chiffon près d’un paillasson, à distance du radiateur. |
+| 5. Le rideau de la scène | Deux techniciens comparent un tissu fin éclairé par un projecteur et un rideau épais de velours rouge sur une scène. |
+| 6. Le linge de la maternité | Léa prépare une petite valise sur un lit avec deux bodies de bébé en coton et des chaussettes. |
+| 7. Le pull devenu petit | Karim tient devant lui un pull rétréci. Sa sœur montre le symbole de lavage à la main sur l’étiquette. |
+| 8. Les poignées du vélo | Le mécanicien enfile une poignée en caoutchouc sur le guidon du vélo de Jules près de l’ancienne paire en plastique. |
+| 9. La course sous la pluie | Une entraîneuse montre un tee-shirt de course léger à Zoé qui tient son haut en coton encore humide au bord de la piste. |
+| 10. La doublure du manteau | Un tailleur retourne le manteau gris d’Otto et montre une déchirure sur la doublure près d’une poche. |
+| 11. La seconde vie du jean | Katia coud le haut d’un jean en sac sur une machine. Les jambes trouées découpées restent sur la table. |
+| 12. La boîte à toucher | Les yeux fermés, Omar touche du velours à travers une ouverture dans une boîte, sous le regard de la professeure. |
+| 13. Les draps du refuge | Aïcha pose des draps blancs dans un grand panier au pied de lits superposés et étend des couvertures sur le balcon. |
+| 14. Le tissu des tabliers | Dans un magasin de tissus, Lila examine un rouleau de coton rouge épais près d’un patron de tablier de cuisine. |
+| 15. Des gants pour le rosier | Mario porte des gants de jardinage en cuir épais devant un rosier. Des gants fins en coton sont posés sur un banc. |
+| 16. Le fer de la loge | Leïla règle la molette du fer sur la planche à repasser près d’une chemise en soie et de pantalons pliés. |
+| 17. Le tambour du carnaval | Alex détache une large sangle de cuir d’un tambour à côté d’un costume en velours couvert de confettis. |
+| 18. Le sac de la factrice | Sur un établi, une artisane mesure deux bandes de coton près d’un sac de courrier en toile à bretelle cassée. |
+| 19. Le bonnet des moutons du village | Une tricoteuse derrière son étal de bonnets présente une pelote de laine naturelle, des moutons paissent derrière le marché. |
+| 20. Une veste sans plumes | Sofia lit les étiquettes de deux vestes matelassées, l’une noire et l’autre bleue, dans un rayon d’hiver. |
+| 21. Le canapé de la salle d’attente | Dans une salle d’attente, le médecin essaie une housse de coton à fermeture sur un canapé en velours taché. |
+| 22. Du lin pour le lac | Nils suspend à un cintre une chemise légère en lin froissé devant un sac de voyage ouvert au bord du lac. |
+| 23. Le sac de la boulangerie | La boulangère présente à Maya un sac à pain réutilisable en coton près de deux grandes tresses dorées. |
+| 24. Le tri des costumes | Luc sépare des robes de scène en soie et des tee-shirts de coton sur deux tables dans une salle communale. |
+| 25. Une sangle pour la guitare | Iris teste debout une sangle sur sa guitare. Deux autres sangles de matières différentes pendent au mur du magasin. |
 
 ## Actualiser le suivi
 

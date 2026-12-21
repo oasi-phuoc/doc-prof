@@ -74,7 +74,9 @@ Le [tableau des 48 leçons](lectures-fle.md) distingue les banques dédiées des
 - [ ] **Images A1.12 · Choisir une couleur** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
 - [x] **A1.12 · Les accessoires** · 25 situations, 50 textes et 175 questions corrigées. Les élèves utilisent les détails d’un accessoire pour reconnaître son propriétaire et comprendre où le retrouver. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
 - [ ] **Images A1.12 · Les accessoires** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
-- [ ] **[A1](lectures-fle.md#a1)** · 41 sous-thèmes à reprendre sur 81. Continuer en A1.12 avec *Les matières*.
+- [x] **A1.12 · Les matières** · 25 situations, 50 textes et 175 questions corrigées. Les élèves lisent des étiquettes et des conseils pour choisir et entretenir un vêtement selon sa matière. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
+- [ ] **Images A1.12 · Les matières** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
+- [ ] **[A1](lectures-fle.md#a1)** · 40 sous-thèmes à reprendre sur 81. Continuer en A1.12 avec *Les vêtements et les accessoires*.
 - [ ] **[A2](lectures-fle.md#a2)** · 40 sous-thèmes à reprendre sur 55. Les quinze banques d’A2.1 à A2.4 sont en place. Commencer en A2.5 par *Le reportage au marché* et *L’exposition déplacée*.
 
 Pour chaque sous-thème, rédiger 25 situations du quotidien en Suisse avec deux textes par situation. Varier les intentions, les interlocuteurs et les supports. Prévoir cinq questions en langage facile à lire et à comprendre (FALC), puis deux questions supplémentaires sur les informations de la version avancée. Vérifier le corrigé, les QCM texte et image, les réponses en phrase, le tirage et l’impression. [Charte des illustrations](charte-images-fle.md)

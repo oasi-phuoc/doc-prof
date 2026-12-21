@@ -97,6 +97,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'cadeaux' && 'Pour qui est le cadeau ? Comparez les prix et les goûts. '}
         {unit === 'couleurs' && 'Cherchez les mots de couleur. Quel objet va avec chaque couleur ? '}
         {unit === 'accessoires' && 'Quel accessoire cherchez-vous ? Repérez les détails et les lieux. '}
+        {unit === 'matieres' && 'Cherchez le nom de la matière. Quel vêtement est concerné ? '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
