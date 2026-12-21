@@ -8760,6 +8760,186 @@
       "levels": [
         "A2"
       ]
+    },
+    "un quai": {
+      "text": "un quai",
+      "src": "/lib/audio/vocabulaire/fle/e1d8b384b91f4537-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7n03rLRJGmhdZTXfqWQW",
+      "sha256": "e1d8b384b91f453755057cae89af6b36618846e21d7ea3460337f92a730a5b69",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une voie": {
+      "text": "une voie",
+      "src": "/lib/audio/vocabulaire/fle/84827a883cae7d17-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "CwOceXVMZ6WCZ7ZNyFKf",
+      "sha256": "84827a883cae7d172bc28bce3c320781d87a765df67d54a98d0bd970f3262fb0",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un départ": {
+      "text": "un départ",
+      "src": "/lib/audio/vocabulaire/fle/76f8888e1bd37600-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mfWRWMZBs75JvlOF9Tea",
+      "sha256": "76f8888e1bd3760075360774f3debba819e5acadf4ae5f24bcc4bb6fc3f9916c",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un wagon": {
+      "text": "un wagon",
+      "src": "/lib/audio/vocabulaire/fle/f1e6cf8f12dbcb2b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "M6QgjRytMONaCbg6hf5R",
+      "sha256": "f1e6cf8f12dbcb2b36a2ca813b9953e5c88fcd2f2e5f444743b5ad3736c84742",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un automate à billets": {
+      "text": "un automate à billets",
+      "src": "/lib/audio/vocabulaire/fle/01de01b96b7beee9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DTJT8rfJuoxICxsItu51",
+      "sha256": "01de01b96b7beee99192e5748a87cd707b4de53d0284d23a0ca27b98160d04c5",
+      "credits": 21,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un autocar": {
+      "text": "un autocar",
+      "src": "/lib/audio/vocabulaire/fle/22e598341e7548bc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7lLCbKtr4n5VrREaPqzc",
+      "sha256": "22e598341e7548bc62843b97453d3d09ff6bcdfe0e4c4ecc3b13b4a5a5bbb558",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un passage piéton": {
+      "text": "un passage piéton",
+      "src": "/lib/audio/vocabulaire/fle/9824287e72a81657-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KFHyVke2UAkuNXaCGovk",
+      "sha256": "9824287e72a81657d352b3f3a27cd0c9d79eafe784d50daefa05ce3295d59dae",
+      "credits": 17,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un trottoir": {
+      "text": "un trottoir",
+      "src": "/lib/audio/vocabulaire/fle/d838f1a6ee2167cc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "joQzMxAwNAKMES2x6ofp",
+      "sha256": "d838f1a6ee2167ccd43efe0a78190d21793bf1406c671accb126aa7f2031a8c1",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un pont": {
+      "text": "un pont",
+      "src": "/lib/audio/vocabulaire/fle/6e90103c4bee2202-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NlT7g53FVRCm024WH48i",
+      "sha256": "6e90103c4bee2202342be33114f5e98da7791dc600deddd88bed46b42648d504",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une voiture": {
+      "text": "une voiture",
+      "src": "/lib/audio/vocabulaire/fle/7bba85ad552614a8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LuBs2hyuntzlM6PsVXTD",
+      "sha256": "7bba85ad552614a89bfbe230f739d40d3da206c1acccdfcba285d32aff61be6c",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une ceinture de sécurité": {
+      "text": "une ceinture de sécurité",
+      "src": "/lib/audio/vocabulaire/fle/02ec60bd19c2277e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3cdJEQblNzeQTmopAUhl",
+      "sha256": "02ec60bd19c2277e1d450773518bf19a6116bbdf382478b660f64fdf5ec00133",
+      "credits": 24,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un pneu": {
+      "text": "un pneu",
+      "src": "/lib/audio/vocabulaire/fle/8ff85141a2fecb07-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "oOyTDOgVgZVrKIfMOeRv",
+      "sha256": "8ff85141a2fecb07fe2bffd8fcbcdcf4f3a63da12c28420601bae85db42b5ed7",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
