@@ -7070,6 +7070,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "un casque": {
+      "text": "un casque",
+      "src": "/lib/audio/vocabulaire/fle/c2064d15fdde3abc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LG9mIkL2a1oD2CAzbXiV",
+      "sha256": "c2064d15fdde3abca1d348d64e83c4fb60e2718aa2693f5eb98940e6f58419a0",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un pinceau": {
+      "text": "un pinceau",
+      "src": "/lib/audio/vocabulaire/fle/80433e9f03ecd24a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4Q7V862zWegIXszNzu3d",
+      "sha256": "80433e9f03ecd24a3c6d2a13a87619ca7549c919f2b10fb78bd8a87c402ad4a5",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le jardinage": {
+      "text": "le jardinage",
+      "src": "/lib/audio/vocabulaire/fle/32c774accdc1078f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SdqzyJNnPrKxxsKqNdWg",
+      "sha256": "32c774accdc1078f4c869f90ae037ebe1f3c45a2f3387262a7542cfdbe24d77e",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le tricot": {
+      "text": "le tricot",
+      "src": "/lib/audio/vocabulaire/fle/d0dca81dca4cd1a5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "v2wErynnS24KSZaTOHRl",
+      "sha256": "d0dca81dca4cd1a514581980e07cbad78646e7fa8d2af65d364497958ad5b70b",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le bricolage": {
+      "text": "le bricolage",
+      "src": "/lib/audio/vocabulaire/fle/d7a63680d8fdf18d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "2l3S2F9v6eSNugUnfuVa",
+      "sha256": "d7a63680d8fdf18d818546cbd019da76395f6483ba48de8e530e576f1c975820",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la photographie": {
+      "text": "la photographie",
+      "src": "/lib/audio/vocabulaire/fle/dbbbe3a96951e851-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zS63jC8f13ucJW7s9r6y",
+      "sha256": "dbbbe3a96951e8518d11287c8ad64b0530bb2dd77a89ee42113b7b096371a802",
+      "credits": 15,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un piano": {
+      "text": "un piano",
+      "src": "/lib/audio/vocabulaire/fle/7a6c4de02df9d996-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SqFUtWj1kdARI1Wfzqbp",
+      "sha256": "7a6c4de02df9d996f65979b1dbd47b9140cfffc1992b17b2a83afeb544ef680b",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un violon": {
+      "text": "un violon",
+      "src": "/lib/audio/vocabulaire/fle/68a412d49db17040-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SjhZvILyv1JS6U9cYrqo",
+      "sha256": "68a412d49db170404e2bf1328cb34ce2212f730571cd53d5bce0aa90a808b2b8",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une batterie": {
+      "text": "une batterie",
+      "src": "/lib/audio/vocabulaire/fle/743d4bf16833f910-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "IV7zROcowXMBQxNJKaf7",
+      "sha256": "743d4bf16833f910ab2849254bf100f1494cc4bfd5f67f7f67ce970bd2747294",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un accordéon": {
+      "text": "un accordéon",
+      "src": "/lib/audio/vocabulaire/fle/fec5fb5610515893-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "sKCZntnodfH0Ecjv6ATK",
+      "sha256": "fec5fb56105158934e9beec253318f0de920097f1eac0d6edf3c2116e77f9b3d",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une salle de sport": {
+      "text": "une salle de sport",
+      "src": "/lib/audio/vocabulaire/fle/3db0dd042c8df137-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WKnvQ2CDdx7daLBMXpAu",
+      "sha256": "3db0dd042c8df137ca5dea0d5e37fe3418556ce9ec37c395fdda5604192e9574",
+      "credits": 18,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un tambour": {
+      "text": "un tambour",
+      "src": "/lib/audio/vocabulaire/fle/8bb05bf198088607-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SmtPONNCMd06Ci2ZorJV",
+      "sha256": "8bb05bf198088607c46fedf32a9d302198ec099df22420b5eeb5e09df3666c8b",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
