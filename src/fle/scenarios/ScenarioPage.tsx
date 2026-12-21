@@ -87,6 +87,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'inscription' && 'Cherchez les documents à présenter et le lieu de chaque démarche. '}
         {unit === 'tempsJournee' && 'Cherchez les moments de la journée. Que se passe-t-il avant et après ? '}
         {unit === 'rituels' && 'Repérez les habitudes du matin et du soir. Qui fait quoi ? '}
+        {unit === 'a1-l08' && 'Cherchez les objets et les vêtements. Dans quel ordre la personne se prépare-t-elle ? '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
