@@ -22,6 +22,11 @@ import { qualites } from './a1/qualites'
 import { voisinage } from './a1/voisinage'
 import { animaux } from './a1/animaux'
 import { vieClasse } from './a1/vieClasse'
+import { cours } from './a1/cours'
+import { campus } from './a1/campus'
+import { materiel } from './a1/materiel'
+import { devoirs } from './a1/devoirs'
+import { inscription } from './a1/inscription'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
@@ -60,6 +65,11 @@ const banks: Record<string, Ecrit[]> = {
   voisinage,
   animaux,
   vieClasse,
+  'a1-l07': cours,
+  campus,
+  materiel,
+  devoirs,
+  inscription,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {
