@@ -1,4 +1,6 @@
 {
+  "la carte de visite": {"source": "societe/ce-documents/societe-cantons-ce-lucerne-toponyme", "dessin": "vocabulaire/carte-visite"},
+  "la climatisation": {"source": "grammaire/fle/parcours/a2-mot-ventilateur", "dessin": "vocabulaire/climatisation"},
   "la trousse de soins": {"source": "vocabulaire/sante/trousse-de-soins", "dessin": "vocabulaire/trousse-soins"},
   "la trousse de toilette": {"source": "grammaire/fle/parcours/a2-mot-trousse", "dessin": "vocabulaire/trousse-toilette"}
 }
