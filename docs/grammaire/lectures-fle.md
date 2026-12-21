@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 38 | 43 | 950 | 1900 |
+| A1 | 24 | 81 | 39 | 42 | 975 | 1950 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -29,7 +29,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
-| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul) | Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
+| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul) | Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
@@ -735,6 +735,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Un cadeau à partager | Mei hésite devant la vitrine d’une pâtisserie entre de petites tartelettes et une grande tarte déjà découpée. |
 | 24. Le tirage photo | Alice place une photo d’adultes en classe dans un cadre en bois pendant que ses amis attendent avec un feutre. |
 | 25. Le billet pour la voisine | Ida glisse un billet de concert dans une carte illustrée d’un piano à côté de pots de fleurs sur un balcon. |
+
+### A1.12 · Choisir une couleur
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Le cortège des écoles | Une classe en blanc et bleu se met en rang devant des adultes en jaune et une corbeille de foulards rouges. |
+| 2. Une chambre plus claire | Sila compare un tissu jaune pâle et un pot de peinture blanche au bord d’une fenêtre donnant sur des arbres. |
+| 3. Des gants pour chaque zone | Karim accroche des gants rouges et des gants bleus sur deux crochets éloignés près d’un évier de cantine. |
+| 4. Le vélo de location | Alix pousse un vélo rouge vers une place marquée de deux lignes vertes à côté d’un espace bleu. |
+| 5. Le bouquet de la mariée | Une fleuriste noue un ruban bleu autour de roses blanches et de feuillage vert devant une future mariée. |
+| 6. Les dossards de la course | Camille en gilet vert passe un dossard blanc à un enfant près d’une pile de dossards orange au départ d’une course. |
+| 7. Même bleu que la porte | Farid compare une photo de porte bleu foncé avec deux échantillons bleus devant un vendeur de peinture. |
+| 8. Les deux valises noires | Sur le tapis à bagages, Aïcha reconnaît sa valise noire au foulard rose attaché à la poignée, près d’une valise à ruban rouge. |
+| 9. Le portrait du photomaton | Amal en veste noire et chemise blanche examine deux bandes de portraits près du rideau d’un photomaton. |
+| 10. Les clés du jardin | Devant un portail de jardin partagé, Lila choisit entre deux clés avec des capuchons jaune et vert. Une cabane est visible. |
+| 11. Le maillot des visiteurs | Au bord d’un terrain de football, un joueur passe un maillot blanc à un coéquipier en rouge près du gardien en vert. |
+| 12. Le panier de linge de Maya | Maya soulève une jupe rouge au-dessus d’une bassine d’eau rose, entre du linge blanc et un panier de vêtements foncés. |
+| 13. Des assiettes pour la fête | Sami aligne trois piles d’assiettes jaunes, blanches et bleues sur une table de fête près d’une tarte aux fruits. |
+| 14. Le fil de la brodeuse | Ana compare deux bobines vertes contre un sac brodé de rochers gris et de sommets enneigés dans un atelier. |
+| 15. Le remplacement du car | Léo monte devant la gare dans un bus blanc à bande verte. Un bus entièrement blanc attend derrière. |
+| 16. La monture d’Irène | Irène regarde sa monture brune dans une glace chez l’opticien. Les lunettes rouges reposent sur le comptoir. |
+| 17. Un point sur la carte | Dans un musée, Dario regarde un dépliant où des flèches noires relient un point rouge à plusieurs salles bleues. |
+| 18. Les rubans de la chorale | Paula épingle un ruban blanc sur son épaule droite devant un miroir. Elle porte une tenue noire de choriste. |
+| 19. Le mur du salon de coiffure | Yan compare deux carrés de peinture rose, un pâle à gauche et un vif à droite, près de fauteuils noirs de coiffure. |
+| 20. La commande de la fanfare | La présidente de la fanfare compare une casquette noire à note blanche avec un modèle blanc à note noire. |
+| 21. Les boîtes du frigo | Trois boîtes à repas avec des couvercles bleu, rouge et vert sont rangées sur une étagère du frigo ouvert. |
+| 22. Le tissu au soleil | Pia examine un morceau de tissu violet au soleil à la limite de l’ombre d’une tente bleue du marché. |
+| 23. La bouée de Luan | Luan ajuste à sa taille la sangle d’une bouée jaune sur le ponton d’un lac bleu. |
+| 24. Le portrait du chat | Une artiste peint un chat au dos noir et au ventre blanc sur un fond jaune. Joëlle pose une photo du chat près du chevalet. |
+| 25. Les deux portes de la crèche | Tom se dirige vers une porte verte sous un auvent blanc. Un livreur avec un carton attend devant la porte rouge de la crèche. |
 
 ## Actualiser le suivi
 
