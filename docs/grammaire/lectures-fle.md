@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 26 | 55 | 650 | 1300 |
+| A1 | 24 | 81 | 27 | 54 | 675 | 1350 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -26,7 +26,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage (texte seul)<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
-| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul) | Les devoirs et les examens<br>L’inscription et la carte d’étudiant |
+| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul) | L’inscription et la carte d’étudiant |
 | A1.10 · Je me couche tôt. | — | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas<br>Les activités du quotidien |
 | A1.11 · C’est une collègue sérieuse. | — | Les outils du bureau<br>Les collègues<br>Dans l’entreprise |
 | A1.12 · Ça me plaît ! | — | Essayer un vêtement<br>Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
@@ -375,6 +375,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. La table des objets à partager | Dans la salle de rentrée de Savièse, un enfant compare deux trousses ouvertes sur une table. Une adulte retire les derniers crayons de la sienne. |
 | 24. Le dossier à envoyer | Devant un écran à Berne, une apprenante compare la miniature d’un lac à celle d’un sommet enneigé et prépare un message électronique. |
 | 25. Les bols de l’atelier | Dans un atelier de poterie à Carouge, un élève grave une marque sous un bol en argile près d’une planche et d’une éponge humide. |
+
+### A1.9 · Les devoirs et les examens
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Un match après le français | À Sierre, Baptiste et son ami lisent un exercice à la table du salon. Deux manettes de jeu attendent près du téléviseur éteint. |
+| 2. Le cahier au rendez-vous | Lors d’une rencontre à Lausanne, Julie ouvre son cahier devant sa mère et le professeur d’histoire. Une carte avec un château au bord d’un lac est visible. |
+| 3. Deux dates à Monthey | À la bibliothèque de Monthey, Fatou montre à Yanis une page du cours manqué. Un agenda ouvert sépare le livre et les notes de la semaine. |
+| 4. La remarque au dos du dessin | Lola retourne son dessin devant sa mère à Morges. Une esquisse de vélo et une lampe de bureau qui crée une ombre suggèrent le travail demandé. |
+| 5. Les dernières minutes avant l’anglais | Dans une bibliothèque de Genève, Clémence montre des photos de fruits et de légumes à Gauthier près d’une horloge murale. |
+| 6. Le carnet de météo de Luc | Luc assis près d’une fenêtre à Viège regarde le ciel au-dessus des montagnes et dessine des symboles de météo dans un petit carnet. |
+| 7. Un entretien dans le village | Devant une boulangerie d’Orsières, Nina tient un petit cahier ouvert et écoute le boulanger qui termine de ranger son comptoir. |
+| 8. La photo du devoir | À Yverdon, Omar place une feuille de calculs bien à plat sur une table et s’apprête à la photographier avec son téléphone. |
+| 9. Les points du test de lecture | À Martigny, Jade compare une épreuve de lecture corrigée et son cahier. Deux marques de couleur indiquent les passages à reprendre. |
+| 10. Le test pendant le rendez-vous | Dans une salle de cours à Sion, Éva compare son agenda médical et les pages de son manuel d’allemand pendant que le professeur lui montre le nouveau rendez-vous. |
+| 11. Une chanson à deux voix | Dans sa chambre à Bulle, Sara suit une partition du doigt en chantant devant son téléphone posé sur un support. |
+| 12. Une carte postale sans voyage | À Locarno, Luis imagine le Cervin en rédigeant une carte postale illustrée, avec une carte géographique de la Suisse ouverte sur le bureau. |
+| 13. La dictée dans le bus | Dans le bus vers Sion, Mae porte des écouteurs et compare ce qu’elle a tapé sur son téléphone à une courte liste posée sur son sac. |
+| 14. Les rôles de la présentation | Les trois élèves de Nyon répètent devant un plan du quartier. Ben trie des photos de rues tandis que Lou regarde un chronomètre. |
+| 15. Un test sans livre | À Fribourg, une élève de géographie pose une carte du canton et un stylo à côté de sa feuille de test, son sac fermé au sol. |
+| 16. Le passage du groupe vert | Devant la salle d’examen à Pully, Salim tient sa convocation avec une pastille verte et une photo de famille en attendant son tour. |
+| 17. Les courses pour douze francs | Rose observe les prix du pain et des pommes sur des étagères à Sion. Elle note les montants dans un carnet et garde son panier vide. |
+| 18. Le cahier resté à l’école | Chez lui à Sierre, Adam consulte un message sur son téléphone devant un roman ouvert. Son sac d’école est vide à côté de lui. |
+| 19. L’essai de freinage | Dans une cour fermée à Aigle, Lucie porte un casque et freine à vélo juste avant une ligne blanche. Le moniteur se tient sur le côté. |
+| 20. Le message au répondeur | À Berne, Amir s’entraîne à laisser un court message vocal en regardant le chronomètre de sa montre et une date sur le calendrier. |
+| 21. Le devoir en pièces détachées | À Savièse, Lina déplace des bandes de papier sur la table devant une enveloppe et une petite illustration de tarte aux abricots. |
+| 22. Deux épreuves à la piscine | À la piscine de Vevey, Hugo flotte sur le dos sous le regard de son moniteur qui tient un chronomètre au bord du bassin. |
+| 23. La révision au café des langues | Dans un café de Bienne, Farah présente une carte illustrée représentant une fleuriste. Tom réfléchit près d’une petite boîte de cartes. |
+| 24. La panne avant l’envoi | À Martigny, une apprenante devant un ordinateur portable tient une clé USB près d’une imprimante et de quelques feuilles. |
+| 25. Quatre pains pour l’examen | Dans une boulangerie de Fully, Irina observe son formateur qui pèse un petit pain sur une balance près des trois autres. |
 
 ## Actualiser le suivi
 
