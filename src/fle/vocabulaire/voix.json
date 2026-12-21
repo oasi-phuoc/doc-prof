@@ -7406,6 +7406,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "une corde": {
+      "text": "une corde",
+      "src": "/lib/audio/vocabulaire/fle/40c56935595c4999-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gg4rLv8LGhw17wFBm5DV",
+      "sha256": "40c56935595c4999f7da466e637444411b1da735467bf38ca491dc5f5a85e7d2",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le bois": {
+      "text": "le bois",
+      "src": "/lib/audio/vocabulaire/fle/3596732237268fe4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "E0YSoGE5EeglknB6gW9m",
+      "sha256": "3596732237268fe4439d0d75b2f335f82e65c0f3f852ff41bf9670b1324b325b",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un tambourin": {
+      "text": "un tambourin",
+      "src": "/lib/audio/vocabulaire/fle/bd08843b70356178-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VxgIWUWbzhBIHBIwDcmB",
+      "sha256": "bd08843b703561786b2a8e9cf74d7bd0f86618f59f0ea49890475683dfa8b397",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une spatule": {
+      "text": "une spatule",
+      "src": "/lib/audio/vocabulaire/fle/ea9634587f87348b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6sFtcR9wSfF6sTkhY7jj",
+      "sha256": "ea9634587f87348beaa43b42114d26760cccb771148e98b1052a3f714fd05faf",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une décoration de fête": {
+      "text": "une décoration de fête",
+      "src": "/lib/audio/vocabulaire/fle/058fef7d013375ab-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ts4NiyRKcFJ6orJSViwK",
+      "sha256": "058fef7d013375abaa2f468275556edfe34404f20a552fffa53f0db332fdc526",
+      "credits": 22,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un mur": {
+      "text": "un mur",
+      "src": "/lib/audio/vocabulaire/fle/067aa156d2bd6824-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yqyUVDNYZMtI6WrekRhx",
+      "sha256": "067aa156d2bd68246b54f7041f1f3f1047964864b98627102824ba23bfa52004",
+      "credits": 6,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un rideau": {
+      "text": "un rideau",
+      "src": "/lib/audio/vocabulaire/fle/fc44df67be7fe52e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pcanWgmIWNJm1bkXH2V1",
+      "sha256": "fc44df67be7fe52efbee81b670c477a2ff248fb5b8a81eba1ec7f870bcad2eaa",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un filet": {
+      "text": "un filet",
+      "src": "/lib/audio/vocabulaire/fle/96550e8ae0943afb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3Pcq5qTa8QHCiZWvmds7",
+      "sha256": "96550e8ae0943afb432b0626fa309258c50090f420c76e29475f0ca4a02f5d8c",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une kermesse": {
+      "text": "une kermesse",
+      "src": "/lib/audio/vocabulaire/fle/96f4a328181f910e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "2pswjog9LHMH2sMwnuCx",
+      "sha256": "96f4a328181f910e6e72893c2c21682f2e46ba9405fc5ab68026e483f749776a",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une étagère": {
+      "text": "une étagère",
+      "src": "/lib/audio/vocabulaire/fle/9f7e5d33c7bf9651-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YMGigb7dh4KZBjApnJrh",
+      "sha256": "9f7e5d33c7bf9651f1d137bc2b232f95bda3f609191c4033dcdf45eb9b27fa1b",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une pelle": {
+      "text": "une pelle",
+      "src": "/lib/audio/vocabulaire/fle/110a98a14cb02988-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vB9nguV7bmcA4bMWofRU",
+      "sha256": "110a98a14cb0298831684bece1a431530fbe6c7013a7b02dc0b64b2c13b22a44",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une pile": {
+      "text": "une pile",
+      "src": "/lib/audio/vocabulaire/fle/a44171b77489ca32-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Rt9ITQzGknMHi1GPP1RU",
+      "sha256": "a44171b77489ca32fcef9bc022648f87fd14799fd9c873fa4d8f7c0a0b5d692d",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
