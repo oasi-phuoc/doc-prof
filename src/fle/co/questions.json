@@ -113,8 +113,8 @@
   },
   "co.032": {
     "Quel appareil est-ce qu’elle peut notamment réparer ?": [
-      "Quel appareil est cité après les télévisions ?",
-      "Frigos"
+      "Quel appareil est cité en dernier ?",
+      "Radiateurs"
     ]
   },
   "co.037": {
@@ -163,6 +163,10 @@
     "Combien de temps sépare les deux débuts de cours ?": [
       "À quelle heure la deuxième personne commence-t-elle ?",
       "8 h"
+    ],
+    "Quel cours est-ce que l'autre élève a à 8 heures ?": [
+      "Quel cours suit l’autre élève ?",
+      "Histoire"
     ]
   },
   "co.051": {
