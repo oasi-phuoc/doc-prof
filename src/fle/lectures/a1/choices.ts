@@ -32,6 +32,7 @@ function plain(word:string) {
 // Une image concrète est retenue seulement si les trois propositions ont une
 // illustration distincte. Les formes de langue (ex. « suis », « es ») restent à lire.
 const objects:Record<string,string> = {
+  'la ville de résidence':'/lib/images/grammaire/fle/identite/ville-residence',
   'un sourire':'/lib/images/grammaire/fle/parcours/a2-mot-bouche',
   'un nez':'/lib/images/grammaire/fle/parcours/a2-mot-nez', 'une oreille':'/lib/images/grammaire/fle/lexique/oreille',
   'la secrétaire':'metiers/secrétaire', 'une élève':'/lib/images/grammaire/fle/lexique/eleve',
