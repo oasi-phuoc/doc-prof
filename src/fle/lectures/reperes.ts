@@ -1,3 +1,4 @@
+import { flePicture } from '../vocabulaire/dessins'
 import { question, type Question } from '../comprehension/questions'
 import cards from './reperes.json'
 import { visual } from './visual'
@@ -78,7 +79,7 @@ export function readingPictures(q:Question) {
     if(q.prompt==='Où reste la question ?' && locations[key]) return folder+locations[key]+'.webp'
     if(q.prompt==='Où doit se trouver la légende ?' && captions[key]) return folder+captions[key]+'.webp'
     const stem=drawings[key]
-    if(stem) return (stem.startsWith('/')?stem:vocabulary+stem)+'.webp'
+    if(stem) return flePicture((stem.startsWith('/')?stem:vocabulary+stem)+'.webp')
     if(counts[key] && /^Combien/.test(q.prompt)) return visual(counts[key])
     // Les heures se lisent sur 24 heures pour distinguer matin et soir.
     if (/\d+\s*h\b/.test(key)) return

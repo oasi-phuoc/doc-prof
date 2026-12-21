@@ -57,7 +57,7 @@ export function worksheetPageEntries(worksheets: readonly WorksheetPage[]): read
       index, config, isJeux,
       label: isJeux && cue ? cue : `Page ${config + 1}`,
       short: isJeux ? cue ?? String(index + 1) : String(config + 1),
-      title: dossier ? stepTitle(dossier)
+      title: dossier ? stepTitle(dossier.options.step ? dossier : {...dossier,count:1})
         : sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined,
     }]
   })

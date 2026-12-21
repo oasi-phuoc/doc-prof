@@ -1,3 +1,4 @@
+import { flePicture } from './dessins'
 // La position des 50 entrées est conservée dans les fiches enregistrées.
 import mots from '../parcours/mots.json'
 import { portrait, portraits, relativeByWord } from './famille'
@@ -97,7 +98,7 @@ export const familyCards = mots[2].map(([label, , audio]) => {
   }
   const item = word as ObjectWord
   const group = Object.hasOwn(clothing, word) ? 'tenues' : Object.hasOwn(outside, word) ? 'dehors' : 'accessoires'
-  return { word, audio, image: objectImage(item), group, sentence: objects[item][1] }
+  return { word, audio, image: flePicture(objectImage(item)), group, sentence: objects[item][1] }
 })
 
 // Les autres cartes de la banque historique appartiennent au visage et à la tenue.

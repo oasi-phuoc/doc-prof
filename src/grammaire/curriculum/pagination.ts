@@ -24,11 +24,11 @@ function repeatedSupport(block: WorksheetBlock, start: number): MathItem[] {
   return []
 }
 
-/** Les fiches FLE A1 et A2 réservent la place du corrigé. Les autres gardent les seuls sauts manuels. */
+/** Les fiches de grammaire FLE réservent la place du corrigé. Les autres gardent les seuls sauts manuels. */
 export function splitGradedGrammarPages(page: WorksheetPage): WorksheetPage[] | null {
   if (page.domain!=='grammaire' && !isFleDomain(page.domain) &&
       !(page.domain === 'soutien-fr' && page.blocks.some(b => isSchoolGrammar(b.exerciseType)))) return null
-  const fle = page.domain === 'fle-a1' || page.domain === 'fle-a2'
+  const fle = isFleDomain(page.domain)
   const groups: WorksheetBlock[][]=[]
   let current: WorksheetBlock[]=[]
   for (const [blockIndex,block] of page.blocks.entries()) {
@@ -39,7 +39,7 @@ export function splitGradedGrammarPages(page: WorksheetPage): WorksheetPage[] | 
       const selected=id&&block.grammarPageBreakAfterQuestionIds?.includes(id)
       return selected?[index+1]:[]
     }):[]
-    const cuts = fle ? fleGrammarCuts(block, manual) : manual
+    const cuts = fle ? fleGrammarCuts(block, manual, page.domain === 'fle-b1') : manual
     let start=0
     for (const end of [...new Set([...cuts,block.items.length])]) {
       if (end<=start) continue

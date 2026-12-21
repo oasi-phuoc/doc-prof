@@ -1,6 +1,7 @@
-import { readingBank } from '../lectures/bank'
+import { progression } from '../entrainement/progression'
+import { writingVersion } from '../ecriture/bank'
 import { grammarVersion } from '../grammaire/banks'
-import { sceneCount } from '../scenarios/scenes'
+import { scenarioCount } from '../scenarios/count'
 import type { PageConfig } from '@/math/types'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -12,11 +13,11 @@ import { plan, unitFor, wordBank, type Options, type Step } from './parcours'
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
-  const { words, advanced, track, training, oralCards } = settings ?? {}
-  const options = { words, advanced, track, training, oralCards, group: randomSeed(), part: 'all' } as const
+  const { words, advanced, track, training } = settings ?? {}
+  const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
-    fleDossier: { ...options, part: step.part, step, ...(step.part === 'grammaire' && grammarVersion(unit)),
+    fleDossier: { ...options, part: step.part, step, ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
       questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
@@ -35,18 +36,27 @@ export function individualVocabulary(activity: FleActivity): Options | undefined
   return { part:'vocabulaire', view: section === 'Fiche' ? 'match' : 'practice' }
 }
 
-export function withRoleCards(steps: Step[], options: Options) {
-  if (options.oralCards === false || options.scenario != null) return steps
+export function withRoleCards(steps: Step[]) {
   return steps.flatMap<Step>(s => s.part === 'PO' && !s.cardSide
     ? [s, { ...s, cardSide: 'recto' }, { ...s, cardSide: 'verso' }]
     : [s])
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
+  // Les anciennes fiches conservaient la position du groupe et parfois une
+  // seconde consigne supprimée depuis. Se fier aux identifiants restés stables.
+  const saved = options.step?.session
+  if (options.training?.sequence && options.step && saved) {
+    const tasks = saved.tasks.filter(t=>t.id!==16 && t.id!==25)
+    const active = tasks.length ? tasks : saved.tasks
+    const current = active.map(t=>({...t,id:({16:3,25:48,26:28} as Record<number,number>)[t.id] ?? t.id}))
+    const stage = progression.findIndex(([,items])=>items.some(([id])=>id===current[0].id))
+    return [{...options.step,session:{stage,tasks:current}}]
+  }
   const steps = options.step ? [options.step] : plan(lesson, unit, options)
-  // Les cartes illustrées correspondent au jeu de rôles de la leçon.
-  if (options.training || options.scenario != null || options.view && options.step) return steps
-  if (!options.view) return oralArt(unit) ? withRoleCards(steps, options) : steps
+  // La fiche et les deux faces partagent la même configuration de PO.
+  if (options.training || options.view && options.step) return steps
+  if (!options.view) return oralArt(unit) ? withRoleCards(steps) : steps
   const selected = steps.filter(s => {
     switch (options.view) {
       case 'practice': return s.practice === 'words'
@@ -92,7 +102,8 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
   const source = pages[index]
   const before = source.fleDossier!
   const activity = fleActivity(source.exerciseType)!
-  if (!before.step || before.group == null || !activity || activity.lesson === 'B1') return { pages, index }
+  if (!before.step) return {pages:pages.map((page,i)=>i===index ? {...page,fleDossier:next} : page),index}
+  if (before.group == null || !activity || activity.lesson === 'B1') return { pages, index }
   const lesson = activity.lesson
   const unit = unitFor(activity)
   const resized = next.words !== before.words
@@ -179,11 +190,11 @@ export function canDraw(options: Options) {
 // Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
-  const single = !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
+  const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0
-  const total = (options.part === 'CE' && readingBank(unit)?.length) || sceneCount
+  const total = scenarioCount(unit, options.part)
   // Alterner la parité garantit un autre ordre, même avec deux cartes.
   const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
@@ -191,6 +202,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     ...options, ...(options.part === 'grammaire' && grammarVersion(unit)),
     ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
+      ...(options.part === 'PE' && writingVersion(unit)),
       scenario:(options.scenario+1+draw%(total-1))%total,
     }),
     ...(listening && trackCount > 1 &&

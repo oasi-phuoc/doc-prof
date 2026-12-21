@@ -1,3 +1,4 @@
+import { contexts } from './contextes-mots'
 import { createRng, shuffle } from '@/math/rng'
 import type { Card } from './lexique'
 import { contextes } from '../scenarios/contextes'
@@ -11,10 +12,10 @@ for (const [word,phrases] of Object.entries(examplesA2)) {
   alternatives.set(word,[...(alternatives.get(word) ?? []),...phrases])
 }
 for (const [word, phrases] of Object.entries(complements)) {
-  if (phrases.length > 2) alternatives.set(word, phrases.slice(2))
+  if (phrases.length > 2 && !alternatives.has(word)) alternatives.set(word, phrases.slice(2))
 }
-function phrases(c:Card) {
-  return [c.phrase,...(alternatives.get(c.word) ?? [])].filter((x):x is string=>!!x && x.includes('~'))
+export function phrases(c:Card) {
+  return [...new Set([c.phrase,...(alternatives.get(c.word) ?? []),...contexts(c)])].filter((x):x is string=>!!x && x.includes('~'))
 }
 
 export function example(c:Card,seed:number) {
@@ -56,12 +57,12 @@ export const frames = [
 
 type Gap = {card:Card, phrase:string, answer:string}
 
-function classroom(unit:string,cards:Card[],seed:number,variant:number) {
+function classroom(unit:string,cards:Card[],seed:number,variant:number,quantity:number) {
   const [where,action] = unit==='identite' ? ['au secrétariat','me présenter'] :
     contextes[unit as keyof typeof contextes]
   const fill = (s:string)=>s.replace('%lieu',where).replace('%action',action)
   const [title,opening,transition,ending] = frames[variant].map(fill)
-  const selected = shuffle(createRng(seed+variant*15817),cards).slice(0,8)
+  const selected = shuffle(createRng(seed+variant*15817),cards).slice(0,quantity)
   const lines:Gap[] = selected.map((card,i)=>{
     const pool = alternatives.get(card.word)?.filter(s=>s.includes('#') && card.plural)
     const plural = pool?.length && (i+variant)%3===0
@@ -71,9 +72,9 @@ function classroom(unit:string,cards:Card[],seed:number,variant:number) {
   return {title,opening,transition,ending,lines}
 }
 
-export function cloze(unit:string,cards:Card[],seed:number,choice?:number) {
+export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quantity=8) {
   const variant = choice ?? seed%frames.length
-  const story = (unit==='identite' && identityStories(cards,variant,seed)) || classroom(unit,cards,seed,variant)
+  const story = (unit==='identite' && identityStories(cards,variant,seed,quantity)) || classroom(unit,cards,seed,variant,quantity)
   const {title,opening,transition,ending,lines} = story
   const gaps = lines.map(({phrase},index)=>{
     const [before,after] = phrase.split('~')

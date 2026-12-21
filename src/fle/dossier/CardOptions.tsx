@@ -39,12 +39,11 @@ async function printPair(play: NonNullable<ReturnType<typeof rolePlay>>) {
   }
 }
 
-export function CardOptions({ lesson, unit, options, update }: {
-  lesson: Course | 'B1', unit: string, options: Options, update: (next: Options) => void
+export function CardOptions({ lesson, unit, options }: {
+  lesson: Course | 'B1', unit: string, options: Options
 }) {
   const [printing, setPrinting] = useState(false)
   const [error, setError] = useState(false)
-  const enabled = options.oralCards !== false
   async function print() {
     setPrinting(true)
     setError(false)
@@ -61,14 +60,10 @@ export function CardOptions({ lesson, unit, options, update }: {
     }
   }
   return <div className="fd-oral-options">
-    <label><input type="checkbox" checked={enabled}
-      onChange={e => update({ ...options, oralCards:e.target.checked })}/> Inclure l’annexe à découper</label>
-    {enabled && <>
-      <p className="fd-limit">Imprimez les deux faces sur une feuille A4 en recto verso. Choisissez le retournement sur le bord long.</p>
-      <button type="button" className="button secondary" disabled={printing} onClick={print}>
-        {printing ? 'Préparation des cartes…' : 'Imprimer les cartes seules'}
-      </button>
-      {error && <p role="alert">Impossible de préparer les cartes. Vérifiez le chargement de l’image et réessayez.</p>}
-    </>}
+    <p className="fd-limit">Imprimez les deux faces sur une feuille A4 en recto verso. Choisissez le retournement sur le bord long.</p>
+    <button type="button" className="button secondary" disabled={printing} onClick={print}>
+      {printing ? 'Préparation des cartes…' : 'Imprimer les cartes seules'}
+    </button>
+    {error && <p role="alert">Impossible de préparer les cartes. Vérifiez le chargement de l’image et réessayez.</p>}
   </div>
 }

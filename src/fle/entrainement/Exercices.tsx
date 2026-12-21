@@ -9,11 +9,15 @@ export type ExerciseProps = { id:number, correction:boolean, draw:number, hints:
 const letters = 'ABCDEF'
 export function mix<T>(a:T[], seed:number) {
   const b = ordered(a, seed || 7)
-  if (b.every((v,i) => v === a[i])) b.push(b.shift()!)
+  if (b.length>1 && b.every((v,i) => v === a[i])) b.push(b.shift()!)
   return b
 }
 export function Line({answer, children, long}: {answer?:string, children?:ReactNode, long?:boolean}) {
   return <div className={'ft-line' + (long ? ' ft-long' : '')}>{children}<span className="ft-key">{answer}</span></div>
+}
+function blankLines(text:string) {
+  return text.split(/(_+)/).map((part,i)=>part.startsWith('_')
+    ? <span className="fle-blank" key={i} style={{minWidth:part.length+'em'}}/> : part)
 }
 function imageOf(card:Card, key:number) {
   const alt = 'Illustration ' + (key+1)
@@ -40,14 +44,14 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
     const odd = cards[2]
     return <>{models(other.map(c => c.label))}<Line answer={key(odd.label + ' (' + initial(odd) + ')')}>Intrus</Line></>
   }
-  if (id === 20) return <>{models(rows.map(c => c.label.replaceAll(' ','')))}{names.map((name,i) => <Line key={i} answer={key(name)}>{i+1}.</Line>)}</>
+  if (id === 20) return <>{models(rows.map(c => c.label.replaceAll(' ','')))}{names.map((name,i) => <Line key={i} answer={key(name)}><b className="fle-num">{i+1}.</b></Line>)}</>
   if (id === 44 || id === 45) return <>
     {id === 44 && models(names)}
-    {names.map((name,i) => <Line key={i} answer={key(name)}>{i+1}.</Line>)}
+    {names.map((name,i) => <Line key={i} answer={key(name)}><b className="fle-num">{i+1}.</b></Line>)}
   </>
   if (id === 49) return <>
-    <p className="ft-text">{rows.map((c,i) => c.phrase!.replace('~','('+ (i+1) +') ________')).join(' ')}</p>
-    {rows.map((c,i) => <Line key={i} answer={key(c.bare)}>{i+1}.</Line>)}
+    <p className="ft-text">{blankLines(rows.map((c,i) => c.phrase!.replace('~','('+ (i+1) +') ________')).join(' '))}</p>
+    {rows.map((c,i) => <Line key={i} answer={key(c.bare)}><b className="fle-num">{i+1}.</b></Line>)}
   </>
   if (id === 50) return <>
     {['Je reconnais les images.', 'Je comprends les mots.', 'Je peux les écrire.', 'Je les utilise dans une phrase.'].map(q =>
@@ -74,9 +78,9 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
   if ([7,9,15,16].includes(id)) return <div className="ft-connect">{rows.map((c,i) => {
     const b = other[i]
     return <div key={i}>
-      <span>{i+1}. {id === 9 ? key(c.label) || '________' : id === 16 ? c.parts[0] : c.label}</span>
+      <span><b className="fle-num">{i+1}.</b> {id === 9 ? key(c.label) || <span className="fle-blank"/> : id === 16 ? c.parts[0] : c.label}</span>
       <b>{key(letters[other.indexOf(c)]) || '•　　　•'}</b>
-      <span>{letters[i]}. {id === 15 ? b.gloss : id === 16 ? b.parts.slice(1).join(b.bare.includes(' ') ? ' ' : '') : imageOf(b,i)}</span>
+      <span><b className="fle-num">{letters[i]}.</b> {id === 15 ? b.gloss : id === 16 ? b.parts.slice(1).join(b.bare.includes(' ') ? ' ' : '') : imageOf(b,i)}</span>
     </div>
   })}</div>
   return <>
@@ -115,7 +119,7 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
         case 33: prompt = c.singular; answer = c.plural; break
         case 34: prompt = c.plural; answer = c.singular; break
         case 35: [prompt,answer] = agreement(c); break
-        case 36: case 37: prompt = <>{id === 37 && imageOf(c,i)} {c.phrase!.replace('~','________')}</>; break
+        case 36: case 37: prompt = <>{id === 37 && imageOf(c,i)} {blankLines(c.phrase!.replace('~','________'))}</>; break
         case 38: prompt = mix(text.split(' '),salt).join(' / '); answer = text; break
         case 39: prompt = 'Quel mot correspond à « ' + c.gloss + ' » ?'; answer = 'Le mot est « ' + bare + ' ».'; break
         case 40: prompt = label; answer = text ? 'Ex. ' + text : 'Une phrase correcte avec « ' + bare + ' ».'; break
@@ -123,7 +127,7 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
         case 42: prompt = bare[0] + '…'; break
         case 48: break
       }
-      return <Line key={i} answer={key(answer)} long={[38,39,40].includes(id)}>{i+1}. {prompt}</Line>
+      return <Line key={i} answer={key(answer)} long={[38,39,40].includes(id)}><b className="fle-num">{i+1}.</b> {typeof prompt==='string' ? blankLines(prompt) : prompt}</Line>
     })}
   </>
 }

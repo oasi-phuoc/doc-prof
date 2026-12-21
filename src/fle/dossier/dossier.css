@@ -6,6 +6,10 @@
 .fle-dossier .fd-note { padding:4mm; background:#eff6fa; border-left:1.2mm solid #215783; white-space:pre-line; }
 .fle-dossier .fd-media { display:flex; align-items:center; gap:6mm; --fle-code:30mm; }
 .fle-dossier .fd-media img { width:54mm; height:46mm; }
+.fle-scenario .fd-note:has(.fd-writing-clock, .fd-reading-scene) { display:flex; align-items:center; gap:5mm; }
+.fle-scenario img.fd-reading-scene { flex:none; width:35mm; height:29mm; object-fit:contain; }
+.fle-scenario img.fd-writing-clock { flex:none; width:33mm; height:33mm; }
+.fle-scenario[data-step="PE"] .fd-key { white-space:pre-line; }
 .fle-dossier .fd-key { font-weight:700; color:#116052; }
 .fle-dossier .fd-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5mm 8mm; }
 .fle-dossier .fd-cards figure { border-bottom:.3mm solid #acc7d5; padding:2mm 0; justify-content:space-between; }
@@ -44,8 +48,6 @@
 .fle-dossier .fd-signs img { width:29mm; height:29mm; object-fit:contain; }
 .fle-dossier .fd-ban { position:relative; border:1.7mm solid #ae2837; border-radius:50%; }
 .fle-dossier .fd-ban::after { content:''; position:absolute; width:100%; border-top:1.7mm solid #ae2837; transform:rotate(-45deg); }
-.worksheet-sheet.is-fle-page:has(> .fle-edit) { position:relative; }
-.is-fle-page > .fle-edit { position:absolute; top:3mm; right:14mm; width:32px; height:32px; z-index:1; }
 .fle-dossier .fd-choices-list { display:flex; flex-wrap:wrap; gap:1mm 5mm; }
 .fle-dossier .fd-practice { display:grid; grid-template-columns:35% 1fr; align-items:center; gap:6mm; padding:2mm; border-bottom:.3mm solid #acc7d5; }
 .fle-dossier .fd-practice img { height:32mm; }
@@ -62,6 +64,16 @@
 .fle-dossier:is([data-step="PE"],[data-step="PO"]) { gap:3.5mm; }
 .fle-dossier[data-step="PE"] .fle-line { height:10mm; }
 .fle-dossier[data-step="PO"] .fd-media img { max-height:38mm; }
+.fle-activity.fle-dossier[data-step="PO"] { gap:3mm; line-height:1.3; font-size:12pt; }
+.fle-dossier[data-step="PO"] .fle-dossier-scene { grid-template-columns:39% 1fr; gap:4mm; }
+.fle-activity.fle-dossier[data-step="PO"] .fle-dossier-scene img { width:100%; height:43mm; object-fit:contain; }
+.fle-dossier[data-step="PO"] .fd-note { padding:2.5mm 3mm; }
+.fle-dossier[data-step="PO"] .fd-text { font-size:11.5pt; }
+.fle-dossier .fd-role { border-left:1.2mm solid var(--role-color); padding-left:3mm; }
+.fle-dossier .fd-role[data-letter="A"] { --role-color:#06665f; }
+.fle-dossier .fd-role[data-letter="B"] { --role-color:#974621; }
+.fle-dossier .fd-role h3 { color:var(--role-color); }
+.fle-dossier[data-step="PO"] .fle-line { height:9mm; }
 
 .fle-sheet-content .fle-dossier[data-step="lexique"]:has(.fd-cards) { height:100%; gap:4mm; }
 .fle-sheet-content [data-step="lexique"] .fd-cards {
@@ -74,18 +86,15 @@
 .fle-sheet-content [data-step="lexique"] .fd-cards :is(img,.fd-clue) { height:100%; max-height:52mm; min-height:0; }
 .fle-sheet-content [data-step="lexique"] .fd-cards figcaption { justify-content:center; text-align:center; }
 
-.fle-dossier .fd-definitions { display:grid; gap:3mm; }
-.fd-definitions section { display:flex; align-items:center; gap:5mm; padding-bottom:2mm; border-bottom:1px solid #ccd7e4; font-size:11.5pt; }
-.fle-dossier .fd-definitions img { flex:none; height:14mm; width:18mm; }
-.fle-dossier .fd-definitions h3 { margin:0; }
-
-/* Les définitions suivent la hauteur du texte, sans la grille d’images du lexique. */
-.fle-sheet-content .fd-definitions:has(> section:nth-child(8)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 6mm;
+/* Une ligne par mot, avec les trois colonnes alignées sur toutes les feuilles. */
+.fle-sheet-content .fle-dossier:has(.fd-definitions) { height:100%; }
+.fle-dossier .fd-definitions { display:grid; grid-auto-rows:1fr; flex:1; }
+.fd-definitions section {
+  display:grid; grid-template-columns:32mm minmax(0,1fr) minmax(0,1.65fr);
+  gap:5mm; align-items:center; border-bottom:1px solid #ccd7e4; font-size:13pt;
 }
-.fle-sheet-content .fd-definitions section { gap: 2.5mm; line-height: 1.3; }
-
+.fle-dossier .fd-definitions img { width:32mm; height:21mm; }
+.fle-dossier .fd-definitions h3 { margin:0; }
 .fle-dossier .fd-goals { padding-left: 6mm; list-style: disc; }
 .fle-dossier .fd-goals li { padding: 1.5mm 0 1.5mm 1mm; }
 .fle-dossier .fd-goals li::marker { color: #215783; }
@@ -102,8 +111,6 @@
 }
 .fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) { row-gap: 2mm; }
 .fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) :is(img,.fd-clue) { height: 21mm; }
-.fle-dossier .fd-definitions:has(> section:nth-child(13)) { row-gap: 2mm; }
-
 .fle-dossier .fd-lexicon-title { display:flex; align-items:center; justify-content:space-between; gap:3mm; --fle-code:20mm; }
 .fle-dossier .fd-lexicon-title .fle-listen a[aria-busy=true] > span::before { content:'…'; }
 .fle-dossier .fd-lexicon-title [role=alert] { font-size:10pt; }

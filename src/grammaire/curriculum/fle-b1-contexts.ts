@@ -1,0 +1,159 @@
+import { reprises } from '@/fle/grammaire/b1/reprises'
+import { programme } from '@/fle/b1/programme'
+import paths from '@/fle/grammar-paths.json'
+import { b1Banks } from '@/fle/grammaire/b1'
+import type { Situation, SituationBank } from '@/fle/grammaire/model'
+import type { GrammarBank, GrammarUnit } from './types'
+
+// La leçon et la bibliothèque utilisent les mêmes identifiants d’activité.
+const activities = new Map<string, SituationBank>()
+const grammar = paths['fle-b1-communication'].Grammaire
+for (const [topic, lesson] of Object.entries(programme)) {
+  lesson.points.forEach(([name], index) => {
+    const unit = topic.slice(4) + '-' + (index + 1)
+    const story = b1Banks.find((b) => b.unit === unit)
+    if (!story) throw Error('Notion B1 absente ' + unit)
+    for (const id of grammar[name]) activities.set(id, story)
+  })
+}
+
+function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, position: number): GrammarUnit {
+  const id = typeId + '-' + c.id.replaceAll('/', '-')
+  const source = { typeId, position, path: 'src/fle/grammaire/b1/index.ts', partition: c.id }
+  const base = { id, source, answers: [c.full], explanation: c.reason }
+  switch (kind) {
+    case 'transform':
+      return {
+        ...base,
+        kind,
+        prompt: c.source,
+        directive: c.change,
+        responseLines: 2,
+        ...(c.id.startsWith('b1-l01-1/') ? { cue: c.cue } : {}),
+      }
+    case 'correct': {
+      const start = c.gap.indexOf('…')
+      // Une réponse élidée peut être remplacée par un mot sans apostrophe.
+      const space = c.answer.endsWith('’') && !c.wrong.endsWith('’') ? ' ' : ''
+      return {
+        ...base,
+        kind,
+        prompt: c.gap.replace('…', c.wrong + space),
+        cue: c.cue,
+        responseLines: 2,
+        error: { segmentId: 'prompt', start, end: start + c.wrong.length, text: c.wrong },
+      }
+    }
+    case 'order': {
+      // Seul l’exercice des doubles pronoms utilise ces étiquettes.
+      const [subject, rest] = c.gap.split('…')
+      const tokens = [subject.trim(), ...c.answer.split(' '), rest.trim()].map((text, i) => ({
+        id: 'element-' + (i + 1),
+        text,
+        category: i === 1 || i === 2 ? ('pronom' as const) : ('verbe' as const),
+      }))
+      return { ...base, kind, tokenUnit: 'clause', showTokenCategories: false, prompt: c.source, tokens }
+    }
+    case 'completion': {
+      let prompt = c.gap.replace('…', '___')
+      let cue = c.cue
+      let choices = [c.answer, c.wrong, c.other]
+      if (typeId === 'gram-ex-k12-qcm-conj') {
+        cue = c.source + ' Réagis avec le subjonctif passé.'
+      } else if (typeId === 'gram-ex-pqp-qcm-conj') {
+        cue = c.cue + ' Mets « ' + c.hint + ' » au plus-que-parfait.'
+      } else if (typeId === 'gram-ex-accord-pp-qcm-verbe') {
+        cue = c.cue + ' Écris le participe de « ' + c.hint + ' ».'
+      } else if (typeId === 'gram-ex-j8-qcm-conj') {
+        cue = c.source + ' Reformule avec « ' + c.hint + ' » au conditionnel présent.'
+      } else if (typeId === 'gram-ex-double-aux-qcm-verbe') {
+        const direct = c.answer.startsWith('a ')
+        prompt = 'Dans « ' + c.full + ' », la construction est ___.'
+        cue = 'Le verbe a-t-il un objet direct ?'
+        choices = direct
+          ? ['transitive directe', 'intransitive', 'pronominale']
+          : ['intransitive', 'transitive directe', 'pronominale']
+      } else if (typeId === 'gram-ex-i8-qcm-verbe') {
+        // La réponse attendue dans cette banque est toute la proposition relative.
+        const [first, end] = prompt.split('___')
+        prompt = first + '___.'
+        choices = choices.map((v) => v + end.slice(0, -1))
+        cue = c.source
+      } else if (typeId === 'gram-ex-k6-qcm-verbe') {
+        cue =
+          'Oppose les deux faits. Commence le lien par « ' +
+          (c.answer.startsWith('alors') ? 'alors' : 'tandis') +
+          ' ».'
+      } else if (typeId === 'gram-ex-k2-qcm-verbe') {
+        cue = 'Indique ' + c.hint + '. Le mot commence par « ' + c.answer[0] + ' ».'
+      } else if (typeId === 'gram-ex-j6-qcm-verbe') {
+        cue = 'Utilise le passif au présent. ' + c.source
+      } else if (typeId === 'gram-ex-j10-qcm-conj') {
+        cue = 'Exprime un regret avec « devoir » au conditionnel passé.'
+      } else if (typeId === 'gram-ex-futur-anterieur-qcm-conj') {
+        cue = 'Mets « ' + c.hint + ' » au futur antérieur.'
+      } else if (typeId === 'gram-ex-k11-qcm-verbe') {
+        cue = 'Utilise « à », « de » ou « d’ ».'
+      } else if (typeId === 'gram-ex-k7-qcm-verbe') {
+        cue = 'Choisis entre « bien que », « même si » et « malgré ».'
+      }
+      return {
+        ...base,
+        kind,
+        cue,
+        prompt,
+        answers: [choices[0]],
+        options: choices.map((text, i) => ({ id: id + '-choix-' + (i + 1), text })),
+      }
+    }
+    default:
+      throw Error('Format B1 inconnu ' + typeId)
+  }
+}
+
+export function contextualB1(bank: GrammarBank): GrammarBank {
+  if (bank.level !== 'B1') return bank
+  const story = activities.get(bank.activityId)
+  if (!story) return bank
+  const kind = bank.units[0].kind
+  const additions: GrammarUnit[] =
+    bank.activityId === 'gram-ex-k11-curriculum-t'
+      ? reprises.map(({ prompt, answer, explanation }, position) => ({
+          id: bank.activityId + '-b1-reprise-1-' + (position + 1),
+          kind: 'transform',
+          prompt,
+          answers: [answer],
+          explanation,
+          responseLines: 2,
+          directive:
+            'Remplace le groupe avec « à » ou « de » par « y » ou « en ». Garde le reste de la phrase.',
+          source: {
+            typeId: bank.activityId,
+            position,
+            path: 'src/fle/grammaire/b1/reprises.ts',
+            partition: 'b1-reprises-1',
+          },
+        }))
+      : story.cases.map((c, i) => practice(bank.activityId, kind, c, i))
+  // Les trois séries « ce qui / ce que / ce dont » reprenaient les mêmes
+  // amorces, avec plusieurs élisions fautives. Les anciens tirages restent lisibles.
+  const replace = story.unit === 'b1-l13-2'
+  const instructions = { ...bank.instructions }
+  if (kind === 'transform' && !bank.activityId.includes('-progressive-'))
+    instructions.transform = 'Lis la phrase et la consigne. Réécris la phrase. Garde le sens.'
+  if (kind === 'correct' && story.unit !== 'b1-l02-2')
+    instructions.correct = 'Trouve l’erreur. Corrige-la. Écris la phrase complète.'
+  if (
+    kind === 'completion' &&
+    !['b1-l02-2', 'b1-l04-1', 'b1-l01-1', 'b1-l01-2', 'b1-l03-1'].includes(story.unit)
+  ) {
+    instructions.choice = 'Lis la situation. Choisis la bonne réponse.'
+    instructions.gap = 'Lis la situation. Complète la phrase.'
+  }
+  return {
+    ...bank,
+    revision: bank.revision + '-situations-b1-1',
+    instructions,
+    units: replace ? additions : [...bank.units, ...additions],
+  }
+}

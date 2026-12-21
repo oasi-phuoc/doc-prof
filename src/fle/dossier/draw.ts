@@ -29,7 +29,7 @@ export function drawContent(lesson: Course, face: Face) {
   }
   if (draw && (part === 'CE' || part === 'PO' || part === 'PE')) {
     // Avec les cartes, on renouvelle la réplique et les rôles dans la scène illustrée.
-    const illustrated = part === 'PO' && face.options.oralCards !== false && oralArt(unit)
+    const illustrated = part === 'PO' && oralArt(unit)
     const supports = illustrated ? undefined : bank?.supports(part).filter(s => s.id !== bank.firstSituation)
     if (bank && supports?.length && (!advanced || part === 'PO')) {
       const { id } = ordered(supports, draw)[0]

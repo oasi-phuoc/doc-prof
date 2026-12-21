@@ -2,8 +2,9 @@ const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const {load,root} = require('./gattegno-loader.cjs')
 const get = id => load(root+'/src/'+id)
-const {a1Readings} = get('fle/lectures/a1/index')
+const {a1Readings,illustratedReadings} = get('fle/lectures/a1/index')
 const {a1Choices} = get('fle/lectures/a1/choices')
+const {writingBank} = get('fle/ecriture/bank')
 const readings = Object.entries(a1Readings)
 const {redrawDossier} = get('fle/dossier/worksheet')
 const {selectionFor,comprehensionPicks,selectedFlePages}=get('components/generator/fle-selection')
@@ -13,7 +14,7 @@ const {defaultPage} = get('math/catalog')
 const {buildWorksheets} = get('math/generate')
 const {subthemes} = get('fle/dossier/debut')
 const domain = 'fle-a1'
-test('CE A1 · 25 lectures indépendantes, sans modifier les supports des autres compétences',()=>{
+test('CE A1 · 25 lectures et passage à la même situation écrite quand elle existe',()=>{
   for(const [unit] of readings){
     const topic = Object.keys(subthemes).find(t=>subthemes[t].includes(unit))
     const exerciseType = fleTypes.find(t=>t.topic===topic && unitFor(t)===unit).id
@@ -30,7 +31,11 @@ test('CE A1 · 25 lectures indépendantes, sans modifier les supports des autres
     const sheets=buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
     assert.equal(sheets.length,25)
     assert.equal(new Set(sheets.map(s=>s.items[0].flePage.dossier.options.scenario)).size,25)
-    for(const id of ['PO','PE'])assert.ok(generate([{id}])[0].fleDossier.scenario<20)
+    assert.equal(generate([{id:'PO'}])[0].fleDossier.scenario,undefined,unit)
+    assert.equal(generate([{id:'PO',scenario:4}])[0].fleDossier.scenario,4,unit)
+    const pe = generate([{id:'PE'}])[0].fleDossier
+    assert.equal(pe.scenario,writingBank(unit) ? 24 : 4)
+    assert.equal(pe.advanced,true)
     const seen = new Set()
     for(let seed=0;seed<60;seed++){
       const next=redrawDossier(pages[1].fleDossier,seed,2,undefined,unit)
@@ -67,7 +72,7 @@ test('CE A1 · déceler les reprises de scénario même si les noms et les nombr
 })
 
 test('CE A1 · chaque image reste associée à son choix, quel que soit l’ordre des réponses',()=>{
-  for(const [,bank] of readings) for(const row of bank) {
+  for(const bank of Object.values(illustratedReadings)) for(const row of bank) {
     for(const [prompt,,...values] of row.slice(3)) {
       const choices=values.map((text,i)=>({text,correct:i===0}))
       const images=a1Choices(prompt,choices)
@@ -106,7 +111,7 @@ test('CE A1 · les scènes du récit restent distinctes des cartes de mots et de
     ['Comment est le parapluie retrouvé ?', 'parapluie-jaune'],
   ])
   const {lecturesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const [,bank] of readings) for(const row of bank) {
+  for(const bank of Object.values(illustratedReadings)) for(const row of bank) {
     for(const [prompt,,...values] of row.slice(3)) {
       const file=situations.get(prompt)
       if(!file) continue
@@ -121,4 +126,69 @@ test('CE A1 · les scènes du récit restent distinctes des cartes de mots et de
     }
   }
   assert.deepEqual([...situations.keys()],[])
+})
+
+test('CE A1 · les descriptions restent dans les réglages, même après un changement de niveau',()=>{
+  const {plannedIllustrations}=get('fle/lectures/a1/index')
+  const {ScenarioFields}=get('fle/scenarios/ScenarioFields')
+  const {ScenarioPage}=get('fle/scenarios/ScenarioPage')
+  const {createElement:h}=require('react')
+  const {renderToStaticMarkup:html}=require('react-dom/server')
+  for(const [unit] of readings) {
+    const plans=plannedIllustrations(unit)
+    if(!plans) continue
+    for(const [scenario,plan] of plans.entries()) for(const advanced of [false,true]) {
+      const options={part:'CE',scenario,advanced}
+      const form=html(h(ScenarioFields,{unit,level:'A1',options,update:()=>{}}))
+      assert.ok(form.includes(plan.description),plan.lecture[0])
+      const face={unit,part:'CE',options}
+      for(const correction of [false,true]) {
+        const sheet=html(h(ScenarioPage,{face,level:'A1',correction}))
+        assert.ok(!sheet.includes(plan.description))
+        assert.doesNotMatch(sheet,/<img |qcm_image/)
+        assert.ok(sheet.includes(plan.lecture[0]))
+        assert.equal((sheet.match(/class="fq-question"/g)??[]).length,5)
+      }
+    }
+  }
+})
+
+test('CE A1 · une illustration WebP individuelle par situation, commune aux deux niveaux et au corrigé',()=>{
+  const {readingScene}=get('fle/lectures/a1/readingScene')
+  const {ScenarioPage}=get('fle/scenarios/ScenarioPage')
+  const {createElement:h}=require('react')
+  const {renderToStaticMarkup:html}=require('react-dom/server')
+  const hashes=new Set()
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
+    for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
+      const [src,alt]=readingScene(title)
+      assert.match(src,/^\/lib\/images\/.+\.webp$/)
+      assert.ok(alt.length>15,title)
+      const file=require('node:fs').readFileSync(root+'/public'+src)
+      assert.equal(file.toString('ascii',8,12),'WEBP',title)
+      const hash=require('node:crypto').createHash('sha256').update(file).digest('hex')
+      assert.ok(!hashes.has(hash),title)
+      hashes.add(hash)
+      for(const advanced of [false,true]) for(const correction of [false,true]) {
+        const face={unit,part:'CE',options:{scenario,advanced}}
+        const page=html(h(ScenarioPage,{face,level:'A1',correction}))
+        assert.equal(page.split('class="fd-reading-scene"').length-1,1,title)
+        assert.ok(page.includes(src) && page.includes(advanced ? advancedText : easy),title)
+        assert.equal(page.includes('fd-key'),correction,title)
+      }
+    }
+  }
+})
+
+test('CE A1.6 et A1.7 · le premier QCM montre trois images, repères ou panneaux',()=>{
+  const {a1Visuals}=get('fle/lectures/a1/choices')
+  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
+    for(const [title,,,[prompt,,...values]] of illustratedReadings[unit]) {
+      const {kind,images}=a1Visuals(prompt,values)
+      assert.notEqual(kind,'bulle',title)
+      assert.notEqual(kind,'mot',title)
+      assert.equal(new Set(images).size,3,title)
+      for(const image of images) assert.match(image,/\.webp$/,title)
+    }
+  }
 })

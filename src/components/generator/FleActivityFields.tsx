@@ -98,11 +98,11 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     <SelectBox label="Type d’exercice" value={item.id} onChange={id=>change(types.find(o=>o.id === id))}>
       {types.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}
     </SelectBox>
-    {settings && settings.scenario!=null && ['CE','PO','PE'].includes(settings.part) &&
+    {settings && (settings.part==='PO' || settings.scenario!=null && ['CE','PE'].includes(settings.part)) &&
       <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
     {settings && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} update={configure}/>}
-    {settings && lesson === 'B1' && item.id === 'roles' &&
-      <CardOptions lesson={lesson} unit={activity.topic} options={settings} update={configure}/>}
+    {settings && lesson === 'B1' && settings.part === 'PO' &&
+      <CardOptions lesson={lesson} unit={activity.topic} options={settings}/>}
     {selectedActivity?.use === 'rappel' && <p>Rappel des mots utiles pour décrire une douleur.</p>}
     {selectedActivity?.source.startsWith('vie-scolaire-') && <p>{selectedActivity.type.description}</p>}
     {selectedActivity?.use === 'adaptation' && (selectedActivity.type.id.includes('-co-') ||

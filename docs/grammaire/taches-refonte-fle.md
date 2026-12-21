@@ -2,9 +2,34 @@
 
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Priorité** — Contrôler les supports à imprimer et vérifier les écoutes en classe.
+**Grammaire clôturée** · Les lots 1 à 4 sont intégrés en A1, A2 et B1. Le lot 5 a été retiré du plan. Aucune séance de validation en classe n’est comptabilisée.
+
+**Priorité** · Reprendre les banques de [compréhension écrite A1 et A2](lectures-fle.md).
 
 Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
+
+## Compréhension écrite · A1 et A2
+
+Le [tableau des 48 leçons](lectures-fle.md) distingue les banques dédiées des situations qui suivent encore des modèles communs. Les lectures de base des dossiers restent disponibles.
+
+- [x] Recenser les 136 sous-thèmes du générateur. Au moment de la clôture de la grammaire, 19 ont une banque dédiée, soit 475 situations et 950 textes en deux versions.
+- [x] **A1.2 · La situation familiale** · 25 situations, 50 textes et 175 questions corrigées. Les trois premières situations prolongent les écoutes sur Sonia et Nathalie et le dialogue de Lina au guichet. Le contrôle A4 couvre 300 pages avec les deux niveaux, les trois présentations disponibles (mixte, QCM texte et phrase), les fiches élèves et les corrigés.
+- [x] **A1.2 · La famille élargie** · 25 situations, 50 textes et 175 questions corrigées. Les deux premières lectures prolongent le message de Nina sur les courses et le dialogue de Mila sur son arbre de famille. Le contrôle A4 couvre 300 pages avec les fiches et leurs corrigés. Les deux nouvelles banques de lecture ont leurs propres textes. Les productions écrites indépendantes conservent leurs documents et consignes.
+- [ ] **Images A1.2** · 50 emplacements réservés aux deux nouvelles banques. [Descriptions des scènes à illustrer](lectures-fle.md#illustrations-en-attente). La génération des images est reportée. Les descriptions sont visibles dans les paramètres et restent hors des fiches.
+- [x] **A1.3 · Le portrait physique** · 25 situations, 50 textes et 175 questions corrigées. Les deux premières lectures reprennent les indices de l’écoute sur la copine de Nathan et du dialogue avec Alex à la gare de Martigny. Contrôle A4 des 300 pages élèves et corrigés, dans les trois présentations et aux deux niveaux.
+- [ ] **Images A1.3** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) disponibles dans les paramètres. Les illustrations restent à produire.
+- [x] **A1.5 · Les invitations** · 25 situations illustrées en Suisse, 50 textes, 175 questions corrigées en QCM texte, QCM image et phrase. Les deux premières lectures prolongent la réservation de Sami et la réponse à Maud. Les 25 situations suivent l’ordre des productions écrites. Contrôle A4 de 400 pages, fiches et corrigés compris.
+- [x] **A1.5 · Le buffet** · 25 situations illustrées en Suisse, 50 textes et 175 questions corrigées en QCM texte, QCM image et phrase. Les deux premières lectures prolongent les écoutes sur les pizzas et le goûter aux pommes. Les élèves répartissent les tâches, choisissent des aliments et vérifient les quantités. Contrôle A4 de 400 pages, fiches et corrigés compris.
+- [x] **A1.6 · L’adresse** · 25 situations illustrées, 50 textes et 175 questions corrigées en QCM texte, QCM image et phrase. Les premières lectures prolongent les écoutes sur la rue Baudelaire et le retour au service après-vente. Contrôle de 400 pages A4, fiches et corrigés compris.
+- [x] **A1.6 · Les types de logement** · 25 situations illustrées, 50 textes et 175 questions corrigées en QCM texte, QCM image et phrase. Les élèves comparent des offres, préparent une visite et vérifient les frais. Les premiers textes reprennent le lit du studio et la porte du troisième étage. Contrôle de 400 pages A4, fiches et corrigés compris.
+- [x] **A1.6 · Les pièces et l’extérieur** · 25 situations illustrées, 50 textes et 175 questions corrigées en QCM texte, QCM image et phrase. Les premières lectures reprennent le balcon de la cuisine et les meubles manquants. Les suivantes travaillent les indications de lieu et les articles définis. Contrôle de 400 pages A4, fiches et corrigés compris.
+- [x] **A1.7 · Les appareils de la maison** · 25 situations illustrées, 50 textes et 175 questions corrigées en QCM texte, QCM image et phrase. Les textes prolongent les écoutes sur Allô Paul et la machine à café. Ils travaillent « pouvoir » suivi de l’infinitif. Contrôle de 400 pages A4, fiches et corrigés compris.
+- [x] **A1.7 · Les réparateurs** · 25 situations illustrées, 50 textes et 175 questions corrigées en QCM texte, QCM image et phrase. Les visites du serrurier et du technicien reprennent les écoutes. Les situations suivantes travaillent « venir » au présent, les métiers et les horaires. Contrôle de 400 pages A4, fiches et corrigés compris.
+- [x] **A1.7 · Les pannes et les problèmes domestiques** · 25 situations illustrées, 50 textes et 175 questions corrigées en QCM texte, QCM image et phrase. Les locataires hiérarchisent deux pannes, suivent la coupure de la rue du Jura et prennent rendez-vous au présent. Contrôle de 400 pages A4, fiches et corrigés compris.
+- [ ] **[A1](lectures-fle.md#a1)** · 66 sous-thèmes à reprendre sur 81. La suite après A1.7 est A1.8, avec cinq sous-thèmes sur la vie en commun. A1.4 reste aussi à reprendre pour les dates, les saisons et l’heure.
+- [ ] **[A2](lectures-fle.md#a2)** · 40 sous-thèmes à reprendre sur 55. Les quinze banques d’A2.1 à A2.4 sont en place. Commencer en A2.5 par *Le reportage au marché* et *L’exposition déplacée*.
+
+Pour chaque sous-thème, rédiger 25 situations du quotidien en Suisse avec deux textes par situation. Varier les intentions, les interlocuteurs et les supports. Prévoir cinq questions en langage facile à lire et à comprendre (FALC), puis deux questions supplémentaires sur les informations de la version avancée. Vérifier le corrigé, les QCM texte et image, les réponses en phrase, le tirage et l’impression. [Charte des illustrations](charte-images-fle.md)
 
 ## Grammaire · Lot 1
 
@@ -32,7 +57,6 @@ Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. L
 - [x] Contrôler les réponses, les choix, les tirages et les anciennes sélections avec `node scripts/test-fle-grammaire-situations.cjs`.
 - [x] Vérifier les 81 parcours A1 et les 55 parcours A2 avec `node scripts/test-fle-parcours.cjs A1` et `node scripts/test-fle-parcours.cjs A2`.
 - [x] Contrôler l’impression A4 avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage initial du lot 1 couvrait 472 pages, fiches élèves et corrigés compris. Aucun débordement ni image manquante. Le nombre de pages du PDF est conforme.
-- [ ] Tester une séance de chaque niveau en classe. Noter les autres réponses pertinentes et les consignes à simplifier.
 
 ## Grammaire · Lot 2
 
@@ -47,7 +71,6 @@ Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. L
 - [x] Vérifier avec `node scripts/test-fle-grammaire-situations.cjs` les phrases et contextes normalisés, les paires proches, les corrigés, le renouvellement et les anciennes sélections. Dans le catalogue, comparer les éléments à associer ou à remettre en ordre quand la consigne est commune.
 - [x] Contrôler les 15 mots de départ et les exemples G11 et G12 avec `node scripts/documenter-parcours-fle-a1.cjs`.
 - [x] Contrôler les fiches élèves et les corrigés dans Chromium avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage 27 couvre **4 826 pages A1** et 348 pages témoins A2 et B1. Le format A4, les limites de page, le chargement des illustrations et le nombre de pages PDF sont conformes sur ce tirage.
-- [ ] Faire relire en classe les consignes en langage simple et les situations. Noter la banque et le numéro du cas quand une autre réponse est possible. Les contrôles automatiques signalent des ressemblances de forme. L’enseignant valide le sens et le niveau du vocabulaire.
 
 ## Grammaire · Lot 3
 
@@ -64,9 +87,25 @@ Pour essayer, ouvre **FLE → A2 → Grammaire**. Dans **Organiser un déménage
 - [x] Vérifier les phrases, les indices, les transformations, les modèles, la sélection et la réouverture avec `node scripts/test-fle-grammaire-situations.cjs`. Les contrôles couvrent notamment les élisions, les noms composés, les durées et le sens des comparaisons.
 - [x] Vérifier les 55 parcours avec `node scripts/test-fle-parcours.cjs A2` et les exemples G11, G12 et G14 avec `node scripts/documenter-parcours-fle-a2.cjs`.
 - [x] Contrôler le tirage 27 avec `FLE_LEVEL=A2 node scripts/audit-impression-fle.cjs --situations --pdf`. Sur les **3 300 pages A4** des fiches et corrigés, aucun débordement, aucune illustration manquante et aucun écart de pagination PDF détectés.
-- [ ] **À relire en classe** · Les contrôles de proximité signalent les formulations proches. Ils ne valident ni le sens ni le niveau de langue. Relever les autres réponses acceptables et les mots à simplifier dans les consignes FALC. Noter le sous-thème et l’identifiant de la situation.
 
-**Suite du plan** · Lot 4 pour les 55 banques B1, puis lot 5 pour les essais en classe.
+## Grammaire · Lot 4
+
+**B1 · 15 leçons, 22 notions et 1 100 situations pour les fiches de règle.** Les deux séries de B1.1 restent en place. Les 20 autres notions ont chacune 50 situations nouvelles. Une fiche fait choisir une forme, transformer une phrase et rédiger une réponse dans trois situations distinctes. Le corrigé justifie les deux premières réponses. Pour la troisième, il présente un exemple et un critère pour accepter une autre formulation.
+
+Dans **FLE B1 → Grammaire**, essayer **La règle en situation**. En B1.3, raconter ce qui se passera après une étape du voyage. En B1.9, rapporter un appel au cabinet. En B1.13, distinguer ce que la radio annonce de ce qui reste incertain. Pour changer de situation, régénérer la fiche. Les mêmes activités complémentaires sont accessibles depuis la leçon et depuis la bibliothèque.
+
+| Accès | Résultat | Suivi |
+| --- | --- | --- |
+| [Fiches de règle](../../src/fle/grammaire/b1) | 22 séries de 50 cas | Les trois activités partagent la banque de la notion. Chaque cas est compté une fois. Les anciennes fiches sans numéro de révision conservent leur exercice initial. |
+| [Catalogue](exercices-b1-par-notion.md) | 55 banques et 75 présentations | 15 banques de 100 entrées et 37 de 110. Les trois banques de relatifs neutres ont chacune 50 entrées réécrites. Les anciennes formulations restent accessibles avec leur révision d’origine. |
+| [Complément avec y ou en](../../src/fle/grammaire/b1/reprises.ts) | 50 nouveaux cas intégrés à la banque de transformation B1.2 | Les reprises portent sur des noms. La série de règle travaille les prépositions devant un infinitif. |
+
+Le catalogue contient **5 720 entrées** au total, contre 3 150 auparavant. Un cas peut servir à compléter, ordonner, transformer ou corriger. Les entrées de ces banques ne s’additionnent donc pas pour compter les scénarios. Deux banques progressives reprenaient chacune 25 contextes en deux versions. Les 50 cas ajoutés à chacune apportent de nouveaux objectifs professionnels ou de nouvelles habitudes quotidiennes.
+
+- [x] Contrôler les énoncés normalisés, les formes proposées, les cas proches, la présence des explications et les critères de production avec `scripts/test-fle-grammaire-situations.cjs`.
+- [x] Vérifier les 55 rattachements, les tirages de 1 et 50 questions, le renouvellement, les anciennes révisions et les sauts de page avec `scripts/test-fle-b1.cjs`.
+- [x] Reproduire le tableau et les exemples avec `node scripts/documenter-parcours-fle-b1.cjs --check`.
+- [x] Vérifier la pagination commune des fiches et corrigés avec `FLE_LEVEL=B1 node scripts/audit-impression-fle.cjs --situations --pdf`. Le [bilan d’impression](impression-fle.md#grammaire-b1) distingue les tirages testés des autres combinaisons possibles.
 
 ## A1 · Dossiers par sous-thème
 
@@ -177,5 +216,6 @@ Le [bilan de l’impression A4](impression-fle.md) détaille le contrôle des fi
 
 - [x] Donner à chaque leçon un guide de 90 minutes, quatre cartes WebP avec audio, deux expressions, des activités de grammaire et une situation de communication.
 - [x] Rattacher les 55 banques et les 13 fiches à leurs 22 notions. Conserver les identifiants d’origine.
+- [x] Enrichir la grammaire et rendre les 22 fiches de règle renouvelables. [Bilan du lot 4](#grammaire--lot-4)
 - [x] Répartir les 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites. Vérifier la génération de chaque support et l’accès à la bibliothèque générale.
 - [ ] Faire valider la progression et les supports en classe. Contrôler chaque piste à l’oreille et vérifier que la durée correspond au groupe.

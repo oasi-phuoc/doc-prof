@@ -61,7 +61,7 @@ export function generateFle(page: PageConfig, seed: number): {
   const b1 = activity?.lesson === 'B1' && lessonB1(activity.topic)
   if (b1 && settings && (settings.part === 'PO' ||
       settings.scenario != null && (settings.part === 'CE' || settings.part === 'PE'))) {
-    const steps = withRoleCards([{part:settings.part, index:0, count:1}], settings)
+    const steps = withRoleCards([{part:settings.part, index:0, count:1}])
     const items = steps.map<MathItem>(step => ({
       layout:'theory', answer:'', noPoints:true, prompt:b1.title,
       flePage:{typeId:activity.id, variant:seed, dossier:{
@@ -73,7 +73,7 @@ export function generateFle(page: PageConfig, seed: number): {
   }
   if (activity?.kind === 'b1') {
     const point = activity.part === 'point' && settings?.part === 'grammaire' && settings.grammarRevision
-      ? { part: settings.part, unit:'b1-l01-' + (activity.index + 1), options:settings, index:0, count:1 }
+      ? { part: settings.part, unit:activity.topic.slice(4)+'-' + (activity.index + 1), options:settings, index:0, count:1 }
       : undefined
     return { title: activity.label, instruction: '', items: [{
       layout: 'theory', answer: '', noPoints: true, prompt: activity.label,
@@ -87,7 +87,7 @@ export function generateFle(page: PageConfig, seed: number): {
     const items = dossierSteps(activity.lesson, unit, options).map<MathItem>(step => ({
       layout: 'theory', noPoints: true, answer: '', prompt: title,
       flePage: { typeId: activity.id, variant: seed, dossier: {
-        ...step, unit, options: options.grammarRevision
+        ...step, unit, options: options.training?.sequence || options.grammarRevision
           ? { ...options, draw: options.draws?.[stepId(step)] ?? options.draw ?? options.group ?? seed }
           : options.draws ? { ...options, draw: options.draws[stepId(step)] ?? options.draw } : options,
       } },

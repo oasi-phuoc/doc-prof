@@ -6,6 +6,9 @@ export type Training = {
   help?: 'guide' | 'progressif' | 'autonome'
   preset?: string
   ids?: number[]
+  quantity?: number
+  proposals?: 'colors' | 'plain' | 'none'
+  reconstruction?: 'puzzle' | 'slashes'
 }
 export type Session = { stage: number, tasks: { id: number, batch: number }[] }
 
@@ -22,7 +25,7 @@ const grammar = [
   ['Je vérifie', 'Complète de mémoire. Plusieurs réponses sont parfois possibles.', 'Fais le point sur tes progrès.'],
 ]
 const vocabulary = [
-  ['Je découvre', 'Observe chaque image et dis le mot.', 'Lis chaque mot à voix haute.', 'Répète les syllabes ou les groupes de mots.', 'Entoure toutes les lettres demandées.', 'Recopie les mots sous les images.'],
+  ['Je découvre', 'Observe chaque image et dis le mot.', 'Lis chaque mot à voix haute.', 'Répète les syllabes.', 'Entoure toutes les lettres demandées.', 'Recopie les mots sous les images.'],
   ['Je reconnais', 'Numérote les images à partir de la liste.', 'Relie chaque mot à son image.', 'Entoure le mot qui correspond à l’image.', 'Écoute le professeur et écris la lettre de la bonne image.', 'Le mot correspond-il à l’image ? Entoure vrai ou faux.'],
   ['Je comprends', 'Retrouve le mot à partir de sa définition.', 'Qui suis-je ? Lis les indices et écris le mot.', 'Barre le mot qui ne commence pas par la même lettre que les autres.', 'Classe les mots selon leur première lettre, voyelle ou consonne.', 'Associe chaque mot à son indice.'],
   ['Je construis', 'Relie chaque début à la bonne fin.', 'Remets les syllabes ou les groupes dans l’ordre.', 'Retrouve la partie manquante.', 'Remets les lettres dans l’ordre.', 'Sépare les mots attachés.'],

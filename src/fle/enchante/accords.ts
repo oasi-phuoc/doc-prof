@@ -1,3 +1,4 @@
+import { flePicture } from '../vocabulaire/dessins'
 /** Le nom du pays et le mot enregistré accompagnent l’image. Les formes suivent « il est » et « elle est ». */
 export type Accord = 'nationalites' | 'metiers'
 export const accordTitles = { nationalites: 'Les nationalités', metiers: 'Les métiers' } as const
@@ -122,7 +123,7 @@ export function accordEntries(accord: Accord) {
   const group = accord === 'nationalites' ? 'pays' : 'metiers'
   return (accord === 'nationalites' ? countries : jobs).map(([file, word, masculine, feminine]) => ({
     group, word, masculine, feminine,
-    image: `/lib/images/vocabulaire/${group}/${file}.webp`,
+    image: flePicture(`/lib/images/vocabulaire/${group}/${file}.webp`),
     audio: `/lib/audio/vocabulaire/${group}/${file}.mp3`,
     sentence: `Il est ${masculine}.`, secondSentence: `Elle est ${feminine}.`,
   }))

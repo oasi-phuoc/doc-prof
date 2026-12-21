@@ -2,7 +2,7 @@ import type { WorksheetBlock } from '@/math/types'
 
 /** Capacité commune au sujet et au corrigé, avec les explications et les illustrations.
  * Le premier feuillet réserve la place de l’en-tête et de la consigne. */
-function grammarCapacity(block: WorksheetBlock, first: boolean) {
+function grammarCapacity(block: WorksheetBlock, first: boolean, b1: boolean) {
   const units = block.items.map(item => item.grammar?.unit)
   const unit = units[0]
   if (!unit) return Infinity
@@ -11,6 +11,8 @@ function grammarCapacity(block: WorksheetBlock, first: boolean) {
   switch (unit.kind) {
     case 'reading': return first ? 2 : 3
     case 'completion': {
+      // Les énoncés B1 incluent souvent deux faits, trois choix et leur justification.
+      if (b1 && block.items[0].grammar?.presentation === 'choice') return 2
       const detailed = block.instruction.includes('\n') || units.some(u => u?.prompt.includes('\n'))
       return illustrated ? 2 : contextual || detailed ? 3 : 6
     }
@@ -24,11 +26,11 @@ function grammarCapacity(block: WorksheetBlock, first: boolean) {
 
 /** Les sauts manuels restent prioritaires. Un support de lecture ne compte pas
  * comme question et sera repris au début des pages suivantes. */
-export function fleGrammarCuts(block: WorksheetBlock, manual: number[]) {
+export function fleGrammarCuts(block: WorksheetBlock, manual: number[], b1 = false) {
   if (!block.exerciseType.startsWith('gram-ex-') && !/^fle-a[12]-l\d+-(?:\d+-drill|ce)$/.test(block.exerciseType)) return manual
   const cuts: number[] = []
-  const first = grammarCapacity(block, true)
-  const following = grammarCapacity(block, false)
+  const first = grammarCapacity(block, true, b1)
+  const following = grammarCapacity(block, false, b1)
   let count = 0
   for (const [i, item] of block.items.entries()) {
     if (item.grammar?.readingPart?.kind === 'support') continue

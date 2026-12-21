@@ -2,7 +2,7 @@ import type { Lesson } from '../dossier/debut'
 import { ordered } from '../dossier/worksheet'
 import { situationBanks } from '../grammaire/banks'
 import type { SituationBank } from '../grammaire/model'
-import { objectives } from './plan'
+import { objectives, grammarSizes as sizes } from './plan'
 import { Line, mix, type ExerciseProps } from './Exercices'
 
 function compare(text:string, other:string, correction:boolean) {
@@ -19,25 +19,25 @@ function complete(q:string,a:string) {
 }
 // Les cinq premiers cas sont réservés à la fiche courte. Un format garde
 // sa position même quand le professeur ne sélectionne qu'une partie du parcours.
-const sizes = [3,3,3,3,3,3,3,3,3,2,1,1,3,1,3,3,1]
 export function trainingCases(bank: SituationBank, draw: number, id: number) {
   const start = 5 + sizes.slice(0,id-1).reduce((total,n) => total+n,0)
   return ordered(bank.cases,draw).slice(start,start+sizes[id-1])
 }
 
-export function Grammar({id, correction, draw, hints, chapter, unit, revision}: ExerciseProps & {chapter:Lesson,unit:string,revision?:1}) {
+export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity}: ExerciseProps & {chapter:Lesson,unit:string,revision?:1,quantity?:number}) {
   const { goal, changes: models } = objectives.get(unit)!
   const bank = revision && situationBanks.get(unit)
-  const cases = bank && trainingCases(bank,draw,id)
-  const changes = cases ? cases.map(c => [c.source, c.change, c.full]) : ordered(models,draw)
+  const cases = bank && trainingCases(bank,draw,id).slice(0,quantity)
+  const changes = cases ? cases.map(c => [c.source, c.change, c.full]) : ordered(models,draw).slice(0,id===10 ? quantity : undefined)
   const key = (text:string) => correction ? text : undefined
   const rows = ordered(chapter.exercises,draw)
   const forms = (list:typeof rows) => <div className="ft-model">
     {mix([...new Set(list.map(r => r[1]))],draw+id).join('　·　')}
   </div>
   const half = Math.floor(rows.length/2)
-  const list: typeof rows = cases ? cases.map(c => [c.prompt,c.answer,c.wrong])
+  const rowsForExercise: typeof rows = cases ? cases.map(c => [c.prompt,c.answer,c.wrong])
     : [1,3,6,8].includes(id) ? rows.slice(0,half) : [2,4,7,9].includes(id) ? rows.slice(half) : rows
+  const list = rowsForExercise.slice(0,quantity)
   if (id === 1) return <><div className="ft-model">{bank ? bank.rule : chapter.rule}</div>
     {list.map(([q,a],i) => <Line key={i}>{cases?.[i].full ?? complete(q,a)}</Line>)}</>
   if (id === 10) return <>
@@ -55,7 +55,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision}: 
     <p>{bank.action}</p>
     {cases.map(c => <Line key={c.id} long answer={key('Exemple · '+c.full)}>{c.cue}</Line>)}
   </>
-  if (id === 13) return <>{ordered(chapter.phrases,draw).slice(0,3).map(([q,a],i) =>
+  if (id === 13) return <>{ordered(chapter.phrases,draw).slice(0,quantity ?? 3).map(([q,a],i) =>
     <Line key={i} long answer={key(a)}>{q}</Line>)}</>
   if (id === 14) return <><p>{cases?.[0].production ?? chapter.transfer}</p>{correction ?
     <div className="ft-model">Exemple · {cases?.[0].full ?? chapter.model}</div> : <><Line/><Line/><Line/><Line/></>}</>
@@ -82,9 +82,9 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision}: 
           {good ? sentence : complete(item?.gap ?? q,b + space)}{q.match(cuePattern)?.[0]}</Line>
         case 6: return <Line key={i} long answer={key(sentence)}>{mix(sentence.split(' '),i+draw).join(' / ')}</Line>
         case 8: return <Line key={i} long answer={key(sentence)}>{q.split('…')[0]}<b>{b}</b>{space}{q.split('…')[1]}</Line>
-        case 9: return <Line key={i} long answer={key(sentence)}>{i+1}.</Line>
+        case 9: return <Line key={i} long answer={key(sentence)}/>
         case 15: return <Line key={i} long answer={key(sentence)}>{sentence}</Line>
-        default: return <Line key={i} answer={key(a)}>{q.replace('…','________')}</Line>
+        default: return <Line key={i} answer={key(a)}><span>{q.split('…')[0]}<span className="fle-blank"/>{q.split('…')[1]}</span></Line>
       }
     })}
   </>

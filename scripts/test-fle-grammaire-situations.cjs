@@ -133,14 +133,15 @@ test('Les fiches et les 17 activités ne se donnent pas les réponses', () => {
   }
 })
 
-test('B1.1 · une réponse guidée, une transformation et une production avec modèle', () => {
-  const points = fleTypes.filter(t => t.topic === 'fle-b1-l01' && t.part === 'point')
-  assert.equal(points.length,2)
+test('B1 · les 22 notions, une réponse guidée, une transformation et une production avec modèle', () => {
+  const points = fleTypes.filter(t => t.topic.startsWith('fle-b1-') && t.part === 'point')
+  assert.equal(points.length,22)
   for (const activity of points) {
     const page = { topic:activity.topic, exerciseType:activity.id }
     const options = fleMenu(activity,page).current.options
     const { dossier, variant } = generateFle({...page, fleDossier:options},11).items[0].flePage
     const bank = situationBanks.get(dossier.unit)
+    assert.equal(bank.cases.length,50)
     const props = {activity, draw:variant}
     const student = render(LessonPage,props,false)
     const key = render(LessonPage,props,true)
@@ -148,6 +149,10 @@ test('B1.1 · une réponse guidée, une transformation et une production avec mo
       const c = ordered(bank.cases,variant)[i]
       assert.ok(student.includes(c.id) && !student.includes(c.full) && key.includes(c.full), c.id)
     }
+    const brief=get('grammaire/b1/reemploi').reuse(ordered(bank.cases,variant)[4])
+    assert.ok(student.includes(brief.support) && key.includes(brief.criterion))
+    const second=render(LessonPage,{activity,draw:variant+1},false)
+    assert.notEqual(second,student)
     assert.doesNotMatch(render(LessonPage,{activity},false),/data-case=/)
   }
 })

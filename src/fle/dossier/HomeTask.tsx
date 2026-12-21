@@ -46,7 +46,7 @@ export function HomeTask({unit, correction}: TaskProps) {
         <section>E　– Merci pour l’adresse. Mardi à 14 h, c’est possible ?</section>
         <section>F　– Je note le problème de chauffage. Quelle est votre adresse ?</section>
       </div>
-      <p>Ordre　{correction ? <b className="fd-key">D → C → F → A → E → B</b> : 'D → ___ → ___ → ___ → ___ → ___'}</p>
+      <p>Ordre　{correction ? <b className="fd-key">D → C → F → A → E → B</b> : <>D{Array.from({length:5},(_,i)=><span key={i}> → <span className="fle-blank" style={{minWidth:'2em'}}/></span>)}</>}</p>
       <Answers correction={correction} rows={[
         ['Quel appareil faut-il réparer et dans quelle pièce ?', 'Le radiateur de la chambre.'],
         ['Écris le lieu, le jour et l’heure dans ton agenda.', 'Rue des Fleurs 3 à Sion, mardi à 14 h.'],

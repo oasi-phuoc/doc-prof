@@ -4,7 +4,8 @@ const fs = require('node:fs')
 const {createHash} = require('node:crypto')
 const {root,load} = require('./gattegno-loader.cjs')
 const get = name => load(root+'/src/fle/'+name)
-const {lectures, formats} = get('lectures/bank')
+const {plannedIllustrations} = get('lectures/a1/index')
+const {lectures, readingFormats} = get('lectures/bank')
 const {scenePool} = get('comprehension/scenarios')
 const {picked} = get('comprehension/questions')
 const {FleQuestions} = get('comprehension/QuestionList')
@@ -40,13 +41,24 @@ function similarity(a,b) {
 }
 
 for (const [unit,bank] of Object.entries(lectures)) {
-  test(unit+' · 25 situations, 50 documents, trois formats par question',()=>{
+  const plans = plannedIllustrations(unit)
+  const modes = readingFormats(unit)
+  test(unit+' · 25 situations, 50 documents, '+modes.length+' formats par question',()=>{
+    assert.deepEqual(modes,plans ? ['qcm_texte','lignes'] : ['qcm_texte','qcm_image','lignes'])
+    if(plans) {
+      assert.equal(plans.length,bank.length)
+      assert.equal(new Set(plans.map(p=>p.description)).size,bank.length)
+    }
     assert.equal(bank.length,25)
     assert.equal(new Set(bank.map(d=>d[0])).size,25)
     const prompts = bank.flatMap(d=>d.slice(3).map(([q])=>q))
     assert.equal(new Set(prompts).size,prompts.length,'Question répétée dans '+unit)
     const texts = []
     for (const [index,[title,easy,hard]] of bank.entries()) {
+      if(plans) {
+        assert.equal(plans[index].lecture[0],title)
+        assert.ok(plans[index].description.trim().length > 60,title)
+      }
       assert.ok(hard.length>easy.length && !hard.startsWith(easy),title)
       for(const advanced of [false,true]) {
         const doc = groups(advanced?hard:easy)
@@ -64,6 +76,10 @@ for (const [unit,bank] of Object.entries(lectures)) {
           assert.ok(answer && !answer.includes('~'),what)
           assert.equal(choices.length,3,what)
           assert.equal(choices.filter(c=>c.correct).length,1,what)
+          if(plans) {
+            assert.equal(images,undefined,what)
+            continue
+          }
           assert.equal(new Set(images.map(c=>c.image)).size,3,what)
           assert.deepEqual(choices.map(c=>c.correct),images.map(c=>c.correct))
           assert.deepEqual(choices.map(c=>c.text),images.map(c=>c.text),what)
@@ -71,7 +87,7 @@ for (const [unit,bank] of Object.entries(lectures)) {
           assert.equal(new Set(hashes).size,3,what)
         }
         const ids = pool.questions.map((_,i)=>i)
-        for(const mode of formats) for(const correction of [false,true]) {
+        for(const mode of modes) for(const correction of [false,true]) {
           const html = renderToStaticMarkup(createElement(FleForms.Provider,{value:{modes:ids.map(()=>mode),start:0}},
             createElement(FleQuestions,{pool,order:ids,correction})))
           assert.equal(html.split('data-format="'+mode+'"').length-1,ids.length)

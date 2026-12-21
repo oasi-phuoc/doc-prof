@@ -6,11 +6,13 @@ Le fil conducteur est une action à réussir. Les premiers thèmes font raconter
 
 1. Dans **Domaine**, choisir **FLE B1**, puis une leçon dans **Thème**. Lire le guide pédagogique. Conserver cette première page pour l’enseignant.
 2. **Vocabulaire** présente quatre cartes illustrées avec leur prononciation et deux expressions. La fiche suivante permet de les retrouver. Les mots concrets servent de point de départ pour expliquer une idée plus abstraite.
-3. Dans **Grammaire**, choisir la notion si la leçon en a deux. Pour chacune des 22 notions, faire décrire l’image de la rubrique **Observe** avant de lire l’exemple. La forme en gras reste repérable en noir et blanc. Le menu propose les banques disponibles et, pour treize notions, une fiche de référence.
+3. Dans **Grammaire**, choisir la notion si la leçon en a deux. Pour chacune des 22 notions, faire décrire l’image de la rubrique **Observe** avant de lire l’exemple. La forme en gras reste repérable en noir et blanc. Le bouton de régénération renouvelle les trois situations de la fiche parmi les 50 de la notion. Pour la production, lire le critère du corrigé et accepter les réponses équivalentes. Le menu propose les banques disponibles et, pour treize notions, une fiche de référence.
 4. **Communication** commence par un document, une question, deux rôles et une tâche écrite. Dans chacune des 15 leçons, utiliser l’image du jeu de rôles pour faire identifier les personnes et leur objectif avant de jouer la scène. Les quatre compétences terminent la leçon. Utiliser **Support** pour changer de document ou de piste. **Rechercher un support** ouvre aussi les autres situations du niveau.
 5. **Générer** crée les fiches du thème avec un entraînement par notion et un support par compétence. La sélection courante est conservée. Une référence sélectionnée est ajoutée à l’entraînement. Le corrigé propose une réponse possible aux tâches ouvertes. Accepter une autre formulation si elle répond au besoin.
 
 La dernière entrée, **Bibliothèque B1 · Toutes les ressources**, permet de retrouver une ancienne activité, les sélections santé et vie scolaire et la banque complète du niveau.
+
+[Inventaire des 55 banques et exemples de réponses pour les 22 notions](exercices-b1-par-notion.md) · [Suivi de la refonte](taches-refonte-fle.md#grammaire--lot-4)
 
 ## Jouer à deux
 

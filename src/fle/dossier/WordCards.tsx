@@ -27,7 +27,7 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
     {exercise && <>
       <p><b>Écrivez</b> le numéro du mot sous chaque image ou indice.</p>
       <div className="fd-note fd-choices-list">{choices.map((w, i) =>
-        <span key={i}><b>{i+1}.</b> {libelleMot(w.word)}</span>)}</div>
+        <span key={i}><b className="fle-num">{i+1}.</b> {libelleMot(w.word)}</span>)}</div>
     </>}
     <div className={'fd-cards' + (compact ? ' fd-compact' : '')}>{cards.map((w,i) => {
       const ambiguous = choices.some(c => c !== w && c.image === w.image)
@@ -36,8 +36,8 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
           <img src={w.image} alt={exercise ? '' : libelleMot(w.word)}/> : <p className="fd-clue">{exercise ? prompt(libelleMot(w.word)) : libelleMot(w.word)}</p>}
         {exercise && ambiguous && w.image && <small>{prompt(libelleMot(w.word))}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+i)}　{correction ?
-          <b className="fd-key">{choices.indexOf(w)+1}. {libelleMot(w.word)}</b> : '_______'}</figcaption>
-          : <figcaption><div><b>{libelleMot(w.word)}</b>{w.note && <p>{w.note}</p>}</div></figcaption>}
+          <b className="fd-key">{choices.indexOf(w)+1}. {libelleMot(w.word)}</b> : <span className="fle-blank"/>}</figcaption>
+          : <figcaption><div><b>{libelleMot(w.word)}</b></div></figcaption>}
       </figure>
     })}</div>
     {exercise && !compact && <section><h3>À deux</h3><p><b>Montrez</b> une image ou un indice. Votre partenaire dit le mot et l’emploie dans une phrase. <b>Changez</b> de rôle.</p></section>}
@@ -58,7 +58,7 @@ export function SelectedPractice({ words, draw, correction, quiz }: Pick<Props, 
       const others = ordered(words.filter(other => other !== w), seed).slice(0, 2)
       const sameImage = others.some(other => w.image && other.image === w.image)
       return <section className="fd-practice" key={i}>
-        {w.clue ? <IllustratedClue card={w}/> : w.image ? <img src={w.image} alt=""/> : <p>{i+1}.</p>}
+        {w.clue ? <IllustratedClue card={w}/> : w.image ? <img src={w.image} alt=""/> : <p className="fle-num">{i+1}.</p>}
         <div>
           {choose && (!w.image || sameImage) && !w.clue && <p>{prompt(libelleMot(w.word))}</p>}
           {choose ? ordered([w,...others],seed+57).map(option =>

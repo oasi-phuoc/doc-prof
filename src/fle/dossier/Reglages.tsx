@@ -6,7 +6,9 @@ import { CardOptions } from './CardOptions'
 import { oralArt } from './oral-art'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { frames } from '../entrainement/textes'
-import { trainingPlan } from '../entrainement/plan'
+import { describe } from '../entrainement/lexique'
+import { limits } from '../entrainement/progression'
+import { batches, minimumQuestions, grammarSizes, trainingPlan } from '../entrainement/plan'
 import type { Training } from '../entrainement/catalogue'
 import { useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -154,6 +156,44 @@ export function WordEditor({ lesson, unit, words, change, onEdit }: {
   </details>
 }
 
+export function TrainingSettings({training,words,update,label}:{
+  training:Training, words:Word[], update:(patch:Partial<Training>)=>void, label?:string
+}) {
+  const id = training.ids?.[0]
+  if (!id || id===50) return null
+  function range(id:number) {
+    if (training.sequence) return limits(words.map(describe),id,training)
+    const grammar = training.subject==='grammaire'
+    const groups = grammar ? [] : batches(words.map(describe),id)
+    const min = grammar ? 1 : minimumQuestions(id)
+    const max = grammar ? grammarSizes[id-1] : id===13 ? groups.length : groups.flat().length
+    return {min,max,value:Math.min(max,training.quantity ?? max)}
+  }
+  const {min,max,value} = range(id)
+  if (max<min || (!training.sequence && max===min)) return null
+  const paired = !!training.sequence && (id===21 || id===27)
+  const name = paired ? 'Questions par partie' : 'Nombre de questions'
+  const set = (n:number)=>Number.isFinite(n) && update({quantity:Math.min(max,Math.max(min,Math.round(n)))})
+  return <div className="fd-editor fd-task-options">
+    <div className="fd-quantity">
+      <span>{name}</span>
+      <button type="button" aria-label={'Retirer une question'+(label?' · '+label:'')} disabled={value<=min} onClick={()=>set(value-1)}>−</button>
+      <NumberEntry className="pill-input" aria-label={label ? name+' · '+label : name} min={min} max={max} step={1}
+        value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/>
+      <button type="button" aria-label={'Ajouter une question'+(label?' · '+label:'')} disabled={value>=max} onClick={()=>set(value+1)}>+</button>
+    </div>
+    {training.sequence && id===17 && <label>Présentation des syllabes
+      <select value={training.reconstruction ?? 'puzzle'} onChange={e=>update({reconstruction:e.target.value==='slashes'?'slashes':'puzzle'})}>
+        <option value="puzzle">Cartes-puzzle</option><option value="slashes">Barres obliques</option>
+      </select></label>}
+    {id===38 && <label>Propositions
+      <select value={training.proposals ?? 'colors'} onChange={e=>update({proposals:e.target.value as Training['proposals']})}>
+        <option value="colors">Mots en couleur</option><option value="plain">Mots sans couleur</option>
+        <option value="none">Sans propositions · dictée</option>
+      </select></label>}
+  </div>
+}
+
 export function Reglages({ lesson, unit, options, update }: {
   lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
@@ -174,6 +214,8 @@ export function Reglages({ lesson, unit, options, update }: {
     update({...options,words})
   }
   return <>
+    {training && <TrainingSettings training={training} words={options.words ?? vocabulary(lesson,unit)}
+      update={patch=>update({...options,training:{...training,...patch}})}/>}
     {sequence && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
       onChange={value=>update({...options,training:{...training,help:value==='guide'?'guide':'autonome'}})}>
       <option value="autonome">Sans aide</option>
@@ -190,8 +232,8 @@ export function Reglages({ lesson, unit, options, update }: {
       <option value="progressif">Retrait progressif</option>
       <option value="autonome">Autonomie</option>
     </SelectBox>}
-    {(part==='all' || part==='PO') && options.scenario==null && oralArt(unit) &&
-      <CardOptions lesson={lesson} unit={unit} options={options} update={update}/>}
+    {(part==='all' || part==='PO') && oralArt(unit) &&
+      <CardOptions lesson={lesson} unit={unit} options={options}/>}
     {part === 'CO' && <>
       {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
         onChange={value => update({ ...options, track:Number(value), scenario:Number(value) })}>

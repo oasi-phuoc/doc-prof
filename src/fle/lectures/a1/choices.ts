@@ -1,3 +1,4 @@
+import { flePicture } from '../../vocabulaire/dessins'
 import { courses } from '@/grammaire/theory/fle/course'
 import { wordBank, unitTitles } from '../../dossier/parcours'
 import type { Choice } from '../../comprehension/questions'
@@ -32,6 +33,7 @@ function plain(word:string) {
 // Une image concrète est retenue seulement si les trois propositions ont une
 // illustration distincte. Les formes de langue (ex. « suis », « es ») restent à lire.
 const objects:Record<string,string> = {
+  'la ville de résidence':'/lib/images/grammaire/fle/identite/ville-residence',
   'un sourire':'/lib/images/grammaire/fle/parcours/a2-mot-bouche',
   'un nez':'/lib/images/grammaire/fle/parcours/a2-mot-nez', 'une oreille':'/lib/images/grammaire/fle/lexique/oreille',
   'la secrétaire':'metiers/secrétaire', 'une élève':'/lib/images/grammaire/fle/lexique/eleve',
@@ -63,6 +65,160 @@ const objects:Record<string,string> = {
   'leur mariage':'famille-personnes/mariés', 'une naissance':'famille-personnes/bébé',
   'un anniversaire':'/lib/images/grammaire/fle/lexique/gateau-danniversaire',
 }
+const outings:Record<string,string> = {
+  'une tarte':'desserts/tarte', 'la tarte':'desserts/tarte', 'une glace':'desserts/glace',
+  'la glace':'desserts/glace', 'un biscuit':'desserts/biscuit',
+  'la patinoire':'sports/patinage', 'la piscine':'ville/piscine', 'le cinéma':'ville/cinema',
+  'des patins':'sports/patinage', 'des skis':'sports/ski', 'un vélo':'transports/vélo',
+  'un anniversaire':'temps-calendrier/anniversaire', 'un mariage':'/lib/images/grammaire/fle/famille/maries',
+  'un départ':'voyage/depart', 'une naissance':'famille-personnes/bébé',
+  'une signature':'argent-administration/signature', 'une photo':'loisirs/photo', 'un dessin':'loisirs/dessin',
+  'des jeux de cartes':'loisirs/jeu-de-cartes', 'une promenade':'loisirs/promenade', 'un pique-nique':'loisirs/pique-nique',
+  'une plante':'/lib/images/tcf/catalogue/objets/reperage/plante', 'un livre':'ecole-bureau/livre',
+  'un sac':'/lib/images/grammaire/fle/lexique/sac',
+  'les lapins':'animaux-ferme-compagnie/lapin', 'les chevaux':'animaux-ferme-compagnie/cheval',
+  'les poules':'animaux-ferme-compagnie/poule', 'des vaches':'animaux-ferme-compagnie/vache',
+  'des chats':'animaux-ferme-compagnie/chat', 'des oiseaux':'oiseaux/oiseau', 'les oiseaux':'oiseaux/oiseau',
+  'la poussette':'transports/poussette', 'la valise':'voyage/valise',
+  'un gâteau':'/lib/images/maths/volumes/objets/gateau', 'le gâteau':'/lib/images/maths/volumes/objets/gateau',
+  'une chaise':'maison/chaise', 'un coussin':'maison/coussin', 'un banc':'ville/banc',
+  'des couvertures':'maison/couverture', 'des gants':'vetements/gants', 'des boissons':'boissons/boisson',
+  'le bowling':'sports/bowling', 'le ski':'sports/ski',
+  'elle chante':'metiers/chanteuse', 'elle danse':'metiers/danseuse', 'elle cuisine':'actions/cuisiner',
+}
+
+const buffet:Record<string,string> = {
+  'des chips':'aliments/chips', 'des biscuits':'desserts/biscuit', 'des croissants':'aliments/croissant',
+  'des pizzas':'aliments/pizza', 'des tartes':'desserts/tarte', 'des sandwichs':'aliments/sandwich',
+  'un verre':'cuisine/verre', 'une cuillère':'cuisine/cuillere', 'un bol':'cuisine/bol',
+  'une crêpe':'desserts/crêpe', 'des crêpes':'desserts/crêpe',
+  'une louche':'cuisine/louche', 'un couteau':'cuisine/couteau', 'une fourchette':'cuisine/fourchette',
+  'du thé':'boissons/thé', 'du café':'boissons/café', 'du sucre':'aliments/sucre', 'du chocolat':'desserts/chocolat',
+  'une pomme':'fruits/pomme', 'une orange':'/lib/images/grammaire/fle/parcours/a2-mot-orange', 'une poire':'fruits/poire', 'une fraise':'fruits/fraise',
+  'la recette':'cuisine/recette', 'la facture':'argent-administration/facture', 'le journal':'objets/journal',
+  'la menthe':'epices-herbes/menthe', 'la vanille':'epices-herbes/vanille', 'la cannelle':'epices-herbes/cannelle',
+  'un ruban':'objets/ruban', 'une clé':'objets/cle', 'un bouton':'vetements/bouton',
+  'les serviettes':'hygiene/serviette', 'des serviettes':'hygiene/serviette',
+  'les fourchettes':'cuisine/fourchette', 'les assiettes':'cuisine/assiette', 'des assiettes':'cuisine/assiette',
+  'les clés':'objets/cle', 'les crayons':'ecole-bureau/crayon', 'des gobelets':'cuisine/gobelet',
+  'de la confiture':'aliments/confiture', 'du fromage':'aliments/fromage', 'du miel':'aliments/miel',
+  'du poulet':'aliments/poulet', 'du poisson':'aliments/poisson', 'du fromage de chèvre':'aliments/fromage-de-chevre', 'les fruits':'fruits/fruit',
+  'les biscuits':'desserts/biscuit', 'au chocolat':'desserts/chocolat', 'au citron':'fruits/citron',
+  'au fromage':'aliments/fromage', 'une carafe':'boissons/carafe', 'une bouteille':'objets/bouteille',
+  'une casserole':'cuisine/casserole', 'les fraises':'fruits/fraise', 'les pommes':'fruits/pomme',
+  'le raisin':'fruits/raisin', 'le réfrigérateur':'electromenager/frigo',
+  'la machine à café':'electromenager/cafetiere', 'le grille-pain':'electromenager/grille-pain',
+  'un panier':'objets/panier', 'un plateau':'cuisine/plateau', 'le plateau':'cuisine/plateau',
+  'la tasse':'cuisine/tasse', 'une tasse':'cuisine/tasse', 'une petite assiette':'cuisine/assiette', 'l’assiette':'cuisine/assiette',
+  'un saladier':'cuisine/saladier', 'le jus de raisin':'fruits/raisin',
+  'le jus d’orange':'/lib/images/grammaire/fle/parcours/a2-mot-orange', 'la citronnade':'fruits/citron',
+}
+
+const home:Record<string,string> = {
+  'des fraises':'fruits/fraise',
+  'des livres':'ecole-bureau/livre',
+  'des fruits':'/lib/images/tcf/qcm-audit/co834-fruits-dessines',
+  'des légumes':'/lib/images/tcf/qcm-audit/co834-legumes-dessines',
+  'les légumes':'/lib/images/tcf/qcm-audit/co834-legumes-dessines',
+  'des cahiers':'ecole-bureau/cahier',
+  'des chaises':'maison/chaise',
+  'des jouets':'loisirs/jouet',
+  'des vêtements':'vetements/vetements',
+  'un lit':'maison/lit',
+  'un canapé':'/lib/images/grammaire/fle/parcours/a2-mot-canape',
+  'une armoire':'maison/armoire',
+  'un immeuble':'ville/immeuble',
+  'un pavillon':'/lib/images/grammaire/fle/lexique/pavillon',
+  'un chalet':'/lib/images/grammaire/fle/lexique/chalet',
+  'les vaches':'animaux-ferme-compagnie/vache',
+  'un studio':'/lib/images/grammaire/fle/lexique/studio',
+  'en forêt':'/lib/images/grammaire/fle/lexique/foret',
+  'en ville':'ville/ville',
+  'à la plage':'nature/plage',
+  'une ferme':'animaux-ferme-compagnie/ferme',
+  'une table':'maison/table',
+  'une radio':'/lib/images/grammaire/fle/parcours/a2-mot-radio',
+  'une montre':'accessoires/montre',
+  'les valises':'voyage/valise',
+  'sa valise':'voyage/valise',
+  'une caisse':'/lib/images/maths/volumes/objets/caisse',
+  'un tapis':'maison/tapis',
+  'un rideau':'maison/rideau',
+  'sur le balcon':'maison/balcon',
+  'sur la cave':'/lib/images/grammaire/fle/lexique/cave',
+  'sur le garage':'maison/garage',
+  'un garage':'maison/garage',
+  'la buanderie':'/lib/images/societe/theorie/detourees/partager-une-buanderie',
+  'la salle de bains':'maison/salle-de-bain',
+  'un réfrigérateur':'electromenager/frigo',
+  'au réfrigérateur':'electromenager/frigo',
+  'un congélateur':'electromenager/congelateur',
+  'au congélateur':'electromenager/congelateur',
+  'un four':'/lib/images/grammaire/fle/parcours/a2-mot-four',
+  'au four':'/lib/images/grammaire/fle/parcours/a2-mot-four',
+  'un aspirateur':'electromenager/aspirateur',
+  'son aspirateur':'electromenager/aspirateur',
+  'son ventilateur':'electromenager/ventilateur',
+  'un ventilateur':'electromenager/ventilateur',
+  'un fer':'electromenager/fer-a-repasser',
+  'le fer':'electromenager/fer-a-repasser',
+  'son fer':'electromenager/fer-a-repasser',
+  'son grille-pain':'electromenager/grille-pain',
+  'un grille-pain':'electromenager/grille-pain',
+  'un lave-vaisselle':'electromenager/lave-vaisselle',
+  'un hôtel':'/lib/images/grammaire/fle/parcours/a2-mot-hotel',
+  'un camping':'/lib/images/grammaire/fle/lexique/camping',
+  'une maison':'maison/maison',
+  'un logement':'maison/maison',
+  'un cadeau':'/lib/images/grammaire/fle/parcours/a2-mot-cadeau',
+  'la box internet':'technologie/routeur',
+  'une électricienne':'/lib/images/grammaire/fle/vocabulaire/metier-electricienne',
+  'une plombière':'/lib/images/grammaire/fle/vocabulaire/metier-plombiere',
+  'une infirmière':'/lib/images/grammaire/fle/lexique/infirmiere',
+  'des factures':'argent-administration/facture',
+  'des photos':'loisirs/photo',
+  'des plans':'/lib/images/grammaire/fle/supports/plan-logement',
+  'un volet':'maison/volet',
+  'une porte':'/lib/images/grammaire/fle/lexique/porte',
+  'la porte':'/lib/images/grammaire/fle/lexique/porte',
+  'des prises':'maison/prise',
+  'une prise':'maison/prise',
+  'des serrures':'maison/serrure',
+  'des tables':'maison/table',
+  'une lampe':'maison/lampe',
+  'une douche':'hygiene/douche',
+  'à la douche':'hygiene/douche',
+  'un rouleau à peindre':'outils/rouleau-a-peindre',
+  'une voiture':'transports/voiture',
+  'sa voiture':'transports/voiture',
+  'une moto':'transports/moto',
+  'un chauffagiste':'/lib/images/tcf/catalogue/metiers/chauffagiste',
+  'un peintre':'metiers/peintre',
+  'un serrurier':'/lib/images/tcf/catalogue/metiers/serrurier',
+  'une étagère':'maison/etagere',
+  'une pince':'outils/pince-universelle',
+  'un marteau':'outils/marteau',
+  'une scie':'outils/scie',
+  'un magasin':'ville/magasin',
+  'un radiateur':'maison/radiateur',
+  'du robinet':'hygiene/robinet',
+  'du toit':'maison/toit',
+  'de la fenêtre':'maison/fenêtre',
+  'une fenêtre':'maison/fenêtre',
+  'le tiroir':'maison/tiroir',
+  'aux toilettes':'maison/toilettes',
+  'au lavabo':'hygiene/lavabo',
+  'son vélo':'transports/velo',
+  'dans l’entrée':'/lib/images/maths/reperage/scenes/entree',
+  'l’évier':'cuisine/evier',
+  'un ballon':'sports/ballon-de-football',
+  'une pierre':'/lib/images/maths/collections/problemes-illustres/pierre',
+  'un orage':'meteo/orage',
+  'une fête':'/lib/images/grammaire/fle/parcours/a2-mot-fete',
+  'un déménagement':'actions/demenagement',
+  'la baignoire':'/lib/images/tcf/qcm-audit/co57-baignoire',
+}
+
 const drawings:Record<string,string> = {
   'les pépins':'pepins', 'les assiettes':'assiettes', 'les sacs':'sacs', 'une compote':'compote',
   'un parapluie jaune':'parapluie-jaune', 'un parapluie bleu':'parapluie-bleu', 'un parapluie vert':'parapluie-vert',
@@ -115,19 +271,22 @@ function extra(prompt:string,text:string) {
   }
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
-  const file=objects[key]
-  if (file) return (file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp'
+  const file=objects[key] ?? outings[key] ?? buffet[key] ?? home[key]
+  if (file) return flePicture((file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp')
   const bare=key.replace(/^(un|une|le|la) /,'')
   return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)
 }
 
 function supportKind(prompt:string,values:string[]) {
+  if (values.every(v=>/^\d{1,2} h( \d{2})?$/.test(v))) return 'heure'
+  if (values.every(v=>/^\d+ francs?$/.test(v))) return 'prix'
+  if (values.every(v=>/^\d+ ans$/.test(v))) return 'annees'
   if (values.every(v=>/^(À gauche|À droite|En face)$/.test(v))) return 'direction'
   if (values.every(v=>/^(Au rez-de-chaussée|Au premier étage|Au troisième étage)$/.test(v))) return 'etage'
   if (values.every(v=>/^(À midi|À minuit|À neuf heures)$/.test(v))) return 'heure'
   if (values.every(v=>/^(Dix minutes|Une heure|Cinquante minutes)$/.test(v))) return 'duree'
   if (values.every(v=>/^(Un an|(Deux|Sept|Huit|Neuf|Dix) ans)$/.test(v))) return 'annees'
-  if (values.every(v=>/^(De )?(Sion|Sierre|Nyon|Lausanne|Genève|Neuchâtel|Zurich)$/.test(v))) return 'ville'
+  if (values.every(v=>/^(De )?(Sion|Sierre|Nyon|Lausanne|Genève|Neuchâtel|Zurich|Vevey|Leysin|Martigny)$/.test(v))) return 'ville'
   if (values.every(v=>/^(En )?(janvier|mars|avril|mai|juin|juillet)$/i.test(v))) return 'mois'
   if (values.every(v=>/^\d+$/.test(v))) return 'nombre'
   if (values.every(v=>/^[A-Z]$/.test(v))) return 'lettre'

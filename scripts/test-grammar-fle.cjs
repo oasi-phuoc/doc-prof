@@ -1877,7 +1877,7 @@ test('FLE A1 et A2 · trois cartes à découper pour chaque situation, même apr
       const steps = dossierSteps(lesson, unit, options)
       const single = dossierSteps(lesson, unit, { ...options, oralCards:false })
       assert.deepEqual(steps.map(s => s.cardSide), [undefined, 'recto', 'verso'], unit)
-      assert.deepEqual(single, [steps[0]])
+      assert.deepEqual(single, steps)
       const face = { ...steps[0], unit, options }
       const render = (current, correction = false) => renderToStaticMarkup(React.createElement(Dossier,
         { lesson, face:current, correction }))

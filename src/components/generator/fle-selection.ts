@@ -1,8 +1,7 @@
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
-import { pairedTasks } from '@/fle/entrainement/progression'
-import { readingBank, type formats } from '@/fle/lectures/bank'
-import { sceneCount } from '@/fle/scenarios/scenes'
+import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
+import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
 import { tracks } from '@/fle/dossier/ecoutes'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
@@ -23,15 +22,13 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const saved = unit && block.fleVocabulary?.unit === unitFor(unit) ? block.fleVocabulary : undefined
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
-    ...initial, words, oralCards:block.fleDossier?.oralCards, track:before?.track, advanced:before?.advanced,
-    ...(item.id === 'roles' && before?.part === 'PO' && before.scenario == null &&
-      {draw:before.draw, draws:before.draws}),
+    ...initial, words, track:before?.track, advanced:before?.advanced,
     questions: before?.part === initial.part ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
-      (before?.scenario ?? before?.track ?? 0) % (initial.part === 'CE' && unit ? readingBank(unitFor(unit))?.length ?? sceneCount : sceneCount)}),
+      (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
-      ...(before?.training?.ids?.includes(initial.training.ids![0]) &&
-        {help:before.training.help,textIndex:before.training.textIndex}),
+      ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
+        {help:before.training.help,textIndex:before.training.textIndex,quantity:before.training.quantity,reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
     }}),
   }
   const native = fleActivity(item.id)
@@ -54,6 +51,14 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
   return activity && fleMenu(activity,block)
 }
 
+// Une page de règle par sous-thème A1/A2 ou par notion B1.
+export function theoryFor(items:FleOption[], exercise:FleOption) {
+  if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie')
+  if (exercise.category==='Grammaire' && exercise.supplement) {
+    return items.find(i=>i.section===exercise.section && fleActivity(i.id)?.kind==='b1')
+  }
+}
+
 // L’éditeur individuel connaît aussi les anciens supports de toute la leçon.
 // Pour composer un dossier, ne proposer que le lexique et la grammaire du chapitre.
 export function fleExerciseChoices(menu:FleMenu) {
@@ -67,9 +72,18 @@ export function fleExerciseChoices(menu:FleMenu) {
   if (objectives) {
     initial.add(objectives.id)
     for (const item of vocabulary) initial.add(item.id)
-    for (const item of items) if (item.options?.part==='grammaire') initial.add(item.id)
+    for (const item of items) {
+      if (item.options?.part==='theorie' || item.options?.part==='grammaire') initial.add(item.id)
+    }
   }
-  if (!menu.current.skill && items.includes(menu.current)) initial.add(menu.current.id)
+  // Les quatre compteurs fournissent déjà les compétences à l’ouverture.
+  // Les anciens supports de communication restent disponibles sur demande.
+  const current = menu.current
+  if (!current.skill && items.includes(current) && fleActivity(current.id)?.kind!=='skill') {
+    const theory = theoryFor(items,current)
+    if (theory) initial.add(theory.id)
+    initial.add(current.id)
+  }
   return {items,objectives,vocabulary,initial}
 }
 
@@ -85,8 +99,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()
-  const task = (i:number)=>byId.get(selected[i]?.id)?.options?.training
-  return selected.flatMap(({id,key,track,advanced,scenario,aid,format},index)=>{
+  return selected.flatMap(({id,key,track,advanced,scenario,aid,format,quantity,reconstruction,proposals})=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -96,14 +109,18 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     const training = patch.fleDossier?.training
     if (patch.fleDossier?.grammarRevision) patch.fleDossier.draw = grammarDraw
+    if (training && quantity != null) training.quantity = quantity
     if (training?.sequence) {
       if (aid != null) training.help = aid ? 'guide' : 'autonome'
-      const current = training.ids![0]
-      const previous = task(index-1)?.ids?.[0]
-      if (previous && pairedTasks.get(previous) === current) return []
-      const next = task(index+1)?.ids?.[0]
-      if (next && pairedTasks.get(current) === next) training.ids = [current,next]
+      if (proposals) training.proposals = proposals
+      if (reconstruction) training.reconstruction = reconstruction
       patch.fleDossier!.draw = randomSeed() % 2147483646 + 1
+    }
+    // Sans numéro, la PO reprend le jeu original du sous-thème.
+    if (patch.fleDossier && id === 'PO' && scenario == null) {
+      const previous = block.fleDossier
+      patch.fleDossier = {...patch.fleDossier, scenario:undefined, track:undefined,
+        ...(previous?.part==='PO' && previous.scenario==null && {draw:previous.draw,draws:previous.draws})}
     }
     if (patch.fleDossier && scenario != null) {
       patch.fleDossier = {...patch.fleDossier,scenario,advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
@@ -123,19 +140,25 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     if (id === 'CE' && scenario != null) {
       const lecture = readingBank(menu.unit)?.[scenario]
-      if (lecture) config.tcfFormModes = format ? Array(lecture.length-3).fill(format) : undefined
+      if (lecture) {
+        const mode = readingFormats(menu.unit).find(f=>f===format)
+        config.tcfFormModes = mode ? Array(lecture.length-3).fill(mode) : undefined
+      }
     }
     const activity = fleActivity(item.type.id)
     if (!patch.fleDossier || !activity || activity.lesson === 'B1') return [config]
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
+    // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
+    if (training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+      return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},
     }))
   })
 }
 
-export type FlePick = {id:string, format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
+export type FlePick = {id:string, quantity?:number, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.
@@ -153,8 +176,12 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
     if (options) {
       if (skill !== 'CO') {
         const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
-        const total = skill === 'CE' ? readingBank(menu.unit)?.length ?? sceneCount : sceneCount
+        const total = scenarioCount(menu.unit || menu.topic, skill)
         for (let i=0; i<total; i++) picks.push({id,scenario:(start+i)%total})
+        if (skill==='PO') {
+          if (block.fleDossier?.part==='PO' && block.fleDossier.scenario==null) picks.unshift({id})
+          else picks.push({id})
+        }
       } else {
         const available = tracks[menu.unit] ?? []
         available.forEach((_,i)=>{

@@ -5,8 +5,31 @@
 1. Choisissez un **sous-thème**, puis la **thématique**, la **rubrique** et le **type d’exercice**. Par exemple, dans *Faire connaissance*, choisissez *L’identité* puis *Vocabulaire* et *J’apprends les mots*.
 2. Cliquez sur **Générer**. En A1 et A2, la première étape affiche les mots du sous-thème. Quinze mots sont proposés au départ. Le nombre reste modifiable. Cochez ou décochez des mots et utilisez le crayon pour modifier une entrée. Un mot décoché reste dans la banque.
 3. Cliquez sur **Choisir les exercices**. Les exercices proposés tiennent compte des mots retenus. En A1 et en A2, les objectifs, les cartes, les explications et les exercices du parcours sont déjà cochés. **Modifier les mots** permet de revenir à la première étape sans perdre les choix d’exercices compatibles.
-4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. Dans **Grammaire**, cochez les notions, la théorie et les exercices utiles. Dans **Communication**, indiquez le nombre de compréhensions et de productions orales et écrites. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
+4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. En A1 et A2, **Théorie et expressions** est cochée avant les exercices de grammaire. Après **Tout décocher**, le premier exercice de grammaire sélectionné rétablit la règle du sous-thème. Vous pouvez décocher cette page pour une révision. Dans **Communication**, chaque nouvelle fiche propose une compréhension orale, une compréhension écrite, une production orale et une production écrite. Modifiez les quantités ou saisissez zéro pour retirer une compétence. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
 5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
+
+### Ajuster les activités de vocabulaire et de grammaire
+
+Le numéro encadré identifie un groupe dans le sous-thème. Si l’on choisit uniquement deux activités « Je découvre » et une activité « Je construis », les deux premières affichent le groupe **1**, puis la troisième affiche le groupe **2**. Les consignes portent les numéros **Exercice 1**, **Exercice 2** et **Exercice 3**. La numérotation continue en grammaire. Une feuille de suite garde les deux numéros et s’affiche dans le même onglet. Les fiches de mots et de définitions ne consomment aucun numéro d’exercice.
+
+Dans la fenêtre de génération ou dans les réglages de la page, ajustez le nombre de questions avec **−** et **+**. Chaque tirage respecte le nombre de mots compatibles. Les deux parties d’un exercice combiné utilisent des mots différents. Le corrigé reprend le tirage de la fiche élève.
+
+| Activité | Quantité initiale | Présentation |
+| --- | ---: | --- |
+| J’apprends les mots | 15 | Images et mots seuls |
+| Les mots en situation | 15 | Image, mot et définition, huit lignes au maximum par feuille |
+| Copie et lecture | 15 chacune | Ligne de copie, puis syllabes en cartes |
+| Reconstruction | 15 | Cartes-puzzle ou barres obliques |
+| Reconnaissance | 10, 12, 10 | Association, écoute du professeur et définition |
+| Partie manquante | 10 | Compléter le mot |
+| Voyelles et consonnes | 6 + 6 | Une case par lettre |
+| Articles | 6 + 6 | Passage de l’article défini à l’indéfini puis sens inverse |
+| Genre, pluriel et accords | 15 au plus par activité | Selon les formes disponibles |
+| Dictée | 15 | Une colonne |
+| Phrases à compléter | 10 | Avec ou sans image |
+| Mots dans l’ordre | 5 | Couleurs de Gattegno, mots sans couleur ou dictée |
+| Phrases personnelles | 6 | Une ligne par proposition |
+| Texte à compléter | 8 | Cartes alignées et réponses directement dans le texte |
 
 ### Choisir les questions d’une lecture ou d’une écoute
 
@@ -17,7 +40,33 @@ Dans **Communication**, ouvrez **Compréhension écrite** ou **Compréhension or
 - Dans la marge de la fiche élève, choisissez **Texte** pour un QCM écrit, **Image** pour un QCM illustré ou **Phrase** pour une réponse sur une ligne. Les boutons sont disponibles quand les réponses correspondantes sont prêtes. Le mode image nécessite une illustration pour chaque choix.
 - **Vérifiez** le corrigé. Il reprend la sélection et le format de chaque question. Les commandes de la marge ne sont pas imprimées.
 
+Pour une lecture en attente d’illustration, ouvrez **Image à créer · Voir la description** sous la situation. Vous pouvez consulter la scène prévue sans la montrer aux élèves. Les réponses restent disponibles en texte et en phrase.
+
 Le nombre d’activités de la fenêtre **Générer** détermine combien de documents ou d’écoutes vous ajoutez. Le nombre de questions se règle ensuite pour chaque support. Un changement de document, de piste ou de niveau utilise les questions du nouveau support. Les exercices distincts de type *Vrai ou faux* conservent leur présentation.
+
+### Choisir une production écrite
+
+Dans **Communication → Production écrite**, sélectionnez la **Situation** et le **Niveau de l’écrit**. Dans **Générer**, choisissez le nombre de productions voulues. Pour n’imprimer que ces pages, décochez les autres activités et mettez les autres compétences à zéro.
+
+Les onze premiers thèmes A1 proposent chacun 25 situations **par sous-thème**. En **facile**, l’élève rédige par exemple une étiquette ou un court message. En **avancé**, il doit prendre en compte plusieurs informations, justifier un choix ou proposer une solution. Le corrigé donne une réponse possible. Acceptez aussi une autre formulation si elle respecte le destinataire, l’intention et les informations demandées.
+
+| Thème | Sous-thèmes | Situations | Exemple de tâche avancée |
+| --- | --- | ---: | --- |
+| A1.1 · Faire connaissance | Identité, nationalités, métiers | 75 | Écrire au secrétariat pour faire corriger un badge. |
+| A1.2 · Parler de sa famille | Famille, situation familiale, famille élargie | 75 | Corriger la liste des invités à un mariage en explicitant le lien de parenté. |
+| A1.3 · Décrire une personne | Portrait physique | 25 | Aider un proche à reconnaître une personne parmi plusieurs voyageurs. |
+| A1.4 · Le temps | Dates, saisons, heure | 75 | Lire un cadran et prévoir son heure de départ pour arriver à temps. |
+| A1.5 · Les invitations | Invitations, buffet | 50 | Décliner une invitation et proposer un autre soir. |
+| A1.6 · J’habite dans un appartement. | L’adresse, les types de logement, les pièces et l’extérieur | 75 | Vérifier une adresse de livraison, comparer deux loyers ou guider un invité dans la maison. |
+| A1.7 · Ça ne marche pas ! | Les appareils de la maison, les réparateurs, les pannes et les problèmes domestiques | 75 | Décrire une panne, choisir un professionnel et fixer une visite selon deux agendas. |
+| A1.8 · Respectons notre immeuble ! | L’immeuble, les qualités des voisins, les règles de voisinage, les animaux domestiques, les règles de la classe | 125 | Accueillir un nouvel arrivant et formuler une demande adaptée à une personne ou à un groupe. |
+| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires, se repérer dans l’école, le matériel et les consignes, les devoirs et les examens, l’inscription et la carte d’étudiant | 125 | Comparer deux horaires, demander un outil ou faire corriger une carte d’étudiant. |
+| A1.10 · Je me couche tôt. | Les moments de la journée, les habitudes du matin et du soir, la toilette et les vêtements, les trois repas, les activités du quotidien | 125 | Organiser la matinée, préciser l’heure d’un dîner ou répartir les tâches selon les disponibilités. |
+| A1.11 · C’est une collègue sérieuse | Les outils du bureau, les collègues, dans l’entreprise | 75 | Demander un outil, présenter un collègue à partir de ses gestes ou préparer un programme d’accueil. |
+
+Pour enchaîner lecture et écriture sur un même document, choisissez **L’identité**, **Les nationalités**, **Les métiers** ou **La famille**. Le même numéro de situation reprend la lecture du niveau choisi. Dans les autres sous-thèmes du tableau, les productions disposent de leur propre contexte. Les numéros des pistes audio et des jeux de rôles restent indépendants.
+
+Une ancienne fiche enregistrée garde sa consigne à la réouverture. Pour changer de banque, ouvrez les paramètres de la production et cliquez sur **Utiliser les nouvelles productions écrites**. Le sélecteur revient à la première situation. Une régénération de l’exercice utilise également la nouvelle banque.
 
 ### Exemple pour l’identité
 
@@ -117,17 +166,21 @@ Les [dossiers A1](../../src/fle/dossier/a1) regroupent les cartes, les tâches, 
 
 Dans **FLE A1 → 11. C’est une collègue sérieuse**, les trois situations partent d’un besoin au travail. Les élèves choisissent un ordinateur disponible avant une présentation à Sion, répartissent l’accueil de deux groupes à Sierre ou vérifient un changement de salle le premier jour à Martigny.
 
-Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 55 dossiers A2 proposent 272 lectures et 225 enregistrements distincts. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
+Le parcours commun couvre 24 leçons A1 et 24 leçons A2. Les 81 dossiers A1 et les 55 dossiers A2 proposent 272 lectures de base et 225 enregistrements distincts. Les [banques de compréhension écrite par sous-thème](lectures-fle.md) sont comptées séparément. Les sélections spécialisées de Santé, Société suisse et Vie scolaire gardent leurs banques. Le [programme B1](programme-b1.md) comprend 15 leçons et conserve la bibliothèque par compétence.
 
-## Imprimer le jeu de rôles
+## Production orale et jeu de rôles illustré
 
-Cette activité existe pour les 81 dossiers A1, les 55 dossiers A2 et les 15 leçons B1. La fiche **Production orale** précède les deux faces de l’annexe à imprimer sur une feuille A4.
+Dans **Communication → Les quatre compétences → Production orale**, une seule activité réunit la fiche de la situation illustrée, les rôles A et B et les cartes à découper. Le compteur **Production orale** indique le nombre d’activités complètes. Deux productions donnent deux onglets. Chaque onglet contient la fiche et les deux faces de ses cartes.
 
-1. Dans **Communication**, **choisissez** « Jeu de rôles illustré et cartes à découper ». **Gardez** « Inclure l’annexe à découper » pour voir les cartes. Vous pouvez décocher cette option pour conserver uniquement la fiche.
+Les 81 dossiers A1, les 55 dossiers A2 et les 15 leçons B1 proposent chacun 20 situations numérotées et le **Jeu de rôles du sous-thème**. Choisissez la variante dans **Situation**. Le corrigé des situations numérotées donne les premières répliques et les informations attendues. Le jeu du sous-thème conserve son dialogue modèle.
+
+1. **Lisez la situation** avec les élèves. Repérez les personnages sur l’image, puis distribuez les rôles. La fiche et les cartes reprennent le même objectif et les mêmes missions.
 2. **Choisissez** « Imprimer les cartes seules ». **Réglez** l’imprimante sur A4, portrait, recto verso et retournement sur le bord long. Depuis un PDF, **sélectionnez** uniquement les deux pages de l’annexe. La première face doit commencer sur une nouvelle feuille.
 3. **Découpez** les trois cartes sur les pointillés. Le verso inverse les deux colonnes pour que chaque consigne corresponde au bon portrait. **Plastifiez** chaque carte séparément.
-4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos, vous trouverez la situation et son objectif. **Distribuez** un portrait à chaque personne. Chaque personne peut lire la phrase proposée pour commencer. Elle suit ensuite les quatre consignes de sa carte. **Laissez** à votre partenaire le temps de répondre entre deux étapes. En cas de difficulté, la grande carte propose deux phrases pour demander de répéter ou vérifier une information.
-5. **Échangez** les cartes et **rejouez** la scène. Dans le générateur, la flèche d’actualisation de la fiche permute les lettres A et B en conservant la même illustration et les mêmes personnages. Les consignes restent attachées au personnage sur les deux faces.
+4. **Posez** la grande carte au centre. Les traits indiquent qui joue chaque rôle. Au dos figurent la situation et son objectif. **Distribuez** un portrait à chaque personne. Chacun peut commencer avec la réplique proposée et suivre les indications de sa carte.
+5. **Échangez** les cartes et **rejouez** la scène. Pour une situation numérotée, l’actualisation propose une autre situation et met à jour l’ensemble. Pour le jeu du sous-thème, elle permute les rôles. Les consignes restent attachées au bon portrait sur les deux faces.
+
+Les [missions orales](../../src/fle/scenarios/oral.ts) associent chaque scénario à une illustration de la galerie avec deux portraits repérés. Les situations communes à plusieurs leçons peuvent utiliser la même illustration. Leur texte et les questions de préparation reprennent les éléments du sous-thème.
 
 Chaque scène est une illustration individuelle. Les portraits montrent les deux personnages en gros plan dans ce même dessin. Le [registre des originaux](illustrations-jeux-de-roles.json) associe les dessins à leur leçon et à leur sous-thème.
 

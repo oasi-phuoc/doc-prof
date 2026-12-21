@@ -40,18 +40,18 @@ export function NumberWords() {
 
 export function IdentityWords() {
   return <>
-    <div className="iv-intro"><img src={classList[0].picture} alt="Sara au travail"/>
-      <div><h3>Sara Ali</h3><p>« Je m’appelle Sara Ali. J’ai 24 ans. Je suis couturière. »</p></div></div>
-    <section><h3>La fiche d’identité de Sara</h3>
+    <div className="iv-intro"><img src={classList[0].picture} alt="Sarah au travail"/>
+      <div><h3>Sarah Ali</h3><p>« Je m’appelle Sarah Ali. J’ai 24 ans. Je suis couturière. »</p></div></div>
+    <section><h3>La fiche d’identité de Sarah</h3>
       <div className="iv-lines">{[
-        ['le prénom','Sara'], ['le nom de famille','Ali'], ['l’âge','24 ans'],
-        ['la ville de résidence','Sion'], ['le pays d’origine','l’Italie'], ['la nationalité','italienne'],
+        ['le prénom','Sarah'], ['le nom de famille','Ali'], ['l’âge','24 ans'],
+        ['le domicile','Sion'], ['le pays d’origine','l’Italie'], ['la nationalité','italienne'],
         ['la langue parlée','l’italien'], ['la profession','couturière'],
         ['le courriel (l’e-mail)','sara@example.org'], ['le numéro de téléphone','077 000 00 00'],
       ].map(([field, value]) => <p key={field}><b>{libelleMot(field)}</b><span>{value}</span></p>)}</div>
     </section>
-    <section><h3>Les documents de Sara</h3>
-      <p>Avec sa carte d’identité, Sara montre qui elle est.</p>
+    <section><h3>Les documents de Sarah</h3>
+      <p>Avec sa carte d’identité, Sarah montre qui elle est.</p>
       <p>Son permis de séjour indique qu’elle peut vivre en Suisse.</p>
     </section>
   </>

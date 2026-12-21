@@ -26,8 +26,8 @@ function family(domain: string | undefined) {
   return isTestSheetDomain(domain) ? 'test' : 'other'
 }
 
-export function defaultPageBorder(domain?: string): boolean {
-  return isTestSheetDomain(domain) || isFleDomain(domain)
+export function defaultPageBorder(_domain?: string): boolean {
+  return false
 }
 
 export function defaultSheetMargin(domain?: string): SheetMargin {

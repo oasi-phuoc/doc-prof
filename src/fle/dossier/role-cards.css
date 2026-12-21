@@ -56,3 +56,9 @@
 .rc-task { margin:0; padding:0 0 0 6mm; font-size:12pt; line-height:1.3; list-style:decimal; }
 .rc-task li + li { margin-top:2.5mm; }
 .rc-task li::marker { font-weight:bold; color:var(--rc-color); }
+
+/* Le document renforcé doit tenir sur la carte centrale, même avec plusieurs paragraphes. */
+.rc-page[data-scenario] .rc-story { padding:5mm 8mm; font-size:12.5pt; line-height:1.3; gap:2.5mm; }
+.rc-page[data-scenario] .rc-story h2 { font-size:17pt; }
+.rc-page[data-scenario] .rc-story > p { white-space:pre-line; }
+.rc-page[data-scenario] .rc-goal { font-size:12pt; }

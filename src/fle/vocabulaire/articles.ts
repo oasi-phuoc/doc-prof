@@ -13,7 +13,7 @@ const fixed = new Set([
   'le ménage', 'l’hygiène', 'la vaisselle', 'l’argile', 'l’avoine', 'l’encre', 'la vanille', 'l’ail',
   'l’huile', 'le sel', 'le poivre', 'le vinaigre', 'la viande', 'le ketchup', 'la mayonnaise', 'la moutarde',
   'le plastique', 'la dentelle', 'le nylon', 'le satin', 'l’épargne', 'l’amour', 'l’aube', 'le crépuscule',
-  'la neige', 'la pluie', 'le vent', 'le brouillard', 'la natation', 'la musique',
+  'le domicile', 'la neige', 'la pluie', 'le vent', 'le brouillard', 'la natation', 'la musique',
   'l’eau gazeuse', 'la grenadine', 'le chocolat', 'le fromage de chèvre', 'la lessive', 'le dentifrice',
   'le lait', 'le riz', 'la soupe', 'la confiture', 'le pain', 'le coton',
   'le cuir', 'la laine', 'la soie', 'le velours', 'le caoutchouc', 'le jambon',

@@ -1,3 +1,5 @@
+import { trainingTitle } from '../entrainement/titles'
+import { illustratedCard } from '../vocabulaire/dessins'
 import type { Training, Session } from '../entrainement/catalogue'
 import { wordsPerPage } from '../entrainement/progression'
 import { trainingPlan, objectives } from '../entrainement/plan'
@@ -26,16 +28,20 @@ export const parts = {
 export type Part = keyof typeof parts
 export type Options = {
   grammarRevision?: 1
+  writingRevision?: 1
   questions?: import('../comprehension/questions').Picked
   part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
-  training?: Training, oralCards?: boolean, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
+  training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
 export type Step = { cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
-export function stepTitle(step: Step) {
-  const title = step.map ? 'La Suisse et ses voisins'
+export function stepTitle(step: Step & {options?:Options}) {
+  const title = step.session ? trainingTitle(step.session,step.options?.training)
+    : step.options?.view==='explanation' ? 'Les mots en situation'
+    : step.part==='grammaire' ? 'Choisir et réécrire la phrase'
+    : step.map ? 'La Suisse et ses voisins'
     : step.practice === 'words' ? step.adapted ? 'Je complète les mots' : 'Les mots en situation'
     : step.practice === 'task' ? step.adapted ? 'Je reconnais les mots' : 'Application'
     : step.part === 'vocabulaire' ? 'Je retrouve les mots'
@@ -174,13 +180,13 @@ function coreWords(lesson: Course, unit: string): Word[] {
 
 export { wordsPerPage }
 const banks: Readonly<Record<string, readonly Word[]>> = vocabularyBanks
+export const definitionsPerPage = 8
 
 // Les quinze premières entrées forment la fiche initiale. Les options suivantes
 // appartiennent au même sous-thème, sans ajout automatique de révisions.
 export function wordBank(lesson: Course, unit: string): Word[] {
   const cards = banks[unit]
-  if (!cards) return coreWords(lesson, unit)
-  return cards.map(card => ({ ...card, audio: audioMot(card.word, card.audio) }))
+  return (cards ?? coreWords(lesson,unit)).map(card => illustratedCard({ ...card, audio: audioMot(card.word, card.audio) }))
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
@@ -198,7 +204,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
   if (options.training && objectives.has(unit)) return trainingPlan(words, options.training)
-  const pages = Math.ceil(words.length / wordsPerPage)
+  const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)
   // Les anciens documents en situation sont aussi proposés séparément.

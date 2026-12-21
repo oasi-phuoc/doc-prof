@@ -11,6 +11,21 @@ Les trois illustrations ci-dessous reprennent individuellement les références 
 | ![Une voyageuse vérifie l’heure sur le quai.](../../public/lib/images/grammaire/fle/parcours/a2-l02-train.webp) | ![Une femme se déplace à vélo.](../../public/lib/images/grammaire/fle/parcours/a2-l02-velo.webp) | ![Deux personnes écoutent une chanteuse.](../../public/lib/images/grammaire/fle/parcours/a2-l07-concert.webp) |
 | L’horloge, le train et la valise situent la scène. Le regard de la voyageuse conduit à l’horloge. | Les roues, les mains, les pédales et les pieds sont visibles. La silhouette entière reste lisible en petit. | Les regards relient le public à la scène. Le micro et les projecteurs suffisent à faire comprendre le concert. |
 
+## Référence pour les métiers et les scènes de lecture
+
+Pour les cartes de vocabulaire et les scènes de lecture A1, prenez comme modèles les six métiers de la leçon « Faire connaissance ». Utilisez le fichier individuel le plus proche du geste à illustrer pour chaque nouvelle génération.
+
+| Travail à table | Geste technique | Échange au comptoir |
+| --- | --- | --- |
+| ![Couturière](../../public/lib/images/grammaire/fle/identite/sara.webp) | ![Mécanicien](../../public/lib/images/grammaire/fle/identite/noe.webp) | ![Vendeuse](../../public/lib/images/grammaire/fle/identite/lina.webp) |
+| ![Boulanger](../../public/lib/images/grammaire/fle/identite/sami.webp) | ![Infirmière](../../public/lib/images/grammaire/fle/identite/mila.webp) | ![Jardinier](../../public/lib/images/grammaire/fle/identite/alex.webp) |
+
+- Donnez la priorité au geste. Cadrez la personne, l’objet et juste assez du lieu pour comprendre son travail. Conservez le grain du dessin, les tons chauds et un vrai fond transparent.
+- Examinez chaque main en grand. Suivez le bras jusqu’au poignet. Vérifiez le côté du pouce, le nombre de doigts visibles et les points de contact. Une main qui porte un carton le soutient par dessous. Une main posée sur un livre suit la surface de la couverture.
+- Alignez la tête et le cou avec les épaules. Le regard se dirige vers la tâche ou vers la personne qui parle. Vérifiez ensuite la lisibilité à la taille de la carte imprimée.
+- Générez chaque scène séparément. Conservez le PNG original et inscrivez son empreinte dans le registre. Exportez en WebP sans découper de planche.
+- Pour réutiliser un dessin, vérifiez le sens, l’action, les accords et les indices de la phrase. Le [tableau de correspondances](../../src/fle/vocabulaire/dessins.json) relie le chemin précis de l’ancien visuel au dessin validé. Le mot « terminal » peut désigner un bâtiment de l’aéroport ou un appareil de paiement.
+
 ## Dessin et couleurs
 
 - Visez le réalisme d’une illustration éditoriale pour adultes. Dessinez des corps proportionnés, des visages expressifs et des gestes possibles. Préservez le grain fin du papier, les traits délicats, les matières et les ombres douces. Évitez les traits noirs épais, les yeux agrandis et les effets de figurine 3D.
@@ -47,11 +62,15 @@ Décrivez les deux scènes du dossier dans `src/fle/a2/dossier-images.json` et l
 
 ## QCM de lecture A1
 
-Les quatre banques *Identité*, *Nationalités*, *Métiers* et *Famille* proposent chacune 25 lectures. Chaque lecture comporte cinq questions dans la version facile et deux questions supplémentaires dans la version avancée. Les 700 questions proposent chacune trois choix en WebP.
+Le [suivi des lectures](lectures-fle.md#a1) indique les banques qui proposent le QCM image. Chaque banque illustrée compte 25 lectures. Chaque lecture comporte cinq questions dans la version facile et deux questions supplémentaires dans la version avancée. Les 175 questions proposent chacune trois choix en WebP.
 
 - Pour un objet, une personne ou un geste, préférez le dessin du lexique. Quand une seule caractéristique change, gardez les autres indices stables. Par exemple, la même violoniste joue assise, debout ou couchée. La télécommande se trouve sous le canapé, sur la table ou dans le sac.
 - Pour les heures et les quantités, utilisez un cadran, un afficheur ou des points. Un afficheur sur 24 heures permet de distinguer midi et minuit.
 - Quand l’élève doit comparer l’orthographe de prénoms, choisir un accord ou reconnaître une phrase, conservez le texte sur un badge, une étiquette ou dans une bulle.
+
+À partir de la leçon A1.5, chaque nouvelle situation illustrée a aussi sa propre illustration WebP. Elle accompagne le texte facile, le texte avancé et les deux corrigés. Les correspondances et les descriptions accessibles figurent dans [readingScene.ts](../../src/fle/lectures/a1/readingScene.ts).
+
+En A1.6 et A1.7, les 150 premières questions de lecture utilisent chacune trois illustrations, des repères visuels ou des panneaux de localité. Les autres questions peuvent aussi utiliser des supports écrits pour travailler la langue.
 
 Les associations se trouvent dans [choices.ts](../../src/fle/lectures/a1/choices.ts). Gardez le même type de support pour les trois choix. L’ordre des réponses change lors de la composition de la fiche. Le champ `lecturesA1` du [registre des originaux](illustrations-fle.json) répertorie les dessins créés pour ces lectures. Chaque clé correspond au nom du WebP dans `public/lib/images/grammaire/fle/lectures/a1/`.
 
