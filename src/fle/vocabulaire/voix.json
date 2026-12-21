@@ -5690,6 +5690,62 @@
         "A1",
         "A2"
       ]
+    },
+    "un prix": {
+      "text": "un prix",
+      "src": "/lib/audio/vocabulaire/fle/0b3b338f80bfff61-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7ycQkbyST1bZXzSwsaqF",
+      "sha256": "0b3b338f80bfff61512e684b2ab10e19ebeeada924b7774d921f1d3c71c96db1",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un frigo": {
+      "text": "un frigo",
+      "src": "/lib/audio/vocabulaire/fle/0eb45cdd32617cf7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "V2wpdUk43iYIFVkyrPjB",
+      "sha256": "0eb45cdd32617cf7b35b9d47d59383165f66bb6de8422af1ad49d5b475010fa9",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un four": {
+      "text": "un four",
+      "src": "/lib/audio/vocabulaire/fle/90cf7996be31392e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Z0af62D8RQ1q64iie6U5",
+      "sha256": "90cf7996be31392ef752eb6fa60627d43bcab61aa984b10163bce593fb5070fa",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une télévision": {
+      "text": "une télévision",
+      "src": "/lib/audio/vocabulaire/fle/9596910b2ae879ef-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "0PRETgSnp9RJ8oEVE4Xb",
+      "sha256": "9596910b2ae879effec53f530bc7ea2bd447983f63691760f0578053d675876a",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
