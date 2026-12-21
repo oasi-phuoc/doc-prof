@@ -35,6 +35,12 @@ import { quotidien } from './a1/quotidien'
 import { outilsBureau } from './a1/outilsBureau'
 import { collegues } from './a1/collegues'
 import { entreprise } from './a1/entreprise'
+import { essayage } from './a1/essayage'
+import { cadeaux } from './a1/cadeaux'
+import { couleurs } from './a1/couleurs'
+import { accessoires } from './a1/accessoires'
+import { matieres } from './a1/matieres'
+import { tenue } from './a1/tenue'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
@@ -86,6 +92,12 @@ const banks: Record<string, Ecrit[]> = {
   outilsBureau,
   'a1-l09': collegues,
   entreprise,
+  'a1-l10': essayage,
+  cadeaux,
+  couleurs,
+  accessoires,
+  matieres,
+  tenue,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {

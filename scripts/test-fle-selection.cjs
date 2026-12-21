@@ -455,6 +455,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
       const name = {
         'a1-l03':'invitations', 'a1-l04':'pieces', 'a1-l05':'appareils',
         'a1-l06':'immeuble', 'a1-l07':'cours', 'a1-l08':'toilette', 'a1-l09':'collegues',
+        'a1-l10':'essayage',
       }[unit] ?? unit
       const originals = get('fle/ecriture/a1/'+name)[name]
       assert.deepEqual(bank, originals)
@@ -519,7 +520,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(new Set(draws).size,24,unit)
     assert.ok(!draws.includes(0) && draws.includes(24),unit)
   }
-  const lessons = ['01','02','21','22','03','04','05','06','07','08','09']
+  const lessons = ['01','02','21','22','03','04','05','06','07','08','09','10']
   for (const lesson of lessons) {
     for (const unit of subthemes['fle-a1-l'+lesson]) assert.ok(writingBank(unit),unit)
   }
