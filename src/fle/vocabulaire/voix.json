@@ -6258,6 +6258,146 @@
       "levels": [
         "A2"
       ]
+    },
+    "une navette": {
+      "text": "une navette",
+      "src": "/lib/audio/vocabulaire/fle/4414ac68f45beeb9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xUTQNCdHHh6GUXHaCVxu",
+      "sha256": "4414ac68f45beeb97270e47b3ab7da045f5a38adbd4930af2f9df9bfbd0c44b5",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un billet": {
+      "text": "un billet",
+      "src": "/lib/audio/vocabulaire/fle/f3c976ba47b295c4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9WlBxfPb7OTgbRctdKqt",
+      "sha256": "f3c976ba47b295c443f558086ab22ed23491886784d3f3ab19de6ed8c10be758",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un ferry": {
+      "text": "un ferry",
+      "src": "/lib/audio/vocabulaire/fle/46d6cc6fcfdac4e2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "186FCusoNvLH9h23j9cO",
+      "sha256": "46d6cc6fcfdac4e219e4c52e8a2d13dacbd5071e950d2a6d075dd126fbcacb36",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un voilier": {
+      "text": "un voilier",
+      "src": "/lib/audio/vocabulaire/fle/9f4307f0944d5895-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JnCZgWfoLoxUNRYMcaqo",
+      "sha256": "9f4307f0944d58956846256da8628c45383e9b9930d23f2189a6c46183b7d3ac",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une locomotive": {
+      "text": "une locomotive",
+      "src": "/lib/audio/vocabulaire/fle/0dc50680e51b1488-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Cv1HzaCAuHvOBCHXUzmo",
+      "sha256": "0dc50680e51b148828faccf9d3ad08eeefa2bf344748d214b7d80584571bd708",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un péage": {
+      "text": "un péage",
+      "src": "/lib/audio/vocabulaire/fle/3aada8bc2f34dfd2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Dj3AUbmW4X4qgcmMEEV2",
+      "sha256": "3aada8bc2f34dfd224ffc917946125a3dcb1cef1a0f6d4802aff8b630c33c121",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une piste cyclable": {
+      "text": "une piste cyclable",
+      "src": "/lib/audio/vocabulaire/fle/4e6f755dedc28c1b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rFNPWvrN2rVvm7citvj5",
+      "sha256": "4e6f755dedc28c1b6b462e9bd59de89c6132c26d3141b432f077f4a0e54339fd",
+      "credits": 18,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une moto": {
+      "text": "une moto",
+      "src": "/lib/audio/vocabulaire/fle/53df21d305120e65-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KzTmg72OKuvT0SXVZTyW",
+      "sha256": "53df21d305120e65c48e84edaf548109bbcd29ed45dde125a5aa0b47929af0c2",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une photo": {
+      "text": "une photo",
+      "src": "/lib/audio/vocabulaire/fle/53c6f5768a665de1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RQQRLAUIxYJZzFL16Z4M",
+      "sha256": "53c6f5768a665de1c44b41875de85f24cc47006fb1a65c1d278cf897e2be3d84",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un canapé": {
+      "text": "un canapé",
+      "src": "/lib/audio/vocabulaire/fle/c0dba908ebe92572-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "X408w8njiAbGkyNfE7T6",
+      "sha256": "c0dba908ebe9257291883d75be28f1dd904c192b90c16bb842f3ed2f5e26b3d0",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
