@@ -1158,5 +1158,45 @@
     "src": "/lib/images/grammaire/fle/po/nationalites/10.webp",
     "sha256Png": "7649053d54795596cc0262f3263bb8064ae73e38483433026bccf514a483407c",
     "sha256Webp": "5f5a83ec863818188a23b9ef96cd1d0d7ac1508d2f41e3567418928e5e9ebe49"
+  },
+  "nationalites/11": {
+    "lesson": "a1-l01",
+    "title": "Une erreur sur le site",
+    "scene": "L’usager montre le bouton vert et l’enveloppe à l’écran du téléphone. La personne de l’assistance lui propose une vérification.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/11.webp",
+    "sha256Png": "ba9fd0c9abe4ee0f2b5438714d44ade17f442b3f0bdb147e3976aa7d8d915ddb",
+    "sha256Webp": "82520dc6ba90197c4cc7c93e3ac44db8ee882d3470cf43c242c03412c1dd6fa8"
+  },
+  "nationalites/12": {
+    "lesson": "a1-l01",
+    "title": "Un conseil sur le forum",
+    "scene": "Les deux camarades comparent les deux réponses du forum affichées sur la tablette.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/12.webp",
+    "sha256Png": "f7b1735d2f8a30b545caacb91af87efb32de14e5ba0f96f68fe52e505b12b8d9",
+    "sha256Webp": "f09a3edda9c39d0ef82208b3d118dceb19e21d0be4f79e5db601e6806c2f70af"
+  },
+  "nationalites/13": {
+    "lesson": "a1-l01",
+    "title": "Une question pour le journal",
+    "scene": "La journaliste enregistre le témoignage d’un participant au café des langues. Le journal et le formulaire d’autorisation sont sur la table.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/13.webp",
+    "sha256Png": "d4c767474e3d7a2b6e7020c7ce9bfad5f565a5b1596418ec8fa9fa5d2e7dd3ed",
+    "sha256Webp": "610028dc488e37e0c2da72bbb1a89e9afd49e043fdea5df305b3f6bcbca59117"
+  },
+  "nationalites/14": {
+    "lesson": "a1-l01",
+    "title": "Le panneau des ateliers",
+    "scene": "La participante tient son petit drapeau. L’animateur lui présente les deux ateliers sur le panneau d’inscription.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/14.webp",
+    "sha256Png": "0d9b6bd092948c2b84ce80feea01b90ce0c1123f4a707f68acbc4363b043c29f",
+    "sha256Webp": "e52c1a3c304815a0925b5d5721119ee881cffccb6a5dc80769614eeb2a47264a"
+  },
+  "nationalites/15": {
+    "lesson": "a1-l01",
+    "title": "Une boîte à idées",
+    "scene": "Le visiteur glisse une suggestion dans la boîte. La responsable lui présente une affiche illustrée pour indiquer son pays d’origine.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/15.webp",
+    "sha256Png": "a8c240459e2c113b4f809ce75467b456da8b9c8931c0deb25ba776520ce8ea19",
+    "sha256Webp": "16f6d2322e7aed0ca5cbe2bae65889e9d072e9c854cf2b0355ebe9b741b7cc80"
   }
 }
