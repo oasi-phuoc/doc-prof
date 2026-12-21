@@ -27,6 +27,11 @@ import { campus } from './a1/campus'
 import { materiel } from './a1/materiel'
 import { devoirs } from './a1/devoirs'
 import { inscription } from './a1/inscription'
+import { tempsJournee } from './a1/tempsJournee'
+import { rituels } from './a1/rituels'
+import { toilette } from './a1/toilette'
+import { troisRepas } from './a1/troisRepas'
+import { quotidien } from './a1/quotidien'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
@@ -70,6 +75,11 @@ const banks: Record<string, Ecrit[]> = {
   materiel,
   devoirs,
   inscription,
+  tempsJournee,
+  rituels,
+  'a1-l08': toilette,
+  troisRepas,
+  quotidien,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {
