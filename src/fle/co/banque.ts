@@ -1,7 +1,8 @@
 import { listening, tracks } from '../dossier/ecoutes'
 import { comprehension } from '../vocabulaire/groupe'
+import a1_01 from './a1-01.json'
+import a1_02 from './a1-02.json'
 import retraits from './retraits.json'
-import debut from './a1-01.json'
 
 export type ScriptCO = {
   titre: string
@@ -10,7 +11,9 @@ export type ScriptCO = {
   questions: string[][]
   src?: string
 }
-export const scripts: Record<string, ScriptCO[]> = { ...debut }
+export const scripts: Record<string, ScriptCO[]> = {
+  ...a1_01, ...a1_02,
+}
 
 type Support = { id: string, title: string, source?: number, script?: ScriptCO }
 
