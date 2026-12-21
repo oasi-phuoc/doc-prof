@@ -1198,5 +1198,45 @@
     "src": "/lib/images/grammaire/fle/po/nationalites/15.webp",
     "sha256Png": "a8c240459e2c113b4f809ce75467b456da8b9c8931c0deb25ba776520ce8ea19",
     "sha256Webp": "16f6d2322e7aed0ca5cbe2bae65889e9d072e9c854cf2b0355ebe9b741b7cc80"
+  },
+  "nationalites/16": {
+    "lesson": "a1-l01",
+    "title": "Une réclamation",
+    "scene": "Carlos montre sa montre et son ticket de réservation. La personne à l’accueil lui propose de choisir un autre créneau sur l’agenda.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/16.webp",
+    "sha256Png": "e1a9149d4de631bce61d95b36d89710a9e5510e2badbc3d4fa1fa6908cddce1c",
+    "sha256Webp": "fa9f1d03d7d5fd101055cfaad49fd57112e59c1f7c57a0530d048291a5a13a80"
+  },
+  "nationalites/17": {
+    "lesson": "a1-l01",
+    "title": "La boîte à questions",
+    "scene": "Un camarade lit une question tirée de la boîte. Mariam montre le drapeau suisse pour expliquer sa réponse.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/17.webp",
+    "sha256Png": "cc4e872a4fc9ed6c6f4cc7afbd7a25ce2644beb73f9459c12319ac588af47270",
+    "sha256Webp": "ffb9d8e0438f5034b6e623c36bc16a7db4e6656de2fd96f60926f98e78db0ebb"
+  },
+  "nationalites/18": {
+    "lesson": "a1-l01",
+    "title": "La relève",
+    "scene": "Au stand du festival, le bénévole du matin remet le classeur des consignes à la bénévole qui prend la relève.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/18.webp",
+    "sha256Png": "bb56c2bb5b7b4ef249a4690f7b1d32c66e66558aca7d4a6ac13cc682da4086c4",
+    "sha256Webp": "24dde5a3ad8109b7bc70d6af77be00c3d38b643b1eabe88ef61ca8cc0db560a7"
+  },
+  "nationalites/19": {
+    "lesson": "a1-l01",
+    "title": "Un enregistrement pour la classe",
+    "scene": "La présentatrice lance l’enregistrement sur les nationalités et l’invité se présente au micro.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/19.webp",
+    "sha256Png": "4c746c0e2ed5762147e12d65fd0df4825152e8088bd351fa1b7a3cfa1fcca09e",
+    "sha256Webp": "38b601471642e91e93b16bb80b0720b1900ab1bdf24aab3d87851558bd119f98"
+  },
+  "nationalites/20": {
+    "lesson": "a1-l01",
+    "title": "Un bilan de fin de semaine",
+    "scene": "La débutante pose une question à Léna. Léna montre ses essais dans son carnet de bord.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/20.webp",
+    "sha256Png": "6174f65dd4b8ab6582e0d44099a79826a2bd44cbf6e8aada160f49a03ed20263",
+    "sha256Webp": "779f0f4bd4d70a6dce8fb1fd76a5b4ee7bf1fe26be6609247a519542aa691368"
   }
 }

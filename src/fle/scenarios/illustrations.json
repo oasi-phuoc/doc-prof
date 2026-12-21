@@ -33,5 +33,10 @@
   "nationalites/12": {"title":"Un conseil sur le forum","people":[["Le camarade",28,22,10,46],["La camarade",74,26,92,48]]},
   "nationalites/13": {"title":"Une question pour le journal","people":[["La journaliste",21,22,9,47],["Le témoin",75,21,93,48]]},
   "nationalites/14": {"title":"Le panneau des ateliers","people":[["La participante",20,31,8,57],["L’animateur",81,25,95,50]]},
-  "nationalites/15": {"title":"Une boîte à idées","people":[["Le visiteur",23,23,9,49],["La responsable",78,23,93,45]]}
+  "nationalites/15": {"title":"Une boîte à idées","people":[["Le visiteur",23,23,9,49],["La responsable",78,23,93,45]]},
+  "nationalites/16": {"title":"Une réclamation","people":[["L’accueil",23,22,12,42],["Carlos",78,22,93,45]]},
+  "nationalites/17": {"title":"La boîte à questions","people":[["Le camarade",25,23,10,50],["Mariam",80,26,94,53]]},
+  "nationalites/18": {"title":"La relève","people":[["L’équipe du matin",24,20,10,45],["L’équipe suivante",81,23,94,51]]},
+  "nationalites/19": {"title":"Un enregistrement pour la classe","people":[["La présentatrice",20,28,8,54],["L’invité",79,23,93,49]]},
+  "nationalites/20": {"title":"Un bilan de fin de semaine","people":[["La débutante",22,28,12,54],["Léna",78,23,92,49]]}
 }
