@@ -31,12 +31,13 @@ import { rituels } from './rituels'
 import { toilette } from './toilette'
 import { troisRepas } from './troisRepas'
 import { quotidien } from './quotidien'
+import { outilsBureau } from './outilsBureau'
 
 export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille, 'a1-l03': invitations, buffet, adresse, logements, 'a1-l04': pieces, 'a1-l05': appareils, reparateurs, pannes, 'a1-l06': immeuble, qualites,
   etatCivil: etatCivil.map(item => item.lecture),
   parente: parente.map(item => item.lecture),
 }
-const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien }
+const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau }
 export const a1Readings = {
   ...illustratedReadings,
   portrait: portrait.map(item => item.lecture),
@@ -56,6 +57,7 @@ export const a1Readings = {
   'a1-l08': toilette.map(item => item.lecture),
   troisRepas: troisRepas.map(item => item.lecture),
   quotidien: quotidien.map(item => item.lecture),
+  outilsBureau: outilsBureau.map(item => item.lecture),
 }
 
 // L’emplacement et la lecture restent associés quand on change de niveau ou de tirage.

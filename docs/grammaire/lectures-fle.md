@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 33 | 48 | 825 | 1650 |
+| A1 | 24 | 81 | 34 | 47 | 850 | 1700 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -28,7 +28,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage (texte seul)<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
-| A1.11 · C’est une collègue sérieuse. | — | Les outils du bureau<br>Les collègues<br>Dans l’entreprise |
+| A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul) | Les collègues<br>Dans l’entreprise |
 | A1.12 · Ça me plaît ! | — | Essayer un vêtement<br>Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
@@ -585,6 +585,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Le cahier de recettes de Mamie | Dans une cuisine à Sion, Mariam pétrit une pâte aux côtés de sa grand-mère. Son frère les filme près du cahier de recettes ouvert. |
 | 24. Le petit jardin du toit | Sur un toit aménagé à Genève, Rose remplit un arrosoir près de quatre grands bacs de tomates et d’une porte d’escalier. |
 | 25. Le tableau des tâches de la semaine | Dans la cuisine d’un appartement à Sion, Emma lave la vaisselle pendant que Nils ferme un sac de déchets. Un tableau de tâches est accroché au mur. |
+
+### A1.11 · Les outils du bureau
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Une panne avant onze heures | Dans un bureau de Sion, Ariane montre à Mina un dossier sur un ordinateur portable. Un second écran éteint et une horloge situent la panne avant la réunion. |
+| 2. Les photos de la salle 3 | À la médiathèque de Sion, Noé s’installe devant un écran en salle de présentation. Il tient une clé USB près du port de l’ordinateur. |
+| 3. Une souris à la réception | À la réception d’un hôtel à Bex, Julie branche une souris filaire à son ordinateur devant une famille qui attend avec des valises. |
+| 4. L’écran face à la fenêtre | Dans un bureau de Monthey, Pablo oriente son écran vers un mur. Les stores laissent entrer la lumière sur les bureaux de ses collègues. |
+| 5. Le courriel sans CV | Louna vérifie sur son ordinateur qu’un document est joint à sa réponse au garage de Martigny. Une feuille de CV est posée à côté du clavier. |
+| 6. Une feuille pour deux pages | À Morges, Lina retourne une feuille illustrée à la sortie d’une imprimante dans le bureau de la crèche. Des casiers de familles sont visibles au fond. |
+| 7. Une photo depuis les vignes | Sur une route au-dessus des vignes de Fully, Karim en tenue de travail envoie la photo d’une barrière en bois cassée visible en contrebas. |
+| 8. La dictée du médecin | Dans un cabinet de Nyon, Rosa porte un casque audio et tape une lettre au clavier pendant que sa collègue lit à un bureau voisin. |
+| 9. Les couleurs des classeurs | À Bulle, Jo ouvre un classeur de factures à la deuxième séparation verte. Une première feuille jaune et plusieurs onglets de couleur restent visibles. |
+| 10. Un câble pour la grande salle de Sierre | Dans une grande salle à Sierre, Amal déroule un câble entre un ordinateur portable affichant un plan et l’écran fixé au mur. |
+| 11. Le colis pour Lugano | À la poste de Brigue, Sofia pose un carton sur la balance du guichet. Un petit livre dépasse du sac ouvert qu’elle porte à l’épaule. |
+| 12. Le calendrier des voitures | Dans une association à Lausanne, Elsa réserve une voiture sur un calendrier avec des plages vertes et rouges. Une clé de voiture repose près du clavier. |
+| 13. L’étiquette du pot de miel | À la miellerie de Saxon, Zoé compare une petite étiquette imprimée et un document à l’écran. Une rangée de pots de miel attend sur une table. |
+| 14. Le carton des objets trouvés | Au guichet des objets trouvés de Neuchâtel, deux clés USB noires sont posées près d’un carton. Une seule a un cordon orange. |
+| 15. Le message trop petit | Alice et son collègue devant un écran de bureau à La Chaux-de-Fonds. Le pointeur est près du signe plus de la loupe, le texte est représenté par des lignes. |
+| 16. Le témoin rouge du téléphone | Au garage de Vernier, Yan appuie sur la touche marquée d’une enveloppe sur un téléphone de bureau dont le voyant rouge clignote, un carnet à côté. |
+| 17. Un billet sur le téléphone | Dans un bureau à Sion, un collègue de Myriam pose une batterie de poche avec son câble près du téléphone qui affiche un billet de train. |
+| 18. Le papier du mauvais format | À Delémont, Émile tient un petit plan coupé au bord et une grande feuille avec le plan complet devant une imprimante à deux bacs. |
+| 19. Un clavier pour deux langues | À Bienne, une collègue montre une touche sur la partie droite du clavier suisse d’Idris. Un petit papier jaune est collé sous l’écran. |
+| 20. Une signature à la livraison | À la réception de Vevey, Eva utilise un stylet sur une tablette posée à plat. Le livreur attend près de trois cartons dont un a un coin humide. |
+| 21. Un scan pour le remboursement | À Payerne, Tim soulève le couvercle d’un scanner à plat avec un billet de bus près du coin de la vitre et un aperçu sur l’écran. |
+| 22. Le bureau à partager | Dans un bureau partagé à Yverdon, Mia range son ordinateur portable dans un sac. Denis arrive avec le sien devant un grand écran fixe. |
+| 23. La ligne occupée du théâtre | Dans le bureau du théâtre de Morges, une employée lit une demande de réservation à l’écran. Deux billets sont posés à côté du téléphone. |
+| 24. À chacun son tampon | Au comptoir d’accueil à Sion, Emma date une lettre avec un tampon bleu. Un second tampon à poignée rouge est visible dans le tiroir ouvert. |
+| 25. Le plan qui a changé | Julia regarde deux plans sur un ordinateur à Martigny. Sur le plus récent, une petite tente de marché se trouve à côté d’une fontaine. |
 
 ## Actualiser le suivi
 
