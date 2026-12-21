@@ -10020,6 +10020,156 @@
         "A1",
         "A2"
       ]
+    },
+    "un genou": {
+      "text": "un genou",
+      "src": "/lib/audio/vocabulaire/fle/8091bc7ef61e05d1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "sOrJEcJDa1F5HKnG280n",
+      "sha256": "8091bc7ef61e05d1a8bda3e0b427d3d57ba958cf618e62f83a392ce779340fea",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un coude": {
+      "text": "un coude",
+      "src": "/lib/audio/vocabulaire/fle/5b075890bfb76158-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mlxwYIhRaaA2JqvHElCk",
+      "sha256": "5b075890bfb76158a6b42b2b4e0f89c19f99d93bcf9d70820abb0236c96e0638",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une cheville": {
+      "text": "une cheville",
+      "src": "/lib/audio/vocabulaire/fle/a5fda0439c3cca7d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "NfVEH2iP8QJ78pmzfoTF",
+      "sha256": "a5fda0439c3cca7dd4abb33a8414dcec589647af91a63219a2b9159c2bf8c5df",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une dent": {
+      "text": "une dent",
+      "src": "/lib/audio/vocabulaire/fle/ef9887182655f9c5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "nGgz1tARJ0Gl7kZ98n6G",
+      "sha256": "ef9887182655f9c56555a614d9e6cf803be4884066f8111443d7ca11045f2980",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une carte d’assurance": {
+      "text": "une carte d’assurance",
+      "src": "/lib/audio/vocabulaire/fle/737510784c6fa5fd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "H1pmRxpdv83PlKPinln1",
+      "sha256": "737510784c6fa5fd3f712ee22fca2c524dae30bd745b9441f34ba75f4d6c6b4a",
+      "credits": 21,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "la toux": {
+      "text": "la toux",
+      "src": "/lib/audio/vocabulaire/fle/2c99334dea8ae254-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6NpdhIS9gPqoRf03d712",
+      "sha256": "2c99334dea8ae25456424f4f211de8fef48504ebcca45e3135d7e4f13d4f635f",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un thermomètre": {
+      "text": "un thermomètre",
+      "src": "/lib/audio/vocabulaire/fle/15596c8f5305f052-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "014jUUUVCoYpqhPDyMoP",
+      "sha256": "15596c8f5305f0521b64ed34363fc7c44658e744572e319a315be1afdcf23db3",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un stéthoscope": {
+      "text": "un stéthoscope",
+      "src": "/lib/audio/vocabulaire/fle/665499c923a3418d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mTKv7Zkx21H90p1MX2Eg",
+      "sha256": "665499c923a3418dfd4f029e210a2761ef6efba12f504ca652111fb00606cb95",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une ordonnance": {
+      "text": "une ordonnance",
+      "src": "/lib/audio/vocabulaire/fle/bc5edcbdcb883c91-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "chx4wpNU46CYrM2CNpcz",
+      "sha256": "bc5edcbdcb883c91a073959b19c20b61564e64554b0b7d16b8d6845884711fd8",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "la fièvre": {
+      "text": "la fièvre",
+      "src": "/lib/audio/vocabulaire/fle/888ebc5aafaeb845-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qvyy5c1NfkcmSmKHFXo5",
+      "sha256": "888ebc5aafaeb84561c7092dcf82935cbd3b6d292169583043a2313cfcb69cd3",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
