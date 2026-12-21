@@ -134,6 +134,12 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       labels: [label], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Lexique', label],
     })
   }
+  for (const [title, { file, alt }] of Object.entries(read(root, 'src/fle/lectures/a1/scenes.json', {}))) {
+    add('/lib/images/grammaire/fle/lectures/a1/scenes/' + file + '.webp', {
+      labels: [title], themes: ['Grammaire', 'FLE A1'], keywords: [alt],
+      types: ['Compréhension écrite', 'Production écrite'],
+    })
+  }
   for (const [source, drawing] of Object.entries(read(root, 'src/fle/vocabulaire/dessins.json', {}))) {
     if (!drawing.startsWith('vocabulaire/')) continue
     const word = source.split('/').pop().replaceAll('-', ' ')

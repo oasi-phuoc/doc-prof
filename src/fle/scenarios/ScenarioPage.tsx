@@ -1,3 +1,4 @@
+import { renderActivityWords } from '@/components/sheet-copy'
 import { scenePool } from '../comprehension/scenarios'
 import { FleQuestions } from '../comprehension/QuestionList'
 import type { Face } from '../dossier/parcours'
@@ -37,9 +38,11 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
   }
   const index = options.scenario ?? 0
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
-  const illustration = document && readingScene(document[0])
   const writing = part === 'PE' && options.writingRevision ? writingBank(unit)?.[index] : undefined
   const source = document ?? writing
+  // Certaines PE ont un support indépendant de la lecture du même numéro.
+  const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]
+  const illustration = source && (document || linked) && readingScene(source[0])
   const advanced = options.advanced
   const scene = source ? undefined : production(scenarios(unit)[index],advanced)
   const title = source ? source[0] : scene!.title
@@ -86,10 +89,10 @@ function Writing({task,extra,response,advanced,correction}:{
   task:string,extra?:string,response:string,advanced:boolean,correction:boolean
 }) {
   return <>
-      <section><h3>À toi d’écrire</h3><p>{task}</p>{advanced && extra && <p>{extra}</p>}</section>
+      <section><h3>À vous d’écrire</h3><p>{renderActivityWords(task)}</p>{advanced && extra && <p>{renderActivityWords(extra)}</p>}</section>
       {correction ? <section><h3>Exemple de réponse</h3><p className="fd-key fd-text">{response}</p>
         <p>D’autres formulations sont possibles. Vérifier le destinataire et les informations demandées.</p>
       </section> : <section><Lines n={advanced ? 10 : 7}/></section>}
-      <p className="fd-note">Relis ton texte. As-tu donné toutes les informations demandées ?</p>
+      <p className="fd-note"><b>Relisez</b> votre texte. Avez-vous donné toutes les informations demandées ?</p>
     </>
 }
