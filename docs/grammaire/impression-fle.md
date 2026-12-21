@@ -21,7 +21,7 @@ Les gabarits touchés ont été contrôlés de nouveau après correction. Le con
 
 Le contrôle couvre les 22 fiches **La règle en situation** et les 75 présentations des 55 banques, avec les corrigés. Le générateur réservait trop peu de place pour les explications. Les sauts de page automatiques conservent désormais les mêmes questions sur chaque page de la fiche et du corrigé. Les QCM B1 occupent au plus deux questions par page. Les sauts manuels restent prioritaires.
 
-Les tirages 27 et 83 comportent chacun 454 pages A4, soit 908 rendus avec les corrigés. Le contrôle des dimensions, des images, des débordements et du nombre de pages PDF ne signale aucune anomalie après correction. Ce résultat concerne les paramètres par défaut et les tirages contrôlés. Une vérification en classe reste nécessaire pour le confort de lecture.
+Les tirages 27 et 83 comportent chacun 454 pages A4, soit 908 rendus avec les corrigés. Le contrôle des dimensions, des images, des débordements et du nombre de pages PDF ne signale aucune anomalie après correction. Ce résultat concerne les paramètres par défaut et les tirages contrôlés. Le confort de lecture en classe n’a pas été évalué lors de ce contrôle.
 
 ## Refaire le contrôle du générateur
 

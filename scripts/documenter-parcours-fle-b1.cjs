@@ -99,7 +99,7 @@ const report = [
     previous +
     ' à ' +
     current +
-    ' entrées. Les trois banques de relatifs neutres ont été remplacées. Les autres conservent les situations précédentes et reçoivent 50 entrées. Les anciennes révisions restent disponibles pour les fiches enregistrées. Les effectifs ont été contrôlés par programme. La validation du niveau et la collecte des variantes acceptables restent à faire en classe.',
+    ' entrées. Les trois banques de relatifs neutres ont été remplacées. Les autres conservent les situations précédentes et reçoivent 50 entrées. Les anciennes révisions restent disponibles pour les fiches enregistrées. Les effectifs ont été contrôlés par programme. Ces contrôles ne mesurent pas la difficulté en classe et ne recensent pas toutes les réponses acceptables.',
   '',
   '| Leçon | Notion | Activité | Avant | Maintenant |',
   '| --- | --- | --- | ---: | ---: |',

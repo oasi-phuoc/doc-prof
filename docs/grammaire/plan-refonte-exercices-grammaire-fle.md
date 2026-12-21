@@ -1,5 +1,7 @@
 # Plan de refonte des exercices de grammaire FLE
 
+**Refonte clôturée après le lot 4.** Les 81 parcours A1, les 55 parcours A2 et les 22 notions B1 réunissent 7 900 situations de grammaire. Le lot 5 de vérification en classe a été retiré sans être réalisé. La [compréhension écrite A1 et A2](lectures-fle.md) est suivie séparément.
+
 Périmètre du générateur au commit `5d11d04aa75` · **FLE A1, A2 et B1**. La refonte couvre les exercices de la partie **Grammaire**, les parcours par sous-thème et leur reprise dans les dossiers. Les tâches d’écoute, de lecture, d’oral et d’écrit servent au réemploi quand elles travaillent la notion de la leçon. L’ordre des leçons et les intitulés suivants sont ceux du générateur.
 
 **Lot 1 intégré** · 500 situations originales dans dix banques. [Suivi par sous-thème et contrôles](taches-refonte-fle.md#grammaire--lot-1)
@@ -55,7 +57,7 @@ Le parcours garde ses formats G01–G17 et la possibilité de choisir une séanc
 
 Pour un QCM fermé, rédiger des choix plausibles en lien avec une erreur fréquente et préciser le contexte pour qu’une seule réponse convienne. Pour une transformation, indiquer le changement demandé et ce qui doit être conservé. Pour une production libre, donner un exemple de réponse et les critères qui permettent d’accepter une autre formulation. Les dictées s’appuient sur une consigne enseignant et un texte relu. Un extrait audio est utile quand l’élève doit entendre une liaison, une terminaison ou une différence de registre.
 
-## Cartographie des leçons à reprendre
+## Cartographie des leçons
 
 Les notions de référence récapitulent les fiches de la partie Grammaire. Les objectifs indiqués entre parenthèses viennent des parcours par sous-thème. Les compléments déjà reliés au catalogue sont repris dans le même inventaire de publication.
 
@@ -137,7 +139,7 @@ Les notions de référence récapitulent les fiches de la partie Grammaire. Les 
 | 14. La nature et les initiatives locales | Le subjonctif passé | 2 |
 | 15. La vie de quartier et les déplacements | Exprimer la concession | 3 |
 
-## Compléments pédagogiques à examiner
+## Pistes pédagogiques du plan initial
 
 Chercher d’abord les formats et cas utilisables dans les fiches, les dossiers et le registre, puis compléter autant que nécessaire pour atteindre le seuil. Ces pistes viennent des manuels et des écarts observés dans le générateur.
 
@@ -162,18 +164,17 @@ Les pages sont les numéros dans le PDF. Les manuels servent à choisir les noti
 | *La Grammaire au quotidien A2* | 6–8, 11–16 | Relier manipulation de la forme et documents du quotidien. Exploiter annonces et courriels pour les verbes du présent, puis réemployer les formats pour les pronoms, les durées et les temps du récit. |
 | *Focus · Grammaire du français A1–A2–B1* | 3, 5–12, pages lues sur le scan | Graduer les notions par niveau. Alterner forme correcte, correction d’erreur, phrase à partir d’une image et bilan. Utiliser le sommaire pour vérifier les lacunes sur les pronoms, les temps et la phrase complexe. |
 
-## Ordre de réalisation
+## Historique des lots
 
-| Lot | Contenu à livrer | Validation avant de passer au suivant |
+| Lot | Périmètre initial | Critères du plan |
 | --- | --- | --- |
 | 0 · Inventaire par banque | Relier toutes les entrées FLE à l’activité, au sous-thème et à sa source de contenu. Indiquer le nombre brut, le nombre de cas relus, les chevauchements, les formats et les corrections à faire. Recenser aussi les banques spéciales de la première leçon et les séries du dossier. | Chaque entrée de la cartographie mène à une source identifiée et chaque banque reçoit un statut. Les raccourcis qui ouvrent la même banque partagent le même identifiant. |
-| 1 · [Intégré](taches-refonte-fle.md#grammaire--lot-1) | A1.1 identité, A1.5 négation, A2.4 passé composé avec `avoir`, A2.12 pronoms directs, B1.1 antériorité et accord. Cas fermés, transformations et production guidée. | 50 situations par banque. Les présentations partagent le même identifiant de cas. La validation en classe reste au lot 5. |
+| 1 · [Intégré](taches-refonte-fle.md#grammaire--lot-1) | A1.1 identité, A1.5 négation, A2.4 passé composé avec `avoir`, A2.12 pronoms directs, B1.1 antériorité et accord. Cas fermés, transformations et production guidée. | 50 situations par banque. Les présentations partagent le même identifiant de cas. |
 | 2 · [A1 intégré](taches-refonte-fle.md#grammaire--lot-2) | Compléter les 81 parcours et reprendre les banques de leçon ou du catalogue accessibles à ce niveau. Commencer par l’identité, la question, la négation, les déterminants, le présent et les consignes. | Les banques A1 respectent le minimum et le vocabulaire de la leçon. Les exemples illustrés et les consignes sont vérifiés à la taille imprimée. |
 | 3 · [A2 intégré](taches-refonte-fle.md#grammaire--lot-3) | Remplacer les séries à substitutions par des phrases rédigées, puis compléter les 55 parcours et leurs entraînements. Commencer par les temps du récit, les pronoms, la durée, la comparaison et les liens logiques. | Les indices de temps, de lieu ou de destinataire justifient la réponse. Les sous-thèmes tirent leurs exemples de la bonne banque. |
 | 4 · [B1 intégré](taches-refonte-fle.md#grammaire--lot-4) | Auditer et compléter les 55 banques existantes sur les 22 notions. Veiller notamment à la diversité des documents, des registres et des intentions dans les tâches plus longues. | Les exercices fermés ont une correction justifiée. Les exercices ouverts ont des critères et des exemples acceptables. Les révisions s’ouvrent depuis leur leçon et la bibliothèque du niveau. |
-| 5 · Vérification en classe | Préparer une séance courte de chacun des trois niveaux avec dossiers élèves et corrigés. Relever les consignes ambiguës, les règles difficiles à transférer et les débordements à l’impression. | Suivre les retours par banque. Rattacher toute correction éditoriale au scénario concerné pour la retrouver à l’écran et sur la fiche. |
 
-## Contrôles à mettre en place
+## Critères de contrôle des banques
 
 1. **Inventaire.** Pour chaque banque, conserver un identifiant stable, le niveau, la leçon, le sous-thème, l’objectif, le nombre de cas validés et le nombre restant. Pour chaque cas, garder une phrase cible, un contexte ou scénario, une consigne, la réponse ou les critères de correction et, si nécessaire, une image ou un audio.
 2. **Vérification de la diversité.** Comparer les phrases complètes après normalisation de la casse, des espaces et de la ponctuation. Repérer ensuite les formulations proches en masquant les prénoms, noms de lieux et nombres pour orienter la relecture. La décision éditoriale s’appuie sur l’action, le contexte et l’objectif. Elle permet de conserver des phrases qui ont la même cible grammaticale dans des situations réellement différentes.
@@ -181,7 +182,7 @@ Les pages sont les numéros dans le PDF. Les manuels servent à choisir les noti
 4. **Contrôle pédagogique.** Relire les consignes, les réponses possibles et les distracteurs, ainsi que l’accord, l’élision, les registres et la ponctuation. Privilégier des personnages et parcours divers dans des situations ordinaires. Une consigne demande une action à la fois et le corrigé explique l’indice qui conduit à la réponse. Tester le niveau réel des mots et des inférences avec le groupe.
 5. **Validation dans l’application.** Vérifier les accès depuis le menu, le parcours et le dossier. Tester une question, une fiche complète, le renouvellement, l’ouverture d’une ancienne fiche et le corrigé. Contrôler l’A4 et les autres formats proposés, dont le double A5 là où il est disponible, aux tailles réelles. Contrôler la lisibilité au clavier et sans la couleur. Réutiliser les tests FLE existants pour les parcours, l’impression, les réglages et les rattachements. [Tests des parcours](../../scripts/test-fle-parcours.cjs) · [Tests des fiches](../../scripts/test-grammar-fle.cjs) · [Tests B1](../../scripts/test-fle-b1.cjs)
 
-Une banque passe à **Validée** avec au moins **50 phrases distinctes relues**, une correction vérifiée pour chaque cas et un tirage fonctionnel depuis les accès qui la proposent. Les statuts **À inventorier**, **À compléter**, **À relire** et **Validée** permettent de suivre la refonte dans l’ordre des lots.
+Une banque passe à **Validée** avec au moins **50 phrases distinctes relues**, une correction vérifiée pour chaque cas et un tirage fonctionnel depuis les accès qui la proposent. La clôture du plan ne modifie pas le statut pédagogique des banques.
 
 ### Contrôles réalisés pour ce plan
 

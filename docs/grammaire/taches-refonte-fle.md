@@ -2,9 +2,21 @@
 
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Priorité** — Contrôler les supports à imprimer et vérifier les écoutes en classe.
+**Grammaire clôturée** · Les lots 1 à 4 sont intégrés en A1, A2 et B1. Le lot 5 a été retiré du plan. Aucune séance de validation en classe n’est comptabilisée.
+
+**Priorité** · Reprendre les banques de [compréhension écrite A1 et A2](lectures-fle.md).
 
 Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les listes de leçons indique que les sous-thèmes ont chacun leur propre parcours dans le générateur. La validation en classe et les enregistrements originaux sont suivis séparément.
+
+## Compréhension écrite · A1 et A2
+
+Le [tableau des 48 leçons](lectures-fle.md) distingue les banques dédiées des situations qui suivent encore des modèles communs. Les lectures de base des dossiers restent disponibles.
+
+- [x] Recenser les 136 sous-thèmes du générateur. Au moment de la clôture de la grammaire, 19 ont une banque dédiée, soit 475 situations et 950 textes en deux versions.
+- [ ] **[A1](lectures-fle.md#a1)** · 77 sous-thèmes à reprendre sur 81. Commencer en A1.2 par *La situation familiale* et *La famille élargie*. Les trois sous-thèmes d’A1.1 et *La famille* en A1.2 ont déjà leur banque.
+- [ ] **[A2](lectures-fle.md#a2)** · 40 sous-thèmes à reprendre sur 55. Les quinze banques d’A2.1 à A2.4 sont en place. Commencer en A2.5 par *Le reportage au marché* et *L’exposition déplacée*.
+
+Pour chaque sous-thème, rédiger 25 situations du quotidien en Suisse avec deux textes par situation. Varier les intentions, les interlocuteurs et les supports. Prévoir cinq questions en langage facile à lire et à comprendre (FALC), puis deux questions supplémentaires sur les informations de la version avancée. Vérifier le corrigé, les QCM texte et image, les réponses en phrase, le tirage et l’impression. [Charte des illustrations](charte-images-fle.md)
 
 ## Grammaire · Lot 1
 
@@ -32,7 +44,6 @@ Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. L
 - [x] Contrôler les réponses, les choix, les tirages et les anciennes sélections avec `node scripts/test-fle-grammaire-situations.cjs`.
 - [x] Vérifier les 81 parcours A1 et les 55 parcours A2 avec `node scripts/test-fle-parcours.cjs A1` et `node scripts/test-fle-parcours.cjs A2`.
 - [x] Contrôler l’impression A4 avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage initial du lot 1 couvrait 472 pages, fiches élèves et corrigés compris. Aucun débordement ni image manquante. Le nombre de pages du PDF est conforme.
-- [ ] Tester une séance de chaque niveau en classe. Noter les autres réponses pertinentes et les consignes à simplifier.
 
 ## Grammaire · Lot 2
 
@@ -47,7 +58,6 @@ Les fiches déjà enregistrées avec leurs anciens choix gardent leur contenu. L
 - [x] Vérifier avec `node scripts/test-fle-grammaire-situations.cjs` les phrases et contextes normalisés, les paires proches, les corrigés, le renouvellement et les anciennes sélections. Dans le catalogue, comparer les éléments à associer ou à remettre en ordre quand la consigne est commune.
 - [x] Contrôler les 15 mots de départ et les exemples G11 et G12 avec `node scripts/documenter-parcours-fle-a1.cjs`.
 - [x] Contrôler les fiches élèves et les corrigés dans Chromium avec `node scripts/audit-impression-fle.cjs --situations --pdf`. Le tirage 27 couvre **4 826 pages A1** et 348 pages témoins A2 et B1. Le format A4, les limites de page, le chargement des illustrations et le nombre de pages PDF sont conformes sur ce tirage.
-- [ ] Faire relire en classe les consignes en langage simple et les situations. Noter la banque et le numéro du cas quand une autre réponse est possible. Les contrôles automatiques signalent des ressemblances de forme. L’enseignant valide le sens et le niveau du vocabulaire.
 
 ## Grammaire · Lot 3
 
@@ -64,7 +74,6 @@ Pour essayer, ouvre **FLE → A2 → Grammaire**. Dans **Organiser un déménage
 - [x] Vérifier les phrases, les indices, les transformations, les modèles, la sélection et la réouverture avec `node scripts/test-fle-grammaire-situations.cjs`. Les contrôles couvrent notamment les élisions, les noms composés, les durées et le sens des comparaisons.
 - [x] Vérifier les 55 parcours avec `node scripts/test-fle-parcours.cjs A2` et les exemples G11, G12 et G14 avec `node scripts/documenter-parcours-fle-a2.cjs`.
 - [x] Contrôler le tirage 27 avec `FLE_LEVEL=A2 node scripts/audit-impression-fle.cjs --situations --pdf`. Sur les **3 300 pages A4** des fiches et corrigés, aucun débordement, aucune illustration manquante et aucun écart de pagination PDF détectés.
-- [ ] **À relire en classe** · Les contrôles de proximité signalent les formulations proches. Ils ne valident ni le sens ni le niveau de langue. Relever les autres réponses acceptables et les mots à simplifier dans les consignes FALC. Noter le sous-thème et l’identifiant de la situation.
 
 ## Grammaire · Lot 4
 
@@ -84,9 +93,6 @@ Le catalogue contient **5 720 entrées** au total, contre 3 150 auparavant. Un c
 - [x] Vérifier les 55 rattachements, les tirages de 1 et 50 questions, le renouvellement, les anciennes révisions et les sauts de page avec `scripts/test-fle-b1.cjs`.
 - [x] Reproduire le tableau et les exemples avec `node scripts/documenter-parcours-fle-b1.cjs --check`.
 - [x] Vérifier la pagination commune des fiches et corrigés avec `FLE_LEVEL=B1 node scripts/audit-impression-fle.cjs --situations --pdf`. Le [bilan d’impression](impression-fle.md#grammaire-b1) distingue les tirages testés des autres combinaisons possibles.
-- [ ] **À relire en classe** · Vérifier que les consignes courtes sont comprises sans explication. Relever les autres formulations justes et noter les cas ambigus avec leur identifiant.
-
-**Suite du plan** · Lot 5, préparer une séance courte par niveau avec les fiches élèves et les corrigés, puis consigner les retours de classe.
 
 ## A1 · Dossiers par sous-thème
 
