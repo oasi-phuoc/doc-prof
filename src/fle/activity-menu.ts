@@ -54,7 +54,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
   const items: FleOption[] = types.map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
-    options: type.kind === 'b1' && type.part === 'point' && topic === 'fle-b1-l01'
+    options: type.kind === 'b1' && type.part === 'point'
       ? { part:'grammaire', grammarRevision:1 } : individualVocabulary(type),
     guide:type.kind === 'b1' && type.part === 'guide',
     skill:type.kind === 'skill' && (type.skill === 'CO' || type.skill === 'CE' || type.skill === 'PO' || type.skill === 'PE') ? type.skill : undefined,
@@ -145,7 +145,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
-  if (!d || (d.part === 'grammaire' && block.topic === 'fle-b1-l01')) return items.find(item=>item.id === block.exerciseType)
+  if (!d || (d.part === 'grammaire' && block.topic.startsWith('fle-b1-'))) return items.find(item=>item.id === block.exerciseType)
   if (d.part==='PO' && d.scenario==null) return items.find(item=>item.id==='roles')
   if (d.training) {
     const id = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]

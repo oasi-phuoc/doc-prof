@@ -73,7 +73,7 @@ export function generateFle(page: PageConfig, seed: number): {
   }
   if (activity?.kind === 'b1') {
     const point = activity.part === 'point' && settings?.part === 'grammaire' && settings.grammarRevision
-      ? { part: settings.part, unit:'b1-l01-' + (activity.index + 1), options:settings, index:0, count:1 }
+      ? { part: settings.part, unit:activity.topic.slice(4)+'-' + (activity.index + 1), options:settings, index:0, count:1 }
       : undefined
     return { title: activity.label, instruction: '', items: [{
       layout: 'theory', answer: '', noPoints: true, prompt: activity.label,

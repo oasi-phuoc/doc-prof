@@ -214,3 +214,96 @@ test('B1 · les 15 jeux de rôles associent les portraits, les missions et le di
   }
   assert.equal(images.size,15)
 })
+
+test('B1 · 55 banques, un tirage par les deux accès, corrigés et révisions conservés', () => {
+  const { grammarBankFor, defaultGrammarPilot } = get('grammaire/curriculum/registry')
+  const { generateGrammarSelection, rerollGrammarSelection } = get('grammaire/curriculum/generate')
+  const { isGrammarSnapshot } = get('grammaire/curriculum/validation')
+  const { situationBanks } = get('fle/grammaire/banks')
+  const library = new Map(lessonSupplements(legacy).filter(r=>r.bank).map(r=>[r.type.id,r.bank]))
+  assert.equal(library.size,55)
+  let total=0, modes=0
+  for(const topic of topics) {
+    for(const {bank,notion} of lessonSupplements(topic)) {
+      if(!bank) continue
+      const id=bank.activityId
+      assert.equal(library.get(id),bank)
+      const index=programme[topic].points.findIndex(([title])=>title===notion)
+      const cases=situationBanks.get(topic.slice(4)+'-'+(index+1)).cases
+      const previous=grammarBankFor(id,'B1',bank.revision.replace(/-situations-b1-1$/,''))
+      assert.ok(previous && previous!==bank,id)
+      const additions=bank.units.slice(-50)
+      assert.equal(new Set(additions.map(u=>u.id)).size,50)
+      for (const [i,u] of additions.entries()) {
+        if(id==='gram-ex-k11-curriculum-t') {
+          assert.match(u.answers[0],/ (y|en) /)
+          continue
+        }
+        const c=cases[i]
+        assert.equal(u.source.partition,c.id)
+        assert.equal(u.explanation,c.reason)
+        if(u.kind==='completion'){
+          if(id!=='gram-ex-double-aux-qcm-verbe') assert.equal(u.prompt.replace('___',u.answers[0]),c.full,u.id)
+          assert.equal(u.options.filter(x=>u.answers.includes(x.text)).length,1)
+        }else{
+          assert.equal(u.answers[0],c.full,u.id)
+          if(u.kind==='correct'){
+            assert.equal(u.prompt.slice(u.error.start,u.error.end),c.wrong)
+            if(c.answer.endsWith('’'))assert.equal(u.prompt[u.error.end],' ')
+          }
+          if(u.kind==='order')assert.equal(u.tokens.map(t=>t.text).join(' '),c.full)
+        }
+      }
+      const normalized=bank.units.map(u=>(u.kind==='order'?u.answers[0]:u.prompt)
+        .toLowerCase().replace(/\d+/g,'#').replace(/[^\p{L}#]/gu,''))
+      assert.equal(new Set(normalized).size,bank.units.length,id)
+      for(const u of bank.units) {
+        assert.ok(u.answers.length && u.explanation,u.id)
+        assert.doesNotMatch(u.answers.join(' '),/undefined|\bde [aeioué]|\bque il/u,u.id)
+      }
+      for(const grammarPresentation of bank.presentations){
+        const config={exerciseType:id,...defaultGrammarPilot(id,'B1'),grammarPresentation,count:50}
+        const snapshot=generateGrammarSelection(config,17)
+        assert.ok(isGrammarSnapshot(snapshot),id)
+        assert.equal(new Set(snapshot.questions.map(q=>q.id)).size,50)
+        const old=generateGrammarSelection({...config,count:1,grammarBankRevision:previous.revision},13)
+        assert.ok(previous.units.includes(old.questions[0].unit))
+        const one={...config,count:1}
+        const single=generateGrammarSelection(one,27)
+        assert.notEqual(rerollGrammarSelection(single,one,33).questions[0].id,single.questions[0].id)
+        modes++
+      }
+      total+=bank.units.length
+    }
+  }
+  assert.equal(total,5720)
+  assert.equal(modes,75)
+})
+
+test('B1 · le dossier renouvelle chaque règle et les sauts manuels restent prioritaires', () => {
+  const { dossierB1 } = get('fle/b1/dossier')
+  const { redrawDossier } = get('fle/dossier/worksheet')
+  const { supplementDefaults } = get('fle/grammar')
+  for(const topic of topics){
+    const points=dossierB1({topic}).filter(p=>p.type.part==='point')
+    assert.equal(points.length,programme[topic].points.length)
+    for(const {type,options} of points){
+      const first=options.fleDossier
+      const next=redrawDossier(first,17,0)
+      assert.equal(next.grammarRevision,1)
+      assert.notEqual(first.draw,next.draw)
+      const fresh=generateFle({topic,exerciseType:type.id,fleDossier:next},10).items[0].flePage
+      assert.equal(fresh.dossier.options.draw,next.draw)
+      assert.equal(fresh.dossier.unit,topic.slice(4)+'-'+(type.index+1))
+    }
+    const entry=lessonSupplements(topic).find(e=>e.bank?.presentations.includes('choice'))
+    if(!entry)continue
+    const config={...defaultPage(domain),...supplementDefaults(entry),topic,exerciseType:entry.type.id,count:6,grammarPresentation:'choice'}
+    const pages=buildWorksheets([config],42)
+    assert.deepEqual(pages.map(p=>p.items.length),[2,2,2])
+    const ids=pages.flatMap(p=>p.items.map(item=>item.grammar.id))
+    const manual=buildWorksheets([{...config,grammarPageBreakAfterQuestionIds:[ids[0]]}],42)
+    assert.equal(manual[0].items.length,1)
+    assert.deepEqual(manual.flatMap(p=>p.items.map(item=>item.grammar.id)),ids)
+  }
+})

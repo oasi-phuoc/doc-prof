@@ -66,7 +66,27 @@ Pour essayer, ouvre **FLE → A2 → Grammaire**. Dans **Organiser un déménage
 - [x] Contrôler le tirage 27 avec `FLE_LEVEL=A2 node scripts/audit-impression-fle.cjs --situations --pdf`. Sur les **3 300 pages A4** des fiches et corrigés, aucun débordement, aucune illustration manquante et aucun écart de pagination PDF détectés.
 - [ ] **À relire en classe** · Les contrôles de proximité signalent les formulations proches. Ils ne valident ni le sens ni le niveau de langue. Relever les autres réponses acceptables et les mots à simplifier dans les consignes FALC. Noter le sous-thème et l’identifiant de la situation.
 
-**Suite du plan** · Lot 4 pour les 55 banques B1, puis lot 5 pour les essais en classe.
+## Grammaire · Lot 4
+
+**B1 · 15 leçons, 22 notions et 1 100 situations pour les fiches de règle.** Les deux séries de B1.1 restent en place. Les 20 autres notions ont chacune 50 situations nouvelles. Une fiche fait choisir une forme, transformer une phrase et rédiger une réponse dans trois situations distinctes. Le corrigé justifie les deux premières réponses. Pour la troisième, il présente un exemple et un critère pour accepter une autre formulation.
+
+Dans **FLE B1 → Grammaire**, essayer **La règle en situation**. En B1.3, raconter ce qui se passera après une étape du voyage. En B1.9, rapporter un appel au cabinet. En B1.13, distinguer ce que la radio annonce de ce qui reste incertain. Pour changer de situation, régénérer la fiche. Les mêmes activités complémentaires sont accessibles depuis la leçon et depuis la bibliothèque.
+
+| Accès | Résultat | Suivi |
+| --- | --- | --- |
+| [Fiches de règle](../../src/fle/grammaire/b1) | 22 séries de 50 cas | Les trois activités partagent la banque de la notion. Chaque cas est compté une fois. Les anciennes fiches sans numéro de révision conservent leur exercice initial. |
+| [Catalogue](exercices-b1-par-notion.md) | 55 banques et 75 présentations | 15 banques de 100 entrées et 37 de 110. Les trois banques de relatifs neutres ont chacune 50 entrées réécrites. Les anciennes formulations restent accessibles avec leur révision d’origine. |
+| [Complément avec y ou en](../../src/fle/grammaire/b1/reprises.ts) | 50 nouveaux cas intégrés à la banque de transformation B1.2 | Les reprises portent sur des noms. La série de règle travaille les prépositions devant un infinitif. |
+
+Le catalogue contient **5 720 entrées** au total, contre 3 150 auparavant. Un cas peut servir à compléter, ordonner, transformer ou corriger. Les entrées de ces banques ne s’additionnent donc pas pour compter les scénarios. Deux banques progressives reprenaient chacune 25 contextes en deux versions. Les 50 cas ajoutés à chacune apportent de nouveaux objectifs professionnels ou de nouvelles habitudes quotidiennes.
+
+- [x] Contrôler les énoncés normalisés, les formes proposées, les cas proches, la présence des explications et les critères de production avec `scripts/test-fle-grammaire-situations.cjs`.
+- [x] Vérifier les 55 rattachements, les tirages de 1 et 50 questions, le renouvellement, les anciennes révisions et les sauts de page avec `scripts/test-fle-b1.cjs`.
+- [x] Reproduire le tableau et les exemples avec `node scripts/documenter-parcours-fle-b1.cjs --check`.
+- [x] Vérifier la pagination commune des fiches et corrigés avec `FLE_LEVEL=B1 node scripts/audit-impression-fle.cjs --situations --pdf`. Le [bilan d’impression](impression-fle.md#grammaire-b1) distingue les tirages testés des autres combinaisons possibles.
+- [ ] **À relire en classe** · Vérifier que les consignes courtes sont comprises sans explication. Relever les autres formulations justes et noter les cas ambigus avec leur identifiant.
+
+**Suite du plan** · Lot 5, préparer une séance courte par niveau avec les fiches élèves et les corrigés, puis consigner les retours de classe.
 
 ## A1 · Dossiers par sous-thème
 
@@ -177,5 +197,6 @@ Le [bilan de l’impression A4](impression-fle.md) détaille le contrôle des fi
 
 - [x] Donner à chaque leçon un guide de 90 minutes, quatre cartes WebP avec audio, deux expressions, des activités de grammaire et une situation de communication.
 - [x] Rattacher les 55 banques et les 13 fiches à leurs 22 notions. Conserver les identifiants d’origine.
+- [x] Enrichir la grammaire et rendre les 22 fiches de règle renouvelables. [Bilan du lot 4](#grammaire--lot-4)
 - [x] Répartir les 42 écoutes, 200 lectures, 480 productions orales et 800 productions écrites. Vérifier la génération de chaque support et l’accès à la bibliothèque générale.
 - [ ] Faire valider la progression et les supports en classe. Contrôler chaque piste à l’oreille et vérifier que la durée correspond au groupe.

@@ -1,3 +1,4 @@
+import { contextualB1 } from './fle-b1-contexts'
 import { contextualA2 } from './fle-a2-contexts'
 import { contextualA1 } from './fle-a1-contexts'
 import { withEncounterReadings, withShoppingReadings } from '@/fle/enchante/grammar-readings'
@@ -173,7 +174,7 @@ const beforeSituations = [
   mobileA2ServiceBank,
   ...harmosBanks,
 ]
-export const GRAMMAR_ACTIVE_BANKS = beforeSituations.map(contextualA1).map(contextualA2)
+export const GRAMMAR_ACTIVE_BANKS = beforeSituations.map(contextualA1).map(contextualA2).map(contextualB1)
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 
 // Les premiers tirages FLE ne conservaient que les identifiants.

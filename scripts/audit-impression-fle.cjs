@@ -25,6 +25,8 @@ const { unitFor, unitTitles } = source('fle/dossier/parcours')
 const { dossierPages } = source('fle/dossier/worksheet')
 const { tracks } = source('fle/dossier/ecoutes')
 const { formats, readingBank } = source('fle/lectures/bank')
+const { programme } = source('fle/b1/programme')
+const { lessonSupplements, supplementDefaults } = source('fle/grammar')
 const { situationBanks } = source('fle/grammaire/banks')
 
 const full = process.argv.includes('--complet')
@@ -40,7 +42,18 @@ function* grammarExercises(lesson) {
   const base = { ...defaultPage(domain), topic, contentSeed:seed }
   if (lesson.level === 'B1') {
     for (const t of types.filter(t => t.part === 'point')) {
-      yield [t.id, selectedFlePages(domain, {...base, exerciseType:t.id}, [{id:t.id}], () => ({}))]
+      const configs = selectedFlePages(domain, {...base, exerciseType:t.id}, [{id:t.id}], () => ({}))
+      assert.equal(configs[0].fleDossier.grammarRevision,1)
+      configs[0].fleDossier.draw=seed
+      yield [t.id, configs]
+    }
+    for (const entry of lessonSupplements(topic)) {
+      if (!entry.bank) continue
+      for (const grammarPresentation of entry.bank.presentations) {
+        yield [entry.type.id + '/' + grammarPresentation, [{
+          ...base, ...supplementDefaults(entry), exerciseType:entry.type.id, grammarPresentation,
+        }]]
+      }
     }
     return
   }
@@ -215,7 +228,7 @@ async function inspect(group) {
 
 async function main() {
   const lessons = grammarOnly ? [...courses.filter(c => unitTitles('fle-' + c.id)?.some(([unit]) => situationBanks.has(unit))),
-    {id:'b1-l01', level:'B1', n:1, title:'Les souvenirs et les récits'}] : courses
+    ...Object.entries(programme).map(([topic,l],i)=>({id:topic.slice(4),level:'B1',n:i+1,title:l.title}))] : courses
   const selected = lessons.filter(c => (!process.env.FLE_LEVEL || c.level === process.env.FLE_LEVEL) &&
     (!process.env.FLE_LESSON || c.id === process.env.FLE_LESSON))
   assert.ok(selected.length, 'Identifiant de leçon inconnu')
