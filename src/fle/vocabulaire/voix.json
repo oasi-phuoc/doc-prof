@@ -7574,6 +7574,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "une étiquette": {
+      "text": "une étiquette",
+      "src": "/lib/audio/vocabulaire/fle/55c1831d07612a64-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "w5kV0Cn6I5YEje53Es3G",
+      "sha256": "55c1831d07612a64bb0b02176498883bee5a5d52fdca8f58a19914073d398e11",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un short": {
+      "text": "un short",
+      "src": "/lib/audio/vocabulaire/fle/c8ab5706d93a6999-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UswUMeQAVlvVmv6WqQyV",
+      "sha256": "c8ab5706d93a6999c6d610ce846d10b0929934ddaa3ae39a5da52c54e09df8ef",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un jouet": {
+      "text": "un jouet",
+      "src": "/lib/audio/vocabulaire/fle/11c24ec36d990a42-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "9asS6T9Pxd5bIeDOwysD",
+      "sha256": "11c24ec36d990a42f0943c76bc39e67324106c2528c327e82adf52253701821e",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un citron": {
+      "text": "un citron",
+      "src": "/lib/audio/vocabulaire/fle/577d170633dc9593-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fELXlMvaBmvIe64y0hcZ",
+      "sha256": "577d170633dc95935a1e3b67f203d73dd05d8bd3870b53ef635bcdc42aa1537c",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "des frites": {
+      "text": "des frites",
+      "src": "/lib/audio/vocabulaire/fle/3f225f073e925322-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RRgBWJVCxNjVjRIU7WPN",
+      "sha256": "3f225f073e9253227e3fbde15b7fecfbab7e2f2167a24ba7bf41d2389f6126bd",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un saumon": {
+      "text": "un saumon",
+      "src": "/lib/audio/vocabulaire/fle/0ca4a4af2c233ec1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "BSIBVI6BJVDIYioupRRd",
+      "sha256": "0ca4a4af2c233ec1129a3dc854e71c19617afc160f26272f15a926cff0b1ae2c",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "des lunettes": {
+      "text": "des lunettes",
+      "src": "/lib/audio/vocabulaire/fle/010e2d66b521f0cb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Yjpwu0ebefuuYrwO0E40",
+      "sha256": "010e2d66b521f0cb33c6715b6c5b3a792134fe1e476ab7ce6459aadab69a96b1",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une pizza": {
+      "text": "une pizza",
+      "src": "/lib/audio/vocabulaire/fle/6e102a05f4c0fc70-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jdftVYtvtnMBwdZo3IMP",
+      "sha256": "6e102a05f4c0fc706f488583ec6718d74371755e2df55c037eea488000587344",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un poireau": {
+      "text": "un poireau",
+      "src": "/lib/audio/vocabulaire/fle/1fa7989d78ae07d0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SpFUxZcRgqTjK53HjhPL",
+      "sha256": "1fa7989d78ae07d03af453f7008f909e6d948615b5cc13b399b83f53d30a1255",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une addition": {
+      "text": "une addition",
+      "src": "/lib/audio/vocabulaire/fle/90c526408efecd20-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UShj070dgW9hDcw3qBmg",
+      "sha256": "90c526408efecd2099bdb073697e555e4c3170a2e7f23faec5738866989b0bd3",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le miel": {
+      "text": "le miel",
+      "src": "/lib/audio/vocabulaire/fle/f605554bb50a06d7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZjF1HSBkmBA3DePaRvQR",
+      "sha256": "f605554bb50a06d75315b2a0cd7aaaabcbc5c04e441538ecdba66c1c2b045553",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un tapis": {
+      "text": "un tapis",
+      "src": "/lib/audio/vocabulaire/fle/725ba186289eb51d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "otAgtPhQHwEk5ly6YNyg",
+      "sha256": "725ba186289eb51ddf67300ad7d9cf17fa1801a080bd7b4e108f37e7ef72c96b",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
