@@ -998,5 +998,45 @@
     "src": "/lib/images/grammaire/fle/po/identite/10.webp",
     "sha256Png": "3eecea2e310ed4ef9061c358db6a02f50d98ee5106f2934e76e75672c30b4725",
     "sha256Webp": "59997b0c060db818f3137296550e6fea3d1ec185259269290de857edd8b01fc1"
+  },
+  "identite/11": {
+    "lesson": "a1-l01",
+    "title": "Sur le billet d’avion",
+    "scene": "Maria montre son nom dans le passeport. L’agent d’escale le compare au nom inscrit sur le billet d’avion.",
+    "src": "/lib/images/grammaire/fle/po/identite/11.webp",
+    "sha256Png": "d68d9013aa5e3d2f2dd6e5714719cc1b12ba6c5985c87f1f421fb17ae5a6542e",
+    "sha256Webp": "053764ca1a7a02b001e154a0e36dc6db9e2d17b0ce03eaf5516e306cad37d7a0"
+  },
+  "identite/12": {
+    "lesson": "a1-l01",
+    "title": "Le nouvel apprenti",
+    "scene": "Le responsable présente une clé plate à Idris. Le nouvel apprenti enfile ses gants près de la roue de vélo.",
+    "src": "/lib/images/grammaire/fle/po/identite/12.webp",
+    "sha256Png": "f4e4909970a79b9173255da8813417cfd8c337b6bcee64722841ee693c3d8565",
+    "sha256Webp": "a49f4bc5d17c27b6b488c2d82f00566891ebb229597afe91d3fe431d186fe1e4"
+  },
+  "identite/13": {
+    "lesson": "a1-l01",
+    "title": "Un nouveau numéro",
+    "scene": "Une amie lit le nouveau numéro de Yara sur son téléphone. Son coéquipier le saisit sur le sien, un ballon de basket sous le bras.",
+    "src": "/lib/images/grammaire/fle/po/identite/13.webp",
+    "sha256Png": "a487b15c167d813a6fe87cde3682a68649f42e0d3e414990926a501ed5d57885",
+    "sha256Webp": "8b1a824d8d562ed69bcf8c4a04fa6c51163fdd72f50cff8d7345eca525c8ed4c"
+  },
+  "identite/14": {
+    "lesson": "a1-l01",
+    "title": "Un concours de dessin",
+    "scene": "Paul présente un dessin de montagnes à la responsable du concours. Elle lui demande son âge avant de valider l’inscription.",
+    "src": "/lib/images/grammaire/fle/po/identite/14.webp",
+    "sha256Png": "fbbe5959fc274529892efd5df065e214aa61fb9e8a80781d29384d0a96556561",
+    "sha256Webp": "2ce9ee79723e661204c868f678bd76e85ad2d4c154fdd795bafb912e2f0b12ee"
+  },
+  "identite/15": {
+    "lesson": "a1-l01",
+    "title": "Un déménagement",
+    "scene": "L’agent communal montre les deux cases du formulaire à Léa, qui tient son courrier et les clés de son nouveau domicile.",
+    "src": "/lib/images/grammaire/fle/po/identite/15.webp",
+    "sha256Png": "87a843cb2bc61315b4063fa187a7cbcee00dd6909555c8c34561a17e89b4881d",
+    "sha256Webp": "1257cc961abb18065efc5f09114b369240aa7237dbaa127582f22f90e65b1197"
   }
 }

@@ -8,5 +8,10 @@
   "identite/07": {"title":"La carte retrouvée","people":[["Marco Rossi",22,21,7,49],["L’employée",79,26,92,52]]},
   "identite/08": {"title":"Un portrait pour le journal","people":[["La journaliste",23,27,8,54],["Le collègue",76,23,92,50]]},
   "identite/09": {"title":"Un tandem pour parler","people":[["La partenaire",24,25,10,54],["Danylo",74,22,91,49]]},
-  "identite/10": {"title":"Le permis à renouveler","people":[["Amal",24,24,8,52],["Le conseiller",79,24,93,44]]}
+  "identite/10": {"title":"Le permis à renouveler","people":[["Amal",24,24,8,52],["Le conseiller",79,24,93,44]]},
+  "identite/11": {"title":"Sur le billet d’avion","people":[["Maria",26,25,13,50],["L’agent",74,23,91,47]]},
+  "identite/12": {"title":"Le nouvel apprenti","people":[["Le responsable",20,22,8,48],["Idris",78,24,91,52]]},
+  "identite/13": {"title":"Un nouveau numéro","people":[["L’amie de Yara",22,24,10,54],["Le coéquipier",71,23,90,53]]},
+  "identite/14": {"title":"Un concours de dessin","people":[["Paul",21,21,8,48],["La responsable",81,26,93,54]]},
+  "identite/15": {"title":"Un déménagement","people":[["L’agent communal",27,22,12,45],["Léa Martin",72,24,92,49]]}
 }
