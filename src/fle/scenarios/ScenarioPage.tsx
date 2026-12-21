@@ -79,6 +79,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'qualites' && 'Observez les gestes des voisins et les mots qui décrivent leur attitude. '}
         {unit === 'vieClasse' && 'Cherchez qui donne la consigne et à qui elle s’adresse. '}
         {unit === 'animaux' && 'Repérez l’animal. Que peut-on faire ? Que faut-il éviter ? '}
+        {unit === 'voisinage' && 'Repérez le lieu et la règle à respecter. '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}

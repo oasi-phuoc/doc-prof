@@ -81,7 +81,7 @@ export const vieClasse: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Les trois couleurs",
       "En cours à Yverdon, chaque élève a trois cartes. Vert signifie « Je comprends ». Jaune signifie « Répétez, s’il vous plaît ». Rouge signifie « J’ai besoin d’aide ». Levez une carte sans parler.",
-      "À Yverdon, la classe montre ses cartes en silence. La verte dit que tout est clair. La jaune demande de répéter. La rouge demande de l’aide. Diego lève la jaune pendant la dictée. Après la deuxième lecture, il comprend la phrase. Il repose la jaune et prend la verte.",
+      "À Yverdon, chaque élève a trois cartes à montrer en silence. La verte dit que tout est clair. La jaune demande de répéter. La rouge demande de l’aide. Diego lève la jaune pendant la dictée. Après la deuxième lecture, il comprend la phrase. Il repose la jaune et prend la verte.",
       ["Combien de cartes reçoit chaque élève à Yverdon ?", "Trois.", "Trois", "Deux", "Quatre"],
       ["Quelle couleur veut dire « Je comprends » ?", "Le vert.", "Le vert", "Le jaune", "Le rouge"],
       ["Quelle carte demande une nouvelle lecture ?", "La jaune.", "La jaune", "La rouge", "La verte"],
@@ -96,7 +96,7 @@ export const vieClasse: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Le micro ouvert",
       "Cours en ligne depuis Viège. « Coupez votre micro pour écouter. Pour parler, cliquez sur la petite main. Ouvrez votre micro quand vous entendez votre nom. » Mina porte un casque.",
-      "Depuis Viège, Mina suit le cours avec un casque. Un chien aboie chez elle. Elle lit le rappel à l’écran. « Micro coupé pendant l’écoute. Cliquez sur la main pour demander la parole. Ouvrez le micro à votre nom. » Quand le professeur appelle Mina, elle ferme aussi la porte. Le groupe peut entendre sa réponse sans le chien.",
+      "Depuis Viège, Mina suit le cours en ligne avec un casque. Un chien aboie chez elle. Elle lit le rappel à l’écran. « Micro coupé pendant l’écoute. Cliquez sur la main pour demander la parole. Ouvrez le micro à votre nom. » Quand le professeur appelle Mina, elle ferme aussi la porte. Le groupe peut entendre sa réponse sans le chien.",
       ["Comment Mina suit-elle le cours de Viège ?", "En ligne.", "En ligne", "En salle", "Dans un parc"],
       ["Que porte Mina pour écouter ?", "Un casque.", "Un casque", "Un chapeau", "Des lunettes de soleil"],
       ["Que faut-il couper pendant l’écoute en ligne ?", "Le micro.", "Le micro", "L’écran", "Le casque"],
@@ -156,7 +156,7 @@ export const vieClasse: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Les chaises du cercle",
       "À Bienne, on forme un cercle pour parler français. « Déplacez vos chaises sans les traîner. Laissez un passage près de la porte. » Chacun doit voir les autres.",
-      "À Bienne, le groupe de conversation forme un cercle pour que chacun voie les autres. La formatrice rappelle « Soulevez les chaises. Ne les traînez pas. Laissez un passage près de la porte. » Alba arrive avec son fauteuil roulant. Tom retire une chaise du cercle pour lui faire une place près de lui.",
+      "À Bienne, le groupe de conversation en français forme un cercle pour que chacun voie les autres. La formatrice rappelle « Soulevez les chaises. Ne les traînez pas. Laissez un passage près de la porte. » Alba arrive avec son fauteuil roulant. Tom retire une chaise du cercle pour lui faire une place près de lui.",
       ["Quelle forme prend le groupe de conversation ?", "Un cercle.", "Un cercle", "Un carré", "Une ligne"],
       ["Quelle langue le groupe de Bienne pratique-t-il ?", "Le français.", "Le français", "L’italien", "L’anglais"],
       ["Quel meuble faut-il déplacer pour le cercle ?", "La chaise.", "La chaise", "L’armoire", "Le bureau"],
@@ -171,7 +171,7 @@ export const vieClasse: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Une erreur sur le prix",
       "À Sion, le groupe joue au magasin. La cliente dit « quinze francs » pour 50 francs. Le professeur écrit « Écoutez jusqu’au bout. Corrigez après le dialogue. »",
-      "Pendant un jeu de rôle à Sion, la cliente lit 50 francs et dit « quinze francs ». La règle au tableau est claire. On écoute jusqu’au bout. On corrige après le dialogue. André attend la fin et montre le prix sur l’étiquette. La cliente relit le nombre et dit « cinquante francs ».",
+      "À Sion, la classe joue au magasin. La cliente lit 50 francs et dit « quinze francs ». La règle au tableau est claire. On écoute jusqu’au bout. On corrige après le dialogue. André attend la fin et montre le prix sur l’étiquette. La cliente relit le nombre et dit « cinquante francs ».",
       ["Quel lieu la classe de Sion imite-t-elle ?", "Un magasin.", "Un magasin", "Un hôpital", "Une gare"],
       ["Qui se trompe de prix dans le jeu ?", "La cliente.", "La cliente", "Le professeur", "Le vendeur"],
       ["Quelle somme la cliente dit-elle au début ?", "Quinze francs.", "Quinze francs", "Cinq francs", "Cinquante francs"],
