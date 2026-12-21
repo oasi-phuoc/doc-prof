@@ -1438,5 +1438,45 @@
     "src": "/lib/images/grammaire/fle/po/a1-l02/05.webp",
     "sha256Png": "1986a009f7ff6edf66af2248c6328457df98af6710239cfcd4404ee7e66e26e6",
     "sha256Webp": "454c096d4f691387f5b42b9659a15d40b8283742a431de1e72a4af4ee71c2624"
+  },
+  "a1-l02/06": {
+    "lesson": "a1-l02",
+    "title": "Un message à traduire",
+    "scene": "Mila répète son appel avec son voisin. Il lui montre ses parents et ses deux frères en pull rouge sur la photo de famille.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/06.webp",
+    "sha256Png": "6a22e3421864be76669fe13e44cfcaf67a90856f22163689ad055147664ceaef",
+    "sha256Webp": "4a3d616bb5e9aea2c0230eced2e4b28e637eb80a8b47e02622f7a8c45aa75a88"
+  },
+  "a1-l02/07": {
+    "lesson": "a1-l02",
+    "title": "Un rendez-vous à deux",
+    "scene": "Daria attend à la fête de famille. Son invité l’appelle pour annoncer son retard, photo de famille à la main.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/07.webp",
+    "sha256Png": "0f6d60f713e878750b1a9d0e2bb41295f3ff4c8942dbc61170bcfcd65a655e35",
+    "sha256Webp": "3b0f46c3deba7fe52c1d473c4c48fbd1e0bc507aacb676f5a03d8eb86a51a17a"
+  },
+  "a1-l02/08": {
+    "lesson": "a1-l02",
+    "title": "Le cahier de liaison",
+    "scene": "Zoé tient son téléphone. Léo lui montre le plus jeune des deux frères en pull rayé dans le cahier de liaison.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/08.webp",
+    "sha256Png": "a818ea9bd71144376c94afb0a0969f9906790667a5df3997cd78c4604da81055",
+    "sha256Webp": "4ec3a92c1ad53e56655bc9453c3b8e1a414e3a6def9e3d62e555850fed36c8bd"
+  },
+  "a1-l02/09": {
+    "lesson": "a1-l02",
+    "title": "Une visite de groupe",
+    "scene": "Le visiteur prend des notes. La guide lui présente une photo de famille encadrée et décorée d’un ruban.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/09.webp",
+    "sha256Png": "a95303fc21bb221bf06e97010778aaa5b3ab1070c63377790d2be025652869cd",
+    "sha256Webp": "6d7245cfa865e73664088ae313bfe52aa5597129482afe4501b1f4c8dba72382"
+  },
+  "a1-l02/10": {
+    "lesson": "a1-l02",
+    "title": "Un échange de services",
+    "scene": "Au café, Rui montre les portraits de ses parents. Sa partenaire note leur prochain rendez-vous de conversation.",
+    "src": "/lib/images/grammaire/fle/po/a1-l02/10.webp",
+    "sha256Png": "b1edaa0fc6456fdf3745ab76e3515340d8303a07fac37e12d04bab156992d328",
+    "sha256Webp": "ca73a5e3214772d474c94aae65975ccafaaa4fbda48cb09031a00923df799e15"
   }
 }

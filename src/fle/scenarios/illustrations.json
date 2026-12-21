@@ -63,5 +63,10 @@
   "a1-l02/02": {"title":"Le rendez-vous décalé","people":[["L’organisatrice",22,24,8,50],["L’invité",77,20,92,44]]},
   "a1-l02/03": {"title":"Un rappel au groupe","people":[["Le groupe A",24,22,9,45],["Le groupe B",80,24,93,48]]},
   "a1-l02/04": {"title":"La permanence du quartier","people":[["La visiteuse",21,21,8,50],["L’accueil",77,21,91,46]]},
-  "a1-l02/05": {"title":"Une petite annonce","people":[["Le destinataire",22,20,8,48],["Samira",80,23,93,50]]}
+  "a1-l02/05": {"title":"Une petite annonce","people":[["Le destinataire",22,20,8,48],["Samira",80,23,93,50]]},
+  "a1-l02/06": {"title":"Un message à traduire","people":[["Mila",22,25,9,51],["Le voisin",78,22,92,47]]},
+  "a1-l02/07": {"title":"Un rendez-vous à deux","people":[["Daria",30,29,18,54],["L’invité",78,29,92,50]]},
+  "a1-l02/08": {"title":"Le cahier de liaison","people":[["Zoé",21,21,9,48],["Léo",76,22,91,47]]},
+  "a1-l02/09": {"title":"Une visite de groupe","people":[["Le visiteur",24,21,9,48],["La guide",82,23,93,52]]},
+  "a1-l02/10": {"title":"Un échange de services","people":[["Rui",24,21,9,48],["La partenaire",78,23,92,46]]}
 }
