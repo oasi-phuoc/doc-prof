@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 34 | 47 | 850 | 1700 |
+| A1 | 24 | 81 | 35 | 46 | 875 | 1750 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -28,7 +28,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage (texte seul)<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
-| A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul) | Les collègues<br>Dans l’entreprise |
+| A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul) | Dans l’entreprise |
 | A1.12 · Ça me plaît ! | — | Essayer un vêtement<br>Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
@@ -615,6 +615,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. La ligne occupée du théâtre | Dans le bureau du théâtre de Morges, une employée lit une demande de réservation à l’écran. Deux billets sont posés à côté du téléphone. |
 | 24. À chacun son tampon | Au comptoir d’accueil à Sion, Emma date une lettre avec un tampon bleu. Un second tampon à poignée rouge est visible dans le tiroir ouvert. |
 | 25. Le plan qui a changé | Julia regarde deux plans sur un ordinateur à Martigny. Sur le plus récent, une petite tente de marché se trouve à côté d’une fontaine. |
+
+### A1.11 · Les collègues
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Des nouvelles de Thibault | Au magasin de Sion, Didier et une collègue parlent près du poste vide de Thibault. Un téléphone est posé sur le comptoir. |
+| 2. Deux visages à l’association | À l’accueil d’une association à Sierre, Lila présente une bénévole à Noé qui salue des visiteurs. Amal classe des dossiers dans le bureau voisin. |
+| 3. Bavarde et sérieuse | À Sion, Ariane montre une ligne d’un dossier à Mina devant une table de réunion prête à accueillir les clients. |
+| 4. La première caisse de Zoé | À Bulle, Zoé compte des pièces près de la caisse d’une boulangerie. Paul regarde avec un sourire et une cliente attend devant deux pains. |
+| 5. Le calme sur le quai | Sur un quai de Lausanne, Sofia en uniforme indique le tableau des départs à des voyageurs. Max apporte des bouteilles d’eau. |
+| 6. Un mot pour la fleuriste | À Vevey, Hana découvre une petite carte sur le comptoir d’une boutique de fleurs à côté de bouquets terminés et d’une pile de pots. |
+| 7. Deux voix à la radio | Dans un studio de radio à Sierre, Hugo parle au micro avec une boulangère tandis qu’Eva lui tend une feuille de questions. |
+| 8. Le bus de l’équipe | Devant un dépôt à Martigny, Farid téléphone près du bus de l’équipe en regardant vers une deuxième entrée de l’autre côté du bâtiment. |
+| 9. Un geste au restaurant | Dans un restaurant à Montreux, Lise apporte un plateau tandis que Sami, le bras dans le plâtre, prend une commande à la table voisine. |
+| 10. Un prénom à bien dire | Dans un salon de coiffure de Sion, Jules écoute Yara qui se présente en souriant, puis lui montre un badge près du miroir. |
+| 11. Le choix du capitaine | À Yverdon, Kim montre un petit circuit sur une carte à ses collègues en tenue de course au bord du lac. |
+| 12. La recette de la cantine | À la cantine de Genève, Léo aligne les ingrédients dans des bols. Milo mélange une soupe à côté de carottes et d’une pomme coupée. |
+| 13. Un bonjour en langue des signes | À Fribourg, deux collègues assis face à face se saluent en langue des signes. Nina sourit à Alex dans un bureau lumineux. |
+| 14. Le téléphone de la pharmacie | À Nyon, Éric s’entraîne sur le téléphone de la pharmacie. Aya lui montre un petit papier posé près du combiné au comptoir. |
+| 15. Le bon jour pour une pause | Dans la salle de pause d’une blanchisserie de Sion, Sara offre un magazine à Lou assise près de la fenêtre. Des piles de linge sont visibles derrière la vitre. |
+| 16. Une carte pour le départ de Rita | Dans le bureau de poste de Brigue, Nils dessine un vélo jaune sur une grande carte autour de laquelle les collègues de Rita se réunissent discrètement. |
+| 17. Les noms sur les casiers | Au dépôt de Bex, un employé compare l’étiquette d’un petit paquet avec deux casiers voisins portant chacun une étiquette distincte. |
+| 18. Un parapluie pour deux | Sous la pluie à Lausanne, Oscar tient un grand parapluie au-dessus de Léna et de lui-même en direction de l’entrée du métro. |
+| 19. Un changement pour le match | Dans un vestiaire d’usine à Monthey, Ben et Inès consultent le planning modifié que leur responsable vient d’afficher près des casiers. |
+| 20. La montre retrouvée | À la réception d’un hôtel de Zermatt, Ana dépose une montre au bracelet brun sur le comptoir devant David en uniforme. |
+| 21. Un mot à la fois | Dans une menuiserie de Sion, Emma montre un marteau posé sur un établi. Jules prépare un dessin dans son carnet, les machines sont à l’arrêt. |
+| 22. Deux collègues dans les vignes | Dans les vignes de Fully, Marie examine une grappe et écarte des grains abîmés pendant que Salma apporte une caisse vide. |
+| 23. Une chaise libre pour Karim | À Bienne, Nora fait signe à Karim de prendre la chaise libre près de la fenêtre de la cantine. Il arrive avec son plateau. |
+| 24. Une erreur sur la commande | Dans une librairie de Sierre, Elsa et Amir vérifient ensemble la quantité sur un bon de commande pendant un appel au vendeur. |
+| 25. Le tour des langues | Au centre de quartier de Renens, Ada accueille une famille avec un carnet de dessin. Jo montre aux parents la direction d’une salle. |
 
 ## Actualiser le suivi
 
