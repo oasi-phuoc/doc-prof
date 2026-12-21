@@ -11347,6 +11347,174 @@
       "levels": [
         "A1"
       ]
+    },
+    "une douleur": {
+      "text": "une douleur",
+      "src": "/lib/audio/vocabulaire/fle/f510d1b845de99b8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "i2rSJK7jMa9F7nBAxqCl",
+      "sha256": "f510d1b845de99b8c8b020913b8dda5a8bd1255a75c792107f258d146f58a8ac",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la nausée": {
+      "text": "la nausée",
+      "src": "/lib/audio/vocabulaire/fle/958e102b8868bad4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wmxgeG6z4R6NFlSsIqaU",
+      "sha256": "958e102b8868bad4fda5700804f544cc0cf03eb28cb74157bbf3a9b4c2113e70",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un mal de tête": {
+      "text": "un mal de tête",
+      "src": "/lib/audio/vocabulaire/fle/4e82d3cddd000c86-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SDcvlPtPHYXuZThBOERx",
+      "sha256": "4e82d3cddd000c868f1a940f2b2e3187b15174b871100e99dd38ace3effe639c",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un mal de ventre": {
+      "text": "un mal de ventre",
+      "src": "/lib/audio/vocabulaire/fle/822571e2efea1e02-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YrKsa4bDP5J1QsB8QAAe",
+      "sha256": "822571e2efea1e0239b3af50870384d8b3bb234cbbb1fad3b1f8cc763c9057e4",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une allergie": {
+      "text": "une allergie",
+      "src": "/lib/audio/vocabulaire/fle/4beb20c1eb384e64-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RTqGEmBNSYSq8xETEkjg",
+      "sha256": "4beb20c1eb384e64cfca3b2e630a722a152ebf7b6e3a2ac096a879bf4539616d",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une blessure": {
+      "text": "une blessure",
+      "src": "/lib/audio/vocabulaire/fle/e25f5af36b93e9f8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "g2rMU71w2AgiR6zHPADq",
+      "sha256": "e25f5af36b93e9f838cac7561ce595219522ff695bc2b03de734354daa721bc3",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une coupure": {
+      "text": "une coupure",
+      "src": "/lib/audio/vocabulaire/fle/8affe514bc55a037-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "39r5P6O1ioPAr23OhPHg",
+      "sha256": "8affe514bc55a0375cf9622e639d145bd154dcfb74fc0bd5b40f8975344a267e",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une fracture": {
+      "text": "une fracture",
+      "src": "/lib/audio/vocabulaire/fle/77e0f42de02cd0c6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "hYbrSYDkeUq3MJ1SKpX9",
+      "sha256": "77e0f42de02cd0c62505b13a0952da552b70c6022ce668fd81b728aa32add3b0",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une pharmacienne": {
+      "text": "une pharmacienne",
+      "src": "/lib/audio/vocabulaire/fle/f653fa39a311dc61-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Rxi234VD8qNqsk6r1RgC",
+      "sha256": "f653fa39a311dc61dbee806b7c123afb04e1ddcced11f408621dc9ae8893ce44",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un urgentiste": {
+      "text": "un urgentiste",
+      "src": "/lib/audio/vocabulaire/fle/1f71da72f991c99d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7w8ZHzMW0rT6wOGJByvS",
+      "sha256": "1f71da72f991c99d01e0271ecf5320662811cd476b6268582026c402a9c33d0e",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une ambulance": {
+      "text": "une ambulance",
+      "src": "/lib/audio/vocabulaire/fle/1164c46be31f4793-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VFgcgUyKqfL8B9Y8KE9D",
+      "sha256": "1164c46be31f47932101d215144a242d04762fed6c7852daad99bde601391a63",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un médicament": {
+      "text": "un médicament",
+      "src": "/lib/audio/vocabulaire/fle/029b8fa6b63b21be-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JhrvHJzjpbLuuWf85KBL",
+      "sha256": "029b8fa6b63b21be5e45582d02c7c44dc1da3a156a9eb33c6fa54be4aeb435d7",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
