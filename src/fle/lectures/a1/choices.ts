@@ -1,3 +1,4 @@
+import { flePicture } from '../../vocabulaire/dessins'
 import { courses } from '@/grammaire/theory/fle/course'
 import { wordBank, unitTitles } from '../../dossier/parcours'
 import type { Choice } from '../../comprehension/questions'
@@ -166,7 +167,7 @@ function extra(prompt:string,text:string) {
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
   const file=objects[key] ?? outings[key] ?? buffet[key]
-  if (file) return (file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp'
+  if (file) return flePicture((file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp')
   const bare=key.replace(/^(un|une|le|la) /,'')
   return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)
 }

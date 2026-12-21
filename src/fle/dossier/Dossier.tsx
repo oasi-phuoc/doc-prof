@@ -1,3 +1,4 @@
+import { illustratedCard } from '../vocabulaire/dessins'
 import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
@@ -41,7 +42,7 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
   }
   const { draw } = options
   const bank = options.grammarRevision && situationBanks.get(unit)
-  const words = options.words?.length ? options.words : vocabulary(lesson, unit)
+  const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
   if (face.session && options.training && first) return <TrainingPage exerciseNo={exerciseNo} face={face} correction={correction} chapter={first} words={words}/>
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
   const list = words.slice(index * size, (index + 1) * size)

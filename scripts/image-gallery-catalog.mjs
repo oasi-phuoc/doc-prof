@@ -134,6 +134,14 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       labels: [label], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'], keywords: ['Lexique', label],
     })
   }
+  for (const [source, drawing] of Object.entries(read(root, 'src/fle/vocabulaire/dessins.json', {}))) {
+    if (!drawing.startsWith('vocabulaire/')) continue
+    const word = source.split('/').pop().replaceAll('-', ' ')
+    add('/lib/images/grammaire/fle/' + drawing + '.webp', {
+      labels: [word], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1'],
+      keywords: ['Lexique', source.startsWith('vocabulaire/metiers/') ? 'Métiers' : 'Vocabulaire', word],
+    })
+  }
   const oralScenes = read(root, 'docs/grammaire/illustrations-jeux-de-roles.json', {})
   for (const [unit, { lesson, title, scene, src }] of Object.entries(oralScenes)) {
     // Les cartes qui reprennent l’image de la leçon gardent sa légende dans la galerie.

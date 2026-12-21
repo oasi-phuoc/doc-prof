@@ -277,5 +277,16 @@
       "image": "/lib/images/grammaire/fle/parcours/a2-mot-vent.webp",
       "sha256WebP": "91f88db756e104c73f0845a94c616b2926f09cd16218ed6cedbad336418322de"
     }
+  },
+  "vocabulaireA1": {
+    "metier-agriculteur": "2b37623ca5eebe8509524b62137d449b4d89a06379dad0f8a0c5ec5b46c80ee5",
+    "metier-berger": "2ae0ad6163505dc25f8c1425fa7440f7956978c05ddfe0a533db50b2a9b26177",
+    "metier-patissier": "149e8b9da86961a88894f84500a033461d69c949b634a3e936aabd6cecd2a6c2",
+    "metier-chauffeur-de-bus": "bd008230e4fd5edb4e422f26ff220aa54bea9d10bc3dc153fab4da9c937dfd6f",
+    "metier-dentiste": "2993f914a5495824ddb4e1acdfb6dc8ea49623a1d003f6805337d6cc2d00b05a",
+    "metier-cheminot": "9ba9dfef1ac47b54539ba9950ba07a28da036988aec45e496b056d9778b6a817",
+    "metier-pianiste": "6806b713d1d79a129a29ae832570850866e11a2920a747128d0918e3370b2416",
+    "metier-demenageur": "1f5b2c6e1820dca6a2513b2f1cb41212064e826cd46cb5b06bc5ea8c9f0344c1",
+    "metier-cuisinier": "716a78b3330daa44c7f8467a366956da9226260eea8bdd29d00d9ff95e2823de"
   }
 }

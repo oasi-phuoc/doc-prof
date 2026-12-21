@@ -1,4 +1,5 @@
 import { trainingTitle } from '../entrainement/titles'
+import { illustratedCard } from '../vocabulaire/dessins'
 import type { Training, Session } from '../entrainement/catalogue'
 import { wordsPerPage } from '../entrainement/progression'
 import { trainingPlan, objectives } from '../entrainement/plan'
@@ -270,7 +271,7 @@ export function wordBank(lesson: Course, unit: string): Word[] {
   const words = more ? [...bank,...more.flatMap(label => reviewCards().get(label) ?? [])] : bank
   return words.map(card => {
     const audio = audioMot(card.word, card.audio)
-    return audio === card.audio ? card : { ...card, audio }
+    return illustratedCard(audio === card.audio ? card : { ...card, audio })
   })
 }
 
