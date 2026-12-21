@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 10 | 71 | 250 | 500 |
+| A1 | 24 | 81 | 11 | 70 | 275 | 550 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -23,7 +23,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.3 · Décrire une personne | Le portrait physique (texte seul) | — |
 | A1.4 · Le temps | — | Les jours, les mois et les années<br>Les quatre saisons<br>Lire l’heure sur un cadran |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
-| A1.6 · J’habite dans un appartement. | L’adresse | Les types de logement<br>Les pièces et l’extérieur |
+| A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement | Les pièces et l’extérieur |
 | A1.7 · Ça ne marche pas ! | — | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques |
 | A1.8 · Respectons notre immeuble ! | — | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe |
 | A1.9 · Le cours commence à quelle heure ? | — | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant |
