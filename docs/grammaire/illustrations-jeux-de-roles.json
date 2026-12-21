@@ -1078,5 +1078,85 @@
     "src": "/lib/images/grammaire/fle/po/identite/20.webp",
     "sha256Png": "8e6e739b2afc5271e57472ce4ec09ef5de1b14e45b07b61dabb8e991a4899500",
     "sha256Webp": "f64807300cf886d5f6c4d0c63105cf7d37bcb70f59162fda89426e0f4ea8cdcd"
+  },
+  "nationalites/01": {
+    "lesson": "a1-l01",
+    "title": "Une demande d’aide",
+    "scene": "Une apprenante présente deux portraits. Son camarade l’aide à situer les pays sur une carte du monde.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/01.webp",
+    "sha256Png": "8f596e02042581839f20c8d77b5b9076ae0a5f523574ef6cc88b489a04668f24",
+    "sha256Webp": "b3f6dc2813c7f6bfc85f624e62bf4726b1acc86598bbd1c928cc44fe2be21288"
+  },
+  "nationalites/02": {
+    "lesson": "a1-l01",
+    "title": "Le rendez-vous décalé",
+    "scene": "L’organisatrice montre la nouvelle heure du rendez-vous. L’invité va prévenir le groupe qui prépare les cartes de l’Inde et de la Mongolie.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/02.webp",
+    "sha256Png": "b33f2b3d34a8702418fd8f8c0dfc8ea198b59ddedd0a019b17911eaafe9e45db",
+    "sha256Webp": "20a12f0f5996b6f95595ef366e9fb0c638fc5f099639de50fbb56f315d0b0879"
+  },
+  "nationalites/03": {
+    "lesson": "a1-l01",
+    "title": "Un changement de programme",
+    "scene": "Le messager montre le SMS de Noé à son amie. Elle indique la direction de la sortie du festival.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/03.webp",
+    "sha256Png": "33178b8c47fd480a6a9897e8e1377ed38fa0c9726d409f53e4bca9fb207129ac",
+    "sha256Webp": "bd3eedf1affd524e32b377e4b17501dc78c31366fa4f6aee646930320b40ad8f"
+  },
+  "nationalites/04": {
+    "lesson": "a1-l01",
+    "title": "La permanence du quartier",
+    "scene": "La visiteuse apporte son formulaire. La bénévole lui propose un créneau de rendez-vous dans son agenda.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/04.webp",
+    "sha256Png": "8e8d9e568e49a0dd63792f71c7e79cf424cb6cafec0eacd05271da19cad444b8",
+    "sha256Webp": "6b964b21ddad2fca6288d1bc1f78dba049d372f8fd0463c96d1c863e3f735079"
+  },
+  "nationalites/05": {
+    "lesson": "a1-l01",
+    "title": "Une petite annonce",
+    "scene": "Au stand du festival, le destinataire montre l’annonce et Samira lui présente le petit drapeau à donner.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/05.webp",
+    "sha256Png": "3a888f92f1b48b931defbb777ac63340ebebd269968aa69b7ff5ad04ed9eb8da",
+    "sha256Webp": "ecd3dc36785a7cde119bb03968d0937436209cad9bb0ce1320be8e1db8f9d403"
+  },
+  "nationalites/06": {
+    "lesson": "a1-l01",
+    "title": "Un message à traduire",
+    "scene": "Mila s’entraîne à téléphoner. Son voisin lui indique quelle ligne du formulaire concerne le pays d’origine.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/06.webp",
+    "sha256Png": "3c64b39b420ac3954f0edf40023ea306537fb8a978456ac794827e98740621de",
+    "sha256Webp": "eeb305c9011f9d7f959e4271289a2a80a6ae97b2161a1f4f798533ff91be6074"
+  },
+  "nationalites/07": {
+    "lesson": "a1-l01",
+    "title": "Un rendez-vous à deux",
+    "scene": "Daria vérifie l’heure au téléphone. Son invité en retard emporte le petit drapeau pour le festival.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/07.webp",
+    "sha256Png": "f906248fc3f30c6d117cba0889770a0e7de17e99c40d83ee9a7ea516aa111fd7",
+    "sha256Webp": "04b1a9d33e3d4981a78c2b9aff3ff17b0133bdbfd86a0b54fde43653333b82cd"
+  },
+  "nationalites/08": {
+    "lesson": "a1-l01",
+    "title": "Le cahier de liaison",
+    "scene": "Léo montre à Zoé sa proposition dans le cahier. Zoé prend son téléphone pour prévenir la responsable.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/08.webp",
+    "sha256Png": "e79db35e695124ae6fb4c28a0363a1ae103bcf20070196af6612b71fc47a93a5",
+    "sha256Webp": "85799c9c4094b65bf068211125ad73f21868cf4766b8e804ee247f25e979060c"
+  },
+  "nationalites/09": {
+    "lesson": "a1-l01",
+    "title": "Une visite de groupe",
+    "scene": "Au festival des cultures, le visiteur prend des notes sur le drapeau que la guide lui présente.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/09.webp",
+    "sha256Png": "8799944f205f9ba8fcdbcc48488dcac1d70744a9de02f7e141cb7d1335387003",
+    "sha256Webp": "2864c7a7d6acf03c66fcd6045bafc0b47400142f2c7e533a0ee7037deddc2a7c"
+  },
+  "nationalites/10": {
+    "lesson": "a1-l01",
+    "title": "Un échange de services",
+    "scene": "Rui propose de converser en français. Sa partenaire l’aide à indiquer son pays d’origine et consulte son agenda.",
+    "src": "/lib/images/grammaire/fle/po/nationalites/10.webp",
+    "sha256Png": "7649053d54795596cc0262f3263bb8064ae73e38483433026bccf514a483407c",
+    "sha256Webp": "5f5a83ec863818188a23b9ef96cd1d0d7ac1508d2f41e3567418928e5e9ebe49"
   }
 }
