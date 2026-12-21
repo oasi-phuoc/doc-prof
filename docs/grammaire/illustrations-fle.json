@@ -294,6 +294,16 @@
     "metier-horloger": "e0ccd94078589a2643c2db8c6b697b7d4fe6b0c5bd3c4226c9eb4f70cbce76f7",
     "metier-vigneron": "ee520789f26bebed06f07b95d4ab8533819041e667086be01fb373f194b55731",
     "metier-pompier": "33c8ca366639f132a1c35c3ffe4ce449796288cfe5b805d55e5e3cfe70e4157f",
-    "metier-matelot": "3891fc333a0225638ef5a599d433fdfd6cf9a92888227388ef701ca9570bfff2"
+    "metier-matelot": "3891fc333a0225638ef5a599d433fdfd6cf9a92888227388ef701ca9570bfff2",
+    "metier-electricien": "3784d36b7946d9bfff32882bb405814b5b0fabdad13a621150024ff5f721624c",
+    "metier-aide-soignante": "96d038501d3f2556067dd377bfa85c323a130688026b13ac7670b1194ceb7404",
+    "metier-bijoutiere": "39b6a2ca3df270061250d0895d5c8a20fa9e6d5e8dbbcc5c78850b9ee55e8eda",
+    "metier-boucher": "310475e0cc3f37e47be27d9b61f5728c6714324ebcb8fe2e3abd441c54de52ca",
+    "metier-caissier": "432f1f0345f5e40bc2a59eaaf6980c95009fd9bbb9f2a84f72378e8271ef779a",
+    "metier-coiffeur": "b581ace50f9ae7ae81c89d7d910ee1c8199849401dcd5a4714c65b8de8e6f0f9",
+    "metier-comptable": "3ee9576bb3c370743d3e5be38c9caa484d2c9b9ddfcac686ed1721c18e6bb56b",
+    "metier-controleur": "4fab721ca63c0db05fdaeaba6f8c2339d4594142fd8b33e94e677250f3557193",
+    "metier-employe-de-bureau": "7d381bdd8cb05121d38ac7b8d78fed887192aa5ef375736820fe5f2df4b3f166",
+    "metier-enseignant": "171431ee555f245f9fd307f7151fcb15a5e8541574e228a205dd2d8500010e55"
   }
 }
